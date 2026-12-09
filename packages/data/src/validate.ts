@@ -127,6 +127,13 @@ export async function validateGamesDir(gamesDir = GAMES_DIR): Promise<Validation
 		}
 		seenGameIds.add(game.id)
 
+		if (game.icon && !existsSync(path.join(dirPath, game.icon))) {
+			issues.push({
+				file: rel('game.json'),
+				message: `Declared icon "${game.icon}" does not exist in "${dirName}"`,
+			})
+		}
+
 		const catalogs: Partial<Record<CatalogType, CatalogFile>> = {}
 		const catalogIdSets = new Map<CatalogType, Set<string>>()
 		let combos: CombosFile | null = null
