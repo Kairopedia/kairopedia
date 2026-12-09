@@ -6,12 +6,14 @@ import '@/styles/global.css'
 interface Props {
 	description?: string
 	jsonLd?: Record<string, unknown>
+	noindex?: boolean
 	title?: string
 }
 
 const {
 	description = SITE.description,
 	jsonLd,
+	noindex = false,
 	title,
 } = Astro.props
 
@@ -26,6 +28,7 @@ const canonicalUrl = new URL(Astro.url.pathname, SITE.url).toString()
 		<meta content="width=device-width, initial-scale=1" name="viewport" />
 		<title>{fullTitle}</title>
 		<meta content={description} name="description" />
+		{noindex && <meta content="noindex" name="robots" />}
 		<link href={canonicalUrl} rel="canonical" />
 		<meta content={SITE.title} property="og:site_name" />
 		<meta content={fullTitle} property="og:title" />
@@ -85,7 +88,10 @@ const canonicalUrl = new URL(Astro.url.pathname, SITE.url).toString()
 			</div>
 		</header>
 
-		<main class="mx-auto w-full max-w-5xl flex-1 px-4 py-8" data-pagefind-body>
+		<main
+			class="mx-auto w-full max-w-5xl flex-1 px-4 py-8"
+			data-pagefind-body={noindex ? undefined : ''}
+		>
 			<slot />
 		</main>
 
