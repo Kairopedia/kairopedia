@@ -1,6 +1,6 @@
 # Kairopedia 开罗游戏百科
 
-一个持续更新、查询友好的中文开罗游戏（Kairosoft）百科。
+一个持续更新、数据结构化、查询友好的中文开罗游戏（Kairosoft）百科。
 
 🌐 https://kairopedia.com （建设中）
 
@@ -10,10 +10,17 @@
 
 | 目录 | 内容 | 许可证 |
 |---|---|---|
-| `apps/web`（及仓库根目录） | Astro 7 + React 19 网站应用、交互查询器与 UI 设计 | [AGPL-3.0](LICENSE) |
+| `apps/web`（及仓库根目录） | Astro 7 + React 19 网站应用、`cmdk` 命令检索、相性反查与极简 UI | [AGPL-3.0](LICENSE) |
 | `packages/schema` | `@kairopedia/schema`：Zod v4 数据模型与 JSON Schema 导出 | [MIT](packages/schema/LICENSE) |
-| `packages/data` | `@kairopedia/data`：客观、公开可收集的结构化游戏数据（JSON） | [CC BY-SA 4.0](packages/data/LICENSE) |
+| `packages/data` | `@kairopedia/data`：结构化游戏数据（JSON）与官方 App Store 图标 | [CC BY-SA 4.0](packages/data/LICENSE) |
 | `content/guides` | 原创攻略、新手指南与版本资讯（MDX） | [CC BY-NC-SA 4.0](content/guides/LICENSE) |
+| `docs` | 项目路线图、设计系统与开罗像素插画研究文档 | — |
+
+## 项目文档
+
+- [阶段进展与路线图](docs/roadmap.md) — 已完成里程碑、**下一步目标（精进开罗风像素插画与 1:1 复刻机制）**与后续规划
+- [视觉设计与开罗像素插画规范](docs/design-system.md) — 参考 `imi` 的极简设计体系与开罗等距像素画研究笔记
+- [数据架构与内容规范](docs/data-architecture.md) — 目录约定、官方图标同步机制与实测校验原则
 
 ## 本地开发
 
@@ -22,9 +29,9 @@
 ```sh
 pnpm install
 pnpm generate     # 从 Zod 模型生成 JSON Schema
-pnpm validate     # 校验全部 JSON 数据与跨文件引用
-pnpm dev          # 启动本地预览（http://localhost:4321）
-pnpm build        # 构建静态站点并生成 Pagefind 搜索索引
+pnpm validate     # 校验全部 JSON 数据、跨文件引用与图标文件
+pnpm dev          # 同步图标并启动本地预览（http://localhost:4321）
+pnpm build        # 同步图标、构建静态站点并生成 Pagefind 搜索索引
 pnpm typecheck    # 类型检查
 pnpm lint         # 代码规范与格式检查
 pnpm test         # 运行单元测试
@@ -32,4 +39,4 @@ pnpm test         # 运行单元测试
 
 ---
 
-Kairopedia 是玩家制作的非官方粉丝网站，与株式会社カイロソフト（Kairosoft Co., Ltd.）无关。游戏名称、图像等相关权利归其各自所有者所有。
+Kairopedia 是玩家制作的非官方粉丝网站，与株式会社カイロソフト（Kairosoft Co., Ltd.）无关。作品名称、官方图标等相关权利归其各自所有者所有，仅用于条目识别。
