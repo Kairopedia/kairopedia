@@ -1,26 +1,24 @@
-# Kairopedia 开罗游戏百科
+# Kairopedia Website
 
-一个持续更新、查询友好的中文开罗游戏（Kairosoft）百科。
+[Kairopedia 开罗游戏百科](https://kairopedia.com) 的网站应用源码（建设中）。
 
-🌐 https://kairopedia.com （建设中）
+## 仓库分工
 
-## 特点
+Kairopedia 采用三仓库分离架构：
 
-- **持续更新**：数据即代码，所有内容通过 Pull Request 更新
-- **查询友好**：组合、相性等数据做成可筛选、可搜索的交互工具
-- **数据可信**：每条数据都标注是否已验证以及来源
-- **多语言预留**：以简体中文为主，架构上预留繁中 / 日 / 英
+- **[Kairopedia/website](https://github.com/Kairopedia/website)**（本仓库）：网站应用、页面布局、交互查询工具与视觉设计（AGPL-3.0）
+- **[Kairopedia/data](https://github.com/Kairopedia/data)**：客观可收集的结构化游戏数据与 Schema（CC BY-SA 4.0 / 代码 MIT）
+- **[Kairopedia/guides](https://github.com/Kairopedia/guides)**：原创攻略、新手指南与版本资讯（CC BY-NC-SA 4.0）
 
 ## 技术栈
 
-- [Astro](https://astro.build) + [React](https://react.dev)
-- JSON 数据 + [Zod](https://zod.dev) Schema 校验
+- [Astro](https://astro.build) + [React 19](https://react.dev) + [Tailwind CSS v4](https://tailwindcss.com)
 - [Pagefind](https://pagefind.app) 静态全文搜索
-- pnpm monorepo，部署在 Cloudflare
+- 部署于 Cloudflare
 
-## 状态
+## 许可证
 
-🚧 项目初始化中，脚手架即将搭建。
+本仓库源码采用 [GNU Affero General Public License v3.0 (AGPL-3.0)](LICENSE) 协议开源。
 
 ---
 
