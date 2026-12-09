@@ -17,14 +17,33 @@
 		"$schema": {
 			"type": "string"
 		},
+		"accent": {
+			"default": "amber",
+			"type": "string",
+			"enum": [
+				"amber",
+				"emerald",
+				"rose",
+				"sky",
+				"violet"
+			]
+		},
+		"appStoreId": {
+			"type": "string",
+			"pattern": "^\\d+$"
+		},
 		"catalogTypes": {
 			"default": [],
 			"type": "array",
 			"items": {
 				"type": "string",
 				"enum": [
+					"character",
+					"dish",
 					"facility",
+					"furniture",
 					"genre",
+					"ingredient",
 					"item",
 					"job",
 					"research",
@@ -36,6 +55,10 @@
 		"hasCombos": {
 			"default": false,
 			"type": "boolean"
+		},
+		"icon": {
+			"type": "string",
+			"pattern": "^[\\w.-]+\\.(?:jpg|jpeg|png|webp)$"
 		},
 		"id": {
 			"type": "string",
@@ -84,6 +107,7 @@
 							"ps4",
 							"steam",
 							"switch",
+							"switch2",
 							"web",
 							"xbox"
 						]

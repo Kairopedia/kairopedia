@@ -22,18 +22,31 @@ export const platformSchema = z.enum([
 	'ps4',
 	'steam',
 	'switch',
+	'switch2',
 	'web',
 	'xbox',
 ])
 
 export const catalogTypeSchema = z.enum([
+	'character',
+	'dish',
 	'facility',
+	'furniture',
 	'genre',
+	'ingredient',
 	'item',
 	'job',
 	'research',
 	'staff',
 	'theme',
+])
+
+export const accentColorSchema = z.enum([
+	'amber',
+	'emerald',
+	'rose',
+	'sky',
+	'violet',
 ])
 
 export const verificationMetaSchema = z.object({
@@ -42,6 +55,7 @@ export const verificationMetaSchema = z.object({
 	verified: z.boolean().default(false),
 })
 
+export type AccentColor = z.infer<typeof accentColorSchema>
 export type CatalogType = z.infer<typeof catalogTypeSchema>
 export type LocalizedText = z.infer<typeof localizedTextSchema>
 export type Platform = z.infer<typeof platformSchema>

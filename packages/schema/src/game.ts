@@ -1,6 +1,7 @@
 import { z } from 'zod'
 
 import {
+	accentColorSchema,
 	catalogTypeSchema,
 	localizedTextSchema,
 	partialDateSchema,
@@ -18,8 +19,11 @@ export const releaseSchema = z.object({
 
 export const gameSchema = verificationMetaSchema.extend({
 	$schema: z.string().optional(),
+	accent: accentColorSchema.default('amber'),
+	appStoreId: z.string().regex(/^\d+$/, 'appStoreId must be numeric').optional(),
 	catalogTypes: z.array(catalogTypeSchema).default([]),
 	hasCombos: z.boolean().default(false),
+	icon: z.string().regex(/^[\w.-]+\.(?:jpg|jpeg|png|webp)$/, 'icon must be a local image filename').optional(),
 	id: slugSchema,
 	names: localizedTextSchema,
 	releases: z.array(releaseSchema).default([]),
