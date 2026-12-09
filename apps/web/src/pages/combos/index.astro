@@ -1,0 +1,97 @@
+---
+import { ArrowRightIcon, GameIcon } from '@/components/pixel-icons'
+import BaseLayout from '@/layouts/base-layout.astro'
+import { getAllGames, getGameIconUrl } from '@/lib/data'
+import { pickText } from '@/lib/i18n'
+
+const gamesWithCombos = (await getAllGames()).filter(bundle => bundle.combos !== null)
+---
+
+<BaseLayout
+	description="开罗游戏组合与相性查询工具入口，支持 2 元素搭配与 3 设施契合双向反查。"
+	title="开罗游戏组合查询"
+>
+	<header class="mb-8 flex items-end justify-between gap-4">
+		<div class="space-y-2">
+			<p class="font-pixel text-xs text-highlight-strong">◎ COMBO DICTIONARY</p>
+			<h1 class="
+				text-2xl font-medium tracking-tight text-foreground
+				sm:text-3xl
+			"
+			>相性辞典</h1>
+			<p class="text-sm text-muted-foreground">
+				选择一款作品进入双向组合反查器，支持点击任意要素筛出关联组合、评级筛选与表格视图切换。
+			</p>
+		</div>
+		<img
+			class="
+				hidden h-14 w-auto shrink-0 pixel-art
+				sm:block
+			"
+			alt=""
+			height={56}
+			src="/pixel/kairo-combo-books.png"
+			width={62}
+		/>
+	</header>
+
+	<ul class="divide-y divide-border border-y border-border">
+		{gamesWithCombos.map((bundle) => {
+			const comboCount = bundle.combos?.combos.length ?? 0
+			const greatCount = bundle.combos?.combos.filter(combo => combo.rating === 'great').length ?? 0
+			const title = pickText(bundle.game.names)
+			const iconUrl = getGameIconUrl(bundle.game)
+
+			return (
+				<li>
+					<a
+						class="
+							group flex items-center justify-between gap-4 py-4 no-underline transition-colors
+							hover:no-underline
+						"
+						href={`/games/${bundle.game.id}/combos`}
+					>
+						<div class="flex min-w-0 items-center gap-3.5">
+							<GameIcon
+								className="
+									size-12 transition-transform duration-150
+									group-hover:scale-[1.03]
+								"
+								alt={title}
+								src={iconUrl}
+							/>
+							<div class="min-w-0">
+								<h2 class="
+									text-base font-medium text-foreground transition-colors
+									group-hover:text-highlight-strong
+								"
+								>
+									{title}
+								</h2>
+								<p class="mt-0.5 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+									{bundle.game.names.ja && <span>{bundle.game.names.ja}</span>}
+									<span aria-hidden="true" class="text-muted-foreground/40">·</span>
+									<span class="font-mono tabular-nums">共 {comboCount} 条</span>
+									<span class="font-pixel text-[11px] text-highlight-strong">◎ 杰作 {greatCount}</span>
+								</p>
+							</div>
+						</div>
+
+						<span class="
+							inline-flex shrink-0 items-center gap-1 text-xs font-medium text-muted-foreground transition-colors
+							group-hover:text-highlight-strong
+						"
+						>
+							<span>反查</span>
+							<ArrowRightIcon className="
+								size-3.5 transition-transform
+								group-hover:translate-x-0.5
+							"
+							/>
+						</span>
+					</a>
+				</li>
+			)
+		})}
+	</ul>
+</BaseLayout>

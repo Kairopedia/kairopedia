@@ -1,15 +1,184 @@
+@import '@fontsource/silkscreen/400.css';
+@import '@fontsource/silkscreen/700.css';
+@import '@fontsource/fusion-pixel-12px-proportional-sc/400.css';
 @import 'tailwindcss';
 
+:root {
+	color-scheme: light;
+	--radius: 0.625rem;
+	--background: oklch(1 0 0);
+	--foreground: oklch(0.17 0.003 260);
+	--popover: oklch(1 0 0);
+	--popover-foreground: oklch(0.18 0.004 260);
+	--surface: oklch(0.99 0.002 90);
+	--muted: rgb(0 0 0 / 0.04);
+	--muted-foreground: oklch(0.45 0.004 260);
+	--border: rgb(0 0 0 / 0.08);
+	--input: rgb(0 0 0 / 0.1);
+	--ring: var(--foreground);
+
+	/* Warm Kairosoft honey-amber highlight calibrated to imi's restrained luminance & chroma */
+	--highlight-soft: oklch(0.855 0.082 74);
+	--highlight-brand: oklch(0.67 0.145 55);
+	--highlight-text: oklch(0.51 0.128 48);
+	--selection: oklch(0.92 0.042 82);
+}
+
+@theme inline {
+	--color-background: var(--background);
+	--color-foreground: var(--foreground);
+	--color-popover: var(--popover);
+	--color-popover-foreground: var(--popover-foreground);
+	--color-surface: var(--surface);
+	--color-muted: var(--muted);
+	--color-muted-foreground: var(--muted-foreground);
+	--color-border: var(--border);
+	--color-input: var(--input);
+	--color-ring: var(--ring);
+	--color-highlight-soft: var(--highlight-soft);
+	--color-highlight-brand: var(--highlight-brand);
+	--color-highlight-text: var(--highlight-text);
+	--color-selection: var(--selection);
+
+	--font-sans:
+		'Hanken Grotesk', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC',
+		'Microsoft YaHei', ui-sans-serif, system-ui, sans-serif;
+	--font-mono: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Monaco, Consolas, monospace;
+	--font-pixel: 'Fusion Pixel 12px Proportional SC', 'Silkscreen', ui-monospace, monospace;
+	--font-pixel-en: 'Silkscreen', 'Fusion Pixel 12px Proportional SC', ui-monospace, monospace;
+
+	/* Signature imi 1-2px tinted halo shadow + crisp image edge hairline */
+	--shadow-halo: 0 1px 2px 0 color-mix(in srgb, var(--highlight-soft) 36%, transparent);
+	--shadow-image-edge: 0 0 0 1px color-mix(in oklab, var(--foreground) 10%, transparent), var(--shadow-halo);
+}
+
+@utility text-highlight-strong {
+	color: var(--highlight-text);
+}
+
+@utility highlight-surface {
+	border: 1px solid color-mix(in oklab, var(--highlight-soft) 78%, transparent);
+	box-shadow: var(--shadow-halo);
+}
+
+@utility highlight-surface-hover {
+	transition:
+		border-color 150ms ease-out,
+		box-shadow 150ms ease-out;
+
+	&:hover {
+		border-color: var(--highlight-soft);
+		box-shadow: 0 1px 3px 0 color-mix(in srgb, var(--highlight-soft) 50%, transparent);
+	}
+}
+
+@utility pixel-art {
+	image-rendering: pixelated;
+	image-rendering: crisp-edges;
+}
+
+/* Signature imi pill-capped underline links */
+@utility text-link {
+	transition: color 150ms ease-out;
+	text-decoration: none;
+	color: var(--highlight-text);
+	--text-link-u-thickness: 2px;
+	--text-link-u-clear: 0.1em;
+	--text-link-u-r: calc(var(--text-link-u-thickness) / 2);
+	--text-link-underline: color-mix(in srgb, var(--highlight-soft) 72%, var(--background));
+	--text-link-underline-transparent: rgb(from var(--text-link-underline) r g b / 0);
+	padding: 0 0.02em calc(var(--text-link-u-thickness) + var(--text-link-u-clear));
+	margin: 0 -0.02em;
+	background-image:
+		radial-gradient(
+			circle closest-side at 50% 50%,
+			var(--text-link-underline) calc(100% - 0.5px),
+			var(--text-link-underline-transparent)
+		),
+		radial-gradient(
+			circle closest-side at 50% 50%,
+			var(--text-link-underline) calc(100% - 0.5px),
+			var(--text-link-underline-transparent)
+		),
+		linear-gradient(var(--text-link-underline), var(--text-link-underline));
+	background-size:
+		var(--text-link-u-thickness) var(--text-link-u-thickness),
+		var(--text-link-u-thickness) var(--text-link-u-thickness),
+		calc(100% - var(--text-link-u-thickness)) var(--text-link-u-thickness);
+	background-position:
+		0 calc(100% - var(--text-link-u-thickness)),
+		100% calc(100% - var(--text-link-u-thickness)),
+		var(--text-link-u-r) calc(100% - var(--text-link-u-thickness));
+	background-repeat: no-repeat;
+
+	&:hover {
+		--text-link-underline: var(--highlight-soft);
+	}
+}
+
+@utility text-link-muted {
+	transition: color 150ms ease-out;
+	text-decoration: none;
+	color: var(--muted-foreground);
+	--text-link-u-thickness: 2px;
+	--text-link-u-clear: 0.1em;
+	--text-link-u-r: calc(var(--text-link-u-thickness) / 2);
+	--text-link-underline: transparent;
+	--text-link-underline-transparent: rgb(from var(--text-link-underline) r g b / 0);
+	padding: 0 0.02em calc(var(--text-link-u-thickness) + var(--text-link-u-clear));
+	margin: 0 -0.02em;
+	background-image:
+		radial-gradient(
+			circle closest-side at 50% 50%,
+			var(--text-link-underline) calc(100% - 0.5px),
+			var(--text-link-underline-transparent)
+		),
+		radial-gradient(
+			circle closest-side at 50% 50%,
+			var(--text-link-underline) calc(100% - 0.5px),
+			var(--text-link-underline-transparent)
+		),
+		linear-gradient(var(--text-link-underline), var(--text-link-underline));
+	background-size:
+		var(--text-link-u-thickness) var(--text-link-u-thickness),
+		var(--text-link-u-thickness) var(--text-link-u-thickness),
+		calc(100% - var(--text-link-u-thickness)) var(--text-link-u-thickness);
+	background-position:
+		0 calc(100% - var(--text-link-u-thickness)),
+		100% calc(100% - var(--text-link-u-thickness)),
+		var(--text-link-u-r) calc(100% - var(--text-link-u-thickness));
+	background-repeat: no-repeat;
+
+	&:hover {
+		color: var(--highlight-text);
+		--text-link-underline: var(--highlight-soft);
+	}
+}
+
 @layer base {
-	:root {
-		color-scheme: light;
+	* {
+		@apply border-border outline-ring/50;
+		box-sizing: border-box;
+		-webkit-font-smoothing: antialiased;
+		-moz-osx-font-smoothing: grayscale;
+		text-rendering: optimizeLegibility;
+	}
+
+	:focus-visible {
+		outline: 2px solid var(--ring);
+		outline-offset: 2px;
 	}
 
 	body {
-		@apply bg-stone-50 text-stone-900 antialiased;
+		@apply bg-background font-sans text-[15px]/6 text-foreground;
 	}
 
-	a {
-		@apply text-amber-800 underline-offset-4 hover:underline;
+	::selection {
+		background: var(--selection);
+		color: var(--foreground);
+	}
+
+	code {
+		@apply rounded-sm border border-border bg-muted px-1.5 py-0.5 font-mono text-[0.85em] text-foreground;
 	}
 }

@@ -1,10 +1,10 @@
 ---
 import { getCollection } from 'astro:content'
 
-import { SearchBox } from '@/components/search-box'
+import { ArrowRightIcon, ArrowUpRightIcon, GameIcon } from '@/components/pixel-icons'
 import BaseLayout from '@/layouts/base-layout.astro'
-import { getAllGames } from '@/lib/data'
-import { pickText } from '@/lib/i18n'
+import { getAllGames, getGameIconUrl } from '@/lib/data'
+import { ACCENT_DOT, pickText, PLATFORM_LABELS } from '@/lib/i18n'
 import { formatDate } from '@/lib/site'
 
 const games = await getAllGames()
@@ -12,96 +12,353 @@ const guides = (await getCollection('guides', entry => !entry.data.draft))
 	.toSorted((a, b) => b.data.date.getTime() - a.data.date.getTime())
 const news = (await getCollection('news', entry => !entry.data.draft))
 	.toSorted((a, b) => b.data.date.getTime() - a.data.date.getTime())
+
+const totalItems = games.reduce(
+	(sum, bundle) => sum + Object.values(bundle.catalogs).reduce((acc, catalog) => acc + catalog.items.length, 0),
+	0,
+)
+const totalCombos = games.reduce((sum, bundle) => sum + (bundle.combos?.combos.length ?? 0), 0)
+
+const featuredCombos = games.flatMap((bundle) => {
+	const combos = bundle.combos?.combos ?? []
+	return combos
+		.filter(combo => combo.rating === 'great')
+		.slice(0, 2)
+		.map(combo => ({
+			bonus: pickText(combo.bonus),
+			gameIconUrl: getGameIconUrl(bundle.game),
+			gameId: bundle.game.id,
+			gameName: pickText(bundle.game.names),
+			id: `${bundle.game.id}:${combo.id}`,
+			items: combo.items.map((participant) => {
+				const found = bundle.catalogs[participant.type]?.items.find(item => item.id === participant.id)
+				return found ? pickText(found.names) : participant.id
+			}),
+			name: pickText(combo.name),
+		}))
+}).slice(0, 4)
 ---
 
 <BaseLayout>
-	<section class="
-		space-y-4 rounded-2xl border border-stone-200 bg-white p-6
-		sm:p-8
-	"
-	>
-		<p class="text-xs font-semibold tracking-wider text-amber-700 uppercase">Kairosoft Wiki</p>
-		<h1 class="text-3xl font-bold tracking-tight text-stone-900">Kairopedia 开罗游戏百科</h1>
-		<p class="max-w-2xl text-sm/relaxed text-stone-600">
-			持续更新、结构化、查询友好的中文开罗游戏图鉴、组合查询与原创攻略站。
-		</p>
-		<div class="pt-2">
-			<SearchBox client:load />
-		</div>
-	</section>
-
-	<section class="mt-10 space-y-4">
-		<div class="flex items-baseline justify-between">
-			<h2 class="text-xl font-bold text-stone-900">作品图鉴</h2>
-			<a class="text-sm font-medium" href="/games">查看全部 →</a>
-		</div>
+	<!-- Editorial Hero modeled on imi, accented with our original Kairosoft isometric diorama & subtle pixel micro-copy -->
+	<section class="space-y-6">
 		<div class="
-			grid gap-4
-			sm:grid-cols-2
-			lg:grid-cols-3
+			flex flex-col-reverse gap-5
+			sm:flex-row sm:items-end sm:justify-between sm:gap-8
 		"
 		>
-			{games.map(bundle => (
+			<div class="min-w-0 flex-1 space-y-3">
+				<div class="inline-flex items-center gap-2 font-pixel text-xs text-highlight-strong">
+					<span aria-hidden="true" class="size-1.5 rounded-full bg-highlight-brand" />
+					<span>KAIROPEDIA · 中文开罗游戏百科</span>
+				</div>
+
+				<h1 class="
+					text-2xl/tight font-medium tracking-tight text-foreground
+					sm:text-3xl
+				"
+				>
+					数据结构化、持续维护的开罗游戏图鉴与相性辞典。
+				</h1>
+
+				<p class="max-w-xl text-[15px]/7 text-muted-foreground">
+					告别过时的长表格。每条组合与词条均标注实测状态，支持 2 元素研发搭配、3 设施契合双向反查与联名新作追踪。
+				</p>
+			</div>
+
+			<!-- Original Kairosoft-style 2:1 isometric 2-story library island illustration -->
+			<div class="
+				shrink-0 self-start
+				sm:self-end
+			"
+			>
+				<img
+					class="
+						h-28 w-auto pixel-art
+						sm:h-32
+					"
+					alt="Kairopedia 像素百科小岛插图"
+					height={128}
+					src="/pixel/kairo-wiki-island.png"
+					width={142}
+				/>
+			</div>
+		</div>
+
+		<div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+			<div class="flex flex-wrap items-center gap-2">
 				<a
 					class="
-						block rounded-xl border border-stone-200 bg-white p-4 no-underline transition
-						hover:border-amber-500 hover:no-underline
+						group inline-flex items-center gap-2 rounded-full border border-border bg-muted/70 px-3.5 py-1.5
+						text-xs font-medium text-foreground no-underline transition-colors duration-150
+						hover:border-highlight-soft hover:text-highlight-strong hover:no-underline
 					"
-					href={`/games/${bundle.game.id}`}
+					href="/games"
 				>
-					<h3 class="font-semibold text-stone-900">{pickText(bundle.game.names)}</h3>
-					{bundle.game.names.ja && (
-						<p class="mt-0.5 text-xs text-stone-500">{bundle.game.names.ja}</p>
-					)}
-					{bundle.game.summary && (
-						<p class="mt-2 line-clamp-2 text-sm text-stone-600">
-							{pickText(bundle.game.summary)}
-						</p>
-					)}
+					<span aria-hidden="true" class="inline-flex items-center gap-1">
+						<span class="size-1.5 rounded-full bg-amber-500" />
+						<span class="size-1.5 rounded-full bg-rose-400" />
+						<span class="size-1.5 rounded-full bg-sky-500" />
+					</span>
+					<span>浏览全作品图鉴</span>
+					<ArrowRightIcon className="
+						size-3 text-muted-foreground transition-transform duration-150
+						group-hover:translate-x-0.5 group-hover:text-highlight-strong
+					"
+					/>
 				</a>
-			))}
+				<a
+					class="
+						group inline-flex items-center gap-1.5 rounded-full border border-border bg-background px-3.5 py-1.5
+						text-xs text-muted-foreground no-underline transition-colors duration-150
+						hover:border-highlight-soft hover:text-highlight-strong hover:no-underline
+					"
+					href="/combos"
+				>
+					<span class="font-pixel text-[11px] text-highlight-strong">◎</span>
+					<span>打开相性辞典</span>
+					<ArrowRightIcon className="
+						size-3 transition-transform duration-150
+						group-hover:translate-x-0.5 group-hover:text-highlight-strong
+					"
+					/>
+				</a>
+			</div>
+
+			<p class="font-mono text-xs text-muted-foreground tabular-nums">
+				<span class="font-pixel-en text-[11px] text-foreground">{String(games.length).padStart(2, '0')}</span>
+				{' 作品 · '}
+				<span class="font-pixel-en text-[11px] text-foreground">{String(totalItems).padStart(2, '0')}</span>
+				{' 词条 · '}
+				<span class="font-pixel-en text-[11px] text-foreground">{String(totalCombos).padStart(2, '0')}</span>
+				{' 相性'}
+			</p>
 		</div>
 	</section>
 
-	<section class="
-		mt-10 grid gap-8
-		md:grid-cols-2
-	"
-	>
-		<div class="space-y-3">
-			<div class="flex items-baseline justify-between">
-				<h2 class="text-xl font-bold text-stone-900">最新攻略</h2>
-				<a class="text-sm font-medium" href="/guides">全部攻略 →</a>
-			</div>
-			<ul class="space-y-2">
-				{guides.slice(0, 5).map(entry => (
-					<li class="rounded-xl border border-stone-200 bg-white p-4">
-						<a class="font-semibold text-stone-900" href={`/guides/${entry.id}`}>
-							{entry.data.title}
-						</a>
-						<p class="mt-1 text-xs text-stone-500">{formatDate(entry.data.date)}</p>
-						<p class="mt-1.5 text-sm text-stone-600">{entry.data.summary}</p>
-					</li>
-				))}
-			</ul>
+	<!-- Section 1: Featured Games (imi 3-card grid with REAL App Store icons!) -->
+	<section class="mt-16 space-y-4">
+		<div class="flex items-baseline justify-between gap-4">
+			<h2 class="text-base font-semibold text-foreground">重点收录作品</h2>
+			<a class="text-link text-sm" href="/games">
+				查看全部作品
+			</a>
 		</div>
 
-		<div class="space-y-3">
-			<div class="flex items-baseline justify-between">
-				<h2 class="text-xl font-bold text-stone-900">站点与新作资讯</h2>
-				<a class="text-sm font-medium" href="/news">全部资讯 →</a>
+		<ul class="
+			grid gap-3
+			sm:grid-cols-3
+		"
+		>
+			{games.map((bundle) => {
+				const iconUrl = getGameIconUrl(bundle.game)
+				const title = pickText(bundle.game.names)
+				const isNewRelease = bundle.game.tags.includes('new-release')
+				const comboCount = bundle.combos?.combos.length ?? 0
+
+				return (
+					<li class="min-w-0">
+						<article class="group flex h-full flex-col rounded-xl border highlight-surface-hover border-border bg-popover p-4">
+							<div class="flex items-start justify-between gap-2">
+								<a class="shrink-0" href={`/games/${bundle.game.id}`}>
+									<GameIcon
+										className="
+											size-12 transition-transform duration-150
+											group-hover:scale-[1.03]
+										"
+										alt={title}
+										src={iconUrl}
+									/>
+								</a>
+								<div class="flex items-center gap-1.5">
+									{isNewRelease && (
+										<span class="rounded-sm bg-highlight-soft/35 px-1.5 py-0.5 font-pixel-en text-[10px] text-highlight-strong">
+											NEW
+										</span>
+									)}
+									<a
+										class="
+											text-muted-foreground/70 transition-transform duration-150
+											group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-highlight-strong
+										"
+										aria-label={`查看 ${title}`}
+										href={`/games/${bundle.game.id}`}
+									>
+										<ArrowUpRightIcon className="size-3.5" />
+									</a>
+								</div>
+							</div>
+
+							<h3 class="mt-3 text-sm font-medium text-foreground">
+								<a
+									class="
+										text-foreground no-underline transition-colors
+										group-hover:text-highlight-strong
+										hover:no-underline
+									"
+									href={`/games/${bundle.game.id}`}
+								>
+									{title}
+								</a>
+							</h3>
+							{bundle.game.names.ja && (
+								<p class="mt-0.5 truncate text-xs text-muted-foreground">{bundle.game.names.ja}</p>
+							)}
+
+							{bundle.game.summary && (
+								<p class="mt-2 line-clamp-2 flex-1 text-xs/5 text-muted-foreground">
+									{pickText(bundle.game.summary)}
+								</p>
+							)}
+
+							<div class="mt-3.5 flex items-center justify-between gap-2 border-t border-border pt-2.5 text-xs">
+								<div class="flex items-center gap-1.5 truncate text-muted-foreground">
+									<span class={`
+										size-1.5 shrink-0 rounded-full
+										${ACCENT_DOT[bundle.game.accent]}
+									`}
+									/>
+									<span class="truncate font-mono text-[11px]">
+										{bundle.game.releases.slice(0, 2).map(r => PLATFORM_LABELS[r.platform]).join(' · ')}
+									</span>
+								</div>
+								{bundle.game.hasCombos && (
+									<a
+										class="
+											shrink-0 font-pixel text-[11px] text-highlight-strong no-underline
+											hover:underline
+										"
+										href={`/games/${bundle.game.id}/combos`}
+									>
+										◎ {comboCount}
+									</a>
+								)}
+							</div>
+						</article>
+					</li>
+				)
+			})}
+		</ul>
+	</section>
+
+	<!-- Section 2: Featured Combos (imi hairline index list with subtle pixel rating badges) -->
+	{featuredCombos.length > 0 && (
+		<section class="mt-16 space-y-4">
+			<div class="flex items-baseline justify-between gap-4">
+				<div class="inline-flex items-center gap-2">
+					<h2 class="text-base font-semibold text-foreground">杰作相性速查</h2>
+					<span class="font-pixel text-[11px] text-highlight-strong">◎ 杰作</span>
+				</div>
+				<a class="text-link text-sm" href="/combos">
+					全部相性辞典
+				</a>
 			</div>
-			<ul class="space-y-2">
-				{news.slice(0, 5).map(entry => (
-					<li class="rounded-xl border border-stone-200 bg-white p-4">
-						<a class="font-semibold text-stone-900" href={`/news/${entry.id}`}>
-							{entry.data.title}
+
+			<ul class="divide-y divide-border border-y border-border">
+				{featuredCombos.map(combo => (
+					<li>
+						<a
+							class="
+								group flex items-center justify-between gap-4 py-3.5 text-left no-underline transition-colors
+								hover:no-underline
+							"
+							href={`/games/${combo.gameId}/combos`}
+						>
+							<div class="flex min-w-0 items-center gap-3">
+								<GameIcon
+									alt={combo.gameName}
+									className="size-9 rounded-lg"
+									src={combo.gameIconUrl}
+								/>
+								<div class="min-w-0">
+									<div class="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+										<span class="
+											text-sm font-medium text-foreground transition-colors
+											group-hover:text-highlight-strong
+										"
+										>
+											{combo.items.join(' + ')}
+										</span>
+										{combo.name && (
+											<span class="text-xs text-muted-foreground">「{combo.name}」</span>
+										)}
+									</div>
+									<p class="mt-0.5 truncate text-xs text-muted-foreground">
+										{combo.gameName}
+										{combo.bonus ? ` · ${combo.bonus}` : ''}
+									</p>
+								</div>
+							</div>
+
+							<span class="shrink-0 rounded-full border border-highlight-soft bg-highlight-soft/25 px-2 py-0.5 font-pixel text-[11px] text-highlight-strong">
+								◎ 杰作
+							</span>
 						</a>
-						<p class="mt-1 text-xs text-stone-500">{formatDate(entry.data.date)}</p>
-						<p class="mt-1.5 text-sm text-stone-600">{entry.data.summary}</p>
 					</li>
 				))}
 			</ul>
+		</section>
+	)}
+
+	<!-- Section 3: Writing & Updates (exact imi PostIndexRow hairline list pattern) -->
+	<section class="mt-16 space-y-4">
+		<div class="flex items-baseline justify-between gap-4">
+			<h2 class="text-base font-semibold text-foreground">攻略与站点资讯</h2>
+			<div class="flex items-center gap-4 text-sm">
+				<a class="text-link" href="/guides">全部攻略</a>
+				<a class="text-link-muted" href="/news">全部资讯</a>
+			</div>
 		</div>
+
+		<ul class="divide-y divide-border border-y border-border">
+			{[
+				...guides.slice(0, 3).map(entry => ({
+					date: entry.data.date,
+					href: `/guides/${entry.id}`,
+					kind: '攻略',
+					summary: entry.data.summary,
+					title: entry.data.title,
+				})),
+				...news.slice(0, 3).map(entry => ({
+					date: entry.data.date,
+					href: `/news/${entry.id}`,
+					kind: '资讯',
+					summary: entry.data.summary,
+					title: entry.data.title,
+				})),
+			]
+				.toSorted((a, b) => b.date.getTime() - a.date.getTime())
+				.map(item => (
+					<li>
+						<a
+							class="
+								group flex flex-col gap-1 py-3.5 text-left no-underline transition-colors
+								hover:no-underline
+								sm:grid sm:grid-cols-[5.5rem_minmax(0,1fr)] sm:items-baseline sm:gap-x-4
+							"
+							href={item.href}
+						>
+							<span class="font-mono text-xs whitespace-nowrap text-muted-foreground tabular-nums">
+								{formatDate(item.date)}
+							</span>
+							<span class="min-w-0 space-y-1">
+								<span class="flex items-baseline justify-between gap-3">
+									<span class="
+										text-[15px] font-medium text-foreground transition-colors duration-150
+										group-hover:text-highlight-strong
+									"
+									>
+										{item.title}
+									</span>
+									<span class="shrink-0 font-pixel text-[10px] text-muted-foreground">
+										{item.kind}
+									</span>
+								</span>
+								<span class="block text-sm text-muted-foreground">{item.summary}</span>
+							</span>
+						</a>
+					</li>
+				))}
+		</ul>
 	</section>
 </BaseLayout>

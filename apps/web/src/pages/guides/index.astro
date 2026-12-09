@@ -9,17 +9,58 @@ const guides = (await getCollection('guides', entry => !entry.data.draft))
 ---
 
 <BaseLayout description="Kairopedia 开罗游戏原创攻略与新手指南。" title="开罗游戏攻略">
-	<h1 class="text-2xl font-bold text-stone-900">攻略与指南</h1>
-	<ul class="mt-6 space-y-3">
+	<header class="mb-8 flex items-end justify-between gap-4">
+		<div class="space-y-2">
+			<p class="font-pixel text-xs text-highlight-strong">GUIDES</p>
+			<h1 class="
+				text-2xl font-medium tracking-tight text-foreground
+				sm:text-3xl
+			"
+			>原创攻略</h1>
+			<p class="text-sm text-muted-foreground">
+				原创入门思路、流程避坑与进阶心得（CC BY-NC-SA 4.0）。
+			</p>
+		</div>
+		<img
+			class="
+				hidden h-14 w-auto shrink-0 pixel-art
+				sm:block
+			"
+			alt=""
+			height={56}
+			src="/pixel/kairo-dev-desk.png"
+			width={62}
+		/>
+	</header>
+
+	<ul class="divide-y divide-border border-y border-border">
 		{guides.map(entry => (
-			<li class="rounded-xl border border-stone-200 bg-white p-5">
-				<a class="text-lg font-semibold text-stone-900" href={`/guides/${entry.id}`}>
-					{entry.data.title}
+			<li>
+				<a
+					class="
+						group flex flex-col gap-1 py-4 text-left no-underline transition-colors
+						hover:no-underline
+						sm:grid sm:grid-cols-[5.5rem_minmax(0,1fr)] sm:items-baseline sm:gap-x-4
+					"
+					href={`/guides/${entry.id}`}
+				>
+					<span class="font-mono text-xs whitespace-nowrap text-muted-foreground tabular-nums">
+						{formatDate(entry.data.date)}
+					</span>
+					<span class="min-w-0 space-y-1">
+						<span class="flex flex-wrap items-baseline justify-between gap-2">
+							<span class="
+								text-base font-medium text-foreground transition-colors
+								group-hover:text-highlight-strong
+							"
+							>
+								{entry.data.title}
+							</span>
+							<span class="font-mono text-xs text-muted-foreground">{entry.data.game}</span>
+						</span>
+						<span class="block text-sm text-muted-foreground">{entry.data.summary}</span>
+					</span>
 				</a>
-				<p class="mt-1 text-xs text-stone-500">
-					{formatDate(entry.data.date)} · 游戏：{entry.data.game}
-				</p>
-				<p class="mt-2 text-sm text-stone-600">{entry.data.summary}</p>
 			</li>
 		))}
 	</ul>

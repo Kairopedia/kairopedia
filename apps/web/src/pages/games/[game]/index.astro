@@ -4,9 +4,10 @@ import type { GetStaticPaths } from 'astro'
 
 import { getCollection } from 'astro:content'
 
+import { ArrowRightIcon, GameIcon } from '@/components/pixel-icons'
 import BaseLayout from '@/layouts/base-layout.astro'
-import { getAllGames } from '@/lib/data'
-import { CATALOG_TYPE_LABELS, pickText, PLATFORM_LABELS } from '@/lib/i18n'
+import { getAllGames, getGameIconUrl } from '@/lib/data'
+import { CATALOG_TYPE_LABELS, formatTag, pickText, PLATFORM_LABELS } from '@/lib/i18n'
 import { formatDate, SITE } from '@/lib/site'
 
 export const getStaticPaths = (async () => {
@@ -27,6 +28,7 @@ const relatedGuides = (await getCollection(
 
 const title = pickText(game.names)
 const summary = pickText(game.summary) || `${title} 攻略、图鉴与数据整理。`
+const iconUrl = getGameIconUrl(game)
 
 const jsonLd = {
 	'@context': 'https://schema.org',
@@ -44,54 +46,81 @@ const jsonLd = {
 ---
 
 <BaseLayout description={summary} jsonLd={jsonLd} title={`${title} 攻略百科`}>
-	<nav class="mb-4 text-xs text-stone-500">
-		<a href="/games">作品图鉴</a> / <span>{title}</span>
+	<nav class="mb-6 flex items-center gap-1.5 text-sm text-muted-foreground">
+		<a class="text-link-muted" href="/games">作品图鉴</a>
+		<span aria-hidden="true" class="text-muted-foreground/40">/</span>
+		<span class="text-foreground">{title}</span>
 	</nav>
 
-	<header class="rounded-2xl border border-stone-200 bg-white p-6">
-		<div class="flex flex-wrap items-start justify-between gap-4">
-			<div>
-				<h1 class="text-2xl font-bold text-stone-900">{title}</h1>
-				<p class="mt-1 text-sm text-stone-500">
-					{[game.names.ja, game.names.en].filter(Boolean).join(' · ')}
-				</p>
+	<header class="space-y-5 border-b border-border pb-8">
+		<div class="
+			flex flex-col gap-5
+			sm:flex-row sm:items-start
+		"
+		>
+			<GameIcon alt={title} className="size-20 rounded-2xl" src={iconUrl} />
+
+			<div class="min-w-0 flex-1 space-y-2.5">
+				<div class="flex flex-wrap items-start justify-between gap-3">
+					<div>
+						<h1 class="
+							text-2xl font-medium tracking-tight text-foreground
+							sm:text-3xl
+						"
+						>{title}</h1>
+						<p class="mt-0.5 text-xs text-muted-foreground">
+							{[game.names.ja, game.names.en].filter(Boolean).join(' · ')}
+						</p>
+					</div>
+
+					{combos && (
+						<a
+							class="
+								group inline-flex items-center gap-1.5 rounded-full border border-highlight-soft bg-highlight-soft/25 px-3.5 py-1.5
+								text-xs font-medium text-highlight-strong no-underline transition-colors
+								hover:bg-highlight-soft/40 hover:no-underline
+							"
+							href={`/games/${game.id}/combos`}
+						>
+							<span class="font-pixel text-[11px]">◎</span>
+							<span>相性辞典 ({combos.combos.length})</span>
+							<ArrowRightIcon className="
+								size-3 transition-transform
+								group-hover:translate-x-0.5
+							"
+							/>
+						</a>
+					)}
+				</div>
+
+				{game.summary && <p class="text-sm/6 text-muted-foreground">{summary}</p>}
+
+				<div class="flex flex-wrap gap-1.5 pt-1">
+					{game.releases.map(release => (
+						<span class="rounded-md bg-muted px-2 py-0.5 font-mono text-xs text-foreground/85">
+							{PLATFORM_LABELS[release.platform]}
+							{release.date ? ` · ${release.date}` : ''}
+						</span>
+					))}
+					{game.tags.map(tag => (
+						<span class="rounded-md border border-border px-2 py-0.5 text-xs text-muted-foreground">
+							{formatTag(tag)}
+						</span>
+					))}
+				</div>
 			</div>
-			{combos && (
-				<a
-					class="
-						rounded-xl bg-amber-700 px-4 py-2 text-sm font-medium text-white no-underline
-						hover:bg-amber-800 hover:no-underline
-					"
-					href={`/games/${game.id}/combos`}
-				>
-					打开组合查询器 ({combos.combos.length})
-				</a>
-			)}
 		</div>
 
-		{game.summary && <p class="mt-4 text-sm/relaxed text-stone-700">{summary}</p>}
-
-		{game.releases.length > 0 && (
-			<div class="mt-4 flex flex-wrap gap-2">
-				{game.releases.map(release => (
-					<span class="rounded-md bg-stone-100 px-2.5 py-1 text-xs text-stone-700">
-						{PLATFORM_LABELS[release.platform]}
-						{release.date ? ` (${release.date})` : ''}
-					</span>
-				))}
-			</div>
-		)}
-
 		{!game.verified && (
-			<p class="mt-4 rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-900">
+			<p class="rounded-xl border border-border bg-muted/40 px-4 py-2.5 text-xs text-muted-foreground">
 				数据状态：待实测验证{game.source ? `（${game.source}）` : ''}
 			</p>
 		)}
 	</header>
 
 	{Object.keys(catalogs).length > 0 && (
-		<section class="mt-8 space-y-4">
-			<h2 class="text-xl font-bold text-stone-900">已收录数据分类</h2>
+		<section class="mt-10 space-y-4">
+			<h2 class="text-base font-semibold text-foreground">已收录数据分类</h2>
 			<div class="
 				grid gap-4
 				sm:grid-cols-2
@@ -103,17 +132,20 @@ const jsonLd = {
 						return null
 					}
 					return (
-						<div class="rounded-xl border border-stone-200 bg-white p-4">
-							<h3 class="font-semibold text-stone-900">
-								{CATALOG_TYPE_LABELS[type]}
-								<span class="ml-2 text-xs font-normal text-stone-500">
-									{catalog.items.length} 项
+						<div class="rounded-xl border border-border bg-popover p-4 shadow-halo">
+							<div class="flex items-baseline justify-between gap-2">
+								<h3 class="text-sm font-medium text-foreground">{CATALOG_TYPE_LABELS[type]}</h3>
+								<span class="font-mono text-xs text-muted-foreground tabular-nums">
+									{catalog.items.length} 条
 								</span>
-							</h3>
+							</div>
 							<ul class="mt-3 flex flex-wrap gap-1.5">
 								{catalog.items.map(item => (
-									<li class="rounded-md bg-stone-100 px-2 py-0.5 text-xs text-stone-700">
+									<li class="rounded-md border border-border bg-muted/45 px-2 py-0.5 text-xs text-foreground">
 										{pickText(item.names)}
+										{item.category && (
+											<span class="ml-1 text-[11px] text-muted-foreground">· {item.category}</span>
+										)}
 									</li>
 								))}
 							</ul>
@@ -125,16 +157,33 @@ const jsonLd = {
 	)}
 
 	{relatedGuides.length > 0 && (
-		<section class="mt-8 space-y-3">
-			<h2 class="text-xl font-bold text-stone-900">相关攻略</h2>
-			<ul class="space-y-2">
+		<section class="mt-12 space-y-4">
+			<h2 class="text-base font-semibold text-foreground">相关攻略</h2>
+			<ul class="divide-y divide-border border-y border-border">
 				{relatedGuides.map(entry => (
-					<li class="rounded-xl border border-stone-200 bg-white p-4">
-						<a class="font-semibold text-stone-900" href={`/guides/${entry.id}`}>
-							{entry.data.title}
+					<li>
+						<a
+							class="
+								group flex flex-col gap-1 py-3.5 text-left no-underline transition-colors
+								hover:no-underline
+								sm:grid sm:grid-cols-[5.5rem_minmax(0,1fr)] sm:items-baseline sm:gap-x-4
+							"
+							href={`/guides/${entry.id}`}
+						>
+							<span class="font-mono text-xs whitespace-nowrap text-muted-foreground tabular-nums">
+								{formatDate(entry.data.date)}
+							</span>
+							<span class="min-w-0 space-y-1">
+								<span class="
+									block text-[15px] font-medium text-foreground transition-colors
+									group-hover:text-highlight-strong
+								"
+								>
+									{entry.data.title}
+								</span>
+								<span class="block text-sm text-muted-foreground">{entry.data.summary}</span>
+							</span>
 						</a>
-						<p class="mt-1 text-xs text-stone-500">{formatDate(entry.data.date)}</p>
-						<p class="mt-1.5 text-sm text-stone-600">{entry.data.summary}</p>
 					</li>
 				))}
 			</ul>

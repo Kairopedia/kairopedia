@@ -9,15 +9,43 @@ const news = (await getCollection('news', entry => !entry.data.draft))
 ---
 
 <BaseLayout description="开罗游戏新作发布、移植消息与 Kairopedia 站点动态。" title="资讯">
-	<h1 class="text-2xl font-bold text-stone-900">资讯</h1>
-	<ul class="mt-6 space-y-3">
+	<header class="mb-8 space-y-2">
+		<p class="font-pixel text-xs text-highlight-strong">NEWS</p>
+		<h1 class="
+			text-2xl font-medium tracking-tight text-foreground
+			sm:text-3xl
+		"
+		>站点与新作资讯</h1>
+		<p class="text-sm text-muted-foreground">
+			跟踪开罗新作发售、多平台移植消息与 Kairopedia 更新日志。
+		</p>
+	</header>
+
+	<ul class="divide-y divide-border border-y border-border">
 		{news.map(entry => (
-			<li class="rounded-xl border border-stone-200 bg-white p-5">
-				<a class="text-lg font-semibold text-stone-900" href={`/news/${entry.id}`}>
-					{entry.data.title}
+			<li>
+				<a
+					class="
+						group flex flex-col gap-1 py-4 text-left no-underline transition-colors
+						hover:no-underline
+						sm:grid sm:grid-cols-[5.5rem_minmax(0,1fr)] sm:items-baseline sm:gap-x-4
+					"
+					href={`/news/${entry.id}`}
+				>
+					<span class="font-mono text-xs whitespace-nowrap text-muted-foreground tabular-nums">
+						{formatDate(entry.data.date)}
+					</span>
+					<span class="min-w-0 space-y-1">
+						<span class="
+							block text-base font-medium text-foreground transition-colors
+							group-hover:text-highlight-strong
+						"
+						>
+							{entry.data.title}
+						</span>
+						<span class="block text-sm text-muted-foreground">{entry.data.summary}</span>
+					</span>
 				</a>
-				<p class="mt-1 text-xs text-stone-500">{formatDate(entry.data.date)}</p>
-				<p class="mt-2 text-sm text-stone-600">{entry.data.summary}</p>
 			</li>
 		))}
 	</ul>

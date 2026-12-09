@@ -19,25 +19,31 @@ const { Content } = await render(entry)
 ---
 
 <BaseLayout description={entry.data.summary} title={entry.data.title}>
-	<nav class="mb-4 text-xs text-stone-500">
-		<a href="/guides">攻略</a> / <a href={`/games/${entry.data.game}`}>{entry.data.game}</a>
+	<nav class="mb-6 flex items-center gap-1.5 text-sm text-muted-foreground">
+		<a class="text-link-muted" href="/guides">原创攻略</a>
+		<span aria-hidden="true" class="text-muted-foreground/40">/</span>
+		<a class="text-link-muted" href={`/games/${entry.data.game}`}>{entry.data.game}</a>
 	</nav>
 
-	<article class="
-		rounded-2xl border border-stone-200 bg-white p-6
-		sm:p-8
-	"
-	>
-		<header class="border-b border-stone-200 pb-4">
-			<h1 class="text-2xl font-bold text-stone-900">{entry.data.title}</h1>
-			<p class="mt-2 text-xs text-stone-500">
+	<article class="space-y-8">
+		<header class="space-y-2 border-b border-border pb-6">
+			<h1 class="
+				text-2xl/snug font-medium tracking-tight text-foreground
+				sm:text-3xl
+			"
+			>
+				{entry.data.title}
+			</h1>
+			<p class="font-mono text-xs text-muted-foreground tabular-nums">
 				发布于 {formatDate(entry.data.date)}
 				{entry.data.updated ? ` · 更新于 ${formatDate(entry.data.updated)}` : ''}
 			</p>
 		</header>
 		<div class="
-			mt-6 space-y-4 text-sm/relaxed text-stone-800
-			[&_h2]:mt-6 [&_h2]:text-lg [&_h2]:font-bold
+			space-y-4 text-[15px]/7 text-foreground/90
+			[&_a]:text-link
+			[&_blockquote]:rounded-xl [&_blockquote]:border [&_blockquote]:border-border [&_blockquote]:bg-muted/35 [&_blockquote]:px-4 [&_blockquote]:py-3 [&_blockquote]:text-sm [&_blockquote]:text-muted-foreground
+			[&_h2]:mt-8 [&_h2]:text-lg [&_h2]:font-semibold [&_h2]:text-foreground
 			[&_ol]:list-decimal [&_ol]:space-y-1.5 [&_ol]:pl-5
 			[&_ul]:list-disc [&_ul]:space-y-1.5 [&_ul]:pl-5
 		"

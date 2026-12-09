@@ -1,11 +1,12 @@
 ---
 import type { GetStaticPaths } from 'astro'
 
-import type { ComboEntryView } from '@/components/combo-finder'
+import type { ComboEntryView, ComboItemRefView, ElementGroupView } from '@/components/combo-finder'
 
 import { ComboFinder } from '@/components/combo-finder'
+import { GameIcon } from '@/components/pixel-icons'
 import BaseLayout from '@/layouts/base-layout.astro'
-import { getAllGames } from '@/lib/data'
+import { getAllGames, getGameIconUrl } from '@/lib/data'
 import { CATALOG_TYPE_LABELS, pickText } from '@/lib/i18n'
 
 export const getStaticPaths = (async () => {
@@ -22,43 +23,94 @@ const { bundle } = Astro.props
 const { catalogs, combos, game } = bundle
 
 const gameName = pickText(game.names)
+const iconUrl = getGameIconUrl(game)
+const elementMap = new Map<string, Map<string, ComboItemRefView>>()
 
 const comboViews: ComboEntryView[] = (combos?.combos ?? []).map((combo) => {
-	const items = combo.items.map((participant) => {
+	const items: ComboItemRefView[] = combo.items.map((participant) => {
 		const found = catalogs[participant.type]?.items.find(item => item.id === participant.id)
-		return {
+		const refView: ComboItemRefView = {
 			id: participant.id,
+			key: `${participant.type}:${participant.id}`,
 			label: found ? pickText(found.names) : participant.id,
 			type: participant.type,
 			typeLabel: CATALOG_TYPE_LABELS[participant.type],
 		}
+		let group = elementMap.get(participant.type)
+		if (!group) {
+			group = new Map<string, ComboItemRefView>()
+			elementMap.set(participant.type, group)
+		}
+		group.set(refView.key, refView)
+		return refView
 	})
+
 	return {
 		bonus: pickText(combo.bonus),
 		id: combo.id,
 		items,
-		name: pickText(combo.name) || items.map(item => item.label).join(' + '),
+		name: pickText(combo.name),
 		rating: combo.rating,
 		source: combo.source,
 		verified: combo.verified,
 	}
 })
+
+const elementGroups: ElementGroupView[] = [...elementMap.entries()].map(([type, itemsMap]) => {
+	const items = [...itemsMap.values()]
+	return {
+		items,
+		type,
+		typeLabel: items[0]?.typeLabel ?? type,
+	}
+})
 ---
 
 <BaseLayout
-	description={`${gameName} 全组合与相性查询表，支持关键词与评价等级筛选。`}
+	description={`${gameName} 全组合与相性查询表，支持关键词、评价等级筛选与元素双向反查。`}
 	title={`${gameName} 全组合表`}
 >
-	<nav class="mb-4 text-xs text-stone-500">
-		<a href="/games">作品图鉴</a> / <a href={`/games/${game.id}`}>{gameName}</a> / <span>组合查询</span>
+	<nav class="mb-6 flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground">
+		<a class="text-link-muted" href="/games">作品图鉴</a>
+		<span aria-hidden="true" class="text-muted-foreground/40">/</span>
+		<a class="text-link-muted" href={`/games/${game.id}`}>{gameName}</a>
+		<span aria-hidden="true" class="text-muted-foreground/40">/</span>
+		<span class="text-foreground">相性辞典</span>
 	</nav>
 
-	<header class="mb-6">
-		<h1 class="text-2xl font-bold text-stone-900">{gameName} 组合查询</h1>
-		<p class="mt-1 text-sm text-stone-600">
-			按评价等级或关键词快速筛选组合，每条数据均标注验证状态与来源。
-		</p>
+	<header class="mb-8 flex items-end justify-between gap-4">
+		<div class="flex items-start gap-3.5">
+			<GameIcon alt={gameName} className="size-12" src={iconUrl} />
+			<div class="space-y-1">
+				<p class="font-pixel text-xs text-highlight-strong">◎ COMBOS</p>
+				<h1 class="
+					text-2xl font-medium tracking-tight text-foreground
+					sm:text-3xl
+				"
+				>
+					{gameName} 相性辞典
+				</h1>
+				<p class="text-sm text-muted-foreground">
+					点击任意元素即可双向反查包含它的全部组合，支持卡片 / 表格切换，并标注实测状态。
+				</p>
+			</div>
+		</div>
+		<img
+			class="
+				hidden h-12 w-auto shrink-0 pixel-art
+				sm:block
+			"
+			alt=""
+			height={48}
+			src="/pixel/kairo-combo-books.png"
+			width={53}
+		/>
 	</header>
 
-	<ComboFinder combos={comboViews} gameName={gameName} client:load />
+	<ComboFinder
+		combos={comboViews}
+		elementGroups={elementGroups}
+		gameName={gameName}
+		client:load
+	/>
 </BaseLayout>
