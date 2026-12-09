@@ -1,0 +1,132 @@
+{
+	"$schema": "https://json-schema.org/draft/2020-12/schema",
+	"type": "object",
+	"properties": {
+		"$schema": {
+			"type": "string"
+		},
+		"combos": {
+			"type": "array",
+			"items": {
+				"type": "object",
+				"properties": {
+					"note": {
+						"type": "string",
+						"minLength": 1
+					},
+					"source": {
+						"type": "string",
+						"minLength": 1
+					},
+					"verified": {
+						"default": false,
+						"type": "boolean"
+					},
+					"bonus": {
+						"type": "object",
+						"properties": {
+							"en": {
+								"type": "string",
+								"minLength": 1
+							},
+							"ja": {
+								"type": "string",
+								"minLength": 1
+							},
+							"zh-Hans": {
+								"type": "string",
+								"minLength": 1
+							},
+							"zh-Hant": {
+								"type": "string",
+								"minLength": 1
+							}
+						},
+						"required": [
+							"zh-Hans"
+						]
+					},
+					"id": {
+						"type": "string",
+						"pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+					},
+					"items": {
+						"minItems": 2,
+						"type": "array",
+						"items": {
+							"type": "object",
+							"properties": {
+								"id": {
+									"type": "string",
+									"pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+								},
+								"type": {
+									"type": "string",
+									"enum": [
+										"facility",
+										"genre",
+										"item",
+										"job",
+										"research",
+										"staff",
+										"theme"
+									]
+								}
+							},
+							"required": [
+								"id",
+								"type"
+							]
+						}
+					},
+					"name": {
+						"type": "object",
+						"properties": {
+							"en": {
+								"type": "string",
+								"minLength": 1
+							},
+							"ja": {
+								"type": "string",
+								"minLength": 1
+							},
+							"zh-Hans": {
+								"type": "string",
+								"minLength": 1
+							},
+							"zh-Hant": {
+								"type": "string",
+								"minLength": 1
+							}
+						},
+						"required": [
+							"zh-Hans"
+						]
+					},
+					"rating": {
+						"type": "string",
+						"enum": [
+							"great",
+							"good",
+							"normal",
+							"bad"
+						]
+					}
+				},
+				"required": [
+					"id",
+					"items",
+					"rating"
+				]
+			}
+		},
+		"game": {
+			"type": "string",
+			"pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+		}
+	},
+	"required": [
+		"combos",
+		"game"
+	]
+}

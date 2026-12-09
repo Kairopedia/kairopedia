@@ -1,0 +1,155 @@
+{
+	"$schema": "https://json-schema.org/draft/2020-12/schema",
+	"type": "object",
+	"properties": {
+		"$schema": {
+			"type": "string"
+		},
+		"game": {
+			"type": "string",
+			"pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+		},
+		"items": {
+			"type": "array",
+			"items": {
+				"type": "object",
+				"properties": {
+					"note": {
+						"type": "string",
+						"minLength": 1
+					},
+					"source": {
+						"type": "string",
+						"minLength": 1
+					},
+					"verified": {
+						"default": false,
+						"type": "boolean"
+					},
+					"category": {
+						"type": "string",
+						"minLength": 1
+					},
+					"description": {
+						"type": "object",
+						"properties": {
+							"en": {
+								"type": "string",
+								"minLength": 1
+							},
+							"ja": {
+								"type": "string",
+								"minLength": 1
+							},
+							"zh-Hans": {
+								"type": "string",
+								"minLength": 1
+							},
+							"zh-Hant": {
+								"type": "string",
+								"minLength": 1
+							}
+						},
+						"required": [
+							"zh-Hans"
+						]
+					},
+					"id": {
+						"type": "string",
+						"pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+					},
+					"names": {
+						"type": "object",
+						"properties": {
+							"en": {
+								"type": "string",
+								"minLength": 1
+							},
+							"ja": {
+								"type": "string",
+								"minLength": 1
+							},
+							"zh-Hans": {
+								"type": "string",
+								"minLength": 1
+							},
+							"zh-Hant": {
+								"type": "string",
+								"minLength": 1
+							}
+						},
+						"required": [
+							"zh-Hans"
+						]
+					},
+					"stats": {
+						"type": "object",
+						"propertyNames": {
+							"type": "string"
+						},
+						"additionalProperties": {
+							"type": [
+								"boolean",
+								"number",
+								"string"
+							]
+						}
+					},
+					"tags": {
+						"default": [],
+						"type": "array",
+						"items": {
+							"type": "string",
+							"pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+						}
+					},
+					"unlock": {
+						"type": "object",
+						"properties": {
+							"en": {
+								"type": "string",
+								"minLength": 1
+							},
+							"ja": {
+								"type": "string",
+								"minLength": 1
+							},
+							"zh-Hans": {
+								"type": "string",
+								"minLength": 1
+							},
+							"zh-Hant": {
+								"type": "string",
+								"minLength": 1
+							}
+						},
+						"required": [
+							"zh-Hans"
+						]
+					}
+				},
+				"required": [
+					"id",
+					"names"
+				]
+			}
+		},
+		"type": {
+			"type": "string",
+			"enum": [
+				"facility",
+				"genre",
+				"item",
+				"job",
+				"research",
+				"staff",
+				"theme"
+			]
+		}
+	},
+	"required": [
+		"game",
+		"items",
+		"type"
+	]
+}

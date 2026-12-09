@@ -1,0 +1,142 @@
+{
+	"$schema": "https://json-schema.org/draft/2020-12/schema",
+	"type": "object",
+	"properties": {
+		"note": {
+			"type": "string",
+			"minLength": 1
+		},
+		"source": {
+			"type": "string",
+			"minLength": 1
+		},
+		"verified": {
+			"default": false,
+			"type": "boolean"
+		},
+		"$schema": {
+			"type": "string"
+		},
+		"catalogTypes": {
+			"default": [],
+			"type": "array",
+			"items": {
+				"type": "string",
+				"enum": [
+					"facility",
+					"genre",
+					"item",
+					"job",
+					"research",
+					"staff",
+					"theme"
+				]
+			}
+		},
+		"hasCombos": {
+			"default": false,
+			"type": "boolean"
+		},
+		"id": {
+			"type": "string",
+			"pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+		},
+		"names": {
+			"type": "object",
+			"properties": {
+				"en": {
+					"type": "string",
+					"minLength": 1
+				},
+				"ja": {
+					"type": "string",
+					"minLength": 1
+				},
+				"zh-Hans": {
+					"type": "string",
+					"minLength": 1
+				},
+				"zh-Hant": {
+					"type": "string",
+					"minLength": 1
+				}
+			},
+			"required": [
+				"zh-Hans"
+			]
+		},
+		"releases": {
+			"default": [],
+			"type": "array",
+			"items": {
+				"type": "object",
+				"properties": {
+					"date": {
+						"type": "string",
+						"pattern": "^\\d{4}(?:-\\d{2}(?:-\\d{2})?)?$"
+					},
+					"platform": {
+						"type": "string",
+						"enum": [
+							"android",
+							"ios",
+							"mobile-jp",
+							"ps4",
+							"steam",
+							"switch",
+							"web",
+							"xbox"
+						]
+					},
+					"region": {
+						"type": "string",
+						"minLength": 1
+					},
+					"url": {
+						"type": "string",
+						"format": "uri"
+					}
+				},
+				"required": [
+					"platform"
+				]
+			}
+		},
+		"summary": {
+			"type": "object",
+			"properties": {
+				"en": {
+					"type": "string",
+					"minLength": 1
+				},
+				"ja": {
+					"type": "string",
+					"minLength": 1
+				},
+				"zh-Hans": {
+					"type": "string",
+					"minLength": 1
+				},
+				"zh-Hant": {
+					"type": "string",
+					"minLength": 1
+				}
+			},
+			"required": [
+				"zh-Hans"
+			]
+		},
+		"tags": {
+			"default": [],
+			"type": "array",
+			"items": {
+				"type": "string",
+				"pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+			}
+		}
+	},
+	"required": [
+		"id",
+		"names"
+	]
+}
