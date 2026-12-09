@@ -8,6 +8,8 @@
 		"prepare": "astro sync",
 		"dev": "astro dev",
 		"build": "astro build && pagefind --site dist",
+		"deploy": "wrangler deploy",
+		"deploy:preview": "wrangler versions upload",
 		"preview": "astro preview",
 		"typecheck": "astro check",
 		"lint": "eslint"
@@ -36,6 +38,7 @@
 		"pagefind": "catalog:astro",
 		"remark-cjk-friendly": "catalog:astro",
 		"remark-cjk-friendly-gfm-strikethrough": "catalog:astro",
-		"typescript": "catalog:devtool"
+		"typescript": "catalog:devtool",
+		"wrangler": "catalog:devtool"
 	}
 }

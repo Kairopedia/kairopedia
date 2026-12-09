@@ -14,6 +14,7 @@
 		"generate": "turbo run generate",
 		"validate": "turbo run validate",
 		"build": "turbo run build",
+		"deploy": "pnpm --filter @kairopedia/web run build && pnpm --filter @kairopedia/web run deploy",
 		"typecheck": "tsc --noEmit && turbo run typecheck",
 		"lint": "eslint && turbo run lint",
 		"lint:fix": "eslint --fix && turbo run lint -- --fix",
