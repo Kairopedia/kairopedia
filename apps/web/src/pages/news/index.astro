@@ -1,0 +1,24 @@
+---
+import { getCollection } from 'astro:content'
+
+import BaseLayout from '@/layouts/base-layout.astro'
+import { formatDate } from '@/lib/site'
+
+const news = (await getCollection('news', entry => !entry.data.draft))
+	.toSorted((a, b) => b.data.date.getTime() - a.data.date.getTime())
+---
+
+<BaseLayout description="开罗游戏新作发布、移植消息与 Kairopedia 站点动态。" title="资讯">
+	<h1 class="text-2xl font-bold text-stone-900">资讯</h1>
+	<ul class="mt-6 space-y-3">
+		{news.map(entry => (
+			<li class="rounded-xl border border-stone-200 bg-white p-5">
+				<a class="text-lg font-semibold text-stone-900" href={`/news/${entry.id}`}>
+					{entry.data.title}
+				</a>
+				<p class="mt-1 text-xs text-stone-500">{formatDate(entry.data.date)}</p>
+				<p class="mt-2 text-sm text-stone-600">{entry.data.summary}</p>
+			</li>
+		))}
+	</ul>
+</BaseLayout>

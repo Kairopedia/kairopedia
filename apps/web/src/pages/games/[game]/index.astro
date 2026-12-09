@@ -1,0 +1,143 @@
+---
+import type { CatalogType } from '@kairopedia/schema'
+import type { GetStaticPaths } from 'astro'
+
+import { getCollection } from 'astro:content'
+
+import BaseLayout from '@/layouts/base-layout.astro'
+import { getAllGames } from '@/lib/data'
+import { CATALOG_TYPE_LABELS, pickText, PLATFORM_LABELS } from '@/lib/i18n'
+import { formatDate, SITE } from '@/lib/site'
+
+export const getStaticPaths = (async () => {
+	const games = await getAllGames()
+	return games.map(bundle => ({
+		params: { game: bundle.game.id },
+		props: { bundle },
+	}))
+}) satisfies GetStaticPaths
+
+const { bundle } = Astro.props
+const { catalogs, combos, game } = bundle
+
+const relatedGuides = (await getCollection(
+	'guides',
+	entry => !entry.data.draft && entry.data.game === game.id,
+)).toSorted((a, b) => b.data.date.getTime() - a.data.date.getTime())
+
+const title = pickText(game.names)
+const summary = pickText(game.summary) || `${title} 攻略、图鉴与数据整理。`
+
+const jsonLd = {
+	'@context': 'https://schema.org',
+	'@type': 'VideoGame',
+	'alternateName': [game.names.ja, game.names.en].filter(Boolean),
+	'description': summary,
+	'gamePlatform': game.releases.map(release => PLATFORM_LABELS[release.platform]),
+	'name': title,
+	'publisher': {
+		'@type': 'Organization',
+		'name': 'Kairosoft',
+	},
+	'url': `${SITE.url}/games/${game.id}`,
+}
+---
+
+<BaseLayout description={summary} jsonLd={jsonLd} title={`${title} 攻略百科`}>
+	<nav class="mb-4 text-xs text-stone-500">
+		<a href="/games">作品图鉴</a> / <span>{title}</span>
+	</nav>
+
+	<header class="rounded-2xl border border-stone-200 bg-white p-6">
+		<div class="flex flex-wrap items-start justify-between gap-4">
+			<div>
+				<h1 class="text-2xl font-bold text-stone-900">{title}</h1>
+				<p class="mt-1 text-sm text-stone-500">
+					{[game.names.ja, game.names.en].filter(Boolean).join(' · ')}
+				</p>
+			</div>
+			{combos && (
+				<a
+					class="
+						rounded-xl bg-amber-700 px-4 py-2 text-sm font-medium text-white no-underline
+						hover:bg-amber-800 hover:no-underline
+					"
+					href={`/games/${game.id}/combos`}
+				>
+					打开组合查询器 ({combos.combos.length})
+				</a>
+			)}
+		</div>
+
+		{game.summary && <p class="mt-4 text-sm/relaxed text-stone-700">{summary}</p>}
+
+		{game.releases.length > 0 && (
+			<div class="mt-4 flex flex-wrap gap-2">
+				{game.releases.map(release => (
+					<span class="rounded-md bg-stone-100 px-2.5 py-1 text-xs text-stone-700">
+						{PLATFORM_LABELS[release.platform]}
+						{release.date ? ` (${release.date})` : ''}
+					</span>
+				))}
+			</div>
+		)}
+
+		{!game.verified && (
+			<p class="mt-4 rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-900">
+				数据状态：待实测验证{game.source ? `（${game.source}）` : ''}
+			</p>
+		)}
+	</header>
+
+	{Object.keys(catalogs).length > 0 && (
+		<section class="mt-8 space-y-4">
+			<h2 class="text-xl font-bold text-stone-900">已收录数据分类</h2>
+			<div class="
+				grid gap-4
+				sm:grid-cols-2
+			"
+			>
+				{(Object.keys(catalogs) as CatalogType[]).map((type) => {
+					const catalog = catalogs[type]
+					if (!catalog) {
+						return null
+					}
+					return (
+						<div class="rounded-xl border border-stone-200 bg-white p-4">
+							<h3 class="font-semibold text-stone-900">
+								{CATALOG_TYPE_LABELS[type]}
+								<span class="ml-2 text-xs font-normal text-stone-500">
+									{catalog.items.length} 项
+								</span>
+							</h3>
+							<ul class="mt-3 flex flex-wrap gap-1.5">
+								{catalog.items.map(item => (
+									<li class="rounded-md bg-stone-100 px-2 py-0.5 text-xs text-stone-700">
+										{pickText(item.names)}
+									</li>
+								))}
+							</ul>
+						</div>
+					)
+				})}
+			</div>
+		</section>
+	)}
+
+	{relatedGuides.length > 0 && (
+		<section class="mt-8 space-y-3">
+			<h2 class="text-xl font-bold text-stone-900">相关攻略</h2>
+			<ul class="space-y-2">
+				{relatedGuides.map(entry => (
+					<li class="rounded-xl border border-stone-200 bg-white p-4">
+						<a class="font-semibold text-stone-900" href={`/guides/${entry.id}`}>
+							{entry.data.title}
+						</a>
+						<p class="mt-1 text-xs text-stone-500">{formatDate(entry.data.date)}</p>
+						<p class="mt-1.5 text-sm text-stone-600">{entry.data.summary}</p>
+					</li>
+				))}
+			</ul>
+		</section>
+	)}
+</BaseLayout>

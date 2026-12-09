@@ -1,0 +1,64 @@
+---
+import type { GetStaticPaths } from 'astro'
+
+import type { ComboEntryView } from '@/components/combo-finder'
+
+import { ComboFinder } from '@/components/combo-finder'
+import BaseLayout from '@/layouts/base-layout.astro'
+import { getAllGames } from '@/lib/data'
+import { CATALOG_TYPE_LABELS, pickText } from '@/lib/i18n'
+
+export const getStaticPaths = (async () => {
+	const games = await getAllGames()
+	return games
+		.filter(bundle => bundle.combos !== null)
+		.map(bundle => ({
+			params: { game: bundle.game.id },
+			props: { bundle },
+		}))
+}) satisfies GetStaticPaths
+
+const { bundle } = Astro.props
+const { catalogs, combos, game } = bundle
+
+const gameName = pickText(game.names)
+
+const comboViews: ComboEntryView[] = (combos?.combos ?? []).map((combo) => {
+	const items = combo.items.map((participant) => {
+		const found = catalogs[participant.type]?.items.find(item => item.id === participant.id)
+		return {
+			id: participant.id,
+			label: found ? pickText(found.names) : participant.id,
+			type: participant.type,
+			typeLabel: CATALOG_TYPE_LABELS[participant.type],
+		}
+	})
+	return {
+		bonus: pickText(combo.bonus),
+		id: combo.id,
+		items,
+		name: pickText(combo.name) || items.map(item => item.label).join(' + '),
+		rating: combo.rating,
+		source: combo.source,
+		verified: combo.verified,
+	}
+})
+---
+
+<BaseLayout
+	description={`${gameName} 全组合与相性查询表，支持关键词与评价等级筛选。`}
+	title={`${gameName} 全组合表`}
+>
+	<nav class="mb-4 text-xs text-stone-500">
+		<a href="/games">作品图鉴</a> / <a href={`/games/${game.id}`}>{gameName}</a> / <span>组合查询</span>
+	</nav>
+
+	<header class="mb-6">
+		<h1 class="text-2xl font-bold text-stone-900">{gameName} 组合查询</h1>
+		<p class="mt-1 text-sm text-stone-600">
+			按评价等级或关键词快速筛选组合，每条数据均标注验证状态与来源。
+		</p>
+	</header>
+
+	<ComboFinder combos={comboViews} gameName={gameName} client:load />
+</BaseLayout>

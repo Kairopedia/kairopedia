@@ -1,0 +1,41 @@
+{
+	"name": "@kairopedia/web",
+	"type": "module",
+	"version": "0.1.0",
+	"private": true,
+	"license": "AGPL-3.0-only",
+	"scripts": {
+		"prepare": "astro sync",
+		"dev": "astro dev",
+		"build": "astro build && pagefind --site dist",
+		"preview": "astro preview",
+		"typecheck": "astro check",
+		"lint": "eslint"
+	},
+	"dependencies": {
+		"@astrojs/markdown-remark": "catalog:astro",
+		"@astrojs/mdx": "catalog:astro",
+		"@astrojs/react": "catalog:astro",
+		"@astrojs/sitemap": "catalog:astro",
+		"@kairopedia/data": "workspace:*",
+		"@kairopedia/schema": "workspace:*",
+		"@tailwindcss/vite": "catalog:tailwind",
+		"astro": "catalog:astro",
+		"react": "catalog:react",
+		"react-dom": "catalog:react",
+		"tailwindcss": "catalog:tailwind"
+	},
+	"devDependencies": {
+		"@astrojs/check": "catalog:astro",
+		"@types/node": "catalog:devtool",
+		"@types/react": "catalog:react",
+		"@types/react-dom": "catalog:react",
+		"@withxat/eslint-config": "catalog:devtool",
+		"eslint": "catalog:devtool",
+		"jiti": "catalog:devtool",
+		"pagefind": "catalog:astro",
+		"remark-cjk-friendly": "catalog:astro",
+		"remark-cjk-friendly-gfm-strikethrough": "catalog:astro",
+		"typescript": "catalog:devtool"
+	}
+}

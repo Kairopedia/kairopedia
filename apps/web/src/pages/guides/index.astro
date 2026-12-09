@@ -1,0 +1,26 @@
+---
+import { getCollection } from 'astro:content'
+
+import BaseLayout from '@/layouts/base-layout.astro'
+import { formatDate } from '@/lib/site'
+
+const guides = (await getCollection('guides', entry => !entry.data.draft))
+	.toSorted((a, b) => b.data.date.getTime() - a.data.date.getTime())
+---
+
+<BaseLayout description="Kairopedia 开罗游戏原创攻略与新手指南。" title="开罗游戏攻略">
+	<h1 class="text-2xl font-bold text-stone-900">攻略与指南</h1>
+	<ul class="mt-6 space-y-3">
+		{guides.map(entry => (
+			<li class="rounded-xl border border-stone-200 bg-white p-5">
+				<a class="text-lg font-semibold text-stone-900" href={`/guides/${entry.id}`}>
+					{entry.data.title}
+				</a>
+				<p class="mt-1 text-xs text-stone-500">
+					{formatDate(entry.data.date)} · 游戏：{entry.data.game}
+				</p>
+				<p class="mt-2 text-sm text-stone-600">{entry.data.summary}</p>
+			</li>
+		))}
+	</ul>
+</BaseLayout>
