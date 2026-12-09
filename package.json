@@ -1,0 +1,30 @@
+{
+	"name": "kairopedia",
+	"type": "module",
+	"version": "0.1.0",
+	"private": true,
+	"packageManager": "pnpm@12.14.0",
+	"description": "Kairopedia - A community-driven Kairosoft game wiki",
+	"license": "AGPL-3.0-only",
+	"engines": {
+		"node": ">=22.18.0"
+	},
+	"scripts": {
+		"dev": "turbo run dev",
+		"generate": "turbo run generate",
+		"validate": "turbo run validate",
+		"build": "turbo run build",
+		"typecheck": "tsc --noEmit && turbo run typecheck",
+		"lint": "eslint && turbo run lint",
+		"lint:fix": "eslint --fix && turbo run lint -- --fix",
+		"test": "turbo run test"
+	},
+	"devDependencies": {
+		"@withxat/eslint-config": "catalog:devtool",
+		"@withxat/tsconfig": "catalog:devtool",
+		"eslint": "catalog:devtool",
+		"jiti": "catalog:devtool",
+		"turbo": "catalog:devtool",
+		"typescript": "catalog:devtool"
+	}
+}

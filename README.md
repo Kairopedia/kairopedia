@@ -1,24 +1,34 @@
-# Kairopedia Website
+# Kairopedia 开罗游戏百科
 
-[Kairopedia 开罗游戏百科](https://kairopedia.com) 的网站应用源码（建设中）。
+一个持续更新、查询友好的中文开罗游戏（Kairosoft）百科。
 
-## 仓库分工
+🌐 https://kairopedia.com （建设中）
 
-Kairopedia 采用三仓库分离架构：
+## 仓库结构与分目录许可证
 
-- **[Kairopedia/website](https://github.com/Kairopedia/website)**（本仓库）：网站应用、页面布局、交互查询工具与视觉设计（AGPL-3.0）
-- **[Kairopedia/data](https://github.com/Kairopedia/data)**：客观可收集的结构化游戏数据与 Schema（CC BY-SA 4.0 / 代码 MIT）
-- **[Kairopedia/guides](https://github.com/Kairopedia/guides)**：原创攻略、新手指南与版本资讯（CC BY-NC-SA 4.0）
+本仓库采用单仓 Monorepo 管理，并按目录划分不同许可证：
 
-## 技术栈
+| 目录 | 内容 | 许可证 |
+|---|---|---|
+| `apps/web`（及仓库根目录） | Astro 7 + React 19 网站应用、交互查询器与 UI 设计 | [AGPL-3.0](LICENSE) |
+| `packages/schema` | `@kairopedia/schema`：Zod v4 数据模型与 JSON Schema 导出 | [MIT](packages/schema/LICENSE) |
+| `packages/data` | `@kairopedia/data`：客观、公开可收集的结构化游戏数据（JSON） | [CC BY-SA 4.0](packages/data/LICENSE) |
+| `content/guides` | 原创攻略、新手指南与版本资讯（MDX） | [CC BY-NC-SA 4.0](content/guides/LICENSE) |
 
-- [Astro](https://astro.build) + [React 19](https://react.dev) + [Tailwind CSS v4](https://tailwindcss.com)
-- [Pagefind](https://pagefind.app) 静态全文搜索
-- 部署于 Cloudflare
+## 本地开发
 
-## 许可证
+需要 Node.js >= 22 与 pnpm 12。
 
-本仓库源码采用 [GNU Affero General Public License v3.0 (AGPL-3.0)](LICENSE) 协议开源。
+```sh
+pnpm install
+pnpm generate     # 从 Zod 模型生成 JSON Schema
+pnpm validate     # 校验全部 JSON 数据与跨文件引用
+pnpm dev          # 启动本地预览（http://localhost:4321）
+pnpm build        # 构建静态站点并生成 Pagefind 搜索索引
+pnpm typecheck    # 类型检查
+pnpm lint         # 代码规范与格式检查
+pnpm test         # 运行单元测试
+```
 
 ---
 

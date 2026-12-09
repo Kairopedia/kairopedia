@@ -1,0 +1,37 @@
+linkWorkspacePackages: true
+shellEmulator: true
+trustPolicy: no-downgrade
+
+packages:
+  - packages/*
+  - apps/*
+catalogs:
+  astro:
+    '@astrojs/check': ^0.9.12
+    '@astrojs/markdown-remark': ^7.3.2
+    '@astrojs/mdx': ^8.1.6
+    '@astrojs/react': ^7.1.9
+    '@astrojs/sitemap': ^3.7.7
+    astro: ^7.4.14
+    pagefind: ^1.6.0
+    remark-cjk-friendly: ^2.3.4
+    remark-cjk-friendly-gfm-strikethrough: ^2.3.3
+  devtool:
+    '@types/node': ^24.0.0
+    '@withxat/eslint-config': ^1.1.8
+    '@withxat/tsconfig': ^1.0.5
+    eslint: ^10.16.0
+    jiti: ^2.7.0
+    turbo: ^2.11.14
+    typescript: ~6.0.3
+    vitest: ^5.1.2
+  react:
+    '@types/react': ^19.3.3
+    '@types/react-dom': ^19.3.0
+    react: ^19.3.1
+    react-dom: ^19.3.1
+  tailwind:
+    '@tailwindcss/vite': ^4.3.5
+    tailwindcss: ^4.3.5
+  validation:
+    zod: ^4.6.7
