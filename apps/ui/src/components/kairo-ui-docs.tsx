@@ -595,7 +595,7 @@ function DocsInner() {
 						<Card>
 							<CardContent className="space-y-4">
 								<div className="flex flex-wrap items-baseline justify-between gap-3 border-b border-dashed border-kairo-border-hairline pb-3">
-									<span className="font-pixel text-2xl text-kairo-ink">开罗游戏中文百科</span>
+									<span className="font-pixel text-2xl text-kairo-ink">开罗游戏百科</span>
 									<span className="font-mono text-xs text-kairo-ink-muted">font-pixel · 24px · weight 400</span>
 								</div>
 								<div className="flex flex-wrap items-baseline justify-between gap-3 border-b border-dashed border-kairo-border-hairline pb-3">
