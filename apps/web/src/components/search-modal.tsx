@@ -198,31 +198,6 @@ export function SearchModal({ games }: SearchModalProps) {
 						”匹配的条目。
 					</Command.Empty>
 
-					{visiblePagefindResults.length > 0 && (
-						<Command.Group className={GROUP_CLASS} heading="Full-Text Search · 全站正文" forceMount>
-							{visiblePagefindResults.map(item => (
-								<Command.Item
-									className="
-										flex cursor-pointer flex-col items-start gap-1 rounded-lg px-2.5 py-2 text-left transition-colors
-										outline-none
-										data-[selected=true]:bg-muted data-[selected=true]:text-highlight-strong
-									"
-									key={item.url}
-									onSelect={() => navigate(item.url)}
-									value={`pagefind:${item.url}`}
-									forceMount
-								>
-									<span className="text-sm font-medium">
-										{item.meta?.title ?? item.url}
-									</span>
-									<span className="line-clamp-1 text-xs text-muted-foreground">
-										{item.excerpt.replaceAll(/<[^>]+>/g, '')}
-									</span>
-								</Command.Item>
-							))}
-						</Command.Group>
-					)}
-
 					<Command.Group className={GROUP_CLASS} heading="Games · 作品直达">
 						{games.map(game => (
 							<Command.Item
@@ -278,6 +253,31 @@ export function SearchModal({ games }: SearchModalProps) {
 								</Command.Item>
 							))}
 					</Command.Group>
+
+					{visiblePagefindResults.length > 0 && (
+						<Command.Group className={GROUP_CLASS} heading="Full-Text Search · 全站正文" forceMount>
+							{visiblePagefindResults.map(item => (
+								<Command.Item
+									className="
+										flex cursor-pointer flex-col items-start gap-1 rounded-lg px-2.5 py-2 text-left transition-colors
+										outline-none
+										data-[selected=true]:bg-muted data-[selected=true]:text-highlight-strong
+									"
+									key={item.url}
+									onSelect={() => navigate(item.url)}
+									value={`pagefind:${item.url}`}
+									forceMount
+								>
+									<span className="text-sm font-medium">
+										{item.meta?.title ?? item.url}
+									</span>
+									<span className="line-clamp-1 text-xs text-muted-foreground">
+										{item.excerpt.replaceAll(/<[^>]+>/g, '')}
+									</span>
+								</Command.Item>
+							))}
+						</Command.Group>
+					)}
 
 					<Command.Group className={GROUP_CLASS} heading="Navigate · 页面导航">
 						{QUICK_LINKS.map(item => (

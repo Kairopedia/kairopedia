@@ -9,16 +9,28 @@ const news = (await getCollection('news', entry => !entry.data.draft))
 ---
 
 <BaseLayout description="开罗游戏新作发布、移植消息与 Kairopedia 站点动态。" title="资讯">
-	<header class="mb-8 space-y-2">
-		<p class="font-pixel text-xs text-highlight-strong">NEWS</p>
-		<h1 class="
-			text-2xl font-medium tracking-tight text-foreground
-			sm:text-3xl
-		"
-		>站点与新作资讯</h1>
-		<p class="text-sm text-muted-foreground">
-			跟踪开罗新作发售、多平台移植消息与 Kairopedia 更新日志。
-		</p>
+	<header class="mb-8 flex items-end justify-between gap-4">
+		<div class="space-y-2">
+			<p class="font-pixel text-xs text-highlight-strong">NEWS</p>
+			<h1 class="
+				text-2xl font-medium tracking-tight text-foreground
+				sm:text-3xl
+			"
+			>站点与新作资讯</h1>
+			<p class="text-sm text-muted-foreground">
+				跟踪开罗新作发售、多平台移植消息与 Kairopedia 更新日志。
+			</p>
+		</div>
+		<img
+			class="
+				hidden h-16 w-auto shrink-0 pixel-art
+				sm:block
+			"
+			alt=""
+			height={64}
+			src="/pixel/kairo-news-stand.png"
+			width={96}
+		/>
 	</header>
 
 	<ul class="divide-y divide-border border-y border-border">
