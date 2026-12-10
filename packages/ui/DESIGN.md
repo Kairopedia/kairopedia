@@ -92,7 +92,7 @@ Kairo-UI 通过声明式 `@utility` 类区隔「日常轻盈层」「交互触�
 ## 5. Motion, Iconography & SDK Architecture（动效、图标与封装规范）
 
 - **步进动效**：按钮按下 `60ms steps(2)` 下沉 `1px`；交互卡悬停 `80ms steps(2)` 抬升 `1px`；`Spinner` 使用 `0.8s steps(8)`，`Skeleton` 使用 `1s steps(2)`。
-- **像素图标（[src/icons.tsx](src/icons.tsx)）**：全部绘制于 `16×16` 整数像素网格（`shapeRendering="crispEdges"`）；官方游戏图标通过 `GameIcon` 统一渲染为圆润微边（`rounded-xl ring-1 ring-kairo-ink/10`），不强切官方圆角。
+- **像素图标（[src/icons.tsx](src/icons.tsx)）**：全部绘制于 `16×16` 整数像素网格（`shapeRendering="crispEdges"`），包含 21 枚基础 UI 图标与 10 枚游戏平台像素图标（`iOS` / `Android` / `Switch` / `Switch 2` / `Steam` / `PS4` / `Xbox` / `PC` / `日区功能机` / `Web`，统一通过 `<PlatformIcon platform="..." />` 映射）；官方游戏图标通过 `GameIcon` 统一渲染为圆润微边（`rounded-xl ring-1 ring-kairo-ink/10`），不强切官方圆角（复古 `.gif` 精灵图自动启用 `object-contain pixel-art` 保留原像素比例）。
 - **UI SDK 隔离**：业务应用（`apps/web`、`apps/ui`）只从 `@kairopedia/ui` 导入组件与样式，不直接引用 `@base-ui/react` 或 `cmdk`，不另行维护第二套平行 UI 样式。
 
 ---

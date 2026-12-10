@@ -187,3 +187,121 @@ export function PixelDotsHorizontalIcon(props: PixelIconProps) {
 		</svg>
 	)
 }
+
+/* -------------------------------------------------------------------------- */
+/* Platform Pixel Icons (16x16 integer grid, shapeRendering="crispEdges")     */
+/* -------------------------------------------------------------------------- */
+
+export function PixelIosIcon(props: PixelIconProps) {
+	return (
+		<svg {...baseProps(props)}>
+			<path d="M9 1h2v1h-2zM8 2h2v1h-2zM7 3h1v1h-1zM4 4h3v1h-3zM8 4h3v1h-3zM3 5h9v1h-9zM2 6h11v1h-11zM2 7h9v1h-9zM2 8h8v1h-8zM2 9h8v1h-8zM2 10h9v1h-9zM2 11h11v1h-11zM3 12h9v1h-9zM4 13h3v1h-3zM8 13h3v1h-3zM5 14h2v1h-2zM8 14h2v1h-2z" />
+		</svg>
+	)
+}
+
+export function PixelAndroidIcon(props: PixelIconProps) {
+	return (
+		<svg {...baseProps(props)}>
+			<path d="M3 3h1v1h-1zM12 3h1v1h-1zM4 4h1v1h-1zM11 4h1v1h-1zM5 5h6v1h-6zM3 6h10v1h-10zM2 7h12v1h-12zM1 8h14v1h-14zM1 9h3v1h-3zM6 9h4v1h-4zM12 9h3v1h-3zM1 10h3v1h-3zM6 10h4v1h-4zM12 10h3v1h-3zM1 11h14v1h-14zM1 12h14v1h-14z" />
+		</svg>
+	)
+}
+
+export function PixelSwitchIcon(props: PixelIconProps) {
+	return (
+		<svg {...baseProps(props)}>
+			<path d="M2 2h5v1h-5zM9 2h5v1h-5zM1 3h6v1h-6zM9 3h6v1h-6zM1 4h6v1h-6zM9 4h1v1h-1zM14 4h1v1h-1zM1 5h2v1h-2zM5 5h2v1h-2zM9 5h1v1h-1zM14 5h1v1h-1zM1 6h2v1h-2zM5 6h2v1h-2zM9 6h1v1h-1zM14 6h1v1h-1zM1 7h6v1h-6zM9 7h1v1h-1zM14 7h1v1h-1zM1 8h6v1h-6zM9 8h1v1h-1zM11 8h2v1h-2zM14 8h1v1h-1zM1 9h6v1h-6zM9 9h1v1h-1zM11 9h2v1h-2zM14 9h1v1h-1zM1 10h6v1h-6zM9 10h1v1h-1zM14 10h1v1h-1zM1 11h6v1h-6zM9 11h1v1h-1zM14 11h1v1h-1zM1 12h6v1h-6zM9 12h6v1h-6zM2 13h5v1h-5zM9 13h5v1h-5z" />
+		</svg>
+	)
+}
+
+export function PixelSwitch2Icon(props: PixelIconProps) {
+	return (
+		<svg {...baseProps(props)}>
+			<path d="M2 3h2v1h-2zM5 3h2v1h-2zM10 3h4v1h-4zM1 4h3v1h-3zM5 4h3v1h-3zM9 4h2v1h-2zM13 4h2v1h-2zM1 5h1v1h-1zM3 5h1v1h-1zM5 5h1v1h-1zM7 5h1v1h-1zM13 5h2v1h-2zM1 6h3v1h-3zM5 6h1v1h-1zM7 6h1v1h-1zM12 6h2v1h-2zM1 7h3v1h-3zM5 7h1v1h-1zM7 7h1v1h-1zM11 7h2v1h-2zM1 8h3v1h-3zM5 8h1v1h-1zM7 8h1v1h-1zM10 8h2v1h-2zM1 9h3v1h-3zM5 9h1v1h-1zM7 9h1v1h-1zM9 9h2v1h-2zM1 10h3v1h-3zM5 10h3v1h-3zM9 10h6v1h-6zM2 11h2v1h-2zM5 11h2v1h-2z" />
+		</svg>
+	)
+}
+
+export function PixelSteamIcon(props: PixelIconProps) {
+	return (
+		<svg {...baseProps(props)}>
+			<path d="M8 2h5v1h-5zM7 3h7v1h-7zM7 4h2v1h-2zM12 4h2v1h-2zM7 5h2v1h-2zM10 5h1v1h-1zM12 5h2v1h-2zM7 6h2v1h-2zM12 6h2v1h-2zM6 7h8v1h-8zM1 8h2v1h-2zM5 8h6v1h-6zM2 9h8v1h-8zM3 10h3v1h-3zM7 10h2v1h-2zM10 10h2v1h-2zM5 11h2v1h-2zM10 11h2v1h-2zM5 12h2v1h-2zM8 12h1v1h-1zM10 12h2v1h-2zM6 13h5v1h-5z" />
+		</svg>
+	)
+}
+
+export function PixelPsIcon(props: PixelIconProps) {
+	return (
+		<svg {...baseProps(props)}>
+			<path d="M6 1h2v1h-2zM6 2h4v1h-4zM6 3h5v1h-5zM6 4h2v1h-2zM10 4h2v1h-2zM6 5h2v1h-2zM10 5h2v1h-2zM6 6h2v1h-2zM10 6h2v1h-2zM6 7h2v1h-2zM10 7h2v1h-2zM6 8h2v1h-2zM9 8h2v1h-2zM6 9h2v1h-2zM2 10h3v1h-3zM6 10h2v1h-2zM10 10h4v1h-4zM1 11h2v1h-2zM6 11h2v1h-2zM12 11h3v1h-3zM1 12h4v1h-4zM6 12h2v1h-2zM10 12h4v1h-4zM6 13h2v1h-2zM6 14h2v1h-2z" />
+		</svg>
+	)
+}
+
+export function PixelXboxIcon(props: PixelIconProps) {
+	return (
+		<svg {...baseProps(props)}>
+			<path d="M5 1h6v1h-6zM4 2h8v1h-8zM5 3h6v1h-6zM1 4h1v1h-1zM6 4h4v1h-4zM14 4h1v1h-1zM1 5h2v1h-2zM13 5h2v1h-2zM1 6h3v1h-3zM12 6h3v1h-3zM1 7h3v1h-3zM7 7h2v1h-2zM12 7h3v1h-3zM1 8h3v1h-3zM6 8h4v1h-4zM12 8h3v1h-3zM1 9h3v1h-3zM5 9h6v1h-6zM12 9h3v1h-3zM1 10h2v1h-2zM5 10h6v1h-6zM13 10h2v1h-2zM1 11h2v1h-2zM4 11h8v1h-8zM13 11h2v1h-2zM2 12h1v1h-1zM4 12h8v1h-8zM13 12h1v1h-1zM4 13h8v1h-8zM5 14h6v1h-6z" />
+		</svg>
+	)
+}
+
+export function PixelPcIcon(props: PixelIconProps) {
+	return (
+		<svg {...baseProps(props)}>
+			<path d="M2 2h12v1h-12zM2 3h1v1h-1zM13 3h1v1h-1zM2 4h1v1h-1zM5 4h2v1h-2zM13 4h1v1h-1zM2 5h1v1h-1zM5 5h1v1h-1zM13 5h1v1h-1zM2 6h1v1h-1zM13 6h1v1h-1zM2 7h1v1h-1zM13 7h1v1h-1zM2 8h1v1h-1zM13 8h1v1h-1zM2 9h12v1h-12zM2 10h12v1h-12zM6 11h4v1h-4zM4 12h8v1h-8zM3 13h10v1h-10z" />
+		</svg>
+	)
+}
+
+export function PixelMobileJpIcon(props: PixelIconProps) {
+	return (
+		<svg {...baseProps(props)}>
+			<path d="M10 1h2v1h-2zM10 2h2v1h-2zM4 3h8v1h-8zM4 4h1v1h-1zM11 4h1v1h-1zM4 5h1v1h-1zM11 5h1v1h-1zM4 6h1v1h-1zM11 6h1v1h-1zM4 7h8v1h-8zM4 8h8v1h-8zM4 9h1v1h-1zM6 9h1v1h-1zM9 9h1v1h-1zM11 9h1v1h-1zM4 10h8v1h-8zM4 11h1v1h-1zM6 11h1v1h-1zM9 11h1v1h-1zM11 11h1v1h-1zM4 12h8v1h-8zM4 13h8v1h-8zM5 14h6v1h-6z" />
+		</svg>
+	)
+}
+
+export function PixelWebIcon(props: PixelIconProps) {
+	return (
+		<svg {...baseProps(props)}>
+			<path d="M5 2h6v1h-6zM3 3h2v1h-2zM7 3h2v1h-2zM11 3h2v1h-2zM2 4h1v1h-1zM6 4h1v1h-1zM9 4h1v1h-1zM13 4h1v1h-1zM2 5h1v1h-1zM5 5h1v1h-1zM10 5h1v1h-1zM13 5h1v1h-1zM2 6h12v1h-12zM2 7h1v1h-1zM5 7h1v1h-1zM10 7h1v1h-1zM13 7h1v1h-1zM2 8h1v1h-1zM5 8h1v1h-1zM10 8h1v1h-1zM13 8h1v1h-1zM2 9h12v1h-12zM2 10h1v1h-1zM5 10h1v1h-1zM10 10h1v1h-1zM13 10h1v1h-1zM2 11h1v1h-1zM6 11h1v1h-1zM9 11h1v1h-1zM13 11h1v1h-1zM3 12h2v1h-2zM7 12h2v1h-2zM11 12h2v1h-2zM5 13h6v1h-6z" />
+		</svg>
+	)
+}
+
+export type PlatformIconKey
+	= | 'android'
+		| 'ios'
+		| 'mobile-jp'
+		| 'pc'
+		| 'ps4'
+		| 'steam'
+		| 'switch2'
+		| 'switch'
+		| 'web'
+		| 'xbox'
+
+export interface PlatformIconProps extends PixelIconProps {
+	platform: PlatformIconKey
+}
+
+const PLATFORM_ICON_MAP = {
+	'android': PixelAndroidIcon,
+	'ios': PixelIosIcon,
+	'mobile-jp': PixelMobileJpIcon,
+	'pc': PixelPcIcon,
+	'ps4': PixelPsIcon,
+	'steam': PixelSteamIcon,
+	'switch': PixelSwitchIcon,
+	'switch2': PixelSwitch2Icon,
+	'web': PixelWebIcon,
+	'xbox': PixelXboxIcon,
+} as const
+
+export function PlatformIcon({ platform, ...props }: PlatformIconProps) {
+	const Icon = PLATFORM_ICON_MAP[platform]
+	return <Icon {...props} />
+}
