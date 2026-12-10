@@ -76,6 +76,7 @@ export {
 	Command,
 	CommandDialog,
 	CommandEmpty,
+	CommandFooter,
 	CommandGroup,
 	CommandInput,
 	CommandItem,
@@ -83,7 +84,7 @@ export {
 	CommandSeparator,
 	CommandShortcut,
 } from './components/command'
-export type { CommandDialogProps } from './components/command'
+export type { CommandDialogProps, CommandInputProps } from './components/command'
 export {
 	Dialog,
 	DialogBody,
@@ -223,8 +224,10 @@ export {
 export {
 	Tabs,
 	TabsList,
+	tabsListVariants,
 	TabsPanel,
 	TabsTab,
+	tabsTabVariants,
 } from './components/tabs'
 export type { TabsListProps, TabsTabProps } from './components/tabs'
 export { Textarea } from './components/textarea'

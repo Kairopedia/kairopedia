@@ -18,11 +18,11 @@ export function Separator({
 				'shrink-0',
 				orientation === 'horizontal'
 					? dashed
-						? 'h-0 w-full border-t-2 border-dashed border-kairo-border-soft'
-						: 'h-0.5 w-full bg-kairo-border-soft'
+						? 'h-0 w-full border-t border-dashed border-kairo-border-hairline'
+						: 'h-px w-full bg-kairo-border-hairline'
 					: dashed
-						? 'h-full w-0 border-l-2 border-dashed border-kairo-border-soft'
-						: 'h-full w-0.5 bg-kairo-border-soft',
+						? 'h-full w-0 border-l border-dashed border-kairo-border-hairline'
+						: 'h-full w-px bg-kairo-border-hairline',
 				className,
 			)}
 			data-slot="separator"

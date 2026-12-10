@@ -16,7 +16,7 @@ export function NumberField({ className, ...props }: BaseNumberField.Root.Props)
 export function NumberFieldGroup({ className, ...props }: BaseNumberField.Group.Props) {
 	return (
 		<BaseNumberField.Group
-			className={cn('inline-flex h-9 w-full items-stretch pixel-well bg-kairo-paper', className)}
+			className={cn('inline-flex h-9 w-full items-stretch overflow-hidden pixel-well bg-kairo-paper', className)}
 			data-slot="number-field-group"
 			{...props}
 		/>
@@ -28,7 +28,7 @@ export function NumberFieldDecrement({ children, className, ...props }: BaseNumb
 		<BaseNumberField.Decrement
 			className={cn(
 				`
-					inline-flex w-9 shrink-0 cursor-pointer items-center justify-center border-r-2 border-kairo-ink bg-kairo-surface text-kairo-ink
+					inline-flex w-9 shrink-0 cursor-pointer items-center justify-center border-r border-kairo-border-hairline bg-kairo-surface text-kairo-ink
 					hover:bg-kairo-amber-soft
 					active:bg-kairo-amber
 					disabled:pointer-events-none disabled:opacity-45
@@ -48,7 +48,7 @@ export function NumberFieldIncrement({ children, className, ...props }: BaseNumb
 		<BaseNumberField.Increment
 			className={cn(
 				`
-					inline-flex w-9 shrink-0 cursor-pointer items-center justify-center border-l-2 border-kairo-ink bg-kairo-surface text-kairo-ink
+					inline-flex w-9 shrink-0 cursor-pointer items-center justify-center border-l border-kairo-border-hairline bg-kairo-surface text-kairo-ink
 					hover:bg-kairo-amber-soft
 					active:bg-kairo-amber
 					disabled:pointer-events-none disabled:opacity-45

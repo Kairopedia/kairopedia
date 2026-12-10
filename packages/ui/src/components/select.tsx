@@ -11,7 +11,7 @@ export function SelectTrigger({ children, className, ...props }: BaseSelect.Trig
 		<BaseSelect.Trigger
 			className={cn(
 				`
-					inline-flex h-9 w-full pixel-btn cursor-pointer items-center justify-between gap-2 bg-kairo-paper px-3
+					inline-flex h-9 w-full pixel-btn-subtle cursor-pointer items-center justify-between gap-2 bg-kairo-paper px-3
 					py-1.5 font-pixel text-xs text-kairo-ink
 					focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-kairo-amber-deep
 					disabled:pointer-events-none disabled:opacity-50
@@ -81,8 +81,8 @@ export function SelectItem({ children, className, ...props }: BaseSelect.Item.Pr
 		<BaseSelect.Item
 			className={cn(
 				`
-					relative flex w-full cursor-pointer items-center justify-between gap-2 px-2.5 py-1.5 font-pixel
-					text-xs text-kairo-ink outline-none select-none
+					relative flex w-full cursor-pointer items-center justify-between gap-2 rounded-[4px] px-2.5 py-1.5
+					font-pixel text-xs text-kairo-ink outline-none select-none
 					data-disabled:pointer-events-none data-disabled:opacity-45
 					data-highlighted:bg-kairo-amber-soft data-highlighted:text-kairo-amber-ink
 				`,
@@ -112,7 +112,7 @@ export function SelectGroupLabel({ className, ...props }: BaseSelect.GroupLabel.
 export function SelectSeparator({ className, ...props }: BaseSelect.Separator.Props) {
 	return (
 		<BaseSelect.Separator
-			className={cn('my-1.5 h-0.5 bg-kairo-border-soft', className)}
+			className={cn('my-1.5 h-px bg-kairo-border-hairline', className)}
 			data-slot="select-separator"
 			{...props}
 		/>

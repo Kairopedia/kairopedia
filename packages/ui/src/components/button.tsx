@@ -9,7 +9,7 @@ export const buttonVariants = cva(
 	`
 		inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 font-pixel text-xs leading-none whitespace-nowrap
 		select-none
-		focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-kairo-amber-deep
+		focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-kairo-amber-deep
 		disabled:pointer-events-none disabled:opacity-50
 		[&_svg]:pointer-events-none [&_svg]:shrink-0
 	`,
@@ -37,16 +37,16 @@ export const buttonVariants = cva(
 					hover:bg-emerald-300
 				`,
 				ghost: `
-					bg-transparent text-kairo-ink
-					hover:pixel-box hover:bg-kairo-surface
+					rounded-[5px] bg-transparent text-kairo-ink-muted transition-colors
+					hover:bg-kairo-surface hover:text-kairo-ink
 				`,
 				link: `
 					bg-transparent px-0 text-kairo-amber-deep underline underline-offset-4
 					hover:text-kairo-ink
 				`,
 				outline: `
-					pixel-btn bg-kairo-paper text-kairo-ink
-					hover:bg-kairo-surface
+					pixel-btn-subtle bg-kairo-paper text-kairo-ink
+					hover:bg-kairo-surface/45
 				`,
 				primary: `
 					pixel-btn bg-kairo-amber text-kairo-amber-ink
@@ -57,12 +57,16 @@ export const buttonVariants = cva(
 					hover:bg-rose-400
 				`,
 				secondary: `
-					pixel-btn bg-kairo-surface text-kairo-ink
+					pixel-btn-subtle bg-kairo-surface text-kairo-ink
 					hover:bg-kairo-surface-deep
 				`,
 				sky: `
 					pixel-btn bg-kairo-sky text-kairo-ink
 					hover:bg-sky-300
+				`,
+				violet: `
+					pixel-btn bg-kairo-violet text-white
+					hover:bg-violet-400
 				`,
 			},
 		},

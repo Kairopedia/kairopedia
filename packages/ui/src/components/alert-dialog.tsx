@@ -12,14 +12,14 @@ export function AlertDialogPopup({ className, ...props }: BaseAlertDialog.Popup.
 	return (
 		<BaseAlertDialog.Portal>
 			<BaseAlertDialog.Backdrop
-				className="fixed inset-0 z-50 bg-kairo-ink/50 backdrop-blur-[1px]"
+				className="fixed inset-0 z-50 bg-kairo-ink/25 backdrop-blur-[2px]"
 				data-slot="alert-dialog-backdrop"
 			/>
 			<BaseAlertDialog.Popup
 				className={cn(
 					`
-						fixed top-1/2 left-1/2 z-50 flex w-[min(28rem,calc(100vw-2rem))] -translate-1/2 flex-col pixel-popup bg-kairo-paper
-						text-kairo-ink outline-none
+						fixed top-1/2 left-1/2 z-50 flex w-[min(28rem,calc(100vw-2rem))] -translate-1/2 flex-col overflow-hidden pixel-popup
+						bg-kairo-paper text-kairo-ink outline-none
 					`,
 					className,
 				)}
@@ -34,7 +34,7 @@ export function AlertDialogHeader({ className, ...props }: ComponentProps<'div'>
 	return (
 		<div
 			className={cn(
-				'flex flex-col gap-1 border-b-2 border-kairo-ink bg-kairo-rose px-4 py-3 text-white',
+				'flex flex-col gap-1 border-b border-kairo-border-hairline bg-kairo-rose-soft/75 px-4 py-3 text-kairo-rose-deep',
 				className,
 			)}
 			data-slot="alert-dialog-header"
@@ -67,7 +67,7 @@ export function AlertDialogFooter({ className, ...props }: ComponentProps<'div'>
 	return (
 		<div
 			className={cn(
-				'flex flex-wrap items-center justify-end gap-2.5 border-t-2 border-kairo-border-soft bg-kairo-surface/55 px-4 py-3',
+				'flex flex-wrap items-center justify-end gap-2.5 border-t border-kairo-border-hairline bg-kairo-surface/40 px-4 py-3',
 				className,
 			)}
 			data-slot="alert-dialog-footer"

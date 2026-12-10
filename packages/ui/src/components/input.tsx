@@ -30,7 +30,7 @@ export function InputGroup({ className, ...props }: ComponentProps<'div'>) {
 				`
 					flex h-9 w-full items-center pixel-well bg-kairo-paper
 					focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-kairo-amber-deep
-					**:data-[slot=input]:h-full **:data-[slot=input]:bg-transparent **:data-[slot=input]:shadow-none **:data-[slot=input]:outline-none
+					**:data-[slot=input]:h-full **:data-[slot=input]:border-0 **:data-[slot=input]:bg-transparent **:data-[slot=input]:shadow-none **:data-[slot=input]:outline-none
 				`,
 				className,
 			)}

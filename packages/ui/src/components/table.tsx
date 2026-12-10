@@ -20,7 +20,7 @@ export function Table({ className, ...props }: ComponentProps<'table'>) {
 export function TableHeader({ className, ...props }: ComponentProps<'thead'>) {
 	return (
 		<thead
-			className={cn('border-b-2 border-kairo-ink bg-kairo-surface', className)}
+			className={cn('border-b border-kairo-border-hairline bg-kairo-surface/65', className)}
 			data-slot="table-header"
 			{...props}
 		/>
@@ -30,7 +30,7 @@ export function TableHeader({ className, ...props }: ComponentProps<'thead'>) {
 export function TableBody({ className, ...props }: ComponentProps<'tbody'>) {
 	return (
 		<tbody
-			className={cn('divide-y-2 divide-kairo-border-soft/60', className)}
+			className={cn('divide-y divide-kairo-border-hairline/80', className)}
 			data-slot="table-body"
 			{...props}
 		/>
@@ -40,7 +40,7 @@ export function TableBody({ className, ...props }: ComponentProps<'tbody'>) {
 export function TableFooter({ className, ...props }: ComponentProps<'tfoot'>) {
 	return (
 		<tfoot
-			className={cn('border-t-2 border-kairo-ink bg-kairo-surface/65 font-pixel text-xs', className)}
+			className={cn('border-t border-kairo-border-hairline bg-kairo-surface/50 font-pixel text-xs', className)}
 			data-slot="table-footer"
 			{...props}
 		/>
@@ -53,8 +53,8 @@ export function TableRow({ className, ...props }: ComponentProps<'tr'>) {
 			className={cn(
 				`
 					transition-colors
-					hover:bg-kairo-amber-soft/35
-					data-[state=selected]:bg-kairo-amber-soft/60
+					hover:bg-kairo-amber-soft/25
+					data-[state=selected]:bg-kairo-amber-soft/50
 				`,
 				className,
 			)}
@@ -68,7 +68,7 @@ export function TableHead({ className, ...props }: ComponentProps<'th'>) {
 	return (
 		<th
 			className={cn(
-				'h-10 px-3.5 text-left align-middle font-pixel text-xs whitespace-nowrap text-kairo-ink',
+				'h-10 px-3.5 text-left align-middle font-pixel text-xs whitespace-nowrap text-kairo-ink-muted',
 				className,
 			)}
 			data-slot="table-head"

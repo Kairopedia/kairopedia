@@ -17,7 +17,10 @@ export function GameIcon({
 		return (
 			<span
 				className={cn(
-					'inline-flex shrink-0 items-center justify-center pixel-box bg-kairo-surface font-pixel-en text-xs text-kairo-ink-muted',
+					`
+						inline-flex shrink-0 items-center justify-center rounded-xl bg-kairo-surface font-pixel-en text-xs text-kairo-ink-muted ring-1
+						ring-kairo-ink/10
+					`,
 					className,
 				)}
 				aria-hidden="true"
@@ -31,7 +34,7 @@ export function GameIcon({
 	return (
 		<img
 			className={cn(
-				'shrink-0 pixel-box bg-kairo-paper object-cover',
+				`shrink-0 rounded-xl bg-kairo-paper object-cover shadow-[0_2px_0_0_rgb(68_50_28/0.07)] ring-1 ring-kairo-ink/10`,
 				className,
 			)}
 			alt={alt}

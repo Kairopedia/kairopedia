@@ -10,8 +10,8 @@ export function Timeline({ className, ...props }: ComponentProps<'ol'>) {
 		<ol
 			className={cn(
 				`
-					relative space-y-4 pl-6
-					before:absolute before:inset-y-3 before:left-[7px] before:w-0.5 before:bg-kairo-ink/35 before:content-[\'\']
+					relative space-y-3.5 pl-5
+					before:absolute before:inset-y-4 before:left-[6px] before:w-px before:bg-kairo-border-hairline before:content-[\'\']
 				`,
 				className,
 			)}
@@ -32,7 +32,7 @@ export function TimelineItem({ className, ...props }: ComponentProps<'li'>) {
 }
 
 const timelineDotVariants = cva(
-	'absolute top-4 left-[-22px] size-3 border-2 border-kairo-ink',
+	'absolute top-5 left-[-18px] size-2.5 ring-3 ring-kairo-canvas',
 	{
 		defaultVariants: {
 			tone: 'amber',
@@ -68,7 +68,7 @@ export function TimelineDot({ className, tone, ...props }: TimelineDotProps) {
 export function TimelineHeader({ className, ...props }: ComponentProps<'div'>) {
 	return (
 		<div
-			className={cn('mb-2 flex flex-wrap items-center justify-between gap-2', className)}
+			className={cn('mb-2.5 flex flex-wrap items-center justify-between gap-2', className)}
 			data-slot="timeline-header"
 			{...props}
 		/>

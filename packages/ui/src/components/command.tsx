@@ -1,4 +1,4 @@
-import type { ComponentProps } from 'react'
+import type { ComponentProps, ReactNode } from 'react'
 
 import { Dialog as BaseDialog } from '@base-ui/react/dialog'
 import { Command as CommandPrimitive } from 'cmdk'
@@ -35,12 +35,12 @@ export function CommandDialog({
 		<BaseDialog.Root {...props}>
 			<BaseDialog.Portal>
 				<BaseDialog.Backdrop
-					className="fixed inset-0 z-50 bg-kairo-ink/45 backdrop-blur-[1px]"
+					className="fixed inset-0 z-50 bg-kairo-ink/25 backdrop-blur-[2px]"
 					data-slot="command-dialog-backdrop"
 				/>
 				<BaseDialog.Popup
 					className={cn(
-						'fixed top-[14vh] left-1/2 z-50 w-[min(34rem,calc(100vw-2rem))] -translate-x-1/2 pixel-popup bg-kairo-paper outline-none',
+						'fixed top-[14vh] left-1/2 z-50 w-[min(34rem,calc(100vw-2rem))] -translate-x-1/2 overflow-hidden pixel-popup bg-kairo-paper outline-none',
 						className,
 					)}
 					data-slot="command-dialog-popup"
@@ -58,13 +58,18 @@ export function CommandDialog({
 	)
 }
 
+export interface CommandInputProps extends ComponentProps<typeof CommandPrimitive.Input> {
+	endAddon?: ReactNode
+}
+
 export function CommandInput({
 	className,
+	endAddon,
 	...props
-}: ComponentProps<typeof CommandPrimitive.Input>) {
+}: CommandInputProps) {
 	return (
 		<div
-			className="flex items-center gap-2.5 border-b-2 border-kairo-ink bg-kairo-surface/55 px-3.5 py-2.5"
+			className="flex items-center gap-2.5 border-b border-kairo-border-hairline bg-kairo-surface/35 px-3.5 py-2.5"
 			data-slot="command-input-wrapper"
 		>
 			<PixelSearchIcon className="size-4 shrink-0 text-kairo-ink-muted" />
@@ -80,6 +85,7 @@ export function CommandInput({
 				data-slot="command-input"
 				{...props}
 			/>
+			{endAddon}
 		</div>
 	)
 }
@@ -137,10 +143,10 @@ export function CommandItem({
 		<CommandPrimitive.Item
 			className={cn(
 				`
-					flex cursor-pointer items-center justify-between gap-3 px-2.5 py-2 text-xs text-kairo-ink outline-none
-					select-none
+					flex cursor-pointer items-center justify-between gap-3 rounded-[4px] px-2.5 py-2 text-xs text-kairo-ink
+					outline-none select-none
 					data-[disabled=true]:pointer-events-none data-[disabled=true]:opacity-45
-					data-[selected=true]:bg-kairo-amber-soft data-[selected=true]:text-kairo-amber-ink
+					data-[selected=true]:bg-kairo-amber-soft/75 data-[selected=true]:text-kairo-amber-ink
 				`,
 				className,
 			)}
@@ -156,7 +162,7 @@ export function CommandSeparator({
 }: ComponentProps<typeof CommandPrimitive.Separator>) {
 	return (
 		<CommandPrimitive.Separator
-			className={cn('my-1.5 h-0.5 bg-kairo-border-soft', className)}
+			className={cn('my-1.5 h-px bg-kairo-border-hairline', className)}
 			data-slot="command-separator"
 			{...props}
 		/>
@@ -168,6 +174,22 @@ export function CommandShortcut({ className, ...props }: ComponentProps<'span'>)
 		<span
 			className={cn('ml-auto font-pixel-en text-[10px] text-kairo-ink-muted', className)}
 			data-slot="command-shortcut"
+			{...props}
+		/>
+	)
+}
+
+export function CommandFooter({ className, ...props }: ComponentProps<'div'>) {
+	return (
+		<div
+			className={cn(
+				`
+					flex items-center justify-between gap-2 border-t border-kairo-border-hairline bg-kairo-surface/35 px-3.5 py-2 font-pixel-en
+					text-[10px] text-kairo-ink-muted
+				`,
+				className,
+			)}
+			data-slot="command-footer"
 			{...props}
 		/>
 	)

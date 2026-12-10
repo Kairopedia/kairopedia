@@ -20,7 +20,7 @@ export function Switch({ className, ...props }: BaseSwitch.Root.Props) {
 		>
 			<BaseSwitch.Thumb
 				className="
-					pointer-events-none block size-4.5 border-2 border-kairo-ink bg-kairo-paper transition-transform duration-100
+					pointer-events-none block size-4.5 rounded-[3px] border border-kairo-border-soft bg-kairo-paper shadow-[0_1px_0_0_var(--kairo-ledge)] transition-transform duration-100
 					data-checked:translate-x-5
 				"
 				data-slot="switch-thumb"

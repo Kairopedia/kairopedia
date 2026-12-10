@@ -7,7 +7,7 @@ import { cn } from '@/lib/cn'
 
 export const badgeVariants = cva(
 	`
-		inline-flex shrink-0 items-center gap-1 px-2 py-1 font-pixel text-xs leading-none whitespace-nowrap
+		inline-flex shrink-0 items-center gap-1 rounded-[4px] px-2 py-0.5 font-pixel text-xs/tight whitespace-nowrap
 		select-none
 	`,
 	{
@@ -16,15 +16,16 @@ export const badgeVariants = cva(
 		},
 		variants: {
 			variant: {
-				amber: 'pixel-chip-ink bg-kairo-amber-soft text-kairo-amber-ink',
-				default: 'pixel-chip-ink bg-kairo-surface text-kairo-ink',
-				destructive: 'pixel-chip-ink bg-kairo-danger-soft text-kairo-danger-deep',
-				emerald: 'pixel-chip-ink bg-kairo-emerald-soft text-kairo-emerald-deep',
-				outline: 'pixel-box bg-kairo-paper text-kairo-ink',
-				rose: 'pixel-chip-ink bg-kairo-rose-soft text-kairo-rose-deep',
-				sky: 'pixel-chip-ink bg-kairo-sky-soft text-kairo-sky-deep',
-				solid: 'pixel-chip-ink bg-kairo-ink text-kairo-paper',
-				violet: 'pixel-chip-ink bg-kairo-violet-soft text-kairo-violet-deep',
+				amber: 'border border-amber-300/75 bg-kairo-amber-soft/75 text-kairo-amber-deep',
+				default: 'bg-kairo-surface text-kairo-ink-muted',
+				destructive: 'border border-red-300/75 bg-kairo-danger-soft/80 text-kairo-danger-deep',
+				emerald: 'border border-emerald-300/75 bg-kairo-emerald-soft/75 text-kairo-emerald-deep',
+				outline: 'border border-kairo-border-hairline bg-kairo-paper text-kairo-ink',
+				pixel: 'pixel-chip-ink rounded-none bg-kairo-amber-soft text-kairo-amber-ink',
+				rose: 'border border-rose-300/75 bg-kairo-rose-soft/80 text-kairo-rose-deep',
+				sky: 'border border-sky-300/75 bg-kairo-sky-soft/80 text-kairo-sky-deep',
+				solid: 'bg-kairo-ink text-kairo-paper',
+				violet: 'border border-violet-300/75 bg-kairo-violet-soft/80 text-kairo-violet-deep',
 			},
 		},
 	},

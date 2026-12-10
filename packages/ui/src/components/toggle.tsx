@@ -26,21 +26,29 @@ export const toggleVariants = cva(
 			},
 			variant: {
 				default: `
-					pixel-btn bg-kairo-paper text-kairo-ink
-					data-pressed:bg-kairo-amber data-pressed:text-kairo-amber-ink
+					pixel-btn-subtle bg-kairo-paper text-kairo-ink
+					data-pressed:border-amber-500/40 data-pressed:bg-kairo-amber data-pressed:text-kairo-amber-ink
+				`,
+				emerald: `
+					pixel-btn-subtle bg-kairo-paper text-kairo-ink
+					data-pressed:border-emerald-500/40 data-pressed:bg-kairo-emerald data-pressed:text-kairo-ink
 				`,
 				flat: `
-					bg-transparent text-kairo-ink-muted
+					rounded-[4px] bg-transparent text-kairo-ink-muted
 					hover:bg-kairo-surface hover:text-kairo-ink
 					data-pressed:bg-kairo-ink data-pressed:text-kairo-paper
 				`,
 				rose: `
-					pixel-btn bg-kairo-paper text-kairo-ink
-					data-pressed:bg-kairo-rose data-pressed:text-white
+					pixel-btn-subtle bg-kairo-paper text-kairo-ink
+					data-pressed:border-rose-500/40 data-pressed:bg-kairo-rose data-pressed:text-white
 				`,
 				sky: `
-					pixel-btn bg-kairo-paper text-kairo-ink
-					data-pressed:bg-kairo-sky data-pressed:text-kairo-ink
+					pixel-btn-subtle bg-kairo-paper text-kairo-ink
+					data-pressed:border-sky-500/40 data-pressed:bg-kairo-sky data-pressed:text-kairo-ink
+				`,
+				violet: `
+					pixel-btn-subtle bg-kairo-paper text-kairo-ink
+					data-pressed:border-violet-500/40 data-pressed:bg-kairo-violet data-pressed:text-white
 				`,
 			},
 		},
@@ -65,7 +73,7 @@ export function ToggleGroup({ className, ...props }: BaseToggleGroup.Props) {
 	return (
 		<BaseToggleGroup
 			className={cn(
-				'inline-flex items-center gap-1 pixel-well bg-kairo-surface p-1',
+				'inline-flex items-center gap-1 rounded-[6px] border border-kairo-border-hairline bg-kairo-paper p-0.5 shadow-[0_1px_0_0_var(--kairo-ledge)]',
 				className,
 			)}
 			data-slot="toggle-group"

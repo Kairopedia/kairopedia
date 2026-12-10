@@ -18,14 +18,14 @@ export function DialogPopup({
 	return (
 		<BaseDialog.Portal>
 			<BaseDialog.Backdrop
-				className="fixed inset-0 z-50 bg-kairo-ink/45 backdrop-blur-[1px]"
+				className="fixed inset-0 z-50 bg-kairo-ink/25 backdrop-blur-[2px]"
 				data-slot="dialog-backdrop"
 			/>
 			<BaseDialog.Popup
 				className={cn(
 					`
-						fixed top-1/2 left-1/2 z-50 flex w-[min(32rem,calc(100vw-2rem))] -translate-1/2 flex-col pixel-popup bg-kairo-paper
-						text-kairo-ink outline-none
+						fixed top-1/2 left-1/2 z-50 flex w-[min(32rem,calc(100vw-2rem))] -translate-1/2 flex-col overflow-hidden pixel-popup
+						bg-kairo-paper text-kairo-ink outline-none
 					`,
 					className,
 				)}
@@ -55,7 +55,7 @@ export function DialogHeader({ className, ...props }: ComponentProps<'div'>) {
 	return (
 		<div
 			className={cn(
-				'flex flex-col gap-1 border-b-2 border-kairo-ink bg-kairo-amber px-4 py-3 pr-11 text-kairo-amber-ink',
+				'flex flex-col gap-1 border-b border-kairo-border-hairline bg-kairo-amber-soft/65 px-4 py-3 pr-11 text-kairo-ink',
 				className,
 			)}
 			data-slot="dialog-header"
@@ -98,7 +98,7 @@ export function DialogFooter({ className, ...props }: ComponentProps<'div'>) {
 	return (
 		<div
 			className={cn(
-				'flex flex-wrap items-center justify-end gap-2.5 border-t-2 border-kairo-border-soft bg-kairo-surface/55 px-4 py-3',
+				'flex flex-wrap items-center justify-end gap-2.5 border-t border-kairo-border-hairline bg-kairo-surface/40 px-4 py-3',
 				className,
 			)}
 			data-slot="dialog-footer"
