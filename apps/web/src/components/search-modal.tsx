@@ -13,6 +13,7 @@ import {
 	Kbd,
 	KbdGroup,
 	PixelArrowRightIcon,
+	PixelCloseIcon,
 	PixelSearchIcon,
 } from '@kairopedia/ui'
 import { useEffect, useRef, useState } from 'react'
@@ -181,12 +182,27 @@ export function SearchModal({ games }: SearchModalProps) {
 				<CommandInput
 					endAddon={(
 						<Button
+							className="
+								size-7 px-0
+								sm:h-6 sm:w-auto sm:px-2
+							"
 							aria-label="关闭搜索"
 							onClick={() => setOpen(false)}
 							size="xs"
 							variant="secondary"
 						>
-							ESC
+							<PixelCloseIcon className="
+								size-3.5
+								sm:hidden
+							"
+							/>
+							<span className="
+								hidden
+								sm:inline
+							"
+							>
+								ESC
+							</span>
 						</Button>
 					)}
 					onValueChange={setQuery}
@@ -290,7 +306,11 @@ export function SearchModal({ games }: SearchModalProps) {
 					</CommandGroup>
 				</CommandList>
 
-				<CommandFooter>
+				<CommandFooter className="
+					hidden
+					sm:flex
+				"
+				>
 					<KbdGroup>
 						<Kbd>↑↓</Kbd>
 						<Kbd>↵</Kbd>

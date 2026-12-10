@@ -40,7 +40,10 @@ export function CommandDialog({
 				/>
 				<BaseDialog.Popup
 					className={cn(
-						'fixed top-[14vh] left-1/2 z-50 w-[min(34rem,calc(100vw-2rem))] -translate-x-1/2 overflow-hidden pixel-popup bg-kairo-paper outline-none',
+						`
+							fixed top-4 left-1/2 z-50 w-[min(34rem,calc(100vw-1.5rem))] -translate-x-1/2 overflow-hidden pixel-popup bg-kairo-paper outline-none
+							sm:top-[14vh] sm:w-[min(34rem,calc(100vw-2rem))]
+						`,
 						className,
 					)}
 					data-slot="command-dialog-popup"
