@@ -286,6 +286,20 @@ export type PlatformIconKey
 
 export interface PlatformIconProps extends PixelIconProps {
 	platform: PlatformIconKey
+	tone?: 'brand' | 'current'
+}
+
+export const PLATFORM_BRAND_COLORS: Record<PlatformIconKey, string> = {
+	'android': '#34A853',
+	'ios': '#3A3532',
+	'mobile-jp': '#C26D1F',
+	'pc': '#4B5D73',
+	'ps4': '#0055C4',
+	'steam': '#1F3A52',
+	'switch': '#E60012',
+	'switch2': '#E60012',
+	'web': '#0284C7',
+	'xbox': '#107C10',
 }
 
 const PLATFORM_ICON_MAP = {
@@ -301,7 +315,10 @@ const PLATFORM_ICON_MAP = {
 	'xbox': PixelXboxIcon,
 } as const
 
-export function PlatformIcon({ platform, ...props }: PlatformIconProps) {
+export function PlatformIcon({ platform, style, tone = 'brand', ...props }: PlatformIconProps) {
 	const Icon = PLATFORM_ICON_MAP[platform]
-	return <Icon {...props} />
+	const resolvedStyle = tone === 'brand'
+		? { color: PLATFORM_BRAND_COLORS[platform], ...style }
+		: style
+	return <Icon style={resolvedStyle} {...props} />
 }

@@ -363,7 +363,11 @@ export function GameExplorer({ games, yearRange }: GameExplorerProps) {
 									size="xs"
 									variant={selectedPlatform === platform ? 'primary' : 'outline'}
 								>
-									<PlatformIcon className="size-3 shrink-0" platform={platform} />
+									<PlatformIcon
+										className="size-3 shrink-0"
+										platform={platform}
+										tone={selectedPlatform === platform ? 'current' : 'brand'}
+									/>
 									<span>{PLATFORM_LABELS[platform]}</span>
 								</Button>
 							))}
@@ -526,7 +530,7 @@ export function GameExplorer({ games, yearRange }: GameExplorerProps) {
 																			key={platform}
 																			variant="default"
 																		>
-																			<PlatformIcon className="size-3 shrink-0 opacity-80" platform={platform} />
+																			<PlatformIcon className="size-3 shrink-0" platform={platform} />
 																			<span>{PLATFORM_LABELS[platform]}</span>
 																		</Badge>
 																	))}
@@ -623,7 +627,7 @@ export function GameExplorer({ games, yearRange }: GameExplorerProps) {
 															key={platform}
 															variant="default"
 														>
-															<PlatformIcon className="size-3 shrink-0 opacity-80" platform={platform} />
+															<PlatformIcon className="size-3 shrink-0" platform={platform} />
 															<span>{PLATFORM_LABELS[platform]}</span>
 														</Badge>
 													))}

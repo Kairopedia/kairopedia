@@ -1313,10 +1313,12 @@ function DocsInner() {
 
 					<Card>
 						<CardHeader>
-							<CardTitle>游戏平台像素图标 · PlatformIcon（10 枚）</CardTitle>
-							<CardDescription>
-								手绘 16×16 整数栅格像素剪影，继承 currentColor，支持直接搭配 Badge 与筛选芯片使用。
-							</CardDescription>
+							<div>
+								<CardTitle>游戏平台像素图标 · PlatformIcon（10 枚）</CardTitle>
+								<CardDescription className="mt-1">
+									手绘 16×16 整数栅格像素剪影，默认启用各平台品牌色（tone=&quot;brand&quot;），高亮按钮可切 tone=&quot;current&quot; 继承文字色。
+								</CardDescription>
+							</div>
 						</CardHeader>
 						<CardContent className="space-y-4">
 							<div className="
@@ -1343,7 +1345,7 @@ function DocsInner() {
 							<div className="flex flex-wrap items-center gap-2">
 								{PLATFORM_ICON_GALLERY.map(item => (
 									<Badge className="gap-1.5 px-2 py-0.5 font-pixel-en text-[10px]" key={item.key} variant="default">
-										<PlatformIcon className="size-3 shrink-0 text-kairo-ink-muted" platform={item.key} />
+										<PlatformIcon className="size-3 shrink-0" platform={item.key} />
 										<span className={item.key === 'mobile-jp' ? 'font-pixel text-[11px]' : undefined}>
 											{item.label}
 										</span>
