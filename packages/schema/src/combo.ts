@@ -26,6 +26,7 @@ export const combosFileSchema = z.object({
 	$schema: z.string().optional(),
 	combos: z.array(comboSchema),
 	game: slugSchema,
+	title: localizedTextSchema.optional(),
 })
 
 export type Combo = z.infer<typeof comboSchema>

@@ -127,6 +127,30 @@
 		"game": {
 			"type": "string",
 			"pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+		},
+		"title": {
+			"type": "object",
+			"properties": {
+				"en": {
+					"type": "string",
+					"minLength": 1
+				},
+				"ja": {
+					"type": "string",
+					"minLength": 1
+				},
+				"zh-Hans": {
+					"type": "string",
+					"minLength": 1
+				},
+				"zh-Hant": {
+					"type": "string",
+					"minLength": 1
+				}
+			},
+			"required": [
+				"zh-Hans"
+			]
 		}
 	},
 	"required": [
