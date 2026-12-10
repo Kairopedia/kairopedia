@@ -1,3 +1,5 @@
+import type { PlatformIconKey } from '@kairopedia/ui'
+
 import {
 	Accordion,
 	AccordionItem,
@@ -134,6 +136,7 @@ import {
 	PixelSparkleIcon,
 	PixelStarIcon,
 	PixelTrashIcon,
+	PlatformIcon,
 	Popover,
 	PopoverClose,
 	PopoverDescription,
@@ -272,6 +275,19 @@ const ICON_GALLERY = [
 	{ Icon: PixelCopyIcon, name: 'Copy' },
 	{ Icon: PixelTrashIcon, name: 'Trash' },
 	{ Icon: PixelDotsHorizontalIcon, name: 'Dots' },
+]
+
+const PLATFORM_ICON_GALLERY: { key: PlatformIconKey, label: string }[] = [
+	{ key: 'ios', label: 'iOS' },
+	{ key: 'android', label: 'Android' },
+	{ key: 'switch', label: 'Switch' },
+	{ key: 'switch2', label: 'Switch 2' },
+	{ key: 'steam', label: 'Steam' },
+	{ key: 'ps4', label: 'PS4' },
+	{ key: 'xbox', label: 'Xbox' },
+	{ key: 'pc', label: 'PC' },
+	{ key: 'mobile-jp', label: '日区功能机' },
+	{ key: 'web', label: 'Web' },
 ]
 
 function SectionHeading({
@@ -1292,22 +1308,68 @@ function DocsInner() {
 				</section>
 
 				{/* 05. Crisp 16x16 Pixel SVG Icons */}
-				<section className="space-y-4">
-					<SectionHeading eyebrow="COMPONENTS · 05 PIXEL ICONS" id="icons" title="16×16 整数栅格像素图标集" />
-					<div className="
-						grid grid-cols-3 gap-2.5
-						sm:grid-cols-7
-					"
-					>
-						{ICON_GALLERY.map(({ Icon, name }) => (
-							<div
-								className="flex flex-col items-center justify-center gap-2 pixel-box bg-kairo-paper p-3 text-kairo-ink"
-								key={name}
+				<section className="space-y-6">
+					<SectionHeading eyebrow="COMPONENTS · 05 PIXEL ICONS" id="icons" title="16×16 整数栅格像素图标与游戏平台图标" />
+
+					<Card>
+						<CardHeader>
+							<CardTitle>游戏平台像素图标 · PlatformIcon（10 枚）</CardTitle>
+							<CardDescription>
+								手绘 16×16 整数栅格像素剪影，继承 currentColor，支持直接搭配 Badge 与筛选芯片使用。
+							</CardDescription>
+						</CardHeader>
+						<CardContent className="space-y-4">
+							<div className="
+								grid grid-cols-2 gap-2.5
+								sm:grid-cols-5
+							"
 							>
-								<Icon className="size-4" />
-								<span className="font-pixel-en text-[10px] text-kairo-ink-muted">{name}</span>
+								{PLATFORM_ICON_GALLERY.map(item => (
+									<div
+										className="flex flex-col items-center justify-center gap-2 pixel-box bg-kairo-canvas/60 p-3 text-kairo-ink"
+										key={item.key}
+									>
+										<PlatformIcon className="size-5" platform={item.key} />
+										<div className="text-center">
+											<p className="font-pixel text-xs text-kairo-ink">{item.label}</p>
+											<p className="font-pixel-en text-[10px] text-kairo-ink-muted">{item.key}</p>
+										</div>
+									</div>
+								))}
 							</div>
-						))}
+
+							<Separator dashed />
+
+							<div className="flex flex-wrap items-center gap-2">
+								{PLATFORM_ICON_GALLERY.map(item => (
+									<Badge className="gap-1.5 px-2 py-0.5 font-pixel-en text-[10px]" key={item.key} variant="default">
+										<PlatformIcon className="size-3 shrink-0 text-kairo-ink-muted" platform={item.key} />
+										<span className={item.key === 'mobile-jp' ? 'font-pixel text-[11px]' : undefined}>
+											{item.label}
+										</span>
+									</Badge>
+								))}
+							</div>
+						</CardContent>
+					</Card>
+
+					<div className="space-y-2.5">
+						<p className="font-pixel text-xs text-kairo-ink-muted">基础交互 UI 像素图标（21 枚）</p>
+						<div className="
+							grid grid-cols-3 gap-2.5
+							sm:grid-cols-7
+						"
+						>
+							{ICON_GALLERY.map(({ Icon, name }) => (
+								<div
+									className="flex flex-col items-center justify-center gap-2 pixel-box bg-kairo-paper p-3 text-kairo-ink"
+									key={name}
+								>
+									<Icon className="size-4" />
+									<span className="font-pixel-en text-[10px] text-kairo-ink-muted">{name}</span>
+								</div>
+							))}
+						</div>
 					</div>
 				</section>
 			</div>
