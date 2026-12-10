@@ -15,6 +15,7 @@ export const PLATFORM_LABELS: Record<Platform, string> = {
 	'android': 'Android',
 	'ios': 'iOS',
 	'mobile-jp': '日区功能机',
+	'pc': 'PC',
 	'ps4': 'PS4',
 	'steam': 'Steam',
 	'switch': 'Switch',
@@ -45,15 +46,19 @@ export const COMBO_RATING_LABELS: Record<ComboRating, string> = {
 }
 
 export const TAG_LABELS: Record<string, string> = {
-	'classic': '经典',
+	'classic': '经典代表',
 	'collab': 'IP 联名',
-	'game-dev': '游戏开发',
-	'hot-springs': '温泉旅馆',
-	'layout': '设施布局',
-	'management': '经营管理',
-	'new-release': '新作',
-	'restaurant': '餐厅经营',
-	'simulation': '模拟经营',
+	'culture': '创作娱乐',
+	'farm': '农牧自然',
+	'food': '美食餐饮',
+	'new-release': '近期新作',
+	'resort': '度假休闲',
+	'rpg': '冒险战斗',
+	'school': '校园培育',
+	'shop': '商业店铺',
+	'sports': '体育竞技',
+	'town': '城市建设',
+	'transport': '交通航运',
 }
 
 export function formatTag(tag: string): string {

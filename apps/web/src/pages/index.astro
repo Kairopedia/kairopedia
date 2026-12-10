@@ -113,28 +113,41 @@ const contentUpdates: FeedItem[] = [
 ].toSorted((a, b) => b.dateLabel.localeCompare(a.dateLabel))
 
 const dataUpdates: FeedItem[] = explorerGames
+	.filter(game => game.hasCombos || game.catalogItemCount > 0 || game.isNew)
 	.toSorted((a, b) => b.sortKey.localeCompare(a.sortKey))
-	.map(game => (
-		game.hasCombos
-			? {
-					badgeVariant: 'amber' as const,
-					category: 'update' as const,
-					dateLabel: game.releaseMonth,
-					href: `/games/${game.id}/combos`,
-					kind: game.comboTitle ?? '相性',
-					subject: game.name,
-					title: `${game.comboCount} 条组合 · ${game.catalogItemCount} 词条`,
-				}
-			: {
-					badgeVariant: 'sky' as const,
-					category: 'update' as const,
-					dateLabel: game.releaseMonth,
-					href: `/games/${game.id}`,
-					kind: '图鉴',
-					subject: game.name,
-					title: `${game.catalogItemCount} 条基础词条`,
-				}
-	))
+	.map((game) => {
+		if (game.hasCombos) {
+			return {
+				badgeVariant: 'amber' as const,
+				category: 'update' as const,
+				dateLabel: game.releaseMonth,
+				href: `/games/${game.id}/combos`,
+				kind: game.comboTitle ?? '相性',
+				subject: game.name,
+				title: `${game.comboCount} 条组合 · ${game.catalogItemCount} 词条`,
+			}
+		}
+		if (game.catalogItemCount > 0) {
+			return {
+				badgeVariant: 'sky' as const,
+				category: 'update' as const,
+				dateLabel: game.releaseMonth,
+				href: `/games/${game.id}`,
+				kind: '图鉴',
+				subject: game.name,
+				title: `${game.catalogItemCount} 条基础词条`,
+			}
+		}
+		return {
+			badgeVariant: 'sky' as const,
+			category: 'update' as const,
+			dateLabel: game.releaseMonth,
+			href: `/games/${game.id}`,
+			kind: '新作',
+			subject: game.name,
+			title: '已收录官方基础档案与多平台发售信息',
+		}
+	})
 
 const feedItems = [...contentUpdates, ...dataUpdates]
 ---

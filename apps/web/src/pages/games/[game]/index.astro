@@ -6,11 +6,18 @@ import type { GetStaticPaths } from 'astro'
 import {
 	Badge,
 	badgeVariants,
+	buttonVariants,
 	Card,
 	CardContent,
 	CardHeader,
 	CardTitle,
+	Empty,
+	EmptyAction,
+	EmptyDescription,
+	EmptyTitle,
 	PixelArrowRightIcon,
+	PixelArrowUpRightIcon,
+	PlatformIcon,
 	Separator,
 } from '@kairopedia/ui'
 import { getCollection } from 'astro:content'
@@ -78,6 +85,10 @@ const catalogEntries = (Object.keys(catalogs) as CatalogType[])
 	.map(type => ({ catalog: catalogs[type], type }))
 	.filter((entry): entry is { catalog: NonNullable<typeof entry.catalog>, type: CatalogType } => Boolean(entry.catalog))
 
+const hasDetailedData = quickCombos.length > 0 || catalogEntries.length > 0 || relatedGuides.length > 0
+const steamRelease = game.releases.find(item => item.platform === 'steam' && item.url)
+const appStoreUrl = game.appStoreId ? `https://apps.apple.com/app/id${game.appStoreId}` : undefined
+
 const jsonLd = {
 	'@context': 'https://schema.org',
 	'@type': 'VideoGame',
@@ -107,6 +118,58 @@ const jsonLd = {
 			lg:col-span-8
 		"
 		>
+			{/* Graceful archive state for base-indexed games awaiting in-game catalog/guide data */}
+			{!hasDetailedData && (
+				<Empty>
+					<img
+						alt=""
+						class="h-16 w-auto pixel-art"
+						height={64}
+						src="/pixel/kairo-game-corner.png"
+						width={85}
+					/>
+					<EmptyTitle>基础档案已收录 · 详细词条与攻略整理中</EmptyTitle>
+					<EmptyDescription>
+						当前已整理本作中/日/英官方名、发售年表与题材档案；欢迎补充实测词条、相性表或入门攻略。
+					</EmptyDescription>
+					<EmptyAction>
+						{steamRelease?.url && (
+							<a
+								class={buttonVariants({ size: 'sm', variant: 'outline' })}
+								href={steamRelease.url}
+								rel="noreferrer"
+								target="_blank"
+							>
+								<PlatformIcon className="size-3.5 shrink-0" platform="steam" />
+								<span>Steam 商店</span>
+								<PixelArrowUpRightIcon className="size-3.5" />
+							</a>
+						)}
+						{appStoreUrl && (
+							<a
+								class={buttonVariants({ size: 'sm', variant: 'outline' })}
+								href={appStoreUrl}
+								rel="noreferrer"
+								target="_blank"
+							>
+								<PlatformIcon className="size-3.5 shrink-0" platform="ios" />
+								<span>App Store</span>
+								<PixelArrowUpRightIcon className="size-3.5" />
+							</a>
+						)}
+						<a
+							class={buttonVariants({ size: 'sm', variant: 'primary' })}
+							href={`${SITE.github}/tree/main/packages/data/games/${game.id}`}
+							rel="noreferrer"
+							target="_blank"
+						>
+							<span>参与补充数据</span>
+							<PixelArrowUpRightIcon className="size-3.5" />
+						</a>
+					</EmptyAction>
+				</Empty>
+			)}
+
 			<!-- Game-Specific Combo Quick Lookup (only for games with combos) -->
 			{quickCombos.length > 0 && (
 				<section class="space-y-3.5">
@@ -334,7 +397,10 @@ const jsonLd = {
 						<ul class="mt-2 space-y-1.5 text-xs">
 							{game.releases.map(item => (
 								<li class="flex items-center justify-between gap-2">
-									<span class="text-kairo-ink-muted">{PLATFORM_LABELS[item.platform]}</span>
+									<span class="inline-flex items-center gap-1.5 text-kairo-ink-muted">
+										<PlatformIcon className="size-3.5 shrink-0" platform={item.platform} />
+										<span>{PLATFORM_LABELS[item.platform]}</span>
+									</span>
 									<span class="font-pixel-en text-[11px] text-kairo-ink">
 										{item.date ?? '—'}
 									</span>

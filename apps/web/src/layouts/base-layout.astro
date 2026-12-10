@@ -5,7 +5,7 @@ import { Badge } from '@kairopedia/ui'
 
 import { SearchModal } from '@/components/search-modal'
 import { getAllGames, getComboTabLabel, getGameIconUrl } from '@/lib/data'
-import { pickText } from '@/lib/i18n'
+import { formatTag, pickText } from '@/lib/i18n'
 import { formatPageTitle, SITE } from '@/lib/site'
 
 import '@/styles/global.css'
@@ -40,6 +40,7 @@ const searchGames: SearchGameItem[] = allGames.map(bundle => ({
 		bundle.game.names.ja,
 		bundle.game.names.en,
 		...bundle.game.tags,
+		...bundle.game.tags.map(tag => formatTag(tag)),
 	].filter((value): value is string => Boolean(value)),
 	name: pickText(bundle.game.names),
 	subtitle: bundle.game.names.ja,

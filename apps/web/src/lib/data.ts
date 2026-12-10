@@ -42,7 +42,7 @@ export interface InitialReleaseInfo {
 	year?: string
 }
 
-export function getInitialRelease(game: Pick<Game, 'releases'>): InitialReleaseInfo {
+export function getInitialRelease(game: Pick<Game, 'releases' | 'tags'>): InitialReleaseInfo {
 	const dated = game.releases
 		.map(release => release.date)
 		.filter((date): date is string => Boolean(date))
@@ -50,7 +50,18 @@ export function getInitialRelease(game: Pick<Game, 'releases'>): InitialReleaseI
 
 	const earliest = dated[0]
 	if (!earliest) {
-		return { sortKey: '0000-00-00' }
+		if (game.tags.includes('new-release')) {
+			return {
+				month: '发售待定',
+				sortKey: '9999-99-99',
+				year: '即将发售',
+			}
+		}
+		return {
+			month: '待补录',
+			sortKey: '0000-00-00',
+			year: '待补录',
+		}
 	}
 
 	const year = earliest.slice(0, 4)

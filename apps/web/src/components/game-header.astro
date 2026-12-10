@@ -11,6 +11,7 @@ import {
 	BreadcrumbSeparator,
 	cn,
 	GameIcon,
+	PlatformIcon,
 	tabsListVariants,
 	tabsTabVariants,
 } from '@kairopedia/ui'
@@ -138,8 +139,14 @@ const comboTabLabel = getComboTabLabel(bundle)
 					)}
 					<div class="mt-2 flex flex-wrap items-center gap-1.5">
 						{game.releases.map(item => (
-							<Badge className="px-1.5 py-0.5 font-pixel-en text-[10px]" variant="outline">
-								{PLATFORM_LABELS[item.platform]}
+							<Badge
+								className={item.platform === 'mobile-jp'
+									? 'px-1.5 py-0.5 font-pixel text-[11px]'
+									: 'px-1.5 py-0.5 font-pixel-en text-[10px]'}
+								variant="outline"
+							>
+								<PlatformIcon className="size-3 shrink-0 text-kairo-ink-muted" platform={item.platform} />
+								<span>{PLATFORM_LABELS[item.platform]}</span>
 							</Badge>
 						))}
 					</div>
@@ -167,20 +174,22 @@ const comboTabLabel = getComboTabLabel(bundle)
 						</div>
 					</a>
 				)}
-				<a
-					class="
-						pixel-window-hover bg-kairo-paper px-3.5 py-1.5 text-center no-underline
-						hover:no-underline
-					"
-					href={`/games/${game.id}#catalogs`}
-				>
-					<div class="font-pixel-en text-base/tight text-kairo-ink">
-						{stats.catalogItemCount}
-					</div>
-					<div class="mt-0.5 font-pixel text-xs leading-none text-kairo-ink-muted">
-						词条
-					</div>
-				</a>
+				{stats.catalogItemCount > 0 && (
+					<a
+						class="
+							pixel-window-hover bg-kairo-paper px-3.5 py-1.5 text-center no-underline
+							hover:no-underline
+						"
+						href={`/games/${game.id}#catalogs`}
+					>
+						<div class="font-pixel-en text-base/tight text-kairo-ink">
+							{stats.catalogItemCount}
+						</div>
+						<div class="mt-0.5 font-pixel text-xs leading-none text-kairo-ink-muted">
+							词条
+						</div>
+					</a>
+				)}
 				{guideCount > 0 && (
 					<a
 						class="
