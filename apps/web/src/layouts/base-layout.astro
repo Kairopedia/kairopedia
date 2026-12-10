@@ -1,7 +1,7 @@
 ---
 import type { SearchGameItem } from '@/components/search-modal'
 
-import { Badge } from '@kairopedia/ui'
+import { Badge, KAIRO_THEME_INIT_SCRIPT, ThemeToggle } from '@kairopedia/ui'
 
 import { SearchModal } from '@/components/search-modal'
 import { getAllGames, getComboTabLabel, getGameIconUrl } from '@/lib/data'
@@ -62,6 +62,7 @@ const searchGames: SearchGameItem[] = allGames.map(bundle => ({
 		<meta content={description} property="og:description" />
 		<meta content={canonicalUrl} property="og:url" />
 		<meta content="website" property="og:type" />
+		<script set:html={KAIRO_THEME_INIT_SCRIPT} is:inline />
 		{jsonLd && (
 			<script set:html={JSON.stringify(jsonLd)} type="application/ld+json" is:inline />
 		)}
@@ -107,7 +108,10 @@ const searchGames: SearchGameItem[] = allGames.map(bundle => ({
 					</span>
 				</a>
 
-				<SearchModal games={searchGames} client:idle />
+				<div class="flex items-center gap-2">
+					<SearchModal games={searchGames} client:idle />
+					<ThemeToggle client:load />
+				</div>
 			</div>
 		</header>
 

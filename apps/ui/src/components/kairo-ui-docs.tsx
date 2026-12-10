@@ -130,11 +130,14 @@ import {
 	PixelLoader,
 	PixelMenuIcon,
 	PixelMinusIcon,
+	PixelMonitorIcon,
+	PixelMoonIcon,
 	PixelPlusIcon,
 	PixelSearchIcon,
 	PixelSlidersIcon,
 	PixelSparkleIcon,
 	PixelStarIcon,
+	PixelSunIcon,
 	PixelTrashIcon,
 	PlatformIcon,
 	Popover,
@@ -187,6 +190,7 @@ import {
 	TabsPanel,
 	TabsTab,
 	Textarea,
+	ThemeToggle,
 	Timeline,
 	TimelineContent,
 	TimelineDot,
@@ -225,12 +229,12 @@ const SIDEBAR_GROUPS = [
 ] as const
 
 const SURFACE_SWATCHES = [
-	{ className: 'bg-kairo-canvas', hex: '#FAF8F3', name: 'Canvas', token: '--kairo-canvas' },
-	{ className: 'bg-kairo-paper', hex: '#FFFFFF', name: 'Paper', token: '--kairo-paper' },
-	{ className: 'bg-kairo-surface', hex: '#F4EFE4', name: 'Surface', token: '--kairo-surface' },
-	{ className: 'bg-kairo-border-hairline', hex: '#E4DAC7', name: 'Hairline', token: '--kairo-border-hairline' },
-	{ className: 'bg-kairo-ink', dark: true, hex: '#2C2119', name: 'Ink', token: '--kairo-ink' },
-	{ className: 'bg-kairo-ink-muted', dark: true, hex: '#766658', name: 'Muted', token: '--kairo-ink-muted' },
+	{ className: 'bg-kairo-canvas', darkHex: '#1A1512', hex: '#FAF8F3', name: 'Canvas', token: '--kairo-canvas' },
+	{ className: 'bg-kairo-paper', darkHex: '#241E19', hex: '#FFFFFF', name: 'Paper', token: '--kairo-paper' },
+	{ className: 'bg-kairo-surface', darkHex: '#2E2620', hex: '#F4EFE4', name: 'Surface', token: '--kairo-surface' },
+	{ className: 'bg-kairo-border-hairline', darkHex: '#3D332A', hex: '#E4DAC7', name: 'Hairline', token: '--kairo-border-hairline' },
+	{ className: 'bg-kairo-ink', dark: true, darkHex: '#F3EADC', hex: '#2C2119', name: 'Ink', token: '--kairo-ink' },
+	{ className: 'bg-kairo-ink-muted', dark: true, darkHex: '#B1A18F', hex: '#766658', name: 'Muted', token: '--kairo-ink-muted' },
 ]
 
 const ACCENT_SWATCHES = [
@@ -275,6 +279,9 @@ const ICON_GALLERY = [
 	{ Icon: PixelCopyIcon, name: 'Copy' },
 	{ Icon: PixelTrashIcon, name: 'Trash' },
 	{ Icon: PixelDotsHorizontalIcon, name: 'Dots' },
+	{ Icon: PixelSunIcon, name: 'Sun' },
+	{ Icon: PixelMoonIcon, name: 'Moon' },
+	{ Icon: PixelMonitorIcon, name: 'Monitor' },
 ]
 
 const PLATFORM_ICON_GALLERY: { key: PlatformIconKey, label: string }[] = [
@@ -459,11 +466,14 @@ function DocsInner() {
 				<section className="scroll-mt-20 space-y-8" id="design-system">
 					{/* Colors */}
 					<div className="space-y-4">
-						<SectionHeading
-							eyebrow="DESIGN SYSTEM · 01 COLORS"
-							id="colors"
-							title="暖调像素色板与语义 Token（点击复制）"
-						/>
+						<div className="flex flex-wrap items-end justify-between gap-3">
+							<SectionHeading
+								eyebrow="DESIGN SYSTEM · 01 COLORS"
+								id="colors"
+								title="暖调像素色板与双主题 Token（点击复制）"
+							/>
+							<ThemeToggle mode="segmented" />
+						</div>
 
 						<div className="space-y-3">
 							<p className="font-pixel text-xs text-kairo-ink-muted">画布、窗口与可可墨色</p>
@@ -487,7 +497,16 @@ function DocsInner() {
 										/>
 										<div className="mt-2 space-y-0.5">
 											<p className="font-pixel text-xs text-kairo-ink">{swatch.name}</p>
-											<p className="font-pixel-en text-[10px] text-kairo-ink-muted">{swatch.hex}</p>
+											<p className="font-pixel-en text-[10px] text-kairo-ink-muted">
+												<span className="dark:hidden">{swatch.hex}</span>
+												<span className="
+													hidden
+													dark:inline
+												"
+												>
+													{swatch.darkHex}
+												</span>
+											</p>
 										</div>
 									</button>
 								))}
@@ -554,7 +573,7 @@ function DocsInner() {
 								<p className="font-pixel-en text-xs text-kairo-ink">pixel-popup</p>
 								<p className="mt-1 text-xs text-kairo-ink-muted">浮层抬升与柔边投影；用于 Dialog、Command、Menu 与 Toast。</p>
 							</div>
-							<div className="pixel-btn bg-kairo-amber p-4 text-kairo-amber-ink">
+							<div className="pixel-btn bg-kairo-amber p-4 text-kairo-on-accent">
 								<p className="font-pixel-en text-xs">pixel-btn</p>
 								<p className="mt-1 text-xs opacity-85">主操作触感按钮，按下 60ms steps(2) 下沉 1px。</p>
 							</div>
@@ -1356,10 +1375,11 @@ function DocsInner() {
 					</Card>
 
 					<div className="space-y-2.5">
-						<p className="font-pixel text-xs text-kairo-ink-muted">基础交互 UI 像素图标（21 枚）</p>
+						<p className="font-pixel text-xs text-kairo-ink-muted">基础交互 UI 像素图标（24 枚）</p>
 						<div className="
 							grid grid-cols-3 gap-2.5
-							sm:grid-cols-7
+							sm:grid-cols-6
+							md:grid-cols-8
 						"
 						>
 							{ICON_GALLERY.map(({ Icon, name }) => (

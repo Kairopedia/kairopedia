@@ -53,7 +53,7 @@
 
 ### P1 内容与体验完善
 - [x] **百科主站组件层全面切换至 Kairo-UI**：`apps/web` 的全部界面组件直接统一且仅基于 `@kairopedia/ui` 实现（缺失原语先沉淀至 `packages/ui` 并在 `ui.kairopedia.com` 建档），不另行维护第二套独立组件体系。
-- [ ] **暗色模式**：补齐 Kairo-UI 与主站的 Light / Dark / System 主题切换与暗色暖调配色。
+- [x] **暗色模式**：补齐 Kairo-UI 与主站的 Light / Dark / System 主题切换（`ThemeToggle` + 零闪烁首屏脚本）与暖可可暗色配色（含平台图标亮/暗自适应品牌色）。
 - [x] **`cmdk` 细节优化**：将「作品直达」权重置于「全站正文」之前，方便按作品名瞬时跳转。
 - [x] **开罗全系列作品索引**：基于开罗官网（`kairosoft.net/game/`）、Apple App Store 与 Steam 官方公开元数据完成 **101 款开罗全系列作品（1996–2026）** 基础档案、全平台发售年表（PC / 日区功能机 / iOS / Android / Switch / Switch 2 / Steam / PS4 / Xbox）与官方图标收录。
 - [ ] **首批 3 款重点作品实测数据**：人工核对并补全《游戏发展国++》《温泉物语2》《ONE PIECE 海洋盛宴》的完整词条与相性表，逐步标注 `verified: true`。

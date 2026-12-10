@@ -1,4 +1,6 @@
 ---
+import { KAIRO_THEME_INIT_SCRIPT, ThemeToggle } from '@kairopedia/ui'
+
 import '@/styles/global.css'
 
 interface Props {
@@ -32,6 +34,7 @@ const canonicalUrl = new URL(Astro.url.pathname, 'https://ui.kairopedia.com').to
 		<meta content={description} property="og:description" />
 		<meta content={canonicalUrl} property="og:url" />
 		<meta content="website" property="og:type" />
+		<script set:html={KAIRO_THEME_INIT_SCRIPT} is:inline />
 	</head>
 	<body class="relative isolate flex min-h-screen flex-col">
 		<!-- Dedicated Kairo-UI pixel sticky header (ui.kairopedia.com) -->
@@ -104,7 +107,7 @@ const canonicalUrl = new URL(Astro.url.pathname, 'https://ui.kairopedia.com').to
 					</nav>
 				</div>
 
-				<div class="flex items-center gap-4 font-pixel text-xs text-kairo-ink-muted">
+				<div class="flex items-center gap-3 font-pixel text-xs text-kairo-ink-muted">
 					<a
 						class="
 							hidden no-underline transition-colors
@@ -128,6 +131,7 @@ const canonicalUrl = new URL(Astro.url.pathname, 'https://ui.kairopedia.com').to
 					>
 						GitHub ↗
 					</a>
+					<ThemeToggle client:load />
 				</div>
 			</div>
 		</header>
