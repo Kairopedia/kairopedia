@@ -3,10 +3,12 @@ import type { GetStaticPaths } from 'astro'
 
 import type { ComboEntryView, ComboItemRefView, ElementGroupView } from '@/components/combo-finder'
 
+import { getCollection } from 'astro:content'
+
 import { ComboFinder } from '@/components/combo-finder'
-import { GameIcon } from '@/components/pixel-icons'
+import GameHeader from '@/components/game-header.astro'
 import BaseLayout from '@/layouts/base-layout.astro'
-import { getAllGames, getGameIconUrl } from '@/lib/data'
+import { getAllGames, getComboTabLabel } from '@/lib/data'
 import { CATALOG_TYPE_LABELS, pickText } from '@/lib/i18n'
 
 export const getStaticPaths = (async () => {
@@ -22,8 +24,13 @@ export const getStaticPaths = (async () => {
 const { bundle } = Astro.props
 const { catalogs, combos, game } = bundle
 
+const relatedGuides = await getCollection(
+	'guides',
+	entry => !entry.data.draft && entry.data.game === game.id,
+)
+
 const gameName = pickText(game.names)
-const iconUrl = getGameIconUrl(game)
+const comboTabLabel = getComboTabLabel(bundle)
 const elementMap = new Map<string, Map<string, ComboItemRefView>>()
 
 const comboViews: ComboEntryView[] = (combos?.combos ?? []).map((combo) => {
@@ -67,47 +74,13 @@ const elementGroups: ElementGroupView[] = [...elementMap.entries()].map(([type, 
 ---
 
 <BaseLayout
-	description={`${gameName} 全组合与相性查询表，支持关键词、评价等级筛选与元素双向反查。`}
-	title={`${gameName} 全组合表`}
+	description={`${gameName} ${comboTabLabel}查询表，支持评级筛选与元素双向反查。`}
+	title={`${gameName} ${comboTabLabel}`}
 >
-	<nav class="mb-6 flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground">
-		<a class="text-link-muted" href="/games">作品图鉴</a>
-		<span aria-hidden="true" class="text-muted-foreground/40">/</span>
-		<a class="text-link-muted" href={`/games/${game.id}`}>{gameName}</a>
-		<span aria-hidden="true" class="text-muted-foreground/40">/</span>
-		<span class="text-foreground">相性辞典</span>
-	</nav>
-
-	<header class="mb-8 flex items-end justify-between gap-4">
-		<div class="flex items-start gap-3.5">
-			<GameIcon alt={gameName} className="size-12" src={iconUrl} />
-			<div class="space-y-1">
-				<p class="font-pixel text-xs text-highlight-strong">◎ COMBOS</p>
-				<h1 class="
-					text-2xl font-medium tracking-tight text-foreground
-					sm:text-3xl
-				"
-				>
-					{gameName} 相性辞典
-				</h1>
-				<p class="text-sm text-muted-foreground">
-					点击任意元素即可双向反查包含它的全部组合，支持卡片 / 表格切换，并标注实测状态。
-				</p>
-			</div>
-		</div>
-		<img
-			class="
-				hidden h-12 w-auto shrink-0 pixel-art
-				sm:block
-			"
-			alt=""
-			height={48}
-			src="/pixel/kairo-combo-books.png"
-			width={53}
-		/>
-	</header>
+	<GameHeader activeTab="combos" bundle={bundle} guideCount={relatedGuides.length} slot="banner" />
 
 	<ComboFinder
+		accent={game.accent}
 		combos={comboViews}
 		elementGroups={elementGroups}
 		gameName={gameName}

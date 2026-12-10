@@ -1,13 +1,14 @@
 ---
-import type { CatalogType } from '@kairopedia/schema'
+import type { CatalogType, ComboRating } from '@kairopedia/schema'
 import type { GetStaticPaths } from 'astro'
 
 import { getCollection } from 'astro:content'
 
-import { ArrowRightIcon, GameIcon } from '@/components/pixel-icons'
+import GameHeader from '@/components/game-header.astro'
+import { ArrowRightIcon } from '@/components/pixel-icons'
 import BaseLayout from '@/layouts/base-layout.astro'
-import { getAllGames, getGameIconUrl } from '@/lib/data'
-import { CATALOG_TYPE_LABELS, formatTag, pickText, PLATFORM_LABELS } from '@/lib/i18n'
+import { getAllGames, getComboTabLabel, getGuideHref } from '@/lib/data'
+import { ACCENT_THEME, CATALOG_TYPE_LABELS, formatTag, pickText, PLATFORM_LABELS } from '@/lib/i18n'
 import { formatDate, SITE } from '@/lib/site'
 
 export const getStaticPaths = (async () => {
@@ -27,8 +28,45 @@ const relatedGuides = (await getCollection(
 )).toSorted((a, b) => b.data.date.getTime() - a.data.date.getTime())
 
 const title = pickText(game.names)
-const summary = pickText(game.summary) || `${title} 攻略、图鉴与数据整理。`
-const iconUrl = getGameIconUrl(game)
+const summary = pickText(game.summary) || `${title} 图鉴与攻略。`
+const theme = ACCENT_THEME[game.accent]
+const comboTabLabel = getComboTabLabel(bundle)
+
+const RATING_BADGE: Record<ComboRating, { className: string, text: string }> = {
+	bad: { className: 'border-border bg-surface text-muted-foreground', text: '× 不佳' },
+	good: { className: 'border-emerald-200 bg-emerald-50 text-emerald-800', text: '○ 不错' },
+	great: { className: 'border-amber-200 bg-amber-50 text-amber-800', text: '◎ 杰作' },
+	normal: { className: 'border-sky-200 bg-sky-50 text-sky-800', text: '△ 普通' },
+}
+
+const RATING_PRIORITY: Record<ComboRating, number> = {
+	bad: 3,
+	good: 1,
+	great: 0,
+	normal: 2,
+}
+
+const quickCombos = (combos?.combos ?? [])
+	.toSorted((a, b) => RATING_PRIORITY[a.rating] - RATING_PRIORITY[b.rating])
+	.slice(0, 6)
+	.map(combo => ({
+		bonus: pickText(combo.bonus),
+		id: combo.id,
+		items: combo.items.map((participant) => {
+			const found = catalogs[participant.type]?.items.find(item => item.id === participant.id)
+			return {
+				key: `${participant.type}:${participant.id}`,
+				label: found ? pickText(found.names) : participant.id,
+			}
+		}),
+		name: pickText(combo.name),
+		rating: combo.rating,
+		verified: combo.verified,
+	}))
+
+const catalogEntries = (Object.keys(catalogs) as CatalogType[])
+	.map(type => ({ catalog: catalogs[type], type }))
+	.filter((entry): entry is { catalog: NonNullable<typeof entry.catalog>, type: CatalogType } => Boolean(entry.catalog))
 
 const jsonLd = {
 	'@context': 'https://schema.org',
@@ -46,147 +84,262 @@ const jsonLd = {
 ---
 
 <BaseLayout description={summary} jsonLd={jsonLd} title={`${title} 攻略百科`}>
-	<nav class="mb-6 flex items-center gap-1.5 text-sm text-muted-foreground">
-		<a class="text-link-muted" href="/games">作品图鉴</a>
-		<span aria-hidden="true" class="text-muted-foreground/40">/</span>
-		<span class="text-foreground">{title}</span>
-	</nav>
+	<GameHeader activeTab="overview" bundle={bundle} guideCount={relatedGuides.length} slot="banner" />
 
-	<header class="space-y-5 border-b border-border pb-8">
+	<div class="
+		grid items-start gap-6
+		lg:grid-cols-12
+	"
+	>
+		<!-- Primary Content (8 cols): Feature Preview + Catalogs + Related Guides -->
 		<div class="
-			flex flex-col gap-5
-			sm:flex-row sm:items-start
+			space-y-8
+			lg:col-span-8
 		"
 		>
-			<GameIcon alt={title} className="size-20 rounded-2xl" src={iconUrl} />
-
-			<div class="min-w-0 flex-1 space-y-2.5">
-				<div class="flex flex-wrap items-start justify-between gap-3">
-					<div>
-						<h1 class="
-							text-2xl font-medium tracking-tight text-foreground
-							sm:text-3xl
-						"
-						>{title}</h1>
-						<p class="mt-0.5 text-xs text-muted-foreground">
-							{[game.names.ja, game.names.en].filter(Boolean).join(' · ')}
-						</p>
-					</div>
-
-					{combos && (
+			<!-- Game-Specific Combo Quick Lookup (only for games with combos) -->
+			{quickCombos.length > 0 && (
+				<section class="space-y-3.5">
+					<div class="flex flex-wrap items-end justify-between gap-3">
+						<div>
+							<p class={`
+								font-pixel-en text-[11px]
+								${theme.text}
+							`}
+							>
+								FEATURED COMBOS
+							</p>
+							<h2 class="mt-0.5 font-pixel text-lg/snug text-foreground">
+								{comboTabLabel}速查
+							</h2>
+						</div>
 						<a
-							class="
-								group inline-flex items-center gap-1.5 rounded-full border border-highlight-soft bg-highlight-soft/25 px-3.5 py-1.5
-								text-xs font-medium text-highlight-strong no-underline transition-colors
-								hover:bg-highlight-soft/40 hover:no-underline
-							"
+							class={`
+								group inline-flex items-center gap-1 font-pixel text-xs no-underline
+								hover:underline
+								${theme.text}
+							`}
 							href={`/games/${game.id}/combos`}
 						>
-							<span class="font-pixel text-[11px]">◎</span>
-							<span>相性辞典 ({combos.combos.length})</span>
+							<span>全部 ({combos?.combos.length ?? 0})</span>
 							<ArrowRightIcon className="
-								size-3 transition-transform
+								size-3.5 transition-transform
 								group-hover:translate-x-0.5
 							"
 							/>
 						</a>
+					</div>
+
+					<div class="
+						grid gap-3
+						sm:grid-cols-2
+					"
+					>
+						{quickCombos.map((combo) => {
+							const badge = RATING_BADGE[combo.rating]
+							return (
+								<article class="flex flex-col rounded-xl border field-card-hover border-border bg-popover p-4">
+									<div class="flex items-start justify-between gap-2">
+										<div class="space-y-2">
+											{combo.name && (
+												<h3 class="text-sm font-semibold text-foreground">{combo.name}</h3>
+											)}
+											<div class="flex flex-wrap items-center gap-1">
+												{combo.items.map((item, idx) => (
+													<span class="inline-flex items-center gap-1">
+														{idx > 0 && <span class="font-pixel-en text-[11px] text-muted-foreground">+</span>}
+														<a
+															class={`
+																rounded-md border border-border bg-background px-1.5 py-0.5 text-xs text-foreground no-underline transition-colors
+																hover:no-underline
+																${theme.chipHover}
+															`}
+															href={`/games/${game.id}/combos?element=${encodeURIComponent(item.key)}`}
+															title={`反查包含「${item.label}」的组合`}
+														>
+															{item.label}
+														</a>
+													</span>
+												))}
+											</div>
+										</div>
+										<span class={`
+											shrink-0 rounded-md border px-2 py-1 font-pixel text-xs leading-none whitespace-nowrap
+											${badge.className}
+										`}
+										>
+											{badge.text}
+										</span>
+									</div>
+
+									{combo.bonus && (
+										<p class="mt-2.5 flex-1 text-xs/5 text-muted-foreground">{combo.bonus}</p>
+									)}
+								</article>
+							)
+						})}
+					</div>
+				</section>
+			)}
+
+			<!-- Catalogs Section -->
+			{catalogEntries.length > 0 && (
+				<section class="scroll-mt-20 space-y-3.5" id="catalogs">
+					<div>
+						<p class={`
+							font-pixel-en text-[11px]
+							${theme.text}
+						`}
+						>
+							CATALOG
+						</p>
+						<h2 class="mt-0.5 font-pixel text-lg/snug text-foreground">词条图鉴</h2>
+					</div>
+
+					<div class={catalogEntries.length > 1
+						? `
+							grid gap-3.5
+							sm:grid-cols-2
+						`
+						: 'grid gap-3.5'}
+					>
+						{catalogEntries.map(({ catalog, type }) => (
+							<div class="rounded-xl border border-border bg-popover p-4 field-card">
+								<div class="flex items-baseline justify-between gap-2">
+									<h3 class="font-pixel text-sm text-foreground">{CATALOG_TYPE_LABELS[type]}</h3>
+									<span class="font-pixel-en text-xs text-muted-foreground">
+										{catalog.items.length}
+									</span>
+								</div>
+								<ul class="mt-3 flex flex-wrap gap-1.5">
+									{catalog.items.map(item => (
+										<li class="rounded-md border border-border bg-background px-2 py-0.5 text-xs text-foreground">
+											{pickText(item.names)}
+											{item.category && (
+												<span class="ml-1 text-[11px] text-muted-foreground">· {item.category}</span>
+											)}
+										</li>
+									))}
+								</ul>
+							</div>
+						))}
+					</div>
+				</section>
+			)}
+
+			<!-- Related Guides -->
+			{relatedGuides.length > 0 && (
+				<section class="scroll-mt-20 space-y-3.5" id="guides">
+					<div class="flex flex-wrap items-end justify-between gap-3">
+						<div>
+							<p class={`
+								font-pixel-en text-[11px]
+								${theme.text}
+							`}
+							>
+								GUIDES
+							</p>
+							<h2 class="mt-0.5 font-pixel text-lg/snug text-foreground">攻略</h2>
+						</div>
+						<a
+							class={`
+								group inline-flex items-center gap-1 font-pixel text-xs no-underline
+								hover:underline
+								${theme.text}
+							`}
+							href={`/games/${game.id}/guides`}
+						>
+							<span>全部 ({relatedGuides.length})</span>
+							<ArrowRightIcon className="
+								size-3.5 transition-transform
+								group-hover:translate-x-0.5
+							"
+							/>
+						</a>
+					</div>
+
+					<ul class="divide-y divide-border overflow-hidden rounded-xl border border-border bg-popover field-card">
+						{relatedGuides.slice(0, 3).map(entry => (
+							<li>
+								<a
+									class="
+										group flex flex-col gap-1 px-4 py-3.5 text-left no-underline transition-colors
+										hover:bg-background/60 hover:no-underline
+										sm:grid sm:grid-cols-[5.5rem_minmax(0,1fr)] sm:items-baseline sm:gap-x-4
+									"
+									href={getGuideHref(entry)}
+								>
+									<span class="font-pixel-en text-[11px] whitespace-nowrap text-muted-foreground">
+										{formatDate(entry.data.date)}
+									</span>
+									<span class="min-w-0 space-y-0.5">
+										<span class="
+											block text-sm font-medium text-foreground transition-colors
+											group-hover:text-highlight-strong
+										"
+										>
+											{entry.data.title}
+										</span>
+										<span class="block text-xs text-muted-foreground">{entry.data.summary}</span>
+									</span>
+								</a>
+							</li>
+						))}
+					</ul>
+				</section>
+			)}
+		</div>
+
+		<!-- Sidebar (4 cols): Compact Fact Sheet & Release Timeline -->
+		<aside class="
+			space-y-4
+			lg:col-span-4
+		"
+		>
+			<section class="space-y-3 rounded-xl border border-border bg-popover p-4 field-card">
+				<div class="flex items-center justify-between gap-2">
+					<p class={`
+						font-pixel-en text-[11px]
+						${theme.text}
+					`}
+					>
+						PROFILE
+					</p>
+					{!game.verified && (
+						<span class="rounded-sm bg-surface px-1.5 py-0.5 font-pixel text-xs leading-none text-muted-foreground">
+							○ 待核对
+						</span>
 					)}
 				</div>
 
-				{game.summary && <p class="text-sm/6 text-muted-foreground">{summary}</p>}
+				{game.summary && (
+					<p class="text-xs/relaxed text-muted-foreground">{summary}</p>
+				)}
 
-				<div class="flex flex-wrap gap-1.5 pt-1">
-					{game.releases.map(release => (
-						<span class="rounded-md bg-muted px-2 py-0.5 font-mono text-xs text-foreground/85">
-							{PLATFORM_LABELS[release.platform]}
-							{release.date ? ` · ${release.date}` : ''}
-						</span>
-					))}
-					{game.tags.map(tag => (
-						<span class="rounded-md border border-border px-2 py-0.5 text-xs text-muted-foreground">
-							{formatTag(tag)}
-						</span>
-					))}
+				<div class="border-t border-border pt-3">
+					<p class="font-pixel text-xs text-foreground">发售年表</p>
+					<ul class="mt-2 space-y-1.5 text-xs">
+						{game.releases.map(item => (
+							<li class="flex items-center justify-between gap-2">
+								<span class="text-muted-foreground">{PLATFORM_LABELS[item.platform]}</span>
+								<span class="font-pixel-en text-[11px] text-foreground">
+									{item.date ?? '—'}
+								</span>
+							</li>
+						))}
+					</ul>
 				</div>
-			</div>
-		</div>
 
-		{!game.verified && (
-			<p class="rounded-xl border border-border bg-muted/40 px-4 py-2.5 text-xs text-muted-foreground">
-				数据状态：待实测验证{game.source ? `（${game.source}）` : ''}
-			</p>
-		)}
-	</header>
-
-	{Object.keys(catalogs).length > 0 && (
-		<section class="mt-10 space-y-4">
-			<h2 class="text-base font-semibold text-foreground">已收录数据分类</h2>
-			<div class="
-				grid gap-4
-				sm:grid-cols-2
-			"
-			>
-				{(Object.keys(catalogs) as CatalogType[]).map((type) => {
-					const catalog = catalogs[type]
-					if (!catalog) {
-						return null
-					}
-					return (
-						<div class="rounded-xl border border-border bg-popover p-4 shadow-halo">
-							<div class="flex items-baseline justify-between gap-2">
-								<h3 class="text-sm font-medium text-foreground">{CATALOG_TYPE_LABELS[type]}</h3>
-								<span class="font-mono text-xs text-muted-foreground tabular-nums">
-									{catalog.items.length} 条
-								</span>
-							</div>
-							<ul class="mt-3 flex flex-wrap gap-1.5">
-								{catalog.items.map(item => (
-									<li class="rounded-md border border-border bg-muted/45 px-2 py-0.5 text-xs text-foreground">
-										{pickText(item.names)}
-										{item.category && (
-											<span class="ml-1 text-[11px] text-muted-foreground">· {item.category}</span>
-										)}
-									</li>
-								))}
-							</ul>
-						</div>
-					)
-				})}
-			</div>
-		</section>
-	)}
-
-	{relatedGuides.length > 0 && (
-		<section class="mt-12 space-y-4">
-			<h2 class="text-base font-semibold text-foreground">相关攻略</h2>
-			<ul class="divide-y divide-border border-y border-border">
-				{relatedGuides.map(entry => (
-					<li>
-						<a
-							class="
-								group flex flex-col gap-1 py-3.5 text-left no-underline transition-colors
-								hover:no-underline
-								sm:grid sm:grid-cols-[5.5rem_minmax(0,1fr)] sm:items-baseline sm:gap-x-4
-							"
-							href={`/guides/${entry.id}`}
-						>
-							<span class="font-mono text-xs whitespace-nowrap text-muted-foreground tabular-nums">
-								{formatDate(entry.data.date)}
+				{game.tags.length > 0 && (
+					<div class="flex flex-wrap gap-1.5 border-t border-border pt-3">
+						{game.tags.map(tag => (
+							<span class="rounded-sm bg-surface px-2 py-0.5 font-pixel text-xs leading-none text-muted-foreground">
+								{formatTag(tag)}
 							</span>
-							<span class="min-w-0 space-y-1">
-								<span class="
-									block text-[15px] font-medium text-foreground transition-colors
-									group-hover:text-highlight-strong
-								"
-								>
-									{entry.data.title}
-								</span>
-								<span class="block text-sm text-muted-foreground">{entry.data.summary}</span>
-							</span>
-						</a>
-					</li>
-				))}
-			</ul>
-		</section>
-	)}
+						))}
+					</div>
+				)}
+			</section>
+		</aside>
+	</div>
 </BaseLayout>

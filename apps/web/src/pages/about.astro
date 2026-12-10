@@ -1,0 +1,116 @@
+---
+import BaseLayout from '@/layouts/base-layout.astro'
+import { SITE } from '@/lib/site'
+---
+
+<BaseLayout
+	description="关于 Kairopedia 非官方开罗游戏中文百科、数据核验标准、官方图标版权边界与分目录开源许可证。"
+	title="关于与许可"
+>
+	<div class="mx-auto max-w-3xl">
+		<article class="
+			space-y-6 rounded-xl border border-border bg-popover p-6 field-card
+			sm:p-8
+		"
+		>
+			<header class="flex items-center justify-between gap-4 border-b border-border pb-5">
+				<div class="space-y-1">
+					<p class="font-pixel-en text-[11px] text-highlight-strong">ABOUT</p>
+					<h1 class="font-pixel text-2xl/tight text-foreground">关于 Kairopedia</h1>
+				</div>
+				<img
+					class="
+						hidden h-16 w-auto shrink-0 pixel-art
+						sm:block
+					"
+					alt=""
+					height={64}
+					src="/pixel/kairo-wiki-island.png"
+					width={71}
+				/>
+			</header>
+
+			<section class="space-y-2.5 text-sm/7 text-foreground/90">
+				<h2 class="font-pixel text-base text-foreground">非官方粉丝站声明</h2>
+				<p>
+					Kairopedia 是由玩家维护的非官方开罗游戏中文百科，与株式会社カイロソフト（Kairosoft Co., Ltd.）无隶属或授权关系。
+				</p>
+				<p>
+					站内使用的作品官方图标归原版权方所有，仅用于条目识别；其余像素装饰插画与界面素材均为本项目原创绘制。
+				</p>
+			</section>
+
+			<section class="space-y-2.5 border-t border-border pt-5 text-sm/7 text-foreground/90">
+				<h2 class="font-pixel text-base text-foreground">数据核验原则</h2>
+				<ul class="list-disc space-y-1.5 pl-5 text-muted-foreground">
+					<li>
+						<span class="font-pixel text-xs text-emerald-700">✓ 已实测</span>
+						：已在对应游戏版本内亲测核对过的词条与组合数据。
+					</li>
+					<li>
+						<span class="font-pixel text-xs text-foreground">○ 待核对</span>
+						：脚手架示例或公开情报整理，待实机验证后转正。
+					</li>
+				</ul>
+			</section>
+
+			<section class="space-y-3 border-t border-border pt-5 text-sm/7 text-foreground/90">
+				<h2 class="font-pixel text-base text-foreground">分目录许可证</h2>
+				<ul class="space-y-2 text-xs text-muted-foreground">
+					<li class="
+						flex flex-wrap items-baseline justify-between gap-2 rounded-lg border border-border bg-background px-3.5
+						py-2
+					"
+					>
+						<span class="font-medium text-foreground">网站应用与工具源码（apps/web）</span>
+						<span class="font-mono">AGPL-3.0</span>
+					</li>
+					<li class="
+						flex flex-wrap items-baseline justify-between gap-2 rounded-lg border border-border bg-background px-3.5
+						py-2
+					"
+					>
+						<span class="font-medium text-foreground">Kairo-UI 组件库与文档站（packages/ui · apps/ui）</span>
+						<span class="font-mono">MIT</span>
+					</li>
+					<li class="
+						flex flex-wrap items-baseline justify-between gap-2 rounded-lg border border-border bg-background px-3.5
+						py-2
+					"
+					>
+						<span class="font-medium text-foreground">数据 Schema 与校验器（packages/schema）</span>
+						<span class="font-mono">MIT</span>
+					</li>
+					<li class="
+						flex flex-wrap items-baseline justify-between gap-2 rounded-lg border border-border bg-background px-3.5
+						py-2
+					"
+					>
+						<span class="font-medium text-foreground">结构化游戏数据（packages/data）</span>
+						<span class="font-mono">CC BY-SA 4.0</span>
+					</li>
+					<li class="
+						flex flex-wrap items-baseline justify-between gap-2 rounded-lg border border-border bg-background px-3.5
+						py-2
+					"
+					>
+						<span class="font-medium text-foreground">原创攻略与资讯文章（content/guides）</span>
+						<span class="font-mono">CC BY-NC-SA 4.0</span>
+					</li>
+				</ul>
+			</section>
+
+			<section class="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-5 text-xs text-muted-foreground">
+				<span>欢迎提交数据勘误、实测组合或原创攻略。</span>
+				<a
+					class="text-link font-medium"
+					href={SITE.github}
+					rel="noreferrer"
+					target="_blank"
+				>
+					GitHub 仓库 →
+				</a>
+			</section>
+		</article>
+	</div>
+</BaseLayout>

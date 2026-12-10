@@ -2,24 +2,28 @@
 import { getCollection } from 'astro:content'
 
 import BaseLayout from '@/layouts/base-layout.astro'
+import { getAllGames } from '@/lib/data'
+import { pickText } from '@/lib/i18n'
 import { formatDate } from '@/lib/site'
 
 const news = (await getCollection('news', entry => !entry.data.draft))
 	.toSorted((a, b) => b.data.date.getTime() - a.data.date.getTime())
+
+const games = await getAllGames()
+const gameNames = new Map(games.map(bundle => [bundle.game.id, pickText(bundle.game.names)]))
 ---
 
 <BaseLayout description="开罗游戏新作发布、移植消息与 Kairopedia 站点动态。" title="资讯">
-	<header class="mb-8 flex items-end justify-between gap-4">
-		<div class="space-y-2">
-			<p class="font-pixel text-xs text-highlight-strong">NEWS</p>
-			<h1 class="
-				text-2xl font-medium tracking-tight text-foreground
-				sm:text-3xl
-			"
-			>站点与新作资讯</h1>
-			<p class="text-sm text-muted-foreground">
-				跟踪开罗新作发售、多平台移植消息与 Kairopedia 更新日志。
-			</p>
+	<nav class="mb-4 flex items-center gap-1.5 text-xs text-muted-foreground">
+		<a class="text-link-muted" href="/">首页</a>
+		<span aria-hidden="true" class="text-muted-foreground/40">/</span>
+		<span class="text-foreground">资讯</span>
+	</nav>
+
+	<header class="mb-6 flex items-end justify-between gap-4">
+		<div class="space-y-1">
+			<p class="font-pixel-en text-[11px] text-highlight-strong">NEWS</p>
+			<h1 class="font-pixel text-2xl/tight text-foreground">资讯</h1>
 		</div>
 		<img
 			class="
@@ -33,29 +37,40 @@ const news = (await getCollection('news', entry => !entry.data.draft))
 		/>
 	</header>
 
-	<ul class="divide-y divide-border border-y border-border">
+	<ul class="divide-y divide-border overflow-hidden rounded-xl border border-border bg-popover field-card">
 		{news.map(entry => (
 			<li>
 				<a
 					class="
-						group flex flex-col gap-1 py-4 text-left no-underline transition-colors
-						hover:no-underline
-						sm:grid sm:grid-cols-[5.5rem_minmax(0,1fr)] sm:items-baseline sm:gap-x-4
+						group flex flex-col gap-1.5 px-5 py-4 text-left no-underline transition-colors
+						hover:bg-background/60 hover:no-underline
+						sm:grid sm:grid-cols-[6rem_minmax(0,1fr)] sm:items-baseline sm:gap-x-4
 					"
 					href={`/news/${entry.id}`}
 				>
-					<span class="font-mono text-xs whitespace-nowrap text-muted-foreground tabular-nums">
+					<span class="font-pixel-en text-[11px] whitespace-nowrap text-muted-foreground">
 						{formatDate(entry.data.date)}
 					</span>
 					<span class="min-w-0 space-y-1">
-						<span class="
-							block text-base font-medium text-foreground transition-colors
-							group-hover:text-highlight-strong
-						"
-						>
-							{entry.data.title}
+						<span class="flex flex-wrap items-center justify-between gap-2">
+							<span class="
+								text-[15px] font-semibold text-foreground transition-colors
+								group-hover:text-highlight-strong
+							"
+							>
+								{entry.data.title}
+							</span>
+							{entry.data.games.length > 0 && (
+								<span class="flex items-center gap-1">
+									{entry.data.games.slice(0, 2).map(gameId => (
+										<span class="rounded-sm bg-surface px-1.5 py-0.5 font-pixel text-xs leading-none text-muted-foreground">
+											{gameNames.get(gameId) ?? gameId}
+										</span>
+									))}
+								</span>
+							)}
 						</span>
-						<span class="block text-sm text-muted-foreground">{entry.data.summary}</span>
+						<span class="block text-xs/relaxed text-muted-foreground">{entry.data.summary}</span>
 					</span>
 				</a>
 			</li>

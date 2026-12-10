@@ -1,0 +1,79 @@
+---
+import type { GetStaticPaths } from 'astro'
+
+import { getCollection } from 'astro:content'
+
+import GameHeader from '@/components/game-header.astro'
+import BaseLayout from '@/layouts/base-layout.astro'
+import { getAllGames, getGuideHref } from '@/lib/data'
+import { pickText } from '@/lib/i18n'
+import { formatDate } from '@/lib/site'
+
+export const getStaticPaths = (async () => {
+	const games = await getAllGames()
+	const guides = await getCollection('guides', entry => !entry.data.draft)
+
+	return games
+		.map((bundle) => {
+			const gameGuides = guides
+				.filter(entry => entry.data.game === bundle.game.id)
+				.toSorted((a, b) => b.data.date.getTime() - a.data.date.getTime())
+			return { bundle, gameGuides }
+		})
+		.filter(({ gameGuides }) => gameGuides.length > 0)
+		.map(({ bundle, gameGuides }) => ({
+			params: { game: bundle.game.id },
+			props: { bundle, gameGuides },
+		}))
+}) satisfies GetStaticPaths
+
+const { bundle, gameGuides } = Astro.props
+const gameName = pickText(bundle.game.names)
+---
+
+<BaseLayout
+	description={`${gameName} 原创攻略与进阶心得。`}
+	title={`${gameName} 攻略`}
+>
+	<GameHeader activeTab="guides" bundle={bundle} guideCount={gameGuides.length} slot="banner" />
+
+	<ul class="divide-y divide-border overflow-hidden rounded-xl border border-border bg-popover field-card">
+		{gameGuides.map(entry => (
+			<li>
+				<a
+					class="
+						group flex flex-col gap-1.5 px-5 py-4 text-left no-underline transition-colors
+						hover:bg-background/60 hover:no-underline
+						sm:grid sm:grid-cols-[6rem_minmax(0,1fr)] sm:items-baseline sm:gap-x-4
+					"
+					href={getGuideHref(entry)}
+				>
+					<span class="font-pixel-en text-[11px] whitespace-nowrap text-muted-foreground">
+						{formatDate(entry.data.date)}
+					</span>
+					<span class="min-w-0 space-y-1">
+						<span class="flex flex-wrap items-center justify-between gap-2">
+							<span class="
+								text-[15px] font-semibold text-foreground transition-colors
+								group-hover:text-highlight-strong
+							"
+							>
+								{entry.data.title}
+							</span>
+							{entry.data.tags.length > 0 && (
+								<span class="flex items-center gap-1">
+									{entry.data.tags.slice(0, 3).map(tag => (
+										<span class="rounded-sm bg-surface px-1.5 py-0.5 font-pixel text-xs leading-none text-muted-foreground">
+											{tag}
+										</span>
+									))}
+								</span>
+							)}
+						</span>
+						<span class="block text-xs/relaxed text-muted-foreground">{entry.data.summary}</span>
+					</span>
+				</a>
+			</li>
+		))}
+	</ul>
+</BaseLayout>

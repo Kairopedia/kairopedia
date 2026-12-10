@@ -2,7 +2,7 @@
 import type { SearchGameItem } from '@/components/search-modal'
 
 import { SearchModal } from '@/components/search-modal'
-import { getAllGames, getGameIconUrl } from '@/lib/data'
+import { getAllGames, getComboTabLabel, getGameIconUrl } from '@/lib/data'
 import { pickText } from '@/lib/i18n'
 import { formatPageTitle, SITE } from '@/lib/site'
 
@@ -24,10 +24,10 @@ const {
 
 const fullTitle = formatPageTitle(title)
 const canonicalUrl = new URL(Astro.url.pathname, SITE.url).toString()
-const pathname = Astro.url.pathname
 
 const allGames = await getAllGames()
 const searchGames: SearchGameItem[] = allGames.map(bundle => ({
+	comboTitle: bundle.game.hasCombos ? getComboTabLabel(bundle) : undefined,
 	hasCombos: bundle.game.hasCombos,
 	iconUrl: getGameIconUrl(bundle.game),
 	id: bundle.game.id,
@@ -42,28 +42,6 @@ const searchGames: SearchGameItem[] = allGames.map(bundle => ({
 	name: pickText(bundle.game.names),
 	subtitle: bundle.game.names.ja,
 }))
-
-const navItems = [
-	{ href: '/games', label: '作品' },
-	{ href: '/combos', label: '相性' },
-	{ href: '/guides', label: '攻略' },
-	{ href: '/news', label: '资讯' },
-] as const
-
-function isActive(href: string): boolean {
-	if (href === '/combos') {
-		return pathname === '/combos'
-			|| pathname.startsWith('/combos/')
-			|| /^\/games\/[^/]+\/combos\/?$/.test(pathname)
-	}
-	if (href === '/games') {
-		if (/^\/games\/[^/]+\/combos\/?$/.test(pathname)) {
-			return false
-		}
-		return pathname === '/games' || pathname.startsWith('/games/')
-	}
-	return pathname === href || pathname.startsWith(`${href}/`)
-}
 ---
 
 <!doctype html>
@@ -86,107 +64,94 @@ function isActive(href: string): boolean {
 		)}
 	</head>
 	<body class="relative isolate flex min-h-screen flex-col">
-		<div class="
-			mx-auto flex w-full max-w-3xl flex-1 flex-col px-4 pt-8
-			sm:px-6
-			md:pt-12
-		"
-		>
-			<!-- Minimal editorial header modeled on imi's SiteHeader -->
-			<header class="flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
+		<!-- Zero-tab frosted sticky topbar: brand left, ⌘K command palette right -->
+		<header class="sticky top-0 z-30 border-b border-border bg-background/92 backdrop-blur-md">
+			<div class="
+				mx-auto flex h-14 w-full max-w-5xl items-center justify-between gap-4 px-4
+				sm:px-6
+			"
+			>
 				<a
 					class="
-						group inline-flex items-center gap-2.5 text-foreground no-underline
+						group inline-flex shrink-0 items-center gap-2 text-foreground no-underline
 						hover:no-underline
 					"
 					href="/"
 				>
 					<img
 						class="
-							h-7 w-8 shrink-0 transition-transform duration-150 pixel-art
+							h-6 w-7 shrink-0 transition-transform duration-150 pixel-art
 							group-hover:-translate-y-0.5
 						"
 						alt=""
-						height={28}
+						height={24}
 						src="/pixel/kairo-combo-books.png"
-						width={32}
+						width={28}
 					/>
-					<span class="inline-flex items-baseline gap-2">
-						<span class="text-base font-semibold tracking-tight text-foreground">
-							Kairopedia
+					<span class="inline-flex items-center gap-2">
+						<span class="font-pixel-en text-sm tracking-tight text-foreground">
+							KAIROPEDIA
 						</span>
-						<span class="font-pixel text-[11px] text-muted-foreground">
+						<span class="
+							hidden rounded-sm bg-highlight-soft/35 px-1.5 py-0.5 font-pixel text-xs leading-none text-highlight-strong
+							sm:inline-flex
+						"
+						>
 							开罗百科
 						</span>
 					</span>
 				</a>
 
-				<div class="flex items-center gap-4">
-					<nav
-						aria-label="主导航"
-						class="flex items-center gap-4 text-sm"
-					>
-						{navItems.map(item => (
-							<a
-								class={isActive(item.href) ? 'text-link font-medium' : 'text-link-muted'}
-								href={item.href}
-							>
-								{item.label}
-							</a>
-						))}
-					</nav>
+				<SearchModal games={searchGames} client:idle />
+			</div>
+		</header>
 
-					<SearchModal games={searchGames} client:idle />
-				</div>
-			</header>
+		<!-- Optional full-bleed banner slot (per-game accent header band) -->
+		<slot name="banner" />
 
-			<main
-				class="mt-10 flex-1"
-				data-pagefind-body={noindex ? undefined : ''}
+		<main
+			class="
+				mx-auto w-full max-w-5xl flex-1 px-4 py-7
+				sm:px-6
+			"
+			data-pagefind-body={noindex ? undefined : ''}
+		>
+			<slot />
+		</main>
+
+		<!-- Light, cozy single-line footer -->
+		<footer class="mt-14 border-t border-border/70">
+			<div class="
+				mx-auto flex w-full max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-6
+				text-xs text-muted-foreground
+				sm:px-6
+			"
 			>
-				<slot />
-			</main>
-
-			<!-- Quiet editorial footer modeled on imi's Footer -->
-			<footer class="mt-20 border-t border-border pt-8 pb-12 text-sm text-muted-foreground">
-				<div class="flex flex-col gap-3">
-					<div class="flex flex-wrap items-center justify-between gap-3">
-						<div class="inline-flex items-center gap-2 text-foreground">
-							<img
-								alt=""
-								class="h-5 w-6 shrink-0 pixel-art"
-								height={20}
-								src="/pixel/kairo-combo-books.png"
-								width={24}
-							/>
-							<span class="font-medium">Kairopedia</span>
-							<span aria-hidden="true" class="text-muted-foreground/40">·</span>
-							<span class="text-muted-foreground">开罗游戏中文百科</span>
-						</div>
-
-						<div class="flex items-center gap-4 text-xs">
-							<a class="text-link-muted" href="/games">作品图鉴</a>
-							<a class="text-link-muted" href="/combos">相性辞典</a>
-							<a
-								class="text-link-muted"
-								href={SITE.github}
-								rel="noreferrer"
-								target="_blank"
-							>
-								GitHub
-							</a>
-						</div>
-					</div>
-
-					<p class="text-xs/relaxed text-muted-foreground">
-						玩家维护的非官方开罗游戏百科，与株式会社カイロソフト（Kairosoft Co., Ltd.）无关。作品官方图标归原版权方所有，仅用于条目识别。
-					</p>
-
-					<p class="font-mono text-[11px] text-muted-foreground/80">
-						源码 AGPL-3.0 · 结构化数据 CC BY-SA 4.0 · 原创攻略 CC BY-NC-SA 4.0
-					</p>
+				<div class="inline-flex items-center gap-2">
+					<img
+						alt=""
+						class="h-4 w-5 shrink-0 pixel-art"
+						height={16}
+						src="/pixel/kairo-combo-books.png"
+						width={20}
+					/>
+					<span class="font-pixel-en text-[11px] text-foreground">KAIROPEDIA</span>
+					<span aria-hidden="true" class="text-muted-foreground/40">·</span>
+					<span>非官方开罗游戏百科</span>
 				</div>
-			</footer>
-		</div>
+
+				<div class="flex items-center gap-4">
+					<a class="text-link-muted" href="/about">关于与许可</a>
+					<a
+						class="text-link-muted"
+						href={SITE.github}
+						rel="noreferrer"
+						target="_blank"
+					>
+						GitHub
+					</a>
+				</div>
+			</div>
+		</footer>
 	</body>
 </html>

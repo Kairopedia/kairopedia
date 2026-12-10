@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import { ArrowRightIcon, GameIcon, SearchIcon } from '@/components/pixel-icons'
 
 export interface SearchGameItem {
+	comboTitle?: string
 	hasCombos: boolean
 	iconUrl?: string
 	id: string
@@ -35,10 +36,9 @@ interface SearchModalProps {
 }
 
 const QUICK_LINKS = [
-	{ description: '按平台与标签浏览全作品档案', href: '/games', keywords: ['games', '作品', '图鉴'], label: '作品图鉴' },
-	{ description: '2 元素研发搭配与 3 设施契合反查', href: '/combos', keywords: ['combos', '相性', '组合', '辞典'], label: '相性辞典' },
-	{ description: '原创入门思路与进阶指南', href: '/guides', keywords: ['guides', '攻略', '指南'], label: '原创攻略' },
-	{ description: '新作发售与多平台移植动态', href: '/news', keywords: ['news', '资讯', '新闻'], label: '站点资讯' },
+	{ href: '/', keywords: ['home', 'games', '全部作品', '作品', '图鉴', '编年'], label: '全部作品' },
+	{ href: '/news', keywords: ['news', '资讯', '新作', '动态'], label: '资讯' },
+	{ href: '/about', keywords: ['about', '关于', '许可', '版权'], label: '关于与许可' },
 ] as const
 
 const GROUP_CLASS = `
@@ -137,23 +137,34 @@ export function SearchModal({ games }: SearchModalProps) {
 		<>
 			<button
 				className="
-					inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-full border border-border bg-muted/70 px-2.5
-					py-1 text-xs text-muted-foreground transition-colors duration-150
-					hover:border-highlight-soft hover:text-highlight-strong
+					inline-flex shrink-0 cursor-pointer items-center gap-2 rounded-lg border border-border bg-popover px-2.5
+					py-1.5 text-xs text-muted-foreground shadow-halo transition-colors duration-150
+					hover:border-highlight-soft hover:text-foreground
+					sm:px-3
 				"
 				aria-label="打开全站命令搜索"
 				onClick={() => setOpen(true)}
 				type="button"
 			>
-				<SearchIcon className="size-3.5" />
+				<SearchIcon className="size-3.5 shrink-0" />
+				<span className="
+					hidden
+					md:inline
+				"
+				>
+					搜索作品、词条或攻略...
+				</span>
 				<span className="
 					hidden
 					sm:inline
+					md:hidden
 				"
 				>
 					搜索
 				</span>
-				<kbd className="font-mono text-[10px] text-muted-foreground/80">⌘K</kbd>
+				<kbd className="rounded-sm bg-surface px-1.5 py-0.5 font-pixel-en text-[10px] leading-none text-muted-foreground">
+					⌘K
+				</kbd>
 			</button>
 
 			<Command.Dialog
@@ -175,7 +186,7 @@ export function SearchModal({ games }: SearchModalProps) {
 							focus:outline-none
 						"
 						onValueChange={setQuery}
-						placeholder="搜索开罗作品、相性组合、设施或攻略..."
+						placeholder="搜索作品、词条、相性或攻略..."
 						value={query}
 					/>
 					<button
@@ -217,7 +228,6 @@ export function SearchModal({ games }: SearchModalProps) {
 									</span>
 								</span>
 								<span className="inline-flex shrink-0 items-center gap-1 text-xs text-muted-foreground">
-									<span>图鉴</span>
 									<ArrowRightIcon className="size-3" />
 								</span>
 							</Command.Item>
@@ -225,37 +235,40 @@ export function SearchModal({ games }: SearchModalProps) {
 
 						{games
 							.filter(game => game.hasCombos)
-							.map(game => (
-								<Command.Item
-									className={ITEM_CLASS}
-									key={`${game.id}-combos`}
-									keywords={[...game.keywords, '相性', '组合', 'combos']}
-									onSelect={() => navigate(`/games/${game.id}/combos`)}
-									value={`${game.name} 相性辞典 ${game.id}`}
-								>
-									<span className="flex min-w-0 items-center gap-2.5">
-										<span className="
-											inline-flex size-7 shrink-0 items-center justify-center rounded-md border border-highlight-soft/70 bg-highlight-soft/20 font-pixel
-											text-xs text-highlight-strong
-										"
-										>
-											◎
+							.map((game) => {
+								const tabLabel = game.comboTitle ?? '相性辞典'
+								return (
+									<Command.Item
+										className={ITEM_CLASS}
+										key={`${game.id}-combos`}
+										keywords={[...game.keywords, tabLabel, '相性', '组合', 'combos']}
+										onSelect={() => navigate(`/games/${game.id}/combos`)}
+										value={`${game.name} ${tabLabel} ${game.id}`}
+									>
+										<span className="flex min-w-0 items-center gap-2.5">
+											<span className="
+												inline-flex size-7 shrink-0 items-center justify-center rounded-md border border-highlight-soft/70 bg-highlight-soft/20 font-pixel
+												text-xs text-highlight-strong
+											"
+											>
+												◎
+											</span>
+											<span className="truncate font-medium">
+												{game.name}
+												{' · '}
+												{tabLabel}
+											</span>
 										</span>
-										<span className="truncate font-medium">
-											{game.name}
-											{' '}
-											相性辞典
+										<span className="shrink-0 font-pixel text-xs text-highlight-strong">
+											反查
 										</span>
-									</span>
-									<span className="shrink-0 font-pixel text-[11px] text-highlight-strong">
-										反查
-									</span>
-								</Command.Item>
-							))}
+									</Command.Item>
+								)
+							})}
 					</Command.Group>
 
 					{visiblePagefindResults.length > 0 && (
-						<Command.Group className={GROUP_CLASS} heading="Full-Text Search · 全站正文" forceMount>
+						<Command.Group className={GROUP_CLASS} heading="Full-Text · 全站正文" forceMount>
 							{visiblePagefindResults.map(item => (
 								<Command.Item
 									className="
@@ -279,7 +292,7 @@ export function SearchModal({ games }: SearchModalProps) {
 						</Command.Group>
 					)}
 
-					<Command.Group className={GROUP_CLASS} heading="Navigate · 页面导航">
+					<Command.Group className={GROUP_CLASS} heading="Navigate · 页面">
 						{QUICK_LINKS.map(item => (
 							<Command.Item
 								className={ITEM_CLASS}
@@ -289,7 +302,7 @@ export function SearchModal({ games }: SearchModalProps) {
 								value={item.label}
 							>
 								<span className="font-medium">{item.label}</span>
-								<span className="text-xs text-muted-foreground">{item.description}</span>
+								<ArrowRightIcon className="size-3 text-muted-foreground" />
 							</Command.Item>
 						))}
 					</Command.Group>
@@ -297,12 +310,12 @@ export function SearchModal({ games }: SearchModalProps) {
 
 				<div className="flex items-center justify-between border-t border-border bg-muted/35 px-3.5 py-2 text-[11px] text-muted-foreground">
 					<span className="inline-flex items-center gap-2">
-						<span>↑↓ 选择</span>
+						<span>↑↓</span>
 						<span>↵ 打开</span>
-						<span>ESC 关闭</span>
+						<span>ESC</span>
 					</span>
 					<span className="font-mono">
-						{pagefindStatus === 'loading' ? '检索中...' : 'cmdk + Pagefind'}
+						{pagefindStatus === 'loading' ? '检索中...' : '⌘K'}
 					</span>
 				</div>
 			</Command.Dialog>

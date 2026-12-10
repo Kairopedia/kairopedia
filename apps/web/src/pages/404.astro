@@ -4,7 +4,7 @@ import BaseLayout from '@/layouts/base-layout.astro'
 ---
 
 <BaseLayout description="你访问的页面不存在或已移动。" title="页面未找到" noindex>
-	<section class="mx-auto max-w-md py-12 text-center">
+	<section class="mx-auto my-8 max-w-md rounded-xl border border-border bg-popover p-8 text-center field-card">
 		<img
 			alt=""
 			class="mx-auto mb-5 h-20 w-auto pixel-art"
@@ -13,15 +13,12 @@ import BaseLayout from '@/layouts/base-layout.astro'
 			width={103}
 		/>
 		<p class="font-pixel-en text-2xl text-highlight-strong">404</p>
-		<h1 class="mt-2 text-xl font-medium text-foreground">页面仍在施工中</h1>
-		<p class="mt-2 text-sm/6 text-muted-foreground">
-			你访问的页面可能已移动或尚未收录，可以先返回首页或去作品图鉴看看。
-		</p>
+		<h1 class="mt-2 font-pixel text-lg text-foreground">页面仍在施工中</h1>
 		<div class="mt-6 flex flex-wrap items-center justify-center gap-3">
 			<a
 				class="
-					group inline-flex items-center gap-1.5 rounded-full border border-border bg-muted/70 px-4 py-1.5
-					text-xs font-medium text-foreground no-underline transition-colors
+					group inline-flex items-center gap-1.5 rounded-lg border border-border bg-background px-4 py-1.5
+					font-pixel text-xs text-foreground no-underline transition-colors
 					hover:border-highlight-soft hover:text-highlight-strong hover:no-underline
 				"
 				href="/"
@@ -32,9 +29,6 @@ import BaseLayout from '@/layouts/base-layout.astro'
 					group-hover:translate-x-0.5
 				"
 				/>
-			</a>
-			<a class="text-link text-xs" href="/games">
-				浏览作品图鉴
 			</a>
 		</div>
 	</section>

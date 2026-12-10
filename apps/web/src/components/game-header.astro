@@ -1,0 +1,240 @@
+---
+import type { GameBundle } from '@kairopedia/data'
+
+import { GameIcon } from '@/components/pixel-icons'
+import { getComboTabLabel, getGameIconUrl, getGameStats, getInitialRelease } from '@/lib/data'
+import { ACCENT_THEME, pickText, PLATFORM_LABELS } from '@/lib/i18n'
+
+interface Props {
+	activeTab: 'combos' | 'guides' | 'overview'
+	bundle: GameBundle
+	guideCount: number
+	guideTitle?: string
+}
+
+const { activeTab, bundle, guideCount, guideTitle } = Astro.props
+const { game } = bundle
+
+const title = pickText(game.names)
+const subtitle = [game.names.ja, game.names.en].filter(Boolean).join(' · ')
+const iconUrl = getGameIconUrl(game)
+const release = getInitialRelease(game)
+const stats = getGameStats(bundle)
+const theme = ACCENT_THEME[game.accent]
+const comboTabLabel = getComboTabLabel(bundle)
+---
+
+<div class={`
+	border-b border-border bg-linear-to-b
+	${theme.headerBg}
+`}
+>
+	<div class="
+		mx-auto w-full max-w-5xl px-4 pt-5
+		sm:px-6
+	"
+	>
+		<!-- Breadcrumb -->
+		<nav aria-label="面包屑" class="mb-3.5 flex flex-wrap items-center gap-1.5 text-xs text-muted-foreground">
+			<a class="text-link-muted" href="/">全部作品</a>
+			<span aria-hidden="true" class="text-muted-foreground/40">/</span>
+			{release.year && (
+				<>
+					<span class={`
+						font-pixel-en text-[11px]
+						${theme.text}
+					`}
+					>{release.year}</span>
+					<span aria-hidden="true" class="text-muted-foreground/40">/</span>
+				</>
+			)}
+			{activeTab === 'overview' && <span class="text-foreground">{title}</span>}
+			{activeTab === 'combos' && (
+				<>
+					<a class="text-link-muted" href={`/games/${game.id}`}>{title}</a>
+					<span aria-hidden="true" class="text-muted-foreground/40">/</span>
+					<span class="text-foreground">{comboTabLabel}</span>
+				</>
+			)}
+			{activeTab === 'guides' && (
+				<>
+					<a class="text-link-muted" href={`/games/${game.id}`}>{title}</a>
+					<span aria-hidden="true" class="text-muted-foreground/40">/</span>
+					{guideTitle
+						? (
+								<>
+									<a class="text-link-muted" href={`/games/${game.id}/guides`}>攻略</a>
+									<span aria-hidden="true" class="text-muted-foreground/40">/</span>
+									<span class="max-w-xs truncate text-foreground">{guideTitle}</span>
+								</>
+							)
+						: (
+								<span class="text-foreground">攻略</span>
+							)}
+				</>
+			)}
+		</nav>
+
+		<!-- Identity & Stat Tiles -->
+		<div class="flex flex-wrap items-start justify-between gap-4 pb-5">
+			<div class="flex min-w-0 items-center gap-4">
+				<GameIcon alt={title} className="size-16 rounded-2xl" src={iconUrl} />
+				<div class="min-w-0">
+					<div class="flex flex-wrap items-center gap-2">
+						<h1 class="
+							text-xl font-semibold tracking-tight text-foreground
+							sm:text-2xl
+						"
+						>
+							{title}
+						</h1>
+						{release.month && (
+							<span class={`
+								rounded-sm border px-2 py-0.5 font-pixel-en text-[11px] leading-none
+								${theme.badge}
+							`}
+							>
+								{release.month}
+							</span>
+						)}
+					</div>
+					{subtitle && (
+						<p class="mt-0.5 truncate text-xs text-muted-foreground">
+							{subtitle}
+						</p>
+					)}
+					<div class="mt-2 flex flex-wrap items-center gap-1.5">
+						{game.releases.map(item => (
+							<span class="rounded-sm border border-border bg-popover/85 px-1.5 py-0.5 font-pixel-en text-[11px] leading-none text-muted-foreground">
+								{PLATFORM_LABELS[item.platform]}
+							</span>
+						))}
+					</div>
+				</div>
+			</div>
+
+			<div class="flex shrink-0 items-center gap-2">
+				{game.hasCombos && (
+					<a
+						class="
+							rounded-lg border field-card-hover border-border bg-popover px-3.5 py-1.5 text-center no-underline
+							hover:no-underline
+						"
+						href={`/games/${game.id}/combos`}
+					>
+						<div class={`
+							font-pixel-en text-base/tight
+							${theme.statText}
+						`}
+						>
+							{stats.comboCount}
+						</div>
+						<div class="mt-0.5 font-pixel text-xs leading-none text-muted-foreground">
+							{comboTabLabel}
+						</div>
+					</a>
+				)}
+				<a
+					class="
+						rounded-lg border field-card-hover border-border bg-popover px-3.5 py-1.5 text-center no-underline
+						hover:no-underline
+					"
+					href={`/games/${game.id}#catalogs`}
+				>
+					<div class="font-pixel-en text-base/tight text-foreground">
+						{stats.catalogItemCount}
+					</div>
+					<div class="mt-0.5 font-pixel text-xs leading-none text-muted-foreground">
+						词条
+					</div>
+				</a>
+				{guideCount > 0 && (
+					<a
+						class="
+							rounded-lg border field-card-hover border-border bg-popover px-3.5 py-1.5 text-center no-underline
+							hover:no-underline
+						"
+						href={`/games/${game.id}/guides`}
+					>
+						<div class="font-pixel-en text-base/tight text-foreground">
+							{guideCount}
+						</div>
+						<div class="mt-0.5 font-pixel text-xs leading-none text-muted-foreground">
+							攻略
+						</div>
+					</a>
+				)}
+			</div>
+		</div>
+
+		<!-- Common Core + Game-Specific Feature Tabs -->
+		<nav aria-label="作品子导航" class="flex items-center gap-6 overflow-x-auto">
+			<a
+				class={
+					activeTab === 'overview'
+						? `
+							shrink-0 border-b-2 py-2.5 font-pixel text-xs no-underline
+							${theme.tabActive}
+						`
+						: `
+							shrink-0 border-b-2 border-transparent py-2.5 font-pixel text-xs text-muted-foreground no-underline transition-colors
+							hover:text-foreground
+						`
+				}
+				href={`/games/${game.id}`}
+			>
+				概览
+			</a>
+
+			{game.hasCombos && (
+				<a
+					class={
+						activeTab === 'combos'
+							? `
+								shrink-0 border-b-2 py-2.5 font-pixel text-xs no-underline
+								${theme.tabActive}
+							`
+							: `
+								shrink-0 border-b-2 border-transparent py-2.5 font-pixel text-xs text-muted-foreground no-underline transition-colors
+								hover:text-foreground
+							`
+					}
+					href={`/games/${game.id}/combos`}
+				>
+					◎ {comboTabLabel} ({stats.comboCount})
+				</a>
+			)}
+
+			{stats.catalogItemCount > 0 && (
+				<a
+					class="
+						shrink-0 border-b-2 border-transparent py-2.5 font-pixel text-xs text-muted-foreground no-underline transition-colors
+						hover:text-foreground
+					"
+					href={`/games/${game.id}#catalogs`}
+				>
+					词条图鉴 ({stats.catalogItemCount})
+				</a>
+			)}
+
+			{guideCount > 0 && (
+				<a
+					class={
+						activeTab === 'guides'
+							? `
+								shrink-0 border-b-2 py-2.5 font-pixel text-xs no-underline
+								${theme.tabActive}
+							`
+							: `
+								shrink-0 border-b-2 border-transparent py-2.5 font-pixel text-xs text-muted-foreground no-underline transition-colors
+								hover:text-foreground
+							`
+					}
+					href={`/games/${game.id}/guides`}
+				>
+					攻略 ({guideCount})
+				</a>
+			)}
+		</nav>
+	</div>
+</div>
