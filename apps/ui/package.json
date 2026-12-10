@@ -1,0 +1,42 @@
+{
+	"name": "@kairopedia/ui-docs",
+	"type": "module",
+	"version": "0.1.0",
+	"private": true,
+	"description": "Kairo-UI documentation, design system specification, and live component showcase (ui.kairopedia.com)",
+	"license": "MIT",
+	"scripts": {
+		"prepare": "astro sync",
+		"sync:icons": "node scripts/sync-demo-icons.mjs",
+		"dev": "pnpm sync:icons && astro dev --port 4322",
+		"build": "pnpm sync:icons && astro build",
+		"deploy": "wrangler deploy",
+		"deploy:preview": "wrangler versions upload",
+		"preview": "astro preview --port 4322",
+		"typecheck": "astro check",
+		"lint": "eslint"
+	},
+	"dependencies": {
+		"@astrojs/react": "catalog:astro",
+		"@astrojs/sitemap": "catalog:astro",
+		"@fontsource/fusion-pixel-12px-proportional-sc": "catalog:astro",
+		"@fontsource/silkscreen": "catalog:astro",
+		"@kairopedia/ui": "workspace:*",
+		"@tailwindcss/vite": "catalog:tailwind",
+		"astro": "catalog:astro",
+		"react": "catalog:react",
+		"react-dom": "catalog:react",
+		"tailwindcss": "catalog:tailwind"
+	},
+	"devDependencies": {
+		"@astrojs/check": "catalog:astro",
+		"@types/node": "catalog:devtool",
+		"@types/react": "catalog:react",
+		"@types/react-dom": "catalog:react",
+		"@withxat/eslint-config": "catalog:devtool",
+		"eslint": "catalog:devtool",
+		"jiti": "catalog:devtool",
+		"typescript": "catalog:devtool",
+		"wrangler": "catalog:devtool"
+	}
+}

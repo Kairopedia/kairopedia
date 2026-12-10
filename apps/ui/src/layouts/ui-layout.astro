@@ -1,0 +1,197 @@
+---
+import '@/styles/global.css'
+
+interface Props {
+	description?: string
+	noindex?: boolean
+	title?: string
+}
+
+const {
+	description = 'Kairo-UI (@kairopedia/ui)：基于 Base UI 1.9 与 Tailwind CSS v4 的精致开罗像素风 React 组件库与 Design System。',
+	noindex = false,
+	title,
+} = Astro.props
+
+const fullTitle = title ? `${title} - Kairo-UI` : 'Kairo-UI · 精致像素风 React 组件库与设计系统'
+const canonicalUrl = new URL(Astro.url.pathname, 'https://ui.kairopedia.com').toString()
+---
+
+<!doctype html>
+<html lang="zh-CN">
+	<head>
+		<meta charset="utf-8" />
+		<meta content="width=device-width, initial-scale=1" name="viewport" />
+		<title>{fullTitle}</title>
+		<meta content={description} name="description" />
+		{noindex && <meta content="noindex" name="robots" />}
+		<link href="/favicon.svg" rel="icon" type="image/svg+xml" />
+		<link href={canonicalUrl} rel="canonical" />
+		<meta content="Kairo-UI" property="og:site_name" />
+		<meta content={fullTitle} property="og:title" />
+		<meta content={description} property="og:description" />
+		<meta content={canonicalUrl} property="og:url" />
+		<meta content="website" property="og:type" />
+	</head>
+	<body class="relative isolate flex min-h-screen flex-col">
+		<!-- Dedicated Kairo-UI pixel sticky header (ui.kairopedia.com) -->
+		<header class="sticky top-0 z-30 border-b-2 border-kairo-ink bg-kairo-canvas/95 backdrop-blur-sm">
+			<div class="
+				mx-auto flex h-14 w-full max-w-6xl items-center justify-between gap-4 px-4
+				sm:px-6
+			"
+			>
+				<div class="flex items-center gap-6">
+					<a
+						class="
+							group inline-flex shrink-0 items-center gap-2.5 text-kairo-ink no-underline
+							hover:no-underline
+						"
+						href="/"
+					>
+						<img
+							class="
+								h-6 w-7 shrink-0 transition-transform duration-100 pixel-art
+								group-hover:-translate-y-0.5
+							"
+							alt=""
+							height={24}
+							src="/pixel/kairo-combo-books.png"
+							width={28}
+						/>
+						<span class="font-pixel-en text-sm tracking-tight text-kairo-ink">
+							KAIRO-UI
+						</span>
+						<span class="pixel-chip-ink bg-kairo-amber-soft px-1.5 py-0.5 font-pixel-en text-[10px] leading-none text-kairo-amber-ink">
+							v0.1
+						</span>
+					</a>
+
+					<nav
+						class="
+							hidden items-center gap-5 font-pixel text-xs text-kairo-ink-muted
+							md:flex
+						"
+						aria-label="主导航"
+					>
+						<a
+							class="
+								no-underline transition-colors
+								hover:text-kairo-amber-deep
+							"
+							href="/#design-system"
+						>
+							设计规范
+						</a>
+						<a
+							class="
+								no-underline transition-colors
+								hover:text-kairo-amber-deep
+							"
+							href="/#actions"
+						>
+							组件库
+						</a>
+						<a
+							class="
+								no-underline transition-colors
+								hover:text-kairo-amber-deep
+							"
+							href="/#icons"
+						>
+							像素图标
+						</a>
+					</nav>
+				</div>
+
+				<div class="flex items-center gap-4 font-pixel text-xs text-kairo-ink-muted">
+					<a
+						class="
+							hidden no-underline transition-colors
+							hover:text-kairo-amber-deep
+							sm:inline
+						"
+						href="https://kairopedia.com"
+						rel="noreferrer"
+						target="_blank"
+					>
+						kairopedia.com ↗
+					</a>
+					<a
+						class="
+							no-underline transition-colors
+							hover:text-kairo-amber-deep
+						"
+						href="https://github.com/Kairopedia/kairopedia/tree/main/packages/ui"
+						rel="noreferrer"
+						target="_blank"
+					>
+						GitHub ↗
+					</a>
+				</div>
+			</div>
+		</header>
+
+		<main class="
+			mx-auto w-full max-w-6xl flex-1 px-4 py-8
+			sm:px-6
+		"
+		>
+			<slot />
+		</main>
+
+		<!-- Clean single-line Kairo-UI footer -->
+		<footer class="mt-16 border-t-2 border-kairo-border-soft">
+			<div class="
+				mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-6
+				text-xs text-kairo-ink-muted
+				sm:px-6
+			"
+			>
+				<div class="inline-flex items-center gap-2">
+					<span class="font-pixel-en text-[11px] text-kairo-ink">KAIRO-UI</span>
+					<span aria-hidden="true" class="opacity-40">·</span>
+					<span class="font-mono text-[11px]">@kairopedia/ui</span>
+					<span aria-hidden="true" class="opacity-40">·</span>
+					<span>MIT License</span>
+				</div>
+
+				<div class="flex items-center gap-4">
+					<a
+						class="
+							no-underline
+							hover:text-kairo-amber-deep hover:underline
+						"
+						href="https://github.com/Kairopedia/kairopedia/blob/main/packages/ui/DESIGN.md"
+						rel="noreferrer"
+						target="_blank"
+					>
+						DESIGN.md
+					</a>
+					<a
+						class="
+							no-underline
+							hover:text-kairo-amber-deep hover:underline
+						"
+						href="https://kairopedia.com"
+						rel="noreferrer"
+						target="_blank"
+					>
+						Kairopedia
+					</a>
+					<a
+						class="
+							no-underline
+							hover:text-kairo-amber-deep hover:underline
+						"
+						href="https://github.com/Kairopedia/kairopedia/tree/main/packages/ui"
+						rel="noreferrer"
+						target="_blank"
+					>
+						GitHub
+					</a>
+				</div>
+			</div>
+		</footer>
+	</body>
+</html>

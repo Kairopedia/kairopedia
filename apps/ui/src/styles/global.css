@@ -1,0 +1,44 @@
+@import '@fontsource/silkscreen/400.css';
+@import '@fontsource/fusion-pixel-12px-proportional-sc/400.css';
+@import 'tailwindcss';
+@import '@kairopedia/ui/styles.css';
+@source '../../../../packages/ui/src';
+
+@utility dot-grid-warm {
+	background-image: radial-gradient(rgb(120 86 40 / 0.14) 1px, transparent 1px);
+	background-size: 18px 18px;
+}
+
+@layer base {
+	* {
+		box-sizing: border-box;
+		-webkit-font-smoothing: antialiased;
+		-moz-osx-font-smoothing: grayscale;
+		text-rendering: optimizeLegibility;
+	}
+
+	/* Keep pixel fonts razor-sharp and weight-consistent across CJK + Latin */
+	:is(.font-pixel, .font-pixel-en) {
+		font-weight: 400;
+		font-synthesis: none;
+		-webkit-font-smoothing: none;
+		-moz-osx-font-smoothing: auto;
+	}
+
+	html {
+		scroll-behavior: smooth;
+	}
+
+	body {
+		@apply bg-kairo-canvas font-sans text-[15px]/6 text-kairo-ink;
+	}
+
+	::selection {
+		background: var(--kairo-amber-soft);
+		color: var(--kairo-ink);
+	}
+
+	code {
+		@apply bg-kairo-surface px-1.5 py-0.5 font-mono text-[0.85em] text-kairo-ink;
+	}
+}

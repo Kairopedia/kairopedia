@@ -1,0 +1,1345 @@
+import {
+	Accordion,
+	AccordionItem,
+	AccordionPanel,
+	AccordionTrigger,
+	Alert,
+	AlertAction,
+	AlertDescription,
+	AlertDialog,
+	AlertDialogClose,
+	AlertDialogDescription,
+	AlertDialogFooter,
+	AlertDialogHeader,
+	AlertDialogPopup,
+	AlertDialogTitle,
+	AlertDialogTrigger,
+	AlertTitle,
+	Avatar,
+	AvatarFallback,
+	AvatarGroup,
+	AvatarImage,
+	Badge,
+	Breadcrumb,
+	BreadcrumbItem,
+	BreadcrumbLink,
+	BreadcrumbList,
+	BreadcrumbPage,
+	BreadcrumbSeparator,
+	Button,
+	Card,
+	CardAction,
+	CardContent,
+	CardDescription,
+	CardFooter,
+	CardHeader,
+	CardTitle,
+	CardTitleBar,
+	Checkbox,
+	CheckboxGroup,
+	Collapsible,
+	CollapsiblePanel,
+	CollapsibleTrigger,
+	Combobox,
+	ComboboxClear,
+	ComboboxEmpty,
+	ComboboxInput,
+	ComboboxInputGroup,
+	ComboboxItem,
+	ComboboxList,
+	ComboboxPopup,
+	ComboboxTrigger,
+	CommandDialog,
+	CommandEmpty,
+	CommandGroup,
+	CommandInput,
+	CommandItem,
+	CommandList,
+	CommandSeparator,
+	CommandShortcut,
+	Dialog,
+	DialogBody,
+	DialogClose,
+	DialogDescription,
+	DialogFooter,
+	DialogHeader,
+	DialogPopup,
+	DialogTitle,
+	DialogTrigger,
+	Empty,
+	EmptyAction,
+	EmptyDescription,
+	EmptyIcon,
+	EmptyTitle,
+	Field,
+	FieldControl,
+	FieldDescription,
+	FieldLabel,
+	Fieldset,
+	FieldsetLegend,
+	GameIcon,
+	Input,
+	InputAddon,
+	InputGroup,
+	Kbd,
+	KbdGroup,
+	Label,
+	Menu,
+	MenuCheckboxItem,
+	MenuGroup,
+	MenuGroupLabel,
+	MenuItem,
+	MenuPopup,
+	MenuRadioGroup,
+	MenuRadioItem,
+	MenuSeparator,
+	MenuShortcut,
+	MenuTrigger,
+	Meter,
+	MeterIndicator,
+	MeterLabel,
+	MeterTrack,
+	MeterValue,
+	NumberField,
+	NumberFieldDecrement,
+	NumberFieldGroup,
+	NumberFieldIncrement,
+	NumberFieldInput,
+	Pagination,
+	PaginationContent,
+	PaginationEllipsis,
+	PaginationItem,
+	PaginationLink,
+	PaginationNext,
+	PaginationPrevious,
+	PixelAlertIcon,
+	PixelArrowRightIcon,
+	PixelArrowUpRightIcon,
+	PixelCheckIcon,
+	PixelChevronDownIcon,
+	PixelChevronLeftIcon,
+	PixelChevronRightIcon,
+	PixelChevronsUpDownIcon,
+	PixelChevronUpIcon,
+	PixelCloseIcon,
+	PixelCopyIcon,
+	PixelDotsHorizontalIcon,
+	PixelInfoIcon,
+	PixelLoader,
+	PixelMenuIcon,
+	PixelMinusIcon,
+	PixelPlusIcon,
+	PixelSearchIcon,
+	PixelSlidersIcon,
+	PixelSparkleIcon,
+	PixelStarIcon,
+	PixelTrashIcon,
+	Popover,
+	PopoverClose,
+	PopoverDescription,
+	PopoverPopup,
+	PopoverTitle,
+	PopoverTrigger,
+	Progress,
+	ProgressIndicator,
+	ProgressLabel,
+	ProgressTrack,
+	ProgressValue,
+	RadioGroup,
+	RadioItem,
+	ScrollArea,
+	Select,
+	SelectItem,
+	SelectPopup,
+	SelectTrigger,
+	SelectValue,
+	Separator,
+	Sheet,
+	SheetBody,
+	SheetClose,
+	SheetDescription,
+	SheetFooter,
+	SheetHeader,
+	SheetPopup,
+	SheetTitle,
+	SheetTrigger,
+	Skeleton,
+	Slider,
+	SliderControl,
+	SliderIndicator,
+	SliderLabel,
+	SliderThumb,
+	SliderTrack,
+	SliderValue,
+	Spinner,
+	Switch,
+	Table,
+	TableBody,
+	TableCell,
+	TableHead,
+	TableHeader,
+	TableRow,
+	Tabs,
+	TabsList,
+	TabsPanel,
+	TabsTab,
+	Textarea,
+	Timeline,
+	TimelineContent,
+	TimelineDot,
+	TimelineHeader,
+	TimelineItem,
+	toastManager,
+	ToastProvider,
+	Toggle,
+	ToggleGroup,
+	Tooltip,
+	TooltipPopup,
+	TooltipProvider,
+	TooltipTrigger,
+} from '@kairopedia/ui'
+import { useEffect, useState } from 'react'
+
+const SIDEBAR_GROUPS = [
+	{
+		heading: 'DESIGN SYSTEM',
+		items: [
+			{ href: '#colors', label: '色彩与语义 Token' },
+			{ href: '#geometry', label: '2px 阶梯像素几何' },
+			{ href: '#typography', label: '字体与步进动效' },
+		],
+	},
+	{
+		heading: 'COMPONENTS',
+		items: [
+			{ href: '#actions', label: '01 操作与反馈' },
+			{ href: '#windows', label: '02 窗口与数据' },
+			{ href: '#forms', label: '03 Base UI 表单' },
+			{ href: '#overlays', label: '04 标签与浮窗' },
+			{ href: '#icons', label: '05 16×16 像素图标' },
+		],
+	},
+] as const
+
+const SURFACE_SWATCHES = [
+	{ className: 'bg-kairo-canvas', hex: '#FAF6EC', name: 'Canvas', token: '--kairo-canvas' },
+	{ className: 'bg-kairo-paper', hex: '#FFFDF8', name: 'Paper', token: '--kairo-paper' },
+	{ className: 'bg-kairo-surface', hex: '#F2E9D6', name: 'Surface', token: '--kairo-surface' },
+	{ className: 'bg-kairo-surface-deep', hex: '#E6D8BE', name: 'Well', token: '--kairo-surface-deep' },
+	{ className: 'bg-kairo-ink', dark: true, hex: '#3A261B', name: 'Ink', token: '--kairo-ink' },
+	{ className: 'bg-kairo-ink-muted', dark: true, hex: '#786250', name: 'Muted', token: '--kairo-ink-muted' },
+]
+
+const ACCENT_SWATCHES = [
+	{ className: 'bg-kairo-amber', hex: '#F59E0B', name: 'Amber', token: '--kairo-amber' },
+	{ className: 'bg-kairo-sky', hex: '#38BDF8', name: 'Sky', token: '--kairo-sky' },
+	{ className: 'bg-kairo-rose', dark: true, hex: '#FB7185', name: 'Rose', token: '--kairo-rose' },
+	{ className: 'bg-kairo-emerald', hex: '#34D399', name: 'Emerald', token: '--kairo-emerald' },
+	{ className: 'bg-kairo-violet', dark: true, hex: '#A78BFA', name: 'Violet', token: '--kairo-violet' },
+	{ className: 'bg-kairo-danger', dark: true, hex: '#EF4444', name: 'Danger', token: '--kairo-danger' },
+]
+
+const FACILITY_ITEMS = [
+	'自动贩卖机',
+	'按摩椅',
+	'漫画角',
+	'天然温泉',
+	'日式庭院',
+	'食堂',
+	'咖啡厅',
+	'卡拉OK房',
+]
+
+const ICON_GALLERY = [
+	{ Icon: PixelCheckIcon, name: 'Check' },
+	{ Icon: PixelCloseIcon, name: 'Close' },
+	{ Icon: PixelPlusIcon, name: 'Plus' },
+	{ Icon: PixelMinusIcon, name: 'Minus' },
+	{ Icon: PixelSearchIcon, name: 'Search' },
+	{ Icon: PixelChevronDownIcon, name: 'Down' },
+	{ Icon: PixelChevronUpIcon, name: 'Up' },
+	{ Icon: PixelChevronLeftIcon, name: 'Left' },
+	{ Icon: PixelChevronRightIcon, name: 'Right' },
+	{ Icon: PixelChevronsUpDownIcon, name: 'UpDown' },
+	{ Icon: PixelArrowRightIcon, name: 'ArrowR' },
+	{ Icon: PixelArrowUpRightIcon, name: 'ArrowUR' },
+	{ Icon: PixelInfoIcon, name: 'Info' },
+	{ Icon: PixelAlertIcon, name: 'Alert' },
+	{ Icon: PixelSparkleIcon, name: 'Sparkle' },
+	{ Icon: PixelStarIcon, name: 'Star' },
+	{ Icon: PixelMenuIcon, name: 'Menu' },
+	{ Icon: PixelSlidersIcon, name: 'Sliders' },
+	{ Icon: PixelCopyIcon, name: 'Copy' },
+	{ Icon: PixelTrashIcon, name: 'Trash' },
+	{ Icon: PixelDotsHorizontalIcon, name: 'Dots' },
+]
+
+function SectionHeading({
+	eyebrow,
+	id,
+	title,
+}: {
+	eyebrow: string
+	id: string
+	title: string
+}) {
+	return (
+		<div className="mb-4 scroll-mt-20 border-b-2 border-kairo-ink pb-2" id={id}>
+			<p className="font-pixel-en text-[11px] text-kairo-amber-deep">{eyebrow}</p>
+			<h2 className="mt-0.5 font-pixel text-lg text-kairo-ink">{title}</h2>
+		</div>
+	)
+}
+
+function DocsInner() {
+	const [sliderValue, setSliderValue] = useState(72)
+	const [checkedPlatforms, setCheckedPlatforms] = useState<string[]>(['ios', 'switch'])
+	const [ratingFilter, setRatingFilter] = useState('great')
+	const [verifiedOnly, setVerifiedOnly] = useState(true)
+	const [selectedGame, setSelectedGame] = useState<null | string>('hot-springs-story-2')
+	const [selectedFacility, setSelectedFacility] = useState<null | string>('天然温泉')
+	const [collapsibleOpen, setCollapsibleOpen] = useState(false)
+	const [commandOpen, setCommandOpen] = useState(false)
+	const [showMenuBadge, setShowMenuBadge] = useState(true)
+	const [menuSort, setMenuSort] = useState('desc')
+
+	useEffect(() => {
+		function onKeyDown(event: KeyboardEvent) {
+			if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+				event.preventDefault()
+				setCommandOpen(prev => !prev)
+			}
+		}
+		window.addEventListener('keydown', onKeyDown)
+		return () => window.removeEventListener('keydown', onKeyDown)
+	}, [])
+
+	function copyToken(token: string, hex: string) {
+		void navigator.clipboard?.writeText(`var(${token})`)
+		toastManager.add({
+			description: `已复制 var(${token})（${hex}）`,
+			title: 'Token 已复制',
+			type: 'success',
+		})
+	}
+
+	function jumpTo(href: string) {
+		setCommandOpen(false)
+		window.location.hash = href
+	}
+
+	return (
+		<div className="
+			grid items-start gap-8
+			lg:grid-cols-[200px_minmax(0,1fr)]
+		"
+		>
+			{/* Sticky left docs index */}
+			<aside className="
+				hidden space-y-5
+				lg:sticky lg:top-20 lg:block
+			"
+			>
+				<Button
+					className="w-full justify-between"
+					onClick={() => setCommandOpen(true)}
+					size="sm"
+					variant="outline"
+				>
+					<span className="inline-flex items-center gap-1.5 text-kairo-ink-muted">
+						<PixelSearchIcon className="size-3.5" />
+						<span>快速跳转</span>
+					</span>
+					<Kbd>⌘K</Kbd>
+				</Button>
+
+				<nav aria-label="文档目录" className="space-y-5">
+					{SIDEBAR_GROUPS.map(group => (
+						<div className="space-y-1.5" key={group.heading}>
+							<p className="px-2 font-pixel-en text-[10px] text-kairo-amber-deep">
+								{group.heading}
+							</p>
+							<ul className="space-y-1">
+								{group.items.map(item => (
+									<li key={item.href}>
+										<a
+											className="
+												block px-2 py-1.5 font-pixel text-xs text-kairo-ink-muted no-underline transition-colors
+												hover:bg-kairo-surface hover:text-kairo-ink
+											"
+											href={item.href}
+										>
+											{item.label}
+										</a>
+									</li>
+								))}
+							</ul>
+						</div>
+					))}
+				</nav>
+			</aside>
+
+			{/* Main docs & interactive showcase column */}
+			<div className="min-w-0 space-y-12 pb-8">
+				{/* Hero Pixel Window */}
+				<Card>
+					<CardTitleBar tone="amber">
+						KAIRO-UI · UI.KAIROPEDIA.COM
+					</CardTitleBar>
+					<CardContent className="
+						flex flex-col gap-5 dot-grid-warm p-6
+						sm:flex-row sm:items-center sm:justify-between
+					"
+					>
+						<div className="space-y-3">
+							<div className="flex flex-wrap items-center gap-2">
+								<Badge variant="amber">Base UI 1.9</Badge>
+								<Badge variant="sky">UI SDK data-slot</Badge>
+								<Badge variant="emerald">MIT</Badge>
+								<Badge variant="rose">39 组件</Badge>
+							</div>
+							<h1 className="font-pixel text-2xl/tight text-kairo-ink">
+								Kairo-UI 设计系统与像素组件库
+							</h1>
+							<p className="max-w-xl text-sm/relaxed text-kairo-ink-muted">
+								暖羊皮纸与深可可棕描边、2px 真阶梯切角像素边界、干脆 steps(2) 按压触感，基于 Base UI 无头原语打造。
+							</p>
+							<div className="flex flex-wrap items-center gap-3 pt-1">
+								<Button
+									onClick={() => {
+										void navigator.clipboard?.writeText('pnpm add @kairopedia/ui')
+										toastManager.add({
+											description: 'pnpm add @kairopedia/ui',
+											title: '安装命令已复制',
+											type: 'success',
+										})
+									}}
+									variant="primary"
+								>
+									<PixelCopyIcon className="size-3.5" />
+									<span>pnpm add @kairopedia/ui</span>
+								</Button>
+								<Button onClick={() => setCommandOpen(true)} variant="outline">
+									<PixelSearchIcon className="size-3.5" />
+									<span>快速定位</span>
+									<Kbd>⌘K</Kbd>
+								</Button>
+							</div>
+						</div>
+						<img
+							className="
+								h-24 w-auto shrink-0 self-start pixel-art
+								sm:self-center
+							"
+							alt="Kairo-UI 像素百科小岛"
+							height={96}
+							src="/pixel/kairo-wiki-island.png"
+							width={107}
+						/>
+					</CardContent>
+				</Card>
+
+				{/* DESIGN SYSTEM FOUNDATION */}
+				<section className="scroll-mt-20 space-y-8" id="design-system">
+					{/* Colors */}
+					<div className="space-y-4">
+						<SectionHeading
+							eyebrow="DESIGN SYSTEM · 01 COLORS"
+							id="colors"
+							title="暖调像素色板与语义 Token（点击复制）"
+						/>
+
+						<div className="space-y-3">
+							<p className="font-pixel text-xs text-kairo-ink-muted">画布、窗口与可可墨色</p>
+							<div className="
+								grid grid-cols-2 gap-3
+								sm:grid-cols-3
+								md:grid-cols-6
+							"
+							>
+								{SURFACE_SWATCHES.map(swatch => (
+									<button
+										className="group pixel-window-hover cursor-pointer bg-kairo-paper p-2 text-left"
+										key={swatch.token}
+										onClick={() => copyToken(swatch.token, swatch.hex)}
+										type="button"
+									>
+										<div className={`
+											h-11 w-full pixel-box
+											${swatch.className}
+										`}
+										/>
+										<div className="mt-2 space-y-0.5">
+											<p className="font-pixel text-xs text-kairo-ink">{swatch.name}</p>
+											<p className="font-pixel-en text-[10px] text-kairo-ink-muted">{swatch.hex}</p>
+										</div>
+									</button>
+								))}
+							</div>
+						</div>
+
+						<div className="space-y-3">
+							<p className="font-pixel text-xs text-kairo-ink-muted">开罗语义强调色</p>
+							<div className="
+								grid grid-cols-2 gap-3
+								sm:grid-cols-3
+								md:grid-cols-6
+							"
+							>
+								{ACCENT_SWATCHES.map(swatch => (
+									<button
+										className="group pixel-window-hover cursor-pointer bg-kairo-paper p-2 text-left"
+										key={swatch.token}
+										onClick={() => copyToken(swatch.token, swatch.hex)}
+										type="button"
+									>
+										<div className={`
+											h-11 w-full pixel-box
+											${swatch.className}
+										`}
+										/>
+										<div className="mt-2 space-y-0.5">
+											<p className="font-pixel text-xs text-kairo-ink">{swatch.name}</p>
+											<p className="font-pixel-en text-[10px] text-kairo-ink-muted">{swatch.hex}</p>
+										</div>
+									</button>
+								))}
+							</div>
+						</div>
+					</div>
+
+					{/* Geometry */}
+					<div className="space-y-4">
+						<SectionHeading
+							eyebrow="DESIGN SYSTEM · 02 PIXEL GEOMETRY"
+							id="geometry"
+							title="2px 阶梯切角表面语法（零 border-radius）"
+						/>
+
+						<div className="
+							grid gap-4
+							sm:grid-cols-2
+							lg:grid-cols-3
+						"
+						>
+							<div className="pixel-box bg-kairo-paper p-4">
+								<p className="font-pixel-en text-xs text-kairo-ink">pixel-box</p>
+								<p className="mt-1 text-xs text-kairo-ink-muted">纯 2px 阶梯切角描边，无投影；用于头像、游戏图标与内嵌块。</p>
+							</div>
+							<div className="pixel-window bg-kairo-paper p-4">
+								<p className="font-pixel-en text-xs text-kairo-ink">pixel-window</p>
+								<p className="mt-1 text-xs text-kairo-ink-muted">左上白高光 + 右下暖倒角 + 2×4 硬投影；标准游戏窗口容器。</p>
+							</div>
+							<div className="pixel-window-hover bg-kairo-paper p-4">
+								<p className="font-pixel-en text-xs text-kairo-ink">pixel-window-hover</p>
+								<p className="mt-1 text-xs text-kairo-ink-muted">悬停 80ms steps(2) 左上抬升 1px，点亮暖琥珀底影。</p>
+							</div>
+							<div className="pixel-popup bg-kairo-paper p-4">
+								<p className="font-pixel-en text-xs text-kairo-ink">pixel-popup</p>
+								<p className="mt-1 text-xs text-kairo-ink-muted">加深 4×6 硬边投影；用于 Dialog、Menu、Select 与 Toast。</p>
+							</div>
+							<div className="pixel-btn bg-kairo-amber p-4 text-kairo-amber-ink">
+								<p className="font-pixel-en text-xs">pixel-btn</p>
+								<p className="mt-1 text-xs opacity-85">立体倒角按钮，按下 60ms steps(2) 下沉 2px。</p>
+							</div>
+							<div className="pixel-well bg-kairo-surface p-4">
+								<p className="font-pixel-en text-xs text-kairo-ink">pixel-well</p>
+								<p className="mt-1 text-xs text-kairo-ink-muted">左上内凹暗影槽；用于输入框、进度轨与分段托盘。</p>
+							</div>
+						</div>
+					</div>
+
+					{/* Typography & Motion */}
+					<div className="space-y-4">
+						<SectionHeading
+							eyebrow="DESIGN SYSTEM · 03 TYPOGRAPHY & MOTION"
+							id="typography"
+							title="400 单字重像素字阶与步进动效"
+						/>
+
+						<Card>
+							<CardContent className="space-y-4">
+								<div className="flex flex-wrap items-baseline justify-between gap-3 border-b-2 border-dashed border-kairo-border-soft pb-3">
+									<span className="font-pixel text-2xl text-kairo-ink">开罗游戏中文百科</span>
+									<span className="font-mono text-xs text-kairo-ink-muted">font-pixel · 24px · weight 400</span>
+								</div>
+								<div className="flex flex-wrap items-baseline justify-between gap-3 border-b-2 border-dashed border-kairo-border-soft pb-3">
+									<span className="font-pixel text-lg text-kairo-ink">作品发展时间线 · 设施相性辞典</span>
+									<span className="font-mono text-xs text-kairo-ink-muted">font-pixel · 18px · weight 400</span>
+								</div>
+								<div className="flex flex-wrap items-baseline justify-between gap-3 border-b-2 border-dashed border-kairo-border-soft pb-3">
+									<span className="font-pixel-en text-base text-kairo-amber-deep">KAIRO-UI · 2010–2026 · ◎ 62</span>
+									<span className="font-mono text-xs text-kairo-ink-muted">font-pixel-en · 16px · Silkscreen 400</span>
+								</div>
+								<div className="flex flex-wrap items-baseline justify-between gap-3">
+									<span className="text-sm text-kairo-ink-muted">长段攻略正文、词条描述与输入框内容坚持现代无衬线字体，保障高频阅读与查表舒适度。</span>
+									<span className="font-mono text-xs text-kairo-ink-muted">font-sans · 14px–15px</span>
+								</div>
+							</CardContent>
+						</Card>
+					</div>
+				</section>
+
+				{/* 01. Actions, Badges, Kbd, Alerts & Feedback */}
+				<section className="space-y-6">
+					<SectionHeading eyebrow="COMPONENTS · 01 ACTIONS & FEEDBACK" id="actions" title="按钮、徽章、按键与提示窗口" />
+
+					<div className="
+						grid gap-6
+						xl:grid-cols-2
+					"
+					>
+						<Card>
+							<CardTitleBar tone="surface">BUTTONS · 像素按压按钮</CardTitleBar>
+							<CardContent className="space-y-4">
+								<div className="flex flex-wrap items-center gap-3">
+									<Button variant="primary">主要操作</Button>
+									<Button variant="sky">晴空蓝</Button>
+									<Button variant="rose">樱花粉</Button>
+									<Button variant="emerald">草地绿</Button>
+									<Button variant="secondary">奶油灰</Button>
+									<Button variant="outline">白底描边</Button>
+									<Button variant="destructive">危险删除</Button>
+									<Button variant="ghost">幽灵</Button>
+									<Button variant="link">文字链</Button>
+								</div>
+								<Separator dashed />
+								<div className="flex flex-wrap items-center gap-3">
+									<Button size="xs">XS</Button>
+									<Button size="sm">SM 小号</Button>
+									<Button size="md">MD 默认</Button>
+									<Button size="lg">LG 大号</Button>
+									<Button aria-label="新增" size="icon" variant="outline">
+										<PixelPlusIcon className="size-4" />
+									</Button>
+									<Button variant="primary" disabled>禁用态</Button>
+								</div>
+							</CardContent>
+						</Card>
+
+						<Card>
+							<CardTitleBar tone="surface">BADGES, KBD &amp; LOADERS</CardTitleBar>
+							<CardContent className="space-y-4">
+								<div className="flex flex-wrap items-center gap-2.5">
+									<Badge variant="amber">◎ 杰作</Badge>
+									<Badge variant="emerald">○ 不错</Badge>
+									<Badge variant="sky">NEW</Badge>
+									<Badge variant="rose">温泉物语2</Badge>
+									<Badge variant="violet">联名</Badge>
+									<Badge variant="destructive">× 不佳</Badge>
+									<Badge variant="solid">2026</Badge>
+									<Badge variant="default">SWITCH 2</Badge>
+									<Badge variant="outline">○ 待核对</Badge>
+								</div>
+								<Separator dashed />
+								<div className="flex flex-wrap items-center justify-between gap-4">
+									<KbdGroup>
+										<Kbd>⌘</Kbd>
+										<Kbd>K</Kbd>
+										<Kbd>ESC</Kbd>
+										<Kbd>↵</Kbd>
+									</KbdGroup>
+									<div className="flex items-center gap-4">
+										<Spinner />
+										<PixelLoader label="SYNCING" />
+									</div>
+								</div>
+								<Separator dashed />
+								<div className="grid grid-cols-3 gap-3">
+									<Skeleton className="h-7" />
+									<Skeleton className="h-7" />
+									<Skeleton className="h-7" />
+								</div>
+							</CardContent>
+						</Card>
+					</div>
+
+					<div className="
+						grid gap-4
+						md:grid-cols-2
+					"
+					>
+						<Alert variant="info">
+							<PixelInfoIcon />
+							<AlertTitle>新版本情报已同步</AlertTitle>
+							<AlertDescription>
+								《ONE PIECE 海洋盛宴》支持 Switch 2 / Switch / Steam / 移动端全平台发售。
+							</AlertDescription>
+						</Alert>
+						<Alert variant="warning">
+							<PixelAlertIcon />
+							<AlertTitle>数据待实测核对</AlertTitle>
+							<AlertDescription>
+								当前条目为脚手架示例数据，实机验证后将切换为绿色已实测状态。
+							</AlertDescription>
+							<AlertAction>
+								<Button size="xs" variant="outline">提交勘误</Button>
+							</AlertAction>
+						</Alert>
+						<Alert variant="success">
+							<PixelCheckIcon />
+							<AlertTitle>契合辞典已解锁</AlertTitle>
+							<AlertDescription>3 设施相邻加成已生效，温泉旅馆人气 +18。</AlertDescription>
+						</Alert>
+						<Alert variant="destructive">
+							<PixelAlertIcon />
+							<AlertTitle>设施相性冲突</AlertTitle>
+							<AlertDescription>部分设施相邻会降低安静度，请调整布局位置。</AlertDescription>
+						</Alert>
+					</div>
+				</section>
+
+				{/* 02. Retro Windows, Gauges, Avatars, Tables & Timeline */}
+				<section className="space-y-6">
+					<SectionHeading eyebrow="COMPONENTS · 02 WINDOWS & DATA" id="windows" title="复古游戏窗口、数值槽、表格与编年时间线" />
+
+					<div className="
+						grid gap-6
+						xl:grid-cols-3
+					"
+					>
+						<Card interactive>
+							<CardTitleBar tone="rose">温泉物语2 · STATUS</CardTitleBar>
+							<CardHeader>
+								<div className="flex items-center gap-3">
+									<GameIcon alt="温泉物语2" src="/game-icons/hot-springs-story-2.jpg" />
+									<div>
+										<CardTitle>温泉物语2</CardTitle>
+										<CardDescription>ゆけむり温泉郷2</CardDescription>
+									</div>
+								</div>
+								<CardAction>
+									<Badge variant="rose">2020</Badge>
+								</CardAction>
+							</CardHeader>
+							<CardContent className="space-y-3 pt-3">
+								<Progress value={78}>
+									<div className="flex items-center justify-between">
+										<ProgressLabel>词条收录进度</ProgressLabel>
+										<ProgressValue />
+									</div>
+									<ProgressTrack>
+										<ProgressIndicator tone="rose" />
+									</ProgressTrack>
+								</Progress>
+								<Meter max={100} min={0} value={92}>
+									<div className="flex items-center justify-between">
+										<MeterLabel>旅馆好评度</MeterLabel>
+										<MeterValue />
+									</div>
+									<MeterTrack>
+										<MeterIndicator tone="emerald" />
+									</MeterTrack>
+								</Meter>
+							</CardContent>
+							<CardFooter>
+								<span className="font-pixel text-xs text-kairo-ink-muted">设施相性 · 62</span>
+								<Button size="xs" variant="rose">进入</Button>
+							</CardFooter>
+						</Card>
+
+						<Card>
+							<CardTitleBar tone="sky">AVATAR &amp; SCROLL AREA</CardTitleBar>
+							<CardContent className="space-y-4">
+								<div className="flex items-center justify-between gap-3">
+									<AvatarGroup>
+										<Avatar>
+											<AvatarImage alt="游戏发展国" src="/game-icons/game-dev-story.jpg" />
+											<AvatarFallback>GD</AvatarFallback>
+										</Avatar>
+										<Avatar>
+											<AvatarImage alt="温泉物语2" src="/game-icons/hot-springs-story-2.jpg" />
+											<AvatarFallback>HS</AvatarFallback>
+										</Avatar>
+										<Avatar>
+											<AvatarImage alt="海贼王" src="/game-icons/one-piece-grand-gourmet.jpg" />
+											<AvatarFallback>OP</AvatarFallback>
+										</Avatar>
+										<Avatar>
+											<AvatarFallback>+99</AvatarFallback>
+										</Avatar>
+									</AvatarGroup>
+									<Badge variant="sky">全系列</Badge>
+								</div>
+
+								<ScrollArea className="h-32 pixel-well bg-kairo-surface/40">
+									<ul className="divide-y-2 divide-kairo-border-soft/50 py-1.5 pr-5 pl-2.5 text-xs">
+										{FACILITY_ITEMS.map((item, idx) => (
+											<li className="flex items-center justify-between py-1.5" key={item}>
+												<span className="font-pixel text-kairo-ink">{item}</span>
+												<span className="font-pixel-en text-[10px] text-kairo-ink-muted">
+													#
+													{String(idx + 1).padStart(2, '0')}
+												</span>
+											</li>
+										))}
+									</ul>
+								</ScrollArea>
+							</CardContent>
+						</Card>
+
+						<Empty>
+							<EmptyIcon>
+								<PixelSearchIcon className="size-5" />
+							</EmptyIcon>
+							<EmptyTitle>暂未收录该作词条</EmptyTitle>
+							<EmptyDescription>
+								你可以切换其他筛选条件，或前往 GitHub 补充实测组合表。
+							</EmptyDescription>
+							<EmptyAction>
+								<Button size="sm" variant="primary">重置筛选</Button>
+							</EmptyAction>
+						</Empty>
+					</div>
+
+					<div className="
+						grid gap-6
+						xl:grid-cols-12
+					"
+					>
+						<div className="
+							space-y-4
+							xl:col-span-7
+						"
+						>
+							<Table>
+								<TableHeader>
+									<TableRow>
+										<TableHead>组合要素</TableHead>
+										<TableHead>评级</TableHead>
+										<TableHead>加成说明</TableHead>
+										<TableHead>状态</TableHead>
+									</TableRow>
+								</TableHeader>
+								<TableBody>
+									<TableRow>
+										<TableCell className="font-medium">RPG + 幻想</TableCell>
+										<TableCell><Badge variant="amber">◎ 杰作</Badge></TableCell>
+										<TableCell>游戏发展国经典百万销量组合</TableCell>
+										<TableCell className="font-pixel text-xs text-kairo-emerald-deep">✓ 已实测</TableCell>
+									</TableRow>
+									<TableRow>
+										<TableCell className="font-medium">天然温泉 + 日式庭院 + 食堂</TableCell>
+										<TableCell><Badge variant="emerald">○ 不错</Badge></TableCell>
+										<TableCell>温泉物语2 观景美食区加成</TableCell>
+										<TableCell className="font-pixel text-xs text-kairo-ink-muted">○ 待核对</TableCell>
+									</TableRow>
+									<TableRow>
+										<TableCell className="font-medium">自动贩卖机 + 按摩椅 + 漫画角</TableCell>
+										<TableCell><Badge variant="amber">◎ 杰作</Badge></TableCell>
+										<TableCell>旅馆放松休憩角契合辞典</TableCell>
+										<TableCell className="font-pixel text-xs text-kairo-ink-muted">○ 待核对</TableCell>
+									</TableRow>
+								</TableBody>
+							</Table>
+
+							<div className="flex flex-wrap items-center justify-between gap-4 pt-1">
+								<Breadcrumb>
+									<BreadcrumbList>
+										<BreadcrumbItem><BreadcrumbLink href="#top">全部作品</BreadcrumbLink></BreadcrumbItem>
+										<BreadcrumbSeparator />
+										<BreadcrumbItem><BreadcrumbLink href="#top">2020</BreadcrumbLink></BreadcrumbItem>
+										<BreadcrumbSeparator />
+										<BreadcrumbItem><BreadcrumbPage>温泉物语2</BreadcrumbPage></BreadcrumbItem>
+									</BreadcrumbList>
+								</Breadcrumb>
+
+								<Pagination className="mx-0 w-auto">
+									<PaginationContent>
+										<PaginationItem><PaginationPrevious href="#windows" /></PaginationItem>
+										<PaginationItem><PaginationLink href="#windows" isActive>1</PaginationLink></PaginationItem>
+										<PaginationItem><PaginationLink href="#windows">2</PaginationLink></PaginationItem>
+										<PaginationItem><PaginationEllipsis /></PaginationItem>
+										<PaginationItem><PaginationNext href="#windows" /></PaginationItem>
+									</PaginationContent>
+								</Pagination>
+							</div>
+						</div>
+
+						<div className="xl:col-span-5">
+							<Timeline>
+								<TimelineItem>
+									<TimelineDot tone="sky" />
+									<TimelineContent>
+										<TimelineHeader>
+											<span className="font-pixel-en text-base text-kairo-ink">2026</span>
+											<Badge variant="sky">NEW</Badge>
+										</TimelineHeader>
+										<p className="text-sm font-semibold text-kairo-ink">ONE PIECE 海洋盛宴</p>
+									</TimelineContent>
+								</TimelineItem>
+								<TimelineItem>
+									<TimelineDot tone="rose" />
+									<TimelineContent>
+										<TimelineHeader>
+											<span className="font-pixel-en text-base text-kairo-ink">2020</span>
+											<Badge variant="rose">◎ 设施相性 2</Badge>
+										</TimelineHeader>
+										<p className="text-sm font-semibold text-kairo-ink">温泉物语2</p>
+									</TimelineContent>
+								</TimelineItem>
+								<TimelineItem>
+									<TimelineDot tone="amber" />
+									<TimelineContent>
+										<TimelineHeader>
+											<span className="font-pixel-en text-base text-kairo-ink">2010</span>
+											<Badge variant="amber">◎ 搭配相性 3</Badge>
+										</TimelineHeader>
+										<p className="text-sm font-semibold text-kairo-ink">游戏发展国++</p>
+									</TimelineContent>
+								</TimelineItem>
+							</Timeline>
+						</div>
+					</div>
+				</section>
+
+				{/* 03. Base UI Forms & Selection Controls */}
+				<section className="space-y-6">
+					<SectionHeading eyebrow="COMPONENTS · 03 FORMS (BASE UI)" id="forms" title="表单、输入与选择器控件" />
+
+					<div className="
+						grid gap-6
+						xl:grid-cols-2
+					"
+					>
+						<Fieldset>
+							<FieldsetLegend>词条筛选与表单控件</FieldsetLegend>
+
+							<Field>
+								<FieldLabel>作品名称</FieldLabel>
+								<FieldControl defaultValue="温泉物语2" placeholder="输入中 / 日 / 英名称..." />
+								<FieldDescription>支持多语种名称与拼音首字母检索。</FieldDescription>
+							</Field>
+
+							<div className="
+								grid gap-4
+								sm:grid-cols-2
+							"
+							>
+								<div className="space-y-1.5">
+									<Label htmlFor="ui-search-input">带前缀输入框</Label>
+									<InputGroup>
+										<InputAddon>
+											<PixelSearchIcon className="size-3.5" />
+										</InputAddon>
+										<Input id="ui-search-input" placeholder="筛设施名..." />
+									</InputGroup>
+								</div>
+
+								<NumberField defaultValue={12} max={99} min={1}>
+									<Label>旅馆楼层数</Label>
+									<NumberFieldGroup>
+										<NumberFieldDecrement />
+										<NumberFieldInput />
+										<NumberFieldIncrement />
+									</NumberFieldGroup>
+								</NumberField>
+							</div>
+
+							<div className="
+								grid gap-4
+								sm:grid-cols-2
+							"
+							>
+								<div className="space-y-1.5">
+									<Label>Select 下拉选择</Label>
+									<Select
+										items={{
+											'game-dev-story': '游戏发展国++',
+											'hot-springs-story-2': '温泉物语2',
+											'one-piece-grand-gourmet': 'ONE PIECE 海洋盛宴',
+										}}
+										onValueChange={val => setSelectedGame(val)}
+										value={selectedGame}
+									>
+										<SelectTrigger>
+											<SelectValue placeholder="选择作品..." />
+										</SelectTrigger>
+										<SelectPopup>
+											<SelectItem value="game-dev-story">游戏发展国++</SelectItem>
+											<SelectItem value="hot-springs-story-2">温泉物语2</SelectItem>
+											<SelectItem value="one-piece-grand-gourmet">ONE PIECE 海洋盛宴</SelectItem>
+										</SelectPopup>
+									</Select>
+								</div>
+
+								<div className="space-y-1.5">
+									<Label>Combobox 检索选择</Label>
+									<Combobox
+										items={FACILITY_ITEMS}
+										onValueChange={val => setSelectedFacility(val)}
+										value={selectedFacility}
+									>
+										<ComboboxInputGroup>
+											<ComboboxInput placeholder="输入设施反查..." />
+											<ComboboxClear />
+											<ComboboxTrigger />
+										</ComboboxInputGroup>
+										<ComboboxPopup>
+											<ComboboxEmpty>未找到对应设施</ComboboxEmpty>
+											<ComboboxList>
+												{(item: string) => (
+													<ComboboxItem key={item} value={item}>
+														{item}
+													</ComboboxItem>
+												)}
+											</ComboboxList>
+										</ComboboxPopup>
+									</Combobox>
+								</div>
+							</div>
+
+							<div className="space-y-1.5">
+								<Label htmlFor="ui-textarea">实测备注</Label>
+								<Textarea id="ui-textarea" placeholder="记录设施摆放格数与客层满意度变化..." />
+							</div>
+						</Fieldset>
+
+						<Card>
+							<CardTitleBar tone="emerald">CONTROLS · 开关、复选、单选与滑块</CardTitleBar>
+							<CardContent className="space-y-5">
+								<div className="flex items-center justify-between gap-4 pixel-box bg-kairo-surface/55 p-3">
+									<div>
+										<p className="font-pixel text-xs text-kairo-ink">仅显示已实测条目</p>
+										<p className="text-xs text-kairo-ink-muted">过滤掉尚未核对的脚手架示例数据</p>
+									</div>
+									<Switch checked={verifiedOnly} onCheckedChange={setVerifiedOnly} />
+								</div>
+
+								<div className="
+									grid gap-5
+									sm:grid-cols-2
+								"
+								>
+									<div className="space-y-2.5">
+										<p className="font-pixel text-xs text-kairo-ink">发售平台（CheckboxGroup）</p>
+										<CheckboxGroup
+											onValueChange={setCheckedPlatforms}
+											value={checkedPlatforms}
+										>
+											{[
+												{ id: 'ios', label: 'iOS' },
+												{ id: 'switch', label: 'Nintendo Switch' },
+												{ id: 'steam', label: 'Steam PC' },
+											].map(item => (
+												<label className="flex cursor-pointer items-center gap-2.5 text-xs" key={item.id}>
+													<Checkbox value={item.id} />
+													<span>{item.label}</span>
+												</label>
+											))}
+										</CheckboxGroup>
+									</div>
+
+									<div className="space-y-2.5">
+										<p className="font-pixel text-xs text-kairo-ink">相性评级（RadioGroup）</p>
+										<RadioGroup
+											onValueChange={val => setRatingFilter(String(val))}
+											value={ratingFilter}
+										>
+											{[
+												{ id: 'great', label: '◎ 杰作' },
+												{ id: 'good', label: '○ 不错' },
+												{ id: 'normal', label: '△ 普通' },
+											].map(item => (
+												<label className="flex cursor-pointer items-center gap-2.5 text-xs" key={item.id}>
+													<RadioItem value={item.id} />
+													<span className="font-pixel">{item.label}</span>
+												</label>
+											))}
+										</RadioGroup>
+									</div>
+								</div>
+
+								<Separator dashed />
+
+								<Slider
+									max={100}
+									min={0}
+									onValueChange={val => setSliderValue(Array.isArray(val) ? (val[0] ?? 0) : val)}
+									value={sliderValue}
+								>
+									<div className="flex items-center justify-between">
+										<SliderLabel>像素缩放倍率 / 满意度阈值</SliderLabel>
+										<SliderValue />
+									</div>
+									<SliderControl>
+										<SliderTrack>
+											<SliderIndicator />
+											<SliderThumb />
+										</SliderTrack>
+									</SliderControl>
+								</Slider>
+
+								<div className="flex flex-wrap items-center gap-3">
+									<ToggleGroup defaultValue={['timeline']}>
+										<Toggle size="sm" value="timeline" variant="flat">时间线</Toggle>
+										<Toggle size="sm" value="grid" variant="flat">卡片墙</Toggle>
+										<Toggle size="sm" value="table" variant="flat">表格</Toggle>
+									</ToggleGroup>
+									<Toggle size="sm" variant="rose" defaultPressed>
+										<PixelStarIcon className="size-3.5" />
+										<span>收藏</span>
+									</Toggle>
+								</div>
+							</CardContent>
+						</Card>
+					</div>
+				</section>
+
+				{/* 04. Navigation, Disclosure & Overlays */}
+				<section className="space-y-6">
+					<SectionHeading eyebrow="COMPONENTS · 04 TABS & OVERLAYS" id="overlays" title="标签页、折叠面板与像素浮窗" />
+
+					<div className="
+						grid gap-6
+						xl:grid-cols-2
+					"
+					>
+						<Card>
+							<CardTitleBar tone="violet">TABS · 三种像素标签页风格</CardTitleBar>
+							<CardContent className="space-y-5">
+								<Tabs defaultValue="overview">
+									<TabsList variant="folder">
+										<TabsTab value="overview" variant="folder">概览</TabsTab>
+										<TabsTab value="combos" variant="folder">◎ 设施相性</TabsTab>
+										<TabsTab value="guides" variant="folder">攻略</TabsTab>
+									</TabsList>
+									<TabsPanel className="pixel-box bg-kairo-surface/40 p-3 text-xs" value="overview">
+										复古文件夹标签（Folder Tabs）—— 还原经典开罗图鉴手册切页质感。
+									</TabsPanel>
+									<TabsPanel className="pixel-box bg-kairo-surface/40 p-3 text-xs" value="combos">
+										按元素双向反查相邻设施契合辞典与温泉功效条件。
+									</TabsPanel>
+									<TabsPanel className="pixel-box bg-kairo-surface/40 p-3 text-xs" value="guides">
+										作品专属原创图文攻略与周目继承要点。
+									</TabsPanel>
+								</Tabs>
+
+								<Tabs defaultValue="desc">
+									<TabsList variant="segmented">
+										<TabsTab value="desc" variant="segmented">最新发售 ↓</TabsTab>
+										<TabsTab value="asc" variant="segmented">历史编年 ↑</TabsTab>
+									</TabsList>
+								</Tabs>
+
+								<Tabs defaultValue="a">
+									<TabsList variant="underline">
+										<TabsTab value="a" variant="underline">概览</TabsTab>
+										<TabsTab value="b" variant="underline">◎ 搭配相性</TabsTab>
+										<TabsTab value="c" variant="underline">词条图鉴</TabsTab>
+									</TabsList>
+								</Tabs>
+							</CardContent>
+						</Card>
+
+						<div className="space-y-4">
+							<Accordion defaultValue={['q1']}>
+								<AccordionItem value="q1">
+									<AccordionTrigger>Kairo-UI 与 Kairopedia 主站为何拆分为独立子域？</AccordionTrigger>
+									<AccordionPanel>
+										ui.kairopedia.com 独立托管 Kairo-UI 的设计规范、色板与 39 组组件交互文档，主站 kairopedia.com 则专注游戏图鉴内容，双方通过 @kairopedia/ui 包清晰解耦。
+									</AccordionPanel>
+								</AccordionItem>
+								<AccordionItem value="q2">
+									<AccordionTrigger>如何保证中英文像素字体粗细一致？</AccordionTrigger>
+									<AccordionPanel>
+										严格遵循 DESIGN.md：全站仅加载 Fusion Pixel 12px SC 与 Silkscreen 400 单字重并禁用 font-synthesis，用 12px / 18px / 24px 字阶建立视觉层次。
+									</AccordionPanel>
+								</AccordionItem>
+							</Accordion>
+
+							<Collapsible onOpenChange={setCollapsibleOpen} open={collapsibleOpen}>
+								<div className="flex items-center justify-between pixel-window bg-kairo-paper px-4 py-2.5">
+									<span className="font-pixel text-xs text-kairo-ink">Collapsible 可折叠筛选抽屉</span>
+									<CollapsibleTrigger render={<Button size="xs" variant="outline" />}>
+										{collapsibleOpen ? '收起' : '展开'}
+									</CollapsibleTrigger>
+								</div>
+								<CollapsiblePanel>
+									<div className="mt-2 pixel-box bg-kairo-surface/55 p-3 text-xs text-kairo-ink-muted">
+										可无感用于首页轻量筛选栏或长词条展开说明。
+									</div>
+								</CollapsiblePanel>
+							</Collapsible>
+						</div>
+					</div>
+
+					{/* Interactive Overlays Strip */}
+					<Card>
+						<CardTitleBar tone="ink">OVERLAYS · 弹框、抽屉、菜单、气泡、提示与通知</CardTitleBar>
+						<CardContent className="flex flex-wrap items-center gap-3">
+							<Dialog>
+								<DialogTrigger render={<Button variant="primary" />}>Dialog 窗口</DialogTrigger>
+								<DialogPopup>
+									<DialogHeader>
+										<DialogTitle>新建开罗词条档案</DialogTitle>
+									</DialogHeader>
+									<DialogBody>
+										<DialogDescription>
+											填写入库基础信息，提交后将自动执行 Zod Schema 与跨文件引用校验。
+										</DialogDescription>
+										<Field>
+											<FieldLabel>词条名称</FieldLabel>
+											<FieldControl defaultValue="樱花温泉" />
+										</Field>
+									</DialogBody>
+									<DialogFooter>
+										<DialogClose render={<Button size="sm" variant="outline" />}>取消</DialogClose>
+										<DialogClose render={<Button size="sm" variant="primary" />}>确认入库</DialogClose>
+									</DialogFooter>
+								</DialogPopup>
+							</Dialog>
+
+							<AlertDialog>
+								<AlertDialogTrigger render={<Button variant="destructive" />}>
+									AlertDialog 确认
+								</AlertDialogTrigger>
+								<AlertDialogPopup>
+									<AlertDialogHeader>
+										<AlertDialogTitle>确定移除该示例组合？</AlertDialogTitle>
+									</AlertDialogHeader>
+									<AlertDialogDescription>
+										删除后该条目将从当前作品的相性辞典中移除，此操作无法撤销。
+									</AlertDialogDescription>
+									<AlertDialogFooter>
+										<AlertDialogClose render={<Button size="sm" variant="outline" />}>返回</AlertDialogClose>
+										<AlertDialogClose render={<Button size="sm" variant="destructive" />}>确认删除</AlertDialogClose>
+									</AlertDialogFooter>
+								</AlertDialogPopup>
+							</AlertDialog>
+
+							<Sheet>
+								<SheetTrigger render={<Button variant="sky" />}>Sheet 侧边抽屉</SheetTrigger>
+								<SheetPopup side="right">
+									<SheetHeader>
+										<SheetTitle>作品快捷抽屉</SheetTitle>
+									</SheetHeader>
+									<SheetBody className="space-y-4">
+										<SheetDescription>
+											适合移动端导航、高密度筛选器或词条对比侧栏。
+										</SheetDescription>
+										<div className="flex flex-wrap gap-2">
+											<Badge variant="amber">◎ 搭配相性</Badge>
+											<Badge variant="rose">◎ 设施相性</Badge>
+										</div>
+									</SheetBody>
+									<SheetFooter>
+										<SheetClose render={<Button size="sm" variant="primary" />}>完成</SheetClose>
+									</SheetFooter>
+								</SheetPopup>
+							</Sheet>
+
+							<Popover>
+								<PopoverTrigger render={<Button variant="outline" />}>Popover 气泡</PopoverTrigger>
+								<PopoverPopup>
+									<PopoverTitle>◎ 美肌之汤触发条件</PopoverTitle>
+									<PopoverDescription>
+										在温泉周围 3 格内配置花道教室、鲜花店或樱花树即可激活女性客层加成。
+									</PopoverDescription>
+									<div className="mt-3 flex justify-end">
+										<PopoverClose render={<Button size="xs" variant="secondary" />}>知道了</PopoverClose>
+									</div>
+								</PopoverPopup>
+							</Popover>
+
+							<Menu>
+								<MenuTrigger render={<Button variant="secondary" />}>
+									<PixelMenuIcon className="size-3.5" />
+									<span>Menu 菜单</span>
+								</MenuTrigger>
+								<MenuPopup>
+									<MenuGroup>
+										<MenuGroupLabel>排序方式</MenuGroupLabel>
+										<MenuRadioGroup onValueChange={setMenuSort} value={menuSort}>
+											<MenuRadioItem value="desc">最新发售 ↓</MenuRadioItem>
+											<MenuRadioItem value="asc">历史编年 ↑</MenuRadioItem>
+										</MenuRadioGroup>
+									</MenuGroup>
+									<MenuSeparator />
+									<MenuCheckboxItem checked={showMenuBadge} onCheckedChange={setShowMenuBadge}>
+										显示实测徽章
+									</MenuCheckboxItem>
+									<MenuSeparator />
+									<MenuItem>
+										<span>复制条目链接</span>
+										<MenuShortcut>⌘C</MenuShortcut>
+									</MenuItem>
+									<MenuItem variant="destructive">
+										<span>重置缓存</span>
+									</MenuItem>
+								</MenuPopup>
+							</Menu>
+
+							<TooltipProvider delay={120}>
+								<Tooltip>
+									<TooltipTrigger render={<Button variant="outline" />}>Tooltip 提示</TooltipTrigger>
+									<TooltipPopup>深咖像素气泡提示 · 悬停即现</TooltipPopup>
+								</Tooltip>
+							</TooltipProvider>
+
+							<Button
+								onClick={() => toastManager.add({
+									description: '支持 default / info / success / warning / error 五种像素风状态通知。',
+									title: '像素通知已送达',
+									type: 'info',
+								})}
+								variant="emerald"
+							>
+								Toast 通知
+							</Button>
+						</CardContent>
+					</Card>
+				</section>
+
+				{/* 05. Crisp 16x16 Pixel SVG Icons */}
+				<section className="space-y-4">
+					<SectionHeading eyebrow="COMPONENTS · 05 PIXEL ICONS" id="icons" title="16×16 整数栅格像素图标集" />
+					<div className="
+						grid grid-cols-3 gap-2.5
+						sm:grid-cols-7
+					"
+					>
+						{ICON_GALLERY.map(({ Icon, name }) => (
+							<div
+								className="flex flex-col items-center justify-center gap-2 pixel-box bg-kairo-paper p-3 text-kairo-ink"
+								key={name}
+							>
+								<Icon className="size-4" />
+								<span className="font-pixel-en text-[10px] text-kairo-ink-muted">{name}</span>
+							</div>
+						))}
+					</div>
+				</section>
+			</div>
+
+			{/* Command Jump Palette */}
+			<CommandDialog onOpenChange={setCommandOpen} open={commandOpen} title="Kairo-UI 文档快速跳转">
+				<CommandInput placeholder="跳转设计规范或组件分组..." />
+				<CommandList>
+					<CommandEmpty>未找到匹配项</CommandEmpty>
+					{SIDEBAR_GROUPS.map((group, idx) => (
+						<div key={group.heading}>
+							{idx > 0 && <CommandSeparator />}
+							<CommandGroup heading={group.heading}>
+								{group.items.map(item => (
+									<CommandItem key={item.href} onSelect={() => jumpTo(item.href)}>
+										<span>{item.label}</span>
+										<CommandShortcut>{item.href}</CommandShortcut>
+									</CommandItem>
+								))}
+							</CommandGroup>
+						</div>
+					))}
+				</CommandList>
+			</CommandDialog>
+		</div>
+	)
+}
+
+export function KairoUiDocs() {
+	return (
+		<ToastProvider>
+			<DocsInner />
+		</ToastProvider>
+	)
+}
