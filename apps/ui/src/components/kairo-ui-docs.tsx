@@ -205,7 +205,7 @@ const SIDEBAR_GROUPS = [
 		heading: 'DESIGN SYSTEM',
 		items: [
 			{ href: '#colors', label: '色彩与语义 Token' },
-			{ href: '#geometry', label: '2px 阶梯像素几何' },
+			{ href: '#geometry', label: '纸卡与像素窗层级' },
 			{ href: '#typography', label: '字体与步进动效' },
 		],
 	},
@@ -222,12 +222,12 @@ const SIDEBAR_GROUPS = [
 ] as const
 
 const SURFACE_SWATCHES = [
-	{ className: 'bg-kairo-canvas', hex: '#FAF6EC', name: 'Canvas', token: '--kairo-canvas' },
-	{ className: 'bg-kairo-paper', hex: '#FFFDF8', name: 'Paper', token: '--kairo-paper' },
-	{ className: 'bg-kairo-surface', hex: '#F2E9D6', name: 'Surface', token: '--kairo-surface' },
-	{ className: 'bg-kairo-surface-deep', hex: '#E6D8BE', name: 'Well', token: '--kairo-surface-deep' },
-	{ className: 'bg-kairo-ink', dark: true, hex: '#3A261B', name: 'Ink', token: '--kairo-ink' },
-	{ className: 'bg-kairo-ink-muted', dark: true, hex: '#786250', name: 'Muted', token: '--kairo-ink-muted' },
+	{ className: 'bg-kairo-canvas', hex: '#FAF8F3', name: 'Canvas', token: '--kairo-canvas' },
+	{ className: 'bg-kairo-paper', hex: '#FFFFFF', name: 'Paper', token: '--kairo-paper' },
+	{ className: 'bg-kairo-surface', hex: '#F4EFE4', name: 'Surface', token: '--kairo-surface' },
+	{ className: 'bg-kairo-border-hairline', hex: '#E4DAC7', name: 'Hairline', token: '--kairo-border-hairline' },
+	{ className: 'bg-kairo-ink', dark: true, hex: '#2C2119', name: 'Ink', token: '--kairo-ink' },
+	{ className: 'bg-kairo-ink-muted', dark: true, hex: '#766658', name: 'Muted', token: '--kairo-ink-muted' },
 ]
 
 const ACCENT_SWATCHES = [
@@ -284,7 +284,7 @@ function SectionHeading({
 	title: string
 }) {
 	return (
-		<div className="mb-4 scroll-mt-20 border-b-2 border-kairo-ink pb-2" id={id}>
+		<div className="mb-4 scroll-mt-20 border-b border-kairo-border-hairline pb-2" id={id}>
 			<p className="font-pixel-en text-[11px] text-kairo-amber-deep">{eyebrow}</p>
 			<h2 className="mt-0.5 font-pixel text-lg text-kairo-ink">{title}</h2>
 		</div>
@@ -387,7 +387,7 @@ function DocsInner() {
 						KAIRO-UI · UI.KAIROPEDIA.COM
 					</CardTitleBar>
 					<CardContent className="
-						flex flex-col gap-5 dot-grid-warm p-6
+						flex flex-col gap-5 pixel-dot-grid p-6
 						sm:flex-row sm:items-center sm:justify-between
 					"
 					>
@@ -402,7 +402,7 @@ function DocsInner() {
 								Kairo-UI 设计系统与像素组件库
 							</h1>
 							<p className="max-w-xl text-sm/relaxed text-kairo-ink-muted">
-								暖羊皮纸与深可可棕描边、2px 真阶梯切角像素边界、干脆 steps(2) 按压触感，基于 Base UI 无头原语打造。
+								90% 暖纸轻盈留白 + 10% 像素触感点缀：1px 温润细边、2px 微凸像素底沿与 steps(2) 干脆按压反馈，基于 Base UI 打造。
 							</p>
 							<div className="flex flex-wrap items-center gap-3 pt-1">
 								<Button
@@ -511,9 +511,9 @@ function DocsInner() {
 					{/* Geometry */}
 					<div className="space-y-4">
 						<SectionHeading
-							eyebrow="DESIGN SYSTEM · 02 PIXEL GEOMETRY"
+							eyebrow="DESIGN SYSTEM · 02 SURFACE GRAMMAR"
 							id="geometry"
-							title="2px 阶梯切角表面语法（零 border-radius）"
+							title="轻盈纸卡与可选复古像素窗语法"
 						/>
 
 						<div className="
@@ -522,29 +522,29 @@ function DocsInner() {
 							lg:grid-cols-3
 						"
 						>
-							<div className="pixel-box bg-kairo-paper p-4">
-								<p className="font-pixel-en text-xs text-kairo-ink">pixel-box</p>
-								<p className="mt-1 text-xs text-kairo-ink-muted">纯 2px 阶梯切角描边，无投影；用于头像、游戏图标与内嵌块。</p>
-							</div>
 							<div className="pixel-window bg-kairo-paper p-4">
 								<p className="font-pixel-en text-xs text-kairo-ink">pixel-window</p>
-								<p className="mt-1 text-xs text-kairo-ink-muted">左上白高光 + 右下暖倒角 + 2×4 硬投影；标准游戏窗口容器。</p>
+								<p className="mt-1 text-xs text-kairo-ink-muted">默认精装纸卡：1px 暖棕细边 + 2px 平直底沿，克制不喧宾夺主。</p>
 							</div>
 							<div className="pixel-window-hover bg-kairo-paper p-4">
 								<p className="font-pixel-en text-xs text-kairo-ink">pixel-window-hover</p>
-								<p className="mt-1 text-xs text-kairo-ink-muted">悬停 80ms steps(2) 左上抬升 1px，点亮暖琥珀底影。</p>
+								<p className="mt-1 text-xs text-kairo-ink-muted">悬停 80ms steps(2) 上浮 1px，点亮暖琥珀细边与底沿。</p>
+							</div>
+							<div className="pixel-frame bg-kairo-paper p-4">
+								<p className="font-pixel-en text-xs text-kairo-ink">pixel-frame（可选）</p>
+								<p className="mt-1 text-xs text-kairo-ink-muted">真 2px 阶梯切角游戏窗，仅在 Card variant="window" 按需开启。</p>
 							</div>
 							<div className="pixel-popup bg-kairo-paper p-4">
 								<p className="font-pixel-en text-xs text-kairo-ink">pixel-popup</p>
-								<p className="mt-1 text-xs text-kairo-ink-muted">加深 4×6 硬边投影；用于 Dialog、Menu、Select 与 Toast。</p>
+								<p className="mt-1 text-xs text-kairo-ink-muted">浮层抬升与柔边投影；用于 Dialog、Command、Menu 与 Toast。</p>
 							</div>
 							<div className="pixel-btn bg-kairo-amber p-4 text-kairo-amber-ink">
 								<p className="font-pixel-en text-xs">pixel-btn</p>
-								<p className="mt-1 text-xs opacity-85">立体倒角按钮，按下 60ms steps(2) 下沉 2px。</p>
+								<p className="mt-1 text-xs opacity-85">主操作触感按钮，按下 60ms steps(2) 下沉 1px。</p>
 							</div>
 							<div className="pixel-well bg-kairo-surface p-4">
 								<p className="font-pixel-en text-xs text-kairo-ink">pixel-well</p>
-								<p className="mt-1 text-xs text-kairo-ink-muted">左上内凹暗影槽；用于输入框、进度轨与分段托盘。</p>
+								<p className="mt-1 text-xs text-kairo-ink-muted">1px 轻盈内凹槽；用于输入框、进度轨与滑块轨道。</p>
 							</div>
 						</div>
 					</div>
@@ -559,15 +559,15 @@ function DocsInner() {
 
 						<Card>
 							<CardContent className="space-y-4">
-								<div className="flex flex-wrap items-baseline justify-between gap-3 border-b-2 border-dashed border-kairo-border-soft pb-3">
+								<div className="flex flex-wrap items-baseline justify-between gap-3 border-b border-dashed border-kairo-border-hairline pb-3">
 									<span className="font-pixel text-2xl text-kairo-ink">开罗游戏中文百科</span>
 									<span className="font-mono text-xs text-kairo-ink-muted">font-pixel · 24px · weight 400</span>
 								</div>
-								<div className="flex flex-wrap items-baseline justify-between gap-3 border-b-2 border-dashed border-kairo-border-soft pb-3">
+								<div className="flex flex-wrap items-baseline justify-between gap-3 border-b border-dashed border-kairo-border-hairline pb-3">
 									<span className="font-pixel text-lg text-kairo-ink">作品发展时间线 · 设施相性辞典</span>
 									<span className="font-mono text-xs text-kairo-ink-muted">font-pixel · 18px · weight 400</span>
 								</div>
-								<div className="flex flex-wrap items-baseline justify-between gap-3 border-b-2 border-dashed border-kairo-border-soft pb-3">
+								<div className="flex flex-wrap items-baseline justify-between gap-3 border-b border-dashed border-kairo-border-hairline pb-3">
 									<span className="font-pixel-en text-base text-kairo-amber-deep">KAIRO-UI · 2010–2026 · ◎ 62</span>
 									<span className="font-mono text-xs text-kairo-ink-muted">font-pixel-en · 16px · Silkscreen 400</span>
 								</div>
