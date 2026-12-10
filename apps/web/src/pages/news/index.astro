@@ -1,4 +1,14 @@
 ---
+import {
+	Badge,
+	Breadcrumb,
+	BreadcrumbItem,
+	BreadcrumbLink,
+	BreadcrumbList,
+	BreadcrumbPage,
+	BreadcrumbSeparator,
+	Card,
+} from '@kairopedia/ui'
 import { getCollection } from 'astro:content'
 
 import BaseLayout from '@/layouts/base-layout.astro'
@@ -14,16 +24,22 @@ const gameNames = new Map(games.map(bundle => [bundle.game.id, pickText(bundle.g
 ---
 
 <BaseLayout description="开罗游戏新作发布、移植消息与 Kairopedia 站点动态。" title="资讯">
-	<nav class="mb-4 flex items-center gap-1.5 text-xs text-muted-foreground">
-		<a class="text-link-muted" href="/">首页</a>
-		<span aria-hidden="true" class="text-muted-foreground/40">/</span>
-		<span class="text-foreground">资讯</span>
-	</nav>
+	<Breadcrumb className="mb-4">
+		<BreadcrumbList>
+			<BreadcrumbItem>
+				<BreadcrumbLink href="/">首页</BreadcrumbLink>
+			</BreadcrumbItem>
+			<BreadcrumbSeparator />
+			<BreadcrumbItem>
+				<BreadcrumbPage>资讯</BreadcrumbPage>
+			</BreadcrumbItem>
+		</BreadcrumbList>
+	</Breadcrumb>
 
 	<header class="mb-6 flex items-end justify-between gap-4">
 		<div class="space-y-1">
-			<p class="font-pixel-en text-[11px] text-highlight-strong">NEWS</p>
-			<h1 class="font-pixel text-2xl/tight text-foreground">资讯</h1>
+			<p class="font-pixel-en text-[11px] text-kairo-amber-deep">NEWS</p>
+			<h1 class="font-pixel text-2xl/tight text-kairo-ink">资讯</h1>
 		</div>
 		<img
 			class="
@@ -37,43 +53,45 @@ const gameNames = new Map(games.map(bundle => [bundle.game.id, pickText(bundle.g
 		/>
 	</header>
 
-	<ul class="divide-y divide-border overflow-hidden rounded-xl border border-border bg-popover field-card">
-		{news.map(entry => (
-			<li>
-				<a
-					class="
-						group flex flex-col gap-1.5 px-5 py-4 text-left no-underline transition-colors
-						hover:bg-background/60 hover:no-underline
-						sm:grid sm:grid-cols-[6rem_minmax(0,1fr)] sm:items-baseline sm:gap-x-4
-					"
-					href={`/news/${entry.id}`}
-				>
-					<span class="font-pixel-en text-[11px] whitespace-nowrap text-muted-foreground">
-						{formatDate(entry.data.date)}
-					</span>
-					<span class="min-w-0 space-y-1">
-						<span class="flex flex-wrap items-center justify-between gap-2">
-							<span class="
-								text-[15px] font-semibold text-foreground transition-colors
-								group-hover:text-highlight-strong
-							"
-							>
-								{entry.data.title}
-							</span>
-							{entry.data.games.length > 0 && (
-								<span class="flex items-center gap-1">
-									{entry.data.games.slice(0, 2).map(gameId => (
-										<span class="rounded-sm bg-surface px-1.5 py-0.5 font-pixel text-xs leading-none text-muted-foreground">
-											{gameNames.get(gameId) ?? gameId}
-										</span>
-									))}
-								</span>
-							)}
+	<Card className="overflow-hidden">
+		<ul class="divide-y divide-kairo-border-hairline/80">
+			{news.map(entry => (
+				<li>
+					<a
+						class="
+							group flex flex-col gap-1.5 px-5 py-4 text-left no-underline transition-colors
+							hover:bg-kairo-amber-soft/30 hover:no-underline
+							sm:grid sm:grid-cols-[6rem_minmax(0,1fr)] sm:items-baseline sm:gap-x-4
+						"
+						href={`/news/${entry.id}`}
+					>
+						<span class="font-pixel-en text-[11px] whitespace-nowrap text-kairo-ink-muted">
+							{formatDate(entry.data.date)}
 						</span>
-						<span class="block text-xs/relaxed text-muted-foreground">{entry.data.summary}</span>
-					</span>
-				</a>
-			</li>
-		))}
-	</ul>
+						<span class="min-w-0 space-y-1.5">
+							<span class="flex flex-wrap items-center justify-between gap-2">
+								<span class="
+									text-[15px] font-semibold text-kairo-ink transition-colors
+									group-hover:text-kairo-amber-deep
+								"
+								>
+									{entry.data.title}
+								</span>
+								{entry.data.games.length > 0 && (
+									<span class="flex items-center gap-1.5">
+										{entry.data.games.slice(0, 2).map(gameId => (
+											<Badge className="px-1.5 py-0.5" variant="default">
+												{gameNames.get(gameId) ?? gameId}
+											</Badge>
+										))}
+									</span>
+								)}
+							</span>
+							<span class="block text-xs/relaxed text-kairo-ink-muted">{entry.data.summary}</span>
+						</span>
+					</a>
+				</li>
+			))}
+		</ul>
+	</Card>
 </BaseLayout>

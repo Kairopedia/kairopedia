@@ -1,6 +1,7 @@
 ---
 import type { GetStaticPaths } from 'astro'
 
+import { Badge, Card } from '@kairopedia/ui'
 import { getCollection } from 'astro:content'
 
 import GameHeader from '@/components/game-header.astro'
@@ -37,43 +38,45 @@ const gameName = pickText(bundle.game.names)
 >
 	<GameHeader activeTab="guides" bundle={bundle} guideCount={gameGuides.length} slot="banner" />
 
-	<ul class="divide-y divide-border overflow-hidden rounded-xl border border-border bg-popover field-card">
-		{gameGuides.map(entry => (
-			<li>
-				<a
-					class="
-						group flex flex-col gap-1.5 px-5 py-4 text-left no-underline transition-colors
-						hover:bg-background/60 hover:no-underline
-						sm:grid sm:grid-cols-[6rem_minmax(0,1fr)] sm:items-baseline sm:gap-x-4
-					"
-					href={getGuideHref(entry)}
-				>
-					<span class="font-pixel-en text-[11px] whitespace-nowrap text-muted-foreground">
-						{formatDate(entry.data.date)}
-					</span>
-					<span class="min-w-0 space-y-1">
-						<span class="flex flex-wrap items-center justify-between gap-2">
-							<span class="
-								text-[15px] font-semibold text-foreground transition-colors
-								group-hover:text-highlight-strong
-							"
-							>
-								{entry.data.title}
-							</span>
-							{entry.data.tags.length > 0 && (
-								<span class="flex items-center gap-1">
-									{entry.data.tags.slice(0, 3).map(tag => (
-										<span class="rounded-sm bg-surface px-1.5 py-0.5 font-pixel text-xs leading-none text-muted-foreground">
-											{tag}
-										</span>
-									))}
-								</span>
-							)}
+	<Card className="overflow-hidden">
+		<ul class="divide-y divide-kairo-border-hairline/80">
+			{gameGuides.map(entry => (
+				<li>
+					<a
+						class="
+							group flex flex-col gap-1.5 px-5 py-4 text-left no-underline transition-colors
+							hover:bg-kairo-amber-soft/30 hover:no-underline
+							sm:grid sm:grid-cols-[6rem_minmax(0,1fr)] sm:items-baseline sm:gap-x-4
+						"
+						href={getGuideHref(entry)}
+					>
+						<span class="font-pixel-en text-[11px] whitespace-nowrap text-kairo-ink-muted">
+							{formatDate(entry.data.date)}
 						</span>
-						<span class="block text-xs/relaxed text-muted-foreground">{entry.data.summary}</span>
-					</span>
-				</a>
-			</li>
-		))}
-	</ul>
+						<span class="min-w-0 space-y-1.5">
+							<span class="flex flex-wrap items-center justify-between gap-2">
+								<span class="
+									text-[15px] font-semibold text-kairo-ink transition-colors
+									group-hover:text-kairo-amber-deep
+								"
+								>
+									{entry.data.title}
+								</span>
+								{entry.data.tags.length > 0 && (
+									<span class="flex items-center gap-1.5">
+										{entry.data.tags.slice(0, 3).map(tag => (
+											<Badge className="px-1.5 py-0.5" variant="default">
+												{tag}
+											</Badge>
+										))}
+									</span>
+								)}
+							</span>
+							<span class="block text-xs/relaxed text-kairo-ink-muted">{entry.data.summary}</span>
+						</span>
+					</a>
+				</li>
+			))}
+		</ul>
+	</Card>
 </BaseLayout>

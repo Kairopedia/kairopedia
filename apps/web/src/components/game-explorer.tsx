@@ -1,9 +1,35 @@
 import type { AccentColor, Platform } from '@kairopedia/schema'
 
+import {
+	Badge,
+	Button,
+	Card,
+	CardContent,
+	CardFooter,
+	Empty,
+	EmptyAction,
+	EmptyDescription,
+	EmptyTitle,
+	GameIcon,
+	Input,
+	InputAddon,
+	InputGroup,
+	PixelArrowUpRightIcon,
+	PixelSearchIcon,
+	PixelSlidersIcon,
+	Separator,
+	Tabs,
+	TabsList,
+	TabsTab,
+	Timeline,
+	TimelineContent,
+	TimelineDot,
+	TimelineHeader,
+	TimelineItem,
+} from '@kairopedia/ui'
 import { useMemo, useState } from 'react'
 
-import { ArrowUpRightIcon, GameIcon, SearchIcon } from '@/components/pixel-icons'
-import { ACCENT_THEME, formatTag, PLATFORM_LABELS } from '@/lib/i18n'
+import { formatTag, PLATFORM_LABELS } from '@/lib/i18n'
 
 export interface ExplorerGameItem {
 	accent: AccentColor
@@ -96,391 +122,290 @@ export function GameExplorer({ games, yearRange }: GameExplorerProps) {
 		<section className="space-y-4">
 			<div className="flex flex-wrap items-end justify-between gap-3">
 				<div>
-					<p className="font-pixel-en text-[11px] text-highlight-strong">
+					<p className="font-pixel-en text-[11px] text-kairo-amber-deep">
 						ALL GAMES
 						{yearRange ? ` · ${yearRange}` : ''}
 					</p>
-					<h2 className="mt-0.5 font-pixel text-lg/snug text-foreground">
+					<h2 className="mt-0.5 font-pixel text-lg/snug text-kairo-ink">
 						全部作品
 					</h2>
 				</div>
 
 				<div className="flex flex-wrap items-center gap-2">
-					{/* Collapsible filter toggle keeps landing view crisp & calm */}
-					<button
-						className={
-							showFilters || activeFilterCount > 0
-								? `
-									cursor-pointer rounded-lg border border-amber-200 bg-amber-50 px-2.5 py-1.5 font-pixel text-xs leading-none
-									text-amber-800 shadow-halo transition-colors
-								`
-								: `
-									cursor-pointer rounded-lg border border-border bg-popover px-2.5 py-1.5 font-pixel text-xs leading-none
-									text-muted-foreground shadow-halo transition-colors
-									hover:border-highlight-soft hover:text-foreground
-								`
-						}
+					<Button
 						aria-expanded={showFilters}
 						onClick={() => setShowFilters(prev => !prev)}
-						type="button"
+						size="sm"
+						variant={showFilters || activeFilterCount > 0 ? 'primary' : 'outline'}
 					>
-						筛选
-						{activeFilterCount > 0 ? ` (${activeFilterCount})` : ''}
-					</button>
+						<PixelSlidersIcon className="size-3.5" />
+						<span>
+							筛选
+							{activeFilterCount > 0 ? ` (${activeFilterCount})` : ''}
+						</span>
+					</Button>
 
-					{/* View switch */}
-					<div className="inline-flex rounded-lg border border-border bg-popover p-0.5 shadow-halo">
-						<button
-							className={
-								view === 'timeline'
-									? 'cursor-pointer rounded-md bg-foreground px-2 py-1 font-pixel text-xs leading-none text-popover'
-									: `
-										cursor-pointer rounded-md px-2 py-1 font-pixel text-xs leading-none text-muted-foreground transition-colors
-										hover:text-foreground
-									`
-							}
-							onClick={() => setView('timeline')}
-							type="button"
-						>
-							时间线
-						</button>
-						<button
-							className={
-								view === 'grid'
-									? 'cursor-pointer rounded-md bg-foreground px-2 py-1 font-pixel text-xs leading-none text-popover'
-									: `
-										cursor-pointer rounded-md px-2 py-1 font-pixel text-xs leading-none text-muted-foreground transition-colors
-										hover:text-foreground
-									`
-							}
-							onClick={() => setView('grid')}
-							type="button"
-						>
-							卡片
-						</button>
-					</div>
+					<Tabs
+						className="gap-0"
+						onValueChange={value => setView(value as 'grid' | 'timeline')}
+						value={view}
+					>
+						<TabsList variant="segmented">
+							<TabsTab className="px-2.5 py-1" value="timeline" variant="segmented">
+								时间线
+							</TabsTab>
+							<TabsTab className="px-2.5 py-1" value="grid" variant="segmented">
+								卡片
+							</TabsTab>
+						</TabsList>
+					</Tabs>
 
-					{/* Chronological order switch */}
-					<div className="inline-flex rounded-lg border border-border bg-popover p-0.5 shadow-halo">
-						<button
-							className={
-								order === 'desc'
-									? 'cursor-pointer rounded-md bg-foreground px-2 py-1 font-pixel text-xs leading-none text-popover'
-									: `
-										cursor-pointer rounded-md px-2 py-1 font-pixel text-xs leading-none text-muted-foreground transition-colors
-										hover:text-foreground
-									`
-							}
-							onClick={() => setOrder('desc')}
-							type="button"
-						>
-							最新 ↓
-						</button>
-						<button
-							className={
-								order === 'asc'
-									? 'cursor-pointer rounded-md bg-foreground px-2 py-1 font-pixel text-xs leading-none text-popover'
-									: `
-										cursor-pointer rounded-md px-2 py-1 font-pixel text-xs leading-none text-muted-foreground transition-colors
-										hover:text-foreground
-									`
-							}
-							onClick={() => setOrder('asc')}
-							type="button"
-						>
-							编年 ↑
-						</button>
-					</div>
+					<Tabs
+						className="gap-0"
+						onValueChange={value => setOrder(value as 'asc' | 'desc')}
+						value={order}
+					>
+						<TabsList variant="segmented">
+							<TabsTab className="px-2.5 py-1" value="desc" variant="segmented">
+								最新 ↓
+							</TabsTab>
+							<TabsTab className="px-2.5 py-1" value="asc" variant="segmented">
+								编年 ↑
+							</TabsTab>
+						</TabsList>
+					</Tabs>
 				</div>
 			</div>
 
-			{/* Collapsible compact filter panel */}
 			{showFilters && (
-				<div className="space-y-3 rounded-xl border border-border bg-popover p-3.5 field-card">
-					<div className="flex flex-wrap items-center justify-between gap-2.5">
-						<div className="
-							flex w-full items-center gap-2 rounded-lg border border-border bg-background px-3 py-1.5
-							transition-colors
-							focus-within:border-highlight-soft
-							sm:max-w-xs
-						"
-						>
-							<SearchIcon className="size-3.5 shrink-0 text-muted-foreground" />
-							<input
-								className="
-									w-full bg-transparent text-xs text-foreground
-									placeholder:text-muted-foreground
-									focus:outline-none
-								"
-								aria-label="按名称或标签筛选作品"
-								onChange={event => setQuery(event.target.value)}
-								placeholder="按中 / 日 / 英名称筛选..."
-								type="search"
-								value={query}
-							/>
-						</div>
-
-						<div className="flex items-center gap-2.5">
-							<span className="font-pixel-en text-[11px] text-muted-foreground">
-								{filteredGames.length}
-								{' / '}
-								{games.length}
-							</span>
-							{activeFilterCount > 0 && (
-								<button
-									className="
-										cursor-pointer font-pixel text-xs text-highlight-strong
-										hover:underline
-									"
-									onClick={clearFilters}
-									type="button"
-								>
-									清空
-								</button>
-							)}
-						</div>
-					</div>
-
-					<div className="flex flex-wrap items-center gap-1.5">
-						<span className="mr-1 font-pixel text-xs text-muted-foreground">平台</span>
-						<button
-							className={
-								selectedPlatform === 'all'
-									? `
-										cursor-pointer rounded-md border border-amber-200 bg-amber-50 px-2 py-0.5 font-pixel text-xs leading-none
-										text-amber-800
-									`
-									: `
-										cursor-pointer rounded-md border border-border bg-background px-2 py-0.5 font-pixel text-xs leading-none
-										text-muted-foreground transition-colors
-										hover:border-highlight-soft hover:text-foreground
-									`
-							}
-							onClick={() => setSelectedPlatform('all')}
-							type="button"
-						>
-							全部
-						</button>
-						{availablePlatforms.map(platform => (
-							<button
-								className={
-									selectedPlatform === platform
-										? `
-											cursor-pointer rounded-md border border-amber-200 bg-amber-50 px-2 py-0.5 font-pixel-en text-[11px] leading-none
-											text-amber-800
-										`
-										: `
-											cursor-pointer rounded-md border border-border bg-background px-2 py-0.5 font-pixel-en text-[11px] leading-none
-											text-muted-foreground transition-colors
-											hover:border-highlight-soft hover:text-foreground
-										`
-								}
-								key={platform}
-								onClick={() => setSelectedPlatform(platform)}
-								type="button"
+				<Card>
+					<CardContent className="space-y-3">
+						<div className="flex flex-wrap items-center justify-between gap-2.5">
+							<InputGroup className="
+								h-8 w-full
+								sm:max-w-xs
+							"
 							>
-								{PLATFORM_LABELS[platform]}
-							</button>
-						))}
-					</div>
+								<InputAddon>
+									<PixelSearchIcon className="size-3.5" />
+								</InputAddon>
+								<Input
+									aria-label="按名称或标签筛选作品"
+									className="pl-0 text-xs"
+									onChange={event => setQuery(event.target.value)}
+									placeholder="按中 / 日 / 英名称筛选..."
+									type="search"
+									value={query}
+								/>
+							</InputGroup>
 
-					{availableTags.length > 0 && (
-						<div className="flex flex-wrap items-center gap-1.5">
-							<span className="mr-1 font-pixel text-xs text-muted-foreground">标签</span>
-							<button
-								className={
-									selectedTag === 'all'
-										? `
-											cursor-pointer rounded-md border border-amber-200 bg-amber-50 px-2 py-0.5 font-pixel text-xs leading-none
-											text-amber-800
-										`
-										: `
-											cursor-pointer rounded-md border border-border bg-background px-2 py-0.5 font-pixel text-xs leading-none
-											text-muted-foreground transition-colors
-											hover:border-highlight-soft hover:text-foreground
-										`
-								}
-								onClick={() => setSelectedTag('all')}
-								type="button"
+							<div className="flex items-center gap-2.5">
+								<span className="font-pixel-en text-[11px] text-kairo-ink-muted">
+									{filteredGames.length}
+									{' / '}
+									{games.length}
+								</span>
+								{activeFilterCount > 0 && (
+									<Button onClick={clearFilters} size="xs" variant="link">
+										清空
+									</Button>
+								)}
+							</div>
+						</div>
+
+						<Separator dashed />
+
+						<div className="flex flex-wrap items-center gap-x-2 gap-y-2.5">
+							<span className="mr-1 font-pixel text-xs text-kairo-ink-muted">平台</span>
+							<Button
+								onClick={() => setSelectedPlatform('all')}
+								size="xs"
+								variant={selectedPlatform === 'all' ? 'primary' : 'outline'}
 							>
 								全部
-							</button>
-							{availableTags.map(tag => (
-								<button
-									className={
-										selectedTag === tag
-											? 'cursor-pointer rounded-md border border-amber-200 bg-amber-50 px-2 py-0.5 text-xs font-medium text-amber-800'
-											: `
-												cursor-pointer rounded-md border border-border bg-background px-2 py-0.5 text-xs text-muted-foreground transition-colors
-												hover:border-highlight-soft hover:text-foreground
-											`
-									}
-									key={tag}
-									onClick={() => setSelectedTag(tag)}
-									type="button"
+							</Button>
+							{availablePlatforms.map(platform => (
+								<Button
+									className="font-pixel-en text-[11px]"
+									key={platform}
+									onClick={() => setSelectedPlatform(platform)}
+									size="xs"
+									variant={selectedPlatform === platform ? 'primary' : 'outline'}
 								>
-									{formatTag(tag)}
-								</button>
+									{PLATFORM_LABELS[platform]}
+								</Button>
 							))}
 						</div>
-					)}
-				</div>
+
+						{availableTags.length > 0 && (
+							<div className="flex flex-wrap items-center gap-x-2 gap-y-2.5">
+								<span className="mr-1 font-pixel text-xs text-kairo-ink-muted">标签</span>
+								<Button
+									onClick={() => setSelectedTag('all')}
+									size="xs"
+									variant={selectedTag === 'all' ? 'primary' : 'outline'}
+								>
+									全部
+								</Button>
+								{availableTags.map(tag => (
+									<Button
+										key={tag}
+										onClick={() => setSelectedTag(tag)}
+										size="xs"
+										variant={selectedTag === tag ? 'primary' : 'outline'}
+									>
+										{formatTag(tag)}
+									</Button>
+								))}
+							</div>
+						)}
+					</CardContent>
+				</Card>
 			)}
 
 			{filteredGames.length === 0
 				? (
-						<div className="rounded-xl border border-border bg-popover p-10 text-center text-sm text-muted-foreground field-card">
-							没有符合条件的作品。
-						</div>
+						<Empty>
+							<EmptyTitle>没有符合条件的作品</EmptyTitle>
+							<EmptyDescription>尝试清空关键词或切换其他平台与题材标签。</EmptyDescription>
+							{activeFilterCount > 0 && (
+								<EmptyAction>
+									<Button onClick={clearFilters} size="sm" variant="primary">
+										清空筛选
+									</Button>
+								</EmptyAction>
+							)}
+						</Empty>
 					)
 				: view === 'timeline'
 					? (
-							<ol className="
-								relative space-y-3.5 pl-5
-								before:absolute before:inset-y-4 before:left-[7px] before:w-0.5 before:bg-border before:content-['']
-							"
-							>
-								{filteredGames.map((game) => {
-									const theme = ACCENT_THEME[game.accent]
+							<Timeline>
+								{filteredGames.map(game => (
+									<TimelineItem key={game.id}>
+										<TimelineDot tone={game.accent} />
 
-									return (
-										<li className="relative" key={game.id}>
-											<span
-												className={`
-													absolute top-5 left-[-18px] size-3 rounded-full border-2 border-background
-													${theme.dot}
-												`}
-												aria-hidden="true"
-											/>
+										<TimelineContent className="group">
+											<TimelineHeader className="mb-3">
+												<span className="font-pixel-en text-lg leading-none text-kairo-ink">
+													{game.releaseYear}
+												</span>
 
-											<article className="group rounded-xl border field-card-hover border-border bg-popover p-4">
-												<div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-													<span className="font-pixel-en text-lg leading-none text-foreground">
-														{game.releaseYear}
+												<div className="flex items-center gap-1.5">
+													{game.isNew && (
+														<Badge className="font-pixel-en text-[10px]" variant="sky">
+															NEW
+														</Badge>
+													)}
+													<span className="font-pixel-en text-[11px] leading-none text-kairo-ink-muted">
+														{game.releaseMonth}
 													</span>
-
-													<div className="flex items-center gap-1.5">
-														{game.isNew && (
-															<span className="rounded-sm border border-sky-200 bg-sky-50 px-1.5 py-0.5 font-pixel-en text-[11px] leading-none text-sky-800">
-																NEW
-															</span>
-														)}
-														<span className="font-pixel-en text-[11px] leading-none text-muted-foreground">
-															{game.releaseMonth}
-														</span>
-													</div>
 												</div>
+											</TimelineHeader>
 
-												<div className="flex items-center gap-3.5">
-													<a className="shrink-0" href={`/games/${game.id}`}>
-														<GameIcon
-															className="
-																size-12 transition-transform duration-150
-																group-hover:scale-[1.03]
-															"
-															alt={game.name}
-															src={game.iconUrl}
-														/>
-													</a>
+											<div className="flex items-center gap-3.5">
+												<a className="shrink-0" href={`/games/${game.id}`}>
+													<GameIcon
+														alt={game.name}
+														className="size-12"
+														src={game.iconUrl}
+													/>
+												</a>
 
-													<div className="min-w-0 flex-1 space-y-1.5">
-														<div className="flex flex-wrap items-center justify-between gap-2">
-															<div className="min-w-0 truncate">
-																<a
-																	className="
-																		text-[15px] font-semibold text-foreground no-underline transition-colors
-																		group-hover:text-highlight-strong
-																		hover:no-underline
-																	"
-																	href={`/games/${game.id}`}
-																>
-																	{game.name}
-																</a>
-																{game.jaName && (
-																	<span className="ml-2 text-xs text-muted-foreground">
-																		{game.jaName}
-																	</span>
-																)}
-															</div>
+												<div className="min-w-0 flex-1 space-y-2">
+													<div className="flex flex-wrap items-center justify-between gap-2">
+														<div className="min-w-0 truncate">
+															<a
+																className="
+																	text-[15px] font-semibold text-kairo-ink no-underline transition-colors
+																	group-hover:text-kairo-amber-deep
+																	hover:no-underline
+																"
+																href={`/games/${game.id}`}
+															>
+																{game.name}
+															</a>
+															{game.jaName && (
+																<span className="ml-2 text-xs text-kairo-ink-muted">
+																	{game.jaName}
+																</span>
+															)}
+														</div>
 
-															{game.hasCombos
-																? (
-																		<a
-																			className={`
-																				shrink-0 rounded-md border px-2 py-0.5 font-pixel text-xs leading-none no-underline transition-colors
-																				hover:no-underline
-																				${theme.badge}
-																			`}
-																			href={`/games/${game.id}/combos`}
-																		>
+														{game.hasCombos
+															? (
+																	<a
+																		className="
+																			shrink-0 no-underline
+																			hover:no-underline
+																		"
+																		href={`/games/${game.id}/combos`}
+																	>
+																		<Badge variant={game.accent}>
 																			◎
 																			{' '}
 																			{game.comboTitle ?? '相性'}
 																			{' '}
 																			{game.comboCount}
-																		</a>
-																	)
-																: (
-																		<a
-																			className="
-																				shrink-0 rounded-md border border-border bg-surface px-2 py-0.5 font-pixel text-xs leading-none
-																				text-muted-foreground no-underline transition-colors
-																				hover:border-highlight-soft hover:text-highlight-strong hover:no-underline
-																			"
-																			href={`/games/${game.id}`}
-																		>
+																		</Badge>
+																	</a>
+																)
+															: (
+																	<a
+																		className="
+																			shrink-0 no-underline
+																			hover:no-underline
+																		"
+																		href={`/games/${game.id}`}
+																	>
+																		<Badge variant="default">
 																			{game.catalogItemCount}
 																			{' 词条'}
-																		</a>
-																	)}
+																		</Badge>
+																	</a>
+																)}
+													</div>
+
+													<div className="flex flex-wrap items-center justify-between gap-2">
+														<div className="flex flex-wrap items-center gap-1.5">
+															{game.platforms.map(platform => (
+																<Badge
+																	className="px-1.5 py-0.5 font-pixel-en text-[10px]"
+																	key={platform}
+																	variant="default"
+																>
+																	{PLATFORM_LABELS[platform]}
+																</Badge>
+															))}
 														</div>
 
-														<div className="flex flex-wrap items-center justify-between gap-2">
-															<div className="flex flex-wrap items-center gap-1.5">
-																{game.platforms.map(platform => (
-																	<span
-																		className="rounded-sm bg-surface px-1.5 py-0.5 font-pixel-en text-[11px] leading-none text-muted-foreground"
-																		key={platform}
-																	>
-																		{PLATFORM_LABELS[platform]}
-																	</span>
-																))}
-															</div>
-
-															{game.catalogSummary && (
-																<span className="text-[11px] text-muted-foreground">
-																	{game.catalogSummary}
-																</span>
-															)}
-														</div>
+														{game.catalogSummary && (
+															<span className="text-[11px] text-kairo-ink-muted">
+																{game.catalogSummary}
+															</span>
+														)}
 													</div>
 												</div>
-											</article>
-										</li>
-									)
-								})}
-							</ol>
+											</div>
+										</TimelineContent>
+									</TimelineItem>
+								))}
+							</Timeline>
 						)
 					: (
 							<ul className="
-								grid gap-3.5
+								grid gap-4
 								sm:grid-cols-2
 							"
 							>
-								{filteredGames.map((game) => {
-									const theme = ACCENT_THEME[game.accent]
-
-									return (
-										<li className="min-w-0" key={game.id}>
-											<article className="group flex h-full flex-col rounded-xl border field-card-hover border-border bg-popover p-4">
+								{filteredGames.map(game => (
+									<li className="min-w-0" key={game.id}>
+										<Card className="group h-full" interactive>
+											<CardContent className="flex flex-1 flex-col">
 												<div className="flex items-start justify-between gap-3">
 													<a className="shrink-0" href={`/games/${game.id}`}>
 														<GameIcon
-															className="
-																size-13 transition-transform duration-150
-																group-hover:scale-[1.03]
-															"
 															alt={game.name}
+															className="size-13"
 															src={game.iconUrl}
 														/>
 													</a>
@@ -488,30 +413,26 @@ export function GameExplorer({ games, yearRange }: GameExplorerProps) {
 													<div className="flex flex-col items-end gap-1.5">
 														<div className="flex items-center gap-1.5">
 															{game.isNew && (
-																<span className="rounded-sm border border-sky-200 bg-sky-50 px-1.5 py-0.5 font-pixel-en text-[11px] leading-none text-sky-800">
+																<Badge className="font-pixel-en text-[10px]" variant="sky">
 																	NEW
-																</span>
+																</Badge>
 															)}
-															<span className={`
-																rounded-sm border px-1.5 py-0.5 font-pixel-en text-[11px] leading-none
-																${theme.badge}
-															`}
-															>
+															<Badge className="font-pixel-en text-[11px]" variant={game.accent}>
 																{game.releaseYear}
-															</span>
+															</Badge>
 														</div>
-														<span className="font-pixel-en text-[11px] leading-none text-muted-foreground">
+														<span className="font-pixel-en text-[11px] leading-none text-kairo-ink-muted">
 															{game.releaseMonth}
 														</span>
 													</div>
 												</div>
 
 												<div className="mt-3 min-w-0 flex-1 space-y-0.5">
-													<h3 className="truncate text-[15px] font-semibold text-foreground">
+													<h3 className="truncate text-[15px] font-semibold text-kairo-ink">
 														<a
 															className="
-																text-foreground no-underline transition-colors
-																group-hover:text-highlight-strong
+																text-kairo-ink no-underline transition-colors
+																group-hover:text-kairo-amber-deep
 																hover:no-underline
 															"
 															href={`/games/${game.id}`}
@@ -520,68 +441,63 @@ export function GameExplorer({ games, yearRange }: GameExplorerProps) {
 														</a>
 													</h3>
 													{game.jaName && (
-														<p className="truncate text-xs text-muted-foreground">{game.jaName}</p>
+														<p className="truncate text-xs text-kairo-ink-muted">{game.jaName}</p>
 													)}
 												</div>
 
-												<div className="mt-3 flex flex-wrap items-center gap-1">
+												<div className="mt-3 flex flex-wrap items-center gap-x-1.5 gap-y-2">
 													{game.platforms.map(platform => (
-														<span
-															className="rounded-sm bg-surface px-1.5 py-0.5 font-pixel-en text-[11px] leading-none text-muted-foreground"
+														<Badge
+															className="px-1.5 py-0.5 font-pixel-en text-[10px]"
 															key={platform}
+															variant="default"
 														>
 															{PLATFORM_LABELS[platform]}
-														</span>
+														</Badge>
 													))}
 												</div>
+											</CardContent>
 
-												<div className="mt-3.5 flex items-center justify-between gap-2 border-t border-border pt-2.5 text-xs">
-													<span className="inline-flex items-center gap-1.5 text-muted-foreground">
-														<span className={`
-															size-1.5 shrink-0 rounded-full
-															${theme.dot}
-														`}
-														/>
-														<span className="font-pixel text-xs">
-															词条
-															{' '}
-															{game.catalogItemCount}
-														</span>
-													</span>
+											<CardFooter className="text-xs">
+												<span className="font-pixel text-xs text-kairo-ink-muted">
+													词条
+													{' '}
+													{game.catalogItemCount}
+												</span>
 
-													<div className="flex items-center gap-2">
-														{game.hasCombos && (
-															<a
-																className={`
-																	rounded-md border px-2 py-0.5 font-pixel text-xs leading-none no-underline transition-colors
-																	hover:no-underline
-																	${theme.badge}
-																`}
-																href={`/games/${game.id}/combos`}
-															>
+												<div className="flex items-center gap-2">
+													{game.hasCombos && (
+														<a
+															className="
+																no-underline
+																hover:no-underline
+															"
+															href={`/games/${game.id}/combos`}
+														>
+															<Badge variant={game.accent}>
 																◎
 																{' '}
 																{game.comboTitle ?? '相性'}
 																{' '}
 																{game.comboCount}
-															</a>
-														)}
-														<a
-															className="
-																inline-flex items-center text-muted-foreground no-underline transition-colors
-																hover:text-highlight-strong hover:no-underline
-															"
-															aria-label={`查看 ${game.name}`}
-															href={`/games/${game.id}`}
-														>
-															<ArrowUpRightIcon className="size-3.5" />
+															</Badge>
 														</a>
-													</div>
+													)}
+													<a
+														className="
+															inline-flex items-center text-kairo-ink-muted no-underline transition-colors
+															hover:text-kairo-amber-deep hover:no-underline
+														"
+														aria-label={`查看 ${game.name}`}
+														href={`/games/${game.id}`}
+													>
+														<PixelArrowUpRightIcon className="size-3.5" />
+													</a>
 												</div>
-											</article>
-										</li>
-									)
-								})}
+											</CardFooter>
+										</Card>
+									</li>
+								))}
 							</ul>
 						)}
 		</section>

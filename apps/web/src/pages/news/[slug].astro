@@ -1,9 +1,22 @@
 ---
 import type { GetStaticPaths } from 'astro'
 
+import {
+	Badge,
+	Breadcrumb,
+	BreadcrumbItem,
+	BreadcrumbLink,
+	BreadcrumbList,
+	BreadcrumbPage,
+	BreadcrumbSeparator,
+	Card,
+	CardContent,
+	GameIcon,
+	PixelArrowUpRightIcon,
+	Separator,
+} from '@kairopedia/ui'
 import { getCollection, render } from 'astro:content'
 
-import { ArrowUpRightIcon, GameIcon } from '@/components/pixel-icons'
 import BaseLayout from '@/layouts/base-layout.astro'
 import { getAllGames, getGameIconUrl, getInitialRelease } from '@/lib/data'
 import { pickText } from '@/lib/i18n'
@@ -28,95 +41,101 @@ const relatedGames = entry.data.games
 
 <BaseLayout description={entry.data.summary} title={entry.data.title}>
 	<div class="mx-auto max-w-3xl">
-		<nav class="mb-5 flex items-center gap-1.5 text-xs text-muted-foreground">
-			<a class="text-link-muted" href="/">首页</a>
-			<span aria-hidden="true" class="text-muted-foreground/40">/</span>
-			<a class="text-link-muted" href="/news">资讯</a>
-		</nav>
+		<Breadcrumb className="mb-5">
+			<BreadcrumbList>
+				<BreadcrumbItem>
+					<BreadcrumbLink href="/">首页</BreadcrumbLink>
+				</BreadcrumbItem>
+				<BreadcrumbSeparator />
+				<BreadcrumbItem>
+					<BreadcrumbLink href="/news">资讯</BreadcrumbLink>
+				</BreadcrumbItem>
+				<BreadcrumbSeparator />
+				<BreadcrumbItem>
+					<BreadcrumbPage className="max-w-xs truncate">{entry.data.title}</BreadcrumbPage>
+				</BreadcrumbItem>
+			</BreadcrumbList>
+		</Breadcrumb>
 
-		<article class="
-			space-y-6 rounded-xl border border-border bg-popover p-6 field-card
-			sm:p-8
-		"
-		>
-			<header class="space-y-2 border-b border-border pb-5">
-				<div class="flex flex-wrap items-center gap-2">
-					<span class="rounded-sm border border-border bg-surface px-1.5 py-0.5 font-pixel text-xs leading-none text-muted-foreground">
-						资讯
-					</span>
-					<span class="font-pixel-en text-[11px] text-muted-foreground">
-						{formatDate(entry.data.date)}
-					</span>
-				</div>
-				<h1 class="
-					text-xl/snug font-semibold tracking-tight text-foreground
-					sm:text-2xl
-				"
-				>
-					{entry.data.title}
-				</h1>
-			</header>
-
-			<div class="
-				space-y-4 text-[15px]/7 text-foreground/90
-				[&_a]:text-link
-				[&_blockquote]:rounded-xl [&_blockquote]:border [&_blockquote]:border-border [&_blockquote]:bg-background [&_blockquote]:px-4 [&_blockquote]:py-3 [&_blockquote]:text-sm [&_blockquote]:text-muted-foreground
-				[&_h2]:mt-8 [&_h2]:text-lg [&_h2]:font-semibold [&_h2]:text-foreground
-				[&_ol]:list-decimal [&_ol]:space-y-1.5 [&_ol]:pl-5
-				[&_ul]:list-disc [&_ul]:space-y-1.5 [&_ul]:pl-5
+		<Card className="overflow-hidden">
+			<CardContent className="
+				space-y-6 p-6
+				sm:p-8
 			"
 			>
-				<Content />
-			</div>
-
-			{relatedGames.length > 0 && (
-				<section class="space-y-2.5 border-t border-border pt-5">
-					<p class="font-pixel text-xs text-muted-foreground">关联作品</p>
-					<ul class="
-						grid gap-2.5
-						sm:grid-cols-2
+				<header class="space-y-2.5">
+					<div class="flex flex-wrap items-center gap-2">
+						<Badge variant="default">资讯</Badge>
+						<span class="font-pixel-en text-[11px] text-kairo-ink-muted">
+							{formatDate(entry.data.date)}
+						</span>
+					</div>
+					<h1 class="
+						text-xl/snug font-semibold tracking-tight text-kairo-ink
+						sm:text-2xl
 					"
 					>
-						{relatedGames.map((bundle) => {
-							const title = pickText(bundle.game.names)
-							const release = getInitialRelease(bundle.game)
-							return (
-								<li>
-									<a
-										class="
-											group flex items-center justify-between gap-3 rounded-xl border field-card-hover border-border bg-background
-											p-3 no-underline
-											hover:no-underline
-										"
-										href={`/games/${bundle.game.id}`}
-									>
-										<div class="flex min-w-0 items-center gap-3">
-											<GameIcon alt={title} className="size-10 rounded-lg" src={getGameIconUrl(bundle.game)} />
-											<div class="min-w-0">
-												<p class="
-													truncate text-sm font-medium text-foreground transition-colors
-													group-hover:text-highlight-strong
+						{entry.data.title}
+					</h1>
+				</header>
+
+				<Separator dashed />
+
+				<div class="kairo-prose space-y-4 text-[15px]/7 text-kairo-ink/90">
+					<Content />
+				</div>
+
+				{relatedGames.length > 0 && (
+					<>
+						<Separator dashed />
+						<section class="space-y-3">
+							<p class="font-pixel text-xs text-kairo-ink-muted">关联作品</p>
+							<ul class="
+								grid gap-3
+								sm:grid-cols-2
+							"
+							>
+								{relatedGames.map((bundle) => {
+									const title = pickText(bundle.game.names)
+									const release = getInitialRelease(bundle.game)
+									return (
+										<li>
+											<a
+												class="
+													group flex pixel-window-hover items-center justify-between gap-3 bg-kairo-canvas p-3 no-underline
+													hover:no-underline
 												"
-												>
-													{title}
-												</p>
-												{release.year && (
-													<p class="font-pixel-en text-[11px] text-muted-foreground">{release.year}</p>
-												)}
-											</div>
-										</div>
-										<ArrowUpRightIcon className="
-											size-3.5 shrink-0 text-muted-foreground transition-colors
-											group-hover:text-highlight-strong
-										"
-										/>
-									</a>
-								</li>
-							)
-						})}
-					</ul>
-				</section>
-			)}
-		</article>
+												href={`/games/${bundle.game.id}`}
+											>
+												<div class="flex min-w-0 items-center gap-3">
+													<GameIcon alt={title} className="size-10" src={getGameIconUrl(bundle.game)} />
+													<div class="min-w-0">
+														<p class="
+															truncate text-sm font-medium text-kairo-ink transition-colors
+															group-hover:text-kairo-amber-deep
+														"
+														>
+															{title}
+														</p>
+														{release.year && (
+															<p class="font-pixel-en text-[11px] text-kairo-ink-muted">{release.year}</p>
+														)}
+													</div>
+												</div>
+												<PixelArrowUpRightIcon className="
+													size-3.5 shrink-0 text-kairo-ink-muted transition-colors
+													group-hover:text-kairo-amber-deep
+												"
+												/>
+											</a>
+										</li>
+									)
+								})}
+							</ul>
+						</section>
+					</>
+				)}
+			</CardContent>
+		</Card>
 	</div>
 </BaseLayout>

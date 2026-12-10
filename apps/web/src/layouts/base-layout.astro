@@ -1,6 +1,8 @@
 ---
 import type { SearchGameItem } from '@/components/search-modal'
 
+import { Badge } from '@kairopedia/ui'
+
 import { SearchModal } from '@/components/search-modal'
 import { getAllGames, getComboTabLabel, getGameIconUrl } from '@/lib/data'
 import { pickText } from '@/lib/i18n'
@@ -64,8 +66,8 @@ const searchGames: SearchGameItem[] = allGames.map(bundle => ({
 		)}
 	</head>
 	<body class="relative isolate flex min-h-screen flex-col">
-		<!-- Zero-tab frosted sticky topbar: brand left, ⌘K command palette right -->
-		<header class="sticky top-0 z-30 border-b border-border bg-background/92 backdrop-blur-md">
+		<!-- Zero-tab frosted sticky Kairo-UI topbar -->
+		<header class="sticky top-0 z-30 border-b border-kairo-border-hairline bg-kairo-canvas/92 backdrop-blur-md">
 			<div class="
 				mx-auto flex h-14 w-full max-w-5xl items-center justify-between gap-4 px-4
 				sm:px-6
@@ -73,14 +75,14 @@ const searchGames: SearchGameItem[] = allGames.map(bundle => ({
 			>
 				<a
 					class="
-						group inline-flex shrink-0 items-center gap-2 text-foreground no-underline
+						group inline-flex shrink-0 items-center gap-2.5 text-kairo-ink no-underline
 						hover:no-underline
 					"
 					href="/"
 				>
 					<img
 						class="
-							h-6 w-7 shrink-0 transition-transform duration-150 pixel-art
+							h-6 w-7 shrink-0 transition-transform duration-100 ease-pixel pixel-art
 							group-hover:-translate-y-0.5
 						"
 						alt=""
@@ -89,16 +91,18 @@ const searchGames: SearchGameItem[] = allGames.map(bundle => ({
 						width={28}
 					/>
 					<span class="inline-flex items-center gap-2">
-						<span class="font-pixel-en text-sm tracking-tight text-foreground">
+						<span class="font-pixel-en text-sm tracking-tight text-kairo-ink">
 							KAIROPEDIA
 						</span>
-						<span class="
-							hidden rounded-sm bg-highlight-soft/35 px-1.5 py-0.5 font-pixel text-xs leading-none text-highlight-strong
-							sm:inline-flex
-						"
+						<Badge
+							className="
+								hidden
+								sm:inline-flex
+							"
+							variant="amber"
 						>
 							开罗百科
-						</span>
+						</Badge>
 					</span>
 				</a>
 
@@ -119,11 +123,11 @@ const searchGames: SearchGameItem[] = allGames.map(bundle => ({
 			<slot />
 		</main>
 
-		<!-- Light, cozy single-line footer -->
-		<footer class="mt-14 border-t border-border/70">
+		<!-- Light, cozy single-line Kairo-UI footer -->
+		<footer class="mt-14 border-t border-kairo-border-hairline">
 			<div class="
-				mx-auto flex w-full max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-6
-				text-xs text-muted-foreground
+				mx-auto flex w-full max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-5
+				text-xs text-kairo-ink-muted
 				sm:px-6
 			"
 			>
@@ -135,15 +139,37 @@ const searchGames: SearchGameItem[] = allGames.map(bundle => ({
 						src="/pixel/kairo-combo-books.png"
 						width={20}
 					/>
-					<span class="font-pixel-en text-[11px] text-foreground">KAIROPEDIA</span>
-					<span aria-hidden="true" class="text-muted-foreground/40">·</span>
+					<span class="font-pixel-en text-[11px] text-kairo-ink">KAIROPEDIA</span>
+					<span aria-hidden="true" class="text-kairo-border-soft">·</span>
 					<span>非官方开罗游戏百科</span>
 				</div>
 
-				<div class="flex items-center gap-4">
-					<a class="text-link-muted" href="/about">关于与许可</a>
+				<div class="flex flex-wrap items-center gap-4 font-pixel text-xs">
 					<a
-						class="text-link-muted"
+						class="
+							text-kairo-ink-muted no-underline transition-colors
+							hover:text-kairo-amber-deep hover:underline
+						"
+						href="/about"
+					>
+						关于与许可
+					</a>
+					<a
+						class="
+							text-kairo-ink-muted no-underline transition-colors
+							hover:text-kairo-amber-deep hover:underline
+						"
+						href="https://ui.kairopedia.com"
+						rel="noreferrer"
+						target="_blank"
+					>
+						Kairo-UI
+					</a>
+					<a
+						class="
+							text-kairo-ink-muted no-underline transition-colors
+							hover:text-kairo-amber-deep hover:underline
+						"
 						href={SITE.github}
 						rel="noreferrer"
 						target="_blank"

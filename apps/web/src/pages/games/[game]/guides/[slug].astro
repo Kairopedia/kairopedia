@@ -1,6 +1,7 @@
 ---
 import type { GetStaticPaths } from 'astro'
 
+import { Badge, buttonVariants, Card, CardContent, CardFooter, Separator } from '@kairopedia/ui'
 import { getCollection, render } from 'astro:content'
 
 import GameHeader from '@/components/game-header.astro'
@@ -52,52 +53,52 @@ const comboTabLabel = getComboTabLabel(bundle)
 	/>
 
 	<div class="mx-auto max-w-3xl">
-		<article class="
-			space-y-6 rounded-xl border border-border bg-popover p-6 field-card
-			sm:p-8
-		"
-		>
-			<header class="space-y-2 border-b border-border pb-5">
-				<div class="flex flex-wrap items-center gap-2">
-					<span class="rounded-sm border border-emerald-200 bg-emerald-50 px-1.5 py-0.5 font-pixel text-xs leading-none text-emerald-800">
-						攻略
-					</span>
-					<span class="font-pixel-en text-[11px] text-muted-foreground">
-						{formatDate(entry.data.date)}
-						{entry.data.updated ? ` · UPDATE ${formatDate(entry.data.updated)}` : ''}
-					</span>
-				</div>
-				<h2 class="
-					text-xl/snug font-semibold tracking-tight text-foreground
-					sm:text-2xl
-				"
-				>
-					{entry.data.title}
-				</h2>
-			</header>
-
-			<div class="
-				space-y-4 text-[15px]/7 text-foreground/90
-				[&_a]:text-link
-				[&_blockquote]:rounded-xl [&_blockquote]:border [&_blockquote]:border-border [&_blockquote]:bg-background [&_blockquote]:px-4 [&_blockquote]:py-3 [&_blockquote]:text-sm [&_blockquote]:text-muted-foreground
-				[&_h2]:mt-8 [&_h2]:text-lg [&_h2]:font-semibold [&_h2]:text-foreground
-				[&_ol]:list-decimal [&_ol]:space-y-1.5 [&_ol]:pl-5
-				[&_ul]:list-disc [&_ul]:space-y-1.5 [&_ul]:pl-5
+		<Card className="overflow-hidden">
+			<CardContent className="
+				space-y-6 p-6
+				sm:p-8
 			"
 			>
-				<Content />
-			</div>
+				<header class="space-y-2.5">
+					<div class="flex flex-wrap items-center gap-2">
+						<Badge variant="emerald">攻略</Badge>
+						<span class="font-pixel-en text-[11px] text-kairo-ink-muted">
+							{formatDate(entry.data.date)}
+							{entry.data.updated ? ` · UPDATE ${formatDate(entry.data.updated)}` : ''}
+						</span>
+					</div>
+					<h2 class="
+						text-xl/snug font-semibold tracking-tight text-kairo-ink
+						sm:text-2xl
+					"
+					>
+						{entry.data.title}
+					</h2>
+				</header>
 
-			<footer class="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-5 text-xs">
-				<a class="text-link-muted" href={`/games/${bundle.game.id}/guides`}>
+				<Separator dashed />
+
+				<div class="kairo-prose space-y-4 text-[15px]/7 text-kairo-ink/90">
+					<Content />
+				</div>
+			</CardContent>
+
+			<CardFooter className="flex-wrap">
+				<a
+					class={buttonVariants({ size: 'sm', variant: 'outline' })}
+					href={`/games/${bundle.game.id}/guides`}
+				>
 					← {gameName}攻略
 				</a>
 				{bundle.game.hasCombos && (
-					<a class="text-link font-pixel" href={`/games/${bundle.game.id}/combos`}>
+					<a
+						class={buttonVariants({ size: 'sm', variant: 'primary' })}
+						href={`/games/${bundle.game.id}/combos`}
+					>
 						◎ {comboTabLabel} →
 					</a>
 				)}
-			</footer>
-		</article>
+			</CardFooter>
+		</Card>
 	</div>
 </BaseLayout>

@@ -1,35 +1,32 @@
 ---
-import { ArrowRightIcon } from '@/components/pixel-icons'
+import { buttonVariants, Card, CardContent, PixelArrowRightIcon } from '@kairopedia/ui'
+
 import BaseLayout from '@/layouts/base-layout.astro'
 ---
 
 <BaseLayout description="你访问的页面不存在或已移动。" title="页面未找到" noindex>
-	<section class="mx-auto my-8 max-w-md rounded-xl border border-border bg-popover p-8 text-center field-card">
-		<img
-			alt=""
-			class="mx-auto mb-5 h-20 w-auto pixel-art"
-			height={80}
-			src="/pixel/kairo-dev-desk.png"
-			width={103}
-		/>
-		<p class="font-pixel-en text-2xl text-highlight-strong">404</p>
-		<h1 class="mt-2 font-pixel text-lg text-foreground">页面仍在施工中</h1>
-		<div class="mt-6 flex flex-wrap items-center justify-center gap-3">
-			<a
-				class="
-					group inline-flex items-center gap-1.5 rounded-lg border border-border bg-background px-4 py-1.5
-					font-pixel text-xs text-foreground no-underline transition-colors
-					hover:border-highlight-soft hover:text-highlight-strong hover:no-underline
-				"
-				href="/"
-			>
-				<span>返回首页</span>
-				<ArrowRightIcon className="
-					size-3 transition-transform
-					group-hover:translate-x-0.5
-				"
+	<div class="mx-auto my-8 max-w-md">
+		<Card className="overflow-hidden text-center">
+			<CardContent className="p-8">
+				<img
+					alt=""
+					class="mx-auto mb-5 h-20 w-auto pixel-art"
+					height={80}
+					src="/pixel/kairo-dev-desk.png"
+					width={103}
 				/>
-			</a>
-		</div>
-	</section>
+				<p class="font-pixel-en text-2xl text-kairo-amber-deep">404</p>
+				<h1 class="mt-2 font-pixel text-lg text-kairo-ink">页面仍在施工中</h1>
+				<div class="mt-6 flex flex-wrap items-center justify-center gap-3">
+					<a
+						class={buttonVariants({ size: 'sm', variant: 'primary' })}
+						href="/"
+					>
+						<span>返回首页</span>
+						<PixelArrowRightIcon className="size-3.5" />
+					</a>
+				</div>
+			</CardContent>
+		</Card>
+	</div>
 </BaseLayout>

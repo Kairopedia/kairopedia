@@ -52,7 +52,7 @@
 ## 三、后续规划（Backlog）
 
 ### P1 内容与体验完善
-- [ ] **百科主站组件层全面切换至 Kairo-UI**：`apps/web` 的全部界面组件直接统一且仅基于 `@kairopedia/ui` 实现（缺失原语先沉淀至 `packages/ui` 并在 `ui.kairopedia.com` 建档），不另行维护第二套独立组件体系。
+- [x] **百科主站组件层全面切换至 Kairo-UI**：`apps/web` 的全部界面组件直接统一且仅基于 `@kairopedia/ui` 实现（缺失原语先沉淀至 `packages/ui` 并在 `ui.kairopedia.com` 建档），不另行维护第二套独立组件体系。
 - [ ] **暗色模式**：补齐 Kairo-UI 与主站的 Light / Dark / System 主题切换与暗色暖调配色。
 - [x] **`cmdk` 细节优化**：将「作品直达」权重置于「全站正文」之前，方便按作品名瞬时跳转。
 - [ ] **开罗全系列作品索引**：基于 App Store / Steam 官方公开元数据批量建立开罗全作品基础档案与真实图标。

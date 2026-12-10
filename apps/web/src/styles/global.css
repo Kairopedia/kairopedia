@@ -1,213 +1,72 @@
 @import '@fontsource/silkscreen/400.css';
 @import '@fontsource/fusion-pixel-12px-proportional-sc/400.css';
 @import 'tailwindcss';
+@import '@kairopedia/ui/styles.css';
+@source '../../../../packages/ui/src';
 
-:root {
-	color-scheme: light;
-	--radius: 0.75rem;
-
-	/* Warm Collectible Field Guide (Plan A) palette */
-	--background: oklch(0.984 0.006 84);
-	--foreground: oklch(0.215 0.014 55);
-	--popover: oklch(1 0 0);
-	--popover-foreground: oklch(0.215 0.014 55);
-	--surface: oklch(0.958 0.011 82);
-	--muted: rgb(60 44 24 / 0.045);
-	--muted-foreground: oklch(0.495 0.02 65);
-	--border: rgb(60 44 24 / 0.1);
-	--input: rgb(60 44 24 / 0.14);
-	--ring: var(--highlight-brand);
-
-	/* Warm honey-amber highlight calibrated to warm paper */
-	--highlight-soft: oklch(0.84 0.09 74);
-	--highlight-brand: oklch(0.66 0.15 55);
-	--highlight-text: oklch(0.5 0.135 48);
-	--selection: oklch(0.92 0.045 82);
-}
-
-@theme inline {
-	--color-background: var(--background);
-	--color-foreground: var(--foreground);
-	--color-popover: var(--popover);
-	--color-popover-foreground: var(--popover-foreground);
-	--color-surface: var(--surface);
-	--color-muted: var(--muted);
-	--color-muted-foreground: var(--muted-foreground);
-	--color-border: var(--border);
-	--color-input: var(--input);
-	--color-ring: var(--ring);
-	--color-highlight-soft: var(--highlight-soft);
-	--color-highlight-brand: var(--highlight-brand);
-	--color-highlight-text: var(--highlight-text);
-	--color-selection: var(--selection);
-
-	--font-sans:
-		'Hanken Grotesk', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC',
-		'Microsoft YaHei', ui-sans-serif, system-ui, sans-serif;
-	--font-mono: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Monaco, Consolas, monospace;
-	--font-pixel: 'Fusion Pixel 12px Proportional SC', 'Silkscreen', ui-monospace, monospace;
-	--font-pixel-en: 'Silkscreen', 'Fusion Pixel 12px Proportional SC', ui-monospace, monospace;
-
-	--shadow-halo: 0 1px 2px 0 rgb(68 48 24 / 0.045);
-	--shadow-image-edge: 0 0 0 1px rgb(31 25 20 / 0.1), 0 1px 3px 0 rgb(68 48 24 / 0.08);
-}
-
-@utility text-highlight-strong {
-	color: var(--highlight-text);
-}
-
-@utility highlight-surface {
-	border: 1px solid color-mix(in oklab, var(--highlight-soft) 78%, transparent);
-	box-shadow: var(--shadow-halo);
-}
-
-@utility highlight-surface-hover {
-	transition:
-		border-color 150ms ease-out,
-		box-shadow 150ms ease-out;
-
-	&:hover {
-		border-color: rgb(217 119 6 / 0.42);
-		box-shadow: 0 2px 10px 0 rgb(180 118 36 / 0.09);
-	}
-}
-
-@utility field-card {
-	box-shadow: 0 1px 2px 0 rgb(68 48 24 / 0.045);
-}
-
-@utility field-card-hover {
-	box-shadow: 0 1px 2px 0 rgb(68 48 24 / 0.045);
-	transition:
-		border-color 150ms ease-out,
-		box-shadow 150ms ease-out;
-
-	&:hover {
-		border-color: rgb(217 119 6 / 0.42);
-		box-shadow: 0 2px 10px 0 rgb(180 118 36 / 0.09);
-	}
-}
-
-@utility dot-grid-warm {
-	background-image: radial-gradient(rgb(120 86 40 / 0.14) 1px, transparent 1px);
-	background-size: 18px 18px;
-}
-
-@utility pixel-art {
-	image-rendering: pixelated;
-	image-rendering: crisp-edges;
-}
-
-/* Signature pill-capped underline links */
-@utility text-link {
-	transition: color 150ms ease-out;
-	text-decoration: none;
-	color: var(--highlight-text);
-	--text-link-u-thickness: 2px;
-	--text-link-u-clear: 0.1em;
-	--text-link-u-r: calc(var(--text-link-u-thickness) / 2);
-	--text-link-underline: color-mix(in srgb, var(--highlight-soft) 72%, var(--background));
-	--text-link-underline-transparent: rgb(from var(--text-link-underline) r g b / 0);
-	padding: 0 0.02em calc(var(--text-link-u-thickness) + var(--text-link-u-clear));
-	margin: 0 -0.02em;
-	background-image:
-		radial-gradient(
-			circle closest-side at 50% 50%,
-			var(--text-link-underline) calc(100% - 0.5px),
-			var(--text-link-underline-transparent)
-		),
-		radial-gradient(
-			circle closest-side at 50% 50%,
-			var(--text-link-underline) calc(100% - 0.5px),
-			var(--text-link-underline-transparent)
-		),
-		linear-gradient(var(--text-link-underline), var(--text-link-underline));
-	background-size:
-		var(--text-link-u-thickness) var(--text-link-u-thickness),
-		var(--text-link-u-thickness) var(--text-link-u-thickness),
-		calc(100% - var(--text-link-u-thickness)) var(--text-link-u-thickness);
-	background-position:
-		0 calc(100% - var(--text-link-u-thickness)),
-		100% calc(100% - var(--text-link-u-thickness)),
-		var(--text-link-u-r) calc(100% - var(--text-link-u-thickness));
-	background-repeat: no-repeat;
-
-	&:hover {
-		--text-link-underline: var(--highlight-soft);
-	}
-}
-
-@utility text-link-muted {
-	transition: color 150ms ease-out;
-	text-decoration: none;
-	color: var(--muted-foreground);
-	--text-link-u-thickness: 2px;
-	--text-link-u-clear: 0.1em;
-	--text-link-u-r: calc(var(--text-link-u-thickness) / 2);
-	--text-link-underline: transparent;
-	--text-link-underline-transparent: rgb(from var(--text-link-underline) r g b / 0);
-	padding: 0 0.02em calc(var(--text-link-u-thickness) + var(--text-link-u-clear));
-	margin: 0 -0.02em;
-	background-image:
-		radial-gradient(
-			circle closest-side at 50% 50%,
-			var(--text-link-underline) calc(100% - 0.5px),
-			var(--text-link-underline-transparent)
-		),
-		radial-gradient(
-			circle closest-side at 50% 50%,
-			var(--text-link-underline) calc(100% - 0.5px),
-			var(--text-link-underline-transparent)
-		),
-		linear-gradient(var(--text-link-underline), var(--text-link-underline));
-	background-size:
-		var(--text-link-u-thickness) var(--text-link-u-thickness),
-		var(--text-link-u-thickness) var(--text-link-u-thickness),
-		calc(100% - var(--text-link-u-thickness)) var(--text-link-u-thickness);
-	background-position:
-		0 calc(100% - var(--text-link-u-thickness)),
-		100% calc(100% - var(--text-link-u-thickness)),
-		var(--text-link-u-r) calc(100% - var(--text-link-u-thickness));
-	background-repeat: no-repeat;
-
-	&:hover {
-		color: var(--highlight-text);
-		--text-link-underline: var(--highlight-soft);
-	}
-}
-
-@layer base {
-	* {
-		@apply border-border outline-ring/50;
-		box-sizing: border-box;
-		-webkit-font-smoothing: antialiased;
-		-moz-osx-font-smoothing: grayscale;
-		text-rendering: optimizeLegibility;
+@utility kairo-prose {
+	& a {
+		color: var(--kairo-amber-deep);
+		text-decoration: underline;
+		text-underline-offset: 3px;
+		text-decoration-thickness: 1.5px;
+		text-decoration-color: var(--kairo-border-accent);
 	}
 
-	/* Keep pixel fonts razor-sharp and weight-consistent across CJK + Latin */
-	:is(.font-pixel, .font-pixel-en) {
-		font-weight: 400;
-		font-synthesis: none;
-		-webkit-font-smoothing: none;
-		-moz-osx-font-smoothing: auto;
+	& a:hover {
+		color: var(--kairo-ink);
+		text-decoration-color: var(--kairo-amber);
 	}
 
-	:focus-visible {
-		outline: 2px solid var(--ring);
-		outline-offset: 2px;
+	& h2 {
+		margin-top: 2rem;
+		font-size: 1.125rem;
+		font-weight: 600;
+		line-height: 1.5;
+		color: var(--kairo-ink);
+		padding-bottom: 0.375rem;
+		border-bottom: 1px solid var(--kairo-border-hairline);
 	}
 
-	body {
-		@apply bg-background font-sans text-[15px]/6 text-foreground;
+	& h3 {
+		margin-top: 1.5rem;
+		font-size: 1rem;
+		font-weight: 600;
+		line-height: 1.5;
+		color: var(--kairo-ink);
 	}
 
-	::selection {
-		background: var(--selection);
-		color: var(--foreground);
+	& ul {
+		list-style-type: disc;
+		padding-left: 1.25rem;
 	}
 
-	code {
-		@apply rounded-sm border border-border bg-surface px-1.5 py-0.5 font-mono text-[0.85em] text-foreground;
+	& ol {
+		list-style-type: decimal;
+		padding-left: 1.25rem;
+	}
+
+	& li + li {
+		margin-top: 0.375rem;
+	}
+
+	& blockquote {
+		border: 1px solid var(--kairo-border-hairline);
+		border-left: 3px solid var(--kairo-amber);
+		border-radius: 5px;
+		background: var(--kairo-canvas);
+		padding: 0.75rem 1rem;
+		font-size: 0.875rem;
+		color: var(--kairo-ink-muted);
+	}
+
+	& code {
+		border: 1px solid var(--kairo-border-hairline);
+		border-radius: 4px;
+		background: var(--kairo-surface);
+		padding: 0.125rem 0.375rem;
+		font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Monaco, Consolas, monospace;
+		font-size: 0.85em;
+		color: var(--kairo-ink);
 	}
 }

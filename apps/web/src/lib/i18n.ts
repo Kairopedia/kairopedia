@@ -60,80 +60,48 @@ export function formatTag(tag: string): string {
 	return TAG_LABELS[tag] ?? tag
 }
 
-export const ACCENT_DOT: Record<AccentColor, string> = {
-	amber: 'bg-amber-500',
-	emerald: 'bg-emerald-500',
-	rose: 'bg-rose-500',
-	sky: 'bg-sky-500',
-	violet: 'bg-violet-500',
-}
-
-export interface AccentTheme {
-	badge: string
-	chipActive: string
-	chipHover: string
-	chipSoft: string
-	dot: string
-	headerBg: string
-	statText: string
+export interface AccentStyle {
+	bannerBg: string
+	buttonVariant: 'emerald' | 'primary' | 'rose' | 'sky' | 'violet'
 	tabActive: string
 	text: string
+	toggleVariant: 'default' | 'emerald' | 'rose' | 'sky' | 'violet'
 }
 
-export const ACCENT_THEME: Record<AccentColor, AccentTheme> = {
+export const ACCENT_STYLE: Record<AccentColor, AccentStyle> = {
 	amber: {
-		badge: 'border-amber-200 bg-amber-50 text-amber-800',
-		chipActive: 'border-amber-600 bg-amber-600 text-white',
-		chipHover: 'hover:border-amber-300',
-		chipSoft: 'border-amber-300 bg-amber-50 text-amber-900',
-		dot: 'bg-amber-500',
-		headerBg: 'from-amber-50/75 to-popover',
-		statText: 'text-amber-700',
-		tabActive: 'border-amber-500 text-amber-800',
-		text: 'text-amber-800',
+		bannerBg: 'from-kairo-amber-soft/55 to-kairo-paper',
+		buttonVariant: 'primary',
+		tabActive: 'data-active:border-kairo-amber-deep data-active:text-kairo-amber-deep',
+		text: 'text-kairo-amber-deep',
+		toggleVariant: 'default',
 	},
 	emerald: {
-		badge: 'border-emerald-200 bg-emerald-50 text-emerald-800',
-		chipActive: 'border-emerald-600 bg-emerald-600 text-white',
-		chipHover: 'hover:border-emerald-300',
-		chipSoft: 'border-emerald-300 bg-emerald-50 text-emerald-900',
-		dot: 'bg-emerald-500',
-		headerBg: 'from-emerald-50/75 to-popover',
-		statText: 'text-emerald-700',
-		tabActive: 'border-emerald-500 text-emerald-800',
-		text: 'text-emerald-800',
+		bannerBg: 'from-kairo-emerald-soft/55 to-kairo-paper',
+		buttonVariant: 'emerald',
+		tabActive: 'data-active:border-kairo-emerald-deep data-active:text-kairo-emerald-deep',
+		text: 'text-kairo-emerald-deep',
+		toggleVariant: 'emerald',
 	},
 	rose: {
-		badge: 'border-rose-200 bg-rose-50 text-rose-800',
-		chipActive: 'border-rose-600 bg-rose-600 text-white',
-		chipHover: 'hover:border-rose-300',
-		chipSoft: 'border-rose-300 bg-rose-50 text-rose-900',
-		dot: 'bg-rose-500',
-		headerBg: 'from-rose-50/80 to-popover',
-		statText: 'text-rose-700',
-		tabActive: 'border-rose-500 text-rose-700',
-		text: 'text-rose-700',
+		bannerBg: 'from-kairo-rose-soft/60 to-kairo-paper',
+		buttonVariant: 'rose',
+		tabActive: 'data-active:border-kairo-rose-deep data-active:text-kairo-rose-deep',
+		text: 'text-kairo-rose-deep',
+		toggleVariant: 'rose',
 	},
 	sky: {
-		badge: 'border-sky-200 bg-sky-50 text-sky-800',
-		chipActive: 'border-sky-600 bg-sky-600 text-white',
-		chipHover: 'hover:border-sky-300',
-		chipSoft: 'border-sky-300 bg-sky-50 text-sky-900',
-		dot: 'bg-sky-500',
-		headerBg: 'from-sky-50/80 to-popover',
-		statText: 'text-sky-700',
-		tabActive: 'border-sky-500 text-sky-800',
-		text: 'text-sky-800',
+		bannerBg: 'from-kairo-sky-soft/60 to-kairo-paper',
+		buttonVariant: 'sky',
+		tabActive: 'data-active:border-kairo-sky-deep data-active:text-kairo-sky-deep',
+		text: 'text-kairo-sky-deep',
+		toggleVariant: 'sky',
 	},
 	violet: {
-		badge: 'border-violet-200 bg-violet-50 text-violet-800',
-		chipActive: 'border-violet-600 bg-violet-600 text-white',
-		chipHover: 'hover:border-violet-300',
-		chipSoft: 'border-violet-300 bg-violet-50 text-violet-900',
-		dot: 'bg-violet-500',
-		headerBg: 'from-violet-50/75 to-popover',
-		statText: 'text-violet-700',
-		tabActive: 'border-violet-500 text-violet-800',
-		text: 'text-violet-800',
+		bannerBg: 'from-kairo-violet-soft/55 to-kairo-paper',
+		buttonVariant: 'violet',
+		tabActive: 'data-active:border-kairo-violet-deep data-active:text-kairo-violet-deep',
+		text: 'text-kairo-violet-deep',
+		toggleVariant: 'violet',
 	},
 }
