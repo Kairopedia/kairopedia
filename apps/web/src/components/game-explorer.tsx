@@ -276,7 +276,7 @@ export function GameExplorer({ games, yearRange }: GameExplorerProps) {
 						{order === 'desc' ? '最新 ↓' : '最早 ↑'}
 					</Button>
 
-					<Sheet onOpenChange={setFilterOpen} open={filterOpen}>
+					<Sheet onOpenChange={setFilterOpen} open={filterOpen} mobileDrawer>
 						<SheetTrigger
 							render={props => (
 								<Button

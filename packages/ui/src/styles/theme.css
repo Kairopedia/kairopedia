@@ -1,3 +1,5 @@
+@import 'rounded-drawer/style.css' layer(components);
+
 @custom-variant dark (&:where(.dark, .dark *, [data-theme='dark'], [data-theme='dark'] *));
 
 :root {
@@ -69,6 +71,15 @@
 	--kairo-platform-switch2: #e60012;
 	--kairo-platform-web: #0284c7;
 	--kairo-platform-xbox: #107c10;
+
+	/* Rounded Drawer Mobile Sheet Token Mapping */
+	--rounded-drawer-background: var(--kairo-canvas);
+	--rounded-drawer-surface: var(--kairo-paper);
+	--rounded-drawer-text: var(--kairo-ink);
+	--rounded-drawer-close-surface: var(--kairo-surface);
+	--rounded-drawer-accent: var(--kairo-amber);
+	--rounded-drawer-scrim-opacity: 0.34;
+	--rounded-drawer-z-index: 50;
 }
 
 :root.dark,
@@ -141,6 +152,21 @@
 	--kairo-platform-switch2: #ff525f;
 	--kairo-platform-web: #38bdf8;
 	--kairo-platform-xbox: #38b838;
+
+	/* Rounded Drawer Dark Scrim */
+	--rounded-drawer-scrim-opacity: 0.58;
+}
+
+@layer components {
+	.rd-drawer-surface path {
+		stroke: var(--kairo-border-soft);
+		stroke-width: 1px;
+		vector-effect: non-scaling-stroke;
+	}
+
+	.rd-drawer-surface {
+		filter: drop-shadow(0 10px 28px var(--kairo-popup-shadow));
+	}
 }
 
 @theme inline {

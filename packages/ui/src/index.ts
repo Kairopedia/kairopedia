@@ -198,7 +198,7 @@ export {
 	SheetTitle,
 	SheetTrigger,
 } from './components/sheet'
-export type { SheetPopupProps } from './components/sheet'
+export type { SheetPopupProps, SheetProps } from './components/sheet'
 export { Skeleton } from './components/skeleton'
 export {
 	Slider,

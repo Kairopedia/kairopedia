@@ -183,8 +183,8 @@ export function SearchModal({ games }: SearchModalProps) {
 					endAddon={(
 						<Button
 							className="
-								size-7 px-0
-								sm:h-6 sm:w-auto sm:px-2
+								size-7 rounded-full px-0
+								sm:h-6 sm:w-auto sm:rounded-[4px] sm:px-2
 							"
 							aria-label="关闭搜索"
 							onClick={() => setOpen(false)}
