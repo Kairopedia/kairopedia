@@ -1,0 +1,256 @@
+:root {
+	/* Kairo-UI Refined Pixel-Art Palette (Warm Parchment + Espresso Ink) */
+	--kairo-canvas: #faf6ec;
+	--kairo-paper: #fffdf8;
+	--kairo-surface: #f2e9d6;
+	--kairo-surface-deep: #e6d8be;
+	--kairo-ink: #3a261b;
+	--kairo-ink-muted: #786250;
+	--kairo-border-soft: #cbb89d;
+	--kairo-highlight: #ffffff;
+	--kairo-bevel: #e4d5bc;
+	--kairo-shadow: rgb(58 38 27 / 0.22);
+	--kairo-shadow-accent: rgb(217 119 6 / 0.36);
+
+	/* Kairosoft Game Accents */
+	--kairo-amber: #f59e0b;
+	--kairo-amber-soft: #fef3c7;
+	--kairo-amber-deep: #b45309;
+	--kairo-amber-ink: #451a03;
+
+	--kairo-sky: #38bdf8;
+	--kairo-sky-soft: #e0f2fe;
+	--kairo-sky-deep: #0369a1;
+
+	--kairo-rose: #fb7185;
+	--kairo-rose-soft: #ffe4e6;
+	--kairo-rose-deep: #be123c;
+
+	--kairo-emerald: #34d399;
+	--kairo-emerald-soft: #d1fae5;
+	--kairo-emerald-deep: #047857;
+
+	--kairo-violet: #a78bfa;
+	--kairo-violet-soft: #ede9fe;
+	--kairo-violet-deep: #6d28d9;
+
+	--kairo-danger: #ef4444;
+	--kairo-danger-soft: #fee2e2;
+	--kairo-danger-deep: #b91c1c;
+}
+
+@theme inline {
+	--color-kairo-canvas: var(--kairo-canvas);
+	--color-kairo-paper: var(--kairo-paper);
+	--color-kairo-surface: var(--kairo-surface);
+	--color-kairo-surface-deep: var(--kairo-surface-deep);
+	--color-kairo-ink: var(--kairo-ink);
+	--color-kairo-ink-muted: var(--kairo-ink-muted);
+	--color-kairo-border-soft: var(--kairo-border-soft);
+	--color-kairo-bevel: var(--kairo-bevel);
+	--color-kairo-amber: var(--kairo-amber);
+	--color-kairo-amber-soft: var(--kairo-amber-soft);
+	--color-kairo-amber-deep: var(--kairo-amber-deep);
+	--color-kairo-amber-ink: var(--kairo-amber-ink);
+	--color-kairo-sky: var(--kairo-sky);
+	--color-kairo-sky-soft: var(--kairo-sky-soft);
+	--color-kairo-sky-deep: var(--kairo-sky-deep);
+	--color-kairo-rose: var(--kairo-rose);
+	--color-kairo-rose-soft: var(--kairo-rose-soft);
+	--color-kairo-rose-deep: var(--kairo-rose-deep);
+	--color-kairo-emerald: var(--kairo-emerald);
+	--color-kairo-emerald-soft: var(--kairo-emerald-soft);
+	--color-kairo-emerald-deep: var(--kairo-emerald-deep);
+	--color-kairo-violet: var(--kairo-violet);
+	--color-kairo-violet-soft: var(--kairo-violet-soft);
+	--color-kairo-violet-deep: var(--kairo-violet-deep);
+	--color-kairo-danger: var(--kairo-danger);
+	--color-kairo-danger-soft: var(--kairo-danger-soft);
+	--color-kairo-danger-deep: var(--kairo-danger-deep);
+
+	--font-pixel: 'Fusion Pixel 12px Proportional SC', 'Silkscreen', ui-monospace, monospace;
+	--font-pixel-en: 'Silkscreen', 'Fusion Pixel 12px Proportional SC', ui-monospace, monospace;
+}
+
+/* True 2px stepped notched pixel border (leaves 2x2 corners notched cleanly) */
+@utility pixel-box {
+	border-radius: 0;
+	box-shadow:
+		0 -2px 0 0 var(--kairo-ink),
+		0 2px 0 0 var(--kairo-ink),
+		-2px 0 0 0 var(--kairo-ink),
+		2px 0 0 0 var(--kairo-ink);
+}
+
+/* Retro Kairosoft game window frame with inner specular + bottom bevel + pixel drop shadow */
+@utility pixel-window {
+	border-radius: 0;
+	box-shadow:
+		0 -2px 0 0 var(--kairo-ink),
+		0 2px 0 0 var(--kairo-ink),
+		-2px 0 0 0 var(--kairo-ink),
+		2px 0 0 0 var(--kairo-ink),
+		inset 2px 2px 0 0 var(--kairo-highlight),
+		inset -2px -2px 0 0 var(--kairo-bevel),
+		2px 4px 0 0 var(--kairo-shadow);
+}
+
+@utility pixel-window-hover {
+	border-radius: 0;
+	box-shadow:
+		0 -2px 0 0 var(--kairo-ink),
+		0 2px 0 0 var(--kairo-ink),
+		-2px 0 0 0 var(--kairo-ink),
+		2px 0 0 0 var(--kairo-ink),
+		inset 2px 2px 0 0 var(--kairo-highlight),
+		inset -2px -2px 0 0 var(--kairo-bevel),
+		2px 4px 0 0 var(--kairo-shadow);
+	transition:
+		transform 80ms steps(2),
+		box-shadow 80ms steps(2);
+
+	&:hover {
+		transform: translate(-1px, -1px);
+		box-shadow:
+			0 -2px 0 0 var(--kairo-ink),
+			0 2px 0 0 var(--kairo-ink),
+			-2px 0 0 0 var(--kairo-ink),
+			2px 0 0 0 var(--kairo-ink),
+			inset 2px 2px 0 0 var(--kairo-highlight),
+			inset -2px -2px 0 0 var(--kairo-bevel),
+			3px 5px 0 0 var(--kairo-shadow-accent);
+	}
+}
+
+/* Floating game modal / menu / popover frame */
+@utility pixel-popup {
+	border-radius: 0;
+	box-shadow:
+		0 -2px 0 0 var(--kairo-ink),
+		0 2px 0 0 var(--kairo-ink),
+		-2px 0 0 0 var(--kairo-ink),
+		2px 0 0 0 var(--kairo-ink),
+		inset 2px 2px 0 0 var(--kairo-highlight),
+		inset -2px -2px 0 0 var(--kairo-bevel),
+		4px 6px 0 0 rgb(58 38 27 / 0.28);
+}
+
+/* Tactile beveled Kairosoft arcade / menu button */
+@utility pixel-btn {
+	border-radius: 0;
+	box-shadow:
+		0 -2px 0 0 var(--kairo-ink),
+		0 2px 0 0 var(--kairo-ink),
+		-2px 0 0 0 var(--kairo-ink),
+		2px 0 0 0 var(--kairo-ink),
+		inset 2px 2px 0 0 rgb(255 255 255 / 0.55),
+		inset -2px -2px 0 0 rgb(58 38 27 / 0.18),
+		0 4px 0 0 var(--kairo-shadow);
+	transition:
+		transform 60ms steps(2),
+		box-shadow 60ms steps(2),
+		filter 60ms steps(2);
+
+	&:hover:not(:disabled) {
+		filter: brightness(1.03);
+	}
+
+	&:active:not(:disabled),
+	&[data-pressed]:not(:disabled) {
+		transform: translateY(2px);
+		box-shadow:
+			0 -2px 0 0 var(--kairo-ink),
+			0 2px 0 0 var(--kairo-ink),
+			-2px 0 0 0 var(--kairo-ink),
+			2px 0 0 0 var(--kairo-ink),
+			inset 2px 2px 0 0 rgb(58 38 27 / 0.14),
+			0 2px 0 0 var(--kairo-shadow);
+	}
+}
+
+/* Recessed pixel input / progress track / slider well */
+@utility pixel-well {
+	border-radius: 0;
+	box-shadow:
+		0 -2px 0 0 var(--kairo-ink),
+		0 2px 0 0 var(--kairo-ink),
+		-2px 0 0 0 var(--kairo-ink),
+		2px 0 0 0 var(--kairo-ink),
+		inset 2px 2px 0 0 rgb(58 38 27 / 0.12),
+		inset -2px -2px 0 0 rgb(255 255 255 / 0.65);
+}
+
+/* Crisp compact stepped badge / kbd / chip */
+@utility pixel-chip {
+	border-radius: 0;
+	box-shadow:
+		0 -2px 0 0 currentcolor,
+		0 2px 0 0 currentcolor,
+		-2px 0 0 0 currentcolor,
+		2px 0 0 0 currentcolor;
+}
+
+@utility pixel-chip-ink {
+	border-radius: 0;
+	box-shadow:
+		0 -2px 0 0 var(--kairo-ink),
+		0 2px 0 0 var(--kairo-ink),
+		-2px 0 0 0 var(--kairo-ink),
+		2px 0 0 0 var(--kairo-ink),
+		0 2px 0 0 var(--kairo-shadow);
+}
+
+/* Retro pixel segmented bar fill & dithered skeleton */
+@utility pixel-gauge-stripes {
+	background-image: repeating-linear-gradient(
+		90deg,
+		transparent 0,
+		transparent 6px,
+		rgb(58 38 27 / 0.16) 6px,
+		rgb(58 38 27 / 0.16) 8px
+	);
+}
+
+@utility pixel-dither {
+	background-image:
+		linear-gradient(45deg, rgb(58 38 27 / 0.08) 25%, transparent 25%),
+		linear-gradient(-45deg, rgb(58 38 27 / 0.08) 25%, transparent 25%),
+		linear-gradient(45deg, transparent 75%, rgb(58 38 27 / 0.08) 75%),
+		linear-gradient(-45deg, transparent 75%, rgb(58 38 27 / 0.08) 75%);
+	background-position:
+		0 0,
+		0 2px,
+		2px -2px,
+		-2px 0;
+	background-size: 4px 4px;
+}
+
+@utility pixel-art {
+	image-rendering: pixelated;
+	image-rendering: crisp-edges;
+}
+
+@keyframes kairo-pixel-blink {
+	0%,
+	100% {
+		opacity: 1;
+	}
+
+	50% {
+		opacity: 0.35;
+	}
+}
+
+@keyframes kairo-pixel-spin {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+@utility animate-kairo-blink {
+	animation: kairo-pixel-blink 1s steps(2) infinite;
+}
+
+@utility animate-kairo-spin {
+	animation: kairo-pixel-spin 0.8s steps(8) infinite;
+}
