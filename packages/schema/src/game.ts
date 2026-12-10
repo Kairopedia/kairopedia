@@ -23,7 +23,7 @@ export const gameSchema = verificationMetaSchema.extend({
 	appStoreId: z.string().regex(/^\d+$/, 'appStoreId must be numeric').optional(),
 	catalogTypes: z.array(catalogTypeSchema).default([]),
 	hasCombos: z.boolean().default(false),
-	icon: z.string().regex(/^[\w.-]+\.(?:jpg|jpeg|png|webp)$/, 'icon must be a local image filename').optional(),
+	icon: z.string().regex(/^[\w.-]+\.(?:gif|jpe?g|png|webp)$/, 'icon must be a local image filename').optional(),
 	id: slugSchema,
 	names: localizedTextSchema,
 	releases: z.array(releaseSchema).default([]),

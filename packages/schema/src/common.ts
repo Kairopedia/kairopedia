@@ -19,6 +19,7 @@ export const platformSchema = z.enum([
 	'android',
 	'ios',
 	'mobile-jp',
+	'pc',
 	'ps4',
 	'steam',
 	'switch',
