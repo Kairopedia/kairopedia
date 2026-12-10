@@ -4,6 +4,15 @@
 @import '@kairopedia/ui/styles.css';
 @source '../../../../packages/ui/src';
 
+@utility no-scrollbar {
+	-ms-overflow-style: none;
+	scrollbar-width: none;
+
+	&::-webkit-scrollbar {
+		display: none;
+	}
+}
+
 @utility kairo-prose {
 	& a {
 		color: var(--kairo-amber-deep);

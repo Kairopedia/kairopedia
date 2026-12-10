@@ -69,23 +69,25 @@ const searchGames: SearchGameItem[] = allGames.map(bundle => ({
 	</head>
 	<body class="relative isolate flex min-h-screen flex-col">
 		<!-- Zero-tab frosted sticky Kairo-UI topbar -->
-		<header class="sticky top-0 z-30 border-b border-kairo-border-hairline bg-kairo-canvas/92 backdrop-blur-md">
+		<header class="sticky top-0 z-30 border-b border-kairo-border-hairline bg-kairo-canvas/88 backdrop-blur-md">
 			<div class="
-				mx-auto flex h-14 w-full max-w-5xl items-center justify-between gap-4 px-4
-				sm:px-6
+				mx-auto flex h-13 w-full max-w-5xl items-center justify-between gap-3 px-4
+				sm:h-14 sm:px-6
 			"
 			>
 				<a
 					class="
-						group inline-flex shrink-0 items-center gap-2.5 text-kairo-ink no-underline
+						group inline-flex shrink-0 items-center gap-2 text-kairo-ink no-underline
 						hover:no-underline
+						sm:gap-2.5
 					"
 					href="/"
 				>
 					<img
 						class="
-							h-6 w-7 shrink-0 transition-transform duration-100 ease-pixel pixel-art
+							h-5 w-6 shrink-0 transition-transform duration-100 ease-pixel pixel-art
 							group-hover:-translate-y-0.5
+							sm:h-6 sm:w-7
 						"
 						alt=""
 						height={24}
@@ -93,7 +95,11 @@ const searchGames: SearchGameItem[] = allGames.map(bundle => ({
 						width={28}
 					/>
 					<span class="inline-flex items-center gap-2">
-						<span class="font-pixel-en text-sm tracking-tight text-kairo-ink">
+						<span class="
+							font-pixel-en text-[13px] tracking-tight text-kairo-ink
+							sm:text-sm
+						"
+						>
 							KAIROPEDIA
 						</span>
 						<Badge
@@ -108,7 +114,11 @@ const searchGames: SearchGameItem[] = allGames.map(bundle => ({
 					</span>
 				</a>
 
-				<div class="flex items-center gap-2">
+				<div class="
+					flex items-center gap-1.5
+					sm:gap-2
+				"
+				>
 					<SearchModal games={searchGames} client:idle />
 					<ThemeToggle client:load />
 				</div>
@@ -120,8 +130,8 @@ const searchGames: SearchGameItem[] = allGames.map(bundle => ({
 
 		<main
 			class="
-				mx-auto w-full max-w-5xl flex-1 px-4 py-7
-				sm:px-6
+				mx-auto w-full max-w-5xl flex-1 px-4 py-5
+				sm:px-6 sm:py-7
 			"
 			data-pagefind-body={noindex ? undefined : ''}
 		>

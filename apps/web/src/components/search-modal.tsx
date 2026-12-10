@@ -139,15 +139,20 @@ export function SearchModal({ games }: SearchModalProps) {
 		<>
 			<Button
 				className="
-					gap-2.5 text-kairo-ink-muted
+					size-8 px-0 text-kairo-ink-muted
 					hover:text-kairo-ink
+					sm:h-8 sm:w-auto sm:gap-2.5 sm:px-2.5
 				"
 				aria-label="打开全站命令搜索"
 				onClick={() => setOpen(true)}
 				size="sm"
 				variant="outline"
 			>
-				<PixelSearchIcon className="size-3.5" />
+				<PixelSearchIcon className="
+					size-4
+					sm:size-3.5
+				"
+				/>
 				<span className="
 					hidden font-sans text-xs
 					md:inline
@@ -163,7 +168,13 @@ export function SearchModal({ games }: SearchModalProps) {
 				>
 					搜索
 				</span>
-				<Kbd>⌘K</Kbd>
+				<Kbd className="
+					hidden
+					sm:inline-flex
+				"
+				>
+					⌘K
+				</Kbd>
 			</Button>
 
 			<CommandDialog onOpenChange={setOpen} open={open} title="全站命令搜索">

@@ -4,7 +4,6 @@ import type { CatalogType } from '@kairopedia/schema'
 import type { ExplorerGameItem } from '@/components/game-explorer'
 import type { FeedItem } from '@/components/recent-feed'
 
-import { Card, CardContent } from '@kairopedia/ui'
 import { getCollection } from 'astro:content'
 
 import { GameExplorer } from '@/components/game-explorer'
@@ -153,85 +152,97 @@ const feedItems = [...contentUpdates, ...dataUpdates]
 ---
 
 <BaseLayout>
-	<!-- Calm, cute Kairo-UI Masthead -->
-	<Card className="overflow-hidden">
-		<CardContent className="
-			flex flex-col-reverse gap-5 pixel-dot-grid px-5 py-4
-			sm:flex-row sm:items-center sm:justify-between sm:px-6 sm:py-5
-		"
-		>
-			<div class="min-w-0 space-y-2">
-				<div class="flex flex-wrap items-baseline gap-2.5">
-					<h1 class="font-pixel text-2xl/tight text-kairo-ink">
-						开罗游戏百科
-					</h1>
-					<span class="font-pixel-en text-xs text-kairo-amber-deep">
-						KAIROPEDIA
-					</span>
-				</div>
-
-				<p class="text-sm text-kairo-ink-muted">
-					每一部开罗物语的图鉴、年表与攻略辞典。
-				</p>
-
-				<div class="flex flex-wrap items-center gap-x-3 gap-y-1.5 pt-0.5 text-xs text-kairo-ink-muted">
-					<span class="inline-flex items-baseline gap-1">
-						<span class="font-pixel-en text-sm text-kairo-ink">
-							{String(games.length).padStart(2, '0')}
-						</span>
-						<span>作品</span>
-					</span>
-					<span aria-hidden="true" class="text-kairo-border-hairline">·</span>
-					<span class="inline-flex items-baseline gap-1">
-						<span class="font-pixel-en text-sm text-kairo-ink">
-							{String(totalItems).padStart(2, '0')}
-						</span>
-						<span>词条</span>
-					</span>
-					<span aria-hidden="true" class="text-kairo-border-hairline">·</span>
-					<span class="inline-flex items-baseline gap-1">
-						<span class="font-pixel-en text-sm text-kairo-amber-deep">
-							{String(guides.length).padStart(2, '0')}
-						</span>
-						<span>攻略</span>
-					</span>
-					<span aria-hidden="true" class="text-kairo-border-hairline">·</span>
-					<span class="inline-flex items-center gap-1.5 font-pixel-en text-[11px] text-kairo-emerald-deep">
-						<span aria-hidden="true" class="size-1.5 bg-kairo-emerald" />
-						<span>{latestDateStr}</span>
-					</span>
-				</div>
-			</div>
-
-			<img
-				class="
-					h-20 w-auto shrink-0 self-start pixel-art
-					sm:h-24 sm:self-center
-				"
-				alt="Kairopedia 像素百科小岛插图"
-				height={96}
-				src="/pixel/kairo-wiki-island.png"
-				width={107}
-			/>
-		</CardContent>
-	</Card>
-
-	<!-- 2-Column Encyclopedia Home: Unified All Games + Merged News & Updates Feed -->
-	<div class="
-		mt-7 grid items-start gap-6
-		lg:grid-cols-12
+	<!-- Compact, Mobile-First Direct-on-Canvas Editorial Masthead -->
+	<section class="
+		flex items-center justify-between gap-4 border-b border-kairo-border-hairline pb-5
+		sm:pb-6
 	"
 	>
-		<div class="lg:col-span-8">
-			<GameExplorer games={explorerGames} yearRange={yearRange} client:load />
+		<div class="min-w-0 space-y-1.5">
+			<h1 class="
+				font-pixel text-xl/tight text-kairo-ink
+				sm:text-[26px]
+			"
+			>
+				开罗游戏百科
+			</h1>
+
+			<p class="
+				text-xs/relaxed text-kairo-ink-muted
+				sm:text-sm
+			"
+			>
+				每一部开罗物语的图鉴、年表与攻略辞典。
+			</p>
+
+			<div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 pt-0.5 text-[11px] text-kairo-ink-muted">
+				<span class="inline-flex items-baseline gap-1">
+					<span class="font-pixel-en text-xs text-kairo-ink">
+						{games.length}
+					</span>
+					<span>作品</span>
+				</span>
+				<span aria-hidden="true" class="text-kairo-border-soft">·</span>
+				<span class="inline-flex items-baseline gap-1">
+					<span class="font-pixel-en text-xs text-kairo-ink">
+						{totalItems}
+					</span>
+					<span>词条</span>
+				</span>
+				<span aria-hidden="true" class="text-kairo-border-soft">·</span>
+				<span class="inline-flex items-baseline gap-1">
+					<span class="font-pixel-en text-xs text-kairo-amber-deep">
+						{guides.length}
+					</span>
+					<span>攻略</span>
+				</span>
+				<span
+					class="
+						hidden text-kairo-border-soft
+						sm:inline
+					"
+					aria-hidden="true"
+				>
+					·
+				</span>
+				<span class="
+					hidden items-center gap-1.5 font-pixel-en text-[11px] text-kairo-emerald-deep
+					sm:inline-flex
+				"
+				>
+					<span aria-hidden="true" class="size-1.5 bg-kairo-emerald" />
+					<span>{latestDateStr}</span>
+				</span>
+			</div>
 		</div>
 
-		<aside class="
-			space-y-4
-			lg:col-span-4
-		"
-		>
-			<RecentFeed items={feedItems} totalNewsCount={news.length} client:load />
-		</aside>
+		<img
+			class="
+				h-15 w-auto shrink-0 pixel-art
+				sm:h-20
+			"
+			alt="Kairopedia 像素百科小岛插图"
+			height={80}
+			src="/pixel/kairo-wiki-island.png"
+			width={89}
+		/>
+	</section>
+
+	<!-- Compact Latest Updates Rail -->
+	<div class="
+		mt-4
+		sm:mt-5
+	"
+	>
+		<RecentFeed items={feedItems} totalNewsCount={news.length} />
+	</div>
+
+	<!-- Full-Width Mobile-First Responsive Game Grid (2 -> 3 -> 4 cols) -->
+	<div class="
+		mt-6
+		sm:mt-7
+	"
+	>
+		<GameExplorer games={explorerGames} yearRange={yearRange} client:load />
 	</div>
 </BaseLayout>

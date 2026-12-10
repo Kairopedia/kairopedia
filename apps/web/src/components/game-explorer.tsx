@@ -5,7 +5,6 @@ import {
 	Button,
 	Card,
 	CardContent,
-	CardFooter,
 	Empty,
 	EmptyAction,
 	EmptyDescription,
@@ -17,20 +16,22 @@ import {
 	Pagination,
 	PaginationContent,
 	PaginationItem,
-	PixelArrowUpRightIcon,
 	PixelChevronLeftIcon,
 	PixelChevronRightIcon,
+	PixelCloseIcon,
 	PixelSearchIcon,
 	PixelSlidersIcon,
 	PlatformIcon,
 	Separator,
-	Tabs,
-	TabsList,
-	TabsTab,
-	Timeline,
-	TimelineContent,
-	TimelineDot,
-	TimelineItem,
+	Sheet,
+	SheetBody,
+	SheetClose,
+	SheetDescription,
+	SheetFooter,
+	SheetHeader,
+	SheetPopup,
+	SheetTitle,
+	SheetTrigger,
 } from '@kairopedia/ui'
 import { useMemo, useState } from 'react'
 
@@ -61,7 +62,8 @@ interface GameExplorerProps {
 	yearRange: string
 }
 
-const PAGE_SIZE = 16
+const PAGE_SIZE = 24
+const MAX_CARD_PLATFORM_ICONS = 5
 
 const PLATFORM_ORDER: Platform[] = [
 	'ios',
@@ -78,8 +80,7 @@ const PLATFORM_ORDER: Platform[] = [
 
 export function GameExplorer({ games, yearRange }: GameExplorerProps) {
 	const [order, setOrder] = useState<'asc' | 'desc'>('desc')
-	const [view, setView] = useState<'grid' | 'timeline'>('timeline')
-	const [showFilters, setShowFilters] = useState(false)
+	const [filterOpen, setFilterOpen] = useState(false)
 	const [query, setQuery] = useState('')
 	const [selectedPlatform, setSelectedPlatform] = useState<'all' | Platform>('all')
 	const [selectedTag, setSelectedTag] = useState<string>('all')
@@ -126,6 +127,10 @@ export function GameExplorer({ games, yearRange }: GameExplorerProps) {
 		+ (selectedTag !== 'all' ? 1 : 0)
 		+ (selectedYear !== 'all' ? 1 : 0)
 
+	const sheetFilterCount = (query.trim() ? 1 : 0)
+		+ (selectedTag !== 'all' && selectedTag !== 'new-release' ? 1 : 0)
+		+ (selectedYear !== 'all' ? 1 : 0)
+
 	const filteredGames = useMemo(() => {
 		const keyword = query.trim().toLowerCase()
 		return games
@@ -167,20 +172,6 @@ export function GameExplorer({ games, yearRange }: GameExplorerProps) {
 		return filteredGames.slice(start, start + PAGE_SIZE)
 	}, [filteredGames, safePage, showAll])
 
-	const yearGroups = useMemo(() => {
-		const groups: { games: ExplorerGameItem[], year: string }[] = []
-		for (const game of visibleGames) {
-			const last = groups.at(-1)
-			if (last && last.year === game.releaseYear) {
-				last.games.push(game)
-			}
-			else {
-				groups.push({ games: [game], year: game.releaseYear })
-			}
-		}
-		return groups
-	}, [visibleGames])
-
 	function updateQuery(next: string) {
 		setQuery(next)
 		setPage(1)
@@ -209,6 +200,28 @@ export function GameExplorer({ games, yearRange }: GameExplorerProps) {
 		setPage(1)
 	}
 
+	function selectQuickChip(mode: 'all' | 'new' | Platform) {
+		if (mode === 'all') {
+			setSelectedPlatform('all')
+			if (selectedTag === 'new-release') {
+				setSelectedTag('all')
+			}
+			setPage(1)
+			return
+		}
+		if (mode === 'new') {
+			setSelectedPlatform('all')
+			setSelectedTag(prev => (prev === 'new-release' ? 'all' : 'new-release'))
+			setPage(1)
+			return
+		}
+		if (selectedTag === 'new-release') {
+			setSelectedTag('all')
+		}
+		setSelectedPlatform(prev => (prev === mode ? 'all' : mode))
+		setPage(1)
+	}
+
 	function goToPage(nextPage: number) {
 		setPage(nextPage)
 		const el = document.getElementById('all-games')
@@ -217,193 +230,300 @@ export function GameExplorer({ games, yearRange }: GameExplorerProps) {
 		}
 	}
 
+	const isQuickAll = selectedPlatform === 'all' && selectedTag !== 'new-release'
+	const isQuickNew = selectedPlatform === 'all' && selectedTag === 'new-release'
+
 	return (
 		<section className="scroll-mt-20 space-y-4" id="all-games">
-			<div className="flex flex-wrap items-end justify-between gap-3">
-				<div>
-					<p className="font-pixel-en text-[11px] text-kairo-amber-deep">
-						ALL GAMES
-						{yearRange ? ` · ${yearRange}` : ''}
-					</p>
-					<div className="mt-0.5 flex items-baseline gap-2">
-						<h2 className="font-pixel text-lg/snug text-kairo-ink">
-							全部作品
-						</h2>
-						<span className="font-pixel-en text-xs text-kairo-ink-muted">
-							{filteredGames.length === games.length
-								? games.length
-								: `${filteredGames.length} / ${games.length}`}
+			{/* Row 1: Clean Section Title + Single Sort Toggle + Filter Sheet */}
+			<div className="flex items-center justify-between gap-3">
+				<div className="flex min-w-0 items-baseline gap-2">
+					<h2 className="
+						font-pixel text-base/snug text-kairo-ink
+						sm:text-lg
+					"
+					>
+						全部作品
+					</h2>
+					<span className="font-pixel-en text-xs text-kairo-ink-muted">
+						{filteredGames.length === games.length
+							? games.length
+							: `${filteredGames.length} / ${games.length}`}
+					</span>
+					{yearRange && (
+						<span className="
+							hidden font-pixel-en text-[11px] text-kairo-ink-muted/75
+							sm:inline
+						"
+						>
+							·
+							{' '}
+							{yearRange}
 						</span>
-					</div>
+					)}
 				</div>
 
-				<div className="flex flex-wrap items-center gap-2">
+				<div className="flex shrink-0 items-center gap-1.5">
 					<Button
-						aria-expanded={showFilters}
-						onClick={() => setShowFilters(prev => !prev)}
-						size="sm"
-						variant={showFilters || activeFilterCount > 0 ? 'primary' : 'outline'}
-					>
-						<PixelSlidersIcon className="size-3.5" />
-						<span>
-							筛选
-							{activeFilterCount > 0 ? ` (${activeFilterCount})` : ''}
-						</span>
-					</Button>
-
-					<Tabs
-						className="gap-0"
-						onValueChange={value => setView(value as 'grid' | 'timeline')}
-						value={view}
-					>
-						<TabsList variant="segmented">
-							<TabsTab className="px-2.5 py-1" value="timeline" variant="segmented">
-								时间线
-							</TabsTab>
-							<TabsTab className="px-2.5 py-1" value="grid" variant="segmented">
-								卡片
-							</TabsTab>
-						</TabsList>
-					</Tabs>
-
-					<Tabs
-						onValueChange={(value) => {
-							setOrder(value as 'asc' | 'desc')
+						onClick={() => {
+							setOrder(prev => (prev === 'desc' ? 'asc' : 'desc'))
 							setPage(1)
 						}}
-						className="gap-0"
-						value={order}
+						aria-label={order === 'desc' ? '当前按发售最新排序，点击切换为最早优先' : '当前按发售最早排序，点击切换为最新优先'}
+						size="sm"
+						variant="outline"
 					>
-						<TabsList variant="segmented">
-							<TabsTab className="px-2.5 py-1" value="desc" variant="segmented">
-								最新 ↓
-							</TabsTab>
-							<TabsTab className="px-2.5 py-1" value="asc" variant="segmented">
-								编年 ↑
-							</TabsTab>
-						</TabsList>
-					</Tabs>
+						{order === 'desc' ? '最新 ↓' : '最早 ↑'}
+					</Button>
+
+					<Sheet onOpenChange={setFilterOpen} open={filterOpen}>
+						<SheetTrigger
+							render={props => (
+								<Button
+									{...props}
+									size="sm"
+									variant={sheetFilterCount > 0 ? 'primary' : 'outline'}
+								>
+									<PixelSlidersIcon className="size-3.5" />
+									<span>
+										筛选
+										{activeFilterCount > 0 ? ` (${activeFilterCount})` : ''}
+									</span>
+								</Button>
+							)}
+						/>
+						<SheetPopup
+							className="mx-auto max-w-2xl"
+							side="bottom"
+						>
+							<SheetHeader>
+								<SheetTitle>筛选开罗作品</SheetTitle>
+								<SheetDescription>
+									按名称关键词、题材分类、发售年份或支持平台快速收敛 101 款全系列档案。
+								</SheetDescription>
+							</SheetHeader>
+
+							<SheetBody className="space-y-4">
+								<div className="space-y-1.5">
+									<p className="font-pixel text-xs text-kairo-ink-muted">关键词</p>
+									<InputGroup className="h-9 w-full">
+										<InputAddon>
+											<PixelSearchIcon className="size-3.5" />
+										</InputAddon>
+										<Input
+											aria-label="按名称或标签筛选作品"
+											className="pl-0 text-xs"
+											onChange={event => updateQuery(event.target.value)}
+											placeholder="按中 / 日 / 英名称或题材筛选..."
+											type="search"
+											value={query}
+										/>
+									</InputGroup>
+								</div>
+
+								<Separator dashed />
+
+								{availableTags.length > 0 && (
+									<div className="space-y-2">
+										<p className="font-pixel text-xs text-kairo-ink-muted">题材分类</p>
+										<div className="flex flex-wrap gap-1.5">
+											<Button
+												onClick={() => updateTag('all')}
+												size="xs"
+												variant={selectedTag === 'all' ? 'primary' : 'outline'}
+											>
+												全部
+											</Button>
+											{availableTags.map(tag => (
+												<Button
+													key={tag}
+													onClick={() => updateTag(tag)}
+													size="xs"
+													variant={selectedTag === tag ? 'primary' : 'outline'}
+												>
+													{formatTag(tag)}
+												</Button>
+											))}
+										</div>
+									</div>
+								)}
+
+								<div className="space-y-2">
+									<p className="font-pixel text-xs text-kairo-ink-muted">支持平台</p>
+									<div className="flex flex-wrap gap-1.5">
+										<Button
+											onClick={() => updatePlatform('all')}
+											size="xs"
+											variant={selectedPlatform === 'all' ? 'primary' : 'outline'}
+										>
+											全部
+										</Button>
+										{availablePlatforms.map(platform => (
+											<Button
+												className={platform === 'mobile-jp' ? 'font-pixel text-[11px]' : 'font-pixel-en text-[11px]'}
+												key={platform}
+												onClick={() => updatePlatform(platform)}
+												size="xs"
+												variant={selectedPlatform === platform ? 'primary' : 'outline'}
+											>
+												<PlatformIcon
+													className="size-3 shrink-0"
+													platform={platform}
+													tone={selectedPlatform === platform ? 'current' : 'brand'}
+												/>
+												<span>{PLATFORM_LABELS[platform]}</span>
+											</Button>
+										))}
+									</div>
+								</div>
+
+								<div className="space-y-2">
+									<p className="font-pixel text-xs text-kairo-ink-muted">发售年份</p>
+									<div className="flex flex-wrap gap-1.5">
+										<Button
+											onClick={() => updateYear('all')}
+											size="xs"
+											variant={selectedYear === 'all' ? 'primary' : 'outline'}
+										>
+											全部
+										</Button>
+										{availableYears.map(year => (
+											<Button
+												className={year === '即将发售' ? 'font-pixel text-xs' : 'font-pixel-en text-[11px]'}
+												key={year}
+												onClick={() => updateYear(year)}
+												size="xs"
+												variant={selectedYear === year ? 'primary' : 'outline'}
+											>
+												{year}
+											</Button>
+										))}
+									</div>
+								</div>
+							</SheetBody>
+
+							<SheetFooter className="justify-between">
+								<Button
+									disabled={activeFilterCount === 0}
+									onClick={clearFilters}
+									size="sm"
+									variant="ghost"
+								>
+									清空筛选
+								</Button>
+								<SheetClose
+									render={props => (
+										<Button {...props} size="sm" variant="primary">
+											查看
+											{' '}
+											{filteredGames.length}
+											{' '}
+											款作品
+										</Button>
+									)}
+								/>
+							</SheetFooter>
+						</SheetPopup>
+					</Sheet>
 				</div>
 			</div>
 
-			{showFilters && (
-				<Card>
-					<CardContent className="space-y-3">
-						<div className="flex flex-wrap items-center justify-between gap-2.5">
-							<InputGroup className="
-								h-8 w-full
-								sm:max-w-xs
+			{/* Row 2: Mobbin-style Horizontal Scrollable Quick Platform & New Chips */}
+			<div className="
+				-mx-4 no-scrollbar flex items-center gap-1.5 overflow-x-auto px-4 pb-1
+				sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0
+			"
+			>
+				<Button
+					onClick={() => selectQuickChip('all')}
+					size="sm"
+					variant={isQuickAll ? 'primary' : 'outline'}
+				>
+					全部
+				</Button>
+				<Button
+					onClick={() => selectQuickChip('new')}
+					size="sm"
+					variant={isQuickNew ? 'primary' : 'outline'}
+				>
+					近期新作
+				</Button>
+				{availablePlatforms.map(platform => (
+					<Button
+						className={platform === 'mobile-jp' ? 'font-pixel text-xs' : 'font-pixel-en text-[11px]'}
+						key={platform}
+						onClick={() => selectQuickChip(platform)}
+						size="sm"
+						variant={selectedPlatform === platform ? 'primary' : 'outline'}
+					>
+						<PlatformIcon
+							className="size-3.5 shrink-0"
+							platform={platform}
+							tone={selectedPlatform === platform ? 'current' : 'brand'}
+						/>
+						<span>{PLATFORM_LABELS[platform]}</span>
+					</Button>
+				))}
+			</div>
+
+			{/* Active secondary filter summary pills (query / year / tag) */}
+			{sheetFilterCount > 0 && (
+				<div className="flex flex-wrap items-center gap-1.5">
+					{query.trim() && (
+						<button
+							className="
+								inline-flex cursor-pointer items-center gap-1 rounded-[4px] border border-kairo-amber/35 bg-kairo-amber-soft/75 px-2 py-0.5
+								font-pixel text-xs text-kairo-amber-deep
 							"
-							>
-								<InputAddon>
-									<PixelSearchIcon className="size-3.5" />
-								</InputAddon>
-								<Input
-									aria-label="按名称或标签筛选作品"
-									className="pl-0 text-xs"
-									onChange={event => updateQuery(event.target.value)}
-									placeholder="按中 / 日 / 英名称筛选..."
-									type="search"
-									value={query}
-								/>
-							</InputGroup>
-
-							<div className="flex items-center gap-2.5">
-								<span className="font-pixel-en text-[11px] text-kairo-ink-muted">
-									{filteredGames.length}
-									{' / '}
-									{games.length}
-								</span>
-								{activeFilterCount > 0 && (
-									<Button onClick={clearFilters} size="xs" variant="link">
-										清空
-									</Button>
-								)}
-							</div>
-						</div>
-
-						<Separator dashed />
-
-						<div className="flex flex-wrap items-center gap-x-1.5 gap-y-2">
-							<span className="mr-1 font-pixel text-xs text-kairo-ink-muted">年份</span>
-							<Button
-								onClick={() => updateYear('all')}
-								size="xs"
-								variant={selectedYear === 'all' ? 'primary' : 'outline'}
-							>
-								全部
-							</Button>
-							{availableYears.map(year => (
-								<Button
-									className={year === '即将发售' ? 'font-pixel text-xs' : 'font-pixel-en text-[11px]'}
-									key={year}
-									onClick={() => updateYear(year)}
-									size="xs"
-									variant={selectedYear === year ? 'primary' : 'outline'}
-								>
-									{year}
-								</Button>
-							))}
-						</div>
-
-						<div className="flex flex-wrap items-center gap-x-1.5 gap-y-2">
-							<span className="mr-1 font-pixel text-xs text-kairo-ink-muted">平台</span>
-							<Button
-								onClick={() => updatePlatform('all')}
-								size="xs"
-								variant={selectedPlatform === 'all' ? 'primary' : 'outline'}
-							>
-								全部
-							</Button>
-							{availablePlatforms.map(platform => (
-								<Button
-									className={platform === 'mobile-jp' ? 'font-pixel text-[11px]' : 'font-pixel-en text-[11px]'}
-									key={platform}
-									onClick={() => updatePlatform(platform)}
-									size="xs"
-									variant={selectedPlatform === platform ? 'primary' : 'outline'}
-								>
-									<PlatformIcon
-										className="size-3 shrink-0"
-										platform={platform}
-										tone={selectedPlatform === platform ? 'current' : 'brand'}
-									/>
-									<span>{PLATFORM_LABELS[platform]}</span>
-								</Button>
-							))}
-						</div>
-
-						{availableTags.length > 0 && (
-							<div className="flex flex-wrap items-center gap-x-1.5 gap-y-2">
-								<span className="mr-1 font-pixel text-xs text-kairo-ink-muted">题材</span>
-								<Button
-									onClick={() => updateTag('all')}
-									size="xs"
-									variant={selectedTag === 'all' ? 'primary' : 'outline'}
-								>
-									全部
-								</Button>
-								{availableTags.map(tag => (
-									<Button
-										key={tag}
-										onClick={() => updateTag(tag)}
-										size="xs"
-										variant={selectedTag === tag ? 'primary' : 'outline'}
-									>
-										{formatTag(tag)}
-									</Button>
-								))}
-							</div>
-						)}
-					</CardContent>
-				</Card>
+							onClick={() => updateQuery('')}
+							type="button"
+						>
+							<span>
+								“
+								{query.trim()}
+								”
+							</span>
+							<PixelCloseIcon className="size-3" />
+						</button>
+					)}
+					{selectedTag !== 'all' && selectedTag !== 'new-release' && (
+						<button
+							className="
+								inline-flex cursor-pointer items-center gap-1 rounded-[4px] border border-kairo-amber/35 bg-kairo-amber-soft/75 px-2 py-0.5
+								font-pixel text-xs text-kairo-amber-deep
+							"
+							onClick={() => updateTag('all')}
+							type="button"
+						>
+							<span>{formatTag(selectedTag)}</span>
+							<PixelCloseIcon className="size-3" />
+						</button>
+					)}
+					{selectedYear !== 'all' && (
+						<button
+							className="
+								inline-flex cursor-pointer items-center gap-1 rounded-[4px] border border-kairo-amber/35 bg-kairo-amber-soft/75 px-2 py-0.5
+								font-pixel-en text-[11px] text-kairo-amber-deep
+							"
+							onClick={() => updateYear('all')}
+							type="button"
+						>
+							<span>{selectedYear}</span>
+							<PixelCloseIcon className="size-3" />
+						</button>
+					)}
+					<Button onClick={clearFilters} size="xs" variant="link">
+						清空
+					</Button>
+				</div>
 			)}
 
+			{/* Full-Width Adaptive Catalog Grid: 2 cols (mobile) -> 3 cols (sm) -> 4 cols (lg) */}
 			{filteredGames.length === 0
 				? (
 						<Empty>
 							<EmptyTitle>没有符合条件的作品</EmptyTitle>
-							<EmptyDescription>尝试清空关键词或切换其他年份、平台与题材标签。</EmptyDescription>
+							<EmptyDescription>尝试清空关键词或切换其他平台、年份与题材标签。</EmptyDescription>
 							{activeFilterCount > 0 && (
 								<EmptyAction>
 									<Button onClick={clearFilters} size="sm" variant="primary">
@@ -413,271 +533,137 @@ export function GameExplorer({ games, yearRange }: GameExplorerProps) {
 							)}
 						</Empty>
 					)
-				: view === 'timeline'
-					? (
-							<Timeline className="space-y-5">
-								{yearGroups.map(group => (
-									<TimelineItem className="space-y-2.5" key={group.year}>
-										<TimelineDot
-											className="top-1.5"
-											tone={group.games[0]?.accent ?? 'amber'}
-										/>
+				: (
+						<ul className="
+							grid grid-cols-2 gap-3
+							sm:grid-cols-3 sm:gap-3.5
+							lg:grid-cols-4
+						"
+						>
+							{visibleGames.map((game) => {
+								const primaryTag = game.tags.find(tag => tag !== 'new-release' && tag !== 'classic')
+									?? game.tags[0]
+								const shownPlatforms = game.platforms.slice(0, MAX_CARD_PLATFORM_ICONS)
+								const hiddenPlatformCount = Math.max(0, game.platforms.length - MAX_CARD_PLATFORM_ICONS)
 
-										<div className="flex items-baseline justify-between gap-2">
-											<span className={group.year === '即将发售'
-												? 'font-pixel text-sm text-kairo-amber-deep'
-												: 'font-pixel-en text-base leading-none text-kairo-ink'}
-											>
-												{group.year}
-											</span>
-											<span className="font-pixel-en text-[11px] text-kairo-ink-muted">
-												{group.games.length}
-												{' '}
-												<span className="font-pixel">款</span>
-											</span>
-										</div>
-
-										<div className="space-y-2.5">
-											{group.games.map(game => (
-												<TimelineContent className="group p-3.5" key={game.id}>
-													<div className="flex items-center gap-3.5">
-														<a className="shrink-0" href={`/games/${game.id}`}>
-															<GameIcon
-																alt={game.name}
-																className="size-12"
-																src={game.iconUrl}
-															/>
-														</a>
-
-														<div className="min-w-0 flex-1 space-y-1.5">
-															<div className="flex items-center justify-between gap-2">
-																<div className="flex min-w-0 flex-1 items-baseline gap-2">
-																	<a
-																		className="
-																			shrink-0 text-[15px] font-semibold text-kairo-ink no-underline transition-colors
-																			group-hover:text-kairo-amber-deep
-																			hover:no-underline
-																		"
-																		href={`/games/${game.id}`}
-																	>
-																		{game.name}
-																	</a>
-																	{game.jaName && (
-																		<span className="
-																			hidden min-w-0 truncate text-xs text-kairo-ink-muted
-																			sm:inline
-																		"
-																		>
-																			{game.jaName}
-																		</span>
-																	)}
-																</div>
-
-																<div className="flex shrink-0 items-center gap-1.5">
-																	{game.isNew && (
-																		<Badge className="font-pixel-en text-[10px]" variant="sky">
-																			NEW
-																		</Badge>
-																	)}
-																	{game.hasCombos
-																		? (
-																				<a
-																					className="
-																						no-underline
-																						hover:no-underline
-																					"
-																					href={`/games/${game.id}/combos`}
-																				>
-																					<Badge variant={game.accent}>
-																						◎
-																						{' '}
-																						{game.comboTitle ?? '相性'}
-																						{' '}
-																						{game.comboCount}
-																					</Badge>
-																				</a>
-																			)
-																		: game.catalogItemCount > 0
-																			? (
-																					<a
-																						className="
-																							no-underline
-																							hover:no-underline
-																						"
-																						href={`/games/${game.id}`}
-																					>
-																						<Badge variant="default">
-																							{game.catalogItemCount}
-																							{' 词条'}
-																						</Badge>
-																					</a>
-																				)
-																			: (
-																					<span className="font-pixel-en text-[11px] leading-none text-kairo-ink-muted">
-																						{game.releaseMonth}
-																					</span>
-																				)}
-																</div>
-															</div>
-
-															<div className="flex flex-wrap items-center justify-between gap-2">
-																<div className="flex flex-wrap items-center gap-1.5">
-																	{game.platforms.map(platform => (
-																		<Badge
-																			className={platform === 'mobile-jp'
-																				? 'px-1.5 py-0.5 font-pixel text-[11px]'
-																				: 'px-1.5 py-0.5 font-pixel-en text-[10px]'}
-																			key={platform}
-																			variant="default"
-																		>
-																			<PlatformIcon className="size-3 shrink-0" platform={platform} />
-																			<span>{PLATFORM_LABELS[platform]}</span>
-																		</Badge>
-																	))}
-																</div>
-
-																{game.catalogSummary
-																	? (
-																			<span className="text-[11px] text-kairo-ink-muted">
-																				{game.catalogSummary}
-																			</span>
-																		)
-																	: (
-																			<span className="flex items-center gap-1.5">
-																				{game.tags.slice(0, 2).map(tag => (
-																					<span className="text-[11px] text-kairo-ink-muted" key={tag}>
-																						{formatTag(tag)}
-																					</span>
-																				))}
-																			</span>
-																		)}
-															</div>
-														</div>
-													</div>
-												</TimelineContent>
-											))}
-										</div>
-									</TimelineItem>
-								))}
-							</Timeline>
-						)
-					: (
-							<ul className="
-								grid gap-3.5
-								sm:grid-cols-2
-							"
-							>
-								{visibleGames.map(game => (
+								return (
 									<li className="min-w-0" key={game.id}>
-										<Card className="group h-full" interactive>
-											<CardContent className="flex flex-1 flex-col">
-												<div className="flex items-start justify-between gap-3">
-													<a className="shrink-0" href={`/games/${game.id}`}>
+										<a
+											className="
+												group block h-full no-underline
+												hover:no-underline
+											"
+											href={`/games/${game.id}`}
+										>
+											<Card className="h-full" interactive>
+												<CardContent className="
+													flex h-full flex-col p-3
+													sm:p-3.5
+												"
+												>
+													<div className="flex items-start justify-between gap-2">
 														<GameIcon
+															className="
+																size-12
+																sm:size-13
+															"
 															alt={game.name}
-															className="size-13"
 															src={game.iconUrl}
 														/>
-													</a>
 
-													<div className="flex flex-col items-end gap-1.5">
-														<div className="flex items-center gap-1.5">
-															{game.isNew && (
-																<Badge className="font-pixel-en text-[10px]" variant="sky">
-																	NEW
-																</Badge>
-															)}
-															<Badge
-																className={game.releaseYear === '即将发售' ? 'font-pixel text-[11px]' : 'font-pixel-en text-[11px]'}
-																variant={game.accent}
-															>
-																{game.releaseYear}
-															</Badge>
+														<div className="flex flex-col items-end gap-1">
+															{game.releaseYear === '即将发售'
+																? (
+																		<Badge className="px-1.5 py-0.5 text-[10px]" variant="amber">
+																			即将发售
+																		</Badge>
+																	)
+																: (
+																		<span className="font-pixel-en text-[11px] leading-none text-kairo-ink-muted">
+																			{game.releaseYear}
+																		</span>
+																	)}
+
+															{game.hasCombos
+																? (
+																		<Badge className="px-1.5 py-0.5 text-[10px]" variant={game.accent}>
+																			◎
+																			{' '}
+																			{game.comboCount}
+																		</Badge>
+																	)
+																: game.isNew
+																	? (
+																			<Badge className="px-1.5 py-0.5 font-pixel-en text-[9px]" variant="sky">
+																				NEW
+																			</Badge>
+																		)
+																	: game.catalogItemCount > 0
+																		? (
+																				<Badge className="px-1.5 py-0.5 text-[10px]" variant="default">
+																					{game.catalogItemCount}
+																					{' 词条'}
+																				</Badge>
+																			)
+																		: null}
 														</div>
-														<span className="font-pixel-en text-[11px] leading-none text-kairo-ink-muted">
-															{game.releaseMonth}
-														</span>
 													</div>
-												</div>
 
-												<div className="mt-3 min-w-0 flex-1 space-y-0.5">
-													<h3 className="truncate text-[15px] font-semibold text-kairo-ink">
-														<a
-															className="
-																text-kairo-ink no-underline transition-colors
-																group-hover:text-kairo-amber-deep
-																hover:no-underline
-															"
-															href={`/games/${game.id}`}
+													<div className="mt-2.5 min-w-0 flex-1 space-y-0.5">
+														<h3 className="
+															line-clamp-2 text-[13.5px]/snug font-semibold text-kairo-ink transition-colors
+															group-hover:text-kairo-amber-deep
+															sm:text-[14.5px]
+														"
 														>
 															{game.name}
-														</a>
-													</h3>
-													{game.jaName && (
-														<p className="truncate text-xs text-kairo-ink-muted">{game.jaName}</p>
-													)}
-												</div>
+														</h3>
+														{game.jaName && (
+															<p className="truncate text-[11px] text-kairo-ink-muted">
+																{game.jaName}
+															</p>
+														)}
+													</div>
 
-												<div className="mt-3 flex flex-wrap items-center gap-x-1.5 gap-y-2">
-													{game.platforms.map(platform => (
-														<Badge
-															className={platform === 'mobile-jp'
-																? 'px-1.5 py-0.5 font-pixel text-[11px]'
-																: 'px-1.5 py-0.5 font-pixel-en text-[10px]'}
-															key={platform}
-															variant="default"
-														>
-															<PlatformIcon className="size-3 shrink-0" platform={platform} />
-															<span>{PLATFORM_LABELS[platform]}</span>
-														</Badge>
-													))}
-												</div>
-											</CardContent>
+													<div className="mt-3 flex items-center justify-between gap-2 border-t border-kairo-border-hairline/70 pt-2.5">
+														<div className="flex min-w-0 items-center gap-1.5">
+															{shownPlatforms.map(platform => (
+																<span
+																	className="inline-flex shrink-0"
+																	key={platform}
+																	title={PLATFORM_LABELS[platform]}
+																>
+																	<PlatformIcon className="size-3.5" platform={platform} />
+																</span>
+															))}
+															{hiddenPlatformCount > 0 && (
+																<span className="font-pixel-en text-[10px] leading-none text-kairo-ink-muted">
+																	+
+																	{hiddenPlatformCount}
+																</span>
+															)}
+														</div>
 
-											<CardFooter className="text-xs">
-												<span className="font-pixel text-xs text-kairo-ink-muted">
-													{game.catalogItemCount > 0
-														? `词条 ${game.catalogItemCount}`
-														: game.tags.slice(0, 2).map(tag => formatTag(tag)).join(' · ')}
-												</span>
-
-												<div className="flex items-center gap-2">
-													{game.hasCombos && (
-														<a
-															className="
-																no-underline
-																hover:no-underline
+														{primaryTag && (
+															<span className="
+																hidden truncate font-pixel text-[10px] text-kairo-ink-muted
+																sm:inline
 															"
-															href={`/games/${game.id}/combos`}
-														>
-															<Badge variant={game.accent}>
-																◎
-																{' '}
-																{game.comboTitle ?? '相性'}
-																{' '}
-																{game.comboCount}
-															</Badge>
-														</a>
-													)}
-													<a
-														className="
-															inline-flex items-center text-kairo-ink-muted no-underline transition-colors
-															hover:text-kairo-amber-deep hover:no-underline
-														"
-														aria-label={`查看 ${game.name}`}
-														href={`/games/${game.id}`}
-													>
-														<PixelArrowUpRightIcon className="size-3.5" />
-													</a>
-												</div>
-											</CardFooter>
-										</Card>
+															>
+																{formatTag(primaryTag)}
+															</span>
+														)}
+													</div>
+												</CardContent>
+											</Card>
+										</a>
 									</li>
-								))}
-							</ul>
-						)}
+								)
+							})}
+						</ul>
+					)}
 
-			{/* Clean Kairo-UI Pagination + Show All toggle for large catalogs */}
+			{/* Responsive Pagination + Show All toggle */}
 			{filteredGames.length > PAGE_SIZE && (
 				<div className="flex flex-wrap items-center justify-between gap-3 pt-2">
 					{!showAll
@@ -696,8 +682,22 @@ export function GameExplorer({ games, yearRange }: GameExplorerProps) {
 											</Button>
 										</PaginationItem>
 
+										<PaginationItem className="sm:hidden">
+											<span className="px-2 font-pixel-en text-xs text-kairo-ink-muted">
+												{safePage}
+												{' / '}
+												{totalPages}
+											</span>
+										</PaginationItem>
+
 										{Array.from({ length: totalPages }, (_, index) => index + 1).map(pageNumber => (
-											<PaginationItem key={pageNumber}>
+											<PaginationItem
+												className="
+													hidden
+													sm:inline-flex
+												"
+												key={pageNumber}
+											>
 												<Button
 													className="min-w-8 font-pixel-en text-[11px]"
 													onClick={() => goToPage(pageNumber)}
