@@ -4,33 +4,32 @@
 
 ---
 
-## 一、站点主体视觉原则（极简编排 + 克制像素点缀）
+## 一、站点主体视觉原则（日系精装图鉴手册 · Warm Collectible Field Guide）
 
-我们在早期迭代中尝试过「复古暖纸风」「开罗官网晴空蓝风」与「全套游戏内窗口 HUD 拟物风」，最终得出的核心判断是：
+在经历早期「纯白极简博客布局（768px）」「开罗官网晴空蓝风」与「拟物 HUD 窗口风」三轮方案对比后，我们最终确立了适配中文游戏百科与高频查表体验的 **方案 A · 日系精装图鉴手册（Warm Collectible Field Guide）**：
 
-- **百科的核心体验是长期阅读与高频查表**，整站套用厚重游戏边框、拟物按钮和彩色渐变容易视觉过载。
-- 因此网站主体参考个人项目 **`imi`** 的极简现代编排语言，仅在**关键微处**用像素字体与开罗风原创插图点题。
+- **画幅与层级**：全站采用百科图鉴画幅（`max-w-5xl` / `1024px`），顶栏为 `56px` **零 Tab 磨砂吸顶导航**（仅品牌字标与 `⌘K` 全局命令搜索），避免与单作品页子 Tab 产生双排竞争；页脚收敛为单行轻量风格（声明与四层许可收纳至 `/about`）；单作品空间（`/games/[game]/*`）共享全宽**作品主题色联动页头**与「共通骨架 + 作品声明式特色 Tab」。
+- **精简优雅、带一点可爱的克制气质**：大幅删减说明型废话与营销文案；首页将「时间线 / 卡片墙 / 可折叠轻筛选」统一收敛至左 8 栏 `全部作品`，右 4 栏融合「资讯与更新」（内置 `全部 / 资讯` 切换，保留 `/news` 归档与正文页）；各作品的特色查表入口与攻略均归属在各自作品空间内。
 
 ### 1. 基础色彩与表面（OKLCH）
 定义于 [apps/web/src/styles/global.css](../apps/web/src/styles/global.css)：
-- **背景与文字**：纯白画布 `--background: oklch(1 0 0)`，深炭主字 `--foreground: oklch(0.17 0.003 260)`，柔和副字 `--muted-foreground: oklch(0.45 0.004 260)`。
-- **线条与层级**：8% 低对比细线 `--border: rgb(0 0 0 / 0.08)`，4% 轻灰底 `--muted: rgb(0 0 0 / 0.04)`。
-- **暖琥珀高亮系统**：
-  - `--highlight-soft: oklch(0.855 0.082 74)`（边框悬停、胶囊下划线、微光晕）
-  - `--highlight-brand: oklch(0.67 0.145 55)`（品牌点缀圆点）
-  - `--highlight-text: oklch(0.51 0.128 48)`（可访问的链接与激活文字色）
-- **唯二阴影**：
-  - `shadow-halo`：1–2px 暖琥珀微光晕，不做重投影或立体游戏厚边。
+- **暖图鉴纸底 + 纯白精装卡片**：画布 `--background: oklch(0.984 0.006 84)`（`#FAF8F3` 暖纸底），卡片 `--popover: oklch(1 0 0)`（纯白底），深暖棕主字 `--foreground: oklch(0.215 0.014 55)`（`#1F1914`），柔和暖灰副字 `--muted-foreground: oklch(0.495 0.02 65)`。
+- **微点阵与暖色细线**：10% 暖棕低对比细线 `--border: rgb(60 44 24 / 0.1)`，次级标签暖浅底 `--surface: oklch(0.958 0.011 82)`（`#F5F1E8`）；18px 极淡暖点阵 `dot-grid-warm` 仅用于首页刊头抬头。
+- **暖琥珀主高亮 + 作品主题色联动**：
+  - 全站默认暖琥珀高亮（`--highlight-soft` / `--highlight-brand` / `--highlight-text`）。
+  - 单作品页（`/games/[game]` 与 `/games/[game]/combos`）依据 `game.accent`（`amber` / `rose` / `sky` / `emerald` / `violet`）在页头渐变、年份戳、子标签下划线与相性反查激活芯片上自动联动。
+- **克制卡片投影**：
+  - `field-card` / `field-card-hover`：轻盈的暖色纸张微投影与悬停琥珀细边，不做厚重游戏黑边。
   - `shadow-image-edge`：1px 极细外轮廓 + 微光晕，用于承载真实 App Store 游戏图标。
 
-### 2. 字体分工
-- **正文 / 标题 / 表格**：干净现代无衬线体（`font-sans`），标题保持 `font-medium` / `font-semibold` 克制字重。
-- **日期 / 编号 / 统计**：等宽字体 + `tabular-nums`（`font-mono`）。
-- **像素字体**（`Fusion Pixel 12px Proportional SC` + `Silkscreen`，SIL OFL 1.1）：**严格限定于小面积点缀**，如页眉副标、页首小眉标、`◎ 杰作` / `○ 不错` 评级徽章、`NEW` 标记与统计数字。
+### 2. 字体分工与像素字体渲染规范
+- **正文 / 作品名 / 表格 / 输入框**：干净现代无衬线体（`font-sans`），保证长期阅读与查表清晰度。
+- **像素装饰字体**（`@fontsource/fusion-pixel-12px-proportional-sc/400.css` + `@fontsource/silkscreen/400.css`，SIL OFL 1.1）：用于品牌字标、栏目眉标与标题、编年大年份戳（`2026` / `2020` / `2010`）、统计数字、分类/评级/验证徽章（`◎ 杰作` / `○ 不错` / `NEW` / `词条` / `相性` / `攻略` / `动态` / `○ 待核对`）及作品页内子标签。
+- **零假粗体锐利约束**：由于 `Fusion Pixel 12px SC` 仅提供 `400` 单字重，全站统一仅加载 `Silkscreen 400` 并通过 CSS 强制 `:is(.font-pixel, .font-pixel-en) { font-weight: 400; font-synthesis: none; -webkit-font-smoothing: none; }`，严禁对像素字体施加 `font-bold`，统一通过像素友好字号（`12px` / `18px` / `24px`）建立清晰且中英文粗细一致的视觉层级。
 
 ### 3. 图标与交互约束
 - **游戏图标**：一律采用 `packages/data/games/<id>/icon.jpg` 中的真实 App Store 官方图标，以 `rounded-xl shadow-image-edge` 呈现，不用自绘简易图标替代作品本身。
-- **全局搜索**：统一收口至顶栏触发的 `cmdk` 命令面板（`⌘K` / `/`），不在首页主体放置冗余内联搜索框。
+- **全局搜索**：统一收口至吸顶栏触发的 `cmdk` 命令面板（`⌘K` / `/`），不在首页主体放置冗余内联搜索框。
 
 ---
 

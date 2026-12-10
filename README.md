@@ -2,7 +2,7 @@
 
 一个持续更新、数据结构化、查询友好的中文开罗游戏（Kairosoft）百科。
 
-🌐 https://kairopedia.com （建设中）
+🌐 百科主站：https://kairopedia.com ｜ Kairo-UI 设计系统与文档站：https://ui.kairopedia.com （建设中）
 
 ## 仓库结构与分目录许可证
 
@@ -10,7 +10,9 @@
 
 | 目录 | 内容 | 许可证 |
 |---|---|---|
-| `apps/web`（及仓库根目录） | Astro 7 + React 19 网站应用、`cmdk` 命令检索、相性反查与极简 UI | [AGPL-3.0](LICENSE) |
+| `apps/web`（及仓库根目录） | Astro 7 + React 19 百科主站（`kairopedia.com`）、`cmdk` 命令检索与静态图鉴 | [AGPL-3.0](LICENSE) |
+| `apps/ui` | `@kairopedia/ui-docs`：Kairo-UI 独立设计系统与组件文档站（`ui.kairopedia.com`） | [MIT](apps/ui/LICENSE) |
+| `packages/ui` | `@kairopedia/ui`（**Kairo-UI**）：基于 Base UI + Tailwind v4 的精致像素风 React 组件 SDK | [MIT](packages/ui/LICENSE) |
 | `packages/schema` | `@kairopedia/schema`：Zod v4 数据模型与 JSON Schema 导出 | [MIT](packages/schema/LICENSE) |
 | `packages/data` | `@kairopedia/data`：结构化游戏数据（JSON）与官方 App Store 图标 | [CC BY-SA 4.0](packages/data/LICENSE) |
 | `content/guides` | 原创攻略、新手指南与版本资讯（MDX） | [CC BY-NC-SA 4.0](content/guides/LICENSE) |
@@ -18,6 +20,8 @@
 
 ## 项目文档
 
+- [Kairo-UI 设计系统规范（DESIGN.md）](packages/ui/DESIGN.md) — 像素几何、暖纸/可可棕色彩语义、单字重字体、`steps()` 动效与 Base UI SDK 规范
+- [产品需求文档（PRD）](docs/prd.md) — 产品定位、以作品为中心的信息架构（IA）、页面规格与规模演进设计
 - [阶段进展与路线图](docs/roadmap.md) — 已完成里程碑、像素专项阶段进展与后续规划
 - [开罗像素 1:1 复刻研究与强化手册](docs/pixel-art-study.md) — 11 款原作样本测绘、8 组 1:1 复刻验证、v2 引擎结构规范与下一轮强化清单
 - [视觉设计与开罗像素插画规范](docs/design-system.md) — 参考 `imi` 的极简设计体系与站内像素插图清单
