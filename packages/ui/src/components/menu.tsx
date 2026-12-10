@@ -52,8 +52,8 @@ export function MenuItem({
 		<BaseMenu.Item
 			className={cn(
 				`
-					flex cursor-pointer items-center justify-between gap-2 px-2.5 py-1.5 font-pixel text-xs outline-none
-					select-none
+					flex cursor-pointer items-center justify-between gap-2 rounded-[4px] px-2.5 py-1.5 font-pixel text-xs
+					outline-none select-none
 					data-disabled:pointer-events-none data-disabled:opacity-45
 				`,
 				variant === 'destructive'
@@ -79,8 +79,8 @@ export function MenuCheckboxItem({ children, className, ...props }: BaseMenu.Che
 		<BaseMenu.CheckboxItem
 			className={cn(
 				`
-					flex cursor-pointer items-center justify-between gap-2 px-2.5 py-1.5 font-pixel text-xs text-kairo-ink
-					outline-none select-none
+					flex cursor-pointer items-center justify-between gap-2 rounded-[4px] px-2.5 py-1.5 font-pixel text-xs
+					text-kairo-ink outline-none select-none
 					data-disabled:pointer-events-none data-disabled:opacity-45
 					data-highlighted:bg-kairo-amber-soft data-highlighted:text-kairo-amber-ink
 				`,
@@ -89,7 +89,7 @@ export function MenuCheckboxItem({ children, className, ...props }: BaseMenu.Che
 			data-slot="menu-checkbox-item"
 			{...props}
 		>
-			<span>{children}</span>
+			<span className="inline-flex min-w-0 items-center gap-2">{children}</span>
 			<BaseMenu.CheckboxItemIndicator
 				className="shrink-0 text-kairo-amber-deep"
 				data-slot="menu-checkbox-indicator"
@@ -105,8 +105,8 @@ export function MenuRadioItem({ children, className, ...props }: BaseMenu.RadioI
 		<BaseMenu.RadioItem
 			className={cn(
 				`
-					flex cursor-pointer items-center justify-between gap-2 px-2.5 py-1.5 font-pixel text-xs text-kairo-ink
-					outline-none select-none
+					flex cursor-pointer items-center justify-between gap-2 rounded-[4px] px-2.5 py-1.5 font-pixel text-xs
+					text-kairo-ink outline-none select-none
 					data-disabled:pointer-events-none data-disabled:opacity-45
 					data-highlighted:bg-kairo-amber-soft data-highlighted:text-kairo-amber-ink
 				`,
@@ -115,7 +115,7 @@ export function MenuRadioItem({ children, className, ...props }: BaseMenu.RadioI
 			data-slot="menu-radio-item"
 			{...props}
 		>
-			<span>{children}</span>
+			<span className="inline-flex min-w-0 items-center gap-2">{children}</span>
 			<BaseMenu.RadioItemIndicator
 				className="inline-block size-2 shrink-0 bg-kairo-amber-deep"
 				data-slot="menu-radio-indicator"
@@ -129,8 +129,8 @@ export function MenuSubTrigger({ children, className, ...props }: BaseMenu.Subme
 		<BaseMenu.SubmenuTrigger
 			className={cn(
 				`
-					flex cursor-pointer items-center justify-between gap-2 px-2.5 py-1.5 font-pixel text-xs text-kairo-ink
-					outline-none select-none
+					flex cursor-pointer items-center justify-between gap-2 rounded-[4px] px-2.5 py-1.5 font-pixel text-xs
+					text-kairo-ink outline-none select-none
 					data-highlighted:bg-kairo-amber-soft data-highlighted:text-kairo-amber-ink
 				`,
 				className,
@@ -138,7 +138,7 @@ export function MenuSubTrigger({ children, className, ...props }: BaseMenu.Subme
 			data-slot="menu-sub-trigger"
 			{...props}
 		>
-			<span>{children}</span>
+			<span className="inline-flex min-w-0 items-center gap-2">{children}</span>
 			<PixelChevronRightIcon className="size-3.5 shrink-0 text-kairo-ink-muted" />
 		</BaseMenu.SubmenuTrigger>
 	)

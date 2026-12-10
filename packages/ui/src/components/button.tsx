@@ -33,7 +33,7 @@ export const buttonVariants = cva(
 					hover:bg-kairo-danger-deep
 				`,
 				emerald: `
-					pixel-btn bg-kairo-emerald text-kairo-ink
+					pixel-btn bg-kairo-emerald text-kairo-on-accent
 					hover:bg-emerald-300
 				`,
 				ghost: `
@@ -49,7 +49,7 @@ export const buttonVariants = cva(
 					hover:bg-kairo-surface/45
 				`,
 				primary: `
-					pixel-btn bg-kairo-amber text-kairo-amber-ink
+					pixel-btn bg-kairo-amber text-kairo-on-accent
 					hover:bg-amber-400
 				`,
 				rose: `
@@ -61,7 +61,7 @@ export const buttonVariants = cva(
 					hover:bg-kairo-surface-deep
 				`,
 				sky: `
-					pixel-btn bg-kairo-sky text-kairo-ink
+					pixel-btn bg-kairo-sky text-kairo-on-accent
 					hover:bg-sky-300
 				`,
 				violet: `

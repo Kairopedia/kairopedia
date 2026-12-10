@@ -188,6 +188,30 @@ export function PixelDotsHorizontalIcon(props: PixelIconProps) {
 	)
 }
 
+export function PixelSunIcon(props: PixelIconProps) {
+	return (
+		<svg {...baseProps(props)}>
+			<path d="M7 1h2v2H7zM7 13h2v2H7zM1 7h2v2H1zM13 7h2v2h-2zM3 3h2v2H3zM11 3h2v2h-2zM3 11h2v2H3zM11 11h2v2h-2zM6 5h4v1H6zM5 6h6v4H5zM6 10h4v1H6z" />
+		</svg>
+	)
+}
+
+export function PixelMoonIcon(props: PixelIconProps) {
+	return (
+		<svg {...baseProps(props)}>
+			<path d="M6 2h4v1H6zM4 3h4v1H4zM3 4h3v1H3zM2 5h3v2H2zM2 7h3v3H2zM3 10h4v1H3zM4 11h7v1H4zM10 10h3v1h-3zM11 9h2v1h-2zM5 12h7v1H5zM6 13h5v1H6z" />
+		</svg>
+	)
+}
+
+export function PixelMonitorIcon(props: PixelIconProps) {
+	return (
+		<svg {...baseProps(props)}>
+			<path d="M2 2h12v1H2zM2 3h1v7H2zM13 3h1v7h-1zM2 10h12v1H2zM7 11h2v2H7zM5 13h6v1H5z" />
+		</svg>
+	)
+}
+
 /* -------------------------------------------------------------------------- */
 /* Platform Pixel Icons (16x16 integer grid, shapeRendering="crispEdges")     */
 /* -------------------------------------------------------------------------- */
@@ -302,6 +326,19 @@ export const PLATFORM_BRAND_COLORS: Record<PlatformIconKey, string> = {
 	'xbox': '#107C10',
 }
 
+const PLATFORM_BRAND_COLOR_VARS: Record<PlatformIconKey, string> = {
+	'android': 'var(--kairo-platform-android, #34A853)',
+	'ios': 'var(--kairo-platform-ios, #3A3532)',
+	'mobile-jp': 'var(--kairo-platform-mobile-jp, #C26D1F)',
+	'pc': 'var(--kairo-platform-pc, #4B5D73)',
+	'ps4': 'var(--kairo-platform-ps4, #0055C4)',
+	'steam': 'var(--kairo-platform-steam, #1F3A52)',
+	'switch': 'var(--kairo-platform-switch, #E60012)',
+	'switch2': 'var(--kairo-platform-switch2, #E60012)',
+	'web': 'var(--kairo-platform-web, #0284C7)',
+	'xbox': 'var(--kairo-platform-xbox, #107C10)',
+}
+
 const PLATFORM_ICON_MAP = {
 	'android': PixelAndroidIcon,
 	'ios': PixelIosIcon,
@@ -318,7 +355,7 @@ const PLATFORM_ICON_MAP = {
 export function PlatformIcon({ platform, style, tone = 'brand', ...props }: PlatformIconProps) {
 	const Icon = PLATFORM_ICON_MAP[platform]
 	const resolvedStyle = tone === 'brand'
-		? { color: PLATFORM_BRAND_COLORS[platform], ...style }
+		? { color: PLATFORM_BRAND_COLOR_VARS[platform], ...style }
 		: style
 	return <Icon style={resolvedStyle} {...props} />
 }

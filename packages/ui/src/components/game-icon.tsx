@@ -36,7 +36,7 @@ export function GameIcon({
 	return (
 		<img
 			className={cn(
-				'shrink-0 rounded-xl shadow-[0_2px_0_0_rgb(68_50_28/0.07)] ring-1 ring-kairo-ink/10',
+				'shrink-0 rounded-xl shadow-[0_2px_0_0_var(--kairo-ledge)] ring-1 ring-kairo-ink/10',
 				isPixelSprite
 					? 'bg-kairo-surface/85 object-contain p-1.5 pixel-art'
 					: 'bg-kairo-paper object-cover',

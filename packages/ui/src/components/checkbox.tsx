@@ -9,11 +9,11 @@ export function Checkbox({ className, ...props }: BaseCheckbox.Root.Props) {
 		<BaseCheckbox.Root
 			className={cn(
 				`
-					peer inline-flex size-5 shrink-0 cursor-pointer items-center justify-center pixel-well bg-kairo-paper text-kairo-amber-ink
+					peer inline-flex size-5 shrink-0 cursor-pointer items-center justify-center pixel-well bg-kairo-paper text-kairo-on-accent
 					focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-kairo-amber-deep
 					disabled:cursor-not-allowed disabled:opacity-50
 					data-checked:bg-kairo-amber
-					data-indeterminate:bg-kairo-amber-soft
+					data-indeterminate:bg-kairo-amber-soft data-indeterminate:text-kairo-amber-ink
 				`,
 				className,
 			)}

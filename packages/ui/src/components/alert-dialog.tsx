@@ -12,7 +12,7 @@ export function AlertDialogPopup({ className, ...props }: BaseAlertDialog.Popup.
 	return (
 		<BaseAlertDialog.Portal>
 			<BaseAlertDialog.Backdrop
-				className="fixed inset-0 z-50 bg-kairo-ink/25 backdrop-blur-[2px]"
+				className="fixed inset-0 z-50 bg-kairo-backdrop backdrop-blur-[2px]"
 				data-slot="alert-dialog-backdrop"
 			/>
 			<BaseAlertDialog.Popup

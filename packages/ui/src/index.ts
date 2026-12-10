@@ -231,6 +231,8 @@ export {
 } from './components/tabs'
 export type { TabsListProps, TabsTabProps } from './components/tabs'
 export { Textarea } from './components/textarea'
+export { ThemeToggle } from './components/theme-toggle'
+export type { ThemeToggleProps } from './components/theme-toggle'
 export {
 	Timeline,
 	TimelineContent,
@@ -251,3 +253,16 @@ export {
 } from './components/tooltip'
 export * from './icons'
 export { cn } from './lib/cn'
+export {
+	applyThemePreference,
+	getStoredThemePreference,
+	getSystemTheme,
+	isThemePreference,
+	KAIRO_THEME_CHANGE_EVENT,
+	KAIRO_THEME_INIT_SCRIPT,
+	KAIRO_THEME_STORAGE_KEY,
+	resolveTheme,
+	setThemePreference,
+	subscribeThemePreference,
+} from './lib/theme'
+export type { ResolvedTheme, ThemePreference } from './lib/theme'

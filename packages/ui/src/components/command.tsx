@@ -35,7 +35,7 @@ export function CommandDialog({
 		<BaseDialog.Root {...props}>
 			<BaseDialog.Portal>
 				<BaseDialog.Backdrop
-					className="fixed inset-0 z-50 bg-kairo-ink/25 backdrop-blur-[2px]"
+					className="fixed inset-0 z-50 bg-kairo-backdrop backdrop-blur-[2px]"
 					data-slot="command-dialog-backdrop"
 				/>
 				<BaseDialog.Popup

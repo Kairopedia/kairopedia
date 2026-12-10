@@ -24,17 +24,18 @@
 所有颜色定义于 [src/styles/theme.css](src/styles/theme.css)，并通过 `@theme inline` 映射为 Tailwind CSS v4 语义颜色类。
 
 ### 2.1 Surface & Hairlines（画布、纸面与三级边框）
-| Token | Value | Tailwind Class | 用途 |
-|---|---|---|---|
-| `--kairo-canvas` | `#FAF8F3` | `bg-kairo-canvas` | 整站暖纸画布底色 |
-| `--kairo-paper` | `#FFFFFF` | `bg-kairo-paper` | 默认卡片、输入框、表格与浮层表面 |
-| `--kairo-surface` | `#F4EFE4` | `bg-kairo-surface` | 无框次级标签、表头、按键底色、代码片段 |
-| `--kairo-surface-deep` | `#EAE1CF` | `bg-kairo-surface-deep` | 进度空轨、滑块底轨、骨架屏底色 |
-| `--kairo-border-hairline` | `#E4DAC7` | `border-kairo-border-hairline` | **默认结构边框**（卡片、输入框、表格、分隔线） |
-| `--kairo-border-soft` | `#CBBCA3` | `border-kairo-border-soft` | 浮层边框、次级强化分割线 |
-| `--kairo-border-accent` | `#E5B769` | `border-kairo-border-accent` | 悬停态与交互激活暖琥珀细边 |
-| `--kairo-ink` | `#2C2119` | `text-kairo-ink` | 主文字色、分段选中态与显式 `pixel-frame` 外框 |
-| `--kairo-ink-muted` | `#766658` | `text-kairo-ink-muted` | 副标题、说明文本与次级图标 |
+| Token | Light | Dark | Tailwind Class | 用途 |
+|---|---|---|---|---|
+| `--kairo-canvas` | `#FAF8F3` | `#1A1512` | `bg-kairo-canvas` | 整站暖纸 / 暖可可画布底色 |
+| `--kairo-paper` | `#FFFFFF` | `#241E19` | `bg-kairo-paper` | 默认卡片、输入框、表格与浮层表面 |
+| `--kairo-surface` | `#F4EFE4` | `#2E2620` | `bg-kairo-surface` | 无框次级标签、表头、按键底色、代码片段 |
+| `--kairo-surface-deep` | `#EAE1CF` | `#3A3028` | `bg-kairo-surface-deep` | 进度空轨、滑块底轨、骨架屏底色 |
+| `--kairo-border-hairline` | `#E4DAC7` | `#3D332A` | `border-kairo-border-hairline` | **默认结构边框**（卡片、输入框、表格、分隔线） |
+| `--kairo-border-soft` | `#CBBCA3` | `#57493C` | `border-kairo-border-soft` | 浮层边框、次级强化分割线 |
+| `--kairo-border-accent` | `#E5B769` | `#C98A2E` | `border-kairo-border-accent` | 悬停态与交互激活暖琥珀细边 |
+| `--kairo-ink` | `#2C2119` | `#F3EADC` | `text-kairo-ink` | 主文字色、分段选中态与显式 `pixel-frame` 外框 |
+| `--kairo-ink-muted` | `#766658` | `#B1A18F` | `text-kairo-ink-muted` | 副标题、说明文本与次级图标 |
+| `--kairo-on-accent` | `#2C2119` | `#2C2119` | `text-kairo-on-accent` | 高亮暖色实心底（`amber` / `sky` / `emerald`）上的恒定深可可文字色 |
 
 ### 2.2 Kairosoft Semantic Accents（主题与状态强调色）
 | 语义 | 主色 Token | 浅底 Token | 深字 Token | 典型场景 |
@@ -47,7 +48,8 @@
 | **Danger（警示 / 危险）** | `--kairo-danger` (`#EF4444`) | `--kairo-danger-soft` (`#FEE2E2`) | `--kairo-danger-deep` (`#B91C1C`) | 删除操作、错误提示 |
 
 ### 2.3 Contrast & Pairing Rules（对比度约束）
-- 亮琥珀底（`bg-kairo-amber`）必须搭配深棕字 `text-kairo-amber-ink`（`#451A03`），**严禁配纯白字**。
+- 亮琥珀 / 晴空 / 草绿实心按钮底（`bg-kairo-amber` / `bg-kairo-sky` / `bg-kairo-emerald`）统一搭配恒定深可可字 `text-kairo-on-accent`（`#2C2119`），**严禁配纯白字**；浅琥珀柔底（`bg-kairo-amber-soft`）搭配随主题切换的 `text-kairo-amber-ink`。
+- 暗色模式通过 `html.dark` / `html[data-theme="dark"]` 激活，提供 `<ThemeToggle mode="menu" | "segmented" />` 与零闪烁首屏脚本 `KAIRO_THEME_INIT_SCRIPT`（支持 `light` / `dark` / `system` 三态持久化）。
 - 常规元数据徽章（如平台标签 `iOS / Switch`、作品标签）使用 `Badge variant="default"`（无边框暖浅底），严禁给满屏次级标签套深色粗外框。
 
 ---
@@ -92,7 +94,7 @@ Kairo-UI 通过声明式 `@utility` 类区隔「日常轻盈层」「交互触�
 ## 5. Motion, Iconography & SDK Architecture（动效、图标与封装规范）
 
 - **步进动效**：按钮按下 `60ms steps(2)` 下沉 `1px`；交互卡悬停 `80ms steps(2)` 抬升 `1px`；`Spinner` 使用 `0.8s steps(8)`，`Skeleton` 使用 `1s steps(2)`。
-- **像素图标（[src/icons.tsx](src/icons.tsx)）**：全部绘制于 `16×16` 整数像素网格（`shapeRendering="crispEdges"`），包含 21 枚基础 UI 图标与 10 枚游戏平台像素图标（`iOS` / `Android` / `Switch` / `Switch 2` / `Steam` / `PS4` / `Xbox` / `PC` / `日区功能机` / `Web`，统一通过 `<PlatformIcon platform="..." tone="brand" | "current" />` 映射，默认启用各平台官方品牌色，高亮底色按钮可切 `tone="current"` 继承文字色）；官方游戏图标通过 `GameIcon` 统一渲染为圆润微边（`rounded-xl ring-1 ring-kairo-ink/10`），不强切官方圆角（复古 `.gif` 精灵图自动启用 `object-contain pixel-art` 保留原像素比例）。
+- **像素图标（[src/icons.tsx](src/icons.tsx)）**：全部绘制于 `16×16` 整数像素网格（`shapeRendering="crispEdges"`），包含 24 枚基础 UI 图标（含日/月/系统主题图标）与 10 枚游戏平台像素图标（`iOS` / `Android` / `Switch` / `Switch 2` / `Steam` / `PS4` / `Xbox` / `PC` / `日区功能机` / `Web`，统一通过 `<PlatformIcon platform="..." tone="brand" | "current" />` 映射，默认通过 `--kairo-platform-*` CSS 变量在浅色/暗色下自动启用高辨识度平台品牌色，高亮底色按钮可切 `tone="current"` 继承文字色）；官方游戏图标通过 `GameIcon` 统一渲染为圆润微边（`rounded-xl ring-1 ring-kairo-ink/10`），不强切官方圆角（复古 `.gif` 精灵图自动启用 `object-contain pixel-art` 保留原像素比例）。
 - **UI SDK 隔离**：业务应用（`apps/web`、`apps/ui`）只从 `@kairopedia/ui` 导入组件与样式，不直接引用 `@base-ui/react` 或 `cmdk`，不另行维护第二套平行 UI 样式。
 
 ---

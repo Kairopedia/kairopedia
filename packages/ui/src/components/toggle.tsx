@@ -27,11 +27,11 @@ export const toggleVariants = cva(
 			variant: {
 				default: `
 					pixel-btn-subtle bg-kairo-paper text-kairo-ink
-					data-pressed:border-amber-500/40 data-pressed:bg-kairo-amber data-pressed:text-kairo-amber-ink
+					data-pressed:border-amber-500/40 data-pressed:bg-kairo-amber data-pressed:text-kairo-on-accent
 				`,
 				emerald: `
 					pixel-btn-subtle bg-kairo-paper text-kairo-ink
-					data-pressed:border-emerald-500/40 data-pressed:bg-kairo-emerald data-pressed:text-kairo-ink
+					data-pressed:border-emerald-500/40 data-pressed:bg-kairo-emerald data-pressed:text-kairo-on-accent
 				`,
 				flat: `
 					rounded-[4px] bg-transparent text-kairo-ink-muted
@@ -44,7 +44,7 @@ export const toggleVariants = cva(
 				`,
 				sky: `
 					pixel-btn-subtle bg-kairo-paper text-kairo-ink
-					data-pressed:border-sky-500/40 data-pressed:bg-kairo-sky data-pressed:text-kairo-ink
+					data-pressed:border-sky-500/40 data-pressed:bg-kairo-sky data-pressed:text-kairo-on-accent
 				`,
 				violet: `
 					pixel-btn-subtle bg-kairo-paper text-kairo-ink
