@@ -12,7 +12,6 @@ it('distinguishes all namesakes by a shared field without changing exact search 
 		id: `expand-${wins}`,
 		name: '总店扩张',
 		stats: { condition: `事件条件：赢得${wins}次大赛` },
-		verified: false,
 	}))
 	labelVariants({ rows, stats: [{ key: 'condition', label: '条件', suffix: '' }] })
 	assert.deepEqual(rows.map(row => row.variant), ['赢得2次大赛', '赢得20次大赛', '赢得36次大赛'])
@@ -24,7 +23,6 @@ it('keeps tab numbering when the only comparison field is missing for one peer',
 		id: String(index),
 		name,
 		stats: {},
-		verified: false,
 	}))
 	rows[0].category = '小型'
 	labelVariants({ rows, stats: [] })

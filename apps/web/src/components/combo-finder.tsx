@@ -1,7 +1,6 @@
 import type { AccentColor, ComboRating } from '@kairopedia/schema'
 import type { BadgeProps } from '@kairopedia/ui'
 
-import type { Evidence } from '@/components/entry-source'
 import type { CatalogIcon } from '@/lib/catalog-icon'
 import type { PageRows } from '@/lib/page-rows'
 
@@ -42,7 +41,6 @@ import {
 } from '@kairopedia/ui'
 import { Fragment, useLayoutEffect, useMemo, useRef, useState } from 'react'
 
-import { EntrySource } from '@/components/entry-source'
 import { isPairTable } from '@/lib/catalog-results'
 import { catalogSearch } from '@/lib/catalog-search'
 import { ACCENT_STYLE, COMBO_RATING_LABELS, COMBO_RATING_ORDER } from '@/lib/i18n'
@@ -73,7 +71,7 @@ function ElementLabel({ item }: { item: ComboItemRefView }) {
 	)
 }
 
-export interface ComboEntryView extends Evidence {
+export interface ComboEntryView {
 	bonus?: string
 	firstConnector?: string
 	id: string
@@ -300,8 +298,7 @@ interface ResultsProps {
 }
 
 /** One section per element of the grouping catalog, one line of partners per rating. */
-function PairSections({ activeVariant, combos, gameName, group, onSelect, partnerOrder, ratingLabels, selectedElementKey }: ResultsProps & {
-	gameName: string
+function PairSections({ activeVariant, combos, group, onSelect, partnerOrder, ratingLabels, selectedElementKey }: ResultsProps & {
 	group: ElementGroupView
 	partnerOrder: Map<string, number>
 }) {
@@ -401,7 +398,6 @@ function PairSections({ activeVariant, combos, gameName, group, onSelect, partne
 											</strong>
 											{combo.note}
 										</p>
-										<EntrySource entry={combo} gameName={gameName} label={label} />
 									</div>
 								)
 							})}
@@ -414,7 +410,7 @@ function PairSections({ activeVariant, combos, gameName, group, onSelect, partne
 }
 
 /** One row per combo, for combos that carry a name, an effect, or more than two members. */
-function ComboTable({ activeVariant, combos, gameName, onSelect, ratingLabels, selectedElementKey, showRating }: ResultsProps & { gameName: string, showRating: boolean }) {
+function ComboTable({ activeVariant, combos, onSelect, ratingLabels, selectedElementKey, showRating }: ResultsProps & { showRating: boolean }) {
 	return (
 		<Table className="max-sm:block">
 			<TableHeader className="max-sm:sr-only">
@@ -422,12 +418,11 @@ function ComboTable({ activeVariant, combos, gameName, onSelect, ratingLabels, s
 					<TableHead>组合要素</TableHead>
 					{showRating && <TableHead>分类</TableHead>}
 					<TableHead>效果说明</TableHead>
-					<TableHead className="w-12"><span className="sr-only">验证状态与纠错</span></TableHead>
 				</TableRow>
 			</TableHeader>
 			<TableBody className="max-sm:block">
 				{combos.map(combo => (
-					<TableRow className="max-sm:grid max-sm:grid-cols-[minmax(0,1fr)_auto_auto] max-sm:items-start max-sm:gap-y-2 max-sm:p-3.5" key={combo.id}>
+					<TableRow className="max-sm:grid max-sm:grid-cols-[minmax(0,1fr)_auto] max-sm:items-start max-sm:gap-y-2 max-sm:p-3.5" key={combo.id}>
 						<TableCell className={combo.name ? 'max-sm:contents' : 'max-sm:p-0'}>
 							{combo.name && (
 								<p className="
@@ -483,13 +478,6 @@ function ComboTable({ activeVariant, combos, gameName, onSelect, ratingLabels, s
 						>
 							{combo.bonus}
 							{combo.note && <p className="mt-1 max-w-prose text-xs/5 text-kairo-ink">{combo.note}</p>}
-						</TableCell>
-						<TableCell className="
-							px-2
-							max-sm:col-start-3 max-sm:row-start-1 max-sm:p-0
-						"
-						>
-							<EntrySource entry={combo} gameName={gameName} label={combo.name || combo.items.map(item => item.label).join(' + ')} />
 						</TableCell>
 					</TableRow>
 				))}
@@ -757,7 +745,6 @@ export function ComboFinder({ accent = 'amber', bonuses, catalogPath, combos: en
 							<PairSections
 								activeVariant={accentStyle.buttonVariant}
 								combos={filtered}
-								gameName={gameName}
 								group={activeGroup}
 								onSelect={selectElement}
 								partnerOrder={elementOrder}
@@ -771,7 +758,6 @@ export function ComboFinder({ accent = 'amber', bonuses, catalogPath, combos: en
 								<ComboTable
 									activeVariant={accentStyle.buttonVariant}
 									combos={page.visible}
-									gameName={gameName}
 									onSelect={selectElement}
 									ratingLabels={ratingLabels}
 									selectedElementKey={selectedElementKey}

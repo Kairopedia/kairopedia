@@ -819,7 +819,7 @@ function DocsInner() {
 							</EmptyIcon>
 							<EmptyTitle>暂未收录该作词条</EmptyTitle>
 							<EmptyDescription>
-								你可以切换其他筛选条件，或前往 GitHub 补充组合表。
+								试试其他筛选条件，或重置筛选查看全部组合。
 							</EmptyDescription>
 							<EmptyAction>
 								<Button size="sm" variant="primary">重置筛选</Button>

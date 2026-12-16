@@ -1,6 +1,5 @@
 import type { AccentColor, OtherName } from '@kairopedia/schema'
 
-import type { Evidence } from '@/components/entry-source'
 import type { CatalogIcon } from '@/lib/catalog-icon'
 import type { PageRows } from '@/lib/page-rows'
 import type { SourceSite } from '@/lib/source-sites'
@@ -33,7 +32,6 @@ import {
 import { useMemo, useState, useSyncExternalStore } from 'react'
 
 import { CatalogDetail, CatalogGallery, GroundSwitch } from '@/components/catalog-gallery'
-import { EntrySource } from '@/components/entry-source'
 import { SourceList } from '@/components/source-list'
 import { catalogSearch } from '@/lib/catalog-search'
 import { ACCENT_STYLE } from '@/lib/i18n'
@@ -48,7 +46,7 @@ export interface CatalogStatView {
 	suffix: string
 }
 
-export interface CatalogRowView extends Evidence {
+export interface CatalogRowView {
 	/** Names in the other languages, shown under the main name. */
 	altNames?: string
 	category?: string
@@ -372,7 +370,7 @@ export function CatalogTable({ accent = 'amber', comboLabel, gameName, groups: p
 			</Card>
 			{page.top}
 			{gallery && rows.length > 0 && <CatalogGallery accent={accent} group={group} onSelect={setSelected} rows={page.visible} showAltNames={showAltNames} showGround={showGround} sortKey={sort?.key} />}
-			{index >= 0 && <CatalogDetail accent={accent} comboLabel={comboLabel} gameName={gameName} group={group} groups={groups} index={index} onGroundChange={changeGround} onSelect={setSelected} rows={rows} showAltNames={showAltNames} showGround={showGround} />}
+			{index >= 0 && <CatalogDetail accent={accent} comboLabel={comboLabel} group={group} groups={groups} index={index} onGroundChange={changeGround} onSelect={setSelected} rows={rows} showAltNames={showAltNames} showGround={showGround} />}
 
 			{rows.length === 0
 				? (
@@ -492,7 +490,6 @@ export function CatalogTable({ accent = 'amber', comboLabel, gameName, groups: p
 														{row.category}
 													</span>
 												)}
-												<div className="-my-1 ml-auto"><EntrySource entry={row} gameName={gameName} label={`${group.typeLabel} · ${row.name}`} /></div>
 											</div>
 											{exact && row.stats.unlock && (
 												<p className="

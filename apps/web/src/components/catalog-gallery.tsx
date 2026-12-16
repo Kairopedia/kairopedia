@@ -21,7 +21,6 @@ import {
 } from '@kairopedia/ui'
 import { useMemo, useState } from 'react'
 
-import { EntrySource } from '@/components/entry-source'
 import { catalogRelations } from '@/lib/catalog-relations'
 import { catalogSearch } from '@/lib/catalog-search'
 import { ACCENT_STYLE } from '@/lib/i18n'
@@ -193,13 +192,12 @@ function RelatedEntries({ accent, items, onVisit, query, setQuery }: RelatedEntr
 
 interface DetailProps extends CatalogProps {
 	comboLabel: string
-	gameName: string
 	groups: CatalogGroupView[]
 	index: number
 	onGroundChange: (checked: boolean) => void
 }
 
-export function CatalogDetail({ accent, comboLabel, gameName, group: root, groups, index, onGroundChange, onSelect, rows, showAltNames, showGround }: DetailProps) {
+export function CatalogDetail({ accent, comboLabel, group: root, groups, index, onGroundChange, onSelect, rows, showAltNames, showGround }: DetailProps) {
 	const [original, setOriginal] = useState(false)
 	const [path, setPath] = useState<CatalogTarget[]>([])
 	const [queries, setQueries] = useState<Record<string, string | undefined>>({})
@@ -426,8 +424,11 @@ export function CatalogDetail({ accent, comboLabel, gameName, group: root, group
 						<PixelArrowRightIcon className="size-4" />
 					</a>
 				)}
-				<DialogFooter className="shrink-0 flex-nowrap justify-start gap-2 p-2">
-					<EntrySource entry={active} gameName={gameName} label={`${group.typeLabel} · ${active.name}`} />
+				<DialogFooter className="
+					shrink-0 flex-nowrap justify-start gap-2 p-2
+					empty:hidden
+				"
+				>
 					{path.length > 0 && (
 						<Button
 							onClick={() => {

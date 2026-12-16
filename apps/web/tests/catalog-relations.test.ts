@@ -10,7 +10,7 @@ function group(type: string, rows: CatalogRowView[]): CatalogGroupView {
 	return { categoryLabel: '', comboPath: '', rows, sources: [], stats: [], type, typeLabel: type }
 }
 
-const tree = { id: 'tree', name: '传说之树', source: 'test', stats: {}, unlock: '完成教师的研究', verified: false }
+const tree = { id: 'tree', name: '传说之树', stats: {}, unlock: '完成教师的研究' }
 
 it('resolves a sightseeing proposal by its client, not just its name', () => {
 	const discovery = { ...tree, name: '玛美利卡 100% · 网球场', stats: { proposal: '网球场（建筑师）' } }

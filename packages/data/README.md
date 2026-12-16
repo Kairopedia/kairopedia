@@ -56,7 +56,9 @@ packages/data/games/<game-id>/
 
 `pnpm --filter @kairopedia/web dev` 和 `build` 只复制当前图鉴仍收录的游戏包配图及其匹配场景。旧清单中的网页补图（含混合批次）、已删除的分类和词条及其场景会被跳过，不改动本机原图和清单。保留的 WebP 复核 SHA-256 后复制到 `apps/web/src/catalog-preview/`，由图鉴、反查和角色库共用同一张图，默认按原宽高的 2× 显示。更新清单后重新构建或重启开发服务。
 
-配图随正式构建发布，只用于识别词条和角色，`/about` 注明素材归 © Kairosoft 及相应权利方所有。店员、角色和顾客分类的配图同时进入页头和首页的随机角色。权利方要求撤下某款作品的素材时，删除该作的 `combo-icons/` 后重新部署。
+云端没有本机的游戏包和导入清单。更新配图时，先运行 `pnpm --filter @kairopedia/web sync:icons`，再用 `apps/web/src/catalog-preview/<game>/` 整目录替换 `apps/web/catalog-art/<game>/`，仅提交已核验的网页 WebP。没有本地清单的作品使用这份发布图，仍按当前图鉴分类和词条 ID 过滤。
+
+发布图只用于识别词条和角色，归 © Kairosoft 及相应权利方所有，不适用开放数据或代码许可。店员、角色和顾客分类的配图同时进入页头和首页的随机角色。撤下某款作品的素材时，同时移除该作的本地 `combo-icons/` 和 `apps/web/catalog-art/<game>/` 后重新部署。
 
 ## 生成补录清单
 

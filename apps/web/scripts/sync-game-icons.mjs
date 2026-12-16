@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto'
-import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync } from 'node:fs'
+import { copyFileSync, existsSync, globSync, mkdirSync, readdirSync, readFileSync, rmSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -40,6 +40,20 @@ for (const entry of readdirSync(gamesDir, { withFileTypes: true })) {
 
 	const meta = JSON.parse(readFileSync(metaPath, 'utf8'))
 	const manifest = path.join(gameDir, 'combo-icons/manifest.json')
+	const published = path.join(webDir, 'catalog-art', entry.name)
+	// Cloud builds have only the published WebPs. A local import replaces the whole game.
+	const catalogs = new Map()
+	if (existsSync(manifest) || existsSync(published)) {
+		for (const file of readdirSync(gameDir)) {
+			if (!file.endsWith('.json') || file === 'game.json' || file === 'combos.json') {
+				continue
+			}
+			const catalog = JSON.parse(readFileSync(path.join(gameDir, file), 'utf8'))
+			if (catalog.game === entry.name && meta.catalogTypes.includes(catalog.type)) {
+				catalogs.set(catalog.type, new Set(catalog.items.map(item => item.id)))
+			}
+		}
+	}
 	if (existsSync(manifest)) {
 		const { apkSha256, game, images, nspSha256, source: batch } = JSON.parse(readFileSync(manifest, 'utf8'))
 		if (game !== entry.name) {
@@ -50,17 +64,6 @@ for (const entry of readdirSync(gamesDir, { withFileTypes: true })) {
 		const nsp = filename && /^.+\.nsp$/i.test(batch) && validDigest(nspSha256)
 		if (!apk && !nsp && batch !== 'legacy-source') {
 			throw new Error(`Unsupported catalog batch: ${manifest}`)
-		}
-		// Catalog filenames can be plural. Match the declared type and the live item IDs.
-		const catalogs = new Map()
-		for (const file of readdirSync(gameDir)) {
-			if (!file.endsWith('.json') || file === 'game.json' || file === 'combos.json') {
-				continue
-			}
-			const catalog = JSON.parse(readFileSync(path.join(gameDir, file), 'utf8'))
-			if (catalog.game === game && meta.catalogTypes.includes(catalog.type)) {
-				catalogs.set(catalog.type, new Set(catalog.items.map(item => item.id)))
-			}
 		}
 		const sprites = new Map()
 		for (const { id, origin, sha256, source: provider, type } of images) {
@@ -119,6 +122,21 @@ for (const entry of readdirSync(gamesDir, { withFileTypes: true })) {
 			}
 		}
 	}
+	else if (existsSync(published)) {
+		for (const type of readdirSync(published)) {
+			const ids = catalogs.get(type === 'grounded' ? 'facility' : type)
+			if (!ids) {
+				continue
+			}
+			const dest = path.join(catalogDir, entry.name, type)
+			mkdirSync(dest, { recursive: true })
+			for (const file of readdirSync(path.join(published, type))) {
+				if (file.endsWith('.webp') && ids.has(path.basename(file, '.webp'))) {
+					copyFileSync(path.join(published, type, file), path.join(dest, file))
+				}
+			}
+		}
+	}
 	if (typeof meta.icon === 'string' && meta.icon) {
 		const srcPath = path.join(gameDir, meta.icon)
 		if (existsSync(srcPath)) {
@@ -156,4 +174,8 @@ for (const entry of readdirSync(gamesDir, { withFileTypes: true })) {
 			copyFileSync(srcPath, path.join(targetGameMediaDir, shot.file))
 		}
 	}
+}
+
+if (!globSync('*/*/*.webp', { cwd: catalogDir }).length) {
+	throw new Error('No catalog images to publish. Check apps/web/catalog-art and local game imports.')
 }

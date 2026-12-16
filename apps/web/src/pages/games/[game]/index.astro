@@ -3,11 +3,9 @@ import type { GetStaticPaths } from 'astro'
 
 import {
 	Badge,
-	buttonVariants,
 	Card,
 	CardContent,
 	Empty,
-	EmptyAction,
 	EmptyDescription,
 	EmptyTitle,
 	GameIcon,
@@ -297,38 +295,6 @@ const jsonLd = {
 				</section>
 			)}
 
-			{/* Contribution Callout: compact when official media exists, full Empty fallback otherwise */}
-			{!hasDetailedData && hasOfficialMedia && (
-				<Card>
-					<CardContent className="flex flex-wrap items-center justify-between gap-4">
-						<div class="flex min-w-0 items-center gap-3.5">
-							<img
-								alt=""
-								class="h-11 w-auto shrink-0 pixel-art"
-								height={44}
-								src="/pixel/kairo-game-corner.png"
-								width={66}
-							/>
-							<div class="min-w-0 space-y-0.5">
-								<p class="font-pixel text-sm text-kairo-ink">词条图鉴、相性表与攻略待补充</p>
-								<p class="text-xs text-kairo-ink-muted">
-									欢迎对照实机数据补充本作的设施/物品词条、相性组合或入门技巧。
-								</p>
-							</div>
-						</div>
-						<a
-							class={buttonVariants({ size: 'sm', variant: 'outline' })}
-							href={`${SITE.github}/tree/main/packages/data/games/${game.id}`}
-							rel="noreferrer"
-							target="_blank"
-						>
-							<span>参与补充数据</span>
-							<PixelArrowUpRightIcon className="size-3.5" />
-						</a>
-					</CardContent>
-				</Card>
-			)}
-
 			{!hasDetailedData && !hasOfficialMedia && (
 				<Empty>
 					<img
@@ -340,19 +306,8 @@ const jsonLd = {
 					/>
 					<EmptyTitle>基础档案已收录 · 详细词条与攻略整理中</EmptyTitle>
 					<EmptyDescription>
-						当前已整理本作中/日/英官方名、发售年表与题材档案；欢迎补充实测词条、相性表或入门攻略。
+						当前已整理本作中/日/英官方名、发售年表与题材档案。
 					</EmptyDescription>
-					<EmptyAction>
-						<a
-							class={buttonVariants({ size: 'sm', variant: 'primary' })}
-							href={`${SITE.github}/tree/main/packages/data/games/${game.id}`}
-							rel="noreferrer"
-							target="_blank"
-						>
-							<span>参与补充数据</span>
-							<PixelArrowUpRightIcon className="size-3.5" />
-						</a>
-					</EmptyAction>
 				</Empty>
 			)}
 

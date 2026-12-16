@@ -100,7 +100,6 @@ const groups: CatalogGroupView[] = game.catalogTypes.flatMap((type) => {
 					]),
 				),
 				...(item.unlock && { unlock: pickText(item.unlock) }),
-				verified: item.verified,
 			}
 		}),
 		sources: entrySourceSites(catalog.items),

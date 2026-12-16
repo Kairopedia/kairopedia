@@ -10,7 +10,6 @@ import {
 } from '@kairopedia/ui'
 
 import BaseLayout from '@/layouts/base-layout.astro'
-import { SITE } from '@/lib/site'
 
 const LICENSE_ROWS = [
 	{ label: '网站应用与工具源码（apps/web）', license: 'AGPL-3.0' },
@@ -83,27 +82,15 @@ const LICENSE_ROWS = [
 			</CardContent>
 
 			<CardFooter className="flex-wrap text-xs text-kairo-ink-muted">
-				<span>欢迎提交数据勘误、实测组合或原创攻略。</span>
-				<div class="flex flex-wrap items-center gap-2">
-					<a
-						class={buttonVariants({ size: 'sm', variant: 'outline' })}
-						href="https://ui.kairopedia.com"
-						rel="noreferrer"
-						target="_blank"
-					>
-						<span>Kairo-UI</span>
-						<PixelArrowUpRightIcon className="size-3.5" />
-					</a>
-					<a
-						class={buttonVariants({ size: 'sm', variant: 'primary' })}
-						href={SITE.github}
-						rel="noreferrer"
-						target="_blank"
-					>
-						<span>GitHub 仓库</span>
-						<PixelArrowUpRightIcon className="size-3.5" />
-					</a>
-				</div>
+				<a
+					class={buttonVariants({ size: 'sm', variant: 'outline' })}
+					href="https://ui.kairopedia.com"
+					rel="noreferrer"
+					target="_blank"
+				>
+					<span>Kairo-UI</span>
+					<PixelArrowUpRightIcon className="size-3.5" />
+				</a>
 			</CardFooter>
 		</Card>
 	</div>

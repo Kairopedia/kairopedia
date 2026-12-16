@@ -1,6 +1,5 @@
 export const SITE = {
 	description: 'Kairopedia 开罗游戏百科：持续更新、结构化、查询友好的中文开罗游戏攻略、组合表与全作品图鉴。',
-	github: 'https://github.com/Kairopedia/kairopedia',
 	name: 'Kairopedia',
 	title: 'Kairopedia 开罗游戏百科',
 	url: 'https://kairopedia.com',

@@ -7,8 +7,8 @@ import { entrySourceSites } from '@/lib/source-sites'
 
 it('preserves sparse rows and item order through hydration', () => {
 	const rows = [
-		{ bonus: 0, items: [3, 0, 3], verified: false },
-		{ items: [0, 1], note: '"A&B"\n中文', verified: true },
+		{ bonus: 0, items: [3, 0, 3] },
+		{ items: [0, 1], note: '"A&B"\n中文' },
 		{ stats: { cost: 0 } },
 	]
 	assert.deepEqual(unpackRows(packRows(rows)), rows)
