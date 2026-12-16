@@ -60,9 +60,12 @@ describe('validateGamesDir', () => {
 			const data = JSON.parse(await readFile(path.join(dir, file), 'utf8'))
 			const { topics } = gameBasicsSchema.parse(data)
 			expect(new Set(topics.map(topic => topic.title)).size, file).toBe(topics.length)
-			// Readers see the title; versions, data files and translation notes belong in `source`.
+			// Keep editorial citations in `source`, outside the reader-facing copy.
 			for (const { entries, title } of topics) {
 				expect(title, file).not.toMatch(/（[^）]*(?:Android|APK|Switch|版本|暂译|原表|ID|txt|\d\.\d+\.\d)/)
+				for (const { answer, question } of entries) {
+					expect(`${question} ${answer}`, file).not.toMatch(/\.txt\b|\.lproj\/|(?:Android|Switch)\s*(?:版游戏数据|(?:版\s*)?v?\d)/i)
+				}
 				for (const link of entries.flatMap(entry => entry.links ?? [])) {
 					const key = `${file}/${link.type}/${link.id}`
 					expect(bundle.catalogs[link.type]?.items.some(item => item.id === link.id), key).toBe(true)

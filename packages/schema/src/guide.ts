@@ -19,13 +19,14 @@ export const gameBasicsSchema = z.object({
 			answer: z.string().trim().min(1),
 			links: z.array(basicsLinkSchema).min(1).optional(),
 			question: z.string().trim().min(1),
+			source: z.string().trim().min(1).optional(),
 		})).min(1),
 		/** Where the topic's answers come from, such as a game version and data files. Not shown to readers. */
 		source: z.string().trim().min(1).optional(),
 		title: z.string().trim().min(1),
 	})).min(1),
 }).refine(({ sources, topics }) => sources.length > 0 || topics.every(topic =>
-	topic.source || topic.entries.every(entry => entry.links?.length)), {
+	topic.source || topic.entries.every(entry => entry.source || entry.links?.length)), {
 	message: 'Each topic needs game data, linked entries or a WikiWiki source',
 })
 

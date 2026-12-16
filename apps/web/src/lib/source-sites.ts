@@ -3,6 +3,10 @@ export interface SourceSite {
 	pages: { href: string, label: string }[]
 }
 
+export function entrySourceSites(entries: { source?: string }[]) {
+	return sourceSites(entries.flatMap(({ source }) => source?.match(/https?:\/\/wikiwiki\.jp\/[^\s；，。]+/g) ?? []))
+}
+
 /** Lists each cited page once, grouped by site and labeled by the path segments that tell that site's pages apart. */
 export function sourceSites(urls: string[]): SourceSite[] {
 	const gamePage = urls.map(url => new URL(url))

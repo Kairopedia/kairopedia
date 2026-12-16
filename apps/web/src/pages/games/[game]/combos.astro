@@ -9,12 +9,14 @@ import { getCollection } from 'astro:content'
 import { ComboFinder } from '@/components/combo-finder'
 import GameHeader from '@/components/game-header.astro'
 import ResultFallback from '@/components/result-fallback.astro'
+import { SourceList } from '@/components/source-list'
 import BaseLayout from '@/layouts/base-layout.astro'
 import { catalogIcon } from '@/lib/catalog-icon'
 import { isPairTable, PAGE_SIZE } from '@/lib/catalog-results'
 import { getAllGames, getComboTabLabel, getSearchAliases } from '@/lib/data'
 import { CATALOG_TYPE_LABELS, COMBO_RATING_LABELS, COMBO_RATING_ORDER, pickText } from '@/lib/i18n'
 import { packRows } from '@/lib/page-rows'
+import { entrySourceSites } from '@/lib/source-sites'
 
 export const getStaticPaths = (async () => {
 	const games = await getAllGames()
@@ -50,6 +52,7 @@ const sortedCombos = (combos?.combos ?? []).toSorted(
 	(a, b) => COMBO_RATING_ORDER.indexOf(a.rating) - COMBO_RATING_ORDER.indexOf(b.rating),
 )
 
+const sources = entrySourceSites(sortedCombos)
 const comboViews: ComboEntryView[] = sortedCombos.map((combo) => {
 	const items: ComboItemRefView[] = combo.items.map((participant) => {
 		const key = `${participant.type}:${participant.id}`
@@ -89,8 +92,6 @@ const comboViews: ComboEntryView[] = sortedCombos.map((combo) => {
 		...(name && { name }),
 		...(combo.note && { note: combo.note }),
 		rating: combo.rating,
-		source: combo.source,
-		...(combo.sourceVersion && { sourceVersion: combo.sourceVersion }),
 		verified: combo.verified,
 	}
 })
@@ -171,6 +172,7 @@ const comboEntries = comboViews.map(({ bonus, ...combo }) => {
 			].filter(Boolean).join(' · '))}
 		/>
 	)}
+	{sources.length > 0 && <SourceList className="mt-4" sites={sources} />}
 	{elementGroups.some(group => group.items.some(item => item.image)) && (
 		<p class="mt-4 text-xs text-kairo-ink-muted">游戏素材 {bundle.official?.copyright ?? '© Kairosoft'}，仅用于词条识别。</p>
 	)}

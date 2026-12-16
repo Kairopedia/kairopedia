@@ -422,7 +422,7 @@ function ComboTable({ activeVariant, combos, gameName, onSelect, ratingLabels, s
 					<TableHead>组合要素</TableHead>
 					{showRating && <TableHead>分类</TableHead>}
 					<TableHead>效果说明</TableHead>
-					<TableHead className="w-12"><span className="sr-only">出处与纠错</span></TableHead>
+					<TableHead className="w-12"><span className="sr-only">验证状态与纠错</span></TableHead>
 				</TableRow>
 			</TableHeader>
 			<TableBody className="max-sm:block">
