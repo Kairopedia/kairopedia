@@ -1,0 +1,285 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "cavern-adventurers",
+	"type": "facility",
+	"label": "仓库与保险柜",
+	"columns": {
+		"unlock": {
+			"label": "获取途径"
+		},
+		"ore": {
+			"label": "建造矿石"
+		},
+		"build": {
+			"label": "建造时间"
+		},
+		"popularity": {
+			"label": "人气（初始→最高）"
+		},
+		"capacity": {
+			"label": "容量或用途"
+		},
+		"prerequisite": {
+			"label": "远征前置"
+		},
+		"material": {
+			"label": "首次远征消耗"
+		}
+	},
+	"items": [
+		{
+			"id": "facility-223",
+			"names": {
+				"zh-Hans": "道具仓库",
+				"zh-Hant": "道具倉庫",
+				"ja": "アイテム倉庫",
+				"en": "Item Storage"
+			},
+			"stats": {
+				"ore": 6,
+				"popularity": "1→20",
+				"build": "30秒",
+				"capacity": "可存放400道具"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Chip.txt 第 121 行",
+			"sourceVersion": "Switch 版 v0（更新 0）"
+		},
+		{
+			"id": "facility-230",
+			"names": {
+				"zh-Hans": "资材库",
+				"zh-Hant": "材料庫",
+				"ja": "材料庫",
+				"en": "Material Depot"
+			},
+			"stats": {
+				"ore": 20,
+				"popularity": "1→50",
+				"build": "30秒"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Chip.txt 第 128 行",
+			"sourceVersion": "Switch 版 v0（更新 0）"
+		},
+		{
+			"id": "facility-237",
+			"names": {
+				"zh-Hans": "保险柜",
+				"zh-Hant": "金庫",
+				"ja": "金庫",
+				"en": "Safe"
+			},
+			"stats": {
+				"ore": 7,
+				"popularity": "1→50",
+				"build": "30秒",
+				"capacity": "可存放2,000金钱"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Chip.txt 第 135 行",
+			"sourceVersion": "Switch 版 v0（更新 0）"
+		},
+		{
+			"id": "facility-245",
+			"names": {
+				"zh-Hans": "矿石堆放场",
+				"zh-Hant": "礦石放置處",
+				"ja": "鉱石置き場",
+				"en": "Ore Depot"
+			},
+			"stats": {
+				"ore": 7,
+				"popularity": "1→20",
+				"build": "30秒",
+				"capacity": "可存放300矿石"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Chip.txt 第 143 行",
+			"sourceVersion": "Switch 版 v0（更新 0）"
+		},
+		{
+			"id": "facility-246",
+			"names": {
+				"zh-Hans": "宝物仓库",
+				"zh-Hant": "寶物倉庫",
+				"ja": "お宝倉庫",
+				"en": "Treasure Storage"
+			},
+			"stats": {
+				"ore": 10,
+				"popularity": "1→20",
+				"build": "30秒",
+				"capacity": "可存放200宝物"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Chip.txt 第 144 行",
+			"sourceVersion": "Switch 版 v0（更新 0）"
+		},
+		{
+			"id": "facility-280",
+			"names": {
+				"zh-Hans": "高性能道具仓库",
+				"zh-Hant": "高性能道具倉庫",
+				"ja": "高性能アイテム倉庫",
+				"en": "High-Grade Item Storage"
+			},
+			"stats": {
+				"ore": 20,
+				"popularity": "1→20",
+				"build": "30秒",
+				"capacity": "可存放1,500道具"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Chip.txt 第 178 行",
+			"sourceVersion": "Switch 版 v0（更新 0）"
+		},
+		{
+			"id": "facility-315",
+			"names": {
+				"zh-Hans": "高性能保险柜",
+				"zh-Hant": "高性能金庫",
+				"ja": "高性能金庫",
+				"en": "High-Grade Safe"
+			},
+			"stats": {
+				"ore": 150,
+				"popularity": "1→50",
+				"build": "30秒",
+				"capacity": "可存放10,000金钱",
+				"unlock": "远征奖励：丹波冬雄",
+				"prerequisite": "初始可用",
+				"material": "矿石 ×20"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Chip.txt 第 213 行",
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 Expedition.txt 第 1 行"
+		},
+		{
+			"id": "facility-316",
+			"names": {
+				"zh-Hans": "高性能矿石仓库",
+				"zh-Hant": "高性能礦石倉庫",
+				"ja": "高性能鉱石倉庫",
+				"en": "High-Grade Ore Storage"
+			},
+			"stats": {
+				"ore": 150,
+				"popularity": "1→20",
+				"build": "30秒",
+				"capacity": "可存放5,000矿石",
+				"unlock": "远征奖励：比尔德莫特",
+				"prerequisite": "丹波冬雄的委托获胜至少 1 次",
+				"material": "木材 ×40"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Chip.txt 第 214 行",
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 Expedition.txt 第 2 行"
+		},
+		{
+			"id": "facility-317",
+			"names": {
+				"zh-Hans": "高性能宝物仓库",
+				"zh-Hant": "高性能寶物倉庫",
+				"ja": "高性能お宝倉庫",
+				"en": "High-Grade Treasure Storage"
+			},
+			"stats": {
+				"ore": 150,
+				"popularity": "1→20",
+				"build": "30秒",
+				"capacity": "可存放1,000宝物",
+				"unlock": "远征奖励：神宫寺东夫",
+				"prerequisite": "比尔德莫特的委托获胜至少 1 次",
+				"material": "原石 ×25"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Chip.txt 第 215 行",
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 Expedition.txt 第 3 行"
+		},
+		{
+			"id": "facility-318",
+			"names": {
+				"zh-Hans": "究极道具仓库",
+				"zh-Hant": "極致道具倉庫",
+				"ja": "極アイテム倉庫",
+				"en": "Ultimate Item Storage"
+			},
+			"stats": {
+				"ore": 500,
+				"popularity": "1→20",
+				"build": "30秒",
+				"capacity": "可存放4,000道具",
+				"unlock": "远征奖励：维京山田",
+				"prerequisite": "神宫寺东夫的委托获胜至少 1 次",
+				"material": "炸弹 ×15"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Chip.txt 第 216 行",
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 Expedition.txt 第 4 行"
+		},
+		{
+			"id": "facility-319",
+			"names": {
+				"zh-Hans": "究极保险柜",
+				"zh-Hant": "極致金庫",
+				"ja": "極金庫",
+				"en": "Ultimate Safe"
+			},
+			"stats": {
+				"ore": 500,
+				"popularity": "1→50",
+				"build": "30秒",
+				"capacity": "可存放30,000金钱",
+				"unlock": "远征奖励：维多利亚·铃木",
+				"prerequisite": "维京山田的委托获胜至少 1 次",
+				"material": "蓝色宝石 ×25"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Chip.txt 第 217 行",
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 Expedition.txt 第 5 行"
+		},
+		{
+			"id": "facility-320",
+			"names": {
+				"zh-Hans": "究极矿石仓库",
+				"zh-Hant": "極致礦石倉庫",
+				"ja": "極鉱石倉庫",
+				"en": "Ultimate Ore Storage"
+			},
+			"stats": {
+				"ore": 500,
+				"popularity": "1→20",
+				"build": "30秒",
+				"capacity": "可存放10,000矿石",
+				"unlock": "远征奖励：安红火二尾",
+				"prerequisite": "维多利亚·铃木的委托获胜至少 1 次",
+				"material": "绿色宝石 ×25"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Chip.txt 第 218 行",
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 Expedition.txt 第 6 行"
+		},
+		{
+			"id": "facility-321",
+			"names": {
+				"zh-Hans": "究极宝物仓库",
+				"zh-Hant": "極致寶物倉庫",
+				"ja": "極お宝倉庫",
+				"en": "Ultimate Treasure Storage"
+			},
+			"stats": {
+				"ore": 500,
+				"popularity": "1→20",
+				"build": "30秒",
+				"capacity": "可存放2,000宝物",
+				"unlock": "远征奖励：西园寺哲太",
+				"prerequisite": "安红火二尾的委托获胜至少 1 次",
+				"material": "红色宝石 ×25"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Chip.txt 第 219 行",
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 Expedition.txt 第 7 行"
+		}
+	]
+}

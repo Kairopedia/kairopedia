@@ -1,0 +1,1344 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "the-ramen-sensei-2",
+	"type": "skill",
+	"label": "配料技能与店员技能",
+	"columns": {
+		"effect": {
+			"label": "效果"
+		},
+		"contest": {
+			"label": "比赛可用"
+		},
+		"attribute": {
+			"label": "收尾关联能力"
+		},
+		"rank": {
+			"label": "可招募店员等级"
+		}
+	},
+	"items": [
+		{
+			"id": "skill-0",
+			"names": {
+				"zh-Hans": "汤底偏好"
+			},
+			"stats": {
+				"effect": "对应汤底的爱好者评分 +8",
+				"contest": "是"
+			},
+			"unlock": {
+				"zh-Hans": "同碗配料累计达到 5 点，按酱油、味噌、豚骨或盐味汤底生效。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 ramen_skill.txt 0–3 ； https://wikiwiki.jp/kairoparknew/noodle2/08",
+			"category": "配料技能"
+		},
+		{
+			"id": "skill-1",
+			"names": {
+				"zh-Hans": "醇厚"
+			},
+			"stats": {
+				"effect": "1 点：味道 +8；5 点：味道 +24；10 点：味道 +48；15 点：味道 +80；20 点：味道 +125",
+				"contest": "是"
+			},
+			"unlock": {
+				"zh-Hans": "同碗配料的醇厚点数累计达到 1、5、10、15、20 点时依次升档。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 ramen_skill.txt 4–8 ； https://wikiwiki.jp/kairoparknew/noodle2/08",
+			"category": "配料技能"
+		},
+		{
+			"id": "skill-2",
+			"names": {
+				"zh-Hans": "芳醇"
+			},
+			"stats": {
+				"effect": "1 点：魅力 +8；5 点：魅力 +24；10 点：魅力 +48；15 点：魅力 +80；20 点：魅力 +80",
+				"contest": "是"
+			},
+			"unlock": {
+				"zh-Hans": "同碗配料的芳醇点数累计达到 1、5、10、15、20 点时依次升档。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 ramen_skill.txt 9–13 ； https://wikiwiki.jp/kairoparknew/noodle2/08",
+			"category": "配料技能"
+		},
+		{
+			"id": "skill-3",
+			"names": {
+				"zh-Hans": "健康"
+			},
+			"stats": {
+				"effect": "1 点：女性顾客评分 +2；5 点：女性顾客评分 +4；10 点：女性顾客评分 +6；15 点：女性顾客评分 +10；20 点：女性顾客评分 +15",
+				"contest": "是"
+			},
+			"unlock": {
+				"zh-Hans": "同碗配料的健康点数累计达到 1、5、10、15、20 点时依次升档。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 ramen_skill.txt 14–18 ； https://wikiwiki.jp/kairoparknew/noodle2/08",
+			"category": "配料技能"
+		},
+		{
+			"id": "skill-4",
+			"names": {
+				"zh-Hans": "大份"
+			},
+			"stats": {
+				"effect": "1 点：男性顾客评分 +2；5 点：男性顾客评分 +4；10 点：男性顾客评分 +6；15 点：男性顾客评分 +10；20 点：男性顾客评分 +15",
+				"contest": "是"
+			},
+			"unlock": {
+				"zh-Hans": "同碗配料的大份点数累计达到 1、5、10、15、20 点时依次升档。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 ramen_skill.txt 19–23 ； https://wikiwiki.jp/kairoparknew/noodle2/08",
+			"category": "配料技能"
+		},
+		{
+			"id": "skill-5",
+			"names": {
+				"zh-Hans": "爽滑"
+			},
+			"stats": {
+				"effect": "1 点：用餐时间 −8%；5 点：用餐时间 −12%；10 点：用餐时间 −16%；15 点：用餐时间 −24%；20 点：用餐时间 −32%",
+				"contest": "是"
+			},
+			"unlock": {
+				"zh-Hans": "同碗配料的爽滑点数累计达到 1、5、10、15、20 点时依次升档。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 ramen_skill.txt 24–28 ； https://wikiwiki.jp/kairoparknew/noodle2/08",
+			"category": "配料技能"
+		},
+		{
+			"id": "skill-6",
+			"names": {
+				"zh-Hans": "优雅"
+			},
+			"stats": {
+				"effect": "1 点：材料费 −8%；5 点：材料费 −16%；10 点：材料费 −24%；15 点：材料费 −48%；20 点：材料费 −70%",
+				"contest": "否"
+			},
+			"unlock": {
+				"zh-Hans": "同碗配料的优雅点数累计达到 1、5、10、15、20 点时依次升档。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 ramen_skill.txt 29–33 ； https://wikiwiki.jp/kairoparknew/noodle2/08",
+			"category": "配料技能"
+		},
+		{
+			"id": "skill-7",
+			"names": {
+				"zh-Hans": "稀有度"
+			},
+			"stats": {
+				"effect": "1 点：售价 +8%；6 点：售价 +16%；12 点：售价 +24%；16 点：售价 +32%；22 点：售价 +50%",
+				"contest": "否"
+			},
+			"unlock": {
+				"zh-Hans": "同碗配料的稀有度点数累计达到 1、6、12、16、22 点时依次升档。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 ramen_skill.txt 34–38 ； https://wikiwiki.jp/kairoparknew/noodle2/08",
+			"category": "配料技能"
+		},
+		{
+			"id": "skill-8",
+			"names": {
+				"zh-Hans": "号召力"
+			},
+			"stats": {
+				"effect": "1 点：来店概率 +4%；5 点：来店概率 +8%；10 点：来店概率 +12%；15 点：来店概率 +16%；20 点：来店概率 +30%",
+				"contest": "否"
+			},
+			"unlock": {
+				"zh-Hans": "同碗配料的号召力点数累计达到 1、5、10、15、20 点时依次升档。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 ramen_skill.txt 39–43 ； https://wikiwiki.jp/kairoparknew/noodle2/08",
+			"category": "配料技能"
+		},
+		{
+			"id": "skill-9",
+			"names": {
+				"zh-Hans": "续摊力"
+			},
+			"stats": {
+				"effect": "3 点：餐后兴趣衰减减少 20%；8 点：餐后兴趣衰减减少 40%；15 点：餐后兴趣衰减减少 60%；20 点：餐后兴趣衰减减少 100%",
+				"contest": "否"
+			},
+			"unlock": {
+				"zh-Hans": "同碗配料的续摊力点数累计达到 3、8、15、20 点时依次升档。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 ramen_skill.txt 44–47 ； https://wikiwiki.jp/kairoparknew/noodle2/08",
+			"category": "配料技能"
+		},
+		{
+			"id": "skill-10",
+			"names": {
+				"zh-Hans": "体力之源"
+			},
+			"stats": {
+				"effect": "餐后短时间内提高顾客移动速度",
+				"contest": "否"
+			},
+			"unlock": {
+				"zh-Hans": "同碗配料的体力之源点数累计达到 3、6、10、15 点时依次升档。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 ramen_skill.txt 48–51 ； https://wikiwiki.jp/kairoparknew/noodle2/08",
+			"category": "配料技能"
+		},
+		{
+			"id": "skill-11",
+			"names": {
+				"zh-Hans": "名流风"
+			},
+			"stats": {
+				"effect": "2 点：售价 +10%，材料费 −8%；6 点：售价 +12%，材料费 −16%；12 点：售价 +16%，材料费 −24%；18 点：售价 +25%，材料费 −40%",
+				"contest": "否"
+			},
+			"unlock": {
+				"zh-Hans": "同碗配料的名流风点数累计达到 2、6、12、18 点时依次升档。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 ramen_skill.txt 52–55 ； https://wikiwiki.jp/kairoparknew/noodle2/08",
+			"category": "配料技能"
+		},
+		{
+			"id": "skill-finish0",
+			"names": {
+				"zh-Hans": "浓郁特调",
+				"ja": "コク出しｽﾍﾟｼｬﾙ",
+				"en": "Boost Richness"
+			},
+			"category": "店员收尾技能",
+			"stats": {
+				"attribute": "烹饪",
+				"effect": "提升浓郁，增加餐后评分",
+				"rank": "F、E、B、A、S"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 finishskill.txt ID 0 ； help.txt ID 14 ； https://wikiwiki.jp/kairoparknew/noodle2/10 ； clerkcreate.txt ID 0,1,4,5,6"
+		},
+		{
+			"id": "skill-finish1",
+			"names": {
+				"zh-Hans": "增香秘诀",
+				"ja": "香ばしさの秘訣",
+				"en": "Boost Aroma"
+			},
+			"category": "店员收尾技能",
+			"stats": {
+				"attribute": "烹饪",
+				"effect": "提升香味，让排队的顾客愿意等得更久",
+				"rank": "F、E、B、A、S"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 finishskill.txt ID 1 ； help.txt ID 14 ； https://wikiwiki.jp/kairoparknew/noodle2/10 ； clerkcreate.txt ID 0,1,4,5,6"
+		},
+		{
+			"id": "skill-finish2",
+			"names": {
+				"zh-Hans": "加量服务",
+				"ja": "大盛りｻｰﾋﾞｽ",
+				"en": "Boost Volume"
+			},
+			"category": "店员收尾技能",
+			"stats": {
+				"attribute": "体力",
+				"effect": "增加面量，让顾客更容易吃饱",
+				"rank": "F、E、B、A、S"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 finishskill.txt ID 2 ； help.txt ID 14 ； https://wikiwiki.jp/kairoparknew/noodle2/10 ； clerkcreate.txt ID 0,1,4,5,6"
+		},
+		{
+			"id": "skill-finish3",
+			"names": {
+				"zh-Hans": "减量服务",
+				"ja": "減量ｻｰﾋﾞｽ",
+				"en": "Cut Volume"
+			},
+			"category": "店员收尾技能",
+			"stats": {
+				"attribute": "速度",
+				"effect": "减少面量，缩短用餐时间",
+				"rank": "F、E、B、A、S"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 finishskill.txt ID 3 ； help.txt ID 14 ； https://wikiwiki.jp/kairoparknew/noodle2/10 ； clerkcreate.txt ID 0,1,4,5,6"
+		},
+		{
+			"id": "skill-finish4",
+			"names": {
+				"zh-Hans": "气场涌现",
+				"ja": "みなぎるオーラ",
+				"en": "Aura Flow"
+			},
+			"category": "店员收尾技能",
+			"stats": {
+				"attribute": "接客、速度",
+				"effect": "提升号召力，增加顾客用餐时出现气场的机会",
+				"rank": "D、B、A、S"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 finishskill.txt ID 4 ； help.txt ID 14 ； https://wikiwiki.jp/kairoparknew/noodle2/10 ； clerkcreate.txt ID 2,4,5,6"
+		},
+		{
+			"id": "skill-finish5",
+			"names": {
+				"zh-Hans": "食谱笔记",
+				"ja": "ﾚｼﾋﾟﾒﾓ作成",
+				"en": "Recipe Memo"
+			},
+			"category": "店员收尾技能",
+			"stats": {
+				"attribute": "烹饪、速度",
+				"effect": "降低烹饪难度，提升收尾品质",
+				"rank": "D、B、A、S"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 finishskill.txt ID 5 ； help.txt ID 14 ； https://wikiwiki.jp/kairoparknew/noodle2/10 ； clerkcreate.txt ID 2,4,5,6"
+		},
+		{
+			"id": "skill-finish6",
+			"names": {
+				"zh-Hans": "黄金收尾",
+				"ja": "黄金の仕上げ",
+				"en": "Midas Touch"
+			},
+			"category": "店员收尾技能",
+			"stats": {
+				"attribute": "接客、体力",
+				"effect": "提高售价，增加销售额",
+				"rank": "D、B、A、S"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 finishskill.txt ID 6 ； help.txt ID 14 ； https://wikiwiki.jp/kairoparknew/noodle2/10 ； clerkcreate.txt ID 2,4,5,6"
+		},
+		{
+			"id": "skill-finish7",
+			"names": {
+				"zh-Hans": "紧急降价",
+				"ja": "緊急値下げ",
+				"en": "Cut Price"
+			},
+			"category": "店员收尾技能",
+			"stats": {
+				"attribute": "接客、速度",
+				"effect": "降低售价，让顾客更容易买得起",
+				"rank": "D、B、A、S"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 finishskill.txt ID 7 ； help.txt ID 14 ； https://wikiwiki.jp/kairoparknew/noodle2/10 ； clerkcreate.txt ID 2,4,5,6"
+		},
+		{
+			"id": "skill-finish8",
+			"names": {
+				"zh-Hans": "探究美味",
+				"ja": "味の探究心",
+				"en": "Flavor Saver"
+			},
+			"category": "店员收尾技能",
+			"stats": {
+				"attribute": "烹饪、体力",
+				"effect": "提升味道，提高顾客来店率",
+				"rank": "C、B、A、S"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 finishskill.txt ID 8 ； help.txt ID 14 ； https://wikiwiki.jp/kairoparknew/noodle2/10 ； clerkcreate.txt ID 3,4,5,6"
+		},
+		{
+			"id": "skill-finish9",
+			"names": {
+				"zh-Hans": "激发魅力",
+				"ja": "引き出す魅力",
+				"en": "Boost Appeal"
+			},
+			"category": "店员收尾技能",
+			"stats": {
+				"attribute": "烹饪、接客",
+				"effect": "提升魅力，增加顾客购买餐券时出现气场的机会",
+				"rank": "C、B、A、S"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 finishskill.txt ID 9 ； help.txt ID 14 ； https://wikiwiki.jp/kairoparknew/noodle2/10 ； clerkcreate.txt ID 3,4,5,6"
+		},
+		{
+			"id": "skill-finish10",
+			"names": {
+				"zh-Hans": "环保精神",
+				"ja": "エコロジー精神",
+				"en": "Ecologist"
+			},
+			"category": "店员收尾技能",
+			"stats": {
+				"attribute": "速度、体力",
+				"effect": "降低材料费",
+				"rank": "C、B、A、S"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 finishskill.txt ID 10 ； help.txt ID 14 ； https://wikiwiki.jp/kairoparknew/noodle2/10 ； clerkcreate.txt ID 3,4,5,6"
+		},
+		{
+			"id": "skill-event0",
+			"names": {
+				"zh-Hans": "酱油学徒",
+				"ja": "醤油見習い",
+				"en": "Shoyu Trainee"
+			},
+			"category": "店员活动技能",
+			"stats": {
+				"rank": "F、E",
+				"effect": "偏好酱油的顾客评分 +2 点"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 eventskill.txt ID 0 ； help.txt ID 15 ； https://wikiwiki.jp/kairoparknew/noodle2/10 ； clerkcreate.txt ID 0,1"
+		},
+		{
+			"id": "skill-event1",
+			"names": {
+				"zh-Hans": "酱油好手",
+				"ja": "醤油の使い手",
+				"en": "Shoyu Cook"
+			},
+			"category": "店员活动技能",
+			"stats": {
+				"rank": "E、C、B",
+				"effect": "偏好酱油的顾客评分 +4 点"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 eventskill.txt ID 1 ； help.txt ID 15 ； https://wikiwiki.jp/kairoparknew/noodle2/10 ； clerkcreate.txt ID 1,3,4"
+		},
+		{
+			"id": "skill-event2",
+			"names": {
+				"zh-Hans": "酱油师傅",
+				"ja": "醤油師範",
+				"en": "Shoyu Chef"
+			},
+			"category": "店员活动技能",
+			"stats": {
+				"rank": "C、B、A",
+				"effect": "偏好酱油的顾客评分 +6 点"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 eventskill.txt ID 2 ； help.txt ID 15 ； https://wikiwiki.jp/kairoparknew/noodle2/10 ； clerkcreate.txt ID 3,4,5"
+		},
+		{
+			"id": "skill-event3",
+			"names": {
+				"zh-Hans": "酱油大师",
+				"ja": "醤油皆伝",
+				"en": "Shoyu Master Chef"
+			},
+			"category": "店员活动技能",
+			"stats": {
+				"rank": "S",
+				"effect": "偏好酱油的顾客评分 +10 点"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 eventskill.txt ID 3 ； help.txt ID 15 ； https://wikiwiki.jp/kairoparknew/noodle2/10 ； clerkcreate.txt ID 6"
+		},
+		{
+			"id": "skill-event4",
+			"names": {
+				"zh-Hans": "味噌学徒",
+				"ja": "味噌見習い",
+				"en": "Miso Trainee"
+			},
+			"category": "店员活动技能",
+			"stats": {
+				"rank": "F、E",
+				"effect": "偏好味噌的顾客评分 +2 点"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 eventskill.txt ID 4 ； help.txt ID 15 ； https://wikiwiki.jp/kairoparknew/noodle2/10 ； clerkcreate.txt ID 0,1"
+		},
+		{
+			"id": "skill-event5",
+			"names": {
+				"zh-Hans": "味噌好手",
+				"ja": "味噌の使い手",
+				"en": "Miso Cook"
+			},
+			"category": "店员活动技能",
+			"stats": {
+				"rank": "E、C、B",
+				"effect": "偏好味噌的顾客评分 +4 点"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 eventskill.txt ID 5 ； help.txt ID 15 ； https://wikiwiki.jp/kairoparknew/noodle2/10 ； clerkcreate.txt ID 1,3,4"
+		},
+		{
+			"id": "skill-event6",
+			"names": {
+				"zh-Hans": "味噌师傅",
+				"ja": "味噌師範",
+				"en": "Miso Chef"
+			},
+			"category": "店员活动技能",
+			"stats": {
+				"rank": "C、B、A",
+				"effect": "偏好味噌的顾客评分 +6 点"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 eventskill.txt ID 6 ； help.txt ID 15 ； https://wikiwiki.jp/kairoparknew/noodle2/10 ； clerkcreate.txt ID 3,4,5"
+		},
+		{
+			"id": "skill-event7",
+			"names": {
+				"zh-Hans": "味噌大师",
+				"ja": "味噌皆伝",
+				"en": "Miso Master Chef"
+			},
+			"category": "店员活动技能",
+			"stats": {
+				"rank": "S",
+				"effect": "偏好味噌的顾客评分 +10 点"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 eventskill.txt ID 7 ； help.txt ID 15 ； https://wikiwiki.jp/kairoparknew/noodle2/10 ； clerkcreate.txt ID 6"
+		},
+		{
+			"id": "skill-event8",
+			"names": {
+				"zh-Hans": "豚骨学徒",
+				"ja": "豚骨見習い",
+				"en": "Tonkotsu Trainee"
+			},
+			"category": "店员活动技能",
+			"stats": {
+				"rank": "F、E",
+				"effect": "偏好豚骨的顾客评分 +2 点"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 eventskill.txt ID 8 ； help.txt ID 15 ； https://wikiwiki.jp/kairoparknew/noodle2/10 ； clerkcreate.txt ID 0,1"
+		},
+		{
+			"id": "skill-event9",
+			"names": {
+				"zh-Hans": "豚骨好手",
+				"ja": "豚骨の使い手",
+				"en": "Tonkotsu Cook"
+			},
+			"category": "店员活动技能",
+			"stats": {
+				"rank": "E、C、B",
+				"effect": "偏好豚骨的顾客评分 +4 点"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 eventskill.txt ID 9 ； help.txt ID 15 ； https://wikiwiki.jp/kairoparknew/noodle2/10 ； clerkcreate.txt ID 1,3,4"
+		},
+		{
+			"id": "skill-event10",
+			"names": {
+				"zh-Hans": "豚骨师傅",
+				"ja": "豚骨師範",
+				"en": "Tonkotsu Chef"
+			},
+			"category": "店员活动技能",
+			"stats": {
+				"rank": "C、B、A",
+				"effect": "偏好豚骨的顾客评分 +6 点"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 eventskill.txt ID 10 ； help.txt ID 15 ； https://wikiwiki.jp/kairoparknew/noodle2/10 ； clerkcreate.txt ID 3,4,5"
+		},
+		{
+			"id": "skill-event11",
+			"names": {
+				"zh-Hans": "豚骨大师",
+				"ja": "豚骨皆伝",
+				"en": "Tonkotsu Master Chef"
+			},
+			"category": "店员活动技能",
+			"stats": {
+				"rank": "S",
+				"effect": "偏好豚骨的顾客评分 +10 点"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 eventskill.txt ID 11 ； help.txt ID 15 ； https://wikiwiki.jp/kairoparknew/noodle2/10 ； clerkcreate.txt ID 6"
+		},
+		{
+			"id": "skill-event12",
+			"names": {
+				"zh-Hans": "盐味学徒",
+				"ja": "塩見習い",
+				"en": "Shio Trainee"
+			},
+			"category": "店员活动技能",
+			"stats": {
+				"rank": "F、E",
+				"effect": "偏好盐味的顾客评分 +2 点"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 eventskill.txt ID 12 ； help.txt ID 15 ； https://wikiwiki.jp/kairoparknew/noodle2/10 ； clerkcreate.txt ID 0,1"
+		},
+		{
+			"id": "skill-event13",
+			"names": {
+				"zh-Hans": "盐味好手",
+				"ja": "塩の使い手",
+				"en": "Shio Cook"
+			},
+			"category": "店员活动技能",
+			"stats": {
+				"rank": "E、C、B",
+				"effect": "偏好盐味的顾客评分 +4 点"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 eventskill.txt ID 13 ； help.txt ID 15 ； https://wikiwiki.jp/kairoparknew/noodle2/10 ； clerkcreate.txt ID 1,3,4"
+		},
+		{
+			"id": "skill-event14",
+			"names": {
+				"zh-Hans": "盐味师傅",
+				"ja": "塩師範",
+				"en": "Shio Chef"
+			},
+			"category": "店员活动技能",
+			"stats": {
+				"rank": "C、B、A",
+				"effect": "偏好盐味的顾客评分 +6 点"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 eventskill.txt ID 14 ； help.txt ID 15 ； https://wikiwiki.jp/kairoparknew/noodle2/10 ； clerkcreate.txt ID 3,4,5"
+		},
+		{
+			"id": "skill-event15",
+			"names": {
+				"zh-Hans": "盐味大师",
+				"ja": "塩皆伝",
+				"en": "Shio Master Chef"
+			},
+			"category": "店员活动技能",
+			"stats": {
+				"rank": "S",
+				"effect": "偏好盐味的顾客评分 +10 点"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 eventskill.txt ID 15 ； help.txt ID 15 ； https://wikiwiki.jp/kairoparknew/noodle2/10 ； clerkcreate.txt ID 6"
+		},
+		{
+			"id": "skill-event16",
+			"names": {
+				"zh-Hans": "拉面爱好者",
+				"ja": "ﾗｰﾒﾝ好き",
+				"en": "Ramen Fan"
+			},
+			"category": "店员活动技能",
+			"stats": {
+				"rank": "D",
+				"effect": "偏好拉面的顾客评分 +2 点"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 eventskill.txt ID 16 ； help.txt ID 15 ； https://wikiwiki.jp/kairoparknew/noodle2/10 ； clerkcreate.txt ID 2"
+		},
+		{
+			"id": "skill-event17",
+			"names": {
+				"zh-Hans": "拉面行家",
+				"ja": "ラーメン通",
+				"en": "Ramen Expert"
+			},
+			"category": "店员活动技能",
+			"stats": {
+				"rank": "D、C、B",
+				"effect": "偏好拉面的顾客评分 +4 点"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 eventskill.txt ID 17 ； help.txt ID 15 ； https://wikiwiki.jp/kairoparknew/noodle2/10 ； clerkcreate.txt ID 2,3,4"
+		},
+		{
+			"id": "skill-event18",
+			"names": {
+				"zh-Hans": "拉面博士",
+				"ja": "ラーメン博士",
+				"en": "Ramen Sage"
+			},
+			"category": "店员活动技能",
+			"stats": {
+				"rank": "C、B、A",
+				"effect": "偏好拉面的顾客评分 +6 点"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 eventskill.txt ID 18 ； help.txt ID 15 ； https://wikiwiki.jp/kairoparknew/noodle2/10 ； clerkcreate.txt ID 3,4,5"
+		},
+		{
+			"id": "skill-event19",
+			"names": {
+				"zh-Hans": "拉面之神",
+				"ja": "ﾗｰﾒﾝ神",
+				"en": "Ramen God"
+			},
+			"category": "店员活动技能",
+			"stats": {
+				"rank": "S",
+				"effect": "偏好拉面的顾客评分 +10 点"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 eventskill.txt ID 19 ； help.txt ID 15 ； https://wikiwiki.jp/kairoparknew/noodle2/10 ； clerkcreate.txt ID 6"
+		},
+		{
+			"id": "skill-event20",
+			"names": {
+				"zh-Hans": "油拌面爱好者",
+				"ja": "油そば好き",
+				"en": "Abura Soba Fan"
+			},
+			"category": "店员活动技能",
+			"stats": {
+				"rank": "D",
+				"effect": "偏好油拌面的顾客评分 +2 点"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 eventskill.txt ID 20 ； help.txt ID 15 ； https://wikiwiki.jp/kairoparknew/noodle2/10 ； clerkcreate.txt ID 2"
+		},
+		{
+			"id": "skill-event21",
+			"names": {
+				"zh-Hans": "油拌面行家",
+				"ja": "油そば通",
+				"en": "Abura Soba Expert"
+			},
+			"category": "店员活动技能",
+			"stats": {
+				"rank": "D、C、B",
+				"effect": "偏好油拌面的顾客评分 +4 点"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 eventskill.txt ID 21 ； help.txt ID 15 ； https://wikiwiki.jp/kairoparknew/noodle2/10 ； clerkcreate.txt ID 2,3,4"
+		},
+		{
+			"id": "skill-event22",
+			"names": {
+				"zh-Hans": "油拌面博士",
+				"ja": "油そば博士",
+				"en": "Abura Soba Sage"
+			},
+			"category": "店员活动技能",
+			"stats": {
+				"rank": "C、B、A",
+				"effect": "偏好油拌面的顾客评分 +6 点"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 eventskill.txt ID 22 ； help.txt ID 15 ； https://wikiwiki.jp/kairoparknew/noodle2/10 ； clerkcreate.txt ID 3,4,5"
+		},
+		{
+			"id": "skill-event23",
+			"names": {
+				"zh-Hans": "油拌面之神",
+				"ja": "油そば神",
+				"en": "Abura Soba God"
+			},
+			"category": "店员活动技能",
+			"stats": {
+				"rank": "S",
+				"effect": "偏好油拌面的顾客评分 +10 点"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 eventskill.txt ID 23 ； help.txt ID 15 ； https://wikiwiki.jp/kairoparknew/noodle2/10 ； clerkcreate.txt ID 6"
+		},
+		{
+			"id": "skill-event24",
+			"names": {
+				"zh-Hans": "沾面爱好者",
+				"ja": "つけ麺好き",
+				"en": "Tsukemen Fan"
+			},
+			"category": "店员活动技能",
+			"stats": {
+				"rank": "D",
+				"effect": "偏好沾面的顾客评分 +2 点"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 eventskill.txt ID 24 ； help.txt ID 15 ； https://wikiwiki.jp/kairoparknew/noodle2/10 ； clerkcreate.txt ID 2"
+		},
+		{
+			"id": "skill-event25",
+			"names": {
+				"zh-Hans": "沾面行家",
+				"ja": "つけ麺通",
+				"en": "Tsukemen Expert"
+			},
+			"category": "店员活动技能",
+			"stats": {
+				"rank": "D、C、B",
+				"effect": "偏好沾面的顾客评分 +4 点"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 eventskill.txt ID 25 ； help.txt ID 15 ； https://wikiwiki.jp/kairoparknew/noodle2/10 ； clerkcreate.txt ID 2,3,4"
+		},
+		{
+			"id": "skill-event26",
+			"names": {
+				"zh-Hans": "沾面博士",
+				"ja": "つけ麺博士",
+				"en": "Tsukemen Sage"
+			},
+			"category": "店员活动技能",
+			"stats": {
+				"rank": "C、B、A",
+				"effect": "偏好沾面的顾客评分 +6 点"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 eventskill.txt ID 26 ； help.txt ID 15 ； https://wikiwiki.jp/kairoparknew/noodle2/10 ； clerkcreate.txt ID 3,4,5"
+		},
+		{
+			"id": "skill-event27",
+			"names": {
+				"zh-Hans": "沾面之神",
+				"ja": "つけ麺神",
+				"en": "Tsukemen God"
+			},
+			"category": "店员活动技能",
+			"stats": {
+				"rank": "S",
+				"effect": "偏好沾面的顾客评分 +10 点"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 eventskill.txt ID 27 ； help.txt ID 15 ； https://wikiwiki.jp/kairoparknew/noodle2/10 ； clerkcreate.txt ID 6"
+		},
+		{
+			"id": "skill-event28",
+			"names": {
+				"zh-Hans": "中华凉面爱好者",
+				"ja": "冷やし中華好き",
+				"en": "Chilled Ramen Fan"
+			},
+			"category": "店员活动技能",
+			"stats": {
+				"rank": "D",
+				"effect": "偏好中华凉面的顾客评分 +2 点"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 eventskill.txt ID 28 ； help.txt ID 15 ； https://wikiwiki.jp/kairoparknew/noodle2/10 ； clerkcreate.txt ID 2"
+		},
+		{
+			"id": "skill-event29",
+			"names": {
+				"zh-Hans": "中华凉面行家",
+				"ja": "冷やし中華通",
+				"en": "Chilled Ramen Expert"
+			},
+			"category": "店员活动技能",
+			"stats": {
+				"rank": "D、C、B",
+				"effect": "偏好中华凉面的顾客评分 +4 点"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 eventskill.txt ID 29 ； help.txt ID 15 ； https://wikiwiki.jp/kairoparknew/noodle2/10 ； clerkcreate.txt ID 2,3,4"
+		},
+		{
+			"id": "skill-event30",
+			"names": {
+				"zh-Hans": "中华凉面博士",
+				"ja": "冷やし中華博士",
+				"en": "Chilled Ramen Sage"
+			},
+			"category": "店员活动技能",
+			"stats": {
+				"rank": "C、B、A",
+				"effect": "偏好中华凉面的顾客评分 +6 点"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 eventskill.txt ID 30 ； help.txt ID 15 ； https://wikiwiki.jp/kairoparknew/noodle2/10 ； clerkcreate.txt ID 3,4,5"
+		},
+		{
+			"id": "skill-event31",
+			"names": {
+				"zh-Hans": "中华凉面之神",
+				"ja": "冷やし中華神",
+				"en": "Chilled Ramen God"
+			},
+			"category": "店员活动技能",
+			"stats": {
+				"rank": "S",
+				"effect": "偏好中华凉面的顾客评分 +10 点"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 eventskill.txt ID 31 ； help.txt ID 15 ； https://wikiwiki.jp/kairoparknew/noodle2/10 ； clerkcreate.txt ID 6"
+		},
+		{
+			"id": "skill-event32",
+			"names": {
+				"zh-Hans": "健康初级",
+				"ja": "ヘルシー初級",
+				"en": "Healthy I"
+			},
+			"category": "店员活动技能",
+			"stats": {
+				"rank": "D、C、B",
+				"effect": "女性顾客评分 +2 点"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 eventskill.txt ID 32 ； help.txt ID 15 ； https://wikiwiki.jp/kairoparknew/noodle2/10 ； clerkcreate.txt ID 2,3,4"
+		},
+		{
+			"id": "skill-event33",
+			"names": {
+				"zh-Hans": "健康中级",
+				"ja": "ヘルシー中級",
+				"en": "Healthy II"
+			},
+			"category": "店员活动技能",
+			"stats": {
+				"rank": "B、A",
+				"effect": "女性顾客评分 +3 点"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 eventskill.txt ID 33 ； help.txt ID 15 ； https://wikiwiki.jp/kairoparknew/noodle2/10 ； clerkcreate.txt ID 4,5"
+		},
+		{
+			"id": "skill-event34",
+			"names": {
+				"zh-Hans": "健康高级",
+				"ja": "ヘルシー上級",
+				"en": "Healthy III"
+			},
+			"category": "店员活动技能",
+			"stats": {
+				"rank": "B、A、S",
+				"effect": "女性顾客评分 +5 点"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 eventskill.txt ID 34 ； help.txt ID 15 ； https://wikiwiki.jp/kairoparknew/noodle2/10 ； clerkcreate.txt ID 4,5,6"
+		},
+		{
+			"id": "skill-event35",
+			"names": {
+				"zh-Hans": "健康特级",
+				"ja": "ヘルシー特級",
+				"en": "Healthy IV"
+			},
+			"category": "店员活动技能",
+			"stats": {
+				"rank": "S",
+				"effect": "女性顾客评分 +8 点"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 eventskill.txt ID 35 ； help.txt ID 15 ； https://wikiwiki.jp/kairoparknew/noodle2/10 ； clerkcreate.txt ID 6"
+		},
+		{
+			"id": "skill-event36",
+			"names": {
+				"zh-Hans": "大份初级",
+				"ja": "大盛り初級",
+				"en": "Volume I"
+			},
+			"category": "店员活动技能",
+			"stats": {
+				"rank": "D、C、B",
+				"effect": "男性顾客评分 +2 点"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 eventskill.txt ID 36 ； help.txt ID 15 ； https://wikiwiki.jp/kairoparknew/noodle2/10 ； clerkcreate.txt ID 2,3,4"
+		},
+		{
+			"id": "skill-event37",
+			"names": {
+				"zh-Hans": "大份中级",
+				"ja": "大盛り中級",
+				"en": "Volume II"
+			},
+			"category": "店员活动技能",
+			"stats": {
+				"rank": "B、A",
+				"effect": "男性顾客评分 +3 点"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 eventskill.txt ID 37 ； help.txt ID 15 ； https://wikiwiki.jp/kairoparknew/noodle2/10 ； clerkcreate.txt ID 4,5"
+		},
+		{
+			"id": "skill-event38",
+			"names": {
+				"zh-Hans": "大份高级",
+				"ja": "大盛り上級",
+				"en": "Volume III"
+			},
+			"category": "店员活动技能",
+			"stats": {
+				"rank": "B、A、S",
+				"effect": "男性顾客评分 +5 点"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 eventskill.txt ID 38 ； help.txt ID 15 ； https://wikiwiki.jp/kairoparknew/noodle2/10 ； clerkcreate.txt ID 4,5,6"
+		},
+		{
+			"id": "skill-event39",
+			"names": {
+				"zh-Hans": "大份特级",
+				"ja": "大盛り特級",
+				"en": "Volume IV"
+			},
+			"category": "店员活动技能",
+			"stats": {
+				"rank": "S",
+				"effect": "男性顾客评分 +8 点"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 eventskill.txt ID 39 ； help.txt ID 15 ； https://wikiwiki.jp/kairoparknew/noodle2/10 ； clerkcreate.txt ID 6"
+		},
+		{
+			"id": "skill-event40",
+			"names": {
+				"zh-Hans": "爽滑初级",
+				"ja": "のどごし初級",
+				"en": "Smooth I"
+			},
+			"category": "店员活动技能",
+			"stats": {
+				"rank": "D、C、B",
+				"effect": "用餐时间缩短 4%"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 eventskill.txt ID 40 ； help.txt ID 15 ； https://wikiwiki.jp/kairoparknew/noodle2/10 ； clerkcreate.txt ID 2,3,4"
+		},
+		{
+			"id": "skill-event41",
+			"names": {
+				"zh-Hans": "爽滑中级",
+				"ja": "のどごし中級",
+				"en": "Smooth II"
+			},
+			"category": "店员活动技能",
+			"stats": {
+				"rank": "B、A",
+				"effect": "用餐时间缩短 6%"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 eventskill.txt ID 41 ； help.txt ID 15 ； https://wikiwiki.jp/kairoparknew/noodle2/10 ； clerkcreate.txt ID 4,5"
+		},
+		{
+			"id": "skill-event42",
+			"names": {
+				"zh-Hans": "爽滑高级",
+				"ja": "のどごし上級",
+				"en": "Smooth III"
+			},
+			"category": "店员活动技能",
+			"stats": {
+				"rank": "B、A、S",
+				"effect": "用餐时间缩短 8%"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 eventskill.txt ID 42 ； help.txt ID 15 ； https://wikiwiki.jp/kairoparknew/noodle2/10 ； clerkcreate.txt ID 4,5,6"
+		},
+		{
+			"id": "skill-event43",
+			"names": {
+				"zh-Hans": "爽滑特级",
+				"ja": "のどごし特級",
+				"en": "Smooth IV"
+			},
+			"category": "店员活动技能",
+			"stats": {
+				"rank": "S",
+				"effect": "用餐时间缩短 12%"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 eventskill.txt ID 43 ； help.txt ID 15 ； https://wikiwiki.jp/kairoparknew/noodle2/10 ； clerkcreate.txt ID 6"
+		},
+		{
+			"id": "skill-clerk0",
+			"names": {
+				"zh-Hans": "烹饪心得",
+				"ja": "調理の心得",
+				"en": "Cooking Up"
+			},
+			"category": "店员技能表",
+			"stats": {
+				"effect": "提高烹饪能力。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 clerk_skill.txt ID 0。简中暂译，仅据技能说明，未确认获取途径与实际启用情况。"
+		},
+		{
+			"id": "skill-clerk1",
+			"names": {
+				"zh-Hans": "微笑",
+				"ja": "スマイル",
+				"en": "All Smiles"
+			},
+			"category": "店员技能表",
+			"stats": {
+				"effect": "提高接客能力。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 clerk_skill.txt ID 1。简中暂译，仅据技能说明，未确认获取途径与实际启用情况。"
+		},
+		{
+			"id": "skill-clerk2",
+			"names": {
+				"zh-Hans": "快步走",
+				"ja": "早歩き",
+				"en": "Quicken"
+			},
+			"category": "店员技能表",
+			"stats": {
+				"effect": "提高速度。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 clerk_skill.txt ID 2。简中暂译，仅据技能说明，未确认获取途径与实际启用情况。"
+		},
+		{
+			"id": "skill-clerk3",
+			"names": {
+				"zh-Hans": "面条低语",
+				"ja": "麺のささやき",
+				"en": "Noodle Whisperer"
+			},
+			"category": "店员技能表",
+			"stats": {
+				"effect": "缩短煮面时间。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 clerk_skill.txt ID 3。简中暂译，仅据技能说明，未确认获取途径与实际启用情况。"
+		},
+		{
+			"id": "skill-clerk4",
+			"names": {
+				"zh-Hans": "绝妙火候",
+				"ja": "絶妙火加減",
+				"en": "Soup Specialist"
+			},
+			"category": "店员技能表",
+			"stats": {
+				"effect": "缩短熬汤时间。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 clerk_skill.txt ID 4。简中暂译，仅据技能说明，未确认获取途径与实际启用情况。"
+		},
+		{
+			"id": "skill-clerk5",
+			"names": {
+				"zh-Hans": "零钱之舞",
+				"ja": "小金の舞",
+				"en": "Compact"
+			},
+			"category": "店员技能表",
+			"stats": {
+				"effect": "增加一次放进煮面机的面量。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 clerk_skill.txt ID 5。简中暂译，仅据技能说明，未确认获取途径与实际启用情况。"
+		},
+		{
+			"id": "skill-clerk6",
+			"names": {
+				"zh-Hans": "技巧达人",
+				"ja": "テクニシャン",
+				"en": "Balancing Act"
+			},
+			"category": "店员技能表",
+			"stats": {
+				"effect": "增加一次装入碗中的面和汤的量。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 clerk_skill.txt ID 6。简中暂译，仅据技能说明，未确认获取途径与实际启用情况。"
+		},
+		{
+			"id": "skill-clerk7",
+			"names": {
+				"zh-Hans": "强健",
+				"ja": "頑強",
+				"en": "Hardiness"
+			},
+			"category": "店员技能表",
+			"stats": {
+				"effect": "减缓体力消耗。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 clerk_skill.txt ID 7。简中暂译，仅据技能说明，未确认获取途径与实际启用情况。"
+		},
+		{
+			"id": "skill-clerk8",
+			"names": {
+				"zh-Hans": "味道负责人",
+				"ja": "味責任者",
+				"en": "Quality Guarantee"
+			},
+			"category": "店员技能表",
+			"stats": {
+				"effect": "提高所在店铺的拉面品质。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 clerk_skill.txt ID 8。简中暂译，仅据技能说明，未确认获取途径与实际启用情况。"
+		},
+		{
+			"id": "skill-clerk9",
+			"names": {
+				"zh-Hans": "烹饪指导员",
+				"ja": "調理指導者",
+				"en": "Well-Trained Cooks"
+			},
+			"category": "店员技能表",
+			"stats": {
+				"effect": "降低所在店铺的拉面烹饪难度。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 clerk_skill.txt ID 9。简中暂译，仅据技能说明，未确认获取途径与实际启用情况。"
+		},
+		{
+			"id": "skill-clerk10",
+			"names": {
+				"zh-Hans": "抱臂",
+				"ja": "腕組み",
+				"en": "Confidence"
+			},
+			"category": "店员技能表",
+			"stats": {
+				"effect": "提高所在店铺的号召力。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 clerk_skill.txt ID 10。简中暂译，仅据技能说明，未确认获取途径与实际启用情况。"
+		},
+		{
+			"id": "skill-clerk11",
+			"names": {
+				"zh-Hans": "微笑传道者",
+				"ja": "笑顔の伝道師",
+				"en": "People Pleaser"
+			},
+			"category": "店员技能表",
+			"stats": {
+				"effect": "提高所在店铺的人气。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 clerk_skill.txt ID 11。简中暂译，仅据技能说明，未确认获取途径与实际启用情况。"
+		},
+		{
+			"id": "skill-clerk12",
+			"names": {
+				"zh-Hans": "不浪费",
+				"ja": "もったいない",
+				"en": "No Waste"
+			},
+			"category": "店员技能表",
+			"stats": {
+				"effect": "降低所在店铺的材料费。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 clerk_skill.txt ID 12。简中暂译，仅据技能说明，未确认获取途径与实际启用情况。"
+		},
+		{
+			"id": "skill-clerk13",
+			"names": {
+				"zh-Hans": "降价大战",
+				"ja": "値下げ合戦",
+				"en": "Price Wars"
+			},
+			"category": "店员技能表",
+			"stats": {
+				"effect": "所在店铺的拉面打折出售，需留意销售额。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 clerk_skill.txt ID 13。简中暂译，仅据技能说明，未确认获取途径与实际启用情况。"
+		},
+		{
+			"id": "skill-clerk14",
+			"names": {
+				"zh-Hans": "挽留",
+				"ja": "引きとめ",
+				"en": "Worth Waiting For"
+			},
+			"category": "店员技能表",
+			"stats": {
+				"effect": "提高所在店铺顾客的耐心。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 clerk_skill.txt ID 14。简中暂译，仅据技能说明，未确认获取途径与实际启用情况。"
+		},
+		{
+			"id": "skill-clerk15",
+			"names": {
+				"zh-Hans": "接客达人",
+				"ja": "接客の達人",
+				"en": "Customer Favorite"
+			},
+			"category": "店员技能表",
+			"stats": {
+				"effect": "提高接过这名店员所送拉面的顾客给出的评分。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 clerk_skill.txt ID 15。简中暂译，仅据技能说明，未确认获取途径与实际启用情况。"
+		},
+		{
+			"id": "skill-clerk16",
+			"names": {
+				"zh-Hans": "美味魔法",
+				"ja": "美味しい魔法",
+				"en": "Perfectionist"
+			},
+			"category": "店员技能表",
+			"stats": {
+				"effect": "在拉面收尾时提高品质。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 clerk_skill.txt ID 16。简中暂译，仅据技能说明，未确认获取途径与实际启用情况。"
+		},
+		{
+			"id": "skill-clerk17",
+			"names": {
+				"zh-Hans": "匠人",
+				"ja": "職人",
+				"en": "Artisan"
+			},
+			"category": "店员技能表",
+			"stats": {
+				"effect": "同时提高烹饪、接客和速度。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 clerk_skill.txt ID 17。简中暂译，仅据技能说明，未确认获取途径与实际启用情况。"
+		},
+		{
+			"id": "skill-clerk18",
+			"names": {
+				"zh-Hans": "宣传能手",
+				"ja": "宣伝上手",
+				"en": "Attention Grabbing"
+			},
+			"category": "店员技能表",
+			"stats": {
+				"effect": "增加排队带来的知名度。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 clerk_skill.txt ID 18。简中暂译，仅据技能说明，未确认获取途径与实际启用情况。"
+		},
+		{
+			"id": "skill-clerk19",
+			"names": {
+				"zh-Hans": "努力家",
+				"ja": "努力家",
+				"en": "Hardworking"
+			},
+			"category": "店员技能表",
+			"stats": {
+				"effect": "增加店员获得的经验值。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 clerk_skill.txt ID 19。简中暂译，仅据技能说明，未确认获取途径与实际启用情况。"
+		},
+		{
+			"id": "skill-clerk20",
+			"names": {
+				"zh-Hans": "领袖气场",
+				"ja": "ｶﾘｽﾏｵｰﾗ",
+				"en": "Spotlight"
+			},
+			"category": "店员技能表",
+			"stats": {
+				"effect": "减轻竞争对手的影响。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 clerk_skill.txt ID 20。简中暂译，仅据技能说明，未确认获取途径与实际启用情况。"
+		}
+	]
+}

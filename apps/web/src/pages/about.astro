@@ -1,0 +1,110 @@
+---
+import {
+	Badge,
+	buttonVariants,
+	Card,
+	CardContent,
+	CardFooter,
+	PixelArrowUpRightIcon,
+	Separator,
+} from '@kairopedia/ui'
+
+import BaseLayout from '@/layouts/base-layout.astro'
+import { SITE } from '@/lib/site'
+
+const LICENSE_ROWS = [
+	{ label: '网站应用与工具源码（apps/web）', license: 'AGPL-3.0' },
+	{ label: 'Kairo-UI 组件库与文档站（packages/ui · apps/ui）', license: 'MIT' },
+	{ label: '数据 Schema 与校验器（packages/schema）', license: 'MIT' },
+	{ label: '结构化游戏数据（packages/data）', license: 'CC BY-SA 4.0' },
+	{ label: '原创攻略与资讯文章（content/guides）', license: 'CC BY-NC-SA 4.0' },
+] as const
+---
+
+<BaseLayout
+	description="关于 Kairopedia 非官方开罗游戏百科、官方图标版权边界与分目录开源许可证。"
+	title="关于与许可"
+>
+	<div class="mx-auto max-w-3xl">
+		<Card className="overflow-hidden">
+			<CardContent className="
+				space-y-6 p-6
+				sm:p-8
+			"
+			>
+				<header class="flex items-center justify-between gap-4">
+					<div class="space-y-1">
+						<p class="font-pixel-en text-[11px] text-kairo-amber-deep">ABOUT</p>
+						<h1 class="font-pixel text-2xl/tight text-kairo-ink">关于 Kairopedia</h1>
+					</div>
+					<img
+						class="
+							hidden h-16 w-auto shrink-0 pixel-art
+							sm:block
+						"
+						alt=""
+						height={64}
+						src="/pixel/kairo-wiki-island.png"
+						width={71}
+					/>
+				</header>
+
+				<Separator dashed />
+
+				<section class="space-y-2.5 text-sm/7 text-kairo-ink/90">
+					<h2 class="font-pixel text-base text-kairo-ink">非官方粉丝站声明</h2>
+					<p>
+						Kairopedia 是由玩家维护的非官方开罗游戏百科，与株式会社カイロソフト（Kairosoft Co., Ltd.）无隶属或授权关系。
+					</p>
+					<p>
+						游戏图标、截图，以及图鉴、页头和首页角色中的游戏素材归 © Kairosoft 及相应权利方所有，仅用于识别作品、词条和角色，不适用本站的开放数据许可。
+					</p>
+				</section>
+
+				<Separator dashed />
+
+				<section class="space-y-3 text-sm/7 text-kairo-ink/90">
+					<h2 class="font-pixel text-base text-kairo-ink">分目录许可证</h2>
+					<ul class="space-y-2 text-xs text-kairo-ink-muted">
+						{LICENSE_ROWS.map(row => (
+							<li class="
+								flex flex-wrap items-center justify-between gap-2 rounded-[5px] border border-kairo-border-hairline bg-kairo-canvas px-3.5
+								py-2
+							"
+							>
+								<span class="font-medium text-kairo-ink">{row.label}</span>
+								<Badge className="font-pixel-en text-[10px]" variant="outline">
+									{row.license}
+								</Badge>
+							</li>
+						))}
+					</ul>
+				</section>
+			</CardContent>
+
+			<CardFooter className="flex-wrap text-xs text-kairo-ink-muted">
+				<span>欢迎提交数据勘误、实测组合或原创攻略。</span>
+				<div class="flex flex-wrap items-center gap-2">
+					<a
+						class={buttonVariants({ size: 'sm', variant: 'outline' })}
+						href="https://ui.kairopedia.com"
+						rel="noreferrer"
+						target="_blank"
+					>
+						<span>Kairo-UI</span>
+						<PixelArrowUpRightIcon className="size-3.5" />
+					</a>
+					<a
+						class={buttonVariants({ size: 'sm', variant: 'primary' })}
+						href={SITE.github}
+						rel="noreferrer"
+						target="_blank"
+					>
+						<span>GitHub 仓库</span>
+						<PixelArrowUpRightIcon className="size-3.5" />
+					</a>
+				</div>
+			</CardFooter>
+		</Card>
+	</div>
+</BaseLayout>

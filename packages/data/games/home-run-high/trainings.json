@@ -1,0 +1,1622 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "home-run-high",
+	"type": "training",
+	"label": "特训消耗、成长与技能条件",
+	"columns": {
+		"series": {
+			"label": "特训系列"
+		},
+		"stage": {
+			"label": "阶段"
+		},
+		"gain": {
+			"label": "每次获得"
+		},
+		"expense": {
+			"label": "消耗"
+		},
+		"fatigue": {
+			"label": "疲劳"
+		},
+		"recovery": {
+			"label": "消除疲劳"
+		},
+		"next": {
+			"label": "下一阶段所需次数"
+		},
+		"learn": {
+			"label": "有机会习得（条件估计）"
+		},
+		"unlock": {
+			"label": "获得方法"
+		},
+		"cost": {
+			"label": "体育点消耗",
+			"suffix": "点"
+		}
+	},
+	"items": [
+		{
+			"id": "training-t0",
+			"names": {
+				"zh-Hans": "空挥",
+				"zh-Hant": "空揮",
+				"ja": "素振り",
+				"en": "Swinging"
+			},
+			"stats": {
+				"series": "空挥",
+				"stage": 1,
+				"gain": "打击 EXP +30 体力 +1 精准 +3 力量 +1",
+				"expense": "6 运动点数",
+				"fatigue": 30,
+				"next": "9",
+				"learn": "精准力提升 (使用20次后，能力200)；精准无比 (使用100次后，能力1000)；对右投手○ (使用200次后，能力2000)；对左投手○ (使用200次后，能力2000)；抓住机会 (使用200次后，能力2000)",
+				"unlock": "游戏开始时即可使用"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 1 行（编号 0）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "training-t1",
+			"names": {
+				"zh-Hans": "球座击球",
+				"zh-Hant": "球座擊球",
+				"ja": "ティーバッティング",
+				"en": "Tee Batting"
+			},
+			"stats": {
+				"series": "空挥",
+				"stage": 2,
+				"gain": "打击 EXP +60 体力 +1 精准 +4 力量 +1",
+				"expense": "10 运动点数",
+				"fatigue": 48,
+				"next": "13",
+				"learn": "精准力提升 (使用20次后，能力200)；精准无比 (使用100次后，能力1000)；选球眼力○ (使用120次后，能力1200)；对右投手○ (使用200次后，能力2000)；对左投手○ (使用200次后，能力2000)；抓住机会 (使用200次后，能力2000)",
+				"unlock": "「空挥」训练9次（按每次6点计，共需54运动点数）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 2 行（编号 1）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 trainingData.txt 第 1 行（编号 0）"
+		},
+		{
+			"id": "training-t2",
+			"names": {
+				"zh-Hans": "轻投球击球",
+				"zh-Hant": "輕投球擊球",
+				"ja": "トスバッティング",
+				"en": "Toss Batting"
+			},
+			"stats": {
+				"series": "空挥",
+				"stage": 3,
+				"gain": "打击 EXP +90 体力 +2 精准 +6 力量 +2",
+				"expense": "16 运动点数",
+				"fatigue": 65,
+				"next": "19",
+				"learn": "精准力提升 (使用20次后，能力200)；精准无比 (使用100次后，能力1000)；选球眼力○ (使用120次后，能力1200)；安打制造机 (使用150次后，能力1500)；对右投手○ (使用200次后，能力2000)；对左投手○ (使用200次后，能力2000)；抓住机会 (使用200次后，能力2000)",
+				"unlock": "「球座击球」训练13次（按每次10点计，共需130运动点数）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 3 行（编号 2）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 trainingData.txt 第 2 行（编号 1）"
+		},
+		{
+			"id": "training-t3",
+			"names": {
+				"zh-Hans": "精准击球",
+				"zh-Hant": "精准擊球",
+				"ja": "ミートバッティング",
+				"en": "Strike Zone Drill"
+			},
+			"stats": {
+				"series": "空挥",
+				"stage": 4,
+				"gain": "打击 EXP +120 体力 +2 精准 +9 力量 +2",
+				"expense": "25 运动点数",
+				"fatigue": 83,
+				"next": "28",
+				"learn": "精准力提升 (使用20次后，能力200)；精准无比 (使用100次后，能力1000)；选球眼力○ (使用120次后，能力1200)；安打制造机 (使用150次后，能力1500)；对右投手○ (使用200次后，能力2000)；对左投手○ (使用200次后，能力2000)；抓住机会 (使用200次后，能力2000)",
+				"unlock": "「轻投球击球」训练19次（按每次16点计，共需304运动点数）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 4 行（编号 3）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 trainingData.txt 第 3 行（编号 2）"
+		},
+		{
+			"id": "training-t4",
+			"names": {
+				"zh-Hans": "自由击球",
+				"zh-Hant": "自由擊球",
+				"ja": "フリーバッティング",
+				"en": "Freestyle Batting"
+			},
+			"stats": {
+				"series": "空挥",
+				"stage": 5,
+				"gain": "打击 EXP +150 体力 +3 精准 +13 力量 +3",
+				"expense": "40 运动点数",
+				"fatigue": 100,
+				"learn": "精准力提升 (使用20次后，能力200)；精准无比 (使用100次后，能力1000)；选球眼力○ (使用120次后，能力1200)；安打制造机 (使用150次后，能力1500)；对右投手○ (使用200次后，能力2000)；对左投手○ (使用200次后，能力2000)；抓住机会 (使用200次后，能力2000)",
+				"unlock": "「精准击球」训练28次（按每次25点计，共需700运动点数）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 5 行（编号 4）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 trainingData.txt 第 4 行（编号 3）"
+		},
+		{
+			"id": "training-t5",
+			"names": {
+				"zh-Hans": "铁哑铃",
+				"zh-Hant": "鐵啞鈴",
+				"ja": "ダンベル",
+				"en": "Dumbbells"
+			},
+			"stats": {
+				"series": "铁哑铃",
+				"stage": 1,
+				"gain": "打击 EXP +36 体力 +1 精准 +1 力量 +3",
+				"expense": "7 运动点数",
+				"fatigue": 30,
+				"next": "9",
+				"learn": "长打力提升 (使用20次后，能力200)；超级力量 (使用100次后，能力1000)；对右投手○ (使用200次后，能力2000)；对左投手○ (使用200次后，能力2000)；抓住机会 (使用200次后，能力2000)",
+				"unlock": "游戏开始时即可使用"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 6 行（编号 5）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "training-t6",
+			"names": {
+				"zh-Hans": "深蹲",
+				"zh-Hant": "深蹲",
+				"ja": "スクワット",
+				"en": "Squats"
+			},
+			"stats": {
+				"series": "铁哑铃",
+				"stage": 2,
+				"gain": "打击 EXP +72 体力 +1 精准 +1 力量 +4",
+				"expense": "11 运动点数",
+				"fatigue": 48,
+				"next": "13",
+				"learn": "长打力提升 (使用20次后，能力200)；超级力量 (使用100次后，能力1000)；对右投手○ (使用200次后，能力2000)；对左投手○ (使用200次后，能力2000)；抓住机会 (使用200次后，能力2000)",
+				"unlock": "「铁哑铃」训练9次（按每次7点计，共需63运动点数）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 7 行（编号 6）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 trainingData.txt 第 6 行（编号 5）"
+		},
+		{
+			"id": "training-t7",
+			"names": {
+				"zh-Hans": "仰卧推举",
+				"zh-Hant": "仰臥推舉",
+				"ja": "ベンチプレス",
+				"en": "Bench Presses"
+			},
+			"stats": {
+				"series": "铁哑铃",
+				"stage": 3,
+				"gain": "打击 EXP +108 体力 +2 精准 +2 力量 +6",
+				"expense": "17 运动点数",
+				"fatigue": 65,
+				"next": "19",
+				"learn": "长打力提升 (使用20次后，能力200)；超级力量 (使用100次后，能力1000)；本垒打击球手 (使用120次后，能力1200)；人生逆转本垒打 (使用200次后，能力2000)；对右投手○ (使用200次后，能力2000)；对左投手○ (使用200次后，能力2000)；抓住机会 (使用200次后，能力2000)",
+				"unlock": "「深蹲」训练13次（按每次11点计，共需143运动点数）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 8 行（编号 7）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 trainingData.txt 第 7 行（编号 6）"
+		},
+		{
+			"id": "training-t8",
+			"names": {
+				"zh-Hans": "加压训练",
+				"zh-Hant": "加壓訓練",
+				"ja": "加圧トレーニング",
+				"en": "Kaatsu Training"
+			},
+			"stats": {
+				"series": "铁哑铃",
+				"stage": 4,
+				"gain": "打击 EXP +144 体力 +2 精准 +2 力量 +9",
+				"expense": "27 运动点数",
+				"fatigue": 83,
+				"next": "28",
+				"learn": "长打力提升 (使用20次后，能力200)；超级力量 (使用100次后，能力1000)；本垒打击球手 (使用120次后，能力1200)；人生逆转本垒打 (使用200次后，能力2000)；对右投手○ (使用200次后，能力2000)；对左投手○ (使用200次后，能力2000)；抓住机会 (使用200次后，能力2000)",
+				"unlock": "「仰卧推举」训练19次（按每次17点计，共需323运动点数）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 9 行（编号 8）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 trainingData.txt 第 8 行（编号 7）"
+		},
+		{
+			"id": "training-t9",
+			"names": {
+				"zh-Hans": "重力训练",
+				"zh-Hant": "重力訓練",
+				"ja": "重力トレーニング",
+				"en": "Gravity Training"
+			},
+			"stats": {
+				"series": "铁哑铃",
+				"stage": 5,
+				"gain": "打击 EXP +180 体力 +3 精准 +3 力量 +13",
+				"expense": "43 运动点数",
+				"fatigue": 100,
+				"learn": "长打力提升 (使用20次后，能力200)；超级力量 (使用100次后，能力1000)；本垒打击球手 (使用120次后，能力1200)；人生逆转本垒打 (使用200次后，能力2000)；满垒男 (使用200次后，能力2000)；对右投手○ (使用200次后，能力2000)；对左投手○ (使用200次后，能力2000)；抓住机会 (使用200次后，能力2000)",
+				"unlock": "「加压训练」训练28次（按每次27点计，共需756运动点数）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 10 行（编号 9）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 trainingData.txt 第 9 行（编号 8）"
+		},
+		{
+			"id": "training-t10",
+			"names": {
+				"zh-Hans": "触击学习",
+				"zh-Hant": "觸擊學習",
+				"ja": "バント講習",
+				"en": "Bunt Class"
+			},
+			"stats": {
+				"series": "触击学习",
+				"stage": 1,
+				"gain": "打击 EXP +15 精准 +2 力量 +1 速度 +1 学力 +1",
+				"expense": "6 运动点数",
+				"fatigue": 30,
+				"next": "9",
+				"learn": "精准力提升 (使用30次后，能力300)；精准无比 (使用150次后，能力1500)；对右投手○ (使用200次后，能力2000)；对左投手○ (使用200次后，能力2000)；抓住机会 (使用200次后，能力2000)"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 11 行（编号 10）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "training-t11",
+			"names": {
+				"zh-Hans": "想象训练",
+				"zh-Hant": "想像訓練",
+				"ja": "イメージトレーニング",
+				"en": "Mental Prep"
+			},
+			"stats": {
+				"series": "触击学习",
+				"stage": 2,
+				"gain": "打击 EXP +30 精准 +3 力量 +1 速度 +1 学力 +1",
+				"expense": "9 运动点数",
+				"fatigue": 48,
+				"next": "13",
+				"learn": "精准力提升 (使用30次后，能力300)；精准无比 (使用150次后，能力1500)；对右投手○ (使用200次后，能力2000)；对左投手○ (使用200次后，能力2000)；抓住机会 (使用200次后，能力2000)",
+				"unlock": "「触击学习」训练9次（按每次6点计，共需54运动点数）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 12 行（编号 11）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 trainingData.txt 第 11 行（编号 10）"
+		},
+		{
+			"id": "training-t12",
+			"names": {
+				"zh-Hans": "触击姿势",
+				"zh-Hant": "觸擊姿勢",
+				"ja": "バント構え",
+				"en": "Bunting Posture"
+			},
+			"stats": {
+				"series": "触击学习",
+				"stage": 3,
+				"gain": "打击 EXP +45 精准 +4 力量 +2 速度 +2 学力 +1",
+				"expense": "14 运动点数",
+				"fatigue": 65,
+				"next": "19",
+				"learn": "精准力提升 (使用30次后，能力300)；精准无比 (使用150次后，能力1500)；触击达人 (使用150次后，能力1500)；选球眼力○ (使用100次后，能力1000)；对右投手○ (使用200次后，能力2000)；对左投手○ (使用200次后，能力2000)；抓住机会 (使用200次后，能力2000)",
+				"unlock": "「想象训练」训练13次（按每次9点计，共需117运动点数）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 13 行（编号 12）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 trainingData.txt 第 12 行（编号 11）"
+		},
+		{
+			"id": "training-t13",
+			"names": {
+				"zh-Hans": "动作练习",
+				"zh-Hant": "動作練習",
+				"ja": "動作練習",
+				"en": "Motor Skills"
+			},
+			"stats": {
+				"series": "触击学习",
+				"stage": 4,
+				"gain": "打击 EXP +60 精准 +6 力量 +2 速度 +2 学力 +1",
+				"expense": "22 运动点数",
+				"fatigue": 83,
+				"next": "28",
+				"learn": "精准力提升 (使用30次后，能力300)；精准无比 (使用150次后，能力1500)；触击达人 (使用150次后，能力1500)；选球眼力○ (使用100次后，能力1000)；对右投手○ (使用200次后，能力2000)；对左投手○ (使用200次后，能力2000)；抓住机会 (使用200次后，能力2000)",
+				"unlock": "「触击姿势」训练19次（按每次14点计，共需266运动点数）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 14 行（编号 13）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 trainingData.txt 第 13 行（编号 12）"
+		},
+		{
+			"id": "training-t14",
+			"names": {
+				"zh-Hans": "触击防守",
+				"zh-Hant": "觸擊防守",
+				"ja": "バントノック",
+				"en": "Fungo Hitting"
+			},
+			"stats": {
+				"series": "触击学习",
+				"stage": 5,
+				"gain": "打击 EXP +75 精准 +9 力量 +3 速度 +3 学力 +1",
+				"expense": "35 运动点数",
+				"fatigue": 100,
+				"learn": "精准力提升 (使用30次后，能力300)；精准无比 (使用150次后，能力1500)；触击达人 (使用150次后，能力1500)；选球眼力○ (使用100次后，能力1000)",
+				"unlock": "「动作练习」训练28次（按每次22点计，共需616运动点数）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 15 行（编号 14）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 trainingData.txt 第 14 行（编号 13）"
+		},
+		{
+			"id": "training-t15",
+			"names": {
+				"zh-Hans": "捡球",
+				"zh-Hant": "撿球",
+				"ja": "ボール拾い",
+				"en": "Ball Retrieving"
+			},
+			"stats": {
+				"series": "捡球",
+				"stage": 1,
+				"gain": "投手 EXP +30 体力 +1 球速 +3 控制 +2",
+				"expense": "7 运动点数",
+				"fatigue": 30,
+				"next": "9",
+				"learn": "球速提升 (使用20次后，能力200)；超速球 (使用100次后，能力1000)；临危不乱 (使用200次后，能力2000)；对右击球手○ (使用200次后，能力2000)；对左击球手○ (使用200次后，能力2000)；节奏感不错的投球 (使用200次后，能力2000)",
+				"unlock": "游戏开始时即可使用"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 16 行（编号 15）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "training-t16",
+			"names": {
+				"zh-Hans": "姿势矫正",
+				"zh-Hant": "姿勢矯正",
+				"ja": "フォーム矯正",
+				"en": "Correct Posture"
+			},
+			"stats": {
+				"series": "捡球",
+				"stage": 2,
+				"gain": "投手 EXP +60 体力 +1 球速 +4 控制 +3",
+				"expense": "11 运动点数",
+				"fatigue": 48,
+				"next": "13",
+				"learn": "球速提升 (使用20次后，能力200)；超速球 (使用100次后，能力1000)；临危不乱 (使用200次后，能力2000)；对右击球手○ (使用200次后，能力2000)；对左击球手○ (使用200次后，能力2000)；节奏感不错的投球 (使用200次后，能力2000)",
+				"unlock": "「捡球」训练9次（按每次7点计，共需63运动点数）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 17 行（编号 16）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 trainingData.txt 第 16 行（编号 15）"
+		},
+		{
+			"id": "training-t17",
+			"names": {
+				"zh-Hans": "投球",
+				"zh-Hant": "投球",
+				"ja": "ボール投げ込み",
+				"en": "Ball Throwing"
+			},
+			"stats": {
+				"series": "捡球",
+				"stage": 3,
+				"gain": "投手 EXP +90 体力 +2 球速 +6 控制 +4",
+				"expense": "17 运动点数",
+				"fatigue": 65,
+				"next": "19",
+				"learn": "球速提升 (使用20次后，能力200)；超速球 (使用100次后，能力1000)；臂力惊人的投手 (使用150次后，能力1500)；临危不乱 (使用200次后，能力2000)；对右击球手○ (使用200次后，能力2000)；对左击球手○ (使用200次后，能力2000)；节奏感不错的投球 (使用200次后，能力2000)",
+				"unlock": "「姿势矫正」训练13次（按每次11点计，共需143运动点数）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 18 行（编号 17）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 trainingData.txt 第 17 行（编号 16）"
+		},
+		{
+			"id": "training-t18",
+			"names": {
+				"zh-Hans": "击鸟",
+				"zh-Hant": "擊鳥",
+				"ja": "鳥を落とす",
+				"en": "Bird Shooter"
+			},
+			"stats": {
+				"series": "捡球",
+				"stage": 4,
+				"gain": "投手 EXP +120 体力 +2 球速 +9 控制 +6",
+				"expense": "27 运动点数",
+				"fatigue": 83,
+				"next": "28",
+				"learn": "球速提升 (使用20次后，能力200)；超速球 (使用100次后，能力1000)；臂力惊人的投手 (使用150次后，能力1500)；临危不乱 (使用200次后，能力2000)；对右击球手○ (使用200次后，能力2000)；对左击球手○ (使用200次后，能力2000)；节奏感不错的投球 (使用200次后，能力2000)",
+				"unlock": "「投球」训练19次（按每次17点计，共需323运动点数）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 19 行（编号 18）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 trainingData.txt 第 18 行（编号 17）"
+		},
+		{
+			"id": "training-t19",
+			"names": {
+				"zh-Hans": "射击飞机",
+				"zh-Hant": "射擊飛機",
+				"ja": "飛行機を狙う",
+				"en": "Plane Menace"
+			},
+			"stats": {
+				"series": "捡球",
+				"stage": 5,
+				"gain": "投手 EXP +150 体力 +3 球速 +13 控制 +9",
+				"expense": "43 运动点数",
+				"fatigue": 100,
+				"learn": "球速提升 (使用20次后，能力200)；超速球 (使用100次后，能力1000)；臂力惊人的投手 (使用150次后，能力1500)；临危不乱 (使用200次后，能力2000)；对右击球手○ (使用200次后，能力2000)；对左击球手○ (使用200次后，能力2000)；节奏感不错的投球 (使用200次后，能力2000)",
+				"unlock": "「击鸟」训练28次（按每次27点计，共需756运动点数）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 20 行（编号 19）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 trainingData.txt 第 19 行（编号 18）"
+		},
+		{
+			"id": "training-t20",
+			"names": {
+				"zh-Hans": "影子投球",
+				"zh-Hant": "影子投球",
+				"ja": "シャドーピッチング",
+				"en": "Shadow Pitching"
+			},
+			"stats": {
+				"series": "影子投球",
+				"stage": 1,
+				"gain": "投手 EXP +24 体力 +1 球速 +2 控制 +3 变化球 +1",
+				"expense": "6 运动点数",
+				"fatigue": 30,
+				"next": "9",
+				"learn": "控制力提升 (使用20次后，能力200)；顶级控制力 (使用100次后，能力1000)；临危不乱 (使用200次后，能力2000)；对右击球手○ (使用200次后，能力2000)；对左击球手○ (使用200次后，能力2000)；节奏感不错的投球 (使用200次后，能力2000)",
+				"unlock": "游戏开始时即可使用"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 21 行（编号 20）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "training-t21",
+			"names": {
+				"zh-Hans": "打靶",
+				"zh-Hant": "打靶",
+				"ja": "的当て",
+				"en": "Target Practice"
+			},
+			"stats": {
+				"series": "影子投球",
+				"stage": 2,
+				"gain": "投手 EXP +48 体力 +1 球速 +3 控制 +4 变化球 +1",
+				"expense": "9 运动点数",
+				"fatigue": 48,
+				"next": "13",
+				"learn": "控制力提升 (使用20次后，能力200)；顶级控制力 (使用100次后，能力1000)；临危不乱 (使用200次后，能力2000)；对右击球手○ (使用200次后，能力2000)；对左击球手○ (使用200次后，能力2000)；节奏感不错的投球 (使用200次后，能力2000)",
+				"unlock": "「影子投球」训练9次（按每次6点计，共需54运动点数）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 22 行（编号 21）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 trainingData.txt 第 21 行（编号 20）"
+		},
+		{
+			"id": "training-t22",
+			"names": {
+				"zh-Hans": "精神统一",
+				"zh-Hant": "精神統一",
+				"ja": "精神統一",
+				"en": "Focus Training"
+			},
+			"stats": {
+				"series": "影子投球",
+				"stage": 3,
+				"gain": "投手 EXP +72 体力 +2 球速 +4 控制 +6 变化球 +2",
+				"expense": "14 运动点数",
+				"fatigue": 65,
+				"next": "19",
+				"learn": "控制力提升 (使用20次后，能力200)；顶级控制力 (使用100次后，能力1000)；精密机器 (使用150次后，能力1500)；临危不乱 (使用200次后，能力2000)；对右击球手○ (使用200次后，能力2000)；对左击球手○ (使用200次后，能力2000)；节奏感不错的投球 (使用200次后，能力2000)",
+				"unlock": "「打靶」训练13次（按每次9点计，共需117运动点数）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 23 行（编号 22）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 trainingData.txt 第 22 行（编号 21）"
+		},
+		{
+			"id": "training-t23",
+			"names": {
+				"zh-Hans": "灭蜡烛",
+				"zh-Hant": "滅蠟燭",
+				"ja": "ロウソクを消す",
+				"en": "Candle Blower"
+			},
+			"stats": {
+				"series": "影子投球",
+				"stage": 4,
+				"gain": "投手 EXP +96 体力 +2 球速 +6 控制 +9 变化球 +2",
+				"expense": "22 运动点数",
+				"fatigue": 83,
+				"next": "28",
+				"learn": "控制力提升 (使用20次后，能力200)；顶级控制力 (使用100次后，能力1000)；精密机器 (使用150次后，能力1500)；临危不乱 (使用200次后，能力2000)；对右击球手○ (使用200次后，能力2000)；对左击球手○ (使用200次后，能力2000)；节奏感不错的投球 (使用200次后，能力2000)",
+				"unlock": "「精神统一」训练19次（按每次14点计，共需266运动点数）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 24 行（编号 23）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 trainingData.txt 第 23 行（编号 22）"
+		},
+		{
+			"id": "training-t24",
+			"names": {
+				"zh-Hans": "蒙眼打靶",
+				"zh-Hant": "蒙眼打靶",
+				"ja": "目隠し的当て",
+				"en": "Blindfold Practice"
+			},
+			"stats": {
+				"series": "影子投球",
+				"stage": 5,
+				"gain": "投手 EXP +120 体力 +3 球速 +9 控制 +13 变化球 +3",
+				"expense": "35 运动点数",
+				"fatigue": 100,
+				"learn": "控制力提升 (使用20次后，能力200)；顶级控制力 (使用100次后，能力1000)；精密机器 (使用150次后，能力1500)；临危不乱 (使用200次后，能力2000)；对右击球手○ (使用200次后，能力2000)；对左击球手○ (使用200次后，能力2000)；节奏感不错的投球 (使用200次后，能力2000)",
+				"unlock": "「灭蜡烛」训练28次（按每次22点计，共需616运动点数）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 25 行（编号 24）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 trainingData.txt 第 24 行（编号 23）"
+		},
+		{
+			"id": "training-t25",
+			"names": {
+				"zh-Hans": "俯卧撑",
+				"zh-Hant": "俯臥撐",
+				"ja": "腕立て伏せ",
+				"en": "Push Ups"
+			},
+			"stats": {
+				"series": "俯卧撑",
+				"stage": 1,
+				"gain": "投手 EXP +27 体力 +2 球速 +1 控制 +1 变化球 +3",
+				"expense": "7 运动点数",
+				"fatigue": 30,
+				"next": "9",
+				"learn": "变化球提升 (使用20次后，能力1000)；魔球的曲线 (使用100次后，能力1000)；临危不乱 (使用200次后，能力2000)；对右击球手○ (使用200次后，能力2000)；对左击球手○ (使用200次后，能力2000)；节奏感不错的投球 (使用200次后，能力2000)"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 26 行（编号 25）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "training-t26",
+			"names": {
+				"zh-Hans": "变化球学习",
+				"zh-Hant": "變化球學習",
+				"ja": "変化球講習",
+				"en": "Pitch Drill"
+			},
+			"stats": {
+				"series": "俯卧撑",
+				"stage": 2,
+				"gain": "投手 EXP +54 体力 +3 球速 +1 控制 +1 变化球 +4",
+				"expense": "11 运动点数",
+				"fatigue": 48,
+				"next": "13",
+				"learn": "变化球提升 (使用20次后，能力1000)；魔球的曲线 (使用100次后，能力1000)；临危不乱 (使用200次后，能力2000)；对右击球手○ (使用200次后，能力2000)；对左击球手○ (使用200次后，能力2000)；节奏感不错的投球 (使用200次后，能力2000)",
+				"unlock": "「俯卧撑」训练9次（按每次7点计，共需63运动点数）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 27 行（编号 26）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 trainingData.txt 第 26 行（编号 25）"
+		},
+		{
+			"id": "training-t27",
+			"names": {
+				"zh-Hans": "快速球练习",
+				"zh-Hant": "快速球練習",
+				"ja": "スナップ練習",
+				"en": "Pitching Delivery"
+			},
+			"stats": {
+				"series": "俯卧撑",
+				"stage": 3,
+				"gain": "投手 EXP +81 体力 +4 球速 +1 控制 +1 变化球 +6",
+				"expense": "17 运动点数",
+				"fatigue": 65,
+				"next": "19",
+				"learn": "变化球提升 (使用20次后，能力1000)；魔球的曲线 (使用100次后，能力1000)；魔术师投手 (使用150次后，能力1500)；临危不乱 (使用200次后，能力2000)；对右击球手○ (使用200次后，能力2000)；对左击球手○ (使用200次后，能力2000)；节奏感不错的投球 (使用200次后，能力2000)",
+				"unlock": "「变化球学习」训练13次（按每次11点计，共需143运动点数）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 28 行（编号 27）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 trainingData.txt 第 27 行（编号 26）"
+		},
+		{
+			"id": "training-t28",
+			"names": {
+				"zh-Hans": "握力训练",
+				"zh-Hant": "握力訓練",
+				"ja": "握力トレーニング",
+				"en": "Grip Training"
+			},
+			"stats": {
+				"series": "俯卧撑",
+				"stage": 4,
+				"gain": "投手 EXP +108 体力 +6 球速 +1 控制 +1 变化球 +9",
+				"expense": "27 运动点数",
+				"fatigue": 83,
+				"next": "28",
+				"learn": "变化球提升 (使用20次后，能力1000)；魔球的曲线 (使用100次后，能力1000)；魔术师投手 (使用150次后，能力1500)；临危不乱 (使用200次后，能力2000)；对右击球手○ (使用200次后，能力2000)；对左击球手○ (使用200次后，能力2000)；节奏感不错的投球 (使用200次后，能力2000)",
+				"unlock": "「快速球练习」训练19次（按每次17点计，共需323运动点数）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 29 行（编号 28）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 trainingData.txt 第 28 行（编号 27）"
+		},
+		{
+			"id": "training-t29",
+			"names": {
+				"zh-Hans": "打弯硬币",
+				"zh-Hant": "打彎硬幣",
+				"ja": "コインを曲げる",
+				"en": "Coin Bending"
+			},
+			"stats": {
+				"series": "俯卧撑",
+				"stage": 5,
+				"gain": "投手 EXP +135 体力 +9 球速 +1 控制 +1 变化球 +13",
+				"expense": "43 运动点数",
+				"fatigue": 100,
+				"learn": "变化球提升 (使用20次后，能力1000)；魔球的曲线 (使用100次后，能力1000)；魔术师投手 (使用150次后，能力1500)；三振机器 (使用250次后，能力2500)；临危不乱 (使用200次后，能力2000)；对右击球手○ (使用200次后，能力2000)；对左击球手○ (使用200次后，能力2000)；节奏感不错的投球 (使用200次后，能力2000)",
+				"unlock": "「握力训练」训练28次（按每次27点计，共需756运动点数）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 30 行（编号 29）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 trainingData.txt 第 29 行（编号 28）"
+		},
+		{
+			"id": "training-1",
+			"names": {
+				"zh-Hans": "曲球训练",
+				"ja": "カーブの練習",
+				"zh-Hant": "曲球訓練",
+				"en": "Curveball Drill"
+			},
+			"otherNames": [
+				{
+					"name": "曲球",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"series": "曲球训练",
+				"stage": 1,
+				"gain": "投手 EXP +30 球速 +1 控制 +1 变化球 +3",
+				"expense": "7 运动点数",
+				"fatigue": 30,
+				"learn": "变化球提升 (使用20次后，能力200)；魔球的曲线 (使用100次后，能力1000)；曲球 (使用5次后，能力100)",
+				"cost": 7
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 31 行（编号 30）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "training-2",
+			"names": {
+				"zh-Hans": "滑球训练",
+				"ja": "スライダーの練習",
+				"zh-Hant": "滑球訓練",
+				"en": "Slider Drill"
+			},
+			"otherNames": [
+				{
+					"name": "滑球",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"series": "滑球训练",
+				"stage": 1,
+				"gain": "投手 EXP +50 球速 +1 控制 +1 变化球 +4",
+				"expense": "7 运动点数",
+				"fatigue": 30,
+				"learn": "变化球提升 (使用20次后，能力200)；魔球的曲线 (使用100次后，能力1000)；滑球 (使用7次后，能力150)",
+				"cost": 7
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 32 行（编号 31）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "training-3",
+			"names": {
+				"zh-Hans": "指叉球训练",
+				"ja": "フォークの練習",
+				"zh-Hant": "指叉球訓練",
+				"en": "Forkball Drill"
+			},
+			"otherNames": [
+				{
+					"name": "叉指球",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"series": "指叉球训练",
+				"stage": 1,
+				"gain": "投手 EXP +70 球速 +1 控制 +1 变化球 +5",
+				"expense": "7 运动点数",
+				"fatigue": 30,
+				"learn": "变化球提升 (使用20次后，能力200)；魔球的曲线 (使用100次后，能力1000)；指叉球 (使用10次后，能力200)",
+				"cost": 7
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 33 行（编号 32）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "training-4",
+			"names": {
+				"zh-Hans": "喷射球训练",
+				"ja": "シュートの練習",
+				"zh-Hant": "噴射球訓練",
+				"en": "Shootball Drill"
+			},
+			"otherNames": [
+				{
+					"name": "喷射球",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"series": "喷射球训练",
+				"stage": 1,
+				"gain": "投手 EXP +100 球速 +2 控制 +2 变化球 +7",
+				"expense": "7 运动点数",
+				"fatigue": 30,
+				"learn": "变化球提升 (使用20次后，能力200)；魔球的曲线 (使用100次后，能力1000)；魔术师投手 (使用150次后，能力1500)；喷射球 (使用12次后，能力250)",
+				"cost": 7
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 34 行（编号 33）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "training-5",
+			"names": {
+				"zh-Hans": "沉球训练",
+				"ja": "シンカーの練習",
+				"zh-Hant": "沉球訓練",
+				"en": "Sinker Drill"
+			},
+			"otherNames": [
+				{
+					"name": "伸卡球",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"series": "沉球训练",
+				"stage": 1,
+				"gain": "投手 EXP +120 球速 +2 控制 +2 变化球 +8",
+				"expense": "7 运动点数",
+				"fatigue": 30,
+				"learn": "变化球提升 (使用20次后，能力200)；魔球的曲线 (使用100次后，能力1000)；魔术师投手 (使用150次后，能力1500)；三振机器 (使用250次后，能力2500)；沉球 (使用15次后，能力300)",
+				"cost": 7
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 35 行（编号 34）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "training-6",
+			"names": {
+				"zh-Hans": "切球训练",
+				"ja": "カットボールの練習",
+				"zh-Hant": "切球訓練",
+				"en": "Cutter Drill"
+			},
+			"otherNames": [
+				{
+					"name": "卡特球",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"series": "切球训练",
+				"stage": 1,
+				"gain": "投手 EXP +130 球速 +2 控制 +2 变化球 +9",
+				"expense": "7 运动点数",
+				"fatigue": 30,
+				"learn": "变化球提升 (使用20次后，能力200)；魔球的曲线 (使用100次后，能力1000)；魔术师投手 (使用150次后，能力1500)；三振机器 (使用250次后，能力2500)；临危不乱 (使用200次后，能力2000)；切球 (使用20次后，能力400)",
+				"cost": 7
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 36 行（编号 35）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "training-7",
+			"names": {
+				"zh-Hans": "变速球训练",
+				"ja": "チェンジアップの練習",
+				"zh-Hant": "變速球訓練",
+				"en": "Changeup Drill"
+			},
+			"otherNames": [
+				{
+					"name": "变速球",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"series": "变速球训练",
+				"stage": 1,
+				"gain": "投手 EXP +150 球速 +3 控制 +3 变化球 +11",
+				"expense": "7 运动点数",
+				"fatigue": 30,
+				"learn": "变化球提升 (使用20次后，能力200)；魔球的曲线 (使用100次后，能力1000)；魔术师投手 (使用150次后，能力1500)；三振机器 (使用250次后，能力2500)；临危不乱 (使用200次后，能力2000)；对右击球手○ (使用200次后，能力2000)；对左击球手○ (使用200次后，能力2000)；变速球 (使用25次后，能力500)",
+				"cost": 7
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 37 行（编号 36）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "training-8",
+			"names": {
+				"zh-Hans": "快速指叉球训练",
+				"ja": "スプリットの練習",
+				"zh-Hant": "快速指叉球訓練",
+				"en": "Splitfinger Drill"
+			},
+			"otherNames": [
+				{
+					"name": "快速指叉球",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"series": "快速指叉球训练",
+				"stage": 1,
+				"gain": "投手 EXP +170 球速 +3 控制 +3 变化球 +12",
+				"expense": "7 运动点数",
+				"fatigue": 30,
+				"learn": "变化球提升 (使用20次后，能力200)；魔球的曲线 (使用100次后，能力1000)；魔术师投手 (使用150次后，能力1500)；三振机器 (使用250次后，能力2500)；临危不乱 (使用200次后，能力2000)；对右击球手○ (使用200次后，能力2000)；对左击球手○ (使用200次后，能力2000)；节奏感不错的投球 (使用200次后，能力2000)；快速指叉球 (使用40次后，能力1000)",
+				"cost": 7
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 38 行（编号 37）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "training-9",
+			"names": {
+				"zh-Hans": "蝴蝶球训练",
+				"ja": "ナックルの練習",
+				"zh-Hant": "蝴蝶球訓練",
+				"en": "Knuckle Drill"
+			},
+			"otherNames": [
+				{
+					"name": "蝴蝶球",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"series": "蝴蝶球训练",
+				"stage": 1,
+				"gain": "投手 EXP +200 球速 +3 控制 +3 变化球 +15",
+				"expense": "7 运动点数",
+				"fatigue": 30,
+				"learn": "变化球提升 (使用20次后，能力200)；魔球的曲线 (使用100次后，能力1000)；魔术师投手 (使用150次后，能力1500)；三振机器 (使用250次后，能力2500)；临危不乱 (使用200次后，能力2000)；对右击球手○ (使用200次后，能力2000)；对左击球手○ (使用200次后，能力2000)；节奏感不错的投球 (使用200次后，能力2000)；蝴蝶球 (使用50次后，能力1500)",
+				"cost": 7
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 39 行（编号 38）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "training-t39",
+			"names": {
+				"zh-Hans": "轻投训练",
+				"zh-Hant": "輕投訓練",
+				"ja": "トス練習",
+				"en": "Toss Practice"
+			},
+			"stats": {
+				"series": "轻投训练",
+				"stage": 1,
+				"gain": "补手 EXP +30 球速 +2 控制 +2",
+				"expense": "8 运动点数",
+				"fatigue": 30,
+				"next": "9",
+				"learn": "学力提升 (使用30次后，能力300)；大辞典能力 (使用150次后，能力1500)；助威之力 (使用200次后，能力2000)"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 40 行（编号 39）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "training-t40",
+			"names": {
+				"zh-Hans": "打网",
+				"zh-Hant": "打網",
+				"ja": "壁当て",
+				"en": "Wall Ball"
+			},
+			"stats": {
+				"series": "轻投训练",
+				"stage": 2,
+				"gain": "补手 EXP +60 球速 +3 控制 +3",
+				"expense": "12 运动点数",
+				"fatigue": 48,
+				"next": "13",
+				"learn": "学力提升 (使用30次后，能力300)；大辞典能力 (使用150次后，能力1500)；投球力强 (使用80次后，能力800)；助威之力 (使用200次后，能力2000)",
+				"unlock": "「轻投训练」训练9次（按每次8点计，共需72运动点数）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 41 行（编号 40）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 trainingData.txt 第 40 行（编号 39）"
+		},
+		{
+			"id": "training-t41",
+			"names": {
+				"zh-Hans": "抛接球",
+				"zh-Hant": "拋接球",
+				"ja": "キャッチボール",
+				"en": "Catch"
+			},
+			"stats": {
+				"series": "轻投训练",
+				"stage": 3,
+				"gain": "补手 EXP +90 球速 +4 控制 +4",
+				"expense": "19 运动点数",
+				"fatigue": 65,
+				"next": "19",
+				"learn": "学力提升 (使用30次后，能力300)；大辞典能力 (使用150次后，能力1500)；投球力强 (使用80次后，能力800)；助威之力 (使用200次后，能力2000)",
+				"unlock": "「打网」训练13次（按每次12点计，共需156运动点数）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 42 行（编号 41）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 trainingData.txt 第 41 行（编号 40）"
+		},
+		{
+			"id": "training-t42",
+			"names": {
+				"zh-Hans": "影子接球",
+				"zh-Hant": "影子接球",
+				"ja": "シャドーキャッチング",
+				"en": "Shadow Catch"
+			},
+			"stats": {
+				"series": "轻投训练",
+				"stage": 4,
+				"gain": "补手 EXP +120 球速 +5 控制 +5",
+				"expense": "30 运动点数",
+				"fatigue": 83,
+				"next": "28",
+				"learn": "学力提升 (使用30次后，能力300)；大辞典能力 (使用150次后，能力1500)；投球力强 (使用80次后，能力800)；助威之力 (使用200次后，能力2000)",
+				"unlock": "「抛接球」训练19次（按每次19点计，共需361运动点数）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 43 行（编号 42）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 trainingData.txt 第 42 行（编号 41）"
+		},
+		{
+			"id": "training-t43",
+			"names": {
+				"zh-Hans": "空手接球",
+				"zh-Hant": "空手接球",
+				"ja": "素手キャッチ",
+				"en": "Barehand Catch"
+			},
+			"stats": {
+				"series": "轻投训练",
+				"stage": 5,
+				"gain": "补手 EXP +150 球速 +6 控制 +6",
+				"expense": "48 运动点数",
+				"fatigue": 100,
+				"learn": "学力提升 (使用30次后，能力300)；大辞典能力 (使用150次后，能力1500)；投球力强 (使用80次后，能力800)；助威之力 (使用200次后，能力2000)",
+				"unlock": "「影子接球」训练28次（按每次30点计，共需840运动点数）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 44 行（编号 43）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 trainingData.txt 第 43 行（编号 42）"
+		},
+		{
+			"id": "training-t44",
+			"names": {
+				"zh-Hans": "中腰训练",
+				"zh-Hant": "中腰訓練",
+				"ja": "中腰練習",
+				"en": "Forward Bends"
+			},
+			"stats": {
+				"series": "中腰训练",
+				"stage": 1,
+				"gain": "内野 EXP +30 精准 +2 速度 +2",
+				"expense": "7 运动点数",
+				"fatigue": 30,
+				"next": "9",
+				"learn": "速度提升 (使用30次后，能力300)；飞毛腿 (使用150次后，能力1500)；助威之力 (使用200次后，能力2000)"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 45 行（编号 44）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "training-t45",
+			"names": {
+				"zh-Hans": "内野防守",
+				"zh-Hant": "內野防守",
+				"ja": "内野ノック",
+				"en": "Infield Fungo"
+			},
+			"stats": {
+				"series": "中腰训练",
+				"stage": 2,
+				"gain": "内野 EXP +60 精准 +3 速度 +3",
+				"expense": "11 运动点数",
+				"fatigue": 48,
+				"next": "13",
+				"learn": "速度提升 (使用30次后，能力300)；飞毛腿 (使用150次后，能力1500)；飘逸的步法 (使用80次后，能力800)；助威之力 (使用200次后，能力2000)",
+				"unlock": "「中腰训练」训练9次（按每次7点计，共需63运动点数）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 46 行（编号 45）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 trainingData.txt 第 45 行（编号 44）"
+		},
+		{
+			"id": "training-t46",
+			"names": {
+				"zh-Hans": "扔球",
+				"zh-Hant": "扔球",
+				"ja": "スローイング",
+				"en": "Throwing"
+			},
+			"stats": {
+				"series": "中腰训练",
+				"stage": 3,
+				"gain": "内野 EXP +90 精准 +4 速度 +4",
+				"expense": "17 运动点数",
+				"fatigue": 65,
+				"next": "19",
+				"learn": "速度提升 (使用30次后，能力300)；飞毛腿 (使用150次后，能力1500)；飘逸的步法 (使用80次后，能力800)；防守达人 (使用150次后，能力1500)；助威之力 (使用200次后，能力2000)",
+				"unlock": "「内野防守」训练13次（按每次11点计，共需143运动点数）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 47 行（编号 46）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 trainingData.txt 第 46 行（编号 45）"
+		},
+		{
+			"id": "training-t47",
+			"names": {
+				"zh-Hans": "接球训练",
+				"zh-Hant": "接球訓練",
+				"ja": "捕球練習",
+				"en": "Catching"
+			},
+			"stats": {
+				"series": "中腰训练",
+				"stage": 4,
+				"gain": "内野 EXP +120 精准 +5 速度 +5",
+				"expense": "27 运动点数",
+				"fatigue": 83,
+				"next": "28",
+				"learn": "速度提升 (使用30次后，能力300)；飞毛腿 (使用150次后，能力1500)；飘逸的步法 (使用80次后，能力800)；防守达人 (使用150次后，能力1500)；助威之力 (使用200次后，能力2000)",
+				"unlock": "「扔球」训练19次（按每次17点计，共需323运动点数）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 48 行（编号 47）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 trainingData.txt 第 47 行（编号 46）"
+		},
+		{
+			"id": "training-t48",
+			"names": {
+				"zh-Hans": "动态视力训练",
+				"zh-Hant": "動態視力訓練",
+				"ja": "動体視力練習",
+				"en": "Dynamic Vision"
+			},
+			"stats": {
+				"series": "中腰训练",
+				"stage": 5,
+				"gain": "内野 EXP +150 精准 +6 速度 +6",
+				"expense": "43 运动点数",
+				"fatigue": 100,
+				"learn": "速度提升 (使用30次后，能力300)；飞毛腿 (使用150次后，能力1500)；飘逸的步法 (使用80次后，能力800)；防守达人 (使用150次后，能力1500)；助威之力 (使用200次后，能力2000)",
+				"unlock": "「接球训练」训练28次（按每次27点计，共需756运动点数）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 49 行（编号 48）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 trainingData.txt 第 48 行（编号 47）"
+		},
+		{
+			"id": "training-t49",
+			"names": {
+				"zh-Hans": "左右横跳",
+				"zh-Hant": "左右橫跳",
+				"ja": "反復横跳び",
+				"en": "Side Step Drill"
+			},
+			"stats": {
+				"series": "左右横跳",
+				"stage": 1,
+				"gain": "外野 EXP +30 力量 +2 球速 +2",
+				"expense": "7 运动点数",
+				"fatigue": 30,
+				"next": "9",
+				"learn": "速度提升 (使用30次后，能力300)；飞毛腿 (使用150次后，能力1500)；助威之力 (使用200次后，能力2000)"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 50 行（编号 49）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "training-t50",
+			"names": {
+				"zh-Hans": "外野防守",
+				"zh-Hant": "外野防守",
+				"ja": "外野ノック",
+				"en": "Outfield Fungo"
+			},
+			"stats": {
+				"series": "左右横跳",
+				"stage": 2,
+				"gain": "外野 EXP +60 力量 +3 球速 +3",
+				"expense": "11 运动点数",
+				"fatigue": 48,
+				"next": "13",
+				"learn": "速度提升 (使用30次后，能力300)；飞毛腿 (使用150次后，能力1500)；助威之力 (使用200次后，能力2000)",
+				"unlock": "「左右横跳」训练9次（按每次7点计，共需63运动点数）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 51 行（编号 50）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 trainingData.txt 第 50 行（编号 49）"
+		},
+		{
+			"id": "training-t51",
+			"names": {
+				"zh-Hans": "高飞球接球",
+				"zh-Hant": "高飛球接球",
+				"ja": "フライ補球",
+				"en": "Fly Ball Catching"
+			},
+			"stats": {
+				"series": "左右横跳",
+				"stage": 3,
+				"gain": "外野 EXP +90 力量 +4 球速 +4",
+				"expense": "17 运动点数",
+				"fatigue": 65,
+				"next": "19",
+				"learn": "速度提升 (使用30次后，能力300)；飞毛腿 (使用150次后，能力1500)；投球力强 (使用80次后，能力800)；防守达人 (使用150次后，能力1500)；助威之力 (使用200次后，能力2000)",
+				"unlock": "「外野防守」训练13次（按每次11点计，共需143运动点数）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 52 行（编号 51）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 trainingData.txt 第 51 行（编号 50）"
+		},
+		{
+			"id": "training-t52",
+			"names": {
+				"zh-Hans": "远投训练",
+				"zh-Hant": "遠投訓練",
+				"ja": "遠投練習",
+				"en": "Long Toss"
+			},
+			"stats": {
+				"series": "左右横跳",
+				"stage": 4,
+				"gain": "外野 EXP +120 力量 +5 球速 +5",
+				"expense": "27 运动点数",
+				"fatigue": 83,
+				"next": "28",
+				"learn": "速度提升 (使用30次后，能力300)；飞毛腿 (使用150次后，能力1500)；投球力强 (使用80次后，能力800)；防守达人 (使用150次后，能力1500)；助威之力 (使用200次后，能力2000)",
+				"unlock": "「高飞球接球」训练19次（按每次17点计，共需323运动点数）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 53 行（编号 52）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 trainingData.txt 第 52 行（编号 51）"
+		},
+		{
+			"id": "training-t53",
+			"names": {
+				"zh-Hans": "鱼跃接球训练",
+				"zh-Hant": "魚躍接球訓練",
+				"ja": "ダイビング練習",
+				"en": "Diving Drill"
+			},
+			"stats": {
+				"series": "左右横跳",
+				"stage": 5,
+				"gain": "外野 EXP +150 力量 +6 球速 +6",
+				"expense": "43 运动点数",
+				"fatigue": 100,
+				"learn": "速度提升 (使用30次后，能力300)；飞毛腿 (使用150次后，能力1500)；投球力强 (使用80次后，能力800)；防守达人 (使用150次后，能力1500)；助威之力 (使用200次后，能力2000)",
+				"unlock": "「远投训练」训练28次（按每次27点计，共需756运动点数）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 54 行（编号 53）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 trainingData.txt 第 53 行（编号 52）"
+		},
+		{
+			"id": "training-t54",
+			"names": {
+				"zh-Hans": "长跑训练",
+				"zh-Hant": "長跑訓練",
+				"ja": "走り込み",
+				"en": "Running"
+			},
+			"stats": {
+				"series": "长跑训练",
+				"stage": 1,
+				"gain": "打击 EXP +18 体力 +1 速度 +3",
+				"expense": "6 运动点数",
+				"fatigue": 30,
+				"next": "9",
+				"learn": "速度提升 (使用20次后，能力200)；飞毛腿 (使用100次后，能力1000)"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 55 行（编号 54）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "training-t55",
+			"names": {
+				"zh-Hans": "河岸冲刺",
+				"zh-Hant": "河岸衝刺",
+				"ja": "河川敷ダッシュ",
+				"en": "Sprinting"
+			},
+			"stats": {
+				"series": "长跑训练",
+				"stage": 2,
+				"gain": "打击 EXP +36 体力 +1 速度 +4",
+				"expense": "9 运动点数",
+				"fatigue": 48,
+				"next": "13",
+				"learn": "速度提升 (使用20次后，能力200)；飞毛腿 (使用100次后，能力1000)",
+				"unlock": "「长跑训练」训练9次（按每次6点计，共需54运动点数）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 56 行（编号 55）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 trainingData.txt 第 55 行（编号 54）"
+		},
+		{
+			"id": "training-t56",
+			"names": {
+				"zh-Hans": "间歇跑",
+				"zh-Hant": "間歇跑",
+				"ja": "インターバルラン",
+				"en": "Interval Run"
+			},
+			"stats": {
+				"series": "长跑训练",
+				"stage": 3,
+				"gain": "打击 EXP +54 体力 +2 速度 +6",
+				"expense": "14 运动点数",
+				"fatigue": 65,
+				"next": "19",
+				"learn": "速度提升 (使用20次后，能力200)；飞毛腿 (使用100次后，能力1000)；盗垒大师 (使用150次后，能力1500)",
+				"unlock": "「河岸冲刺」训练13次（按每次9点计，共需117运动点数）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 57 行（编号 56）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 trainingData.txt 第 56 行（编号 55）"
+		},
+		{
+			"id": "training-t57",
+			"names": {
+				"zh-Hans": "全程马拉松",
+				"zh-Hant": "全程馬拉松",
+				"ja": "フルマラソン",
+				"en": "Full Marathon"
+			},
+			"stats": {
+				"series": "长跑训练",
+				"stage": 4,
+				"gain": "打击 EXP +72 体力 +2 速度 +9",
+				"expense": "22 运动点数",
+				"fatigue": 83,
+				"next": "28",
+				"learn": "速度提升 (使用20次后，能力200)；飞毛腿 (使用100次后，能力1000)；盗垒大师 (使用150次后，能力1500)",
+				"unlock": "「间歇跑」训练19次（按每次14点计，共需266运动点数）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 58 行（编号 57）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 trainingData.txt 第 57 行（编号 56）"
+		},
+		{
+			"id": "training-t58",
+			"names": {
+				"zh-Hans": "地球一圈",
+				"zh-Hant": "地球一圈",
+				"ja": "地球一周",
+				"en": "Round the World"
+			},
+			"stats": {
+				"series": "长跑训练",
+				"stage": 5,
+				"gain": "打击 EXP +90 体力 +3 速度 +13",
+				"expense": "35 运动点数",
+				"fatigue": 100,
+				"learn": "速度提升 (使用20次后，能力200)；飞毛腿 (使用100次后，能力1000)；盗垒大师 (使用150次后，能力1500)",
+				"unlock": "「全程马拉松」训练28次（按每次22点计，共需616运动点数）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 59 行（编号 58）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 trainingData.txt 第 58 行（编号 57）"
+		},
+		{
+			"id": "training-t59",
+			"names": {
+				"zh-Hans": "社团学习会",
+				"zh-Hant": "社團學習會",
+				"ja": "部室勉強会",
+				"en": "Indoor Study"
+			},
+			"stats": {
+				"series": "社团学习会",
+				"stage": 1,
+				"gain": "体力 +2 控制 +1 学力 +6",
+				"expense": "7 学习点数",
+				"fatigue": 30,
+				"next": "9",
+				"learn": "学力提升 (使用20次后，能力200)；大辞典能力 (使用100次后，能力1000)",
+				"unlock": "游戏开始时即可使用"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 60 行（编号 59）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "training-t60",
+			"names": {
+				"zh-Hans": "蓝天学习会",
+				"zh-Hant": "藍天學習會",
+				"ja": "青空勉強会",
+				"en": "Outdoor Study"
+			},
+			"stats": {
+				"series": "社团学习会",
+				"stage": 2,
+				"gain": "体力 +3 控制 +1 学力 +8",
+				"expense": "11 学习点数",
+				"fatigue": 48,
+				"next": "13",
+				"learn": "学力提升 (使用20次后，能力200)；大辞典能力 (使用100次后，能力1000)",
+				"unlock": "「社团学习会」训练9次（按每次7点计，共需63学习点数）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 61 行（编号 60）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 trainingData.txt 第 60 行（编号 59）"
+		},
+		{
+			"id": "training-t61",
+			"names": {
+				"zh-Hans": "图书馆学习",
+				"zh-Hant": "圖書館學習",
+				"ja": "図書館勉強",
+				"en": "Library Study"
+			},
+			"stats": {
+				"series": "社团学习会",
+				"stage": 3,
+				"gain": "体力 +4 控制 +2 学力 +10",
+				"expense": "17 学习点数",
+				"fatigue": 65,
+				"next": "19",
+				"learn": "学力提升 (使用20次后，能力200)；大辞典能力 (使用100次后，能力1000)",
+				"unlock": "「蓝天学习会」训练13次（按每次11点计，共需143学习点数）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 62 行（编号 61）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 trainingData.txt 第 61 行（编号 60）"
+		},
+		{
+			"id": "training-t62",
+			"names": {
+				"zh-Hans": "招聘学习班老师",
+				"zh-Hant": "招聘學習班老師",
+				"ja": "塾講師を招く",
+				"en": "Invite a Teacher"
+			},
+			"stats": {
+				"series": "社团学习会",
+				"stage": 4,
+				"gain": "体力 +5 控制 +2 学力 +12",
+				"expense": "27 学习点数",
+				"fatigue": 83,
+				"next": "28",
+				"learn": "学力提升 (使用20次后，能力200)；大辞典能力 (使用100次后，能力1000)",
+				"unlock": "「图书馆学习」训练19次（按每次17点计，共需323学习点数）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 63 行（编号 62）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 trainingData.txt 第 62 行（编号 61）"
+		},
+		{
+			"id": "training-t63",
+			"names": {
+				"zh-Hans": "招聘教授",
+				"zh-Hant": "招聘教授",
+				"ja": "教授を招く",
+				"en": "Lecture"
+			},
+			"stats": {
+				"series": "社团学习会",
+				"stage": 5,
+				"gain": "体力 +6 控制 +3 学力 +15",
+				"expense": "43 学习点数",
+				"fatigue": 100,
+				"learn": "学力提升 (使用20次后，能力200)；大辞典能力 (使用100次后，能力1000)",
+				"unlock": "「招聘学习班老师」训练28次（按每次27点计，共需756学习点数）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 64 行（编号 63）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 trainingData.txt 第 63 行（编号 62）"
+		},
+		{
+			"id": "training-t64",
+			"names": {
+				"zh-Hans": "专业棒球课堂",
+				"zh-Hant": "專業棒球課堂",
+				"ja": "プロの野球教室",
+				"en": "Pro Class"
+			},
+			"stats": {
+				"series": "专业棒球课堂",
+				"stage": 5,
+				"gain": "打击 EXP +1,000 精准 +50",
+				"expense": "30 运动点数",
+				"fatigue": 100
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 65 行（编号 64）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "training-t65",
+			"names": {
+				"zh-Hans": "间谍活动",
+				"zh-Hant": "間諜活動",
+				"ja": "スパイ活動",
+				"en": "Spying"
+			},
+			"stats": {
+				"series": "专业棒球课堂",
+				"stage": 5,
+				"gain": "打击 EXP +1,000 速度 +50",
+				"expense": "10 运动点数",
+				"fatigue": 100
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 66 行（编号 65）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "training-t66",
+			"names": {
+				"zh-Hans": "远征海外",
+				"zh-Hant": "遠征海外",
+				"ja": "海外遠征",
+				"en": "Away Series"
+			},
+			"stats": {
+				"series": "专业棒球课堂",
+				"stage": 5,
+				"gain": "打击 EXP +1,000 球速 +100",
+				"expense": "7 运动点数",
+				"fatigue": 100
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 67 行（编号 66）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "training-t67",
+			"names": {
+				"zh-Hans": "对砍",
+				"zh-Hant": "對砍",
+				"ja": "チャンバラ",
+				"en": "Swordfighting"
+			},
+			"stats": {
+				"series": "专业棒球课堂",
+				"stage": 1,
+				"gain": "打击 EXP +50 体力 +2 精准 +5 力量 +3 速度 +1",
+				"expense": "15 游乐点数",
+				"fatigue": 30
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 68 行（编号 67）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "training-t68",
+			"names": {
+				"zh-Hans": "躲避球",
+				"zh-Hant": "躲避球",
+				"ja": "ドッジボール",
+				"en": "Dodgeball"
+			},
+			"stats": {
+				"series": "专业棒球课堂",
+				"stage": 1,
+				"gain": "投手 EXP +60 体力 +2 球速 +5 控制 +2 变化球 +3",
+				"expense": "17 游乐点数",
+				"fatigue": 30
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 69 行（编号 68）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "training-t69",
+			"names": {
+				"zh-Hans": "接触式橄榄球",
+				"zh-Hant": "接觸式橄欖球",
+				"ja": "タッチラグビー",
+				"en": "Touch Rugby"
+			},
+			"stats": {
+				"series": "专业棒球课堂",
+				"stage": 1,
+				"gain": "外野 EXP +70 体力 +5 速度 +6 学力 +1",
+				"expense": "20 游乐点数",
+				"fatigue": 30
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 70 行（编号 69）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "training-t70",
+			"names": {
+				"zh-Hans": "日光浴",
+				"zh-Hant": "日光浴",
+				"ja": "日光浴",
+				"en": "Sunbathing"
+			},
+			"stats": {
+				"series": "专业棒球课堂",
+				"stage": 1,
+				"gain": "体力 +2",
+				"expense": "20 自然点数",
+				"fatigue": 0,
+				"recovery": "20"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 71 行（编号 70）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "training-growth",
+			"names": { "zh-Hans": "特训成长与选手等级" },
+			"category": "成长机制",
+			"description": {
+				"zh-Hans": "特训和使用道具的增幅受单项潜质、当前能力值和对应等级影响。投手能力看投手等级，打击能力看打者等级。"
+			},
+			"note": "日文攻略建议主力新生趁等级低时集中特训，等增幅变小再参加比赛升级，尤其适合成长评级为 B 或以下的选手。",
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/baseball/01#aa4c85f3"
+		}
+	]
+}

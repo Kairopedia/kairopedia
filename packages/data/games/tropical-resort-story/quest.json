@@ -1,0 +1,813 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "tropical-resort-story",
+	"type": "quest",
+	"label": "印章册与分项任务",
+	"columns": {
+		"prev": {
+			"label": "需完成的印章册"
+		},
+		"need": {
+			"label": "其他出现条件"
+		},
+		"step1": {
+			"label": "#1"
+		},
+		"step2": {
+			"label": "#2"
+		},
+		"step3": {
+			"label": "#3"
+		},
+		"step4": {
+			"label": "#4"
+		},
+		"reward": {
+			"label": "完成奖励"
+		},
+		"early": {
+			"label": "多周目特典"
+		}
+	},
+	"items": [
+		{
+			"id": "stamps-st0",
+			"names": {
+				"zh-Hans": "初学者印章册",
+				"zh-Hant": "初學者印章冊",
+				"ja": "初心者ｽﾀﾝﾌﾟ帳",
+				"en": "Starter Stamp Book"
+			},
+			"stats": {
+				"step1": "建造别墅×2",
+				"step2": "魅力≥200",
+				"step3": "水质≥200",
+				"step4": "达成游客目的4个以上"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/stamp.txt 第 2 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据chips.txt 第 38 行"
+		},
+		{
+			"id": "stamps-st1",
+			"names": {
+				"zh-Hans": "新手印章册",
+				"zh-Hant": "菜鳥印章冊"
+			},
+			"category": "印章册",
+			"stats": {
+				"prev": "初学者印章册",
+				"step1": "发现10种以上生物 → 金钱+100000",
+				"step2": "生物35只以上 → 鱼奖章+15",
+				"step3": "发现13个以上组合 → 研究点数+15",
+				"step4": "旅行计划8个以上 → 解锁带桌子的长椅",
+				"reward": "新帽子",
+				"early": "可提前开启"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/stamp.txt 第 3 行（编号 1）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 stamp.txt 第 2 行（编号 0）、events.txt 第 393 行（编号 508）、events.txt 第 394 行（编号 509）、events.txt 第 395 行（编号 510）、events.txt 第 396 行（编号 511）、hikitsugi.txt 第 14 行（编号 12）"
+		},
+		{
+			"id": "stamps-st2",
+			"names": {
+				"zh-Hans": "倍受期待的新人手册",
+				"zh-Hant": "期待的新人冊"
+			},
+			"category": "印章册",
+			"stats": {
+				"prev": "新手印章册",
+				"step1": "达成游客目的10个以上 → 金钱+150000",
+				"step2": "水质≥400 → 鱼奖章+30",
+				"step3": "改装3次以上 → 研究点数+30",
+				"step4": "建造别墅×5 → 解锁酒店",
+				"reward": "新帽子",
+				"early": "可提前开启"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/stamp.txt 第 4 行（编号 2）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 stamp.txt 第 3 行（编号 1）、events.txt 第 401 行（编号 516）、events.txt 第 402 行（编号 517）、events.txt 第 403 行（编号 518）、events.txt 第 404 行（编号 519）、hikitsugi.txt 第 14 行（编号 12）"
+		},
+		{
+			"id": "stamps-st3",
+			"names": {
+				"zh-Hans": "老手印章册",
+				"zh-Hant": "老手印章冊",
+				"ja": "ベテランスタンプ帳",
+				"en": "Veteran Stamp Book"
+			},
+			"category": "印章册",
+			"stats": {
+				"prev": "倍受期待的新人手册",
+				"step1": "达成游客目的20个以上 → 金钱+200000",
+				"step2": "水质≥800 → 鱼奖章+35",
+				"step3": "发现23个以上组合 → 研究点数+35",
+				"step4": "建造酒店×5 → 解锁旅馆",
+				"reward": "新帽子",
+				"early": "可提前开启"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/stamp.txt 第 5 行（编号 3）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 stamp.txt 第 4 行（编号 2）、events.txt 第 409 行（编号 528）、events.txt 第 410 行（编号 529）、events.txt 第 411 行（编号 530）、events.txt 第 412 行（编号 531）、hikitsugi.txt 第 14 行（编号 12）"
+		},
+		{
+			"id": "stamps-st4",
+			"names": {
+				"zh-Hans": "专家印章册",
+				"zh-Hant": "專家印章冊",
+				"ja": "エキスパートスタンプ帳",
+				"en": "Expert Stamp Book"
+			},
+			"category": "印章册",
+			"stats": {
+				"prev": "老手印章册",
+				"step1": "达成游客目的30个以上 → 金钱+250000",
+				"step2": "水质≥1250 → 鱼奖章+40",
+				"step3": "旅行计划25个以上 → 研究点数+40",
+				"step4": "发现25种以上生物 → 解锁鱼形纪念像",
+				"reward": "新帽子",
+				"early": "可提前开启"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/stamp.txt 第 6 行（编号 4）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 stamp.txt 第 5 行（编号 3）、events.txt 第 413 行（编号 532）、events.txt 第 414 行（编号 533）、events.txt 第 415 行（编号 534）、events.txt 第 416 行（编号 535）、hikitsugi.txt 第 14 行（编号 12）"
+		},
+		{
+			"id": "stamps-st5",
+			"names": {
+				"zh-Hans": "度假大师手册",
+				"zh-Hant": "度假村高手冊",
+				"ja": "リゾートマスター帳",
+				"en": "Resort Master Stamp Book"
+			},
+			"category": "印章册",
+			"stats": {
+				"prev": "专家印章册",
+				"step1": "达成游客目的40个以上 → 金钱+300000",
+				"step2": "水质≥1750 → 鱼奖章+45",
+				"step3": "发现34个以上组合 → 研究点数+45",
+				"step4": "发现30种以上生物 → 解锁水上别墅",
+				"reward": "新帽子",
+				"early": "可提前开启"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/stamp.txt 第 7 行（编号 5）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 stamp.txt 第 6 行（编号 4）、events.txt 第 417 行（编号 536）、events.txt 第 418 行（编号 537）、events.txt 第 419 行（编号 538）、events.txt 第 420 行（编号 539）、hikitsugi.txt 第 14 行（编号 12）"
+		},
+		{
+			"id": "stamps-st6",
+			"names": {
+				"zh-Hans": "度假传奇手册",
+				"zh-Hant": "度假村傳奇冊",
+				"ja": "リゾートレジェンド帳",
+				"en": "Resort Legend Stamp Book"
+			},
+			"category": "印章册",
+			"stats": {
+				"prev": "度假大师手册",
+				"step1": "达成游客目的50个以上 → 金钱+500000",
+				"step2": "水质≥3000 → 鱼奖章+50",
+				"step3": "旅行计划42个以上 → 研究点数+50",
+				"step4": "发现46种以上生物 → 解锁休闲酒店",
+				"reward": "新帽子",
+				"early": "可提前开启"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/stamp.txt 第 8 行（编号 6）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 stamp.txt 第 7 行（编号 5）、events.txt 第 421 行（编号 540）、events.txt 第 422 行（编号 541）、events.txt 第 423 行（编号 542）、events.txt 第 424 行（编号 543）、hikitsugi.txt 第 14 行（编号 12）"
+		},
+		{
+			"id": "stamps-st7",
+			"names": {
+				"zh-Hans": "超级度假岛创造者",
+				"zh-Hant": "超級度假村創造者",
+				"ja": "ハイパーリゾートクリエータ",
+				"en": "Ultimate Resort Maker"
+			},
+			"category": "印章册",
+			"stats": {
+				"prev": "度假传奇手册",
+				"step1": "达成游客目的72个以上 → 金钱+500000",
+				"step2": "水质≥4500 → 鱼奖章+50",
+				"step3": "发现45个以上组合 → 研究点数+50",
+				"step4": "发现51种以上生物 → 研究点数+50",
+				"reward": "新帽子",
+				"early": "可提前开启"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/stamp.txt 第 9 行（编号 7）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 stamp.txt 第 8 行（编号 6）、events.txt 第 425 行（编号 544）、events.txt 第 426 行（编号 545）、events.txt 第 427 行（编号 546）、events.txt 第 428 行（编号 547）、hikitsugi.txt 第 14 行（编号 12）"
+		},
+		{
+			"id": "stamps-st8",
+			"names": {
+				"zh-Hans": "魅力印章册1",
+				"zh-Hant": "魅力印章冊1",
+				"ja": "魅力スタンプ帳1",
+				"en": "Appeal Stamp Book 1"
+			},
+			"category": "印章册",
+			"stats": {
+				"prev": "初学者印章册",
+				"step1": "休闲魅力≥75 → 金钱+75000",
+				"step2": "美食魅力≥75",
+				"step3": "观光魅力≥125",
+				"step4": "生物15只以上 → 研究点数+10",
+				"reward": "新帽子",
+				"early": "可提前开启"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/stamp.txt 第 10 行（编号 8）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 stamp.txt 第 2 行（编号 0）、events.txt 第 389 行（编号 504）、events.txt 第 390 行（编号 505）、events.txt 第 391 行（编号 506）、events.txt 第 392 行（编号 507）、hikitsugi.txt 第 14 行（编号 12）"
+		},
+		{
+			"id": "stamps-st9",
+			"names": {
+				"zh-Hans": "魅力印章册2",
+				"zh-Hant": "魅力印章冊2"
+			},
+			"category": "印章册",
+			"stats": {
+				"prev": "魅力印章册1",
+				"step1": "魅力≥500 → 揽客卡",
+				"step2": "休闲魅力≥150 → 解锁切西瓜区",
+				"step3": "美食魅力≥150 → 解锁冰淇凌车",
+				"step4": "观光魅力≥200 → 解锁遮阳桌",
+				"reward": "新帽子",
+				"early": "可提前开启"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/stamp.txt 第 11 行（编号 9）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 stamp.txt 第 10 行（编号 8）、events.txt 第 405 行（编号 520）、events.txt 第 406 行（编号 521）、events.txt 第 407 行（编号 522）、events.txt 第 408 行（编号 523）、hikitsugi.txt 第 14 行（编号 12）"
+		},
+		{
+			"id": "stamps-st10",
+			"names": {
+				"zh-Hans": "热门旅店印章册",
+				"zh-Hant": "熱門旅店印章冊",
+				"ja": "人気宿スタンプ帳",
+				"en": "Accomm. Stamp Book"
+			},
+			"category": "印章册",
+			"stats": {
+				"need": "剧情事件",
+				"step1": "年轻人旅店人气≥35",
+				"step2": "家人旅店人气≥35",
+				"step3": "名流旅店人气≥35",
+				"step4": "外国人旅店人气≥35",
+				"reward": "新帽子",
+				"early": "可提前开启"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/stamp.txt 第 12 行（编号 10）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 events.txt 第 85 行（编号 70）、events.txt 第 397 行（编号 512）、events.txt 第 398 行（编号 513）、events.txt 第 399 行（编号 514）、events.txt 第 400 行（编号 515）、hikitsugi.txt 第 14 行（编号 12）"
+		},
+		{
+			"id": "stamps-st11",
+			"names": {
+				"zh-Hans": "休闲印章册1",
+				"zh-Hant": "休閒印章冊1",
+				"ja": "レジャースタンプ帳1",
+				"en": "Attraction Stamp Book 1"
+			},
+			"category": "印章册",
+			"stats": {
+				"prev": "魅力印章册2, 热门旅店印章册",
+				"step1": "休闲魅力≥300 → 金钱+100000",
+				"step2": "年轻人满意等级3以上",
+				"step3": "年轻人旅店人气≥70 → 解锁游泳池",
+				"reward": "新帽子",
+				"early": "可提前开启"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/stamp.txt 第 13 行（编号 11）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 stamp.txt 第 11 行（编号 9）、stamp.txt 第 12 行（编号 10）、events.txt 第 429 行（编号 548）、events.txt 第 430 行（编号 549）、events.txt 第 431 行（编号 550）、hikitsugi.txt 第 14 行（编号 12）"
+		},
+		{
+			"id": "stamps-st12",
+			"names": {
+				"zh-Hans": "美食印章册1",
+				"zh-Hant": "美食印章冊1",
+				"ja": "グルメスタンプ帳1",
+				"en": "Dining Stamp Book 1"
+			},
+			"category": "印章册",
+			"stats": {
+				"prev": "魅力印章册2, 热门旅店印章册",
+				"step1": "美食魅力≥300 → 金钱+100000",
+				"step2": "名流满意等级3以上",
+				"step3": "名流旅店人气≥70 → 解锁汉堡店",
+				"reward": "新帽子",
+				"early": "可提前开启"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/stamp.txt 第 14 行（编号 12）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 stamp.txt 第 11 行（编号 9）、stamp.txt 第 12 行（编号 10）、events.txt 第 433 行（编号 552）、events.txt 第 434 行（编号 553）、events.txt 第 435 行（编号 554）、hikitsugi.txt 第 14 行（编号 12）"
+		},
+		{
+			"id": "stamps-st13",
+			"names": {
+				"zh-Hans": "观光印章册1",
+				"zh-Hant": "觀光印章冊1",
+				"ja": "観光スタンプ帳1",
+				"en": "Sightseeing Stamp Book 1"
+			},
+			"category": "印章册",
+			"stats": {
+				"prev": "魅力印章册2, 热门旅店印章册",
+				"step1": "观光魅力≥450 → 研究点数+25",
+				"step2": "外国人满意等级3以上",
+				"step3": "外国人旅店人气≥70 → 解锁仙掌藻",
+				"reward": "新帽子",
+				"early": "可提前开启"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/stamp.txt 第 15 行（编号 13）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 stamp.txt 第 11 行（编号 9）、stamp.txt 第 12 行（编号 10）、events.txt 第 437 行（编号 556）、events.txt 第 438 行（编号 557）、events.txt 第 439 行（编号 558）、hikitsugi.txt 第 14 行（编号 12）"
+		},
+		{
+			"id": "stamps-st14",
+			"names": {
+				"zh-Hans": "生物印章册1",
+				"zh-Hant": "生物印章冊1"
+			},
+			"category": "印章册",
+			"stats": {
+				"prev": "魅力印章册2, 热门旅店印章册",
+				"step1": "生物50只以上 → 鱼奖章+25",
+				"step2": "家人满意等级3以上 → 新生物：骆驼",
+				"step3": "家人旅店人气≥70",
+				"reward": "新帽子",
+				"early": "可提前开启"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/stamp.txt 第 16 行（编号 14）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 stamp.txt 第 11 行（编号 9）、stamp.txt 第 12 行（编号 10）、events.txt 第 441 行（编号 560）、events.txt 第 442 行（编号 561）、events.txt 第 443 行（编号 562）、hikitsugi.txt 第 14 行（编号 12）"
+		},
+		{
+			"id": "stamps-st27",
+			"names": {
+				"zh-Hans": "休闲印章册2",
+				"zh-Hant": "休閒印章冊2"
+			},
+			"category": "印章册",
+			"stats": {
+				"prev": "休闲印章册1",
+				"step1": "休闲魅力≥600 → 金钱+150000",
+				"step2": "年轻人满意等级4以上 → 研究点数+30",
+				"reward": "揽客卡",
+				"early": "可提前开启"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/stamp.txt 第 17 行（编号 27）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 stamp.txt 第 13 行（编号 11）、events.txt 第 445 行（编号 612）、events.txt 第 446 行（编号 613）、hikitsugi.txt 第 14 行（编号 12）"
+		},
+		{
+			"id": "stamps-st28",
+			"names": {
+				"zh-Hans": "美食印章册2",
+				"zh-Hant": "美食印章冊2"
+			},
+			"category": "印章册",
+			"stats": {
+				"prev": "美食印章册1",
+				"step1": "美食魅力≥600 → 金钱+150000",
+				"step2": "名流满意等级4以上 → 研究点数+30",
+				"reward": "揽客卡",
+				"early": "可提前开启"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/stamp.txt 第 18 行（编号 28）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 stamp.txt 第 14 行（编号 12）、events.txt 第 449 行（编号 616）、events.txt 第 450 行（编号 617）、hikitsugi.txt 第 14 行（编号 12）"
+		},
+		{
+			"id": "stamps-st29",
+			"names": {
+				"zh-Hans": "观光印章册2",
+				"zh-Hant": "觀光印章冊2"
+			},
+			"category": "印章册",
+			"stats": {
+				"prev": "观光印章册1",
+				"step1": "观光魅力≥600 → 金钱+150000",
+				"step2": "外国人满意等级4以上 → 鱼奖章+30",
+				"reward": "揽客卡",
+				"early": "可提前开启"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/stamp.txt 第 19 行（编号 29）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 stamp.txt 第 15 行（编号 13）、events.txt 第 453 行（编号 620）、events.txt 第 454 行（编号 621）、hikitsugi.txt 第 14 行（编号 12）"
+		},
+		{
+			"id": "stamps-st30",
+			"names": {
+				"zh-Hans": "生物印章册2",
+				"zh-Hant": "生物印章冊2"
+			},
+			"category": "印章册",
+			"stats": {
+				"prev": "生物印章册1",
+				"step1": "生物100只以上 → 金钱+150000",
+				"step2": "家人满意等级4以上 → 鱼奖章+30",
+				"reward": "揽客卡",
+				"early": "可提前开启"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/stamp.txt 第 20 行（编号 30）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 stamp.txt 第 16 行（编号 14）、events.txt 第 457 行（编号 624）、events.txt 第 458 行（编号 625）、hikitsugi.txt 第 14 行（编号 12）"
+		},
+		{
+			"id": "stamps-st15",
+			"names": {
+				"zh-Hans": "休闲印章册3",
+				"zh-Hant": "休閒印章冊3"
+			},
+			"category": "印章册",
+			"stats": {
+				"prev": "休闲印章册2",
+				"step1": "休闲魅力≥1000 → 金钱+200000",
+				"step2": "年轻人满意等级5以上",
+				"step3": "年轻人旅店人气≥130 → 解锁游戏中心",
+				"reward": "新帽子",
+				"early": "可提前开启"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/stamp.txt 第 21 行（编号 15）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 stamp.txt 第 17 行（编号 27）、events.txt 第 461 行（编号 564）、events.txt 第 462 行（编号 565）、events.txt 第 463 行（编号 566）、hikitsugi.txt 第 14 行（编号 12）"
+		},
+		{
+			"id": "stamps-st16",
+			"names": {
+				"zh-Hans": "美食印章册3",
+				"zh-Hant": "美食印章冊3"
+			},
+			"category": "印章册",
+			"stats": {
+				"prev": "美食印章册2",
+				"step1": "美食魅力≥1000 → 金钱+200000",
+				"step2": "名流满意等级5以上",
+				"step3": "名流旅店人气≥130 → 解锁西洋梨",
+				"reward": "新帽子",
+				"early": "可提前开启"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/stamp.txt 第 22 行（编号 16）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 stamp.txt 第 18 行（编号 28）、events.txt 第 465 行（编号 568）、events.txt 第 466 行（编号 569）、events.txt 第 467 行（编号 570）、hikitsugi.txt 第 14 行（编号 12）"
+		},
+		{
+			"id": "stamps-st17",
+			"names": {
+				"zh-Hans": "观光印章册3",
+				"zh-Hant": "觀光印章冊3"
+			},
+			"category": "印章册",
+			"stats": {
+				"prev": "观光印章册2",
+				"step1": "观光魅力≥1000 → 研究点数+40",
+				"step2": "外国人满意等级5以上",
+				"step3": "外国人旅店人气≥130 → 解锁露兜树",
+				"reward": "新帽子",
+				"early": "可提前开启"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/stamp.txt 第 23 行（编号 17）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 stamp.txt 第 19 行（编号 29）、events.txt 第 469 行（编号 572）、events.txt 第 470 行（编号 573）、events.txt 第 471 行（编号 574）、hikitsugi.txt 第 14 行（编号 12）"
+		},
+		{
+			"id": "stamps-st18",
+			"names": {
+				"zh-Hans": "生物印章册3",
+				"zh-Hant": "生物印章冊3"
+			},
+			"category": "印章册",
+			"stats": {
+				"prev": "生物印章册2",
+				"step1": "生物150只以上 → 鱼奖章+40",
+				"step2": "家人满意等级5以上",
+				"step3": "家人旅店人气≥130 → 新生物：短尾矮袋鼠",
+				"reward": "新帽子",
+				"early": "可提前开启"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/stamp.txt 第 24 行（编号 18）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 stamp.txt 第 20 行（编号 30）、events.txt 第 473 行（编号 576）、events.txt 第 474 行（编号 577）、events.txt 第 475 行（编号 578）、hikitsugi.txt 第 14 行（编号 12）"
+		},
+		{
+			"id": "stamps-st31",
+			"names": {
+				"zh-Hans": "休闲印章册4",
+				"zh-Hant": "休閒印章冊4"
+			},
+			"category": "印章册",
+			"stats": {
+				"prev": "休闲印章册3",
+				"step1": "休闲魅力≥1500 → 金钱+250000",
+				"step2": "年轻人满意等级6以上 → 研究点数+45",
+				"reward": "揽客卡",
+				"early": "可提前开启"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/stamp.txt 第 25 行（编号 31）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 stamp.txt 第 21 行（编号 15）、events.txt 第 477 行（编号 628）、events.txt 第 478 行（编号 629）、hikitsugi.txt 第 14 行（编号 12）"
+		},
+		{
+			"id": "stamps-st32",
+			"names": {
+				"zh-Hans": "美食印章册4",
+				"zh-Hant": "美食印章冊4"
+			},
+			"category": "印章册",
+			"stats": {
+				"prev": "美食印章册3",
+				"step1": "美食魅力≥1500 → 金钱+250000",
+				"step2": "名流满意等级6以上 → 研究点数+45",
+				"reward": "揽客卡",
+				"early": "可提前开启"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/stamp.txt 第 26 行（编号 32）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 stamp.txt 第 22 行（编号 16）、events.txt 第 481 行（编号 632）、events.txt 第 482 行（编号 633）、hikitsugi.txt 第 14 行（编号 12）"
+		},
+		{
+			"id": "stamps-st33",
+			"names": {
+				"zh-Hans": "观光印章册4",
+				"zh-Hant": "觀光印章冊4"
+			},
+			"category": "印章册",
+			"stats": {
+				"prev": "观光印章册3",
+				"step1": "观光魅力≥1500 → 金钱+250000",
+				"step2": "外国人满意等级6以上 → 鱼奖章+45",
+				"reward": "揽客卡",
+				"early": "可提前开启"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/stamp.txt 第 27 行（编号 33）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 stamp.txt 第 23 行（编号 17）、events.txt 第 485 行（编号 636）、events.txt 第 486 行（编号 637）、hikitsugi.txt 第 14 行（编号 12）"
+		},
+		{
+			"id": "stamps-st34",
+			"names": {
+				"zh-Hans": "生物印章册4",
+				"zh-Hant": "生物印章冊4"
+			},
+			"category": "印章册",
+			"stats": {
+				"prev": "生物印章册3",
+				"step1": "生物200只以上 → 金钱+250000",
+				"step2": "家人满意等级6以上 → 鱼奖章+45",
+				"reward": "揽客卡",
+				"early": "可提前开启"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/stamp.txt 第 28 行（编号 34）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 stamp.txt 第 24 行（编号 18）、events.txt 第 489 行（编号 640）、events.txt 第 490 行（编号 641）、hikitsugi.txt 第 14 行（编号 12）"
+		},
+		{
+			"id": "stamps-st19",
+			"names": {
+				"zh-Hans": "休闲印章册5",
+				"zh-Hant": "休閒印章冊5"
+			},
+			"category": "印章册",
+			"stats": {
+				"prev": "休闲印章册4",
+				"step1": "休闲魅力≥2250 → 金钱+300000",
+				"step2": "年轻人满意等级7以上",
+				"step3": "年轻人旅店人气≥250 → 解锁健身房",
+				"reward": "新帽子",
+				"early": "可提前开启"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/stamp.txt 第 29 行（编号 19）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 stamp.txt 第 25 行（编号 31）、events.txt 第 493 行（编号 580）、events.txt 第 494 行（编号 581）、events.txt 第 495 行（编号 582）、hikitsugi.txt 第 14 行（编号 12）"
+		},
+		{
+			"id": "stamps-st20",
+			"names": {
+				"zh-Hans": "美食印章册5",
+				"zh-Hant": "美食印章冊5"
+			},
+			"category": "印章册",
+			"stats": {
+				"prev": "美食印章册4",
+				"step1": "美食魅力≥2250 → 金钱+300000",
+				"step2": "名流满意等级7以上",
+				"step3": "名流旅店人气≥250 → 解锁桃子",
+				"reward": "新帽子",
+				"early": "可提前开启"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/stamp.txt 第 30 行（编号 20）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 stamp.txt 第 26 行（编号 32）、events.txt 第 497 行（编号 584）、events.txt 第 498 行（编号 585）、events.txt 第 499 行（编号 586）、hikitsugi.txt 第 14 行（编号 12）"
+		},
+		{
+			"id": "stamps-st21",
+			"names": {
+				"zh-Hans": "观光印章册5",
+				"zh-Hant": "觀光印章冊5"
+			},
+			"category": "印章册",
+			"stats": {
+				"prev": "观光印章册4",
+				"step1": "观光魅力≥2250 → 研究点数+50",
+				"step2": "外国人满意等级7以上",
+				"step3": "外国人旅店人气≥250 → 解锁九重葛",
+				"reward": "新帽子",
+				"early": "可提前开启"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/stamp.txt 第 31 行（编号 21）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 stamp.txt 第 27 行（编号 33）、events.txt 第 501 行（编号 588）、events.txt 第 502 行（编号 589）、events.txt 第 503 行（编号 590）、hikitsugi.txt 第 14 行（编号 12）"
+		},
+		{
+			"id": "stamps-st22",
+			"names": {
+				"zh-Hans": "生物印章册5",
+				"zh-Hant": "生物印章冊5"
+			},
+			"category": "印章册",
+			"stats": {
+				"prev": "生物印章册4",
+				"step1": "生物250只以上 → 鱼奖章+50",
+				"step2": "家人满意等级7以上",
+				"step3": "家人旅店人气≥220 → 新鱼：儒艮",
+				"reward": "新帽子",
+				"early": "可提前开启"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/stamp.txt 第 32 行（编号 22）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 stamp.txt 第 28 行（编号 34）、events.txt 第 505 行（编号 592）、events.txt 第 506 行（编号 593）、events.txt 第 507 行（编号 594）、hikitsugi.txt 第 14 行（编号 12）"
+		},
+		{
+			"id": "stamps-st35",
+			"names": {
+				"zh-Hans": "休闲印章册6",
+				"zh-Hant": "休閒印章冊6"
+			},
+			"category": "印章册",
+			"stats": {
+				"prev": "休闲印章册5",
+				"step1": "休闲魅力≥3000 → 金钱+350000",
+				"step2": "年轻人满意等级8以上 → 研究点数+50",
+				"reward": "揽客卡",
+				"early": "可提前开启"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/stamp.txt 第 33 行（编号 35）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 stamp.txt 第 29 行（编号 19）、events.txt 第 509 行（编号 644）、events.txt 第 510 行（编号 645）、hikitsugi.txt 第 14 行（编号 12）"
+		},
+		{
+			"id": "stamps-st36",
+			"names": {
+				"zh-Hans": "美食印章册6",
+				"zh-Hant": "美食印章冊6"
+			},
+			"category": "印章册",
+			"stats": {
+				"prev": "美食印章册5",
+				"step1": "美食魅力≥3000 → 金钱+350000",
+				"step2": "名流满意等级8以上 → 研究点数+50",
+				"reward": "揽客卡",
+				"early": "可提前开启"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/stamp.txt 第 34 行（编号 36）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 stamp.txt 第 30 行（编号 20）、events.txt 第 513 行（编号 648）、events.txt 第 514 行（编号 649）、hikitsugi.txt 第 14 行（编号 12）"
+		},
+		{
+			"id": "stamps-st37",
+			"names": {
+				"zh-Hans": "观光印章册6",
+				"zh-Hant": "觀光印章冊6"
+			},
+			"category": "印章册",
+			"stats": {
+				"prev": "观光印章册5",
+				"step1": "观光魅力≥3000 → 金钱+350000",
+				"step2": "外国人满意等级8以上 → 鱼奖章+50",
+				"reward": "揽客卡",
+				"early": "可提前开启"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/stamp.txt 第 35 行（编号 37）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 stamp.txt 第 31 行（编号 21）、events.txt 第 517 行（编号 652）、events.txt 第 518 行（编号 653）、hikitsugi.txt 第 14 行（编号 12）"
+		},
+		{
+			"id": "stamps-st38",
+			"names": {
+				"zh-Hans": "生物印章册6",
+				"zh-Hant": "生物印章冊6"
+			},
+			"category": "印章册",
+			"stats": {
+				"prev": "生物印章册5",
+				"step1": "生物350只以上 → 金钱+350000",
+				"step2": "家人满意等级8以上 → 鱼奖章+50",
+				"reward": "揽客卡",
+				"early": "可提前开启"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/stamp.txt 第 36 行（编号 38）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 stamp.txt 第 32 行（编号 22）、events.txt 第 521 行（编号 656）、events.txt 第 522 行（编号 657）、hikitsugi.txt 第 14 行（编号 12）"
+		},
+		{
+			"id": "stamps-st23",
+			"names": {
+				"zh-Hans": "休闲印章册7",
+				"zh-Hant": "休閒印章冊7"
+			},
+			"category": "印章册",
+			"stats": {
+				"prev": "休闲印章册6",
+				"step1": "休闲魅力≥4000 → 金钱+500000",
+				"step2": "年轻人满意等级9以上",
+				"step3": "年轻人旅店人气≥450 → 解锁动物园",
+				"reward": "新帽子",
+				"early": "可提前开启"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/stamp.txt 第 37 行（编号 23）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 stamp.txt 第 33 行（编号 35）、events.txt 第 525 行（编号 596）、events.txt 第 526 行（编号 597）、events.txt 第 527 行（编号 598）、hikitsugi.txt 第 14 行（编号 12）"
+		},
+		{
+			"id": "stamps-st24",
+			"names": {
+				"zh-Hans": "美食印章册7",
+				"zh-Hant": "美食印章冊7"
+			},
+			"category": "印章册",
+			"stats": {
+				"prev": "美食印章册6",
+				"step1": "美食魅力≥4000 → 金钱+500000",
+				"step2": "名流满意等级9以上",
+				"step3": "名流旅店人气≥450 → 解锁樱桃",
+				"reward": "新帽子",
+				"early": "可提前开启"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/stamp.txt 第 38 行（编号 24）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 stamp.txt 第 34 行（编号 36）、events.txt 第 529 行（编号 600）、events.txt 第 530 行（编号 601）、events.txt 第 531 行（编号 602）、hikitsugi.txt 第 14 行（编号 12）"
+		},
+		{
+			"id": "stamps-st25",
+			"names": {
+				"zh-Hans": "观光印章册7",
+				"zh-Hant": "觀光印章冊7"
+			},
+			"category": "印章册",
+			"stats": {
+				"prev": "观光印章册6",
+				"step1": "观光魅力≥4000 → 研究点数+50",
+				"step2": "外国人满意等级9以上",
+				"step3": "外国人旅店人气≥450 → 解锁红蝴蝶",
+				"reward": "新帽子",
+				"early": "可提前开启"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/stamp.txt 第 39 行（编号 25）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 stamp.txt 第 35 行（编号 37）、events.txt 第 533 行（编号 604）、events.txt 第 534 行（编号 605）、events.txt 第 535 行（编号 606）、hikitsugi.txt 第 14 行（编号 12）"
+		},
+		{
+			"id": "stamps-st26",
+			"names": {
+				"zh-Hans": "生物印章册7",
+				"zh-Hant": "生物印章冊7"
+			},
+			"category": "印章册",
+			"stats": {
+				"prev": "生物印章册6",
+				"step1": "生物450只以上 → 鱼奖章+50",
+				"step2": "家人满意等级9以上",
+				"step3": "家人旅店人气≥450 → 新鱼：鲸鲨",
+				"reward": "新帽子",
+				"early": "可提前开启"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/stamp.txt 第 40 行（编号 26）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 stamp.txt 第 36 行（编号 38）、events.txt 第 537 行（编号 608）、events.txt 第 538 行（编号 609）、events.txt 第 539 行（编号 610）、hikitsugi.txt 第 14 行（编号 12）"
+		},
+		{
+			"id": "stamps-st39",
+			"names": {
+				"zh-Hans": "开罗印章册",
+				"zh-Hant": "開羅印章",
+				"ja": "カイロスタンプゥ",
+				"en": "Kairostamps"
+			},
+			"category": "印章册",
+			"stats": {
+				"prev": "超级度假岛创造者",
+				"need": "度假村等级7以上",
+				"step1": "商品126个以上 → 解锁歪罗君喷泉",
+				"step2": "住宿费≥37500 → 解锁开罗姬气球",
+				"step3": "旅店人气合计≥5000 → 解锁烟花",
+				"step4": "旅店人气合计≥11000 → 解锁开罗君千钧一发"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/stamp.txt 第 41 行（编号 39）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 stamp.txt 第 9 行（编号 7）、events.txt 第 543 行（编号 662）、events.txt 第 544 行（编号 663）、events.txt 第 545 行（编号 664）、events.txt 第 546 行（编号 665）"
+		}
+	]
+}

@@ -1,0 +1,15 @@
+{
+	"extends": "@withxat/tsconfig",
+	"compilerOptions": {
+		"jsx": "react-jsx",
+		"lib": ["DOM", "DOM.Iterable", "ESNext"],
+		"rootDir": ".",
+		"paths": {
+			"@/*": ["./src/*"]
+		},
+		"types": ["node"],
+		"allowImportingTsExtensions": true,
+		"noEmit": true
+	},
+	"include": ["src/**/*", "eslint.config.ts"]
+}

@@ -1,0 +1,810 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "cafeteria-nipponica",
+	"type": "furniture",
+	"label": "餐桌与家具",
+	"columns": {
+		"seat": {
+			"label": "座位"
+		},
+		"level": {
+			"label": "级别"
+		},
+		"pop": {
+			"label": "人气加成"
+		},
+		"place": {
+			"label": "家具宝箱位置"
+		},
+		"plan": {
+			"label": "可获家具的经营计划"
+		},
+		"desc": {
+			"label": "说明"
+		}
+	},
+	"items": [
+		{
+			"id": "furniture-s0",
+			"names": {
+				"zh-Hans": "普通餐台",
+				"ja": "一般カウンター",
+				"en": "General Counter",
+				"zh-Hant": "普通席位"
+			},
+			"category": "餐桌",
+			"stats": {
+				"seat": "1",
+				"level": 1,
+				"pop": "年轻人 +1",
+				"desc": "独自前来的客人常在此用餐"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/furniture_set.txt 第 1 行（编号 0）",
+			"sourceVersion": "Switch 版 v7（更新 458752）"
+		},
+		{
+			"id": "furniture-s1",
+			"names": {
+				"zh-Hans": "中餐餐台",
+				"ja": "中華カウンター",
+				"en": "Chinese Counter",
+				"zh-Hant": "中餐席位"
+			},
+			"category": "餐桌",
+			"stats": {
+				"seat": "1",
+				"level": 2,
+				"pop": "年轻人 +1 上班族 +2 主妇 +1",
+				"place": "繁盛牧场",
+				"desc": "上班族独自一人也可在此用餐。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/furniture_set.txt 第 2 行（编号 1）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据food_seach.txt 第 4 行（编号 3）"
+		},
+		{
+			"id": "furniture-s2",
+			"names": {
+				"zh-Hans": "简约餐台",
+				"ja": "シンプルカウンター",
+				"en": "Simple Counter",
+				"zh-Hant": "簡潔席位"
+			},
+			"category": "餐桌",
+			"stats": {
+				"seat": "1",
+				"level": 2,
+				"pop": "年轻人 +4 主妇 +2 外国人 +2",
+				"place": "鱼市",
+				"desc": "面向年轻人的餐台"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/furniture_set.txt 第 3 行（编号 2）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据food_seach.txt 第 7 行（编号 6）"
+		},
+		{
+			"id": "furniture-s3",
+			"names": {
+				"zh-Hans": "高级餐台",
+				"ja": "高級カウンター",
+				"en": "Luxury Counter",
+				"zh-Hant": "高級席位"
+			},
+			"category": "餐桌",
+			"stats": {
+				"seat": "1",
+				"level": 3,
+				"pop": "主妇 +4 老年人 +4 外国人 +4",
+				"place": "朋友的店",
+				"desc": "整体氛围雅致的餐台"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/furniture_set.txt 第 4 行（编号 3）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据food_seach.txt 第 12 行（编号 11）"
+		},
+		{
+			"id": "furniture-s4",
+			"names": {
+				"zh-Hans": "商用桌位",
+				"ja": "業務用テーブル",
+				"en": "Industrial Table",
+				"zh-Hant": "員工桌席"
+			},
+			"category": "餐桌",
+			"stats": {
+				"seat": "2 · 2人或以上的团体",
+				"level": 1,
+				"pop": "年轻人 +2",
+				"desc": "用途广泛的普通桌位"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/furniture_set.txt 第 5 行（编号 4）",
+			"sourceVersion": "Switch 版 v7（更新 458752）"
+		},
+		{
+			"id": "furniture-s5",
+			"names": {
+				"zh-Hans": "流行桌位",
+				"ja": "流行のテーブル",
+				"en": "Popular Table",
+				"zh-Hant": "流行桌席"
+			},
+			"category": "餐桌",
+			"stats": {
+				"seat": "2 · 2人或以上的团体",
+				"level": 1,
+				"pop": "上班族 +1 主妇 +2 老年人 +1",
+				"place": "附近的杂木林",
+				"desc": "很受家庭主妇欢迎"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/furniture_set.txt 第 6 行（编号 5）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据food_seach.txt 第 1 行（编号 0）"
+		},
+		{
+			"id": "furniture-s6",
+			"names": {
+				"zh-Hans": "中餐桌位",
+				"ja": "中華テーブル",
+				"en": "Chinese Table",
+				"zh-Hant": "中華桌席"
+			},
+			"category": "餐桌",
+			"stats": {
+				"seat": "2 · 2人或以上的团体",
+				"level": 2,
+				"pop": "上班族 +4",
+				"place": "险峻的后山",
+				"desc": "很吸引上班族"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/furniture_set.txt 第 7 行（编号 6）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据food_seach.txt 第 2 行（编号 1）"
+		},
+		{
+			"id": "furniture-s7",
+			"names": {
+				"zh-Hans": "时尚桌位",
+				"ja": "ポップテーブル",
+				"en": "Pop Table",
+				"zh-Hant": "流行桌席"
+			},
+			"category": "餐桌",
+			"stats": {
+				"seat": "2 · 2人或以上的团体",
+				"level": 2,
+				"pop": "学生 +3 年轻人 +3",
+				"place": "附近的农场",
+				"plan": "招待职业摔跤手",
+				"desc": "很符合年轻人的喜好"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/furniture_set.txt 第 8 行（编号 7）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据food_seach.txt 第 3 行（编号 2）、leader_instruct.txt 第 25 行（编号 24）"
+		},
+		{
+			"id": "furniture-s8",
+			"names": {
+				"zh-Hans": "大红桌位",
+				"ja": "レッドテーブル",
+				"en": "Red Table",
+				"zh-Hant": "紅色桌席"
+			},
+			"category": "餐桌",
+			"stats": {
+				"seat": "2 · 2人或以上的团体",
+				"level": 3,
+				"pop": "上班族 +2 主妇 +4 老年人 +2",
+				"place": "热闹的鱼市",
+				"desc": "感觉舒适而受到家庭主妇欢迎"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/furniture_set.txt 第 9 行（编号 8）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据food_seach.txt 第 5 行（编号 4）"
+		},
+		{
+			"id": "furniture-s9",
+			"names": {
+				"zh-Hans": "奢华席位",
+				"ja": "ラグジュアリセット",
+				"en": "Luxury Set",
+				"zh-Hant": "奢華沙發組"
+			},
+			"category": "餐桌",
+			"stats": {
+				"seat": "2 · 2人或以上的团体",
+				"level": 3,
+				"pop": "上班族 +3 老年人 +5 外国人 +1",
+				"place": "菜市场",
+				"desc": "老年人也能坐得安心"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/furniture_set.txt 第 10 行（编号 9）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据food_seach.txt 第 6 行（编号 5）"
+		},
+		{
+			"id": "furniture-s10",
+			"names": {
+				"zh-Hans": "西式沙发",
+				"ja": "洋風ソファ",
+				"en": "Western Sofa",
+				"zh-Hant": "西洋風沙發"
+			},
+			"category": "餐桌",
+			"stats": {
+				"seat": "2 · 2人或以上的团体",
+				"level": 3,
+				"pop": "年轻人 +4 主妇 +5 外国人 +4",
+				"place": "隐秘石地",
+				"desc": "很受主妇欢迎的沙发"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/furniture_set.txt 第 11 行（编号 10）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据food_seach.txt 第 8 行（编号 7）"
+		},
+		{
+			"id": "furniture-s11",
+			"names": {
+				"zh-Hans": "橘子箱",
+				"ja": "みかん箱",
+				"en": "Orange Crate",
+				"zh-Hant": "橘子箱"
+			},
+			"category": "餐桌",
+			"stats": {
+				"seat": "2 · 2人或以上的团体",
+				"level": 1,
+				"pop": "外国人 +1",
+				"place": "菜市场",
+				"plan": "招待歪罗君",
+				"desc": "喜欢简单风格的外国人很喜欢"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/furniture_set.txt 第 12 行（编号 11）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据food_seach.txt 第 6 行（编号 5）、leader_instruct.txt 第 24 行（编号 23）、events.txt 第 249 行（编号 343）"
+		},
+		{
+			"id": "furniture-s12",
+			"names": {
+				"zh-Hans": "酒桶席位",
+				"ja": "酒樽セット",
+				"en": "Oak Cask Set",
+				"zh-Hant": "酒桶座位"
+			},
+			"category": "餐桌",
+			"stats": {
+				"seat": "2 · 2人或以上的团体",
+				"level": 2,
+				"pop": "外国人 +2",
+				"place": "附近的农场",
+				"desc": "很受爱酒的外国人欢迎"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/furniture_set.txt 第 13 行（编号 12）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据food_seach.txt 第 3 行（编号 2）"
+		},
+		{
+			"id": "furniture-s13",
+			"names": {
+				"zh-Hans": "学校课桌椅",
+				"ja": "学校セット",
+				"en": "Student Set",
+				"zh-Hant": "學校課桌椅"
+			},
+			"category": "餐桌",
+			"stats": {
+				"seat": "2 · 2人或以上的团体",
+				"level": 2,
+				"pop": "上班族 +2 主妇 +4 老年人 +2",
+				"place": "高级鱼市",
+				"desc": "很受思乡的上班族欢迎"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/furniture_set.txt 第 14 行（编号 13）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据food_seach.txt 第 11 行（编号 10）"
+		},
+		{
+			"id": "furniture-s14",
+			"names": {
+				"zh-Hans": "办公室桌椅",
+				"ja": "オフィスセット",
+				"en": "Office Set",
+				"zh-Hant": "辦公室桌椅"
+			},
+			"category": "餐桌",
+			"stats": {
+				"seat": "2 · 2人或以上的团体",
+				"level": 3,
+				"pop": "学生 +3 年轻人 +3 主妇 +3",
+				"place": "巨大百货店",
+				"desc": "很受向往长大成人的学生欢迎"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/furniture_set.txt 第 15 行（编号 14）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据food_seach.txt 第 13 行（编号 12）"
+		},
+		{
+			"id": "furniture-s15",
+			"names": {
+				"zh-Hans": "标准沙发",
+				"ja": "標準ソファ",
+				"en": "Standard Sofa",
+				"zh-Hant": "標準沙發"
+			},
+			"category": "餐桌",
+			"stats": {
+				"seat": "4 · 2人或以上的团体",
+				"level": 3,
+				"pop": "年轻人 +2 上班族 +4 主妇 +4",
+				"place": "热闹的鱼市",
+				"desc": "用途广泛的普通沙发。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/furniture_set.txt 第 16 行（编号 15）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据food_seach.txt 第 5 行（编号 4）"
+		},
+		{
+			"id": "furniture-s16",
+			"names": {
+				"zh-Hans": "高级沙发",
+				"ja": "高級ソファ",
+				"en": "Luxury Sofa",
+				"zh-Hant": "高級沙發"
+			},
+			"category": "餐桌",
+			"stats": {
+				"seat": "4 · 3人或以上的团体",
+				"level": 4,
+				"pop": "上班族 +2 主妇 +6 外国人 +4",
+				"place": "高级鱼市",
+				"desc": "因其高档感而很受上班族欢迎"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/furniture_set.txt 第 17 行（编号 16）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据food_seach.txt 第 11 行（编号 10）"
+		},
+		{
+			"id": "furniture-s17",
+			"names": {
+				"zh-Hans": "简约沙发",
+				"ja": "シンプルソファ",
+				"en": "Simple Sofa",
+				"zh-Hant": "簡潔沙發"
+			},
+			"category": "餐桌",
+			"stats": {
+				"seat": "4 · 3人或以上的团体",
+				"level": 3,
+				"pop": "年轻人 +2 上班族 +4 老年人 +2",
+				"place": "合作农场",
+				"desc": "很符合年轻人的喜好"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/furniture_set.txt 第 18 行（编号 17）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据food_seach.txt 第 10 行（编号 9）"
+		},
+		{
+			"id": "furniture-s18",
+			"names": {
+				"zh-Hans": "纯白沙发",
+				"ja": "ホワイトソファ",
+				"en": "White Sofa",
+				"zh-Hant": "白色沙發"
+			},
+			"category": "餐桌",
+			"stats": {
+				"seat": "4 · 3人或以上的团体",
+				"level": 4,
+				"pop": "主妇 +3 老年人 +4 外国人 +6",
+				"place": "渔民家",
+				"desc": "在主妇群体间形成话题"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/furniture_set.txt 第 19 行（编号 18）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据food_seach.txt 第 9 行（编号 8）"
+		},
+		{
+			"id": "furniture-s19",
+			"names": {
+				"zh-Hans": "餐厅沙发",
+				"ja": "ダイニングソファ",
+				"en": "Dining Sofa",
+				"zh-Hant": "西式沙發"
+			},
+			"category": "餐桌",
+			"stats": {
+				"seat": "4 · 3人或以上的团体",
+				"level": 4,
+				"pop": "学生 +3 上班族 +6 外国人 +3",
+				"place": "隐秘石地",
+				"desc": "可令上班族久久不愿起身"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/furniture_set.txt 第 20 行（编号 19）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据food_seach.txt 第 8 行（编号 7）"
+		},
+		{
+			"id": "furniture-s20",
+			"names": {
+				"zh-Hans": "休闲沙发",
+				"ja": "リラックスソファ",
+				"en": "Relaxing Sofa",
+				"zh-Hant": "放鬆沙發"
+			},
+			"category": "餐桌",
+			"stats": {
+				"seat": "4 · 3人或以上的团体",
+				"level": 4,
+				"pop": "年轻人 +4 主妇 +4 外国人 +6",
+				"place": "鱼市",
+				"desc": "可令外国人痴迷不已"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/furniture_set.txt 第 21 行（编号 20）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据food_seach.txt 第 7 行（编号 6）"
+		},
+		{
+			"id": "furniture-s21",
+			"names": {
+				"zh-Hans": "日式席位",
+				"ja": "お座敷セット",
+				"en": "Japanese Set",
+				"zh-Hant": "和式坐席套組"
+			},
+			"category": "餐桌",
+			"stats": {
+				"seat": "4 · 3人或以上的团体",
+				"level": 4,
+				"pop": "主妇 +6 老年人 +6 外国人 +6",
+				"place": "渔民家、高级鱼市",
+				"desc": "散发着幽雅的日式风格"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/furniture_set.txt 第 22 行（编号 21）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据food_seach.txt 第 9 行（编号 8）、food_seach.txt 第 11 行（编号 10）"
+		},
+		{
+			"id": "furniture-s22",
+			"names": {
+				"zh-Hans": "坐垫席位",
+				"ja": "ざぶとんセット",
+				"en": "Floor Cushion Set",
+				"zh-Hant": "坐墊套組"
+			},
+			"category": "餐桌",
+			"stats": {
+				"seat": "4 · 3人或以上的团体",
+				"level": 2,
+				"pop": "学生 +6 上班族 +6 外国人 +6",
+				"place": "开罗岛",
+				"desc": "正座久了腿容易发麻"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/furniture_set.txt 第 23 行（编号 22）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据food_seach.txt 第 15 行（编号 14）"
+		},
+		{
+			"id": "furniture-s23",
+			"names": {
+				"zh-Hans": "长椅座位",
+				"ja": "ベンチシート",
+				"en": "Bench",
+				"zh-Hant": "長椅椅板"
+			},
+			"category": "餐桌",
+			"stats": {
+				"seat": "4 · 3人或以上的团体",
+				"level": 2,
+				"pop": "上班族 +2",
+				"place": "鱼市",
+				"desc": "从附近的公园借来的"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/furniture_set.txt 第 24 行（编号 23）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据food_seach.txt 第 7 行（编号 6）"
+		},
+		{
+			"id": "furniture-s24",
+			"names": {
+				"zh-Hans": "简约包间",
+				"ja": "シンプル個室",
+				"en": "Simple Room",
+				"zh-Hant": "簡潔包間"
+			},
+			"category": "餐桌",
+			"stats": {
+				"seat": "6 · 3人或以上的团体",
+				"level": 3,
+				"pop": "学生 +1 上班族 +3 主妇 +4",
+				"place": "热闹的鱼市",
+				"plan": "招待美食杂志记者",
+				"desc": "为多人同来的客人准备"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/furniture_set.txt 第 25 行（编号 24）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据food_seach.txt 第 5 行（编号 4）、leader_instruct.txt 第 27 行（编号 26）"
+		},
+		{
+			"id": "furniture-s25",
+			"names": {
+				"zh-Hans": "高级包间",
+				"ja": "高級個室",
+				"en": "Luxury Room",
+				"zh-Hant": "高級包間"
+			},
+			"category": "餐桌",
+			"stats": {
+				"seat": "6 · 3人或以上的团体",
+				"level": 4,
+				"pop": "年轻人 +2 上班族 +6 老年人 +2",
+				"place": "纽约市场",
+				"plan": "招待蒙面调查员",
+				"desc": "舒适度为最高级"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/furniture_set.txt 第 26 行（编号 25）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据food_seach.txt 第 14 行（编号 13）、leader_instruct.txt 第 28 行（编号 27）"
+		},
+		{
+			"id": "furniture-s26",
+			"names": {
+				"zh-Hans": "宽敞空间",
+				"ja": "ゆったり空間",
+				"en": "Relaxing Room",
+				"zh-Hant": "寬敞空間"
+			},
+			"category": "餐桌",
+			"stats": {
+				"seat": "6 · 3人或以上的团体",
+				"level": 5,
+				"pop": "上班族 +6 主妇 +6 老年人 +6",
+				"place": "开罗岛",
+				"plan": "招待韦尼熊、招待餐饮协会成员",
+				"desc": "提供最好的空间"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/furniture_set.txt 第 27 行（编号 26）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据food_seach.txt 第 15 行（编号 14）、leader_instruct.txt 第 23 行（编号 22）、leader_instruct.txt 第 29 行（编号 28）"
+		},
+		{
+			"id": "furniture-s27",
+			"names": {
+				"zh-Hans": "观叶植物",
+				"ja": "観葉植物",
+				"en": "Leafy Plant",
+				"zh-Hant": "賞葉植物"
+			},
+			"category": "装饰",
+			"stats": {
+				"seat": "0",
+				"level": 1,
+				"pop": "上班族 +2 主妇 +1 老年人 +1",
+				"desc": "丰饶的绿色能治愈上班族的心灵"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/furniture_set.txt 第 28 行（编号 27）",
+			"sourceVersion": "Switch 版 v7（更新 458752）"
+		},
+		{
+			"id": "furniture-s28",
+			"names": {
+				"zh-Hans": "电视机",
+				"ja": "テレビ",
+				"en": "Television",
+				"zh-Hant": "電視"
+			},
+			"category": "装饰",
+			"stats": {
+				"seat": "0",
+				"level": 2,
+				"pop": "学生 +2 上班族 +1 老年人 +2",
+				"desc": "整日播放节目以供客人用餐时观赏"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/furniture_set.txt 第 29 行（编号 28）",
+			"sourceVersion": "Switch 版 v7（更新 458752）"
+		},
+		{
+			"id": "furniture-s29",
+			"names": {
+				"zh-Hans": "书架",
+				"ja": "本棚",
+				"en": "Bookshelf",
+				"zh-Hant": "書架"
+			},
+			"category": "装饰",
+			"stats": {
+				"seat": "0",
+				"level": 1,
+				"pop": "年轻人 +1 上班族 +1 老年人 +1",
+				"place": "险峻的后山",
+				"desc": "放有大量可以轻松阅读的四格漫画"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/furniture_set.txt 第 30 行（编号 29）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据food_seach.txt 第 2 行（编号 1）"
+		},
+		{
+			"id": "furniture-s30",
+			"names": {
+				"zh-Hans": "玩具角",
+				"ja": "オモチャコーナー",
+				"en": "Toy Corner",
+				"zh-Hant": "玩具角"
+			},
+			"category": "装饰",
+			"stats": {
+				"seat": "0",
+				"level": 1,
+				"pop": "学生 +4 年轻人 +2",
+				"place": "险峻的后山",
+				"desc": "小孩子都会直奔此处"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/furniture_set.txt 第 31 行（编号 30）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据food_seach.txt 第 2 行（编号 1）"
+		},
+		{
+			"id": "furniture-s31",
+			"names": {
+				"zh-Hans": "组合音响",
+				"ja": "オーディオセット",
+				"en": "Audio Set",
+				"zh-Hant": "組合音響"
+			},
+			"category": "装饰",
+			"stats": {
+				"seat": "0",
+				"level": 1,
+				"pop": "主妇 +1 老年人 +2 外国人 +1",
+				"place": "附近的农场",
+				"desc": "回荡的古典乐提升了店内气氛"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/furniture_set.txt 第 32 行（编号 31）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据food_seach.txt 第 3 行（编号 2）"
+		},
+		{
+			"id": "furniture-s32",
+			"names": {
+				"zh-Hans": "公用电话",
+				"ja": "公衆電話",
+				"en": "Public Phone",
+				"zh-Hant": "公用電話"
+			},
+			"category": "装饰",
+			"stats": {
+				"seat": "0",
+				"level": 1,
+				"pop": "主妇 +1 老年人 +1 外国人 +1",
+				"place": "繁盛牧场",
+				"desc": "除了呼叫出租车外还能在紧急时派用处"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/furniture_set.txt 第 33 行（编号 32）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据food_seach.txt 第 4 行（编号 3）"
+		},
+		{
+			"id": "furniture-s33",
+			"names": {
+				"zh-Hans": "自动贩卖机",
+				"ja": "自販機",
+				"en": "Vending Machine",
+				"zh-Hant": "自動販賣機"
+			},
+			"category": "装饰",
+			"stats": {
+				"seat": "0",
+				"level": 2,
+				"pop": "学生 +2 年轻人 +1 老年人 +2",
+				"place": "热闹的鱼市",
+				"desc": "碳酸饮料、100%纯果汁、咖啡一应俱全"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/furniture_set.txt 第 34 行（编号 33）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据food_seach.txt 第 5 行（编号 4）"
+		},
+		{
+			"id": "furniture-s34",
+			"names": {
+				"zh-Hans": "游戏机",
+				"ja": "ゲーム台",
+				"en": "Arcade Game",
+				"zh-Hant": "遊戲機"
+			},
+			"category": "装饰",
+			"stats": {
+				"seat": "0",
+				"level": 2,
+				"pop": "年轻人 +4 上班族 +1 外国人 +1",
+				"place": "渔民家",
+				"desc": "配有不朽名作的街机版"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/furniture_set.txt 第 35 行（编号 34）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据food_seach.txt 第 9 行（编号 8）"
+		},
+		{
+			"id": "furniture-s35",
+			"names": {
+				"zh-Hans": "热带鱼缸",
+				"ja": "熱帯魚水槽",
+				"en": "Aquarium",
+				"zh-Hant": "熱帶魚魚缸"
+			},
+			"category": "装饰",
+			"stats": {
+				"seat": "0",
+				"level": 3,
+				"pop": "学生 +3 年轻人 +2 老年人 +2",
+				"place": "合作农场",
+				"desc": "可爱的热带鱼在水中游"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/furniture_set.txt 第 36 行（编号 35）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据food_seach.txt 第 10 行（编号 9）"
+		},
+		{
+			"id": "furniture-s36",
+			"names": {
+				"zh-Hans": "影院设备",
+				"ja": "シアターセット",
+				"en": "Theater Set",
+				"zh-Hant": "劇場設備"
+			},
+			"category": "装饰",
+			"stats": {
+				"seat": "0",
+				"level": 4,
+				"pop": "年轻人 +1 上班族 +2 外国人 +2",
+				"place": "合作农场",
+				"desc": "放映扣人心弦的电影"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/furniture_set.txt 第 37 行（编号 36）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据food_seach.txt 第 10 行（编号 9）"
+		},
+		{
+			"id": "furniture-s37",
+			"names": {
+				"zh-Hans": "纯金开罗雕像",
+				"ja": "金のカイロ象",
+				"en": "Gold Kairobot",
+				"zh-Hant": "金色Kairo雕像"
+			},
+			"category": "装饰",
+			"stats": {
+				"seat": "0",
+				"level": 5,
+				"pop": "主妇 +6 老年人 +6 外国人 +6",
+				"place": "开罗岛",
+				"plan": "招待开罗姬",
+				"desc": "据说能带来难得的恩惠"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/furniture_set.txt 第 38 行（编号 37）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据food_seach.txt 第 15 行（编号 14）、leader_instruct.txt 第 22 行（编号 21）"
+		},
+		{
+			"id": "furniture-s38",
+			"names": {
+				"zh-Hans": "三角钢琴",
+				"ja": "グランドピアノ",
+				"en": "Grand Piano",
+				"zh-Hant": "大型鋼琴"
+			},
+			"category": "装饰",
+			"stats": {
+				"seat": "0",
+				"level": 5,
+				"pop": "主妇 +6 老年人 +6 外国人 +6",
+				"place": "开罗岛",
+				"desc": "音乐家的演奏令人叫绝"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/furniture_set.txt 第 39 行（编号 38）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据food_seach.txt 第 15 行（编号 14）"
+		}
+	]
+}

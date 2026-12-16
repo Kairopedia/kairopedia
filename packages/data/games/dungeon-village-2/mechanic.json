@@ -1,0 +1,55 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "dungeon-village-2",
+	"type": "mechanic",
+	"label": "城镇发展与怪物骑乘",
+	"columns": {
+		"condition": {
+			"label": "达成条件"
+		},
+		"effect": {
+			"label": "效果"
+		}
+	},
+	"items": [
+		{
+			"id": "town-titles",
+			"names": {
+				"zh-Hans": "城镇特征与称号"
+			},
+			"stats": {
+				"condition": "设施、冒险者的职业和举办的活动等会影响城镇特征。",
+				"effect": "根据特征点数可以获得称号，稀有称号还有助于提升城镇人气。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/myManual.txt 第 37 行",
+			"sourceVersion": "Switch 版 v5（更新 327680）；另据 talk.txt 第 1 行（对话 418）"
+		},
+		{
+			"id": "monster-riding",
+			"names": {
+				"zh-Hans": "怪物伙伴骑乘"
+			},
+			"stats": {
+				"condition": "收服怪物后，喂它零食以提高友好度。",
+				"effect": "友好度提高后，搭档冒险者可以骑乘怪物参战。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/myManual.txt 第 31 行",
+			"sourceVersion": "Switch 版 v5（更新 327680）；另据 talk.txt 第 1 行（对话 369、505）"
+		},
+		{
+			"id": "world-map-settlement",
+			"names": {
+				"zh-Hans": "世界地图建镇"
+			},
+			"stats": {
+				"condition": "游戏推进到开放世界地图后",
+				"effect": "可在“信息 → 世界地图”查看周边居民，满足条件后可前往新地区。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/myManual.txt 第 38 行",
+			"sourceVersion": "Switch 版 v5（更新 327680）；另据 talk.txt 第 1 行（对话 384、427）"
+		}
+	]
+}

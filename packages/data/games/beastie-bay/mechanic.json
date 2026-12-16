@@ -1,0 +1,235 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "beastie-bay",
+	"type": "mechanic",
+	"label": "岛屿与探险路线",
+	"columns": {
+		"places": {
+			"label": "岛上探险路线"
+		},
+		"extra": {
+			"label": "经入口进入的隐藏路线"
+		},
+		"trade": {
+			"label": "贸易投资提示"
+		},
+		"transport": {
+			"label": "跨海交通"
+		},
+		"tradeSteps": {
+			"label": "贸易投资档位（南瓜商会扩货）"
+		},
+		"transportSteps": {
+			"label": "交通投资档位与来访通知"
+		},
+		"visitors": {
+			"label": "游客投资档位与特别访客"
+		}
+	},
+	"items": [
+		{
+			"id": "island-0",
+			"names": {
+				"zh-Hans": "常夏岛",
+				"zh-Hant": "常夏島",
+				"ja": "とこなつ島",
+				"en": "Sunny Isle"
+			},
+			"otherNames": [
+				{
+					"name": "初始岛",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"places": "初始沙滩、丰饶台地、星空白滩、水畔之丘、古老港口、浅溪森林、名水山地、晴朗港湾、大盛山脉、长滩、孤岛、传说山巅、潮湿洞窟、清凉洞窟、海之洞窟"
+			},
+			"verified": false,
+			"source": "Android 2.3.6 日英 island.txt ID 0；area.txt ID 0、1、2、3、4、5、6、7、8、9、10、11、12、13、14；course.txt ID 0、2、3、4、5、6、7、8、9、10、11、12、1、13、14，中文暂译。"
+		},
+		{
+			"id": "island-1",
+			"names": {
+				"zh-Hans": "龟岛",
+				"zh-Hant": "龜島",
+				"ja": "クールマ島",
+				"en": "Carre Isle"
+			},
+			"otherNames": [
+				{
+					"name": "汽车岛",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"places": "樱花森林、灯塔沙滩、风车山脉、温泉山地、深邃洞窟",
+				"extra": "隐藏洞窟1",
+				"trade": "开拓完成后，从地图选择龟岛投资贸易，可扩充商店货品。",
+				"transport": "发现大片沙滩后，龟岛大总统提议建桥，可在该岛投资中查看「交通」。海上公路建成后，游客可以开车来岛。",
+				"tradeSteps": "300 → 500 → 800",
+				"transportSteps": "800 → 2500（新交通工具）",
+				"visitors": "100 → 1200"
+			},
+			"verified": false,
+			"source": "Android 2.3.6 日英 island.txt ID 1；area.txt ID 20、21、22、23、24；course.txt ID 15、16、17、18、47、19；talk.txt ID 295、86、87、300、255；fixevent.txt ID 444、446、445／463、464／448；eventmessage.txt ID 38、49、10。",
+			"note": "隐藏洞窟按入口所在区域归类，未确认是否计入全岛开拓度。",
+			"sourceVersion": "Android 联网版 2.3.6（非 DX，简中暂译）"
+		},
+		{
+			"id": "island-2",
+			"names": {
+				"zh-Hans": "电车岛",
+				"zh-Hant": "電車島",
+				"ja": "デンシャ島",
+				"en": "Metro Isle"
+			},
+			"stats": {
+				"places": "渔夫港口、海边之丘、辽阔台地、首都河畔、电车大桥、麻痹洞窟",
+				"extra": "隐藏洞窟2",
+				"trade": "开拓完成后，从地图选择电车岛投资贸易，可扩充商店货品。",
+				"transport": "发现大片山地后，电车岛国王提议修铁路，可在该岛投资中查看「交通」。跨海铁路建成后，游客可以乘电车来岛。",
+				"tradeSteps": "300 → 800 → 1500",
+				"transportSteps": "1500 → 5000（新交通工具）",
+				"visitors": "100 → 1500 → 3000"
+			},
+			"verified": false,
+			"source": "Android 2.3.6 日英 island.txt ID 2；area.txt ID 30、31、32、33、34、39；course.txt ID 20、21、22、48、23、24、25；talk.txt ID 296、88、89、301、255；fixevent.txt ID 445、444、446／465、466／450；eventmessage.txt ID 38、50、10。",
+			"note": "隐藏洞窟按入口所在区域归类，未确认是否计入全岛开拓度。",
+			"sourceVersion": "Android 联网版 2.3.6（非 DX，简中暂译）"
+		},
+		{
+			"id": "island-3",
+			"names": {
+				"zh-Hans": "小岛",
+				"zh-Hant": "小島",
+				"ja": "チイサ島",
+				"en": "Tiny Isle"
+			},
+			"stats": {
+				"places": "寂静瀑布、萧条社区"
+			},
+			"verified": false,
+			"source": "Android 2.3.6 日英 island.txt ID 3；area.txt ID 40、41；course.txt ID 26、27，中文暂译。"
+		},
+		{
+			"id": "island-4",
+			"names": {
+				"zh-Hans": "沙漠岛",
+				"zh-Hant": "沙漠島",
+				"ja": "砂漠島",
+				"en": "Desert Isle"
+			},
+			"stats": {
+				"places": "遗迹海湾、灼热山丘、热风大地",
+				"extra": "隐藏洞窟3",
+				"trade": "开拓完成后，从地图选择沙漠岛投资贸易，可扩充商店货品。",
+				"transport": "国王缺少派出观光船的资金，请求投资交通。居民提出空中往来需求后，可在「行动 → 研究」查看建设直升机停机坪。",
+				"tradeSteps": "300 → 800 → 1500",
+				"transportSteps": "600（居民来访）→ 5000（新交通工具）→ 8000（新交通工具、直升机停机坪研究）",
+				"visitors": "100 → 1800 → 4500"
+			},
+			"verified": false,
+			"source": "Android 2.3.6 日英 island.txt ID 4；area.txt ID 50、51、52；course.txt ID 28、29、49、30；talk.txt ID 297、135、270、271、255；fixevent.txt ID 446、445、444／460、467、468／452；eventmessage.txt ID 38、4、52、51、10；research.txt ID 13。",
+			"note": "隐藏洞窟按入口所在区域归类，未确认是否计入全岛开拓度。",
+			"sourceVersion": "Android 联网版 2.3.6（非 DX，简中暂译）"
+		},
+		{
+			"id": "island-5",
+			"names": {
+				"zh-Hans": "寒冷岛",
+				"zh-Hant": "寒冷島",
+				"ja": "サムイ島",
+				"en": "Chilly Isle"
+			},
+			"stats": {
+				"places": "流冰海角、暴雪森林、极寒山脉、土著领地",
+				"extra": "隐藏洞窟4",
+				"trade": "开拓完成后，从地图选择寒冷岛投资贸易，可扩充商店货品。",
+				"tradeSteps": "300 → 1200 → 2500",
+				"transportSteps": "1200（居民来访）→ 12000（新交通工具）→ 50000（新交通工具）",
+				"visitors": "100 → 2000 → 5000"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.3.6（非 DX，简中暂译）",
+			"source": "Android 2.3.6 日英 island.txt ID 5；area.txt ID 60、61、62、63；course.txt ID 31、32、33、50、34；talk.txt ID 298、255；fixevent.txt ID 444、446、445／461、469、470／454；eventmessage.txt ID 38、5、52、51、10。",
+			"note": "隐藏洞窟按入口所在区域归类，未确认是否计入全岛开拓度。"
+		},
+		{
+			"id": "island-6",
+			"names": {
+				"zh-Hans": "火山岛",
+				"zh-Hant": "火山島",
+				"ja": "火山島",
+				"en": "Volcanic Isle"
+			},
+			"stats": {
+				"places": "发电研究所、源泉之谷、热气大地、大活火山",
+				"extra": "隐藏洞窟5"
+			},
+			"verified": false,
+			"source": "Android 2.3.6 日英 island.txt ID 6；area.txt ID 70、71、72、73；course.txt ID 35、36、37、38、51，中文暂译。",
+			"note": "隐藏洞窟按入口所在区域归类，未确认是否计入全岛开拓度。"
+		},
+		{
+			"id": "island-7",
+			"names": {
+				"zh-Hans": "奇异岛",
+				"zh-Hant": "奇異島",
+				"ja": "フシギ島",
+				"en": "Enigma Isle"
+			},
+			"otherNames": [
+				{
+					"name": "神秘岛",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"places": "尘雾湿原、茁壮丘陵、猛兽丛林、优雅湖泊、秘密基地",
+				"extra": "隐藏洞窟6",
+				"trade": "开拓完成后，从地图选择奇异岛投资贸易，可扩充商店货品。",
+				"tradeSteps": "300 → 800 → 8000",
+				"transportSteps": "2000（居民来访）→ 15000（新交通工具）→ 25000（新交通工具）→ 50000（新交通工具）",
+				"visitors": "2000 → 5000 → 8000 → 10000（开罗君）→ 50000（开罗姬）"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.3.6（非 DX，简中暂译）",
+			"source": "Android 2.3.6 日英 island.txt ID 7；area.txt ID 80、81、82、83、84；course.txt ID 39、40、41、42、43、52；talk.txt ID 299、255、331、332；fixevent.txt ID 446、444、445／462、471、472、473／456、457、458；eventmessage.txt ID 38、6、52、51、10；character.txt ID 21、22。",
+			"note": "隐藏洞窟按入口所在区域归类，未确认是否计入全岛开拓度。"
+		},
+		{
+			"id": "island-8",
+			"names": {
+				"zh-Hans": "斗技场王国",
+				"zh-Hant": "鬥技場王國",
+				"ja": "ｺﾛｼｱﾑ王国",
+				"en": "Coliseum Isle"
+			},
+			"otherNames": [
+				{
+					"name": "竞技场王国",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"places": "初级路线、普通路线、中级路线、高级路线、专家路线"
+			},
+			"verified": false,
+			"source": "Android 2.3.6 日英 island.txt ID 8；area.txt ID 74；course.txt ID 53、54、55、56、57，中文暂译。"
+		},
+		{
+			"id": "island-12",
+			"names": {
+				"zh-Hans": "谜之帆船",
+				"zh-Hant": "謎之帆船",
+				"ja": "謎の帆船",
+				"en": "Mystery Ship"
+			},
+			"stats": {
+				"places": "谜之帆船"
+			},
+			"verified": false,
+			"source": "Android 2.3.6 日英 island.txt ID 12；area.txt ID 79；course.txt ID 46，中文暂译。"
+		}
+	]
+}

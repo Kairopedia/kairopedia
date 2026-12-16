@@ -1,0 +1,818 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "pocket-academy-zero",
+	"type": "facility",
+	"label": "校园设施造价",
+	"columns": {
+		"size": {
+			"label": "占地",
+			"suffix": "格"
+		},
+		"cost": {
+			"label": "建设费",
+			"suffix": "日元"
+		},
+		"upkeep": {
+			"label": "维护费",
+			"suffix": "日元"
+		},
+		"need": {
+			"label": "出现线索"
+		},
+		"effect": {
+			"label": "各等级使用效果（已知）"
+		}
+	},
+	"items": [
+		{
+			"id": "facility-1",
+			"names": {
+				"zh-Hans": "小卖店",
+				"zh-Hant": "福利社",
+				"ja": "売店"
+			},
+			"stats": {
+				"size": "1×1",
+				"cost": 500000,
+				"upkeep": 18000,
+				"need": "初始",
+				"effect": "Lv.3 文科 +3、理科 +3；Lv.4 文科 +4、理科 +3、才能 ++"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/pokegaku/03"
+		},
+		{
+			"id": "facility-2",
+			"names": {
+				"zh-Hans": "自动贩卖机",
+				"zh-Hant": "自動販賣機",
+				"ja": "自販機"
+			},
+			"stats": {
+				"size": "1×1",
+				"cost": 300000,
+				"upkeep": 14000,
+				"need": "发展学园",
+				"effect": "Lv.4 体育 +4、运动 ++、社交 +、态度 -"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/pokegaku/03"
+		},
+		{
+			"id": "facility-3",
+			"names": {
+				"zh-Hans": "饮水处",
+				"zh-Hant": "飲水處",
+				"ja": "水飲み場"
+			},
+			"stats": {
+				"size": "1×1",
+				"cost": 250000,
+				"upkeep": 10000,
+				"need": "初始",
+				"effect": "Lv.4 理科 +3、体育 +3、运动 ++"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/pokegaku/03"
+		},
+		{
+			"id": "facility-4",
+			"names": {
+				"zh-Hans": "厕所",
+				"zh-Hant": "廁所",
+				"ja": "トイレ"
+			},
+			"stats": {
+				"size": "1×1",
+				"cost": 200000,
+				"upkeep": 6000,
+				"need": "第1年9月第2周",
+				"effect": "Lv.3 体育 +3、社交 ++"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/pokegaku/03"
+		},
+		{
+			"id": "facility-5",
+			"names": {
+				"zh-Hans": "多功能室",
+				"zh-Hant": "多功能室",
+				"ja": "多目的室"
+			},
+			"stats": {
+				"size": "2×2",
+				"cost": 300000,
+				"upkeep": 10000,
+				"need": "有望学园",
+				"effect": "Lv.4 文科 +6、运动 ++、态度 ++"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/pokegaku/03"
+		},
+		{
+			"id": "facility-6",
+			"names": {
+				"zh-Hans": "茶室",
+				"zh-Hant": "茶室",
+				"ja": "茶室"
+			},
+			"stats": {
+				"size": "1×1",
+				"cost": 200000,
+				"upkeep": 12000,
+				"effect": "Lv.3 文科 +4、体育 +3、社交 +、态度 +"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/pokegaku/03"
+		},
+		{
+			"id": "facility-7",
+			"names": {
+				"zh-Hans": "广播站",
+				"zh-Hant": "廣播站",
+				"ja": "放送室"
+			},
+			"stats": {
+				"size": "1×1",
+				"cost": 200000,
+				"upkeep": 13000,
+				"effect": "Lv.3 文科 +4、理科 +3、才能 +、社交 +"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/pokegaku/03"
+		},
+		{
+			"id": "facility-8",
+			"names": {
+				"zh-Hans": "保健室",
+				"zh-Hant": "保健室",
+				"ja": "保健室"
+			},
+			"stats": {
+				"size": "1×1",
+				"cost": 150000,
+				"upkeep": 12000,
+				"need": "初始",
+				"effect": "Lv.3 理科 +3、体育 +3、运动 +、态度 +；Lv.4 理科 +3、体育 +4、运动 +、态度 ++"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/pokegaku/03"
+		},
+		{
+			"id": "facility-9",
+			"names": {
+				"zh-Hans": "图书室",
+				"zh-Hant": "圖書室",
+				"ja": "図書室"
+			},
+			"stats": {
+				"size": "2×1",
+				"cost": 300000,
+				"upkeep": 18000,
+				"need": "初始",
+				"effect": "Lv.4 文科 +3、理科 +3、运动 --、态度 ++"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/pokegaku/03；https://wikiwiki.jp/kairoparknew/pokegaku/04",
+			"note": "升学精英课题需要5间图书室，全部新建需150万日元。攻略建议综合排名进过前5，也有第8名出现的记录。"
+		},
+		{
+			"id": "facility-10",
+			"names": {
+				"zh-Hans": "放映厅",
+				"zh-Hant": "放映廳",
+				"ja": "シアタールーム"
+			},
+			"stats": {
+				"size": "1×2",
+				"cost": 500000,
+				"upkeep": 40000,
+				"need": "有望学园",
+				"effect": "Lv.3 理科 +5、运动 --、才能 ++"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/pokegaku/03"
+		},
+		{
+			"id": "facility-11",
+			"names": {
+				"zh-Hans": "便利店",
+				"zh-Hant": "便利店",
+				"ja": "コンビニストア"
+			},
+			"stats": {
+				"size": "2×2",
+				"cost": 200000,
+				"upkeep": 80000,
+				"need": "巨型学校",
+				"effect": "Lv.2 文科 +3、理科 +3、体育 +4、态度 --；Lv.3 文科 +3、理科 +4、体育 +4、态度 -"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/pokegaku/03"
+		},
+		{
+			"id": "facility-12",
+			"names": {
+				"zh-Hans": "理科室",
+				"zh-Hant": "理科室",
+				"ja": "理科室"
+			},
+			"stats": {
+				"size": "2×2",
+				"cost": 400000,
+				"upkeep": 20000,
+				"need": "有望学园",
+				"effect": "Lv.2 理科 +6、运动 -、才能 ++、社交 -；Lv.3 理科 +7、运动 -、才能 ++、社交 -"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/pokegaku/03"
+		},
+		{
+			"id": "facility-13",
+			"names": {
+				"zh-Hans": "音乐室",
+				"zh-Hant": "音樂室",
+				"ja": "音楽室"
+			},
+			"stats": {
+				"size": "2×2",
+				"cost": 300000,
+				"upkeep": 16000,
+				"need": "初始研究",
+				"effect": "Lv.4 理科 +4、运动 ++、才能 ++、社交 -"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/pokegaku/03"
+		},
+		{
+			"id": "facility-14",
+			"names": {
+				"zh-Hans": "食堂",
+				"zh-Hant": "食堂",
+				"ja": "食堂"
+			},
+			"stats": {
+				"size": "2×2",
+				"cost": 1000000,
+				"upkeep": 20000,
+				"need": "初始",
+				"effect": "Lv.3 文科 +3、体育 +6、社交 ++"
+			},
+			"note": "二周目先放置小卖店才可研究。",
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/pokegaku/03"
+		},
+		{
+			"id": "facility-15",
+			"names": {
+				"zh-Hans": "美术室",
+				"zh-Hant": "美術室",
+				"ja": "美術室"
+			},
+			"stats": {
+				"size": "2×2",
+				"cost": 500000,
+				"upkeep": 30000,
+				"need": "音乐室发现",
+				"effect": "Lv.3 文科 +4、理科 +5、运动 -、才能 +、态度 ++"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/pokegaku/03",
+			"note": "达到有望学园且建有2间美术室时，发现艺术课题。"
+		},
+		{
+			"id": "facility-16",
+			"names": {
+				"zh-Hans": "家庭科室",
+				"zh-Hant": "家庭科室",
+				"ja": "家庭科室"
+			},
+			"stats": {
+				"size": "2×2",
+				"cost": 350000,
+				"upkeep": 20000,
+				"need": "有望学园",
+				"effect": "Lv.2 文科 +4、体育 +6、运动 -、社交 +、态度 +"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/pokegaku/03"
+		},
+		{
+			"id": "facility-17",
+			"names": {
+				"zh-Hans": "电脑室",
+				"zh-Hant": "電腦室",
+				"ja": "パソコンルーム"
+			},
+			"stats": {
+				"size": "2×2",
+				"cost": 1250000,
+				"upkeep": 60000,
+				"need": "理科室发现",
+				"effect": "Lv.2 文科 +1、理科 +8、运动 -、才能 +++、社交 -；Lv.3 文科 +2、理科 +8、运动 -、才能 +++、社交 -"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/pokegaku/03",
+			"note": "达到巨型学校且建有2间电脑室时，发现IT信息课题。"
+		},
+		{
+			"id": "facility-18",
+			"names": {
+				"zh-Hans": "操场",
+				"zh-Hant": "操場",
+				"ja": "グラウンド"
+			},
+			"stats": {
+				"size": "2×2",
+				"cost": 500000,
+				"upkeep": 10000,
+				"need": "初始",
+				"effect": "Lv.3 体育 +4、运动 +、态度 +"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/pokegaku/03"
+		},
+		{
+			"id": "facility-19",
+			"names": {
+				"zh-Hans": "网球场",
+				"zh-Hant": "網球場",
+				"ja": "テニスコート"
+			},
+			"stats": {
+				"size": "1×2",
+				"cost": 400000,
+				"upkeep": 13000,
+				"need": "初始研究",
+				"effect": "Lv.3 文科 +2、体育 +3、运动 ++、社交 +"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/pokegaku/03"
+		},
+		{
+			"id": "facility-20",
+			"names": {
+				"zh-Hans": "篮球场",
+				"zh-Hant": "籃球場",
+				"ja": "バスケットコート"
+			},
+			"stats": {
+				"size": "1×2",
+				"cost": 400000,
+				"upkeep": 18000,
+				"need": "使用网球场",
+				"effect": "Lv.3 理科 +3、体育 +4、运动 ++、才能 +、态度 -"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/pokegaku/03"
+		},
+		{
+			"id": "facility-21",
+			"names": {
+				"zh-Hans": "棒球场",
+				"zh-Hant": "棒球場",
+				"ja": "野球グランド"
+			},
+			"stats": {
+				"size": "2×2",
+				"cost": 800000,
+				"upkeep": 30000,
+				"effect": "Lv.2 文科 +4、体育 +6、运动 ++、社交 ++、态度 ++"
+			},
+			"note": "出现条件有两种记录：建两座网球场，或网球场与篮球场合计三座。",
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/pokegaku/03"
+		},
+		{
+			"id": "facility-22",
+			"names": {
+				"zh-Hans": "足球场",
+				"zh-Hant": "足球場",
+				"ja": "サッカーグランド"
+			},
+			"stats": {
+				"size": "2×2",
+				"cost": 1000000,
+				"upkeep": 40000,
+				"need": "棒球场发现",
+				"effect": "Lv.1、Lv.2 均为理科 +4、体育 +5、运动 ++、社交 ++"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/pokegaku/03"
+		},
+		{
+			"id": "facility-23",
+			"names": {
+				"zh-Hans": "体育馆",
+				"zh-Hant": "體育館",
+				"ja": "体育館"
+			},
+			"stats": {
+				"size": "2×2",
+				"cost": 2100000,
+				"upkeep": 30000,
+				"need": "电脑室发现",
+				"effect": "Lv.2 文科 +2、理科 +1、体育 +6、运动 ++"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/pokegaku/03"
+		},
+		{
+			"id": "facility-24",
+			"names": {
+				"zh-Hans": "泳池",
+				"zh-Hant": "泳池",
+				"ja": "プール"
+			},
+			"stats": {
+				"size": "2×2",
+				"cost": 2300000,
+				"upkeep": 50000,
+				"need": "在体育馆发现",
+				"effect": "Lv.1 体育 +6、运动 ++、态度 +"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/pokegaku/03"
+		},
+		{
+			"id": "facility-25",
+			"names": {
+				"zh-Hans": "焚烧场",
+				"zh-Hant": "焚燒場",
+				"ja": "焼却場"
+			},
+			"stats": {
+				"size": "1×1",
+				"cost": 120000,
+				"upkeep": 5000,
+				"need": "初始",
+				"effect": "Lv.3 文科 +2、理科 +2、体育 +2、态度 ++"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/pokegaku/03"
+		},
+		{
+			"id": "facility-26",
+			"names": {
+				"zh-Hans": "树林",
+				"zh-Hant": "樹林",
+				"ja": "森林"
+			},
+			"stats": {
+				"cost": 15000,
+				"upkeep": 0,
+				"need": "初始"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/pokegaku/03"
+		},
+		{
+			"id": "facility-27",
+			"names": {
+				"zh-Hans": "校长室",
+				"zh-Hant": "校長室",
+				"ja": "校長室"
+			},
+			"stats": {
+				"size": "1×2",
+				"cost": 300000,
+				"upkeep": 24000,
+				"need": "发展学园",
+				"effect": "Lv.4 文科 +9、理科 +9、体育 +9、才能 ++、态度 ++"
+			},
+			"note": "限建1间。",
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/pokegaku/03"
+		},
+		{
+			"id": "facility-28",
+			"names": {
+				"zh-Hans": "养猪小屋",
+				"zh-Hant": "養豬小屋",
+				"ja": "飼育小屋ブタ"
+			},
+			"stats": {
+				"size": "1×1",
+				"cost": 400000,
+				"upkeep": 14000,
+				"need": "有望学园"
+			},
+			"note": "收获价格为90,000～101,000日元。",
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/pokegaku/03"
+		},
+		{
+			"id": "facility-29",
+			"names": {
+				"zh-Hans": "养牛小屋",
+				"zh-Hant": "養牛小屋",
+				"ja": "飼育小屋ウシ"
+			},
+			"stats": {
+				"size": "1×1",
+				"cost": 800000,
+				"upkeep": 16000,
+				"need": "有望学园"
+			},
+			"note": "收获价格为100,000～127,000日元。",
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/pokegaku/03"
+		},
+		{
+			"id": "facility-30",
+			"names": {
+				"zh-Hans": "草地",
+				"zh-Hant": "草地",
+				"ja": "芝生"
+			},
+			"stats": {
+				"cost": 7500,
+				"upkeep": 0,
+				"need": "有望学园及以上"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/pokegaku/03"
+		},
+		{
+			"id": "facility-31",
+			"names": {
+				"zh-Hans": "小农场",
+				"zh-Hant": "小農場",
+				"ja": "農作業場"
+			},
+			"stats": {
+				"size": "1×1",
+				"cost": 100000,
+				"upkeep": 10000
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/pokegaku/03"
+		},
+		{
+			"id": "facility-32",
+			"names": {
+				"zh-Hans": "斜坡",
+				"zh-Hant": "斜坡",
+				"ja": "斜面"
+			},
+			"note": "黄昏景点所需地形。",
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/pokegaku/06"
+		},
+		{
+			"id": "facility-33",
+			"names": {
+				"zh-Hans": "木制走廊",
+				"zh-Hant": "木制走廊",
+				"ja": "木造廊下"
+			},
+			"stats": {
+				"cost": 2000,
+				"upkeep": 0,
+				"need": "初始"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/pokegaku/03"
+		},
+		{
+			"id": "facility-34",
+			"names": {
+				"zh-Hans": "绿板走廊",
+				"zh-Hant": "綠板走廊",
+				"ja": "パネル廊下"
+			},
+			"stats": {
+				"cost": 4000,
+				"upkeep": 0,
+				"need": "巨型学校及以上"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/pokegaku/03"
+		},
+		{
+			"id": "facility-35",
+			"names": {
+				"zh-Hans": "水泥地",
+				"zh-Hant": "水泥地",
+				"ja": "あぜ道"
+			},
+			"stats": {
+				"cost": 1000,
+				"upkeep": 0,
+				"need": "初始"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/pokegaku/03"
+		},
+		{
+			"id": "facility-36",
+			"names": {
+				"zh-Hans": "室外通道",
+				"zh-Hant": "室外通道",
+				"ja": "外通路"
+			},
+			"stats": {
+				"cost": 5000,
+				"upkeep": 0,
+				"need": "发展学园及以上"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/pokegaku/03"
+		},
+		{
+			"id": "facility-37",
+			"names": {
+				"zh-Hans": "花坛",
+				"zh-Hant": "花壇",
+				"ja": "花壇"
+			},
+			"stats": {
+				"cost": 20000,
+				"upkeep": 1000,
+				"need": "初始"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/pokegaku/03"
+		},
+		{
+			"id": "facility-38",
+			"names": {
+				"zh-Hans": "1年级教室",
+				"zh-Hant": "1年級教室",
+				"ja": "1年生教室"
+			},
+			"stats": {
+				"size": "2×2",
+				"cost": 30000,
+				"upkeep": 3000,
+				"need": "一年级学生达到4人时开放一年级2班"
+			},
+			"note": "限建2间。",
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/pokegaku/03"
+		},
+		{
+			"id": "facility-39",
+			"names": {
+				"zh-Hans": "2年级教室",
+				"zh-Hant": "2年級教室",
+				"ja": "2年生教室"
+			},
+			"stats": {
+				"size": "2×2",
+				"cost": 30000,
+				"upkeep": 3000,
+				"need": "首批一年级学生升入二年级"
+			},
+			"note": "限建2间。",
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/pokegaku/03"
+		},
+		{
+			"id": "facility-40",
+			"names": {
+				"zh-Hans": "3年级教室",
+				"zh-Hant": "3年級教室",
+				"ja": "3年生教室"
+			},
+			"stats": {
+				"size": "2×2",
+				"cost": 30000,
+				"upkeep": 3000,
+				"need": "首批二年级学生升入三年级"
+			},
+			"note": "限建2间。",
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/pokegaku/03"
+		},
+		{
+			"id": "facility-41",
+			"names": {
+				"zh-Hans": "校门",
+				"zh-Hant": "校門",
+				"ja": "校門"
+			},
+			"stats": {
+				"size": "2×1",
+				"cost": 150000,
+				"upkeep": 35000,
+				"need": "初始"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/pokegaku/03"
+		},
+		{
+			"id": "facility-42",
+			"names": {
+				"zh-Hans": "养鸡小屋",
+				"zh-Hant": "養雞小屋",
+				"ja": "飼育小屋チャボ"
+			},
+			"stats": {
+				"size": "1×1",
+				"cost": 120000,
+				"upkeep": 10000
+			},
+			"note": "收获价格为50,000～54,000日元。",
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/pokegaku/03"
+		},
+		{
+			"id": "facility-43",
+			"names": {
+				"zh-Hans": "养兔小屋",
+				"zh-Hant": "養兔小屋",
+				"ja": "飼育小屋ウサギ"
+			},
+			"stats": {
+				"size": "1×1",
+				"cost": 240000,
+				"upkeep": 12000
+			},
+			"note": "收获价格为70,000日元。",
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/pokegaku/03"
+		},
+		{
+			"id": "facility-44",
+			"names": {
+				"zh-Hans": "养鸭小屋",
+				"zh-Hant": "養鴨小屋",
+				"ja": "飼育小屋アヒル"
+			},
+			"stats": {
+				"size": "1×1",
+				"cost": 1000000,
+				"upkeep": 18000
+			},
+			"note": "收获价格为120,000～146,000日元。",
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/pokegaku/03"
+		},
+		{
+			"id": "facility-45",
+			"names": {
+				"zh-Hans": "办公室",
+				"zh-Hant": "辦公室",
+				"ja": "職員室"
+			},
+			"stats": {
+				"size": "2×2",
+				"cost": 500000,
+				"upkeep": 6000,
+				"need": "初始"
+			},
+			"note": "学校规模扩大后可增建，最多2间。",
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/pokegaku/03"
+		},
+		{
+			"id": "facility-46",
+			"names": {
+				"zh-Hans": "雄伟的桐像",
+				"zh-Hant": "雄偉的桐像",
+				"ja": "立派な銅像"
+			},
+			"stats": {
+				"size": "1×1",
+				"cost": 1000000,
+				"upkeep": 25000,
+				"effect": "Lv.4 文科 +6、理科 +6、体育 +7、才能 ++、社交 +"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/pokegaku/03"
+		},
+		{
+			"id": "facility-47",
+			"names": {
+				"zh-Hans": "开罗君像",
+				"zh-Hant": "開羅君像",
+				"ja": "カイロくん像"
+			},
+			"stats": {
+				"cost": 3800000,
+				"upkeep": 50000
+			},
+			"note": "在“ヒバリーヒルズ”地图开局时已放置。",
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/pokegaku/03"
+		},
+		{
+			"id": "facility-48",
+			"names": {
+				"zh-Hans": "樱花树",
+				"zh-Hant": "櫻花樹",
+				"ja": "桜の木"
+			},
+			"stats": {
+				"size": "1×1",
+				"cost": 100000,
+				"upkeep": 0,
+				"need": "初始"
+			},
+			"note": "每逢有学生毕业，种植上限增加2棵。",
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/pokegaku/03"
+		}
+	]
+}

@@ -1,0 +1,836 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "grand-prix-story",
+	"type": "research",
+	"label": "驱动方式、车型与部件研究",
+	"columns": {
+		"cost": {
+			"label": "研究数据（点）"
+		},
+		"speed": {
+			"label": "研究速度级别"
+		},
+		"unlock": {
+			"label": "出现条件"
+		},
+		"result": {
+			"label": "研究成果"
+		}
+	},
+	"items": [
+		{
+			"id": "research-1",
+			"names": {
+				"zh-Hans": "中置后驱",
+				"zh-Hant": "後輪驅動",
+				"ja": "MR 駆動",
+				"en": "MR"
+			},
+			"category": "驱动方式",
+			"stats": {
+				"cost": 60,
+				"speed": 2,
+				"unlock": "第3年或之后和8月或之后",
+				"result": "MR"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 1 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 drives.txt 第 3 行"
+		},
+		{
+			"id": "research-2",
+			"names": {
+				"zh-Hans": "四轮驱动",
+				"zh-Hant": "四輪驅動"
+			},
+			"category": "驱动方式",
+			"stats": {
+				"cost": 80,
+				"speed": 3,
+				"unlock": "赞助商极光数码的加成",
+				"result": "4WD"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 2 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 drives.txt 第 4 行、sponsors.txt 第 16 行（编号 15）"
+		},
+		{
+			"id": "research-3",
+			"names": {
+				"zh-Hans": "越野车",
+				"zh-Hant": "越野車"
+			},
+			"category": "车型",
+			"stats": {
+				"cost": 40,
+				"speed": 2,
+				"unlock": "车型敞篷跑车改良率达到20%",
+				"result": "越野车"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 3 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 carBodies.txt 第 2 行、carBodies.txt 第 1 行"
+		},
+		{
+			"id": "research-4",
+			"names": {
+				"zh-Hans": "原型车",
+				"zh-Hant": "原型車"
+			},
+			"category": "车型",
+			"stats": {
+				"cost": 100,
+				"speed": 3,
+				"unlock": "车型越野车改良率达到50%",
+				"result": "原型车"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 4 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 carBodies.txt 第 3 行、carBodies.txt 第 2 行"
+		},
+		{
+			"id": "research-5",
+			"names": {
+				"zh-Hans": "超级跑车",
+				"zh-Hant": "超級跑車"
+			},
+			"category": "车型",
+			"stats": {
+				"cost": 200,
+				"speed": 4,
+				"unlock": "车型原型车改良率达到50%",
+				"result": "超级跑车"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 5 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 carBodies.txt 第 4 行、carBodies.txt 第 3 行"
+		},
+		{
+			"id": "research-6",
+			"names": {
+				"zh-Hans": "改装赛车",
+				"zh-Hant": "卡車"
+			},
+			"category": "车型",
+			"stats": {
+				"cost": 40,
+				"speed": 2,
+				"unlock": "首次赢得哈尔滨站时；条件：车型尚未解锁：改装赛车",
+				"result": "改装赛车"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 6 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 carBodies.txt 第 5 行、entries.txt 第 7 行"
+		},
+		{
+			"id": "research-7",
+			"names": {
+				"zh-Hans": "雪茄车",
+				"zh-Hant": "雪茄車"
+			},
+			"category": "车型",
+			"stats": {
+				"cost": 100,
+				"speed": 3,
+				"unlock": "车型改装赛车改良率达到50%",
+				"result": "雪茄车"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 7 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 carBodies.txt 第 6 行、carBodies.txt 第 5 行"
+		},
+		{
+			"id": "research-8",
+			"names": {
+				"zh-Hans": "螺旋车",
+				"zh-Hant": "螺旋車"
+			},
+			"category": "车型",
+			"stats": {
+				"cost": 200,
+				"speed": 4,
+				"unlock": "车型雪茄车改良率达到50%",
+				"result": "螺旋车"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 8 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 carBodies.txt 第 7 行、carBodies.txt 第 6 行"
+		},
+		{
+			"id": "research-9",
+			"names": {
+				"zh-Hans": "马赫车",
+				"zh-Hant": "馬赫車"
+			},
+			"category": "车型",
+			"stats": {
+				"cost": 400,
+				"speed": 5,
+				"unlock": "车型螺旋车改良率达到50%和车型空气动力车改良率达到50%",
+				"result": "马赫车"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 9 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 carBodies.txt 第 8 行、carBodies.txt 第 7 行、carBodies.txt 第 11 行"
+		},
+		{
+			"id": "research-10",
+			"names": {
+				"zh-Hans": "尾翼车",
+				"zh-Hant": "尾翼車"
+			},
+			"category": "车型",
+			"stats": {
+				"cost": 60,
+				"speed": 2,
+				"unlock": "首次赢得日本站时；条件：车型尚未解锁：尾翼车",
+				"result": "尾翼车"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 10 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 carBodies.txt 第 9 行、entries.txt 第 9 行"
+		},
+		{
+			"id": "research-11",
+			"names": {
+				"zh-Hans": "方程式赛车",
+				"zh-Hant": "方程式賽車"
+			},
+			"category": "车型",
+			"stats": {
+				"cost": 140,
+				"speed": 3,
+				"unlock": "车型尾翼车改良率达到50%",
+				"result": "方程式赛车"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 11 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 carBodies.txt 第 10 行、carBodies.txt 第 9 行"
+		},
+		{
+			"id": "research-12",
+			"names": {
+				"zh-Hans": "空气动力车",
+				"zh-Hant": "航空整流罩"
+			},
+			"category": "车型",
+			"stats": {
+				"cost": 250,
+				"speed": 4,
+				"unlock": "车型方程式赛车改良率达到50%",
+				"result": "空气动力车"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 12 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 carBodies.txt 第 11 行、carBodies.txt 第 10 行"
+		},
+		{
+			"id": "research-13",
+			"names": {
+				"zh-Hans": "香蕉车",
+				"zh-Hant": "香蕉車"
+			},
+			"category": "车型",
+			"stats": {
+				"cost": 280,
+				"speed": 4,
+				"unlock": "首次赢得猩猩岛大赛时；条件：车型尚未解锁：香蕉车",
+				"result": "香蕉车"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 13 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 carBodies.txt 第 12 行、entries.txt 第 17 行"
+		},
+		{
+			"id": "research-14",
+			"names": {
+				"zh-Hans": "开罗君赛车",
+				"zh-Hant": "Kairo君馬達"
+			},
+			"category": "车型",
+			"stats": {
+				"cost": 120,
+				"speed": 0,
+				"unlock": "首次赢得开罗岛大赛时；条件：车型尚未解锁：开罗君赛车",
+				"result": "开罗君赛车"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 14 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 carBodies.txt 第 13 行、entries.txt 第 18 行"
+		},
+		{
+			"id": "research-15",
+			"names": {
+				"zh-Hans": "鸭子车",
+				"zh-Hant": "鴨子車"
+			},
+			"category": "车型",
+			"stats": {
+				"cost": 80,
+				"speed": 3,
+				"unlock": "赞助商底特律汽车的加成；条件：车型尚未解锁：鸭子车",
+				"result": "鸭子车"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 15 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 carBodies.txt 第 14 行、sponsors.txt 第 20 行（编号 19）"
+		},
+		{
+			"id": "research-16",
+			"names": {
+				"zh-Hans": "高级跑车",
+				"zh-Hant": "SL車"
+			},
+			"otherNames": [
+				{
+					"name": "蒸汽机车",
+					"note": "原译名"
+				}
+			],
+			"category": "车型",
+			"stats": {
+				"cost": 300,
+				"speed": 4,
+				"unlock": "赞助商开罗财团的加成；条件：车型尚未解锁：高级跑车",
+				"result": "高级跑车"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 16 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 carBodies.txt 第 15 行、sponsors.txt 第 23 行（编号 22）"
+		},
+		{
+			"id": "research-17",
+			"names": {
+				"zh-Hans": "子午线轮胎",
+				"zh-Hant": "子午線輪胎"
+			},
+			"category": "部件",
+			"stats": {
+				"cost": 20,
+				"speed": 1,
+				"unlock": "新游戏开始时即可获得",
+				"result": "子午线轮胎"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 17 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 parts.txt 第 1 行"
+		},
+		{
+			"id": "research-18",
+			"names": {
+				"zh-Hans": "运动轮胎",
+				"zh-Hant": "運動輪胎"
+			},
+			"category": "部件",
+			"stats": {
+				"cost": 80,
+				"speed": 3,
+				"unlock": "子午线轮胎改良率达到80%",
+				"result": "运动轮胎"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 18 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 parts.txt 第 2 行、parts.txt 第 1 行"
+		},
+		{
+			"id": "research-19",
+			"names": {
+				"zh-Hans": "光头胎",
+				"zh-Hant": "無紋輪胎"
+			},
+			"category": "部件",
+			"stats": {
+				"cost": 150,
+				"speed": 4,
+				"unlock": "运动轮胎改良率达到80%",
+				"result": "光头胎"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 19 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 parts.txt 第 3 行、parts.txt 第 2 行"
+		},
+		{
+			"id": "research-20",
+			"names": {
+				"zh-Hans": "防滑轮胎",
+				"zh-Hant": "雪地輪胎"
+			},
+			"category": "部件",
+			"stats": {
+				"cost": 60,
+				"speed": 3,
+				"unlock": "首次赢得埃及站时；条件：部件尚未解锁：防滑轮胎",
+				"result": "防滑轮胎"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 20 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 parts.txt 第 4 行、entries.txt 第 11 行"
+		},
+		{
+			"id": "research-21",
+			"names": {
+				"zh-Hans": "凸块轮胎",
+				"zh-Hant": "凸塊輪胎"
+			},
+			"category": "部件",
+			"stats": {
+				"cost": 30,
+				"speed": 2,
+				"unlock": "赞助商松方轮胎销售的加成；条件：部件尚未解锁：凸块轮胎",
+				"result": "凸块轮胎"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 21 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 parts.txt 第 5 行、sponsors.txt 第 1 行（编号 0）"
+		},
+		{
+			"id": "research-22",
+			"names": {
+				"zh-Hans": "斜交胎",
+				"zh-Hant": "高抓地力輪胎"
+			},
+			"category": "部件",
+			"stats": {
+				"cost": 120,
+				"speed": 4,
+				"unlock": "子午线轮胎改良率达到80%和凸块轮胎改良率达到50%",
+				"result": "斜交胎"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 22 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 parts.txt 第 6 行、parts.txt 第 1 行、parts.txt 第 5 行"
+		},
+		{
+			"id": "research-23",
+			"names": {
+				"zh-Hans": "V6引擎"
+			},
+			"category": "部件",
+			"stats": {
+				"cost": 30,
+				"speed": 1,
+				"unlock": "新游戏开始时即可获得",
+				"result": "V6引擎"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 23 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 parts.txt 第 7 行"
+		},
+		{
+			"id": "research-24",
+			"names": {
+				"zh-Hans": "V8引擎"
+			},
+			"category": "部件",
+			"stats": {
+				"cost": 60,
+				"speed": 2,
+				"unlock": "V6引擎改良率达到80%",
+				"result": "V8引擎"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 24 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 parts.txt 第 8 行、parts.txt 第 7 行"
+		},
+		{
+			"id": "research-25",
+			"names": {
+				"zh-Hans": "V10引擎"
+			},
+			"category": "部件",
+			"stats": {
+				"cost": 90,
+				"speed": 3,
+				"unlock": "V8引擎改良率达到80%",
+				"result": "V10引擎"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 25 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 parts.txt 第 9 行、parts.txt 第 8 行"
+		},
+		{
+			"id": "research-26",
+			"names": {
+				"zh-Hans": "V12引擎"
+			},
+			"category": "部件",
+			"stats": {
+				"cost": 160,
+				"speed": 4,
+				"unlock": "V10引擎改良率达到100%",
+				"result": "V12引擎"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 26 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 parts.txt 第 10 行、parts.txt 第 9 行"
+		},
+		{
+			"id": "research-27",
+			"names": {
+				"zh-Hans": "无缝齿轮",
+				"zh-Hant": "無級變速箱"
+			},
+			"category": "部件",
+			"stats": {
+				"cost": 30,
+				"speed": 2,
+				"unlock": "第1年或之后，且月份不早于10月",
+				"result": "无缝齿轮"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 27 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 parts.txt 第 11 行"
+		},
+		{
+			"id": "research-28",
+			"names": {
+				"zh-Hans": "高速齿轮",
+				"zh-Hant": "變速齒輪箱"
+			},
+			"category": "部件",
+			"stats": {
+				"cost": 60,
+				"speed": 2,
+				"unlock": "无缝齿轮改良率达到60%",
+				"result": "高速齿轮"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 28 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 parts.txt 第 12 行、parts.txt 第 11 行"
+		},
+		{
+			"id": "research-29",
+			"names": {
+				"zh-Hans": "扭矩齿轮",
+				"zh-Hant": "電動齒輪箱"
+			},
+			"category": "部件",
+			"stats": {
+				"cost": 60,
+				"speed": 2,
+				"unlock": "无缝齿轮改良率达到80%",
+				"result": "扭矩齿轮"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 29 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 parts.txt 第 13 行、parts.txt 第 11 行"
+		},
+		{
+			"id": "research-30",
+			"names": {
+				"zh-Hans": "极速齿轮",
+				"zh-Hant": "高速齒輪箱"
+			},
+			"category": "部件",
+			"stats": {
+				"cost": 100,
+				"speed": 3,
+				"unlock": "高速齿轮改良率达到80%",
+				"result": "极速齿轮"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 30 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 parts.txt 第 14 行、parts.txt 第 12 行"
+		},
+		{
+			"id": "research-31",
+			"names": {
+				"zh-Hans": "高扭矩齿轮",
+				"zh-Hant": "大功率齒輪箱"
+			},
+			"category": "部件",
+			"stats": {
+				"cost": 100,
+				"speed": 3,
+				"result": "高扭矩齿轮"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 31 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "research-32",
+			"names": {
+				"zh-Hans": "涡轮增压器",
+				"zh-Hant": "渦輪增壓器"
+			},
+			"category": "部件",
+			"stats": {
+				"cost": 120,
+				"speed": 4,
+				"unlock": "V10引擎改良率达到80%和超级增压器改良率达到80%",
+				"result": "涡轮增压器"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 32 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 parts.txt 第 16 行、parts.txt 第 9 行、parts.txt 第 17 行"
+		},
+		{
+			"id": "research-33",
+			"names": {
+				"zh-Hans": "超级增压器",
+				"zh-Hant": "超級增壓器"
+			},
+			"category": "部件",
+			"stats": {
+				"cost": 80,
+				"speed": 3,
+				"unlock": "赞助商猩猩研究所的加成；条件：部件尚未解锁：超级增压器",
+				"result": "超级增压器"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 33 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 parts.txt 第 17 行、sponsors.txt 第 15 行（编号 14）"
+		},
+		{
+			"id": "research-34",
+			"names": {
+				"zh-Hans": "尾翼"
+			},
+			"category": "部件",
+			"stats": {
+				"cost": 50,
+				"speed": 2,
+				"unlock": "第2年或之后和3月或之后",
+				"result": "尾翼"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 34 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 parts.txt 第 18 行"
+		},
+		{
+			"id": "research-35",
+			"names": {
+				"zh-Hans": "大尾翼"
+			},
+			"category": "部件",
+			"stats": {
+				"cost": 90,
+				"speed": 3,
+				"unlock": "尾翼改良率达到80%",
+				"result": "大尾翼"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 35 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 parts.txt 第 19 行、parts.txt 第 18 行"
+		},
+		{
+			"id": "research-36",
+			"names": {
+				"zh-Hans": "轻质底盘",
+				"zh-Hant": "輕底盤"
+			},
+			"category": "部件",
+			"stats": {
+				"cost": 60,
+				"speed": 2,
+				"unlock": "第3年或之后和2月或之后",
+				"result": "轻质底盘"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 36 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 parts.txt 第 20 行"
+		},
+		{
+			"id": "research-37",
+			"names": {
+				"zh-Hans": "碳纤维底盘",
+				"zh-Hant": "碳纖維底盤"
+			},
+			"category": "部件",
+			"stats": {
+				"cost": 100,
+				"speed": 3,
+				"unlock": "轻质底盘改良率达到80%",
+				"result": "碳纤维底盘"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 37 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 parts.txt 第 21 行、parts.txt 第 20 行"
+		},
+		{
+			"id": "research-38",
+			"names": {
+				"zh-Hans": "空气动力车身",
+				"zh-Hant": "航空材料車身"
+			},
+			"category": "部件",
+			"stats": {
+				"cost": 150,
+				"speed": 4,
+				"unlock": "尾翼改良率达到50%和轻质底盘改良率达到50%",
+				"result": "空气动力车身"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 38 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 parts.txt 第 22 行、parts.txt 第 18 行、parts.txt 第 20 行"
+		},
+		{
+			"id": "research-39",
+			"names": {
+				"zh-Hans": "32位",
+				"zh-Hant": "32位元"
+			},
+			"category": "部件",
+			"stats": {
+				"cost": 50,
+				"speed": 2,
+				"unlock": "赞助商梦子系统的加成；条件：部件尚未解锁：32位",
+				"result": "32位"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 39 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 parts.txt 第 23 行、sponsors.txt 第 7 行（编号 6）"
+		},
+		{
+			"id": "research-40",
+			"names": {
+				"zh-Hans": "64位",
+				"zh-Hant": "64位元"
+			},
+			"category": "部件",
+			"stats": {
+				"cost": 110,
+				"speed": 3,
+				"unlock": "32位改良率达到80%",
+				"result": "64位"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 40 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 parts.txt 第 24 行、parts.txt 第 23 行"
+		},
+		{
+			"id": "research-41",
+			"names": {
+				"zh-Hans": "碳纤维刹车碟",
+				"zh-Hant": "碳纖維制動盤"
+			},
+			"category": "部件",
+			"stats": {
+				"cost": 70,
+				"speed": 3,
+				"unlock": "赞助商丰甲汽车的加成；条件：部件尚未解锁：碳纤维刹车碟",
+				"result": "碳纤维刹车碟"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 41 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 parts.txt 第 25 行、sponsors.txt 第 18 行（编号 17）"
+		},
+		{
+			"id": "research-42",
+			"names": {
+				"zh-Hans": "徽标",
+				"zh-Hant": "徽標"
+			},
+			"category": "部件",
+			"stats": {
+				"cost": 25,
+				"speed": 1,
+				"unlock": "赞助商笠原音乐的加成；条件：部件尚未解锁：徽标",
+				"result": "徽标"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 42 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 parts.txt 第 26 行、sponsors.txt 第 8 行（编号 7）"
+		},
+		{
+			"id": "research-43",
+			"names": {
+				"zh-Hans": "修理包"
+			},
+			"category": "部件",
+			"stats": {
+				"cost": 30,
+				"speed": 2,
+				"result": "修理包"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 43 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "research-44",
+			"names": {
+				"zh-Hans": "防滑链",
+				"zh-Hant": "防滑鏈"
+			},
+			"category": "部件",
+			"stats": {
+				"cost": 10,
+				"speed": 1,
+				"unlock": "第5年或之后和6月或之后",
+				"result": "防滑链"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 44 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 parts.txt 第 28 行"
+		},
+		{
+			"id": "research-45",
+			"names": {
+				"zh-Hans": "金蛋"
+			},
+			"category": "部件",
+			"stats": {
+				"cost": 80,
+				"speed": 4,
+				"unlock": "赞助商巴布亚牛奶屋的加成；条件：部件尚未解锁：金蛋",
+				"result": "金蛋"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 45 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 parts.txt 第 29 行、sponsors.txt 第 12 行（编号 11）"
+		},
+		{
+			"id": "research-46",
+			"names": {
+				"zh-Hans": "车载摄像头",
+				"zh-Hant": "車載攝像頭"
+			},
+			"category": "部件",
+			"stats": {
+				"cost": 70,
+				"speed": 3,
+				"unlock": "赞助商芋山工程公司的加成；条件：部件尚未解锁：车载摄像头",
+				"result": "车载摄像头"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 46 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 parts.txt 第 31 行、sponsors.txt 第 9 行（编号 8）"
+		},
+		{
+			"id": "research-47",
+			"names": {
+				"zh-Hans": "高级机油",
+				"zh-Hant": "高級機油"
+			},
+			"category": "部件",
+			"stats": {
+				"cost": 30,
+				"speed": 1,
+				"unlock": "赞助商清濑饮料的加成；条件：部件尚未解锁：高级机油",
+				"result": "高级机油"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 47 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 parts.txt 第 30 行、sponsors.txt 第 3 行（编号 2）"
+		},
+		{
+			"id": "research-48",
+			"names": {
+				"zh-Hans": "防护涂层",
+				"zh-Hant": "編碼噴塗"
+			},
+			"category": "部件",
+			"stats": {
+				"cost": 30,
+				"speed": 1,
+				"unlock": "新游戏开始时即可获得",
+				"result": "防护涂层"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 48 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 parts.txt 第 32 行"
+		}
+	]
+}

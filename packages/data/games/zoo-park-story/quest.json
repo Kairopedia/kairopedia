@@ -1,0 +1,320 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "zoo-park-story",
+	"type": "quest",
+	"columns": {
+		"goal": {
+			"label": "达成条件"
+		},
+		"steps": {
+			"label": "目标档位与后续增量"
+		},
+		"ap": {
+			"label": "动物点数奖励"
+		},
+		"popularity": {
+			"label": "动物园人气奖励"
+		}
+	},
+	"items": [
+		{
+			"id": "goal-1",
+			"names": {
+				"zh-Hans": "获得大量点赞吧！",
+				"zh-Hant": "盡可能地獲得更多讚吧！",
+				"ja": "いいねをたくさん獲得しよう！"
+			},
+			"otherNames": [
+				{
+					"name": "获赞次数",
+					"note": "原译名"
+				}
+			],
+			"category": "递进目标",
+			"stats": {
+				"goal": "获赞次数达到对应档位",
+				"steps": "100, 500, 1,000, 2,000, 3,000, 5,000, 7,000, 10,000, 15,000, 20,000 (+10,000 …)",
+				"ap": 10,
+				"popularity": "5–20"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/zooGuideData.txt 第 1 行（编号 0）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "goal-2",
+			"names": {
+				"zh-Hans": "增加客流量吧！",
+				"zh-Hant": "增加來客數吧！",
+				"ja": "来園者数を増やそう！"
+			},
+			"otherNames": [
+				{
+					"name": "累计客流量",
+					"note": "原译名"
+				}
+			],
+			"category": "递进目标",
+			"stats": {
+				"goal": "累计客流量达到对应档位",
+				"steps": "100, 500, 1,000, 2,000, 3,000, 5,000, 7,000, 10,000, 15,000, 20,000 人 (+10,000 …)",
+				"ap": 10,
+				"popularity": "5–20"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/zooGuideData.txt 第 2 行（编号 1）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "goal-3",
+			"names": {
+				"zh-Hans": "增加月收益吧！",
+				"zh-Hant": "增加月度銷售額吧！",
+				"ja": "月間売上を増やそう！"
+			},
+			"otherNames": [
+				{
+					"name": "月营业额（G）",
+					"note": "原译名"
+				}
+			],
+			"category": "递进目标",
+			"stats": {
+				"goal": "月营业额（G）达到对应档位",
+				"steps": "1,000, 2,000, 3,000, 5,000, 7,000, 10,000, 15,000, 20,000 G (+10,000 …)",
+				"ap": 10,
+				"popularity": "5–20"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/zooGuideData.txt 第 3 行（编号 2）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "goal-4",
+			"names": {
+				"zh-Hans": "获得动物点数吧！",
+				"zh-Hant": "獲得動物點數吧！",
+				"ja": "動物ポイントを獲得しよう！"
+			},
+			"otherNames": [
+				{
+					"name": "获得动物点数",
+					"note": "原译名"
+				}
+			],
+			"category": "递进目标",
+			"stats": {
+				"goal": "获得动物点数达到对应档位",
+				"steps": "100, 300, 500, 1,000, 1,500, 2,000, 3,000, 5,000, 7,000, 10,000 (+10,000 …)",
+				"ap": 10,
+				"popularity": "5–20"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/zooGuideData.txt 第 4 行（编号 3）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "goal-5",
+			"names": {
+				"zh-Hans": "增加动物数量吧！",
+				"zh-Hant": "增加動物數量吧！",
+				"ja": "動物数を増やそう！"
+			},
+			"otherNames": [
+				{
+					"name": "园内动物数量",
+					"note": "原译名"
+				}
+			],
+			"category": "递进目标",
+			"stats": {
+				"goal": "园内动物数量达到对应档位",
+				"steps": "10, 20, 30 (+10 …)",
+				"ap": 10,
+				"popularity": "5–15"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/zooGuideData.txt 第 5 行（编号 4）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "goal-6",
+			"names": {
+				"zh-Hans": "增加放养广场的动物数量吧！",
+				"zh-Hant": "增加野外動物廣場的動物數量吧！",
+				"ja": "サファリ広場の動物数を増やそう！"
+			},
+			"otherNames": [
+				{
+					"name": "放养广场动物数量",
+					"note": "原译名"
+				}
+			],
+			"category": "递进目标",
+			"stats": {
+				"goal": "放养广场动物数量达到对应档位",
+				"steps": "10, 20, 30 (+10 …)",
+				"ap": 10,
+				"popularity": "5–15"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/zooGuideData.txt 第 6 行（编号 5）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "goal-7",
+			"names": {
+				"zh-Hans": "配置特别区域吧！",
+				"zh-Hant": "設置特別區域吧！",
+				"ja": "特別コーナーを配置しよう！"
+			},
+			"otherNames": [
+				{
+					"name": "配置特别区域数量",
+					"note": "原译名"
+				}
+			],
+			"category": "递进目标",
+			"stats": {
+				"goal": "配置特别区域数量达到对应档位",
+				"steps": "3, 6, 10 个 (+5 …)",
+				"ap": 10,
+				"popularity": "5–15"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/zooGuideData.txt 第 7 行（编号 6）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "goal-8",
+			"names": {
+				"zh-Hans": "指定动物数量",
+				"ja": "…を増やそう！"
+			},
+			"category": "递进目标",
+			"stats": {
+				"goal": "指定动物数量达到对应档位",
+				"steps": "3, 6, 10 (+5 …)",
+				"ap": 10,
+				"popularity": "3–10"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/zooGuideData.txt 第 8 行（编号 7）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "goal-9",
+			"names": {
+				"zh-Hans": "指定动物友好度",
+				"ja": "友好度を増やそう！"
+			},
+			"category": "递进目标",
+			"stats": {
+				"goal": "指定动物友好度达到对应档位",
+				"steps": "20, 50, 100 (+100 …)",
+				"ap": "10–30",
+				"popularity": "3–10"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/zooGuideData.txt 第 9 行（编号 8）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "goal-10",
+			"names": {
+				"zh-Hans": "幼崽诞生！",
+				"zh-Hant": "小孩出生！",
+				"ja": "子供誕生！"
+			},
+			"otherNames": [
+				{
+					"name": "成功繁育次数",
+					"note": "原译名"
+				}
+			],
+			"category": "递进目标",
+			"stats": {
+				"goal": "成功繁育次数达到对应档位",
+				"steps": "1 (+1 …)",
+				"ap": 30,
+				"popularity": 10
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/zooGuideData.txt 第 10 行（编号 9）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "goal-11",
+			"names": {
+				"zh-Hans": "增加幼崽吧！",
+				"zh-Hant": "增加小孩吧！",
+				"ja": "子供を増やそう！"
+			},
+			"otherNames": [
+				{
+					"name": "诞生幼崽数量",
+					"note": "原译名"
+				}
+			],
+			"category": "递进目标",
+			"stats": {
+				"goal": "诞生幼崽数量达到对应档位",
+				"steps": "3, 5, 7, 10 (+3 …)",
+				"ap": 30,
+				"popularity": 10
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/zooGuideData.txt 第 11 行（编号 10）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "goal-12",
+			"names": {
+				"zh-Hans": "动物种类数量加成",
+				"zh-Hant": "動物種類數加成",
+				"ja": "動物の種類数ボーナス"
+			},
+			"otherNames": [
+				{
+					"name": "动物种类数量",
+					"note": "原译名"
+				}
+			],
+			"category": "递进目标",
+			"stats": {
+				"goal": "动物种类数量达到对应档位，另有单月客流量加成",
+				"steps": "3, 5, 7, 10 (+3 …)",
+				"ap": 30,
+				"popularity": 10
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/zooGuideData.txt 第 12 行（编号 11）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "goal-13",
+			"names": {
+				"zh-Hans": "执行特辑吧！",
+				"zh-Hant": "執行專題報導吧！",
+				"ja": "特集を実行しよう！"
+			},
+			"otherNames": [
+				{
+					"name": "特辑执行次数",
+					"note": "原译名"
+				}
+			],
+			"category": "递进目标",
+			"stats": {
+				"goal": "特辑执行次数达到对应档位",
+				"steps": "5, 10 次 (+10 …)",
+				"ap": 10,
+				"popularity": "5–10"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/zooGuideData.txt 第 13 行（编号 12）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		}
+	],
+	"label": "动物园指南目标"
+}

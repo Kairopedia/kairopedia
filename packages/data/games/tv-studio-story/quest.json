@@ -1,0 +1,1258 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "tv-studio-story",
+	"type": "quest",
+	"label": "观众来信",
+	"columns": {
+		"genre": {
+			"label": "指定节目类型"
+		},
+		"theme": {
+			"label": "指定节目主题"
+		},
+		"target": {
+			"label": "播出指标"
+		},
+		"prev": {
+			"label": "前置来信"
+		},
+		"unlockGenre": {
+			"label": "解锁节目类型"
+		},
+		"unlockTheme": {
+			"label": "解锁节目主题"
+		},
+		"unlockSet": {
+			"label": "解锁布景"
+		},
+		"actor": {
+			"label": "来信艺人"
+		},
+		"rank": {
+			"label": "来信所需等级"
+		},
+		"sponsor": {
+			"label": "解锁赞助商"
+		},
+		"research": {
+			"label": "奖励研究点数"
+		},
+		"prop": {
+			"label": "奖励美术道具"
+		}
+	},
+	"items": [
+		{
+			"id": "quest-y54",
+			"names": {
+				"zh-Hans": "阿布法拉大王的请求：资金"
+			},
+			"description": {
+				"zh-Hans": "有没有介绍我这种富豪的节目？",
+				"ja": "私に似たお金持ちを紹介する番組はあるのかな？",
+				"en": "Do you have anything that would appeal to rich folks like me?",
+				"zh-Hant": "有沒有節目是在介紹跟我很像的有錢人啊？"
+			},
+			"stats": {
+				"theme": "资金",
+				"target": "收视率 ≥ 14%",
+				"rank": "B级",
+				"sponsor": "阿布法拉大王"
+			},
+			"verified": false,
+			"source": "Android v127 youbou.txt ID 54，charas.txt ID 92，Television_sc.csv #02460。仅列已识别条件和奖励，未实测。日英 youbou.txt ID 54 指标第8项 140，events.txt ID 54、292–294，zisseki.txt ID 137–143，rankup.txt ID 1、10、26，Television_sc.csv #01135、#01293。charas.txt ID 92 第19列，events.txt ID 267，talk.txt ID 103，Television_sc.csv #00310、#01080、#01661。",
+			"unlock": {
+				"zh-Hans": "已发现资金"
+			},
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 youbou.txt 第 1 行"
+		},
+		{
+			"id": "quest-y55",
+			"names": {
+				"zh-Hans": "开罗君的请求：游戏"
+			},
+			"description": {
+				"zh-Hans": "有宣传我制作的游戏节目吗？呵呵呵",
+				"ja": "僕が作ったゲームを宣伝してくれる番組はあるのかな？フフフ",
+				"en": "I'd like something to help promote the game I developed.",
+				"zh-Hant": "有沒有節目願意宣傳我做的電玩啊？呵呵呵。"
+			},
+			"stats": {
+				"theme": "游戏",
+				"target": "收视率 ≥ 40%",
+				"rank": "S级",
+				"sponsor": "Kairosoft"
+			},
+			"verified": false,
+			"source": "Android v127 youbou.txt ID 55，charas.txt ID 94，Television_sc.csv #02461。仅列已识别条件和奖励，未实测。日英 youbou.txt ID 55 指标第8项 400，events.txt ID 54、292–294，zisseki.txt ID 137–143，rankup.txt ID 1、10、26，Television_sc.csv #01135、#01293。charas.txt ID 94 第19列，events.txt ID 267，talk.txt ID 103，Television_sc.csv #00315、#01080、#01661。",
+			"unlock": {
+				"zh-Hans": "已发现游戏"
+			},
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 youbou.txt 第 2 行"
+		},
+		{
+			"id": "quest-y14",
+			"names": {
+				"zh-Hans": "学生的请求：家庭"
+			},
+			"description": {
+				"zh-Hans": "我想看能全家一起看的家庭节目！",
+				"ja": "家族みんなで見られる家庭的な番組をお願いします！",
+				"en": "I want a good old-fashioned show the whole family can watch.",
+				"zh-Hant": "希望你們能製作可以闔家觀賞的家庭風格節目！"
+			},
+			"stats": {
+				"theme": "家庭",
+				"target": "趣味性 ≥ 10",
+				"unlockTheme": "家庭菜园"
+			},
+			"verified": false,
+			"source": "Android v127 youbou.txt ID 14，charas.txt ID 3，Television_sc.csv #02462。仅列已识别条件和奖励，未实测。",
+			"unlock": {
+				"zh-Hans": "初始可用"
+			},
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 youbou.txt 第 3 行"
+		},
+		{
+			"id": "quest-y15",
+			"names": {
+				"zh-Hans": "程序员的请求：报道"
+			},
+			"description": {
+				"zh-Hans": "为了跟上世界的节拍，我想看话题度较高的报道节目",
+				"ja": "世間から取り残されないような話題性が高い報道番組が見たい",
+				"en": "I need to stay up to date with the latest news and social issues!",
+				"zh-Hant": "為了能跟上時代潮流，我希望能看具備話題性的報導節目。"
+			},
+			"stats": {
+				"genre": "报道",
+				"target": "话题度 ≥ 50",
+				"unlockSet": "竞猜布景"
+			},
+			"verified": false,
+			"source": "Android v127 youbou.txt ID 15，charas.txt ID 99，Television_sc.csv #02463。仅列已识别条件和奖励，未实测。",
+			"unlock": {
+				"zh-Hans": "初始可用"
+			},
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 youbou.txt 第 4 行"
+		},
+		{
+			"id": "quest-y16",
+			"names": {
+				"zh-Hans": "美容公司社长的请求：电视购物"
+			},
+			"description": {
+				"zh-Hans": "我想看介绍本公司产品，且具有观赏性的导购节目",
+				"ja": "わが社の製品を紹介できる見栄えの良い通販番組が見たいです",
+				"en": "We'd like to showcase our products in the best possible light.",
+				"zh-Hant": "我想看到能介紹本公司產品，又具有可看性的購物節目。"
+			},
+			"stats": {
+				"genre": "电视购物",
+				"target": "观赏性 ≥ 55",
+				"sponsor": "美丽魔女艾斯缇"
+			},
+			"verified": false,
+			"source": "Android v127 youbou.txt ID 16，charas.txt ID 90，Television_sc.csv #02464。仅列已识别条件和奖励，未实测。charas.txt ID 90 第19列，events.txt ID 267，talk.txt ID 103，Television_sc.csv #00305、#01080、#01661。",
+			"unlock": {
+				"zh-Hans": "初始可用"
+			},
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 youbou.txt 第 5 行"
+		},
+		{
+			"id": "quest-y0",
+			"names": {
+				"zh-Hans": "电视协会会长的请求：恋爱"
+			},
+			"description": {
+				"zh-Hans": "我想看能让我小鹿乱撞的，以恋爱为主题的节目",
+				"ja": "思わず私がｷｭﾝｷｭﾝしちゃうような恋愛がテーマの番組が見たい",
+				"en": "I'm craving a romantic story to melt this frozen heart of mine.",
+				"zh-Hant": "我想看能讓我不禁小鹿亂撞的戀愛主題節目。"
+			},
+			"stats": {
+				"theme": "恋爱",
+				"target": "趣味性 ≥ 50",
+				"research": 20
+			},
+			"verified": false,
+			"source": "Android v127 youbou.txt ID 0，charas.txt ID 4，Television_sc.csv #02465。仅列已识别条件和奖励，未实测。日英 youbou.txt ID 0 奖励 55,20，events.txt ID 229，Television_sc.csv #01087、#01666。",
+			"unlock": {
+				"zh-Hans": "第2年以后；4月以后；已发现恋爱"
+			},
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 youbou.txt 第 6 行"
+		},
+		{
+			"id": "quest-y1",
+			"names": {
+				"zh-Hans": "电视协会会长的请求：资讯"
+			},
+			"description": {
+				"zh-Hans": "为了不输给当代年轻人，我想看介绍大量资讯的节目",
+				"ja": "現代の若者にも負けない情報量のある番組が見たい",
+				"en": "I want a show that's just as informative as these new-fangled news apps.",
+				"zh-Hant": "我希望能看情報量多到不會輸給現代年輕人的節目。"
+			},
+			"stats": {
+				"genre": "资讯",
+				"target": "趣味性 ≥ 75",
+				"prev": "电视协会会长的请求：恋爱",
+				"research": 25
+			},
+			"verified": false,
+			"source": "Android v127 youbou.txt ID 1，charas.txt ID 4，Television_sc.csv #02466。仅列已识别条件和奖励，未实测。日英 youbou.txt ID 1 奖励 55,25，events.txt ID 229，Television_sc.csv #01087、#01666。",
+			"unlock": {
+				"zh-Hans": "第3年以后；4月以后；已发现资讯"
+			},
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 youbou.txt 第 7 行"
+		},
+		{
+			"id": "quest-y17",
+			"names": {
+				"zh-Hans": "自由职业者的请求：竞猜"
+			},
+			"description": {
+				"zh-Hans": "我想看前所未有、标新立异的竞猜节目",
+				"ja": "今まで見たことないような独創的なクイズ番組をお願いします",
+				"en": "Show me a quiz show that's unique and creative!",
+				"zh-Hant": "希望你們能製作前所未見而且有獨創性的問答節目。"
+			},
+			"stats": {
+				"genre": "竞猜",
+				"target": "独创性 ≥ 60",
+				"unlockGenre": "解说"
+			},
+			"verified": false,
+			"source": "Android v127 youbou.txt ID 17，charas.txt ID 100，Television_sc.csv #02467。仅列已识别条件和奖励，未实测。",
+			"unlock": {
+				"zh-Hans": "完成3个请求；已发现竞猜"
+			},
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 youbou.txt 第 8 行"
+		},
+		{
+			"id": "quest-y18",
+			"names": {
+				"zh-Hans": "音乐家的请求：歌曲"
+			},
+			"description": {
+				"zh-Hans": "我想参考热门歌曲，所以想看介绍各种歌曲的节目",
+				"ja": "話題の歌を参考にしたいのでいろいろ紹介してくれる番組が見たい",
+				"en": "Something that shows off the latest and most popular music would be great.",
+				"zh-Hant": "我想參考時下熱門的歌，所以希望能看介紹這類消息的節目。"
+			},
+			"stats": {
+				"theme": "歌曲",
+				"target": "话题度 ≥ 160",
+				"unlockTheme": "时尚"
+			},
+			"verified": false,
+			"source": "Android v127 youbou.txt ID 18，charas.txt ID 101，Television_sc.csv #02468。仅列已识别条件和奖励，未实测。",
+			"unlock": {
+				"zh-Hans": "完成3个请求"
+			},
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 youbou.txt 第 9 行"
+		},
+		{
+			"id": "quest-y28",
+			"names": {
+				"zh-Hans": "奥恩·戈登的请求：时尚"
+			},
+			"description": {
+				"zh-Hans": "制服是我唯一的衣服，所以我想参考时尚节目来挑选新衣",
+				"ja": "ﾕﾆﾌｫｰﾑ以外の服が無いので新しい服をファッション番組で決めたいです",
+				"en": "The only thing I own is my work uniform... I need my fix of high fashion!",
+				"zh-Hant": "我手上只有制服，所以希望能看時尚節目決定新服裝。"
+			},
+			"stats": {
+				"theme": "时尚",
+				"target": "独创性 ≥ 69、观赏性 ≥ 115",
+				"actor": "奥恩·戈登"
+			},
+			"verified": false,
+			"source": "Android v127 youbou.txt ID 28，charas.txt ID 68，Television_sc.csv #02469。仅列已识别条件和奖励，未实测。",
+			"unlock": {
+				"zh-Hans": "完成4个请求；已发现时尚"
+			},
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 youbou.txt 第 10 行"
+		},
+		{
+			"id": "quest-y2",
+			"names": {
+				"zh-Hans": "电视协会会长的请求：历史"
+			},
+			"description": {
+				"zh-Hans": "我想看历史节目，让参观城堡的爱好变得更有乐趣",
+				"ja": "歴史の番組を見て趣味の城巡りをさらに楽しくしたい",
+				"en": "I love historical documentaries and dramas. The past was so glamorous!",
+				"zh-Hant": "我想看歷史節目，讓我能更享受逛古蹟這個興趣。"
+			},
+			"stats": {
+				"theme": "历史",
+				"target": "趣味性 ≥ 100",
+				"prev": "电视协会会长的请求：资讯",
+				"research": 30
+			},
+			"verified": false,
+			"source": "Android v127 youbou.txt ID 2，charas.txt ID 4，Television_sc.csv #02470。仅列已识别条件和奖励，未实测。日英 youbou.txt ID 2 奖励 55,30，events.txt ID 229，Television_sc.csv #01087、#01666。",
+			"unlock": {
+				"zh-Hans": "第4年以后；4月以后；已发现历史"
+			},
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 youbou.txt 第 11 行"
+		},
+		{
+			"id": "quest-y13",
+			"names": {
+				"zh-Hans": "食品公司社长的请求：食物"
+			},
+			"description": {
+				"zh-Hans": "有没有什么美食节目能来介绍我们制作的食品啊",
+				"ja": "私たちが作った食品を紹介できるような食べ物番組はないかなぁ",
+				"en": "We'd like a way to show off our food products to the hungry masses.",
+				"zh-Hant": "有沒有食物的節目能介紹我們做的食品啊～？"
+			},
+			"stats": {
+				"theme": "食物",
+				"target": "收视率 ≥ 4%",
+				"rank": "D级",
+				"sponsor": "西厨拉面"
+			},
+			"verified": false,
+			"source": "Android v127 youbou.txt ID 13，charas.txt ID 91，Television_sc.csv #02471。仅列已识别条件和奖励，未实测。日英 youbou.txt ID 13 指标第8项 40，events.txt ID 54、292–294，zisseki.txt ID 137–143，rankup.txt ID 1、10、26，Television_sc.csv #01135、#01293。charas.txt ID 91 第19列，events.txt ID 267，talk.txt ID 103，Television_sc.csv #00308、#01080、#01661。",
+			"unlock": {
+				"zh-Hans": "已发现食物"
+			},
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 youbou.txt 第 12 行"
+		},
+		{
+			"id": "quest-y23",
+			"names": {
+				"zh-Hans": "高梁原人的请求：实况"
+			},
+			"description": {
+				"zh-Hans": "我进行了实况直播，结果只有3个人在线观看我想来参考一下实况节目",
+				"ja": "実況配信をしたら同接3人でした実況番組を参考にしたいです",
+				"en": "I want to watch popular streamers do their thing and study their technique.",
+				"zh-Hant": "我開台直播，但觀看人數只有3個人，所以想看實況節目做參考。"
+			},
+			"stats": {
+				"genre": "实况",
+				"target": "特效 ≥ 120、观赏性 ≥ 96",
+				"actor": "高梁原人"
+			},
+			"verified": false,
+			"source": "Android v127 youbou.txt ID 23，charas.txt ID 63，Television_sc.csv #02472。仅列已识别条件和奖励，未实测。",
+			"unlock": {
+				"zh-Hans": "完成4个请求；已发现实况"
+			},
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 youbou.txt 第 13 行"
+		},
+		{
+			"id": "quest-y3",
+			"names": {
+				"zh-Hans": "电视协会会长的请求：访谈"
+			},
+			"description": {
+				"zh-Hans": "我在协会发言时大家都看上去无所事事的……我想看有参考价值的访谈节目",
+				"ja": "協会で喋る時みんな暇そうです…参考にできるトーク番組が見たい",
+				"en": "I'm terrible at talking to people...but you know who does have charisma? Talk show hosts!",
+				"zh-Hant": "在協會講話時，大家都顯得心不在焉……我想看談話節目當作參考。"
+			},
+			"stats": {
+				"genre": "访谈",
+				"target": "趣味性 ≥ 110",
+				"prev": "电视协会会长的请求：历史",
+				"research": 35
+			},
+			"verified": false,
+			"source": "Android v127 youbou.txt ID 3，charas.txt ID 4，Television_sc.csv #02473。仅列已识别条件和奖励，未实测。日英 youbou.txt ID 3 奖励 55,35，events.txt ID 229，Television_sc.csv #01087、#01666。",
+			"unlock": {
+				"zh-Hans": "第5年以后；4月以后；已发现访谈"
+			},
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 youbou.txt 第 14 行"
+		},
+		{
+			"id": "quest-y25",
+			"names": {
+				"zh-Hans": "露营家的请求：露营"
+			},
+			"description": {
+				"zh-Hans": "我想知道现在最流行什么样的露营地",
+				"ja": "現在どんなキャンプ場がﾌﾞｰﾑなのか知りたいです",
+				"en": "Camping is all the rage right now. I can't get enough of it!",
+				"zh-Hant": "我想知道現在流行怎樣的露營場。"
+			},
+			"stats": {
+				"theme": "露营",
+				"target": "独创性 ≥ 125、话题度 ≥ 250",
+				"unlockGenre": "户外"
+			},
+			"verified": false,
+			"source": "Android v127 youbou.txt ID 25，charas.txt ID 102，Television_sc.csv #02474。仅列已识别条件和奖励，未实测。",
+			"unlock": {
+				"zh-Hans": "完成7个请求；已发现露营"
+			},
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 youbou.txt 第 15 行"
+		},
+		{
+			"id": "quest-y31",
+			"names": {
+				"zh-Hans": "秋野红叶的请求：电视剧"
+			},
+			"description": {
+				"zh-Hans": "有没有配得上我精湛演技的电视剧呢？呵呵呵",
+				"ja": "私の名演技が映えそうなドラマはあるのかしら？ホホホ",
+				"en": "Ohoho... Don't you have any dramas worthy of my acting skill?",
+				"zh-Hant": "有沒有哪部連續劇能凸顯我的名演技呢？呵呵呵。"
+			},
+			"stats": {
+				"genre": "电视剧",
+				"target": "趣味性 ≥ 135、特效 ≥ 108",
+				"actor": "秋野红叶"
+			},
+			"verified": false,
+			"source": "Android v127 youbou.txt ID 31，charas.txt ID 74，Television_sc.csv #02475。仅列已识别条件和奖励，未实测。",
+			"unlock": {
+				"zh-Hans": "完成8个请求；已发现电视剧"
+			},
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 youbou.txt 第 16 行"
+		},
+		{
+			"id": "quest-y4",
+			"names": {
+				"zh-Hans": "电视协会会长的请求：散步"
+			},
+			"description": {
+				"zh-Hans": "我想看能让每天散步变得更欢乐的有趣节目",
+				"ja": "日課の散歩が楽しくなるような面白い番組が見たい",
+				"en": "I could use something to get me jazzed for my morning walk.",
+				"zh-Hant": "我想看有趣的節目，讓我每天慣例的散步能更加開心。"
+			},
+			"stats": {
+				"genre": "散步",
+				"target": "趣味性 ≥ 120",
+				"prev": "电视协会会长的请求：访谈",
+				"research": 40
+			},
+			"verified": false,
+			"source": "Android v127 youbou.txt ID 4，charas.txt ID 4，Television_sc.csv #02476。仅列已识别条件和奖励，未实测。日英 youbou.txt ID 4 奖励 55,40，events.txt ID 229，Television_sc.csv #01087、#01666。",
+			"unlock": {
+				"zh-Hans": "第6年以后；4月以后；已发现散步"
+			},
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 youbou.txt 第 17 行"
+		},
+		{
+			"id": "quest-y6",
+			"names": {
+				"zh-Hans": "电视协会会长的请求：动物"
+			},
+			"description": {
+				"zh-Hans": "我想参考动物的节目来决定养什么宠物",
+				"ja": "動物の番組を見てどのペットを飼おうか参考にしたい",
+				"en": "Animal shows are a great way to scope out what would make the best pet.",
+				"zh-Hant": "我想看動物節目，來參考該養什麼寵物。"
+			},
+			"stats": {
+				"theme": "动物",
+				"target": "趣味性 ≥ 130、观赏性 ≥ 78",
+				"prev": "电视协会会长的请求：散步",
+				"research": 45
+			},
+			"verified": false,
+			"source": "Android v127 youbou.txt ID 6，charas.txt ID 4，Television_sc.csv #02477。仅列已识别条件和奖励，未实测。日英 youbou.txt ID 6 奖励 55,45，events.txt ID 229，Television_sc.csv #01087、#01666。",
+			"unlock": {
+				"zh-Hans": "第7年以后；4月以后；已发现动物"
+			},
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 youbou.txt 第 18 行"
+		},
+		{
+			"id": "quest-y27",
+			"names": {
+				"zh-Hans": "机械师的请求：报道"
+			},
+			"description": {
+				"zh-Hans": "我想看播放事故，所以请制作至少有1个失误的节目！",
+				"ja": "放送事故を見たいのでNGが1コ以上ある番組をお願いします！",
+				"en": "I actually love it when a show has technical difficulties. It's so much more real that way!",
+				"zh-Hant": "我想看播出事故，所以希望能看到至少有1個NG片段的節目！"
+			},
+			"stats": {
+				"genre": "报道",
+				"target": "失误 ≥ 1",
+				"unlockGenre": "纪实"
+			},
+			"verified": false,
+			"source": "Android v127 youbou.txt ID 27，charas.txt ID 103，Television_sc.csv #02478。仅列已识别条件和奖励，未实测。",
+			"unlock": {
+				"zh-Hans": "完成9个请求；已发现报道"
+			},
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 youbou.txt 第 19 行"
+		},
+		{
+			"id": "quest-y20",
+			"names": {
+				"zh-Hans": "主持人坂井的请求：风韵"
+			},
+			"description": {
+				"zh-Hans": "我想看最近越来越少的、面向成人的美女节目。",
+				"ja": "最近減ってきたちょっぴりｵﾄﾅ向けのお色気番組が見たい",
+				"en": "There's not enough risqué TV geared to sophisticated adults these days.",
+				"zh-Hant": "我想看最近有減少趨勢的大人風格魅力節目。"
+			},
+			"stats": {
+				"theme": "风韵",
+				"target": "趣味性 ≥ 160",
+				"actor": "主持人坂井"
+			},
+			"verified": false,
+			"source": "Android v127 youbou.txt ID 20，charas.txt ID 71，Television_sc.csv #02479。仅列已识别条件和奖励，未实测。",
+			"unlock": {
+				"zh-Hans": "完成10个请求；已发现风韵"
+			},
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 youbou.txt 第 20 行"
+		},
+		{
+			"id": "quest-y29",
+			"names": {
+				"zh-Hans": "散步大师的请求：探险"
+			},
+			"description": {
+				"zh-Hans": "我想观看探险节目，回忆和志同道合的伙伴们一起冒险的日子……",
+				"ja": "気の合う仲間達とした大冒険がよみがえる探検番組が見たいのう…",
+				"en": "I want to watch something that reminds me of the adventures I once had with my friends.",
+				"zh-Hant": "我想看和志同道合的夥伴們一起大冒險的探索節目……"
+			},
+			"stats": {
+				"genre": "探险",
+				"target": "趣味性 ≥ 160、独创性 ≥ 96",
+				"unlockGenre": "演讲"
+			},
+			"verified": false,
+			"source": "Android v127 youbou.txt ID 29，charas.txt ID 104，Television_sc.csv #02480。仅列已识别条件和奖励，未实测。",
+			"unlock": {
+				"zh-Hans": "完成12个请求；已发现探险"
+			},
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 youbou.txt 第 21 行"
+		},
+		{
+			"id": "quest-y7",
+			"names": {
+				"zh-Hans": "电视协会会长的请求：演讲"
+			},
+			"description": {
+				"zh-Hans": "为了在协会内推行改革方案，我想看演讲节目",
+				"ja": "協会内の改革のためいろいろプレゼンしてくれる番組が見たい",
+				"en": "Can TV give me inspiration for modernizing my organization...?",
+				"zh-Hant": "為了改革協會內部，我想看能提供各種簡報的節目。"
+			},
+			"stats": {
+				"genre": "演讲",
+				"target": "趣味性 ≥ 140、独创性 ≥ 84",
+				"prev": "电视协会会长的请求：动物",
+				"research": 50
+			},
+			"verified": false,
+			"source": "Android v127 youbou.txt ID 7，charas.txt ID 4，Television_sc.csv #02481。仅列已识别条件和奖励，未实测。日英 youbou.txt ID 7 奖励 55,50，events.txt ID 229，Television_sc.csv #01087、#01666。",
+			"unlock": {
+				"zh-Hans": "第8年以后；4月以后；已发现演讲"
+			},
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 youbou.txt 第 22 行"
+		},
+		{
+			"id": "quest-y22",
+			"names": {
+				"zh-Hans": "多摩川晴奈的请求：游戏"
+			},
+			"description": {
+				"zh-Hans": "我想看介绍能在比赛时游玩的游戏节目",
+				"ja": "試合中にもできるゲームを紹介してくれる番組が見たいです",
+				"en": "Something that shows off games you can play during a match would be good.",
+				"zh-Hant": "我想看能介紹可以在比賽中遊玩的電玩的節目。"
+			},
+			"stats": {
+				"theme": "游戏",
+				"target": "特效 ≥ 185、话题度 ≥ 481",
+				"actor": "多摩川晴奈"
+			},
+			"verified": false,
+			"source": "Android v127 youbou.txt ID 22，charas.txt ID 62，Television_sc.csv #02482。仅列已识别条件和奖励，未实测。",
+			"unlock": {
+				"zh-Hans": "完成13个请求；已发现游戏；已发现网球"
+			},
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 youbou.txt 第 23 行"
+		},
+		{
+			"id": "quest-y19",
+			"names": {
+				"zh-Hans": "伊田里杏的请求：料理"
+			},
+			"description": {
+				"zh-Hans": "有没有什么节目能用漂亮的特效衬托我的料理呢？",
+				"ja": "私の料理を素晴らしい演出で見せてくれる番組はあるかな？",
+				"en": "The world deserves to know about my cooking skills!",
+				"zh-Hant": "有節目能以完美演出來呈現我的料理嗎？"
+			},
+			"stats": {
+				"genre": "料理",
+				"target": "特效 ≥ 195",
+				"actor": "伊田里杏"
+			},
+			"verified": false,
+			"source": "Android v127 youbou.txt ID 19，charas.txt ID 66，Television_sc.csv #02483。仅列已识别条件和奖励，未实测。",
+			"unlock": {
+				"zh-Hans": "完成14个请求；已发现料理"
+			},
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 youbou.txt 第 24 行"
+		},
+		{
+			"id": "quest-y37",
+			"names": {
+				"zh-Hans": "主妇的请求：资金"
+			},
+			"description": {
+				"zh-Hans": "我想背着丈夫存私房钱请制作教我赚钱的节目",
+				"ja": "夫に秘密でヘソクリをしたいです稼げるお金の番組をお願いします",
+				"en": "Do you have any shows with tips for setting up a side hustle?",
+				"zh-Hant": "我想瞞著老公暗中存私房錢，所以希望你們播放能賺錢的節目。"
+			},
+			"stats": {
+				"theme": "资金",
+				"target": "特效 ≥ 190、话题度 ≥ 418",
+				"unlockSet": "选拔布景"
+			},
+			"verified": false,
+			"source": "Android v127 youbou.txt ID 37，charas.txt ID 107，Television_sc.csv #02484。仅列已识别条件和奖励，未实测。",
+			"unlock": {
+				"zh-Hans": "完成15个请求；已发现资金"
+			},
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 youbou.txt 第 25 行"
+		},
+		{
+			"id": "quest-y30",
+			"names": {
+				"zh-Hans": "希拉里·斯卡特的请求：舞蹈"
+			},
+			"description": {
+				"zh-Hans": "我要去为棒球赛助威，有没有可供参考的舞蹈节目呢？",
+				"ja": "野球の応援に行くんだけど参考になるダンス番組はあるかな？",
+				"en": "I'm working on a new cheer to support my favorite team. Know any good dance moves?",
+				"zh-Hant": "我想去為棒球隊加油，有沒有舞蹈節目能當作參考？"
+			},
+			"stats": {
+				"theme": "舞蹈",
+				"target": "观赏性 ≥ 220",
+				"actor": "希拉里·斯卡特"
+			},
+			"verified": false,
+			"source": "Android v127 youbou.txt ID 30，charas.txt ID 73，Television_sc.csv #02485。仅列已识别条件和奖励，未实测。",
+			"unlock": {
+				"zh-Hans": "完成16个请求；已发现舞蹈"
+			},
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 youbou.txt 第 26 行"
+		},
+		{
+			"id": "quest-y8",
+			"names": {
+				"zh-Hans": "电视协会会长的请求：购物"
+			},
+			"description": {
+				"zh-Hans": "我想看刺激物欲的有趣购物节目",
+				"ja": "物欲を刺激するような面白い買い物番組が見たい",
+				"en": "I'm looking for a show that makes me want more and more stuff! All glory to capitalism!",
+				"zh-Hant": "我想看刺激購買慾的有趣購物節目。"
+			},
+			"stats": {
+				"genre": "购物",
+				"target": "趣味性 ≥ 150、特效 ≥ 90",
+				"prev": "电视协会会长的请求：演讲",
+				"research": 50
+			},
+			"verified": false,
+			"source": "Android v127 youbou.txt ID 8，charas.txt ID 4，Television_sc.csv #02486。仅列已识别条件和奖励，未实测。日英 youbou.txt ID 8 奖励 55,50，events.txt ID 229，Television_sc.csv #01087、#01666。",
+			"unlock": {
+				"zh-Hans": "第9年以后；4月以后；已发现购物"
+			},
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 youbou.txt 第 27 行"
+		},
+		{
+			"id": "quest-y9",
+			"names": {
+				"zh-Hans": "电视协会会长的请求：自然"
+			},
+			"description": {
+				"zh-Hans": "我想在睡前看放松心情的自然节目",
+				"ja": "睡眠導入用にリラックスできるような自然番組が見たい",
+				"en": "A nice, mellow nature show would help me get to sleep easier.",
+				"zh-Hant": "我想看能幫助人入睡的自然節目。"
+			},
+			"stats": {
+				"theme": "自然",
+				"target": "趣味性 ≥ 160、观赏性 ≥ 96",
+				"prev": "电视协会会长的请求：购物",
+				"research": 50
+			},
+			"verified": false,
+			"source": "Android v127 youbou.txt ID 9，charas.txt ID 4，Television_sc.csv #02487。仅列已识别条件和奖励，未实测。日英 youbou.txt ID 9 奖励 55,50，events.txt ID 229，Television_sc.csv #01087、#01666。",
+			"unlock": {
+				"zh-Hans": "第10年以后；4月以后；已发现自然"
+			},
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 youbou.txt 第 28 行"
+		},
+		{
+			"id": "quest-y10",
+			"names": {
+				"zh-Hans": "电视协会会长的请求：音乐"
+			},
+			"description": {
+				"zh-Hans": "我想看能让人像以前逛迪厅那样兴奋的音乐节目",
+				"ja": "昔のようにディスコでノリノリになれるような音楽番組が見たい",
+				"en": "I'd like to see the disco greats of yesteryear on TV again.",
+				"zh-Hant": "我想看能讓人像以前在迪斯可時一樣盡情熱舞的音樂節目。"
+			},
+			"stats": {
+				"genre": "音乐",
+				"target": "趣味性 ≥ 170、特效 ≥ 102",
+				"prev": "电视协会会长的请求：自然",
+				"research": 50
+			},
+			"verified": false,
+			"source": "Android v127 youbou.txt ID 10，charas.txt ID 4，Television_sc.csv #02488。仅列已识别条件和奖励，未实测。日英 youbou.txt ID 10 奖励 55,50，events.txt ID 229，Television_sc.csv #01087、#01666。",
+			"unlock": {
+				"zh-Hans": "第11年以后；4月以后；已发现音乐"
+			},
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 youbou.txt 第 29 行"
+		},
+		{
+			"id": "quest-y32",
+			"names": {
+				"zh-Hans": "美容师的请求：健康"
+			},
+			"description": {
+				"zh-Hans": "有没有什么教人把皮肤保养得吹弹可破的健康节目？",
+				"ja": "お肌がピチピチになってプルプルになる健康番組はありますか？",
+				"en": "I need a fresh new way to find out about the latest health and beauty products!",
+				"zh-Hant": "有沒有健康節目能讓人的肌膚變得水嫩有彈性？"
+			},
+			"stats": {
+				"theme": "健康",
+				"target": "特效 ≥ 114、观赏性 ≥ 190",
+				"unlockTheme": "美容"
+			},
+			"verified": false,
+			"source": "Android v127 youbou.txt ID 32，charas.txt ID 105，Television_sc.csv #02489。仅列已识别条件和奖励，未实测。",
+			"unlock": {
+				"zh-Hans": "完成17个请求；已发现健康"
+			},
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 youbou.txt 第 30 行"
+		},
+		{
+			"id": "quest-y33",
+			"names": {
+				"zh-Hans": "服部忍太郎的请求：鉴定"
+			},
+			"description": {
+				"zh-Hans": "我想看能够鉴定从天守阁偷偷带出来的宝贝的节目",
+				"ja": "天守閣からこっそり持ってきたお宝を鑑定できる番組が見たいです",
+				"en": "You got any shows for valuing stolen treas-- I mean, family antiques?",
+				"zh-Hant": "我想看能夠鑑定物品的節目，好幫我鑑定偷偷從天守閣裡帶出來的寶物。"
+			},
+			"stats": {
+				"genre": "鉴定",
+				"target": "独创性 ≥ 225",
+				"actor": "服部忍太郎"
+			},
+			"verified": false,
+			"source": "Android v127 youbou.txt ID 33，charas.txt ID 79，Television_sc.csv #02490。仅列已识别条件和奖励，未实测。",
+			"unlock": {
+				"zh-Hans": "完成18个请求；已发现鉴定"
+			},
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 youbou.txt 第 31 行"
+		},
+		{
+			"id": "quest-y11",
+			"names": {
+				"zh-Hans": "电视协会会长的请求：政治"
+			},
+			"description": {
+				"zh-Hans": "选举快到了，我想了解最近的政治趋势",
+				"ja": "そろそろ選挙が近いので最近の政治を知っておきたい",
+				"en": "There's an election coming up soon. I should probably brush up on my politics.",
+				"zh-Hant": "選舉就快到了，所以我想知道最近的政治局勢。"
+			},
+			"stats": {
+				"theme": "政治",
+				"target": "趣味性 ≥ 180、独创性 ≥ 108",
+				"prev": "电视协会会长的请求：音乐",
+				"research": 50
+			},
+			"verified": false,
+			"source": "Android v127 youbou.txt ID 11，charas.txt ID 4，Television_sc.csv #02491。仅列已识别条件和奖励，未实测。日英 youbou.txt ID 11 奖励 55,50，events.txt ID 229，Television_sc.csv #01087、#01666。",
+			"unlock": {
+				"zh-Hans": "第12年以后；4月以后；已发现政治"
+			},
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 youbou.txt 第 32 行"
+		},
+		{
+			"id": "quest-y34",
+			"names": {
+				"zh-Hans": "古川裤袜的请求：歌曲"
+			},
+			"description": {
+				"zh-Hans": "我想多找些模仿素材，所以想看具有观赏性的歌唱节目",
+				"ja": "ﾓﾉﾏﾈのﾚﾊﾟｰﾄﾘｰを増やしたいため見栄える歌番組が見たいです",
+				"en": "I need to work on my celebrity impressions. Who's the most popular singer right now?",
+				"zh-Hant": "我想增加能模仿的題材，所以希望能看具有可看性的歌唱節目。"
+			},
+			"stats": {
+				"theme": "歌曲",
+				"target": "观赏性 ≥ 245",
+				"actor": "古川裤袜"
+			},
+			"verified": false,
+			"source": "Android v127 youbou.txt ID 34，charas.txt ID 78，Television_sc.csv #02492。仅列已识别条件和奖励，未实测。",
+			"unlock": {
+				"zh-Hans": "完成19个请求；已发现歌曲"
+			},
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 youbou.txt 第 33 行"
+		},
+		{
+			"id": "quest-y12",
+			"names": {
+				"zh-Hans": "电视协会会长的请求：铁轨"
+			},
+			"description": {
+				"zh-Hans": "下次要和协会成员一起旅行，所以我想详细了解一下旅行时所搭乘的火车铁路",
+				"ja": "今度協会のみんなで旅行するため乗る鉄道について詳しく知りたい",
+				"en": "I'm going on a business trip next month, by train. I know nothing about trains, though!",
+				"zh-Hant": "我想要更加了解下次跟協會成員們一起旅行時搭乘的火車鐵路。"
+			},
+			"stats": {
+				"theme": "铁轨",
+				"target": "趣味性 ≥ 190、观赏性 ≥ 114",
+				"prev": "电视协会会长的请求：政治",
+				"research": 50
+			},
+			"verified": false,
+			"source": "Android v127 youbou.txt ID 12，charas.txt ID 4，Television_sc.csv #02493。仅列已识别条件和奖励，未实测。日英 youbou.txt ID 12 奖励 55,50，events.txt ID 229，Television_sc.csv #01087、#01666。",
+			"unlock": {
+				"zh-Hans": "第13年以后；4月以后；已发现铁轨"
+			},
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 youbou.txt 第 34 行"
+		},
+		{
+			"id": "quest-y35",
+			"names": {
+				"zh-Hans": "少女的请求：食物"
+			},
+			"description": {
+				"zh-Hans": "我现在正值享受美食的年纪，所以我想了解更多美味的食物",
+				"ja": "グルメなお年頃なのでおいしい食べ物をもっと知りたい",
+				"en": "I'm starting to appreciate the finer things in life. How do I get into gourmet cooking?",
+				"zh-Hant": "我已經到了會享受美食的年紀了，所以想更了解美味的食物。"
+			},
+			"stats": {
+				"theme": "食物",
+				"target": "趣味性 ≥ 225、观赏性 ≥ 135",
+				"unlockTheme": "钓鱼"
+			},
+			"verified": false,
+			"source": "Android v127 youbou.txt ID 35，charas.txt ID 106，Television_sc.csv #02494。仅列已识别条件和奖励，未实测。",
+			"unlock": {
+				"zh-Hans": "完成20个请求；已发现食物"
+			},
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 youbou.txt 第 35 行"
+		},
+		{
+			"id": "quest-y5",
+			"names": {
+				"zh-Hans": "电视协会会长的请求：学校"
+			},
+			"description": {
+				"zh-Hans": "我想看能让我回忆起那段青春岁月的以学校为主题的节目",
+				"ja": "若かりし頃の青春を思い出すような学校がテーマの番組が見たい",
+				"en": "I could use a nice teen drama to remind me of what it's like to be young.",
+				"zh-Hant": "我希望能回想起年輕時代的青春，所以想看以學校為主題的節目。"
+			},
+			"stats": {
+				"theme": "学校",
+				"target": "趣味性 ≥ 240",
+				"prev": "电视协会会长的请求：铁轨",
+				"unlockTheme": "梦幻"
+			},
+			"verified": false,
+			"source": "Android v127 youbou.txt ID 5，charas.txt ID 4，Television_sc.csv #02495。仅列已识别条件和奖励，未实测。",
+			"unlock": {
+				"zh-Hans": "第14年以后；4月以后；已发现学校"
+			},
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 youbou.txt 第 36 行"
+		},
+		{
+			"id": "quest-y50",
+			"names": {
+				"zh-Hans": "格雷伯爵的请求：旅行"
+			},
+			"description": {
+				"zh-Hans": "我打算微服去地球观光，所以想了解一下大家推荐的旅行景点",
+				"ja": "お忍びで地球観光に行くのですがｵｽｽﾒの旅行先を知りたいﾃﾞｽ",
+				"en": "My training requires that I travel the world. What are some of the best tourist destinations?",
+				"zh-Hant": "我想暗中去地球觀光，所以希望能知道大家推薦的旅行景點。"
+			},
+			"stats": {
+				"genre": "旅行",
+				"target": "趣味性 ≥ 192、独创性 ≥ 240",
+				"actor": "格雷伯爵"
+			},
+			"verified": false,
+			"source": "Android v127 youbou.txt ID 50，charas.txt ID 84，Television_sc.csv #02496。仅列已识别条件和奖励，未实测。",
+			"unlock": {
+				"zh-Hans": "完成21个请求；已发现旅行"
+			},
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 youbou.txt 第 37 行"
+		},
+		{
+			"id": "quest-y38",
+			"names": {
+				"zh-Hans": "本土英雄的请求：冒险"
+			},
+			"description": {
+				"zh-Hans": "我的伙伴被抓走了……有没有什么提供搜寻参考的冒险节目呢？",
+				"ja": "仲間がさらわれました…捜索の参考になる冒険番組はないかな？",
+				"en": "My assistant has been kidnapped! I need to watch TV for clues on how to find her!",
+				"zh-Hant": "我的夥伴被擄走了……有沒有冒險節目能當作搜索的參考依據？"
+			},
+			"stats": {
+				"theme": "冒险",
+				"target": "独创性 ≥ 228、特效 ≥ 285",
+				"unlockSet": "秘密基地布景"
+			},
+			"verified": false,
+			"source": "Android v127 youbou.txt ID 38，charas.txt ID 108，Television_sc.csv #02497。仅列已识别条件和奖励，未实测。",
+			"unlock": {
+				"zh-Hans": "完成22个请求；已发现冒险"
+			},
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 youbou.txt 第 38 行"
+		},
+		{
+			"id": "quest-y39",
+			"names": {
+				"zh-Hans": "少年的请求：搞笑"
+			},
+			"description": {
+				"zh-Hans": "我有信心一定能憋住不笑，请制作好笑的搞笑节目",
+				"ja": "絶対に笑わない自信があります笑えるお笑い番組をお願いします",
+				"en": "I've got no sense of humor, and I'll prove it! Hit me with your best comedy show!",
+				"zh-Hant": "我有自信絕對不會笑，所以希望播放能逗人笑的搞笑節目。"
+			},
+			"stats": {
+				"theme": "搞笑",
+				"target": "趣味性 ≥ 270、话题度 ≥ 648",
+				"unlockGenre": "竞赛"
+			},
+			"verified": false,
+			"source": "Android v127 youbou.txt ID 39，charas.txt ID 109，Television_sc.csv #02498。仅列已识别条件和奖励，未实测。",
+			"unlock": {
+				"zh-Hans": "完成23个请求；已发现搞笑"
+			},
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 youbou.txt 第 39 行"
+		},
+		{
+			"id": "quest-y40",
+			"names": {
+				"zh-Hans": "伯爵的请求：选拔"
+			},
+			"description": {
+				"zh-Hans": "我想在选秀节目上寻找有潜力的原石，为他们加油",
+				"ja": "ｵｰﾃﾞｨｼｮﾝ番組でキラリと光る原石を発見し応援したいです",
+				"en": "Talent shows are a great way to get a first look at tomorrow's top stars.",
+				"zh-Hant": "我想在選秀節目中挖掘出閃亮的原石，並為對方打氣。"
+			},
+			"stats": {
+				"genre": "选拔",
+				"target": "话题度 ≥ 684",
+				"unlockTheme": "偶像"
+			},
+			"verified": false,
+			"source": "Android v127 youbou.txt ID 40，charas.txt ID 110，Television_sc.csv #02499。仅列已识别条件和奖励，未实测。",
+			"unlock": {
+				"zh-Hans": "完成24个请求；已发现选拔"
+			},
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 youbou.txt 第 40 行"
+		},
+		{
+			"id": "quest-y41",
+			"names": {
+				"zh-Hans": "章鱼星人的请求：解说"
+			},
+			"description": {
+				"zh-Hans": "我想看介绍这颗星球文化的解说节目",
+				"ja": "この星の文化を知れる解説番組が見たい",
+				"en": "I wish to learn about this planet's culture...purely for educational purposes.",
+				"zh-Hant": "我想看能知道這顆星球文化的解說節目。"
+			},
+			"stats": {
+				"genre": "解说",
+				"target": "趣味性 ≥ 244、独创性 ≥ 305",
+				"unlockTheme": "机场"
+			},
+			"verified": false,
+			"source": "Android v127 youbou.txt ID 41，charas.txt ID 111，Television_sc.csv #02500。仅列已识别条件和奖励，未实测。",
+			"unlock": {
+				"zh-Hans": "完成25个请求；已发现解说"
+			},
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 youbou.txt 第 41 行"
+		},
+		{
+			"id": "quest-y24",
+			"names": {
+				"zh-Hans": "鸡皮教授的请求：实验"
+			},
+			"description": {
+				"zh-Hans": "有没有什么可以用特效来掩盖实验失败的节目？",
+				"ja": "実験の失敗を演出でごまかしてくれそうな番組はあるかな？",
+				"en": "Do you have anything that can take attention away from my latest failed experiment?",
+				"zh-Hant": "有沒有節目能以演出特效來掩飾我實驗失敗？"
+			},
+			"stats": {
+				"genre": "实验",
+				"target": "独创性 ≥ 288、特效 ≥ 360",
+				"actor": "鸡皮教授"
+			},
+			"verified": false,
+			"source": "Android v127 youbou.txt ID 24，charas.txt ID 67，Television_sc.csv #02501。仅列已识别条件和奖励，未实测。",
+			"unlock": {
+				"zh-Hans": "完成26个请求；已发现实验"
+			},
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 youbou.txt 第 42 行"
+		},
+		{
+			"id": "quest-y51",
+			"names": {
+				"zh-Hans": "科学家的请求：排行"
+			},
+			"description": {
+				"zh-Hans": "我想看紧跟潮流的排行节目",
+				"ja": "流行についていけるようなﾗﾝｷﾝｸﾞ番組が見たい",
+				"en": "Ranking shows make the latest trends easier to understand. I can't get enough of them!",
+				"zh-Hant": "我想看排行榜節目，好能追上流行趨勢。"
+			},
+			"stats": {
+				"genre": "排行",
+				"target": "话题度 ≥ 885",
+				"unlockSet": "擂台布景"
+			},
+			"verified": false,
+			"source": "Android v127 youbou.txt ID 51，charas.txt ID 118，Television_sc.csv #02502。仅列已识别条件和奖励，未实测。",
+			"unlock": {
+				"zh-Hans": "完成27个请求；已发现排行"
+			},
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 youbou.txt 第 43 行"
+		},
+		{
+			"id": "quest-y43",
+			"names": {
+				"zh-Hans": "袋鼠的请求：拳击"
+			},
+			"description": {
+				"zh-Hans": "我想看拳击节目，研究怎么挥出强力的一拳",
+				"ja": "渾身のパンチが打てるようにボクシングの番組を見て研究したい",
+				"en": "I want to watch the best boxers in the business and steal their techniques!",
+				"zh-Hant": "我想看拳擊節目來研究怎麼揮出強力的拳頭。"
+			},
+			"stats": {
+				"theme": "拳击",
+				"target": "趣味性 ≥ 410、特效 ≥ 328",
+				"research": 50
+			},
+			"verified": false,
+			"source": "Android v127 youbou.txt ID 43，charas.txt ID 112，Television_sc.csv #02503。仅列已识别条件和奖励，未实测。日英 youbou.txt ID 43 奖励 55,50，events.txt ID 229，Television_sc.csv #01087、#01666。",
+			"unlock": {
+				"zh-Hans": "完成28个请求；已发现拳击；已发现排行"
+			},
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 youbou.txt 第 44 行"
+		},
+		{
+			"id": "quest-y44",
+			"names": {
+				"zh-Hans": "宠物美容师的请求：偶像"
+			},
+			"description": {
+				"zh-Hans": "我想看最爱的艺人在偶像节目上大放光彩，从而得到工作的动力",
+				"ja": "推しの子が輝いているアイドルの番組を見て仕事に精を出したい",
+				"en": "There's nothing like seeing your favorite star light up the stage to help you feel recharged!",
+				"zh-Hant": "我想看我支持的偶像發光發熱的節目，好讓自己在職場上發揮全力。"
+			},
+			"stats": {
+				"theme": "偶像",
+				"target": "趣味性 ≥ 308、观赏性 ≥ 385",
+				"unlockTheme": "音乐剧"
+			},
+			"verified": false,
+			"source": "Android v127 youbou.txt ID 44，charas.txt ID 113，Television_sc.csv #02504。仅列已识别条件和奖励，未实测。",
+			"unlock": {
+				"zh-Hans": "完成29个请求；已发现偶像"
+			},
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 youbou.txt 第 45 行"
+		},
+		{
+			"id": "quest-y45",
+			"names": {
+				"zh-Hans": "班长的请求：辩论"
+			},
+			"description": {
+				"zh-Hans": "我想看辩论节目，在下次召开的委员会上称霸",
+				"ja": "討論番組を見て今度開催する委員会で無双したいです",
+				"en": "I'd like to brush up on my debate technique and really start convincing people I'm right.",
+				"zh-Hant": "我想看討論節目，好在下次舉辦的委員會以一敵十。"
+			},
+			"stats": {
+				"genre": "辩论",
+				"target": "独创性 ≥ 410、话题度 ≥ 984",
+				"unlockSet": "人偶架布景"
+			},
+			"verified": false,
+			"source": "Android v127 youbou.txt ID 45，charas.txt ID 114，Television_sc.csv #02505。仅列已识别条件和奖励，未实测。",
+			"unlock": {
+				"zh-Hans": "完成30个请求；已发现辩论"
+			},
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 youbou.txt 第 46 行"
+		},
+		{
+			"id": "quest-y47",
+			"names": {
+				"zh-Hans": "名媛的请求：竞赛"
+			},
+			"description": {
+				"zh-Hans": "我想看追逐梦想的人们在竞赛节目上奋勇比拼",
+				"ja": "夢を追いかける人たちが頑張っているコンテスト番組が見たいです",
+				"en": "Shows about contestants working toward their dreams always inspire me.",
+				"zh-Hant": "我希望能看到追夢人們在努力的競賽節目。"
+			},
+			"stats": {
+				"genre": "竞赛",
+				"target": "特效 ≥ 405、话题度 ≥ 972",
+				"unlockSet": "相声布景"
+			},
+			"verified": false,
+			"source": "Android v127 youbou.txt ID 47，charas.txt ID 117，Television_sc.csv #02506。仅列已识别条件和奖励，未实测。",
+			"unlock": {
+				"zh-Hans": "完成31个请求；已发现竞赛"
+			},
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 youbou.txt 第 47 行"
+		},
+		{
+			"id": "quest-y48",
+			"names": {
+				"zh-Hans": "冰窟工匠的请求：南国"
+			},
+			"description": {
+				"zh-Hans": "我想隔着画面身临四季如夏的南国",
+				"ja": "画面越しに常夏の南国に行った気分になりたい",
+				"en": "I wish summer could last forever...and maybe it can! On TV, that is.",
+				"zh-Hant": "我想透過螢幕，沉浸在永夏的南國氛圍之中。"
+			},
+			"stats": {
+				"theme": "南国",
+				"target": "独创性 ≥ 430",
+				"unlockSet": "机场布景"
+			},
+			"verified": false,
+			"source": "Android v127 youbou.txt ID 48，charas.txt ID 115，Television_sc.csv #02507。仅列已识别条件和奖励，未实测。",
+			"unlock": {
+				"zh-Hans": "完成32个请求；已发现南国"
+			},
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 youbou.txt 第 48 行"
+		},
+		{
+			"id": "quest-y52",
+			"names": {
+				"zh-Hans": "白玉葱葱子的请求：温泉"
+			},
+			"description": {
+				"zh-Hans": "我总是闷在房里，所以想看放松身心的温泉节目",
+				"ja": "いつも部屋にいるのでほっと一息つける癒しの温泉番組が見たい",
+				"en": "I spend all my time in my room, but I'd love to see some exotic hot springs someday.",
+				"zh-Hant": "我總是待在房間，所以想看能讓人喘口氣的療癒系溫泉節目。"
+			},
+			"stats": {
+				"theme": "温泉",
+				"target": "特效 ≥ 480、观赏性 ≥ 480",
+				"actor": "白玉葱葱子"
+			},
+			"verified": false,
+			"source": "Android v127 youbou.txt ID 52，charas.txt ID 85，Television_sc.csv #02508。仅列已识别条件和奖励，未实测。",
+			"unlock": {
+				"zh-Hans": "完成33个请求；已发现温泉"
+			},
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 youbou.txt 第 49 行"
+		},
+		{
+			"id": "quest-y53",
+			"names": {
+				"zh-Hans": "莫扎里拉的请求：梦幻"
+			},
+			"description": {
+				"zh-Hans": "我向往着在森林中和动物一起歌唱的梦幻世界",
+				"ja": "森の動物と一緒に歌うようなファンタジー世界に憧れてます",
+				"en": "I want to immerse myself in a fantasy world full of singing animals!",
+				"zh-Hant": "我很嚮往宛如能跟森林動物們一起唱歌的奇幻世界。"
+			},
+			"stats": {
+				"theme": "梦幻",
+				"target": "趣味性 ≥ 480、独创性 ≥ 480",
+				"actor": "莫扎里拉"
+			},
+			"verified": false,
+			"source": "Android v127 youbou.txt ID 53，charas.txt ID 156，Television_sc.csv #02509。仅列已识别条件和奖励，未实测。",
+			"unlock": {
+				"zh-Hans": "完成34个请求；已发现梦幻"
+			},
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 youbou.txt 第 50 行"
+		},
+		{
+			"id": "quest-y56",
+			"names": {
+				"zh-Hans": "公主的请求：王国"
+			},
+			"description": {
+				"zh-Hans": "我将来想建立自己的王国，所以想看有参考价值的节目",
+				"ja": "いずれ私の王国を作りたいので参考になる番組が見たいです",
+				"en": "Someday, I'll be ruler of my own country...! But I'll need tips on how to do that first.",
+				"zh-Hant": "我想在未來建立自己的王國，所以希望有節目能當作參考。"
+			},
+			"stats": {
+				"theme": "王国",
+				"target": "趣味性 ≥ 650、特效 ≥ 650",
+				"prop": "开罗君扭蛋"
+			},
+			"verified": false,
+			"source": "Android v127 youbou.txt ID 56，charas.txt ID 116，Television_sc.csv #02510。仅列已识别条件和奖励，未实测。日英 youbou.txt ID 56 奖励 52,296，chips.txt ID 296，Television_sc.csv #00386。",
+			"unlock": {
+				"zh-Hans": "完成35个请求；已发现王国"
+			},
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 youbou.txt 第 51 行"
+		},
+		{
+			"id": "quest-y59",
+			"names": {
+				"zh-Hans": "开罗姬的请求：小品"
+			},
+			"description": {
+				"zh-Hans": "你能制作出勾起我出演欲望的节目吗？呵呵呵",
+				"ja": "私が出演したくなるような番組を作れるかしら？ウフフ",
+				"en": "Ohoho! Do you have any shows that would inspire me to take part in them?",
+				"zh-Hant": "你們能做出讓我想參加演出的節目嗎？呵呵呵。"
+			},
+			"stats": {
+				"genre": "小品",
+				"target": "独创性 ≥ 700、观赏性 ≥ 700",
+				"prev": "开罗君的请求：游戏",
+				"actor": "开罗姬"
+			},
+			"verified": false,
+			"source": "Android v127 youbou.txt ID 59，charas.txt ID 88，Television_sc.csv #02511。仅列已识别条件和奖励，未实测。",
+			"unlock": {
+				"zh-Hans": "已发现小品"
+			},
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 youbou.txt 第 52 行"
+		}
+	]
+}

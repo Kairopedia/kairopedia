@@ -1,0 +1,1296 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "the-pyraplex",
+	"type": "facility",
+	"label": "金字塔设施与店铺",
+	"columns": {
+		"cost": {
+			"label": "建造费",
+			"suffix": " G"
+		},
+		"stones": {
+			"label": "石材",
+			"suffix": "块"
+		},
+		"charm": {
+			"label": "魅力"
+		},
+		"power": {
+			"label": "P能量"
+		},
+		"upkeep": {
+			"label": "维护费",
+			"suffix": " G"
+		},
+		"need": {
+			"label": "出现条件"
+		},
+		"size": {
+			"label": "占地"
+		},
+		"effect": {
+			"label": "特殊效果（估算）"
+		},
+		"activity": {
+			"label": "建造所需经营事业"
+		},
+		"buildTime": {
+			"label": "建造时间"
+		},
+		"price": {
+			"label": "收费范围"
+		},
+		"maxCharm": {
+			"label": "魅力上限"
+		},
+		"maxPower": {
+			"label": "金字塔力上限"
+		}
+	},
+	"items": [
+		{
+			"id": "facility-1",
+			"names": {
+				"zh-Hans": "通道",
+				"ja": "通路",
+				"zh-Hant": "道路"
+			},
+			"stats": {
+				"cost": 30,
+				"stones": 2,
+				"need": "初始",
+				"size": "1×1",
+				"buildTime": 200
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/pyramid/03",
+			"category": "结构"
+		},
+		{
+			"id": "facility-2",
+			"names": {
+				"zh-Hans": "入口",
+				"zh-Hant": "入口",
+				"ja": "入口"
+			},
+			"stats": {
+				"cost": 200,
+				"stones": 4,
+				"charm": 5,
+				"power": 3,
+				"upkeep": 1,
+				"need": "印章卡累计 40、106、143 枚的奖品",
+				"size": "1×1",
+				"buildTime": 200,
+				"maxCharm": 50,
+				"maxPower": 33
+			},
+			"note": "只能建在一楼。",
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/pyramid/03",
+			"category": "结构"
+		},
+		{
+			"id": "facility-3",
+			"names": {
+				"zh-Hans": "台阶",
+				"ja": "階段",
+				"en": "Stairs",
+				"zh-Hant": "樓梯"
+			},
+			"otherNames": [
+				{
+					"name": "楼梯",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"cost": 50,
+				"stones": 0,
+				"charm": 5,
+				"power": 0,
+				"upkeep": 1,
+				"need": "初始",
+				"size": "1×1",
+				"buildTime": 200,
+				"maxCharm": 50
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/pyramid/03",
+			"category": "结构"
+		},
+		{
+			"id": "facility-4",
+			"names": {
+				"zh-Hans": "神奇之门",
+				"ja": "不思議な扉",
+				"en": "Portal",
+				"zh-Hant": "神奇之門"
+			},
+			"otherNames": [
+				{
+					"name": "神秘门",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"cost": 300,
+				"stones": 3,
+				"charm": 5,
+				"power": 3,
+				"upkeep": 20,
+				"need": "2星后通过经营事业“建造神奇之门”建造",
+				"activity": "建造神奇之门",
+				"size": "1×1",
+				"buildTime": 200,
+				"maxCharm": 50,
+				"maxPower": 33
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/pyramid/03",
+			"category": "结构"
+		},
+		{
+			"id": "facility-5",
+			"names": {
+				"zh-Hans": "石头存放处",
+				"ja": "石置き場",
+				"en": "Stone Yard",
+				"zh-Hant": "岩石存放處"
+			},
+			"otherNames": [
+				{
+					"name": "石料场",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"cost": 50,
+				"stones": 2,
+				"charm": 2,
+				"power": 1,
+				"upkeep": 4,
+				"need": "初始",
+				"size": "1×1",
+				"buildTime": 200,
+				"maxCharm": 20,
+				"maxPower": 31
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/pyramid/03",
+			"category": "石头存放处"
+		},
+		{
+			"id": "facility-6",
+			"names": {
+				"zh-Hans": "见习生的房间",
+				"ja": "見習い部屋",
+				"en": "Simple Room",
+				"zh-Hant": "實習生的房間"
+			},
+			"otherNames": [
+				{
+					"name": "学徒房",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"cost": 50,
+				"stones": 3,
+				"charm": 3,
+				"power": 1,
+				"upkeep": 1,
+				"need": "初始",
+				"size": "1×1",
+				"buildTime": 200,
+				"maxCharm": 30,
+				"maxPower": 31
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/pyramid/03",
+			"category": "员工房间"
+		},
+		{
+			"id": "facility-7",
+			"names": {
+				"zh-Hans": "气派的房间",
+				"ja": "立派な部屋",
+				"en": "Splendid Room",
+				"zh-Hant": "氣派的房間"
+			},
+			"otherNames": [
+				{
+					"name": "精致小屋",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"cost": 200,
+				"stones": 4,
+				"charm": 5,
+				"power": 2,
+				"upkeep": 3,
+				"need": "印章72",
+				"size": "1×1",
+				"buildTime": 200,
+				"maxCharm": 50,
+				"maxPower": 32
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/pyramid/03",
+			"category": "员工房间"
+		},
+		{
+			"id": "facility-8",
+			"names": {
+				"zh-Hans": "豪华的房间",
+				"ja": "豪華な部屋",
+				"en": "Lavish Room",
+				"zh-Hant": "豪華的房間"
+			},
+			"otherNames": [
+				{
+					"name": "豪华小屋",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"cost": 500,
+				"stones": 5,
+				"charm": 8,
+				"power": 3,
+				"upkeep": 5,
+				"need": "印章177",
+				"size": "1×1",
+				"buildTime": 200,
+				"maxCharm": 80,
+				"maxPower": 33
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/pyramid/03",
+			"category": "员工房间"
+		},
+		{
+			"id": "facility-9",
+			"names": {
+				"zh-Hans": "压顶石",
+				"ja": "キャップストーン",
+				"en": "Capstone",
+				"zh-Hant": "頂石"
+			},
+			"otherNames": [
+				{
+					"name": "塔顶石",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"cost": 0,
+				"stones": 0,
+				"need": "印章卡奖励：小型6、34、89、126枚；中型30、78、108、150、168枚；大型60、120、180枚；继承开局时三种尺寸各有 1 块",
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/pyramid/03",
+			"category": "结构"
+		},
+		{
+			"id": "facility-10",
+			"names": {
+				"zh-Hans": "魔毯起飞场",
+				"ja": "絨毯発着場",
+				"en": "Carpet Port",
+				"zh-Hant": "飛毯車站"
+			},
+			"otherNames": [
+				{
+					"name": "飞毯起降场",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"cost": 500,
+				"stones": 10,
+				"charm": 15,
+				"power": 20,
+				"need": "3星后通过经营事业“建造魔毯”建造",
+				"activity": "建造魔毯",
+				"size": "2×1",
+				"buildTime": 200,
+				"maxCharm": 150,
+				"maxPower": 50,
+				"upkeep": 4
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/pyramid/03",
+			"category": "魔毯"
+		},
+		{
+			"id": "facility-t2",
+			"names": {
+				"zh-Hans": "通道_踏板",
+				"zh-Hant": "道路_踏板"
+			},
+			"category": "结构",
+			"stats": {
+				"cost": 300,
+				"stones": 10,
+				"size": "1×1",
+				"buildTime": 200
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 3 行（编号 2）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "facility-t3",
+			"names": {
+				"zh-Hans": "空旷通道",
+				"zh-Hant": "過道"
+			},
+			"category": "结构",
+			"stats": {
+				"cost": 50,
+				"stones": 10,
+				"size": "1×1",
+				"buildTime": 200
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 4 行（编号 3）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "facility-t4",
+			"names": {
+				"zh-Hans": "空旷通道_踏板",
+				"zh-Hant": "過道_踏板"
+			},
+			"category": "结构",
+			"stats": {
+				"cost": 50,
+				"stones": 10,
+				"size": "1×1",
+				"buildTime": 200
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 5 行（编号 4）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "facility-t7",
+			"names": {
+				"zh-Hans": "踏板",
+				"zh-Hant": "踏板"
+			},
+			"category": "结构",
+			"stats": {
+				"cost": 50,
+				"stones": 10,
+				"size": "1×1",
+				"buildTime": 200
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 8 行（编号 7）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "facility-t13",
+			"names": {
+				"zh-Hans": "岩石",
+				"zh-Hant": "岩石"
+			},
+			"category": "岩石",
+			"stats": {
+				"cost": 300,
+				"stones": 10,
+				"size": "1×1",
+				"buildTime": 200
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 14 行（编号 13）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "facility-16",
+			"names": {
+				"zh-Hans": "李树",
+				"zh-Hant": "李樹",
+				"ja": "プラム",
+				"en": "Plum Tree"
+			},
+			"category": "设施",
+			"stats": {
+				"cost": 60,
+				"stones": 2,
+				"charm": 5,
+				"power": 1,
+				"upkeep": 1,
+				"need": "新游戏开始时即可使用",
+				"size": "1×1",
+				"effect": "给相邻的每个设施增加10魅力",
+				"buildTime": 60
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 17 行（编号 16）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "facility-17",
+			"names": {
+				"zh-Hans": "莎草纸",
+				"zh-Hant": "莎草紙",
+				"ja": "パピルス",
+				"en": "Papyrus"
+			},
+			"category": "设施",
+			"stats": {
+				"cost": 90,
+				"stones": 2,
+				"charm": 6,
+				"power": 2,
+				"upkeep": 1,
+				"need": "印章卡集满11个印章时的奖品",
+				"size": "1×1",
+				"effect": "给相邻的每个设施增加10魅力",
+				"buildTime": 60
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 18 行（编号 17）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 stampPrizeData.txt 第 2 行（编号 1）"
+		},
+		{
+			"id": "facility-18",
+			"names": {
+				"zh-Hans": "喷泉",
+				"zh-Hant": "噴泉",
+				"ja": "噴水",
+				"en": "Fountain"
+			},
+			"category": "设施",
+			"stats": {
+				"cost": 300,
+				"stones": 4,
+				"charm": 12,
+				"power": 3,
+				"upkeep": 4,
+				"need": "印章卡集满54个印章时的奖品",
+				"size": "1×2",
+				"effect": "给相邻的每个设施增加15魅力",
+				"buildTime": 120
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 19 行（编号 18）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 stampPrizeData.txt 第 11 行（编号 10）"
+		},
+		{
+			"id": "facility-19",
+			"names": {
+				"zh-Hans": "游乐沙场",
+				"zh-Hant": "沙坑遊戲區",
+				"ja": "砂遊び場",
+				"en": "Sandbox"
+			},
+			"category": "设施",
+			"stats": {
+				"cost": 600,
+				"stones": 8,
+				"charm": 15,
+				"power": 3,
+				"upkeep": 7,
+				"need": "印章卡集满137个印章时的奖品",
+				"size": "2×1",
+				"effect": "给相邻的每个设施增加15魅力",
+				"buildTime": 240
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 20 行（编号 19）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 stampPrizeData.txt 第 25 行（编号 24）"
+		},
+		{
+			"id": "facility-20",
+			"names": {
+				"zh-Hans": "壁画",
+				"zh-Hant": "壁畫",
+				"ja": "壁画",
+				"en": "Mural"
+			},
+			"category": "设施",
+			"stats": {
+				"cost": 120,
+				"stones": 3,
+				"charm": 3,
+				"power": 10,
+				"upkeep": 1,
+				"need": "新游戏开始时即可使用",
+				"size": "1×1",
+				"effect": "给相邻的每个设施增加10金字塔力",
+				"buildTime": 90,
+				"price": "2 → 10"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 21 行（编号 20）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "facility-21",
+			"names": {
+				"zh-Hans": "真实之口",
+				"zh-Hant": "真實之口",
+				"ja": "真実の口",
+				"en": "Mouth of Truth"
+			},
+			"category": "设施",
+			"stats": {
+				"cost": 500,
+				"stones": 3,
+				"charm": 6,
+				"power": 20,
+				"upkeep": 2,
+				"need": "印章卡集满19个印章时的奖品",
+				"size": "1×1",
+				"effect": "给相邻的每个设施增加15金字塔力",
+				"buildTime": 90,
+				"price": "3 → 15"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 22 行（编号 21）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 stampPrizeData.txt 第 4 行（编号 3）"
+		},
+		{
+			"id": "facility-22",
+			"names": {
+				"zh-Hans": "大浴场",
+				"zh-Hant": "大眾澡堂",
+				"ja": "大浴場",
+				"en": "Public Bath"
+			},
+			"category": "设施",
+			"stats": {
+				"cost": 830,
+				"stones": 10,
+				"charm": 12,
+				"power": 18,
+				"upkeep": 12,
+				"need": "印章卡集满87个印章时的奖品",
+				"size": "3×1",
+				"effect": "给相邻的每个设施增加10金字塔力",
+				"buildTime": 300,
+				"price": "6 → 24"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 23 行（编号 22）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 stampPrizeData.txt 第 17 行（编号 16）"
+		},
+		{
+			"id": "facility-23",
+			"names": {
+				"zh-Hans": "舞蹈厅",
+				"zh-Hant": "舞池",
+				"ja": "舞踏場",
+				"en": "Dance Hall"
+			},
+			"category": "设施",
+			"stats": {
+				"cost": 900,
+				"stones": 10,
+				"charm": 13,
+				"power": 25,
+				"upkeep": 20,
+				"need": "印章卡集满154个印章时的奖品",
+				"size": "3×1",
+				"effect": "给相邻的每个设施增加10金字塔力",
+				"buildTime": 300,
+				"price": "7 → 21"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 24 行（编号 23）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 stampPrizeData.txt 第 28 行（编号 27）"
+		},
+		{
+			"id": "facility-24",
+			"names": {
+				"zh-Hans": "方尖碑",
+				"zh-Hant": "方尖塔",
+				"ja": "オベリスク",
+				"en": "Obelisk"
+			},
+			"category": "设施",
+			"stats": {
+				"cost": 1150,
+				"stones": 15,
+				"charm": 12,
+				"power": 35,
+				"upkeep": 15,
+				"size": "1×3",
+				"effect": "给相邻的每个设施增加20金字塔力",
+				"buildTime": 450,
+				"price": "5 → 15"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 25 行（编号 24）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "facility-25",
+			"names": {
+				"zh-Hans": "斯芬克斯",
+				"zh-Hant": "史芬克斯",
+				"ja": "スフィンクス",
+				"en": "Sphinx"
+			},
+			"category": "设施",
+			"stats": {
+				"cost": 1800,
+				"stones": 25,
+				"charm": 30,
+				"power": 50,
+				"upkeep": 50,
+				"size": "2×2",
+				"effect": "给相邻的每个设施增加30金字塔力",
+				"buildTime": 750,
+				"price": "8 → 24"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 26 行（编号 25）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "facility-26",
+			"names": {
+				"zh-Hans": "食堂",
+				"zh-Hant": "食堂",
+				"ja": "食堂",
+				"en": "Cafeteria"
+			},
+			"category": "设施",
+			"stats": {
+				"cost": 180,
+				"stones": 3,
+				"charm": 10,
+				"power": 1,
+				"upkeep": 6,
+				"need": "新游戏开始时即可使用",
+				"size": "2×1",
+				"buildTime": 90,
+				"price": "3 → 15"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 27 行（编号 26）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "facility-27",
+			"names": {
+				"zh-Hans": "咖喱店",
+				"zh-Hant": "咖喱店",
+				"ja": "カレー屋",
+				"en": "Curry Shop"
+			},
+			"category": "设施",
+			"stats": {
+				"cost": 400,
+				"stones": 5,
+				"charm": 15,
+				"power": 2,
+				"upkeep": 12,
+				"need": "印章卡集满57个印章时的奖品",
+				"size": "2×1",
+				"buildTime": 150,
+				"price": "5 → 20"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 28 行（编号 27）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 stampPrizeData.txt 第 12 行（编号 11）"
+		},
+		{
+			"id": "facility-28",
+			"names": {
+				"zh-Hans": "茶馆",
+				"zh-Hant": "茶館",
+				"ja": "酒場",
+				"en": "Juice Bar"
+			},
+			"category": "设施",
+			"stats": {
+				"cost": 660,
+				"stones": 6,
+				"charm": 20,
+				"power": 4,
+				"upkeep": 18,
+				"need": "印章卡集满111个印章时的奖品",
+				"size": "2×1",
+				"buildTime": 180,
+				"price": "7 → 28"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 29 行（编号 28）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 stampPrizeData.txt 第 21 行（编号 20）"
+		},
+		{
+			"id": "facility-29",
+			"names": {
+				"zh-Hans": "蛇店",
+				"zh-Hant": "捕蛇屋",
+				"ja": "へび屋",
+				"en": "Snake Charmer"
+			},
+			"category": "店铺",
+			"stats": {
+				"cost": 120,
+				"stones": 2,
+				"charm": 3,
+				"power": 1,
+				"upkeep": 2,
+				"need": "新游戏开始时即可使用",
+				"size": "1×1",
+				"buildTime": 60,
+				"price": "2 → 10"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 30 行（编号 29）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "facility-30",
+			"names": {
+				"zh-Hans": "面包工厂",
+				"zh-Hant": "麵包工坊",
+				"ja": "パン工房",
+				"en": "Bakery"
+			},
+			"otherNames": [
+				{
+					"name": "面包工房",
+					"note": "原译名"
+				}
+			],
+			"category": "店铺",
+			"stats": {
+				"cost": 180,
+				"stones": 3,
+				"charm": 5,
+				"power": 1,
+				"upkeep": 3,
+				"need": "新游戏开始时即可使用",
+				"size": "2×1",
+				"effect": "给相邻的每个设施增加5魅力",
+				"buildTime": 90,
+				"price": "3 → 15"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 31 行（编号 30）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "facility-31",
+			"names": {
+				"zh-Hans": "锤子店",
+				"zh-Hant": "槌子店",
+				"ja": "ハンマー屋",
+				"en": "Hammer Shop"
+			},
+			"category": "店铺",
+			"stats": {
+				"cost": 230,
+				"stones": 3,
+				"charm": 5,
+				"power": 1,
+				"upkeep": 3,
+				"need": "新游戏开始时即可使用",
+				"size": "2×1",
+				"buildTime": 90,
+				"price": "3 → 15"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 32 行（编号 31）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "facility-32",
+			"names": {
+				"zh-Hans": "书店",
+				"zh-Hant": "書店",
+				"ja": "本屋",
+				"en": "Bookshop"
+			},
+			"category": "店铺",
+			"stats": {
+				"cost": 280,
+				"stones": 4,
+				"charm": 7,
+				"power": 2,
+				"upkeep": 4,
+				"need": "新游戏开始时即可使用",
+				"size": "2×1",
+				"buildTime": 120,
+				"price": "3 → 12"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 33 行（编号 32）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "facility-33",
+			"names": {
+				"zh-Hans": "蔬菜店",
+				"zh-Hant": "蔬菜店",
+				"ja": "八百屋",
+				"en": "Greengrocer"
+			},
+			"category": "店铺",
+			"stats": {
+				"cost": 320,
+				"stones": 5,
+				"charm": 8,
+				"power": 2,
+				"upkeep": 5,
+				"need": "印章卡集满3个印章时的奖品",
+				"size": "2×1",
+				"effect": "给相邻的每个设施增加5魅力",
+				"buildTime": 150,
+				"price": "4 → 16"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 34 行（编号 33）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 stampPrizeData.txt 第 1 行（编号 0）"
+		},
+		{
+			"id": "facility-34",
+			"names": {
+				"zh-Hans": "骆驼店",
+				"zh-Hant": "駱駝小屋",
+				"ja": "ラクダ小屋",
+				"en": "Camel Stable"
+			},
+			"category": "店铺",
+			"stats": {
+				"cost": 560,
+				"stones": 7,
+				"charm": 12,
+				"power": 5,
+				"upkeep": 7,
+				"need": "印章卡集满15个印章时的奖品",
+				"size": "2×1",
+				"buildTime": 210,
+				"price": "5 → 20"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 35 行（编号 34）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 stampPrizeData.txt 第 3 行（编号 2）"
+		},
+		{
+			"id": "facility-35",
+			"names": {
+				"zh-Hans": "肉店",
+				"zh-Hant": "肉店",
+				"ja": "肉屋",
+				"en": "Butcher"
+			},
+			"category": "店铺",
+			"stats": {
+				"cost": 450,
+				"stones": 5,
+				"charm": 8,
+				"power": 2,
+				"upkeep": 5,
+				"need": "印章卡集满23个印章时的奖品",
+				"size": "2×1",
+				"buildTime": 150,
+				"price": "4 → 16"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 36 行（编号 35）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 stampPrizeData.txt 第 5 行（编号 4）"
+		},
+		{
+			"id": "facility-36",
+			"names": {
+				"zh-Hans": "洗衣店",
+				"zh-Hant": "洗衣店",
+				"ja": "洗濯屋",
+				"en": "Laundry"
+			},
+			"category": "店铺",
+			"stats": {
+				"cost": 520,
+				"stones": 6,
+				"charm": 8,
+				"power": 2,
+				"upkeep": 6,
+				"need": "印章卡集满40个印章时的奖品",
+				"size": "2×1",
+				"buildTime": 180,
+				"price": "5 → 20"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 37 行（编号 36）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 stampPrizeData.txt 第 8 行（编号 7）"
+		},
+		{
+			"id": "facility-37",
+			"names": {
+				"zh-Hans": "玻璃工厂",
+				"zh-Hant": "玻璃工廠",
+				"ja": "ガラス工房",
+				"en": "Glass Workshop"
+			},
+			"otherNames": [
+				{
+					"name": "玻璃工房",
+					"note": "原译名"
+				}
+			],
+			"category": "店铺",
+			"stats": {
+				"cost": 650,
+				"stones": 8,
+				"charm": 10,
+				"power": 4,
+				"upkeep": 7,
+				"need": "印章卡集满28个印章时的奖品",
+				"size": "1×2",
+				"buildTime": 240,
+				"price": "6 → 24"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 38 行（编号 37）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 stampPrizeData.txt 第 6 行（编号 5）"
+		},
+		{
+			"id": "facility-38",
+			"names": {
+				"zh-Hans": "按摩店",
+				"zh-Hant": "按摩店",
+				"ja": "マッサージ屋",
+				"en": "Massage Parlor"
+			},
+			"category": "店铺",
+			"stats": {
+				"cost": 720,
+				"stones": 7,
+				"charm": 14,
+				"power": 3,
+				"upkeep": 10,
+				"need": "印章卡集满35个印章时的奖品",
+				"size": "2×1",
+				"buildTime": 210,
+				"price": "4 → 16"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 39 行（编号 38）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 stampPrizeData.txt 第 7 行（编号 6）"
+		},
+		{
+			"id": "facility-39",
+			"names": {
+				"zh-Hans": "牛店",
+				"zh-Hant": "牛小屋",
+				"ja": "牛小屋",
+				"en": "Cattle Stable"
+			},
+			"category": "店铺",
+			"stats": {
+				"cost": 700,
+				"stones": 6,
+				"charm": 8,
+				"power": 3,
+				"upkeep": 9,
+				"need": "印章卡集满48个印章时的奖品",
+				"size": "2×1",
+				"buildTime": 180,
+				"price": "5 → 20"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 40 行（编号 39）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 stampPrizeData.txt 第 10 行（编号 9）"
+		},
+		{
+			"id": "facility-40",
+			"names": {
+				"zh-Hans": "鱼店",
+				"zh-Hant": "魚店",
+				"ja": "魚屋",
+				"en": "Fishmonger"
+			},
+			"category": "店铺",
+			"stats": {
+				"cost": 760,
+				"stones": 6,
+				"charm": 7,
+				"power": 3,
+				"upkeep": 11,
+				"need": "印章卡集满63个印章时的奖品",
+				"size": "2×1",
+				"buildTime": 180,
+				"price": "5 → 20"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 41 行（编号 40）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 stampPrizeData.txt 第 13 行（编号 12）"
+		},
+		{
+			"id": "facility-41",
+			"names": {
+				"zh-Hans": "餐具店",
+				"zh-Hant": "餐具店",
+				"ja": "食器屋",
+				"en": "Dish Shop"
+			},
+			"category": "店铺",
+			"stats": {
+				"cost": 800,
+				"stones": 7,
+				"charm": 8,
+				"power": 4,
+				"upkeep": 12,
+				"need": "印章卡集满84个印章时的奖品",
+				"size": "2×1",
+				"effect": "给相邻的每个设施增加5魅力",
+				"buildTime": 210,
+				"price": "6 → 24"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 42 行（编号 41）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 stampPrizeData.txt 第 16 行（编号 15）"
+		},
+		{
+			"id": "facility-42",
+			"names": {
+				"zh-Hans": "杂货店",
+				"zh-Hant": "雜貨店",
+				"ja": "雑貨屋",
+				"en": "General Store"
+			},
+			"category": "店铺",
+			"stats": {
+				"cost": 780,
+				"stones": 8,
+				"charm": 10,
+				"power": 4,
+				"upkeep": 12,
+				"need": "印章卡集满75个印章时的奖品",
+				"size": "2×1",
+				"buildTime": 240,
+				"price": "5 → 20"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 43 行（编号 42）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 stampPrizeData.txt 第 15 行（编号 14）"
+		},
+		{
+			"id": "facility-43",
+			"names": {
+				"zh-Hans": "绿茶工厂",
+				"zh-Hant": "啤酒工廠",
+				"ja": "ビール工房",
+				"en": "Tea House"
+			},
+			"otherNames": [
+				{
+					"name": "绿茶工房",
+					"note": "原译名"
+				}
+			],
+			"category": "店铺",
+			"stats": {
+				"cost": 810,
+				"stones": 8,
+				"charm": 12,
+				"power": 6,
+				"upkeep": 13,
+				"need": "印章卡集满96个印章时的奖品",
+				"size": "2×1",
+				"effect": "给相邻的每个设施增加5金字塔力",
+				"buildTime": 240,
+				"price": "7 → 28"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 44 行（编号 43）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 stampPrizeData.txt 第 18 行（编号 17）"
+		},
+		{
+			"id": "facility-44",
+			"names": {
+				"zh-Hans": "养鸡场",
+				"zh-Hant": "養雞場",
+				"ja": "養鶏場",
+				"en": "Chicken Yard"
+			},
+			"category": "店铺",
+			"stats": {
+				"cost": 920,
+				"stones": 7,
+				"charm": 10,
+				"power": 4,
+				"upkeep": 12,
+				"need": "印章卡集满101个印章时的奖品",
+				"size": "2×1",
+				"effect": "给相邻的每个设施增加5魅力",
+				"buildTime": 210,
+				"price": "6 → 24"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 45 行（编号 44）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 stampPrizeData.txt 第 19 行（编号 18）"
+		},
+		{
+			"id": "facility-45",
+			"names": {
+				"zh-Hans": "鞋店",
+				"zh-Hant": "鞋店",
+				"ja": "靴屋",
+				"en": "Cobbler"
+			},
+			"category": "店铺",
+			"stats": {
+				"cost": 1050,
+				"stones": 7,
+				"charm": 12,
+				"power": 4,
+				"upkeep": 13,
+				"need": "印章卡集满116个印章时的奖品",
+				"size": "2×1",
+				"buildTime": 210,
+				"price": "6 → 24"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 46 行（编号 45）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 stampPrizeData.txt 第 22 行（编号 21）"
+		},
+		{
+			"id": "facility-46",
+			"names": {
+				"zh-Hans": "红茶工厂",
+				"zh-Hant": "紅酒工廠",
+				"ja": "ワイン工房",
+				"en": "Vineyard"
+			},
+			"otherNames": [
+				{
+					"name": "红茶工房",
+					"note": "原译名"
+				}
+			],
+			"category": "店铺",
+			"stats": {
+				"cost": 1350,
+				"stones": 11,
+				"charm": 18,
+				"power": 7,
+				"upkeep": 16,
+				"need": "印章卡集满125个印章时的奖品",
+				"size": "1×2",
+				"effect": "给相邻的每个设施增加5魅力",
+				"buildTime": 330,
+				"price": "8 → 32"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 47 行（编号 46）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 stampPrizeData.txt 第 23 行（编号 22）"
+		},
+		{
+			"id": "facility-47",
+			"names": {
+				"zh-Hans": "纺织品工厂",
+				"zh-Hant": "紡織品工廠",
+				"ja": "織物工房",
+				"en": "Weaver"
+			},
+			"otherNames": [
+				{
+					"name": "纺织品工房",
+					"note": "原译名"
+				}
+			],
+			"category": "店铺",
+			"stats": {
+				"cost": 1280,
+				"stones": 10,
+				"charm": 15,
+				"power": 4,
+				"upkeep": 20,
+				"need": "印章卡集满131个印章时的奖品",
+				"size": "2×1",
+				"buildTime": 300,
+				"price": "7 → 28"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 48 行（编号 47）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 stampPrizeData.txt 第 24 行（编号 23）"
+		},
+		{
+			"id": "facility-48",
+			"names": {
+				"zh-Hans": "学校",
+				"zh-Hant": "學校",
+				"ja": "学校",
+				"en": "School"
+			},
+			"category": "店铺",
+			"stats": {
+				"cost": 780,
+				"stones": 10,
+				"charm": 15,
+				"power": 3,
+				"upkeep": 17,
+				"need": "印章卡集满149个印章时的奖品",
+				"size": "2×1",
+				"effect": "给相邻的每个设施增加5魅力",
+				"buildTime": 300,
+				"price": "6 → 24"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 49 行（编号 48）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 stampPrizeData.txt 第 27 行（编号 26）"
+		},
+		{
+			"id": "facility-49",
+			"names": {
+				"zh-Hans": "香水店",
+				"zh-Hant": "香水店",
+				"ja": "香水屋",
+				"en": "Perfumery"
+			},
+			"category": "店铺",
+			"stats": {
+				"cost": 1650,
+				"stones": 12,
+				"charm": 15,
+				"power": 8,
+				"upkeep": 28,
+				"need": "印章卡集满166个印章时的奖品",
+				"size": "2×1",
+				"buildTime": 360,
+				"price": "11 → 33"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 50 行（编号 49）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 stampPrizeData.txt 第 29 行（编号 28）"
+		},
+		{
+			"id": "facility-50",
+			"names": {
+				"zh-Hans": "宝石店",
+				"zh-Hant": "寶石店",
+				"ja": "宝石屋",
+				"en": "Jeweler"
+			},
+			"category": "店铺",
+			"stats": {
+				"cost": 2500,
+				"stones": 15,
+				"charm": 20,
+				"power": 10,
+				"upkeep": 50,
+				"need": "印章卡集满167个印章时的奖品",
+				"size": "3×1",
+				"effect": "给相邻的每个设施增加5魅力",
+				"buildTime": 450,
+				"price": "20 → 40"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 51 行（编号 50）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 stampPrizeData.txt 第 30 行（编号 29）"
+		}
+	]
+}

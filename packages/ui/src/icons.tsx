@@ -1,0 +1,361 @@
+import type { SVGProps } from 'react'
+
+export type PixelIconProps = SVGProps<SVGSVGElement>
+
+function baseProps(props: PixelIconProps): SVGProps<SVGSVGElement> {
+	return {
+		'aria-hidden': true,
+		'fill': 'currentColor',
+		'shapeRendering': 'crispEdges',
+		'viewBox': '0 0 16 16',
+		...props,
+	}
+}
+
+export function PixelCheckIcon(props: PixelIconProps) {
+	return (
+		<svg {...baseProps(props)}>
+			<path d="M12 4h2v2h-2zM10 6h2v2h-2zM8 8h2v2H8zM6 10h2v2H6zM4 8h2v2H4zM2 6h2v2H2z" />
+		</svg>
+	)
+}
+
+export function PixelMinusIcon(props: PixelIconProps) {
+	return (
+		<svg {...baseProps(props)}>
+			<rect height="2" width="10" x="3" y="7" />
+		</svg>
+	)
+}
+
+export function PixelPlusIcon(props: PixelIconProps) {
+	return (
+		<svg {...baseProps(props)}>
+			<rect height="2" width="10" x="3" y="7" />
+			<rect height="10" width="2" x="7" y="3" />
+		</svg>
+	)
+}
+
+export function PixelCloseIcon(props: PixelIconProps) {
+	return (
+		<svg {...baseProps(props)}>
+			<path d="M3 3h2v2H3zM5 5h2v2H5zM7 7h2v2H7zM9 9h2v2H9zM11 11h2v2h-2zM11 3h2v2h-2zM9 5h2v2H9zM5 9h2v2H5zM3 11h2v2H3z" />
+		</svg>
+	)
+}
+
+export function PixelChevronDownIcon(props: PixelIconProps) {
+	return (
+		<svg {...baseProps(props)}>
+			<path d="M3 5h2v2H3zM5 7h2v2H5zM7 9h2v2H7zM9 7h2v2H9zM11 5h2v2h-2z" />
+		</svg>
+	)
+}
+
+export function PixelChevronUpIcon(props: PixelIconProps) {
+	return (
+		<svg {...baseProps(props)}>
+			<path d="M7 5h2v2H7zM5 7h2v2H5zM9 7h2v2H9zM3 9h2v2H3zM11 9h2v2h-2z" />
+		</svg>
+	)
+}
+
+export function PixelChevronRightIcon(props: PixelIconProps) {
+	return (
+		<svg {...baseProps(props)}>
+			<path d="M5 3h2v2H5zM7 5h2v2H7zM9 7h2v2H9zM7 9h2v2H7zM5 11h2v2H5z" />
+		</svg>
+	)
+}
+
+export function PixelChevronLeftIcon(props: PixelIconProps) {
+	return (
+		<svg {...baseProps(props)}>
+			<path d="M9 3h2v2H9zM7 5h2v2H7zM5 7h2v2H5zM7 9h2v2H7zM9 11h2v2H9z" />
+		</svg>
+	)
+}
+
+export function PixelChevronsUpDownIcon(props: PixelIconProps) {
+	return (
+		<svg {...baseProps(props)}>
+			<path d="M7 2h2v2H7zM5 4h2v2H5zM9 4h2v2H9zM5 10h2v2H5zM9 10h2v2H9zM7 12h2v2H7z" />
+		</svg>
+	)
+}
+
+export function PixelSearchIcon(props: PixelIconProps) {
+	return (
+		<svg {...baseProps(props)}>
+			<path d="M5 2h4v2H5zM3 4h2v2H3zM9 4h2v2H9zM2 6h2v3H2zM10 6h2v3h-2zM3 9h2v2H3zM5 10h4v2H5zM9 9h2v2H9zM11 11h2v2h-2zM12 12h2v2h-2z" />
+		</svg>
+	)
+}
+
+export function PixelArrowRightIcon(props: PixelIconProps) {
+	return (
+		<svg {...baseProps(props)}>
+			<path d="M2 7h9v2H2zM8 4h2v2H8zM10 6h2v2h-2zM12 7h2v2h-2zM10 8h2v2h-2zM8 10h2v2H8z" />
+		</svg>
+	)
+}
+
+export function PixelArrowUpRightIcon(props: PixelIconProps) {
+	return (
+		<svg {...baseProps(props)}>
+			<path d="M6 3h7v2H6zM11 5h2v5h-2zM9 5h2v2H9zM7 7h2v2H7zM5 9h2v2H5zM3 11h2v2H3z" />
+		</svg>
+	)
+}
+
+export function PixelInfoIcon(props: PixelIconProps) {
+	return (
+		<svg {...baseProps(props)}>
+			<path d="M5 2h6v2H5zM3 4h2v2H3zM11 4h2v2h-2zM2 6h2v4H2zM12 6h2v4h-2zM3 10h2v2H3zM11 10h2v2h-2zM5 12h6v2H5zM7 5h2v2H7zM7 8h2v3H7z" />
+		</svg>
+	)
+}
+
+export function PixelAlertIcon(props: PixelIconProps) {
+	return (
+		<svg {...baseProps(props)}>
+			<path d="M7 2h2v2H7zM6 4h2v2H6zM8 4h2v2H8zM5 6h2v2H5zM9 6h2v2H9zM4 8h2v2H4zM10 8h2v2h-2zM3 10h2v2H3zM11 10h2v2h-2zM2 12h12v2H2zM7 6h2v3H7zM7 10h2v1H7z" />
+		</svg>
+	)
+}
+
+export function PixelSparkleIcon(props: PixelIconProps) {
+	return (
+		<svg {...baseProps(props)}>
+			<path d="M7 1h2v4H7zM7 11h2v4H7zM1 7h4v2H1zM11 7h4v2h-4zM5 5h2v2H5zM9 5h2v2H9zM5 9h2v2H5zM9 9h2v2H9zM7 7h2v2H7z" />
+		</svg>
+	)
+}
+
+export function PixelStarIcon(props: PixelIconProps) {
+	return (
+		<svg {...baseProps(props)}>
+			<path d="M7 1h2v3H7zM6 4h4v2H6zM2 6h12v2H2zM4 8h8v2H4zM5 10h6v2H5zM4 12h3v2H4zM9 12h3v2H9z" />
+		</svg>
+	)
+}
+
+export function PixelMenuIcon(props: PixelIconProps) {
+	return (
+		<svg {...baseProps(props)}>
+			<rect height="2" width="12" x="2" y="3" />
+			<rect height="2" width="12" x="2" y="7" />
+			<rect height="2" width="12" x="2" y="11" />
+		</svg>
+	)
+}
+
+export function PixelSlidersIcon(props: PixelIconProps) {
+	return (
+		<svg {...baseProps(props)}>
+			<rect height="2" width="12" x="2" y="4" />
+			<rect height="4" width="3" x="4" y="3" />
+			<rect height="2" width="12" x="2" y="10" />
+			<rect height="4" width="3" x="9" y="9" />
+		</svg>
+	)
+}
+
+export function PixelCopyIcon(props: PixelIconProps) {
+	return (
+		<svg {...baseProps(props)}>
+			<path d="M2 2h8v2H2zM2 4h2v6H2zM4 10h2v2H4zM6 5h8v2H6zM6 7h2v7H6zM12 7h2v7h-2zM6 12h8v2H6z" />
+		</svg>
+	)
+}
+
+export function PixelTrashIcon(props: PixelIconProps) {
+	return (
+		<svg {...baseProps(props)}>
+			<path d="M6 2h4v2H6zM2 4h12v2H2zM4 6h2v7H4zM7 6h2v7H7zM10 6h2v7h-2zM4 12h8v2H4z" />
+		</svg>
+	)
+}
+
+export function PixelDotsHorizontalIcon(props: PixelIconProps) {
+	return (
+		<svg {...baseProps(props)}>
+			<rect height="2" width="2" x="3" y="7" />
+			<rect height="2" width="2" x="7" y="7" />
+			<rect height="2" width="2" x="11" y="7" />
+		</svg>
+	)
+}
+
+export function PixelSunIcon(props: PixelIconProps) {
+	return (
+		<svg {...baseProps(props)}>
+			<path d="M7 1h2v2H7zM7 13h2v2H7zM1 7h2v2H1zM13 7h2v2h-2zM3 3h2v2H3zM11 3h2v2h-2zM3 11h2v2H3zM11 11h2v2h-2zM6 5h4v1H6zM5 6h6v4H5zM6 10h4v1H6z" />
+		</svg>
+	)
+}
+
+export function PixelMoonIcon(props: PixelIconProps) {
+	return (
+		<svg {...baseProps(props)}>
+			<path d="M6 2h4v1H6zM4 3h4v1H4zM3 4h3v1H3zM2 5h3v2H2zM2 7h3v3H2zM3 10h4v1H3zM4 11h7v1H4zM10 10h3v1h-3zM11 9h2v1h-2zM5 12h7v1H5zM6 13h5v1H6z" />
+		</svg>
+	)
+}
+
+export function PixelMonitorIcon(props: PixelIconProps) {
+	return (
+		<svg {...baseProps(props)}>
+			<path d="M2 2h12v1H2zM2 3h1v7H2zM13 3h1v7h-1zM2 10h12v1H2zM7 11h2v2H7zM5 13h6v1H5z" />
+		</svg>
+	)
+}
+
+/* -------------------------------------------------------------------------- */
+/* Platform Pixel Icons (16x16 integer grid, shapeRendering="crispEdges")     */
+/* -------------------------------------------------------------------------- */
+
+export function PixelIosIcon(props: PixelIconProps) {
+	return (
+		<svg {...baseProps(props)}>
+			<path d="M9 1h2v1h-2zM8 2h2v1h-2zM7 3h1v1h-1zM4 4h3v1h-3zM8 4h3v1h-3zM3 5h9v1h-9zM2 6h11v1h-11zM2 7h9v1h-9zM2 8h8v1h-8zM2 9h8v1h-8zM2 10h9v1h-9zM2 11h11v1h-11zM3 12h9v1h-9zM4 13h3v1h-3zM8 13h3v1h-3zM5 14h2v1h-2zM8 14h2v1h-2z" />
+		</svg>
+	)
+}
+
+export function PixelAndroidIcon(props: PixelIconProps) {
+	return (
+		<svg {...baseProps(props)}>
+			<path d="M3 3h1v1h-1zM12 3h1v1h-1zM4 4h1v1h-1zM11 4h1v1h-1zM5 5h6v1h-6zM3 6h10v1h-10zM2 7h12v1h-12zM1 8h14v1h-14zM1 9h3v1h-3zM6 9h4v1h-4zM12 9h3v1h-3zM1 10h3v1h-3zM6 10h4v1h-4zM12 10h3v1h-3zM1 11h14v1h-14zM1 12h14v1h-14z" />
+		</svg>
+	)
+}
+
+export function PixelSwitchIcon(props: PixelIconProps) {
+	return (
+		<svg {...baseProps(props)}>
+			<path d="M2 2h5v1h-5zM9 2h5v1h-5zM1 3h6v1h-6zM9 3h6v1h-6zM1 4h6v1h-6zM9 4h1v1h-1zM14 4h1v1h-1zM1 5h2v1h-2zM5 5h2v1h-2zM9 5h1v1h-1zM14 5h1v1h-1zM1 6h2v1h-2zM5 6h2v1h-2zM9 6h1v1h-1zM14 6h1v1h-1zM1 7h6v1h-6zM9 7h1v1h-1zM14 7h1v1h-1zM1 8h6v1h-6zM9 8h1v1h-1zM11 8h2v1h-2zM14 8h1v1h-1zM1 9h6v1h-6zM9 9h1v1h-1zM11 9h2v1h-2zM14 9h1v1h-1zM1 10h6v1h-6zM9 10h1v1h-1zM14 10h1v1h-1zM1 11h6v1h-6zM9 11h1v1h-1zM14 11h1v1h-1zM1 12h6v1h-6zM9 12h6v1h-6zM2 13h5v1h-5zM9 13h5v1h-5z" />
+		</svg>
+	)
+}
+
+export function PixelSwitch2Icon(props: PixelIconProps) {
+	return (
+		<svg {...baseProps(props)}>
+			<path d="M2 3h2v1h-2zM5 3h2v1h-2zM10 3h4v1h-4zM1 4h3v1h-3zM5 4h3v1h-3zM9 4h2v1h-2zM13 4h2v1h-2zM1 5h1v1h-1zM3 5h1v1h-1zM5 5h1v1h-1zM7 5h1v1h-1zM13 5h2v1h-2zM1 6h3v1h-3zM5 6h1v1h-1zM7 6h1v1h-1zM12 6h2v1h-2zM1 7h3v1h-3zM5 7h1v1h-1zM7 7h1v1h-1zM11 7h2v1h-2zM1 8h3v1h-3zM5 8h1v1h-1zM7 8h1v1h-1zM10 8h2v1h-2zM1 9h3v1h-3zM5 9h1v1h-1zM7 9h1v1h-1zM9 9h2v1h-2zM1 10h3v1h-3zM5 10h3v1h-3zM9 10h6v1h-6zM2 11h2v1h-2zM5 11h2v1h-2z" />
+		</svg>
+	)
+}
+
+export function PixelSteamIcon(props: PixelIconProps) {
+	return (
+		<svg {...baseProps(props)}>
+			<path d="M8 2h5v1h-5zM7 3h7v1h-7zM7 4h2v1h-2zM12 4h2v1h-2zM7 5h2v1h-2zM10 5h1v1h-1zM12 5h2v1h-2zM7 6h2v1h-2zM12 6h2v1h-2zM6 7h8v1h-8zM1 8h2v1h-2zM5 8h6v1h-6zM2 9h8v1h-8zM3 10h3v1h-3zM7 10h2v1h-2zM10 10h2v1h-2zM5 11h2v1h-2zM10 11h2v1h-2zM5 12h2v1h-2zM8 12h1v1h-1zM10 12h2v1h-2zM6 13h5v1h-5z" />
+		</svg>
+	)
+}
+
+export function PixelPsIcon(props: PixelIconProps) {
+	return (
+		<svg {...baseProps(props)}>
+			<path d="M6 1h2v1h-2zM6 2h4v1h-4zM6 3h5v1h-5zM6 4h2v1h-2zM10 4h2v1h-2zM6 5h2v1h-2zM10 5h2v1h-2zM6 6h2v1h-2zM10 6h2v1h-2zM6 7h2v1h-2zM10 7h2v1h-2zM6 8h2v1h-2zM9 8h2v1h-2zM6 9h2v1h-2zM2 10h3v1h-3zM6 10h2v1h-2zM10 10h4v1h-4zM1 11h2v1h-2zM6 11h2v1h-2zM12 11h3v1h-3zM1 12h4v1h-4zM6 12h2v1h-2zM10 12h4v1h-4zM6 13h2v1h-2zM6 14h2v1h-2z" />
+		</svg>
+	)
+}
+
+export function PixelXboxIcon(props: PixelIconProps) {
+	return (
+		<svg {...baseProps(props)}>
+			<path d="M5 1h6v1h-6zM4 2h8v1h-8zM5 3h6v1h-6zM1 4h1v1h-1zM6 4h4v1h-4zM14 4h1v1h-1zM1 5h2v1h-2zM13 5h2v1h-2zM1 6h3v1h-3zM12 6h3v1h-3zM1 7h3v1h-3zM7 7h2v1h-2zM12 7h3v1h-3zM1 8h3v1h-3zM6 8h4v1h-4zM12 8h3v1h-3zM1 9h3v1h-3zM5 9h6v1h-6zM12 9h3v1h-3zM1 10h2v1h-2zM5 10h6v1h-6zM13 10h2v1h-2zM1 11h2v1h-2zM4 11h8v1h-8zM13 11h2v1h-2zM2 12h1v1h-1zM4 12h8v1h-8zM13 12h1v1h-1zM4 13h8v1h-8zM5 14h6v1h-6z" />
+		</svg>
+	)
+}
+
+export function PixelPcIcon(props: PixelIconProps) {
+	return (
+		<svg {...baseProps(props)}>
+			<path d="M2 2h12v1h-12zM2 3h1v1h-1zM13 3h1v1h-1zM2 4h1v1h-1zM5 4h2v1h-2zM13 4h1v1h-1zM2 5h1v1h-1zM5 5h1v1h-1zM13 5h1v1h-1zM2 6h1v1h-1zM13 6h1v1h-1zM2 7h1v1h-1zM13 7h1v1h-1zM2 8h1v1h-1zM13 8h1v1h-1zM2 9h12v1h-12zM2 10h12v1h-12zM6 11h4v1h-4zM4 12h8v1h-8zM3 13h10v1h-10z" />
+		</svg>
+	)
+}
+
+export function PixelMobileJpIcon(props: PixelIconProps) {
+	return (
+		<svg {...baseProps(props)}>
+			<path d="M10 1h2v1h-2zM10 2h2v1h-2zM4 3h8v1h-8zM4 4h1v1h-1zM11 4h1v1h-1zM4 5h1v1h-1zM11 5h1v1h-1zM4 6h1v1h-1zM11 6h1v1h-1zM4 7h8v1h-8zM4 8h8v1h-8zM4 9h1v1h-1zM6 9h1v1h-1zM9 9h1v1h-1zM11 9h1v1h-1zM4 10h8v1h-8zM4 11h1v1h-1zM6 11h1v1h-1zM9 11h1v1h-1zM11 11h1v1h-1zM4 12h8v1h-8zM4 13h8v1h-8zM5 14h6v1h-6z" />
+		</svg>
+	)
+}
+
+export function PixelWebIcon(props: PixelIconProps) {
+	return (
+		<svg {...baseProps(props)}>
+			<path d="M5 2h6v1h-6zM3 3h2v1h-2zM7 3h2v1h-2zM11 3h2v1h-2zM2 4h1v1h-1zM6 4h1v1h-1zM9 4h1v1h-1zM13 4h1v1h-1zM2 5h1v1h-1zM5 5h1v1h-1zM10 5h1v1h-1zM13 5h1v1h-1zM2 6h12v1h-12zM2 7h1v1h-1zM5 7h1v1h-1zM10 7h1v1h-1zM13 7h1v1h-1zM2 8h1v1h-1zM5 8h1v1h-1zM10 8h1v1h-1zM13 8h1v1h-1zM2 9h12v1h-12zM2 10h1v1h-1zM5 10h1v1h-1zM10 10h1v1h-1zM13 10h1v1h-1zM2 11h1v1h-1zM6 11h1v1h-1zM9 11h1v1h-1zM13 11h1v1h-1zM3 12h2v1h-2zM7 12h2v1h-2zM11 12h2v1h-2zM5 13h6v1h-6z" />
+		</svg>
+	)
+}
+
+export type PlatformIconKey
+	= | 'android'
+		| 'ios'
+		| 'mobile-jp'
+		| 'pc'
+		| 'ps4'
+		| 'steam'
+		| 'switch2'
+		| 'switch'
+		| 'web'
+		| 'xbox'
+
+export interface PlatformIconProps extends PixelIconProps {
+	platform: PlatformIconKey
+	tone?: 'brand' | 'current'
+}
+
+export const PLATFORM_BRAND_COLORS: Record<PlatformIconKey, string> = {
+	'android': '#34A853',
+	'ios': '#3A3532',
+	'mobile-jp': '#C26D1F',
+	'pc': '#4B5D73',
+	'ps4': '#0055C4',
+	'steam': '#1F3A52',
+	'switch': '#E60012',
+	'switch2': '#E60012',
+	'web': '#0284C7',
+	'xbox': '#107C10',
+}
+
+const PLATFORM_BRAND_COLOR_VARS: Record<PlatformIconKey, string> = {
+	'android': 'var(--kairo-platform-android, #34A853)',
+	'ios': 'var(--kairo-platform-ios, #3A3532)',
+	'mobile-jp': 'var(--kairo-platform-mobile-jp, #C26D1F)',
+	'pc': 'var(--kairo-platform-pc, #4B5D73)',
+	'ps4': 'var(--kairo-platform-ps4, #0055C4)',
+	'steam': 'var(--kairo-platform-steam, #1F3A52)',
+	'switch': 'var(--kairo-platform-switch, #E60012)',
+	'switch2': 'var(--kairo-platform-switch2, #E60012)',
+	'web': 'var(--kairo-platform-web, #0284C7)',
+	'xbox': 'var(--kairo-platform-xbox, #107C10)',
+}
+
+const PLATFORM_ICON_MAP = {
+	'android': PixelAndroidIcon,
+	'ios': PixelIosIcon,
+	'mobile-jp': PixelMobileJpIcon,
+	'pc': PixelPcIcon,
+	'ps4': PixelPsIcon,
+	'steam': PixelSteamIcon,
+	'switch': PixelSwitchIcon,
+	'switch2': PixelSwitch2Icon,
+	'web': PixelWebIcon,
+	'xbox': PixelXboxIcon,
+} as const
+
+export function PlatformIcon({ platform, style, tone = 'brand', ...props }: PlatformIconProps) {
+	const Icon = PLATFORM_ICON_MAP[platform]
+	const resolvedStyle = tone === 'brand'
+		? { color: PLATFORM_BRAND_COLOR_VARS[platform], ...style }
+		: style
+	return <Icon style={resolvedStyle} {...props} />
+}

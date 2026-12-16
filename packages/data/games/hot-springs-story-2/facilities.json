@@ -1,0 +1,1466 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "hot-springs-story-2",
+	"type": "facility",
+	"columns": {
+		"size": {
+			"label": "占地"
+		},
+		"buildPrice": {
+			"label": "基础造价",
+			"suffix": "日元"
+		},
+		"upkeep": {
+			"label": "维护费",
+			"suffix": "日元"
+		},
+		"quality": {
+			"label": "品质"
+		},
+		"scenery": {
+			"label": "景观"
+		},
+		"charge": {
+			"label": "收费（初始 → 上限，估算）"
+		},
+		"affinity": {
+			"label": "初始契合度（估算，仅列有值项）"
+		},
+		"merchant": {
+			"label": "商人价格（日元，估算）"
+		}
+	},
+	"items": [
+		{
+			"id": "tatami",
+			"names": {
+				"zh-Hans": "和式客房",
+				"zh-Hant": "和室",
+				"ja": "和室",
+				"en": "Tatami Room"
+			},
+			"category": "设施",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 65 行",
+			"stats": {
+				"buildPrice": 4000,
+				"upkeep": 500,
+				"quality": 18,
+				"scenery": 4,
+				"size": "2×2",
+				"charge": "¥4,000 → ¥7,200",
+				"affinity": "年轻男性 2 · 年轻女性 2 · 中年男性 2 · 中年女性 2 · 老年男性 4 · 老年女性 4 · 团体 2"
+			},
+			"sourceVersion": "Switch 版 v8（更新 524288）"
+		},
+		{
+			"id": "western",
+			"names": {
+				"zh-Hans": "西式客房",
+				"ja": "洋室",
+				"zh-Hant": "西式房間",
+				"en": "Western Room"
+			},
+			"otherNames": [
+				{
+					"name": "洋室",
+					"note": "原译名"
+				}
+			],
+			"category": "设施",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 66 行",
+			"stats": {
+				"buildPrice": 4000,
+				"upkeep": 500,
+				"quality": 18,
+				"scenery": 4,
+				"size": "2×2",
+				"charge": "¥4,000 → ¥7,200",
+				"affinity": "年轻男性 4 · 年轻女性 4 · 中年男性 2 · 中年女性 2 · 老年男性 1 · 老年女性 1 · 团体 2"
+			},
+			"sourceVersion": "Switch 版 v8（更新 524288）"
+		},
+		{
+			"id": "restroom",
+			"names": {
+				"zh-Hans": "洗手间",
+				"ja": "トイレ",
+				"zh-Hant": "廁所",
+				"en": "Restroom"
+			},
+			"category": "设施",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 67 行",
+			"stats": {
+				"buildPrice": 15000,
+				"upkeep": 500,
+				"quality": 7,
+				"scenery": 3,
+				"size": "2×2",
+				"charge": "2 → 16"
+			},
+			"sourceVersion": "Switch 版 v8（更新 524288）"
+		},
+		{
+			"id": "theater",
+			"names": {
+				"zh-Hans": "放映室",
+				"ja": "シアタールーム",
+				"zh-Hant": "視聽室",
+				"en": "Home Theater"
+			},
+			"category": "设施",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 91 行",
+			"stats": {
+				"buildPrice": 120000,
+				"upkeep": 500,
+				"quality": 28,
+				"scenery": 3,
+				"size": "2×2",
+				"charge": "24 → 82",
+				"affinity": "年轻男性 6 · 年轻女性 6 · 中年男性 4 · 中年女性 2 · 老年男性 2 · 老年女性 2 · 团体 2"
+			},
+			"sourceVersion": "Switch 版 v8（更新 524288）"
+		},
+		{
+			"id": "stage",
+			"names": {
+				"zh-Hans": "剧场",
+				"ja": "演芸場",
+				"zh-Hant": "戲劇廳",
+				"en": "Auditorium"
+			},
+			"otherNames": [
+				{
+					"name": "演艺场",
+					"note": "原译名"
+				}
+			],
+			"category": "设施",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 92 行",
+			"stats": {
+				"buildPrice": 180000,
+				"upkeep": 2000,
+				"quality": 48,
+				"scenery": 9,
+				"size": "4×4",
+				"charge": "¥3,200 → ¥9,600",
+				"affinity": "年轻男性 2 · 年轻女性 3 · 中年男性 3 · 中年女性 4 · 老年男性 4 · 老年女性 5 · 团体 6"
+			},
+			"sourceVersion": "Switch 版 v8（更新 524288）"
+		},
+		{
+			"id": "pachinko",
+			"names": {
+				"zh-Hans": "游艺机",
+				"ja": "パチンコ台",
+				"zh-Hant": "彈珠台",
+				"en": "Pachinko Mchn"
+			},
+			"otherNames": [
+				{
+					"name": "弹珠机",
+					"note": "原译名"
+				}
+			],
+			"category": "店铺",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 95 行",
+			"stats": {
+				"buildPrice": 40000,
+				"upkeep": 500,
+				"quality": 4,
+				"scenery": 3,
+				"size": "2×2",
+				"charge": "¥3,200 → ¥9,600",
+				"affinity": "年轻男性 6 · 年轻女性 2 · 中年男性 6 · 中年女性 4 · 老年男性 4 · 老年女性 2 · 团体 2"
+			},
+			"sourceVersion": "Switch 版 v8（更新 524288）"
+		},
+		{
+			"id": "arcade",
+			"names": {
+				"zh-Hans": "游戏室",
+				"ja": "ゲームルーム",
+				"zh-Hant": "遊戲室",
+				"en": "Arcade"
+			},
+			"category": "店铺",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 96 行",
+			"stats": {
+				"buildPrice": 82000,
+				"upkeep": 500,
+				"quality": 21,
+				"scenery": 3,
+				"size": "2×2",
+				"charge": "¥2,500 → ¥7,500"
+			},
+			"sourceVersion": "Switch 版 v8（更新 524288）"
+		},
+		{
+			"id": "karaoke",
+			"names": {
+				"zh-Hans": "歌厅",
+				"ja": "カラオケルーム",
+				"zh-Hant": "卡拉OK室",
+				"en": "Karaoke Room"
+			},
+			"otherNames": [
+				{
+					"name": "卡拉OK房",
+					"note": "原译名"
+				}
+			],
+			"category": "店铺",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 97 行",
+			"stats": {
+				"buildPrice": 110000,
+				"upkeep": 500,
+				"quality": 31,
+				"scenery": 5,
+				"size": "2×2",
+				"charge": "¥3,000 → ¥9,000",
+				"affinity": "年轻男性 4 · 年轻女性 4 · 中年男性 4 · 中年女性 4 · 老年男性 2 · 老年女性 2 · 团体 6"
+			},
+			"sourceVersion": "Switch 版 v8（更新 524288）"
+		},
+		{
+			"id": "bowling",
+			"names": {
+				"zh-Hans": "保龄球场",
+				"ja": "ボウリング場",
+				"zh-Hant": "保齡球場",
+				"en": "Bowling Alley"
+			},
+			"category": "店铺",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 103 行",
+			"stats": {
+				"buildPrice": 240000,
+				"upkeep": 2000,
+				"quality": 45,
+				"scenery": 6,
+				"size": "3×5",
+				"charge": "¥4,200 → ¥12,600",
+				"affinity": "年轻男性 6 · 年轻女性 6 · 中年男性 4 · 中年女性 4 · 老年男性 1 · 老年女性 1 · 团体 6"
+			},
+			"sourceVersion": "Switch 版 v8（更新 524288）"
+		},
+		{
+			"id": "rest",
+			"names": {
+				"zh-Hans": "休息处",
+				"ja": "休憩処",
+				"zh-Hant": "休息處",
+				"en": "Rest Stop"
+			},
+			"category": "设施",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 81 行",
+			"stats": {
+				"buildPrice": 5000,
+				"upkeep": 500,
+				"quality": 12,
+				"scenery": 1,
+				"size": "2×2",
+				"charge": "¥600 → ¥1,800",
+				"affinity": "年轻男性 2 · 年轻女性 2 · 中年男性 4 · 中年女性 2 · 老年男性 3 · 老年女性 3 · 团体 2",
+				"merchant": 80000
+			},
+			"sourceVersion": "Switch 版 v8（更新 524288）"
+		},
+		{
+			"id": "linen",
+			"names": {
+				"zh-Hans": "储藏室",
+				"ja": "リネン室",
+				"zh-Hant": "寢具室",
+				"en": "Linen Room"
+			},
+			"otherNames": [
+				{
+					"name": "布草间",
+					"note": "原译名"
+				}
+			],
+			"category": "设施",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 126 行",
+			"stats": {
+				"buildPrice": 20000,
+				"upkeep": 250,
+				"size": "2×2"
+			},
+			"sourceVersion": "Switch 版 v8（更新 524288）"
+		},
+		{
+			"id": "salon",
+			"names": {
+				"zh-Hans": "美容房",
+				"zh-Hant": "美容室",
+				"ja": "エステルーム",
+				"en": "Salon"
+			},
+			"category": "店铺",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 69 行",
+			"stats": {
+				"buildPrice": 30000,
+				"upkeep": 1000,
+				"quality": 26,
+				"scenery": 7,
+				"size": "2×2",
+				"charge": "¥3,200 → ¥9,600"
+			},
+			"sourceVersion": "Switch 版 v8（更新 524288）"
+		},
+		{
+			"id": "yoga",
+			"names": {
+				"zh-Hans": "瑜伽房",
+				"ja": "ヨガルーム",
+				"zh-Hant": "瑜珈室",
+				"en": "Yoga Studio"
+			},
+			"otherNames": [
+				{
+					"name": "瑜伽室",
+					"note": "原译名"
+				}
+			],
+			"category": "设施",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 70 行",
+			"stats": {
+				"buildPrice": 50000,
+				"upkeep": 500,
+				"quality": 36,
+				"scenery": 4,
+				"size": "3×2",
+				"charge": "¥2,600 → ¥7,800",
+				"affinity": "年轻男性 3 · 年轻女性 6 · 中年男性 1 · 中年女性 4 · 老年男性 1 · 老年女性 2 · 团体 2"
+			},
+			"sourceVersion": "Switch 版 v8（更新 524288）"
+		},
+		{
+			"id": "gym",
+			"names": {
+				"zh-Hans": "健身房",
+				"zh-Hant": "健身房",
+				"ja": "フィットネスルーム",
+				"en": "Sports Gym"
+			},
+			"category": "店铺",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 99 行",
+			"stats": {
+				"buildPrice": 90000,
+				"upkeep": 500,
+				"quality": 24,
+				"scenery": 5,
+				"size": "2×2",
+				"charge": "¥2,700 → ¥8,100",
+				"affinity": "年轻男性 4 · 年轻女性 6 · 中年男性 2 · 中年女性 4 · 老年男性 1 · 老年女性 2 · 团体 4"
+			},
+			"sourceVersion": "Switch 版 v8（更新 524288）"
+		},
+		{
+			"id": "lounge",
+			"names": {
+				"zh-Hans": "大堂",
+				"ja": "ラウンジ",
+				"zh-Hant": "交誼廳",
+				"en": "Lounge"
+			},
+			"otherNames": [
+				{
+					"name": "大堂休息区",
+					"note": "原译名"
+				}
+			],
+			"category": "设施",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 71 行",
+			"stats": {
+				"buildPrice": 300000,
+				"upkeep": 1000,
+				"quality": 38,
+				"scenery": 13,
+				"size": "5×5",
+				"charge": "30 → 100",
+				"affinity": "年轻男性 2 · 年轻女性 2 · 中年男性 2 · 中年女性 2 · 老年男性 2 · 老年女性 2 · 团体 6"
+			},
+			"sourceVersion": "Switch 版 v8（更新 524288）"
+		},
+		{
+			"id": "computer",
+			"names": {
+				"zh-Hans": "网吧",
+				"ja": "パソコンルーム",
+				"zh-Hant": "電腦室",
+				"en": "Computer Room"
+			},
+			"otherNames": [
+				{
+					"name": "电脑室",
+					"note": "原译名"
+				}
+			],
+			"category": "设施",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 82 行",
+			"stats": {
+				"buildPrice": 18000,
+				"upkeep": 500,
+				"quality": 7,
+				"scenery": 1,
+				"size": "2×2",
+				"charge": "4 → 22",
+				"merchant": 150000
+			},
+			"sourceVersion": "Switch 版 v8（更新 524288）"
+		},
+		{
+			"id": "gallery",
+			"names": {
+				"zh-Hans": "画廊",
+				"ja": "ギャラリー",
+				"zh-Hant": "藝廊",
+				"en": "Gallery"
+			},
+			"category": "设施",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 83 行",
+			"stats": {
+				"buildPrice": 70000,
+				"upkeep": 500,
+				"quality": 14,
+				"scenery": 5,
+				"size": "2×2",
+				"charge": "8 → 34",
+				"affinity": "年轻男性 2 · 年轻女性 2 · 中年男性 2 · 中年女性 2 · 老年男性 4 · 老年女性 4 · 团体 4",
+				"merchant": 300000
+			},
+			"sourceVersion": "Switch 版 v8（更新 524288）"
+		},
+		{
+			"id": "capsule",
+			"names": {
+				"zh-Hans": "扭蛋机",
+				"ja": "カプセルトイ",
+				"zh-Hant": "轉蛋機",
+				"en": "Gumball Machine"
+			},
+			"category": "设施",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 93 行",
+			"stats": {
+				"buildPrice": 8000,
+				"upkeep": 500,
+				"quality": 10,
+				"scenery": 1,
+				"size": "2×2",
+				"charge": "¥1,000 → ¥3,000",
+				"affinity": "年轻男性 3 · 年轻女性 3 · 中年男性 3 · 中年女性 1 · 老年男性 1 · 老年女性 1 · 团体 2",
+				"merchant": 60000
+			},
+			"sourceVersion": "Switch 版 v8（更新 524288）"
+		},
+		{
+			"id": "restaurant",
+			"names": {
+				"zh-Hans": "食堂",
+				"zh-Hant": "食堂",
+				"ja": "食堂",
+				"en": "Restaurant"
+			},
+			"category": "店铺",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 72 行",
+			"stats": {
+				"buildPrice": 20000,
+				"upkeep": 500,
+				"quality": 14,
+				"scenery": 3,
+				"size": "2×2",
+				"charge": "¥1,000 → ¥3,000",
+				"affinity": "年轻男性 2 · 年轻女性 2 · 中年男性 3 · 中年女性 3 · 老年男性 3 · 老年女性 3 · 团体 2"
+			},
+			"sourceVersion": "Switch 版 v8（更新 524288）"
+		},
+		{
+			"id": "ramen",
+			"names": {
+				"zh-Hans": "拉面店",
+				"ja": "ラーメン屋",
+				"zh-Hant": "拉麵店",
+				"en": "Ramen Stall"
+			},
+			"category": "店铺",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 73 行",
+			"stats": {
+				"buildPrice": 40000,
+				"upkeep": 1000,
+				"quality": 24,
+				"scenery": 1,
+				"size": "2×2",
+				"charge": "¥1,500 → ¥4,500",
+				"affinity": "年轻男性 6 · 年轻女性 2 · 中年男性 4 · 中年女性 1 · 老年男性 2 · 老年女性 1 · 团体 2"
+			},
+			"sourceVersion": "Switch 版 v8（更新 524288）"
+		},
+		{
+			"id": "western-restaurant",
+			"names": {
+				"zh-Hans": "餐厅",
+				"ja": "レストラン",
+				"zh-Hant": "餐廳",
+				"en": "Modern Restaurant"
+			},
+			"otherNames": [
+				{
+					"name": "西餐厅",
+					"note": "原译名"
+				}
+			],
+			"category": "店铺",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 75 行",
+			"stats": {
+				"buildPrice": 110000,
+				"upkeep": 2000,
+				"quality": 43,
+				"scenery": 12,
+				"size": "3×3",
+				"charge": "¥3,600 → ¥10,800",
+				"affinity": "年轻男性 4 · 年轻女性 6 · 中年男性 2 · 中年女性 4 · 老年男性 2 · 老年女性 2 · 团体 2"
+			},
+			"sourceVersion": "Switch 版 v8（更新 524288）"
+		},
+		{
+			"id": "bar",
+			"names": {
+				"zh-Hans": "咖啡厅",
+				"zh-Hant": "酒吧",
+				"ja": "バー",
+				"en": "Cafe"
+			},
+			"category": "店铺",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 79 行",
+			"stats": {
+				"buildPrice": 70000,
+				"upkeep": 1000,
+				"quality": 36,
+				"scenery": 8,
+				"size": "2×2",
+				"charge": "¥2,800 → ¥8,400",
+				"affinity": "年轻男性 6 · 年轻女性 6 · 中年男性 6 · 中年女性 6 · 老年男性 1 · 老年女性 1 · 团体 2"
+			},
+			"sourceVersion": "Switch 版 v8（更新 524288）"
+		},
+		{
+			"id": "cafe",
+			"names": {
+				"zh-Hans": "咖啡室",
+				"ja": "喫茶室",
+				"zh-Hant": "咖啡店",
+				"en": "Coffee Shop"
+			},
+			"otherNames": [
+				{
+					"name": "咖啡厅",
+					"note": "原译名"
+				}
+			],
+			"category": "店铺",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 77 行",
+			"stats": {
+				"buildPrice": 40000,
+				"upkeep": 1000,
+				"quality": 20,
+				"scenery": 5,
+				"size": "2×2",
+				"charge": "¥1,000 → ¥3,000",
+				"affinity": "年轻男性 3 · 年轻女性 2 · 中年男性 6 · 中年女性 4 · 老年男性 4 · 老年女性 2 · 团体 2",
+				"merchant": 150000
+			},
+			"sourceVersion": "Switch 版 v8（更新 524288）"
+		},
+		{
+			"id": "tea",
+			"names": {
+				"zh-Hans": "茶室",
+				"zh-Hant": "茶室",
+				"ja": "茶室",
+				"en": "Tea Room"
+			},
+			"category": "设施",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 84 行",
+			"stats": {
+				"buildPrice": 35000,
+				"upkeep": 1000,
+				"quality": 19,
+				"scenery": 8,
+				"size": "2×2",
+				"charge": "¥1,600 → ¥4,800",
+				"affinity": "年轻男性 1 · 年轻女性 1 · 中年男性 2 · 中年女性 2 · 老年男性 6 · 老年女性 6 · 团体 2"
+			},
+			"sourceVersion": "Switch 版 v8（更新 524288）"
+		},
+		{
+			"id": "reading",
+			"names": {
+				"zh-Hans": "读书室",
+				"ja": "読書室",
+				"zh-Hant": "讀書室",
+				"en": "Reading Room"
+			},
+			"otherNames": [
+				{
+					"name": "阅览室",
+					"note": "原译名"
+				}
+			],
+			"category": "设施",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 85 行",
+			"stats": {
+				"buildPrice": 50000,
+				"upkeep": 500,
+				"quality": 16,
+				"scenery": 4,
+				"size": "2×2",
+				"charge": "10 → 40",
+				"affinity": "年轻男性 2 · 年轻女性 2 · 中年男性 3 · 中年女性 2 · 老年男性 4 · 老年女性 2 · 团体 2"
+			},
+			"sourceVersion": "Switch 版 v8（更新 524288）"
+		},
+		{
+			"id": "fortune",
+			"names": {
+				"zh-Hans": "占卜屋",
+				"ja": "占い部屋",
+				"zh-Hant": "算命屋",
+				"en": "Fortuneteller"
+			},
+			"otherNames": [
+				{
+					"name": "占卜室",
+					"note": "原译名"
+				}
+			],
+			"category": "店铺",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 86 行",
+			"stats": {
+				"buildPrice": 42000,
+				"upkeep": 1000,
+				"quality": 28,
+				"scenery": 6,
+				"size": "2×2",
+				"charge": "¥2,000 → ¥6,000",
+				"affinity": "年轻男性 2 · 年轻女性 6 · 中年男性 2 · 中年女性 4 · 老年男性 2 · 老年女性 2 · 团体 4"
+			},
+			"sourceVersion": "Switch 版 v8（更新 524288）"
+		},
+		{
+			"id": "shop",
+			"names": {
+				"zh-Hans": "小卖部",
+				"ja": "売店",
+				"zh-Hant": "商店",
+				"en": "Souvenir Stnd"
+			},
+			"category": "店铺",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 80 行",
+			"stats": {
+				"buildPrice": 24000,
+				"upkeep": 1000,
+				"quality": 12,
+				"scenery": 3,
+				"size": "2×3",
+				"charge": "¥2,600 → ¥7,800",
+				"affinity": "年轻男性 2 · 年轻女性 3 · 中年男性 2 · 中年女性 3 · 老年男性 2 · 老年女性 3 · 团体 3"
+			},
+			"sourceVersion": "Switch 版 v8（更新 524288）"
+		},
+		{
+			"id": "sushi",
+			"names": {
+				"zh-Hans": "寿司店",
+				"ja": "寿司屋",
+				"zh-Hant": "壽司店",
+				"en": "Sushi Restaurant"
+			},
+			"category": "店铺",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 74 行",
+			"stats": {
+				"buildPrice": 75000,
+				"upkeep": 1000,
+				"quality": 28,
+				"scenery": 5,
+				"size": "2×2",
+				"charge": "¥2,200 → ¥6,600",
+				"affinity": "年轻男性 2 · 年轻女性 2 · 中年男性 6 · 中年女性 4 · 老年男性 3 · 老年女性 2 · 团体 2"
+			},
+			"sourceVersion": "Switch 版 v8（更新 524288）"
+		},
+		{
+			"id": "natural-spring",
+			"names": {
+				"zh-Hans": "温泉",
+				"ja": "温泉",
+				"zh-Hant": "溫泉",
+				"en": "Hot Spring Bath"
+			},
+			"category": "设施",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip_area.txt 第 2 行",
+			"stats": {
+				"buildPrice": 25000,
+				"upkeep": 750,
+				"quality": 20,
+				"scenery": 10,
+				"charge": "¥5 → ¥25"
+			},
+			"sourceVersion": "Switch 版 v8（更新 524288）"
+		},
+		{
+			"id": "sweets",
+			"names": {
+				"zh-Hans": "甜品店",
+				"zh-Hant": "甜品店",
+				"ja": "甘味処",
+				"en": "Candy Store"
+			},
+			"category": "店铺",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 78 行",
+			"stats": {
+				"buildPrice": 55000,
+				"upkeep": 1000,
+				"quality": 30,
+				"scenery": 6,
+				"size": "2×2",
+				"charge": "¥1,500 → ¥4,500",
+				"affinity": "年轻男性 4 · 年轻女性 6 · 中年男性 2 · 中年女性 4 · 老年男性 2 · 老年女性 4 · 团体 2"
+			},
+			"sourceVersion": "Switch 版 v8（更新 524288）"
+		},
+		{
+			"id": "pottery",
+			"names": {
+				"zh-Hans": "陶艺坊",
+				"ja": "陶工房",
+				"zh-Hant": "陶藝工房",
+				"en": "Ceramics Workshop"
+			},
+			"otherNames": [
+				{
+					"name": "陶艺工坊",
+					"note": "原译名"
+				}
+			],
+			"category": "设施",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 89 行",
+			"stats": {
+				"buildPrice": 86000,
+				"upkeep": 500,
+				"quality": 24,
+				"scenery": 5,
+				"size": "2×2",
+				"charge": "18 → 64",
+				"affinity": "年轻男性 2 · 年轻女性 2 · 中年男性 6 · 中年女性 4 · 老年男性 3 · 老年女性 4 · 团体 2"
+			},
+			"sourceVersion": "Switch 版 v8（更新 524288）"
+		},
+		{
+			"id": "flowers",
+			"names": {
+				"zh-Hans": "花道教室",
+				"zh-Hant": "花道教室",
+				"ja": "華道教室",
+				"en": "Flower Workshop"
+			},
+			"category": "设施",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 90 行",
+			"stats": {
+				"buildPrice": 72000,
+				"upkeep": 1000,
+				"quality": 36,
+				"scenery": 9,
+				"size": "2×2",
+				"charge": "¥2,600 → ¥7,800"
+			},
+			"sourceVersion": "Switch 版 v8（更新 524288）"
+		},
+		{
+			"id": "atm",
+			"names": {
+				"zh-Hans": "自动取款机",
+				"ja": "ATM",
+				"zh-Hant": "提款機",
+				"en": "ATM"
+			},
+			"category": "设施",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 127 行",
+			"stats": {
+				"buildPrice": 10000,
+				"upkeep": 2000,
+				"size": "2×2"
+			},
+			"sourceVersion": "Switch 版 v8（更新 524288）"
+		},
+		{
+			"id": "boutique",
+			"names": {
+				"zh-Hans": "时装店",
+				"ja": "ブティック",
+				"zh-Hant": "精品店",
+				"en": "Boutique"
+			},
+			"otherNames": [
+				{
+					"name": "精品服装店",
+					"note": "原译名"
+				}
+			],
+			"category": "店铺",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 88 行",
+			"stats": {
+				"buildPrice": 60000,
+				"upkeep": 1000,
+				"quality": 21,
+				"scenery": 8,
+				"size": "3×2",
+				"charge": "¥4,200 → ¥12,600",
+				"affinity": "年轻男性 2 · 年轻女性 4 · 中年男性 2 · 中年女性 6 · 老年男性 2 · 老年女性 3 · 团体 2"
+			},
+			"sourceVersion": "Switch 版 v8（更新 524288）"
+		},
+		{
+			"id": "pinball",
+			"names": {
+				"zh-Hans": "弹珠机",
+				"ja": "スマートボール",
+				"zh-Hant": "SMART BALL",
+				"en": "Pinball Machine"
+			},
+			"otherNames": [
+				{
+					"name": "弹球机",
+					"note": "原译名"
+				}
+			],
+			"category": "店铺",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 94 行",
+			"stats": {
+				"buildPrice": 18000,
+				"upkeep": 1000,
+				"quality": 18,
+				"scenery": 4,
+				"size": "2×2",
+				"charge": "¥1,600 → ¥4,800",
+				"affinity": "年轻男性 2 · 年轻女性 2 · 中年男性 4 · 中年女性 2 · 老年男性 6 · 老年女性 4 · 团体 2",
+				"merchant": 120000
+			},
+			"sourceVersion": "Switch 版 v8（更新 524288）"
+		},
+		{
+			"id": "shooting",
+			"names": {
+				"zh-Hans": "射击店",
+				"ja": "射的屋",
+				"zh-Hant": "打靶攤",
+				"en": "Pop Gun Gallery"
+			},
+			"otherNames": [
+				{
+					"name": "射击摊",
+					"note": "原译名"
+				}
+			],
+			"category": "店铺",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 98 行",
+			"stats": {
+				"buildPrice": 65000,
+				"upkeep": 1000,
+				"quality": 28,
+				"scenery": 8,
+				"size": "2×3",
+				"charge": "¥3,200 → ¥9,600",
+				"affinity": "年轻男性 4 · 年轻女性 3 · 中年男性 3 · 中年女性 2 · 老年男性 2 · 老年女性 2 · 团体 2"
+			},
+			"sourceVersion": "Switch 版 v8（更新 524288）"
+		},
+		{
+			"id": "archery",
+			"names": {
+				"zh-Hans": "弓箭店",
+				"ja": "大弓屋",
+				"zh-Hant": "射箭場",
+				"en": "Archery Range"
+			},
+			"otherNames": [
+				{
+					"name": "射箭摊",
+					"note": "原译名"
+				}
+			],
+			"category": "店铺",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 100 行",
+			"stats": {
+				"buildPrice": 80000,
+				"upkeep": 1000,
+				"quality": 28,
+				"scenery": 9,
+				"size": "2×3",
+				"charge": "¥3,200 → ¥9,600",
+				"affinity": "年轻男性 3 · 年轻女性 4 · 中年男性 2 · 中年女性 3 · 老年男性 1 · 老年女性 1 · 团体 2"
+			},
+			"sourceVersion": "Switch 版 v8（更新 524288）"
+		},
+		{
+			"id": "drum",
+			"names": {
+				"zh-Hans": "铁桶温泉",
+				"ja": "ドラム缶風呂",
+				"zh-Hant": "鐵桶溫泉",
+				"en": "Drum Bath"
+			},
+			"otherNames": [
+				{
+					"name": "铁桶浴",
+					"note": "原译名"
+				}
+			],
+			"category": "室外",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 104 行",
+			"stats": {
+				"buildPrice": 6000,
+				"upkeep": 200,
+				"quality": 14,
+				"scenery": 9,
+				"size": "1×1",
+				"charge": "2 → 16"
+			},
+			"sourceVersion": "Switch 版 v8（更新 524288）"
+		},
+		{
+			"id": "pot",
+			"names": {
+				"zh-Hans": "瓦缸温泉",
+				"ja": "つぼ湯",
+				"zh-Hant": "甕浴溫泉",
+				"en": "Cauldron Bath"
+			},
+			"otherNames": [
+				{
+					"name": "陶缸浴",
+					"note": "原译名"
+				}
+			],
+			"category": "室外",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 107 行",
+			"stats": {
+				"buildPrice": 25000,
+				"upkeep": 200,
+				"quality": 19,
+				"scenery": 11,
+				"size": "2×2",
+				"charge": "5 → 25",
+				"affinity": "年轻男性 2 · 年轻女性 2 · 中年男性 4 · 中年女性 3 · 老年男性 3 · 老年女性 2 · 团体 2"
+			},
+			"sourceVersion": "Switch 版 v8（更新 524288）"
+		},
+		{
+			"id": "seat",
+			"names": {
+				"zh-Hans": "流泉座椅",
+				"ja": "腰掛け湯",
+				"zh-Hant": "坐式溫泉",
+				"en": "Sit-Down Bath"
+			},
+			"otherNames": [
+				{
+					"name": "坐浴池",
+					"note": "原译名"
+				}
+			],
+			"category": "室外",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 106 行",
+			"stats": {
+				"buildPrice": 16000,
+				"upkeep": 200,
+				"quality": 16,
+				"scenery": 5,
+				"size": "2×2",
+				"charge": "4 → 22",
+				"affinity": "年轻男性 2 · 年轻女性 2 · 中年男性 3 · 中年女性 3 · 老年男性 4 · 老年女性 4 · 团体 2",
+				"merchant": 250000
+			},
+			"sourceVersion": "Switch 版 v8（更新 524288）"
+		},
+		{
+			"id": "bed",
+			"names": {
+				"zh-Hans": "横卧温泉",
+				"ja": "寝転び湯",
+				"zh-Hant": "仰躺式溫泉",
+				"en": "Lie-Down Bath"
+			},
+			"otherNames": [
+				{
+					"name": "躺浴池",
+					"note": "原译名"
+				}
+			],
+			"category": "室外",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 108 行",
+			"stats": {
+				"buildPrice": 36000,
+				"upkeep": 200,
+				"quality": 19,
+				"scenery": 7,
+				"size": "3×2",
+				"charge": "6 → 28",
+				"affinity": "年轻男性 4 · 年轻女性 3 · 中年男性 3 · 中年女性 2 · 老年男性 2 · 老年女性 1 · 团体 2"
+			},
+			"sourceVersion": "Switch 版 v8（更新 524288）"
+		},
+		{
+			"id": "sauna",
+			"names": {
+				"zh-Hans": "桑拿",
+				"ja": "サウナ",
+				"zh-Hant": "三溫暖",
+				"en": "Sauna"
+			},
+			"otherNames": [
+				{
+					"name": "桑拿房",
+					"note": "原译名"
+				}
+			],
+			"category": "室外",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 111 行",
+			"stats": {
+				"buildPrice": 100000,
+				"upkeep": 200,
+				"quality": 31,
+				"scenery": 5,
+				"size": "3×3",
+				"charge": "10 → 40"
+			},
+			"sourceVersion": "Switch 版 v8（更新 524288）"
+		},
+		{
+			"id": "cold",
+			"names": {
+				"zh-Hans": "冷水浴",
+				"ja": "水風呂",
+				"zh-Hant": "冷水池",
+				"en": "Cool Bath"
+			},
+			"otherNames": [
+				{
+					"name": "冷水浴池",
+					"note": "原译名"
+				}
+			],
+			"category": "室外",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 110 行",
+			"stats": {
+				"buildPrice": 25000,
+				"upkeep": 200,
+				"quality": 16,
+				"scenery": 3,
+				"size": "2×2",
+				"charge": "5 → 25"
+			},
+			"sourceVersion": "Switch 版 v8（更新 524288）"
+		},
+		{
+			"id": "vending-machine",
+			"names": {
+				"zh-Hans": "自动贩卖机",
+				"ja": "自販機",
+				"en": "Vending Machine",
+				"zh-Hant": "自動販賣機"
+			},
+			"category": "室外",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 114 行",
+			"stats": {
+				"buildPrice": 5000,
+				"upkeep": 200,
+				"quality": 4,
+				"scenery": 1,
+				"size": "1×1",
+				"charge": "¥600 → ¥1,800",
+				"affinity": "年轻男性 4 · 年轻女性 4 · 中年男性 3 · 中年女性 3 · 老年男性 2 · 老年女性 2 · 团体 2",
+				"merchant": 80000
+			},
+			"sourceVersion": "Switch 版 v8（更新 524288）"
+		},
+		{
+			"id": "food-machine",
+			"names": {
+				"zh-Hans": "自动食品机",
+				"zh-Hant": "自動食品機",
+				"ja": "自動食品機",
+				"en": "Food Vending Machine"
+			},
+			"otherNames": [
+				{
+					"name": "食品贩卖机",
+					"note": "原译名"
+				}
+			],
+			"category": "室外",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 115 行",
+			"stats": {
+				"buildPrice": 8000,
+				"upkeep": 400,
+				"quality": 12,
+				"scenery": 3,
+				"size": "1×1",
+				"charge": "¥1,400 → ¥4,200",
+				"affinity": "年轻男性 4 · 年轻女性 3 · 中年男性 6 · 中年女性 2 · 老年男性 1 · 老年女性 1 · 团体 2",
+				"merchant": 300000
+			},
+			"sourceVersion": "Switch 版 v8（更新 524288）"
+		},
+		{
+			"id": "bench",
+			"names": {
+				"zh-Hans": "茶铺椅子",
+				"ja": "茶屋椅子",
+				"zh-Hant": "茶房椅子",
+				"en": "Outdoor Seating"
+			},
+			"otherNames": [
+				{
+					"name": "茶屋长椅",
+					"note": "原译名"
+				}
+			],
+			"category": "室外",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 123 行",
+			"stats": {
+				"buildPrice": 10000,
+				"upkeep": 100,
+				"quality": 14,
+				"scenery": 7,
+				"size": "2×1",
+				"charge": "4 → 22",
+				"affinity": "年轻男性 2 · 年轻女性 2 · 中年男性 3 · 中年女性 3 · 老年男性 6 · 老年女性 4 · 团体 2"
+			},
+			"sourceVersion": "Switch 版 v8（更新 524288）"
+		},
+		{
+			"id": "amazake",
+			"names": {
+				"zh-Hans": "米浆摊",
+				"ja": "甘酒屋台",
+				"zh-Hant": "甜酒攤販",
+				"en": "Lemonade Stall"
+			},
+			"otherNames": [
+				{
+					"name": "甘酒摊",
+					"note": "原译名"
+				}
+			],
+			"category": "室外",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 116 行",
+			"stats": {
+				"buildPrice": 4000,
+				"upkeep": 250,
+				"quality": 14,
+				"scenery": 3,
+				"size": "2×2",
+				"charge": "¥800 → ¥2,400",
+				"affinity": "年轻男性 2 · 年轻女性 2 · 中年男性 4 · 中年女性 3 · 老年男性 6 · 老年女性 6 · 团体 2"
+			},
+			"sourceVersion": "Switch 版 v8（更新 524288）"
+		},
+		{
+			"id": "takoyaki",
+			"names": {
+				"zh-Hans": "章鱼烧摊",
+				"ja": "たこ焼き屋台",
+				"zh-Hant": "章魚燒攤販",
+				"en": "Octopus Fritter Stall"
+			},
+			"category": "室外",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 117 行",
+			"stats": {
+				"buildPrice": 6000,
+				"upkeep": 250,
+				"quality": 19,
+				"scenery": 3,
+				"size": "2×2",
+				"charge": "¥1,000 → ¥3,000",
+				"affinity": "年轻男性 5 · 年轻女性 6 · 中年男性 3 · 中年女性 4 · 老年男性 2 · 老年女性 2 · 团体 2",
+				"merchant": 200000
+			},
+			"sourceVersion": "Switch 版 v8（更新 524288）"
+		},
+		{
+			"id": "chestnut",
+			"names": {
+				"zh-Hans": "栗子摊",
+				"ja": "甘栗屋台",
+				"zh-Hant": "甜栗攤販",
+				"en": "Roasted Chestnut Cart"
+			},
+			"otherNames": [
+				{
+					"name": "糖炒栗子摊",
+					"note": "原译名"
+				}
+			],
+			"category": "室外",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 118 行",
+			"stats": {
+				"buildPrice": 14000,
+				"upkeep": 250,
+				"quality": 15,
+				"scenery": 4,
+				"size": "2×2",
+				"charge": "¥1,400 → ¥4,200",
+				"affinity": "年轻男性 2 · 年轻女性 3 · 中年男性 2 · 中年女性 4 · 老年男性 4 · 老年女性 5 · 团体 2"
+			},
+			"sourceVersion": "Switch 版 v8（更新 524288）"
+		},
+		{
+			"id": "massage-chair",
+			"names": {
+				"zh-Hans": "按摩椅",
+				"zh-Hant": "按摩椅",
+				"ja": "マッサージチェア",
+				"en": "Massage Chair"
+			},
+			"category": "设施",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 68 行",
+			"stats": {
+				"buildPrice": 12000,
+				"upkeep": 500,
+				"quality": 16,
+				"scenery": 1,
+				"size": "2×2",
+				"charge": "¥700 → ¥2,100",
+				"affinity": "年轻男性 2 · 年轻女性 2 · 中年男性 6 · 中年女性 4 · 老年男性 4 · 老年女性 4 · 团体 2",
+				"merchant": 150000
+			},
+			"sourceVersion": "Switch 版 v8（更新 524288）"
+		},
+		{
+			"id": "table-tennis",
+			"names": {
+				"zh-Hans": "乒乓球台",
+				"ja": "卓球台",
+				"zh-Hant": "桌球桌",
+				"en": "Ping Pong Tbl"
+			},
+			"category": "设施",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 101 行",
+			"stats": {
+				"buildPrice": 70000,
+				"upkeep": 500,
+				"quality": 38,
+				"scenery": 7,
+				"size": "4×2",
+				"charge": "¥3,000 → ¥9,000"
+			},
+			"sourceVersion": "Switch 版 v8（更新 524288）"
+		},
+		{
+			"id": "florist",
+			"names": {
+				"zh-Hans": "鲜花店",
+				"ja": "生花店",
+				"zh-Hant": "花店",
+				"en": "Flower Shop"
+			},
+			"category": "设施",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 120 行",
+			"stats": {
+				"buildPrice": 32000,
+				"upkeep": 250,
+				"quality": 24,
+				"scenery": 8,
+				"size": "2×2",
+				"charge": "¥1,000 → ¥3,000",
+				"affinity": "年轻男性 5 · 年轻女性 6 · 中年男性 2 · 中年女性 4 · 老年男性 2 · 老年女性 4 · 团体 2"
+			},
+			"sourceVersion": "Switch 版 v8（更新 524288）"
+		},
+		{
+			"id": "massage-parlor",
+			"names": {
+				"zh-Hans": "按摩店",
+				"zh-Hant": "按摩店",
+				"ja": "あんま屋",
+				"en": "Massage Parlor"
+			},
+			"category": "设施",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 119 行",
+			"stats": {
+				"buildPrice": 20000,
+				"upkeep": 250,
+				"quality": 28,
+				"scenery": 2,
+				"size": "2×2",
+				"charge": "¥700 → ¥2,100",
+				"affinity": "年轻男性 2 · 年轻女性 2 · 中年男性 4 · 中年女性 4 · 老年男性 6 · 老年女性 6 · 团体 2"
+			},
+			"sourceVersion": "Switch 版 v8（更新 524288）"
+		},
+		{
+			"id": "waterfall-bath",
+			"names": {
+				"zh-Hans": "高空落泉",
+				"ja": "打たせ湯",
+				"zh-Hant": "衝打溫泉",
+				"en": "Waterfall Shower"
+			},
+			"category": "设施",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 112 行",
+			"stats": {
+				"buildPrice": 80000,
+				"upkeep": 200,
+				"quality": 34,
+				"scenery": 13,
+				"size": "2×2",
+				"charge": "10 → 40",
+				"affinity": "年轻男性 4 · 年轻女性 3 · 中年男性 4 · 中年女性 3 · 老年男性 1 · 老年女性 1 · 团体 2"
+			},
+			"sourceVersion": "Switch 版 v8（更新 524288）"
+		},
+		{
+			"id": "hydrangea",
+			"names": {
+				"zh-Hans": "八仙花",
+				"ja": "あじさい",
+				"zh-Hant": "繡球花",
+				"en": "Hydrangea"
+			},
+			"category": "景观",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 131 行",
+			"stats": {
+				"buildPrice": 9600,
+				"scenery": 4,
+				"size": "2×2"
+			},
+			"sourceVersion": "Switch 版 v8（更新 524288）"
+		},
+		{
+			"id": "rockery",
+			"names": {
+				"zh-Hans": "假山",
+				"ja": "組石",
+				"zh-Hant": "石山",
+				"en": "Ornamental Rocks"
+			},
+			"category": "景观",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 156 行",
+			"stats": {
+				"scenery": 2,
+				"size": "2×2",
+				"merchant": 21000
+			},
+			"sourceVersion": "Switch 版 v8（更新 524288）"
+		},
+		{
+			"id": "fir-tree",
+			"names": {
+				"zh-Hans": "冷杉树",
+				"ja": "もみの木",
+				"zh-Hant": "日本冷杉",
+				"en": "Fir Tree"
+			},
+			"category": "景观",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 148 行",
+			"stats": {
+				"scenery": 8,
+				"size": "2×2"
+			},
+			"sourceVersion": "Switch 版 v8（更新 524288）"
+		},
+		{
+			"id": "jizo",
+			"names": {
+				"zh-Hans": "地藏菩萨",
+				"ja": "お地蔵さん",
+				"zh-Hant": "地藏菩薩",
+				"en": "Little Statue"
+			},
+			"category": "景观",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 161 行",
+			"stats": {
+				"scenery": 3,
+				"size": "1×1",
+				"merchant": 50000
+			},
+			"sourceVersion": "Switch 版 v8（更新 524288）"
+		},
+		{
+			"id": "cherry-tree",
+			"names": {
+				"zh-Hans": "樱花树",
+				"ja": "桜の木",
+				"zh-Hant": "櫻花樹",
+				"en": "Cherry Tree"
+			},
+			"category": "景观",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 147 行",
+			"stats": {
+				"scenery": 8,
+				"size": "2×2",
+				"merchant": 30000
+			},
+			"sourceVersion": "Switch 版 v8（更新 524288）"
+		}
+	]
+}

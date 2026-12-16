@@ -1,0 +1,944 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "pocket-clothier",
+	"type": "furniture",
+	"label": "店内设施与租铺",
+	"columns": {
+		"menu": {
+			"label": "菜单"
+		},
+		"size": {
+			"label": "大小"
+		},
+		"cost": {
+			"label": "建造费用"
+		},
+		"maintenance": {
+			"label": "维护费（估算）"
+		},
+		"time": {
+			"label": "建造时间"
+		},
+		"customers": {
+			"label": "适合的顾客"
+		},
+		"place": {
+			"label": "摆放位置（相性、话题性）（估算）"
+		},
+		"get": {
+			"label": "获得方式"
+		},
+		"users": {
+			"label": "使用它的顾客（估算）"
+		},
+		"effect": {
+			"label": "效果"
+		},
+		"max": {
+			"label": "最大数值"
+		},
+		"price": {
+			"label": "单价"
+		}
+	},
+	"items": [
+		{
+			"id": "furniture-f36",
+			"names": {
+				"zh-Hans": "大型收银台",
+				"zh-Hant": "大型收銀台",
+				"ja": "大型レジ",
+				"en": "Lrg Register"
+			},
+			"stats": {
+				"menu": "设施",
+				"size": "1 x 1",
+				"cost": 100000,
+				"maintenance": 1500,
+				"time": 25,
+				"customers": "1～20岁 男性 2 · 21～35岁 男性 2 · 36～45岁 男性 2 · 46岁及以上 男性 2 · 1～20岁 女性 2 · 21～35岁 女性 2 · 36～45岁 女性 2 · 46岁及以上 女性 2",
+				"place": "正面 3 (+10) · 靠墙 2 · 靠窗 3 (+10) · 店里面 2 · 中央 2",
+				"get": "第 2 年 6 月及以后和活动之后：“这段时间以来我们获得了水平进步明显的评价… 于是店员的速度提升了”"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 37 行（编号 36）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 events.txt 第 565 行（编号 909）、events.txt 第 244 行（编号 588）"
+		},
+		{
+			"id": "furniture-f37",
+			"names": {
+				"zh-Hans": "收银台",
+				"zh-Hant": "收銀台"
+			},
+			"stats": {
+				"menu": "设施",
+				"size": "1 x 1",
+				"cost": 50000,
+				"maintenance": 800,
+				"time": 25,
+				"place": "正面 3 (+10) · 靠墙 2 · 靠窗 3 (+10) · 店里面 2 · 中央 2",
+				"get": "新游戏开始时即可使用"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 38 行（编号 37）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "furniture-f38",
+			"names": {
+				"zh-Hans": "服务柜台",
+				"zh-Hant": "服務櫃檯",
+				"ja": "サービスカウンター",
+				"en": "Service Desk"
+			},
+			"stats": {
+				"menu": "设施",
+				"size": "1 x 1",
+				"cost": 100000,
+				"maintenance": 1500,
+				"time": 25,
+				"customers": "1～20岁 男性 1 · 21～35岁 男性 1 · 36～45岁 男性 1 · 46岁及以上 男性 1 · 1～20岁 女性 3 · 21～35岁 女性 3 · 36～45岁 女性 4 · 46岁及以上 女性 4",
+				"place": "正面 3 (+10) · 靠墙 2 · 靠窗 4 (+60) · 店里面 2 · 中央 2",
+				"users": "活力型 少年“你这 “服务柜台”真不错。 因为好感动，所以送你 奖牌10枚。”",
+				"effect": "消耗 2 / 90%",
+				"get": "在排行榜“月收益排名”中名次达到第 500 名或更高；通过剧情活动"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 39 行（编号 38）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 events.txt 第 301 行（编号 645）、ranking.txt 第 4 行（编号 3）、events.txt 第 566 行（编号 910）、character.txt 第 42 行（编号 41）、events.txt 第 637 行（编号 981）"
+		},
+		{
+			"id": "furniture-f39",
+			"names": {
+				"zh-Hans": "试衣间",
+				"zh-Hant": "試衣間",
+				"ja": "試着室",
+				"en": "Fitting Room"
+			},
+			"stats": {
+				"menu": "设施",
+				"size": "1 x 1",
+				"cost": 80000,
+				"maintenance": 1200,
+				"time": 25,
+				"max": "话题性 50 · 休闲 1 · 古朴度 1 · 高级 1 · 性感 1 · 订购（估算） 500",
+				"customers": "1～20岁 男性 3 · 21～35岁 男性 3 · 36～45岁 男性 1 · 1～20岁 女性 2 · 21～35岁 女性 3 · 36～45岁 女性 4 · 46岁及以上 女性 1",
+				"place": "正面 2 · 靠墙 3 (+20) · 靠窗 4 (+60) · 店里面 2 · 中央 2",
+				"users": "健壮型 少年“你这 “试衣间”真不错。 因为好感动，所以送你 奖牌10枚。”",
+				"effect": "消耗 2 / 90% · 相性加成（估算） 10 · 话题性加成（估算） 60 · 排队（估算） 1",
+				"get": "新游戏开始时即可使用"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 40 行（编号 39）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 character.txt 第 43 行（编号 42）"
+		},
+		{
+			"id": "furniture-f40",
+			"names": {
+				"zh-Hans": "盆栽植物",
+				"zh-Hant": "盆栽植物",
+				"ja": "鉢植え",
+				"en": "Potted Plant"
+			},
+			"stats": {
+				"menu": "设施",
+				"size": "1 x 1",
+				"cost": 20000,
+				"maintenance": 300,
+				"time": 25,
+				"max": "话题性 15 · 休闲 1 · 古朴度 1 · 高级 1 · 性感 1",
+				"customers": "36～45岁 男性 1 · 46岁及以上 男性 1 · 21～35岁 女性 1 · 36～45岁 女性 2 · 46岁及以上 女性 2",
+				"place": "正面 2 · 靠墙 2 · 靠窗 3 (+20) · 店里面 2 · 中央 2",
+				"users": "少女风 少年“你这 “盆栽植物”真不错。 因为好感动，所以送你 奖牌10枚。”",
+				"effect": "相性加成（估算） 3 · 话题性加成（估算） 45 · 排队（估算） 1",
+				"get": "新游戏开始时即可使用"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 41 行（编号 40）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 character.txt 第 44 行（编号 43）"
+		},
+		{
+			"id": "furniture-f41",
+			"names": {
+				"zh-Hans": "赏叶植物",
+				"zh-Hant": "賞葉植物",
+				"ja": "観葉植物",
+				"en": "Fancy Plant"
+			},
+			"stats": {
+				"menu": "设施",
+				"size": "1 x 1",
+				"cost": 20000,
+				"maintenance": 300,
+				"time": 25,
+				"max": "话题性 25 · 休闲 1 · 古朴度 1 · 高级 1 · 性感 1",
+				"customers": "36～45岁 男性 2 · 46岁及以上 男性 2 · 21～35岁 女性 2 · 36～45岁 女性 3 · 46岁及以上 女性 3",
+				"place": "正面 2 · 靠墙 2 · 靠窗 3 (+20) · 店里面 2 · 中央 3 (+20)",
+				"users": "腼腆型 少年“你这 “观赏植物”真不错。 因为好感动，所以送你 奖牌10枚。”",
+				"effect": "相性加成（估算） 5 · 话题性加成（估算） 55 · 排队（估算） 1",
+				"get": "第 1 年 5 月及以后和已与生产商签约：中西健康衣料和与中西健康衣料的亲密度达到 2 以上"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 42 行（编号 41）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 events.txt 第 567 行（编号 911）、maker.txt 第 1 行（编号 0）、character.txt 第 45 行（编号 44）、events.txt 第 640 行（编号 984）"
+		},
+		{
+			"id": "furniture-f42",
+			"names": {
+				"zh-Hans": "镜子",
+				"zh-Hant": "鏡子",
+				"ja": "ミラー",
+				"en": "Mirror"
+			},
+			"stats": {
+				"menu": "设施",
+				"size": "1 x 1",
+				"cost": 23000,
+				"maintenance": 300,
+				"time": 25,
+				"max": "话题性 35 · 休闲 1 · 古朴度 1 · 高级 1 · 性感 1",
+				"customers": "1～20岁 男性 2 · 21～35岁 男性 2 · 36～45岁 男性 1 · 46岁及以上 男性 1 · 1～20岁 女性 3 · 21～35岁 女性 3 · 36～45岁 女性 1 · 46岁及以上 女性 1",
+				"place": "正面 2 · 靠墙 2 · 靠窗 3 (+20) · 店里面 3 (+20) · 中央 4 (+60)",
+				"users": "乖张型 少年“你这 “镜子”真不错。 因为好感动，所以送你 奖牌10枚。”",
+				"effect": "恢复的购买欲（估算） 70 / 80% · 相性加成（估算） 7 · 话题性加成（估算） 65 · 排队（估算） 1",
+				"get": "在排行榜“月收益排名”中名次达到第 900 名或更高；通过剧情活动"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 43 行（编号 42）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 events.txt 第 299 行（编号 643）、ranking.txt 第 4 行（编号 3）、events.txt 第 568 行（编号 912）、character.txt 第 46 行（编号 45）、events.txt 第 641 行（编号 985）"
+		},
+		{
+			"id": "furniture-f43",
+			"names": {
+				"zh-Hans": "长椅",
+				"zh-Hant": "長椅",
+				"ja": "ベンチ",
+				"en": "Bench"
+			},
+			"stats": {
+				"menu": "设施",
+				"size": "1 x 1",
+				"cost": 26000,
+				"maintenance": 400,
+				"time": 25,
+				"max": "话题性 45 · 休闲 1 · 古朴度 1 · 高级 1 · 性感 1",
+				"customers": "1～20岁 男性 1 · 21～35岁 男性 1 · 36～45岁 男性 3 · 46岁及以上 男性 5 · 1～20岁 女性 1 · 21～35岁 女性 1 · 36～45岁 女性 3 · 46岁及以上 女性 4",
+				"place": "正面 2 · 靠墙 2 · 靠窗 2 · 店里面 3 (+20) · 中央 2",
+				"users": "君 开罗“你这 “长椅”真不错。 因为好感动，所以送你 奖牌10枚。”",
+				"effect": "消耗 2 / 85% · 恢复的购买欲（估算） 30 / 80% · 相性加成（估算） 9 · 话题性加成（估算） 75 · 排队（估算） 1",
+				"get": "第 1 年 6 月及以后和已与生产商签约：中西健康衣料和与中西健康衣料的亲密度达到 5 以上"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 44 行（编号 43）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 events.txt 第 569 行（编号 913）、maker.txt 第 1 行（编号 0）、character.txt 第 47 行（编号 46）、events.txt 第 642 行（编号 986）"
+		},
+		{
+			"id": "furniture-f44",
+			"names": {
+				"zh-Hans": "扭蛋机",
+				"zh-Hant": "扭蛋機",
+				"ja": "カプセルマシーン",
+				"en": "Capsule Machine"
+			},
+			"stats": {
+				"menu": "设施",
+				"size": "1 x 1",
+				"cost": 30000,
+				"maintenance": 2300,
+				"price": 1000,
+				"time": 25,
+				"max": "话题性 25 · 休闲 1 · 古朴度 1 · 高级 1 · 性感 1",
+				"customers": "1～20岁 男性 2 · 21～35岁 男性 2 · 1～20岁 女性 2 · 21～35岁 女性 2",
+				"place": "正面 4 (+60) · 靠墙 3 (+20) · 靠窗 2 · 店里面 2 · 中央 2",
+				"users": "诚实型 年轻人“你这 “扭蛋机”真不错。 因为好感动，所以送你 奖牌10枚。”",
+				"effect": "消耗 1 / 85% · 恢复的购买欲（估算） 30 / 80% · 排队（估算） 1",
+				"get": "在排行榜“月收益排名”中名次达到第 900 名或更高；通过剧情活动"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 45 行（编号 44）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 events.txt 第 299 行（编号 643）、ranking.txt 第 4 行（编号 3）、events.txt 第 570 行（编号 914）、character.txt 第 48 行（编号 47）、events.txt 第 643 行（编号 987）"
+		},
+		{
+			"id": "furniture-f45",
+			"names": {
+				"zh-Hans": "自动售货机",
+				"zh-Hant": "自動售貨機",
+				"ja": "自動販売機",
+				"en": "Vending Machine"
+			},
+			"stats": {
+				"menu": "设施",
+				"size": "1 x 1",
+				"cost": 35000,
+				"maintenance": 2300,
+				"price": 1000,
+				"time": 25,
+				"max": "话题性 25 · 休闲 1 · 古朴度 1 · 高级 1 · 性感 1",
+				"customers": "1～20岁 男性 1 · 21～35岁 男性 2 · 36～45岁 男性 2 · 46岁及以上 男性 1 · 1～20岁 女性 1 · 46岁及以上 女性 1",
+				"place": "正面 3 (+20) · 靠墙 2 · 靠窗 2 · 店里面 4 (+60) · 中央 2",
+				"users": "时尚型 年轻人“你这 “自动售货机”真不错。 因为好感动，所以送你 奖牌10枚。”",
+				"effect": "消耗 2 / 85% · 恢复的购买欲（估算） 30 / 80% · 排队（估算） 1",
+				"get": "在排行榜“月收益排名”中名次达到第 750 名或更高；通过剧情活动"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 46 行（编号 45）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 events.txt 第 300 行（编号 644）、ranking.txt 第 4 行（编号 3）、events.txt 第 571 行（编号 915）、character.txt 第 49 行（编号 48）、events.txt 第 644 行（编号 988）"
+		},
+		{
+			"id": "furniture-f46",
+			"names": {
+				"zh-Hans": "垃圾桶",
+				"zh-Hant": "垃圾桶",
+				"ja": "ダストボックス",
+				"en": "Garbage Bin"
+			},
+			"stats": {
+				"menu": "设施",
+				"size": "1 x 1",
+				"cost": 40000,
+				"maintenance": 600,
+				"time": 25,
+				"max": "话题性 15 · 休闲 1 · 古朴度 1 · 高级 1 · 性感 1",
+				"customers": "46岁及以上 男性 1 · 1～20岁 女性 1 · 21～35岁 女性 2 · 36～45岁 女性 2 · 46岁及以上 女性 3",
+				"place": "正面 3 (+20) · 靠墙 2 · 靠窗 2 · 店里面 2 · 中央 3 (+20)",
+				"users": "忠实型 年轻人“你这 “垃圾桶”真不错。 因为好感动，所以送你 奖牌10枚。”",
+				"effect": "清扫（估算） 2 · 排队（估算） 1",
+				"get": "第 1 年 7 月及以后和已与生产商签约：雷迪思西式裁缝有限公司和与雷迪思西式裁缝有限公司的亲密度达到 2 以上"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 47 行（编号 46）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 events.txt 第 572 行（编号 916）、maker.txt 第 2 行（编号 1）、character.txt 第 50 行（编号 49）、events.txt 第 645 行（编号 989）"
+		},
+		{
+			"id": "furniture-f47",
+			"names": {
+				"zh-Hans": "商品目录",
+				"zh-Hant": "商品目錄",
+				"ja": "最新カタログ",
+				"en": "Catalog"
+			},
+			"stats": {
+				"menu": "设施",
+				"size": "1 x 1",
+				"cost": 46000,
+				"maintenance": 700,
+				"time": 25,
+				"max": "话题性 25 · 休闲 1 · 古朴度 1 · 高级 1 · 性感 1",
+				"customers": "1～20岁 男性 1 · 21～35岁 男性 2 · 36～45岁 男性 1 · 46岁及以上 男性 1 · 1～20岁 女性 1 · 21～35岁 女性 2 · 36～45岁 女性 3 · 46岁及以上 女性 1",
+				"place": "正面 3 (+20) · 靠墙 3 (+20) · 靠窗 2 · 店里面 2 · 中央 4 (+60)",
+				"users": "悠闲型 年轻人“你这 “商品目录”真不错。 因为好感动，所以送你 奖牌10枚。”",
+				"effect": "消耗 1 / 85% · 恢复的购买欲（估算） 40 / 80% · 相性加成（估算） 5 · 排队（估算） 1",
+				"get": "第 1 年 8 月及以后和已与生产商签约：休裤集团和与休裤集团的亲密度达到 2 以上"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 48 行（编号 47）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 events.txt 第 573 行（编号 917）、maker.txt 第 3 行（编号 2）、character.txt 第 51 行（编号 50）、events.txt 第 646 行（编号 990）"
+		},
+		{
+			"id": "furniture-f48",
+			"names": {
+				"zh-Hans": "传单架",
+				"zh-Hant": "傳單架",
+				"ja": "チラシ置場",
+				"en": "Leaflet Rack"
+			},
+			"stats": {
+				"menu": "设施",
+				"size": "1 x 1",
+				"cost": 53000,
+				"maintenance": 800,
+				"time": 25,
+				"max": "话题性 25 · 休闲 1 · 古朴度 1 · 高级 1 · 性感 1",
+				"customers": "1～20岁 男性 1 · 21～35岁 男性 2 · 36～45岁 男性 1 · 46岁及以上 男性 2 · 1～20岁 女性 1 · 21～35岁 女性 2 · 36～45岁 女性 3 · 46岁及以上 女性 1",
+				"place": "正面 3 (+20) · 靠墙 3 (+20) · 靠窗 2 · 店里面 2 · 中央 3 (+20)",
+				"users": "耿直型 年轻人“你这 “传单架”真不错。 因为好感动，所以送你 奖牌10枚。”",
+				"effect": "消耗 2 / 85% · 恢复的购买欲（估算） 60 / 80% · 相性加成（估算） 5 · 话题性加成（估算） 55 · 排队（估算） 1",
+				"get": "活动之后：“在你获得5个奖杯时，另外又获得了新的奖杯！！”"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 49 行（编号 48）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 events.txt 第 574 行（编号 918）、events.txt 第 223 行（编号 567）、character.txt 第 52 行（编号 51）、events.txt 第 647 行（编号 991）"
+		},
+		{
+			"id": "furniture-f49",
+			"names": {
+				"zh-Hans": "有线广播",
+				"zh-Hant": "有線廣播",
+				"ja": "有線放送",
+				"en": "Music"
+			},
+			"stats": {
+				"menu": "设施",
+				"size": "1 x 1",
+				"cost": 61000,
+				"maintenance": 900,
+				"time": 25,
+				"max": "话题性 15 · 休闲 1 · 古朴度 1 · 高级 1 · 性感 1",
+				"customers": "1～20岁 男性 3 · 21～35岁 男性 2 · 36～45岁 男性 1 · 1～20岁 女性 4 · 21～35岁 女性 3 · 36～45岁 女性 1",
+				"place": "正面 2 · 靠墙 2 · 靠窗 4 (+60) · 店里面 3 (+20) · 中央 2",
+				"users": "摇滚风 年轻人“你这 “有线广播”真不错。 因为好感动，所以送你 奖牌10枚。”",
+				"effect": "相性加成（估算） 20 · 话题性加成（估算） 45 · 排队（估算） 1",
+				"get": "在排行榜“月收益排名”中名次达到第 300 名或更高；通过剧情活动"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 50 行（编号 49）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 events.txt 第 302 行（编号 646）、ranking.txt 第 4 行（编号 3）、events.txt 第 575 行（编号 919）、character.txt 第 53 行（编号 52）、events.txt 第 648 行（编号 992）"
+		},
+		{
+			"id": "furniture-f50",
+			"names": {
+				"zh-Hans": "饮水角",
+				"zh-Hant": "飲水角",
+				"ja": "ドリンクコーナー",
+				"en": "Drink Corner"
+			},
+			"stats": {
+				"menu": "设施",
+				"size": "1 x 1",
+				"cost": 70000,
+				"maintenance": 1100,
+				"time": 25,
+				"max": "话题性 35 · 休闲 1 · 古朴度 1 · 高级 1 · 性感 1",
+				"customers": "1～20岁 男性 4 · 21～35岁 男性 2 · 36～45岁 男性 2 · 46岁及以上 男性 4 · 1～20岁 女性 4 · 21～35岁 女性 2 · 36～45岁 女性 2 · 46岁及以上 女性 4",
+				"place": "正面 2 · 靠墙 2 · 靠窗 2 · 店里面 3 (+20) · 中央 2",
+				"users": "健壮型 年轻人“你这 “饮水角”真不错。 因为好感动，所以送你 奖牌10枚。”",
+				"effect": "消耗 1 / 85% · 恢复的购买欲（估算） 30 / 80% · 相性加成（估算） 7 · 排队（估算） 1",
+				"get": "第 1 年 9 月及以后和已与生产商签约：好棒衬衫纤维股份公司和与好棒衬衫纤维股份公司的亲密度达到 2 以上"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 51 行（编号 50）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 events.txt 第 576 行（编号 920）、maker.txt 第 4 行（编号 3）、character.txt 第 54 行（编号 53）、events.txt 第 649 行（编号 993）"
+		},
+		{
+			"id": "furniture-f51",
+			"names": {
+				"zh-Hans": "打印机",
+				"zh-Hant": "印表機",
+				"ja": "プリントマシーン",
+				"en": "Photo Booth"
+			},
+			"stats": {
+				"menu": "设施",
+				"size": "1 x 1",
+				"cost": 81000,
+				"maintenance": 4600,
+				"price": 2000,
+				"time": 25,
+				"max": "话题性 35 · 休闲 1 · 古朴度 1 · 高级 1 · 性感 1",
+				"customers": "1～20岁 男性 1 · 1～20岁 女性 4 · 21～35岁 女性 3 · 36～45岁 女性 1",
+				"place": "正面 2 · 靠墙 2 · 靠窗 2 · 店里面 3 (+20) · 中央 2",
+				"users": "清爽型 年轻人“你这 “打印机”真不错。 因为好感动，所以送你 奖牌10枚。”",
+				"effect": "消耗 3 / 85% · 排队（估算） 1",
+				"get": "第 1 年 10 月及以后和已与生产商签约：雷迪思西式裁缝有限公司和与雷迪思西式裁缝有限公司的亲密度达到 5 以上"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 52 行（编号 51）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 events.txt 第 577 行（编号 921）、maker.txt 第 2 行（编号 1）、character.txt 第 55 行（编号 54）、events.txt 第 650 行（编号 994）"
+		},
+		{
+			"id": "furniture-f52",
+			"names": {
+				"zh-Hans": "模特儿",
+				"zh-Hant": "模特兒",
+				"ja": "マネキン",
+				"en": "Mannequin"
+			},
+			"stats": {
+				"menu": "设施",
+				"size": "1 x 1",
+				"cost": 93000,
+				"maintenance": 1400,
+				"time": 25,
+				"max": "话题性 40 · 休闲 1 · 古朴度 1 · 高级 1 · 性感 1",
+				"customers": "1～20岁 男性 1 · 21～35岁 男性 1 · 36～45岁 男性 1 · 1～20岁 女性 3 · 21～35岁 女性 4 · 36～45岁 女性 2 · 46岁及以上 女性 1",
+				"place": "正面 3 (+20) · 靠墙 2 · 靠窗 2 · 店里面 2 · 中央 3 (+20)",
+				"users": "严谨型 中年“你这 “模特儿”真不错。 因为好感动，所以送你 奖牌10枚。”",
+				"effect": "相性加成（估算） 8 · 话题性加成（估算） 70 · 排队（估算） 1",
+				"get": "在排行榜“月收益排名”中名次达到第 750 名或更高；通过剧情活动"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 53 行（编号 52）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 events.txt 第 300 行（编号 644）、ranking.txt 第 4 行（编号 3）、events.txt 第 578 行（编号 922）、character.txt 第 56 行（编号 55）、events.txt 第 651 行（编号 995）"
+		},
+		{
+			"id": "furniture-f53",
+			"names": {
+				"zh-Hans": "电视",
+				"zh-Hant": "電視",
+				"ja": "テレビ",
+				"en": "Television"
+			},
+			"stats": {
+				"menu": "设施",
+				"size": "1 x 1",
+				"cost": 100000,
+				"maintenance": 1500,
+				"time": 25,
+				"max": "话题性 50 · 休闲 1 · 古朴度 1 · 高级 1 · 性感 1",
+				"customers": "1～20岁 男性 3 · 21～35岁 男性 3 · 36～45岁 男性 3 · 46岁及以上 男性 3 · 1～20岁 女性 3 · 21～35岁 女性 3 · 36～45岁 女性 3 · 46岁及以上 女性 3",
+				"place": "正面 4 (+60) · 靠墙 2 · 靠窗 2 · 店里面 2 · 中央 3 (+20)",
+				"users": "笑眯眯型 中年“你这 “电视”真不错。 因为好感动，所以送你 奖牌10枚。”",
+				"effect": "恢复的购买欲（估算） 50 / 80% · 相性加成（估算） 10 · 排队（估算） 1",
+				"get": "第 1 年 11 月及以后和已与生产商签约：快乐女士商贸和与快乐女士商贸的亲密度达到 2 以上"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 54 行（编号 53）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 events.txt 第 579 行（编号 923）、maker.txt 第 5 行（编号 4）、character.txt 第 57 行（编号 56）、events.txt 第 652 行（编号 996）"
+		},
+		{
+			"id": "furniture-f54",
+			"names": {
+				"zh-Hans": "海报",
+				"zh-Hant": "海報",
+				"ja": "ポスター",
+				"en": "Poster"
+			},
+			"stats": {
+				"menu": "设施",
+				"size": "1 x 1",
+				"cost": 110000,
+				"maintenance": 1700,
+				"time": 25,
+				"max": "话题性 15 · 休闲 1 · 古朴度 1 · 高级 1 · 性感 1",
+				"customers": "1～20岁 男性 1 · 21～35岁 男性 1 · 36～45岁 男性 2 · 46岁及以上 男性 2 · 1～20岁 女性 1 · 21～35岁 女性 1 · 36～45岁 女性 2 · 46岁及以上 女性 1",
+				"place": "正面 3 (+20) · 靠墙 2 · 靠窗 4 (+60) · 店里面 2 · 中央 3 (+20)",
+				"users": "冷笑话风 中年“你这 “海报”真不错。 因为好感动，所以送你 奖牌10枚。”",
+				"effect": "恢复的购买欲（估算） 20 / 80% · 相性加成（估算） 3 · 话题性加成（估算） 45 · 排队（估算） 1",
+				"get": "新游戏开始时即可使用"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 55 行（编号 54）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 character.txt 第 58 行（编号 57）"
+		},
+		{
+			"id": "furniture-f55",
+			"names": {
+				"zh-Hans": "水族箱",
+				"zh-Hant": "水族箱",
+				"ja": "水槽",
+				"en": "Aquarium"
+			},
+			"stats": {
+				"menu": "设施",
+				"size": "1 x 1",
+				"cost": 120000,
+				"maintenance": 1800,
+				"time": 25,
+				"max": "话题性 30 · 休闲 1 · 古朴度 1 · 高级 1 · 性感 1",
+				"customers": "1～20岁 男性 4 · 21～35岁 男性 2 · 36～45岁 男性 1 · 46岁及以上 男性 3 · 1～20岁 女性 1 · 21～35岁 女性 1 · 36～45岁 女性 1 · 46岁及以上 女性 1",
+				"place": "正面 2 · 靠墙 2 · 靠窗 3 (+20) · 店里面 2 · 中央 2",
+				"users": "职业风 中年“你这 “水族箱”真不错。 因为好感动，所以送你 奖牌10枚。”",
+				"effect": "恢复的购买欲（估算） 20 / 80% · 相性加成（估算） 6 · 话题性加成（估算） 60 · 排队（估算） 1",
+				"get": "第 1 年 12 月及以后和已与生产商签约：好男人产业和与好男人产业的亲密度达到 2 以上"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 56 行（编号 55）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 events.txt 第 580 行（编号 924）、maker.txt 第 6 行（编号 5）、character.txt 第 59 行（编号 58）、events.txt 第 654 行（编号 998）"
+		},
+		{
+			"id": "furniture-f56",
+			"names": {
+				"zh-Hans": "灯",
+				"zh-Hant": "燈",
+				"ja": "ライト",
+				"en": "Light"
+			},
+			"stats": {
+				"menu": "设施",
+				"size": "1 x 1",
+				"cost": 130000,
+				"maintenance": 2000,
+				"time": 25,
+				"max": "话题性 40 · 休闲 1 · 古朴度 1 · 高级 1 · 性感 1",
+				"customers": "1～20岁 男性 1 · 21～35岁 男性 1 · 36～45岁 男性 1 · 46岁及以上 男性 1 · 1～20岁 女性 4 · 21～35岁 女性 4 · 36～45岁 女性 4 · 46岁及以上 女性 4",
+				"place": "正面 4 (+60) · 靠墙 2 · 靠窗 2 · 店里面 2 · 中央 3 (+20)",
+				"users": "大肚皮 中年“你这 “灯”真不错。 因为好感动，所以送你 奖牌10枚。”",
+				"effect": "相性加成（估算） 8 · 话题性加成（估算） 70 · 排队（估算） 1",
+				"get": "第 2 年 1 月及以后和已与生产商签约：国际外贸协会和与国际外贸协会的亲密度达到 2 以上"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 57 行（编号 56）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 events.txt 第 581 行（编号 925）、maker.txt 第 7 行（编号 6）、character.txt 第 60 行（编号 59）、events.txt 第 655 行（编号 999）"
+		},
+		{
+			"id": "furniture-f57",
+			"names": {
+				"zh-Hans": "画",
+				"zh-Hant": "畫",
+				"ja": "絵画",
+				"en": "Artwork"
+			},
+			"stats": {
+				"menu": "设施",
+				"size": "1 x 1",
+				"cost": 150000,
+				"maintenance": 2300,
+				"time": 25,
+				"max": "话题性 45 · 休闲 1 · 古朴度 1 · 高级 1 · 性感 1",
+				"customers": "1～20岁 男性 1 · 21～35岁 男性 1 · 36～45岁 男性 2 · 46岁及以上 男性 3 · 1～20岁 女性 1 · 21～35岁 女性 1 · 36～45岁 女性 3 · 46岁及以上 女性 5",
+				"place": "正面 2 · 靠墙 4 (+60) · 靠窗 2 · 店里面 3 (+20) · 中央 2",
+				"users": "豪快型 中年“你这 “绘画”真不错。 因为好感动，所以送你 奖牌10枚。”",
+				"effect": "相性加成（估算） 9 · 话题性加成（估算） 75 · 排队（估算） 1",
+				"get": "第 4 年 12 月及以后和已与生产商签约：开罗服装和与开罗服装的亲密度达到 2 以上"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 58 行（编号 57）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 events.txt 第 582 行（编号 926）、maker.txt 第 8 行（编号 7）、character.txt 第 61 行（编号 60）、events.txt 第 656 行（编号 1000）"
+		},
+		{
+			"id": "furniture-f58",
+			"names": {
+				"zh-Hans": "喷泉",
+				"zh-Hant": "噴泉",
+				"ja": "噴水",
+				"en": "Fountain"
+			},
+			"stats": {
+				"menu": "设施",
+				"size": "1 x 1",
+				"cost": 170000,
+				"maintenance": 2600,
+				"time": 25,
+				"max": "话题性 45 · 休闲 1 · 古朴度 1 · 高级 1 · 性感 1",
+				"customers": "1～20岁 男性 3 · 21～35岁 男性 3 · 36～45岁 男性 3 · 46岁及以上 男性 3 · 1～20岁 女性 3 · 21～35岁 女性 3 · 36～45岁 女性 3 · 46岁及以上 女性 3",
+				"place": "正面 4 (+60) · 靠墙 3 (+20) · 靠窗 2 · 店里面 2 · 中央 3 (+20)",
+				"users": "朦胧感 中年“你这 “喷水池”真不错。 因为好感动，所以送你 奖牌10枚。”",
+				"effect": "消耗 2 / 85% · 恢复的购买欲（估算） 30 / 80% · 相性加成（估算） 9 · 话题性加成（估算） 95 · 排队（估算） 1",
+				"get": "在排行榜“月收益排名”中名次达到第 100 名或更高；通过剧情活动"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 59 行（编号 58）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 events.txt 第 303 行（编号 647）、ranking.txt 第 4 行（编号 3）、events.txt 第 583 行（编号 927）、character.txt 第 62 行（编号 61）、events.txt 第 657 行（编号 1001）"
+		},
+		{
+			"id": "furniture-f59",
+			"names": {
+				"zh-Hans": "开罗像",
+				"zh-Hant": "開羅像",
+				"ja": "カイロ像",
+				"en": "Kairo Statue"
+			},
+			"stats": {
+				"menu": "设施",
+				"size": "1 x 1",
+				"cost": 200000,
+				"maintenance": 3000,
+				"time": 25,
+				"max": "话题性 70 · 休闲 1 · 古朴度 1 · 高级 1 · 性感 1",
+				"customers": "1～20岁 男性 5 · 21～35岁 男性 5 · 36～45岁 男性 5 · 46岁及以上 男性 5 · 1～20岁 女性 5 · 21～35岁 女性 5 · 36～45岁 女性 5 · 46岁及以上 女性 5",
+				"place": "正面 3 (+20) · 靠墙 3 (+20) · 靠窗 3 (+60) · 店里面 2 · 中央 3 (+20)",
+				"users": "Ｇ先生 猩猩“你这 “开罗像”真不错。 因为好感动，所以送你 奖牌10枚。”",
+				"effect": "消耗 3 / 85% · 恢复的购买欲（估算） 30 / 80% · 相性加成（估算） 14 · 话题性加成（估算） 120 · 排队（估算） 3",
+				"get": "第 5 年 1 月及以后和已与生产商签约：开罗服装和与开罗服装的亲密度达到 5 以上"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 60 行（编号 59）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 events.txt 第 584 行（编号 928）、maker.txt 第 8 行（编号 7）、character.txt 第 63 行（编号 62）、events.txt 第 658 行（编号 1002）"
+		},
+		{
+			"id": "furniture-f60",
+			"names": {
+				"zh-Hans": "创意室",
+				"zh-Hant": "創意室",
+				"ja": "アイデア室",
+				"en": "Idea Room"
+			},
+			"stats": {
+				"menu": "租铺",
+				"size": "2 x 1",
+				"cost": 130000,
+				"maintenance": 20000,
+				"time": 25,
+				"max": "休闲 1 · 古朴度 1 · 高级 1 · 性感 1",
+				"place": "正面 2 · 靠墙 2 · 靠窗 2 · 店里面 2 · 中央 2",
+				"users": "活力型 年长“你这 “创意室”真不错。 因为好感动，所以送你 奖牌10枚。”",
+				"effect": "排队（估算） 1",
+				"get": "在排行榜“月收益排名”中名次达到第 500 名或更高；通过剧情活动"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 61 行（编号 60）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 events.txt 第 301 行（编号 645）、ranking.txt 第 4 行（编号 3）、events.txt 第 585 行（编号 929）、character.txt 第 64 行（编号 63）、events.txt 第 659 行（编号 1003）"
+		},
+		{
+			"id": "furniture-f61",
+			"names": {
+				"zh-Hans": "仓库",
+				"zh-Hant": "倉庫"
+			},
+			"stats": {
+				"menu": "租铺",
+				"size": "2 x 1",
+				"cost": 150000,
+				"maintenance": 2300,
+				"time": 25,
+				"max": "休闲 1 · 古朴度 1 · 高级 1 · 性感 1",
+				"place": "正面 2 · 靠墙 2 · 靠窗 2 · 店里面 2 · 中央 2",
+				"users": "严谨型 年长（编号 64）“你这 “仓库”真不错。 因为好感动，所以送你 奖牌10枚。”",
+				"effect": "排队（估算） 1",
+				"get": "活动之后：“我们收到了奖杯，还有一件道具。”"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 62 行（编号 61）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 events.txt 第 586 行（编号 930）、events.txt 第 328 行（编号 672）、character.txt 第 65 行（编号 64）、events.txt 第 660 行（编号 1004）"
+		},
+		{
+			"id": "furniture-f62",
+			"names": {
+				"zh-Hans": "洗手间",
+				"zh-Hant": "洗手間",
+				"ja": "トイレ",
+				"en": "Restroom"
+			},
+			"stats": {
+				"menu": "租铺",
+				"size": "2 x 1",
+				"cost": 170000,
+				"maintenance": 2600,
+				"time": 25,
+				"max": "话题性 60 · 休闲 1 · 古朴度 1 · 高级 1 · 性感 1",
+				"customers": "1～20岁 男性 3 · 21～35岁 男性 1 · 36～45岁 男性 1 · 46岁及以上 男性 3 · 1～20岁 女性 1 · 21～35岁 女性 1 · 36～45岁 女性 1 · 46岁及以上 女性 1",
+				"place": "正面 2 · 靠墙 2 · 靠窗 2 · 店里面 2 · 中央 2",
+				"users": "健康型 年长“你这 “洗手间”真不错。 因为好感动，所以送你 奖牌10枚。”",
+				"effect": "消耗 1 / 85% · 恢复的购买欲（估算） 30 / 80% · 清扫（估算） 5 · 排队（估算） 3",
+				"get": "新游戏开始时即可使用"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 63 行（编号 62）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 character.txt 第 66 行（编号 65）"
+		},
+		{
+			"id": "furniture-f63",
+			"names": {
+				"zh-Hans": "馄饨摊",
+				"zh-Hant": "餛飩攤",
+				"ja": "たこ焼き屋",
+				"en": "Dumpling Stand"
+			},
+			"stats": {
+				"menu": "租铺",
+				"size": "2 x 1",
+				"cost": 200000,
+				"maintenance": 3600,
+				"price": 4000,
+				"time": 25,
+				"max": "话题性 72 · 休闲 1 · 古朴度 1 · 高级 1 · 性感 1",
+				"customers": "1～20岁 男性 3 · 21～35岁 男性 1 · 36～45岁 男性 1 · 46岁及以上 男性 1 · 1～20岁 女性 1 · 46岁及以上 女性 1",
+				"place": "正面 2 · 靠墙 2 · 靠窗 2 · 店里面 2 · 中央 2",
+				"users": "麻利型 年长“你这 “馄饨摊”真不错。 因为好感动，所以送你 奖牌10枚。”",
+				"effect": "恢复的购买欲（估算） 60 / 80% · 相性加成（估算） 15 · 排队（估算） 3",
+				"get": "在排行榜“月收益排名”中名次达到第 900 名或更高；通过剧情活动"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 64 行（编号 63）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 events.txt 第 299 行（编号 643）、ranking.txt 第 4 行（编号 3）、events.txt 第 587 行（编号 931）、character.txt 第 67 行（编号 66）、events.txt 第 662 行（编号 1006）"
+		},
+		{
+			"id": "furniture-f64",
+			"names": {
+				"zh-Hans": "可丽饼摊",
+				"zh-Hant": "可麗餅攤",
+				"ja": "クレープ屋",
+				"en": "Crepe Stand"
+			},
+			"stats": {
+				"menu": "租铺",
+				"size": "2 x 1",
+				"cost": 230000,
+				"maintenance": 4500,
+				"price": 5000,
+				"time": 25,
+				"max": "话题性 84 · 休闲 1 · 古朴度 1 · 高级 1 · 性感 1",
+				"customers": "1～20岁 男性 2 · 21～35岁 男性 1 · 1～20岁 女性 4 · 21～35岁 女性 2 · 36～45岁 女性 1",
+				"place": "正面 2 · 靠墙 2 · 靠窗 2 · 店里面 2 · 中央 2",
+				"users": "悠闲型 年长“你这 “可丽饼摊”真不错。 因为好感动，所以送你 奖牌10枚。”",
+				"effect": "恢复的购买欲（估算） 60 / 80% · 相性加成（估算） 17 · 排队（估算） 3",
+				"get": "活动之后：“在你获得10个奖杯时，另外又获得了新的奖杯！！”"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 65 行（编号 64）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 events.txt 第 588 行（编号 932）、events.txt 第 224 行（编号 568）、character.txt 第 68 行（编号 67）、events.txt 第 663 行（编号 1007）"
+		},
+		{
+			"id": "furniture-f65",
+			"names": {
+				"zh-Hans": "美甲店",
+				"zh-Hant": "美甲店",
+				"ja": "ネイルアート",
+				"en": "Manicure Corner"
+			},
+			"stats": {
+				"menu": "租铺",
+				"size": "2 x 1",
+				"cost": 270000,
+				"maintenance": 4500,
+				"price": 5000,
+				"time": 25,
+				"max": "话题性 96 · 休闲 1 · 古朴度 1 · 高级 1 · 性感 1",
+				"customers": "1～20岁 女性 3 · 21～35岁 女性 4 · 36～45岁 女性 2 · 46岁及以上 女性 1",
+				"place": "正面 2 · 靠墙 2 · 靠窗 2 · 店里面 2 · 中央 2",
+				"users": "熏制风·银 年长“你这 “美甲店”真不错。 因为好感动，所以送你 奖牌10枚。”",
+				"effect": "消耗 2 / 90% · 恢复的购买欲（估算） 40 / 80% · 相性加成（估算） 20 · 排队（估算） 3",
+				"get": "活动之后：“终于… 在清洁度排名中… …获得了第一名！ 这真可以说是壮举啊！！”"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 66 行（编号 65）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 events.txt 第 589 行（编号 933）、events.txt 第 307 行（编号 651）、character.txt 第 69 行（编号 68）、events.txt 第 664 行（编号 1008）"
+		},
+		{
+			"id": "furniture-f66",
+			"names": {
+				"zh-Hans": "耳饰店",
+				"zh-Hant": "耳飾店",
+				"ja": "ピアス",
+				"en": "Piercing Corner"
+			},
+			"stats": {
+				"menu": "租铺",
+				"size": "2 x 1",
+				"cost": 310000,
+				"maintenance": 5400,
+				"price": 6000,
+				"time": 25,
+				"max": "话题性 108 · 休闲 1 · 古朴度 1 · 高级 1 · 性感 1",
+				"customers": "1～20岁 男性 3 · 21～35岁 男性 4 · 1～20岁 女性 3 · 21～35岁 女性 4",
+				"place": "正面 2 · 靠墙 2 · 靠窗 2 · 店里面 2 · 中央 2",
+				"users": "人情深厚 年长“你这 “耳饰店”真不错。 因为好感动，所以送你 奖牌10枚。”",
+				"effect": "消耗 2 / 90% · 恢复的购买欲（估算） 50 / 80% · 相性加成（估算） 22 · 排队（估算） 3",
+				"get": "第 2 年 2 月及以后和已与生产商签约：休裤集团和与休裤集团的亲密度达到 3 以上"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 67 行（编号 66）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 events.txt 第 590 行（编号 934）、maker.txt 第 3 行（编号 2）、character.txt 第 70 行（编号 69）、events.txt 第 665 行（编号 1009）"
+		},
+		{
+			"id": "furniture-f67",
+			"names": {
+				"zh-Hans": "健身房",
+				"zh-Hant": "健身房",
+				"ja": "フィットネスジム",
+				"en": "Sports Gym"
+			},
+			"stats": {
+				"menu": "租铺",
+				"size": "2 x 1",
+				"cost": 360000,
+				"maintenance": 6300,
+				"price": 7000,
+				"time": 25,
+				"max": "话题性 108 · 休闲 1 · 古朴度 1 · 高级 1 · 性感 1",
+				"customers": "1～20岁 男性 1 · 21～35岁 男性 4 · 36～45岁 男性 3 · 46岁及以上 男性 2 · 21～35岁 女性 2 · 36～45岁 女性 3 · 46岁及以上 女性 2",
+				"place": "正面 2 · 靠墙 2 · 靠窗 2 · 店里面 2 · 中央 2",
+				"users": "熊 森野“你这 “健身房”真不错。 因为好感动，所以送你 奖牌10枚。”",
+				"effect": "消耗 2 / 90% · 恢复的购买欲（估算） 60 / 80% · 相性加成（估算） 22 · 排队（估算） 3",
+				"get": "第 2 年 3 月及以后和已与生产商签约：好棒衬衫纤维股份公司和与好棒衬衫纤维股份公司的亲密度达到 3 以上"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 68 行（编号 67）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 events.txt 第 591 行（编号 935）、maker.txt 第 4 行（编号 3）、character.txt 第 71 行（编号 70）、events.txt 第 666 行（编号 1010）"
+		},
+		{
+			"id": "furniture-f68",
+			"names": {
+				"zh-Hans": "眼镜店",
+				"zh-Hant": "眼鏡店",
+				"ja": "メガネ販売",
+				"en": "Eyewear Shop"
+			},
+			"stats": {
+				"menu": "租铺",
+				"size": "2 x 1",
+				"cost": 410000,
+				"maintenance": 7200,
+				"price": 8000,
+				"time": 25,
+				"max": "话题性 108 · 休闲 1 · 古朴度 1 · 高级 1 · 性感 1",
+				"customers": "1～20岁 男性 3 · 21～35岁 男性 3 · 36～45岁 男性 3 · 46岁及以上 男性 3 · 1～20岁 女性 3 · 21～35岁 女性 3 · 36～45岁 女性 3 · 46岁及以上 女性 3",
+				"place": "正面 2 · 靠墙 2 · 靠窗 2 · 店里面 2 · 中央 2",
+				"users": "天然风 少女“你这 “眼镜店”真不错。 因为好感动，所以送你 奖牌10枚。”",
+				"effect": "消耗 2 / 90% · 恢复的购买欲（估算） 70 / 80% · 相性加成（估算） 22 · 排队（估算） 3",
+				"get": "第 2 年 4 月及以后和已与生产商签约：快乐女士商贸和与快乐女士商贸的亲密度达到 3 以上"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 69 行（编号 68）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 events.txt 第 592 行（编号 936）、maker.txt 第 5 行（编号 4）、character.txt 第 72 行（编号 71）、events.txt 第 667 行（编号 1011）"
+		},
+		{
+			"id": "furniture-f69",
+			"names": {
+				"zh-Hans": "美容院",
+				"zh-Hant": "美容院",
+				"ja": "美容院",
+				"en": "Beauty Salon"
+			},
+			"stats": {
+				"menu": "租铺",
+				"size": "2 x 1",
+				"cost": 470000,
+				"maintenance": 8100,
+				"price": 9000,
+				"time": 25,
+				"max": "话题性 120 · 休闲 1 · 古朴度 1 · 高级 1 · 性感 1",
+				"customers": "1～20岁 男性 2 · 21～35岁 男性 2 · 1～20岁 女性 3 · 21～35岁 女性 3 · 36～45岁 女性 3 · 46岁及以上 女性 2",
+				"place": "正面 2 · 靠墙 2 · 靠窗 2 · 店里面 2 · 中央 2",
+				"users": "严谨型 少女“你这 “美容院”真不错。 因为好感动，所以送你 奖牌10枚。”",
+				"effect": "消耗 2 / 90% · 恢复的购买欲（估算） 80 / 80% · 相性加成（估算） 24 · 排队（估算） 3",
+				"get": "第 2 年 5 月及以后和已与生产商签约：好男人产业和与好男人产业的亲密度达到 3 以上"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 70 行（编号 69）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 events.txt 第 593 行（编号 937）、maker.txt 第 6 行（编号 5）、character.txt 第 73 行（编号 72）、events.txt 第 668 行（编号 1012）"
+		},
+		{
+			"id": "furniture-f70",
+			"names": {
+				"zh-Hans": "书店",
+				"zh-Hant": "書店",
+				"ja": "本屋",
+				"en": "Bookstore"
+			},
+			"stats": {
+				"menu": "租铺",
+				"size": "2 x 1",
+				"cost": 540000,
+				"maintenance": 9900,
+				"price": 11000,
+				"time": 25,
+				"max": "话题性 120 · 休闲 1 · 古朴度 1 · 高级 1 · 性感 1",
+				"customers": "1～20岁 男性 3 · 21～35岁 男性 3 · 36～45岁 男性 3 · 46岁及以上 男性 3 · 1～20岁 女性 2 · 21～35岁 女性 3 · 36～45岁 女性 2 · 46岁及以上 女性 1",
+				"place": "正面 2 · 靠墙 2 · 靠窗 2 · 店里面 2 · 中央 2",
+				"users": "活泼型 少女“你这 “书店”真不错。 因为好感动，所以送你 奖牌10枚。”",
+				"effect": "消耗 2 / 90% · 恢复的购买欲（估算） 90 / 80% · 相性加成（估算） 24 · 排队（估算） 3",
+				"get": "在排行榜“月收益排名”中名次达到第 300 名或更高；通过剧情活动"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 71 行（编号 70）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 events.txt 第 302 行（编号 646）、ranking.txt 第 4 行（编号 3）、events.txt 第 594 行（编号 938）、character.txt 第 74 行（编号 73）、events.txt 第 669 行（编号 1013）"
+		},
+		{
+			"id": "furniture-f71",
+			"names": {
+				"zh-Hans": "短衫制作所",
+				"zh-Hant": "短衫製作所",
+				"ja": "Tシャツ製作所",
+				"en": "T-shirt Printer"
+			},
+			"stats": {
+				"menu": "租铺",
+				"size": "2 x 1",
+				"cost": 620000,
+				"maintenance": 10800,
+				"price": 12000,
+				"time": 25,
+				"max": "话题性 120 · 休闲 1 · 古朴度 1 · 高级 1 · 性感 1",
+				"customers": "1～20岁 男性 3 · 21～35岁 男性 3 · 36～45岁 男性 1 · 46岁及以上 男性 1 · 1～20岁 女性 3 · 21～35岁 女性 3 · 36～45岁 女性 1 · 46岁及以上 女性 1",
+				"place": "正面 2 · 靠墙 2 · 靠窗 2 · 店里面 2 · 中央 2",
+				"users": "健美型 少女“你这 “短衫制作所”真不错。 因为好感动，所以送你 奖牌10枚。”",
+				"effect": "消耗 2 / 90% · 恢复的购买欲（估算） 90 / 80% · 相性加成（估算） 24 · 排队（估算） 3",
+				"get": "第 2 年 6 月及以后和已与生产商签约：国际外贸协会和与国际外贸协会的亲密度达到 3 以上"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 72 行（编号 71）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 events.txt 第 595 行（编号 939）、maker.txt 第 7 行（编号 6）、character.txt 第 75 行（编号 74）、events.txt 第 670 行（编号 1014）"
+		}
+	]
+}

@@ -1,0 +1,240 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "kingdom-adventurers",
+	"type": "mechanic",
+	"label": "居民属性、经验与寿命（简中暂译）",
+	"columns": {
+		"effect": {
+			"label": "影响"
+		},
+		"train": {
+			"label": "培养或补救"
+		}
+	},
+	"items": [
+		{
+			"id": "stat-hp",
+			"names": {
+				"zh-Hans": "HP",
+				"ja": "HP",
+				"en": "HP"
+			},
+			"category": "行动与战斗",
+			"stats": {
+				"effect": "HP 归零就无法行动。",
+				"train": "HP之源给全体居民增加该项经验。回复药给一人恢复 50% HP，群体回复药作用于全体。"
+			},
+			"source": "Android 2.5.9 日英 Manual.txt ID 5；Item.txt ID 44；Item.txt ID 27–28（简中暂译）",
+			"sourceVersion": "2.5.9",
+			"verified": false
+		},
+		{
+			"id": "stat-mp",
+			"names": {
+				"zh-Hans": "MP",
+				"ja": "MP",
+				"en": "MP"
+			},
+			"category": "行动与战斗",
+			"stats": {
+				"effect": "使用技能需要 MP。",
+				"train": "MP之源给全体居民增加该项经验。神圣之叶给一人补满 MP，神圣药草给全员补满。"
+			},
+			"source": "Android 2.5.9 日英 Manual.txt ID 5；Item.txt ID 45；Item.txt ID 31–32（简中暂译）",
+			"sourceVersion": "2.5.9",
+			"verified": false
+		},
+		{
+			"id": "stat-vigor",
+			"names": {
+				"zh-Hans": "活力",
+				"ja": "元気",
+				"en": "Vigor"
+			},
+			"category": "行动与战斗",
+			"stats": {
+				"effect": "白天活力耗尽后，居民仍能行动，但会变慢。早晨更常使用室内设施，白天更常使用户外设施，夜间则回家睡觉。",
+				"train": "活力之源给全体居民增加该项经验。活力饭团给一人补满，活力炖菜给全员补满。夜间想叫醒全员可用唤醒器。"
+			},
+			"source": "Android 2.5.9 日英 Manual.txt ID 5；Item.txt ID 46；Item.txt ID 33–34（简中暂译）；Android 2.5.9 日英 Manual.txt ID 2；Item.txt ID 38（简中暂译）",
+			"sourceVersion": "2.5.9",
+			"verified": false
+		},
+		{
+			"id": "stat-attack",
+			"names": {
+				"zh-Hans": "攻击",
+				"ja": "攻撃",
+				"en": "Attack"
+			},
+			"category": "行动与战斗",
+			"stats": {
+				"effect": "影响对敌人造成的伤害。",
+				"train": "力量之源给全体居民增加该项经验。"
+			},
+			"source": "Android 2.5.9 日英 Manual.txt ID 5；Item.txt ID 47（简中暂译）",
+			"sourceVersion": "2.5.9",
+			"verified": false
+		},
+		{
+			"id": "stat-defense",
+			"names": {
+				"zh-Hans": "防御",
+				"ja": "防御",
+				"en": "Defense"
+			},
+			"category": "行动与战斗",
+			"stats": {
+				"effect": "减轻受到的伤害。",
+				"train": "守护之源给全体居民增加该项经验。"
+			},
+			"source": "Android 2.5.9 日英 Manual.txt ID 5；Item.txt ID 48（简中暂译）",
+			"sourceVersion": "2.5.9",
+			"verified": false
+		},
+		{
+			"id": "stat-speed",
+			"names": {
+				"zh-Hans": "速度",
+				"ja": "早さ",
+				"en": "Speed"
+			},
+			"category": "行动与战斗",
+			"stats": {
+				"effect": "影响攻击频率。",
+				"train": "速度之源给全体居民增加该项经验。若只想提高赶路速度，可用疾速鞋。"
+			},
+			"source": "Android 2.5.9 日英 Manual.txt ID 5；Item.txt ID 49；Item.txt ID 57（简中暂译）",
+			"sourceVersion": "2.5.9",
+			"verified": false
+		},
+		{
+			"id": "stat-luck",
+			"names": {
+				"zh-Hans": "幸运",
+				"ja": "運",
+				"en": "Luck"
+			},
+			"category": "行动与战斗",
+			"stats": {
+				"effect": "影响暴击出现的概率。",
+				"train": "幸运之源给全体居民增加该项经验。"
+			},
+			"source": "Android 2.5.9 日英 Manual.txt ID 5；Item.txt ID 50（简中暂译）",
+			"sourceVersion": "2.5.9",
+			"verified": false
+		},
+		{
+			"id": "stat-intellect",
+			"names": {
+				"zh-Hans": "智力",
+				"ja": "頭脳",
+				"en": "Intellect"
+			},
+			"category": "生产与探索",
+			"stats": {
+				"effect": "工坊等技术工作需要智力。",
+				"train": "智慧之源给全体居民增加该项经验。"
+			},
+			"source": "Android 2.5.9 日英 Manual.txt ID 6；Item.txt ID 52（简中暂译）",
+			"sourceVersion": "2.5.9",
+			"verified": false
+		},
+		{
+			"id": "stat-dexterity",
+			"names": {
+				"zh-Hans": "灵巧",
+				"ja": "器用",
+				"en": "Dexterity"
+			},
+			"category": "生产与探索",
+			"stats": {
+				"effect": "有助于建筑施工。",
+				"train": "巧手之源给全体居民增加该项经验。"
+			},
+			"source": "Android 2.5.9 日英 Manual.txt ID 6；Item.txt ID 53（简中暂译）",
+			"sourceVersion": "2.5.9",
+			"verified": false
+		},
+		{
+			"id": "stat-gathering",
+			"names": {
+				"zh-Hans": "采集",
+				"ja": "採集",
+				"en": "Gathering"
+			},
+			"category": "生产与探索",
+			"stats": {
+				"effect": "更容易在野外找到材料。",
+				"train": "采集之源给全体居民增加该项经验。"
+			},
+			"source": "Android 2.5.9 日英 Manual.txt ID 6；Item.txt ID 54（简中暂译）",
+			"sourceVersion": "2.5.9",
+			"verified": false
+		},
+		{
+			"id": "stat-movement",
+			"names": {
+				"zh-Hans": "移动",
+				"ja": "移動",
+				"en": "Movement"
+			},
+			"category": "生产与探索",
+			"stats": {
+				"effect": "决定一次能搬运多少货物。",
+				"train": "移动之源给全体居民增加该项经验。"
+			},
+			"source": "Android 2.5.9 日英 Manual.txt ID 6；Item.txt ID 55（简中暂译）",
+			"sourceVersion": "2.5.9",
+			"verified": false
+		},
+		{
+			"id": "stat-heart",
+			"names": {
+				"zh-Hans": "爱心",
+				"ja": "ﾊｰﾄ",
+				"en": "Heart"
+			},
+			"category": "生产与探索",
+			"stats": {
+				"effect": "驱散迷雾需要的勇气。",
+				"train": "想一次驱散更大范围，用「驱雾范围扩大」技能。"
+			},
+			"source": "Android 2.5.9 日英 Manual.txt ID 6；Skill.txt ID 69（简中暂译）",
+			"sourceVersion": "2.5.9",
+			"verified": false
+		},
+		{
+			"id": "stat-lifespan",
+			"names": {
+				"zh-Hans": "寿命",
+				"ja": "寿命",
+				"en": "Lifespan"
+			},
+			"category": "救助",
+			"stats": {
+				"effect": "丧失行动能力后一直未获救助，寿命减 1。归零后居民永久离开。",
+				"train": "优先救助倒地居民。道具表另列魔法秘药、微量秘药和生命蜡烛，获取方式待确认。"
+			},
+			"source": "Android 2.5.9 日英 Manual.txt ID 6；Item.txt ID 35–37（简中暂译）",
+			"sourceVersion": "2.5.9",
+			"verified": false
+		},
+		{
+			"id": "resident-awakening",
+			"names": {
+				"zh-Hans": "居民觉醒",
+				"ja": "覚醒について",
+				"en": "Awakenings"
+			},
+			"category": "居民培养",
+			"stats": {
+				"effect": "居民觉醒后，等级上限提高。",
+				"train": "在「育成」中给居民使用与其职业相同的职业权利，累计达到要求时觉醒。"
+			},
+			"source": "Android 2.5.9 日英 Manual.txt ID 8（简中暂译）",
+			"sourceVersion": "2.5.9",
+			"verified": false
+		}
+	]
+}

@@ -1,0 +1,2821 @@
+{
+	"topics": [
+		{
+			"title": "大富翁选卡",
+			"source": "Android 1.6.4 日英 card.txt、help.txt 第 22 节，暂译",
+			"entries": [
+				{
+					"question": "库存空了，还没到超市，能直接补满吗？",
+					"answer": "用厨师卡补满库存。油箱见底则用加油卡。卡片可以花奖牌购买，也可以用本局卖出拉面所得兑换。",
+					"links": [
+						{
+							"page": "catalog",
+							"type": "item",
+							"id": "card-0"
+						},
+						{
+							"page": "catalog",
+							"type": "item",
+							"id": "card-1"
+						}
+					]
+				},
+				{
+					"question": "超市就在前面 3 格，应该用火箭卡吗？",
+					"answer": "用前进3格卡指定步数。火箭卡给的是 3 枚骰子，涡轮卡给 2 枚，都不指定点数。指定步数的卡有 1 到 6 格六种。",
+					"links": [
+						{
+							"page": "catalog",
+							"type": "item",
+							"id": "card-9"
+						},
+						{
+							"page": "catalog",
+							"type": "item",
+							"id": "card-3"
+						},
+						{
+							"page": "catalog",
+							"type": "item",
+							"id": "card-2"
+						},
+						{
+							"page": "catalog",
+							"type": "item",
+							"id": "card-7"
+						},
+						{
+							"page": "catalog",
+							"type": "item",
+							"id": "card-8"
+						},
+						{
+							"page": "catalog",
+							"type": "item",
+							"id": "card-10"
+						},
+						{
+							"page": "catalog",
+							"type": "item",
+							"id": "card-11"
+						},
+						{
+							"page": "catalog",
+							"type": "item",
+							"id": "card-12"
+						}
+					]
+				},
+				{
+					"question": "想让本回合得分翻倍，饥饿卡管用吗？",
+					"answer": "明确写着本回合得分翻倍的是梦幻调味料卡。饥饿卡的日文说明写供应份数翻倍，英文写顾客人数翻倍，不能直接当作得分加倍。",
+					"links": [
+						{
+							"page": "catalog",
+							"type": "item",
+							"id": "card-4"
+						},
+						{
+							"page": "catalog",
+							"type": "item",
+							"id": "card-5"
+						}
+					]
+				},
+				{
+					"question": "只剩最后一回合，加 3 次用卡机会能多走三回合吗？",
+					"answer": "不能。延长卡增加 1 回合，用卡次数＋3 只增加用卡机会。想留在当前格则用怠速卡。",
+					"links": [
+						{
+							"page": "catalog",
+							"type": "item",
+							"id": "card-13"
+						},
+						{
+							"page": "catalog",
+							"type": "item",
+							"id": "card-15"
+						},
+						{
+							"page": "catalog",
+							"type": "item",
+							"id": "card-6"
+						}
+					]
+				},
+				{
+					"question": "路过空地卖了面，为什么那里没有我的分店？",
+					"answer": "经过空地能卖面得分，停在空地才能直接开店。地区振兴卡能从所在格起建 6 格分店。其他玩家停在你的店上还有可能夺走它。",
+					"links": [
+						{
+							"page": "catalog",
+							"type": "mechanic",
+							"id": "help-22"
+						},
+						{
+							"page": "catalog",
+							"type": "item",
+							"id": "card-14"
+						}
+					]
+				}
+			]
+		},
+		{
+			"title": "经营与换周目",
+			"source": "Android 1.6.4 日英 help.txt，暂译",
+			"entries": [
+				{
+					"question": "想拿东京第二周目的赠礼，搬店就够了吗？",
+					"answer": "搬店只改变营业地区。要开启下一周目，先赢下地区指定大会，看完结局后从标题画面进入周目游玩。再次创建周目数据会覆盖旧数据，先确认要继承的内容。",
+					"links": [
+						{
+							"page": "catalog",
+							"type": "mechanic",
+							"id": "help-29"
+						},
+						{
+							"page": "catalog",
+							"type": "mechanic",
+							"id": "help-3"
+						},
+						{
+							"page": "catalog",
+							"type": "facility",
+							"id": "map-290"
+						}
+					]
+				},
+				{
+					"question": "投资已经开始了，还能加速吗？",
+					"answer": "可以。投资按现实时间计时，进行中仍能花奖牌缩短等待。想增加食材店的品种，优先看材料投资。",
+					"links": [
+						{
+							"page": "catalog",
+							"type": "mechanic",
+							"id": "help-3"
+						},
+						{
+							"page": "catalog",
+							"type": "mechanic",
+							"id": "help-8"
+						}
+					]
+				},
+				{
+					"question": "对手已经撤走，为什么没收到奖励？",
+					"answer": "对手赚够钱会自行离开，这种情况没有奖励。对方资金耗尽才有机会拿到配料等奖励。对手防护罩的效果是免受影响。",
+					"links": [
+						{
+							"page": "catalog",
+							"type": "mechanic",
+							"id": "help-20"
+						},
+						{
+							"page": "catalog",
+							"type": "item",
+							"id": "item-30"
+						}
+					]
+				},
+				{
+					"question": "顾客坐下后评分低，把两件相合的设施放一起就行吗？",
+					"answer": "看餐后评分要点餐桌或吧台，检查附近的环境装饰。建造时绿框内触发的设施相性提高的是设施人气。",
+					"links": [
+						{
+							"page": "catalog",
+							"type": "mechanic",
+							"id": "help-18"
+						},
+						{
+							"page": "catalog",
+							"type": "mechanic",
+							"id": "help-19"
+						}
+					]
+				},
+				{
+					"question": "半年评比选店员组，只看主厨吗？",
+					"answer": "看全体店员的烹饪、速度和接客总值。顾客组改看顾客等级总和，店铺组看各店人气与号召力总和。竞技场才要按各场的评分倍率选拉面。",
+					"links": [
+						{
+							"page": "catalog",
+							"type": "mechanic",
+							"id": "help-11"
+						},
+						{
+							"page": "catalog",
+							"type": "mechanic",
+							"id": "help-4"
+						}
+					]
+				},
+				{
+					"question": "怎么让客人吃完再去馆里另一家店？",
+					"answer": "提高顾客等级能增加连吃几家的机会。多开店、培养常客也能吸引顾客进馆。想直接增加来客，可以在推荐商店买招财猫。",
+					"links": [
+						{
+							"page": "catalog",
+							"type": "mechanic",
+							"id": "help-12"
+						},
+						{
+							"page": "catalog",
+							"type": "mechanic",
+							"id": "help-16"
+						},
+						{
+							"page": "catalog",
+							"type": "item",
+							"id": "item-26"
+						}
+					]
+				},
+				{
+					"question": "制作菜单里出现信箱，要去哪里交货？",
+					"answer": "打开制作菜单查看顾客心愿，按要求做出商品即可获得稀有奖牌。卡在剧情进度时，另找带主线标记的大会或大富翁关卡。",
+					"links": [
+						{
+							"page": "catalog",
+							"type": "mechanic",
+							"id": "help-13"
+						},
+						{
+							"page": "catalog",
+							"type": "mechanic",
+							"id": "help-23"
+						}
+					]
+				}
+			]
+		},
+		{
+			"title": "从设施反查投资和顾客",
+			"source": "Android 1.6.4，名称暂译",
+			"entries": [
+				{
+					"question": "想拿海盗观叶植物，要先解锁海盗顾客吗？",
+					"answer": "不用。第 2 周目起在东京都营业，先接待公务员。他喜欢酱油汤底、油拌面和极细卷面。收到他的首次赠礼后，再投资海盗船。海盗顾客需要住宅区 3 级，跟这条投资路线不同。",
+					"links": [
+						{
+							"page": "catalog",
+							"type": "facility",
+							"id": "map-290"
+						},
+						{
+							"page": "catalog",
+							"type": "customer",
+							"id": "customer-121"
+						},
+						{
+							"page": "catalog",
+							"type": "region",
+							"id": "prefecture-12"
+						}
+					]
+				},
+				{
+					"question": "还没到里三段，也有办法拿新型音响吗？",
+					"answer": "可以走石川县的投资路线。先接待当地的设计师，收到第一次赠礼后投资音响工厂。拿到新型音响后，强化至上限可追加 2 份副菜单。",
+					"links": [
+						{
+							"page": "catalog",
+							"type": "facility",
+							"id": "map-284"
+						},
+						{
+							"page": "catalog",
+							"type": "customer",
+							"id": "customer-189"
+						}
+					]
+				},
+				{
+					"question": "埼玉县和长野县的主播，哪位能帮我开公用电话？",
+					"answer": "找埼玉县的女主播，第一次赠礼开放高科技商店投资。长野县的播音员对应缆车投资，能拿湿巾机。英文版两人都叫 Announcer，注意看营业地区。",
+					"links": [
+						{
+							"page": "catalog",
+							"type": "facility",
+							"id": "map-278"
+						},
+						{
+							"page": "catalog",
+							"type": "facility",
+							"id": "map-271"
+						}
+					]
+				}
+			]
+		},
+		{
+			"title": "按设施分类找相性",
+			"source": "Android 1.6.4，build_combo ID 23–37",
+			"entries": [
+				{
+					"question": "溪流区一定要用喷泉吗？",
+					"answer": "溪流区要求植物和水景各一处。水景可以从水族箱、喷泉、日式池塘里选，植物可以先试开局就有的花坛或绿植。点击分类相性里的候选设施，可以继续查获取条件。",
+					"links": [
+						{
+							"page": "catalog",
+							"type": "mechanic",
+							"id": "compat-25"
+						},
+						{
+							"page": "catalog",
+							"type": "facility",
+							"id": "map-243"
+						}
+					]
+				},
+				{
+					"question": "清爽角要求的自动售货机，能换成冰淇淋售货机吗？",
+					"answer": "清爽角指定的是普通自动售货机，另一侧选运动类设施。冰淇淋售货机属于休息类，和运动类搭配可以尝试焕新区。两条规则分别列出，不能据此认定加成会叠加。",
+					"links": [
+						{
+							"page": "catalog",
+							"type": "mechanic",
+							"id": "compat-23"
+						},
+						{
+							"page": "catalog",
+							"type": "mechanic",
+							"id": "compat-34"
+						}
+					]
+				},
+				{
+					"question": "为什么同叫氛围区，人气加成却不一样？",
+					"answer": "看两边的分类。植物搭配风情类是 +10，两处风情类是 +20。比如室内灯属于风情类，想试第二种，可以把另一边的绿植换成灯笼。",
+					"links": [
+						{
+							"page": "catalog",
+							"type": "mechanic",
+							"id": "compat-26"
+						},
+						{
+							"page": "catalog",
+							"type": "mechanic",
+							"id": "compat-32"
+						}
+					]
+				},
+				{
+					"question": "想提高人气，咖啡馆风和复古流行风选哪个？",
+					"answer": "选咖啡馆风，店铺人气提高 2%。复古流行风提高的是号召力。若目标是让顾客更容易成为常客，可以先用开局的雅致风。",
+					"links": [
+						{
+							"page": "catalog",
+							"type": "facility",
+							"id": "style-3"
+						},
+						{
+							"page": "catalog",
+							"type": "facility",
+							"id": "style-4"
+						},
+						{
+							"page": "catalog",
+							"type": "facility",
+							"id": "style-1"
+						}
+					]
+				}
+			]
+		},
+		{
+			"title": "晋段与设施搭配",
+			"source": "Android 1.6.4，名称暂译",
+			"entries": [
+				{
+					"question": "拉面馆开了，怎么还没看到段位审查？",
+					"answer": "按全国篇攻略，先在拉面竞技场通关两次大会，等到拉面馆解锁的下个月。初段要经营者等级 4、拉面馆总人气 70、来客 70 人，另备 5,000G。晋段后可得六位料理台和高级观叶植物，汤底补充器则会在商店上架。",
+					"links": [
+						{
+							"page": "catalog",
+							"type": "mechanic",
+							"id": "grade-0"
+						},
+						{
+							"page": "catalog",
+							"type": "facility",
+							"id": "facility-9"
+						}
+					]
+				},
+				{
+					"question": "想拿三段的扬声器，人气不到 450 怎么办？",
+					"answer": "可以改为凑齐 5 种不同的设施相性。重复摆同一种搭配不增加种类数。先试花坛配绿植、绿植配招牌旗，再到建筑菜单左上角的相性图鉴查进度。经营者等级 10、9 名常客、30,000G 和三段考试仍然需要。",
+					"links": [
+						{
+							"page": "catalog",
+							"type": "mechanic",
+							"id": "grade-2"
+						},
+						{
+							"page": "combos",
+							"type": "facility",
+							"id": "map-236",
+							"label": "绿植的指定搭配",
+							"count": 2
+						}
+					]
+				},
+				{
+					"question": "黄金开罗像配花坛还是拉面像，哪组加的人气多？",
+					"answer": "配花坛的「温馨地带」加 100，配拉面像的「雕像节」加 80。普通皆传奖励 1 座黄金开罗像，里皆传奖励 5 座。这里比较的是指定组合带来的人气。",
+					"links": [
+						{
+							"page": "combos",
+							"type": "facility",
+							"id": "map-250",
+							"label": "黄金开罗像的指定搭配",
+							"count": 2
+						},
+						{
+							"page": "catalog",
+							"type": "mechanic",
+							"id": "grade-10"
+						},
+						{
+							"page": "catalog",
+							"type": "mechanic",
+							"id": "grade-15"
+						}
+					]
+				},
+				{
+					"question": "八段送了两座拉面像，放同一桌旁能叠加吗？",
+					"answer": "按攻略的满强化示例，两座拉面像对同一桌只生效一次，用餐速度 +200%。换成一座拉面像和一个招财猫摆件，可以合计 +300%。别用同名的招财猫道具代替摆件，它增加的是客流。",
+					"links": [
+						{
+							"page": "catalog",
+							"type": "facility",
+							"id": "map-249"
+						},
+						{
+							"page": "catalog",
+							"type": "facility",
+							"id": "map-282"
+						},
+						{
+							"page": "catalog",
+							"type": "item",
+							"id": "item-26"
+						}
+					]
+				}
+			]
+		},
+		{
+			"title": "按日期安排经营",
+			"source": "Android 1.6.4 weeklybonus，实际以游戏公告为准",
+			"entries": [
+				{
+					"question": "制面和熬汤的材料分别哪天买划算？",
+					"answer": "周一熬汤食材半价，周三拉面配料半价，周五制面食材半价。想练材料等级，另看日期尾数：3 对应制面材料，5 对应汤底材料，8 对应配料和副菜单。",
+					"links": [
+						{
+							"page": "catalog",
+							"type": "mechanic",
+							"id": "calendar-1"
+						},
+						{
+							"page": "catalog",
+							"type": "mechanic",
+							"id": "calendar-3"
+						},
+						{
+							"page": "catalog",
+							"type": "mechanic",
+							"id": "calendar-5"
+						}
+					]
+				},
+				{
+					"question": "周二和周日都写庆典优惠，哪天能省参加体力？",
+					"answer": "周日参加庆典的体力减半，周二减半的是庆典中的活动费用。想省大会挑战体力则看周四，想省制作拉面的体力看每月 7、17、27 日。",
+					"links": [
+						{
+							"page": "catalog",
+							"type": "mechanic",
+							"id": "calendar-2"
+						},
+						{
+							"page": "catalog",
+							"type": "mechanic",
+							"id": "calendar-9"
+						}
+					]
+				},
+				{
+					"question": "拉面解析所的经验到底是双倍还是 1.2 倍？",
+					"answer": "周一和周五的日文标题写双倍，但日文正文写 1.2 倍，英文正文写 120%，攻略也列 1.2 倍。建议先按 1.2 倍估算。周六是抽签解析多给 2 个道具，和经验加成分开算。",
+					"links": [
+						{
+							"page": "catalog",
+							"type": "mechanic",
+							"id": "calendar-18"
+						},
+						{
+							"page": "catalog",
+							"type": "mechanic",
+							"id": "calendar-8"
+						}
+					]
+				}
+			]
+		},
+		{
+			"title": "经营者等级奖励怎么选",
+			"source": "Android 1.6.4，名称暂译",
+			"entries": [
+				{
+					"question": "顾客想吃沾面，奖励列表里还没看到许可，怎么办？",
+					"answer": "先提升经营者等级。制作拉面、让对手撤店、在竞技场获胜都能赚经验，顾客来店也会按顾客等级提供经验。升级会给奖励点，并逐步开放新选项。看到「沾面许可」后用点数兑换，油拌面和中华凉面要分别解锁。（help.txt ID 10、12；rank.txt ID 0–2）",
+					"links": [
+						{
+							"page": "catalog",
+							"type": "mechanic",
+							"id": "rank-1"
+						},
+						{
+							"page": "catalog",
+							"type": "mechanic",
+							"id": "rank-0"
+						},
+						{
+							"page": "catalog",
+							"type": "mechanic",
+							"id": "rank-2"
+						}
+					]
+				},
+				{
+					"question": "已经增加熬汤材料数，为什么碗里还是加不了更多配料？",
+					"answer": "这两项奖励管的是不同步骤。熬汤时想多放食材，选「增加熬汤材料数」；往面上加配料时碰到数量上限，选「增加配料数」。（rank.txt ID 5、6）",
+					"links": [
+						{
+							"page": "catalog",
+							"type": "mechanic",
+							"id": "rank-5"
+						},
+						{
+							"page": "catalog",
+							"type": "mechanic",
+							"id": "rank-6"
+						}
+					]
+				},
+				{
+					"question": "拉面馆里的一家店座位不够，直接扩建拉面馆有用吗？",
+					"answer": "扩建拉面馆增加的是用地。座位、店员和店内设备的数量取决于店铺大小，想增加座位就看更大的店铺。要是座位够、店外排队的位置不够，另有「增加排队地砖」。（help.txt ID 17；rank.txt ID 13、15–19）",
+					"links": [
+						{
+							"page": "catalog",
+							"type": "mechanic",
+							"id": "rank-13"
+						},
+						{
+							"page": "catalog",
+							"type": "mechanic",
+							"id": "rank-17"
+						},
+						{
+							"page": "catalog",
+							"type": "mechanic",
+							"id": "rank-19"
+						}
+					]
+				},
+				{
+					"question": "想在大会开场前就给战术槽充能，应该选「战术提升」吗？",
+					"answer": "赛前用魂点填战术槽要选「战术充能」。「战术提升」加快的是大会期间战术槽的积累速度。（rank.txt ID 7、49）",
+					"links": [
+						{
+							"page": "catalog",
+							"type": "mechanic",
+							"id": "rank-49"
+						},
+						{
+							"page": "catalog",
+							"type": "mechanic",
+							"id": "rank-7"
+						}
+					]
+				},
+				{
+					"question": "提高了招募等级，为什么参加大会还是带不了更多人？",
+					"answer": "「提高招募等级」让你能招到高一档的店员。想多带人要选「增加活动人数」。选人时再看活动技能，相同的技能只生效一次。（help.txt ID 15；rank.txt ID 9、10）",
+					"links": [
+						{
+							"page": "catalog",
+							"type": "mechanic",
+							"id": "rank-9"
+						},
+						{
+							"page": "catalog",
+							"type": "mechanic",
+							"id": "rank-10"
+						}
+					]
+				}
+			]
+		},
+		{
+			"title": "按汤底选址与住宅区投资",
+			"source": "Android 1.6.4，prefecture、customer、invest_build",
+			"entries": [
+				{
+					"question": "只有一款拿手汤底，搬到哪里能照顾当地全部 8 名顾客的口味？",
+					"answer": "味噌选长野县或岐阜县，酱油选奈良县，豚骨选长崎县。按 51 个营业地区的顾客名单统计，只有这四处的 8 人偏好同一种汤底。面食和面条偏好还要分开看，人数也不代表来店概率。",
+					"links": [
+						{
+							"page": "catalog",
+							"type": "region",
+							"id": "prefecture-16"
+						},
+						{
+							"page": "catalog",
+							"type": "region",
+							"id": "prefecture-20"
+						},
+						{
+							"page": "catalog",
+							"type": "region",
+							"id": "prefecture-28"
+						},
+						{
+							"page": "catalog",
+							"type": "region",
+							"id": "prefecture-41"
+						}
+					]
+				},
+				{
+					"question": "主打盐味汤底，暂时不投资住宅区，去哪开店？",
+					"answer": "香川县。当地不用住宅投资就能遇到的上班族、保安、女孩和偶像都喜欢盐味。住宅区升满后，新增顾客中有 2 人喜欢豚骨、2 人喜欢酱油。",
+					"links": [
+						{
+							"page": "catalog",
+							"type": "region",
+							"id": "prefecture-36"
+						}
+					]
+				},
+				{
+					"question": "北海道西北的住宅区升到 2 级，为什么来了诗人，没来警察？",
+					"answer": "这里的投资顺序是 1 级工程师、2 级诗人、3 级警察、4 级游客。想见警察还要再升一级。诗人和警察都喜欢酱油汤底。",
+					"links": [
+						{
+							"page": "catalog",
+							"type": "region",
+							"id": "prefecture-0"
+						},
+						{
+							"page": "catalog",
+							"type": "customer",
+							"id": "customer-3"
+						}
+					]
+				},
+				{
+					"question": "到了开罗岛，怎么才能见到石油大王？",
+					"answer": "第 3 周目起在开罗岛营业。先拿开罗君大军的第 1 次赠礼，解锁住宅区投资。升到 3 级时新增的是量产歪罗君，到 4 级才是石油大王。可以提前准备味噌汤底和细微波面。",
+					"links": [
+						{
+							"page": "catalog",
+							"type": "region",
+							"id": "prefecture-50"
+						},
+						{
+							"page": "catalog",
+							"type": "customer",
+							"id": "customer-407"
+						}
+					]
+				}
+			]
+		},
+		{
+			"title": "经营道具的作用对象",
+			"source": "Android 1.6.4，itemdata #0–10、24–25",
+			"entries": [
+				{
+					"question": "店里排队太久，应该加快顾客走路还是吃饭？",
+					"answer": "顾客走得慢就用顾客移速提升；座位一直被占着就用顾客进食加速。想让排队的人多等一会儿，可以用柔软地板，排队耐心上限会变为两倍。",
+					"links": [
+						{
+							"page": "catalog",
+							"type": "item",
+							"id": "item-9"
+						}
+					]
+				},
+				{
+					"question": "为什么用了「触发气场」，店员却没有变化？",
+					"answer": "「触发气场」作用于全体顾客。想让全体店员发动气场，用干劲饮料；想暂时不掉体力，用抗疲劳剂DX。",
+					"links": [
+						{
+							"page": "catalog",
+							"type": "item",
+							"id": "item-10"
+						},
+						{
+							"page": "catalog",
+							"type": "item",
+							"id": "item-25"
+						}
+					]
+				}
+			]
+		},
+		{
+			"title": "地区活力与食欲",
+			"entries": [
+				{
+					"question": "怎么判断该用宣传气球还是拉面喇叭？",
+					"answer": "看下降的是来客数还是点单数。地区活力低于80%时来客锐减，用宣传气球恢复25%；食欲低于80%时点单锐减，用拉面喇叭恢复25%。还没买到道具时也可迁店。",
+					"links": [
+						{
+							"page": "catalog",
+							"type": "item",
+							"id": "item-27"
+						},
+						{
+							"page": "catalog",
+							"type": "item",
+							"id": "item-28"
+						}
+					]
+				}
+			]
+		},
+		{
+			"title": "副菜单与配料升级",
+			"entries": [
+				{
+					"question": "稀有配料只有一份，怎么集中练等级？",
+					"answer": "把它单独放进副菜单，撤下其他副菜单商品。桌边再摆能增加副菜单点单数的不同摆件，让顾客反复点这一种配料。",
+					"links": [
+						{
+							"page": "catalog",
+							"type": "facility",
+							"id": "map-283"
+						},
+						{
+							"page": "catalog",
+							"type": "facility",
+							"id": "map-284"
+						}
+					]
+				}
+			]
+		},
+		{
+			"title": "大富翁路线与店员成长",
+			"entries": [
+				{
+					"question": "大富翁前期去哪条路线兼顾赚钱和练人？",
+					"answer": "重复跑最早开放的通往下个地区的路线，带上想培养的店员。同行店员能提升能力；车子优先配大油箱和适应地形的轮胎，避免大容量车身耗油过快。",
+					"links": [
+						{
+							"page": "catalog",
+							"type": "mechanic",
+							"id": "news-30"
+						},
+						{
+							"page": "catalog",
+							"type": "equipment",
+							"id": "equipment-car5"
+						}
+					]
+				},
+				{
+					"question": "经过加油站或超市，为什么没补满？",
+					"answer": "经过加油站只补少量汽油，停在上面才加满。超市补的是库存，同样要停下才能补满。（Android 1.6.4，help.txt ID 22）",
+					"links": [
+						{
+							"page": "catalog",
+							"type": "mechanic",
+							"id": "odyssey-refills"
+						}
+					]
+				},
+				{
+					"question": "沙地走不远，遇到龙卷风又丢货，换哪种配件？",
+					"answer": "通过沙地时会减速，用履带抵消。龙卷风则是停在格子上才会损失库存，要换耐风车身。两种问题分别看轮胎和车身。（Android 1.6.4，help.txt ID 22，carparts.txt ID 28、10）",
+					"links": [
+						{
+							"page": "catalog",
+							"type": "equipment",
+							"id": "equipment-car28"
+						},
+						{
+							"page": "catalog",
+							"type": "equipment",
+							"id": "equipment-car10"
+						}
+					]
+				}
+			]
+		},
+		{
+			"title": "制面、熬汤与旧菜单",
+			"entries": [
+				{
+					"question": "制面转盘的中奖率和波动幅度有什么区别？",
+					"answer": "中奖率决定转盘出现中奖格的概率，波动幅度决定转盘能出现的最大数值。想增加中奖格，可以先比较面粉；想提高上限，可以比较碱水。换碱水也会改变面形，记得再核对汤底相性。（Android 1.6.4，help.txt ID 2）",
+					"links": [
+						{
+							"page": "catalog",
+							"type": "mechanic",
+							"id": "topics-1"
+						},
+						{
+							"page": "catalog",
+							"type": "mechanic",
+							"id": "topics-0"
+						}
+					]
+				},
+				{
+					"question": "熬汤时想触发蔬菜连携，放两份同样的菜行吗？",
+					"answer": "同类食材要选不同种，例如生姜搭大蒜，不要用两份生姜。食材按顺序下锅，搭配得当能提升汤的味道，连携越多，倍率加成越高。（Android 1.6.4，help.txt ID 2；同类搭配限制见熬汤攻略）",
+					"links": [
+						{
+							"page": "catalog",
+							"type": "ingredient",
+							"id": "ingredient-s3"
+						},
+						{
+							"page": "catalog",
+							"type": "ingredient",
+							"id": "ingredient-s4"
+						}
+					]
+				},
+				{
+					"question": "旧拉面不卖了，还能换什么？",
+					"answer": "在拉面解析所消耗不再需要的拉面，可以选魂点、经营者升级用的经验，或抽签换随机道具。卖出的碗数越多，解析结果越好。（Android 1.6.4，help.txt ID 9）",
+					"links": [
+						{
+							"page": "catalog",
+							"type": "mechanic",
+							"id": "help-9"
+						},
+						{
+							"page": "catalog",
+							"type": "mechanic",
+							"id": "news-31"
+						}
+					]
+				}
+			]
+		},
+		{
+			"title": "店员分工与技能",
+			"entries": [
+				{
+					"question": "分店接客能力很高，为什么查不到顾客喜好？",
+					"answer": "只有本店会调查顾客喜好。让接客能力高的店员在本店收餐券，能更快查明喜好，还能一次端更多碗。（Android 1.6.4，help.txt ID 14）",
+					"links": [
+						{
+							"page": "catalog",
+							"type": "mechanic",
+							"id": "help-14"
+						},
+						{
+							"page": "catalog",
+							"type": "staff",
+							"id": "clerk-55"
+						}
+					]
+				},
+				{
+					"question": "煮面跟不上，还是出餐经常失败，该练什么？",
+					"answer": "先看店员的烹饪能力。低于拉面的难度时容易失败，提高烹饪能力也能增加一次煮面的量。如果只是来回走得慢，才需要提升速度。（Android 1.6.4，help.txt ID 14）",
+					"links": [
+						{
+							"page": "catalog",
+							"type": "mechanic",
+							"id": "help-14"
+						},
+						{
+							"page": "catalog",
+							"type": "mechanic",
+							"id": "news-8"
+						},
+						{
+							"page": "catalog",
+							"type": "staff",
+							"id": "clerk-51"
+						}
+					]
+				},
+				{
+					"question": "想让顾客更常出现气场，选哪种收尾技能？",
+					"answer": "想在买餐券时触发，选提升魅力的「激发魅力」；想在用餐时触发，选提升号召力的「气场涌现」。前者看烹饪和接客，后者看接客和速度。（Android 1.6.4，help.txt ID 14，finishskill.txt ID 9、4）",
+					"links": [
+						{
+							"page": "catalog",
+							"type": "skill",
+							"id": "skill-finish9"
+						},
+						{
+							"page": "catalog",
+							"type": "skill",
+							"id": "skill-finish4"
+						}
+					]
+				},
+				{
+					"question": "庆典带两名活动技能完全一样的店员，效果能翻倍吗？",
+					"answer": "不能。庆典、大富翁和大会都会触发同行店员的活动技能，但完全相同的技能只生效一次。用升级奖励增加同行名额后，优先带技能不同的店员。（Android 1.6.4，help.txt ID 15）",
+					"links": [
+						{
+							"page": "catalog",
+							"type": "mechanic",
+							"id": "help-15"
+						},
+						{
+							"page": "catalog",
+							"type": "mechanic",
+							"id": "rank-10"
+						}
+					]
+				},
+				{
+					"question": "暂时不用的店员放进休息室还要发工资吗？",
+					"answer": "不用，但休息室里的店员也不计入店员比赛的合计值。准备参赛时，先确认主力有没有回到岗位。（Android 1.6.4，help.txt ID 14）",
+					"links": [
+						{
+							"page": "catalog",
+							"type": "mechanic",
+							"id": "help-14"
+						},
+						{
+							"page": "catalog",
+							"type": "mechanic",
+							"id": "help-11"
+						}
+					]
+				}
+			]
+		},
+		{
+			"title": "奖杯目标与奖励",
+			"entries": [
+				{
+					"question": "来客已经有 1000 人了，为什么还没拿到 10 名常客的奖杯？",
+					"answer": "来客人数和常客人数分开算。来客达到 1000 人可得 1 个「强化设施」。想拿常客奖杯，要按顾客喜好做拉面，让满意的顾客成为常客。凑齐 10 名常客可得 1 本「速度之书·高级篇」。（Android 1.6.4，help.txt ID 1、28，trophy.txt ID 1、11，itemdata.txt ID 31、17）",
+					"links": [
+						{
+							"page": "catalog",
+							"type": "award",
+							"id": "trophy-1"
+						},
+						{
+							"page": "catalog",
+							"type": "award",
+							"id": "trophy-11"
+						}
+					]
+				},
+				{
+					"question": "想靠做拉面拿暗物质学习书，制面、熬汤和制作拉面各要多少次？",
+					"answer": "制面和熬汤各有一座 60 次奖杯，分别奖励 1 本。制作拉面另算，达到 80 次可得 1 本，达到 150 次可得 3 本。（Android 1.6.4，trophy.txt ID 18、21、34、35，itemdata.txt ID 23）",
+					"links": [
+						{
+							"page": "catalog",
+							"type": "award",
+							"id": "trophy-18"
+						},
+						{
+							"page": "catalog",
+							"type": "award",
+							"id": "trophy-21"
+						},
+						{
+							"page": "catalog",
+							"type": "award",
+							"id": "trophy-34"
+						},
+						{
+							"page": "catalog",
+							"type": "award",
+							"id": "trophy-35"
+						}
+					]
+				}
+			]
+		},
+		{
+			"title": "竞技场与奖牌商品",
+			"source": "Android 1.6.4 日英 rally、medalitem、help，简中暂译",
+			"entries": [
+				{
+					"question": "打过世界大赛就能参加真·世界大赛吗？",
+					"answer": "需要拿到世界大赛冠军。还进不了世界大赛的话，先拿下世界大赛资格赛。",
+					"links": [
+						{
+							"page": "catalog",
+							"type": "competition",
+							"id": "rally-10"
+						},
+						{
+							"page": "catalog",
+							"type": "competition",
+							"id": "rally-11"
+						},
+						{
+							"page": "catalog",
+							"type": "competition",
+							"id": "rally-12"
+						}
+					]
+				},
+				{
+					"question": "全国大赛的参赛资格怎么拿？",
+					"answer": "先赢全国大赛资格赛。比赛时想让在店顾客一起产生气场，用「灵魂一碗」；提升号召力只会让其中一人立刻产生气场。",
+					"links": [
+						{
+							"page": "catalog",
+							"type": "competition",
+							"id": "rally-8"
+						},
+						{
+							"page": "catalog",
+							"type": "competition",
+							"id": "rally-9"
+						},
+						{
+							"page": "catalog",
+							"type": "mechanic",
+							"id": "help-4"
+						}
+					]
+				},
+				{
+					"question": "想去东京营业，为什么只投材料没用？",
+					"answer": "材料投资扩充食材。扩区要找东京都扩区挑战，开店后前往地区图鉴查看首批顾客的口味。",
+					"links": [
+						{
+							"page": "catalog",
+							"type": "competition",
+							"id": "rally-125"
+						},
+						{
+							"page": "catalog",
+							"type": "region",
+							"id": "prefecture-12"
+						},
+						{
+							"page": "catalog",
+							"type": "mechanic",
+							"id": "help-3"
+						}
+					]
+				},
+				{
+					"question": "北海道西南和东南是同一场挑战吗？",
+					"answer": "分两场。看挑战名里的方位，西南、东南、东北分别对应不同的营业区域。",
+					"links": [
+						{
+							"page": "catalog",
+							"type": "competition",
+							"id": "rally-87"
+						},
+						{
+							"page": "catalog",
+							"type": "competition",
+							"id": "rally-91"
+						},
+						{
+							"page": "catalog",
+							"type": "competition",
+							"id": "rally-95"
+						}
+					]
+				},
+				{
+					"question": "在同一地区开久了，客人来得少、吃得也少怎么办？",
+					"answer": "把本店迁到其他地区，让原地区恢复活力和食欲。前者关系到来店率，后者影响食量。",
+					"links": [
+						{
+							"page": "catalog",
+							"type": "mechanic",
+							"id": "help-3"
+						}
+					]
+				},
+				{
+					"question": "想要猪腿骨和猪脊骨，打同一章就行吗？",
+					"answer": "汤底行家的挑战书第1章列的是猪腿骨，第5章才列猪脊骨。两者都是豚骨食材。",
+					"links": [
+						{
+							"page": "catalog",
+							"type": "competition",
+							"id": "rally-62"
+						},
+						{
+							"page": "catalog",
+							"type": "ingredient",
+							"id": "ingredient-s10"
+						},
+						{
+							"page": "catalog",
+							"type": "competition",
+							"id": "rally-66"
+						},
+						{
+							"page": "catalog",
+							"type": "ingredient",
+							"id": "ingredient-s11"
+						}
+					]
+				},
+				{
+					"question": "芝麻油一定要打完汤底行家第3章才能买？",
+					"answer": "不一定。挑战表把芝麻油列在第3章，但攻略页注明可能开局就能买到。先去食材店确认，别把进货通知当作首次解锁。",
+					"links": [
+						{
+							"page": "catalog",
+							"type": "ingredient",
+							"id": "ingredient-s37"
+						},
+						{
+							"page": "catalog",
+							"type": "competition",
+							"id": "rally-64"
+						}
+					]
+				},
+				{
+					"question": "想做筋道碱水的面，应该接面粉挑战吗？",
+					"answer": "选登山家的挑战书第1章，通关后能买筋道碱水。北方大地第1章对应芦荟面粉。",
+					"links": [
+						{
+							"page": "catalog",
+							"type": "competition",
+							"id": "rally-73"
+						},
+						{
+							"page": "catalog",
+							"type": "ingredient",
+							"id": "ingredient-n20"
+						},
+						{
+							"page": "catalog",
+							"type": "competition",
+							"id": "rally-68"
+						},
+						{
+							"page": "catalog",
+							"type": "ingredient",
+							"id": "ingredient-n2"
+						}
+					]
+				},
+				{
+					"question": "味付蛋和红姜丝要分别挑战吗？",
+					"answer": "两种配料都在大胃王的挑战书第1章通关后进货，需要再到南瓜食材店购买。",
+					"links": [
+						{
+							"page": "catalog",
+							"type": "competition",
+							"id": "rally-78"
+						},
+						{
+							"page": "catalog",
+							"type": "product",
+							"id": "product-t5"
+						},
+						{
+							"page": "catalog",
+							"type": "product",
+							"id": "product-t12"
+						}
+					]
+				},
+				{
+					"question": "想同时补充白味噌和赤味噌，选哪套？",
+					"answer": "味噌汤底套装列有赤味噌和白味噌各 2 份，另有混合味噌 2 份、特产味噌 1 份。",
+					"links": [
+						{
+							"page": "catalog",
+							"type": "item",
+							"id": "medalitem-12"
+						},
+						{
+							"page": "catalog",
+							"type": "ingredient",
+							"id": "ingredient-s30"
+						},
+						{
+							"page": "catalog",
+							"type": "ingredient",
+							"id": "ingredient-s31"
+						}
+					]
+				},
+				{
+					"question": "想拿汤咖喱，北海道小菜套装里有吗？",
+					"answer": "有，套装列有汤咖喱 1 份，另有北海道炸鸡、炸土豆和鱿鱼饭各 2 份。",
+					"links": [
+						{
+							"page": "catalog",
+							"type": "item",
+							"id": "medalitem-18"
+						},
+						{
+							"page": "catalog",
+							"type": "dish",
+							"id": "dish-19"
+						}
+					]
+				},
+				{
+					"question": "大富翁双倍速能让本店时间继续走吗？",
+					"answer": "双倍速只加快大富翁。要在全屏游玩时让本店时间继续走，选大富翁额外设置，自动游玩也在这里开启。",
+					"links": [
+						{
+							"page": "catalog",
+							"type": "item",
+							"id": "medalitem-38"
+						},
+						{
+							"page": "catalog",
+							"type": "item",
+							"id": "medalitem-39"
+						}
+					]
+				},
+				{
+					"question": "灵魂点数存满了，该选补充还是上限提升？",
+					"answer": "选上限提升，能多存 50 点。补充灵魂点数用于缺点数时。",
+					"links": [
+						{
+							"page": "catalog",
+							"type": "item",
+							"id": "medalitem-40"
+						},
+						{
+							"page": "catalog",
+							"type": "item",
+							"id": "medalitem-1"
+						}
+					]
+				},
+				{
+					"question": "店员休息室满了怎么扩？",
+					"answer": "奖牌商品里的扩建休息室可以多容纳 5 人。改名卡只改名字，不增加容量。",
+					"links": [
+						{
+							"page": "catalog",
+							"type": "item",
+							"id": "medalitem-2"
+						},
+						{
+							"page": "catalog",
+							"type": "item",
+							"id": "medalitem-4"
+						}
+					]
+				},
+				{
+					"question": "想在参赛之前知道推荐食材，哪里能看？",
+					"answer": "助手推荐标记覆盖大会、大富翁和庆典，参加前就会显示推荐食材。",
+					"links": [
+						{
+							"page": "catalog",
+							"type": "item",
+							"id": "medalitem-44"
+						}
+					]
+				}
+			]
+		},
+		{
+			"title": "制面、熬汤与食材经验",
+			"source": "Android 1.6.4 日英原表，简中暂译",
+			"entries": [
+				{
+					"question": "高峰期煮面太慢，又想保留豚骨汤，先换哪种面？",
+					"answer": "先试极细直面。粗细决定煮面时间，极细面也适合豚骨汤。还没开放极细时，可以先用细直面。",
+					"links": [
+						{
+							"page": "catalog",
+							"type": "mechanic",
+							"id": "news-6"
+						},
+						{
+							"page": "catalog",
+							"type": "ingredient",
+							"id": "ingredient-1"
+						},
+						{
+							"page": "catalog",
+							"type": "ingredient",
+							"id": "ingredient-2"
+						},
+						{
+							"page": "catalog",
+							"type": "mechanic",
+							"id": "rank-4"
+						}
+					]
+				},
+				{
+					"question": "想提高分量和号召力，面要做直还是做卷？",
+					"answer": "试粗卷面。粗和卷都有利于这两项，但粗面煮得久，分量高还会延长顾客进食时间。改形状后再看一次转盘中奖率。",
+					"links": [
+						{
+							"page": "catalog",
+							"type": "mechanic",
+							"id": "topics-2"
+						},
+						{
+							"page": "catalog",
+							"type": "ingredient",
+							"id": "ingredient-14"
+						},
+						{
+							"page": "catalog",
+							"type": "mechanic",
+							"id": "news-14"
+						}
+					]
+				},
+				{
+					"question": "面和汤做好后，怎样让原料拿到经验？",
+					"answer": "把自制面和自制汤用来制作拉面，两边用到的食材都能积累经验。常用面粉和碱水升级还能提高中奖率和波动幅度。",
+					"links": [
+						{
+							"page": "catalog",
+							"type": "mechanic",
+							"id": "topics-3"
+						},
+						{
+							"page": "catalog",
+							"type": "mechanic",
+							"id": "topics-7"
+						},
+						{
+							"page": "catalog",
+							"type": "mechanic",
+							"id": "topics-1"
+						}
+					]
+				},
+				{
+					"question": "海鲜数值很高，成品就会另算海鲜汤吗？",
+					"answer": "不会单列海鲜汤。判定只比较酱油、味噌、豚骨和盐味四项。日文提示说最高项决定类型，没交代并列时如何选。",
+					"links": [
+						{
+							"page": "catalog",
+							"type": "mechanic",
+							"id": "topics-6"
+						},
+						{
+							"page": "catalog",
+							"type": "ingredient",
+							"id": "ingredient-s46"
+						}
+					]
+				},
+				{
+					"question": "想多出汁，所有食材都要尽早下锅吗？",
+					"answer": "不一定。有的食材越煮出汁越多，有的正相反。保留食材组合，交换下锅顺序比较出汁，还可以观察连携是否变化。",
+					"links": [
+						{
+							"page": "catalog",
+							"type": "mechanic",
+							"id": "topics-4"
+						},
+						{
+							"page": "catalog",
+							"type": "mechanic",
+							"id": "topics-5"
+						}
+					]
+				}
+			]
+		},
+		{
+			"title": "奖牌礼包与食材获取",
+			"source": "Android 1.6.4 日英原表，简中暂译",
+			"entries": [
+				{
+					"question": "面粉之王和大师碱水在同一包吗？",
+					"answer": "分两包。最强面粉套装含面粉之王 3 份，最强碱水套装含大师碱水 3 份。两种原料也都列作拉面机会奖品。",
+					"links": [
+						{
+							"page": "catalog",
+							"type": "item",
+							"id": "medalitem-10"
+						},
+						{
+							"page": "catalog",
+							"type": "ingredient",
+							"id": "ingredient-n17"
+						},
+						{
+							"page": "catalog",
+							"type": "item",
+							"id": "medalitem-11"
+						},
+						{
+							"page": "catalog",
+							"type": "ingredient",
+							"id": "ingredient-n38"
+						}
+					]
+				},
+				{
+					"question": "想补黑蒜和开罗高汤，该选特殊汤底套装 A 还是 B？",
+					"answer": "黑蒜在 A，开罗高汤在 B，各 1 份。A 另有黑猩猩油和鸭田先生，B 另有熊克斯蜂蜜和糯猪肉。",
+					"links": [
+						{
+							"page": "catalog",
+							"type": "item",
+							"id": "medalitem-16"
+						},
+						{
+							"page": "catalog",
+							"type": "ingredient",
+							"id": "ingredient-s43"
+						},
+						{
+							"page": "catalog",
+							"type": "item",
+							"id": "medalitem-17"
+						},
+						{
+							"page": "catalog",
+							"type": "ingredient",
+							"id": "ingredient-s46"
+						}
+					]
+				},
+				{
+					"question": "买了海味配料包，为什么找不到熬汤用的蛤蜊？",
+					"answer": "海味配料包给的是碗上加的蛤蜊。要下锅熬汤，请看海鲜汤底套装。两包各含 2 份，对应不同图鉴条目。",
+					"links": [
+						{
+							"page": "catalog",
+							"type": "item",
+							"id": "medalitem-32"
+						},
+						{
+							"page": "catalog",
+							"type": "product",
+							"id": "product-t18"
+						},
+						{
+							"page": "catalog",
+							"type": "item",
+							"id": "medalitem-15"
+						},
+						{
+							"page": "catalog",
+							"type": "ingredient",
+							"id": "ingredient-s19"
+						}
+					]
+				},
+				{
+					"question": "想要冲绳苦瓜杂炒，除了参加庆典还能去哪找？",
+					"answer": "九州与冲绳小菜套装中有 1 份。要作为副菜单出售，厨房还需要烹饪器具。",
+					"links": [
+						{
+							"page": "catalog",
+							"type": "dish",
+							"id": "dish-47"
+						},
+						{
+							"page": "catalog",
+							"type": "item",
+							"id": "medalitem-25"
+						}
+					]
+				},
+				{
+					"question": "拉面机会还没亮满三盏灯，怎么又转了一次？",
+					"answer": "除了三盏灯触发的抽奖，每次落球也会累积右上角量表，满了会额外转一次。想抽好奖品可留意银框和金框机台。",
+					"links": [
+						{
+							"page": "catalog",
+							"type": "mechanic",
+							"id": "help-24"
+						},
+						{
+							"page": "catalog",
+							"type": "mechanic",
+							"id": "help-26"
+						}
+					]
+				},
+				{
+					"question": "当地投资建好了，大富翁里怎么拿食材？",
+					"answer": "看地图上新出现的建筑，设法停在建筑格才有机会拿到食材。离目标正好一格时可用前进 1 格的卡。",
+					"links": [
+						{
+							"page": "catalog",
+							"type": "mechanic",
+							"id": "news-28"
+						},
+						{
+							"page": "catalog",
+							"type": "mechanic",
+							"id": "help-22"
+						},
+						{
+							"page": "catalog",
+							"type": "item",
+							"id": "card-7"
+						}
+					]
+				}
+			]
+		},
+		{
+			"title": "菜单、客流与经营成本",
+			"source": "Android 1.6.4 日英原表，简中暂译",
+			"entries": [
+				{
+					"question": "新拉面售价很高，卖出去时怎么没看到扣材料费？",
+					"answer": "材料费在下月初扣，不是每卖一碗当场扣。加配料能提高售价，调菜单时别忘了为月初的成本留钱。",
+					"links": [
+						{
+							"page": "catalog",
+							"type": "mechanic",
+							"id": "help-2"
+						},
+						{
+							"page": "catalog",
+							"type": "mechanic",
+							"id": "news-23"
+						}
+					]
+				},
+				{
+					"question": "同一碗面换人做就不好吃了，该先练速度吗？",
+					"answer": "先检查烹饪能力能否应付这碗面的难度。能力不足会影响味道，可以给负责制作的店员用烹饪之书。",
+					"links": [
+						{
+							"page": "catalog",
+							"type": "mechanic",
+							"id": "news-8"
+						},
+						{
+							"page": "catalog",
+							"type": "item",
+							"id": "item-11"
+						}
+					]
+				},
+				{
+					"question": "分店想吸引更多人进门，该堆人气还是号召力？",
+					"answer": "先提人气。号召力主要关系到顾客出现气场的机会。分店菜单可以与本店不同，试着增加拉面种类、设置副菜单，并在店旁摆设施。",
+					"links": [
+						{
+							"page": "catalog",
+							"type": "mechanic",
+							"id": "news-19"
+						},
+						{
+							"page": "catalog",
+							"type": "mechanic",
+							"id": "news-20"
+						},
+						{
+							"page": "catalog",
+							"type": "mechanic",
+							"id": "news-15"
+						}
+					]
+				},
+				{
+					"question": "老顾客一直只来本店，怎样把他们引到拉面馆？",
+					"answer": "在目标顾客的地区反复供应合口味的拉面，先把他们培养成常客。馆内也可以增加店铺，提高到访机会。",
+					"links": [
+						{
+							"page": "catalog",
+							"type": "mechanic",
+							"id": "news-11"
+						},
+						{
+							"page": "catalog",
+							"type": "mechanic",
+							"id": "help-16"
+						}
+					]
+				},
+				{
+					"question": "邀请好友一起营业，奖牌是给哪一方的？",
+					"answer": "发出邀请的一方花奖牌，被邀请的店收到奖牌。共同营业有时间限制，邀请花费见日文会报。",
+					"links": [
+						{
+							"page": "catalog",
+							"type": "mechanic",
+							"id": "help-27"
+						},
+						{
+							"page": "catalog",
+							"type": "mechanic",
+							"id": "help-26"
+						}
+					]
+				},
+				{
+					"question": "差 3 点体力，退出游戏后要等多久？",
+					"answer": "按现实时间每 5 分钟恢复 1 点，离线也算。从刚恢复 1 点时起算，再补 3 点需要 15 分钟。",
+					"links": [
+						{
+							"page": "catalog",
+							"type": "mechanic",
+							"id": "help-25"
+						}
+					]
+				}
+			]
+		},
+		{
+			"title": "店员培养与营业调整",
+			"source": "Android 1.6.4 日英原表，简中暂译",
+			"entries": [
+				{
+					"question": "店员拜师后，为什么要看师傅而不只看弟子等级？",
+					"answer": "弟子经验攒够后会升级并学到技能，但成长的是哪些能力取决于师傅。想改善出餐，先分清短板是煮面、端碗还是走动，再挑师傅。",
+					"links": [
+						{
+							"page": "catalog",
+							"type": "mechanic",
+							"id": "news-5"
+						},
+						{
+							"page": "catalog",
+							"type": "mechanic",
+							"id": "help-14"
+						}
+					]
+				},
+				{
+					"question": "英文版的 Master Cook、Master Waiter 和 Fast Master 分别是哪类兼职？",
+					"answer": "依次对应烹饪、接客和速度三类达人兼职。一次煮多少面看烹饪，一次端多少碗看接客，走动快慢才看速度。",
+					"links": [
+						{
+							"page": "catalog",
+							"type": "staff",
+							"id": "clerk-51"
+						},
+						{
+							"page": "catalog",
+							"type": "staff",
+							"id": "clerk-55"
+						},
+						{
+							"page": "catalog",
+							"type": "staff",
+							"id": "clerk-59"
+						},
+						{
+							"page": "catalog",
+							"type": "mechanic",
+							"id": "help-14"
+						}
+					]
+				},
+				{
+					"question": "暂时练不动烹饪，怎样降低高难度拉面的失误风险？",
+					"answer": "制作时试试收尾技能「食谱笔记」，先把难度降下来。这个技能看烹饪和速度；之后再培养负责烹饪的店员。",
+					"links": [
+						{
+							"page": "catalog",
+							"type": "skill",
+							"id": "skill-finish5"
+						},
+						{
+							"page": "catalog",
+							"type": "mechanic",
+							"id": "news-8"
+						},
+						{
+							"page": "catalog",
+							"type": "mechanic",
+							"id": "news-18"
+						}
+					]
+				},
+				{
+					"question": "想多带一名店员去庆典，该提高招募等级吗？",
+					"answer": "找「增加活动人数」。提高招募等级和增加同行名额是两项奖励，扩充队伍后还要避免重复携带完全相同的活动技能。",
+					"links": [
+						{
+							"page": "catalog",
+							"type": "mechanic",
+							"id": "rank-10"
+						},
+						{
+							"page": "catalog",
+							"type": "mechanic",
+							"id": "rank-9"
+						},
+						{
+							"page": "catalog",
+							"type": "mechanic",
+							"id": "help-15"
+						},
+						{
+							"page": "catalog",
+							"type": "mechanic",
+							"id": "news-29"
+						}
+					]
+				},
+				{
+					"question": "想引发客流热潮，只换到活力高的地区就够了吗？",
+					"answer": "活力影响顾客出现的机会，热潮还要看入口上方的量表。按口味做面、让顾客排队都能积累量表。",
+					"links": [
+						{
+							"page": "catalog",
+							"type": "mechanic",
+							"id": "news-10"
+						},
+						{
+							"page": "catalog",
+							"type": "mechanic",
+							"id": "news-16"
+						},
+						{
+							"page": "catalog",
+							"type": "mechanic",
+							"id": "help-12"
+						}
+					]
+				},
+				{
+					"question": "想改店门前的路，应该选扩建拉面馆还是整修道路？",
+					"answer": "选拉面馆道路整修。扩建拉面馆和购买馆内店铺是另外的等级奖励。",
+					"links": [
+						{
+							"page": "catalog",
+							"type": "mechanic",
+							"id": "news-13"
+						},
+						{
+							"page": "catalog",
+							"type": "mechanic",
+							"id": "rank-14"
+						},
+						{
+							"page": "catalog",
+							"type": "mechanic",
+							"id": "rank-13"
+						},
+						{
+							"page": "catalog",
+							"type": "mechanic",
+							"id": "rank-15"
+						}
+					]
+				},
+				{
+					"question": "英文版 Abura Soba 和 Tsukemen，哪一种不带汤？",
+					"answer": "Abura Soba 是用酱拌的油拌面，Tsukemen 是把面蘸进浓汤里吃的沾面。两者的许可分开取得。",
+					"links": [
+						{
+							"page": "catalog",
+							"type": "mechanic",
+							"id": "news-27"
+						},
+						{
+							"page": "catalog",
+							"type": "mechanic",
+							"id": "rank-0"
+						},
+						{
+							"page": "catalog",
+							"type": "mechanic",
+							"id": "news-26"
+						},
+						{
+							"page": "catalog",
+							"type": "mechanic",
+							"id": "rank-1"
+						}
+					]
+				},
+				{
+					"question": "顾客偏好 Chilled Ramen，带沾面爱好者合适吗？",
+					"answer": "Chilled Ramen 对应中华凉面。针对这个偏好，带中华凉面爱好者；沾面爱好者对应的是 Tsukemen。",
+					"links": [
+						{
+							"page": "catalog",
+							"type": "mechanic",
+							"id": "news-25"
+						},
+						{
+							"page": "catalog",
+							"type": "skill",
+							"id": "skill-event28"
+						},
+						{
+							"page": "catalog",
+							"type": "skill",
+							"id": "skill-event24"
+						},
+						{
+							"page": "catalog",
+							"type": "mechanic",
+							"id": "help-15"
+						}
+					]
+				}
+			]
+		},
+		{
+			"title": "竞争店与店长对照",
+			"source": "Android 1.6.4 日英原表，简中暂译",
+			"entries": [
+				{
+					"question": "Cloud Castle 的店长在日文版叫什么？",
+					"answer": "风云城的店长叫つけ山麺太郎，店员表也有这个名字。店铺介绍提到浓厚豚骨汤，菜单上的英文面名是 Slurp-Up Ramen。",
+					"links": [
+						{
+							"page": "catalog",
+							"type": "rival",
+							"id": "rival-5"
+						},
+						{
+							"page": "catalog",
+							"type": "staff",
+							"id": "clerk-27"
+						}
+					]
+				},
+				{
+					"question": "英文版看到 John Bull，该查哪家竞争店？",
+					"answer": "查 China Shop，对应中華おそば屋。John Bull 就是讲究店长，店铺介绍强调保留食材本味。",
+					"links": [
+						{
+							"page": "catalog",
+							"type": "staff",
+							"id": "clerk-28"
+						},
+						{
+							"page": "catalog",
+							"type": "rival",
+							"id": "rival-8"
+						}
+					]
+				},
+				{
+					"question": "Crooked Shoyu Ramen 是哪家店的？",
+					"answer": "恶德食堂和恶德食堂归来都卖这碗面。看店名末尾有没有 II，或日文的「ﾘﾀｰﾝ」，就能分清。",
+					"links": [
+						{
+							"page": "catalog",
+							"type": "rival",
+							"id": "rival-0"
+						},
+						{
+							"page": "catalog",
+							"type": "rival",
+							"id": "rival-18"
+						}
+					]
+				},
+				{
+					"question": "Mega Ramen 和 Super Strong Ramen 哪个主打大分量？",
+					"answer": "Mega Ramen 是拉面三郎的招牌大份面，店长是超大盛夫。Super Strong Ramen 出自独轮车，卖点是浓汤。",
+					"links": [
+						{
+							"page": "catalog",
+							"type": "rival",
+							"id": "rival-20"
+						},
+						{
+							"page": "catalog",
+							"type": "staff",
+							"id": "clerk-32"
+						},
+						{
+							"page": "catalog",
+							"type": "rival",
+							"id": "rival-14"
+						},
+						{
+							"page": "catalog",
+							"type": "staff",
+							"id": "clerk-30"
+						}
+					]
+				},
+				{
+					"question": "竞争店走了却没拿到奖励，怎么回事？",
+					"answer": "对方赚够钱也会撤退，这种情况没有奖励。要拿撤退奖励，得让对方耗尽资金；被分走客流时，可先提高馆内各店人气。",
+					"links": [
+						{
+							"page": "catalog",
+							"type": "mechanic",
+							"id": "help-20"
+						},
+						{
+							"page": "catalog",
+							"type": "mechanic",
+							"id": "news-22"
+						},
+						{
+							"page": "catalog",
+							"type": "mechanic",
+							"id": "news-15"
+						}
+					]
+				}
+			]
+		},
+		{
+			"title": "竞技场赛名与选赛",
+			"source": "Android 1.6.4 日英原表，简中暂译",
+			"entries": [
+				{
+					"question": "Royal Bowl 3 后面是哪一场？外传也算正赛吗？",
+					"answer": "正赛第三战之后是半决赛和决赛。Royal Bowl Extra 和 Extra 2 另列为外传，参赛的是得到拉面王认可的店铺。",
+					"links": [
+						{
+							"page": "catalog",
+							"type": "competition",
+							"id": "rally-18"
+						},
+						{
+							"page": "catalog",
+							"type": "competition",
+							"id": "rally-19"
+						},
+						{
+							"page": "catalog",
+							"type": "competition",
+							"id": "rally-20"
+						},
+						{
+							"page": "catalog",
+							"type": "competition",
+							"id": "rally-48"
+						},
+						{
+							"page": "catalog",
+							"type": "competition",
+							"id": "rally-49"
+						}
+					]
+				},
+				{
+					"question": "Kairo Prize 2 是隐藏开罗杯困难场吗？",
+					"answer": "不是。它是加面开罗杯。隐藏开罗杯的英文名以 Secret Kairo Prize 开头，困难场带 Tough，噩梦场带 Nightmare。",
+					"links": [
+						{
+							"page": "catalog",
+							"type": "competition",
+							"id": "rally-23"
+						},
+						{
+							"page": "catalog",
+							"type": "competition",
+							"id": "rally-24"
+						},
+						{
+							"page": "catalog",
+							"type": "competition",
+							"id": "rally-25"
+						},
+						{
+							"page": "catalog",
+							"type": "competition",
+							"id": "rally-26"
+						}
+					]
+				},
+				{
+					"question": "想找冠军拉面会做成杯面的比赛，报哪一场？",
+					"answer": "找 Cup Ramen Cup（杯面杯）。黄金拉面杯的题目是做出黄金拉面，两场不是同一比赛。",
+					"links": [
+						{
+							"page": "catalog",
+							"type": "competition",
+							"id": "rally-40"
+						},
+						{
+							"page": "catalog",
+							"type": "competition",
+							"id": "rally-50"
+						}
+					]
+				},
+				{
+					"question": "想拿新汤料，应接美食家的挑战书还是汤底行家的挑战书？",
+					"answer": "选汤底行家系列，说明里明确写了夺冠可得新汤料。美食家挑战书的目标只是让美食家满意。",
+					"links": [
+						{
+							"page": "catalog",
+							"type": "competition",
+							"id": "rally-59"
+						},
+						{
+							"page": "catalog",
+							"type": "competition",
+							"id": "rally-62"
+						},
+						{
+							"page": "catalog",
+							"type": "competition",
+							"id": "rally-67"
+						}
+					]
+				},
+				{
+					"question": "北海道大会第九场是最后一场吗？",
+					"answer": "还有最终场 Ultimate Ramenia Arena。第九场是排长队的名店较量，最终场聚集的是当地传奇名店。",
+					"links": [
+						{
+							"page": "catalog",
+							"type": "competition",
+							"id": "rally-97"
+						},
+						{
+							"page": "catalog",
+							"type": "competition",
+							"id": "rally-98"
+						}
+					]
+				},
+				{
+					"question": "想把营业范围扩到冲绳，应该找九州大会最终场吗？",
+					"answer": "找冲绳县扩区挑战（Southwestern Simmerica）。九州大会最终场是当地传奇名店的地区赛，和扩区挑战分开列出。",
+					"links": [
+						{
+							"page": "catalog",
+							"type": "competition",
+							"id": "rally-206"
+						},
+						{
+							"page": "catalog",
+							"type": "competition",
+							"id": "rally-207"
+						}
+					]
+				},
+				{
+					"question": "Ultimate Kairo Arena 和 Kairo Prize 要查同一条赛事吗？",
+					"answer": "前者是开罗岛地区大会的最终场，第九场之后可在地区赛名录中找到。后者是开罗杯。",
+					"links": [
+						{
+							"page": "catalog",
+							"type": "competition",
+							"id": "rally-216"
+						},
+						{
+							"page": "catalog",
+							"type": "competition",
+							"id": "rally-217"
+						},
+						{
+							"page": "catalog",
+							"type": "competition",
+							"id": "rally-22"
+						}
+					]
+				}
+			]
+		},
+		{
+			"title": "从食材追到赠礼人",
+			"source": "Android 1.6.4 日英投资表，简中暂译",
+			"entries": [
+				{
+					"question": "想买北国恩赐，为什么在北海道东北一直碰不到面包师？",
+					"answer": "先接待女演员，拿到首次赠礼后把住宅区投到 Lv1。面包师这时才会出现。他的首次赠礼开放清爽稻田，升到 Lv3 后去南瓜食材店买北国恩赐。",
+					"links": [
+						{
+							"page": "catalog",
+							"type": "research",
+							"id": "invest-103"
+						},
+						{
+							"page": "catalog",
+							"type": "customer",
+							"id": "customer-28"
+						},
+						{
+							"page": "catalog",
+							"type": "customer",
+							"id": "customer-26"
+						},
+						{
+							"page": "catalog",
+							"type": "research",
+							"id": "invest-117"
+						},
+						{
+							"page": "catalog",
+							"type": "ingredient",
+							"id": "ingredient-n7"
+						}
+					]
+				},
+				{
+					"question": "梦幻面粉也得先投资住宅区吗？",
+					"answer": "不用。在长野县直接接待便利店店员，首次赠礼开放亮晶晶稻田。把稻田升至 Lv3，再去南瓜食材店买梦幻面粉。",
+					"links": [
+						{
+							"page": "catalog",
+							"type": "customer",
+							"id": "customer-157"
+						},
+						{
+							"page": "catalog",
+							"type": "research",
+							"id": "invest-421"
+						},
+						{
+							"page": "catalog",
+							"type": "ingredient",
+							"id": "ingredient-n8"
+						}
+					]
+				},
+				{
+					"question": "做强波面要用宇宙碱水，拿到肉商第一次赠礼就够了吗？",
+					"answer": "还要等福岛县肉商的第 2 次赠礼，开放阿罗哈海滩。完成投资后到南瓜食材店购买宇宙碱水。",
+					"links": [
+						{
+							"page": "catalog",
+							"type": "customer",
+							"id": "customer-72"
+						},
+						{
+							"page": "catalog",
+							"type": "research",
+							"id": "invest-230"
+						},
+						{
+							"page": "catalog",
+							"type": "ingredient",
+							"id": "ingredient-n25"
+						}
+					]
+				},
+				{
+					"question": "宇宙碱水和传说碱水都去福岛县找吗？",
+					"answer": "福岛县的阿罗哈海滩对应宇宙碱水。要买传说碱水，去冲绳县接待喜剧演员，拿第 2 次赠礼后投资首里城。",
+					"links": [
+						{
+							"page": "catalog",
+							"type": "research",
+							"id": "invest-230"
+						},
+						{
+							"page": "catalog",
+							"type": "research",
+							"id": "invest-823"
+						},
+						{
+							"page": "catalog",
+							"type": "customer",
+							"id": "customer-392"
+						},
+						{
+							"page": "catalog",
+							"type": "ingredient",
+							"id": "ingredient-n26"
+						}
+					]
+				},
+				{
+					"question": "不换豚骨汤底套装，还能去哪买背脂原料？",
+					"answer": "鹿儿岛县政治家的首次赠礼开放红薯田，完成投资后去南瓜食材店。爱媛县的背脂工厂也对应同一原料，但地区事件的触发条件还没确认。",
+					"links": [
+						{
+							"page": "catalog",
+							"type": "research",
+							"id": "invest-813"
+						},
+						{
+							"page": "catalog",
+							"type": "customer",
+							"id": "customer-385"
+						},
+						{
+							"page": "catalog",
+							"type": "research",
+							"id": "invest-716"
+						},
+						{
+							"page": "catalog",
+							"type": "ingredient",
+							"id": "ingredient-s12"
+						}
+					]
+				},
+				{
+					"question": "想买特产味噌，先在新潟县找谁？",
+					"answer": "先找女孩，首次赠礼开放住宅区。投到 Lv1 后接待格斗家，拿他的首次赠礼开放味噌工厂。完成投资后到南瓜食材店购买。",
+					"links": [
+						{
+							"page": "catalog",
+							"type": "research",
+							"id": "invest-400"
+						},
+						{
+							"page": "catalog",
+							"type": "customer",
+							"id": "customer-202"
+						},
+						{
+							"page": "catalog",
+							"type": "research",
+							"id": "invest-427"
+						},
+						{
+							"page": "catalog",
+							"type": "ingredient",
+							"id": "ingredient-s33"
+						}
+					]
+				},
+				{
+					"question": "北海道的鱿鱼和蛤蜊要找同一位顾客吗？",
+					"answer": "鱿鱼去西南找男孩，首次赠礼开放鱿鱼渔港。蛤蜊去东南找程序员，要等第 3 次赠礼开放新鲜寿司。分别完成投资后再去进货。",
+					"links": [
+						{
+							"page": "catalog",
+							"type": "research",
+							"id": "invest-122"
+						},
+						{
+							"page": "catalog",
+							"type": "research",
+							"id": "invest-123"
+						},
+						{
+							"page": "catalog",
+							"type": "product",
+							"id": "product-t58"
+						},
+						{
+							"page": "catalog",
+							"type": "product",
+							"id": "product-t18"
+						}
+					]
+				},
+				{
+					"question": "新潟县喜剧演员已经送了两次礼物，怎么还没有金箔？",
+					"answer": "金矿发掘对应第 3 次赠礼。完成这项投资后去南瓜食材店买金箔。别和同县蔬果商第 3 次赠礼的嚼嚼农田弄混。",
+					"links": [
+						{
+							"page": "catalog",
+							"type": "customer",
+							"id": "customer-200"
+						},
+						{
+							"page": "catalog",
+							"type": "research",
+							"id": "invest-426"
+						},
+						{
+							"page": "catalog",
+							"type": "research",
+							"id": "invest-416"
+						},
+						{
+							"page": "catalog",
+							"type": "product",
+							"id": "product-t64"
+						}
+					]
+				},
+				{
+					"question": "宫城县的菠菜该投资哪座港口？",
+					"answer": "在宫城县接待大学生，首次赠礼开放畅游港（スイスイ港）。升到 Lv3 后去南瓜食材店购买菠菜。",
+					"links": [
+						{
+							"page": "catalog",
+							"type": "customer",
+							"id": "customer-56"
+						},
+						{
+							"page": "catalog",
+							"type": "research",
+							"id": "invest-226"
+						},
+						{
+							"page": "catalog",
+							"type": "product",
+							"id": "product-t11"
+						}
+					]
+				},
+				{
+					"question": "想拿菠萝和观赏花卉，能一起查到投资入口吗？",
+					"answer": "第 2 周目起，到栃木县接待兼职店员。他的首次赠礼开放花卉公园。投资表同时列有观赏花卉和菠萝，菠萝还要到南瓜食材店购买。",
+					"links": [
+						{
+							"page": "catalog",
+							"type": "research",
+							"id": "invest-311"
+						},
+						{
+							"page": "catalog",
+							"type": "customer",
+							"id": "customer-93"
+						},
+						{
+							"page": "catalog",
+							"type": "product",
+							"id": "product-t60"
+						},
+						{
+							"page": "catalog",
+							"type": "facility",
+							"id": "map-291"
+						}
+					]
+				}
+			]
+		},
+		{
+			"title": "区分同名计划和赠礼顺序",
+			"source": "Android 1.6.4 日英投资表，简中暂译",
+			"entries": [
+				{
+					"question": "千叶县的两座养殖场怎么分？",
+					"answer": "第 2 周目起，女大学生可以直接遇到，她的首次赠礼对应一座。另一座要先把住宅区投到 Lv2，再拿偶像的第 2 次赠礼。",
+					"links": [
+						{
+							"page": "catalog",
+							"type": "research",
+							"id": "invest-327"
+						},
+						{
+							"page": "catalog",
+							"type": "research",
+							"id": "invest-328"
+						},
+						{
+							"page": "catalog",
+							"type": "research",
+							"id": "invest-306"
+						},
+						{
+							"page": "catalog",
+							"type": "customer",
+							"id": "customer-118"
+						}
+					]
+				},
+				{
+					"question": "山梨县的葡萄园一定得等上班族送两次礼吗？",
+					"answer": "原表还有一条线索：偶像的首次赠礼和上班族的第 2 次赠礼都指向同一项葡萄园计划。两位都能直接遇到，都喜欢酱油和粗卷面。",
+					"links": [
+						{
+							"page": "catalog",
+							"type": "research",
+							"id": "invest-433"
+						},
+						{
+							"page": "catalog",
+							"type": "customer",
+							"id": "customer-144"
+						},
+						{
+							"page": "catalog",
+							"type": "customer",
+							"id": "customer-149"
+						}
+					]
+				},
+				{
+					"question": "青森县家庭主妇已经给了苹果园，大蒜田还要找别人吗？",
+					"answer": "继续接待同一位家庭主妇。首次赠礼对应苹果园，第 2 次赠礼才是大蒜田。",
+					"links": [
+						{
+							"page": "catalog",
+							"type": "research",
+							"id": "invest-213"
+						},
+						{
+							"page": "catalog",
+							"type": "research",
+							"id": "invest-214"
+						},
+						{
+							"page": "catalog",
+							"type": "customer",
+							"id": "customer-37"
+						}
+					]
+				},
+				{
+					"question": "开罗岛想遇到石油大王，住宅区 3 级够吗？",
+					"answer": "不够。第 3 周目起，先拿开罗君大军的首次赠礼开放住宅区。Lv3 新增量产歪罗君，升到 Lv4 才新增石油大王。",
+					"links": [
+						{
+							"page": "catalog",
+							"type": "research",
+							"id": "invest-900"
+						},
+						{
+							"page": "catalog",
+							"type": "customer",
+							"id": "customer-400"
+						},
+						{
+							"page": "catalog",
+							"type": "customer",
+							"id": "customer-406"
+						},
+						{
+							"page": "catalog",
+							"type": "customer",
+							"id": "customer-407"
+						}
+					]
+				},
+				{
+					"question": "大阪府的章鱼烧店和能放进拉面的章鱼烧是一回事吗？",
+					"answer": "日料厨师的首次赠礼开放地区投资。投资表第 1 级关联馆内的章鱼烧店，地区投资到 Lv2 后可在南瓜食材店购买章鱼烧配料。",
+					"links": [
+						{
+							"page": "catalog",
+							"type": "research",
+							"id": "invest-510"
+						},
+						{
+							"page": "catalog",
+							"type": "customer",
+							"id": "customer-257"
+						},
+						{
+							"page": "catalog",
+							"type": "facility",
+							"id": "map-296"
+						},
+						{
+							"page": "catalog",
+							"type": "product",
+							"id": "product-t54"
+						}
+					]
+				}
+			]
+		},
+		{
+			"title": "按手头食材选熬汤连携",
+			"source": "Android 1.6.4，简中暂译，按分类推算",
+			"entries": [
+				{
+					"question": "大葱配软水和硬水，有什么不同？",
+					"answer": "想要爽脆口感就用硬水。软水搭大葱则符合食材软化和高汤融入两条规则，不能据此认定会拿到两次加成。",
+					"links": [
+						{
+							"page": "catalog",
+							"type": "mechanic",
+							"id": "soup-affinity-18"
+						},
+						{
+							"page": "catalog",
+							"type": "mechanic",
+							"id": "soup-affinity-19"
+						},
+						{
+							"page": "catalog",
+							"type": "mechanic",
+							"id": "soup-affinity-9"
+						},
+						{
+							"page": "catalog",
+							"type": "ingredient",
+							"id": "ingredient-s2"
+						},
+						{
+							"page": "catalog",
+							"type": "ingredient",
+							"id": "ingredient-s0"
+						},
+						{
+							"page": "catalog",
+							"type": "ingredient",
+							"id": "ingredient-s1"
+						}
+					]
+				},
+				{
+					"question": "鸡架和鸡高汤都能配猪肉做野性风味吗？",
+					"answer": "选鸡架。鸡高汤在熬汤表里和油同组，能搭大葱做抗氧化特调。鸭田先生则和鸡架同组，也能搭猪肉。",
+					"links": [
+						{
+							"page": "catalog",
+							"type": "mechanic",
+							"id": "soup-affinity-5"
+						},
+						{
+							"page": "catalog",
+							"type": "mechanic",
+							"id": "soup-affinity-27"
+						},
+						{
+							"page": "catalog",
+							"type": "ingredient",
+							"id": "ingredient-s9"
+						},
+						{
+							"page": "catalog",
+							"type": "ingredient",
+							"id": "ingredient-s13"
+						},
+						{
+							"page": "catalog",
+							"type": "ingredient",
+							"id": "ingredient-s39"
+						},
+						{
+							"page": "catalog",
+							"type": "ingredient",
+							"id": "ingredient-s2"
+						},
+						{
+							"page": "catalog",
+							"type": "ingredient",
+							"id": "ingredient-s42"
+						}
+					]
+				},
+				{
+					"question": "只有赤味噌，能靠放两份触发味噌调和吗？",
+					"answer": "需要两种不同的味噌。赤味噌可以配白味噌、混合味噌或特产味噌；只有赤味噌时，还可以改配牛奶走奶香浓郁。",
+					"links": [
+						{
+							"page": "catalog",
+							"type": "mechanic",
+							"id": "soup-affinity-0"
+						},
+						{
+							"page": "catalog",
+							"type": "mechanic",
+							"id": "soup-affinity-14"
+						},
+						{
+							"page": "catalog",
+							"type": "ingredient",
+							"id": "ingredient-s30"
+						},
+						{
+							"page": "catalog",
+							"type": "ingredient",
+							"id": "ingredient-s31"
+						},
+						{
+							"page": "catalog",
+							"type": "ingredient",
+							"id": "ingredient-s32"
+						},
+						{
+							"page": "catalog",
+							"type": "ingredient",
+							"id": "ingredient-s33"
+						},
+						{
+							"page": "catalog",
+							"type": "ingredient",
+							"id": "ingredient-s40"
+						}
+					]
+				},
+				{
+					"question": "想做醇厚酱油，淡口和浓口一起放行吗？",
+					"answer": "这条连携要酒搭酱油。料理酒或味醂任选一种，再从淡口酱油、浓口酱油、酱油汁、大豆酱油里选一种。",
+					"links": [
+						{
+							"page": "catalog",
+							"type": "mechanic",
+							"id": "soup-affinity-3"
+						},
+						{
+							"page": "catalog",
+							"type": "ingredient",
+							"id": "ingredient-s24"
+						},
+						{
+							"page": "catalog",
+							"type": "ingredient",
+							"id": "ingredient-s25"
+						},
+						{
+							"page": "catalog",
+							"type": "ingredient",
+							"id": "ingredient-s26"
+						},
+						{
+							"page": "catalog",
+							"type": "ingredient",
+							"id": "ingredient-s27"
+						}
+					]
+				},
+				{
+					"question": "牛奶搭海鲜还是搭蔬菜？",
+					"answer": "想做奶香浓郁，可以放昆布或蛤蜊。想补钙就搭蔬菜，例如胡萝卜。牛奶搭硬水则对应牛奶拉面。",
+					"links": [
+						{
+							"page": "catalog",
+							"type": "mechanic",
+							"id": "soup-affinity-14"
+						},
+						{
+							"page": "catalog",
+							"type": "mechanic",
+							"id": "soup-affinity-21"
+						},
+						{
+							"page": "catalog",
+							"type": "mechanic",
+							"id": "soup-affinity-22"
+						},
+						{
+							"page": "catalog",
+							"type": "ingredient",
+							"id": "ingredient-s40"
+						},
+						{
+							"page": "catalog",
+							"type": "ingredient",
+							"id": "ingredient-s14"
+						},
+						{
+							"page": "catalog",
+							"type": "ingredient",
+							"id": "ingredient-s19"
+						},
+						{
+							"page": "catalog",
+							"type": "ingredient",
+							"id": "ingredient-s6"
+						},
+						{
+							"page": "catalog",
+							"type": "ingredient",
+							"id": "ingredient-s1"
+						}
+					]
+				},
+				{
+					"question": "有盐味酱汁，怎么在三种连携之间选？",
+					"answer": "配海鲜激发鲜味，配鸡架或猪肉提味，配蔬菜做温和风味。普通盐也适用。",
+					"links": [
+						{
+							"page": "catalog",
+							"type": "mechanic",
+							"id": "soup-affinity-23"
+						},
+						{
+							"page": "catalog",
+							"type": "mechanic",
+							"id": "soup-affinity-24"
+						},
+						{
+							"page": "catalog",
+							"type": "mechanic",
+							"id": "soup-affinity-25"
+						},
+						{
+							"page": "catalog",
+							"type": "ingredient",
+							"id": "ingredient-s35"
+						},
+						{
+							"page": "catalog",
+							"type": "ingredient",
+							"id": "ingredient-s34"
+						},
+						{
+							"page": "catalog",
+							"type": "ingredient",
+							"id": "ingredient-s14"
+						},
+						{
+							"page": "catalog",
+							"type": "ingredient",
+							"id": "ingredient-s9"
+						},
+						{
+							"page": "catalog",
+							"type": "ingredient",
+							"id": "ingredient-s3"
+						}
+					]
+				},
+				{
+					"question": "开罗高汤能代替辣椒和黑胡椒搭配吗？",
+					"answer": "可以按香辛料组来选。开罗高汤和黑胡椒符合辛辣刺激的分类条件；换成开罗高汤和洋葱，则对应香辣蔬菜。",
+					"links": [
+						{
+							"page": "catalog",
+							"type": "mechanic",
+							"id": "soup-affinity-2"
+						},
+						{
+							"page": "catalog",
+							"type": "mechanic",
+							"id": "soup-affinity-16"
+						},
+						{
+							"page": "catalog",
+							"type": "ingredient",
+							"id": "ingredient-s46"
+						},
+						{
+							"page": "catalog",
+							"type": "ingredient",
+							"id": "ingredient-s22"
+						},
+						{
+							"page": "catalog",
+							"type": "ingredient",
+							"id": "ingredient-s8"
+						}
+					]
+				},
+				{
+					"question": "生姜和大蒜都在手，四格汤能怎么排？",
+					"answer": "日文攻略的开局示例是生姜、大蒜、生姜、大蒜。可以重复使用食材，但每一对蔬菜连携都要两种不同的菜；不要把四格都填成生姜。",
+					"links": [
+						{
+							"page": "catalog",
+							"type": "mechanic",
+							"id": "soup-affinity-17"
+						},
+						{
+							"page": "catalog",
+							"type": "ingredient",
+							"id": "ingredient-s3"
+						},
+						{
+							"page": "catalog",
+							"type": "ingredient",
+							"id": "ingredient-s4"
+						}
+					]
+				},
+				{
+					"question": "开局想试食材互衬，需要先拿到豚骨汤底套装吗？",
+					"answer": "不用。按日文攻略的食材表，鸡架、大葱、生姜、大蒜和洋葱开局就能获得。鸡架配其中任意一种蔬菜就符合食材互衬的条件。",
+					"links": [
+						{
+							"page": "catalog",
+							"type": "mechanic",
+							"id": "soup-affinity-1"
+						},
+						{
+							"page": "catalog",
+							"type": "ingredient",
+							"id": "ingredient-s9"
+						},
+						{
+							"page": "catalog",
+							"type": "ingredient",
+							"id": "ingredient-s2"
+						},
+						{
+							"page": "catalog",
+							"type": "ingredient",
+							"id": "ingredient-s3"
+						},
+						{
+							"page": "catalog",
+							"type": "ingredient",
+							"id": "ingredient-s4"
+						},
+						{
+							"page": "catalog",
+							"type": "ingredient",
+							"id": "ingredient-s8"
+						}
+					]
+				}
+			]
+		}
+	],
+	"sources": [
+		"https://wikiwiki.jp/kairoparknew/noodle2/01",
+		"https://wikiwiki.jp/kairoparknew/noodle2/05",
+		"https://wikiwiki.jp/kairoparknew/noodle2/06",
+		"https://wikiwiki.jp/kairoparknew/noodle2/10",
+		"https://wikiwiki.jp/kairoparknew/noodle2/11",
+		"https://wikiwiki.jp/kairoparknew/noodle2/12",
+		"https://wikiwiki.jp/kairoparknew/noodle2/16",
+		"https://wikiwiki.jp/kairoparknew/noodle2/17",
+		"https://wikiwiki.jp/kairoparknew/noodle2/19"
+	]
+}

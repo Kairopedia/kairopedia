@@ -1,0 +1,579 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "tv-studio-story",
+	"type": "genre",
+	"label": "节目类型",
+	"columns": {
+		"cost": {
+			"label": "费用"
+		},
+		"slot": {
+			"label": "适合时段（○）"
+		},
+		"need": {
+			"label": "获得方法"
+		},
+		"region": {
+			"label": "外景地点"
+		},
+		"route": {
+			"label": "前置外景视察路线"
+		},
+		"request": {
+			"label": "对应请求"
+		},
+		"target": {
+			"label": "请求达标条件"
+		},
+		"appearances": {
+			"label": "亲密度门槛（出演人次）"
+		}
+	},
+	"items": [
+		{
+			"id": "genre-g0",
+			"names": {
+				"zh-Hans": "访谈",
+				"ja": "トーク",
+				"zh-Hant": "談話",
+				"en": "Talk Show"
+			},
+			"stats": {
+				"cost": 200,
+				"need": "初始拥有",
+				"slot": "中午、夜晚、深夜"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/genru.txt 第 1 行（编号 0）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "genre-g1",
+			"names": {
+				"zh-Hans": "报道",
+				"ja": "報道",
+				"zh-Hant": "報導",
+				"en": "Current Events"
+			},
+			"stats": {
+				"cost": 250,
+				"need": "初始拥有",
+				"slot": "早晨、中午、夜晚"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/genru.txt 第 2 行（编号 1）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "genre-g2",
+			"names": {
+				"zh-Hans": "教育",
+				"zh-Hant": "教養",
+				"ja": "教養",
+				"en": "Culture"
+			},
+			"stats": {
+				"cost": 300,
+				"need": "初始拥有",
+				"slot": "早晨、夜晚"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/genru.txt 第 3 行（编号 2）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "genre-g3",
+			"names": {
+				"zh-Hans": "电视购物",
+				"ja": "通販",
+				"zh-Hant": "網購",
+				"en": "Shopping"
+			},
+			"stats": {
+				"cost": 400,
+				"need": "初始拥有",
+				"slot": "中午、深夜"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/genru.txt 第 4 行（编号 3）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "genre-g4",
+			"names": {
+				"zh-Hans": "资讯",
+				"zh-Hant": "情報",
+				"ja": "情報",
+				"en": "Soft News"
+			},
+			"stats": {
+				"cost": 300,
+				"need": "初始拥有",
+				"slot": "早晨、中午、深夜"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/genru.txt 第 5 行（编号 4）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "genre-g5",
+			"names": {
+				"zh-Hans": "竞猜",
+				"ja": "クイズ",
+				"zh-Hant": "問答"
+			},
+			"stats": {
+				"cost": 600,
+				"need": "书店外景视察 5%",
+				"slot": "夜晚、深夜",
+				"region": "书店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/genru.txt 第 6 行（编号 5）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 rokehan.txt 第 1 行（编号 0）；Android v127 日英 genru.txt ID 5，rokehan.txt ID 0，简中 Television_sc.csv #00870"
+		},
+		{
+			"id": "genre-g6",
+			"names": {
+				"zh-Hans": "散步",
+				"zh-Hant": "散步",
+				"ja": "散歩",
+				"en": "Walking Tours"
+			},
+			"stats": {
+				"cost": 200,
+				"need": "公园外景视察 15%",
+				"slot": "早晨、中午、深夜",
+				"region": "公园"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/genru.txt 第 7 行（编号 6）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 rokehan.txt 第 2 行（编号 1）；Android v127 日英 genru.txt ID 6，rokehan.txt ID 1，简中 Television_sc.csv #00871"
+		},
+		{
+			"id": "genre-g7",
+			"names": {
+				"zh-Hans": "演讲",
+				"ja": "プレゼン",
+				"zh-Hant": "演講"
+			},
+			"stats": {
+				"cost": 400,
+				"need": "散步大师的请求",
+				"slot": "夜晚、深夜",
+				"request": "散步大师的请求：探险",
+				"target": "趣味性 ≥ 160、独创性 ≥ 96"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/genru.txt 第 8 行（编号 7）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 youbou.txt 第 21 行（编号 29）、charas.txt 第 11 行（编号 104）、genru.txt 第 16 行（编号 15）；Android v127 日英 youbou.txt ID 29，charas.txt ID 104，奖励 12,7，指标 160,96,0,0,0,0,0,0"
+		},
+		{
+			"id": "genre-g8",
+			"names": {
+				"zh-Hans": "料理",
+				"zh-Hant": "料理",
+				"ja": "料理",
+				"en": "Cuisine"
+			},
+			"stats": {
+				"cost": 550,
+				"need": "百货商店外景视察 5%",
+				"slot": "中午、夜晚",
+				"region": "百货商店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/genru.txt 第 9 行（编号 8）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 rokehan.txt 第 4 行（编号 3）；Android v127 日英 genru.txt ID 8，rokehan.txt ID 3，简中 Television_sc.csv #00873"
+		},
+		{
+			"id": "genre-g9",
+			"names": {
+				"zh-Hans": "购物",
+				"ja": "買い物",
+				"zh-Hant": "購物",
+				"en": "Deals"
+			},
+			"stats": {
+				"cost": 450,
+				"need": "百货商店外景视察 40%",
+				"slot": "早晨、中午、夜晚",
+				"region": "百货商店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/genru.txt 第 10 行（编号 9）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 rokehan.txt 第 4 行（编号 3）；Android v127 日英 genru.txt ID 9，rokehan.txt ID 3，简中 Television_sc.csv #00873"
+		},
+		{
+			"id": "genre-g10",
+			"names": {
+				"zh-Hans": "动画",
+				"ja": "アニメ",
+				"zh-Hant": "動畫"
+			},
+			"stats": {
+				"cost": 800,
+				"need": "大杂烩经纪亲密度 1",
+				"slot": "早晨、夜晚、深夜",
+				"appearances": 20
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/genru.txt 第 11 行（编号 10）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 zimusyo.txt 第 1 行（编号 0）；Android v127 日英 zimusyo.txt ID 0 第1档，奖励 12,10，简中 Television_sc.csv #02528、#01786–#01787"
+		},
+		{
+			"id": "genre-g11",
+			"names": {
+				"zh-Hans": "实况",
+				"ja": "実況",
+				"zh-Hant": "實況",
+				"en": "Livestream"
+			},
+			"stats": {
+				"cost": 700,
+				"need": "游戏厅外景视察 80%",
+				"slot": "中午、夜晚",
+				"region": "游戏厅",
+				"route": "书店 80%"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/genru.txt 第 12 行（编号 11）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 rokehan.txt 第 6 行（编号 5）、rokehan.txt 第 1 行（编号 0）；Android v127 日英 genru.txt ID 11，rokehan.txt ID 0→5，简中 Television_sc.csv #00870、#00875"
+		},
+		{
+			"id": "genre-g12",
+			"names": {
+				"zh-Hans": "音乐",
+				"ja": "音楽",
+				"zh-Hant": "音樂",
+				"en": "Music"
+			},
+			"stats": {
+				"cost": 750,
+				"need": "乐器店外景视察 15%",
+				"slot": "早晨、中午、夜晚、深夜",
+				"region": "乐器店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/genru.txt 第 13 行（编号 12）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 rokehan.txt 第 5 行（编号 4）；Android v127 日英 genru.txt ID 12，rokehan.txt ID 4，简中 Television_sc.csv #00874"
+		},
+		{
+			"id": "genre-g13",
+			"names": {
+				"zh-Hans": "户外",
+				"ja": "ｱｳﾄﾄﾞｱ",
+				"zh-Hant": "戶外",
+				"en": "Outdoors"
+			},
+			"stats": {
+				"cost": 700,
+				"need": "露营家的请求",
+				"slot": "中午、夜晚",
+				"request": "露营家的请求：露营",
+				"target": "独创性 ≥ 125、话题度 ≥ 250"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/genru.txt 第 14 行（编号 13）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 youbou.txt 第 15 行（编号 25）、charas.txt 第 9 行（编号 102）、theme.txt 第 15 行（编号 14）；Android v127 日英 youbou.txt ID 25，charas.txt ID 102，奖励 12,13，指标 0,125,0,0,0,250,0,0"
+		},
+		{
+			"id": "genre-g14",
+			"names": {
+				"zh-Hans": "美食",
+				"zh-Hant": "美食",
+				"ja": "グルメ"
+			},
+			"stats": {
+				"cost": 650,
+				"need": "住宅区外景视察 70%",
+				"slot": "早晨、中午、夜晚、深夜",
+				"region": "住宅区",
+				"route": "百货商店 80%"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/genru.txt 第 15 行（编号 14）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 rokehan.txt 第 9 行（编号 7）、rokehan.txt 第 4 行（编号 3）；Android v127 日英 genru.txt ID 14，rokehan.txt ID 3→7，简中 Television_sc.csv #00873、#00878"
+		},
+		{
+			"id": "genre-g15",
+			"names": {
+				"zh-Hans": "探险",
+				"ja": "探検",
+				"zh-Hant": "探索",
+				"en": "Exploration"
+			},
+			"stats": {
+				"cost": 850,
+				"need": "山外景视察 85%",
+				"slot": "中午、夜晚",
+				"region": "山",
+				"route": "公园 100%"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/genru.txt 第 16 行（编号 15）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 rokehan.txt 第 7 行、rokehan.txt 第 2 行"
+		},
+		{
+			"id": "genre-g16",
+			"names": {
+				"zh-Hans": "纪实",
+				"ja": "ﾄﾞｷｭﾒﾝﾀﾘｰ",
+				"zh-Hant": "紀錄片",
+				"en": "Documentary"
+			},
+			"stats": {
+				"cost": 800,
+				"need": "机械师的请求",
+				"slot": "中午、夜晚、深夜",
+				"request": "机械师的请求：报道",
+				"target": "失误 ≥ 1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/genru.txt 第 17 行（编号 16）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 youbou.txt 第 19 行（编号 27）、charas.txt 第 10 行（编号 103）、genru.txt 第 2 行（编号 1）；Android v127 日英 youbou.txt ID 27，charas.txt ID 103，奖励 12,16，指标 0,0,0,0,1,0,0,0"
+		},
+		{
+			"id": "genre-g17",
+			"names": {
+				"zh-Hans": "辩论",
+				"zh-Hant": "討論",
+				"ja": "討論",
+				"en": "Debate"
+			},
+			"stats": {
+				"cost": 800,
+				"need": "商业区外景视察 40%",
+				"slot": "早晨、夜晚、深夜",
+				"region": "商业区",
+				"route": "书店 80% → 游戏厅 100%"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/genru.txt 第 18 行（编号 17）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 rokehan.txt 第 11 行（编号 8）、rokehan.txt 第 6 行（编号 5）、rokehan.txt 第 1 行（编号 0）；Android v127 日英 genru.txt ID 17，rokehan.txt ID 0→5→8，简中 Television_sc.csv #00870、#00875、#00880"
+		},
+		{
+			"id": "genre-g18",
+			"names": {
+				"zh-Hans": "实验",
+				"ja": "実験",
+				"zh-Hant": "實驗",
+				"en": "Investigation"
+			},
+			"stats": {
+				"cost": 850,
+				"need": "学校外景视察 80%",
+				"slot": "早晨、夜晚、深夜",
+				"region": "学校",
+				"route": "百货商店 80% → 住宅区 100%"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/genru.txt 第 19 行（编号 18）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 rokehan.txt 第 12 行（编号 10）、rokehan.txt 第 9 行（编号 7）、rokehan.txt 第 4 行（编号 3）；Android v127 日英 genru.txt ID 18，rokehan.txt ID 3→7→10，简中 Television_sc.csv #00873、#00878、#00881"
+		},
+		{
+			"id": "genre-g19",
+			"names": {
+				"zh-Hans": "解说",
+				"ja": "解説",
+				"zh-Hant": "解說",
+				"en": "Review"
+			},
+			"stats": {
+				"cost": 400,
+				"need": "自由职业者的请求",
+				"slot": "中午、夜晚、深夜",
+				"request": "自由职业者的请求：竞猜",
+				"target": "独创性 ≥ 60"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/genru.txt 第 20 行（编号 19）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 youbou.txt 第 8 行（编号 17）、charas.txt 第 7 行（编号 100）、genru.txt 第 6 行（编号 5）；Android v127 日英 youbou.txt ID 17，charas.txt ID 100，奖励 12,19，指标 0,60,0,0,0,0,0,0"
+		},
+		{
+			"id": "genre-g20",
+			"names": {
+				"zh-Hans": "电视剧",
+				"ja": "ドラマ",
+				"zh-Hant": "連續劇",
+				"en": "Drama"
+			},
+			"stats": {
+				"cost": 1000,
+				"need": "大杂烩经纪亲密度 2",
+				"slot": "早晨、中午、夜晚",
+				"appearances": 70
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/genru.txt 第 21 行（编号 20）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 zimusyo.txt 第 1 行（编号 0）；Android v127 日英 zimusyo.txt ID 0 第2档，奖励 12,20，简中 Television_sc.csv #02528、#01786–#01787"
+		},
+		{
+			"id": "genre-g21",
+			"names": {
+				"zh-Hans": "运动",
+				"zh-Hant": "運動",
+				"ja": "運動",
+				"en": "Fitness"
+			},
+			"stats": {
+				"cost": 900,
+				"need": "操场外景视察 15%",
+				"slot": "早晨、中午",
+				"region": "操场",
+				"route": "乐器店 100%"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/genru.txt 第 22 行（编号 21）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 rokehan.txt 第 10 行、rokehan.txt 第 5 行"
+		},
+		{
+			"id": "genre-g22",
+			"names": {
+				"zh-Hans": "鉴定",
+				"zh-Hant": "鑑定",
+				"ja": "鑑定",
+				"en": "Antiques"
+			},
+			"stats": {
+				"cost": 850,
+				"need": "博物馆外景视察 5%",
+				"slot": "夜晚、深夜",
+				"region": "博物馆",
+				"route": "家电大卖场 60%"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/genru.txt 第 23 行（编号 22）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 rokehan.txt 第 8 行（编号 11）、rokehan.txt 第 3 行（编号 2）；Android v127 日英 genru.txt ID 22，rokehan.txt ID 2→11，简中 Television_sc.csv #00872、#00877"
+		},
+		{
+			"id": "genre-g23",
+			"names": {
+				"zh-Hans": "体验",
+				"ja": "体験",
+				"zh-Hant": "體驗",
+				"en": "Lifestyle"
+			},
+			"stats": {
+				"cost": 1050,
+				"need": "古董商店外景视察 15%",
+				"slot": "早晨、中午、夜晚",
+				"region": "古董商店",
+				"route": "书店 80% → 游戏厅 100% → 商业区 70%"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/genru.txt 第 24 行（编号 23）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 rokehan.txt 第 14 行（编号 12）、rokehan.txt 第 11 行（编号 8）、rokehan.txt 第 6 行（编号 5）、rokehan.txt 第 1 行（编号 0）；Android v127 日英 genru.txt ID 23，rokehan.txt ID 0→5→8→12，简中 Television_sc.csv #00870、#00875、#00880、#00883"
+		},
+		{
+			"id": "genre-g24",
+			"names": {
+				"zh-Hans": "旅行",
+				"zh-Hant": "旅行",
+				"ja": "旅行",
+				"en": "Travel"
+			},
+			"stats": {
+				"cost": 1250,
+				"need": "度假区外景视察 5%",
+				"slot": "中午、夜晚、深夜",
+				"region": "度假区",
+				"route": "乐器店 100% → 操场 100% → 宠物商店 85%"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/genru.txt 第 25 行（编号 24）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 rokehan.txt 第 16 行（编号 13）、rokehan.txt 第 13 行（编号 14）、rokehan.txt 第 10 行（编号 9）、rokehan.txt 第 5 行（编号 4）；Android v127 日英 genru.txt ID 24，rokehan.txt ID 4→9→14→13，简中 Television_sc.csv #00874、#00879、#00882、#00885"
+		},
+		{
+			"id": "genre-g25",
+			"names": {
+				"zh-Hans": "体育",
+				"ja": "スポーツ",
+				"zh-Hant": "運動",
+				"en": "Sports"
+			},
+			"stats": {
+				"cost": 1300,
+				"need": "铁人公司亲密度 1",
+				"slot": "早晨、中午、夜晚",
+				"appearances": 10
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/genru.txt 第 26 行（编号 25）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 zimusyo.txt 第 5 行（编号 4）；Android v127 日英 zimusyo.txt ID 4 第1档，奖励 12,25，简中 Television_sc.csv #02536、#01786–#01787"
+		},
+		{
+			"id": "genre-g26",
+			"names": {
+				"zh-Hans": "选拔",
+				"ja": "ｵｰﾃﾞｨｼｮﾝ",
+				"zh-Hant": "選秀",
+				"en": "Talent Show"
+			},
+			"stats": {
+				"cost": 1350,
+				"need": "活动会场外景视察 25%",
+				"slot": "夜晚、深夜",
+				"region": "活动会场",
+				"route": "百货商店 80% → 住宅区 100% → 学校 100%"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/genru.txt 第 27 行（编号 26）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 rokehan.txt 第 15 行（编号 16）、rokehan.txt 第 12 行（编号 10）、rokehan.txt 第 9 行（编号 7）、rokehan.txt 第 4 行（编号 3）；Android v127 日英 genru.txt ID 26，rokehan.txt ID 3→7→10→16，简中 Television_sc.csv #00873、#00878、#00881、#00884"
+		},
+		{
+			"id": "genre-g27",
+			"names": {
+				"zh-Hans": "竞赛",
+				"ja": "コンテスト",
+				"zh-Hant": "大賽",
+				"en": "Contest"
+			},
+			"stats": {
+				"cost": 1400,
+				"need": "少年的请求",
+				"slot": "中午、夜晚",
+				"request": "少年的请求：搞笑",
+				"target": "趣味性 ≥ 270、话题度 ≥ 648"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/genru.txt 第 28 行（编号 27）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 youbou.txt 第 39 行（编号 39）、charas.txt 第 16 行（编号 109）、theme.txt 第 10 行（编号 9）；Android v127 日英 youbou.txt ID 39，charas.txt ID 109，奖励 12,27，指标 270,0,0,0,0,648,0,0"
+		},
+		{
+			"id": "genre-g28",
+			"names": {
+				"zh-Hans": "排行",
+				"ja": "ﾗﾝｷﾝｸﾞ",
+				"zh-Hant": "排行榜",
+				"en": "Rankings"
+			},
+			"stats": {
+				"cost": 900,
+				"need": "铁人公司亲密度 4",
+				"slot": "夜晚、深夜",
+				"appearances": 245
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/genru.txt 第 29 行（编号 28）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 zimusyo.txt 第 5 行（编号 4）；Android v127 日英 zimusyo.txt ID 4 第4档，奖励 12,28，简中 Television_sc.csv #02536、#01786–#01787"
+		},
+		{
+			"id": "genre-g29",
+			"names": {
+				"zh-Hans": "小品",
+				"ja": "コント",
+				"zh-Hant": "搞笑短劇"
+			},
+			"stats": {
+				"cost": 950,
+				"need": "惊奇艺人亲密度 2",
+				"slot": "中午、夜晚、深夜",
+				"appearances": 70
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/genru.txt 第 30 行（编号 29）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 zimusyo.txt 第 3 行（编号 2）；Android v127 日英 zimusyo.txt ID 2 第2档，奖励 12,29，简中 Television_sc.csv #02532、#01786–#01787"
+		}
+	]
+}

@@ -1,0 +1,472 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "grand-prix-story",
+	"type": "mechanic",
+	"label": "赛车研发、初始性能与驱动方式",
+	"columns": {
+		"rank": {
+			"label": "难度"
+		},
+		"research": {
+			"label": "研究消耗",
+			"suffix": "点"
+		},
+		"strength": {
+			"label": "初始强度"
+		},
+		"speed": {
+			"label": "初始速度"
+		},
+		"acceleration": {
+			"label": "初始加速"
+		},
+		"corner": {
+			"label": "初始过弯"
+		},
+		"slots": {
+			"label": "扩展槽",
+			"suffix": "格"
+		},
+		"drive": {
+			"label": "驱动效果（估算）"
+		},
+		"costRate": {
+			"label": "开发费用倍率（估算）",
+			"suffix": "%"
+		}
+	},
+	"items": [
+		{
+			"id": "mechanic-1",
+			"names": {
+				"zh-Hans": "敞篷跑车",
+				"ja": "ロードスター",
+				"en": "Roadster",
+				"zh-Hant": "敞篷跑車"
+			},
+			"otherNames": [
+				{
+					"name": "敞篷车",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"rank": "E",
+				"strength": 100,
+				"speed": 35,
+				"acceleration": 30,
+				"corner": 60,
+				"slots": 2
+			},
+			"unlock": {
+				"zh-Hans": "初始"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/openpaddock/05"
+		},
+		{
+			"id": "mechanic-2",
+			"names": {
+				"zh-Hans": "越野车",
+				"ja": "バギー",
+				"en": "Buggy",
+				"zh-Hant": "越野車"
+			},
+			"stats": {
+				"rank": "D",
+				"research": 40,
+				"strength": 140,
+				"speed": 70,
+				"acceleration": 60,
+				"corner": 90,
+				"slots": 3
+			},
+			"unlock": {
+				"zh-Hans": "敞篷跑车改良20%"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/openpaddock/05"
+		},
+		{
+			"id": "mechanic-3",
+			"names": {
+				"zh-Hans": "原型车",
+				"ja": "プロトカー",
+				"en": "Proto Car",
+				"zh-Hant": "原型車"
+			},
+			"stats": {
+				"rank": "C",
+				"research": 100,
+				"strength": 200,
+				"speed": 110,
+				"acceleration": 105,
+				"corner": 130,
+				"slots": 3
+			},
+			"unlock": {
+				"zh-Hans": "越野车改良50%"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/openpaddock/05"
+		},
+		{
+			"id": "mechanic-4",
+			"names": {
+				"zh-Hans": "超级跑车",
+				"ja": "スーパーカー",
+				"en": "Super Car",
+				"zh-Hant": "超級跑車"
+			},
+			"stats": {
+				"rank": "A",
+				"research": 200,
+				"strength": 240,
+				"speed": 160,
+				"acceleration": 150,
+				"corner": 155,
+				"slots": 4
+			},
+			"unlock": {
+				"zh-Hans": "原型车改良50%"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/openpaddock/05"
+		},
+		{
+			"id": "mechanic-5",
+			"names": {
+				"zh-Hans": "改装赛车",
+				"ja": "ドラッグカー",
+				"en": "Dragster",
+				"zh-Hant": "卡車"
+			},
+			"otherNames": [
+				{
+					"name": "直线加速车",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"rank": "D",
+				"research": 40,
+				"strength": 60,
+				"speed": 90,
+				"acceleration": 80,
+				"corner": 50,
+				"slots": 2
+			},
+			"unlock": {
+				"zh-Hans": "十胜赛夺冠"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/openpaddock/05"
+		},
+		{
+			"id": "mechanic-6",
+			"names": {
+				"zh-Hans": "雪茄车",
+				"ja": "シガーマシン",
+				"en": "Cigar Car",
+				"zh-Hant": "雪茄車"
+			},
+			"otherNames": [
+				{
+					"name": "雪茄赛车",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"rank": "C",
+				"research": 100,
+				"strength": 90,
+				"speed": 130,
+				"acceleration": 150,
+				"corner": 80,
+				"slots": 2
+			},
+			"unlock": {
+				"zh-Hans": "改装赛车改良50%"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/openpaddock/05"
+		},
+		{
+			"id": "mechanic-7",
+			"names": {
+				"zh-Hans": "螺旋车",
+				"ja": "スパイラルカー",
+				"en": "Spiral Car",
+				"zh-Hant": "螺旋車"
+			},
+			"otherNames": [
+				{
+					"name": "螺旋赛车",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"rank": "B",
+				"research": 200,
+				"strength": 120,
+				"speed": 200,
+				"acceleration": 190,
+				"corner": 100,
+				"slots": 3
+			},
+			"unlock": {
+				"zh-Hans": "雪茄车改良50%"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/openpaddock/05"
+		},
+		{
+			"id": "mechanic-8",
+			"names": {
+				"zh-Hans": "尾翼车",
+				"ja": "ウィングカー",
+				"en": "Wing Car",
+				"zh-Hant": "尾翼車"
+			},
+			"otherNames": [
+				{
+					"name": "飞翼车",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"rank": "D",
+				"research": 60,
+				"strength": 110,
+				"speed": 65,
+				"acceleration": 60,
+				"corner": 120,
+				"slots": 2
+			},
+			"unlock": {
+				"zh-Hans": "日本赛夺冠"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/openpaddock/05"
+		},
+		{
+			"id": "mechanic-9",
+			"names": {
+				"zh-Hans": "方程式赛车",
+				"ja": "フォーミュラカー",
+				"en": "Sonic Car",
+				"zh-Hant": "方程式賽車"
+			},
+			"stats": {
+				"rank": "C",
+				"research": 140,
+				"strength": 130,
+				"speed": 90,
+				"acceleration": 100,
+				"corner": 160,
+				"slots": 2
+			},
+			"unlock": {
+				"zh-Hans": "尾翼车改良50%"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/openpaddock/05"
+		},
+		{
+			"id": "mechanic-10",
+			"names": {
+				"zh-Hans": "空气动力车",
+				"ja": "エアロカウル",
+				"en": "Aero Car",
+				"zh-Hant": "航空整流罩"
+			},
+			"otherNames": [
+				{
+					"name": "气动整流车",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"rank": "B",
+				"research": 250,
+				"strength": 160,
+				"speed": 140,
+				"acceleration": 150,
+				"corner": 220,
+				"slots": 3
+			},
+			"unlock": {
+				"zh-Hans": "方程式赛车改良50%"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/openpaddock/05"
+		},
+		{
+			"id": "mechanic-11",
+			"names": {
+				"zh-Hans": "马赫车",
+				"ja": "マッハカー",
+				"en": "Mach Car",
+				"zh-Hant": "馬赫車"
+			},
+			"stats": {
+				"rank": "S",
+				"research": 400,
+				"strength": 160,
+				"speed": 200,
+				"acceleration": 180,
+				"corner": 190,
+				"slots": 4
+			},
+			"unlock": {
+				"zh-Hans": "螺旋车与空气动力车均改良50%"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/openpaddock/05"
+		},
+		{
+			"id": "mechanic-12",
+			"names": {
+				"zh-Hans": "鸭子车",
+				"ja": "アヒルカー",
+				"en": "Duck Car",
+				"zh-Hant": "鴨子車"
+			},
+			"stats": {
+				"rank": "C",
+				"research": 80,
+				"strength": 120,
+				"speed": 90,
+				"acceleration": 70,
+				"corner": 70,
+				"slots": 3
+			},
+			"unlock": {
+				"zh-Hans": "赞助商：底特律汽车"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/openpaddock/05"
+		},
+		{
+			"id": "mechanic-13",
+			"names": {
+				"zh-Hans": "香蕉车",
+				"ja": "バナナカー",
+				"en": "Banana Car",
+				"zh-Hant": "香蕉車"
+			},
+			"stats": {
+				"rank": "C",
+				"research": 280,
+				"strength": 100,
+				"speed": 70,
+				"acceleration": 70,
+				"corner": 80,
+				"slots": 3
+			},
+			"unlock": {
+				"zh-Hans": "黑猩猩岛大赛夺冠"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/openpaddock/05"
+		},
+		{
+			"id": "mechanic-14",
+			"names": {
+				"zh-Hans": "高级跑车",
+				"ja": "SLカー",
+				"en": "SL Car",
+				"zh-Hant": "SL車"
+			},
+			"otherNames": [
+				{
+					"name": "蒸汽机车",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"rank": "A",
+				"research": 300,
+				"strength": 280,
+				"speed": 100,
+				"acceleration": 250,
+				"corner": 50,
+				"slots": 4
+			},
+			"unlock": {
+				"zh-Hans": "赞助商：开罗财团集团"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/openpaddock/05"
+		},
+		{
+			"id": "mechanic-15",
+			"names": {
+				"zh-Hans": "开罗君赛车",
+				"ja": "モーターカイロくん",
+				"en": "Kairo Kar",
+				"zh-Hant": "Kairo君馬達"
+			},
+			"otherNames": [
+				{
+					"name": "电动开罗君",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"rank": "S",
+				"research": 120,
+				"strength": 10,
+				"speed": 210,
+				"acceleration": 260,
+				"corner": 230,
+				"slots": 4
+			},
+			"unlock": {
+				"zh-Hans": "开罗岛大赛夺冠"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/openpaddock/05"
+		},
+		{
+			"id": "drive-ff",
+			"names": { "zh-Hans": "FF" },
+			"category": "驱动方式",
+			"stats": { "drive": "强化耐久性", "costRate": 100 },
+			"unlock": { "zh-Hans": "新游戏开始时即可使用" },
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/drives.txt 第 1 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "drive-fr",
+			"names": { "zh-Hans": "FR" },
+			"category": "驱动方式",
+			"stats": { "drive": "强化速度、加速；修理效率-10、越野-20、冰雪-30", "costRate": 150 },
+			"unlock": { "zh-Hans": "新游戏开始时即可使用" },
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/drives.txt 第 2 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "drive-mr",
+			"names": { "zh-Hans": "中置后驱（MR）" },
+			"category": "驱动方式",
+			"stats": { "drive": "强化速度、过弯；修理效率-15、越野-15、冰雪-20", "costRate": 170 },
+			"unlock": { "zh-Hans": "第3年及以后，月份不早于8月时开放中置后驱研究，完成研究后可用" },
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/drives.txt 第 3 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 items.txt 第 1 行"
+		},
+		{
+			"id": "drive-4wd",
+			"names": { "zh-Hans": "四轮驱动（4WD）" },
+			"category": "驱动方式",
+			"stats": { "drive": "强化加速、耐久性；修理效率-20、越野+20、冰雪+10", "costRate": 200 },
+			"unlock": { "zh-Hans": "领取极光数码的特别报酬后，完成四轮驱动研究" },
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/drives.txt 第 4 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 items.txt 第 2 行、sponsors.txt 第 16 行（编号 15）"
+		}
+	]
+}

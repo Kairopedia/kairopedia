@@ -1,0 +1,1313 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "skating-rink-story",
+	"type": "research",
+	"label": "研究、设计图与教材",
+	"columns": {
+		"points": {
+			"label": "研究点数"
+		},
+		"need": {
+			"label": "冰场研究出现条件"
+		},
+		"outcome": {
+			"label": "冰场研究效果"
+		},
+		"summary": {
+			"label": "课题用途"
+		}
+	},
+	"items": [
+		{
+			"id": "research-s500",
+			"names": {
+				"zh-Hans": "『扩增料理出售数量』",
+				"ja": "『料理販売数の拡張』",
+				"en": "The More Dishes, the Better",
+				"zh-Hant": "「擴大料理販售數量」"
+			},
+			"stats": {
+				"summary": "增加可出售的料理数量"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/study.txt 第 2 行（编号 500）",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"verified": false,
+			"category": "经营研究"
+		},
+		{
+			"id": "research-s0",
+			"names": {
+				"zh-Hans": "扩建大厅",
+				"ja": "ロビーの増築",
+				"en": "Lobby Expansion",
+				"zh-Hant": "擴建大廳"
+			},
+			"stats": {
+				"points": 30,
+				"summary": "可扩建大厅"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/study.txt 第 3 行（编号 0）",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"verified": false
+		},
+		{
+			"id": "research-s2",
+			"names": {
+				"zh-Hans": "增加使用材料Ⅰ",
+				"ja": "使用材料の増加Ⅰ",
+				"en": "Ingredients Galore 1",
+				"zh-Hant": "增加使用材料Ⅰ"
+			},
+			"stats": {
+				"points": 40,
+				"need": "事件97",
+				"outcome": "料理开发+1",
+				"summary": "增加在开发中可使用的材料数量"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/study.txt 第 4 行（编号 2）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 events.txt 第 99 行（编号 97）",
+			"verified": false,
+			"category": "经营研究"
+		},
+		{
+			"id": "research-s3",
+			"names": {
+				"zh-Hans": "增加使用材料Ⅱ",
+				"ja": "使用材料の増加Ⅱ",
+				"en": "Ingredients Galore Ⅱ",
+				"zh-Hant": "增加使用材料Ⅱ"
+			},
+			"stats": {
+				"points": 60,
+				"need": "已完成5场以上竞技赛；研究完成：增加使用材料Ⅰ",
+				"outcome": "料理开发+1",
+				"summary": "增加在开发中可使用的材料数量"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/study.txt 第 5 行（编号 3）",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"verified": false,
+			"category": "经营研究"
+		},
+		{
+			"id": "research-s4",
+			"names": {
+				"zh-Hans": "增加使用材料Ⅲ",
+				"ja": "使用材料の増加Ⅲ",
+				"en": "Ingredients Galore Ⅲ",
+				"zh-Hant": "增加使用材料Ⅲ"
+			},
+			"stats": {
+				"points": 100,
+				"need": "已完成8场以上竞技赛；研究完成：增加使用材料Ⅱ",
+				"outcome": "料理开发+1",
+				"summary": "增加在开发中可使用的材料数量"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/study.txt 第 6 行（编号 4）",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"verified": false,
+			"category": "经营研究"
+		},
+		{
+			"id": "research-s5",
+			"names": {
+				"zh-Hans": "增加使用材料Ⅳ",
+				"ja": "使用材料の増加Ⅳ",
+				"en": "Ingredients Galore Ⅳ",
+				"zh-Hant": "增加使用材料Ⅳ"
+			},
+			"stats": {
+				"points": 300,
+				"need": "已完成12场以上竞技赛；研究完成：增加使用材料Ⅲ",
+				"outcome": "料理开发+1",
+				"summary": "增加在开发中可使用的材料数量"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/study.txt 第 7 行（编号 5）",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"verified": false,
+			"category": "经营研究"
+		},
+		{
+			"id": "research-s6",
+			"names": {
+				"zh-Hans": "增加同时研究数量Ⅰ",
+				"ja": "同時研究数の増加Ⅰ",
+				"en": "Research Is Life 1",
+				"zh-Hant": "增加同時研究數量Ⅰ"
+			},
+			"stats": {
+				"points": 60,
+				"need": "已完成7项以上研究",
+				"outcome": "研究队列+1",
+				"summary": "增加可同时进行的研究数量"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/study.txt 第 8 行（编号 6）",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"verified": false,
+			"category": "经营研究"
+		},
+		{
+			"id": "research-s7",
+			"names": {
+				"zh-Hans": "增加同时研究数量Ⅱ",
+				"ja": "同時研究数の増加Ⅱ",
+				"en": "Research Is Life Ⅱ",
+				"zh-Hant": "增加同時研究數量Ⅱ"
+			},
+			"stats": {
+				"points": 100,
+				"need": "已完成24项以上研究；研究完成：增加同时研究数量Ⅰ",
+				"outcome": "研究队列+1",
+				"summary": "增加可同时进行的研究数量"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/study.txt 第 9 行（编号 7）",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"verified": false,
+			"category": "经营研究"
+		},
+		{
+			"id": "research-s8",
+			"names": {
+				"zh-Hans": "增加创作点数（开发40次）",
+				"ja": "創作ﾎﾟｲﾝﾄのｱｯﾌﾟ",
+				"en": "Creativity Points 1",
+				"zh-Hant": "提升創作點數"
+			},
+			"stats": {
+				"points": 80,
+				"need": "料理已开发40次以上",
+				"outcome": "创意点数上限+1",
+				"summary": "增加料理的创作点数"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/study.txt 第 10 行（编号 8）",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"verified": false,
+			"category": "经营研究"
+		},
+		{
+			"id": "research-s9",
+			"names": {
+				"zh-Hans": "增加创作点数（开发100次）",
+				"ja": "創作ﾎﾟｲﾝﾄのｱｯﾌﾟⅡ",
+				"en": "Creativity Points Ⅱ",
+				"zh-Hant": "提升創作點數"
+			},
+			"stats": {
+				"points": 180,
+				"need": "料理已开发100次以上；研究完成：增加创作点数（开发40次）",
+				"outcome": "创意点数上限+1",
+				"summary": "增加料理的创作点数"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/study.txt 第 11 行（编号 9）",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"verified": false,
+			"category": "经营研究"
+		},
+		{
+			"id": "research-s20",
+			"names": {
+				"zh-Hans": "料理：饮料",
+				"ja": "料理:飲み物",
+				"en": "Dish: Beverages",
+				"zh-Hant": "料理：飲料"
+			},
+			"stats": {
+				"points": 30,
+				"outcome": "新料理类型：饮料",
+				"summary": "通过开发料理可制作饮料"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/study.txt 第 12 行（编号 20）",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"verified": false,
+			"category": "料理"
+		},
+		{
+			"id": "research-s21",
+			"names": {
+				"zh-Hans": "料理：汤品",
+				"ja": "料理:スープ",
+				"en": "Dish: Soup",
+				"zh-Hant": "料理：湯"
+			},
+			"stats": {
+				"points": 80,
+				"need": "料理类型汤品",
+				"outcome": "新料理类型：汤品",
+				"summary": "通过开发料理可制作汤品"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/study.txt 第 13 行（编号 21）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 dev_genre.txt 第 3 行（编号 1）",
+			"verified": false,
+			"category": "料理"
+		},
+		{
+			"id": "research-s22",
+			"names": {
+				"zh-Hans": "料理：食物",
+				"ja": "料理:食べ物",
+				"en": "Dish: Food",
+				"zh-Hant": "料理：食物"
+			},
+			"stats": {
+				"points": 50,
+				"need": "料理类型食物",
+				"outcome": "新料理类型：食物",
+				"summary": "通过开发料理可制作食物"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/study.txt 第 14 行（编号 22）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 dev_genre.txt 第 4 行（编号 2）",
+			"verified": false,
+			"category": "料理"
+		},
+		{
+			"id": "research-s23",
+			"names": {
+				"zh-Hans": "料理：甜点",
+				"ja": "料理:スイーツ",
+				"en": "Dish: Desserts",
+				"zh-Hant": "料理：甜點"
+			},
+			"stats": {
+				"points": 120,
+				"need": "料理类型甜点",
+				"outcome": "新料理类型：甜点",
+				"summary": "通过开发料理可制作甜点"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/study.txt 第 15 行（编号 23）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 dev_genre.txt 第 5 行（编号 3）",
+			"verified": false,
+			"category": "料理"
+		},
+		{
+			"id": "research-s30",
+			"names": {
+				"zh-Hans": "招募：广播招聘",
+				"ja": "求人:ﾗｼﾞｵで募集",
+				"en": "Hiring Method: Radio Ads",
+				"zh-Hant": "招募：透過廣播招募"
+			},
+			"stats": {
+				"points": 60,
+				"need": "滑冰场人气达到300以上",
+				"outcome": "新的员工招募方式：广播招聘",
+				"summary": "增加教练的聘用方法"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/study.txt 第 16 行（编号 30）",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"verified": false,
+			"category": "招募"
+		},
+		{
+			"id": "research-s31",
+			"names": {
+				"zh-Hans": "招募：飞艇招聘",
+				"ja": "求人:ｱﾄﾞﾊﾞﾙｰﾝで募集",
+				"en": "Hiring Method: Blimp Ads",
+				"zh-Hant": "招募：透過廣告氣球招募"
+			},
+			"stats": {
+				"points": 100,
+				"need": "滑冰场人气达到500以上",
+				"outcome": "新的员工招募方式：飞艇招聘",
+				"summary": "增加教练的聘用方法"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/study.txt 第 17 行（编号 31）",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"verified": false,
+			"category": "招募"
+		},
+		{
+			"id": "research-s32",
+			"names": {
+				"zh-Hans": "招募：世界遗产招聘",
+				"ja": "求人:世界遺産で募集",
+				"en": "Hiring Method: World Heritage Sites",
+				"zh-Hant": "招募：透過世界遺產招募"
+			},
+			"stats": {
+				"points": 200,
+				"need": "滑冰场人气达到750以上",
+				"outcome": "新的员工招募方式：世界遗产招聘",
+				"summary": "增加教练的聘用方法"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/study.txt 第 18 行（编号 32）",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"verified": false,
+			"category": "招募"
+		},
+		{
+			"id": "research-s33",
+			"names": {
+				"zh-Hans": "招募：月球招聘广告",
+				"ja": "求人:月面広告で募集",
+				"en": "Hiring Method: Lunar Writing",
+				"zh-Hant": "招募：透過月面廣告招募"
+			},
+			"stats": {
+				"points": 300,
+				"need": "滑冰场人气达到950以上",
+				"outcome": "新的员工招募方式：月球招聘广告",
+				"summary": "增加教练的聘用方法"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/study.txt 第 19 行（编号 33）",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"verified": false,
+			"category": "招募"
+		},
+		{
+			"id": "research-s40",
+			"names": {
+				"zh-Hans": "教材：蹲姿旋转",
+				"ja": "教本:ｼｯﾄｽﾋﾟﾝ",
+				"en": "Textbook: Sit Spin",
+				"zh-Hant": "教科書：蹲踞旋轉"
+			},
+			"stats": {
+				"points": 30,
+				"need": "有2名以上员工会燕式",
+				"outcome": "解锁技巧：蹲姿旋转",
+				"summary": "可学习新的滑冰技巧"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/study.txt 第 20 行（编号 40）",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"verified": false,
+			"category": "教材"
+		},
+		{
+			"id": "research-s41",
+			"names": {
+				"zh-Hans": "教材：骆驼旋转",
+				"ja": "教本:ｷｬﾒﾙｽﾋﾟﾝ",
+				"en": "Textbook: Camel Spin",
+				"zh-Hant": "教科書：飛燕旋轉"
+			},
+			"stats": {
+				"points": 60,
+				"need": "有4名以上员工会克里姆金老鹰",
+				"outcome": "解锁技巧：骆驼旋转",
+				"summary": "可学习新的滑冰技巧"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/study.txt 第 21 行（编号 41）",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"verified": false,
+			"category": "教材"
+		},
+		{
+			"id": "research-s42",
+			"names": {
+				"zh-Hans": "教材：仰身旋转",
+				"ja": "教本:ﾚｲﾊﾞｯｸｽﾋﾟﾝ",
+				"en": "Textbook: Layback Spin",
+				"zh-Hant": "教科書：弓身旋轉"
+			},
+			"stats": {
+				"points": 90,
+				"need": "有6名以上员工会芭蕾跳",
+				"outcome": "解锁技巧：仰身旋转",
+				"summary": "可学习新的滑冰技巧"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/study.txt 第 22 行（编号 42）",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"verified": false,
+			"category": "教材"
+		},
+		{
+			"id": "research-s44",
+			"names": {
+				"zh-Hans": "教材：环跳",
+				"ja": "教本:ﾙｰﾌﾟ",
+				"en": "Textbook: Loop",
+				"zh-Hant": "教科書：路普跳"
+			},
+			"stats": {
+				"points": 60,
+				"need": "有3名以上员工会萨霍夫跳",
+				"outcome": "解锁技巧：环跳",
+				"summary": "可学习新的滑冰技巧"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/study.txt 第 23 行（编号 44）",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"verified": false,
+			"category": "教材"
+		},
+		{
+			"id": "research-s45",
+			"names": {
+				"zh-Hans": "教材：后内点冰跳",
+				"ja": "教本:ﾌﾘｯﾌﾟ",
+				"en": "Textbook: Flip",
+				"zh-Hant": "教科書：菲力普跳"
+			},
+			"stats": {
+				"points": 90,
+				"need": "有4名以上员工会环跳",
+				"outcome": "解锁技巧：后内点冰跳",
+				"summary": "可学习新的滑冰技巧"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/study.txt 第 24 行（编号 45）",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"verified": false,
+			"category": "教材"
+		},
+		{
+			"id": "research-s46",
+			"names": {
+				"zh-Hans": "教材：勾手跳",
+				"ja": "教本:ﾙｯﾂ",
+				"en": "Textbook: Lutz",
+				"zh-Hant": "教科書：勒茲跳"
+			},
+			"stats": {
+				"points": 120,
+				"need": "有5名以上员工会后内点冰跳",
+				"outcome": "解锁技巧：勾手跳",
+				"summary": "可学习新的滑冰技巧"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/study.txt 第 25 行（编号 46）",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"verified": false,
+			"category": "教材"
+		},
+		{
+			"id": "research-s47",
+			"names": {
+				"zh-Hans": "教材：阿克塞尔跳",
+				"ja": "教本:ｱｸｾﾙ",
+				"en": "Textbook: Axel",
+				"zh-Hant": "教科書：艾克索跳"
+			},
+			"stats": {
+				"points": 150,
+				"need": "有6名以上员工会勾手跳",
+				"outcome": "解锁技巧：阿克塞尔跳",
+				"summary": "可学习新的滑冰技巧"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/study.txt 第 26 行（编号 47）",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"verified": false,
+			"category": "教材"
+		},
+		{
+			"id": "research-s48",
+			"names": {
+				"zh-Hans": "教材：开罗阿克塞尔跳",
+				"ja": "教本:ｶｲﾛｱｸｾﾙ",
+				"en": "Textbook: Kairo Axel",
+				"zh-Hant": "教科書：開羅艾克索跳"
+			},
+			"stats": {
+				"points": 180,
+				"need": "有7名以上员工会阿克塞尔跳",
+				"outcome": "解锁技巧：开罗阿克塞尔跳",
+				"summary": "可学习新的滑冰技巧"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/study.txt 第 27 行（编号 48）",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"verified": false,
+			"category": "教材"
+		},
+		{
+			"id": "research-s50",
+			"names": {
+				"zh-Hans": "教材：克里姆金老鹰",
+				"ja": "教本:ｸﾘﾑｷﾝｲｰｸﾞﾙ",
+				"en": "Textbook: Krimkin Eagle",
+				"zh-Hant": "教科書：克里姆金之鷹"
+			},
+			"stats": {
+				"points": 60,
+				"need": "有3名以上员工会蹲姿旋转",
+				"outcome": "解锁技巧：克里姆金老鹰",
+				"summary": "可学习新的滑冰技巧"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/study.txt 第 28 行（编号 50）",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"verified": false,
+			"category": "教材"
+		},
+		{
+			"id": "research-s51",
+			"names": {
+				"zh-Hans": "教材：芭蕾跳",
+				"ja": "教本:ﾊﾞﾚｴｼﾞｬﾝﾌﾟ",
+				"en": "Textbook: Ballet Jump",
+				"zh-Hant": "教科書：芭蕾跳"
+			},
+			"stats": {
+				"points": 90,
+				"need": "有5名以上员工会骆驼旋转",
+				"outcome": "解锁技巧：芭蕾跳",
+				"summary": "可学习新的滑冰技巧"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/study.txt 第 29 行（编号 51）",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"verified": false,
+			"category": "教材"
+		},
+		{
+			"id": "research-s52",
+			"names": {
+				"zh-Hans": "教材：伊娜鲍尔",
+				"ja": "教本:ｲﾅﾊﾞｳｱｰ",
+				"en": "Textbook: Ina Bauer",
+				"zh-Hant": "教科書：前滑弓箭步滑行"
+			},
+			"stats": {
+				"points": 120,
+				"need": "有7名以上员工会仰身旋转",
+				"outcome": "解锁技巧：伊娜鲍尔",
+				"summary": "可学习新的滑冰技巧"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/study.txt 第 30 行（编号 52）",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"verified": false,
+			"category": "教材"
+		},
+		{
+			"id": "research-s53",
+			"names": {
+				"zh-Hans": "教材：托举",
+				"ja": "教本:ﾘﾌﾄ",
+				"en": "Textbook: Lift",
+				"zh-Hant": "教科書：撐舉"
+			},
+			"stats": {
+				"points": 30,
+				"need": "事件167",
+				"outcome": "解锁技巧：托举",
+				"summary": "可学习新的滑冰技巧"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/study.txt 第 31 行（编号 53）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 events.txt 第 163 行（编号 167）",
+			"verified": false,
+			"category": "教材"
+		},
+		{
+			"id": "research-s54",
+			"names": {
+				"zh-Hans": "教材：旋转托举",
+				"ja": "教本:ﾂｲｽﾄﾘﾌﾄ",
+				"en": "Textbook: Twist Lift",
+				"zh-Hant": "教科書：扭轉撐舉"
+			},
+			"stats": {
+				"points": 60,
+				"need": "有3名以上员工会托举",
+				"outcome": "解锁技巧：旋转托举",
+				"summary": "可学习新的滑冰技巧"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/study.txt 第 32 行（编号 54）",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"verified": false,
+			"category": "教材"
+		},
+		{
+			"id": "research-s55",
+			"names": {
+				"zh-Hans": "教材：死亡螺旋",
+				"ja": "教本:ﾃﾞｽｽﾊﾟｲﾗﾙ",
+				"en": "Textbook: Death Spiral",
+				"zh-Hant": "教科書：死亡迴旋"
+			},
+			"stats": {
+				"points": 90,
+				"need": "有5名以上员工会旋转托举",
+				"outcome": "解锁技巧：死亡螺旋",
+				"summary": "可学习新的滑冰技巧"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/study.txt 第 33 行（编号 55）",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"verified": false,
+			"category": "教材"
+		},
+		{
+			"id": "research-s56",
+			"names": {
+				"zh-Hans": "教材：抛跳",
+				"ja": "教本:ｽﾛｰｼﾞｬﾝﾌﾟ",
+				"en": "Textbook: Throw Jump",
+				"zh-Hant": "教科書：拋跳"
+			},
+			"stats": {
+				"points": 120,
+				"need": "有7名以上员工会死亡螺旋",
+				"outcome": "解锁技巧：抛跳",
+				"summary": "可学习新的滑冰技巧"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/study.txt 第 34 行（编号 56）",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"verified": false,
+			"category": "教材"
+		},
+		{
+			"id": "research-s60",
+			"names": {
+				"zh-Hans": "增加教练人数",
+				"ja": "ｲﾝｽﾄﾗｸﾀｰの人数ｱｯﾌﾟ",
+				"en": "Instructor Job Fair",
+				"zh-Hant": "提升指導員人數"
+			},
+			"stats": {
+				"points": 0,
+				"need": "事件116",
+				"outcome": "员工名额+1",
+				"summary": "可聘用的教练人数增加…人"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/study.txt 第 35 行（编号 60）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 events.txt 第 118 行（编号 116）",
+			"verified": false,
+			"category": "经营研究"
+		},
+		{
+			"id": "research-s80",
+			"names": {
+				"zh-Hans": "营业：商店街",
+				"ja": "営業:商店街",
+				"en": "Promote: Shopping Center",
+				"zh-Hant": "招攬客群：商店街"
+			},
+			"stats": {
+				"points": 30,
+				"outcome": "新营业地点：商店街",
+				"summary": "增加新的营业地点"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/study.txt 第 36 行（编号 80）",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"verified": false,
+			"category": "营业"
+		},
+		{
+			"id": "research-s81",
+			"names": {
+				"zh-Hans": "营业：商场",
+				"ja": "営業:デパート",
+				"en": "Promote: Department Store",
+				"zh-Hant": "招攬客群：百貨公司"
+			},
+			"stats": {
+				"points": 40,
+				"outcome": "新营业地点：商场",
+				"summary": "增加新的营业地点"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/study.txt 第 37 行（编号 81）",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"verified": false,
+			"category": "营业"
+		},
+		{
+			"id": "research-s82",
+			"names": {
+				"zh-Hans": "营业：上学路",
+				"ja": "営業:通学路",
+				"en": "Promote: School Zone",
+				"zh-Hant": "招攬客群：上學步道"
+			},
+			"stats": {
+				"points": 50,
+				"outcome": "新营业地点：上学路",
+				"summary": "增加新的营业地点"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/study.txt 第 38 行（编号 82）",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"verified": false,
+			"category": "营业"
+		},
+		{
+			"id": "research-s83",
+			"names": {
+				"zh-Hans": "营业：车站前",
+				"ja": "営業:駅前",
+				"en": "Promote: Train Station",
+				"zh-Hant": "招攬客群：車站前"
+			},
+			"stats": {
+				"points": 60,
+				"outcome": "新营业地点：车站前",
+				"summary": "增加新的营业地点"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/study.txt 第 39 行（编号 83）",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"verified": false,
+			"category": "营业"
+		},
+		{
+			"id": "research-s84",
+			"names": {
+				"zh-Hans": "营业：游戏厅",
+				"ja": "営業:ゲームセンター",
+				"en": "Promote: Arcade",
+				"zh-Hant": "招攬客群：電子遊樂場"
+			},
+			"stats": {
+				"points": 70,
+				"outcome": "新营业地点：游戏厅",
+				"summary": "增加新的营业地点"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/study.txt 第 40 行（编号 84）",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"verified": false,
+			"category": "营业"
+		},
+		{
+			"id": "research-s85",
+			"names": {
+				"zh-Hans": "营业：山间小屋",
+				"ja": "営業:山小屋",
+				"en": "Promote: Mountain Hut",
+				"zh-Hant": "招攬客群：山中小屋"
+			},
+			"stats": {
+				"points": 80,
+				"outcome": "新营业地点：山间小屋",
+				"summary": "增加新的营业地点"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/study.txt 第 41 行（编号 85）",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"verified": false,
+			"category": "营业"
+		},
+		{
+			"id": "research-s86",
+			"names": {
+				"zh-Hans": "营业：滑雪场",
+				"ja": "営業:スキー場",
+				"en": "Promote: Ski Resort",
+				"zh-Hant": "招攬客群：滑雪場"
+			},
+			"stats": {
+				"points": 90,
+				"outcome": "新营业地点：滑雪场",
+				"summary": "增加新的营业地点"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/study.txt 第 42 行（编号 86）",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"verified": false,
+			"category": "营业"
+		},
+		{
+			"id": "research-s87",
+			"names": {
+				"zh-Hans": "营业：码头",
+				"ja": "営業:船着き場",
+				"en": "Promote: Pier",
+				"zh-Hant": "招攬客群：碼頭"
+			},
+			"stats": {
+				"points": 100,
+				"outcome": "新营业地点：码头",
+				"summary": "增加新的营业地点"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/study.txt 第 43 行（编号 87）",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"verified": false,
+			"category": "营业"
+		},
+		{
+			"id": "research-s88",
+			"names": {
+				"zh-Hans": "营业：海水浴场",
+				"ja": "営業:海水浴場",
+				"en": "Promote: Beach",
+				"zh-Hant": "招攬客群：海水浴場"
+			},
+			"stats": {
+				"points": 110,
+				"outcome": "新营业地点：海水浴场",
+				"summary": "增加新的营业地点"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/study.txt 第 44 行（编号 88）",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"verified": false,
+			"category": "营业"
+		},
+		{
+			"id": "research-s89",
+			"names": {
+				"zh-Hans": "营业：酒店",
+				"ja": "営業:ホテル",
+				"en": "Promote: Hotel",
+				"zh-Hant": "招攬客群：旅館"
+			},
+			"stats": {
+				"points": 120,
+				"outcome": "新营业地点：酒店",
+				"summary": "增加新的营业地点"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/study.txt 第 45 行（编号 89）",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"verified": false,
+			"category": "营业"
+		},
+		{
+			"id": "research-s90",
+			"names": {
+				"zh-Hans": "营业：国外",
+				"ja": "営業:海外",
+				"en": "Promote: Overseas",
+				"zh-Hant": "招攬客群：海外"
+			},
+			"stats": {
+				"points": 130,
+				"outcome": "新营业地点：国外",
+				"summary": "增加新的营业地点"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/study.txt 第 46 行（编号 90）",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"verified": false,
+			"category": "营业"
+		},
+		{
+			"id": "research-s91",
+			"names": {
+				"zh-Hans": "营业：宇宙空间站",
+				"ja": "営業:宇宙ｽﾃｰｼｮﾝ",
+				"en": "Promote: Space Station",
+				"zh-Hant": "招攬客群：宇宙車站"
+			},
+			"stats": {
+				"points": 140,
+				"outcome": "新营业地点：宇宙空间站",
+				"summary": "增加新的营业地点"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/study.txt 第 47 行（编号 91）",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"verified": false,
+			"category": "营业"
+		},
+		{
+			"id": "research-s92",
+			"names": {
+				"zh-Hans": "营业：月球背面",
+				"ja": "営業:月の裏",
+				"en": "Promote: Dark Side of the Moon",
+				"zh-Hant": "招攬客群：月球背面"
+			},
+			"stats": {
+				"points": 150,
+				"outcome": "新营业地点：月球背面",
+				"summary": "增加新的营业地点"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/study.txt 第 48 行（编号 92）",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"verified": false,
+			"category": "营业"
+		},
+		{
+			"id": "research-s400",
+			"names": {
+				"zh-Hans": "按摩椅",
+				"ja": "ﾏｯｻｰｼﾞﾁｪｱ",
+				"en": "Massage Chair",
+				"zh-Hant": "按摩椅"
+			},
+			"stats": {
+				"points": 15,
+				"need": "一开始就可用",
+				"outcome": "新设施可用：按摩椅",
+				"summary": "可建造设施“按摩椅”"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/study.txt 第 49 行（编号 400）",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"verified": false,
+			"category": "经营研究"
+		},
+		{
+			"id": "research-s404",
+			"names": {
+				"zh-Hans": "研磨区",
+				"ja": "研磨コーナー",
+				"en": "Skate Sharpening Area",
+				"zh-Hant": "研磨區"
+			},
+			"stats": {
+				"points": 30,
+				"need": "第2年1月11:00或之后",
+				"outcome": "新设施可用：研磨区",
+				"summary": "可建造设施“研磨区”"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/study.txt 第 50 行（编号 404）",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"verified": false,
+			"category": "经营研究"
+		},
+		{
+			"id": "research-s418",
+			"names": {
+				"zh-Hans": "租鞋店",
+				"ja": "貸靴屋",
+				"en": "Skate Rental Shop",
+				"zh-Hant": "租鞋店"
+			},
+			"stats": {
+				"points": 30,
+				"need": "一开始就可用",
+				"outcome": "新设施可用：租鞋店",
+				"summary": "可建造设施“租鞋店”"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/study.txt 第 51 行（编号 418）",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"verified": false,
+			"category": "经营研究"
+		},
+		{
+			"id": "research-s450",
+			"names": {
+				"zh-Hans": "白桦树",
+				"ja": "白樺の木",
+				"en": "White Birch Tree",
+				"zh-Hant": "白樺樹"
+			},
+			"stats": {
+				"points": 20,
+				"need": "一开始就可用",
+				"outcome": "新设施可用：白桦树",
+				"summary": "可建造设施“白桦树”"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/study.txt 第 52 行（编号 450）",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"verified": false,
+			"category": "经营研究"
+		},
+		{
+			"id": "research-s452",
+			"names": {
+				"zh-Hans": "吧台椅",
+				"ja": "カウンター席",
+				"en": "Counter Seat",
+				"zh-Hant": "吧台座"
+			},
+			"stats": {
+				"points": 30,
+				"need": "第1年10月11:00或之后",
+				"outcome": "新设施可用：吧台椅",
+				"summary": "可建造设施“吧台椅”"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/study.txt 第 53 行（编号 452）",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"verified": false,
+			"category": "经营研究"
+		},
+		{
+			"id": "research-s403",
+			"names": {
+				"zh-Hans": "休息室",
+				"ja": "休憩室",
+				"en": "Rest Area",
+				"zh-Hant": "休息室"
+			},
+			"stats": {
+				"points": 40,
+				"need": "第3年5月11:00或之后",
+				"outcome": "新设施可用：休息室",
+				"summary": "可建造设施“休息室”"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/study.txt 第 54 行（编号 403）",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"verified": false,
+			"category": "经营研究"
+		},
+		{
+			"id": "research-s453",
+			"names": {
+				"zh-Hans": "合影板",
+				"ja": "顔出しパネル",
+				"en": "Face Cut-Out Board",
+				"zh-Hant": "露臉看板"
+			},
+			"stats": {
+				"points": 50,
+				"need": "第2年4月11:00或之后",
+				"outcome": "新设施可用：合影板",
+				"summary": "可建造设施“合影板”"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/study.txt 第 55 行（编号 453）",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"verified": false,
+			"category": "经营研究"
+		},
+		{
+			"id": "research-s402",
+			"names": {
+				"zh-Hans": "树木长椅",
+				"ja": "植木ベンチ",
+				"en": "Tree Bench",
+				"zh-Hant": "景觀長椅"
+			},
+			"stats": {
+				"points": 60,
+				"need": "第2年9月11:00或之后",
+				"outcome": "新设施可用：树木长椅",
+				"summary": "可建造设施“树木长椅”"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/study.txt 第 56 行（编号 402）",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"verified": false,
+			"category": "经营研究"
+		},
+		{
+			"id": "research-s454",
+			"names": {
+				"zh-Hans": "花坛",
+				"ja": "花壇",
+				"en": "Flower Bed",
+				"zh-Hant": "花壇"
+			},
+			"stats": {
+				"points": 100,
+				"need": "第6年6月11:00或之后",
+				"outcome": "新设施可用：花坛",
+				"summary": "可建造环境“花坛”"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/study.txt 第 57 行（编号 454）",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"verified": false,
+			"category": "经营研究"
+		},
+		{
+			"id": "research-s405",
+			"names": {
+				"zh-Hans": "设计图：章鱼丸子摊位",
+				"ja": "設計図:たこ焼き屋台",
+				"en": "Blueprint: Takoyaki Stand",
+				"zh-Hant": "設計圖：章魚燒攤"
+			},
+			"stats": {
+				"points": 40,
+				"need": "在公园营业",
+				"outcome": "新设施可用：章鱼丸子摊位",
+				"summary": "可建造新的设施"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/study.txt 第 58 行（编号 405）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 sales.txt 第 2 行（编号 0）",
+			"verified": false,
+			"category": "设计图"
+		},
+		{
+			"id": "research-s406",
+			"names": {
+				"zh-Hans": "设计图：面包摊位",
+				"ja": "設計図:パン屋台",
+				"en": "Blueprint: Bakery Stand",
+				"zh-Hant": "設計圖：麵包攤"
+			},
+			"stats": {
+				"points": 60,
+				"need": "在商店街营业",
+				"outcome": "新设施可用：面包摊位",
+				"summary": "可建造新的设施"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/study.txt 第 59 行（编号 406）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 sales.txt 第 5 行（编号 2）",
+			"verified": false,
+			"category": "设计图"
+		},
+		{
+			"id": "research-s407",
+			"names": {
+				"zh-Hans": "设计图：服装店",
+				"ja": "設計図:ｱﾊﾟﾚﾙｼｮｯﾌﾟ",
+				"en": "Blueprint: Clothing Shop",
+				"zh-Hant": "設計圖：服飾店"
+			},
+			"stats": {
+				"points": 80,
+				"need": "在商场营业",
+				"outcome": "新设施可用：服装店",
+				"summary": "可建造新的设施"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/study.txt 第 60 行（编号 407）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 sales.txt 第 4 行（编号 3）",
+			"verified": false,
+			"category": "设计图"
+		},
+		{
+			"id": "research-s408",
+			"names": {
+				"zh-Hans": "设计图：书店",
+				"ja": "設計図:本屋",
+				"en": "Blueprint: Bookstore",
+				"zh-Hant": "設計圖：書店"
+			},
+			"stats": {
+				"points": 100,
+				"need": "在上学路营业",
+				"outcome": "新设施可用：书店",
+				"summary": "可建造新的设施"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/study.txt 第 61 行（编号 408）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 sales.txt 第 6 行（编号 4）",
+			"verified": false,
+			"category": "设计图"
+		},
+		{
+			"id": "research-s409",
+			"names": {
+				"zh-Hans": "设计图：街头钢琴",
+				"ja": "設計図:ｽﾄﾘｰﾄﾋﾟｱﾉ",
+				"en": "Blueprint: Public Piano",
+				"zh-Hant": "設計圖：公共鋼琴"
+			},
+			"stats": {
+				"points": 120,
+				"need": "在车站前营业",
+				"outcome": "新设施可用：街头钢琴",
+				"summary": "可建造新的设施"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/study.txt 第 62 行（编号 409）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 sales.txt 第 7 行（编号 5）",
+			"verified": false,
+			"category": "设计图"
+		},
+		{
+			"id": "research-s410",
+			"names": {
+				"zh-Hans": "设计图：街机厅",
+				"ja": "設計図:ｹﾞｰﾑｺｰﾅｰ",
+				"en": "Blueprint: Arcade",
+				"zh-Hant": "設計圖：遊戲區"
+			},
+			"stats": {
+				"points": 140,
+				"need": "在游戏厅营业",
+				"outcome": "新设施可用：街机厅",
+				"summary": "可建造新的设施"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/study.txt 第 63 行（编号 410）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 sales.txt 第 8 行（编号 6）",
+			"verified": false,
+			"category": "设计图"
+		},
+		{
+			"id": "research-s411",
+			"names": {
+				"zh-Hans": "设计图：雪屋",
+				"ja": "設計図:かまくら",
+				"en": "Blueprint: Snow Dome",
+				"zh-Hant": "設計圖：雪屋"
+			},
+			"stats": {
+				"points": 160,
+				"need": "在山间小屋营业",
+				"outcome": "新设施可用：雪屋",
+				"summary": "可建造新的设施"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/study.txt 第 64 行（编号 411）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 sales.txt 第 9 行（编号 7）",
+			"verified": false,
+			"category": "设计图"
+		},
+		{
+			"id": "research-s412",
+			"names": {
+				"zh-Hans": "设计图：冰长椅",
+				"ja": "設計図:氷ベンチ",
+				"en": "Blueprint: Ice Bench",
+				"zh-Hant": "設計圖：冰長椅"
+			},
+			"stats": {
+				"points": 180,
+				"need": "在滑雪场营业",
+				"outcome": "新设施可用：冰长椅",
+				"summary": "可建造新的设施"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/study.txt 第 65 行（编号 412）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 sales.txt 第 10 行（编号 8）",
+			"verified": false,
+			"category": "设计图"
+		},
+		{
+			"id": "research-s413",
+			"names": {
+				"zh-Hans": "设计图：钓鱼池",
+				"ja": "設計図:釣り堀",
+				"en": "Blueprint: Fishing Spot",
+				"zh-Hant": "設計圖：釣魚池"
+			},
+			"stats": {
+				"points": 200,
+				"need": "在码头营业",
+				"outcome": "新设施可用：钓鱼池",
+				"summary": "可建造新的设施"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/study.txt 第 66 行（编号 413）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 sales.txt 第 11 行（编号 9）",
+			"verified": false,
+			"category": "设计图"
+		},
+		{
+			"id": "research-s414",
+			"names": {
+				"zh-Hans": "设计图：刨冰摊位",
+				"ja": "設計図:かき氷屋台",
+				"en": "Blueprint: Shaved Ice Stand",
+				"zh-Hant": "設計圖：刨冰攤"
+			},
+			"stats": {
+				"points": 220,
+				"need": "在海水浴场营业",
+				"outcome": "新设施可用：刨冰摊位",
+				"summary": "可建造新的设施"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/study.txt 第 67 行（编号 414）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 sales.txt 第 12 行（编号 10）",
+			"verified": false,
+			"category": "设计图"
+		},
+		{
+			"id": "research-s415",
+			"names": {
+				"zh-Hans": "设计图：温泉",
+				"ja": "設計図:温泉",
+				"en": "Blueprint: Hot Spring",
+				"zh-Hant": "設計圖：溫泉"
+			},
+			"stats": {
+				"points": 240,
+				"need": "在酒店营业",
+				"outcome": "新设施可用：温泉",
+				"summary": "可建造新的设施"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/study.txt 第 68 行（编号 415）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 sales.txt 第 13 行（编号 11）",
+			"verified": false,
+			"category": "设计图"
+		},
+		{
+			"id": "research-s416",
+			"names": {
+				"zh-Hans": "设计图：冰壶区",
+				"ja": "設計図:ｶｰﾘﾝｸﾞｺｰﾅｰ",
+				"en": "Blueprint: Curling Area",
+				"zh-Hant": "設計圖：冰壺區"
+			},
+			"stats": {
+				"points": 260,
+				"need": "在国外营业",
+				"outcome": "新设施可用：冰壶区",
+				"summary": "可建造新的设施"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/study.txt 第 69 行（编号 416）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 sales.txt 第 14 行（编号 12）",
+			"verified": false,
+			"category": "设计图"
+		},
+		{
+			"id": "research-s417",
+			"names": {
+				"zh-Hans": "设计图：训练房",
+				"ja": "設計図:ﾄﾚｰﾆﾝｸﾞﾙｰﾑ",
+				"en": "Blueprint: Training Room",
+				"zh-Hant": "設計圖：訓練室"
+			},
+			"stats": {
+				"points": 280,
+				"need": "在宇宙空间站营业",
+				"outcome": "新设施可用：训练房",
+				"summary": "可建造新的设施"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/study.txt 第 70 行（编号 417）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 sales.txt 第 15 行（编号 13）",
+			"verified": false,
+			"category": "设计图"
+		}
+	]
+}

@@ -1,0 +1,635 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "the-pyraplex",
+	"type": "mechanic",
+	"label": "金字塔升级与经营机制",
+	"columns": {
+		"condition": {
+			"label": "判定条件或操作"
+		},
+		"effect": {
+			"label": "结果"
+		},
+		"metric": {
+			"label": "判定项目"
+		}
+	},
+	"items": [
+		{
+			"id": "rank-k0",
+			"names": {
+				"zh-Hans": "加盟金字塔协会",
+				"zh-Hant": "加盟金字塔協會"
+			},
+			"category": "协会评级",
+			"stats": {
+				"effect": "开始接待游客，开放印章卡，获得 300 G 奖励金。",
+				"metric": "已建设施数"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/events.txt 第 110 行（编号 88）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 events.txt 第 117 行（编号 95）、talk.txt 第 122 行、text.txt 第 673 行、talk.txt 第 109 行、talk.txt 第 110 行、talk.txt 第 111 行、talk.txt 第 112 行、talk.txt 第 113 行、talk.txt 第 198 行"
+		},
+		{
+			"id": "rank-k1",
+			"names": {
+				"zh-Hans": "金字塔等级 1"
+			},
+			"category": "协会评级",
+			"stats": {
+				"effect": "获得骆驼，可在“行动”中进行贸易。",
+				"metric": "累计顾客数"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/events.txt 第 112 行（编号 90）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 events.txt 第 118 行（编号 96）、talk.txt 第 123 行、text.txt 第 674 行、talk.txt 第 117 行"
+		},
+		{
+			"id": "rank-k2",
+			"names": {
+				"zh-Hans": "金字塔等级 2"
+			},
+			"category": "协会评级",
+			"stats": {
+				"effect": "下一步考查各国邦交值总和。",
+				"metric": "累计印章数"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/events.txt 第 113 行（编号 91）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 events.txt 第 119 行（编号 97）、talk.txt 第 124 行、text.txt 第 675 行、events.txt 第 120 行（编号 98）、talk.txt 第 125 行、talk.txt 第 118 行"
+		},
+		{
+			"id": "rank-k3",
+			"names": {
+				"zh-Hans": "金字塔等级 3"
+			},
+			"category": "协会评级",
+			"stats": {
+				"effect": "下一步考查整座金字塔的金字塔力。",
+				"metric": "邦交值合计"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/events.txt 第 114 行（编号 92）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 events.txt 第 120 行（编号 98）、talk.txt 第 125 行、text.txt 第 676 行、events.txt 第 121 行（编号 99）、talk.txt 第 126 行、talk.txt 第 119 行"
+		},
+		{
+			"id": "rank-k4",
+			"names": {
+				"zh-Hans": "金字塔等级 4"
+			},
+			"category": "协会评级",
+			"stats": {
+				"effect": "开放港口建造，建成后可缩短贸易时间。",
+				"metric": "整体金字塔力"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/events.txt 第 115 行（编号 93）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 events.txt 第 121 行（编号 99）、talk.txt 第 126 行、text.txt 第 677 行、talk.txt 第 120 行、talk.txt 第 180 行"
+		},
+		{
+			"id": "rank-k5",
+			"names": {
+				"zh-Hans": "金字塔等级 5"
+			},
+			"category": "协会评级",
+			"stats": {
+				"condition": "达到 4 级，且金字塔鉴定最高纪录为金奖",
+				"effect": "达到协会最高评级。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/events.txt 第 116 行（编号 94）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 events.txt 第 122 行（编号 100）、talk.txt 第 127 行、text.txt 第 678 行、talk.txt 第 121 行"
+		},
+		{
+			"id": "manual-g3",
+			"names": {
+				"zh-Hans": "开采石头"
+			},
+			"category": "工作方针",
+			"stats": {
+				"condition": "派员工到右侧岩壁采矿",
+				"effect": "获得建造石材，有时还会挖到铁或蓝宝石。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/manual.txt 第 4 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "manual-g4",
+			"names": {
+				"zh-Hans": "建造与搬运"
+			},
+			"category": "工作方针",
+			"stats": {
+				"condition": "安排员工把石材运到工地",
+				"effect": "能力提升后，员工走得更快，单次运量也会增加。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/manual.txt 第 5 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "manual-g5",
+			"names": {
+				"zh-Hans": "接待顾客",
+				"zh-Hant": "接待顧客"
+			},
+			"category": "工作方针",
+			"stats": {
+				"condition": "让员工在客人附近接待",
+				"effect": "提高购买意愿，获得更多可用于经营和翻新的爱心点数。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/manual.txt 第 6 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "manual-g6",
+			"names": {
+				"zh-Hans": "制作工艺品",
+				"zh-Hant": "製作工藝品"
+			},
+			"category": "工作方针",
+			"stats": {
+				"condition": "根据员工能力安排制作",
+				"effect": "成品可带去贸易，也可摆进设施。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/manual.txt 第 7 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "manual-g7",
+			"names": {
+				"zh-Hans": "工作熟练度"
+			},
+			"category": "员工培养",
+			"stats": {
+				"condition": "反复从事同类工作",
+				"effect": "对应熟练度提高，工作效率提升，还可能学到新技能。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/manual.txt 第 8 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "manual-g8",
+			"names": {
+				"zh-Hans": "基础能力与分工"
+			},
+			"category": "员工培养",
+			"stats": {
+				"condition": "按岗位挑选员工",
+				"effect": "运动影响采矿和建造，灵巧影响工艺品制作，学识影响多个领域，魅力影响贸易成功率。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/manual.txt 第 9 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "events-e74",
+			"names": {
+				"zh-Hans": "分配员工客房"
+			},
+			"category": "员工培养",
+			"stats": {
+				"condition": "在“建造”里的“设备”中建好客房",
+				"effect": "选中建好的房间，指定入住员工。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/events.txt 第 96 行（编号 74）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 talk.txt 第 96 行、talk.txt 第 47 行"
+		},
+		{
+			"id": "events-e163",
+			"names": {
+				"zh-Hans": "教练功能"
+			},
+			"category": "员工培养",
+			"stats": {
+				"condition": "年份至少为 4、月份至少为 2、周次至少为 2",
+				"effect": "相关对话结束后开放教练功能。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/events.txt 第 185 行（编号 163）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 talk.txt 第 187 行"
+		},
+		{
+			"id": "manual-g10",
+			"names": {
+				"zh-Hans": "爱心点数来源"
+			},
+			"category": "店铺经营",
+			"stats": {
+				"condition": "通过设施、接待和贸易积累",
+				"effect": "玩家和客人获得相同数量的爱心点数。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/manual.txt 第 11 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "manual-g11",
+			"names": {
+				"zh-Hans": "价格、魅力与金字塔力"
+			},
+			"category": "店铺经营",
+			"stats": {
+				"effect": "价格决定商品单价，魅力影响客流量，金字塔力影响购买数量。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/manual.txt 第 12 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "manual-g12",
+			"names": {
+				"zh-Hans": "店铺升星"
+			},
+			"category": "店铺经营",
+			"stats": {
+				"condition": "消耗爱心点数反复翻新",
+				"effect": "提升设施能力，店铺最高可升至五星。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/manual.txt 第 13 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "manual-g14",
+			"names": {
+				"zh-Hans": "委托期限"
+			},
+			"category": "店铺经营",
+			"stats": {
+				"condition": "查看商人和顾客发来的委托书",
+				"effect": "部分委托限时刊载，完成委托可获得印章。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/manual.txt 第 15 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "manual-g16",
+			"names": {
+				"zh-Hans": "年度鉴定标准"
+			},
+			"category": "店铺经营",
+			"stats": {
+				"condition": "协会每年鉴定一次",
+				"effect": "金字塔外形、设施数量和美观程度都会影响评价。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/manual.txt 第 17 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "manual-g18",
+			"names": {
+				"zh-Hans": "整体金字塔力"
+			},
+			"category": "店铺经营",
+			"stats": {
+				"condition": "提升整座金字塔的金字塔力",
+				"effect": "吸引员工前来应聘，也能增加顾客购买量。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/manual.txt 第 19 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "events-e53",
+			"names": {
+				"zh-Hans": "翻新材料预算"
+			},
+			"category": "施工与扩建",
+			"stats": {
+				"condition": "调整翻新时要提高的项目",
+				"effect": "所需的爱心点数和石材可能随之增加。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/events.txt 第 75 行（编号 53）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 talk.txt 第 61 行"
+		},
+		{
+			"id": "events-e79",
+			"names": {
+				"zh-Hans": "工程延期"
+			},
+			"category": "施工与扩建",
+			"stats": {
+				"condition": "将更多员工的工作方针改为建造",
+				"effect": "加快延期工程的施工进度。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/events.txt 第 101 行（编号 79）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 talk.txt 第 101 行"
+		},
+		{
+			"id": "events-e133",
+			"names": {
+				"zh-Hans": "压顶石摆放"
+			},
+			"category": "施工与扩建",
+			"stats": {
+				"condition": "检查塔顶是否平坦、石头下方是否有设施",
+				"effect": "满足条件才能在该位置放置压顶石。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/events.txt 第 155 行（编号 133）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 talk.txt 第 157 行"
+		},
+		{
+			"id": "events-e54",
+			"names": {
+				"zh-Hans": "压顶石回收"
+			},
+			"category": "施工与扩建",
+			"stats": {
+				"condition": "增建设施时原来的压顶石被卸下",
+				"effect": "卸下的压顶石可以重新设置。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/events.txt 第 76 行（编号 54）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 talk.txt 第 62 行"
+		},
+		{
+			"id": "events-e56",
+			"names": {
+				"zh-Hans": "出售矿物"
+			},
+			"category": "经营事件",
+			"stats": {
+				"condition": "在“经营”菜单出售开采岩壁时发现的矿物",
+				"effect": "换取经营资金。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/events.txt 第 78 行（编号 56）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 talk.txt 第 64 行"
+		},
+		{
+			"id": "events-e73",
+			"names": {
+				"zh-Hans": "满月祭"
+			},
+			"category": "经营事件",
+			"stats": {
+				"condition": "每年 10 月",
+				"effect": "整体金字塔力大幅提高，顾客购买量增加。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/events.txt 第 95 行（编号 73）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 talk.txt 第 86 行"
+		},
+		{
+			"id": "events-e131",
+			"names": {
+				"zh-Hans": "眼镜蛇入侵"
+			},
+			"category": "经营事件",
+			"stats": {
+				"condition": "眼镜蛇闯入金字塔",
+				"effect": "被咬的客人会离开，员工会逃回客房；可在“经营”中驱赶。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/events.txt 第 153 行（编号 131）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 talk.txt 第 73 行、talk.txt 第 170 行"
+		},
+		{
+			"id": "events-n25",
+			"names": {
+				"zh-Hans": "减少眼镜蛇来访"
+			},
+			"category": "经营事件",
+			"stats": {
+				"condition": "增加蛇店数量",
+				"effect": "据游戏报纸提示，眼镜蛇出现次数会减少。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/news.txt 第 26 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "manual-g20",
+			"names": {
+				"zh-Hans": "结局结算"
+			},
+			"category": "经营事件",
+			"stats": {
+				"condition": "第 16 年 3 月末",
+				"effect": "记录资金与通关点数，结算后可继续经营。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/manual.txt 第 21 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "events-e36",
+			"names": {
+				"zh-Hans": "建造前强化"
+			},
+			"category": "施工与运输",
+			"stats": {
+				"condition": "开工前调高店铺初始能力",
+				"effect": "建造费用和要搬运的石头数量也会增加。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/events.txt 第 58 行（编号 36）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 talk.txt 第 43 行"
+		},
+		{
+			"id": "events-e59",
+			"names": {
+				"zh-Hans": "采矿换锤"
+			},
+			"category": "施工与运输",
+			"stats": {
+				"condition": "采矿能力升到 3 级",
+				"effect": "获得新锤子。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/events.txt 第 81 行（编号 59）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 talk.txt 第 66 行"
+		},
+		{
+			"id": "events-e165",
+			"names": {
+				"zh-Hans": "高层石材中转"
+			},
+			"category": "施工与运输",
+			"stats": {
+				"condition": "工地远离地面，搬运耗时",
+				"effect": "在上楼途中建石头存放处，缩短从存放处到工地的距离。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/events.txt 第 187 行（编号 165）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 talk.txt 第 189 行"
+		},
+		{
+			"id": "events-e166",
+			"names": {
+				"zh-Hans": "手推车满载"
+			},
+			"category": "施工与运输",
+			"stats": {
+				"condition": "手推车中的石头已达到上限",
+				"effect": "先把石头转移到石头存放处，腾出空间。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/events.txt 第 188 行（编号 166）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 talk.txt 第 190 行"
+		},
+		{
+			"id": "events-e169",
+			"names": {
+				"zh-Hans": "楼层与入口连通"
+			},
+			"category": "施工与运输",
+			"stats": {
+				"condition": "系统提示有设施未连接入口",
+				"effect": "设置台阶，接通入口与设施所在楼层。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/events.txt 第 191 行（编号 169）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 talk.txt 第 193 行"
+		},
+		{
+			"id": "events-e154",
+			"names": {
+				"zh-Hans": "神奇之门换层"
+			},
+			"category": "施工与运输",
+			"stats": {
+				"condition": "顾客使用神奇之门",
+				"effect": "能直接到达目标楼层，增加使用高层设施的客人。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/events.txt 第 176 行（编号 154）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 talk.txt 第 178 行"
+		},
+		{
+			"id": "events-e155",
+			"names": {
+				"zh-Hans": "魔毯揽客"
+			},
+			"category": "施工与运输",
+			"stats": {
+				"condition": "设置魔毯起飞场",
+				"effect": "魔毯可吸引顾客。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/events.txt 第 177 行（编号 155）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 talk.txt 第 179 行"
+		},
+		{
+			"id": "events-e51",
+			"names": {
+				"zh-Hans": "半价招牌"
+			},
+			"category": "店铺经营",
+			"stats": {
+				"condition": "为选定店铺挂上促销招牌",
+				"effect": "商品按半价出售，吸引顾客进店。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/events.txt 第 73 行（编号 51）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 talk.txt 第 59 行"
+		},
+		{
+			"id": "events-e159",
+			"names": {
+				"zh-Hans": "指导时机"
+			},
+			"category": "员工培养",
+			"stats": {
+				"condition": "员工状态好时花爱心点数指导",
+				"effect": "能力成长幅度更大；指导后员工会疲劳，状态下降。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/events.txt 第 181 行（编号 159）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 talk.txt 第 182 行"
+		},
+		{
+			"id": "events-e170",
+			"names": {
+				"zh-Hans": "更换工艺品"
+			},
+			"category": "员工培养",
+			"stats": {
+				"condition": "选中负责制作的员工",
+				"effect": "在员工信息中更改制作的工艺品。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/events.txt 第 192 行（编号 170）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 talk.txt 第 194 行"
+		},
+		{
+			"id": "carryover-save",
+			"names": {
+				"zh-Hans": "继承记录时间"
+			},
+			"category": "周目继承",
+			"stats": {
+				"condition": "第 16 年 3 月末结算并公布通关点数",
+				"effect": "强化区域辞典和员工的基础能力以结局时为准。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/manual.txt 第 21 行 ； https://wikiwiki.jp/kairoparknew/pyramid/02#l983b0f1",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "carryover-spots",
+			"names": {
+				"zh-Hans": "强化区域辞典继承"
+			},
+			"category": "周目继承",
+			"stats": {
+				"condition": "迎来结局后从头开始游戏",
+				"effect": "继承强化区域辞典。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/manual.txt 第 22 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "carryover-staff",
+			"names": {
+				"zh-Hans": "员工基础能力继承"
+			},
+			"category": "周目继承",
+			"stats": {
+				"condition": "迎来结局后从头开始游戏",
+				"effect": "继承员工的基础能力。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/manual.txt 第 22 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "carryover-stones",
+			"names": {
+				"zh-Hans": "开局压顶石"
+			},
+			"category": "周目继承",
+			"stats": {
+				"condition": "继承后开始新游戏",
+				"effect": "可继承部分压顶石。"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/pyramid/02#l983b0f1"
+		},
+		{
+			"id": "carryover-trade",
+			"names": {
+				"zh-Hans": "贸易道具有效度继承"
+			},
+			"category": "周目继承",
+			"stats": {
+				"condition": "继承后开始新游戏",
+				"effect": "继承贸易道具的有效度。"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/pyramid/02#l983b0f1"
+		}
+	]
+}

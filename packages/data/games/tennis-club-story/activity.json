@@ -1,0 +1,401 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "tennis-club-story",
+	"type": "activity",
+	"label": "俱乐部活动解锁与费用",
+	"columns": {
+		"unlock": {
+			"label": "开放条件"
+		},
+		"point": {
+			"label": "消耗类型"
+		},
+		"min": {
+			"label": "最低等级费用（点）"
+		},
+		"max": {
+			"label": "最高等级费用（点）"
+		},
+		"time": {
+			"label": "耗时（周）"
+		},
+		"difficulty": {
+			"label": "难度"
+		},
+		"desc": {
+			"label": "活动内容"
+		}
+	},
+	"items": [
+		{
+			"id": "activity-1",
+			"names": {
+				"zh-Hans": "级别提升认定",
+				"zh-Hant": "等級提升認可"
+			},
+			"stats": {
+				"point": "经营点数",
+				"min": 70,
+				"max": 310,
+				"time": 2,
+				"difficulty": 40,
+				"desc": "认定练习级别的提升。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/fanActData.txt 第 1 行（编号 0）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "activity-2",
+			"names": {
+				"zh-Hans": "招募“发传单”",
+				"zh-Hant": "招募選手『發傳單』",
+				"ja": "募集『ビラ配り』",
+				"en": "Recruit: \"Pamphlets\""
+			},
+			"stats": {
+				"point": "经营点数",
+				"min": 30,
+				"max": 80,
+				"time": 2,
+				"difficulty": 40,
+				"desc": "招揽附近的选手"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/fanActData.txt 第 2 行（编号 1）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "activity-3",
+			"names": {
+				"zh-Hans": "招募“体验入学”",
+				"zh-Hant": "招募選手『體驗入學』",
+				"ja": "募集『体験入学』",
+				"en": "Recruit: \"Sample Lesson\""
+			},
+			"stats": {
+				"point": "经营点数",
+				"min": 45,
+				"max": 140,
+				"time": 2,
+				"difficulty": 40,
+				"desc": "从打过网球的人中招揽选手"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/fanActData.txt 第 3 行（编号 2）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "activity-4",
+			"names": {
+				"zh-Hans": "招募“网络广告”",
+				"zh-Hant": "招募選手『WEB廣告』",
+				"ja": "募集『WEB広告』",
+				"en": "Recruit: \"Online Ad\""
+			},
+			"stats": {
+				"unlock": "赞助商本地有线电视达到2级",
+				"point": "经营点数",
+				"min": 60,
+				"max": 230,
+				"time": 2,
+				"difficulty": 40,
+				"desc": "通过因特网招揽选手"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/fanActData.txt 第 4 行（编号 3）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据sponsorData.txt 第 15 行（编号 14）"
+		},
+		{
+			"id": "activity-5",
+			"names": {
+				"zh-Hans": "招募“电视广告”",
+				"zh-Hant": "招募選手『電視廣告』",
+				"ja": "募集『テレビCM』",
+				"en": "Recruit: \"TV Ad\""
+			},
+			"stats": {
+				"unlock": "赞助商本地有线电视达到10级",
+				"point": "经营点数",
+				"min": 100,
+				"max": 600,
+				"time": 2,
+				"difficulty": 40,
+				"desc": "从全国范围招揽选手"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/fanActData.txt 第 5 行（编号 4）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据sponsorData.txt 第 15 行（编号 14）"
+		},
+		{
+			"id": "activity-6",
+			"names": {
+				"zh-Hans": "烧烤大会",
+				"zh-Hant": "烤肉大會",
+				"ja": "バーベキュー大会",
+				"en": "BBQ Tournament"
+			},
+			"stats": {
+				"unlock": "赞助商矢野商店达到2级",
+				"point": "经营点数",
+				"min": 20,
+				"max": 50,
+				"time": 2,
+				"difficulty": 40,
+				"desc": "运动之后补足耐力，大家都满足！"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/fanActData.txt 第 6 行（编号 5）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据sponsorData.txt 第 11 行（编号 10）"
+		},
+		{
+			"id": "activity-7",
+			"names": {
+				"zh-Hans": "蛋糕派对",
+				"zh-Hant": "蛋糕派對",
+				"ja": "ケーキパーティー",
+				"en": "Cake Party"
+			},
+			"stats": {
+				"unlock": "赞助商微笑食品达到4级",
+				"point": "经营点数",
+				"min": 40,
+				"max": 120,
+				"time": 2,
+				"difficulty": 40,
+				"desc": "围着巨大蛋糕分享"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/fanActData.txt 第 7 行（编号 6）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据sponsorData.txt 第 14 行（编号 13）"
+		},
+		{
+			"id": "activity-8",
+			"names": {
+				"zh-Hans": "烟火大会",
+				"zh-Hant": "煙火大會",
+				"ja": "花火大会",
+				"en": "Fireworks Party"
+			},
+			"stats": {
+				"unlock": "赞助商扣杀乐园达到6级",
+				"point": "经营点数",
+				"min": 60,
+				"max": 230,
+				"time": 2,
+				"difficulty": 40,
+				"desc": "浪漫的演出效果，价值百万美元的夜景"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/fanActData.txt 第 8 行（编号 7）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据sponsorData.txt 第 16 行（编号 15）"
+		},
+		{
+			"id": "activity-9",
+			"names": {
+				"zh-Hans": "打年糕大会",
+				"zh-Hant": "搗麻糬大會",
+				"ja": "餅つき大会",
+				"en": "Rice Cake Party"
+			},
+			"stats": {
+				"unlock": "赞助商森野建筑公司达到8级",
+				"point": "经营点数",
+				"min": 80,
+				"max": 390,
+				"time": 2,
+				"difficulty": 40,
+				"desc": "在球场上拼命捣年糕"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/fanActData.txt 第 9 行（编号 8）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据sponsorData.txt 第 17 行（编号 16）"
+		},
+		{
+			"id": "activity-10",
+			"names": {
+				"zh-Hans": "温泉旅行",
+				"zh-Hant": "溫泉旅行",
+				"ja": "温泉旅行",
+				"en": "Hot Spring Tour"
+			},
+			"stats": {
+				"unlock": "赞助商野鸭温泉达到10级",
+				"point": "经营点数",
+				"min": 90,
+				"max": 490,
+				"time": 2,
+				"difficulty": 40,
+				"desc": "特别浑浊的温泉治愈了身心"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/fanActData.txt 第 10 行（编号 9）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据sponsorData.txt 第 13 行（编号 12）"
+		},
+		{
+			"id": "activity-11",
+			"names": {
+				"zh-Hans": "网球集训",
+				"zh-Hant": "網球集訓",
+				"ja": "テニス合宿",
+				"en": "Tennis Workshop"
+			},
+			"stats": {
+				"unlock": "赞助商凯萨普达到2级",
+				"point": "练习点数",
+				"min": 50,
+				"max": 170,
+				"time": 2,
+				"difficulty": 40,
+				"desc": "在深山中找回野生的直觉"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/fanActData.txt 第 11 行（编号 10）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据sponsorData.txt 第 12 行（编号 11）"
+		},
+		{
+			"id": "activity-12",
+			"names": {
+				"zh-Hans": "运动会",
+				"zh-Hant": "運動會",
+				"ja": "運動会",
+				"en": "Athletic Meet"
+			},
+			"stats": {
+				"unlock": "赞助商威伦索达到4级",
+				"point": "练习点数",
+				"min": 30,
+				"max": 80,
+				"time": 2,
+				"difficulty": 40,
+				"desc": "有关网球的借物比赛是保留项目"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/fanActData.txt 第 12 行（编号 11）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据sponsorData.txt 第 3 行（编号 2）"
+		},
+		{
+			"id": "activity-13",
+			"names": {
+				"zh-Hans": "亲子网球大赛",
+				"zh-Hant": "親子網球大會",
+				"ja": "親子テニス大会",
+				"en": "Family Tourney"
+			},
+			"stats": {
+				"unlock": "赞助商沃尔夫劳伦达到6级",
+				"point": "练习点数",
+				"min": 40,
+				"max": 120,
+				"time": 2,
+				"difficulty": 40,
+				"desc": "回家在餐桌上也聊得火热"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/fanActData.txt 第 13 行（编号 12）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据sponsorData.txt 第 8 行（编号 7）"
+		},
+		{
+			"id": "activity-14",
+			"names": {
+				"zh-Hans": "网球社交会",
+				"zh-Hant": "網球社交會",
+				"ja": "テニス社交会",
+				"en": "Tennis Social"
+			},
+			"stats": {
+				"unlock": "赞助商尼马仕达到8级",
+				"point": "练习点数",
+				"min": 50,
+				"max": 170,
+				"time": 2,
+				"difficulty": 40,
+				"desc": "与平时不会交谈的人也能坦诚相待"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/fanActData.txt 第 14 行（编号 13）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据sponsorData.txt 第 9 行（编号 8）"
+		},
+		{
+			"id": "activity-15",
+			"names": {
+				"zh-Hans": "专业讲习会",
+				"zh-Hant": "職業講習",
+				"ja": "プロ講習会",
+				"en": "Pro Lessons"
+			},
+			"stats": {
+				"unlock": "赞助商开罗商事达到10级",
+				"point": "练习点数",
+				"min": 60,
+				"max": 230,
+				"time": 2,
+				"difficulty": 40,
+				"desc": "接受现役选手的严格课程"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/fanActData.txt 第 15 行（编号 14）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据sponsorData.txt 第 19 行（编号 18）"
+		},
+		{
+			"id": "activity-16",
+			"names": {
+				"zh-Hans": "清扫活动",
+				"zh-Hant": "清掃活動",
+				"ja": "清掃活動",
+				"en": "Local Cleanup"
+			},
+			"stats": {
+				"point": "经营点数",
+				"min": 10,
+				"max": 30,
+				"time": 2,
+				"difficulty": 40,
+				"desc": "因俱乐部很有环保精神而受到好评"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/fanActData.txt 第 16 行（编号 15）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "activity-17",
+			"names": {
+				"zh-Hans": "场地扩张",
+				"zh-Hant": "擴大土地",
+				"ja": "敷地の拡張",
+				"en": "Expand Grounds"
+			},
+			"stats": {
+				"point": "经营点数",
+				"min": 70,
+				"max": 300,
+				"time": 2,
+				"difficulty": 40,
+				"desc": "扩张俱乐部大楼"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/fanActData.txt 第 17 行（编号 16）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "activity-18",
+			"names": {
+				"zh-Hans": "庆祝游行",
+				"zh-Hant": "慶祝遊行",
+				"ja": "お祝いパレード",
+				"en": "Parade"
+			},
+			"stats": {
+				"point": "经营点数",
+				"min": 300,
+				"max": 300,
+				"time": 2,
+				"difficulty": 40,
+				"desc": "举办庆祝游行"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/fanActData.txt 第 18 行（编号 17）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		}
+	]
+}

@@ -1,0 +1,121 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "cafe-master-story",
+	"type": "region",
+	"label": "开店地区与人气目标",
+	"highlights": ["cost", "rank"],
+	"columns": {
+		"cost": {
+			"label": "开店费用"
+		},
+		"rank": {
+			"label": "第 1 名所需人气"
+		},
+		"shops": {
+			"label": "竞争店铺数"
+		},
+		"get": {
+			"label": "开放条件"
+		},
+		"guests": {
+			"label": "顾客"
+		}
+	},
+	"items": [
+		{
+			"id": "region-t0",
+			"names": {
+				"zh-Hans": "住宅区",
+				"zh-Hant": "住宅區",
+				"ja": "住宅街",
+				"en": "Residential Town"
+			},
+			"stats": {
+				"cost": 50000,
+				"rank": 100,
+				"shops": 12,
+				"get": "一开始就有",
+				"guests": "自由职业者 男高中生 男孩 消防队员 远程工作者 议事会会长 邻居 女孩 主妇 保育员 教师 恩爱的夫妻"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/town.txt 第 2 行（编号 0）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "region-t1",
+			"names": {
+				"zh-Hans": "商业街",
+				"zh-Hant": "商業區",
+				"ja": "オフィス街",
+				"en": "Office Town"
+			},
+			"stats": {
+				"cost": 100000,
+				"rank": 1000,
+				"shops": 23,
+				"get": "完成委托 进军商业街 (住宅区 平均常客等级 50 以上)",
+				"guests": "公司职员 节目编导 软件工程师 出租车司机 律师 天才少年 女强人 杂志记者 秘书 网页设计师 文员 播音员 工作搭档"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/town.txt 第 3 行（编号 1）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 customerRequest.txt 第 6 行（编号 40）"
+		},
+		{
+			"id": "region-t2",
+			"names": {
+				"zh-Hans": "复古街",
+				"zh-Hant": "老街",
+				"ja": "レトロ街",
+				"en": "Retro Town"
+			},
+			"stats": {
+				"cost": 300000,
+				"rank": 2000,
+				"shops": 31,
+				"get": "完成委托 进军复古街 (商业街 平均常客等级 50 以上)",
+				"guests": "老爷爷 摄影师 小说家 艺人 吉他手 老婆婆 房东 漫画家 非主流少女 独生女 老年人俱乐部"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/town.txt 第 4 行（编号 2）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 customerRequest.txt 第 7 行（编号 41）"
+		},
+		{
+			"id": "region-t3",
+			"names": {
+				"zh-Hans": "时尚街",
+				"zh-Hant": "時尚地區",
+				"ja": "おしゃれ街",
+				"en": "Stylish Town"
+			},
+			"stats": {
+				"cost": 400000,
+				"rank": 5000,
+				"shops": 41,
+				"get": "完成委托 进军时尚街 (复古街 平均常客等级 60 以上)",
+				"guests": "大学生 演员 童星 协调员 创业家 女大学生 理发师 设计师 模特 运动员 贵妇 情侣"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/town.txt 第 5 行（编号 3）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 customerRequest.txt 第 8 行（编号 42）"
+		},
+		{
+			"id": "region-t4",
+			"names": {
+				"zh-Hans": "名流街",
+				"zh-Hant": "名流社區",
+				"ja": "セレブ街",
+				"en": "Celebrity Town"
+			},
+			"stats": {
+				"cost": 500000,
+				"rank": 10000,
+				"shops": 72,
+				"get": "完成委托 进军名流街 (时尚街 平均常客等级 60 以上)",
+				"guests": "家族继承人 医生 视频博主 泰斗 会长 政治家 夫人 女社长 投资家 地主 当红童星 女演员 名流家族"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/town.txt 第 6 行（编号 4）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 customerRequest.txt 第 9 行（编号 43）"
+		}
+	]
+}

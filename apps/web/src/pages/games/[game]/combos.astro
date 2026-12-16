@@ -1,0 +1,177 @@
+---
+import type { CatalogType } from '@kairopedia/schema'
+import type { GetStaticPaths } from 'astro'
+
+import type { ComboEntryView, ComboItemRefView, ElementGroupView } from '@/components/combo-finder'
+
+import { getCollection } from 'astro:content'
+
+import { ComboFinder } from '@/components/combo-finder'
+import GameHeader from '@/components/game-header.astro'
+import ResultFallback from '@/components/result-fallback.astro'
+import BaseLayout from '@/layouts/base-layout.astro'
+import { catalogIcon } from '@/lib/catalog-icon'
+import { isPairTable, PAGE_SIZE } from '@/lib/catalog-results'
+import { getAllGames, getComboTabLabel, getSearchAliases } from '@/lib/data'
+import { CATALOG_TYPE_LABELS, COMBO_RATING_LABELS, COMBO_RATING_ORDER, pickText } from '@/lib/i18n'
+import { packRows } from '@/lib/page-rows'
+
+export const getStaticPaths = (async () => {
+	const games = await getAllGames()
+	return games
+		.filter(bundle => bundle.combos !== null)
+		.map(bundle => ({
+			params: { game: bundle.game.id },
+			props: { bundle },
+		}))
+}) satisfies GetStaticPaths
+
+const { bundle } = Astro.props
+const { catalogs, combos, game } = bundle
+
+const relatedGuides = await getCollection(
+	'guides',
+	entry => !entry.data.draft && entry.data.game === game.id,
+)
+
+const gameName = pickText(game.names)
+const comboTabLabel = getComboTabLabel(bundle)
+const ratingLabels = { ...COMBO_RATING_LABELS }
+for (const rating of COMBO_RATING_ORDER) {
+	const label = combos?.ratingLabels?.[rating]
+	if (label) {
+		ratingLabels[rating] = pickText(label)
+	}
+}
+const elementMap = new Map<string, Map<string, ComboItemRefView>>()
+
+// Best ratings first, so reverse-looking-up one element lists its strongest partners on top.
+const sortedCombos = (combos?.combos ?? []).toSorted(
+	(a, b) => COMBO_RATING_ORDER.indexOf(a.rating) - COMBO_RATING_ORDER.indexOf(b.rating),
+)
+
+const comboViews: ComboEntryView[] = sortedCombos.map((combo) => {
+	const items: ComboItemRefView[] = combo.items.map((participant) => {
+		const key = `${participant.type}:${participant.id}`
+		const existing = elementMap.get(participant.type)?.get(key)
+		if (existing) {
+			return existing
+		}
+		const found = catalogs[participant.type]?.items.find(item => item.id === participant.id)
+		const otherNames = found && [found.names.ja, found.names.en, ...getSearchAliases(found)].filter(Boolean).join(' ')
+		const image = catalogIcon(game.id, participant.type, participant.id)
+		const refView: ComboItemRefView = {
+			id: participant.id,
+			...(image && { image }),
+			key,
+			label: found ? pickText(found.names) : participant.id,
+			...(otherNames && { otherNames }),
+			type: participant.type,
+			typeLabel: catalogs[participant.type]?.label ?? CATALOG_TYPE_LABELS[participant.type],
+		}
+		let group = elementMap.get(participant.type)
+		if (!group) {
+			group = new Map<string, ComboItemRefView>()
+			elementMap.set(participant.type, group)
+		}
+		group.set(refView.key, refView)
+		return refView
+	})
+
+	const bonus = pickText(combo.bonus)
+	const firstConnector = pickText(combos?.connectors?.[combo.rating])
+	const name = pickText(combo.name)
+	return {
+		...(bonus && { bonus }),
+		...(firstConnector && { firstConnector }),
+		id: combo.id,
+		items,
+		...(name && { name }),
+		...(combo.note && { note: combo.note }),
+		rating: combo.rating,
+		source: combo.source,
+		...(combo.sourceVersion && { sourceVersion: combo.sourceVersion }),
+		verified: combo.verified,
+	}
+})
+
+// Element chips follow the catalog's own order, not the order combos happen to mention them in.
+const elementGroups: ElementGroupView[] = (Object.keys(catalogs) as CatalogType[]).flatMap((type) => {
+	const itemsMap = elementMap.get(type)
+	if (!itemsMap) {
+		return []
+	}
+	const entries = catalogs[type]?.items ?? []
+	const items = entries.flatMap(item => itemsMap.get(`${type}:${item.id}`) ?? [])
+	for (const matches of Map.groupBy(items, item => item.label).values()) {
+		if (matches.length < 2) {
+			continue
+		}
+		const byDetail = Map.groupBy(matches, (item) => {
+			const { category, stats } = entries.find(row => row.id === item.id)!
+			return type === 'monster' && stats?.hp ? `体力 ${stats.hp}` : category
+		})
+		for (const [detail, variants] of byDetail) {
+			for (const item of variants) {
+				if (detail) {
+					item.label += ` · ${detail}`
+				}
+				if (variants.length > 1 || !detail) {
+					item.label += ` · ${item.id.split('-').at(-1)}`
+				}
+			}
+		}
+	}
+	return {
+		items,
+		type,
+		typeLabel: items[0]?.typeLabel ?? type,
+	}
+})
+
+// References use the final chip order, not the order in which combos mention items.
+const itemIds = new Map(elementGroups.flatMap(group => group.items).map((item, index) => [item.key, index]))
+const bonusIds = new Map<string, number>()
+const comboEntries = comboViews.map(({ bonus, ...combo }) => {
+	if (bonus && !bonusIds.has(bonus)) {
+		bonusIds.set(bonus, bonusIds.size)
+	}
+	return {
+		...(bonus && { bonus: bonusIds.get(bonus) }),
+		...combo,
+		items: combo.items.map(item => itemIds.get(item.key)!),
+	}
+})
+---
+
+<BaseLayout
+	description={`${gameName} ${comboTabLabel}查询表，支持分类筛选与要素双向反查。`}
+	title={`${gameName} ${comboTabLabel}`}
+>
+	<GameHeader activeTab="combos" bundle={bundle} guideCount={relatedGuides.length} slot="banner" />
+
+	<ComboFinder
+		accent={game.accent}
+		bonuses={[...bonusIds.keys()]}
+		catalogPath={`/games/${game.id}/catalog/`}
+		combos={packRows(comboEntries)}
+		elementGroups={elementGroups}
+		gameName={gameName}
+		ratingLabels={ratingLabels}
+		client:load
+	/>
+	{comboViews.length > PAGE_SIZE && !isPairTable(comboViews, elementGroups) && (
+		<ResultFallback
+			lines={comboViews.slice(PAGE_SIZE).map(combo => [
+				combo.name,
+				combo.items.map((item, index) => index === 0 ? item.label : `${index === 1 && combo.firstConnector ? combo.firstConnector : '+'} ${item.label}`).join(' '),
+				ratingLabels[combo.rating],
+				combo.bonus,
+				combo.note,
+			].filter(Boolean).join(' · '))}
+		/>
+	)}
+	{elementGroups.some(group => group.items.some(item => item.image)) && (
+		<p class="mt-4 text-xs text-kairo-ink-muted">游戏素材 {bundle.official?.copyright ?? '© Kairosoft'}，仅用于词条识别。</p>
+	)}
+</BaseLayout>

@@ -1,0 +1,777 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "beastie-bay",
+	"type": "character",
+	"label": "居民、访客与事件联络人",
+	"columns": {
+		"use": {
+			"label": "剧情与经营提示"
+		},
+		"record": {
+			"label": "同名记录（原表 ID）"
+		},
+		"visit": {
+			"label": "来访通知对应的投资档位"
+		}
+	},
+	"items": [
+		{
+			"id": "character-0",
+			"names": {
+				"zh-Hans": "鲁宾逊克鲁索",
+				"zh-Hant": "魯賓遜克盧梭",
+				"ja": "ﾛﾋﾞﾝ久留夫",
+				"en": "Robin"
+			},
+			"otherNames": [
+				{
+					"name": "罗宾久留夫",
+					"note": "原译名"
+				}
+			],
+			"category": "岛民",
+			"stats": {
+				"use": "探险时主角也要吃一份食物。其他人类居民可以分担建造和采集。",
+				"record": "character 0"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.3.6（非 DX，简中暂译）",
+			"source": "日英 xls/character.txt ID 0；help 第 8、21 节"
+		},
+		{
+			"id": "character-31",
+			"names": {
+				"zh-Hans": "星猩少年",
+				"zh-Hant": "星猩少年",
+				"ja": "ﾁﾝﾊﾟﾝ少年",
+				"en": "Young Chimpan"
+			},
+			"otherNames": [
+				{
+					"name": "黑猩猩少年",
+					"note": "原译名"
+				}
+			],
+			"category": "研究与店铺",
+			"stats": {
+				"use": "乘鲸漂流上岛后想有个住处。研究所建好后以极猩猩博士的身份接受「行动 → 研究」指令。",
+				"record": "character 31"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.3.6（非 DX，简中暂译）",
+			"source": "日英 xls/character.txt ID 31；talk 30、33、104；client 11"
+		},
+		{
+			"id": "character-32",
+			"names": {
+				"zh-Hans": "南・瓜",
+				"zh-Hant": "南・瓜",
+				"ja": "パン・プキン",
+				"en": "P. Pumpkin"
+			},
+			"otherNames": [
+				{
+					"name": "南瓜先生",
+					"note": "原译名"
+				}
+			],
+			"category": "研究与店铺",
+			"stats": {
+				"use": "海难获救后想安家开店。去辽阔台地找回他的工具包，或投资岛际贸易，都有助于扩充货品。失去店铺和家后会请求重建住宅。",
+				"record": "character 32"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.3.6（非 DX，简中暂译）",
+			"source": "日英 xls/character.txt ID 32；talk 106、124、148、193–194、255"
+		},
+		{
+			"id": "character-33",
+			"names": {
+				"zh-Hans": "歪罗君",
+				"zh-Hant": "歪羅君",
+				"ja": "ワイロくん",
+				"en": "Wairobot"
+			},
+			"category": "研究与店铺",
+			"stats": {
+				"use": "获救后希望有住处经营商会。店铺和家消失后会请求重建住宅。剧情介绍的继承数据只保存购买时的部分进度，不含奖牌。",
+				"record": "character 33 / client 13"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.3.6（非 DX，简中暂译）",
+			"source": "日英 xls/character.txt ID 33；talk 105、123、214、400、438；client 13"
+		},
+		{
+			"id": "character-34",
+			"names": {
+				"zh-Hans": "森野熊",
+				"zh-Hant": "森野熊",
+				"ja": "森野ｸﾏｯｸｽ",
+				"en": "Grizzly Bearington"
+			},
+			"category": "研究与店铺",
+			"stats": {
+				"use": "被困约四年，获救后想移居本岛。开业后从「行动 → 介绍所」找他介绍新伙伴。失去店铺和家后会请求重建住宅。",
+				"record": "character 34 / client 4"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.3.6（非 DX，简中暂译）",
+			"source": "日英 xls/character.txt ID 34；talk 107、122、277；client 4"
+		},
+		{
+			"id": "character-23",
+			"names": {
+				"zh-Hans": "伽丹如山",
+				"zh-Hant": "伽丹乳山",
+				"ja": "ｶﾞｯﾃﾞﾑ乳山",
+				"en": "Ella Whit"
+			},
+			"otherNames": [
+				{
+					"name": "加德姆乳山",
+					"note": "原译名"
+				}
+			],
+			"category": "获救者",
+			"stats": {
+				"use": "获救后想住在本岛，擅长料理，梦想开餐厅。",
+				"record": "character 23"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.3.6（非 DX，简中暂译）",
+			"source": "日英 xls/character.txt ID 23；talk 154"
+		},
+		{
+			"id": "character-24",
+			"names": {
+				"zh-Hans": "李援救",
+				"zh-Hant": "李援救",
+				"ja": "ｻﾙﾍﾞｰｼﾞ宏美",
+				"en": "May Salvage"
+			},
+			"otherNames": [
+				{
+					"name": "萨尔维奇宏美",
+					"note": "原译名"
+				}
+			],
+			"category": "获救者",
+			"stats": {
+				"use": "想移居本岛学手艺，向主角请求住处。",
+				"record": "character 24"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.3.6（非 DX，简中暂译）",
+			"source": "日英 xls/character.txt ID 24；talk 181"
+		},
+		{
+			"id": "character-25",
+			"names": {
+				"zh-Hans": "高岛博",
+				"zh-Hant": "高島博",
+				"ja": "高島田ﾋﾛｼ",
+				"en": "John Hilton"
+			},
+			"otherNames": [
+				{
+					"name": "高岛田广",
+					"note": "原译名"
+				}
+			],
+			"category": "获救者",
+			"stats": {
+				"use": "获救后表示愿用自己的知识帮忙发展岛屿。",
+				"record": "character 25"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.3.6（非 DX，简中暂译）",
+			"source": "日英 xls/character.txt ID 25；talk 160"
+		},
+		{
+			"id": "character-26",
+			"names": {
+				"zh-Hans": "雀斑博士",
+				"zh-Hant": "雀斑博士",
+				"ja": "Dr.そばかす",
+				"en": "Dr. Sobakasu"
+			},
+			"category": "获救者",
+			"stats": {
+				"use": "险些冻僵，获救后希望搬到温暖的本岛。",
+				"record": "character 26"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.3.6（非 DX，简中暂译）",
+			"source": "日英 xls/character.txt ID 26；talk 219"
+		},
+		{
+			"id": "character-27",
+			"names": {
+				"zh-Hans": "隆博士",
+				"zh-Hant": "隆博士",
+				"ja": "Dr.たかし",
+				"en": "Dr. Takashi"
+			},
+			"otherNames": [
+				{
+					"name": "高志博士",
+					"note": "原译名"
+				}
+			],
+			"category": "获救者",
+			"stats": {
+				"use": "一度以为无人来救，脱困后愿为本岛出力。",
+				"record": "character 27"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.3.6（非 DX，简中暂译）",
+			"source": "日英 xls/character.txt ID 27；talk 165"
+		},
+		{
+			"id": "character-28",
+			"names": {
+				"zh-Hans": "张山白",
+				"zh-Hant": "張山白",
+				"ja": "青山ｼｬｯｶｽ",
+				"en": "Jacques Bleu"
+			},
+			"otherNames": [
+				{
+					"name": "青山雅克",
+					"note": "原译名"
+				}
+			],
+			"category": "获救者",
+			"stats": {
+				"use": "漂流后躲进洞穴，获救后决定移居并请求住处。",
+				"record": "character 28"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.3.6（非 DX，简中暂译）",
+			"source": "日英 xls/character.txt ID 28；talk 178"
+		},
+		{
+			"id": "character-29",
+			"names": {
+				"zh-Hans": "朱明清",
+				"zh-Hant": "朱明清",
+				"ja": "大江戸坂助",
+				"en": "James Duggin"
+			},
+			"otherNames": [
+				{
+					"name": "大江户坂助",
+					"note": "原译名"
+				}
+			],
+			"category": "获救者",
+			"stats": {
+				"use": "被困多年，已无家可归，向主角请求住处。",
+				"record": "character 29"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.3.6（非 DX，简中暂译）",
+			"source": "日英 xls/character.txt ID 29；talk 180"
+		},
+		{
+			"id": "character-30",
+			"names": {
+				"zh-Hans": "刘老五",
+				"zh-Hant": "劉老五",
+				"ja": "山本源五郎",
+				"en": "Steve Jibs"
+			},
+			"otherNames": [
+				{
+					"name": "山本源五郎",
+					"note": "原译名"
+				}
+			],
+			"category": "获救者",
+			"stats": {
+				"use": "做木工时被树困住，获救后想移居本岛，请求安排住处。",
+				"record": "character 30"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.3.6（非 DX，简中暂译）",
+			"source": "日英 xls/character.txt ID 30；talk 179"
+		},
+		{
+			"id": "character-1",
+			"names": {
+				"zh-Hans": "龟岛居民",
+				"zh-Hant": "龜島居民",
+				"ja": "クールマ島住民",
+				"en": "Carre Isle Resident"
+			},
+			"otherNames": [
+				{
+					"name": "汽车岛居民",
+					"note": "原译名"
+				}
+			],
+			"category": "外岛居民",
+			"stats": {
+				"use": "两段迷路获救的对话中，居民都打算先回家，再来本岛观光。",
+				"record": "character 1、2、3、4"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.3.6（非 DX，简中暂译）",
+			"source": "日英 xls/character.txt ID 1、2、3、4；talk 185、186"
+		},
+		{
+			"id": "character-5",
+			"names": {
+				"zh-Hans": "电车岛代表",
+				"zh-Hant": "電車島代表",
+				"ja": "デンシャ島代表",
+				"en": "Metro Isle Rep"
+			},
+			"category": "外岛居民",
+			"stats": {
+				"use": "获救后提醒主角留意首都河畔，自己也想来本岛观光。",
+				"record": "character 5"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.3.6（非 DX，简中暂译）",
+			"source": "日英 xls/character.txt ID 5；talk 192"
+		},
+		{
+			"id": "character-6",
+			"names": {
+				"zh-Hans": "电车岛居民",
+				"zh-Hant": "電車島居民",
+				"ja": "デンシャ島住民",
+				"en": "Metro Isle Resident"
+			},
+			"category": "外岛居民",
+			"stats": {
+				"use": "开拓外岛能吸引当地居民来访，铺路能让游客走得更远。",
+				"record": "character 6、7、8"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.3.6（非 DX，简中暂译）",
+			"source": "日英 xls/character.txt ID 6、7、8；help 第 27 节"
+		},
+		{
+			"id": "character-9",
+			"names": {
+				"zh-Hans": "沙漠岛国王",
+				"zh-Hant": "沙漠島國王",
+				"ja": "砂漠島国王",
+				"en": "Desert Isle King"
+			},
+			"category": "外岛联络人",
+			"stats": {
+				"use": "缺少派出观光船的资金，建议投资交通。后来又提出空中往来需求，引出直升机停机坪研究。",
+				"record": "character 9 / client 5"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.3.6（非 DX，简中暂译）",
+			"source": "日英 xls/character.txt ID 9；client 5；talk 135、270–271"
+		},
+		{
+			"id": "character-10",
+			"names": {
+				"zh-Hans": "沙漠岛居民",
+				"zh-Hant": "沙漠島居民",
+				"ja": "砂漠島住民",
+				"en": "Desert Isle Resident"
+			},
+			"category": "外岛居民",
+			"stats": {
+				"use": "观光通知中会提示沙漠岛居民开始来访。",
+				"record": "character 10、11、12",
+				"visit": "沙漠岛交通 600"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.3.6（非 DX，简中暂译）",
+			"source": "日英 xls/character.txt ID 10、11、12；island.txt ID 4；fixevent.txt ID 460；eventmessage.txt ID 4"
+		},
+		{
+			"id": "character-13",
+			"names": {
+				"zh-Hans": "寒冷岛居民",
+				"zh-Hant": "寒冷島居民",
+				"ja": "サムイ島住民",
+				"en": "Chilly Isle Resident"
+			},
+			"category": "外岛居民",
+			"stats": {
+				"use": "观光通知中会提示寒冷岛居民开始来访。",
+				"record": "character 13、14、15、16",
+				"visit": "寒冷岛交通 1200"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.3.6（非 DX，简中暂译）",
+			"source": "日英 xls/character.txt ID 13、14、15、16；island.txt ID 5；fixevent.txt ID 461；eventmessage.txt ID 5"
+		},
+		{
+			"id": "character-17",
+			"names": {
+				"zh-Hans": "奇异岛居民",
+				"zh-Hant": "奇異島居民",
+				"ja": "フシギ島住民",
+				"en": "Enigma Isle Resident"
+			},
+			"otherNames": [
+				{
+					"name": "神秘岛居民",
+					"note": "原译名"
+				}
+			],
+			"category": "外岛居民",
+			"stats": {
+				"use": "观光通知中会提示奇异岛居民开始来访。",
+				"record": "character 17、18、19、20",
+				"visit": "奇异岛交通 2000"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.3.6（非 DX，简中暂译）",
+			"source": "日英 xls/character.txt ID 17、18、19、20；island.txt ID 7；fixevent.txt ID 462；eventmessage.txt ID 6"
+		},
+		{
+			"id": "character-21",
+			"names": {
+				"zh-Hans": "开罗君",
+				"zh-Hant": "開羅君",
+				"ja": "カイロくん",
+				"en": "Kairobot"
+			},
+			"category": "特别访客",
+			"stats": {
+				"use": "投资帮助他实现量产。他准备环游世界，也打算到本岛一游。",
+				"record": "character 21 / client 17",
+				"visit": "奇异岛游客 10000（量产资助）"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.3.6（非 DX，简中暂译）",
+			"source": "日英 xls/character.txt ID 21；client 17；talk 331；island.txt ID 7；fixevent.txt ID 457；eventmessage.txt ID 10"
+		},
+		{
+			"id": "character-22",
+			"names": {
+				"zh-Hans": "开罗姬",
+				"zh-Hant": "開羅姬",
+				"ja": "ソフ子姫",
+				"en": "Sally Prin"
+			},
+			"otherNames": [
+				{
+					"name": "软子公主",
+					"note": "原译名"
+				}
+			],
+			"category": "特别访客",
+			"stats": {
+				"use": "收到旅行资助后，表示也会来本岛游玩。",
+				"record": "character 22 / client 16",
+				"visit": "奇异岛游客 50000（旅行资助）"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.3.6（非 DX，简中暂译）",
+			"source": "日英 xls/character.txt ID 22；client 16；talk 332；island.txt ID 7；fixevent.txt ID 458；eventmessage.txt ID 10"
+		},
+		{
+			"id": "client-2",
+			"names": {
+				"zh-Hans": "龟岛大总统",
+				"zh-Hant": "龜島大總統",
+				"ja": "クールマ島大統領",
+				"en": "Carre Isle President"
+			},
+			"otherNames": [
+				{
+					"name": "汽车岛总统",
+					"note": "原译名"
+				}
+			],
+			"category": "外岛联络人",
+			"stats": {
+				"use": "发现大片沙滩后提出跨海建桥，提醒查看该岛投资中的「交通」。",
+				"record": "client 2"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.3.6（非 DX，简中暂译）",
+			"source": "日英 xls/client.txt ID 2；talk 133、300"
+		},
+		{
+			"id": "client-3",
+			"names": {
+				"zh-Hans": "电车岛国王",
+				"zh-Hant": "電車島國王",
+				"ja": "デンシャ島国王",
+				"en": "Metro Isle King"
+			},
+			"category": "外岛联络人",
+			"stats": {
+				"use": "发现大片山地后提出修铁路，提醒查看该岛投资中的「交通」。",
+				"record": "client 3"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.3.6（非 DX，简中暂译）",
+			"source": "日英 xls/client.txt ID 3；talk 134、301"
+		},
+		{
+			"id": "client-6",
+			"names": {
+				"zh-Hans": "寒冷岛国王",
+				"zh-Hant": "寒冷島國王",
+				"ja": "サムイ島国王",
+				"en": "Chilly Isle King"
+			},
+			"category": "外岛联络人",
+			"stats": {
+				"use": "岛屿获救后邀请主角选中该岛进行投资。",
+				"record": "client 6"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.3.6（非 DX，简中暂译）",
+			"source": "日英 xls/client.txt ID 6；talk 136"
+		},
+		{
+			"id": "client-8",
+			"names": {
+				"zh-Hans": "谜之机器人",
+				"zh-Hant": "謎之機器人",
+				"ja": "謎のロボット",
+				"en": "Mysterious Robot"
+			},
+			"otherNames": [
+				{
+					"name": "神秘机器人",
+					"note": "原译名"
+				}
+			],
+			"category": "外岛联络人",
+			"stats": {
+				"use": "感谢主角救援，并提议选择岛屿进行投资。",
+				"record": "client 8"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.3.6（非 DX，简中暂译）",
+			"source": "日英 xls/client.txt ID 8；talk 137"
+		},
+		{
+			"id": "client-10",
+			"names": {
+				"zh-Hans": "谜之主办者",
+				"zh-Hant": "謎之主辦者",
+				"ja": "謎の主催者",
+				"en": "Mystery Host"
+			},
+			"otherNames": [
+				{
+					"name": "神秘主办人",
+					"note": "原译名"
+				}
+			],
+			"category": "活动联络人",
+			"stats": {
+				"use": "邀请主角前往聚集了世界各地野兽的新岛。",
+				"record": "client 10"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.3.6（非 DX，简中暂译）",
+			"source": "日英 xls/client.txt ID 10；talk 249"
+		},
+		{
+			"id": "client-15",
+			"names": {
+				"zh-Hans": "奖杯王",
+				"zh-Hant": "獎盃王",
+				"ja": "トロフィー王",
+				"en": "Trophy King"
+			},
+			"category": "活动联络人",
+			"stats": {
+				"use": "观光设施数量、游客来访和建筑文明各有表彰对话，副奖为金币。",
+				"record": "client 15"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.3.6（非 DX，简中暂译）",
+			"source": "日英 xls/client.txt ID 15；talk 337、338、344"
+		},
+		{
+			"id": "client-18",
+			"names": {
+				"zh-Hans": "年糕嘭博士",
+				"zh-Hant": "餅本博士",
+				"ja": "モチポン博士",
+				"en": "Dr. Mochipon"
+			},
+			"otherNames": [
+				{
+					"name": "麻糬博士",
+					"note": "原译名"
+				}
+			],
+			"category": "活动联络人",
+			"stats": {
+				"use": "乘火箭离开时说明竞技场仍会继续开放。",
+				"record": "client 18"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.3.6（非 DX，简中暂译）",
+			"source": "日英 xls/client.txt ID 18；talk 329"
+		},
+		{
+			"id": "client-1",
+			"names": {
+				"zh-Hans": "阿执",
+				"zh-Hant": "阿執",
+				"ja": "北上川ひつじ",
+				"en": "Assistant"
+			},
+			"otherNames": [
+				{
+					"name": "北上川绵羊",
+					"note": "原译名"
+				}
+			],
+			"category": "助手",
+			"stats": {
+				"use": "英文版称为 Assistant。",
+				"record": "client 1、7、14"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.3.6（非 DX，简中暂译）",
+			"source": "日英 xls/client.txt ID 1、7、14"
+		},
+		{
+			"id": "client-11",
+			"names": {
+				"zh-Hans": "极猩猩博士",
+				"zh-Hant": "星猩博士",
+				"ja": "チンパン博士",
+				"en": "Dr. Chimpan"
+			},
+			"otherNames": [
+				{
+					"name": "黑猩猩博士",
+					"note": "原译名"
+				}
+			],
+			"category": "研究与店铺",
+			"stats": {
+				"use": "研究所建成后，星猩少年改用这个称呼。",
+				"record": "client 11"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.3.6（非 DX，简中暂译）",
+			"source": "日英 xls/client.txt ID 11；talk 30；character 31"
+		},
+		{
+			"id": "client-12",
+			"names": {
+				"zh-Hans": "南瓜（商会）",
+				"zh-Hant": "南瓜（商會）",
+				"ja": "パンプキン",
+				"en": "P. Pumpkin"
+			},
+			"otherNames": [
+				{
+					"name": "南瓜先生（商会）",
+					"note": "原译名"
+				}
+			],
+			"category": "研究与店铺",
+			"stats": {
+				"use": "以本岛为据点开展买卖。角色表日文名写作「パン・プキン」。",
+				"record": "client 12"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.3.6（非 DX，简中暂译）",
+			"source": "日英 xls/client.txt ID 12；talk 37；character 32"
+		},
+		{
+			"id": "client-19",
+			"names": {
+				"zh-Hans": "南瓜包",
+				"zh-Hant": "南瓜包",
+				"ja": "ﾊﾟﾝﾌﾟｷﾝﾊﾞｯｸﾞ",
+				"en": "Pumpkin Bag"
+			},
+			"otherNames": [
+				{
+					"name": "南瓜工具包",
+					"note": "原译名"
+				}
+			],
+			"category": "事件线索",
+			"stats": {
+				"use": "南瓜说经商用的包在辽阔台地，找回后有助于改善店铺货品。",
+				"record": "client 19"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.3.6（非 DX，简中暂译）",
+			"source": "日英 xls/client.txt ID 19；talk 193–194"
+		},
+		{
+			"id": "client-0",
+			"names": {
+				"zh-Hans": "谜之人",
+				"zh-Hant": "謎之人",
+				"ja": "謎の人",
+				"en": "Mystery Man"
+			},
+			"otherNames": [
+				{
+					"name": "神秘人",
+					"note": "原译名"
+				}
+			],
+			"category": "事件线索",
+			"stats": {
+				"record": "client 0"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.3.6（非 DX，简中暂译）",
+			"source": "日英 xls/client.txt ID 0"
+		},
+		{
+			"id": "client-9",
+			"names": {
+				"zh-Hans": "骨子海盗",
+				"zh-Hant": "骨子海盜",
+				"ja": "ホネッコ海賊",
+				"en": "Undead Pirate"
+			},
+			"otherNames": [
+				{
+					"name": "骷髅海盗",
+					"note": "原译名"
+				}
+			],
+			"category": "事件线索",
+			"stats": {
+				"record": "client 9"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.3.6（非 DX，简中暂译）",
+			"source": "日英 xls/client.txt ID 9"
+		},
+		{
+			"id": "client-20",
+			"names": {
+				"zh-Hans": "研究点子",
+				"zh-Hant": "研究點子",
+				"ja": "研究アイデア",
+				"en": "Research Idea"
+			},
+			"otherNames": [
+				{
+					"name": "研究灵感",
+					"note": "原译名"
+				}
+			],
+			"category": "事件线索",
+			"stats": {
+				"record": "client 20"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.3.6（非 DX，简中暂译）",
+			"source": "日英 xls/client.txt ID 20"
+		}
+	]
+}

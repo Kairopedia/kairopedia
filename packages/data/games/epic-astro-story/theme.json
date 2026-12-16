@@ -1,0 +1,448 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "epic-astro-story",
+	"type": "theme",
+	"label": "行星地形与资源",
+	"columns": {
+		"coords": {
+			"label": "地图区块坐标（X,Y）"
+		},
+		"ore": {
+			"label": "可采资源（需相应开发）"
+		},
+		"project": {
+			"label": "清障开发项目"
+		},
+		"fee": {
+			"label": "单格拆除费（G）"
+		},
+		"base": {
+			"label": "对应底层地形（推测）"
+		},
+		"tourism": {
+			"label": "观光加成"
+		},
+		"bridge": {
+			"label": "架桥限制"
+		}
+	},
+	"items": [
+		{
+			"id": "theme-f0",
+			"names": {
+				"zh-Hans": "荒原",
+				"zh-Hant": "荒原",
+				"ja": "荒地",
+				"en": "Wasteland"
+			},
+			"category": "基础地形",
+			"stats": {
+				"coords": "(0,0)、(0,1)、(1,1)、(0,2)"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 1 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 blocks.txt 第 1 行、blocks.txt 第 2 行、blocks.txt 第 3 行"
+		},
+		{
+			"id": "theme-f1",
+			"names": {
+				"zh-Hans": "草原",
+				"zh-Hant": "草原",
+				"ja": "草原",
+				"en": "Plain"
+			},
+			"category": "基础地形",
+			"stats": {
+				"coords": "(1,0)、(2,0)、(3,0)、(4,0)、(2,1)、(3,1)、(4,1)、(1,2)、(2,2)、(3,2)、(0,3)、(0,4)"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 2 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 blocks.txt 第 1 行、blocks.txt 第 2 行、blocks.txt 第 3 行、blocks.txt 第 4 行、blocks.txt 第 5 行"
+		},
+		{
+			"id": "theme-f73",
+			"names": {
+				"zh-Hans": "沼泽",
+				"zh-Hant": "沼澤",
+				"ja": "湿原",
+				"en": "Swamp"
+			},
+			"category": "基础地形",
+			"stats": {
+				"coords": "(5,0)、(5,1)、(4,2)、(5,2)、(1,3)、(2,3)、(3,3)、(4,3)、(5,3)、(1,4)、(2,4)、(3,4)、(4,4)"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 3 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 blocks.txt 第 1 行、blocks.txt 第 2 行、blocks.txt 第 3 行、blocks.txt 第 4 行、blocks.txt 第 5 行"
+		},
+		{
+			"id": "theme-f75",
+			"names": {
+				"zh-Hans": "雪原",
+				"zh-Hant": "雪原",
+				"ja": "雪原",
+				"en": "Snowfield"
+			},
+			"category": "基础地形",
+			"stats": {
+				"coords": "(6,0)、(7,0)、(6,1)、(7,1)、(6,2)、(7,2)、(6,3)、(7,3)、(5,4)、(6,4)、(7,4)、(5,5)、(6,5)、(7,5)、(5,6)、(6,6)、(7,6)、(5,7)、(6,7)、(7,7)"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 4 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 blocks.txt 第 1 行、blocks.txt 第 2 行、blocks.txt 第 3 行、blocks.txt 第 4 行、blocks.txt 第 5 行、blocks.txt 第 6 行、blocks.txt 第 7 行、blocks.txt 第 8 行"
+		},
+		{
+			"id": "theme-f78",
+			"names": {
+				"zh-Hans": "沙漠",
+				"zh-Hant": "沙漠",
+				"ja": "砂漠",
+				"en": "Desert"
+			},
+			"category": "基础地形",
+			"stats": {
+				"coords": "(0,5)、(1,5)、(2,5)、(3,5)、(4,5)、(1,6)、(2,6)、(3,6)、(4,6)、(0,7)、(1,7)、(2,7)、(3,7)、(4,7)"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 5 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 blocks.txt 第 6 行、blocks.txt 第 7 行、blocks.txt 第 8 行"
+		},
+		{
+			"id": "theme-f81",
+			"names": {
+				"zh-Hans": "熔岩高原",
+				"zh-Hant": "熔岩高原",
+				"ja": "溶岩台地",
+				"en": "Lava Plateau"
+			},
+			"category": "基础地形",
+			"description": {
+				"zh-Hans": "岩浆溢流覆盖冷却后形成的高地。"
+			},
+			"stats": {
+				"ore": "岩石、铁矿石、宝石"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 6 行（编号 81）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 items.txt 第 4 行、items.txt 第 5 行、items.txt 第 9 行"
+		},
+		{
+			"id": "theme-f42",
+			"names": {
+				"zh-Hans": "花田",
+				"zh-Hant": "花田",
+				"ja": "お花畑",
+				"en": "Flower Garden"
+			},
+			"category": "基础地形",
+			"description": {
+				"zh-Hans": "天然形成的花田。 大量游客慕名而来。"
+			},
+			"stats": {
+				"tourism": 2
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 33 行（编号 42）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "theme-f72",
+			"names": {
+				"zh-Hans": "陨石坑",
+				"zh-Hant": "隕石坑",
+				"ja": "クレーター",
+				"en": "Crater"
+			},
+			"category": "基础地形",
+			"description": {
+				"zh-Hans": "很久以前陨石撞击留下的痕迹。"
+			},
+			"stats": {},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 37 行（编号 72）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "theme-f4",
+			"names": {
+				"zh-Hans": "大河",
+				"zh-Hant": "大河",
+				"ja": "広い河",
+				"en": "Wide River"
+			},
+			"category": "河流",
+			"description": {
+				"zh-Hans": "河面宽广的河流。 无法造桥。"
+			},
+			"stats": {
+				"bridge": "不可建桥梁"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 19 行（编号 4）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "theme-f6",
+			"names": {
+				"zh-Hans": "小河",
+				"zh-Hant": "小河",
+				"ja": "狭い河",
+				"en": "Narrow River"
+			},
+			"category": "河流",
+			"description": {
+				"zh-Hans": "狭窄的河流。 可以造桥。"
+			},
+			"stats": {
+				"bridge": "可建桥梁"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 20 行（编号 6）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "theme-f2",
+			"names": {
+				"zh-Hans": "草原的森林",
+				"zh-Hant": "草原的森林",
+				"ja": "草原の森林",
+				"en": "Thick Forest"
+			},
+			"category": "植被",
+			"description": {
+				"zh-Hans": "郁郁葱葱的草原森林。"
+			},
+			"stats": {
+				"project": "森林砍伐",
+				"fee": 1000,
+				"base": "草原"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 7 行（编号 2）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 items.txt 第 93 行、chips.txt 第 2 行（编号 1）"
+		},
+		{
+			"id": "theme-f70",
+			"names": {
+				"zh-Hans": "土林",
+				"zh-Hant": "土林",
+				"ja": "土の森林",
+				"en": "Sparse Forest"
+			},
+			"category": "植被",
+			"description": {
+				"zh-Hans": "分割破碎的森林。"
+			},
+			"stats": {
+				"project": "森林砍伐",
+				"fee": 1000,
+				"base": "荒原"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 8 行（编号 70）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 items.txt 第 93 行、chips.txt 第 1 行（编号 0）"
+		},
+		{
+			"id": "theme-f76",
+			"names": {
+				"zh-Hans": "雪原的森林",
+				"zh-Hant": "雪原的森林",
+				"ja": "雪原の森林",
+				"en": "Snowy Forest"
+			},
+			"category": "植被",
+			"description": {
+				"zh-Hans": "不逊色于雪的森林。"
+			},
+			"stats": {
+				"project": "森林砍伐",
+				"fee": 1000,
+				"base": "雪原"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 9 行（编号 76）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 items.txt 第 93 行、chips.txt 第 4 行（编号 75）"
+		},
+		{
+			"id": "theme-f79",
+			"names": {
+				"zh-Hans": "棕榈树",
+				"zh-Hant": "棕櫚樹",
+				"ja": "ヤシの木",
+				"en": "Palm Tree"
+			},
+			"category": "植被",
+			"description": {
+				"zh-Hans": "生长在沙漠的棕榈树。"
+			},
+			"stats": {
+				"project": "森林砍伐",
+				"fee": 1000,
+				"base": "沙漠"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 10 行（编号 79）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 items.txt 第 93 行、chips.txt 第 5 行（编号 78）"
+		},
+		{
+			"id": "theme-f96",
+			"names": {
+				"zh-Hans": "烧毁的森林",
+				"zh-Hant": "燒毀的森林",
+				"ja": "焼けた森",
+				"en": "Burned Forest"
+			},
+			"category": "植被",
+			"stats": {
+				"project": "森林砍伐",
+				"base": "熔岩高原"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 11 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 items.txt 第 93 行、chips.txt 第 6 行",
+			"description": {
+				"zh-Hans": "受到火山影响而烧毁的森林。"
+			}
+		},
+		{
+			"id": "theme-f22",
+			"names": {
+				"zh-Hans": "青山",
+				"zh-Hant": "青山",
+				"ja": "草山",
+				"en": "Grassy Hill"
+			},
+			"category": "山地",
+			"description": {
+				"zh-Hans": "青草覆盖的山地。 无法建造建筑。"
+			},
+			"stats": {
+				"project": "山地拆除",
+				"fee": 4000,
+				"base": "草原"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 28 行（编号 22）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 items.txt 第 95 行、chips.txt 第 2 行（编号 1）"
+		},
+		{
+			"id": "theme-f71",
+			"names": {
+				"zh-Hans": "土山",
+				"zh-Hant": "土山",
+				"ja": "土山",
+				"en": "Rocky Hill"
+			},
+			"category": "山地",
+			"description": {
+				"zh-Hans": "光秃秃的山地。 无法建造建筑。"
+			},
+			"stats": {
+				"project": "山地拆除",
+				"fee": 4000,
+				"base": "荒原"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 29 行（编号 71）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 items.txt 第 95 行、chips.txt 第 1 行（编号 0）"
+		},
+		{
+			"id": "theme-f77",
+			"names": {
+				"zh-Hans": "雪山",
+				"zh-Hant": "雪山",
+				"ja": "雪山",
+				"en": "Snowy Hill"
+			},
+			"category": "山地",
+			"description": {
+				"zh-Hans": "大雪覆盖的山地。 无法建造建筑。"
+			},
+			"stats": {
+				"project": "山地拆除",
+				"fee": 4000,
+				"base": "雪原"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 30 行（编号 77）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 items.txt 第 95 行、chips.txt 第 4 行（编号 75）"
+		},
+		{
+			"id": "theme-f80",
+			"names": {
+				"zh-Hans": "沙丘",
+				"zh-Hant": "沙丘",
+				"ja": "砂丘",
+				"en": "Sand Dune"
+			},
+			"category": "山地",
+			"description": {
+				"zh-Hans": "沙子堆积形成的沙丘。 无法建造建筑。"
+			},
+			"stats": {
+				"project": "山地拆除",
+				"fee": 4000,
+				"base": "沙漠"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 31 行（编号 80）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 items.txt 第 95 行、chips.txt 第 5 行（编号 78）"
+		},
+		{
+			"id": "theme-f82",
+			"names": {
+				"zh-Hans": "火山",
+				"zh-Hant": "火山",
+				"ja": "火山",
+				"en": "Volcano"
+			},
+			"category": "山地",
+			"stats": {
+				"coords": "(0,6)"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 32 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 blocks.txt 第 7 行"
+		},
+		{
+			"id": "theme-f83",
+			"names": {
+				"zh-Hans": "火山岩",
+				"zh-Hant": "火山岩",
+				"ja": "火山岩",
+				"en": "Volcanic Rock"
+			},
+			"category": "岩石",
+			"description": {
+				"zh-Hans": "岩石遍布，无法建造建筑。"
+			},
+			"stats": {
+				"base": "熔岩高原"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 39 行（编号 83）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 chips.txt 第 6 行（编号 81）"
+		},
+		{
+			"id": "theme-f131",
+			"names": {
+				"zh-Hans": "巨大岩石",
+				"zh-Hant": "巨大岩石",
+				"ja": "大岩",
+				"en": "Boulder"
+			},
+			"category": "岩石",
+			"description": {
+				"zh-Hans": "体积巨大的岩石，阻碍通行。"
+			},
+			"stats": {
+				"project": "巨岩拆除",
+				"fee": 2000,
+				"base": "荒原、草原、雪原、沼泽、熔岩高原、沙漠"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 51 行（编号 131）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 items.txt 第 94 行、chips.txt 第 1 行（编号 0）、chips.txt 第 52 行（编号 132）、chips.txt 第 2 行（编号 1）、chips.txt 第 53 行（编号 133）、chips.txt 第 4 行（编号 75）、chips.txt 第 54 行（编号 134）、chips.txt 第 3 行（编号 73）、chips.txt 第 55 行（编号 135）、chips.txt 第 6 行（编号 81）、chips.txt 第 56 行（编号 146）、chips.txt 第 5 行（编号 78）"
+		}
+	]
+}

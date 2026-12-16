@@ -1,0 +1,111 @@
+# Kairo-UI Design System (`DESIGN.md`)
+
+> **Package**: `@kairopedia/ui` (`MIT`)  
+> **Site**: `https://ui.kairopedia.com`  
+> **Foundation**: `@base-ui/react` (`1.9.x`) + Tailwind CSS v4 + UI SDK `data-slot` conventions
+
+本文件是 **Kairo-UI** 的唯一视觉与交互设计规范（同时面向人类设计师、前端工程师与 AI Coding Agent）。所有新增组件、主题扩展与页面落地均须遵循本文档约束。
+
+---
+
+## 1. Visual Philosophy（视觉哲学）
+
+**Refined Soft-Pixel Field Guide（轻盈精装像素风）**——把「精装图鉴手册的克制优雅」作为日常内容基底，把「开罗游戏的像素触感与可爱气质」凝练在字标、图标、交互按压与浮层点缀中：
+
+1. **90% 轻盈留白 + 10% 像素点缀**：常规信息容器（卡片、表格、输入框、元数据标签）坚持 `1px` 温润暖棕细边（`--kairo-border-hairline`）与无框暖浅底色块，彻底杜绝满屏粗黑外框造成的视觉压迫；将高对比像素描边与立体触感留给主操作按钮、浮层弹窗与极少数强调模块。
+2. **微凸 2px 像素底沿，拒绝模糊弥散阴影**：默认纸卡使用纯白 `#FFFFFF` 浮于暖纸画布 `#FAF8F3` 之上，底部配 `2px` 无模糊平直像素底沿（`0 2px 0 0 rgb(68 50 28 / 0.065)`），兼顾现代图鉴的轻盈与掌机卡带的微触感；需要经典重像素游戏框时通过 `<Card variant="window">`（`pixel-frame`）显式开启。
+3. **像素字点缀 + 无衬线正文**：品牌字标、栏目眉标、年份戳、按钮与语义徽章使用锁定 `400` 单字重的像素字体；正文、词条名与表单输入值坚持现代无衬线字体，确保百科与高频查表场景久看不累。
+4. **干脆步进触感**：悬停抬升、按压下沉与加载动画使用 `steps(2)` / `steps(8)` 步进节奏，保留开罗风清脆爽快的交互反馈。
+
+---
+
+## 2. Color System & Semantic Tokens（色彩系统与语义 Token）
+
+所有颜色定义于 [src/styles/theme.css](src/styles/theme.css)，并通过 `@theme inline` 映射为 Tailwind CSS v4 语义颜色类。
+
+### 2.1 Surface & Hairlines（画布、纸面与三级边框）
+| Token | Light | Dark | Tailwind Class | 用途 |
+|---|---|---|---|---|
+| `--kairo-canvas` | `#FAF8F3` | `#1A1512` | `bg-kairo-canvas` | 整站暖纸 / 暖可可画布底色 |
+| `--kairo-paper` | `#FFFFFF` | `#241E19` | `bg-kairo-paper` | 默认卡片、输入框、表格与浮层表面 |
+| `--kairo-surface` | `#F4EFE4` | `#2E2620` | `bg-kairo-surface` | 无框次级标签、表头、按键底色、代码片段 |
+| `--kairo-surface-deep` | `#EAE1CF` | `#3A3028` | `bg-kairo-surface-deep` | 进度空轨、滑块底轨、骨架屏底色 |
+| `--kairo-border-hairline` | `#E4DAC7` | `#3D332A` | `border-kairo-border-hairline` | **默认结构边框**（卡片、输入框、表格、分隔线） |
+| `--kairo-border-soft` | `#CBBCA3` | `#57493C` | `border-kairo-border-soft` | 浮层边框、次级强化分割线 |
+| `--kairo-border-accent` | `#E5B769` | `#C98A2E` | `border-kairo-border-accent` | 悬停态与交互激活暖琥珀细边 |
+| `--kairo-ink` | `#2C2119` | `#F3EADC` | `text-kairo-ink` | 主文字色、分段选中态与显式 `pixel-frame` 外框 |
+| `--kairo-ink-muted` | `#766658` | `#B1A18F` | `text-kairo-ink-muted` | 副标题、说明文本与次级图标 |
+| `--kairo-on-accent` | `#2C2119` | `#2C2119` | `text-kairo-on-accent` | 高亮暖色实心底（`amber` / `sky` / `emerald`）上的恒定深可可文字色 |
+
+### 2.2 Kairosoft Semantic Accents（主题与状态强调色）
+| 语义 | 主色 Token | 浅底 Token | 深字 Token | 典型场景 |
+|---|---|---|---|---|
+| **Amber（主品牌 / 杰作）** | `--kairo-amber` (`#F59E0B`) | `--kairo-amber-soft` (`#FEF3C7`) | `--kairo-amber-ink` (`#451A03`) / `--kairo-amber-deep` (`#B45309`) | Primary 按钮、焦点环、`◎ 杰作` |
+| **Sky（晴空 / 情报 / 新作）** | `--kairo-sky` (`#38BDF8`) | `--kairo-sky-soft` (`#E0F2FE`) | `--kairo-sky-deep` (`#0369A1`) | 信息提示、`NEW` 徽章、抽屉抬头、海洋题材 |
+| **Rose（樱粉 / 收藏 / 温泉）** | `--kairo-rose` (`#FB7185`) | `--kairo-rose-soft` (`#FFE4E6`) | `--kairo-rose-deep` (`#BE123C`) | 确认弹框抬头、收藏开关、温泉题材 |
+| **Emerald（草绿 / 已实测）** | `--kairo-emerald` (`#34D399`) | `--kairo-emerald-soft` (`#D1FAE5`) | `--kairo-emerald-deep` (`#047857`) | Switch 激活、成功提示、`✓ 已实测`、`○ 不错` |
+| **Violet（紫罗兰 / 联名）** | `--kairo-violet` (`#A78BFA`) | `--kairo-violet-soft` (`#EDE9FE`) | `--kairo-violet-deep` (`#6D28D9`) | 联名徽章、专题模块 |
+| **Danger（警示 / 危险）** | `--kairo-danger` (`#EF4444`) | `--kairo-danger-soft` (`#FEE2E2`) | `--kairo-danger-deep` (`#B91C1C`) | 删除操作、错误提示 |
+
+### 2.3 Contrast & Pairing Rules（对比度约束）
+- 亮琥珀 / 晴空 / 草绿实心按钮底（`bg-kairo-amber` / `bg-kairo-sky` / `bg-kairo-emerald`）统一搭配恒定深可可字 `text-kairo-on-accent`（`#2C2119`），**严禁配纯白字**；浅琥珀柔底（`bg-kairo-amber-soft`）搭配随主题切换的 `text-kairo-amber-ink`。
+- 暗色模式通过 `html.dark` / `html[data-theme="dark"]` 激活，提供 `<ThemeToggle mode="menu" | "segmented" />` 与零闪烁首屏脚本 `KAIRO_THEME_INIT_SCRIPT`（支持 `light` / `dark` / `system` 三态持久化）。
+- 常规元数据徽章（如平台标签 `iOS / Switch`、作品标签）使用 `Badge variant="default"`（无边框暖浅底），严禁给满屏次级标签套深色粗外框。
+
+---
+
+## 3. Surface & Elevation Grammar（表面与层级语法）
+
+Kairo-UI 通过声明式 `@utility` 类区隔「日常轻盈层」「交互触感层」与「可选经典像素窗」：
+
+| Utility Class | 几何与投影构造 | 适用组件 |
+|---|---|---|
+| `pixel-window` | `1px` `--kairo-border-hairline` + `6px` 利落微圆角 + `2px` 平直暖底沿 | 默认 `Card`、`Table`、`Alert`、`AccordionItem`、`Empty`、`Fieldset` |
+| `pixel-window-hover` | 在 `pixel-window` 基础上，悬停 `steps(2)` 上浮 `1px` 并亮起暖琥珀细边与底沿 | 可点击卡片、`TimelineContent` |
+| `pixel-frame` | 经典真 `2px` `--kairo-ink` 阶梯切角描边 + 内斜角 + 硬投影（**按需显式开启**） | `<Card variant="window">` 特色游戏风装饰窗口 |
+| `pixel-popup` | `1px` `--kairo-border-soft` + `8px` 微圆角 + 平直底沿与克制浮层抬升 | `Dialog`、`AlertDialog`、`Sheet`、`CommandDialog`、`Popover`、`Menu`、`Select`、`Combobox`、`Toast` |
+| `pixel-btn` | 立体微高光 + `2px` 底部按压沿，按下 `60ms steps(2)` 下沉 `1px` | 主操作按钮（`primary` / 语义彩色按钮） |
+| `pixel-btn-subtle` | `1px` `--kairo-border-hairline` + `1px` 极轻底沿，悬停点亮琥珀细边 | 次级按钮、筛选芯片、`outline` / `secondary`、`SelectTrigger` |
+| `pixel-well` | `1px` `--kairo-border-hairline` + `1px` 极轻内凹槽 | `Input`、`Textarea`、`NumberField`、`ProgressTrack`、`MeterTrack`、`SliderTrack`、`Switch`、`Checkbox`、`Radio` |
+| `pixel-dot-grid` | `18px` 步距极淡暖棕点阵 | 首页刊头与 Hero 轻量装饰底纹 |
+
+### 3.1 Layering Stack（Z-Index 层级）
+- `z-30`：吸顶顶栏（Sticky Header）
+- `z-50`：模态窗口（`Dialog` / `AlertDialog` / `Sheet` / `CommandDialog`）与定位浮层
+- `z-60`：全局通知视口（`ToastViewport`）
+
+---
+
+## 4. Typography & Pixel Font Discipline（字体与单字重规范）
+
+### 4.1 字体栈分工
+| 角色 | CSS / Class | 字体栈 | 字重规则 |
+|---|---|---|---|
+| **像素中文/主展示** | `font-pixel` | `'Fusion Pixel 12px Proportional SC', 'Silkscreen', ui-monospace, monospace` | **严格锁定 `400`** |
+| **像素英文/数字/代码标签** | `font-pixel-en` | `'Silkscreen', 'Fusion Pixel 12px Proportional SC', ui-monospace, monospace` | **严格锁定 `400`** |
+| **现代正文/输入/表格内容** | `font-sans` | `'Hanken Grotesk', PingFang SC, Hiragino Sans GB, Noto Sans SC, system-ui, sans-serif` | `400` / `500` / `600` |
+| **等宽代码** | `font-mono` | `ui-monospace, SFMono-Regular, SF Mono, Menlo, monospace` | `400` |
+
+### 4.2 零假粗体硬性约束
+`Fusion Pixel 12px Proportional SC` 仅提供 `400` 单字重。全站仅导入 `Silkscreen 400` 与 `Fusion Pixel 400`，并由 `@kairopedia/ui/styles.css` 在 `@layer base` 自动锁定 `font-weight: 400; font-synthesis: none; -webkit-font-smoothing: none;`。
+
+---
+
+## 5. Motion, Iconography & SDK Architecture（动效、图标与封装规范）
+
+- **步进动效**：按钮按下 `60ms steps(2)` 下沉 `1px`；交互卡悬停 `80ms steps(2)` 抬升 `1px`；`Spinner` 使用 `0.8s steps(8)`，`Skeleton` 使用 `1s steps(2)`。
+- **像素图标（[src/icons.tsx](src/icons.tsx)）**：全部绘制于 `16×16` 整数像素网格（`shapeRendering="crispEdges"`），包含 24 枚基础 UI 图标（含日/月/系统主题图标）与 10 枚游戏平台像素图标（`iOS` / `Android` / `Switch` / `Switch 2` / `Steam` / `PS4` / `Xbox` / `PC` / `功能机` / `Web`，统一通过 `<PlatformIcon platform="..." tone="brand" | "current" />` 映射，默认通过 `--kairo-platform-*` CSS 变量在浅色/暗色下自动启用高辨识度平台品牌色，高亮底色按钮可切 `tone="current"` 继承文字色）；官方游戏图标通过 `GameIcon` 统一渲染为圆润微边（`rounded-xl ring-1 ring-kairo-ink/10`），不强切官方圆角（复古 `.gif` 精灵图自动启用 `object-contain pixel-art` 保留原像素比例）。
+- **UI SDK 隔离**：业务应用（`apps/web`、`apps/ui`）只从 `@kairopedia/ui` 导入组件与样式，不直接引用 `@base-ui/react` 或 `cmdk`，不另行维护第二套平行 UI 样式。
+
+---
+
+## 6. Do's & Don'ts（正反例速查）
+
+| Do（推荐做法） | Don't（严禁做法） |
+|---|---|
+| 日常卡片与表单默认使用 `1px` `--kairo-border-hairline` 轻细边 | 给满屏普通卡片、平台标签与词条都套 `2px` 深黑框与厚阴影 |
+| 常规页面直接用干净 `<Card>` + 眉标/标题建立层级 | 给每个区块都堆砌高饱和度铆钉 `CardTitleBar` 弹窗顶条 |
+| 平台标签与元数据用 `Badge variant="default"`（无框暖浅底） | 用深色外框包裹每一枚小标签导致视觉过载 |
+| 仅在需要突出复古游戏彩蛋时显式使用 `<Card variant="window">` | 把整个百科长文与列表变成高反差像素黑框墙 |
+| 用像素字号（`12px`/`18px`/`24px`）建立层次，正文保持 `font-sans` | 给 `font-pixel` 叠加 `font-bold` 或通篇正文使用像素字 |
+| 宿主应用统一只通过 `@kairopedia/ui` 构建界面 | 在主站另建一套重复的按钮、卡片或搜索弹窗组件 |

@@ -1,0 +1,2014 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "jumbo-airport-story",
+	"type": "facility",
+	"label": "机场设施与跑道",
+	"highlights": [
+		"size",
+		"upkeep"
+	],
+	"columns": {
+		"size": {
+			"label": "大小"
+		},
+		"build": {
+			"label": "基础建造费"
+		},
+		"estimate": {
+			"label": "跑道建造费（推测）"
+		},
+		"upkeep": {
+			"label": "维护费"
+		},
+		"price": {
+			"label": "访客支付价格"
+		},
+		"popularity": {
+			"label": "人气"
+		},
+		"mood": {
+			"label": "心情"
+		},
+		"energy": {
+			"label": "消耗体力"
+		},
+		"time": {
+			"label": "建造时间（推测）"
+		},
+		"use": {
+			"label": "使用时间（推测）"
+		},
+		"shop": {
+			"label": "商店价格与库存（推测）"
+		},
+		"fit": {
+			"label": "契合度（推测）"
+		},
+		"extra": {
+			"label": "其他数值（推测）"
+		},
+		"rankGoals": {
+			"label": "晋级目标"
+		},
+		"questHours": {
+			"label": "解锁委托耗时（小时，推测）"
+		}
+	},
+	"items": [
+		{
+			"id": "facility-c1",
+			"names": {
+				"zh-Hans": "地面",
+				"zh-Hant": "地板",
+				"ja": "床",
+				"en": "Floor"
+			},
+			"category": "环境",
+			"stats": {
+				"size": "1×1",
+				"build": 1000
+			},
+			"unlock": {
+				"zh-Hans": "新游戏开始时即可使用"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 6 行（编号 1）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "facility-c54",
+			"names": {
+				"zh-Hans": "码头",
+				"zh-Hant": "停船處",
+				"ja": "船着き場",
+				"en": "Dock"
+			},
+			"category": "环境",
+			"stats": {
+				"size": "1×3",
+				"build": 500000,
+				"time": 20,
+				"extra": "访客团体 前往登机口, 前往出口, 家庭",
+				"rankGoals": "将机场的人气提升至470；建造6种人气90的设施；完成70个委托"
+			},
+			"unlock": {
+				"zh-Hans": "晋级为特大机场"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 40 行（编号 54）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 rankup.txt 第 9 行（编号 7）"
+		},
+		{
+			"id": "facility-c55",
+			"names": {
+				"zh-Hans": "自动人行道",
+				"zh-Hant": "自動人行道",
+				"ja": "動く歩道",
+				"en": "Moving Walkway"
+			},
+			"category": "环境",
+			"stats": {
+				"size": "1×2",
+				"build": 20000,
+				"upkeep": 500,
+				"time": 200,
+				"shop": "初始价格：40,000；开始时的库存: 1",
+				"extra": "访客团体 前往登机口, 前往出口, 家庭, 排队"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 41 行（编号 55）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "facility-c110",
+			"names": {
+				"zh-Hans": "观叶植物",
+				"zh-Hant": "觀賞用植物",
+				"ja": "観葉植物",
+				"en": "Plant"
+			},
+			"category": "环境",
+			"stats": {
+				"size": "1×1",
+				"build": 4800,
+				"mood": 3,
+				"shop": "初始价格：5,000；开始时的库存: 2",
+				"extra": "心情范围 1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 81 行（编号 110）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "facility-c111",
+			"names": {
+				"zh-Hans": "黑竹",
+				"zh-Hant": "黑竹",
+				"ja": "黒竹",
+				"en": "Black Bamboo"
+			},
+			"category": "环境",
+			"stats": {
+				"size": "1×1",
+				"build": 6000,
+				"mood": 4,
+				"shop": "初始价格：45,000",
+				"extra": "心情范围 1",
+				"questHours": "24"
+			},
+			"unlock": {
+				"zh-Hans": "完成委托「伐竹」后在商店出售"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 82 行（编号 111）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 quest.txt 第 82 行（编号 100）"
+		},
+		{
+			"id": "facility-c112",
+			"names": {
+				"zh-Hans": "木槿",
+				"zh-Hant": "扶桑花",
+				"ja": "ハイビスカス",
+				"en": "Hibiscus"
+			},
+			"category": "环境",
+			"stats": {
+				"size": "1×1",
+				"build": 7200,
+				"mood": 5,
+				"shop": "初始价格：150,000",
+				"extra": "季节加成 春 102 · 夏 103 · 秋 102 · 冬 102 · 心情范围 1",
+				"questHours": "24"
+			},
+			"unlock": {
+				"zh-Hans": "完成委托「寻找南国花卉」后在商店出售"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 83 行（编号 112）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 quest.txt 第 83 行（编号 101）"
+		},
+		{
+			"id": "facility-c131",
+			"names": {
+				"zh-Hans": "梅花盆栽",
+				"zh-Hant": "梅花盆栽",
+				"ja": "梅鉢",
+				"en": "Potted Plum Tree"
+			},
+			"category": "环境",
+			"stats": {
+				"size": "1×1",
+				"build": 4800,
+				"mood": 6,
+				"shop": "初始价格：5,000",
+				"extra": "心情范围 1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 84 行（编号 131）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "facility-c132",
+			"names": {
+				"zh-Hans": "樱花盆栽",
+				"zh-Hant": "櫻花盆栽",
+				"ja": "桜鉢",
+				"en": "Potted Cherry Blossom"
+			},
+			"category": "环境",
+			"stats": {
+				"size": "1×1",
+				"build": 4800,
+				"mood": 6,
+				"shop": "初始价格：5,000",
+				"extra": "心情范围 1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 85 行（编号 132）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "facility-c133",
+			"names": {
+				"zh-Hans": "椰树盆栽",
+				"zh-Hant": "椰子樹盆栽",
+				"ja": "ヤシ鉢",
+				"en": "Potted Palm Tree"
+			},
+			"category": "环境",
+			"stats": {
+				"size": "1×1",
+				"build": 4800,
+				"mood": 6,
+				"shop": "初始价格：5,000",
+				"extra": "心情范围 1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 86 行（编号 133）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "facility-c134",
+			"names": {
+				"zh-Hans": "枫树盆栽",
+				"zh-Hant": "楓樹盆栽",
+				"ja": "カエデ鉢",
+				"en": "Potted Maple"
+			},
+			"category": "环境",
+			"stats": {
+				"size": "1×1",
+				"build": 4800,
+				"mood": 6,
+				"shop": "初始价格：5,000",
+				"extra": "心情范围 1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 87 行（编号 134）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "facility-c122",
+			"names": {
+				"zh-Hans": "花盆",
+				"zh-Hant": "盆栽",
+				"ja": "プランター",
+				"en": "Planter"
+			},
+			"category": "环境",
+			"stats": {
+				"size": "1×1",
+				"build": 10800,
+				"mood": 3,
+				"shop": "初始价格：6,000",
+				"extra": "心情范围 3 · 使用后心情下降 是"
+			},
+			"unlock": {
+				"zh-Hans": "新游戏开始时即可使用"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 88 行（编号 122）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "facility-c123",
+			"names": {
+				"zh-Hans": "阔叶树",
+				"zh-Hant": "闊葉樹",
+				"ja": "広葉樹",
+				"en": "Leafy Tree"
+			},
+			"category": "环境",
+			"stats": {
+				"size": "1×1",
+				"build": 10800,
+				"mood": 3,
+				"shop": "初始价格：30,000；开始时的库存: 1",
+				"extra": "心情范围 3 · 使用后心情下降 是"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 89 行（编号 123）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "facility-c113",
+			"names": {
+				"zh-Hans": "樱花树",
+				"zh-Hant": "櫻花樹",
+				"ja": "桜の木",
+				"en": "Cherry Tree"
+			},
+			"category": "环境",
+			"stats": {
+				"size": "1×1",
+				"build": 10800,
+				"mood": 4,
+				"shop": "初始价格：50,000",
+				"extra": "季节加成 春 103 · 夏 102 · 秋 102 · 冬 102 · 心情范围 3 · 使用后心情下降 是",
+				"questHours": "24"
+			},
+			"unlock": {
+				"zh-Hans": "完成委托「种植樱花树」后在商店出售"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 90 行（编号 113）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 quest.txt 第 84 行（编号 102）"
+		},
+		{
+			"id": "facility-c114",
+			"names": {
+				"zh-Hans": "椰树",
+				"zh-Hant": "椰子樹",
+				"ja": "ヤシの木",
+				"en": "Palm Tree"
+			},
+			"category": "环境",
+			"stats": {
+				"size": "1×1",
+				"build": 19200,
+				"mood": 5,
+				"shop": "初始价格：135,000",
+				"extra": "心情范围 3 · 使用后心情下降 是",
+				"questHours": "24"
+			},
+			"unlock": {
+				"zh-Hans": "完成委托「改造庭院」后在商店出售"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 91 行（编号 114）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 quest.txt 第 85 行（编号 103）"
+		},
+		{
+			"id": "facility-c115",
+			"names": {
+				"zh-Hans": "冷杉树",
+				"zh-Hant": "冷杉樹",
+				"ja": "もみの木",
+				"en": "Fir Tree"
+			},
+			"category": "环境",
+			"stats": {
+				"size": "1×1",
+				"build": 36000,
+				"mood": 6,
+				"shop": "初始价格：260,000",
+				"extra": "季节加成 春 102 · 夏 102 · 秋 102 · 冬 103 · 心情范围 3 · 使用后心情下降 是",
+				"questHours": "24"
+			},
+			"unlock": {
+				"zh-Hans": "完成委托「冷杉树礼物」后在商店出售"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 92 行（编号 115）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 quest.txt 第 86 行（编号 104）"
+		},
+		{
+			"id": "facility-c135",
+			"names": {
+				"zh-Hans": "开罗菩萨",
+				"zh-Hant": "Kairo菩薩",
+				"ja": "カイロ菩薩",
+				"en": "Kairobot Sculpture"
+			},
+			"category": "环境",
+			"stats": {
+				"size": "1×1",
+				"build": 100000,
+				"mood": 22,
+				"extra": "心情范围 3 · 使用后心情下降 是"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 93 行（编号 135）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "facility-c117",
+			"names": {
+				"zh-Hans": "水族箱",
+				"zh-Hant": "水族箱",
+				"ja": "アクアリウム",
+				"en": "Aquarium"
+			},
+			"category": "环境",
+			"stats": {
+				"size": "1×1",
+				"build": 36000,
+				"mood": 14,
+				"extra": "心情范围 3 · 使用后心情下降 是",
+				"questHours": "24"
+			},
+			"unlock": {
+				"zh-Hans": "完成委托「购买水箱」"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 94 行（编号 117）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 quest.txt 第 87 行（编号 105）"
+		},
+		{
+			"id": "facility-c116",
+			"names": {
+				"zh-Hans": "旱地植物园",
+				"zh-Hant": "耐旱植物花園",
+				"ja": "ドライガーデン",
+				"en": "Gravel Garden"
+			},
+			"category": "环境",
+			"stats": {
+				"size": "1×1",
+				"build": 60000,
+				"mood": 16,
+				"extra": "季节加成 春 103 · 夏 102 · 秋 102 · 冬 102 · 心情范围 3 · 使用后心情下降 是",
+				"questHours": "24"
+			},
+			"unlock": {
+				"zh-Hans": "完成委托「仙人掌庭院」"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 95 行（编号 116）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 quest.txt 第 88 行（编号 106）"
+		},
+		{
+			"id": "facility-c118",
+			"names": {
+				"zh-Hans": "喷泉",
+				"zh-Hant": "噴泉",
+				"ja": "噴水",
+				"en": "Fountain"
+			},
+			"category": "环境",
+			"stats": {
+				"size": "1×1",
+				"build": 96000,
+				"mood": 20,
+				"extra": "心情范围 3 · 使用后心情下降 是",
+				"questHours": "24"
+			},
+			"unlock": {
+				"zh-Hans": "完成委托「设计喷泉」"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 96 行（编号 118）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 quest.txt 第 89 行（编号 107）"
+		},
+		{
+			"id": "facility-c119",
+			"names": {
+				"zh-Hans": "图腾柱",
+				"zh-Hant": "圖騰柱",
+				"ja": "トーテムポール",
+				"en": "Totem Pole"
+			},
+			"category": "环境",
+			"stats": {
+				"size": "1×1",
+				"build": 144000,
+				"mood": 21,
+				"extra": "心情范围 3 · 使用后心情下降 是",
+				"questHours": "24"
+			},
+			"unlock": {
+				"zh-Hans": "完成委托「制作图腾柱」"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 97 行（编号 119）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 quest.txt 第 90 行（编号 108）"
+		},
+		{
+			"id": "facility-c12",
+			"names": {
+				"zh-Hans": "登机口",
+				"zh-Hant": "登機口",
+				"ja": "搭乗口",
+				"en": "Boarding Gate"
+			},
+			"category": "设施",
+			"stats": {
+				"size": "1×2",
+				"build": 5000,
+				"extra": "访客团体 前往登机口, 前往出口, 家庭, 排队",
+				"rankGoals": "获得100,000资金；建造3种人气20的设施；完成10个委托"
+			},
+			"unlock": {
+				"zh-Hans": "晋级为地方机场"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 25 行（编号 12）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 rankup.txt 第 3 行（编号 1）"
+		},
+		{
+			"id": "facility-c33",
+			"names": {
+				"zh-Hans": "抵达口",
+				"zh-Hant": "入境口",
+				"ja": "到着口",
+				"en": "Arrival Gate"
+			},
+			"category": "设施",
+			"stats": {
+				"size": "1×1",
+				"build": 5000,
+				"extra": "访客团体 前往登机口, 前往出口, 家庭",
+				"rankGoals": "获得100,000资金；建造3种人气20的设施；完成10个委托"
+			},
+			"unlock": {
+				"zh-Hans": "晋级为地方机场"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 26 行（编号 33）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 rankup.txt 第 3 行（编号 1）"
+		},
+		{
+			"id": "facility-c14",
+			"names": {
+				"zh-Hans": "值机柜台",
+				"zh-Hant": "報到櫃台",
+				"ja": "チェックインカウンター",
+				"en": "Check-In Counter"
+			},
+			"category": "设施",
+			"stats": {
+				"size": "1×2",
+				"build": 5000,
+				"time": 200,
+				"extra": "访客团体 前往登机口, 前往出口, 家庭"
+			},
+			"unlock": {
+				"zh-Hans": "新游戏开始时即可使用"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 27 行（编号 14）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "facility-c15",
+			"names": {
+				"zh-Hans": "抵达柜台",
+				"zh-Hant": "入境櫃台",
+				"ja": "到着カウンター",
+				"en": "Arrival Counter"
+			},
+			"category": "设施",
+			"stats": {
+				"size": "1×1",
+				"build": 5000,
+				"time": 200,
+				"extra": "访客团体 前往登机口, 前往出口, 家庭"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 28 行（编号 15）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "facility-c22",
+			"names": {
+				"zh-Hans": "入口",
+				"zh-Hant": "入口大廳",
+				"ja": "エントランス",
+				"en": "Entrance"
+			},
+			"category": "设施",
+			"stats": {
+				"size": "3×1",
+				"build": 5000,
+				"rankGoals": "拥有2架飞机；建造3种人气25的设施；完成20个委托"
+			},
+			"unlock": {
+				"zh-Hans": "晋级为城市机场"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 33 行（编号 22）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 rankup.txt 第 4 行（编号 2）"
+		},
+		{
+			"id": "facility-c38",
+			"names": {
+				"zh-Hans": "入境检查口",
+				"zh-Hant": "入境護照查驗處",
+				"ja": "入国審査場",
+				"en": "Immigration Check"
+			},
+			"category": "设施",
+			"stats": {
+				"size": "1×2",
+				"build": 10000,
+				"upkeep": 500,
+				"time": 200,
+				"use": 100,
+				"extra": "访客团体 前往登机口, 前往出口, 家庭"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 36 行（编号 38）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "facility-c74",
+			"names": {
+				"zh-Hans": "安检口",
+				"zh-Hant": "安檢處",
+				"ja": "保安検査場",
+				"en": "Security Check"
+			},
+			"category": "设施",
+			"stats": {
+				"size": "1×3",
+				"build": 10000,
+				"upkeep": 500,
+				"time": 200,
+				"use": 100,
+				"extra": "访客团体 前往登机口, 前往出口, 家庭, 排队"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 37 行（编号 74）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "facility-c75",
+			"names": {
+				"zh-Hans": "行李领取处",
+				"zh-Hant": "行李轉盤",
+				"ja": "荷物受取場",
+				"en": "Baggage Claim"
+			},
+			"category": "设施",
+			"stats": {
+				"size": "2×3",
+				"build": 10000,
+				"upkeep": 500,
+				"time": 200,
+				"use": 100,
+				"extra": "访客团体 前往登机口, 前往出口, 家庭",
+				"rankGoals": "将机场的人气提升至310；建造5种人气60的设施；完成50个委托"
+			},
+			"unlock": {
+				"zh-Hans": "晋级为枢纽机场"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 38 行（编号 75）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 rankup.txt 第 7 行（编号 5）"
+		},
+		{
+			"id": "facility-c13",
+			"names": {
+				"zh-Hans": "长椅",
+				"zh-Hant": "長椅",
+				"ja": "ベンチ",
+				"en": "Bench"
+			},
+			"category": "设施",
+			"stats": {
+				"size": "1×1",
+				"build": 5000,
+				"upkeep": 500,
+				"mood": 1,
+				"time": 200,
+				"extra": "访客团体 前往登机口, 前往出口, 家庭, 并排"
+			},
+			"unlock": {
+				"zh-Hans": "新游戏开始时即可使用"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 42 行（编号 13）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "facility-c30",
+			"names": {
+				"zh-Hans": "沙发",
+				"zh-Hant": "沙發",
+				"ja": "ソファ",
+				"en": "Couch"
+			},
+			"category": "设施",
+			"stats": {
+				"size": "1×1",
+				"build": 5000,
+				"upkeep": 500,
+				"mood": 1,
+				"time": 200,
+				"shop": "初始价格：150,000；开始时的库存: 1",
+				"extra": "访客团体 前往登机口, 前往出口, 家庭, 并排"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 43 行（编号 30）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "facility-c32",
+			"names": {
+				"zh-Hans": "板凳",
+				"zh-Hant": "椅凳",
+				"ja": "スツール",
+				"en": "Stool"
+			},
+			"category": "设施",
+			"stats": {
+				"size": "1×1",
+				"build": 5000,
+				"upkeep": 500,
+				"mood": 3,
+				"time": 200,
+				"shop": "初始价格：20,000；开始时的库存: 1",
+				"extra": "访客团体 前往登机口, 前往出口, 家庭, 并排 · 心情范围 2"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 44 行（编号 32）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "facility-c28",
+			"names": {
+				"zh-Hans": "睡眠室",
+				"zh-Hant": "小睡房",
+				"ja": "仮眠室",
+				"en": "Nap Room"
+			},
+			"category": "设施",
+			"stats": {
+				"size": "1×1",
+				"build": 10000,
+				"upkeep": 500,
+				"price": "5,500 – 10,400",
+				"popularity": 18,
+				"mood": 5,
+				"energy": 50,
+				"time": 200,
+				"use": 20,
+				"fit": "男青年 3 · 女青年 3 · 男中年 2 · 女中年 2 · 老年男 1 · 老年女 1 · 团体 2",
+				"extra": "检查比例 0 / 0 / 100 / 0 · 访客团体 前往登机口, 前往出口, 家庭",
+				"questHours": "24"
+			},
+			"unlock": {
+				"zh-Hans": "完成委托「需要床」"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 45 行（编号 28）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 quest.txt 第 91 行（编号 110）"
+		},
+		{
+			"id": "facility-c23",
+			"names": {
+				"zh-Hans": "自动售货机",
+				"zh-Hant": "自動販賣機",
+				"ja": "自販機",
+				"en": "Vending Mchn"
+			},
+			"category": "设施",
+			"stats": {
+				"size": "1×1",
+				"build": 5000,
+				"upkeep": 500,
+				"price": "500 – 1,400",
+				"popularity": 8,
+				"mood": 1,
+				"energy": 50,
+				"time": 200,
+				"use": 20,
+				"fit": "男青年 4 · 女青年 4 · 男中年 3 · 女中年 3 · 老年男 2 · 老年女 2 · 团体 2",
+				"extra": "检查比例 0 / 0 / 100 / 0 · 访客团体 前往登机口, 前往出口, 家庭, 并排"
+			},
+			"unlock": {
+				"zh-Hans": "新游戏开始时即可使用"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 46 行（编号 23）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "facility-c25",
+			"names": {
+				"zh-Hans": "按摩椅",
+				"zh-Hant": "按摩椅",
+				"ja": "マッサージチェア",
+				"en": "Massage Chair"
+			},
+			"category": "设施",
+			"stats": {
+				"size": "1×1",
+				"build": 7500,
+				"upkeep": 500,
+				"price": "700 – 1,760",
+				"popularity": 17,
+				"mood": 2,
+				"energy": 50,
+				"time": 200,
+				"use": 20,
+				"fit": "男青年 2 · 女青年 2 · 男中年 6 · 女中年 4 · 老年男 4 · 老年女 4 · 团体 2",
+				"extra": "检查比例 0 / 0 / 100 / 0 · 访客团体 前往登机口, 前往出口, 家庭",
+				"questHours": "12"
+			},
+			"unlock": {
+				"zh-Hans": "完成委托「引进按摩椅」"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 63 行（编号 25）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 quest.txt 第 8 行（编号 19）"
+		},
+		{
+			"id": "facility-c43",
+			"names": {
+				"zh-Hans": "网吧",
+				"zh-Hant": "電腦區",
+				"ja": "PCコーナー",
+				"en": "Computer Corner"
+			},
+			"category": "设施",
+			"stats": {
+				"size": "1×1",
+				"build": 15000,
+				"upkeep": 500,
+				"price": "10 – 28 pt",
+				"popularity": 12,
+				"mood": 3,
+				"energy": 50,
+				"time": 200,
+				"use": 100,
+				"fit": "男青年 4 · 女青年 2 · 男中年 3 · 女中年 1 · 老年男 0 · 老年女 0 · 团体 1",
+				"extra": "检查比例 0 / 0 / 100 / 0 · 访客团体 前往登机口, 前往出口, 家庭"
+			},
+			"unlock": {
+				"zh-Hans": "新游戏开始时即可使用"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 64 行（编号 43）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "facility-c46",
+			"names": {
+				"zh-Hans": "神社",
+				"zh-Hant": "神社",
+				"ja": "神社",
+				"en": "Shrine"
+			},
+			"category": "设施",
+			"stats": {
+				"size": "1×1",
+				"build": 22100,
+				"upkeep": 500,
+				"price": "13 – 33 pt",
+				"popularity": 15,
+				"mood": 10,
+				"energy": 50,
+				"time": 200,
+				"use": 100,
+				"fit": "男青年 2 · 女青年 3 · 男中年 2 · 女中年 2 · 老年男 4 · 老年女 4 · 团体 3",
+				"extra": "检查比例 0 / 0 / 100 / 0 · 访客团体 前往登机口, 前往出口, 家庭",
+				"questHours": "24"
+			},
+			"unlock": {
+				"zh-Hans": "完成委托「隐藏委托111」"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 66 行（编号 46）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 quest.txt 第 92 行（编号 111）"
+		},
+		{
+			"id": "facility-c67",
+			"names": {
+				"zh-Hans": "瞭望台",
+				"zh-Hant": "觀景台",
+				"ja": "展望デッキ",
+				"en": "Observation Deck"
+			},
+			"category": "设施",
+			"stats": {
+				"size": "2×1",
+				"build": 45000,
+				"upkeep": 500,
+				"price": "15 – 37 pt",
+				"popularity": 30,
+				"mood": 30,
+				"energy": 50,
+				"time": 200,
+				"use": 100,
+				"fit": "男青年 2 · 女青年 2 · 男中年 2 · 女中年 2 · 老年男 2 · 老年女 2 · 团体 6",
+				"extra": "检查比例 0 / 0 / 100 / 0 · 访客团体 前往登机口, 前往出口, 家庭"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 68 行（编号 67）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "facility-c47",
+			"names": {
+				"zh-Hans": "洗手间",
+				"zh-Hant": "洗手間",
+				"ja": "トイレ",
+				"en": "Restroom"
+			},
+			"category": "设施",
+			"stats": {
+				"size": "1×1",
+				"build": 15000,
+				"upkeep": 500,
+				"price": "5 – 19 pt",
+				"popularity": 13,
+				"mood": 3,
+				"energy": 50,
+				"time": 200,
+				"use": 100,
+				"fit": "男青年 2 · 女青年 2 · 男中年 2 · 女中年 2 · 老年男 3 · 老年女 3 · 团体 2",
+				"extra": "检查比例 0 / 0 / 100 / 0 · 访客团体 前往登机口, 个人, 前往出口, 家庭"
+			},
+			"unlock": {
+				"zh-Hans": "新游戏开始时即可使用"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 74 行（编号 47）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "facility-c58",
+			"names": {
+				"zh-Hans": "邮局",
+				"zh-Hant": "郵局",
+				"ja": "郵便局",
+				"en": "Post Office"
+			},
+			"category": "设施",
+			"stats": {
+				"size": "1×1",
+				"build": 32000,
+				"upkeep": 1000,
+				"price": "1,200 – 2,660",
+				"popularity": 10,
+				"mood": 2,
+				"energy": 50,
+				"time": 200,
+				"use": 100,
+				"fit": "男青年 2 · 女青年 2 · 男中年 2 · 女中年 2 · 老年男 4 · 老年女 4 · 团体 4",
+				"extra": "检查比例 0 / 0 / 100 / 50 · 访客团体 前往登机口, 前往出口, 家庭",
+				"questHours": "24"
+			},
+			"unlock": {
+				"zh-Hans": "完成委托「想寄明信片」"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 75 行（编号 58）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 quest.txt 第 97 行（编号 130）"
+		},
+		{
+			"id": "facility-c37",
+			"names": {
+				"zh-Hans": "综合服务台",
+				"zh-Hant": "諮詢服務台",
+				"ja": "総合案内所",
+				"en": "Info Center"
+			},
+			"category": "设施",
+			"stats": {
+				"size": "1×1",
+				"build": 25000,
+				"upkeep": 1000,
+				"price": "15 – 37 pt",
+				"popularity": 18,
+				"mood": 6,
+				"energy": 50,
+				"time": 200,
+				"use": 100,
+				"fit": "男青年 2 · 女青年 2 · 男中年 3 · 女中年 3 · 老年男 3 · 老年女 3 · 团体 2",
+				"extra": "检查比例 0 / 0 / 0 / 100 · 访客团体 前往登机口, 前往出口, 家庭",
+				"questHours": "24"
+			},
+			"unlock": {
+				"zh-Hans": "完成委托「需要服务台」"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 76 行（编号 37）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 quest.txt 第 98 行（编号 131）"
+		},
+		{
+			"id": "facility-c60",
+			"names": {
+				"zh-Hans": "投币寄存柜",
+				"zh-Hant": "投幣式寄物櫃",
+				"ja": "コインロッカー",
+				"en": "Lockers"
+			},
+			"category": "设施",
+			"stats": {
+				"size": "1×1",
+				"build": 20000,
+				"upkeep": 500,
+				"price": "800 – 1,940",
+				"popularity": 9,
+				"mood": 1,
+				"energy": 50,
+				"time": 200,
+				"use": 100,
+				"fit": "男青年 4 · 女青年 4 · 男中年 3 · 女中年 3 · 老年男 2 · 老年女 2 · 团体 2",
+				"extra": "检查比例 0 / 0 / 100 / 0 · 访客团体 前往登机口, 前往出口, 家庭",
+				"questHours": "24"
+			},
+			"unlock": {
+				"zh-Hans": "完成委托「行李寄存」"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 77 行（编号 60）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 quest.txt 第 99 行（编号 132）"
+		},
+		{
+			"id": "facility-c39",
+			"names": {
+				"zh-Hans": "自动取款机",
+				"zh-Hant": "ATM",
+				"en": "ATM"
+			},
+			"category": "设施",
+			"stats": {
+				"size": "1×1",
+				"build": 30000,
+				"upkeep": 500,
+				"energy": 50,
+				"time": 200,
+				"use": 100,
+				"extra": "访客团体 前往登机口, 前往出口, 家庭",
+				"questHours": "24"
+			},
+			"unlock": {
+				"zh-Hans": "完成委托「租赁自动取款机」"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 78 行（编号 39）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 quest.txt 第 100 行（编号 133）"
+		},
+		{
+			"id": "facility-c36",
+			"names": {
+				"zh-Hans": "保安室",
+				"zh-Hant": "警衛室",
+				"ja": "警備室",
+				"en": "Security Room"
+			},
+			"category": "设施",
+			"stats": {
+				"size": "1×1",
+				"build": 50000,
+				"upkeep": 5000,
+				"time": 200,
+				"extra": "访客团体 前往登机口, 前往出口, 家庭",
+				"questHours": "24"
+			},
+			"unlock": {
+				"zh-Hans": "完成委托「招募保安」"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 79 行（编号 36）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 quest.txt 第 101 行（编号 134）"
+		},
+		{
+			"id": "facility-c76",
+			"names": {
+				"zh-Hans": "足浴",
+				"zh-Hant": "足浴池",
+				"ja": "足湯",
+				"en": "Footbath"
+			},
+			"category": "设施",
+			"stats": {
+				"size": "1×2",
+				"build": 40000,
+				"upkeep": 1000,
+				"price": "12 – 31 pt",
+				"popularity": 21,
+				"mood": 10,
+				"energy": 50,
+				"time": 200,
+				"use": 100,
+				"fit": "男青年 3 · 女青年 5 · 男中年 2 · 女中年 4 · 老年男 2 · 老年女 3 · 团体 4",
+				"extra": "检查比例 0 / 0 / 100 / 0 · 访客团体 前往登机口, 前往出口, 家庭, 并排",
+				"questHours": "12"
+			},
+			"unlock": {
+				"zh-Hans": "完成委托「购买足浴」"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 80 行（编号 76）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 quest.txt 第 7 行（编号 18）"
+		},
+		{
+			"id": "facility-c29",
+			"names": {
+				"zh-Hans": "咖啡馆",
+				"zh-Hant": "咖啡廳",
+				"ja": "カフェ",
+				"en": "Bistro"
+			},
+			"category": "店铺",
+			"stats": {
+				"size": "2×1",
+				"build": 10000,
+				"upkeep": 1000,
+				"price": "500 – 1,400",
+				"popularity": 12,
+				"mood": 6,
+				"time": 400,
+				"use": 100,
+				"fit": "男青年 4 · 女青年 5 · 男中年 3 · 女中年 4 · 老年男 2 · 老年女 3 · 团体 4",
+				"extra": "检查比例 100 / 0 / 0 / 50 · 访客团体 前往登机口, 前往出口, 家庭",
+				"energy": 50
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 47 行（编号 29）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "facility-c48",
+			"names": {
+				"zh-Hans": "娱乐饮品店",
+				"zh-Hant": "飲料吧",
+				"ja": "バー",
+				"en": "Cafe"
+			},
+			"category": "店铺",
+			"stats": {
+				"size": "1×1",
+				"build": 55000,
+				"upkeep": 2000,
+				"price": "2,800 – 5,540",
+				"popularity": 36,
+				"mood": 10,
+				"time": 200,
+				"use": 100,
+				"fit": "男青年 6 · 女青年 6 · 男中年 4 · 女中年 3 · 老年男 2 · 老年女 1 · 团体 2",
+				"extra": "检查比例 100 / 0 / 0 / 50 · 访客团体 前往登机口, 个人, 前往出口, 家庭",
+				"energy": 50
+			},
+			"unlock": {
+				"zh-Hans": "完成委托「葡萄庄园游」"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 48 行（编号 48）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 quest.txt 第 14 行（编号 13）"
+		},
+		{
+			"id": "facility-c62",
+			"names": {
+				"zh-Hans": "食堂",
+				"zh-Hant": "餐廳",
+				"ja": "食堂",
+				"en": "Cafeteria"
+			},
+			"category": "店铺",
+			"stats": {
+				"size": "2×2",
+				"build": 10000,
+				"upkeep": 1000,
+				"price": "1,200 – 2,660",
+				"popularity": 13,
+				"mood": 3,
+				"time": 500,
+				"use": 100,
+				"fit": "男青年 2 · 女青年 2 · 男中年 4 · 女中年 3 · 老年男 4 · 老年女 4 · 团体 3",
+				"extra": "检查比例 100 / 0 / 0 / 50 · 访客团体 前往登机口, 个人, 前往出口, 家庭",
+				"energy": 50
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 49 行（编号 62）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "facility-c35",
+			"names": {
+				"zh-Hans": "寿司店",
+				"zh-Hant": "壽司店",
+				"ja": "寿司屋",
+				"en": "Sushi Restaurant"
+			},
+			"category": "店铺",
+			"stats": {
+				"size": "1×1",
+				"build": 52000,
+				"upkeep": 1000,
+				"price": "2,200 – 4,460",
+				"popularity": 28,
+				"mood": 5,
+				"time": 200,
+				"use": 100,
+				"fit": "男青年 2 · 女青年 2 · 男中年 6 · 女中年 3 · 老年男 4 · 老年女 2 · 团体 2",
+				"extra": "检查比例 100 / 0 / 0 / 50 · 访客团体 前往登机口, 个人, 前往出口, 家庭",
+				"energy": 50
+			},
+			"unlock": {
+				"zh-Hans": "完成委托「招待寿司师傅」"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 50 行（编号 35）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 quest.txt 第 30 行（编号 32）"
+		},
+		{
+			"id": "facility-c26",
+			"names": {
+				"zh-Hans": "餐厅",
+				"zh-Hant": "餐館",
+				"ja": "レストラン",
+				"en": "Modern Restaurant"
+			},
+			"category": "店铺",
+			"stats": {
+				"size": "2×2",
+				"build": 95000,
+				"upkeep": 3000,
+				"price": "4,000 – 7,700",
+				"popularity": 43,
+				"mood": 14,
+				"time": 600,
+				"use": 100,
+				"fit": "男青年 4 · 女青年 6 · 男中年 3 · 女中年 3 · 老年男 2 · 老年女 2 · 团体 6",
+				"extra": "检查比例 100 / 0 / 0 / 50 · 访客团体 前往登机口, 个人, 前往出口, 家庭",
+				"energy": 50
+			},
+			"unlock": {
+				"zh-Hans": "完成委托「招待三星主厨」"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 51 行（编号 26）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 quest.txt 第 34 行（编号 36）"
+		},
+		{
+			"id": "facility-c61",
+			"names": {
+				"zh-Hans": "便当店",
+				"zh-Hant": "便當店",
+				"ja": "弁当屋",
+				"en": "Little Lunch Shop"
+			},
+			"category": "店铺",
+			"stats": {
+				"size": "1×1",
+				"build": 20000,
+				"upkeep": 750,
+				"price": "1,400 – 3,020",
+				"popularity": 8,
+				"mood": 3,
+				"time": 200,
+				"use": 100,
+				"fit": "男青年 2 · 女青年 2 · 男中年 4 · 女中年 3 · 老年男 3 · 老年女 3 · 团体 2",
+				"extra": "检查比例 50 / 0 / 0 / 100 · 访客团体 前往登机口, 前往出口, 家庭",
+				"energy": 50,
+				"questHours": "24"
+			},
+			"unlock": {
+				"zh-Hans": "完成委托「想吃便当」"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 52 行（编号 61）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 quest.txt 第 93 行（编号 114）"
+		},
+		{
+			"id": "facility-c51",
+			"names": {
+				"zh-Hans": "甜品店",
+				"zh-Hant": "甜點店",
+				"ja": "スイーツショップ",
+				"en": "Sweet Shop"
+			},
+			"category": "店铺",
+			"stats": {
+				"size": "1×1",
+				"build": 30000,
+				"upkeep": 750,
+				"price": "1,700 – 3,560",
+				"popularity": 10,
+				"mood": 4,
+				"time": 200,
+				"use": 100,
+				"fit": "男青年 3 · 女青年 6 · 男中年 2 · 女中年 4 · 老年男 1 · 老年女 2 · 团体 2",
+				"extra": "检查比例 50 / 0 / 0 / 100 · 访客团体 前往登机口, 前往出口, 家庭",
+				"energy": 50
+			},
+			"unlock": {
+				"zh-Hans": "完成委托「招待糕点师」"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 53 行（编号 51）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 quest.txt 第 32 行（编号 34）"
+		},
+		{
+			"id": "facility-c24",
+			"names": {
+				"zh-Hans": "小卖铺",
+				"zh-Hant": "販賣部",
+				"ja": "売店",
+				"en": "Souvenir Stand"
+			},
+			"category": "店铺",
+			"stats": {
+				"size": "1×2",
+				"build": 30000,
+				"upkeep": 1000,
+				"price": "2,600 – 5,180",
+				"popularity": 8,
+				"mood": 3,
+				"time": 400,
+				"fit": "男青年 2 · 女青年 3 · 男中年 3 · 女中年 4 · 老年男 2 · 老年女 3 · 团体 4",
+				"extra": "检查比例 0 / 100 / 0 / 50 · 访客团体 前往登机口, 前往出口, 家庭",
+				"energy": 50
+			},
+			"unlock": {
+				"zh-Hans": "新游戏开始时即可使用"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 54 行（编号 24）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "facility-c40",
+			"names": {
+				"zh-Hans": "文创商店",
+				"zh-Hant": "紀念品商店",
+				"ja": "グッズストア",
+				"en": "Gift Shop"
+			},
+			"category": "店铺",
+			"stats": {
+				"size": "2×1",
+				"build": 45000,
+				"upkeep": 1000,
+				"price": "3,400 – 6,620",
+				"popularity": 16,
+				"mood": 5,
+				"time": 400,
+				"use": 100,
+				"fit": "男青年 4 · 女青年 2 · 男中年 3 · 女中年 3 · 老年男 2 · 老年女 2 · 团体 2",
+				"extra": "检查比例 0 / 100 / 0 / 50 · 访客团体 前往登机口, 前往出口, 家庭",
+				"energy": 50,
+				"questHours": "24"
+			},
+			"unlock": {
+				"zh-Hans": "完成委托「周边制作委托」"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 55 行（编号 40）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 quest.txt 第 94 行（编号 116）"
+		},
+		{
+			"id": "facility-c49",
+			"names": {
+				"zh-Hans": "精品店",
+				"zh-Hant": "時裝店",
+				"ja": "ブティック",
+				"en": "Boutique"
+			},
+			"category": "店铺",
+			"stats": {
+				"size": "1×2",
+				"build": 65000,
+				"upkeep": 1500,
+				"price": "4,200 – 8,060",
+				"popularity": 20,
+				"mood": 8,
+				"time": 400,
+				"use": 100,
+				"fit": "男青年 2 · 女青年 4 · 男中年 2 · 女中年 6 · 老年男 2 · 老年女 3 · 团体 2",
+				"extra": "检查比例 0 / 100 / 0 / 50 · 访客团体 前往登机口, 前往出口, 家庭",
+				"energy": 50,
+				"questHours": "24"
+			},
+			"unlock": {
+				"zh-Hans": "完成委托「寻找奇装异服」"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 56 行（编号 49）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 quest.txt 第 95 行（编号 117）"
+		},
+		{
+			"id": "facility-c27",
+			"names": {
+				"zh-Hans": "书店",
+				"zh-Hant": "書店",
+				"ja": "本屋",
+				"en": "Bookstore"
+			},
+			"category": "店铺",
+			"stats": {
+				"size": "2×1",
+				"build": 27000,
+				"upkeep": 1000,
+				"price": "2,000 – 4,100",
+				"popularity": 10,
+				"mood": 4,
+				"time": 400,
+				"use": 100,
+				"fit": "男青年 3 · 女青年 2 · 男中年 4 · 女中年 3 · 老年男 3 · 老年女 2 · 团体 1",
+				"extra": "检查比例 0 / 100 / 0 / 50 · 访客团体 前往登机口, 前往出口, 家庭",
+				"energy": 50
+			},
+			"unlock": {
+				"zh-Hans": "新游戏开始时即可使用"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 57 行（编号 27）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "facility-c77",
+			"names": {
+				"zh-Hans": "家电商城",
+				"zh-Hant": "家電量販店",
+				"ja": "家電量販店",
+				"en": "Electronics Store"
+			},
+			"category": "店铺",
+			"stats": {
+				"size": "2×2",
+				"build": 100000,
+				"upkeep": 1000,
+				"price": "5,200 – 9,860",
+				"popularity": 15,
+				"mood": 6,
+				"time": 600,
+				"fit": "男青年 5 · 女青年 4 · 男中年 4 · 女中年 3 · 老年男 2 · 老年女 2 · 团体 3",
+				"extra": "检查比例 0 / 100 / 0 / 50 · 访客团体 前往登机口, 前往出口, 家庭",
+				"energy": 50,
+				"questHours": "24"
+			},
+			"unlock": {
+				"zh-Hans": "完成委托「家电扫货」"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 58 行（编号 77）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 quest.txt 第 103 行（编号 137）"
+		},
+		{
+			"id": "facility-c44",
+			"names": {
+				"zh-Hans": "药店",
+				"zh-Hant": "藥局",
+				"ja": "薬局",
+				"en": "Drugstore"
+			},
+			"category": "店铺",
+			"stats": {
+				"size": "1×1",
+				"build": 20000,
+				"upkeep": 1000,
+				"price": "1,600 – 3,380",
+				"popularity": 8,
+				"mood": 2,
+				"time": 200,
+				"use": 100,
+				"fit": "男青年 2 · 女青年 2 · 男中年 4 · 女中年 4 · 老年男 3 · 老年女 2 · 团体 2",
+				"extra": "检查比例 0 / 50 / 0 / 100 · 访客团体 前往登机口, 前往出口, 家庭",
+				"energy": 50
+			},
+			"unlock": {
+				"zh-Hans": "新游戏开始时即可使用"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 59 行（编号 44）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "facility-c41",
+			"names": {
+				"zh-Hans": "诊所",
+				"zh-Hant": "診所",
+				"ja": "クリニック",
+				"en": "Clinic"
+			},
+			"category": "店铺",
+			"stats": {
+				"size": "1×1",
+				"build": 55000,
+				"upkeep": 1500,
+				"price": "2,400 – 4,820",
+				"popularity": 20,
+				"mood": 2,
+				"time": 200,
+				"use": 100,
+				"fit": "男青年 2 · 女青年 2 · 男中年 4 · 女中年 4 · 老年男 6 · 老年女 5 · 团体 2",
+				"extra": "检查比例 0 / 0 / 0 / 50 · 访客团体 前往登机口, 前往出口, 家庭",
+				"energy": 50
+			},
+			"unlock": {
+				"zh-Hans": "完成委托「黄昏旅」"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 60 行（编号 41）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 quest.txt 第 12 行（编号 11）"
+		},
+		{
+			"id": "facility-c45",
+			"names": {
+				"zh-Hans": "美容沙龙",
+				"zh-Hant": "美體沙龍",
+				"ja": "エステサロン",
+				"en": "Beauty Spa"
+			},
+			"category": "店铺",
+			"stats": {
+				"size": "1×1",
+				"build": 40000,
+				"upkeep": 2000,
+				"price": "3,200 – 6,260",
+				"popularity": 26,
+				"mood": 9,
+				"time": 200,
+				"use": 100,
+				"fit": "男青年 0 · 女青年 6 · 男中年 0 · 女中年 6 · 老年男 0 · 老年女 2 · 团体 0",
+				"extra": "检查比例 0 / 0 / 0 / 50",
+				"energy": 50
+			},
+			"unlock": {
+				"zh-Hans": "完成委托「女生旅」"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 61 行（编号 45）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 quest.txt 第 13 行（编号 12）"
+		},
+		{
+			"id": "facility-c42",
+			"names": {
+				"zh-Hans": "理发店",
+				"zh-Hant": "美容院",
+				"ja": "美容室",
+				"en": "Beauty Salon"
+			},
+			"category": "店铺",
+			"stats": {
+				"size": "1×1",
+				"build": 47000,
+				"upkeep": 1500,
+				"price": "3,000 – 5,900",
+				"popularity": 29,
+				"mood": 7,
+				"time": 200,
+				"use": 100,
+				"fit": "男青年 4 · 女青年 6 · 男中年 2 · 女中年 4 · 老年男 1 · 老年女 3 · 团体 2",
+				"extra": "检查比例 0 / 0 / 0 / 50",
+				"energy": 50
+			},
+			"unlock": {
+				"zh-Hans": "完成委托「招待美发师」"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 62 行（编号 42）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 quest.txt 第 31 行（编号 33）"
+		},
+		{
+			"id": "facility-c34",
+			"names": {
+				"zh-Hans": "租赁公司",
+				"zh-Hant": "出租店",
+				"ja": "レンタル屋",
+				"en": "Rental Shop"
+			},
+			"category": "店铺",
+			"stats": {
+				"size": "1×1",
+				"build": 20000,
+				"upkeep": 1000,
+				"price": "1,500 – 3,200",
+				"popularity": 12,
+				"mood": 2,
+				"time": 200,
+				"use": 100,
+				"fit": "男青年 4 · 女青年 4 · 男中年 3 · 女中年 3 · 老年男 2 · 老年女 2 · 团体 2",
+				"extra": "检查比例 0 / 0 / 100 / 50 · 访客团体 前往登机口, 前往出口, 家庭",
+				"energy": 50
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 65 行（编号 34）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "facility-c50",
+			"names": {
+				"zh-Hans": "氧气舱",
+				"zh-Hant": "氧氣艙",
+				"ja": "酸素カプセル",
+				"en": "Oxygen Capsule"
+			},
+			"category": "店铺",
+			"stats": {
+				"size": "1×1",
+				"build": 45000,
+				"upkeep": 500,
+				"price": "2,100 – 4,280",
+				"popularity": 30,
+				"mood": 3,
+				"time": 200,
+				"use": 100,
+				"fit": "男青年 4 · 女青年 5 · 男中年 2 · 女中年 3 · 老年男 1 · 老年女 1 · 团体 0",
+				"extra": "检查比例 0 / 0 / 100 / 0",
+				"energy": 50,
+				"questHours": "24"
+			},
+			"unlock": {
+				"zh-Hans": "完成委托「消除旅途疲劳」"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 67 行（编号 50）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 quest.txt 第 96 行（编号 126）"
+		},
+		{
+			"id": "facility-c65",
+			"names": {
+				"zh-Hans": "迷你影院",
+				"zh-Hant": "影音室",
+				"ja": "シアタールーム",
+				"en": "AV Room"
+			},
+			"category": "店铺",
+			"stats": {
+				"size": "1×1",
+				"build": 60000,
+				"upkeep": 500,
+				"price": "1,900 – 3,920",
+				"popularity": 31,
+				"mood": 5,
+				"time": 200,
+				"use": 100,
+				"fit": "男青年 4 · 女青年 4 · 男中年 3 · 女中年 3 · 老年男 2 · 老年女 2 · 团体 2",
+				"extra": "检查比例 0 / 0 / 100 / 0 · 访客团体 前往登机口, 前往出口, 家庭",
+				"energy": 50
+			},
+			"unlock": {
+				"zh-Hans": "完成委托「招待影评家」"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 69 行（编号 65）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 quest.txt 第 33 行（编号 35）"
+		},
+		{
+			"id": "facility-c56",
+			"names": {
+				"zh-Hans": "模拟高尔夫",
+				"zh-Hant": "高爾夫模擬機",
+				"ja": "ゴルフシミュ",
+				"en": "Golf Simulator"
+			},
+			"category": "店铺",
+			"stats": {
+				"size": "1×1",
+				"build": 70000,
+				"upkeep": 500,
+				"price": "1,600 – 3,380",
+				"popularity": 35,
+				"mood": 6,
+				"time": 200,
+				"use": 100,
+				"fit": "男青年 3 · 女青年 3 · 男中年 6 · 女中年 2 · 老年男 4 · 老年女 2 · 团体 2",
+				"extra": "检查比例 0 / 0 / 100 / 0",
+				"energy": 50
+			},
+			"unlock": {
+				"zh-Hans": "完成委托「海外视察团」"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 70 行（编号 56）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 quest.txt 第 16 行（编号 15）"
+		},
+		{
+			"id": "facility-c57",
+			"names": {
+				"zh-Hans": "飞行模拟器",
+				"zh-Hant": "飛行模擬器",
+				"ja": "フライトシミュ",
+				"en": "Flight Simulator"
+			},
+			"category": "店铺",
+			"stats": {
+				"size": "1×1",
+				"build": 40000,
+				"upkeep": 500,
+				"price": "1,800 – 3,740",
+				"popularity": 28,
+				"mood": 7,
+				"time": 200,
+				"use": 100,
+				"fit": "男青年 6 · 女青年 2 · 男中年 4 · 女中年 2 · 老年男 2 · 老年女 2 · 团体 3",
+				"extra": "检查比例 0 / 0 / 100 / 0 · 访客团体 前往登机口, 个人, 前往出口, 家庭",
+				"energy": 50,
+				"questHours": "12"
+			},
+			"unlock": {
+				"zh-Hans": "完成委托「购买飞行模拟器」"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 71 行（编号 57）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 quest.txt 第 6 行（编号 16）"
+		},
+		{
+			"id": "facility-c66",
+			"names": {
+				"zh-Hans": "温泉",
+				"zh-Hant": "溫泉",
+				"ja": "温泉",
+				"en": "Hot Spring"
+			},
+			"category": "店铺",
+			"stats": {
+				"size": "2×2",
+				"build": 115000,
+				"upkeep": 500,
+				"price": "45 – 91 pt",
+				"popularity": 48,
+				"mood": 15,
+				"time": 200,
+				"use": 100,
+				"fit": "男青年 3 · 女青年 3 · 男中年 4 · 女中年 4 · 老年男 5 · 老年女 5 · 团体 4",
+				"extra": "检查比例 0 / 0 / 100 / 0 · 访客团体 前往登机口, 前往出口, 家庭",
+				"energy": 50
+			},
+			"unlock": {
+				"zh-Hans": "完成委托「招待浴场技师」"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 72 行（编号 66）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 quest.txt 第 35 行（编号 37）"
+		},
+		{
+			"id": "facility-c59",
+			"names": {
+				"zh-Hans": "擦鞋铺",
+				"zh-Hant": "擦鞋店",
+				"ja": "靴磨き",
+				"en": "Shoeshine"
+			},
+			"category": "店铺",
+			"stats": {
+				"size": "1×1",
+				"build": 40000,
+				"upkeep": 1000,
+				"price": "1,300 – 2,840",
+				"popularity": 26,
+				"mood": 4,
+				"time": 200,
+				"use": 100,
+				"fit": "男青年 4 · 女青年 1 · 男中年 6 · 女中年 1 · 老年男 3 · 老年女 1 · 团体 2",
+				"extra": "检查比例 0 / 0 / 0 / 100",
+				"energy": 50
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 73 行（编号 59）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "facility-c7",
+			"names": {
+				"zh-Hans": "滑行道",
+				"zh-Hant": "滑行道",
+				"ja": "誘導路",
+				"en": "Taxiway"
+			},
+			"category": "飞行区",
+			"stats": {
+				"size": "2×2",
+				"build": 4000
+			},
+			"unlock": {
+				"zh-Hans": "新游戏开始时即可使用"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 18 行（编号 7）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "facility-c16",
+			"names": {
+				"zh-Hans": "停机坪",
+				"zh-Hant": "停機坪",
+				"ja": "駐機場",
+				"en": "Apron"
+			},
+			"category": "飞行区",
+			"stats": {
+				"size": "2×2",
+				"build": 5000,
+				"mood": 1
+			},
+			"unlock": {
+				"zh-Hans": "新游戏开始时即可使用"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 29 行（编号 16）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "facility-c21",
+			"names": {
+				"zh-Hans": "航空控制塔",
+				"zh-Hant": "飛航管制塔台",
+				"ja": "航空管制塔",
+				"en": "Control Tower"
+			},
+			"category": "飞行区",
+			"stats": {
+				"size": "1×1",
+				"build": 5000,
+				"time": 200,
+				"rankGoals": "将机场的人气提升至240；建造4种人气45的设施；完成40个委托"
+			},
+			"unlock": {
+				"zh-Hans": "晋级为国际机场"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 32 行（编号 21）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 rankup.txt 第 6 行（编号 4）"
+		},
+		{
+			"id": "facility-c31",
+			"names": {
+				"zh-Hans": "飞机库",
+				"zh-Hant": "機庫",
+				"ja": "格納庫",
+				"en": "Hangar"
+			},
+			"category": "飞行区",
+			"stats": {
+				"size": "2×2",
+				"build": 10000,
+				"upkeep": 500,
+				"time": 200
+			},
+			"unlock": {
+				"zh-Hans": "新游戏开始时即可使用"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 34 行（编号 31）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "facility-c63",
+			"names": {
+				"zh-Hans": "研究所",
+				"zh-Hant": "研究所",
+				"ja": "研究所",
+				"en": "Research Center"
+			},
+			"category": "飞行区",
+			"stats": {
+				"size": "2×2",
+				"build": 15000,
+				"upkeep": 500,
+				"time": 800
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 35 行（编号 63）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "facility-c53",
+			"names": {
+				"zh-Hans": "停车场",
+				"zh-Hant": "停車場",
+				"ja": "駐車場",
+				"en": "Parking Lot"
+			},
+			"category": "飞行区",
+			"stats": {
+				"size": "3×3",
+				"build": 10000,
+				"upkeep": 500,
+				"extra": "访客团体 前往登机口, 前往出口, 家庭",
+				"rankGoals": "将机场的人气提升至390；建造5种人气75的设施；完成60个委托"
+			},
+			"unlock": {
+				"zh-Hans": "晋级为大型机场"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 39 行（编号 53）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 rankup.txt 第 8 行（编号 6）"
+		},
+		{
+			"id": "facility-c124",
+			"names": {
+				"zh-Hans": "花盆（No.124）",
+				"zh-Hant": "盆栽（第124號）"
+			},
+			"category": "其他设施与景色",
+			"stats": {
+				"size": "1×2",
+				"mood": 3,
+				"extra": "心情范围 2 · 使用后心情下降 是"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 98 行（编号 124）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "facility-c125",
+			"names": {
+				"zh-Hans": "阔叶树（No.125）",
+				"zh-Hant": "闊葉樹（第125號）"
+			},
+			"category": "其他设施与景色",
+			"stats": {
+				"size": "1×1",
+				"mood": 3,
+				"extra": "心情范围 3 · 使用后心情下降 是"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 99 行（编号 125）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "facility-c128",
+			"names": {
+				"zh-Hans": "椰树（No.128）",
+				"zh-Hant": "椰子樹（第128號）"
+			},
+			"category": "其他设施与景色",
+			"stats": {
+				"size": "1×1",
+				"mood": 5,
+				"extra": "心情范围 3 · 使用后心情下降 是"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 100 行（编号 128）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "facility-c129",
+			"names": {
+				"zh-Hans": "樱花树（No.129）",
+				"zh-Hant": "櫻花樹（第129號）"
+			},
+			"category": "其他设施与景色",
+			"stats": {
+				"size": "1×1",
+				"mood": 4,
+				"extra": "季节加成 春 103 · 夏 102 · 秋 102 · 冬 102 · 心情范围 3 · 使用后心情下降 是"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 101 行（编号 129）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "facility-c130",
+			"names": {
+				"zh-Hans": "冷杉树（No.130）",
+				"zh-Hant": "冷杉樹（第130號）"
+			},
+			"category": "其他设施与景色",
+			"stats": {
+				"size": "1×1",
+				"mood": 6,
+				"extra": "心情范围 3 · 使用后心情下降 是"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 102 行（编号 130）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "facility-c136",
+			"names": {
+				"zh-Hans": "开罗菩萨（No.136）",
+				"zh-Hant": "Kairo菩薩（第136號）"
+			},
+			"category": "其他设施与景色",
+			"stats": {
+				"size": "1×1",
+				"mood": 22,
+				"extra": "心情范围 3 · 使用后心情下降 是"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 103 行（编号 136）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "facility-runway",
+			"names": {
+				"zh-Hans": "跑道",
+				"zh-Hant": "飛機跑道",
+				"ja": "滑走路",
+				"en": "Runway"
+			},
+			"category": "跑道",
+			"stats": {
+				"estimate": 300000,
+				"upkeep": 3000,
+				"time": 800,
+				"rankGoals": "拥有4架飞机；建造4种人气35的设施；完成30个委托"
+			},
+			"unlock": {
+				"zh-Hans": "晋级为中心机场"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip_area.txt 第 2 行（编号 0）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 rankup.txt 第 5 行（编号 3）"
+		}
+	]
+}

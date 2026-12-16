@@ -1,0 +1,1603 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "dream-house-days",
+	"type": "job",
+	"label": "住户职业与人生阶段（原版与 DX 未分列）",
+	"columns": {
+		"income": {
+			"label": "月收入",
+			"suffix": "万日元"
+		},
+		"level": {
+			"label": "收入对应等级"
+		},
+		"research": {
+			"label": "可研究设施"
+		},
+		"dxGet": {
+			"label": "DX 职业出现线索"
+		},
+		"requirements": {
+			"label": "就职条件（DX；数值与 Android 2.4.2 一致）"
+		}
+	},
+	"items": [
+		{
+			"id": "job-1",
+			"names": {
+				"zh-Hans": "婴儿",
+				"zh-Hant": "嬰兒",
+				"ja": "赤ちゃん",
+				"en": "Baby"
+			},
+			"stats": {
+				"income": 0
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/jobs.txt 第 3 行（编号 2）",
+			"unlock": {
+				"zh-Hans": "第1年上半年"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据https://wikiwiki.jp/kairoparknew/apart/06"
+		},
+		{
+			"id": "job-2",
+			"names": {
+				"zh-Hans": "幼儿",
+				"zh-Hant": "幼兒",
+				"ja": "幼児",
+				"en": "Toddler"
+			},
+			"stats": {
+				"income": 0
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/jobs.txt 第 4 行（编号 3）",
+			"unlock": {
+				"zh-Hans": "第1年下半年"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据https://wikiwiki.jp/kairoparknew/apart/06"
+		},
+		{
+			"id": "job-3",
+			"names": {
+				"zh-Hans": "孩子",
+				"zh-Hant": "孩子",
+				"ja": "子供",
+				"en": "Child"
+			},
+			"stats": {
+				"income": 0
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/jobs.txt 第 5 行（编号 4）",
+			"unlock": {
+				"zh-Hans": "第2年"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据https://wikiwiki.jp/kairoparknew/apart/06"
+		},
+		{
+			"id": "job-4",
+			"names": {
+				"zh-Hans": "应考生",
+				"zh-Hant": "應考生",
+				"ja": "受験生",
+				"en": "HS Student"
+			},
+			"stats": {
+				"income": 6
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/jobs.txt 第 9 行（编号 8）",
+			"note": "冬季工作日15时参加入学考试",
+			"unlock": {
+				"zh-Hans": "第3年"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据https://wikiwiki.jp/kairoparknew/apart/06"
+		},
+		{
+			"id": "job-5",
+			"names": {
+				"zh-Hans": "学生",
+				"zh-Hant": "學生",
+				"ja": "学生",
+				"en": "Student"
+			},
+			"stats": {
+				"income": 8
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/jobs.txt 第 6 行（编号 5）",
+			"note": "招募的学生从确定入住时算起第1年",
+			"unlock": {
+				"zh-Hans": "考试放榜后"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据https://wikiwiki.jp/kairoparknew/apart/06"
+		},
+		{
+			"id": "job-6",
+			"names": {
+				"zh-Hans": "求职者",
+				"zh-Hant": "求職者",
+				"ja": "就活生",
+				"en": "Job Seeker"
+			},
+			"stats": {
+				"income": 8
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/jobs.txt 第 2 行（编号 1）",
+			"unlock": {
+				"zh-Hans": "当学生满两年后的春天（重新入住第1年）"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据https://wikiwiki.jp/kairoparknew/apart/06"
+		},
+		{
+			"id": "job-7",
+			"names": {
+				"zh-Hans": "公司员工",
+				"zh-Hant": "公司員工",
+				"ja": "会社員",
+				"en": "Office Worker"
+			},
+			"stats": {
+				"income": 41,
+				"level": "Lv10",
+				"requirements": "头脑 26 · 兴趣 7 · 运动 7 · 人气 7 · 爱好：学习 ≥ 10 · 学校 等级1以上"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/jobs.txt 第 11 行（编号 10）",
+			"unlock": {
+				"zh-Hans": "初始"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据https://wikiwiki.jp/kairoparknew/apart/06"
+		},
+		{
+			"id": "job-8",
+			"names": {
+				"zh-Hans": "补习老师",
+				"zh-Hant": "補習老師",
+				"ja": "塾講師",
+				"en": "Tutor"
+			},
+			"stats": {
+				"income": 59,
+				"level": "Lv10",
+				"research": "白色书桌",
+				"requirements": "头脑 93 · 兴趣 55 · 运动 55 · 人气 55 · 爱好：学习 ≥ 10 · 学校 等级2以上"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/jobs.txt 第 12 行（编号 11）",
+			"unlock": {
+				"zh-Hans": "智力100"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据https://wikiwiki.jp/kairoparknew/apart/06"
+		},
+		{
+			"id": "job-9",
+			"names": {
+				"zh-Hans": "律师",
+				"zh-Hant": "律師",
+				"ja": "弁護士",
+				"en": "Lawyer"
+			},
+			"stats": {
+				"income": 114,
+				"level": "Lv10",
+				"research": "餐椅",
+				"requirements": "头脑 232 · 兴趣 174 · 运动 174 · 人气 174 · 爱好：学习 ≥ 10 · 学校 等级3以上"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/jobs.txt 第 13 行（编号 12）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据https://wikiwiki.jp/kairoparknew/apart/06"
+		},
+		{
+			"id": "job-10",
+			"names": {
+				"zh-Hans": "蘑菇栽培师",
+				"zh-Hant": "蘑菇栽培師",
+				"ja": "マツタケ栽培",
+				"en": "Botanist"
+			},
+			"stats": {
+				"income": 212,
+				"level": "Lv10",
+				"research": "黑色书桌",
+				"requirements": "头脑 321 · 兴趣 244 · 运动 244 · 人气 244 · 爱好：学习 ≥ 10 · 学校 等级4以上"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/jobs.txt 第 14 行（编号 13）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据https://wikiwiki.jp/kairoparknew/apart/06"
+		},
+		{
+			"id": "job-11",
+			"names": {
+				"zh-Hans": "发明家",
+				"zh-Hant": "發明家",
+				"ja": "発明家",
+				"en": "Inventor"
+			},
+			"stats": {
+				"income": 87,
+				"level": "Lv10",
+				"requirements": "头脑 375 · 兴趣 278 · 运动 278 · 人气 278 · 爱好：学习 ≥ 10 · 学校 等级5以上"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/jobs.txt 第 15 行（编号 14）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据https://wikiwiki.jp/kairoparknew/apart/06"
+		},
+		{
+			"id": "job-12",
+			"names": {
+				"zh-Hans": "政治家",
+				"zh-Hant": "政治家",
+				"ja": "政治家",
+				"en": "Politician"
+			},
+			"stats": {
+				"income": 239,
+				"level": "Lv10",
+				"requirements": "头脑 464 · 兴趣 348 · 运动 348 · 人气 348 · 爱好：学习 ≥ 10 · 学校 等级6以上"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/jobs.txt 第 16 行（编号 15）",
+			"note": "稀有转职券",
+			"unlock": {
+				"zh-Hans": "智力≥450"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据https://wikiwiki.jp/kairoparknew/apart/06"
+		},
+		{
+			"id": "job-13",
+			"names": {
+				"zh-Hans": "审判长",
+				"zh-Hant": "審判長",
+				"ja": "プロ審判",
+				"en": "Referee"
+			},
+			"stats": {
+				"income": 37,
+				"level": "Lv10",
+				"research": "小便池",
+				"requirements": "头脑 15 · 兴趣 15 · 运动 34 · 人气 15 · 爱好：运动 ≥ 10 · 学校 等级1以上"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/jobs.txt 第 17 行（编号 16）",
+			"unlock": {
+				"zh-Hans": "运动"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据https://wikiwiki.jp/kairoparknew/apart/06"
+		},
+		{
+			"id": "job-14",
+			"names": {
+				"zh-Hans": "冒险家",
+				"zh-Hant": "冒險家",
+				"ja": "冒険家",
+				"en": "Adventurer"
+			},
+			"stats": {
+				"income": 72,
+				"level": "Lv10",
+				"research": "池塘",
+				"requirements": "头脑 55 · 兴趣 55 · 运动 93 · 人气 55 · 爱好：运动 ≥ 10 · 学校 等级2以上"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/jobs.txt 第 18 行（编号 17）",
+			"unlock": {
+				"zh-Hans": "运动"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据https://wikiwiki.jp/kairoparknew/apart/06"
+		},
+		{
+			"id": "job-15",
+			"names": {
+				"zh-Hans": "运动选手",
+				"zh-Hant": "運動選手",
+				"ja": "スポーツ選手",
+				"en": "Sports Star"
+			},
+			"stats": {
+				"income": 136,
+				"level": "Lv10",
+				"research": "奖杯",
+				"requirements": "头脑 174 · 兴趣 174 · 运动 232 · 人气 174 · 爱好：运动 ≥ 10 · 学校 等级3以上"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/jobs.txt 第 19 行（编号 18）",
+			"unlock": {
+				"zh-Hans": "运动"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据https://wikiwiki.jp/kairoparknew/apart/06"
+		},
+		{
+			"id": "job-16",
+			"names": {
+				"zh-Hans": "足球选手",
+				"zh-Hant": "足球選手",
+				"ja": "サッカー選手",
+				"en": "Soccer Player"
+			},
+			"stats": {
+				"income": 98,
+				"level": "Lv10",
+				"research": "杠铃",
+				"requirements": "头脑 244 · 兴趣 244 · 运动 321 · 人气 244 · 爱好：运动 ≥ 10 · 学校 等级4以上"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/jobs.txt 第 20 行（编号 19）",
+			"unlock": {
+				"zh-Hans": "运动≥250"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据https://wikiwiki.jp/kairoparknew/apart/06"
+		},
+		{
+			"id": "job-17",
+			"names": {
+				"zh-Hans": "棒球选手",
+				"zh-Hant": "棒球選手",
+				"ja": "野球選手",
+				"en": "Baseball Player"
+			},
+			"stats": {
+				"income": 192,
+				"level": "Lv10",
+				"requirements": "头脑 278 · 兴趣 278 · 运动 375 · 人气 278 · 爱好：运动 ≥ 10 · 学校 等级5以上"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/jobs.txt 第 21 行（编号 20）",
+			"unlock": {
+				"zh-Hans": "运动≥320"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据https://wikiwiki.jp/kairoparknew/apart/06"
+		},
+		{
+			"id": "job-18",
+			"names": {
+				"zh-Hans": "职业高尔夫球手",
+				"zh-Hant": "職業高爾夫球手",
+				"ja": "プロゴルファー",
+				"en": "Pro Golfer"
+			},
+			"stats": {
+				"income": 282,
+				"level": "Lv10",
+				"requirements": "头脑 348 · 兴趣 348 · 运动 464 · 人气 348 · 爱好：运动 ≥ 10 · 学校 等级6以上"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/jobs.txt 第 22 行（编号 21）",
+			"note": "稀有转职券",
+			"unlock": {
+				"zh-Hans": "运动≥450"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据https://wikiwiki.jp/kairoparknew/apart/06"
+		},
+		{
+			"id": "job-19",
+			"names": {
+				"zh-Hans": "巴士导游",
+				"zh-Hant": "巴士導遊",
+				"ja": "バスガイド",
+				"en": "Tour Guide"
+			},
+			"stats": {
+				"income": 42,
+				"level": "Lv10",
+				"research": "微波炉架",
+				"requirements": "头脑 15 · 兴趣 34 · 运动 15 · 人气 15 · 爱好：读书 ≥ 10 · 学校 等级1以上"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/jobs.txt 第 23 行（编号 22）",
+			"unlock": {
+				"zh-Hans": "兴趣"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据https://wikiwiki.jp/kairoparknew/apart/06"
+		},
+		{
+			"id": "job-20",
+			"names": {
+				"zh-Hans": "设计师",
+				"zh-Hant": "設計師",
+				"ja": "デザイナー",
+				"en": "Designer"
+			},
+			"stats": {
+				"income": 84,
+				"level": "Lv10",
+				"research": "真皮椅",
+				"requirements": "头脑 55 · 兴趣 93 · 运动 55 · 人气 55 · 爱好：读书 ≥ 10 · 学校 等级2以上"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/jobs.txt 第 24 行（编号 23）",
+			"unlock": {
+				"zh-Hans": "兴趣"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据https://wikiwiki.jp/kairoparknew/apart/06"
+		},
+		{
+			"id": "job-21",
+			"names": {
+				"zh-Hans": "陶艺家",
+				"zh-Hant": "陶藝家",
+				"ja": "陶芸家",
+				"en": "Potter"
+			},
+			"stats": {
+				"income": 44,
+				"level": "Lv10",
+				"research": "玻璃隔断",
+				"requirements": "头脑 89 · 兴趣 147 · 运动 89 · 人气 89 · 爱好：读书 ≥ 10 · 学校 等级3以上"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/jobs.txt 第 25 行（编号 24）",
+			"unlock": {
+				"zh-Hans": "兴趣"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据https://wikiwiki.jp/kairoparknew/apart/06"
+		},
+		{
+			"id": "job-22",
+			"names": {
+				"zh-Hans": "摄影师",
+				"zh-Hant": "攝影師",
+				"ja": "カメラマン",
+				"en": "Photographer"
+			},
+			"stats": {
+				"income": 82,
+				"level": "Lv10",
+				"research": "画框",
+				"requirements": "头脑 139 · 兴趣 216 · 运动 139 · 人气 139 · 爱好：读书 ≥ 10 · 学校 等级4以上"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/jobs.txt 第 26 行（编号 25）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据https://wikiwiki.jp/kairoparknew/apart/06"
+		},
+		{
+			"id": "job-23",
+			"names": {
+				"zh-Hans": "发型师",
+				"zh-Hant": "髮型師",
+				"ja": "ヘアメイク",
+				"en": "Cosmetician"
+			},
+			"stats": {
+				"income": 136,
+				"level": "Lv10",
+				"requirements": "头脑 174 · 兴趣 270 · 运动 174 · 人气 174 · 爱好：读书 ≥ 10 · 学校 等级5以上"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/jobs.txt 第 27 行（编号 26）",
+			"unlock": {
+				"zh-Hans": "兴趣≥320"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据https://wikiwiki.jp/kairoparknew/apart/06"
+		},
+		{
+			"id": "job-24",
+			"names": {
+				"zh-Hans": "暴发户",
+				"zh-Hant": "暴發戶",
+				"ja": "成金",
+				"en": "Alchemist"
+			},
+			"stats": {
+				"income": 282,
+				"level": "Lv10",
+				"requirements": "头脑 209 · 兴趣 324 · 运动 209 · 人气 209 · 爱好：读书 ≥ 10 · 学校 等级6以上"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/jobs.txt 第 28 行（编号 27）",
+			"note": "稀有转职券",
+			"unlock": {
+				"zh-Hans": "兴趣≥450"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据https://wikiwiki.jp/kairoparknew/apart/06"
+		},
+		{
+			"id": "job-25",
+			"names": {
+				"zh-Hans": "剧团成员",
+				"zh-Hant": "劇團成員",
+				"ja": "劇団員",
+				"en": "Stage Actor"
+			},
+			"stats": {
+				"income": 49,
+				"level": "Lv10",
+				"research": "吉他",
+				"requirements": "头脑 15 · 兴趣 15 · 运动 15 · 人气 34 · 爱好：时尚 ≥ 10 · 学校 等级1以上"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/jobs.txt 第 29 行（编号 28）",
+			"unlock": {
+				"zh-Hans": "人气"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据https://wikiwiki.jp/kairoparknew/apart/06"
+		},
+		{
+			"id": "job-26",
+			"names": {
+				"zh-Hans": "读者模特",
+				"zh-Hant": "讀者模特",
+				"ja": "読者モデル",
+				"en": "Amateur Model"
+			},
+			"stats": {
+				"income": 35,
+				"level": "Lv10",
+				"research": "洗衣机",
+				"requirements": "头脑 89 · 兴趣 89 · 运动 89 · 人气 128 · 爱好：时尚 ≥ 10 · 学校 等级2以上"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/jobs.txt 第 30 行（编号 29）",
+			"unlock": {
+				"zh-Hans": "人气"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据https://wikiwiki.jp/kairoparknew/apart/06"
+		},
+		{
+			"id": "job-27",
+			"names": {
+				"zh-Hans": "搞笑艺人",
+				"zh-Hant": "搞笑藝人",
+				"ja": "お笑い芸人",
+				"en": "Comedian"
+			},
+			"stats": {
+				"income": 72,
+				"level": "Lv10",
+				"research": "彩色地毯",
+				"requirements": "头脑 174 · 兴趣 174 · 运动 174 · 人气 232 · 爱好：时尚 ≥ 10 · 学校 等级3以上"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/jobs.txt 第 31 行（编号 30）",
+			"unlock": {
+				"zh-Hans": "人气"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据https://wikiwiki.jp/kairoparknew/apart/06"
+		},
+		{
+			"id": "job-28",
+			"names": {
+				"zh-Hans": "时尚模特",
+				"zh-Hant": "時尚模特",
+				"ja": "カリスマモデル",
+				"en": "Supermodel"
+			},
+			"stats": {
+				"income": 127,
+				"level": "Lv10",
+				"research": "针叶树",
+				"requirements": "头脑 244 · 兴趣 244 · 运动 244 · 人气 321 · 爱好：时尚 ≥ 10 · 学校 等级4以上"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/jobs.txt 第 32 行（编号 31）",
+			"unlock": {
+				"zh-Hans": "人气"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据https://wikiwiki.jp/kairoparknew/apart/06"
+		},
+		{
+			"id": "job-29",
+			"names": {
+				"zh-Hans": "大热歌手",
+				"zh-Hant": "大熱歌手",
+				"ja": "大ヒット歌手",
+				"en": "Hit Singer"
+			},
+			"stats": {
+				"income": 227,
+				"level": "Lv10",
+				"requirements": "头脑 278 · 兴趣 278 · 运动 278 · 人气 375 · 爱好：时尚 ≥ 10 · 学校 等级5以上"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/jobs.txt 第 33 行（编号 32）",
+			"unlock": {
+				"zh-Hans": "人气≥320"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据https://wikiwiki.jp/kairoparknew/apart/06"
+		},
+		{
+			"id": "job-30",
+			"names": {
+				"zh-Hans": "人气演员",
+				"zh-Hant": "人氣演員",
+				"ja": "人気俳優",
+				"en": "Movie Star"
+			},
+			"stats": {
+				"income": 239,
+				"level": "Lv10",
+				"requirements": "头脑 348 · 兴趣 348 · 运动 348 · 人气 464 · 爱好：时尚 ≥ 10 · 学校 等级6以上"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/jobs.txt 第 34 行（编号 33）",
+			"note": "稀有转职券",
+			"unlock": {
+				"zh-Hans": "人气≥450"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据https://wikiwiki.jp/kairoparknew/apart/06"
+		},
+		{
+			"id": "job-31",
+			"names": {
+				"zh-Hans": "记者",
+				"zh-Hant": "記者",
+				"ja": "ジャーナリスト",
+				"en": "Journalist"
+			},
+			"stats": {
+				"income": 32,
+				"level": "Lv10",
+				"research": "真皮沙发",
+				"requirements": "头脑 88 · 兴趣 50 · 运动 50 · 人气 50 · 爱好：学习 ≥ 300 · 学校 等级2以上",
+				"dxGet": "学习 250"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/jobs.txt 第 35 行（编号 34）",
+			"unlock": {
+				"zh-Hans": "WikiWiki：学习25"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据https://wikiwiki.jp/kairoparknew/apart/06、hobby.txt 第 1 行（编号 0）"
+		},
+		{
+			"id": "job-32",
+			"names": {
+				"zh-Hans": "医生",
+				"zh-Hant": "醫生",
+				"ja": "医師",
+				"en": "Doctor"
+			},
+			"stats": {
+				"income": 134,
+				"level": "Lv10",
+				"research": "滚筒洗衣机",
+				"requirements": "头脑 216 · 兴趣 139 · 运动 139 · 人气 139 · 爱好：学习 ≥ 650 · 学校 等级4以上",
+				"dxGet": "学习 550"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/jobs.txt 第 36 行（编号 35）",
+			"unlock": {
+				"zh-Hans": "WikiWiki：学习55"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据https://wikiwiki.jp/kairoparknew/apart/06、hobby.txt 第 1 行（编号 0）"
+		},
+		{
+			"id": "job-33",
+			"names": {
+				"zh-Hans": "热血教师",
+				"zh-Hant": "熱血教師",
+				"ja": "熱血教師",
+				"en": "Teacher"
+			},
+			"stats": {
+				"income": 74,
+				"level": "Lv2",
+				"requirements": "头脑 324 · 兴趣 209 · 运动 209 · 人气 209 · 爱好：学习 ≥ 900 · 学校 等级6以上",
+				"dxGet": "学习 990"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/jobs.txt 第 37 行（编号 36）",
+			"note": "稀有转职券",
+			"unlock": {
+				"zh-Hans": "WikiWiki：学习99"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据https://wikiwiki.jp/kairoparknew/apart/06、hobby.txt 第 1 行（编号 0）"
+		},
+		{
+			"id": "job-34",
+			"names": {
+				"zh-Hans": "机械师",
+				"zh-Hant": "機械師",
+				"ja": "メカニック",
+				"en": "Mechanic"
+			},
+			"stats": {
+				"income": 72,
+				"level": "Lv10",
+				"research": "沙发椅",
+				"requirements": "头脑 88 · 兴趣 50 · 运动 50 · 人气 50 · 爱好：高科技 ≥ 300 · 学校 等级2以上",
+				"dxGet": "科技 250"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/jobs.txt 第 38 行（编号 37）",
+			"unlock": {
+				"zh-Hans": "WikiWiki：高科技25"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据https://wikiwiki.jp/kairoparknew/apart/06、hobby.txt 第 2 行（编号 1）"
+		},
+		{
+			"id": "job-35",
+			"names": {
+				"zh-Hans": "工科博士",
+				"zh-Hant": "工科博士",
+				"ja": "工学博士",
+				"en": "Engineer"
+			},
+			"stats": {
+				"income": 160,
+				"level": "Lv10",
+				"research": "饭桌",
+				"requirements": "头脑 216 · 兴趣 139 · 运动 139 · 人气 139 · 爱好：高科技 ≥ 650 · 学校 等级4以上",
+				"dxGet": "科技 550"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/jobs.txt 第 39 行（编号 38）",
+			"unlock": {
+				"zh-Hans": "WikiWiki：高科技55"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据https://wikiwiki.jp/kairoparknew/apart/06、hobby.txt 第 2 行（编号 1）"
+		},
+		{
+			"id": "job-36",
+			"names": {
+				"zh-Hans": "间谍",
+				"zh-Hant": "間諜",
+				"ja": "スパイ",
+				"en": "Spy"
+			},
+			"stats": {
+				"income": 87,
+				"level": "Lv10",
+				"requirements": "头脑 324 · 兴趣 209 · 运动 209 · 人气 209 · 爱好：高科技 ≥ 900 · 学校 等级6以上",
+				"dxGet": "科技 990"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/jobs.txt 第 40 行（编号 39）",
+			"note": "稀有转职券",
+			"unlock": {
+				"zh-Hans": "WikiWiki：高科技99"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据https://wikiwiki.jp/kairoparknew/apart/06、hobby.txt 第 2 行（编号 1）"
+		},
+		{
+			"id": "job-37",
+			"names": {
+				"zh-Hans": "职业玩家",
+				"zh-Hant": "職業玩家",
+				"ja": "プロゲーマー",
+				"en": "Pro Gamer"
+			},
+			"stats": {
+				"income": 45,
+				"level": "Lv10",
+				"research": "古董沙发",
+				"requirements": "头脑 50 · 兴趣 88 · 运动 50 · 人气 50 · 爱好：游戏 ≥ 300 · 学校 等级2以上",
+				"dxGet": "游戏 250"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/jobs.txt 第 41 行（编号 40）",
+			"unlock": {
+				"zh-Hans": "WikiWiki：游戏25"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据https://wikiwiki.jp/kairoparknew/apart/06、hobby.txt 第 3 行（编号 2）"
+		},
+		{
+			"id": "job-38",
+			"names": {
+				"zh-Hans": "程序员",
+				"zh-Hant": "程式師",
+				"ja": "プログラマ",
+				"en": "Programmer"
+			},
+			"stats": {
+				"income": 108,
+				"level": "Lv10",
+				"research": "大保险柜",
+				"requirements": "头脑 139 · 兴趣 216 · 运动 139 · 人气 139 · 爱好：游戏 ≥ 650 · 学校 等级4以上",
+				"dxGet": "游戏 550"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/jobs.txt 第 42 行（编号 41）",
+			"unlock": {
+				"zh-Hans": "WikiWiki：游戏55"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据https://wikiwiki.jp/kairoparknew/apart/06、hobby.txt 第 3 行（编号 2）"
+		},
+		{
+			"id": "job-39",
+			"names": {
+				"zh-Hans": "制作人",
+				"zh-Hant": "製作人",
+				"ja": "プロデューサー",
+				"en": "Producer"
+			},
+			"stats": {
+				"income": 243,
+				"level": "Lv10",
+				"requirements": "头脑 209 · 兴趣 324 · 运动 209 · 人气 209 · 爱好：游戏 ≥ 900 · 学校 等级6以上",
+				"dxGet": "游戏 990"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/jobs.txt 第 43 行（编号 42）",
+			"note": "稀有转职券",
+			"unlock": {
+				"zh-Hans": "WikiWiki：游戏99"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据https://wikiwiki.jp/kairoparknew/apart/06、hobby.txt 第 3 行（编号 2）"
+		},
+		{
+			"id": "job-40",
+			"names": {
+				"zh-Hans": "电影导演",
+				"zh-Hant": "電影導演",
+				"ja": "映画監督",
+				"en": "Film Director"
+			},
+			"stats": {
+				"income": 84,
+				"level": "Lv10",
+				"research": "电子琴",
+				"requirements": "头脑 70 · 兴趣 108 · 运动 70 · 人气 70 · 爱好：电影 ≥ 300 · 学校 等级2以上",
+				"dxGet": "电影 250"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/jobs.txt 第 44 行（编号 43）",
+			"unlock": {
+				"zh-Hans": "WikiWiki：电影25"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据https://wikiwiki.jp/kairoparknew/apart/06、hobby.txt 第 4 行（编号 3）"
+		},
+		{
+			"id": "job-41",
+			"names": {
+				"zh-Hans": "宇航员",
+				"zh-Hant": "宇航員",
+				"ja": "宇宙飛行士",
+				"en": "Astronaut"
+			},
+			"stats": {
+				"income": 56,
+				"level": "Lv10",
+				"research": "白色窗户",
+				"requirements": "头脑 139 · 兴趣 216 · 运动 139 · 人气 139 · 爱好：电影 ≥ 650 · 学校 等级4以上",
+				"dxGet": "电影 550"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/jobs.txt 第 45 行（编号 44）",
+			"unlock": {
+				"zh-Hans": "WikiWiki：电影55"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据https://wikiwiki.jp/kairoparknew/apart/06、hobby.txt 第 4 行（编号 3）"
+		},
+		{
+			"id": "job-42",
+			"names": {
+				"zh-Hans": "外星人",
+				"zh-Hant": "外星人",
+				"ja": "宇宙人",
+				"en": "Spacefarer"
+			},
+			"stats": {
+				"income": 243,
+				"level": "Lv10",
+				"requirements": "头脑 209 · 兴趣 324 · 运动 209 · 人气 209 · 爱好：电影 ≥ 900 · 学校 等级6以上",
+				"dxGet": "电影 990"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/jobs.txt 第 46 行（编号 45）",
+			"note": "稀有转职券",
+			"unlock": {
+				"zh-Hans": "WikiWiki：电影99"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据https://wikiwiki.jp/kairoparknew/apart/06、hobby.txt 第 4 行（编号 3）"
+		},
+		{
+			"id": "job-43",
+			"names": {
+				"zh-Hans": "漫画家",
+				"zh-Hant": "漫畫家",
+				"ja": "まんが家",
+				"en": "Comic Artist"
+			},
+			"stats": {
+				"income": 68,
+				"level": "Lv10",
+				"research": "壁橱",
+				"requirements": "头脑 139 · 兴趣 178 · 运动 139 · 人气 139 · 爱好：读书 ≥ 300 · 学校 等级2以上",
+				"dxGet": "阅读 250"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/jobs.txt 第 47 行（编号 46）",
+			"unlock": {
+				"zh-Hans": "WikiWiki：读书25"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据https://wikiwiki.jp/kairoparknew/apart/06、hobby.txt 第 5 行（编号 4）"
+		},
+		{
+			"id": "job-44",
+			"names": {
+				"zh-Hans": "学者",
+				"zh-Hant": "學者",
+				"ja": "学者",
+				"en": "Scholar"
+			},
+			"stats": {
+				"income": 134,
+				"level": "Lv10",
+				"research": "岛式厨房",
+				"requirements": "头脑 139 · 兴趣 216 · 运动 139 · 人气 139 · 爱好：读书 ≥ 650 · 学校 等级4以上",
+				"dxGet": "阅读 550"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/jobs.txt 第 48 行（编号 47）",
+			"unlock": {
+				"zh-Hans": "WikiWiki：读书55"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据https://wikiwiki.jp/kairoparknew/apart/06、hobby.txt 第 5 行（编号 4）"
+		},
+		{
+			"id": "job-45",
+			"names": {
+				"zh-Hans": "开罗工作人员",
+				"zh-Hant": "開羅工作人員",
+				"ja": "カイロソフティ",
+				"en": "Kairosofty"
+			},
+			"stats": {
+				"income": 251,
+				"level": "Lv10",
+				"requirements": "头脑 278 · 兴趣 413 · 运动 278 · 人气 278 · 爱好：读书 ≥ 900 · 学校 等级7以上",
+				"dxGet": "阅读 990"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/jobs.txt 第 49 行（编号 48）",
+			"note": "稀有转职券",
+			"unlock": {
+				"zh-Hans": "WikiWiki：读书99"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据https://wikiwiki.jp/kairoparknew/apart/06、hobby.txt 第 5 行（编号 4）"
+		},
+		{
+			"id": "job-46",
+			"names": {
+				"zh-Hans": "指挥家",
+				"zh-Hant": "指揮家",
+				"ja": "指揮者",
+				"en": "Conductor"
+			},
+			"stats": {
+				"income": 32,
+				"level": "Lv10",
+				"research": "爱心床",
+				"requirements": "头脑 50 · 兴趣 88 · 运动 50 · 人气 50 · 爱好：音乐 ≥ 300 · 学校 等级2以上",
+				"dxGet": "音乐 250"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/jobs.txt 第 50 行（编号 49）",
+			"unlock": {
+				"zh-Hans": "WikiWiki：音乐25"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据https://wikiwiki.jp/kairoparknew/apart/06、hobby.txt 第 6 行（编号 5）"
+		},
+		{
+			"id": "job-47",
+			"names": {
+				"zh-Hans": "作曲家",
+				"zh-Hant": "作曲家",
+				"ja": "作曲家",
+				"en": "Composer"
+			},
+			"stats": {
+				"income": 82,
+				"level": "Lv10",
+				"research": "卡拉OK室",
+				"requirements": "头脑 139 · 兴趣 216 · 运动 139 · 人气 139 · 爱好：音乐 ≥ 650 · 学校 等级4以上",
+				"dxGet": "音乐 550"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/jobs.txt 第 51 行（编号 50）",
+			"unlock": {
+				"zh-Hans": "WikiWiki：音乐55"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据https://wikiwiki.jp/kairoparknew/apart/06、hobby.txt 第 6 行（编号 5）"
+		},
+		{
+			"id": "job-48",
+			"names": {
+				"zh-Hans": "艺术家",
+				"zh-Hant": "藝術家",
+				"ja": "アーティスト",
+				"en": "Artist"
+			},
+			"stats": {
+				"income": 165,
+				"level": "Lv10",
+				"requirements": "头脑 209 · 兴趣 324 · 运动 209 · 人气 209 · 爱好：音乐 ≥ 900 · 学校 等级6以上",
+				"dxGet": "音乐 990"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/jobs.txt 第 52 行（编号 51）",
+			"note": "稀有转职券",
+			"unlock": {
+				"zh-Hans": "WikiWiki：音乐99"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据https://wikiwiki.jp/kairoparknew/apart/06、hobby.txt 第 6 行（编号 5）"
+		},
+		{
+			"id": "job-49",
+			"names": {
+				"zh-Hans": "运动员",
+				"zh-Hant": "運動員",
+				"ja": "アスリート",
+				"en": "Athlete"
+			},
+			"stats": {
+				"income": 47,
+				"level": "Lv10",
+				"research": "盆栽",
+				"requirements": "头脑 50 · 兴趣 50 · 运动 69 · 人气 50 · 爱好：运动 ≥ 300 · 学校 等级1以上",
+				"dxGet": "体育 250"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/jobs.txt 第 53 行（编号 52）",
+			"unlock": {
+				"zh-Hans": "WikiWiki：运动25"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据https://wikiwiki.jp/kairoparknew/apart/06、hobby.txt 第 7 行（编号 6）"
+		},
+		{
+			"id": "job-50",
+			"names": {
+				"zh-Hans": "乒乓球选手",
+				"zh-Hant": "乒乓球選手",
+				"ja": "卓球選手",
+				"en": "Ping-Pong Pro"
+			},
+			"stats": {
+				"income": 97,
+				"level": "Lv10",
+				"research": "玄关套装",
+				"requirements": "头脑 139 · 兴趣 139 · 运动 178 · 人气 139 · 爱好：运动 ≥ 650 · 学校 等级2以上",
+				"dxGet": "体育 550"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/jobs.txt 第 54 行（编号 53）",
+			"unlock": {
+				"zh-Hans": "WikiWiki：运动55"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据https://wikiwiki.jp/kairoparknew/apart/06、hobby.txt 第 7 行（编号 6）"
+		},
+		{
+			"id": "job-51",
+			"names": {
+				"zh-Hans": "相扑选手",
+				"zh-Hant": "相撲選手",
+				"ja": "幕内力士",
+				"en": "Sumo Wrestler"
+			},
+			"stats": {
+				"income": 54,
+				"level": "Lv10",
+				"requirements": "头脑 209 · 兴趣 209 · 运动 267 · 人气 209 · 爱好：运动 ≥ 900 · 学校 等级3以上",
+				"dxGet": "体育 990"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/jobs.txt 第 55 行（编号 54）",
+			"note": "稀有转职券",
+			"unlock": {
+				"zh-Hans": "WikiWiki：运动99"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据https://wikiwiki.jp/kairoparknew/apart/06、hobby.txt 第 7 行（编号 6）"
+		},
+		{
+			"id": "job-52",
+			"names": {
+				"zh-Hans": "舞者",
+				"zh-Hant": "舞者",
+				"ja": "ダンサー",
+				"en": "Dancer"
+			},
+			"stats": {
+				"income": 45,
+				"level": "Lv10",
+				"research": "草坪风地毯",
+				"requirements": "头脑 70 · 兴趣 70 · 运动 108 · 人气 70 · 爱好：锻炼 ≥ 300 · 学校 等级2以上",
+				"dxGet": "锻炼 250"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/jobs.txt 第 56 行（编号 55）",
+			"unlock": {
+				"zh-Hans": "WikiWiki：健身25"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据https://wikiwiki.jp/kairoparknew/apart/06、hobby.txt 第 8 行（编号 7）"
+		},
+		{
+			"id": "job-53",
+			"names": {
+				"zh-Hans": "芭蕾舞者",
+				"zh-Hant": "芭蕾舞者",
+				"ja": "バレエダンサー",
+				"en": "Ballet Dancer"
+			},
+			"stats": {
+				"income": 108,
+				"level": "Lv10",
+				"research": "大树",
+				"requirements": "头脑 139 · 兴趣 139 · 运动 216 · 人气 139 · 爱好：锻炼 ≥ 650 · 学校 等级4以上",
+				"dxGet": "锻炼 550"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/jobs.txt 第 57 行（编号 56）",
+			"unlock": {
+				"zh-Hans": "WikiWiki：健身55"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据https://wikiwiki.jp/kairoparknew/apart/06、hobby.txt 第 8 行（编号 7）"
+		},
+		{
+			"id": "job-54",
+			"names": {
+				"zh-Hans": "忍者",
+				"zh-Hant": "忍者",
+				"ja": "忍者",
+				"en": "Ninja"
+			},
+			"stats": {
+				"income": 203,
+				"level": "Lv10",
+				"requirements": "头脑 209 · 兴趣 209 · 运动 324 · 人气 209 · 爱好：锻炼 ≥ 900 · 学校 等级6以上",
+				"dxGet": "锻炼 990"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/jobs.txt 第 58 行（编号 57）",
+			"note": "稀有转职券",
+			"unlock": {
+				"zh-Hans": "WikiWiki：健身99"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据https://wikiwiki.jp/kairoparknew/apart/06、hobby.txt 第 8 行（编号 7）"
+		},
+		{
+			"id": "job-55",
+			"names": {
+				"zh-Hans": "花匠",
+				"zh-Hant": "花匠",
+				"ja": "植木職人",
+				"en": "Gardener"
+			},
+			"stats": {
+				"income": 84,
+				"level": "Lv10",
+				"research": "L形沙发",
+				"requirements": "头脑 70 · 兴趣 108 · 运动 70 · 人气 70 · 爱好：饲养 ≥ 300 · 学校 等级2以上",
+				"dxGet": "宠物饲养 250"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/jobs.txt 第 59 行（编号 58）",
+			"unlock": {
+				"zh-Hans": "WikiWiki：饲养25"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据https://wikiwiki.jp/kairoparknew/apart/06、hobby.txt 第 9 行（编号 8）"
+		},
+		{
+			"id": "job-56",
+			"names": {
+				"zh-Hans": "护士",
+				"zh-Hant": "護士",
+				"ja": "看護師",
+				"en": "Nurse"
+			},
+			"stats": {
+				"income": 56,
+				"level": "Lv10",
+				"research": "壁灯",
+				"requirements": "头脑 139 · 兴趣 216 · 运动 139 · 人气 139 · 爱好：饲养 ≥ 650 · 学校 等级4以上",
+				"dxGet": "宠物饲养 550"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/jobs.txt 第 60 行（编号 59）",
+			"unlock": {
+				"zh-Hans": "WikiWiki：饲养55"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据https://wikiwiki.jp/kairoparknew/apart/06、hobby.txt 第 9 行（编号 8）"
+		},
+		{
+			"id": "job-57",
+			"names": {
+				"zh-Hans": "投资家",
+				"zh-Hant": "投資家",
+				"ja": "投資家",
+				"en": "Investor"
+			},
+			"stats": {
+				"income": 126,
+				"level": "Lv10",
+				"requirements": "头脑 209 · 兴趣 324 · 运动 209 · 人气 209 · 爱好：饲养 ≥ 900 · 学校 等级6以上",
+				"dxGet": "宠物饲养 990"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/jobs.txt 第 61 行（编号 60）",
+			"note": "稀有转职券",
+			"unlock": {
+				"zh-Hans": "WikiWiki：饲养99"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据https://wikiwiki.jp/kairoparknew/apart/06、hobby.txt 第 9 行（编号 8）"
+		},
+		{
+			"id": "job-58",
+			"names": {
+				"zh-Hans": "侍酒师",
+				"zh-Hant": "侍酒師",
+				"ja": "ソムリエ",
+				"en": "Barista"
+			},
+			"stats": {
+				"income": 59,
+				"level": "Lv10",
+				"research": "红色书桌",
+				"requirements": "头脑 70 · 兴趣 108 · 运动 70 · 人气 70 · 爱好：收集 ≥ 300 · 学校 等级2以上",
+				"dxGet": "收藏 250"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/jobs.txt 第 62 行（编号 61）",
+			"unlock": {
+				"zh-Hans": "WikiWiki：收集25"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据https://wikiwiki.jp/kairoparknew/apart/06、hobby.txt 第 10 行（编号 9）"
+		},
+		{
+			"id": "job-59",
+			"names": {
+				"zh-Hans": "鉴赏师",
+				"zh-Hant": "鑒賞師",
+				"ja": "鑑定士",
+				"en": "Appraiser"
+			},
+			"stats": {
+				"income": 134,
+				"level": "Lv10",
+				"research": "按摩浴池",
+				"requirements": "头脑 139 · 兴趣 216 · 运动 139 · 人气 139 · 爱好：收集 ≥ 650 · 学校 等级4以上",
+				"dxGet": "收藏 550"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/jobs.txt 第 63 行（编号 62）",
+			"unlock": {
+				"zh-Hans": "WikiWiki：收集55"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据https://wikiwiki.jp/kairoparknew/apart/06、hobby.txt 第 10 行（编号 9）"
+		},
+		{
+			"id": "job-60",
+			"names": {
+				"zh-Hans": "石油王",
+				"zh-Hant": "石油王",
+				"ja": "石油王",
+				"en": "Oil Magnate"
+			},
+			"stats": {
+				"income": 287,
+				"level": "Lv10",
+				"requirements": "头脑 209 · 兴趣 286 · 运动 209 · 人气 209 · 爱好：收集 ≥ 900 · 学校 等级4以上",
+				"dxGet": "收藏 990"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/jobs.txt 第 64 行（编号 63）",
+			"note": "稀有转职券",
+			"unlock": {
+				"zh-Hans": "WikiWiki：收集99"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据https://wikiwiki.jp/kairoparknew/apart/06、hobby.txt 第 10 行（编号 9）"
+		},
+		{
+			"id": "job-61",
+			"names": {
+				"zh-Hans": "顾问",
+				"zh-Hant": "顧問",
+				"ja": "コンサルタント",
+				"en": "Consultant"
+			},
+			"stats": {
+				"income": 32,
+				"level": "Lv10",
+				"research": "树篱",
+				"requirements": "头脑 70 · 兴趣 70 · 运动 70 · 人气 108 · 爱好：聊天 ≥ 300 · 学校 等级2以上",
+				"dxGet": "聊天 250"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/jobs.txt 第 65 行（编号 64）",
+			"unlock": {
+				"zh-Hans": "WikiWiki：聊天25"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据https://wikiwiki.jp/kairoparknew/apart/06、hobby.txt 第 11 行（编号 10）"
+		},
+		{
+			"id": "job-62",
+			"names": {
+				"zh-Hans": "落语家",
+				"zh-Hant": "落語家",
+				"ja": "落語家",
+				"en": "Storyteller"
+			},
+			"stats": {
+				"income": 82,
+				"level": "Lv10",
+				"research": "迷你便利店",
+				"requirements": "头脑 139 · 兴趣 139 · 运动 139 · 人气 216 · 爱好：聊天 ≥ 650 · 学校 等级4以上",
+				"dxGet": "聊天 550"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/jobs.txt 第 66 行（编号 65）",
+			"unlock": {
+				"zh-Hans": "WikiWiki：聊天55"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据https://wikiwiki.jp/kairoparknew/apart/06、hobby.txt 第 11 行（编号 10）"
+		},
+		{
+			"id": "job-63",
+			"names": {
+				"zh-Hans": "播音员",
+				"zh-Hant": "播音員",
+				"ja": "アナウンサー",
+				"en": "News Anchor"
+			},
+			"stats": {
+				"income": 187,
+				"level": "Lv10",
+				"requirements": "头脑 209 · 兴趣 209 · 运动 209 · 人气 343 · 爱好：聊天 ≥ 900 · 学校 等级7以上",
+				"dxGet": "聊天 990"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/jobs.txt 第 67 行（编号 66）",
+			"note": "稀有转职券",
+			"unlock": {
+				"zh-Hans": "WikiWiki：聊天99"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据https://wikiwiki.jp/kairoparknew/apart/06、hobby.txt 第 11 行（编号 10）"
+		},
+		{
+			"id": "job-64",
+			"names": {
+				"zh-Hans": "饮食店员",
+				"zh-Hant": "飲食店員",
+				"ja": "飲食店員",
+				"en": "Food Server"
+			},
+			"stats": {
+				"income": 72,
+				"level": "Lv10",
+				"research": "衣柜",
+				"requirements": "头脑 50 · 兴趣 50 · 运动 50 · 人气 88 · 爱好：料理 ≥ 300 · 学校 等级2以上",
+				"dxGet": "烹饪 250"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/jobs.txt 第 68 行（编号 67）",
+			"unlock": {
+				"zh-Hans": "WikiWiki：料理25"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据https://wikiwiki.jp/kairoparknew/apart/06、hobby.txt 第 12 行（编号 11）"
+		},
+		{
+			"id": "job-65",
+			"names": {
+				"zh-Hans": "甜点师",
+				"zh-Hant": "甜點師",
+				"ja": "パティシエ",
+				"en": "Pastry Chef"
+			},
+			"stats": {
+				"income": 134,
+				"level": "Lv10",
+				"requirements": "头脑 139 · 兴趣 139 · 运动 139 · 人气 216 · 爱好：料理 ≥ 650 · 学校 等级4以上",
+				"dxGet": "烹饪 550"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/jobs.txt 第 69 行（编号 68）",
+			"unlock": {
+				"zh-Hans": "WikiWiki：料理55"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据https://wikiwiki.jp/kairoparknew/apart/06、hobby.txt 第 12 行（编号 11）"
+		},
+		{
+			"id": "job-66",
+			"names": {
+				"zh-Hans": "三星主厨",
+				"zh-Hant": "三星主廚",
+				"ja": "3つ星シェフ",
+				"en": "3-Star Chef"
+			},
+			"stats": {
+				"income": 282,
+				"level": "Lv10",
+				"requirements": "头脑 209 · 兴趣 209 · 运动 209 · 人气 324 · 爱好：料理 ≥ 900 · 学校 等级6以上",
+				"dxGet": "烹饪 990"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/jobs.txt 第 70 行（编号 69）",
+			"note": "稀有转职券",
+			"unlock": {
+				"zh-Hans": "WikiWiki：料理99"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据https://wikiwiki.jp/kairoparknew/apart/06、hobby.txt 第 12 行（编号 11）"
+		},
+		{
+			"id": "job-67",
+			"names": {
+				"zh-Hans": "服装店员",
+				"zh-Hant": "服裝店員",
+				"ja": "アパレル店員",
+				"en": "Apparel Clerk"
+			},
+			"stats": {
+				"income": 45,
+				"level": "Lv10",
+				"research": "餐桌",
+				"requirements": "头脑 50 · 兴趣 50 · 运动 50 · 人气 88 · 爱好：时尚 ≥ 300 · 学校 等级2以上",
+				"dxGet": "时尚 250"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/jobs.txt 第 71 行（编号 70）",
+			"unlock": {
+				"zh-Hans": "WikiWiki：时尚25"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据https://wikiwiki.jp/kairoparknew/apart/06、hobby.txt 第 13 行（编号 12）"
+		},
+		{
+			"id": "job-68",
+			"names": {
+				"zh-Hans": "美容师",
+				"zh-Hant": "美容師",
+				"ja": "エステティシャン",
+				"en": "Esthetician"
+			},
+			"stats": {
+				"income": 108,
+				"level": "Lv10",
+				"research": "三角钢琴",
+				"requirements": "头脑 139 · 兴趣 139 · 运动 139 · 人气 216 · 爱好：时尚 ≥ 650 · 学校 等级4以上",
+				"dxGet": "时尚 550"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/jobs.txt 第 72 行（编号 71）",
+			"unlock": {
+				"zh-Hans": "WikiWiki：时尚55"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据https://wikiwiki.jp/kairoparknew/apart/06、hobby.txt 第 13 行（编号 12）"
+		},
+		{
+			"id": "job-69",
+			"names": {
+				"zh-Hans": "美发师",
+				"zh-Hant": "美髮師",
+				"ja": "美容師",
+				"en": "Beautician"
+			},
+			"stats": {
+				"income": 149,
+				"level": "Lv10",
+				"requirements": "头脑 209 · 兴趣 209 · 运动 209 · 人气 286 · 爱好：时尚 ≥ 900 · 学校 等级4以上",
+				"dxGet": "时尚 990"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/jobs.txt 第 73 行（编号 72）",
+			"note": "稀有转职券",
+			"unlock": {
+				"zh-Hans": "WikiWiki：时尚99"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据https://wikiwiki.jp/kairoparknew/apart/06、hobby.txt 第 13 行（编号 12）"
+		},
+		{
+			"id": "job-70",
+			"names": {
+				"zh-Hans": "出租车司机",
+				"zh-Hant": "計程車司機",
+				"ja": "タクシー運転手",
+				"en": "Taxi Driver"
+			},
+			"stats": {
+				"income": 84,
+				"level": "Lv10",
+				"requirements": "头脑 50 · 兴趣 50 · 运动 88 · 人气 50 · 爱好：交通工具 ≥ 300 · 学校 等级2以上",
+				"dxGet": "交通工具 250"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/jobs.txt 第 74 行（编号 73）",
+			"unlock": {
+				"zh-Hans": "WikiWiki：交通工具25"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据https://wikiwiki.jp/kairoparknew/apart/06、hobby.txt 第 14 行（编号 13）"
+		},
+		{
+			"id": "job-71",
+			"names": {
+				"zh-Hans": "骑马选手",
+				"zh-Hant": "騎馬選手",
+				"ja": "ジョッキー",
+				"en": "Jockey"
+			},
+			"stats": {
+				"income": 56,
+				"level": "Lv10",
+				"research": "和风浴室",
+				"requirements": "头脑 139 · 兴趣 139 · 运动 216 · 人气 139 · 爱好：交通工具 ≥ 650 · 学校 等级4以上",
+				"dxGet": "交通工具 550"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/jobs.txt 第 75 行（编号 74）",
+			"unlock": {
+				"zh-Hans": "WikiWiki：交通工具55"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据https://wikiwiki.jp/kairoparknew/apart/06、hobby.txt 第 14 行（编号 13）"
+		},
+		{
+			"id": "job-72",
+			"names": {
+				"zh-Hans": "赛车选手",
+				"zh-Hant": "賽車選手",
+				"ja": "カーレーサー",
+				"en": "Race Car Driver"
+			},
+			"stats": {
+				"income": 282,
+				"level": "Lv10",
+				"requirements": "头脑 209 · 兴趣 209 · 运动 324 · 人气 209 · 爱好：交通工具 ≥ 900 · 学校 等级6以上",
+				"dxGet": "交通工具 990"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/jobs.txt 第 76 行（编号 75）",
+			"note": "稀有转职券",
+			"unlock": {
+				"zh-Hans": "WikiWiki：交通工具99"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据https://wikiwiki.jp/kairoparknew/apart/06、hobby.txt 第 14 行（编号 13）"
+		},
+		{
+			"id": "job-73",
+			"names": {
+				"zh-Hans": "自由职业者",
+				"zh-Hant": "自由職業者",
+				"ja": "フリーター",
+				"en": "Part-Timer"
+			},
+			"stats": {
+				"income": 20,
+				"level": "MAX",
+				"research": "模拟电视"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/jobs.txt 第 1 行（编号 0）",
+			"note": "自由打工者再次落榜不会解锁模拟电视",
+			"unlock": {
+				"zh-Hans": "求职者未通过就业考试"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据https://wikiwiki.jp/kairoparknew/apart/06"
+		},
+		{
+			"id": "job-74",
+			"names": {
+				"zh-Hans": "家庭主妇／主夫",
+				"ja": "主婦/主夫"
+			},
+			"stats": {
+				"income": 0
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/apart/06",
+			"note": "与其他房间的住户结婚时也适用",
+			"unlock": {
+				"zh-Hans": "结婚对象"
+			}
+		},
+		{
+			"id": "job-75",
+			"names": {
+				"zh-Hans": "退休人员",
+				"zh-Hant": "退休人員",
+				"ja": "年金生活",
+				"en": "Retiree"
+			},
+			"stats": {
+				"income": 25,
+				"level": "MAX",
+				"research": "雅致床"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/jobs.txt 第 10 行（编号 9）",
+			"note": "3年后搬走",
+			"unlock": {
+				"zh-Hans": "户主就业满7年（含自由打工者）"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据https://wikiwiki.jp/kairoparknew/apart/06"
+		}
+	]
+}

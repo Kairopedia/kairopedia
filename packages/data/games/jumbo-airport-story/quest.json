@@ -1,0 +1,2358 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "jumbo-airport-story",
+	"type": "quest",
+	"label": "机场委托与奖励",
+	"highlights": [
+		"cost",
+		"hours"
+	],
+	"columns": {
+		"cost": {
+			"label": "费用（推测）"
+		},
+		"hours": {
+			"label": "耗时（小时，推测）"
+		},
+		"people": {
+			"label": "相关人物"
+		},
+		"goal": {
+			"label": "目标"
+		},
+		"reward": {
+			"label": "奖励与成功效果"
+		},
+		"extra": {
+			"label": "其他条件与数值（推测）"
+		},
+		"baseCity": {
+			"label": "航司所在城市"
+		},
+		"aircraft": {
+			"label": "航司机型"
+		}
+	},
+	"items": [
+		{
+			"id": "quest-q2",
+			"names": {
+				"zh-Hans": "机场宣传",
+				"zh-Hant": "宣傳機場",
+				"ja": "空港の宣伝",
+				"en": "Airport Promotion"
+			},
+			"category": "投资",
+			"stats": {
+				"cost": "15,000",
+				"hours": "12",
+				"reward": "开始宣传活动"
+			},
+			"unlock": {
+				"zh-Hans": "新游戏开始时即可使用"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 2 行（编号 2）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 evtmsgs.txt 第 9 行（编号 7）"
+		},
+		{
+			"id": "quest-q3",
+			"names": {
+				"zh-Hans": "旅行推广",
+				"zh-Hant": "旅遊優惠活動",
+				"ja": "トラベルキャンペーン",
+				"en": "Travel Deal"
+			},
+			"category": "品质",
+			"stats": {
+				"goal": "人气高于 24 的设施",
+				"reward": "资金 ×50,000",
+				"extra": "委托人 市长"
+			},
+			"unlock": {
+				"zh-Hans": "新游戏开始时即可使用"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 3 行（编号 3）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "quest-q7",
+			"names": {
+				"zh-Hans": "旅行推广",
+				"zh-Hant": "旅遊優惠活動"
+			},
+			"category": "品质",
+			"stats": {
+				"goal": "人气高于 35 的设施",
+				"reward": "资金 ×70,000",
+				"extra": "出现前的等待（推测） 200 · 委托人 市长"
+			},
+			"unlock": {
+				"zh-Hans": "第1年10月14:00以后时出现该委托"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 4 行（编号 7）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "quest-q17",
+			"names": {
+				"zh-Hans": "旅行推广",
+				"zh-Hant": "旅遊優惠活動"
+			},
+			"category": "品质",
+			"stats": {
+				"goal": "人气高于 50 的设施",
+				"reward": "资金 ×100,000",
+				"extra": "出现前的等待（推测） 200 · 委托人 市长"
+			},
+			"unlock": {
+				"zh-Hans": "第2年7月14:00以后时出现该委托"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 5 行（编号 17）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "quest-q16",
+			"names": {
+				"zh-Hans": "购买飞行模拟器",
+				"zh-Hant": "購買飛行模擬器",
+				"ja": "フライトシミュの購入",
+				"en": "Buy Flight Simulator"
+			},
+			"category": "投资",
+			"stats": {
+				"cost": "50,000",
+				"hours": "12",
+				"reward": "解锁设施：飞行模拟器"
+			},
+			"unlock": {
+				"zh-Hans": "第1年9月14:00以后时出现该委托；新游戏开始时即可使用"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 6 行（编号 16）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "quest-q18",
+			"names": {
+				"zh-Hans": "购买足浴",
+				"zh-Hant": "購買足浴池",
+				"ja": "足湯の購入",
+				"en": "Buy Footbath"
+			},
+			"category": "投资",
+			"stats": {
+				"cost": "50,000",
+				"hours": "12",
+				"reward": "解锁设施：足浴"
+			},
+			"unlock": {
+				"zh-Hans": "第2年6月14:00以后时出现该委托"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 7 行（编号 18）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "quest-q19",
+			"names": {
+				"zh-Hans": "引进按摩椅",
+				"zh-Hant": "引進按摩椅",
+				"ja": "マッサージチェアの導入",
+				"en": "Get Massage Chair"
+			},
+			"category": "投资",
+			"stats": {
+				"cost": "50,000",
+				"hours": "12",
+				"reward": "解锁设施：按摩椅",
+				"extra": "委托人 普通职员"
+			},
+			"unlock": {
+				"zh-Hans": "第1年12月14:00以后时出现该委托"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 8 行（编号 19）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "quest-q6",
+			"names": {
+				"zh-Hans": "开通国际航线",
+				"zh-Hant": "開通國際航線",
+				"ja": "国際路線の開通",
+				"en": "Open Int'l Route"
+			},
+			"category": "投资",
+			"stats": {
+				"cost": "150,000",
+				"hours": "12",
+				"reward": "城市开放：大函；城市开放：函中；航空公司加入：阿细亚那航空；礼物：100,000资金",
+				"baseCity": "大函",
+				"aircraft": "崔斯坦"
+			},
+			"unlock": {
+				"zh-Hans": "剧情事件：与都东、南岛、北海的友谊度均达到100%，不要求神西达到100%"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 9 行（编号 6） ； https://wikiwiki.jp/kairoparknew/airport/08",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 events.txt 第 93 行（编号 202）、airlines.txt 第 8 行（编号 6）、city.txt 第 7 行（编号 5）、airplanes.txt 第 5 行（编号 3）、evtmsgs.txt 第 11 行（编号 9）"
+		},
+		{
+			"id": "quest-q8",
+			"names": {
+				"zh-Hans": "举办展览会",
+				"zh-Hant": "舉辦展覽",
+				"ja": "フェアの開催",
+				"en": "Hold Fair"
+			},
+			"category": "投资",
+			"stats": {
+				"reward": "举办展览会，重点招揽选定的客群。"
+			},
+			"unlock": {
+				"zh-Hans": "展览会槽蓄满后可举办。时间经过、建造设施和摆放植物都会增加进度。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 10 行（编号 8）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 manual.txt 第 2 行（关于展览会）"
+		},
+		{
+			"id": "quest-q10",
+			"names": {
+				"zh-Hans": "修学旅行",
+				"zh-Hant": "校外教學",
+				"ja": "修学旅行",
+				"en": "School Trip"
+			},
+			"category": "旅行团",
+			"stats": {
+				"people": "修学旅行",
+				"reward": "礼物：土地产权证"
+			},
+			"unlock": {
+				"zh-Hans": "飞机达到1架以上且机场人气达到100以上时出现该委托"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 11 行（编号 10）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 tour.txt 第 2 行（编号 0）"
+		},
+		{
+			"id": "quest-q11",
+			"names": {
+				"zh-Hans": "黄昏旅",
+				"zh-Hant": "銀髮族之旅",
+				"ja": "シニア旅",
+				"en": "Senior Trip"
+			},
+			"category": "旅行团",
+			"stats": {
+				"people": "老年会",
+				"reward": "解锁设施：诊所"
+			},
+			"unlock": {
+				"zh-Hans": "飞机达到1架以上且机场人气达到140以上时出现该委托"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 12 行（编号 11）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 tour.txt 第 3 行（编号 1）"
+		},
+		{
+			"id": "quest-q12",
+			"names": {
+				"zh-Hans": "女生旅",
+				"zh-Hant": "閨蜜旅行團",
+				"ja": "女子旅",
+				"en": "Girls-Only Trip"
+			},
+			"category": "旅行团",
+			"stats": {
+				"people": "女生旅",
+				"reward": "解锁设施：美容沙龙"
+			},
+			"unlock": {
+				"zh-Hans": "飞机达到1架以上且机场人气达到180以上时出现该委托"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 13 行（编号 12）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 tour.txt 第 4 行（编号 2）"
+		},
+		{
+			"id": "quest-q13",
+			"names": {
+				"zh-Hans": "葡萄庄园游",
+				"zh-Hant": "葡萄園巡遊",
+				"ja": "ワイナリー巡り",
+				"en": "Vineyard Tour"
+			},
+			"category": "旅行团",
+			"stats": {
+				"people": "葡萄庄园游",
+				"reward": "解锁设施：娱乐饮品店"
+			},
+			"unlock": {
+				"zh-Hans": "飞机达到1架以上且机场人气达到230以上时出现该委托"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 14 行（编号 13）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 tour.txt 第 5 行（编号 3）"
+		},
+		{
+			"id": "quest-q14",
+			"names": {
+				"zh-Hans": "研修旅行",
+				"zh-Hant": "研習旅行",
+				"ja": "研修旅行",
+				"en": "Training Trip"
+			},
+			"category": "旅行团",
+			"stats": {
+				"people": "研修旅行",
+				"reward": "礼物：土地产权证"
+			},
+			"unlock": {
+				"zh-Hans": "飞机达到1架以上且机场人气达到290以上时出现该委托"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 15 行（编号 14）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 tour.txt 第 6 行（编号 4）"
+		},
+		{
+			"id": "quest-q15",
+			"names": {
+				"zh-Hans": "海外视察团",
+				"zh-Hant": "國外視察團",
+				"ja": "海外視察団",
+				"en": "Overseas Tour Group"
+			},
+			"category": "旅行团",
+			"stats": {
+				"people": "海外视察团",
+				"reward": "解锁设施：模拟高尔夫"
+			},
+			"unlock": {
+				"zh-Hans": "飞机达到1架以上且机场人气达到370以上时出现该委托"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 16 行（编号 15）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 tour.txt 第 7 行（编号 5）"
+		},
+		{
+			"id": "quest-q20",
+			"names": {
+				"zh-Hans": "神西市长的视察",
+				"zh-Hant": "神西市長視察",
+				"ja": "神西市長の視察",
+				"en": "Visit From the Mayor of Westopolis"
+			},
+			"category": "邀请",
+			"stats": {
+				"people": "神西市长",
+				"reward": "城市开放：神西",
+				"extra": "飞机 直升机"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 17 行（编号 20）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "quest-q21",
+			"names": {
+				"zh-Hans": "北海市长的视察",
+				"zh-Hant": "北海市長視察",
+				"ja": "北海市長の視察",
+				"en": "Visit From the Mayor of Northersea"
+			},
+			"category": "邀请",
+			"stats": {
+				"people": "北海市长",
+				"reward": "城市开放：北海",
+				"extra": "飞机 直升机"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 18 行（编号 21）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "quest-q22",
+			"names": {
+				"zh-Hans": "隐藏委托22",
+				"zh-Hant": "隱藏委託22"
+			},
+			"category": "邀请",
+			"stats": {
+				"people": "大函市长",
+				"reward": "城市开放：大函",
+				"extra": "飞机 直升机"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 19 行（编号 22）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "quest-q24",
+			"names": {
+				"zh-Hans": "雪域市长的视察",
+				"zh-Hant": "斯諾蘭市長視察",
+				"ja": "スノーランド市長の視察",
+				"en": "Visit From the Mayor of Snowland"
+			},
+			"category": "邀请",
+			"stats": {
+				"people": "雪域市长",
+				"reward": "城市开放：雪域",
+				"extra": "飞机 直升机"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 20 行（编号 24）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "quest-q25",
+			"names": {
+				"zh-Hans": "德意奇市长的视察",
+				"zh-Hant": "德意吱市長視察",
+				"ja": "ドイッチュ市長の視察",
+				"en": "Visit From the Mayor of Jermandy"
+			},
+			"category": "邀请",
+			"stats": {
+				"people": "德意奇市长",
+				"reward": "城市开放：德意奇",
+				"extra": "飞机 直升机"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 21 行（编号 25）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "quest-q26",
+			"names": {
+				"zh-Hans": "及埃市长的视察",
+				"zh-Hant": "及埃市長視察",
+				"ja": "エプジト市長の視察",
+				"en": "Visit From the Mayor of Epgyt"
+			},
+			"category": "邀请",
+			"stats": {
+				"people": "及埃市长",
+				"reward": "城市开放：及埃",
+				"extra": "飞机 直升机"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 22 行（编号 26）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "quest-q27",
+			"names": {
+				"zh-Hans": "巴黎安尼市长的视察",
+				"zh-Hant": "巴里尼市長視察",
+				"ja": "パリエンヌ市長の視察",
+				"en": "Visit From the Mayor of Paristance"
+			},
+			"category": "邀请",
+			"stats": {
+				"people": "巴黎安尼市长",
+				"reward": "城市开放：巴黎安尼",
+				"extra": "飞机 直升机"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 23 行（编号 27）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "quest-q28",
+			"names": {
+				"zh-Hans": "威夷夏王国市长的视察",
+				"zh-Hant": "威夷夏王國市長視察",
+				"ja": "ワイハ王国市長の視察",
+				"en": "Visit From the Mayor of Waiiha Kingdom"
+			},
+			"category": "邀请",
+			"stats": {
+				"people": "威夷夏王国市长",
+				"reward": "城市开放：威夷夏王国",
+				"extra": "飞机 直升机"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 24 行（编号 28）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "quest-q29",
+			"names": {
+				"zh-Hans": "梅利坚市长的视察",
+				"zh-Hant": "麻美利加市長視察",
+				"ja": "マメーリカ市長の視察",
+				"en": "Visit From the Mayor of Merica"
+			},
+			"category": "邀请",
+			"stats": {
+				"people": "梅利坚市长",
+				"reward": "城市开放：梅利坚",
+				"extra": "飞机 直升机"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 25 行（编号 29）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "quest-q1",
+			"names": {
+				"zh-Hans": "招待航空工程师",
+				"zh-Hant": "招待航空工程師",
+				"ja": "航空エンジニアの招待",
+				"en": "Invite a Flight Engineer"
+			},
+			"category": "邀请",
+			"stats": {
+				"people": "航空工程师",
+				"reward": "礼物：设计图：轻羽",
+				"extra": "飞机 直升机"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 26 行（编号 1）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "quest-q5",
+			"names": {
+				"zh-Hans": "招待高级工程师",
+				"zh-Hant": "招待高階工程師",
+				"ja": "上級エンジニアの招待",
+				"en": "Invite a Highly Skilled Engineer"
+			},
+			"category": "邀请",
+			"stats": {
+				"people": "高级工程师",
+				"extra": "飞机 直升机"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 27 行（编号 5）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "quest-q9",
+			"names": {
+				"zh-Hans": "招待白领朋友",
+				"zh-Hant": "招待OL朋友們",
+				"ja": "OLフレンズの招待",
+				"en": "Invite Office Buddies"
+			},
+			"category": "邀请",
+			"stats": {
+				"people": "白领朋友",
+				"reward": "高级钢笔 ×1；开始销售：高级钢笔",
+				"extra": "飞机 直升机 · 委托人 白领朋友"
+			},
+			"unlock": {
+				"zh-Hans": "第1年8月12:00以后时出现该委托"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 28 行（编号 9）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "quest-q30",
+			"names": {
+				"zh-Hans": "招待地产大亨",
+				"zh-Hant": "招待不動產王",
+				"ja": "不動産王の招待",
+				"en": "Invite a Real Estate Magnate"
+			},
+			"category": "邀请",
+			"stats": {
+				"people": "地产大亨",
+				"reward": "礼物：土地产权证",
+				"extra": "飞机 直升机"
+			},
+			"unlock": {
+				"zh-Hans": "第2年4月12:00以后时出现该委托"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 29 行（编号 30）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "quest-q32",
+			"names": {
+				"zh-Hans": "招待寿司师傅",
+				"zh-Hant": "招待壽司師傅",
+				"ja": "寿司職人の招待",
+				"en": "Invite a Sushi Chef"
+			},
+			"category": "邀请",
+			"stats": {
+				"people": "寿司师傅",
+				"reward": "解锁设施：寿司店",
+				"extra": "飞机 直升机"
+			},
+			"unlock": {
+				"zh-Hans": "垂钓者的粉丝达到60人以上时出现该委托"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 30 行（编号 32）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "quest-q33",
+			"names": {
+				"zh-Hans": "招待美发师",
+				"zh-Hant": "招待美容師",
+				"ja": "美容師の招待",
+				"en": "Invite a Beautician"
+			},
+			"category": "邀请",
+			"stats": {
+				"people": "美发师",
+				"reward": "解锁设施：理发店",
+				"extra": "飞机 直升机"
+			},
+			"unlock": {
+				"zh-Hans": "第4年4月9:00以后时出现该委托"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 31 行（编号 33）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "quest-q34",
+			"names": {
+				"zh-Hans": "招待糕点师",
+				"zh-Hant": "招待甜點師",
+				"ja": "パティシエの招待",
+				"en": "Invite a Pastry Chef"
+			},
+			"category": "邀请",
+			"stats": {
+				"people": "糕点师",
+				"reward": "解锁设施：甜品店",
+				"extra": "飞机 直升机"
+			},
+			"unlock": {
+				"zh-Hans": "陶艺家的粉丝达到60人以上时出现该委托"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 32 行（编号 34）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "quest-q35",
+			"names": {
+				"zh-Hans": "招待影评家",
+				"zh-Hant": "招待影評家",
+				"ja": "映画評論家の招待",
+				"en": "Invite a Film Critic"
+			},
+			"category": "邀请",
+			"stats": {
+				"people": "影评家",
+				"reward": "解锁设施：迷你影院",
+				"extra": "飞机 直升机"
+			},
+			"unlock": {
+				"zh-Hans": "第6年4月9:00以后时出现该委托"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 33 行（编号 35）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "quest-q36",
+			"names": {
+				"zh-Hans": "招待三星主厨",
+				"zh-Hant": "招待三星主廚",
+				"ja": "三ツ星シェフの招待",
+				"en": "Invite a 3-Star Chef"
+			},
+			"category": "邀请",
+			"stats": {
+				"people": "三星主厨",
+				"reward": "解锁设施：餐厅",
+				"extra": "飞机 直升机"
+			},
+			"unlock": {
+				"zh-Hans": "厨师的粉丝达到60人以上时出现该委托"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 34 行（编号 36）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "quest-q37",
+			"names": {
+				"zh-Hans": "招待浴场技师",
+				"zh-Hant": "招待澡堂技師",
+				"ja": "浴場技師の招待",
+				"en": "Invite a Bathhouse Technician"
+			},
+			"category": "邀请",
+			"stats": {
+				"people": "浴场技师",
+				"reward": "解锁设施：温泉",
+				"extra": "飞机 直升机"
+			},
+			"unlock": {
+				"zh-Hans": "第8年4月9:00以后时出现该委托"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 35 行（编号 37）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "quest-q180",
+			"names": {
+				"zh-Hans": "招待开罗君",
+				"zh-Hant": "招待Kairobot",
+				"ja": "カイロくんの招待",
+				"en": "Invite Kairobot"
+			},
+			"category": "邀请",
+			"stats": {
+				"people": "开罗君（No.168）",
+				"reward": "城市开放：开罗岛；航空公司加入：开罗航空",
+				"extra": "飞机 直升机 · 委托人 开罗君（No.168）",
+				"baseCity": "开罗岛",
+				"aircraft": "巨型机"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 36 行（编号 180）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 airlines.txt 第 19 行（编号 17）"
+		},
+		{
+			"id": "quest-q50",
+			"names": {
+				"zh-Hans": "资助路费",
+				"zh-Hant": "資助旅費",
+				"ja": "渡航費の援助",
+				"en": "Travel Cost Support"
+			},
+			"category": "投资",
+			"stats": {
+				"hours": "24",
+				"reward": "新的顾客群体：背包客",
+				"extra": "委托人 普通职员"
+			},
+			"unlock": {
+				"zh-Hans": "普通职员的粉丝达到30人以上时出现该委托"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 37 行（编号 50）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "quest-q51",
+			"names": {
+				"zh-Hans": "本金融资",
+				"zh-Hant": "金融借貸",
+				"ja": "賭け金の融資",
+				"en": "Money Loan"
+			},
+			"category": "投资",
+			"stats": {
+				"hours": "24",
+				"reward": "新的顾客群体：投机者",
+				"extra": "委托人 背包客"
+			},
+			"unlock": {
+				"zh-Hans": "背包客的粉丝达到30人以上时出现该委托"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 38 行（编号 51）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "quest-q53",
+			"names": {
+				"zh-Hans": "克服恐惧",
+				"zh-Hant": "克服心理障礙",
+				"ja": "苦手意識の克服",
+				"en": "Conquering Fear"
+			},
+			"category": "投资",
+			"stats": {
+				"hours": "24",
+				"reward": "新的顾客群体：课长",
+				"extra": "委托人 普通职员"
+			},
+			"unlock": {
+				"zh-Hans": "普通职员的粉丝达到10人以上时出现该委托"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 39 行（编号 53）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "quest-q58",
+			"names": {
+				"zh-Hans": "丛林分公司",
+				"zh-Hant": "叢林分部",
+				"ja": "ジャングル支部",
+				"en": "Jungle Branch"
+			},
+			"category": "投资",
+			"stats": {
+				"hours": "24",
+				"reward": "新的顾客群体：探险家",
+				"extra": "委托人 课长"
+			},
+			"unlock": {
+				"zh-Hans": "课长的粉丝达到30人以上时出现该委托"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 40 行（编号 58）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "quest-q55",
+			"names": {
+				"zh-Hans": "开采黄金",
+				"zh-Hant": "開採黃金",
+				"ja": "黄金の採掘",
+				"en": "Gold Mining"
+			},
+			"category": "投资",
+			"stats": {
+				"hours": "24",
+				"reward": "新的顾客群体：会长",
+				"extra": "委托人 探险家"
+			},
+			"unlock": {
+				"zh-Hans": "探险家的粉丝达到60人以上时出现该委托"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 41 行（编号 55）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "quest-q56",
+			"names": {
+				"zh-Hans": "陶罐创作之路",
+				"zh-Hant": "製壺之道",
+				"ja": "壺作りの道",
+				"en": "Pottering Around"
+			},
+			"category": "投资",
+			"stats": {
+				"hours": "24",
+				"reward": "新的顾客群体：陶艺家",
+				"extra": "委托人 散步老人"
+			},
+			"unlock": {
+				"zh-Hans": "散步老人的粉丝达到30人以上时出现该委托"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 42 行（编号 56）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "quest-q60",
+			"names": {
+				"zh-Hans": "志愿者活动",
+				"zh-Hant": "志工活動",
+				"ja": "ボランティア活動",
+				"en": "Volunteering"
+			},
+			"category": "投资",
+			"stats": {
+				"hours": "24",
+				"reward": "新的顾客群体：志愿者",
+				"extra": "委托人 女大学生"
+			},
+			"unlock": {
+				"zh-Hans": "女大学生的粉丝达到40人以上时出现该委托"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 43 行（编号 60）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "quest-q62",
+			"names": {
+				"zh-Hans": "资助出版费",
+				"zh-Hant": "資助出版費",
+				"ja": "出版費用の援助",
+				"en": "Publishing Cost Support"
+			},
+			"category": "投资",
+			"stats": {
+				"hours": "24",
+				"reward": "新的顾客群体：自由撰稿人",
+				"extra": "委托人 志愿者"
+			},
+			"unlock": {
+				"zh-Hans": "志愿者的粉丝达到30人以上时出现该委托"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 44 行（编号 62）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "quest-q61",
+			"names": {
+				"zh-Hans": "毕业旅行",
+				"zh-Hant": "畢業旅行",
+				"ja": "卒業旅行",
+				"en": "Graduation Party"
+			},
+			"category": "投资",
+			"stats": {
+				"hours": "24",
+				"reward": "新的顾客群体：姐妹团",
+				"extra": "委托人 女大学生"
+			},
+			"unlock": {
+				"zh-Hans": "女大学生的粉丝达到80人以上时出现该委托"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 45 行（编号 61）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "quest-q64",
+			"names": {
+				"zh-Hans": "购买文字处理机",
+				"zh-Hant": "購買文書處理器",
+				"ja": "ワープロの購入",
+				"en": "Purchase Translation Software"
+			},
+			"category": "投资",
+			"stats": {
+				"hours": "24",
+				"reward": "新的顾客群体：翻译家",
+				"extra": "委托人 翻译家"
+			},
+			"unlock": {
+				"zh-Hans": "主妇的粉丝达到30人以上时出现该委托"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 46 行（编号 64）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "quest-q65",
+			"names": {
+				"zh-Hans": "与海关交涉",
+				"zh-Hant": "與海關談判",
+				"ja": "税関との交渉",
+				"en": "Negotiating with Customs"
+			},
+			"category": "投资",
+			"stats": {
+				"hours": "24",
+				"reward": "新的顾客群体：小提琴家",
+				"extra": "委托人 翻译家"
+			},
+			"unlock": {
+				"zh-Hans": "翻译家的粉丝达到30人以上时出现该委托"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 47 行（编号 65）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "quest-q66",
+			"names": {
+				"zh-Hans": "孙子的请求",
+				"zh-Hant": "孫子的請求",
+				"ja": "孫のお願い",
+				"en": "Grandkid's Request"
+			},
+			"category": "投资",
+			"stats": {
+				"hours": "24",
+				"reward": "新的顾客群体：园艺家",
+				"extra": "委托人 女大学生"
+			},
+			"unlock": {
+				"zh-Hans": "女大学生的粉丝达到20人以上时出现该委托"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 48 行（编号 66）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "quest-q68",
+			"names": {
+				"zh-Hans": "介绍老师",
+				"zh-Hant": "介紹老師",
+				"ja": "先生の紹介",
+				"en": "Find a Teacher"
+			},
+			"category": "投资",
+			"stats": {
+				"hours": "24",
+				"reward": "新的顾客群体：花道老师",
+				"extra": "委托人 园艺家"
+			},
+			"unlock": {
+				"zh-Hans": "园艺家的粉丝达到30人以上时出现该委托"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 49 行（编号 68）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "quest-q59",
+			"names": {
+				"zh-Hans": "参加选举",
+				"zh-Hant": "登記參選",
+				"ja": "選挙へ出馬",
+				"en": "Election Campaign"
+			},
+			"category": "投资",
+			"stats": {
+				"hours": "24",
+				"reward": "新的顾客群体：政治家",
+				"extra": "委托人 会长"
+			},
+			"unlock": {
+				"zh-Hans": "会长的粉丝达到30人以上时出现该委托"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 50 行（编号 59）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "quest-q94",
+			"names": {
+				"zh-Hans": "告白行动",
+				"zh-Hant": "告白大作戰",
+				"ja": "告白大作戦",
+				"en": "Operation: Love Confession"
+			},
+			"category": "投资",
+			"stats": {
+				"hours": "24",
+				"reward": "新的顾客群体：年轻恋人",
+				"extra": "委托人 大学生"
+			},
+			"unlock": {
+				"zh-Hans": "第2年5月10:00以后时出现该委托"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 51 行（编号 94）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "quest-q95",
+			"names": {
+				"zh-Hans": "求婚行动",
+				"zh-Hant": "求婚大作戰",
+				"ja": "プロポーズ大作戦",
+				"en": "Operation: Marriage Proposal"
+			},
+			"category": "投资",
+			"stats": {
+				"hours": "24",
+				"reward": "新的顾客群体：年轻家族",
+				"extra": "委托人 男友"
+			},
+			"unlock": {
+				"zh-Hans": "年轻恋人的粉丝达到30人以上时出现该委托"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 52 行（编号 95）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "quest-q96",
+			"names": {
+				"zh-Hans": "玫瑰花束",
+				"zh-Hant": "玫瑰花束",
+				"ja": "バラの花束",
+				"en": "A Bouquet of Roses"
+			},
+			"category": "投资",
+			"stats": {
+				"hours": "24",
+				"reward": "新的顾客群体：老夫妇",
+				"extra": "委托人 散步老人"
+			},
+			"unlock": {
+				"zh-Hans": "散步老人的粉丝达到60人以上且园艺家的粉丝达到60人以上时出现该委托"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 53 行（编号 96）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "quest-q97",
+			"names": {
+				"zh-Hans": "资助出差费",
+				"zh-Hant": "資助出差費",
+				"ja": "出張費の援助",
+				"en": "Business Trip Cost Support"
+			},
+			"category": "投资",
+			"stats": {
+				"hours": "24",
+				"reward": "新的顾客群体：出差职员",
+				"extra": "委托人 普通职员"
+			},
+			"unlock": {
+				"zh-Hans": "普通职员的粉丝达到60人以上且课长的粉丝达到60人以上时出现该委托"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 54 行（编号 97）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "quest-q70",
+			"names": {
+				"zh-Hans": "编程学校",
+				"zh-Hant": "程式語言學校",
+				"ja": "プログラミングスクール",
+				"en": "Programming School"
+			},
+			"category": "投资",
+			"stats": {
+				"hours": "24",
+				"reward": "新的顾客群体：程序员",
+				"extra": "委托人 自由职业者"
+			},
+			"unlock": {
+				"zh-Hans": "自由职业者的粉丝达到30人以上时出现该委托"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 55 行（编号 70）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "quest-q71",
+			"names": {
+				"zh-Hans": "进军演艺圈",
+				"zh-Hant": "演藝圈出道",
+				"ja": "芸能界デビュー",
+				"en": "My Big Break"
+			},
+			"category": "投资",
+			"stats": {
+				"hours": "24",
+				"reward": "新的顾客群体：女演员",
+				"extra": "委托人 女白领"
+			},
+			"unlock": {
+				"zh-Hans": "女白领的粉丝达到30人以上时出现该委托"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 56 行（编号 71）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "quest-q72",
+			"names": {
+				"zh-Hans": "摆宴",
+				"zh-Hant": "揮金如土",
+				"ja": "お大尽",
+				"en": "Hey Big Spender"
+			},
+			"category": "投资",
+			"stats": {
+				"hours": "24",
+				"reward": "新的顾客群体：舞伎",
+				"extra": "委托人 商人"
+			},
+			"unlock": {
+				"zh-Hans": "商人的粉丝达到30人以上时出现该委托"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 57 行（编号 72）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "quest-q73",
+			"names": {
+				"zh-Hans": "缝补服装",
+				"zh-Hant": "修繕服裝",
+				"ja": "衣装の修繕",
+				"en": "Costume Repair"
+			},
+			"category": "投资",
+			"stats": {
+				"hours": "24",
+				"reward": "新的顾客群体：喜剧演员",
+				"extra": "委托人 服装业者"
+			},
+			"unlock": {
+				"zh-Hans": "服装业者的粉丝达到30人以上时出现该委托"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 58 行（编号 73）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "quest-q74",
+			"names": {
+				"zh-Hans": "寻求什锦锅",
+				"zh-Hant": "尋求相撲鍋",
+				"ja": "ちゃんこ鍋を求めて",
+				"en": "Sumo Stew, Please"
+			},
+			"category": "投资",
+			"stats": {
+				"hours": "24",
+				"reward": "新的顾客群体：相扑选手",
+				"extra": "委托人 樵夫"
+			},
+			"unlock": {
+				"zh-Hans": "樵夫的粉丝达到30人以上时出现该委托"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 59 行（编号 74）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "quest-q75",
+			"names": {
+				"zh-Hans": "购买渔船",
+				"zh-Hant": "購買漁船",
+				"ja": "漁船の購入",
+				"en": "Buy a Fishing Boat"
+			},
+			"category": "投资",
+			"stats": {
+				"hours": "24",
+				"reward": "新的顾客群体：女老板",
+				"extra": "委托人 垂钓者"
+			},
+			"unlock": {
+				"zh-Hans": "垂钓者的粉丝达到30人以上时出现该委托"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 60 行（编号 75）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "quest-q76",
+			"names": {
+				"zh-Hans": "改善晕船",
+				"zh-Hant": "改善暈船問題",
+				"ja": "船酔いの改善",
+				"en": "Sick of Seasickness"
+			},
+			"category": "投资",
+			"stats": {
+				"hours": "24",
+				"reward": "新的顾客群体：水手",
+				"extra": "委托人 登山家"
+			},
+			"unlock": {
+				"zh-Hans": "登山家的粉丝达到30人以上时出现该委托"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 61 行（编号 76）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "quest-q77",
+			"names": {
+				"zh-Hans": "漫画出道",
+				"zh-Hant": "成為漫畫家",
+				"ja": "漫画デビュー",
+				"en": "Comic Artist Debut"
+			},
+			"category": "投资",
+			"stats": {
+				"hours": "24",
+				"reward": "新的顾客群体：漫画家",
+				"extra": "委托人 摄影家"
+			},
+			"unlock": {
+				"zh-Hans": "摄影家的粉丝达到30人以上时出现该委托"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 62 行（编号 77）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "quest-q78",
+			"names": {
+				"zh-Hans": "改行当职业玩家",
+				"zh-Hant": "轉職為電競選手",
+				"ja": "プロゲーマーへの転職",
+				"en": "Going Pro Gamer"
+			},
+			"category": "投资",
+			"stats": {
+				"hours": "24",
+				"reward": "新的顾客群体：职业玩家",
+				"extra": "委托人 跆拳道手"
+			},
+			"unlock": {
+				"zh-Hans": "跆拳道手的粉丝达到30人以上时出现该委托"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 63 行（编号 78）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "quest-q79",
+			"names": {
+				"zh-Hans": "筹备化妆工具",
+				"zh-Hant": "準備化妝用具",
+				"ja": "メイク道具の手配",
+				"en": "Make Way for Makeup"
+			},
+			"category": "投资",
+			"stats": {
+				"hours": "24",
+				"reward": "新的顾客群体：偶像",
+				"extra": "委托人 化妆品柜台导购（No.117）"
+			},
+			"unlock": {
+				"zh-Hans": "化妆品柜台导购（No.117）的粉丝达到30人以上时出现该委托"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 64 行（编号 79）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "quest-q80",
+			"names": {
+				"zh-Hans": "挑战影视业",
+				"zh-Hant": "挑戰演電影",
+				"ja": "映画へ挑戦",
+				"en": "Move It for the Movies"
+			},
+			"category": "投资",
+			"stats": {
+				"hours": "24",
+				"reward": "新的顾客群体：动作明星",
+				"extra": "委托人 面点师"
+			},
+			"unlock": {
+				"zh-Hans": "面点师的粉丝达到30人以上时出现该委托"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 65 行（编号 80）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "quest-q81",
+			"names": {
+				"zh-Hans": "团购折扣",
+				"zh-Hant": "大量購買折扣",
+				"ja": "大量購入割引",
+				"en": "Bulk-Buy Discount"
+			},
+			"category": "投资",
+			"stats": {
+				"hours": "24",
+				"reward": "新的顾客群体：旅游代购",
+				"extra": "委托人 美容师（No.121）"
+			},
+			"unlock": {
+				"zh-Hans": "美容师（No.121）的粉丝达到30人以上时出现该委托"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 66 行（编号 81）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "quest-q82",
+			"names": {
+				"zh-Hans": "音乐会门票",
+				"zh-Hant": "音樂會門票",
+				"ja": "演奏会チケット",
+				"en": "Concert Tickets"
+			},
+			"category": "投资",
+			"stats": {
+				"hours": "24",
+				"reward": "新的顾客群体：钢琴家",
+				"extra": "委托人 猎人"
+			},
+			"unlock": {
+				"zh-Hans": "猎人的粉丝达到30人以上时出现该委托"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 67 行（编号 82）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "quest-q83",
+			"names": {
+				"zh-Hans": "参加芭蕾舞团",
+				"zh-Hant": "加入芭蕾舞團",
+				"ja": "バレエ団へ",
+				"en": "Ballet Backer"
+			},
+			"category": "投资",
+			"stats": {
+				"hours": "24",
+				"reward": "新的顾客群体：芭蕾舞者",
+				"extra": "委托人 滑雪选手"
+			},
+			"unlock": {
+				"zh-Hans": "滑雪选手的粉丝达到30人以上时出现该委托"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 68 行（编号 83）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "quest-q84",
+			"names": {
+				"zh-Hans": "成立赛车队",
+				"zh-Hant": "籌組賽車隊",
+				"ja": "レーシングチームの設立",
+				"en": "Racing Team Startup"
+			},
+			"category": "投资",
+			"stats": {
+				"hours": "24",
+				"reward": "新的顾客群体：F1赛车手",
+				"extra": "委托人 画家"
+			},
+			"unlock": {
+				"zh-Hans": "画家的粉丝达到30人以上时出现该委托"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 69 行（编号 84）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "quest-q85",
+			"names": {
+				"zh-Hans": "建造天文台",
+				"zh-Hant": "建設天文台",
+				"ja": "天文台の建設",
+				"en": "Observatory Construction"
+			},
+			"category": "投资",
+			"stats": {
+				"hours": "24",
+				"reward": "新的顾客群体：天文学家",
+				"extra": "委托人 研究员"
+			},
+			"unlock": {
+				"zh-Hans": "研究员的粉丝达到30人以上时出现该委托"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 70 行（编号 85）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "quest-q86",
+			"names": {
+				"zh-Hans": "建造炼油厂",
+				"zh-Hant": "建設煉油廠",
+				"ja": "製油所の建設",
+				"en": "Oil Refinery Construction"
+			},
+			"category": "投资",
+			"stats": {
+				"hours": "24",
+				"reward": "新的顾客群体：大富翁",
+				"extra": "委托人 商队"
+			},
+			"unlock": {
+				"zh-Hans": "商队的粉丝达到30人以上时出现该委托"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 71 行（编号 86）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "quest-q87",
+			"names": {
+				"zh-Hans": "考大学",
+				"zh-Hant": "大學考試",
+				"ja": "大学受験",
+				"en": "Off to College"
+			},
+			"category": "投资",
+			"stats": {
+				"hours": "24",
+				"reward": "新的顾客群体：大学教授",
+				"extra": "委托人 占卜师"
+			},
+			"unlock": {
+				"zh-Hans": "占卜师的粉丝达到30人以上时出现该委托"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 72 行（编号 87）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "quest-q88",
+			"names": {
+				"zh-Hans": "空运蔬菜",
+				"zh-Hant": "空運蔬菜",
+				"ja": "野菜の空輸",
+				"en": "Flight of the Veggies"
+			},
+			"category": "投资",
+			"stats": {
+				"hours": "24",
+				"reward": "新的顾客群体：贵族家庭",
+				"extra": "委托人 厨师"
+			},
+			"unlock": {
+				"zh-Hans": "厨师的粉丝达到30人以上时出现该委托"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 73 行（编号 88）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "quest-q89",
+			"names": {
+				"zh-Hans": "募集模特",
+				"zh-Hant": "募集模特兒",
+				"ja": "モデル募集",
+				"en": "Recruiting: Models"
+			},
+			"category": "投资",
+			"stats": {
+				"hours": "24",
+				"reward": "新的顾客群体：超级模特",
+				"extra": "委托人 设计师（No.137）"
+			},
+			"unlock": {
+				"zh-Hans": "设计师（No.137）的粉丝达到30人以上时出现该委托"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 74 行（编号 89）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "quest-q90",
+			"names": {
+				"zh-Hans": "鉴定神秘石块",
+				"zh-Hant": "鑑定神祕石頭",
+				"ja": "謎の石の鑑定",
+				"en": "Mysterious Stone Appraisal"
+			},
+			"category": "投资",
+			"stats": {
+				"hours": "24",
+				"reward": "新的顾客群体：酒店老板",
+				"extra": "委托人 冲浪手"
+			},
+			"unlock": {
+				"zh-Hans": "冲浪手的粉丝达到30人以上时出现该委托"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 75 行（编号 90）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "quest-q91",
+			"names": {
+				"zh-Hans": "举行舞蹈秀",
+				"zh-Hant": "舉辦舞蹈表演",
+				"ja": "ダンスショーの開催",
+				"en": "To the Dance Show We Go"
+			},
+			"category": "投资",
+			"stats": {
+				"hours": "24",
+				"reward": "新的顾客群体：名流",
+				"extra": "委托人 草裙舞者"
+			},
+			"unlock": {
+				"zh-Hans": "草裙舞者的粉丝达到30人以上时出现该委托"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 76 行（编号 91）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "quest-q92",
+			"names": {
+				"zh-Hans": "成立电影工作室",
+				"zh-Hant": "成立電影工作室",
+				"ja": "映画スタジオ設立",
+				"en": "Setting up a Film Studio"
+			},
+			"category": "投资",
+			"stats": {
+				"hours": "24",
+				"reward": "新的顾客群体：电影导演",
+				"extra": "委托人 牛仔"
+			},
+			"unlock": {
+				"zh-Hans": "牛仔的粉丝达到30人以上时出现该委托"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 77 行（编号 92）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "quest-q93",
+			"names": {
+				"zh-Hans": "安排飞机",
+				"zh-Hant": "安排飛機",
+				"ja": "飛行機の手配",
+				"en": "A Plane for Papa"
+			},
+			"category": "投资",
+			"stats": {
+				"hours": "24",
+				"reward": "新的顾客群体：财阀夫妻",
+				"extra": "委托人 啦啦队"
+			},
+			"unlock": {
+				"zh-Hans": "啦啦队的粉丝达到30人以上时出现该委托"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 78 行（编号 93）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "quest-q181",
+			"names": {
+				"zh-Hans": "介绍朋友",
+				"zh-Hant": "介紹朋友",
+				"ja": "友達の紹介",
+				"en": "Bring a Friend"
+			},
+			"category": "投资",
+			"stats": {
+				"hours": "24",
+				"reward": "新的顾客群体：开罗犬（No.152）",
+				"extra": "委托人 开罗君"
+			},
+			"unlock": {
+				"zh-Hans": "开罗君的粉丝达到30人以上时出现该委托"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 79 行（编号 181）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "quest-q182",
+			"names": {
+				"zh-Hans": "介绍朋友",
+				"zh-Hant": "介紹朋友"
+			},
+			"category": "投资",
+			"stats": {
+				"hours": "24",
+				"reward": "新的顾客群体：歪罗君（No.151）",
+				"extra": "委托人 开罗犬（No.152）"
+			},
+			"unlock": {
+				"zh-Hans": "开罗犬（No.152）的粉丝达到30人以上时出现该委托"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 80 行（编号 182）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "quest-q183",
+			"names": {
+				"zh-Hans": "介绍朋友",
+				"zh-Hant": "介紹朋友"
+			},
+			"category": "投资",
+			"stats": {
+				"hours": "24",
+				"reward": "新的顾客群体：开罗姬",
+				"extra": "委托人 歪罗君（No.151）"
+			},
+			"unlock": {
+				"zh-Hans": "歪罗君（No.151）的粉丝达到30人以上时出现该委托"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 81 行（编号 183）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "quest-q100",
+			"names": {
+				"zh-Hans": "伐竹",
+				"zh-Hant": "採伐竹子",
+				"ja": "竹の伐採",
+				"en": "Bamboo Chopping"
+			},
+			"category": "投资",
+			"stats": {
+				"hours": "24",
+				"reward": "解锁设施：黑竹；开始销售：黑竹",
+				"extra": "委托人 动作明星"
+			},
+			"unlock": {
+				"zh-Hans": "动作明星的粉丝达到30人以上时出现该委托"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 82 行（编号 100）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "quest-q101",
+			"names": {
+				"zh-Hans": "寻找南国花卉",
+				"zh-Hant": "尋找南國之花",
+				"ja": "南国の花探し",
+				"en": "Unique Flowers"
+			},
+			"category": "投资",
+			"stats": {
+				"hours": "24",
+				"reward": "解锁设施：木槿；开始销售：木槿",
+				"extra": "委托人 酒店老板"
+			},
+			"unlock": {
+				"zh-Hans": "酒店老板的粉丝达到30人以上时出现该委托"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 83 行（编号 101）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "quest-q102",
+			"names": {
+				"zh-Hans": "种植樱花树",
+				"zh-Hant": "種植櫻花樹",
+				"ja": "桜の植樹",
+				"en": "Cherry Blossoms"
+			},
+			"category": "投资",
+			"stats": {
+				"hours": "24",
+				"reward": "解锁设施：樱花树；开始销售：樱花树",
+				"extra": "委托人 理事长"
+			},
+			"unlock": {
+				"zh-Hans": "第3年12月9:00以后时出现该委托"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 84 行（编号 102）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "quest-q103",
+			"names": {
+				"zh-Hans": "改造庭院",
+				"zh-Hant": "改建庭院",
+				"ja": "庭のリフォーム",
+				"en": "Garden Renovation"
+			},
+			"category": "投资",
+			"stats": {
+				"hours": "24",
+				"reward": "解锁设施：椰树；开始销售：椰树",
+				"extra": "委托人 女老板"
+			},
+			"unlock": {
+				"zh-Hans": "女老板的粉丝达到30人以上时出现该委托"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 85 行（编号 103）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "quest-q104",
+			"names": {
+				"zh-Hans": "冷杉树礼物",
+				"zh-Hant": "冷杉樹禮物",
+				"ja": "もみの木のプレゼント",
+				"en": "A Partridge in a Fir Tree"
+			},
+			"category": "投资",
+			"stats": {
+				"hours": "24",
+				"reward": "解锁设施：冷杉树；开始销售：冷杉树",
+				"extra": "委托人 政治家"
+			},
+			"unlock": {
+				"zh-Hans": "政治家的粉丝达到30人以上时出现该委托"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 86 行（编号 104）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "quest-q105",
+			"names": {
+				"zh-Hans": "购买水箱",
+				"zh-Hant": "購買水槽",
+				"ja": "水槽の購入",
+				"en": "Buy a Water Tank"
+			},
+			"category": "投资",
+			"stats": {
+				"hours": "24",
+				"reward": "解锁设施：水族箱",
+				"extra": "委托人 水手"
+			},
+			"unlock": {
+				"zh-Hans": "水手的粉丝达到30人以上时出现该委托"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 87 行（编号 105）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "quest-q106",
+			"names": {
+				"zh-Hans": "仙人掌庭院",
+				"zh-Hant": "仙人掌庭院",
+				"ja": "サボテンの庭",
+				"en": "Cactus Garden"
+			},
+			"category": "投资",
+			"stats": {
+				"hours": "24",
+				"reward": "解锁设施：旱地植物园",
+				"extra": "委托人 大富翁"
+			},
+			"unlock": {
+				"zh-Hans": "大富翁的粉丝达到30人以上时出现该委托"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 88 行（编号 106）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "quest-q107",
+			"names": {
+				"zh-Hans": "设计喷泉",
+				"zh-Hant": "設計噴泉",
+				"ja": "噴水の設計",
+				"en": "Fountain Design"
+			},
+			"category": "投资",
+			"stats": {
+				"hours": "24",
+				"reward": "解锁设施：喷泉",
+				"extra": "委托人 贵族家庭"
+			},
+			"unlock": {
+				"zh-Hans": "贵族家庭的粉丝达到30人以上时出现该委托"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 89 行（编号 107）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "quest-q108",
+			"names": {
+				"zh-Hans": "制作图腾柱",
+				"zh-Hant": "製作圖騰柱",
+				"ja": "トーテムポール製作",
+				"en": "Totem Pole Making"
+			},
+			"category": "投资",
+			"stats": {
+				"hours": "24",
+				"reward": "解锁设施：图腾柱",
+				"extra": "委托人 电影导演"
+			},
+			"unlock": {
+				"zh-Hans": "电影导演的粉丝达到30人以上时出现该委托"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 90 行（编号 108）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "quest-q110",
+			"names": {
+				"zh-Hans": "需要床",
+				"zh-Hant": "想要床",
+				"ja": "ベッドが欲しい",
+				"en": "Beddy-Byes"
+			},
+			"category": "投资",
+			"stats": {
+				"hours": "24",
+				"reward": "解锁设施：睡眠室"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 91 行（编号 110）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "quest-q111",
+			"names": {
+				"zh-Hans": "隐藏委托111",
+				"zh-Hant": "隱藏委託111"
+			},
+			"category": "投资",
+			"stats": {
+				"hours": "24",
+				"reward": "解锁设施：神社"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 92 行（编号 111）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "quest-q114",
+			"names": {
+				"zh-Hans": "想吃便当",
+				"zh-Hant": "想吃便當",
+				"ja": "お弁当が食べたい",
+				"en": "Lunch Cravings"
+			},
+			"category": "投资",
+			"stats": {
+				"hours": "24",
+				"reward": "解锁设施：便当店",
+				"extra": "委托人 课长"
+			},
+			"unlock": {
+				"zh-Hans": "课长的粉丝达到60人以上时出现该委托"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 93 行（编号 114）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "quest-q116",
+			"names": {
+				"zh-Hans": "周边制作委托",
+				"zh-Hant": "委託製作紀念品",
+				"ja": "グッズ製作依頼",
+				"en": "Merch-Making Request"
+			},
+			"category": "投资",
+			"stats": {
+				"hours": "24",
+				"reward": "解锁设施：文创商店",
+				"extra": "委托人 收藏家"
+			},
+			"unlock": {
+				"zh-Hans": "机场人气达到200以上时出现该委托"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 94 行（编号 116）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "quest-q117",
+			"names": {
+				"zh-Hans": "寻找奇装异服",
+				"zh-Hant": "尋找奇特的衣服",
+				"ja": "変わった服探し",
+				"en": "Interesting Clothing Choice"
+			},
+			"category": "投资",
+			"stats": {
+				"hours": "24",
+				"reward": "解锁设施：精品店",
+				"extra": "委托人 偶像"
+			},
+			"unlock": {
+				"zh-Hans": "偶像的粉丝达到60人以上时出现该委托"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 95 行（编号 117）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "quest-q126",
+			"names": {
+				"zh-Hans": "消除旅途疲劳",
+				"zh-Hant": "舒緩旅行的疲勞",
+				"ja": "旅の疲れをリフレッシュ",
+				"en": "Post-Vacation Recharge"
+			},
+			"category": "投资",
+			"stats": {
+				"hours": "24",
+				"reward": "解锁设施：氧气舱",
+				"extra": "委托人 漫画家"
+			},
+			"unlock": {
+				"zh-Hans": "漫画家的粉丝达到60人以上时出现该委托"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 96 行（编号 126）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "quest-q130",
+			"names": {
+				"zh-Hans": "想寄明信片",
+				"zh-Hant": "我想寄東西",
+				"ja": "郵便を出したい",
+				"en": "Picture-Perfect Postcard"
+			},
+			"category": "投资",
+			"stats": {
+				"hours": "24",
+				"reward": "解锁设施：邮局",
+				"extra": "委托人 芭蕾舞者"
+			},
+			"unlock": {
+				"zh-Hans": "芭蕾舞者的粉丝达到60人以上时出现该委托"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 97 行（编号 130）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "quest-q131",
+			"names": {
+				"zh-Hans": "需要服务台",
+				"zh-Hant": "想要服務台",
+				"ja": "案内所が欲しい",
+				"en": "Info Center, Please"
+			},
+			"category": "投资",
+			"stats": {
+				"hours": "24",
+				"reward": "解锁设施：综合服务台",
+				"extra": "委托人 散步老人"
+			},
+			"unlock": {
+				"zh-Hans": "散步老人的粉丝达到60人以上时出现该委托"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 98 行（编号 131）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "quest-q132",
+			"names": {
+				"zh-Hans": "行李寄存",
+				"zh-Hant": "想寄放行李",
+				"ja": "荷物を預けたい",
+				"en": "Bye-Bye Baggage"
+			},
+			"category": "投资",
+			"stats": {
+				"hours": "24",
+				"reward": "解锁设施：投币寄存柜",
+				"extra": "委托人 商人"
+			},
+			"unlock": {
+				"zh-Hans": "商人的粉丝达到60人以上时出现该委托"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 99 行（编号 132）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "quest-q133",
+			"names": {
+				"zh-Hans": "租赁自动取款机",
+				"zh-Hant": "ATM長期租約",
+				"ja": "ATMのリース契約",
+				"en": "ATM Lease Contract"
+			},
+			"category": "投资",
+			"stats": {
+				"hours": "24",
+				"reward": "解锁设施：自动取款机"
+			},
+			"unlock": {
+				"zh-Hans": "第3年9月9:00以后时出现该委托"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 100 行（编号 133）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "quest-q134",
+			"names": {
+				"zh-Hans": "招募保安",
+				"zh-Hant": "招募警衛",
+				"ja": "警備員の募集",
+				"en": "Recruiting: Security"
+			},
+			"category": "投资",
+			"stats": {
+				"hours": "24",
+				"reward": "解锁设施：保安室"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 101 行（编号 134）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "quest-q136",
+			"names": {
+				"zh-Hans": "采购花瓶",
+				"zh-Hant": "進貨花瓶",
+				"ja": "花瓶の入荷",
+				"en": "Flower Vases"
+			},
+			"category": "投资",
+			"stats": {
+				"hours": "24",
+				"reward": "开始销售：花瓶",
+				"extra": "委托人 阿南商会"
+			},
+			"unlock": {
+				"zh-Hans": "新游戏开始时即可使用"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 102 行（编号 136）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "quest-q137",
+			"names": {
+				"zh-Hans": "家电扫货",
+				"zh-Hant": "狂買家電",
+				"ja": "家電を爆買い",
+				"en": "Appliance Appeal"
+			},
+			"category": "投资",
+			"stats": {
+				"hours": "24",
+				"reward": "解锁设施：家电商城",
+				"extra": "委托人 旅游代购"
+			},
+			"unlock": {
+				"zh-Hans": "旅游代购的粉丝达到60人以上时出现该委托"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 103 行（编号 137）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "quest-q160",
+			"names": {
+				"zh-Hans": "和桑拿航空签约",
+				"zh-Hant": "與薩烏納航空簽約",
+				"ja": "エア・サウナと契約",
+				"en": "Saun Air Contract"
+			},
+			"category": "投资",
+			"stats": {
+				"hours": "24",
+				"reward": "航空公司加入：桑拿航空",
+				"baseCity": "南岛",
+				"aircraft": "毒蛇"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 104 行（编号 160）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 airlines.txt 第 6 行（编号 4）"
+		},
+		{
+			"id": "quest-q150",
+			"names": {
+				"zh-Hans": "和钻石神西签约",
+				"zh-Hant": "與鑽石神西簽約",
+				"ja": "ダイヤモンド神西と契約",
+				"en": "Diamond Westopolis Contract"
+			},
+			"category": "投资",
+			"stats": {
+				"hours": "24",
+				"reward": "航空公司加入：钻石神西",
+				"baseCity": "神西",
+				"aircraft": "毒蛇"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 105 行（编号 150）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 airlines.txt 第 5 行（编号 3）"
+		},
+		{
+			"id": "quest-q151",
+			"names": {
+				"zh-Hans": "和万荣航空签约",
+				"zh-Hant": "與輓曳航空簽約",
+				"ja": "ばんえい航空と契約",
+				"en": "Drag-On Air Contract"
+			},
+			"category": "投资",
+			"stats": {
+				"hours": "24",
+				"reward": "航空公司加入：万荣航空",
+				"baseCity": "北海",
+				"aircraft": "崔斯坦"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 106 行（编号 151）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 airlines.txt 第 7 行（编号 5）"
+		},
+		{
+			"id": "quest-q152",
+			"names": {
+				"zh-Hans": "隐藏委托152",
+				"zh-Hant": "隱藏委託152"
+			},
+			"category": "投资",
+			"stats": {
+				"hours": "24",
+				"reward": "航空公司加入：阿细亚那航空",
+				"baseCity": "大函",
+				"aircraft": "崔斯坦"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 107 行（编号 152）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 airlines.txt 第 8 行（编号 6）"
+		},
+		{
+			"id": "quest-q153",
+			"names": {
+				"zh-Hans": "和神仙航空签约",
+				"zh-Hant": "與神仙航空簽約",
+				"ja": "神仙航空と契約",
+				"en": "Apex Air Contract"
+			},
+			"category": "投资",
+			"stats": {
+				"hours": "24",
+				"reward": "航空公司加入：神仙航空",
+				"baseCity": "函中",
+				"aircraft": "崔斯坦"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 108 行（编号 153）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 airlines.txt 第 9 行（编号 7）"
+		},
+		{
+			"id": "quest-q154",
+			"names": {
+				"zh-Hans": "和峡湾航空签约",
+				"zh-Hant": "與峽灣航空簽約",
+				"ja": "エア・フィヨルドと契約",
+				"en": "Fjord Airways Contract"
+			},
+			"category": "投资",
+			"stats": {
+				"hours": "24",
+				"reward": "航空公司加入：峡湾航空",
+				"baseCity": "雪域",
+				"aircraft": "喷气式"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 109 行（编号 154）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 airlines.txt 第 10 行（编号 8）"
+		},
+		{
+			"id": "quest-q155",
+			"names": {
+				"zh-Hans": "和老虎喷气航空签约",
+				"zh-Hant": "與老虎空中巴士簽約",
+				"ja": "タイガー・ジェットと契約",
+				"en": "Tiger Jet Contract"
+			},
+			"category": "投资",
+			"stats": {
+				"hours": "24",
+				"reward": "航空公司加入：老虎喷气航空",
+				"baseCity": "德意奇",
+				"aircraft": "喷气式"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 110 行（编号 155）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 airlines.txt 第 11 行（编号 9）"
+		},
+		{
+			"id": "quest-q156",
+			"names": {
+				"zh-Hans": "和尼罗城市航空签约",
+				"zh-Hant": "與尼羅城際航空簽約",
+				"ja": "ナイル・シティラインと契約",
+				"en": "Nyle Citylines Contract"
+			},
+			"category": "投资",
+			"stats": {
+				"hours": "24",
+				"reward": "航空公司加入：尼罗城市航空",
+				"baseCity": "及埃",
+				"aircraft": "喷气式"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 111 行（编号 156）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 airlines.txt 第 12 行（编号 10）"
+		},
+		{
+			"id": "quest-q157",
+			"names": {
+				"zh-Hans": "和时髦航空签约",
+				"zh-Hant": "與時賞航空簽約",
+				"ja": "オシャレー航空と契約",
+				"en": "Fashionist Air Contract"
+			},
+			"category": "投资",
+			"stats": {
+				"hours": "24",
+				"reward": "航空公司加入：时髦航空",
+				"baseCity": "巴黎安尼",
+				"aircraft": "喷气式"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 112 行（编号 157）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 airlines.txt 第 13 行（编号 11）"
+		},
+		{
+			"id": "quest-q158",
+			"names": {
+				"zh-Hans": "和阿罗哈奥艾签约",
+				"zh-Hant": "與阿囉哈你好簽約",
+				"ja": "アロハ・オエーと契約",
+				"en": "Alo Ha Airlines Contract"
+			},
+			"category": "投资",
+			"stats": {
+				"hours": "24",
+				"reward": "航空公司加入：阿罗哈奥艾",
+				"baseCity": "威夷夏王国",
+				"aircraft": "巨型机"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 113 行（编号 158）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 airlines.txt 第 14 行（编号 12）"
+		},
+		{
+			"id": "quest-q159",
+			"names": {
+				"zh-Hans": "和威廉航空签约",
+				"zh-Hant": "與威廉航空簽約",
+				"ja": "ウィリアム航空と契約",
+				"en": "Archie Airways Contract"
+			},
+			"category": "投资",
+			"stats": {
+				"hours": "24",
+				"reward": "航空公司加入：威廉航空",
+				"baseCity": "梅利坚",
+				"aircraft": "巨型机"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 114 行（编号 159）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 airlines.txt 第 15 行（编号 13）"
+		},
+		{
+			"id": "quest-q179",
+			"names": {
+				"zh-Hans": "开发设施用品",
+				"zh-Hant": "開發設施用品",
+				"ja": "施設用品の開発",
+				"en": "Facility Booster Development"
+			},
+			"category": "投资",
+			"stats": {
+				"hours": "12",
+				"extra": "委托人 年糕嘭博士"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 115 行（编号 179）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "quest-q184",
+			"names": {
+				"zh-Hans": "增加水上巴士班次",
+				"zh-Hant": "增加水上巴士航班",
+				"ja": "水上バスの増便",
+				"en": "More Water Buses"
+			},
+			"category": "投资",
+			"stats": {
+				"hours": "24"
+			},
+			"unlock": {
+				"zh-Hans": "船只达到10艘以上时出现该委托"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 116 行（编号 184）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		}
+	]
+}

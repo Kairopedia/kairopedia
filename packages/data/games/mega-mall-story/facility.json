@@ -1,0 +1,2657 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "mega-mall-story",
+	"type": "facility",
+	"label": "店铺、设施与交通",
+	"columns": {
+		"get": {
+			"label": "获得方法"
+		},
+		"width": {
+			"label": "宽度（格）"
+		},
+		"cost": {
+			"label": "费用"
+		},
+		"favorite": {
+			"label": "喜爱的楼层"
+		},
+		"quality": {
+			"label": "品质"
+		},
+		"topic": {
+			"label": "话题"
+		},
+		"income": {
+			"label": "收入"
+		},
+		"upkeep": {
+			"label": "维护费"
+		},
+		"stock": {
+			"label": "库存"
+		},
+		"appeal": {
+			"label": "接待／浪漫"
+		},
+		"level": {
+			"label": "升级所需顾客数"
+		},
+		"reward": {
+			"label": "每级奖励点数"
+		},
+		"services": {
+			"label": "服务"
+		},
+		"floor": {
+			"label": "专卖楼层辞典"
+		},
+		"season": {
+			"label": "季节"
+		},
+		"regulars": {
+			"label": "常客条件（顾客及最低品质）"
+		},
+		"projects": {
+			"label": "达到1级后可参与的开发（推测）"
+		},
+		"planPrice": {
+			"label": "方案价格（推测）"
+		},
+		"rewardNeed": {
+			"label": "前置顾客的出现与常客条件"
+		},
+		"prerequisite": {
+			"label": "开发项目前置条件"
+		},
+		"rank": {
+			"label": "购买所需星级的达成条件"
+		},
+		"requiredFor": {
+			"label": "作为必建店铺的升星目标"
+		}
+	},
+	"items": [
+		{
+			"id": "facility-1",
+			"names": {
+				"zh-Hans": "蔬菜店",
+				"zh-Hant": "蔬菜店",
+				"ja": "八百屋",
+				"en": "Greengrocer"
+			},
+			"category": "用餐",
+			"stats": {
+				"get": "新游戏开始时即可使用",
+				"width": 2,
+				"cost": 100,
+				"favorite": "B2 – 1F",
+				"quality": 5,
+				"topic": "20 – 50",
+				"income": "3 – 12",
+				"upkeep": "2 – 40",
+				"stock": 5,
+				"appeal": "10 – 150",
+				"level": "30 +30/级（最高5,000）",
+				"reward": "5 +1/级（最高10）",
+				"services": "销售苹果、库存上升小、销售莴苣、销售松茸、库存上升大",
+				"floor": "近邻层",
+				"season": "秋",
+				"regulars": "杨秀英（15）、毕山探（15）、极猩猩（60）",
+				"projects": "住宅区·住宅"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenant.txt 第 12 行（编号 11）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "facility-2",
+			"names": {
+				"zh-Hans": "咖啡店",
+				"zh-Hant": "咖啡店",
+				"ja": "カフェ",
+				"en": "Cafe"
+			},
+			"category": "用餐",
+			"stats": {
+				"get": "新游戏开始时即可使用",
+				"width": 2,
+				"cost": 250,
+				"favorite": "B2 – 2F",
+				"quality": 15,
+				"topic": "30 – 120",
+				"income": "2 – 15",
+				"upkeep": "3 – 60",
+				"stock": 5,
+				"appeal": "10 – 150",
+				"level": "45 +30/级（最高5,000）",
+				"reward": "5 +1/级（最高10）",
+				"services": "咖啡机、库存上升小、5层三明治、销售保温杯、库存上升大",
+				"floor": "早餐层、饮品层",
+				"regulars": "严武（15）、马纯（40）",
+				"projects": "住宅区·平房、商务中心·杂居公寓（第34号）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenant.txt 第 13 行（编号 12）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "facility-3",
+			"names": {
+				"zh-Hans": "面包店",
+				"zh-Hant": "麵包店",
+				"ja": "パン屋",
+				"en": "Bakery"
+			},
+			"category": "用餐",
+			"stats": {
+				"get": "新游戏开始时即可使用",
+				"width": 2,
+				"cost": 250,
+				"favorite": "B2 – 2F",
+				"quality": 5,
+				"topic": "10 – 130",
+				"income": "2 – 12",
+				"upkeep": "3 – 25",
+				"stock": 5,
+				"appeal": "10 – 150",
+				"level": "5 +50/级（最高5,000）",
+				"reward": "5 +1/级（最高10）",
+				"services": "特制方包、库存上升小、超辣咖喱面包、手工蜜瓜包、库存上升大",
+				"floor": "早餐层",
+				"regulars": "牛小步（20）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenant.txt 第 14 行（编号 13）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "facility-4",
+			"names": {
+				"zh-Hans": "花店",
+				"zh-Hant": "花店",
+				"ja": "フラワーショップ",
+				"en": "Florist"
+			},
+			"category": "美容",
+			"stats": {
+				"get": "新游戏开始时即可使用",
+				"width": 2,
+				"cost": 350,
+				"favorite": "B2 – 2F",
+				"quality": 5,
+				"topic": "10 – 80",
+				"income": "3 – 10",
+				"upkeep": "2 – 25",
+				"stock": 5,
+				"appeal": "10 – 150",
+				"level": "15 +45/级（最高5,000）",
+				"reward": "5 +1/级（最高10）",
+				"services": "销售八仙花、库存上升小、自制花束、加入高级商品、销售蓝玫瑰",
+				"floor": "少女层",
+				"season": "春",
+				"regulars": "花粉田（20）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenant.txt 第 15 行（编号 14）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "facility-5",
+			"names": {
+				"zh-Hans": "杂货店",
+				"zh-Hant": "雜貨店",
+				"ja": "雑貨ショップ",
+				"en": "Home Goods"
+			},
+			"category": "日用",
+			"stats": {
+				"get": "新游戏开始时即可使用",
+				"width": 2,
+				"cost": 750,
+				"favorite": "2F – 5F",
+				"quality": 10,
+				"topic": "30 – 100",
+				"income": "6 – 20",
+				"upkeep": "3 – 70",
+				"stock": 5,
+				"appeal": "10 – 150",
+				"level": "15 +45/级（最高5,000）",
+				"reward": "5 +1/级（最高10）",
+				"services": "销售饰品、库存上升小、销售地毯、销售家具",
+				"floor": "首饰层",
+				"regulars": "张三毛（20）",
+				"projects": "商务中心·停车场（第32号）",
+				"requiredFor": "1星百货商场"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenant.txt 第 16 行（编号 15）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "facility-6",
+			"names": {
+				"zh-Hans": "食品专柜",
+				"zh-Hant": "食品專櫃",
+				"ja": "食品コーナー",
+				"en": "Supermarket"
+			},
+			"category": "用餐",
+			"stats": {
+				"get": "新游戏开始时即可使用",
+				"width": 4,
+				"cost": 1500,
+				"favorite": "B2 – 2F",
+				"quality": 20,
+				"topic": "40 – 150",
+				"income": "12 – 25",
+				"upkeep": "8 – 90",
+				"stock": 25,
+				"appeal": "10 – 255",
+				"level": "25 +30/级（最高5,000）",
+				"reward": "5 +1/级（最高10）",
+				"services": "自制食品、库存上升小、专属农民合同、冷冻食品折扣、库存上升大",
+				"floor": "地下商场层、生活层、餐饮层",
+				"regulars": "杨秀英（15）、毕山探（15）、金法亮（25）、吕王（30）",
+				"projects": "公园·平地"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenant.txt 第 17 行（编号 16）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "facility-7",
+			"names": {
+				"zh-Hans": "电影院",
+				"zh-Hant": "電影院",
+				"ja": "映画館",
+				"en": "Cinema"
+			},
+			"category": "娱乐",
+			"stats": {
+				"get": "新游戏开始时即可使用",
+				"width": 4,
+				"cost": 3000,
+				"favorite": "2F – 5F",
+				"quality": 30,
+				"topic": "80 – 200",
+				"income": "25 – 35",
+				"upkeep": "12 – 120",
+				"stock": 5,
+				"appeal": "10 – 255",
+				"level": "50 +30/级（最高5,000）",
+				"reward": "5 +1/级（最高10）",
+				"services": "销售宣传册、库存上升小、爆米花、情侣座、库存上升大",
+				"floor": "观影层、豪华层、约会层",
+				"season": "春",
+				"regulars": "赵二郎（40）",
+				"requiredFor": "2星百货商场"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenant.txt 第 18 行（编号 17）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "facility-8",
+			"names": {
+				"zh-Hans": "点心店",
+				"zh-Hant": "點心店",
+				"ja": "駄菓子屋",
+				"en": "Candy Store"
+			},
+			"category": "用餐",
+			"stats": {
+				"get": "新游戏开始时即可购买",
+				"width": 2,
+				"cost": 100,
+				"favorite": "1F",
+				"quality": 5,
+				"topic": "5 – 120",
+				"income": "1 – 8",
+				"upkeep": "5 – 16",
+				"stock": 10,
+				"appeal": "10 – 255",
+				"level": "15 +50/级（最高5,000）",
+				"reward": "3 +1/级（最高5）",
+				"services": "零食、库存上升小、冰棒、抽奖活动、库存上升大",
+				"floor": "儿童层、餐饮层",
+				"regulars": "叶节香（20）",
+				"planPrice": 25
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenant.txt 第 21 行（编号 20）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "facility-9",
+			"names": {
+				"zh-Hans": "拉面店",
+				"zh-Hant": "拉麵店",
+				"ja": "ラーメン屋",
+				"en": "Chinese Bfft"
+			},
+			"category": "用餐",
+			"stats": {
+				"get": "新游戏开始时即可购买",
+				"width": 3,
+				"cost": 500,
+				"favorite": "B4 – 1F, 5F, 10F, 12F",
+				"quality": 15,
+				"topic": "30 – 80",
+				"income": "6 – 18",
+				"upkeep": "3 – 64",
+				"stock": 5,
+				"appeal": "10 – 150",
+				"level": "60 +30/级（最高5,000）",
+				"reward": "5 +1/级（最高10）",
+				"services": "猪骨拉面、库存上升小、味噌拉面、炒饭饺子、库存上升大",
+				"floor": "队列层、轻食层",
+				"season": "冬",
+				"regulars": "秦巴天（20）、叶萌三（30）、洪豆帆（25）",
+				"planPrice": 50
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenant.txt 第 22 行（编号 21）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "facility-10",
+			"names": {
+				"zh-Hans": "书店",
+				"zh-Hant": "書店",
+				"ja": "本屋",
+				"en": "Bookstore"
+			},
+			"category": "日用",
+			"stats": {
+				"get": "新游戏开始时即可购买",
+				"width": 4,
+				"cost": 1200,
+				"favorite": "6F – 12F",
+				"quality": 20,
+				"topic": "50 – 120",
+				"income": "8 – 25",
+				"upkeep": "4 – 96",
+				"stock": 10,
+				"appeal": "10 – 200",
+				"level": "60 +30/级（最高5,000）",
+				"reward": "6 +1/级（最高12）",
+				"services": "书库、库存上升小、周刊杂志、漫画杂志",
+				"floor": "队列层、博识层",
+				"regulars": "周谷（30）、吕蜜柑（30）",
+				"planPrice": 80
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenant.txt 第 23 行（编号 22）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "facility-11",
+			"names": {
+				"zh-Hans": "西点店",
+				"zh-Hant": "西點店",
+				"ja": "洋菓子店",
+				"en": "Cake Shop"
+			},
+			"category": "用餐",
+			"stats": {
+				"get": "百货商场达到1星级后可购买",
+				"width": 2,
+				"cost": 400,
+				"favorite": "B2 – 2F",
+				"quality": 30,
+				"topic": "15 – 80",
+				"income": "4 – 12",
+				"upkeep": "4 – 96",
+				"stock": 8,
+				"appeal": "10 – 150",
+				"level": "50 +30/级（最高5,000）",
+				"reward": "5 +1/级（最高10）",
+				"services": "创意蛋糕、库存上升小、销售日式点心、蛋糕自助餐、库存上升大",
+				"floor": "少女层、地下商场层",
+				"season": "秋",
+				"regulars": "雷柔包（40）",
+				"planPrice": 25,
+				"rank": "月收入250、店铺10家、常客3人，建有杂货店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenant.txt 第 25 行（编号 24）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 ranking_eva.txt 第 1 行"
+		},
+		{
+			"id": "facility-12",
+			"names": {
+				"zh-Hans": "快餐店",
+				"zh-Hant": "速食店",
+				"ja": "ファーストフード",
+				"en": "Fast Food"
+			},
+			"category": "用餐",
+			"stats": {
+				"get": "百货商场达到1星级后可购买",
+				"width": 3,
+				"cost": 800,
+				"favorite": "B4 – 1F, 5F, 10F, 12F",
+				"quality": 20,
+				"topic": "30 – 120",
+				"income": "6 – 18",
+				"upkeep": "4 – 64",
+				"stock": 8,
+				"appeal": "10 – 255",
+				"level": "50 +30/级（最高5,000）",
+				"reward": "5 +1/级（最高10）",
+				"services": "捆绑销售、库存上升小、销售奶昔、5层汉堡包、库存上升大",
+				"floor": "轻食层",
+				"regulars": "秦巴天（20）、叶萌三（30）、袁辛赐（30）",
+				"planPrice": 40,
+				"rank": "月收入250、店铺10家、常客3人，建有杂货店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenant.txt 第 26 行（编号 25）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 ranking_eva.txt 第 1 行"
+		},
+		{
+			"id": "facility-13",
+			"names": {
+				"zh-Hans": "游戏商店",
+				"zh-Hant": "遊戲商店",
+				"ja": "ゲームショップ",
+				"en": "Game Store"
+			},
+			"category": "电化",
+			"stats": {
+				"get": "百货商场达到1星级后可购买",
+				"width": 2,
+				"cost": 800,
+				"favorite": "2F – 5F",
+				"quality": 25,
+				"topic": "50 – 80",
+				"income": "10 – 20",
+				"upkeep": "6 – 128",
+				"stock": 5,
+				"appeal": "10 – 150",
+				"level": "50 +30/级（最高5,000）",
+				"reward": "5 +1/级（最高10）",
+				"services": "设置攻略书、库存上升小、外部设备、加入高级商品、游戏主机",
+				"floor": "玩具层、惊喜层",
+				"regulars": "单虎（20）、阿布法拉国王（50）",
+				"projects": "公园·游乐园",
+				"planPrice": 50,
+				"rank": "月收入250、店铺10家、常客3人，建有杂货店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenant.txt 第 27 行（编号 26）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 ranking_eva.txt 第 1 行"
+		},
+		{
+			"id": "facility-14",
+			"names": {
+				"zh-Hans": "服装店",
+				"zh-Hant": "服裝店",
+				"ja": "洋服売場",
+				"en": "Clothing St."
+			},
+			"category": "美容",
+			"stats": {
+				"get": "百货商场达到1星级后可购买",
+				"width": 3,
+				"cost": 900,
+				"favorite": "2F – 5F",
+				"quality": 35,
+				"topic": "50 – 80",
+				"income": "5 – 25",
+				"upkeep": "6 – 96",
+				"stock": 8,
+				"appeal": "10 – 150",
+				"level": "50 +30/级（最高5,000）",
+				"reward": "5 +1/级（最高10）",
+				"services": "帽子、库存上升小、连衣裙、加入高级商品、厚大衣",
+				"floor": "少女层、时尚层",
+				"regulars": "陈梦（20）、谢慧（20）、松子零（20）、卫谭紫（45）、毛德曼（45）、华桃（40）、梅豆萌（55）",
+				"projects": "公园·游乐设备",
+				"planPrice": 70,
+				"rank": "月收入250、店铺10家、常客3人，建有杂货店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenant.txt 第 28 行（编号 27）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 ranking_eva.txt 第 1 行"
+		},
+		{
+			"id": "facility-15",
+			"names": {
+				"zh-Hans": "家庭餐厅",
+				"zh-Hant": "家庭餐廳",
+				"ja": "ファミレス",
+				"en": "Cafeteria"
+			},
+			"category": "用餐",
+			"stats": {
+				"get": "百货商场达到2星级后可购买",
+				"width": 3,
+				"cost": 800,
+				"favorite": "6F – 12F",
+				"quality": 20,
+				"topic": "15 – 100",
+				"income": "5 – 15",
+				"upkeep": "3 – 80",
+				"stock": 5,
+				"appeal": "10 – 255",
+				"level": "50 +30/级（最高5,000）",
+				"reward": "6 +1/级（最高12）",
+				"services": "薯条、库存上升小、草莓芭菲、汉堡牛肉饼、库存上升大",
+				"floor": "轻食层",
+				"regulars": "严武（15）、秦巴天（20）、叶萌三（30）、郑千秋（30）、黄鹤茶（30）",
+				"planPrice": 60,
+				"rank": "月收入750、店铺20家、常客5人，建有电影院"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenant.txt 第 30 行（编号 29）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 ranking_eva.txt 第 2 行"
+		},
+		{
+			"id": "facility-16",
+			"names": {
+				"zh-Hans": "百元店",
+				"zh-Hant": "十元商店",
+				"ja": "100円均一",
+				"en": "Dollar Store"
+			},
+			"category": "日用",
+			"stats": {
+				"get": "百货商场达到2星级后可购买",
+				"width": 3,
+				"cost": 500,
+				"favorite": "6F – 12F",
+				"quality": 10,
+				"topic": "20 – 220",
+				"income": "2 – 10",
+				"upkeep": "1 – 32",
+				"stock": 30,
+				"appeal": "10 – 150",
+				"level": "50 +30/级（最高5,000）",
+				"reward": "6 +1/级（最高12）",
+				"services": "招牌点心、库存上升小、廉价果汁、美味食品",
+				"floor": "实用层",
+				"regulars": "程晋南（30）、昴睡睡（30）",
+				"planPrice": 65,
+				"rank": "月收入750、店铺20家、常客5人，建有电影院"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenant.txt 第 31 行（编号 30）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 ranking_eva.txt 第 2 行"
+		},
+		{
+			"id": "facility-17",
+			"names": {
+				"zh-Hans": "专卖店",
+				"zh-Hant": "精品商店",
+				"ja": "ブランドショップ",
+				"en": "Boutique"
+			},
+			"category": "美容",
+			"stats": {
+				"get": "百货商场达到2星级后可购买",
+				"width": 2,
+				"cost": 2500,
+				"favorite": "B1 – 2F, 5F, 10F",
+				"quality": 35,
+				"topic": "50 – 150",
+				"income": "25 – 35",
+				"upkeep": "20 – 128",
+				"stock": 8,
+				"appeal": "10 – 150",
+				"level": "50 +30/级（最高5,000）",
+				"reward": "6 +1/级（最高12）",
+				"services": "香水、库存上升小、手提包、加入高级商品、高级钱包",
+				"floor": "时尚层",
+				"regulars": "陈梦（20）、谢慧（20）、松子零（20）、华桃（40）、雪山穗子（45）",
+				"planPrice": 90,
+				"rank": "月收入750、店铺20家、常客5人，建有电影院"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenant.txt 第 32 行（编号 31）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 ranking_eva.txt 第 2 行"
+		},
+		{
+			"id": "facility-18",
+			"names": {
+				"zh-Hans": "电脑商店",
+				"zh-Hant": "電腦專賣店",
+				"ja": "PCショップ",
+				"en": "PC Store"
+			},
+			"category": "电化",
+			"stats": {
+				"get": "百货商场达到2星级后可购买",
+				"width": 3,
+				"cost": 3500,
+				"favorite": "6F – 12F",
+				"quality": 40,
+				"topic": "80 – 200",
+				"income": "40 – 55",
+				"upkeep": "30 – 192",
+				"stock": 5,
+				"appeal": "10 – 255",
+				"level": "50 +30/级（最高5,000）",
+				"reward": "6 +1/级（最高12）",
+				"services": "销售电脑部件、库存上升小、大型液晶、加入高级商品、超级计算机",
+				"floor": "家电层",
+				"regulars": "鲍弥华（45）、韩波（50）",
+				"planPrice": 140,
+				"rank": "月收入750、店铺20家、常客5人，建有电影院"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenant.txt 第 33 行（编号 32）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 ranking_eva.txt 第 2 行"
+		},
+		{
+			"id": "facility-19",
+			"names": {
+				"zh-Hans": "医院",
+				"zh-Hant": "醫院",
+				"ja": "病院",
+				"en": "Clinic"
+			},
+			"category": "日用",
+			"stats": {
+				"get": "百货商场达到2星级后可购买",
+				"width": 3,
+				"cost": 5000,
+				"favorite": "2F – 5F",
+				"quality": 30,
+				"topic": "80 – 200",
+				"income": "15 – 80",
+				"upkeep": "4 – 240",
+				"stock": 10,
+				"appeal": "10 – 200",
+				"level": "90 +20/级（最高5,000）",
+				"reward": "3 +1/级（最高10）",
+				"services": "完善病历卡管理、库存上升小、最新医疗器械、加入高级商品、远程诊断",
+				"regulars": "徐田光（35）",
+				"projects": "住宅区·高级住宅",
+				"planPrice": 160,
+				"rank": "月收入750、店铺20家、常客5人，建有电影院",
+				"requiredFor": "4星百货商场"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenant.txt 第 34 行（编号 33）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 ranking_eva.txt 第 2 行"
+		},
+		{
+			"id": "facility-20",
+			"names": {
+				"zh-Hans": "居酒屋",
+				"zh-Hant": "居酒屋",
+				"ja": "居酒屋",
+				"en": "Steakhouse"
+			},
+			"category": "用餐",
+			"stats": {
+				"get": "百货商场达到3星级后可购买",
+				"width": 3,
+				"cost": 900,
+				"favorite": "B4 – 1F, 5F, 10F, 12F",
+				"quality": 30,
+				"topic": "50 – 150",
+				"income": "15 – 25",
+				"upkeep": "12 – 128",
+				"stock": 10,
+				"appeal": "10 – 200",
+				"level": "60 +30/级（最高5,000）",
+				"reward": "7 +1/级（最高15）",
+				"services": "炸鸡块、库存上升小、冰镇啤酒、新鲜刺身、库存上升大",
+				"floor": "欢乐层",
+				"regulars": "陶渊（40）、吴克东（40）",
+				"planPrice": 75,
+				"rank": "月收入1,500、店铺30家、常客8人，建有服务台"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenant.txt 第 36 行（编号 35）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 ranking_eva.txt 第 3 行"
+		},
+		{
+			"id": "facility-21",
+			"names": {
+				"zh-Hans": "便利店",
+				"zh-Hant": "便利店",
+				"ja": "コンビニ",
+				"en": "Conv. Store"
+			},
+			"category": "日用",
+			"stats": {
+				"get": "百货商场达到3星级后可购买",
+				"width": 2,
+				"cost": 1800,
+				"favorite": "B1 – 2F, 5F, 10F",
+				"quality": 30,
+				"topic": "80 – 200",
+				"income": "8 – 20",
+				"upkeep": "8 – 80",
+				"stock": 10,
+				"appeal": "10 – 255",
+				"level": "60 +30/级（最高5,000）",
+				"reward": "7 +1/级（最高15）",
+				"services": "销售肉包、库存上升小、活动商品、自制便当",
+				"floor": "实用层",
+				"season": "冬",
+				"regulars": "谢朱莉（40）、良乃杰（40）",
+				"planPrice": 100,
+				"rank": "月收入1,500、店铺30家、常客8人，建有服务台"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenant.txt 第 37 行（编号 36）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 ranking_eva.txt 第 3 行"
+		},
+		{
+			"id": "facility-22",
+			"names": {
+				"zh-Hans": "游戏厅",
+				"zh-Hant": "遊戲廳",
+				"ja": "ゲームセンター",
+				"en": "Arcade"
+			},
+			"category": "娱乐",
+			"stats": {
+				"get": "百货商场达到3星级后可购买",
+				"width": 3,
+				"cost": 3000,
+				"favorite": "B4 – B1",
+				"quality": 30,
+				"topic": "20 – 250",
+				"income": "30 – 40",
+				"upkeep": "25 – 160",
+				"stock": 10,
+				"appeal": "10 – 150",
+				"level": "60 +30/级（最高5,000）",
+				"reward": "7 +1/级（最高15）",
+				"services": "打印机、库存上升小、音乐游戏、推币机、库存上升大",
+				"floor": "娱乐层、惊喜层",
+				"regulars": "鲁耀文（20）、傅堡包（20）、比尔盖齐（40）",
+				"planPrice": 120,
+				"rank": "月收入1,500、店铺30家、常客8人，建有服务台"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenant.txt 第 38 行（编号 37）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 ranking_eva.txt 第 3 行"
+		},
+		{
+			"id": "facility-23",
+			"names": {
+				"zh-Hans": "水族馆",
+				"zh-Hant": "水族館",
+				"ja": "水族館",
+				"en": "Aquarium"
+			},
+			"category": "娱乐",
+			"stats": {
+				"get": "百货商场达到3星级后可购买",
+				"width": 4,
+				"cost": 12000,
+				"favorite": "6F – 12F",
+				"quality": 120,
+				"topic": "80 – 255",
+				"income": "40 – 255",
+				"upkeep": "10 – 320",
+				"stock": 15,
+				"appeal": "10 – 255",
+				"level": "150 +35/级（最高5,000）",
+				"reward": "5 +1/级（最高10）",
+				"services": "巨大鲨鱼展览、库存上升小、举办海豚展、潜水体验、库存上升大",
+				"floor": "豪华层、假日层、约会层",
+				"season": "夏",
+				"planPrice": 200,
+				"rank": "月收入1,500、店铺30家、常客8人，建有服务台"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenant.txt 第 39 行（编号 38）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 ranking_eva.txt 第 3 行"
+		},
+		{
+			"id": "facility-24",
+			"names": {
+				"zh-Hans": "家电城",
+				"zh-Hant": "家電量販店",
+				"ja": "家電量販店",
+				"en": "Appliances"
+			},
+			"category": "电化",
+			"stats": {
+				"get": "百货商场达到4星级后可购买",
+				"width": 4,
+				"cost": 4000,
+				"favorite": "6F – 12F",
+				"quality": 50,
+				"topic": "100 – 250",
+				"income": "55 – 95",
+				"upkeep": "30 – 160",
+				"stock": 5,
+				"appeal": "10 – 255",
+				"level": "100 +50/级（最高5,000）",
+				"reward": "7 +1/级（最高15）",
+				"services": "销售洗衣机、库存上升小、销售冰箱、加入高级商品、大屏电视",
+				"floor": "家电层",
+				"regulars": "杜秘山（60）、赛艾丽（60）",
+				"planPrice": 150,
+				"rank": "月收入5,000、店铺40家、常客20人，建有医院"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenant.txt 第 40 行（编号 39）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 ranking_eva.txt 第 4 行"
+		},
+		{
+			"id": "facility-25",
+			"names": {
+				"zh-Hans": "餐馆",
+				"zh-Hant": "餐館",
+				"ja": "レストラン",
+				"en": "Fancy Bistro"
+			},
+			"category": "用餐",
+			"stats": {
+				"get": "百货商场达到4星级后可购买",
+				"width": 3,
+				"cost": 2500,
+				"favorite": "B1 – 2F, 5F, 10F",
+				"quality": 30,
+				"topic": "75 – 180",
+				"income": "35 – 55",
+				"upkeep": "20 – 128",
+				"stock": 8,
+				"appeal": "10 – 255",
+				"level": "120 +50/级（最高5,000）",
+				"reward": "7 +1/级（最高15）",
+				"services": "美味葡萄汁、库存上升小、意大利菜、法国菜、库存上升大",
+				"floor": "观景层",
+				"regulars": "秦巴天（20）、叶萌三（30）、邱小美（40）、莫峰（40）、施瓦格（40）",
+				"planPrice": 90,
+				"rank": "月收入5,000、店铺40家、常客20人，建有医院"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenant.txt 第 41 行（编号 40）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 ranking_eva.txt 第 4 行"
+		},
+		{
+			"id": "facility-26",
+			"names": {
+				"zh-Hans": "宠物店",
+				"zh-Hant": "寵物專賣店",
+				"ja": "ペットショップ",
+				"en": "Pet Shop"
+			},
+			"category": "日用",
+			"stats": {
+				"get": "百货商场达到4星级后可购买",
+				"width": 3,
+				"cost": 1500,
+				"favorite": "2F – 5F",
+				"quality": 15,
+				"topic": "75 – 160",
+				"income": "30 – 70",
+				"upkeep": "20 – 240",
+				"stock": 5,
+				"appeal": "10 – 200",
+				"level": "120 +50/级（最高5,000）",
+				"reward": "7 +1/级（最高15）",
+				"services": "销售鹦鹉、库存上升小、销售猫狗、加入高级商品、销售骆驼",
+				"regulars": "猫仔（40）、莫思界（40）、李琳琳（40）",
+				"projects": "住宅区·大学",
+				"planPrice": 90,
+				"rank": "月收入5,000、店铺40家、常客20人，建有医院"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenant.txt 第 42 行（编号 41）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 ranking_eva.txt 第 4 行"
+		},
+		{
+			"id": "facility-27",
+			"names": {
+				"zh-Hans": "出租录像店",
+				"zh-Hant": "出租錄像店",
+				"ja": "レンタルビデオ",
+				"en": "Video Rental"
+			},
+			"category": "娱乐",
+			"stats": {
+				"get": "百货商场达到4星级后可购买",
+				"width": 3,
+				"cost": 1500,
+				"favorite": "6F – 12F",
+				"quality": 20,
+				"topic": "50 – 180",
+				"income": "15 – 65",
+				"upkeep": "12 – 192",
+				"stock": 5,
+				"appeal": "10 – 255",
+				"level": "120 +50/级（最高5,000）",
+				"reward": "7 +1/级（最高15）",
+				"services": "录像带·影碟、库存上升小、唱片·漫画、蓝光影碟、库存上升大",
+				"floor": "音乐层、观影层、惊喜层",
+				"regulars": "习未増（50）、齐色（50）",
+				"projects": "商务中心·高级大厦",
+				"planPrice": 110,
+				"rank": "月收入5,000、店铺40家、常客20人，建有医院"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenant.txt 第 43 行（编号 42）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 ranking_eva.txt 第 4 行"
+		},
+		{
+			"id": "facility-28",
+			"names": {
+				"zh-Hans": "珠宝店",
+				"zh-Hant": "寶石專賣店",
+				"ja": "宝石店",
+				"en": "Jeweler"
+			},
+			"category": "美容",
+			"stats": {
+				"get": "百货商场达到4星级后可购买",
+				"width": 2,
+				"cost": 5000,
+				"favorite": "B1 – 2F, 5F, 10F",
+				"quality": 50,
+				"topic": "100 – 200",
+				"income": "65 – 255",
+				"upkeep": "45 – 288",
+				"stock": 5,
+				"appeal": "10 – 255",
+				"level": "120 +50/级（最高5,000）",
+				"reward": "7 +1/级（最高15）",
+				"services": "白金戒指、库存上升小、钻石、加入高级商品、结婚戒指",
+				"floor": "首饰层、名流层",
+				"regulars": "任治强（60）、湘季野（60）",
+				"projects": "公园·体育场",
+				"planPrice": 180,
+				"rank": "月收入5,000、店铺40家、常客20人，建有医院"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenant.txt 第 44 行（编号 43）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 ranking_eva.txt 第 4 行"
+		},
+		{
+			"id": "facility-29",
+			"names": {
+				"zh-Hans": "寿司店",
+				"zh-Hant": "壽司店",
+				"ja": "寿司屋",
+				"en": "Sushi Bar"
+			},
+			"category": "用餐",
+			"stats": {
+				"get": "百货商场达到5星级后可购买",
+				"width": 2,
+				"cost": 2500,
+				"favorite": "B4 – 1F, 5F, 10F, 12F",
+				"quality": 50,
+				"topic": "80 – 150",
+				"income": "10 – 150",
+				"upkeep": "3 – 160",
+				"stock": 5,
+				"appeal": "10 – 255",
+				"level": "100 +60/级（最高5,000）",
+				"reward": "8 +1/级（最高15）",
+				"services": "不加芥末、库存上升小、布丁、极品金枪鱼、库存上升大",
+				"floor": "精品层",
+				"season": "秋",
+				"regulars": "秦巴天（20）、叶萌三（30）、柯乐（60）、李青岛（60）、包晴甜（60）",
+				"planPrice": 150,
+				"rank": "月收入10,000、店铺65家、常客30人，建有天象仪"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenant.txt 第 45 行（编号 44）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 ranking_eva.txt 第 5 行"
+		},
+		{
+			"id": "facility-30",
+			"names": {
+				"zh-Hans": "家具店",
+				"zh-Hant": "家具",
+				"ja": "家具",
+				"en": "Furniture St."
+			},
+			"category": "日用",
+			"stats": {
+				"get": "百货商场达到5星级后可购买",
+				"width": 4,
+				"cost": 3000,
+				"favorite": "B1 – 2F, 5F, 10F",
+				"quality": 40,
+				"topic": "90 – 200",
+				"income": "20 – 220",
+				"upkeep": "12 – 240",
+				"stock": 8,
+				"appeal": "10 – 255",
+				"level": "150 +60/级（最高5,000）",
+				"reward": "8 +1/级（最高15）",
+				"services": "桌椅套件、库存上升小、销售沙发、加入高级商品、美梦床",
+				"floor": "首饰层",
+				"regulars": "亚小伦（50）、劳户游（50）",
+				"projects": "住宅区·高层公寓（第30号）",
+				"planPrice": 160,
+				"rank": "月收入10,000、店铺65家、常客30人，建有天象仪"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenant.txt 第 46 行（编号 45）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 ranking_eva.txt 第 5 行"
+		},
+		{
+			"id": "facility-31",
+			"names": {
+				"zh-Hans": "保龄球馆",
+				"zh-Hant": "保齡球館",
+				"ja": "ボーリング場",
+				"en": "Bowling All."
+			},
+			"category": "娱乐",
+			"stats": {
+				"get": "百货商场达到5星级后可购买",
+				"width": 3,
+				"cost": 4000,
+				"favorite": "B4 – B1",
+				"quality": 50,
+				"topic": "120 – 250",
+				"income": "40 – 200",
+				"upkeep": "30 – 240",
+				"stock": 10,
+				"appeal": "10 – 255",
+				"level": "100 +60/级（最高5,000）",
+				"reward": "8 +1/级（最高15）",
+				"services": "出租鞋、库存上升小、台球、销售个人用球、库存上升大",
+				"floor": "欢乐层、娱乐层",
+				"season": "春",
+				"regulars": "鲁耀文（20）、傅堡包（20）、朱豚田（60）、克图拉不明飞行物（60）、阿南1号（60）",
+				"projects": "商务中心·城堡",
+				"planPrice": 200,
+				"rank": "月收入10,000、店铺65家、常客30人，建有天象仪"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenant.txt 第 47 行（编号 46）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 ranking_eva.txt 第 5 行"
+		},
+		{
+			"id": "facility-32",
+			"names": {
+				"zh-Hans": "澡堂",
+				"zh-Hant": "澡堂",
+				"ja": "銭湯",
+				"en": "Spa"
+			},
+			"category": "美容",
+			"stats": {
+				"get": "百货商场达到5星级后可购买",
+				"width": 3,
+				"cost": 4000,
+				"favorite": "6F – 12F",
+				"quality": 30,
+				"topic": "150 – 250",
+				"income": "50 – 250",
+				"upkeep": "40 – 192",
+				"stock": 5,
+				"appeal": "10 – 255",
+				"level": "80 +60/级（最高5,000）",
+				"reward": "8 +1/级（最高15）",
+				"services": "销售毛巾、库存上升小、销售牛奶、挖掘温泉",
+				"floor": "精品层",
+				"season": "冬",
+				"regulars": "柳喜（40）、百货协会会长（40）",
+				"planPrice": 240,
+				"rank": "月收入10,000、店铺65家、常客30人，建有天象仪"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenant.txt 第 48 行（编号 47）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 ranking_eva.txt 第 5 行"
+		},
+		{
+			"id": "facility-33",
+			"names": {
+				"zh-Hans": "水产店",
+				"zh-Hant": "魚店",
+				"ja": "さかな屋",
+				"en": "Seafood St."
+			},
+			"category": "用餐",
+			"stats": {
+				"get": "仇本茂成为常客时的奖励",
+				"width": 2,
+				"cost": 300,
+				"favorite": "B2 – 1F",
+				"quality": 5,
+				"topic": "10 – 100",
+				"income": "2 – 25",
+				"upkeep": "2 – 80",
+				"stock": 5,
+				"appeal": "10 – 150",
+				"level": "30 +30/级（最高5,000）",
+				"reward": "5 +1/级（最高10）",
+				"services": "销售沙丁鱼、库存上升小、销售三文鱼、销售金枪鱼、库存上升大",
+				"floor": "近邻层",
+				"season": "夏",
+				"regulars": "杨秀英（15）、毕山探（15）、陆丸（20）",
+				"rewardNeed": "仇本茂：完成开发项目“停车场”；使用品质10以上的公用电话或手机商店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenant.txt 第 50 行（编号 49）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 Customer.txt 第 7 行"
+		},
+		{
+			"id": "facility-34",
+			"names": {
+				"zh-Hans": "售票处",
+				"zh-Hant": "門票代售店",
+				"ja": "チケット売場",
+				"en": "Ticket Outlet"
+			},
+			"category": "日用",
+			"stats": {
+				"get": "叶萌三成为常客时的奖励",
+				"width": 1,
+				"cost": 300,
+				"favorite": "B1 – 2F, 5F, 10F",
+				"quality": 10,
+				"topic": "25 – 200",
+				"income": "2 – 15",
+				"upkeep": "1 – 128",
+				"stock": 5,
+				"appeal": "10 – 100",
+				"level": "50 +30/级（最高5,000）",
+				"reward": "5 +1/级（最高10）",
+				"services": "电影票、体育比赛门票、演唱会门票",
+				"floor": "梦想层",
+				"regulars": "张进（30）",
+				"rewardNeed": "叶萌三：完成开发项目“平房（第14号）”；使用品质30以上的拉面店或快餐店或家庭餐厅或餐馆或寿司店或日式料理店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenant.txt 第 51 行（编号 50）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 Customer.txt 第 15 行"
+		},
+		{
+			"id": "facility-35",
+			"names": {
+				"zh-Hans": "玩具店",
+				"zh-Hant": "玩具公司",
+				"ja": "おもちゃ屋",
+				"en": "Toy Store"
+			},
+			"category": "娱乐",
+			"stats": {
+				"get": "马纯成为常客时的奖励",
+				"width": 3,
+				"cost": 800,
+				"favorite": "B1 – 2F, 5F, 10F",
+				"quality": 20,
+				"topic": "30 – 150",
+				"income": "10 – 30",
+				"upkeep": "4 – 240",
+				"stock": 15,
+				"appeal": "10 – 200",
+				"level": "30 +30/级（最高5,000）",
+				"reward": "5 +1/级（最高10）",
+				"services": "玩偶、库存上升小、益智游戏、机器人玩具、库存上升大",
+				"floor": "玩具层",
+				"regulars": "孟小楚（15）、蒋戴夫（45）",
+				"rewardNeed": "马纯：完成开发项目“杂居公寓（第34号）”；使用品质40以上的咖啡店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenant.txt 第 52 行（编号 51）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 Customer.txt 第 22 行"
+		},
+		{
+			"id": "facility-36",
+			"names": {
+				"zh-Hans": "唱片店",
+				"zh-Hant": "唱片行",
+				"ja": "CDショップ",
+				"en": "CD Store"
+			},
+			"category": "电化",
+			"stats": {
+				"get": "莫佳成为常客时的奖励",
+				"width": 3,
+				"cost": 600,
+				"favorite": "6F – 12F",
+				"quality": 15,
+				"topic": "10 – 120",
+				"income": "12 – 25",
+				"upkeep": "5 – 192",
+				"stock": 5,
+				"appeal": "10 – 255",
+				"level": "40 +30/级（最高5,000）",
+				"reward": "5 +1/级（最高10）",
+				"services": "张贴海报、库存上升小、预约处、加入高级商品、视听专柜",
+				"floor": "音乐层",
+				"regulars": "穆小美（40）",
+				"rewardNeed": "莫佳：完成开发项目“停车场（第32号）”；使用品质20以上的自动贩卖机或休息处或洗手间或喷泉或观叶植物或吊灯商店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenant.txt 第 53 行（编号 52）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 Customer.txt 第 13 行"
+		},
+		{
+			"id": "facility-37",
+			"names": {
+				"zh-Hans": "肉店",
+				"zh-Hant": "肉店",
+				"ja": "肉屋",
+				"en": "Butcher"
+			},
+			"category": "用餐",
+			"stats": {
+				"get": "陈梦成为常客时的奖励",
+				"width": 2,
+				"cost": 400,
+				"favorite": "B2 – 2F",
+				"quality": 10,
+				"topic": "20 – 120",
+				"income": "5 – 20",
+				"upkeep": "2 – 128",
+				"stock": 5,
+				"appeal": "10 – 150",
+				"level": "40 +30/级（最高5,000）",
+				"reward": "5 +1/级（最高10）",
+				"services": "美味鸡肉、库存上升小、特选猪肉、国产牛肉、库存上升大",
+				"floor": "近邻层",
+				"regulars": "杨秀英（15）、毕山探（15）、徐吉（30）",
+				"rewardNeed": "陈梦：完成开发项目“独栋”；使用品质20以上的服装店或专卖店或美发店或化妆品店或美甲店或贴身衣物店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenant.txt 第 55 行（编号 54）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 Customer.txt 第 10 行"
+		},
+		{
+			"id": "facility-38",
+			"names": {
+				"zh-Hans": "鞋店",
+				"zh-Hant": "鞋店",
+				"ja": "靴屋",
+				"en": "Shoe Store"
+			},
+			"category": "日用",
+			"stats": {
+				"get": "花粉田成为常客时的奖励",
+				"width": 2,
+				"cost": 800,
+				"favorite": "B1 – 2F, 5F, 10F",
+				"quality": 20,
+				"topic": "20 – 150",
+				"income": "6 – 35",
+				"upkeep": "3 – 160",
+				"stock": 5,
+				"appeal": "10 – 150",
+				"level": "40 +30/级（最高5,000）",
+				"reward": "5 +1/级（最高10）",
+				"services": "销售长靴、库存上升小、订制、修鞋",
+				"floor": "绅士层、时尚层",
+				"regulars": "徐嘉晖（50）",
+				"rewardNeed": "花粉田：完成开发项目“公寓”；使用品质20以上的花店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenant.txt 第 56 行（编号 55）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 Customer.txt 第 24 行"
+		},
+		{
+			"id": "facility-39",
+			"names": {
+				"zh-Hans": "画具店",
+				"zh-Hant": "畫材店",
+				"ja": "画材屋",
+				"en": "Art Store"
+			},
+			"category": "日用",
+			"stats": {
+				"get": "卫谭紫成为常客时的奖励",
+				"width": 2,
+				"cost": 600,
+				"favorite": "2F – 5F",
+				"quality": 30,
+				"topic": "10 – 120",
+				"income": "10 – 20",
+				"upkeep": "8 – 160",
+				"stock": 5,
+				"appeal": "10 – 150",
+				"level": "40 +30/级（最高5,000）",
+				"reward": "5 +1/级（最高10）",
+				"services": "画布、库存上升小、油彩画用品、黄金边框",
+				"regulars": "闻白花（40）",
+				"rewardNeed": "卫谭紫：完成开发项目“游乐设备”；使用品质45以上的服装店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenant.txt 第 57 行（编号 56）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 Customer.txt 第 36 行"
+		},
+		{
+			"id": "facility-40",
+			"names": {
+				"zh-Hans": "文具店",
+				"zh-Hant": "文具店",
+				"ja": "文房具店",
+				"en": "Stationery"
+			},
+			"category": "日用",
+			"stats": {
+				"get": "单虎成为常客时的奖励",
+				"width": 3,
+				"cost": 800,
+				"favorite": "2F – 5F",
+				"quality": 20,
+				"topic": "30 – 150",
+				"income": "8 – 32",
+				"upkeep": "2 – 112",
+				"stock": 15,
+				"appeal": "10 – 150",
+				"level": "40 +30/级（最高5,000）",
+				"reward": "5 +1/级（最高10）",
+				"services": "钢笔、库存上升小、橡皮擦、彩纸",
+				"regulars": "富翔（35）",
+				"rewardNeed": "单虎：完成开发项目“高级公寓”；使用品质20以上的游戏商店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenant.txt 第 58 行（编号 57）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 Customer.txt 第 38 行"
+		},
+		{
+			"id": "facility-41",
+			"names": {
+				"zh-Hans": "美发店",
+				"zh-Hant": "美髮店",
+				"ja": "ヘアサロン",
+				"en": "Hair Salon"
+			},
+			"category": "美容",
+			"stats": {
+				"get": "雷柔包成为常客时的奖励",
+				"width": 3,
+				"cost": 800,
+				"favorite": "2F – 5F",
+				"quality": 10,
+				"topic": "30 – 255",
+				"income": "10 – 40",
+				"upkeep": "8 – 288",
+				"stock": 10,
+				"appeal": "10 – 255",
+				"level": "50 +30/级（最高5,000）",
+				"reward": "5 +1/级（最高10）",
+				"services": "护理、库存上升小、按摩、加入高级商品、爆炸头",
+				"floor": "模特层",
+				"regulars": "陈梦（20）、谢慧（20）、松子零（20）、华桃（40）、庞大郎（30）",
+				"rewardNeed": "雷柔包：完成开发项目“杂居公寓（第37号）”；使用品质40以上的西点店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenant.txt 第 59 行（编号 58）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 Customer.txt 第 34 行"
+		},
+		{
+			"id": "facility-42",
+			"names": {
+				"zh-Hans": "彩票店",
+				"zh-Hant": "彩票店",
+				"ja": "宝くじ",
+				"en": "Lottery Shop"
+			},
+			"category": "娱乐",
+			"stats": {
+				"get": "吕王成为常客时的奖励",
+				"width": 1,
+				"cost": 500,
+				"favorite": "B1 – 2F, 5F, 10F",
+				"quality": 10,
+				"topic": "30 – 255",
+				"income": "15 – 255",
+				"upkeep": "12 – 288",
+				"stock": 5,
+				"appeal": "10 – 60",
+				"level": "150 +10/级（最高5,000）",
+				"reward": "5 +1/级（最高10）",
+				"services": "刮刮乐、年末彩票、6亿G彩票",
+				"floor": "梦想层",
+				"season": "冬",
+				"regulars": "陈景查（30）",
+				"rewardNeed": "吕王：完成开发项目“大厦”；使用品质30以上的食品专柜"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenant.txt 第 60 行（编号 59）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 Customer.txt 第 39 行"
+		},
+		{
+			"id": "facility-43",
+			"names": {
+				"zh-Hans": "占卜屋",
+				"zh-Hant": "占卜屋",
+				"ja": "占い屋",
+				"en": "Fortune Tllr"
+			},
+			"category": "娱乐",
+			"stats": {
+				"get": "郑千秋成为常客时的奖励",
+				"width": 1,
+				"cost": 600,
+				"favorite": "6F – 12F",
+				"quality": "20 – 10",
+				"topic": "15 – 100",
+				"income": "5 – 60",
+				"upkeep": "3 – 160",
+				"stock": 5,
+				"appeal": "10 – 100",
+				"level": "120 +30/级（最高5,000）",
+				"reward": "5 +1/级（最高10）",
+				"services": "手相占卜、塔罗牌占卜、姓名测试",
+				"floor": "梦想层",
+				"regulars": "刑茂美（30）",
+				"projects": "商务中心·高层大厦",
+				"rewardNeed": "郑千秋：完成开发项目“牧场”；使用品质30以上的家庭餐厅"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenant.txt 第 61 行（编号 60）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 Customer.txt 第 40 行"
+		},
+		{
+			"id": "facility-44",
+			"names": {
+				"zh-Hans": "药店",
+				"zh-Hant": "藥局",
+				"ja": "薬局",
+				"en": "Drugstore"
+			},
+			"category": "日用",
+			"stats": {
+				"get": "程晋南成为常客时的奖励",
+				"width": 3,
+				"cost": 1000,
+				"favorite": "B1 – 2F, 5F, 10F",
+				"quality": "80 – 10",
+				"topic": "40 – 255",
+				"income": "8 – 45",
+				"upkeep": "6 – 160",
+				"stock": 5,
+				"appeal": "10 – 255",
+				"level": "50 +30/级（最高5,000）",
+				"reward": "5 +1/级（最高10）",
+				"services": "廉价纸巾、库存上升小、健康食品、营养饮品",
+				"floor": "实用层",
+				"season": "冬",
+				"rewardNeed": "程晋南：完成开发项目“牧场”；使用品质30以上的百元店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenant.txt 第 62 行（编号 61）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 Customer.txt 第 41 行"
+		},
+		{
+			"id": "facility-45",
+			"names": {
+				"zh-Hans": "音响店",
+				"zh-Hant": "音響器材專賣店",
+				"ja": "オーディオ店",
+				"en": "Stereo Shop"
+			},
+			"category": "电化",
+			"stats": {
+				"get": "徐田光成为常客时的奖励",
+				"width": 2,
+				"cost": 800,
+				"favorite": "2F – 5F",
+				"quality": 10,
+				"topic": "80 – 150",
+				"income": "15 – 100",
+				"upkeep": "10 – 160",
+				"stock": 5,
+				"appeal": "10 – 150",
+				"level": "50 +30/级（最高5,000）",
+				"reward": "5 +1/级（最高10）",
+				"services": "高级头戴式耳机、库存上升小、5.1声道音响、加入高级商品、家庭影院",
+				"floor": "音乐层、观影层",
+				"rewardNeed": "徐田光：完成开发项目“高级住宅”；使用品质35以上的医院"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenant.txt 第 63 行（编号 62）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 Customer.txt 第 43 行"
+		},
+		{
+			"id": "facility-46",
+			"names": {
+				"zh-Hans": "卡拉OK",
+				"zh-Hant": "KTV",
+				"ja": "カラオケ",
+				"en": "Karaoke Clb"
+			},
+			"category": "娱乐",
+			"stats": {
+				"get": "毛德曼成为常客时的奖励",
+				"width": 3,
+				"cost": 1000,
+				"favorite": "2F – 5F",
+				"quality": 10,
+				"topic": "50 – 255",
+				"income": "12 – 40",
+				"upkeep": "3 – 192",
+				"stock": 10,
+				"appeal": "10 – 255",
+				"level": "50 +30/级（最高5,000）",
+				"reward": "5 +1/级（最高10）",
+				"services": "派对菜单、库存上升小、联网点唱机、评分功能、库存上升大",
+				"floor": "欢乐层",
+				"regulars": "鲁耀文（20）、傅堡包（20）",
+				"rewardNeed": "毛德曼：完成开发项目“商务楼”；使用品质45以上的服装店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenant.txt 第 64 行（编号 63）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 Customer.txt 第 44 行"
+		},
+		{
+			"id": "facility-47",
+			"names": {
+				"zh-Hans": "化妆品店",
+				"zh-Hant": "化妝品",
+				"ja": "化粧品",
+				"en": "Cosmetics"
+			},
+			"category": "美容",
+			"stats": {
+				"get": "邱小美成为常客时的奖励",
+				"width": 3,
+				"cost": 1000,
+				"favorite": "1F",
+				"quality": 10,
+				"topic": "75 – 200",
+				"income": "12 – 40",
+				"upkeep": "4 – 240",
+				"stock": 5,
+				"appeal": "10 – 200",
+				"level": "50 +30/级（最高5,000）",
+				"reward": "5 +1/级（最高10）",
+				"services": "试用品、库存上升小、化妆讲座、加入高级商品、名牌化妆品",
+				"floor": "模特层",
+				"regulars": "陈梦（20）、谢慧（20）、松子零（20）、华桃（40）",
+				"rewardNeed": "邱小美：完成开发项目“水滨”；使用品质40以上的餐馆"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenant.txt 第 65 行（编号 64）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 Customer.txt 第 50 行"
+		},
+		{
+			"id": "facility-48",
+			"names": {
+				"zh-Hans": "手机商店",
+				"zh-Hant": "手機專賣店",
+				"ja": "携帯売場",
+				"en": "Mobile Shop"
+			},
+			"category": "电化",
+			"stats": {
+				"get": "鲍弥华成为常客时的奖励",
+				"width": 2,
+				"cost": 1200,
+				"favorite": "1F",
+				"quality": "50 – 10",
+				"topic": "100 – 200",
+				"income": "15 – 65",
+				"upkeep": "12 – 260",
+				"stock": 5,
+				"appeal": "10 – 200",
+				"level": "80 +30/级（最高5,000）",
+				"reward": "5 +1/级（最高10）",
+				"services": "销售照相机手机、库存上升小、外国手机、加入高级商品、卫星电话",
+				"floor": "家电层",
+				"regulars": "仇本茂（10）",
+				"rewardNeed": "鲍弥华：完成开发项目“商务楼”；使用品质45以上的电脑商店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenant.txt 第 66 行（编号 65）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 Customer.txt 第 45 行"
+		},
+		{
+			"id": "facility-49",
+			"names": {
+				"zh-Hans": "观景台",
+				"zh-Hant": "觀景台"
+			},
+			"category": "娱乐",
+			"stats": {
+				"get": "完成开发项目“观景台”",
+				"width": 3,
+				"cost": 5000,
+				"favorite": "6F – 12F",
+				"quality": "100 – 50",
+				"topic": "150 – 255",
+				"income": "15 – 255",
+				"upkeep": "12 – 192",
+				"stock": 20,
+				"appeal": "10 – 255",
+				"level": "150 +30/级（最高5,000）",
+				"reward": "5 +1/级（最高10）",
+				"services": "望远镜、库存上升小、显示周边区域地图、销售钥匙圈、库存上升大",
+				"floor": "观景层",
+				"regulars": "鲁耀文（20）、傅堡包（20）",
+				"prerequisite": "开发项目“大规模百货商场”完成后可使用"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenant.txt 第 67 行（编号 66）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "facility-50",
+			"names": {
+				"zh-Hans": "高级便当店",
+				"zh-Hant": "高級便當店",
+				"ja": "高級弁当屋",
+				"en": "Gourmet Deli"
+			},
+			"category": "用餐",
+			"stats": {
+				"get": "谢朱莉成为常客时的奖励",
+				"width": 2,
+				"cost": 1200,
+				"favorite": "B4 – 1F, 5F, 10F, 12F",
+				"quality": 50,
+				"topic": "40 – 150",
+				"income": "12 – 55",
+				"upkeep": "8 – 160",
+				"stock": 8,
+				"appeal": "10 – 150",
+				"level": "60 +30/级（最高5,000）",
+				"reward": "5 +1/级（最高10）",
+				"services": "炸猪排便当、库存上升小、刺身便当、送餐服务、库存上升大",
+				"floor": "地下商场层",
+				"season": "秋",
+				"regulars": "于华坂（60）",
+				"rewardNeed": "谢朱莉：完成开发项目“游乐设备（第55号）”；使用品质40以上的便利店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenant.txt 第 68 行（编号 67）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 Customer.txt 第 47 行"
+		},
+		{
+			"id": "facility-51",
+			"names": {
+				"zh-Hans": "锁店",
+				"zh-Hant": "鎖行",
+				"ja": "鍵屋",
+				"en": "Locksmith"
+			},
+			"category": "日用",
+			"stats": {
+				"get": "陶渊成为常客时的奖励",
+				"width": 1,
+				"cost": 1200,
+				"favorite": "B1 – 2F, 5F, 10F",
+				"quality": 25,
+				"topic": "20 – 150",
+				"income": "8 – 40",
+				"upkeep": "2 – 128",
+				"stock": 5,
+				"appeal": "10 – 150",
+				"level": "60 +30/级（最高5,000）",
+				"reward": "5 +1/级（最高10）",
+				"services": "技术强化、异地施工、防盗措施",
+				"rewardNeed": "陶渊：完成开发项目“游乐设备（第55号）”；使用品质40以上的居酒屋"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenant.txt 第 69 行（编号 68）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 Customer.txt 第 46 行"
+		},
+		{
+			"id": "facility-52",
+			"names": {
+				"zh-Hans": "相机店",
+				"zh-Hant": "相機專賣店",
+				"ja": "カメラ店",
+				"en": "Camera St."
+			},
+			"category": "电化",
+			"stats": {
+				"get": "华桃成为常客时的奖励",
+				"width": 3,
+				"cost": 1500,
+				"favorite": "2F – 5F",
+				"quality": 30,
+				"topic": "80 – 150",
+				"income": "20 – 80",
+				"upkeep": "15 – 160",
+				"stock": 5,
+				"appeal": "10 – 150",
+				"level": "60 +30/级（最高5,000）",
+				"reward": "5 +1/级（最高10）",
+				"services": "证件照、库存上升小、销售镜片、加入高级商品、印刷影集",
+				"floor": "精品层",
+				"rewardNeed": "华桃：完成开发项目“学校”；使用品质40以上的服装店或专卖店或美发店或化妆品店或美甲店或贴身衣物店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenant.txt 第 70 行（编号 69）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 Customer.txt 第 48 行"
+		},
+		{
+			"id": "facility-53",
+			"names": {
+				"zh-Hans": "眼镜店",
+				"zh-Hant": "眼鏡行",
+				"ja": "メガネ屋",
+				"en": "Glasses St."
+			},
+			"category": "日用",
+			"stats": {
+				"get": "习未増成为常客时的奖励",
+				"width": 2,
+				"cost": 1800,
+				"favorite": "6F – 12F",
+				"quality": 50,
+				"topic": "40 – 150",
+				"income": "10 – 60",
+				"upkeep": "8 – 160",
+				"stock": 5,
+				"appeal": "10 – 150",
+				"level": "60 +30/级（最高5,000）",
+				"reward": "5 +1/级（最高10）",
+				"services": "高级眼镜、库存上升小、隐形眼镜、美瞳",
+				"floor": "绅士层",
+				"rewardNeed": "习未増：完成开发项目“大厦（第43号）”；使用品质50以上的出租录像店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenant.txt 第 71 行（编号 70）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 Customer.txt 第 53 行"
+		},
+		{
+			"id": "facility-54",
+			"names": {
+				"zh-Hans": "美甲店",
+				"zh-Hant": "美甲店",
+				"ja": "ネイルサロン",
+				"en": "Nail Salon"
+			},
+			"category": "美容",
+			"stats": {
+				"get": "柯乐成为常客时的奖励",
+				"width": 2,
+				"cost": 1200,
+				"favorite": "2F – 5F",
+				"quality": 25,
+				"topic": "50 – 220",
+				"income": "12 – 45",
+				"upkeep": "5 – 160",
+				"stock": 5,
+				"appeal": "10 – 200",
+				"level": "60 +30/级（最高5,000）",
+				"reward": "5 +1/级（最高10）",
+				"services": "指甲护理、库存上升小、美甲、加入高级商品、水晶甲",
+				"floor": "模特层",
+				"regulars": "陈梦（20）、谢慧（20）、松子零（20）、华桃（40）",
+				"rewardNeed": "柯乐：完成开发项目“水滨”；使用品质60以上的寿司店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenant.txt 第 72 行（编号 71）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 Customer.txt 第 51 行"
+		},
+		{
+			"id": "facility-55",
+			"names": {
+				"zh-Hans": "室外广场",
+				"zh-Hant": "室外廣場",
+				"ja": "屋外広場",
+				"en": "Plaza"
+			},
+			"category": "娱乐",
+			"stats": {
+				"get": "杜秘山成为常客时的奖励",
+				"width": 3,
+				"cost": 3000,
+				"favorite": "6F – 12F",
+				"quality": 80,
+				"topic": "120 – 250",
+				"income": "20 – 200",
+				"upkeep": "15 – 192",
+				"stock": 5,
+				"appeal": "10 – 200",
+				"level": "80 +30/级（最高5,000）",
+				"reward": "5 +1/级（最高10）",
+				"services": "熊猫车、库存上升小、迷你火车头、特摄表演、库存上升大",
+				"season": "夏",
+				"regulars": "鲁耀文（20）、傅堡包（20）",
+				"rewardNeed": "杜秘山：完成开发项目“商务楼（第42号）”；使用品质60以上的家电城"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenant.txt 第 73 行（编号 72）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 Customer.txt 第 49 行"
+		},
+		{
+			"id": "facility-56",
+			"names": {
+				"zh-Hans": "钟表店",
+				"zh-Hant": "鐘錶行",
+				"ja": "時計店",
+				"en": "Watch Store"
+			},
+			"category": "日用",
+			"stats": {
+				"get": "任治强成为常客时的奖励",
+				"width": 2,
+				"cost": 2000,
+				"favorite": "2F – 5F",
+				"quality": 60,
+				"topic": "50 – 150",
+				"income": "12 – 80",
+				"upkeep": "5 – 160",
+				"stock": 5,
+				"appeal": "10 – 150",
+				"level": "80 +30/级（最高5,000）",
+				"reward": "5 +1/级（最高10）",
+				"services": "更换电池、库存上升小、怀表、加入高级商品、名牌手表",
+				"floor": "绅士层",
+				"rewardNeed": "任治强：完成开发项目“高层公寓”；使用品质60以上的珠宝店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenant.txt 第 75 行（编号 74）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 Customer.txt 第 55 行"
+		},
+		{
+			"id": "facility-57",
+			"names": {
+				"zh-Hans": "日式料理店",
+				"zh-Hant": "日本料理店",
+				"ja": "和食店",
+				"en": "Japanese Fd"
+			},
+			"category": "用餐",
+			"stats": {
+				"get": "李青岛成为常客时的奖励",
+				"width": 3,
+				"cost": 1800,
+				"favorite": "B1 – 2F, 5F, 10F",
+				"quality": 50,
+				"topic": "50 – 255",
+				"income": "20 – 200",
+				"upkeep": "15 – 192",
+				"stock": 5,
+				"appeal": "10 – 255",
+				"level": "80 +30/级（最高5,000）",
+				"reward": "5 +1/级（最高10）",
+				"services": "盖浇饭、库存上升小、乌冬荞麦面、怀石料理、库存上升大",
+				"regulars": "秦巴天（20）、叶萌三（30）",
+				"rewardNeed": "李青岛：完成开发项目“马戏团”；使用品质60以上的寿司店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenant.txt 第 76 行（编号 75）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 Customer.txt 第 57 行"
+		},
+		{
+			"id": "facility-58",
+			"names": {
+				"zh-Hans": "地域物产展",
+				"zh-Hant": "各地特產展",
+				"ja": "地域物産展",
+				"en": "Exhibit Area"
+			},
+			"category": "娱乐",
+			"stats": {
+				"get": "朱豚田成为常客时的奖励",
+				"width": 4,
+				"cost": 3000,
+				"favorite": "6F – 12F",
+				"quality": 70,
+				"topic": "80 – 255",
+				"income": "40 – 255",
+				"upkeep": "15 – 288",
+				"stock": 10,
+				"appeal": "10 – 255",
+				"level": "120 +30/级（最高5,000）",
+				"reward": "5 +1/级（最高10）",
+				"services": "九州物产展、库存上升小、冲绳物产展、北海道物产展、库存上升大",
+				"floor": "餐饮层",
+				"season": "秋",
+				"regulars": "开罗姬（85）",
+				"rewardNeed": "朱豚田：完成开发项目“豪宅”；使用品质60以上的保龄球馆"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenant.txt 第 77 行（编号 76）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 Customer.txt 第 59 行"
+		},
+		{
+			"id": "facility-59",
+			"names": {
+				"zh-Hans": "果汁店",
+				"zh-Hant": "咖啡廳",
+				"ja": "バー",
+				"en": "Bar"
+			},
+			"category": "用餐",
+			"stats": {
+				"get": "猫仔成为常客时的奖励",
+				"width": 3,
+				"cost": 3500,
+				"favorite": "6F – 12F",
+				"quality": 70,
+				"topic": "80 – 255",
+				"income": "40 – 200",
+				"upkeep": "25 – 160",
+				"stock": 5,
+				"appeal": "10 – 255",
+				"level": "120 +30/级（最高5,000）",
+				"reward": "5 +1/级（最高10）",
+				"services": "苹果汁、库存上升小、自制果汁、调制果汁表演、库存上升大",
+				"floor": "观景层、饮品层",
+				"rewardNeed": "猫仔：完成开发项目“大学”；使用品质40以上的宠物店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenant.txt 第 79 行（编号 78）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 Customer.txt 第 64 行"
+		},
+		{
+			"id": "facility-60",
+			"names": {
+				"zh-Hans": "地产中介",
+				"zh-Hant": "房地產公司",
+				"ja": "不動産",
+				"en": "Real Estate"
+			},
+			"category": "日用",
+			"stats": {
+				"get": "湘季野成为常客时的奖励",
+				"width": 3,
+				"cost": 6000,
+				"favorite": "2F – 5F",
+				"quality": "90 – 70",
+				"topic": "80 – 200",
+				"income": "65 – 255",
+				"upkeep": "55 – 260",
+				"stock": 5,
+				"appeal": "10 – 200",
+				"level": "100 +30/级（最高5,000）",
+				"reward": "3 +1/级（最高5）",
+				"services": "销售独栋民居、库存上升小、高级公寓、加入高级商品、销售豪宅",
+				"season": "春",
+				"regulars": "袁壬（50）",
+				"rewardNeed": "湘季野：完成开发项目“体育场”；使用品质60以上的珠宝店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenant.txt 第 80 行（编号 79）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 Customer.txt 第 66 行"
+		},
+		{
+			"id": "facility-61",
+			"names": {
+				"zh-Hans": "贴身衣物店",
+				"zh-Hant": "內衣專賣店",
+				"ja": "下着店",
+				"en": "Lingerie Shp"
+			},
+			"category": "美容",
+			"stats": {
+				"get": "亚小伦成为常客时的奖励",
+				"width": 3,
+				"cost": 2500,
+				"favorite": "6F – 12F",
+				"quality": 35,
+				"topic": "120 – 255",
+				"income": "25 – 240",
+				"upkeep": "2 – 80",
+				"stock": 5,
+				"appeal": "10 – 255",
+				"level": "100 +30/级（最高5,000）",
+				"reward": "5 +1/级（最高10）",
+				"services": "温暖内衣、库存上升小、塑身贴身衣物、加入高级商品、兜裆布",
+				"regulars": "陈梦（20）、谢慧（20）、松子零（20）、华桃（40）、开罗君（50）",
+				"projects": "公园·开罗大厦",
+				"rewardNeed": "亚小伦：完成开发项目“高层公寓（第30号）”；使用品质50以上的家具店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenant.txt 第 81 行（编号 80）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 Customer.txt 第 67 行"
+		},
+		{
+			"id": "facility-62",
+			"names": {
+				"zh-Hans": "赛马游戏店",
+				"zh-Hant": "馬票投注站",
+				"ja": "場外馬券場",
+				"en": "Betting Shp"
+			},
+			"category": "娱乐",
+			"stats": {
+				"get": "克图拉不明飞行物成为常客时的奖励",
+				"width": 4,
+				"cost": 5000,
+				"favorite": "B1 – 2F, 5F, 10F",
+				"quality": 50,
+				"topic": "80 – 255",
+				"income": "80 – 220",
+				"upkeep": "70 – 320",
+				"stock": 5,
+				"appeal": "10 – 255",
+				"level": "150 +30/级（最高5,000）",
+				"reward": "5 +1/级（最高10）",
+				"services": "增添电视画面、库存上升小、自动售票机（第227号）、引进彩票、库存上升大",
+				"season": "冬",
+				"rewardNeed": "克图拉不明飞行物：完成开发项目“城堡”；使用品质60以上的保龄球馆"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenant.txt 第 82 行（编号 81）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 Customer.txt 第 69 行"
+		},
+		{
+			"id": "facility-63",
+			"names": {
+				"zh-Hans": "演唱会会馆",
+				"zh-Hant": "演唱會會場",
+				"ja": "ライブ会場",
+				"en": "Concert Stg"
+			},
+			"category": "娱乐",
+			"stats": {
+				"get": "森野熊科斯成为常客时的奖励",
+				"width": 4,
+				"cost": 8000,
+				"favorite": "B4 – B1",
+				"quality": 100,
+				"topic": "100 – 255",
+				"income": "90 – 210",
+				"upkeep": "80 – 320",
+				"stock": 5,
+				"appeal": "10 – 255",
+				"level": "150 +30/级（最高5,000）",
+				"reward": "5 +1/级（最高10）",
+				"services": "改善音响效果、库存上升小、改善屏幕效果、补充饮料、库存上升大",
+				"season": "夏",
+				"rewardNeed": "森野熊科斯：昴睡睡成为常客时的奖励；使用品质30以上的喷泉"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenant.txt 第 83 行（编号 82）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 Customer.txt 第 77 行"
+		},
+		{
+			"id": "facility-64",
+			"names": {
+				"zh-Hans": "博物馆",
+				"zh-Hant": "博物館",
+				"ja": "ミュージアム",
+				"en": "Museum"
+			},
+			"category": "娱乐",
+			"stats": {
+				"get": "开罗姬成为常客时的奖励",
+				"width": 4,
+				"cost": 9000,
+				"favorite": "6F – 12F",
+				"quality": "150 – 100",
+				"topic": "120 – 255",
+				"income": "100 – 220",
+				"upkeep": "60 – 320",
+				"stock": 5,
+				"appeal": "10 – 255",
+				"level": "150 +30/级（最高5,000）",
+				"reward": "5 +1/级（最高10）",
+				"services": "展示艺术品、库存上升小、展示恐龙骨架、展示国宝、库存上升大",
+				"floor": "假日层",
+				"rewardNeed": "开罗姬：开罗君成为常客时的奖励；使用品质85以上的地域物产展"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenant.txt 第 84 行（编号 83）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 Customer.txt 第 84 行"
+		},
+		{
+			"id": "facility-65",
+			"names": {
+				"zh-Hans": "天象仪",
+				"zh-Hant": "天象儀"
+			},
+			"category": "娱乐",
+			"stats": {
+				"get": "完成开发项目“天象仪”",
+				"width": 4,
+				"cost": 15000,
+				"favorite": "6F – 12F",
+				"quality": "150 – 100",
+				"topic": "120 – 255",
+				"income": "120 – 210",
+				"upkeep": "110 – 320",
+				"stock": 5,
+				"appeal": "10 – 255",
+				"level": "150 +30/级（最高5,000）",
+				"reward": "5 +1/级（最高10）",
+				"services": "可躺座椅、库存上升小、大荧幕、最新投影仪、库存上升大",
+				"floor": "假日层",
+				"season": "夏",
+				"prerequisite": "开发项目“观景台”完成后可使用",
+				"requiredFor": "5星百货商场"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenant.txt 第 85 行（编号 84）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "facility-66",
+			"names": {
+				"zh-Hans": "俱乐部",
+				"zh-Hant": "俱樂部",
+				"ja": "カジノ",
+				"en": "Casino"
+			},
+			"category": "娱乐",
+			"stats": {
+				"get": "在百货商场排名中位列第1",
+				"width": 4,
+				"cost": 20000,
+				"favorite": "6F – 12F",
+				"quality": "150 – 100",
+				"topic": "150 – 255",
+				"income": "150 – 255",
+				"upkeep": "120 – 320",
+				"stock": 5,
+				"appeal": "10 – 255",
+				"level": "150 +30/级（最高5,000）",
+				"reward": "5 +1/级（最高10）",
+				"services": "大富翁、库存上升小、拼图机、兔女郎、库存上升大",
+				"floor": "名流层、豪华层",
+				"regulars": "劳木纪（160）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenant.txt 第 86 行（编号 85）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "facility-67",
+			"names": {
+				"zh-Hans": "公用电话",
+				"zh-Hant": "公用電話",
+				"ja": "公衆電話",
+				"en": "Payphones"
+			},
+			"category": "设备",
+			"stats": {
+				"get": "新游戏开始时即可使用",
+				"width": 1,
+				"cost": 100,
+				"quality": 10,
+				"topic": "5 – 60",
+				"income": "1 – 6",
+				"upkeep": "2 – 40",
+				"stock": 50,
+				"appeal": "10 – 60",
+				"level": "50 +30/级（最高5,000）",
+				"reward": "4 +1/级（最高8）",
+				"services": "提高网络速度、开通电话卡、骨传导功能",
+				"floor": "舒爽层、生活层",
+				"regulars": "仇本茂（10）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenant.txt 第 10 行（编号 9）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "facility-68",
+			"names": {
+				"zh-Hans": "自动贩卖机",
+				"zh-Hant": "自動販賣機",
+				"ja": "自販機",
+				"en": "Vending M."
+			},
+			"category": "设备",
+			"stats": {
+				"get": "新游戏开始时即可使用",
+				"width": 1,
+				"cost": 100,
+				"quality": 10,
+				"topic": "5 – 70",
+				"income": "2 – 8",
+				"upkeep": "2 – 60",
+				"stock": 8,
+				"appeal": "10 – 60",
+				"level": "50 +30/级（最高5,000）",
+				"reward": "4 +1/级（最高8）",
+				"services": "无糖咖啡、甄选绿茶、运动饮料",
+				"floor": "儿童层、舒爽层、休闲层、饮品层",
+				"regulars": "金二郎（15）、苏蒙克（10）、钟杨志（10）、莫佳（20）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenant.txt 第 11 行（编号 10）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "facility-69",
+			"names": {
+				"zh-Hans": "休息处",
+				"zh-Hant": "休息處",
+				"ja": "休憩所",
+				"en": "Rest Area"
+			},
+			"category": "设备",
+			"stats": {
+				"get": "新游戏开始时即可购买",
+				"width": 1,
+				"cost": 150,
+				"quality": 10,
+				"topic": "10 – 25",
+				"upkeep": "3 – 80",
+				"stock": 50,
+				"appeal": "10 – 60",
+				"level": "50 +30/级（最高5,000）",
+				"reward": "4 +1/级（最高8）",
+				"services": "设置禁烟区、育儿区、休息区",
+				"floor": "队列层、舒爽层、休闲层、约会层",
+				"regulars": "金二郎（15）、苏蒙克（10）、钟杨志（10）、莫佳（20）",
+				"projects": "商务中心·停车场",
+				"planPrice": 10
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenant.txt 第 19 行（编号 18）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "facility-70",
+			"names": {
+				"zh-Hans": "洗手间",
+				"zh-Hant": "洗手間",
+				"ja": "トイレ",
+				"en": "Restrooms"
+			},
+			"category": "设备",
+			"stats": {
+				"get": "新游戏开始时即可购买",
+				"width": 1,
+				"cost": 200,
+				"quality": 10,
+				"topic": "15 – 45",
+				"upkeep": "3 – 64",
+				"stock": 50,
+				"appeal": "10 – 60",
+				"level": "50 +30/级（最高5,000）",
+				"reward": "4 +1/级（最高8）",
+				"services": "彻底除臭、勤奋清扫、卫洗利",
+				"regulars": "金二郎（15）、苏蒙克（10）、钟杨志（10）、莫佳（20）",
+				"planPrice": 10
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenant.txt 第 20 行（编号 19）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "facility-71",
+			"names": {
+				"zh-Hans": "投币储物柜",
+				"zh-Hant": "投幣儲物櫃",
+				"ja": "コインロッカー",
+				"en": "Lockers"
+			},
+			"category": "设备",
+			"stats": {
+				"get": "百货商场达到1星级后可购买",
+				"width": 1,
+				"cost": 150,
+				"quality": 10,
+				"topic": "20 – 50",
+				"income": "2 – 8",
+				"upkeep": "5 – 64",
+				"stock": 50,
+				"appeal": "10 – 60",
+				"level": "50 +30/级（最高5,000）",
+				"reward": "4 +1/级（最高8）",
+				"services": "升级门锁、电子化、返还金钱",
+				"floor": "娱乐层",
+				"planPrice": 20,
+				"rank": "月收入250、店铺10家、常客3人，建有杂货店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenant.txt 第 24 行（编号 23）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 ranking_eva.txt 第 1 行"
+		},
+		{
+			"id": "facility-72",
+			"names": {
+				"zh-Hans": "服务台",
+				"zh-Hant": "服務台",
+				"ja": "サービスカウンター",
+				"en": "Service C."
+			},
+			"category": "设备",
+			"stats": {
+				"get": "百货商场达到1星级后可购买",
+				"width": 2,
+				"cost": 3500,
+				"quality": 20,
+				"topic": "70 – 150",
+				"upkeep": "35 – 192",
+				"stock": 50,
+				"appeal": "10 – 255",
+				"level": "70 +30/级（最高5,000）",
+				"reward": "4 +1/级（最高8）",
+				"services": "配送服务、迷路儿童中心、店内广播",
+				"floor": "生活层、博识层",
+				"planPrice": 135,
+				"rank": "月收入250、店铺10家、常客3人，建有杂货店",
+				"requiredFor": "3星百货商场"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenant.txt 第 29 行（编号 28）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 ranking_eva.txt 第 1 行"
+		},
+		{
+			"id": "facility-73",
+			"names": {
+				"zh-Hans": "喷泉",
+				"zh-Hant": "噴泉",
+				"ja": "噴水",
+				"en": "Fountain"
+			},
+			"category": "设备",
+			"stats": {
+				"get": "百货商场达到3星级后可购买",
+				"width": 1,
+				"cost": 500,
+				"quality": 10,
+				"topic": "65 – 120",
+				"upkeep": "50 – 160",
+				"stock": 50,
+				"appeal": "10 – 150",
+				"level": "60 +30/级（最高5,000）",
+				"reward": "4 +1/级（最高8）",
+				"services": "净化功能（第152号）、宽敞长椅、增添观赏鱼",
+				"floor": "休闲层",
+				"regulars": "金二郎（15）、苏蒙克（10）、钟杨志（10）、莫佳（20）、森野熊科斯（30）",
+				"planPrice": 65,
+				"rank": "月收入1,500、店铺30家、常客8人，建有服务台"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenant.txt 第 35 行（编号 34）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 ranking_eva.txt 第 3 行"
+		},
+		{
+			"id": "facility-74",
+			"names": {
+				"zh-Hans": "扭蛋机",
+				"zh-Hant": "扭蛋機",
+				"ja": "カプセル機",
+				"en": "Toy Disp."
+			},
+			"category": "设备",
+			"stats": {
+				"get": "毕山探成为常客时的奖励",
+				"width": 1,
+				"cost": 200,
+				"quality": 10,
+				"topic": "15 – 70",
+				"income": "1 – 12",
+				"upkeep": "1 – 48",
+				"stock": 5,
+				"appeal": "10 – 60",
+				"level": "50 +30/级（最高5,000）",
+				"reward": "4 +1/级（最高10）",
+				"services": "钥匙圈、橡皮泥、玩偶橡皮擦",
+				"floor": "儿童层、玩具层",
+				"regulars": "孟小楚（15）",
+				"rewardNeed": "毕山探：新游戏开始时即可使用；使用品质15以上的蔬菜店或食品专柜或水产店或肉店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenant.txt 第 49 行（编号 48）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 Customer.txt 第 4 行"
+		},
+		{
+			"id": "facility-75",
+			"names": {
+				"zh-Hans": "观叶植物",
+				"zh-Hant": "觀葉植物",
+				"ja": "観葉植物",
+				"en": "Leafy Plant"
+			},
+			"category": "设备",
+			"stats": {
+				"get": "苏蒙克成为常客时的奖励",
+				"width": 1,
+				"cost": 200,
+				"quality": 10,
+				"topic": "30 – 100",
+				"upkeep": "3 – 80",
+				"stock": 50,
+				"appeal": "10 – 150",
+				"level": "50 +30/级（最高5,000）",
+				"reward": "4 +1/级（最高8）",
+				"services": "松树、仙人掌、盆栽",
+				"floor": "早餐层",
+				"regulars": "金二郎（15）、苏蒙克（10）、钟杨志（10）、莫佳（20）",
+				"rewardNeed": "苏蒙克：完成开发项目“平地”；使用品质10以上的自动贩卖机或休息处或洗手间或喷泉或观叶植物或吊灯商店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenant.txt 第 54 行（编号 53）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 Customer.txt 第 9 行"
+		},
+		{
+			"id": "facility-76",
+			"names": {
+				"zh-Hans": "自动取款机",
+				"zh-Hant": "銀行ATM",
+				"ja": "銀行ATM",
+				"en": "ATM"
+			},
+			"category": "设备",
+			"stats": {
+				"get": "莫峰成为常客时的奖励",
+				"width": 1,
+				"cost": 5000,
+				"quality": 50,
+				"topic": "60 – 130",
+				"income": "2 – 15",
+				"upkeep": "25 – 160",
+				"stock": 50,
+				"appeal": "10 – 60",
+				"level": "80 +30/级（最高5,000）",
+				"reward": "4 +1/级（最高8）",
+				"services": "安全防范措施、防伪、防偷窥",
+				"floor": "博识层",
+				"rewardNeed": "莫峰：完成开发项目“游乐园”；使用品质40以上的餐馆"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenant.txt 第 74 行（编号 73）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 Customer.txt 第 62 行"
+		},
+		{
+			"id": "facility-77",
+			"names": {
+				"zh-Hans": "吊灯商店",
+				"zh-Hant": "吊燈專賣店",
+				"ja": "シャンデリア",
+				"en": "Chandelier"
+			},
+			"category": "设备",
+			"stats": {
+				"get": "柳喜成为常客时的奖励",
+				"width": 1,
+				"cost": 4500,
+				"quality": 70,
+				"topic": "45 – 160",
+				"upkeep": "30 – 160",
+				"stock": 50,
+				"appeal": "10 – 150",
+				"level": "100 +30/级（最高5,000）",
+				"reward": "4 +1/级（最高8）",
+				"services": "休闲区、迎宾饮品",
+				"floor": "名流层",
+				"regulars": "金二郎（15）、苏蒙克（10）、钟杨志（10）、莫佳（20）",
+				"rewardNeed": "柳喜：完成开发项目“酒店”；使用品质40以上的澡堂"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenant.txt 第 78 行（编号 77）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 Customer.txt 第 60 行"
+		},
+		{
+			"id": "facility-78",
+			"names": {
+				"zh-Hans": "道路",
+				"zh-Hant": "道路"
+			},
+			"category": "通道与交通",
+			"stats": {
+				"get": "新游戏开始时即可使用",
+				"width": 1,
+				"cost": 10,
+				"level": "10 +20/级（最高50）",
+				"reward": "5 +1/级（最高15）",
+				"favorite": "1F"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenant.txt 第 1 行（编号 0）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "facility-79",
+			"names": {
+				"zh-Hans": "楼梯",
+				"zh-Hant": "樓梯"
+			},
+			"category": "通道与交通",
+			"stats": {
+				"get": "新游戏开始时即可使用",
+				"width": 1,
+				"cost": 50,
+				"upkeep": 2,
+				"level": "10 +20/级（最高50）",
+				"reward": "5 +1/级（最高15）",
+				"favorite": "1F"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenant.txt 第 2 行（编号 1）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "facility-80",
+			"names": {
+				"zh-Hans": "楼梯2",
+				"zh-Hant": "樓梯2",
+				"ja": "階段２",
+				"en": "Stairway 2"
+			},
+			"category": "通道与交通",
+			"stats": {
+				"width": 2,
+				"cost": 0,
+				"reward": "0 +1/级（最高15）",
+				"favorite": "1F"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenant.txt 第 3 行（编号 2）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "facility-81",
+			"names": {
+				"zh-Hans": "自动扶梯",
+				"zh-Hant": "手扶梯"
+			},
+			"category": "通道与交通",
+			"stats": {
+				"get": "完成开发项目“自动扶梯”",
+				"width": 2,
+				"cost": 300,
+				"upkeep": 5,
+				"level": "10 +20/级（最高50）",
+				"reward": "5 +1/级（最高15）",
+				"favorite": "1F",
+				"prerequisite": "开发项目“公交站”完成后可使用"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenant.txt 第 4 行（编号 3）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "facility-82",
+			"names": {
+				"zh-Hans": "电梯",
+				"zh-Hant": "電梯",
+				"ja": "エレベーター",
+				"en": "Elevator"
+			},
+			"category": "通道与交通",
+			"stats": {
+				"get": "完成开发项目“电梯”",
+				"width": 1,
+				"cost": 100,
+				"upkeep": 10,
+				"level": "10 +20/级（最高50）",
+				"reward": "5 +1/级（最高15）",
+				"favorite": "1F",
+				"prerequisite": "开发项目“中规模百货商场”完成后可使用"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenant.txt 第 5 行（编号 4）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "facility-83",
+			"names": {
+				"zh-Hans": "出入口",
+				"zh-Hant": "出入口",
+				"ja": "出入り口",
+				"en": "Entrance"
+			},
+			"category": "通道与交通",
+			"stats": {
+				"width": 1,
+				"cost": 0,
+				"reward": "5 +1/级（最高15）",
+				"favorite": "1F"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenant.txt 第 6 行（编号 5）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "facility-84",
+			"names": {
+				"zh-Hans": "公交站",
+				"zh-Hant": "公車站"
+			},
+			"category": "通道与交通",
+			"stats": {
+				"get": "完成开发项目“公交站”",
+				"width": 2,
+				"cost": 500,
+				"upkeep": "10 – 150",
+				"stock": 10,
+				"level": "30 +6/级（最高5,000）",
+				"reward": "5 +1/级（最高10）",
+				"favorite": "1F",
+				"prerequisite": "开发项目“小规模百货商场”完成后可使用"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenant.txt 第 7 行（编号 6）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "facility-85",
+			"names": {
+				"zh-Hans": "地铁",
+				"zh-Hant": "地鐵"
+			},
+			"category": "通道与交通",
+			"stats": {
+				"get": "完成开发项目“地铁”",
+				"width": 4,
+				"cost": 2500,
+				"upkeep": "10 – 150",
+				"stock": 5,
+				"level": "30 +6/级（最高5,000）",
+				"reward": "5 +1/级（最高10）",
+				"favorite": "1F",
+				"prerequisite": "开发项目“地下百货商场”完成后可使用"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenant.txt 第 8 行（编号 7）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "facility-86",
+			"names": {
+				"zh-Hans": "直升机平台",
+				"zh-Hant": "直升機停機坪"
+			},
+			"category": "通道与交通",
+			"stats": {
+				"get": "完成开发项目“直升机平台”",
+				"width": 2,
+				"cost": 5000,
+				"upkeep": "10 – 150",
+				"stock": 5,
+				"level": "30 +6/级（最高5,000）",
+				"reward": "5 +1/级（最高10）",
+				"favorite": "1F",
+				"prerequisite": "开发项目“天象仪”完成后可使用"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenant.txt 第 9 行（编号 8）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		}
+	]
+}

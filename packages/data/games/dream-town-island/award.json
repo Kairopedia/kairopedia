@@ -1,0 +1,212 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "dream-town-island",
+	"type": "award",
+	"label": "城市升级条件",
+	"columns": {
+		"level": {
+			"label": "城市级别"
+		},
+		"max": {
+			"label": "居民上限"
+		},
+		"prev": {
+			"label": "上一级城市"
+		},
+		"targets": {
+			"label": "升至本级的目标"
+		},
+		"gift": {
+			"label": "升级赠送设施（1个）"
+		}
+	},
+	"items": [
+		{
+			"id": "rank-tr0",
+			"names": {
+				"zh-Hans": "新建村落",
+				"ja": "できたて集落",
+				"en": "Fresh Settlement",
+				"zh-Hant": "剛形成的聚落"
+			},
+			"stats": {
+				"level": 1,
+				"max": 15
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/TownRank.txt 第 1 行（编号 0）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "rank-tr1",
+			"names": {
+				"zh-Hans": "村落",
+				"ja": "集落",
+				"en": "Settlement",
+				"zh-Hant": "聚落"
+			},
+			"stats": {
+				"level": 2,
+				"max": 25,
+				"prev": "新建村落",
+				"targets": "为城市招纳3位居民；建造10幢建筑；地价合计超过250G；议事会成功1次",
+				"gift": "地铁"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/TownRank.txt 第 2 行（编号 1）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据TownRank.txt 第 1 行（编号 0）、TownRankCond.txt 第 1 行（编号 0）、TownRankCond.txt 第 2 行（编号 1）、TownRankCond.txt 第 3 行（编号 2）、TownRankCond.txt 第 4 行（编号 3）、Event.txt 第 196 行（编号 269）、ChipModel.txt 第 276 行（编号 10001）"
+		},
+		{
+			"id": "rank-tr2",
+			"names": {
+				"zh-Hans": "村庄",
+				"ja": "村",
+				"en": "Village",
+				"zh-Hant": "村子"
+			},
+			"stats": {
+				"level": 3,
+				"max": 35,
+				"prev": "村落",
+				"targets": "为城市招纳10位居民；建造30幢建筑；购买股票数超过3股；建筑的人气合计超过825",
+				"gift": "牧场"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/TownRank.txt 第 3 行（编号 2）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据TownRank.txt 第 2 行（编号 1）、TownRankCond.txt 第 5 行（编号 4）、TownRankCond.txt 第 6 行（编号 5）、TownRankCond.txt 第 7 行（编号 6）、TownRankCond.txt 第 8 行（编号 7）、Event.txt 第 197 行（编号 270）、ChipModel.txt 第 174 行（编号 6002）"
+		},
+		{
+			"id": "rank-tr3",
+			"names": {
+				"zh-Hans": "偏僻小镇",
+				"ja": "田舎町",
+				"en": "Small Town",
+				"zh-Hant": "鄉下城鎮"
+			},
+			"stats": {
+				"level": 4,
+				"max": 45,
+				"prev": "村庄",
+				"targets": "议事会成功5次；建造60幢建筑；城市诞生1对恋人；住宅的舒适感合计超过720",
+				"gift": "神社"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/TownRank.txt 第 4 行（编号 3）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据TownRank.txt 第 3 行（编号 2）、TownRankCond.txt 第 9 行（编号 8）、TownRankCond.txt 第 10 行（编号 9）、TownRankCond.txt 第 11 行（编号 10）、TownRankCond.txt 第 12 行（编号 11）、Event.txt 第 198 行（编号 271）、ChipModel.txt 第 141 行（编号 4072）"
+		},
+		{
+			"id": "rank-tr4",
+			"names": {
+				"zh-Hans": "小镇",
+				"ja": "町",
+				"en": "Town",
+				"zh-Hant": "城鎮"
+			},
+			"stats": {
+				"level": 5,
+				"max": 55,
+				"prev": "偏僻小镇",
+				"targets": "为城市招纳30位居民；议事会成功15次；地价合计超过6,600G；持有资金超过3,000G",
+				"gift": "山"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/TownRank.txt 第 5 行（编号 4）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据TownRank.txt 第 4 行（编号 3）、TownRankCond.txt 第 13 行（编号 12）、TownRankCond.txt 第 14 行（编号 13）、TownRankCond.txt 第 15 行（编号 14）、TownRankCond.txt 第 16 行（编号 15）、Event.txt 第 199 行（编号 272）、ChipModel.txt 第 171 行（编号 5017）"
+		},
+		{
+			"id": "rank-tr5",
+			"names": {
+				"zh-Hans": "地方城市",
+				"ja": "地方都市",
+				"en": "Minor City",
+				"zh-Hant": "地區都市"
+			},
+			"stats": {
+				"level": 6,
+				"max": 65,
+				"prev": "小镇",
+				"targets": "称号获得率30%；购买股票数超过50股；诞生3对结婚的情侣；住宅的舒适感合计超过3,510",
+				"gift": "寺庙"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/TownRank.txt 第 6 行（编号 5）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据TownRank.txt 第 5 行（编号 4）、TownRankCond.txt 第 17 行（编号 16）、TownRankCond.txt 第 18 行（编号 17）、TownRankCond.txt 第 19 行（编号 18）、TownRankCond.txt 第 20 行（编号 19）、Event.txt 第 200 行（编号 273）、ChipModel.txt 第 142 行（编号 4073）"
+		},
+		{
+			"id": "rank-tr6",
+			"names": {
+				"zh-Hans": "都市",
+				"zh-Hant": "都市",
+				"ja": "都市",
+				"en": "City"
+			},
+			"stats": {
+				"level": 7,
+				"max": 75,
+				"prev": "地方城市",
+				"targets": "为城市招纳50位居民；城市诞生10对恋人；议事会成功25次；称号获得率40%",
+				"gift": "瞭望塔"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/TownRank.txt 第 7 行（编号 6）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据TownRank.txt 第 6 行（编号 5）、TownRankCond.txt 第 21 行（编号 20）、TownRankCond.txt 第 22 行（编号 21）、TownRankCond.txt 第 23 行（编号 22）、TownRankCond.txt 第 24 行（编号 23）、Event.txt 第 201 行（编号 274）、ChipModel.txt 第 147 行（编号 4078）"
+		},
+		{
+			"id": "rank-tr7",
+			"names": {
+				"zh-Hans": "大都市",
+				"ja": "大都会",
+				"en": "Major City",
+				"zh-Hant": "大都會"
+			},
+			"stats": {
+				"level": 8,
+				"max": 85,
+				"prev": "都市",
+				"targets": "为城市招纳60位居民；购买股票数超过250股；诞生15对结婚的情侣；住宅的舒适感合计超过6,750",
+				"gift": "五重塔"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/TownRank.txt 第 8 行（编号 7）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据TownRank.txt 第 7 行（编号 6）、TownRankCond.txt 第 25 行（编号 24）、TownRankCond.txt 第 26 行（编号 25）、TownRankCond.txt 第 27 行（编号 26）、TownRankCond.txt 第 28 行（编号 27）、Event.txt 第 202 行（编号 275）、ChipModel.txt 第 145 行（编号 4076）"
+		},
+		{
+			"id": "rank-tr8",
+			"names": {
+				"zh-Hans": "巨型都市",
+				"ja": "マンモス都市",
+				"en": "Metropolis",
+				"zh-Hant": "超巨大城市"
+			},
+			"stats": {
+				"level": 9,
+				"max": 100,
+				"prev": "大都市",
+				"targets": "为城市招纳70位居民；持有资金超过10,000G；称号获得率55%；建筑的人气合计超过13,500",
+				"gift": "日本城"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/TownRank.txt 第 9 行（编号 8）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据TownRank.txt 第 8 行（编号 7）、TownRankCond.txt 第 29 行（编号 28）、TownRankCond.txt 第 30 行（编号 29）、TownRankCond.txt 第 31 行（编号 30）、TownRankCond.txt 第 32 行（编号 31）、Event.txt 第 203 行（编号 276）、ChipModel.txt 第 165 行（编号 5011）"
+		},
+		{
+			"id": "rank-tr9",
+			"names": {
+				"zh-Hans": "超大城市",
+				"ja": "メガシティ",
+				"en": "Megacity",
+				"zh-Hant": "大城市"
+			},
+			"stats": {
+				"level": 10,
+				"max": 250,
+				"prev": "巨型都市",
+				"targets": "为城市招纳80位居民；地价合计超过44,400G；称号获得率70%；购买股票数超过1,000股",
+				"gift": "开罗雕像"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/TownRank.txt 第 10 行（编号 9）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据TownRank.txt 第 9 行（编号 8）、TownRankCond.txt 第 33 行（编号 32）、TownRankCond.txt 第 34 行（编号 33）、TownRankCond.txt 第 35 行（编号 34）、TownRankCond.txt 第 36 行（编号 35）、Event.txt 第 204 行（编号 277）、ChipModel.txt 第 250 行（编号 8023）"
+		}
+	]
+}

@@ -1,0 +1,2034 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "high-sea-saga",
+	"type": "mechanic",
+	"label": "港口经营、船内管理与探索（简中暂译）",
+	"columns": {
+		"use": {
+			"label": "用途"
+		},
+		"tip": {
+			"label": "提示"
+		},
+		"related": {
+			"label": "相关玩法"
+		},
+		"islands": {
+			"label": "原有布局所在岛（不含王国据点）"
+		}
+	},
+	"items": [
+		{
+			"id": "port-0",
+			"names": {
+				"zh-Hans": "空地",
+				"zh-Hant": "空地",
+				"ja": "空地",
+				"en": "Vacant Lot"
+			},
+			"category": "建造",
+			"stats": {
+				"use": "可在这里建商店。",
+				"tip": "在岛上使用「岛上建造」，不用挪动船内的设施。",
+				"islands": "荣华岛（2块）、商业岛（2块）、南国岛（3块）、大国岛（3块）、文静岛（3块）、不思议之岛（3块）、安宁岛（3块）、半袖岛（3块）、明朗大国（4块）、糊涂岛（1块）、微微岛（1块）、开罗岛（2块）、秘境小岛（3块）、朦胧岛（2块）"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.6.2",
+			"source": "Android 联网版 2.6.2 日英语言包，wharf_block.txt ID 0，talk.txt ID 8、769，wharf_chip.txt ID 16（建築場所）；city.txt ID → wharf_area.txt ID：3→17、18，4→22、23，8→34、35、36，10→42、43、44，12→48、49、50，15→57、58、59，19→67、68、69，21→74、75、76，23→82、83、84、85，27→96，28→100，33→112、113，35→118、119、120，38→128、129；wharf_block.txt ID 0；简中暂译"
+		},
+		{
+			"id": "port-1",
+			"names": {
+				"zh-Hans": "酒场",
+				"zh-Hant": "酒場",
+				"ja": "酒場",
+				"en": "Tavern"
+			},
+			"otherNames": [
+				{
+					"name": "酒馆",
+					"note": "原译名"
+				}
+			],
+			"category": "招募",
+			"stats": {
+				"use": "招募船员。",
+				"tip": "需要补充人手时可留意每月 5 日的酒场折扣提示。"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.6.2",
+			"source": "Android 联网版 2.6.2 日英语言包，wharf_block.txt ID 1，weeklybonus.txt ID 19；简中暂译"
+		},
+		{
+			"id": "port-2",
+			"names": {
+				"zh-Hans": "道具屋",
+				"zh-Hant": "道具屋",
+				"ja": "ｱｲﾃﾑ屋",
+				"en": "Item Shop"
+			},
+			"otherNames": [
+				{
+					"name": "道具店",
+					"note": "原译名"
+				}
+			],
+			"category": "购物",
+			"stats": {
+				"use": "出售道具。",
+				"tip": "岛上商店能补给物资。船员前往补给时，使用过的设施会积累经验。"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.6.2",
+			"source": "Android 联网版 2.6.2 日英语言包，wharf_block.txt ID 2，talk.txt ID 126，help.txt 第 25 节；简中暂译"
+		},
+		{
+			"id": "port-7",
+			"names": {
+				"zh-Hans": "饰品店",
+				"zh-Hant": "飾品店",
+				"ja": "ｱｸｾｻﾘ店",
+				"en": "Acc. Shop"
+			},
+			"category": "购物",
+			"stats": {
+				"use": "出售饰品。",
+				"tip": "想让店里更容易出现高价商品，可投资提高商店的等级上限。",
+				"islands": "商业岛、深处岛"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.6.2",
+			"source": "Android 联网版 2.6.2 日英语言包，wharf_block.txt ID 7、19，help.txt 第 26 节；city.txt ID → wharf_area.txt ID：4→25，32→110；wharf_block.txt ID 19；简中暂译"
+		},
+		{
+			"id": "port-8",
+			"names": {
+				"zh-Hans": "宠物牧场",
+				"zh-Hant": "寵物牧場",
+				"ja": "ﾓﾝｽﾀｰ牧場",
+				"en": "Monster Farm"
+			},
+			"otherNames": [
+				{
+					"name": "魔物牧场",
+					"note": "原译名"
+				}
+			],
+			"category": "培育",
+			"stats": {
+				"use": "寄放魔物蛋，等待孵化。",
+				"tip": "放好蛋后再点一次，用道具培育。离岛后也能在其他牧场照料寄放的魔物。",
+				"islands": "商业岛、湖畔岛、近迫岛、糊涂岛"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.6.2",
+			"source": "Android 联网版 2.6.2 日英语言包，wharf_block.txt ID 8、37，talk.txt ID 133、185；city.txt ID → wharf_area.txt ID：4→24，7→32，17→63，27→94；wharf_block.txt ID 37；简中暂译"
+		},
+		{
+			"id": "port-10",
+			"names": {
+				"zh-Hans": "民家",
+				"zh-Hant": "民家",
+				"ja": "民家",
+				"en": "Hut"
+			},
+			"otherNames": [
+				{
+					"name": "民宅",
+					"note": "原译名"
+				}
+			],
+			"category": "住宅",
+			"stats": {
+				"use": "供岛民居住，增加势力。",
+				"tip": "让岛民上船购物，他们的住宅就有机会升级。",
+				"islands": "近邻岛、怠倦岛、登城岛、莞尔岛"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.6.2",
+			"source": "Android 联网版 2.6.2 日英语言包，wharf_block.txt ID 10、26，talk.txt ID 769；city.txt ID → wharf_area.txt ID：1→11，2→14，9→40，20→71；wharf_block.txt ID 10；简中暂译"
+		},
+		{
+			"id": "port-11",
+			"names": {
+				"zh-Hans": "一户家",
+				"zh-Hant": "一戶家",
+				"ja": "一軒家",
+				"en": "House"
+			},
+			"otherNames": [
+				{
+					"name": "独栋住宅",
+					"note": "原译名"
+				}
+			],
+			"category": "住宅",
+			"stats": {
+				"use": "供岛民居住，增加势力。",
+				"tip": "让岛民上船购物，他们的住宅就有机会升级。",
+				"islands": "荣华岛、极寒岛、近迫岛、莞尔岛"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.6.2",
+			"source": "Android 联网版 2.6.2 日英语言包，wharf_block.txt ID 11，talk.txt ID 769；city.txt ID → wharf_area.txt ID：3→19，14→54，17→64，20→72；wharf_block.txt ID 11；简中暂译"
+		},
+		{
+			"id": "port-12",
+			"names": {
+				"zh-Hans": "豪华的家",
+				"zh-Hant": "豪華的家",
+				"ja": "豪華な家",
+				"en": "Fancy House"
+			},
+			"otherNames": [
+				{
+					"name": "豪宅",
+					"note": "原译名"
+				}
+			],
+			"category": "住宅",
+			"stats": {
+				"use": "供岛民居住，增加势力。",
+				"tip": "让岛民上船购物，他们的住宅就有机会升级。",
+				"islands": "文静岛、负极岛、休闲岛、吃货岛"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.6.2",
+			"source": "Android 联网版 2.6.2 日英语言包，wharf_block.txt ID 12，talk.txt ID 769；city.txt ID → wharf_area.txt ID：12→51，22→80，25→88，31→106；wharf_block.txt ID 12；简中暂译"
+		},
+		{
+			"id": "port-13",
+			"names": {
+				"zh-Hans": "风车小屋",
+				"zh-Hant": "風車小屋",
+				"ja": "風車小屋",
+				"en": "Water Wheel"
+			},
+			"category": "势力",
+			"stats": {
+				"use": "增加势力。",
+				"tip": "日文写的是风车，英文写作 Water Wheel（水车），指同一条建筑记录。",
+				"islands": "湖畔岛、深处岛、沉闷岛"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.6.2",
+			"source": "Android 联网版 2.6.2 日英语言包，wharf_block.txt ID 13、27，wharf_chip.txt ID 49（風車）；city.txt ID → wharf_area.txt ID：7→31，32→108，36→123；wharf_block.txt ID 13；简中暂译"
+		},
+		{
+			"id": "port-14",
+			"names": {
+				"zh-Hans": "灯台小屋",
+				"zh-Hant": "燈臺小屋",
+				"ja": "灯台小屋",
+				"en": "Lighthouse"
+			},
+			"otherNames": [
+				{
+					"name": "灯塔小屋",
+					"note": "原译名"
+				}
+			],
+			"category": "势力",
+			"stats": {
+				"use": "增加势力。",
+				"tip": "想进军新大陆，可在岛上停留，提升岛上设施等级来积累势力。",
+				"islands": "登城岛、夜安岛、慰问岛"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.6.2",
+			"source": "Android 联网版 2.6.2 日英语言包，wharf_block.txt ID 14、28，help.txt 第 34 节，wharf_chip.txt ID 42（灯台）；city.txt ID → wharf_area.txt ID：9→39，26→92，29→102；wharf_block.txt ID 14；简中暂译"
+		},
+		{
+			"id": "port-21",
+			"names": {
+				"zh-Hans": "王宫",
+				"zh-Hant": "王宮",
+				"ja": "王の間",
+				"en": "Throne Room"
+			},
+			"otherNames": [
+				{
+					"name": "王座厅",
+					"note": "原译名"
+				}
+			],
+			"category": "王室",
+			"stats": {
+				"use": "拜见国王。",
+				"tip": "开局在地图左上角找王宫。收到国王来信后，可以再去查看新的奖励条件。"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.6.2",
+			"source": "Android 联网版 2.6.2 日英语言包，wharf_block.txt ID 21，talk.txt ID 0、42，resident.txt ID 17（王様からの手紙 / King's Letter）；简中暂译"
+		},
+		{
+			"id": "port-22",
+			"names": {
+				"zh-Hans": "海贼的基地",
+				"zh-Hant": "海賊的基地",
+				"ja": "海賊のｱｼﾞﾄ",
+				"en": "Pirate Den"
+			},
+			"otherNames": [
+				{
+					"name": "海贼据点",
+					"note": "原译名"
+				}
+			],
+			"category": "出发",
+			"stats": {
+				"use": "从这里出发执行任务。"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.6.2",
+			"source": "Android 联网版 2.6.2 日英语言包，wharf_block.txt ID 22；简中暂译"
+		},
+		{
+			"id": "port-23",
+			"names": {
+				"zh-Hans": "冒险的入口",
+				"zh-Hant": "冒險的入口",
+				"ja": "冒険の入口",
+				"en": "Adventure Port"
+			},
+			"otherNames": [
+				{
+					"name": "冒险入口",
+					"note": "原译名"
+				}
+			],
+			"category": "出发",
+			"stats": {
+				"use": "从这里出发执行任务。",
+				"tip": "要在岛上停留才能出发。"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.6.2",
+			"source": "Android 联网版 2.6.2 日英语言包，wharf_block.txt ID 23、24、25，help.txt 第 16 节；简中暂译"
+		},
+		{
+			"id": "port-29",
+			"names": {
+				"zh-Hans": "双六屋",
+				"zh-Hant": "雙六屋",
+				"ja": "スゴロク屋",
+				"en": "Dice Game"
+			},
+			"otherNames": [
+				{
+					"name": "双六店",
+					"note": "原译名"
+				}
+			],
+			"category": "娱乐",
+			"stats": {
+				"use": "玩双六赢取稀有道具。",
+				"tip": "还有机会获得开罗点数，供兑换船内设施用。",
+				"islands": "温和岛、大国岛、负极岛、微微岛、开罗岛、鸟取岛"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.6.2",
+			"source": "Android 联网版 2.6.2 日英语言包，wharf_block.txt ID 29、33，help.txt 第 41 节；city.txt ID → wharf_area.txt ID：6→28，10→45，22→78，28→98，33→114，37→125；wharf_block.txt ID 33；简中暂译"
+		},
+		{
+			"id": "port-30",
+			"names": {
+				"zh-Hans": "俘虏交接处",
+				"zh-Hant": "俘虜交接處",
+				"ja": "捕虜引取所",
+				"en": "Prison Outpost"
+			},
+			"otherNames": [
+				{
+					"name": "俘虏接收站",
+					"note": "原译名"
+				}
+			],
+			"category": "交接",
+			"stats": {
+				"use": "移交牢里的俘虏。",
+				"tip": "不必专程返回据点，其他地方的接收站也可办理移交。",
+				"islands": "南国岛、极寒岛、负极岛、微微岛、沉闷岛"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.6.2",
+			"source": "Android 联网版 2.6.2 日英语言包，wharf_block.txt ID 30、34；city.txt ID → wharf_area.txt ID：8→37，14→55，22→79，28→99，36→122；wharf_block.txt ID 34；简中暂译"
+		},
+		{
+			"id": "port-31",
+			"names": {
+				"zh-Hans": "开罗中心",
+				"zh-Hant": "開羅中心",
+				"ja": "ｶｲﾛｾﾝﾀｰ",
+				"en": "Kairo Center"
+			},
+			"category": "兑换",
+			"stats": {
+				"use": "用开罗点数兑换船内设施。",
+				"tip": "想省点数，可以留意日期尾数为 3 时的促销提示。",
+				"islands": "休闲岛、糊涂岛、开罗岛"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.6.2",
+			"source": "Android 联网版 2.6.2 日英语言包，wharf_block.txt ID 31、35，weeklybonus.txt ID 14；city.txt ID → wharf_area.txt ID：25→89，27→95，33→115；wharf_block.txt ID 35；简中暂译"
+		},
+		{
+			"id": "port-32",
+			"names": {
+				"zh-Hans": "软子的房间",
+				"zh-Hant": "軟子的房間",
+				"ja": "ｿﾌ子の部屋",
+				"en": "Sally Prin's"
+			},
+			"otherNames": [
+				{
+					"name": "索芙子的房间",
+					"note": "原译名"
+				}
+			],
+			"category": "兑换",
+			"stats": {
+				"use": "拿道具换取优质道具。",
+				"tip": "这里收的是道具；要花开罗点数换船内设施，请去开罗中心。",
+				"islands": "夜安岛、鸟取岛"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.6.2",
+			"source": "Android 联网版 2.6.2 日英语言包，wharf_block.txt ID 32、36，wharf_block.txt ID 31、35；city.txt ID → wharf_area.txt ID：26→91，37→126；wharf_block.txt ID 36；简中暂译"
+		},
+		{
+			"id": "port-help-21",
+			"names": {
+				"zh-Hans": "停泊与活力",
+				"ja": "停泊について",
+				"en": "Anchoring Your Ship"
+			},
+			"category": "经营",
+			"stats": {
+				"use": "停泊过久耗尽活力，岛民不再上船，附近也不再出现敌人。日文帮助还提到船员会停止往返岛屿。",
+				"tip": "先去另一座岛，或离开游戏一段时间再回来。"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.6.2",
+			"source": "Android 联网版 2.6.2 日英语言包，help.txt 第 21 节，talk.txt ID 134；简中暂译"
+		},
+		{
+			"id": "port-help-25",
+			"names": {
+				"zh-Hans": "岛上设施经验",
+				"ja": "島の施設について",
+				"en": "Island Facilities"
+			},
+			"category": "经营",
+			"stats": {
+				"use": "船员补给时，使用过的岛上设施获得经验。",
+				"tip": "船员智力越高，设施得到的经验越多。商人购物也能积累经验，英文帮助明确指船上设施。"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.6.2",
+			"source": "Android 联网版 2.6.2 日英语言包，help.txt 第 25 节；简中暂译"
+		},
+		{
+			"id": "port-help-26",
+			"names": {
+				"zh-Hans": "商店投资",
+				"ja": "島のお店について 1",
+				"en": "Island Shops"
+			},
+			"category": "经营",
+			"stats": {
+				"use": "投资提高商店等级上限，让高价商品更容易上架。货品还受等级合计影响。",
+				"tip": "日文帮助写的是所有岛屿的等级合计，英文只写岛屿总等级。别把单店等级上限当成上架条件。"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.6.2",
+			"source": "Android 联网版 2.6.2 日英语言包，help.txt 第 26 节，wharf_chip.txt ID 51–55（お店Lv1 至 お店Lv5）；简中暂译"
+		},
+		{
+			"id": "port-help-34",
+			"names": {
+				"zh-Hans": "势力与人口",
+				"ja": "勢力について",
+				"en": "Population"
+			},
+			"category": "经营",
+			"stats": {
+				"use": "势力反映国家实力，达到一定规模才能进军新大陆。",
+				"tip": "在港口停留并提升岛上设施等级。英文界面把势力称为 Population。"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.6.2",
+			"source": "Android 联网版 2.6.2 日英语言包，help.txt 第 34 节；简中暂译"
+		},
+		{
+			"id": "port-shop",
+			"names": {
+				"zh-Hans": "店铺满意度",
+				"ja": "SHOPメーター",
+				"en": "shop meters"
+			},
+			"category": "经营",
+			"stats": {
+				"use": "岛民在船上购物后若感到满意，可能送来谢礼。",
+				"tip": "到岛屿信息查看 SHOP 量表。不同店铺积累的量表种类不同。"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.6.2",
+			"source": "Android 联网版 2.6.2 日英语言包，talk.txt ID 210；简中暂译"
+		},
+		{
+			"id": "guide-20",
+			"names": {
+				"zh-Hans": "新岛测量",
+				"ja": "測量について",
+				"en": "Surveying"
+			},
+			"category": "探索",
+			"stats": {
+				"use": "前往未探索的海域，测量新岛。",
+				"tip": "测量可能遇到干扰而失败。"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.6.2",
+			"source": "Android 联网版 2.6.2 日英语言包，help.txt 第 20 节；简中暂译"
+		},
+		{
+			"id": "guide-16",
+			"names": {
+				"zh-Hans": "岛屿任务",
+				"ja": "クエストについて",
+				"en": "Quests"
+			},
+			"category": "探索",
+			"stats": {
+				"use": "停留在岛上时可以出发执行任务。",
+				"tip": "完成任务有机会获得伙伴、资金或船内设施。"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.6.2",
+			"source": "Android 联网版 2.6.2 日英语言包，help.txt 第 16 节；简中暂译"
+		},
+		{
+			"id": "guide-17",
+			"names": {
+				"zh-Hans": "任务失败与重试",
+				"ja": "クエストの全滅",
+				"en": "Failing Quests"
+			},
+			"category": "探索",
+			"stats": {
+				"use": "全队倒下会失去本次任务中已取得的宝箱。",
+				"tip": "可用奖章重试。任务等级越高，所需奖章越多。"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.6.2",
+			"source": "Android 联网版 2.6.2 日英语言包，help.txt 第 17 节；简中暂译"
+		},
+		{
+			"id": "guide-23",
+			"names": {
+				"zh-Hans": "体力恢复",
+				"ja": "スタミナについて",
+				"en": "Stamina"
+			},
+			"category": "探索",
+			"stats": {
+				"use": "现实时间每过 5 分钟恢复 1 点体力。",
+				"tip": "退出游戏期间也会恢复。"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.6.2",
+			"source": "Android 联网版 2.6.2 日英语言包，help.txt 第 23 节；简中暂译"
+		},
+		{
+			"id": "guide-30",
+			"names": {
+				"zh-Hans": "船团升级",
+				"ja": "船団ランクについて",
+				"en": "Fleet Rank"
+			},
+			"category": "探索",
+			"stats": {
+				"use": "船团等级上升时，体力回满。",
+				"tip": "偶尔还会提高体力上限，并非每次升级都会提高。"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.6.2",
+			"source": "Android 联网版 2.6.2 日英语言包，help.txt 第 30 节；简中暂译"
+		},
+		{
+			"id": "guide-22",
+			"names": {
+				"zh-Hans": "船员分工",
+				"ja": "行動の方針",
+				"en": "Orders"
+			},
+			"category": "船内管理",
+			"stats": {
+				"use": "可以逐人调整船上工作的优先级。",
+				"tip": "按寝室位置和职业分配；要全员采用相同优先级时，用全体行动（All Crew）。"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.6.2",
+			"source": "Android 联网版 2.6.2 日英语言包，help.txt 第 22 节；简中暂译"
+		},
+		{
+			"id": "guide-27",
+			"names": {
+				"zh-Hans": "船内设施指标",
+				"ja": "船内の施設について 1",
+				"en": "Ship Facilities 1"
+			},
+			"category": "船内管理",
+			"stats": {
+				"use": "舒适影响体力值（HP）和劳动力的恢复量，锻炼影响知识获取，解析越高越容易得到物品。",
+				"tip": "利用表示单次使用成本，周边效果表示对周围设施的影响。"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.6.2",
+			"source": "Android 联网版 2.6.2 日英语言包，help.txt 第 27 节；简中暂译"
+		},
+		{
+			"id": "guide-28",
+			"names": {
+				"zh-Hans": "设施布局与升级",
+				"ja": "船内の施設について 2",
+				"en": "Ship Facilities 2"
+			},
+			"category": "船内管理",
+			"stats": {
+				"use": "设施会影响周围约 3 格，增建同类设施可以增强效果。",
+				"tip": "多使用设施可令其升级，提升能力。"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.6.2",
+			"source": "Android 联网版 2.6.2 日英语言包，help.txt 第 28 节；简中暂译"
+		},
+		{
+			"id": "guide-10",
+			"names": {
+				"zh-Hans": "食物与经验",
+				"ja": "パワーアップについて",
+				"en": "Powering Up"
+			},
+			"category": "船内管理",
+			"stats": {
+				"use": "给伙伴喂食可获得经验。",
+				"tip": "需要转职知识时，另看船内设施的锻炼指标。"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.6.2",
+			"source": "Android 联网版 2.6.2 日英语言包，help.txt 第 10 节、第 9、27 节；简中暂译"
+		},
+		{
+			"id": "guide-44",
+			"names": {
+				"zh-Hans": "周回招募",
+				"ja": "周回プレイについて",
+				"en": "Replaying the Game"
+			},
+			"category": "周回",
+			"stats": {
+				"use": "新周目可在酒场招募过去周目的伙伴。",
+				"tip": "再次生成可继承存档前，先招回想保留的伙伴。尚未招回的伙伴数据会被覆盖。"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.6.2",
+			"source": "Android 联网版 2.6.2 日英语言包，help.txt 第 44 节；简中暂译"
+		},
+		{
+			"id": "guide-45",
+			"names": {
+				"zh-Hans": "周回难度",
+				"ja": "周回ﾌﾟﾚｲﾓｰﾄﾞについて",
+				"en": "Replay Modes"
+			},
+			"category": "周回",
+			"stats": {
+				"use": "除普通模式外还有困难模式。",
+				"tip": "日文帮助写明游玩超过 200 小时后出现噩梦模式。"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.6.2",
+			"source": "Android 联网版 2.6.2 日英语言包，help.txt 第 45 节；简中暂译"
+		},
+		{
+			"id": "guide-9",
+			"names": {
+				"zh-Hans": "知识积累与消耗",
+				"ja": "知識について",
+				"en": "Knowledge"
+			},
+			"category": "船员培养",
+			"stats": {
+				"use": "使用船内设施或参加战斗都能积累知识。",
+				"tip": "转职会消耗知识。连续转职前，先确认下一职业还缺哪类知识。",
+				"related": "初始特技、职业与设施相性、船员离队"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.6.2",
+			"source": "Android 联网版 2.6.2 日英语言包，help.txt 第 9 节；简中暂译"
+		},
+		{
+			"id": "guide-12",
+			"names": {
+				"zh-Hans": "职业与设施相性",
+				"ja": "職業の特性について",
+				"en": "Job Characteristics"
+			},
+			"category": "船员培养",
+			"stats": {
+				"use": "船员使用与职业相合的设施时，获得的知识有大幅加成。",
+				"tip": "船员偏好同层近处的设施。转职还会改变寝室布置，记得重新检查周边设施。"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.6.2",
+			"source": "Android 联网版 2.6.2 日英语言包，help.txt 第 12 节，information.txt ID 2；简中暂译"
+		},
+		{
+			"id": "guide-11",
+			"names": {
+				"zh-Hans": "初始特技",
+				"ja": "特殊技能について",
+				"en": "Special Abilities"
+			},
+			"category": "船员培养",
+			"stats": {
+				"use": "船员加入时的职业决定初始特技。",
+				"tip": "普通转职不会换掉原来的特技。有些特技只在联网对战中生效。"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.6.2",
+			"source": "Android 联网版 2.6.2 日英语言包，help.txt 第 11 节，information.txt ID 21；简中暂译"
+		},
+		{
+			"id": "guide-15",
+			"names": {
+				"zh-Hans": "船员离队",
+				"ja": "仲間と別れる",
+				"en": "Dismissing Crewmates"
+			},
+			"category": "船员管理",
+			"stats": {
+				"use": "船上人数有上限，可让船员离队腾出名额。",
+				"tip": "离队时归还装备，积累的知识只有一部分转为道具。"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.6.2",
+			"source": "Android 联网版 2.6.2 日英语言包，help.txt 第 15 节；简中暂译"
+		},
+		{
+			"id": "guide-18",
+			"names": {
+				"zh-Hans": "重伤与卧室",
+				"ja": "戦闘不能について 1",
+				"en": "Wounded Crewmates 1"
+			},
+			"category": "船员管理",
+			"stats": {
+				"use": "战斗中 HP 归零的船员会被送回寝室。",
+				"tip": "提高寝室舒适度有助于加快恢复，让船员早些归队。",
+				"related": "重伤待机"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.6.2",
+			"source": "Android 联网版 2.6.2 日英语言包，help.txt 第 18 节；简中暂译"
+		},
+		{
+			"id": "guide-19",
+			"names": {
+				"zh-Hans": "重伤待机",
+				"ja": "戦闘不能について 2",
+				"en": "Wounded Crewmates 2"
+			},
+			"category": "船员管理",
+			"stats": {
+				"use": "队友仍在战斗时，重伤船员会在寝室等待，暂时不恢复。",
+				"tip": "先确认战斗是否结束，再检查寝室舒适度。"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.6.2",
+			"source": "Android 联网版 2.6.2 日英语言包，help.txt 第 19 节；简中暂译"
+		},
+		{
+			"id": "guide-31",
+			"names": {
+				"zh-Hans": "俘虏招募与赏金",
+				"ja": "敵の確保について",
+				"en": "Capturing Enemies"
+			},
+			"category": "船员管理",
+			"stats": {
+				"use": "战斗中有机会俘获人形敌人，暂时关进船上的牢房。",
+				"tip": "想补充船员可招募俘虏，想赚赏金则可停靠据点办理移交。"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.6.2",
+			"source": "Android 联网版 2.6.2 日英语言包，help.txt 第 31 节；简中暂译"
+		},
+		{
+			"id": "guide-32",
+			"names": {
+				"zh-Hans": "甲板拾取与入库",
+				"ja": "貴重品の解析について",
+				"en": "Researching Treasure"
+			},
+			"category": "探索收获",
+			"stats": {
+				"use": "敌人偶尔掉落解析素材。甲板堆满时，打开「号令」选「全体行动」，让全船一起拾取。",
+				"tip": "先留足仓库空间，清扫甲板时放不下的素材会被丢弃。入库后交给解析室处理。",
+				"related": "解析道具的去向、解析速度提升"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.6.2",
+			"source": "Android 联网版 2.6.2 日英语言包，help.txt 第 32 节，information.txt ID 20；简中暂译"
+		},
+		{
+			"id": "guide-33",
+			"names": {
+				"zh-Hans": "解析道具的去向",
+				"ja": "アイテムについて",
+				"en": "Items"
+			},
+			"category": "探索收获",
+			"stats": {
+				"use": "解析常能得到道具，有的用于战斗中恢复或临时提升能力，有的主要供出售。",
+				"tip": "出售前先看交易所配方。幻之织品、幻之矿物和幻之食材还能换魔物之笛。"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.6.2",
+			"source": "Android 联网版 2.6.2 日英语言包，help.txt 第 33 节，food.txt ID 34、36、37、119（兑换参见魔物之笛条目）；简中暂译"
+		},
+		{
+			"id": "guide-35",
+			"names": {
+				"zh-Hans": "冒险拾蛋与孵化",
+				"ja": "ﾓﾝｽﾀｰのたまごについて",
+				"en": "Monster Eggs"
+			},
+			"category": "探索收获",
+			"stats": {
+				"use": "冒险途中有机会拿到魔物蛋，送到宠物牧场孵化。",
+				"tip": "孵出魔物后带它一起冒险，就能让它升级。"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.6.2",
+			"source": "Android 联网版 2.6.2 日英语言包，help.txt 第 35 节；简中暂译"
+		},
+		{
+			"id": "guide-41",
+			"names": {
+				"zh-Hans": "开罗点数来源",
+				"ja": "ｶｲﾛﾎﾟｲﾝﾄについて",
+				"en": "Kairo Points"
+			},
+			"category": "探索收获",
+			"stats": {
+				"use": "玩双六或参加联网对战都有机会获得开罗点数。",
+				"tip": "推进游戏后可在专门商店用点数购买船内设施。"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.6.2",
+			"source": "Android 联网版 2.6.2 日英语言包，help.txt 第 41 节；简中暂译"
+		},
+		{
+			"id": "guide-46",
+			"names": {
+				"zh-Hans": "好友与联网排名",
+				"ja": "フレンドについて",
+				"en": "Friends"
+			},
+			"category": "联网活动",
+			"stats": {
+				"use": "最多登记 10 位好友，与好友对战不会提升联网排名。",
+				"tip": "双方都要满足船团等级要求。日文写超过 20 级，英文写 20 级及以上。",
+				"related": "好友合计讨伐"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.6.2",
+			"source": "Android 联网版 2.6.2 日英语言包，help.txt 第 46 节；简中暂译"
+		},
+		{
+			"id": "guide-47",
+			"names": {
+				"zh-Hans": "好友合计讨伐",
+				"ja": "討伐ｷｬﾝﾍﾟｰﾝについて",
+				"en": "Monster Hunting Campaigns"
+			},
+			"category": "联网活动",
+			"stats": {
+				"use": "讨伐活动指定了目标魔物，击败数量达标就有奖励。",
+				"tip": "好友击败目标魔物的数量也算入进度，可一起完成。"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.6.2",
+			"source": "Android 联网版 2.6.2 日英语言包，help.txt 第 47 节；简中暂译"
+		},
+		{
+			"id": "guide-48",
+			"names": {
+				"zh-Hans": "游戏奖励奖章",
+				"ja": "ﾒﾀﾞﾙについて 1",
+				"en": "Medals 1"
+			},
+			"category": "奖章管理",
+			"stats": {
+				"use": "每天游玩有机会获得奖章。",
+				"tip": "游戏内获赠的奖章没有使用期限。周目继承另有规定。",
+				"related": "奖章扣除顺序"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.6.2",
+			"source": "Android 联网版 2.6.2 日英语言包，help.txt 第 48 节，information.txt ID 1，medal_item.txt ID 1；简中暂译"
+		},
+		{
+			"id": "guide-49",
+			"names": {
+				"zh-Hans": "奖章扣除顺序",
+				"ja": "ﾒﾀﾞﾙについて 2",
+				"en": "Medals\u30002"
+			},
+			"category": "奖章管理",
+			"stats": {
+				"use": "使用奖章时优先扣除购买的奖章。",
+				"tip": "同时持有购买和获赠的奖章时，不能按赠送奖章先扣来安排预算。"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.6.2",
+			"source": "Android 联网版 2.6.2 日英语言包，help.txt 第 49 节；简中暂译"
+		},
+		{
+			"id": "guide-29",
+			"names": {
+				"zh-Hans": "秘宝改良",
+				"ja": "秘宝について",
+				"en": "Relics"
+			},
+			"category": "探索收获",
+			"stats": {
+				"use": "部分已获得的秘宝可以改良。",
+				"tip": "改良开销较大，先核对秘宝效果，再决定是否投入。",
+				"related": "据点工程计划 Ⅰ、幻之绳索 Ⅰ、体力沙漏 Ⅰ、物资的知识 Ⅰ、制霸之证 1、击破之印 1"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.6.2",
+			"source": "Android 联网版 2.6.2 日英语言包，help.txt 第 29 节；简中暂译"
+		},
+		{
+			"id": "relic-4",
+			"names": {
+				"zh-Hans": "据点工程计划 Ⅰ",
+				"zh-Hant": "據點工程計劃 Ⅰ",
+				"ja": "拠点工事計画 Ⅰ",
+				"en": "Building Permit 1"
+			},
+			"category": "秘宝·扩建与航行",
+			"stats": {
+				"use": "将据点扩大一个阶段。",
+				"tip": "向国王领奖时看总势力。扩建船只则要找造船许可书。"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.6.2",
+			"source": "Android 联网版 2.6.2 日英语言包，treasure.txt ID 4，prize.txt ID 15（全勢力 <0>人以上 / Reach <0> population.）；简中暂译"
+		},
+		{
+			"id": "relic-5",
+			"names": {
+				"zh-Hans": "据点工程计划 Ⅱ",
+				"zh-Hant": "據點工程計劃 Ⅱ",
+				"ja": "拠点工事計画 Ⅱ",
+				"en": "Building Permit 2"
+			},
+			"category": "秘宝·扩建与航行",
+			"stats": {
+				"use": "将据点扩大一个阶段。",
+				"tip": "向国王领奖时看总势力。扩建船只则要找造船许可书。"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.6.2",
+			"source": "Android 联网版 2.6.2 日英语言包，treasure.txt ID 5，prize.txt ID 16（全勢力 <0>人以上 / Reach <0> population.）；简中暂译"
+		},
+		{
+			"id": "relic-6",
+			"names": {
+				"zh-Hans": "据点工程计划 Ⅲ",
+				"zh-Hant": "據點工程計劃 Ⅲ",
+				"ja": "拠点工事計画 Ⅲ",
+				"en": "Building Permit 3"
+			},
+			"category": "秘宝·扩建与航行",
+			"stats": {
+				"use": "将据点扩大一个阶段。",
+				"tip": "向国王领奖时看总势力。扩建船只则要找造船许可书。"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.6.2",
+			"source": "Android 联网版 2.6.2 日英语言包，treasure.txt ID 6，prize.txt ID 17（全勢力 <0>人以上 / Reach <0> population.）；简中暂译"
+		},
+		{
+			"id": "relic-7",
+			"names": {
+				"zh-Hans": "据点工程计划 Ⅳ",
+				"zh-Hant": "據點工程計劃 Ⅳ",
+				"ja": "拠点工事計画 Ⅳ",
+				"en": "Building Permit 4"
+			},
+			"category": "秘宝·扩建与航行",
+			"stats": {
+				"use": "将据点扩大一个阶段。",
+				"tip": "向国王领奖时看总势力。扩建船只则要找造船许可书。"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.6.2",
+			"source": "Android 联网版 2.6.2 日英语言包，treasure.txt ID 7，prize.txt ID 18（全勢力 <0>人以上 / Reach <0> population.）；简中暂译"
+		},
+		{
+			"id": "relic-8",
+			"names": {
+				"zh-Hans": "幻之绳索 Ⅰ",
+				"zh-Hant": "幻之繩索 Ⅰ",
+				"ja": "幻のﾛｰﾌﾟ Ⅰ",
+				"en": "Magic Rope 1"
+			},
+			"otherNames": [
+				{
+					"name": "梦幻绳索1",
+					"note": "原译名"
+				}
+			],
+			"category": "秘宝·扩建与航行",
+			"stats": {
+				"use": "略微提高船速。",
+				"tip": "查看国王奖励中的船团等级条件。"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.6.2",
+			"source": "Android 联网版 2.6.2 日英语言包，treasure.txt ID 8，prize.txt ID 19（船団ランク <0>になる / Reach fleet rank of <0>.）；简中暂译"
+		},
+		{
+			"id": "relic-9",
+			"names": {
+				"zh-Hans": "幻之绳索 Ⅱ",
+				"zh-Hant": "幻之繩索 Ⅱ",
+				"ja": "幻のﾛｰﾌﾟ Ⅱ",
+				"en": "Magic Rope 2"
+			},
+			"otherNames": [
+				{
+					"name": "梦幻绳索2",
+					"note": "原译名"
+				}
+			],
+			"category": "秘宝·扩建与航行",
+			"stats": {
+				"use": "略微提高船速。",
+				"tip": "查看国王奖励中的船团等级条件。"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.6.2",
+			"source": "Android 联网版 2.6.2 日英语言包，treasure.txt ID 9，prize.txt ID 20（船団ランク <0>になる / Reach fleet rank of <0>.）；简中暂译"
+		},
+		{
+			"id": "relic-10",
+			"names": {
+				"zh-Hans": "幻之绳索 Ⅲ",
+				"zh-Hant": "幻之繩索 Ⅲ",
+				"ja": "幻のﾛｰﾌﾟ Ⅲ",
+				"en": "Magic Rope 3"
+			},
+			"otherNames": [
+				{
+					"name": "梦幻绳索3",
+					"note": "原译名"
+				}
+			],
+			"category": "秘宝·扩建与航行",
+			"stats": {
+				"use": "略微提高船速。",
+				"tip": "查看国王奖励中的船团等级条件。"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.6.2",
+			"source": "Android 联网版 2.6.2 日英语言包，treasure.txt ID 10，prize.txt ID 21（船団ランク <0>になる / Reach fleet rank of <0>.）；简中暂译"
+		},
+		{
+			"id": "relic-11",
+			"names": {
+				"zh-Hans": "幻之绳索 Ⅳ",
+				"zh-Hant": "幻之繩索 Ⅳ",
+				"ja": "幻のﾛｰﾌﾟ Ⅳ",
+				"en": "Magic Rope 4"
+			},
+			"otherNames": [
+				{
+					"name": "梦幻绳索4",
+					"note": "原译名"
+				}
+			],
+			"category": "秘宝·扩建与航行",
+			"stats": {
+				"use": "略微提高船速。",
+				"tip": "查看国王奖励中的船团等级条件。"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.6.2",
+			"source": "Android 联网版 2.6.2 日英语言包，treasure.txt ID 11，prize.txt ID 22（船団ランク <0>になる / Reach fleet rank of <0>.）；简中暂译"
+		},
+		{
+			"id": "relic-12",
+			"names": {
+				"zh-Hans": "幻之绳索 Ⅴ",
+				"zh-Hant": "幻之繩索 Ⅴ",
+				"ja": "幻のﾛｰﾌﾟ Ⅴ",
+				"en": "Magic Rope 5"
+			},
+			"otherNames": [
+				{
+					"name": "梦幻绳索5",
+					"note": "原译名"
+				}
+			],
+			"category": "秘宝·扩建与航行",
+			"stats": {
+				"use": "略微提高船速。",
+				"tip": "查看国王奖励中的船团等级条件。"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.6.2",
+			"source": "Android 联网版 2.6.2 日英语言包，treasure.txt ID 12，prize.txt ID 23（船団ランク <0>になる / Reach fleet rank of <0>.）；简中暂译"
+		},
+		{
+			"id": "relic-13",
+			"names": {
+				"zh-Hans": "体力沙漏 Ⅰ",
+				"zh-Hant": "體力沙漏 Ⅰ",
+				"ja": "ｽﾀﾐﾅ砂時計 Ⅰ",
+				"en": "Stamina Hourglass 1"
+			},
+			"category": "秘宝·扩建与航行",
+			"stats": {
+				"use": "提高体力上限。",
+				"tip": "国王奖励看发现的职业数，而不是已经精通的职业数。"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.6.2",
+			"source": "Android 联网版 2.6.2 日英语言包，treasure.txt ID 13，prize.txt ID 24（職業発見数 <0>以上 / Discover <0> jobs.）；简中暂译"
+		},
+		{
+			"id": "relic-14",
+			"names": {
+				"zh-Hans": "体力沙漏 Ⅱ",
+				"zh-Hant": "體力沙漏 Ⅱ",
+				"ja": "ｽﾀﾐﾅ砂時計 Ⅱ",
+				"en": "Stamina Hourglass 2"
+			},
+			"category": "秘宝·扩建与航行",
+			"stats": {
+				"use": "提高体力上限。",
+				"tip": "国王奖励看发现的职业数，而不是已经精通的职业数。"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.6.2",
+			"source": "Android 联网版 2.6.2 日英语言包，treasure.txt ID 14，prize.txt ID 25（職業発見数 <0>以上 / Discover <0> jobs.）；简中暂译"
+		},
+		{
+			"id": "relic-15",
+			"names": {
+				"zh-Hans": "体力沙漏 Ⅲ",
+				"zh-Hant": "體力沙漏 Ⅲ",
+				"ja": "ｽﾀﾐﾅ砂時計 Ⅲ",
+				"en": "Stamina Hourglass 3"
+			},
+			"category": "秘宝·扩建与航行",
+			"stats": {
+				"use": "提高体力上限。",
+				"tip": "国王奖励看发现的职业数，而不是已经精通的职业数。"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.6.2",
+			"source": "Android 联网版 2.6.2 日英语言包，treasure.txt ID 15，prize.txt ID 26（職業発見数 <0>以上 / Discover <0> jobs.）；简中暂译"
+		},
+		{
+			"id": "relic-16",
+			"names": {
+				"zh-Hans": "物资的知识 Ⅰ",
+				"zh-Hant": "物資的知識 Ⅰ",
+				"ja": "物資の知識 Ⅰ",
+				"en": "Resource Knowledge 1"
+			},
+			"otherNames": [
+				{
+					"name": "物资知识1",
+					"note": "原译名"
+				}
+			],
+			"category": "秘宝·扩建与航行",
+			"stats": {
+				"use": "提高物资储备上限。",
+				"tip": "国王奖励看总势力。需要补充当前物资时去岛上商店。"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.6.2",
+			"source": "Android 联网版 2.6.2 日英语言包，treasure.txt ID 16，prize.txt ID 27（全勢力 <0>人以上 / Reach <0> population.），talk.txt ID 126；简中暂译"
+		},
+		{
+			"id": "relic-17",
+			"names": {
+				"zh-Hans": "物资的知识 Ⅱ",
+				"zh-Hant": "物資的知識 Ⅱ",
+				"ja": "物資の知識 Ⅱ",
+				"en": "Resource Knowledge 2"
+			},
+			"otherNames": [
+				{
+					"name": "物资知识2",
+					"note": "原译名"
+				}
+			],
+			"category": "秘宝·扩建与航行",
+			"stats": {
+				"use": "提高物资储备上限。",
+				"tip": "国王奖励看总势力。需要补充当前物资时去岛上商店。"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.6.2",
+			"source": "Android 联网版 2.6.2 日英语言包，treasure.txt ID 17，prize.txt ID 28（全勢力 <0>人以上 / Reach <0> population.），talk.txt ID 126；简中暂译"
+		},
+		{
+			"id": "relic-18",
+			"names": {
+				"zh-Hans": "物资的知识 Ⅲ",
+				"zh-Hant": "物資的知識 Ⅲ",
+				"ja": "物資の知識 Ⅲ",
+				"en": "Resource Knowledge 3"
+			},
+			"otherNames": [
+				{
+					"name": "物资知识3",
+					"note": "原译名"
+				}
+			],
+			"category": "秘宝·扩建与航行",
+			"stats": {
+				"use": "提高物资储备上限。",
+				"tip": "国王奖励看总势力。需要补充当前物资时去岛上商店。"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.6.2",
+			"source": "Android 联网版 2.6.2 日英语言包，treasure.txt ID 18，prize.txt ID 29（全勢力 <0>人以上 / Reach <0> population.），talk.txt ID 126；简中暂译"
+		},
+		{
+			"id": "relic-19",
+			"names": {
+				"zh-Hans": "物资的知识 Ⅳ",
+				"zh-Hant": "物資的知識 Ⅳ",
+				"ja": "物資の知識 Ⅳ",
+				"en": "Resource Knowledge 4"
+			},
+			"otherNames": [
+				{
+					"name": "物资知识4",
+					"note": "原译名"
+				}
+			],
+			"category": "秘宝·扩建与航行",
+			"stats": {
+				"use": "提高物资储备上限。",
+				"tip": "国王奖励看总势力。需要补充当前物资时去岛上商店。"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.6.2",
+			"source": "Android 联网版 2.6.2 日英语言包，treasure.txt ID 19，prize.txt ID 30（全勢力 <0>人以上 / Reach <0> population.），talk.txt ID 126；简中暂译"
+		},
+		{
+			"id": "relic-20",
+			"names": {
+				"zh-Hans": "物资的知识 Ⅴ",
+				"zh-Hant": "物資的知識 Ⅴ",
+				"ja": "物資の知識 Ⅴ",
+				"en": "Resource Knowledge 5"
+			},
+			"otherNames": [
+				{
+					"name": "物资知识5",
+					"note": "原译名"
+				}
+			],
+			"category": "秘宝·扩建与航行",
+			"stats": {
+				"use": "提高物资储备上限。",
+				"tip": "国王奖励看总势力。需要补充当前物资时去岛上商店。"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.6.2",
+			"source": "Android 联网版 2.6.2 日英语言包，treasure.txt ID 20，prize.txt ID 31（全勢力 <0>人以上 / Reach <0> population.），talk.txt ID 126；简中暂译"
+		},
+		{
+			"id": "relic-21",
+			"names": {
+				"zh-Hans": "物资的知识 Ⅵ",
+				"zh-Hant": "物資的知識 Ⅵ",
+				"ja": "物資の知識 Ⅵ",
+				"en": "Resource Knowledge 6"
+			},
+			"otherNames": [
+				{
+					"name": "物资知识6",
+					"note": "原译名"
+				}
+			],
+			"category": "秘宝·扩建与航行",
+			"stats": {
+				"use": "提高物资储备上限。",
+				"tip": "国王奖励看总势力。需要补充当前物资时去岛上商店。"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.6.2",
+			"source": "Android 联网版 2.6.2 日英语言包，treasure.txt ID 21，prize.txt ID 32（全勢力 <0>人以上 / Reach <0> population.），talk.txt ID 126；简中暂译"
+		},
+		{
+			"id": "relic-22",
+			"names": {
+				"zh-Hans": "生命的指环 Ⅰ",
+				"zh-Hant": "生命的指環 Ⅰ",
+				"ja": "生命の指輪 Ⅰ",
+				"en": "Life Ring 1"
+			},
+			"otherNames": [
+				{
+					"name": "生命之戒1",
+					"note": "原译名"
+				}
+			],
+			"category": "秘宝·船员强化",
+			"stats": {
+				"use": "提升当前全体船员的一项能力。",
+				"tip": "向国王领奖时看击败的敌人数。具体属性和增幅请在游戏中确认。"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.6.2",
+			"source": "Android 联网版 2.6.2 日英语言包，treasure.txt ID 22，prize.txt ID 33（<0>体の敵を倒す / Defeat <0> enemies.）；简中暂译"
+		},
+		{
+			"id": "relic-23",
+			"names": {
+				"zh-Hans": "生命的指环 Ⅱ",
+				"zh-Hant": "生命的指環 Ⅱ",
+				"ja": "生命の指輪 Ⅱ",
+				"en": "Life Ring 2"
+			},
+			"otherNames": [
+				{
+					"name": "生命之戒2",
+					"note": "原译名"
+				}
+			],
+			"category": "秘宝·船员强化",
+			"stats": {
+				"use": "提升当前全体船员的一项能力。",
+				"tip": "向国王领奖时看击败的敌人数。具体属性和增幅请在游戏中确认。"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.6.2",
+			"source": "Android 联网版 2.6.2 日英语言包，treasure.txt ID 23，prize.txt ID 34（<0>体の敵を倒す / Defeat <0> enemies.）；简中暂译"
+		},
+		{
+			"id": "relic-24",
+			"names": {
+				"zh-Hans": "海之女神 Ⅰ",
+				"zh-Hant": "海之女神 Ⅰ",
+				"ja": "海の女神 Ⅰ",
+				"en": "Sea Goddess 1"
+			},
+			"category": "秘宝·船员强化",
+			"stats": {
+				"use": "提升当前全体船员的一项能力。",
+				"tip": "向国王领奖时看击败的敌人数。具体属性和增幅请在游戏中确认。"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.6.2",
+			"source": "Android 联网版 2.6.2 日英语言包，treasure.txt ID 24，prize.txt ID 35（<0>体の敵を倒す / Defeat <0> enemies.）；简中暂译"
+		},
+		{
+			"id": "relic-25",
+			"names": {
+				"zh-Hans": "海之女神 Ⅱ",
+				"zh-Hant": "海之女神 Ⅱ",
+				"ja": "海の女神 Ⅱ",
+				"en": "Sea Goddess 2"
+			},
+			"category": "秘宝·船员强化",
+			"stats": {
+				"use": "提升当前全体船员的一项能力。",
+				"tip": "向国王领奖时看击败的敌人数。具体属性和增幅请在游戏中确认。"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.6.2",
+			"source": "Android 联网版 2.6.2 日英语言包，treasure.txt ID 25，prize.txt ID 36（<0>体の敵を倒す / Defeat <0> enemies.）；简中暂译"
+		},
+		{
+			"id": "relic-26",
+			"names": {
+				"zh-Hans": "攻击指南书 Ⅰ",
+				"zh-Hant": "攻擊指南書 Ⅰ",
+				"ja": "攻撃指南書 Ⅰ",
+				"en": "Attack Guide 1"
+			},
+			"category": "秘宝·船员强化",
+			"stats": {
+				"use": "提升当前全体船员的一项能力。",
+				"tip": "向国王领奖时看当前持有的奖章数。具体属性和增幅请在游戏中确认。"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.6.2",
+			"source": "Android 联网版 2.6.2 日英语言包，treasure.txt ID 26，prize.txt ID 37（メダル <0>枚以上保持 / Have <0> medals.）；简中暂译"
+		},
+		{
+			"id": "relic-27",
+			"names": {
+				"zh-Hans": "攻击指南书 Ⅱ",
+				"zh-Hant": "攻擊指南書 Ⅱ",
+				"ja": "攻撃指南書 Ⅱ",
+				"en": "Attack Guide 2"
+			},
+			"category": "秘宝·船员强化",
+			"stats": {
+				"use": "提升当前全体船员的一项能力。",
+				"tip": "向国王领奖时看当前持有的奖章数。具体属性和增幅请在游戏中确认。"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.6.2",
+			"source": "Android 联网版 2.6.2 日英语言包，treasure.txt ID 27，prize.txt ID 38（メダル <0>枚以上保持 / Have <0> medals.）；简中暂译"
+		},
+		{
+			"id": "relic-28",
+			"names": {
+				"zh-Hans": "防御的极道 Ⅰ",
+				"zh-Hant": "防禦的極道 Ⅰ",
+				"ja": "防御の極意 Ⅰ",
+				"en": "Defense Guide 1"
+			},
+			"otherNames": [
+				{
+					"name": "防御秘诀1",
+					"note": "原译名"
+				}
+			],
+			"category": "秘宝·船员强化",
+			"stats": {
+				"use": "提升当前全体船员的一项能力。",
+				"tip": "向国王领奖时看当前持有的奖章数。具体属性和增幅请在游戏中确认。"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.6.2",
+			"source": "Android 联网版 2.6.2 日英语言包，treasure.txt ID 28，prize.txt ID 39（メダル <0>枚以上保持 / Have <0> medals.）；简中暂译"
+		},
+		{
+			"id": "relic-29",
+			"names": {
+				"zh-Hans": "防御的极道 Ⅱ",
+				"zh-Hant": "防禦的極道 Ⅱ",
+				"ja": "防御の極意 Ⅱ",
+				"en": "Defense Guide 2"
+			},
+			"otherNames": [
+				{
+					"name": "防御秘诀2",
+					"note": "原译名"
+				}
+			],
+			"category": "秘宝·船员强化",
+			"stats": {
+				"use": "提升当前全体船员的一项能力。",
+				"tip": "向国王领奖时看当前持有的奖章数。具体属性和增幅请在游戏中确认。"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.6.2",
+			"source": "Android 联网版 2.6.2 日英语言包，treasure.txt ID 29，prize.txt ID 40（メダル <0>枚以上保持 / Have <0> medals.）；简中暂译"
+		},
+		{
+			"id": "relic-119",
+			"names": {
+				"zh-Hans": "国王殿下的铜奖牌",
+				"zh-Hant": "國王殿下的銅獎牌",
+				"ja": "王様の銅ﾒﾀﾞﾙ",
+				"en": "King's Bronze Medal"
+			},
+			"otherNames": [
+				{
+					"name": "国王铜牌",
+					"note": "原译名"
+				}
+			],
+			"category": "秘宝·游玩点数",
+			"stats": {
+				"use": "提高游玩点数（Play Points）。",
+				"tip": "向国王领奖时看通关的任务路线数。"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.6.2",
+			"source": "Android 联网版 2.6.2 日英语言包，treasure.txt ID 119，prize.txt ID 60（ｸｴｽﾄを<0>ｺｰｽｸﾘｱ / Clear <0> quests.）；简中暂译"
+		},
+		{
+			"id": "relic-120",
+			"names": {
+				"zh-Hans": "国王殿下的银奖牌",
+				"zh-Hant": "國王殿下的銀獎牌",
+				"ja": "王様の銀ﾒﾀﾞﾙ",
+				"en": "King's Silver Medal"
+			},
+			"otherNames": [
+				{
+					"name": "国王银牌",
+					"note": "原译名"
+				}
+			],
+			"category": "秘宝·游玩点数",
+			"stats": {
+				"use": "提高游玩点数（Play Points）。",
+				"tip": "向国王领奖时看通关的任务路线数。"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.6.2",
+			"source": "Android 联网版 2.6.2 日英语言包，treasure.txt ID 120，prize.txt ID 61（ｸｴｽﾄを<0>ｺｰｽｸﾘｱ / Clear <0> quests.）；简中暂译"
+		},
+		{
+			"id": "relic-121",
+			"names": {
+				"zh-Hans": "国王殿下的金奖牌",
+				"zh-Hant": "國王殿下的金獎牌",
+				"ja": "王様の金ﾒﾀﾞﾙ",
+				"en": "King's Gold Medal"
+			},
+			"otherNames": [
+				{
+					"name": "国王金牌",
+					"note": "原译名"
+				}
+			],
+			"category": "秘宝·游玩点数",
+			"stats": {
+				"use": "提高游玩点数（Play Points）。",
+				"tip": "向国王领奖时看通关的任务路线数。"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.6.2",
+			"source": "Android 联网版 2.6.2 日英语言包，treasure.txt ID 121，prize.txt ID 62（ｸｴｽﾄを<0>ｺｰｽｸﾘｱ / Clear <0> quests.）；简中暂译"
+		},
+		{
+			"id": "relic-122",
+			"names": {
+				"zh-Hans": "国王殿下的徽章",
+				"zh-Hant": "國王殿下的徽章",
+				"ja": "王様のｴﾝﾌﾞﾚﾑ",
+				"en": "King's Emblem"
+			},
+			"otherNames": [
+				{
+					"name": "国王徽章",
+					"note": "原译名"
+				}
+			],
+			"category": "秘宝·游玩点数",
+			"stats": {
+				"use": "提高游玩点数（Play Points）。",
+				"tip": "向国王领奖时看通关的任务路线数。"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.6.2",
+			"source": "Android 联网版 2.6.2 日英语言包，treasure.txt ID 122，prize.txt ID 63（ｸｴｽﾄを<0>ｺｰｽｸﾘｱ / Clear <0> quests.）；简中暂译"
+		},
+		{
+			"id": "relic-123",
+			"names": {
+				"zh-Hans": "国王殿下的皇冠 Ⅰ",
+				"zh-Hant": "國王殿下的皇冠 Ⅰ",
+				"ja": "王様の王冠 Ⅰ",
+				"en": "King's Crown 1"
+			},
+			"otherNames": [
+				{
+					"name": "国王王冠1",
+					"note": "原译名"
+				}
+			],
+			"category": "秘宝·游玩点数",
+			"stats": {
+				"use": "提高游玩点数（Play Points）。",
+				"tip": "向国王领奖时看通关的任务路线数。"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.6.2",
+			"source": "Android 联网版 2.6.2 日英语言包，treasure.txt ID 123，prize.txt ID 64（ｸｴｽﾄを<0>ｺｰｽｸﾘｱ / Clear <0> quests.）；简中暂译"
+		},
+		{
+			"id": "relic-124",
+			"names": {
+				"zh-Hans": "国王殿下的皇冠 Ⅱ",
+				"zh-Hant": "國王殿下的皇冠 Ⅱ",
+				"ja": "王様の王冠 Ⅱ",
+				"en": "King's Crown 2"
+			},
+			"otherNames": [
+				{
+					"name": "国王王冠2",
+					"note": "原译名"
+				}
+			],
+			"category": "秘宝·游玩点数",
+			"stats": {
+				"use": "提高游玩点数（Play Points）。",
+				"tip": "在国王奖励中查找「High Sea Saga Master」这一项。"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.6.2",
+			"source": "Android 联网版 2.6.2 日英语言包，treasure.txt ID 124，prize.txt ID 118（大海賊ｸｴｽﾄ島ﾏｽﾀｰ / High Sea Saga Master）；简中暂译"
+		},
+		{
+			"id": "relic-125",
+			"names": {
+				"zh-Hans": "罗盘仪 Ⅰ",
+				"zh-Hant": "羅盤儀 Ⅰ",
+				"ja": "コンパス Ⅰ",
+				"en": "Compass 1"
+			},
+			"otherNames": [
+				{
+					"name": "罗盘1",
+					"note": "原译名"
+				}
+			],
+			"category": "秘宝·游玩点数",
+			"stats": {
+				"use": "提高游玩点数（Play Points）。",
+				"tip": "在国王奖励中查找「Mastered the game.」这一项。"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.6.2",
+			"source": "Android 联网版 2.6.2 日英语言包，treasure.txt ID 125，prize.txt ID 119（大海賊ｸｴｽﾄ島を極めた / Mastered the game.）；简中暂译"
+		},
+		{
+			"id": "relic-126",
+			"names": {
+				"zh-Hans": "怪物博士 Ⅰ",
+				"zh-Hant": "怪物博士 Ⅰ",
+				"ja": "ﾓﾝｽﾀｰ博士 Ⅰ",
+				"en": "Monster Expert 1"
+			},
+			"otherNames": [
+				{
+					"name": "魔物博士1",
+					"note": "原译名"
+				}
+			],
+			"category": "秘宝·魔物图鉴",
+			"stats": {
+				"use": "表彰收集魔物图鉴的秘宝。",
+				"tip": "向国王领奖时看魔物图鉴收录的种类数，不是船上魔物的总只数。"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.6.2",
+			"source": "Android 联网版 2.6.2 日英语言包，treasure.txt ID 126，prize.txt ID 123（ﾓﾝｽﾀｰ図鑑 <0>種 / Get <0> Guidebook entries.）；简中暂译"
+		},
+		{
+			"id": "relic-127",
+			"names": {
+				"zh-Hans": "怪物博士 Ⅱ",
+				"zh-Hant": "怪物博士 Ⅱ",
+				"ja": "ﾓﾝｽﾀｰ博士 Ⅱ",
+				"en": "Monster Expert 2"
+			},
+			"otherNames": [
+				{
+					"name": "魔物博士2",
+					"note": "原译名"
+				}
+			],
+			"category": "秘宝·魔物图鉴",
+			"stats": {
+				"use": "表彰收集魔物图鉴的秘宝。",
+				"tip": "向国王领奖时看魔物图鉴收录的种类数，不是船上魔物的总只数。"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.6.2",
+			"source": "Android 联网版 2.6.2 日英语言包，treasure.txt ID 127，prize.txt ID 124（ﾓﾝｽﾀｰ図鑑 <0>種 / Get <0> Guidebook entries.）；简中暂译"
+		},
+		{
+			"id": "relic-128",
+			"names": {
+				"zh-Hans": "怪物博士 Ⅲ",
+				"zh-Hant": "怪物博士 Ⅲ",
+				"ja": "ﾓﾝｽﾀｰ博士 Ⅲ",
+				"en": "Monster Expert 3"
+			},
+			"otherNames": [
+				{
+					"name": "魔物博士3",
+					"note": "原译名"
+				}
+			],
+			"category": "秘宝·魔物图鉴",
+			"stats": {
+				"use": "表彰收集魔物图鉴的秘宝。",
+				"tip": "向国王领奖时看魔物图鉴收录的种类数，不是船上魔物的总只数。"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.6.2",
+			"source": "Android 联网版 2.6.2 日英语言包，treasure.txt ID 128，prize.txt ID 125（ﾓﾝｽﾀｰ図鑑 <0>種 / Get <0> Guidebook entries.）；简中暂译"
+		},
+		{
+			"id": "relic-55",
+			"names": {
+				"zh-Hans": "制霸之证 1",
+				"zh-Hant": "制霸之證 1",
+				"ja": "制覇の証 1",
+				"en": "Medal of Conquest 1"
+			},
+			"category": "秘宝举例",
+			"stats": {
+				"use": "征服岛屿获得的秘宝。",
+				"tip": "英文名是 Medal of Conquest，属于秘宝，不是消费用的奖章。"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.6.2",
+			"source": "Android 联网版 2.6.2 日英语言包，treasure.txt ID 55；简中暂译"
+		},
+		{
+			"id": "relic-95",
+			"names": {
+				"zh-Hans": "击破之印 1",
+				"zh-Hant": "擊破之印 1",
+				"ja": "撃破の印 1",
+				"en": "Victory Seal 1"
+			},
+			"category": "秘宝举例",
+			"stats": {
+				"use": "从敌方海贼船夺得的秘宝。",
+				"tip": "要找这类印记，留意海上的敌船，而不是岛屿制霸奖励。"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.6.2",
+			"source": "Android 联网版 2.6.2 日英语言包，treasure.txt ID 95；简中暂译"
+		},
+		{
+			"id": "medal-0",
+			"names": {
+				"zh-Hans": "体力回复",
+				"zh-Hant": "體力回復",
+				"ja": "スタミナ回復",
+				"en": "Recover Stamina"
+			},
+			"otherNames": [
+				{
+					"name": "体力全恢复",
+					"note": "原译名"
+				}
+			],
+			"category": "奖章用途",
+			"stats": {
+				"use": "花 2 枚奖章回满体力。",
+				"tip": "适合急着继续航行时使用，不会提高体力上限。",
+				"related": "奖章扣除顺序"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.6.2",
+			"source": "Android 联网版 2.6.2 日英语言包，medal_item.txt ID 0；简中暂译"
+		},
+		{
+			"id": "medal-1",
+			"names": {
+				"zh-Hans": "生成可继承存档",
+				"zh-Hant": "生成可繼承存檔",
+				"ja": "周回ﾃﾞｰﾀの作成",
+				"en": "Create Replay Data"
+			},
+			"otherNames": [
+				{
+					"name": "制作周回数据",
+					"note": "原译名"
+				}
+			],
+			"category": "奖章用途",
+			"stats": {
+				"use": "制作新周目用的继承数据。",
+				"tip": "奖章不随周回数据继承，开新周目前先安排用途。",
+				"related": "奖章扣除顺序"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.6.2",
+			"source": "Android 联网版 2.6.2 日英语言包，medal_item.txt ID 1；简中暂译"
+		},
+		{
+			"id": "medal-2",
+			"names": {
+				"zh-Hans": "探险 +1队",
+				"zh-Hant": "探險 +1隊",
+				"ja": "ｸｴｽﾄ +1ﾁｰﾑ",
+				"en": "Quest Team +1"
+			},
+			"otherNames": [
+				{
+					"name": "任务队伍增加",
+					"note": "原译名"
+				}
+			],
+			"category": "奖章用途",
+			"stats": {
+				"use": "增加 1 支可参加任务的队伍。",
+				"tip": "增加的是队伍数，不是单支队伍的人数。",
+				"related": "奖章扣除顺序"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.6.2",
+			"source": "Android 联网版 2.6.2 日英语言包，medal_item.txt ID 2、3、28；简中暂译"
+		},
+		{
+			"id": "medal-4",
+			"names": {
+				"zh-Hans": "高速模式+10分",
+				"zh-Hant": "高速模式+10分",
+				"ja": "高速ﾓｰﾄﾞ+10分",
+				"en": "Turbo Mode +10 min."
+			},
+			"otherNames": [
+				{
+					"name": "高速模式延长",
+					"note": "原译名"
+				}
+			],
+			"category": "奖章用途",
+			"stats": {
+				"use": "让船和角色加速移动 10 分钟。",
+				"tip": "部分设备可能无法达到加速效果。",
+				"related": "奖章扣除顺序"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.6.2",
+			"source": "Android 联网版 2.6.2 日英语言包，medal_item.txt ID 4；简中暂译"
+		},
+		{
+			"id": "medal-29",
+			"names": {
+				"zh-Hans": "持有数上限提升",
+				"zh-Hant": "持有數上限提升",
+				"ja": "所持品最大アップ",
+				"en": "Max Inventory Up"
+			},
+			"otherNames": [
+				{
+					"name": "持有上限提升",
+					"note": "原译名"
+				}
+			],
+			"category": "奖章用途",
+			"stats": {
+				"use": "道具和装备的持有上限各提高 10。",
+				"tip": "甲板捡来的待解析素材另看仓库空间。",
+				"related": "奖章扣除顺序"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.6.2",
+			"source": "Android 联网版 2.6.2 日英语言包，medal_item.txt ID 29；简中暂译"
+		},
+		{
+			"id": "medal-40",
+			"names": {
+				"zh-Hans": "战斗配置的指示",
+				"zh-Hant": "戰鬥配置的指示",
+				"ja": "戦闘配置の指示",
+				"en": "Combat Assignment"
+			},
+			"otherNames": [
+				{
+					"name": "战斗站位指令",
+					"note": "原译名"
+				}
+			],
+			"category": "奖章用途",
+			"stats": {
+				"use": "增加自由安排角色站位的指令。",
+				"tip": "任务和联网对战都能使用。",
+				"related": "奖章扣除顺序"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.6.2",
+			"source": "Android 联网版 2.6.2 日英语言包，medal_item.txt ID 40；简中暂译"
+		},
+		{
+			"id": "medal-41",
+			"names": {
+				"zh-Hans": "应援速度提升",
+				"zh-Hant": "應援速度提升",
+				"ja": "声援の速度UP",
+				"en": "Cheer Speed Up"
+			},
+			"otherNames": [
+				{
+					"name": "声援加速",
+					"note": "原译名"
+				}
+			],
+			"category": "奖章用途",
+			"stats": {
+				"use": "联网对战声援期间，CP 恢复速度提高 20%。",
+				"tip": "想在任务中使用声援，另看「探险中启动应援」。",
+				"related": "奖章扣除顺序"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.6.2",
+			"source": "Android 联网版 2.6.2 日英语言包，medal_item.txt ID 41；简中暂译"
+		},
+		{
+			"id": "medal-42",
+			"names": {
+				"zh-Hans": "探险中启动应援",
+				"zh-Hant": "探險中啟動應援",
+				"ja": "ｸｴｽﾄで声援ON",
+				"en": "Quest Cheers On"
+			},
+			"otherNames": [
+				{
+					"name": "开启任务声援",
+					"note": "原译名"
+				}
+			],
+			"category": "奖章用途",
+			"stats": {
+				"use": "任务战斗也可以使用声援。",
+				"tip": "需要加快联网对战中的 CP 恢复时，另看「应援速度提升」。",
+				"related": "奖章扣除顺序"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.6.2",
+			"source": "Android 联网版 2.6.2 日英语言包，medal_item.txt ID 42；简中暂译"
+		},
+		{
+			"id": "medal-43",
+			"names": {
+				"zh-Hans": "增加可乘船的宠物",
+				"zh-Hant": "增加可乘船的寵物",
+				"ja": "乗船ﾓﾝｽﾀｰ追加",
+				"en": "Add Onboard Monsters"
+			},
+			"otherNames": [
+				{
+					"name": "魔物登船扩容",
+					"note": "原译名"
+				}
+			],
+			"category": "奖章用途",
+			"stats": {
+				"use": "船上魔物上限增加 2 只。",
+				"tip": "其中战斗名额只增加 1 只。",
+				"related": "奖章扣除顺序"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.6.2",
+			"source": "Android 联网版 2.6.2 日英语言包，medal_item.txt ID 43、45；简中暂译"
+		},
+		{
+			"id": "medal-46",
+			"names": {
+				"zh-Hans": "解析速度提升",
+				"zh-Hant": "解析速度提升",
+				"ja": "解析速度アップ",
+				"en": "Speed-up of research"
+			},
+			"otherNames": [
+				{
+					"name": "解析加速",
+					"note": "原译名"
+				}
+			],
+			"category": "奖章用途",
+			"stats": {
+				"use": "提高解析速度。",
+				"tip": "适合素材已经入库、等待解析的情况。若素材还堆在甲板上，先安排拾取。",
+				"related": "奖章扣除顺序"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.6.2",
+			"source": "Android 联网版 2.6.2 日英语言包，medal_item.txt ID 46；简中暂译"
+		},
+		{
+			"id": "balloon-24",
+			"names": {
+				"zh-Hans": "仓库不足",
+				"zh-Hant": "倉庫不足",
+				"ja": "倉庫が足りない",
+				"en": "Full hold..."
+			},
+			"otherNames": [
+				{
+					"name": "仓库已满",
+					"note": "原译名"
+				}
+			],
+			"category": "经营提示",
+			"stats": {
+				"use": "甲板拾取时先检查仓库空位。",
+				"tip": "清扫甲板时，仓库放不下的解析素材会被丢弃。"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.6.2",
+			"source": "Android 联网版 2.6.2 日英语言包，balloon.txt ID 24，help.txt 第 32 节；简中暂译"
+		},
+		{
+			"id": "balloon-29",
+			"names": {
+				"zh-Hans": "库存不足",
+				"zh-Hant": "庫存不足",
+				"ja": "在庫不足",
+				"en": "Not enough stock"
+			},
+			"category": "经营提示",
+			"stats": {
+				"use": "提示说的是库存，不是右上角的物资。",
+				"tip": "若看到 No resources，才是物资用尽的提示。"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.6.2",
+			"source": "Android 联网版 2.6.2 日英语言包，balloon.txt ID 29，balloon.txt ID 39；简中暂译"
+		},
+		{
+			"id": "balloon-39",
+			"names": {
+				"zh-Hans": "物资不足",
+				"zh-Hant": "物資不足",
+				"ja": "物資がない",
+				"en": "No resources"
+			},
+			"otherNames": [
+				{
+					"name": "物资耗尽",
+					"note": "原译名"
+				}
+			],
+			"category": "经营提示",
+			"stats": {
+				"use": "船员使用船内设施会消耗右上角肉图标代表的物资。",
+				"tip": "靠岸后去岛上商店补充，不是给伙伴吃强化食物。"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.6.2",
+			"source": "Android 联网版 2.6.2 日英语言包，balloon.txt ID 39，talk.txt ID 126，help.txt 第 10 节；简中暂译"
+		},
+		{
+			"id": "balloon-43",
+			"names": {
+				"zh-Hans": "物资补给",
+				"zh-Hant": "物資補給",
+				"ja": "物資補給",
+				"en": "Stock refill ♪"
+			},
+			"category": "经营提示",
+			"stats": {
+				"use": "英文的 Stock refill ♪ 对应物资补给。",
+				"tip": "船员到岛上设施补给时，还能为设施积累经验。"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.6.2",
+			"source": "Android 联网版 2.6.2 日英语言包，balloon.txt ID 43，help.txt 第 25 节，talk.txt ID 126；简中暂译"
+		}
+	]
+}

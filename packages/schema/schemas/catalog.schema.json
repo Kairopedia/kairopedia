@@ -1,0 +1,237 @@
+{
+	"$schema": "https://json-schema.org/draft/2020-12/schema",
+	"type": "object",
+	"properties": {
+		"$schema": {
+			"type": "string"
+		},
+		"columns": {
+			"type": "object",
+			"propertyNames": {
+				"type": "string",
+				"minLength": 1
+			},
+			"additionalProperties": {
+				"type": "object",
+				"properties": {
+					"label": {
+						"type": "string",
+						"minLength": 1
+					},
+					"suffix": {
+						"default": "",
+						"type": "string"
+					}
+				},
+				"required": [
+					"label"
+				]
+			}
+		},
+		"game": {
+			"type": "string",
+			"pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+		},
+		"highlights": {
+			"maxItems": 2,
+			"type": "array",
+			"items": {
+				"type": "string",
+				"minLength": 1
+			}
+		},
+		"items": {
+			"type": "array",
+			"items": {
+				"type": "object",
+				"properties": {
+					"note": {
+						"type": "string",
+						"minLength": 1
+					},
+					"source": {
+						"type": "string",
+						"minLength": 1
+					},
+					"sourceVersion": {
+						"type": "string",
+						"minLength": 1
+					},
+					"verified": {
+						"default": false,
+						"type": "boolean"
+					},
+					"category": {
+						"type": "string",
+						"minLength": 1
+					},
+					"description": {
+						"type": "object",
+						"properties": {
+							"en": {
+								"type": "string",
+								"minLength": 1
+							},
+							"ja": {
+								"type": "string",
+								"minLength": 1
+							},
+							"zh-Hans": {
+								"type": "string",
+								"minLength": 1
+							},
+							"zh-Hant": {
+								"type": "string",
+								"minLength": 1
+							}
+						},
+						"required": [
+							"zh-Hans"
+						]
+					},
+					"id": {
+						"type": "string",
+						"pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+					},
+					"names": {
+						"type": "object",
+						"properties": {
+							"en": {
+								"type": "string",
+								"minLength": 1
+							},
+							"ja": {
+								"type": "string",
+								"minLength": 1
+							},
+							"zh-Hans": {
+								"type": "string",
+								"minLength": 1
+							},
+							"zh-Hant": {
+								"type": "string",
+								"minLength": 1
+							}
+						},
+						"required": [
+							"zh-Hans"
+						]
+					},
+					"otherNames": {
+						"default": [],
+						"type": "array",
+						"items": {
+							"type": "object",
+							"properties": {
+								"name": {
+									"type": "string",
+									"minLength": 1
+								},
+								"note": {
+									"type": "string",
+									"minLength": 1
+								}
+							},
+							"required": [
+								"name"
+							]
+						}
+					},
+					"stats": {
+						"type": "object",
+						"propertyNames": {
+							"type": "string"
+						},
+						"additionalProperties": {
+							"type": [
+								"boolean",
+								"number",
+								"string"
+							]
+						}
+					},
+					"tags": {
+						"default": [],
+						"type": "array",
+						"items": {
+							"type": "string",
+							"pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+						}
+					},
+					"unlock": {
+						"type": "object",
+						"properties": {
+							"en": {
+								"type": "string",
+								"minLength": 1
+							},
+							"ja": {
+								"type": "string",
+								"minLength": 1
+							},
+							"zh-Hans": {
+								"type": "string",
+								"minLength": 1
+							},
+							"zh-Hant": {
+								"type": "string",
+								"minLength": 1
+							}
+						},
+						"required": [
+							"zh-Hans"
+						]
+					}
+				},
+				"required": [
+					"id",
+					"names"
+				]
+			}
+		},
+		"label": {
+			"type": "string",
+			"minLength": 1
+		},
+		"type": {
+			"type": "string",
+			"enum": [
+				"activity",
+				"award",
+				"character",
+				"club",
+				"commission",
+				"competition",
+				"console",
+				"creator",
+				"customer",
+				"dish",
+				"equipment",
+				"facility",
+				"furniture",
+				"genre",
+				"ingredient",
+				"item",
+				"job",
+				"mechanic",
+				"monster",
+				"office",
+				"product",
+				"quest",
+				"region",
+				"research",
+				"rival",
+				"school",
+				"skill",
+				"staff",
+				"theme",
+				"training"
+			]
+		}
+	},
+	"required": [
+		"game",
+		"items",
+		"type"
+	]
+}

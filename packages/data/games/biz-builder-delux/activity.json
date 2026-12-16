@@ -1,0 +1,1038 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "biz-builder-delux",
+	"type": "activity",
+	"label": "市长政策与支持率",
+	"columns": {
+		"cost": {
+			"label": "费用"
+		},
+		"bonus": {
+			"label": "支持率加成（推测）"
+		},
+		"goal": {
+			"label": "要求内容"
+		},
+		"related": {
+			"label": "相关建筑或活动"
+		}
+	},
+	"items": [
+		{
+			"id": "activity-p0",
+			"names": {
+				"zh-Hans": "增税",
+				"zh-Hant": "增稅",
+				"ja": "増税",
+				"en": "Tax Increase"
+			},
+			"category": "爱心",
+			"stats": {
+				"cost": "爱心 ×20",
+				"bonus": "0%",
+				"goal": "关于增税的期望",
+				"related": "资料未列出"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/policyData.txt 第 1 行（编号 0）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "activity-p1",
+			"names": {
+				"zh-Hans": "减税",
+				"zh-Hant": "減稅",
+				"ja": "減税",
+				"en": "Tax Break"
+			},
+			"category": "爱心",
+			"stats": {
+				"cost": "爱心 ×35",
+				"bonus": "25%",
+				"goal": "关于减税的期望",
+				"related": "资料未列出"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/policyData.txt 第 2 行（编号 1）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "activity-p2",
+			"names": {
+				"zh-Hans": "住宅的建造方针",
+				"zh-Hant": "住宅的建造方針",
+				"ja": "住宅の建設方針",
+				"en": "Build Houses"
+			},
+			"category": "爱心",
+			"stats": {
+				"cost": "爱心 ×5",
+				"bonus": "10%",
+				"goal": "在城镇增加住宅的期望",
+				"related": "民居"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/policyData.txt 第 3 行（编号 2）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "activity-p3",
+			"names": {
+				"zh-Hans": "工厂的建造方针",
+				"zh-Hant": "工廠的建造方針",
+				"ja": "工場の建設方針",
+				"en": "Build Factories"
+			},
+			"category": "爱心",
+			"stats": {
+				"cost": "爱心 ×5",
+				"bonus": "5%",
+				"goal": "在城镇增加工厂的期望",
+				"related": "城镇工厂"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/policyData.txt 第 4 行（编号 3）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "activity-p4",
+			"names": {
+				"zh-Hans": "商社的建造方针",
+				"zh-Hant": "貿易公司的建造方針",
+				"ja": "商社の建設方針",
+				"en": "Build Businesses"
+			},
+			"category": "爱心",
+			"stats": {
+				"cost": "爱心 ×10-15",
+				"bonus": "8%",
+				"goal": "在城镇增加商社的期望",
+				"related": "中小企业"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/policyData.txt 第 5 行（编号 4）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "activity-p5",
+			"names": {
+				"zh-Hans": "商店的建造方针",
+				"zh-Hant": "商店的建造方針",
+				"ja": "ショップの建設方針",
+				"en": "Build Stores"
+			},
+			"category": "爱心",
+			"stats": {
+				"cost": "爱心 ×15-20",
+				"bonus": "8%",
+				"goal": "在城镇增加商店的期望",
+				"related": "商店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/policyData.txt 第 6 行（编号 5）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "activity-p6",
+			"names": {
+				"zh-Hans": "公共设施的建造",
+				"zh-Hant": "公共設施的建造",
+				"ja": "公共施設の建設",
+				"en": "Build Facilities"
+			},
+			"category": "爱心",
+			"stats": {
+				"cost": "爱心 ×20-30",
+				"bonus": "10%",
+				"goal": "在城镇增加公共设施的期望",
+				"related": "警察局"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/policyData.txt 第 7 行（编号 6）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "activity-p7",
+			"names": {
+				"zh-Hans": "保护绿化的方针",
+				"zh-Hant": "綠化保護的方針",
+				"ja": "自然保護の方針",
+				"en": "Conserve Nature"
+			},
+			"category": "爱心",
+			"stats": {
+				"cost": "爱心 ×25-35",
+				"bonus": "8%",
+				"goal": "在城镇内增加绿化的期望",
+				"related": "花田"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/policyData.txt 第 8 行（编号 7）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "activity-p8",
+			"names": {
+				"zh-Hans": "公园的建造方针",
+				"zh-Hant": "公園的建造方針",
+				"ja": "公園の建設方針",
+				"en": "Build Parks"
+			},
+			"category": "爱心",
+			"stats": {
+				"cost": "爱心 ×30-45",
+				"bonus": "8%",
+				"goal": "在城镇增加公园的期望",
+				"related": "公园"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/policyData.txt 第 9 行（编号 8）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "activity-p9",
+			"names": {
+				"zh-Hans": "住宅的建造中止",
+				"zh-Hant": "住宅的建造中止",
+				"ja": "住宅の建設中止",
+				"en": "Fewer Houses"
+			},
+			"category": "硬币",
+			"stats": {
+				"cost": "硬币 ×10-15",
+				"bonus": "0%",
+				"goal": "中止住宅建造的方案",
+				"related": "民居"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/policyData.txt 第 10 行（编号 9）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "activity-p10",
+			"names": {
+				"zh-Hans": "工厂的建造中止",
+				"zh-Hant": "工廠的建造中止",
+				"ja": "工場の建設中止",
+				"en": "Fewer Factories"
+			},
+			"category": "硬币",
+			"stats": {
+				"cost": "硬币 ×10-15",
+				"bonus": "0%",
+				"goal": "中止工厂建造的方案",
+				"related": "城镇工厂"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/policyData.txt 第 11 行（编号 10）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "activity-p11",
+			"names": {
+				"zh-Hans": "商社的建造中止",
+				"zh-Hant": "貿易公司建造中止",
+				"ja": "商社の建設中止",
+				"en": "Fewer Businesses"
+			},
+			"category": "硬币",
+			"stats": {
+				"cost": "硬币 ×15-20",
+				"bonus": "0%",
+				"goal": "中止商社建造的方案",
+				"related": "中小企业"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/policyData.txt 第 12 行（编号 11）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "activity-p12",
+			"names": {
+				"zh-Hans": "商店的建造中止",
+				"zh-Hant": "商店的建造中止",
+				"ja": "ショップの建設中止",
+				"en": "Fewer Stores"
+			},
+			"category": "硬币",
+			"stats": {
+				"cost": "硬币 ×15-20",
+				"bonus": "0%",
+				"goal": "中止商店建造的方案",
+				"related": "商店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/policyData.txt 第 13 行（编号 12）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "activity-p13",
+			"names": {
+				"zh-Hans": "公共的建造中止",
+				"zh-Hant": "公共的建造中止",
+				"ja": "公共の建設中止",
+				"en": "Fewer Facilities"
+			},
+			"category": "硬币",
+			"stats": {
+				"cost": "硬币 ×20-30",
+				"bonus": "0%",
+				"goal": "中止公共设施建造的方案",
+				"related": "警察局"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/policyData.txt 第 14 行（编号 13）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "activity-p14",
+			"names": {
+				"zh-Hans": "绿化的增加中止",
+				"zh-Hant": "綠化的增加中止",
+				"ja": "自然の増加中止",
+				"en": "Less Nature"
+			},
+			"category": "硬币",
+			"stats": {
+				"cost": "硬币 ×25-35",
+				"bonus": "0%",
+				"goal": "中止增加绿化的方案",
+				"related": "花田"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/policyData.txt 第 15 行（编号 14）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "activity-p15",
+			"names": {
+				"zh-Hans": "公园的建造中止",
+				"zh-Hant": "公園的建造中止",
+				"ja": "公園の建設中止",
+				"en": "Fewer Parks"
+			},
+			"category": "硬币",
+			"stats": {
+				"cost": "硬币 ×25-35",
+				"bonus": "0%",
+				"goal": "中止公园建造的方案",
+				"related": "公园"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/policyData.txt 第 16 行（编号 15）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "activity-p16",
+			"names": {
+				"zh-Hans": "增加人口作战",
+				"zh-Hant": "增加人口作戰",
+				"ja": "人口増加作戦",
+				"en": "Population Increase"
+			},
+			"category": "硬币",
+			"stats": {
+				"cost": "硬币 ×5",
+				"bonus": "3%",
+				"goal": "更容易增加居民的方案",
+				"related": "资料未列出"
+			},
+			"note": "店铺周边的人口在一定期间内更容易上升。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/policyData.txt 第 17 行（编号 16）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "activity-p17",
+			"names": {
+				"zh-Hans": "地价上升意见",
+				"zh-Hant": "地價上升意見",
+				"ja": "地価上昇アイデア",
+				"en": "Higher Land Prices"
+			},
+			"category": "硬币",
+			"stats": {
+				"cost": "硬币 ×10-15",
+				"bonus": "3%",
+				"goal": "更容易提升地价的方案",
+				"related": "资料未列出"
+			},
+			"note": "店铺周边的地价在一定期间内更容易上升。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/policyData.txt 第 18 行（编号 17）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "activity-p18",
+			"names": {
+				"zh-Hans": "资金还原政策",
+				"zh-Hant": "資金還原政策",
+				"ja": "お金還元政策",
+				"en": "Economic Stimulus"
+			},
+			"category": "硬币",
+			"stats": {
+				"cost": "硬币 ×10-15",
+				"bonus": "12%",
+				"goal": "丰厚居民钱包的方案",
+				"related": "资料未列出"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/policyData.txt 第 19 行（编号 18）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "activity-p19",
+			"names": {
+				"zh-Hans": "关爱服务",
+				"zh-Hant": "關愛服務",
+				"ja": "ふれあいサービス",
+				"en": "Counseling Service"
+			},
+			"category": "硬币",
+			"stats": {
+				"cost": "硬币 ×15-20",
+				"bonus": "6%",
+				"goal": "使居民在一定期间内恢复活力的方案",
+				"related": "资料未列出"
+			},
+			"note": "一定期间内顾客会大手笔地消费，并使店铺的使用效果上升。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/policyData.txt 第 20 行（编号 19）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "activity-p20",
+			"names": {
+				"zh-Hans": "施工期缩短意见",
+				"zh-Hant": "施工期縮短意見",
+				"ja": "工期短縮アイデア",
+				"en": "Faster Construction"
+			},
+			"category": "爱心",
+			"stats": {
+				"cost": "爱心 ×10-40",
+				"bonus": "5%",
+				"goal": "能够加速城镇的建造",
+				"related": "资料未列出"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/policyData.txt 第 21 行（编号 20）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "activity-p21",
+			"names": {
+				"zh-Hans": "等级3住宅 许可方案",
+				"zh-Hant": "Lv3住宅 許可方案",
+				"ja": "Lv3住宅 許可案",
+				"en": "Lv. 3 Housing Permit"
+			},
+			"category": "爱心",
+			"stats": {
+				"cost": "爱心 ×25",
+				"bonus": "5%",
+				"goal": "城镇的住宅的品质有可能提升",
+				"related": "资料未列出"
+			},
+			"note": "住宅系的设施更容易升级至等级3。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/policyData.txt 第 22 行（编号 21）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "activity-p22",
+			"names": {
+				"zh-Hans": "等级4住宅 许可方案",
+				"zh-Hant": "Lv4住宅 許可方案",
+				"ja": "Lv4住宅 許可案",
+				"en": "Lv. 4 Housing Permit"
+			},
+			"category": "爱心",
+			"stats": {
+				"cost": "爱心 ×50",
+				"bonus": "15%",
+				"goal": "城镇的住宅的品质有可能提升",
+				"related": "资料未列出"
+			},
+			"note": "住宅系的设施更容易升级至等级4。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/policyData.txt 第 23 行（编号 22）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "activity-p23",
+			"names": {
+				"zh-Hans": "等级5住宅 许可方案",
+				"zh-Hant": "Lv5住宅 許可方案",
+				"ja": "Lv5住宅 許可案",
+				"en": "Lv. 5 Housing Permit"
+			},
+			"category": "爱心",
+			"stats": {
+				"cost": "爱心 ×100",
+				"bonus": "25%",
+				"goal": "城镇的住宅的品质有可能提升",
+				"related": "资料未列出"
+			},
+			"note": "住宅系的设施更容易升级至等级5。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/policyData.txt 第 24 行（编号 23）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "activity-p24",
+			"names": {
+				"zh-Hans": "等级3工厂 许可方案",
+				"zh-Hant": "Lv3工廠 許可方案",
+				"ja": "Lv3工場 許可案",
+				"en": "Lv. 3 Factory Permit"
+			},
+			"category": "爱心",
+			"stats": {
+				"cost": "爱心 ×25",
+				"bonus": "5%",
+				"goal": "城镇的工厂品质有可能上升",
+				"related": "资料未列出"
+			},
+			"note": "工厂系的设施更容易升级至等级3。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/policyData.txt 第 25 行（编号 24）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "activity-p25",
+			"names": {
+				"zh-Hans": "等级4工厂 许可方案",
+				"zh-Hant": "Lv4工廠 許可方案",
+				"ja": "Lv4工場 許可案",
+				"en": "Lv. 4 Factory Permit"
+			},
+			"category": "爱心",
+			"stats": {
+				"cost": "爱心 ×50",
+				"bonus": "15%",
+				"goal": "城镇的工厂品质有可能上升",
+				"related": "资料未列出"
+			},
+			"note": "工厂系的设施更容易升级至等级4。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/policyData.txt 第 26 行（编号 25）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "activity-p26",
+			"names": {
+				"zh-Hans": "等级5工厂 许可方案",
+				"zh-Hant": "Lv5工廠 許可方案",
+				"ja": "Lv5工場 許可案",
+				"en": "Lv. 5 Factory Permit"
+			},
+			"category": "爱心",
+			"stats": {
+				"cost": "爱心 ×100",
+				"bonus": "25%",
+				"goal": "城镇的工厂品质有可能上升",
+				"related": "资料未列出"
+			},
+			"note": "工厂系的设施更容易升级至等级5。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/policyData.txt 第 27 行（编号 26）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "activity-p27",
+			"names": {
+				"zh-Hans": "等级3商社 许可方案",
+				"zh-Hant": "Lv3貿易公司 許可方案",
+				"ja": "Lv3商社 許可案",
+				"en": "Lv. 3 Business Permit"
+			},
+			"category": "爱心",
+			"stats": {
+				"cost": "爱心 ×25",
+				"bonus": "5%",
+				"goal": "城镇的商社的品质有可能提升",
+				"related": "资料未列出"
+			},
+			"note": "商社系的设施更容易升级至等级3。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/policyData.txt 第 28 行（编号 27）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "activity-p28",
+			"names": {
+				"zh-Hans": "等级4商社 许可方案",
+				"zh-Hant": "Lv4貿易公司 許可方案",
+				"ja": "Lv4商社 許可案",
+				"en": "Lv. 4 Business Permit"
+			},
+			"category": "爱心",
+			"stats": {
+				"cost": "爱心 ×50",
+				"bonus": "15%",
+				"goal": "城镇的商社的品质有可能提升",
+				"related": "资料未列出"
+			},
+			"note": "商社系的设施更容易升级至等级4。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/policyData.txt 第 29 行（编号 28）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "activity-p29",
+			"names": {
+				"zh-Hans": "等级5商社 许可方案",
+				"zh-Hant": "Lv5貿易公司 許可方案",
+				"ja": "Lv5商社 許可案",
+				"en": "Lv. 5 Business Permit"
+			},
+			"category": "爱心",
+			"stats": {
+				"cost": "爱心 ×100",
+				"bonus": "25%",
+				"goal": "城镇的商社的品质有可能提升",
+				"related": "资料未列出"
+			},
+			"note": "商社系的设施更容易升级至等级5。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/policyData.txt 第 30 行（编号 29）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "activity-p30",
+			"names": {
+				"zh-Hans": "等级3商店 许可方案",
+				"zh-Hant": "Lv3商店 許可方案",
+				"ja": "Lv3ショップ許可案",
+				"en": "Lv. 3 Store Permit"
+			},
+			"category": "爱心",
+			"stats": {
+				"cost": "爱心 ×25",
+				"bonus": "5%",
+				"goal": "城镇的商店的品质有可能提升",
+				"related": "资料未列出"
+			},
+			"note": "商店系的设施更容易升级至等级3。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/policyData.txt 第 31 行（编号 30）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "activity-p31",
+			"names": {
+				"zh-Hans": "等级4商店 许可方案",
+				"zh-Hant": "Lv4商店 許可方案",
+				"ja": "Lv4ショップ許可案",
+				"en": "Lv. 4 Store Permit"
+			},
+			"category": "爱心",
+			"stats": {
+				"cost": "爱心 ×50",
+				"bonus": "15%",
+				"goal": "城镇的商店的品质有可能提升",
+				"related": "资料未列出"
+			},
+			"note": "商店系的设施更容易升级至等级4。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/policyData.txt 第 32 行（编号 31）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "activity-p32",
+			"names": {
+				"zh-Hans": "等级5商店 许可方案",
+				"zh-Hant": "Lv5商店 許可方案",
+				"ja": "Lv5ショップ許可案",
+				"en": "Lv. 5 Store Permit"
+			},
+			"category": "爱心",
+			"stats": {
+				"cost": "爱心 ×100",
+				"bonus": "25%",
+				"goal": "城镇的商店的品质有可能提升",
+				"related": "资料未列出"
+			},
+			"note": "商店系的设施更容易升级至等级5。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/policyData.txt 第 33 行（编号 32）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "activity-p33",
+			"names": {
+				"zh-Hans": "与小鱼的亲密接触",
+				"zh-Hant": "與小魚的親密接觸",
+				"ja": "魚とのふれあい",
+				"en": "Fishing Camp"
+			},
+			"category": "爱心",
+			"stats": {
+				"cost": "爱心 ×5",
+				"bonus": "15%",
+				"goal": "正在探讨关于钓鱼池的招揽",
+				"related": "钓鱼池"
+			},
+			"note": "介绍一些可以招揽的设施。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/policyData.txt 第 34 行（编号 33）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "activity-p34",
+			"names": {
+				"zh-Hans": "天降横财的梦想",
+				"zh-Hant": "一夜致富的夢想",
+				"ja": "一攫千金の夢",
+				"en": "Strike It Rich"
+			},
+			"category": "爱心",
+			"stats": {
+				"cost": "爱心 ×10",
+				"bonus": "15%",
+				"goal": "正在探讨关于抽奖券的招揽",
+				"related": "彩票"
+			},
+			"note": "介绍一些可以招揽的设施。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/policyData.txt 第 35 行（编号 34）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "activity-p35",
+			"names": {
+				"zh-Hans": "娱乐的憧憬",
+				"zh-Hant": "娛樂的憧憬",
+				"ja": "憧れのエンターテイメント",
+				"en": "Silver Screen"
+			},
+			"category": "爱心",
+			"stats": {
+				"cost": "爱心 ×15",
+				"bonus": "15%",
+				"goal": "正在探讨关于电影院的招揽",
+				"related": "电影院"
+			},
+			"note": "介绍一些可以招揽的设施。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/policyData.txt 第 36 行（编号 35）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "activity-p36",
+			"names": {
+				"zh-Hans": "祈祷之所",
+				"zh-Hant": "祈禱之所",
+				"ja": "お祈りの場所",
+				"en": "Holy Ground"
+			},
+			"category": "爱心",
+			"stats": {
+				"cost": "爱心 ×15",
+				"bonus": "15%",
+				"goal": "正在探讨关于神社的招揽",
+				"related": "神社"
+			},
+			"note": "介绍一些可以招揽的设施。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/policyData.txt 第 37 行（编号 36）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "activity-p37",
+			"names": {
+				"zh-Hans": "运动健身",
+				"zh-Hant": "運動健身",
+				"ja": "スポーツで健康",
+				"en": "Fit & Healthy"
+			},
+			"category": "爱心",
+			"stats": {
+				"cost": "爱心 ×20",
+				"bonus": "30%",
+				"goal": "正在探讨关于运动场的招揽",
+				"related": "运动场"
+			},
+			"note": "介绍一些可以招揽的设施。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/policyData.txt 第 38 行（编号 37）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "activity-p38",
+			"names": {
+				"zh-Hans": "建造观光的基地",
+				"zh-Hant": "建造觀光的基地",
+				"ja": "観光の拠点建設",
+				"en": "Checking In?"
+			},
+			"category": "爱心",
+			"stats": {
+				"cost": "爱心 ×15",
+				"bonus": "30%",
+				"goal": "正在探讨关于酒店的招揽",
+				"related": "宾馆"
+			},
+			"note": "介绍一些可以招揽的设施。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/policyData.txt 第 39 行（编号 38）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "activity-p39",
+			"names": {
+				"zh-Hans": "建造经济的窗口",
+				"zh-Hant": "建造經濟的窗口",
+				"ja": "経済の窓口建設",
+				"en": "Bank On It"
+			},
+			"category": "爱心",
+			"stats": {
+				"cost": "爱心 ×15",
+				"bonus": "30%",
+				"goal": "正在探讨关于银行的招揽",
+				"related": "银行"
+			},
+			"note": "介绍一些可以招揽的设施。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/policyData.txt 第 40 行（编号 39）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "activity-p40",
+			"names": {
+				"zh-Hans": "魅力的观光景点",
+				"zh-Hant": "魅力的觀光景點",
+				"ja": "魅力の観光スポット",
+				"en": "Tourist Trap"
+			},
+			"category": "爱心",
+			"stats": {
+				"cost": "爱心 ×30",
+				"bonus": "30%",
+				"goal": "正在探讨关于江户城的招揽",
+				"related": "江户城"
+			},
+			"note": "介绍一些可以招揽的设施。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/policyData.txt 第 41 行（编号 40）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "activity-p41",
+			"names": {
+				"zh-Hans": "世界第一高塔",
+				"zh-Hant": "世界第一高塔",
+				"ja": "世界一の塔",
+				"en": "Top Tower"
+			},
+			"category": "爱心",
+			"stats": {
+				"cost": "爱心 ×45",
+				"bonus": "30%",
+				"goal": "正在探讨关于电波塔的招揽",
+				"related": "电波塔"
+			},
+			"note": "介绍一些可以招揽的设施。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/policyData.txt 第 42 行（编号 41）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "activity-p42",
+			"names": {
+				"zh-Hans": "国际观光的入口",
+				"zh-Hant": "國際觀光的入口",
+				"ja": "国際観光の入口",
+				"en": "World Traveler"
+			},
+			"category": "爱心",
+			"stats": {
+				"cost": "爱心 ×50",
+				"bonus": "30%",
+				"goal": "正在探讨关于国际机场的招揽",
+				"related": "国际机场"
+			},
+			"note": "介绍一些可以招揽的设施。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/policyData.txt 第 43 行（编号 42）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "activity-p43",
+			"names": {
+				"zh-Hans": "稀有的动物们",
+				"zh-Hant": "稀有的動物們",
+				"ja": "珍しい動物達",
+				"en": "Zoo Keeper"
+			},
+			"category": "爱心",
+			"stats": {
+				"cost": "爱心 ×35",
+				"bonus": "30%",
+				"goal": "正在探讨关于动物园的招揽",
+				"related": "动物园"
+			},
+			"note": "介绍一些可以招揽的设施。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/policyData.txt 第 44 行（编号 43）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "activity-p44",
+			"names": {
+				"zh-Hans": "梦想中的乐园",
+				"zh-Hant": "夢想中的樂園",
+				"ja": "夢のアトラクション",
+				"en": "Big Attraction"
+			},
+			"category": "爱心",
+			"stats": {
+				"cost": "爱心 ×45",
+				"bonus": "30%",
+				"goal": "正在探讨关于游乐园的招揽",
+				"related": "游乐场"
+			},
+			"note": "介绍一些可以招揽的设施。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/policyData.txt 第 45 行（编号 44）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "activity-p45",
+			"names": {
+				"zh-Hans": "城镇的教育基地",
+				"zh-Hant": "城鎮的教育基地",
+				"ja": "街の教育拠点",
+				"en": "Teacher's Pet"
+			},
+			"category": "爱心",
+			"stats": {
+				"cost": "爱心 ×15",
+				"bonus": "30%",
+				"goal": "正在探讨关于学校的招揽",
+				"related": "学校"
+			},
+			"note": "介绍一些可以招揽的设施。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/policyData.txt 第 46 行（编号 45）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "activity-p46",
+			"names": {
+				"zh-Hans": "举办体育竞赛",
+				"zh-Hant": "舉辦體育大賽",
+				"ja": "スポーツピック開催",
+				"en": "Sportlympics"
+			},
+			"category": "爱心",
+			"stats": {
+				"cost": "爱心 ×35-50",
+				"bonus": "40%",
+				"goal": "关于举办体育竞赛的探讨",
+				"related": "运动场、体育竞赛"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/policyData.txt 第 47 行（编号 46）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "activity-p47",
+			"names": {
+				"zh-Hans": "世界第一空手道赛",
+				"zh-Hant": "世界空手道GP大賽",
+				"ja": "世界一空手GP開催",
+				"en": "Karate Tournament"
+			},
+			"category": "爱心",
+			"stats": {
+				"cost": "爱心 ×35-50",
+				"bonus": "40%",
+				"goal": "关于举办世界第一空手道大赛的探讨",
+				"related": "国际机场、世界第一空手道赛"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/policyData.txt 第 48 行（编号 47）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "activity-p48",
+			"names": {
+				"zh-Hans": "桃子64的演唱会",
+				"zh-Hant": "舉辦桃子64演唱會",
+				"ja": "モモコ64のライブ開催",
+				"en": "Pop Concert"
+			},
+			"category": "爱心",
+			"stats": {
+				"cost": "爱心 ×15-20",
+				"bonus": "40%",
+				"goal": "关于举办桃子64的演唱会的探讨",
+				"related": "江户城、桃子64的演唱会"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/policyData.txt 第 49 行（编号 48）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "activity-p49",
+			"names": {
+				"zh-Hans": "举办世界足球大赛",
+				"zh-Hant": "舉辦世界足球大賽",
+				"ja": "世界サッカー大会開催",
+				"en": "Soccer Tournament"
+			},
+			"category": "爱心",
+			"stats": {
+				"cost": "爱心 ×20-30",
+				"bonus": "40%",
+				"goal": "关于举办世界足球大赛的探讨",
+				"related": "运动场、世界足球大赛"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/policyData.txt 第 50 行（编号 49）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "activity-p50",
+			"names": {
+				"zh-Hans": "举办世界棒球大赛",
+				"zh-Hant": "舉辦世界棒球大賽",
+				"ja": "世界野球大会開催",
+				"en": "Baseball Tournament"
+			},
+			"category": "爱心",
+			"stats": {
+				"cost": "爱心 ×35-50",
+				"bonus": "40%",
+				"goal": "关于举办世界棒球大赛的探讨",
+				"related": "国际机场、世界棒球大赛"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/policyData.txt 第 51 行（编号 50）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "activity-p51",
+			"names": {
+				"zh-Hans": "举办角色扮演大赛",
+				"zh-Hant": "舉辦Cosplay大賽",
+				"ja": "コスプレ大会開催",
+				"en": "Cosplay Convention"
+			},
+			"category": "爱心",
+			"stats": {
+				"cost": "爱心 ×10-15",
+				"bonus": "40%",
+				"goal": "关于举办角色扮演大赛的探讨",
+				"related": "运动场、角色扮演大赛"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/policyData.txt 第 52 行（编号 51）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		}
+	]
+}

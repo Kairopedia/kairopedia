@@ -1,0 +1,118 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "quest-town-saga",
+	"type": "activity",
+	"label": "城镇振兴",
+	"columns": {
+		"effect": {
+			"label": "效果"
+		},
+		"minutes": {
+			"label": "标示时长",
+			"suffix": "分钟"
+		},
+		"target": {
+			"label": "作用对象"
+		},
+		"noticeJa": {
+			"label": "活动提示（日文）"
+		},
+		"noticeEn": {
+			"label": "活动提示（英文）"
+		}
+	},
+	"items": [
+		{
+			"id": "activity-1",
+			"names": {
+				"zh-Hans": "半价促销",
+				"ja": "バーゲンセール",
+				"en": "Bargain Sale"
+			},
+			"description": {
+				"zh-Hans": "10分钟内，设施使用费减半，访客人数翻倍。镇里住的好友越多，持续时间越长。",
+				"ja": "10分間、施設の利用料金が半額、訪れる人の数2倍になります。",
+				"en": "Halve facility use fees to double the number of visitors for 10 minutes."
+			},
+			"stats": {
+				"effect": "设施使用费减半，访客人数翻倍。",
+				"minutes": 10,
+				"target": "设施收费与客流",
+				"noticeJa": "しばらくの間施設の利用料金が半額になり訪れる人が2倍になるでしょう!!",
+				"noticeEn": "50% discount on facility use fees, will double the number of visitors for a while!"
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "Android 1.4.7 日英 machi_okoshi.txt ID 0（第2列名称、第5列效果、第6列活动提示，去除排版标记、第7列分钟数），延时见 manual.txt 索引29（按 | 从0计）。简中暂译。"
+		},
+		{
+			"id": "activity-2",
+			"names": {
+				"zh-Hans": "集章活动",
+				"ja": "スタンプラリー",
+				"en": "Raffle Booth"
+			},
+			"description": {
+				"zh-Hans": "10分钟内，设施使用费提高50%。镇里住的好友越多，持续时间越长。",
+				"ja": "10分間、施設の利用料金が50%アップします。",
+				"en": "Increase facility use fees by 50% for 10 minutes."
+			},
+			"stats": {
+				"effect": "设施使用费提高50%。",
+				"minutes": 10,
+				"target": "设施收费",
+				"noticeJa": "しばらくの間施設の利用料金アップ!!",
+				"noticeEn": "Facility use fees are higher for a while!"
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "Android 1.4.7 日英 machi_okoshi.txt ID 1（第2列名称、第5列效果、第6列活动提示，去除排版标记、第7列分钟数），延时见 manual.txt 索引29（按 | 从0计）。简中暂译。"
+		},
+		{
+			"id": "activity-3",
+			"names": {
+				"zh-Hans": "遛怪物",
+				"ja": "モンスターの散歩",
+				"en": "Walk Monsters"
+			},
+			"description": {
+				"zh-Hans": "10分钟内，道具生产速度提高50%。镇里住的好友越多，持续时间越长。",
+				"ja": "10分間、アイテムの生産速度が50%アップします。",
+				"en": "Speed up item production by 50% for 10 minutes."
+			},
+			"stats": {
+				"effect": "道具生产速度提高50%。",
+				"minutes": 10,
+				"target": "道具生产",
+				"noticeJa": "しばらくの間アイテムの生産速度アップ!!",
+				"noticeEn": "Item production is 50% faster for a while!"
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "Android 1.4.7 日英 machi_okoshi.txt ID 2（第2列名称、第5列效果、第6列活动提示，去除排版标记、第7列分钟数），延时见 manual.txt 索引29（按 | 从0计）。简中暂译。"
+		},
+		{
+			"id": "activity-4",
+			"names": {
+				"zh-Hans": "喂怪物",
+				"ja": "モンスターのエサやり",
+				"en": "Feed Monsters"
+			},
+			"description": {
+				"zh-Hans": "10分钟内，未参加任务的怪物获得的经验增加50%。镇里住的好友越多，持续时间越长。",
+				"ja": "10分間、クエストに参加していないモンスターの取得する経験値が50%アップします。",
+				"en": "+50% EXP for monsters not participating in quests for 10 minutes."
+			},
+			"stats": {
+				"effect": "未参加任务的怪物获得的经验增加50%。",
+				"minutes": 10,
+				"target": "未出任务的怪物",
+				"noticeJa": "しばらくの間戦いに参加しないモンスターの取得経験値が50%アップ!!",
+				"noticeEn": "Monsters not in battles get +50% EXP for a while!"
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "Android 1.4.7 日英 machi_okoshi.txt ID 3（第2列名称、第5列效果、第6列活动提示，去除排版标记、第7列分钟数），延时见 manual.txt 索引29（按 | 从0计）。简中暂译。"
+		}
+	]
+}

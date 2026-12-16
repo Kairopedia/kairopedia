@@ -1,0 +1,598 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "mega-mall-story-2",
+	"type": "staff",
+	"label": "店员雇用与楼层加成",
+	"columns": {
+		"get": {
+			"label": "雇用方法"
+		},
+		"bonus": {
+			"label": "楼层加成"
+		},
+		"skills": {
+			"label": "技能"
+		},
+		"fee": {
+			"label": "契约金（G）"
+		},
+		"salary": {
+			"label": "月薪（G）"
+		},
+		"care": {
+			"label": "细心"
+		},
+		"insight": {
+			"label": "洞察力"
+		}
+	},
+	"items": [
+		{
+			"id": "staff-k1",
+			"names": {
+				"zh-Hans": "多岛胜",
+				"zh-Hant": "多島勝",
+				"ja": "多嶋マサル",
+				"en": "Roy Askins"
+			},
+			"category": "学生",
+			"stats": {
+				"get": "一开始就有",
+				"bonus": "将餐饮系的租赁店铺品质提高10",
+				"skills": "获得爱心",
+				"fee": 50,
+				"salary": 10,
+				"care": 5,
+				"insight": 10
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Clerk.txt 第 2 行（编号 1）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "staff-k2",
+			"names": {
+				"zh-Hans": "沼袋妙子",
+				"zh-Hant": "沼袋妙子",
+				"ja": "沼袋たえこ",
+				"en": "Genna Foss"
+			},
+			"category": "职业女性",
+			"stats": {
+				"get": "一开始就有",
+				"bonus": "将日用品系的租赁店铺品质提高10",
+				"skills": "补充库存",
+				"fee": 50,
+				"salary": 10,
+				"care": 5,
+				"insight": 10
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Clerk.txt 第 3 行（编号 2）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "staff-k3",
+			"names": {
+				"zh-Hans": "水本流",
+				"zh-Hant": "水本流",
+				"ja": "水本ながれ",
+				"en": "Otis Grulke"
+			},
+			"category": "上班族",
+			"stats": {
+				"get": "一开始就有",
+				"bonus": "将设备系的租赁店铺品质提高10",
+				"skills": "获得爱心",
+				"fee": 50,
+				"salary": 10,
+				"care": 5,
+				"insight": 10
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Clerk.txt 第 4 行（编号 3）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "staff-k4",
+			"names": {
+				"zh-Hans": "冈本家庭子",
+				"zh-Hant": "岡本家庭子",
+				"ja": "岡本ファミコ",
+				"en": "Geneva Vargas"
+			},
+			"category": "奶农",
+			"stats": {
+				"get": "一开始就有",
+				"bonus": "未指定加成店铺类别",
+				"skills": "无（3 个技能栏均为空）",
+				"fee": 50,
+				"salary": 10,
+				"care": 15,
+				"insight": 10
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Clerk.txt 第 5 行（编号 4）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "staff-k5",
+			"names": {
+				"zh-Hans": "宫崎佐贺夫",
+				"zh-Hant": "宮崎佐夫",
+				"ja": "宮崎さがお",
+				"en": "Dexter Glatz"
+			},
+			"category": "登山家",
+			"stats": {
+				"get": "应聘者的邮件任务的奖励",
+				"bonus": "将餐饮系的租赁店铺品质提高20",
+				"skills": "获得爱心",
+				"fee": 300,
+				"salary": 25,
+				"care": 35,
+				"insight": 20
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Clerk.txt 第 6 行（编号 5）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 Questionnaire.txt 第 369 行"
+		},
+		{
+			"id": "staff-k6",
+			"names": {
+				"zh-Hans": "米山米男",
+				"zh-Hant": "米山米男",
+				"ja": "米山コメ男",
+				"en": "Ash Cagney"
+			},
+			"category": "服务员",
+			"stats": {
+				"get": "应聘者的邮件任务的奖励",
+				"bonus": "将美容系的租赁店铺品质提高10",
+				"skills": "补充库存",
+				"fee": 250,
+				"salary": 20,
+				"care": 10,
+				"insight": 10
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Clerk.txt 第 7 行（编号 6）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 Questionnaire.txt 第 370 行"
+		},
+		{
+			"id": "staff-k7",
+			"names": {
+				"zh-Hans": "胜中芋子",
+				"zh-Hant": "勝中芋子",
+				"ja": "勝中いも子",
+				"en": "Allita Kohl"
+			},
+			"category": "部长",
+			"stats": {
+				"get": "应聘者的邮件任务的奖励",
+				"bonus": "将电器系的租赁店铺品质提高25",
+				"skills": "栏位解锁点数",
+				"fee": 300,
+				"salary": 20,
+				"care": 10,
+				"insight": 25
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Clerk.txt 第 8 行（编号 7）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 Questionnaire.txt 第 371 行"
+		},
+		{
+			"id": "staff-k8",
+			"names": {
+				"zh-Hans": "石田成子",
+				"zh-Hant": "石田成子",
+				"ja": "石田ナリ子",
+				"en": "Nicky Rovack"
+			},
+			"category": "拉面店",
+			"stats": {
+				"get": "★★★起前来应聘",
+				"bonus": "将娱乐系的租赁店铺品质提高5",
+				"skills": "补充库存",
+				"fee": 250,
+				"salary": 20,
+				"care": 25,
+				"insight": 5
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Clerk.txt 第 9 行（编号 8）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "staff-k9",
+			"names": {
+				"zh-Hans": "成田巴迪",
+				"zh-Hant": "成田巴迪",
+				"ja": "成田バディ",
+				"en": "Mario Opiela"
+			},
+			"category": "画家",
+			"stats": {
+				"get": "★★★★起前来应聘",
+				"bonus": "未指定加成店铺类别",
+				"skills": "无（3 个技能栏均为空）",
+				"fee": 300,
+				"salary": 20,
+				"care": 35,
+				"insight": 15
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Clerk.txt 第 10 行（编号 9）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "staff-k10",
+			"names": {
+				"zh-Hans": "三井越藏",
+				"zh-Hant": "三井越藏",
+				"ja": "三井こし蔵",
+				"en": "Keith Wardon"
+			},
+			"category": "配音演员",
+			"stats": {
+				"get": "★★★★起前来应聘",
+				"bonus": "未指定加成店铺类别",
+				"skills": "无（3 个技能栏均为空）",
+				"fee": 350,
+				"salary": 25,
+				"care": 25,
+				"insight": 25
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Clerk.txt 第 11 行（编号 10）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "staff-k11",
+			"names": {
+				"zh-Hans": "吉祥帕露美",
+				"zh-Hant": "吉祥帕露美",
+				"ja": "吉祥パル美",
+				"en": "Luann Kahn"
+			},
+			"category": "正骨师",
+			"stats": {
+				"get": "应聘者的邮件任务的奖励",
+				"bonus": "未指定加成店铺类别",
+				"skills": "无（3 个技能栏均为空）",
+				"fee": 500,
+				"salary": 20,
+				"care": 50,
+				"insight": 15
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Clerk.txt 第 12 行（编号 11）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 Questionnaire.txt 第 372 行"
+		},
+		{
+			"id": "staff-k12",
+			"names": {
+				"zh-Hans": "新宿留美子",
+				"zh-Hant": "新宿留美子",
+				"ja": "新宿ルミ子",
+				"en": "Emily McNabb"
+			},
+			"category": "秘书",
+			"stats": {
+				"get": "★★★★★起前来应聘",
+				"bonus": "将电器系的租赁店铺品质提高35",
+				"skills": "补充库存",
+				"fee": 500,
+				"salary": 30,
+				"care": 10,
+				"insight": 35
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Clerk.txt 第 13 行（编号 12）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "staff-k13",
+			"names": {
+				"zh-Hans": "高尔法伍迪",
+				"zh-Hant": "高爾法伍迪",
+				"ja": "ゴルファーウッディ",
+				"en": "Raul Roman"
+			},
+			"category": "交易员",
+			"stats": {
+				"get": "★★★★★起前来应聘",
+				"bonus": "将美容系的租赁店铺品质提高30",
+				"skills": "获得爱心",
+				"fee": 600,
+				"salary": 50,
+				"care": 30,
+				"insight": 30
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Clerk.txt 第 14 行（编号 13）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "staff-k14",
+			"names": {
+				"zh-Hans": "高岛田正男",
+				"zh-Hant": "高島田正雄",
+				"ja": "高島田マサオ",
+				"en": "Derick Dinkel"
+			},
+			"category": "餐饮店店员",
+			"stats": {
+				"get": "应聘者的邮件任务的奖励",
+				"bonus": "将餐饮系的租赁店铺品质提高30",
+				"skills": "栏位解锁点数",
+				"fee": 700,
+				"salary": 25,
+				"care": 25,
+				"insight": 25
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Clerk.txt 第 15 行（编号 14）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 Questionnaire.txt 第 373 行"
+		},
+		{
+			"id": "staff-k15",
+			"names": {
+				"zh-Hans": "四千伊势",
+				"zh-Hant": "四千伊勢",
+				"ja": "ヨンセン伊勢",
+				"en": "Kirk Stupp"
+			},
+			"category": "大学生",
+			"stats": {
+				"get": "应聘者的邮件任务的奖励",
+				"bonus": "将娱乐系的租赁店铺品质提高30",
+				"skills": "补充库存",
+				"fee": 800,
+				"salary": 35,
+				"care": 30,
+				"insight": 30
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Clerk.txt 第 16 行（编号 15）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 Questionnaire.txt 第 374 行"
+		},
+		{
+			"id": "staff-k16",
+			"names": {
+				"zh-Hans": "头巾智司",
+				"zh-Hant": "頭巾智司",
+				"ja": "バンダナ智司",
+				"en": "Bandana Dan"
+			},
+			"category": "设计师",
+			"stats": {
+				"bonus": "将日用品系的租赁店铺品质提高40",
+				"skills": "补充库存 · 获得点数",
+				"fee": 800,
+				"salary": 50,
+				"care": 55,
+				"insight": 40
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Clerk.txt 第 17 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "staff-k17",
+			"names": {
+				"zh-Hans": "小丸时子",
+				"zh-Hant": "小丸時子",
+				"ja": "小丸トキコ",
+				"en": "Pamela Jessen"
+			},
+			"category": "管家",
+			"stats": {
+				"bonus": "将娱乐系的租赁店铺品质提高30",
+				"skills": "补充库存 · 获得点数",
+				"fee": 800,
+				"salary": 45,
+				"care": 50,
+				"insight": 30
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Clerk.txt 第 18 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "staff-k18",
+			"names": {
+				"zh-Hans": "阪神义雄",
+				"zh-Hant": "阪神義雄",
+				"ja": "阪神ヨシオ",
+				"en": "Nick Gozman"
+			},
+			"category": "兼职",
+			"stats": {
+				"get": "应聘者的邮件任务的奖励",
+				"bonus": "将日用品系的租赁店铺品质提高30",
+				"skills": "获得爱心 · 栏位解锁点数",
+				"fee": 900,
+				"salary": 70,
+				"care": 60,
+				"insight": 30
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Clerk.txt 第 19 行（编号 18）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 Questionnaire.txt 第 375 行"
+		},
+		{
+			"id": "staff-k19",
+			"names": {
+				"zh-Hans": "百华店子",
+				"zh-Hant": "百華店子",
+				"ja": "百華みせこ",
+				"en": "Grace Hanna"
+			},
+			"category": "单口相声演员",
+			"stats": {
+				"get": "应聘者的邮件任务的奖励",
+				"bonus": "将设备系的租赁店铺品质提高75",
+				"skills": "获得爱心 · 栏位解锁点数",
+				"fee": 900,
+				"salary": 100,
+				"care": 75,
+				"insight": 75
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Clerk.txt 第 20 行（编号 19）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 Questionnaire.txt 第 376 行"
+		},
+		{
+			"id": "staff-k20",
+			"names": {
+				"zh-Hans": "加藤约克",
+				"zh-Hant": "加藤優克",
+				"ja": "加藤ヨーク",
+				"en": "Samuel Priebe"
+			},
+			"category": "记者",
+			"stats": {
+				"bonus": "将餐饮系的租赁店铺品质提高80",
+				"skills": "补充库存 · 获得点数 · 栏位解锁点数",
+				"fee": 1000,
+				"salary": 100,
+				"care": 75,
+				"insight": 80
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Clerk.txt 第 21 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "staff-k21",
+			"names": {
+				"zh-Hans": "清濑尼奇",
+				"zh-Hant": "清瀨尼奇",
+				"ja": "清瀬ニッチ",
+				"en": "Elton Denny"
+			},
+			"category": "前战斗员",
+			"stats": {
+				"get": "应聘者的邮件任务的奖励",
+				"bonus": "将娱乐系的租赁店铺品质提高80",
+				"skills": "补充库存 · 获得爱心 · 栏位解锁点数",
+				"fee": 1000,
+				"salary": 100,
+				"care": 75,
+				"insight": 80
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Clerk.txt 第 22 行（编号 21）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 Questionnaire.txt 第 377 行"
+		},
+		{
+			"id": "staff-k22",
+			"names": {
+				"zh-Hans": "福冈大上",
+				"zh-Hant": "福岡大上",
+				"ja": "福岡大上",
+				"en": "Barry Vires"
+			},
+			"category": "学生",
+			"stats": {
+				"get": "应聘者的邮件任务的奖励",
+				"bonus": "将日用品系的租赁店铺品质提高40",
+				"skills": "补充库存 · 获得爱心 · 栏位解锁点数",
+				"fee": 1000,
+				"salary": 100,
+				"care": 75,
+				"insight": 40
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Clerk.txt 第 23 行（编号 22）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 Questionnaire.txt 第 378 行"
+		},
+		{
+			"id": "staff-k23",
+			"names": {
+				"zh-Hans": "大福雪见",
+				"zh-Hant": "大福雪見",
+				"ja": "大福ユキミ",
+				"en": "Kimmy Liberty"
+			},
+			"category": "上班族",
+			"stats": {
+				"get": "应聘者的邮件任务的奖励",
+				"bonus": "将餐饮系的租赁店铺品质提高80",
+				"skills": "补充库存 · 获得爱心 · 栏位解锁点数",
+				"fee": 1200,
+				"salary": 110,
+				"care": 75,
+				"insight": 80
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Clerk.txt 第 24 行（编号 23）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 Questionnaire.txt 第 379 行"
+		},
+		{
+			"id": "staff-k24",
+			"names": {
+				"zh-Hans": "东堂三成",
+				"zh-Hant": "東堂三成",
+				"ja": "東堂三成",
+				"en": "Matt McMahon"
+			},
+			"category": "奶农",
+			"stats": {
+				"bonus": "将娱乐系的租赁店铺品质提高80",
+				"skills": "补充库存 · 获得点数 · 栏位解锁点数",
+				"fee": 1200,
+				"salary": 110,
+				"care": 75,
+				"insight": 80
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Clerk.txt 第 25 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "staff-k25",
+			"names": {
+				"zh-Hans": "开罗君",
+				"zh-Hant": "開羅君",
+				"ja": "カイロくん",
+				"en": "Kairobot"
+			},
+			"category": "神秘机器人",
+			"stats": {
+				"get": "应聘者的邮件任务的奖励",
+				"bonus": "将电器系的租赁店铺品质提高80",
+				"skills": "补充库存 · 获得爱心 · 栏位解锁点数",
+				"fee": 1500,
+				"salary": 120,
+				"care": 80,
+				"insight": 80
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Clerk.txt 第 26 行（编号 25）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 Questionnaire.txt 第 380 行"
+		},
+		{
+			"id": "staff-k26",
+			"names": {
+				"zh-Hans": "野原兔美",
+				"zh-Hant": "野原兔美",
+				"ja": "野原ウサミ",
+				"en": "Bonny Cottontail"
+			},
+			"category": "服务员",
+			"stats": {
+				"bonus": "将娱乐系的租赁店铺品质提高80",
+				"skills": "补充库存 · 获得点数 · 栏位解锁点数",
+				"fee": 1500,
+				"salary": 120,
+				"care": 80,
+				"insight": 80
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Clerk.txt 第 27 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		}
+	]
+}

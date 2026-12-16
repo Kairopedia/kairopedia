@@ -1,0 +1,2125 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "heian-city-story",
+	"type": "facility",
+	"label": "设施、住宅与地形",
+	"highlights": [
+		"cost",
+		"size"
+	],
+	"columns": {
+		"size": {
+			"label": "占地"
+		},
+		"cost": {
+			"label": "建造费"
+		},
+		"monthly": {
+			"label": "每月维持费"
+		},
+		"price": {
+			"label": "1级商品价格"
+		},
+		"popularity": {
+			"label": "1级人气"
+		},
+		"land": {
+			"label": "周围地价"
+		},
+		"blueprint": {
+			"label": "图纸研究开放条件"
+		},
+		"points": {
+			"label": "图纸研究费用（研究点数）"
+		},
+		"culture": {
+			"label": "文化加成"
+		},
+		"gain": {
+			"label": "居民能力提升"
+		},
+		"fans": {
+			"label": "最喜欢的客群"
+		},
+		"rp": {
+			"label": "研究点数收益"
+		}
+	},
+	"items": [
+		{
+			"id": "facility-b14",
+			"names": {
+				"zh-Hans": "饭馆",
+				"ja": "飯屋",
+				"zh-Hant": "飯館",
+				"en": "Restaurant"
+			},
+			"category": "餐食",
+			"stats": {
+				"size": "1×1",
+				"cost": "300",
+				"monthly": "8",
+				"price": "12–18",
+				"popularity": "11",
+				"land": "+3",
+				"culture": "餐食 +2",
+				"gain": "体力 +2",
+				"fans": "年轻男性",
+				"rp": "2–3"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 36 行（编号 14）",
+			"sourceVersion": "Switch 版 v0（更新 0）",
+			"unlock": {
+				"zh-Hans": "初始可用"
+			}
+		},
+		{
+			"id": "facility-b11",
+			"names": {
+				"zh-Hans": "茶馆",
+				"ja": "お茶屋",
+				"zh-Hant": "茶館",
+				"en": "Teahouse"
+			},
+			"category": "餐食",
+			"stats": {
+				"size": "1×1",
+				"cost": "400",
+				"monthly": "9",
+				"price": "15–22",
+				"popularity": "15",
+				"land": "+3",
+				"blueprint": "餐食文化达50",
+				"points": 20,
+				"culture": "餐食 +2、修养 +1",
+				"gain": "体力 +1、感受性 +1",
+				"fans": "年迈的男性、年迈的女性",
+				"rp": "3–4"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 37 行（编号 11）",
+			"unlock": {
+				"zh-Hans": "图纸：茶馆 (研究)"
+			},
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 items.txt 第 38 行（编号 50）"
+		},
+		{
+			"id": "facility-b60",
+			"names": {
+				"zh-Hans": "馒头店",
+				"ja": "お饅頭屋",
+				"zh-Hant": "甜饅頭店",
+				"en": "Manju Shop"
+			},
+			"category": "餐食",
+			"stats": {
+				"size": "1×1",
+				"cost": "600",
+				"monthly": "10",
+				"price": "18–27",
+				"popularity": "18",
+				"land": "+3",
+				"blueprint": "餐食文化达80",
+				"points": 50,
+				"culture": "餐食 +2",
+				"gain": "体力 +2、灵巧 +1",
+				"fans": "年轻男性、年轻女性",
+				"rp": "3–4"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 38 行（编号 60）",
+			"unlock": {
+				"zh-Hans": "图纸：馒头店 (研究)"
+			},
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 items.txt 第 39 行（编号 54）"
+		},
+		{
+			"id": "facility-b61",
+			"names": {
+				"zh-Hans": "荞麦面馆",
+				"ja": "そば屋",
+				"zh-Hant": "蕎麥麵店",
+				"en": "Soba Stall"
+			},
+			"category": "餐食",
+			"stats": {
+				"size": "1×1",
+				"cost": "700",
+				"monthly": "11",
+				"price": "18–27",
+				"popularity": "19",
+				"land": "+3",
+				"blueprint": "餐食文化达120",
+				"points": 90,
+				"culture": "餐食 +1",
+				"gain": "体力 +2",
+				"fans": "年迈的男性、年迈的女性",
+				"rp": "3–4"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 39 行（编号 61）",
+			"unlock": {
+				"zh-Hans": "图纸：荞麦面馆 (研究)"
+			},
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 items.txt 第 40 行（编号 55）"
+		},
+		{
+			"id": "facility-b58",
+			"names": {
+				"zh-Hans": "酒馆",
+				"ja": "酒屋",
+				"zh-Hant": "酒行",
+				"en": "Tavern"
+			},
+			"category": "餐食",
+			"stats": {
+				"size": "1×1",
+				"cost": "900",
+				"monthly": "12",
+				"price": "18–27",
+				"popularity": "24",
+				"land": "+3",
+				"blueprint": "餐食文化达170",
+				"points": 140,
+				"culture": "餐食 +2、娱乐 +2",
+				"gain": "体力 +1、感受性 +1",
+				"fans": "中年男性",
+				"rp": "4–6"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 40 行（编号 58）",
+			"unlock": {
+				"zh-Hans": "图纸：酒馆 (研究)"
+			},
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 items.txt 第 41 行（编号 51）"
+		},
+		{
+			"id": "facility-b40",
+			"names": {
+				"zh-Hans": "冰店",
+				"zh-Hant": "冰店",
+				"ja": "氷屋",
+				"en": "Ice Store"
+			},
+			"category": "餐食",
+			"stats": {
+				"size": "1×1",
+				"cost": "1,200",
+				"monthly": "13",
+				"price": "21–31",
+				"popularity": "26",
+				"land": "+3",
+				"blueprint": "餐食文化达230",
+				"points": 200,
+				"culture": "餐食 +2、修养 +2",
+				"gain": "体力 +1、灵巧 +1",
+				"fans": "年轻女性",
+				"rp": "4–6"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 41 行（编号 40）",
+			"unlock": {
+				"zh-Hans": "图纸：冰店 (研究)"
+			},
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 items.txt 第 42 行（编号 53）"
+		},
+		{
+			"id": "facility-b62",
+			"names": {
+				"zh-Hans": "乌冬面馆",
+				"ja": "うどん屋",
+				"zh-Hant": "烏龍麵店",
+				"en": "Udon Stall"
+			},
+			"category": "餐食",
+			"stats": {
+				"size": "1×1",
+				"cost": "1,800",
+				"monthly": "15",
+				"price": "24–36",
+				"popularity": "27",
+				"land": "+3",
+				"blueprint": "餐食文化达380",
+				"points": 440,
+				"culture": "餐食 +3",
+				"gain": "体力 +3、灵巧 +1",
+				"fans": "中年男性、中年女性",
+				"rp": "5–7"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 43 行（编号 62）",
+			"unlock": {
+				"zh-Hans": "图纸：乌冬面馆 (研究)"
+			},
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 items.txt 第 44 行（编号 56）"
+		},
+		{
+			"id": "facility-b63",
+			"names": {
+				"zh-Hans": "唐果子店",
+				"ja": "唐菓子屋",
+				"zh-Hant": "唐菓子店",
+				"en": "Candy Shop"
+			},
+			"category": "餐食",
+			"stats": {
+				"size": "1×1",
+				"cost": "2,100",
+				"monthly": "16",
+				"price": "27–40",
+				"popularity": "32",
+				"land": "+3",
+				"blueprint": "餐食文化达470",
+				"points": 650,
+				"culture": "餐食 +3、娱乐 +1、修养 +2",
+				"gain": "体力 +2、智力 +1、灵巧 +1",
+				"fans": "年轻女性",
+				"rp": "5–7"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 44 行（编号 63）",
+			"unlock": {
+				"zh-Hans": "图纸：唐果子店 (研究)"
+			},
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 items.txt 第 45 行（编号 57）"
+		},
+		{
+			"id": "facility-b8",
+			"names": {
+				"zh-Hans": "鱼商",
+				"ja": "魚売り",
+				"zh-Hant": "魚販",
+				"en": "Fishmonger"
+			},
+			"category": "贩卖",
+			"stats": {
+				"size": "1×1",
+				"cost": "200",
+				"monthly": "7",
+				"price": "9–13",
+				"popularity": "8",
+				"land": "+3",
+				"blueprint": "餐食文化达65",
+				"points": 35,
+				"culture": "餐食 +1、生活 +1",
+				"gain": "体力 +1、智力 +1",
+				"fans": "年迈的男性",
+				"rp": "2–3"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 34 行（编号 8）",
+			"unlock": {
+				"zh-Hans": "图纸：鱼商 (研究)"
+			},
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 items.txt 第 46 行（编号 95）"
+		},
+		{
+			"id": "facility-b34",
+			"names": {
+				"zh-Hans": "菜商",
+				"ja": "野菜売り",
+				"zh-Hant": "菜販",
+				"en": "Vegetable Stand"
+			},
+			"category": "贩卖",
+			"stats": {
+				"size": "1×1",
+				"cost": "200",
+				"monthly": "7",
+				"price": "9–13",
+				"popularity": "7",
+				"land": "+3",
+				"blueprint": "餐食文化达65",
+				"points": 35,
+				"culture": "餐食 +1、生活 +1",
+				"gain": "体力 +1",
+				"fans": "年迈的女性",
+				"rp": "2–3"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 35 行（编号 34）",
+			"unlock": {
+				"zh-Hans": "图纸：菜商 (研究)"
+			},
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 items.txt 第 47 行（编号 96）"
+		},
+		{
+			"id": "facility-b59",
+			"names": {
+				"zh-Hans": "蜂蜜店",
+				"zh-Hant": "蜂蜜店",
+				"ja": "はちみつ屋",
+				"en": "Honey Store"
+			},
+			"category": "贩卖",
+			"stats": {
+				"size": "1×1",
+				"cost": "1,400",
+				"monthly": "14",
+				"price": "21–31",
+				"popularity": "22",
+				"land": "+3",
+				"blueprint": "餐食文化达300",
+				"points": 270,
+				"culture": "餐食 +2、生活 +1、娱乐 +1",
+				"gain": "体力 +2、智力 +1",
+				"fans": "年轻女性",
+				"rp": "4–6"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 42 行（编号 59）",
+			"unlock": {
+				"zh-Hans": "图纸：蜂蜜店 (研究)"
+			},
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 items.txt 第 43 行（编号 52）"
+		},
+		{
+			"id": "facility-b80",
+			"names": {
+				"zh-Hans": "和纸店",
+				"ja": "紙屋",
+				"zh-Hant": "紙行",
+				"en": "Paper Store"
+			},
+			"category": "贩卖",
+			"stats": {
+				"size": "1×1",
+				"cost": "700",
+				"monthly": "11",
+				"price": "18–27",
+				"popularity": "17",
+				"land": "+3",
+				"blueprint": "3年 8月 1周以后",
+				"points": 90,
+				"culture": "生活 +1、修养 +1",
+				"gain": "智力 +1",
+				"fans": "中年女性",
+				"rp": "4–6"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 59 行（编号 80）",
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 items.txt 第 61 行（编号 79）",
+			"unlock": {
+				"zh-Hans": "图纸：和纸店 (研究)"
+			}
+		},
+		{
+			"id": "facility-b21",
+			"names": {
+				"zh-Hans": "花店",
+				"zh-Hant": "花店",
+				"ja": "花問屋",
+				"en": "Florist"
+			},
+			"category": "贩卖",
+			"stats": {
+				"size": "1×1",
+				"cost": "300",
+				"monthly": "8",
+				"price": "12–18",
+				"popularity": "11",
+				"land": "+3",
+				"blueprint": "生活文化达100",
+				"points": 100,
+				"culture": "生活 +1、修养 +1",
+				"gain": "灵巧 +1、感受性 +1",
+				"fans": "年轻女性",
+				"rp": "3–4"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 68 行（编号 21）",
+			"unlock": {
+				"zh-Hans": "图纸：花店 (研究)"
+			},
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 items.txt 第 80 行（编号 99）"
+		},
+		{
+			"id": "facility-b85",
+			"names": {
+				"zh-Hans": "油店",
+				"ja": "油屋",
+				"zh-Hant": "油行",
+				"en": "Oil Seller"
+			},
+			"category": "贩卖",
+			"stats": {
+				"size": "1×1",
+				"cost": "600",
+				"monthly": "10",
+				"price": "18–27",
+				"popularity": "17",
+				"land": "+3",
+				"blueprint": "3年 3月 1周以后",
+				"points": 50,
+				"culture": "餐食 +2、生活 +1",
+				"gain": "灵巧 +1",
+				"fans": "年轻女性、中年女性",
+				"rp": "3–4"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 70 行（编号 85）",
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 items.txt 第 71 行（编号 88）",
+			"unlock": {
+				"zh-Hans": "图纸：油店 (研究)"
+			}
+		},
+		{
+			"id": "facility-b83",
+			"names": {
+				"zh-Hans": "铁匠铺",
+				"zh-Hant": "鍛冶屋",
+				"ja": "鍛冶屋",
+				"en": "Blacksmith"
+			},
+			"category": "贩卖",
+			"stats": {
+				"size": "1×1",
+				"cost": "1,200",
+				"monthly": "13",
+				"price": "21–31",
+				"popularity": "23",
+				"land": "+3",
+				"blueprint": "生活文化达120",
+				"points": 200,
+				"culture": "生活 +2",
+				"gain": "体力 +1、灵巧 +2",
+				"fans": "年轻男性",
+				"rp": "4–6"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 73 行（编号 83）",
+			"unlock": {
+				"zh-Hans": "图纸：铁匠铺 (研究)"
+			},
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 items.txt 第 74 行（编号 85）"
+		},
+		{
+			"id": "facility-b84",
+			"names": {
+				"zh-Hans": "香木屋",
+				"ja": "香木屋",
+				"zh-Hant": "香木店",
+				"en": "Incense Store"
+			},
+			"category": "贩卖",
+			"stats": {
+				"size": "1×1",
+				"cost": "1,800",
+				"monthly": "15",
+				"price": "24–36",
+				"popularity": "27",
+				"land": "+3",
+				"blueprint": "生活文化达230",
+				"points": 350,
+				"culture": "生活 +2、修养 +1",
+				"gain": "智力 +2、感受性 +2",
+				"fans": "中年女性",
+				"rp": "5–7"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 75 行（编号 84）",
+			"unlock": {
+				"zh-Hans": "图纸：香木屋 (研究)"
+			},
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 items.txt 第 76 行（编号 86）"
+		},
+		{
+			"id": "facility-b35",
+			"names": {
+				"zh-Hans": "和服店",
+				"ja": "呉服屋",
+				"zh-Hant": "吳服店",
+				"en": "Clothing Shop"
+			},
+			"category": "贩卖",
+			"stats": {
+				"size": "1×1",
+				"cost": "2,100",
+				"monthly": "16",
+				"price": "27–40",
+				"popularity": "30",
+				"land": "+3",
+				"blueprint": "生活文化达300",
+				"points": 440,
+				"culture": "生活 +3、修养 +1",
+				"gain": "感受性 +2",
+				"fans": "年轻女性",
+				"rp": "5–7"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 76 行（编号 35）",
+			"unlock": {
+				"zh-Hans": "图纸：和服店 (研究)"
+			},
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 items.txt 第 77 行（编号 80）"
+		},
+		{
+			"id": "facility-b41",
+			"names": {
+				"zh-Hans": "舶来品店",
+				"ja": "唐物屋",
+				"zh-Hant": "舶來品店",
+				"en": "Importer"
+			},
+			"category": "贩卖",
+			"stats": {
+				"size": "1×1",
+				"cost": "2,500",
+				"monthly": "17",
+				"price": "30–45",
+				"popularity": "36",
+				"land": "+3",
+				"blueprint": "生活文化达380",
+				"points": 540,
+				"culture": "生活 +3、娱乐 +1",
+				"gain": "智力 +2、感受性 +1",
+				"fans": "中年男性",
+				"rp": "6–9"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 77 行（编号 41）",
+			"unlock": {
+				"zh-Hans": "图纸：舶来品店 (研究)"
+			},
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 items.txt 第 78 行（编号 81）"
+		},
+		{
+			"id": "facility-b20",
+			"names": {
+				"zh-Hans": "双陆屋",
+				"ja": "双六屋",
+				"zh-Hant": "雙六屋",
+				"en": "Gaming Hall"
+			},
+			"category": "娱乐",
+			"stats": {
+				"size": "1×1",
+				"cost": "400",
+				"monthly": "9",
+				"price": "15–20",
+				"popularity": "14",
+				"land": "+3",
+				"culture": "娱乐 +1",
+				"gain": "体力 +1、智力 +1",
+				"fans": "年轻男性",
+				"rp": "3–4"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 45 行（编号 20）",
+			"sourceVersion": "Switch 版 v0（更新 0）",
+			"unlock": {
+				"zh-Hans": "初始可用"
+			}
+		},
+		{
+			"id": "facility-b48",
+			"names": {
+				"zh-Hans": "钓鱼亭",
+				"ja": "釣り殿",
+				"zh-Hant": "釣殿",
+				"en": "Fishing Hole"
+			},
+			"category": "娱乐",
+			"stats": {
+				"size": "1×1",
+				"cost": "600",
+				"monthly": "10",
+				"price": "18–27",
+				"popularity": "17",
+				"land": "+3",
+				"blueprint": "2年 1月 1周以后",
+				"points": 20,
+				"culture": "餐食 +1、娱乐 +1",
+				"gain": "体力 +1、灵巧 +2",
+				"fans": "中年男性",
+				"rp": "3–4"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 46 行（编号 48）",
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 items.txt 第 48 行（编号 61）",
+			"unlock": {
+				"zh-Hans": "图纸：钓鱼亭 (研究)"
+			}
+		},
+		{
+			"id": "facility-b71",
+			"names": {
+				"zh-Hans": "牧场",
+				"zh-Hant": "牧場",
+				"ja": "牧場",
+				"en": "Ranch"
+			},
+			"category": "娱乐",
+			"stats": {
+				"size": "2×2",
+				"cost": "1,200",
+				"monthly": "24",
+				"price": "21–31",
+				"popularity": "21",
+				"land": "+3",
+				"blueprint": "2年 11月 1周以后",
+				"points": 50,
+				"culture": "餐食 +1、生活 +1、娱乐 +1",
+				"gain": "灵巧 +2、感受性 +2",
+				"fans": "年轻男性、年轻女性",
+				"rp": "3–4"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 47 行（编号 71）",
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 items.txt 第 49 行（编号 67）",
+			"unlock": {
+				"zh-Hans": "图纸：牧场 (研究)"
+			}
+		},
+		{
+			"id": "facility-b70",
+			"names": {
+				"zh-Hans": "斗鸡场",
+				"ja": "闘鶏場",
+				"zh-Hant": "鬥雞場",
+				"en": "Chicken Yard"
+			},
+			"category": "娱乐",
+			"stats": {
+				"size": "2×1",
+				"cost": "1,200",
+				"monthly": "18",
+				"price": "21–31",
+				"popularity": "23",
+				"land": "+3",
+				"blueprint": "4年 5月 1周以后",
+				"points": 90,
+				"culture": "娱乐 +2",
+				"gain": "灵巧 +1",
+				"fans": "中年男性",
+				"rp": "4–6"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 48 行（编号 70）",
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 items.txt 第 50 行（编号 66）",
+			"unlock": {
+				"zh-Hans": "图纸：斗鸡场 (研究)"
+			}
+		},
+		{
+			"id": "facility-b65",
+			"names": {
+				"zh-Hans": "游船屋",
+				"ja": "舟遊び屋",
+				"zh-Hant": "遊船屋",
+				"en": "Boating Lake"
+			},
+			"category": "娱乐",
+			"stats": {
+				"size": "2×2",
+				"cost": "1,900",
+				"monthly": "29",
+				"price": "24–36",
+				"popularity": "27",
+				"land": "+3",
+				"blueprint": "娱乐文化达50",
+				"points": 140,
+				"culture": "娱乐 +2、修养 +2",
+				"gain": "智力 +1、感受性 +3",
+				"fans": "年轻女性",
+				"rp": "4–6"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 49 行（编号 65）",
+			"unlock": {
+				"zh-Hans": "图纸：游船屋 (研究)"
+			},
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 items.txt 第 51 行（编号 60）"
+		},
+		{
+			"id": "facility-b72",
+			"names": {
+				"zh-Hans": "友爱广场",
+				"ja": "ふれあい広場",
+				"zh-Hant": "親親廣場",
+				"en": "Petting Zoo"
+			},
+			"category": "娱乐",
+			"stats": {
+				"size": "1×1",
+				"cost": "1,400",
+				"monthly": "14",
+				"price": "21–31",
+				"popularity": "25",
+				"land": "+3",
+				"blueprint": "娱乐文化达80",
+				"points": 200,
+				"culture": "生活 +1、娱乐 +1",
+				"gain": "灵巧 +1、感受性 +2",
+				"fans": "年轻女性",
+				"rp": "4–6"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 50 行（编号 72）",
+			"unlock": {
+				"zh-Hans": "图纸：友爱广场 (研究)"
+			},
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 items.txt 第 52 行（编号 68）"
+		},
+		{
+			"id": "facility-b69",
+			"names": {
+				"zh-Hans": "小弓屋",
+				"zh-Hant": "小弓屋",
+				"ja": "小弓屋",
+				"en": "Archery Range"
+			},
+			"category": "娱乐",
+			"stats": {
+				"size": "1×2",
+				"cost": "2,200",
+				"monthly": "22",
+				"price": "27–40",
+				"popularity": "30",
+				"land": "+3",
+				"blueprint": "娱乐文化达120",
+				"points": 270,
+				"culture": "餐食 +1、娱乐 +2",
+				"gain": "体力 +2、灵巧 +3",
+				"fans": "年轻男性",
+				"rp": "5–7"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 51 行（编号 69）",
+			"unlock": {
+				"zh-Hans": "图纸：小弓屋 (研究)"
+			},
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 items.txt 第 53 行（编号 65）"
+		},
+		{
+			"id": "facility-b68",
+			"names": {
+				"zh-Hans": "相扑小屋",
+				"zh-Hant": "相撲小屋",
+				"ja": "相撲小屋",
+				"en": "Sumo Arena"
+			},
+			"category": "娱乐",
+			"stats": {
+				"size": "2×2",
+				"cost": "3,300",
+				"monthly": "36",
+				"price": "27–40",
+				"popularity": "31",
+				"land": "+3",
+				"blueprint": "娱乐文化达170",
+				"points": 350,
+				"culture": "餐食 +1、娱乐 +2",
+				"gain": "体力 +1、灵巧 +1",
+				"fans": "年轻男性、中年男性",
+				"rp": "5–7"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 52 行（编号 68）",
+			"unlock": {
+				"zh-Hans": "图纸：相扑小屋 (研究)"
+			},
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 items.txt 第 54 行（编号 64）"
+		},
+		{
+			"id": "facility-b64",
+			"names": {
+				"zh-Hans": "散乐小屋",
+				"ja": "散楽小屋",
+				"zh-Hant": "散樂小屋",
+				"en": "Circus Tent"
+			},
+			"category": "娱乐",
+			"stats": {
+				"size": "2×2",
+				"cost": "3,900",
+				"monthly": "38",
+				"price": "30–45",
+				"popularity": "32",
+				"land": "+3",
+				"blueprint": "娱乐文化达230",
+				"points": 440,
+				"culture": "娱乐 +3",
+				"gain": "灵巧 +3、感受性 +1",
+				"fans": "年迈的男性、年迈的女性",
+				"rp": "5–7"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 53 行（编号 64）",
+			"unlock": {
+				"zh-Hans": "图纸：散乐小屋 (研究)"
+			},
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 items.txt 第 55 行（编号 59）"
+		},
+		{
+			"id": "facility-b66",
+			"names": {
+				"zh-Hans": "击球场",
+				"ja": "毬打場",
+				"zh-Hant": "擊鞠場",
+				"en": "Polo Range"
+			},
+			"category": "娱乐",
+			"stats": {
+				"size": "1×2",
+				"cost": "3,600",
+				"monthly": "27",
+				"price": "30–45",
+				"popularity": "33",
+				"land": "+3",
+				"blueprint": "娱乐文化达300",
+				"points": 540,
+				"culture": "娱乐 +2、修养 +1",
+				"gain": "体力 +3、灵巧 +2",
+				"fans": "年轻男性",
+				"rp": "6–9"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 54 行（编号 66）",
+			"unlock": {
+				"zh-Hans": "图纸：击球场 (研究)"
+			},
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 items.txt 第 56 行（编号 62）"
+		},
+		{
+			"id": "facility-b39",
+			"names": {
+				"zh-Hans": "蹴鞠场",
+				"zh-Hant": "蹴鞠場",
+				"ja": "蹴鞠場",
+				"en": "Kickball Arena"
+			},
+			"category": "娱乐",
+			"stats": {
+				"size": "2×2",
+				"cost": "5,200",
+				"monthly": "42",
+				"price": "45–67",
+				"popularity": "63",
+				"land": "+3",
+				"blueprint": "娱乐文化达380",
+				"points": 650,
+				"culture": "娱乐 +3、修养 +2",
+				"gain": "体力 +2、灵巧 +3、感受性 +2",
+				"fans": "年轻男性、中年男性",
+				"rp": "6–9"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 55 行（编号 39）",
+			"unlock": {
+				"zh-Hans": "图纸：蹴鞠场 (研究)"
+			},
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 items.txt 第 57 行（编号 58）"
+		},
+		{
+			"id": "facility-b67",
+			"names": {
+				"zh-Hans": "神乐殿",
+				"ja": "神楽殿",
+				"zh-Hant": "神樂殿",
+				"en": "Music Hall"
+			},
+			"category": "娱乐",
+			"stats": {
+				"size": "2×2",
+				"cost": "5,900",
+				"monthly": "45",
+				"price": "48–72",
+				"popularity": "66",
+				"land": "+3",
+				"blueprint": "娱乐文化达470",
+				"points": 770,
+				"culture": "生活 +1、娱乐 +3、修养 +2",
+				"gain": "灵巧 +2、感受性 +3",
+				"fans": "年轻男性",
+				"rp": "6–9"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 56 行（编号 67）",
+			"unlock": {
+				"zh-Hans": "图纸：神乐殿 (研究)"
+			},
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 items.txt 第 58 行（编号 63）"
+		},
+		{
+			"id": "facility-b22",
+			"names": {
+				"zh-Hans": "广场",
+				"ja": "広場",
+				"zh-Hant": "廣場",
+				"en": "Square"
+			},
+			"category": "生活",
+			"stats": {
+				"size": "1×1",
+				"cost": "300",
+				"monthly": "7",
+				"land": "+9"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 21 行（编号 22）",
+			"sourceVersion": "Switch 版 v0（更新 0）",
+			"unlock": {
+				"zh-Hans": "初始可用"
+			}
+		},
+		{
+			"id": "facility-b81",
+			"names": {
+				"zh-Hans": "澡堂",
+				"zh-Hant": "湯屋",
+				"ja": "湯屋",
+				"en": "Bathhouse"
+			},
+			"category": "生活",
+			"stats": {
+				"size": "1×1",
+				"cost": "400",
+				"monthly": "9",
+				"price": "15–22",
+				"popularity": "16",
+				"land": "+3",
+				"points": 20,
+				"culture": "生活 +2",
+				"gain": "体力 +1、感受性 +1",
+				"fans": "年轻男性",
+				"rp": "3–4"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 69 行（编号 81）",
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 items.txt 第 70 行（编号 82）",
+			"unlock": {
+				"zh-Hans": "图纸：澡堂 (研究)"
+			}
+		},
+		{
+			"id": "facility-b47",
+			"names": {
+				"zh-Hans": "施药院",
+				"ja": "施薬院",
+				"zh-Hant": "施藥院",
+				"en": "Pharmacy"
+			},
+			"category": "生活",
+			"stats": {
+				"size": "2×1",
+				"cost": "1,200",
+				"monthly": "18",
+				"price": "21–31",
+				"popularity": "25",
+				"land": "+3",
+				"blueprint": "生活文化达80",
+				"points": 140,
+				"culture": "生活 +2",
+				"gain": "体力 +2、智力 +1",
+				"fans": "年迈的男性、年迈的女性",
+				"rp": "4–6"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 72 行（编号 47）",
+			"unlock": {
+				"zh-Hans": "图纸：施药院 (研究)"
+			},
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 items.txt 第 73 行（编号 87）"
+		},
+		{
+			"id": "facility-b86",
+			"names": {
+				"zh-Hans": "脂粉铺",
+				"ja": "お化粧屋",
+				"zh-Hant": "化妝室",
+				"en": "Makeup Shop"
+			},
+			"category": "生活",
+			"stats": {
+				"size": "1×1",
+				"cost": "1,400",
+				"monthly": "14",
+				"price": "21–31",
+				"popularity": "24",
+				"land": "+3",
+				"blueprint": "生活文化达170",
+				"points": 270,
+				"culture": "生活 +1、娱乐 +1、修养 +1",
+				"gain": "灵巧 +3、感受性 +3",
+				"fans": "年轻女性",
+				"rp": "5–7"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 74 行（编号 86）",
+			"unlock": {
+				"zh-Hans": "图纸：脂粉铺 (研究)"
+			},
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 items.txt 第 75 行（编号 89）"
+		},
+		{
+			"id": "facility-b82",
+			"names": {
+				"zh-Hans": "温泉",
+				"ja": "温泉",
+				"zh-Hant": "溫泉",
+				"en": "Hot Springs"
+			},
+			"category": "生活",
+			"stats": {
+				"size": "2×2",
+				"cost": "4,500",
+				"monthly": "40",
+				"price": "30–45",
+				"popularity": "40",
+				"land": "+3",
+				"blueprint": "生活文化达470",
+				"points": 650,
+				"culture": "餐食 +2、生活 +3、娱乐 +2",
+				"gain": "体力 +3、灵巧 +1、感受性 +2",
+				"fans": "年迈的男性",
+				"rp": "6–9"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 78 行（编号 82）",
+			"unlock": {
+				"zh-Hans": "图纸：温泉 (研究)"
+			},
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 items.txt 第 79 行（编号 83）"
+		},
+		{
+			"id": "facility-b44",
+			"names": {
+				"zh-Hans": "小旅店",
+				"ja": "木賃宿",
+				"zh-Hant": "小客棧",
+				"en": "Cheap Inn"
+			},
+			"category": "生活",
+			"stats": {
+				"size": "1×1",
+				"cost": "600",
+				"monthly": "12",
+				"price": "25–50",
+				"popularity": "28",
+				"land": "+3",
+				"culture": "餐食 +1、生活 +1",
+				"fans": "年轻男性、年轻女性、中年男性、中年女性、年迈的男性、年迈的女性",
+				"rp": "2–3"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 79 行（编号 44）",
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 quest.txt 第 16 行（编号 6）",
+			"unlock": {
+				"zh-Hans": "旅店 的奖励"
+			}
+		},
+		{
+			"id": "facility-b25",
+			"names": {
+				"zh-Hans": "瞭望台",
+				"zh-Hant": "瞭望台",
+				"ja": "見張り台",
+				"en": "Watchtower"
+			},
+			"category": "防卫",
+			"stats": {
+				"size": "1×1",
+				"cost": "1,000",
+				"monthly": "10"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 93 行（编号 25）",
+			"unlock": {
+				"zh-Hans": "在政务殿制作"
+			},
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 item_products.txt 第 22 行（编号 30）"
+		},
+		{
+			"id": "facility-b26",
+			"names": {
+				"zh-Hans": "水田",
+				"zh-Hant": "水田",
+				"ja": "水田",
+				"en": "Rice Paddy"
+			},
+			"category": "工作地点",
+			"stats": {
+				"size": "1×1",
+				"cost": "600",
+				"monthly": "10",
+				"land": "+3",
+				"culture": "餐食 +1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 30 行（编号 26）",
+			"sourceVersion": "Switch 版 v0（更新 0）"
+		},
+		{
+			"id": "facility-b43",
+			"names": {
+				"zh-Hans": "贵族宅邸",
+				"ja": "貴族屋敷",
+				"zh-Hant": "貴族宅邸",
+				"en": "Noble Mansion"
+			},
+			"category": "工作地点",
+			"stats": {
+				"size": "2×2",
+				"cost": "1,000",
+				"monthly": "10",
+				"land": "+3",
+				"culture": "餐食 +1、生活 +1、娱乐 +1、修养 +1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 32 行（编号 43）",
+			"unlock": {
+				"zh-Hans": "消灭大老鼠 的奖励 · 大妖怪 的奖励 · 濑户的付丧神 的奖励 · 刀伊的余党 的奖励 · 消灭土蜘蛛 的奖励 · 除灵委托 的奖励 · 保护我的女儿 的奖励"
+			},
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 quest.txt 第 7 行（编号 5）、quest.txt 第 8 行（编号 8）、quest.txt 第 9 行（编号 9）、quest.txt 第 10 行（编号 10）、quest.txt 第 11 行（编号 12）、quest.txt 第 12 行（编号 13）、quest.txt 第 13 行（编号 14）"
+		},
+		{
+			"id": "facility-b23",
+			"names": {
+				"zh-Hans": "政务殿",
+				"zh-Hant": "政務殿",
+				"ja": "政務殿",
+				"en": "Bureau"
+			},
+			"category": "工作地点",
+			"stats": {
+				"size": "5×4",
+				"cost": "600",
+				"land": "+10"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 33 行（编号 23）",
+			"sourceVersion": "Switch 版 v0（更新 0）"
+		},
+		{
+			"id": "facility-b55",
+			"names": {
+				"zh-Hans": "樱花",
+				"ja": "さくら",
+				"zh-Hant": "櫻花",
+				"en": "Cherry Tree"
+			},
+			"category": "环境",
+			"stats": {
+				"size": "1×1",
+				"cost": "100",
+				"land": "+1 · 春 +5，另有庭园加成"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 90 行（编号 55）",
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 items.txt 第 37 行（编号 46）、item_products.txt 第 20 行（编号 26）",
+			"unlock": {
+				"zh-Hans": "樱花 (商店) · 在政务殿制作"
+			}
+		},
+		{
+			"id": "facility-b46",
+			"names": {
+				"zh-Hans": "寺庙",
+				"ja": "お寺",
+				"zh-Hant": "寺廟",
+				"en": "Temple"
+			},
+			"category": "文化",
+			"stats": {
+				"size": "1×1",
+				"cost": "400",
+				"monthly": "9",
+				"price": "15–22",
+				"popularity": "14",
+				"land": "+3",
+				"points": 20,
+				"culture": "生活 +1、修养 +1",
+				"gain": "智力 +1、感受性 +1",
+				"fans": "年迈的男性、年迈的女性",
+				"rp": "4–6"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 57 行（编号 46）",
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 items.txt 第 59 行（编号 73）",
+			"unlock": {
+				"zh-Hans": "图纸：寺庙 (研究)"
+			}
+		},
+		{
+			"id": "facility-b78",
+			"names": {
+				"zh-Hans": "习字学堂",
+				"ja": "習字塾",
+				"zh-Hant": "習字學堂",
+				"en": "Calligraphy School"
+			},
+			"category": "文化",
+			"stats": {
+				"size": "1×1",
+				"cost": "600",
+				"monthly": "10",
+				"price": "18–27",
+				"popularity": "21",
+				"land": "+3",
+				"blueprint": "2年 5月 1周以后",
+				"points": 50,
+				"culture": "修养 +2",
+				"gain": "智力 +2、灵巧 +2",
+				"fans": "年轻女性",
+				"rp": "4–6"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 58 行（编号 78）",
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 items.txt 第 60 行（编号 76）",
+			"unlock": {
+				"zh-Hans": "图纸：习字学堂 (研究)"
+			}
+		},
+		{
+			"id": "facility-b36",
+			"names": {
+				"zh-Hans": "大学斋舍",
+				"ja": "大学寮",
+				"zh-Hant": "大學寮",
+				"en": "Academy"
+			},
+			"category": "文化",
+			"stats": {
+				"size": "2×2",
+				"cost": "1,500",
+				"monthly": "27",
+				"price": "24–36",
+				"popularity": "28",
+				"land": "+3",
+				"blueprint": "修养文化达60",
+				"points": 140,
+				"culture": "餐食 +1、修养 +3",
+				"gain": "智力 +3",
+				"fans": "年轻男性",
+				"rp": "5–7"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 60 行（编号 36）",
+			"unlock": {
+				"zh-Hans": "图纸：大学寮 (研究)"
+			},
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 items.txt 第 62 行（编号 71）"
+		},
+		{
+			"id": "facility-b76",
+			"names": {
+				"zh-Hans": "和歌学堂",
+				"ja": "和歌塾",
+				"zh-Hant": "和歌學堂",
+				"en": "Poetry School"
+			},
+			"category": "文化",
+			"stats": {
+				"size": "1×1",
+				"cost": "1,200",
+				"monthly": "13",
+				"price": "21–31",
+				"popularity": "21",
+				"land": "+3",
+				"blueprint": "修养文化达80",
+				"points": 200,
+				"culture": "修养 +2",
+				"gain": "智力 +2、感受性 +2",
+				"fans": "年轻女性",
+				"rp": "5–7"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 61 行（编号 76）",
+			"unlock": {
+				"zh-Hans": "图纸：和歌学堂 (研究)"
+			},
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 items.txt 第 63 行（编号 74）"
+		},
+		{
+			"id": "facility-b74",
+			"names": {
+				"zh-Hans": "藏书院",
+				"ja": "図書院",
+				"zh-Hant": "圖書館",
+				"en": "Library"
+			},
+			"category": "文化",
+			"stats": {
+				"size": "1×1",
+				"cost": "1,400",
+				"monthly": "14",
+				"price": "21–31",
+				"popularity": "22",
+				"land": "+3",
+				"blueprint": "修养文化达120",
+				"points": 270,
+				"culture": "修养 +2",
+				"gain": "智力 +2",
+				"fans": "年迈的男性",
+				"rp": "5–7"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 62 行（编号 74）",
+			"unlock": {
+				"zh-Hans": "图纸：藏书院 (研究)"
+			},
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 items.txt 第 64 行（编号 70）"
+		},
+		{
+			"id": "facility-b38",
+			"names": {
+				"zh-Hans": "围棋会馆",
+				"ja": "碁会所",
+				"zh-Hant": "圍棋會所",
+				"en": "Go Club"
+			},
+			"category": "文化",
+			"stats": {
+				"size": "1×1",
+				"cost": "1,800",
+				"monthly": "15",
+				"price": "24–36",
+				"popularity": "26",
+				"land": "+3",
+				"blueprint": "修养文化达170",
+				"points": 350,
+				"culture": "娱乐 +1、修养 +2",
+				"gain": "智力 +3、灵巧 +1",
+				"fans": "年迈的男性",
+				"rp": "6–9"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 63 行（编号 38）",
+			"unlock": {
+				"zh-Hans": "图纸：围棋会馆 (研究)"
+			},
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 items.txt 第 65 行（编号 77）"
+		},
+		{
+			"id": "facility-b77",
+			"names": {
+				"zh-Hans": "管弦学堂",
+				"ja": "管弦塾",
+				"zh-Hant": "管弦學堂",
+				"en": "Music School"
+			},
+			"category": "文化",
+			"stats": {
+				"size": "1×1",
+				"cost": "2,100",
+				"monthly": "16",
+				"price": "27–40",
+				"popularity": "33",
+				"land": "+3",
+				"blueprint": "修养文化达230",
+				"points": 440,
+				"culture": "修养 +3",
+				"gain": "智力 +2、灵巧 +2、感受性 +2",
+				"fans": "年轻男性、年轻女性",
+				"rp": "6–9"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 64 行（编号 77）",
+			"unlock": {
+				"zh-Hans": "图纸：管弦学堂 (研究)"
+			},
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 items.txt 第 66 行（编号 75）"
+		},
+		{
+			"id": "facility-b73",
+			"names": {
+				"zh-Hans": "花鸟园",
+				"zh-Hant": "花鳥園",
+				"ja": "花鳥園",
+				"en": "Nature Garden"
+			},
+			"category": "文化",
+			"stats": {
+				"size": "2×2",
+				"cost": "3,900",
+				"monthly": "38",
+				"price": "36–54",
+				"popularity": "45",
+				"land": "+3",
+				"blueprint": "修养文化达300",
+				"points": 540,
+				"culture": "餐食 +1、生活 +2、娱乐 +2、修养 +2",
+				"gain": "智力 +1、感受性 +3",
+				"fans": "年轻女性",
+				"rp": "6–9"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 65 行（编号 73）",
+			"unlock": {
+				"zh-Hans": "图纸：花鸟园 (研究)"
+			},
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 items.txt 第 67 行（编号 69）"
+		},
+		{
+			"id": "facility-b75",
+			"names": {
+				"zh-Hans": "宝物殿",
+				"ja": "宝物殿",
+				"zh-Hant": "寶物殿",
+				"en": "Treasure Grounds"
+			},
+			"category": "文化",
+			"stats": {
+				"size": "1×1",
+				"cost": "2,900",
+				"monthly": "18",
+				"price": "30–45",
+				"popularity": "35",
+				"land": "+3",
+				"blueprint": "修养文化达380",
+				"points": 650,
+				"culture": "生活 +1、娱乐 +1、修养 +3",
+				"gain": "智力 +2、灵巧 +1、感受性 +2",
+				"fans": "中年男性、中年女性、年迈的男性、年迈的女性",
+				"rp": "7–10"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 66 行（编号 75）",
+			"unlock": {
+				"zh-Hans": "图纸：宝物殿 (研究)"
+			},
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 items.txt 第 68 行（编号 72）"
+		},
+		{
+			"id": "facility-b79",
+			"names": {
+				"zh-Hans": "大佛殿",
+				"zh-Hant": "大佛殿",
+				"ja": "大仏殿",
+				"en": "Buddha Statue"
+			},
+			"category": "文化",
+			"stats": {
+				"size": "1×1",
+				"cost": "3,300",
+				"monthly": "19",
+				"price": "33–49",
+				"popularity": "37",
+				"land": "+3",
+				"blueprint": "修养文化达470",
+				"points": 770,
+				"culture": "生活 +3、修养 +3",
+				"gain": "智力 +2、感受性 +1",
+				"fans": "年迈的男性、年迈的女性",
+				"rp": "7–10"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 67 行（编号 79）",
+			"unlock": {
+				"zh-Hans": "图纸：大佛殿 (研究)"
+			},
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 items.txt 第 69 行（编号 78）"
+		},
+		{
+			"id": "facility-b45",
+			"names": {
+				"zh-Hans": "神社",
+				"zh-Hant": "神社",
+				"ja": "神社",
+				"en": "Shrine"
+			},
+			"category": "文化",
+			"stats": {
+				"size": "1×1",
+				"cost": "700",
+				"monthly": "11",
+				"price": "18–27",
+				"popularity": "20",
+				"land": "+3",
+				"blueprint": "生活文化达50",
+				"points": 90,
+				"culture": "生活 +2、修养 +1",
+				"gain": "体力 +1、感受性 +2",
+				"fans": "年轻女性、中年女性、年迈的男性、年迈的女性",
+				"rp": "4–6"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 71 行（编号 45）",
+			"unlock": {
+				"zh-Hans": "图纸：神社 (研究)"
+			},
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 items.txt 第 72 行（编号 84）"
+		},
+		{
+			"id": "facility-b29",
+			"names": {
+				"zh-Hans": "河",
+				"zh-Hant": "河",
+				"ja": "川",
+				"en": "River"
+			},
+			"stats": {
+				"size": "1×1",
+				"land": "+1，另有庭园加成"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 18 行（编号 29）",
+			"sourceVersion": "Switch 版 v0（更新 0）"
+		},
+		{
+			"id": "facility-b42",
+			"names": {
+				"zh-Hans": "谷仓",
+				"zh-Hant": "穀物倉庫",
+				"ja": "穀物倉庫",
+				"en": "Storehouse"
+			},
+			"stats": {
+				"size": "1×1",
+				"cost": "500",
+				"monthly": "10",
+				"land": "+3",
+				"culture": "餐食 +1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 31 行（编号 42）",
+			"unlock": {
+				"zh-Hans": "初始可用"
+			},
+			"sourceVersion": "Switch 版 v0（更新 0）"
+		},
+		{
+			"id": "facility-b87",
+			"names": {
+				"zh-Hans": "客栈",
+				"ja": "旅籠",
+				"en": "Lodging House",
+				"zh-Hant": "旅館"
+			},
+			"category": "生活",
+			"stats": {
+				"culture": "餐食 +2、生活 +2",
+				"fans": "年轻男性、年轻女性、中年男性、中年女性、年迈的男性、年迈的女性",
+				"rp": "3–4",
+				"size": "1×1",
+				"cost": "2,400",
+				"monthly": "30",
+				"price": "60–120",
+				"popularity": "29",
+				"land": "+3"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 80 行（编号 87）",
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 items.txt 第 82 行（编号 91）",
+			"unlock": {
+				"zh-Hans": "图纸：客栈 (研究)"
+			}
+		},
+		{
+			"id": "facility-b49",
+			"names": {
+				"zh-Hans": "栅门",
+				"ja": "木戸門",
+				"en": "Wooden Gate",
+				"zh-Hant": "閘門"
+			},
+			"category": "防卫",
+			"stats": {
+				"size": "1×1",
+				"cost": "500",
+				"land": "+3"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 94 行（编号 49）",
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 item_products.txt 第 23 行（编号 31）",
+			"unlock": {
+				"zh-Hans": "在政务殿制作"
+			}
+		},
+		{
+			"id": "facility-b53",
+			"names": {
+				"zh-Hans": "道祖神",
+				"ja": "道祖神",
+				"en": "Roadside Guardian",
+				"zh-Hant": "道祖神"
+			},
+			"category": "防卫",
+			"stats": {
+				"size": "1×1",
+				"cost": "500",
+				"land": "+3"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 95 行（编号 53）",
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 quest.txt 第 20 行（编号 43）、item_products.txt 第 24 行（编号 32）",
+			"unlock": {
+				"zh-Hans": "在政务殿制作 · 开发道祖神的奖励"
+			}
+		},
+		{
+			"id": "facility-b7",
+			"names": {
+				"zh-Hans": "田地",
+				"ja": "畑",
+				"en": "Field",
+				"zh-Hant": "旱田"
+			},
+			"category": "工作地点",
+			"stats": {
+				"culture": "餐食 +1",
+				"size": "1×1",
+				"cost": "1,000",
+				"monthly": "10",
+				"land": "+3"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 29 行（编号 7）",
+			"sourceVersion": "Switch 版 v0（更新 0）"
+		},
+		{
+			"id": "facility-b54",
+			"names": {
+				"zh-Hans": "桔梗",
+				"ja": "桔梗",
+				"en": "Bellflower",
+				"zh-Hant": "桔梗"
+			},
+			"category": "环境",
+			"stats": {
+				"size": "1×1",
+				"cost": "100",
+				"land": "+1 · 夏 +5 · + 庭园加成"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 81 行（编号 54）",
+			"unlock": {
+				"zh-Hans": "桔梗 (商店) · 在政务殿制作"
+			},
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 items.txt 第 29 行（编号 40）、item_products.txt 第 12 行（编号 20）"
+		},
+		{
+			"id": "facility-b56",
+			"names": {
+				"zh-Hans": "菊花",
+				"ja": "菊の花",
+				"en": "Chrysanthemum",
+				"zh-Hant": "菊花"
+			},
+			"category": "环境",
+			"stats": {
+				"size": "1×1",
+				"cost": "100",
+				"land": "+1 · 秋 +5 · + 庭园加成"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 82 行（编号 56）",
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 items.txt 第 30 行（编号 41）、item_products.txt 第 13 行（编号 21）",
+			"unlock": {
+				"zh-Hans": "菊花 (商店) · 在政务殿制作"
+			}
+		},
+		{
+			"id": "facility-b98",
+			"names": {
+				"zh-Hans": "山茶花",
+				"ja": "つばき",
+				"en": "Camellia",
+				"zh-Hant": "山茶花"
+			},
+			"category": "环境",
+			"stats": {
+				"size": "1×1",
+				"cost": "100",
+				"land": "+1 · 春 +5, 冬 +5 · + 庭园加成"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 83 行（编号 98）",
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 items.txt 第 31 行（编号 47）、item_products.txt 第 14 行（编号 27）",
+			"unlock": {
+				"zh-Hans": "山茶花 (商店) · 在政务殿制作"
+			}
+		},
+		{
+			"id": "facility-b99",
+			"names": {
+				"zh-Hans": "芒草",
+				"ja": "ススキ",
+				"en": "Silver Grass",
+				"zh-Hant": "芒草"
+			},
+			"category": "环境",
+			"stats": {
+				"size": "1×1",
+				"cost": "100",
+				"land": "+1 · 秋 +5 · + 庭园加成"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 84 行（编号 99）",
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 items.txt 第 32 行（编号 48）、item_products.txt 第 15 行（编号 28）",
+			"unlock": {
+				"zh-Hans": "芒草 (商店) · 在政务殿制作"
+			}
+		},
+		{
+			"id": "facility-b10",
+			"names": {
+				"zh-Hans": "松树",
+				"ja": "松の木",
+				"en": "Pine Tree",
+				"zh-Hant": "松樹"
+			},
+			"category": "环境",
+			"stats": {
+				"size": "1×1",
+				"cost": "100",
+				"land": "+ 庭园加成"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 85 行（编号 10）",
+			"sourceVersion": "Switch 版 v0（更新 0）"
+		},
+		{
+			"id": "facility-b88",
+			"names": {
+				"zh-Hans": "柳树",
+				"ja": "やなぎの木",
+				"en": "Willow Tree",
+				"zh-Hant": "柳樹"
+			},
+			"category": "环境",
+			"stats": {
+				"size": "1×1",
+				"cost": "100",
+				"land": "+1 · + 庭园加成"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 86 行（编号 88）",
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 items.txt 第 33 行（编号 42）、item_products.txt 第 16 行（编号 22）",
+			"unlock": {
+				"zh-Hans": "柳树 (商店) · 在政务殿制作"
+			}
+		},
+		{
+			"id": "facility-b32",
+			"names": {
+				"zh-Hans": "梅花",
+				"ja": "梅",
+				"en": "Plum Tree",
+				"zh-Hant": "梅花"
+			},
+			"category": "环境",
+			"stats": {
+				"size": "1×1",
+				"cost": "100",
+				"land": "+1 · 春 +5 · + 庭园加成"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 87 行（编号 32）",
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 items.txt 第 34 行（编号 43）、item_products.txt 第 17 行（编号 23）",
+			"unlock": {
+				"zh-Hans": "梅花 (商店) · 在政务殿制作"
+			}
+		},
+		{
+			"id": "facility-b30",
+			"names": {
+				"zh-Hans": "竹林",
+				"ja": "竹林",
+				"en": "Bamboo Grove",
+				"zh-Hant": "竹林"
+			},
+			"category": "环境",
+			"stats": {
+				"size": "1×1",
+				"cost": "100",
+				"land": "+1 · + 庭园加成"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 88 行（编号 30）",
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 items.txt 第 35 行（编号 44）、item_products.txt 第 18 行（编号 24）",
+			"unlock": {
+				"zh-Hans": "竹林 (商店) · 在政务殿制作"
+			}
+		},
+		{
+			"id": "facility-b31",
+			"names": {
+				"zh-Hans": "枫树",
+				"ja": "もみじ",
+				"en": "Maple Tree",
+				"zh-Hant": "楓樹"
+			},
+			"category": "环境",
+			"stats": {
+				"size": "1×1",
+				"cost": "100",
+				"land": "+1 · 秋 +5 · + 庭园加成"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 89 行（编号 31）",
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 items.txt 第 36 行（编号 45）、item_products.txt 第 19 行（编号 25）",
+			"unlock": {
+				"zh-Hans": "枫树 (商店) · 在政务殿制作"
+			}
+		},
+		{
+			"id": "facility-b57",
+			"names": {
+				"zh-Hans": "五重塔",
+				"ja": "五重の塔",
+				"en": "5-Roof Tower",
+				"zh-Hant": "五重塔"
+			},
+			"category": "环境",
+			"stats": {
+				"size": "1×1",
+				"cost": "2,000",
+				"land": "+10 · + 庭园加成"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 91 行（编号 57）",
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 item_products.txt 第 21 行（编号 29）",
+			"unlock": {
+				"zh-Hans": "在政务殿制作"
+			}
+		},
+		{
+			"id": "facility-b89",
+			"names": {
+				"zh-Hans": "开罗菩萨",
+				"ja": "カイロ菩薩",
+				"en": "Kairo Statue",
+				"zh-Hant": "開羅菩薩"
+			},
+			"category": "环境",
+			"stats": {
+				"size": "1×1",
+				"cost": "5,000",
+				"land": "+30 · + 庭园加成"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 92 行（编号 89）",
+			"sourceVersion": "Switch 版 v0（更新 0）"
+		},
+		{
+			"id": "facility-b1",
+			"names": {
+				"zh-Hans": "田间小道",
+				"ja": "あぜ道",
+				"en": "Field Path",
+				"zh-Hant": "泥土路"
+			},
+			"stats": {
+				"size": "1×1",
+				"cost": "40",
+				"land": "+5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 4 行（编号 1）",
+			"unlock": {
+				"zh-Hans": "初始可用"
+			},
+			"sourceVersion": "Switch 版 v0（更新 0）"
+		},
+		{
+			"id": "facility-b93",
+			"names": {
+				"zh-Hans": "砂石路",
+				"ja": "砂利道",
+				"en": "Gravel Path",
+				"zh-Hant": "碎石路"
+			},
+			"stats": {
+				"size": "1×1",
+				"cost": "30",
+				"land": "+5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 5 行（编号 93）",
+			"sourceVersion": "Switch 版 v0（更新 0）"
+		},
+		{
+			"id": "facility-b94",
+			"names": {
+				"zh-Hans": "石板",
+				"ja": "石畳",
+				"en": "Stone Floor",
+				"zh-Hant": "石磚路"
+			},
+			"stats": {
+				"size": "1×1",
+				"cost": "500",
+				"land": "+6"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 6 行（编号 94）",
+			"unlock": {
+				"zh-Hans": "图纸：石板 (研究)"
+			},
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 items.txt 第 84 行（编号 94）"
+		},
+		{
+			"id": "facility-b19",
+			"names": {
+				"zh-Hans": "树林",
+				"ja": "林",
+				"en": "Grove",
+				"zh-Hant": "森林"
+			},
+			"stats": {
+				"size": "1×1",
+				"land": "+3"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 10 行（编号 19）",
+			"sourceVersion": "Switch 版 v0（更新 0）"
+		},
+		{
+			"id": "facility-b96",
+			"names": {
+				"zh-Hans": "山",
+				"ja": "山",
+				"en": "Mountain",
+				"zh-Hant": "山"
+			},
+			"stats": {
+				"size": "2×2",
+				"land": "+5 · + 庭园加成"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 11 行（编号 96）",
+			"sourceVersion": "Switch 版 v0（更新 0）"
+		},
+		{
+			"id": "facility-b90",
+			"names": {
+				"zh-Hans": "城门",
+				"ja": "城門",
+				"en": "Castle Gate",
+				"zh-Hant": "城門"
+			},
+			"stats": {
+				"size": "3×1",
+				"cost": "5,000"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 13 行（编号 90）",
+			"sourceVersion": "Switch 版 v0（更新 0）"
+		},
+		{
+			"id": "facility-b95",
+			"names": {
+				"zh-Hans": "桥",
+				"ja": "橋",
+				"en": "Bridge",
+				"zh-Hant": "橋"
+			},
+			"stats": {
+				"size": "1×1",
+				"cost": "2,000",
+				"land": "+6"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 20 行（编号 95）",
+			"unlock": {
+				"zh-Hans": "图纸：桥 (研究)"
+			},
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 items.txt 第 81 行（编号 90）"
+		},
+		{
+			"id": "facility-b6",
+			"names": {
+				"zh-Hans": "长屋",
+				"ja": "長屋",
+				"en": "Townhouse",
+				"zh-Hant": "長屋"
+			},
+			"stats": {
+				"culture": "餐食 +1、生活 +1、娱乐 +1、修养 +1",
+				"size": "1×1",
+				"land": "+3"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 23 行（编号 6）",
+			"sourceVersion": "Switch 版 v0（更新 0）"
+		},
+		{
+			"id": "facility-b13",
+			"names": {
+				"zh-Hans": "稻草屋",
+				"ja": "藁葺き家",
+				"en": "Thatched House",
+				"zh-Hant": "稻草屋"
+			},
+			"stats": {
+				"culture": "餐食 +1、生活 +1、娱乐 +1、修养 +1",
+				"size": "1×1",
+				"land": "+3"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 24 行（编号 13）",
+			"sourceVersion": "Switch 版 v0（更新 0）"
+		},
+		{
+			"id": "facility-b15",
+			"names": {
+				"zh-Hans": "宅院",
+				"ja": "邸宅",
+				"en": "Manor",
+				"zh-Hant": "豪宅"
+			},
+			"stats": {
+				"culture": "餐食 +1、生活 +1、娱乐 +1、修养 +1",
+				"size": "1×1",
+				"land": "+3"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 25 行（编号 15）",
+			"sourceVersion": "Switch 版 v0（更新 0）"
+		},
+		{
+			"id": "facility-b16",
+			"names": {
+				"zh-Hans": "宅邸",
+				"ja": "屋敷",
+				"en": "Mansion",
+				"zh-Hant": "宅邸"
+			},
+			"stats": {
+				"culture": "餐食 +1、生活 +1、娱乐 +1、修养 +1",
+				"size": "1×1",
+				"land": "+3"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 26 行（编号 16）",
+			"sourceVersion": "Switch 版 v0（更新 0）"
+		},
+		{
+			"id": "facility-b17",
+			"names": {
+				"zh-Hans": "寝殿宅邸",
+				"ja": "寝殿屋敷",
+				"en": "Imperial Mansion",
+				"zh-Hant": "寢殿宅邸"
+			},
+			"stats": {
+				"culture": "餐食 +1、生活 +1、娱乐 +1、修养 +1",
+				"size": "1×1",
+				"land": "+3"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 27 行（编号 17）",
+			"sourceVersion": "Switch 版 v0（更新 0）"
+		},
+		{
+			"id": "facility-b97",
+			"names": {
+				"zh-Hans": "开罗之家",
+				"ja": "ｶｲﾛﾊｳｽ",
+				"en": "Kairo House",
+				"zh-Hant": "開羅之家"
+			},
+			"stats": {
+				"culture": "餐食 +1、生活 +1、娱乐 +1、修养 +1",
+				"size": "1×1",
+				"land": "+3"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 28 行（编号 97）",
+			"sourceVersion": "Switch 版 v0（更新 0）"
+		}
+	]
+}

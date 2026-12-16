@@ -1,0 +1,482 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "tennis-club-story",
+	"type": "facility",
+	"label": "设施解锁、建造与各级收益",
+	"columns": {
+		"unlock": {
+			"label": "开放条件"
+		},
+		"cost": {
+			"label": "建造费用（G）"
+		},
+		"fee": {
+			"label": "使用费（1至5级，G）"
+		},
+		"maintenance": {
+			"label": "维护费（1至5级，G）"
+		},
+		"business": {
+			"label": "经营点数（1至5级）"
+		},
+		"practice": {
+			"label": "练习点数（1至5级）"
+		},
+		"exp": {
+			"label": "经验（1至5级）"
+		},
+		"recovery": {
+			"label": "疲劳恢复（1至5级）"
+		},
+		"upgrade": {
+			"label": "强化费用（2至5级，G）"
+		}
+	},
+	"items": [
+		{
+			"id": "facility-1",
+			"names": {
+				"zh-Hans": "办公室",
+				"zh-Hant": "辦公室",
+				"ja": "事務所",
+				"en": "Office"
+			},
+			"stats": {
+				"cost": 800,
+				"fee": "2 → 8",
+				"maintenance": "25 → 50",
+				"business": "3 → 10",
+				"practice": "3 → 10",
+				"exp": "5 → 20",
+				"recovery": "50 → 200",
+				"upgrade": "1级：600"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 1 行（编号 0）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "facility-3",
+			"names": {
+				"zh-Hans": "小卖部",
+				"zh-Hant": "商店",
+				"ja": "売店",
+				"en": "Store"
+			},
+			"stats": {
+				"cost": 220,
+				"fee": "7 → 28",
+				"maintenance": "30 → 60",
+				"business": "3 → 8",
+				"practice": "3 → 12",
+				"exp": "5 → 35",
+				"recovery": "100 → 250",
+				"upgrade": "1级：200"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 3 行（编号 2）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "facility-4",
+			"names": {
+				"zh-Hans": "室内练习场",
+				"zh-Hant": "室內練習場",
+				"ja": "室内練習場",
+				"en": "Indoor Court"
+			},
+			"stats": {
+				"cost": 340,
+				"fee": "5 → 20",
+				"maintenance": "40 → 80",
+				"business": "3 → 5",
+				"practice": "3 → 15",
+				"exp": "5 → 35",
+				"recovery": "100 → 250",
+				"upgrade": "1级：300"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 4 行（编号 3）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "facility-5",
+			"names": {
+				"zh-Hans": "便利店",
+				"zh-Hant": "便利商店",
+				"ja": "コンビニ",
+				"en": "Conv. Store"
+			},
+			"stats": {
+				"unlock": "赞助商矢野商店达到1级",
+				"cost": 600,
+				"fee": "6 → 24",
+				"maintenance": "50 → 100",
+				"business": "3 → 12",
+				"practice": "3 → 8",
+				"exp": "7 → 49",
+				"upgrade": "1级：500"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 5 行（编号 4）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据sponsorData.txt 第 11 行（编号 10）"
+		},
+		{
+			"id": "facility-6",
+			"names": {
+				"zh-Hans": "泳池",
+				"zh-Hant": "游泳池",
+				"ja": "プール",
+				"en": "Pool"
+			},
+			"stats": {
+				"unlock": "赞助商凯萨普达到1级",
+				"cost": 4500,
+				"fee": "9 → 36",
+				"maintenance": "30 → 60",
+				"business": "3 → 12",
+				"practice": "5 → 20",
+				"exp": "2 → 14",
+				"recovery": "50 → 200",
+				"upgrade": "1级：2300"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 6 行（编号 5）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据sponsorData.txt 第 12 行（编号 11）"
+		},
+		{
+			"id": "facility-7",
+			"names": {
+				"zh-Hans": "餐厅",
+				"zh-Hant": "餐廳",
+				"ja": "レストラン",
+				"en": "Restaurant"
+			},
+			"stats": {
+				"unlock": "赞助商微笑食品达到1级",
+				"cost": 1500,
+				"fee": "12 → 48",
+				"maintenance": "40 → 80",
+				"business": "3 → 12",
+				"practice": "3 → 10",
+				"exp": "1 → 7",
+				"recovery": "50 → 200",
+				"upgrade": "1级：1200"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 7 行（编号 6）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据sponsorData.txt 第 14 行（编号 13）"
+		},
+		{
+			"id": "facility-8",
+			"names": {
+				"zh-Hans": "幼儿园",
+				"zh-Hant": "幼稚園",
+				"ja": "幼稚園",
+				"en": "Daycare"
+			},
+			"stats": {
+				"unlock": "赞助商森野建筑公司达到1级",
+				"cost": 27000,
+				"fee": "12 → 48",
+				"maintenance": "40 → 80",
+				"business": "5 → 13",
+				"practice": "5 → 12",
+				"exp": "2 → 14",
+				"recovery": "200 → 700",
+				"upgrade": "1级：13500"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 8 行（编号 7）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据sponsorData.txt 第 17 行（编号 16）"
+		},
+		{
+			"id": "facility-9",
+			"names": {
+				"zh-Hans": "医院",
+				"zh-Hant": "醫院",
+				"ja": "病院",
+				"en": "Clinic"
+			},
+			"stats": {
+				"unlock": "赞助商森野建筑公司达到5级",
+				"cost": 35000,
+				"fee": "5 → 20",
+				"maintenance": "50 → 100",
+				"business": "5 → 9",
+				"practice": "5 → 12",
+				"exp": "10 → 70",
+				"upgrade": "1级：17500"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 9 行（编号 8）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据sponsorData.txt 第 17 行（编号 16）"
+		},
+		{
+			"id": "facility-10",
+			"names": {
+				"zh-Hans": "健身房",
+				"zh-Hant": "訓練健身房",
+				"ja": "トレーニングジム",
+				"en": "Training Gym"
+			},
+			"stats": {
+				"unlock": "赞助商凯萨普达到5级",
+				"cost": 20000,
+				"fee": "7 → 28",
+				"maintenance": "60 → 120",
+				"practice": "6 → 30",
+				"exp": "10 → 70",
+				"upgrade": "1级：8000"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 10 行（编号 9）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据sponsorData.txt 第 12 行（编号 11）"
+		},
+		{
+			"id": "facility-11",
+			"names": {
+				"zh-Hans": "高尔夫球场",
+				"zh-Hant": "高爾夫球場",
+				"ja": "ゴルフ場",
+				"en": "Golfing Green"
+			},
+			"stats": {
+				"unlock": "赞助商猩猩香蕉园达到1级",
+				"cost": 55000,
+				"fee": "8 → 32",
+				"maintenance": "70 → 140",
+				"business": "3 → 6",
+				"practice": "5 → 15",
+				"exp": "1 → 7",
+				"upgrade": "1级：11000"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 11 行（编号 10）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据sponsorData.txt 第 18 行（编号 17）"
+		},
+		{
+			"id": "facility-12",
+			"names": {
+				"zh-Hans": "牧场",
+				"zh-Hant": "牧場",
+				"ja": "牧場",
+				"en": "Pasture"
+			},
+			"stats": {
+				"unlock": "赞助商猩猩香蕉园达到5级",
+				"cost": 65000,
+				"fee": "10 → 40",
+				"maintenance": "80 → 160",
+				"business": "3 → 13",
+				"practice": "5 → 15",
+				"exp": "2 → 14",
+				"recovery": "300 → 650",
+				"upgrade": "1级：26000"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 12 行（编号 11）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据sponsorData.txt 第 18 行（编号 17）"
+		},
+		{
+			"id": "facility-13",
+			"names": {
+				"zh-Hans": "温泉",
+				"zh-Hant": "溫泉",
+				"ja": "温泉",
+				"en": "Hot Spring"
+			},
+			"stats": {
+				"unlock": "赞助商野鸭温泉达到1级",
+				"cost": 4000,
+				"fee": "8 → 32",
+				"maintenance": "50 → 100",
+				"business": "4 → 12",
+				"practice": "4 → 10",
+				"exp": "2 → 14",
+				"recovery": "50 → 200",
+				"upgrade": "1级：2000"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 13 行（编号 12）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据sponsorData.txt 第 13 行（编号 12）"
+		},
+		{
+			"id": "facility-14",
+			"names": {
+				"zh-Hans": "图书馆",
+				"zh-Hant": "圖書館",
+				"ja": "図書館",
+				"en": "Library"
+			},
+			"stats": {
+				"unlock": "赞助商开罗商事达到1级",
+				"cost": 6000,
+				"fee": "3 → 12",
+				"maintenance": "40 → 80",
+				"business": "4 → 10",
+				"practice": "4 → 12",
+				"exp": "5 → 35",
+				"recovery": "100 → 300",
+				"upgrade": "1级：3000"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 14 行（编号 13）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据sponsorData.txt 第 19 行（编号 18）"
+		},
+		{
+			"id": "facility-15",
+			"names": {
+				"zh-Hans": "游乐场",
+				"zh-Hant": "遊樂園",
+				"ja": "遊園地",
+				"en": "Amusement Park"
+			},
+			"stats": {
+				"unlock": "赞助商扣杀乐园达到1级",
+				"cost": 40000,
+				"fee": "18 → 72",
+				"maintenance": "80 → 160",
+				"business": "5 → 15",
+				"practice": "4 → 10",
+				"exp": "2 → 14",
+				"recovery": "200 → 700",
+				"upgrade": "1级：16000"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 15 行（编号 14）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据sponsorData.txt 第 16 行（编号 15）"
+		},
+		{
+			"id": "facility-16",
+			"names": {
+				"zh-Hans": "宾馆",
+				"zh-Hant": "飯店",
+				"ja": "ホテル",
+				"en": "Hotel"
+			},
+			"stats": {
+				"unlock": "赞助商野鸭温泉达到5级",
+				"cost": 25000,
+				"fee": "20 → 80",
+				"maintenance": "90 → 180",
+				"business": "4 → 13",
+				"practice": "5 → 15",
+				"exp": "8 → 56",
+				"upgrade": "1级：12500"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 16 行（编号 15）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据sponsorData.txt 第 13 行（编号 12）"
+		},
+		{
+			"id": "facility-17",
+			"names": {
+				"zh-Hans": "电视台",
+				"zh-Hant": "電視台",
+				"ja": "テレビ局",
+				"en": "TV Station"
+			},
+			"stats": {
+				"unlock": "赞助商本地有线电视达到1级",
+				"cost": 15000,
+				"fee": "13 → 52",
+				"maintenance": "100 → 200",
+				"business": "6 → 20",
+				"practice": "5 → 25",
+				"exp": "1 → 7",
+				"upgrade": "1级：7500"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 17 行（编号 16）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据sponsorData.txt 第 15 行（编号 14）"
+		},
+		{
+			"id": "facility-18",
+			"names": {
+				"zh-Hans": "直升机场",
+				"zh-Hant": "直升機",
+				"ja": "ヘリポート",
+				"en": "Heliport"
+			},
+			"stats": {
+				"unlock": "赞助商本地有线电视达到5级",
+				"cost": 80000,
+				"fee": "30 → 120",
+				"maintenance": "120 → 240",
+				"exp": "5 → 35",
+				"recovery": "100 → 250",
+				"upgrade": "1级：40000"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 18 行（编号 17）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据sponsorData.txt 第 15 行（编号 14）"
+		},
+		{
+			"id": "facility-19",
+			"names": {
+				"zh-Hans": "钓鱼池",
+				"zh-Hant": "釣場",
+				"ja": "つり掘り",
+				"en": "Fishing Hole"
+			},
+			"stats": {
+				"unlock": "赞助商矢野商店达到5级",
+				"cost": 3500,
+				"fee": "15 → 60",
+				"maintenance": "70 → 140",
+				"business": "6 → 20",
+				"practice": "4 → 20",
+				"exp": "1 → 7",
+				"upgrade": "1级：1800"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 19 行（编号 18）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据sponsorData.txt 第 11 行（编号 10）"
+		},
+		{
+			"id": "facility-20",
+			"names": {
+				"zh-Hans": "电影院",
+				"zh-Hant": "電影院",
+				"ja": "映画館",
+				"en": "Cinema"
+			},
+			"stats": {
+				"unlock": "赞助商扣杀乐园达到5级",
+				"cost": 60000,
+				"fee": "18 → 72",
+				"maintenance": "80 → 160",
+				"business": "6 → 20",
+				"practice": "5 → 25",
+				"exp": "1 → 7",
+				"upgrade": "1级：12000"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 20 行（编号 19）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据sponsorData.txt 第 16 行（编号 15）"
+		},
+		{
+			"id": "facility-21",
+			"names": {
+				"zh-Hans": "占卜馆",
+				"zh-Hant": "占卜館",
+				"ja": "占いの館",
+				"en": "Fortuneteller"
+			},
+			"stats": {
+				"unlock": "赞助商微笑食品达到5级",
+				"cost": 13000,
+				"fee": "8 → 32",
+				"maintenance": "50 → 100",
+				"business": "5 → 25",
+				"practice": "5 → 20",
+				"exp": "1 → 7",
+				"upgrade": "1级：6500"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 21 行（编号 20）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据sponsorData.txt 第 14 行（编号 13）"
+		}
+	]
+}

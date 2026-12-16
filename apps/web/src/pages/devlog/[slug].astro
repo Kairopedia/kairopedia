@@ -1,0 +1,84 @@
+---
+import type { GetStaticPaths } from 'astro'
+
+import {
+	Badge,
+	Breadcrumb,
+	BreadcrumbItem,
+	BreadcrumbLink,
+	BreadcrumbList,
+	BreadcrumbPage,
+	BreadcrumbSeparator,
+	Card,
+	CardContent,
+	Separator,
+} from '@kairopedia/ui'
+import { getCollection, render } from 'astro:content'
+
+import BaseLayout from '@/layouts/base-layout.astro'
+import { formatDate } from '@/lib/site'
+
+export const getStaticPaths = (async () => {
+	const entries = await getCollection('devlog', entry => !entry.data.draft)
+	return entries.map(entry => ({
+		params: { slug: entry.id },
+		props: { entry },
+	}))
+}) satisfies GetStaticPaths
+
+const { entry } = Astro.props
+const { Content } = await render(entry)
+---
+
+<BaseLayout description={entry.data.summary} title={entry.data.title}>
+	<div class="mx-auto max-w-3xl">
+		<Breadcrumb className="mb-5">
+			<BreadcrumbList>
+				<BreadcrumbItem>
+					<BreadcrumbLink href="/">首页</BreadcrumbLink>
+				</BreadcrumbItem>
+				<BreadcrumbSeparator />
+				<BreadcrumbItem>
+					<BreadcrumbLink href="/devlog">开发日志</BreadcrumbLink>
+				</BreadcrumbItem>
+				<BreadcrumbSeparator />
+				<BreadcrumbItem>
+					<BreadcrumbPage className="max-w-xs truncate">{entry.data.title}</BreadcrumbPage>
+				</BreadcrumbItem>
+			</BreadcrumbList>
+		</Breadcrumb>
+
+		<Card className="overflow-hidden">
+			<CardContent className="
+				space-y-6 p-6
+				sm:p-8
+			"
+			>
+				<header class="space-y-2.5">
+					<div class="flex flex-wrap items-center gap-2">
+						<Badge variant="violet">Devlog</Badge>
+						<span class="font-pixel-en text-[11px] text-kairo-ink-muted">
+							{formatDate(entry.data.date)}
+						</span>
+						{entry.data.tags.map(tag => (
+							<Badge variant="default">{tag}</Badge>
+						))}
+					</div>
+					<h1 class="
+						text-xl/snug font-semibold tracking-tight text-kairo-ink
+						sm:text-2xl
+					"
+					>
+						{entry.data.title}
+					</h1>
+				</header>
+
+				<Separator dashed />
+
+				<div class="kairo-prose space-y-4 text-[15px]/7 text-kairo-ink/90">
+					<Content />
+				</div>
+			</CardContent>
+		</Card>
+	</div>
+</BaseLayout>

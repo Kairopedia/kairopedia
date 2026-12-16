@@ -1,0 +1,2395 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "magicians-saga",
+	"type": "character",
+	"label": "酒馆伙伴与城镇人物（暂译）",
+	"columns": {
+		"tavern": {
+			"label": "酒馆等级"
+		},
+		"cost": {
+			"label": "雇用水晶"
+		},
+		"firstLodgeCost": {
+			"label": "雇用费＋首栋伙伴之家",
+			"suffix": "水晶"
+		},
+		"budgetScore": {
+			"label": "攒够雇用费和首栋房款的首个档位"
+		},
+		"element": {
+			"label": "属性"
+		},
+		"reach": {
+			"label": "射程"
+		},
+		"boss": {
+			"label": "首领通关记录"
+		},
+		"hp": {
+			"label": "200级生命"
+		},
+		"defense": {
+			"label": "200级防御"
+		},
+		"magic": {
+			"label": "200级魔攻"
+		},
+		"hire": {
+			"label": "雇用地点"
+		},
+		"housing": {
+			"label": "出战所需住宅"
+		},
+		"hp100": {
+			"label": "100级生命"
+		},
+		"defense100": {
+			"label": "100级防御"
+		},
+		"magic100": {
+			"label": "100级魔攻"
+		},
+		"mp": {
+			"label": "MP（100级→200级）"
+		},
+		"recovery": {
+			"label": "回复（100级→200级）"
+		},
+		"speed": {
+			"label": "速度（100级→200级）"
+		},
+		"frequency": {
+			"label": "攻击频率（100级→200级）"
+		},
+		"accuracy": {
+			"label": "命中率（100级→200级）"
+		},
+		"critical": {
+			"label": "暴击率（100级→200级）"
+		},
+		"evasion": {
+			"label": "回避率（100级→200级）"
+		},
+		"fire": {
+			"label": "火（100级→200级）"
+		},
+		"water": {
+			"label": "水（100级→200级）"
+		},
+		"thunder": {
+			"label": "雷（100级→200级）"
+		},
+		"remainingExp": {
+			"label": "升级还差EXP（100级→200级）"
+		},
+		"hint": {
+			"label": "居民与守卫提示"
+		},
+		"hintArea": {
+			"label": "提示涉及区域"
+		},
+		"hintFacility": {
+			"label": "提示涉及设施"
+		},
+		"hpGain": {
+			"label": "100→200级生命增量"
+		},
+		"defenseGain": {
+			"label": "100→200级防御增量"
+		},
+		"magicGain": {
+			"label": "100→200级魔攻增量"
+		}
+	},
+	"items": [
+		{
+			"id": "character-0",
+			"names": {
+				"zh-Hans": "主角",
+				"ja": "主人公",
+				"en": "Hero"
+			},
+			"category": "魔法师",
+			"stats": {
+				"hint": "先往左走，前往草原。进入关卡后点左下角箭头前进，击败首领后还要继续往前走才能找到宝箱。",
+				"hintArea": "草原"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Chara ID 0、Talk ID 1、4、7；简中暂译",
+			"tags": [
+				"region-0",
+				"character-71"
+			]
+		},
+		{
+			"id": "character-1",
+			"names": {
+				"zh-Hans": "学徒",
+				"ja": "見習い",
+				"en": "Novice"
+			},
+			"stats": {
+				"tavern": 1,
+				"cost": 100,
+				"element": "火",
+				"reach": 2,
+				"boss": "未另列",
+				"hp": 234,
+				"defense": 39,
+				"magic": 213,
+				"hire": "酒馆",
+				"housing": "伙伴之家",
+				"hp100": 129,
+				"defense100": 21,
+				"magic100": 120,
+				"mp": "48→75",
+				"recovery": "17→35",
+				"speed": "52→99",
+				"frequency": "24→49",
+				"accuracy": "47→95",
+				"critical": "3→6",
+				"evasion": "6→13",
+				"fire": "15→30",
+				"water": "1→1",
+				"thunder": "1→1",
+				"remainingExp": "39840→81340",
+				"firstLodgeCost": 200,
+				"budgetScore": "国王奖励 · 1000 分",
+				"hpGain": 105,
+				"defenseGain": 18,
+				"magicGain": 93
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wizardquest/05（酒馆等级、Lv100 和 Lv200 能力与剩余经验记录，简中暂译）；Android 1.4.0 日英原表 Chara ID 1、UnlockShop ID 4、Talk ID 23、26、29、Building ID 14、KingReward ID 0–3（逐档累计水晶，仅计雇用和首栋住宅，不是解锁条件）；增量按上述攻略 200 级记录减 100 级记录，不代表每级固定成长。",
+			"unlock": {
+				"zh-Hans": "酒馆 1 级可花 100 水晶雇用。安排入住伙伴之家后才能出战。"
+			},
+			"tags": [
+				"facility-5",
+				"facility-8",
+				"award-king-3"
+			]
+		},
+		{
+			"id": "character-2",
+			"names": {
+				"zh-Hans": "棍棒手",
+				"ja": "棍棒使い",
+				"en": "Smasher"
+			},
+			"stats": {
+				"tavern": 1,
+				"cost": 150,
+				"element": "无",
+				"reach": 2,
+				"boss": "未另列",
+				"hp": 234,
+				"defense": 42,
+				"magic": 230,
+				"hire": "酒馆",
+				"housing": "伙伴之家",
+				"hp100": 129,
+				"defense100": 23,
+				"magic100": 128,
+				"mp": "51→80",
+				"recovery": "19→39",
+				"speed": "52→99",
+				"frequency": "27→54",
+				"accuracy": "47→95",
+				"critical": "3→7",
+				"evasion": "7→14",
+				"fire": "1→1",
+				"water": "1→1",
+				"thunder": "1→1",
+				"remainingExp": "39360→80360",
+				"firstLodgeCost": 250,
+				"budgetScore": "国王奖励 · 2000 分",
+				"hpGain": 105,
+				"defenseGain": 19,
+				"magicGain": 102
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wizardquest/05（酒馆等级、Lv100 和 Lv200 能力与剩余经验记录，简中暂译）；Android 1.4.0 日英原表 Chara ID 2、UnlockShop ID 4、Talk ID 23、26、29、Building ID 14、KingReward ID 0–4（逐档累计水晶，仅计雇用和首栋住宅，不是解锁条件）；增量按上述攻略 200 级记录减 100 级记录，不代表每级固定成长。",
+			"unlock": {
+				"zh-Hans": "酒馆 1 级可花 150 水晶雇用。安排入住伙伴之家后才能出战。"
+			},
+			"tags": [
+				"facility-5",
+				"facility-8",
+				"award-king-4"
+			]
+		},
+		{
+			"id": "character-3",
+			"names": {
+				"zh-Hans": "弓手",
+				"ja": "弓使い",
+				"en": "Archer"
+			},
+			"stats": {
+				"tavern": 1,
+				"cost": 250,
+				"element": "无",
+				"reach": 5,
+				"boss": "未另列",
+				"hp": 233,
+				"defense": 32,
+				"magic": 178,
+				"hire": "酒馆",
+				"housing": "伙伴之家",
+				"hp100": 128,
+				"defense100": 18,
+				"magic100": 102,
+				"mp": "43→64",
+				"recovery": "14→29",
+				"speed": "54→103",
+				"frequency": "20→40",
+				"accuracy": "47→95",
+				"critical": "2→5",
+				"evasion": "5→10",
+				"fire": "1→1",
+				"water": "1→1",
+				"thunder": "1→1",
+				"remainingExp": "38400→78400",
+				"firstLodgeCost": 350,
+				"budgetScore": "国王奖励 · 6000 分",
+				"hpGain": 105,
+				"defenseGain": 14,
+				"magicGain": 76
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wizardquest/05（酒馆等级、Lv100 和 Lv200 能力与剩余经验记录，简中暂译）；Android 1.4.0 日英原表 Chara ID 3、UnlockShop ID 4、Talk ID 23、26、29、Building ID 14、KingReward ID 0–6（逐档累计水晶，仅计雇用和首栋住宅，不是解锁条件）；增量按上述攻略 200 级记录减 100 级记录，不代表每级固定成长。",
+			"unlock": {
+				"zh-Hans": "酒馆 1 级可花 250 水晶雇用。安排入住伙伴之家后才能出战。"
+			},
+			"tags": [
+				"facility-5",
+				"facility-8",
+				"award-king-6"
+			]
+		},
+		{
+			"id": "character-4",
+			"names": {
+				"zh-Hans": "老师傅",
+				"ja": "老師",
+				"en": "Sage"
+			},
+			"stats": {
+				"tavern": 1,
+				"cost": 350,
+				"element": "无",
+				"reach": 3,
+				"boss": "未另列",
+				"hp": 233,
+				"defense": 22,
+				"magic": 126,
+				"hire": "酒馆",
+				"housing": "伙伴之家",
+				"hp100": 128,
+				"defense100": 13,
+				"magic100": 76,
+				"mp": "35→48",
+				"recovery": "9→19",
+				"speed": "54→103",
+				"frequency": "13→27",
+				"accuracy": "47→95",
+				"critical": "1→3",
+				"evasion": "3→7",
+				"fire": "1→1",
+				"water": "1→1",
+				"thunder": "1→1",
+				"remainingExp": "37440→76440",
+				"firstLodgeCost": 450,
+				"budgetScore": "国王奖励 · 10000 分",
+				"hpGain": 105,
+				"defenseGain": 9,
+				"magicGain": 50
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wizardquest/05（酒馆等级、Lv100 和 Lv200 能力与剩余经验记录，简中暂译）；Android 1.4.0 日英原表 Chara ID 4、UnlockShop ID 4、Talk ID 23、26、29、Building ID 14、KingReward ID 0–8（逐档累计水晶，仅计雇用和首栋住宅，不是解锁条件）；增量按上述攻略 200 级记录减 100 级记录，不代表每级固定成长。",
+			"unlock": {
+				"zh-Hans": "酒馆 1 级可花 350 水晶雇用。安排入住伙伴之家后才能出战。"
+			},
+			"tags": [
+				"facility-5",
+				"facility-8",
+				"award-king-8"
+			]
+		},
+		{
+			"id": "character-5",
+			"names": {
+				"zh-Hans": "杂技师",
+				"ja": "軽業師",
+				"en": "Acrobat"
+			},
+			"stats": {
+				"tavern": 1,
+				"cost": 450,
+				"element": "水",
+				"reach": 2,
+				"boss": "草原",
+				"hp": 239,
+				"defense": 55,
+				"magic": 276,
+				"hire": "酒馆",
+				"housing": "伙伴之家",
+				"hp100": 134,
+				"defense100": 30,
+				"magic100": 152,
+				"mp": "62→98",
+				"recovery": "32→63",
+				"speed": "57→107",
+				"frequency": "32→63",
+				"accuracy": "48→95",
+				"critical": "8→16",
+				"evasion": "17→33",
+				"fire": "1→1",
+				"water": "15→30",
+				"thunder": "1→1",
+				"remainingExp": "36480→74480",
+				"firstLodgeCost": 550,
+				"budgetScore": "国王奖励 · 11000 分",
+				"hpGain": 105,
+				"defenseGain": 25,
+				"magicGain": 124
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wizardquest/05（酒馆等级、Lv100 和 Lv200 能力与剩余经验记录，简中暂译）；Android 1.4.0 日英原表 Chara ID 5、UnlockShop ID 4、Talk ID 23、26、29、Building ID 14、KingReward ID 0–9（逐档累计水晶，仅计雇用和首栋住宅，不是解锁条件）；增量按上述攻略 200 级记录减 100 级记录，不代表每级固定成长。",
+			"unlock": {
+				"zh-Hans": "酒馆 1 级可花 450 水晶雇用。安排入住伙伴之家后才能出战。"
+			},
+			"tags": [
+				"facility-5",
+				"facility-8",
+				"quest-5",
+				"award-king-9"
+			]
+		},
+		{
+			"id": "character-6",
+			"names": {
+				"zh-Hans": "骑士",
+				"ja": "騎士",
+				"en": "Cavalier"
+			},
+			"stats": {
+				"tavern": 1,
+				"cost": 500,
+				"element": "火",
+				"reach": 2,
+				"boss": "未另列",
+				"hp": 241,
+				"defense": 72,
+				"magic": 354,
+				"hire": "酒馆",
+				"housing": "伙伴之家",
+				"hp100": 136,
+				"defense100": 39,
+				"magic100": 192,
+				"mp": "76→125",
+				"recovery": "41→81",
+				"speed": "57→107",
+				"frequency": "41→81",
+				"accuracy": "48→95",
+				"critical": "11→21",
+				"evasion": "22→43",
+				"fire": "15→30",
+				"water": "1→1",
+				"thunder": "1→1",
+				"remainingExp": "36000→73500",
+				"firstLodgeCost": 600,
+				"budgetScore": "国王奖励 · 12000 分",
+				"hpGain": 105,
+				"defenseGain": 33,
+				"magicGain": 162
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wizardquest/05（酒馆等级、Lv100 和 Lv200 能力与剩余经验记录，简中暂译）；Android 1.4.0 日英原表 Chara ID 6、UnlockShop ID 4、Talk ID 23、26、29、Building ID 14、KingReward ID 0–10（逐档累计水晶，仅计雇用和首栋住宅，不是解锁条件）；增量按上述攻略 200 级记录减 100 级记录，不代表每级固定成长。",
+			"unlock": {
+				"zh-Hans": "酒馆 1 级可花 500 水晶雇用。安排入住伙伴之家后才能出战。"
+			},
+			"tags": [
+				"facility-5",
+				"facility-8",
+				"award-king-10"
+			]
+		},
+		{
+			"id": "character-7",
+			"names": {
+				"zh-Hans": "商人",
+				"ja": "商人",
+				"en": "Merchant"
+			},
+			"stats": {
+				"tavern": 2,
+				"cost": 600,
+				"element": "无",
+				"reach": 7,
+				"boss": "未另列",
+				"hp": 239,
+				"defense": 47,
+				"magic": 240,
+				"hire": "酒馆",
+				"housing": "伙伴之家",
+				"hp100": 134,
+				"defense100": 26,
+				"magic100": 134,
+				"mp": "57→89",
+				"recovery": "27→54",
+				"speed": "59→111",
+				"frequency": "27→54",
+				"accuracy": "48→95",
+				"critical": "7→14",
+				"evasion": "14→28",
+				"fire": "1→1",
+				"water": "1→1",
+				"thunder": "1→1",
+				"remainingExp": "35040→71540",
+				"firstLodgeCost": 700,
+				"budgetScore": "国王奖励 · 14000 分",
+				"hpGain": 105,
+				"defenseGain": 21,
+				"magicGain": 106
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wizardquest/05（酒馆等级、Lv100 和 Lv200 能力与剩余经验记录，简中暂译）；Android 1.4.0 日英原表 Chara ID 7、UnlockShop ID 4、Talk ID 23、26、29、Building ID 14、KingReward ID 0–12（逐档累计水晶，仅计雇用和首栋住宅，不是解锁条件）；增量按上述攻略 200 级记录减 100 级记录，不代表每级固定成长。",
+			"unlock": {
+				"zh-Hans": "酒馆 2 级可花 600 水晶雇用。安排入住伙伴之家后才能出战。"
+			},
+			"tags": [
+				"facility-5",
+				"facility-8",
+				"award-king-12"
+			]
+		},
+		{
+			"id": "character-8",
+			"names": {
+				"zh-Hans": "厨师",
+				"ja": "調理師",
+				"en": "Cook"
+			},
+			"stats": {
+				"tavern": 2,
+				"cost": 650,
+				"element": "雷",
+				"reach": 1,
+				"boss": "未另列",
+				"hp": 241,
+				"defense": 268,
+				"magic": 94,
+				"hire": "酒馆",
+				"housing": "伙伴之家",
+				"hp100": 136,
+				"defense100": 171,
+				"magic100": 62,
+				"mp": "67→108",
+				"recovery": "34→67",
+				"speed": "59→111",
+				"frequency": "34→67",
+				"accuracy": "48→95",
+				"critical": "9→18",
+				"evasion": "18→36",
+				"fire": "1→1",
+				"water": "1→1",
+				"thunder": "15→30",
+				"remainingExp": "34560→70560",
+				"firstLodgeCost": 750,
+				"budgetScore": "国王奖励 · 15000 分",
+				"hpGain": 105,
+				"defenseGain": 97,
+				"magicGain": 32
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wizardquest/05（酒馆等级、Lv100 和 Lv200 能力与剩余经验记录，简中暂译）；Android 1.4.0 日英原表 Chara ID 8、UnlockShop ID 4、Talk ID 23、26、29、Building ID 14、KingReward ID 0–13（逐档累计水晶，仅计雇用和首栋住宅，不是解锁条件）；增量按上述攻略 200 级记录减 100 级记录，不代表每级固定成长。",
+			"unlock": {
+				"zh-Hans": "酒馆 2 级可花 650 水晶雇用。安排入住伙伴之家后才能出战。"
+			},
+			"tags": [
+				"facility-5",
+				"facility-8",
+				"award-king-13"
+			]
+		},
+		{
+			"id": "character-9",
+			"names": {
+				"zh-Hans": "枪手",
+				"ja": "銃使い",
+				"en": "Gunner"
+			},
+			"stats": {
+				"tavern": 2,
+				"cost": 750,
+				"element": "水",
+				"reach": 7,
+				"boss": "森林",
+				"hp": 242,
+				"defense": 68,
+				"magic": 324,
+				"hire": "酒馆",
+				"housing": "伙伴之家",
+				"hp100": 137,
+				"defense100": 38,
+				"magic100": 177,
+				"mp": "72→115",
+				"recovery": "36→72",
+				"speed": "59→111",
+				"frequency": "36→72",
+				"accuracy": "48→95",
+				"critical": "10→19",
+				"evasion": "19→38",
+				"fire": "1→1",
+				"water": "15→30",
+				"thunder": "1→1",
+				"remainingExp": "33600→68600",
+				"firstLodgeCost": 850,
+				"budgetScore": "国王奖励 · 17000 分",
+				"hpGain": 105,
+				"defenseGain": 30,
+				"magicGain": 147
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wizardquest/05（酒馆等级、Lv100 和 Lv200 能力与剩余经验记录，简中暂译）；Android 1.4.0 日英原表 Chara ID 9、UnlockShop ID 4、Talk ID 23、26、29、Building ID 14、KingReward ID 0–15（逐档累计水晶，仅计雇用和首栋住宅，不是解锁条件）；增量按上述攻略 200 级记录减 100 级记录，不代表每级固定成长。",
+			"unlock": {
+				"zh-Hans": "酒馆 2 级可花 750 水晶雇用。安排入住伙伴之家后才能出战。"
+			},
+			"tags": [
+				"facility-5",
+				"facility-8",
+				"quest-12",
+				"award-king-15"
+			]
+		},
+		{
+			"id": "character-10",
+			"names": {
+				"zh-Hans": "冒险家",
+				"ja": "冒険家",
+				"en": "Quester"
+			},
+			"stats": {
+				"tavern": 3,
+				"cost": 800,
+				"element": "无",
+				"reach": 2,
+				"boss": "未另列",
+				"hp": 243,
+				"defense": 72,
+				"magic": 342,
+				"hire": "酒馆",
+				"housing": "伙伴之家",
+				"hp100": 138,
+				"defense100": 40,
+				"magic100": 186,
+				"mp": "76→123",
+				"recovery": "38→76",
+				"speed": "59→111",
+				"frequency": "38→76",
+				"accuracy": "48→95",
+				"critical": "10→20",
+				"evasion": "20→40",
+				"fire": "1→1",
+				"water": "1→1",
+				"thunder": "1→1",
+				"remainingExp": "33120→67620",
+				"firstLodgeCost": 900,
+				"budgetScore": "国王奖励 · 18000 分",
+				"hpGain": 105,
+				"defenseGain": 32,
+				"magicGain": 156
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wizardquest/05（酒馆等级、Lv100 和 Lv200 能力与剩余经验记录，简中暂译）；Android 1.4.0 日英原表 Chara ID 10、UnlockShop ID 4、Talk ID 23、26、29、Building ID 14、KingReward ID 0–16（逐档累计水晶，仅计雇用和首栋住宅，不是解锁条件）；增量按上述攻略 200 级记录减 100 级记录，不代表每级固定成长。",
+			"unlock": {
+				"zh-Hans": "酒馆 3 级可花 800 水晶雇用。安排入住伙伴之家后才能出战。"
+			},
+			"tags": [
+				"facility-5",
+				"facility-8",
+				"award-king-16"
+			]
+		},
+		{
+			"id": "character-11",
+			"names": {
+				"zh-Hans": "狙击手",
+				"ja": "狙撃手",
+				"en": "Sniper"
+			},
+			"stats": {
+				"tavern": 3,
+				"cost": 900,
+				"element": "雷",
+				"reach": 7,
+				"boss": "未另列",
+				"hp": 244,
+				"defense": 68,
+				"magic": 324,
+				"hire": "酒馆",
+				"housing": "伙伴之家",
+				"hp100": 139,
+				"defense100": 38,
+				"magic100": 177,
+				"mp": "75→120",
+				"recovery": "36→72",
+				"speed": "62→115",
+				"frequency": "36→72",
+				"accuracy": "48→95",
+				"critical": "10→19",
+				"evasion": "19→38",
+				"fire": "1→1",
+				"water": "1→1",
+				"thunder": "15→30",
+				"remainingExp": "32160→65660",
+				"firstLodgeCost": 1000,
+				"budgetScore": "国王奖励 · 20000 分",
+				"hpGain": 105,
+				"defenseGain": 30,
+				"magicGain": 147
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wizardquest/05（酒馆等级、Lv100 和 Lv200 能力与剩余经验记录，简中暂译）；Android 1.4.0 日英原表 Chara ID 11、UnlockShop ID 4、Talk ID 23、26、29、Building ID 14、KingReward ID 0–18（逐档累计水晶，仅计雇用和首栋住宅，不是解锁条件）；增量按上述攻略 200 级记录减 100 级记录，不代表每级固定成长。",
+			"unlock": {
+				"zh-Hans": "酒馆 3 级可花 900 水晶雇用。安排入住伙伴之家后才能出战。"
+			},
+			"tags": [
+				"facility-5",
+				"facility-8",
+				"award-king-18"
+			]
+		},
+		{
+			"id": "character-12",
+			"names": {
+				"zh-Hans": "行商",
+				"ja": "行商人",
+				"en": "Peddler"
+			},
+			"stats": {
+				"tavern": 3,
+				"cost": 950,
+				"element": "火",
+				"reach": 2,
+				"boss": "未另列",
+				"hp": 242,
+				"defense": 54,
+				"magic": 263,
+				"hire": "酒馆",
+				"housing": "伙伴之家",
+				"hp100": 137,
+				"defense100": 30,
+				"magic100": 146,
+				"mp": "63→98",
+				"recovery": "29→58",
+				"speed": "62→115",
+				"frequency": "29→58",
+				"accuracy": "48→95",
+				"critical": "8→15",
+				"evasion": "16→31",
+				"fire": "15→30",
+				"water": "1→1",
+				"thunder": "1→1",
+				"remainingExp": "31680→64680",
+				"firstLodgeCost": 1050,
+				"budgetScore": "国王奖励 · 20000 分",
+				"hpGain": 105,
+				"defenseGain": 24,
+				"magicGain": 117
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wizardquest/05（酒馆等级、Lv100 和 Lv200 能力与剩余经验记录，简中暂译）；Android 1.4.0 日英原表 Chara ID 12、UnlockShop ID 4、Talk ID 23、26、29、Building ID 14、KingReward ID 0–18（逐档累计水晶，仅计雇用和首栋住宅，不是解锁条件）；增量按上述攻略 200 级记录减 100 级记录，不代表每级固定成长。",
+			"unlock": {
+				"zh-Hans": "酒馆 3 级可花 950 水晶雇用。安排入住伙伴之家后才能出战。"
+			},
+			"tags": [
+				"facility-5",
+				"facility-8",
+				"award-king-18"
+			]
+		},
+		{
+			"id": "character-13",
+			"names": {
+				"zh-Hans": "功夫少女",
+				"ja": "ｶﾝﾌｰ女子",
+				"en": "Kung Fu Girl"
+			},
+			"stats": {
+				"tavern": 4,
+				"cost": 1000,
+				"element": "火",
+				"reach": 3,
+				"boss": "雪原",
+				"hp": 243,
+				"defense": 64,
+				"magic": 305,
+				"hire": "酒馆",
+				"housing": "伙伴之家",
+				"hp100": 138,
+				"defense100": 36,
+				"magic100": 167,
+				"mp": "70→112",
+				"recovery": "34→67",
+				"speed": "62→115",
+				"frequency": "34→67",
+				"accuracy": "48→95",
+				"critical": "9→18",
+				"evasion": "18→36",
+				"fire": "15→30",
+				"water": "1→1",
+				"thunder": "1→1",
+				"remainingExp": "31200→63700",
+				"firstLodgeCost": 1100,
+				"budgetScore": "国王奖励 · 21000 分",
+				"hpGain": 105,
+				"defenseGain": 28,
+				"magicGain": 138
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wizardquest/05（酒馆等级、Lv100 和 Lv200 能力与剩余经验记录，简中暂译）；Android 1.4.0 日英原表 Chara ID 13、UnlockShop ID 4、Talk ID 23、26、29、Building ID 14、KingReward ID 0–19（逐档累计水晶，仅计雇用和首栋住宅，不是解锁条件）；增量按上述攻略 200 级记录减 100 级记录，不代表每级固定成长。",
+			"unlock": {
+				"zh-Hans": "酒馆 4 级可花 1000 水晶雇用。安排入住伙伴之家后才能出战。"
+			},
+			"otherNames": [
+				{
+					"name": "ｶﾝﾌｰ女子",
+					"note": "日文原表"
+				}
+			],
+			"tags": [
+				"facility-5",
+				"facility-8",
+				"quest-19",
+				"award-king-19"
+			]
+		},
+		{
+			"id": "character-14",
+			"names": {
+				"zh-Hans": "探险家",
+				"ja": "探検家",
+				"en": "Explorer"
+			},
+			"stats": {
+				"tavern": 4,
+				"cost": 1100,
+				"element": "水",
+				"reach": 5,
+				"boss": "未另列",
+				"hp": 245,
+				"defense": 71,
+				"magic": 329,
+				"hire": "酒馆",
+				"housing": "伙伴之家",
+				"hp100": 140,
+				"defense100": 40,
+				"magic100": 180,
+				"mp": "76→122",
+				"recovery": "37→72",
+				"speed": "64→119",
+				"frequency": "37→72",
+				"accuracy": "48→95",
+				"critical": "15→28",
+				"evasion": "29→57",
+				"fire": "1→1",
+				"water": "15→30",
+				"thunder": "1→1",
+				"remainingExp": "30240→61740",
+				"firstLodgeCost": 1200,
+				"budgetScore": "国王奖励 · 23000 分",
+				"hpGain": 105,
+				"defenseGain": 31,
+				"magicGain": 149
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wizardquest/05（酒馆等级、Lv100 和 Lv200 能力与剩余经验记录，简中暂译）；Android 1.4.0 日英原表 Chara ID 14、UnlockShop ID 4、Talk ID 23、26、29、Building ID 14、KingReward ID 0–21（逐档累计水晶，仅计雇用和首栋住宅，不是解锁条件）；增量按上述攻略 200 级记录减 100 级记录，不代表每级固定成长。",
+			"unlock": {
+				"zh-Hans": "酒馆 4 级可花 1100 水晶雇用。安排入住伙伴之家后才能出战。"
+			},
+			"tags": [
+				"facility-5",
+				"facility-8",
+				"award-king-21"
+			]
+		},
+		{
+			"id": "character-15",
+			"names": {
+				"zh-Hans": "红骑士",
+				"ja": "赤い騎士",
+				"en": "Avenger"
+			},
+			"stats": {
+				"tavern": 4,
+				"cost": 1150,
+				"element": "火",
+				"reach": 1,
+				"boss": "未另列",
+				"hp": 318,
+				"defense": 497,
+				"magic": 96,
+				"hire": "酒馆",
+				"housing": "伙伴之家",
+				"hp100": 178,
+				"defense100": 303,
+				"magic100": 65,
+				"mp": "95→157",
+				"recovery": "48→94",
+				"speed": "64→119",
+				"frequency": "48→94",
+				"accuracy": "48→95",
+				"critical": "19→37",
+				"evasion": "38→75",
+				"fire": "15→30",
+				"water": "1→1",
+				"thunder": "1→1",
+				"remainingExp": "29760→60760",
+				"firstLodgeCost": 1250,
+				"budgetScore": "国王奖励 · 24000 分",
+				"hpGain": 140,
+				"defenseGain": 194,
+				"magicGain": 31
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wizardquest/05（酒馆等级、Lv100 和 Lv200 能力与剩余经验记录，简中暂译）；Android 1.4.0 日英原表 Chara ID 15、UnlockShop ID 4、Talk ID 23、26、29、Building ID 14、KingReward ID 0–22（逐档累计水晶，仅计雇用和首栋住宅，不是解锁条件）；增量按上述攻略 200 级记录减 100 级记录，不代表每级固定成长。",
+			"unlock": {
+				"zh-Hans": "酒馆 4 级可花 1150 水晶雇用。安排入住伙伴之家后才能出战。"
+			},
+			"tags": [
+				"facility-5",
+				"facility-8",
+				"award-king-22"
+			]
+		},
+		{
+			"id": "character-16",
+			"names": {
+				"zh-Hans": "重骑士",
+				"ja": "重騎士",
+				"en": "Paladin"
+			},
+			"stats": {
+				"tavern": 5,
+				"cost": 1250,
+				"element": "无",
+				"reach": 2,
+				"boss": "未另列",
+				"hp": 291,
+				"defense": 83,
+				"magic": 386,
+				"hire": "酒馆",
+				"housing": "伙伴之家",
+				"hp100": 164,
+				"defense100": 46,
+				"magic100": 209,
+				"mp": "89→144",
+				"recovery": "43→85",
+				"speed": "64→119",
+				"frequency": "43→85",
+				"accuracy": "48→95",
+				"critical": "18→34",
+				"evasion": "35→68",
+				"fire": "1→1",
+				"water": "1→1",
+				"thunder": "1→1",
+				"remainingExp": "28800→58800",
+				"firstLodgeCost": 1350,
+				"budgetScore": "国王奖励 · 26000 分",
+				"hpGain": 127,
+				"defenseGain": 37,
+				"magicGain": 177
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wizardquest/05（酒馆等级、Lv100 和 Lv200 能力与剩余经验记录，简中暂译）；Android 1.4.0 日英原表 Chara ID 16、UnlockShop ID 4、Talk ID 23、26、29、Building ID 14、KingReward ID 0–24（逐档累计水晶，仅计雇用和首栋住宅，不是解锁条件）；增量按上述攻略 200 级记录减 100 级记录，不代表每级固定成长。",
+			"unlock": {
+				"zh-Hans": "酒馆 5 级可花 1250 水晶雇用。安排入住伙伴之家后才能出战。"
+			},
+			"tags": [
+				"facility-5",
+				"facility-8",
+				"award-king-24"
+			]
+		},
+		{
+			"id": "character-17",
+			"names": {
+				"zh-Hans": "魔女",
+				"ja": "魔女",
+				"en": "Witch"
+			},
+			"stats": {
+				"tavern": 5,
+				"cost": 1300,
+				"element": "雷",
+				"reach": 5,
+				"boss": "未另列",
+				"hp": 270,
+				"defense": 79,
+				"magic": 367,
+				"hire": "酒馆",
+				"housing": "伙伴之家",
+				"hp100": 153,
+				"defense100": 44,
+				"magic100": 199,
+				"mp": "86→138",
+				"recovery": "41→81",
+				"speed": "64→119",
+				"frequency": "41→81",
+				"accuracy": "48→95",
+				"critical": "17→32",
+				"evasion": "33→64",
+				"fire": "1→1",
+				"water": "1→1",
+				"thunder": "15→30",
+				"remainingExp": "28320→57820",
+				"firstLodgeCost": 1400,
+				"budgetScore": "国王奖励 · 27000 分",
+				"hpGain": 117,
+				"defenseGain": 35,
+				"magicGain": 168
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wizardquest/05（酒馆等级、Lv100 和 Lv200 能力与剩余经验记录，简中暂译）；Android 1.4.0 日英原表 Chara ID 17、UnlockShop ID 4、Talk ID 23、26、29、Building ID 14、KingReward ID 0–25（逐档累计水晶，仅计雇用和首栋住宅，不是解锁条件）；增量按上述攻略 200 级记录减 100 级记录，不代表每级固定成长。",
+			"unlock": {
+				"zh-Hans": "酒馆 5 级可花 1300 水晶雇用。安排入住伙伴之家后才能出战。"
+			},
+			"tags": [
+				"facility-5",
+				"facility-8",
+				"award-king-25"
+			]
+		},
+		{
+			"id": "character-18",
+			"names": {
+				"zh-Hans": "小丑",
+				"ja": "ピエロ",
+				"en": "Mime"
+			},
+			"stats": {
+				"tavern": 5,
+				"cost": 1350,
+				"element": "水",
+				"reach": 2,
+				"boss": "岩山",
+				"hp": 246,
+				"defense": 71,
+				"magic": 329,
+				"hire": "酒馆",
+				"housing": "伙伴之家",
+				"hp100": 141,
+				"defense100": 40,
+				"magic100": 180,
+				"mp": "78→124",
+				"recovery": "37→72",
+				"speed": "64→119",
+				"frequency": "37→72",
+				"accuracy": "48→95",
+				"critical": "15→28",
+				"evasion": "29→57",
+				"fire": "1→1",
+				"water": "15→30",
+				"thunder": "1→1",
+				"remainingExp": "27840→56840",
+				"firstLodgeCost": 1450,
+				"budgetScore": "国王奖励 · 28000 分",
+				"hpGain": 105,
+				"defenseGain": 31,
+				"magicGain": 149
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wizardquest/05（酒馆等级、Lv100 和 Lv200 能力与剩余经验记录，简中暂译）；Android 1.4.0 日英原表 Chara ID 18、UnlockShop ID 4、Talk ID 23、26、29、Building ID 14、KingReward ID 0–26（逐档累计水晶，仅计雇用和首栋住宅，不是解锁条件）；增量按上述攻略 200 级记录减 100 级记录，不代表每级固定成长。",
+			"unlock": {
+				"zh-Hans": "酒馆 5 级可花 1350 水晶雇用。安排入住伙伴之家后才能出战。"
+			},
+			"tags": [
+				"facility-5",
+				"facility-8",
+				"quest-27",
+				"award-king-26"
+			]
+		},
+		{
+			"id": "character-19",
+			"names": {
+				"zh-Hans": "雷骑士",
+				"ja": "ナイト",
+				"en": "Knight"
+			},
+			"stats": {
+				"tavern": 6,
+				"cost": 1450,
+				"element": "雷",
+				"reach": 2,
+				"boss": "未另列",
+				"hp": 298,
+				"defense": 87,
+				"magic": 393,
+				"hire": "酒馆",
+				"housing": "伙伴之家",
+				"hp100": 168,
+				"defense100": 48,
+				"magic100": 212,
+				"mp": "90→147",
+				"recovery": "43→85",
+				"speed": "67→123",
+				"frequency": "43→85",
+				"accuracy": "48→95",
+				"critical": "18→34",
+				"evasion": "35→68",
+				"fire": "1→1",
+				"water": "1→1",
+				"thunder": "15→30",
+				"remainingExp": "26880→54880",
+				"firstLodgeCost": 1550,
+				"budgetScore": "国王奖励 · 30000 分",
+				"hpGain": 130,
+				"defenseGain": 39,
+				"magicGain": 181
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wizardquest/05（酒馆等级、Lv100 和 Lv200 能力与剩余经验记录，简中暂译）；Android 1.4.0 日英原表 Chara ID 19、UnlockShop ID 4、Talk ID 23、26、29、Building ID 14、KingReward ID 0–28（逐档累计水晶，仅计雇用和首栋住宅，不是解锁条件）；增量按上述攻略 200 级记录减 100 级记录，不代表每级固定成长。",
+			"unlock": {
+				"zh-Hans": "酒馆 6 级可花 1450 水晶雇用。安排入住伙伴之家后才能出战。"
+			},
+			"tags": [
+				"facility-5",
+				"facility-8",
+				"award-king-28"
+			]
+		},
+		{
+			"id": "character-20",
+			"names": {
+				"zh-Hans": "勇者",
+				"ja": "勇者",
+				"en": "Warrior♂"
+			},
+			"stats": {
+				"tavern": 6,
+				"cost": 1550,
+				"element": "雷",
+				"reach": 2,
+				"boss": "未另列",
+				"hp": 284,
+				"defense": 83,
+				"magic": 374,
+				"hire": "酒馆",
+				"housing": "伙伴之家",
+				"hp100": 161,
+				"defense100": 46,
+				"magic100": 203,
+				"mp": "89→143",
+				"recovery": "41→81",
+				"speed": "67→123",
+				"frequency": "41→81",
+				"accuracy": "48→95",
+				"critical": "17→32",
+				"evasion": "33→64",
+				"fire": "1→1",
+				"water": "1→1",
+				"thunder": "15→30",
+				"remainingExp": "25920→52920",
+				"firstLodgeCost": 1650,
+				"budgetScore": "国王奖励 · 31000 分",
+				"hpGain": 123,
+				"defenseGain": 37,
+				"magicGain": 171
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wizardquest/05（酒馆等级、Lv100 和 Lv200 能力与剩余经验记录，简中暂译）；Android 1.4.0 日英原表 Chara ID 20、UnlockShop ID 4、Talk ID 23、26、29、Building ID 14、KingReward ID 0–29（逐档累计水晶，仅计雇用和首栋住宅，不是解锁条件）；增量按上述攻略 200 级记录减 100 级记录，不代表每级固定成长。",
+			"unlock": {
+				"zh-Hans": "酒馆 6 级可花 1550 水晶雇用。安排入住伙伴之家后才能出战。"
+			},
+			"tags": [
+				"facility-5",
+				"facility-8",
+				"award-king-29"
+			]
+		},
+		{
+			"id": "character-21",
+			"names": {
+				"zh-Hans": "王子",
+				"ja": "王子",
+				"en": "Prince"
+			},
+			"stats": {
+				"tavern": 6,
+				"cost": 1650,
+				"element": "圣",
+				"reach": 1,
+				"boss": "沙漠",
+				"hp": 313,
+				"defense": 586,
+				"magic": 97,
+				"hire": "酒馆",
+				"housing": "伙伴之家",
+				"hp100": 176,
+				"defense100": 365,
+				"magic100": 66,
+				"mp": "95→154",
+				"recovery": "44→85",
+				"speed": "69→127",
+				"frequency": "44→85",
+				"accuracy": "49→95",
+				"critical": "24→45",
+				"evasion": "39→76",
+				"fire": "1→1",
+				"water": "1→1",
+				"thunder": "1→1",
+				"remainingExp": "24960→50960",
+				"firstLodgeCost": 1750,
+				"budgetScore": "国王奖励 · 33000 分",
+				"hpGain": 137,
+				"defenseGain": 221,
+				"magicGain": 31
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wizardquest/05（酒馆等级、Lv100 和 Lv200 能力与剩余经验记录，简中暂译）；Android 1.4.0 日英原表 Chara ID 21、UnlockShop ID 4、Talk ID 23、26、29、Building ID 14、KingReward ID 0–31（逐档累计水晶，仅计雇用和首栋住宅，不是解锁条件）；增量按上述攻略 200 级记录减 100 级记录，不代表每级固定成长。",
+			"unlock": {
+				"zh-Hans": "酒馆 6 级可花 1650 水晶雇用。安排入住伙伴之家后才能出战。"
+			},
+			"tags": [
+				"facility-5",
+				"facility-8",
+				"quest-35",
+				"award-king-31"
+			]
+		},
+		{
+			"id": "character-22",
+			"names": {
+				"zh-Hans": "女勇者",
+				"ja": "女勇者",
+				"en": "Warrior♀"
+			},
+			"stats": {
+				"tavern": 7,
+				"cost": 1750,
+				"element": "火",
+				"reach": 5,
+				"boss": "未另列",
+				"hp": 343,
+				"defense": 99,
+				"magic": 427,
+				"hire": "酒馆",
+				"housing": "伙伴之家",
+				"hp100": 192,
+				"defense100": 55,
+				"magic100": 230,
+				"mp": "100→163",
+				"recovery": "46→90",
+				"speed": "72→131",
+				"frequency": "46→90",
+				"accuracy": "49→95",
+				"critical": "25→48",
+				"evasion": "41→80",
+				"fire": "15→30",
+				"water": "1→1",
+				"thunder": "1→1",
+				"remainingExp": "24000→49000",
+				"firstLodgeCost": 1850,
+				"budgetScore": "国王奖励 · 35000 分",
+				"hpGain": 151,
+				"defenseGain": 44,
+				"magicGain": 197
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wizardquest/05（酒馆等级、Lv100 和 Lv200 能力与剩余经验记录，简中暂译）；Android 1.4.0 日英原表 Chara ID 22、UnlockShop ID 4、Talk ID 23、26、29、Building ID 14、KingReward ID 0–33（逐档累计水晶，仅计雇用和首栋住宅，不是解锁条件）；增量按上述攻略 200 级记录减 100 级记录，不代表每级固定成长。",
+			"unlock": {
+				"zh-Hans": "酒馆 7 级可花 1750 水晶雇用。安排入住伙伴之家后才能出战。"
+			},
+			"tags": [
+				"facility-5",
+				"facility-8",
+				"award-king-33"
+			]
+		},
+		{
+			"id": "character-23",
+			"names": {
+				"zh-Hans": "人鱼",
+				"ja": "人魚",
+				"en": "Mermaid"
+			},
+			"stats": {
+				"tavern": 7,
+				"cost": 1850,
+				"element": "雷",
+				"reach": 3,
+				"boss": "未另列",
+				"hp": 374,
+				"defense": 107,
+				"magic": 454,
+				"hire": "酒馆",
+				"housing": "伙伴之家",
+				"hp100": 209,
+				"defense100": 60,
+				"magic100": 244,
+				"mp": "107→174",
+				"recovery": "48→94",
+				"speed": "72→131",
+				"frequency": "48→94",
+				"accuracy": "49→95",
+				"critical": "26→50",
+				"evasion": "43→84",
+				"fire": "1→1",
+				"water": "1→1",
+				"thunder": "15→30",
+				"remainingExp": "23040→47040",
+				"firstLodgeCost": 1950,
+				"budgetScore": "国王奖励 · 37000 分",
+				"hpGain": 165,
+				"defenseGain": 47,
+				"magicGain": 210
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wizardquest/05（酒馆等级、Lv100 和 Lv200 能力与剩余经验记录，简中暂译）；Android 1.4.0 日英原表 Chara ID 23、UnlockShop ID 4、Talk ID 23、26、29、Building ID 14、KingReward ID 0–35（逐档累计水晶，仅计雇用和首栋住宅，不是解锁条件）；增量按上述攻略 200 级记录减 100 级记录，不代表每级固定成长。",
+			"unlock": {
+				"zh-Hans": "酒馆 7 级可花 1850 水晶雇用。安排入住伙伴之家后才能出战。"
+			},
+			"tags": [
+				"facility-5",
+				"facility-8",
+				"award-king-35"
+			]
+		},
+		{
+			"id": "character-24",
+			"names": {
+				"zh-Hans": "传说勇者",
+				"ja": "伝説の勇者",
+				"en": "Legend"
+			},
+			"stats": {
+				"tavern": 7,
+				"cost": 1950,
+				"element": "水",
+				"reach": 2,
+				"boss": "未另列",
+				"hp": 406,
+				"defense": 112,
+				"magic": 475,
+				"hire": "酒馆",
+				"housing": "伙伴之家",
+				"hp100": 226,
+				"defense100": 62,
+				"magic100": 254,
+				"mp": "112→183",
+				"recovery": "51→99",
+				"speed": "74→135",
+				"frequency": "51→99",
+				"accuracy": "49→95",
+				"critical": "27→52",
+				"evasion": "45→88",
+				"fire": "1→1",
+				"water": "15→30",
+				"thunder": "1→1",
+				"remainingExp": "22080→45080",
+				"firstLodgeCost": 2050,
+				"budgetScore": "国王奖励 · 39000 分",
+				"hpGain": 180,
+				"defenseGain": 50,
+				"magicGain": 221
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wizardquest/05（酒馆等级、Lv100 和 Lv200 能力与剩余经验记录，简中暂译）；Android 1.4.0 日英原表 Chara ID 24、UnlockShop ID 4、Talk ID 23、26、29、Building ID 14、KingReward ID 0–37（逐档累计水晶，仅计雇用和首栋住宅，不是解锁条件）；增量按上述攻略 200 级记录减 100 级记录，不代表每级固定成长。",
+			"unlock": {
+				"zh-Hans": "酒馆 7 级可花 1950 水晶雇用。安排入住伙伴之家后才能出战。"
+			},
+			"tags": [
+				"facility-5",
+				"facility-8",
+				"award-king-37"
+			]
+		},
+		{
+			"id": "character-25",
+			"names": {
+				"zh-Hans": "忍者",
+				"ja": "忍者",
+				"en": "Ninja"
+			},
+			"stats": {
+				"tavern": 8,
+				"cost": 2050,
+				"element": "无",
+				"reach": 2,
+				"boss": "未另列",
+				"hp": 349,
+				"defense": 98,
+				"magic": 414,
+				"hire": "酒馆",
+				"housing": "伙伴之家",
+				"hp100": 197,
+				"defense100": 55,
+				"magic100": 224,
+				"mp": "102→163",
+				"recovery": "44→85",
+				"speed": "77→139",
+				"frequency": "44→85",
+				"accuracy": "49→95",
+				"critical": "25→47",
+				"evasion": "40→76",
+				"fire": "1→1",
+				"water": "1→1",
+				"thunder": "1→1",
+				"remainingExp": "21120→43120",
+				"firstLodgeCost": 2150,
+				"budgetScore": "国王奖励 · 40000 分",
+				"hpGain": 152,
+				"defenseGain": 43,
+				"magicGain": 190
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wizardquest/05（酒馆等级、Lv100 和 Lv200 能力与剩余经验记录，简中暂译）；Android 1.4.0 日英原表 Chara ID 25、UnlockShop ID 4、Talk ID 23、26、29、Building ID 14、KingReward ID 0–38（逐档累计水晶，仅计雇用和首栋住宅，不是解锁条件）；增量按上述攻略 200 级记录减 100 级记录，不代表每级固定成长。",
+			"unlock": {
+				"zh-Hans": "酒馆 8 级可花 2050 水晶雇用。安排入住伙伴之家后才能出战。"
+			},
+			"tags": [
+				"facility-5",
+				"facility-8",
+				"award-king-38"
+			]
+		},
+		{
+			"id": "character-26",
+			"names": {
+				"zh-Hans": "摔跤手",
+				"ja": "レスラー",
+				"en": "Wrestler"
+			},
+			"stats": {
+				"tavern": 8,
+				"cost": 2150,
+				"element": "圣",
+				"reach": 2,
+				"boss": "沼泽",
+				"hp": 397,
+				"defense": 111,
+				"magic": 462,
+				"hire": "酒馆",
+				"housing": "伙伴之家",
+				"hp100": 222,
+				"defense100": 62,
+				"magic100": 249,
+				"mp": "112→182",
+				"recovery": "49→94",
+				"speed": "77→139",
+				"frequency": "49→94",
+				"accuracy": "49→95",
+				"critical": "28→52",
+				"evasion": "44→84",
+				"fire": "1→1",
+				"water": "1→1",
+				"thunder": "1→1",
+				"remainingExp": "20160→41160",
+				"firstLodgeCost": 2250,
+				"budgetScore": "国王奖励 · 42000 分",
+				"hpGain": 175,
+				"defenseGain": 49,
+				"magicGain": 213
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wizardquest/05（酒馆等级、Lv100 和 Lv200 能力与剩余经验记录，简中暂译）；Android 1.4.0 日英原表 Chara ID 26、UnlockShop ID 4、Talk ID 23、26、29、Building ID 14、KingReward ID 0–40（逐档累计水晶，仅计雇用和首栋住宅，不是解锁条件）；增量按上述攻略 200 级记录减 100 级记录，不代表每级固定成长。",
+			"unlock": {
+				"zh-Hans": "酒馆 8 级可花 2150 水晶雇用。安排入住伙伴之家后才能出战。"
+			},
+			"tags": [
+				"facility-5",
+				"facility-8",
+				"quest-45",
+				"award-king-40"
+			]
+		},
+		{
+			"id": "character-27",
+			"names": {
+				"zh-Hans": "骷髅",
+				"ja": "ガイコツ",
+				"en": "Skeleton"
+			},
+			"stats": {
+				"tavern": 8,
+				"cost": 2250,
+				"element": "水",
+				"reach": 1,
+				"boss": "未另列",
+				"hp": 254,
+				"defense": 583,
+				"magic": 99,
+				"hire": "酒馆",
+				"housing": "伙伴之家",
+				"hp100": 149,
+				"defense100": 390,
+				"magic100": 68,
+				"mp": "81→122",
+				"recovery": "31→58",
+				"speed": "78→140",
+				"frequency": "31→58",
+				"accuracy": "49→95",
+				"critical": "18→32",
+				"evasion": "28→52",
+				"fire": "1→1",
+				"water": "15→30",
+				"thunder": "1→1",
+				"remainingExp": "19200→39200",
+				"firstLodgeCost": 2350,
+				"budgetScore": "国王奖励 · 44000 分",
+				"hpGain": 105,
+				"defenseGain": 193,
+				"magicGain": 31
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wizardquest/05（酒馆等级、Lv100 和 Lv200 能力与剩余经验记录，简中暂译）；Android 1.4.0 日英原表 Chara ID 27、UnlockShop ID 4、Talk ID 23、26、29、Building ID 14、KingReward ID 0–42（逐档累计水晶，仅计雇用和首栋住宅，不是解锁条件）；增量按上述攻略 200 级记录减 100 级记录，不代表每级固定成长。",
+			"unlock": {
+				"zh-Hans": "酒馆 8 级可花 2250 水晶雇用。安排入住伙伴之家后才能出战。"
+			},
+			"tags": [
+				"facility-5",
+				"facility-8",
+				"award-king-42"
+			]
+		},
+		{
+			"id": "character-28",
+			"names": {
+				"zh-Hans": "魔王",
+				"ja": "魔王",
+				"en": "Demon"
+			},
+			"stats": {
+				"tavern": 9,
+				"cost": 2350,
+				"element": "水",
+				"reach": 3,
+				"boss": "未另列",
+				"hp": 413,
+				"defense": 115,
+				"magic": 469,
+				"hire": "酒馆",
+				"housing": "伙伴之家",
+				"hp100": 231,
+				"defense100": 64,
+				"magic100": 253,
+				"mp": "116→186",
+				"recovery": "49→94",
+				"speed": "78→140",
+				"frequency": "49→94",
+				"accuracy": "49→95",
+				"critical": "28→52",
+				"evasion": "44→84",
+				"fire": "1→1",
+				"water": "15→30",
+				"thunder": "1→1",
+				"remainingExp": "19200→39200",
+				"firstLodgeCost": 2450,
+				"budgetScore": "国王奖励 · 46000 分",
+				"hpGain": 182,
+				"defenseGain": 51,
+				"magicGain": 216
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wizardquest/05（酒馆等级、Lv100 和 Lv200 能力与剩余经验记录，简中暂译）；Android 1.4.0 日英原表 Chara ID 28、UnlockShop ID 4、Talk ID 23、26、29、Building ID 14、KingReward ID 0–44（逐档累计水晶，仅计雇用和首栋住宅，不是解锁条件）；增量按上述攻略 200 级记录减 100 级记录，不代表每级固定成长。",
+			"unlock": {
+				"zh-Hans": "酒馆 9 级可花 2350 水晶雇用。安排入住伙伴之家后才能出战。"
+			},
+			"tags": [
+				"facility-5",
+				"facility-8",
+				"award-king-44"
+			]
+		},
+		{
+			"id": "character-29",
+			"names": {
+				"zh-Hans": "英雄",
+				"ja": "ヒーロー",
+				"en": "Champion"
+			},
+			"stats": {
+				"tavern": 9,
+				"cost": 2450,
+				"element": "火",
+				"reach": 7,
+				"boss": "未另列",
+				"hp": 403,
+				"defense": 114,
+				"magic": 456,
+				"hire": "酒馆",
+				"housing": "伙伴之家",
+				"hp100": 227,
+				"defense100": 64,
+				"magic100": 247,
+				"mp": "114→182",
+				"recovery": "47→90",
+				"speed": "78→140",
+				"frequency": "47→90",
+				"accuracy": "50→95",
+				"critical": "27→50",
+				"evasion": "42→80",
+				"fire": "15→30",
+				"water": "1→1",
+				"thunder": "1→1",
+				"remainingExp": "19200→39200",
+				"firstLodgeCost": 2550,
+				"budgetScore": "国王奖励 · 48000 分",
+				"hpGain": 176,
+				"defenseGain": 50,
+				"magicGain": 209
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wizardquest/05（酒馆等级、Lv100 和 Lv200 能力与剩余经验记录，简中暂译）；Android 1.4.0 日英原表 Chara ID 29、UnlockShop ID 4、Talk ID 23、26、29、Building ID 14、KingReward ID 0–46（逐档累计水晶，仅计雇用和首栋住宅，不是解锁条件）；增量按上述攻略 200 级记录减 100 级记录，不代表每级固定成长。",
+			"unlock": {
+				"zh-Hans": "酒馆 9 级可花 2450 水晶雇用。安排入住伙伴之家后才能出战。"
+			},
+			"tags": [
+				"facility-5",
+				"facility-8",
+				"award-king-46"
+			]
+		},
+		{
+			"id": "character-30",
+			"names": {
+				"zh-Hans": "国王",
+				"ja": "王様",
+				"en": "King"
+			},
+			"stats": {
+				"tavern": 9,
+				"cost": 2550,
+				"element": "雷",
+				"reach": 2,
+				"boss": "未另列",
+				"hp": 255,
+				"defense": 52,
+				"magic": 211,
+				"hire": "酒馆",
+				"housing": "伙伴之家",
+				"hp100": 150,
+				"defense100": 32,
+				"magic100": 123,
+				"mp": "70→97",
+				"recovery": "22→40",
+				"speed": "79→140",
+				"frequency": "22→40",
+				"accuracy": "50→95",
+				"critical": "13→22",
+				"evasion": "20→36",
+				"fire": "1→1",
+				"water": "1→1",
+				"thunder": "15→30",
+				"remainingExp": "19200→39200",
+				"firstLodgeCost": 2650,
+				"budgetScore": "国王奖励 · 50000 分",
+				"hpGain": 105,
+				"defenseGain": 20,
+				"magicGain": 88
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wizardquest/05（酒馆等级、Lv100 和 Lv200 能力与剩余经验记录，简中暂译）；Android 1.4.0 日英原表 Chara ID 30、UnlockShop ID 4、Talk ID 23、26、29、Building ID 14、KingReward ID 0–48（逐档累计水晶，仅计雇用和首栋住宅，不是解锁条件）；增量按上述攻略 200 级记录减 100 级记录，不代表每级固定成长。",
+			"unlock": {
+				"zh-Hans": "酒馆 9 级可花 2550 水晶雇用。安排入住伙伴之家后才能出战。"
+			},
+			"tags": [
+				"facility-5",
+				"facility-8",
+				"award-king-48"
+			]
+		},
+		{
+			"id": "character-31",
+			"names": {
+				"zh-Hans": "猫",
+				"ja": "ねこ",
+				"en": "Cat"
+			},
+			"stats": {
+				"tavern": 10,
+				"cost": 2650,
+				"element": "无",
+				"reach": 7,
+				"boss": "城下町",
+				"hp": 258,
+				"defense": 71,
+				"magic": 281,
+				"hire": "酒馆",
+				"housing": "伙伴之家",
+				"hp100": 153,
+				"defense100": 42,
+				"magic100": 159,
+				"mp": "84→122",
+				"recovery": "29→54",
+				"speed": "79→140",
+				"frequency": "29→54",
+				"accuracy": "50→95",
+				"critical": "17→30",
+				"evasion": "26→48",
+				"fire": "1→1",
+				"water": "1→1",
+				"thunder": "1→1",
+				"remainingExp": "19200→39200",
+				"firstLodgeCost": 2750,
+				"budgetScore": "国王奖励 · 51000 分",
+				"hpGain": 105,
+				"defenseGain": 29,
+				"magicGain": 122
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wizardquest/05（酒馆等级、Lv100 和 Lv200 能力与剩余经验记录，简中暂译）；Android 1.4.0 日英原表 Chara ID 31、UnlockShop ID 4、Talk ID 23、26、29、Building ID 14、KingReward ID 0–49（逐档累计水晶，仅计雇用和首栋住宅，不是解锁条件）；增量按上述攻略 200 级记录减 100 级记录，不代表每级固定成长。",
+			"unlock": {
+				"zh-Hans": "酒馆 10 级可花 2650 水晶雇用。安排入住伙伴之家后才能出战。"
+			},
+			"tags": [
+				"facility-5",
+				"facility-8",
+				"quest-55",
+				"award-king-49"
+			]
+		},
+		{
+			"id": "character-32",
+			"names": {
+				"zh-Hans": "狗",
+				"ja": "いぬ",
+				"en": "Dog"
+			},
+			"stats": {
+				"tavern": 10,
+				"cost": 2750,
+				"element": "无",
+				"reach": 7,
+				"boss": "未另列",
+				"hp": 271,
+				"defense": 75,
+				"magic": 302,
+				"hire": "酒馆",
+				"housing": "伙伴之家",
+				"hp100": 160,
+				"defense100": 45,
+				"magic100": 170,
+				"mp": "90→133",
+				"recovery": "31→58",
+				"speed": "79→140",
+				"frequency": "31→58",
+				"accuracy": "50→95",
+				"critical": "18→32",
+				"evasion": "28→52",
+				"fire": "1→1",
+				"water": "1→1",
+				"thunder": "1→1",
+				"remainingExp": "19200→39200",
+				"firstLodgeCost": 2850,
+				"budgetScore": "国王奖励 · 53000 分",
+				"hpGain": 111,
+				"defenseGain": 30,
+				"magicGain": 132
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wizardquest/05（酒馆等级、Lv100 和 Lv200 能力与剩余经验记录，简中暂译）；Android 1.4.0 日英原表 Chara ID 32、UnlockShop ID 4、Talk ID 23、26、29、Building ID 14、KingReward ID 0–51（逐档累计水晶，仅计雇用和首栋住宅，不是解锁条件）；增量按上述攻略 200 级记录减 100 级记录，不代表每级固定成长。",
+			"unlock": {
+				"zh-Hans": "酒馆 10 级可花 2750 水晶雇用。安排入住伙伴之家后才能出战。"
+			},
+			"tags": [
+				"facility-5",
+				"facility-8",
+				"award-king-51"
+			]
+		},
+		{
+			"id": "character-33",
+			"names": {
+				"zh-Hans": "牛",
+				"ja": "うし",
+				"en": "Cow"
+			},
+			"stats": {
+				"tavern": 10,
+				"cost": 2850,
+				"element": "无",
+				"reach": 2,
+				"boss": "未另列",
+				"hp": 259,
+				"defense": 63,
+				"magic": 243,
+				"hire": "酒馆",
+				"housing": "伙伴之家",
+				"hp100": 154,
+				"defense100": 39,
+				"magic100": 141,
+				"mp": "79→111",
+				"recovery": "25→45",
+				"speed": "80→140",
+				"frequency": "25→45",
+				"accuracy": "50→95",
+				"critical": "15→25",
+				"evasion": "23→40",
+				"fire": "1→1",
+				"water": "1→1",
+				"thunder": "1→1",
+				"remainingExp": "19200→39200",
+				"firstLodgeCost": 2950,
+				"budgetScore": "国王奖励 · 55000 分",
+				"hpGain": 105,
+				"defenseGain": 24,
+				"magicGain": 102
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wizardquest/05（酒馆等级、Lv100 和 Lv200 能力与剩余经验记录，简中暂译）；Android 1.4.0 日英原表 Chara ID 33、UnlockShop ID 4、Talk ID 23、26、29、Building ID 14、KingReward ID 0–53（逐档累计水晶，仅计雇用和首栋住宅，不是解锁条件）；增量按上述攻略 200 级记录减 100 级记录，不代表每级固定成长。",
+			"unlock": {
+				"zh-Hans": "酒馆 10 级可花 2850 水晶雇用。安排入住伙伴之家后才能出战。"
+			},
+			"tags": [
+				"facility-5",
+				"facility-8",
+				"award-king-53"
+			]
+		},
+		{
+			"id": "character-34",
+			"names": {
+				"zh-Hans": "黑猩猩G",
+				"ja": "チンパンG",
+				"en": "Chimpan Z"
+			},
+			"stats": {
+				"tavern": 11,
+				"cost": 3200,
+				"element": "圣",
+				"reach": 2,
+				"boss": "未另列",
+				"hp": 516,
+				"defense": 139,
+				"magic": 514,
+				"hire": "酒馆",
+				"housing": "伙伴之家",
+				"hp100": 289,
+				"defense100": 79,
+				"magic100": 278,
+				"mp": "138→219",
+				"recovery": "50→94",
+				"speed": "81→140",
+				"frequency": "50→94",
+				"accuracy": "51→95",
+				"critical": "29→52",
+				"evasion": "45→84",
+				"fire": "1→1",
+				"water": "1→1",
+				"thunder": "1→1",
+				"remainingExp": "19200→39200",
+				"firstLodgeCost": 3300,
+				"budgetScore": "国王奖励 · 61000 分",
+				"hpGain": 227,
+				"defenseGain": 60,
+				"magicGain": 236
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wizardquest/05（酒馆等级、Lv100 和 Lv200 能力与剩余经验记录，简中暂译）；Android 1.4.0 日英原表 Chara ID 34、UnlockShop ID 4、Talk ID 23、26、29、Building ID 14、KingReward ID 0–59（逐档累计水晶，仅计雇用和首栋住宅，不是解锁条件）；增量按上述攻略 200 级记录减 100 级记录，不代表每级固定成长。",
+			"unlock": {
+				"zh-Hans": "酒馆 11 级可花 3200 水晶雇用。安排入住伙伴之家后才能出战。"
+			},
+			"tags": [
+				"facility-5",
+				"facility-8",
+				"award-king-59"
+			]
+		},
+		{
+			"id": "character-35",
+			"names": {
+				"zh-Hans": "开罗君",
+				"ja": "カイロくん",
+				"en": "Kairobot"
+			},
+			"stats": {
+				"tavern": 11,
+				"cost": 3500,
+				"element": "圣",
+				"reach": 3,
+				"boss": "未另列",
+				"hp": 596,
+				"defense": 153,
+				"magic": 553,
+				"hire": "酒馆",
+				"housing": "伙伴之家",
+				"hp100": 332,
+				"defense100": 87,
+				"magic100": 298,
+				"mp": "153→242",
+				"recovery": "53→99",
+				"speed": "83→140",
+				"frequency": "53→99",
+				"accuracy": "51→95",
+				"critical": "31→55",
+				"evasion": "48→88",
+				"fire": "1→1",
+				"water": "1→1",
+				"thunder": "1→1",
+				"remainingExp": "19200→39200",
+				"firstLodgeCost": 3600,
+				"budgetScore": "国王奖励 · 67000 分",
+				"hpGain": 264,
+				"defenseGain": 66,
+				"magicGain": 255
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wizardquest/05（酒馆等级、Lv100 和 Lv200 能力与剩余经验记录，简中暂译）；Android 1.4.0 日英原表 Chara ID 35、UnlockShop ID 4、Talk ID 23、26、29、Building ID 14、KingReward ID 0–65（逐档累计水晶，仅计雇用和首栋住宅，不是解锁条件）；增量按上述攻略 200 级记录减 100 级记录，不代表每级固定成长。",
+			"unlock": {
+				"zh-Hans": "酒馆 11 级可花 3500 水晶雇用。安排入住伙伴之家后才能出战。"
+			},
+			"tags": [
+				"facility-5",
+				"facility-8",
+				"award-king-65"
+			]
+		},
+		{
+			"id": "character-36",
+			"names": {
+				"zh-Hans": "歪罗君",
+				"ja": "ワイロくん",
+				"en": "Wairobot"
+			},
+			"stats": {
+				"tavern": 12,
+				"cost": 3400,
+				"element": "雷",
+				"reach": 2,
+				"boss": "火山",
+				"hp": 532,
+				"defense": 143,
+				"magic": 522,
+				"hire": "酒馆",
+				"housing": "伙伴之家",
+				"hp100": 298,
+				"defense100": 82,
+				"magic100": 282,
+				"mp": "142→223",
+				"recovery": "51→94",
+				"speed": "82→140",
+				"frequency": "51→94",
+				"accuracy": "51→95",
+				"critical": "30→52",
+				"evasion": "46→84",
+				"fire": "1→1",
+				"water": "1→1",
+				"thunder": "15→30",
+				"remainingExp": "19200→39200",
+				"firstLodgeCost": 3500,
+				"budgetScore": "国王奖励 · 65000 分",
+				"hpGain": 234,
+				"defenseGain": 61,
+				"magicGain": 240
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wizardquest/05（酒馆等级、Lv100 和 Lv200 能力与剩余经验记录，简中暂译）；Android 1.4.0 日英原表 Chara ID 36、UnlockShop ID 4、Talk ID 23、26、29、Building ID 14、KingReward ID 0–63（逐档累计水晶，仅计雇用和首栋住宅，不是解锁条件）；增量按上述攻略 200 级记录减 100 级记录，不代表每级固定成长。",
+			"unlock": {
+				"zh-Hans": "酒馆 12 级可花 3400 水晶雇用。安排入住伙伴之家后才能出战。"
+			},
+			"tags": [
+				"facility-5",
+				"facility-8",
+				"quest-65",
+				"award-king-63"
+			]
+		},
+		{
+			"id": "character-37",
+			"names": {
+				"zh-Hans": "开罗姬",
+				"ja": "ソフ子姫",
+				"en": "Sally Prin"
+			},
+			"stats": {
+				"tavern": 12,
+				"cost": 4350,
+				"element": "火",
+				"reach": 2,
+				"boss": "未另列",
+				"hp": 806,
+				"defense": 204,
+				"magic": 676,
+				"hire": "酒馆",
+				"housing": "伙伴之家",
+				"hp100": 445,
+				"defense100": 118,
+				"magic100": 364,
+				"mp": "195→308",
+				"recovery": "60→108",
+				"speed": "88→140",
+				"frequency": "60→108",
+				"accuracy": "53→95",
+				"critical": "36→60",
+				"evasion": "54→96",
+				"fire": "15→30",
+				"water": "1→1",
+				"thunder": "1→1",
+				"remainingExp": "19200→39200",
+				"firstLodgeCost": 4450,
+				"budgetScore": "国王奖励 · 82000 分",
+				"hpGain": 361,
+				"defenseGain": 86,
+				"magicGain": 312
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wizardquest/05（酒馆等级、Lv100 和 Lv200 能力与剩余经验记录，简中暂译）；Android 1.4.0 日英原表 Chara ID 37、UnlockShop ID 4、Talk ID 23、26、29、Building ID 14、KingReward ID 0–80（逐档累计水晶，仅计雇用和首栋住宅，不是解锁条件）；增量按上述攻略 200 级记录减 100 级记录，不代表每级固定成长。",
+			"unlock": {
+				"zh-Hans": "酒馆 12 级可花 4350 水晶雇用。安排入住伙伴之家后才能出战。"
+			},
+			"tags": [
+				"facility-5",
+				"facility-8",
+				"award-king-80"
+			]
+		},
+		{
+			"id": "character-50",
+			"names": {
+				"zh-Hans": "国王（王城领奖）",
+				"ja": "王様",
+				"en": "King"
+			},
+			"category": "城镇居民",
+			"stats": {
+				"hint": "刷新最高分后回王城找他领奖。他还提醒每天领一次奖励，未说明每日奖励的数量。",
+				"hintFacility": "王城"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Chara ID 50、Talk ID 12、Voice ID 58；简中暂译"
+		},
+		{
+			"id": "character-51",
+			"names": {
+				"zh-Hans": "酒馆店主",
+				"ja": "酒場",
+				"en": "Inn"
+			},
+			"category": "店主",
+			"stats": {
+				"hint": "带水晶来酒馆找伙伴。招到人后，去伙伴之家安排入住才能一起出发。",
+				"hintFacility": "酒馆"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Chara ID 51、Building ID 2、UnlockShop ID 4、Talk ID 23、26、29；简中暂译",
+			"tags": [
+				"facility-5",
+				"facility-8"
+			]
+		},
+		{
+			"id": "character-53",
+			"names": {
+				"zh-Hans": "服装店店主",
+				"ja": "服屋",
+				"en": "Clothier"
+			},
+			"category": "店主",
+			"stats": {
+				"hint": "想给主角换套衣服就来这里。想让店里上新款，去开锁屋选服装店。",
+				"hintFacility": "服装店"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Chara ID 53、Building ID 3、UnlockShop ID 2、Talk ID 24、27；简中暂译",
+			"tags": [
+				"facility-3",
+				"facility-6"
+			]
+		},
+		{
+			"id": "character-54",
+			"names": {
+				"zh-Hans": "帽子店店主",
+				"ja": "帽子屋",
+				"en": "Top Hatter"
+			},
+			"category": "店主",
+			"stats": {
+				"hint": "这里出售帽子。想增加可选款式，去开锁屋选帽子店。",
+				"hintFacility": "帽子店"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Chara ID 54、Building ID 5、UnlockShop ID 3、Talk ID 25、27；简中暂译",
+			"tags": [
+				"facility-4",
+				"facility-6"
+			]
+		},
+		{
+			"id": "character-55",
+			"names": {
+				"zh-Hans": "魔法屋店主",
+				"ja": "魔法屋",
+				"en": "MagiMart"
+			},
+			"category": "店主",
+			"stats": {
+				"hint": "提升主角能力要花金币。若还要清理城里的岩石，记得留一部分金币。",
+				"hintFacility": "魔法屋"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Chara ID 55、Building ID 0、UnlockShop ID 0、Talk ID 21、31；简中暂译",
+			"tags": [
+				"facility-1"
+			]
+		},
+		{
+			"id": "character-56",
+			"names": {
+				"zh-Hans": "水晶店店主",
+				"ja": "ｸﾘｽﾀﾙ屋",
+				"en": "CrystalCo."
+			},
+			"category": "店主",
+			"stats": {
+				"hint": "店里出售水晶。想靠积分攒水晶，也可以去王城找国王领奖。",
+				"hintFacility": "水晶店"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Chara ID 56、Building ID 6、UnlockShop ID 5、Talk ID 12；简中暂译",
+			"tags": [
+				"facility-crystal-shop",
+				"facility-castle"
+			]
+		},
+		{
+			"id": "character-57",
+			"names": {
+				"zh-Hans": "金币店店主",
+				"ja": "ｺﾞｰﾙﾄﾞ屋",
+				"en": "Gold Store"
+			},
+			"category": "店主",
+			"stats": {
+				"hint": "这里卖的是金币。金币可以用来在魔法屋强化主角，或清理城里的岩石。",
+				"hintFacility": "金币店"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Chara ID 57、Building ID 11、UnlockShop ID 6、Talk ID 31；简中暂译",
+			"tags": [
+				"facility-7",
+				"facility-1"
+			]
+		},
+		{
+			"id": "character-58",
+			"names": {
+				"zh-Hans": "开锁屋店主",
+				"ja": "開錠屋",
+				"en": "Upgrader"
+			},
+			"category": "店主",
+			"stats": {
+				"hint": "想买的商品还没上架时，来这里选对应的店铺，解锁后店铺会增加商品。",
+				"hintFacility": "开锁屋"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Chara ID 58、Building ID 10、UnlockShop ID 7、Talk ID 27、34；简中暂译",
+			"tags": [
+				"facility-6"
+			]
+		},
+		{
+			"id": "character-59",
+			"names": {
+				"zh-Hans": "镇民",
+				"ja": "町の男性",
+				"en": "Townie"
+			},
+			"category": "城镇居民",
+			"stats": {
+				"hint": "多救居民能让城镇恢复活力。要找同行的伙伴则去酒馆。",
+				"hintFacility": "酒馆"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Chara ID 59、Voice ID 37；简中暂译"
+		},
+		{
+			"id": "character-60",
+			"names": {
+				"zh-Hans": "路人",
+				"ja": "通りすがり",
+				"en": "Passer-by"
+			},
+			"category": "城镇居民",
+			"stats": {
+				"hint": "获救后会回城生活。想带伙伴出战要先安排住宅；多次打倒同一种怪物就能看到它的生命条。",
+				"hintFacility": "伙伴之家"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Chara ID 60、Voice ID 38、Talk ID 9；简中暂译"
+		},
+		{
+			"id": "character-61",
+			"names": {
+				"zh-Hans": "爱打听的女孩",
+				"ja": "噂好きの女子",
+				"en": "Gossiping Girl"
+			},
+			"category": "城镇居民",
+			"stats": {
+				"hint": "体力最多存 10 点，恢复约需 15 分钟。首次通关还有额外奖励。"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Chara ID 61、Voice ID 39；简中暂译"
+		},
+		{
+			"id": "character-62",
+			"names": {
+				"zh-Hans": "博学老人",
+				"ja": "物知り爺さん",
+				"en": "Wise Old Man"
+			},
+			"category": "城镇居民",
+			"stats": {
+				"hint": "伙伴无法自行更换装备，可以改换出战人选。提高速度能加快移动。"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Chara ID 62、Voice ID 40；简中暂译"
+		},
+		{
+			"id": "character-63",
+			"names": {
+				"zh-Hans": "镇上青年",
+				"ja": "町の若者",
+				"en": "Youngster"
+			},
+			"category": "城镇居民",
+			"stats": {
+				"hint": "看怪物脚下的条形颜色辨别属性。对火用水，对水用雷；MP 不足时威力会下降。"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Chara ID 63、Voice ID 41；简中暂译"
+		},
+		{
+			"id": "character-64",
+			"names": {
+				"zh-Hans": "城防兵",
+				"ja": "町の防衛兵",
+				"en": "City Guard"
+			},
+			"category": "城镇居民",
+			"stats": {
+				"hint": "每次出发花 1 点体力，离线也会恢复。出发前别忘了去魔法屋强化，偶尔也去拜访国王。",
+				"hintFacility": "魔法屋、王城"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Chara ID 64、Voice ID 42；简中暂译"
+		},
+		{
+			"id": "character-65",
+			"names": {
+				"zh-Hans": "摊贩",
+				"ja": "町の物売り",
+				"en": "Hawker"
+			},
+			"category": "城镇居民",
+			"stats": {
+				"hint": "出发前先逛商店做准备。提升火属性可扩大火魔法的攻击范围。"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Chara ID 65、Voice ID 43；简中暂译"
+		},
+		{
+			"id": "character-66",
+			"names": {
+				"zh-Hans": "美食家",
+				"ja": "町の料理好き",
+				"en": "Gourmet"
+			},
+			"category": "城镇居民",
+			"stats": {
+				"hint": "回避率越高，敌人越容易打空。提升雷属性可扩大雷魔法的攻击范围。"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Chara ID 66、Voice ID 44；简中暂译"
+		},
+		{
+			"id": "character-67",
+			"names": {
+				"zh-Hans": "镇上招牌姑娘",
+				"ja": "町の看板娘",
+				"en": "Local Girl"
+			},
+			"category": "城镇居民",
+			"stats": {
+				"hint": "提高暴击率更容易打出暴击。提升水属性可扩大水魔法的攻击范围。"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Chara ID 67、Voice ID 45；简中暂译"
+		},
+		{
+			"id": "character-68",
+			"names": {
+				"zh-Hans": "游客",
+				"ja": "観光客",
+				"en": "Tourist"
+			},
+			"category": "城镇居民",
+			"stats": {
+				"hint": "命中率再高，也有难以打中的敌人。"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Chara ID 68、Voice ID 46；简中暂译"
+		},
+		{
+			"id": "character-69",
+			"names": {
+				"zh-Hans": "镇上行商",
+				"ja": "町の行商人",
+				"en": "Peddler"
+			},
+			"category": "城镇居民",
+			"stats": {
+				"hint": "他说商人们都在谈论这座城。英文名与酒馆的行商相同，想雇用同行的伙伴要去酒馆。",
+				"hintFacility": "酒馆"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Chara ID 69、Voice ID 47、Chara ID 12、Talk ID 23；简中暂译",
+			"tags": [
+				"character-12",
+				"facility-5"
+			]
+		},
+		{
+			"id": "character-70",
+			"names": {
+				"zh-Hans": "传说中的开罗君",
+				"ja": "伝説のｶｲﾛくん",
+				"en": "Legendary Kairobot"
+			},
+			"category": "城镇居民",
+			"stats": {
+				"hint": "偶尔出现在城里，点他有机会获得水晶。与酒馆可招募的开罗君不是同一条记录。"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Chara ID 70、Voice ID 48、Talk ID 33；简中暂译"
+		},
+		{
+			"id": "character-71",
+			"names": {
+				"zh-Hans": "大魔法师",
+				"ja": "大魔法使い",
+				"en": "Archmage"
+			},
+			"category": "城镇居民",
+			"stats": {
+				"hint": "草原常见火属性怪物。停下攻击，移动时有机会恢复生命和魔法值。遇到强敌可回前面的关卡练级攒钱。",
+				"hintArea": "草原"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Chara ID 71、Voice ID 49、Talk ID 5–6、20；简中暂译"
+		},
+		{
+			"id": "character-72",
+			"names": {
+				"zh-Hans": "森林守卫",
+				"ja": "森林の担当兵",
+				"en": "Forest Warden"
+			},
+			"category": "区域守卫",
+			"stats": {
+				"hint": "森林常见雷属性怪物。已经通关的任务也能再去救人。",
+				"hintArea": "森林"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Chara ID 72、Voice ID 50、Area ID 1；简中暂译"
+		},
+		{
+			"id": "character-73",
+			"names": {
+				"zh-Hans": "雪原守卫",
+				"ja": "雪原の担当兵",
+				"en": "Snow Warden"
+			},
+			"category": "区域守卫",
+			"stats": {
+				"hint": "雪原常见水属性怪物。",
+				"hintArea": "雪原"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Chara ID 73、Voice ID 51、Area ID 2；简中暂译"
+		},
+		{
+			"id": "character-74",
+			"names": {
+				"zh-Hans": "岩山守卫",
+				"ja": "岩山の担当兵",
+				"en": "Mountain Warden"
+			},
+			"category": "区域守卫",
+			"stats": {
+				"hint": "岩山常见雷属性怪物。",
+				"hintArea": "岩山"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Chara ID 74、Voice ID 52、Area ID 3；简中暂译"
+		},
+		{
+			"id": "character-75",
+			"names": {
+				"zh-Hans": "沙漠守卫",
+				"ja": "砂漠の担当兵",
+				"en": "Desert Warden"
+			},
+			"category": "区域守卫",
+			"stats": {
+				"hint": "沙漠常见火属性怪物。",
+				"hintArea": "沙漠"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Chara ID 75、Voice ID 53、Area ID 4；简中暂译"
+		},
+		{
+			"id": "character-76",
+			"names": {
+				"zh-Hans": "沼泽守卫",
+				"ja": "沼地の担当兵",
+				"en": "Swamp Warden"
+			},
+			"category": "区域守卫",
+			"stats": {
+				"hint": "沼泽常见水属性怪物。",
+				"hintArea": "沼泽"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Chara ID 76、Voice ID 54、Area ID 5；简中暂译"
+		},
+		{
+			"id": "character-77",
+			"names": {
+				"zh-Hans": "城下町守卫",
+				"ja": "城下町の担当兵",
+				"en": "Town Warden"
+			},
+			"category": "区域守卫",
+			"stats": {
+				"hint": "城下町常见雷属性怪物。",
+				"hintArea": "城下町"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Chara ID 77、Voice ID 55、Area ID 6；简中暂译"
+		},
+		{
+			"id": "character-78",
+			"names": {
+				"zh-Hans": "火山守卫",
+				"ja": "火山の担当兵",
+				"en": "Volcano Warden"
+			},
+			"category": "区域守卫",
+			"stats": {
+				"hint": "火山里有多种属性的怪物，不能只按一种属性做准备。",
+				"hintArea": "火山"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Chara ID 78、Voice ID 56、Area ID 7；简中暂译"
+		}
+	]
+}

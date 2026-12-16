@@ -1,0 +1,436 @@
+@import 'rounded-drawer/style.css' layer(components);
+
+@custom-variant dark (&:where(.dark, .dark *, [data-theme='dark'], [data-theme='dark'] *));
+
+:root {
+	color-scheme: light;
+
+	/* Kairo-UI Refined Soft-Pixel Palette (Warm Hardcover Paper + Delicate Sepia Hairlines) */
+	--kairo-canvas: #faf8f3;
+	--kairo-paper: #ffffff;
+	--kairo-surface: #f4efe4;
+	--kairo-surface-deep: #eae1cf;
+	--kairo-ink: #2c2119;
+	--kairo-ink-muted: #766658;
+	--kairo-on-accent: #2c2119;
+	--kairo-border-hairline: #e4dac7;
+	--kairo-border-soft: #cbbca3;
+	--kairo-border-accent: #e5b769;
+	--kairo-highlight: #ffffff;
+	--kairo-bevel: #ebe1ce;
+	--kairo-ledge: rgb(68 50 28 / 0.065);
+	--kairo-ledge-hover: rgb(217 119 6 / 0.16);
+	--kairo-ledge-btn: rgb(58 38 27 / 0.14);
+	--kairo-shadow: rgb(58 38 27 / 0.18);
+	--kairo-shadow-accent: rgb(217 119 6 / 0.28);
+	--kairo-backdrop: rgb(44 33 25 / 0.25);
+	--kairo-popup-ledge: rgb(58 38 27 / 0.08);
+	--kairo-popup-shadow: rgb(58 38 27 / 0.16);
+	--kairo-btn-border: rgb(58 38 27 / 0.16);
+	--kairo-btn-highlight: rgb(255 255 255 / 0.55);
+	--kairo-btn-press: rgb(58 38 27 / 0.08);
+	--kairo-well-inset: rgb(68 50 28 / 0.055);
+	--kairo-stripe: rgb(58 38 27 / 0.14);
+	--kairo-dither: rgb(58 38 27 / 0.06);
+	--kairo-dot-grid: rgb(120 86 40 / 0.13);
+
+	/* Kairosoft Game Accents */
+	--kairo-amber: #f59e0b;
+	--kairo-amber-soft: #fef3c7;
+	--kairo-amber-deep: #b45309;
+	--kairo-amber-ink: #451a03;
+
+	--kairo-sky: #38bdf8;
+	--kairo-sky-soft: #e0f2fe;
+	--kairo-sky-deep: #0369a1;
+
+	--kairo-rose: #fb7185;
+	--kairo-rose-soft: #ffe4e6;
+	--kairo-rose-deep: #be123c;
+
+	--kairo-emerald: #34d399;
+	--kairo-emerald-soft: #d1fae5;
+	--kairo-emerald-deep: #047857;
+
+	--kairo-violet: #a78bfa;
+	--kairo-violet-soft: #ede9fe;
+	--kairo-violet-deep: #6d28d9;
+
+	--kairo-danger: #ef4444;
+	--kairo-danger-soft: #fee2e2;
+	--kairo-danger-deep: #b91c1c;
+
+	/* Platform Brand Colors (Light) */
+	--kairo-platform-android: #34a853;
+	--kairo-platform-ios: #3a3532;
+	--kairo-platform-mobile-jp: #c26d1f;
+	--kairo-platform-pc: #4b5d73;
+	--kairo-platform-ps4: #0055c4;
+	--kairo-platform-steam: #1f3a52;
+	--kairo-platform-switch: #e60012;
+	--kairo-platform-switch2: #e60012;
+	--kairo-platform-web: #0284c7;
+	--kairo-platform-xbox: #107c10;
+
+	/* Rounded Drawer Mobile Sheet Token Mapping */
+	--rounded-drawer-background: var(--kairo-canvas);
+	--rounded-drawer-surface: var(--kairo-paper);
+	--rounded-drawer-text: var(--kairo-ink);
+	--rounded-drawer-close-surface: var(--kairo-surface);
+	--rounded-drawer-accent: var(--kairo-amber);
+	--rounded-drawer-scrim-opacity: 0.34;
+	--rounded-drawer-z-index: 50;
+}
+
+:root.dark,
+:root[data-theme='dark'] {
+	color-scheme: dark;
+
+	/* Warm Cocoa Arcade Dark Palette */
+	--kairo-canvas: #1a1512;
+	--kairo-paper: #241e19;
+	--kairo-surface: #2e2620;
+	--kairo-surface-deep: #3a3028;
+	--kairo-ink: #f3eadc;
+	--kairo-ink-muted: #b1a18f;
+	--kairo-on-accent: #2c2119;
+	--kairo-border-hairline: #3d332a;
+	--kairo-border-soft: #57493c;
+	--kairo-border-accent: #c98a2e;
+	--kairo-highlight: rgb(255 245 230 / 0.14);
+	--kairo-bevel: #14100d;
+	--kairo-ledge: rgb(0 0 0 / 0.36);
+	--kairo-ledge-hover: rgb(245 158 11 / 0.28);
+	--kairo-ledge-btn: rgb(0 0 0 / 0.45);
+	--kairo-shadow: rgb(0 0 0 / 0.5);
+	--kairo-shadow-accent: rgb(245 158 11 / 0.34);
+	--kairo-backdrop: rgb(10 7 5 / 0.62);
+	--kairo-popup-ledge: rgb(0 0 0 / 0.32);
+	--kairo-popup-shadow: rgb(0 0 0 / 0.52);
+	--kairo-btn-border: rgb(255 244 228 / 0.14);
+	--kairo-btn-highlight: rgb(255 250 240 / 0.2);
+	--kairo-btn-press: rgb(0 0 0 / 0.28);
+	--kairo-well-inset: rgb(0 0 0 / 0.32);
+	--kairo-stripe: rgb(255 244 228 / 0.16);
+	--kairo-dither: rgb(255 244 228 / 0.07);
+	--kairo-dot-grid: rgb(243 234 220 / 0.08);
+
+	/* Kairosoft Game Accents (Dark) */
+	--kairo-amber: #f59e0b;
+	--kairo-amber-soft: #3b2a14;
+	--kairo-amber-deep: #fbbf24;
+	--kairo-amber-ink: #fde68a;
+
+	--kairo-sky: #38bdf8;
+	--kairo-sky-soft: #162d3d;
+	--kairo-sky-deep: #7dd3fc;
+
+	--kairo-rose: #fb7185;
+	--kairo-rose-soft: #3d1c24;
+	--kairo-rose-deep: #fda4af;
+
+	--kairo-emerald: #34d399;
+	--kairo-emerald-soft: #153329;
+	--kairo-emerald-deep: #6ee7b7;
+
+	--kairo-violet: #a78bfa;
+	--kairo-violet-soft: #2b2140;
+	--kairo-violet-deep: #c4b5fd;
+
+	--kairo-danger: #ef4444;
+	--kairo-danger-soft: #3d1a1a;
+	--kairo-danger-deep: #fca5a5;
+
+	/* Platform Brand Colors (Dark — crisp legibility on warm cocoa cards) */
+	--kairo-platform-android: #52d67a;
+	--kairo-platform-ios: #f3eadc;
+	--kairo-platform-mobile-jp: #f59e42;
+	--kairo-platform-pc: #9fb3c8;
+	--kairo-platform-ps4: #60a5fa;
+	--kairo-platform-steam: #7dd3fc;
+	--kairo-platform-switch: #ff525f;
+	--kairo-platform-switch2: #ff525f;
+	--kairo-platform-web: #38bdf8;
+	--kairo-platform-xbox: #38b838;
+
+	/* Rounded Drawer Dark Scrim */
+	--rounded-drawer-scrim-opacity: 0.58;
+}
+
+@layer components {
+	.rd-drawer-surface path {
+		stroke: var(--kairo-border-soft);
+		stroke-width: 1px;
+		vector-effect: non-scaling-stroke;
+	}
+
+	.rd-drawer-surface {
+		filter: drop-shadow(0 10px 28px var(--kairo-popup-shadow));
+	}
+}
+
+@theme inline {
+	--color-kairo-canvas: var(--kairo-canvas);
+	--color-kairo-paper: var(--kairo-paper);
+	--color-kairo-surface: var(--kairo-surface);
+	--color-kairo-surface-deep: var(--kairo-surface-deep);
+	--color-kairo-ink: var(--kairo-ink);
+	--color-kairo-ink-muted: var(--kairo-ink-muted);
+	--color-kairo-on-accent: var(--kairo-on-accent);
+	--color-kairo-border-hairline: var(--kairo-border-hairline);
+	--color-kairo-border-soft: var(--kairo-border-soft);
+	--color-kairo-border-accent: var(--kairo-border-accent);
+	--color-kairo-bevel: var(--kairo-bevel);
+	--color-kairo-backdrop: var(--kairo-backdrop);
+	--color-kairo-amber: var(--kairo-amber);
+	--color-kairo-amber-soft: var(--kairo-amber-soft);
+	--color-kairo-amber-deep: var(--kairo-amber-deep);
+	--color-kairo-amber-ink: var(--kairo-amber-ink);
+	--color-kairo-sky: var(--kairo-sky);
+	--color-kairo-sky-soft: var(--kairo-sky-soft);
+	--color-kairo-sky-deep: var(--kairo-sky-deep);
+	--color-kairo-rose: var(--kairo-rose);
+	--color-kairo-rose-soft: var(--kairo-rose-soft);
+	--color-kairo-rose-deep: var(--kairo-rose-deep);
+	--color-kairo-emerald: var(--kairo-emerald);
+	--color-kairo-emerald-soft: var(--kairo-emerald-soft);
+	--color-kairo-emerald-deep: var(--kairo-emerald-deep);
+	--color-kairo-violet: var(--kairo-violet);
+	--color-kairo-violet-soft: var(--kairo-violet-soft);
+	--color-kairo-violet-deep: var(--kairo-violet-deep);
+	--color-kairo-danger: var(--kairo-danger);
+	--color-kairo-danger-soft: var(--kairo-danger-soft);
+	--color-kairo-danger-deep: var(--kairo-danger-deep);
+
+	--font-pixel: 'Fusion Pixel 12px Proportional SC', 'Silkscreen', ui-monospace, monospace;
+	--font-pixel-en: 'Silkscreen', 'Fusion Pixel 12px Proportional SC', ui-monospace, monospace;
+	--ease-pixel: steps(2);
+}
+
+/* Subtle framed pixel container (avatars, empty icons, inline tiles) */
+@utility pixel-box {
+	border: 1px solid var(--kairo-border-hairline);
+	border-radius: 5px;
+}
+
+/* Calm default hardcover paper card with whisper 2px flat pixel bottom ledge */
+@utility pixel-window {
+	border: 1px solid var(--kairo-border-hairline);
+	border-radius: 6px;
+	box-shadow: 0 2px 0 0 var(--kairo-ledge);
+}
+
+@utility pixel-window-hover {
+	border: 1px solid var(--kairo-border-hairline);
+	border-radius: 6px;
+	box-shadow: 0 2px 0 0 var(--kairo-ledge);
+	transition:
+		border-color 120ms ease-out,
+		box-shadow 120ms ease-out,
+		transform 80ms steps(2);
+
+	&:hover {
+		border-color: var(--kairo-border-accent);
+		box-shadow: 0 3px 0 0 var(--kairo-ledge-hover);
+		transform: translateY(-1px);
+	}
+}
+
+/* Optional retro 2px stepped Kairosoft arcade window frame (opt-in emphasis) */
+@utility pixel-frame {
+	border-radius: 0;
+	box-shadow:
+		0 -2px 0 0 var(--kairo-ink),
+		0 2px 0 0 var(--kairo-ink),
+		-2px 0 0 0 var(--kairo-ink),
+		2px 0 0 0 var(--kairo-ink),
+		inset 2px 2px 0 0 var(--kairo-highlight),
+		inset -2px -2px 0 0 var(--kairo-bevel),
+		2px 4px 0 0 var(--kairo-shadow);
+}
+
+/* Floating modal / command / menu / popover frame */
+@utility pixel-popup {
+	border: 1px solid var(--kairo-border-soft);
+	border-radius: 8px;
+	box-shadow:
+		0 3px 0 0 var(--kairo-popup-ledge),
+		0 14px 32px -10px var(--kairo-popup-shadow);
+}
+
+/* Tactile beveled Kairosoft button with crisp steps(2) press drop */
+@utility pixel-btn {
+	border: 1px solid var(--kairo-btn-border);
+	border-radius: 5px;
+	box-shadow:
+		inset 0 1px 0 0 var(--kairo-btn-highlight),
+		0 2px 0 0 var(--kairo-ledge-btn);
+	transition:
+		transform 60ms steps(2),
+		box-shadow 60ms steps(2),
+		background-color 100ms ease-out,
+		border-color 100ms ease-out,
+		filter 60ms steps(2);
+
+	&:hover:not(:disabled) {
+		filter: brightness(1.02);
+	}
+
+	&:active:not(:disabled),
+	&[data-pressed]:not(:disabled) {
+		transform: translateY(1px);
+		box-shadow:
+			inset 0 1px 0 0 var(--kairo-btn-press),
+			0 1px 0 0 var(--kairo-ledge-btn);
+	}
+}
+
+/* Calm secondary / filter button surface */
+@utility pixel-btn-subtle {
+	border: 1px solid var(--kairo-border-hairline);
+	border-radius: 5px;
+	box-shadow: 0 1px 0 0 var(--kairo-ledge);
+	transition:
+		transform 60ms steps(2),
+		box-shadow 100ms ease-out,
+		border-color 100ms ease-out,
+		background-color 100ms ease-out,
+		color 100ms ease-out;
+
+	&:hover:not(:disabled) {
+		border-color: var(--kairo-border-accent);
+	}
+
+	&:active:not(:disabled),
+	&[data-pressed]:not(:disabled) {
+		transform: translateY(1px);
+		box-shadow: none;
+	}
+}
+
+/* Recessed input / progress track / slider well */
+@utility pixel-well {
+	border: 1px solid var(--kairo-border-hairline);
+	border-radius: 5px;
+	box-shadow: inset 0 1px 0 0 var(--kairo-well-inset);
+}
+
+/* Crisp subtle badge / kbd / tooltip chip */
+@utility pixel-chip-ink {
+	border: 1px solid var(--kairo-border-hairline);
+	border-radius: 4px;
+	box-shadow: 0 1px 0 0 var(--kairo-ledge);
+}
+
+/* Retro pixel segmented bar fill & dithered skeleton */
+@utility pixel-gauge-stripes {
+	background-image: repeating-linear-gradient(
+		90deg,
+		transparent 0,
+		transparent 6px,
+		var(--kairo-stripe) 6px,
+		var(--kairo-stripe) 8px
+	);
+}
+
+@utility pixel-dither {
+	background-image:
+		linear-gradient(45deg, var(--kairo-dither) 25%, transparent 25%),
+		linear-gradient(-45deg, var(--kairo-dither) 25%, transparent 25%),
+		linear-gradient(45deg, transparent 75%, var(--kairo-dither) 75%),
+		linear-gradient(-45deg, transparent 75%, var(--kairo-dither) 75%);
+	background-position:
+		0 0,
+		0 2px,
+		2px -2px,
+		-2px 0;
+	background-size: 4px 4px;
+}
+
+@utility pixel-art {
+	image-rendering: pixelated;
+	image-rendering: crisp-edges;
+}
+
+@utility pixel-dot-grid {
+	background-image: radial-gradient(var(--kairo-dot-grid) 1px, transparent 1px);
+	background-size: 18px 18px;
+}
+
+@keyframes kairo-pixel-blink {
+	0%,
+	100% {
+		opacity: 1;
+	}
+
+	50% {
+		opacity: 0.4;
+	}
+}
+
+@keyframes kairo-pixel-spin {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+@utility animate-kairo-blink {
+	animation: kairo-pixel-blink 1s steps(2) infinite;
+}
+
+@utility animate-kairo-spin {
+	animation: kairo-pixel-spin 0.8s steps(8) infinite;
+}
+
+@layer base {
+	* {
+		box-sizing: border-box;
+		-webkit-font-smoothing: antialiased;
+		-moz-osx-font-smoothing: grayscale;
+		text-rendering: optimizeLegibility;
+	}
+
+	/* Keep pixel fonts razor-sharp and weight-consistent across CJK + Latin */
+	:is(.font-pixel, .font-pixel-en) {
+		font-weight: 400;
+		font-synthesis: none;
+		-webkit-font-smoothing: none;
+		-moz-osx-font-smoothing: auto;
+	}
+
+	html {
+		scroll-behavior: smooth;
+	}
+
+	body {
+		background-color: var(--kairo-canvas);
+		color: var(--kairo-ink);
+		font-family:
+			'Hanken Grotesk',
+			-apple-system,
+			BlinkMacSystemFont,
+			'PingFang SC',
+			'Hiragino Sans GB',
+			'Noto Sans SC',
+			'Microsoft YaHei',
+			ui-sans-serif,
+			system-ui,
+			sans-serif;
+		font-size: 15px;
+		line-height: 1.5;
+	}
+
+	::selection {
+		background: var(--kairo-amber-soft);
+		color: var(--kairo-ink);
+	}
+
+	code {
+		border-radius: 4px;
+		background: var(--kairo-surface);
+		padding: 0.125rem 0.375rem;
+		font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Monaco, Consolas, monospace;
+		font-size: 0.85em;
+		color: var(--kairo-ink);
+	}
+}

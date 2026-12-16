@@ -1,0 +1,785 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "8-bit-farm",
+	"type": "competition",
+	"label": "牧场竞赛与胜利奖励",
+	"columns": {
+		"target": {
+			"label": "评审对象"
+		},
+		"criteria": {
+			"label": "评分项目"
+		},
+		"area": {
+			"label": "范围"
+		},
+		"rounds": {
+			"label": "轮数",
+			"suffix": "轮"
+		},
+		"reward": {
+			"label": "胜利奖励"
+		},
+		"thresholds": {
+			"label": "各轮评审下限（每项，从首轮到决赛）"
+		}
+	},
+	"items": [
+		{
+			"id": "competition-1",
+			"names": {
+				"zh-Hans": "设施竞赛",
+				"ja": "施設コンテスト",
+				"en": "Amenities",
+				"zh-Hant": "設施競賽"
+			},
+			"otherNames": [
+				{
+					"name": "设施赛",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"target": "设施",
+				"criteria": "魅力、景色",
+				"area": "全场",
+				"rounds": 8,
+				"reward": "所有设施收费+10；每轮优胜另获优胜锦旗",
+				"thresholds": "25 → 200 → 450 → 750 → 1,100 → 1,500 → 2,000 → 2,500"
+			},
+			"unlock": {
+				"zh-Hans": "新手教程"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/bokujou/09"
+		},
+		{
+			"id": "competition-2",
+			"names": {
+				"zh-Hans": "魅力竞赛",
+				"ja": "魅力コンテスト",
+				"en": "Farm Charm",
+				"zh-Hant": "魅力競賽"
+			},
+			"otherNames": [
+				{
+					"name": "魅力赛",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"target": "设施",
+				"criteria": "魅力",
+				"area": "指定区域",
+				"rounds": 8,
+				"reward": "所有设施魅力+1；每轮优胜另获优胜锦旗",
+				"thresholds": "31 → 102 → 226 → 140 → 308 → 526 → 786 → 1,267"
+			},
+			"unlock": {
+				"zh-Hans": "赢下设施竞赛首轮"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/bokujou/09"
+		},
+		{
+			"id": "competition-3",
+			"names": {
+				"zh-Hans": "景色竞赛",
+				"ja": "けしきコンテスト",
+				"en": "Scenic Views",
+				"zh-Hant": "景色競賽"
+			},
+			"otherNames": [
+				{
+					"name": "景色赛",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"target": "设施",
+				"criteria": "景色",
+				"area": "指定区域",
+				"rounds": 8,
+				"reward": "所有设施景色+1；每轮优胜另获优胜锦旗",
+				"thresholds": "31 → 102 → 226 → 140 → 308 → 526 → 786 → 1,267"
+			},
+			"unlock": {
+				"zh-Hans": "赢下魅力竞赛首轮"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/bokujou/09"
+		},
+		{
+			"id": "competition-4",
+			"names": {
+				"zh-Hans": "花卉竞赛",
+				"ja": "花コンテスト",
+				"en": "Flower Power",
+				"zh-Hant": "花卉競賽"
+			},
+			"otherNames": [
+				{
+					"name": "花卉赛",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"target": "花卉",
+				"criteria": "品质、色彩、香气、自然度",
+				"area": "全场",
+				"rounds": 8,
+				"reward": "花卉收费+10；每轮优胜另获优胜锦旗",
+				"thresholds": "65 → 450 → 1,350 → 3,900 → 10,350 → 16,050 → 23,050 → 31,250"
+			},
+			"unlock": {
+				"zh-Hans": "新手教程"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/bokujou/09"
+		},
+		{
+			"id": "competition-5",
+			"names": {
+				"zh-Hans": "蔬菜竞赛",
+				"ja": "野菜コンテスト",
+				"en": "Veggie Star",
+				"zh-Hant": "蔬菜競賽"
+			},
+			"otherNames": [
+				{
+					"name": "蔬菜赛",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"target": "蔬菜",
+				"criteria": "品质、色彩、香气、自然度",
+				"area": "全场",
+				"rounds": 8,
+				"reward": "蔬菜收费+10；每轮优胜另获优胜锦旗",
+				"thresholds": "125 → 450 → 1,350 → 3,900 → 10,350 → 16,050 → 23,050 → 31,250"
+			},
+			"unlock": {
+				"zh-Hans": "赢下花卉竞赛首轮"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/bokujou/09"
+		},
+		{
+			"id": "competition-6",
+			"names": {
+				"zh-Hans": "水果竞赛",
+				"ja": "果物コンテスト",
+				"en": "Fruit Hero",
+				"zh-Hant": "水果競賽"
+			},
+			"otherNames": [
+				{
+					"name": "水果赛",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"target": "水果",
+				"criteria": "品质、色彩、香气、自然度",
+				"area": "全场",
+				"rounds": 8,
+				"reward": "水果收费+10；每轮优胜另获优胜锦旗",
+				"thresholds": "125 → 450 → 1,350 → 3,900 → 10,350 → 16,050 → 23,050 → 31,250"
+			},
+			"unlock": {
+				"zh-Hans": "赢下花卉竞赛首轮"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/bokujou/09"
+		},
+		{
+			"id": "competition-7",
+			"names": {
+				"zh-Hans": "动物竞赛",
+				"ja": "動物コンテスト",
+				"en": "Super Ranch",
+				"zh-Hant": "動物競賽"
+			},
+			"otherNames": [
+				{
+					"name": "动物赛",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"target": "动物",
+				"criteria": "品质、色彩、香气、自然度",
+				"area": "全场",
+				"rounds": 8,
+				"reward": "动物收费+10；每轮优胜另获优胜锦旗",
+				"thresholds": "125 → 450 → 1,350 → 3,900 → 10,350 → 16,050 → 23,050 → 31,250"
+			},
+			"unlock": {
+				"zh-Hans": "赢下花卉竞赛首轮"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/bokujou/09"
+		},
+		{
+			"id": "competition-8",
+			"names": {
+				"zh-Hans": "品质竞赛",
+				"ja": "品質コンテスト",
+				"en": "Top Stuff",
+				"zh-Hant": "品質競賽"
+			},
+			"otherNames": [
+				{
+					"name": "品质赛",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"target": "作物与动物",
+				"criteria": "品质",
+				"area": "指定区域",
+				"rounds": 8,
+				"reward": "作物与动物的品质+1；每轮优胜另获优胜锦旗",
+				"thresholds": "325 → 850 → 2,285 → 1,955 → 4,900 → 10,210 → 18,935 → 32,330"
+			},
+			"unlock": {
+				"zh-Hans": "花卉竞赛、蔬菜竞赛、水果竞赛和动物竞赛均赢下首轮"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/bokujou/09"
+		},
+		{
+			"id": "competition-9",
+			"names": {
+				"zh-Hans": "色彩竞赛",
+				"ja": "色どりコンテスト",
+				"en": "Lookin' Good",
+				"zh-Hant": "色彩競賽"
+			},
+			"otherNames": [
+				{
+					"name": "色彩赛",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"target": "作物与动物",
+				"criteria": "色彩",
+				"area": "指定区域",
+				"rounds": 8,
+				"reward": "作物与动物的色彩+1；每轮优胜另获优胜锦旗",
+				"thresholds": "325 → 850 → 2,285 → 1,955 → 4,900 → 10,210 → 18,935 → 32,330"
+			},
+			"unlock": {
+				"zh-Hans": "花卉竞赛、蔬菜竞赛、水果竞赛和动物竞赛均赢下首轮"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/bokujou/09"
+		},
+		{
+			"id": "competition-10",
+			"names": {
+				"zh-Hans": "香味竞赛",
+				"ja": "香りコンテスト",
+				"en": "Farm Smells",
+				"zh-Hant": "香味競賽"
+			},
+			"otherNames": [
+				{
+					"name": "香气赛",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"target": "作物与动物",
+				"criteria": "香气",
+				"area": "指定区域",
+				"rounds": 8,
+				"reward": "作物与动物的香气+1；每轮优胜另获优胜锦旗",
+				"thresholds": "325 → 850 → 2,285 → 1,955 → 4,900 → 10,210 → 18,935 → 32,330"
+			},
+			"unlock": {
+				"zh-Hans": "品质竞赛和色彩竞赛均赢下首轮"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/bokujou/09"
+		},
+		{
+			"id": "competition-11",
+			"names": {
+				"zh-Hans": "自然竞赛",
+				"ja": "しぜんコンテスト",
+				"en": "Naturally",
+				"zh-Hant": "自然競賽"
+			},
+			"otherNames": [
+				{
+					"name": "自然度赛",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"target": "作物与动物",
+				"criteria": "自然度",
+				"area": "指定区域",
+				"rounds": 8,
+				"reward": "作物与动物的自然度+1；每轮优胜另获优胜锦旗",
+				"thresholds": "325 → 850 → 2,285 → 1,955 → 4,900 → 10,210 → 18,935 → 32,330"
+			},
+			"unlock": {
+				"zh-Hans": "品质竞赛和色彩竞赛均赢下首轮"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/bokujou/09"
+		},
+		{
+			"id": "competition-12",
+			"names": {
+				"zh-Hans": "春季花卉竞赛",
+				"ja": "春の花コンテスト",
+				"en": "Spring Flowers",
+				"zh-Hant": "春季花卉競賽"
+			},
+			"otherNames": [
+				{
+					"name": "春季花卉赛",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"target": "春季应季花卉",
+				"criteria": "品质、色彩、香气、自然度",
+				"area": "全场",
+				"rounds": 4,
+				"reward": "每胜一场，评审对象的四项属性中仅一项+1（依次为品质+1、色彩+1、香味+1、自然+1）；每轮优胜另获优胜锦旗",
+				"thresholds": "1,125 → 6,900 → 15,367 → 20,834"
+			},
+			"unlock": {
+				"zh-Hans": "赢下花卉竞赛第3、5、6轮，分别开放首轮、第2轮和半决赛"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/bokujou/09"
+		},
+		{
+			"id": "competition-13",
+			"names": {
+				"zh-Hans": "夏季花卉竞赛",
+				"ja": "夏の花コンテスト",
+				"en": "Summer Flowers",
+				"zh-Hant": "夏季花卉競賽"
+			},
+			"otherNames": [
+				{
+					"name": "夏季花卉赛",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"target": "夏季应季花卉",
+				"criteria": "品质、色彩、香气、自然度",
+				"area": "全场",
+				"rounds": 4,
+				"reward": "每胜一场，评审对象的四项属性中仅一项+1（依次为品质+1、色彩+1、香味+1、自然+1）；每轮优胜另获优胜锦旗",
+				"thresholds": "1,125 → 6,900 → 15,367 → 20,834"
+			},
+			"unlock": {
+				"zh-Hans": "赢下花卉竞赛第3、5、6轮，分别开放首轮、第2轮和半决赛"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/bokujou/09"
+		},
+		{
+			"id": "competition-14",
+			"names": {
+				"zh-Hans": "秋季花卉竞赛",
+				"ja": "秋の花コンテスト",
+				"en": "Fall Flowers",
+				"zh-Hant": "秋季花卉競賽"
+			},
+			"otherNames": [
+				{
+					"name": "秋季花卉赛",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"target": "秋季应季花卉",
+				"criteria": "品质、色彩、香气、自然度",
+				"area": "全场",
+				"rounds": 4,
+				"reward": "每胜一场，评审对象的四项属性中仅一项+1（依次为品质+1、色彩+1、香味+1、自然+1）；每轮优胜另获优胜锦旗",
+				"thresholds": "1,125 → 6,900 → 15,367 → 20,834"
+			},
+			"unlock": {
+				"zh-Hans": "赢下花卉竞赛第3、5、6轮，分别开放首轮、第2轮和半决赛"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/bokujou/09"
+		},
+		{
+			"id": "competition-15",
+			"names": {
+				"zh-Hans": "冬季花卉竞赛",
+				"ja": "冬の花コンテスト",
+				"en": "Winter Flowers",
+				"zh-Hant": "冬季花卉競賽"
+			},
+			"otherNames": [
+				{
+					"name": "冬季花卉赛",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"target": "冬季应季花卉",
+				"criteria": "品质、色彩、香气、自然度",
+				"area": "全场",
+				"rounds": 4,
+				"reward": "每胜一场，评审对象的四项属性中仅一项+1（依次为品质+1、色彩+1、香味+1、自然+1）；每轮优胜另获优胜锦旗",
+				"thresholds": "1,125 → 6,900 → 15,367 → 20,834"
+			},
+			"unlock": {
+				"zh-Hans": "赢下花卉竞赛第3、5、6轮，分别开放首轮、第2轮和半决赛"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/bokujou/09"
+		},
+		{
+			"id": "competition-16",
+			"names": {
+				"zh-Hans": "春季蔬菜竞赛",
+				"ja": "春の野菜コンテスト",
+				"en": "Spring Veggies",
+				"zh-Hant": "春季蔬菜競賽"
+			},
+			"otherNames": [
+				{
+					"name": "春季蔬菜赛",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"target": "春季应季蔬菜",
+				"criteria": "品质、色彩、香气、自然度",
+				"area": "全场",
+				"rounds": 4,
+				"reward": "每胜一场，评审对象的四项属性中仅一项+1（依次为品质+1、色彩+1、香味+1、自然+1）；每轮优胜另获优胜锦旗",
+				"thresholds": "1,125 → 6,900 → 15,367 → 20,834"
+			},
+			"unlock": {
+				"zh-Hans": "赢下蔬菜竞赛第3、5、6轮，分别开放首轮、第2轮和半决赛"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/bokujou/09"
+		},
+		{
+			"id": "competition-17",
+			"names": {
+				"zh-Hans": "夏季蔬菜竞赛",
+				"ja": "夏の野菜コンテスト",
+				"en": "Summer Veggies",
+				"zh-Hant": "夏季蔬菜競賽"
+			},
+			"otherNames": [
+				{
+					"name": "夏季蔬菜赛",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"target": "夏季应季蔬菜",
+				"criteria": "品质、色彩、香气、自然度",
+				"area": "全场",
+				"rounds": 4,
+				"reward": "每胜一场，评审对象的四项属性中仅一项+1（依次为品质+1、色彩+1、香味+1、自然+1）；每轮优胜另获优胜锦旗",
+				"thresholds": "1,125 → 6,900 → 15,367 → 20,834"
+			},
+			"unlock": {
+				"zh-Hans": "赢下蔬菜竞赛第3、5、6轮，分别开放首轮、第2轮和半决赛"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/bokujou/09"
+		},
+		{
+			"id": "competition-18",
+			"names": {
+				"zh-Hans": "秋季蔬菜竞赛",
+				"ja": "秋の野菜コンテスト",
+				"en": "Fall Veggies",
+				"zh-Hant": "秋季蔬菜競賽"
+			},
+			"otherNames": [
+				{
+					"name": "秋季蔬菜赛",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"target": "秋季应季蔬菜",
+				"criteria": "品质、色彩、香气、自然度",
+				"area": "全场",
+				"rounds": 4,
+				"reward": "每胜一场，评审对象的四项属性中仅一项+1（依次为品质+1、色彩+1、香味+1、自然+1）；每轮优胜另获优胜锦旗",
+				"thresholds": "1,125 → 6,900 → 15,367 → 20,834"
+			},
+			"unlock": {
+				"zh-Hans": "赢下蔬菜竞赛第3、5、6轮，分别开放首轮、第2轮和半决赛"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/bokujou/09"
+		},
+		{
+			"id": "competition-19",
+			"names": {
+				"zh-Hans": "冬季蔬菜竞赛",
+				"ja": "冬の野菜コンテスト",
+				"en": "Winter Veggies",
+				"zh-Hant": "冬季蔬菜競賽"
+			},
+			"otherNames": [
+				{
+					"name": "冬季蔬菜赛",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"target": "冬季应季蔬菜",
+				"criteria": "品质、色彩、香气、自然度",
+				"area": "全场",
+				"rounds": 4,
+				"reward": "每胜一场，评审对象的四项属性中仅一项+1（依次为品质+1、色彩+1、香味+1、自然+1）；每轮优胜另获优胜锦旗",
+				"thresholds": "1,125 → 6,900 → 15,367 → 20,834"
+			},
+			"unlock": {
+				"zh-Hans": "赢下蔬菜竞赛第3、5、6轮，分别开放首轮、第2轮和半决赛"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/bokujou/09"
+		},
+		{
+			"id": "competition-20",
+			"names": {
+				"zh-Hans": "春季水果竞赛",
+				"ja": "春の果物コンテスト",
+				"en": "Spring Fruit",
+				"zh-Hant": "春季水果競賽"
+			},
+			"otherNames": [
+				{
+					"name": "春季水果赛",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"target": "春季应季水果",
+				"criteria": "品质、色彩、香气、自然度",
+				"area": "全场",
+				"rounds": 4,
+				"reward": "每胜一场，评审对象的四项属性中仅一项+1（依次为品质+1、色彩+1、香味+1、自然+1）；每轮优胜另获优胜锦旗",
+				"thresholds": "1,125 → 6,900 → 15,367 → 20,834"
+			},
+			"unlock": {
+				"zh-Hans": "赢下水果竞赛第3、5、6轮，分别开放首轮、第2轮和半决赛"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/bokujou/09"
+		},
+		{
+			"id": "competition-21",
+			"names": {
+				"zh-Hans": "夏季水果竞赛",
+				"ja": "夏の果物コンテスト",
+				"en": "Summer Fruit",
+				"zh-Hant": "夏季水果競賽"
+			},
+			"otherNames": [
+				{
+					"name": "夏季水果赛",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"target": "夏季应季水果",
+				"criteria": "品质、色彩、香气、自然度",
+				"area": "全场",
+				"rounds": 4,
+				"reward": "每胜一场，评审对象的四项属性中仅一项+1（依次为品质+1、色彩+1、香味+1、自然+1）；每轮优胜另获优胜锦旗",
+				"thresholds": "1,125 → 6,900 → 15,367 → 20,834"
+			},
+			"unlock": {
+				"zh-Hans": "赢下水果竞赛第3、5、6轮，分别开放首轮、第2轮和半决赛"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/bokujou/09"
+		},
+		{
+			"id": "competition-22",
+			"names": {
+				"zh-Hans": "秋季水果竞赛",
+				"ja": "秋の果物コンテスト",
+				"en": "Fall Fruit",
+				"zh-Hant": "秋季水果競賽"
+			},
+			"otherNames": [
+				{
+					"name": "秋季水果赛",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"target": "秋季应季水果",
+				"criteria": "品质、色彩、香气、自然度",
+				"area": "全场",
+				"rounds": 4,
+				"reward": "每胜一场，评审对象的四项属性中仅一项+1（依次为品质+1、色彩+1、香味+1、自然+1）；每轮优胜另获优胜锦旗",
+				"thresholds": "1,125 → 6,900 → 15,367 → 20,834"
+			},
+			"unlock": {
+				"zh-Hans": "赢下水果竞赛第3、5、6轮，分别开放首轮、第2轮和半决赛"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/bokujou/09"
+		},
+		{
+			"id": "competition-23",
+			"names": {
+				"zh-Hans": "冬季水果竞赛",
+				"ja": "冬の果物コンテスト",
+				"en": "Winter Fruit",
+				"zh-Hant": "冬季水果競賽"
+			},
+			"otherNames": [
+				{
+					"name": "冬季水果赛",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"target": "冬季应季水果",
+				"criteria": "品质、色彩、香气、自然度",
+				"area": "全场",
+				"rounds": 4,
+				"reward": "每胜一场，评审对象的四项属性中仅一项+1（依次为品质+1、色彩+1、香味+1、自然+1）；每轮优胜另获优胜锦旗",
+				"thresholds": "1,125 → 6,900 → 15,367 → 20,834"
+			},
+			"unlock": {
+				"zh-Hans": "赢下水果竞赛第3、5、6轮，分别开放首轮、第2轮和半决赛"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/bokujou/09"
+		},
+		{
+			"id": "competition-24",
+			"names": {
+				"zh-Hans": "春季动物竞赛",
+				"ja": "春の動物コンテスト",
+				"en": "Spring Ranch",
+				"zh-Hant": "春季動物競賽"
+			},
+			"otherNames": [
+				{
+					"name": "春季动物赛",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"target": "春季应季动物",
+				"criteria": "品质、色彩、香气、自然度",
+				"area": "全场",
+				"rounds": 4,
+				"reward": "每胜一场，评审对象的四项属性中仅一项+1（依次为品质+1、色彩+1、香味+1、自然+1）；每轮优胜另获优胜锦旗",
+				"thresholds": "1,125 → 6,900 → 15,367 → 20,834"
+			},
+			"unlock": {
+				"zh-Hans": "赢下动物竞赛第3、5、6轮，分别开放首轮、第2轮和半决赛"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/bokujou/09"
+		},
+		{
+			"id": "competition-25",
+			"names": {
+				"zh-Hans": "夏季动物竞赛",
+				"ja": "夏の動物コンテスト",
+				"en": "Summer Ranch",
+				"zh-Hant": "夏季動物競賽"
+			},
+			"otherNames": [
+				{
+					"name": "夏季动物赛",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"target": "夏季应季动物",
+				"criteria": "品质、色彩、香气、自然度",
+				"area": "全场",
+				"rounds": 4,
+				"reward": "每胜一场，评审对象的四项属性中仅一项+1（依次为品质+1、色彩+1、香味+1、自然+1）；每轮优胜另获优胜锦旗",
+				"thresholds": "1,125 → 6,900 → 15,367 → 20,834"
+			},
+			"unlock": {
+				"zh-Hans": "赢下动物竞赛第3、5、6轮，分别开放首轮、第2轮和半决赛"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/bokujou/09"
+		},
+		{
+			"id": "competition-26",
+			"names": {
+				"zh-Hans": "秋季动物竞赛",
+				"ja": "秋の動物コンテスト",
+				"en": "Fall Ranch",
+				"zh-Hant": "秋季動物競賽"
+			},
+			"otherNames": [
+				{
+					"name": "秋季动物赛",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"target": "秋季应季动物",
+				"criteria": "品质、色彩、香气、自然度",
+				"area": "全场",
+				"rounds": 4,
+				"reward": "每胜一场，评审对象的四项属性中仅一项+1（依次为品质+1、色彩+1、香味+1、自然+1）；每轮优胜另获优胜锦旗",
+				"thresholds": "1,125 → 6,900 → 15,367 → 20,834"
+			},
+			"unlock": {
+				"zh-Hans": "赢下动物竞赛第3、5、6轮，分别开放首轮、第2轮和半决赛"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/bokujou/09"
+		},
+		{
+			"id": "competition-27",
+			"names": {
+				"zh-Hans": "冬季动物竞赛",
+				"ja": "冬の動物コンテスト",
+				"en": "Winter Ranch",
+				"zh-Hant": "冬季動物競賽"
+			},
+			"otherNames": [
+				{
+					"name": "冬季动物赛",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"target": "冬季应季动物",
+				"criteria": "品质、色彩、香气、自然度",
+				"area": "全场",
+				"rounds": 4,
+				"reward": "每胜一场，评审对象的四项属性中仅一项+1（依次为品质+1、色彩+1、香味+1、自然+1）；每轮优胜另获优胜锦旗",
+				"thresholds": "1,125 → 6,900 → 15,367 → 20,834"
+			},
+			"unlock": {
+				"zh-Hans": "赢下动物竞赛第3、5、6轮，分别开放首轮、第2轮和半决赛"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/bokujou/09"
+		}
+	]
+}

@@ -1,0 +1,3947 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "wild-park-manager",
+	"type": "facility",
+	"label": "公园设施与解锁条件",
+	"columns": {
+		"size": {
+			"label": "占地"
+		},
+		"nature": {
+			"label": "自然"
+		},
+		"comfort": {
+			"label": "舒适"
+		},
+		"sport": {
+			"label": "运动"
+		},
+		"play": {
+			"label": "娱乐"
+		},
+		"ticket": {
+			"label": "门票"
+		},
+		"maintenance": {
+			"label": "每月维护费"
+		},
+		"popularity": {
+			"label": "人气"
+		},
+		"training": {
+			"label": "训练"
+		},
+		"drops": {
+			"label": "掉落与拆除回收"
+		}
+	},
+	"items": [
+		{
+			"id": "facility-c0",
+			"names": {
+				"zh-Hans": "长椅",
+				"zh-Hant": "長椅"
+			},
+			"category": "设备",
+			"description": {
+				"zh-Hans": "坐起来很舒服的木椅"
+			},
+			"stats": {
+				"size": "1×1",
+				"nature": "0 → 30",
+				"comfort": "5 → 215",
+				"sport": "0 → 30",
+				"play": "2 → 206",
+				"ticket": 10,
+				"maintenance": 30,
+				"popularity": 12,
+				"training": "自然 +6",
+				"drops": "掉落物 沙子 (1) 小花 (10) · 移除时留下 木材 ×1"
+			},
+			"unlock": {
+				"zh-Hans": "从新游戏开始时就显示；开局时拥有1"
+			},
+			"note": "箭头表示从1级到最高等级的变化。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 1 行（编号 0）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据item.txt 第 36 行（编号 35）、item.txt 第 26 行（编号 25）、item.txt 第 5 行（编号 4）"
+		},
+		{
+			"id": "facility-c1",
+			"names": {
+				"zh-Hans": "花坛",
+				"zh-Hant": "花壇"
+			},
+			"category": "环境",
+			"description": {
+				"zh-Hans": "可以种上各种颜色的花"
+			},
+			"stats": {
+				"size": "1×1",
+				"nature": "3 → 209",
+				"comfort": "1 → 203",
+				"sport": "0 → 30",
+				"play": "0 → 30",
+				"ticket": 5,
+				"maintenance": 20,
+				"popularity": 7,
+				"drops": "移除时留下 小花 ×1"
+			},
+			"unlock": {
+				"zh-Hans": "从新游戏开始时就显示；开局时拥有3；解锁条件：4,060 G和小花 x 2"
+			},
+			"note": "箭头表示从1级到最高等级的变化。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 2 行（编号 1）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据item.txt 第 26 行（编号 25）"
+		},
+		{
+			"id": "facility-c2",
+			"names": {
+				"zh-Hans": "树",
+				"zh-Hant": "樹"
+			},
+			"description": {
+				"zh-Hans": "能让景观变得更好的树"
+			},
+			"stats": {
+				"size": "1×1",
+				"nature": "2 → 24",
+				"comfort": "1 → 12",
+				"sport": 0,
+				"play": 0,
+				"maintenance": 20,
+				"popularity": 5
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 3 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c3",
+			"names": {
+				"zh-Hans": "树苗",
+				"zh-Hant": "樹苗"
+			},
+			"description": {
+				"zh-Hans": "某种植物的树苗"
+			},
+			"stats": {
+				"size": "1×1",
+				"nature": "1 → 12",
+				"comfort": 0,
+				"sport": 0,
+				"play": 0,
+				"maintenance": 10,
+				"popularity": 2
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 4 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c4",
+			"names": {
+				"zh-Hans": "桥",
+				"zh-Hant": "橋"
+			},
+			"description": {
+				"zh-Hans": "要从中间过去"
+			},
+			"stats": {
+				"size": "3×3",
+				"nature": 0,
+				"comfort": 0,
+				"sport": 0,
+				"play": 0,
+				"popularity": 1
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 5 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c5",
+			"names": {
+				"zh-Hans": "路灯",
+				"zh-Hant": "路燈"
+			},
+			"description": {
+				"zh-Hans": "照亮公园的灯"
+			},
+			"stats": {
+				"size": "1×1",
+				"nature": "0 → 30",
+				"comfort": "3 → 209",
+				"sport": "0 → 30",
+				"play": "1 → 203",
+				"ticket": 10,
+				"maintenance": 20,
+				"popularity": 3
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 6 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c6",
+			"names": {
+				"zh-Hans": "单杠",
+				"zh-Hant": "單杠"
+			},
+			"description": {
+				"zh-Hans": "可以尝试各种技巧"
+			},
+			"stats": {
+				"size": "1×2",
+				"nature": "0 → 30",
+				"comfort": "0 → 30",
+				"sport": "5 → 215",
+				"play": "2 → 206",
+				"ticket": 20,
+				"maintenance": 230,
+				"popularity": 8,
+				"training": "运动 +8"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 7 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c7",
+			"names": {
+				"zh-Hans": "饮水池",
+				"zh-Hant": "飲水池"
+			},
+			"category": "设备",
+			"description": {
+				"zh-Hans": "有新鲜饮用水涌出的饮水池"
+			},
+			"stats": {
+				"size": "1×1",
+				"nature": "0 → 30",
+				"comfort": "6 → 218",
+				"sport": "0 → 30",
+				"play": "14 → 242",
+				"ticket": 20,
+				"maintenance": 50,
+				"popularity": 7,
+				"training": "自然 +4",
+				"drops": "掉落物 沙子 (1) 小花 (10) · 移除时留下 透明的水 ×1"
+			},
+			"unlock": {
+				"zh-Hans": "从新游戏开始时就显示；开局时拥有1；解锁条件：12,620 G和透明的水 x 2和柏油 x 1"
+			},
+			"note": "箭头表示从1级到最高等级的变化。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 8 行（编号 7）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据item.txt 第 36 行（编号 35）、item.txt 第 26 行（编号 25）、item.txt 第 40 行（编号 39）、item.txt 第 7 行（编号 6）"
+		},
+		{
+			"id": "facility-c8",
+			"names": {
+				"zh-Hans": "垃圾箱",
+				"zh-Hant": "垃圾箱"
+			},
+			"category": "设备",
+			"description": {
+				"zh-Hans": "把垃圾扔掉，维护环境"
+			},
+			"stats": {
+				"size": "1×1",
+				"nature": "0 → 30",
+				"comfort": "5 → 215",
+				"sport": "0 → 30",
+				"play": "0 → 30",
+				"ticket": 10,
+				"maintenance": 10,
+				"popularity": 5,
+				"training": "自然 +3",
+				"drops": "掉落物 沙子 (1) 小花 (10) · 移除时留下 破烂 ×1"
+			},
+			"unlock": {
+				"zh-Hans": "从新游戏开始时就显示；开局时拥有1"
+			},
+			"note": "箭头表示从1级到最高等级的变化。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 9 行（编号 8）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据item.txt 第 36 行（编号 35）、item.txt 第 26 行（编号 25）、item.txt 第 8 行（编号 7）"
+		},
+		{
+			"id": "facility-c9",
+			"names": {
+				"zh-Hans": "自动贩卖机",
+				"zh-Hant": "自動販賣機"
+			},
+			"description": {
+				"zh-Hans": "出售各种果汁"
+			},
+			"stats": {
+				"size": "1×1",
+				"nature": "0 → 30",
+				"comfort": "6 → 218",
+				"sport": "0 → 30",
+				"play": "3 → 209",
+				"ticket": 20,
+				"maintenance": 200,
+				"popularity": 21
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 10 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c10",
+			"names": {
+				"zh-Hans": "看板",
+				"zh-Hant": "看板"
+			},
+			"category": "设备",
+			"description": {
+				"zh-Hans": "让游客对公园更了解的看板"
+			},
+			"stats": {
+				"size": "1×1",
+				"nature": "0 → 30",
+				"comfort": "3 → 209",
+				"sport": "0 → 30",
+				"play": "1 → 203",
+				"ticket": 10,
+				"maintenance": 10,
+				"popularity": 9,
+				"training": "自然 +2",
+				"drops": "掉落物 沙子 (1) 银匕首 (10) · 移除时留下 木材 ×1"
+			},
+			"unlock": {
+				"zh-Hans": "从新游戏开始时就显示；开局时拥有1"
+			},
+			"note": "箭头表示从1级到最高等级的变化。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 11 行（编号 10）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据item.txt 第 36 行（编号 35）、item.txt 第 16 行（编号 15）、item.txt 第 5 行（编号 4）"
+		},
+		{
+			"id": "facility-c11",
+			"names": {
+				"zh-Hans": "野鸟观察小屋",
+				"zh-Hant": "野鳥觀察小屋"
+			},
+			"description": {
+				"zh-Hans": "观察野鸟的小屋"
+			},
+			"stats": {
+				"size": "2×2",
+				"nature": "15 → 245",
+				"comfort": "0 → 30",
+				"sport": "0 → 30",
+				"play": "15 → 245",
+				"ticket": 30,
+				"maintenance": 180,
+				"popularity": 16,
+				"training": "自然 +10"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 12 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c12",
+			"names": {
+				"zh-Hans": "烤肉广场",
+				"zh-Hant": "烤肉廣場"
+			},
+			"stats": {
+				"size": "3×3",
+				"nature": 0,
+				"comfort": "23 → 276",
+				"sport": 0,
+				"play": "60 → 720",
+				"maintenance": 830,
+				"popularity": 20,
+				"training": "运动 +10"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 13 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c13",
+			"names": {
+				"zh-Hans": "图腾柱",
+				"zh-Hant": "圖騰柱"
+			},
+			"description": {
+				"zh-Hans": "柱子上画着好玩的脸，攀爬用的游乐设备"
+			},
+			"stats": {
+				"size": "1×1",
+				"nature": "0 → 30",
+				"comfort": "0 → 30",
+				"sport": "35 → 305",
+				"play": "0 → 30",
+				"ticket": 40,
+				"maintenance": 1500,
+				"popularity": 28,
+				"training": "运动 +15"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 14 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c14",
+			"names": {
+				"zh-Hans": "喷泉",
+				"zh-Hant": "噴泉"
+			},
+			"category": "设备",
+			"description": {
+				"zh-Hans": "静静地喷着干净漂亮的水"
+			},
+			"stats": {
+				"size": "1×1",
+				"nature": "0 → 30",
+				"comfort": "4 → 212",
+				"sport": "0 → 30",
+				"play": "20 → 260",
+				"ticket": 20,
+				"maintenance": 120,
+				"popularity": 16,
+				"drops": "移除时留下 透明的水 ×1"
+			},
+			"unlock": {
+				"zh-Hans": "从新游戏开始时就显示；开局时拥有1；解锁条件：14,140 G和透明的水 x 2和柏油 x 2"
+			},
+			"note": "箭头表示从1级到最高等级的变化。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 15 行（编号 14）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据item.txt 第 40 行（编号 39）、item.txt 第 7 行（编号 6）"
+		},
+		{
+			"id": "facility-c15",
+			"names": {
+				"zh-Hans": "入口",
+				"zh-Hant": "入口"
+			},
+			"description": {
+				"zh-Hans": "这是入口"
+			},
+			"stats": {
+				"size": "1×2",
+				"nature": 0,
+				"comfort": 0,
+				"sport": 0,
+				"play": 0,
+				"popularity": 0
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 16 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c16",
+			"names": {
+				"zh-Hans": "入口（编号16）",
+				"zh-Hant": "入口"
+			},
+			"description": {
+				"zh-Hans": "这是入口"
+			},
+			"stats": {
+				"size": "1×2",
+				"nature": 0,
+				"comfort": 0,
+				"sport": 0,
+				"play": 0,
+				"popularity": 0
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 17 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c17",
+			"names": {
+				"zh-Hans": "施工中",
+				"zh-Hant": "施工中"
+			},
+			"description": {
+				"zh-Hans": "危险！闲人勿进"
+			},
+			"stats": {
+				"size": "1×1",
+				"nature": 0,
+				"comfort": 0,
+				"sport": 0,
+				"play": 0,
+				"popularity": 0
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 18 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c18",
+			"names": {
+				"zh-Hans": "入口的门",
+				"zh-Hant": "入口的門"
+			},
+			"description": {
+				"zh-Hans": "欢迎！"
+			},
+			"stats": {
+				"size": "1×2",
+				"nature": 0,
+				"comfort": 0,
+				"sport": 0,
+				"play": "24 → 288",
+				"maintenance": 120,
+				"popularity": 0
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 19 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c19",
+			"names": {
+				"zh-Hans": "栅栏",
+				"zh-Hant": "柵欄"
+			},
+			"description": {
+				"zh-Hans": "栅栏，不能跨越"
+			},
+			"stats": {
+				"size": "1×1",
+				"nature": 0,
+				"comfort": 0,
+				"sport": 0,
+				"play": 0,
+				"popularity": 0
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 20 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c20",
+			"names": {
+				"zh-Hans": "入口（编号20）",
+				"zh-Hant": "入口"
+			},
+			"description": {
+				"zh-Hans": "这是入口"
+			},
+			"stats": {
+				"size": "1×8",
+				"nature": 0,
+				"comfort": 0,
+				"sport": 0,
+				"play": 0,
+				"popularity": 0
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 21 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c21",
+			"names": {
+				"zh-Hans": "竹笋",
+				"zh-Hant": "竹筍"
+			},
+			"stats": {
+				"size": "2×2",
+				"nature": 0,
+				"comfort": 0,
+				"sport": 0,
+				"play": 0,
+				"popularity": 10
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 22 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c22",
+			"names": {
+				"zh-Hans": "竿子",
+				"zh-Hant": "竿子"
+			},
+			"description": {
+				"zh-Hans": "车辆禁止进入"
+			},
+			"stats": {
+				"size": "1×1",
+				"nature": 0,
+				"comfort": 0,
+				"sport": 0,
+				"play": 0,
+				"popularity": 0
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 23 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c23",
+			"names": {
+				"zh-Hans": "岩石",
+				"zh-Hant": "岩石",
+				"ja": "岩",
+				"en": "Hawke"
+			},
+			"description": {
+				"zh-Hans": "有风情的岩石"
+			},
+			"stats": {
+				"size": "1×1",
+				"nature": "4 → 212",
+				"comfort": "0 → 30",
+				"sport": "0 → 30",
+				"play": "4 → 212",
+				"ticket": 10,
+				"maintenance": 40,
+				"popularity": 0
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 24 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c24",
+			"names": {
+				"zh-Hans": "松树",
+				"zh-Hant": "松樹"
+			},
+			"description": {
+				"zh-Hans": "种植在步行道上能大幅提升入场费"
+			},
+			"stats": {
+				"size": "1×1",
+				"nature": "6 → 218",
+				"comfort": "0 → 30",
+				"sport": "0 → 30",
+				"play": "0 → 30",
+				"ticket": 2,
+				"maintenance": 30,
+				"popularity": 21
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 25 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c25",
+			"names": {
+				"zh-Hans": "植木",
+				"zh-Hant": "植木"
+			},
+			"category": "环境",
+			"description": {
+				"zh-Hans": "修剪成方形的园艺所要用的树"
+			},
+			"stats": {
+				"size": "1×1",
+				"nature": "3 → 209",
+				"comfort": "2 → 206",
+				"sport": "0 → 30",
+				"play": "0 → 30",
+				"ticket": 5,
+				"maintenance": 30,
+				"popularity": 8,
+				"drops": "移除时留下 小花 ×1"
+			},
+			"unlock": {
+				"zh-Hans": "从新游戏开始时就显示；开局时拥有3；解锁条件：4,460 G和木材 x 3"
+			},
+			"note": "箭头表示从1级到最高等级的变化。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 26 行（编号 25）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据item.txt 第 26 行（编号 25）、item.txt 第 5 行（编号 4）"
+		},
+		{
+			"id": "facility-c26",
+			"names": {
+				"zh-Hans": "枯树",
+				"zh-Hant": "枯樹"
+			},
+			"description": {
+				"zh-Hans": "枯了也很有风情的树"
+			},
+			"stats": {
+				"size": "1×1",
+				"nature": "6 → 72",
+				"comfort": 0,
+				"sport": 0,
+				"play": 0,
+				"maintenance": 30,
+				"popularity": 2
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 27 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c27",
+			"names": {
+				"zh-Hans": "雪枯树",
+				"zh-Hant": "雪枯樹"
+			},
+			"description": {
+				"zh-Hans": "枯了也很有风情的树"
+			},
+			"stats": {
+				"size": "2×2",
+				"nature": "6 → 72",
+				"comfort": 0,
+				"sport": 0,
+				"play": 0,
+				"maintenance": 30,
+				"popularity": 2
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 28 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c28",
+			"names": {
+				"zh-Hans": "莲花",
+				"zh-Hant": "蓮花"
+			},
+			"stats": {
+				"size": "1×1",
+				"nature": 0,
+				"comfort": 0,
+				"sport": 0,
+				"play": 0,
+				"popularity": 7
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 29 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c29",
+			"names": {
+				"zh-Hans": "艺术系植木",
+				"zh-Hant": "藝術系植木"
+			},
+			"description": {
+				"zh-Hans": "倾注了植木师父之魂的植木"
+			},
+			"stats": {
+				"size": "1×1",
+				"nature": "20 → 260",
+				"comfort": "0 → 30",
+				"sport": "0 → 30",
+				"play": "5 → 215",
+				"ticket": 30,
+				"maintenance": 130,
+				"popularity": 15
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 30 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c30",
+			"names": {
+				"zh-Hans": "废轮胎",
+				"zh-Hant": "廢輪胎"
+			},
+			"category": "设备",
+			"description": {
+				"zh-Hans": "加工成可以坐着休息的轮胎"
+			},
+			"stats": {
+				"size": "1×1",
+				"nature": "0 → 30",
+				"comfort": "0 → 30",
+				"sport": "2 → 206",
+				"play": "2 → 206",
+				"ticket": 5,
+				"maintenance": 10,
+				"popularity": 7,
+				"training": "自然 +2",
+				"drops": "掉落物 沙子 (1) 银匕首 (10) · 移除时留下 破烂 ×1"
+			},
+			"unlock": {
+				"zh-Hans": "从新游戏开始时就显示；开局时拥有1"
+			},
+			"note": "箭头表示从1级到最高等级的变化。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 31 行（编号 30）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据item.txt 第 36 行（编号 35）、item.txt 第 16 行（编号 15）、item.txt 第 8 行（编号 7）"
+		},
+		{
+			"id": "facility-c31",
+			"names": {
+				"zh-Hans": "霸王花",
+				"zh-Hant": "霸王花"
+			},
+			"description": {
+				"zh-Hans": "全世界最大的花"
+			},
+			"stats": {
+				"size": "1×1",
+				"nature": "30 → 290",
+				"comfort": "-5 → 185",
+				"sport": "0 → 30",
+				"play": "0 → 30",
+				"ticket": 40,
+				"maintenance": 80,
+				"popularity": 8,
+				"training": "自然 +5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 32 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c32",
+			"names": {
+				"zh-Hans": "沙地",
+				"zh-Hant": "沙地"
+			},
+			"description": {
+				"zh-Hans": "可以玩沙子的地方"
+			},
+			"stats": {
+				"size": "1×1",
+				"nature": "0 → 30",
+				"comfort": "0 → 30",
+				"sport": "0 → 30",
+				"play": "8 → 224",
+				"ticket": 20,
+				"maintenance": 100,
+				"popularity": 16,
+				"training": "自然 +3"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 33 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c33",
+			"names": {
+				"zh-Hans": "拱心石",
+				"zh-Hant": "拱心石"
+			},
+			"description": {
+				"zh-Hans": "好像很厉害的石头"
+			},
+			"stats": {
+				"size": "1×1",
+				"nature": "20 → 260",
+				"comfort": "0 → 30",
+				"sport": "0 → 30",
+				"play": "0 → 30",
+				"ticket": 50,
+				"maintenance": 100,
+				"popularity": 8
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 34 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c34",
+			"names": {
+				"zh-Hans": "滑梯",
+				"zh-Hant": "滑梯"
+			},
+			"description": {
+				"zh-Hans": "用不锈钢加工过，更好滑"
+			},
+			"stats": {
+				"size": "3×1",
+				"nature": "0 → 30",
+				"comfort": "0 → 30",
+				"sport": "0 → 30",
+				"play": "6 → 218",
+				"ticket": 20,
+				"maintenance": 100,
+				"popularity": 19,
+				"training": "运动 +4"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 35 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c35",
+			"names": {
+				"zh-Hans": "秋千",
+				"zh-Hant": "秋千"
+			},
+			"stats": {
+				"size": "2×3",
+				"nature": "0 → 30",
+				"comfort": "0 → 30",
+				"sport": "0 → 30",
+				"play": "4 → 212",
+				"ticket": 20,
+				"maintenance": 10,
+				"popularity": 20,
+				"training": "运动 +2"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 36 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c36",
+			"names": {
+				"zh-Hans": "攀登架",
+				"zh-Hant": "攀登架"
+			},
+			"description": {
+				"zh-Hans": "铁管铺设而成的钢铁丛林"
+			},
+			"stats": {
+				"size": "2×2",
+				"nature": "0 → 30",
+				"comfort": "0 → 30",
+				"sport": "2 → 206",
+				"play": "15 → 245",
+				"ticket": 30,
+				"maintenance": 680,
+				"popularity": 26,
+				"training": "运动 +10"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 37 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c37",
+			"names": {
+				"zh-Hans": "登山绳",
+				"zh-Hant": "登山繩"
+			},
+			"stats": {
+				"size": "4×2",
+				"nature": 0,
+				"comfort": 0,
+				"sport": 0,
+				"play": 0,
+				"popularity": 15,
+				"training": "运动 +10"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 38 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c38",
+			"names": {
+				"zh-Hans": "营火",
+				"zh-Hant": "營火"
+			},
+			"description": {
+				"zh-Hans": "用木头搭起来的大篝火"
+			},
+			"stats": {
+				"size": "1×1",
+				"nature": "8 → 224",
+				"comfort": "0 → 30",
+				"sport": "0 → 30",
+				"play": "13 → 239",
+				"ticket": 40,
+				"maintenance": 110,
+				"popularity": 21
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 39 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c39",
+			"names": {
+				"zh-Hans": "开洞圆顶",
+				"zh-Hant": "開洞圓頂"
+			},
+			"description": {
+				"zh-Hans": "可以从洞里把脸露出来"
+			},
+			"stats": {
+				"size": "2×2",
+				"nature": "0 → 30",
+				"comfort": "0 → 30",
+				"sport": "5 → 215",
+				"play": "12 → 236",
+				"ticket": 40,
+				"maintenance": 340,
+				"popularity": 18,
+				"training": "运动 +5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 40 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c40",
+			"names": {
+				"zh-Hans": "综合运动场",
+				"zh-Hant": "綜合運動場"
+			},
+			"description": {
+				"zh-Hans": "很有趣的大型游乐设施"
+			},
+			"stats": {
+				"size": "3×3",
+				"nature": "0 → 30",
+				"comfort": "0 → 30",
+				"sport": "12 → 236",
+				"play": "8 → 224",
+				"ticket": 30,
+				"maintenance": 1200,
+				"popularity": 33,
+				"training": "运动 +15"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 41 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c41",
+			"names": {
+				"zh-Hans": "轮胎怪兽",
+				"zh-Hant": "輪胎怪獸"
+			},
+			"description": {
+				"zh-Hans": "用轮胎做成的怪兽"
+			},
+			"stats": {
+				"size": "2×2",
+				"nature": "0 → 30",
+				"comfort": "0 → 30",
+				"sport": "15 → 245",
+				"play": "25 → 275",
+				"ticket": 40,
+				"maintenance": 1500,
+				"popularity": 35,
+				"training": "运动 +30"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 42 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c42",
+			"names": {
+				"zh-Hans": "瀑布",
+				"zh-Hant": "瀑布"
+			},
+			"description": {
+				"zh-Hans": "飞流直下三千尺"
+			},
+			"stats": {
+				"size": "2×2",
+				"nature": "22 → 266",
+				"comfort": "5 → 215",
+				"sport": "0 → 30",
+				"play": "0 → 30",
+				"ticket": 30,
+				"maintenance": 140,
+				"popularity": 16
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 43 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c43",
+			"names": {
+				"zh-Hans": "鸭子船",
+				"zh-Hant": "鴨子船"
+			},
+			"stats": {
+				"size": "2×1",
+				"nature": 0,
+				"comfort": 0,
+				"sport": 0,
+				"play": 0,
+				"popularity": 10
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 44 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c44",
+			"names": {
+				"zh-Hans": "船",
+				"zh-Hant": "船"
+			},
+			"stats": {
+				"size": "2×1",
+				"nature": 0,
+				"comfort": 0,
+				"sport": 0,
+				"play": 0,
+				"popularity": 10
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 45 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c45",
+			"names": {
+				"zh-Hans": "时钟",
+				"zh-Hant": "時鐘"
+			},
+			"description": {
+				"zh-Hans": "钟表匠最引以为傲的作品"
+			},
+			"stats": {
+				"size": "1×1",
+				"nature": "0 → 30",
+				"comfort": "5 → 215",
+				"sport": "0 → 30",
+				"play": "0 → 30",
+				"ticket": 10,
+				"maintenance": 30,
+				"popularity": 5
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 46 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c46",
+			"names": {
+				"zh-Hans": "入口（编号46）",
+				"zh-Hant": "入口"
+			},
+			"description": {
+				"zh-Hans": "这是入口"
+			},
+			"stats": {
+				"size": "1×1",
+				"nature": 0,
+				"comfort": 0,
+				"sport": 0,
+				"play": 0,
+				"popularity": 0
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 47 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c47",
+			"names": {
+				"zh-Hans": "入口（编号47）",
+				"zh-Hant": "入口"
+			},
+			"description": {
+				"zh-Hans": "这是入口"
+			},
+			"stats": {
+				"size": "1×1",
+				"nature": 0,
+				"comfort": 0,
+				"sport": 0,
+				"play": 0,
+				"popularity": 0
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 48 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c48",
+			"names": {
+				"zh-Hans": "入口（编号48）",
+				"zh-Hant": "入口"
+			},
+			"description": {
+				"zh-Hans": "这是入口"
+			},
+			"stats": {
+				"size": "1×1",
+				"nature": 0,
+				"comfort": 0,
+				"sport": 0,
+				"play": 0,
+				"popularity": 0
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 49 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c49",
+			"names": {
+				"zh-Hans": "树桩",
+				"zh-Hant": "樹樁"
+			},
+			"description": {
+				"zh-Hans": "从年轮上能看出树的年纪"
+			},
+			"stats": {
+				"size": "1×1",
+				"nature": "3 → 209",
+				"comfort": "0 → 30",
+				"sport": "0 → 30",
+				"play": "0 → 30",
+				"ticket": 10,
+				"maintenance": 10,
+				"popularity": 6,
+				"training": "自然 +3"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 50 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c50",
+			"names": {
+				"zh-Hans": "熊猫号",
+				"zh-Hant": "熊貓號"
+			},
+			"stats": {
+				"size": "1×1",
+				"nature": 0,
+				"comfort": 0,
+				"sport": 0,
+				"play": 0,
+				"popularity": 1
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 51 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c51",
+			"names": {
+				"zh-Hans": "栅栏（编号51）",
+				"zh-Hant": "柵欄"
+			},
+			"description": {
+				"zh-Hans": "栅栏"
+			},
+			"stats": {
+				"size": "1×1",
+				"nature": 0,
+				"comfort": 0,
+				"sport": 0,
+				"play": 0,
+				"popularity": 0
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 52 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c52",
+			"names": {
+				"zh-Hans": "栅栏（编号52）",
+				"zh-Hant": "柵欄"
+			},
+			"description": {
+				"zh-Hans": "栅栏"
+			},
+			"stats": {
+				"size": "1×1",
+				"nature": 0,
+				"comfort": 0,
+				"sport": 0,
+				"play": 0,
+				"popularity": 0
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 53 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c53",
+			"names": {
+				"zh-Hans": "巢箱",
+				"zh-Hant": "巢箱"
+			},
+			"description": {
+				"zh-Hans": "为野鸟准备的巢箱"
+			},
+			"stats": {
+				"size": "1×1",
+				"nature": "15 → 245",
+				"comfort": "0 → 30",
+				"sport": "0 → 30",
+				"play": "5 → 215",
+				"ticket": 10,
+				"maintenance": 100,
+				"popularity": 5
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 54 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c54",
+			"names": {
+				"zh-Hans": "鸟巢",
+				"zh-Hant": "鳥巢"
+			},
+			"description": {
+				"zh-Hans": "这是什么鸟的鸟巢呢？"
+			},
+			"stats": {
+				"size": "1×1",
+				"nature": "20 → 260",
+				"comfort": "0 → 30",
+				"sport": "0 → 30",
+				"play": "0 → 30",
+				"ticket": 20,
+				"maintenance": 100,
+				"popularity": 5
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 55 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c55",
+			"names": {
+				"zh-Hans": "最外面的零件",
+				"zh-Hant": "最外面的零件"
+			},
+			"description": {
+				"zh-Hans": "零件"
+			},
+			"stats": {
+				"size": "1×1",
+				"nature": 0,
+				"comfort": 0,
+				"sport": 0,
+				"play": 0,
+				"popularity": 0
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 56 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c56",
+			"names": {
+				"zh-Hans": "赤松",
+				"zh-Hant": "赤松"
+			},
+			"description": {
+				"zh-Hans": "树皮是红色的"
+			},
+			"stats": {
+				"size": "1×1",
+				"nature": "10 → 120",
+				"comfort": 0,
+				"sport": 0,
+				"play": 0,
+				"maintenance": 50,
+				"popularity": 9
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 57 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c57",
+			"names": {
+				"zh-Hans": "野茉莉",
+				"zh-Hant": "野茉莉"
+			},
+			"description": {
+				"zh-Hans": "种植在步行道上能大幅提升入场费"
+			},
+			"stats": {
+				"size": "1×1",
+				"nature": "10 → 230",
+				"comfort": "2 → 206",
+				"sport": "0 → 30",
+				"play": "0 → 30",
+				"ticket": 2,
+				"maintenance": 60,
+				"popularity": 5
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 58 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c58",
+			"names": {
+				"zh-Hans": "山茱萸",
+				"zh-Hant": "山茱萸"
+			},
+			"description": {
+				"zh-Hans": "种植在步行道上能大幅提升入场费"
+			},
+			"stats": {
+				"size": "1×1",
+				"nature": "10 → 230",
+				"comfort": "2 → 206",
+				"sport": "0 → 30",
+				"play": "0 → 30",
+				"ticket": 2,
+				"maintenance": 60,
+				"popularity": 6
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 59 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c59",
+			"names": {
+				"zh-Hans": "银杏",
+				"zh-Hant": "銀杏"
+			},
+			"description": {
+				"zh-Hans": "种植在步行道上能大幅提升入场费"
+			},
+			"stats": {
+				"size": "1×1",
+				"nature": "10 → 230",
+				"comfort": "0 → 30",
+				"sport": "0 → 30",
+				"play": "2 → 206",
+				"ticket": 2,
+				"maintenance": 60,
+				"popularity": 4
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 60 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c60",
+			"names": {
+				"zh-Hans": "榉树",
+				"zh-Hant": "櫸樹"
+			},
+			"description": {
+				"zh-Hans": "种植在步行道上能大幅提升入场费"
+			},
+			"stats": {
+				"size": "1×1",
+				"nature": "10 → 230",
+				"comfort": "0 → 30",
+				"sport": "0 → 30",
+				"play": "0 → 30",
+				"ticket": 2,
+				"maintenance": 50,
+				"popularity": 16
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 61 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c61",
+			"names": {
+				"zh-Hans": "栗子树",
+				"zh-Hant": "栗子樹"
+			},
+			"description": {
+				"zh-Hans": "种植在步行道上能大幅提升入场费"
+			},
+			"stats": {
+				"size": "1×1",
+				"nature": "12 → 236",
+				"comfort": "0 → 30",
+				"sport": "0 → 30",
+				"play": "0 → 30",
+				"ticket": 2,
+				"maintenance": 60,
+				"popularity": 6
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 62 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c62",
+			"names": {
+				"zh-Hans": "大枫叶树",
+				"zh-Hant": "大楓葉樹"
+			},
+			"description": {
+				"zh-Hans": "种植在步行道上能大幅提升入场费"
+			},
+			"stats": {
+				"size": "1×1",
+				"nature": "13 → 239",
+				"comfort": "2 → 206",
+				"sport": "0 → 30",
+				"play": "0 → 30",
+				"ticket": 2,
+				"maintenance": 80,
+				"popularity": 7
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 63 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c63",
+			"names": {
+				"zh-Hans": "乙女椿树",
+				"zh-Hant": "乙女椿樹"
+			},
+			"description": {
+				"zh-Hans": "种植在步行道上能大幅提升入场费"
+			},
+			"stats": {
+				"size": "1×1",
+				"nature": "13 → 239",
+				"comfort": "2 → 206",
+				"sport": "0 → 30",
+				"play": "0 → 30",
+				"ticket": 2,
+				"maintenance": 80,
+				"popularity": 15
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 64 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c64",
+			"names": {
+				"zh-Hans": "樱花树",
+				"zh-Hant": "櫻花樹"
+			},
+			"description": {
+				"zh-Hans": "种植在步行道上能大幅提升入场费"
+			},
+			"stats": {
+				"size": "1×1",
+				"nature": "18 → 254",
+				"comfort": "2 → 206",
+				"sport": "0 → 30",
+				"play": "0 → 30",
+				"ticket": 2,
+				"maintenance": 100,
+				"popularity": 17
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 65 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c65",
+			"names": {
+				"zh-Hans": "紫薇花",
+				"zh-Hant": "紫薇花"
+			},
+			"description": {
+				"zh-Hans": "种植在步行道上能大幅提升入场费"
+			},
+			"stats": {
+				"size": "1×1",
+				"nature": "12 → 236",
+				"comfort": "2 → 206",
+				"sport": "0 → 30",
+				"play": "0 → 30",
+				"ticket": 2,
+				"maintenance": 70,
+				"popularity": 4
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 66 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c66",
+			"names": {
+				"zh-Hans": "白桦树",
+				"zh-Hant": "白樺樹"
+			},
+			"description": {
+				"zh-Hans": "种植在步行道上能大幅提升入场费"
+			},
+			"stats": {
+				"size": "1×1",
+				"nature": "12 → 236",
+				"comfort": "0 → 30",
+				"sport": "0 → 30",
+				"play": "0 → 30",
+				"ticket": 2,
+				"maintenance": 60,
+				"popularity": 13
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 67 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c67",
+			"names": {
+				"zh-Hans": "柳杉",
+				"zh-Hant": "柳杉"
+			},
+			"description": {
+				"zh-Hans": "种植在步行道上能大幅提升入场费"
+			},
+			"stats": {
+				"size": "1×1",
+				"nature": "12 → 236",
+				"comfort": "0 → 30",
+				"sport": "0 → 30",
+				"play": "0 → 30",
+				"ticket": 2,
+				"maintenance": 60,
+				"popularity": 11
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 68 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c68",
+			"names": {
+				"zh-Hans": "杜鹃花",
+				"zh-Hant": "杜鵑花"
+			},
+			"description": {
+				"zh-Hans": "设置在区域旁边能大幅提升入场费"
+			},
+			"stats": {
+				"size": "1×1",
+				"nature": "4 → 212",
+				"comfort": "9 → 227",
+				"sport": "0 → 30",
+				"play": "0 → 30",
+				"ticket": 2,
+				"maintenance": 70,
+				"popularity": 10
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 69 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c69",
+			"names": {
+				"zh-Hans": "可丽饼店",
+				"zh-Hant": "可麗餅店"
+			},
+			"description": {
+				"zh-Hans": "人气可丽饼店的分店"
+			},
+			"stats": {
+				"size": "2×2",
+				"nature": "0 → 30",
+				"comfort": "6 → 218",
+				"sport": "0 → 30",
+				"play": "20 → 260",
+				"ticket": 30,
+				"maintenance": 130,
+				"popularity": 24
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 70 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c70",
+			"names": {
+				"zh-Hans": "章鱼烧店",
+				"zh-Hant": "章魚燒店"
+			},
+			"description": {
+				"zh-Hans": "里面有超大的章鱼"
+			},
+			"stats": {
+				"size": "2×2",
+				"nature": "0 → 30",
+				"comfort": "6 → 218",
+				"sport": "0 → 30",
+				"play": "20 → 260",
+				"ticket": 30,
+				"maintenance": 130,
+				"popularity": 24
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 71 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c71",
+			"names": {
+				"zh-Hans": "咖啡厅",
+				"zh-Hant": "咖啡廳"
+			},
+			"description": {
+				"zh-Hans": "要不要优雅地喝上一杯茶呢？"
+			},
+			"stats": {
+				"size": "2×2",
+				"nature": "0 → 30",
+				"comfort": "6 → 218",
+				"sport": "0 → 30",
+				"play": "20 → 260",
+				"ticket": 30,
+				"maintenance": 130,
+				"popularity": 24
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 72 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c72",
+			"names": {
+				"zh-Hans": "井",
+				"zh-Hant": "井"
+			},
+			"description": {
+				"zh-Hans": "不用了的井"
+			},
+			"stats": {
+				"size": "1×1",
+				"nature": "8 → 224",
+				"comfort": "0 → 30",
+				"sport": "0 → 30",
+				"play": "0 → 30",
+				"ticket": 5,
+				"maintenance": 50,
+				"popularity": 6,
+				"training": "运动 +10"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 73 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c73",
+			"names": {
+				"zh-Hans": "古井",
+				"zh-Hant": "古井"
+			},
+			"description": {
+				"zh-Hans": "不用了的古井"
+			},
+			"stats": {
+				"size": "1×1",
+				"nature": "15 → 245",
+				"comfort": "0 → 30",
+				"sport": "0 → 30",
+				"play": "0 → 30",
+				"ticket": 5,
+				"maintenance": 90,
+				"popularity": 4,
+				"training": "运动 +10"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 74 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c74",
+			"names": {
+				"zh-Hans": "鲸鱼滑梯",
+				"zh-Hant": "鯨魚滑梯"
+			},
+			"description": {
+				"zh-Hans": "鲸鱼形状的滑梯"
+			},
+			"stats": {
+				"size": "3×1",
+				"nature": "0 → 30",
+				"comfort": "0 → 30",
+				"sport": "5 → 215",
+				"play": "11 → 233",
+				"ticket": 20,
+				"maintenance": 520,
+				"popularity": 22,
+				"training": "运动 +8"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 75 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c75",
+			"names": {
+				"zh-Hans": "熊猫号（编号75）",
+				"zh-Hant": "熊貓號"
+			},
+			"description": {
+				"zh-Hans": "弹簧熊猫号"
+			},
+			"stats": {
+				"size": "1×1",
+				"nature": "0 → 30",
+				"comfort": "0 → 30",
+				"sport": "0 → 30",
+				"play": "3 → 209",
+				"ticket": 10,
+				"maintenance": 30,
+				"popularity": 19,
+				"training": "动物 +2"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 76 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c76",
+			"names": {
+				"zh-Hans": "地藏菩萨",
+				"zh-Hant": "地藏菩薩"
+			},
+			"description": {
+				"zh-Hans": "守护路过的人们"
+			},
+			"stats": {
+				"size": "1×1",
+				"nature": "5 → 215",
+				"comfort": "10 → 230",
+				"sport": "0 → 30",
+				"play": "0 → 30",
+				"ticket": 10,
+				"maintenance": 90,
+				"popularity": 5,
+				"training": "运动 +10"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 77 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c77",
+			"names": {
+				"zh-Hans": "网球场",
+				"zh-Hant": "網球場"
+			},
+			"description": {
+				"zh-Hans": "方便行动的硬地球场"
+			},
+			"stats": {
+				"size": "5×5",
+				"nature": "0 → 30",
+				"comfort": "0 → 30",
+				"sport": "100 → 500",
+				"play": "20 → 260",
+				"ticket": 100,
+				"maintenance": 3000,
+				"popularity": 27,
+				"training": "运动 +35"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 78 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c78",
+			"names": {
+				"zh-Hans": "气球屋",
+				"zh-Hant": "氣球屋"
+			},
+			"description": {
+				"zh-Hans": "里面也很多气球的房子"
+			},
+			"stats": {
+				"size": "5×4",
+				"nature": "0 → 30",
+				"comfort": "0 → 30",
+				"sport": "20 → 260",
+				"play": "80 → 440",
+				"ticket": 50,
+				"maintenance": 2500,
+				"popularity": 31,
+				"training": "运动 +30"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 79 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c79",
+			"names": {
+				"zh-Hans": "体育馆",
+				"zh-Hant": "體育館"
+			},
+			"description": {
+				"zh-Hans": "台球桌和室内游泳池一应俱全"
+			},
+			"stats": {
+				"size": "6×6",
+				"nature": "0 → 30",
+				"comfort": "0 → 30",
+				"sport": "120 → 560",
+				"play": "0 → 30",
+				"ticket": 100,
+				"maintenance": 2500,
+				"popularity": 17,
+				"training": "运动 +30"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 80 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c80",
+			"names": {
+				"zh-Hans": "棒球场",
+				"zh-Hant": "棒球場"
+			},
+			"description": {
+				"zh-Hans": "使用了甲子园泥土的豪华球场"
+			},
+			"stats": {
+				"size": "6×6",
+				"nature": "0 → 30",
+				"comfort": "0 → 30",
+				"sport": "140 → 620",
+				"play": "10 → 230",
+				"ticket": 100,
+				"maintenance": 3200,
+				"popularity": 26,
+				"training": "运动 +35"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 81 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c81",
+			"names": {
+				"zh-Hans": "传说之树",
+				"zh-Hant": "傳說之樹"
+			},
+			"description": {
+				"zh-Hans": "好像已经活了一万年了"
+			},
+			"stats": {
+				"size": "4×4",
+				"nature": "170 → 710",
+				"comfort": "20 → 260",
+				"sport": "0 → 30",
+				"play": "0 → 30",
+				"ticket": 100,
+				"maintenance": 1140,
+				"popularity": 16,
+				"training": "运动 +10"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 82 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c82",
+			"names": {
+				"zh-Hans": "围栏",
+				"zh-Hant": "圍欄"
+			},
+			"stats": {
+				"size": "1×1",
+				"nature": 0,
+				"comfort": 0,
+				"sport": 0,
+				"play": 0,
+				"popularity": 0,
+				"training": "运动 +10"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 83 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c83",
+			"names": {
+				"zh-Hans": "糖果之家",
+				"zh-Hant": "糖果之家"
+			},
+			"description": {
+				"zh-Hans": "用糖果做成的梦幻之家"
+			},
+			"stats": {
+				"size": "4×5",
+				"nature": "0 → 30",
+				"comfort": "20 → 260",
+				"sport": "0 → 30",
+				"play": "180 → 740",
+				"ticket": 100,
+				"maintenance": 1000,
+				"popularity": 35
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 84 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c84",
+			"names": {
+				"zh-Hans": "湖",
+				"zh-Hant": "湖"
+			},
+			"description": {
+				"zh-Hans": "风景很好的湖泊"
+			},
+			"stats": {
+				"size": "6×6",
+				"nature": "150 → 650",
+				"comfort": "40 → 320",
+				"sport": "0 → 30",
+				"play": "0 → 30",
+				"ticket": 50,
+				"maintenance": 1140,
+				"popularity": 12,
+				"training": "运动 +10"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 85 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c85",
+			"names": {
+				"zh-Hans": "废屋",
+				"zh-Hant": "廢屋"
+			},
+			"description": {
+				"zh-Hans": "没有人住的破旧房子"
+			},
+			"stats": {
+				"size": "4×4",
+				"nature": "50 → 350",
+				"comfort": "0 → 30",
+				"sport": "0 → 30",
+				"play": "50 → 350",
+				"ticket": 10,
+				"maintenance": 100,
+				"popularity": 2
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 86 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c86",
+			"names": {
+				"zh-Hans": "蘑菇屋",
+				"zh-Hant": "蘑菇屋"
+			},
+			"description": {
+				"zh-Hans": "形状像一个大蘑菇的家"
+			},
+			"stats": {
+				"size": "4×5",
+				"nature": "80 → 440",
+				"comfort": "0 → 30",
+				"sport": "0 → 30",
+				"play": "60 → 380",
+				"ticket": 50,
+				"maintenance": 2500,
+				"popularity": 29,
+				"training": "自然 +40"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 87 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c87",
+			"names": {
+				"zh-Hans": "火箭展望台",
+				"zh-Hant": "火箭展望台"
+			},
+			"description": {
+				"zh-Hans": "火箭形状的展望台"
+			},
+			"stats": {
+				"size": "5×5",
+				"nature": "0 → 30",
+				"comfort": "10 → 230",
+				"sport": "0 → 30",
+				"play": "100 → 500",
+				"ticket": 50,
+				"maintenance": 550,
+				"popularity": 26
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 88 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c88",
+			"names": {
+				"zh-Hans": "大佛",
+				"zh-Hant": "大佛"
+			},
+			"description": {
+				"zh-Hans": "冥想中的很灵验的佛"
+			},
+			"stats": {
+				"size": "9×11",
+				"nature": "110 → 530",
+				"comfort": "10 → 230",
+				"sport": "0 → 30",
+				"play": "20 → 260",
+				"ticket": 50,
+				"maintenance": 840,
+				"popularity": 11,
+				"training": "运动 +10"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 89 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c89",
+			"names": {
+				"zh-Hans": "芋田",
+				"zh-Hant": "芋田"
+			},
+			"description": {
+				"zh-Hans": "种植山芋的田"
+			},
+			"stats": {
+				"size": "5×5",
+				"nature": "60 → 380",
+				"comfort": "0 → 30",
+				"play": "10 → 230",
+				"ticket": 40,
+				"maintenance": 420,
+				"popularity": 9,
+				"training": "运动 +10"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 90 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c90",
+			"names": {
+				"zh-Hans": "洞窟",
+				"zh-Hant": "洞窟",
+				"ja": "洞くつ",
+				"en": "Cave"
+			},
+			"description": {
+				"zh-Hans": "能刺激人们好奇心的洞窟"
+			},
+			"stats": {
+				"size": "4×4",
+				"nature": "50 → 350",
+				"comfort": "0 → 30",
+				"sport": "0 → 30",
+				"play": "70 → 410",
+				"ticket": 40,
+				"maintenance": 2520,
+				"popularity": 20,
+				"training": "自然 +35"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 91 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c91",
+			"names": {
+				"zh-Hans": "火山",
+				"zh-Hant": "火山"
+			},
+			"description": {
+				"zh-Hans": "全是熔岩的山"
+			},
+			"stats": {
+				"size": "4×4",
+				"nature": "140 → 620",
+				"comfort": "0 → 30",
+				"sport": "0 → 30",
+				"play": "0 → 30",
+				"ticket": 150,
+				"maintenance": 840,
+				"popularity": 28,
+				"training": "自然 +10"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 92 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c92",
+			"names": {
+				"zh-Hans": "风车",
+				"zh-Hant": "風車"
+			},
+			"description": {
+				"zh-Hans": "仿造外国风车搭建而成"
+			},
+			"stats": {
+				"size": "4×4",
+				"nature": "80 → 440",
+				"comfort": "20 → 260",
+				"sport": "0 → 30",
+				"play": "80 → 440",
+				"ticket": 40,
+				"maintenance": 1080,
+				"popularity": 17,
+				"training": "运动 +10"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 93 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c93",
+			"names": {
+				"zh-Hans": "戏水池",
+				"zh-Hant": "戲水池"
+			},
+			"description": {
+				"zh-Hans": "能哗啦哗啦地玩水"
+			},
+			"stats": {
+				"size": "4×4",
+				"nature": "10 → 230",
+				"comfort": "20 → 260",
+				"sport": "60 → 380",
+				"play": "60 → 380",
+				"ticket": 40,
+				"maintenance": 2000,
+				"popularity": 25,
+				"training": "运动 +20"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 94 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c94",
+			"names": {
+				"zh-Hans": "开罗小屋",
+				"zh-Hant": "開羅小屋"
+			},
+			"description": {
+				"zh-Hans": "开罗君周边好评发售中"
+			},
+			"stats": {
+				"size": "4×4",
+				"nature": "0 → 30",
+				"comfort": "40 → 320",
+				"sport": "20 → 260",
+				"play": "200 → 800",
+				"ticket": 200,
+				"maintenance": 7800,
+				"popularity": 255,
+				"training": "动物 +50"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 95 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c95",
+			"names": {
+				"zh-Hans": "海盗船",
+				"zh-Hant": "海盜船"
+			},
+			"description": {
+				"zh-Hans": "被章鱼袭击过的海盗船"
+			},
+			"stats": {
+				"size": "5×6",
+				"nature": "0 → 30",
+				"comfort": "0 → 30",
+				"sport": "10 → 230",
+				"play": "90 → 470",
+				"ticket": 50,
+				"maintenance": 2500,
+				"popularity": 27,
+				"training": "运动 +30"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 96 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c96",
+			"names": {
+				"zh-Hans": "大大的滑梯",
+				"zh-Hant": "大大的滑梯"
+			},
+			"stats": {
+				"size": "7×8",
+				"nature": 0,
+				"comfort": 0,
+				"sport": 0,
+				"play": 0,
+				"popularity": 35,
+				"training": "运动 +25"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 97 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c97",
+			"names": {
+				"zh-Hans": "植物园",
+				"zh-Hant": "植物園"
+			},
+			"description": {
+				"zh-Hans": "能开出各种颜色的花儿"
+			},
+			"stats": {
+				"size": "8×8",
+				"nature": "70 → 840",
+				"comfort": "30 → 360",
+				"sport": 0,
+				"play": "20 → 240",
+				"maintenance": 1200,
+				"popularity": 18,
+				"training": "运动 +10"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 98 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c98",
+			"names": {
+				"zh-Hans": "门球场",
+				"zh-Hant": "門球場"
+			},
+			"description": {
+				"zh-Hans": "深受老年人喜欢的设施"
+			},
+			"stats": {
+				"size": "4×4",
+				"nature": "0 → 30",
+				"comfort": "0 → 30",
+				"sport": "70 → 410",
+				"play": "30 → 290",
+				"ticket": 100,
+				"maintenance": 2400,
+				"popularity": 16
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 99 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c99",
+			"names": {
+				"zh-Hans": "蹦床",
+				"zh-Hant": "蹦床"
+			},
+			"description": {
+				"zh-Hans": "使用国内最高级的弹簧"
+			},
+			"stats": {
+				"size": "4×4",
+				"nature": "0 → 30",
+				"comfort": "0 → 30",
+				"sport": "30 → 290",
+				"play": "50 → 350",
+				"ticket": 50,
+				"maintenance": 1500,
+				"popularity": 26,
+				"training": "运动 +24"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 100 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c100",
+			"names": {
+				"zh-Hans": "向日葵",
+				"zh-Hant": "向日葵"
+			},
+			"description": {
+				"zh-Hans": "设置在区域旁边能大幅提升入场费"
+			},
+			"stats": {
+				"size": "1×1",
+				"nature": "5 → 215",
+				"comfort": "4 → 212",
+				"sport": "0 → 30",
+				"play": "4 → 212",
+				"ticket": 2,
+				"maintenance": 70,
+				"popularity": 10
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 101 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c101",
+			"names": {
+				"zh-Hans": "薰衣草",
+				"zh-Hant": "薰衣草"
+			},
+			"description": {
+				"zh-Hans": "设置在区域旁边能大幅提升入场费"
+			},
+			"stats": {
+				"size": "1×1",
+				"nature": "4 → 212",
+				"comfort": "0 → 30",
+				"sport": "0 → 30",
+				"play": "9 → 227",
+				"ticket": 2,
+				"maintenance": 70,
+				"popularity": 11
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 102 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c102",
+			"names": {
+				"zh-Hans": "虞美人",
+				"zh-Hant": "虞美人"
+			},
+			"description": {
+				"zh-Hans": "设置在区域旁边能大幅提升入场费"
+			},
+			"stats": {
+				"size": "1×1",
+				"nature": "4 → 212",
+				"comfort": "0 → 30",
+				"sport": "9 → 227",
+				"play": "0 → 30",
+				"ticket": 2,
+				"maintenance": 70,
+				"popularity": 9
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 103 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c103",
+			"names": {
+				"zh-Hans": "多色虞美人",
+				"zh-Hant": "多色虞美人"
+			},
+			"description": {
+				"zh-Hans": "设置在区域旁边能大幅提升入场费"
+			},
+			"stats": {
+				"size": "1×1",
+				"nature": "5 → 215",
+				"comfort": "4 → 212",
+				"sport": "4 → 212",
+				"play": "0 → 30",
+				"ticket": 2,
+				"maintenance": 70,
+				"popularity": 12
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 104 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c104",
+			"names": {
+				"zh-Hans": "波斯菊",
+				"zh-Hant": "波斯菊"
+			},
+			"description": {
+				"zh-Hans": "设置在区域旁边能大幅提升入场费"
+			},
+			"stats": {
+				"size": "1×1",
+				"nature": "5 → 215",
+				"comfort": "0 → 30",
+				"sport": "4 → 212",
+				"play": "4 → 212",
+				"ticket": 2,
+				"maintenance": 70,
+				"popularity": 11
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 105 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c105",
+			"names": {
+				"zh-Hans": "电话亭",
+				"zh-Hant": "電話亭"
+			},
+			"description": {
+				"zh-Hans": "需要有电话卡才能用"
+			},
+			"stats": {
+				"size": "1×1",
+				"nature": "0 → 30",
+				"comfort": "5 → 215",
+				"sport": "0 → 30",
+				"play": "0 → 30",
+				"ticket": 20,
+				"maintenance": 150,
+				"popularity": 8,
+				"drops": "掉落物 鳐鱼 (1) 怀旧砖头 (10) · 移除时留下 破烂 ×1"
+			},
+			"unlock": {
+				"zh-Hans": "从新游戏开始时就显示；开局时拥有1；解锁条件：6,460 G和小石头 x 6"
+			},
+			"note": "箭头表示从1级到最高等级的变化。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 106 行（编号 105）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据item.txt 第 61 行（编号 60）、item.txt 第 21 行（编号 20）、item.txt 第 8 行（编号 7）、item.txt 第 27 行（编号 26）"
+		},
+		{
+			"id": "facility-c106",
+			"names": {
+				"zh-Hans": "圆形花坛",
+				"zh-Hant": "圓形花壇"
+			},
+			"description": {
+				"zh-Hans": "用花绘出图案的花坛"
+			},
+			"stats": {
+				"size": "4×4",
+				"nature": "50 → 350",
+				"comfort": "10 → 230",
+				"sport": "0 → 30",
+				"play": "10 → 230",
+				"ticket": 50,
+				"maintenance": 420,
+				"popularity": 9,
+				"training": "运动 +10"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 107 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c107",
+			"names": {
+				"zh-Hans": "平衡木",
+				"zh-Hant": "平衡木"
+			},
+			"stats": {
+				"size": "9×3",
+				"nature": 0,
+				"comfort": 0,
+				"sport": 0,
+				"play": 0,
+				"popularity": 12,
+				"training": "运动 +20"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 108 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c108",
+			"names": {
+				"zh-Hans": "公园柵_角",
+				"zh-Hant": "公園柵_角"
+			},
+			"description": {
+				"zh-Hans": "栅栏的角"
+			},
+			"stats": {
+				"size": "1×1",
+				"nature": 0,
+				"comfort": 0,
+				"sport": 0,
+				"play": 0,
+				"popularity": 0
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 109 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c109",
+			"names": {
+				"zh-Hans": "呼啦圈",
+				"zh-Hant": "呼啦圈"
+			},
+			"description": {
+				"zh-Hans": "转一转十年少"
+			},
+			"stats": {
+				"size": "1×1",
+				"nature": "0 → 30",
+				"comfort": "0 → 30",
+				"sport": "3 → 209",
+				"play": "3 → 209",
+				"ticket": 10,
+				"maintenance": 120,
+				"popularity": 16,
+				"training": "运动 +5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 110 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c110",
+			"names": {
+				"zh-Hans": "啊哦号",
+				"zh-Hant": "啊哦號"
+			},
+			"description": {
+				"zh-Hans": "大象交通工具"
+			},
+			"stats": {
+				"size": "1×1",
+				"nature": "0 → 30",
+				"comfort": "0 → 30",
+				"sport": "0 → 30",
+				"play": "3 → 209",
+				"ticket": 10,
+				"maintenance": 30,
+				"popularity": 19,
+				"training": "动物 +2"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 111 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c111",
+			"names": {
+				"zh-Hans": "噗嗤号",
+				"zh-Hant": "噗嗤號"
+			},
+			"description": {
+				"zh-Hans": "粉红猪交通工具"
+			},
+			"stats": {
+				"size": "1×1",
+				"nature": "0 → 30",
+				"comfort": "0 → 30",
+				"sport": "0 → 30",
+				"play": "3 → 209",
+				"ticket": 10,
+				"maintenance": 30,
+				"popularity": 19,
+				"training": "动物 +2"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 112 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c112",
+			"names": {
+				"zh-Hans": "噶哦噶哦号",
+				"zh-Hant": "噶哦噶哦號"
+			},
+			"description": {
+				"zh-Hans": "可爱的老虎交通工具"
+			},
+			"stats": {
+				"size": "1×1",
+				"nature": "0 → 30",
+				"comfort": "0 → 30",
+				"sport": "0 → 30",
+				"play": "3 → 209",
+				"ticket": 10,
+				"maintenance": 30,
+				"popularity": 19,
+				"training": "动物 +2"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 113 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c113",
+			"names": {
+				"zh-Hans": "跑车号",
+				"zh-Hant": "跑車號"
+			},
+			"description": {
+				"zh-Hans": "享受驾驶的乐趣"
+			},
+			"stats": {
+				"size": "1×1",
+				"nature": "0 → 30",
+				"comfort": "0 → 30",
+				"sport": "0 → 30",
+				"play": "3 → 209",
+				"ticket": 10,
+				"maintenance": 30,
+				"popularity": 19,
+				"training": "动物 +2"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 114 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c114",
+			"names": {
+				"zh-Hans": "喷射号",
+				"zh-Hant": "噴射號"
+			},
+			"description": {
+				"zh-Hans": "享受飞行员的乐趣"
+			},
+			"stats": {
+				"size": "1×1",
+				"nature": "0 → 30",
+				"comfort": "0 → 30",
+				"sport": "0 → 30",
+				"play": "3 → 209",
+				"ticket": 10,
+				"maintenance": 30,
+				"popularity": 19,
+				"training": "动物 +2"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 115 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c115",
+			"names": {
+				"zh-Hans": "开罗超人",
+				"zh-Hant": "開羅超人"
+			},
+			"description": {
+				"zh-Hans": "著名人气游戏中的角色"
+			},
+			"stats": {
+				"size": "1×1",
+				"nature": "0 → 30",
+				"comfort": "0 → 30",
+				"sport": "0 → 30",
+				"play": "3 → 209",
+				"ticket": 200,
+				"maintenance": 30,
+				"popularity": 19,
+				"training": "动物 +2"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 116 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c116",
+			"names": {
+				"zh-Hans": "铝垃圾箱",
+				"zh-Hant": "鋁垃圾箱"
+			},
+			"category": "设备",
+			"description": {
+				"zh-Hans": "用铝做的垃圾箱，很硬"
+			},
+			"stats": {
+				"size": "1×1",
+				"nature": "0 → 30",
+				"comfort": "5 → 215",
+				"sport": "0 → 30",
+				"play": "0 → 30",
+				"ticket": 10,
+				"maintenance": 10,
+				"popularity": 19,
+				"training": "动物 +2",
+				"drops": "掉落物 沙子 (1) 小花 (10) · 移除时留下 破烂 ×1"
+			},
+			"unlock": {
+				"zh-Hans": "从新游戏开始时就显示；开局时拥有1"
+			},
+			"note": "箭头表示从1级到最高等级的变化。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 117 行（编号 116）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据item.txt 第 36 行（编号 35）、item.txt 第 26 行（编号 25）、item.txt 第 8 行（编号 7）"
+		},
+		{
+			"id": "facility-c117",
+			"names": {
+				"zh-Hans": "尼斯君",
+				"zh-Hant": "尼斯君"
+			},
+			"description": {
+				"zh-Hans": "街知巷闻的尼斯君的摆件"
+			},
+			"stats": {
+				"size": "1×1",
+				"nature": "0 → 30",
+				"comfort": "0 → 30",
+				"sport": "0 → 30",
+				"play": "3 → 209",
+				"ticket": 30,
+				"maintenance": 30,
+				"popularity": 19,
+				"training": "动物 +2"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 118 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c118",
+			"names": {
+				"zh-Hans": "白熊君",
+				"zh-Hant": "白熊君"
+			},
+			"description": {
+				"zh-Hans": "街知巷闻的白熊君的摆件"
+			},
+			"stats": {
+				"size": "1×1",
+				"nature": "0 → 30",
+				"comfort": "0 → 30",
+				"sport": "0 → 30",
+				"play": "3 → 209",
+				"ticket": 30,
+				"maintenance": 30,
+				"popularity": 19,
+				"training": "动物 +2"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 119 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c119",
+			"names": {
+				"zh-Hans": "圆柱形石头",
+				"zh-Hant": "圓柱形石頭"
+			},
+			"description": {
+				"zh-Hans": "坐起来凉凉的石柱"
+			},
+			"stats": {
+				"size": "1×1",
+				"nature": "0 → 30",
+				"comfort": "2 → 206",
+				"sport": "0 → 30",
+				"play": "2 → 206",
+				"ticket": 10,
+				"maintenance": 10,
+				"popularity": 19,
+				"training": "动物 +2"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 120 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c120",
+			"names": {
+				"zh-Hans": "圆木椅子",
+				"zh-Hant": "圓木椅子"
+			},
+			"category": "设备",
+			"description": {
+				"zh-Hans": "用木头做出来的漂亮椅子"
+			},
+			"stats": {
+				"size": "1×1",
+				"nature": "5 → 215",
+				"comfort": "3 → 209",
+				"sport": "0 → 30",
+				"play": "0 → 30",
+				"ticket": 20,
+				"maintenance": 10,
+				"popularity": 19,
+				"training": "动物 +2",
+				"drops": "掉落物 沙子 (1) 小花 (10) · 移除时留下 木材 ×1"
+			},
+			"unlock": {
+				"zh-Hans": "从新游戏开始时就显示；开局时拥有1；解锁条件：7,820 G和木材 x 6"
+			},
+			"note": "箭头表示从1级到最高等级的变化。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 121 行（编号 120）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据item.txt 第 36 行（编号 35）、item.txt 第 26 行（编号 25）、item.txt 第 5 行（编号 4）"
+		},
+		{
+			"id": "facility-c121",
+			"names": {
+				"zh-Hans": "红色长椅",
+				"zh-Hant": "紅色長椅"
+			},
+			"description": {
+				"zh-Hans": "用红色石头做的长椅"
+			},
+			"stats": {
+				"size": "1×1",
+				"nature": "0 → 30",
+				"comfort": "5 → 215",
+				"sport": "0 → 30",
+				"play": "0 → 30",
+				"ticket": 20,
+				"maintenance": 10,
+				"popularity": 19,
+				"training": "动物 +2"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 122 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c122",
+			"names": {
+				"zh-Hans": "蓝色长椅",
+				"zh-Hant": "藍色長椅"
+			},
+			"description": {
+				"zh-Hans": "用蓝色石头做的长椅"
+			},
+			"stats": {
+				"size": "1×1",
+				"nature": "0 → 30",
+				"comfort": "5 → 215",
+				"sport": "0 → 30",
+				"play": "0 → 30",
+				"ticket": 20,
+				"maintenance": 10,
+				"popularity": 19,
+				"training": "动物 +2"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 123 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c123",
+			"names": {
+				"zh-Hans": "乌龟的石像",
+				"zh-Hant": "烏龜的石像"
+			},
+			"description": {
+				"zh-Hans": "仿造乌龟外形的石像"
+			},
+			"stats": {
+				"size": "1×1",
+				"nature": "0 → 30",
+				"comfort": "0 → 30",
+				"sport": "0 → 30",
+				"play": "3 → 209",
+				"ticket": 10,
+				"maintenance": 10,
+				"popularity": 19,
+				"training": "动物 +2"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 124 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c124",
+			"names": {
+				"zh-Hans": "公共厕所",
+				"zh-Hant": "公共廁所"
+			},
+			"category": "设备",
+			"description": {
+				"zh-Hans": "打扫得很干净的厕所"
+			},
+			"stats": {
+				"size": "1×1",
+				"nature": "0 → 30",
+				"comfort": "8 → 224",
+				"sport": "0 → 30",
+				"play": "0 → 30",
+				"ticket": 10,
+				"maintenance": 10,
+				"popularity": 19,
+				"training": "动物 +2",
+				"drops": "掉落物 沙子 (1) 小花 (10) · 移除时留下 木材 ×1"
+			},
+			"unlock": {
+				"zh-Hans": "从新游戏开始时就显示；开局时拥有1；解锁条件：5,580 G和木材 x 3"
+			},
+			"note": "箭头表示从1级到最高等级的变化。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 125 行（编号 124）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据item.txt 第 36 行（编号 35）、item.txt 第 26 行（编号 25）、item.txt 第 5 行（编号 4）"
+		},
+		{
+			"id": "facility-c125",
+			"names": {
+				"zh-Hans": "简单的路灯",
+				"zh-Hant": "簡單的路燈"
+			},
+			"description": {
+				"zh-Hans": "以前用的老路灯"
+			},
+			"stats": {
+				"size": "1×1",
+				"nature": 0,
+				"comfort": "3 → 36",
+				"sport": 0,
+				"play": 0,
+				"maintenance": 10,
+				"popularity": 19,
+				"training": "动物 +2"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 126 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c126",
+			"names": {
+				"zh-Hans": "百叶箱",
+				"zh-Hant": "百葉箱"
+			},
+			"description": {
+				"zh-Hans": "测量外界气温的箱子"
+			},
+			"stats": {
+				"size": "1×1",
+				"nature": "8 → 224",
+				"comfort": "0 → 30",
+				"sport": "0 → 30",
+				"play": "3 → 209",
+				"ticket": 10,
+				"maintenance": 20,
+				"popularity": 19,
+				"training": "动物 +2"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 127 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c127",
+			"names": {
+				"zh-Hans": "箱式秋千",
+				"zh-Hant": "箱式秋千"
+			},
+			"description": {
+				"zh-Hans": "可以好几个人一起坐的秋千"
+			},
+			"stats": {
+				"size": "1×1",
+				"nature": 0,
+				"comfort": 0,
+				"sport": 0,
+				"play": "12 → 144",
+				"maintenance": 30,
+				"popularity": 19,
+				"training": "动物 +2"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 128 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c128",
+			"names": {
+				"zh-Hans": "休息地",
+				"zh-Hant": "休息地"
+			},
+			"description": {
+				"zh-Hans": "可以稍微休息一下的地方"
+			},
+			"stats": {
+				"size": "1×1",
+				"nature": "0 → 30",
+				"comfort": "10 → 230",
+				"sport": "0 → 30",
+				"play": "3 → 209",
+				"ticket": 30,
+				"maintenance": 20,
+				"popularity": 19,
+				"training": "动物 +2"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 129 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c129",
+			"names": {
+				"zh-Hans": "健身机",
+				"zh-Hant": "健身機"
+			},
+			"description": {
+				"zh-Hans": "对肩膀和后背的肌肉很好"
+			},
+			"stats": {
+				"size": "1×1",
+				"nature": 0,
+				"comfort": 0,
+				"sport": "5 → 60",
+				"play": "2 → 24",
+				"maintenance": 20,
+				"popularity": 19,
+				"training": "动物 +2"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 130 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c130",
+			"names": {
+				"zh-Hans": "围栏（编号130）",
+				"zh-Hant": "圍欄"
+			},
+			"stats": {
+				"size": "1×1",
+				"nature": 0,
+				"comfort": 0,
+				"sport": 0,
+				"play": 0,
+				"popularity": 0,
+				"training": "运动 +10"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 131 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c131",
+			"names": {
+				"zh-Hans": "入场口（编号131）",
+				"zh-Hant": "入場口"
+			},
+			"description": {
+				"zh-Hans": "这是入口"
+			},
+			"stats": {
+				"size": "4×2",
+				"nature": 0,
+				"comfort": 0,
+				"sport": 0,
+				"play": 0,
+				"popularity": 0,
+				"training": "运动 +10"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 132 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c132",
+			"names": {
+				"zh-Hans": "大树桩",
+				"zh-Hant": "大樹樁"
+			},
+			"description": {
+				"zh-Hans": "这是入口"
+			},
+			"stats": {
+				"size": "1×1",
+				"nature": 0,
+				"comfort": 0,
+				"sport": 0,
+				"play": 0,
+				"popularity": 0,
+				"training": "运动 +10"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 133 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c133",
+			"names": {
+				"zh-Hans": "烤番薯店",
+				"zh-Hant": "烤番薯店"
+			},
+			"description": {
+				"zh-Hans": "提供甜甜的热乎乎的番薯"
+			},
+			"stats": {
+				"size": "2×2",
+				"nature": "0 → 30",
+				"comfort": "6 → 218",
+				"sport": "0 → 30",
+				"play": "20 → 260",
+				"ticket": 30,
+				"maintenance": 130,
+				"popularity": 24
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 134 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c134",
+			"names": {
+				"zh-Hans": "糖果屋",
+				"zh-Hant": "糖果屋"
+			},
+			"description": {
+				"zh-Hans": "一家让人怀念的老店开业了"
+			},
+			"stats": {
+				"size": "2×2",
+				"nature": "0 → 30",
+				"comfort": "6 → 218",
+				"sport": "0 → 30",
+				"play": "20 → 260",
+				"ticket": 30,
+				"maintenance": 130,
+				"popularity": 24
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 135 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c135",
+			"names": {
+				"zh-Hans": "冰糖店",
+				"zh-Hant": "冰糖店",
+				"ja": "ｱｲｽｷｬﾝﾃﾞｨ",
+				"en": "Popsicle Stall"
+			},
+			"description": {
+				"zh-Hans": "好怀念啊！"
+			},
+			"stats": {
+				"size": "2×2",
+				"nature": "0 → 30",
+				"comfort": "6 → 218",
+				"sport": "0 → 30",
+				"play": "20 → 260",
+				"ticket": 30,
+				"maintenance": 130,
+				"popularity": 24
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 136 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c136",
+			"names": {
+				"zh-Hans": "饲料箱",
+				"zh-Hant": "飼料箱"
+			},
+			"description": {
+				"zh-Hans": "给动物准备的饲料箱"
+			},
+			"stats": {
+				"size": "1×1",
+				"nature": "8 → 224",
+				"comfort": "0 → 30",
+				"sport": "0 → 30",
+				"play": "3 → 209",
+				"ticket": 20,
+				"maintenance": 20,
+				"popularity": 19,
+				"training": "动物 +2"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 137 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c137",
+			"names": {
+				"zh-Hans": "大饲料箱",
+				"zh-Hant": "大飼料箱"
+			},
+			"description": {
+				"zh-Hans": "为动物准备的大型饲料箱"
+			},
+			"stats": {
+				"size": "2×1",
+				"nature": "8 → 224",
+				"comfort": "0 → 30",
+				"sport": "0 → 30",
+				"play": "3 → 209",
+				"ticket": 20,
+				"maintenance": 20,
+				"popularity": 19,
+				"training": "动物 +2"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 138 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c138",
+			"names": {
+				"zh-Hans": "轮胎",
+				"zh-Hant": "輪胎"
+			},
+			"description": {
+				"zh-Hans": "为动物准备的轮胎"
+			},
+			"stats": {
+				"size": "1×1",
+				"nature": "8 → 224",
+				"comfort": "0 → 30",
+				"sport": "0 → 30",
+				"play": "3 → 209",
+				"ticket": 20,
+				"maintenance": 20,
+				"popularity": 19,
+				"training": "动物 +2"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 139 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c139",
+			"names": {
+				"zh-Hans": "游泳池",
+				"zh-Hant": "游泳池"
+			},
+			"description": {
+				"zh-Hans": "为动物准备的游泳池"
+			},
+			"stats": {
+				"size": "3×2",
+				"nature": "8 → 224",
+				"comfort": "0 → 30",
+				"sport": "0 → 30",
+				"play": "3 → 209",
+				"ticket": 20,
+				"maintenance": 20,
+				"popularity": 19,
+				"training": "动物 +2"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 140 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c140",
+			"names": {
+				"zh-Hans": "木头",
+				"zh-Hant": "木頭"
+			},
+			"description": {
+				"zh-Hans": "为动物准备的木头"
+			},
+			"stats": {
+				"size": "2×1",
+				"nature": "8 → 224",
+				"comfort": "0 → 30",
+				"sport": "0 → 30",
+				"play": "3 → 209",
+				"ticket": 20,
+				"maintenance": 20,
+				"popularity": 19,
+				"training": "动物 +2"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 141 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c141",
+			"names": {
+				"zh-Hans": "岩山",
+				"zh-Hant": "岩山"
+			},
+			"description": {
+				"zh-Hans": "为动物准备的岩山"
+			},
+			"stats": {
+				"size": "1×1",
+				"nature": "8 → 224",
+				"comfort": "0 → 30",
+				"sport": "0 → 30",
+				"play": "3 → 209",
+				"ticket": 20,
+				"maintenance": 20,
+				"popularity": 19,
+				"training": "动物 +2"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 142 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c142",
+			"names": {
+				"zh-Hans": "人鱼像",
+				"zh-Hant": "人魚像"
+			},
+			"description": {
+				"zh-Hans": "为动物准备的人鱼像"
+			},
+			"stats": {
+				"size": "1×1",
+				"nature": "8 → 224",
+				"comfort": "0 → 30",
+				"sport": "0 → 30",
+				"play": "3 → 209",
+				"ticket": 20,
+				"maintenance": 20,
+				"popularity": 19,
+				"training": "动物 +2"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 143 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c143",
+			"names": {
+				"zh-Hans": "大栖木",
+				"zh-Hant": "大棲木"
+			},
+			"description": {
+				"zh-Hans": "为动物准备的大栖木"
+			},
+			"stats": {
+				"size": "2×1",
+				"nature": "8 → 224",
+				"comfort": "0 → 30",
+				"sport": "0 → 30",
+				"play": "3 → 209",
+				"ticket": 20,
+				"maintenance": 20,
+				"popularity": 19,
+				"training": "动物 +2"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 144 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c144",
+			"names": {
+				"zh-Hans": "水池",
+				"zh-Hant": "水池"
+			},
+			"description": {
+				"zh-Hans": "为动物准备的水池"
+			},
+			"stats": {
+				"size": "1×1",
+				"nature": "8 → 224",
+				"comfort": "0 → 30",
+				"sport": "0 → 30",
+				"play": "3 → 209",
+				"ticket": 20,
+				"maintenance": 20,
+				"popularity": 19,
+				"training": "动物 +2"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 145 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c145",
+			"names": {
+				"zh-Hans": "大水池",
+				"zh-Hant": "大水池"
+			},
+			"description": {
+				"zh-Hans": "为动物准备的大水池"
+			},
+			"stats": {
+				"size": "2×1",
+				"nature": "8 → 224",
+				"comfort": "0 → 30",
+				"sport": "0 → 30",
+				"play": "3 → 209",
+				"ticket": 20,
+				"maintenance": 20,
+				"popularity": 19,
+				"training": "动物 +2"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 146 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c146",
+			"names": {
+				"zh-Hans": "磨爪树",
+				"zh-Hant": "磨爪樹"
+			},
+			"description": {
+				"zh-Hans": "为动物准备的磨爪树"
+			},
+			"stats": {
+				"size": "1×1",
+				"nature": "8 → 224",
+				"comfort": "0 → 30",
+				"sport": "0 → 30",
+				"play": "3 → 209",
+				"ticket": 20,
+				"maintenance": 20,
+				"popularity": 19,
+				"training": "动物 +2"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 147 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c147",
+			"names": {
+				"zh-Hans": "木箱",
+				"zh-Hant": "木箱"
+			},
+			"description": {
+				"zh-Hans": "为动物准备的木箱"
+			},
+			"stats": {
+				"size": "1×1",
+				"nature": "8 → 224",
+				"comfort": "0 → 30",
+				"sport": "0 → 30",
+				"play": "3 → 209",
+				"ticket": 20,
+				"maintenance": 20,
+				"popularity": 19,
+				"training": "动物 +2"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 148 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c148",
+			"names": {
+				"zh-Hans": "烤肉店",
+				"zh-Hant": "烤肉店"
+			},
+			"description": {
+				"zh-Hans": "店员是土耳其人"
+			},
+			"stats": {
+				"size": "2×2",
+				"nature": "0 → 30",
+				"comfort": "6 → 218",
+				"sport": "0 → 30",
+				"play": "20 → 260",
+				"ticket": 30,
+				"maintenance": 130,
+				"popularity": 24
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 149 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c149",
+			"names": {
+				"zh-Hans": "汉堡包店",
+				"zh-Hant": "漢堡包店"
+			},
+			"description": {
+				"zh-Hans": "使用的是当季的蔬菜"
+			},
+			"stats": {
+				"size": "2×2",
+				"nature": "0 → 30",
+				"comfort": "6 → 218",
+				"sport": "0 → 30",
+				"play": "20 → 260",
+				"ticket": 30,
+				"maintenance": 130,
+				"popularity": 24
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 150 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c150",
+			"names": {
+				"zh-Hans": "面包店",
+				"zh-Hant": "麵包店"
+			},
+			"description": {
+				"zh-Hans": "提供刚刚烤好的面包"
+			},
+			"stats": {
+				"size": "2×2",
+				"nature": "0 → 30",
+				"comfort": "6 → 218",
+				"sport": "0 → 30",
+				"play": "20 → 260",
+				"ticket": 30,
+				"maintenance": 130,
+				"popularity": 24
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 151 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c151",
+			"names": {
+				"zh-Hans": "便当店",
+				"zh-Hant": "便當店"
+			},
+			"description": {
+				"zh-Hans": "美味便宜又好吃的便当"
+			},
+			"stats": {
+				"size": "2×2",
+				"nature": "0 → 30",
+				"comfort": "6 → 218",
+				"sport": "0 → 30",
+				"play": "20 → 260",
+				"ticket": 30,
+				"maintenance": 130,
+				"popularity": 24
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 152 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c152",
+			"names": {
+				"zh-Hans": "大型厕所",
+				"zh-Hant": "大型廁所",
+				"ja": "大きなﾄｲﾚ",
+				"en": "Large Restrooms"
+			},
+			"description": {
+				"zh-Hans": "正如其名字所说的那样，很大的厕所"
+			},
+			"stats": {
+				"size": "2×2",
+				"nature": "50 → 350",
+				"comfort": "10 → 230",
+				"sport": "0 → 30",
+				"play": "10 → 230",
+				"ticket": 30,
+				"maintenance": 420,
+				"popularity": 9,
+				"training": "运动 +10"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 153 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c199",
+			"names": {
+				"zh-Hans": "银杏（编号199）",
+				"zh-Hant": "銀杏"
+			},
+			"description": {
+				"zh-Hans": "以黄色树叶闻名的树"
+			},
+			"stats": {
+				"size": "1×1",
+				"nature": "10 → 230",
+				"comfort": "0 → 30",
+				"sport": "0 → 30",
+				"play": "2 → 206",
+				"ticket": 10,
+				"maintenance": 60,
+				"popularity": 9
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 200 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c200",
+			"names": {
+				"zh-Hans": "秘密基地",
+				"zh-Hant": "秘密基地"
+			},
+			"stats": {
+				"size": "2×2",
+				"nature": "0 → 30",
+				"comfort": "0 → 30",
+				"sport": "0 → 30",
+				"play": "0 → 30",
+				"ticket": 10,
+				"popularity": 0
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 201 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c201",
+			"names": {
+				"zh-Hans": "水泥管基地",
+				"zh-Hant": "水泥管基地"
+			},
+			"stats": {
+				"size": "2×2",
+				"nature": "0 → 30",
+				"comfort": "0 → 30",
+				"sport": "0 → 30",
+				"play": "0 → 30",
+				"ticket": 10,
+				"popularity": 0
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 202 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c202",
+			"names": {
+				"zh-Hans": "彩色基地",
+				"zh-Hant": "彩色基地"
+			},
+			"stats": {
+				"size": "2×2",
+				"nature": "0 → 30",
+				"comfort": "0 → 30",
+				"sport": "0 → 30",
+				"play": "0 → 30",
+				"ticket": 10,
+				"popularity": 0
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 203 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c203",
+			"names": {
+				"zh-Hans": "轮胎基地",
+				"zh-Hant": "輪胎基地"
+			},
+			"stats": {
+				"size": "2×2",
+				"nature": "0 → 30",
+				"comfort": "0 → 30",
+				"sport": "0 → 30",
+				"play": "0 → 30",
+				"ticket": 10,
+				"popularity": 0
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 204 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c204",
+			"names": {
+				"zh-Hans": "蘑菇基地",
+				"zh-Hant": "蘑菇基地"
+			},
+			"stats": {
+				"size": "2×2",
+				"nature": "0 → 30",
+				"comfort": "0 → 30",
+				"sport": "0 → 30",
+				"play": "0 → 30",
+				"ticket": 10,
+				"popularity": 0
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 205 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c205",
+			"names": {
+				"zh-Hans": "糖果基地",
+				"zh-Hant": "糖果基地"
+			},
+			"stats": {
+				"size": "2×2",
+				"nature": "0 → 30",
+				"comfort": "0 → 30",
+				"sport": "0 → 30",
+				"play": "0 → 30",
+				"ticket": 10,
+				"popularity": 0
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 206 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c206",
+			"names": {
+				"zh-Hans": "飞碟基地",
+				"zh-Hant": "飛碟基地"
+			},
+			"stats": {
+				"size": "2×2",
+				"nature": "0 → 30",
+				"comfort": "0 → 30",
+				"sport": "0 → 30",
+				"play": "0 → 30",
+				"ticket": 10,
+				"popularity": 0
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 207 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c207",
+			"names": {
+				"zh-Hans": "电脑基地",
+				"zh-Hant": "電腦基地"
+			},
+			"stats": {
+				"size": "2×2",
+				"nature": "0 → 30",
+				"comfort": "0 → 30",
+				"sport": "0 → 30",
+				"play": "0 → 30",
+				"ticket": 10,
+				"popularity": 0
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 208 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c208",
+			"names": {
+				"zh-Hans": "绿洲基地",
+				"zh-Hant": "綠洲基地"
+			},
+			"stats": {
+				"size": "2×2",
+				"nature": "0 → 30",
+				"comfort": "0 → 30",
+				"sport": "0 → 30",
+				"play": "0 → 30",
+				"ticket": 10,
+				"popularity": 0
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 209 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c209",
+			"names": {
+				"zh-Hans": "游戏中心基地",
+				"zh-Hant": "遊戲中心基地"
+			},
+			"stats": {
+				"size": "2×2",
+				"nature": "0 → 30",
+				"comfort": "0 → 30",
+				"sport": "0 → 30",
+				"play": "0 → 30",
+				"ticket": 10,
+				"popularity": 0
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 210 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c210",
+			"names": {
+				"zh-Hans": "岩石基地",
+				"zh-Hant": "岩石基地"
+			},
+			"stats": {
+				"size": "2×2",
+				"nature": "0 → 30",
+				"comfort": "0 → 30",
+				"sport": "0 → 30",
+				"play": "0 → 30",
+				"ticket": 10,
+				"popularity": 0
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 211 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c211",
+			"names": {
+				"zh-Hans": "金字塔基地",
+				"zh-Hant": "金字塔基地"
+			},
+			"stats": {
+				"size": "2×2",
+				"nature": "0 → 30",
+				"comfort": "0 → 30",
+				"sport": "0 → 30",
+				"play": "0 → 30",
+				"ticket": 10,
+				"popularity": 0
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 212 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c212",
+			"names": {
+				"zh-Hans": "神秘基地",
+				"zh-Hant": "神秘基地"
+			},
+			"stats": {
+				"size": "2×2",
+				"nature": "0 → 30",
+				"comfort": "0 → 30",
+				"sport": "0 → 30",
+				"play": "0 → 30",
+				"ticket": 10,
+				"popularity": 0
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 213 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c213",
+			"names": {
+				"zh-Hans": "温泉基地",
+				"zh-Hant": "溫泉基地"
+			},
+			"stats": {
+				"size": "2×2",
+				"nature": "0 → 30",
+				"comfort": "0 → 30",
+				"sport": "0 → 30",
+				"play": "0 → 30",
+				"ticket": 10,
+				"popularity": 0
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 214 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c214",
+			"names": {
+				"zh-Hans": "办公室基地",
+				"zh-Hant": "辦公室基地"
+			},
+			"stats": {
+				"size": "2×2",
+				"nature": "0 → 30",
+				"comfort": "0 → 30",
+				"sport": "0 → 30",
+				"play": "0 → 30",
+				"ticket": 10,
+				"popularity": 0
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 215 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-c215",
+			"names": {
+				"zh-Hans": "要塞基地",
+				"zh-Hant": "要塞基地"
+			},
+			"stats": {
+				"size": "2×2",
+				"nature": "0 → 30",
+				"comfort": "0 → 30",
+				"sport": "0 → 30",
+				"play": "0 → 30",
+				"ticket": 10,
+				"popularity": 0
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip.txt 第 216 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		}
+	]
+}

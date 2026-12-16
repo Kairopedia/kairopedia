@@ -1,0 +1,317 @@
+---
+import type { SearchGameItem } from '@/components/search-modal'
+
+import { Badge, KAIRO_THEME_INIT_SCRIPT } from '@kairopedia/ui'
+import { ThemeToggle } from '@kairopedia/ui/theme-toggle'
+
+import CharacterCard from '@/components/character-card.astro'
+import { SearchModal } from '@/components/search-modal'
+import { getCharacters, PICK_CHARACTERS_SCRIPT, sampleCharacters } from '@/lib/characters'
+import { getAllGames, getComboTabLabel, getGameIconUrl, getInitialRelease, getSearchAliases } from '@/lib/data'
+import { formatTag, pickText } from '@/lib/i18n'
+import { getNews } from '@/lib/news'
+import { formatPageTitle, SITE } from '@/lib/site'
+
+import '@/styles/global.css'
+
+interface Props {
+	description?: string
+	jsonLd?: Record<string, unknown>
+	noindex?: boolean
+	title?: string
+}
+
+const {
+	description = SITE.description,
+	jsonLd,
+	noindex = false,
+	title,
+} = Astro.props
+
+const fullTitle = formatPageTitle(title)
+const canonicalUrl = new URL(Astro.url.pathname, SITE.url).toString()
+const pathname = Astro.url.pathname
+const hasNews = (await getNews()).length > 0
+// Each page offers its own few heads; one is picked per visit. The box below fits 20×18 sprite pixels.
+const headPool = sampleCharacters(
+	(await getCharacters()).filter(({ sprite }) => sprite.width <= 20 && sprite.head <= 18),
+	pathname,
+	8,
+)
+
+const NAV_ITEMS = [
+	{
+		active: pathname === '/' || pathname.startsWith('/games/'),
+		href: '/',
+		label: '作品',
+	},
+	{
+		active: pathname === '/archive' || pathname.startsWith('/archive/'),
+		href: '/archive',
+		label: '早期档案',
+	},
+	{
+		active: pathname === '/news' || pathname.startsWith('/news/'),
+		href: '/news',
+		label: '资讯',
+	},
+	{
+		active: pathname === '/devlog' || pathname.startsWith('/devlog/'),
+		href: '/devlog',
+		label: 'Devlog',
+	},
+	{
+		active: pathname === '/maker' || pathname.startsWith('/maker/'),
+		href: '/maker',
+		label: '小人',
+	},
+].filter(item => item.href !== '/news' || hasNews)
+
+const allGames = (await getAllGames()).toSorted((a, b) => getInitialRelease(b.game).sortKey.localeCompare(getInitialRelease(a.game).sortKey))
+const searchGames: SearchGameItem[] = allGames.map(bundle => ({
+	comboTitle: bundle.game.hasCombos ? getComboTabLabel(bundle) : undefined,
+	hasCombos: bundle.game.hasCombos,
+	iconUrl: getGameIconUrl(bundle.game),
+	id: bundle.game.id,
+	keywords: [
+		bundle.game.id,
+		bundle.game.names['zh-Hans'],
+		bundle.game.names.ja,
+		bundle.game.names.en,
+		...getSearchAliases(bundle.game),
+		...bundle.game.tags,
+		...bundle.game.tags.map(tag => formatTag(tag)),
+	].filter((value): value is string => Boolean(value)),
+	name: pickText(bundle.game.names),
+	primaryPlatform: bundle.game.releases[0]?.platform,
+	subtitle: bundle.game.names.ja,
+}))
+---
+
+<!doctype html>
+<html lang="zh-CN">
+	<head>
+		<meta charset="utf-8" />
+		<meta content="width=device-width, initial-scale=1" name="viewport" />
+		<title>{fullTitle}</title>
+		<meta content={description} name="description" />
+		{noindex && <meta content="noindex" name="robots" />}
+		<link href="/favicon.svg" rel="icon" type="image/svg+xml" />
+		<link href={canonicalUrl} rel="canonical" />
+		<meta content={SITE.title} property="og:site_name" />
+		<meta content={fullTitle} property="og:title" />
+		<meta content={description} property="og:description" />
+		<meta content={canonicalUrl} property="og:url" />
+		<meta content="website" property="og:type" />
+		<script set:html={KAIRO_THEME_INIT_SCRIPT} is:inline />
+		{jsonLd && (
+			<script set:html={JSON.stringify(jsonLd)} type="application/ld+json" is:inline />
+		)}
+	</head>
+	<body class="relative isolate flex min-h-screen flex-col">
+		<a
+			class="
+				sr-only
+				focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:bg-kairo-paper focus:px-4 focus:py-2 focus:font-semibold focus:text-kairo-ink
+			"
+			href="#main-content"
+		>跳到主要内容</a>
+		<!-- Zero-tab frosted sticky Kairo-UI topbar -->
+		<header class="sticky top-0 z-30 border-b border-kairo-border-hairline bg-kairo-canvas/88 backdrop-blur-md">
+			<div class="
+				mx-auto flex h-13 w-full max-w-5xl items-center justify-between gap-3 px-4
+				sm:h-14 sm:px-6
+			"
+			>
+				<div class="flex min-w-0 items-center gap-3">
+					<div class="
+						inline-flex shrink-0 items-center gap-2
+						sm:gap-2.5
+					"
+					>
+						{headPool.length > 0 && (
+							<>
+								<div class="-mx-1 flex h-9 w-10 items-end justify-center" data-pool={JSON.stringify(headPool)} data-unit="2">
+									<button
+										class="
+											cursor-pointer rounded-[3px] transition-transform duration-100 ease-pixel
+											hover:-translate-y-0.5
+										"
+										data-character="head"
+										popovertarget="character-card"
+										type="button"
+										hidden
+									>
+										<span class="block overflow-hidden"><img alt="" class="max-w-none pixel-art" /></span>
+									</button>
+								</div>
+								<script set:html={PICK_CHARACTERS_SCRIPT} is:inline />
+							</>
+						)}
+						<a
+							class="
+								inline-flex items-center text-kairo-ink no-underline
+								hover:no-underline
+							"
+							href="/"
+						>
+							<span class="inline-flex items-center gap-2">
+								<span class="
+									font-pixel-en text-[13px] tracking-tight text-kairo-ink
+									sm:text-sm
+								"
+								>
+									KAIROPEDIA
+								</span>
+								<Badge
+									className="
+										hidden
+										lg:inline-flex
+									"
+									variant="amber"
+								>
+									开罗百科
+								</Badge>
+							</span>
+						</a>
+					</div>
+
+					<span
+						class="
+							hidden h-3.5 w-px bg-kairo-border-hairline
+							md:block
+						"
+						aria-hidden="true"
+					/>
+
+					<nav
+						class="
+							hidden items-center gap-1
+							md:flex
+						"
+						aria-label="主导航"
+					>
+						{NAV_ITEMS.map(item => (
+							<a
+								class={`
+									rounded-[4px] px-2.5 py-1 font-pixel text-xs no-underline transition-colors
+									hover:no-underline
+									${item.active
+									? 'bg-kairo-surface text-kairo-ink'
+									: `
+										text-kairo-ink-muted
+										hover:bg-kairo-surface/75 hover:text-kairo-ink
+									`}
+								`}
+								aria-current={item.active ? 'page' : undefined}
+								href={item.href}
+							>
+								{item.label}
+							</a>
+						))}
+					</nav>
+				</div>
+
+				<div class="
+					flex items-center gap-1.5
+					sm:gap-2
+				"
+				>
+					<a
+						class="
+							inline-flex h-8 items-center px-1.5 font-pixel text-xs whitespace-nowrap text-kairo-ink-muted no-underline
+							md:hidden
+						"
+						href="/maker"
+					>小人</a>
+					<SearchModal games={searchGames} hasNews={hasNews} client:load />
+					<ThemeToggle client:load />
+				</div>
+			</div>
+		</header>
+		<CharacterCard />
+
+		<!-- Optional full-bleed banner slot (per-game accent header band) -->
+		<slot name="banner" />
+
+		<main
+			class="
+				mx-auto w-full max-w-5xl flex-1 scroll-mt-16 px-4 py-5
+				sm:px-6 sm:py-7
+			"
+			data-pagefind-body={noindex ? undefined : ''}
+			id="main-content"
+			tabindex="-1"
+		>
+			<slot />
+		</main>
+
+		<!-- Light, cozy single-line Kairo-UI footer -->
+		<footer class="mt-14 border-t border-kairo-border-hairline">
+			<div class="
+				mx-auto flex w-full max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-5
+				text-xs text-kairo-ink-muted
+				sm:px-6
+			"
+			>
+				<div class="inline-flex items-center gap-2">
+					<img
+						alt=""
+						class="h-3.25 w-4 shrink-0 pixel-art"
+						height={13}
+						src="/pixel/kairo-logo.png"
+						width={16}
+					/>
+					<span class="font-pixel-en text-[11px] text-kairo-ink">KAIROPEDIA</span>
+					<span aria-hidden="true" class="text-kairo-border-soft">·</span>
+					<span>非官方开罗游戏百科</span>
+				</div>
+
+				<div class="flex flex-wrap items-center gap-4 font-pixel text-xs">
+					{NAV_ITEMS.filter(item => item.href !== '/').map(item => (
+						<a
+							class="
+								text-kairo-ink-muted no-underline transition-colors
+								hover:text-kairo-amber-deep hover:underline
+							"
+							href={item.href}
+						>
+							{item.href === '/maker' ? '小人生成器' : item.label}
+						</a>
+					))}
+					<a
+						class="
+							text-kairo-ink-muted no-underline transition-colors
+							hover:text-kairo-amber-deep hover:underline
+						"
+						href="/about"
+					>
+						关于与许可
+					</a>
+					<a
+						class="
+							text-kairo-ink-muted no-underline transition-colors
+							hover:text-kairo-amber-deep hover:underline
+						"
+						href="https://ui.kairopedia.com"
+						rel="noreferrer"
+						target="_blank"
+					>
+						Kairo-UI
+					</a>
+					<a
+						class="
+							text-kairo-ink-muted no-underline transition-colors
+							hover:text-kairo-amber-deep hover:underline
+						"
+						href={SITE.github}
+						rel="noreferrer"
+						target="_blank"
+					>
+						GitHub
+					</a>
+				</div>
+			</div>
+		</footer>
+	</body>
+</html>

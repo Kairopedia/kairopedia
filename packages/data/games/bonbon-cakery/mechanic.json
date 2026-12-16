@@ -1,0 +1,312 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "bonbon-cakery",
+	"type": "mechanic",
+	"columns": {
+		"condition": {
+			"label": "触发条件（香精放入时不触发，重复用料可能失效）"
+		},
+		"effect": {
+			"label": "效果"
+		},
+		"options": {
+			"label": "候选食材（按Lv1或类别筛选，不含香精）"
+		}
+	},
+	"items": [
+		{
+			"id": "mechanic-1",
+			"names": {
+				"zh-Hans": "点睛色",
+				"ja": "アクセントカラー",
+				"en": "Accent Color"
+			},
+			"category": "配色",
+			"stats": {
+				"condition": "白或黄色基底加红色装饰，或红配绿、黄配紫",
+				"effect": "提升分量"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/okashi/08#c9e0c792 ； 英文名：Android 联网版 2.2.7 日英语言包 text 134-1"
+		},
+		{
+			"id": "mechanic-2",
+			"names": {
+				"zh-Hans": "佳配色",
+				"ja": "ナイスカラー",
+				"en": "Nice Color"
+			},
+			"category": "配色",
+			"stats": {
+				"condition": "红配绿、黄配紫或黄配蓝",
+				"effect": "提升分量"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/okashi/08#c9e0c792 ； 英文名：Android 联网版 2.2.7 日英语言包 text 135-1"
+		},
+		{
+			"id": "mechanic-3",
+			"names": {
+				"zh-Hans": "完美配色",
+				"ja": "パーフェクトカラー",
+				"en": "Perfect Color"
+			},
+			"category": "配色",
+			"stats": {
+				"condition": "与已有材料或盘子同色，部分材料判定规律不明",
+				"effect": "提升分量"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/okashi/08#c9e0c792 ； 英文名：Android 联网版 2.2.7 日英语言包 text 132-1"
+		},
+		{
+			"id": "mechanic-4",
+			"names": {
+				"zh-Hans": "嚼劲十足",
+				"ja": "ナイスハゴタエ",
+				"en": "Nice Texture"
+			},
+			"category": "属性",
+			"stats": {
+				"condition": "至少两份口感各为+2以上的材料",
+				"effect": "提升美味",
+				"options": "整颗栗子、椰果、糖艺装饰、巧克力工艺·极、皇冠饼干、星星饼干、抹茶巧克力"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/okashi/08#c9e0c792 ； 英文名：Android 联网版 2.2.7 日英语言包 text 133-1 ； https://wikiwiki.jp/kairoparknew/okashi/05（按食材表和连击条件筛选，简中暂译，非实测组合）"
+		},
+		{
+			"id": "mechanic-5",
+			"names": {
+				"zh-Hans": "侘寂连击",
+				"ja": "ワビサビコンボ",
+				"en": "Japanese Combo"
+			},
+			"category": "材料",
+			"stats": {
+				"condition": "和果子类至少两份，和风盘、漆盘也计入",
+				"effect": "提升分量和香气",
+				"options": "金平糖、琥珀糖、整颗栗子、栗子奶油、紫薯奶油、芝麻、黄豆粉、抹茶粉、雏祭米果、青豆粉、抹茶巧克力、黑糖蜜、红豆沙、抹茶酱"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/okashi/08#c9e0c792 ； 英文名：Android 联网版 2.2.7 日英语言包 text 136-1 ； https://wikiwiki.jp/kairoparknew/okashi/05（按食材表和连击条件筛选，简中暂译，非实测组合）"
+		},
+		{
+			"id": "mechanic-6",
+			"names": {
+				"zh-Hans": "金时",
+				"ja": "ザ・キントキ",
+				"en": "Uji-Kintoki"
+			},
+			"category": "材料",
+			"stats": {
+				"condition": "红豆沙配抹茶，攻略未细分抹茶种类",
+				"effect": "全属性小幅提升"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/okashi/08#c9e0c792 ； 英文名：Android 联网版 2.2.7 日英语言包 text 138-1"
+		},
+		{
+			"id": "mechanic-7",
+			"names": {
+				"zh-Hans": "糖浆装饰",
+				"ja": "デコデコシロップ",
+				"en": "Decor Syrup"
+			},
+			"category": "顺序",
+			"stats": {
+				"condition": "先淋糖浆，再放装饰",
+				"effect": "全属性提升，首次增幅较大"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/okashi/08#c9e0c792 ； 英文名：Android 联网版 2.2.7 日英语言包 text 141-1"
+		},
+		{
+			"id": "mechanic-8",
+			"names": {
+				"zh-Hans": "豪华装饰",
+				"ja": "ダイナミックデコ",
+				"en": "Dynamic Combo"
+			},
+			"category": "大小",
+			"stats": {
+				"condition": "至少两份大盘专用装饰",
+				"effect": "提升分量和美味",
+				"options": "水果山、糖艺装饰、香蕉、猕猴桃、装饰奶油、大薄荷叶、满满草莓、可可粉、雏祭米果、西柚"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/okashi/08#c9e0c792 ； 英文名：Android 联网版 2.2.7 日英语言包 text 140-1 ； https://wikiwiki.jp/kairoparknew/okashi/05（按食材表和连击条件筛选，简中暂译，非实测组合）"
+		},
+		{
+			"id": "mechanic-9",
+			"names": {
+				"zh-Hans": "松软连击",
+				"ja": "フンワーリコンボ",
+				"en": "Fluffy Combo"
+			},
+			"category": "属性",
+			"stats": {
+				"condition": "至少两份口感各为−2以下的材料",
+				"effect": "提升美味和香气",
+				"options": "水果山、装饰奶油、满满草莓、无糖鲜奶油、草莓酱、黑糖蜜、打发奶油、红豆沙、蓝莓酱、卡仕达酱、枫糖浆、抹茶酱、苦瓜汁、南瓜泥、热带果酱"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/okashi/08#c9e0c792 ； 英文名：Android 联网版 2.2.7 日英语言包 text 142-1 ； https://wikiwiki.jp/kairoparknew/okashi/05（按食材表和连击条件筛选，简中暂译，非实测组合）"
+		},
+		{
+			"id": "mechanic-10",
+			"names": {
+				"zh-Hans": "糖浆连击",
+				"ja": "シロップコンボ",
+				"en": "Syrup Combo"
+			},
+			"category": "顺序",
+			"stats": {
+				"condition": "在装饰或基底上淋糖浆",
+				"effect": "提升美味"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/okashi/08#c9e0c792 ； 英文名：Android 联网版 2.2.7 日英语言包 text 128-1"
+		},
+		{
+			"id": "mechanic-11",
+			"names": {
+				"zh-Hans": "水果连击",
+				"ja": "フルーツコンボ",
+				"en": "Fruit Combo"
+			},
+			"category": "材料",
+			"stats": {
+				"condition": "水果类或草莓类至少两份；整颗栗子、栗子奶油、紫薯奶油、椰奶也算，粉红胡椒、椰果、热带果酱不算",
+				"effect": "全属性小幅提升",
+				"options": "整颗栗子、栗子奶油、紫薯奶油、水果山、大草莓、三重草莓、樱桃、蜜瓜、蓝莓、香蕉、猕猴桃、葡萄、满满草莓、西柚、草莓酱、蓝莓酱、椰奶、树莓酱、猕猴桃酱"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/okashi/08#c9e0c792 ； 英文名：Android 联网版 2.2.7 日英语言包 text 125-1 ； https://wikiwiki.jp/kairoparknew/okashi/05（按食材表和连击条件筛选，简中暂译，非实测组合）"
+		},
+		{
+			"id": "mechanic-12",
+			"names": {
+				"zh-Hans": "甜蜜连击",
+				"ja": "スイーツコンボ",
+				"en": "Sweet Combo"
+			},
+			"category": "属性",
+			"stats": {
+				"condition": "至少两份甜度各为+1以上的材料",
+				"effect": "提升美味和香气，多次触发增幅较大",
+				"options": "金平糖、琥珀糖、栗子奶油、紫薯奶油、交叉巧克力、巧克力棒、鲜奶油、黄豆粉、蜜瓜、迷你冰淇淋、豪华巧克力、糖艺装饰、巧克力牌、香蕉、装饰奶油、巧克力彩针、薰衣草巧克力、巧克力工艺·极、皇冠饼干、开罗糖、金色糖珠、银色糖珠、可可粉、星星饼干、青豆粉、抹茶巧克力、巧克力卷、松露巧克力球、黑糖蜜、打发奶油、红豆沙、卡仕达酱、枫糖浆、椰奶"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/okashi/08#c9e0c792 ； 英文名：Android 联网版 2.2.7 日英语言包 text 126-1 ； https://wikiwiki.jp/kairoparknew/okashi/05（按食材表和连击条件筛选，简中暂译，非实测组合）"
+		},
+		{
+			"id": "mechanic-13",
+			"names": {
+				"zh-Hans": "平衡连击",
+				"ja": "バランスコンボ",
+				"en": "Balance Combo"
+			},
+			"category": "大小",
+			"stats": {
+				"condition": "大型装饰后放中型装饰叠得更高，或大盘上放中盘也能用的基底",
+				"effect": "提升分量，靠基底触发不能接金字塔"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/okashi/08#c9e0c792 ； 英文名：Android 联网版 2.2.7 日英语言包 text 127-1"
+		},
+		{
+			"id": "mechanic-14",
+			"names": {
+				"zh-Hans": "高热量",
+				"ja": "ビッグカロリー",
+				"en": "High Calorie"
+			},
+			"category": "大小",
+			"stats": {
+				"condition": "放上大盘专用蛋糕",
+				"effect": "提升分量"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/okashi/08#c9e0c792 ； 英文名：Android 联网版 2.2.7 日英语言包 text 130-1"
+		},
+		{
+			"id": "mechanic-15",
+			"names": {
+				"zh-Hans": "蒙布朗连击",
+				"ja": "モンブランコンボ",
+				"en": "Alpine Combo"
+			},
+			"category": "材料",
+			"stats": {
+				"condition": "栗子奶油配整颗栗子",
+				"effect": "提升美味和香气",
+				"options": "整颗栗子、栗子奶油"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/okashi/08#c9e0c792 ； 英文名：Android 联网版 2.2.7 日英语言包 text 139-1 ； https://wikiwiki.jp/kairoparknew/okashi/05（按食材表和连击条件筛选，简中暂译，非实测组合）"
+		},
+		{
+			"id": "mechanic-16",
+			"names": {
+				"zh-Hans": "金字塔连击",
+				"ja": "ピラミッドコンボ",
+				"en": "Pyramid Combo"
+			},
+			"category": "大小",
+			"stats": {
+				"condition": "用装饰触发平衡后，再放中型装饰继续叠高",
+				"effect": "大幅提升分量"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/okashi/08#c9e0c792 ； 英文名：Android 联网版 2.2.7 日英语言包 text 131-1"
+		},
+		{
+			"id": "mechanic-17",
+			"names": {
+				"zh-Hans": "豪华拼盘连击",
+				"ja": "グレイトアラモード",
+				"en": "Great A La Mode"
+			},
+			"category": "材料",
+			"stats": {
+				"condition": "奶油类搭配水果类或草莓类，只计基底和装饰",
+				"effect": "提升美味和香气"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/okashi/08#c9e0c792 ； 英文名：Android 联网版 2.2.7 日英语言包 text 137-1"
+		},
+		{
+			"id": "mechanic-18",
+			"names": {
+				"zh-Hans": "清凉连击",
+				"ja": "クールコンボ",
+				"en": "Cool Combo"
+			},
+			"category": "属性",
+			"stats": {
+				"condition": "至少两份温度各不高于9℃的材料",
+				"effect": "提升美味，多次触发增幅较大",
+				"options": "琥珀糖、水果山、大草莓、三重草莓、樱桃、蜜瓜、椰果、迷你冰淇淋、巧克力牌、蓝莓、香蕉、猕猴桃、葡萄、装饰奶油、巧克力彩针、满满草莓、巧克力工艺·极、开罗糖、西柚、草莓酱、黑糖蜜、打发奶油、红豆沙、蓝莓酱、咖啡糖浆、树莓酱、猕猴桃酱、热带果酱"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/okashi/08#c9e0c792 ； 英文名：Android 联网版 2.2.7 日英语言包 text 129-1 ； https://wikiwiki.jp/kairoparknew/okashi/05（按食材表和连击条件筛选，简中暂译，非实测组合）"
+		},
+		{
+			"id": "mechanic-19",
+			"names": {
+				"zh-Hans": "豪华餐盘",
+				"ja": "ゴージャスオサーラ",
+				"en": "Gorgeous Plate"
+			},
+			"category": "顺序",
+			"stats": {
+				"condition": "大盘上先淋糖浆",
+				"effect": "提升分量"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/okashi/08#c9e0c792 ； 英文名：Android 联网版 2.2.7 日英语言包 text 143-1"
+		}
+	],
+	"label": "创作连击条件"
+}

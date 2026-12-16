@@ -1,0 +1,1743 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "jumbo-airport-story",
+	"type": "customer",
+	"label": "旅客与登场条件",
+	"columns": {
+		"need": {
+			"label": "出现时机"
+		},
+		"fanTargets": {
+			"label": "粉丝各需达到60人的居民"
+		},
+		"gift": {
+			"label": "通关礼物"
+		},
+		"members": {
+			"label": "团体成员"
+		},
+		"cap": {
+			"label": "满意度上限（推测）"
+		},
+		"claim": {
+			"label": "索赔比例（推测）"
+		},
+		"home": {
+			"label": "居住城市"
+		},
+		"cityAccess": {
+			"label": "居住城市开放条件"
+		}
+	},
+	"items": [
+		{
+			"id": "customer-h48",
+			"names": {
+				"zh-Hans": "地产大亨",
+				"zh-Hant": "不動產王",
+				"ja": "不動産王",
+				"en": "Real Estate Magnate"
+			},
+			"category": "老年男性",
+			"stats": {
+				"need": "受邀来访：执行「招待地产大亨」（第2年4月12:00以后）",
+				"cap": 60
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 48 行（编号 48）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 quest.txt 第 29 行（编号 30）"
+		},
+		{
+			"id": "customer-h53",
+			"names": {
+				"zh-Hans": "航空工程师",
+				"zh-Hant": "航空工程師",
+				"ja": "航空エンジニア",
+				"en": "Flight Engineer"
+			},
+			"category": "中年男性",
+			"stats": {
+				"need": "受邀来访：执行「招待航空工程师」（第2年1月12:00以后且已解锁研究所）",
+				"cap": 60
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 50 行（编号 53）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 events.txt 第 129 行（编号 237）、quest.txt 第 26 行（编号 1）"
+		},
+		{
+			"id": "customer-h54",
+			"names": {
+				"zh-Hans": "高级工程师",
+				"zh-Hant": "高階工程師",
+				"ja": "上級エンジニア",
+				"en": "Highly Skilled Engineer"
+			},
+			"category": "中年男性",
+			"stats": {
+				"need": "受邀来访：执行「招待高级工程师」（第2年8月10:00以后且拥有至少1架飞机）",
+				"cap": 60
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 51 行（编号 54）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 events.txt 第 139 行（编号 247）、quest.txt 第 27 行（编号 5）"
+		},
+		{
+			"id": "customer-h180",
+			"names": {
+				"zh-Hans": "神西市长（No.180）",
+				"zh-Hant": "神西市長（第180號）"
+			},
+			"category": "老年男性",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 city.txt 第 4 行（编号 2）",
+			"stats": {
+				"need": "作为旅客：与当地航空公司签约期间，已见过神西的其他4组居民，且粉丝均达到60人以上",
+				"fanTargets": "商人、服装业者、喜剧演员、舞伎",
+				"gift": "奖牌×2",
+				"cap": 30,
+				"claim": "110",
+				"home": "神西"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 55 行（编号 180） ； https://wikiwiki.jp/kairoparknew/airport/04"
+		},
+		{
+			"id": "customer-h181",
+			"names": {
+				"zh-Hans": "北海市长（No.181）",
+				"zh-Hant": "北海市長（第181號）"
+			},
+			"category": "中年女性",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 city.txt 第 6 行（编号 4）",
+			"stats": {
+				"need": "作为旅客：与当地航空公司签约期间，已见过北海的其他4组居民，且粉丝均达到60人以上",
+				"fanTargets": "登山家、摄影家、水手、漫画家",
+				"gift": "奖牌×2",
+				"cap": 30,
+				"claim": "110",
+				"home": "北海"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 56 行（编号 181） ； https://wikiwiki.jp/kairoparknew/airport/04"
+		},
+		{
+			"id": "customer-h182",
+			"names": {
+				"zh-Hans": "大函市长（No.182）",
+				"zh-Hant": "大函市長（第182號）"
+			},
+			"category": "中年男性",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 city.txt 第 7 行（编号 5）",
+			"stats": {
+				"need": "作为旅客：与当地航空公司签约期间，已见过大函的其他4组居民，且粉丝均达到60人以上",
+				"fanTargets": "跆拳道手、化妆品柜台导购（No.117）、职业玩家、偶像",
+				"gift": "奖牌×2",
+				"cap": 30,
+				"claim": "110",
+				"home": "大函"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 57 行（编号 182） ； https://wikiwiki.jp/kairoparknew/airport/04"
+		},
+		{
+			"id": "customer-h183",
+			"names": {
+				"zh-Hans": "函中市长（No.183）",
+				"zh-Hant": "罕中市長（第183號）"
+			},
+			"category": "年轻女性",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 city.txt 第 8 行（编号 6）",
+			"stats": {
+				"need": "作为旅客：与当地航空公司签约期间，已见过函中的其他4组居民，且粉丝均达到60人以上",
+				"fanTargets": "面点师、美容师（No.121）、动作明星、旅游代购",
+				"gift": "奖牌×2",
+				"cap": 30,
+				"claim": "110",
+				"home": "函中"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 58 行（编号 183） ； https://wikiwiki.jp/kairoparknew/airport/04"
+		},
+		{
+			"id": "customer-h184",
+			"names": {
+				"zh-Hans": "雪域市长（No.184）",
+				"zh-Hant": "斯諾蘭市長（第184號）"
+			},
+			"category": "年轻男性",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 city.txt 第 9 行（编号 7）",
+			"stats": {
+				"need": "作为旅客：与当地航空公司签约期间，已见过雪域的其他4组居民，且粉丝均达到60人以上",
+				"fanTargets": "猎人、滑雪选手、钢琴家、芭蕾舞者",
+				"gift": "奖牌×2",
+				"cap": 30,
+				"claim": "110",
+				"home": "雪域"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 59 行（编号 184） ； https://wikiwiki.jp/kairoparknew/airport/04"
+		},
+		{
+			"id": "customer-h185",
+			"names": {
+				"zh-Hans": "德意奇市长（No.185）",
+				"zh-Hant": "德意吱市長（第185號）"
+			},
+			"category": "中年男性",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 city.txt 第 10 行（编号 8）",
+			"stats": {
+				"need": "作为旅客：与当地航空公司签约期间，已见过德意奇的其他4组居民，且粉丝均达到60人以上",
+				"fanTargets": "画家、研究员、F1赛车手、天文学家",
+				"gift": "奖牌×2",
+				"cap": 30,
+				"claim": "110",
+				"home": "德意奇"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 60 行（编号 185） ； https://wikiwiki.jp/kairoparknew/airport/04"
+		},
+		{
+			"id": "customer-h186",
+			"names": {
+				"zh-Hans": "及埃市长（No.186）",
+				"zh-Hant": "及埃市長（第186號）"
+			},
+			"category": "老年男性",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 city.txt 第 11 行（编号 9）",
+			"stats": {
+				"need": "作为旅客：与当地航空公司签约期间，已见过及埃的其他4组居民，且粉丝均达到60人以上",
+				"fanTargets": "商队、占卜师、大富翁、大学教授",
+				"gift": "奖牌×2",
+				"cap": 30,
+				"claim": "110",
+				"home": "及埃"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 61 行（编号 186） ； https://wikiwiki.jp/kairoparknew/airport/04"
+		},
+		{
+			"id": "customer-h187",
+			"names": {
+				"zh-Hans": "巴黎安尼市长（No.187）",
+				"zh-Hant": "巴里尼市長（第187號）"
+			},
+			"category": "老年女性",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 city.txt 第 12 行（编号 10）",
+			"stats": {
+				"need": "作为旅客：与当地航空公司签约期间，已见过巴黎安尼的其他4组居民，且粉丝均达到60人以上",
+				"fanTargets": "厨师、设计师（No.137）、贵族家庭、超级模特",
+				"gift": "奖牌×2",
+				"cap": 30,
+				"claim": "110",
+				"home": "巴黎安尼"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 62 行（编号 187） ； https://wikiwiki.jp/kairoparknew/airport/04"
+		},
+		{
+			"id": "customer-h188",
+			"names": {
+				"zh-Hans": "威夷夏王国市长（No.188）",
+				"zh-Hant": "威夷夏王國市長（第188號）"
+			},
+			"category": "中年男性",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 city.txt 第 13 行（编号 11）",
+			"stats": {
+				"need": "作为旅客：与当地航空公司签约期间，已见过威夷夏王国的其他4组居民，且粉丝均达到60人以上",
+				"fanTargets": "冲浪手、草裙舞者、酒店老板、名流",
+				"gift": "奖牌×2",
+				"cap": 30,
+				"claim": "110",
+				"home": "威夷夏王国"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 63 行（编号 188） ； https://wikiwiki.jp/kairoparknew/airport/04"
+		},
+		{
+			"id": "customer-h189",
+			"names": {
+				"zh-Hans": "梅利坚市长（No.189）",
+				"zh-Hant": "麻美利加市長（第189號）"
+			},
+			"category": "中年男性",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 city.txt 第 14 行（编号 12）",
+			"stats": {
+				"need": "作为旅客：与当地航空公司签约期间，已见过梅利坚的其他4组居民，且粉丝均达到60人以上",
+				"fanTargets": "牛仔、啦啦队、电影导演、财阀夫妻",
+				"gift": "奖牌×2",
+				"cap": 30,
+				"claim": "110",
+				"home": "梅利坚"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 64 行（编号 189） ； https://wikiwiki.jp/kairoparknew/airport/04"
+		},
+		{
+			"id": "customer-h60",
+			"names": {
+				"zh-Hans": "普通职员",
+				"zh-Hant": "一般職員",
+				"ja": "ヒラ社員",
+				"en": "Biz-man"
+			},
+			"category": "年轻男性",
+			"stats": {
+				"need": "完成委托「机场宣传」",
+				"gift": "奖牌",
+				"cap": 30
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 65 行（编号 60） ； https://wikiwiki.jp/kairoparknew/airport/04",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 quest.txt 第 2 行（编号 2）"
+		},
+		{
+			"id": "customer-h61",
+			"names": {
+				"zh-Hans": "背包客",
+				"zh-Hant": "背包客",
+				"ja": "バックパッカー",
+				"en": "Backpacker"
+			},
+			"category": "年轻男性",
+			"stats": {
+				"need": "完成委托资助路费（普通职员的粉丝达到30人以上时出现该委托）",
+				"gift": "奖牌",
+				"cap": 30
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 66 行（编号 61）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 quest.txt 第 37 行（编号 50）"
+		},
+		{
+			"id": "customer-h62",
+			"names": {
+				"zh-Hans": "投机者",
+				"zh-Hant": "賭徒",
+				"ja": "ギャンブラー",
+				"en": "High Roller"
+			},
+			"category": "年轻男性",
+			"stats": {
+				"need": "完成委托本金融资（背包客的粉丝达到30人以上时出现该委托）",
+				"gift": "奖牌",
+				"cap": 30
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 67 行（编号 62）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 quest.txt 第 38 行（编号 51）"
+		},
+		{
+			"id": "customer-h64",
+			"names": {
+				"zh-Hans": "课长",
+				"zh-Hant": "課長",
+				"ja": "課長",
+				"en": "Manager"
+			},
+			"category": "中年男性",
+			"stats": {
+				"need": "完成委托克服恐惧（普通职员的粉丝达到10人以上时出现该委托）",
+				"gift": "奖牌",
+				"cap": 30
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 68 行（编号 64）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 quest.txt 第 39 行（编号 53）"
+		},
+		{
+			"id": "customer-h66",
+			"names": {
+				"zh-Hans": "探险家",
+				"zh-Hant": "探險家",
+				"ja": "探検家",
+				"en": "Explorer"
+			},
+			"category": "中年男性",
+			"stats": {
+				"need": "完成委托丛林分公司（课长的粉丝达到30人以上时出现该委托）",
+				"gift": "奖牌",
+				"cap": 30
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 69 行（编号 66）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 quest.txt 第 40 行（编号 58）"
+		},
+		{
+			"id": "customer-h68",
+			"names": {
+				"zh-Hans": "散步老人",
+				"zh-Hant": "愛散步的老人",
+				"ja": "お散歩老人",
+				"en": "Elderly Passer-By"
+			},
+			"category": "老年男性",
+			"stats": {
+				"gift": "奖牌",
+				"cap": 30
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 70 行（编号 68）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 items.txt 第 10 行（编号 17）、customerZones.txt 第 6 行（编号 4）"
+		},
+		{
+			"id": "customer-h67",
+			"names": {
+				"zh-Hans": "陶艺家",
+				"zh-Hant": "陶藝專家",
+				"ja": "陶芸家",
+				"en": "Potter"
+			},
+			"category": "老年男性",
+			"stats": {
+				"need": "完成委托陶罐创作之路（散步老人的粉丝达到30人以上时出现该委托）",
+				"gift": "奖牌",
+				"cap": 30
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 71 行（编号 67）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 quest.txt 第 42 行（编号 56）"
+		},
+		{
+			"id": "customer-h70",
+			"names": {
+				"zh-Hans": "会长",
+				"zh-Hant": "會長",
+				"ja": "会長",
+				"en": "CEO"
+			},
+			"category": "老年男性",
+			"stats": {
+				"need": "完成委托开采黄金（探险家的粉丝达到60人以上时出现该委托）",
+				"gift": "奖牌",
+				"cap": 30
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 72 行（编号 70）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 quest.txt 第 41 行（编号 55）"
+		},
+		{
+			"id": "customer-h71",
+			"names": {
+				"zh-Hans": "政治家",
+				"zh-Hant": "政治家",
+				"ja": "政治家",
+				"en": "Governor"
+			},
+			"category": "团体",
+			"stats": {
+				"need": "完成委托参加选举（会长的粉丝达到30人以上时出现该委托）",
+				"gift": "奖牌",
+				"cap": 30
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 73 行（编号 71）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 quest.txt 第 50 行（编号 59）"
+		},
+		{
+			"id": "customer-h72",
+			"names": {
+				"zh-Hans": "女大学生",
+				"zh-Hant": "女大學生",
+				"ja": "女子大生",
+				"en": "Female College Student"
+			},
+			"category": "年轻女性",
+			"stats": {
+				"gift": "奖牌",
+				"cap": 30
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 74 行（编号 72）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 items.txt 第 10 行（编号 17）、customerZones.txt 第 3 行（编号 1）"
+		},
+		{
+			"id": "customer-h73",
+			"names": {
+				"zh-Hans": "志愿者",
+				"zh-Hant": "志工",
+				"ja": "ボランティア",
+				"en": "Volunteer"
+			},
+			"category": "年轻女性",
+			"stats": {
+				"need": "完成委托志愿者活动（女大学生的粉丝达到40人以上时出现该委托）",
+				"gift": "奖牌",
+				"cap": 30
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 75 行（编号 73）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 quest.txt 第 43 行（编号 60）"
+		},
+		{
+			"id": "customer-h75",
+			"names": {
+				"zh-Hans": "自由撰稿人",
+				"zh-Hant": "自由撰稿人",
+				"ja": "フリーライター",
+				"en": "Journalist"
+			},
+			"category": "年轻女性",
+			"stats": {
+				"need": "完成委托资助出版费（志愿者的粉丝达到30人以上时出现该委托）",
+				"gift": "奖牌",
+				"cap": 30
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 76 行（编号 75）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 quest.txt 第 44 行（编号 62）"
+		},
+		{
+			"id": "customer-h76",
+			"names": {
+				"zh-Hans": "主妇",
+				"zh-Hant": "主婦",
+				"ja": "主婦",
+				"en": "Housewife"
+			},
+			"category": "中年女性",
+			"stats": {
+				"gift": "奖牌",
+				"cap": 30
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 77 行（编号 76）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 items.txt 第 10 行（编号 17）、customerZones.txt 第 5 行（编号 3）"
+		},
+		{
+			"id": "customer-h78",
+			"names": {
+				"zh-Hans": "翻译家",
+				"zh-Hant": "翻譯家",
+				"ja": "翻訳家",
+				"en": "Translator"
+			},
+			"category": "中年女性",
+			"stats": {
+				"need": "完成委托购买文字处理机（主妇的粉丝达到30人以上时出现该委托）",
+				"gift": "奖牌",
+				"cap": 30
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 78 行（编号 78）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 quest.txt 第 46 行（编号 64）"
+		},
+		{
+			"id": "customer-h79",
+			"names": {
+				"zh-Hans": "小提琴家",
+				"zh-Hant": "小提琴家",
+				"ja": "バイオリニスト",
+				"en": "Violinist"
+			},
+			"category": "中年女性",
+			"stats": {
+				"need": "完成委托与海关交涉（翻译家的粉丝达到30人以上时出现该委托）",
+				"gift": "奖牌",
+				"cap": 30
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 79 行（编号 79）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 quest.txt 第 47 行（编号 65）"
+		},
+		{
+			"id": "customer-h81",
+			"names": {
+				"zh-Hans": "园艺家",
+				"zh-Hant": "園藝專家",
+				"ja": "園芸家",
+				"en": "Horticulturist"
+			},
+			"category": "老年女性",
+			"stats": {
+				"need": "完成委托孙子的请求（女大学生的粉丝达到20人以上时出现该委托）",
+				"gift": "奖牌",
+				"cap": 30
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 80 行（编号 81）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 quest.txt 第 48 行（编号 66）"
+		},
+		{
+			"id": "customer-h82",
+			"names": {
+				"zh-Hans": "花道老师",
+				"zh-Hant": "花道老師",
+				"ja": "華道師範",
+				"en": "Ikebana Expert"
+			},
+			"category": "老年女性",
+			"stats": {
+				"need": "完成委托介绍老师（园艺家的粉丝达到30人以上时出现该委托）",
+				"gift": "奖牌",
+				"cap": 30
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 81 行（编号 82）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 quest.txt 第 49 行（编号 68）"
+		},
+		{
+			"id": "customer-h84",
+			"names": {
+				"zh-Hans": "年轻恋人",
+				"zh-Hant": "年輕情人",
+				"ja": "若い恋人",
+				"en": "Yng Couple"
+			},
+			"category": "团体",
+			"stats": {
+				"need": "完成委托告白行动（第2年5月10:00以后时出现该委托）",
+				"gift": "奖牌",
+				"members": "男友",
+				"cap": 30
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 82 行（编号 84）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 quest.txt 第 51 行（编号 94）"
+		},
+		{
+			"id": "customer-h85",
+			"names": {
+				"zh-Hans": "年轻家族",
+				"zh-Hant": "年輕家庭",
+				"ja": "若い家族",
+				"en": "Yng Family"
+			},
+			"category": "团体",
+			"stats": {
+				"need": "完成委托求婚行动（年轻恋人的粉丝达到30人以上时出现该委托）",
+				"gift": "奖牌",
+				"cap": 30
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 83 行（编号 85）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 quest.txt 第 52 行（编号 95）"
+		},
+		{
+			"id": "customer-h87",
+			"names": {
+				"zh-Hans": "老夫妇",
+				"zh-Hant": "老夫婦",
+				"ja": "老夫婦",
+				"en": "Old Couple"
+			},
+			"category": "团体",
+			"stats": {
+				"need": "完成委托玫瑰花束（散步老人的粉丝达到60人以上且园艺家的粉丝达到60人以上时出现该委托）",
+				"gift": "奖牌",
+				"cap": 30
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 84 行（编号 87）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 quest.txt 第 53 行（编号 96）"
+		},
+		{
+			"id": "customer-h91",
+			"names": {
+				"zh-Hans": "姐妹团",
+				"zh-Hant": "女性朋友",
+				"ja": "女友達",
+				"en": "Gal Pals"
+			},
+			"category": "团体",
+			"stats": {
+				"need": "完成委托毕业旅行（女大学生的粉丝达到80人以上时出现该委托）",
+				"gift": "奖牌",
+				"cap": 30
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 85 行（编号 91）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 quest.txt 第 45 行（编号 61）"
+		},
+		{
+			"id": "customer-h92",
+			"names": {
+				"zh-Hans": "出差职员",
+				"zh-Hant": "出差職員",
+				"ja": "出張社員",
+				"en": "Business Trip Employee"
+			},
+			"category": "团体",
+			"stats": {
+				"need": "完成委托资助出差费（普通职员的粉丝达到60人以上且课长的粉丝达到60人以上时出现该委托）",
+				"gift": "奖牌",
+				"cap": 30
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 86 行（编号 92）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 quest.txt 第 54 行（编号 97）"
+		},
+		{
+			"id": "customer-h100",
+			"names": {
+				"zh-Hans": "自由职业者",
+				"zh-Hant": "自由業者",
+				"ja": "フリーター",
+				"en": "Freelancer"
+			},
+			"category": "年轻男性",
+			"stats": {
+				"need": "在「起降时刻」安排都东航空的航班，都东居民会乘机来访",
+				"gift": "奖牌",
+				"cap": 30,
+				"home": "都东",
+				"cityAccess": "新游戏开始时即可使用"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 87 行（编号 100）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 city.txt 第 3 行（编号 1）、airlines.txt 第 4 行（编号 2）、manual.txt 第 2 行（编号 0）"
+		},
+		{
+			"id": "customer-h101",
+			"names": {
+				"zh-Hans": "女白领",
+				"zh-Hant": "OL",
+				"en": "Biz-woman"
+			},
+			"category": "年轻女性",
+			"stats": {
+				"need": "在「起降时刻」安排都东航空的航班，都东居民会乘机来访",
+				"gift": "奖牌",
+				"cap": 30,
+				"home": "都东",
+				"cityAccess": "新游戏开始时即可使用"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 88 行（编号 101）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 city.txt 第 3 行（编号 1）、airlines.txt 第 4 行（编号 2）、manual.txt 第 2 行（编号 0）"
+		},
+		{
+			"id": "customer-h102",
+			"names": {
+				"zh-Hans": "程序员",
+				"zh-Hant": "程式設計師",
+				"ja": "プログラマ",
+				"en": "Prgrmmr"
+			},
+			"category": "年轻男性",
+			"stats": {
+				"need": "完成委托编程学校（自由职业者的粉丝达到30人以上时出现该委托）",
+				"gift": "奖牌",
+				"cap": 30,
+				"home": "都东"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 89 行（编号 102）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 city.txt 第 3 行（编号 1）、quest.txt 第 55 行（编号 70）"
+		},
+		{
+			"id": "customer-h103",
+			"names": {
+				"zh-Hans": "女演员",
+				"zh-Hant": "女演員",
+				"ja": "女優",
+				"en": "Actress"
+			},
+			"category": "年轻女性",
+			"stats": {
+				"need": "完成委托进军演艺圈（女白领的粉丝达到30人以上时出现该委托）",
+				"gift": "奖牌",
+				"cap": 30,
+				"home": "都东"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 90 行（编号 103）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 city.txt 第 3 行（编号 1）、quest.txt 第 56 行（编号 71）"
+		},
+		{
+			"id": "customer-h104",
+			"names": {
+				"zh-Hans": "商人",
+				"zh-Hant": "商人",
+				"ja": "あきんど",
+				"en": "Merchant"
+			},
+			"category": "中年男性",
+			"stats": {
+				"need": "在「起降时刻」安排钻石神西的航班，神西居民会乘机来访",
+				"gift": "奖牌",
+				"cap": 30,
+				"home": "神西",
+				"cityAccess": "成功完成邀请委托神西市长的视察"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 91 行（编号 104）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 city.txt 第 4 行（编号 2）、airlines.txt 第 5 行（编号 3）、quest.txt 第 17 行（编号 20）、manual.txt 第 2 行（编号 0）"
+		},
+		{
+			"id": "customer-h105",
+			"names": {
+				"zh-Hans": "服装业者",
+				"zh-Hant": "服飾業者",
+				"ja": "アパレル",
+				"en": "Designer"
+			},
+			"category": "年轻女性",
+			"stats": {
+				"need": "在「起降时刻」安排钻石神西的航班，神西居民会乘机来访",
+				"gift": "奖牌",
+				"cap": 30,
+				"home": "神西",
+				"cityAccess": "成功完成邀请委托神西市长的视察"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 92 行（编号 105）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 city.txt 第 4 行（编号 2）、airlines.txt 第 5 行（编号 3）、quest.txt 第 17 行（编号 20）、manual.txt 第 2 行（编号 0）"
+		},
+		{
+			"id": "customer-h106",
+			"names": {
+				"zh-Hans": "喜剧演员",
+				"zh-Hant": "喜劇演員",
+				"ja": "コメディアン",
+				"en": "Comedian"
+			},
+			"category": "老年男性",
+			"stats": {
+				"need": "完成委托缝补服装（服装业者的粉丝达到30人以上时出现该委托）",
+				"gift": "奖牌",
+				"cap": 30,
+				"home": "神西"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 93 行（编号 106）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 city.txt 第 4 行（编号 2）、quest.txt 第 58 行（编号 73）"
+		},
+		{
+			"id": "customer-h107",
+			"names": {
+				"zh-Hans": "舞伎",
+				"zh-Hant": "舞妓",
+				"ja": "舞妓",
+				"en": "Geisha Apprentice"
+			},
+			"category": "团体",
+			"stats": {
+				"need": "完成委托摆宴（商人的粉丝达到30人以上时出现该委托）",
+				"gift": "奖牌",
+				"cap": 30,
+				"home": "神西"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 94 行（编号 107）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 city.txt 第 4 行（编号 2）、quest.txt 第 57 行（编号 72）"
+		},
+		{
+			"id": "customer-h108",
+			"names": {
+				"zh-Hans": "樵夫",
+				"zh-Hant": "樵夫",
+				"ja": "木こり",
+				"en": "Woodcutter"
+			},
+			"category": "中年男性",
+			"stats": {
+				"need": "在「起降时刻」安排桑拿航空的航班，南岛居民会乘机来访",
+				"gift": "奖牌",
+				"cap": 30,
+				"home": "南岛",
+				"cityAccess": "新游戏开始时即可使用"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 95 行（编号 108）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 city.txt 第 5 行（编号 3）、airlines.txt 第 6 行（编号 4）、manual.txt 第 2 行（编号 0）"
+		},
+		{
+			"id": "customer-h109",
+			"names": {
+				"zh-Hans": "垂钓者",
+				"zh-Hant": "釣客",
+				"ja": "釣り人",
+				"en": "Angler"
+			},
+			"category": "年轻女性",
+			"stats": {
+				"need": "在「起降时刻」安排桑拿航空的航班，南岛居民会乘机来访",
+				"gift": "奖牌",
+				"cap": 30,
+				"home": "南岛",
+				"cityAccess": "新游戏开始时即可使用"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 96 行（编号 109）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 city.txt 第 5 行（编号 3）、airlines.txt 第 6 行（编号 4）、manual.txt 第 2 行（编号 0）"
+		},
+		{
+			"id": "customer-h110",
+			"names": {
+				"zh-Hans": "相扑选手",
+				"zh-Hant": "力士",
+				"ja": "力士",
+				"en": "Sumo Wrestler"
+			},
+			"category": "中年男性",
+			"stats": {
+				"need": "完成委托寻求什锦锅（樵夫的粉丝达到30人以上时出现该委托）",
+				"gift": "奖牌",
+				"cap": 30,
+				"home": "南岛"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 97 行（编号 110）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 city.txt 第 5 行（编号 3）、quest.txt 第 59 行（编号 74）"
+		},
+		{
+			"id": "customer-h111",
+			"names": {
+				"zh-Hans": "女老板",
+				"zh-Hant": "老闆娘",
+				"ja": "女将",
+				"en": "Inn Manager"
+			},
+			"category": "中年女性",
+			"stats": {
+				"need": "完成委托购买渔船（垂钓者的粉丝达到30人以上时出现该委托）",
+				"gift": "奖牌",
+				"cap": 30,
+				"home": "南岛"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 98 行（编号 111）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 city.txt 第 5 行（编号 3）、quest.txt 第 60 行（编号 75）"
+		},
+		{
+			"id": "customer-h112",
+			"names": {
+				"zh-Hans": "登山家",
+				"zh-Hant": "登山家",
+				"ja": "登山家",
+				"en": "Alpinist"
+			},
+			"category": "中年男性",
+			"stats": {
+				"need": "在「起降时刻」安排万荣航空的航班，北海居民会乘机来访",
+				"gift": "奖牌",
+				"cap": 30,
+				"home": "北海",
+				"cityAccess": "成功完成邀请委托北海市长的视察"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 99 行（编号 112）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 city.txt 第 6 行（编号 4）、airlines.txt 第 7 行（编号 5）、quest.txt 第 18 行（编号 21）、manual.txt 第 2 行（编号 0）"
+		},
+		{
+			"id": "customer-h113",
+			"names": {
+				"zh-Hans": "摄影家",
+				"zh-Hant": "攝影師",
+				"ja": "写真家",
+				"en": "Photographer"
+			},
+			"category": "年轻女性",
+			"stats": {
+				"need": "在「起降时刻」安排万荣航空的航班，北海居民会乘机来访",
+				"gift": "奖牌",
+				"cap": 30,
+				"home": "北海",
+				"cityAccess": "成功完成邀请委托北海市长的视察"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 100 行（编号 113）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 city.txt 第 6 行（编号 4）、airlines.txt 第 7 行（编号 5）、quest.txt 第 18 行（编号 21）、manual.txt 第 2 行（编号 0）"
+		},
+		{
+			"id": "customer-h114",
+			"names": {
+				"zh-Hans": "水手",
+				"zh-Hant": "水手",
+				"ja": "船乗り",
+				"en": "Sailor"
+			},
+			"category": "年轻男性",
+			"stats": {
+				"need": "完成委托改善晕船（登山家的粉丝达到30人以上时出现该委托）",
+				"gift": "奖牌",
+				"cap": 30,
+				"home": "北海"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 101 行（编号 114）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 city.txt 第 6 行（编号 4）、quest.txt 第 61 行（编号 76）"
+		},
+		{
+			"id": "customer-h115",
+			"names": {
+				"zh-Hans": "漫画家",
+				"zh-Hant": "漫畫家",
+				"ja": "漫画家",
+				"en": "Cartoonist"
+			},
+			"category": "中年女性",
+			"stats": {
+				"need": "完成委托漫画出道（摄影家的粉丝达到30人以上时出现该委托）",
+				"gift": "奖牌",
+				"cap": 30,
+				"home": "北海"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 102 行（编号 115）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 city.txt 第 6 行（编号 4）、quest.txt 第 62 行（编号 77）"
+		},
+		{
+			"id": "customer-h116",
+			"names": {
+				"zh-Hans": "跆拳道手",
+				"zh-Hant": "跆拳道家",
+				"ja": "テコンドー使い",
+				"en": "Taekwondo Master"
+			},
+			"category": "年轻男性",
+			"stats": {
+				"need": "在「起降时刻」安排阿细亚那航空的航班，大函居民会乘机来访",
+				"gift": "奖牌",
+				"cap": 30,
+				"home": "大函",
+				"cityAccess": "完成委托「开通国际航线」"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 103 行（编号 116）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 city.txt 第 7 行（编号 5）、airlines.txt 第 8 行（编号 6）、quest.txt 第 9 行（编号 6）、manual.txt 第 2 行（编号 0）"
+		},
+		{
+			"id": "customer-h117",
+			"names": {
+				"zh-Hans": "化妆品柜台导购（No.117）",
+				"zh-Hant": "美容顧問（第117號）"
+			},
+			"category": "年轻女性",
+			"stats": {
+				"need": "在「起降时刻」安排阿细亚那航空的航班，大函居民会乘机来访",
+				"gift": "奖牌",
+				"cap": 30,
+				"home": "大函",
+				"cityAccess": "完成委托「开通国际航线」"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 104 行（编号 117）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 city.txt 第 7 行（编号 5）、airlines.txt 第 8 行（编号 6）、quest.txt 第 9 行（编号 6）、manual.txt 第 2 行（编号 0）"
+		},
+		{
+			"id": "customer-h118",
+			"names": {
+				"zh-Hans": "职业玩家",
+				"zh-Hant": "電競選手",
+				"ja": "プロゲーマー",
+				"en": "Pro Gamer"
+			},
+			"category": "年轻男性",
+			"stats": {
+				"need": "完成委托改行当职业玩家（跆拳道手的粉丝达到30人以上时出现该委托）",
+				"gift": "奖牌",
+				"cap": 30,
+				"home": "大函"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 105 行（编号 118）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 city.txt 第 7 行（编号 5）、quest.txt 第 63 行（编号 78）"
+		},
+		{
+			"id": "customer-h119",
+			"names": {
+				"zh-Hans": "偶像",
+				"zh-Hant": "偶像",
+				"ja": "アイドル",
+				"en": "Pop Singer"
+			},
+			"category": "团体",
+			"stats": {
+				"need": "完成委托筹备化妆工具（化妆品柜台导购（No.117）的粉丝达到30人以上时出现该委托）",
+				"gift": "奖牌",
+				"cap": 30,
+				"home": "大函"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 106 行（编号 119）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 city.txt 第 7 行（编号 5）、quest.txt 第 64 行（编号 79）"
+		},
+		{
+			"id": "customer-h120",
+			"names": {
+				"zh-Hans": "面点师",
+				"zh-Hant": "麵點師",
+				"ja": "麺点師",
+				"en": "Chinese Cuisine Chef"
+			},
+			"category": "中年男性",
+			"stats": {
+				"need": "在「起降时刻」安排神仙航空的航班，函中居民会乘机来访",
+				"gift": "奖牌",
+				"cap": 30,
+				"home": "函中",
+				"cityAccess": "完成委托开通国际航线"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 107 行（编号 120）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 city.txt 第 8 行（编号 6）、airlines.txt 第 9 行（编号 7）、quest.txt 第 9 行（编号 6）、manual.txt 第 2 行（编号 0）"
+		},
+		{
+			"id": "customer-h121",
+			"names": {
+				"zh-Hans": "美容师（No.121）",
+				"zh-Hant": "美容美體師（第121號）"
+			},
+			"category": "年轻女性",
+			"stats": {
+				"need": "在「起降时刻」安排神仙航空的航班，函中居民会乘机来访",
+				"gift": "奖牌",
+				"cap": 30,
+				"home": "函中",
+				"cityAccess": "完成委托开通国际航线"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 108 行（编号 121）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 city.txt 第 8 行（编号 6）、airlines.txt 第 9 行（编号 7）、quest.txt 第 9 行（编号 6）、manual.txt 第 2 行（编号 0）"
+		},
+		{
+			"id": "customer-h122",
+			"names": {
+				"zh-Hans": "动作明星",
+				"zh-Hant": "動作明星",
+				"ja": "アクションスター",
+				"en": "Action Star"
+			},
+			"category": "中年男性",
+			"stats": {
+				"need": "完成委托挑战影视业（面点师的粉丝达到30人以上时出现该委托）",
+				"gift": "奖牌",
+				"cap": 30,
+				"home": "函中"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 109 行（编号 122）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 city.txt 第 8 行（编号 6）、quest.txt 第 65 行（编号 80）"
+		},
+		{
+			"id": "customer-h123",
+			"names": {
+				"zh-Hans": "旅游代购",
+				"zh-Hant": "瘋狂購物觀光客",
+				"ja": "爆買い観光",
+				"en": "Big Spender"
+			},
+			"category": "团体",
+			"stats": {
+				"need": "完成委托团购折扣（美容师（No.121）的粉丝达到30人以上时出现该委托）",
+				"gift": "奖牌",
+				"cap": 30,
+				"home": "函中"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 110 行（编号 123）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 city.txt 第 8 行（编号 6）、quest.txt 第 66 行（编号 81）"
+		},
+		{
+			"id": "customer-h124",
+			"names": {
+				"zh-Hans": "猎人",
+				"zh-Hant": "獵人",
+				"ja": "ハンター",
+				"en": "Hunter"
+			},
+			"category": "年轻男性",
+			"stats": {
+				"need": "在「起降时刻」安排峡湾航空的航班，雪域居民会乘机来访",
+				"gift": "奖牌",
+				"cap": 30,
+				"home": "雪域",
+				"cityAccess": "成功完成邀请委托雪域市长的视察"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 111 行（编号 124）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 city.txt 第 9 行（编号 7）、airlines.txt 第 10 行（编号 8）、quest.txt 第 20 行（编号 24）、manual.txt 第 2 行（编号 0）"
+		},
+		{
+			"id": "customer-h125",
+			"names": {
+				"zh-Hans": "滑冰选手",
+				"zh-Hant": "溜冰客",
+				"ja": "スケーター",
+				"en": "Skater"
+			},
+			"otherNames": [
+				{
+					"name": "滑雪选手",
+					"note": "原译名"
+				}
+			],
+			"category": "年轻女性",
+			"stats": {
+				"need": "在「起降时刻」安排峡湾航空的航班，雪域居民会乘机来访",
+				"gift": "奖牌",
+				"cap": 30,
+				"home": "雪域",
+				"cityAccess": "成功完成邀请委托雪域市长的视察"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 112 行（编号 125）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 city.txt 第 9 行（编号 7）、airlines.txt 第 10 行（编号 8）、quest.txt 第 20 行（编号 24）、manual.txt 第 2 行（编号 0）"
+		},
+		{
+			"id": "customer-h126",
+			"names": {
+				"zh-Hans": "钢琴家",
+				"zh-Hant": "鋼琴家",
+				"ja": "ピアニスト",
+				"en": "Pianist"
+			},
+			"category": "年轻男性",
+			"stats": {
+				"need": "完成委托音乐会门票（猎人的粉丝达到30人以上时出现该委托）",
+				"gift": "奖牌",
+				"cap": 30,
+				"home": "雪域"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 113 行（编号 126）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 city.txt 第 9 行（编号 7）、quest.txt 第 67 行（编号 82）"
+		},
+		{
+			"id": "customer-h127",
+			"names": {
+				"zh-Hans": "芭蕾舞者",
+				"zh-Hant": "芭蕾舞者",
+				"ja": "バレリーナ",
+				"en": "Ballerina"
+			},
+			"category": "年轻女性",
+			"stats": {
+				"need": "完成委托参加芭蕾舞团（滑雪选手的粉丝达到30人以上时出现该委托）",
+				"gift": "奖牌",
+				"cap": 30,
+				"home": "雪域"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 114 行（编号 127）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 city.txt 第 9 行（编号 7）、quest.txt 第 68 行（编号 83）"
+		},
+		{
+			"id": "customer-h128",
+			"names": {
+				"zh-Hans": "画家",
+				"zh-Hant": "畫家",
+				"ja": "画家",
+				"en": "Painter"
+			},
+			"category": "中年男性",
+			"stats": {
+				"need": "在「起降时刻」安排老虎喷气航空的航班，德意奇居民会乘机来访",
+				"gift": "奖牌",
+				"cap": 30,
+				"home": "德意奇",
+				"cityAccess": "成功完成邀请委托德意奇市长的视察"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 115 行（编号 128）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 city.txt 第 10 行（编号 8）、airlines.txt 第 11 行（编号 9）、quest.txt 第 21 行（编号 25）、manual.txt 第 2 行（编号 0）"
+		},
+		{
+			"id": "customer-h129",
+			"names": {
+				"zh-Hans": "研究员",
+				"zh-Hant": "研究員",
+				"ja": "研究員",
+				"en": "Researcher"
+			},
+			"category": "中年女性",
+			"stats": {
+				"need": "在「起降时刻」安排老虎喷气航空的航班，德意奇居民会乘机来访",
+				"gift": "奖牌",
+				"cap": 30,
+				"home": "德意奇",
+				"cityAccess": "成功完成邀请委托德意奇市长的视察"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 116 行（编号 129）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 city.txt 第 10 行（编号 8）、airlines.txt 第 11 行（编号 9）、quest.txt 第 21 行（编号 25）、manual.txt 第 2 行（编号 0）"
+		},
+		{
+			"id": "customer-h130",
+			"names": {
+				"zh-Hans": "F1赛车手",
+				"zh-Hant": "F1賽車手",
+				"ja": "F1ドライバー",
+				"en": "Racing Driver"
+			},
+			"category": "年轻男性",
+			"stats": {
+				"need": "完成委托成立赛车队（画家的粉丝达到30人以上时出现该委托）",
+				"gift": "奖牌",
+				"cap": 30,
+				"home": "德意奇"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 117 行（编号 130）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 city.txt 第 10 行（编号 8）、quest.txt 第 69 行（编号 84）"
+		},
+		{
+			"id": "customer-h131",
+			"names": {
+				"zh-Hans": "天文学家",
+				"zh-Hant": "天文學家",
+				"ja": "天文学者",
+				"en": "Astronomer"
+			},
+			"category": "中年女性",
+			"stats": {
+				"need": "完成委托建造天文台（研究员的粉丝达到30人以上时出现该委托）",
+				"gift": "奖牌",
+				"cap": 30,
+				"home": "德意奇"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 118 行（编号 131）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 city.txt 第 10 行（编号 8）、quest.txt 第 70 行（编号 85）"
+		},
+		{
+			"id": "customer-h132",
+			"names": {
+				"zh-Hans": "商队",
+				"zh-Hant": "商隊",
+				"ja": "隊商",
+				"en": "Trader"
+			},
+			"category": "中年男性",
+			"stats": {
+				"need": "在「起降时刻」安排尼罗城市航空的航班，及埃居民会乘机来访",
+				"gift": "奖牌",
+				"cap": 30,
+				"home": "及埃",
+				"cityAccess": "成功完成邀请委托及埃市长的视察"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 119 行（编号 132）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 city.txt 第 11 行（编号 9）、airlines.txt 第 12 行（编号 10）、quest.txt 第 22 行（编号 26）、manual.txt 第 2 行（编号 0）"
+		},
+		{
+			"id": "customer-h133",
+			"names": {
+				"zh-Hans": "占卜师",
+				"zh-Hant": "占卜師",
+				"ja": "占い師",
+				"en": "Fortune-Teller"
+			},
+			"category": "年轻女性",
+			"stats": {
+				"need": "在「起降时刻」安排尼罗城市航空的航班，及埃居民会乘机来访",
+				"gift": "奖牌",
+				"cap": 30,
+				"home": "及埃",
+				"cityAccess": "成功完成邀请委托及埃市长的视察"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 120 行（编号 133）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 city.txt 第 11 行（编号 9）、airlines.txt 第 12 行（编号 10）、quest.txt 第 22 行（编号 26）、manual.txt 第 2 行（编号 0）"
+		},
+		{
+			"id": "customer-h134",
+			"names": {
+				"zh-Hans": "大富翁",
+				"zh-Hant": "大富豪",
+				"ja": "大富豪",
+				"en": "Millionaire"
+			},
+			"category": "团体",
+			"stats": {
+				"need": "完成委托建造炼油厂（商队的粉丝达到30人以上时出现该委托）",
+				"gift": "奖牌",
+				"cap": 30,
+				"home": "及埃"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 121 行（编号 134）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 city.txt 第 11 行（编号 9）、quest.txt 第 71 行（编号 86）"
+		},
+		{
+			"id": "customer-h135",
+			"names": {
+				"zh-Hans": "大学教授",
+				"zh-Hant": "大學教授",
+				"ja": "大学教授",
+				"en": "Professor"
+			},
+			"category": "老年女性",
+			"stats": {
+				"need": "完成委托考大学（占卜师的粉丝达到30人以上时出现该委托）",
+				"gift": "奖牌",
+				"cap": 30,
+				"home": "及埃"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 122 行（编号 135）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 city.txt 第 11 行（编号 9）、quest.txt 第 72 行（编号 87）"
+		},
+		{
+			"id": "customer-h136",
+			"names": {
+				"zh-Hans": "厨师",
+				"zh-Hant": "廚師",
+				"ja": "料理人",
+				"en": "Cook"
+			},
+			"category": "年轻男性",
+			"stats": {
+				"need": "在「起降时刻」安排时髦航空的航班，巴黎安尼居民会乘机来访",
+				"gift": "奖牌",
+				"cap": 30,
+				"home": "巴黎安尼",
+				"cityAccess": "成功完成邀请委托巴黎安尼市长的视察"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 123 行（编号 136）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 city.txt 第 12 行（编号 10）、airlines.txt 第 13 行（编号 11）、quest.txt 第 23 行（编号 27）、manual.txt 第 2 行（编号 0）"
+		},
+		{
+			"id": "customer-h137",
+			"names": {
+				"zh-Hans": "设计师（No.137）",
+				"zh-Hant": "設計師（第137號）"
+			},
+			"category": "年轻女性",
+			"stats": {
+				"need": "在「起降时刻」安排时髦航空的航班，巴黎安尼居民会乘机来访",
+				"gift": "奖牌",
+				"cap": 30,
+				"home": "巴黎安尼",
+				"cityAccess": "成功完成邀请委托巴黎安尼市长的视察"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 124 行（编号 137）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 city.txt 第 12 行（编号 10）、airlines.txt 第 13 行（编号 11）、quest.txt 第 23 行（编号 27）、manual.txt 第 2 行（编号 0）"
+		},
+		{
+			"id": "customer-h138",
+			"names": {
+				"zh-Hans": "贵族家庭",
+				"zh-Hant": "貴族家庭",
+				"ja": "貴族一家",
+				"en": "Noble Family"
+			},
+			"category": "团体",
+			"stats": {
+				"need": "完成委托空运蔬菜（厨师的粉丝达到30人以上时出现该委托）",
+				"gift": "奖牌",
+				"cap": 30,
+				"home": "巴黎安尼"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 125 行（编号 138）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 city.txt 第 12 行（编号 10）、quest.txt 第 73 行（编号 88）"
+		},
+		{
+			"id": "customer-h139",
+			"names": {
+				"zh-Hans": "超级模特",
+				"zh-Hant": "超級模特兒",
+				"ja": "スーパーモデル",
+				"en": "Super Model"
+			},
+			"category": "年轻女性",
+			"stats": {
+				"need": "完成委托募集模特（设计师（No.137）的粉丝达到30人以上时出现该委托）",
+				"gift": "奖牌",
+				"cap": 30,
+				"home": "巴黎安尼"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 126 行（编号 139）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 city.txt 第 12 行（编号 10）、quest.txt 第 74 行（编号 89）"
+		},
+		{
+			"id": "customer-h140",
+			"names": {
+				"zh-Hans": "冲浪手",
+				"zh-Hant": "衝浪客",
+				"ja": "サーファー",
+				"en": "Surfer"
+			},
+			"category": "年轻男性",
+			"stats": {
+				"need": "在「起降时刻」安排阿罗哈奥艾的航班，威夷夏王国居民会乘机来访",
+				"gift": "奖牌",
+				"cap": 30,
+				"home": "威夷夏王国",
+				"cityAccess": "成功完成邀请委托威夷夏王国市长的视察"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 127 行（编号 140）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 city.txt 第 13 行（编号 11）、airlines.txt 第 14 行（编号 12）、quest.txt 第 24 行（编号 28）、manual.txt 第 2 行（编号 0）"
+		},
+		{
+			"id": "customer-h141",
+			"names": {
+				"zh-Hans": "草裙舞者",
+				"zh-Hant": "草裙舞舞者",
+				"ja": "フラダンサー",
+				"en": "Hula Dancer"
+			},
+			"category": "年轻女性",
+			"stats": {
+				"need": "在「起降时刻」安排阿罗哈奥艾的航班，威夷夏王国居民会乘机来访",
+				"gift": "奖牌",
+				"cap": 30,
+				"home": "威夷夏王国",
+				"cityAccess": "成功完成邀请委托威夷夏王国市长的视察"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 128 行（编号 141）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 city.txt 第 13 行（编号 11）、airlines.txt 第 14 行（编号 12）、quest.txt 第 24 行（编号 28）、manual.txt 第 2 行（编号 0）"
+		},
+		{
+			"id": "customer-h142",
+			"names": {
+				"zh-Hans": "酒店老板",
+				"zh-Hant": "飯店社長",
+				"ja": "ホテル社長",
+				"en": "Hotel Owner"
+			},
+			"category": "中年男性",
+			"stats": {
+				"need": "完成委托鉴定神秘石块（冲浪手的粉丝达到30人以上时出现该委托）",
+				"gift": "奖牌",
+				"cap": 30,
+				"home": "威夷夏王国"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 129 行（编号 142）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 city.txt 第 13 行（编号 11）、quest.txt 第 75 行（编号 90）"
+		},
+		{
+			"id": "customer-h143",
+			"names": {
+				"zh-Hans": "名流",
+				"zh-Hant": "名流",
+				"ja": "セレブ",
+				"en": "Celebrity"
+			},
+			"category": "年轻女性",
+			"stats": {
+				"need": "完成委托举行舞蹈秀（草裙舞者的粉丝达到30人以上时出现该委托）",
+				"gift": "奖牌",
+				"cap": 30,
+				"home": "威夷夏王国"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 130 行（编号 143）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 city.txt 第 13 行（编号 11）、quest.txt 第 76 行（编号 91）"
+		},
+		{
+			"id": "customer-h144",
+			"names": {
+				"zh-Hans": "牛仔",
+				"zh-Hant": "牛仔",
+				"ja": "カウボーイ",
+				"en": "Cowboy"
+			},
+			"category": "中年男性",
+			"stats": {
+				"need": "在「起降时刻」安排威廉航空的航班，梅利坚居民会乘机来访",
+				"gift": "奖牌",
+				"cap": 30,
+				"home": "梅利坚",
+				"cityAccess": "成功完成邀请委托梅利坚市长的视察"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 131 行（编号 144）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 city.txt 第 14 行（编号 12）、airlines.txt 第 15 行（编号 13）、quest.txt 第 25 行（编号 29）、manual.txt 第 2 行（编号 0）"
+		},
+		{
+			"id": "customer-h145",
+			"names": {
+				"zh-Hans": "啦啦队",
+				"zh-Hant": "啦啦隊",
+				"ja": "チアリーダー",
+				"en": "Cheerleader"
+			},
+			"category": "年轻女性",
+			"stats": {
+				"need": "在「起降时刻」安排威廉航空的航班，梅利坚居民会乘机来访",
+				"gift": "奖牌",
+				"cap": 30,
+				"home": "梅利坚",
+				"cityAccess": "成功完成邀请委托梅利坚市长的视察"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 132 行（编号 145）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 city.txt 第 14 行（编号 12）、airlines.txt 第 15 行（编号 13）、quest.txt 第 25 行（编号 29）、manual.txt 第 2 行（编号 0）"
+		},
+		{
+			"id": "customer-h146",
+			"names": {
+				"zh-Hans": "电影导演",
+				"zh-Hant": "電影導演",
+				"ja": "映画監督",
+				"en": "Movie Director"
+			},
+			"category": "老年男性",
+			"stats": {
+				"need": "完成委托成立电影工作室（牛仔的粉丝达到30人以上时出现该委托）",
+				"gift": "奖牌",
+				"cap": 30,
+				"home": "梅利坚"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 133 行（编号 146）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 city.txt 第 14 行（编号 12）、quest.txt 第 77 行（编号 92）"
+		},
+		{
+			"id": "customer-h147",
+			"names": {
+				"zh-Hans": "财阀夫妻",
+				"zh-Hant": "財團夫婦",
+				"ja": "財閥夫妻",
+				"en": "Power Couple"
+			},
+			"category": "团体",
+			"stats": {
+				"need": "完成委托安排飞机（啦啦队的粉丝达到30人以上时出现该委托）",
+				"gift": "奖牌",
+				"cap": 30,
+				"home": "梅利坚"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 134 行（编号 147）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 city.txt 第 14 行（编号 12）、quest.txt 第 78 行（编号 93）"
+		},
+		{
+			"id": "customer-h148",
+			"names": {
+				"zh-Hans": "开罗君",
+				"zh-Hant": "Kairobot",
+				"ja": "カイロくん",
+				"en": "Kairobot"
+			},
+			"category": "年轻男性",
+			"stats": {
+				"need": "机场达到9级后完成「招待开罗君」，在「起降时刻」安排开罗航空的航班",
+				"cap": 30,
+				"claim": "110",
+				"home": "开罗岛",
+				"cityAccess": "成功完成邀请委托招待开罗君"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 135 行（编号 148） ； https://wikiwiki.jp/kairoparknew/airport/04",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 city.txt 第 15 行（编号 13）、quest.txt 第 36 行（编号 180）、airlines.txt 第 19 行（编号 17）、manual.txt 第 2 行（编号 0）"
+		},
+		{
+			"id": "customer-h149",
+			"names": {
+				"zh-Hans": "极猩猩",
+				"zh-Hant": "G猩猩",
+				"ja": "チンパンG",
+				"en": "Chimpan Z"
+			},
+			"category": "中年男性",
+			"stats": {
+				"cap": 30
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 136 行（编号 149）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "customer-h150",
+			"names": {
+				"zh-Hans": "开罗姬",
+				"zh-Hant": "開羅姬",
+				"ja": "ソフコ姫",
+				"en": "Sally Prin"
+			},
+			"category": "年轻女性",
+			"stats": {
+				"need": "完成委托介绍朋友（歪罗君（No.151）的粉丝达到30人以上时出现该委托）",
+				"cap": 30,
+				"claim": "125",
+				"home": "开罗岛"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 137 行（编号 150）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 city.txt 第 15 行（编号 13）、quest.txt 第 81 行（编号 183）"
+		},
+		{
+			"id": "customer-h151",
+			"names": {
+				"zh-Hans": "歪罗君（No.151）",
+				"zh-Hant": "歪羅君（第151號）"
+			},
+			"category": "老年男性",
+			"stats": {
+				"need": "完成委托介绍朋友（开罗犬（No.152）的粉丝达到30人以上时出现该委托）",
+				"cap": 30,
+				"claim": "120",
+				"home": "开罗岛"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 138 行（编号 151）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 city.txt 第 15 行（编号 13）、quest.txt 第 80 行（编号 182）"
+		},
+		{
+			"id": "customer-h152",
+			"names": {
+				"zh-Hans": "开罗犬（No.152）",
+				"zh-Hant": "開羅犬（第152號）"
+			},
+			"category": "年轻男性",
+			"stats": {
+				"need": "完成委托介绍朋友（开罗君的粉丝达到30人以上时出现该委托）",
+				"cap": 30,
+				"claim": "115",
+				"home": "开罗岛"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 139 行（编号 152）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 city.txt 第 15 行（编号 13）、quest.txt 第 79 行（编号 181）"
+		},
+		{
+			"id": "customer-h165",
+			"names": {
+				"zh-Hans": "阿布法拉国王",
+				"zh-Hant": "阿布法拉國王",
+				"ja": "アブファラ国王",
+				"en": "King Ackbar"
+			},
+			"category": "中年男性",
+			"stats": {
+				"need": "国王来电请求到访时，同意他降落。",
+				"gift": "奖牌×3",
+				"cap": 10
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 140 行（编号 165） ； 本作 APK v1.4.4 · language_pack_template_ja #01209–#01212",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "customer-h167",
+			"names": {
+				"zh-Hans": "极猩猩（No.167）",
+				"zh-Hant": "G猩猩（第167號）"
+			},
+			"category": "中年男性",
+			"stats": {
+				"gift": "奖牌×3",
+				"cap": 10
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 141 行（编号 167）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "customer-h250",
+			"names": {
+				"zh-Hans": "男友",
+				"zh-Hant": "男朋友",
+				"ja": "彼氏",
+				"en": "Boyfriend"
+			},
+			"category": "年轻男性",
+			"stats": {
+				"need": "完成「告白行动」后，作为「年轻恋人」的成员登场",
+				"cap": 20
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 187 行（编号 250）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 charas.txt 第 82 行（编号 84）、quest.txt 第 51 行（编号 94）"
+		}
+	]
+}

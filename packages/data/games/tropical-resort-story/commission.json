@@ -1,0 +1,670 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "tropical-resort-story",
+	"type": "commission",
+	"label": "店铺与旅店洽谈",
+	"highlights": [
+		"target",
+		"fee"
+	],
+	"columns": {
+		"client": {
+			"label": "委托人"
+		},
+		"fee": {
+			"label": "每次费用"
+		},
+		"target": {
+			"label": "目标分数"
+		},
+		"carry": {
+			"label": "失败后保留"
+		},
+		"attempt": {
+			"label": "可尝试条件"
+		},
+		"score": {
+			"label": "设施分数"
+		},
+		"types": {
+			"label": "设施类型偏好"
+		},
+		"dislike": {
+			"label": "讨厌"
+		},
+		"extra": {
+			"label": "额外分数"
+		},
+		"reward": {
+			"label": "奖励"
+		}
+	},
+	"items": [
+		{
+			"id": "consultation-s0",
+			"names": {
+				"zh-Hans": "开设泳装商店",
+				"zh-Hant": "開設泳裝店"
+			},
+			"category": "店铺洽谈",
+			"stats": {
+				"client": "泳装店店长",
+				"fee": "3 研究点数",
+				"target": 50,
+				"carry": "80%",
+				"score": "魅力 × 讨厌50% / 普通100% / 喜欢150%",
+				"types": "休闲 ◎ 美食 – 观光 –",
+				"extra": "5 每个已发现组合；1 每个旅行计划；5 每个印章；3 每只生物",
+				"reward": "解锁泳装商店"
+			},
+			"unlock": {
+				"zh-Hans": "初始即有"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/soudan.txt 第 2 行（编号 0）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 charas.txt 第 10 行（编号 57）"
+		},
+		{
+			"id": "consultation-s1",
+			"names": {
+				"zh-Hans": "寻找合宿地点",
+				"zh-Hant": "尋找集訓地點"
+			},
+			"category": "旅店洽谈",
+			"stats": {
+				"client": "棒球社",
+				"fee": "30,000 金钱",
+				"target": 80,
+				"carry": "70%",
+				"extra": "10 每个旅行计划；5 每个印章；2 每只生物",
+				"reward": "新游客：棒球社"
+			},
+			"unlock": {
+				"zh-Hans": "初始即有"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/soudan.txt 第 3 行（编号 1）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 charas.txt 第 84 行（编号 102）"
+		},
+		{
+			"id": "consultation-s2",
+			"names": {
+				"zh-Hans": "开设茶馆",
+				"zh-Hant": "開設咖啡店"
+			},
+			"category": "店铺洽谈",
+			"stats": {
+				"client": "咖啡厅店员",
+				"fee": "4 研究点数",
+				"target": 120,
+				"carry": "50%",
+				"attempt": "魅力≥200",
+				"score": "魅力 × 讨厌50% / 普通100% / 喜欢150%",
+				"types": "休闲 – 美食 ✗ 观光 ◎",
+				"dislike": "垃圾桶",
+				"extra": "5 每个已发现组合；1 每个旅行计划；5 每个印章；1.5 每只生物",
+				"reward": "解锁茶馆"
+			},
+			"unlock": {
+				"zh-Hans": "初始即有"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/soudan.txt 第 4 行（编号 2）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 charas.txt 第 9 行（编号 56）"
+		},
+		{
+			"id": "consultation-s3",
+			"names": {
+				"zh-Hans": "开发土特产商品",
+				"zh-Hant": "伴手禮店商品開發"
+			},
+			"stats": {
+				"client": "土特产店店长",
+				"fee": "35,000 金钱",
+				"target": 190,
+				"carry": "30%",
+				"score": "魅力 × 讨厌50% / 普通100% / 喜欢150%",
+				"extra": "3 每个已发现组合；1 每个旅行计划；5 每个印章；5 每只生物"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/soudan.txt 第 5 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据charas.txt 第 7 行"
+		},
+		{
+			"id": "consultation-s4",
+			"names": {
+				"zh-Hans": "开设水果店",
+				"zh-Hant": "開設水果店"
+			},
+			"stats": {
+				"client": "水果店店长",
+				"fee": "8 研究点数",
+				"target": 220,
+				"carry": "30%",
+				"score": "魅力 × 讨厌50% / 普通125% / 喜欢200%",
+				"extra": "5 每个已发现组合；1 每个旅行计划；10 每个印章；1.5 每只生物"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/soudan.txt 第 6 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据charas.txt 第 13 行"
+		},
+		{
+			"id": "consultation-s5",
+			"names": {
+				"zh-Hans": "想要搬家",
+				"zh-Hant": "想搬家"
+			},
+			"stats": {
+				"client": "寄居蟹",
+				"fee": "5 鱼奖章",
+				"target": 250,
+				"carry": "20%"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/soudan.txt 第 7 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据charas.txt 第 70 行"
+		},
+		{
+			"id": "consultation-s6",
+			"names": {
+				"zh-Hans": "开设租用车店",
+				"zh-Hant": "開設租車店"
+			},
+			"stats": {
+				"client": "租用车店店长",
+				"fee": "40,000 金钱",
+				"target": 300,
+				"carry": "20%",
+				"score": "魅力 × 讨厌50% / 普通125% / 喜欢250%",
+				"extra": "5 每个已发现组合；1 每个旅行计划；5 每个印章；2.5 每只生物"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/soudan.txt 第 8 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据charas.txt 第 18 行"
+		},
+		{
+			"id": "consultation-s7",
+			"names": {
+				"zh-Hans": "开设鱼店",
+				"zh-Hant": "開設魚店"
+			},
+			"stats": {
+				"client": "鱼店店长",
+				"fee": "7 鱼奖章",
+				"target": 350,
+				"carry": "20%",
+				"score": "魅力 × 讨厌50% / 普通125% / 喜欢200%",
+				"extra": "3 每个已发现组合；1 每个旅行计划；5 每个印章；2.5 每只生物"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/soudan.txt 第 9 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据charas.txt 第 14 行"
+		},
+		{
+			"id": "consultation-s8",
+			"names": {
+				"zh-Hans": "修学旅行的目的地",
+				"zh-Hant": "校外旅行的目的地"
+			},
+			"stats": {
+				"client": "教导主任",
+				"fee": "15 研究点数",
+				"target": 400,
+				"carry": "15%"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/soudan.txt 第 10 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据charas.txt 第 106 行"
+		},
+		{
+			"id": "consultation-s9",
+			"names": {
+				"zh-Hans": "缓解运动不足",
+				"zh-Hant": "解決運動不足問題"
+			},
+			"stats": {
+				"client": "象龟",
+				"fee": "10 鱼奖章",
+				"target": 700,
+				"carry": "15%"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/soudan.txt 第 11 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据charas.txt 第 72 行"
+		},
+		{
+			"id": "consultation-s10",
+			"names": {
+				"zh-Hans": "开设花店",
+				"zh-Hant": "開設花店"
+			},
+			"stats": {
+				"client": "花店店长",
+				"fee": "20 研究点数",
+				"target": 600,
+				"carry": "15%",
+				"score": "魅力 × 讨厌100% / 普通250% / 喜欢500%",
+				"extra": "10 每个已发现组合；1 每个旅行计划；4 每个印章；1.5 每只生物"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/soudan.txt 第 12 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据charas.txt 第 19 行"
+		},
+		{
+			"id": "consultation-s15",
+			"names": {
+				"zh-Hans": "引入机场",
+				"zh-Hant": "引進機場建設"
+			},
+			"stats": {
+				"client": "机场公司社长",
+				"fee": "25 研究点数",
+				"target": 800,
+				"carry": "15%",
+				"score": "魅力 × 讨厌50% / 普通125% / 喜欢250%",
+				"extra": "6 每个已发现组合；1 每个旅行计划；8 每个印章；2 每只生物"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/soudan.txt 第 13 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据charas.txt 第 21 行"
+		},
+		{
+			"id": "consultation-s11",
+			"names": {
+				"zh-Hans": "开设捞金鱼店",
+				"zh-Hant": "開設撈金魚"
+			},
+			"stats": {
+				"client": "捞金鱼店店长",
+				"fee": "20 鱼奖章",
+				"target": 700,
+				"carry": "15%",
+				"score": "魅力 × 讨厌50% / 普通125% / 喜欢200%",
+				"extra": "3 每个已发现组合；1 每个旅行计划；4 每个印章；5 每只生物"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/soudan.txt 第 14 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据charas.txt 第 20 行"
+		},
+		{
+			"id": "consultation-s12",
+			"names": {
+				"zh-Hans": "我想体验观光旅行",
+				"zh-Hant": "想來一趟觀光旅行"
+			},
+			"stats": {
+				"client": "渔夫",
+				"fee": "50,000 金钱",
+				"target": 750,
+				"carry": "15%"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/soudan.txt 第 15 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据charas.txt 第 89 行"
+		},
+		{
+			"id": "consultation-s13",
+			"names": {
+				"zh-Hans": "开设便利店",
+				"zh-Hant": "開設超商"
+			},
+			"stats": {
+				"client": "便利店店长",
+				"fee": "35 研究点数",
+				"target": 800,
+				"carry": "15%",
+				"score": "魅力 × 讨厌50% / 普通125% / 喜欢200%",
+				"extra": "3 每个已发现组合；1 每个旅行计划；8 每个印章；1.5 每只生物"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/soudan.txt 第 16 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据charas.txt 第 5 行"
+		},
+		{
+			"id": "consultation-s21",
+			"names": {
+				"zh-Hans": "开设披萨店",
+				"zh-Hant": "開設披薩店"
+			},
+			"stats": {
+				"client": "披萨店店长",
+				"fee": "45 研究点数",
+				"target": 850,
+				"carry": "15%",
+				"score": "魅力 × 讨厌50% / 普通125% / 喜欢200%",
+				"extra": "3 每个已发现组合；1 每个旅行计划；8 每个印章；1.5 每只生物"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/soudan.txt 第 17 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据charas.txt 第 17 行"
+		},
+		{
+			"id": "consultation-s17",
+			"names": {
+				"zh-Hans": "想要减肥",
+				"zh-Hant": "想減肥"
+			},
+			"stats": {
+				"client": "料理研究家",
+				"fee": "125,000 金钱",
+				"target": 900,
+				"carry": "15%"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/soudan.txt 第 18 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据charas.txt 第 96 行"
+		},
+		{
+			"id": "consultation-s18",
+			"names": {
+				"zh-Hans": "开设餐厅",
+				"zh-Hant": "開設餐廳"
+			},
+			"stats": {
+				"client": "餐厅店长",
+				"fee": "35 鱼奖章",
+				"target": 1000,
+				"carry": "10%",
+				"score": "魅力 × 讨厌100% / 普通250% / 喜欢500%",
+				"extra": "7 每个已发现组合；1 每个旅行计划；3 每个印章；1 每只生物"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/soudan.txt 第 19 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据charas.txt 第 12 行"
+		},
+		{
+			"id": "consultation-s20",
+			"names": {
+				"zh-Hans": "想要拍摄电影",
+				"zh-Hant": "想拍電影"
+			},
+			"stats": {
+				"client": "电影导演",
+				"fee": "45 鱼奖章",
+				"target": 1050,
+				"carry": "10%"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/soudan.txt 第 20 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据charas.txt 第 123 行"
+		},
+		{
+			"id": "consultation-s16",
+			"names": {
+				"zh-Hans": "开设草裙舞台",
+				"zh-Hant": "設立草裙舞舞台"
+			},
+			"stats": {
+				"client": "舞者",
+				"fee": "50 研究点数",
+				"target": 1100,
+				"carry": "10%",
+				"score": "魅力 × 讨厌50% / 普通125% / 喜欢350%",
+				"extra": "4 每个已发现组合；1 每个旅行计划；7 每个印章；3 每只生物"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/soudan.txt 第 21 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据charas.txt 第 15 行"
+		},
+		{
+			"id": "consultation-s23",
+			"names": {
+				"zh-Hans": "想体验乐园",
+				"zh-Hant": "盡情遊覽樂園"
+			},
+			"stats": {
+				"client": "会长",
+				"fee": "300,000 金钱",
+				"target": 1150,
+				"carry": "10%"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/soudan.txt 第 22 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据charas.txt 第 122 行"
+		},
+		{
+			"id": "consultation-s14",
+			"names": {
+				"zh-Hans": "开设薄煎饼店",
+				"zh-Hant": "開設鬆餅店"
+			},
+			"stats": {
+				"client": "薄煎饼店店长",
+				"fee": "55 研究点数",
+				"target": 1200,
+				"carry": "10%",
+				"score": "魅力 × 讨厌100% / 普通250% / 喜欢500%",
+				"extra": "10 每个已发现组合；1 每个旅行计划；4 每个印章；1 每只生物"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/soudan.txt 第 23 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据charas.txt 第 6 行"
+		},
+		{
+			"id": "consultation-s22",
+			"names": {
+				"zh-Hans": "开设水族馆",
+				"zh-Hant": "開設水族館"
+			},
+			"stats": {
+				"client": "水族馆饲养员",
+				"fee": "50 鱼奖章",
+				"target": 1300,
+				"carry": "10%",
+				"score": "魅力 × 讨厌50% / 普通125% / 喜欢350%",
+				"extra": "4 每个已发现组合；1 每个旅行计划；3 每个印章；3 每只生物"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/soudan.txt 第 24 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据charas.txt 第 8 行"
+		},
+		{
+			"id": "consultation-s19",
+			"names": {
+				"zh-Hans": "照料企鹅",
+				"zh-Hant": "照顧企鵝"
+			},
+			"stats": {
+				"client": "企鹅",
+				"fee": "60 研究点数",
+				"target": 1350,
+				"carry": "10%"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/soudan.txt 第 25 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据charas.txt 第 78 行"
+		},
+		{
+			"id": "consultation-s24",
+			"names": {
+				"zh-Hans": "开设屋形船",
+				"zh-Hant": "開設屋形船"
+			},
+			"stats": {
+				"client": "屋形船的船长",
+				"fee": "450,000 金钱",
+				"target": 1500,
+				"carry": "10%",
+				"score": "魅力 × 讨厌50% / 普通125% / 喜欢350%",
+				"extra": "4 每个已发现组合；1 每个旅行计划；6 每个印章；1.5 每只生物"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/soudan.txt 第 26 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据charas.txt 第 11 行"
+		},
+		{
+			"id": "consultation-s25",
+			"names": {
+				"zh-Hans": "开设水上餐厅",
+				"zh-Hant": "開設水上餐廳"
+			},
+			"stats": {
+				"client": "水上餐厅店长",
+				"fee": "75 鱼奖章",
+				"target": 1600,
+				"carry": "10%",
+				"score": "魅力 × 讨厌100% / 普通250% / 喜欢500%",
+				"extra": "4 每个已发现组合；1 每个旅行计划；6 每个印章；0.75 每只生物"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/soudan.txt 第 27 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据charas.txt 第 16 行"
+		},
+		{
+			"id": "consultation-s26",
+			"names": {
+				"zh-Hans": "每天都是星期天",
+				"zh-Hant": "天天都是星期天"
+			},
+			"stats": {
+				"client": "森野熊",
+				"fee": "1,250,000 金钱",
+				"target": 1800,
+				"carry": "10%"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/soudan.txt 第 28 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据charas.txt 第 134 行"
+		},
+		{
+			"id": "consultation-s27",
+			"names": {
+				"zh-Hans": "想爬上桉树",
+				"zh-Hant": "想爬上尤加利樹"
+			},
+			"stats": {
+				"client": "考拉",
+				"fee": "100 研究点数",
+				"target": 2000,
+				"carry": "10%"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/soudan.txt 第 29 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据charas.txt 第 80 行"
+		},
+		{
+			"id": "consultation-s28",
+			"names": {
+				"zh-Hans": "想建造我的雕像",
+				"zh-Hant": "想建造自己的雕像"
+			},
+			"stats": {
+				"client": "开罗君",
+				"fee": "2,500,000 金钱",
+				"target": 3000,
+				"carry": "1%"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/soudan.txt 第 30 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据charas.txt 第 151 行"
+		},
+		{
+			"id": "consultation-s29",
+			"names": {
+				"zh-Hans": "开发土特产商品",
+				"zh-Hant": "伴手禮店商品開發"
+			},
+			"stats": {
+				"client": "土特产店店长",
+				"fee": "40,000 金钱",
+				"target": 340,
+				"carry": "25%",
+				"score": "魅力 × 讨厌50% / 普通125% / 喜欢200%",
+				"extra": "3 每个已发现组合；5 每个旅行计划；2 每个印章；5 每只生物"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/soudan.txt 第 31 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据charas.txt 第 7 行"
+		},
+		{
+			"id": "consultation-s30",
+			"names": {
+				"zh-Hans": "开发土特产商品",
+				"zh-Hant": "伴手禮店商品開發"
+			},
+			"stats": {
+				"client": "土特产店店长",
+				"fee": "60,000 金钱",
+				"target": 440,
+				"carry": "20%",
+				"score": "魅力 × 讨厌50% / 普通125% / 喜欢200%",
+				"extra": "3 每个已发现组合；5 每个旅行计划；2 每个印章；5 每只生物"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/soudan.txt 第 32 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据charas.txt 第 7 行"
+		},
+		{
+			"id": "consultation-s31",
+			"names": {
+				"zh-Hans": "开发土特产商品",
+				"zh-Hant": "伴手禮店商品開發"
+			},
+			"stats": {
+				"client": "土特产店店长",
+				"fee": "80,000 金钱",
+				"target": 540,
+				"carry": "15%",
+				"score": "魅力 × 讨厌50% / 普通125% / 喜欢200%",
+				"extra": "3 每个已发现组合；5 每个旅行计划；2 每个印章；5 每只生物"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/soudan.txt 第 33 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据charas.txt 第 7 行"
+		},
+		{
+			"id": "consultation-s32",
+			"names": {
+				"zh-Hans": "开发土特产商品",
+				"zh-Hant": "伴手禮店商品開發"
+			},
+			"stats": {
+				"client": "土特产店店长",
+				"fee": "100,000 金钱",
+				"target": 640,
+				"carry": "10%",
+				"score": "魅力 × 讨厌50% / 普通125% / 喜欢200%",
+				"extra": "3 每个已发现组合；5 每个旅行计划；2 每个印章；5 每只生物"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/soudan.txt 第 34 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据charas.txt 第 7 行"
+		},
+		{
+			"id": "consultation-s33",
+			"names": {
+				"zh-Hans": "便利店的新商品",
+				"zh-Hant": "超商的新商品"
+			},
+			"stats": {
+				"client": "便利店店长",
+				"fee": "30 鱼奖章",
+				"target": 500,
+				"carry": "20%",
+				"score": "魅力 × 讨厌50% / 普通125% / 喜欢200%",
+				"extra": "5 每个已发现组合；5 每个旅行计划；2 每个印章；1 每只生物"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/soudan.txt 第 35 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据charas.txt 第 5 行"
+		},
+		{
+			"id": "consultation-s34",
+			"names": {
+				"zh-Hans": "便利店的新商品",
+				"zh-Hant": "超商的新商品"
+			},
+			"stats": {
+				"client": "便利店店长",
+				"fee": "50 鱼奖章",
+				"target": 700,
+				"carry": "10%",
+				"score": "魅力 × 讨厌50% / 普通125% / 喜欢200%",
+				"extra": "5 每个已发现组合；5 每个旅行计划；2 每个印章；5 每只生物"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/soudan.txt 第 36 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据charas.txt 第 5 行"
+		}
+	]
+}

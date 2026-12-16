@@ -1,0 +1,71 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "pocket-league-story",
+	"type": "research",
+	"label": "俱乐部经营、培养与通关继承",
+	"columns": {
+		"when": {
+			"label": "适用时机"
+		},
+		"rule": {
+			"label": "计算或保留规则"
+		}
+	},
+	"items": [
+		{
+			"id": "score",
+			"names": { "zh-Hans": "通关结算" },
+			"stats": {
+				"when": "第8年3月末",
+				"rule": "记录此前的资金和通关分数。结算后仍可继续游戏。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/manual.txt 第 1 行",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "carryover",
+			"names": { "zh-Hans": "新游戏继承" },
+			"stats": {
+				"when": "结算后重新开始游戏时",
+				"rule": "部分数据会带入新游戏。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/manual.txt 第 1 行",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "coach",
+			"names": { "zh-Hans": "教练续约与赛后研究点数" },
+			"stats": {
+				"when": "与教练续约时",
+				"rule": "续约会提高教练等级。教练会影响训练获得的经验值和赛后获得的研究点数。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/manual.txt 第 1 行",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "club-promotion",
+			"names": { "zh-Hans": "球队评价与排名" },
+			"stats": {
+				"when": "比赛结束后",
+				"rule": "球队评价随胜负变化，战胜强队可大幅提高评价。达到一定评价后球队排名会上升。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/manual.txt 第 1 行",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "sponsor-satisfaction",
+			"names": { "zh-Hans": "赞助商满意度与比赛收入" },
+			"stats": {
+				"when": "与赞助商签约后",
+				"rule": "每场比赛可以获得奖金。赢得比赛越多，满意度和收入越高。球队评价或知名度上升有助于谈判。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/manual.txt 第 1 行",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		}
+	]
+}

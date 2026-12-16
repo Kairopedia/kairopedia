@@ -1,0 +1,240 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "magicians-saga",
+	"type": "facility",
+	"label": "城镇建设",
+	"columns": {
+		"cost": {
+			"label": "首栋造价",
+			"suffix": "水晶"
+		},
+		"limit": {
+			"label": "建造上限",
+			"suffix": "栋"
+		},
+		"need": {
+			"label": "开放条件"
+		},
+		"use": {
+			"label": "用途"
+		},
+		"upgrade": {
+			"label": "开锁屋升级条件"
+		},
+		"maxLevel": {
+			"label": "最高店铺等级"
+		},
+		"events": {
+			"label": "城镇事件奖励"
+		}
+	},
+	"items": [
+		{
+			"id": "facility-1",
+			"names": {
+				"zh-Hans": "魔法屋",
+				"ja": "まほう屋",
+				"en": "MagiMart"
+			},
+			"stats": {
+				"cost": 100,
+				"limit": 1,
+				"need": "初始",
+				"use": "金币强化主角能力"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wizardquest/all；Android 1.4.0 日英原表 Building ID 0",
+			"unlock": {
+				"zh-Hans": "初始"
+			}
+		},
+		{
+			"id": "facility-2",
+			"names": {
+				"zh-Hans": "魔杖店",
+				"ja": "つえ屋",
+				"en": "Rods&Rods"
+			},
+			"stats": {
+				"cost": 800,
+				"limit": 1,
+				"need": "初始",
+				"use": "金币购买魔杖",
+				"upgrade": "支付金币",
+				"maxLevel": 12
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wizardquest/all；Android 1.4.0 日英原表 Building ID 1、UnlockShop ID 1、Talk ID 27；等级对照装备和伙伴目录",
+			"unlock": {
+				"zh-Hans": "初始"
+			}
+		},
+		{
+			"id": "facility-3",
+			"names": {
+				"zh-Hans": "服装店",
+				"ja": "ふく屋",
+				"en": "Clothier"
+			},
+			"stats": {
+				"cost": 500,
+				"limit": 1,
+				"need": "初始",
+				"use": "金币购买衣服",
+				"upgrade": "支付水晶",
+				"maxLevel": 7
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wizardquest/all；Android 1.4.0 日英原表 Building ID 3、UnlockShop ID 2、Talk ID 27；等级对照装备和伙伴目录",
+			"unlock": {
+				"zh-Hans": "初始"
+			}
+		},
+		{
+			"id": "facility-4",
+			"names": {
+				"zh-Hans": "帽子店",
+				"ja": "ぼうし屋",
+				"en": "Top Hatter"
+			},
+			"stats": {
+				"cost": 300,
+				"limit": 1,
+				"need": "初始",
+				"use": "金币购买帽子",
+				"upgrade": "浏览次数（日文：閲覧数；英文：Bonus Views）",
+				"maxLevel": 22
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wizardquest/all；Android 1.4.0 日英原表 Building ID 5、UnlockShop ID 3、Talk ID 27；等级对照装备和伙伴目录；英文 text 第 111 行",
+			"unlock": {
+				"zh-Hans": "初始"
+			}
+		},
+		{
+			"id": "facility-5",
+			"names": {
+				"zh-Hans": "酒馆",
+				"ja": "酒場",
+				"en": "Inn"
+			},
+			"stats": {
+				"cost": 1000,
+				"limit": 1,
+				"need": "初始",
+				"use": "水晶招募伙伴",
+				"upgrade": "救助人数",
+				"maxLevel": 12
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wizardquest/all；Android 1.4.0 日英原表 Building ID 2、UnlockShop ID 4、Talk ID 27；等级对照装备和伙伴目录",
+			"unlock": {
+				"zh-Hans": "初始"
+			}
+		},
+		{
+			"id": "facility-6",
+			"names": {
+				"zh-Hans": "开锁屋",
+				"ja": "開錠屋",
+				"en": "Upgrader"
+			},
+			"stats": {
+				"cost": 350,
+				"limit": 1,
+				"need": "初始",
+				"use": "解锁商店和酒馆等级"
+			},
+			"note": "魔杖店交金币，服装店交水晶，帽子店看浏览次数，酒馆看救助人数。条件不足时，若弹出水晶开锁提示，可按提示支付。",
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wizardquest/all；Android 1.4.0 日英原表 Building ID 10、UnlockShop ID 1–4、Talk ID 27、34；英文 text 第 113–117 行",
+			"unlock": {
+				"zh-Hans": "初始"
+			}
+		},
+		{
+			"id": "facility-7",
+			"names": {
+				"zh-Hans": "金币店",
+				"ja": "ｺﾞｰﾙﾄﾞ屋",
+				"en": "Gold Store"
+			},
+			"stats": {
+				"cost": 1500,
+				"limit": 1,
+				"need": "建成任一初始设施",
+				"use": "水晶兑换金币"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wizardquest/all；Android 1.4.0 日英原表 Building ID 11",
+			"unlock": {
+				"zh-Hans": "建成任一初始设施"
+			}
+		},
+		{
+			"id": "facility-8",
+			"names": {
+				"zh-Hans": "伙伴之家",
+				"ja": "仲間の家",
+				"en": "Lodge"
+			},
+			"stats": {
+				"cost": 100,
+				"limit": 9,
+				"need": "建成两种其他设施",
+				"use": "安排最多 9 名伙伴出战，再次选择住宅可调整编队"
+			},
+			"note": "第2至第9栋分别花费200、400、600、800、1000、1200、1500、2000水晶。",
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wizardquest/all；Android 1.4.0 日英原表 Building ID 14、Talk ID 26、29、37、42",
+			"unlock": {
+				"zh-Hans": "建成两种其他设施"
+			}
+		},
+		{
+			"id": "facility-castle",
+			"names": {
+				"zh-Hans": "王城",
+				"ja": "お城",
+				"en": "Castle"
+			},
+			"category": "城镇地标",
+			"stats": {
+				"use": "居民提醒偶尔拜访国王。国王会按分数奖励水晶。",
+				"events": "清除岩石计数到 15 时，国王确认岩石已全部清除，王国恢复原来的大小。这段对话没有列出金币或水晶奖励。"
+			},
+			"verified": false,
+			"source": "Android 1.4.0 日英原表 Building ID 4、Voice ID 42、Talk ID 12、40、Event ID 206（对照 Event ID 190、196 的条件码 21）；简中暂译"
+		},
+		{
+			"id": "facility-crystal-shop",
+			"names": {
+				"zh-Hans": "水晶店",
+				"ja": "ｸﾘｽﾀﾙ屋",
+				"en": "CrystalCo."
+			},
+			"category": "商店",
+			"stats": {
+				"use": "购买水晶"
+			},
+			"verified": false,
+			"source": "Android 1.4.0 日英原表 Building ID 6；简中暂译"
+		},
+		{
+			"id": "facility-plaza",
+			"names": {
+				"zh-Hans": "喷泉广场",
+				"ja": "噴水広場",
+				"en": "Plaza"
+			},
+			"category": "城镇地标",
+			"stats": {
+				"need": "喷泉占用独立地块。该地块列有 4000G，没有单列救援人数；这笔金额不是另建一家商店的水晶造价。",
+				"use": "居民建成纪念喷泉时，国王奖励 200 水晶。用喷泉拍摄并成功分享截图，另有一次性奖励 1000 水晶和 8000G。旧版分享服务是否仍可用待确认。",
+				"events": "喷泉广场落成、喷泉截图分享"
+			},
+			"verified": false,
+			"source": "Android 1.4.0 日英原表 Town ID 9 → Building ID 13、Talk ID 31、35、38–39、Event ID 10、196、EventMsg ID 20–21；简中暂译"
+		}
+	]
+}

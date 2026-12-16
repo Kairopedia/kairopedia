@@ -1,0 +1,261 @@
+{
+	"$schema": "https://json-schema.org/draft/2020-12/schema",
+	"type": "object",
+	"properties": {
+		"$schema": {
+			"type": "string"
+		},
+		"combos": {
+			"type": "array",
+			"items": {
+				"type": "object",
+				"properties": {
+					"note": {
+						"type": "string",
+						"minLength": 1
+					},
+					"source": {
+						"type": "string",
+						"minLength": 1
+					},
+					"sourceVersion": {
+						"type": "string",
+						"minLength": 1
+					},
+					"verified": {
+						"default": false,
+						"type": "boolean"
+					},
+					"bonus": {
+						"type": "object",
+						"properties": {
+							"en": {
+								"type": "string",
+								"minLength": 1
+							},
+							"ja": {
+								"type": "string",
+								"minLength": 1
+							},
+							"zh-Hans": {
+								"type": "string",
+								"minLength": 1
+							},
+							"zh-Hant": {
+								"type": "string",
+								"minLength": 1
+							}
+						},
+						"required": [
+							"zh-Hans"
+						]
+					},
+					"id": {
+						"type": "string",
+						"pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+					},
+					"items": {
+						"minItems": 2,
+						"type": "array",
+						"items": {
+							"type": "object",
+							"properties": {
+								"id": {
+									"type": "string",
+									"pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+								},
+								"type": {
+									"type": "string",
+									"enum": [
+										"activity",
+										"award",
+										"character",
+										"club",
+										"commission",
+										"competition",
+										"console",
+										"creator",
+										"customer",
+										"dish",
+										"equipment",
+										"facility",
+										"furniture",
+										"genre",
+										"ingredient",
+										"item",
+										"job",
+										"mechanic",
+										"monster",
+										"office",
+										"product",
+										"quest",
+										"region",
+										"research",
+										"rival",
+										"school",
+										"skill",
+										"staff",
+										"theme",
+										"training"
+									]
+								}
+							},
+							"required": [
+								"id",
+								"type"
+							]
+						}
+					},
+					"name": {
+						"type": "object",
+						"properties": {
+							"en": {
+								"type": "string",
+								"minLength": 1
+							},
+							"ja": {
+								"type": "string",
+								"minLength": 1
+							},
+							"zh-Hans": {
+								"type": "string",
+								"minLength": 1
+							},
+							"zh-Hant": {
+								"type": "string",
+								"minLength": 1
+							}
+						},
+						"required": [
+							"zh-Hans"
+						]
+					},
+					"rating": {
+						"type": "string",
+						"enum": [
+							"great",
+							"good",
+							"creative",
+							"normal",
+							"poor",
+							"bad"
+						]
+					}
+				},
+				"required": [
+					"id",
+					"items",
+					"rating"
+				]
+			}
+		},
+		"connectors": {
+			"type": "object",
+			"propertyNames": {
+				"type": "string",
+				"enum": [
+					"great",
+					"good",
+					"creative",
+					"normal",
+					"poor",
+					"bad"
+				]
+			},
+			"additionalProperties": {
+				"type": "object",
+				"properties": {
+					"en": {
+						"type": "string",
+						"minLength": 1
+					},
+					"ja": {
+						"type": "string",
+						"minLength": 1
+					},
+					"zh-Hans": {
+						"type": "string",
+						"minLength": 1
+					},
+					"zh-Hant": {
+						"type": "string",
+						"minLength": 1
+					}
+				},
+				"required": [
+					"zh-Hans"
+				]
+			}
+		},
+		"game": {
+			"type": "string",
+			"pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+		},
+		"ratingLabels": {
+			"type": "object",
+			"propertyNames": {
+				"type": "string",
+				"enum": [
+					"great",
+					"good",
+					"creative",
+					"normal",
+					"poor",
+					"bad"
+				]
+			},
+			"additionalProperties": {
+				"type": "object",
+				"properties": {
+					"en": {
+						"type": "string",
+						"minLength": 1
+					},
+					"ja": {
+						"type": "string",
+						"minLength": 1
+					},
+					"zh-Hans": {
+						"type": "string",
+						"minLength": 1
+					},
+					"zh-Hant": {
+						"type": "string",
+						"minLength": 1
+					}
+				},
+				"required": [
+					"zh-Hans"
+				]
+			}
+		},
+		"title": {
+			"type": "object",
+			"properties": {
+				"en": {
+					"type": "string",
+					"minLength": 1
+				},
+				"ja": {
+					"type": "string",
+					"minLength": 1
+				},
+				"zh-Hans": {
+					"type": "string",
+					"minLength": 1
+				},
+				"zh-Hant": {
+					"type": "string",
+					"minLength": 1
+				}
+			},
+			"required": [
+				"zh-Hans"
+			]
+		}
+	},
+	"required": [
+		"combos",
+		"game"
+	]
+}

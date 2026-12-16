@@ -1,0 +1,1520 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "zoo-park-story",
+	"type": "facility",
+	"label": "动物园设施与植物",
+	"highlights": [
+		"price",
+		"upkeep"
+	],
+	"columns": {
+		"upkeep": {
+			"label": "维护费"
+		},
+		"price": {
+			"label": "价格"
+		},
+		"env": {
+			"label": "提供环境"
+		},
+		"supply": {
+			"label": "附近饲养圈饲料"
+		},
+		"quality": {
+			"label": "品质"
+		},
+		"stock": {
+			"label": "库存"
+		},
+		"range": {
+			"label": "价格变化"
+		},
+		"zones": {
+			"label": "特别区域"
+		}
+	},
+	"items": [
+		{
+			"id": "facility-1",
+			"names": {
+				"zh-Hans": "车站",
+				"zh-Hant": "站牌",
+				"ja": "ﾊﾞｽ停",
+				"en": "Shuttle Stop"
+			},
+			"stats": {
+				"upkeep": 50
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 19 行",
+			"description": {
+				"zh-Hans": "园区巴士的车站。"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-2",
+			"names": {
+				"zh-Hans": "自动售货机",
+				"zh-Hant": "自動販賣機",
+				"ja": "自販機",
+				"en": "Vending Machine"
+			},
+			"stats": {
+				"upkeep": 50,
+				"price": 40,
+				"quality": "5 → 14 (Lv1 → Lv10)",
+				"stock": "12 → 30 (Lv1 → Lv10)",
+				"range": "40 → 80 (Lv1 → Lv10)",
+				"zones": "休息区、垃圾投放区"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 33 行",
+			"description": {
+				"zh-Hans": "口渴时的救星。"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据specialConnerData.txt 第 1 行、specialConnerData.txt 第 54 行"
+		},
+		{
+			"id": "facility-3",
+			"names": {
+				"zh-Hans": "长椅",
+				"zh-Hant": "長椅",
+				"ja": "ﾍﾞﾝﾁ",
+				"en": "Bench"
+			},
+			"stats": {
+				"upkeep": 20,
+				"zones": "休息区、赏花区"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 42 行",
+			"description": {
+				"zh-Hans": "只要坐坐便能活力充沛。"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据specialConnerData.txt 第 1 行、specialConnerData.txt 第 3 行"
+		},
+		{
+			"id": "facility-4",
+			"names": {
+				"zh-Hans": "卫生间",
+				"zh-Hant": "廁所",
+				"ja": "ﾄｲﾚ",
+				"en": "Restroom"
+			},
+			"stats": {
+				"upkeep": 30,
+				"zones": "盥洗区"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 43 行",
+			"description": {
+				"zh-Hans": "打扫得干干净净的卫生间。"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据specialConnerData.txt 第 2 行"
+		},
+		{
+			"id": "facility-5",
+			"names": {
+				"zh-Hans": "洗手台",
+				"zh-Hant": "洗手台",
+				"ja": "手洗い場",
+				"en": "Hand-Washing Area"
+			},
+			"stats": {
+				"upkeep": 30,
+				"quality": "5 → 14 (Lv1 → Lv10)",
+				"stock": "12 → 30 (Lv1 → Lv10)",
+				"range": "0 → 0 (Lv1 → Lv10)",
+				"zones": "盥洗区、饮水区"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 44 行",
+			"description": {
+				"zh-Hans": "抚摸动物前要把手洗干净。"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据specialConnerData.txt 第 2 行、specialConnerData.txt 第 5 行"
+		},
+		{
+			"id": "facility-6",
+			"names": {
+				"zh-Hans": "饲料售卖处",
+				"zh-Hant": "飼料賣場",
+				"ja": "ｴｻ売り場",
+				"en": "Feed Shop"
+			},
+			"stats": {
+				"upkeep": 50,
+				"price": 80,
+				"supply": "营养餐",
+				"quality": "5 → 14 (Lv1 → Lv10)",
+				"stock": "12 → 30 (Lv1 → Lv10)",
+				"range": "80 → 160 (Lv1 → Lv10)"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 37 行",
+			"description": {
+				"zh-Hans": "出售动物饲料。"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据item.txt 第 18 行"
+		},
+		{
+			"id": "facility-7",
+			"names": {
+				"zh-Hans": "露脸拍照板",
+				"zh-Hant": "露臉立牌",
+				"ja": "顔出しﾊﾟﾈﾙ",
+				"en": "Photo Stand-In"
+			},
+			"stats": {
+				"upkeep": 50,
+				"price": 80,
+				"quality": "5 → 14 (Lv1 → Lv10)",
+				"stock": "12 → 30 (Lv1 → Lv10)",
+				"range": "80 → 160 (Lv1 → Lv10)",
+				"zones": "结伴同行区"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 41 行",
+			"description": {
+				"zh-Hans": "可以拍摄纪念照。"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据specialConnerData.txt 第 11 行"
+		},
+		{
+			"id": "facility-8",
+			"names": {
+				"zh-Hans": "冰淇淋店",
+				"zh-Hant": "冰淇淋店",
+				"ja": "ｱｲｽ屋",
+				"en": "Ice Cream Stand"
+			},
+			"stats": {
+				"upkeep": 50,
+				"price": 60,
+				"quality": "5 → 14 (Lv1 → Lv10)",
+				"stock": "12 → 30 (Lv1 → Lv10)",
+				"range": "60 → 120 (Lv1 → Lv10)",
+				"zones": "白熊冰淇淋区、甜品区"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 35 行",
+			"description": {
+				"zh-Hans": "供应冰爽香甜的冰淇淋。"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据specialConnerData.txt 第 10 行、specialConnerData.txt 第 50 行"
+		},
+		{
+			"id": "facility-9",
+			"names": {
+				"zh-Hans": "咖啡专卖店",
+				"zh-Hant": "咖啡店",
+				"ja": "ｺｰﾋｰｼｮｯﾌﾟ",
+				"en": "Coffee Shop"
+			},
+			"stats": {
+				"upkeep": 50,
+				"price": 70,
+				"quality": "5 → 14 (Lv1 → Lv10)",
+				"stock": "12 → 30 (Lv1 → Lv10)",
+				"range": "70 → 140 (Lv1 → Lv10)",
+				"zones": "咖啡区"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 36 行",
+			"description": {
+				"zh-Hans": "供应微苦的咖啡。"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据specialConnerData.txt 第 55 行"
+		},
+		{
+			"id": "facility-10",
+			"names": {
+				"zh-Hans": "小卖铺",
+				"zh-Hant": "販賣部",
+				"ja": "売店",
+				"en": "Snack Stand"
+			},
+			"stats": {
+				"upkeep": 50,
+				"price": 70,
+				"supply": "玉米",
+				"quality": "5 → 14 (Lv1 → Lv10)",
+				"stock": "12 → 30 (Lv1 → Lv10)",
+				"range": "70 → 140 (Lv1 → Lv10)",
+				"zones": "美食区"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 39 行",
+			"description": {
+				"zh-Hans": "供应饮品和食物。"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据specialConnerData.txt 第 4 行、item.txt 第 11 行"
+		},
+		{
+			"id": "facility-11",
+			"names": {
+				"zh-Hans": "热狗店",
+				"zh-Hant": "熱狗店",
+				"ja": "ﾎｯﾄﾄﾞｯｸ屋",
+				"en": "Hot Dog Stand"
+			},
+			"stats": {
+				"upkeep": 50,
+				"price": 80,
+				"supply": "肉",
+				"quality": "5 → 14 (Lv1 → Lv10)",
+				"stock": "12 → 30 (Lv1 → Lv10)",
+				"range": "80 → 160 (Lv1 → Lv10)",
+				"zones": "美食区"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 38 行",
+			"description": {
+				"zh-Hans": "供应美味的热狗。"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据specialConnerData.txt 第 4 行、item.txt 第 3 行"
+		},
+		{
+			"id": "facility-12",
+			"names": {
+				"zh-Hans": "饭团店",
+				"zh-Hant": "飯糰專賣店",
+				"ja": "おにぎり屋",
+				"en": "Rice Ball Shop"
+			},
+			"stats": {
+				"upkeep": 50,
+				"price": 60,
+				"quality": "5 → 14 (Lv1 → Lv10)",
+				"stock": "12 → 30 (Lv1 → Lv10)",
+				"range": "60 → 120 (Lv1 → Lv10)",
+				"zones": "美食区、餐饮区"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 66 行",
+			"description": {
+				"zh-Hans": "供应热烘烘的饭团。"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据specialConnerData.txt 第 4 行、specialConnerData.txt 第 52 行"
+		},
+		{
+			"id": "facility-13",
+			"names": {
+				"zh-Hans": "可丽饼餐车",
+				"zh-Hant": "可麗餅餐車",
+				"ja": "ｸﾚｰﾌﾟﾜｺﾞﾝ",
+				"en": "Crepe Truck"
+			},
+			"stats": {
+				"upkeep": 50,
+				"price": 80,
+				"quality": "5 → 14 (Lv1 → Lv10)",
+				"stock": "12 → 30 (Lv1 → Lv10)",
+				"range": "80 → 160 (Lv1 → Lv10)",
+				"zones": "甜品区、美食餐车区"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 80 行",
+			"description": {
+				"zh-Hans": "供应香甜可丽饼的餐车。"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据specialConnerData.txt 第 50 行、specialConnerData.txt 第 51 行"
+		},
+		{
+			"id": "facility-14",
+			"names": {
+				"zh-Hans": "咖喱餐车",
+				"zh-Hant": "咖哩餐車",
+				"ja": "ｶﾚｰﾜｺﾞﾝ",
+				"en": "Curry Truck"
+			},
+			"stats": {
+				"upkeep": 50,
+				"price": 80,
+				"quality": "5 → 14 (Lv1 → Lv10)",
+				"stock": "12 → 30 (Lv1 → Lv10)",
+				"range": "80 → 160 (Lv1 → Lv10)",
+				"zones": "美食餐车区、大象专区"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 79 行",
+			"description": {
+				"zh-Hans": "供应纯正咖喱的餐车。"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据specialConnerData.txt 第 51 行、specialConnerData.txt 第 53 行"
+		},
+		{
+			"id": "facility-15",
+			"names": {
+				"zh-Hans": "纪念品商店",
+				"zh-Hant": "伴手禮專賣店",
+				"ja": "お土産屋",
+				"en": "Gift Shop"
+			},
+			"stats": {
+				"upkeep": 50,
+				"price": 100,
+				"quality": "5 → 14 (Lv1 → Lv10)",
+				"stock": "12 → 30 (Lv1 → Lv10)",
+				"range": "100 → 200 (Lv1 → Lv10)",
+				"zones": "长颈鹿区"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 40 行",
+			"description": {
+				"zh-Hans": "动物玩偶十分畅销。"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据specialConnerData.txt 第 48 行"
+		},
+		{
+			"id": "facility-16",
+			"names": {
+				"zh-Hans": "服务中心",
+				"zh-Hant": "服務台",
+				"ja": "案内所",
+				"en": "Info Center"
+			},
+			"stats": {
+				"upkeep": 50,
+				"price": 30,
+				"quality": "6 → 18 (Lv1 → Lv10)",
+				"stock": "13 → 32 (Lv1 → Lv10)",
+				"range": "30 → 90 (Lv1 → Lv10)",
+				"zones": "向导区"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 78 行",
+			"description": {
+				"zh-Hans": "走散的儿童或遗失的物品都在这里！"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据specialConnerData.txt 第 49 行"
+		},
+		{
+			"id": "facility-17",
+			"names": {
+				"zh-Hans": "开罗之家",
+				"zh-Hant": "Kairo專賣店",
+				"ja": "ｶｲﾛﾊｳｽ",
+				"en": "Kairo House"
+			},
+			"stats": {
+				"upkeep": 50,
+				"price": 100,
+				"quality": "5 → 14 (Lv1 → Lv10)",
+				"stock": "12 → 30 (Lv1 → Lv10)",
+				"range": "100 → 200 (Lv1 → Lv10)",
+				"zones": "开罗区"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 81 行",
+			"description": {
+				"zh-Hans": "出售开罗周边。"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据specialConnerData.txt 第 56 行"
+		},
+		{
+			"id": "facility-18",
+			"names": {
+				"zh-Hans": "极猩猩金像",
+				"zh-Hant": "黃金猩猩雕像",
+				"ja": "金のﾁﾝﾊﾟﾝ像",
+				"en": "Gold Chimpan Statue"
+			},
+			"stats": {
+				"upkeep": 100,
+				"zones": "开罗区"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 65 行",
+			"description": {
+				"zh-Hans": "金光闪闪的黄金雕像。"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据specialConnerData.txt 第 56 行"
+		},
+		{
+			"id": "facility-f5",
+			"names": {
+				"zh-Hans": "饲养圈",
+				"zh-Hant": "飼育屋",
+				"ja": "飼育部屋",
+				"en": "Animal Pen"
+			},
+			"stats": {
+				"upkeep": 0
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 6 行",
+			"description": {
+				"zh-Hans": "用来饲养动物的空间。"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-f6",
+			"names": {
+				"zh-Hans": "饲养圈2格",
+				"zh-Hant": "飼育屋2格",
+				"ja": "飼育部屋2ﾏｽ",
+				"en": "Animal Pen (2 Sq.)"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 7 行",
+			"description": {
+				"zh-Hans": "用来饲养动物的空间。"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-f7",
+			"names": {
+				"zh-Hans": "饲养圈3格",
+				"zh-Hant": "飼育屋3格",
+				"ja": "飼育部屋3ﾏｽ",
+				"en": "Animal Pen (3 Sq.)"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 8 行",
+			"description": {
+				"zh-Hans": "用来饲养动物的空间。"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-f8",
+			"names": {
+				"zh-Hans": "饲养圈4格",
+				"zh-Hant": "飼育屋4格",
+				"ja": "飼育部屋4ﾏｽ",
+				"en": "Animal Pen (4 Sq.)"
+			},
+			"verified": false,
+			"sourceVersion": "Switch 版 v2（更新 131072）",
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 9 行",
+			"description": {
+				"zh-Hans": "用来饲养动物的空间。"
+			}
+		},
+		{
+			"id": "facility-f9",
+			"names": {
+				"zh-Hans": "饲养圈4格",
+				"zh-Hant": "飼育屋4格"
+			},
+			"verified": false,
+			"sourceVersion": "Switch 版 v2（更新 131072）",
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 10 行",
+			"description": {
+				"zh-Hans": "用来饲养动物的空间。"
+			}
+		},
+		{
+			"id": "facility-f10",
+			"names": {
+				"zh-Hans": "饲养圈6格",
+				"zh-Hant": "飼育屋6格",
+				"ja": "飼育部屋6ﾏｽ",
+				"en": "Animal Pen (6 Sq.)"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 11 行",
+			"description": {
+				"zh-Hans": "用来饲养动物的空间。"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-f11",
+			"names": {
+				"zh-Hans": "饲养圈8格",
+				"zh-Hant": "飼育屋8格",
+				"ja": "飼育部屋8ﾏｽ",
+				"en": "Animal Pen (8 Sq.)"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 12 行",
+			"description": {
+				"zh-Hans": "用来饲养动物的空间。"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-f12",
+			"names": {
+				"zh-Hans": "饲养圈9格",
+				"zh-Hant": "飼育屋9格",
+				"ja": "飼育部屋9ﾏｽ",
+				"en": "Animal Pen (9 Sq.)"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 13 行",
+			"description": {
+				"zh-Hans": "用来饲养动物的空间。"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-f13",
+			"names": {
+				"zh-Hans": "饲养圈12格",
+				"zh-Hant": "飼育屋12格",
+				"ja": "飼育部屋12ﾏｽ",
+				"en": "Animal Pen (12 Sq.)"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 14 行",
+			"description": {
+				"zh-Hans": "用来饲养动物的空间。"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-f14",
+			"names": {
+				"zh-Hans": "饲养圈16格",
+				"zh-Hant": "飼育屋16格",
+				"ja": "飼育部屋16ﾏｽ",
+				"en": "Animal Pen (16 Sq.)"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 15 行",
+			"description": {
+				"zh-Hans": "用来饲养动物的空间。"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-f15",
+			"names": {
+				"zh-Hans": "道路",
+				"zh-Hant": "道路",
+				"ja": "道",
+				"en": "Path"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 16 行",
+			"description": {
+				"zh-Hans": "供游客行走的道路。"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-f17",
+			"names": {
+				"zh-Hans": "放养广场",
+				"zh-Hant": "野外動物廣場",
+				"ja": "ｻﾌｧﾘ広場",
+				"en": "Safari Zone"
+			},
+			"stats": {
+				"upkeep": 0
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 18 行",
+			"description": {
+				"zh-Hans": "放养广场的地面。"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-f19",
+			"names": {
+				"zh-Hans": "巴士道路",
+				"zh-Hant": "巴士專用道",
+				"ja": "ﾊﾞｽ道路",
+				"en": "Shuttle Road"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 20 行",
+			"description": {
+				"zh-Hans": "供巴士通行的道路。"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-f20",
+			"names": {
+				"zh-Hans": "栎树林",
+				"zh-Hant": "橡樹林",
+				"ja": "ｸﾇｷﾞ林",
+				"en": "Sawtooth Oaks"
+			},
+			"stats": {
+				"env": "森林 +10",
+				"supply": "坚果",
+				"upkeep": 20
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 21 行",
+			"description": {
+				"zh-Hans": "常见的栎树林。"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据item.txt 第 2 行"
+		},
+		{
+			"id": "facility-f21",
+			"names": {
+				"zh-Hans": "杉树林",
+				"zh-Hant": "杉樹林",
+				"ja": "ｽｷﾞ林",
+				"en": "Cedar Grove"
+			},
+			"stats": {
+				"env": "森林 +10",
+				"supply": "坚果",
+				"upkeep": 20
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 22 行",
+			"description": {
+				"zh-Hans": "笔直挺拔的杉树林。"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据item.txt 第 2 行"
+		},
+		{
+			"id": "facility-f22",
+			"names": {
+				"zh-Hans": "森林",
+				"zh-Hant": "森林",
+				"ja": "森",
+				"en": "Forest"
+			},
+			"stats": {
+				"env": "森林 +10",
+				"supply": "坚果",
+				"zones": "熊区",
+				"upkeep": 20
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 23 行",
+			"description": {
+				"zh-Hans": "俗称树林。"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据specialConnerData.txt 第 15 行、item.txt 第 2 行"
+		},
+		{
+			"id": "facility-f23",
+			"names": {
+				"zh-Hans": "竹林",
+				"zh-Hant": "竹林",
+				"ja": "竹林",
+				"en": "Bamboo Grove"
+			},
+			"stats": {
+				"env": "丛林 +10",
+				"supply": "竹叶",
+				"zones": "熊猫区、餐饮区",
+				"upkeep": 20
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 24 行",
+			"description": {
+				"zh-Hans": "郁郁葱葱的竹林。"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据specialConnerData.txt 第 6 行、specialConnerData.txt 第 52 行、item.txt 第 22 行"
+		},
+		{
+			"id": "facility-f24",
+			"names": {
+				"zh-Hans": "椰子树",
+				"zh-Hant": "椰子樹",
+				"ja": "ﾔｼの木",
+				"en": "Palm Tree"
+			},
+			"stats": {
+				"env": "沙漠 +10",
+				"supply": "椰子",
+				"zones": "南国风情区",
+				"upkeep": 20
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 25 行",
+			"description": {
+				"zh-Hans": "能结出美味的椰子。"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据specialConnerData.txt 第 12 行、item.txt 第 21 行"
+		},
+		{
+			"id": "facility-f25",
+			"names": {
+				"zh-Hans": "樱树",
+				"zh-Hant": "櫻花樹",
+				"ja": "桜",
+				"en": "Japanese Cherry Tree"
+			},
+			"stats": {
+				"env": "山野 +10",
+				"supply": "树叶",
+				"zones": "赏花区、赏花区、粉红区",
+				"upkeep": 20
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 26 行",
+			"description": {
+				"zh-Hans": "赏花季的宠儿。"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据specialConnerData.txt 第 3 行、specialConnerData.txt 第 17 行、item.txt 第 19 行"
+		},
+		{
+			"id": "facility-f26",
+			"names": {
+				"zh-Hans": "樟树",
+				"zh-Hant": "樟樹",
+				"ja": "ｸｽの木",
+				"en": "Camphor Tree"
+			},
+			"stats": {
+				"env": "森林 +10",
+				"supply": "坚果",
+				"upkeep": 20
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 27 行",
+			"description": {
+				"zh-Hans": "枝繁叶茂的常青树。"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据item.txt 第 2 行"
+		},
+		{
+			"id": "facility-f27",
+			"names": {
+				"zh-Hans": "郁金香",
+				"zh-Hant": "鬱金香",
+				"ja": "ﾁｭｰﾘｯﾌﾟ",
+				"en": "Tulips"
+			},
+			"stats": {
+				"env": "山野 +10",
+				"supply": "草",
+				"zones": "休息区",
+				"upkeep": 20
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 28 行",
+			"description": {
+				"zh-Hans": "会绽放五彩缤纷的花。"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据specialConnerData.txt 第 1 行、item.txt 第 5 行"
+		},
+		{
+			"id": "facility-f28",
+			"names": {
+				"zh-Hans": "雪人",
+				"zh-Hant": "雪人",
+				"ja": "雪だるま",
+				"en": "Snowman"
+			},
+			"stats": {
+				"env": "寒带 +10",
+				"supply": "冰"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 29 行",
+			"description": {
+				"zh-Hans": "不知道谁堆的雪人。"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据item.txt 第 23 行"
+		},
+		{
+			"id": "facility-f29",
+			"names": {
+				"zh-Hans": "金合欢",
+				"zh-Hant": "相思樹",
+				"ja": "ｱｶｼｱの木",
+				"en": "Acacia Tree"
+			},
+			"stats": {
+				"env": "草原 +10",
+				"supply": "坚果",
+				"upkeep": 20
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 30 行",
+			"description": {
+				"zh-Hans": "生命力顽强，雨水再少也不怕。"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据item.txt 第 2 行"
+		},
+		{
+			"id": "facility-f30",
+			"names": {
+				"zh-Hans": "桉树",
+				"zh-Hant": "尤加利樹",
+				"ja": "ﾕｰｶﾘの木",
+				"en": "Eucalyptus Tree"
+			},
+			"stats": {
+				"env": "森林 +10",
+				"supply": "桉树叶",
+				"zones": "考拉区",
+				"upkeep": 30
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 31 行",
+			"description": {
+				"zh-Hans": "能采摘桉树叶。"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据specialConnerData.txt 第 7 行、item.txt 第 14 行"
+		},
+		{
+			"id": "facility-f31",
+			"names": {
+				"zh-Hans": "树冰",
+				"zh-Hant": "樹冰",
+				"ja": "樹氷",
+				"en": "Frosty Tree"
+			},
+			"stats": {
+				"env": "寒带 +10",
+				"supply": "冰",
+				"upkeep": 30
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 32 行",
+			"description": {
+				"zh-Hans": "被白雪冰封的树。"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据item.txt 第 23 行"
+		},
+		{
+			"id": "facility-f33",
+			"names": {
+				"zh-Hans": "花店",
+				"zh-Hant": "花店",
+				"ja": "花屋",
+				"en": "Florist"
+			},
+			"stats": {
+				"supply": "草",
+				"quality": "5 → 14 (Lv1 → Lv10)",
+				"stock": "12 → 30 (Lv1 → Lv10)",
+				"range": "50 → 100 (Lv1 → Lv10)"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 34 行",
+			"description": {
+				"zh-Hans": "提供各类新鲜花卉。"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据item.txt 第 5 行"
+		},
+		{
+			"id": "facility-f44",
+			"names": {
+				"zh-Hans": "喷泉",
+				"zh-Hant": "噴泉",
+				"ja": "噴水",
+				"en": "Fountain"
+			},
+			"stats": {
+				"env": "水岸 +30",
+				"zones": "饮水区、戏水区",
+				"upkeep": 50
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 45 行",
+			"description": {
+				"zh-Hans": "据说能制造负离子。"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据specialConnerData.txt 第 5 行、specialConnerData.txt 第 16 行"
+		},
+		{
+			"id": "facility-f45",
+			"names": {
+				"zh-Hans": "大王花",
+				"zh-Hant": "大王花",
+				"ja": "ﾗﾌﾚｼｱ",
+				"en": "Rafflesia"
+			},
+			"stats": {
+				"env": "丛林 +10",
+				"supply": "虫",
+				"upkeep": 30
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 46 行",
+			"description": {
+				"zh-Hans": "对昆虫也充满魅力的大型花卉。"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据item.txt 第 1 行"
+		},
+		{
+			"id": "facility-f46",
+			"names": {
+				"zh-Hans": "冰块",
+				"zh-Hant": "冰塊",
+				"ja": "氷塊",
+				"en": "Ice Block"
+			},
+			"stats": {
+				"env": "寒带 +10",
+				"supply": "冰",
+				"zones": "白熊冰淇淋区",
+				"upkeep": 30
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 47 行",
+			"description": {
+				"zh-Hans": "晶莹剔透的冰块。"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据specialConnerData.txt 第 10 行、item.txt 第 23 行"
+		},
+		{
+			"id": "facility-f47",
+			"names": {
+				"zh-Hans": "仙人柱",
+				"zh-Hant": "柱形仙人掌",
+				"ja": "柱ｻﾎﾞﾃﾝ",
+				"en": "Column Cactus"
+			},
+			"stats": {
+				"env": "沙漠 +10",
+				"supply": "虫",
+				"zones": "沙丘区",
+				"upkeep": 20
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 48 行",
+			"description": {
+				"zh-Hans": "纤细修长的多肉植物。"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据specialConnerData.txt 第 18 行、item.txt 第 1 行"
+		},
+		{
+			"id": "facility-f48",
+			"names": {
+				"zh-Hans": "池塘",
+				"zh-Hant": "池塘",
+				"ja": "池",
+				"en": "Pond"
+			},
+			"stats": {
+				"env": "水岸 +10",
+				"supply": "鱼",
+				"upkeep": 30
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 49 行",
+			"description": {
+				"zh-Hans": "好像有神秘住客的池塘。"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据item.txt 第 4 行"
+		},
+		{
+			"id": "facility-f49",
+			"names": {
+				"zh-Hans": "松树",
+				"zh-Hant": "松樹",
+				"ja": "ﾏﾂの木",
+				"en": "Pine Tree"
+			},
+			"stats": {
+				"env": "山野 +10",
+				"supply": "橡果",
+				"zones": "餐饮区",
+				"upkeep": 20
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 50 行",
+			"description": {
+				"zh-Hans": "也是深受欢迎的庭院装饰。"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据specialConnerData.txt 第 52 行、item.txt 第 17 行"
+		},
+		{
+			"id": "facility-f50",
+			"names": {
+				"zh-Hans": "朱槿",
+				"zh-Hant": "扶桑花",
+				"ja": "ﾊｲﾋﾞｽｶｽ",
+				"en": "Hibiscus"
+			},
+			"stats": {
+				"env": "水岸 +10",
+				"supply": "草",
+				"zones": "南国风情区",
+				"upkeep": 20
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 51 行",
+			"description": {
+				"zh-Hans": "红色的花朵无比鲜艳。"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据specialConnerData.txt 第 12 行、item.txt 第 5 行"
+		},
+		{
+			"id": "facility-f51",
+			"names": {
+				"zh-Hans": "面包树",
+				"zh-Hant": "猢猻木",
+				"ja": "ﾊﾞｵﾊﾞﾌﾞの木",
+				"en": "Baobab Tree"
+			},
+			"stats": {
+				"env": "草原 +10",
+				"supply": "坚果",
+				"zones": "修长区",
+				"upkeep": 50
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 52 行",
+			"description": {
+				"zh-Hans": "广泛分布在大草原上的大树。"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据specialConnerData.txt 第 13 行、item.txt 第 2 行"
+		},
+		{
+			"id": "facility-f52",
+			"names": {
+				"zh-Hans": "香蕉树",
+				"zh-Hant": "香蕉樹",
+				"ja": "ﾊﾞﾅﾅの木",
+				"en": "Banana Tree"
+			},
+			"stats": {
+				"env": "丛林 +10",
+				"supply": "香蕉",
+				"zones": "采摘区",
+				"upkeep": 20
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 53 行",
+			"description": {
+				"zh-Hans": "能结出猴子喜欢的香蕉。"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据specialConnerData.txt 第 9 行、item.txt 第 8 行"
+		},
+		{
+			"id": "facility-f53",
+			"names": {
+				"zh-Hans": "猕猴桃树",
+				"zh-Hant": "奇異果樹",
+				"ja": "ｷｳｲの木",
+				"en": "Kiwi Tree"
+			},
+			"stats": {
+				"env": "丛林 +10",
+				"supply": "猕猴桃",
+				"upkeep": 20
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 54 行",
+			"description": {
+				"zh-Hans": "能结出猕猴桃。"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据item.txt 第 9 行"
+		},
+		{
+			"id": "facility-f54",
+			"names": {
+				"zh-Hans": "蚁穴",
+				"zh-Hant": "蟻塚",
+				"ja": "ｱﾘ塚",
+				"en": "Ant Hill"
+			},
+			"stats": {
+				"env": "沙漠 +10",
+				"supply": "虫",
+				"zones": "食蚁兽区",
+				"upkeep": 20
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 55 行",
+			"description": {
+				"zh-Hans": "蚂蚁们辛苦建造的巨大巢穴。"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据specialConnerData.txt 第 8 行、item.txt 第 1 行"
+		},
+		{
+			"id": "facility-f55",
+			"names": {
+				"zh-Hans": "石块",
+				"zh-Hant": "岩石地",
+				"ja": "岩場",
+				"en": "Fancy Rock"
+			},
+			"stats": {
+				"env": "草原 +10",
+				"supply": "虫",
+				"zones": "王者区",
+				"upkeep": 20
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 56 行",
+			"description": {
+				"zh-Hans": "站得下100人的巨大岩石。"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据specialConnerData.txt 第 14 行、item.txt 第 1 行"
+		},
+		{
+			"id": "facility-f56",
+			"names": {
+				"zh-Hans": "向日葵",
+				"zh-Hant": "向日葵",
+				"ja": "ﾋﾏﾜﾘ",
+				"en": "Sunflower"
+			},
+			"stats": {
+				"env": "草原 +10",
+				"supply": "坚果",
+				"upkeep": 20
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 57 行",
+			"description": {
+				"zh-Hans": "朝着太阳绽放的大型花卉。"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据item.txt 第 2 行"
+		},
+		{
+			"id": "facility-f57",
+			"names": {
+				"zh-Hans": "杜鹃",
+				"zh-Hant": "杜鵑花",
+				"ja": "ﾂﾂｼﾞ",
+				"en": "Azalea"
+			},
+			"stats": {
+				"env": "山野 +10",
+				"supply": "草",
+				"zones": "粉红区",
+				"upkeep": 20
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 58 行",
+			"description": {
+				"zh-Hans": "能绽放出许多艳丽的花朵。"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据specialConnerData.txt 第 17 行、item.txt 第 5 行"
+		},
+		{
+			"id": "facility-f58",
+			"names": {
+				"zh-Hans": "八仙花",
+				"zh-Hant": "紫陽花",
+				"ja": "ｱｼﾞｻｲ",
+				"en": "Hydrangea"
+			},
+			"stats": {
+				"env": "水岸 +10",
+				"supply": "草",
+				"upkeep": 20
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 59 行",
+			"description": {
+				"zh-Hans": "看似花瓣的部分其实是花萼。"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据item.txt 第 5 行"
+		},
+		{
+			"id": "facility-f59",
+			"names": {
+				"zh-Hans": "枫树",
+				"zh-Hant": "楓樹",
+				"ja": "ﾓﾐｼﾞの木",
+				"en": "Maple Tree"
+			},
+			"stats": {
+				"env": "山野 +10",
+				"supply": "树叶",
+				"upkeep": 20
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 60 行",
+			"description": {
+				"zh-Hans": "枫属的红叶树。"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据item.txt 第 19 行"
+		},
+		{
+			"id": "facility-f60",
+			"names": {
+				"zh-Hans": "龟背竹",
+				"zh-Hant": "龜背芋",
+				"ja": "ﾓﾝｽﾃﾗ",
+				"en": "Monstera"
+			},
+			"stats": {
+				"env": "丛林 +10",
+				"supply": "树叶",
+				"upkeep": 20
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 61 行",
+			"description": {
+				"zh-Hans": "也是深受欢迎的观叶植物。"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据item.txt 第 19 行"
+		},
+		{
+			"id": "facility-f61",
+			"names": {
+				"zh-Hans": "芦苇",
+				"zh-Hant": "蘆葦",
+				"ja": "ｱｼ",
+				"en": "Reeds"
+			},
+			"stats": {
+				"env": "水岸 +10",
+				"supply": "虫",
+				"upkeep": 20
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 62 行",
+			"description": {
+				"zh-Hans": "水边的群生植物。"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据item.txt 第 1 行"
+		},
+		{
+			"id": "facility-f62",
+			"names": {
+				"zh-Hans": "仙人球花",
+				"zh-Hant": "花朵仙人掌",
+				"ja": "花ｻﾎﾞﾃﾝ",
+				"en": "Flowering Cactus"
+			},
+			"stats": {
+				"env": "沙漠 +10",
+				"supply": "草",
+				"zones": "沙丘区",
+				"upkeep": 20
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 63 行",
+			"description": {
+				"zh-Hans": "仙人球上开着醒目的花。"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据specialConnerData.txt 第 18 行、item.txt 第 5 行"
+		},
+		{
+			"id": "facility-f63",
+			"names": {
+				"zh-Hans": "桧树林",
+				"zh-Hant": "雲杉林",
+				"ja": "ﾄｳﾋの森",
+				"en": "Spruce Forest"
+			},
+			"stats": {
+				"env": "寒带 +10",
+				"supply": "冰",
+				"upkeep": 20
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 64 行",
+			"description": {
+				"zh-Hans": "积雪的针叶树森林。"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据item.txt 第 23 行"
+		},
+		{
+			"id": "facility-f66",
+			"names": {
+				"zh-Hans": "树篱",
+				"zh-Hant": "樹籬",
+				"ja": "生垣",
+				"en": "Hedge"
+			},
+			"stats": {
+				"env": "设备 +10",
+				"upkeep": 50
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 67 行",
+			"description": {
+				"zh-Hans": "修剪整齐的树篱。"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-f67",
+			"names": {
+				"zh-Hans": "园区地图",
+				"zh-Hant": "園區地圖",
+				"ja": "園内ﾏｯﾌﾟ",
+				"en": "Zoo Map"
+			},
+			"stats": {
+				"zones": "向导区",
+				"upkeep": 50
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 68 行",
+			"description": {
+				"zh-Hans": "看到这个就不会迷路。"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据specialConnerData.txt 第 49 行"
+		},
+		{
+			"id": "facility-f68",
+			"names": {
+				"zh-Hans": "时钟",
+				"zh-Hant": "時鐘",
+				"ja": "時計",
+				"en": "Clock"
+			},
+			"stats": {
+				"upkeep": 50
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 69 行",
+			"description": {
+				"zh-Hans": "能够知道现在的时间。"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-f69",
+			"names": {
+				"zh-Hans": "园艺灯",
+				"zh-Hant": "戶外照明",
+				"ja": "ｶﾞｰﾃﾞﾝﾗｲﾄ",
+				"en": "Garden Light"
+			},
+			"stats": {
+				"upkeep": 50
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 70 行",
+			"description": {
+				"zh-Hans": "照亮地面的简洁灯具。"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-f70",
+			"names": {
+				"zh-Hans": "垃圾箱",
+				"zh-Hant": "垃圾桶",
+				"ja": "ｺﾞﾐ箱",
+				"en": "Trash Can"
+			},
+			"stats": {
+				"zones": "垃圾投放区",
+				"upkeep": 50
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 71 行",
+			"description": {
+				"zh-Hans": "让垃圾回到它们的归属。"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据specialConnerData.txt 第 54 行"
+		},
+		{
+			"id": "facility-f71",
+			"names": {
+				"zh-Hans": "百叶箱",
+				"zh-Hant": "百葉箱",
+				"ja": "百葉箱",
+				"en": "Weather Box"
+			},
+			"stats": {
+				"upkeep": 50
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 72 行",
+			"description": {
+				"zh-Hans": "能准确测定气温而不受天气影响。"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-f72",
+			"names": {
+				"zh-Hans": "兔形绿雕",
+				"zh-Hant": "兔子造型樹",
+				"ja": "ﾄﾋﾟｱﾘｰｳｻｷﾞ",
+				"en": "Shrub Rabbit"
+			},
+			"stats": {
+				"env": "设备 +10",
+				"zones": "兔区",
+				"upkeep": 50
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 73 行",
+			"description": {
+				"zh-Hans": "可爱的兔形绿雕。"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据specialConnerData.txt 第 46 行"
+		},
+		{
+			"id": "facility-f73",
+			"names": {
+				"zh-Hans": "马形绿雕",
+				"zh-Hant": "馬兒造型樹",
+				"ja": "ﾄﾋﾟｱﾘｰｳﾏ",
+				"en": "Shrub Horse"
+			},
+			"stats": {
+				"env": "设备 +10",
+				"zones": "马区",
+				"upkeep": 50
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 74 行",
+			"description": {
+				"zh-Hans": "大马带着小马的精美绿雕。"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据specialConnerData.txt 第 47 行"
+		},
+		{
+			"id": "facility-f74",
+			"names": {
+				"zh-Hans": "长颈鹿绿雕",
+				"zh-Hant": "長頸鹿造型樹",
+				"ja": "ﾄﾋﾟｱﾘｰｷﾘﾝ",
+				"en": "Shrub Giraffe"
+			},
+			"stats": {
+				"env": "设备 +10",
+				"zones": "长颈鹿区",
+				"upkeep": 50
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 75 行",
+			"description": {
+				"zh-Hans": "长颈鹿形的大型绿雕。"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据specialConnerData.txt 第 48 行"
+		},
+		{
+			"id": "facility-f75",
+			"names": {
+				"zh-Hans": "路灯",
+				"zh-Hant": "路燈",
+				"ja": "街灯",
+				"en": "Street Lamp"
+			},
+			"stats": {
+				"zones": "咖啡区",
+				"upkeep": 50
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 76 行",
+			"description": {
+				"zh-Hans": "能照亮地面周围的区域。"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据specialConnerData.txt 第 55 行"
+		},
+		{
+			"id": "facility-f76",
+			"names": {
+				"zh-Hans": "解说器",
+				"zh-Hant": "解說電話",
+				"ja": "解説電話",
+				"en": "Animal Audio"
+			},
+			"stats": {
+				"zones": "向导区",
+				"upkeep": 50
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 77 行",
+			"description": {
+				"zh-Hans": "提供动物解说的设备。"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据specialConnerData.txt 第 49 行"
+		}
+	]
+}

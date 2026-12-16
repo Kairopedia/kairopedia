@@ -1,0 +1,942 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "dream-town-story",
+	"type": "award",
+	"label": "奖杯成就（暂译）",
+	"columns": {
+		"condition": {
+			"label": "达成条件"
+		},
+		"targets": {
+			"label": "各档目标"
+		},
+		"tiers": {
+			"label": "档数"
+		},
+		"resident": {
+			"label": "指定迁入居民"
+		}
+	},
+	"items": [
+		{
+			"id": "trophy-0",
+			"names": {
+				"zh-Hans": "持有资金"
+			},
+			"stats": {
+				"condition": "超过各档金额（日文：万；英文：G）",
+				"targets": "750、1500、2500～30000（每2500一档）、40000～530000（每10000一档）、550000",
+				"tiers": 65
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 Trophy.txt #0～#64"
+		},
+		{
+			"id": "trophy-65",
+			"names": {
+				"zh-Hans": "游戏时间"
+			},
+			"stats": {
+				"condition": "游玩时长（分钟）",
+				"targets": "10、30、60、120、240、480、960、1920～44160（每1920一档）",
+				"tiers": 30
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 Trophy.txt #65～#94"
+		},
+		{
+			"id": "trophy-95",
+			"names": {
+				"zh-Hans": "居民迁入"
+			},
+			"stats": {
+				"condition": "日文：迁入人数；英文：城镇人口",
+				"targets": "6、15、25、35、45、54、65、75、85、95～200（每5一档）、210、220、230、240、270",
+				"tiers": 36
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 Trophy.txt #95～#130"
+		},
+		{
+			"id": "trophy-131",
+			"names": {
+				"zh-Hans": "设施建设"
+			},
+			"stats": {
+				"condition": "建造设施等（座）",
+				"targets": "20、35、50～750（每25一档）",
+				"tiers": 31
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 Trophy.txt #131～#161"
+		},
+		{
+			"id": "trophy-162",
+			"names": {
+				"zh-Hans": "土地取得"
+			},
+			"stats": {
+				"condition": "取得土地（种）",
+				"targets": "1～24（逐档加1）",
+				"tiers": 24
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 Trophy.txt #162～#185"
+		},
+		{
+			"id": "trophy-186",
+			"names": {
+				"zh-Hans": "奖杯收藏"
+			},
+			"stats": {
+				"condition": "获得奖杯（个）",
+				"targets": "20、50、75、90、150、300、450",
+				"tiers": 7
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 Trophy.txt #186～#192"
+		},
+		{
+			"id": "trophy-193",
+			"names": {
+				"zh-Hans": "每日任务"
+			},
+			"stats": {
+				"condition": "完成每日任务（次）",
+				"targets": "1、10、20、30、40、50、60、70、80、90、100、110、120、130、140、150、160、170、180、190、200、210",
+				"tiers": 22
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 Trophy.txt #193～#214；简中暂译。"
+		},
+		{
+			"id": "trophy-215",
+			"names": {
+				"zh-Hans": "城镇活动"
+			},
+			"stats": {
+				"condition": "举办活动（次）",
+				"targets": "3、10～200（每10一档）",
+				"tiers": 21
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 Trophy.txt #215～#235"
+		},
+		{
+			"id": "trophy-236",
+			"names": {
+				"zh-Hans": "交通工具"
+			},
+			"stats": {
+				"condition": "发现交通工具（种）",
+				"targets": "1、5～25（每5一档）",
+				"tiers": 6
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 Trophy.txt #236～#241"
+		},
+		{
+			"id": "trophy-242",
+			"names": {
+				"zh-Hans": "宠物"
+			},
+			"stats": {
+				"condition": "发现宠物（种）",
+				"targets": "2～16（每2一档）、20、23",
+				"tiers": 10
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 Trophy.txt #242～#251"
+		},
+		{
+			"id": "trophy-252",
+			"names": {
+				"zh-Hans": "专业街"
+			},
+			"stats": {
+				"condition": "发现专业街（种）",
+				"targets": "3、6、12、16、20、25、30～70（每10一档）、100",
+				"tiers": 12
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 Trophy.txt #252～#263"
+		},
+		{
+			"id": "trophy-264",
+			"names": {
+				"zh-Hans": "职业"
+			},
+			"stats": {
+				"condition": "发现职业（种）",
+				"targets": "8、12、16、20～95（每5一档）",
+				"tiers": 19
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 Trophy.txt #264～#282"
+		},
+		{
+			"id": "trophy-283",
+			"names": {
+				"zh-Hans": "地价排名"
+			},
+			"stats": {
+				"condition": "地价排行榜名次",
+				"targets": "7500、5000、3000、2000、1000、500、300、100、50、30、10、5、3、1",
+				"tiers": 14
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 Trophy.txt #283～#296；简中暂译。"
+		},
+		{
+			"id": "trophy-297",
+			"names": {
+				"zh-Hans": "道具"
+			},
+			"stats": {
+				"condition": "发现道具（种）",
+				"targets": "5、8、12、15～45（每5一档）",
+				"tiers": 10
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 Trophy.txt #297～#306"
+		},
+		{
+			"id": "trophy-307",
+			"names": {
+				"zh-Hans": "结交好友"
+			},
+			"stats": {
+				"condition": "好友人数",
+				"targets": "1、3、5、7、10",
+				"tiers": 5
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 Trophy.txt #307～#311；简中暂译。"
+		},
+		{
+			"id": "trophy-312",
+			"names": {
+				"zh-Hans": "邻镇活动"
+			},
+			"stats": {
+				"condition": "通关邻镇活动（件）",
+				"targets": "1、2、3、4、5、6、7、8、9、10、12、14、16、18、20",
+				"tiers": 15
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 Trophy.txt #312～#326；简中暂译。"
+		},
+		{
+			"id": "trophy-327",
+			"names": {
+				"zh-Hans": "居民存款"
+			},
+			"stats": {
+				"condition": "超过各档金额（日文：万；英文：G）",
+				"targets": "35、50、75、100、150、250、350、500、750、1000",
+				"tiers": 10
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 Trophy.txt #327～#336"
+		},
+		{
+			"id": "trophy-337",
+			"names": {
+				"zh-Hans": "设施地价"
+			},
+			"stats": {
+				"condition": "超过各档金额（日文：万；英文：G）",
+				"targets": "100～500（每100一档）、650、800、1000、1500、2000",
+				"tiers": 10
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 Trophy.txt #337～#346"
+		},
+		{
+			"id": "trophy-347",
+			"names": {
+				"zh-Hans": "居住舒适度"
+			},
+			"stats": {
+				"condition": "超过各档数值",
+				"targets": "150、200、300、400、500、750、1000",
+				"tiers": 7
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 Trophy.txt #347～#353"
+		},
+		{
+			"id": "trophy-354",
+			"names": {
+				"zh-Hans": "商品价格"
+			},
+			"stats": {
+				"condition": "超过各档金额（日文：万；英文：G）",
+				"targets": "10、16、24、32、36、40、45、50",
+				"tiers": 8
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 Trophy.txt #354～#361"
+		},
+		{
+			"id": "trophy-362",
+			"names": {
+				"zh-Hans": "清除障碍"
+			},
+			"stats": {
+				"condition": "拆除障碍物（个）",
+				"targets": "1、5、10～100（每10一档）",
+				"tiers": 12
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 Trophy.txt #362～#373"
+		},
+		{
+			"id": "trophy-374",
+			"names": {
+				"zh-Hans": "建筑等级"
+			},
+			"stats": {
+				"condition": "日文：达到该等级；英文：超过该等级",
+				"targets": "2～10（每2一档）",
+				"tiers": 5
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 Trophy.txt #374～#378"
+		},
+		{
+			"id": "trophy-379",
+			"names": {
+				"zh-Hans": "转职"
+			},
+			"stats": {
+				"condition": "更换职业（次）",
+				"targets": "1、10、25、50、100、200、500、1000",
+				"tiers": 8
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 Trophy.txt #379～#386"
+		},
+		{
+			"id": "trophy-387",
+			"names": {
+				"zh-Hans": "宝物"
+			},
+			"stats": {
+				"condition": "累计获得宝物（个）",
+				"targets": "10、50、100、300、500、1000、2500、5000、7500、10000、15000、20000、25000",
+				"tiers": 13
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 Trophy.txt #387～#399"
+		},
+		{
+			"id": "trophy-400",
+			"names": {
+				"zh-Hans": "实现梦想"
+			},
+			"stats": {
+				"condition": "实现梦想（件）",
+				"targets": "5、10、20、30、50、75、100、150、200、300、500、1000",
+				"tiers": 12
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 Trophy.txt #400～#411"
+		},
+		{
+			"id": "trophy-412",
+			"names": {
+				"zh-Hans": "圆满人生"
+			},
+			"stats": {
+				"condition": "实现某位居民的全部梦想，按居民人数计",
+				"targets": "1、5、10、20、30、50、75、100、150、200、240、270",
+				"tiers": 12
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 Trophy.txt #412～#423"
+		},
+		{
+			"id": "trophy-424",
+			"names": {
+				"zh-Hans": "竞赛获胜"
+			},
+			"stats": {
+				"condition": "赢得竞赛（项）",
+				"targets": "1、5～30（每5一档）、40",
+				"tiers": 8
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 Trophy.txt #424～#431"
+		},
+		{
+			"id": "trophy-432",
+			"names": {
+				"zh-Hans": "迁入：尾根武睡次"
+			},
+			"stats": {
+				"condition": "指定居民迁入",
+				"targets": "尾根武すやじ / Tom Perry",
+				"tiers": 1,
+				"resident": "尾根武睡次"
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 Trophy.txt #432、Chara.txt #24；简中暂译。"
+		},
+		{
+			"id": "trophy-433",
+			"names": {
+				"zh-Hans": "迁入：安冈康"
+			},
+			"stats": {
+				"condition": "指定居民迁入",
+				"targets": "安岡やすし / Brian Bishop",
+				"tiers": 1,
+				"resident": "安冈康"
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 Trophy.txt #433、Chara.txt #28；简中暂译。"
+		},
+		{
+			"id": "trophy-434",
+			"names": {
+				"zh-Hans": "迁入：饭物见藏"
+			},
+			"stats": {
+				"condition": "指定居民迁入",
+				"targets": "飯物みた蔵 / Joe Abbott",
+				"tiers": 1,
+				"resident": "饭物见藏"
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 Trophy.txt #434、Chara.txt #38；简中暂译。"
+		},
+		{
+			"id": "trophy-435",
+			"names": {
+				"zh-Hans": "迁入：鬼野掌底"
+			},
+			"stats": {
+				"condition": "指定居民迁入",
+				"targets": "鬼野掌底 / Albert Wheeler",
+				"tiers": 1,
+				"resident": "鬼野掌底"
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 Trophy.txt #435、Chara.txt #39；简中暂译。"
+		},
+		{
+			"id": "trophy-436",
+			"names": {
+				"zh-Hans": "迁入：刚井正人"
+			},
+			"stats": {
+				"condition": "指定居民迁入",
+				"targets": "ゴツイ正人 / Barry Sparks",
+				"tiers": 1,
+				"resident": "刚井正人"
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 Trophy.txt #436、Chara.txt #43；简中暂译。"
+		},
+		{
+			"id": "trophy-437",
+			"names": {
+				"zh-Hans": "迁入：黑框眼镜眠"
+			},
+			"stats": {
+				"condition": "指定居民迁入",
+				"targets": "黒縁メガ寝 / Eugene Heron",
+				"tiers": 1,
+				"resident": "黑框眼镜眠"
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 Trophy.txt #437、Chara.txt #56；简中暂译。"
+		},
+		{
+			"id": "trophy-438",
+			"names": {
+				"zh-Hans": "迁入：盾虎勇"
+			},
+			"stats": {
+				"condition": "指定居民迁入",
+				"targets": "盾虎いさむ / Ralph Mawson",
+				"tiers": 1,
+				"resident": "盾虎勇"
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 Trophy.txt #438、Chara.txt #57；简中暂译。"
+		},
+		{
+			"id": "trophy-439",
+			"names": {
+				"zh-Hans": "迁入：真田雪"
+			},
+			"stats": {
+				"condition": "指定居民迁入",
+				"targets": "真田ユッキー / Faleed Khalid",
+				"tiers": 1,
+				"resident": "真田雪"
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 Trophy.txt #439、Chara.txt #62；简中暂译。"
+		},
+		{
+			"id": "trophy-440",
+			"names": {
+				"zh-Hans": "迁入：桃之木蕉南"
+			},
+			"stats": {
+				"condition": "指定居民迁入",
+				"targets": "桃ノ木バナ南 / Rocky Pebbles",
+				"tiers": 1,
+				"resident": "桃之木蕉南"
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 Trophy.txt #440、Chara.txt #69；简中暂译。"
+		},
+		{
+			"id": "trophy-441",
+			"names": {
+				"zh-Hans": "迁入：笹山约翰"
+			},
+			"stats": {
+				"condition": "指定居民迁入",
+				"targets": "笹山ジョン / Edmund Blakey",
+				"tiers": 1,
+				"resident": "笹山约翰"
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 Trophy.txt #441、Chara.txt #70；简中暂译。"
+		},
+		{
+			"id": "trophy-442",
+			"names": {
+				"zh-Hans": "迁入：长文角弘"
+			},
+			"stats": {
+				"condition": "指定居民迁入",
+				"targets": "長文角弘 / Oliver Silva",
+				"tiers": 1,
+				"resident": "长文角弘"
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 Trophy.txt #442、Chara.txt #95；简中暂译。"
+		},
+		{
+			"id": "trophy-443",
+			"names": {
+				"zh-Hans": "迁入：新闻纪行"
+			},
+			"stats": {
+				"condition": "指定居民迁入",
+				"targets": "新聞紀行 / Ray Rogers",
+				"tiers": 1,
+				"resident": "新闻纪行"
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 Trophy.txt #443、Chara.txt #96；简中暂译。"
+		},
+		{
+			"id": "trophy-444",
+			"names": {
+				"zh-Hans": "迁入：才胜胜明"
+			},
+			"stats": {
+				"condition": "指定居民迁入",
+				"targets": "才勝勝あき / Corie Willkins",
+				"tiers": 1,
+				"resident": "才胜胜明"
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 Trophy.txt #444、Chara.txt #97；简中暂译。"
+		},
+		{
+			"id": "trophy-445",
+			"names": {
+				"zh-Hans": "迁入：村冈都留"
+			},
+			"stats": {
+				"condition": "指定居民迁入",
+				"targets": "村岡都留 / Jaxon Duffy",
+				"tiers": 1,
+				"resident": "村冈都留"
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 Trophy.txt #445、Chara.txt #98；简中暂译。"
+		},
+		{
+			"id": "trophy-446",
+			"names": {
+				"zh-Hans": "迁入：榊枝银人"
+			},
+			"stats": {
+				"condition": "指定居民迁入",
+				"targets": "榊枝銀人 / Troy Little",
+				"tiers": 1,
+				"resident": "榊枝银人"
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 Trophy.txt #446、Chara.txt #100；简中暂译。"
+		},
+		{
+			"id": "trophy-447",
+			"names": {
+				"zh-Hans": "迁入：金黄兜"
+			},
+			"stats": {
+				"condition": "指定居民迁入",
+				"targets": "金黄兜 / Pedro Lopez",
+				"tiers": 1,
+				"resident": "金黄兜"
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 Trophy.txt #447、Chara.txt #102；简中暂译。"
+		},
+		{
+			"id": "trophy-448",
+			"names": {
+				"zh-Hans": "迁入：宇宙广"
+			},
+			"stats": {
+				"condition": "指定居民迁入",
+				"targets": "宇宙広 / Dustin Howell",
+				"tiers": 1,
+				"resident": "宇宙广"
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 Trophy.txt #448、Chara.txt #106；简中暂译。"
+		},
+		{
+			"id": "trophy-449",
+			"names": {
+				"zh-Hans": "迁入：黑田守助造"
+			},
+			"stats": {
+				"condition": "指定居民迁入",
+				"targets": "黒田守助造 / Tyron Pitcher",
+				"tiers": 1,
+				"resident": "黑田守助造"
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 Trophy.txt #449、Chara.txt #130；简中暂译。"
+		},
+		{
+			"id": "trophy-450",
+			"names": {
+				"zh-Hans": "迁入：相扑市雄"
+			},
+			"stats": {
+				"condition": "指定居民迁入",
+				"targets": "ドスコ市雄 / Buddy Rice",
+				"tiers": 1,
+				"resident": "相扑市雄"
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 Trophy.txt #450、Chara.txt #135；简中暂译。"
+		},
+		{
+			"id": "trophy-451",
+			"names": {
+				"zh-Hans": "迁入：街角广美"
+			},
+			"stats": {
+				"condition": "指定居民迁入",
+				"targets": "街角ヒロミ / June Madden",
+				"tiers": 1,
+				"resident": "街角广美"
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 Trophy.txt #451、Chara.txt #186；简中暂译。"
+		},
+		{
+			"id": "trophy-452",
+			"names": {
+				"zh-Hans": "迁入：桃井天子"
+			},
+			"stats": {
+				"condition": "指定居民迁入",
+				"targets": "モモイ天子 / Violet Faye",
+				"tiers": 1,
+				"resident": "桃井天子"
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 Trophy.txt #452、Chara.txt #194；简中暂译。"
+		},
+		{
+			"id": "trophy-453",
+			"names": {
+				"zh-Hans": "迁入：金井美香子"
+			},
+			"stats": {
+				"condition": "指定居民迁入",
+				"targets": "金井ミカ子 / Gordy Swelter",
+				"tiers": 1,
+				"resident": "金井美香子"
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 Trophy.txt #453、Chara.txt #201；简中暂译。"
+		},
+		{
+			"id": "trophy-454",
+			"names": {
+				"zh-Hans": "迁入：卡萝智子"
+			},
+			"stats": {
+				"condition": "指定居民迁入",
+				"targets": "キャロ智子 / Tara Carrs",
+				"tiers": 1,
+				"resident": "卡萝智子"
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 Trophy.txt #454、Chara.txt #205；简中暂译。"
+		},
+		{
+			"id": "trophy-455",
+			"names": {
+				"zh-Hans": "迁入：三田桑"
+			},
+			"stats": {
+				"condition": "指定居民迁入",
+				"targets": "三田サン / Ellen Monke",
+				"tiers": 1,
+				"resident": "三田桑"
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 Trophy.txt #455、Chara.txt #206；简中暂译。"
+		},
+		{
+			"id": "trophy-456",
+			"names": {
+				"zh-Hans": "迁入：猩猩G"
+			},
+			"stats": {
+				"condition": "指定居民迁入",
+				"targets": "ﾁﾝﾊﾟﾝG / Z Chimpan",
+				"tiers": 1,
+				"resident": "猩猩G"
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 Trophy.txt #456、Chara.txt #61；简中暂译。"
+		},
+		{
+			"id": "trophy-457",
+			"names": {
+				"zh-Hans": "迁入：南瓜王"
+			},
+			"stats": {
+				"condition": "指定居民迁入",
+				"targets": "パンプキン / Pumpkin King",
+				"tiers": 1,
+				"resident": "南瓜王"
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 Trophy.txt #457、Chara.txt #99；简中暂译。"
+		},
+		{
+			"id": "trophy-458",
+			"names": {
+				"zh-Hans": "迁入：彼岸礼太郎"
+			},
+			"stats": {
+				"condition": "指定居民迁入",
+				"targets": "彼岸礼太郎 / Rafael Garcia",
+				"tiers": 1,
+				"resident": "彼岸礼太郎"
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 Trophy.txt #458、Chara.txt #101；简中暂译。"
+		},
+		{
+			"id": "trophy-459",
+			"names": {
+				"zh-Hans": "迁入：森野熊克斯"
+			},
+			"stats": {
+				"condition": "指定居民迁入",
+				"targets": "森野ｸﾏｯｸｽ / Kumax Bearington",
+				"tiers": 1,
+				"resident": "森野熊克斯"
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 Trophy.txt #459、Chara.txt #107；简中暂译。"
+		},
+		{
+			"id": "trophy-460",
+			"names": {
+				"zh-Hans": "迁入：开罗君"
+			},
+			"stats": {
+				"condition": "指定居民迁入",
+				"targets": "カイロくん / Kairo Bot",
+				"tiers": 1,
+				"resident": "开罗君"
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 Trophy.txt #460、Chara.txt #108；简中暂译。"
+		},
+		{
+			"id": "trophy-461",
+			"names": {
+				"zh-Hans": "迁入：阿布法拉国王"
+			},
+			"stats": {
+				"condition": "指定居民迁入",
+				"targets": "ｱﾌﾞﾌｧﾗ国王 / King Ackbar",
+				"tiers": 1,
+				"resident": "阿布法拉国王"
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 Trophy.txt #461、Chara.txt #131；简中暂译。"
+		},
+		{
+			"id": "trophy-462",
+			"names": {
+				"zh-Hans": "迁入：玉国胡须藏"
+			},
+			"stats": {
+				"condition": "指定居民迁入",
+				"targets": "玉国ヒゲ蔵 / Phillip Higgins",
+				"tiers": 1,
+				"resident": "玉国胡须藏"
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 Trophy.txt #462、Chara.txt #136；简中暂译。"
+		},
+		{
+			"id": "trophy-463",
+			"names": {
+				"zh-Hans": "迁入：歪罗君"
+			},
+			"stats": {
+				"condition": "指定居民迁入",
+				"targets": "ワイロくん / Wairo Bot",
+				"tiers": 1,
+				"resident": "歪罗君"
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 Trophy.txt #463、Chara.txt #146；简中暂译。"
+		},
+		{
+			"id": "trophy-464",
+			"names": {
+				"zh-Hans": "迁入：宇佐美兔"
+			},
+			"stats": {
+				"condition": "指定居民迁入",
+				"targets": "宇佐美うさ / Bunbun Bunny",
+				"tiers": 1,
+				"resident": "宇佐美兔"
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 Trophy.txt #464、Chara.txt #237；简中暂译。"
+		},
+		{
+			"id": "trophy-465",
+			"names": {
+				"zh-Hans": "迁入：开罗少年"
+			},
+			"stats": {
+				"condition": "指定居民迁入",
+				"targets": "カイロ少年 / Kairo Boy",
+				"tiers": 1,
+				"resident": "开罗少年"
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 Trophy.txt #465、Chara.txt #238；简中暂译。"
+		},
+		{
+			"id": "trophy-466",
+			"names": {
+				"zh-Hans": "迁入：软子少女"
+			},
+			"stats": {
+				"condition": "指定居民迁入",
+				"targets": "ソフ子少女 / Li'l Sally Prin",
+				"tiers": 1,
+				"resident": "软子少女"
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 Trophy.txt #466、Chara.txt #239；简中暂译。"
+		},
+		{
+			"id": "trophy-467",
+			"names": {
+				"zh-Hans": "迁入：软子公主"
+			},
+			"stats": {
+				"condition": "指定居民迁入",
+				"targets": "ソフ子姫 / Sally Princess",
+				"tiers": 1,
+				"resident": "软子公主"
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 Trophy.txt #467、Chara.txt #240；简中暂译。"
+		},
+		{
+			"id": "trophy-468",
+			"names": {
+				"zh-Hans": "结婚"
+			},
+			"stats": {
+				"condition": "结为夫妻（对）",
+				"targets": "1～9（每2一档）、12、15、20、30、50",
+				"tiers": 10
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 Trophy.txt #468～#477"
+		},
+		{
+			"id": "trophy-478",
+			"names": {
+				"zh-Hans": "学生成长"
+			},
+			"stats": {
+				"condition": "日文：进化人数；英文：毕业学生人数",
+				"targets": "1～9（每2一档）、12、15、20、30、40",
+				"tiers": 10
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 Trophy.txt #478～#487；Manual.txt #13"
+		},
+		{
+			"id": "trophy-488",
+			"names": {
+				"zh-Hans": "世界地价排名"
+			},
+			"stats": {
+				"condition": "世界地价排行榜名次",
+				"targets": "2500、1000、750、500、300、200、100、50、10",
+				"tiers": 9
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 Trophy.txt #488～#496；简中暂译。"
+		},
+		{
+			"id": "trophy-497",
+			"names": {
+				"zh-Hans": "邻镇称号等级"
+			},
+			"stats": {
+				"condition": "邻镇称号等级（英文：Next Town rank）",
+				"targets": "2、4、6、8、12、16",
+				"tiers": 6
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 Trophy.txt #497～#502；简中暂译。"
+		},
+		{
+			"id": "trophy-503",
+			"names": {
+				"zh-Hans": "世界城镇对战"
+			},
+			"stats": {
+				"condition": "在世界城镇对战中获胜（次）",
+				"targets": "5、20、50、100、150、300、500、1000",
+				"tiers": 8
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 Trophy.txt #503～#510；简中暂译。"
+		}
+	]
+}

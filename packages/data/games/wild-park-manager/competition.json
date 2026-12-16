@@ -1,0 +1,1732 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "wild-park-manager",
+	"type": "competition",
+	"label": "公园大奖赛与挑战",
+	"columns": {
+		"cost": {
+			"label": "挑战费用"
+		},
+		"points": {
+			"label": "所需得分"
+		},
+		"target": {
+			"label": "挑战目标"
+		},
+		"difficulty": {
+			"label": "难度（大奖赛为估算）"
+		},
+		"rest": {
+			"label": "休息时间"
+		},
+		"audience": {
+			"label": "观众（估算）"
+		},
+		"divisors": {
+			"label": "得分除数"
+		},
+		"water": {
+			"label": "目标出现门槛（水质＋随机0～49）"
+		},
+		"needs": {
+			"label": "前置挑战（各完成至少一次）"
+		},
+		"related": {
+			"label": "以获胜或完成为条件之一的研究与投资"
+		},
+		"projectAccess": {
+			"label": "关联项目的开放条件与费用"
+		}
+	},
+	"items": [
+		{
+			"id": "competition-a0",
+			"names": {
+				"zh-Hans": "温暖公园杯",
+				"zh-Hant": "溫暖公園杯",
+				"ja": "ほのぼの公園杯",
+				"en": "Charming Park"
+			},
+			"category": "公园大奖赛",
+			"stats": {
+				"cost": 8450,
+				"points": 160,
+				"difficulty": "1 / 1 / 1",
+				"audience": "0 / 2 / 5 / 6 / 12",
+				"divisors": "景观指数 6 / 3 / 2 / 200 · 舒适指数 600 / 450 / 50 / 50 · 娱乐指数 2,000 / 4 / 50 / 50",
+				"related": "道具合成所解禁",
+				"projectAccess": "道具合成所解禁（研究费用 15）：事件34已经发生、温暖公园杯至少获胜1次"
+			},
+			"note": "最高等级 3。各指数的四个数字为公园数值的除数。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/award.txt 第 1 行（编号 0）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "competition-a1",
+			"names": {
+				"zh-Hans": "美丽杯",
+				"zh-Hant": "美麗杯",
+				"ja": "ビューティホー杯",
+				"en": "Prettiest Park"
+			},
+			"category": "公园大奖赛",
+			"stats": {
+				"cost": 18000,
+				"points": 180,
+				"difficulty": "2 / 1 / 1",
+				"audience": "3 / 2 / 8 / 22 / 23",
+				"divisors": "景观指数 18 / 8 / 6 / 600 · 舒适指数 1,200 / 900 / 100 / 100 · 娱乐指数 4,000 / 7 / 100 / 100",
+				"related": "扩张公园（编号52）",
+				"projectAccess": "扩张公园（编号52）（研究费用 30）：事件43已经发生、美丽杯至少获胜1次、开心公园杯至少获胜1次、放松公园杯至少获胜1次、已挖掘至少500格"
+			},
+			"note": "最高等级 3。各指数的四个数字为公园数值的除数。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/award.txt 第 2 行（编号 1）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "competition-a2",
+			"names": {
+				"zh-Hans": "开心公园杯",
+				"zh-Hant": "開心公園杯",
+				"ja": "うきうき公園杯",
+				"en": "Fun-Filled Park"
+			},
+			"category": "公园大奖赛",
+			"stats": {
+				"cost": 18000,
+				"points": 180,
+				"difficulty": "1 / 2 / 1",
+				"audience": "5 / 2 / 5 / 2 / 5",
+				"divisors": "景观指数 12 / 5 / 4 / 400 · 舒适指数 1,800 / 1,350 / 150 / 150 · 娱乐指数 4,000 / 7 / 100 / 100",
+				"related": "扩张公园（编号52）",
+				"projectAccess": "扩张公园（编号52）（研究费用 30）：事件43已经发生、美丽杯至少获胜1次、开心公园杯至少获胜1次、放松公园杯至少获胜1次、已挖掘至少500格"
+			},
+			"note": "最高等级 3。各指数的四个数字为公园数值的除数。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/award.txt 第 3 行（编号 2）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "competition-a3",
+			"names": {
+				"zh-Hans": "放松公园杯",
+				"zh-Hant": "放鬆公園杯",
+				"ja": "リラックス公園杯",
+				"en": "Most Relaxing Park"
+			},
+			"category": "公园大奖赛",
+			"stats": {
+				"cost": 18000,
+				"points": 180,
+				"difficulty": "1 / 1 / 2",
+				"audience": "22 / 25 / 66 / 67 / 51",
+				"divisors": "景观指数 12 / 5 / 4 / 400 · 舒适指数 1,200 / 900 / 100 / 100 · 娱乐指数 6,000 / 11 / 150 / 150",
+				"related": "扩张公园（编号52）",
+				"projectAccess": "扩张公园（编号52）（研究费用 30）：事件43已经发生、美丽杯至少获胜1次、开心公园杯至少获胜1次、放松公园杯至少获胜1次、已挖掘至少500格"
+			},
+			"note": "最高等级 3。各指数的四个数字为公园数值的除数。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/award.txt 第 4 行（编号 3）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "competition-a4",
+			"names": {
+				"zh-Hans": "地区公园杯",
+				"zh-Hant": "地區公園杯",
+				"ja": "地域公園杯",
+				"en": "Best Local Park"
+			},
+			"category": "公园大奖赛",
+			"stats": {
+				"cost": 32000,
+				"points": 200,
+				"difficulty": "2 / 2 / 2",
+				"audience": "6 / 1 / 57 / 43 / 52",
+				"divisors": "景观指数 23 / 10 / 7 / 760 · 舒适指数 2,280 / 1,710 / 190 / 190 · 娱乐指数 7,600 / 14 / 190 / 190",
+				"related": "扩张公园（编号53）",
+				"projectAccess": "扩张公园（编号53）（研究费用 50）：事件44已经发生、地区公园杯至少获胜1次、已挖掘至少800格"
+			},
+			"note": "最高等级 3。各指数的四个数字为公园数值的除数。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/award.txt 第 5 行（编号 4）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "competition-a5",
+			"names": {
+				"zh-Hans": "晴空公园杯",
+				"zh-Hant": "晴空公園杯",
+				"ja": "ほがらか公園杯",
+				"en": "Well-Balanced Park"
+			},
+			"category": "公园大奖赛",
+			"stats": {
+				"cost": 45000,
+				"points": 220,
+				"difficulty": "3 / 3 / 3",
+				"audience": "40 / 22 / 37 / 3 / 80",
+				"divisors": "景观指数 32 / 13 / 9 / 1,040 · 舒适指数 3,120 / 2,340 / 260 / 260 · 娱乐指数 10,400 / 19 / 260 / 260"
+			},
+			"note": "最高等级 3。各指数的四个数字为公园数值的除数。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/award.txt 第 6 行（编号 5）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "competition-a6",
+			"names": {
+				"zh-Hans": "闪光公园杯",
+				"zh-Hant": "閃光公園杯",
+				"ja": "キラキラパーク杯",
+				"en": "Picturesque Park"
+			},
+			"category": "公园大奖赛",
+			"stats": {
+				"cost": 72000,
+				"points": 220,
+				"difficulty": "4 / 3 / 3",
+				"audience": "21 / 17 / 61 / 28 / 10",
+				"divisors": "景观指数 42 / 18 / 12 / 1,400 · 舒适指数 3,480 / 2,610 / 290 / 290 · 娱乐指数 11,600 / 21 / 290 / 290",
+				"related": "扩张公园（编号54）",
+				"projectAccess": "扩张公园（编号54）（研究费用 75）：事件45已经发生、闪光公园杯至少获胜1次、兴奋公园杯至少获胜1次、幽静公园杯至少获胜1次"
+			},
+			"note": "最高等级 3。各指数的四个数字为公园数值的除数。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/award.txt 第 7 行（编号 6）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "competition-a7",
+			"names": {
+				"zh-Hans": "兴奋公园杯",
+				"zh-Hant": "興奮公園杯",
+				"ja": "わいわい公園杯",
+				"en": "Fun-Tastic Park"
+			},
+			"category": "公园大奖赛",
+			"stats": {
+				"cost": 72000,
+				"points": 220,
+				"difficulty": "3 / 4 / 3",
+				"audience": "42 / 40 / 32 / 81 / 85",
+				"divisors": "景观指数 35 / 15 / 10 / 1,160 · 舒适指数 4,200 / 3,150 / 350 / 350 · 娱乐指数 11,600 / 21 / 290 / 290",
+				"related": "扩张公园（编号54）",
+				"projectAccess": "扩张公园（编号54）（研究费用 75）：事件45已经发生、闪光公园杯至少获胜1次、兴奋公园杯至少获胜1次、幽静公园杯至少获胜1次"
+			},
+			"note": "最高等级 3。各指数的四个数字为公园数值的除数。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/award.txt 第 8 行（编号 7）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "competition-a8",
+			"names": {
+				"zh-Hans": "幽静公园杯",
+				"zh-Hant": "幽靜公園杯",
+				"ja": "のんびり公園杯",
+				"en": "Chill-Out Park"
+			},
+			"category": "公园大奖赛",
+			"stats": {
+				"cost": 72000,
+				"points": 220,
+				"difficulty": "3 / 3 / 4",
+				"audience": "25 / 8 / 27 / 51 / 64",
+				"divisors": "景观指数 35 / 15 / 10 / 1,160 · 舒适指数 3,480 / 2,610 / 290 / 290 · 娱乐指数 14,000 / 25 / 350 / 350",
+				"related": "扩张公园（编号54）",
+				"projectAccess": "扩张公园（编号54）（研究费用 75）：事件45已经发生、闪光公园杯至少获胜1次、兴奋公园杯至少获胜1次、幽静公园杯至少获胜1次"
+			},
+			"note": "最高等级 3。各指数的四个数字为公园数值的除数。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/award.txt 第 9 行（编号 8）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "competition-a9",
+			"names": {
+				"zh-Hans": "著名公园杯",
+				"zh-Hant": "著名公園杯",
+				"ja": "有名公園杯",
+				"en": "Tourist-Draw Park"
+			},
+			"category": "公园大奖赛",
+			"stats": {
+				"cost": 128000,
+				"points": 230,
+				"difficulty": "4 / 4 / 4",
+				"audience": "6 / 2 / 33 / 55 / 56",
+				"divisors": "景观指数 51 / 21 / 15 / 1,680 · 舒适指数 5,040 / 3,780 / 420 / 420 · 娱乐指数 16,800 / 30 / 420 / 420",
+				"related": "开发无人飞机、开发无线电、开发肥皂泡",
+				"projectAccess": "开发无人飞机（研究费用 100）、开发无线电（研究费用 75）、开发肥皂泡（研究费用 60）：之前的剧情事件已发生（公园内运动区域类型的区域数：至少1）、著名公园杯至少获胜1次"
+			},
+			"note": "最高等级 3。各指数的四个数字为公园数值的除数。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/award.txt 第 10 行（编号 9）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "competition-a10",
+			"names": {
+				"zh-Hans": "绝景公园杯",
+				"zh-Hant": "絕景公園杯",
+				"ja": "絶景公園杯",
+				"en": "Best Scenic Park"
+			},
+			"category": "公园大奖赛",
+			"stats": {
+				"cost": 167000,
+				"points": 240,
+				"difficulty": "5 / 4 / 4",
+				"audience": "88 / 45 / 84 / 46 / 42",
+				"divisors": "景观指数 64 / 27 / 19 / 2,120 · 舒适指数 5,400 / 4,050 / 450 / 450 · 娱乐指数 18,000 / 32 / 450 / 450",
+				"related": "扩张公园（编号55）",
+				"projectAccess": "扩张公园（编号55）（研究费用 100）：事件46已经发生、绝景公园杯至少获胜1次、微笑公园杯至少获胜1次、休憩公园杯至少获胜1次"
+			},
+			"note": "最高等级 3。各指数的四个数字为公园数值的除数。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/award.txt 第 11 行（编号 10）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "competition-a11",
+			"names": {
+				"zh-Hans": "微笑公园杯",
+				"zh-Hant": "微笑公園杯",
+				"ja": "スマイル公園杯",
+				"en": "Exhilarating Park"
+			},
+			"category": "公园大奖赛",
+			"stats": {
+				"cost": 167000,
+				"points": 240,
+				"difficulty": "4 / 5 / 4",
+				"audience": "8 / 23 / 2 / 47 / 62",
+				"divisors": "景观指数 54 / 23 / 16 / 1,800 · 舒适指数 6,360 / 4,770 / 530 / 530 · 娱乐指数 18,000 / 32 / 450 / 450",
+				"related": "扩张公园（编号55）",
+				"projectAccess": "扩张公园（编号55）（研究费用 100）：事件46已经发生、绝景公园杯至少获胜1次、微笑公园杯至少获胜1次、休憩公园杯至少获胜1次"
+			},
+			"note": "最高等级 3。各指数的四个数字为公园数值的除数。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/award.txt 第 12 行（编号 11）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "competition-a12",
+			"names": {
+				"zh-Hans": "休憩公园杯",
+				"zh-Hant": "休憩公園杯",
+				"ja": "憩いの公園杯",
+				"en": "Most Soothing Park"
+			},
+			"category": "公园大奖赛",
+			"stats": {
+				"cost": 167000,
+				"points": 240,
+				"difficulty": "4 / 4 / 5",
+				"audience": "18 / 19 / 55 / 67 / 68",
+				"divisors": "景观指数 54 / 23 / 16 / 1,800 · 舒适指数 5,400 / 4,050 / 450 / 450 · 娱乐指数 21,200 / 38 / 530 / 530",
+				"related": "扩张公园（编号55）",
+				"projectAccess": "扩张公园（编号55）（研究费用 100）：事件46已经发生、绝景公园杯至少获胜1次、微笑公园杯至少获胜1次、休憩公园杯至少获胜1次"
+			},
+			"note": "最高等级 3。各指数的四个数字为公园数值的除数。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/award.txt 第 13 行（编号 12）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "competition-a13",
+			"names": {
+				"zh-Hans": "开罗公园杯",
+				"zh-Hant": "開羅公園杯",
+				"ja": "カイロパーク杯",
+				"en": "Kairo Park Prize"
+			},
+			"category": "公园大奖赛",
+			"stats": {
+				"cost": 256000,
+				"points": 270,
+				"difficulty": "5 / 5 / 5",
+				"audience": "90 / 91 / 92 / 93 / 94",
+				"divisors": "景观指数 78 / 33 / 23 / 2,600 · 舒适指数 7,800 / 5,850 / 650 / 650 · 娱乐指数 26,000 / 46 / 650 / 650",
+				"related": "扩张公园（编号56）、出售豆沙包",
+				"projectAccess": "扩张公园（编号56）（研究费用 200）：事件47已经发生、开罗公园杯至少获胜1次；出售豆沙包（投资 665,360G）：开罗公园杯至少获胜1次"
+			},
+			"note": "最高等级 3。各指数的四个数字为公园数值的除数。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/award.txt 第 14 行（编号 13）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "competition-c0",
+			"names": {
+				"zh-Hans": "钓大鱼挑战 1",
+				"zh-Hant": "釣大魚挑戰 1",
+				"ja": "ぬし釣りチャレンジ A",
+				"en": "Angling Challenge A"
+			},
+			"category": "钓鱼",
+			"description": {
+				"zh-Hans": "池子里好像有很好吃的鱼， 你能将它钓上来吗？"
+			},
+			"stats": {
+				"cost": 3600,
+				"points": 4,
+				"target": "秋刀鱼",
+				"difficulty": 1,
+				"rest": 11,
+				"water": 0
+			},
+			"unlock": {
+				"zh-Hans": "剧情事件：有游客首次钓到鱼"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/challenge.txt 第 1 行（编号 0）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "competition-c1",
+			"names": {
+				"zh-Hans": "钓大鱼挑战 2",
+				"zh-Hant": "釣大魚挑戰 2",
+				"ja": "ぬし釣りチャレンジ B",
+				"en": "Angling Challenge B"
+			},
+			"category": "钓鱼",
+			"description": {
+				"zh-Hans": "池子里好像有很巨大的鱼， 你能将它钓上来吗？"
+			},
+			"stats": {
+				"cost": 5760,
+				"points": 7,
+				"target": "鲑鱼",
+				"difficulty": 1,
+				"rest": 11,
+				"water": 0,
+				"needs": "钓大鱼挑战 1"
+			},
+			"unlock": {
+				"zh-Hans": "剧情事件：挑战钓大鱼挑战 1至少完成过一次"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/challenge.txt 第 2 行（编号 1）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "competition-c2",
+			"names": {
+				"zh-Hans": "钓大鱼挑战 3",
+				"zh-Hant": "釣大魚挑戰 3",
+				"ja": "ぬし釣りチャレンジ C",
+				"en": "Angling Challenge C"
+			},
+			"category": "钓鱼",
+			"description": {
+				"zh-Hans": "池子里好像有很巨大的鱼， 你能将它钓上来吗？"
+			},
+			"stats": {
+				"cost": 7200,
+				"points": 10,
+				"target": "剥皮鱼",
+				"difficulty": 1,
+				"rest": 11,
+				"water": 0,
+				"needs": "钓大鱼挑战 1"
+			},
+			"unlock": {
+				"zh-Hans": "剧情事件：挑战钓大鱼挑战 1至少完成过一次"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/challenge.txt 第 3 行（编号 2）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "competition-c3",
+			"names": {
+				"zh-Hans": "钓大鱼挑战 4",
+				"zh-Hant": "釣大魚挑戰 4",
+				"ja": "ぬし釣りチャレンジ D",
+				"en": "Angling Challenge D"
+			},
+			"category": "钓鱼",
+			"description": {
+				"zh-Hans": "池子里好像有很巨大的鱼， 你能将它钓上来吗？"
+			},
+			"stats": {
+				"cost": 10080,
+				"points": 17,
+				"target": "条石鲷",
+				"difficulty": 1,
+				"rest": 11,
+				"water": 0,
+				"needs": "钓大鱼挑战 2"
+			},
+			"unlock": {
+				"zh-Hans": "剧情事件：挑战钓大鱼挑战 2至少完成过一次"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/challenge.txt 第 4 行（编号 3）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "competition-c4",
+			"names": {
+				"zh-Hans": "钓大鱼挑战 5",
+				"zh-Hant": "釣大魚挑戰 5",
+				"ja": "ぬし釣りチャレンジ E",
+				"en": "Angling Challenge E"
+			},
+			"category": "钓鱼",
+			"description": {
+				"zh-Hans": "池子里好像有长翅膀的鱼， 你能钓上来吗？"
+			},
+			"stats": {
+				"cost": 14400,
+				"points": 22,
+				"target": "飞鱼",
+				"difficulty": 1,
+				"rest": 11,
+				"water": 0,
+				"needs": "钓大鱼挑战 2"
+			},
+			"unlock": {
+				"zh-Hans": "剧情事件：挑战钓大鱼挑战 2至少完成过一次"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/challenge.txt 第 5 行（编号 4）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "competition-c5",
+			"names": {
+				"zh-Hans": "清扫公园 1",
+				"zh-Hant": "清掃公園 1",
+				"ja": "公園の清掃 A",
+				"en": "Pond Clean A"
+			},
+			"category": "钓鱼",
+			"description": {
+				"zh-Hans": "有人在池子里扔了垃圾。 把公园清扫干净吧。"
+			},
+			"stats": {
+				"cost": 18000,
+				"points": 33,
+				"target": "长靴",
+				"difficulty": 1,
+				"rest": 11,
+				"water": 100,
+				"needs": "钓大鱼挑战 2、钓大鱼挑战 3"
+			},
+			"unlock": {
+				"zh-Hans": "剧情事件：挑战钓大鱼挑战 2至少完成过一次和挑战钓大鱼挑战 3至少完成过一次"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/challenge.txt 第 6 行（编号 5）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "competition-c6",
+			"names": {
+				"zh-Hans": "清扫公园 2",
+				"zh-Hant": "清掃公園 2",
+				"ja": "公園の清掃 B",
+				"en": "Pond Clean B"
+			},
+			"category": "钓鱼",
+			"description": {
+				"zh-Hans": "有人在池子里扔了垃圾。 把公园清扫干净吧。"
+			},
+			"stats": {
+				"cost": 24480,
+				"points": 44,
+				"target": "空罐",
+				"difficulty": 1,
+				"rest": 11,
+				"water": 0,
+				"needs": "钓大鱼挑战 3、钓大鱼挑战 4"
+			},
+			"unlock": {
+				"zh-Hans": "剧情事件：挑战钓大鱼挑战 3至少完成过一次和挑战钓大鱼挑战 4至少完成过一次"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/challenge.txt 第 7 行（编号 6）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "competition-c7",
+			"names": {
+				"zh-Hans": "味增汤材料",
+				"zh-Hant": "味增湯材料",
+				"ja": "味噌汁の具",
+				"en": "Fish Soup Ingredients"
+			},
+			"category": "钓鱼",
+			"description": {
+				"zh-Hans": "你能将适合做味增汤的材料 钓上来吗？"
+			},
+			"stats": {
+				"cost": 28800,
+				"points": 55,
+				"target": "海草",
+				"difficulty": 1,
+				"rest": 11,
+				"water": 100,
+				"needs": "钓大鱼挑战 4、钓大鱼挑战 5"
+			},
+			"unlock": {
+				"zh-Hans": "剧情事件：挑战钓大鱼挑战 4至少完成过一次和挑战钓大鱼挑战 5至少完成过一次"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/challenge.txt 第 8 行（编号 7）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "competition-c8",
+			"names": {
+				"zh-Hans": "清扫公园 3",
+				"zh-Hant": "清掃公園 3",
+				"ja": "公園の清掃 C",
+				"en": "Pond Clean C"
+			},
+			"category": "钓鱼",
+			"description": {
+				"zh-Hans": "有人在池子里扔了垃圾。 把公园清扫干净吧。"
+			},
+			"stats": {
+				"cost": 36000,
+				"points": 66,
+				"target": "垃圾袋",
+				"difficulty": 1,
+				"rest": 11,
+				"water": 100,
+				"needs": "钓大鱼挑战 2、钓大鱼挑战 5"
+			},
+			"unlock": {
+				"zh-Hans": "剧情事件：挑战钓大鱼挑战 2至少完成过一次和挑战钓大鱼挑战 5至少完成过一次"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/challenge.txt 第 9 行（编号 8）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "competition-c9",
+			"names": {
+				"zh-Hans": "钓大鱼挑战 6",
+				"zh-Hant": "釣大魚挑戰 6",
+				"ja": "ぬし釣りチャレンジ F",
+				"en": "Angling Challenge F"
+			},
+			"category": "钓鱼",
+			"description": {
+				"zh-Hans": "池子里好像有什么巨大的东西， 你能钓上来吗？"
+			},
+			"stats": {
+				"cost": 39600,
+				"points": 77,
+				"target": "墨鱼",
+				"difficulty": 2,
+				"rest": 11,
+				"water": 200,
+				"needs": "清扫公园 1"
+			},
+			"unlock": {
+				"zh-Hans": "剧情事件：挑战清扫公园 1至少完成过一次"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/challenge.txt 第 10 行（编号 9）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "competition-c10",
+			"names": {
+				"zh-Hans": "钓大鱼挑战 7",
+				"zh-Hant": "釣大魚挑戰 7",
+				"ja": "ぬし釣りチャレンジ G",
+				"en": "Angling Challenge G"
+			},
+			"category": "钓鱼",
+			"description": {
+				"zh-Hans": "池子里好像有很好吃的鱼， 你能将它钓上来吗？"
+			},
+			"stats": {
+				"cost": 43200,
+				"points": 88,
+				"target": "香鱼",
+				"difficulty": 2,
+				"rest": 11,
+				"water": 200,
+				"needs": "清扫公园 2"
+			},
+			"unlock": {
+				"zh-Hans": "剧情事件：挑战清扫公园 2至少完成过一次"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/challenge.txt 第 11 行（编号 10）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "competition-c11",
+			"names": {
+				"zh-Hans": "钓大鱼挑战 8",
+				"zh-Hant": "釣大魚挑戰 8",
+				"ja": "ぬし釣りチャレンジ H",
+				"en": "Angling Challenge H"
+			},
+			"category": "钓鱼",
+			"description": {
+				"zh-Hans": "池子里好像有很好吃的鱼， 你能将它钓上来吗？"
+			},
+			"stats": {
+				"cost": 48960,
+				"points": 99,
+				"target": "沙丁鱼",
+				"difficulty": 2,
+				"rest": 11,
+				"water": 200,
+				"needs": "味增汤材料"
+			},
+			"unlock": {
+				"zh-Hans": "剧情事件：挑战味增汤材料至少完成过一次"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/challenge.txt 第 12 行（编号 11）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "competition-c12",
+			"names": {
+				"zh-Hans": "钓大鱼挑战 9",
+				"zh-Hant": "釣大魚挑戰 9",
+				"ja": "ぬし釣りチャレンジ I",
+				"en": "Angling Challenge I"
+			},
+			"category": "钓鱼",
+			"description": {
+				"zh-Hans": "池子里好像有很华丽的鱼， 你能钓上来吗？"
+			},
+			"stats": {
+				"cost": 56160,
+				"points": 110,
+				"target": "鲽鱼",
+				"difficulty": 2,
+				"rest": 11,
+				"water": 200,
+				"needs": "清扫公园 3"
+			},
+			"unlock": {
+				"zh-Hans": "剧情事件：挑战清扫公园 3至少完成过一次"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/challenge.txt 第 13 行（编号 12）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "competition-c13",
+			"names": {
+				"zh-Hans": "钓大鱼挑战 10",
+				"zh-Hant": "釣大魚挑戰 10",
+				"ja": "ぬし釣りチャレンジ J",
+				"en": "Angling Challenge J"
+			},
+			"category": "钓鱼",
+			"description": {
+				"zh-Hans": "池子里好像有什么巨大的东西， 你能钓上来吗？"
+			},
+			"stats": {
+				"cost": 64800,
+				"points": 132,
+				"target": "鳐鱼",
+				"difficulty": 2,
+				"rest": 11,
+				"water": 200,
+				"needs": "清扫公园 3"
+			},
+			"unlock": {
+				"zh-Hans": "剧情事件：挑战清扫公园 3至少完成过一次"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/challenge.txt 第 14 行（编号 13）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "competition-c14",
+			"names": {
+				"zh-Hans": "钓大鱼挑战 11",
+				"zh-Hant": "釣大魚挑戰 11",
+				"ja": "ぬし釣りチャレンジ K",
+				"en": "Angling Challenge K"
+			},
+			"category": "钓鱼",
+			"description": {
+				"zh-Hans": "池子里好像有小小的鱼， 你能钓上来吗？"
+			},
+			"stats": {
+				"cost": 68400,
+				"points": 143,
+				"target": "西太公鱼",
+				"difficulty": 3,
+				"rest": 11,
+				"water": 300,
+				"needs": "钓大鱼挑战 6"
+			},
+			"unlock": {
+				"zh-Hans": "剧情事件：公园内大渔区域类型的区域数：至少1和挑战钓大鱼挑战 6至少完成过一次"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/challenge.txt 第 15 行（编号 14）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "competition-c15",
+			"names": {
+				"zh-Hans": "钓大鱼挑战 12",
+				"zh-Hant": "釣大魚挑戰 12",
+				"ja": "ぬし釣りチャレンジ L",
+				"en": "Angling Challenge L"
+			},
+			"category": "钓鱼",
+			"description": {
+				"zh-Hans": "池子里好像有什么巨大的东西， 你能钓上来吗？"
+			},
+			"stats": {
+				"cost": 72000,
+				"points": 154,
+				"target": "章鱼",
+				"difficulty": 3,
+				"rest": 11,
+				"water": 300,
+				"needs": "钓大鱼挑战 7"
+			},
+			"unlock": {
+				"zh-Hans": "剧情事件：公园内大渔区域类型的区域数：至少1和挑战钓大鱼挑战 7至少完成过一次"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/challenge.txt 第 16 行（编号 15）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "competition-c16",
+			"names": {
+				"zh-Hans": "钓大鱼挑战 13",
+				"zh-Hant": "釣大魚挑戰 13",
+				"ja": "ぬし釣りチャレンジ M",
+				"en": "Angling Challenge M"
+			},
+			"category": "钓鱼",
+			"description": {
+				"zh-Hans": "池子里好像有圆圆的鱼， 你能钓上来吗？"
+			},
+			"stats": {
+				"cost": 75600,
+				"points": 176,
+				"target": "河豚",
+				"difficulty": 3,
+				"rest": 11,
+				"water": 300,
+				"needs": "钓大鱼挑战 8"
+			},
+			"unlock": {
+				"zh-Hans": "剧情事件：公园内大渔区域类型的区域数：至少1和挑战钓大鱼挑战 8至少完成过一次"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/challenge.txt 第 17 行（编号 16）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "competition-c17",
+			"names": {
+				"zh-Hans": "钓大鱼挑战 14",
+				"zh-Hant": "釣大魚挑戰 14",
+				"ja": "ぬし釣りチャレンジ N",
+				"en": "Angling Challenge N"
+			},
+			"category": "钓鱼",
+			"description": {
+				"zh-Hans": "池子里好像有著名的贝壳， 你能钓上来吗？"
+			},
+			"stats": {
+				"cost": 79200,
+				"points": 198,
+				"target": "海螺",
+				"difficulty": 3,
+				"rest": 11,
+				"water": 300,
+				"needs": "钓大鱼挑战 9"
+			},
+			"unlock": {
+				"zh-Hans": "剧情事件：公园内大渔区域类型的区域数：至少1和挑战钓大鱼挑战 9至少完成过一次"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/challenge.txt 第 18 行（编号 17）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "competition-c18",
+			"names": {
+				"zh-Hans": "钓大鱼挑战 15",
+				"zh-Hant": "釣大魚挑戰 15",
+				"ja": "ぬし釣りチャレンジ O",
+				"en": "Angling Challenge O"
+			},
+			"category": "钓鱼",
+			"description": {
+				"zh-Hans": "池子里好像有很吉利的鱼， 你能钓上来吗？"
+			},
+			"stats": {
+				"cost": 82800,
+				"points": 209,
+				"target": "鲷鱼",
+				"difficulty": 4,
+				"rest": 11,
+				"water": 400,
+				"needs": "钓大鱼挑战 10"
+			},
+			"unlock": {
+				"zh-Hans": "剧情事件：公园内大渔区域类型的区域数：至少1和挑战钓大鱼挑战 10至少完成过一次"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/challenge.txt 第 19 行（编号 18）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "competition-c19",
+			"names": {
+				"zh-Hans": "追踪谜之巨大生物！1",
+				"zh-Hant": "追蹤謎之巨大生物！1",
+				"ja": "謎の巨大生物を追え！A",
+				"en": "Mystery Creature! A"
+			},
+			"category": "钓鱼",
+			"description": {
+				"zh-Hans": "池子里好像有很巨大的鱼， 你能将它钓上来吗？"
+			},
+			"stats": {
+				"cost": 86400,
+				"points": 220,
+				"target": "金枪鱼",
+				"difficulty": 5,
+				"rest": 11,
+				"water": 500,
+				"needs": "钓大鱼挑战 11、钓大鱼挑战 12"
+			},
+			"unlock": {
+				"zh-Hans": "剧情事件：挑战钓大鱼挑战 11至少完成过一次和挑战钓大鱼挑战 12至少完成过一次"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/challenge.txt 第 20 行（编号 19）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "competition-c20",
+			"names": {
+				"zh-Hans": "追踪谜之巨大生物！2",
+				"zh-Hant": "追蹤謎之巨大生物！2",
+				"ja": "謎の巨大生物を追え！B",
+				"en": "Mystery Creature! B"
+			},
+			"category": "钓鱼",
+			"description": {
+				"zh-Hans": "池子里好像有很奇怪的鱼， 你能钓上来吗？"
+			},
+			"stats": {
+				"cost": 90000,
+				"points": 231,
+				"target": "翻车鱼",
+				"difficulty": 5,
+				"rest": 11,
+				"water": 500,
+				"needs": "钓大鱼挑战 13、钓大鱼挑战 14"
+			},
+			"unlock": {
+				"zh-Hans": "剧情事件：挑战钓大鱼挑战 13至少完成过一次和挑战钓大鱼挑战 14至少完成过一次"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/challenge.txt 第 21 行（编号 20）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "competition-c21",
+			"names": {
+				"zh-Hans": "宝藏的传说",
+				"zh-Hant": "寶藏的傳說",
+				"ja": "埋蔵金のうわさ",
+				"en": "Hidden Treasure"
+			},
+			"category": "钓鱼",
+			"description": {
+				"zh-Hans": "传说池子里埋有 阿普杜拉将军的宝藏。"
+			},
+			"stats": {
+				"cost": 93600,
+				"points": 242,
+				"target": "宝藏",
+				"difficulty": 5,
+				"rest": 11,
+				"water": 500,
+				"needs": "钓大鱼挑战 15",
+				"related": "投资最高级甜品店",
+				"projectAccess": "投资最高级甜品店（投资 854,000G）：挑战宝藏的传说至少完成过一次、挑战培养榉树至少完成过一次、挑战培育大朗至少完成过一次"
+			},
+			"unlock": {
+				"zh-Hans": "剧情事件：挑战钓大鱼挑战 15至少完成过一次"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/challenge.txt 第 22 行（编号 21）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "competition-c30",
+			"names": {
+				"zh-Hans": "培养山茱萸",
+				"zh-Hant": "培養山茱萸",
+				"ja": "ハナミズキの育成",
+				"en": "Grow a Dogwood"
+			},
+			"category": "植物",
+			"description": {
+				"zh-Hans": "挑战山茱萸的培养。 你能让它开出花来吗？"
+			},
+			"stats": {
+				"cost": 14400,
+				"points": 24,
+				"target": "山茱萸",
+				"difficulty": 1,
+				"rest": 12
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/challenge.txt 第 23 行（编号 30）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "competition-c32",
+			"names": {
+				"zh-Hans": "培养紫薇花",
+				"zh-Hant": "培養紫薇花",
+				"ja": "サルスベリの育成",
+				"en": "Grow a Myrtle"
+			},
+			"category": "植物",
+			"description": {
+				"zh-Hans": "挑战紫薇花的培养。 你能让它茁壮成长吗？"
+			},
+			"stats": {
+				"cost": 3600,
+				"points": 35,
+				"target": "紫薇花",
+				"difficulty": 1,
+				"rest": 11
+			},
+			"unlock": {
+				"zh-Hans": "剧情事件：从新游戏的第一天起"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/challenge.txt 第 24 行（编号 32）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "competition-c33",
+			"names": {
+				"zh-Hans": "培养杜鹃花",
+				"zh-Hant": "培養杜鵑花",
+				"ja": "ツツジの育成",
+				"en": "Grow an Azalea"
+			},
+			"category": "植物",
+			"description": {
+				"zh-Hans": "挑战杜鹃花的培养。 你能让它开出花来吗？"
+			},
+			"stats": {
+				"cost": 5760,
+				"points": 60,
+				"target": "杜鹃花",
+				"difficulty": 1,
+				"rest": 11
+			},
+			"unlock": {
+				"zh-Hans": "剧情事件：已完成的挑战：至少2"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/challenge.txt 第 25 行（编号 33）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "competition-c34",
+			"names": {
+				"zh-Hans": "培养野茉莉",
+				"zh-Hant": "培養野茉莉",
+				"ja": "エゴノキの育成",
+				"en": "Grow a Snowbell"
+			},
+			"category": "植物",
+			"description": {
+				"zh-Hans": "挑战野茉莉的培养。 你能让它茁壮成长吗？"
+			},
+			"stats": {
+				"cost": 7200,
+				"points": 130,
+				"target": "野茉莉",
+				"difficulty": 2,
+				"rest": 11
+			},
+			"unlock": {
+				"zh-Hans": "剧情事件：已完成的挑战：至少2"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/challenge.txt 第 26 行（编号 34）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "competition-c36",
+			"names": {
+				"zh-Hans": "培养栗子树",
+				"zh-Hant": "培養栗子樹",
+				"ja": "クリノキの育成",
+				"en": "Grow a Chestnut"
+			},
+			"category": "植物",
+			"description": {
+				"zh-Hans": "挑战栗子树的培养。 你能让它茁壮成长吗？"
+			},
+			"stats": {
+				"cost": 18000,
+				"points": 132,
+				"target": "栗子树",
+				"difficulty": 2,
+				"rest": 11
+			},
+			"unlock": {
+				"zh-Hans": "剧情事件：已完成的挑战：至少6"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/challenge.txt 第 27 行（编号 36）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "competition-c37",
+			"names": {
+				"zh-Hans": "培养乙女椿树",
+				"zh-Hant": "培養乙女椿樹",
+				"ja": "オトメツバキの育成",
+				"en": "Grow a Camellia"
+			},
+			"category": "植物",
+			"description": {
+				"zh-Hans": "挑战乙女椿树的培养。 你能让它开出花来吗？"
+			},
+			"stats": {
+				"cost": 25200,
+				"points": 176,
+				"target": "乙女椿树",
+				"difficulty": 3,
+				"rest": 11
+			},
+			"unlock": {
+				"zh-Hans": "剧情事件：已完成的挑战：至少6"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/challenge.txt 第 28 行（编号 37）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "competition-c38",
+			"names": {
+				"zh-Hans": "培养樱花树",
+				"zh-Hant": "培養櫻花樹",
+				"ja": "サクラの育成",
+				"en": "Grow a Cherry"
+			},
+			"category": "植物",
+			"description": {
+				"zh-Hans": "挑战樱花树的培养。 你能让它开出花来吗？"
+			},
+			"stats": {
+				"cost": 39600,
+				"points": 198,
+				"target": "樱花树",
+				"difficulty": 3,
+				"rest": 11
+			},
+			"unlock": {
+				"zh-Hans": "剧情事件：已完成的挑战：至少12"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/challenge.txt 第 29 行（编号 38）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "competition-c39",
+			"names": {
+				"zh-Hans": "培养白桦树",
+				"zh-Hant": "培養白樺樹",
+				"ja": "シラカバの育成",
+				"en": "Grow a Birch"
+			},
+			"category": "植物",
+			"description": {
+				"zh-Hans": "挑战白桦树的培养。 你能让它茁壮成长吗？"
+			},
+			"stats": {
+				"cost": 57600,
+				"points": 220,
+				"target": "白桦树",
+				"difficulty": 3,
+				"rest": 11
+			},
+			"unlock": {
+				"zh-Hans": "剧情事件：已完成的挑战：至少12"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/challenge.txt 第 30 行（编号 39）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "competition-c40",
+			"names": {
+				"zh-Hans": "培养柳杉",
+				"zh-Hant": "培養柳杉",
+				"ja": "スギの育成",
+				"en": "Grow a Cypress"
+			},
+			"category": "植物",
+			"description": {
+				"zh-Hans": "挑战柳杉的培养。 你能让它茁壮成长吗？"
+			},
+			"stats": {
+				"cost": 64800,
+				"points": 250,
+				"target": "柳杉",
+				"difficulty": 3,
+				"rest": 11
+			},
+			"unlock": {
+				"zh-Hans": "剧情事件：已完成的挑战：至少18"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/challenge.txt 第 31 行（编号 40）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "competition-c41",
+			"names": {
+				"zh-Hans": "培养松树",
+				"zh-Hant": "培養松樹",
+				"ja": "松の育成",
+				"en": "Grow a Pine"
+			},
+			"category": "植物",
+			"description": {
+				"zh-Hans": "挑战松树的培养。 你能让它茁壮成长吗？"
+			},
+			"stats": {
+				"cost": 72000,
+				"points": 280,
+				"target": "松树",
+				"difficulty": 4,
+				"rest": 11
+			},
+			"unlock": {
+				"zh-Hans": "剧情事件：已完成的挑战：至少18"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/challenge.txt 第 32 行（编号 41）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "competition-c42",
+			"names": {
+				"zh-Hans": "培养榉树",
+				"zh-Hant": "培養櫸樹",
+				"ja": "ケヤキの育成",
+				"en": "Grown an Elm"
+			},
+			"category": "植物",
+			"description": {
+				"zh-Hans": "挑战榉树的培养。 你能让它茁壮成长吗？"
+			},
+			"stats": {
+				"cost": 79200,
+				"points": 330,
+				"target": "榉树",
+				"difficulty": 4,
+				"rest": 11,
+				"related": "投资最高级甜品店",
+				"projectAccess": "投资最高级甜品店（投资 854,000G）：挑战宝藏的传说至少完成过一次、挑战培养榉树至少完成过一次、挑战培育大朗至少完成过一次"
+			},
+			"unlock": {
+				"zh-Hans": "剧情事件：已完成的挑战：至少18"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/challenge.txt 第 33 行（编号 42）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "competition-c60",
+			"names": {
+				"zh-Hans": "培育黑鸭",
+				"zh-Hant": "培育黑鴨",
+				"ja": "カルガモの育成",
+				"en": "Hatch a Mallard Duck"
+			},
+			"category": "蛋",
+			"description": {
+				"zh-Hans": "挑战黑鸭的培育。 你能让它成功孵化吗？"
+			},
+			"stats": {
+				"cost": 3600,
+				"points": 35,
+				"target": "黑鸭",
+				"difficulty": 1,
+				"rest": 11
+			},
+			"unlock": {
+				"zh-Hans": "剧情事件：从新游戏的第一天起"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/challenge.txt 第 34 行（编号 60）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "competition-c61",
+			"names": {
+				"zh-Hans": "培育鸽子",
+				"zh-Hant": "培育鴿子",
+				"ja": "ハトの育成",
+				"en": "Hatch a Dove"
+			},
+			"category": "蛋",
+			"description": {
+				"zh-Hans": "挑战鸽子的培育。 你能让它成功孵化吗？"
+			},
+			"stats": {
+				"cost": 5760,
+				"points": 60,
+				"target": "鸽子",
+				"difficulty": 1,
+				"rest": 11
+			},
+			"unlock": {
+				"zh-Hans": "剧情事件：已完成的挑战：至少2"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/challenge.txt 第 35 行（编号 61）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "competition-c62",
+			"names": {
+				"zh-Hans": "培育鸡",
+				"zh-Hant": "培育雞",
+				"ja": "ニワトリの育成",
+				"en": "Hatch a Chicken"
+			},
+			"category": "蛋",
+			"description": {
+				"zh-Hans": "挑战鸡的培育。 你能让它成功孵化吗？"
+			},
+			"stats": {
+				"cost": 7200,
+				"points": 130,
+				"target": "鸡",
+				"difficulty": 1,
+				"rest": 11
+			},
+			"unlock": {
+				"zh-Hans": "剧情事件：已完成的挑战：至少2"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/challenge.txt 第 36 行（编号 62）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "competition-c63",
+			"names": {
+				"zh-Hans": "培育蛇",
+				"zh-Hant": "培育蛇",
+				"ja": "ヘビの育成",
+				"en": "Hatch a Snake"
+			},
+			"category": "蛋",
+			"description": {
+				"zh-Hans": "挑战蛇的培育。 你能让它成功孵化吗？"
+			},
+			"stats": {
+				"cost": 10080,
+				"points": 160,
+				"target": "蛇",
+				"difficulty": 2,
+				"rest": 11
+			},
+			"unlock": {
+				"zh-Hans": "剧情事件：已完成的挑战：至少6"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/challenge.txt 第 37 行（编号 63）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "competition-c64",
+			"names": {
+				"zh-Hans": "培育猫头鹰",
+				"zh-Hant": "培育貓頭鷹",
+				"ja": "ミミズクの育成",
+				"en": "Hatch a Horned Owl"
+			},
+			"category": "蛋",
+			"description": {
+				"zh-Hans": "挑战猫头鹰的培育。 你能让它成功孵化吗？"
+			},
+			"stats": {
+				"cost": 14400,
+				"points": 110,
+				"target": "猫头鹰",
+				"difficulty": 3,
+				"rest": 11
+			},
+			"unlock": {
+				"zh-Hans": "剧情事件：已完成的挑战：至少6"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/challenge.txt 第 38 行（编号 64）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "competition-c65",
+			"names": {
+				"zh-Hans": "培育雕",
+				"zh-Hant": "培育雕",
+				"ja": "ワシの育成",
+				"en": "Hatch an Eagle"
+			},
+			"category": "蛋",
+			"description": {
+				"zh-Hans": "挑战雕的培育。 你能让它成功孵化吗？"
+			},
+			"stats": {
+				"cost": 21600,
+				"points": 132,
+				"target": "雕",
+				"difficulty": 3,
+				"rest": 11
+			},
+			"unlock": {
+				"zh-Hans": "剧情事件：已完成的挑战：至少6"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/challenge.txt 第 39 行（编号 65）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "competition-c66",
+			"names": {
+				"zh-Hans": "培育鹤",
+				"zh-Hant": "培育鶴",
+				"ja": "ツルの育成",
+				"en": "Hatch a Crane"
+			},
+			"category": "蛋",
+			"description": {
+				"zh-Hans": "挑战鹤的培育。 你能让它成功孵化吗？"
+			},
+			"stats": {
+				"cost": 27360,
+				"points": 154,
+				"target": "鹤",
+				"difficulty": 3,
+				"rest": 11
+			},
+			"unlock": {
+				"zh-Hans": "剧情事件：已完成的挑战：至少12"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/challenge.txt 第 40 行（编号 66）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "competition-c67",
+			"names": {
+				"zh-Hans": "培育鹦鹉",
+				"zh-Hant": "培育鸚鵡",
+				"ja": "オウムの育成",
+				"en": "Hatch a Parrot"
+			},
+			"category": "蛋",
+			"description": {
+				"zh-Hans": "挑战鹦鹉的培育。 你能让它成功孵化吗？"
+			},
+			"stats": {
+				"cost": 35280,
+				"points": 176,
+				"target": "鹦鹉",
+				"difficulty": 3,
+				"rest": 11
+			},
+			"unlock": {
+				"zh-Hans": "剧情事件：已完成的挑战：至少12"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/challenge.txt 第 41 行（编号 67）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "competition-c68",
+			"names": {
+				"zh-Hans": "培育鸵鸟",
+				"zh-Hant": "培育鴕鳥",
+				"ja": "ダチョウの育成",
+				"en": "Hatch an Ostrich"
+			},
+			"category": "蛋",
+			"description": {
+				"zh-Hans": "挑战鸵鸟的培育。 你能让它成功孵化吗？"
+			},
+			"stats": {
+				"cost": 43200,
+				"points": 198,
+				"target": "鸵鸟",
+				"difficulty": 3,
+				"rest": 11
+			},
+			"unlock": {
+				"zh-Hans": "剧情事件：已完成的挑战：至少12"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/challenge.txt 第 42 行（编号 68）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "competition-c69",
+			"names": {
+				"zh-Hans": "培育白鸟",
+				"zh-Hant": "培育白鳥",
+				"ja": "白鳥の育成",
+				"en": "Hatch a Swan"
+			},
+			"category": "蛋",
+			"description": {
+				"zh-Hans": "挑战白鸟的培育。 你能让它成功孵化吗？"
+			},
+			"stats": {
+				"cost": 46800,
+				"points": 220,
+				"target": "白鸟",
+				"difficulty": 3,
+				"rest": 11
+			},
+			"unlock": {
+				"zh-Hans": "剧情事件：已完成的挑战：至少12"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/challenge.txt 第 43 行（编号 69）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "competition-c70",
+			"names": {
+				"zh-Hans": "培育孔雀",
+				"zh-Hant": "培育孔雀",
+				"ja": "クジャクの育成",
+				"en": "Hatch a Peacock"
+			},
+			"category": "蛋",
+			"description": {
+				"zh-Hans": "挑战孔雀的培育。 你能让它成功孵化吗？"
+			},
+			"stats": {
+				"cost": 50400,
+				"points": 242,
+				"target": "孔雀",
+				"difficulty": 4,
+				"rest": 11
+			},
+			"unlock": {
+				"zh-Hans": "剧情事件：公园内的巢箱：至少1和公园内的鸟巢：至少1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/challenge.txt 第 44 行（编号 70）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "competition-c71",
+			"names": {
+				"zh-Hans": "培育秃鹰",
+				"zh-Hant": "培育禿鷹",
+				"ja": "ハゲワシの育成",
+				"en": "Hatch a Bald Eagle"
+			},
+			"category": "蛋",
+			"description": {
+				"zh-Hans": "挑战秃鹰的培育。 你能让它成功孵化吗？"
+			},
+			"stats": {
+				"cost": 54000,
+				"points": 264,
+				"target": "秃鹰",
+				"difficulty": 4,
+				"rest": 11
+			},
+			"unlock": {
+				"zh-Hans": "剧情事件：已完成的挑战：至少18"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/challenge.txt 第 45 行（编号 71）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "competition-c72",
+			"names": {
+				"zh-Hans": "培育火烈鸟",
+				"zh-Hant": "培育火烈鳥",
+				"ja": "フラミンゴの育成",
+				"en": "Hatch a Flamingo"
+			},
+			"category": "蛋",
+			"description": {
+				"zh-Hans": "挑战火烈鸟的培育。 你能让它成功孵化吗？"
+			},
+			"stats": {
+				"cost": 57600,
+				"points": 286,
+				"target": "火烈鸟",
+				"difficulty": 4,
+				"rest": 11
+			},
+			"unlock": {
+				"zh-Hans": "剧情事件：已完成的挑战：至少18"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/challenge.txt 第 46 行（编号 72）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "competition-c73",
+			"names": {
+				"zh-Hans": "培育鹈鹕",
+				"zh-Hant": "培育鵜鶘",
+				"ja": "ペリカンの育成",
+				"en": "Hatch a Pelican"
+			},
+			"category": "蛋",
+			"description": {
+				"zh-Hans": "挑战鹈鹕的培育。 你能让它成功孵化吗？"
+			},
+			"stats": {
+				"cost": 61200,
+				"points": 300,
+				"target": "鹈鹕",
+				"difficulty": 4,
+				"rest": 11
+			},
+			"unlock": {
+				"zh-Hans": "剧情事件：已完成的挑战：至少30"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/challenge.txt 第 47 行（编号 73）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "competition-c74",
+			"names": {
+				"zh-Hans": "培育鳄鱼",
+				"zh-Hant": "培育鱷魚",
+				"ja": "ワニの育成",
+				"en": "Hatch a Crocodile"
+			},
+			"category": "蛋",
+			"description": {
+				"zh-Hans": "挑战鳄鱼的培育。 你能让它成功孵化吗？"
+			},
+			"stats": {
+				"cost": 64800,
+				"points": 330,
+				"target": "鳄鱼",
+				"difficulty": 4,
+				"rest": 11
+			},
+			"unlock": {
+				"zh-Hans": "剧情事件：公园内的大栖木：至少1；剧情事件：已完成的挑战：至少30"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/challenge.txt 第 48 行（编号 74）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "competition-c75",
+			"names": {
+				"zh-Hans": "培育企鹅",
+				"zh-Hant": "培育企鵝",
+				"ja": "ペンギンの育成",
+				"en": "Hatch a Penguin"
+			},
+			"category": "蛋",
+			"description": {
+				"zh-Hans": "挑战企鹅的培育。 你能让它成功孵化吗？"
+			},
+			"stats": {
+				"cost": 68400,
+				"points": 340,
+				"target": "企鹅",
+				"difficulty": 5,
+				"rest": 11
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/challenge.txt 第 49 行（编号 75）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "competition-c76",
+			"names": {
+				"zh-Hans": "培育象龟",
+				"zh-Hant": "培育象龜",
+				"ja": "ゾウガメの育成",
+				"en": "Hatch a Tortoise"
+			},
+			"category": "蛋",
+			"description": {
+				"zh-Hans": "挑战象龟的培育。 你能让它成功孵化吗？"
+			},
+			"stats": {
+				"cost": 72000,
+				"points": 340,
+				"target": "象龟",
+				"difficulty": 5,
+				"rest": 11
+			},
+			"unlock": {
+				"zh-Hans": "剧情事件：已完成的挑战：至少30"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/challenge.txt 第 50 行（编号 76）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "competition-c77",
+			"names": {
+				"zh-Hans": "培育大朗",
+				"zh-Hant": "培育大朗",
+				"ja": "たろうの育成",
+				"en": "Hatch a Draggi"
+			},
+			"category": "蛋",
+			"description": {
+				"zh-Hans": "挑战大朗的培育。 你能让它成功孵化吗？"
+			},
+			"stats": {
+				"cost": 75600,
+				"points": 350,
+				"target": "大朗",
+				"difficulty": 5,
+				"rest": 11,
+				"related": "投资最高级甜品店",
+				"projectAccess": "投资最高级甜品店（投资 854,000G）：挑战宝藏的传说至少完成过一次、挑战培养榉树至少完成过一次、挑战培育大朗至少完成过一次"
+			},
+			"unlock": {
+				"zh-Hans": "剧情事件：已完成的挑战：至少30"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/challenge.txt 第 51 行（编号 77）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		}
+	]
+}

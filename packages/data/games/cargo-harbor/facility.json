@@ -1,0 +1,174 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "cargo-harbor",
+	"type": "facility",
+	"label": "港口设施",
+	"columns": {
+		"use": {
+			"label": "用途"
+		}
+	},
+	"items": [
+		{
+			"id": "facility-1",
+			"names": {
+				"zh-Hans": "研究所",
+				"ja": "研究所"
+			},
+			"category": "研发",
+			"stats": {
+				"use": "开展海图等项目的研究"
+			},
+			"unlock": {
+				"zh-Hans": "持有资金超过2000万日元后可建造"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/trade/06"
+		},
+		{
+			"id": "facility-2",
+			"names": {
+				"zh-Hans": "农田",
+				"ja": "畑"
+			},
+			"category": "生产",
+			"stats": {
+				"use": "在材料仓库后方开垦，生产食材。"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/trade/01"
+		},
+		{
+			"id": "facility-3",
+			"names": {
+				"zh-Hans": "材料仓库",
+				"ja": "材料倉庫"
+			},
+			"category": "仓储",
+			"stats": {
+				"use": "储存生产原料"
+			},
+			"note": "进口原料先送到离码头最近的材料仓库，取料时可用任意一座。",
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/trade/01"
+		},
+		{
+			"id": "facility-4",
+			"names": {
+				"zh-Hans": "工厂",
+				"ja": "工場"
+			},
+			"category": "生产",
+			"stats": {
+				"use": "加工原料，生产商品"
+			},
+			"note": "可建在材料仓库与商品仓库之间。",
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/trade/01"
+		},
+		{
+			"id": "facility-5",
+			"names": {
+				"zh-Hans": "大工厂",
+				"ja": "大工場"
+			},
+			"category": "生产",
+			"stats": {
+				"use": "提高商品产量"
+			},
+			"unlock": { "zh-Hans": "建造4座工厂，击败随后出现的海盗帆船，再完成大工厂研究。" },
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/trade/01；https://wikiwiki.jp/kairoparknew/trade/06"
+		},
+		{
+			"id": "facility-6",
+			"names": {
+				"zh-Hans": "商品仓库",
+				"ja": "商品倉庫"
+			},
+			"category": "仓储",
+			"stats": {
+				"use": "储存供直销店补货的商品"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/trade/01"
+		},
+		{
+			"id": "facility-7",
+			"names": {
+				"zh-Hans": "直销店",
+				"ja": "直売所"
+			},
+			"category": "销售",
+			"stats": {
+				"use": "向顾客出售商品"
+			},
+			"note": "可设在靠港的一端，后面接商品仓库。",
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/trade/01"
+		},
+		{
+			"id": "facility-8",
+			"names": {
+				"zh-Hans": "客运码头",
+				"ja": "旅客ターミナル"
+			},
+			"category": "港务",
+			"stats": {
+				"use": "接待海外游客"
+			},
+			"note": "客船要等船上的游客购物结束才离港。",
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/trade/01"
+		},
+		{
+			"id": "facility-9",
+			"names": {
+				"zh-Hans": "货运码头",
+				"ja": "貨物ターミナル"
+			},
+			"category": "港务",
+			"stats": {
+				"use": "进出口物资"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/trade/04"
+		},
+		{
+			"id": "facility-10",
+			"names": {
+				"zh-Hans": "集装箱码头",
+				"ja": "コンテナターミナル"
+			},
+			"category": "港务",
+			"stats": {
+				"use": "用叉车代替员工搬运进口材料"
+			},
+			"note": "建成后需拆除原有货运码头，否则集装箱码头无法运作。",
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/trade/01；https://wikiwiki.jp/kairoparknew/trade/06"
+		},
+		{
+			"id": "facility-11",
+			"names": {
+				"zh-Hans": "军港",
+				"ja": "軍港"
+			},
+			"category": "港务",
+			"stats": {
+				"use": "派遣舰队讨伐海盗和怪物"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/trade/04"
+		},
+		{
+			"id": "kairo-house",
+			"names": { "zh-Hans": "开罗之家", "ja": "カイロハウス" },
+			"category": "收集奖励",
+			"unlock": { "zh-Hans": "发现全部69种商品" },
+			"note": "限建1座。",
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/trade/03"
+		}
+	]
+}

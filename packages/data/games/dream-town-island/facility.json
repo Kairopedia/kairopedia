@@ -1,0 +1,5656 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "dream-town-island",
+	"type": "facility",
+	"label": "建筑、道路、装饰与交通",
+	"columns": {
+		"size": {
+			"label": "大小"
+		},
+		"cost": {
+			"label": "建造费用"
+		},
+		"level": {
+			"label": "设施级别"
+		},
+		"time": {
+			"label": "建造时间（表值）"
+		},
+		"get": {
+			"label": "获得方式"
+		},
+		"bonus": {
+			"label": "邻居奖励"
+		},
+		"request": {
+			"label": "相关请愿与出现条件"
+		}
+	},
+	"items": [
+		{
+			"id": "facility-1",
+			"names": {
+				"zh-Hans": "草地",
+				"zh-Hant": "草地",
+				"ja": "草地",
+				"en": "Grassland"
+			},
+			"description": {
+				"zh-Hans": "无法行走的地面"
+			},
+			"stats": {
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 1 行（编号 0）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-2",
+			"names": {
+				"zh-Hans": "海洋",
+				"zh-Hant": "大海",
+				"ja": "海",
+				"en": "Ocean"
+			},
+			"description": {
+				"zh-Hans": "无法行走的地面"
+			},
+			"stats": {
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 2 行（编号 1）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-3",
+			"names": {
+				"zh-Hans": "田间小道",
+				"zh-Hant": "田間窄路",
+				"ja": "あぜ道",
+				"en": "Gravel Path"
+			},
+			"description": {
+				"zh-Hans": "周围的地价+2% 舒适感+2%"
+			},
+			"stats": {
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 3 行（编号 2）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-4",
+			"names": {
+				"zh-Hans": "泥土地",
+				"zh-Hant": "土",
+				"ja": "土",
+				"en": "Dirt"
+			},
+			"description": {
+				"zh-Hans": "无法行走的地面"
+			},
+			"stats": {
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 4 行（编号 3）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-5",
+			"names": {
+				"zh-Hans": "万年夏季的地面",
+				"zh-Hant": "永夏地面",
+				"ja": "万年夏の地面",
+				"en": "Summer Ground"
+			},
+			"description": {
+				"zh-Hans": "居民无法通行的地面"
+			},
+			"stats": {
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 5 行（编号 4）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-6",
+			"names": {
+				"zh-Hans": "万年秋季的地面",
+				"zh-Hant": "永秋地面",
+				"ja": "万年秋の地面",
+				"en": "Fall Ground"
+			},
+			"description": {
+				"zh-Hans": "居民无法通行的地面"
+			},
+			"stats": {
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 6 行（编号 5）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-7",
+			"names": {
+				"zh-Hans": "万年雪封的地面",
+				"zh-Hant": "永雪地面",
+				"ja": "万年雪の地面",
+				"en": "Snow Ground"
+			},
+			"description": {
+				"zh-Hans": "居民无法通行的地面"
+			},
+			"stats": {
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 7 行（编号 6）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-8",
+			"names": {
+				"zh-Hans": "柏油路",
+				"zh-Hant": "鋪設道路",
+				"ja": "舗装道路",
+				"en": "Road"
+			},
+			"category": "地面和道路",
+			"description": {
+				"zh-Hans": "偶尔增加存款/ 周围的地价+4% 舒适感+4%"
+			},
+			"stats": {
+				"size": "1×1",
+				"cost": "4G",
+				"level": "3（等级1–15）",
+				"bonus": "范围（格，估算） 1；对邻居的比率（%，估算） 地价 4, 舒适感 4；周边效果（估算） 舒适感 +2, 地价 +2",
+				"get": "完成任务开发新道路",
+				"request": "「开发新道路」（餐饮 10）：当城市级别村落以上、周：恰好5时出现"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 8 行（编号 7）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 BuildingRank.txt 第 3 行（编号 2）、AreaBonus.txt 第 63 行（编号 62）、AreaBonus.txt 第 2 行（编号 1）、Mission.txt 第 99 行（编号 2013）；A57 v1.5.0 · Mission.txt #2013"
+		},
+		{
+			"id": "facility-9",
+			"names": {
+				"zh-Hans": "人行道",
+				"zh-Hant": "步道",
+				"ja": "歩道",
+				"en": "Walkway"
+			},
+			"category": "地面和道路",
+			"description": {
+				"zh-Hans": "偶尔增加存款/ 周围的地价+5% 人气+1%"
+			},
+			"stats": {
+				"size": "1×1",
+				"cost": "6G",
+				"level": "4（等级1–20）",
+				"bonus": "范围（格，估算） 1；对邻居的比率（%，估算） 地价 5, 人气 1；周边效果（估算） 人气 +2, 地价 +1",
+				"get": "完成任务开发新道路",
+				"request": "「开发新道路」（餐饮 10）：当城市级别村落以上、周：恰好5时出现"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 9 行（编号 8）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 BuildingRank.txt 第 4 行（编号 3）、AreaBonus.txt 第 33 行（编号 32）、AreaBonus.txt 第 1 行（编号 0）、Mission.txt 第 99 行（编号 2013）；A57 v1.5.0 · Mission.txt #2013"
+		},
+		{
+			"id": "facility-10",
+			"names": {
+				"zh-Hans": "应季的地面",
+				"zh-Hant": "季節地面",
+				"ja": "季節の地面",
+				"en": "Seasonal Ground"
+			},
+			"description": {
+				"zh-Hans": "无法行走的地面"
+			},
+			"stats": {
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 10 行（编号 9）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-11",
+			"names": {
+				"zh-Hans": "沙地",
+				"zh-Hant": "沙質地面",
+				"ja": "砂の地面",
+				"en": "Sandy Ground"
+			},
+			"category": "地面和道路",
+			"description": {
+				"zh-Hans": "偶尔增加存款/ 周围的人气+1% 舒适感+2%"
+			},
+			"stats": {
+				"size": "1×1",
+				"cost": "2G",
+				"level": "2（等级1–10）",
+				"bonus": "范围（格，估算） 1；对邻居的比率（%，估算） 人气 1, 舒适感 2；周边效果（估算） 人气 +2, 舒适感 +1",
+				"get": "完成任务开发新道路",
+				"request": "「开发新道路」（餐饮 10）：当城市级别村落以上、周：恰好5时出现"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 11 行（编号 10）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 BuildingRank.txt 第 2 行（编号 1）、AreaBonus.txt 第 33 行（编号 32）、AreaBonus.txt 第 62 行（编号 61）、Mission.txt 第 99 行（编号 2013）；A57 v1.5.0 · Mission.txt #2013"
+		},
+		{
+			"id": "facility-12",
+			"names": {
+				"zh-Hans": "混凝土人行道",
+				"zh-Hant": "水泥路",
+				"ja": "コンクリ歩道",
+				"en": "Concrete Path"
+			},
+			"category": "地面和道路",
+			"description": {
+				"zh-Hans": "偶尔增加存款/ 周围的地价+6% 舒适感+6%"
+			},
+			"stats": {
+				"size": "1×1",
+				"cost": "8G",
+				"level": "5（等级1–25）",
+				"bonus": "范围（格，估算） 1；对邻居的比率（%，估算） 地价 6, 舒适感 6；周边效果（估算） 舒适感 +2, 地价 +2",
+				"get": "完成任务开发新道路（2014号）",
+				"request": "「开发新道路（2014号）」（服务 15）：当城市级别村庄以上、周：恰好5时出现"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 12 行（编号 11）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 BuildingRank.txt 第 5 行（编号 4）、AreaBonus.txt 第 63 行（编号 62）、AreaBonus.txt 第 2 行（编号 1）、Mission.txt 第 100 行（编号 2014）；A57 v1.5.0 · Mission.txt #2014"
+		},
+		{
+			"id": "facility-13",
+			"names": {
+				"zh-Hans": "沙滩道路",
+				"zh-Hant": "沙丘道路",
+				"ja": "砂浜通路",
+				"en": "Sandy Path"
+			},
+			"category": "地面和道路",
+			"description": {
+				"zh-Hans": "偶尔让人活力充沛/ 周围的人气+2% 舒适感+5%"
+			},
+			"stats": {
+				"size": "1×1",
+				"cost": "6G",
+				"level": "4（等级1–20）",
+				"bonus": "范围（格，估算） 1；对邻居的比率（%，估算） 人气 2, 舒适感 5；周边效果（估算） 舒适感 +2, 人气 +2",
+				"get": "完成任务开发新道路（2014号）",
+				"request": "「开发新道路（2014号）」（服务 15）：当城市级别村庄以上、周：恰好5时出现"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 13 行（编号 12）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 BuildingRank.txt 第 4 行（编号 3）、AreaBonus.txt 第 63 行（编号 62）、AreaBonus.txt 第 33 行（编号 32）、Mission.txt 第 100 行（编号 2014）；A57 v1.5.0 · Mission.txt #2014"
+		},
+		{
+			"id": "facility-14",
+			"names": {
+				"zh-Hans": "木纹道路",
+				"zh-Hant": "木紋道路",
+				"ja": "木目通路",
+				"en": "Wooden Path"
+			},
+			"category": "地面和道路",
+			"description": {
+				"zh-Hans": "偶尔让人活力充沛/ 周围的地价+6% 舒适感+6%"
+			},
+			"stats": {
+				"size": "1×1",
+				"cost": "8G",
+				"level": "5（等级1–25）",
+				"bonus": "范围（格，估算） 1；对邻居的比率（%，估算） 地价 6, 舒适感 6；周边效果（估算） 舒适感 +2, 地价 +2",
+				"get": "完成任务开发新道路（2014号）",
+				"request": "「开发新道路（2014号）」（服务 15）：当城市级别村庄以上、周：恰好5时出现"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 14 行（编号 13）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 BuildingRank.txt 第 5 行（编号 4）、AreaBonus.txt 第 63 行（编号 62）、AreaBonus.txt 第 2 行（编号 1）、Mission.txt 第 100 行（编号 2014）；A57 v1.5.0 · Mission.txt #2014"
+		},
+		{
+			"id": "facility-15",
+			"names": {
+				"zh-Hans": "红色人行道",
+				"zh-Hant": "紅色步道",
+				"ja": "赤い歩道",
+				"en": "Red Path"
+			},
+			"category": "地面和道路",
+			"description": {
+				"zh-Hans": "偶尔增加存款/ 周围的人气+2% 舒适感+6%"
+			},
+			"stats": {
+				"size": "1×1",
+				"cost": "8G",
+				"level": "5（等级1–25）",
+				"bonus": "范围（格，估算） 1；对邻居的比率（%，估算） 人气 2, 舒适感 6；周边效果（估算） 舒适感 +5, 人气 +2",
+				"get": "完成任务开发新道路（2015号）",
+				"request": "「开发新道路（2015号）」（娱乐 25）：当城市级别都市以上、周：恰好5时出现"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 15 行（编号 14）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 BuildingRank.txt 第 5 行（编号 4）、AreaBonus.txt 第 66 行（编号 65）、AreaBonus.txt 第 33 行（编号 32）、Mission.txt 第 101 行（编号 2015）；A57 v1.5.0 · Mission.txt #2015"
+		},
+		{
+			"id": "facility-16",
+			"names": {
+				"zh-Hans": "彩色人行道",
+				"zh-Hant": "層板人行道",
+				"ja": "パネル歩道",
+				"en": "Panel Path"
+			},
+			"category": "地面和道路",
+			"description": {
+				"zh-Hans": "加快行走速度/ 周围的地价+6% 舒适感+6%"
+			},
+			"stats": {
+				"size": "1×1",
+				"cost": "8G",
+				"level": "5（等级1–25）",
+				"bonus": "范围（格，估算） 1；对邻居的比率（%，估算） 地价 6, 舒适感 6；周边效果（估算） 舒适感 +5, 地价 +5",
+				"get": "完成任务开发新道路（2015号）",
+				"request": "「开发新道路（2015号）」（娱乐 25）：当城市级别都市以上、周：恰好5时出现"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 16 行（编号 15）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 BuildingRank.txt 第 5 行（编号 4）、AreaBonus.txt 第 66 行（编号 65）、AreaBonus.txt 第 5 行（编号 4）、Mission.txt 第 101 行（编号 2015）；A57 v1.5.0 · Mission.txt #2015"
+		},
+		{
+			"id": "facility-17",
+			"names": {
+				"zh-Hans": "方格人行道",
+				"zh-Hant": "格紋人行道",
+				"ja": "マス目歩道",
+				"en": "Square Walkway"
+			},
+			"category": "地面和道路",
+			"description": {
+				"zh-Hans": "加快行走速度/ 周围的人气+2% 舒适感+7%"
+			},
+			"stats": {
+				"size": "1×1",
+				"cost": "10G",
+				"level": "6（等级1–30）",
+				"bonus": "范围（格，估算） 1；对邻居的比率（%，估算） 人气 2, 舒适感 7；周边效果（估算） 舒适感 +5, 人气 +2",
+				"get": "完成任务开发新道路（2016号）",
+				"request": "「开发新道路（2016号）」（餐饮 50）：当城市级别偏僻小镇以上、周：恰好5时出现"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 17 行（编号 16）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 BuildingRank.txt 第 6 行（编号 5）、AreaBonus.txt 第 66 行（编号 65）、AreaBonus.txt 第 33 行（编号 32）、Mission.txt 第 102 行（编号 2016）；A57 v1.5.0 · Mission.txt #2016"
+		},
+		{
+			"id": "facility-18",
+			"names": {
+				"zh-Hans": "石子路",
+				"zh-Hant": "石板路",
+				"ja": "石畳",
+				"en": "Stone Paving"
+			},
+			"category": "地面和道路",
+			"description": {
+				"zh-Hans": "加快行走速度/ 周围的地价+6% 舒适感+6%"
+			},
+			"stats": {
+				"size": "1×1",
+				"cost": "8G",
+				"level": "5（等级1–25）",
+				"bonus": "范围（格，估算） 1；对邻居的比率（%，估算） 地价 6, 舒适感 6；周边效果（估算） 舒适感 +5, 地价 +5",
+				"get": "完成任务开发新道路（2016号）",
+				"request": "「开发新道路（2016号）」（餐饮 50）：当城市级别偏僻小镇以上、周：恰好5时出现"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 18 行（编号 17）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 BuildingRank.txt 第 5 行（编号 4）、AreaBonus.txt 第 66 行（编号 65）、AreaBonus.txt 第 5 行（编号 4）、Mission.txt 第 102 行（编号 2016）；A57 v1.5.0 · Mission.txt #2016"
+		},
+		{
+			"id": "facility-19",
+			"names": {
+				"zh-Hans": "冰面",
+				"zh-Hant": "冰凍地面",
+				"ja": "氷の地面",
+				"en": "Icy Ground"
+			},
+			"description": {
+				"zh-Hans": "无法行走的地面"
+			},
+			"stats": {
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 19 行（编号 18）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-20",
+			"names": {
+				"zh-Hans": "砖块人行道",
+				"zh-Hant": "方塊人行道",
+				"ja": "ブロック歩道",
+				"en": "Block Path"
+			},
+			"category": "地面和道路",
+			"description": {
+				"zh-Hans": "加快行走速度/ 周围的地价+7% 人气+1%"
+			},
+			"stats": {
+				"size": "1×1",
+				"cost": "10G",
+				"level": "6（等级1–30）",
+				"bonus": "范围（格，估算） 1；对邻居的比率（%，估算） 地价 7, 人气 1；周边效果（估算） 人气 +2, 地价 +2",
+				"get": "完成任务开发新道路（2017号）",
+				"request": "「开发新道路（2017号）」（服务 60）：当城市级别地方城市以上、周：恰好5时出现"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 20 行（编号 19）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 BuildingRank.txt 第 6 行（编号 5）、AreaBonus.txt 第 33 行（编号 32）、AreaBonus.txt 第 2 行（编号 1）、Mission.txt 第 103 行（编号 2017）；A57 v1.5.0 · Mission.txt #2017"
+		},
+		{
+			"id": "facility-21",
+			"names": {
+				"zh-Hans": "粗糙的地面",
+				"zh-Hant": "崎嶇地面",
+				"ja": "ごつごつ地面",
+				"en": "Rough Ground"
+			},
+			"category": "地面和道路",
+			"description": {
+				"zh-Hans": "偶尔增加存款/ 周围的地价+5% 舒适感+5%"
+			},
+			"stats": {
+				"size": "1×1",
+				"cost": "6G",
+				"level": "4（等级1–20）",
+				"bonus": "范围（格，估算） 1；对邻居的比率（%，估算） 地价 5, 舒适感 5；周边效果（估算） 舒适感 +2, 地价 +2",
+				"get": "完成任务开发新道路（2018号）",
+				"request": "「开发新道路（2018号）」（娱乐 20）：当城市级别小镇以上、周：恰好5时出现"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 21 行（编号 20）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 BuildingRank.txt 第 4 行（编号 3）、AreaBonus.txt 第 63 行（编号 62）、AreaBonus.txt 第 2 行（编号 1）、Mission.txt 第 104 行（编号 2018）；A57 v1.5.0 · Mission.txt #2018"
+		},
+		{
+			"id": "facility-22",
+			"names": {
+				"zh-Hans": "大理石",
+				"zh-Hant": "大理石",
+				"ja": "大理石",
+				"en": "Marble"
+			},
+			"category": "地面和道路",
+			"description": {
+				"zh-Hans": "偶尔增加存款/ 周围的地价+7% 人气+1%"
+			},
+			"stats": {
+				"size": "1×1",
+				"cost": "10G",
+				"level": "6（等级1–30）",
+				"bonus": "范围（格，估算） 1；对邻居的比率（%，估算） 地价 7, 人气 1；周边效果（估算） 人气 +2, 地价 +2",
+				"get": "完成任务开发新道路（2018号）",
+				"request": "「开发新道路（2018号）」（娱乐 20）：当城市级别小镇以上、周：恰好5时出现"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 22 行（编号 21）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 BuildingRank.txt 第 6 行（编号 5）、AreaBonus.txt 第 33 行（编号 32）、AreaBonus.txt 第 2 行（编号 1）、Mission.txt 第 104 行（编号 2018）；A57 v1.5.0 · Mission.txt #2018"
+		},
+		{
+			"id": "facility-23",
+			"names": {
+				"zh-Hans": "河",
+				"zh-Hant": "河川",
+				"ja": "川",
+				"en": "River"
+			},
+			"description": {
+				"zh-Hans": "无法行走的地面"
+			},
+			"stats": {
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 23 行（编号 22）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-24",
+			"names": {
+				"zh-Hans": "万年春季的草地",
+				"zh-Hant": "永春草地",
+				"ja": "万年春の草地",
+				"en": "Spring Grassland"
+			},
+			"description": {
+				"zh-Hans": "无法行走的地面"
+			},
+			"stats": {
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 24 行（编号 23）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-25",
+			"names": {
+				"zh-Hans": "空地",
+				"zh-Hant": "空地",
+				"ja": "空き地",
+				"en": "Empty Lot"
+			},
+			"description": {
+				"zh-Hans": "居民的舒适小屋"
+			},
+			"stats": {
+				"size": "3×3",
+				"cost": "10G，每建造一个增加10G，最高1,000G"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 25 行（编号 1000）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-26",
+			"names": {
+				"zh-Hans": "招租广告",
+				"zh-Hant": "招商",
+				"ja": "テナント募集",
+				"en": "Renewal Notice"
+			},
+			"description": {
+				"zh-Hans": "可能根据周围环境建成新的店铺"
+			},
+			"stats": {
+				"size": "2×2",
+				"cost": "100G，每建造一个增加50G，最高2,500G"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 69 行（编号 4000）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-27",
+			"names": {
+				"zh-Hans": "公园",
+				"zh-Hant": "公園",
+				"ja": "公園",
+				"en": "Park"
+			},
+			"description": {
+				"zh-Hans": "供附近居民增进感情的设施"
+			},
+			"stats": {
+				"size": "2×2",
+				"cost": "100G，每建造一个增加50G，最高2,500G",
+				"time": 120,
+				"bonus": "初始奖励 地价 +14, 人气 +14"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 70 行（编号 4001）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-28",
+			"names": {
+				"zh-Hans": "婚礼会场",
+				"zh-Hant": "婚禮場地",
+				"ja": "結婚式場",
+				"en": "Wedding Hall"
+			},
+			"description": {
+				"zh-Hans": "供居民举办婚礼的设施"
+			},
+			"stats": {
+				"size": "3×3",
+				"cost": "600G，每建造一个增加300G，最高15,000G",
+				"time": 160,
+				"bonus": "初始奖励 地价 +29, 人气 +29"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 158 行（编号 5004）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-29",
+			"names": {
+				"zh-Hans": "斜坡",
+				"zh-Hant": "坡道",
+				"ja": "坂",
+				"en": "Slope"
+			},
+			"category": "地面和道路",
+			"description": {
+				"zh-Hans": "可以连接道路的高低处"
+			},
+			"stats": {
+				"size": "1×1",
+				"cost": "10G，每建造一个增加5G，最高250G",
+				"bonus": "范围（格，估算） 2；对邻居的比率（%，估算） 地价 4, 舒适感 2；周边效果（估算） 舒适感 +2, 地价 +1",
+				"get": "完成任务城市扩张（554号）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 268 行（编号 9000）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 AreaBonus.txt 第 63 行（编号 62）、AreaBonus.txt 第 1 行（编号 0）、Mission.txt 第 17 行（编号 554）"
+		},
+		{
+			"id": "facility-30",
+			"names": {
+				"zh-Hans": "斜坡（9001号）",
+				"zh-Hant": "坡道（No. 9001）"
+			},
+			"category": "地面和道路",
+			"description": {
+				"zh-Hans": "可以连接道路的高低处"
+			},
+			"stats": {
+				"size": "1×1",
+				"cost": "10G，每建造一个增加5G，最高250G",
+				"bonus": "范围（格，估算） 2；对邻居的比率（%，估算） 地价 4, 舒适感 2；周边效果（估算） 舒适感 +1, 地价 +1",
+				"get": "当任务“城市扩张”已完成 和 地图为健康之都时；当任务“城市扩张”已完成 和 地图为晴朗之都时；当任务“城市扩张”已完成 和 地图为欢闹之都时"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 269 行（编号 9001）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 AreaBonus.txt 第 62 行（编号 61）、AreaBonus.txt 第 1 行（编号 0）、Event.txt 第 302 行（编号 375）、Event.txt 第 303 行（编号 376）、Event.txt 第 304 行（编号 377）"
+		},
+		{
+			"id": "facility-31",
+			"names": {
+				"zh-Hans": "斜坡（9002号）",
+				"zh-Hant": "坡道（No. 9002）"
+			},
+			"description": {
+				"zh-Hans": "可以连接道路的高低处"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 270 行（编号 9002）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-32",
+			"names": {
+				"zh-Hans": "斜坡（9003号）",
+				"zh-Hant": "坡道（No. 9003）"
+			},
+			"category": "地面和道路",
+			"description": {
+				"zh-Hans": "可以连接道路的高低处"
+			},
+			"stats": {
+				"size": "1×1",
+				"cost": "10G，每建造一个增加5G，最高250G",
+				"bonus": "范围（格，估算） 2；对邻居的比率（%，估算） 地价 4, 舒适感 2；周边效果（估算） 舒适感 +2, 地价 +2",
+				"get": "完成任务城市扩张（553号）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 271 行（编号 9003）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 AreaBonus.txt 第 63 行（编号 62）、AreaBonus.txt 第 2 行（编号 1）、Mission.txt 第 16 行（编号 553）"
+		},
+		{
+			"id": "facility-33",
+			"names": {
+				"zh-Hans": "斜坡（9004号）",
+				"zh-Hant": "坡道（No. 9004）"
+			},
+			"category": "地面和道路",
+			"description": {
+				"zh-Hans": "可以连接道路的高低处"
+			},
+			"stats": {
+				"size": "1×1",
+				"cost": "10G，每建造一个增加5G，最高250G",
+				"bonus": "范围（格，估算） 2；对邻居的比率（%，估算） 地价 4, 人气 1；周边效果（估算） 人气 +2, 地价 +1",
+				"get": "完成任务城市扩张（552号）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 272 行（编号 9004）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 AreaBonus.txt 第 33 行（编号 32）、AreaBonus.txt 第 1 行（编号 0）、Mission.txt 第 15 行（编号 552）"
+		},
+		{
+			"id": "facility-34",
+			"names": {
+				"zh-Hans": "斜坡（9005号）",
+				"zh-Hant": "坡道（No. 9005）"
+			},
+			"category": "地面和道路",
+			"description": {
+				"zh-Hans": "可以连接道路的高低处"
+			},
+			"stats": {
+				"size": "1×1",
+				"cost": "10G，每建造一个增加5G，最高250G",
+				"bonus": "范围（格，估算） 2；对邻居的比率（%，估算） 地价 1, 人气 1, 舒适感 1；周边效果（估算） 人气 +2, 舒适感 +1",
+				"get": "完成任务城市扩张（555号）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 273 行（编号 9005）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 AreaBonus.txt 第 33 行（编号 32）、AreaBonus.txt 第 62 行（编号 61）、Mission.txt 第 18 行（编号 555）"
+		},
+		{
+			"id": "facility-35",
+			"names": {
+				"zh-Hans": "斜坡（9006号）",
+				"zh-Hant": "坡道（No. 9006）"
+			},
+			"category": "地面和道路",
+			"description": {
+				"zh-Hans": "可以连接道路的高低处"
+			},
+			"stats": {
+				"size": "1×1",
+				"cost": "10G，每建造一个增加5G，最高250G",
+				"bonus": "范围（格，估算） 2；对邻居的比率（%，估算） 地价 1, 人气 1, 舒适感 2；周边效果（估算） 舒适感 +2, 人气 +2",
+				"get": "完成任务城市扩张（551号）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 274 行（编号 9006）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 AreaBonus.txt 第 63 行（编号 62）、AreaBonus.txt 第 33 行（编号 32）、Mission.txt 第 14 行（编号 551）"
+		},
+		{
+			"id": "facility-36",
+			"names": {
+				"zh-Hans": "复古的民宅",
+				"zh-Hant": "老舊民房",
+				"ja": "古めの民家",
+				"en": "Old House"
+			},
+			"description": {
+				"zh-Hans": "居民的舒适小屋"
+			},
+			"stats": {
+				"size": "3×3",
+				"time": 60
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 26 行（编号 1001）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-37",
+			"names": {
+				"zh-Hans": "绿色屋顶的住宅",
+				"zh-Hant": "綠色屋頂房屋",
+				"ja": "緑屋根の家",
+				"en": "Green-Roofed House"
+			},
+			"description": {
+				"zh-Hans": "居民的舒适小屋"
+			},
+			"stats": {
+				"size": "3×3",
+				"time": 60
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 27 行（编号 1002）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-38",
+			"names": {
+				"zh-Hans": "橙色屋顶的住宅",
+				"zh-Hant": "橘色屋頂房屋",
+				"ja": "オレンジ屋根の家",
+				"en": "Orange-Roofed House"
+			},
+			"description": {
+				"zh-Hans": "居民的舒适小屋"
+			},
+			"stats": {
+				"size": "3×3",
+				"time": 60
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 28 行（编号 1003）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-39",
+			"names": {
+				"zh-Hans": "蓝色屋顶的住宅",
+				"zh-Hant": "藍色屋頂房屋",
+				"ja": "青色屋根の家",
+				"en": "Blue-Roofed House"
+			},
+			"description": {
+				"zh-Hans": "居民的舒适小屋"
+			},
+			"stats": {
+				"size": "3×3",
+				"time": 60
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 29 行（编号 1004）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-40",
+			"names": {
+				"zh-Hans": "三层式住宅",
+				"zh-Hant": "三層樓住宅",
+				"ja": "3階建て住宅",
+				"en": "3-Story House"
+			},
+			"description": {
+				"zh-Hans": "居民的舒适小屋"
+			},
+			"stats": {
+				"size": "3×3",
+				"time": 60
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 30 行（编号 1005）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-41",
+			"names": {
+				"zh-Hans": "红色独栋别墅",
+				"zh-Hant": "紅色獨棟房屋",
+				"ja": "赤の一軒家",
+				"en": "Red Brick House"
+			},
+			"description": {
+				"zh-Hans": "居民的舒适小屋"
+			},
+			"stats": {
+				"size": "3×3",
+				"time": 60
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 31 行（编号 1006）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-42",
+			"names": {
+				"zh-Hans": "春意公馆",
+				"zh-Hant": "春季宅邸",
+				"ja": "春の邸宅",
+				"en": "Spring Manor"
+			},
+			"description": {
+				"zh-Hans": "居民的舒适小屋"
+			},
+			"stats": {
+				"size": "3×3",
+				"time": 60
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 32 行（编号 1007）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-43",
+			"names": {
+				"zh-Hans": "夏意公馆",
+				"zh-Hant": "夏季宅邸",
+				"ja": "夏の邸宅",
+				"en": "Summer Manor"
+			},
+			"description": {
+				"zh-Hans": "居民的舒适小屋"
+			},
+			"stats": {
+				"size": "3×3",
+				"time": 60
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 33 行（编号 1008）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-44",
+			"names": {
+				"zh-Hans": "秋意公馆",
+				"zh-Hant": "秋季宅邸",
+				"ja": "秋の邸宅",
+				"en": "Fall Manor"
+			},
+			"description": {
+				"zh-Hans": "居民的舒适小屋"
+			},
+			"stats": {
+				"size": "3×3",
+				"time": 60
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 34 行（编号 1009）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-45",
+			"names": {
+				"zh-Hans": "冬意公馆",
+				"zh-Hant": "冬季宅邸",
+				"ja": "冬の邸宅",
+				"en": "Winter Manor"
+			},
+			"description": {
+				"zh-Hans": "居民的舒适小屋"
+			},
+			"stats": {
+				"size": "3×3",
+				"time": 60
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 35 行（编号 1010）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-46",
+			"names": {
+				"zh-Hans": "城堡风住宅",
+				"zh-Hant": "城堡房屋",
+				"ja": "城な家",
+				"en": "Castle House"
+			},
+			"description": {
+				"zh-Hans": "居民的舒适小屋"
+			},
+			"stats": {
+				"size": "3×3",
+				"time": 60
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 36 行（编号 1011）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-47",
+			"names": {
+				"zh-Hans": "金字塔风住宅",
+				"zh-Hant": "金字塔房屋",
+				"ja": "ピラミッドな家",
+				"en": "Pyramid House"
+			},
+			"description": {
+				"zh-Hans": "居民的舒适小屋"
+			},
+			"stats": {
+				"size": "3×3",
+				"time": 60
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 37 行（编号 1012）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-48",
+			"names": {
+				"zh-Hans": "开罗之家",
+				"zh-Hant": "Kairo專賣店",
+				"ja": "カイロハウス",
+				"en": "Kairo House"
+			},
+			"description": {
+				"zh-Hans": "居民的舒适小屋"
+			},
+			"stats": {
+				"size": "3×3",
+				"time": 60
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 38 行（编号 1013）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-49",
+			"names": {
+				"zh-Hans": "预计不使用",
+				"zh-Hant": "預定不使用",
+				"ja": "未使用予定",
+				"en": "Unused (TBC)"
+			},
+			"description": {
+				"zh-Hans": "居民的舒适小屋"
+			},
+			"stats": {
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 39 行（编号 3000）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-50",
+			"names": {
+				"zh-Hans": "长椅",
+				"zh-Hant": "長椅",
+				"ja": "ベンチ",
+				"en": "Bench"
+			},
+			"description": {
+				"zh-Hans": "满足居民日常需求的设施"
+			},
+			"stats": {
+				"size": "1×1",
+				"cost": "100G，每建造一个增加50G，最高2,500G",
+				"time": 80,
+				"bonus": "初始奖励 地价 +12, 人气 +12"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 40 行（编号 3001）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-51",
+			"names": {
+				"zh-Hans": "遮阳沙滩椅",
+				"zh-Hant": "陽傘椅子",
+				"ja": "パラソル椅子",
+				"en": "Parasol Chair"
+			},
+			"description": {
+				"zh-Hans": "满足居民日常需求的设施"
+			},
+			"stats": {
+				"size": "1×1",
+				"cost": "600G，每建造一个增加300G，最高15,000G",
+				"time": 80,
+				"bonus": "初始奖励 地价 +16, 人气 +16"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 41 行（编号 3002）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-52",
+			"names": {
+				"zh-Hans": "公共洗手间",
+				"zh-Hant": "公共廁所",
+				"ja": "公衆トイレ",
+				"en": "Restrooms"
+			},
+			"description": {
+				"zh-Hans": "满足居民日常需求的设施"
+			},
+			"stats": {
+				"size": "1×1",
+				"cost": "300G，每建造一个增加150G，最高7,500G",
+				"time": 80,
+				"bonus": "初始奖励 地价 +14, 人气 +14"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 42 行（编号 3003）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-53",
+			"names": {
+				"zh-Hans": "吊床",
+				"zh-Hant": "吊床",
+				"ja": "ハンモック",
+				"en": "Hammock"
+			},
+			"description": {
+				"zh-Hans": "满足居民日常需求的设施"
+			},
+			"stats": {
+				"size": "1×1",
+				"cost": "300G，每建造一个增加150G，最高7,500G",
+				"time": 80,
+				"bonus": "初始奖励 地价 +14, 人气 +14"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 43 行（编号 3004）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-54",
+			"names": {
+				"zh-Hans": "日式长椅",
+				"zh-Hant": "和風長椅",
+				"ja": "和ベンチ",
+				"en": "Eastern Bench"
+			},
+			"description": {
+				"zh-Hans": "满足居民日常需求的设施"
+			},
+			"stats": {
+				"size": "1×1",
+				"cost": "300G，每建造一个增加150G，最高7,500G",
+				"time": 80,
+				"bonus": "初始奖励 地价 +14, 人气 +14"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 44 行（编号 3005）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-55",
+			"names": {
+				"zh-Hans": "凉亭",
+				"zh-Hant": "和式涼亭",
+				"ja": "あずまや",
+				"en": "Shelter"
+			},
+			"description": {
+				"zh-Hans": "满足居民日常需求的设施"
+			},
+			"stats": {
+				"size": "1×1",
+				"cost": "1,000G，每建造一个增加500G，最高25,000G",
+				"time": 80,
+				"bonus": "初始奖励 地价 +18, 人气 +18"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 45 行（编号 3006）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-56",
+			"names": {
+				"zh-Hans": "欧式凉亭",
+				"zh-Hant": "西式涼亭",
+				"ja": "ガゼボ",
+				"en": "Gazebo"
+			},
+			"description": {
+				"zh-Hans": "满足居民日常需求的设施"
+			},
+			"stats": {
+				"size": "1×1",
+				"cost": "1,000G，每建造一个增加500G，最高25,000G",
+				"time": 80,
+				"bonus": "初始奖励 地价 +18, 人气 +18"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 46 行（编号 3007）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-57",
+			"names": {
+				"zh-Hans": "饮水处",
+				"zh-Hant": "飲水台",
+				"ja": "水飲み場",
+				"en": "Water Fountain"
+			},
+			"description": {
+				"zh-Hans": "满足居民日常需求的设施"
+			},
+			"stats": {
+				"size": "1×1",
+				"cost": "100G，每建造一个增加50G，最高2,500G",
+				"time": 80,
+				"bonus": "初始奖励 地价 +12, 人气 +12"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 47 行（编号 3008）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-58",
+			"names": {
+				"zh-Hans": "烧烤架",
+				"zh-Hant": "烤肉台",
+				"ja": "BBQ台",
+				"en": "BBQ Grill"
+			},
+			"description": {
+				"zh-Hans": "供居民使用的设施"
+			},
+			"stats": {
+				"size": "1×1",
+				"cost": "300G，每建造一个增加150G，最高7,500G",
+				"time": 80,
+				"bonus": "初始奖励 地价 +14, 人气 +14"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 48 行（编号 3009）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-59",
+			"names": {
+				"zh-Hans": "自动售货机",
+				"zh-Hant": "自動販賣機",
+				"ja": "自販機",
+				"en": "Vending Machine"
+			},
+			"description": {
+				"zh-Hans": "供居民使用的设施"
+			},
+			"stats": {
+				"size": "1×1",
+				"cost": "600G，每建造一个增加300G，最高15,000G",
+				"time": 80,
+				"bonus": "初始奖励 地价 +16, 人气 +16"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 49 行（编号 3010）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-60",
+			"names": {
+				"zh-Hans": "糖果机",
+				"zh-Hant": "糖果販賣機",
+				"ja": "キャンディマシン",
+				"en": "Candy Machine"
+			},
+			"description": {
+				"zh-Hans": "供居民使用的设施"
+			},
+			"stats": {
+				"size": "1×1",
+				"cost": "600G，每建造一个增加300G，最高15,000G",
+				"time": 80,
+				"bonus": "初始奖励 地价 +16, 人气 +16"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 50 行（编号 3011）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-61",
+			"names": {
+				"zh-Hans": "爆米花车",
+				"zh-Hant": "爆米花販售處",
+				"ja": "ポップコーン売場",
+				"en": "Popcorn Stand"
+			},
+			"description": {
+				"zh-Hans": "供居民使用的设施"
+			},
+			"stats": {
+				"size": "1×1",
+				"cost": "600G，每建造一个增加300G，最高15,000G",
+				"time": 80,
+				"bonus": "初始奖励 地价 +16, 人气 +16"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 51 行（编号 3012）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-62",
+			"names": {
+				"zh-Hans": "冰淇淋车",
+				"zh-Hant": "冰品店",
+				"ja": "アイス売り",
+				"en": "Ice Cream Stand"
+			},
+			"description": {
+				"zh-Hans": "供居民使用的设施"
+			},
+			"stats": {
+				"size": "1×1",
+				"cost": "1,000G，每建造一个增加500G，最高25,000G",
+				"time": 80,
+				"bonus": "初始奖励 地价 +18, 人气 +18"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 52 行（编号 3013）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-63",
+			"names": {
+				"zh-Hans": "公用电话",
+				"zh-Hant": "公共電話",
+				"ja": "公衆電話",
+				"en": "Payphone"
+			},
+			"description": {
+				"zh-Hans": "满足居民日常需求的设施"
+			},
+			"stats": {
+				"size": "1×1",
+				"cost": "100G，每建造一个增加50G，最高2,500G",
+				"time": 80,
+				"bonus": "初始奖励 地价 +12, 人气 +12"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 53 行（编号 3014）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-64",
+			"names": {
+				"zh-Hans": "垃圾箱",
+				"zh-Hant": "垃圾桶",
+				"ja": "ゴミ箱",
+				"en": "Trash Can"
+			},
+			"description": {
+				"zh-Hans": "满足居民日常需求的设施"
+			},
+			"stats": {
+				"size": "1×1",
+				"cost": "100G，每建造一个增加50G，最高2,500G",
+				"time": 80,
+				"bonus": "初始奖励 地价 +12, 人气 +12"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 54 行（编号 3015）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-65",
+			"names": {
+				"zh-Hans": "邮筒",
+				"zh-Hant": "郵箱",
+				"ja": "ポスト",
+				"en": "Mail Box"
+			},
+			"description": {
+				"zh-Hans": "满足居民日常需求的设施"
+			},
+			"stats": {
+				"size": "1×1",
+				"cost": "300G，每建造一个增加150G，最高7,500G",
+				"time": 80,
+				"bonus": "初始奖励 地价 +14, 人气 +14"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 55 行（编号 3016）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-66",
+			"names": {
+				"zh-Hans": "扭蛋机",
+				"zh-Hant": "轉蛋機",
+				"ja": "カプセルマシーン",
+				"en": "Capsule Machine"
+			},
+			"description": {
+				"zh-Hans": "满足居民日常需求的设施"
+			},
+			"stats": {
+				"size": "1×1",
+				"cost": "300G，每建造一个增加150G，最高7,500G",
+				"time": 80,
+				"bonus": "初始奖励 地价 +14, 人气 +14"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 56 行（编号 3017）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-67",
+			"names": {
+				"zh-Hans": "服务中心",
+				"zh-Hant": "服務台",
+				"ja": "案内所",
+				"en": "Info Center"
+			},
+			"description": {
+				"zh-Hans": "满足居民日常需求的设施"
+			},
+			"stats": {
+				"size": "1×1",
+				"cost": "600G，每建造一个增加300G，最高15,000G",
+				"time": 80,
+				"bonus": "初始奖励 地价 +16, 人气 +16"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 57 行（编号 3018）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-68",
+			"names": {
+				"zh-Hans": "地图公告栏",
+				"zh-Hant": "地圖布告欄",
+				"ja": "掲示板地図",
+				"en": "Message Board"
+			},
+			"description": {
+				"zh-Hans": "满足居民日常需求的设施"
+			},
+			"stats": {
+				"size": "1×1",
+				"cost": "600G，每建造一个增加300G，最高15,000G",
+				"time": 80,
+				"bonus": "初始奖励 地价 +16, 人气 +16"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 58 行（编号 3019）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-69",
+			"names": {
+				"zh-Hans": "秋千",
+				"zh-Hant": "鞦韆",
+				"ja": "ブランコ",
+				"en": "Swing"
+			},
+			"description": {
+				"zh-Hans": "满足居民日常需求的设施"
+			},
+			"stats": {
+				"size": "1×1",
+				"cost": "1,000G，每建造一个增加500G，最高25,000G",
+				"time": 80,
+				"bonus": "初始奖励 地价 +18, 人气 +18"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 59 行（编号 3020）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-70",
+			"names": {
+				"zh-Hans": "蘑菇屋",
+				"zh-Hant": "香菇房屋",
+				"ja": "キノコハウス",
+				"en": "Mushroom House"
+			},
+			"description": {
+				"zh-Hans": "满足居民日常需求的设施"
+			},
+			"stats": {
+				"size": "1×1",
+				"cost": "600G，每建造一个增加300G，最高15,000G",
+				"time": 80,
+				"bonus": "初始奖励 地价 +16, 人气 +16"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 60 行（编号 3021）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-71",
+			"names": {
+				"zh-Hans": "冰屋",
+				"zh-Hant": "雪屋",
+				"ja": "かまくら",
+				"en": "Igloo"
+			},
+			"description": {
+				"zh-Hans": "满足居民日常需求的设施"
+			},
+			"stats": {
+				"size": "1×1",
+				"cost": "600G，每建造一个增加300G，最高15,000G",
+				"time": 80,
+				"bonus": "初始奖励 地价 +16, 人气 +16"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 61 行（编号 3022）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-72",
+			"names": {
+				"zh-Hans": "点心小屋",
+				"zh-Hant": "糖果屋",
+				"ja": "お菓子の家",
+				"en": "Gingerbread House"
+			},
+			"description": {
+				"zh-Hans": "满足居民日常需求的设施"
+			},
+			"stats": {
+				"size": "1×1",
+				"cost": "1,000G，每建造一个增加500G，最高25,000G",
+				"time": 80,
+				"bonus": "初始奖励 地价 +18, 人气 +18"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 62 行（编号 3023）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-73",
+			"names": {
+				"zh-Hans": "沙子城堡",
+				"zh-Hant": "沙堡",
+				"ja": "砂の城",
+				"en": "Sand Castle"
+			},
+			"description": {
+				"zh-Hans": "满足居民日常需求的设施"
+			},
+			"stats": {
+				"size": "1×1",
+				"cost": "1,000G，每建造一个增加500G，最高25,000G",
+				"time": 80,
+				"bonus": "初始奖励 地价 +18, 人气 +18"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 63 行（编号 3024）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-74",
+			"names": {
+				"zh-Hans": "冰雕城堡",
+				"zh-Hant": "冰之城",
+				"ja": "氷の城",
+				"en": "Ice Castle"
+			},
+			"description": {
+				"zh-Hans": "满足居民日常需求的设施"
+			},
+			"stats": {
+				"size": "1×1",
+				"cost": "1,000G，每建造一个增加500G，最高25,000G",
+				"time": 80,
+				"bonus": "初始奖励 地价 +18, 人气 +18"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 64 行（编号 3025）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-75",
+			"names": {
+				"zh-Hans": "红色的桥",
+				"zh-Hant": "紅橋",
+				"ja": "赤い橋",
+				"en": "Red Bridge"
+			},
+			"description": {
+				"zh-Hans": "满足居民日常需求的设施"
+			},
+			"stats": {
+				"size": "1×1",
+				"cost": "1,000G，每建造一个增加500G，最高25,000G",
+				"time": 80,
+				"bonus": "初始奖励 地价 +18, 人气 +18"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 65 行（编号 3026）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-76",
+			"names": {
+				"zh-Hans": "幽灵的坟墓",
+				"zh-Hant": "幽靈墓地",
+				"ja": "幽霊の墓",
+				"en": "Ghost Grave"
+			},
+			"description": {
+				"zh-Hans": "满足居民日常需求的设施"
+			},
+			"stats": {
+				"size": "1×1",
+				"cost": "1,000G，每建造一个增加500G，最高25,000G",
+				"time": 80,
+				"bonus": "初始奖励 地价 +18, 人气 +18"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 66 行（编号 3027）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-77",
+			"names": {
+				"zh-Hans": "高塔",
+				"zh-Hant": "高塔",
+				"ja": "タワー",
+				"en": "Tower"
+			},
+			"description": {
+				"zh-Hans": "满足居民日常需求的设施"
+			},
+			"stats": {
+				"size": "1×1",
+				"cost": "1,500G，每建造一个增加750G，最高37,500G",
+				"time": 80,
+				"bonus": "初始奖励 地价 +21, 人气 +21"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 67 行（编号 3028）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-78",
+			"names": {
+				"zh-Hans": "钟塔",
+				"zh-Hant": "鐘樓",
+				"ja": "時計塔",
+				"en": "Clock Tower"
+			},
+			"description": {
+				"zh-Hans": "满足居民日常需求的设施"
+			},
+			"stats": {
+				"size": "1×1",
+				"cost": "1,500G，每建造一个增加750G，最高37,500G",
+				"time": 80,
+				"bonus": "初始奖励 地价 +21, 人气 +21"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 68 行（编号 3029）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-79",
+			"names": {
+				"zh-Hans": "游船公园",
+				"zh-Hant": "小船公園",
+				"ja": "ボート公園",
+				"en": "Boat Park"
+			},
+			"description": {
+				"zh-Hans": "供附近居民增进感情的设施"
+			},
+			"stats": {
+				"size": "2×2",
+				"cost": "300G，每建造一个增加150G，最高7,500G",
+				"time": 120,
+				"bonus": "初始奖励 地价 +18, 人气 +18"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 71 行（编号 4002）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-80",
+			"names": {
+				"zh-Hans": "农田",
+				"zh-Hant": "田地",
+				"ja": "畑",
+				"en": "Field"
+			},
+			"description": {
+				"zh-Hans": "满足居民日常需求的设施"
+			},
+			"stats": {
+				"size": "2×2",
+				"cost": "100G，每建造一个增加50G，最高2,500G",
+				"time": 120,
+				"bonus": "初始奖励 地价 +14, 人气 +14"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 72 行（编号 4003）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-81",
+			"names": {
+				"zh-Hans": "植树园",
+				"zh-Hant": "植樹場",
+				"ja": "植林場",
+				"en": "Plant Nursery"
+			},
+			"description": {
+				"zh-Hans": "播种后可以发现自然的设施"
+			},
+			"stats": {
+				"size": "2×2",
+				"cost": "600G，每建造一个增加300G，最高15,000G",
+				"time": 120,
+				"bonus": "初始奖励 地价 +23, 人气 +23"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 73 行（编号 4004）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-82",
+			"names": {
+				"zh-Hans": "酒店",
+				"zh-Hant": "旅館",
+				"ja": "ホテル",
+				"en": "Hotel"
+			},
+			"description": {
+				"zh-Hans": "满足居民日常需求的设施"
+			},
+			"stats": {
+				"size": "2×2",
+				"cost": "300G，每建造一个增加150G，最高7,500G",
+				"time": 120,
+				"bonus": "初始奖励 地价 +18, 人气 +18"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 74 行（编号 4005）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-83",
+			"names": {
+				"zh-Hans": "海边小店",
+				"zh-Hant": "海邊餐館",
+				"ja": "海の家",
+				"en": "Beach Hut"
+			},
+			"description": {
+				"zh-Hans": "满足居民日常需求的设施"
+			},
+			"stats": {
+				"size": "2×2",
+				"cost": "300G，每建造一个增加150G，最高7,500G",
+				"time": 120,
+				"bonus": "初始奖励 地价 +18, 人气 +18"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 75 行（编号 4006）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-84",
+			"names": {
+				"zh-Hans": "理发店",
+				"zh-Hant": "美容院",
+				"ja": "美容院",
+				"en": "Beauty Salon"
+			},
+			"description": {
+				"zh-Hans": "满足居民日常需求的设施"
+			},
+			"stats": {
+				"size": "2×2",
+				"cost": "300G，每建造一个增加150G，最高7,500G",
+				"time": 120,
+				"bonus": "初始奖励 地价 +18, 人气 +18"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 76 行（编号 4007）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-85",
+			"names": {
+				"zh-Hans": "澡堂",
+				"zh-Hant": "澡堂",
+				"ja": "銭湯",
+				"en": "Bathhouse"
+			},
+			"description": {
+				"zh-Hans": "满足居民日常需求的设施"
+			},
+			"stats": {
+				"size": "2×2",
+				"cost": "300G，每建造一个增加150G，最高7,500G",
+				"time": 120,
+				"bonus": "初始奖励 地价 +18, 人气 +18"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 77 行（编号 4008）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-86",
+			"names": {
+				"zh-Hans": "美容院",
+				"zh-Hant": "美體館",
+				"ja": "エステ",
+				"en": "Spa"
+			},
+			"description": {
+				"zh-Hans": "满足居民日常需求的设施"
+			},
+			"stats": {
+				"size": "2×2",
+				"cost": "300G，每建造一个增加150G，最高7,500G",
+				"time": 120,
+				"bonus": "初始奖励 地价 +18, 人气 +18"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 78 行（编号 4009）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-87",
+			"names": {
+				"zh-Hans": "诊所",
+				"zh-Hant": "診所",
+				"ja": "診療所",
+				"en": "Clinic"
+			},
+			"description": {
+				"zh-Hans": "为居民看病的设施"
+			},
+			"stats": {
+				"size": "2×2",
+				"cost": "300G，每建造一个增加150G，最高7,500G",
+				"time": 120,
+				"bonus": "初始奖励 地价 +18, 人气 +18"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 79 行（编号 4010）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-88",
+			"names": {
+				"zh-Hans": "药店",
+				"zh-Hant": "藥局",
+				"ja": "薬屋",
+				"en": "Pharmacy"
+			},
+			"description": {
+				"zh-Hans": "满足居民日常需求的设施"
+			},
+			"stats": {
+				"size": "2×2",
+				"cost": "300G，每建造一个增加150G，最高7,500G",
+				"time": 120,
+				"bonus": "初始奖励 地价 +18, 人气 +18"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 80 行（编号 4011）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-89",
+			"names": {
+				"zh-Hans": "糕团店",
+				"zh-Hant": "糰子店",
+				"ja": "団子屋",
+				"en": "Lollipop Store"
+			},
+			"description": {
+				"zh-Hans": "满足居民日常需求的设施"
+			},
+			"stats": {
+				"size": "2×2",
+				"cost": "100G，每建造一个增加50G，最高2,500G",
+				"time": 120,
+				"bonus": "初始奖励 地价 +14, 人气 +14"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 81 行（编号 4012）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-90",
+			"names": {
+				"zh-Hans": "蔬菜店",
+				"zh-Hant": "蔬果店",
+				"ja": "八百屋",
+				"en": "Produce Stand"
+			},
+			"description": {
+				"zh-Hans": "满足居民日常需求的设施"
+			},
+			"stats": {
+				"size": "2×2",
+				"cost": "100G，每建造一个增加50G，最高2,500G",
+				"time": 120,
+				"bonus": "初始奖励 地价 +14, 人气 +14"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 82 行（编号 4013）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-91",
+			"names": {
+				"zh-Hans": "零食店",
+				"zh-Hant": "點心店",
+				"ja": "駄菓子店",
+				"en": "Candy Store"
+			},
+			"description": {
+				"zh-Hans": "满足居民日常需求的设施"
+			},
+			"stats": {
+				"size": "2×2",
+				"cost": "300G，每建造一个增加150G，最高7,500G",
+				"time": 120,
+				"bonus": "初始奖励 地价 +18, 人气 +18"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 83 行（编号 4014）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-92",
+			"names": {
+				"zh-Hans": "水产店",
+				"zh-Hant": "魚店",
+				"ja": "魚屋",
+				"en": "Fish Market"
+			},
+			"description": {
+				"zh-Hans": "满足居民日常需求的设施"
+			},
+			"stats": {
+				"size": "2×2",
+				"cost": "300G，每建造一个增加150G，最高7,500G",
+				"time": 120,
+				"bonus": "初始奖励 地价 +18, 人气 +18"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 84 行（编号 4015）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-93",
+			"names": {
+				"zh-Hans": "拉面店",
+				"zh-Hant": "拉麵店",
+				"ja": "ラーメン屋",
+				"en": "Ramen Bar"
+			},
+			"description": {
+				"zh-Hans": "满足居民日常需求的设施"
+			},
+			"stats": {
+				"size": "2×2",
+				"cost": "600G，每建造一个增加300G，最高15,000G",
+				"time": 120,
+				"bonus": "初始奖励 地价 +23, 人气 +23"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 85 行（编号 4016）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-94",
+			"names": {
+				"zh-Hans": "汉堡店",
+				"zh-Hant": "漢堡店"
+			},
+			"description": {
+				"zh-Hans": "满足居民日常需求的设施"
+			},
+			"stats": {
+				"size": "2×2",
+				"cost": "600G，每建造一个增加300G，最高15,000G",
+				"time": 120,
+				"bonus": "初始奖励 地价 +23, 人气 +23"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 86 行（编号 4017）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-95",
+			"names": {
+				"zh-Hans": "面包店",
+				"zh-Hant": "麵包店"
+			},
+			"description": {
+				"zh-Hans": "满足居民日常需求的设施"
+			},
+			"stats": {
+				"size": "2×2",
+				"cost": "600G，每建造一个增加300G，最高15,000G",
+				"time": 120,
+				"bonus": "初始奖励 地价 +23, 人气 +23"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 87 行（编号 4018）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-96",
+			"names": {
+				"zh-Hans": "便利店",
+				"zh-Hant": "超商"
+			},
+			"description": {
+				"zh-Hans": "满足居民日常需求的设施"
+			},
+			"stats": {
+				"size": "2×2",
+				"cost": "1,000G，每建造一个增加500G，最高25,000G",
+				"time": 120,
+				"bonus": "初始奖励 地价 +27, 人气 +27"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 88 行（编号 4019）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-97",
+			"names": {
+				"zh-Hans": "可丽饼店",
+				"zh-Hant": "可麗餅店",
+				"ja": "クレープ屋",
+				"en": "Creperie"
+			},
+			"description": {
+				"zh-Hans": "满足居民日常需求的设施"
+			},
+			"stats": {
+				"size": "2×2",
+				"cost": "1,000G，每建造一个增加500G，最高25,000G",
+				"time": 120,
+				"bonus": "初始奖励 地价 +27, 人气 +27"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 89 行（编号 4020）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-98",
+			"names": {
+				"zh-Hans": "餐厅",
+				"zh-Hant": "餐館",
+				"ja": "レストラン",
+				"en": "Restaurant"
+			},
+			"description": {
+				"zh-Hans": "满足居民日常需求的设施"
+			},
+			"stats": {
+				"size": "2×2",
+				"cost": "1,000G，每建造一个增加500G，最高25,000G",
+				"time": 120,
+				"bonus": "初始奖励 地价 +27, 人气 +27"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 90 行（编号 4021）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-99",
+			"names": {
+				"zh-Hans": "蛋糕店",
+				"zh-Hant": "蛋糕店",
+				"ja": "ケーキ屋",
+				"en": "Cake Store"
+			},
+			"description": {
+				"zh-Hans": "满足居民日常需求的设施"
+			},
+			"stats": {
+				"size": "2×2",
+				"cost": "1,000G，每建造一个增加500G，最高25,000G",
+				"time": 120,
+				"bonus": "初始奖励 地价 +27, 人气 +27"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 91 行（编号 4022）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-100",
+			"names": {
+				"zh-Hans": "便当店",
+				"zh-Hant": "便當店",
+				"ja": "お弁当屋",
+				"en": "Boxed Lunch Seller"
+			},
+			"description": {
+				"zh-Hans": "满足居民日常需求的设施"
+			},
+			"stats": {
+				"size": "2×2",
+				"cost": "1,000G，每建造一个增加500G，最高25,000G",
+				"time": 120,
+				"bonus": "初始奖励 地价 +27, 人气 +27"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 92 行（编号 4023）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-101",
+			"names": {
+				"zh-Hans": "牛肉盖饭店",
+				"zh-Hant": "牛肉飯店",
+				"ja": "牛丼屋",
+				"en": "Beef Bowl Shop"
+			},
+			"description": {
+				"zh-Hans": "满足居民日常需求的设施"
+			},
+			"stats": {
+				"size": "2×2",
+				"cost": "1,000G，每建造一个增加500G，最高25,000G",
+				"time": 120,
+				"bonus": "初始奖励 地价 +27, 人气 +27"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 93 行（编号 4024）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-102",
+			"names": {
+				"zh-Hans": "寿司店",
+				"zh-Hant": "壽司店",
+				"ja": "すし屋",
+				"en": "Sushi Bar"
+			},
+			"description": {
+				"zh-Hans": "满足居民日常需求的设施"
+			},
+			"stats": {
+				"size": "2×2",
+				"cost": "1,500G，每建造一个增加750G，最高37,500G",
+				"time": 120,
+				"bonus": "初始奖励 地价 +32, 人气 +32"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 94 行（编号 4025）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-103",
+			"names": {
+				"zh-Hans": "超市",
+				"zh-Hant": "超級市場"
+			},
+			"description": {
+				"zh-Hans": "满足居民日常需求的设施"
+			},
+			"stats": {
+				"size": "2×2",
+				"cost": "1,500G，每建造一个增加750G，最高37,500G",
+				"time": 120,
+				"bonus": "初始奖励 地价 +32, 人气 +32"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 95 行（编号 4026）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-104",
+			"names": {
+				"zh-Hans": "甜甜圈店",
+				"zh-Hant": "甜甜圈店",
+				"ja": "ドーナツ屋",
+				"en": "Donut Shop"
+			},
+			"description": {
+				"zh-Hans": "满足居民日常需求的设施"
+			},
+			"stats": {
+				"size": "2×2",
+				"cost": "1,500G，每建造一个增加750G，最高37,500G",
+				"time": 120,
+				"bonus": "初始奖励 地价 +32, 人气 +32"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 96 行（编号 4027）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-105",
+			"names": {
+				"zh-Hans": "咖啡馆",
+				"zh-Hant": "咖啡廳",
+				"ja": "カフェ",
+				"en": "Cafe"
+			},
+			"description": {
+				"zh-Hans": "满足居民日常需求的设施"
+			},
+			"stats": {
+				"size": "2×2",
+				"cost": "1,500G，每建造一个增加750G，最高37,500G",
+				"time": 120,
+				"bonus": "初始奖励 地价 +32, 人气 +32"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 97 行（编号 4028）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-106",
+			"names": {
+				"zh-Hans": "披萨店",
+				"zh-Hant": "披薩店",
+				"ja": "ピザ屋",
+				"en": "Pizzeria"
+			},
+			"description": {
+				"zh-Hans": "满足居民日常需求的设施"
+			},
+			"stats": {
+				"size": "2×2",
+				"cost": "1,500G，每建造一个增加750G，最高37,500G",
+				"time": 120,
+				"bonus": "初始奖励 地价 +32, 人气 +32"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 98 行（编号 4029）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-107",
+			"names": {
+				"zh-Hans": "烤肉店",
+				"zh-Hant": "烤肉店",
+				"ja": "焼肉店",
+				"en": "BBQ Restaurant"
+			},
+			"description": {
+				"zh-Hans": "满足居民日常需求的设施"
+			},
+			"stats": {
+				"size": "2×2",
+				"cost": "2,100G，每建造一个增加1,050G，最高52,500G",
+				"time": 120,
+				"bonus": "初始奖励 地价 +36, 人气 +36"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 99 行（编号 4030）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-108",
+			"names": {
+				"zh-Hans": "花店",
+				"zh-Hant": "花店",
+				"ja": "花屋",
+				"en": "Florist"
+			},
+			"description": {
+				"zh-Hans": "满足居民日常需求的设施"
+			},
+			"stats": {
+				"size": "2×2",
+				"cost": "100G，每建造一个增加50G，最高2,500G",
+				"time": 120,
+				"bonus": "初始奖励 地价 +14, 人气 +14"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 100 行（编号 4031）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-109",
+			"names": {
+				"zh-Hans": "文具店",
+				"zh-Hant": "文具店",
+				"ja": "文具店",
+				"en": "Stationery Store"
+			},
+			"description": {
+				"zh-Hans": "满足居民日常需求的设施"
+			},
+			"stats": {
+				"size": "2×2",
+				"cost": "100G，每建造一个增加50G，最高2,500G",
+				"time": 120,
+				"bonus": "初始奖励 地价 +14, 人气 +14"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 101 行（编号 4032）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-110",
+			"names": {
+				"zh-Hans": "鞋履店",
+				"zh-Hant": "鞋店",
+				"ja": "くつ屋",
+				"en": "Shoe Store"
+			},
+			"description": {
+				"zh-Hans": "满足居民日常需求的设施"
+			},
+			"stats": {
+				"size": "2×2",
+				"cost": "300G，每建造一个增加150G，最高7,500G",
+				"time": 120,
+				"bonus": "初始奖励 地价 +18, 人气 +18"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 102 行（编号 4033）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-111",
+			"names": {
+				"zh-Hans": "汽车用品商店",
+				"zh-Hant": "汽車用品",
+				"ja": "カー用品",
+				"en": "Auto Shop"
+			},
+			"description": {
+				"zh-Hans": "满足居民日常需求的设施"
+			},
+			"stats": {
+				"size": "2×2",
+				"cost": "300G，每建造一个增加150G，最高7,500G",
+				"time": 120,
+				"bonus": "初始奖励 地价 +18, 人气 +18"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 103 行（编号 4034）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-112",
+			"names": {
+				"zh-Hans": "古董集市",
+				"zh-Hant": "骨董市場",
+				"ja": "骨董市",
+				"en": "Flea Market"
+			},
+			"description": {
+				"zh-Hans": "满足居民日常需求的设施"
+			},
+			"stats": {
+				"size": "2×2",
+				"cost": "100G，每建造一个增加50G，最高2,500G",
+				"time": 120,
+				"bonus": "初始奖励 地价 +14, 人气 +14"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 104 行（编号 4035）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-113",
+			"names": {
+				"zh-Hans": "干洗店",
+				"zh-Hant": "洗衣店",
+				"ja": "クリーニング屋",
+				"en": "Dry Cleaner"
+			},
+			"description": {
+				"zh-Hans": "满足居民日常需求的设施"
+			},
+			"stats": {
+				"size": "2×2",
+				"cost": "300G，每建造一个增加150G，最高7,500G",
+				"time": 120,
+				"bonus": "初始奖励 地价 +18, 人气 +18"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 105 行（编号 4036）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-114",
+			"names": {
+				"zh-Hans": "彩票店",
+				"zh-Hant": "幸運抽獎處",
+				"ja": "宝くじ売り場",
+				"en": "Prize Ticket Draw"
+			},
+			"description": {
+				"zh-Hans": "满足居民日常需求的设施"
+			},
+			"stats": {
+				"size": "2×2",
+				"cost": "600G，每建造一个增加300G，最高15,000G",
+				"time": 120,
+				"bonus": "初始奖励 地价 +23, 人气 +23"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 106 行（编号 4037）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-115",
+			"names": {
+				"zh-Hans": "加油站",
+				"zh-Hant": "加油站",
+				"ja": "ガソリンスタンド",
+				"en": "Gas Station"
+			},
+			"description": {
+				"zh-Hans": "满足居民日常需求的设施"
+			},
+			"stats": {
+				"size": "2×2",
+				"cost": "1,500G，每建造一个增加750G，最高37,500G",
+				"time": 120,
+				"bonus": "初始奖励 地价 +32, 人气 +32"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 107 行（编号 4038）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-116",
+			"names": {
+				"zh-Hans": "自行车行",
+				"zh-Hant": "腳踏車店",
+				"ja": "自転車屋",
+				"en": "Bike Store"
+			},
+			"description": {
+				"zh-Hans": "满足居民日常需求的设施"
+			},
+			"stats": {
+				"size": "2×2",
+				"cost": "100G，每建造一个增加50G，最高2,500G",
+				"time": 120,
+				"bonus": "初始奖励 地价 +14, 人气 +14"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 108 行（编号 4039）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-117",
+			"names": {
+				"zh-Hans": "体育用品商店",
+				"zh-Hant": "運動品店",
+				"ja": "スポーツ用品店",
+				"en": "Sports Store"
+			},
+			"description": {
+				"zh-Hans": "满足居民日常需求的设施"
+			},
+			"stats": {
+				"size": "2×2",
+				"cost": "300G，每建造一个增加150G，最高7,500G",
+				"time": 120,
+				"bonus": "初始奖励 地价 +18, 人气 +18"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 109 行（编号 4040）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-118",
+			"names": {
+				"zh-Hans": "服饰店",
+				"zh-Hant": "服飾店"
+			},
+			"description": {
+				"zh-Hans": "满足居民日常需求的设施"
+			},
+			"stats": {
+				"size": "2×2",
+				"cost": "300G，每建造一个增加150G，最高7,500G",
+				"time": 120,
+				"bonus": "初始奖励 地价 +18, 人气 +18"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 110 行（编号 4041）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-119",
+			"names": {
+				"zh-Hans": "玩具店",
+				"zh-Hant": "玩具店",
+				"ja": "おもちゃ屋",
+				"en": "Toy Store"
+			},
+			"description": {
+				"zh-Hans": "满足居民日常需求的设施"
+			},
+			"stats": {
+				"size": "2×2",
+				"cost": "600G，每建造一个增加300G，最高15,000G",
+				"time": 120,
+				"bonus": "初始奖励 地价 +23, 人气 +23"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 111 行（编号 4042）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-120",
+			"names": {
+				"zh-Hans": "手机店",
+				"zh-Hant": "手機店",
+				"ja": "携帯ショップ",
+				"en": "Phone Store"
+			},
+			"description": {
+				"zh-Hans": "满足居民日常需求的设施"
+			},
+			"stats": {
+				"size": "2×2",
+				"cost": "1,000G，每建造一个增加500G，最高25,000G",
+				"time": 120,
+				"bonus": "初始奖励 地价 +27, 人气 +27"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 112 行（编号 4043）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-121",
+			"names": {
+				"zh-Hans": "摩托车行",
+				"zh-Hant": "摩托車店"
+			},
+			"description": {
+				"zh-Hans": "满足居民日常需求的设施"
+			},
+			"stats": {
+				"size": "2×2",
+				"cost": "1,500G，每建造一个增加750G，最高37,500G",
+				"time": 120,
+				"bonus": "初始奖励 地价 +32, 人气 +32"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 113 行（编号 4044）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-122",
+			"names": {
+				"zh-Hans": "汽车经销店",
+				"zh-Hant": "汽車經銷商"
+			},
+			"description": {
+				"zh-Hans": "满足居民日常需求的设施"
+			},
+			"stats": {
+				"size": "2×2",
+				"cost": "2,100G，每建造一个增加1,050G，最高52,500G",
+				"time": 120,
+				"bonus": "初始奖励 地价 +36, 人气 +36"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 114 行（编号 4045）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-123",
+			"names": {
+				"zh-Hans": "家具店",
+				"zh-Hant": "家具店",
+				"ja": "家具屋",
+				"en": "Furniture Store"
+			},
+			"description": {
+				"zh-Hans": "满足居民日常需求的设施"
+			},
+			"stats": {
+				"size": "2×2",
+				"cost": "1,000G，每建造一个增加500G，最高25,000G",
+				"time": 120,
+				"bonus": "初始奖励 地价 +27, 人气 +27"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 115 行（编号 4046）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-124",
+			"names": {
+				"zh-Hans": "房屋中介",
+				"zh-Hant": "不動產經銷商",
+				"ja": "不動産",
+				"en": "Real Estate"
+			},
+			"description": {
+				"zh-Hans": "满足居民日常需求的设施"
+			},
+			"stats": {
+				"size": "2×2",
+				"cost": "600G，每建造一个增加300G，最高15,000G",
+				"time": 120,
+				"bonus": "初始奖励 地价 +23, 人气 +23"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 116 行（编号 4047）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-125",
+			"names": {
+				"zh-Hans": "建筑公司",
+				"zh-Hant": "土木工程店",
+				"ja": "工務店",
+				"en": "Contractor Office"
+			},
+			"description": {
+				"zh-Hans": "满足居民日常需求的设施"
+			},
+			"stats": {
+				"size": "2×2",
+				"cost": "300G，每建造一个增加150G，最高7,500G",
+				"time": 120,
+				"bonus": "初始奖励 地价 +18, 人气 +18"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 117 行（编号 4048）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-126",
+			"names": {
+				"zh-Hans": "家居卖场",
+				"zh-Hant": "居家用品店"
+			},
+			"description": {
+				"zh-Hans": "满足居民日常需求的设施"
+			},
+			"stats": {
+				"size": "2×2",
+				"cost": "1,000G，每建造一个增加500G，最高25,000G",
+				"time": 120,
+				"bonus": "初始奖励 地价 +27, 人气 +27"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 118 行（编号 4049）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-127",
+			"names": {
+				"zh-Hans": "宝石店",
+				"zh-Hant": "珠寶店",
+				"ja": "宝石店",
+				"en": "Jeweler"
+			},
+			"description": {
+				"zh-Hans": "满足居民日常需求的设施"
+			},
+			"stats": {
+				"size": "2×2",
+				"cost": "1,500G，每建造一个增加750G，最高37,500G",
+				"time": 120,
+				"bonus": "初始奖励 地价 +32, 人气 +32"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 119 行（编号 4050）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-128",
+			"names": {
+				"zh-Hans": "乐器店",
+				"zh-Hant": "樂器店",
+				"ja": "楽器店",
+				"en": "Music Store"
+			},
+			"description": {
+				"zh-Hans": "满足居民日常需求的设施"
+			},
+			"stats": {
+				"size": "2×2",
+				"cost": "600G，每建造一个增加300G，最高15,000G",
+				"time": 120,
+				"bonus": "初始奖励 地价 +23, 人气 +23"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 120 行（编号 4051）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-129",
+			"names": {
+				"zh-Hans": "游戏商店",
+				"zh-Hant": "電玩店"
+			},
+			"description": {
+				"zh-Hans": "满足居民日常需求的设施"
+			},
+			"stats": {
+				"size": "2×2",
+				"cost": "1,000G，每建造一个增加500G，最高25,000G",
+				"time": 120,
+				"bonus": "初始奖励 地价 +27, 人气 +27"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 121 行（编号 4052）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-130",
+			"names": {
+				"zh-Hans": "天然溜冰场",
+				"zh-Hant": "天然溜冰場",
+				"ja": "天然スケート場",
+				"en": "Outdoor Skating Rink"
+			},
+			"description": {
+				"zh-Hans": "满足居民日常需求的设施"
+			},
+			"stats": {
+				"size": "2×2",
+				"cost": "100G，每建造一个增加50G，最高2,500G",
+				"time": 120,
+				"bonus": "初始奖励 地价 +14, 人气 +14"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 122 行（编号 4053）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-131",
+			"names": {
+				"zh-Hans": "射击店",
+				"zh-Hant": "打靶店",
+				"ja": "的あて屋",
+				"en": "Shooting Gallery"
+			},
+			"description": {
+				"zh-Hans": "满足居民日常需求的设施"
+			},
+			"stats": {
+				"size": "2×2",
+				"cost": "100G，每建造一个增加50G，最高2,500G",
+				"time": 120,
+				"bonus": "初始奖励 地价 +14, 人气 +14"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 123 行（编号 4054）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-132",
+			"names": {
+				"zh-Hans": "宠物商店",
+				"zh-Hant": "寵物店",
+				"ja": "ペットショップ",
+				"en": "Pet Shop"
+			},
+			"description": {
+				"zh-Hans": "满足居民日常需求的设施"
+			},
+			"stats": {
+				"size": "2×2",
+				"cost": "100G，每建造一个增加50G，最高2,500G",
+				"time": 120,
+				"bonus": "初始奖励 地价 +14, 人气 +14"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 124 行（编号 4055）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-133",
+			"names": {
+				"zh-Hans": "占卜帐篷",
+				"zh-Hant": "占卜帳篷",
+				"ja": "占いのテント",
+				"en": "Fortuneteller"
+			},
+			"description": {
+				"zh-Hans": "满足居民日常需求的设施"
+			},
+			"stats": {
+				"size": "2×2",
+				"cost": "100G，每建造一个增加50G，最高2,500G",
+				"time": 120,
+				"bonus": "初始奖励 地价 +14, 人气 +14"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 125 行（编号 4056）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-134",
+			"names": {
+				"zh-Hans": "大型宠物商店",
+				"zh-Hant": "大型寵物店",
+				"ja": "大型ペットショップ",
+				"en": "Large Pet Shop"
+			},
+			"description": {
+				"zh-Hans": "满足居民日常需求的设施"
+			},
+			"stats": {
+				"size": "2×2",
+				"cost": "1,000G，每建造一个增加500G，最高25,000G",
+				"time": 120,
+				"bonus": "初始奖励 地价 +27, 人气 +27"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 126 行（编号 4057）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-135",
+			"names": {
+				"zh-Hans": "钓鱼池",
+				"zh-Hant": "釣場",
+				"ja": "釣り堀",
+				"en": "Fishing Pond"
+			},
+			"description": {
+				"zh-Hans": "满足居民日常需求的设施"
+			},
+			"stats": {
+				"size": "2×2",
+				"cost": "300G，每建造一个增加150G，最高7,500G",
+				"time": 120,
+				"bonus": "初始奖励 地价 +18, 人气 +18"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 127 行（编号 4058）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-136",
+			"names": {
+				"zh-Hans": "保龄球馆",
+				"zh-Hant": "保齡球場",
+				"ja": "ボウリング場",
+				"en": "Bowling Alley"
+			},
+			"description": {
+				"zh-Hans": "满足居民日常需求的设施"
+			},
+			"stats": {
+				"size": "2×2",
+				"cost": "1,000G，每建造一个增加500G，最高25,000G",
+				"time": 120,
+				"bonus": "初始奖励 地价 +27, 人气 +27"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 128 行（编号 4059）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-137",
+			"names": {
+				"zh-Hans": "游戏厅",
+				"zh-Hant": "遊戲中心",
+				"ja": "ゲームセンター",
+				"en": "Arcade"
+			},
+			"description": {
+				"zh-Hans": "满足居民日常需求的设施"
+			},
+			"stats": {
+				"size": "2×2",
+				"cost": "1,000G，每建造一个增加500G，最高25,000G",
+				"time": 120,
+				"bonus": "初始奖励 地价 +27, 人气 +27"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 129 行（编号 4060）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-138",
+			"names": {
+				"zh-Hans": "室内泳池",
+				"zh-Hant": "室內游泳池",
+				"ja": "室内プール",
+				"en": "Indoor Pool"
+			},
+			"description": {
+				"zh-Hans": "满足居民日常需求的设施"
+			},
+			"stats": {
+				"size": "2×2",
+				"cost": "600G，每建造一个增加300G，最高15,000G",
+				"time": 120,
+				"bonus": "初始奖励 地价 +23, 人气 +23"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 130 行（编号 4061）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-139",
+			"names": {
+				"zh-Hans": "健身房",
+				"zh-Hant": "健身房",
+				"ja": "スポーツジム",
+				"en": "Gym"
+			},
+			"description": {
+				"zh-Hans": "满足居民日常需求的设施"
+			},
+			"stats": {
+				"size": "2×2",
+				"cost": "1,000G，每建造一个增加500G，最高25,000G",
+				"time": 120,
+				"bonus": "初始奖励 地价 +27, 人气 +27"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 131 行（编号 4062）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-140",
+			"names": {
+				"zh-Hans": "电影院",
+				"zh-Hant": "電影院",
+				"ja": "映画館",
+				"en": "Movie Theater"
+			},
+			"description": {
+				"zh-Hans": "满足居民日常需求的设施"
+			},
+			"stats": {
+				"size": "2×2",
+				"cost": "1,500G，每建造一个增加750G，最高37,500G",
+				"time": 120,
+				"bonus": "初始奖励 地价 +32, 人气 +32"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 132 行（编号 4063）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-141",
+			"names": {
+				"zh-Hans": "电视台",
+				"zh-Hant": "電視台"
+			},
+			"description": {
+				"zh-Hans": "满足居民日常需求的设施"
+			},
+			"stats": {
+				"size": "2×2",
+				"cost": "2,100G，每建造一个增加1,050G，最高52,500G",
+				"time": 120,
+				"bonus": "初始奖励 地价 +36, 人气 +36"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 133 行（编号 4064）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-142",
+			"names": {
+				"zh-Hans": "美术馆",
+				"zh-Hant": "美術館",
+				"ja": "美術館",
+				"en": "Art Gallery"
+			},
+			"description": {
+				"zh-Hans": "满足居民日常需求的设施"
+			},
+			"stats": {
+				"size": "2×2",
+				"cost": "1,500G，每建造一个增加750G，最高37,500G",
+				"time": 120,
+				"bonus": "初始奖励 地价 +32, 人气 +32"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 134 行（编号 4065）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-143",
+			"names": {
+				"zh-Hans": "溜冰场",
+				"zh-Hant": "溜冰場",
+				"ja": "スケート場",
+				"en": "Skating Rink"
+			},
+			"description": {
+				"zh-Hans": "满足居民日常需求的设施"
+			},
+			"stats": {
+				"size": "2×2",
+				"cost": "1,500G，每建造一个增加750G，最高37,500G",
+				"time": 120,
+				"bonus": "初始奖励 地价 +32, 人气 +32"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 135 行（编号 4066）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-144",
+			"names": {
+				"zh-Hans": "高尔夫练习场",
+				"zh-Hant": "高爾夫練習場",
+				"ja": "ゴルフ練習場",
+				"en": "Golf Training Center"
+			},
+			"description": {
+				"zh-Hans": "满足居民日常需求的设施"
+			},
+			"stats": {
+				"size": "2×2",
+				"cost": "2,100G，每建造一个增加1,050G，最高52,500G",
+				"time": 120,
+				"bonus": "初始奖励 地价 +36, 人气 +36"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 136 行（编号 4067）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-145",
+			"names": {
+				"zh-Hans": "露营地",
+				"zh-Hant": "露營場",
+				"ja": "キャンプ場",
+				"en": "Camp Site"
+			},
+			"description": {
+				"zh-Hans": "满足居民日常需求的设施"
+			},
+			"stats": {
+				"size": "2×2",
+				"cost": "1,000G，每建造一个增加500G，最高25,000G",
+				"time": 120,
+				"bonus": "初始奖励 地价 +27, 人气 +27"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 137 行（编号 4068）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-146",
+			"names": {
+				"zh-Hans": "图书馆",
+				"zh-Hant": "圖書館",
+				"ja": "図書館",
+				"en": "Library"
+			},
+			"description": {
+				"zh-Hans": "满足居民日常需求的设施"
+			},
+			"stats": {
+				"size": "2×2",
+				"cost": "300G，每建造一个增加150G，最高7,500G",
+				"time": 120,
+				"bonus": "初始奖励 地价 +18, 人气 +18"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 138 行（编号 4069）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-147",
+			"names": {
+				"zh-Hans": "托儿所",
+				"zh-Hant": "托兒所",
+				"ja": "保育園",
+				"en": "Kindergarten"
+			},
+			"description": {
+				"zh-Hans": "满足居民日常需求的设施"
+			},
+			"stats": {
+				"size": "2×2",
+				"cost": "1,000G，每建造一个增加500G，最高25,000G",
+				"time": 120,
+				"bonus": "初始奖励 地价 +27, 人气 +27"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 139 行（编号 4070）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-148",
+			"names": {
+				"zh-Hans": "补习学校",
+				"zh-Hant": "補習班",
+				"ja": "塾",
+				"en": "Cram School"
+			},
+			"description": {
+				"zh-Hans": "满足居民日常需求的设施"
+			},
+			"stats": {
+				"size": "2×2",
+				"cost": "600G，每建造一个增加300G，最高15,000G",
+				"time": 120,
+				"bonus": "初始奖励 地价 +23, 人气 +23"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 140 行（编号 4071）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-149",
+			"names": {
+				"zh-Hans": "神社",
+				"zh-Hant": "神社",
+				"ja": "神社",
+				"en": "Shrine"
+			},
+			"description": {
+				"zh-Hans": "满足居民日常需求的设施"
+			},
+			"stats": {
+				"size": "2×2",
+				"cost": "300G，每建造一个增加150G，最高7,500G",
+				"time": 120,
+				"bonus": "初始奖励 地价 +18, 人气 +18"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 141 行（编号 4072）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-150",
+			"names": {
+				"zh-Hans": "寺庙",
+				"zh-Hant": "寺院",
+				"ja": "寺院",
+				"en": "Temple"
+			},
+			"description": {
+				"zh-Hans": "满足居民日常需求的设施"
+			},
+			"stats": {
+				"size": "2×2",
+				"cost": "1,000G，每建造一个增加500G，最高25,000G",
+				"time": 120,
+				"bonus": "初始奖励 地价 +27, 人气 +27"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 142 行（编号 4073）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-151",
+			"names": {
+				"zh-Hans": "制药公司",
+				"zh-Hant": "製藥公司",
+				"ja": "製薬会社",
+				"en": "Medicine Factory"
+			},
+			"description": {
+				"zh-Hans": "满足居民日常需求的设施"
+			},
+			"stats": {
+				"size": "2×2",
+				"cost": "1,000G，每建造一个增加500G，最高25,000G",
+				"time": 120,
+				"bonus": "初始奖励 地价 +27, 人气 +27"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 143 行（编号 4074）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-152",
+			"names": {
+				"zh-Hans": "魔法博物馆",
+				"zh-Hant": "魔法博物館",
+				"ja": "魔法博物館",
+				"en": "Magic Museum"
+			},
+			"description": {
+				"zh-Hans": "满足居民日常需求的设施"
+			},
+			"stats": {
+				"size": "2×2",
+				"cost": "1,500G，每建造一个增加750G，最高37,500G",
+				"time": 120,
+				"bonus": "初始奖励 地价 +32, 人气 +32"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 144 行（编号 4075）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-153",
+			"names": {
+				"zh-Hans": "五重塔",
+				"zh-Hant": "五重塔",
+				"ja": "五重塔",
+				"en": "Pagoda"
+			},
+			"description": {
+				"zh-Hans": "满足居民日常需求的设施"
+			},
+			"stats": {
+				"size": "2×2",
+				"cost": "1,000G，每建造一个增加500G，最高25,000G",
+				"time": 120,
+				"bonus": "初始奖励 地价 +27, 人气 +27"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 145 行（编号 4076）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-154",
+			"names": {
+				"zh-Hans": "博物馆",
+				"zh-Hant": "博物館",
+				"ja": "博物館",
+				"en": "Museum"
+			},
+			"description": {
+				"zh-Hans": "满足居民日常需求的设施"
+			},
+			"stats": {
+				"size": "2×2",
+				"cost": "1,500G，每建造一个增加750G，最高37,500G",
+				"time": 120,
+				"bonus": "初始奖励 地价 +32, 人气 +32"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 146 行（编号 4077）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-155",
+			"names": {
+				"zh-Hans": "瞭望塔",
+				"zh-Hant": "瞭望塔",
+				"ja": "展望タワー",
+				"en": "Observation Deck"
+			},
+			"description": {
+				"zh-Hans": "满足居民日常需求的设施"
+			},
+			"stats": {
+				"size": "2×2",
+				"cost": "1,500G，每建造一个增加750G，最高37,500G",
+				"time": 120,
+				"bonus": "初始奖励 地价 +32, 人气 +32"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 147 行（编号 4078）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-156",
+			"names": {
+				"zh-Hans": "桌游馆",
+				"zh-Hant": "娛樂城"
+			},
+			"description": {
+				"zh-Hans": "满足居民日常需求的设施"
+			},
+			"stats": {
+				"size": "2×2",
+				"cost": "2,100G，每建造一个增加1,050G，最高52,500G",
+				"time": 120,
+				"bonus": "初始奖励 地价 +36, 人气 +36"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 148 行（编号 4079）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-157",
+			"names": {
+				"zh-Hans": "银行",
+				"zh-Hant": "銀行",
+				"ja": "銀行",
+				"en": "Bank"
+			},
+			"description": {
+				"zh-Hans": "满足居民日常需求的设施"
+			},
+			"stats": {
+				"size": "2×2",
+				"cost": "1,500G，每建造一个增加750G，最高37,500G",
+				"time": 120,
+				"bonus": "初始奖励 地价 +32, 人气 +32"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 149 行（编号 4080）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-158",
+			"names": {
+				"zh-Hans": "邮局",
+				"zh-Hant": "郵局",
+				"ja": "郵便局",
+				"en": "Post Office"
+			},
+			"description": {
+				"zh-Hans": "满足居民日常需求的设施"
+			},
+			"stats": {
+				"size": "2×2",
+				"cost": "600G，每建造一个增加300G，最高15,000G",
+				"time": 120,
+				"bonus": "初始奖励 地价 +23, 人气 +23"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 150 行（编号 4081）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-159",
+			"names": {
+				"zh-Hans": "飞船起降场",
+				"zh-Hant": "UFO機場",
+				"ja": "UFO発着場",
+				"en": "UFO Landing Pad"
+			},
+			"description": {
+				"zh-Hans": "满足居民日常需求的设施"
+			},
+			"stats": {
+				"size": "2×2",
+				"cost": "2,100G，每建造一个增加1,050G，最高52,500G",
+				"time": 120,
+				"bonus": "初始奖励 地价 +36, 人气 +36"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 151 行（编号 4082）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-160",
+			"names": {
+				"zh-Hans": "秘密基地",
+				"zh-Hant": "秘密基地",
+				"ja": "秘密基地",
+				"en": "Secret Base"
+			},
+			"description": {
+				"zh-Hans": "满足居民日常需求的设施"
+			},
+			"stats": {
+				"size": "2×2",
+				"cost": "2,100G，每建造一个增加1,050G，最高52,500G",
+				"time": 120,
+				"bonus": "初始奖励 地价 +36, 人气 +36"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 152 行（编号 4083）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-161",
+			"names": {
+				"zh-Hans": "指挥所",
+				"zh-Hant": "根據地",
+				"ja": "アジト",
+				"en": "Hideout"
+			},
+			"description": {
+				"zh-Hans": "满足居民日常需求的设施"
+			},
+			"stats": {
+				"size": "2×2",
+				"cost": "1,500G，每建造一个增加750G，最高37,500G",
+				"time": 120,
+				"bonus": "初始奖励 地价 +32, 人气 +32"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 153 行（编号 4084）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-162",
+			"names": {
+				"zh-Hans": "市政厅",
+				"zh-Hant": "辦公處",
+				"ja": "役場",
+				"en": "Town Hall"
+			},
+			"description": {
+				"zh-Hans": "城市发展离不开市政厅"
+			},
+			"stats": {
+				"size": "3×3",
+				"cost": "100G，每建造一个增加50G，最高2,500G",
+				"time": 160
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 154 行（编号 5000）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-163",
+			"names": {
+				"zh-Hans": "高楼大厦",
+				"zh-Hant": "摩天高樓",
+				"ja": "高層ビル",
+				"en": "Skyscraper"
+			},
+			"description": {
+				"zh-Hans": "满足居民日常需求的设施"
+			},
+			"stats": {
+				"size": "3×3",
+				"cost": "1,500G，每建造一个增加750G，最高37,500G",
+				"time": 160,
+				"bonus": "初始奖励 地价 +43, 人气 +43"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 155 行（编号 5001）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-164",
+			"names": {
+				"zh-Hans": "高楼",
+				"zh-Hant": "大樓",
+				"ja": "ビル",
+				"en": "High Rise Building"
+			},
+			"description": {
+				"zh-Hans": "满足居民日常需求的设施"
+			},
+			"stats": {
+				"size": "3×3",
+				"cost": "2,100G，每建造一个增加1,050G，最高52,500G",
+				"time": 160,
+				"bonus": "初始奖励 地价 +49, 人气 +49"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 156 行（编号 5002）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-165",
+			"names": {
+				"zh-Hans": "操场",
+				"zh-Hant": "運動場",
+				"ja": "運動場",
+				"en": "Sports Grounds"
+			},
+			"description": {
+				"zh-Hans": "满足居民日常需求的设施"
+			},
+			"stats": {
+				"size": "3×3",
+				"cost": "600G，每建造一个增加300G，最高15,000G",
+				"time": 160,
+				"bonus": "初始奖励 地价 +29, 人气 +29"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 157 行（编号 5003）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-166",
+			"names": {
+				"zh-Hans": "开罗大厦",
+				"zh-Hant": "Kairo大樓",
+				"ja": "カイロビル",
+				"en": "Kairo HQ"
+			},
+			"description": {
+				"zh-Hans": "满足居民日常需求的设施"
+			},
+			"stats": {
+				"size": "3×3",
+				"cost": "2,800G，每建造一个增加1,400G，最高70,000G",
+				"time": 160,
+				"bonus": "初始奖励 地价 +56, 人气 +56"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 159 行（编号 5005）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-167",
+			"names": {
+				"zh-Hans": "医院",
+				"zh-Hant": "醫院",
+				"ja": "病院",
+				"en": "Hospital"
+			},
+			"description": {
+				"zh-Hans": "为居民看病的设施"
+			},
+			"stats": {
+				"size": "3×3",
+				"cost": "1,000G，每建造一个增加500G，最高25,000G",
+				"time": 160,
+				"bonus": "初始奖励 地价 +36, 人气 +36"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 160 行（编号 5006）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-168",
+			"names": {
+				"zh-Hans": "高级酒店",
+				"zh-Hant": "高級旅館"
+			},
+			"description": {
+				"zh-Hans": "满足居民日常需求的设施"
+			},
+			"stats": {
+				"size": "3×3",
+				"cost": "2,100G，每建造一个增加1,050G，最高52,500G",
+				"time": 160,
+				"bonus": "初始奖励 地价 +49, 人气 +49"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 161 行（编号 5007）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-169",
+			"names": {
+				"zh-Hans": "百货商店",
+				"zh-Hant": "百貨公司",
+				"ja": "デパート",
+				"en": "Dept. Store"
+			},
+			"description": {
+				"zh-Hans": "满足居民日常需求的设施"
+			},
+			"stats": {
+				"size": "3×3",
+				"cost": "1,500G，每建造一个增加750G，最高37,500G",
+				"time": 160,
+				"bonus": "初始奖励 地价 +43, 人气 +43"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 162 行（编号 5008）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-170",
+			"names": {
+				"zh-Hans": "家电专卖店",
+				"zh-Hant": "家電量販店",
+				"ja": "家電量販店",
+				"en": "Electronics Store"
+			},
+			"description": {
+				"zh-Hans": "满足居民日常需求的设施"
+			},
+			"stats": {
+				"size": "3×3",
+				"cost": "1,500G，每建造一个增加750G，最高37,500G",
+				"time": 160,
+				"bonus": "初始奖励 地价 +43, 人气 +43"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 163 行（编号 5009）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-171",
+			"names": {
+				"zh-Hans": "城堡",
+				"zh-Hant": "城堡",
+				"ja": "お城",
+				"en": "Castle"
+			},
+			"description": {
+				"zh-Hans": "满足居民日常需求的设施"
+			},
+			"stats": {
+				"size": "3×3",
+				"cost": "2,100G，每建造一个增加1,050G，最高52,500G",
+				"time": 160,
+				"bonus": "初始奖励 地价 +49, 人气 +49"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 164 行（编号 5010）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-172",
+			"names": {
+				"zh-Hans": "日本城",
+				"zh-Hant": "日本城堡",
+				"ja": "日本城",
+				"en": "Eastern Castle"
+			},
+			"description": {
+				"zh-Hans": "满足居民日常需求的设施"
+			},
+			"stats": {
+				"size": "3×3",
+				"cost": "2,100G，每建造一个增加1,050G，最高52,500G",
+				"time": 160,
+				"bonus": "初始奖励 地价 +49, 人气 +49"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 165 行（编号 5011）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-173",
+			"names": {
+				"zh-Hans": "临水公园",
+				"zh-Hant": "水邊公園",
+				"ja": "水辺の公園",
+				"en": "Waterside Park"
+			},
+			"description": {
+				"zh-Hans": "满足居民日常需求的设施"
+			},
+			"stats": {
+				"size": "3×3",
+				"cost": "1,000G，每建造一个增加500G，最高25,000G",
+				"time": 160,
+				"bonus": "初始奖励 地价 +36, 人气 +36"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 166 行（编号 5012）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-174",
+			"names": {
+				"zh-Hans": "天文馆",
+				"zh-Hant": "天文館",
+				"ja": "プラネタリウム",
+				"en": "Planetarium"
+			},
+			"description": {
+				"zh-Hans": "满足居民日常需求的设施"
+			},
+			"stats": {
+				"size": "3×3",
+				"cost": "1,000G，每建造一个增加500G，最高25,000G",
+				"time": 160,
+				"bonus": "初始奖励 地价 +36, 人气 +36"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 167 行（编号 5013）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-175",
+			"names": {
+				"zh-Hans": "植物园",
+				"zh-Hant": "植物園",
+				"ja": "植物園",
+				"en": "Botanical Garden"
+			},
+			"description": {
+				"zh-Hans": "满足居民日常需求的设施"
+			},
+			"stats": {
+				"size": "3×3",
+				"cost": "1,000G，每建造一个增加500G，最高25,000G",
+				"time": 160,
+				"bonus": "初始奖励 地价 +36, 人气 +36"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 168 行（编号 5014）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-176",
+			"names": {
+				"zh-Hans": "室外泳池",
+				"zh-Hant": "室外游泳池",
+				"ja": "屋外プール",
+				"en": "Outdoor Pool"
+			},
+			"description": {
+				"zh-Hans": "满足居民日常需求的设施"
+			},
+			"stats": {
+				"size": "3×3",
+				"cost": "1,500G，每建造一个增加750G，最高37,500G",
+				"time": 160,
+				"bonus": "初始奖励 地价 +43, 人气 +43"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 169 行（编号 5015）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-177",
+			"names": {
+				"zh-Hans": "火箭发射中心",
+				"zh-Hant": "火箭會場",
+				"ja": "ロケット会場",
+				"en": "Rocket Hall"
+			},
+			"description": {
+				"zh-Hans": "满足居民日常需求的设施"
+			},
+			"stats": {
+				"size": "3×3",
+				"cost": "2,100G，每建造一个增加1,050G，最高52,500G",
+				"time": 160,
+				"bonus": "初始奖励 地价 +49, 人气 +49"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 170 行（编号 5016）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-178",
+			"names": {
+				"zh-Hans": "山",
+				"zh-Hant": "山",
+				"ja": "山",
+				"en": "Mountain"
+			},
+			"description": {
+				"zh-Hans": "满足居民日常需求的设施"
+			},
+			"stats": {
+				"size": "3×3",
+				"cost": "600G，每建造一个增加300G，最高15,000G",
+				"time": 160,
+				"bonus": "初始奖励 地价 +29, 人气 +29"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 171 行（编号 5017）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-179",
+			"names": {
+				"zh-Hans": "豪华大厦",
+				"zh-Hant": "占地寬廣的大樓",
+				"ja": "広大なビル",
+				"en": "XL Building"
+			},
+			"description": {
+				"zh-Hans": "满足居民日常需求的设施"
+			},
+			"stats": {
+				"size": "4×4",
+				"cost": "2,100G，每建造一个增加1,050G，最高52,500G",
+				"time": 200,
+				"bonus": "初始奖励 地价 +62, 人气 +62"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 172 行（编号 6000）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-180",
+			"names": {
+				"zh-Hans": "温泉",
+				"zh-Hant": "溫泉",
+				"ja": "温泉",
+				"en": "Hot Spring"
+			},
+			"description": {
+				"zh-Hans": "满足居民日常需求的设施"
+			},
+			"stats": {
+				"size": "4×4",
+				"cost": "1,500G，每建造一个增加750G，最高37,500G",
+				"time": 200,
+				"bonus": "初始奖励 地价 +54, 人气 +54"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 173 行（编号 6001）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-181",
+			"names": {
+				"zh-Hans": "牧场",
+				"zh-Hant": "牧場",
+				"ja": "牧場",
+				"en": "Farm"
+			},
+			"description": {
+				"zh-Hans": "满足居民日常需求的设施"
+			},
+			"stats": {
+				"size": "4×4",
+				"cost": "600G，每建造一个增加300G，最高15,000G",
+				"time": 200,
+				"bonus": "初始奖励 地价 +36, 人气 +36"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 174 行（编号 6002）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-182",
+			"names": {
+				"zh-Hans": "演出场馆",
+				"zh-Hant": "演唱會會場"
+			},
+			"description": {
+				"zh-Hans": "满足居民日常需求的设施"
+			},
+			"stats": {
+				"size": "4×4",
+				"cost": "2,100G，每建造一个增加1,050G，最高52,500G",
+				"time": 200,
+				"bonus": "初始奖励 地价 +62, 人气 +62"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 175 行（编号 6003）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-183",
+			"names": {
+				"zh-Hans": "水族馆",
+				"zh-Hant": "水族館",
+				"ja": "水族館",
+				"en": "Aquarium"
+			},
+			"description": {
+				"zh-Hans": "满足居民日常需求的设施"
+			},
+			"stats": {
+				"size": "4×4",
+				"cost": "2,100G，每建造一个增加1,050G，最高52,500G",
+				"time": 200,
+				"bonus": "初始奖励 地价 +62, 人气 +62"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 176 行（编号 6004）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-184",
+			"names": {
+				"zh-Hans": "滑雪场",
+				"zh-Hant": "滑雪場",
+				"ja": "スキー場",
+				"en": "Ski Slope"
+			},
+			"description": {
+				"zh-Hans": "满足居民日常需求的设施"
+			},
+			"stats": {
+				"size": "4×4",
+				"cost": "2,100G，每建造一个增加1,050G，最高52,500G",
+				"time": 200,
+				"bonus": "初始奖励 地价 +62, 人气 +62"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 177 行（编号 6005）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-185",
+			"names": {
+				"zh-Hans": "动物园",
+				"zh-Hant": "動物園",
+				"ja": "動物園",
+				"en": "Zoo"
+			},
+			"description": {
+				"zh-Hans": "满足居民日常需求的设施"
+			},
+			"stats": {
+				"size": "4×4",
+				"cost": "1,500G，每建造一个增加750G，最高37,500G",
+				"time": 200,
+				"bonus": "初始奖励 地价 +54, 人气 +54"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 178 行（编号 6006）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-186",
+			"names": {
+				"zh-Hans": "棒球场",
+				"zh-Hant": "棒球場",
+				"ja": "野球場",
+				"en": "Baseball Field"
+			},
+			"description": {
+				"zh-Hans": "满足居民日常需求的设施"
+			},
+			"stats": {
+				"size": "4×4",
+				"cost": "1,500G，每建造一个增加750G，最高37,500G",
+				"time": 200,
+				"bonus": "初始奖励 地价 +54, 人气 +54"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 179 行（编号 6007）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-187",
+			"names": {
+				"zh-Hans": "游乐园",
+				"zh-Hant": "遊樂園"
+			},
+			"description": {
+				"zh-Hans": "满足居民日常需求的设施"
+			},
+			"stats": {
+				"size": "4×4",
+				"cost": "2,100G，每建造一个增加1,050G，最高52,500G",
+				"time": 200,
+				"bonus": "初始奖励 地价 +62, 人气 +62"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 180 行（编号 6008）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-188",
+			"names": {
+				"zh-Hans": "赛马场",
+				"zh-Hant": "賽馬場",
+				"ja": "競馬場",
+				"en": "Racecourse"
+			},
+			"description": {
+				"zh-Hans": "满足居民日常需求的设施"
+			},
+			"stats": {
+				"size": "4×4",
+				"cost": "1,500G，每建造一个增加750G，最高37,500G",
+				"time": 200,
+				"bonus": "初始奖励 地价 +54, 人气 +54"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 181 行（编号 6009）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-189",
+			"names": {
+				"zh-Hans": "足球场",
+				"zh-Hant": "足球場"
+			},
+			"description": {
+				"zh-Hans": "满足居民日常需求的设施"
+			},
+			"stats": {
+				"size": "4×4",
+				"cost": "1,500G，每建造一个增加750G，最高37,500G",
+				"time": 200,
+				"bonus": "初始奖励 地价 +54, 人气 +54"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 182 行（编号 6010）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-190",
+			"names": {
+				"zh-Hans": "高尔夫球场",
+				"zh-Hant": "高爾夫球場",
+				"ja": "ゴルフ場",
+				"en": "Golf Course"
+			},
+			"description": {
+				"zh-Hans": "满足居民日常需求的设施"
+			},
+			"stats": {
+				"size": "4×4",
+				"cost": "1,500G，每建造一个增加750G，最高37,500G",
+				"time": 200,
+				"bonus": "初始奖励 地价 +54, 人气 +54"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 183 行（编号 6011）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-191",
+			"names": {
+				"zh-Hans": "学校",
+				"zh-Hant": "學校",
+				"ja": "学校",
+				"en": "School"
+			},
+			"description": {
+				"zh-Hans": "满足居民日常需求的设施"
+			},
+			"stats": {
+				"size": "4×4",
+				"cost": "1,000G，每建造一个增加500G，最高25,000G",
+				"time": 200,
+				"bonus": "初始奖励 地价 +45, 人气 +45"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 184 行（编号 6012）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-192",
+			"names": {
+				"zh-Hans": "大学",
+				"zh-Hant": "大學",
+				"ja": "大学",
+				"en": "College"
+			},
+			"description": {
+				"zh-Hans": "满足居民日常需求的设施"
+			},
+			"stats": {
+				"size": "4×4",
+				"cost": "1,500G，每建造一个增加750G，最高37,500G",
+				"time": 200,
+				"bonus": "初始奖励 地价 +54, 人气 +54"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 185 行（编号 6013）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-193",
+			"names": {
+				"zh-Hans": "朴素的树",
+				"zh-Hant": "樸素的樹",
+				"ja": "素朴な木",
+				"en": "Ordinary Tree"
+			},
+			"description": {
+				"zh-Hans": "也许能提升周围的地价等参数"
+			},
+			"stats": {
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 186 行（编号 7000）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-194",
+			"names": {
+				"zh-Hans": "笔直的树",
+				"zh-Hant": "筆直的樹",
+				"ja": "まっすぐな木",
+				"en": "Straight Tree"
+			},
+			"description": {
+				"zh-Hans": "也许能提升周围的地价等参数"
+			},
+			"stats": {
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 187 行（编号 7001）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-195",
+			"names": {
+				"zh-Hans": "方形灌木",
+				"zh-Hant": "四角形樹籬",
+				"ja": "四角の生垣",
+				"en": "Square Hedge"
+			},
+			"description": {
+				"zh-Hans": "也许能提升周围的地价等参数"
+			},
+			"stats": {
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 188 行（编号 7002）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-196",
+			"names": {
+				"zh-Hans": "油菜花",
+				"zh-Hant": "油菜花",
+				"ja": "菜の花",
+				"en": "Canola Flowers"
+			},
+			"description": {
+				"zh-Hans": "也许能提升周围的地价等参数"
+			},
+			"stats": {
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 189 行（编号 7003）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-197",
+			"names": {
+				"zh-Hans": "白花三叶草",
+				"zh-Hant": "白花三葉草",
+				"ja": "シロツメクサ",
+				"en": "White Clover"
+			},
+			"description": {
+				"zh-Hans": "也许能提升周围的地价等参数"
+			},
+			"stats": {
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 190 行（编号 7004）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-198",
+			"names": {
+				"zh-Hans": "岩石",
+				"zh-Hant": "岩石",
+				"ja": "岩",
+				"en": "Boulder"
+			},
+			"description": {
+				"zh-Hans": "也许能提升周围的地价等参数"
+			},
+			"stats": {
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 191 行（编号 7005）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-199",
+			"names": {
+				"zh-Hans": "郁金香",
+				"zh-Hant": "鬱金香",
+				"ja": "チューリップ",
+				"en": "Tulips"
+			},
+			"description": {
+				"zh-Hans": "也许能提升周围的地价等参数"
+			},
+			"stats": {
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 192 行（编号 7006）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-200",
+			"names": {
+				"zh-Hans": "冷杉",
+				"zh-Hant": "杉樹",
+				"ja": "モミの木",
+				"en": "Fir Tree"
+			},
+			"description": {
+				"zh-Hans": "也许能提升周围的地价等参数"
+			},
+			"stats": {
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 193 行（编号 7007）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-201",
+			"names": {
+				"zh-Hans": "小花",
+				"zh-Hant": "小花",
+				"ja": "小花",
+				"en": "Small Flowers"
+			},
+			"description": {
+				"zh-Hans": "也许能提升周围的地价等参数"
+			},
+			"stats": {
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 194 行（编号 7008）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-202",
+			"names": {
+				"zh-Hans": "三色堇",
+				"zh-Hant": "三色堇",
+				"ja": "パンジー",
+				"en": "Pansies"
+			},
+			"description": {
+				"zh-Hans": "也许能提升周围的地价等参数"
+			},
+			"stats": {
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 195 行（编号 7009）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-203",
+			"names": {
+				"zh-Hans": "大波斯菊",
+				"zh-Hant": "波斯菊",
+				"ja": "コスモス",
+				"en": "Cosmos"
+			},
+			"description": {
+				"zh-Hans": "也许能提升周围的地价等参数"
+			},
+			"stats": {
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 196 行（编号 7010）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-204",
+			"names": {
+				"zh-Hans": "竹林",
+				"zh-Hant": "竹林",
+				"ja": "竹林",
+				"en": "Bamboo"
+			},
+			"description": {
+				"zh-Hans": "也许能提升周围的地价等参数"
+			},
+			"stats": {
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 197 行（编号 7011）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-205",
+			"names": {
+				"zh-Hans": "树林",
+				"zh-Hant": "樹林",
+				"ja": "林",
+				"en": "Woods"
+			},
+			"description": {
+				"zh-Hans": "也许能提升周围的地价等参数"
+			},
+			"stats": {
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 198 行（编号 7012）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-206",
+			"names": {
+				"zh-Hans": "樟树",
+				"zh-Hant": "樟樹",
+				"ja": "クスノキ",
+				"en": "Camphor Tree"
+			},
+			"description": {
+				"zh-Hans": "也许能提升周围的地价等参数"
+			},
+			"stats": {
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 199 行（编号 7013）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-207",
+			"names": {
+				"zh-Hans": "黄杨",
+				"zh-Hant": "黃楊",
+				"ja": "ツゲの木",
+				"en": "Box Tree"
+			},
+			"description": {
+				"zh-Hans": "也许能提升周围的地价等参数"
+			},
+			"stats": {
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 200 行（编号 7014）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-208",
+			"names": {
+				"zh-Hans": "鼠尾草",
+				"zh-Hant": "一串紅",
+				"ja": "サルビア",
+				"en": "Scarlet Sage"
+			},
+			"description": {
+				"zh-Hans": "也许能提升周围的地价等参数"
+			},
+			"stats": {
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 201 行（编号 7015）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-209",
+			"names": {
+				"zh-Hans": "向日葵",
+				"zh-Hant": "向日葵",
+				"ja": "ひまわり",
+				"en": "Sunflower"
+			},
+			"description": {
+				"zh-Hans": "也许能提升周围的地价等参数"
+			},
+			"stats": {
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 202 行（编号 7016）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-210",
+			"names": {
+				"zh-Hans": "杜鹃",
+				"zh-Hant": "杜鵑花",
+				"ja": "ツツジ",
+				"en": "Azalea"
+			},
+			"description": {
+				"zh-Hans": "也许能提升周围的地价等参数"
+			},
+			"stats": {
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 203 行（编号 7017）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-211",
+			"names": {
+				"zh-Hans": "柿子树",
+				"zh-Hant": "柿子樹",
+				"ja": "柿の木",
+				"en": "Persimmon Tree"
+			},
+			"description": {
+				"zh-Hans": "也许能提升周围的地价等参数"
+			},
+			"stats": {
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 204 行（编号 7018）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-212",
+			"names": {
+				"zh-Hans": "山茶花",
+				"zh-Hant": "山茶花",
+				"ja": "椿",
+				"en": "Camellia"
+			},
+			"description": {
+				"zh-Hans": "也许能提升周围的地价等参数"
+			},
+			"stats": {
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 205 行（编号 7019）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-213",
+			"names": {
+				"zh-Hans": "齿叶木犀",
+				"zh-Hant": "齒葉木犀",
+				"ja": "ヒイラギモクセイ",
+				"en": "Holly Olive"
+			},
+			"description": {
+				"zh-Hans": "也许能提升周围的地价等参数"
+			},
+			"stats": {
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 206 行（编号 7020）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-214",
+			"names": {
+				"zh-Hans": "水仙",
+				"zh-Hant": "水仙",
+				"ja": "スイセン",
+				"en": "Daffodils"
+			},
+			"description": {
+				"zh-Hans": "也许能提升周围的地价等参数"
+			},
+			"stats": {
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 207 行（编号 7021）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-215",
+			"names": {
+				"zh-Hans": "马醉木",
+				"zh-Hant": "馬醉木",
+				"ja": "アセビ",
+				"en": "Lily-of-the-Valley"
+			},
+			"description": {
+				"zh-Hans": "也许能提升周围的地价等参数"
+			},
+			"stats": {
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 208 行（编号 7022）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-216",
+			"names": {
+				"zh-Hans": "枫树",
+				"zh-Hant": "楓樹",
+				"ja": "楓",
+				"en": "Maple"
+			},
+			"description": {
+				"zh-Hans": "也许能提升周围的地价等参数"
+			},
+			"stats": {
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 209 行（编号 7023）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-217",
+			"names": {
+				"zh-Hans": "白玫瑰",
+				"zh-Hant": "白玫瑰",
+				"ja": "しろバラ",
+				"en": "White Roses"
+			},
+			"description": {
+				"zh-Hans": "也许能提升周围的地价等参数"
+			},
+			"stats": {
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 210 行（编号 7024）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-218",
+			"names": {
+				"zh-Hans": "松树",
+				"zh-Hant": "松樹",
+				"ja": "松の木",
+				"en": "Pine Tree"
+			},
+			"description": {
+				"zh-Hans": "也许能提升周围的地价等参数"
+			},
+			"stats": {
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 211 行（编号 7025）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-219",
+			"names": {
+				"zh-Hans": "银杏",
+				"zh-Hant": "銀杏",
+				"ja": "イチョウ",
+				"en": "Gingko"
+			},
+			"description": {
+				"zh-Hans": "也许能提升周围的地价等参数"
+			},
+			"stats": {
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 212 行（编号 7026）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-220",
+			"names": {
+				"zh-Hans": "仙人掌",
+				"zh-Hant": "仙人掌",
+				"ja": "サボテン",
+				"en": "Cactus"
+			},
+			"description": {
+				"zh-Hans": "也许能提升周围的地价等参数"
+			},
+			"stats": {
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 213 行（编号 7027）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-221",
+			"names": {
+				"zh-Hans": "苹果树",
+				"zh-Hant": "蘋果",
+				"ja": "りんご",
+				"en": "Apple Tree"
+			},
+			"description": {
+				"zh-Hans": "也许能提升周围的地价等参数"
+			},
+			"stats": {
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 214 行（编号 7028）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-222",
+			"names": {
+				"zh-Hans": "桃树",
+				"zh-Hant": "桃子",
+				"ja": "桃",
+				"en": "Peach Tree"
+			},
+			"description": {
+				"zh-Hans": "也许能提升周围的地价等参数"
+			},
+			"stats": {
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 215 行（编号 7029）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-223",
+			"names": {
+				"zh-Hans": "朱槿",
+				"zh-Hant": "扶桑花",
+				"ja": "ハイビスカス",
+				"en": "Hibiscus"
+			},
+			"description": {
+				"zh-Hans": "也许能提升周围的地价等参数"
+			},
+			"stats": {
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 216 行（编号 7030）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-224",
+			"names": {
+				"zh-Hans": "紫薇",
+				"zh-Hant": "紫薇",
+				"ja": "サルスベリ",
+				"en": "Myrtle"
+			},
+			"description": {
+				"zh-Hans": "也许能提升周围的地价等参数"
+			},
+			"stats": {
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 217 行（编号 7031）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-225",
+			"names": {
+				"zh-Hans": "槭树",
+				"zh-Hant": "紅葉",
+				"ja": "モミジ",
+				"en": "Japanese Maple"
+			},
+			"description": {
+				"zh-Hans": "也许能提升周围的地价等参数"
+			},
+			"stats": {
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 218 行（编号 7032）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-226",
+			"names": {
+				"zh-Hans": "绣球花",
+				"zh-Hant": "繡球花",
+				"ja": "アジサイ",
+				"en": "Hydrangea"
+			},
+			"description": {
+				"zh-Hans": "也许能提升周围的地价等参数"
+			},
+			"stats": {
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 219 行（编号 7033）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-227",
+			"names": {
+				"zh-Hans": "梅树",
+				"zh-Hant": "梅花",
+				"ja": "うめ",
+				"en": "Plum Tree"
+			},
+			"description": {
+				"zh-Hans": "也许能提升周围的地价等参数"
+			},
+			"stats": {
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 220 行（编号 7034）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-228",
+			"names": {
+				"zh-Hans": "樱树",
+				"zh-Hant": "櫻花",
+				"ja": "桜",
+				"en": "Cherry Tree"
+			},
+			"description": {
+				"zh-Hans": "也许能提升周围的地价等参数"
+			},
+			"stats": {
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 221 行（编号 7035）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-229",
+			"names": {
+				"zh-Hans": "罗汉柏",
+				"zh-Hant": "羅漢柏",
+				"ja": "アスナロ",
+				"en": "Cypress"
+			},
+			"description": {
+				"zh-Hans": "也许能提升周围的地价等参数"
+			},
+			"stats": {
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 222 行（编号 7036）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-230",
+			"names": {
+				"zh-Hans": "紫藤架",
+				"zh-Hant": "多花紫藤",
+				"ja": "藤棚",
+				"en": "Wisteria"
+			},
+			"description": {
+				"zh-Hans": "也许能提升周围的地价等参数"
+			},
+			"stats": {
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 223 行（编号 7037）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-231",
+			"names": {
+				"zh-Hans": "睡莲",
+				"zh-Hant": "睡蓮",
+				"ja": "スイレン",
+				"en": "Water Lilies"
+			},
+			"description": {
+				"zh-Hans": "也许能提升周围的地价等参数"
+			},
+			"stats": {
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 224 行（编号 7038）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-232",
+			"names": {
+				"zh-Hans": "枝垂樱",
+				"zh-Hant": "枝垂櫻",
+				"ja": "しだれ桜",
+				"en": "Weeping Cherry"
+			},
+			"description": {
+				"zh-Hans": "也许能提升周围的地价等参数"
+			},
+			"stats": {
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 225 行（编号 7039）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-233",
+			"names": {
+				"zh-Hans": "传说中的树",
+				"zh-Hant": "傳說之樹",
+				"ja": "伝説の木",
+				"en": "Legendary Tree"
+			},
+			"description": {
+				"zh-Hans": "也许能提升周围的地价等参数"
+			},
+			"stats": {
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 226 行（编号 7040）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-234",
+			"names": {
+				"zh-Hans": "木栅栏",
+				"zh-Hant": "木柵欄",
+				"ja": "木の柵",
+				"en": "Wood Fence"
+			},
+			"description": {
+				"zh-Hans": "也许能提升周围的地价等参数"
+			},
+			"stats": {
+				"size": "1×1",
+				"bonus": "初始奖励 地价 +10, 人气 +1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 227 行（编号 8000）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-235",
+			"names": {
+				"zh-Hans": "路灯",
+				"zh-Hant": "路燈",
+				"ja": "街灯",
+				"en": "Streetlight"
+			},
+			"description": {
+				"zh-Hans": "也许能提升周围的地价等参数"
+			},
+			"stats": {
+				"size": "1×1",
+				"bonus": "初始奖励 地价 +10, 人气 +1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 228 行（编号 8001）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-236",
+			"names": {
+				"zh-Hans": "时钟",
+				"zh-Hant": "時鐘",
+				"ja": "時計",
+				"en": "Clock"
+			},
+			"description": {
+				"zh-Hans": "也许能提升周围的地价等参数"
+			},
+			"stats": {
+				"size": "1×1",
+				"bonus": "初始奖励 地价 +10, 人气 +1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 229 行（编号 8002）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-237",
+			"names": {
+				"zh-Hans": "消防栓",
+				"zh-Hant": "消防栓",
+				"ja": "消火栓",
+				"en": "Fire Hydrant"
+			},
+			"description": {
+				"zh-Hans": "也许能提升周围的地价等参数"
+			},
+			"stats": {
+				"size": "1×1",
+				"bonus": "初始奖励 地价 +10, 人气 +1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 230 行（编号 8003）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-238",
+			"names": {
+				"zh-Hans": "绿篱",
+				"zh-Hant": "綠色柵欄",
+				"ja": "緑の柵",
+				"en": "Green Fence"
+			},
+			"description": {
+				"zh-Hans": "也许能提升周围的地价等参数"
+			},
+			"stats": {
+				"size": "1×1",
+				"bonus": "初始奖励 地价 +10, 人气 +1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 231 行（编号 8004）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-239",
+			"names": {
+				"zh-Hans": "绿色的路灯",
+				"zh-Hant": "綠色路燈",
+				"ja": "緑の街灯",
+				"en": "Green Streetlight"
+			},
+			"description": {
+				"zh-Hans": "也许能提升周围的地价等参数"
+			},
+			"stats": {
+				"size": "1×1",
+				"bonus": "初始奖励 地价 +10, 人气 +1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 232 行（编号 8005）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-240",
+			"names": {
+				"zh-Hans": "窨井",
+				"zh-Hant": "人孔蓋",
+				"ja": "マンホール",
+				"en": "Manhole"
+			},
+			"description": {
+				"zh-Hans": "也许能提升周围的地价等参数"
+			},
+			"stats": {
+				"size": "1×1",
+				"bonus": "初始奖励 地价 +10, 人气 +1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 233 行（编号 8006）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-241",
+			"names": {
+				"zh-Hans": "喷泉",
+				"zh-Hant": "噴泉",
+				"ja": "噴水",
+				"en": "Fountain"
+			},
+			"description": {
+				"zh-Hans": "也许能提升周围的地价等参数"
+			},
+			"stats": {
+				"size": "1×1",
+				"bonus": "初始奖励 地价 +10, 人气 +1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 234 行（编号 8007）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-242",
+			"names": {
+				"zh-Hans": "砖砌围栏",
+				"zh-Hant": "方塊圍牆",
+				"ja": "ブロック塀",
+				"en": "Block Wall"
+			},
+			"description": {
+				"zh-Hans": "也许能提升周围的地价等参数"
+			},
+			"stats": {
+				"size": "1×1",
+				"bonus": "初始奖励 地价 +10, 人气 +1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 235 行（编号 8008）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-243",
+			"names": {
+				"zh-Hans": "红砖围栏",
+				"zh-Hant": "磚塊圍牆",
+				"ja": "レンガ塀",
+				"en": "Brick Wall"
+			},
+			"description": {
+				"zh-Hans": "也许能提升周围的地价等参数"
+			},
+			"stats": {
+				"size": "1×1",
+				"bonus": "初始奖励 地价 +10, 人气 +1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 236 行（编号 8009）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-244",
+			"names": {
+				"zh-Hans": "灯笼",
+				"zh-Hant": "燈籠",
+				"ja": "灯篭",
+				"en": "Lantern"
+			},
+			"description": {
+				"zh-Hans": "也许能提升周围的地价等参数"
+			},
+			"stats": {
+				"size": "1×1",
+				"bonus": "初始奖励 地价 +10, 人气 +1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 237 行（编号 8010）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-245",
+			"names": {
+				"zh-Hans": "水井",
+				"zh-Hant": "水井",
+				"ja": "井戸",
+				"en": "Well"
+			},
+			"description": {
+				"zh-Hans": "也许能提升周围的地价等参数"
+			},
+			"stats": {
+				"size": "1×1",
+				"bonus": "初始奖励 地价 +10, 人气 +1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 238 行（编号 8011）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-246",
+			"names": {
+				"zh-Hans": "复活节彩蛋",
+				"zh-Hant": "復活節彩蛋",
+				"ja": "イースターエッグ",
+				"en": "Easter Egg"
+			},
+			"description": {
+				"zh-Hans": "也许能提升周围的地价等参数"
+			},
+			"stats": {
+				"size": "1×1",
+				"bonus": "初始奖励 地价 +10, 人气 +1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 239 行（编号 8012）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-247",
+			"names": {
+				"zh-Hans": "花卉时钟",
+				"zh-Hant": "花時鐘",
+				"ja": "花時計",
+				"en": "Flower Clock"
+			},
+			"description": {
+				"zh-Hans": "也许能提升周围的地价等参数"
+			},
+			"stats": {
+				"size": "1×1",
+				"bonus": "初始奖励 地价 +10, 人气 +1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 240 行（编号 8013）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-248",
+			"names": {
+				"zh-Hans": "风车坊",
+				"zh-Hant": "風車小屋",
+				"ja": "風車小屋",
+				"en": "Watermill"
+			},
+			"description": {
+				"zh-Hans": "也许能提升周围的地价等参数"
+			},
+			"stats": {
+				"size": "1×1",
+				"bonus": "初始奖励 地价 +10, 人气 +1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 241 行（编号 8014）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-249",
+			"names": {
+				"zh-Hans": "万圣节南瓜",
+				"zh-Hant": "萬聖節南瓜",
+				"ja": "ハロウィンカボチャ",
+				"en": "Jack O' Lantern"
+			},
+			"description": {
+				"zh-Hans": "也许能提升周围的地价等参数"
+			},
+			"stats": {
+				"size": "1×1",
+				"bonus": "初始奖励 地价 +10, 人气 +1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 242 行（编号 8015）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-250",
+			"names": {
+				"zh-Hans": "圣诞雪橇",
+				"zh-Hant": "聖誕雪橇",
+				"ja": "サンタそり",
+				"en": "Sleigh"
+			},
+			"description": {
+				"zh-Hans": "也许能提升周围的地价等参数"
+			},
+			"stats": {
+				"size": "1×1",
+				"bonus": "初始奖励 地价 +10, 人气 +1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 243 行（编号 8016）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-251",
+			"names": {
+				"zh-Hans": "玫瑰花栏",
+				"zh-Hant": "玫瑰圍牆",
+				"ja": "薔薇の塀",
+				"en": "Rose Fence"
+			},
+			"description": {
+				"zh-Hans": "也许能提升周围的地价等参数"
+			},
+			"stats": {
+				"size": "1×1",
+				"bonus": "初始奖励 地价 +10, 人气 +1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 244 行（编号 8017）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-252",
+			"names": {
+				"zh-Hans": "气球装饰",
+				"zh-Hant": "氣球擺飾",
+				"ja": "バルーンオブジェ",
+				"en": "Decorative Balloon"
+			},
+			"description": {
+				"zh-Hans": "也许能提升周围的地价等参数"
+			},
+			"stats": {
+				"size": "1×1",
+				"bonus": "初始奖励 地价 +10, 人气 +1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 245 行（编号 8018）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-253",
+			"names": {
+				"zh-Hans": "景观水池",
+				"zh-Hant": "室外水槽",
+				"ja": "外置き水槽",
+				"en": "Water Tank"
+			},
+			"description": {
+				"zh-Hans": "也许能提升周围的地价等参数"
+			},
+			"stats": {
+				"size": "1×1",
+				"bonus": "初始奖励 地价 +10, 人气 +1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 246 行（编号 8019）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-254",
+			"names": {
+				"zh-Hans": "雪人",
+				"zh-Hant": "雪人",
+				"ja": "雪だるま",
+				"en": "Snowman"
+			},
+			"description": {
+				"zh-Hans": "也许能提升周围的地价等参数"
+			},
+			"stats": {
+				"size": "1×1",
+				"bonus": "初始奖励 地价 +10, 人气 +1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 247 行（编号 8020）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-255",
+			"names": {
+				"zh-Hans": "圣诞树",
+				"zh-Hant": "聖誕樹",
+				"ja": "クリスマスツリー",
+				"en": "Christmas Tree"
+			},
+			"description": {
+				"zh-Hans": "也许能提升周围的地价等参数"
+			},
+			"stats": {
+				"size": "1×1",
+				"bonus": "初始奖励 地价 +10, 人气 +1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 248 行（编号 8021）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-256",
+			"names": {
+				"zh-Hans": "忠犬雕像",
+				"zh-Hant": "忠犬雕像",
+				"ja": "忠犬像",
+				"en": "Dog Statue"
+			},
+			"description": {
+				"zh-Hans": "也许能提升周围的地价等参数"
+			},
+			"stats": {
+				"size": "1×1",
+				"bonus": "初始奖励 地价 +10, 人气 +1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 249 行（编号 8022）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-257",
+			"names": {
+				"zh-Hans": "开罗雕像",
+				"zh-Hant": "Kairo雕像",
+				"ja": "カイロ像",
+				"en": "Kairo Statue"
+			},
+			"description": {
+				"zh-Hans": "也许能提升周围的地价等参数"
+			},
+			"stats": {
+				"size": "1×1",
+				"bonus": "初始奖励 地价 +10, 人气 +1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 250 行（编号 8023）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-258",
+			"names": {
+				"zh-Hans": "开罗金像",
+				"zh-Hant": "黃金Kairo雕像",
+				"ja": "黄金のカイロ像",
+				"en": "Golden Kairo Statue"
+			},
+			"description": {
+				"zh-Hans": "也许能提升周围的地价等参数"
+			},
+			"stats": {
+				"size": "1×1",
+				"bonus": "初始奖励 地价 +10, 人气 +1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 251 行（编号 8024）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-259",
+			"names": {
+				"zh-Hans": "兔兔雕像",
+				"zh-Hant": "秘密客雕像",
+				"ja": "ミミッコ像",
+				"en": "Mimico Statue"
+			},
+			"description": {
+				"zh-Hans": "也许能提升周围的地价等参数"
+			},
+			"stats": {
+				"size": "1×1",
+				"bonus": "初始奖励 地价 +10, 人气 +1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 252 行（编号 8025）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-260",
+			"names": {
+				"zh-Hans": "年糕猪雕像",
+				"zh-Hant": "年糕豬雕像",
+				"ja": "モチポーク像",
+				"en": "Mochipork Statue"
+			},
+			"description": {
+				"zh-Hans": "也许能提升周围的地价等参数"
+			},
+			"stats": {
+				"size": "1×1",
+				"bonus": "初始奖励 地价 +10, 人气 +1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 253 行（编号 8026）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-261",
+			"names": {
+				"zh-Hans": "七色摔跤手雕像",
+				"zh-Hant": "七彩摔跤手雕像",
+				"ja": "七色レスラー像",
+				"en": "Hulk Grogan Statue"
+			},
+			"description": {
+				"zh-Hans": "也许能提升周围的地价等参数"
+			},
+			"stats": {
+				"size": "1×1",
+				"bonus": "初始奖励 地价 +10, 人气 +1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 254 行（编号 8027）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-262",
+			"names": {
+				"zh-Hans": "相扑太郎雕像",
+				"zh-Hant": "相撲雕像",
+				"ja": "どすこい像",
+				"en": "Sumo Statue"
+			},
+			"description": {
+				"zh-Hans": "也许能提升周围的地价等参数"
+			},
+			"stats": {
+				"size": "1×1",
+				"bonus": "初始奖励 地价 +10, 人气 +1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 255 行（编号 8028）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-263",
+			"names": {
+				"zh-Hans": "鼹鼠雕像",
+				"zh-Hant": "蘑菇藏雕像",
+				"ja": "もぐぞう像",
+				"en": "Mole Statue"
+			},
+			"description": {
+				"zh-Hans": "也许能提升周围的地价等参数"
+			},
+			"stats": {
+				"size": "1×1",
+				"bonus": "初始奖励 地价 +10, 人气 +1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 256 行（编号 8029）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-264",
+			"names": {
+				"zh-Hans": "小鸭雕像",
+				"zh-Hant": "倫子雕像",
+				"ja": "ルン子像",
+				"en": "Ducky Statue"
+			},
+			"description": {
+				"zh-Hans": "也许能提升周围的地价等参数"
+			},
+			"stats": {
+				"size": "1×1",
+				"bonus": "初始奖励 地价 +10, 人气 +1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 257 行（编号 8030）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-265",
+			"names": {
+				"zh-Hans": "企企雕像",
+				"zh-Hant": "企企雕像",
+				"ja": "ペペンペン像",
+				"en": "Rockhop Statue"
+			},
+			"description": {
+				"zh-Hans": "也许能提升周围的地价等参数"
+			},
+			"stats": {
+				"size": "1×1",
+				"bonus": "初始奖励 地价 +10, 人气 +1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 258 行（编号 8031）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-266",
+			"names": {
+				"zh-Hans": "巴黎子雕像",
+				"zh-Hant": "巴里子雕像",
+				"ja": "パリ子像",
+				"en": "Charisma Statue"
+			},
+			"description": {
+				"zh-Hans": "也许能提升周围的地价等参数"
+			},
+			"stats": {
+				"size": "1×1",
+				"bonus": "初始奖励 地价 +10, 人气 +1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 259 行（编号 8032）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-267",
+			"names": {
+				"zh-Hans": "学霸雕像",
+				"zh-Hant": "加利便雕像",
+				"ja": "ガリベン像",
+				"en": "Nerd Statue"
+			},
+			"description": {
+				"zh-Hans": "也许能提升周围的地价等参数"
+			},
+			"stats": {
+				"size": "1×1",
+				"bonus": "初始奖励 地价 +10, 人气 +1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 260 行（编号 8033）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-268",
+			"names": {
+				"zh-Hans": "年糕罗雕像",
+				"zh-Hant": "年糕郎雕像",
+				"ja": "モチロー像",
+				"en": "Boynton Statue"
+			},
+			"description": {
+				"zh-Hans": "也许能提升周围的地价等参数"
+			},
+			"stats": {
+				"size": "1×1",
+				"bonus": "初始奖励 地价 +10, 人气 +1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 261 行（编号 8034）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-269",
+			"names": {
+				"zh-Hans": "极猩猩雕像",
+				"zh-Hant": "猩猩雕像",
+				"ja": "チンパン像",
+				"en": "Chimpan Statue"
+			},
+			"description": {
+				"zh-Hans": "也许能提升周围的地价等参数"
+			},
+			"stats": {
+				"size": "1×1",
+				"bonus": "初始奖励 地价 +10, 人气 +1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 262 行（编号 8035）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-270",
+			"names": {
+				"zh-Hans": "开罗博士雕像",
+				"zh-Hant": "Kairo博士雕像",
+				"ja": "カイロ博士像",
+				"en": "Prof. Kairo Statue"
+			},
+			"description": {
+				"zh-Hans": "也许能提升周围的地价等参数"
+			},
+			"stats": {
+				"size": "1×1",
+				"bonus": "初始奖励 地价 +10, 人气 +1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 263 行（编号 8036）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-271",
+			"names": {
+				"zh-Hans": "河童雕像",
+				"zh-Hant": "河童雕像",
+				"ja": "カッパ像",
+				"en": "Kappa Statue"
+			},
+			"description": {
+				"zh-Hans": "也许能提升周围的地价等参数"
+			},
+			"stats": {
+				"size": "1×1",
+				"bonus": "初始奖励 地价 +10, 人气 +1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 264 行（编号 8037）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-272",
+			"names": {
+				"zh-Hans": "土龙雕像",
+				"zh-Hant": "槌之子雕像",
+				"ja": "ツチノコ像",
+				"en": "Serpent Statue"
+			},
+			"description": {
+				"zh-Hans": "也许能提升周围的地价等参数"
+			},
+			"stats": {
+				"size": "1×1",
+				"bonus": "初始奖励 地价 +10, 人气 +1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 265 行（编号 8038）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-273",
+			"names": {
+				"zh-Hans": "阿布法拉雕像",
+				"zh-Hant": "阿布法拉雕像",
+				"ja": "アブファラ像",
+				"en": "Ackbar Statue"
+			},
+			"description": {
+				"zh-Hans": "也许能提升周围的地价等参数"
+			},
+			"stats": {
+				"size": "1×1",
+				"bonus": "初始奖励 地价 +10, 人气 +1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 266 行（编号 8039）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-274",
+			"names": {
+				"zh-Hans": "开罗姬雕像",
+				"zh-Hant": "Kairo姬雕像",
+				"ja": "ソフ子像",
+				"en": "Sally Prin Statue"
+			},
+			"description": {
+				"zh-Hans": "也许能提升周围的地价等参数"
+			},
+			"stats": {
+				"size": "1×1",
+				"bonus": "初始奖励 地价 +10, 人气 +1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 267 行（编号 8040）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-275",
+			"names": {
+				"zh-Hans": "港口",
+				"zh-Hant": "港口",
+				"ja": "港",
+				"en": "Port"
+			},
+			"description": {
+				"zh-Hans": "这是游客参观本市的入口"
+			},
+			"stats": {
+				"size": "2×2",
+				"cost": "2,000G，每建造一个增加1,000G，最高50,000G",
+				"time": 50
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 275 行（编号 10000）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-276",
+			"names": {
+				"zh-Hans": "地铁",
+				"zh-Hant": "地鐵",
+				"ja": "地下鉄",
+				"en": "Subway"
+			},
+			"description": {
+				"zh-Hans": "这是游客参观本市的入口"
+			},
+			"stats": {
+				"size": "1×1",
+				"cost": "2,000G，每建造一个增加1,000G，最高50,000G",
+				"time": 50
+			},
+			"verified": false,
+			"sourceVersion": "Switch 版 v2（更新 131072）",
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 276 行（编号 10001）"
+		},
+		{
+			"id": "facility-277",
+			"names": {
+				"zh-Hans": "机场",
+				"zh-Hant": "機場",
+				"ja": "飛行場",
+				"en": "Airport"
+			},
+			"description": {
+				"zh-Hans": "这是游客参观本市的入口"
+			},
+			"stats": {
+				"size": "3×3",
+				"cost": "2,000G，每建造一个增加1,000G，最高50,000G",
+				"time": 50
+			},
+			"verified": false,
+			"sourceVersion": "Switch 版 v2（更新 131072）",
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 277 行（编号 10002）"
+		},
+		{
+			"id": "facility-278",
+			"names": {
+				"zh-Hans": "巴士隧道",
+				"zh-Hant": "巴士隧道",
+				"ja": "バストンネル",
+				"en": "Traffic Tunnel"
+			},
+			"description": {
+				"zh-Hans": "这是游客参观本市的入口"
+			},
+			"stats": {
+				"size": "1×1",
+				"cost": "2,000G，每建造一个增加1,000G，最高50,000G",
+				"time": 50
+			},
+			"verified": false,
+			"sourceVersion": "Switch 版 v2（更新 131072）",
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 278 行（编号 10003）"
+		},
+		{
+			"id": "facility-279",
+			"names": {
+				"zh-Hans": "直升机",
+				"zh-Hant": "直升機場",
+				"ja": "ヘリポート",
+				"en": "Helipad"
+			},
+			"otherNames": [
+				{
+					"name": "直升机停机坪",
+					"note": "原译名"
+				}
+			],
+			"description": {
+				"zh-Hans": "这是游客参观本市的入口"
+			},
+			"stats": {
+				"size": "2×2",
+				"cost": "2,000G，每建造一个增加1,000G，最高50,000G",
+				"time": 50
+			},
+			"verified": false,
+			"sourceVersion": "Switch 版 v2（更新 131072）",
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 279 行（编号 10004）"
+		},
+		{
+			"id": "facility-280",
+			"names": {
+				"zh-Hans": "海底隧道",
+				"zh-Hant": "海底隧道",
+				"ja": "海底トンネル",
+				"en": "Undersea Tunnel"
+			},
+			"description": {
+				"zh-Hans": "这是游客参观本市的入口"
+			},
+			"stats": {
+				"size": "3×3",
+				"cost": "2,000G，每建造一个增加1,000G，最高50,000G",
+				"time": 50
+			},
+			"verified": false,
+			"sourceVersion": "Switch 版 v2（更新 131072）",
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 280 行（编号 10005）"
+		},
+		{
+			"id": "facility-281",
+			"names": {
+				"zh-Hans": "车站",
+				"zh-Hant": "車站",
+				"ja": "駅",
+				"en": "Train Station"
+			},
+			"description": {
+				"zh-Hans": "这是游客参观本市的入口"
+			},
+			"stats": {
+				"size": "4×4",
+				"cost": "2,000G，每建造一个增加1,000G，最高50,000G",
+				"time": 50
+			},
+			"verified": false,
+			"sourceVersion": "Switch 版 v2（更新 131072）",
+			"source": "Switch 版游戏数据：xls/English.lproj/ChipModel.txt 第 281 行（编号 10006）"
+		}
+	]
+}

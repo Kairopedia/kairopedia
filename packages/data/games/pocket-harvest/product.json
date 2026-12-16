@@ -1,0 +1,930 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "pocket-harvest",
+	"type": "product",
+	"label": "农作物与收获条件",
+	"columns": {
+		"seasons": {
+			"label": "季节"
+		},
+		"water": {
+			"label": "水分范围"
+		},
+		"chance": {
+			"label": "丰收几率",
+			"suffix": "%"
+		},
+		"price": {
+			"label": "价格（初始→最大）"
+		},
+		"harvest": {
+			"label": "收获量（初始→最大）"
+		},
+		"facility": {
+			"label": "设施"
+		},
+		"taste": {
+			"label": "口味（初始→最大）"
+		},
+		"element": {
+			"label": "元素"
+		},
+		"levels": {
+			"label": "各等级所需口味合计"
+		}
+	},
+	"items": [
+		{
+			"id": "product-0",
+			"names": {
+				"zh-Hans": "番茄",
+				"zh-Hant": "番茄",
+				"ja": "トマト",
+				"en": "Tomato"
+			},
+			"stats": {
+				"seasons": "春 夏 秋",
+				"water": "30 - 170",
+				"chance": 10,
+				"price": "950 → 1,425",
+				"harvest": "6 → 48",
+				"facility": "番茄农田",
+				"taste": "味道 6 → 180 · 口感 5 → 150 · 香味 3 → 90 · 外观 19 → 570",
+				"element": "绿叶 3",
+				"levels": "0 / 81 / 129 / 272 / 416 / 512"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/crop.txt 第 1 行",
+			"sourceVersion": "Switch 版 v5（更新 327680）；另据chips.txt 第 20 行"
+		},
+		{
+			"id": "product-13",
+			"names": {
+				"zh-Hans": "胡萝卜",
+				"zh-Hant": "胡蘿蔔",
+				"ja": "ニンジン",
+				"en": "Carrot"
+			},
+			"stats": {
+				"seasons": "春 夏 冬",
+				"water": "25 - 165",
+				"chance": 10,
+				"price": "800 → 1,200",
+				"harvest": "9 → 72",
+				"facility": "胡萝卜农田",
+				"taste": "味道 15 → 450 · 口感 6 → 180 · 香味 8 → 240 · 外观 3 → 90",
+				"element": "果汁 3",
+				"levels": "0 / 78 / 125 / 264 / 403 / 496"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/crop.txt 第 2 行",
+			"sourceVersion": "Switch 版 v5（更新 327680）；另据chips.txt 第 19 行"
+		},
+		{
+			"id": "product-18",
+			"names": {
+				"zh-Hans": "草莓",
+				"zh-Hant": "草莓",
+				"ja": "イチゴ",
+				"en": "Strawberry"
+			},
+			"stats": {
+				"seasons": "春 夏 冬",
+				"water": "40 - 180",
+				"chance": 10,
+				"price": "1,100 → 1,650",
+				"harvest": "5 → 40",
+				"facility": "草莓农田",
+				"taste": "味道 5 → 150 · 口感 3 → 90 · 香味 8 → 240 · 外观 19 → 570",
+				"element": "维生素 3",
+				"levels": "0 / 86 / 137 / 289 / 441 / 543"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/crop.txt 第 3 行",
+			"sourceVersion": "Switch 版 v5（更新 327680）；另据chips.txt 第 35 行"
+		},
+		{
+			"id": "product-23",
+			"names": {
+				"zh-Hans": "橘子",
+				"zh-Hant": "橘子",
+				"ja": "ミカン",
+				"en": "Orange"
+			},
+			"stats": {
+				"seasons": "夏 秋 冬",
+				"water": "45 - 185",
+				"chance": 10,
+				"price": "850 → 1,275",
+				"harvest": "4 → 32",
+				"facility": "橘子农田",
+				"taste": "味道 12 → 360 · 口感 2 → 60 · 香味 18 → 540 · 外观 4 → 120",
+				"element": "果味 3",
+				"levels": "0 / 88 / 140 / 297 / 454 / 558"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/crop.txt 第 4 行",
+			"sourceVersion": "Switch 版 v5（更新 327680）；另据chips.txt 第 39 行"
+		},
+		{
+			"id": "product-25",
+			"names": {
+				"zh-Hans": "苹果",
+				"zh-Hant": "蘋果",
+				"ja": "リンゴ",
+				"en": "Apple"
+			},
+			"stats": {
+				"seasons": "春 秋 冬",
+				"water": "35 - 175",
+				"chance": 10,
+				"price": "1,000 → 1,500",
+				"harvest": "8 → 64",
+				"facility": "苹果农田",
+				"taste": "味道 4 → 120 · 口感 3 → 90 · 香味 8 → 240 · 外观 19 → 570",
+				"element": "绿叶 3",
+				"levels": "0 / 83 / 133 / 281 / 428 / 527"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/crop.txt 第 5 行",
+			"sourceVersion": "Switch 版 v5（更新 327680）；另据chips.txt 第 40 行"
+		},
+		{
+			"id": "product-9",
+			"names": {
+				"zh-Hans": "土豆",
+				"zh-Hant": "馬鈴薯",
+				"ja": "ジャガイモ",
+				"en": "Potato"
+			},
+			"stats": {
+				"seasons": "春 夏",
+				"water": "30 - 170",
+				"chance": 10,
+				"price": "750 → 1,125",
+				"harvest": "6 → 48",
+				"facility": "土豆农田",
+				"taste": "味道 20 → 600 · 口感 10 → 300 · 香味 5 → 150 · 外观 4 → 120",
+				"element": "淀粉 3 · 蜂王浆 3",
+				"levels": "0 / 96 / 152 / 322 / 491 / 605"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/crop.txt 第 6 行",
+			"sourceVersion": "Switch 版 v5（更新 327680）；另据chips.txt 第 21 行"
+		},
+		{
+			"id": "product-14",
+			"names": {
+				"zh-Hans": "洋葱",
+				"zh-Hant": "洋蔥",
+				"ja": "タマネギ",
+				"en": "Onion"
+			},
+			"stats": {
+				"seasons": "春 夏 秋",
+				"water": "10 - 150",
+				"chance": 10,
+				"price": "950 → 1,425",
+				"harvest": "5 → 40",
+				"facility": "洋葱农田",
+				"taste": "味道 12 → 360 · 口感 13 → 390 · 香味 3 → 90 · 外观 6 → 180",
+				"element": "中药 3",
+				"levels": "0 / 83 / 133 / 281 / 428 / 527"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/crop.txt 第 7 行",
+			"sourceVersion": "Switch 版 v5（更新 327680）；另据chips.txt 第 22 行"
+		},
+		{
+			"id": "product-2",
+			"names": {
+				"zh-Hans": "黄瓜",
+				"zh-Hant": "黃瓜",
+				"ja": "キュウリ",
+				"en": "Cucumber"
+			},
+			"stats": {
+				"seasons": "春 夏 秋",
+				"water": "30 - 170",
+				"chance": 10,
+				"price": "900 → 1,350",
+				"harvest": "8 → 64",
+				"facility": "黄瓜农田",
+				"taste": "味道 5 → 150 · 口感 15 → 450 · 香味 6 → 180 · 外观 3 → 90",
+				"element": "维生素 3",
+				"levels": "0 / 71 / 113 / 239 / 365 / 450"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/crop.txt 第 8 行",
+			"sourceVersion": "Switch 版 v5（更新 327680）；另据chips.txt 第 23 行"
+		},
+		{
+			"id": "product-12",
+			"names": {
+				"zh-Hans": "白萝卜",
+				"zh-Hant": "蘿蔔",
+				"ja": "ダイコン",
+				"en": "Radish"
+			},
+			"stats": {
+				"seasons": "春 秋 冬",
+				"water": "15 - 155",
+				"chance": 10,
+				"price": "1,050 → 1,575",
+				"harvest": "6 → 48",
+				"facility": "白萝卜农田",
+				"taste": "味道 20 → 600 · 口感 3 → 90 · 香味 3 → 90 · 外观 9 → 270",
+				"element": "果汁 3",
+				"levels": "0 / 86 / 137 / 289 / 441 / 543"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/crop.txt 第 9 行",
+			"sourceVersion": "Switch 版 v5（更新 327680）；另据chips.txt 第 24 行"
+		},
+		{
+			"id": "product-1",
+			"names": {
+				"zh-Hans": "樱桃番茄",
+				"zh-Hant": "小番茄",
+				"ja": "プチトマト",
+				"en": "Cherry Tomato"
+			},
+			"stats": {
+				"seasons": "春 夏",
+				"water": "30 - 170",
+				"chance": 15,
+				"price": "700 → 1,050",
+				"harvest": "9 → 72",
+				"facility": "樱桃番茄农田",
+				"taste": "味道 25 → 750 · 口感 5 → 150 · 香味 3 → 90 · 外观 2 → 60",
+				"element": "果味 3",
+				"levels": "0 / 86 / 137 / 289 / 441 / 543"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/crop.txt 第 10 行",
+			"sourceVersion": "Switch 版 v5（更新 327680）；另据chips.txt 第 25 行"
+		},
+		{
+			"id": "product-24",
+			"names": {
+				"zh-Hans": "西柚",
+				"zh-Hant": "葡萄柚",
+				"ja": "ｸﾞﾚｰﾌﾟﾌﾙｰﾂ",
+				"en": "Grapefruit"
+			},
+			"stats": {
+				"seasons": "春 夏",
+				"water": "45 - 185",
+				"chance": 15,
+				"price": "1,100 → 1,650",
+				"harvest": "5 → 40",
+				"facility": "西柚农田",
+				"taste": "味道 3 → 90 · 口感 4 → 120 · 香味 32 → 960 · 外观 6 → 180",
+				"element": "绿叶 3",
+				"levels": "0 / 110 / 176 / 371 / 567 / 698"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/crop.txt 第 11 行",
+			"sourceVersion": "Switch 版 v5（更新 327680）；另据chips.txt 第 41 行"
+		},
+		{
+			"id": "product-5",
+			"names": {
+				"zh-Hans": "莴苣",
+				"zh-Hant": "萵苣",
+				"ja": "レタス",
+				"en": "Lettuce"
+			},
+			"stats": {
+				"seasons": "春 夏 冬",
+				"water": "45 - 185",
+				"chance": 10,
+				"price": "1,050 → 1,575",
+				"harvest": "5 → 40",
+				"facility": "莴苣农田",
+				"taste": "味道 2 → 60 · 口感 22 → 660 · 香味 3 → 90 · 外观 6 → 180",
+				"element": "中药 3",
+				"levels": "0 / 81 / 129 / 272 / 416 / 512"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/crop.txt 第 12 行",
+			"sourceVersion": "Switch 版 v5（更新 327680）；另据chips.txt 第 26 行"
+		},
+		{
+			"id": "product-17",
+			"names": {
+				"zh-Hans": "麦子",
+				"zh-Hant": "麥子",
+				"ja": "ムギ",
+				"en": "Wheat"
+			},
+			"stats": {
+				"seasons": "夏 秋",
+				"water": "40 - 180",
+				"chance": 20,
+				"price": "600 → 900",
+				"harvest": "5 → 40",
+				"facility": "麦田",
+				"taste": "味道 20 → 600 · 口感 2 → 60 · 香味 8 → 240 · 外观 5 → 150",
+				"element": "淀粉 5",
+				"levels": "0 / 86 / 137 / 289 / 441 / 543"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/crop.txt 第 13 行",
+			"sourceVersion": "Switch 版 v5（更新 327680）；另据chips.txt 第 27 行"
+		},
+		{
+			"id": "product-11",
+			"names": {
+				"zh-Hans": "豌豆",
+				"zh-Hant": "豌豆",
+				"ja": "ｻﾔｴﾝﾄﾞｳ",
+				"en": "Bean"
+			},
+			"stats": {
+				"seasons": "春 夏",
+				"water": "35 - 175",
+				"chance": 15,
+				"price": "1,100 → 1,650",
+				"harvest": "8 → 64",
+				"facility": "豌豆农田",
+				"taste": "味道 6 → 180 · 口感 27 → 810 · 香味 2 → 60 · 外观 7 → 210",
+				"element": "果汁 4",
+				"levels": "0 / 103 / 164 / 347 / 529 / 651"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/crop.txt 第 14 行",
+			"sourceVersion": "Switch 版 v5（更新 327680）；另据chips.txt 第 28 行"
+		},
+		{
+			"id": "product-10",
+			"names": {
+				"zh-Hans": "地瓜",
+				"zh-Hant": "地瓜",
+				"ja": "サツマイモ",
+				"en": "Sweet Potato"
+			},
+			"stats": {
+				"seasons": "夏 秋",
+				"water": "25 - 165",
+				"chance": 20,
+				"price": "1,300 → 1,950",
+				"harvest": "8 → 64",
+				"facility": "地瓜农田",
+				"taste": "味道 32 → 960 · 口感 9 → 270 · 香味 6 → 180 · 外观 8 → 240",
+				"element": "淀粉 8",
+				"levels": "0 / 135 / 215 / 454 / 693 / 853"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/crop.txt 第 15 行",
+			"sourceVersion": "Switch 版 v5（更新 327680）；另据chips.txt 第 29 行"
+		},
+		{
+			"id": "product-26",
+			"names": {
+				"zh-Hans": "梨",
+				"zh-Hant": "梨",
+				"ja": "ナシ",
+				"en": "Pear"
+			},
+			"stats": {
+				"seasons": "夏 秋",
+				"water": "45 - 185",
+				"chance": 15,
+				"price": "1,000 → 1,500",
+				"harvest": "5 → 40",
+				"facility": "梨子农田",
+				"taste": "味道 12 → 360 · 口感 33 → 990 · 香味 7 → 210 · 外观 6 → 180",
+				"element": "果味 5",
+				"levels": "0 / 142 / 226 / 479 / 731 / 899"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/crop.txt 第 16 行",
+			"sourceVersion": "Switch 版 v5（更新 327680）；另据chips.txt 第 42 行"
+		},
+		{
+			"id": "product-3",
+			"names": {
+				"zh-Hans": "西瓜",
+				"zh-Hant": "西瓜",
+				"ja": "スイカ",
+				"en": "Watermelon"
+			},
+			"stats": {
+				"seasons": "春 夏",
+				"water": "40 - 180",
+				"chance": 20,
+				"price": "2,500 → 3,750",
+				"harvest": "8 → 64",
+				"facility": "西瓜农田",
+				"taste": "味道 5 → 150 · 口感 24 → 720 · 香味 5 → 150 · 外观 24 → 720",
+				"element": "绿叶 2 · 成分表 1",
+				"levels": "0 / 142 / 226 / 479 / 731 / 899"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/crop.txt 第 17 行",
+			"sourceVersion": "Switch 版 v5（更新 327680）；另据chips.txt 第 37 行"
+		},
+		{
+			"id": "product-6",
+			"names": {
+				"zh-Hans": "白菜",
+				"zh-Hant": "高麗菜",
+				"ja": "キャベツ",
+				"en": "Cabbage"
+			},
+			"stats": {
+				"seasons": "春 夏",
+				"water": "30 - 170",
+				"chance": 15,
+				"price": "1,500 → 2,250",
+				"harvest": "6 → 48",
+				"facility": "白菜农田",
+				"taste": "味道 12 → 360 · 口感 8 → 240 · 香味 6 → 180 · 外观 33 → 990",
+				"element": "蜂王浆 4",
+				"levels": "0 / 145 / 230 / 487 / 743 / 915"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/crop.txt 第 18 行",
+			"sourceVersion": "Switch 版 v5（更新 327680）；另据chips.txt 第 30 行"
+		},
+		{
+			"id": "product-15",
+			"names": {
+				"zh-Hans": "葱",
+				"zh-Hant": "蔥",
+				"ja": "ネギ",
+				"en": "Green Onion"
+			},
+			"stats": {
+				"seasons": "春 夏",
+				"water": "10 - 150",
+				"chance": 15,
+				"price": "900 → 1,350",
+				"harvest": "5 → 40",
+				"facility": "大葱农田",
+				"taste": "味道 28 → 840 · 口感 11 → 330 · 香味 2 → 60 · 外观 8 → 240",
+				"element": "蜂王浆 4",
+				"levels": "0 / 120 / 191 / 404 / 617 / 760"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/crop.txt 第 19 行",
+			"sourceVersion": "Switch 版 v5（更新 327680）；另据chips.txt 第 31 行"
+		},
+		{
+			"id": "product-20",
+			"names": {
+				"zh-Hans": "葡萄",
+				"zh-Hant": "葡萄",
+				"ja": "ブドウ",
+				"en": "Grape"
+			},
+			"stats": {
+				"seasons": "夏 秋",
+				"water": "45 - 185",
+				"chance": 20,
+				"price": "5,100 → 7,650",
+				"harvest": "6 → 48",
+				"facility": "葡萄农田",
+				"taste": "味道 58 → 999 · 口感 14 → 420 · 香味 8 → 240 · 外观 38 → 999",
+				"element": "维生素 6"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/crop.txt 第 20 行",
+			"sourceVersion": "Switch 版 v5（更新 327680）；另据chips.txt 第 43 行"
+		},
+		{
+			"id": "product-22",
+			"names": {
+				"zh-Hans": "桃子",
+				"zh-Hant": "桃子",
+				"ja": "モモ",
+				"en": "Peach"
+			},
+			"stats": {
+				"seasons": "夏 秋",
+				"water": "40 - 180",
+				"chance": 20,
+				"price": "4,100 → 6,150",
+				"harvest": "5 → 40",
+				"facility": "桃子农田",
+				"taste": "味道 42 → 999 · 口感 5 → 150 · 香味 33 → 990 · 外观 24 → 720",
+				"element": "果味 2 · 成分表 1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/crop.txt 第 21 行",
+			"sourceVersion": "Switch 版 v5（更新 327680）；另据chips.txt 第 44 行"
+		},
+		{
+			"id": "product-16",
+			"names": {
+				"zh-Hans": "玉米",
+				"zh-Hant": "玉米",
+				"ja": "ﾄｳﾓﾛｺｼ",
+				"en": "Corn"
+			},
+			"stats": {
+				"seasons": "春 夏",
+				"water": "30 - 170",
+				"chance": 25,
+				"price": "1,100 → 1,650",
+				"harvest": "6 → 48",
+				"facility": "玉米农田",
+				"taste": "味道 36 → 999 · 口感 36 → 999 · 香味 5 → 150 · 外观 8 → 240",
+				"element": "淀粉 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/crop.txt 第 22 行",
+			"sourceVersion": "Switch 版 v5（更新 327680）；另据chips.txt 第 32 行"
+		},
+		{
+			"id": "product-4",
+			"names": {
+				"zh-Hans": "蜜瓜",
+				"zh-Hant": "哈蜜瓜",
+				"ja": "メロン",
+				"en": "Melon"
+			},
+			"stats": {
+				"seasons": "夏 秋",
+				"water": "45 - 185",
+				"chance": 25,
+				"price": "5,900 → 8,850",
+				"harvest": "5 → 40",
+				"facility": "蜜瓜农田",
+				"taste": "味道 38 → 999 · 口感 4 → 120 · 香味 3 → 90 · 外观 68 → 999",
+				"element": "果味 3 · 成分表 1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/crop.txt 第 23 行",
+			"sourceVersion": "Switch 版 v5（更新 327680）；另据chips.txt 第 38 行"
+		},
+		{
+			"id": "product-21",
+			"names": {
+				"zh-Hans": "栗子",
+				"zh-Hant": "栗子",
+				"ja": "栗",
+				"en": "Chestnut"
+			},
+			"stats": {
+				"seasons": "夏 秋",
+				"water": "15 - 155",
+				"chance": 15,
+				"price": "1,400 → 2,100",
+				"harvest": "9 → 72",
+				"facility": "栗子农田",
+				"taste": "味道 7 → 210 · 口感 12 → 360 · 香味 2 → 60 · 外观 24 → 720",
+				"element": "淀粉 4",
+				"levels": "0 / 110 / 176 / 371 / 567 / 698"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/crop.txt 第 24 行",
+			"sourceVersion": "Switch 版 v5（更新 327680）；另据chips.txt 第 45 行"
+		},
+		{
+			"id": "product-27",
+			"names": {
+				"zh-Hans": "香蕉",
+				"zh-Hant": "香蕉",
+				"ja": "バナナ",
+				"en": "Banana"
+			},
+			"stats": {
+				"seasons": "春 夏",
+				"water": "35 - 175",
+				"chance": 10,
+				"price": "600 → 900",
+				"harvest": "9 → 72",
+				"facility": "香蕉农田",
+				"taste": "味道 9 → 270 · 口感 5 → 150 · 香味 22 → 660 · 外观 16 → 480",
+				"element": "果汁 6",
+				"levels": "0 / 127 / 203 / 429 / 655 / 806"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/crop.txt 第 25 行",
+			"sourceVersion": "Switch 版 v5（更新 327680）；另据chips.txt 第 46 行"
+		},
+		{
+			"id": "product-28",
+			"names": {
+				"zh-Hans": "椰子",
+				"zh-Hant": "椰子",
+				"ja": "ココナッツ",
+				"en": "Coconut"
+			},
+			"stats": {
+				"seasons": "夏",
+				"water": "40 - 180",
+				"chance": 25,
+				"price": "1,600 → 2,400",
+				"harvest": "9 → 72",
+				"facility": "椰子农田",
+				"taste": "味道 6 → 180 · 口感 16 → 480 · 香味 65 → 999 · 外观 4 → 120",
+				"element": "绿叶 3 · 成分表 1",
+				"levels": "0 / 175 / 260 / 513 / 766 / 935"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/crop.txt 第 26 行",
+			"sourceVersion": "Switch 版 v5（更新 327680）；另据chips.txt 第 47 行"
+		},
+		{
+			"id": "product-29",
+			"names": {
+				"zh-Hans": "火龙果",
+				"zh-Hant": "火龍果",
+				"ja": "ﾄﾞﾗｺﾞﾝﾌﾙｰﾂ",
+				"en": "Dragonfruit"
+			},
+			"stats": {
+				"seasons": "夏",
+				"water": "45 - 185",
+				"chance": 25,
+				"price": "1,600 → 2,400",
+				"harvest": "6 → 48",
+				"facility": "火龙果农田",
+				"taste": "味道 42 → 999 · 口感 9 → 270 · 香味 8 → 240 · 外观 9 → 270",
+				"element": "成分表 2",
+				"levels": "0 / 154 / 239 / 496 / 752 / 924"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/crop.txt 第 27 行",
+			"sourceVersion": "Switch 版 v5（更新 327680）；另据chips.txt 第 48 行"
+		},
+		{
+			"id": "product-19",
+			"names": {
+				"zh-Hans": "蓝莓",
+				"zh-Hant": "藍莓",
+				"ja": "ﾌﾞﾙｰﾍﾞﾘｰ",
+				"en": "Blueberry"
+			},
+			"stats": {
+				"seasons": "秋 冬",
+				"water": "35 - 175",
+				"chance": 15,
+				"price": "1,300 → 1,950",
+				"harvest": "8 → 64",
+				"facility": "蓝莓农田",
+				"taste": "味道 21 → 630 · 口感 5 → 150 · 香味 2 → 60 · 外观 14 → 420",
+				"element": "维生素 1 · 果味 1 · 成分表 1",
+				"levels": "0 / 103 / 164 / 347 / 529 / 651"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/crop.txt 第 28 行",
+			"sourceVersion": "Switch 版 v5（更新 327680）；另据chips.txt 第 36 行"
+		},
+		{
+			"id": "product-7",
+			"names": {
+				"zh-Hans": "青椒",
+				"zh-Hant": "青椒",
+				"ja": "ピーマン",
+				"en": "Pepper"
+			},
+			"stats": {
+				"seasons": "春 夏",
+				"water": "30 - 170",
+				"chance": 10,
+				"price": "700 → 1,050",
+				"harvest": "8 → 64",
+				"facility": "青椒农田",
+				"taste": "味道 20 → 600 · 口感 6 → 180 · 香味 5 → 150 · 外观 11 → 330",
+				"element": "中药 2 · 蜂王浆 2",
+				"levels": "0 / 103 / 164 / 347 / 529 / 651"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/crop.txt 第 29 行",
+			"sourceVersion": "Switch 版 v5（更新 327680）；另据chips.txt 第 33 行"
+		},
+		{
+			"id": "product-8",
+			"names": {
+				"zh-Hans": "茄子",
+				"zh-Hant": "茄子",
+				"ja": "ナス",
+				"en": "Eggplant"
+			},
+			"stats": {
+				"seasons": "夏 秋",
+				"water": "35 - 175",
+				"chance": 15,
+				"price": "1,100 → 1,650",
+				"harvest": "8 → 64",
+				"facility": "茄子农田",
+				"taste": "味道 8 → 240 · 口感 12 → 360 · 香味 3 → 90 · 外观 28 → 840",
+				"element": "蜂王浆 4",
+				"levels": "0 / 125 / 199 / 421 / 643 / 791"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/crop.txt 第 30 行",
+			"sourceVersion": "Switch 版 v5（更新 327680）；另据chips.txt 第 34 行"
+		},
+		{
+			"id": "product-30",
+			"names": {
+				"zh-Hans": "鸡蛋",
+				"zh-Hant": "雞蛋",
+				"ja": "卵",
+				"en": "Egg"
+			},
+			"stats": {
+				"seasons": "春 夏 秋 冬",
+				"water": "40 - 180",
+				"chance": 10,
+				"price": "800 → 1,200",
+				"harvest": "8 → 64",
+				"facility": "鸡舍",
+				"taste": "味道 24 → 720 · 口感 3 → 90 · 香味 5 → 150 · 外观 3 → 90",
+				"element": "果汁 4",
+				"levels": "0 / 86 / 137 / 289 / 441 / 543"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/crop.txt 第 31 行",
+			"sourceVersion": "Switch 版 v5（更新 327680）；另据chips.txt 第 49 行"
+		},
+		{
+			"id": "product-31",
+			"names": {
+				"zh-Hans": "火腿",
+				"zh-Hant": "火腿",
+				"ja": "ハム",
+				"en": "Ham"
+			},
+			"stats": {
+				"seasons": "春 夏 秋 冬",
+				"water": "40 - 180",
+				"chance": 10,
+				"price": "1,100 → 1,650",
+				"harvest": "5 → 40",
+				"facility": "猪圈",
+				"taste": "味道 38 → 999 · 口感 24 → 720 · 香味 2 → 60 · 外观 3 → 90",
+				"element": "果汁 4",
+				"levels": "0 / 157 / 247 / 518 / 788 / 968"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/crop.txt 第 32 行",
+			"sourceVersion": "Switch 版 v5（更新 327680）；另据chips.txt 第 50 行"
+		},
+		{
+			"id": "product-32",
+			"names": {
+				"zh-Hans": "牛奶",
+				"zh-Hant": "牛奶",
+				"ja": "ミルク",
+				"en": "Milk"
+			},
+			"stats": {
+				"seasons": "春 夏 秋 冬",
+				"water": "40 - 180",
+				"chance": 10,
+				"price": "500 → 750",
+				"harvest": "10 → 80",
+				"facility": "牛棚",
+				"taste": "味道 16 → 480 · 口感 16 → 480 · 香味 24 → 720 · 外观 1 → 30",
+				"element": "果味 5",
+				"levels": "0 / 140 / 222 / 470 / 718 / 884"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/crop.txt 第 33 行",
+			"sourceVersion": "Switch 版 v5（更新 327680）；另据chips.txt 第 51 行"
+		},
+		{
+			"id": "product-37",
+			"names": {
+				"zh-Hans": "毛线",
+				"zh-Hant": "毛線",
+				"ja": "毛糸",
+				"en": "Wool"
+			},
+			"stats": {
+				"seasons": "春 夏 秋 冬",
+				"water": "40 - 180",
+				"chance": 15,
+				"price": "1,600 → 2,400",
+				"harvest": "7 → 56",
+				"facility": "羊圈",
+				"taste": "味道 1 → 30 · 口感 1 → 30 · 香味 1 → 30 · 外观 12 → 360",
+				"element": "成分表 1",
+				"levels": "0 / 37 / 59 / 124 / 189 / 233"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/crop.txt 第 34 行",
+			"sourceVersion": "Switch 版 v5（更新 327680）；另据chips.txt 第 52 行"
+		},
+		{
+			"id": "product-36",
+			"names": {
+				"zh-Hans": "羊驼毛衣",
+				"zh-Hant": "羊駝毛衣",
+				"ja": "ｱﾙﾊﾟｶｾｰﾀｰ",
+				"en": "Alpaca Shirt"
+			},
+			"stats": {
+				"seasons": "春 夏 秋 冬",
+				"water": "40 - 180",
+				"chance": 15,
+				"price": "4,100 → 6,150",
+				"harvest": "5 → 40",
+				"facility": "羊驼小屋",
+				"taste": "味道 1 → 30 · 口感 1 → 30 · 香味 1 → 30 · 外观 24 → 720",
+				"element": "成分表 1",
+				"levels": "0 / 66 / 105 / 223 / 340 / 419"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/crop.txt 第 35 行",
+			"sourceVersion": "Switch 版 v5（更新 327680）；另据chips.txt 第 53 行"
+		},
+		{
+			"id": "product-38",
+			"names": {
+				"zh-Hans": "水豚娃娃",
+				"zh-Hant": "水豚娃娃",
+				"ja": "ｶﾋﾟﾊﾞﾗ人形",
+				"en": "Capybara Doll"
+			},
+			"stats": {
+				"seasons": "春 夏 秋 冬",
+				"water": "40 - 180",
+				"chance": 15,
+				"price": "2,600 → 3,900",
+				"harvest": "6 → 48",
+				"facility": "水豚小屋",
+				"taste": "味道 1 → 30 · 口感 1 → 30 · 香味 1 → 30 · 外观 18 → 540",
+				"element": "成分表 1",
+				"levels": "0 / 51 / 82 / 173 / 265 / 326"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/crop.txt 第 36 行",
+			"sourceVersion": "Switch 版 v5（更新 327680）；另据chips.txt 第 54 行"
+		},
+		{
+			"id": "product-33",
+			"names": {
+				"zh-Hans": "开罗君娃娃",
+				"zh-Hant": "Kairo君娃娃",
+				"ja": "ｶｲﾛ君人形",
+				"en": "Kairobot Doll"
+			},
+			"stats": {
+				"seasons": "春 夏 秋 冬",
+				"water": "40 - 180",
+				"chance": 20,
+				"price": "6,200 → 9,300",
+				"harvest": "3 → 24",
+				"facility": "开罗君小屋",
+				"taste": "味道 1 → 30 · 口感 1 → 30 · 香味 5 → 150 · 外观 36 → 999",
+				"element": "成分表 1",
+				"levels": "0 / 101 / 160 / 335 / 509 / 626"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/crop.txt 第 37 行",
+			"sourceVersion": "Switch 版 v5（更新 327680）；另据chips.txt 第 56 行"
+		},
+		{
+			"id": "product-34",
+			"names": {
+				"zh-Hans": "开罗姬娃娃",
+				"zh-Hant": "Kairo姬娃娃",
+				"ja": "ｿﾌ子姫人形",
+				"en": "Sally Prin Doll"
+			},
+			"stats": {
+				"seasons": "春 夏 秋 冬",
+				"water": "40 - 180",
+				"chance": 20,
+				"price": "9,000 → 13,500",
+				"harvest": "3 → 24",
+				"facility": "开罗姬小屋",
+				"taste": "味道 1 → 30 · 口感 1 → 30 · 香味 36 → 999 · 外观 36 → 999",
+				"element": "成分表 1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/crop.txt 第 38 行",
+			"sourceVersion": "Switch 版 v5（更新 327680）；另据chips.txt 第 57 行"
+		},
+		{
+			"id": "product-35",
+			"names": {
+				"zh-Hans": "极猩猩娃娃",
+				"zh-Hant": "G猩猩娃娃",
+				"ja": "ﾁﾝﾊﾟﾝG人形",
+				"en": "Chimpan Z Doll"
+			},
+			"stats": {
+				"seasons": "春 夏 秋 冬",
+				"water": "40 - 180",
+				"chance": 20,
+				"price": "4,800 → 7,200",
+				"harvest": "3 → 24",
+				"facility": "猩猩小屋",
+				"taste": "味道 1 → 30 · 口感 1 → 30 · 香味 24 → 720 · 外观 24 → 720",
+				"element": "成分表 1",
+				"levels": "0 / 123 / 195 / 413 / 630 / 775"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/crop.txt 第 39 行",
+			"sourceVersion": "Switch 版 v5（更新 327680）；另据chips.txt 第 55 行"
+		}
+	]
+}

@@ -1,0 +1,67 @@
+# `@kairopedia/data`
+
+Kairopedia 的结构化开罗游戏数据库，覆盖 101 款开罗游戏的基础档案、多语言名称、发售年表、系列关联、要素图鉴与相性组合数据。
+
+## 许可说明（版权边界）
+
+- **结构化 JSON 数据**：除下述第三方官方素材外，本包内的客观结构化 JSON 数据（`games/*/game.json`、词条目录与 `combos.json`）依据 [CC BY-SA 4.0](./LICENSE) 许可协议开放共享。
+- **官方素材**：游戏图标、商店截图、游戏原文，以及 `games/*/combo-icons/` 目录整体（从游戏中提取的图鉴、相性和角色配图及其清单）归 **© Kairosoft** 及各联名 IP 权利方所有，**不适用 CC BY-SA 4.0 许可**。
+
+## 目录结构
+
+```text
+packages/data/games/<game-id>/
+├── game.json             # 作品基础档案（多语言名称、发售年表、App Store、series、tags 等）
+├── icon.<ext>            # 官方应用图标 / 复古精灵图（© Kairosoft）
+├── official/             # 官方隔离目录（© Kairosoft，不适用 CC BY-SA 4.0）
+│   ├── media.json        # 官网链接、官方简介与截图元数据
+│   └── *.webp            # 按平台收录的实机截图，每个平台最多 4 张
+├── combo-icons/          # 图鉴配图与 manifest.json（© Kairosoft，不适用 CC BY-SA 4.0）
+├── facilities.json       # 可选要素目录
+└── combos.json           # 可选相性组合表
+```
+
+每作在 `game.json` 的 `catalogTypes` 中声明图鉴分类和顺序。图鉴顶层的 `label` 指定本作的表名，省略时沿用通用分类名。继承费用、结算计分等没有对应分类的规则表使用 `mechanic`。外部资料在每条 `source` 中填写对应的完整 HTTP(S) 链接，页面会合并同一表内的重复链接。未经实机核对的资料标为 `verified: false`。
+
+从特定版本的数据表整理的条目用 `sourceVersion` 记录地区和版本号，例如 `日版 1.1.9`。版本数据或攻略对照不能代替实机验证，只有在游戏内复现后才能标为 `verified: true`。
+
+各图鉴可用 `columns` 按显示顺序为 `stats` 字段指定 `label` 和可选的 `suffix`，例如 `school.json` 的 `cost` 表示升级费用，`research.json` 的 `cost` 表示研究费用。未指定的字段沿用通用列定义。玩法问答另存于 `content/guides/basics/<game-id>.json`。分类的 `title` 只写读者看到的标题，游戏版本、数据表、ID 和「简中暂译」等整理出处写进该分类的 `source`，页面不显示。
+
+图鉴可用 `highlights` 按顺序指定最多两个摘要字段，例如 `"highlights": ["build", "size"]`。字段必须互不重复且在本组 `stats` 中出现。省略时按列顺序取词条的前两个短属性，填 `[]` 可关闭摘要。其余属性仍显示在详情中。
+
+完整配图默认卡片，部分配图默认表格、可切换卡片，无图使用表格。缺图不影响搜索、筛选和详情。
+
+作品有专用评级名称时，在 `combos.json` 的 `ratingLabels` 中按评级填写多语言名称，未填写的沿用默认名称。例如《动画制作物语》的 `creative` 显示为「绝妙」。`bonus` 只记录额外效果，重复填写评级会让双要素组合失去分组展示。
+
+## 图鉴素材
+
+图鉴与反查配图只从本作的 Switch 游戏包（NSP）或 Android 游戏包（APK）提取。WikiWiki 可用于核对词条资料，不用网页图片、宣传素材或自行绘制的图片补缺。没有合适的包、无法解析资源或不能确定词条对应关系时留空。
+
+每批只用一个游戏包。顶层 `source` 填写包文件名，`nspSha256` 或 `apkSha256` 填写对应文件的 SHA-256（64 位小写十六进制）。每张图在 `origin` 记录包内资源定位，从图集裁切时记录原图路径和裁切坐标。单图不能另填 `source`。
+
+原始素材、裁切图和 `batch.json` 放在独立的私有目录，与导入生成的 `combo-icons/` 一样不提交到 Git。每款作品使用独立的 `batch.json`，`file` 相对于清单。按游戏、分类、词条 ID 和中文名核对，不能根据行号、译名相似或续作关系猜图。保留实际像素，不预先放大。
+
+```json
+{
+	"game": "hot-springs-story-2",
+	"source": "hot-springs-story-2-1.5.4.apk",
+	"apkSha256": "<替换为 APK 的 64 位小写十六进制摘要>",
+	"images": [
+		{ "type": "region", "id": "region-1", "name": "油菜花田", "file": "canola.png", "origin": "canola.png" }
+	]
+}
+```
+
+在仓库根目录运行 `uv run --with pillow python packages/data/scripts/import-catalog-icons.py /path/to/batch.json`。每次导入是整款游戏的完整快照，校验通过后替换 `combo-icons/`，未列出的旧图会移除。首次接入前先移走未托管的旧目录。清单重复、名称不符、空图、动图或转码丢失可见像素都会中止导入。
+
+`pnpm --filter @kairopedia/web dev` 和 `build` 只复制当前图鉴仍收录的游戏包配图及其匹配场景。旧清单中的网页补图（含混合批次）、已删除的分类和词条及其场景会被跳过，不改动本机原图和清单。保留的 WebP 复核 SHA-256 后复制到 `apps/web/src/catalog-preview/`，由图鉴、反查和角色库共用同一张图，默认按原宽高的 2× 显示。更新清单后重新构建或重启开发服务。
+
+配图随正式构建发布，只用于识别词条和角色，`/about` 注明素材归 © Kairosoft 及相应权利方所有。店员、角色和顾客分类的配图同时进入页头和首页的随机角色。权利方要求撤下某款作品的素材时，删除该作的 `combo-icons/` 后重新部署。
+
+## 生成补录清单
+
+在仓库根目录运行 `node packages/data/scripts/coverage.ts > coverage.csv`。脚本先校验游戏数据，再汇总官网、问答和图鉴来源。无逐条来源的记录仍可能有作品级说明；报告不检查链接是否可访问，也不代表实机核验。
+
+清单按相同 ID 对照[分类矩阵](../../docs/data-architecture.md#五每款游戏的分类矩阵)和[逐作调查](../../docs/data-architecture.md#六其余-40-款逐作调查)，不借用续作或 DX 版的分类。筛选「独立调查来源」非空即可查看补查的作品及版本限制。攻略目录能定位资料表，官方介绍只证明有相关玩法。新作品没有参考时显示「待独立调查」。
+
+「未匹配」是待调查的线索，已有条目的分类也可能不完整。「需判断如何建表」列出没有直接映射的分类，例如配方可能适合放在料理表。示例数按来源中明确标有「脚手架」的图鉴和组合统计。

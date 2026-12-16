@@ -1,0 +1,793 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "skating-rink-story",
+	"type": "staff",
+	"label": "教练招募与能力成长",
+	"columns": {
+		"get": {
+			"label": "发现方式"
+		},
+		"rank": {
+			"label": "出现级别（估算）"
+		},
+		"fee": {
+			"label": "签约费"
+		},
+		"salary": {
+			"label": "月薪（1至9级，估算）"
+		},
+		"research": {
+			"label": "升级研究点数（1至8级，估算）"
+		},
+		"energy": {
+			"label": "体力（初始 → 最佳）"
+		},
+		"tech": {
+			"label": "技术（初始 → 最佳）"
+		},
+		"teach": {
+			"label": "指导（初始 → 最佳）"
+		},
+		"charm": {
+			"label": "魅力（初始 → 最佳）"
+		},
+		"skills": {
+			"label": "习得技巧"
+		},
+		"offerCost": {
+			"label": "招聘费（每次）"
+		}
+	},
+	"items": [
+		{
+			"id": "staff-w0",
+			"names": {
+				"zh-Hans": "本田滑",
+				"zh-Hant": "本田滑",
+				"ja": "本田すべる",
+				"en": "Gideon Glider"
+			},
+			"stats": {
+				"get": "熟人介绍",
+				"rank": 1,
+				"fee": 14000,
+				"salary": "1,100 → 4,200",
+				"research": "10 → 200",
+				"energy": "7 → 26",
+				"tech": "8 → 28",
+				"teach": "7 → 26",
+				"charm": "5 → 23",
+				"skills": "直立旋转、后点冰跳、弓步滑行",
+				"offerCost": 20000
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/clerk.txt 第 2 行（编号 0）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据jobOfferArea.txt 第 2 行（编号 0）"
+		},
+		{
+			"id": "staff-w1",
+			"names": {
+				"zh-Hans": "山崎先",
+				"zh-Hant": "山崎咲",
+				"ja": "山崎サキ",
+				"en": "Ruby Trudy"
+			},
+			"stats": {
+				"get": "熟人介绍",
+				"rank": 1,
+				"fee": 44000,
+				"salary": "2,000 → 6,000",
+				"research": "15 → 220",
+				"energy": "7 → 26",
+				"tech": "12 → 34",
+				"teach": "14 → 37",
+				"charm": "17 → 41",
+				"skills": "直立旋转、后点冰跳、弓步滑行",
+				"offerCost": 20000
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/clerk.txt 第 3 行（编号 1）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据jobOfferArea.txt 第 2 行（编号 0）"
+		},
+		{
+			"id": "staff-w2",
+			"names": {
+				"zh-Hans": "向井勇次",
+				"zh-Hant": "向井裕二",
+				"ja": "向井ゆうじ",
+				"en": "Rocky Rhodes"
+			},
+			"stats": {
+				"get": "杂志招聘",
+				"rank": 2,
+				"fee": 84000,
+				"salary": "2,800 → 7,600",
+				"research": "20 → 250",
+				"energy": "16 → 46",
+				"tech": "26 → 61",
+				"teach": "19 → 50",
+				"charm": "11 → 38",
+				"skills": "直立旋转、后点冰跳、弓步滑行",
+				"offerCost": 130000
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/clerk.txt 第 4 行（编号 2）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据jobOfferArea.txt 第 3 行（编号 1）"
+		},
+		{
+			"id": "staff-w3",
+			"names": {
+				"zh-Hans": "东云真希",
+				"zh-Hant": "東雲真希",
+				"ja": "東雲まき",
+				"en": "Sunny Raiz"
+			},
+			"stats": {
+				"get": "杂志招聘",
+				"rank": 3,
+				"fee": 184500,
+				"salary": "4,200 → 10,400",
+				"research": "25 → 270",
+				"energy": "11 → 44",
+				"tech": "35 → 80",
+				"teach": "42 → 91",
+				"charm": "23 → 62",
+				"skills": "直立旋转、后点冰跳、弓步滑行",
+				"offerCost": 130000
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/clerk.txt 第 5 行（编号 3）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据jobOfferArea.txt 第 3 行（编号 1）"
+		},
+		{
+			"id": "staff-w4",
+			"names": {
+				"zh-Hans": "本山小鸟",
+				"zh-Hant": "本山小鳥",
+				"ja": "本山ことり",
+				"en": "Heather Temp"
+			},
+			"stats": {
+				"get": "广播招聘",
+				"rank": 4,
+				"fee": 202000,
+				"salary": "4,400 → 10,800",
+				"research": "30 → 300",
+				"energy": "26 → 73",
+				"tech": "30 → 79",
+				"teach": "30 → 79",
+				"charm": "30 → 79",
+				"skills": "直立旋转、后点冰跳、弓步滑行",
+				"offerCost": 250000
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/clerk.txt 第 6 行（编号 4）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据jobOfferArea.txt 第 4 行（编号 2）"
+		},
+		{
+			"id": "staff-w5",
+			"names": {
+				"zh-Hans": "山野花",
+				"zh-Hant": "山野花",
+				"ja": "山野はな",
+				"en": "Lily Hill"
+			},
+			"stats": {
+				"get": "广播招聘",
+				"rank": 5,
+				"fee": 313500,
+				"salary": "5,500 → 13,000",
+				"research": "35 → 320",
+				"energy": "39 → 98",
+				"tech": "29 → 83",
+				"teach": "39 → 98",
+				"charm": "40 → 100",
+				"skills": "直立旋转、后点冰跳、弓步滑行",
+				"offerCost": 250000
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/clerk.txt 第 7 行（编号 5）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据jobOfferArea.txt 第 4 行（编号 2）"
+		},
+		{
+			"id": "staff-w6",
+			"names": {
+				"zh-Hans": "乙川悟",
+				"zh-Hant": "乙川悟",
+				"ja": "乙川さとる",
+				"en": "Rio Hudson"
+			},
+			"stats": {
+				"get": "飞艇招聘",
+				"rank": 6,
+				"fee": 324500,
+				"salary": "5,600 → 13,200",
+				"research": "40 → 350",
+				"energy": "40 → 106",
+				"tech": "36 → 100",
+				"teach": "44 → 112",
+				"charm": "30 → 91",
+				"skills": "直立旋转、后点冰跳、弓步滑行",
+				"offerCost": 450000
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/clerk.txt 第 8 行（编号 6）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据jobOfferArea.txt 第 5 行（编号 3）"
+		},
+		{
+			"id": "staff-w7",
+			"names": {
+				"zh-Hans": "气合勇",
+				"zh-Hant": "氣合加茲",
+				"ja": "気合ガッツ",
+				"en": "Victor Grit"
+			},
+			"stats": {
+				"get": "飞艇招聘",
+				"rank": 7,
+				"fee": 372000,
+				"salary": "6,000 → 14,000",
+				"research": "45 → 370",
+				"energy": "62 → 145",
+				"tech": "33 → 101",
+				"teach": "31 → 98",
+				"charm": "35 → 104",
+				"skills": "直立旋转、后点冰跳、弓步滑行",
+				"offerCost": 450000
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/clerk.txt 第 9 行（编号 7）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据jobOfferArea.txt 第 5 行（编号 3）"
+		},
+		{
+			"id": "staff-w8",
+			"names": {
+				"zh-Hans": "冰上绘里",
+				"zh-Hant": "冰上繪里",
+				"ja": "氷上えり",
+				"en": "Bridget Frigid"
+			},
+			"stats": {
+				"get": "世界遗产招聘",
+				"rank": 8,
+				"fee": 462000,
+				"salary": "6,700 → 15,400",
+				"research": "50 → 400",
+				"energy": "56 → 142",
+				"tech": "57 → 143",
+				"teach": "42 → 121",
+				"charm": "45 → 125",
+				"skills": "直立旋转、后点冰跳、弓步滑行",
+				"offerCost": 900000
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/clerk.txt 第 10 行（编号 8）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据jobOfferArea.txt 第 6 行（编号 4）"
+		},
+		{
+			"id": "staff-w9",
+			"names": {
+				"zh-Hans": "东野大和",
+				"zh-Hant": "東野大和",
+				"ja": "東野やまと",
+				"en": "Ken East"
+			},
+			"stats": {
+				"get": "月球招聘广告",
+				"rank": 9,
+				"fee": 688500,
+				"salary": "8,200 → 18,400",
+				"research": "55 → 420",
+				"energy": "54 → 145",
+				"tech": "60 → 154",
+				"teach": "41 → 125",
+				"charm": "70 → 169",
+				"skills": "直立旋转、后点冰跳、弓步滑行",
+				"offerCost": 1600000
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/clerk.txt 第 11 行（编号 9）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据jobOfferArea.txt 第 7 行（编号 5）"
+		},
+		{
+			"id": "staff-w10",
+			"names": {
+				"zh-Hans": "保保绘美",
+				"zh-Hant": "保保惠美",
+				"ja": "保々えみ",
+				"en": "Betsy Smiley"
+			},
+			"stats": {
+				"get": "熟人介绍",
+				"rank": 1,
+				"fee": 108500,
+				"salary": "3,200 → 8,400",
+				"research": "10 → 200",
+				"energy": "15 → 38",
+				"tech": "12 → 34",
+				"teach": "27 → 56",
+				"charm": "29 → 59",
+				"skills": "直立旋转、后点冰跳、弓步滑行",
+				"offerCost": 20000
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/clerk.txt 第 12 行（编号 10）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据jobOfferArea.txt 第 2 行（编号 0）"
+		},
+		{
+			"id": "staff-w11",
+			"names": {
+				"zh-Hans": "假日田中",
+				"zh-Hant": "休假田中",
+				"ja": "バカンス田中",
+				"en": "Ben Cruise"
+			},
+			"stats": {
+				"get": "杂志招聘",
+				"rank": 2,
+				"fee": 211500,
+				"salary": "4,500 → 11,000",
+				"research": "15 → 220",
+				"energy": "28 → 64",
+				"tech": "26 → 61",
+				"teach": "34 → 73",
+				"charm": "31 → 68",
+				"skills": "直立旋转、后点冰跳、弓步滑行",
+				"offerCost": 130000
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/clerk.txt 第 13 行（编号 11）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据jobOfferArea.txt 第 3 行（编号 1）"
+		},
+		{
+			"id": "staff-w12",
+			"names": {
+				"zh-Hans": "武藏武",
+				"zh-Hant": "武藏猛",
+				"ja": "武蔵たけし",
+				"en": "Sam Urai"
+			},
+			"stats": {
+				"get": "杂志招聘",
+				"rank": 3,
+				"fee": 230000,
+				"salary": "4,700 → 11,400",
+				"research": "20 → 250",
+				"energy": "25 → 65",
+				"tech": "32 → 76",
+				"teach": "32 → 76",
+				"charm": "36 → 82",
+				"skills": "直立旋转、后点冰跳、弓步滑行",
+				"offerCost": 130000
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/clerk.txt 第 14 行（编号 12）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据jobOfferArea.txt 第 3 行（编号 1）"
+		},
+		{
+			"id": "staff-w13",
+			"names": {
+				"zh-Hans": "滑屋长介",
+				"zh-Hant": "滑溜長介",
+				"ja": "すべりや長介",
+				"en": "Joe K. Lame"
+			},
+			"stats": {
+				"get": "广播招聘",
+				"rank": 4,
+				"fee": 336000,
+				"salary": "5,700 → 13,400",
+				"research": "25 → 270",
+				"energy": "26 → 73",
+				"tech": "40 → 94",
+				"teach": "56 → 118",
+				"charm": "30 → 79",
+				"skills": "直立旋转、后点冰跳、弓步滑行",
+				"offerCost": 250000
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/clerk.txt 第 15 行（编号 13）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据jobOfferArea.txt 第 4 行（编号 2）"
+		},
+		{
+			"id": "staff-w14",
+			"names": {
+				"zh-Hans": "明治仁",
+				"zh-Hant": "明治仁",
+				"ja": "明治ジン",
+				"en": "Jin Maygee"
+			},
+			"stats": {
+				"get": "广播招聘",
+				"rank": 5,
+				"fee": 396500,
+				"salary": "6,200 → 14,400",
+				"research": "30 → 300",
+				"energy": "55 → 122",
+				"tech": "29 → 83",
+				"teach": "35 → 92",
+				"charm": "40 → 100",
+				"skills": "直立旋转、后点冰跳、弓步滑行",
+				"offerCost": 250000
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/clerk.txt 第 16 行（编号 14）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据jobOfferArea.txt 第 4 行（编号 2）"
+		},
+		{
+			"id": "staff-w15",
+			"names": {
+				"zh-Hans": "河合杉卡莲",
+				"zh-Hant": "河合杉可憐",
+				"ja": "河合杉カレン",
+				"en": "Karen Vorhees"
+			},
+			"stats": {
+				"get": "飞艇招聘",
+				"rank": 6,
+				"fee": 409500,
+				"salary": "6,300 → 14,600",
+				"research": "35 → 320",
+				"energy": "24 → 82",
+				"tech": "35 → 98",
+				"teach": "43 → 110",
+				"charm": "65 → 143",
+				"skills": "直立旋转、后点冰跳、弓步滑行",
+				"offerCost": 450000
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/clerk.txt 第 17 行（编号 15）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据jobOfferArea.txt 第 5 行（编号 3）"
+		},
+		{
+			"id": "staff-w16",
+			"names": {
+				"zh-Hans": "立川拉拉子",
+				"zh-Hant": "立川樂樂子",
+				"ja": "立川らら子",
+				"en": "Lala Truman"
+			},
+			"stats": {
+				"get": "飞艇招聘",
+				"rank": 7,
+				"fee": 462000,
+				"salary": "6,700 → 15,400",
+				"research": "40 → 350",
+				"energy": "45 → 119",
+				"tech": "32 → 100",
+				"teach": "45 → 119",
+				"charm": "58 → 139",
+				"skills": "直立旋转、后点冰跳、弓步滑行",
+				"offerCost": 450000
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/clerk.txt 第 18 行（编号 16）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据jobOfferArea.txt 第 5 行（编号 3）"
+		},
+		{
+			"id": "staff-w17",
+			"names": {
+				"zh-Hans": "荒河静惠",
+				"zh-Hant": "荒河靜江",
+				"ja": "荒河しずえ",
+				"en": "Serena Deluge"
+			},
+			"stats": {
+				"get": "世界遗产招聘",
+				"rank": 8,
+				"fee": 504000,
+				"salary": "7,000 → 16,000",
+				"research": "45 → 370",
+				"energy": "43 → 122",
+				"tech": "58 → 145",
+				"teach": "58 → 145",
+				"charm": "52 → 136",
+				"skills": "直立旋转、后点冰跳、弓步滑行",
+				"offerCost": 900000
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/clerk.txt 第 19 行（编号 17）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据jobOfferArea.txt 第 6 行（编号 4）"
+		},
+		{
+			"id": "staff-w18",
+			"names": {
+				"zh-Hans": "舞动纪夫",
+				"zh-Hant": "跳舞則夫",
+				"ja": "ダンシングノリ夫",
+				"en": "Russ Danson"
+			},
+			"stats": {
+				"get": "世界遗产招聘",
+				"rank": 9,
+				"fee": 739500,
+				"salary": "8,500 → 19,000",
+				"research": "50 → 400",
+				"energy": "48 → 136",
+				"tech": "48 → 136",
+				"teach": "88 → 196",
+				"charm": "54 → 145",
+				"skills": "直立旋转、后点冰跳、弓步滑行",
+				"offerCost": 900000
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/clerk.txt 第 20 行（编号 18）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据jobOfferArea.txt 第 6 行（编号 4）"
+		},
+		{
+			"id": "staff-w19",
+			"names": {
+				"zh-Hans": "稻叶上子",
+				"zh-Hant": "稻葉宇和子",
+				"ja": "稲葉うわ子",
+				"en": "Ina Flowers"
+			},
+			"stats": {
+				"get": "月球招聘广告",
+				"rank": 10,
+				"fee": 792000,
+				"salary": "8,800 → 19,600",
+				"research": "55 → 420",
+				"energy": "63 → 164",
+				"tech": "67 → 170",
+				"teach": "35 → 122",
+				"charm": "92 → 208",
+				"skills": "直立旋转、后点冰跳、弓步滑行",
+				"offerCost": 1600000
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/clerk.txt 第 21 行（编号 19）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据jobOfferArea.txt 第 7 行（编号 5）"
+		},
+		{
+			"id": "staff-w20",
+			"names": {
+				"zh-Hans": "吹雪霰",
+				"zh-Hant": "吹雪霰",
+				"ja": "吹雪あられ",
+				"en": "Crystal Blizzards"
+			},
+			"stats": {
+				"get": "熟人介绍",
+				"rank": 1,
+				"fee": 159500,
+				"salary": "3,900 → 9,800",
+				"research": "10 → 200",
+				"energy": "19 → 44",
+				"tech": "41 → 77",
+				"teach": "12 → 34",
+				"charm": "30 → 61",
+				"skills": "直立旋转、后点冰跳、弓步滑行",
+				"offerCost": 20000
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/clerk.txt 第 22 行（编号 20）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据jobOfferArea.txt 第 2 行（编号 0）"
+		},
+		{
+			"id": "staff-w21",
+			"names": {
+				"zh-Hans": "滑雪选手翔",
+				"zh-Hant": "滑雪客阿翔",
+				"ja": "スノーボーダー翔",
+				"en": "Sho Snowboardett"
+			},
+			"stats": {
+				"get": "杂志招聘",
+				"rank": 2,
+				"fee": 249500,
+				"salary": "4,900 → 11,800",
+				"research": "15 → 220",
+				"energy": "44 → 88",
+				"tech": "37 → 77",
+				"teach": "23 → 56",
+				"charm": "26 → 61",
+				"skills": "直立旋转、后点冰跳、弓步滑行",
+				"offerCost": 130000
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/clerk.txt 第 23 行（编号 21）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据jobOfferArea.txt 第 3 行（编号 1）"
+		},
+		{
+			"id": "staff-w22",
+			"names": {
+				"zh-Hans": "雪野达磨",
+				"zh-Hant": "雪野達摩",
+				"ja": "雪野ダルマ",
+				"en": "Jacques Fraust"
+			},
+			"stats": {
+				"get": "杂志招聘",
+				"rank": 3,
+				"fee": 324500,
+				"salary": "5,600 → 13,200",
+				"research": "20 → 250",
+				"energy": "39 → 86",
+				"tech": "43 → 92",
+				"teach": "31 → 74",
+				"charm": "37 → 83",
+				"skills": "直立旋转、后点冰跳、弓步滑行",
+				"offerCost": 130000
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/clerk.txt 第 24 行（编号 22）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据jobOfferArea.txt 第 3 行（编号 1）"
+		},
+		{
+			"id": "staff-w23",
+			"names": {
+				"zh-Hans": "多琳可·优子",
+				"zh-Hant": "多鄰客‧優子",
+				"ja": "ドリンコ・ユウコ",
+				"en": "Beverly Donnelly"
+			},
+			"stats": {
+				"get": "广播招聘",
+				"rank": 4,
+				"fee": 372000,
+				"salary": "6,000 → 14,000",
+				"research": "25 → 270",
+				"energy": "41 → 95",
+				"tech": "48 → 106",
+				"teach": "27 → 74",
+				"charm": "45 → 101",
+				"skills": "直立旋转、后点冰跳、弓步滑行",
+				"offerCost": 250000
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/clerk.txt 第 25 行（编号 23）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据jobOfferArea.txt 第 4 行（编号 2）"
+		},
+		{
+			"id": "staff-w24",
+			"names": {
+				"zh-Hans": "助糸林可",
+				"zh-Hant": "助糸林克",
+				"ja": "助糸リンク",
+				"en": "Link Savestein"
+			},
+			"stats": {
+				"get": "广播招聘",
+				"rank": 5,
+				"fee": 422000,
+				"salary": "6,400 → 14,800",
+				"research": "30 → 300",
+				"energy": "52 → 118",
+				"tech": "62 → 133",
+				"teach": "24 → 76",
+				"charm": "31 → 86",
+				"skills": "直立旋转、后点冰跳、弓步滑行",
+				"offerCost": 250000
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/clerk.txt 第 26 行（编号 24）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据jobOfferArea.txt 第 4 行（编号 2）"
+		},
+		{
+			"id": "staff-w25",
+			"names": {
+				"zh-Hans": "霍霍·黑利",
+				"zh-Hant": "荷咿荷咿‧赫林",
+				"ja": "ホイホイ・ヘーリン",
+				"en": "Helen Heron"
+			},
+			"stats": {
+				"get": "飞艇招聘",
+				"rank": 6,
+				"fee": 448500,
+				"salary": "6,600 → 15,200",
+				"research": "35 → 320",
+				"energy": "38 → 103",
+				"tech": "60 → 136",
+				"teach": "30 → 91",
+				"charm": "50 → 121",
+				"skills": "直立旋转、后点冰跳、弓步滑行",
+				"offerCost": 450000
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/clerk.txt 第 27 行（编号 25）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据jobOfferArea.txt 第 5 行（编号 3）"
+		},
+		{
+			"id": "staff-w26",
+			"names": {
+				"zh-Hans": "力量·富竹",
+				"zh-Hant": "帕瓦‧富勇",
+				"ja": "パワー・とみたけ",
+				"en": "Edgar Powers"
+			},
+			"stats": {
+				"get": "飞艇招聘",
+				"rank": 7,
+				"fee": 547500,
+				"salary": "7,300 → 16,600",
+				"research": "40 → 350",
+				"energy": "66 → 151",
+				"tech": "54 → 133",
+				"teach": "35 → 104",
+				"charm": "42 → 115",
+				"skills": "直立旋转、后点冰跳、弓步滑行",
+				"offerCost": 450000
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/clerk.txt 第 28 行（编号 26）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据jobOfferArea.txt 第 5 行（编号 3）"
+		},
+		{
+			"id": "staff-w27",
+			"names": {
+				"zh-Hans": "深田真央",
+				"zh-Hant": "深田真央",
+				"ja": "深田 まお",
+				"en": "Suzy Parker"
+			},
+			"stats": {
+				"get": "世界遗产招聘",
+				"rank": 8,
+				"fee": 592500,
+				"salary": "7,600 → 17,200",
+				"research": "45 → 370",
+				"energy": "67 → 158",
+				"tech": "70 → 163",
+				"teach": "42 → 121",
+				"charm": "43 → 122",
+				"skills": "直立旋转、后点冰跳、弓步滑行",
+				"offerCost": 900000
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/clerk.txt 第 29 行（编号 27）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据jobOfferArea.txt 第 6 行（编号 4）"
+		},
+		{
+			"id": "staff-w28",
+			"names": {
+				"zh-Hans": "哈尼亚·让",
+				"zh-Hant": "哈尼亞‧由茲里瑪斯",
+				"ja": "ハニャー・ユズリマス",
+				"en": "Yuzu Hanroo"
+			},
+			"stats": {
+				"get": "世界遗产招聘",
+				"rank": 9,
+				"fee": 639500,
+				"salary": "7,900 → 17,800",
+				"research": "50 → 400",
+				"energy": "72 → 172",
+				"tech": "62 → 157",
+				"teach": "33 → 113",
+				"charm": "36 → 118",
+				"skills": "直立旋转、后点冰跳、弓步滑行",
+				"offerCost": 900000
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/clerk.txt 第 30 行（编号 28）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据jobOfferArea.txt 第 6 行（编号 4）"
+		},
+		{
+			"id": "staff-w29",
+			"names": {
+				"zh-Hans": "高桥大字",
+				"zh-Hant": "高橋大字",
+				"ja": "高橋ダイノジ",
+				"en": "Mark Wright"
+			},
+			"stats": {
+				"get": "月球招聘广告",
+				"rank": 10,
+				"fee": 921500,
+				"salary": "9,500 → 21,000",
+				"research": "55 → 420",
+				"energy": "80 → 190",
+				"tech": "70 → 175",
+				"teach": "58 → 157",
+				"charm": "44 → 136",
+				"skills": "直立旋转、后点冰跳、弓步滑行",
+				"offerCost": 1600000
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/clerk.txt 第 31 行（编号 29）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据jobOfferArea.txt 第 7 行（编号 5）"
+		}
+	]
+}

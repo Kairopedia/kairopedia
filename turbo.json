@@ -1,0 +1,29 @@
+{
+	"$schema": "https://turborepo.dev/schema.json",
+	"tasks": {
+		"generate": {
+			"outputs": ["schemas/**"]
+		},
+		"build": {
+			"dependsOn": ["^generate", "^build"],
+			"outputs": ["dist/**"]
+		},
+		"validate": {
+			"dependsOn": ["^generate"]
+		},
+		"test": {
+			"dependsOn": ["^generate"]
+		},
+		"typecheck": {
+			"dependsOn": ["^generate", "^typecheck"]
+		},
+		"lint": {
+			"dependsOn": ["^lint"]
+		},
+		"dev": {
+			"dependsOn": ["^generate"],
+			"persistent": true,
+			"cache": false
+		}
+	}
+}

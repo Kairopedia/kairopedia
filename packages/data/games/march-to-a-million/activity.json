@@ -1,0 +1,1658 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "march-to-a-million",
+	"type": "activity",
+	"label": "营业委托",
+	"columns": {
+		"client": {
+			"label": "委托方"
+		},
+		"group": {
+			"label": "歌曲主题组 (估算)"
+		},
+		"pay": {
+			"label": "报酬"
+		},
+		"stamina": {
+			"label": "体力消耗"
+		},
+		"chance": {
+			"label": "提供几率 (估算)"
+		},
+		"factor": {
+			"label": "几率倍率 (估算)"
+		},
+		"wait": {
+			"label": "等待天数 (估算)"
+		},
+		"fans": {
+			"label": "粉丝人气变化 (估算)"
+		},
+		"limit": {
+			"label": "粉丝人气上限 (估算)"
+		},
+		"need": {
+			"label": "提供条件"
+		}
+	},
+	"items": [
+		{
+			"id": "activity-e0",
+			"names": {
+				"zh-Hans": "超市店前演出",
+				"zh-Hant": "超市的店舖",
+				"ja": "スーパーの店先",
+				"en": "Supermarket Event"
+			},
+			"stats": {
+				"client": "超市店长",
+				"group": "主题组1",
+				"pay": 120,
+				"stamina": 60,
+				"chance": 30,
+				"factor": 18,
+				"wait": 36,
+				"fans": "2 · 2 · 0 · 1 · 2 · 2 · 3 · 3",
+				"limit": "30 · 30 · 30 · 30 · 45 · 45 · 40 · 40",
+				"need": "发行过CD后随机提供；在售榜前100名（无在售时看历史最高）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/eigyo.txt 第 1 行（编号 0）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "activity-e1",
+			"names": {
+				"zh-Hans": "商店街活动",
+				"zh-Hant": "商店街的活動",
+				"ja": "商店街のイベント",
+				"en": "Mall Event"
+			},
+			"stats": {
+				"client": "商店街会长",
+				"group": "主题组5",
+				"pay": 150,
+				"stamina": 60,
+				"chance": 30,
+				"factor": 18,
+				"wait": 36,
+				"fans": "0 · 0 · 0 · 1 · 4 · 3 · 3 · 3",
+				"limit": "40 · 40 · 30 · 30 · 30 · 40 · 42 · 42",
+				"need": "发行过CD后随机提供；在售榜前100名（无在售时看历史最高）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/eigyo.txt 第 2 行（编号 1）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "activity-e2",
+			"names": {
+				"zh-Hans": "地区庆典",
+				"zh-Hant": "地方的祭典",
+				"ja": "地方のお祭り",
+				"en": "Regional Festival"
+			},
+			"stats": {
+				"client": "当地村长",
+				"group": "主题组2",
+				"pay": 180,
+				"stamina": 60,
+				"chance": 30,
+				"factor": 18,
+				"wait": 36,
+				"fans": "2 · 1 · 3 · 4 · 2 · 2 · 0 · 0",
+				"limit": "22 · 24 · 35 · 36 · 42 · 45 · 41 · 40",
+				"need": "发行过CD后随机提供；在售榜前100名（无在售时看历史最高）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/eigyo.txt 第 3 行（编号 2）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "activity-e3",
+			"names": {
+				"zh-Hans": "小众广播栏目组",
+				"zh-Hant": "B級廣播節目",
+				"ja": "B級ラジオ番組",
+				"en": "B-Class Radio Channel"
+			},
+			"stats": {
+				"client": "广播节目制作人",
+				"group": "主题组3",
+				"pay": 300,
+				"stamina": 80,
+				"chance": 30,
+				"factor": 18,
+				"wait": 39,
+				"fans": "6 · 6 · 10 · 10 · 12 · 12 · 10 · 10",
+				"limit": "200 · 200 · 200 · 200 · 200 · 200 · 200 · 200",
+				"need": "发行过CD后随机提供；在售榜前60名（无在售时看历史最高）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/eigyo.txt 第 4 行（编号 3）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "activity-e4",
+			"names": {
+				"zh-Hans": "著名广播栏目组",
+				"zh-Hant": "有名的廣播節目",
+				"ja": "有名ラジオ番組",
+				"en": "Famous Radio Channel"
+			},
+			"stats": {
+				"client": "广播节目制作人",
+				"group": "主题组4",
+				"pay": 600,
+				"stamina": 80,
+				"chance": 30,
+				"factor": 18,
+				"wait": 39,
+				"fans": "8 · 8 · 12 · 12 · 15 · 15 · 12 · 12",
+				"limit": "300 · 300 · 300 · 300 · 300 · 300 · 300 · 300",
+				"need": "发行过CD后随机提供；在售榜前40名（无在售时看历史最高）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/eigyo.txt 第 5 行（编号 4）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "activity-e5",
+			"names": {
+				"zh-Hans": "小众电视节目组",
+				"zh-Hant": "B級電視節目",
+				"ja": "B級テレビ番組",
+				"en": "B-Class TV Channel"
+			},
+			"stats": {
+				"client": "电视节目制作人",
+				"group": "主题组5",
+				"pay": 1000,
+				"stamina": 80,
+				"chance": 32,
+				"factor": 19,
+				"wait": 46,
+				"fans": "12 · 12 · 18 · 18 · 16 · 18 · 13 · 13",
+				"limit": "400 · 400 · 400 · 400 · 400 · 400 · 400 · 400",
+				"need": "发行过CD后随机提供；在售榜前30名（无在售时看历史最高）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/eigyo.txt 第 6 行（编号 5）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "activity-e6",
+			"names": {
+				"zh-Hans": "著名电台栏目组",
+				"zh-Hant": "有名的電視節目",
+				"ja": "有名テレビ番組",
+				"en": "Famous TV Channel"
+			},
+			"otherNames": [
+				{
+					"name": "著名电视节目组",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"client": "电视节目制作人",
+				"group": "主题组5",
+				"pay": 2000,
+				"stamina": 80,
+				"chance": 32,
+				"factor": 19,
+				"wait": 46,
+				"fans": "15 · 15 · 26 · 26 · 25 · 25 · 18 · 18",
+				"limit": "500 · 500 · 500 · 500 · 500 · 500 · 500 · 500",
+				"need": "发行过CD后随机提供；在售榜前20名（无在售时看历史最高）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/eigyo.txt 第 7 行（编号 6）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "activity-e7",
+			"names": {
+				"zh-Hans": "商场屋顶演出",
+				"zh-Hant": "百貨公司的屋頂",
+				"ja": "デパートの屋上",
+				"en": "Rooftop Event"
+			},
+			"stats": {
+				"client": "商场总经理",
+				"group": "主题组2",
+				"pay": 250,
+				"stamina": 70,
+				"chance": 1,
+				"factor": 40,
+				"wait": 20,
+				"fans": "6 · 5 · 0 · 0 · 3 · 2 · 3 · 4",
+				"limit": "100 · 100 · 100 · 100 · 100 · 100 · 100 · 100",
+				"need": "发行过CD后随机提供；在售榜前100名（无在售时看历史最高）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/eigyo.txt 第 8 行（编号 7）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "activity-e8",
+			"names": {
+				"zh-Hans": "在校园祭上唱歌",
+				"zh-Hant": "在學園祭上歌唱",
+				"ja": "学園祭で歌う",
+				"en": "School Festival"
+			},
+			"stats": {
+				"client": "名门私立学校的学生会长",
+				"group": "主题组2",
+				"pay": 250,
+				"stamina": 70,
+				"chance": 1,
+				"factor": 30,
+				"wait": 30,
+				"fans": "0 · 2 · 6 · 7 · 2 · 1 · 0 · 0",
+				"limit": "100 · 100 · 100 · 100 · 100 · 100 · 100 · 100",
+				"need": "发行过CD后随机提供；在售榜前100名（无在售时看历史最高）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/eigyo.txt 第 9 行（编号 8）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "activity-e9",
+			"names": {
+				"zh-Hans": "宴会余兴演出",
+				"zh-Hant": "宴會的餘興表演",
+				"ja": "宴会の余興",
+				"en": "Banquet Singers"
+			},
+			"stats": {
+				"client": "宴会公司总经理",
+				"group": "主题组2",
+				"pay": 300,
+				"stamina": 70,
+				"chance": 1,
+				"factor": 20,
+				"wait": 40,
+				"fans": "0 · 0 · 0 · 0 · 5 · 4 · 6 · 3",
+				"limit": "120 · 120 · 120 · 120 · 120 · 120 · 120 · 120",
+				"need": "发行过CD后随机提供；在售榜前100名（无在售时看历史最高）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/eigyo.txt 第 10 行（编号 9）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "activity-e10",
+			"names": {
+				"zh-Hans": "游乐园表演",
+				"zh-Hant": "遊樂園的宣傳",
+				"ja": "遊園地のPR",
+				"en": "Amusement Park PR"
+			},
+			"stats": {
+				"client": "游乐园总经理",
+				"group": "主题组3",
+				"pay": 300,
+				"stamina": 70,
+				"chance": 13,
+				"factor": 35,
+				"wait": 23,
+				"fans": "1 · 2 · 4 · 6 · 0 · 2 · 0 · 0",
+				"limit": "120 · 120 · 120 · 120 · 120 · 120 · 120 · 120",
+				"need": "发行过CD后随机提供；在售榜前70名（无在售时看历史最高）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/eigyo.txt 第 11 行（编号 10）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "activity-e11",
+			"names": {
+				"zh-Hans": "手机发布会",
+				"zh-Hant": "手機的發表會",
+				"ja": "ケータイ電話発表会",
+				"en": "Cell Phone Event"
+			},
+			"stats": {
+				"client": "大型广告代理商",
+				"group": "主题组3",
+				"pay": 1200,
+				"stamina": 70,
+				"chance": 30,
+				"factor": 18,
+				"wait": 12,
+				"fans": "0 · 0 · 6 · 7 · 3 · 2 · 0 · 0",
+				"limit": "140 · 140 · 140 · 140 · 140 · 140 · 140 · 140",
+				"need": "发行过CD后随机提供；在售榜前30名（无在售时看历史最高）；歌手在粉丝群体3中的人气至少为30"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/eigyo.txt 第 12 行（编号 11）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "activity-e12",
+			"names": {
+				"zh-Hans": "化妆品宣传活动",
+				"zh-Hant": "化妝品活動",
+				"ja": "化粧品キャンペーン",
+				"en": "Make-Up Promotion"
+			},
+			"stats": {
+				"client": "化妆品公司行政总裁",
+				"group": "主题组5",
+				"pay": 500,
+				"stamina": 70,
+				"chance": 30,
+				"factor": 18,
+				"wait": 13,
+				"fans": "0 · 2 · 0 · 6 · 0 · 5 · 0 · 4",
+				"limit": "140 · 140 · 140 · 140 · 140 · 140 · 140 · 140",
+				"need": "发行过CD后随机提供；在售榜前20名（无在售时看历史最高）；歌手在粉丝群体4中的人气至少为50"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/eigyo.txt 第 13 行（编号 12）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "activity-e13",
+			"names": {
+				"zh-Hans": "时尚秀",
+				"zh-Hant": "時裝秀",
+				"ja": "ファッションショー",
+				"en": "Fashion Show"
+			},
+			"stats": {
+				"client": "服装公司总经理",
+				"group": "主题组2",
+				"pay": 500,
+				"stamina": 70,
+				"chance": 30,
+				"factor": 18,
+				"wait": 14,
+				"fans": "0 · 4 · 4 · 7 · 1 · 2 · 0 · 1",
+				"limit": "160 · 160 · 160 · 160 · 160 · 160 · 160 · 160",
+				"need": "发行过CD后随机提供；在售榜前15名（无在售时看历史最高）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/eigyo.txt 第 14 行（编号 13）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "activity-e14",
+			"names": {
+				"zh-Hans": "新型游戏软件",
+				"zh-Hant": "新型遊戲軟體",
+				"ja": "新型ゲームソフト",
+				"en": "Game Release"
+			},
+			"stats": {
+				"client": "游戏公司总经理",
+				"group": "主题组7",
+				"pay": 400,
+				"stamina": 70,
+				"chance": 30,
+				"factor": 18,
+				"wait": 15,
+				"fans": "6 · 2 · 7 · 1 · 3 · 0 · 0 · 0",
+				"limit": "160 · 160 · 160 · 160 · 160 · 160 · 160 · 160",
+				"need": "发行过CD后随机提供；在售榜前20名（无在售时看历史最高）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/eigyo.txt 第 15 行（编号 14）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "activity-e15",
+			"names": {
+				"zh-Hans": "快餐食品广告",
+				"zh-Hant": "速食的廣告",
+				"ja": "ファーストフードのCM",
+				"en": "Fast Food Commercial"
+			},
+			"stats": {
+				"client": "哈兰･安德斯",
+				"group": "主题组5",
+				"pay": 1500,
+				"stamina": 70,
+				"chance": 30,
+				"factor": 18,
+				"wait": 17,
+				"fans": "2 · 2 · 4 · 4 · 4 · 4 · 0 · 0",
+				"limit": "180 · 180 · 180 · 180 · 180 · 180 · 180 · 180",
+				"need": "发行过CD后随机提供；在售榜前15名（无在售时看历史最高）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/eigyo.txt 第 16 行（编号 15）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "activity-e16",
+			"names": {
+				"zh-Hans": "果汁广告",
+				"zh-Hant": "果汁的廣告",
+				"ja": "ジュースのCM",
+				"en": "Juice Commercial"
+			},
+			"stats": {
+				"client": "惠元公司总经理",
+				"group": "主题组5",
+				"pay": 1200,
+				"stamina": 70,
+				"chance": 30,
+				"factor": 18,
+				"wait": 18,
+				"fans": "4 · 5 · 5 · 4 · 1 · 2 · 0 · 0",
+				"limit": "180 · 180 · 180 · 180 · 180 · 180 · 180 · 180",
+				"need": "发行过CD后随机提供；在售榜前10名（无在售时看历史最高）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/eigyo.txt 第 17 行（编号 16）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "activity-e17",
+			"names": {
+				"zh-Hans": "轻薄收音机发布会",
+				"zh-Hant": "薄型收音機發表會",
+				"ja": "薄型ラジオ発表会",
+				"en": "Slim Radio Launch"
+			},
+			"stats": {
+				"client": "电器制造商营业部",
+				"group": "主题组3",
+				"pay": 500,
+				"stamina": 70,
+				"chance": 30,
+				"factor": 18,
+				"wait": 18,
+				"fans": "0 · 0 · 0 · 0 · 3 · 4 · 4 · 3",
+				"limit": "200 · 200 · 200 · 200 · 200 · 200 · 200 · 200",
+				"need": "发行过CD后随机提供；在售榜前80名（无在售时看历史最高）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/eigyo.txt 第 18 行（编号 17）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "activity-e18",
+			"names": {
+				"zh-Hans": "晚宴秀",
+				"zh-Hant": "晚餐秀",
+				"ja": "ディナーショー",
+				"en": "Dinner Show"
+			},
+			"stats": {
+				"client": "宴会公司总经理",
+				"group": "主题组5",
+				"pay": 500,
+				"stamina": 70,
+				"chance": 30,
+				"factor": 18,
+				"wait": 18,
+				"fans": "0 · 0 · 0 · 0 · 5 · 5 · 5 · 5",
+				"limit": "200 · 200 · 200 · 200 · 200 · 200 · 200 · 200",
+				"need": "发行过CD后随机提供；在售榜前80名（无在售时看历史最高）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/eigyo.txt 第 19 行（编号 18）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "activity-e19",
+			"names": {
+				"zh-Hans": "电动三轮车发布会",
+				"zh-Hant": "電動三輪車的宣傳",
+				"ja": "電動三輪車PR",
+				"en": "Electric Tricycle Ad"
+			},
+			"stats": {
+				"client": "健康器材制造商负责人",
+				"group": "主题组3",
+				"pay": 600,
+				"stamina": 70,
+				"chance": 30,
+				"factor": 18,
+				"wait": 18,
+				"fans": "5 · 4 · 3 · 2 · 1 · 0 · 1 · 2",
+				"limit": "200 · 200 · 200 · 200 · 200 · 200 · 200 · 200",
+				"need": "发行过CD后随机提供；在售榜前80名（无在售时看历史最高）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/eigyo.txt 第 20 行（编号 19）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "activity-e20",
+			"names": {
+				"zh-Hans": "环保汽车发布会",
+				"zh-Hant": "綠能汽車發表會",
+				"ja": "エコ自動車発表会",
+				"en": "Eco Car Conference"
+			},
+			"stats": {
+				"client": "汽车公司负责人",
+				"group": "主题组1",
+				"pay": 800,
+				"stamina": 70,
+				"chance": 30,
+				"factor": 18,
+				"wait": 18,
+				"fans": "0 · 0 · 0 · 0 · 5 · 0 · 6 · 2",
+				"limit": "200 · 200 · 200 · 200 · 200 · 200 · 200 · 200",
+				"need": "发行过CD后随机提供；在售榜前70名（无在售时看历史最高）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/eigyo.txt 第 21 行（编号 20）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "activity-e21",
+			"names": {
+				"zh-Hans": "在地下赌场唱歌",
+				"zh-Hant": "在地下賭場唱歌",
+				"ja": "地下カジノで歌う",
+				"en": "Back-Alley Club"
+			},
+			"stats": {
+				"client": "可疑人物",
+				"group": "主题组6",
+				"pay": 1500,
+				"stamina": 70,
+				"chance": 2,
+				"factor": 18,
+				"wait": 18,
+				"fans": "0 · 0 · -2 · -2 · -5 · -4 · 0 · 0",
+				"limit": "0 · 0 · 0 · 0 · 0 · 0 · 0 · 0",
+				"need": "发行过CD后随机提供；在售榜前70名（无在售时看历史最高）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/eigyo.txt 第 22 行（编号 21）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "activity-e22",
+			"names": {
+				"zh-Hans": "新闻采访",
+				"zh-Hant": "新聞的取材",
+				"ja": "新聞の取材",
+				"en": "Newspaper Interview"
+			},
+			"stats": {
+				"client": "一流新闻记者",
+				"group": "主题组5",
+				"pay": 200,
+				"stamina": 70,
+				"chance": 30,
+				"factor": 18,
+				"wait": 18,
+				"fans": "2 · 2 · 4 · 4 · 6 · 6 · 5 · 5",
+				"limit": "230 · 230 · 230 · 230 · 230 · 230 · 230 · 230",
+				"need": "发行过CD后随机提供；在售榜前70名（无在售时看历史最高）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/eigyo.txt 第 23 行（编号 22）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "activity-e23",
+			"names": {
+				"zh-Hans": "慈善活动",
+				"zh-Hant": "慈善公演",
+				"ja": "チャリティイベント",
+				"en": "Charity Event"
+			},
+			"stats": {
+				"client": "宴会公司总经理",
+				"group": "主题组3",
+				"pay": 200,
+				"stamina": 70,
+				"chance": 30,
+				"factor": 18,
+				"wait": 18,
+				"fans": "0 · 0 · 3 · 4 · 3 · 2 · 0 · 1",
+				"limit": "230 · 230 · 230 · 230 · 230 · 230 · 230 · 230",
+				"need": "发行过CD后随机提供；在售榜前60名（无在售时看历史最高）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/eigyo.txt 第 24 行（编号 23）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "activity-e24",
+			"names": {
+				"zh-Hans": "足球场齐唱国歌",
+				"zh-Hant": "齊唱足球國歌",
+				"ja": "サッカー国歌斉唱",
+				"en": "Soccer Match Anthem"
+			},
+			"stats": {
+				"client": "足球队富豪经营者",
+				"group": "主题组6",
+				"pay": 400,
+				"stamina": 70,
+				"chance": 30,
+				"factor": 18,
+				"wait": 18,
+				"fans": "3 · 0 · 6 · 3 · 3 · 1 · 0 · 0",
+				"limit": "230 · 230 · 230 · 230 · 230 · 230 · 230 · 230",
+				"need": "发行过CD后随机提供；在售榜前60名（无在售时看历史最高）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/eigyo.txt 第 25 行（编号 24）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "activity-e25",
+			"names": {
+				"zh-Hans": "新型游戏机发布会",
+				"zh-Hant": "新型遊戲機的宣傳",
+				"ja": "新型ゲーム機のPR",
+				"en": "Game System"
+			},
+			"stats": {
+				"client": "京都游戏公司总经理",
+				"group": "主题组2",
+				"pay": 600,
+				"stamina": 70,
+				"chance": 30,
+				"factor": 18,
+				"wait": 18,
+				"fans": "4 · 4 · 5 · 5 · 4 · 3 · 0 · 0",
+				"limit": "230 · 230 · 230 · 230 · 230 · 230 · 230 · 230",
+				"need": "发行过CD后随机提供；在售榜前60名（无在售时看历史最高）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/eigyo.txt 第 26 行（编号 25）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "activity-e26",
+			"names": {
+				"zh-Hans": "首饰展览会",
+				"zh-Hant": "飾品展示會",
+				"ja": "アクセサリー展示会",
+				"en": "Jewelry Exhibition"
+			},
+			"stats": {
+				"client": "珠宝公司总经理",
+				"group": "主题组3",
+				"pay": 800,
+				"stamina": 70,
+				"chance": 30,
+				"factor": 18,
+				"wait": 18,
+				"fans": "0 · 0 · 4 · 3 · 0 · 4 · 4 · 3",
+				"limit": "250 · 250 · 250 · 250 · 250 · 250 · 250 · 250",
+				"need": "发行过CD后随机提供；在售榜前50名（无在售时看历史最高）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/eigyo.txt 第 27 行（编号 26）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "activity-e27",
+			"names": {
+				"zh-Hans": "政府海报",
+				"zh-Hant": "政府的海報",
+				"ja": "政府のポスター",
+				"en": "Awareness Campaign"
+			},
+			"stats": {
+				"client": "政府公务员",
+				"group": "主题组3",
+				"pay": 1000,
+				"stamina": 70,
+				"chance": 30,
+				"factor": 18,
+				"wait": 18,
+				"fans": "0 · 0 · 3 · 3 · 4 · 4 · 2 · 1",
+				"limit": "250 · 250 · 250 · 250 · 250 · 250 · 250 · 250",
+				"need": "发行过CD后随机提供；在售榜前50名（无在售时看历史最高）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/eigyo.txt 第 28 行（编号 27）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "activity-e28",
+			"names": {
+				"zh-Hans": "一日局长",
+				"zh-Hant": "一日署長",
+				"ja": "一日署長",
+				"en": "Celebrity Traffic Cop"
+			},
+			"stats": {
+				"client": "有地位的警察官",
+				"group": "主题组6",
+				"pay": 2000,
+				"stamina": 70,
+				"chance": 30,
+				"factor": 18,
+				"wait": 18,
+				"fans": "0 · 0 · 3 · 2 · 4 · 5 · 2 · 2",
+				"limit": "250 · 250 · 250 · 250 · 250 · 250 · 250 · 250",
+				"need": "发行过CD后随机提供；在售榜前50名（无在售时看历史最高）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/eigyo.txt 第 29 行（编号 28）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "activity-e29",
+			"names": {
+				"zh-Hans": "棒球开球仪式",
+				"zh-Hant": "棒球的開幕儀式",
+				"ja": "野球の始球式",
+				"en": "Baseball Match Anthem"
+			},
+			"stats": {
+				"client": "棒球协会成员",
+				"group": "主题组2",
+				"pay": 1200,
+				"stamina": 70,
+				"chance": 30,
+				"factor": 18,
+				"wait": 18,
+				"fans": "2 · 2 · 1 · 1 · 5 · 5 · 2 · 2",
+				"limit": "250 · 250 · 250 · 250 · 250 · 250 · 250 · 250",
+				"need": "发行过CD后随机提供；在售榜前40名（无在售时看历史最高）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/eigyo.txt 第 30 行（编号 29）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "activity-e30",
+			"names": {
+				"zh-Hans": "参演电影",
+				"zh-Hant": "出演電影",
+				"ja": "映画に出演",
+				"en": "Movie Role"
+			},
+			"stats": {
+				"client": "电影导演",
+				"group": "主题组3",
+				"pay": 1200,
+				"stamina": 70,
+				"chance": 30,
+				"factor": 18,
+				"wait": 18,
+				"fans": "0 · 4 · 2 · 4 · 5 · 0 · 0 · 0",
+				"limit": "250 · 250 · 250 · 250 · 250 · 250 · 250 · 250",
+				"need": "发行过CD后随机提供；在售榜前40名（无在售时看历史最高）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/eigyo.txt 第 31 行（编号 30）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "activity-e31",
+			"names": {
+				"zh-Hans": "电影试映会",
+				"zh-Hant": "電影的試鏡",
+				"ja": "映画の試写会",
+				"en": "Movie Preview"
+			},
+			"stats": {
+				"client": "电影制作人",
+				"group": "主题组3",
+				"pay": 1200,
+				"stamina": 70,
+				"chance": 30,
+				"factor": 18,
+				"wait": 18,
+				"fans": "0 · 0 · 2 · 3 · 4 · 3 · 3 · 2",
+				"limit": "250 · 250 · 250 · 250 · 250 · 250 · 250 · 250",
+				"need": "发行过CD后随机提供；在售榜前40名（无在售时看历史最高）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/eigyo.txt 第 32 行（编号 31）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "activity-e32",
+			"names": {
+				"zh-Hans": "在漫画中登场",
+				"zh-Hant": "在漫畫上登場",
+				"ja": "漫画に登場",
+				"en": "Biographical Manga"
+			},
+			"stats": {
+				"client": "人气漫画家",
+				"group": "主题组3",
+				"pay": 1500,
+				"stamina": 70,
+				"chance": 30,
+				"factor": 18,
+				"wait": 18,
+				"fans": "5 · 4 · 5 · 3 · 2 · 0 · 0 · 0",
+				"limit": "250 · 250 · 250 · 250 · 250 · 250 · 250 · 250",
+				"need": "发行过CD后随机提供；在售榜前30名（无在售时看历史最高）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/eigyo.txt 第 33 行（编号 32）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "activity-e33",
+			"names": {
+				"zh-Hans": "在竞马场唱歌",
+				"zh-Hant": "在賽馬場唱歌",
+				"ja": "競馬場で歌う",
+				"en": "Singing at Horse Races"
+			},
+			"stats": {
+				"client": "竞马场场长",
+				"group": "主题组4",
+				"pay": 1500,
+				"stamina": 70,
+				"chance": 30,
+				"factor": 18,
+				"wait": 18,
+				"fans": "0 · 0 · 0 · 0 · 4 · 4 · 5 · 5",
+				"limit": "250 · 250 · 250 · 250 · 250 · 250 · 250 · 250",
+				"need": "发行过CD后随机提供；在售榜前30名（无在售时看历史最高）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/eigyo.txt 第 34 行（编号 33）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "activity-e34",
+			"names": {
+				"zh-Hans": "在巢鸭唱歌",
+				"zh-Hant": "在巢鴨唱歌",
+				"ja": "巣鴨で歌う",
+				"en": "Florida Concert"
+			},
+			"stats": {
+				"client": "巢鸭商店街成员",
+				"group": "主题组3",
+				"pay": 1500,
+				"stamina": 70,
+				"chance": 30,
+				"factor": 18,
+				"wait": 18,
+				"fans": "0 · 0 · 0 · 0 · 0 · 0 · 10 · 10",
+				"limit": "300 · 300 · 300 · 300 · 300 · 300 · 300 · 300",
+				"need": "发行过CD后随机提供；在售榜前30名（无在售时看历史最高）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/eigyo.txt 第 35 行（编号 34）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "activity-e35",
+			"names": {
+				"zh-Hans": "年糕大会",
+				"zh-Hant": "搗年糕大會",
+				"ja": "餅つき大会",
+				"en": "Folk Crafts Event"
+			},
+			"stats": {
+				"client": "商店街会长",
+				"group": "主题组4",
+				"pay": 1800,
+				"stamina": 70,
+				"chance": 30,
+				"factor": 18,
+				"wait": 18,
+				"fans": "4 · 3 · 2 · 1 · 0 · 3 · 2 · 5",
+				"limit": "300 · 300 · 300 · 300 · 300 · 300 · 300 · 300",
+				"need": "发行过CD后随机提供；在售榜前20名（无在售时看历史最高）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/eigyo.txt 第 36 行（编号 35）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "activity-e36",
+			"names": {
+				"zh-Hans": "育儿节目",
+				"zh-Hant": "兒童節目",
+				"ja": "子育て番組",
+				"en": "Kids' TV Show"
+			},
+			"stats": {
+				"client": "电视节目制作人",
+				"group": "主题组4",
+				"pay": 2000,
+				"stamina": 70,
+				"chance": 30,
+				"factor": 18,
+				"wait": 18,
+				"fans": "6 · 6 · 0 · 0 · 6 · 6 · 0 · 0",
+				"limit": "300 · 300 · 300 · 300 · 300 · 300 · 300 · 300",
+				"need": "发行过CD后随机提供；在售榜前20名（无在售时看历史最高）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/eigyo.txt 第 37 行（编号 36）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "activity-e37",
+			"names": {
+				"zh-Hans": "门球大赛",
+				"zh-Hant": "槌球大會",
+				"ja": "ゲートボール大会",
+				"en": "Croquet Event"
+			},
+			"stats": {
+				"client": "活动制作人",
+				"group": "主题组4",
+				"pay": 1800,
+				"stamina": 70,
+				"chance": 30,
+				"factor": 18,
+				"wait": 18,
+				"fans": "0 · 0 · 0 · 0 · 5 · 4 · 5 · 4",
+				"limit": "300 · 300 · 300 · 300 · 300 · 300 · 300 · 300",
+				"need": "发行过CD后随机提供；在售榜前20名（无在售时看历史最高）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/eigyo.txt 第 38 行（编号 37）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "activity-e38",
+			"names": {
+				"zh-Hans": "泳衣发布会",
+				"zh-Hant": "泳裝發表會",
+				"ja": "水着発表会",
+				"en": "Swimwear Campaign"
+			},
+			"stats": {
+				"client": "泳衣公司总经理",
+				"group": "主题组5",
+				"pay": 1800,
+				"stamina": 70,
+				"chance": 30,
+				"factor": 18,
+				"wait": 18,
+				"fans": "0 · 0 · 3 · 6 · 2 · 6 · 0 · 0",
+				"limit": "300 · 300 · 300 · 300 · 300 · 300 · 300 · 300",
+				"need": "发行过CD后随机提供；在售榜前10名（无在售时看历史最高）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/eigyo.txt 第 39 行（编号 38）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "activity-e39",
+			"names": {
+				"zh-Hans": "乡村风光广告",
+				"zh-Hant": "鄉下的宣傳廣告",
+				"ja": "田舎PRのCM",
+				"en": "Countryside Campaign"
+			},
+			"stats": {
+				"client": "乡村电台节目制作人",
+				"group": "主题组4",
+				"pay": 3000,
+				"stamina": 70,
+				"chance": 30,
+				"factor": 18,
+				"wait": 18,
+				"fans": "2 · 3 · 3 · 2 · 3 · 3 · 3 · 4",
+				"limit": "300 · 300 · 300 · 300 · 300 · 300 · 300 · 300",
+				"need": "发行过CD后随机提供；在售榜前10名（无在售时看历史最高）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/eigyo.txt 第 40 行（编号 39）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "activity-e40",
+			"names": {
+				"zh-Hans": "威士忌广告",
+				"zh-Hant": "威士忌的廣告",
+				"ja": "ウイスキーのCM",
+				"en": "Drink Commercial"
+			},
+			"stats": {
+				"client": "威士忌公司总经理",
+				"group": "主题组6",
+				"pay": 3000,
+				"stamina": 70,
+				"chance": 30,
+				"factor": 18,
+				"wait": 18,
+				"fans": "0 · 0 · 4 · 0 · 6 · 4 · 4 · 3",
+				"limit": "300 · 300 · 300 · 300 · 300 · 300 · 300 · 300",
+				"need": "发行过CD后随机提供；在售榜前10名（无在售时看历史最高）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/eigyo.txt 第 41 行（编号 40）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "activity-e41",
+			"names": {
+				"zh-Hans": "冰淇淋广告",
+				"zh-Hant": "冰淇淋的廣告",
+				"ja": "アイスクリームのCM",
+				"en": "Ice Cream Commercial"
+			},
+			"stats": {
+				"client": "冰雪糕点",
+				"group": "主题组4",
+				"pay": 3000,
+				"stamina": 70,
+				"chance": 30,
+				"factor": 18,
+				"wait": 18,
+				"fans": "6 · 6 · 4 · 6 · 0 · 0 · 0 · 0",
+				"limit": "300 · 300 · 300 · 300 · 300 · 300 · 300 · 300",
+				"need": "发行过CD后随机提供；在售榜前10名（无在售时看历史最高）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/eigyo.txt 第 42 行（编号 41）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "activity-e42",
+			"names": {
+				"zh-Hans": "厕纸广告",
+				"zh-Hant": "廁所衛生紙的廣告",
+				"ja": "トイレットペーパーCM",
+				"en": "Toilet Paper Ad"
+			},
+			"stats": {
+				"client": "厕纸公司总经理",
+				"group": "主题组6",
+				"pay": 2000,
+				"stamina": 70,
+				"chance": 30,
+				"factor": 18,
+				"wait": 18,
+				"fans": "0 · 3 · 0 · 4 · 5 · 4 · 3 · 2",
+				"limit": "300 · 300 · 300 · 300 · 300 · 300 · 300 · 300",
+				"need": "发行过CD后随机提供；在售榜前10名（无在售时看历史最高）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/eigyo.txt 第 43 行（编号 42）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "activity-e43",
+			"names": {
+				"zh-Hans": "在古老的城堡唱歌",
+				"zh-Hant": "在古城唱歌",
+				"ja": "古城で歌う",
+				"en": "RSVP to an Old Castle"
+			},
+			"stats": {
+				"client": "魔女小惠惠",
+				"group": "主题组7",
+				"pay": 2500,
+				"stamina": 70,
+				"chance": 30,
+				"factor": 18,
+				"wait": 18,
+				"fans": "1 · 1 · 1 · 1 · 4 · 3 · 3 · 3",
+				"limit": "350 · 350 · 350 · 350 · 350 · 350 · 350 · 350",
+				"need": "发行过CD后随机提供；在售榜前10名（无在售时看历史最高）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/eigyo.txt 第 44 行（编号 43）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "activity-e44",
+			"names": {
+				"zh-Hans": "在女子学院唱歌",
+				"zh-Hant": "在女子高中唱歌",
+				"ja": "女学院で歌う",
+				"en": "Gig at Girls' College"
+			},
+			"stats": {
+				"client": "私立百合高中女生",
+				"group": "主题组6",
+				"pay": 2500,
+				"stamina": 70,
+				"chance": 30,
+				"factor": 18,
+				"wait": 18,
+				"fans": "0 · 5 · 0 · 8 · 0 · 7 · 0 · 2",
+				"limit": "350 · 350 · 350 · 350 · 350 · 350 · 350 · 350",
+				"need": "发行过CD后随机提供；在售榜前10名（无在售时看历史最高）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/eigyo.txt 第 45 行（编号 44）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "activity-e45",
+			"names": {
+				"zh-Hans": "汪喵☆演唱会",
+				"zh-Hant": "汪喵☆演唱會",
+				"ja": "ワンニャン☆ライブ",
+				"en": "Private Gig"
+			},
+			"stats": {
+				"client": "萌犬小莲",
+				"group": "主题组5",
+				"pay": 3500,
+				"stamina": 70,
+				"chance": 30,
+				"factor": 18,
+				"wait": 18,
+				"fans": "5 · 2 · 7 · 5 · 3 · 2 · 2 · 1",
+				"limit": "350 · 350 · 350 · 350 · 350 · 350 · 350 · 350",
+				"need": "发行过CD后随机提供；在售榜前10名（无在售时看历史最高）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/eigyo.txt 第 46 行（编号 45）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "activity-e46",
+			"names": {
+				"zh-Hans": "在动物园唱歌",
+				"zh-Hant": "在動物園唱歌",
+				"ja": "動物園で歌う",
+				"en": "Zoo Samba"
+			},
+			"stats": {
+				"client": "麒麟祥瑞",
+				"group": "主题组5",
+				"pay": 2800,
+				"stamina": 70,
+				"chance": 30,
+				"factor": 18,
+				"wait": 18,
+				"fans": "1 · 1 · 1 · 1 · 4 · 3 · 3 · 3",
+				"limit": "350 · 350 · 350 · 350 · 350 · 350 · 350 · 350",
+				"need": "发行过CD后随机提供；在售榜前10名（无在售时看历史最高）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/eigyo.txt 第 47 行（编号 46）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "activity-e47",
+			"names": {
+				"zh-Hans": "在英雄表演秀唱歌",
+				"zh-Hant": "在英雄表演上唱歌",
+				"ja": "ヒーローショウで歌う",
+				"en": "Superhero Show"
+			},
+			"stats": {
+				"client": "绿木蓝",
+				"group": "主题组7",
+				"pay": 2600,
+				"stamina": 70,
+				"chance": 30,
+				"factor": 18,
+				"wait": 18,
+				"fans": "8 · 8 · 4 · 4 · 0 · 0 · 2 · 2",
+				"limit": "350 · 350 · 350 · 350 · 350 · 350 · 350 · 350",
+				"need": "发行过CD后随机提供；在售榜前10名（无在售时看历史最高）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/eigyo.txt 第 48 行（编号 47）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "activity-e48",
+			"names": {
+				"zh-Hans": "在养鸡场唱歌",
+				"zh-Hant": "在養雞場唱歌",
+				"ja": "養鶏場で歌う",
+				"en": "Chicken Farm"
+			},
+			"stats": {
+				"client": "鸡崽崽",
+				"group": "主题组5",
+				"pay": 2000,
+				"stamina": 70,
+				"chance": 30,
+				"factor": 18,
+				"wait": 18,
+				"fans": "4 · 3 · 0 · 0 · 5 · 4 · 3 · 2",
+				"limit": "350 · 350 · 350 · 350 · 350 · 350 · 350 · 350",
+				"need": "发行过CD后随机提供；在售榜前10名（无在售时看历史最高）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/eigyo.txt 第 49 行（编号 48）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "activity-e49",
+			"names": {
+				"zh-Hans": "街头演出",
+				"zh-Hant": "街頭快閃演唱",
+				"ja": "路上ゲリラライブ",
+				"en": "Street Performance"
+			},
+			"stats": {
+				"client": "活动制作人",
+				"group": "主题组6",
+				"pay": 4000,
+				"stamina": 70,
+				"chance": 30,
+				"factor": 18,
+				"wait": 18,
+				"fans": "0 · 0 · 6 · 6 · 5 · 5 · 4 · 4",
+				"limit": "400 · 400 · 400 · 400 · 400 · 400 · 400 · 400",
+				"need": "发行过CD后随机提供；在售榜前3名（无在售时看历史最高）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/eigyo.txt 第 50 行（编号 49）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "activity-e50",
+			"names": {
+				"zh-Hans": "格斗技大会",
+				"zh-Hant": "格鬥技的活動",
+				"ja": "格闘技イベント",
+				"en": "Martial Arts Expo"
+			},
+			"stats": {
+				"client": "综合格斗技总经理",
+				"group": "主题组6",
+				"pay": 2500,
+				"stamina": 70,
+				"chance": 30,
+				"factor": 18,
+				"wait": 18,
+				"fans": "3 · 0 · 9 · 2 · 4 · 0 · 2 · 0",
+				"limit": "400 · 400 · 400 · 400 · 400 · 400 · 400 · 400",
+				"need": "发行过CD后随机提供；在售榜前3名（无在售时看历史最高）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/eigyo.txt 第 51 行（编号 50）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "activity-e51",
+			"names": {
+				"zh-Hans": "对口型假唱",
+				"zh-Hant": "對嘴唱歌",
+				"ja": "クチパクで歌う",
+				"en": "Lip-sync"
+			},
+			"stats": {
+				"client": "电视节目制作人",
+				"group": "主题组6",
+				"pay": 4000,
+				"stamina": 70,
+				"chance": 30,
+				"factor": 18,
+				"wait": 18,
+				"fans": "-3 · -3 · -2 · -2 · -3 · -3 · 4 · 4",
+				"limit": "0 · 0 · 0 · 0 · 0 · 0 · 0 · 0",
+				"need": "发行过CD后随机提供；在售榜前3名（无在售时看历史最高）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/eigyo.txt 第 52 行（编号 51）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "activity-e52",
+			"names": {
+				"zh-Hans": "内衣秀",
+				"zh-Hant": "內衣秀",
+				"ja": "ブラジャーショー",
+				"en": "Lingerie Show"
+			},
+			"stats": {
+				"client": "内衣公司总经理",
+				"group": "主题组7",
+				"pay": 2800,
+				"stamina": 70,
+				"chance": 30,
+				"factor": 18,
+				"wait": 18,
+				"fans": "0 · 2 · 8 · 8 · 9 · 3 · 8 · 2",
+				"limit": "400 · 400 · 400 · 400 · 400 · 400 · 400 · 400",
+				"need": "发行过CD后随机提供；在售榜前3名（无在售时看历史最高）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/eigyo.txt 第 53 行（编号 52）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "activity-e53",
+			"names": {
+				"zh-Hans": "举办签名会",
+				"zh-Hant": "舉辦簽名會",
+				"ja": "サイン会を行う",
+				"en": "CD Signing Event"
+			},
+			"stats": {
+				"client": "活动制作人",
+				"group": "主题组3",
+				"pay": 2500,
+				"stamina": 70,
+				"chance": 30,
+				"factor": 18,
+				"wait": 18,
+				"fans": "0 · 0 · 10 · 12 · 4 · 4 · 2 · 2",
+				"limit": "400 · 400 · 400 · 400 · 400 · 400 · 400 · 400",
+				"need": "发行过CD后随机提供；在售榜前3名（无在售时看历史最高）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/eigyo.txt 第 54 行（编号 53）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "activity-e54",
+			"names": {
+				"zh-Hans": "拍摄写真集",
+				"zh-Hant": "出寫真集",
+				"ja": "写真集を出す",
+				"en": "Photo Album"
+			},
+			"stats": {
+				"client": "出版社总经理",
+				"group": "主题组6",
+				"pay": 3500,
+				"stamina": 80,
+				"chance": 30,
+				"factor": 18,
+				"wait": 18,
+				"fans": "3 · 0 · 8 · 7 · 5 · 3 · 0 · 0",
+				"limit": "400 · 400 · 400 · 400 · 400 · 400 · 400 · 400",
+				"need": "发行过CD后随机提供；在售榜前2名（无在售时看历史最高）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/eigyo.txt 第 55 行（编号 54）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "activity-e55",
+			"names": {
+				"zh-Hans": "游船派对",
+				"zh-Hant": "遊艇派對",
+				"ja": "船上パーティ",
+				"en": "Night Cruise"
+			},
+			"stats": {
+				"client": "游船公司总经理",
+				"group": "主题组6",
+				"pay": 4000,
+				"stamina": 80,
+				"chance": 30,
+				"factor": 18,
+				"wait": 18,
+				"fans": "0 · 0 · 0 · 0 · 8 · 9 · 8 · 9",
+				"limit": "400 · 400 · 400 · 400 · 400 · 400 · 400 · 400",
+				"need": "发行过CD后随机提供；在售榜前2名（无在售时看历史最高）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/eigyo.txt 第 56 行（编号 55）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "activity-e56",
+			"names": {
+				"zh-Hans": "国际盛会",
+				"zh-Hant": "國際性的活動",
+				"ja": "国際的なイベント",
+				"en": "Cross-Culture Art Expo"
+			},
+			"stats": {
+				"client": "居住在纽约的米歇尔",
+				"group": "主题组5",
+				"pay": 5300,
+				"stamina": 80,
+				"chance": 30,
+				"factor": 18,
+				"wait": 18,
+				"fans": "4 · 4 · 5 · 5 · 6 · 7 · 3 · 1",
+				"limit": "400 · 400 · 400 · 400 · 400 · 400 · 400 · 400",
+				"need": "发行过CD后随机提供；在售榜前1名（无在售时看历史最高）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/eigyo.txt 第 57 行（编号 56）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "activity-e57",
+			"names": {
+				"zh-Hans": "全美网络直播",
+				"zh-Hant": "全美網路演出",
+				"ja": "全米ネットワーク出演",
+				"en": "Documentary"
+			},
+			"stats": {
+				"client": "华盛顿电视台的鲍伯",
+				"group": "主题组5",
+				"pay": 5800,
+				"stamina": 80,
+				"chance": 30,
+				"factor": 18,
+				"wait": 18,
+				"fans": "6 · 6 · 11 · 11 · 14 · 13 · 13 · 13",
+				"limit": "450 · 450 · 450 · 450 · 450 · 450 · 450 · 450",
+				"need": "发行过CD后随机提供；在售榜前1名（无在售时看历史最高）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/eigyo.txt 第 58 行（编号 57）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "activity-e58",
+			"names": {
+				"zh-Hans": "在好莱坞唱歌",
+				"zh-Hant": "在好萊塢唱歌",
+				"ja": "ハリウッドで歌う",
+				"en": "Hollywood Celeb Event"
+			},
+			"stats": {
+				"client": "来自洛杉矶的舒华基",
+				"group": "主题组3",
+				"pay": 5000,
+				"stamina": 80,
+				"chance": 30,
+				"factor": 18,
+				"wait": 18,
+				"fans": "11 · 11 · 11 · 12 · 16 · 12 · 15 · 15",
+				"limit": "450 · 450 · 450 · 450 · 450 · 450 · 450 · 450",
+				"need": "发行过CD后随机提供；在售榜前1名（无在售时看历史最高）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/eigyo.txt 第 59 行（编号 58）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "activity-e59",
+			"names": {
+				"zh-Hans": "在北极现场表演",
+				"zh-Hant": "在北極開演唱會",
+				"ja": "北極で生ライブ",
+				"en": "North Pole Gig"
+			},
+			"stats": {
+				"client": "北极的熊罗",
+				"group": "主题组6",
+				"pay": 800,
+				"stamina": 80,
+				"chance": 30,
+				"factor": 18,
+				"wait": 18,
+				"fans": "8 · 8 · 8 · 8 · 0 · 0 · 0 · 0",
+				"limit": "450 · 450 · 450 · 450 · 450 · 450 · 450 · 450",
+				"need": "发行过CD后随机提供；在售榜前1名（无在售时看历史最高）；歌手所有目标领域的Lv合计至少为90"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/eigyo.txt 第 60 行（编号 59）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "activity-e60",
+			"names": {
+				"zh-Hans": "幽灵盛会",
+				"zh-Hant": "幽靈取向的活動",
+				"ja": "幽霊向けイベント",
+				"en": "Music for G-g-ghosts!"
+			},
+			"stats": {
+				"client": "幽飘飘",
+				"group": "主题组3",
+				"pay": 1500,
+				"stamina": 80,
+				"chance": 30,
+				"factor": 18,
+				"wait": 18,
+				"fans": "0 · 0 · 0 · 0 · 0 · 0 · 25 · 25",
+				"limit": "500 · 500 · 500 · 500 · 500 · 500 · 500 · 500",
+				"need": "发行过CD后随机提供；在售榜前1名（无在售时看历史最高）；歌手所有目标领域的Lv合计至少为90"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/eigyo.txt 第 61 行（编号 60）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "activity-e61",
+			"names": {
+				"zh-Hans": "出演深夜档节目",
+				"zh-Hant": "上不知羞恥的節目",
+				"ja": "ハレンチ番組出演",
+				"en": "Late Night Show"
+			},
+			"stats": {
+				"client": "电视节目制作人",
+				"group": "主题组6",
+				"pay": 2500,
+				"stamina": 80,
+				"chance": 30,
+				"factor": 18,
+				"wait": 18,
+				"fans": "5 · -5 · 15 · -10 · 5 · -5 · 0 · -5",
+				"limit": "500 · 0 · 500 · 0 · 500 · 0 · 500 · 0",
+				"need": "发行过CD后随机提供；在售榜前1名（无在售时看历史最高）；歌手所有目标领域的Lv合计至少为90"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/eigyo.txt 第 62 行（编号 61）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "activity-e62",
+			"names": {
+				"zh-Hans": "在冥王星演出",
+				"zh-Hant": "在冥王星辦演唱會",
+				"ja": "冥王星でライブ",
+				"en": "Extraterrestrial Event"
+			},
+			"stats": {
+				"client": "冥王星波塞顿",
+				"group": "主题组6",
+				"pay": 3200,
+				"stamina": 80,
+				"chance": 30,
+				"factor": 18,
+				"wait": 18,
+				"fans": "4 · 4 · 5 · 6 · 6 · 5 · 4 · 2",
+				"limit": "550 · 550 · 550 · 550 · 550 · 550 · 550 · 550",
+				"need": "发行过CD后随机提供；在售榜前1名（无在售时看历史最高）；歌手所有目标领域的Lv合计至少为90"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/eigyo.txt 第 63 行（编号 62）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "activity-e63",
+			"names": {
+				"zh-Hans": "与极猩猩握手",
+				"zh-Hant": "與黑猩猩握手",
+				"ja": "チンパンジーと握手",
+				"en": "Chimpan Z Handshake"
+			},
+			"stats": {
+				"client": "动物园园长",
+				"group": "主题组7",
+				"pay": 3500,
+				"stamina": 80,
+				"chance": 30,
+				"factor": 18,
+				"wait": 18,
+				"fans": "11 · 11 · 6 · 8 · 14 · 13 · 10 · 10",
+				"limit": "550 · 550 · 550 · 550 · 550 · 550 · 550 · 550",
+				"need": "发行过CD后随机提供；在售榜前1名（无在售时看历史最高）；歌手所有目标领域的Lv合计至少为90"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/eigyo.txt 第 64 行（编号 63）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "activity-e64",
+			"names": {
+				"zh-Hans": "手机游戏广告",
+				"zh-Hant": "智慧型手機APP的廣告",
+				"ja": "スマホアプリのCM",
+				"en": "Smartphone App Ad"
+			},
+			"stats": {
+				"client": "游戏公司总经理",
+				"group": "主题组2",
+				"pay": 4500,
+				"stamina": 80,
+				"chance": 30,
+				"factor": 18,
+				"wait": 18,
+				"fans": "3 · 3 · 20 · 20 · 12 · 12 · 0 · 0",
+				"limit": "650 · 650 · 650 · 650 · 650 · 650 · 650 · 650",
+				"need": "发行过CD后随机提供；在售榜前1名（无在售时看历史最高）；歌手所有目标领域的Lv合计至少为90"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/eigyo.txt 第 65 行（编号 64）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "activity-e65",
+			"names": {
+				"zh-Hans": "在迪拜塔上唱歌",
+				"zh-Hant": "在杜拜塔唱歌",
+				"ja": "ドバイタワーで歌う",
+				"en": "World's Tallest Tower"
+			},
+			"stats": {
+				"client": "中东大富豪",
+				"group": "主题组7",
+				"pay": 5000,
+				"stamina": 90,
+				"chance": 30,
+				"factor": 18,
+				"wait": 18,
+				"fans": "0 · 0 · 12 · 12 · 32 · 12 · 28 · 15",
+				"limit": "700 · 700 · 700 · 700 · 700 · 700 · 700 · 700",
+				"need": "发行过CD后随机提供；在售榜前1名（无在售时看历史最高）；歌手所有目标领域的Lv合计至少为94"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/eigyo.txt 第 66 行（编号 65）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "activity-e66",
+			"names": {
+				"zh-Hans": "开罗软件广告",
+				"zh-Hant": "Kairo公司的廣告",
+				"ja": "カイロソフト社のCM",
+				"en": "Kairosoft Commercial"
+			},
+			"stats": {
+				"client": "高清开罗总裁",
+				"group": "主题组7",
+				"pay": 6666,
+				"stamina": 100,
+				"chance": 30,
+				"factor": 18,
+				"wait": 18,
+				"fans": "15 · 15 · 25 · 25 · 30 · 30 · 30 · 30",
+				"limit": "800 · 800 · 800 · 800 · 800 · 800 · 800 · 800",
+				"need": "发行过CD后随机提供；在售榜前1名（无在售时看历史最高）；歌手所有目标领域的Lv合计至少为96"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/eigyo.txt 第 67 行（编号 66）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		}
+	],
+	"highlights": [
+		"pay",
+		"need"
+	]
+}

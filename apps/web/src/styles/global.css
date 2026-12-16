@@ -1,0 +1,187 @@
+@import '@fontsource/silkscreen/400.css';
+@import '@fontsource/fusion-pixel-12px-proportional-sc/400.css';
+@import 'tailwindcss';
+@import '@kairopedia/ui/styles.css';
+@source '../../../../packages/ui/src';
+
+@utility no-scrollbar {
+	-ms-overflow-style: none;
+	scrollbar-width: none;
+
+	&::-webkit-scrollbar {
+		display: none;
+	}
+}
+
+@utility kairo-prose {
+	& a {
+		color: var(--kairo-amber-deep);
+		text-decoration: underline;
+		text-underline-offset: 3px;
+		text-decoration-thickness: 1.5px;
+		text-decoration-color: var(--kairo-border-accent);
+	}
+
+	& a:hover {
+		color: var(--kairo-ink);
+		text-decoration-color: var(--kairo-amber);
+	}
+
+	& h2 {
+		margin-top: 2rem;
+		font-size: 1.125rem;
+		font-weight: 600;
+		line-height: 1.5;
+		color: var(--kairo-ink);
+		padding-bottom: 0.375rem;
+		border-bottom: 1px solid var(--kairo-border-hairline);
+	}
+
+	& h3 {
+		margin-top: 1.5rem;
+		font-size: 1rem;
+		font-weight: 600;
+		line-height: 1.5;
+		color: var(--kairo-ink);
+	}
+
+	& ul {
+		list-style-type: disc;
+		padding-left: 1.25rem;
+	}
+
+	& ol {
+		list-style-type: decimal;
+		padding-left: 1.25rem;
+	}
+
+	& li + li {
+		margin-top: 0.375rem;
+	}
+
+	& blockquote {
+		border: 1px solid var(--kairo-border-hairline);
+		border-left: 3px solid var(--kairo-amber);
+		border-radius: 5px;
+		background: var(--kairo-canvas);
+		padding: 0.75rem 1rem;
+		font-size: 0.875rem;
+		color: var(--kairo-ink-muted);
+	}
+
+	& code {
+		border: 1px solid var(--kairo-border-hairline);
+		border-radius: 4px;
+		background: var(--kairo-surface);
+		padding: 0.125rem 0.375rem;
+		font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Monaco, Consolas, monospace;
+		font-size: 0.85em;
+		color: var(--kairo-ink);
+	}
+}
+
+/*
+ * Clips for the figure maker's figures (components/figure-maker.tsx). A figure is a sheet drawn by
+ * packages/pixel: --clip-rows rows of --clip-columns cells, a clip to a row, shown one cell at a
+ * time. One pixel of the sheet is --pixel-unit wide, a whole number of CSS pixels, so no row of
+ * it is dropped or doubled. --clip-facing is -1 for a figure that looks to the left.
+ */
+@utility pixel-clip {
+	width: calc(var(--clip-w) * var(--pixel-unit));
+	height: calc(var(--clip-h) * var(--pixel-unit));
+	background-image: var(--clip-src);
+	background-position-y: calc(var(--clip-row) * var(--clip-h) * var(--pixel-unit) * -1);
+	background-size: calc(var(--clip-columns) * 100%) calc(var(--clip-rows) * 100%);
+	image-rendering: pixelated;
+	scale: var(--clip-facing, 1) 1;
+	animation: pixel-clip calc(var(--clip-beat) * var(--clip-cells)) steps(var(--clip-cells)) var(--clip-delay, 0s)
+		infinite;
+
+	@media (prefers-reduced-motion: reduce) {
+		animation: none;
+	}
+}
+
+@keyframes pixel-clip {
+	to {
+		background-position-x: calc(var(--clip-w) * var(--clip-cells) * var(--pixel-unit) * -1);
+	}
+}
+
+/*
+ * The masthead's game characters (components/masthead-cast.astro) have one frame each and mostly
+ * look to the left. The first stands for 6.4s, then walks right and back, hopping a pixel every
+ * other step. The others turn around now and then; the picking script sets --facing and --delay.
+ */
+[data-walk='idle'] img {
+	scale: var(--facing) 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	[data-walk='pace'] > span {
+		animation:
+			stroll 16s steps(var(--pace)) infinite,
+			stroll-turn 16s steps(1) infinite;
+	}
+
+	[data-walk='pace'] img {
+		animation: stroll-hop 16s step-end infinite;
+	}
+
+	[data-walk='idle'] img {
+		animation: glance 12s steps(1) var(--delay) infinite;
+	}
+}
+
+@keyframes stroll {
+	0%,
+	40%,
+	100% {
+		translate: 0;
+	}
+	50%,
+	90% {
+		translate: calc(var(--pace) * var(--pixel-unit)) 0;
+	}
+}
+
+@keyframes stroll-turn {
+	0%,
+	90%,
+	100% {
+		scale: 1 1;
+	}
+	40% {
+		scale: -1 1;
+	}
+}
+
+@keyframes stroll-hop {
+	0%,
+	41.7%,
+	45%,
+	48.3%,
+	91.7%,
+	95%,
+	98.3% {
+		translate: 0;
+	}
+	40%,
+	43.3%,
+	46.7%,
+	90%,
+	93.3%,
+	96.7% {
+		translate: 0 calc(-1 * var(--pixel-unit));
+	}
+}
+
+@keyframes glance {
+	0%,
+	100% {
+		scale: var(--facing) 1;
+	}
+	70% {
+		scale: calc(-1 * var(--facing)) 1;
+	}
+}

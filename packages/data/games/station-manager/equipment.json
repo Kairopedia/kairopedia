@@ -1,0 +1,947 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "station-manager",
+	"type": "equipment",
+	"label": "列车性能与获得方式",
+	"columns": {
+		"price": {
+			"label": "价格"
+		},
+		"speed": {
+			"label": "速度（1级→5级）"
+		},
+		"capacity": {
+			"label": "容量（1级→5级）"
+		},
+		"fare": {
+			"label": "票价点数（1级→5级）"
+		},
+		"stock": {
+			"label": "初始库存"
+		},
+		"popularity": {
+			"label": "各客群人气（估算）"
+		}
+	},
+	"items": [
+		{
+			"id": "equipment-1",
+			"names": {
+				"zh-Hans": "老式列车",
+				"zh-Hant": "老式列車",
+				"ja": "旧式車両",
+				"en": "Old-Fashioned Train"
+			},
+			"category": "慢车",
+			"unlock": {
+				"zh-Hans": "新游戏开始时即可获得；研究“增加老式列车数量”"
+			},
+			"stats": {
+				"price": 50,
+				"speed": "4 → 9",
+				"capacity": "4 → 8",
+				"fare": "1 → 5",
+				"popularity": "男学生 0、女学生 -1、男性社会人士 1、女性社会人士 -1、老年男性 1、老年女性 1",
+				"stock": 1
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/car_model.txt 第 1 行（编号 0）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 research.txt 第 96 行（编号 95）"
+		},
+		{
+			"id": "equipment-2",
+			"names": {
+				"zh-Hans": "老式地铁",
+				"zh-Hant": "老式地鐵",
+				"ja": "旧式地下車両",
+				"en": "Old-Fashioned Metro Train"
+			},
+			"category": "地铁",
+			"unlock": {
+				"zh-Hans": "研究“开发老式地铁”（研究出现条件：开局即可在研究中进行）"
+			},
+			"stats": {
+				"price": 50,
+				"speed": "5 → 11",
+				"capacity": "4 → 8",
+				"fare": "1 → 5",
+				"popularity": "男学生 1、女学生 1、男性社会人士 1、女性社会人士 -1、老年男性 0、老年女性 -1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/car_model.txt 第 2 行（编号 1）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 research.txt 第 97 行（编号 96）"
+		},
+		{
+			"id": "equipment-3",
+			"names": {
+				"zh-Hans": "红白列车",
+				"zh-Hant": "紅白列車",
+				"ja": "赤白車両",
+				"en": "Red and White Train"
+			},
+			"category": "慢车",
+			"unlock": {
+				"zh-Hans": "新游戏开始时即可获得；研究“增加红白列车数量”"
+			},
+			"stats": {
+				"price": 100,
+				"speed": "4 → 9",
+				"capacity": "6 → 12",
+				"fare": "1 → 5",
+				"popularity": "男学生 -1、女学生 1、男性社会人士 -1、女性社会人士 0、老年男性 1、老年女性 1",
+				"stock": 1
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/car_model.txt 第 3 行（编号 2）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 research.txt 第 98 行（编号 97）"
+		},
+		{
+			"id": "equipment-4",
+			"names": {
+				"zh-Hans": "橙色列车",
+				"zh-Hant": "橙色列車",
+				"ja": "オレンジ車両",
+				"en": "Orange Train"
+			},
+			"category": "普通",
+			"unlock": {
+				"zh-Hans": "新游戏开始时即可获得；研究“增加橙色列车数量”"
+			},
+			"stats": {
+				"price": 150,
+				"speed": "9 → 18",
+				"capacity": "4 → 8",
+				"fare": "2 → 10",
+				"popularity": "男学生 2、女学生 -1、男性社会人士 0、女性社会人士 -1、老年男性 1、老年女性 1",
+				"stock": 1
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/car_model.txt 第 4 行（编号 3）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 research.txt 第 99 行（编号 98）"
+		},
+		{
+			"id": "equipment-5",
+			"names": {
+				"zh-Hans": "黄色列车",
+				"zh-Hant": "黃色列車",
+				"ja": "イエロー車両",
+				"en": "Yellow Train"
+			},
+			"category": "普通",
+			"unlock": {
+				"zh-Hans": "研究“开发黄色列车”（研究出现条件：开局即可在研究中进行）"
+			},
+			"stats": {
+				"price": 150,
+				"speed": "4 → 9",
+				"capacity": "8 → 16",
+				"fare": "2 → 10",
+				"popularity": "男学生 -1、女学生 0、男性社会人士 1、女性社会人士 1、老年男性 -1、老年女性 2"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/car_model.txt 第 5 行（编号 4）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 research.txt 第 100 行（编号 99）"
+		},
+		{
+			"id": "equipment-6",
+			"names": {
+				"zh-Hans": "蓝白列车",
+				"zh-Hant": "銀白列車",
+				"ja": "青白車両",
+				"en": "Blue and White Train"
+			},
+			"category": "普通",
+			"unlock": {
+				"zh-Hans": "研究“开发蓝白列车”（研究出现条件：已发现7种以上顾客类型）"
+			},
+			"stats": {
+				"price": 150,
+				"speed": "11 → 21",
+				"capacity": "5 → 10",
+				"fare": "3 → 15",
+				"popularity": "男学生 -1、女学生 3、男性社会人士 2、女性社会人士 2、老年男性 -1、老年女性 0"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/car_model.txt 第 6 行（编号 5）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 research.txt 第 101 行（编号 100）"
+		},
+		{
+			"id": "equipment-7",
+			"names": {
+				"zh-Hans": "淡蓝列车",
+				"zh-Hant": "藍色列車",
+				"ja": "水色車両",
+				"en": "Light Blue Train"
+			},
+			"category": "普通",
+			"unlock": {
+				"zh-Hans": "研究“开发淡蓝列车”（研究出现条件：有顾客达到5级以上）"
+			},
+			"stats": {
+				"price": 200,
+				"speed": "12 → 23",
+				"capacity": "6 → 12",
+				"fare": "3 → 15",
+				"popularity": "男学生 2、女学生 2、男性社会人士 -1、女性社会人士 -1、老年男性 3、老年女性 3"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/car_model.txt 第 7 行（编号 6）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 research.txt 第 102 行（编号 101）"
+		},
+		{
+			"id": "equipment-8",
+			"names": {
+				"zh-Hans": "米色列车",
+				"zh-Hant": "水綠列車",
+				"ja": "クリーム色車両",
+				"en": "Cream Train"
+			},
+			"category": "普通",
+			"unlock": {
+				"zh-Hans": "研究“开发米色列车”（研究出现条件：已建造20个以上设施）"
+			},
+			"stats": {
+				"price": 200,
+				"speed": "10 → 20",
+				"capacity": "9 → 18",
+				"fare": "4 → 20",
+				"popularity": "男学生 -1、女学生 -1、男性社会人士 4、女性社会人士 4、老年男性 2、老年女性 2"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/car_model.txt 第 8 行（编号 7）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 research.txt 第 103 行（编号 102）"
+		},
+		{
+			"id": "equipment-9",
+			"names": {
+				"zh-Hans": "绿色列车",
+				"zh-Hant": "綠色列車",
+				"ja": "緑車両",
+				"en": "Green Train"
+			},
+			"category": "普通",
+			"unlock": {
+				"zh-Hans": "研究“开发绿色列车”（研究出现条件：总资产达到600以上）"
+			},
+			"stats": {
+				"price": 250,
+				"speed": "14 → 27",
+				"capacity": "8 → 16",
+				"fare": "4 → 20",
+				"popularity": "男学生 0、女学生 -1、男性社会人士 3、女性社会人士 3、老年男性 4、老年女性 -1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/car_model.txt 第 9 行（编号 8）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 research.txt 第 104 行（编号 103）"
+		},
+		{
+			"id": "equipment-10",
+			"names": {
+				"zh-Hans": "翠绿列车",
+				"zh-Hant": "翠綠列車",
+				"ja": "エメラルド車両",
+				"en": "Emerald Train"
+			},
+			"category": "普通",
+			"unlock": {
+				"zh-Hans": "研究“开发翠绿列车”（研究出现条件：已扩建车站10次以上）"
+			},
+			"stats": {
+				"price": 250,
+				"speed": "12 → 23",
+				"capacity": "11 → 22",
+				"fare": "5 → 25",
+				"popularity": "男学生 3、女学生 3、男性社会人士 -1、女性社会人士 5、老年男性 3、老年女性 3"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/car_model.txt 第 10 行（编号 9）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 research.txt 第 105 行（编号 104）"
+		},
+		{
+			"id": "equipment-11",
+			"names": {
+				"zh-Hans": "蓝条列车",
+				"zh-Hant": "藍帶列車",
+				"ja": "青帯車両",
+				"en": "Blue Striped Train"
+			},
+			"category": "快车",
+			"unlock": {
+				"zh-Hans": "研究“开发蓝条列车”（研究出现条件：开局即可在研究中进行）"
+			},
+			"stats": {
+				"price": 600,
+				"speed": "15 → 29",
+				"capacity": "5 → 10",
+				"fare": "3 → 15",
+				"popularity": "男学生 0、女学生 -1、男性社会人士 3、女性社会人士 -1、老年男性 2、老年女性 2"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/car_model.txt 第 11 行（编号 10）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 research.txt 第 106 行（编号 105）"
+		},
+		{
+			"id": "equipment-12",
+			"names": {
+				"zh-Hans": "深绿条列车",
+				"zh-Hant": "深綠帶列車",
+				"ja": "深緑帯車両",
+				"en": "Dark Green Striped Train"
+			},
+			"category": "快车",
+			"unlock": {
+				"zh-Hans": "研究“开发深绿条列车”（研究出现条件：已有35位以上顾客造访过这座城镇）"
+			},
+			"stats": {
+				"price": 550,
+				"speed": "6 → 12",
+				"capacity": "13 → 26",
+				"fare": "3 → 15",
+				"popularity": "男学生 2、女学生 2、男性社会人士 -1、女性社会人士 0、老年男性 -1、老年女性 3"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/car_model.txt 第 12 行（编号 11）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 research.txt 第 107 行（编号 106）"
+		},
+		{
+			"id": "equipment-13",
+			"names": {
+				"zh-Hans": "绿条列车",
+				"zh-Hant": "綠帶列車",
+				"ja": "緑帯車両",
+				"en": "Green Striped Train"
+			},
+			"category": "快车",
+			"unlock": {
+				"zh-Hans": "研究“开发绿条列车”（研究出现条件：已有50位以上顾客造访过这座城镇）"
+			},
+			"stats": {
+				"price": 700,
+				"speed": "17 → 32",
+				"capacity": "7 → 14",
+				"fare": "4 → 20",
+				"popularity": "男学生 0、女学生 -1、男性社会人士 4、女性社会人士 -1、老年男性 2、老年女性 2"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/car_model.txt 第 13 行（编号 12）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 research.txt 第 108 行（编号 107）"
+		},
+		{
+			"id": "equipment-14",
+			"names": {
+				"zh-Hans": "黄条列车",
+				"zh-Hant": "黃帶列車",
+				"ja": "黄帯車両",
+				"en": "Yellow Striped Train"
+			},
+			"category": "快车",
+			"unlock": {
+				"zh-Hans": "研究“开发黄条列车”（研究出现条件：同时在站的乘客人数达到30）"
+			},
+			"stats": {
+				"price": 700,
+				"speed": "18 → 34",
+				"capacity": "8 → 16",
+				"fare": "4 → 20",
+				"popularity": "男学生 4、女学生 4、男性社会人士 3、女性社会人士 3、老年男性 -1、老年女性 -1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/car_model.txt 第 14 行（编号 13）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 research.txt 第 109 行（编号 108）"
+		},
+		{
+			"id": "equipment-15",
+			"names": {
+				"zh-Hans": "橙条列车",
+				"zh-Hant": "橙帶列車",
+				"ja": "橙帯車両",
+				"en": "Orange Striped Train"
+			},
+			"category": "快车",
+			"unlock": {
+				"zh-Hans": "研究“开发橙条列车”（研究出现条件：已发现4位以上研究员）"
+			},
+			"stats": {
+				"price": 750,
+				"speed": "9 → 18",
+				"capacity": "15 → 30",
+				"fare": "5 → 25",
+				"popularity": "男学生 -1、女学生 0、男性社会人士 3、女性社会人士 3、老年男性 -1、老年女性 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/car_model.txt 第 15 行（编号 14）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 research.txt 第 110 行（编号 109）"
+		},
+		{
+			"id": "equipment-16",
+			"names": {
+				"zh-Hans": "红条列车",
+				"zh-Hant": "紅帶列車",
+				"ja": "赤帯車両",
+				"en": "Red Striped Train"
+			},
+			"category": "快车",
+			"unlock": {
+				"zh-Hans": "研究“开发红条列车”（研究出现条件：有500人以上离开了城镇）"
+			},
+			"stats": {
+				"price": 900,
+				"speed": "20 → 38",
+				"capacity": "10 → 20",
+				"fare": "5 → 25",
+				"popularity": "男学生 -1、女学生 5、男性社会人士 3、女性社会人士 3、老年男性 3、老年女性 3"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/car_model.txt 第 16 行（编号 15）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 research.txt 第 111 行（编号 110）"
+		},
+		{
+			"id": "equipment-17",
+			"names": {
+				"zh-Hans": "橙绿条列车",
+				"zh-Hant": "橙綠帶列車",
+				"ja": "橙緑帯車両",
+				"en": "Orange and Green Train"
+			},
+			"category": "快车",
+			"unlock": {
+				"zh-Hans": "研究“开发橙绿条列车”（研究出现条件：总资产达到1,000以上）"
+			},
+			"stats": {
+				"price": 950,
+				"speed": "11 → 21",
+				"capacity": "15 → 30",
+				"fare": "6 → 30",
+				"popularity": "男学生 -1、女学生 -1、男性社会人士 5、女性社会人士 5、老年男性 4、老年女性 4"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/car_model.txt 第 17 行（编号 16）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 research.txt 第 112 行（编号 111）"
+		},
+		{
+			"id": "equipment-18",
+			"names": {
+				"zh-Hans": "黄蓝条列车",
+				"zh-Hant": "黃青帶列車",
+				"ja": "黄青帯車両",
+				"en": "Yellow and Blue Train"
+			},
+			"category": "快车",
+			"unlock": {
+				"zh-Hans": "研究“开发黄蓝条列车”（研究出现条件：已发现15个以上设施）"
+			},
+			"stats": {
+				"price": 1000,
+				"speed": "22 → 41",
+				"capacity": "12 → 24",
+				"fare": "6 → 30",
+				"popularity": "男学生 -1、女学生 5、男性社会人士 3、女性社会人士 3、老年男性 3、老年女性 3"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/car_model.txt 第 18 行（编号 17）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 research.txt 第 113 行（编号 112）"
+		},
+		{
+			"id": "equipment-19",
+			"names": {
+				"zh-Hans": "特快列车",
+				"zh-Hant": "火車",
+				"ja": "急行車両",
+				"en": "Express Train"
+			},
+			"category": "特快",
+			"unlock": {
+				"zh-Hans": "研究“开发特快列车”（研究出现条件：已建造1个以上的书店）"
+			},
+			"stats": {
+				"price": 2100,
+				"speed": "20 → 38",
+				"capacity": "7 → 14",
+				"fare": "4 → 20",
+				"popularity": "男学生 -1、女学生 0、男性社会人士 -1、女性社会人士 4、老年男性 2、老年女性 2"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/car_model.txt 第 19 行（编号 18）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 research.txt 第 114 行（编号 113）、chip_model.txt 第 162 行（编号 123）"
+		},
+		{
+			"id": "equipment-20",
+			"names": {
+				"zh-Hans": "蓝色特快列车",
+				"zh-Hant": "藍色火車",
+				"ja": "青急行車両",
+				"en": "Blue Express Train"
+			},
+			"category": "特快",
+			"unlock": {
+				"zh-Hans": "研究“开发蓝色特快列车”（研究出现条件：存在路线草坪快速线的月台）"
+			},
+			"stats": {
+				"price": 2050,
+				"speed": "8 → 16",
+				"capacity": "15 → 30",
+				"fare": "4 → 20",
+				"popularity": "男学生 3、女学生 3、男性社会人士 0、女性社会人士 -1、老年男性 4、老年女性 -1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/car_model.txt 第 20 行（编号 19）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 research.txt 第 115 行（编号 114）、route.txt 第 9 行（编号 8）"
+		},
+		{
+			"id": "equipment-21",
+			"names": {
+				"zh-Hans": "红色特快列车",
+				"zh-Hant": "紅色火車",
+				"ja": "赤急行車両",
+				"en": "Red Express Train"
+			},
+			"category": "特快",
+			"unlock": {
+				"zh-Hans": "研究“开发红色特快列车”（研究出现条件：已建造40个以上设施）"
+			},
+			"stats": {
+				"price": 2300,
+				"speed": "22 → 41",
+				"capacity": "9 → 18",
+				"fare": "5 → 25",
+				"popularity": "男学生 -1、女学生 0、男性社会人士 -1、女性社会人士 5、老年男性 3、老年女性 3"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/car_model.txt 第 21 行（编号 20）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 research.txt 第 116 行（编号 115）"
+		},
+		{
+			"id": "equipment-22",
+			"names": {
+				"zh-Hans": "绿色特快列车",
+				"zh-Hant": "綠色火車",
+				"ja": "緑急行車両",
+				"en": "Green Express Train"
+			},
+			"category": "特快",
+			"unlock": {
+				"zh-Hans": "研究“开发绿色特快列车”（研究出现条件：已发现24个以上设施）"
+			},
+			"stats": {
+				"price": 2400,
+				"speed": "23 → 43",
+				"capacity": "10 → 20",
+				"fare": "5 → 25",
+				"popularity": "男学生 3、女学生 3、男性社会人士 5、女性社会人士 -1、老年男性 3、老年女性 3"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/car_model.txt 第 22 行（编号 21）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 research.txt 第 117 行（编号 116）"
+		},
+		{
+			"id": "equipment-23",
+			"names": {
+				"zh-Hans": "快车",
+				"zh-Hant": "普通快車",
+				"ja": "準急車両",
+				"en": "Semi-Express Train"
+			},
+			"category": "快车",
+			"unlock": {
+				"zh-Hans": "研究“开发快车”（研究出现条件：有顾客达到30级以上）"
+			},
+			"stats": {
+				"price": 2550,
+				"speed": "7 → 14",
+				"capacity": "15 → 30",
+				"fare": "4 → 20",
+				"popularity": "男学生 0、女学生 -1、男性社会人士 4、女性社会人士 -1、老年男性 2、老年女性 2"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/car_model.txt 第 23 行（编号 22）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 research.txt 第 118 行（编号 117）"
+		},
+		{
+			"id": "equipment-24",
+			"names": {
+				"zh-Hans": "红色快车",
+				"zh-Hant": "紅色快車",
+				"ja": "赤準急車両",
+				"en": "Red Semi-Express Train"
+			},
+			"category": "快车",
+			"unlock": {
+				"zh-Hans": "研究“开发红色快车”（研究出现条件：已建造1个以上的美食广场）"
+			},
+			"stats": {
+				"price": 2650,
+				"speed": "8 → 16",
+				"capacity": "15 → 30",
+				"fare": "4 → 20",
+				"popularity": "男学生 3、女学生 3、男性社会人士 4、女性社会人士 -1、老年男性 0、老年女性 -1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/car_model.txt 第 24 行（编号 23）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 research.txt 第 119 行（编号 118）、chip_model.txt 第 164 行（编号 198）"
+		},
+		{
+			"id": "equipment-25",
+			"names": {
+				"zh-Hans": "绿色快车",
+				"zh-Hant": "綠色快車",
+				"ja": "緑準急車両",
+				"en": "Green Semi-Express Train"
+			},
+			"category": "快车",
+			"unlock": {
+				"zh-Hans": "研究“开发绿色快车”（研究出现条件：拥有300以上点数）"
+			},
+			"stats": {
+				"price": 2700,
+				"speed": "9 → 18",
+				"capacity": "15 → 30",
+				"fare": "5 → 25",
+				"popularity": "男学生 0、女学生 -1、男性社会人士 5、女性社会人士 -1、老年男性 3、老年女性 3"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/car_model.txt 第 25 行（编号 24）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 research.txt 第 120 行（编号 119）"
+		},
+		{
+			"id": "equipment-26",
+			"names": {
+				"zh-Hans": "银色快车",
+				"zh-Hant": "銀色快車",
+				"ja": "銀準急車両",
+				"en": "Silver Semi-Express Train"
+			},
+			"category": "快车",
+			"unlock": {
+				"zh-Hans": "研究“开发银色快车”（研究出现条件：已建造1个以上的超级市场）"
+			},
+			"stats": {
+				"price": 2900,
+				"speed": "18 → 34",
+				"capacity": "15 → 30",
+				"fare": "5 → 25",
+				"popularity": "男学生 3、女学生 3、男性社会人士 3、女性社会人士 3、老年男性 5、老年女性 -1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/car_model.txt 第 26 行（编号 25）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 research.txt 第 121 行（编号 120）、chip_model.txt 第 165 行（编号 178）"
+		},
+		{
+			"id": "equipment-27",
+			"names": {
+				"zh-Hans": "地铁",
+				"zh-Hant": "地鐵",
+				"ja": "地下鉄車両",
+				"en": "Metro Train"
+			},
+			"category": "地铁",
+			"stats": {
+				"price": 650,
+				"speed": "11 → 21",
+				"capacity": "9 → 18",
+				"fare": "3 → 15",
+				"popularity": "男学生 3、女学生 -1、男性社会人士 2、女性社会人士 2、老年男性 0、老年女性 -1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/car_model.txt 第 27 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "equipment-28",
+			"names": {
+				"zh-Hans": "绿色地铁",
+				"zh-Hant": "綠色地鐵",
+				"ja": "緑地下鉄車両",
+				"en": "Green Metro Train"
+			},
+			"category": "地铁",
+			"unlock": {
+				"zh-Hans": "研究“开发绿色地铁”（研究出现条件：已建造1个以上的餐厅）"
+			},
+			"stats": {
+				"price": 1250,
+				"speed": "12 → 23",
+				"capacity": "10 → 20",
+				"fare": "3 → 15",
+				"popularity": "男学生 2、女学生 2、男性社会人士 -1、女性社会人士 3、老年男性 -1、老年女性 0"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/car_model.txt 第 28 行（编号 27）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 research.txt 第 123 行（编号 122）、chip_model.txt 第 163 行（编号 116）"
+		},
+		{
+			"id": "equipment-29",
+			"names": {
+				"zh-Hans": "红色地铁",
+				"zh-Hant": "紅色地鐵",
+				"ja": "赤地下鉄車両",
+				"en": "Red Metro Train"
+			},
+			"category": "地铁",
+			"unlock": {
+				"zh-Hans": "研究“开发红色地铁”（研究出现条件：有2,500人以上离开了城镇）"
+			},
+			"stats": {
+				"price": 1850,
+				"speed": "13 → 25",
+				"capacity": "11 → 22",
+				"fare": "4 → 20",
+				"popularity": "男学生 3、女学生 3、男性社会人士 3、女性社会人士 3、老年男性 4、老年女性 4"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/car_model.txt 第 29 行（编号 28）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 research.txt 第 124 行（编号 123）"
+		},
+		{
+			"id": "equipment-30",
+			"names": {
+				"zh-Hans": "新干线",
+				"zh-Hant": "新幹線",
+				"ja": "新幹線車両",
+				"en": "Bullet Train"
+			},
+			"category": "高铁",
+			"stats": {
+				"price": 7000,
+				"speed": "28 → 52",
+				"capacity": "10 → 20",
+				"fare": "5 → 25",
+				"popularity": "男学生 3、女学生 3、男性社会人士 -1、女性社会人士 5、老年男性 -1、老年女性 0"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/car_model.txt 第 30 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "equipment-31",
+			"names": {
+				"zh-Hans": "绿色新干线",
+				"zh-Hant": "綠色新幹線",
+				"ja": "緑新幹線車両",
+				"en": "Green Bullet Train"
+			},
+			"category": "高铁",
+			"stats": {
+				"price": 7200,
+				"speed": "29 → 54",
+				"capacity": "11 → 22",
+				"fare": "6 → 30",
+				"popularity": "男学生 3、女学生 3、男性社会人士 5、女性社会人士 -1、老年男性 3、老年女性 3"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/car_model.txt 第 31 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "equipment-32",
+			"names": {
+				"zh-Hans": "特快高铁",
+				"zh-Hant": "特快高鐵",
+				"ja": "超特急車両",
+				"en": "Super Express Train"
+			},
+			"category": "特快高铁",
+			"stats": {
+				"price": 23300,
+				"speed": "40 → 60",
+				"capacity": "15 → 30",
+				"fare": "8 → 40",
+				"popularity": "男学生 4、女学生 4、男性社会人士 -1、女性社会人士 -1、老年男性 5、老年女性 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/car_model.txt 第 32 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "equipment-33",
+			"names": {
+				"zh-Hans": "红色特快高铁",
+				"zh-Hant": "紅色特快高鐵",
+				"ja": "赤超特急車両",
+				"en": "Red Super Express Train"
+			},
+			"category": "特快高铁",
+			"unlock": {
+				"zh-Hans": "研究“开发红色特快高铁”（研究出现条件：城镇等级达到35以上）"
+			},
+			"stats": {
+				"price": 33500,
+				"speed": "32 → 59",
+				"capacity": "15 → 30",
+				"fare": "8 → 40",
+				"popularity": "男学生 -1、女学生 5、男性社会人士 3、女性社会人士 3、老年男性 3、老年女性 3"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/car_model.txt 第 33 行（编号 32）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 research.txt 第 128 行（编号 127）"
+		},
+		{
+			"id": "equipment-34",
+			"names": {
+				"zh-Hans": "绿色特快高铁",
+				"zh-Hant": "綠色特快高鐵",
+				"ja": "緑超特急車両",
+				"en": "Green Super Express Train"
+			},
+			"category": "特快高铁",
+			"stats": {
+				"price": 53950,
+				"speed": "33 → 60",
+				"capacity": "15 → 30",
+				"fare": "9 → 45",
+				"popularity": "男学生 3、女学生 3、男性社会人士 5、女性社会人士 5、老年男性 3、老年女性 3"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/car_model.txt 第 34 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "equipment-35",
+			"names": {
+				"zh-Hans": "蓝猫观光列车",
+				"zh-Hant": "藍貓觀光列車",
+				"ja": "青観光車両",
+				"en": "Blue Cat Train"
+			},
+			"category": "观光",
+			"stats": {
+				"price": 6450,
+				"speed": "23 → 43",
+				"capacity": "8 → 16",
+				"fare": "4 → 20",
+				"popularity": "男学生 -1、女学生 4、男性社会人士 -1、女性社会人士 0、老年男性 3、老年女性 3"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/car_model.txt 第 35 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "equipment-36",
+			"names": {
+				"zh-Hans": "红猫列车",
+				"zh-Hant": "紅貓列車",
+				"ja": "レッドキャットレイン",
+				"en": "Red Cat Train"
+			},
+			"category": "观光",
+			"unlock": {
+				"zh-Hans": "研究“开发红猫列车”（研究出现条件：你在消灾城中的排名为第1名或更高）"
+			},
+			"stats": {
+				"price": 11750,
+				"speed": "24 → 45",
+				"capacity": "9 → 18",
+				"fare": "5 → 25",
+				"popularity": "男学生 3、女学生 3、男性社会人士 -1、女性社会人士 5、老年男性 -1、老年女性 0"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/car_model.txt 第 36 行（编号 35）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 research.txt 第 131 行（编号 130）、map.txt 第 8 行（编号 7）"
+		},
+		{
+			"id": "equipment-37",
+			"names": {
+				"zh-Hans": "三色猫列车",
+				"zh-Hant": "三色貓列車",
+				"ja": "三毛猫車両",
+				"en": "Calico Cat Train"
+			},
+			"category": "观光",
+			"unlock": {
+				"zh-Hans": "研究“开发三色猫列车”（研究出现条件：你在西草原地区中的排名为第1名或更高）"
+			},
+			"stats": {
+				"price": 16750,
+				"speed": "19 → 36",
+				"capacity": "15 → 30",
+				"fare": "5 → 25",
+				"popularity": "男学生 -1、女学生 0、男性社会人士 3、女性社会人士 3、老年男性 -1、老年女性 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/car_model.txt 第 37 行（编号 36）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 research.txt 第 132 行（编号 131）、map.txt 第 3 行（编号 2）"
+		},
+		{
+			"id": "equipment-38",
+			"names": {
+				"zh-Hans": "蓝色蒸汽火车",
+				"zh-Hant": "藍色蒸汽列車",
+				"ja": "青蒸気車両",
+				"en": "Blue Steam Train"
+			},
+			"category": "观光",
+			"stats": {
+				"price": 27400,
+				"speed": "33 → 60",
+				"capacity": "12 → 24",
+				"fare": "6 → 30",
+				"popularity": "男学生 5、女学生 -1、男性社会人士 0、女性社会人士 -1、老年男性 4、老年女性 4"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/car_model.txt 第 38 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "equipment-39",
+			"names": {
+				"zh-Hans": "绿色蒸汽火车",
+				"zh-Hant": "綠色蒸汽列車",
+				"ja": "緑蒸気車両",
+				"en": "Green Steam Train"
+			},
+			"category": "观光",
+			"unlock": {
+				"zh-Hans": "研究“开发绿色蒸汽火车”（研究出现条件：拥有800以上硬币）"
+			},
+			"stats": {
+				"price": 27450,
+				"speed": "26 → 48",
+				"capacity": "15 → 30",
+				"fare": "7 → 35",
+				"popularity": "男学生 4、女学生 4、男性社会人士 5、女性社会人士 -1、老年男性 0、老年女性 -1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/car_model.txt 第 39 行（编号 38）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 research.txt 第 134 行（编号 133）"
+		},
+		{
+			"id": "equipment-40",
+			"names": {
+				"zh-Hans": "K型蒸汽火车",
+				"zh-Hant": "K蒸汽列車",
+				"ja": "K蒸気車両",
+				"en": "Express Steam Train"
+			},
+			"category": "观光",
+			"stats": {
+				"price": 27650,
+				"speed": "27 → 50",
+				"capacity": "15 → 30",
+				"fare": "7 → 35",
+				"popularity": "男学生 3、女学生 3、男性社会人士 3、女性社会人士 3、老年男性 5、老年女性 -1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/car_model.txt 第 40 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "equipment-41",
+			"names": {
+				"zh-Hans": "蒸汽开罗君",
+				"zh-Hant": "SL Kairo君",
+				"ja": "SLカイロくん",
+				"en": "Steam Kairobot"
+			},
+			"category": "观光",
+			"stats": {
+				"price": 98350,
+				"speed": "28 → 52",
+				"capacity": "15 → 30",
+				"fare": "8 → 40",
+				"popularity": "男学生 5、女学生 5、男性社会人士 3、女性社会人士 3、老年男性 3、老年女性 3"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/car_model.txt 第 41 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		}
+	]
+}

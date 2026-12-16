@@ -1,0 +1,109 @@
+---
+import { buttonVariants, PixelArrowRightIcon } from '@kairopedia/ui'
+---
+
+<div
+	class="m-0 w-72 max-w-[calc(100vw-1rem)] pixel-popup bg-kairo-paper p-4 text-sm text-kairo-ink"
+	id="character-card"
+	data-pagefind-ignore
+	popover
+>
+	<div class="flex items-end gap-3.5">
+		<img alt="" class="max-w-none shrink-0 pixel-art" data-slot="sprite" />
+		<div class="min-w-0 space-y-1">
+			<p class="font-pixel text-base/tight" data-slot="name"></p>
+			<p class="text-xs text-kairo-ink-muted" data-slot="alt"></p>
+			<a
+				class="
+					inline-flex items-center gap-1.5 text-xs font-medium text-kairo-ink no-underline
+					hover:text-kairo-amber-deep hover:underline
+				"
+				data-slot="game"
+			>
+				<img alt="" class="size-4 shrink-0 rounded-[3px]" data-slot="game-icon" height="16" width="16" />
+				<span data-slot="game-title"></span>
+			</a>
+			<p class="text-[11px] text-kairo-ink-muted" data-slot="type"></p>
+		</div>
+	</div>
+	<dl class="mt-3 grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-1 text-xs" data-slot="facts"></dl>
+	<p class="mt-2 line-clamp-3 text-xs/relaxed text-kairo-ink-muted" data-slot="note"></p>
+	<a
+		class={`
+			mt-3
+			${buttonVariants({ size: 'sm', variant: 'outline' })}
+		`}
+		data-slot="href"
+	>
+		在图鉴中查看
+		<PixelArrowRightIcon className="size-3.5" />
+	</a>
+</div>
+
+<script>
+	import type { Character } from '@/lib/characters'
+
+	// Sprites are a few dozen pixels; three CSS pixels each keeps them crisp and readable.
+	const UNIT = 3
+	const GAP = 8
+
+	const card = document.querySelector<HTMLElement>('#character-card')!
+	const slot = <T extends HTMLElement = HTMLElement>(name: string) => card.querySelector<T>(`[data-slot="${name}"]`)!
+	let owner: HTMLElement | undefined
+
+	function fill(character: Character) {
+		const sprite = slot<HTMLImageElement>('sprite')
+		sprite.src = character.sprite.src
+		sprite.width = character.sprite.width * UNIT
+		sprite.height = character.sprite.height * UNIT
+		slot('name').textContent = character.name
+		slot('alt').textContent = character.alt ?? ''
+		slot('alt').hidden = !character.alt
+		slot<HTMLAnchorElement>('game').href = character.gameHref
+		slot('game-title').textContent = character.game
+		slot<HTMLImageElement>('game-icon').src = character.gameIcon ?? ''
+		slot('game-icon').hidden = !character.gameIcon
+		slot('type').textContent = character.typeLabel
+		slot('facts').replaceChildren(...character.facts.flatMap(([label, value]) => {
+			const term = document.createElement('dt')
+			term.className = 'text-kairo-ink-muted'
+			term.textContent = label
+			const detail = document.createElement('dd')
+			detail.textContent = value
+			return [term, detail]
+		}))
+		slot('facts').hidden = character.facts.length === 0
+		slot('note').textContent = character.note ?? ''
+		slot('note').hidden = !character.note
+		slot<HTMLAnchorElement>('href').href = character.href
+	}
+
+	// Each button opens this card with popovertarget; its click comes first, so fill the card for it.
+	document.addEventListener('click', (event) => {
+		const button = (event.target as Element).closest<HTMLElement>('[data-character]')
+		if (!button) {
+			return
+		}
+		const open = card.matches(':popover-open')
+		if (open && button === owner) {
+			return
+		}
+		if (open) {
+			// The button would toggle the card shut; show its character in place instead.
+			event.preventDefault()
+		}
+		owner = button
+		const pool = JSON.parse(button.closest<HTMLElement>('[data-pool]')!.dataset.pool!) as Character[]
+		fill(pool[Number(button.dataset.index)]!)
+		const { bottom, left } = button.getBoundingClientRect()
+		const width = Math.min(288, innerWidth - 16)
+		card.style.inset = `${bottom + GAP}px auto auto ${Math.max(GAP, Math.min(left, innerWidth - width - GAP))}px`
+	})
+
+	// The card is placed under its button, so it closes once the page moves away from it.
+	addEventListener('scroll', () => {
+		if (card.matches(':popover-open')) {
+			card.hidePopover()
+		}
+	}, { passive: true })
+</script>

@@ -1,0 +1,36 @@
+#!/usr/bin/env bash
+# Prepares a fresh Amp orb for Kairopedia: Node dependencies for the pnpm workspace and
+# Pillow for packages/pixel. Runs again on stale snapshots, so every step must be idempotent
+# and cheap when its result is already present.
+set -euo pipefail
+
+cd "$(dirname "${BASH_SOURCE[0]}")/.."
+
+step() {
+	local label=$1
+	shift
+	local start=$SECONDS
+	echo "==> $label"
+	"$@"
+	echo "<== $label ($((SECONDS - start))s)"
+}
+
+# packages/pixel (kairopixel) imports PIL from the system python3, as packages/pixel/README.md documents.
+install_pillow() {
+	if python3 -c 'import PIL' 2>/dev/null; then
+		echo "Pillow $(python3 -c 'import PIL; print(PIL.__version__)') already installed"
+		return
+	fi
+	sudo apt-get update -qq
+	sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends python3-pil
+}
+
+# The orb image ships Node and pnpm; package.json pins pnpm through `packageManager`.
+# The web app's `prepare` script (astro sync) runs as part of the install.
+install_node_dependencies() {
+	echo "node $(node --version), pnpm $(pnpm --version)"
+	pnpm install --frozen-lockfile
+}
+
+step 'Pillow for packages/pixel' install_pillow
+step 'pnpm workspace dependencies' install_node_dependencies

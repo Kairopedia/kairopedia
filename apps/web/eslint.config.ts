@@ -1,0 +1,12 @@
+import { xat } from '@withxat/eslint-config'
+
+export default xat({
+	ignores: ['dist/**/*', '.astro/**/*'],
+	react: true,
+	tailwindcss: true,
+}, {
+	files: ['astro.config.ts'],
+	rules: {
+		'paths/import-alias': 'off',
+	},
+})

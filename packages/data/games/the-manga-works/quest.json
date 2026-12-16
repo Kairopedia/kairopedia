@@ -1,0 +1,1240 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "the-manga-works",
+	"type": "quest",
+	"label": "连载事件与编辑委托",
+	"columns": {
+		"kind": {
+			"label": "事件种类（估算）"
+		},
+		"need": {
+			"label": "触发条件"
+		},
+		"time": {
+			"label": "时间（估算）"
+		},
+		"chance": {
+			"label": "几率（原表估算）"
+		},
+		"result": {
+			"label": "事件效果"
+		},
+		"alt": {
+			"label": "替代条件"
+		},
+		"other": {
+			"label": "替代结果"
+		}
+	},
+	"items": [
+		{
+			"id": "quest-e0",
+			"names": {
+				"zh-Hans": "杂志采访",
+				"zh-Hant": "雜誌採訪",
+				"ja": "雑誌インタビュー"
+			},
+			"stats": {
+				"kind": "媒体合作",
+				"need": "漫画进度：70%～93%；杂志排名≤16的次数≥3",
+				"time": 14,
+				"chance": "1 : 15",
+				"result": "获得粉丝（强度1）；漫画人气+20%；连载销量+100"
+			},
+			"note": "简中暂译。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/seEvent.txt 第 1 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "quest-e1",
+			"names": {
+				"zh-Hans": "电视采访",
+				"zh-Hant": "電視採訪",
+				"ja": "TV取材"
+			},
+			"stats": {
+				"kind": "媒体合作",
+				"need": "漫画进度：70%～93%；杂志排名≤8的次数≥4",
+				"time": 14,
+				"chance": "1 : 15",
+				"result": "获得粉丝（强度2）；漫画人气+20%；连载销量+200"
+			},
+			"note": "简中暂译。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/seEvent.txt 第 2 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "quest-e2",
+			"names": {
+				"zh-Hans": "小说化",
+				"zh-Hant": "小說化",
+				"ja": "ノベル化"
+			},
+			"stats": {
+				"kind": "媒体合作",
+				"need": "漫画进度：70%～93%；杂志排名≤10的次数≥6",
+				"time": 14,
+				"chance": "1 : 20",
+				"result": "获得粉丝（强度2）；漫画人气+20%；连载销量+100"
+			},
+			"note": "简中暂译。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/seEvent.txt 第 3 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "quest-e3",
+			"names": {
+				"zh-Hans": "广播剧化",
+				"zh-Hant": "廣播劇化",
+				"ja": "ラジオドラマ化"
+			},
+			"stats": {
+				"kind": "媒体合作",
+				"need": "漫画进度：70%～93%；杂志排名≤10的次数≥7",
+				"time": 14,
+				"chance": "1 : 25",
+				"result": "获得粉丝（强度2）；漫画人气+20%；连载销量+100"
+			},
+			"note": "简中暂译。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/seEvent.txt 第 4 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "quest-e4",
+			"names": {
+				"zh-Hans": "发售画集",
+				"zh-Hant": "發售畫集",
+				"ja": "イラスト集発売"
+			},
+			"stats": {
+				"kind": "媒体合作",
+				"need": "漫画进度：70%～93%；杂志排名≤15的次数≥8",
+				"time": 14,
+				"chance": "1 : 30",
+				"result": "获得粉丝（强度2）；漫画人气+20%；连载销量+100"
+			},
+			"note": "简中暂译。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/seEvent.txt 第 5 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "quest-e5",
+			"names": {
+				"zh-Hans": "贩卖周边",
+				"zh-Hant": "販賣周邊",
+				"ja": "グッズ販売"
+			},
+			"stats": {
+				"kind": "媒体合作",
+				"need": "漫画进度：70%～93%；杂志排名≤7的次数≥10",
+				"time": 14,
+				"chance": "1 : 45",
+				"result": "获得粉丝（强度1）；漫画人气+20%；连载销量+300"
+			},
+			"note": "简中暂译。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/seEvent.txt 第 6 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "quest-e6",
+			"names": {
+				"zh-Hans": "海外发售",
+				"zh-Hant": "海外發售",
+				"ja": "海外発売"
+			},
+			"stats": {
+				"kind": "媒体合作",
+				"need": "漫画进度：70%～93%；杂志排名≤3的次数≥12",
+				"time": 14,
+				"chance": "1 : 70",
+				"result": "获得粉丝（强度3）；漫画人气+20%；连载销量+200"
+			},
+			"note": "简中暂译。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/seEvent.txt 第 7 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "quest-e7",
+			"names": {
+				"zh-Hans": "游乐设施化",
+				"zh-Hant": "遊樂設施化",
+				"ja": "アトラクション化"
+			},
+			"stats": {
+				"kind": "媒体合作",
+				"need": "漫画进度：70%～93%；杂志排名≤5的次数≥15",
+				"time": 14,
+				"chance": "1 : 95",
+				"result": "获得粉丝（强度5）；漫画人气+20%；连载销量+400"
+			},
+			"note": "简中暂译。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/seEvent.txt 第 8 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "quest-e8",
+			"names": {
+				"zh-Hans": "玩具化",
+				"zh-Hant": "玩具化",
+				"ja": "おもちゃ化"
+			},
+			"stats": {
+				"kind": "媒体合作",
+				"need": "漫画进度：70%～93%；杂志排名≤5的次数≥17",
+				"time": 14,
+				"chance": "1 : 50",
+				"result": "获得粉丝（强度4）；漫画人气+20%；连载销量+400"
+			},
+			"note": "简中暂译。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/seEvent.txt 第 9 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "quest-e9",
+			"names": {
+				"zh-Hans": "动画化",
+				"zh-Hant": "動畫化",
+				"ja": "アニメ化"
+			},
+			"stats": {
+				"kind": "媒体合作",
+				"need": "漫画进度：70%～93%；杂志排名≤3的次数≥16",
+				"time": 14,
+				"chance": "1 : 95",
+				"result": "获得粉丝（强度7）；漫画人气+20%；连载销量+600"
+			},
+			"note": "简中暂译。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/seEvent.txt 第 10 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "quest-e10",
+			"names": {
+				"zh-Hans": "电视剧化",
+				"zh-Hant": "電視劇化",
+				"ja": "ドラマ化"
+			},
+			"stats": {
+				"kind": "媒体合作",
+				"need": "漫画进度：70%～93%；杂志排名≤3的次数≥19",
+				"time": 14,
+				"chance": "1 : 100",
+				"result": "获得粉丝（强度8）；漫画人气+20%；连载销量+500"
+			},
+			"note": "简中暂译。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/seEvent.txt 第 11 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "quest-e11",
+			"names": {
+				"zh-Hans": "电影化",
+				"zh-Hant": "電影化",
+				"ja": "映画化"
+			},
+			"stats": {
+				"time": 14,
+				"chance": "1 : 110"
+			},
+			"note": "简中暂译。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/seEvent.txt 第 12 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "quest-e12",
+			"names": {
+				"zh-Hans": "发售自传",
+				"zh-Hant": "發售自傳",
+				"ja": "自伝発売"
+			},
+			"stats": {
+				"kind": "媒体合作",
+				"need": "漫画进度：70%～93%；杂志排名≤16的次数≥35",
+				"time": 14,
+				"chance": "1 : 100",
+				"result": "获得粉丝（强度5）"
+			},
+			"note": "简中暂译。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/seEvent.txt 第 13 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "quest-e13",
+			"names": {
+				"zh-Hans": "好莱坞化",
+				"zh-Hant": "好萊塢化",
+				"ja": "ハリウッド化"
+			},
+			"stats": {
+				"kind": "媒体合作",
+				"need": "漫画进度：70%～93%；杂志排名≤3的次数≥28",
+				"time": 14,
+				"chance": "1 : 150",
+				"result": "获得粉丝（强度3）；漫画人气+20%；连载销量+300"
+			},
+			"note": "简中暂译。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/seEvent.txt 第 14 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "quest-e14",
+			"names": {
+				"zh-Hans": "网络热潮",
+				"zh-Hant": "網路熱潮",
+				"ja": "ネットブーム"
+			},
+			"stats": {
+				"kind": "顺利进展",
+				"need": "已连载话数：8以上；漫画进度：60%～90%；杂志排名≤15的次数≥4",
+				"time": 15,
+				"chance": "1 : 15",
+				"result": "获得粉丝（强度1）；连载销量+100"
+			},
+			"note": "简中暂译。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/seEvent.txt 第 15 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "quest-e15",
+			"names": {
+				"zh-Hans": "儿童热潮",
+				"zh-Hant": "兒童熱潮",
+				"ja": "子供にブーム"
+			},
+			"stats": {
+				"kind": "顺利进展",
+				"need": "已连载话数：10以上；漫画进度：60%～90%；杂志排名≤12的次数≥5",
+				"time": 15,
+				"chance": "1 : 20",
+				"result": "获得粉丝（强度1）；连载销量+200"
+			},
+			"note": "简中暂译。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/seEvent.txt 第 16 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "quest-e16",
+			"names": {
+				"zh-Hans": "热门大作",
+				"zh-Hant": "熱門大作",
+				"ja": "注目作品"
+			},
+			"stats": {
+				"kind": "顺利进展",
+				"need": "已连载话数：12以上；漫画进度：60%～90%；杂志排名≤11的次数≥5",
+				"time": 15,
+				"chance": "1 : 30",
+				"result": "获得粉丝（强度1）；连载销量+300"
+			},
+			"note": "简中暂译。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/seEvent.txt 第 17 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "quest-e17",
+			"names": {
+				"zh-Hans": "周刊志",
+				"zh-Hant": "週刊志",
+				"ja": "週刊誌"
+			},
+			"stats": {
+				"kind": "顺利进展",
+				"need": "已连载话数：18以上；漫画进度：60%～90%；杂志排名≤8的次数≥6",
+				"time": 15,
+				"chance": "1 : 50",
+				"result": "获得粉丝（强度1）；连载销量+100"
+			},
+			"note": "简中暂译。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/seEvent.txt 第 18 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "quest-e18",
+			"names": {
+				"zh-Hans": "抓住粉丝的心",
+				"zh-Hant": "抓住粉絲的心",
+				"ja": "ファンの心をとらえる"
+			},
+			"stats": {
+				"kind": "顺利进展",
+				"need": "已连载话数：18以上；漫画进度：60%～90%；杂志排名≤7的次数≥8",
+				"time": 15,
+				"chance": "1 : 40",
+				"result": "获得粉丝（强度2）；连载销量+200"
+			},
+			"note": "简中暂译。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/seEvent.txt 第 19 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "quest-e19",
+			"names": {
+				"zh-Hans": "大人热潮",
+				"zh-Hant": "大人熱潮",
+				"ja": "大人の間でブーム"
+			},
+			"stats": {
+				"kind": "顺利进展",
+				"need": "已连载话数：20以上；漫画进度：60%～90%；杂志排名≤6的次数≥10",
+				"time": 15,
+				"chance": "1 : 60",
+				"result": "获得粉丝（强度1）；连载销量+200"
+			},
+			"note": "简中暂译。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/seEvent.txt 第 20 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "quest-e20",
+			"names": {
+				"zh-Hans": "业内热潮",
+				"zh-Hant": "業內熱潮",
+				"ja": "業界ブーム"
+			},
+			"stats": {
+				"kind": "顺利进展",
+				"need": "已连载话数：25以上；漫画进度：60%～90%；杂志排名≤3的次数≥12",
+				"time": 15,
+				"chance": "1 : 80",
+				"result": "获得粉丝（强度1）；连载销量+100"
+			},
+			"note": "简中暂译。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/seEvent.txt 第 21 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "quest-e21",
+			"names": {
+				"zh-Hans": "电视热潮",
+				"zh-Hant": "電視熱潮",
+				"ja": "テレビブーム"
+			},
+			"stats": {
+				"kind": "顺利进展",
+				"need": "已连载话数：25以上；漫画进度：60%～90%；杂志排名≤3的次数≥15",
+				"time": 15,
+				"chance": "1 : 95",
+				"result": "获得粉丝（强度3）；连载销量+400"
+			},
+			"note": "简中暂译。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/seEvent.txt 第 22 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "quest-e22",
+			"names": {
+				"zh-Hans": "广播热潮",
+				"zh-Hant": "廣播熱潮",
+				"ja": "ラジオブーム"
+			},
+			"stats": {
+				"kind": "顺利进展",
+				"need": "已连载话数：25以上；漫画进度：60%～90%；杂志排名≤8的次数≥15",
+				"time": 15,
+				"chance": "1 : 100",
+				"result": "获得粉丝（强度2）；连载销量+200"
+			},
+			"note": "简中暂译。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/seEvent.txt 第 23 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "quest-e23",
+			"names": {
+				"zh-Hans": "突遇瓶颈",
+				"zh-Hant": "突遇瓶頸",
+				"ja": "急にスランプ"
+			},
+			"stats": {
+				"kind": "挫折",
+				"need": "已连载话数：25以上；行动状态0为0；行动状态1为1；行动状态2为1；漫画进度：50%以上；体力：5以下；杂志排名≤3的次数≥3",
+				"time": 13,
+				"chance": "1 : 40",
+				"result": "漫画故事-30%",
+				"alt": "拥有器材：大电视"
+			},
+			"note": "简中暂译。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/seEvent.txt 第 24 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 obj.txt 第 37 行"
+		},
+		{
+			"id": "quest-e24",
+			"names": {
+				"zh-Hans": "没有干劲",
+				"zh-Hant": "沒有幹勁",
+				"ja": "やる気なくなる"
+			},
+			"stats": {
+				"kind": "挫折",
+				"need": "已连载话数：25以上；行动状态0为0；行动状态1为1；行动状态2为1；漫画进度：50%以上；知识：5以下；体力：5以下；杂志排名≤3的次数≥3",
+				"time": 13,
+				"chance": "1 : 60",
+				"result": "漫画画技-40%",
+				"alt": "拥有器材：游戏用电视机"
+			},
+			"note": "简中暂译。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/seEvent.txt 第 25 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 obj.txt 第 18 行"
+		},
+		{
+			"id": "quest-e25",
+			"names": {
+				"zh-Hans": "洒了墨水",
+				"zh-Hant": "灑了墨水",
+				"ja": "インクをこぼす"
+			},
+			"stats": {
+				"time": 13,
+				"chance": "1 : 70"
+			},
+			"note": "简中暂译。原表数值符号与事件描述矛盾，未采用该数值。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/seEvent.txt 第 26 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "quest-e26",
+			"names": {
+				"zh-Hans": "纸破了",
+				"zh-Hant": "紙破了",
+				"ja": "紙が破れる"
+			},
+			"stats": {
+				"time": 13,
+				"chance": "1 : 110"
+			},
+			"note": "简中暂译。原表数值符号与事件描述矛盾，未采用该数值。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/seEvent.txt 第 27 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "quest-e27",
+			"names": {
+				"zh-Hans": "类似品",
+				"zh-Hant": "類似品",
+				"ja": "類似品"
+			},
+			"stats": {
+				"kind": "挫折",
+				"need": "已连载话数：30以上；行动状态0为0；行动状态1为1；行动状态2为1；漫画进度：50%以上；体力：5以下；杂志排名≤3的次数≥3",
+				"time": 13,
+				"chance": "1 : 120",
+				"result": "漫画画技-20%；漫画角色-20%；漫画故事-20%；漫画个性-20%；漫画人气-50%",
+				"alt": "拥有器材：数码相机"
+			},
+			"note": "简中暂译。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/seEvent.txt 第 28 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 obj.txt 第 34 行"
+		},
+		{
+			"id": "quest-e28",
+			"names": {
+				"zh-Hans": "书店海报",
+				"zh-Hant": "書店海報",
+				"ja": "書店用ポスター"
+			},
+			"stats": {
+				"kind": "编辑委托",
+				"need": "已连载话数：7以上；1%≤漫画进度＜9%；杂志排名≤11的次数≥3",
+				"time": 11,
+				"chance": "1 : 15",
+				"result": "收到委托：书店海报"
+			},
+			"note": "简中暂译。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/seEvent.txt 第 29 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 planMana.txt 第 23 行"
+		},
+		{
+			"id": "quest-e29",
+			"names": {
+				"zh-Hans": "单行本修正",
+				"zh-Hant": "單行本修正",
+				"ja": "コミックスの修正"
+			},
+			"stats": {
+				"kind": "编辑委托",
+				"need": "本次连载完成「书店海报」的次数：正好1；已连载话数：7以上；1%≤漫画进度＜9%；杂志排名≤8的次数≥5",
+				"time": 11,
+				"chance": "1 : 15",
+				"result": "收到委托：单行本修正"
+			},
+			"note": "简中暂译。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/seEvent.txt 第 30 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 planMana.txt 第 23 行、planMana.txt 第 24 行"
+		},
+		{
+			"id": "quest-e30",
+			"names": {
+				"zh-Hans": "附赠页",
+				"zh-Hant": "附贈頁",
+				"ja": "おまけページ"
+			},
+			"stats": {
+				"kind": "编辑委托",
+				"need": "本次连载完成「单行本修正」的次数：正好1；已连载话数：7以上；1%≤漫画进度＜9%；杂志排名≤9的次数≥5",
+				"time": 11,
+				"chance": "1 : 20",
+				"result": "收到委托：附赠页"
+			},
+			"note": "简中暂译。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/seEvent.txt 第 31 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 planMana.txt 第 24 行、planMana.txt 第 25 行"
+		},
+		{
+			"id": "quest-e31",
+			"names": {
+				"zh-Hans": "特辑",
+				"zh-Hant": "特輯",
+				"ja": "特集"
+			},
+			"stats": {
+				"kind": "编辑委托",
+				"need": "本次连载完成「附赠页」的次数：正好1；已连载话数：7以上；1%≤漫画进度＜9%；杂志排名≤7的次数≥3",
+				"time": 11,
+				"chance": "1 : 25",
+				"result": "收到委托：特辑"
+			},
+			"note": "简中暂译。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/seEvent.txt 第 32 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 planMana.txt 第 25 行、planMana.txt 第 26 行"
+		},
+		{
+			"id": "quest-e32",
+			"names": {
+				"zh-Hans": "中间彩页",
+				"zh-Hant": "中間彩頁",
+				"ja": "センターカラー"
+			},
+			"stats": {
+				"kind": "编辑委托",
+				"need": "本次连载完成「特辑」的次数：正好1；已连载话数：7以上；1%≤漫画进度＜9%；杂志排名≤6的次数≥3",
+				"time": 11,
+				"chance": "1 : 30",
+				"result": "收到委托：中间彩页"
+			},
+			"note": "简中暂译。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/seEvent.txt 第 33 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 planMana.txt 第 26 行、planMana.txt 第 27 行"
+		},
+		{
+			"id": "quest-e33",
+			"names": {
+				"zh-Hans": "卷头彩页",
+				"zh-Hant": "卷頭彩頁",
+				"ja": "巻頭カラー"
+			},
+			"stats": {
+				"kind": "编辑委托",
+				"need": "本次连载完成「中间彩页」的次数：正好1；已连载话数：7以上；1%≤漫画进度＜9%；杂志排名≤3的次数≥5",
+				"time": 11,
+				"chance": "1 : 35",
+				"result": "收到委托：卷头彩页"
+			},
+			"note": "简中暂译。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/seEvent.txt 第 34 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 planMana.txt 第 27 行、planMana.txt 第 28 行"
+		},
+		{
+			"id": "quest-e34",
+			"names": {
+				"zh-Hans": "游戏角色设计",
+				"zh-Hant": "遊戲角色設計",
+				"ja": "ゲームキャラデザイン"
+			},
+			"stats": {
+				"kind": "编辑委托",
+				"need": "本次连载完成「卷头彩页」的次数：正好1；已连载话数：7以上；1%≤漫画进度＜9%；杂志排名≤2的次数≥10",
+				"time": 11,
+				"chance": "1 : 40",
+				"result": "收到委托：游戏角色设计"
+			},
+			"note": "简中暂译。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/seEvent.txt 第 35 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 planMana.txt 第 28 行、planMana.txt 第 29 行"
+		},
+		{
+			"id": "quest-e35",
+			"names": {
+				"zh-Hans": "国旗设计",
+				"zh-Hant": "國旗設計",
+				"ja": "国旗デザイン"
+			},
+			"stats": {
+				"kind": "编辑委托",
+				"need": "本次连载完成「游戏角色设计」的次数：正好1；已连载话数：7以上；1%≤漫画进度＜9%；杂志排名≤2的次数≥15",
+				"time": 11,
+				"chance": "1 : 80",
+				"result": "收到委托：国旗设计"
+			},
+			"note": "简中暂译。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/seEvent.txt 第 36 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 planMana.txt 第 29 行、planMana.txt 第 30 行"
+		},
+		{
+			"id": "quest-e36",
+			"names": {
+				"zh-Hans": "全彩原稿",
+				"zh-Hant": "全彩原稿",
+				"ja": "オールカラー原稿"
+			},
+			"stats": {
+				"kind": "编辑委托",
+				"need": "本次连载完成「国旗设计」的次数：正好1；已连载话数：7以上；1%≤漫画进度＜9%；杂志排名≤8的次数≥30",
+				"time": 11,
+				"chance": "1 : 100",
+				"result": "收到委托：全彩原稿"
+			},
+			"note": "简中暂译。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/seEvent.txt 第 37 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 planMana.txt 第 30 行、planMana.txt 第 31 行"
+		},
+		{
+			"id": "quest-e37",
+			"names": {
+				"zh-Hans": "腰斩预告",
+				"zh-Hant": "腰斬預告",
+				"ja": "打ち切り予告"
+			},
+			"stats": {
+				"kind": "剧情节点",
+				"need": "杂志排名≥18的次数≥2",
+				"time": 15,
+				"chance": "0 : 100"
+			},
+			"note": "简中暂译。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/seEvent.txt 第 38 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "quest-e38",
+			"names": {
+				"zh-Hans": "腰斩",
+				"zh-Hant": "腰斬",
+				"ja": "打ち切り"
+			},
+			"stats": {
+				"kind": "剧情节点",
+				"need": "杂志排名≥18的次数≥3",
+				"time": 16,
+				"chance": "0 : 100",
+				"result": "连载被取消"
+			},
+			"note": "简中暂译。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/seEvent.txt 第 39 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "quest-e39",
+			"names": {
+				"zh-Hans": "第二次搬家",
+				"zh-Hant": "第二次搬家",
+				"ja": "引越し二回目"
+			},
+			"stats": {
+				"time": 16,
+				"chance": "0 : 100"
+			},
+			"note": "简中暂译。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/seEvent.txt 第 40 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "quest-e47",
+			"names": {
+				"zh-Hans": "粉丝减少",
+				"zh-Hant": "粉絲減少",
+				"ja": "ファンが離れる"
+			},
+			"stats": {
+				"kind": "挫折",
+				"need": "已连载话数：12以上；行动状态0为0；行动状态1为1；行动状态2为1；杂志排名≥18的次数≥1",
+				"time": 14,
+				"chance": "1 : 50",
+				"result": "获得粉丝（强度-2）"
+			},
+			"note": "简中暂译。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/seEvent.txt 第 48 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "quest-e48",
+			"names": {
+				"zh-Hans": "感冒",
+				"zh-Hant": "感冒",
+				"ja": "風邪をひく"
+			},
+			"stats": {
+				"kind": "挫折",
+				"need": "已连载话数：15以上；行动状态0为0；行动状态1为1；行动状态2为1；漫画进度：50%以上；体力：5以下；杂志排名≤3的次数≥3",
+				"time": 16,
+				"chance": "1 : 50",
+				"result": "工作速度-50%，持续36小时",
+				"alt": "拥有器材：棉被"
+			},
+			"note": "简中暂译。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/seEvent.txt 第 49 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 obj.txt 第 9 行"
+		},
+		{
+			"id": "quest-e49",
+			"names": {
+				"zh-Hans": "状态很好",
+				"zh-Hant": "狀態很好",
+				"ja": "調子がいい"
+			},
+			"stats": {
+				"kind": "顺利进展",
+				"need": "已连载话数：15以上；行动状态0为0；行动状态1为1；行动状态2为1；漫画进度：50%以上；体力：5以下；杂志排名≤8的次数≥3",
+				"time": 16,
+				"chance": "1 : 25",
+				"result": "工作速度+50%，持续36小时"
+			},
+			"note": "简中暂译。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/seEvent.txt 第 50 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "quest-e50",
+			"names": {
+				"zh-Hans": "角色不好",
+				"zh-Hant": "角色不好",
+				"ja": "キャラがよくない"
+			},
+			"stats": {
+				"kind": "挫折",
+				"need": "已连载话数：15以上；行动状态0为0；行动状态1为1；行动状态2为1；漫画进度：80%以上；体力：5以下；杂志排名≤3的次数≥3",
+				"time": 16,
+				"chance": "1 : 60",
+				"result": "漫画角色-30%",
+				"alt": "拥有器材：小桃桃的手办",
+				"other": "漫画角色+20%"
+			},
+			"note": "简中暂译。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/seEvent.txt 第 51 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 obj.txt 第 16 行"
+		},
+		{
+			"id": "quest-e51",
+			"names": {
+				"zh-Hans": "分镜不好",
+				"zh-Hant": "分鏡不好",
+				"ja": "ネームが決まらなかった"
+			},
+			"stats": {
+				"kind": "挫折",
+				"need": "已连载话数：20以上；行动状态0为0；行动状态1为1；行动状态2为1；漫画进度：80%以上；体力：5以下；杂志排名≤3的次数≥3",
+				"time": 16,
+				"chance": "1 : 50",
+				"result": "漫画故事-20%；漫画个性-20%",
+				"alt": "拥有器材：游戏街机",
+				"other": "漫画故事+25%"
+			},
+			"note": "简中暂译。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/seEvent.txt 第 52 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 obj.txt 第 38 行"
+		},
+		{
+			"id": "quest-e52",
+			"names": {
+				"zh-Hans": "故事老套",
+				"zh-Hant": "故事老套",
+				"ja": "話がありがちだ"
+			},
+			"stats": {
+				"kind": "挫折",
+				"need": "已连载话数：25以上；行动状态0为0；行动状态1为1；行动状态2为1；漫画进度：80%以上；体力：5以下；杂志排名≤3的次数≥3",
+				"time": 16,
+				"chance": "1 : 40",
+				"result": "漫画故事-20%；漫画个性-20%；漫画人气-20%",
+				"alt": "拥有器材：大书架",
+				"other": "漫画故事+20%"
+			},
+			"note": "简中暂译。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/seEvent.txt 第 53 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 obj.txt 第 22 行"
+		},
+		{
+			"id": "quest-e53",
+			"names": {
+				"zh-Hans": "画得差",
+				"zh-Hant": "畫得差",
+				"ja": "下手な絵"
+			},
+			"stats": {
+				"kind": "挫折",
+				"need": "已连载话数：30以上；行动状态0为0；行动状态1为1；行动状态2为1；漫画进度：80%以上；体力：5以下；杂志排名≤3的次数≥3",
+				"time": 16,
+				"chance": "1 : 30",
+				"result": "漫画画技-20%；漫画个性-20%；漫画人气-20%",
+				"alt": "拥有器材：电脑",
+				"other": "漫画画技+20%"
+			},
+			"note": "简中暂译。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/seEvent.txt 第 54 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 obj.txt 第 31 行"
+		},
+		{
+			"id": "quest-e54",
+			"names": {
+				"zh-Hans": "角色很帅气",
+				"zh-Hant": "角色很帥氣",
+				"ja": "カッコイイキャラができた"
+			},
+			"stats": {
+				"kind": "顺利进展",
+				"need": "已连载话数：15以上；行动状态0为0；行动状态1为1；行动状态2为1；漫画进度：80%以上；体力：5以下；本次连载完成「追加新角色」的次数：1以上",
+				"time": 16,
+				"chance": "1 : 60",
+				"result": "漫画角色+40%"
+			},
+			"note": "简中暂译。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/seEvent.txt 第 55 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 planMana.txt 第 9 行"
+		},
+		{
+			"id": "quest-e55",
+			"names": {
+				"zh-Hans": "变得有趣了",
+				"zh-Hant": "變得有趣了",
+				"ja": "とても面白くなった"
+			},
+			"stats": {
+				"kind": "顺利进展",
+				"need": "已连载话数：20以上；行动状态0为0；行动状态1为1；行动状态2为1；漫画进度：80%以上；体力：30以上；本次连载完成「重新分镜」的次数：1以上",
+				"time": 16,
+				"chance": "1 : 50",
+				"result": "漫画故事+45%"
+			},
+			"note": "简中暂译。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/seEvent.txt 第 56 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 planMana.txt 第 8 行"
+		},
+		{
+			"id": "quest-e56",
+			"names": {
+				"zh-Hans": "画得不错",
+				"zh-Hant": "畫得不錯",
+				"ja": "絵が決まった"
+			},
+			"stats": {
+				"kind": "顺利进展",
+				"need": "已连载话数：22以上；行动状态0为0；行动状态1为1；行动状态2为1；漫画进度：80%以上；体力：30以上；本次连载完成「细化人物」的次数：1以上",
+				"time": 16,
+				"chance": "1 : 60",
+				"result": "漫画画技+45%"
+			},
+			"note": "简中暂译。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/seEvent.txt 第 57 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 planMana.txt 第 12 行"
+		},
+		{
+			"id": "quest-e57",
+			"names": {
+				"zh-Hans": "前所未有",
+				"zh-Hant": "前所未有",
+				"ja": "誰も見たことがない"
+			},
+			"stats": {
+				"kind": "顺利进展",
+				"need": "已连载话数：25以上；行动状态0为0；行动状态1为1；行动状态2为1；漫画进度：80%以上；体力：30以上；本次连载完成「加强演出」的次数：1以上",
+				"time": 16,
+				"chance": "1 : 50",
+				"result": "漫画个性+45%"
+			},
+			"note": "简中暂译。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/seEvent.txt 第 58 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 planMana.txt 第 14 行"
+		},
+		{
+			"id": "quest-e58",
+			"names": {
+				"zh-Hans": "很适合",
+				"zh-Hant": "很適合",
+				"ja": "うまくかみ合った"
+			},
+			"stats": {
+				"kind": "顺利进展",
+				"need": "已连载话数：30以上；行动状态0为0；行动状态1为1；行动状态2为1；漫画进度：80%以上；体力：30以上；本次连载完成「细化整体」的次数：1以上",
+				"time": 16,
+				"chance": "1 : 40",
+				"result": "漫画画技+20%；漫画角色+20%；漫画故事+20%；漫画个性+20%；漫画人气+20%"
+			},
+			"note": "简中暂译。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/seEvent.txt 第 59 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 planMana.txt 第 15 行"
+		},
+		{
+			"id": "quest-e59",
+			"names": {
+				"zh-Hans": "路线修正",
+				"zh-Hant": "路線修正",
+				"ja": "テコ入れ"
+			},
+			"stats": {
+				"kind": "编辑委托",
+				"need": "已连载话数：3以上；1%≤漫画进度＜9%；杂志排名≥12的次数≥4",
+				"time": 11,
+				"chance": "1 : 15",
+				"result": "收到委托：路线修正"
+			},
+			"note": "简中暂译。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/seEvent.txt 第 60 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 planMana.txt 第 32 行"
+		},
+		{
+			"id": "quest-e60",
+			"names": {
+				"zh-Hans": "路线修正2",
+				"zh-Hant": "路線修正2",
+				"ja": "テコ入れ2"
+			},
+			"stats": {
+				"kind": "编辑委托",
+				"need": "已连载话数：3以上；1%≤漫画进度＜9%；杂志排名≥12的次数≥7；本次连载完成「路线修正」的次数：1以上",
+				"time": 11,
+				"chance": "1 : 15",
+				"result": "收到委托：路线修正"
+			},
+			"note": "简中暂译。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/seEvent.txt 第 61 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 planMana.txt 第 32 行"
+		},
+		{
+			"id": "quest-e61",
+			"names": {
+				"zh-Hans": "加强读者受众",
+				"zh-Hant": "加強讀者受眾",
+				"ja": "読者ウケ狙い"
+			},
+			"stats": {
+				"kind": "编辑委托",
+				"need": "已连载话数：6以上；1%≤漫画进度＜9%；杂志排名≥7的次数≥4；本次连载完成「路线修正」的次数：1以上",
+				"time": 11,
+				"chance": "1 : 15",
+				"result": "收到委托：加强读者受众"
+			},
+			"note": "简中暂译。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/seEvent.txt 第 62 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 planMana.txt 第 32 行、planMana.txt 第 33 行"
+		},
+		{
+			"id": "quest-e62",
+			"names": {
+				"zh-Hans": "加强读者受众2",
+				"zh-Hant": "加強讀者受眾2",
+				"ja": "読者ウケ狙い2"
+			},
+			"stats": {
+				"kind": "编辑委托",
+				"need": "已连载话数：6以上；1%≤漫画进度＜9%；杂志排名≥7的次数≥7；本次连载完成「加强读者受众」的次数：1以上",
+				"time": 11,
+				"chance": "1 : 15",
+				"result": "收到委托：加强读者受众"
+			},
+			"note": "简中暂译。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/seEvent.txt 第 63 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 planMana.txt 第 33 行"
+		},
+		{
+			"id": "quest-e63",
+			"names": {
+				"zh-Hans": "借用过去场景",
+				"zh-Hant": "借用過去場景",
+				"ja": "過去の場面流用"
+			},
+			"stats": {
+				"kind": "编辑委托",
+				"need": "已连载话数：9以上；1%≤漫画进度＜9%；杂志排名≥12的次数≥4；本次连载完成「加强读者受众」的次数：1以上",
+				"time": 11,
+				"chance": "1 : 20",
+				"result": "收到委托：借用过去场景"
+			},
+			"note": "简中暂译。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/seEvent.txt 第 64 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 planMana.txt 第 33 行、planMana.txt 第 34 行"
+		},
+		{
+			"id": "quest-e64",
+			"names": {
+				"zh-Hans": "服务读者",
+				"zh-Hant": "服務讀者",
+				"ja": "読者サービス"
+			},
+			"stats": {
+				"kind": "编辑委托",
+				"need": "已连载话数：11以上；1%≤漫画进度＜9%；杂志排名≥3的次数≥4；本次连载完成「借用过去场景」的次数：1以上",
+				"time": 11,
+				"chance": "1 : 25",
+				"result": "收到委托：服务读者"
+			},
+			"note": "简中暂译。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/seEvent.txt 第 65 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 planMana.txt 第 34 行、planMana.txt 第 35 行"
+		},
+		{
+			"id": "quest-e65",
+			"names": {
+				"zh-Hans": "加强儿童受众",
+				"zh-Hant": "加強兒童受眾",
+				"ja": "子供ウケ狙い"
+			},
+			"stats": {
+				"time": 11,
+				"chance": "1 : 35"
+			},
+			"note": "简中暂译。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/seEvent.txt 第 66 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "quest-e66",
+			"names": {
+				"zh-Hans": "加入搞笑",
+				"zh-Hant": "加入搞笑",
+				"ja": "ギャグを入れる"
+			},
+			"stats": {
+				"kind": "编辑委托",
+				"need": "已连载话数：13以上；1%≤漫画进度＜9%；杂志排名≥6的次数≥4；本次连载完成「加强儿童受众」的次数：1以上",
+				"time": 11,
+				"chance": "1 : 50",
+				"result": "收到委托：加入搞笑"
+			},
+			"note": "简中暂译。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/seEvent.txt 第 67 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 planMana.txt 第 36 行、planMana.txt 第 37 行"
+		},
+		{
+			"id": "quest-e67",
+			"names": {
+				"zh-Hans": "变更角色",
+				"zh-Hant": "變更角色",
+				"ja": "キャラを変更"
+			},
+			"stats": {
+				"kind": "编辑委托",
+				"need": "已连载话数：15以上；1%≤漫画进度＜9%；杂志排名≥4的次数≥4；本次连载完成「加入搞笑」的次数：1以上",
+				"time": 11,
+				"chance": "1 : 55",
+				"result": "收到委托：变更角色"
+			},
+			"note": "简中暂译。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/seEvent.txt 第 68 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 planMana.txt 第 37 行、planMana.txt 第 38 行"
+		},
+		{
+			"id": "quest-e68",
+			"names": {
+				"zh-Hans": "进入淘汰赛",
+				"zh-Hant": "進入淘汰賽",
+				"ja": "トーナメント戦突入"
+			},
+			"stats": {
+				"time": 11,
+				"chance": "1 : 65"
+			},
+			"note": "简中暂译。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/seEvent.txt 第 69 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "quest-e69",
+			"names": {
+				"zh-Hans": "对手成为同伴",
+				"zh-Hant": "對手成為同伴",
+				"ja": "ライバルが仲間に"
+			},
+			"stats": {
+				"kind": "编辑委托",
+				"need": "已连载话数：20以上；1%≤漫画进度＜9%；杂志排名≥12的次数≥4；本次连载完成「加入锦标赛」的次数：1以上",
+				"time": 11,
+				"chance": "1 : 70",
+				"result": "收到委托：对手成为同伴"
+			},
+			"note": "简中暂译。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/seEvent.txt 第 70 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 planMana.txt 第 39 行、planMana.txt 第 40 行"
+		},
+		{
+			"id": "quest-e70",
+			"names": {
+				"zh-Hans": "起死回生",
+				"zh-Hant": "起死回生",
+				"ja": "起死回生"
+			},
+			"stats": {
+				"kind": "编辑委托",
+				"need": "已连载话数：20以上；1%≤漫画进度＜9%；杂志排名≥16的次数≥4；本次连载完成「对手成为同伴」的次数：1以上",
+				"time": 11,
+				"chance": "1 : 70",
+				"result": "收到委托：起死回生"
+			},
+			"note": "简中暂译。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/seEvent.txt 第 71 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 planMana.txt 第 40 行、planMana.txt 第 41 行"
+		}
+	]
+}

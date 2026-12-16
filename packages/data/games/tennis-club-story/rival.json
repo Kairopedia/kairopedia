@@ -1,0 +1,991 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "tennis-club-story",
+	"type": "rival",
+	"label": "对手发现条件、阵容与参赛赛事",
+	"columns": {
+		"unlock": {
+			"label": "发现条件"
+		},
+		"players": {
+			"label": "选手"
+		},
+		"events": {
+			"label": "参加的大赛"
+		},
+		"fame": {
+			"label": "知名度"
+		}
+	},
+	"items": [
+		{
+			"id": "rival-1",
+			"names": {
+				"zh-Hans": "茁壮学园",
+				"zh-Hant": "有活力的學校"
+			},
+			"stats": {
+				"unlock": "新游戏开始时即可使用",
+				"players": "诺巴克乔科维奇、罗杰菲迪拉、安迪玛雷、诺巴克乔科维奇",
+				"fame": 10
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/team.txt 第 1 行（编号 0）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 playerData.txt 第 14 行（编号 13）、playerData.txt 第 15 行（编号 14）、playerData.txt 第 16 行（编号 15）"
+		},
+		{
+			"id": "rival-2",
+			"names": {
+				"zh-Hans": "微笑商店学园",
+				"zh-Hant": "微笑商店學校",
+				"ja": "ニッコリ商店スクール",
+				"en": "Smiley School"
+			},
+			"stats": {
+				"unlock": "发现对手：你达到大赛组别F",
+				"players": "山田慎吾、佐藤五郎、田中刚、佐久间卓也",
+				"events": "单打大赛：与微笑商店学园对战；单打大赛：单打锦标赛F；双打大赛：与微笑商店学园对战（第63号）；双打大赛：双打锦标赛F；团体战：与微笑商店学园对战（第126号）；团体战：团体战锦标赛F",
+				"fame": 3
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/team.txt 第 2 行（编号 1）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 tournamentGradeData.txt 第 1 行（编号 0）、playerData.txt 第 17 行（编号 16）、playerData.txt 第 18 行（编号 17）、playerData.txt 第 19 行（编号 18）、playerData.txt 第 20 行（编号 19）、tournamentData.txt 第 1 行（编号 0）、tournamentData.txt 第 8 行（编号 7）、tournamentData.txt 第 64 行（编号 63）、tournamentData.txt 第 71 行（编号 70）、tournamentData.txt 第 127 行（编号 126）、tournamentData.txt 第 134 行（编号 133）"
+		},
+		{
+			"id": "rival-3",
+			"names": {
+				"zh-Hans": "向日葵俱乐部",
+				"zh-Hant": "向日葵俱樂部",
+				"ja": "ひまわりクラブ",
+				"en": "Sunflower Club"
+			},
+			"stats": {
+				"unlock": "发现对手：已击败微笑商店学园",
+				"players": "草野薰、远藤豆太郎、花园泰、花园清志",
+				"events": "单打大赛：与向日葵俱乐部对战；双打大赛：与向日葵俱乐部对战（第64号）；团体战：与向日葵俱乐部对战（第127号）",
+				"fame": 10
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/team.txt 第 3 行（编号 2）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 events.txt 第 302 行（编号 586）、team.txt 第 2 行（编号 1）、playerData.txt 第 21 行（编号 20）、playerData.txt 第 22 行（编号 21）、playerData.txt 第 23 行（编号 22）、playerData.txt 第 24 行（编号 23）、tournamentData.txt 第 2 行（编号 1）、tournamentData.txt 第 65 行（编号 64）、tournamentData.txt 第 128 行（编号 127）"
+		},
+		{
+			"id": "rival-4",
+			"names": {
+				"zh-Hans": "有名堂茶室",
+				"zh-Hant": "有名堂飲茶室",
+				"ja": "有名堂パーラー",
+				"en": "Team Patissier"
+			},
+			"stats": {
+				"unlock": "发现对手：已击败向日葵俱乐部和大赛组别F的积分达到70%以上，或达到更高组别",
+				"players": "摩洛索夫启记、佐藤盐藏、贺东肖克拉、久井似安曼",
+				"events": "单打大赛：与有名堂茶室对战；单打大赛：单打锦标赛F；双打大赛：与有名堂茶室对战（第68号）；双打大赛：双打锦标赛F；团体战：与有名堂茶室对战（第131号）；团体战：团体战锦标赛F",
+				"fame": 30
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/team.txt 第 4 行（编号 3）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 events.txt 第 241 行（编号 525）、team.txt 第 3 行（编号 2）、playerData.txt 第 25 行（编号 24）、playerData.txt 第 26 行（编号 25）、playerData.txt 第 27 行（编号 26）、playerData.txt 第 28 行（编号 27）、tournamentData.txt 第 6 行（编号 5）、tournamentData.txt 第 8 行（编号 7）、tournamentData.txt 第 69 行（编号 68）、tournamentData.txt 第 71 行（编号 70）、tournamentData.txt 第 132 行（编号 131）、tournamentData.txt 第 134 行（编号 133）"
+		},
+		{
+			"id": "rival-5",
+			"names": {
+				"zh-Hans": "四角中学网球部",
+				"zh-Hant": "四角中網球社",
+				"ja": "四角中テニス部",
+				"en": "Middle Schoolers"
+			},
+			"stats": {
+				"unlock": "发现对手：已击败有名堂茶室和大赛组别F的积分达到90%以上，或达到更高组别",
+				"players": "佐伯次郎、黑田春彦、青井健次郎、天音光司",
+				"events": "单打大赛：与四角中学网球部对战；单打大赛：单打锦标赛F；双打大赛：与四角中学网球部对战（第69号）；双打大赛：双打锦标赛F；团体战：与四角中学网球部对战（第132号）；团体战：团体战锦标赛F",
+				"fame": 45
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/team.txt 第 5 行（编号 4）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 events.txt 第 242 行（编号 526）、team.txt 第 4 行（编号 3）、playerData.txt 第 29 行（编号 28）、playerData.txt 第 30 行（编号 29）、playerData.txt 第 31 行（编号 30）、playerData.txt 第 32 行（编号 31）、tournamentData.txt 第 7 行（编号 6）、tournamentData.txt 第 8 行（编号 7）、tournamentData.txt 第 70 行（编号 69）、tournamentData.txt 第 71 行（编号 70）、tournamentData.txt 第 133 行（编号 132）、tournamentData.txt 第 134 行（编号 133）"
+		},
+		{
+			"id": "rival-6",
+			"names": {
+				"zh-Hans": "周日摄影师协会",
+				"zh-Hant": "週日攝影師",
+				"ja": "日曜カメラマンズ",
+				"en": "Sunday Photogs"
+			},
+			"stats": {
+				"unlock": "发现对手：已击败微笑商店学园",
+				"players": "小中稔、北村龟男、利口田下礼央、富士卡农",
+				"events": "单打大赛：与周日摄影师协会对战；双打大赛：与周日摄影师协会对战（第65号）；团体战：与周日摄影师协会对战（第128号）",
+				"fame": 15
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/team.txt 第 6 行（编号 5）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 events.txt 第 302 行（编号 586）、team.txt 第 2 行（编号 1）、playerData.txt 第 33 行（编号 32）、playerData.txt 第 34 行（编号 33）、playerData.txt 第 35 行（编号 34）、playerData.txt 第 36 行（编号 35）、tournamentData.txt 第 3 行（编号 2）、tournamentData.txt 第 66 行（编号 65）、tournamentData.txt 第 129 行（编号 128）"
+		},
+		{
+			"id": "rival-7",
+			"names": {
+				"zh-Hans": "室内派印度人",
+				"zh-Hant": "室內派印度人",
+				"ja": "インドアインド",
+				"en": "Indoor Indians"
+			},
+			"stats": {
+				"unlock": "发现对手：大赛组别F的积分达到30%以上，或达到更高组别",
+				"players": "色白卡利、纳玛斯辉彦、神田罗刹、田岛春",
+				"events": "单打大赛：与室内派印度人对战；双打大赛：与室内派印度人对战（第66号）；团体战：与室内派印度人对战（第129号）",
+				"fame": 30
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/team.txt 第 7 行（编号 6）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 events.txt 第 239 行（编号 523）、playerData.txt 第 37 行（编号 36）、playerData.txt 第 38 行（编号 37）、playerData.txt 第 39 行（编号 38）、playerData.txt 第 40 行（编号 39）、tournamentData.txt 第 4 行（编号 3）、tournamentData.txt 第 67 行（编号 66）、tournamentData.txt 第 130 行（编号 129）"
+		},
+		{
+			"id": "rival-8",
+			"names": {
+				"zh-Hans": "青年软件",
+				"zh-Hant": "青年軟體",
+				"ja": "ヤングソフト",
+				"en": "Young Softies"
+			},
+			"stats": {
+				"unlock": "发现对手：大赛组别F的积分达到50%以上，或达到更高组别",
+				"players": "玉井一夫、玉井光男、玉井正男、安井皮罗",
+				"events": "单打大赛：与青年软件对战；双打大赛：与青年软件对战（第67号）；团体战：与青年软件对战（第130号）",
+				"fame": 35
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/team.txt 第 8 行（编号 7）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 events.txt 第 240 行（编号 524）、playerData.txt 第 41 行（编号 40）、playerData.txt 第 42 行（编号 41）、playerData.txt 第 43 行（编号 42）、playerData.txt 第 44 行（编号 43）、tournamentData.txt 第 5 行（编号 4）、tournamentData.txt 第 68 行（编号 67）、tournamentData.txt 第 131 行（编号 130）"
+		},
+		{
+			"id": "rival-9",
+			"names": {
+				"zh-Hans": "小麦同盟",
+				"zh-Hant": "小麥同盟",
+				"ja": "小麦同盟",
+				"en": "Starch Lovers"
+			},
+			"stats": {
+				"unlock": "发现对手：你达到大赛组别E",
+				"players": "帕斯塔大好、岸面、二八索巴、喜多方之助",
+				"events": "单打大赛：与小麦同盟对战；双打大赛：与小麦同盟对战（第71号）；团体战：与小麦同盟对战（第134号）",
+				"fame": 70
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/team.txt 第 9 行（编号 8）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 tournamentGradeData.txt 第 2 行（编号 1）、playerData.txt 第 45 行（编号 44）、playerData.txt 第 46 行（编号 45）、playerData.txt 第 47 行（编号 46）、playerData.txt 第 48 行（编号 47）、tournamentData.txt 第 9 行（编号 8）、tournamentData.txt 第 72 行（编号 71）、tournamentData.txt 第 135 行（编号 134）"
+		},
+		{
+			"id": "rival-10",
+			"names": {
+				"zh-Hans": "木鱼脑袋",
+				"zh-Hant": "木魚腦袋",
+				"ja": "ポクポクボーズ",
+				"en": "Punk Priests"
+			},
+			"stats": {
+				"unlock": "发现对手：你达到大赛组别E",
+				"players": "南无般若、南迪佛念、马耳光慈、寺田木鱼",
+				"events": "单打大赛：与木鱼脑袋对战；单打大赛：单打锦标赛E；双打大赛：与木鱼脑袋对战（第72号）；双打大赛：双打锦标赛E；团体战：与木鱼脑袋对战（第135号）；团体战：团体战锦标赛E",
+				"fame": 90
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/team.txt 第 10 行（编号 9）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 tournamentGradeData.txt 第 2 行（编号 1）、playerData.txt 第 49 行（编号 48）、playerData.txt 第 50 行（编号 49）、playerData.txt 第 51 行（编号 50）、playerData.txt 第 52 行（编号 51）、tournamentData.txt 第 10 行（编号 9）、tournamentData.txt 第 17 行（编号 16）、tournamentData.txt 第 73 行（编号 72）、tournamentData.txt 第 80 行（编号 79）、tournamentData.txt 第 136 行（编号 135）、tournamentData.txt 第 143 行（编号 142）"
+		},
+		{
+			"id": "rival-11",
+			"names": {
+				"zh-Hans": "棒球少年团",
+				"zh-Hant": "棒球少年團",
+				"ja": "野球少年団",
+				"en": "Baseballers"
+			},
+			"stats": {
+				"unlock": "发现对手：已击败小麦同盟和大赛组别E的积分达到65%以上，或达到更高组别",
+				"players": "宇久森淳、岩村明、桑田香澄、长岛隅太",
+				"events": "单打大赛：与棒球少年团对战；双打大赛：与棒球少年团对战（第76号）；团体战：与棒球少年团对战（第139号）",
+				"fame": 120
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/team.txt 第 11 行（编号 10）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 events.txt 第 245 行（编号 529）、team.txt 第 9 行（编号 8）、playerData.txt 第 53 行（编号 52）、playerData.txt 第 54 行（编号 53）、playerData.txt 第 55 行（编号 54）、playerData.txt 第 56 行（编号 55）、tournamentData.txt 第 14 行（编号 13）、tournamentData.txt 第 77 行（编号 76）、tournamentData.txt 第 140 行（编号 139）"
+		},
+		{
+			"id": "rival-12",
+			"names": {
+				"zh-Hans": "精英工薪族",
+				"zh-Hant": "菁英上班族",
+				"ja": "エリートビジネスマン",
+				"en": "Businessmen"
+			},
+			"stats": {
+				"unlock": "发现对手：已击败木鱼脑袋和大赛组别E的积分达到90%以上，或达到更高组别",
+				"players": "帝大贤、常时聪明、名片交换、出息胡麻府",
+				"events": "单打大赛：与精英工薪族对战；单打大赛：单打锦标赛E；双打大赛：与精英工薪族对战（第77号）；双打大赛：双打锦标赛E；团体战：与精英工薪族对战（第140号）；团体战：团体战锦标赛E",
+				"fame": 135
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/team.txt 第 12 行（编号 11）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 events.txt 第 246 行（编号 530）、team.txt 第 10 行（编号 9）、playerData.txt 第 57 行（编号 56）、playerData.txt 第 58 行（编号 57）、playerData.txt 第 59 行（编号 58）、playerData.txt 第 60 行（编号 59）、tournamentData.txt 第 15 行（编号 14）、tournamentData.txt 第 17 行（编号 16）、tournamentData.txt 第 78 行（编号 77）、tournamentData.txt 第 80 行（编号 79）、tournamentData.txt 第 141 行（编号 140）、tournamentData.txt 第 143 行（编号 142）"
+		},
+		{
+			"id": "rival-13",
+			"names": {
+				"zh-Hans": "主妇网球俱乐部",
+				"zh-Hant": "媽媽網球俱樂部",
+				"ja": "ママさんテニスクラブ",
+				"en": "Tennis Moms"
+			},
+			"stats": {
+				"unlock": "发现对手：已击败棒球少年团",
+				"players": "一户建穗香、团地良子、住宅街明美、二世带弘子",
+				"events": "单打大赛：与主妇网球俱乐部对战；单打大赛：单打锦标赛E；双打大赛：与主妇网球俱乐部对战（第78号）；双打大赛：双打锦标赛E；团体战：与主妇网球俱乐部对战（第141号）；团体战：团体战锦标赛E",
+				"fame": 120
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/team.txt 第 13 行（编号 12）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 events.txt 第 247 行（编号 531）、team.txt 第 11 行（编号 10）、playerData.txt 第 61 行（编号 60）、playerData.txt 第 62 行（编号 61）、playerData.txt 第 63 行（编号 62）、playerData.txt 第 64 行（编号 63）、tournamentData.txt 第 16 行（编号 15）、tournamentData.txt 第 17 行（编号 16）、tournamentData.txt 第 79 行（编号 78）、tournamentData.txt 第 80 行（编号 79）、tournamentData.txt 第 142 行（编号 141）、tournamentData.txt 第 143 行（编号 142）"
+		},
+		{
+			"id": "rival-14",
+			"names": {
+				"zh-Hans": "父兄运动部",
+				"zh-Hant": "父兄運動社",
+				"ja": "父兄運動部",
+				"en": "Father Son Club"
+			},
+			"stats": {
+				"unlock": "发现对手：你达到大赛组别E",
+				"players": "参观日太一、蒙佩亲比古、育田友美、父岛兄雄",
+				"events": "单打大赛：与父兄运动部对战；双打大赛：与父兄运动部对战（第73号）；团体战：与父兄运动部对战（第136号）",
+				"fame": 100
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/team.txt 第 14 行（编号 13）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 tournamentGradeData.txt 第 2 行（编号 1）、playerData.txt 第 65 行（编号 64）、playerData.txt 第 66 行（编号 65）、playerData.txt 第 67 行（编号 66）、playerData.txt 第 68 行（编号 67）、tournamentData.txt 第 11 行（编号 10）、tournamentData.txt 第 74 行（编号 73）、tournamentData.txt 第 137 行（编号 136）"
+		},
+		{
+			"id": "rival-15",
+			"names": {
+				"zh-Hans": "爱猫者队",
+				"zh-Hant": "愛貓家隊伍",
+				"ja": "愛猫家チーム",
+				"en": "Cat Lovers"
+			},
+			"stats": {
+				"unlock": "发现对手：大赛组别E的积分达到30%以上，或达到更高组别",
+				"players": "猫田滑男、猫岛蛟肌、猫舌热汤、猫目同好",
+				"events": "单打大赛：与爱猫者队对战；双打大赛：与爱猫者队对战（第74号）；团体战：与爱猫者队对战（第137号）",
+				"fame": 110
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/team.txt 第 15 行（编号 14）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 events.txt 第 243 行（编号 527）、playerData.txt 第 69 行（编号 68）、playerData.txt 第 70 行（编号 69）、playerData.txt 第 71 行（编号 70）、playerData.txt 第 72 行（编号 71）、tournamentData.txt 第 12 行（编号 11）、tournamentData.txt 第 75 行（编号 74）、tournamentData.txt 第 138 行（编号 137）"
+		},
+		{
+			"id": "rival-16",
+			"names": {
+				"zh-Hans": "赏月同好会",
+				"zh-Hant": "賞月同好會",
+				"ja": "お月見同好会",
+				"en": "Carrot Lovers"
+			},
+			"stats": {
+				"unlock": "发现对手：大赛组别E的积分达到50%以上，或达到更高组别",
+				"players": "宇佐美宗耳、赤目白太郎、夏毛布劳恩、冬毛怀特",
+				"events": "单打大赛：与赏月同好会对战；双打大赛：与赏月同好会对战（第75号）；团体战：与赏月同好会对战（第138号）",
+				"fame": 120
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/team.txt 第 16 行（编号 15）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 events.txt 第 244 行（编号 528）、playerData.txt 第 73 行（编号 72）、playerData.txt 第 74 行（编号 73）、playerData.txt 第 75 行（编号 74）、playerData.txt 第 76 行（编号 75）、tournamentData.txt 第 13 行（编号 12）、tournamentData.txt 第 76 行（编号 75）、tournamentData.txt 第 139 行（编号 138）"
+		},
+		{
+			"id": "rival-17",
+			"names": {
+				"zh-Hans": "章鱼烧闪电队",
+				"zh-Hant": "章魚燒閃電隊",
+				"ja": "タコヤキサンダース",
+				"en": "Country Kids"
+			},
+			"stats": {
+				"unlock": "发现对手：你达到大赛组别D",
+				"players": "浪速南登、新世界胜男、难波索乌斯、御堂筋克纳兹",
+				"events": "单打大赛：与章鱼烧闪电队对战；双打大赛：与章鱼烧闪电队对战（第80号）；团体战：与章鱼烧闪电队对战（第143号）",
+				"fame": 155
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/team.txt 第 17 行（编号 16）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 tournamentGradeData.txt 第 3 行（编号 2）、playerData.txt 第 77 行（编号 76）、playerData.txt 第 78 行（编号 77）、playerData.txt 第 79 行（编号 78）、playerData.txt 第 80 行（编号 79）、tournamentData.txt 第 18 行（编号 17）、tournamentData.txt 第 81 行（编号 80）、tournamentData.txt 第 144 行（编号 143）"
+		},
+		{
+			"id": "rival-18",
+			"names": {
+				"zh-Hans": "阿波舞者队",
+				"zh-Hant": "阿波舞者隊",
+				"ja": "アワオドリーズ",
+				"en": "Tennis Dancers"
+			},
+			"stats": {
+				"unlock": "发现对手：你达到大赛组别D",
+				"players": "阿瓦瓦流、鸣门金时、巢立四步郎、海峡涡卷",
+				"events": "单打大赛：与阿波舞者队对战；双打大赛：与阿波舞者队对战（第81号）；团体战：与阿波舞者队对战（第144号）",
+				"fame": 178
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/team.txt 第 18 行（编号 17）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 tournamentGradeData.txt 第 3 行（编号 2）、playerData.txt 第 81 行（编号 80）、playerData.txt 第 82 行（编号 81）、playerData.txt 第 83 行（编号 82）、playerData.txt 第 84 行（编号 83）、tournamentData.txt 第 19 行（编号 18）、tournamentData.txt 第 82 行（编号 81）、tournamentData.txt 第 145 行（编号 144）"
+		},
+		{
+			"id": "rival-19",
+			"names": {
+				"zh-Hans": "埼玉愚连队",
+				"zh-Hant": "埼玉紅蓮隊",
+				"ja": "埼玉グレン隊",
+				"en": "Fast Foodies"
+			},
+			"stats": {
+				"unlock": "发现对手：已击败章鱼烧闪电队和大赛组别D的积分达到65%以上，或达到更高组别",
+				"players": "草加千平、奥秩父、浦和骏、春日部慎之介",
+				"events": "单打大赛：与埼玉愚连队对战；单打大赛：单打锦标赛D；双打大赛：与埼玉愚连队对战（第85号）；双打大赛：双打锦标赛D；团体战：与埼玉愚连队对战（第148号）；团体战：团体战锦标赛D",
+				"fame": 210
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/team.txt 第 19 行（编号 18）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 events.txt 第 250 行（编号 534）、team.txt 第 17 行（编号 16）、playerData.txt 第 85 行（编号 84）、playerData.txt 第 86 行（编号 85）、playerData.txt 第 87 行（编号 86）、playerData.txt 第 88 行（编号 87）、tournamentData.txt 第 23 行（编号 22）、tournamentData.txt 第 27 行（编号 26）、tournamentData.txt 第 86 行（编号 85）、tournamentData.txt 第 90 行（编号 89）、tournamentData.txt 第 149 行（编号 148）、tournamentData.txt 第 153 行（编号 152）"
+		},
+		{
+			"id": "rival-20",
+			"names": {
+				"zh-Hans": "湘南战士",
+				"zh-Hant": "湘南鬥士",
+				"ja": "湘南ファイターズ",
+				"en": "Shonan Fighters"
+			},
+			"stats": {
+				"unlock": "发现对手：已击败阿波舞者队和大赛组别D的积分达到75%以上，或达到更高组别",
+				"players": "湘南风太、茅之崎波平、藤泽雄三、平塚启祐",
+				"events": "单打大赛：与湘南战士对战；单打大赛：单打锦标赛D；单打大赛：澳网公开赛；双打大赛：与湘南战士对战（第86号）；双打大赛：双打锦标赛D；双打大赛：澳网公开赛（第116号）；团体战：与湘南战士对战（第149号）；团体战：团体战锦标赛D",
+				"fame": 240
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/team.txt 第 20 行（编号 19）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 events.txt 第 251 行（编号 535）、team.txt 第 18 行（编号 17）、playerData.txt 第 89 行（编号 88）、playerData.txt 第 90 行（编号 89）、playerData.txt 第 91 行（编号 90）、playerData.txt 第 92 行（编号 91）、tournamentData.txt 第 24 行（编号 23）、tournamentData.txt 第 27 行（编号 26）、tournamentData.txt 第 54 行（编号 53）、tournamentData.txt 第 87 行（编号 86）、tournamentData.txt 第 90 行（编号 89）、tournamentData.txt 第 117 行（编号 116）、tournamentData.txt 第 150 行（编号 149）、tournamentData.txt 第 153 行（编号 152）"
+		},
+		{
+			"id": "rival-21",
+			"names": {
+				"zh-Hans": "运动少年团",
+				"zh-Hant": "運動少年團",
+				"ja": "スポーツ少年団",
+				"en": "Sporty Jocks"
+			},
+			"stats": {
+				"unlock": "发现对手：已击败埼玉愚连队",
+				"players": "小田优斗、星野绮罗、川合大河、萤莱特",
+				"events": "单打大赛：与运动少年团对战；单打大赛：单打锦标赛D；双打大赛：与运动少年团对战（第87号）；双打大赛：双打锦标赛D；团体战：与运动少年团对战（第150号）；团体战：团体战锦标赛D",
+				"fame": 150
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/team.txt 第 21 行（编号 20）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 events.txt 第 252 行（编号 536）、team.txt 第 19 行（编号 18）、playerData.txt 第 93 行（编号 92）、playerData.txt 第 94 行（编号 93）、playerData.txt 第 95 行（编号 94）、playerData.txt 第 96 行（编号 95）、tournamentData.txt 第 25 行（编号 24）、tournamentData.txt 第 27 行（编号 26）、tournamentData.txt 第 88 行（编号 87）、tournamentData.txt 第 90 行（编号 89）、tournamentData.txt 第 151 行（编号 150）、tournamentData.txt 第 153 行（编号 152）"
+		},
+		{
+			"id": "rival-22",
+			"names": {
+				"zh-Hans": "腰痛破坏者",
+				"zh-Hant": "腰痛破壞者",
+				"ja": "腰痛バスターズ",
+				"en": "Backachers"
+			},
+			"stats": {
+				"unlock": "发现对手：已击败运动少年团",
+				"players": "巢鸭一二三、老川与市、金子公望、猪熊清十郎",
+				"events": "单打大赛：与腰痛破坏者对战；单打大赛：单打锦标赛D；双打大赛：与腰痛破坏者对战（第88号）；双打大赛：双打锦标赛D；团体战：与腰痛破坏者对战（第151号）；团体战：团体战锦标赛D",
+				"fame": 150
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/team.txt 第 22 行（编号 21）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 events.txt 第 253 行（编号 537）、team.txt 第 21 行（编号 20）、playerData.txt 第 97 行（编号 96）、playerData.txt 第 98 行（编号 97）、playerData.txt 第 99 行（编号 98）、playerData.txt 第 100 行（编号 99）、tournamentData.txt 第 26 行（编号 25）、tournamentData.txt 第 27 行（编号 26）、tournamentData.txt 第 89 行（编号 88）、tournamentData.txt 第 90 行（编号 89）、tournamentData.txt 第 152 行（编号 151）、tournamentData.txt 第 153 行（编号 152）"
+		},
+		{
+			"id": "rival-23",
+			"names": {
+				"zh-Hans": "歌剧合唱团",
+				"zh-Hant": "歌劇合唱團",
+				"ja": "オペラ合唱団",
+				"en": "Opera Troupers"
+			},
+			"stats": {
+				"unlock": "发现对手：你达到大赛组别D",
+				"players": "冈本智雄、幅罗蒂卢锡安、锦织凯索、猜拳奴索",
+				"events": "单打大赛：与歌剧合唱团对战；双打大赛：与歌剧合唱团对战（第82号）；团体战：与歌剧合唱团对战（第145号）",
+				"fame": 185
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/team.txt 第 23 行（编号 22）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 tournamentGradeData.txt 第 3 行（编号 2）、playerData.txt 第 101 行（编号 100）、playerData.txt 第 102 行（编号 101）、playerData.txt 第 103 行（编号 102）、playerData.txt 第 104 行（编号 103）、tournamentData.txt 第 20 行（编号 19）、tournamentData.txt 第 83 行（编号 82）、tournamentData.txt 第 146 行（编号 145）"
+		},
+		{
+			"id": "rival-24",
+			"names": {
+				"zh-Hans": "牵牛花剧团",
+				"zh-Hant": "牽牛花劇團",
+				"ja": "劇団あさがお",
+				"en": "Drama Bugs"
+			},
+			"stats": {
+				"unlock": "发现对手：大赛组别D的积分达到30%以上，或达到更高组别",
+				"players": "银幕一星、石井裕次郎、浜田明夫、高桥英吉",
+				"events": "单打大赛：与牵牛花剧团对战；双打大赛：与牵牛花剧团对战（第83号）；团体战：与牵牛花剧团对战（第146号）",
+				"fame": 190
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/team.txt 第 24 行（编号 23）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 events.txt 第 248 行（编号 532）、playerData.txt 第 105 行（编号 104）、playerData.txt 第 106 行（编号 105）、playerData.txt 第 107 行（编号 106）、playerData.txt 第 108 行（编号 107）、tournamentData.txt 第 21 行（编号 20）、tournamentData.txt 第 84 行（编号 83）、tournamentData.txt 第 147 行（编号 146）"
+		},
+		{
+			"id": "rival-25",
+			"names": {
+				"zh-Hans": "四好亭一门",
+				"zh-Hant": "四好亭一門",
+				"ja": "四好亭一門",
+				"en": "Writer's Blocks"
+			},
+			"stats": {
+				"unlock": "发现对手：大赛组别D的积分达到50%以上，或达到更高组别",
+				"players": "四好亭四迷、四好亭朝夕、四好亭好太、四好亭置丸",
+				"events": "单打大赛：与四好亭一门对战；双打大赛：与四好亭一门对战（第84号）；团体战：与四好亭一门对战（第147号）",
+				"fame": 200
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/team.txt 第 25 行（编号 24）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 events.txt 第 249 行（编号 533）、playerData.txt 第 109 行（编号 108）、playerData.txt 第 110 行（编号 109）、playerData.txt 第 111 行（编号 110）、playerData.txt 第 112 行（编号 111）、tournamentData.txt 第 22 行（编号 21）、tournamentData.txt 第 85 行（编号 84）、tournamentData.txt 第 148 行（编号 147）"
+		},
+		{
+			"id": "rival-26",
+			"names": {
+				"zh-Hans": "九州男儿",
+				"zh-Hant": "九州男兒",
+				"ja": "九州男児",
+				"en": "Southerners"
+			},
+			"stats": {
+				"unlock": "发现对手：你达到大赛组别C",
+				"players": "长崎出岛、宫崎哈雅雅、大分贝普、屋久岛杉郎",
+				"events": "单打大赛：与九州男儿对战；双打大赛：与九州男儿对战（第90号）；团体战：与九州男儿对战（第153号）",
+				"fame": 250
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/team.txt 第 26 行（编号 25）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 tournamentGradeData.txt 第 4 行（编号 3）、playerData.txt 第 113 行（编号 112）、playerData.txt 第 114 行（编号 113）、playerData.txt 第 115 行（编号 114）、playerData.txt 第 116 行（编号 115）、tournamentData.txt 第 28 行（编号 27）、tournamentData.txt 第 91 行（编号 90）、tournamentData.txt 第 154 行（编号 153）"
+		},
+		{
+			"id": "rival-27",
+			"names": {
+				"zh-Hans": "北方大地",
+				"zh-Hant": "北方大地",
+				"ja": "北の大地",
+				"en": "Northerners"
+			},
+			"stats": {
+				"unlock": "发现对手：你达到大赛组别C",
+				"players": "札幌雪松、旭川公太郎、莫埃雷尼真吉、知床瓦格玛",
+				"events": "单打大赛：与北方大地对战；单打大赛：单打锦标赛C；双打大赛：与北方大地对战（第91号）；双打大赛：双打锦标赛C；团体战：与北方大地对战（第154号）；团体战：第161号",
+				"fame": 270
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/team.txt 第 27 行（编号 26）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 tournamentGradeData.txt 第 4 行（编号 3）、playerData.txt 第 117 行（编号 116）、playerData.txt 第 118 行（编号 117）、playerData.txt 第 119 行（编号 118）、playerData.txt 第 120 行（编号 119）、tournamentData.txt 第 29 行（编号 28）、tournamentData.txt 第 36 行（编号 35）、tournamentData.txt 第 92 行（编号 91）、tournamentData.txt 第 99 行（编号 98）、tournamentData.txt 第 155 行（编号 154）、tournamentData.txt 第 162 行（编号 161）"
+		},
+		{
+			"id": "rival-28",
+			"names": {
+				"zh-Hans": "网球豪强学院",
+				"zh-Hant": "網球強豪學校",
+				"ja": "テニス強豪スクール",
+				"en": "Tennis Lords"
+			},
+			"stats": {
+				"unlock": "发现对手：已击败九州男儿和大赛组别C的积分达到70%以上，或达到更高组别",
+				"players": "大和刚、手塚国男、小石川秀、大崎澄夫",
+				"events": "单打大赛：与网球豪强学院对战；单打大赛：单打锦标赛C；双打大赛：与网球豪强学院对战（第95号）；双打大赛：双打锦标赛C；团体战：与网球豪强学院对战（第158号）；团体战：第161号",
+				"fame": 330
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/team.txt 第 28 行（编号 27）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 events.txt 第 256 行（编号 540）、team.txt 第 26 行（编号 25）、playerData.txt 第 121 行（编号 120）、playerData.txt 第 122 行（编号 121）、playerData.txt 第 123 行（编号 122）、playerData.txt 第 124 行（编号 123）、tournamentData.txt 第 33 行（编号 32）、tournamentData.txt 第 36 行（编号 35）、tournamentData.txt 第 96 行（编号 95）、tournamentData.txt 第 99 行（编号 98）、tournamentData.txt 第 159 行（编号 158）、tournamentData.txt 第 162 行（编号 161）"
+		},
+		{
+			"id": "rival-29",
+			"names": {
+				"zh-Hans": "暴徒军团",
+				"zh-Hant": "暴徒軍團",
+				"ja": "暴れん坊軍",
+				"en": "Tennis Hooligans"
+			},
+			"stats": {
+				"unlock": "发现对手：已击败北方大地和大赛组别C的积分达到90%以上，或达到更高组别",
+				"players": "轰强太郎、金刚怪、阿藏公一、哞藏共一",
+				"events": "单打大赛：与暴徒军团对战；单打大赛：单打锦标赛C；单打大赛：美网公开赛；双打大赛：与暴徒军团对战（第96号）；双打大赛：双打锦标赛C；双打大赛：美网公开赛（第118号）；团体战：与暴徒军团对战（第159号）；团体战：第161号",
+				"fame": 240
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/team.txt 第 29 行（编号 28）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 events.txt 第 257 行（编号 541）、team.txt 第 27 行（编号 26）、playerData.txt 第 125 行（编号 124）、playerData.txt 第 126 行（编号 125）、playerData.txt 第 127 行（编号 126）、playerData.txt 第 128 行（编号 127）、tournamentData.txt 第 34 行（编号 33）、tournamentData.txt 第 36 行（编号 35）、tournamentData.txt 第 56 行（编号 55）、tournamentData.txt 第 97 行（编号 96）、tournamentData.txt 第 99 行（编号 98）、tournamentData.txt 第 119 行（编号 118）、tournamentData.txt 第 160 行（编号 159）、tournamentData.txt 第 162 行（编号 161）"
+		},
+		{
+			"id": "rival-30",
+			"names": {
+				"zh-Hans": "山岳女孩",
+				"zh-Hant": "山女",
+				"ja": "山ガールズ",
+				"en": "Mountain Girls"
+			},
+			"stats": {
+				"unlock": "发现对手：已击败网球豪强学院",
+				"players": "富士雪、御岳玉子、阿苏马美、卡尔斯特三子",
+				"events": "单打大赛：与山岳女孩对战；单打大赛：单打锦标赛C；单打大赛：法网公开赛；双打大赛：与山岳女孩对战（第97号）；双打大赛：双打锦标赛C；双打大赛：法网公开赛（第117号）；团体战：与山岳女孩对战（第160号）；团体战：第161号",
+				"fame": 320
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/team.txt 第 30 行（编号 29）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 events.txt 第 258 行（编号 542）、team.txt 第 28 行（编号 27）、playerData.txt 第 129 行（编号 128）、playerData.txt 第 130 行（编号 129）、playerData.txt 第 131 行（编号 130）、playerData.txt 第 132 行（编号 131）、tournamentData.txt 第 35 行（编号 34）、tournamentData.txt 第 36 行（编号 35）、tournamentData.txt 第 55 行（编号 54）、tournamentData.txt 第 98 行（编号 97）、tournamentData.txt 第 99 行（编号 98）、tournamentData.txt 第 118 行（编号 117）、tournamentData.txt 第 161 行（编号 160）、tournamentData.txt 第 162 行（编号 161）"
+		},
+		{
+			"id": "rival-31",
+			"names": {
+				"zh-Hans": "草食男孩",
+				"zh-Hant": "草食男孩",
+				"ja": "草食ボーイ",
+				"en": "Veggie Boys"
+			},
+			"stats": {
+				"unlock": "发现对手：你达到大赛组别C",
+				"players": "草壁护、细田凯瓦雷、森林伊昂、贝吉塔美颜",
+				"events": "单打大赛：与草食男孩对战；双打大赛：与草食男孩对战（第92号）；团体战：与草食男孩对战（第155号）",
+				"fame": 300
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/team.txt 第 31 行（编号 30）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 tournamentGradeData.txt 第 4 行（编号 3）、playerData.txt 第 133 行（编号 132）、playerData.txt 第 134 行（编号 133）、playerData.txt 第 135 行（编号 134）、playerData.txt 第 136 行（编号 135）、tournamentData.txt 第 30 行（编号 29）、tournamentData.txt 第 93 行（编号 92）、tournamentData.txt 第 156 行（编号 155）"
+		},
+		{
+			"id": "rival-32",
+			"names": {
+				"zh-Hans": "鱼肉爱好者",
+				"zh-Hant": "魚肉愛好者",
+				"ja": "魚肉ラバーズ",
+				"en": "Meat Lovers"
+			},
+			"stats": {
+				"unlock": "发现对手：大赛组别C的积分达到30%以上，或达到更高组别",
+				"players": "飞鱼太良、助藤达拉里、糸横鲷平、笹釜雅",
+				"events": "单打大赛：与鱼肉爱好者对战；单打大赛：澳网公开赛；双打大赛：与鱼肉爱好者对战（第93号）；双打大赛：澳网公开赛（第116号）；团体战：与鱼肉爱好者对战（第156号）",
+				"fame": 310
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/team.txt 第 32 行（编号 31）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 events.txt 第 254 行（编号 538）、playerData.txt 第 137 行（编号 136）、playerData.txt 第 138 行（编号 137）、playerData.txt 第 139 行（编号 138）、playerData.txt 第 140 行（编号 139）、tournamentData.txt 第 31 行（编号 30）、tournamentData.txt 第 54 行（编号 53）、tournamentData.txt 第 94 行（编号 93）、tournamentData.txt 第 117 行（编号 116）、tournamentData.txt 第 157 行（编号 156）"
+		},
+		{
+			"id": "rival-33",
+			"names": {
+				"zh-Hans": "杂学王者",
+				"zh-Hant": "雜學王",
+				"ja": "雑学キングス",
+				"en": "Trivia Kings"
+			},
+			"stats": {
+				"unlock": "发现对手：大赛组别C的积分达到50%以上，或达到更高组别",
+				"players": "乌美亚杂央、纳得史郎、合点合丸、知识开司",
+				"events": "单打大赛：与杂学王者对战；双打大赛：与杂学王者对战（第94号）；团体战：与杂学王者对战（第157号）",
+				"fame": 325
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/team.txt 第 33 行（编号 32）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 events.txt 第 255 行（编号 539）、playerData.txt 第 141 行（编号 140）、playerData.txt 第 142 行（编号 141）、playerData.txt 第 143 行（编号 142）、playerData.txt 第 144 行（编号 143）、tournamentData.txt 第 32 行（编号 31）、tournamentData.txt 第 95 行（编号 94）、tournamentData.txt 第 158 行（编号 157）"
+		},
+		{
+			"id": "rival-34",
+			"names": {
+				"zh-Hans": "关东选拔",
+				"zh-Hant": "關東選拔",
+				"ja": "関東選抜",
+				"en": "Eastern Stars"
+			},
+			"stats": {
+				"unlock": "发现对手：你达到大赛组别B",
+				"players": "山田阿贝吉、平波夫、田中彼方、佐佐笹尾",
+				"events": "单打大赛：与关东选拔对战；双打大赛：与关东选拔对战（第99号）；团体战：与关东选拔对战（第162号）",
+				"fame": 400
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/team.txt 第 34 行（编号 33）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 tournamentGradeData.txt 第 5 行（编号 4）、playerData.txt 第 145 行（编号 144）、playerData.txt 第 146 行（编号 145）、playerData.txt 第 147 行（编号 146）、playerData.txt 第 148 行（编号 147）、tournamentData.txt 第 37 行（编号 36）、tournamentData.txt 第 100 行（编号 99）、tournamentData.txt 第 163 行（编号 162）"
+		},
+		{
+			"id": "rival-35",
+			"names": {
+				"zh-Hans": "社会人选拔",
+				"zh-Hant": "社會人選拔",
+				"ja": "社会人選抜",
+				"en": "Weekenders"
+			},
+			"stats": {
+				"unlock": "发现对手：你达到大赛组别B",
+				"players": "玉置科纳、缪缪悍马、森山直次、目黑白目",
+				"events": "单打大赛：与社会人选拔对战；双打大赛：与社会人选拔对战（第100号）；团体战：与社会人选拔对战（第163号）",
+				"fame": 430
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/team.txt 第 35 行（编号 34）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 tournamentGradeData.txt 第 5 行（编号 4）、playerData.txt 第 149 行（编号 148）、playerData.txt 第 150 行（编号 149）、playerData.txt 第 151 行（编号 150）、playerData.txt 第 152 行（编号 151）、tournamentData.txt 第 38 行（编号 37）、tournamentData.txt 第 101 行（编号 100）、tournamentData.txt 第 164 行（编号 163）"
+		},
+		{
+			"id": "rival-36",
+			"names": {
+				"zh-Hans": "日本全明星",
+				"zh-Hant": "日本全明星",
+				"ja": "日本オールスター",
+				"en": "TV Stars"
+			},
+			"stats": {
+				"unlock": "发现对手：已击败关东选拔和大赛组别B的积分达到70%以上，或达到更高组别",
+				"players": "桂歌比吕、沙瓦六太郎、高桥健、今野浩",
+				"events": "单打大赛：与日本全明星对战；单打大赛：单打锦标赛B；双打大赛：与日本全明星对战（第104号）；双打大赛：双打锦标赛B；团体战：与日本全明星对战（第167号）；团体战：团体战锦标赛B",
+				"fame": 510
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/team.txt 第 36 行（编号 35）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 events.txt 第 261 行（编号 545）、team.txt 第 34 行（编号 33）、playerData.txt 第 153 行（编号 152）、playerData.txt 第 154 行（编号 153）、playerData.txt 第 155 行（编号 154）、playerData.txt 第 156 行（编号 155）、tournamentData.txt 第 42 行（编号 41）、tournamentData.txt 第 46 行（编号 45）、tournamentData.txt 第 105 行（编号 104）、tournamentData.txt 第 109 行（编号 108）、tournamentData.txt 第 168 行（编号 167）、tournamentData.txt 第 172 行（编号 171）"
+		},
+		{
+			"id": "rival-37",
+			"names": {
+				"zh-Hans": "指导员协会",
+				"zh-Hant": "指導者協會",
+				"ja": "インストラクター協会",
+				"en": "Tennis Instructors"
+			},
+			"stats": {
+				"unlock": "发现对手：已击败社会人选拔和大赛组别B的积分达到90%以上，或达到更高组别",
+				"players": "好武、撒卡泰罗、一人前优、半田甲乙",
+				"events": "单打大赛：与指导员协会对战；单打大赛：单打锦标赛B；双打大赛：与指导员协会对战（第105号）；双打大赛：双打锦标赛B；团体战：与指导员协会对战（第168号）；团体战：团体战锦标赛B",
+				"fame": 520
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/team.txt 第 37 行（编号 36）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 events.txt 第 262 行（编号 546）、team.txt 第 35 行（编号 34）、playerData.txt 第 157 行（编号 156）、playerData.txt 第 158 行（编号 157）、playerData.txt 第 159 行（编号 158）、playerData.txt 第 160 行（编号 159）、tournamentData.txt 第 43 行（编号 42）、tournamentData.txt 第 46 行（编号 45）、tournamentData.txt 第 106 行（编号 105）、tournamentData.txt 第 109 行（编号 108）、tournamentData.txt 第 169 行（编号 168）、tournamentData.txt 第 172 行（编号 171）"
+		},
+		{
+			"id": "rival-38",
+			"names": {
+				"zh-Hans": "全国青少年",
+				"zh-Hant": "全國青少年",
+				"ja": "全国ジュニアユース",
+				"en": "National Juniors"
+			},
+			"stats": {
+				"unlock": "发现对手：已击败日本全明星",
+				"players": "越后裕也、远山皮卡林、毬栗丸尾、小林见坊",
+				"events": "单打大赛：与全国青少年对战；单打大赛：单打锦标赛B；单打大赛：澳网公开赛；单打大赛：法网公开赛；双打大赛：与全国青少年对战（第106号）；双打大赛：双打锦标赛B；双打大赛：澳网公开赛（第116号）；双打大赛：法网公开赛（第117号）；团体战：与全国青少年对战（第169号）；团体战：团体战锦标赛B",
+				"fame": 400
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/team.txt 第 38 行（编号 37）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 events.txt 第 263 行（编号 547）、team.txt 第 36 行（编号 35）、playerData.txt 第 161 行（编号 160）、playerData.txt 第 162 行（编号 161）、playerData.txt 第 163 行（编号 162）、playerData.txt 第 164 行（编号 163）、tournamentData.txt 第 44 行（编号 43）、tournamentData.txt 第 46 行（编号 45）、tournamentData.txt 第 54 行（编号 53）、tournamentData.txt 第 55 行（编号 54）、tournamentData.txt 第 107 行（编号 106）、tournamentData.txt 第 109 行（编号 108）、tournamentData.txt 第 117 行（编号 116）、tournamentData.txt 第 118 行（编号 117）、tournamentData.txt 第 170 行（编号 169）、tournamentData.txt 第 172 行（编号 171）"
+		},
+		{
+			"id": "rival-39",
+			"names": {
+				"zh-Hans": "水户黄门队",
+				"zh-Hant": "水戶黃門隊",
+				"ja": "水戸黄門チーム",
+				"en": "Mito Komon Team"
+			},
+			"stats": {
+				"unlock": "发现对手：已击败全国青少年",
+				"players": "德川光、乌卡利八平、佐佐木助、敦美格",
+				"events": "单打大赛：与水户黄门队对战；单打大赛：单打锦标赛B；双打大赛：与水户黄门队对战（第107号）；双打大赛：双打锦标赛B；团体战：与水户黄门队对战（第170号）；团体战：团体战锦标赛B",
+				"fame": 380
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/team.txt 第 39 行（编号 38）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 events.txt 第 264 行（编号 548）、team.txt 第 38 行（编号 37）、playerData.txt 第 165 行（编号 164）、playerData.txt 第 166 行（编号 165）、playerData.txt 第 167 行（编号 166）、playerData.txt 第 168 行（编号 167）、tournamentData.txt 第 45 行（编号 44）、tournamentData.txt 第 46 行（编号 45）、tournamentData.txt 第 108 行（编号 107）、tournamentData.txt 第 109 行（编号 108）、tournamentData.txt 第 171 行（编号 170）、tournamentData.txt 第 172 行（编号 171）"
+		},
+		{
+			"id": "rival-40",
+			"names": {
+				"zh-Hans": "上阵父子猪队",
+				"zh-Hant": "親子豬隊",
+				"ja": "子連れ猪チーム",
+				"en": "Wolf & Cubs Team"
+			},
+			"stats": {
+				"unlock": "发现对手：你达到大赛组别B",
+				"players": "川上一吨、川上大五郎、柳刺身、出口克劳德",
+				"events": "单打大赛：与上阵父子猪队对战；双打大赛：与上阵父子猪队对战（第101号）；团体战：与上阵父子猪队对战（第164号）",
+				"fame": 470
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/team.txt 第 40 行（编号 39）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 tournamentGradeData.txt 第 5 行（编号 4）、playerData.txt 第 169 行（编号 168）、playerData.txt 第 170 行（编号 169）、playerData.txt 第 171 行（编号 170）、playerData.txt 第 172 行（编号 171）、tournamentData.txt 第 39 行（编号 38）、tournamentData.txt 第 102 行（编号 101）、tournamentData.txt 第 165 行（编号 164）"
+		},
+		{
+			"id": "rival-41",
+			"names": {
+				"zh-Hans": "重金属队",
+				"zh-Hant": "重金隊",
+				"ja": "チーム重金",
+				"en": "Team Heavy Metal"
+			},
+			"stats": {
+				"unlock": "发现对手：大赛组别B的积分达到30%以上，或达到更高组别",
+				"players": "黑住铁夫、海鼠铅、白金达米安、科瓦尔特蓝",
+				"events": "单打大赛：与重金属队对战；双打大赛：与重金属队对战（第102号）；团体战：与重金属队对战（第165号）",
+				"fame": 480
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/team.txt 第 41 行（编号 40）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 events.txt 第 259 行（编号 543）、playerData.txt 第 173 行（编号 172）、playerData.txt 第 174 行（编号 173）、playerData.txt 第 175 行（编号 174）、playerData.txt 第 176 行（编号 175）、tournamentData.txt 第 40 行（编号 39）、tournamentData.txt 第 103 行（编号 102）、tournamentData.txt 第 166 行（编号 165）"
+		},
+		{
+			"id": "rival-42",
+			"names": {
+				"zh-Hans": "强腕之队",
+				"zh-Hant": "腕力強壯",
+				"ja": "腕ストロング",
+				"en": "Armstrongs"
+			},
+			"stats": {
+				"unlock": "发现对手：大赛组别B的积分达到50%以上，或达到更高组别",
+				"players": "鼻柱太美、向美若叶、哈赛明、中尾昭弘",
+				"events": "单打大赛：与强腕之队对战；单打大赛：美网公开赛；双打大赛：与强腕之队对战（第103号）；双打大赛：美网公开赛（第118号）；团体战：与强腕之队对战（第166号）",
+				"fame": 490
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/team.txt 第 42 行（编号 41）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 events.txt 第 260 行（编号 544）、playerData.txt 第 177 行（编号 176）、playerData.txt 第 178 行（编号 177）、playerData.txt 第 179 行（编号 178）、playerData.txt 第 180 行（编号 179）、tournamentData.txt 第 41 行（编号 40）、tournamentData.txt 第 56 行（编号 55）、tournamentData.txt 第 104 行（编号 103）、tournamentData.txt 第 119 行（编号 118）、tournamentData.txt 第 167 行（编号 166）"
+		},
+		{
+			"id": "rival-43",
+			"names": {
+				"zh-Hans": "澳大利亚代表",
+				"zh-Hant": "澳洲代表",
+				"ja": "オーストラリア代表",
+				"en": "Australian Team"
+			},
+			"stats": {
+				"unlock": "发现对手：你达到大赛组别A",
+				"players": "雷顿休伊尼、约翰亚历达赛、波尔本利、维维阿萨兹",
+				"events": "单打大赛：与澳大利亚代表对战；单打大赛：澳网公开赛；单打大赛：美网公开赛；单打大赛：乌希布尔顿；双打大赛：与澳大利亚代表对战（第109号）；双打大赛：澳网公开赛（第116号）；双打大赛：美网公开赛（第118号）；双打大赛：乌希布尔顿（第119号）；团体战：与澳大利亚代表对战（第172号）；团体战：丹尼斯杯",
+				"fame": 590
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/team.txt 第 43 行（编号 42）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 tournamentGradeData.txt 第 6 行（编号 5）、playerData.txt 第 181 行（编号 180）、playerData.txt 第 182 行（编号 181）、playerData.txt 第 183 行（编号 182）、playerData.txt 第 184 行（编号 183）、tournamentData.txt 第 47 行（编号 46）、tournamentData.txt 第 54 行（编号 53）、tournamentData.txt 第 56 行（编号 55）、tournamentData.txt 第 57 行（编号 56）、tournamentData.txt 第 110 行（编号 109）、tournamentData.txt 第 117 行（编号 116）、tournamentData.txt 第 119 行（编号 118）、tournamentData.txt 第 120 行（编号 119）、tournamentData.txt 第 173 行（编号 172）、tournamentData.txt 第 180 行（编号 179）"
+		},
+		{
+			"id": "rival-44",
+			"names": {
+				"zh-Hans": "美国代表",
+				"zh-Hant": "美國代表",
+				"ja": "アメリカ代表",
+				"en": "American Team"
+			},
+			"stats": {
+				"unlock": "发现对手：你达到大赛组别A",
+				"players": "约伊德雷阿卡西、乔兹麦肯佐、海卡拉帕乌达、安欣罗吉克",
+				"events": "单打大赛：与美国代表对战；单打大赛：美网公开赛；单打大赛：乌希布尔顿；双打大赛：与美国代表对战（第110号）；双打大赛：美网公开赛（第118号）；双打大赛：乌希布尔顿（第119号）；团体战：与美国代表对战（第173号）；团体战：丹尼斯杯",
+				"fame": 610
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/team.txt 第 44 行（编号 43）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 tournamentGradeData.txt 第 6 行（编号 5）、playerData.txt 第 185 行（编号 184）、playerData.txt 第 186 行（编号 185）、playerData.txt 第 187 行（编号 186）、playerData.txt 第 188 行（编号 187）、tournamentData.txt 第 48 行（编号 47）、tournamentData.txt 第 56 行（编号 55）、tournamentData.txt 第 57 行（编号 56）、tournamentData.txt 第 111 行（编号 110）、tournamentData.txt 第 119 行（编号 118）、tournamentData.txt 第 120 行（编号 119）、tournamentData.txt 第 174 行（编号 173）、tournamentData.txt 第 180 行（编号 179）"
+		},
+		{
+			"id": "rival-45",
+			"names": {
+				"zh-Hans": "英国代表",
+				"zh-Hant": "英國代表",
+				"ja": "イギリス代表",
+				"en": "English Team"
+			},
+			"stats": {
+				"unlock": "发现对手：已击败澳大利亚代表和大赛组别A的积分达到33%以上，或达到更高组别",
+				"players": "蒂姆亨金、阿奇卡雷、威尔弗雷德赫巴利、哈巴德利赫巴利",
+				"events": "单打大赛：与英国代表对战；单打大赛：乌希布尔顿；双打大赛：与英国代表对战（第111号）；双打大赛：乌希布尔顿（第119号）；团体战：与英国代表对战（第174号）；团体战：丹尼斯杯",
+				"fame": 630
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/team.txt 第 45 行（编号 44）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 events.txt 第 265 行（编号 549）、team.txt 第 43 行（编号 42）、playerData.txt 第 189 行（编号 188）、playerData.txt 第 190 行（编号 189）、playerData.txt 第 191 行（编号 190）、playerData.txt 第 192 行（编号 191）、tournamentData.txt 第 49 行（编号 48）、tournamentData.txt 第 57 行（编号 56）、tournamentData.txt 第 112 行（编号 111）、tournamentData.txt 第 120 行（编号 119）、tournamentData.txt 第 175 行（编号 174）、tournamentData.txt 第 180 行（编号 179）"
+		},
+		{
+			"id": "rival-46",
+			"names": {
+				"zh-Hans": "法国代表",
+				"zh-Hant": "法國代表",
+				"ja": "フランス代表",
+				"en": "French Team"
+			},
+			"stats": {
+				"unlock": "发现对手：已击败美国代表和大赛组别A的积分达到66%以上，或达到更高组别",
+				"players": "欧夏雷戴斯肯、诺雷尼科斯迪、夏利安本特、尼克拉马尤格",
+				"events": "单打大赛：与法国代表对战；单打大赛：法网公开赛；单打大赛：乌希布尔顿；双打大赛：与法国代表对战（第112号）；双打大赛：法网公开赛（第117号）；双打大赛：乌希布尔顿（第119号）；团体战：与法国代表对战（第175号）；团体战：丹尼斯杯",
+				"fame": 645
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/team.txt 第 46 行（编号 45）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 events.txt 第 266 行（编号 550）、team.txt 第 44 行（编号 43）、playerData.txt 第 193 行（编号 192）、playerData.txt 第 194 行（编号 193）、playerData.txt 第 195 行（编号 194）、playerData.txt 第 196 行（编号 195）、tournamentData.txt 第 50 行（编号 49）、tournamentData.txt 第 55 行（编号 54）、tournamentData.txt 第 57 行（编号 56）、tournamentData.txt 第 113 行（编号 112）、tournamentData.txt 第 118 行（编号 117）、tournamentData.txt 第 120 行（编号 119）、tournamentData.txt 第 176 行（编号 175）、tournamentData.txt 第 180 行（编号 179）"
+		},
+		{
+			"id": "rival-47",
+			"names": {
+				"zh-Hans": "俄罗斯代表",
+				"zh-Hant": "俄羅斯代表",
+				"ja": "ロシア代表",
+				"en": "Russian Team"
+			},
+			"stats": {
+				"unlock": "发现对手：已击败英国代表",
+				"players": "玛利林夏拉波娃、贝拉贝拉兹波恩达娃、艾莉娜迪秋娃、莉娜库拉斯加埃卡雅",
+				"events": "单打大赛：与俄罗斯代表对战；单打大赛：法网公开赛；单打大赛：乌希布尔顿；双打大赛：与俄罗斯代表对战（第113号）；双打大赛：法网公开赛（第117号）；双打大赛：乌希布尔顿（第119号）；团体战：与俄罗斯代表对战（第176号）；团体战：丹尼斯杯",
+				"fame": 650
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/team.txt 第 47 行（编号 46）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 events.txt 第 267 行（编号 551）、team.txt 第 45 行（编号 44）、playerData.txt 第 197 行（编号 196）、playerData.txt 第 198 行（编号 197）、playerData.txt 第 199 行（编号 198）、playerData.txt 第 200 行（编号 199）、tournamentData.txt 第 51 行（编号 50）、tournamentData.txt 第 55 行（编号 54）、tournamentData.txt 第 57 行（编号 56）、tournamentData.txt 第 114 行（编号 113）、tournamentData.txt 第 118 行（编号 117）、tournamentData.txt 第 120 行（编号 119）、tournamentData.txt 第 177 行（编号 176）、tournamentData.txt 第 180 行（编号 179）"
+		},
+		{
+			"id": "rival-48",
+			"names": {
+				"zh-Hans": "巴西代表",
+				"zh-Hant": "巴西代表",
+				"ja": "ブラジル代表",
+				"en": "Brazilian Team"
+			},
+			"stats": {
+				"unlock": "发现对手：已击败俄罗斯代表",
+				"players": "格斯塔夫库艾尔肯、托马斯贝尔特钦、安德烈桑波、马尔赛梅罗梅罗",
+				"events": "单打大赛：与巴西代表对战；单打大赛：美网公开赛；单打大赛：乌希布尔顿；双打大赛：与巴西代表对战（第114号）；双打大赛：美网公开赛（第118号）；双打大赛：乌希布尔顿（第119号）；团体战：与巴西代表对战（第177号）；团体战：丹尼斯杯",
+				"fame": 590
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/team.txt 第 48 行（编号 47）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 events.txt 第 268 行（编号 552）、team.txt 第 47 行（编号 46）、playerData.txt 第 201 行（编号 200）、playerData.txt 第 202 行（编号 201）、playerData.txt 第 203 行（编号 202）、playerData.txt 第 204 行（编号 203）、tournamentData.txt 第 52 行（编号 51）、tournamentData.txt 第 56 行（编号 55）、tournamentData.txt 第 57 行（编号 56）、tournamentData.txt 第 115 行（编号 114）、tournamentData.txt 第 119 行（编号 118）、tournamentData.txt 第 120 行（编号 119）、tournamentData.txt 第 178 行（编号 177）、tournamentData.txt 第 180 行（编号 179）"
+		},
+		{
+			"id": "rival-49",
+			"names": {
+				"zh-Hans": "瑞士代表",
+				"zh-Hant": "瑞士代表",
+				"ja": "スイス代表",
+				"en": "Swiss Team"
+			},
+			"stats": {
+				"unlock": "发现对手：已击败美国代表",
+				"players": "罗杰费特勒、斯坦利巴布巴布、马尔科纳雷、戈恩布库达赛",
+				"events": "单打大赛：与瑞士代表对战；单打大赛：法网公开赛；单打大赛：美网公开赛；双打大赛：与瑞士代表对战（第115号）；双打大赛：法网公开赛（第117号）；双打大赛：美网公开赛（第118号）；团体战：与瑞士代表对战（第178号）；团体战：丹尼斯杯",
+				"fame": 570
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/team.txt 第 49 行（编号 48）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 events.txt 第 269 行（编号 553）、team.txt 第 44 行（编号 43）、playerData.txt 第 205 行（编号 204）、playerData.txt 第 206 行（编号 205）、playerData.txt 第 207 行（编号 206）、playerData.txt 第 208 行（编号 207）、tournamentData.txt 第 53 行（编号 52）、tournamentData.txt 第 55 行（编号 54）、tournamentData.txt 第 56 行（编号 55）、tournamentData.txt 第 116 行（编号 115）、tournamentData.txt 第 118 行（编号 117）、tournamentData.txt 第 119 行（编号 118）、tournamentData.txt 第 179 行（编号 178）、tournamentData.txt 第 180 行（编号 179）"
+		},
+		{
+			"id": "rival-50",
+			"names": {
+				"zh-Hans": "森林熊队",
+				"zh-Hant": "森林中的小熊隊",
+				"ja": "森のクマさんチーム",
+				"en": "Forest Bears"
+			},
+			"stats": {
+				"unlock": "发现对手：你达到大赛组别S",
+				"players": "韦尼熊（第208号）、熊田三郎、大隈一郎、佐久间次郎",
+				"events": "单打大赛：法网公开赛；单打大赛：与森林熊队对战；单打大赛：单打锦标赛S；双打大赛：法网公开赛（第117号）；双打大赛：与森林熊队对战（第120号）；双打大赛：双打锦标赛S；团体战：与森林熊队对战（第180号）；团体战：团体战锦标赛S",
+				"fame": 695
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/team.txt 第 50 行（编号 49）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 tournamentGradeData.txt 第 7 行（编号 6）、playerData.txt 第 209 行（编号 208）、playerData.txt 第 210 行（编号 209）、playerData.txt 第 211 行（编号 210）、playerData.txt 第 212 行（编号 211）、tournamentData.txt 第 55 行（编号 54）、tournamentData.txt 第 58 行（编号 57）、tournamentData.txt 第 63 行（编号 62）、tournamentData.txt 第 118 行（编号 117）、tournamentData.txt 第 121 行（编号 120）、tournamentData.txt 第 126 行（编号 125）、tournamentData.txt 第 181 行（编号 180）、tournamentData.txt 第 186 行（编号 185）"
+		},
+		{
+			"id": "rival-51",
+			"names": {
+				"zh-Hans": "香蕉帝国",
+				"zh-Hant": "香蕉帝國",
+				"ja": "バナナ帝国",
+				"en": "Banana Empire"
+			},
+			"stats": {
+				"unlock": "发现对手：你达到大赛组别S",
+				"players": "猩猩Z（第212号）、猩猩子、猩猩小极、猩猩奈",
+				"events": "单打大赛：澳网公开赛；单打大赛：乌希布尔顿；单打大赛：与香蕉帝国对战；单打大赛：单打锦标赛S；双打大赛：澳网公开赛（第116号）；双打大赛：乌希布尔顿（第119号）；双打大赛：与香蕉帝国对战（第121号）；双打大赛：双打锦标赛S；团体战：与香蕉帝国对战（第181号）；团体战：团体战锦标赛S",
+				"fame": 700
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/team.txt 第 51 行（编号 50）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 tournamentGradeData.txt 第 7 行（编号 6）、playerData.txt 第 213 行（编号 212）、playerData.txt 第 214 行（编号 213）、playerData.txt 第 215 行（编号 214）、playerData.txt 第 216 行（编号 215）、tournamentData.txt 第 54 行（编号 53）、tournamentData.txt 第 57 行（编号 56）、tournamentData.txt 第 59 行（编号 58）、tournamentData.txt 第 63 行（编号 62）、tournamentData.txt 第 117 行（编号 116）、tournamentData.txt 第 120 行（编号 119）、tournamentData.txt 第 122 行（编号 121）、tournamentData.txt 第 126 行（编号 125）、tournamentData.txt 第 182 行（编号 181）、tournamentData.txt 第 186 行（编号 185）"
+		},
+		{
+			"id": "rival-52",
+			"names": {
+				"zh-Hans": "石油队",
+				"zh-Hant": "石油隊",
+				"ja": "石油チーム",
+				"en": "Sovereign Team"
+			},
+			"stats": {
+				"unlock": "发现对手：已击败森林熊队和大赛组别S的积分达到33%以上，或达到更高组别",
+				"players": "阿布法拉国王、哈桑阿奇奇、达尔维许穆、阿里巴卡",
+				"events": "单打大赛：美网公开赛；单打大赛：与石油队对战；单打大赛：单打锦标赛S；双打大赛：美网公开赛（第118号）；双打大赛：与石油队对战（第122号）；双打大赛：双打锦标赛S；团体战：与石油队对战（第182号）；团体战：团体战锦标赛S",
+				"fame": 720
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/team.txt 第 52 行（编号 51）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 events.txt 第 270 行（编号 554）、team.txt 第 50 行（编号 49）、playerData.txt 第 217 行（编号 216）、playerData.txt 第 218 行（编号 217）、playerData.txt 第 219 行（编号 218）、playerData.txt 第 220 行（编号 219）、tournamentData.txt 第 56 行（编号 55）、tournamentData.txt 第 60 行（编号 59）、tournamentData.txt 第 63 行（编号 62）、tournamentData.txt 第 119 行（编号 118）、tournamentData.txt 第 123 行（编号 122）、tournamentData.txt 第 126 行（编号 125）、tournamentData.txt 第 183 行（编号 182）、tournamentData.txt 第 186 行（编号 185）"
+		},
+		{
+			"id": "rival-53",
+			"names": {
+				"zh-Hans": "宇宙火箭俱乐部",
+				"zh-Hant": "宇宙火箭俱樂部",
+				"ja": "宇宙ロケットクラブ",
+				"en": "Space Team"
+			},
+			"stats": {
+				"unlock": "发现对手：已击败香蕉帝国和大赛组别S的积分达到66%以上，或达到更高组别",
+				"players": "开罗君（第220号）、开罗君2号、开罗君3号、歪罗君",
+				"events": "单打大赛：乌希布尔顿；单打大赛：与宇宙火箭俱乐部对战；单打大赛：单打锦标赛S；双打大赛：乌希布尔顿（第119号）；双打大赛：与宇宙火箭俱乐部对战（第123号）；双打大赛：双打锦标赛S；团体战：与宇宙火箭俱乐部对战（第183号）；团体战：团体战锦标赛S",
+				"fame": 800
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/team.txt 第 53 行（编号 52）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 events.txt 第 271 行（编号 555）、team.txt 第 51 行（编号 50）、playerData.txt 第 221 行（编号 220）、playerData.txt 第 222 行（编号 221）、playerData.txt 第 223 行（编号 222）、playerData.txt 第 224 行（编号 223）、tournamentData.txt 第 57 行（编号 56）、tournamentData.txt 第 61 行（编号 60）、tournamentData.txt 第 63 行（编号 62）、tournamentData.txt 第 120 行（编号 119）、tournamentData.txt 第 124 行（编号 123）、tournamentData.txt 第 126 行（编号 125）、tournamentData.txt 第 184 行（编号 183）、tournamentData.txt 第 186 行（编号 185）"
+		},
+		{
+			"id": "rival-54",
+			"names": {
+				"zh-Hans": "贵宾队",
+				"zh-Hant": "貴賓隊",
+				"ja": "チームブルジョア",
+				"en": "Team Bougie"
+			},
+			"stats": {
+				"unlock": "发现对手：已击败宇宙火箭俱乐部",
+				"players": "开罗姬公主（第224号）、野口秀城、樋口叶子、福泽雪夫",
+				"events": "单打大赛：与贵宾队对战；单打大赛：单打锦标赛S；双打大赛：与贵宾队对战（第124号）；双打大赛：双打锦标赛S；团体战：与贵宾队对战（第184号）；团体战：团体战锦标赛S",
+				"fame": 810
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/team.txt 第 54 行（编号 53）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 events.txt 第 272 行（编号 556）、team.txt 第 53 行（编号 52）、playerData.txt 第 225 行（编号 224）、playerData.txt 第 226 行（编号 225）、playerData.txt 第 227 行（编号 226）、playerData.txt 第 228 行（编号 227）、tournamentData.txt 第 62 行（编号 61）、tournamentData.txt 第 63 行（编号 62）、tournamentData.txt 第 125 行（编号 124）、tournamentData.txt 第 126 行（编号 125）、tournamentData.txt 第 185 行（编号 184）、tournamentData.txt 第 186 行（编号 185）"
+		}
+	]
+}

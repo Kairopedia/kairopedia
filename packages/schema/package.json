@@ -1,0 +1,26 @@
+{
+	"name": "@kairopedia/schema",
+	"type": "module",
+	"version": "0.1.0",
+	"description": "Zod schemas and JSON Schemas for Kairopedia Kairosoft game data",
+	"license": "MIT",
+	"exports": {
+		".": "./src/index.ts"
+	},
+	"scripts": {
+		"generate": "node src/generate.ts",
+		"typecheck": "tsc --noEmit",
+		"lint": "eslint"
+	},
+	"dependencies": {
+		"zod": "catalog:validation"
+	},
+	"devDependencies": {
+		"@types/node": "catalog:devtool",
+		"@withxat/eslint-config": "catalog:devtool",
+		"@withxat/tsconfig": "catalog:devtool",
+		"eslint": "catalog:devtool",
+		"jiti": "catalog:devtool",
+		"typescript": "catalog:devtool"
+	}
+}

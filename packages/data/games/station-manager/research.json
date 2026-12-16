@@ -1,0 +1,3628 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "station-manager",
+	"type": "research",
+	"label": "研究与周边投资",
+	"columns": {
+		"need": {
+			"label": "出现条件"
+		},
+		"target": {
+			"label": "解锁对象"
+		},
+		"count": {
+			"label": "数量"
+		},
+		"cost": {
+			"label": "费用"
+		},
+		"duration": {
+			"label": "时间"
+		},
+		"bonus": {
+			"label": "周边收益"
+		},
+		"prerequisite": {
+			"label": "前置设施或路线的获取方式"
+		},
+		"researcher": {
+			"label": "新增顾客对应的研究员"
+		}
+	},
+	"items": [
+		{
+			"id": "research-s0",
+			"names": {
+				"zh-Hans": "开发中庭",
+				"zh-Hant": "開發中庭",
+				"ja": "吹き抜け開発",
+				"en": "Atrium Unlock"
+			},
+			"category": "设施",
+			"stats": {
+				"need": "已增加地面层以上的楼层",
+				"target": "中庭",
+				"count": "1",
+				"cost": "资金 50",
+				"duration": "24小时"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 1 行（编号 0）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 chip_model.txt 第 80 行（编号 51）"
+		},
+		{
+			"id": "research-s1",
+			"names": {
+				"zh-Hans": "增加楼梯数量",
+				"zh-Hant": "增加樓梯數量",
+				"ja": "階段 数を追加",
+				"en": "Stairway Limit Increase"
+			},
+			"category": "设施",
+			"stats": {
+				"need": "已增加2个以上楼层",
+				"target": "楼梯",
+				"count": "2",
+				"cost": "资金 15",
+				"duration": "24小时"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 2 行（编号 1）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 chip_model.txt 第 82 行（编号 13）"
+		},
+		{
+			"id": "research-s2",
+			"names": {
+				"zh-Hans": "开发自动扶梯",
+				"zh-Hant": "開發電動手扶梯",
+				"ja": "エスカレータ開発",
+				"en": "Escalator Unlock"
+			},
+			"category": "设施",
+			"stats": {
+				"need": "已增加3个以上楼层",
+				"target": "自动扶梯",
+				"count": "2",
+				"cost": "资金 135",
+				"duration": "34小时"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 3 行（编号 2）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 chip_model.txt 第 84 行（编号 305）"
+		},
+		{
+			"id": "research-s3",
+			"names": {
+				"zh-Hans": "开发电梯",
+				"zh-Hant": "開發電梯",
+				"ja": "エレベータ開発",
+				"en": "Elevator Unlock"
+			},
+			"category": "设施",
+			"stats": {
+				"need": "有顾客达到15级以上",
+				"target": "电梯",
+				"count": "2",
+				"cost": "资金 405",
+				"duration": "72小时"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 4 行（编号 3）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 chip_model.txt 第 86 行（编号 124）"
+		},
+		{
+			"id": "research-s4",
+			"names": {
+				"zh-Hans": "开发蓝色地毯",
+				"zh-Hant": "開發藍色地毯",
+				"ja": "青い絨毯開発",
+				"en": "Blue Carpet Unlock"
+			},
+			"category": "设施",
+			"stats": {
+				"target": "蓝色地毯",
+				"count": "1",
+				"cost": "资金 15",
+				"duration": "10小时"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 5 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 chip_model.txt 第 87 行"
+		},
+		{
+			"id": "research-s5",
+			"names": {
+				"zh-Hans": "开发黄色地毯",
+				"zh-Hant": "開發黃色地毯",
+				"ja": "黄色絨毯開発",
+				"en": "Yellow Carpet Unlock"
+			},
+			"category": "设施",
+			"stats": {
+				"need": "已建造1个以上的活动广场",
+				"target": "黄色地毯",
+				"count": "1",
+				"cost": "资金 30",
+				"duration": "12小时",
+				"prerequisite": "研究“开发活动广场”（研究出现条件：有15人以上居住在城镇中）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 6 行（编号 5）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 chip_model.txt 第 170 行（编号 172）、chip_model.txt 第 88 行（编号 157）、research.txt 第 86 行（编号 85）"
+		},
+		{
+			"id": "research-s6",
+			"names": {
+				"zh-Hans": "开发绿色地毯",
+				"zh-Hant": "開發綠色地毯",
+				"ja": "緑色絨毯開発",
+				"en": "Green Carpet Unlock"
+			},
+			"category": "设施",
+			"stats": {
+				"need": "已建造1个以上的电影院",
+				"target": "绿色地毯",
+				"count": "1",
+				"cost": "资金 65",
+				"duration": "14小时",
+				"prerequisite": "研究“开发电影院”（研究出现条件：有25人以上居住在城镇中）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 7 行（编号 6）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 chip_model.txt 第 171 行（编号 180）、chip_model.txt 第 89 行（编号 159）、research.txt 第 87 行（编号 86）"
+		},
+		{
+			"id": "research-s7",
+			"names": {
+				"zh-Hans": "开发橙色地毯",
+				"zh-Hant": "開發橙色地毯",
+				"ja": "オレンジ絨毯開発",
+				"en": "Orange Carpet Unlock"
+			},
+			"category": "设施",
+			"stats": {
+				"need": "已建造1个以上的温泉",
+				"target": "橙色地毯",
+				"count": "1",
+				"cost": "资金 115",
+				"duration": "16小时",
+				"prerequisite": "研究“开发温泉”（研究出现条件：已发现12位以上研究员）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 8 行（编号 7）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 chip_model.txt 第 172 行（编号 181）、chip_model.txt 第 90 行（编号 125）、research.txt 第 88 行（编号 87）"
+		},
+		{
+			"id": "research-s8",
+			"names": {
+				"zh-Hans": "开发黑色地毯",
+				"zh-Hant": "開發黑色地毯",
+				"ja": "黒い絨毯開発",
+				"en": "Black Carpet Unlock"
+			},
+			"category": "设施",
+			"stats": {
+				"need": "已建造1个以上的水族馆",
+				"target": "黑色地毯",
+				"count": "1",
+				"cost": "资金 175",
+				"duration": "18小时",
+				"prerequisite": "研究“开发水族馆”（研究出现条件：有顾客达到50级以上）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 9 行（编号 8）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 chip_model.txt 第 173 行（编号 183）、chip_model.txt 第 91 行（编号 160）、research.txt 第 89 行（编号 88）"
+		},
+		{
+			"id": "research-s9",
+			"names": {
+				"zh-Hans": "增加观叶植物数量",
+				"zh-Hant": "增加觀賞植物數量",
+				"ja": "観葉植物 数を追加",
+				"en": "Decorative Plant Limit Increase"
+			},
+			"category": "设施",
+			"stats": {
+				"target": "观叶植物",
+				"count": "1",
+				"cost": "资金 5",
+				"duration": "8小时"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 10 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 chip_model.txt 第 94 行"
+		},
+		{
+			"id": "research-s10",
+			"names": {
+				"zh-Hans": "开发盆栽",
+				"zh-Hant": "開發花盆",
+				"ja": "鉢植え開発",
+				"en": "Potted Plant Unlock"
+			},
+			"category": "设施",
+			"stats": {
+				"need": "开局即可在研究中进行",
+				"target": "盆栽",
+				"count": "1",
+				"cost": "资金 5",
+				"duration": "8小时"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 11 行（编号 10）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 chip_model.txt 第 95 行（编号 151）"
+		},
+		{
+			"id": "research-s11",
+			"names": {
+				"zh-Hans": "开发花坛",
+				"zh-Hant": "開發花壇",
+				"ja": "花壇開発",
+				"en": "Flower Bed Unlock"
+			},
+			"category": "设施",
+			"stats": {
+				"need": "有4种以上列车在运行",
+				"target": "花坛",
+				"count": "1",
+				"cost": "资金 5",
+				"duration": "8小时"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 12 行（编号 11）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 chip_model.txt 第 96 行（编号 153）"
+		},
+		{
+			"id": "research-s12",
+			"names": {
+				"zh-Hans": "增加木质长椅数量",
+				"zh-Hant": "增加木質長椅數量",
+				"ja": "木製ベンチ 数を追加",
+				"en": "Wooden Bench Limit Increase"
+			},
+			"category": "设施",
+			"stats": {
+				"need": "城镇等级达到2以上",
+				"target": "木质长椅",
+				"count": "1",
+				"cost": "资金 5",
+				"duration": "8小时"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 13 行（编号 12）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 chip_model.txt 第 97 行（编号 103）"
+		},
+		{
+			"id": "research-s13",
+			"names": {
+				"zh-Hans": "开发长椅",
+				"zh-Hant": "開發長椅",
+				"ja": "ベンチ開発",
+				"en": "Bench Unlock"
+			},
+			"category": "设施",
+			"stats": {
+				"need": "拥有2个以上的列车抽奖",
+				"target": "长椅",
+				"count": "1",
+				"cost": "资金 30",
+				"duration": "8小时"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 14 行（编号 13）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 item.txt 第 9 行（编号 8）、chip_model.txt 第 98 行（编号 102）"
+		},
+		{
+			"id": "research-s14",
+			"names": {
+				"zh-Hans": "开发高级长椅",
+				"zh-Hant": "開發高級長椅",
+				"ja": "高級ベンチ開発",
+				"en": "Luxurious Bench Unlock"
+			},
+			"category": "设施",
+			"stats": {
+				"need": "城镇等级达到10以上",
+				"target": "高级长椅",
+				"count": "1",
+				"cost": "资金 70",
+				"duration": "8小时"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 15 行（编号 14）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 chip_model.txt 第 99 行（编号 141）"
+		},
+		{
+			"id": "research-s15",
+			"names": {
+				"zh-Hans": "增加电子指示牌数量",
+				"zh-Hant": "增加路線導航數量",
+				"ja": "行先案内 数を追加",
+				"en": "Destination Guide Limit Increase"
+			},
+			"category": "设施",
+			"stats": {
+				"target": "电子指示牌",
+				"count": "1",
+				"cost": "资金 5",
+				"duration": "8小时"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 16 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 chip_model.txt 第 100 行"
+		},
+		{
+			"id": "research-s16",
+			"names": {
+				"zh-Hans": "开发时刻表",
+				"zh-Hant": "開發時刻表",
+				"ja": "時刻表開発",
+				"en": "Timetable Board Unlock"
+			},
+			"category": "设施",
+			"stats": {
+				"need": "拥有5个以上的设施抽奖",
+				"target": "时刻表",
+				"count": "1",
+				"cost": "资金 5",
+				"duration": "8小时"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 17 行（编号 16）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 item.txt 第 10 行（编号 9）、chip_model.txt 第 101 行（编号 106）"
+		},
+		{
+			"id": "research-s17",
+			"names": {
+				"zh-Hans": "开发车站示意图",
+				"zh-Hant": "開發指示板",
+				"ja": "案内板開発",
+				"en": "Information Board Unlock"
+			},
+			"category": "设施",
+			"stats": {
+				"need": "拥有2个以上的设施抽奖",
+				"target": "车站示意图",
+				"count": "1",
+				"cost": "资金 10",
+				"duration": "8小时"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 18 行（编号 17）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 item.txt 第 10 行（编号 9）、chip_model.txt 第 102 行（编号 117）"
+		},
+		{
+			"id": "research-s18",
+			"names": {
+				"zh-Hans": "开发海报",
+				"zh-Hant": "開發海報",
+				"ja": "ポスター開発",
+				"en": "Poster Board Unlock"
+			},
+			"category": "设施",
+			"stats": {
+				"need": "现在是12月",
+				"target": "海报",
+				"count": "1",
+				"cost": "资金 15",
+				"duration": "10小时"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 19 行（编号 18）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 chip_model.txt 第 103 行（编号 142）"
+		},
+		{
+			"id": "research-s19",
+			"names": {
+				"zh-Hans": "开发垃圾箱",
+				"zh-Hant": "開發垃圾箱",
+				"ja": "ゴミ箱開発",
+				"en": "Trash Can Unlock"
+			},
+			"category": "设施",
+			"stats": {
+				"need": "有100人以上离开了城镇",
+				"target": "垃圾箱",
+				"count": "1",
+				"cost": "资金 5",
+				"duration": "10小时"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 20 行（编号 19）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 chip_model.txt 第 104 行（编号 107）"
+		},
+		{
+			"id": "research-s20",
+			"names": {
+				"zh-Hans": "开发饮水处",
+				"zh-Hant": "開發飲水處",
+				"ja": "水飲み場開発",
+				"en": "Drinking Fountain Unlock"
+			},
+			"category": "设施",
+			"stats": {
+				"need": "城镇等级达到6以上",
+				"target": "饮水处",
+				"count": "1",
+				"cost": "资金 10",
+				"duration": "12小时"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 21 行（编号 20）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 chip_model.txt 第 105 行（编号 156）"
+		},
+		{
+			"id": "research-s21",
+			"names": {
+				"zh-Hans": "开发扭蛋机",
+				"zh-Hant": "開發扭蛋機",
+				"ja": "カプセルトイ開発",
+				"en": "Gumball Machine Unlock"
+			},
+			"category": "设施",
+			"stats": {
+				"need": "有65人以上离开了城镇",
+				"target": "扭蛋机",
+				"count": "1",
+				"cost": "资金 15",
+				"duration": "12小时"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 22 行（编号 21）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 chip_model.txt 第 106 行（编号 196）"
+		},
+		{
+			"id": "research-s22",
+			"names": {
+				"zh-Hans": "增加公用电话数量",
+				"zh-Hant": "增加公共電話數量",
+				"ja": "公衆電話 数を追加",
+				"en": "Payphone Limit Increase"
+			},
+			"category": "设施",
+			"stats": {
+				"need": "同时在站的乘客人数达到75",
+				"target": "公用电话",
+				"count": "1",
+				"cost": "资金 10",
+				"duration": "14小时"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 23 行（编号 22）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 chip_model.txt 第 107 行（编号 155）"
+		},
+		{
+			"id": "research-s23",
+			"names": {
+				"zh-Hans": "增加自动贩卖机数量",
+				"zh-Hant": "增加自動販賣機數量",
+				"ja": "自販機 数を追加",
+				"en": "Vending Machine Limit Increase"
+			},
+			"category": "设施",
+			"stats": {
+				"need": "有750人以上离开了城镇",
+				"target": "自动贩卖机",
+				"count": "1",
+				"cost": "资金 15",
+				"duration": "14小时"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 24 行（编号 23）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 chip_model.txt 第 108 行（编号 112）"
+		},
+		{
+			"id": "research-s24",
+			"names": {
+				"zh-Hans": "开发储物柜",
+				"zh-Hant": "開發儲物櫃",
+				"ja": "ロッカー開発",
+				"en": "Locker Unit Unlock"
+			},
+			"category": "设施",
+			"stats": {
+				"need": "拥有16种以上道具",
+				"target": "储物柜",
+				"count": "1",
+				"cost": "资金 20",
+				"duration": "16小时"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 25 行（编号 24）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 chip_model.txt 第 109 行（编号 144）"
+		},
+		{
+			"id": "research-s25",
+			"names": {
+				"zh-Hans": "开发自动取款机",
+				"zh-Hant": "開發自動提款機",
+				"ja": "ATM開発",
+				"en": "ATM Unlock"
+			},
+			"category": "设施",
+			"stats": {
+				"count": "1",
+				"cost": "资金 30",
+				"duration": "16小时"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 26 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 chip_model.txt 第 110 行"
+		},
+		{
+			"id": "research-s26",
+			"names": {
+				"zh-Hans": "开发Wi-fi热点",
+				"zh-Hant": "開發Wi-fi熱點",
+				"ja": "Wi-fiスポット開発",
+				"en": "Wi-Fi Hotspot Unlock"
+			},
+			"category": "设施",
+			"stats": {
+				"need": "已有150位以上顾客造访过这座城镇",
+				"target": "Wi-fi热点",
+				"count": "1",
+				"cost": "资金 35",
+				"duration": "18小时"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 27 行（编号 26）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 chip_model.txt 第 111 行（编号 140）"
+		},
+		{
+			"id": "research-s27",
+			"names": {
+				"zh-Hans": "开发纪念印章收集点",
+				"zh-Hant": "開發紀念印章收集點",
+				"ja": "スタンプラリー開発",
+				"en": "Leaflet Stand Unlock"
+			},
+			"category": "设施",
+			"stats": {
+				"need": "已有250位以上顾客造访过这座城镇",
+				"target": "纪念印章收集点",
+				"count": "1",
+				"cost": "资金 40",
+				"duration": "18小时"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 28 行（编号 27）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 chip_model.txt 第 112 行（编号 194）"
+		},
+		{
+			"id": "research-s28",
+			"names": {
+				"zh-Hans": "开发空调",
+				"zh-Hant": "開發冷氣",
+				"ja": "エアコン開発",
+				"en": "AC Unit Unlock"
+			},
+			"category": "设施",
+			"stats": {
+				"need": "城镇等级达到18以上",
+				"target": "空调",
+				"count": "1",
+				"cost": "资金 45",
+				"duration": "20小时"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 29 行（编号 28）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 chip_model.txt 第 113 行（编号 138）"
+		},
+		{
+			"id": "research-s29",
+			"names": {
+				"zh-Hans": "开发喷泉",
+				"zh-Hant": "開發噴水",
+				"ja": "噴水開発",
+				"en": "Fountain Unlock"
+			},
+			"category": "设施",
+			"stats": {
+				"need": "有350人以上离开了城镇",
+				"target": "喷泉",
+				"count": "1",
+				"cost": "资金 65",
+				"duration": "20小时"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 30 行（编号 29）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 chip_model.txt 第 114 行（编号 121）"
+		},
+		{
+			"id": "research-s30",
+			"names": {
+				"zh-Hans": "开发开罗君",
+				"zh-Hant": "開發Kairo君",
+				"ja": "カイロくん開発",
+				"en": "Kairobot Unlock"
+			},
+			"category": "设施",
+			"stats": {
+				"need": "你在热门城镇中的排名为第1名或更高",
+				"target": "开罗君",
+				"count": "1",
+				"cost": "资金 375",
+				"duration": "22小时"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 31 行（编号 30）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 map.txt 第 7 行（编号 6）、chip_model.txt 第 115 行（编号 126）"
+		},
+		{
+			"id": "research-s31",
+			"names": {
+				"zh-Hans": "开发金铃铛",
+				"zh-Hant": "開發金鈴鐺",
+				"ja": "金の鈴開発",
+				"en": "Golden Bell Unlock"
+			},
+			"category": "设施",
+			"stats": {
+				"need": "已发现8位以上研究员",
+				"target": "金铃铛",
+				"count": "1",
+				"cost": "资金 135",
+				"duration": "22小时"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 32 行（编号 31）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 chip_model.txt 第 116 行（编号 154）"
+		},
+		{
+			"id": "research-s32",
+			"names": {
+				"zh-Hans": "开发汇合区",
+				"zh-Hant": "開發匯合處",
+				"ja": "待合せ場開発",
+				"en": "Meeting Point Unlock"
+			},
+			"category": "设施",
+			"stats": {
+				"need": "已建造1个以上的体育馆",
+				"target": "汇合区",
+				"count": "1",
+				"cost": "资金 185",
+				"duration": "24小时",
+				"prerequisite": "研究“开发体育馆”（研究出现条件：拥有100以上硬币）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 33 行（编号 32）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 chip_model.txt 第 168 行（编号 176）、chip_model.txt 第 117 行（编号 143）、research.txt 第 84 行（编号 83）"
+		},
+		{
+			"id": "research-s33",
+			"names": {
+				"zh-Hans": "开发犬像汇合区",
+				"zh-Hant": "開發犬像匯合處",
+				"ja": "犬の待合せ場開発",
+				"en": "Deluxe Meeting Point Unlock"
+			},
+			"category": "设施",
+			"stats": {
+				"need": "拥有800以上硬币",
+				"target": "犬像汇合区",
+				"count": "1",
+				"cost": "资金 225",
+				"duration": "24小时"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 34 行（编号 33）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 chip_model.txt 第 118 行（编号 127）"
+		},
+		{
+			"id": "research-s34",
+			"names": {
+				"zh-Hans": "增加小卖部数量",
+				"zh-Hant": "增加小賣部數量",
+				"ja": "売店 数を追加",
+				"en": "Kiosk Limit Increase"
+			},
+			"category": "设施",
+			"stats": {
+				"need": "现在是6月",
+				"target": "小卖部",
+				"count": "1",
+				"cost": "资金 5",
+				"duration": "26小时"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 35 行（编号 34）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 chip_model.txt 第 119 行（编号 108）"
+		},
+		{
+			"id": "research-s35",
+			"names": {
+				"zh-Hans": "开发果汁店",
+				"zh-Hant": "開發果汁店",
+				"ja": "ジュース屋開発",
+				"en": "Juice Stand Unlock"
+			},
+			"category": "设施",
+			"stats": {
+				"need": "开局即可在研究中进行",
+				"target": "果汁店",
+				"count": "1",
+				"cost": "资金 15",
+				"duration": "26小时"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 36 行（编号 35）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 chip_model.txt 第 120 行（编号 113）"
+		},
+		{
+			"id": "research-s36",
+			"names": {
+				"zh-Hans": "开发洗手间",
+				"zh-Hant": "開發洗手間",
+				"ja": "トイレ開発",
+				"en": "Restroom Unlock"
+			},
+			"category": "设施",
+			"stats": {
+				"need": "开局即可在研究中进行",
+				"target": "洗手间",
+				"count": "1",
+				"cost": "资金 10",
+				"duration": "28小时"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 37 行（编号 36）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 chip_model.txt 第 121 行（编号 114）"
+		},
+		{
+			"id": "research-s37",
+			"names": {
+				"zh-Hans": "开发候车室",
+				"zh-Hant": "開發等候室",
+				"ja": "待合室開発",
+				"en": "Waiting Area Unlock"
+			},
+			"category": "设施",
+			"stats": {
+				"need": "现在是8月",
+				"target": "候车室",
+				"count": "1",
+				"cost": "资金 15",
+				"duration": "28小时"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 38 行（编号 37）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 chip_model.txt 第 122 行（编号 120）"
+		},
+		{
+			"id": "research-s38",
+			"names": {
+				"zh-Hans": "开发特产店",
+				"zh-Hant": "特產店",
+				"ja": "みやげ屋開発",
+				"en": "Gift Shop Unlock"
+			},
+			"category": "设施",
+			"stats": {
+				"need": "拥有35以上硬币",
+				"target": "特产店",
+				"count": "1",
+				"cost": "资金 25",
+				"duration": "30小时"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 39 行（编号 38）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 chip_model.txt 第 123 行（编号 128）"
+		},
+		{
+			"id": "research-s39",
+			"names": {
+				"zh-Hans": "开发蛋糕店",
+				"zh-Hant": "開發蛋糕店",
+				"ja": "ケーキ屋開発",
+				"en": "Patisserie Unlock"
+			},
+			"category": "设施",
+			"stats": {
+				"need": "同时在站的乘客人数达到18",
+				"target": "蛋糕店",
+				"count": "1",
+				"cost": "资金 25",
+				"duration": "30小时"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 40 行（编号 39）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 chip_model.txt 第 124 行（编号 129）"
+		},
+		{
+			"id": "research-s40",
+			"names": {
+				"zh-Hans": "开发面包店",
+				"zh-Hant": "開發麵包店",
+				"ja": "パン屋開発",
+				"en": "Bakery Unlock"
+			},
+			"category": "设施",
+			"stats": {
+				"need": "同时在站的乘客人数达到8",
+				"target": "面包店",
+				"count": "1",
+				"cost": "资金 30",
+				"duration": "32小时"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 41 行（编号 40）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 chip_model.txt 第 125 行（编号 130）"
+		},
+		{
+			"id": "research-s41",
+			"names": {
+				"zh-Hans": "开发精肉铺",
+				"zh-Hant": "開發精肉鋪",
+				"ja": "精肉屋開発",
+				"en": "Butcher Unlock"
+			},
+			"category": "设施",
+			"stats": {
+				"need": "已发现4种以上顾客类型",
+				"target": "精肉铺",
+				"count": "1",
+				"cost": "资金 35",
+				"duration": "32小时"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 42 行（编号 41）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 chip_model.txt 第 126 行（编号 132）"
+		},
+		{
+			"id": "research-s42",
+			"names": {
+				"zh-Hans": "开发蔬菜店",
+				"zh-Hant": "開發蔬菜店",
+				"ja": "八百屋開発",
+				"en": "Produce Stand Unlock"
+			},
+			"category": "设施",
+			"stats": {
+				"target": "蔬菜店",
+				"count": "1",
+				"cost": "资金 20",
+				"duration": "34小时"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 43 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 chip_model.txt 第 127 行"
+		},
+		{
+			"id": "research-s43",
+			"names": {
+				"zh-Hans": "开发便当店",
+				"zh-Hant": "開發便當店",
+				"ja": "弁当屋開発",
+				"en": "Sandwich Shop Unlock"
+			},
+			"category": "设施",
+			"stats": {
+				"need": "拥有10种以上道具",
+				"target": "便当店",
+				"count": "1",
+				"cost": "资金 35",
+				"duration": "34小时"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 44 行（编号 43）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 chip_model.txt 第 128 行（编号 149）"
+		},
+		{
+			"id": "research-s44",
+			"names": {
+				"zh-Hans": "开发海鲜市场",
+				"zh-Hant": "開發海鮮市場",
+				"ja": "魚市場開発",
+				"en": "Fish Market Unlock"
+			},
+			"category": "设施",
+			"stats": {
+				"need": "有25人以上离开了城镇",
+				"target": "海鲜市场",
+				"count": "1",
+				"cost": "资金 55",
+				"duration": "36小时"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 45 行（编号 44）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 chip_model.txt 第 129 行（编号 150）"
+		},
+		{
+			"id": "research-s45",
+			"names": {
+				"zh-Hans": "开发钥匙店",
+				"zh-Hant": "開發鑰匙店",
+				"ja": "カギ屋開発",
+				"en": "Key Cutting Kiosk Unlock"
+			},
+			"category": "设施",
+			"stats": {
+				"need": "已建造4个以上设施",
+				"target": "钥匙店",
+				"count": "1",
+				"cost": "资金 45",
+				"duration": "36小时"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 46 行（编号 45）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 chip_model.txt 第 130 行（编号 161）"
+		},
+		{
+			"id": "research-s46",
+			"names": {
+				"zh-Hans": "开发花店",
+				"zh-Hant": "開發花店",
+				"ja": "花屋開発",
+				"en": "Florist Unlock"
+			},
+			"category": "设施",
+			"stats": {
+				"need": "同时在站的乘客人数达到12",
+				"target": "花店",
+				"count": "1",
+				"cost": "资金 60",
+				"duration": "38小时"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 47 行（编号 46）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 chip_model.txt 第 131 行（编号 167）"
+		},
+		{
+			"id": "research-s47",
+			"names": {
+				"zh-Hans": "开发杂货店",
+				"zh-Hant": "開發雜貨店",
+				"ja": "雑貨屋開発",
+				"en": "General Store Unlock"
+			},
+			"category": "设施",
+			"stats": {
+				"need": "已增设2个以上区域",
+				"target": "杂货店",
+				"count": "1",
+				"cost": "资金 80",
+				"duration": "38小时"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 48 行（编号 47）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 chip_model.txt 第 132 行（编号 168）"
+		},
+		{
+			"id": "research-s48",
+			"names": {
+				"zh-Hans": "开发熟食店",
+				"zh-Hant": "開發熟食店",
+				"ja": "惣菜屋開発",
+				"en": "Deli Counter Unlock"
+			},
+			"category": "设施",
+			"stats": {
+				"need": "有5人以上居住在城镇中",
+				"target": "熟食店",
+				"count": "1",
+				"cost": "资金 100",
+				"duration": "40小时"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 49 行（编号 48）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 chip_model.txt 第 133 行（编号 171）"
+		},
+		{
+			"id": "research-s49",
+			"names": {
+				"zh-Hans": "开发立餐荞麦面店",
+				"zh-Hant": "開發立食蕎麥麵店",
+				"ja": "立食いそば開発",
+				"en": "Taco Stand Unlock"
+			},
+			"category": "设施",
+			"stats": {
+				"need": "同时在站的乘客人数达到24",
+				"target": "立餐荞麦面店",
+				"count": "1",
+				"cost": "资金 50",
+				"duration": "40小时"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 50 行（编号 49）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 chip_model.txt 第 134 行（编号 173）"
+		},
+		{
+			"id": "research-s50",
+			"names": {
+				"zh-Hans": "开发咖喱店",
+				"zh-Hant": "開發咖哩店",
+				"ja": "カレー屋開発",
+				"en": "Pizza Parlor Unlock"
+			},
+			"category": "设施",
+			"stats": {
+				"need": "已发现12个以上设施",
+				"target": "咖喱店",
+				"count": "1",
+				"cost": "资金 70",
+				"duration": "42小时"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 51 行（编号 50）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 chip_model.txt 第 135 行（编号 191）"
+		},
+		{
+			"id": "research-s51",
+			"names": {
+				"zh-Hans": "开发迷你咖啡店",
+				"zh-Hant": "開發迷你咖啡店",
+				"ja": "ミニカフェ開発",
+				"en": "Café Unlock"
+			},
+			"category": "设施",
+			"stats": {
+				"need": "已增设4个以上月台",
+				"target": "迷你咖啡店",
+				"count": "1",
+				"cost": "资金 85",
+				"duration": "42小时"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 52 行（编号 51）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 chip_model.txt 第 136 行（编号 192）"
+		},
+		{
+			"id": "research-s52",
+			"names": {
+				"zh-Hans": "开发拉面店",
+				"zh-Hant": "開發拉麵店",
+				"ja": "ラーメン屋開発",
+				"en": "Noodle Bar Unlock"
+			},
+			"category": "设施",
+			"stats": {
+				"need": "已有80位以上顾客造访过这座城镇",
+				"target": "拉面店",
+				"count": "1",
+				"cost": "资金 90",
+				"duration": "44小时"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 53 行（编号 52）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 chip_model.txt 第 137 行（编号 193）"
+		},
+		{
+			"id": "research-s53",
+			"names": {
+				"zh-Hans": "开发立餐寿司店",
+				"zh-Hant": "開發立食壽司店",
+				"ja": "立食い寿司開発",
+				"en": "Sushi-Go-Round Unlock"
+			},
+			"category": "设施",
+			"stats": {
+				"need": "同时在站的乘客人数达到100",
+				"target": "立餐寿司店",
+				"count": "1",
+				"cost": "资金 110",
+				"duration": "44小时"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 54 行（编号 53）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 chip_model.txt 第 138 行（编号 162）"
+		},
+		{
+			"id": "research-s54",
+			"names": {
+				"zh-Hans": "开发服装店",
+				"zh-Hant": "開發服裝店",
+				"ja": "服屋開発",
+				"en": "Clothes Store Unlock"
+			},
+			"category": "设施",
+			"stats": {
+				"need": "已增设8个以上区域",
+				"target": "服装店",
+				"count": "1",
+				"cost": "资金 95",
+				"duration": "46小时"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 55 行（编号 54）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 chip_model.txt 第 139 行（编号 134）"
+		},
+		{
+			"id": "research-s55",
+			"names": {
+				"zh-Hans": "开发鞋店",
+				"zh-Hant": "開發鞋店",
+				"ja": "靴屋開発",
+				"en": "Shoe Store Unlock"
+			},
+			"category": "设施",
+			"stats": {
+				"need": "已扩建车站10次以上",
+				"target": "鞋店",
+				"count": "1",
+				"cost": "资金 105",
+				"duration": "46小时"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 56 行（编号 55）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 chip_model.txt 第 140 行（编号 169）"
+		},
+		{
+			"id": "research-s56",
+			"names": {
+				"zh-Hans": "开发理发店",
+				"zh-Hant": "開發理髮店",
+				"ja": "理髪店開発",
+				"en": "Hair Salon Unlock"
+			},
+			"category": "设施",
+			"stats": {
+				"need": "有顾客达到3级以上",
+				"target": "理发店",
+				"count": "1",
+				"cost": "资金 110",
+				"duration": "48小时"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 57 行（编号 56）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 chip_model.txt 第 141 行（编号 170）"
+		},
+		{
+			"id": "research-s57",
+			"names": {
+				"zh-Hans": "开发游戏中心",
+				"zh-Hant": "開發遊戲中心",
+				"ja": "ゲーセン開発",
+				"en": "Video Game Arcade Unlock"
+			},
+			"category": "设施",
+			"stats": {
+				"need": "拥有5个以上的列车抽奖",
+				"target": "游戏中心",
+				"count": "1",
+				"cost": "资金 125",
+				"duration": "48小时"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 58 行（编号 57）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 item.txt 第 9 行（编号 8）、chip_model.txt 第 142 行（编号 163）"
+		},
+		{
+			"id": "research-s58",
+			"names": {
+				"zh-Hans": "开发迷你便利店",
+				"zh-Hant": "開發迷你便利商店",
+				"ja": "ミニコンビニ開発",
+				"en": "Convenience Store Unlock"
+			},
+			"category": "设施",
+			"stats": {
+				"need": "已增设2个以上月台",
+				"target": "迷你便利店",
+				"count": "1",
+				"cost": "资金 105",
+				"duration": "50小时"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 59 行（编号 58）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 chip_model.txt 第 143 行（编号 131）"
+		},
+		{
+			"id": "research-s59",
+			"names": {
+				"zh-Hans": "开发旅行社",
+				"zh-Hant": "開發旅遊代理店",
+				"ja": "旅行代理店開発",
+				"en": "Travel Agency Unlock"
+			},
+			"category": "设施",
+			"stats": {
+				"need": "已增加3个以上楼层区域",
+				"target": "旅行社",
+				"count": "1",
+				"cost": "资金 140",
+				"duration": "50小时"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 60 行（编号 59）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 chip_model.txt 第 144 行（编号 164）"
+		},
+		{
+			"id": "research-s60",
+			"names": {
+				"zh-Hans": "开发彩票店",
+				"zh-Hant": "開發彩券店",
+				"ja": "宝くじ開発",
+				"en": "Lottery Stand Unlock"
+			},
+			"category": "设施",
+			"stats": {
+				"need": "已增设4个以上区域",
+				"target": "彩票店",
+				"count": "1",
+				"cost": "资金 155",
+				"duration": "52小时"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 61 行（编号 60）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 chip_model.txt 第 145 行（编号 136）"
+		},
+		{
+			"id": "research-s61",
+			"names": {
+				"zh-Hans": "开发珠宝店",
+				"zh-Hant": "開發珠寶店",
+				"ja": "宝飾店開発",
+				"en": "Jewelry Store Unlock"
+			},
+			"category": "设施",
+			"stats": {
+				"need": "同时在站的乘客人数达到150",
+				"target": "珠宝店",
+				"count": "1",
+				"cost": "资金 170",
+				"duration": "52小时"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 62 行（编号 61）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 chip_model.txt 第 146 行（编号 137）"
+		},
+		{
+			"id": "research-s62",
+			"names": {
+				"zh-Hans": "开发物产展",
+				"zh-Hant": "開發土產展",
+				"ja": "物産展開発",
+				"en": "Free Samples Counter Unlock"
+			},
+			"category": "设施",
+			"stats": {
+				"need": "有顾客达到15级以上",
+				"target": "物产展",
+				"count": "1",
+				"cost": "资金 155",
+				"duration": "54小时"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 63 行（编号 62）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 chip_model.txt 第 147 行（编号 135）"
+		},
+		{
+			"id": "research-s63",
+			"names": {
+				"zh-Hans": "开发银行",
+				"zh-Hant": "開發銀行",
+				"ja": "銀行開発",
+				"en": "Bank Unlock"
+			},
+			"category": "设施",
+			"stats": {
+				"need": "已建造65个以上设施",
+				"target": "银行",
+				"count": "1",
+				"cost": "资金 185",
+				"duration": "54小时"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 64 行（编号 63）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 chip_model.txt 第 148 行（编号 166）"
+		},
+		{
+			"id": "research-s64",
+			"names": {
+				"zh-Hans": "开发服务台",
+				"zh-Hant": "開發服務台",
+				"ja": "案内所開発",
+				"en": "Information Kiosk Unlock"
+			},
+			"category": "设施",
+			"stats": {
+				"need": "同时在站的乘客人数达到50",
+				"target": "服务台",
+				"count": "1",
+				"cost": "资金 115",
+				"duration": "56小时"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 65 行（编号 64）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 chip_model.txt 第 149 行（编号 165）"
+		},
+		{
+			"id": "research-s65",
+			"names": {
+				"zh-Hans": "开发水缸",
+				"zh-Hant": "開發水箱",
+				"ja": "水槽開発",
+				"en": "Fish Tank Unlock"
+			},
+			"category": "设施",
+			"stats": {
+				"need": "城镇等级达到20以上",
+				"target": "水缸",
+				"count": "1",
+				"cost": "资金 135",
+				"duration": "56小时"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 66 行（编号 65）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 chip_model.txt 第 150 行（编号 195）"
+		},
+		{
+			"id": "research-s66",
+			"names": {
+				"zh-Hans": "开发大型喷泉",
+				"zh-Hant": "開發大型噴水池",
+				"ja": "大きな噴水開発",
+				"en": "Large Fountain Unlock"
+			},
+			"category": "设施",
+			"stats": {
+				"need": "有40人以上居住在城镇中",
+				"target": "大型喷泉",
+				"count": "1",
+				"cost": "资金 155",
+				"duration": "58小时"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 67 行（编号 66）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 chip_model.txt 第 151 行（编号 122）"
+		},
+		{
+			"id": "research-s67",
+			"names": {
+				"zh-Hans": "开发商务宾馆",
+				"zh-Hant": "開發商務旅館",
+				"ja": "ビジネスホテル開発",
+				"en": "Business Hotel Unlock"
+			},
+			"category": "设施",
+			"stats": {
+				"need": "城镇等级达到28以上",
+				"target": "商务宾馆",
+				"count": "1",
+				"cost": "资金 235",
+				"duration": "58小时"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 68 行（编号 67）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 chip_model.txt 第 152 行（编号 115）"
+		},
+		{
+			"id": "research-s68",
+			"names": {
+				"zh-Hans": "开发贵宾室",
+				"zh-Hant": "開發貴賓室",
+				"ja": "VIPルーム開発",
+				"en": "VIP Lounge Unlock"
+			},
+			"category": "设施",
+			"stats": {
+				"need": "已建造1个以上的水缸",
+				"target": "贵宾室",
+				"count": "1",
+				"cost": "资金 215",
+				"duration": "60小时",
+				"prerequisite": "研究“开发水缸”（研究出现条件：城镇等级达到20以上）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 69 行（编号 68）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 chip_model.txt 第 150 行（编号 195）、chip_model.txt 第 153 行（编号 174）、research.txt 第 66 行（编号 65）"
+		},
+		{
+			"id": "research-s69",
+			"names": {
+				"zh-Hans": "开发站务员办公室",
+				"zh-Hant": "開發站務員休息室",
+				"ja": "駅員室開発",
+				"en": "Station Office Unlock"
+			},
+			"category": "设施",
+			"stats": {
+				"need": "有顾客达到25级以上",
+				"target": "站务员办公室",
+				"count": "1",
+				"cost": "资金 105",
+				"duration": "60小时"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 70 行（编号 69）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 chip_model.txt 第 154 行（编号 118）"
+		},
+		{
+			"id": "research-s70",
+			"names": {
+				"zh-Hans": "开发失物招领处",
+				"zh-Hant": "開發失物招領處",
+				"ja": "忘れ物預り所開発",
+				"en": "Lost and Found Unlock"
+			},
+			"category": "设施",
+			"stats": {
+				"need": "城镇等级达到24以上",
+				"target": "失物招领处",
+				"count": "1",
+				"cost": "资金 120",
+				"duration": "62小时"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 71 行（编号 70）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 chip_model.txt 第 155 行（编号 148）"
+		},
+		{
+			"id": "research-s71",
+			"names": {
+				"zh-Hans": "开发清洁间",
+				"zh-Hant": "開發清潔間",
+				"ja": "清掃室開発",
+				"en": "Cleaning Closet Unlock"
+			},
+			"category": "设施",
+			"stats": {
+				"need": "已建造1个以上的服务台",
+				"target": "清洁间",
+				"count": "1",
+				"cost": "资金 75",
+				"duration": "62小时",
+				"prerequisite": "研究“开发服务台”（研究出现条件：同时在站的乘客人数达到50）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 72 行（编号 71）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 chip_model.txt 第 149 行（编号 165）、chip_model.txt 第 156 行（编号 184）、research.txt 第 65 行（编号 64）"
+		},
+		{
+			"id": "research-s72",
+			"names": {
+				"zh-Hans": "开发售票窗口",
+				"zh-Hant": "開發售票窗口",
+				"ja": "切符の窓口開発",
+				"en": "Ticket Window Unlock"
+			},
+			"category": "设施",
+			"stats": {
+				"need": "有7,500人以上离开了城镇",
+				"target": "售票窗口",
+				"count": "1",
+				"cost": "资金 215",
+				"duration": "64小时"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 73 行（编号 72）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 chip_model.txt 第 157 行（编号 152）"
+		},
+		{
+			"id": "research-s73",
+			"names": {
+				"zh-Hans": "开发仓库",
+				"zh-Hant": "開發倉庫",
+				"ja": "倉庫開発",
+				"en": "Storeroom Unlock"
+			},
+			"category": "设施",
+			"stats": {
+				"need": "总资产达到80,000以上",
+				"target": "仓库",
+				"count": "1",
+				"cost": "资金 95",
+				"duration": "64小时"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 74 行（编号 73）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 chip_model.txt 第 158 行（编号 190）"
+		},
+		{
+			"id": "research-s74",
+			"names": {
+				"zh-Hans": "开发通讯室",
+				"zh-Hant": "開發通訊室",
+				"ja": "通信室開発",
+				"en": "Control Room Unlock"
+			},
+			"category": "设施",
+			"stats": {
+				"need": "你在努力都市中的排名为第1名或更高",
+				"target": "通讯室",
+				"count": "1",
+				"cost": "资金 140",
+				"duration": "66小时"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 75 行（编号 74）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 map.txt 第 5 行（编号 4）、chip_model.txt 第 159 行（编号 188）"
+		},
+		{
+			"id": "research-s75",
+			"names": {
+				"zh-Hans": "开发安保室",
+				"zh-Hant": "開發保安室",
+				"ja": "セキュリティルーム開発",
+				"en": "Security Office Unlock"
+			},
+			"category": "设施",
+			"stats": {
+				"need": "拥有900以上点数",
+				"target": "安保室",
+				"count": "1",
+				"cost": "资金 180",
+				"duration": "66小时"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 76 行（编号 75）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 chip_model.txt 第 160 行（编号 177）"
+		},
+		{
+			"id": "research-s76",
+			"names": {
+				"zh-Hans": "开发快餐店",
+				"zh-Hant": "開發快餐店",
+				"ja": "ファーストフード開発",
+				"en": "Fast Food Joint Unlock"
+			},
+			"category": "设施",
+			"stats": {
+				"need": "拥有35以上点数",
+				"target": "快餐店",
+				"count": "1",
+				"cost": "资金 90",
+				"duration": "66小时"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 77 行（编号 76）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 chip_model.txt 第 161 行（编号 101）"
+		},
+		{
+			"id": "research-s77",
+			"names": {
+				"zh-Hans": "开发书店",
+				"zh-Hant": "開發書店",
+				"ja": "本屋開発",
+				"en": "Book Store Unlock"
+			},
+			"category": "设施",
+			"stats": {
+				"need": "已发现2位以上研究员",
+				"target": "书店",
+				"count": "1",
+				"cost": "资金 120",
+				"duration": "68小时"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 78 行（编号 77）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 chip_model.txt 第 162 行（编号 123）"
+		},
+		{
+			"id": "research-s78",
+			"names": {
+				"zh-Hans": "开发餐厅",
+				"zh-Hant": "開發餐廳",
+				"ja": "レストラン開発",
+				"en": "Restaurant Unlock"
+			},
+			"category": "设施",
+			"stats": {
+				"need": "已增加1个以上楼层区域",
+				"target": "餐厅",
+				"count": "1",
+				"cost": "资金 150",
+				"duration": "68小时"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 79 行（编号 78）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 chip_model.txt 第 163 行（编号 116）"
+		},
+		{
+			"id": "research-s79",
+			"names": {
+				"zh-Hans": "开发美食广场",
+				"zh-Hant": "開發美食廣場",
+				"ja": "フードコート開発",
+				"en": "Food Court Unlock"
+			},
+			"category": "设施",
+			"stats": {
+				"need": "已扩建车站4次以上",
+				"target": "美食广场",
+				"count": "1",
+				"cost": "资金 180",
+				"duration": "70小时"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 80 行（编号 79）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 chip_model.txt 第 164 行（编号 198）"
+		},
+		{
+			"id": "research-s80",
+			"names": {
+				"zh-Hans": "开发超级市场",
+				"zh-Hant": "開發超級市場",
+				"ja": "スーパーマーケット開発",
+				"en": "Supermarket Unlock"
+			},
+			"category": "设施",
+			"stats": {
+				"need": "现在是第3年或之后",
+				"target": "超级市场",
+				"count": "1",
+				"cost": "资金 185",
+				"duration": "70小时"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 81 行（编号 80）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 chip_model.txt 第 165 行（编号 178）"
+		},
+		{
+			"id": "research-s81",
+			"names": {
+				"zh-Hans": "开发补习班",
+				"zh-Hant": "開發補習班",
+				"ja": "学習塾開発",
+				"en": "Language School Unlock"
+			},
+			"category": "设施",
+			"stats": {
+				"need": "有8人以上居住在城镇中",
+				"target": "补习班",
+				"count": "1",
+				"cost": "资金 245",
+				"duration": "72小时"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 82 行（编号 81）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 chip_model.txt 第 166 行（编号 186）"
+		},
+		{
+			"id": "research-s82",
+			"names": {
+				"zh-Hans": "开发托儿所",
+				"zh-Hant": "開發托兒所",
+				"ja": "託児所開発",
+				"en": "Creche Unlock"
+			},
+			"category": "设施",
+			"stats": {
+				"need": "已增设6个以上区域",
+				"target": "托儿所",
+				"count": "1",
+				"cost": "资金 275",
+				"duration": "72小时"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 83 行（编号 82）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 chip_model.txt 第 167 行（编号 187）"
+		},
+		{
+			"id": "research-s83",
+			"names": {
+				"zh-Hans": "开发体育馆",
+				"zh-Hant": "開發健身房",
+				"ja": "ジム開発",
+				"en": "Gym Unlock"
+			},
+			"category": "设施",
+			"stats": {
+				"need": "拥有100以上硬币",
+				"target": "体育馆",
+				"count": "1",
+				"cost": "资金 300",
+				"duration": "72小时"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 84 行（编号 83）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 chip_model.txt 第 168 行（编号 176）"
+		},
+		{
+			"id": "research-s84",
+			"names": {
+				"zh-Hans": "开发立体模型",
+				"zh-Hant": "開發立體模型",
+				"ja": "ジオラマ開発",
+				"en": "Diorama Unlock"
+			},
+			"category": "设施",
+			"stats": {
+				"need": "已扩建车站7次以上",
+				"target": "透视墙",
+				"count": "1",
+				"cost": "资金 235",
+				"duration": "72小时"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 85 行（编号 84）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 chip_model.txt 第 169 行（编号 175）"
+		},
+		{
+			"id": "research-s85",
+			"names": {
+				"zh-Hans": "开发活动广场",
+				"zh-Hant": "開發活動廣場",
+				"ja": "イベント広場開発",
+				"en": "Events Plaza Unlock"
+			},
+			"category": "设施",
+			"stats": {
+				"need": "有15人以上居住在城镇中",
+				"target": "活动广场",
+				"count": "1",
+				"cost": "资金 270",
+				"duration": "72小时"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 86 行（编号 85）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 chip_model.txt 第 170 行（编号 172）"
+		},
+		{
+			"id": "research-s86",
+			"names": {
+				"zh-Hans": "开发电影院",
+				"zh-Hant": "開發電影院",
+				"ja": "映画館開発",
+				"en": "Cinema Unlock"
+			},
+			"category": "设施",
+			"stats": {
+				"need": "有25人以上居住在城镇中",
+				"target": "电影院",
+				"count": "1",
+				"cost": "资金 290",
+				"duration": "72小时"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 87 行（编号 86）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 chip_model.txt 第 171 行（编号 180）"
+		},
+		{
+			"id": "research-s87",
+			"names": {
+				"zh-Hans": "开发温泉",
+				"zh-Hant": "開發溫泉",
+				"ja": "温泉開発",
+				"en": "Hot Spring Unlock"
+			},
+			"category": "设施",
+			"stats": {
+				"need": "已发现12位以上研究员",
+				"target": "温泉",
+				"count": "1",
+				"cost": "资金 355",
+				"duration": "72小时"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 88 行（编号 87）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 chip_model.txt 第 172 行（编号 181）"
+		},
+		{
+			"id": "research-s88",
+			"names": {
+				"zh-Hans": "开发水族馆",
+				"zh-Hant": "開發水族館",
+				"ja": "水族館開発",
+				"en": "Aquarium Unlock"
+			},
+			"category": "设施",
+			"stats": {
+				"need": "有顾客达到50级以上",
+				"target": "水族馆",
+				"count": "1",
+				"cost": "资金 400",
+				"duration": "72小时"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 89 行（编号 88）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 chip_model.txt 第 173 行（编号 183）"
+		},
+		{
+			"id": "research-s89",
+			"names": {
+				"zh-Hans": "开发电器城",
+				"zh-Hant": "開發家電量販店",
+				"ja": "家電量販店開発",
+				"en": "Electronics Store Unlock"
+			},
+			"category": "设施",
+			"stats": {
+				"target": "电器城",
+				"count": "1",
+				"cost": "资金 425",
+				"duration": "72小时"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 90 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 chip_model.txt 第 174 行"
+		},
+		{
+			"id": "research-s90",
+			"names": {
+				"zh-Hans": "开发迷你游乐园",
+				"zh-Hant": "開發迷你遊樂園",
+				"ja": "ミニ遊園地開発",
+				"en": "Mini Amusement Park Unlock"
+			},
+			"category": "设施",
+			"stats": {
+				"need": "拥有250以上硬币",
+				"target": "迷你游乐园",
+				"count": "1",
+				"cost": "资金 510",
+				"duration": "72小时"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 91 行（编号 90）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 chip_model.txt 第 175 行（编号 179）"
+		},
+		{
+			"id": "research-s91",
+			"names": {
+				"zh-Hans": "开发套房",
+				"zh-Hant": "開發套房",
+				"ja": "スイートルーム開発",
+				"en": "Luxury Suite Unlock"
+			},
+			"category": "设施",
+			"stats": {
+				"need": "已建造1个以上的托儿所",
+				"target": "套房",
+				"count": "1",
+				"cost": "资金 495",
+				"duration": "72小时",
+				"prerequisite": "研究“开发托儿所”（研究出现条件：已增设6个以上区域）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 92 行（编号 91）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 chip_model.txt 第 167 行（编号 187）、chip_model.txt 第 176 行（编号 197）、research.txt 第 83 行（编号 82）"
+		},
+		{
+			"id": "research-s92",
+			"names": {
+				"zh-Hans": "开发宽敞的站务员办公室",
+				"zh-Hant": "開發寬敞的站務員休息室",
+				"ja": "広い駅員室開発",
+				"en": "Deluxe Station Office Unlock"
+			},
+			"category": "设施",
+			"stats": {
+				"need": "已发现30个以上设施",
+				"target": "宽敞的站务员办公室",
+				"count": "1",
+				"cost": "资金 545",
+				"duration": "72小时"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 93 行（编号 92）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 chip_model.txt 第 177 行（编号 182）"
+		},
+		{
+			"id": "research-s93",
+			"names": {
+				"zh-Hans": "开发发电间",
+				"zh-Hant": "開發發電站",
+				"ja": "発電所開発",
+				"en": "Power Station Unlock"
+			},
+			"category": "设施",
+			"stats": {
+				"need": "已发现75种以上顾客类型",
+				"target": "发电间",
+				"count": "1",
+				"cost": "资金 415",
+				"duration": "72小时"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 94 行（编号 93）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 chip_model.txt 第 178 行（编号 189）"
+		},
+		{
+			"id": "research-s94",
+			"names": {
+				"zh-Hans": "开发储物间",
+				"zh-Hant": "開發儲藏間",
+				"ja": "資材置き場開発",
+				"en": "Storage Yard Unlock"
+			},
+			"category": "设施",
+			"stats": {
+				"need": "已建造1个以上的体育馆",
+				"target": "储物间",
+				"count": "1",
+				"cost": "资金 420",
+				"duration": "72小时",
+				"prerequisite": "研究“开发体育馆”（研究出现条件：拥有100以上硬币）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 95 行（编号 94）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 chip_model.txt 第 168 行（编号 176）、chip_model.txt 第 179 行（编号 185）、research.txt 第 84 行（编号 83）"
+		},
+		{
+			"id": "research-s95",
+			"names": {
+				"zh-Hans": "增加老式列车数量",
+				"zh-Hant": "老式列車 數量追加",
+				"ja": "旧式車両 数を追加",
+				"en": "Old-Fashioned Train Limit Increase"
+			},
+			"category": "列车",
+			"stats": {
+				"count": "1",
+				"cost": "资金 5",
+				"duration": "8小时"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 96 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "research-s96",
+			"names": {
+				"zh-Hans": "开发老式地铁",
+				"zh-Hant": "老式地鐵 開發",
+				"ja": "旧式地下車両 開発",
+				"en": "Old-Fashioned Metro Train Unlock"
+			},
+			"category": "列车",
+			"stats": {
+				"need": "开局即可在研究中进行",
+				"target": "老式地铁",
+				"count": "1",
+				"cost": "资金 5",
+				"duration": "8小时"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 97 行（编号 96）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 car_model.txt 第 2 行（编号 1）"
+		},
+		{
+			"id": "research-s97",
+			"names": {
+				"zh-Hans": "增加红白列车数量",
+				"zh-Hant": "增加紅白列車數量",
+				"ja": "赤白車両 数を追加",
+				"en": "Red and White Train Limit Increase"
+			},
+			"category": "列车",
+			"stats": {
+				"count": "1",
+				"cost": "资金 5",
+				"duration": "10小时"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 98 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "research-s98",
+			"names": {
+				"zh-Hans": "增加橙色列车数量",
+				"zh-Hant": "增加橙色列車數量",
+				"ja": "オレンジ車両 数を追加",
+				"en": "Orange Train Limit Increase"
+			},
+			"category": "列车",
+			"stats": {
+				"count": "1",
+				"cost": "资金 10",
+				"duration": "10小时"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 99 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "research-s99",
+			"names": {
+				"zh-Hans": "开发黄色列车",
+				"zh-Hant": "開發黃色列車",
+				"ja": "イエロー車両 開発",
+				"en": "Yellow Train Unlock"
+			},
+			"category": "列车",
+			"stats": {
+				"need": "开局即可在研究中进行",
+				"target": "黄色列车",
+				"count": "1",
+				"cost": "资金 5",
+				"duration": "14小时"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 100 行（编号 99）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 car_model.txt 第 5 行（编号 4）"
+		},
+		{
+			"id": "research-s100",
+			"names": {
+				"zh-Hans": "开发蓝白列车",
+				"zh-Hant": "開發藍白列車",
+				"ja": "青白車両 開発",
+				"en": "Blue and White Train Unlock"
+			},
+			"category": "列车",
+			"stats": {
+				"need": "已发现7种以上顾客类型",
+				"target": "蓝白列车",
+				"count": "1",
+				"cost": "资金 15",
+				"duration": "20小时"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 101 行（编号 100）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 car_model.txt 第 6 行（编号 5）"
+		},
+		{
+			"id": "research-s101",
+			"names": {
+				"zh-Hans": "开发淡蓝列车",
+				"zh-Hant": "開發淡蘭列車",
+				"ja": "水色車両 開発",
+				"en": "Pale Blue Train Unlock"
+			},
+			"category": "列车",
+			"stats": {
+				"need": "有顾客达到5级以上",
+				"target": "淡蓝列车",
+				"count": "1",
+				"cost": "资金 20",
+				"duration": "30小时"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 102 行（编号 101）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 car_model.txt 第 7 行（编号 6）"
+		},
+		{
+			"id": "research-s102",
+			"names": {
+				"zh-Hans": "开发米色列车",
+				"zh-Hant": "開發米色列車",
+				"ja": "クリーム色車両 開発",
+				"en": "Cream Train Unlock"
+			},
+			"category": "列车",
+			"stats": {
+				"need": "已建造20个以上设施",
+				"target": "米色列车",
+				"count": "1",
+				"cost": "资金 30",
+				"duration": "40小时"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 103 行（编号 102）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 car_model.txt 第 8 行（编号 7）"
+		},
+		{
+			"id": "research-s103",
+			"names": {
+				"zh-Hans": "开发绿色列车",
+				"zh-Hant": "開發綠色列車",
+				"ja": "緑車両 開発",
+				"en": "Green Train Unlock"
+			},
+			"category": "列车",
+			"stats": {
+				"need": "总资产达到600以上",
+				"target": "绿色列车",
+				"count": "1",
+				"cost": "资金 50",
+				"duration": "50小时"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 104 行（编号 103）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 car_model.txt 第 9 行（编号 8）"
+		},
+		{
+			"id": "research-s104",
+			"names": {
+				"zh-Hans": "开发翠绿列车",
+				"zh-Hant": "開發翠綠列車",
+				"ja": "エメラルド車両 開発",
+				"en": "Emerald Train Unlock"
+			},
+			"category": "列车",
+			"stats": {
+				"need": "已扩建车站10次以上",
+				"target": "翠绿列车",
+				"count": "1",
+				"cost": "资金 60",
+				"duration": "60小时"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 105 行（编号 104）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 car_model.txt 第 10 行（编号 9）"
+		},
+		{
+			"id": "research-s105",
+			"names": {
+				"zh-Hans": "开发蓝条列车",
+				"zh-Hant": "開發藍帶列車",
+				"ja": "青帯車両 開発",
+				"en": "Blue Striped Train Unlock"
+			},
+			"category": "列车",
+			"stats": {
+				"need": "开局即可在研究中进行",
+				"target": "蓝条列车",
+				"count": "1",
+				"cost": "资金 35",
+				"duration": "70小时"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 106 行（编号 105）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 car_model.txt 第 11 行（编号 10）"
+		},
+		{
+			"id": "research-s106",
+			"names": {
+				"zh-Hans": "开发深绿条列车",
+				"zh-Hant": "開發深綠帶列車",
+				"ja": "深緑帯車両 開発",
+				"en": "Dark Green Striped Train Unlock"
+			},
+			"category": "列车",
+			"stats": {
+				"need": "已有35位以上顾客造访过这座城镇",
+				"target": "深绿条列车",
+				"count": "1",
+				"cost": "资金 50",
+				"duration": "72小时"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 107 行（编号 106）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 car_model.txt 第 12 行（编号 11）"
+		},
+		{
+			"id": "research-s107",
+			"names": {
+				"zh-Hans": "开发绿条列车",
+				"zh-Hant": "開發綠帶列車",
+				"ja": "緑帯車両 開発",
+				"en": "Green Striped Train Unlock"
+			},
+			"category": "列车",
+			"stats": {
+				"need": "已有50位以上顾客造访过这座城镇",
+				"target": "绿条列车",
+				"count": "1",
+				"cost": "资金 60",
+				"duration": "72小时"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 108 行（编号 107）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 car_model.txt 第 13 行（编号 12）"
+		},
+		{
+			"id": "research-s108",
+			"names": {
+				"zh-Hans": "开发黄条列车",
+				"zh-Hant": "開發黃帶列車",
+				"ja": "黄帯車両 開発",
+				"en": "Yellow Striped Train Unlock"
+			},
+			"category": "列车",
+			"stats": {
+				"need": "同时在站的乘客人数达到30",
+				"target": "黄条列车",
+				"count": "1",
+				"cost": "资金 75",
+				"duration": "72小时"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 109 行（编号 108）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 car_model.txt 第 14 行（编号 13）"
+		},
+		{
+			"id": "research-s109",
+			"names": {
+				"zh-Hans": "开发橙条列车",
+				"zh-Hant": "開發橙帶列車",
+				"ja": "橙帯車両 開発",
+				"en": "Orange Striped Train Unlock"
+			},
+			"category": "列车",
+			"stats": {
+				"need": "已发现4位以上研究员",
+				"target": "橙条列车",
+				"count": "1",
+				"cost": "资金 90",
+				"duration": "72小时"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 110 行（编号 109）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 car_model.txt 第 15 行（编号 14）"
+		},
+		{
+			"id": "research-s110",
+			"names": {
+				"zh-Hans": "开发红条列车",
+				"zh-Hant": "開發紅帶列車",
+				"ja": "赤帯車両 開発",
+				"en": "Red Striped Train Unlock"
+			},
+			"category": "列车",
+			"stats": {
+				"need": "有500人以上离开了城镇",
+				"target": "红条列车",
+				"count": "1",
+				"cost": "资金 110",
+				"duration": "72小时"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 111 行（编号 110）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 car_model.txt 第 16 行（编号 15）"
+		},
+		{
+			"id": "research-s111",
+			"names": {
+				"zh-Hans": "开发橙绿条列车",
+				"zh-Hant": "開發橙綠帶列車",
+				"ja": "橙緑帯車両 開発",
+				"en": "Orange and Green Train Unlock"
+			},
+			"category": "列车",
+			"stats": {
+				"need": "总资产达到1,000以上",
+				"target": "橙绿条列车",
+				"count": "1",
+				"cost": "资金 100",
+				"duration": "72小时"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 112 行（编号 111）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 car_model.txt 第 17 行（编号 16）"
+		},
+		{
+			"id": "research-s112",
+			"names": {
+				"zh-Hans": "开发黄蓝条列车",
+				"zh-Hant": "開發黃藍帶列車",
+				"ja": "黄青帯車両 開発",
+				"en": "Yellow and Blue Train Unlock"
+			},
+			"category": "列车",
+			"stats": {
+				"need": "已发现15个以上设施",
+				"target": "黄蓝条列车",
+				"count": "1",
+				"cost": "资金 130",
+				"duration": "72小时"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 113 行（编号 112）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 car_model.txt 第 18 行（编号 17）"
+		},
+		{
+			"id": "research-s113",
+			"names": {
+				"zh-Hans": "开发特快列车",
+				"zh-Hant": "開發火車",
+				"ja": "急行車両 開発",
+				"en": "Express Train Unlock"
+			},
+			"category": "列车",
+			"stats": {
+				"need": "已建造1个以上的书店",
+				"target": "特快列车",
+				"count": "1",
+				"cost": "资金 155",
+				"duration": "72小时",
+				"prerequisite": "研究“开发书店”（研究出现条件：已发现2位以上研究员）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 114 行（编号 113）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 chip_model.txt 第 162 行（编号 123）、car_model.txt 第 19 行（编号 18）、research.txt 第 78 行（编号 77）"
+		},
+		{
+			"id": "research-s114",
+			"names": {
+				"zh-Hans": "开发蓝色特快列车",
+				"zh-Hant": "開發藍色火車",
+				"ja": "青急行車両 開発",
+				"en": "Blue Express Train Unlock"
+			},
+			"category": "列车",
+			"stats": {
+				"count": "1",
+				"cost": "资金 185",
+				"duration": "72小时"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 115 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "research-s115",
+			"names": {
+				"zh-Hans": "开发红色特快列车",
+				"zh-Hant": "開發紅色火車",
+				"ja": "赤急行車両 開発",
+				"en": "Red Express Train Unlock"
+			},
+			"category": "列车",
+			"stats": {
+				"need": "已建造40个以上设施",
+				"target": "红色特快列车",
+				"count": "1",
+				"cost": "资金 215",
+				"duration": "72小时"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 116 行（编号 115）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 car_model.txt 第 21 行（编号 20）"
+		},
+		{
+			"id": "research-s116",
+			"names": {
+				"zh-Hans": "开发绿色特快列车",
+				"zh-Hant": "開發綠色火車",
+				"ja": "緑急行車両 開発",
+				"en": "Green Express Train Unlock"
+			},
+			"category": "列车",
+			"stats": {
+				"need": "已发现24个以上设施",
+				"target": "绿色特快列车",
+				"count": "1",
+				"cost": "资金 250",
+				"duration": "72小时"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 117 行（编号 116）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 car_model.txt 第 22 行（编号 21）"
+		},
+		{
+			"id": "research-s117",
+			"names": {
+				"zh-Hans": "开发快车",
+				"zh-Hant": "開發普通快車",
+				"ja": "準急車両 開発",
+				"en": "Semi-Express Train Unlock"
+			},
+			"category": "列车",
+			"stats": {
+				"need": "有顾客达到30级以上",
+				"target": "快车",
+				"count": "1",
+				"cost": "资金 195",
+				"duration": "72小时"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 118 行（编号 117）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 car_model.txt 第 23 行（编号 22）"
+		},
+		{
+			"id": "research-s118",
+			"names": {
+				"zh-Hans": "开发红色快车",
+				"zh-Hant": "開發紅色快車",
+				"ja": "赤準急車両 開発",
+				"en": "Red Semi-Express Train Unlock"
+			},
+			"category": "列车",
+			"stats": {
+				"need": "已建造1个以上的美食广场",
+				"target": "红色快车",
+				"count": "1",
+				"cost": "资金 230",
+				"duration": "72小时",
+				"prerequisite": "研究“开发美食广场”（研究出现条件：已扩建车站4次以上）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 119 行（编号 118）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 chip_model.txt 第 164 行（编号 198）、car_model.txt 第 24 行（编号 23）、research.txt 第 80 行（编号 79）"
+		},
+		{
+			"id": "research-s119",
+			"names": {
+				"zh-Hans": "开发绿色快车",
+				"zh-Hant": "開發綠色快車",
+				"ja": "緑準急車両 開発",
+				"en": "Green Semi-Express Train Unlock"
+			},
+			"category": "列车",
+			"stats": {
+				"need": "拥有300以上点数",
+				"target": "绿色快车",
+				"count": "1",
+				"cost": "资金 265",
+				"duration": "72小时"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 120 行（编号 119）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 car_model.txt 第 25 行（编号 24）"
+		},
+		{
+			"id": "research-s120",
+			"names": {
+				"zh-Hans": "开发银色快车",
+				"zh-Hant": "開發銀色快車",
+				"ja": "銀準急車両 開発",
+				"en": "Silver Semi-Express Train Unlock"
+			},
+			"category": "列车",
+			"stats": {
+				"need": "已建造1个以上的超级市场",
+				"target": "银色快车",
+				"count": "1",
+				"cost": "资金 305",
+				"duration": "72小时",
+				"prerequisite": "研究“开发超级市场”（研究出现条件：现在是第3年或之后）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 121 行（编号 120）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 chip_model.txt 第 165 行（编号 178）、car_model.txt 第 26 行（编号 25）、research.txt 第 81 行（编号 80）"
+		},
+		{
+			"id": "research-s121",
+			"names": {
+				"zh-Hans": "开发地铁",
+				"zh-Hant": "開發地鐵",
+				"ja": "地下鉄車両 開発",
+				"en": "Metro Train Unlock"
+			},
+			"category": "列车",
+			"stats": {
+				"need": "城镇等级达到15以上",
+				"target": "地铁",
+				"count": "1",
+				"cost": "资金 175",
+				"duration": "72小时"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 122 行（编号 121）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 car_model.txt 第 27 行（编号 26）"
+		},
+		{
+			"id": "research-s122",
+			"names": {
+				"zh-Hans": "开发绿色地铁",
+				"zh-Hant": "開發綠色地鐵",
+				"ja": "緑地下鉄車両 開発",
+				"en": "Green Metro Train Unlock"
+			},
+			"category": "列车",
+			"stats": {
+				"need": "已建造1个以上的餐厅",
+				"target": "绿色地铁",
+				"count": "1",
+				"cost": "资金 215",
+				"duration": "72小时",
+				"prerequisite": "研究“开发餐厅”（研究出现条件：已增加1个以上楼层区域）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 123 行（编号 122）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 chip_model.txt 第 163 行（编号 116）、car_model.txt 第 28 行（编号 27）、research.txt 第 79 行（编号 78）"
+		},
+		{
+			"id": "research-s123",
+			"names": {
+				"zh-Hans": "开发红色地铁",
+				"zh-Hant": "開發紅色地鐵",
+				"ja": "赤地下鉄車両 開発",
+				"en": "Red Metro Train Unlock"
+			},
+			"category": "列车",
+			"stats": {
+				"need": "有2,500人以上离开了城镇",
+				"target": "红色地铁",
+				"count": "1",
+				"cost": "资金 255",
+				"duration": "72小时"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 124 行（编号 123）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 car_model.txt 第 29 行（编号 28）"
+		},
+		{
+			"id": "research-s124",
+			"names": {
+				"zh-Hans": "开发新干线",
+				"zh-Hant": "開發新幹線",
+				"ja": "新幹線車両 開発",
+				"en": "Bullet Train Unlock"
+			},
+			"category": "列车",
+			"stats": {
+				"need": "有56人以上居住在城镇中",
+				"target": "新干线",
+				"count": "1",
+				"cost": "资金 540",
+				"duration": "72小时"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 125 行（编号 124）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 car_model.txt 第 30 行（编号 29）"
+		},
+		{
+			"id": "research-s125",
+			"names": {
+				"zh-Hans": "开发绿色新干线",
+				"zh-Hant": "開發綠色新幹線",
+				"ja": "緑新幹線車両 開発",
+				"en": "Green Bullet Train Unlock"
+			},
+			"category": "列车",
+			"stats": {
+				"need": "城镇等级达到30以上",
+				"target": "绿色新干线",
+				"count": "1",
+				"cost": "资金 605",
+				"duration": "72小时"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 126 行（编号 125）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 car_model.txt 第 31 行（编号 30）"
+		},
+		{
+			"id": "research-s126",
+			"names": {
+				"zh-Hans": "开发特快高铁",
+				"zh-Hant": "開發特快高鐵",
+				"ja": "超特急車両 開発",
+				"en": "Super Express Train Unlock"
+			},
+			"category": "列车",
+			"stats": {
+				"need": "有15,000人以上离开了城镇",
+				"target": "特快高铁",
+				"count": "1",
+				"cost": "资金 825",
+				"duration": "72小时"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 127 行（编号 126）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 car_model.txt 第 32 行（编号 31）"
+		},
+		{
+			"id": "research-s127",
+			"names": {
+				"zh-Hans": "开发红色特快高铁",
+				"zh-Hant": "開發紅色特快高鐵",
+				"ja": "赤超特急車両 開発",
+				"en": "Red Super Express Train Unlock"
+			},
+			"category": "列车",
+			"stats": {
+				"need": "城镇等级达到35以上",
+				"target": "红色特快高铁",
+				"count": "1",
+				"cost": "资金 895",
+				"duration": "72小时"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 128 行（编号 127）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 car_model.txt 第 33 行（编号 32）"
+		},
+		{
+			"id": "research-s128",
+			"names": {
+				"zh-Hans": "开发绿色特快高铁",
+				"zh-Hant": "開發綠色特快高鐵",
+				"ja": "緑超特急車両 開発",
+				"en": "Green Super Express Train Unlock"
+			},
+			"category": "列车",
+			"stats": {
+				"need": "已发现50位以上研究员",
+				"target": "绿色特快高铁",
+				"count": "1",
+				"cost": "资金 970",
+				"duration": "72小时"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 129 行（编号 128）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 car_model.txt 第 34 行（编号 33）"
+		},
+		{
+			"id": "research-s129",
+			"names": {
+				"zh-Hans": "开发蓝猫观光列车",
+				"zh-Hant": "開發藍貓觀光車",
+				"ja": "青観光車両 開発",
+				"en": "Blue Cat Train Unlock"
+			},
+			"category": "列车",
+			"stats": {
+				"need": "你在希望之星城中的排名为第1名或更高",
+				"target": "蓝猫观光列车",
+				"count": "1",
+				"cost": "资金 500",
+				"duration": "72小时"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 130 行（编号 129）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 map.txt 第 1 行（编号 0）、car_model.txt 第 35 行（编号 34）"
+		},
+		{
+			"id": "research-s130",
+			"names": {
+				"zh-Hans": "开发红猫列车",
+				"zh-Hant": "開發紅貓列車",
+				"ja": "レッドキャットレイン 開発",
+				"en": "Red Cat Train Unlock"
+			},
+			"category": "列车",
+			"stats": {
+				"need": "你在消灾城中的排名为第1名或更高",
+				"target": "红猫列车",
+				"count": "1",
+				"cost": "资金 565",
+				"duration": "72小时"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 131 行（编号 130）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 map.txt 第 8 行（编号 7）、car_model.txt 第 36 行（编号 35）"
+		},
+		{
+			"id": "research-s131",
+			"names": {
+				"zh-Hans": "开发三色猫列车",
+				"zh-Hant": "開發三色貓列車",
+				"ja": "三毛猫車両 開発",
+				"en": "Calico Cat Train Unlock"
+			},
+			"category": "列车",
+			"stats": {
+				"need": "你在西草原地区中的排名为第1名或更高",
+				"target": "三色猫列车",
+				"count": "1",
+				"cost": "资金 635",
+				"duration": "72小时"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 132 行（编号 131）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 map.txt 第 3 行（编号 2）、car_model.txt 第 37 行（编号 36）"
+		},
+		{
+			"id": "research-s132",
+			"names": {
+				"zh-Hans": "开发蓝色蒸汽火车",
+				"zh-Hant": "開發藍色蒸汽列車",
+				"ja": "青蒸気車両 開発",
+				"en": "Blue Steam Train Unlock"
+			},
+			"category": "列车",
+			"stats": {
+				"need": "你在明朗城中的排名为第1名或更高",
+				"target": "蓝色蒸汽火车",
+				"count": "1",
+				"cost": "资金 765",
+				"duration": "72小时"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 133 行（编号 132）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 map.txt 第 2 行（编号 1）、car_model.txt 第 38 行（编号 37）"
+		},
+		{
+			"id": "research-s133",
+			"names": {
+				"zh-Hans": "开发绿色蒸汽火车",
+				"zh-Hant": "開發綠色蒸汽列車",
+				"ja": "緑蒸気車両 開発",
+				"en": "Green Steam Train Unlock"
+			},
+			"category": "列车",
+			"stats": {
+				"need": "拥有800以上硬币",
+				"target": "绿色蒸汽火车",
+				"count": "1",
+				"cost": "资金 845",
+				"duration": "72小时"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 134 行（编号 133）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 car_model.txt 第 39 行（编号 38）"
+		},
+		{
+			"id": "research-s134",
+			"names": {
+				"zh-Hans": "开发K型蒸汽火车",
+				"zh-Hant": "開發K蒸汽列車",
+				"ja": "K蒸気車両 開発",
+				"en": "Express Steam Train Unlock"
+			},
+			"category": "列车",
+			"stats": {
+				"need": "你在中心城中的排名为第1名或更高",
+				"target": "K型蒸汽火车",
+				"count": "1",
+				"cost": "资金 920",
+				"duration": "72小时"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 135 行（编号 134）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 map.txt 第 4 行（编号 3）、car_model.txt 第 40 行（编号 39）"
+		},
+		{
+			"id": "research-s135",
+			"names": {
+				"zh-Hans": "开发蒸汽开罗君",
+				"zh-Hant": "開發SL Kairo君",
+				"ja": "SLカイロくん 開発",
+				"en": "Steam Kairobot Unlock"
+			},
+			"category": "列车",
+			"stats": {
+				"need": "你在热门城镇中的排名为第1名或更高",
+				"target": "蒸汽开罗君",
+				"count": "1",
+				"cost": "资金 1,005",
+				"duration": "72小时"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 136 行（编号 135）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 map.txt 第 7 行（编号 6）、car_model.txt 第 41 行（编号 40）"
+		},
+		{
+			"id": "research-s136",
+			"names": {
+				"zh-Hans": "投资公园",
+				"zh-Hant": "公園的投資",
+				"ja": "公園への投資",
+				"en": "Parks Investment"
+			},
+			"category": "周边",
+			"stats": {
+				"need": "开局即可在研究中进行",
+				"count": "1",
+				"cost": "硬币 490",
+				"duration": "20小时",
+				"bonus": "财产+5 、路线点数+5 、人口+70 、新顾客婴儿车妈妈",
+				"researcher": "清汤郭"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 137 行（编号 136）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 character.txt 第 67 行（编号 66）、character.txt 第 165 行（编号 164）"
+		},
+		{
+			"id": "research-s137",
+			"names": {
+				"zh-Hans": "投资无障碍设施",
+				"zh-Hant": "無障礙設施的投資",
+				"ja": "バリアフリーへの投資",
+				"en": "Accessibility Investment"
+			},
+			"category": "周边",
+			"stats": {
+				"need": "有15种以上列车在运行",
+				"count": "1",
+				"cost": "硬币 1,010",
+				"duration": "22小时",
+				"bonus": "财产+16 、路线点数+5 、人口+140 、新顾客坐轮椅的人",
+				"researcher": "戴西虎"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 138 行（编号 137）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 character.txt 第 68 行（编号 67）、character.txt 第 166 行（编号 165）"
+		},
+		{
+			"id": "research-s138",
+			"names": {
+				"zh-Hans": "投资医院",
+				"zh-Hant": "醫院的投資",
+				"ja": "病院への投資",
+				"en": "Healthcare Investment"
+			},
+			"category": "周边",
+			"stats": {
+				"need": "拥有50以上硬币",
+				"count": "1",
+				"cost": "硬币 680",
+				"duration": "24小时",
+				"bonus": "财产+23 、路线点数+5 、人口+180 、新顾客伤病人士",
+				"researcher": "阿克凶·哈克凶"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 139 行（编号 138）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 character.txt 第 69 行（编号 68）、character.txt 第 167 行（编号 166）"
+		},
+		{
+			"id": "research-s139",
+			"names": {
+				"zh-Hans": "投资大巴公司",
+				"zh-Hant": "客運公司的投資",
+				"ja": "バス会社への投資",
+				"en": "Tourism Investment"
+			},
+			"category": "周边",
+			"stats": {
+				"count": "1",
+				"cost": "硬币 600",
+				"duration": "26小时"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 140 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "research-s140",
+			"names": {
+				"zh-Hans": "投资消防站",
+				"zh-Hant": "消防隊的投資",
+				"ja": "消防署への投資",
+				"en": "Fire Station Investment"
+			},
+			"category": "周边",
+			"stats": {
+				"need": "开局即可在研究中进行",
+				"count": "1",
+				"cost": "硬币 280",
+				"duration": "28小时",
+				"bonus": "财产+3 、路线点数+5 、人口+80 、新顾客消防员",
+				"researcher": "鑫六弟"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 141 行（编号 140）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 character.txt 第 71 行（编号 70）、character.txt 第 169 行（编号 168）"
+		},
+		{
+			"id": "research-s141",
+			"names": {
+				"zh-Hans": "投资市场",
+				"zh-Hant": "市場的投資",
+				"ja": "市場への投資",
+				"en": "Market Investment"
+			},
+			"category": "周边",
+			"stats": {
+				"need": "开局即可在研究中进行",
+				"count": "1",
+				"cost": "硬币 470",
+				"duration": "30小时",
+				"bonus": "财产+7 、路线点数+5 、人口+120 、新顾客三流调查员",
+				"researcher": "马大哥"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 142 行（编号 141）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 character.txt 第 72 行（编号 71）、character.txt 第 170 行（编号 169）"
+		},
+		{
+			"id": "research-s142",
+			"names": {
+				"zh-Hans": "投资文化馆",
+				"zh-Hant": "文化館的投資",
+				"ja": "公民館への投資",
+				"en": "Community Investment"
+			},
+			"category": "周边",
+			"stats": {
+				"need": "有10种以上列车在运行",
+				"count": "1",
+				"cost": "硬币 570",
+				"duration": "32小时",
+				"bonus": "财产+10 、路线点数+5 、人口+160 、新顾客一流调查员",
+				"researcher": "普鲁斯助"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 143 行（编号 142）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 character.txt 第 73 行（编号 72）、character.txt 第 171 行（编号 170）"
+		},
+		{
+			"id": "research-s143",
+			"names": {
+				"zh-Hans": "投资报社",
+				"zh-Hant": "報社的投資",
+				"ja": "新聞社への投資",
+				"en": "News Investment"
+			},
+			"category": "周边",
+			"stats": {
+				"need": "总资产达到300以上",
+				"count": "1",
+				"cost": "硬币 750",
+				"duration": "34小时",
+				"bonus": "财产+12 、路线点数+5 、人口+180 、新顾客新闻记者",
+				"researcher": "陆备忘"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 144 行（编号 143）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 character.txt 第 74 行（编号 73）、character.txt 第 172 行（编号 171）"
+		},
+		{
+			"id": "research-s144",
+			"names": {
+				"zh-Hans": "投资照相馆",
+				"zh-Hant": "照相館的投資",
+				"ja": "カメラ屋への投資",
+				"en": "Camera Investment"
+			},
+			"category": "周边",
+			"stats": {
+				"need": "拥有50以上点数",
+				"count": "1",
+				"cost": "硬币 1,030",
+				"duration": "36小时",
+				"bonus": "财产+23 、路线点数+15 、人口+270"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 145 行（编号 144）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "research-s145",
+			"names": {
+				"zh-Hans": "投资道路",
+				"zh-Hant": "道路的投資",
+				"ja": "道路への投資",
+				"en": "Infrastructure Investment"
+			},
+			"category": "周边",
+			"stats": {
+				"need": "有顾客达到10级以上",
+				"count": "1",
+				"cost": "硬币 1,560",
+				"duration": "38小时",
+				"bonus": "财产+30 、路线点数+5 、人口+320 、新顾客摄影师",
+				"researcher": "龟仙鹤"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 146 行（编号 145）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 character.txt 第 76 行（编号 75）、character.txt 第 174 行（编号 173）"
+		},
+		{
+			"id": "research-s146",
+			"names": {
+				"zh-Hans": "投资剧院",
+				"zh-Hant": "劇場的投資",
+				"ja": "劇場への投資",
+				"en": "Theater Investment"
+			},
+			"category": "周边",
+			"stats": {
+				"need": "拥有100以上点数",
+				"count": "1",
+				"cost": "硬币 2,570",
+				"duration": "40小时",
+				"bonus": "财产+53 、路线点数+5 、人口+450 、新顾客司仪",
+				"researcher": "田茂仁"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 147 行（编号 146）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 character.txt 第 77 行（编号 76）、character.txt 第 175 行（编号 174）"
+		},
+		{
+			"id": "research-s147",
+			"names": {
+				"zh-Hans": "投资摄影棚",
+				"zh-Hant": "攝影棚的投資",
+				"ja": "撮影所への投資",
+				"en": "Film Studio Investment"
+			},
+			"category": "周边",
+			"stats": {
+				"need": "有1,000人以上离开了城镇",
+				"count": "1",
+				"cost": "硬币 3,800",
+				"duration": "42小时",
+				"bonus": "财产+68 、路线点数+5 、人口+540 、新顾客导演",
+				"researcher": "斯皮尔巴耿"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 148 行（编号 147）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 character.txt 第 78 行（编号 77）、character.txt 第 176 行（编号 175）"
+		},
+		{
+			"id": "research-s148",
+			"names": {
+				"zh-Hans": "投资垃圾处理厂",
+				"zh-Hant": "垃圾處理廠的投資",
+				"ja": "ゴミ処理場への投資",
+				"en": "Garbage Disposal Investment"
+			},
+			"category": "周边",
+			"stats": {
+				"need": "总资产达到5,000以上",
+				"count": "1",
+				"cost": "硬币 1,840",
+				"duration": "44小时",
+				"bonus": "财产+75 、路线点数+5 、人口+600 、新顾客清洁工",
+				"researcher": "曹扫除"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 149 行（编号 148）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 character.txt 第 79 行（编号 78）、character.txt 第 177 行（编号 176）"
+		},
+		{
+			"id": "research-s149",
+			"names": {
+				"zh-Hans": "投资住宅",
+				"zh-Hant": "住宅的投資",
+				"ja": "住宅への投資",
+				"en": "Residential Investment"
+			},
+			"category": "周边",
+			"stats": {
+				"need": "已建造1个以上的银行",
+				"count": "1",
+				"cost": "硬币 2,580",
+				"duration": "46小时",
+				"bonus": "财产+83 、路线点数+5 、人口+650 、新顾客兼职",
+				"prerequisite": "研究“开发银行”（研究出现条件：已建造65个以上设施）",
+				"researcher": "晴皓"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 150 行（编号 149）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 chip_model.txt 第 148 行（编号 166）、character.txt 第 80 行（编号 79）、character.txt 第 178 行（编号 177）、research.txt 第 64 行（编号 63）"
+		},
+		{
+			"id": "research-s150",
+			"names": {
+				"zh-Hans": "投资公寓",
+				"zh-Hant": "公寓的投資",
+				"ja": "アパートへの投資",
+				"en": "Condo Investment"
+			},
+			"category": "周边",
+			"stats": {
+				"need": "总资产达到2,000以上",
+				"count": "1",
+				"cost": "硬币 2,220",
+				"duration": "48小时",
+				"bonus": "财产+49 、路线点数+5 、人口+520 、新顾客销售员",
+				"researcher": "金东网"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 151 行（编号 150）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 character.txt 第 81 行（编号 80）、character.txt 第 179 行（编号 178）"
+		},
+		{
+			"id": "research-s151",
+			"names": {
+				"zh-Hans": "投资火箭发射场",
+				"zh-Hant": "火箭發射場的投資",
+				"ja": "ロケット発射場への投資",
+				"en": "Space Exploration Investment"
+			},
+			"category": "周边",
+			"stats": {
+				"need": "有顾客达到20级以上",
+				"count": "1",
+				"cost": "硬币 3,120",
+				"duration": "50小时",
+				"bonus": "财产+54 、路线点数+15 、人口+570"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 152 行（编号 151）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "research-s152",
+			"names": {
+				"zh-Hans": "投资墓地",
+				"zh-Hant": "墓地的投資",
+				"ja": "墓地への投資",
+				"en": "Grave Investment"
+			},
+			"category": "周边",
+			"stats": {
+				"need": "总资产达到3,500以上",
+				"count": "1",
+				"cost": "硬币 4,950",
+				"duration": "52小时",
+				"bonus": "财产+60 、路线点数+5 、人口+630 、新顾客幽灵",
+				"researcher": "山田恨"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 153 行（编号 152）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 character.txt 第 83 行（编号 82）、character.txt 第 181 行（编号 180）"
+		},
+		{
+			"id": "research-s153",
+			"names": {
+				"zh-Hans": "投资王国",
+				"zh-Hant": "王國的投資",
+				"ja": "王国への投資",
+				"en": "Kingdom Investment"
+			},
+			"category": "周边",
+			"stats": {
+				"count": "1",
+				"cost": "硬币 5,120",
+				"duration": "54小时"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 154 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "research-s154",
+			"names": {
+				"zh-Hans": "投资斗技场",
+				"zh-Hant": "格鬥場的投資",
+				"ja": "格闘技場への投資",
+				"en": "Martial Arts Investment"
+			},
+			"category": "周边",
+			"stats": {
+				"need": "已发现45种以上顾客类型",
+				"count": "1",
+				"cost": "硬币 5,940",
+				"duration": "56小时",
+				"bonus": "财产+87 、路线点数+5 、人口+820 、新顾客摔跤手",
+				"researcher": "七色摔跤手"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 155 行（编号 154）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 character.txt 第 85 行（编号 84）、character.txt 第 183 行（编号 182）"
+		},
+		{
+			"id": "research-s155",
+			"names": {
+				"zh-Hans": "投资秘密基地",
+				"zh-Hant": "秘密基地的投資",
+				"ja": "秘密基地への投資",
+				"en": "Evil Investment"
+			},
+			"category": "周边",
+			"stats": {
+				"need": "已发现40个以上设施",
+				"count": "1",
+				"cost": "硬币 6,850",
+				"duration": "58小时",
+				"bonus": "财产+93 、路线点数+15 、人口+880"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 156 行（编号 155）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "research-s156",
+			"names": {
+				"zh-Hans": "投资酒馆",
+				"zh-Hant": "酒吧的投資",
+				"ja": "酒場への投資",
+				"en": "Dairy Investment"
+			},
+			"category": "周边",
+			"stats": {
+				"need": "有5,000人以上离开了城镇",
+				"count": "1",
+				"cost": "硬币 7,480",
+				"duration": "60小时",
+				"bonus": "财产+92 、路线点数+5 、人口+900 、新顾客勇者",
+				"researcher": "勇士透"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 157 行（编号 156）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 character.txt 第 87 行（编号 86）、character.txt 第 185 行（编号 184）"
+		},
+		{
+			"id": "research-s157",
+			"names": {
+				"zh-Hans": "投资机器人工厂",
+				"zh-Hant": "機器人工廠的投資",
+				"ja": "ロボット工場への投資",
+				"en": "Robotics Investment"
+			},
+			"category": "周边",
+			"stats": {
+				"need": "拥有500以上点数",
+				"count": "1",
+				"cost": "硬币 8,880",
+				"duration": "62小时",
+				"bonus": "财产+109 、路线点数+5 、人口+1,010 、新顾客搭乘型机器人",
+				"researcher": "健壮慕斯里"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 158 行（编号 157）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 character.txt 第 88 行（编号 87）、character.txt 第 186 行（编号 185）"
+		},
+		{
+			"id": "research-s158",
+			"names": {
+				"zh-Hans": "投资游戏店",
+				"zh-Hant": "遊戲店的投資",
+				"ja": "ゲーム屋への投資",
+				"en": "Gaming Investment"
+			},
+			"category": "周边",
+			"stats": {
+				"need": "你在希望之星城中的排名为第1名或更高",
+				"count": "1",
+				"cost": "硬币 9,810",
+				"duration": "64小时",
+				"bonus": "财产+114 、路线点数+15 、人口+1,070"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 159 行（编号 158）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 map.txt 第 1 行（编号 0）"
+		},
+		{
+			"id": "research-s159",
+			"names": {
+				"zh-Hans": "投资阿南商会",
+				"zh-Hant": "阿南商會的投資",
+				"ja": "パンプキン商会への投資",
+				"en": "Pumpkin Investment"
+			},
+			"category": "周边",
+			"stats": {
+				"need": "有10,000人以上离开了城镇",
+				"count": "1",
+				"cost": "硬币 11,090",
+				"duration": "66小时",
+				"bonus": "财产+117 、路线点数+5 、人口+1,120 、新顾客经商人士",
+				"researcher": "阿·南"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 160 行（编号 159）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 character.txt 第 90 行（编号 89）、character.txt 第 188 行（编号 187）"
+		},
+		{
+			"id": "research-s160",
+			"names": {
+				"zh-Hans": "投资主干道",
+				"zh-Hant": "主要幹道的投資",
+				"ja": "幹線道路への投資",
+				"en": "Rail Link Investment"
+			},
+			"category": "周边",
+			"stats": {
+				"need": "已扩建车站35次以上",
+				"count": "1",
+				"cost": "硬币 11,920",
+				"duration": "68小时",
+				"bonus": "财产+111 、路线点数+5 、人口+1,120 、新顾客施工工人",
+				"researcher": "仲通"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 161 行（编号 160）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 character.txt 第 91 行（编号 90）、character.txt 第 189 行（编号 188）"
+		},
+		{
+			"id": "research-s161",
+			"names": {
+				"zh-Hans": "投资车辆段",
+				"zh-Hant": "列車基地的投資",
+				"ja": "車両基地への投資",
+				"en": "Rail Yard Investment"
+			},
+			"category": "周边",
+			"stats": {
+				"count": "1",
+				"cost": "硬币 13,140",
+				"duration": "70小时"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 162 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "research-s162",
+			"names": {
+				"zh-Hans": "投资职工宿舍",
+				"zh-Hant": "員工宿舍的投資",
+				"ja": "社宅への投資",
+				"en": "Housing Investment"
+			},
+			"category": "周边",
+			"stats": {
+				"need": "已建造1个以上的大型喷泉",
+				"count": "1",
+				"cost": "硬币 14,720",
+				"duration": "72小时",
+				"bonus": "财产+120 、路线点数+15 、人口+1,240",
+				"prerequisite": "研究“开发大型喷泉”（研究出现条件：有40人以上居住在城镇中）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 163 行（编号 162）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 chip_model.txt 第 151 行（编号 122）、research.txt 第 67 行（编号 66）"
+		},
+		{
+			"id": "research-s163",
+			"names": {
+				"zh-Hans": "投资水坝",
+				"zh-Hant": "水壩的投資",
+				"ja": "ダムへの投資",
+				"en": "Dam Investment"
+			},
+			"category": "周边",
+			"stats": {
+				"need": "总资产达到40,000以上",
+				"count": "1",
+				"cost": "硬币 17,490",
+				"duration": "72小时",
+				"bonus": "财产+126 、路线点数+5 、人口+1,300 、新顾客小鸭",
+				"researcher": "恬小鸭"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 164 行（编号 163）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 character.txt 第 94 行（编号 93）、character.txt 第 192 行（编号 191）"
+		},
+		{
+			"id": "research-s164",
+			"names": {
+				"zh-Hans": "投资世界遗产",
+				"zh-Hant": "世界遺產的投資",
+				"ja": "世界遺産への投資",
+				"en": "Heritage Investment"
+			},
+			"category": "周边",
+			"stats": {
+				"need": "已发现50个以上设施",
+				"count": "1",
+				"cost": "硬币 20,250",
+				"duration": "72小时",
+				"bonus": "财产+131 、路线点数+15 、人口+1,360"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 165 行（编号 164）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "research-s165",
+			"names": {
+				"zh-Hans": "投资养猪场",
+				"zh-Hant": "養豬場的投資",
+				"ja": "養豚場への投資",
+				"en": "Livestock Investment"
+			},
+			"category": "周边",
+			"stats": {
+				"need": "已发现45个以上设施",
+				"count": "1",
+				"cost": "硬币 21,560",
+				"duration": "72小时",
+				"bonus": "财产+118 、路线点数+5 、人口+1,330 、新顾客小猪",
+				"researcher": "猪二郎"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 166 行（编号 165）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 character.txt 第 96 行（编号 95）、character.txt 第 194 行（编号 193）"
+		},
+		{
+			"id": "research-s166",
+			"names": {
+				"zh-Hans": "投资宠物店",
+				"zh-Hant": "寵物店的投資",
+				"ja": "ペットショップへの投資",
+				"en": "Pet Investment"
+			},
+			"category": "周边",
+			"stats": {
+				"need": "总资产达到10,000以上",
+				"count": "1",
+				"cost": "硬币 11,710",
+				"duration": "72小时",
+				"bonus": "财产+100 、路线点数+5 、人口+1,260 、新顾客小猫",
+				"researcher": "猫美眉"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 167 行（编号 166）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 character.txt 第 97 行（编号 96）、character.txt 第 195 行（编号 194）"
+		},
+		{
+			"id": "research-s167",
+			"names": {
+				"zh-Hans": "投资住宅（第167号）",
+				"zh-Hant": "住宅的投資（第167號）"
+			},
+			"category": "周边",
+			"stats": {
+				"count": "1",
+				"cost": "硬币 11,810",
+				"duration": "72小时"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 168 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "research-s168",
+			"names": {
+				"zh-Hans": "投资大学",
+				"zh-Hant": "大學的投資",
+				"ja": "大学への投資",
+				"en": "Education Investment"
+			},
+			"category": "周边",
+			"stats": {
+				"need": "已发现15位以上研究员",
+				"count": "1",
+				"cost": "硬币 18,680",
+				"duration": "72小时",
+				"bonus": "财产+99 、路线点数+5 、人口+1,310 、新顾客超级婴儿",
+				"researcher": "超级婴儿"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 169 行（编号 168）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 character.txt 第 99 行（编号 98）、character.txt 第 197 行（编号 196）"
+		},
+		{
+			"id": "research-s169",
+			"names": {
+				"zh-Hans": "投资动物园",
+				"zh-Hant": "動物園的投資",
+				"ja": "動物園への投資",
+				"en": "Zoo Investment"
+			},
+			"category": "周边",
+			"stats": {
+				"need": "已建造1个以上的电器城",
+				"count": "1",
+				"cost": "硬币 22,040",
+				"duration": "72小时",
+				"bonus": "财产+115 、路线点数+5 、人口+1,450 、新顾客羊驼",
+				"prerequisite": "研究“开发电器城”（研究出现条件：存在路线东海高铁线的月台）",
+				"researcher": "游田助"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 170 行（编号 169）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 chip_model.txt 第 174 行（编号 199）、character.txt 第 100 行（编号 99）、character.txt 第 198 行（编号 197）、research.txt 第 90 行（编号 89）、route.txt 第 13 行（编号 12）"
+		},
+		{
+			"id": "research-s170",
+			"names": {
+				"zh-Hans": "投资码头",
+				"zh-Hant": "碼頭的投資",
+				"ja": "船着き場への投資",
+				"en": "Dock investment"
+			},
+			"category": "周边",
+			"stats": {
+				"need": "已建造1个以上的迷你游乐园",
+				"count": "1",
+				"cost": "硬币 24,570",
+				"duration": "72小时",
+				"bonus": "财产+121 、路线点数+15 、人口+1,520",
+				"prerequisite": "研究“开发迷你游乐园”（研究出现条件：拥有250以上硬币）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 171 行（编号 170）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 chip_model.txt 第 175 行（编号 179）、research.txt 第 91 行（编号 90）"
+		},
+		{
+			"id": "research-s171",
+			"names": {
+				"zh-Hans": "投资游乐园",
+				"zh-Hant": "遊樂園的投資",
+				"ja": "遊園地への投資",
+				"en": "Amusement Park Investment"
+			},
+			"category": "周边",
+			"stats": {
+				"need": "已发现20位以上研究员",
+				"count": "1",
+				"cost": "硬币 26,460",
+				"duration": "72小时",
+				"bonus": "财产+124 、路线点数+5 、人口+1,580 、新顾客兔子",
+				"researcher": "兔尔朵"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 172 行（编号 171）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 character.txt 第 102 行（编号 101）、character.txt 第 200 行（编号 199）"
+		},
+		{
+			"id": "research-s172",
+			"names": {
+				"zh-Hans": "投资豪华游轮",
+				"zh-Hant": "豪華遊輪的投資",
+				"ja": "豪華客船への投資",
+				"en": "Liner Investment"
+			},
+			"category": "周边",
+			"stats": {
+				"need": "你在西草原地区中的排名为第1名或更高",
+				"count": "1",
+				"cost": "硬币 29,340",
+				"duration": "72小时",
+				"bonus": "财产+132 、路线点数+15 、人口+1,660"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 173 行（编号 172）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 map.txt 第 3 行（编号 2）"
+		},
+		{
+			"id": "research-s173",
+			"names": {
+				"zh-Hans": "投资机场",
+				"zh-Hant": "機場的投資",
+				"ja": "飛行場への投資",
+				"en": "Air Travel Investment"
+			},
+			"category": "周边",
+			"stats": {
+				"need": "你在中心城中的排名为第1名或更高",
+				"count": "1",
+				"cost": "硬币 32,110",
+				"duration": "72小时",
+				"bonus": "财产+142 、路线点数+15 、人口+1,760"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 174 行（编号 173）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 map.txt 第 4 行（编号 3）"
+		},
+		{
+			"id": "research-s174",
+			"names": {
+				"zh-Hans": "投资高层公寓",
+				"zh-Hant": "高級公寓的投資",
+				"ja": "マンションへの投資",
+				"en": "Apartments Investment"
+			},
+			"category": "周边",
+			"stats": {
+				"need": "已发现60个以上设施",
+				"count": "1",
+				"cost": "硬币 34,420",
+				"duration": "72小时",
+				"bonus": "财产+144 、路线点数+5 、人口+1,810 、新顾客小熊",
+				"researcher": "森野熊科斯"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 175 行（编号 174）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 character.txt 第 105 行（编号 104）、character.txt 第 203 行（编号 202）"
+		},
+		{
+			"id": "research-s175",
+			"names": {
+				"zh-Hans": "投资香蕉园",
+				"zh-Hant": "香蕉園的投資",
+				"ja": "バナナ農園への投資",
+				"en": "Banana Investment"
+			},
+			"category": "周边",
+			"stats": {
+				"need": "总资产达到100,000以上",
+				"count": "1",
+				"cost": "硬币 38,720",
+				"duration": "72小时",
+				"bonus": "财产+154 、路线点数+15 、人口+1,910"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 176 行（编号 175）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "research-s176",
+			"names": {
+				"zh-Hans": "投资银行",
+				"zh-Hant": "銀行的投資",
+				"ja": "銀行への投資",
+				"en": "Bank Investment"
+			},
+			"category": "周边",
+			"stats": {
+				"count": "1",
+				"cost": "硬币 41,380",
+				"duration": "72小时"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 177 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "research-s177",
+			"names": {
+				"zh-Hans": "投资博物馆",
+				"zh-Hant": "博物館的投資",
+				"ja": "博物館への投資",
+				"en": "Museum Investment"
+			},
+			"category": "周边",
+			"stats": {
+				"need": "你在热门城镇中的排名为第1名或更高",
+				"count": "1",
+				"cost": "硬币 43,850",
+				"duration": "72小时",
+				"bonus": "财产+160 、路线点数+15 、人口+2,020"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 178 行（编号 177）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 map.txt 第 7 行（编号 6）"
+		},
+		{
+			"id": "research-s178",
+			"names": {
+				"zh-Hans": "投资点心店",
+				"zh-Hant": "點心店的投資",
+				"ja": "駄菓子屋への投資",
+				"en": "Candy Investment"
+			},
+			"category": "周边",
+			"stats": {
+				"count": "1",
+				"cost": "硬币 48,150",
+				"duration": "72小时"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 179 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		}
+	]
+}

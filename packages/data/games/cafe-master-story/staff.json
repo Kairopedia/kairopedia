@@ -1,0 +1,857 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "cafe-master-story",
+	"type": "staff",
+	"label": "员工能力与招聘",
+	"highlights": ["skill", "contract"],
+	"columns": {
+		"skill": {
+			"label": "技能"
+		},
+		"contract": {
+			"label": "签约金"
+		},
+		"salary": {
+			"label": "月薪"
+		},
+		"service": {
+			"label": "服务（Lv1 → 9）"
+		},
+		"influence": {
+			"label": "感染力（Lv1 → 9）"
+		},
+		"cook": {
+			"label": "烹饪（Lv1 → 9）"
+		},
+		"taste": {
+			"label": "品味（Lv1 → 9）"
+		},
+		"points": {
+			"label": "升级费用（研究点数）"
+		},
+		"get": {
+			"label": "获得方法"
+		},
+		"offer": {
+			"label": "最低招聘费与对应渠道"
+		}
+	},
+	"items": [
+		{
+			"id": "staff-s0",
+			"names": {
+				"zh-Hans": "本田凡夫",
+				"zh-Hant": "本田普夫",
+				"ja": "本田フツ夫",
+				"en": "Rick Newman"
+			},
+			"stats": {
+				"skill": "大力 (Lv 4, 8 时增强)",
+				"contract": 8000,
+				"salary": "800 → 3,600",
+				"service": "12 → 68",
+				"influence": "11 → 66",
+				"cook": "8 → 62",
+				"taste": "8 → 62",
+				"points": "10 → 160",
+				"get": "招聘：熟人介绍 杂志招聘 广播招聘 飞艇招聘 世界遗产招聘 月球招聘广告",
+				"offer": "熟人介绍：20,000"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/clerk.txt 第 2 行（编号 0）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 jobOfferArea.txt 第 2 行（编号 0）、jobOfferArea.txt 第 3 行（编号 1）、jobOfferArea.txt 第 4 行（编号 2）、jobOfferArea.txt 第 5 行（编号 3）、jobOfferArea.txt 第 6 行（编号 4）、jobOfferArea.txt 第 7 行（编号 5）"
+		},
+		{
+			"id": "staff-s22",
+			"names": {
+				"zh-Hans": "石山洛克",
+				"zh-Hant": "石山洛克",
+				"ja": "石山ロック",
+				"en": "Rocky Stonewell"
+			},
+			"stats": {
+				"skill": "大力 (Lv 4, 8 时增强)",
+				"contract": 16500,
+				"salary": "1,200 → 4,400",
+				"service": "20 → 80",
+				"influence": "14 → 71",
+				"cook": "20 → 80",
+				"taste": "10 → 65",
+				"points": "15 → 190",
+				"get": "招聘：熟人介绍 杂志招聘 广播招聘 飞艇招聘 世界遗产招聘 月球招聘广告",
+				"offer": "熟人介绍：20,000"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/clerk.txt 第 3 行（编号 22）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 jobOfferArea.txt 第 2 行（编号 0）、jobOfferArea.txt 第 3 行（编号 1）、jobOfferArea.txt 第 4 行（编号 2）、jobOfferArea.txt 第 5 行（编号 3）、jobOfferArea.txt 第 6 行（编号 4）、jobOfferArea.txt 第 7 行（编号 5）"
+		},
+		{
+			"id": "staff-s1",
+			"names": {
+				"zh-Hans": "远藤沙耶",
+				"zh-Hant": "遠藤紗綾",
+				"ja": "遠藤サヤ",
+				"en": "Lily Marco"
+			},
+			"stats": {
+				"skill": "研究者 (Lv 4, 8 时增强)",
+				"contract": 22000,
+				"salary": "1,400 → 4,800",
+				"service": "18 → 77",
+				"influence": "25 → 87",
+				"cook": "15 → 72",
+				"taste": "22 → 83",
+				"points": "20 → 220",
+				"get": "招聘：杂志招聘 广播招聘 飞艇招聘 世界遗产招聘 月球招聘广告",
+				"offer": "杂志招聘：130,000"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/clerk.txt 第 4 行（编号 1）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 jobOfferArea.txt 第 3 行（编号 1）、jobOfferArea.txt 第 4 行（编号 2）、jobOfferArea.txt 第 5 行（编号 3）、jobOfferArea.txt 第 6 行（编号 4）、jobOfferArea.txt 第 7 行（编号 5）"
+		},
+		{
+			"id": "staff-s23",
+			"names": {
+				"zh-Hans": "青海渡",
+				"zh-Hant": "青海渡",
+				"ja": "青海わたる",
+				"en": "Davy Jonas"
+			},
+			"stats": {
+				"skill": "烹饪师 (Lv 4, 8 时增强)",
+				"contract": 39500,
+				"salary": "1,900 → 5,800",
+				"service": "20 → 80",
+				"influence": "27 → 90",
+				"cook": "18 → 77",
+				"taste": "29 → 93",
+				"points": "25 → 250",
+				"get": "招聘：广播招聘 飞艇招聘 世界遗产招聘 月球招聘广告",
+				"offer": "广播招聘：250,000；该渠道需完成研究“新的招聘方法（广播招聘）”（研究点数 45）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/clerk.txt 第 5 行（编号 23）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 jobOfferArea.txt 第 4 行（编号 2）、jobOfferArea.txt 第 5 行（编号 3）、jobOfferArea.txt 第 6 行（编号 4）、jobOfferArea.txt 第 7 行（编号 5）、study.txt 第 36 行（编号 50）"
+		},
+		{
+			"id": "staff-s2",
+			"names": {
+				"zh-Hans": "北川百惠",
+				"zh-Hant": "北川百惠",
+				"ja": "北川ももえ",
+				"en": "Christie Myers"
+			},
+			"stats": {
+				"skill": "烹饪师 (Lv 4, 8 时增强)",
+				"contract": 52500,
+				"salary": "2,200 → 6,400",
+				"service": "24 → 86",
+				"influence": "34 → 101",
+				"cook": "24 → 86",
+				"taste": "31 → 96",
+				"points": "30 → 280",
+				"get": "招聘：广播招聘 飞艇招聘 世界遗产招聘 月球招聘广告",
+				"offer": "广播招聘：250,000；该渠道需完成研究“新的招聘方法（广播招聘）”（研究点数 45）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/clerk.txt 第 6 行（编号 2）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 jobOfferArea.txt 第 4 行（编号 2）、jobOfferArea.txt 第 5 行（编号 3）、jobOfferArea.txt 第 6 行（编号 4）、jobOfferArea.txt 第 7 行（编号 5）、study.txt 第 36 行（编号 50）"
+		},
+		{
+			"id": "staff-s3",
+			"names": {
+				"zh-Hans": "小仓雪子",
+				"zh-Hant": "小倉由紀子",
+				"ja": "小倉ゆきこ",
+				"en": "Hazel Bolton"
+			},
+			"stats": {
+				"skill": "快走2 (Lv 5 时增强)",
+				"contract": 144000,
+				"salary": "3,700 → 9,400",
+				"service": "48 → 122",
+				"influence": "38 → 107",
+				"cook": "50 → 125",
+				"taste": "49 → 123",
+				"points": "40 → 340",
+				"get": "招聘：飞艇招聘 世界遗产招聘 月球招聘广告",
+				"offer": "飞艇招聘：450,000；该渠道需完成研究“新的招聘方法（飞艇招聘）”（研究点数 90）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/clerk.txt 第 7 行（编号 3）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 jobOfferArea.txt 第 5 行（编号 3）、jobOfferArea.txt 第 6 行（编号 4）、jobOfferArea.txt 第 7 行（编号 5）、study.txt 第 37 行（编号 51）"
+		},
+		{
+			"id": "staff-s24",
+			"names": {
+				"zh-Hans": "多摩玉子",
+				"zh-Hant": "多摩玉子",
+				"ja": "多摩たま子",
+				"en": "Tammy Walker"
+			},
+			"stats": {
+				"skill": "红茶大师2 (Lv 5 时增强)",
+				"contract": 211500,
+				"salary": "4,500 → 11,000",
+				"service": "38 → 107",
+				"influence": "69 → 153",
+				"cook": "44 → 116",
+				"taste": "50 → 125",
+				"points": "50 → 400",
+				"get": "招聘：飞艇招聘 世界遗产招聘 月球招聘广告",
+				"offer": "飞艇招聘：450,000；该渠道需完成研究“新的招聘方法（飞艇招聘）”（研究点数 90）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/clerk.txt 第 8 行（编号 24）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 jobOfferArea.txt 第 5 行（编号 3）、jobOfferArea.txt 第 6 行（编号 4）、jobOfferArea.txt 第 7 行（编号 5）、study.txt 第 37 行（编号 51）"
+		},
+		{
+			"id": "staff-s4",
+			"names": {
+				"zh-Hans": "麦野浩二",
+				"zh-Hant": "麥野麴",
+				"ja": "麦野こうじ",
+				"en": "Jake Wheatley"
+			},
+			"stats": {
+				"skill": "烹饪师2 (Lv 5 时增强)",
+				"contract": 260000,
+				"salary": "5,000 → 12,000",
+				"service": "55 → 132",
+				"influence": "72 → 158",
+				"cook": "65 → 147",
+				"taste": "60 → 140",
+				"points": "55 → 430",
+				"get": "招聘：世界遗产招聘 月球招聘广告",
+				"offer": "世界遗产招聘：900,000；该渠道需完成研究“新的招聘方法（世界遗产招聘）”（研究点数 180）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/clerk.txt 第 9 行（编号 4）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 jobOfferArea.txt 第 6 行（编号 4）、jobOfferArea.txt 第 7 行（编号 5）、study.txt 第 38 行（编号 52）"
+		},
+		{
+			"id": "staff-s25",
+			"names": {
+				"zh-Hans": "马尾酱",
+				"zh-Hant": "波尼．陳",
+				"ja": "ポニー・チャン",
+				"en": "Pony Crawford"
+			},
+			"stats": {
+				"skill": "快走2 (Lv 5 时增强)",
+				"contract": 359500,
+				"salary": "5,900 → 13,800",
+				"service": "92 → 188",
+				"influence": "88 → 182",
+				"cook": "77 → 165",
+				"taste": "38 → 107",
+				"points": "60 → 460",
+				"get": "招聘：世界遗产招聘 月球招聘广告",
+				"offer": "世界遗产招聘：900,000；该渠道需完成研究“新的招聘方法（世界遗产招聘）”（研究点数 180）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/clerk.txt 第 10 行（编号 25）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 jobOfferArea.txt 第 6 行（编号 4）、jobOfferArea.txt 第 7 行（编号 5）、study.txt 第 38 行（编号 52）"
+		},
+		{
+			"id": "staff-s5",
+			"names": {
+				"zh-Hans": "苍井苹果",
+				"zh-Hant": "蒼井林檎",
+				"ja": "蒼井りんご",
+				"en": "Thelma Greene"
+			},
+			"stats": {
+				"skill": "烹饪师2 (Lv 5 时增强)",
+				"contract": 422000,
+				"salary": "6,400 → 14,800",
+				"service": "72 → 158",
+				"influence": "94 → 191",
+				"cook": "74 → 161",
+				"taste": "80 → 170",
+				"points": "70 → 520",
+				"get": "招聘：月球招聘广告",
+				"offer": "月球招聘广告：1,600,000；该渠道需完成研究“新的招聘方法（月球招聘广告）”（研究点数 300）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/clerk.txt 第 11 行（编号 5）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 jobOfferArea.txt 第 7 行（编号 5）、study.txt 第 39 行（编号 53）"
+		},
+		{
+			"id": "staff-s6",
+			"names": {
+				"zh-Hans": "尾井希奈",
+				"zh-Hant": "尾井椎名",
+				"ja": "尾井シーナ",
+				"en": "Lizzie Spencer"
+			},
+			"stats": {
+				"skill": "咖啡大师 (Lv 4, 8 时增强)",
+				"contract": 12000,
+				"salary": "1,000 → 4,000",
+				"service": "8 → 62",
+				"influence": "8 → 62",
+				"cook": "18 → 77",
+				"taste": "18 → 77",
+				"points": "15 → 190",
+				"get": "招聘：熟人介绍 杂志招聘 广播招聘 飞艇招聘 世界遗产招聘 月球招聘广告",
+				"offer": "熟人介绍：20,000"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/clerk.txt 第 12 行（编号 6）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 jobOfferArea.txt 第 2 行（编号 0）、jobOfferArea.txt 第 3 行（编号 1）、jobOfferArea.txt 第 4 行（编号 2）、jobOfferArea.txt 第 5 行（编号 3）、jobOfferArea.txt 第 6 行（编号 4）、jobOfferArea.txt 第 7 行（编号 5）"
+		},
+		{
+			"id": "staff-s26",
+			"names": {
+				"zh-Hans": "伊达丸央",
+				"zh-Hant": "伊達圓夫",
+				"ja": "伊達まるお",
+				"en": "Milo Pike"
+			},
+			"stats": {
+				"skill": "研究者 (Lv 4, 8 时增强)",
+				"contract": 22000,
+				"salary": "1,400 → 4,800",
+				"service": "3 → 54",
+				"influence": "18 → 77",
+				"cook": "19 → 78",
+				"taste": "28 → 92",
+				"points": "15 → 190",
+				"get": "招聘：熟人介绍 杂志招聘 广播招聘 飞艇招聘 世界遗产招聘 月球招聘广告",
+				"offer": "熟人介绍：20,000"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/clerk.txt 第 13 行（编号 26）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 jobOfferArea.txt 第 2 行（编号 0）、jobOfferArea.txt 第 3 行（编号 1）、jobOfferArea.txt 第 4 行（编号 2）、jobOfferArea.txt 第 5 行（编号 3）、jobOfferArea.txt 第 6 行（编号 4）、jobOfferArea.txt 第 7 行（编号 5）"
+		},
+		{
+			"id": "staff-s7",
+			"names": {
+				"zh-Hans": "米饭尾村",
+				"zh-Hant": "白米尾村",
+				"ja": "ライス尾村",
+				"en": "Mandi Rice"
+			},
+			"stats": {
+				"skill": "红茶大师 (Lv 4, 8 时增强)",
+				"contract": 34000,
+				"salary": "1,750 → 5,500",
+				"service": "12 → 68",
+				"influence": "13 → 69",
+				"cook": "36 → 104",
+				"taste": "27 → 90",
+				"points": "20 → 220",
+				"get": "招聘：杂志招聘 广播招聘 飞艇招聘 世界遗产招聘 月球招聘广告",
+				"offer": "杂志招聘：130,000"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/clerk.txt 第 14 行（编号 7）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 jobOfferArea.txt 第 3 行（编号 1）、jobOfferArea.txt 第 4 行（编号 2）、jobOfferArea.txt 第 5 行（编号 3）、jobOfferArea.txt 第 6 行（编号 4）、jobOfferArea.txt 第 7 行（编号 5）"
+		},
+		{
+			"id": "staff-s8",
+			"names": {
+				"zh-Hans": "茶柱立",
+				"zh-Hant": "茶柱直立",
+				"ja": "茶柱タテル",
+				"en": "\"Tealeaf\" Johnson"
+			},
+			"stats": {
+				"skill": "果汁大师 (Lv 4, 8 时增强)",
+				"contract": 67500,
+				"salary": "2,500 → 7,000",
+				"service": "19 → 78",
+				"influence": "18 → 77",
+				"cook": "38 → 107",
+				"taste": "50 → 125",
+				"points": "25 → 250",
+				"get": "招聘：杂志招聘 广播招聘 飞艇招聘 世界遗产招聘 月球招聘广告",
+				"offer": "杂志招聘：130,000"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/clerk.txt 第 15 行（编号 8）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 jobOfferArea.txt 第 3 行（编号 1）、jobOfferArea.txt 第 4 行（编号 2）、jobOfferArea.txt 第 5 行（编号 3）、jobOfferArea.txt 第 6 行（编号 4）、jobOfferArea.txt 第 7 行（编号 5）"
+		},
+		{
+			"id": "staff-s27",
+			"names": {
+				"zh-Hans": "野泽留",
+				"zh-Hant": "野澤留",
+				"ja": "野沢とめ",
+				"en": "Faye Corman"
+			},
+			"stats": {
+				"skill": "咖啡大师 (Lv 4, 8 时增强)",
+				"contract": 72500,
+				"salary": "2,600 → 7,200",
+				"service": "30 → 95",
+				"influence": "18 → 77",
+				"cook": "65 → 147",
+				"taste": "12 → 68",
+				"points": "30 → 280",
+				"get": "招聘：广播招聘 飞艇招聘 世界遗产招聘 月球招聘广告",
+				"offer": "广播招聘：250,000；该渠道需完成研究“新的招聘方法（广播招聘）”（研究点数 45）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/clerk.txt 第 16 行（编号 27）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 jobOfferArea.txt 第 4 行（编号 2）、jobOfferArea.txt 第 5 行（编号 3）、jobOfferArea.txt 第 6 行（编号 4）、jobOfferArea.txt 第 7 行（编号 5）、study.txt 第 36 行（编号 50）"
+		},
+		{
+			"id": "staff-s9",
+			"names": {
+				"zh-Hans": "伊达卷",
+				"zh-Hant": "伊達真紀",
+				"ja": "伊達マキ",
+				"en": "Tina Melton"
+			},
+			"stats": {
+				"skill": "红茶大师2 (Lv 5 时增强)",
+				"contract": 96000,
+				"salary": "3,000 → 8,000",
+				"service": "20 → 80",
+				"influence": "28 → 92",
+				"cook": "42 → 113",
+				"taste": "40 → 110",
+				"points": "35 → 310",
+				"get": "招聘：广播招聘 飞艇招聘 世界遗产招聘 月球招聘广告",
+				"offer": "广播招聘：250,000；该渠道需完成研究“新的招聘方法（广播招聘）”（研究点数 45）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/clerk.txt 第 17 行（编号 9）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 jobOfferArea.txt 第 4 行（编号 2）、jobOfferArea.txt 第 5 行（编号 3）、jobOfferArea.txt 第 6 行（编号 4）、jobOfferArea.txt 第 7 行（编号 5）、study.txt 第 36 行（编号 50）"
+		},
+		{
+			"id": "staff-s10",
+			"names": {
+				"zh-Hans": "安堂夏子",
+				"zh-Hant": "安堂夏子",
+				"ja": "あん堂ナツ子",
+				"en": "Lara Getonyersky"
+			},
+			"stats": {
+				"skill": "果汁大师2 (Lv 5 时增强)",
+				"contract": 136500,
+				"salary": "3,600 → 9,200",
+				"service": "32 → 98",
+				"influence": "30 → 95",
+				"cook": "60 → 140",
+				"taste": "62 → 143",
+				"points": "40 → 340",
+				"get": "招聘：飞艇招聘 世界遗产招聘 月球招聘广告",
+				"offer": "飞艇招聘：450,000；该渠道需完成研究“新的招聘方法（飞艇招聘）”（研究点数 90）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/clerk.txt 第 18 行（编号 10）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 jobOfferArea.txt 第 5 行（编号 3）、jobOfferArea.txt 第 6 行（编号 4）、jobOfferArea.txt 第 7 行（编号 5）、study.txt 第 37 行（编号 51）"
+		},
+		{
+			"id": "staff-s28",
+			"names": {
+				"zh-Hans": "纳尼·海金",
+				"zh-Hant": "納尼．黑琴",
+				"ja": "ナーニ・ヘーチン",
+				"en": "Ling Mann"
+			},
+			"stats": {
+				"skill": "红茶大师2 (Lv 5 时增强)",
+				"contract": 168000,
+				"salary": "4,000 → 10,000",
+				"service": "50 → 125",
+				"influence": "50 → 125",
+				"cook": "65 → 147",
+				"taste": "70 → 155",
+				"points": "45 → 370",
+				"get": "招聘：飞艇招聘 世界遗产招聘 月球招聘广告",
+				"offer": "飞艇招聘：450,000；该渠道需完成研究“新的招聘方法（飞艇招聘）”（研究点数 90）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/clerk.txt 第 19 行（编号 28）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 jobOfferArea.txt 第 5 行（编号 3）、jobOfferArea.txt 第 6 行（编号 4）、jobOfferArea.txt 第 7 行（编号 5）、study.txt 第 37 行（编号 51）"
+		},
+		{
+			"id": "staff-s11",
+			"names": {
+				"zh-Hans": "霜降肋排太郎",
+				"zh-Hant": "霜降牛舞花",
+				"ja": "霜降カルビ",
+				"en": "Beefy McDonall"
+			},
+			"stats": {
+				"skill": "果汁大师2 (Lv 5 时增强)",
+				"contract": 240000,
+				"salary": "4,800 → 11,600",
+				"service": "43 → 114",
+				"influence": "45 → 117",
+				"cook": "72 → 158",
+				"taste": "82 → 173",
+				"points": "50 → 400",
+				"get": "招聘：世界遗产招聘 月球招聘广告",
+				"offer": "世界遗产招聘：900,000；该渠道需完成研究“新的招聘方法（世界遗产招聘）”（研究点数 180）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/clerk.txt 第 20 行（编号 11）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 jobOfferArea.txt 第 6 行（编号 4）、jobOfferArea.txt 第 7 行（编号 5）、study.txt 第 38 行（编号 52）"
+		},
+		{
+			"id": "staff-s29",
+			"names": {
+				"zh-Hans": "藤山大师",
+				"zh-Hant": "富士山大師",
+				"ja": "マスター・フジヤマ",
+				"en": "Master Hitchings"
+			},
+			"stats": {
+				"skill": "咖啡大师2 (Lv 5 时增强)",
+				"contract": 320000,
+				"salary": "5,400 → 13,500",
+				"service": "50 → 125",
+				"influence": "88 → 182",
+				"cook": "66 → 149",
+				"taste": "92 → 188",
+				"points": "55 → 430",
+				"get": "招聘：世界遗产招聘 月球招聘广告",
+				"offer": "世界遗产招聘：900,000；该渠道需完成研究“新的招聘方法（世界遗产招聘）”（研究点数 180）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/clerk.txt 第 21 行（编号 29）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 jobOfferArea.txt 第 6 行（编号 4）、jobOfferArea.txt 第 7 行（编号 5）、study.txt 第 38 行（编号 52）"
+		},
+		{
+			"id": "staff-s12",
+			"names": {
+				"zh-Hans": "马斯基·科斯基",
+				"zh-Hant": "超美味．小杉",
+				"ja": "ウマスギ・コスギ",
+				"en": "Delia Ramsey"
+			},
+			"stats": {
+				"skill": "红茶大师2 (Lv 5 时增强)",
+				"contract": 396500,
+				"salary": "6,200 → 14,400",
+				"service": "60 → 140",
+				"influence": "64 → 146",
+				"cook": "90 → 185",
+				"taste": "100 → 200",
+				"points": "65 → 490",
+				"get": "招聘：月球招聘广告",
+				"offer": "月球招聘广告：1,600,000；该渠道需完成研究“新的招聘方法（月球招聘广告）”（研究点数 300）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/clerk.txt 第 22 行（编号 12）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 jobOfferArea.txt 第 7 行（编号 5）、study.txt 第 39 行（编号 53）"
+		},
+		{
+			"id": "staff-s13",
+			"names": {
+				"zh-Hans": "涩川涩尾",
+				"zh-Hant": "澀川澀尾",
+				"ja": "渋川しぶお",
+				"en": "Lemony Faber"
+			},
+			"stats": {
+				"skill": "快走 (Lv 4, 8 时增强)",
+				"contract": 3500,
+				"salary": "500 → 3,000",
+				"service": "12 → 68",
+				"influence": "9 → 63",
+				"cook": "3 → 54",
+				"taste": "2 → 53",
+				"points": "10 → 160",
+				"get": "招聘：熟人介绍 杂志招聘 广播招聘 飞艇招聘 世界遗产招聘 月球招聘广告",
+				"offer": "熟人介绍：20,000"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/clerk.txt 第 23 行（编号 13）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 jobOfferArea.txt 第 2 行（编号 0）、jobOfferArea.txt 第 3 行（编号 1）、jobOfferArea.txt 第 4 行（编号 2）、jobOfferArea.txt 第 5 行（编号 3）、jobOfferArea.txt 第 6 行（编号 4）、jobOfferArea.txt 第 7 行（编号 5）"
+		},
+		{
+			"id": "staff-s30",
+			"names": {
+				"zh-Hans": "北里武",
+				"zh-Hant": "北里武",
+				"ja": "北里たけし",
+				"en": "Eddie Slurpy"
+			},
+			"stats": {
+				"skill": "烹饪师 (Lv 4, 8 时增强)",
+				"contract": 12000,
+				"salary": "1,000 → 4,000",
+				"service": "7 → 60",
+				"influence": "18 → 77",
+				"cook": "8 → 62",
+				"taste": "12 → 68",
+				"points": "15 → 190",
+				"get": "招聘：熟人介绍 杂志招聘 广播招聘 飞艇招聘 世界遗产招聘 月球招聘广告",
+				"offer": "熟人介绍：20,000"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/clerk.txt 第 24 行（编号 30）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 jobOfferArea.txt 第 2 行（编号 0）、jobOfferArea.txt 第 3 行（编号 1）、jobOfferArea.txt 第 4 行（编号 2）、jobOfferArea.txt 第 5 行（编号 3）、jobOfferArea.txt 第 6 行（编号 4）、jobOfferArea.txt 第 7 行（编号 5）"
+		},
+		{
+			"id": "staff-s14",
+			"names": {
+				"zh-Hans": "微微笑美",
+				"zh-Hant": "微笑保保",
+				"ja": "保々えみ",
+				"en": "Betsy Smiley"
+			},
+			"stats": {
+				"skill": "撒娇 (Lv 4, 8 时增强)",
+				"contract": 28500,
+				"salary": "1,600 → 5,200",
+				"service": "36 → 104",
+				"influence": "28 → 92",
+				"cook": "10 → 65",
+				"taste": "14 → 71",
+				"points": "20 → 220",
+				"get": "招聘：杂志招聘 广播招聘 飞艇招聘 世界遗产招聘 月球招聘广告",
+				"offer": "杂志招聘：130,000"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/clerk.txt 第 25 行（编号 14）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 jobOfferArea.txt 第 3 行（编号 1）、jobOfferArea.txt 第 4 行（编号 2）、jobOfferArea.txt 第 5 行（编号 3）、jobOfferArea.txt 第 6 行（编号 4）、jobOfferArea.txt 第 7 行（编号 5）"
+		},
+		{
+			"id": "staff-s15",
+			"names": {
+				"zh-Hans": "肌肉美味志",
+				"zh-Hant": "肌肉美男",
+				"ja": "筋肉うまし",
+				"en": "Buff Musselman"
+			},
+			"stats": {
+				"skill": "大力 (Lv 4, 8 时增强)",
+				"contract": 62000,
+				"salary": "2,400 → 6,800",
+				"service": "47 → 120",
+				"influence": "40 → 110",
+				"cook": "19 → 78",
+				"taste": "18 → 77",
+				"points": "30 → 280",
+				"get": "招聘：杂志招聘 广播招聘 飞艇招聘 世界遗产招聘 月球招聘广告",
+				"offer": "杂志招聘：130,000"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/clerk.txt 第 26 行（编号 15）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 jobOfferArea.txt 第 3 行（编号 1）、jobOfferArea.txt 第 4 行（编号 2）、jobOfferArea.txt 第 5 行（编号 3）、jobOfferArea.txt 第 6 行（编号 4）、jobOfferArea.txt 第 7 行（编号 5）"
+		},
+		{
+			"id": "staff-s31",
+			"names": {
+				"zh-Hans": "栗柳玛隆",
+				"zh-Hant": "栗柳真露音",
+				"ja": "栗柳まろん",
+				"en": "Willow Birch"
+			},
+			"stats": {
+				"skill": "研究者 (Lv 4, 8 时增强)",
+				"contract": 89500,
+				"salary": "2,900 → 7,800",
+				"service": "55 → 132",
+				"influence": "48 → 122",
+				"cook": "6 → 59",
+				"taste": "30 → 95",
+				"points": "35 → 310",
+				"get": "招聘：广播招聘 飞艇招聘 世界遗产招聘 月球招聘广告",
+				"offer": "广播招聘：250,000；该渠道需完成研究“新的招聘方法（广播招聘）”（研究点数 45）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/clerk.txt 第 27 行（编号 31）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 jobOfferArea.txt 第 4 行（编号 2）、jobOfferArea.txt 第 5 行（编号 3）、jobOfferArea.txt 第 6 行（编号 4）、jobOfferArea.txt 第 7 行（编号 5）、study.txt 第 36 行（编号 50）"
+		},
+		{
+			"id": "staff-s16",
+			"names": {
+				"zh-Hans": "河合杉花怜",
+				"zh-Hant": "河合杉花憐",
+				"ja": "河合杉カレン",
+				"en": "Karen Vorhees"
+			},
+			"stats": {
+				"skill": "研究者2 (Lv 5 时增强)",
+				"contract": 115500,
+				"salary": "3,300 → 8,600",
+				"service": "44 → 116",
+				"influence": "50 → 125",
+				"cook": "28 → 92",
+				"taste": "20 → 80",
+				"points": "40 → 340",
+				"get": "招聘：广播招聘 飞艇招聘 世界遗产招聘 月球招聘广告",
+				"offer": "广播招聘：250,000；该渠道需完成研究“新的招聘方法（广播招聘）”（研究点数 45）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/clerk.txt 第 28 行（编号 16）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 jobOfferArea.txt 第 4 行（编号 2）、jobOfferArea.txt 第 5 行（编号 3）、jobOfferArea.txt 第 6 行（编号 4）、jobOfferArea.txt 第 7 行（编号 5）、study.txt 第 36 行（编号 50）"
+		},
+		{
+			"id": "staff-s17",
+			"names": {
+				"zh-Hans": "一番星闪子",
+				"zh-Hant": "一等星輝子",
+				"ja": "一番星キラ子",
+				"en": "Glynda Starr"
+			},
+			"stats": {
+				"skill": "快走2 (Lv 5 时增强)",
+				"contract": 159500,
+				"salary": "3,900 → 9,800",
+				"service": "65 → 147",
+				"influence": "61 → 141",
+				"cook": "32 → 98",
+				"taste": "36 → 104",
+				"points": "45 → 370",
+				"get": "招聘：飞艇招聘 世界遗产招聘 月球招聘广告",
+				"offer": "飞艇招聘：450,000；该渠道需完成研究“新的招聘方法（飞艇招聘）”（研究点数 90）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/clerk.txt 第 29 行（编号 17）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 jobOfferArea.txt 第 5 行（编号 3）、jobOfferArea.txt 第 6 行（编号 4）、jobOfferArea.txt 第 7 行（编号 5）、study.txt 第 37 行（编号 51）"
+		},
+		{
+			"id": "staff-s32",
+			"names": {
+				"zh-Hans": "风车阿铃",
+				"zh-Hant": "風車鈴",
+				"ja": "風車おりん",
+				"en": "Gail Miller"
+			},
+			"stats": {
+				"skill": "快走2 (Lv 5 时增强)",
+				"contract": 202000,
+				"salary": "4,400 → 10,800",
+				"service": "71 → 156",
+				"influence": "32 → 98",
+				"cook": "72 → 158",
+				"taste": "36 → 104",
+				"points": "50 → 400",
+				"get": "招聘：飞艇招聘 世界遗产招聘 月球招聘广告",
+				"offer": "飞艇招聘：450,000；该渠道需完成研究“新的招聘方法（飞艇招聘）”（研究点数 90）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/clerk.txt 第 30 行（编号 32）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 jobOfferArea.txt 第 5 行（编号 3）、jobOfferArea.txt 第 6 行（编号 4）、jobOfferArea.txt 第 7 行（编号 5）、study.txt 第 37 行（编号 51）"
+		},
+		{
+			"id": "staff-s18",
+			"names": {
+				"zh-Hans": "舞蹈敏雄",
+				"zh-Hant": "熱情舞夫",
+				"ja": "ダンシングノリ夫",
+				"en": "Russ Danson"
+			},
+			"stats": {
+				"skill": "大力2 (Lv 5 时增强)",
+				"contract": 230000,
+				"salary": "4,700 → 11,400",
+				"service": "82 → 173",
+				"influence": "75 → 162",
+				"cook": "40 → 110",
+				"taste": "45 → 117",
+				"points": "55 → 430",
+				"get": "招聘：世界遗产招聘 月球招聘广告",
+				"offer": "世界遗产招聘：900,000；该渠道需完成研究“新的招聘方法（世界遗产招聘）”（研究点数 180）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/clerk.txt 第 31 行（编号 18）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 jobOfferArea.txt 第 6 行（编号 4）、jobOfferArea.txt 第 7 行（编号 5）、study.txt 第 38 行（编号 52）"
+		},
+		{
+			"id": "staff-s33",
+			"names": {
+				"zh-Hans": "有马龙马",
+				"zh-Hant": "有馬龍馬",
+				"ja": "有馬リョーマ",
+				"en": "Jack Stallion"
+			},
+			"stats": {
+				"skill": "撒娇2 (Lv 5 时增强)",
+				"contract": 324500,
+				"salary": "5,600 → 13,200",
+				"service": "90 → 185",
+				"influence": "96 → 194",
+				"cook": "35 → 102",
+				"taste": "70 → 155",
+				"points": "60 → 460",
+				"get": "招聘：世界遗产招聘 月球招聘广告",
+				"offer": "世界遗产招聘：900,000；该渠道需完成研究“新的招聘方法（世界遗产招聘）”（研究点数 180）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/clerk.txt 第 32 行（编号 33）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 jobOfferArea.txt 第 6 行（编号 4）、jobOfferArea.txt 第 7 行（编号 5）、study.txt 第 38 行（编号 52）"
+		},
+		{
+			"id": "staff-s19",
+			"names": {
+				"zh-Hans": "酷毕勒·帅德尔",
+				"zh-Hant": "英俊爾．帥泰爾",
+				"ja": "イケテル・イカシテル",
+				"en": "Troy Jobbs"
+			},
+			"stats": {
+				"skill": "快走2 (Lv 5 时增强)",
+				"contract": 372000,
+				"salary": "6,000 → 14,000",
+				"service": "100 → 200",
+				"influence": "90 → 185",
+				"cook": "64 → 146",
+				"taste": "50 → 125",
+				"points": "65 → 490",
+				"get": "招聘：月球招聘广告",
+				"offer": "月球招聘广告：1,600,000；该渠道需完成研究“新的招聘方法（月球招聘广告）”（研究点数 300）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/clerk.txt 第 33 行（编号 19）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 jobOfferArea.txt 第 7 行（编号 5）、study.txt 第 39 行（编号 53）"
+		},
+		{
+			"id": "staff-s20",
+			"names": {
+				"zh-Hans": "开罗君",
+				"zh-Hant": "Kairobot",
+				"ja": "カイロくん",
+				"en": "Kairobot"
+			},
+			"stats": {
+				"skill": "快走 (Lv 4, 8 时增强)",
+				"contract": 500,
+				"salary": "100 → 50,000",
+				"service": "8 → 200",
+				"influence": "8 → 200",
+				"cook": "8 → 180",
+				"taste": "8 → 180",
+				"points": "30 → 280",
+				"get": "招聘：熟人介绍 杂志招聘 广播招聘 飞艇招聘 世界遗产招聘 月球招聘广告；开罗世界精选赛 获得金奖",
+				"offer": "熟人介绍：20,000"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/clerk.txt 第 34 行（编号 20）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 jobOfferArea.txt 第 2 行（编号 0）、jobOfferArea.txt 第 3 行（编号 1）、jobOfferArea.txt 第 4 行（编号 2）、jobOfferArea.txt 第 5 行（编号 3）、jobOfferArea.txt 第 6 行（编号 4）、jobOfferArea.txt 第 7 行（编号 5）、contest.txt 第 6 行（编号 4）"
+		},
+		{
+			"id": "staff-s21",
+			"names": {
+				"zh-Hans": "量产型开罗君",
+				"zh-Hant": "量產型Kairobot",
+				"ja": "量産型カイロくん",
+				"en": "Retail Kairobot"
+			},
+			"stats": {
+				"skill": "快走 (Lv 4, 8 时增强)",
+				"contract": 500,
+				"salary": "100 → 50,000",
+				"service": "8 → 210",
+				"influence": "8 → 210",
+				"cook": "8 → 190",
+				"taste": "8 → 190",
+				"points": "30 → 280",
+				"get": "招聘：熟人介绍 杂志招聘 广播招聘 飞艇招聘 世界遗产招聘 月球招聘广告",
+				"offer": "熟人介绍：20,000"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/clerk.txt 第 35 行（编号 21）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据jobOfferArea.txt 第 2 行（编号 0）、jobOfferArea.txt 第 3 行（编号 1）、jobOfferArea.txt 第 4 行（编号 2）、jobOfferArea.txt 第 5 行（编号 3）、jobOfferArea.txt 第 6 行（编号 4）、jobOfferArea.txt 第 7 行（编号 5）"
+		}
+	]
+}

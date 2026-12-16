@@ -1,0 +1,1762 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "cafe-master-story",
+	"type": "commission",
+	"label": "委托与奖励",
+	"highlights": ["client", "reward"],
+	"columns": {
+		"client": {
+			"label": "委托人"
+		},
+		"reward": {
+			"label": "奖励"
+		},
+		"need": {
+			"label": "出现条件"
+		},
+		"travelCost": {
+			"label": "寻找食材的旅费（资金）"
+		},
+		"event": {
+			"label": "出现形式（推测）"
+		},
+		"taste": {
+			"label": "调查要求"
+		},
+		"drink": {
+			"label": "饮品线索（委托台词）"
+		}
+	},
+	"items": [
+		{
+			"id": "commission-r22",
+			"names": {
+				"zh-Hans": "姆其林调查（偏甜）",
+				"ja": "ムッシュラン調査",
+				"en": "Le Nichelin Judge",
+				"zh-Hant": "姆奇蘭調查"
+			},
+			"stats": {
+				"client": "调查员（青年男性）",
+				"need": "会反复出现",
+				"taste": "偏甜"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customerRequest.txt 第 2 行（编号 22）",
+			"sourceVersion": "Switch 版 v4（更新 262144）",
+			"category": "调查"
+		},
+		{
+			"id": "commission-r23",
+			"names": {
+				"zh-Hans": "姆其林调查（偏苦）",
+				"ja": "ムッシュラン調査",
+				"en": "Le Nichelin Judge",
+				"zh-Hant": "姆奇蘭調查"
+			},
+			"stats": {
+				"client": "调查员（青年女性）",
+				"need": "会反复出现",
+				"taste": "偏苦"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customerRequest.txt 第 3 行（编号 23）",
+			"sourceVersion": "Switch 版 v4（更新 262144）",
+			"category": "调查"
+		},
+		{
+			"id": "commission-r24",
+			"names": {
+				"zh-Hans": "姆其林调查（香气）",
+				"ja": "ムッシュラン調査",
+				"en": "Le Nichelin Judge",
+				"zh-Hant": "姆奇蘭調查"
+			},
+			"stats": {
+				"client": "调查员（老年男性）",
+				"need": "会反复出现",
+				"taste": "香气"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customerRequest.txt 第 4 行（编号 24）",
+			"sourceVersion": "Switch 版 v4（更新 262144）",
+			"category": "调查"
+		},
+		{
+			"id": "commission-r25",
+			"names": {
+				"zh-Hans": "姆其林调查（外观）",
+				"ja": "ムッシュラン調査",
+				"en": "Le Nichelin Judge",
+				"zh-Hant": "姆奇蘭調查"
+			},
+			"stats": {
+				"client": "调查员（老年女性）",
+				"need": "会反复出现",
+				"taste": "外观"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customerRequest.txt 第 5 行（编号 25）",
+			"sourceVersion": "Switch 版 v4（更新 262144）",
+			"category": "调查"
+		},
+		{
+			"id": "commission-r40",
+			"names": {
+				"zh-Hans": "进军商业街",
+				"zh-Hant": "展店到商業區",
+				"ja": "オフィス街へ出店",
+				"en": "Office Town Branch"
+			},
+			"stats": {
+				"reward": "商业街",
+				"need": "住宅区 平均常客等级 50 以上",
+				"event": "木佐典子"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customerRequest.txt 第 6 行（编号 40）",
+			"sourceVersion": "Switch 版 v4（更新 262144）",
+			"category": "剧情委托"
+		},
+		{
+			"id": "commission-r41",
+			"names": {
+				"zh-Hans": "进军复古街",
+				"zh-Hant": "展店到老街",
+				"ja": "レトロ街へ出店",
+				"en": "Retro Town Branch"
+			},
+			"stats": {
+				"reward": "复古街",
+				"need": "商业街 平均常客等级 50 以上",
+				"event": "木佐典子"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customerRequest.txt 第 7 行（编号 41）",
+			"sourceVersion": "Switch 版 v4（更新 262144）",
+			"category": "剧情委托"
+		},
+		{
+			"id": "commission-r42",
+			"names": {
+				"zh-Hans": "进军时尚街",
+				"zh-Hant": "展店到時尚地區",
+				"ja": "おしゃれ街へ出店",
+				"en": "Stylish Town Branch"
+			},
+			"stats": {
+				"reward": "时尚街",
+				"need": "复古街 平均常客等级 60 以上",
+				"event": "木佐典子"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customerRequest.txt 第 8 行（编号 42）",
+			"sourceVersion": "Switch 版 v4（更新 262144）",
+			"category": "剧情委托"
+		},
+		{
+			"id": "commission-r43",
+			"names": {
+				"zh-Hans": "进军名流街",
+				"zh-Hant": "展店到名流社區",
+				"ja": "セレブ街へ出店",
+				"en": "Celebrity Town Branch"
+			},
+			"stats": {
+				"reward": "名流街",
+				"need": "时尚街 平均常客等级 60 以上",
+				"event": "木佐典子"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customerRequest.txt 第 9 行（编号 43）",
+			"sourceVersion": "Switch 版 v4（更新 262144）",
+			"category": "剧情委托"
+		},
+		{
+			"id": "commission-r8",
+			"names": {
+				"zh-Hans": "寻找食材之旅（肉桂、柠檬）",
+				"ja": "食材探しの旅",
+				"en": "Ingredient Search",
+				"zh-Hant": "尋找食材之旅"
+			},
+			"stats": {
+				"reward": "肉桂 柠檬",
+				"travelCost": 50000,
+				"need": "店铺人气 220 以上 且 开发饮品 1 次以上",
+				"event": "阿南商会"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customerRequest.txt 第 10 行（编号 8）",
+			"sourceVersion": "Switch 版 v4（更新 262144）",
+			"category": "剧情委托"
+		},
+		{
+			"id": "commission-r11",
+			"names": {
+				"zh-Hans": "寻找食材之旅（碳酸水、生姜）",
+				"ja": "食材探しの旅Ⅱ",
+				"en": "Ingredient SearchⅡ",
+				"zh-Hant": "尋找食材之旅"
+			},
+			"stats": {
+				"reward": "碳酸水 生姜",
+				"travelCost": 150000,
+				"need": "完成委托 寻找食材之旅（肉桂、柠檬） 且 店铺人气 450 以上",
+				"event": "阿南商会"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customerRequest.txt 第 11 行（编号 11）",
+			"sourceVersion": "Switch 版 v4（更新 262144）",
+			"category": "剧情委托"
+		},
+		{
+			"id": "commission-r13",
+			"names": {
+				"zh-Hans": "寻找食材之旅（豆沙、蛋黄）",
+				"ja": "食材探しの旅Ⅲ",
+				"en": "Ingredient SearchⅢ",
+				"zh-Hant": "尋找食材之旅"
+			},
+			"stats": {
+				"reward": "豆沙 蛋黄",
+				"travelCost": 400000,
+				"need": "完成委托 寻找食材之旅（碳酸水、生姜） 且 店铺人气 650 以上",
+				"event": "阿南商会"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customerRequest.txt 第 12 行（编号 13）",
+			"sourceVersion": "Switch 版 v4（更新 262144）",
+			"category": "剧情委托"
+		},
+		{
+			"id": "commission-r50",
+			"names": {
+				"zh-Hans": "远程工作者的预约",
+				"zh-Hant": "遠距工作者的訂位",
+				"ja": "リモートワーカーの予約",
+				"en": "Work-From-Homer's Booking"
+			},
+			"stats": {
+				"client": "远程工作者",
+				"reward": "远程工作者"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customerRequest.txt 第 13 行（编号 50）",
+			"sourceVersion": "Switch 版 v4（更新 262144）",
+			"category": "顾客委托"
+		},
+		{
+			"id": "commission-r53",
+			"names": {
+				"zh-Hans": "为学生的志愿出谋划策",
+				"zh-Hant": "和學生討論出路",
+				"ja": "教え子と進路相談",
+				"en": "Career Consultation"
+			},
+			"stats": {
+				"client": "教师",
+				"reward": "教师",
+				"need": "邻居 常客等级 20 以上"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customerRequest.txt 第 14 行（编号 53）",
+			"category": "顾客委托",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "commission-r54",
+			"names": {
+				"zh-Hans": "保育员的预约",
+				"zh-Hant": "保育員的訂位",
+				"ja": "保育士の予約",
+				"en": "Teacher's Booking"
+			},
+			"stats": {
+				"client": "保育员",
+				"reward": "保育员",
+				"need": "主妇 常客等级 30 以上"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customerRequest.txt 第 15 行（编号 54）",
+			"category": "顾客委托",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "commission-r55",
+			"names": {
+				"zh-Hans": "恩爱夫妻的预约",
+				"zh-Hant": "和睦夫妻的訂位",
+				"ja": "素敵な夫婦の予約",
+				"en": "Married Couple's Booking"
+			},
+			"stats": {
+				"client": "恩爱的夫妻",
+				"reward": "恩爱的夫妻",
+				"need": "消防队员 常客等级 40 以上 且 主妇 常客等级 40 以上"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customerRequest.txt 第 16 行（编号 55）",
+			"sourceVersion": "Switch 版 v4（更新 262144）",
+			"category": "顾客委托"
+		},
+		{
+			"id": "commission-r56",
+			"names": {
+				"zh-Hans": "购买汽车",
+				"zh-Hant": "購買車輛",
+				"ja": "車の購入",
+				"en": "A New Set of Wheels"
+			},
+			"stats": {
+				"client": "公司职员",
+				"reward": "出租车司机",
+				"need": "公司职员 常客等级 30 以上"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customerRequest.txt 第 17 行（编号 56）",
+			"sourceVersion": "Switch 版 v4（更新 262144）",
+			"category": "顾客委托"
+		},
+		{
+			"id": "commission-r57",
+			"names": {
+				"zh-Hans": "天才少年的预约",
+				"zh-Hant": "天才少年的訂位",
+				"ja": "天才少年の予約",
+				"en": "Whizz Kid's Booking"
+			},
+			"stats": {
+				"client": "天才少年",
+				"reward": "天才少年",
+				"need": "节目编导 常客等级 30 以上"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customerRequest.txt 第 18 行（编号 57）",
+			"sourceVersion": "Switch 版 v4（更新 262144）",
+			"category": "顾客委托"
+		},
+		{
+			"id": "commission-r58",
+			"names": {
+				"zh-Hans": "寻找律师",
+				"zh-Hant": "尋找律師",
+				"ja": "弁護士探し",
+				"en": "Legal Aid"
+			},
+			"stats": {
+				"client": "软件工程师",
+				"reward": "律师",
+				"need": "软件工程师 常客等级 30 以上"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customerRequest.txt 第 19 行（编号 58）",
+			"sourceVersion": "Switch 版 v4（更新 262144）",
+			"category": "顾客委托"
+		},
+		{
+			"id": "commission-r59",
+			"names": {
+				"zh-Hans": "文员的预约",
+				"zh-Hant": "事務員的訂位",
+				"ja": "事務員の予約",
+				"en": "Clerk's Booking"
+			},
+			"stats": {
+				"client": "文员",
+				"reward": "文员",
+				"need": "女强人 常客等级 30 以上"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customerRequest.txt 第 20 行（编号 59）",
+			"sourceVersion": "Switch 版 v4（更新 262144）",
+			"category": "顾客委托"
+		},
+		{
+			"id": "commission-r60",
+			"names": {
+				"zh-Hans": "画画的工作",
+				"zh-Hant": "畫圖的工作",
+				"ja": "絵を描く仕事",
+				"en": "A Kick in the Arts"
+			},
+			"stats": {
+				"client": "杂志记者",
+				"reward": "网页设计师",
+				"need": "杂志记者 常客等级 30 以上"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customerRequest.txt 第 21 行（编号 60）",
+			"sourceVersion": "Switch 版 v4（更新 262144）",
+			"category": "顾客委托"
+		},
+		{
+			"id": "commission-r61",
+			"names": {
+				"zh-Hans": "播音员的预约",
+				"zh-Hant": "主播的訂位",
+				"ja": "アナウンサーの予約",
+				"en": "Announcer's Booking"
+			},
+			"stats": {
+				"client": "播音员",
+				"reward": "播音员",
+				"need": "秘书 常客等级 30 以上"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customerRequest.txt 第 22 行（编号 61）",
+			"sourceVersion": "Switch 版 v4（更新 262144）",
+			"category": "顾客委托"
+		},
+		{
+			"id": "commission-r62",
+			"names": {
+				"zh-Hans": "工作搭档的预约",
+				"zh-Hant": "工作團隊的訂位",
+				"ja": "仕事仲間の予約",
+				"en": "Work Friends' Booking"
+			},
+			"stats": {
+				"client": "工作搭档",
+				"reward": "工作搭档",
+				"need": "节目编导 常客等级 40 以上 且 杂志记者 常客等级 40 以上 且 文员 常客等级 40 以上 且 律师 常客等级 40 以上"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customerRequest.txt 第 23 行（编号 62）",
+			"sourceVersion": "Switch 版 v4（更新 262144）",
+			"category": "顾客委托"
+		},
+		{
+			"id": "commission-r63",
+			"names": {
+				"zh-Hans": "吉他手的预约",
+				"zh-Hant": "吉他手的訂位",
+				"ja": "ギタリストの予約",
+				"en": "Guitarist's Booking"
+			},
+			"stats": {
+				"client": "吉他手",
+				"reward": "吉他手",
+				"need": "老爷爷 常客等级 30 以上"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customerRequest.txt 第 24 行（编号 63）",
+			"sourceVersion": "Switch 版 v4（更新 262144）",
+			"category": "顾客委托"
+		},
+		{
+			"id": "commission-r64",
+			"names": {
+				"zh-Hans": "艺人的预约",
+				"zh-Hant": "藝人的訂位",
+				"ja": "芸人の予約",
+				"en": "Artist's Booking"
+			},
+			"stats": {
+				"client": "艺人",
+				"reward": "艺人",
+				"need": "摄影师 常客等级 30 以上"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customerRequest.txt 第 25 行（编号 64）",
+			"sourceVersion": "Switch 版 v4（更新 262144）",
+			"category": "顾客委托"
+		},
+		{
+			"id": "commission-r65",
+			"names": {
+				"zh-Hans": "送给孙子的礼物",
+				"zh-Hant": "給孫子的伴手禮",
+				"ja": "孫へのお土産",
+				"en": "Gift Shopping"
+			},
+			"stats": {
+				"client": "老婆婆",
+				"reward": "独生女",
+				"need": "老婆婆 常客等级 30 以上"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customerRequest.txt 第 26 行（编号 65）",
+			"sourceVersion": "Switch 版 v4（更新 262144）",
+			"category": "顾客委托"
+		},
+		{
+			"id": "commission-r66",
+			"names": {
+				"zh-Hans": "资助印刷费",
+				"zh-Hant": "資助印刷費",
+				"ja": "印刷代の援助",
+				"en": "Fit to Print"
+			},
+			"stats": {
+				"client": "漫画家",
+				"reward": "非主流少女",
+				"need": "漫画家 常客等级 30 以上"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customerRequest.txt 第 27 行（编号 66）",
+			"sourceVersion": "Switch 版 v4（更新 262144）",
+			"category": "顾客委托"
+		},
+		{
+			"id": "commission-r67",
+			"names": {
+				"zh-Hans": "老年人俱乐部的预约",
+				"zh-Hant": "銀髮族俱樂部的訂位",
+				"ja": "老人クラブの予約",
+				"en": "Senior Team's Booking"
+			},
+			"stats": {
+				"client": "老年人俱乐部",
+				"reward": "老年人俱乐部",
+				"need": "老爷爷 常客等级 40 以上 且 小说家 常客等级 40 以上 且 老婆婆 常客等级 40 以上 且 房东 常客等级 40 以上"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customerRequest.txt 第 28 行（编号 67）",
+			"sourceVersion": "Switch 版 v4（更新 262144）",
+			"category": "顾客委托"
+		},
+		{
+			"id": "commission-r68",
+			"names": {
+				"zh-Hans": "想创业",
+				"zh-Hant": "想要創業",
+				"ja": "起業したい",
+				"en": "My First Startup"
+			},
+			"stats": {
+				"client": "大学生",
+				"reward": "创业家",
+				"need": "大学生 常客等级 30 以上"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customerRequest.txt 第 29 行（编号 68）",
+			"sourceVersion": "Switch 版 v4（更新 262144）",
+			"category": "顾客委托"
+		},
+		{
+			"id": "commission-r69",
+			"names": {
+				"zh-Hans": "协调员的预约",
+				"zh-Hant": "承辦專員的訂位",
+				"ja": "コーディネーターの予約",
+				"en": "Coordinator's Booking"
+			},
+			"stats": {
+				"client": "协调员",
+				"reward": "协调员",
+				"need": "演员 常客等级 30 以上"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customerRequest.txt 第 30 行（编号 69）",
+			"sourceVersion": "Switch 版 v4（更新 262144）",
+			"category": "顾客委托"
+		},
+		{
+			"id": "commission-r70",
+			"names": {
+				"zh-Hans": "模特出道",
+				"zh-Hant": "模特兒出道",
+				"ja": "モデルデビュー",
+				"en": "Modeling Debut"
+			},
+			"stats": {
+				"client": "女大学生",
+				"reward": "模特",
+				"need": "女大学生 常客等级 30 以上"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customerRequest.txt 第 31 行（编号 70）",
+			"sourceVersion": "Switch 版 v4（更新 262144）",
+			"category": "顾客委托"
+		},
+		{
+			"id": "commission-r71",
+			"names": {
+				"zh-Hans": "贵妇的预约",
+				"zh-Hant": "貴婦的訂位",
+				"ja": "マダムの予約",
+				"en": "Wealthy Lady's Booking"
+			},
+			"stats": {
+				"client": "贵妇",
+				"reward": "贵妇",
+				"need": "理发师 常客等级 30 以上"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customerRequest.txt 第 32 行（编号 71）",
+			"sourceVersion": "Switch 版 v4（更新 262144）",
+			"category": "顾客委托"
+		},
+		{
+			"id": "commission-r72",
+			"names": {
+				"zh-Hans": "寻找赞助商",
+				"zh-Hant": "尋求贊助者",
+				"ja": "スポンサー探し",
+				"en": "The Search for Sponsorship"
+			},
+			"stats": {
+				"client": "运动员",
+				"reward": "运动员",
+				"need": "设计师 常客等级 30 以上"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customerRequest.txt 第 33 行（编号 72）",
+			"sourceVersion": "Switch 版 v4（更新 262144）",
+			"category": "顾客委托"
+		},
+		{
+			"id": "commission-r73",
+			"names": {
+				"zh-Hans": "情侣的预约",
+				"zh-Hant": "情侶的訂位",
+				"ja": "カップルの予約",
+				"en": "Couple's Booking"
+			},
+			"stats": {
+				"client": "情侣",
+				"reward": "情侣",
+				"need": "大学生 常客等级 40 以上 且 女大学生 常客等级 40 以上"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customerRequest.txt 第 34 行（编号 73）",
+			"sourceVersion": "Switch 版 v4（更新 262144）",
+			"category": "顾客委托"
+		},
+		{
+			"id": "commission-r74",
+			"names": {
+				"zh-Hans": "想买股票",
+				"zh-Hant": "想要股票",
+				"ja": "株が欲しい",
+				"en": "Stocking Up"
+			},
+			"stats": {
+				"client": "家族继承人",
+				"reward": "会长",
+				"need": "家族继承人 常客等级 15 以上"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customerRequest.txt 第 35 行（编号 74）",
+			"sourceVersion": "Switch 版 v4（更新 262144）",
+			"category": "顾客委托"
+		},
+		{
+			"id": "commission-r75",
+			"names": {
+				"zh-Hans": "政治家的预约",
+				"zh-Hant": "政治家的訂位",
+				"ja": "政治家の予約",
+				"en": "Politician's Booking"
+			},
+			"stats": {
+				"client": "政治家",
+				"reward": "政治家",
+				"need": "医生 常客等级 30 以上"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customerRequest.txt 第 36 行（编号 75）",
+			"sourceVersion": "Switch 版 v4（更新 262144）",
+			"category": "顾客委托"
+		},
+		{
+			"id": "commission-r76",
+			"names": {
+				"zh-Hans": "资助活动经费",
+				"zh-Hant": "資助活動費",
+				"ja": "活動費の援助",
+				"en": "PR Support Fund"
+			},
+			"stats": {
+				"client": "视频博主",
+				"reward": "泰斗",
+				"need": "视频博主 常客等级 30 以上"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customerRequest.txt 第 37 行（编号 76）",
+			"sourceVersion": "Switch 版 v4（更新 262144）",
+			"category": "顾客委托"
+		},
+		{
+			"id": "commission-r77",
+			"names": {
+				"zh-Hans": "女演员的预约",
+				"zh-Hant": "女演員的訂位",
+				"ja": "女優の予約",
+				"en": "Actress's Booking"
+			},
+			"stats": {
+				"client": "女演员",
+				"reward": "女演员",
+				"need": "夫人 常客等级 30 以上"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customerRequest.txt 第 38 行（编号 77）",
+			"sourceVersion": "Switch 版 v4（更新 262144）",
+			"category": "顾客委托"
+		},
+		{
+			"id": "commission-r78",
+			"names": {
+				"zh-Hans": "当红童星的预约",
+				"zh-Hant": "知名童星的訂位",
+				"ja": "大物子役の予約",
+				"en": "Child Star's Booking"
+			},
+			"stats": {
+				"client": "当红童星",
+				"reward": "当红童星",
+				"need": "女社长 常客等级 30 以上"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customerRequest.txt 第 39 行（编号 78）",
+			"sourceVersion": "Switch 版 v4（更新 262144）",
+			"category": "顾客委托"
+		},
+		{
+			"id": "commission-r79",
+			"names": {
+				"zh-Hans": "购买不动产",
+				"zh-Hant": "購買不動產",
+				"ja": "不動産の購入",
+				"en": "Not-So-Free Real Estate"
+			},
+			"stats": {
+				"client": "投资家",
+				"reward": "地主",
+				"need": "投资家 常客等级 30 以上"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customerRequest.txt 第 40 行（编号 79）",
+			"sourceVersion": "Switch 版 v4（更新 262144）",
+			"category": "顾客委托"
+		},
+		{
+			"id": "commission-r80",
+			"names": {
+				"zh-Hans": "名流家族的预约",
+				"zh-Hant": "名流家族的訂位",
+				"ja": "セレブな家族の予約",
+				"en": "Celebrity Family's Booking"
+			},
+			"stats": {
+				"client": "名流家族",
+				"reward": "名流家族",
+				"need": "会长 常客等级 40 以上 且 夫人 常客等级 40 以上 且 家族继承人 常客等级 20 以上 且 投资家 常客等级 40 以上"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customerRequest.txt 第 41 行（编号 80）",
+			"sourceVersion": "Switch 版 v4（更新 262144）",
+			"category": "顾客委托"
+		},
+		{
+			"id": "commission-r14",
+			"names": {
+				"zh-Hans": "招待森野熊",
+				"zh-Hant": "出餐給森野熊",
+				"ja": "クマックスさんへ提供",
+				"en": "Bearington's Order"
+			},
+			"stats": {
+				"drink": "甜的饮品",
+				"client": "森野熊"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customerRequest.txt 第 42 行（编号 14）",
+			"category": "顾客委托",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据events.txt 第 89 行（编号 100）"
+		},
+		{
+			"id": "commission-r15",
+			"names": {
+				"zh-Hans": "招待招牌画手",
+				"zh-Hant": "出餐給招牌繪師",
+				"ja": "看板描きさんへ提供",
+				"en": "Board Artist's Order"
+			},
+			"stats": {
+				"drink": "香气十足的饮品",
+				"event": "招牌画手"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customerRequest.txt 第 43 行（编号 15）",
+			"category": "剧情委托",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据events.txt 第 99 行（编号 110）"
+		},
+		{
+			"id": "commission-r0",
+			"names": {
+				"zh-Hans": "黄油吐司和饮品",
+				"zh-Hant": "奶油吐司與飲品",
+				"ja": "バタートーストと飲み物",
+				"en": "Toast & Drink"
+			},
+			"stats": {
+				"drink": "清爽的饮品",
+				"client": "主妇",
+				"reward": "菜谱：黄油吐司",
+				"need": "一开始就有"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customerRequest.txt 第 44 行（编号 0）",
+			"sourceVersion": "Switch 版 v4（更新 262144）",
+			"category": "顾客委托"
+		},
+		{
+			"id": "commission-r51",
+			"names": {
+				"zh-Hans": "放松一刻",
+				"zh-Hant": "放鬆身心",
+				"ja": "ほっと一息",
+				"en": "A Moment to Relax"
+			},
+			"stats": {
+				"drink": "能让人放松的热饮",
+				"client": "自由职业者",
+				"reward": "消防队员",
+				"need": "自由职业者 常客等级 30 以上"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customerRequest.txt 第 45 行（编号 51）",
+			"sourceVersion": "Switch 版 v4（更新 262144）",
+			"category": "顾客委托"
+		},
+		{
+			"id": "commission-r52",
+			"names": {
+				"zh-Hans": "降温的饮品",
+				"zh-Hant": "沁涼飲品",
+				"ja": "涼しくなる飲み物",
+				"en": "A Couple of Cold Ones"
+			},
+			"stats": {
+				"drink": "工作时间也能喝的降温饮品",
+				"client": "消防队员",
+				"reward": "议事会会长",
+				"need": "消防队员 常客等级 30 以上"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customerRequest.txt 第 46 行（编号 52）",
+			"category": "顾客委托",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "commission-r100",
+			"names": {
+				"zh-Hans": "蛋包饭和饮品",
+				"zh-Hant": "蛋包飯與飲品",
+				"ja": "オムライスと飲み物",
+				"en": "Rice Omelet & Drink"
+			},
+			"stats": {
+				"drink": "茶",
+				"client": "男高中生",
+				"reward": "菜谱：蛋包饭",
+				"need": "男高中生 常客等级 30 以上"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customerRequest.txt 第 47 行（编号 100）",
+			"sourceVersion": "Switch 版 v4（更新 262144）",
+			"category": "顾客委托"
+		},
+		{
+			"id": "commission-r101",
+			"names": {
+				"zh-Hans": "刨冰和饮品",
+				"zh-Hant": "刨冰與飲品",
+				"ja": "かき氷と飲み物",
+				"en": "Shaved Ice & Drink"
+			},
+			"stats": {
+				"drink": "热饮",
+				"client": "男孩",
+				"reward": "菜谱：刨冰",
+				"need": "男孩 常客等级 15 以上"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customerRequest.txt 第 48 行（编号 101）",
+			"sourceVersion": "Switch 版 v4（更新 262144）",
+			"category": "顾客委托"
+		},
+		{
+			"id": "commission-r102",
+			"names": {
+				"zh-Hans": "热松饼和饮品",
+				"zh-Hant": "日式鬆餅與飲品",
+				"ja": "ホットケーキと飲み物",
+				"en": "Pancakes & Drink"
+			},
+			"stats": {
+				"drink": "甜甜的冰饮",
+				"client": "女孩",
+				"reward": "菜谱：热松饼",
+				"need": "女孩 常客等级 15 以上"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customerRequest.txt 第 49 行（编号 102）",
+			"sourceVersion": "Switch 版 v4（更新 262144）",
+			"category": "顾客委托"
+		},
+		{
+			"id": "commission-r103",
+			"names": {
+				"zh-Hans": "虾仁烩饭和饮品",
+				"zh-Hant": "蝦仁香料飯與飲品",
+				"ja": "エビピラフと飲み物",
+				"en": "Shrimp Pilaf & Drink"
+			},
+			"stats": {
+				"drink": "清爽的冰饮",
+				"client": "公司职员",
+				"reward": "菜谱：虾仁烩饭",
+				"need": "公司职员 常客等级 60 以上"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customerRequest.txt 第 50 行（编号 103）",
+			"sourceVersion": "Switch 版 v4（更新 262144）",
+			"category": "顾客委托"
+		},
+		{
+			"id": "commission-r104",
+			"names": {
+				"zh-Hans": "汉堡和饮品",
+				"zh-Hant": "漢堡與飲品",
+				"ja": "ハンバーガーと飲み物",
+				"en": "Hamburger & Drink"
+			},
+			"stats": {
+				"drink": "苦咖啡",
+				"client": "软件工程师",
+				"reward": "菜谱：汉堡",
+				"need": "软件工程师 常客等级 60 以上"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customerRequest.txt 第 51 行（编号 104）",
+			"sourceVersion": "Switch 版 v4（更新 262144）",
+			"category": "顾客委托"
+		},
+		{
+			"id": "commission-r105",
+			"names": {
+				"zh-Hans": "巧克力蛋糕和饮品",
+				"zh-Hant": "巧克力蛋糕與飲品",
+				"ja": "チョコケーキと飲み物",
+				"en": "Chocolate Cake & Drink"
+			},
+			"stats": {
+				"drink": "香气十足的热饮",
+				"client": "秘书",
+				"reward": "菜谱：巧克力蛋糕",
+				"need": "秘书 常客等级 60 以上"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customerRequest.txt 第 52 行（编号 105）",
+			"sourceVersion": "Switch 版 v4（更新 262144）",
+			"category": "顾客委托"
+		},
+		{
+			"id": "commission-r106",
+			"names": {
+				"zh-Hans": "茄汁意面和饮品",
+				"zh-Hant": "拿坡里義大利麵與飲品",
+				"ja": "ナポリタンと飲み物",
+				"en": "Pasta & Drink"
+			},
+			"stats": {
+				"drink": "清爽的热饮",
+				"client": "老婆婆",
+				"reward": "菜谱：茄汁意面",
+				"need": "老婆婆 常客等级 60 以上"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customerRequest.txt 第 53 行（编号 106）",
+			"sourceVersion": "Switch 版 v4（更新 262144）",
+			"category": "顾客委托"
+		},
+		{
+			"id": "commission-r107",
+			"names": {
+				"zh-Hans": "布丁圣代和饮品",
+				"zh-Hant": "法式布丁拼盤與飲品",
+				"ja": "プリンアラモードと飲み物",
+				"en": "Flan a la Mode & Drink"
+			},
+			"stats": {
+				"drink": "不亚于布丁圣代的豪华饮品",
+				"client": "非主流少女",
+				"reward": "菜谱：布丁圣代",
+				"need": "非主流少女 常客等级 30 以上"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customerRequest.txt 第 54 行（编号 107）",
+			"sourceVersion": "Switch 版 v4（更新 262144）",
+			"category": "顾客委托"
+		},
+		{
+			"id": "commission-r108",
+			"names": {
+				"zh-Hans": "水果塔和饮品",
+				"zh-Hant": "水果塔與飲品",
+				"ja": "フルーツタルトと飲み物",
+				"en": "Fruit Tart & Drink"
+			},
+			"stats": {
+				"drink": "甜甜的热饮",
+				"client": "童星",
+				"reward": "菜谱：水果塔",
+				"need": "童星 常客等级 15 以上"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customerRequest.txt 第 55 行（编号 108）",
+			"sourceVersion": "Switch 版 v4（更新 262144）",
+			"category": "顾客委托"
+		},
+		{
+			"id": "commission-r109",
+			"names": {
+				"zh-Hans": "水果芭菲和饮品",
+				"zh-Hant": "水果百匯與飲品",
+				"ja": "フルーツパフェと飲み物",
+				"en": "Fruit Parfait & Drink"
+			},
+			"stats": {
+				"drink": "苦苦的冰饮",
+				"client": "女大学生",
+				"reward": "菜谱：水果芭菲",
+				"need": "女大学生 常客等级 60 以上"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customerRequest.txt 第 56 行（编号 109）",
+			"sourceVersion": "Switch 版 v4（更新 262144）",
+			"category": "顾客委托"
+		},
+		{
+			"id": "commission-r110",
+			"names": {
+				"zh-Hans": "苹果派和饮品",
+				"zh-Hant": "蘋果派與飲品",
+				"ja": "アップルパイと飲み物",
+				"en": "Apple Pie & Drink"
+			},
+			"stats": {
+				"drink": "热茶",
+				"client": "女社长",
+				"reward": "菜谱：苹果派",
+				"need": "女社长 常客等级 60 以上"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customerRequest.txt 第 57 行（编号 110）",
+			"sourceVersion": "Switch 版 v4（更新 262144）",
+			"category": "顾客委托"
+		},
+		{
+			"id": "commission-r111",
+			"names": {
+				"zh-Hans": "果味果冻和饮品",
+				"zh-Hant": "水果果凍與飲品",
+				"ja": "フルーツゼリーと飲み物",
+				"en": "Fruit Gelatin & Drink"
+			},
+			"stats": {
+				"drink": "温热的软饮",
+				"client": "地主",
+				"reward": "菜谱：果味果冻",
+				"need": "地主 常客等级 30 以上"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customerRequest.txt 第 58 行（编号 111）",
+			"sourceVersion": "Switch 版 v4（更新 262144）",
+			"category": "顾客委托"
+		},
+		{
+			"id": "commission-r112",
+			"names": {
+				"zh-Hans": "咖啡冻和饮品",
+				"zh-Hant": "咖啡凍與飲品",
+				"ja": "コーヒーゼリーと飲み物",
+				"en": "Coffee Gelatin & Drink"
+			},
+			"stats": {
+				"drink": "咖啡",
+				"client": "律师",
+				"reward": "菜谱：咖啡冻",
+				"need": "律师 常客等级 30 以上"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customerRequest.txt 第 59 行（编号 112）",
+			"sourceVersion": "Switch 版 v4（更新 262144）",
+			"category": "顾客委托"
+		},
+		{
+			"id": "commission-r113",
+			"names": {
+				"zh-Hans": "奶油蛋糕和饮品",
+				"zh-Hant": "奶油蛋糕與飲品",
+				"ja": "ショートケーキと飲み物",
+				"en": "Shortcake & Drink"
+			},
+			"stats": {
+				"drink": "苦苦的热饮",
+				"client": "播音员",
+				"reward": "菜谱：奶油蛋糕",
+				"need": "播音员 常客等级 30 以上"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customerRequest.txt 第 60 行（编号 113）",
+			"sourceVersion": "Switch 版 v4（更新 262144）",
+			"category": "顾客委托"
+		},
+		{
+			"id": "commission-r114",
+			"names": {
+				"zh-Hans": "肉酱意面和饮品",
+				"zh-Hant": "肉醬義大利麵與飲品",
+				"ja": "ミートスパゲティと飲み物",
+				"en": "Bolognese & Drink"
+			},
+			"stats": {
+				"drink": "清爽的饮品",
+				"client": "艺人",
+				"reward": "菜谱：肉酱意面",
+				"need": "艺人 常客等级 30 以上"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customerRequest.txt 第 61 行（编号 114）",
+			"sourceVersion": "Switch 版 v4（更新 262144）",
+			"category": "顾客委托"
+		},
+		{
+			"id": "commission-r115",
+			"names": {
+				"zh-Hans": "布丁和饮品",
+				"zh-Hant": "布丁與飲品",
+				"ja": "プリンと飲み物",
+				"en": "Flan & Drink"
+			},
+			"stats": {
+				"drink": "热茶",
+				"client": "房东",
+				"reward": "菜谱：布丁",
+				"need": "房东 常客等级 30 以上"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customerRequest.txt 第 62 行（编号 115）",
+			"sourceVersion": "Switch 版 v4（更新 262144）",
+			"category": "顾客委托"
+		},
+		{
+			"id": "commission-r116",
+			"names": {
+				"zh-Hans": "混合三明治和饮品",
+				"zh-Hant": "總匯三明治與飲品",
+				"ja": "ミックスサンドと飲み物",
+				"en": "Sandwich Selection & Drink"
+			},
+			"stats": {
+				"drink": "冰咖啡",
+				"client": "协调员",
+				"reward": "菜谱：混合三明治",
+				"need": "协调员 常客等级 30 以上"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customerRequest.txt 第 63 行（编号 116）",
+			"sourceVersion": "Switch 版 v4（更新 262144）",
+			"category": "顾客委托"
+		},
+		{
+			"id": "commission-r117",
+			"names": {
+				"zh-Hans": "法式焗菜和饮品",
+				"zh-Hant": "焗烤與飲品",
+				"ja": "グラタンと飲み物",
+				"en": "Gratin & Drink"
+			},
+			"stats": {
+				"drink": "冰饮",
+				"client": "创业家",
+				"reward": "菜谱：法式焗菜",
+				"need": "创业家 常客等级 30 以上"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customerRequest.txt 第 64 行（编号 117）",
+			"sourceVersion": "Switch 版 v4（更新 262144）",
+			"category": "顾客委托"
+		},
+		{
+			"id": "commission-r118",
+			"names": {
+				"zh-Hans": "披萨吐司和饮品",
+				"zh-Hant": "吐司披薩與飲品",
+				"ja": "ピザトーストと飲み物",
+				"en": "Pizza Toast & Drink"
+			},
+			"stats": {
+				"drink": "冰冷的碳酸饮料",
+				"client": "泰斗",
+				"reward": "菜谱：披萨吐司",
+				"need": "泰斗 常客等级 30 以上"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customerRequest.txt 第 65 行（编号 118）",
+			"sourceVersion": "Switch 版 v4（更新 262144）",
+			"category": "顾客委托"
+		},
+		{
+			"id": "commission-r119",
+			"names": {
+				"zh-Hans": "巧克力芭菲和饮品",
+				"zh-Hant": "巧克力百匯與飲品",
+				"ja": "チョコパフェと飲み物",
+				"en": "Chocolate Parfait & Drink"
+			},
+			"stats": {
+				"drink": "苦咖啡",
+				"client": "当红童星",
+				"reward": "菜谱：巧克力芭菲",
+				"need": "当红童星 常客等级 30 以上"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customerRequest.txt 第 66 行（编号 119）",
+			"sourceVersion": "Switch 版 v4（更新 262144）",
+			"category": "顾客委托"
+		},
+		{
+			"id": "commission-r150",
+			"names": {
+				"zh-Hans": "美味的茶",
+				"zh-Hant": "好喝的茶",
+				"ja": "美味しいお茶",
+				"en": "Time for Tea"
+			},
+			"stats": {
+				"drink": "美味的茶",
+				"client": "议事会会长",
+				"reward": "抹茶",
+				"need": "议事会会长 常客等级 30 以上"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customerRequest.txt 第 67 行（编号 150）",
+			"sourceVersion": "Switch 版 v4（更新 262144）",
+			"category": "顾客委托"
+		},
+		{
+			"id": "commission-r151",
+			"names": {
+				"zh-Hans": "用苦味抵消",
+				"zh-Hant": "以苦味相抵",
+				"ja": "苦いので相殺",
+				"en": "Canceling It Out"
+			},
+			"stats": {
+				"drink": "苦的冰饮",
+				"client": "文员",
+				"reward": "可可粉",
+				"need": "文员 常客等级 30 以上"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customerRequest.txt 第 68 行（编号 151）",
+			"sourceVersion": "Switch 版 v4（更新 262144）",
+			"category": "顾客委托"
+		},
+		{
+			"id": "commission-r152",
+			"names": {
+				"zh-Hans": "提神的饮品",
+				"zh-Hant": "提神的一杯",
+				"ja": "目覚めの一杯",
+				"en": "Starting the Day Right"
+			},
+			"stats": {
+				"drink": "提神的饮品",
+				"client": "远程工作者",
+				"reward": "薄荷",
+				"need": "远程工作者 常客等级 30 以上"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customerRequest.txt 第 69 行（编号 152）",
+			"sourceVersion": "Switch 版 v4（更新 262144）",
+			"category": "顾客委托"
+		},
+		{
+			"id": "commission-r153",
+			"names": {
+				"zh-Hans": "需要放松",
+				"zh-Hant": "想要放鬆",
+				"ja": "リラックスしたい",
+				"en": "Aromatherapy"
+			},
+			"stats": {
+				"drink": "香气浓郁，能够让人放松的饮品",
+				"client": "教师",
+				"reward": "美食香料",
+				"need": "教师 常客等级 30 以上"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customerRequest.txt 第 70 行（编号 153）",
+			"sourceVersion": "Switch 版 v4（更新 262144）",
+			"category": "顾客委托"
+		},
+		{
+			"id": "commission-r154",
+			"names": {
+				"zh-Hans": "防止打瞌睡",
+				"zh-Hant": "預防打瞌睡",
+				"ja": "居眠り防止",
+				"en": "A Real Eye-Opener"
+			},
+			"stats": {
+				"drink": "提神的饮品",
+				"client": "出租车司机",
+				"reward": "鲜奶油",
+				"need": "出租车司机 常客等级 30 以上"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customerRequest.txt 第 71 行（编号 154）",
+			"sourceVersion": "Switch 版 v4（更新 262144）",
+			"category": "顾客委托"
+		},
+		{
+			"id": "commission-r155",
+			"names": {
+				"zh-Hans": "美味的牛奶",
+				"zh-Hant": "好喝的牛奶",
+				"ja": "おいしい牛乳",
+				"en": "Daily Dose of Calcium"
+			},
+			"stats": {
+				"drink": "最美味的牛奶",
+				"client": "天才少年",
+				"reward": "棉花糖",
+				"need": "天才少年 常客等级 30 以上"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customerRequest.txt 第 72 行（编号 155）",
+			"sourceVersion": "Switch 版 v4（更新 262144）",
+			"category": "顾客委托"
+		},
+		{
+			"id": "commission-r164",
+			"names": {
+				"zh-Hans": "豪华的饮品",
+				"zh-Hant": "豪華飲品",
+				"ja": "派手な飲み物",
+				"en": "High-Class Refreshment"
+			},
+			"stats": {
+				"drink": "豪华的饮品",
+				"client": "女强人",
+				"reward": "杏仁",
+				"need": "女强人 常客等级 60 以上"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customerRequest.txt 第 73 行（编号 164）",
+			"sourceVersion": "Switch 版 v4（更新 262144）",
+			"category": "顾客委托"
+		},
+		{
+			"id": "commission-r157",
+			"names": {
+				"zh-Hans": "睡前的饮品",
+				"zh-Hant": "睡前的一杯",
+				"ja": "おやすみ前の一杯",
+				"en": "Bedtime Brew"
+			},
+			"stats": {
+				"drink": "安神的饮品",
+				"client": "小说家",
+				"reward": "巧克力酱",
+				"need": "小说家 常客等级 30 以上"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customerRequest.txt 第 74 行（编号 157）",
+			"sourceVersion": "Switch 版 v4（更新 262144）",
+			"category": "顾客委托"
+		},
+		{
+			"id": "commission-r158",
+			"names": {
+				"zh-Hans": "刺激的饮品",
+				"zh-Hant": "刺激口感的飲品",
+				"ja": "はじける飲み物",
+				"en": "Something Fresh"
+			},
+			"stats": {
+				"drink": "酷爽的饮品",
+				"client": "吉他手",
+				"reward": "威化",
+				"need": "吉他手 常客等级 30 以上"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customerRequest.txt 第 75 行（编号 158）",
+			"sourceVersion": "Switch 版 v4（更新 262144）",
+			"category": "顾客委托"
+		},
+		{
+			"id": "commission-r159",
+			"names": {
+				"zh-Hans": "熬夜前的饮品",
+				"zh-Hant": "熬夜前的一杯",
+				"ja": "徹夜前の一杯",
+				"en": "The All-Nighter's Friend"
+			},
+			"stats": {
+				"drink": "甜咖啡",
+				"client": "漫画家",
+				"reward": "冰淇淋",
+				"need": "漫画家 常客等级 60 以上"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customerRequest.txt 第 76 行（编号 159）",
+			"sourceVersion": "Switch 版 v4（更新 262144）",
+			"category": "顾客委托"
+		},
+		{
+			"id": "commission-r160",
+			"names": {
+				"zh-Hans": "香甜的茶",
+				"zh-Hant": "香甜的茶",
+				"ja": "甘いお茶",
+				"en": "Sweet Tea, Sweetie"
+			},
+			"stats": {
+				"drink": "甜的茶",
+				"client": "独生女",
+				"reward": "切块水果",
+				"need": "独生女 常客等级 30 以上"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customerRequest.txt 第 77 行（编号 160）",
+			"sourceVersion": "Switch 版 v4（更新 262144）",
+			"category": "顾客委托"
+		},
+		{
+			"id": "commission-r161",
+			"names": {
+				"zh-Hans": "呵护嗓子",
+				"zh-Hant": "不刺激喉嚨",
+				"ja": "喉に優しく",
+				"en": "Don't Be Sore"
+			},
+			"stats": {
+				"drink": "呵护嗓子的饮品",
+				"client": "演员",
+				"reward": "焦糖酱",
+				"need": "演员 常客等级 60 以上"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customerRequest.txt 第 78 行（编号 161）",
+			"sourceVersion": "Switch 版 v4（更新 262144）",
+			"category": "顾客委托"
+		},
+		{
+			"id": "commission-r162",
+			"names": {
+				"zh-Hans": "保持身材",
+				"zh-Hant": "維持體態",
+				"ja": "スタイル維持",
+				"en": "Healthy Choice"
+			},
+			"stats": {
+				"drink": "无糖的热饮",
+				"client": "模特",
+				"reward": "珍珠",
+				"need": "模特 常客等级 30 以上"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customerRequest.txt 第 79 行（编号 162）",
+			"sourceVersion": "Switch 版 v4（更新 262144）",
+			"category": "顾客委托"
+		},
+		{
+			"id": "commission-r163",
+			"names": {
+				"zh-Hans": "茶话会的饮品",
+				"zh-Hant": "茶會的飲品",
+				"ja": "お茶会の飲み物",
+				"en": "Tea Party Tea"
+			},
+			"stats": {
+				"client": "贵妇",
+				"reward": "华夫饼",
+				"need": "贵妇 常客等级 30 以上"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customerRequest.txt 第 80 行（编号 163）",
+			"category": "顾客委托",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "commission-r156",
+			"names": {
+				"zh-Hans": "暖心的饮品",
+				"zh-Hant": "心暖暖的飲品",
+				"ja": "心温める飲み物",
+				"en": "Warming a Frozen Heart"
+			},
+			"stats": {
+				"drink": "顶级的咖啡",
+				"client": "政治家",
+				"reward": "香肠",
+				"need": "政治家 常客等级 30 以上"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customerRequest.txt 第 81 行（编号 156）",
+			"sourceVersion": "Switch 版 v4（更新 262144）",
+			"category": "顾客委托"
+		},
+		{
+			"id": "commission-r165",
+			"names": {
+				"zh-Hans": "清凉的饮品",
+				"zh-Hant": "颯爽的一杯",
+				"ja": "クールな一杯",
+				"en": "Play It Cool"
+			},
+			"stats": {
+				"drink": "醒脑的清凉饮品",
+				"client": "女演员",
+				"reward": "花",
+				"need": "女演员 常客等级 30 以上"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customerRequest.txt 第 82 行（编号 165）",
+			"sourceVersion": "Switch 版 v4（更新 262144）",
+			"category": "顾客委托"
+		},
+		{
+			"id": "commission-r130",
+			"names": {
+				"zh-Hans": "卖花",
+				"zh-Hant": "出售花朵",
+				"ja": "お花の販売",
+				"en": "A Fragrant Opportunity"
+			},
+			"stats": {
+				"client": "保育员",
+				"reward": "鲜花柜台",
+				"need": "保育员 常客等级 30 以上"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customerRequest.txt 第 83 行（编号 130）",
+			"sourceVersion": "Switch 版 v4（更新 262144）",
+			"category": "顾客委托"
+		},
+		{
+			"id": "commission-r131",
+			"names": {
+				"zh-Hans": "和动物互动",
+				"zh-Hant": "與動物互動",
+				"ja": "動物とのふれあい",
+				"en": "Animal Magnetism"
+			},
+			"stats": {
+				"client": "恩爱的夫妻",
+				"reward": "动物互动区",
+				"need": "恩爱的夫妻 常客等级 30 以上"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customerRequest.txt 第 84 行（编号 131）",
+			"sourceVersion": "Switch 版 v4（更新 262144）",
+			"category": "顾客委托"
+		},
+		{
+			"id": "commission-r132",
+			"names": {
+				"zh-Hans": "存放书籍",
+				"zh-Hant": "想放些書",
+				"ja": "本を置きたい",
+				"en": "Bookworms, Unite!"
+			},
+			"stats": {
+				"client": "杂志记者",
+				"reward": "书架",
+				"need": "杂志记者 常客等级 60 以上"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customerRequest.txt 第 85 行（编号 132）",
+			"sourceVersion": "Switch 版 v4（更新 262144）",
+			"category": "顾客委托"
+		},
+		{
+			"id": "commission-r133",
+			"names": {
+				"zh-Hans": "需要办公环境",
+				"zh-Hant": "希望有能工作的環境",
+				"ja": "仕事環境が欲しい",
+				"en": "A Place to Work"
+			},
+			"stats": {
+				"client": "网页设计师",
+				"reward": "办公包房",
+				"need": "网页设计师 常客等级 30 以上"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customerRequest.txt 第 86 行（编号 133）",
+			"sourceVersion": "Switch 版 v4（更新 262144）",
+			"category": "顾客委托"
+		},
+		{
+			"id": "commission-r134",
+			"names": {
+				"zh-Hans": "一起玩桌游吧",
+				"zh-Hant": "來玩桌遊吧",
+				"ja": "ボードゲームで遊ぼう",
+				"en": "Prepare to Be Boarded"
+			},
+			"stats": {
+				"client": "工作搭档",
+				"reward": "桌游",
+				"need": "工作搭档 常客等级 30 以上"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customerRequest.txt 第 87 行（编号 134）",
+			"sourceVersion": "Switch 版 v4（更新 262144）",
+			"category": "顾客委托"
+		},
+		{
+			"id": "commission-r135",
+			"names": {
+				"zh-Hans": "复古收藏",
+				"zh-Hant": "懷舊收藏",
+				"ja": "レトロコレクション",
+				"en": "Retro Decor"
+			},
+			"stats": {
+				"client": "摄影师",
+				"reward": "怀旧博物馆",
+				"need": "摄影师 常客等级 60 以上"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customerRequest.txt 第 88 行（编号 135）",
+			"sourceVersion": "Switch 版 v4（更新 262144）",
+			"category": "顾客委托"
+		},
+		{
+			"id": "commission-r137",
+			"names": {
+				"zh-Hans": "接管大树",
+				"zh-Hant": "轉讓大型樹木",
+				"ja": "大きな木の引き取り",
+				"en": "A Tree-mendous Problem"
+			},
+			"stats": {
+				"client": "老年人俱乐部",
+				"reward": "大树",
+				"need": "老年人俱乐部 常客等级 30 以上"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customerRequest.txt 第 89 行（编号 137）",
+			"sourceVersion": "Switch 版 v4（更新 262144）",
+			"category": "顾客委托"
+		},
+		{
+			"id": "commission-r138",
+			"names": {
+				"zh-Hans": "卖饰品",
+				"zh-Hant": "出售飾品",
+				"ja": "アクセサリー販売",
+				"en": "Accessorize!"
+			},
+			"stats": {
+				"client": "设计师",
+				"reward": "杂货柜台",
+				"need": "设计师 常客等级 60 以上"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customerRequest.txt 第 90 行（编号 138）",
+			"sourceVersion": "Switch 版 v4（更新 262144）",
+			"category": "顾客委托"
+		},
+		{
+			"id": "commission-r139",
+			"names": {
+				"zh-Hans": "设立足浴区",
+				"zh-Hant": "導入湯揉",
+				"ja": "湯もみの導入",
+				"en": "Rest Those Tired Bones"
+			},
+			"stats": {
+				"client": "运动员",
+				"reward": "足浴区",
+				"need": "运动员 常客等级 30 以上"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customerRequest.txt 第 91 行（编号 139）",
+			"sourceVersion": "Switch 版 v4（更新 262144）",
+			"category": "顾客委托"
+		},
+		{
+			"id": "commission-r140",
+			"names": {
+				"zh-Hans": "小鸟的啼叫",
+				"zh-Hant": "小鳥的鳴叫聲",
+				"ja": "小鳥のさえずり",
+				"en": "Birds of a Feather"
+			},
+			"stats": {
+				"client": "情侣",
+				"reward": "小鸟",
+				"need": "情侣 常客等级 30 以上"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customerRequest.txt 第 92 行（编号 140）",
+			"sourceVersion": "Switch 版 v4（更新 262144）",
+			"category": "顾客委托"
+		},
+		{
+			"id": "commission-r141",
+			"names": {
+				"zh-Hans": "出借艺术品",
+				"zh-Hant": "出借美術品",
+				"ja": "美術品の貸し出し",
+				"en": "Art for the Masses"
+			},
+			"stats": {
+				"client": "会长",
+				"reward": "艺术展区",
+				"need": "会长 常客等级 30 以上"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customerRequest.txt 第 93 行（编号 141）",
+			"sourceVersion": "Switch 版 v4（更新 262144）",
+			"category": "顾客委托"
+		},
+		{
+			"id": "commission-r142",
+			"names": {
+				"zh-Hans": "茶道培训班",
+				"zh-Hant": "茶道學校",
+				"ja": "茶道スクール",
+				"en": "The Way of the Tea Drinker"
+			},
+			"stats": {
+				"client": "夫人",
+				"reward": "茶道体验",
+				"need": "夫人 常客等级 60 以上"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customerRequest.txt 第 94 行（编号 142）",
+			"sourceVersion": "Switch 版 v4（更新 262144）",
+			"category": "顾客委托"
+		},
+		{
+			"id": "commission-r143",
+			"names": {
+				"zh-Hans": "推荐篝火暖炉",
+				"zh-Hant": "推薦的篝火爐",
+				"ja": "焚き火ストーブのすすめ",
+				"en": "Rustic Home Cooking"
+			},
+			"stats": {
+				"client": "名流家族",
+				"reward": "篝火暖炉",
+				"need": "名流家族 常客等级 30 以上"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customerRequest.txt 第 95 行（编号 143）",
+			"sourceVersion": "Switch 版 v4（更新 262144）",
+			"category": "顾客委托"
+		}
+	]
+}

@@ -1,0 +1,324 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "cafe-master-story",
+	"type": "competition",
+	"label": "品鉴会与金奖解锁",
+	"columns": {
+		"level": {
+			"label": "评审难度"
+		},
+		"theme": {
+			"label": "主题"
+		},
+		"fee": {
+			"label": "报名费"
+		},
+		"prize": {
+			"label": "奖金"
+		},
+		"condition": {
+			"label": "参赛条件"
+		},
+		"gold": {
+			"label": "金奖解锁"
+		},
+		"judges": {
+			"label": "评委"
+		},
+		"host": {
+			"label": "主持人（推测）"
+		}
+	},
+	"items": [
+		{
+			"id": "competition-1",
+			"names": {
+				"zh-Hans": "街区美食赛",
+				"zh-Hant": "小鎮美食獎",
+				"ja": "町内グルメアワード",
+				"en": "Local Gourmet Award"
+			},
+			"description": {
+				"zh-Hans": "评选本街区内美味佳肴的品鉴会"
+			},
+			"stats": {
+				"level": 1,
+				"theme": "任意套餐",
+				"fee": 35000,
+				"prize": 100000,
+				"condition": "一开始就有",
+				"gold": "彩绘玻璃、关东美食赛",
+				"judges": "村松健司、里山里子、上野伴太",
+				"host": "执行委员会"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/contest.txt 第 2 行（编号 0）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 contest.txt 第 3 行（编号 1）"
+		},
+		{
+			"id": "competition-2",
+			"names": {
+				"zh-Hans": "关东美食赛",
+				"zh-Hant": "關東美食獎",
+				"ja": "関東グルメアワード",
+				"en": "Regional Gourmet Award"
+			},
+			"description": {
+				"zh-Hans": "评选关东地区美味佳肴的品鉴会"
+			},
+			"stats": {
+				"level": 2,
+				"theme": "任意套餐",
+				"fee": 70000,
+				"prize": 250000,
+				"condition": "街区美食赛 获得金奖",
+				"gold": "沙发套件、日本美食争霸赛",
+				"judges": "富士苹果、伊达日美子、八角大王",
+				"host": "关东评审会"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/contest.txt 第 3 行（编号 1）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 contest.txt 第 4 行（编号 2）"
+		},
+		{
+			"id": "competition-3",
+			"names": {
+				"zh-Hans": "日本美食争霸赛",
+				"zh-Hant": "日本國民美食",
+				"ja": "グルメ・オブ・ジャパン",
+				"en": "National Gourmet Award"
+			},
+			"stats": {
+				"level": 3,
+				"theme": "任意套餐",
+				"fee": 100000,
+				"prize": 450000,
+				"condition": "关东美食赛 获得金奖",
+				"gold": "壁炉、国际美食竞赛",
+				"judges": "梅田弹正、都稻荷、大道寺三郎"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/contest.txt 第 4 行（编号 2）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据contest.txt 第 5 行（编号 3）"
+		},
+		{
+			"id": "competition-4",
+			"names": {
+				"zh-Hans": "国际美食竞赛",
+				"zh-Hant": "國際美食大賽",
+				"ja": "国際グルメコンテスト",
+				"en": "International Gourmet Award"
+			},
+			"stats": {
+				"level": 4,
+				"theme": "任意套餐",
+				"fee": 140000,
+				"prize": 700000,
+				"condition": "日本美食争霸赛 获得金奖",
+				"gold": "烹饪吧台、开罗世界精选赛",
+				"judges": "吵闹名流、流浪主厨、茄汁意面财阀"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/contest.txt 第 5 行（编号 3）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据contest.txt 第 6 行（编号 4）"
+		},
+		{
+			"id": "competition-5",
+			"names": {
+				"zh-Hans": "开罗世界精选赛",
+				"zh-Hant": "世界開羅精選",
+				"ja": "ワールド・カイロ・セレクション",
+				"en": "Global Gourmet Award"
+			},
+			"stats": {
+				"level": 5,
+				"theme": "任意套餐",
+				"fee": 210000,
+				"prize": 1000000,
+				"condition": "国际美食竞赛 获得金奖",
+				"gold": "开罗君喷泉",
+				"judges": "森野熊、极猩猩、开罗君"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/contest.txt 第 6 行（编号 4）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "competition-6",
+			"names": {
+				"zh-Hans": "早安大赛",
+				"zh-Hant": "早安大獎",
+				"ja": "グッドモーニング大賞",
+				"en": "\"Good Morning\" Award"
+			},
+			"description": {
+				"zh-Hans": "为早餐爱好者举办的早餐套餐品鉴会"
+			},
+			"stats": {
+				"level": 1,
+				"theme": "早餐套餐",
+				"fee": 35000,
+				"prize": 100000,
+				"condition": "一开始就有",
+				"gold": "四季盆栽、早餐套餐、乖孩子大赛",
+				"judges": "三桥朝子、金华公太郎、极乐航",
+				"host": "早上好协会"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/contest.txt 第 7 行（编号 5）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 contest.txt 第 8 行（编号 10）",
+			"note": "品鉴会表将早餐套餐列为金奖解锁，套餐表标注为“初始可用；早安大赛举办时”。开放时机待实测。"
+		},
+		{
+			"id": "competition-7",
+			"names": {
+				"zh-Hans": "乖孩子大赛",
+				"zh-Hant": "乖孩子大獎",
+				"ja": "よい子大賞",
+				"en": "Honor Student Award"
+			},
+			"description": {
+				"zh-Hans": "儿童协会主办的品鉴会"
+			},
+			"stats": {
+				"level": 1.5,
+				"theme": "儿童套餐",
+				"fee": 20000,
+				"prize": 180000,
+				"condition": "早安大赛 获得金奖",
+				"gold": "气球、儿童套餐、咖啡馆大赛",
+				"judges": "男孩、女孩、主妇",
+				"host": "乖孩子协会"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/contest.txt 第 8 行（编号 10）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 contest.txt 第 9 行（编号 6）",
+			"note": "品鉴会表将儿童套餐列为金奖解锁，套餐表标注为“乖孩子大赛举办时”。开放时机待实测。"
+		},
+		{
+			"id": "competition-8",
+			"names": {
+				"zh-Hans": "咖啡馆大赛",
+				"zh-Hant": "咖啡大獎",
+				"ja": "カッフェー大賞",
+				"en": "Caffe Cafe Award"
+			},
+			"description": {
+				"zh-Hans": "评选适合搭配咖啡的料理的品鉴会"
+			},
+			"stats": {
+				"level": 2,
+				"theme": "咖啡套餐",
+				"fee": 20000,
+				"prize": 250000,
+				"condition": "乖孩子大赛 获得金奖",
+				"gold": "烹饪吧台、咖啡套餐、下午茶大赛",
+				"judges": "星野旺达、武藤布莱克、巴里斯·塞尔当",
+				"host": "咖啡爱好会"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/contest.txt 第 9 行（编号 6）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 contest.txt 第 13 行（编号 7）",
+			"note": "品鉴会表将咖啡套餐列为金奖解锁，套餐表标注为“初始可用；咖啡馆大赛举办时”。开放时机待实测。"
+		},
+		{
+			"id": "competition-9",
+			"names": {
+				"zh-Hans": "少女大赛",
+				"zh-Hant": "少女大獎",
+				"ja": "乙女大賞",
+				"en": "Gourmet Girls Award"
+			},
+			"stats": {
+				"level": 2.5,
+				"theme": "淑女套餐",
+				"fee": 28000,
+				"prize": 380000,
+				"gold": "四季摆设、淑女套餐、健康大赛",
+				"judges": "若本芹、红花朱美、桃山桃子",
+				"host": "桃色少女队"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/contest.txt 第 10 行（编号 9）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据contest.txt 第 11 行（编号 8）"
+		},
+		{
+			"id": "competition-10",
+			"names": {
+				"zh-Hans": "健康大赛",
+				"zh-Hant": "健康大獎",
+				"ja": "ヘルシー大賞",
+				"en": "Healthy Eating Award"
+			},
+			"description": {
+				"zh-Hans": "评选健康的美味佳肴的品鉴会"
+			},
+			"stats": {
+				"level": 3,
+				"theme": "健康套餐",
+				"fee": 28000,
+				"prize": 450000,
+				"condition": "少女大赛 获得金奖",
+				"gold": "小盐、健康套餐、相扑大赛",
+				"judges": "樱田沙拉、散步巨匠、六本木阿梅",
+				"host": "健康推进队"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/contest.txt 第 11 行（编号 8）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 contest.txt 第 12 行（编号 11）",
+			"note": "品鉴会表将健康套餐列为金奖解锁，套餐表标注为“健康大赛举办时”。开放时机待实测。"
+		},
+		{
+			"id": "competition-11",
+			"names": {
+				"zh-Hans": "相扑大赛",
+				"zh-Hant": "相撲大獎",
+				"ja": "どすこい大賞",
+				"en": "Supersize Award"
+			},
+			"description": {
+				"zh-Hans": "由大胃王们评选大份量美食的品鉴会"
+			},
+			"stats": {
+				"level": 3.5,
+				"theme": "大份量套餐",
+				"fee": 35000,
+				"prize": 600000,
+				"condition": "健康大赛 获得金奖",
+				"gold": "幽灵摆设、大份量套餐、下午茶大赛",
+				"judges": "运动部、大胃王、相扑力士",
+				"host": "相扑团"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/contest.txt 第 12 行（编号 11）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 contest.txt 第 13 行（编号 7）",
+			"note": "品鉴会表将大份量套餐列为金奖解锁，套餐表标注为“相扑大赛举办时”。开放时机待实测。"
+		},
+		{
+			"id": "competition-12",
+			"names": {
+				"zh-Hans": "下午茶大赛",
+				"zh-Hant": "下午茶大獎",
+				"ja": "アフタヌーンティー大賞",
+				"en": "Afternoon Tea Award"
+			},
+			"description": {
+				"zh-Hans": "评选适合搭配红茶的料理的品鉴会"
+			},
+			"stats": {
+				"level": 4.5,
+				"theme": "红茶套餐",
+				"fee": 40000,
+				"prize": 900000,
+				"condition": "咖啡馆大赛 获得金奖 且 相扑大赛 获得金奖",
+				"gold": "管风琴、红茶套餐",
+				"judges": "管家、蝴蝶梦子、银河夫人",
+				"host": "茶饮同好会"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/contest.txt 第 13 行（编号 7）",
+			"sourceVersion": "Switch 版 v4（更新 262144）",
+			"note": "品鉴会表将红茶套餐列为金奖解锁，套餐表标注为“下午茶大赛举办时”。开放时机待实测。"
+		}
+	]
+}

@@ -1,0 +1,41 @@
+# dependencies
+node_modules/
+
+# build output
+dist/
+.astro/
+.turbo/
+.wrangler/
+apps/web/public/game-icons/
+apps/web/public/game-media/
+apps/web/src/catalog-preview/
+apps/ui/public/game-icons/
+__pycache__/
+*.pyc
+
+# Amp orb portal registrations (written per orb)
+.amp/portals/*
+
+# env
+.env
+.env.*
+!.env.example
+
+# logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# editor / os
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+
+# pixel-art reference samples (study only, never commit)
+packages/pixel/.ref-cache/
+
+# Local game artwork is not part of the open data release.
+packages/data/games/*/catalog/
+packages/data/games/*/combo-icons/

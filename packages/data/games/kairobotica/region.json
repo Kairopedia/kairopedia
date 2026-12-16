@@ -1,0 +1,293 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "kairobotica",
+	"type": "region",
+	"label": "行星与文化等级",
+	"columns": {
+		"weather": {
+			"label": "天气"
+		},
+		"friendship": {
+			"label": "友好度上限"
+		},
+		"initial": {
+			"label": "初始文化点数（估）"
+		},
+		"thresholds": {
+			"label": "文化 1～5 级所需点数（估）"
+		},
+		"visitors": {
+			"label": "最少访客（估）"
+		},
+		"event": {
+			"label": "相关剧情触发条件"
+		},
+		"attention": {
+			"label": "关注周数（估）"
+		},
+		"gap": {
+			"label": "满意度／学识差值（估）"
+		},
+		"income": {
+			"label": "收入（估）"
+		},
+		"actions": {
+			"label": "每次来访的行动数（估）"
+		},
+		"guests": {
+			"label": "文化 1～5 级访客编号（行星表）"
+		}
+	},
+	"items": [
+		{
+			"id": "region-1",
+			"names": {
+				"zh-Hans": "地球",
+				"zh-Hant": "地球",
+				"ja": "地球",
+				"en": "Earth"
+			},
+			"stats": {
+				"weather": "温暖",
+				"friendship": 30,
+				"initial": 3,
+				"thresholds": "0 → 1 → 2 → 3 → 2,500",
+				"visitors": 3,
+				"event": "已完成巡视欧亚大陆地区",
+				"attention": 128,
+				"gap": "32 / 1",
+				"income": 10000,
+				"actions": 3,
+				"guests": "50、51 → 50、51 → 50、51 → 50、51 → 0、1、2、3"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/planet.txt 第 1 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 fixEventList.txt 第 76 行"
+		},
+		{
+			"id": "region-2",
+			"names": {
+				"zh-Hans": "火辣星",
+				"zh-Hant": "火辣星",
+				"ja": "カラカラ星",
+				"en": "Parcho"
+			},
+			"stats": {
+				"weather": "干燥",
+				"friendship": 42,
+				"initial": 0,
+				"thresholds": "0 → 1,000 → 30,000 → 60,000 → 120,000",
+				"visitors": 3,
+				"event": "与地球的友好度达到最大、游戏自动触发剧情",
+				"attention": 128,
+				"gap": "48 / 1",
+				"income": 10000,
+				"actions": 3,
+				"guests": "52、53 → 54、55 → 56、57 → 58、59 → 4、5、6、7、8"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/planet.txt 第 2 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 fixEventList.txt 第 75 行、fixEventList.txt 第 85 行"
+		},
+		{
+			"id": "region-3",
+			"names": {
+				"zh-Hans": "海洋星",
+				"zh-Hant": "海洋星",
+				"ja": "オミジュ星",
+				"en": "Oceana"
+			},
+			"stats": {
+				"weather": "多湿",
+				"friendship": 50,
+				"initial": 0,
+				"thresholds": "0 → 2,000 → 45,000 → 80,000 → 150,000",
+				"visitors": 5,
+				"event": "完成委托「发现了年糕嘭」",
+				"attention": 128,
+				"gap": "64 / 1",
+				"income": 10000,
+				"actions": 3,
+				"guests": "60、61 → 62、63 → 64、65 → 66、67 → 9、10、11、12、13"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/planet.txt 第 3 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 fixEventList.txt 第 96 行"
+		},
+		{
+			"id": "region-4",
+			"names": {
+				"zh-Hans": "潮湿星",
+				"zh-Hant": "潮濕星",
+				"ja": "じめっと星",
+				"en": "Humidus"
+			},
+			"stats": {
+				"weather": "多湿",
+				"friendship": 60,
+				"initial": 3,
+				"thresholds": "0 → 1 → 2 → 150,000 → 300,000",
+				"visitors": 6,
+				"event": "与海洋星的友好度达到最大",
+				"attention": 128,
+				"gap": "80 / 1",
+				"income": 10000,
+				"actions": 3,
+				"guests": "31 → 31 → 31 → 32 → 33"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/planet.txt 第 4 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 fixEventList.txt 第 92 行"
+		},
+		{
+			"id": "region-5",
+			"names": {
+				"zh-Hans": "大福星",
+				"zh-Hant": "大福星",
+				"ja": "だいふく星",
+				"en": "Sucrosia"
+			},
+			"stats": {
+				"weather": "温暖",
+				"friendship": 90,
+				"initial": 0,
+				"thresholds": "0 → 8,000 → 50,000 → 150,000 → 500,000",
+				"visitors": 6,
+				"event": "完成委托「发现了新的星球！！」",
+				"attention": 128,
+				"gap": "96 / 1",
+				"income": 10000,
+				"actions": 3,
+				"guests": "68、69 → 70、71 → 72、73 → 74、75 → 14、15、16、17、18"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/planet.txt 第 5 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 fixEventList.txt 第 116 行"
+		},
+		{
+			"id": "region-6",
+			"names": {
+				"zh-Hans": "双子星",
+				"zh-Hant": "雙子星",
+				"ja": "ツイン星",
+				"en": "Gemini"
+			},
+			"stats": {
+				"weather": "干燥",
+				"friendship": 100,
+				"initial": 0,
+				"thresholds": "0 → 11,000 → 60,000 → 300,000 → 505,000",
+				"visitors": 6,
+				"event": "完成委托「发现了新的星球！！（No.2）」",
+				"attention": 128,
+				"gap": "112 / 1",
+				"income": 10000,
+				"actions": 3,
+				"guests": "76、77 → 78、79 → 80、81 → 82、83 → 19、20、21、22、23"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/planet.txt 第 6 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 fixEventList.txt 第 129 行"
+		},
+		{
+			"id": "region-7",
+			"names": {
+				"zh-Hans": "冰冻星",
+				"zh-Hant": "冰凍星",
+				"ja": "コーリー星",
+				"en": "Freezon"
+			},
+			"stats": {
+				"weather": "寒冷",
+				"friendship": 120,
+				"initial": 3,
+				"thresholds": "0 → 1 → 2 → 20,000 → 1,000,000",
+				"visitors": 6,
+				"event": "完成委托「发现了新的星球！！（No.3）」",
+				"attention": 128,
+				"gap": "128 / 2",
+				"income": 10000,
+				"actions": 3,
+				"guests": "34 → 34 → 34 → 34 → 35"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/planet.txt 第 7 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 fixEventList.txt 第 138 行"
+		},
+		{
+			"id": "region-8",
+			"names": {
+				"zh-Hans": "土豪星",
+				"zh-Hant": "土豪星",
+				"ja": "カネーアル星",
+				"en": "Midasol"
+			},
+			"stats": {
+				"weather": "寒冷",
+				"friendship": 80,
+				"initial": 0,
+				"thresholds": "0 → 15,000 → 120,000 → 400,000 → 500,000",
+				"visitors": 6,
+				"event": "与潮湿星的友好度达到最大",
+				"attention": 128,
+				"gap": "144 / 2",
+				"income": 10000,
+				"actions": 3,
+				"guests": "84、85 → 86、87 → 88、89 → 90、91 → 24、25、26、27"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/planet.txt 第 8 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 fixEventList.txt 第 104 行"
+		},
+		{
+			"id": "region-9",
+			"names": {
+				"zh-Hans": "滚烫星",
+				"zh-Hant": "沸騰星",
+				"ja": "アチチ星",
+				"en": "Hotalot"
+			},
+			"stats": {
+				"weather": "高温",
+				"friendship": 100,
+				"initial": 0,
+				"thresholds": "0 → 17,000 → 250,000 → 300,000 → 800,000",
+				"visitors": 8,
+				"event": "游戏自动触发剧情、完成委托「请消灭机械金刚藏！！」",
+				"attention": 128,
+				"gap": "160 / 2",
+				"income": 10000,
+				"actions": 3,
+				"guests": "92、93 → 94、95 → 96、97 → 98、99 → 28、29、30"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/planet.txt 第 9 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 fixEventList.txt 第 149 行、fixEventList.txt 第 151 行"
+		},
+		{
+			"id": "region-10",
+			"names": {
+				"zh-Hans": "歪罗星",
+				"zh-Hant": "歪羅星",
+				"ja": "ワイロ星",
+				"en": "Wairo"
+			},
+			"stats": {
+				"weather": "高温",
+				"friendship": 500,
+				"initial": 0,
+				"thresholds": "0 → 250,000 → 500,000 → 1,000,000 → 2,000,000",
+				"visitors": 1,
+				"event": "完成委托「和歪罗君进行决战！！」",
+				"attention": 64,
+				"gap": "500 / 120",
+				"income": 10000,
+				"actions": 3,
+				"guests": "100、101 → 102、103 → 104、105 → 106、107 → 106、107"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/planet.txt 第 10 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 fixEventList.txt 第 176 行"
+		}
+	]
+}

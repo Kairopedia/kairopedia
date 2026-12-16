@@ -1,0 +1,817 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "grand-prix-story",
+	"type": "quest",
+	"label": "车队经营事件、通关计分与继承",
+	"columns": {
+		"condition": {
+			"label": "触发条件或统计口径"
+		},
+		"effect": {
+			"label": "效果与限制"
+		}
+	},
+	"highlights": [
+		"condition",
+		"effect"
+	],
+	"items": [
+		{
+			"id": "event-201",
+			"names": {
+				"zh-Hans": "首车完工与首次报名"
+			},
+			"category": "功能开放",
+			"stats": {
+				"condition": "造好第一辆赛车",
+				"effect": "秘书提示可从菜单进入“比赛”选择赛事。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/events.txt 第 79 行（编号 201）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；talk.txt 第 1 行，分段编号 81"
+		},
+		{
+			"id": "event-202",
+			"names": {
+				"zh-Hans": "车手申请训练"
+			},
+			"category": "功能开放",
+			"stats": {
+				"condition": "车手提出提升能力的请求",
+				"effect": "点主界面中间区域，选择“训练”给车手安排课程。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/events.txt 第 80 行（编号 202）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；talk.txt 第 1 行，分段编号 82"
+		},
+		{
+			"id": "event-210",
+			"names": {
+				"zh-Hans": "研究室开放"
+			},
+			"category": "功能开放",
+			"stats": {
+				"condition": "最早第1年6月第4周",
+				"effect": "准备器材，开展研究。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/events.txt 第 88 行（编号 210）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；talk.txt 第 1 行，分段编号 90"
+		},
+		{
+			"id": "event-220",
+			"names": {
+				"zh-Hans": "首批机械师应征"
+			},
+			"category": "功能开放",
+			"stats": {
+				"condition": "上场比赛表现突出，收到机械师应征通知",
+				"effect": "开放人才菜单中的机械师招募，初期可增至2人。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/events.txt 第 98 行（编号 220）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；talk.txt 第 1 行，分段编号 104"
+		},
+		{
+			"id": "event-214",
+			"names": {
+				"zh-Hans": "赞助商申请开放"
+			},
+			"category": "功能开放",
+			"stats": {
+				"condition": "车队打出知名度，收到可申请赞助的通知",
+				"effect": "在总部选择“赞助商”申请签约。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/events.txt 第 92 行（编号 214）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；talk.txt 第 1 行，分段编号 94"
+		},
+		{
+			"id": "event-217",
+			"names": {
+				"zh-Hans": "联盟邀请参赛"
+			},
+			"category": "功能开放",
+			"stats": {
+				"condition": "收到世界赛车联盟会长的大奖赛邀请",
+				"effect": "可报名参加大奖赛。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/events.txt 第 95 行（编号 217）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；talk.txt 第 1 行，分段编号 97"
+		},
+		{
+			"id": "event-251",
+			"names": {
+				"zh-Hans": "赛车涂装开放"
+			},
+			"category": "功能开放",
+			"stats": {
+				"condition": "涂装师看过比赛后主动到访",
+				"effect": "可在车库为赛车更换涂装。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/events.txt 第 129 行（编号 251）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；talk.txt 第 1 行，分段编号 131、132"
+		},
+		{
+			"id": "gp-title",
+			"names": {
+				"zh-Hans": "大奖赛晋级资格"
+			},
+			"category": "晋级扩建",
+			"stats": {
+				"condition": "全部分站结束，车队累计积分最高",
+				"effect": "获得综合冠军，可能取得挑战更高一级大奖赛的资格。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/manual.txt 第 1 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "event-190",
+			"names": {
+				"zh-Hans": "晋升亚洲方程式"
+			},
+			"category": "晋级扩建",
+			"stats": {
+				"condition": "接受从斯麦鲁方程式升组的提议",
+				"effect": "亚洲方程式取代斯麦鲁方程式，启动第一次扩建。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/events.txt 第 69 行（编号 190）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；talk.txt 第 1 行，分段编号 71；entries.txt 第 1、2 行"
+		},
+		{
+			"id": "event-191",
+			"names": {
+				"zh-Hans": "第二团队开放"
+			},
+			"category": "晋级扩建",
+			"stats": {
+				"condition": "第一次扩建完工",
+				"effect": "机械师名额增加，可同时拥有两个团队。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/events.txt 第 70 行（编号 191）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；talk.txt 第 1 行，分段编号 72、73"
+		},
+		{
+			"id": "event-192",
+			"names": {
+				"zh-Hans": "晋升一级方程式"
+			},
+			"category": "晋级扩建",
+			"stats": {
+				"condition": "接受从亚洲方程式升组的提议",
+				"effect": "一级方程式取代亚洲方程式，启动第二次扩建。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/events.txt 第 71 行（编号 192）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；talk.txt 第 1 行，分段编号 74；entries.txt 第 2、3 行"
+		},
+		{
+			"id": "event-193",
+			"names": {
+				"zh-Hans": "第二次扩建完工"
+			},
+			"category": "晋级扩建",
+			"stats": {
+				"condition": "第二次扩建完成",
+				"effect": "机械师名额再次增加。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/events.txt 第 72 行（编号 193）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；talk.txt 第 1 行，分段编号 75、76"
+		},
+		{
+			"id": "event-194",
+			"names": {
+				"zh-Hans": "暂缓晋级"
+			},
+			"category": "晋级扩建",
+			"stats": {
+				"condition": "谢绝联盟的升级提议",
+				"effect": "接下来一年留在原级别，来年再争取升级。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/events.txt 第 73 行（编号 194）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；talk.txt 第 1 行，分段编号 70"
+		},
+		{
+			"id": "event-104",
+			"names": {
+				"zh-Hans": "秘书垫资"
+			},
+			"category": "收支与人事",
+			"stats": {
+				"condition": "车队资金紧张",
+				"effect": "秘书拿出积蓄补贴车队。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/events.txt 第 5 行（编号 104）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；talk.txt 第 1 行，分段编号 5"
+		},
+		{
+			"id": "event-205",
+			"names": {
+				"zh-Hans": "车手携带资金到账"
+			},
+			"category": "收支与人事",
+			"stats": {
+				"condition": "签下标有携带资金的车手",
+				"effect": "车手每月向车队汇款。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/events.txt 第 84 行（编号 205）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；talk.txt 第 1 行，分段编号 87"
+		},
+		{
+			"id": "driver-renewal",
+			"names": {
+				"zh-Hans": "车手续约涨价"
+			},
+			"category": "收支与人事",
+			"stats": {
+				"condition": "车手在比赛中表现出色",
+				"effect": "续约费用可能上升。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/manual.txt 第 1 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "event-187",
+			"names": {
+				"zh-Hans": "车手年度续约"
+			},
+			"category": "收支与人事",
+			"stats": {
+				"condition": "车手合约到期",
+				"effect": "车队可决定是否与该车手再签一年。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/events.txt 第 66 行（编号 187）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；talk.txt 第 1 行，分段编号 69"
+		},
+		{
+			"id": "event-204",
+			"names": {
+				"zh-Hans": "自由人才名单更新"
+			},
+			"category": "收支与人事",
+			"stats": {
+				"condition": "在人才菜单寻找可雇用的员工",
+				"effect": "候选名单定期刷新，之后再查看可能有新的人选。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/events.txt 第 83 行（编号 204）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；talk.txt 第 1 行，分段编号 84"
+		},
+		{
+			"id": "event-108",
+			"names": {
+				"zh-Hans": "更换在职车手"
+			},
+			"category": "收支与人事",
+			"stats": {
+				"condition": "签约时提示车手席位已有所属选手",
+				"effect": "先解雇该席位的车手，才能签下新人。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/events.txt 第 8 行（编号 108）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；talk.txt 第 1 行，分段编号 7"
+		},
+		{
+			"id": "group-attributes",
+			"names": {
+				"zh-Hans": "团队编制与能力计算"
+			},
+			"category": "收支与人事",
+			"stats": {
+				"condition": "为一个团队配置车手和机械师",
+				"effect": "每组由一名车手和多名机械师组成。团队魅力、技术和分析按组内成员的相应能力计算。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/manual.txt 第 1 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "event-264",
+			"names": {
+				"zh-Hans": "作业中无法解雇"
+			},
+			"category": "收支与人事",
+			"stats": {
+				"condition": "拟解雇的员工仍在执行任务",
+				"effect": "须等当前作业完成才能解雇。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/events.txt 第 141 行（编号 264）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；talk.txt 第 1 行，分段编号 139"
+		},
+		{
+			"id": "mechanic-pay",
+			"names": {
+				"zh-Hans": "机械师月薪"
+			},
+			"category": "收支与人事",
+			"stats": {
+				"condition": "机械师在职期间",
+				"effect": "每月支付薪水，机械师的技术、魅力和分析计入团队能力。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/manual.txt 第 1 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "mechanic-level",
+			"names": {
+				"zh-Hans": "机械师升级"
+			},
+			"category": "收支与人事",
+			"stats": {
+				"condition": "为机械师投入研究数据",
+				"effect": "最高可升至5级。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/manual.txt 第 1 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "event-116",
+			"names": {
+				"zh-Hans": "代理公司寻找赞助商"
+			},
+			"category": "赞助合约",
+			"stats": {
+				"condition": "代理公司找到候选赞助商",
+				"effect": "从候选名单中选择一家企业发出赞助申请。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/events.txt 第 11 行（编号 116）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；talk.txt 第 1 行，分段编号 18"
+		},
+		{
+			"id": "vehicle-appeal",
+			"names": {
+				"zh-Hans": "赛车宣传效果"
+			},
+			"category": "赞助合约",
+			"stats": {
+				"condition": "使用赛车为赞助商做广告",
+				"effect": "广告成效受所用赛车的宣传属性影响。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/manual.txt 第 1 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "event-118",
+			"names": {
+				"zh-Hans": "赞助商名额已满"
+			},
+			"category": "赞助合约",
+			"stats": {
+				"condition": "签约数已达当前上限",
+				"effect": "先解除一家现有合约，才能签新赞助商。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/events.txt 第 12 行（编号 118）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；talk.txt 第 1 行，分段编号 20"
+		},
+		{
+			"id": "event-215",
+			"names": {
+				"zh-Hans": "赞助费结算"
+			},
+			"category": "赞助合约",
+			"stats": {
+				"condition": "与赞助商签约后",
+				"effect": "每年支付两次赞助费，车队表现突出时可能涨价。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/events.txt 第 93 行（编号 215）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；talk.txt 第 1 行，分段编号 95"
+		},
+		{
+			"id": "event-263",
+			"names": {
+				"zh-Hans": "两家赞助商同时加价"
+			},
+			"category": "赞助合约",
+			"stats": {
+				"condition": "宣传带动两家签约公司的业绩",
+				"effect": "两家今后的赞助费分别提高，涨幅各自结算。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/events.txt 第 140 行（编号 263）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；talk.txt 第 1 行，分段编号 138"
+		},
+		{
+			"id": "sponsor-star",
+			"names": {
+				"zh-Hans": "赞助商星标转实"
+			},
+			"category": "赞助合约",
+			"stats": {
+				"condition": "赞助商评价槽蓄满",
+				"effect": "领取特别报酬，空心星变为实心星。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/manual.txt 第 1 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "installation-performance",
+			"names": {
+				"zh-Hans": "部件组装性能"
+			},
+			"category": "车库作业",
+			"stats": {
+				"condition": "选择团队为赛车安装部件",
+				"effect": "组装后赛车的性能受施工团队的能力和部件级别影响。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/manual.txt 第 1 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "upgrade-team",
+			"names": {
+				"zh-Hans": "改良成果与额外收获"
+			},
+			"category": "车库作业",
+			"stats": {
+				"condition": "指派团队执行改良",
+				"effect": "团队技术越高，改良效果越好。机械师在改良中还可能发现研究数据或提升能力。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/manual.txt 第 1 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "event-216",
+			"names": {
+				"zh-Hans": "赛绩与车内研究数据"
+			},
+			"category": "车库作业",
+			"stats": {
+				"condition": "拆解赛车时",
+				"effect": "比赛表现越突出的赛车，车内积攒的研究数据可能越多。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/events.txt 第 94 行（编号 216）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；talk.txt 第 1 行，分段编号 96"
+		},
+		{
+			"id": "event-197",
+			"names": {
+				"zh-Hans": "开发超出设计性能"
+			},
+			"category": "车库作业",
+			"stats": {
+				"condition": "选择新车开发团队时",
+				"effect": "团队技术越高，成车性能越容易超过设计值。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/events.txt 第 77 行（编号 197）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；talk.txt 第 1 行，分段编号 80"
+		},
+		{
+			"id": "event-211",
+			"names": {
+				"zh-Hans": "车型改良追溯生效"
+			},
+			"category": "车库作业",
+			"stats": {
+				"condition": "消耗研究数据强化车型",
+				"effect": "已造好的同型赛车也能受益。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/events.txt 第 89 行（编号 211）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；talk.txt 第 1 行，分段编号 91"
+		},
+		{
+			"id": "event-212",
+			"names": {
+				"zh-Hans": "部件改良全车生效"
+			},
+			"category": "车库作业",
+			"stats": {
+				"condition": "强化已装车的部件",
+				"effect": "所有装有该部件的赛车一同受益。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/events.txt 第 90 行（编号 212）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；talk.txt 第 1 行，分段编号 92"
+		},
+		{
+			"id": "event-213",
+			"names": {
+				"zh-Hans": "首次取得部件"
+			},
+			"category": "车库作业",
+			"stats": {
+				"condition": "获得部件但尚未安装",
+				"effect": "不会自动装车，需在车库选择“组装部件”。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/events.txt 第 91 行（编号 213）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；talk.txt 第 1 行，分段编号 93"
+		},
+		{
+			"id": "event-223",
+			"names": {
+				"zh-Hans": "作业中发现研究数据"
+			},
+			"category": "车库作业",
+			"stats": {
+				"condition": "开发或研究期间",
+				"effect": "有机会额外获得研究数据。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/events.txt 第 101 行（编号 223）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；talk.txt 第 1 行，分段编号 107"
+		},
+		{
+			"id": "event-224",
+			"names": {
+				"zh-Hans": "修理与研究积累经验"
+			},
+			"category": "车库作业",
+			"stats": {
+				"condition": "员工参与修理或研究，积累经验",
+				"effect": "员工能力值提升。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/events.txt 第 102 行（编号 224）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；talk.txt 第 1 行，分段编号 108"
+		},
+		{
+			"id": "event-129",
+			"names": {
+				"zh-Hans": "出售旧车"
+			},
+			"category": "车库作业",
+			"stats": {
+				"condition": "将赛车卖给买家",
+				"effect": "按买家报价取得资金。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/events.txt 第 18 行（编号 129）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；talk.txt 第 1 行，分段编号 26"
+		},
+		{
+			"id": "event-250",
+			"names": {
+				"zh-Hans": "拆解旧车"
+			},
+			"category": "车库作业",
+			"stats": {
+				"condition": "在车库拆解赛车",
+				"effect": "赛车报废，获得车内积累的研究数据。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/events.txt 第 128 行（编号 250）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；talk.txt 第 1 行，分段编号 130"
+		},
+		{
+			"id": "driver-analysis",
+			"names": {
+				"zh-Hans": "车手分析与数据积累"
+			},
+			"category": "车库作业",
+			"stats": {
+				"condition": "车手驾驶赛车积累数据时",
+				"effect": "分析越高，车内越容易积累研究数据。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/manual.txt 第 1 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "event-207",
+			"names": {
+				"zh-Hans": "比赛奖金与名气"
+			},
+			"category": "出赛与维修",
+			"stats": {
+				"condition": "参加地区比赛并取得名次",
+				"effect": "车队获得奖金，同时提升名气。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/events.txt 第 86 行（编号 207）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；talk.txt 第 1 行，分段编号 88"
+		},
+		{
+			"id": "event-164",
+			"names": {
+				"zh-Hans": "双车奖金结算"
+			},
+			"category": "出赛与维修",
+			"stats": {
+				"condition": "车队有两辆赛车取得比赛名次",
+				"effect": "分别列出两车的名次，合计发放奖金。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/events.txt 第 44 行（编号 164）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；talk.txt 第 1 行，分段编号 52"
+		},
+		{
+			"id": "race-qualifying",
+			"names": {
+				"zh-Hans": "排位赛与发车顺序"
+			},
+			"category": "出赛与维修",
+			"stats": {
+				"condition": "正赛前进行排位赛",
+				"effect": "排位赛决定正赛发车顺序，车手能力可为赛车性能提供加成。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/manual.txt 第 1 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "race-data",
+			"names": {
+				"zh-Hans": "比赛中发现研究数据"
+			},
+			"category": "出赛与维修",
+			"stats": {
+				"condition": "赛车参加正赛",
+				"effect": "比赛过程中有机会直接发现研究数据。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/manual.txt 第 1 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "driver-support",
+			"names": {
+				"zh-Hans": "车手魅力与技术"
+			},
+			"category": "出赛与维修",
+			"stats": {
+				"condition": "安排车手参与宣传、开发或修理",
+				"effect": "魅力提高赞助商的广告效果；技术影响赛车开发，并加快修理。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/manual.txt 第 1 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "vehicle-wear",
+			"names": {
+				"zh-Hans": "比赛磨损加剧"
+			},
+			"category": "出赛与维修",
+			"stats": {
+				"condition": "赛车发生碰撞或以极高速度行驶",
+				"effect": "耐久性比平常消耗得更快。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/manual.txt 第 1 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "event-218",
+			"names": {
+				"zh-Hans": "大奖赛期间兼报单场赛"
+			},
+			"category": "出赛与维修",
+			"stats": {
+				"condition": "已报名大奖赛",
+				"effect": "仍可参加非正式赛，不必等到整个赛季结束。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/events.txt 第 96 行（编号 218）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；talk.txt 第 1 行，分段编号 98"
+		},
+		{
+			"id": "event-111",
+			"names": {
+				"zh-Hans": "缺车手自动弃权"
+			},
+			"category": "出赛与维修",
+			"stats": {
+				"condition": "比赛日车队没有所属赛车手",
+				"effect": "自动弃权，需重新招募车手。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/events.txt 第 9 行（编号 111）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；talk.txt 第 1 行，分段编号 8"
+		},
+		{
+			"id": "event-137",
+			"names": {
+				"zh-Hans": "缺赛车自动弃权"
+			},
+			"category": "出赛与维修",
+			"stats": {
+				"condition": "比赛日没有可参赛的赛车",
+				"effect": "自动弃权，需要开发赛车。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/events.txt 第 24 行（编号 137）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；talk.txt 第 1 行，分段编号 31"
+		},
+		{
+			"id": "race-retire",
+			"names": {
+				"zh-Hans": "耐久耗尽退赛"
+			},
+			"category": "出赛与维修",
+			"stats": {
+				"condition": "比赛中赛车耐久降至0",
+				"effect": "该车被迫退出比赛。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/manual.txt 第 1 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "race-exp",
+			"names": {
+				"zh-Hans": "赛后经验与宣传结算"
+			},
+			"category": "出赛与维修",
+			"stats": {
+				"condition": "比赛结束结算名次",
+				"effect": "赛车和部件按名次获得经验；有赞助合约时还会结算宣传效果。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/manual.txt 第 1 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "repair-training",
+			"names": {
+				"zh-Hans": "修车期间训练"
+			},
+			"category": "出赛与维修",
+			"stats": {
+				"condition": "赛后赛车磨损，正在修理",
+				"effect": "可同时安排车手训练。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/talk.txt 第 1 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；分段编号 133"
+		},
+		{
+			"id": "event-228",
+			"names": {
+				"zh-Hans": "车手爆气"
+			},
+			"category": "出赛与维修",
+			"stats": {
+				"condition": "车手处于爆气状态",
+				"effect": "安排训练或外派比赛有机会获得更好的成果。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/events.txt 第 106 行（编号 228）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；talk.txt 第 1 行，分段编号 112"
+		},
+		{
+			"id": "ending",
+			"names": {
+				"zh-Hans": "通关结算"
+			},
+			"category": "周目继承",
+			"stats": {
+				"condition": "第14年3月末",
+				"effect": "记录此前的资金和通关点数，之后仍可继续经营。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/manual.txt 第 1 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "carry-car",
+			"names": {
+				"zh-Hans": "继承车型",
+				"zh-Hant": "繼承車種"
+			},
+			"category": "周目继承",
+			"stats": {
+				"condition": "新周目从已解锁车型中选1种"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/talk.txt 第 1 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；分段编号 140"
+		},
+		{
+			"id": "carry-part",
+			"names": {
+				"zh-Hans": "继承零件"
+			},
+			"category": "周目继承",
+			"stats": {
+				"condition": "新周目从已有零件中选1种"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/talk.txt 第 1 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；分段编号 140"
+		}
+	]
+}

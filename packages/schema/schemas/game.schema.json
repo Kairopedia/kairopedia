@@ -1,0 +1,276 @@
+{
+	"$schema": "https://json-schema.org/draft/2020-12/schema",
+	"type": "object",
+	"properties": {
+		"note": {
+			"type": "string",
+			"minLength": 1
+		},
+		"source": {
+			"type": "string",
+			"minLength": 1
+		},
+		"sourceVersion": {
+			"type": "string",
+			"minLength": 1
+		},
+		"verified": {
+			"default": false,
+			"type": "boolean"
+		},
+		"$schema": {
+			"type": "string"
+		},
+		"accent": {
+			"default": "amber",
+			"type": "string",
+			"enum": [
+				"amber",
+				"emerald",
+				"rose",
+				"sky",
+				"violet"
+			]
+		},
+		"appStore": {
+			"default": [],
+			"type": "array",
+			"items": {
+				"type": "object",
+				"properties": {
+					"edition": {
+						"type": "string",
+						"enum": [
+							"dx",
+							"plus",
+							"sp",
+							"standard"
+						]
+					},
+					"id": {
+						"type": "string",
+						"pattern": "^\\d+$"
+					},
+					"inAppPurchases": {
+						"type": "boolean"
+					},
+					"languages": {
+						"minItems": 1,
+						"type": "array",
+						"items": {
+							"type": "string",
+							"pattern": "^[a-z]{2}(?:-[A-Z][a-z]{3})?$"
+						}
+					},
+					"name": {
+						"type": "string",
+						"minLength": 1
+					},
+					"pricing": {
+						"type": "string",
+						"enum": [
+							"apple-arcade",
+							"free",
+							"paid"
+						]
+					},
+					"releaseDate": {
+						"type": "string",
+						"pattern": "^\\d{4}(?:-\\d{2}(?:-\\d{2})?)?$"
+					},
+					"storefronts": {
+						"minItems": 1,
+						"type": "array",
+						"items": {
+							"type": "string",
+							"pattern": "^[a-z]{2}$"
+						}
+					}
+				},
+				"required": [
+					"edition",
+					"id",
+					"inAppPurchases",
+					"languages",
+					"pricing",
+					"releaseDate",
+					"storefronts"
+				]
+			}
+		},
+		"catalogTypes": {
+			"default": [],
+			"type": "array",
+			"items": {
+				"type": "string",
+				"enum": [
+					"activity",
+					"award",
+					"character",
+					"club",
+					"commission",
+					"competition",
+					"console",
+					"creator",
+					"customer",
+					"dish",
+					"equipment",
+					"facility",
+					"furniture",
+					"genre",
+					"ingredient",
+					"item",
+					"job",
+					"mechanic",
+					"monster",
+					"office",
+					"product",
+					"quest",
+					"region",
+					"research",
+					"rival",
+					"school",
+					"skill",
+					"staff",
+					"theme",
+					"training"
+				]
+			}
+		},
+		"hasCombos": {
+			"default": false,
+			"type": "boolean"
+		},
+		"icon": {
+			"type": "string",
+			"pattern": "^[\\w.-]+\\.(?:gif|jpe?g|png|webp)$"
+		},
+		"id": {
+			"type": "string",
+			"pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+		},
+		"names": {
+			"type": "object",
+			"properties": {
+				"en": {
+					"type": "string",
+					"minLength": 1
+				},
+				"ja": {
+					"type": "string",
+					"minLength": 1
+				},
+				"zh-Hans": {
+					"type": "string",
+					"minLength": 1
+				},
+				"zh-Hant": {
+					"type": "string",
+					"minLength": 1
+				}
+			},
+			"required": [
+				"zh-Hans"
+			]
+		},
+		"otherNames": {
+			"default": [],
+			"type": "array",
+			"items": {
+				"type": "object",
+				"properties": {
+					"name": {
+						"type": "string",
+						"minLength": 1
+					},
+					"note": {
+						"type": "string",
+						"minLength": 1
+					}
+				},
+				"required": [
+					"name"
+				]
+			}
+		},
+		"releases": {
+			"default": [],
+			"type": "array",
+			"items": {
+				"type": "object",
+				"properties": {
+					"date": {
+						"type": "string",
+						"pattern": "^\\d{4}(?:-\\d{2}(?:-\\d{2})?)?$"
+					},
+					"platform": {
+						"type": "string",
+						"enum": [
+							"android",
+							"ios",
+							"mobile-jp",
+							"pc",
+							"ps4",
+							"steam",
+							"switch",
+							"switch2",
+							"web",
+							"xbox"
+						]
+					},
+					"region": {
+						"type": "string",
+						"minLength": 1
+					},
+					"url": {
+						"type": "string",
+						"format": "uri"
+					}
+				},
+				"required": [
+					"platform"
+				]
+			}
+		},
+		"series": {
+			"type": "string",
+			"pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+		},
+		"summary": {
+			"type": "object",
+			"properties": {
+				"en": {
+					"type": "string",
+					"minLength": 1
+				},
+				"ja": {
+					"type": "string",
+					"minLength": 1
+				},
+				"zh-Hans": {
+					"type": "string",
+					"minLength": 1
+				},
+				"zh-Hant": {
+					"type": "string",
+					"minLength": 1
+				}
+			},
+			"required": [
+				"zh-Hans"
+			]
+		},
+		"tags": {
+			"default": [],
+			"type": "array",
+			"items": {
+				"type": "string",
+				"pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+			}
+		}
+	},
+	"required": [
+		"id",
+		"names"
+	]
+}

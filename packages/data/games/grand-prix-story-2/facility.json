@@ -1,0 +1,1816 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "grand-prix-story-2",
+	"type": "facility",
+	"label": "车队设施",
+	"columns": {
+		"effect": {
+			"label": "设施作用"
+		},
+		"size": {
+			"label": "占地"
+		},
+		"env": {
+			"label": "周围环境提升"
+		},
+		"peak": {
+			"label": "满级环境提升"
+		},
+		"output": {
+			"label": "基础产量（初始→满级）"
+		},
+		"cost": {
+			"label": "研发消耗"
+		},
+		"price": {
+			"label": "道具商店单价"
+		},
+		"gp": {
+			"label": "奖章购买价"
+		},
+		"road": {
+			"label": "道路要求"
+		},
+		"layout": {
+			"label": "鸡舍周围布置示例"
+		},
+		"gates": {
+			"label": "升级所需总冠军"
+		},
+		"stockLevels": {
+			"label": "建设道具关联车队等级（非首次研究等级）"
+		}
+	},
+	"items": [
+		{
+			"id": "facility-221",
+			"names": {
+				"zh-Hans": "营业所",
+				"ja": "営業所",
+				"en": "Admin Office"
+			},
+			"category": "运营",
+			"stats": {
+				"effect": "点击营业所寻找赞助商并签约，升级后可签约的赞助商增多。",
+				"size": "1×1",
+				"road": "紧邻道路，并沿路连通场外主干道",
+				"cost": "研究数据×30",
+				"gates": "3级：关东GT；5级：西日本锦标赛；7级：太平洋拉力赛；9级：北方拉力赛；11级：世界拉力赛；13级：大师大奖赛",
+				"stockLevels": "26级"
+			},
+			"verified": false,
+			"source": "Android 2.7.0 日英 chips.txt ID 221；中文暂译 ； https://wikiwiki.jp/kairoparknew/openpaddock2/06 ； https://wikiwiki.jp/kairoparknew/openpaddock2/14 ； chips.txt → entries.txt ； https://wikiwiki.jp/kairoparknew/openpaddock2/03 ； hints.txt ID 34；talk.txt 按 | 从 1 起第 13 段。简中暂译。 Android 国际版 2.7.0 日英语言包 rank_bonus.txt ID 26；items.txt ID 55。简中暂译。 chips.txt ID 221。",
+			"unlock": {
+				"zh-Hans": "车队达到7级，完成设施研究后即可建造"
+			},
+			"tags": [
+				"award-26"
+			]
+		},
+		{
+			"id": "facility-204",
+			"names": {
+				"zh-Hans": "黑猩猩研究所",
+				"ja": "チンパン研究所",
+				"en": "Chimpan Z Lab"
+			},
+			"category": "研发",
+			"stats": {
+				"effect": "提升科技等级，升级后可研究更高级的进化技术",
+				"size": "2×2",
+				"road": "紧邻道路，并沿路连通场外主干道",
+				"gates": "3级：关东GT；5级：西日本锦标赛；7级：亚洲方程式；9级：欧洲方程式；11级：一号方程式；13级：大师大奖赛"
+			},
+			"verified": false,
+			"source": "Android 2.7.0 日英 chips.txt ID 204；中文暂译 ； https://wikiwiki.jp/kairoparknew/openpaddock2/06 ； https://wikiwiki.jp/kairoparknew/openpaddock2/14 ； chips.txt → entries.txt ； https://wikiwiki.jp/kairoparknew/openpaddock2/03",
+			"unlock": {
+				"zh-Hans": "获得香蕉后开放"
+			}
+		},
+		{
+			"id": "facility-249",
+			"names": {
+				"zh-Hans": "鸡舍",
+				"ja": "鶏小屋",
+				"en": "Chicken Coop"
+			},
+			"category": "生产",
+			"stats": {
+				"effect": "喂食谷物产出强化蛋。升级或改善周围环境可提高品质，品质达到2000可稳定产出强化虹蛋LL",
+				"size": "1×1",
+				"road": "紧邻道路，并沿路连通场外主干道",
+				"layout": "大江户城、歪罗君像、软子公主像",
+				"gp": "GP奖章×2400",
+				"gates": "3级：关东GT；5级：西日本锦标赛；7级：太平洋拉力赛；9级：北方拉力赛；11级：世界拉力赛；13级：大师大奖赛"
+			},
+			"verified": false,
+			"source": "Android 2.7.0 日英 chips.txt ID 249；中文暂译 ； https://wikiwiki.jp/kairoparknew/openpaddock2/06 ； https://wikiwiki.jp/kairoparknew/openpaddock2/14 ； rank_bonus.txt → items.txt ID 113 ； chips.txt → entries.txt ； https://wikiwiki.jp/kairoparknew/openpaddock2/03 ； hints.txt ID 20、29；talk.txt 按 | 从 1 起第 294 段。简中暂译。",
+			"unlock": {
+				"zh-Hans": "首次与其他玩家对战并取得谷物"
+			},
+			"note": "谷物可在商店购买，参加对战即使落败也能获得。将满级大江户城和两座雕像放在鸡舍周围，在设施信息中确认环境值达到150。"
+		},
+		{
+			"id": "facility-246",
+			"names": {
+				"zh-Hans": "建设所",
+				"ja": "建設所",
+				"en": "Construction Site"
+			},
+			"category": "运营",
+			"stats": {
+				"effect": "建造和升级设施，增设后可同时进行更多工程",
+				"size": "1×1",
+				"road": "无需连接道路",
+				"gp": "GP奖章×2000",
+				"price": "102000G"
+			},
+			"verified": false,
+			"source": "Android 2.7.0 日英 chips.txt ID 246；中文暂译 ； https://wikiwiki.jp/kairoparknew/openpaddock2/06 ； https://wikiwiki.jp/kairoparknew/openpaddock2/14 ； rank_bonus.txt → items.txt ID 77",
+			"unlock": {
+				"zh-Hans": "首座开局可用，之后可在商店增购"
+			}
+		},
+		{
+			"id": "facility-216",
+			"names": {
+				"zh-Hans": "燃料工厂",
+				"ja": "燃料プラント",
+				"en": "Refinery"
+			},
+			"category": "生产",
+			"stats": {
+				"effect": "生产燃料，点击收取。在工厂附近摆放花坛可提高燃料产量。",
+				"size": "1×1",
+				"output": "1000→52000 ml",
+				"road": "紧邻道路，并沿路连通场外主干道",
+				"gp": "GP奖章×2000",
+				"price": "6000G",
+				"gates": "3级：关东GT；5级：西日本锦标赛；7级：亚洲方程式；9级：欧洲方程式；11级：一号方程式；13级：大师大奖赛",
+				"stockLevels": "7、35、64、84级"
+			},
+			"verified": false,
+			"source": "Android 2.7.0 日英 chips.txt ID 216；中文暂译 ； https://wikiwiki.jp/kairoparknew/openpaddock2/06 ； https://wikiwiki.jp/kairoparknew/openpaddock2/14 ； rank_bonus.txt → items.txt ID 118 ； rank_bonus.txt → items.txt ID 52 ； chips.txt → entries.txt ； https://wikiwiki.jp/kairoparknew/openpaddock2/03 ； 花坛增产：L12 Android 国际版 2.7.0 日英提示 hints 27-1；talk.txt 按 | 从 1 起第 164、165、174 段。简中暂译。 Android 国际版 2.7.0 日英语言包 rank_bonus.txt ID 7、35、64、84；items.txt ID 52。简中暂译。 chips.txt ID 216。",
+			"unlock": {
+				"zh-Hans": "储存的燃料首次低于40%"
+			},
+			"note": "燃料随时间积累，赛前记得收取。余油不足以跑完全程时，赛车会以低速节油行驶；一滴油都没有时只能买油或退赛。首次获得后还可增购。早期补货等级在攻略与原表中不一致，暂只列双方一致的等级。",
+			"tags": [
+				"award-7",
+				"award-35",
+				"award-64",
+				"award-84"
+			]
+		},
+		{
+			"id": "facility-217",
+			"names": {
+				"zh-Hans": "氮气工厂",
+				"ja": "ナイトロプラント",
+				"en": "Nitro Plant"
+			},
+			"category": "生产",
+			"stats": {
+				"effect": "生产氮气，点击收取",
+				"size": "1×1",
+				"output": "300→1700 g",
+				"road": "紧邻道路，并沿路连通场外主干道",
+				"cost": "研究数据×70",
+				"gates": "3级：关东GT；5级：西日本锦标赛；7级：亚洲方程式；9级：欧洲方程式；11级：一号方程式；13级：大师大奖赛",
+				"stockLevels": "22、59、89级"
+			},
+			"verified": false,
+			"source": "Android 2.7.0 日英 chips.txt ID 217；中文暂译 ； https://wikiwiki.jp/kairoparknew/openpaddock2/06 ； rank_bonus 11 → items 225 ； https://wikiwiki.jp/kairoparknew/openpaddock2/14 ； chips.txt → entries.txt ； https://wikiwiki.jp/kairoparknew/openpaddock2/03 ； talk.txt 按 | 从 1 起第 190、191、201、205 段。简中暂译。 Android 国际版 2.7.0 日英语言包 rank_bonus.txt ID 22、59、89；items.txt ID 53。简中暂译。 chips.txt ID 217。",
+			"note": "收取后选中要参赛的车，点氮气图标充填，比赛中再按「Boost」加速。选择重赛可重新选车，氮气、燃料和耐久恢复到起跑前的数值，本次比赛所得经验清零。",
+			"unlock": {
+				"zh-Hans": "车队达到11级，完成设施研究后即可建造"
+			},
+			"tags": [
+				"award-22",
+				"award-59",
+				"award-89"
+			]
+		},
+		{
+			"id": "facility-223",
+			"names": {
+				"zh-Hans": "自动售货机",
+				"ja": "自販機",
+				"en": "Vending Machine"
+			},
+			"category": "生产",
+			"stats": {
+				"effect": "产生营业收入。在售货机附近种花草可增加销售额。",
+				"size": "1×1",
+				"output": "9500→59000 G",
+				"road": "紧邻道路，并沿路连通场外主干道",
+				"price": "2000G",
+				"gates": "3级：关东GT；5级：西日本锦标赛；7级：亚洲方程式；9级：欧洲方程式；11级：一号方程式；13级：大师大奖赛"
+			},
+			"verified": false,
+			"source": "Android 2.7.0 日英 chips.txt ID 223；中文暂译 ； https://wikiwiki.jp/kairoparknew/openpaddock2/06 ； https://wikiwiki.jp/kairoparknew/openpaddock2/14 ； rank_bonus.txt → items.txt ID 54 ； chips.txt → entries.txt ； https://wikiwiki.jp/kairoparknew/openpaddock2/03 ； 花草增收：L12 Android 国际版 2.7.0 日英提示 hints 1-1",
+			"unlock": {
+				"zh-Hans": "开局可用"
+			}
+		},
+		{
+			"id": "facility-232",
+			"names": {
+				"zh-Hans": "员工食堂",
+				"ja": "社員食堂",
+				"en": "Canteen"
+			},
+			"category": "生产",
+			"stats": {
+				"effect": "产生营业收入",
+				"size": "1×1",
+				"output": "18000→113000 G",
+				"road": "紧邻道路，并沿路连通场外主干道",
+				"cost": "研究数据×70",
+				"gates": "3级：关东GT；5级：西日本锦标赛；7级：亚洲方程式；9级：欧洲方程式；11级：一号方程式；13级：大师大奖赛"
+			},
+			"verified": false,
+			"source": "Android 2.7.0 日英 chips.txt ID 232；中文暂译 ； https://wikiwiki.jp/kairoparknew/openpaddock2/06 ； rank_bonus 20 → items 240 ； https://wikiwiki.jp/kairoparknew/openpaddock2/14 ； chips.txt → entries.txt ； https://wikiwiki.jp/kairoparknew/openpaddock2/03",
+			"unlock": {
+				"zh-Hans": "车队达到20级，完成设施研究后即可建造"
+			}
+		},
+		{
+			"id": "facility-233",
+			"names": {
+				"zh-Hans": "量产车工厂",
+				"ja": "市販車工場",
+				"en": "City Car Factory"
+			},
+			"category": "生产",
+			"stats": {
+				"effect": "生产客户订购的车辆以赚取收入",
+				"size": "1×1",
+				"output": "24000→151000 G",
+				"road": "紧邻道路，并沿路连通场外主干道",
+				"cost": "研究数据×120",
+				"gates": "3级：关东GT；5级：西日本锦标赛；7级：亚洲方程式；9级：欧洲方程式；11级：一号方程式；13级：大师大奖赛"
+			},
+			"verified": false,
+			"source": "Android 2.7.0 日英 chips.txt ID 233；中文暂译 ； https://wikiwiki.jp/kairoparknew/openpaddock2/06 ； rank_bonus 36 → items 241 ； https://wikiwiki.jp/kairoparknew/openpaddock2/14 ； chips.txt → entries.txt ； https://wikiwiki.jp/kairoparknew/openpaddock2/03",
+			"unlock": {
+				"zh-Hans": "车队达到36级，完成设施研究后即可建造"
+			}
+		},
+		{
+			"id": "facility-205",
+			"names": {
+				"zh-Hans": "实验室",
+				"ja": "実験室",
+				"en": "Test Lab"
+			},
+			"category": "研发",
+			"stats": {
+				"effect": "生产研究数据",
+				"size": "1×1",
+				"output": "20→86 P",
+				"road": "紧邻道路，并沿路连通场外主干道",
+				"gates": "3级：关东GT；5级：西日本锦标赛；7级：亚洲方程式；9级：欧洲方程式；11级：一号方程式；13级：大师大奖赛"
+			},
+			"verified": false,
+			"source": "Android 2.7.0 日英 chips.txt ID 205；中文暂译 ； https://wikiwiki.jp/kairoparknew/openpaddock2/06 ； https://wikiwiki.jp/kairoparknew/openpaddock2/14 ； chips.txt → entries.txt ； https://wikiwiki.jp/kairoparknew/openpaddock2/03",
+			"unlock": {
+				"zh-Hans": "开局可用"
+			}
+		},
+		{
+			"id": "facility-231",
+			"names": {
+				"zh-Hans": "博物馆",
+				"ja": "ミュージアム",
+				"en": "Museum"
+			},
+			"category": "研发",
+			"stats": {
+				"effect": "展示车队历史，生产研究数据",
+				"size": "1×1",
+				"output": "24→100 P",
+				"road": "紧邻道路，并沿路连通场外主干道",
+				"cost": "研究数据×50",
+				"gates": "3级：关东GT；5级：西日本锦标赛；7级：亚洲方程式；9级：欧洲方程式；11级：一号方程式；13级：大师大奖赛"
+			},
+			"verified": false,
+			"source": "Android 2.7.0 日英 chips.txt ID 231；中文暂译 ； https://wikiwiki.jp/kairoparknew/openpaddock2/06 ； rank_bonus 27 → items 239 ； https://wikiwiki.jp/kairoparknew/openpaddock2/14 ； chips.txt → entries.txt ； https://wikiwiki.jp/kairoparknew/openpaddock2/03",
+			"unlock": {
+				"zh-Hans": "车队达到27级，完成设施研究后即可建造"
+			}
+		},
+		{
+			"id": "facility-208",
+			"names": {
+				"zh-Hans": "培训所",
+				"ja": "養成所",
+				"en": "Training Center"
+			},
+			"category": "研发",
+			"stats": {
+				"effect": "提升机械师经验",
+				"size": "2×2",
+				"road": "紧邻道路，并沿路连通场外主干道",
+				"cost": "研究数据×30",
+				"gates": "3级：关东GT；5级：西日本锦标赛；7级：太平洋拉力赛；9级：北方拉力赛；11级：世界拉力赛；13级：大师大奖赛"
+			},
+			"verified": false,
+			"source": "Android 2.7.0 日英 chips.txt ID 208；中文暂译 ； https://wikiwiki.jp/kairoparknew/openpaddock2/06 ； rank_bonus 15 → items 226 ； https://wikiwiki.jp/kairoparknew/openpaddock2/14 ； chips.txt → entries.txt ； https://wikiwiki.jp/kairoparknew/openpaddock2/03",
+			"unlock": {
+				"zh-Hans": "车队达到15级，完成设施研究后即可建造"
+			}
+		},
+		{
+			"id": "facility-225",
+			"names": {
+				"zh-Hans": "设计室",
+				"ja": "デザインオフィス",
+				"en": "Design Office"
+			},
+			"category": "研发",
+			"stats": {
+				"effect": "提高新车设计效率",
+				"size": "1×1",
+				"road": "紧邻道路，并沿路连通场外主干道",
+				"cost": "研究数据×50",
+				"gates": "3级：关东GT；5级：西日本锦标赛；7级：亚洲方程式；9级：欧洲方程式；11级：一号方程式；13级：大师大奖赛"
+			},
+			"verified": false,
+			"source": "Android 2.7.0 日英 chips.txt ID 225；中文暂译 ； https://wikiwiki.jp/kairoparknew/openpaddock2/06 ； rank_bonus 42 → items 233 ； https://wikiwiki.jp/kairoparknew/openpaddock2/14 ； chips.txt → entries.txt ； https://wikiwiki.jp/kairoparknew/openpaddock2/03",
+			"unlock": {
+				"zh-Hans": "车队达到42级，完成设施研究后即可建造"
+			}
+		},
+		{
+			"id": "facility-226",
+			"names": {
+				"zh-Hans": "风洞",
+				"ja": "風洞",
+				"en": "Wind Tunnel"
+			},
+			"category": "研发",
+			"stats": {
+				"effect": "开发新车时可做风洞实验",
+				"size": "2×1",
+				"road": "紧邻道路，并沿路连通场外主干道",
+				"cost": "研究数据×90",
+				"gates": "3级：关东GT；5级：西日本锦标赛；7级：亚洲方程式；9级：欧洲方程式；11级：一号方程式；13级：大师大奖赛"
+			},
+			"verified": false,
+			"source": "Android 2.7.0 日英 chips.txt ID 226；中文暂译 ； https://wikiwiki.jp/kairoparknew/openpaddock2/06 ； rank_bonus 18 → items 234 ； https://wikiwiki.jp/kairoparknew/openpaddock2/14 ； chips.txt → entries.txt ； https://wikiwiki.jp/kairoparknew/openpaddock2/03",
+			"unlock": {
+				"zh-Hans": "车队达到18级，完成设施研究后即可建造"
+			}
+		},
+		{
+			"id": "facility-227",
+			"names": {
+				"zh-Hans": "测试赛道",
+				"ja": "テストコース",
+				"en": "Test Track"
+			},
+			"category": "研发",
+			"stats": {
+				"effect": "开发新车时可试跑",
+				"size": "1×2",
+				"road": "紧邻道路，并沿路连通场外主干道",
+				"cost": "研究数据×150",
+				"gates": "3级：关东GT；5级：西日本锦标赛；7级：亚洲方程式；9级：欧洲方程式；11级：一号方程式；13级：大师大奖赛"
+			},
+			"verified": false,
+			"source": "Android 2.7.0 日英 chips.txt ID 227；中文暂译 ； https://wikiwiki.jp/kairoparknew/openpaddock2/06 ； rank_bonus 29 → items 235 ； https://wikiwiki.jp/kairoparknew/openpaddock2/14 ； chips.txt → entries.txt ； https://wikiwiki.jp/kairoparknew/openpaddock2/03",
+			"unlock": {
+				"zh-Hans": "车队达到29级，完成设施研究后即可建造"
+			}
+		},
+		{
+			"id": "facility-228",
+			"names": {
+				"zh-Hans": "赛道模拟器",
+				"ja": "サーキット・シミュレーター",
+				"en": "Circuit Simulator"
+			},
+			"category": "研发",
+			"stats": {
+				"effect": "提高铺装路排位赛加成",
+				"size": "1×1",
+				"road": "紧邻道路，并沿路连通场外主干道",
+				"cost": "研究数据×70",
+				"gates": "3级：关东GT；5级：西日本锦标赛；7级：亚洲方程式；9级：欧洲方程式；11级：一号方程式；13级：大师大奖赛"
+			},
+			"verified": false,
+			"source": "Android 2.7.0 日英 chips.txt ID 228；中文暂译 ； https://wikiwiki.jp/kairoparknew/openpaddock2/06 ； rank_bonus 23 → items 236 ； https://wikiwiki.jp/kairoparknew/openpaddock2/14 ； chips.txt → entries.txt ； https://wikiwiki.jp/kairoparknew/openpaddock2/03",
+			"unlock": {
+				"zh-Hans": "车队达到23级，完成设施研究后即可建造"
+			}
+		},
+		{
+			"id": "facility-229",
+			"names": {
+				"zh-Hans": "拉力模拟器",
+				"ja": "ラリー・シミュレーター",
+				"en": "Rally Simulator"
+			},
+			"category": "研发",
+			"stats": {
+				"effect": "提高越野路排位赛加成",
+				"size": "1×1",
+				"road": "紧邻道路，并沿路连通场外主干道",
+				"cost": "研究数据×90",
+				"gates": "3级：关东GT；5级：西日本锦标赛；7级：太平洋拉力赛；9级：北方拉力赛；11级：世界拉力赛；13级：大师大奖赛"
+			},
+			"verified": false,
+			"source": "Android 2.7.0 日英 chips.txt ID 229；中文暂译 ； https://wikiwiki.jp/kairoparknew/openpaddock2/06 ； rank_bonus 39 → items 237 ； https://wikiwiki.jp/kairoparknew/openpaddock2/14 ； chips.txt → entries.txt ； https://wikiwiki.jp/kairoparknew/openpaddock2/03",
+			"unlock": {
+				"zh-Hans": "车队达到39级，完成设施研究后即可建造"
+			}
+		},
+		{
+			"id": "facility-230",
+			"names": {
+				"zh-Hans": "冰面模拟器",
+				"ja": "アイス・シミュレーター",
+				"en": "Icy Road Simulator"
+			},
+			"category": "研发",
+			"stats": {
+				"effect": "提高冰冻路排位赛加成",
+				"size": "1×1",
+				"road": "紧邻道路，并沿路连通场外主干道",
+				"cost": "研究数据×120",
+				"gates": "3级：关东GT；5级：西日本锦标赛；7级：太平洋拉力赛；9级：北方拉力赛；11级：世界拉力赛；13级：大师大奖赛"
+			},
+			"verified": false,
+			"source": "Android 2.7.0 日英 chips.txt ID 230；中文暂译 ； https://wikiwiki.jp/kairoparknew/openpaddock2/06 ； rank_bonus 45 → items 238 ； https://wikiwiki.jp/kairoparknew/openpaddock2/14 ； chips.txt → entries.txt ； https://wikiwiki.jp/kairoparknew/openpaddock2/03",
+			"unlock": {
+				"zh-Hans": "车队达到45级，完成设施研究后即可建造"
+			}
+		},
+		{
+			"id": "facility-234",
+			"names": {
+				"zh-Hans": "动力实验室",
+				"ja": "パワー・ラボ",
+				"en": "Power Lab"
+			},
+			"category": "研发",
+			"stats": {
+				"effect": "启动后提高全车队速度",
+				"size": "1×1",
+				"road": "紧邻道路，并沿路连通场外主干道",
+				"cost": "研究数据×50",
+				"gates": "3级：关东GT；5级：西日本锦标赛；7级：太平洋拉力赛；9级：北方拉力赛；11级：世界拉力赛；13级：大师大奖赛",
+				"stockLevels": "48、69级"
+			},
+			"verified": false,
+			"source": "Android 2.7.0 日英 chips.txt ID 234；中文暂译 ； https://wikiwiki.jp/kairoparknew/openpaddock2/06 ； rank_bonus 9 → items 221 ； https://wikiwiki.jp/kairoparknew/openpaddock2/14 ； chips.txt → entries.txt ； https://wikiwiki.jp/kairoparknew/openpaddock2/03 Android 国际版 2.7.0 日英语言包 rank_bonus.txt ID 48、69；items.txt ID 73。简中暂译。 chips.txt ID 234。",
+			"unlock": {
+				"zh-Hans": "车队达到9级，完成设施研究后即可建造"
+			},
+			"tags": [
+				"award-48",
+				"award-69"
+			]
+		},
+		{
+			"id": "facility-235",
+			"names": {
+				"zh-Hans": "传动实验室",
+				"ja": "トレイン・ラボ",
+				"en": "Training Lab"
+			},
+			"category": "研发",
+			"stats": {
+				"effect": "启动后提高全车队加速度",
+				"size": "1×1",
+				"road": "紧邻道路，并沿路连通场外主干道",
+				"cost": "研究数据×50",
+				"gates": "3级：关东GT；5级：西日本锦标赛；7级：太平洋拉力赛；9级：北方拉力赛；11级：世界拉力赛；13级：大师大奖赛",
+				"stockLevels": "51、74级"
+			},
+			"verified": false,
+			"source": "Android 2.7.0 日英 chips.txt ID 235；中文暂译 ； https://wikiwiki.jp/kairoparknew/openpaddock2/06 ； rank_bonus 25 → items 222 ； https://wikiwiki.jp/kairoparknew/openpaddock2/14 ； chips.txt → entries.txt ； https://wikiwiki.jp/kairoparknew/openpaddock2/03 Android 国际版 2.7.0 日英语言包 rank_bonus.txt ID 51、74；items.txt ID 74。简中暂译。 chips.txt ID 235。",
+			"unlock": {
+				"zh-Hans": "车队达到25级，完成设施研究后即可建造"
+			},
+			"tags": [
+				"award-51",
+				"award-74"
+			]
+		},
+		{
+			"id": "facility-236",
+			"names": {
+				"zh-Hans": "空气动力实验室",
+				"ja": "エアロ・ラボ",
+				"en": "Aero Lab"
+			},
+			"category": "研发",
+			"stats": {
+				"effect": "启动后提高全车队空气动力性能",
+				"size": "1×1",
+				"road": "紧邻道路，并沿路连通场外主干道",
+				"cost": "研究数据×50",
+				"gates": "3级：关东GT；5级：西日本锦标赛；7级：太平洋拉力赛；9级：北方拉力赛；11级：世界拉力赛；13级：大师大奖赛",
+				"stockLevels": "54、79级"
+			},
+			"verified": false,
+			"source": "Android 2.7.0 日英 chips.txt ID 236；中文暂译 ； https://wikiwiki.jp/kairoparknew/openpaddock2/06 ； rank_bonus 32 → items 223 ； https://wikiwiki.jp/kairoparknew/openpaddock2/14 ； chips.txt → entries.txt ； https://wikiwiki.jp/kairoparknew/openpaddock2/03 Android 国际版 2.7.0 日英语言包 rank_bonus.txt ID 54、79；items.txt ID 75。简中暂译。 chips.txt ID 236。",
+			"unlock": {
+				"zh-Hans": "车队达到32级，完成设施研究后即可建造"
+			},
+			"tags": [
+				"award-54",
+				"award-79"
+			]
+		},
+		{
+			"id": "facility-206",
+			"names": {
+				"zh-Hans": "燃料罐",
+				"ja": "燃料タンク",
+				"en": "Fuel Tank"
+			},
+			"category": "储存",
+			"stats": {
+				"effect": "增加燃料储存上限",
+				"size": "1×1",
+				"road": "紧邻道路，并沿路连通场外主干道",
+				"price": "6000G",
+				"gates": "3级：关东GT；5级：西日本锦标赛；7级：亚洲方程式；9级：欧洲方程式；11级：一号方程式；13级：大师大奖赛"
+			},
+			"verified": false,
+			"source": "Android 2.7.0 日英 chips.txt ID 206；中文暂译 ； https://wikiwiki.jp/kairoparknew/openpaddock2/06 ； https://wikiwiki.jp/kairoparknew/openpaddock2/14 ； rank_bonus.txt → items.txt ID 60 ； chips.txt → entries.txt ； https://wikiwiki.jp/kairoparknew/openpaddock2/03",
+			"unlock": {
+				"zh-Hans": "开局可用"
+			}
+		},
+		{
+			"id": "facility-207",
+			"names": {
+				"zh-Hans": "氮气罐",
+				"ja": "ナイトロタンク",
+				"en": "Nitro Tank"
+			},
+			"category": "储存",
+			"stats": {
+				"effect": "增加氮气储存上限",
+				"size": "1×1",
+				"road": "紧邻道路，并沿路连通场外主干道",
+				"cost": "研究数据×50",
+				"gates": "3级：关东GT；5级：西日本锦标赛；7级：亚洲方程式；9级：欧洲方程式；11级：一号方程式；13级：大师大奖赛",
+				"stockLevels": "24、43级"
+			},
+			"verified": false,
+			"source": "Android 2.7.0 日英 chips.txt ID 207；中文暂译 ； https://wikiwiki.jp/kairoparknew/openpaddock2/06 ； rank_bonus 13 → items 224 ； https://wikiwiki.jp/kairoparknew/openpaddock2/14 ； chips.txt → entries.txt ； https://wikiwiki.jp/kairoparknew/openpaddock2/03 Android 国际版 2.7.0 日英语言包 rank_bonus.txt ID 24、43；items.txt ID 61。简中暂译。 chips.txt ID 207。",
+			"unlock": {
+				"zh-Hans": "车队达到13级，完成设施研究后即可建造"
+			},
+			"tags": [
+				"award-24",
+				"award-43"
+			]
+		},
+		{
+			"id": "facility-250",
+			"names": {
+				"zh-Hans": "谷仓",
+				"ja": "穀物サイロ",
+				"en": "Grain Silo"
+			},
+			"category": "储存",
+			"stats": {
+				"effect": "提高谷物容量，也会增加对战获得的谷物",
+				"size": "1×1",
+				"road": "紧邻道路，并沿路连通场外主干道",
+				"price": "18000G",
+				"gp": "GP奖章×300",
+				"gates": "3级：关东GT；5级：西日本锦标赛；7级：亚洲方程式；9级：欧洲方程式；11级：一号方程式；13级：大师大奖赛"
+			},
+			"verified": false,
+			"source": "Android 2.7.0 日英 chips.txt ID 250；中文暂译 ； https://wikiwiki.jp/kairoparknew/openpaddock2/06 ； https://wikiwiki.jp/kairoparknew/openpaddock2/14 ； chips.txt → entries.txt ； https://wikiwiki.jp/kairoparknew/openpaddock2/03",
+			"unlock": {
+				"zh-Hans": "首次对战取得谷物后在商店购买"
+			}
+		},
+		{
+			"id": "facility-214",
+			"names": {
+				"zh-Hans": "仓库",
+				"ja": "倉庫",
+				"en": "Warehouse"
+			},
+			"category": "储存",
+			"stats": {
+				"effect": "增加零件和道具持有上限",
+				"size": "1×1",
+				"road": "紧邻道路，并沿路连通场外主干道",
+				"price": "6000G",
+				"gates": "3级：关东GT；5级：西日本锦标赛；7级：亚洲方程式；9级：欧洲方程式；11级：一号方程式；13级：大师大奖赛"
+			},
+			"verified": false,
+			"source": "Android 2.7.0 日英 chips.txt ID 214；中文暂译 ； https://wikiwiki.jp/kairoparknew/openpaddock2/06 ； https://wikiwiki.jp/kairoparknew/openpaddock2/14 ； rank_bonus.txt → items.txt ID 62 ； chips.txt → entries.txt ； https://wikiwiki.jp/kairoparknew/openpaddock2/03 ； hints.txt ID 26、28；talk.txt 按 | 从 1 起第 234、300 段。简中暂译。",
+			"note": "用赛车作强化素材时，拆下的零件会送回仓库。满仓后，超出容量的物品会在提示期限过后丢弃。可先到汽车商店卖掉矿石、钱币和金属条，或升级仓库。",
+			"unlock": {
+				"zh-Hans": "开局持有首座，车队达到4级后可增购"
+			}
+		},
+		{
+			"id": "facility-215",
+			"names": {
+				"zh-Hans": "车库",
+				"ja": "ガレージ",
+				"en": "Garage"
+			},
+			"category": "储存",
+			"stats": {
+				"effect": "增加可持有的车辆数",
+				"size": "1×1",
+				"road": "紧邻道路，并沿路连通场外主干道",
+				"price": "18000G",
+				"gates": "7级：亚洲方程式；9级：欧洲方程式；11级：一号方程式；13级：大师大奖赛"
+			},
+			"verified": false,
+			"source": "Android 2.7.0 日英 chips.txt ID 215；中文暂译 ； https://wikiwiki.jp/kairoparknew/openpaddock2/06 ； https://wikiwiki.jp/kairoparknew/openpaddock2/14 ； rank_bonus.txt → items.txt ID 63 ； chips.txt → entries.txt ； https://wikiwiki.jp/kairoparknew/openpaddock2/03 ； hints.txt ID 23、25、32、44、45；talk.txt 按 | 从 1 起第 35、202、206、213 段。简中暂译。",
+			"note": "在车库选解析价值高的车，交给分析力高的小组拆解，能拿到更多研究数据。拆出的套件存入仓库，同款套件可作进化素材。车型改良惠及所有同款车；用整车进化则需同款、同品阶的素材车，每次升一阶，最高Ⅳ阶。用「上移」调整顺序，排第一的车会出现在分享照片里。",
+			"unlock": {
+				"zh-Hans": "开局可用，车队升级后可增购"
+			}
+		},
+		{
+			"id": "facility-222",
+			"names": {
+				"zh-Hans": "道路",
+				"ja": "道",
+				"en": "Road"
+			},
+			"category": "运营",
+			"stats": {
+				"effect": "将设施接入场外主干道，让设施发挥作用",
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Android 2.7.0 日英 chips.txt ID 222；中文暂译 ； https://wikiwiki.jp/kairoparknew/openpaddock2/06 ； https://wikiwiki.jp/kairoparknew/openpaddock2/14 ； talk.txt 按 | 从 1 起第 169、274 段。简中暂译。",
+			"note": "设施不运转时，把它移到黄色格子，或按住已连通出入口的道路末端，拖到设施旁铺路。",
+			"unlock": {
+				"zh-Hans": "开局可用，每格100G"
+			}
+		},
+		{
+			"id": "facility-220",
+			"names": {
+				"zh-Hans": "三叶草",
+				"ja": "クローバー",
+				"en": "Clover"
+			},
+			"category": "环境",
+			"stats": {
+				"env": 3,
+				"size": "1×1",
+				"road": "无需连接道路"
+			},
+			"verified": false,
+			"source": "Android 2.7.0 日英 chips.txt ID 220；中文暂译 ； https://wikiwiki.jp/kairoparknew/openpaddock2/06 ； https://wikiwiki.jp/kairoparknew/openpaddock2/14",
+			"unlock": {
+				"zh-Hans": "开局可用"
+			}
+		},
+		{
+			"id": "facility-242",
+			"names": {
+				"zh-Hans": "树林",
+				"ja": "林",
+				"en": "Grove"
+			},
+			"category": "环境",
+			"stats": {
+				"env": 5,
+				"size": "1×1",
+				"road": "无需连接道路",
+				"price": "1250G"
+			},
+			"verified": false,
+			"source": "Android 2.7.0 日英 chips.txt ID 242；中文暂译 ； https://wikiwiki.jp/kairoparknew/openpaddock2/06 ； https://wikiwiki.jp/kairoparknew/openpaddock2/14 ； rank_bonus.txt → items.txt ID 97",
+			"unlock": {
+				"zh-Hans": "开局可用"
+			}
+		},
+		{
+			"id": "facility-254",
+			"names": {
+				"zh-Hans": "展示场",
+				"ja": "展示場",
+				"en": "Exhibition Hall"
+			},
+			"category": "环境",
+			"stats": {
+				"env": 5,
+				"effect": "可展示一辆自有赛车的复制品",
+				"size": "1×1",
+				"road": "无需连接道路",
+				"price": "首座200000G，之后随购买数量涨价",
+				"gp": "GP奖章×240"
+			},
+			"verified": false,
+			"source": "Android 2.7.0 日英 chips.txt ID 254；中文暂译 ； https://wikiwiki.jp/kairoparknew/openpaddock2/06 ； https://wikiwiki.jp/kairoparknew/openpaddock2/14",
+			"unlock": {
+				"zh-Hans": "车队达到14级后入货"
+			}
+		},
+		{
+			"id": "facility-244",
+			"names": {
+				"zh-Hans": "绣球花",
+				"ja": "アジサイ",
+				"en": "Hydrangea"
+			},
+			"category": "环境",
+			"stats": {
+				"env": 10,
+				"size": "1×1",
+				"road": "无需连接道路",
+				"price": "4250G"
+			},
+			"verified": false,
+			"source": "Android 2.7.0 日英 chips.txt ID 244；中文暂译 ； https://wikiwiki.jp/kairoparknew/openpaddock2/06 ； https://wikiwiki.jp/kairoparknew/openpaddock2/14 ； rank_bonus.txt → items.txt ID 99",
+			"unlock": {
+				"zh-Hans": "车队达到13级后入货"
+			}
+		},
+		{
+			"id": "facility-238",
+			"names": {
+				"zh-Hans": "花坛",
+				"ja": "花壇",
+				"en": "Flowerbed"
+			},
+			"category": "环境",
+			"stats": {
+				"env": 12,
+				"size": "1×1",
+				"road": "无需连接道路",
+				"price": "9250G"
+			},
+			"verified": false,
+			"source": "Android 2.7.0 日英 chips.txt ID 238；中文暂译 ； https://wikiwiki.jp/kairoparknew/openpaddock2/06 ； https://wikiwiki.jp/kairoparknew/openpaddock2/14 ； rank_bonus.txt → items.txt ID 93",
+			"unlock": {
+				"zh-Hans": "开局可用"
+			}
+		},
+		{
+			"id": "facility-245",
+			"names": {
+				"zh-Hans": "枫树",
+				"ja": "カエデ",
+				"en": "Maple"
+			},
+			"category": "环境",
+			"stats": {
+				"env": 14,
+				"size": "1×1",
+				"road": "无需连接道路",
+				"price": "16250G"
+			},
+			"verified": false,
+			"source": "Android 2.7.0 日英 chips.txt ID 245；中文暂译 ； https://wikiwiki.jp/kairoparknew/openpaddock2/06 ； https://wikiwiki.jp/kairoparknew/openpaddock2/14 ； rank_bonus.txt → items.txt ID 100",
+			"unlock": {
+				"zh-Hans": "车队达到25级后入货"
+			}
+		},
+		{
+			"id": "facility-243",
+			"names": {
+				"zh-Hans": "樱花",
+				"ja": "桜",
+				"en": "Cherry Tree"
+			},
+			"category": "环境",
+			"stats": {
+				"env": 16,
+				"size": "1×1",
+				"road": "无需连接道路",
+				"price": "25250G"
+			},
+			"verified": false,
+			"source": "Android 2.7.0 日英 chips.txt ID 243；中文暂译 ； https://wikiwiki.jp/kairoparknew/openpaddock2/06 ； https://wikiwiki.jp/kairoparknew/openpaddock2/14 ； rank_bonus.txt → items.txt ID 98",
+			"unlock": {
+				"zh-Hans": "车队达到3级后入货"
+			}
+		},
+		{
+			"id": "facility-219",
+			"names": {
+				"zh-Hans": "喜马拉雅杉",
+				"ja": "ヒラマヤ杉",
+				"en": "Cedar"
+			},
+			"category": "环境",
+			"stats": {
+				"env": 18,
+				"size": "1×1",
+				"road": "无需连接道路",
+				"price": "36250G"
+			},
+			"verified": false,
+			"source": "Android 2.7.0 日英 chips.txt ID 219；中文暂译 ； https://wikiwiki.jp/kairoparknew/openpaddock2/06 ； https://wikiwiki.jp/kairoparknew/openpaddock2/14 ； rank_bonus.txt → items.txt ID 50",
+			"unlock": {
+				"zh-Hans": "车队达到34级后入货"
+			}
+		},
+		{
+			"id": "facility-240",
+			"names": {
+				"zh-Hans": "铜像",
+				"ja": "銅像",
+				"en": "Bronze Statue"
+			},
+			"category": "环境",
+			"stats": {
+				"env": 15,
+				"size": "1×1",
+				"road": "无需连接道路",
+				"price": "16250G"
+			},
+			"verified": false,
+			"source": "Android 2.7.0 日英 chips.txt ID 240；中文暂译 ； https://wikiwiki.jp/kairoparknew/openpaddock2/06 ； https://wikiwiki.jp/kairoparknew/openpaddock2/14 ； rank_bonus.txt → items.txt ID 95",
+			"unlock": {
+				"zh-Hans": "开局可用"
+			}
+		},
+		{
+			"id": "facility-239",
+			"names": {
+				"zh-Hans": "喷泉",
+				"ja": "噴水",
+				"en": "Fountain"
+			},
+			"category": "环境",
+			"stats": {
+				"env": 26,
+				"size": "1×2",
+				"road": "无需连接道路",
+				"price": "49250G"
+			},
+			"verified": false,
+			"source": "Android 2.7.0 日英 chips.txt ID 239；中文暂译 ； https://wikiwiki.jp/kairoparknew/openpaddock2/06 ； https://wikiwiki.jp/kairoparknew/openpaddock2/14 ； rank_bonus.txt → items.txt ID 94",
+			"unlock": {
+				"zh-Hans": "车队达到15级后入货"
+			}
+		},
+		{
+			"id": "facility-258",
+			"names": {
+				"zh-Hans": "大江户城",
+				"ja": "大江戸キャッスル",
+				"en": "Stylish Castle"
+			},
+			"category": "环境",
+			"stats": {
+				"size": "2×2",
+				"env": 25,
+				"peak": 47,
+				"road": "无需连接道路",
+				"gp": "GP奖章×1200"
+			},
+			"unlock": {
+				"zh-Hans": "车队达到10级后在道具商店购买"
+			},
+			"verified": false,
+			"source": "Android 2.7.0 日英 chips.txt ID 258；中文暂译 ； https://wikiwiki.jp/kairoparknew/openpaddock2/06 ； https://wikiwiki.jp/kairoparknew/openpaddock2/14 ； rank_bonus.txt → items.txt ID 111"
+		},
+		{
+			"id": "facility-259",
+			"names": {
+				"zh-Hans": "开罗会长",
+				"ja": "カイロ会長",
+				"en": "Kairo Boss"
+			},
+			"category": "环境",
+			"stats": {
+				"size": "1×1",
+				"env": 12,
+				"peak": 29,
+				"road": "无需连接道路",
+				"gp": "GP奖章×315"
+			},
+			"unlock": {
+				"zh-Hans": "车队达到15级后在道具商店购买"
+			},
+			"verified": false,
+			"source": "Android 2.7.0 日英 chips.txt ID 259；中文暂译 ； https://wikiwiki.jp/kairoparknew/openpaddock2/06 ； https://wikiwiki.jp/kairoparknew/openpaddock2/14 ； rank_bonus.txt → items.txt ID 112"
+		},
+		{
+			"id": "facility-260",
+			"names": {
+				"zh-Hans": "金字塔王国",
+				"ja": "立派なピラミッド王国",
+				"en": "Pyraplex Pyramid"
+			},
+			"category": "环境",
+			"stats": {
+				"size": "2×2",
+				"env": 20,
+				"peak": 40,
+				"road": "无需连接道路",
+				"gp": "GP奖章×1200"
+			},
+			"unlock": {
+				"zh-Hans": "车队达到37级后在道具商店购买"
+			},
+			"verified": false,
+			"source": "Android 2.7.0 日英 chips.txt ID 260；中文暂译 ； https://wikiwiki.jp/kairoparknew/openpaddock2/06 ； https://wikiwiki.jp/kairoparknew/openpaddock2/14 ； rank_bonus.txt → items.txt ID 123"
+		},
+		{
+			"id": "facility-261",
+			"names": {
+				"zh-Hans": "巨树",
+				"ja": "すごいおおきな木",
+				"en": "Massive Tree"
+			},
+			"category": "环境",
+			"stats": {
+				"size": "1×1",
+				"env": 12,
+				"peak": 29,
+				"road": "无需连接道路",
+				"gp": "GP奖章×600"
+			},
+			"unlock": {
+				"zh-Hans": "车队达到20级后在道具商店购买"
+			},
+			"verified": false,
+			"source": "Android 2.7.0 日英 chips.txt ID 261；中文暂译 ； https://wikiwiki.jp/kairoparknew/openpaddock2/06 ； https://wikiwiki.jp/kairoparknew/openpaddock2/14 ； rank_bonus.txt → items.txt ID 128"
+		},
+		{
+			"id": "facility-262",
+			"names": {
+				"zh-Hans": "宇宙探险火箭",
+				"ja": "アストロ探検ロケット",
+				"en": "Astro Rocket"
+			},
+			"category": "生产",
+			"stats": {
+				"size": "1×1",
+				"effect": "生产研究数据",
+				"output": "4→17 P",
+				"gp": "GP奖章×600"
+			},
+			"unlock": {
+				"zh-Hans": "车队达到17级后在道具商店购买"
+			},
+			"verified": false,
+			"source": "Android 2.7.0 日英 chips.txt ID 262；中文暂译 ； https://wikiwiki.jp/kairoparknew/openpaddock2/06 ； https://wikiwiki.jp/kairoparknew/openpaddock2/14 ； rank_bonus.txt → items.txt ID 120"
+		},
+		{
+			"id": "facility-263",
+			"names": {
+				"zh-Hans": "创意糕点蛋糕",
+				"ja": "創作パティシエケーキ",
+				"en": "Colossal Cake"
+			},
+			"category": "环境",
+			"stats": {
+				"size": "1×1",
+				"env": 12,
+				"peak": 29,
+				"road": "无需连接道路",
+				"gp": "GP奖章×600"
+			},
+			"unlock": {
+				"zh-Hans": "车队达到34级后在道具商店购买"
+			},
+			"verified": false,
+			"source": "Android 2.7.0 日英 chips.txt ID 263；中文暂译 ； https://wikiwiki.jp/kairoparknew/openpaddock2/06 ； https://wikiwiki.jp/kairoparknew/openpaddock2/14 ； rank_bonus.txt → items.txt ID 130"
+		},
+		{
+			"id": "facility-264",
+			"names": {
+				"zh-Hans": "活力蘑菇",
+				"ja": "元気のでるキノコ",
+				"en": "Energy Shroom"
+			},
+			"category": "环境",
+			"stats": {
+				"size": "1×1",
+				"env": 18,
+				"peak": 38,
+				"road": "无需连接道路",
+				"gp": "GP奖章×1000"
+			},
+			"unlock": {
+				"zh-Hans": "车队达到42级后在道具商店购买"
+			},
+			"verified": false,
+			"source": "Android 2.7.0 日英 chips.txt ID 264；中文暂译 ； https://wikiwiki.jp/kairoparknew/openpaddock2/06 ； https://wikiwiki.jp/kairoparknew/openpaddock2/14 ； rank_bonus.txt → items.txt ID 114"
+		},
+		{
+			"id": "facility-265",
+			"names": {
+				"zh-Hans": "企鹅三姐妹",
+				"ja": "ペンギン3姉妹",
+				"en": "Penguin Sisters"
+			},
+			"category": "环境",
+			"stats": {
+				"size": "1×1",
+				"env": 12,
+				"peak": 29,
+				"road": "无需连接道路",
+				"gp": "GP奖章×600"
+			},
+			"unlock": {
+				"zh-Hans": "车队达到33级后在道具商店购买"
+			},
+			"verified": false,
+			"source": "Android 2.7.0 日英 chips.txt ID 265；中文暂译 ； https://wikiwiki.jp/kairoparknew/openpaddock2/06 ； https://wikiwiki.jp/kairoparknew/openpaddock2/14 ； rank_bonus.txt → items.txt ID 115"
+		},
+		{
+			"id": "facility-266",
+			"names": {
+				"zh-Hans": "北极熊父女",
+				"ja": "シロクマの父と娘",
+				"en": "Polar Bear Family"
+			},
+			"category": "环境",
+			"stats": {
+				"size": "1×1",
+				"env": 12,
+				"peak": 29,
+				"road": "无需连接道路",
+				"gp": "GP奖章×600"
+			},
+			"unlock": {
+				"zh-Hans": "车队达到33级后在道具商店购买"
+			},
+			"verified": false,
+			"source": "Android 2.7.0 日英 chips.txt ID 266；中文暂译 ； https://wikiwiki.jp/kairoparknew/openpaddock2/06 ； https://wikiwiki.jp/kairoparknew/openpaddock2/14 ； rank_bonus.txt → items.txt ID 116"
+		},
+		{
+			"id": "facility-267",
+			"names": {
+				"zh-Hans": "海豹兄弟",
+				"ja": "アザラシブラザーズ",
+				"en": "Seal Bros"
+			},
+			"category": "环境",
+			"stats": {
+				"size": "1×1",
+				"env": 12,
+				"peak": 29,
+				"road": "无需连接道路",
+				"gp": "GP奖章×600"
+			},
+			"unlock": {
+				"zh-Hans": "车队达到33级后在道具商店购买"
+			},
+			"verified": false,
+			"source": "Android 2.7.0 日英 chips.txt ID 267；中文暂译 ； https://wikiwiki.jp/kairoparknew/openpaddock2/06 ； https://wikiwiki.jp/kairoparknew/openpaddock2/14 ； rank_bonus.txt → items.txt ID 117"
+		},
+		{
+			"id": "facility-268",
+			"names": {
+				"zh-Hans": "考拉兄弟",
+				"ja": "コアラブラザーズ",
+				"en": "Koala Bros"
+			},
+			"category": "环境",
+			"stats": {
+				"size": "1×1",
+				"env": 12,
+				"peak": 29,
+				"road": "无需连接道路",
+				"gp": "GP奖章×600"
+			},
+			"unlock": {
+				"zh-Hans": "车队达到23级后在道具商店购买"
+			},
+			"verified": false,
+			"source": "Android 2.7.0 日英 chips.txt ID 268；中文暂译 ； https://wikiwiki.jp/kairoparknew/openpaddock2/06 ； https://wikiwiki.jp/kairoparknew/openpaddock2/14 ； rank_bonus.txt → items.txt ID 131"
+		},
+		{
+			"id": "facility-269",
+			"names": {
+				"zh-Hans": "骆驼",
+				"ja": "らくださん",
+				"en": "Humpy the Camel"
+			},
+			"category": "环境",
+			"stats": {
+				"size": "1×2",
+				"env": 12,
+				"peak": 29,
+				"road": "无需连接道路",
+				"gp": "GP奖章×600"
+			},
+			"unlock": {
+				"zh-Hans": "车队达到33级后在道具商店购买"
+			},
+			"verified": false,
+			"source": "Android 2.7.0 日英 chips.txt ID 269；中文暂译 ； https://wikiwiki.jp/kairoparknew/openpaddock2/06 ； https://wikiwiki.jp/kairoparknew/openpaddock2/14 ； rank_bonus.txt → items.txt ID 135"
+		},
+		{
+			"id": "facility-270",
+			"names": {
+				"zh-Hans": "奶牛",
+				"ja": "うしさん",
+				"en": "Moona the Cow"
+			},
+			"category": "环境",
+			"stats": {
+				"size": "2×1",
+				"env": 12,
+				"peak": 29,
+				"road": "无需连接道路",
+				"gp": "GP奖章×600"
+			},
+			"unlock": {
+				"zh-Hans": "车队达到11级后在道具商店购买"
+			},
+			"verified": false,
+			"source": "Android 2.7.0 日英 chips.txt ID 270；中文暂译 ； https://wikiwiki.jp/kairoparknew/openpaddock2/06 ； https://wikiwiki.jp/kairoparknew/openpaddock2/14 ； rank_bonus.txt → items.txt ID 132"
+		},
+		{
+			"id": "facility-271",
+			"names": {
+				"zh-Hans": "大海贼探险船",
+				"ja": "大海賊クエスト船",
+				"en": "Cruise Ship"
+			},
+			"category": "生产",
+			"stats": {
+				"size": "2×1",
+				"effect": "生产燃料",
+				"output": "250→13000 ml",
+				"gp": "GP奖章×500"
+			},
+			"unlock": {
+				"zh-Hans": "车队达到21级后在道具商店购买"
+			},
+			"verified": false,
+			"source": "Android 2.7.0 日英 chips.txt ID 271；中文暂译 ； https://wikiwiki.jp/kairoparknew/openpaddock2/06 ； https://wikiwiki.jp/kairoparknew/openpaddock2/14 ； rank_bonus.txt → items.txt ID 119"
+		},
+		{
+			"id": "facility-272",
+			"names": {
+				"zh-Hans": "度假公主",
+				"ja": "リゾートソフコ姫",
+				"en": "Chill-Out Sally Prin"
+			},
+			"category": "环境",
+			"stats": {
+				"size": "1×1",
+				"env": 15,
+				"peak": 33,
+				"road": "无需连接道路",
+				"gp": "GP奖章×100"
+			},
+			"unlock": {
+				"zh-Hans": "车队达到20级后在道具商店购买"
+			},
+			"verified": false,
+			"source": "Android 2.7.0 日英 chips.txt ID 272；中文暂译 ； https://wikiwiki.jp/kairoparknew/openpaddock2/06 ； https://wikiwiki.jp/kairoparknew/openpaddock2/14 ； rank_bonus.txt → items.txt ID 127"
+		},
+		{
+			"id": "facility-273",
+			"names": {
+				"zh-Hans": "天空观景塔",
+				"ja": "展望スカイタワー",
+				"en": "Skyhigh Tower"
+			},
+			"category": "环境",
+			"stats": {
+				"size": "2×2",
+				"env": 30,
+				"peak": 54,
+				"road": "无需连接道路",
+				"gp": "GP奖章×3000"
+			},
+			"unlock": {
+				"zh-Hans": "车队达到90级后在道具商店购买"
+			},
+			"verified": false,
+			"source": "Android 2.7.0 日英 chips.txt ID 273；中文暂译 ； https://wikiwiki.jp/kairoparknew/openpaddock2/06 ； https://wikiwiki.jp/kairoparknew/openpaddock2/14 ； rank_bonus.txt → items.txt ID 143"
+		},
+		{
+			"id": "facility-274",
+			"names": {
+				"zh-Hans": "财阀都市熊",
+				"ja": "財閥タウンクマックス",
+				"en": "Bearington Blimp"
+			},
+			"category": "环境",
+			"stats": {
+				"size": "1×1",
+				"env": 8,
+				"peak": 24,
+				"road": "无需连接道路",
+				"gp": "GP奖章×315"
+			},
+			"unlock": {
+				"zh-Hans": "车队达到13级后在道具商店购买"
+			},
+			"verified": false,
+			"source": "Android 2.7.0 日英 chips.txt ID 274；中文暂译 ； https://wikiwiki.jp/kairoparknew/openpaddock2/06 ； https://wikiwiki.jp/kairoparknew/openpaddock2/14 ； rank_bonus.txt → items.txt ID 122"
+		},
+		{
+			"id": "facility-275",
+			"names": {
+				"zh-Hans": "讲究拉面杯",
+				"ja": "こだわりラーメンカップ",
+				"en": "Ramen Bowl"
+			},
+			"category": "环境",
+			"stats": {
+				"size": "2×2",
+				"env": 18,
+				"peak": 38,
+				"road": "无需连接道路",
+				"gp": "GP奖章×1500"
+			},
+			"unlock": {
+				"zh-Hans": "车队达到58级后在道具商店购买"
+			},
+			"verified": false,
+			"source": "Android 2.7.0 日英 chips.txt ID 275；中文暂译 ； https://wikiwiki.jp/kairoparknew/openpaddock2/06 ； https://wikiwiki.jp/kairoparknew/openpaddock2/14 ； rank_bonus.txt → items.txt ID 121"
+		},
+		{
+			"id": "facility-276",
+			"names": {
+				"zh-Hans": "观景塔",
+				"ja": "展望タワー",
+				"en": "Vista Tower"
+			},
+			"category": "环境",
+			"stats": {
+				"size": "1×1",
+				"env": 12,
+				"peak": 29,
+				"road": "无需连接道路",
+				"gp": "GP奖章×600"
+			},
+			"unlock": {
+				"zh-Hans": "车队达到24级后在道具商店购买"
+			},
+			"verified": false,
+			"source": "Android 2.7.0 日英 chips.txt ID 276；中文暂译 ； https://wikiwiki.jp/kairoparknew/openpaddock2/06 ； https://wikiwiki.jp/kairoparknew/openpaddock2/14 ； rank_bonus.txt → items.txt ID 141"
+		},
+		{
+			"id": "facility-277",
+			"names": {
+				"zh-Hans": "度假女孩",
+				"ja": "リゾートお姉さん",
+				"en": "Ski Resort Lady"
+			},
+			"category": "环境",
+			"stats": {
+				"size": "1×1",
+				"env": 12,
+				"peak": 29,
+				"road": "无需连接道路",
+				"gp": "GP奖章×600"
+			},
+			"unlock": {
+				"zh-Hans": "车队达到25级后在道具商店购买"
+			},
+			"verified": false,
+			"source": "Android 2.7.0 日英 chips.txt ID 277；中文暂译 ； https://wikiwiki.jp/kairoparknew/openpaddock2/06 ； https://wikiwiki.jp/kairoparknew/openpaddock2/14 ； rank_bonus.txt → items.txt ID 126"
+		},
+		{
+			"id": "facility-278",
+			"names": {
+				"zh-Hans": "冒险迷宫城",
+				"ja": "冒険ダンジョン城",
+				"en": "Dungeon Castle"
+			},
+			"category": "生产",
+			"stats": {
+				"size": "2×2",
+				"effect": "生产燃料",
+				"output": "500→26000 ml",
+				"gp": "GP奖章×1000"
+			},
+			"unlock": {
+				"zh-Hans": "车队达到55级后在道具商店购买"
+			},
+			"verified": false,
+			"source": "Android 2.7.0 日英 chips.txt ID 278；中文暂译 ； https://wikiwiki.jp/kairoparknew/openpaddock2/06 ； https://wikiwiki.jp/kairoparknew/openpaddock2/14 ； rank_bonus.txt → items.txt ID 129"
+		},
+		{
+			"id": "facility-279",
+			"names": {
+				"zh-Hans": "自然水族馆",
+				"ja": "大自然アクアリウム",
+				"en": "Fish Tank"
+			},
+			"category": "环境",
+			"stats": {
+				"size": "2×2",
+				"env": 20,
+				"peak": 40,
+				"road": "无需连接道路",
+				"gp": "GP奖章×1200"
+			},
+			"unlock": {
+				"zh-Hans": "车队达到40级后在道具商店购买"
+			},
+			"verified": false,
+			"source": "Android 2.7.0 日英 chips.txt ID 279；中文暂译 ； https://wikiwiki.jp/kairoparknew/openpaddock2/06 ； https://wikiwiki.jp/kairoparknew/openpaddock2/14 ； rank_bonus.txt → items.txt ID 125"
+		},
+		{
+			"id": "facility-280",
+			"names": {
+				"zh-Hans": "航天飞机",
+				"ja": "スペースシャトル",
+				"en": "Space Shuttle"
+			},
+			"category": "环境",
+			"stats": {
+				"size": "1×1",
+				"env": 12,
+				"peak": 29,
+				"road": "无需连接道路",
+				"gp": "GP奖章×600"
+			},
+			"unlock": {
+				"zh-Hans": "车队达到11级后在道具商店购买"
+			},
+			"verified": false,
+			"source": "Android 2.7.0 日英 chips.txt ID 280；中文暂译 ； https://wikiwiki.jp/kairoparknew/openpaddock2/06 ； https://wikiwiki.jp/kairoparknew/openpaddock2/14 ； rank_bonus.txt → items.txt ID 136"
+		},
+		{
+			"id": "facility-281",
+			"names": {
+				"zh-Hans": "黑猩猩G直升机",
+				"ja": "チンパンGヘリコプター",
+				"en": "Chimpan G Heli"
+			},
+			"category": "环境",
+			"stats": {
+				"size": "1×1",
+				"env": 8,
+				"peak": 24,
+				"road": "无需连接道路",
+				"gp": "GP奖章×315"
+			},
+			"unlock": {
+				"zh-Hans": "车队达到100级后在道具商店购买"
+			},
+			"verified": false,
+			"source": "Android 2.7.0 日英 chips.txt ID 281；中文暂译 ； https://wikiwiki.jp/kairoparknew/openpaddock2/06 ； https://wikiwiki.jp/kairoparknew/openpaddock2/14 ； rank_bonus.txt → items.txt ID 133"
+		},
+		{
+			"id": "facility-282",
+			"names": {
+				"zh-Hans": "箱庭都市乐园",
+				"ja": "箱庭タウンズランド",
+				"en": "Amusement Town"
+			},
+			"category": "生产",
+			"stats": {
+				"size": "2×2",
+				"effect": "生产燃料",
+				"output": "250→13000 ml",
+				"gp": "GP奖章×500"
+			},
+			"unlock": {
+				"zh-Hans": "车队达到15级后在道具商店购买"
+			},
+			"verified": false,
+			"source": "Android 2.7.0 日英 chips.txt ID 282；中文暂译 ； https://wikiwiki.jp/kairoparknew/openpaddock2/06 ； https://wikiwiki.jp/kairoparknew/openpaddock2/14 ； rank_bonus.txt → items.txt ID 137"
+		},
+		{
+			"id": "facility-283",
+			"names": {
+				"zh-Hans": "英雄秘密基地",
+				"ja": "ヒーロー秘密基地",
+				"en": "Secret Hero Base"
+			},
+			"category": "生产",
+			"stats": {
+				"size": "2×2",
+				"effect": "生产研究数据",
+				"output": "10→44 P",
+				"gp": "GP奖章×1500"
+			},
+			"unlock": {
+				"zh-Hans": "车队达到77级后在道具商店购买"
+			},
+			"verified": false,
+			"source": "Android 2.7.0 日英 chips.txt ID 283；中文暂译 ； https://wikiwiki.jp/kairoparknew/openpaddock2/06 ； https://wikiwiki.jp/kairoparknew/openpaddock2/14 ； rank_bonus.txt → items.txt ID 134"
+		},
+		{
+			"id": "facility-284",
+			"names": {
+				"zh-Hans": "兔子蹦床",
+				"ja": "うさぎトランポリン",
+				"en": "Bunny Trampoline"
+			},
+			"category": "环境",
+			"stats": {
+				"size": "1×1",
+				"env": 18,
+				"peak": 38,
+				"road": "无需连接道路",
+				"gp": "GP奖章×1000"
+			},
+			"unlock": {
+				"zh-Hans": "车队达到34级后在道具商店购买"
+			},
+			"verified": false,
+			"source": "Android 2.7.0 日英 chips.txt ID 284；中文暂译 ； https://wikiwiki.jp/kairoparknew/openpaddock2/06 ； https://wikiwiki.jp/kairoparknew/openpaddock2/14 ； rank_bonus.txt → items.txt ID 140"
+		},
+		{
+			"id": "facility-285",
+			"names": {
+				"zh-Hans": "巨型游戏机",
+				"ja": "大きなスーパーファミオン",
+				"en": "Super Fami-Ko"
+			},
+			"category": "生产",
+			"stats": {
+				"size": "1×1",
+				"effect": "生产研究数据",
+				"output": "6→26 P",
+				"gp": "GP奖章×600"
+			},
+			"unlock": {
+				"zh-Hans": "车队达到40级后在道具商店购买"
+			},
+			"verified": false,
+			"source": "Android 2.7.0 日英 chips.txt ID 285；中文暂译 ； https://wikiwiki.jp/kairoparknew/openpaddock2/06 ； https://wikiwiki.jp/kairoparknew/openpaddock2/14 ； rank_bonus.txt → items.txt ID 142"
+		},
+		{
+			"id": "facility-286",
+			"names": {
+				"zh-Hans": "歪罗君像",
+				"ja": "ワイロくん像",
+				"en": "Wairobot Statue"
+			},
+			"category": "环境",
+			"stats": {
+				"size": "2×2",
+				"effect": "提升周围环境",
+				"env": 48,
+				"road": "无需连接道路"
+			},
+			"unlock": {
+				"zh-Hans": "获得超·大师大奖赛总冠军"
+			},
+			"verified": false,
+			"source": "Android 2.7.0 日英 chips.txt ID 286；中文暂译 ； https://wikiwiki.jp/kairoparknew/openpaddock2/06；环境按攻略显示值，原表参数为50，待实测。 ； https://wikiwiki.jp/kairoparknew/openpaddock2/14"
+		},
+		{
+			"id": "facility-287",
+			"names": {
+				"zh-Hans": "软子公主像",
+				"ja": "ソフコ姫の像",
+				"en": "Sally Prin Statue"
+			},
+			"category": "环境",
+			"stats": {
+				"size": "2×2",
+				"effect": "提升周围环境",
+				"env": 58,
+				"road": "无需连接道路"
+			},
+			"unlock": {
+				"zh-Hans": "获得极·大师大奖赛总冠军"
+			},
+			"verified": false,
+			"source": "Android 2.7.0 日英 chips.txt ID 287；中文暂译 ； https://wikiwiki.jp/kairoparknew/openpaddock2/06；环境按攻略显示值，原表参数为60，待实测。 ； https://wikiwiki.jp/kairoparknew/openpaddock2/14"
+		},
+		{
+			"id": "facility-288",
+			"names": {
+				"zh-Hans": "招财猫",
+				"ja": "招き猫",
+				"en": "Beckoning cat"
+			},
+			"category": "环境",
+			"stats": {
+				"size": "1×1",
+				"env": 12,
+				"peak": 29,
+				"road": "无需连接道路"
+			},
+			"unlock": {
+				"zh-Hans": "仅在宝物抽奖的限时奖池包含该设施时有机会抽到"
+			},
+			"verified": false,
+			"source": "Android 2.7.0 日英 chips.txt ID 288；中文暂译 ； https://wikiwiki.jp/kairoparknew/openpaddock2/06 ； https://wikiwiki.jp/kairoparknew/openpaddock2/14"
+		},
+		{
+			"id": "facility-289",
+			"names": {
+				"zh-Hans": "蒸汽机车",
+				"ja": "蒸気機関車",
+				"en": "Steam Locomotive"
+			},
+			"category": "生产",
+			"stats": {
+				"size": "2×1",
+				"effect": "生产燃料",
+				"output": "250→13000 ml"
+			},
+			"unlock": {
+				"zh-Hans": "仅在宝物抽奖的限时奖池包含该设施时有机会抽到"
+			},
+			"verified": false,
+			"source": "Android 2.7.0 日英 chips.txt ID 289；中文暂译 ； https://wikiwiki.jp/kairoparknew/openpaddock2/06 ； https://wikiwiki.jp/kairoparknew/openpaddock2/14"
+		},
+		{
+			"id": "facility-290",
+			"names": {
+				"zh-Hans": "大佛",
+				"ja": "大仏様",
+				"en": "Great Daibutsu"
+			},
+			"category": "生产",
+			"stats": {
+				"size": "2×2",
+				"effect": "生产研究数据",
+				"output": "4→17 P"
+			},
+			"unlock": {
+				"zh-Hans": "仅在宝物抽奖的限时奖池包含该设施时有机会抽到"
+			},
+			"verified": false,
+			"source": "Android 2.7.0 日英 chips.txt ID 290；中文暂译 ； https://wikiwiki.jp/kairoparknew/openpaddock2/06 ； https://wikiwiki.jp/kairoparknew/openpaddock2/14"
+		},
+		{
+			"id": "facility-291",
+			"names": {
+				"zh-Hans": "相扑台",
+				"ja": "土俵",
+				"en": "Arena"
+			},
+			"category": "生产",
+			"stats": {
+				"size": "2×2",
+				"effect": "生产研究数据",
+				"output": "4→17 P"
+			},
+			"unlock": {
+				"zh-Hans": "仅在宝物抽奖的限时奖池包含该设施时有机会抽到"
+			},
+			"verified": false,
+			"source": "Android 2.7.0 日英 chips.txt ID 291；中文暂译 ； https://wikiwiki.jp/kairoparknew/openpaddock2/06 ； https://wikiwiki.jp/kairoparknew/openpaddock2/14"
+		},
+		{
+			"id": "facility-292",
+			"names": {
+				"zh-Hans": "猴子温泉",
+				"ja": "おさる温泉",
+				"en": "Monkey hot spring"
+			},
+			"category": "生产",
+			"stats": {
+				"size": "2×2",
+				"effect": "生产燃料",
+				"output": "250→13000 ml"
+			},
+			"unlock": {
+				"zh-Hans": "仅在宝物抽奖的限时奖池包含该设施时有机会抽到"
+			},
+			"verified": false,
+			"source": "Android 2.7.0 日英 chips.txt ID 292；中文暂译 ； https://wikiwiki.jp/kairoparknew/openpaddock2/06 ； https://wikiwiki.jp/kairoparknew/openpaddock2/14"
+		},
+		{
+			"id": "facility-293",
+			"names": {
+				"zh-Hans": "鸟居",
+				"ja": "鳥居",
+				"en": "Torii"
+			},
+			"category": "环境",
+			"stats": {
+				"size": "2×1",
+				"env": 12,
+				"peak": 29,
+				"road": "无需连接道路"
+			},
+			"unlock": {
+				"zh-Hans": "仅在宝物抽奖的限时奖池包含该设施时有机会抽到"
+			},
+			"verified": false,
+			"source": "Android 2.7.0 日英 chips.txt ID 293；中文暂译 ； https://wikiwiki.jp/kairoparknew/openpaddock2/06 ； https://wikiwiki.jp/kairoparknew/openpaddock2/14"
+		},
+		{
+			"id": "facility-294",
+			"names": {
+				"zh-Hans": "客车",
+				"ja": "客車",
+				"en": "Passenger car"
+			},
+			"category": "环境",
+			"stats": {
+				"size": "2×1",
+				"env": 12,
+				"peak": 29,
+				"road": "无需连接道路"
+			},
+			"unlock": {
+				"zh-Hans": "仅在宝物抽奖的限时奖池包含该设施时有机会抽到"
+			},
+			"verified": false,
+			"source": "Android 2.7.0 日英 chips.txt ID 294；中文暂译 ； https://wikiwiki.jp/kairoparknew/openpaddock2/06 ； https://wikiwiki.jp/kairoparknew/openpaddock2/14"
+		},
+		{
+			"id": "facility-295",
+			"names": {
+				"zh-Hans": "猫咪集会所",
+				"ja": "ねこ集会場",
+				"en": "Cat's meeting place"
+			},
+			"category": "环境",
+			"stats": {
+				"size": "2×2",
+				"env": 15,
+				"peak": 33,
+				"road": "无需连接道路"
+			},
+			"unlock": {
+				"zh-Hans": "仅在宝物抽奖的限时奖池包含该设施时有机会抽到"
+			},
+			"verified": false,
+			"source": "Android 2.7.0 日英 chips.txt ID 295；中文暂译 ； https://wikiwiki.jp/kairoparknew/openpaddock2/06 ； https://wikiwiki.jp/kairoparknew/openpaddock2/14"
+		},
+		{
+			"id": "facility-296",
+			"names": {
+				"zh-Hans": "富士山",
+				"ja": "富士山",
+				"en": "Mt. Fuji"
+			},
+			"category": "环境",
+			"stats": {
+				"size": "2×2",
+				"env": 18,
+				"peak": 38,
+				"road": "无需连接道路"
+			},
+			"unlock": {
+				"zh-Hans": "仅在宝物抽奖的限时奖池包含该设施时有机会抽到"
+			},
+			"verified": false,
+			"source": "Android 2.7.0 日英 chips.txt ID 296；中文暂译 ； https://wikiwiki.jp/kairoparknew/openpaddock2/06 ； https://wikiwiki.jp/kairoparknew/openpaddock2/14"
+		},
+		{
+			"id": "facility-297",
+			"names": {
+				"zh-Hans": "图腾柱",
+				"ja": "トーテムポール",
+				"en": "Totem pole"
+			},
+			"category": "环境",
+			"stats": {
+				"size": "1×1",
+				"env": 12,
+				"peak": 29,
+				"road": "无需连接道路"
+			},
+			"unlock": {
+				"zh-Hans": "仅在宝物抽奖的限时奖池包含该设施时有机会抽到"
+			},
+			"verified": false,
+			"source": "Android 2.7.0 日英 chips.txt ID 297；中文暂译 ； https://wikiwiki.jp/kairoparknew/openpaddock2/06 ； https://wikiwiki.jp/kairoparknew/openpaddock2/14"
+		},
+		{
+			"id": "facility-298",
+			"names": {
+				"zh-Hans": "合体开罗君",
+				"ja": "合体!!カイロくん",
+				"en": "Union Kairobot!!"
+			},
+			"category": "环境",
+			"stats": {
+				"size": "2×2",
+				"env": 20,
+				"peak": 40,
+				"road": "无需连接道路"
+			},
+			"unlock": {
+				"zh-Hans": "仅在宝物抽奖的限时奖池包含该设施时有机会抽到"
+			},
+			"verified": false,
+			"source": "Android 2.7.0 日英 chips.txt ID 298；中文暂译 ； https://wikiwiki.jp/kairoparknew/openpaddock2/06 ； https://wikiwiki.jp/kairoparknew/openpaddock2/14"
+		},
+		{
+			"id": "facility-299",
+			"names": {
+				"zh-Hans": "FA-7天空战机",
+				"ja": "FA-7スカイファイター",
+				"en": "FA-7 Sky fighter"
+			},
+			"category": "生产",
+			"stats": {
+				"size": "2×2",
+				"effect": "生产燃料",
+				"output": "250→13000 ml"
+			},
+			"unlock": {
+				"zh-Hans": "仅在宝物抽奖的限时奖池包含该设施时有机会抽到"
+			},
+			"verified": false,
+			"source": "Android 2.7.0 日英 chips.txt ID 299；中文暂译 ； https://wikiwiki.jp/kairoparknew/openpaddock2/06 ； https://wikiwiki.jp/kairoparknew/openpaddock2/14"
+		},
+		{
+			"id": "facility-350",
+			"names": {
+				"zh-Hans": "熊猫动物园",
+				"ja": "パンダ動物園",
+				"en": "Panda zoo"
+			},
+			"category": "环境",
+			"stats": {
+				"size": "2×2",
+				"env": 15,
+				"peak": 33,
+				"road": "无需连接道路"
+			},
+			"unlock": {
+				"zh-Hans": "仅在宝物抽奖的限时奖池包含该设施时有机会抽到"
+			},
+			"verified": false,
+			"source": "Android 2.7.0 日英 chips.txt ID 350；中文暂译 ； https://wikiwiki.jp/kairoparknew/openpaddock2/06 ； https://wikiwiki.jp/kairoparknew/openpaddock2/14"
+		},
+		{
+			"id": "facility-241",
+			"names": {
+				"zh-Hans": "开罗君像",
+				"ja": "カイロくん像",
+				"en": "Kairobot Statue"
+			},
+			"category": "环境",
+			"stats": {
+				"size": "2×2",
+				"effect": "提升周围环境",
+				"env": 38,
+				"road": "无需连接道路"
+			},
+			"unlock": {
+				"zh-Hans": "获得大师大奖赛总冠军"
+			},
+			"verified": false,
+			"source": "Android 2.7.0 日英 chips.txt ID 241；中文暂译 ； https://wikiwiki.jp/kairoparknew/openpaddock2/06；环境按攻略显示值，原表参数为40，待实测。 ； https://wikiwiki.jp/kairoparknew/openpaddock2/14"
+		},
+		{
+			"id": "facility-251",
+			"names": {
+				"zh-Hans": "跳舞开罗君",
+				"ja": "ダンシングカイロくん",
+				"en": "Dancing Kairobot"
+			},
+			"category": "装饰",
+			"stats": {
+				"size": "1×1",
+				"effect": "摆放后人偶会跳舞",
+				"gp": "GP奖章×500"
+			},
+			"unlock": {
+				"zh-Hans": "开局可在宝物商店购买"
+			},
+			"verified": false,
+			"source": "Android 2.7.0 日英 chips.txt ID 251；中文暂译 ； https://wikiwiki.jp/kairoparknew/openpaddock2/06 ； https://wikiwiki.jp/kairoparknew/openpaddock2/14"
+		},
+		{
+			"id": "facility-252",
+			"names": {
+				"zh-Hans": "跳舞歪罗君",
+				"ja": "ダンシングワイロくん",
+				"en": "Dancing Wairobot"
+			},
+			"category": "装饰",
+			"stats": {
+				"size": "1×1",
+				"effect": "摆放后人偶会跳舞",
+				"gp": "GP奖章×500"
+			},
+			"unlock": {
+				"zh-Hans": "开局可在宝物商店购买"
+			},
+			"verified": false,
+			"source": "Android 2.7.0 日英 chips.txt ID 252；中文暂译 ； https://wikiwiki.jp/kairoparknew/openpaddock2/06 ； https://wikiwiki.jp/kairoparknew/openpaddock2/14"
+		},
+		{
+			"id": "facility-253",
+			"names": {
+				"zh-Hans": "跳舞软子公主",
+				"ja": "ダンシングソフ子姫",
+				"en": "Dancing Sally Prin"
+			},
+			"category": "装饰",
+			"stats": {
+				"size": "1×1",
+				"effect": "摆放后人偶会跳舞",
+				"gp": "GP奖章×500"
+			},
+			"unlock": {
+				"zh-Hans": "开局可在宝物商店购买"
+			},
+			"verified": false,
+			"source": "Android 2.7.0 日英 chips.txt ID 253；中文暂译 ； https://wikiwiki.jp/kairoparknew/openpaddock2/06 ； https://wikiwiki.jp/kairoparknew/openpaddock2/14"
+		}
+	]
+}

@@ -1,0 +1,287 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "ninja-village",
+	"type": "activity",
+	"label": "村庄经营事件（简中暂译）",
+	"columns": {
+		"result": {
+			"label": "事件结果"
+		}
+	},
+	"items": [
+		{
+			"id": "activity-newspaper",
+			"names": {
+				"zh-Hans": "村报创刊"
+			},
+			"category": "村庄经营",
+			"unlock": {
+				"zh-Hans": "游戏开始时"
+			},
+			"stats": {
+				"result": "参谋望月美奈子前来问候，村报创刊。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/events.txt 第 1 行（编号 100）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据 language/NinjaVillage_SC.csv #00726、#00889"
+		},
+		{
+			"id": "activity-scout",
+			"names": {
+				"zh-Hans": "谍报活动",
+				"ja": "諜報活動"
+			},
+			"category": "村民加入",
+			"stats": {
+				"result": "犬冢波尼带回忍者地区的情报并加入村庄。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/events.txt 第 31 行（编号 132）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据 language/NinjaVillage_SC.csv #00906–#00908"
+		},
+		{
+			"id": "activity-districts",
+			"names": {
+				"zh-Hans": "三个地区",
+				"ja": "3つの地区"
+			},
+			"category": "村民加入",
+			"unlock": {
+				"zh-Hans": "依次取得三个初期地区"
+			},
+			"stats": {
+				"result": "忍者地区加入乔尼西所泽；红枫地区加入石神井美智子和西所泽近道；散华地区加入朝龙太司。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/territories.txt 第 3–5 行（编号 2–4）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据 charas.txt 第 10–13 行"
+		},
+		{
+			"id": "activity-trees",
+			"names": {
+				"zh-Hans": "发现树木",
+				"ja": "樹木の発見"
+			},
+			"category": "资源开发",
+			"unlock": {
+				"zh-Hans": "在新土地发现树木"
+			},
+			"stats": {
+				"result": "开放木材场（伐木所）建设。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/events.txt 第 45 行（编号 148）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据 language/NinjaVillage_SC.csv #00937"
+		},
+		{
+			"id": "activity-mine",
+			"names": {
+				"zh-Hans": "发现矿坑",
+				"ja": "坑道の発見"
+			},
+			"category": "资源开发",
+			"unlock": {
+				"zh-Hans": "发现矿坑"
+			},
+			"stats": {
+				"result": "开放矿场（采矿所）建设。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/events.txt 第 46 行（编号 149）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据 language/NinjaVillage_SC.csv #00938"
+		},
+		{
+			"id": "activity-land",
+			"names": {
+				"zh-Hans": "土地产权证",
+				"zh-Hant": "土地產權證",
+				"ja": "土地の権利証"
+			},
+			"otherNames": [
+				{
+					"name": "土地证书",
+					"note": "原译名"
+				}
+			],
+			"category": "资源开发",
+			"unlock": {
+				"zh-Hans": "取得土地产权证"
+			},
+			"stats": {
+				"result": "初期三个地区之外，每张证书可解锁一个新地区。"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/ninja/03"
+		},
+		{
+			"id": "activity-field-work",
+			"names": {
+				"zh-Hans": "入住后下田"
+			},
+			"category": "村庄经营",
+			"stats": {
+				"result": "新入住的村民会先在家休息，恢复后到附近的农田耕作。若提示附近没有能工作的人，先检查田边的住宅是否有人入住。"
+			},
+			"verified": false,
+			"source": "APK A19 Japanese.lproj/talk.txt 第32段；English.lproj/text.txt 第580、584行"
+		},
+		{
+			"id": "activity-workshop-orders",
+			"names": {
+				"zh-Hans": "工房选品与配送"
+			},
+			"category": "店铺经营",
+			"stats": {
+				"result": "工房根据周围的店铺决定生产哪种商品。村民把材料运到工房，加工好的商品再送到附近的店铺。材料产地离工房越近，生产效率越高。"
+			},
+			"verified": false,
+			"source": "APK A19 Japanese.lproj/talk.txt 第50至51段、manual.txt 第7段「商品とお店」"
+		},
+		{
+			"id": "activity-change-product",
+			"names": {
+				"zh-Hans": "换售新品"
+			},
+			"category": "店铺经营",
+			"stats": {
+				"result": "收到新品可以销售的通知后，选中对应店铺，在「更换商品」中选择新品。商品列表也提供停止销售的选项。"
+			},
+			"verified": false,
+			"source": "APK A19 Japanese.lproj/talk.txt 第105段；English.lproj/text.txt 第582、595至601行"
+		},
+		{
+			"id": "activity-stockout",
+			"names": {
+				"zh-Hans": "店铺售罄与补货"
+			},
+			"category": "店铺经营",
+			"stats": {
+				"result": "店铺迟迟不补货时，先检查附近有没有工房、材料是否充足。食材不足可增建农田，加工跟不上可增建工房，也可暂时换卖用料少的商品。"
+			},
+			"verified": false,
+			"source": "APK A19 Japanese.lproj/talk.txt 第68、135段，news.txt 第6段"
+		},
+		{
+			"id": "activity-material-sales",
+			"names": {
+				"zh-Hans": "旅人直接购买材料"
+			},
+			"category": "旅人消费",
+			"stats": {
+				"result": "旅人除了在店里购买成品，还会直接购买材料。想把材料留给工房时，在「信息 → 材料信息」里关闭销售许可，不必停售店里的成品。"
+			},
+			"verified": false,
+			"source": "APK A19 Japanese.lproj/manual.txt 第6、9段，talk.txt 第68段；English.lproj/text.txt 第696至700行"
+		},
+		{
+			"id": "activity-traveller-profile",
+			"names": {
+				"zh-Hans": "旅客信息",
+				"zh-Hant": "旅行者的情報",
+				"ja": "旅人の情報",
+				"en": "Traveller Profile"
+			},
+			"otherNames": [
+				{
+					"name": "查看旅人消费",
+					"note": "原译名"
+				}
+			],
+			"category": "旅人消费",
+			"stats": {
+				"result": "旅人信息分别显示来访频率和已经花费的金额。来访频率有高、低之分，消费金额不是旅人携带的现金。"
+			},
+			"verified": false,
+			"source": "APK A19 English.lproj/text.txt 第721至726行（訪れる頻度、使った金額）"
+		},
+		{
+			"id": "activity-cash-box",
+			"names": {
+				"zh-Hans": "开启千两箱"
+			},
+			"category": "资源开发",
+			"stats": {
+				"result": "如果新取得的土地上放着千两箱，选中箱子即可打开，领取里面的钱。"
+			},
+			"verified": false,
+			"source": "APK A19 Japanese.lproj/talk.txt、English.lproj/talk.txt 第70段"
+		},
+		{
+			"id": "activity-gold",
+			"names": {
+				"zh-Hans": "赚钱诀窍",
+				"ja": "金稼ぎのコツ"
+			},
+			"category": "报纸提示",
+			"unlock": {
+				"zh-Hans": "第2年2月起"
+			},
+			"stats": {
+				"result": "记者从埋金现场发来经营建议：把劳动能力高的村民安排在工房或农田附近居住。劳动能力越高，工作和在村里行走的速度就越快。"
+			},
+			"note": "报纸正文据 APK A19 Japanese.lproj/news.txt 第9段。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/events.txt 第 72 行（编号 175）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据 language/NinjaVillage_SC.csv #00734"
+		},
+		{
+			"id": "activity-environment",
+			"names": {
+				"zh-Hans": "提升环境",
+				"ja": "環境を上げましょう"
+			},
+			"category": "报纸提示",
+			"unlock": {
+				"zh-Hans": "第2年5月起"
+			},
+			"stats": {
+				"result": "樱花树和花圃能加快附近住宅的体力恢复，以及农田和工房的生产。在店铺附近，它们会影响旅人一次购买的商品数量和商品价格。"
+			},
+			"note": "效果据 APK A19 Japanese.lproj/news.txt 第11段、manual.txt 第10段。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/events.txt 第 78 行（编号 181）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据 language/NinjaVillage_SC.csv #00736"
+		},
+		{
+			"id": "activity-ending",
+			"names": {
+				"zh-Hans": "结局",
+				"ja": "エンディング"
+			},
+			"category": "结算",
+			"unlock": {
+				"zh-Hans": "第16年3月底"
+			},
+			"stats": {
+				"result": "结算通关点数，之后仍可继续经营。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：language/NinjaVillage_SC.csv 第 751 行（结局）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据 events.txt 第 2 行（编号 101）、language/NinjaVillage_SC.csv #00890–#00893"
+		},
+		{
+			"id": "activity-copy-villager",
+			"names": {
+				"zh-Hans": "复制初始村民"
+			},
+			"category": "新周目",
+			"stats": {
+				"result": "新游戏开始时可复制通关前加入的一名村民，替代丸米加里奥。等级和装备不继承。"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/ninja/02"
+		},
+		{
+			"id": "activity-decorations",
+			"names": {
+				"zh-Hans": "继承村庄装饰"
+			},
+			"category": "新周目",
+			"stats": {
+				"result": "新游戏可继承已发现的环境类建筑，每种各1个。"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/ninja/02"
+		}
+	]
+}

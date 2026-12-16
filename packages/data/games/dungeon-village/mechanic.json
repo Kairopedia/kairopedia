@@ -1,0 +1,121 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "dungeon-village",
+	"type": "mechanic",
+	"label": "冒险村结算计分与周目继承",
+	"columns": {
+		"unit": {
+			"label": "计分单位"
+		},
+		"score": {
+			"label": "单位得分",
+			"suffix": "分"
+		},
+		"carryover": {
+			"label": "继承规则"
+		}
+	},
+	"items": [
+		{
+			"id": "mechanic-1",
+			"names": {
+				"zh-Hans": "城镇人气",
+				"ja": "街の人気",
+				"en": "Popularity",
+				"zh-Hant": "村莊人氣"
+			},
+			"stats": {
+				"unit": "每1点",
+				"score": 5
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/bouken/02"
+		},
+		{
+			"id": "mechanic-2",
+			"names": {
+				"zh-Hans": "完成任务",
+				"ja": "クリアしたクエスト",
+				"en": "Quests cleared",
+				"zh-Hant": "完成的任務"
+			},
+			"stats": {
+				"unit": "每1项",
+				"score": 300
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/bouken/02"
+		},
+		{
+			"id": "mechanic-3",
+			"names": {
+				"zh-Hans": "发现设施",
+				"ja": "発見した施設の種類（植物を含む）",
+				"en": "Facility types discovered (plants included)",
+				"zh-Hant": "發現的設施種類（含植物）"
+			},
+			"stats": {
+				"unit": "每1种",
+				"score": 500
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/bouken/02"
+		},
+		{
+			"id": "mechanic-4",
+			"names": {
+				"zh-Hans": "冒险者等级总和",
+				"ja": "冒険者のLV合計",
+				"en": "Total adventurer level",
+				"zh-Hant": "冒險者等級合計"
+			},
+			"stats": {
+				"unit": "每1级",
+				"score": 50
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/bouken/02"
+		},
+		{
+			"id": "mechanic-5",
+			"names": {
+				"zh-Hans": "自宅数量",
+				"ja": "家（街に住む冒険者）",
+				"en": "Houses (adventurers living in town)",
+				"zh-Hant": "住宅（入住城鎮的冒險者）"
+			},
+			"stats": {
+				"unit": "每1座",
+				"score": 1000
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/bouken/02"
+		},
+		{
+			"id": "mechanic-6",
+			"names": {
+				"zh-Hans": "冒险者干劲总和",
+				"ja": "冒険者のがんばりの総和",
+				"en": "Total Work of adventurers",
+				"zh-Hant": "冒險者勤奮度合計"
+			},
+			"stats": {
+				"unit": "每1点",
+				"score": 10
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/bouken/02"
+		},
+		{
+			"id": "job-building-carryover",
+			"names": {
+				"zh-Hans": "职业精通与建筑等级继承"
+			},
+			"stats": {
+				"carryover": "第16年3月底结算时，记录已精通的职业和建筑等级。下一周目会重置建筑参数。第16年4月起的进度不计入继承。"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/bouken/02#o0cf6e1e"
+		}
+	]
+}

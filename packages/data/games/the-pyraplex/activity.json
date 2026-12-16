@@ -1,0 +1,1266 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "the-pyraplex",
+	"type": "activity",
+	"label": "经营事业",
+	"columns": {
+		"cost": {
+			"label": "费用（推测）"
+		},
+		"effect": {
+			"label": "效果"
+		},
+		"strength": {
+			"label": "强度（推测）"
+		},
+		"details": {
+			"label": "说明"
+		},
+		"recruit": {
+			"label": "员工加入或应聘条件（推测）"
+		}
+	},
+	"items": [
+		{
+			"id": "activity-1",
+			"names": {
+				"zh-Hans": "道具的出售",
+				"zh-Hant": "道具的出售",
+				"ja": "アイテムの売却",
+				"en": "Sell Items"
+			},
+			"category": "出售道具",
+			"unlock": {
+				"zh-Hans": "新游戏开始时即可使用"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/businessData.txt 第 1 行（编号 0）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "activity-2",
+			"names": {
+				"zh-Hans": "降价促销",
+				"zh-Hant": "降價促銷"
+			},
+			"category": "降价促销",
+			"stats": {
+				"cost": 5,
+				"effect": "给选定的店铺挂上促销招牌，以半价吸引顾客。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/businessData.txt 第 2 行（编号 1）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 events.txt 第 73 行（编号 51）、talk.txt 第 59 行"
+		},
+		{
+			"id": "activity-3",
+			"names": {
+				"zh-Hans": "翻新工程",
+				"zh-Hant": "裝潢工程",
+				"ja": "リニューアル工事",
+				"en": "Renovation"
+			},
+			"category": "翻新工程",
+			"unlock": {
+				"zh-Hans": "新游戏开始时即可使用"
+			},
+			"stats": {
+				"cost": 5
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/businessData.txt 第 3 行（编号 2）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "activity-4",
+			"names": {
+				"zh-Hans": "建造魔毯",
+				"zh-Hant": "魔毯的建設",
+				"ja": "魔法の絨毯の建設",
+				"en": "Create Magic Carpet"
+			},
+			"category": "建造魔毯",
+			"stats": {
+				"effect": "建造魔毯起飞场，吸引顾客。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/businessData.txt 第 4 行（编号 3）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 events.txt 第 177 行（编号 155）、talk.txt 第 179 行"
+		},
+		{
+			"id": "activity-5",
+			"names": {
+				"zh-Hans": "建造神奇之门",
+				"zh-Hant": "神奇之門的建設",
+				"ja": "不思議な扉の建設",
+				"en": "Build Portal"
+			},
+			"category": "建造神奇之门",
+			"stats": {
+				"effect": "建造神奇之门，让顾客直接抵达目标楼层。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/businessData.txt 第 5 行（编号 4）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 events.txt 第 176 行（编号 154）、talk.txt 第 178 行"
+		},
+		{
+			"id": "activity-6",
+			"names": {
+				"zh-Hans": "贸易",
+				"zh-Hant": "貿易"
+			},
+			"category": "贸易出发",
+			"unlock": {
+				"zh-Hans": "获得骆驼后，可以在“行动”中进行贸易。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/businessData.txt 第 6 行（编号 5）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 events.txt 第 112 行（编号 90）、talk.txt 第 117 行"
+		},
+		{
+			"id": "activity-7",
+			"names": {
+				"zh-Hans": "召唤术",
+				"zh-Hant": "召喚術",
+				"ja": "召喚術",
+				"en": "Summoning"
+			},
+			"category": "召唤术",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/businessData.txt 第 7 行（编号 6）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "activity-8",
+			"names": {
+				"zh-Hans": "神灯",
+				"zh-Hant": "神燈",
+				"ja": "魔法のランプ",
+				"en": "Magic lamp"
+			},
+			"category": "神灯",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/businessData.txt 第 8 行（编号 7）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "activity-9",
+			"names": {
+				"zh-Hans": "员工休假",
+				"zh-Hant": "員工休假",
+				"ja": "従業員バカンス",
+				"en": "Staff vacation"
+			},
+			"category": "员工休假",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/businessData.txt 第 9 行（编号 8）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "activity-10",
+			"names": {
+				"zh-Hans": "烧烤大会",
+				"zh-Hant": "燒烤大會",
+				"ja": "バーベキュー大会",
+				"en": "BBQ Party"
+			},
+			"category": "休假",
+			"unlock": {
+				"zh-Hans": "印章卡集满47个印章时的奖品；印章卡集满124个印章时的奖品；印章卡集满65个印章时的奖品"
+			},
+			"stats": {
+				"cost": 5,
+				"effect": "给员工放假",
+				"strength": 30,
+				"details": "通过烧烤大会恢复状态"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/businessData.txt 第 10 行（编号 9）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 stampPrizeData.txt 第 68 行（编号 67）、stampPrizeData.txt 第 71 行（编号 70）、stampPrizeData.txt 第 76 行（编号 75）"
+		},
+		{
+			"id": "activity-11",
+			"names": {
+				"zh-Hans": "去南方海岛休假",
+				"zh-Hant": "去南方海島休假",
+				"ja": "南の島にバカンス",
+				"en": "Tropical Vacation"
+			},
+			"category": "休假",
+			"unlock": {
+				"zh-Hans": "印章卡集满109个印章时的奖品；印章卡集满169个印章时的奖品"
+			},
+			"stats": {
+				"cost": 5,
+				"effect": "给员工放假",
+				"strength": 70,
+				"details": "通过南方海岛休假恢复状态"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/businessData.txt 第 11 行（编号 10）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 stampPrizeData.txt 第 70 行（编号 69）、stampPrizeData.txt 第 73 行（编号 72）"
+		},
+		{
+			"id": "activity-12",
+			"names": {
+				"zh-Hans": "日光浴",
+				"zh-Hant": "日光浴",
+				"ja": "日光浴",
+				"en": "Sunbathing"
+			},
+			"category": "休假",
+			"unlock": {
+				"zh-Hans": "印章卡集满68个印章时的奖品；印章卡集满140个印章时的奖品；印章卡集满156个印章时的奖品"
+			},
+			"stats": {
+				"cost": 5,
+				"effect": "给员工放假",
+				"strength": 50,
+				"details": "通过日光浴恢复状态"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/businessData.txt 第 12 行（编号 11）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 stampPrizeData.txt 第 69 行（编号 68）、stampPrizeData.txt 第 72 行（编号 71）、stampPrizeData.txt 第 79 行（编号 78）"
+		},
+		{
+			"id": "activity-13",
+			"names": {
+				"zh-Hans": "循环训练",
+				"zh-Hant": "循環運動訓練",
+				"ja": "サーキットトレーニング",
+				"en": "Circuit Training"
+			},
+			"category": "能力训练",
+			"unlock": {
+				"zh-Hans": "印章卡集满4个印章时的奖品；印章卡集满92个印章时的奖品；印章卡集满18个印章时的奖品"
+			},
+			"stats": {
+				"cost": 10,
+				"effect": "训练员工的运动",
+				"strength": 20,
+				"details": "通过循环训练提高运动能力"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/businessData.txt 第 13 行（编号 12）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 stampPrizeData.txt 第 44 行（编号 43）、stampPrizeData.txt 第 56 行（编号 55）、stampPrizeData.txt 第 74 行（编号 73）"
+		},
+		{
+			"id": "activity-14",
+			"names": {
+				"zh-Hans": "和眼镜王蛇格斗",
+				"zh-Hant": "和眼鏡蛇王格鬥",
+				"ja": "キングコブラと格闘",
+				"en": "Cobra Battle"
+			},
+			"category": "能力训练",
+			"unlock": {
+				"zh-Hans": "印章卡集满62个印章时的奖品；印章卡集满153个印章时的奖品"
+			},
+			"stats": {
+				"cost": 30,
+				"effect": "训练员工的运动",
+				"strength": 60,
+				"details": "通过和眼镜王蛇格斗提高运动能力"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/businessData.txt 第 14 行（编号 13）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 stampPrizeData.txt 第 52 行（编号 51）、stampPrizeData.txt 第 64 行（编号 63）"
+		},
+		{
+			"id": "activity-15",
+			"names": {
+				"zh-Hans": "手工艺品讲座",
+				"zh-Hant": "手工藝品講座",
+				"ja": "手芸品講座",
+				"en": "Handicraft Lesson"
+			},
+			"category": "能力训练",
+			"unlock": {
+				"zh-Hans": "印章卡集满7个印章时的奖品；印章卡集满99个印章时的奖品；印章卡集满45个印章时的奖品"
+			},
+			"stats": {
+				"cost": 10,
+				"effect": "训练员工的灵巧",
+				"strength": 20,
+				"details": "通过手工艺提高灵巧度"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/businessData.txt 第 15 行（编号 14）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 stampPrizeData.txt 第 45 行（编号 44）、stampPrizeData.txt 第 57 行（编号 56）、stampPrizeData.txt 第 75 行（编号 74）"
+		},
+		{
+			"id": "activity-16",
+			"names": {
+				"zh-Hans": "磨石讲座",
+				"zh-Hant": "磨石講座",
+				"ja": "石磨き講座",
+				"en": "Stone Polishing"
+			},
+			"category": "能力训练",
+			"unlock": {
+				"zh-Hans": "印章卡集满70个印章时的奖品；印章卡集满161个印章时的奖品"
+			},
+			"stats": {
+				"cost": 30,
+				"effect": "训练员工的灵巧",
+				"strength": 60,
+				"details": "通过磨石提高灵巧度"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/businessData.txt 第 16 行（编号 15）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 stampPrizeData.txt 第 53 行（编号 52）、stampPrizeData.txt 第 65 行（编号 64）"
+		},
+		{
+			"id": "activity-17",
+			"names": {
+				"zh-Hans": "算术学习会",
+				"zh-Hant": "算術研討會",
+				"ja": "算数の勉強会",
+				"en": "Math Lesson"
+			},
+			"category": "能力训练",
+			"unlock": {
+				"zh-Hans": "印章卡集满21个印章时的奖品；印章卡集满113个印章时的奖品；印章卡集满94个印章时的奖品"
+			},
+			"stats": {
+				"cost": 10,
+				"effect": "训练员工的学识",
+				"strength": 20,
+				"details": "通过学习提高学识"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/businessData.txt 第 17 行（编号 16）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 stampPrizeData.txt 第 47 行（编号 46）、stampPrizeData.txt 第 59 行（编号 58）、stampPrizeData.txt 第 77 行（编号 76）"
+		},
+		{
+			"id": "activity-18",
+			"names": {
+				"zh-Hans": "解析古代文书",
+				"zh-Hant": "解析古文獻",
+				"ja": "古文書の解析",
+				"en": "Language Lesson"
+			},
+			"category": "能力训练",
+			"unlock": {
+				"zh-Hans": "印章卡集满79个印章时的奖品；印章卡集满174个印章时的奖品"
+			},
+			"stats": {
+				"cost": 30,
+				"effect": "训练员工的学识",
+				"strength": 60,
+				"details": "通过解析古代文书提高学识"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/businessData.txt 第 18 行（编号 17）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 stampPrizeData.txt 第 55 行（编号 54）、stampPrizeData.txt 第 67 行（编号 66）"
+		},
+		{
+			"id": "activity-19",
+			"names": {
+				"zh-Hans": "接待培训会",
+				"zh-Hant": "接待研討會",
+				"ja": "接客セミナー",
+				"en": "Service Training"
+			},
+			"category": "能力训练",
+			"unlock": {
+				"zh-Hans": "印章卡集满32个印章时的奖品；印章卡集满129个印章时的奖品；印章卡集满138个印章时的奖品"
+			},
+			"stats": {
+				"cost": 10,
+				"effect": "训练员工的魅力",
+				"strength": 20,
+				"details": "通过接待培训会提高魅力"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/businessData.txt 第 19 行（编号 18）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 stampPrizeData.txt 第 49 行（编号 48）、stampPrizeData.txt 第 61 行（编号 60）、stampPrizeData.txt 第 78 行（编号 77）"
+		},
+		{
+			"id": "activity-20",
+			"names": {
+				"zh-Hans": "化妆培训班",
+				"zh-Hant": "美妝教室",
+				"ja": "お化粧教室",
+				"en": "Cosmetics Class"
+			},
+			"category": "能力训练",
+			"unlock": {
+				"zh-Hans": "印章卡集满74个印章时的奖品；印章卡集满162个印章时的奖品"
+			},
+			"stats": {
+				"cost": 30,
+				"effect": "训练员工的魅力",
+				"strength": 60,
+				"details": "通过化妆培训班提高魅力"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/businessData.txt 第 20 行（编号 19）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 stampPrizeData.txt 第 54 行（编号 53）、stampPrizeData.txt 第 66 行（编号 65）"
+		},
+		{
+			"id": "activity-21",
+			"names": {
+				"zh-Hans": "岩石挖掘月",
+				"zh-Hant": "採石月",
+				"ja": "岩堀月間",
+				"en": "Quarrying Month"
+			},
+			"category": "一个月训练",
+			"unlock": {
+				"zh-Hans": "印章卡集满14个印章时的奖品；印章卡集满104个印章时的奖品"
+			},
+			"stats": {
+				"cost": 10,
+				"effect": "额外进行一个月的采矿工作",
+				"strength": 3,
+				"details": "月内采矿效果提高"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/businessData.txt 第 21 行（编号 20）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 stampPrizeData.txt 第 46 行（编号 45）、stampPrizeData.txt 第 58 行（编号 57）"
+		},
+		{
+			"id": "activity-22",
+			"names": {
+				"zh-Hans": "店铺建造月",
+				"zh-Hant": "商店建設月",
+				"ja": "お店作り月間",
+				"en": "Building Month"
+			},
+			"category": "一个月训练",
+			"unlock": {
+				"zh-Hans": "印章卡集满36个印章时的奖品；印章卡集满123个印章时的奖品"
+			},
+			"stats": {
+				"cost": 10,
+				"effect": "额外进行一个月的搬运石头工作",
+				"strength": 3,
+				"details": "月内建造效果提高"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/businessData.txt 第 22 行（编号 21）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 stampPrizeData.txt 第 48 行（编号 47）、stampPrizeData.txt 第 60 行（编号 59）"
+		},
+		{
+			"id": "activity-23",
+			"names": {
+				"zh-Hans": "问候月",
+				"zh-Hant": "拜訪月",
+				"ja": "挨拶月間",
+				"en": "Greetings Month"
+			},
+			"category": "一个月训练",
+			"unlock": {
+				"zh-Hans": "印章卡集满52个印章时的奖品；印章卡集满141个印章时的奖品"
+			},
+			"stats": {
+				"cost": 10,
+				"effect": "额外进行一个月的接待顾客工作",
+				"strength": 3,
+				"details": "月内接待效果提高"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/businessData.txt 第 23 行（编号 22）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 stampPrizeData.txt 第 51 行（编号 50）、stampPrizeData.txt 第 63 行（编号 62）"
+		},
+		{
+			"id": "activity-24",
+			"names": {
+				"zh-Hans": "创作活动月",
+				"zh-Hant": "創作活動月",
+				"ja": "創作活動月間",
+				"en": "Crafting Month"
+			},
+			"category": "一个月训练",
+			"unlock": {
+				"zh-Hans": "印章卡集满44个印章时的奖品；印章卡集满135个印章时的奖品"
+			},
+			"stats": {
+				"cost": 10,
+				"effect": "额外进行一个月的工艺品工作",
+				"strength": 3,
+				"details": "月内制作工艺品的效果提高"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/businessData.txt 第 24 行（编号 23）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 stampPrizeData.txt 第 50 行（编号 49）、stampPrizeData.txt 第 62 行（编号 61）"
+		},
+		{
+			"id": "activity-25",
+			"names": {
+				"zh-Hans": "驱赶眼镜蛇",
+				"zh-Hant": "驅趕眼鏡蛇",
+				"ja": "コブラの追い出し",
+				"en": "Expel Cobras"
+			},
+			"category": "驱赶眼镜蛇",
+			"stats": {
+				"cost": 10
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/businessData.txt 第 25 行（编号 24）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "activity-26",
+			"names": {
+				"zh-Hans": "港口建造",
+				"zh-Hant": "港口建設",
+				"ja": "港の建設",
+				"en": "Harbor Construction"
+			},
+			"category": "港口建造",
+			"stats": {
+				"cost": 300
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/businessData.txt 第 26 行（编号 25）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "activity-27",
+			"names": {
+				"zh-Hans": "雇用沙胡夫",
+				"zh-Hant": "聘雇砂胡夫"
+			},
+			"category": "雇用员工",
+			"stats": {
+				"cost": 10,
+				"recruit": "新游戏开始时即可使用"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/businessData.txt 第 27 行（编号 26）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 clerkData.txt 第 2 行（编号 1）"
+		},
+		{
+			"id": "activity-28",
+			"names": {
+				"zh-Hans": "雇用金攀登",
+				"zh-Hant": "聘雇金攀登"
+			},
+			"category": "雇用员工",
+			"stats": {
+				"cost": 10,
+				"recruit": "新游戏开始时即可使用"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/businessData.txt 第 28 行（编号 27）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 clerkData.txt 第 3 行（编号 2）"
+		},
+		{
+			"id": "activity-29",
+			"names": {
+				"zh-Hans": "雇用图特摩斯",
+				"zh-Hant": "聘雇圖特摩斯"
+			},
+			"category": "雇用员工",
+			"stats": {
+				"cost": 10,
+				"recruit": "新游戏开始时即可使用"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/businessData.txt 第 29 行（编号 28）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 clerkData.txt 第 4 行（编号 3）"
+		},
+		{
+			"id": "activity-30",
+			"names": {
+				"zh-Hans": "雇用红海子",
+				"zh-Hant": "聘雇紅海子"
+			},
+			"category": "雇用员工",
+			"unlock": {
+				"zh-Hans": "在红海子前来应聘时开放"
+			},
+			"stats": {
+				"cost": 10,
+				"recruit": "金字塔整体的金字塔力达到50时前来应聘"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/businessData.txt 第 30 行（编号 29）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 clerkData.txt 第 5 行（编号 4）"
+		},
+		{
+			"id": "activity-31",
+			"names": {
+				"zh-Hans": "雇用雷天同",
+				"zh-Hant": "聘雇雷天同"
+			},
+			"category": "雇用员工",
+			"stats": {
+				"cost": 10
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/businessData.txt 第 31 行（编号 30）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 clerkData.txt 第 6 行（编号 5）"
+		},
+		{
+			"id": "activity-32",
+			"names": {
+				"zh-Hans": "雇用田美美",
+				"zh-Hant": "聘雇田美"
+			},
+			"category": "雇用员工",
+			"stats": {
+				"cost": 10
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/businessData.txt 第 32 行（编号 31）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 clerkData.txt 第 10 行（编号 9）"
+		},
+		{
+			"id": "activity-33",
+			"names": {
+				"zh-Hans": "雇用蓝·奥斯本",
+				"zh-Hant": "聘雇藍·奧斯本"
+			},
+			"category": "雇用员工",
+			"unlock": {
+				"zh-Hans": "在蓝·奥斯本前来应聘时开放"
+			},
+			"stats": {
+				"cost": 10,
+				"recruit": "金字塔整体的金字塔力达到290时前来应聘"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/businessData.txt 第 33 行（编号 32）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 clerkData.txt 第 9 行（编号 8）"
+		},
+		{
+			"id": "activity-34",
+			"names": {
+				"zh-Hans": "雇用曲木屐",
+				"zh-Hant": "聘雇曲嘎嘎"
+			},
+			"category": "雇用员工",
+			"unlock": {
+				"zh-Hans": "在曲木屐前来应聘时开放"
+			},
+			"stats": {
+				"cost": 10,
+				"recruit": "金字塔整体的金字塔力达到600时前来应聘"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/businessData.txt 第 34 行（编号 33）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 clerkData.txt 第 12 行（编号 11）"
+		},
+		{
+			"id": "activity-35",
+			"names": {
+				"zh-Hans": "雇用石男",
+				"zh-Hant": "聘雇石男"
+			},
+			"category": "雇用员工",
+			"unlock": {
+				"zh-Hans": "在石男前来应聘时开放"
+			},
+			"stats": {
+				"cost": 10,
+				"recruit": "金字塔整体的金字塔力达到800时前来应聘"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/businessData.txt 第 35 行（编号 34）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 clerkData.txt 第 13 行（编号 12）"
+		},
+		{
+			"id": "activity-36",
+			"names": {
+				"zh-Hans": "雇用李尤金",
+				"zh-Hant": "聘雇連向金"
+			},
+			"category": "雇用员工",
+			"unlock": {
+				"zh-Hans": "在李尤金前来应聘时开放"
+			},
+			"stats": {
+				"cost": 10,
+				"recruit": "金字塔整体的金字塔力达到180时前来应聘"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/businessData.txt 第 36 行（编号 35）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 clerkData.txt 第 8 行（编号 7）"
+		},
+		{
+			"id": "activity-37",
+			"names": {
+				"zh-Hans": "雇用严猛造",
+				"zh-Hant": "聘雇李尤金"
+			},
+			"category": "雇用员工",
+			"unlock": {
+				"zh-Hans": "在严猛造前来应聘时开放"
+			},
+			"stats": {
+				"cost": 10,
+				"recruit": "金字塔整体的金字塔力达到100时前来应聘"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/businessData.txt 第 37 行（编号 36）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 clerkData.txt 第 7 行（编号 6）"
+		},
+		{
+			"id": "activity-38",
+			"names": {
+				"zh-Hans": "雇用凯罗林",
+				"zh-Hant": "聘雇凱羅林"
+			},
+			"category": "雇用员工",
+			"unlock": {
+				"zh-Hans": "在凯罗林前来应聘时开放"
+			},
+			"stats": {
+				"cost": 10,
+				"recruit": "金字塔整体的金字塔力达到430时前来应聘"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/businessData.txt 第 38 行（编号 37）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 clerkData.txt 第 11 行（编号 10）"
+		},
+		{
+			"id": "activity-39",
+			"names": {
+				"zh-Hans": "雇用韦尼",
+				"zh-Hant": "聘雇韋尼"
+			},
+			"category": "雇用员工",
+			"unlock": {
+				"zh-Hans": "在韦尼前来应聘时开放"
+			},
+			"stats": {
+				"cost": 10,
+				"recruit": "金字塔整体的金字塔力达到1,100时前来应聘"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/businessData.txt 第 39 行（编号 38）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 clerkData.txt 第 14 行（编号 13）"
+		},
+		{
+			"id": "activity-40",
+			"names": {
+				"zh-Hans": "雇用猩猩",
+				"zh-Hant": "聘雇猩猩"
+			},
+			"category": "雇用员工",
+			"unlock": {
+				"zh-Hans": "在猩猩前来应聘时开放"
+			},
+			"stats": {
+				"cost": 10,
+				"recruit": "金字塔整体的金字塔力达到1,500时前来应聘"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/businessData.txt 第 40 行（编号 39）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 clerkData.txt 第 15 行（编号 14）"
+		},
+		{
+			"id": "activity-41",
+			"names": {
+				"zh-Hans": "雇用开罗君",
+				"zh-Hant": "聘雇開羅君"
+			},
+			"category": "雇用员工",
+			"stats": {
+				"cost": 10
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/businessData.txt 第 41 行（编号 40）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 clerkData.txt 第 16 行（编号 15）"
+		},
+		{
+			"id": "activity-42",
+			"names": {
+				"zh-Hans": "附近的居民的旅行"
+			},
+			"category": "旅行",
+			"unlock": {
+				"zh-Hans": "顾客附近的居民来到金字塔后，前往乌巴巴村的贸易出发可能获得的奖励"
+			},
+			"stats": {
+				"cost": 20
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/businessData.txt 第 42 行（编号 41）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 customerData.txt 第 2 行（编号 1）、countryData.txt 第 1 行（编号 0）"
+		},
+		{
+			"id": "activity-43",
+			"names": {
+				"zh-Hans": "王家的女性的旅行",
+				"zh-Hant": "皇室的女性的旅行"
+			},
+			"category": "旅行",
+			"unlock": {
+				"zh-Hans": "顾客王家的女性来到金字塔后，前往岩之都佩特拉的贸易出发可能获得的奖励"
+			},
+			"stats": {
+				"cost": 20
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/businessData.txt 第 43 行（编号 42）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 customerData.txt 第 10 行（编号 9）、countryData.txt 第 2 行（编号 1）"
+		},
+		{
+			"id": "activity-44",
+			"names": {
+				"zh-Hans": "纳伊鲁的居民的旅行",
+				"zh-Hant": "納伊魯的居民的旅行"
+			},
+			"category": "旅行",
+			"unlock": {
+				"zh-Hans": "顾客纳伊鲁的居民来到金字塔后，前往乌巴巴村的贸易出发可能获得的奖励"
+			},
+			"stats": {
+				"cost": 20
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/businessData.txt 第 44 行（编号 43）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 customerData.txt 第 3 行（编号 2）、countryData.txt 第 1 行（编号 0）"
+		},
+		{
+			"id": "activity-45",
+			"names": {
+				"zh-Hans": "沉默寡言的居民的旅行",
+				"zh-Hant": "沉默的居民的旅行"
+			},
+			"category": "旅行",
+			"unlock": {
+				"zh-Hans": "顾客沉默寡言的居民来到金字塔后，前往岩之都佩特拉的贸易出发可能获得的奖励"
+			},
+			"stats": {
+				"cost": 20
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/businessData.txt 第 45 行（编号 44）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 customerData.txt 第 7 行（编号 6）、countryData.txt 第 2 行（编号 1）"
+		},
+		{
+			"id": "activity-46",
+			"names": {
+				"zh-Hans": "旅行商人的旅行"
+			},
+			"category": "旅行",
+			"unlock": {
+				"zh-Hans": "顾客旅行商人来到金字塔后，前往岩之都佩特拉的贸易出发可能获得的奖励"
+			},
+			"stats": {
+				"cost": 20
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/businessData.txt 第 46 行（编号 45）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 customerData.txt 第 9 行（编号 8）、countryData.txt 第 2 行（编号 1）"
+		},
+		{
+			"id": "activity-47",
+			"names": {
+				"zh-Hans": "石油王的旅行"
+			},
+			"category": "旅行",
+			"unlock": {
+				"zh-Hans": "顾客石油王来到金字塔后，前往岩之都佩特拉的贸易出发可能获得的奖励"
+			},
+			"stats": {
+				"cost": 20
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/businessData.txt 第 47 行（编号 46）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 customerData.txt 第 11 行（编号 10）、countryData.txt 第 2 行（编号 1）"
+		},
+		{
+			"id": "activity-48",
+			"names": {
+				"zh-Hans": "商店老板的旅行",
+				"zh-Hant": "商店老闆的旅行"
+			},
+			"category": "旅行",
+			"unlock": {
+				"zh-Hans": "顾客商店老板来到金字塔后，前往乌巴巴村的贸易出发可能获得的奖励"
+			},
+			"stats": {
+				"cost": 20
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/businessData.txt 第 48 行（编号 47）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 customerData.txt 第 4 行（编号 3）、countryData.txt 第 1 行（编号 0）"
+		},
+		{
+			"id": "activity-49",
+			"names": {
+				"zh-Hans": "村里的孩子的旅行",
+				"zh-Hant": "村裡的孩子的旅行"
+			},
+			"category": "旅行",
+			"unlock": {
+				"zh-Hans": "顾客村里的孩子来到金字塔后，前往日本国的贸易出发可能获得的奖励"
+			},
+			"stats": {
+				"cost": 20
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/businessData.txt 第 49 行（编号 48）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 customerData.txt 第 24 行（编号 23）、countryData.txt 第 6 行（编号 5）"
+		},
+		{
+			"id": "activity-50",
+			"names": {
+				"zh-Hans": "开朗的墨西哥人的旅行",
+				"zh-Hant": "開朗的墨西哥人的旅行"
+			},
+			"category": "旅行",
+			"unlock": {
+				"zh-Hans": "顾客开朗的墨西哥人来到金字塔后，前往阿兹迪卡帝国的贸易出发可能获得的奖励"
+			},
+			"stats": {
+				"cost": 20
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/businessData.txt 第 50 行（编号 49）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 customerData.txt 第 12 行（编号 11）、countryData.txt 第 3 行（编号 2）"
+		},
+		{
+			"id": "activity-51",
+			"names": {
+				"zh-Hans": "大和男子的旅行"
+			},
+			"category": "旅行",
+			"unlock": {
+				"zh-Hans": "顾客大和男子来到金字塔后，前往日本国的贸易出发可能获得的奖励"
+			},
+			"stats": {
+				"cost": 20
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/businessData.txt 第 51 行（编号 50）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 customerData.txt 第 27 行（编号 26）、countryData.txt 第 6 行（编号 5）"
+		},
+		{
+			"id": "activity-52",
+			"names": {
+				"zh-Hans": "南国少女的旅行",
+				"zh-Hant": "南方島嶼少女的旅行"
+			},
+			"category": "旅行",
+			"unlock": {
+				"zh-Hans": "顾客南国少女来到金字塔后，前往乌巴巴村的贸易出发可能获得的奖励"
+			},
+			"stats": {
+				"cost": 20
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/businessData.txt 第 52 行（编号 51）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 customerData.txt 第 5 行（编号 4）、countryData.txt 第 1 行（编号 0）"
+		},
+		{
+			"id": "activity-53",
+			"names": {
+				"zh-Hans": "宫殿中的女性的旅行",
+				"zh-Hant": "宮殿的女性的旅行"
+			},
+			"category": "旅行",
+			"unlock": {
+				"zh-Hans": "顾客宫殿中的女性来到金字塔后，前往罗马帝国的贸易出发可能获得的奖励"
+			},
+			"stats": {
+				"cost": 20
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/businessData.txt 第 53 行（编号 52）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 customerData.txt 第 20 行（编号 19）、countryData.txt 第 5 行（编号 4）"
+		},
+		{
+			"id": "activity-54",
+			"names": {
+				"zh-Hans": "旗袍少女的旅行"
+			},
+			"category": "旅行",
+			"unlock": {
+				"zh-Hans": "顾客旗袍少女来到金字塔后，前往日本国的贸易出发可能获得的奖励"
+			},
+			"stats": {
+				"cost": 20
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/businessData.txt 第 54 行（编号 53）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 customerData.txt 第 26 行（编号 25）、countryData.txt 第 6 行（编号 5）"
+		},
+		{
+			"id": "activity-55",
+			"names": {
+				"zh-Hans": "上流贵族的旅行",
+				"zh-Hant": "上流貴族的旅行"
+			},
+			"category": "旅行",
+			"unlock": {
+				"zh-Hans": "顾客上流贵族来到金字塔后，前往罗马帝国的贸易出发可能获得的奖励"
+			},
+			"stats": {
+				"cost": 20
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/businessData.txt 第 55 行（编号 54）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 customerData.txt 第 22 行（编号 21）、countryData.txt 第 5 行（编号 4）"
+		},
+		{
+			"id": "activity-56",
+			"names": {
+				"zh-Hans": "铁面战士的旅行",
+				"zh-Hant": "鐵面戰士的旅行"
+			},
+			"category": "旅行",
+			"unlock": {
+				"zh-Hans": "顾客铁面战士来到金字塔后，前往罗马帝国的贸易出发可能获得的奖励"
+			},
+			"stats": {
+				"cost": 20
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/businessData.txt 第 56 行（编号 55）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 customerData.txt 第 21 行（编号 20）、countryData.txt 第 5 行（编号 4）"
+		},
+		{
+			"id": "activity-57",
+			"names": {
+				"zh-Hans": "肚皮舞者的旅行",
+				"zh-Hant": "肚皮舞孃的旅行"
+			},
+			"category": "旅行",
+			"unlock": {
+				"zh-Hans": "顾客肚皮舞者来到金字塔后，前往岩之都佩特拉的贸易出发可能获得的奖励"
+			},
+			"stats": {
+				"cost": 20
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/businessData.txt 第 57 行（编号 56）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 customerData.txt 第 8 行（编号 7）、countryData.txt 第 2 行（编号 1）"
+		},
+		{
+			"id": "activity-58",
+			"names": {
+				"zh-Hans": "男雪人的旅行",
+				"zh-Hant": "雪怪的旅行"
+			},
+			"category": "旅行",
+			"unlock": {
+				"zh-Hans": "顾客男雪人来到金字塔后，前往南极大陆的贸易出发可能获得的奖励"
+			},
+			"stats": {
+				"cost": 20
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/businessData.txt 第 58 行（编号 57）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 customerData.txt 第 16 行（编号 15）、countryData.txt 第 4 行（编号 3）"
+		},
+		{
+			"id": "activity-59",
+			"names": {
+				"zh-Hans": "女雪人的旅行",
+				"zh-Hant": "雪人的旅行"
+			},
+			"category": "旅行",
+			"unlock": {
+				"zh-Hans": "顾客女雪人来到金字塔后，前往南极大陆的贸易出发可能获得的奖励"
+			},
+			"stats": {
+				"cost": 20
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/businessData.txt 第 59 行（编号 58）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 customerData.txt 第 17 行（编号 16）、countryData.txt 第 4 行（编号 3）"
+		},
+		{
+			"id": "activity-60",
+			"names": {
+				"zh-Hans": "罗马士兵的旅行",
+				"zh-Hant": "羅馬士兵的旅行"
+			},
+			"category": "旅行",
+			"unlock": {
+				"zh-Hans": "顾客罗马士兵来到金字塔后，前往罗马帝国的贸易出发可能获得的奖励"
+			},
+			"stats": {
+				"cost": 20
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/businessData.txt 第 60 行（编号 59）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 customerData.txt 第 19 行（编号 18）、countryData.txt 第 5 行（编号 4）"
+		},
+		{
+			"id": "activity-61",
+			"names": {
+				"zh-Hans": "印第安族长的旅行",
+				"zh-Hant": "印第安酋長的旅行"
+			},
+			"category": "旅行",
+			"unlock": {
+				"zh-Hans": "顾客印第安族长来到金字塔后，前往阿兹迪卡帝国的贸易出发可能获得的奖励"
+			},
+			"stats": {
+				"cost": 20
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/businessData.txt 第 61 行（编号 60）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 customerData.txt 第 14 行（编号 13）、countryData.txt 第 3 行（编号 2）"
+		},
+		{
+			"id": "activity-62",
+			"names": {
+				"zh-Hans": "印第安少女的旅行"
+			},
+			"category": "旅行",
+			"unlock": {
+				"zh-Hans": "顾客印第安少女来到金字塔后，前往阿兹迪卡帝国的贸易出发可能获得的奖励"
+			},
+			"stats": {
+				"cost": 20
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/businessData.txt 第 62 行（编号 61）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 customerData.txt 第 13 行（编号 12）、countryData.txt 第 3 行（编号 2）"
+		},
+		{
+			"id": "activity-63",
+			"names": {
+				"zh-Hans": "荷鲁斯的旅行",
+				"zh-Hant": "荷魯斯的旅行"
+			},
+			"category": "旅行",
+			"unlock": {
+				"zh-Hans": "顾客荷鲁斯来到金字塔后，前往日本国的贸易出发可能获得的奖励"
+			},
+			"stats": {
+				"cost": 20
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/businessData.txt 第 63 行（编号 62）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 customerData.txt 第 28 行（编号 27）、countryData.txt 第 6 行（编号 5）"
+		},
+		{
+			"id": "activity-64",
+			"names": {
+				"zh-Hans": "阿努比斯的旅行"
+			},
+			"category": "旅行",
+			"unlock": {
+				"zh-Hans": "顾客阿努比斯来到金字塔后，前往阿兹迪卡帝国的贸易出发可能获得的奖励"
+			},
+			"stats": {
+				"cost": 20
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/businessData.txt 第 64 行（编号 63）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 customerData.txt 第 15 行（编号 14）、countryData.txt 第 3 行（编号 2）"
+		},
+		{
+			"id": "activity-65",
+			"names": {
+				"zh-Hans": "金字塔学者的旅行",
+				"zh-Hant": "金字塔學者的旅行"
+			},
+			"category": "旅行",
+			"unlock": {
+				"zh-Hans": "顾客金字塔学者来到金字塔后，前往乌巴巴村的贸易出发可能获得的奖励"
+			},
+			"stats": {
+				"cost": 20
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/businessData.txt 第 65 行（编号 64）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 customerData.txt 第 6 行（编号 5）、countryData.txt 第 1 行（编号 0）"
+		},
+		{
+			"id": "activity-66",
+			"names": {
+				"zh-Hans": "鸭田家族的旅行",
+				"zh-Hant": "鴨田家族的旅行"
+			},
+			"category": "旅行",
+			"unlock": {
+				"zh-Hans": "顾客鸭田家族来到金字塔后，前往南极大陆的贸易出发可能获得的奖励"
+			},
+			"stats": {
+				"cost": 20
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/businessData.txt 第 66 行（编号 65）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 customerData.txt 第 18 行（编号 17）、countryData.txt 第 4 行（编号 3）"
+		},
+		{
+			"id": "activity-67",
+			"names": {
+				"zh-Hans": "喵家一行的旅行",
+				"zh-Hant": "貓口家一行人的旅行"
+			},
+			"category": "旅行",
+			"unlock": {
+				"zh-Hans": "顾客喵家一行来到金字塔后，前往日本国的贸易出发可能获得的奖励"
+			},
+			"stats": {
+				"cost": 20
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/businessData.txt 第 67 行（编号 66）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 customerData.txt 第 25 行（编号 24）、countryData.txt 第 6 行（编号 5）"
+		},
+		{
+			"id": "activity-68",
+			"names": {
+				"zh-Hans": "兔耳一族的旅行"
+			},
+			"category": "旅行",
+			"unlock": {
+				"zh-Hans": "顾客兔耳一族来到金字塔后，前往罗马帝国的贸易出发可能获得的奖励"
+			},
+			"stats": {
+				"cost": 20
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/businessData.txt 第 68 行（编号 67）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 customerData.txt 第 23 行（编号 22）、countryData.txt 第 5 行（编号 4）"
+		},
+		{
+			"id": "activity-69",
+			"names": {
+				"zh-Hans": "猩猩的旅行"
+			},
+			"category": "旅行",
+			"stats": {
+				"cost": 20
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/businessData.txt 第 69 行（编号 68）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 customerData.txt 第 29 行（编号 28）"
+		},
+		{
+			"id": "activity-70",
+			"names": {
+				"zh-Hans": "开罗君的旅行",
+				"zh-Hant": "開羅君的旅行"
+			},
+			"category": "旅行",
+			"stats": {
+				"cost": 20
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/businessData.txt 第 70 行（编号 69）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 customerData.txt 第 30 行（编号 29）"
+		},
+		{
+			"id": "activity-71",
+			"names": {
+				"zh-Hans": "开罗姬的旅行",
+				"zh-Hant": "開羅姬的旅行"
+			},
+			"category": "旅行",
+			"unlock": {
+				"zh-Hans": "顾客开罗姬来到金字塔后，前往开罗岛的贸易出发可能获得的奖励"
+			},
+			"stats": {
+				"cost": 20
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/businessData.txt 第 71 行（编号 70）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 customerData.txt 第 31 行（编号 30）、countryData.txt 第 8 行（编号 7）"
+		}
+	]
+}

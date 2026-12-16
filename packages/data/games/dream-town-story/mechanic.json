@@ -1,0 +1,1405 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "dream-town-story",
+	"type": "mechanic",
+	"label": "城镇等级与经营机制（暂译）",
+	"columns": {
+		"rank": {
+			"label": "城镇等级或适用情形"
+		},
+		"use": {
+			"label": "用途与操作"
+		}
+	},
+	"items": [
+		{
+			"id": "town-rank-1",
+			"names": {
+				"zh-Hans": "获取土地",
+				"ja": "土地取得",
+				"en": "More Land"
+			},
+			"category": "扩建与设施管理",
+			"stats": {
+				"rank": "2级",
+				"use": "查看周边土地的挑战条件。在期限内让新区赚够指定资源，才能保留这块地。"
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 TownRank.txt #1、Talk.txt #41、#145～#148"
+		},
+		{
+			"id": "town-rank-14",
+			"names": {
+				"zh-Hans": "出售未放置的设施",
+				"ja": "未設置施設の売却",
+				"en": "Facility Selling"
+			},
+			"category": "扩建与设施管理",
+			"stats": {
+				"rank": "15级",
+				"use": "清理库存时，可以卖掉还没放到地图上的多余设施。"
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 TownRank.txt #14"
+		},
+		{
+			"id": "town-rank-9",
+			"names": {
+				"zh-Hans": "发现车道",
+				"ja": "車道の発見",
+				"en": "Highway"
+			},
+			"category": "居民出行",
+			"stats": {
+				"rank": "10级",
+				"use": "方便居民使用交通工具。英文建路列表中叫 Expressway。"
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 TownRank.txt #9、MapChip.txt #8、Talk.txt #133"
+		},
+		{
+			"id": "town-rank-19",
+			"names": {
+				"zh-Hans": "发现砖路",
+				"ja": "レンガ道の発見",
+				"en": "Brick Lane"
+			},
+			"category": "居民出行",
+			"stats": {
+				"rank": "20级",
+				"use": "让步行的居民走得更快。英文建路列表中叫 Brick Street。"
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 TownRank.txt #19、MapChip.txt #7"
+		},
+		{
+			"id": "town-rank-3",
+			"names": {
+				"zh-Hans": "新增行动菜单",
+				"ja": "行動メニュー追加",
+				"en": "Action Menu"
+			},
+			"category": "任务与活动",
+			"stats": {
+				"rank": "4级",
+				"use": "打开行动菜单，挑选促进城镇发展的任务。"
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 TownRank.txt #3、Talk.txt #101"
+		},
+		{
+			"id": "town-rank-7",
+			"names": {
+				"zh-Hans": "发现新城镇活动",
+				"ja": "町おこし発見",
+				"en": "Town Events"
+			},
+			"category": "任务与活动",
+			"stats": {
+				"rank": "8、12、16、24、28、32、36级",
+				"use": "升到这些等级时留意新增选项。提前攒好点数，在每年3月、6月、9月或12月选择活动。"
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 TownRank.txt #7、#11、#15、#23、#27、#31、#35，Manual.txt #19、Talk.txt #199"
+		},
+		{
+			"id": "manual-4-land",
+			"names": {
+				"zh-Hans": "土地等第",
+				"ja": "等地について",
+				"en": "Land Grade"
+			},
+			"category": "设施经营",
+			"stats": {
+				"rank": "地价提高时",
+				"use": "土地从五等向一等提升，设施获得的好处因种类而异。可在附近种树或给设施装备提升地价的道具。"
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 Manual.txt #4、#1、#9"
+		},
+		{
+			"id": "manual-4-level",
+			"names": {
+				"zh-Hans": "设施等级",
+				"ja": "施設のレベル",
+				"en": "Facility Level"
+			},
+			"category": "设施经营",
+			"stats": {
+				"rank": "合适的顾客到店时",
+				"use": "与设施相性好的居民能为店铺积累经验。遇到等级锁时，可通过研究解锁，或在设施详情中找解锁按钮。"
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 Manual.txt #4、Hints.txt #19"
+		},
+		{
+			"id": "manual-5-treasure",
+			"names": {
+				"zh-Hans": "到店寻宝",
+				"ja": "施設でのお宝の入手",
+				"en": "Treasure Chests"
+			},
+			"category": "设施经营",
+			"stats": {
+				"rank": "居民满足店铺条件时",
+				"use": "各店赠送宝物的条件不同。让居民光顾不同的店，再通过转职或道具提高能力，更容易收集宝物。"
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 Manual.txt #5、Talk.txt #208、#209"
+		},
+		{
+			"id": "manual-5-work",
+			"names": {
+				"zh-Hans": "店内打工",
+				"ja": "バイトについて",
+				"en": "Part-Time Jobs"
+			},
+			"category": "设施经营",
+			"stats": {
+				"rank": "进店时钱不够",
+				"use": "居民有时会留下来打工补贴存款。只有部分设施提供这样的工作。"
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 Manual.txt #5"
+		},
+		{
+			"id": "manual-8-build",
+			"names": {
+				"zh-Hans": "缩短工期",
+				"ja": "工期の短縮",
+				"en": "Faster Construction"
+			},
+			"category": "扩建与设施管理",
+			"stats": {
+				"rank": "设施施工中",
+				"use": "放好设施后，点按施工中的设施就能加快完工。部分传说物品还能进一步缩短工期。"
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 Manual.txt #8"
+		},
+		{
+			"id": "manual-9-cost",
+			"names": {
+				"zh-Hans": "重复建设成本",
+				"ja": "同じ施設を何個も置くと…",
+				"en": "Multiple Facilities of the Same Type"
+			},
+			"category": "扩建与设施管理",
+			"stats": {
+				"rank": "多次建造同一设施",
+				"use": "同一设施建得多，建造费用和每月维护费都会提高。扩建时可换一种店铺，减少后续开支。"
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 Manual.txt #9、#6"
+		},
+		{
+			"id": "manual-11-stats",
+			"names": {
+				"zh-Hans": "居民能力",
+				"ja": "住民のパラメータ",
+				"en": "Residents' Stats"
+			},
+			"category": "居民培养",
+			"stats": {
+				"rank": "选择培养方向时",
+				"use": "智商影响获得观光券的机会，勤奋影响出门频率，魅力影响在公园发展恋情的进度，才能影响气场触发机会。"
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 Manual.txt #11"
+		},
+		{
+			"id": "manual-13-house",
+			"names": {
+				"zh-Hans": "住宅改建",
+				"ja": "住居について",
+				"en": "Makeover"
+			},
+			"category": "居民生活",
+			"stats": {
+				"rank": "居民入住后",
+				"use": "居民有机会自行改建住宅。除了提高地价、居住舒适度和住户能力，还要留意住户的存款。存款多、住得舒适的居民更容易动工。"
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 Manual.txt #13、Talk.txt #131"
+		},
+		{
+			"id": "manual-14-job",
+			"names": {
+				"zh-Hans": "转职",
+				"ja": "職業ごとの違いについて",
+				"en": "Job Changes"
+			},
+			"category": "居民培养",
+			"stats": {
+				"rank": "学生毕业后",
+				"use": "换职业会改变居民在办公室领到的薪水和自身能力。收集店铺赠送的宝物还能发现新职业。"
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 Manual.txt #14、#13"
+		},
+		{
+			"id": "manual-15-job",
+			"names": {
+				"zh-Hans": "职业等级",
+				"ja": "職業のレベルについて",
+				"en": "Job Level"
+			},
+			"category": "居民培养",
+			"stats": {
+				"rank": "到办公室工作时",
+				"use": "每次上班都能积累职业熟练度，积累到一定程度就能升级。居民通常每月只上一次班。"
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 Manual.txt #15、#11"
+		},
+		{
+			"id": "manual-16-affection",
+			"names": {
+				"zh-Hans": "亲密度",
+				"ja": "仲良しについて",
+				"en": "Affection"
+			},
+			"category": "居民生活",
+			"stats": {
+				"rank": "在公园或街上相遇时",
+				"use": "住得近的居民更容易聊起来，异性居民还有机会发展恋情。感情深了可能求婚，成功后两人搬到一起住。"
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 Manual.txt #16"
+		},
+		{
+			"id": "manual-17-research",
+			"names": {
+				"zh-Hans": "研究点数",
+				"ja": "研究ポイントについて",
+				"en": "Research Points"
+			},
+			"category": "设施经营",
+			"stats": {
+				"rank": "设施被使用时",
+				"use": "只占一格的设施较容易产出研究点数，点数种类因设施而异。可在商店换道具，也可留着制造道具。"
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 Manual.txt #17、#6、Talk.txt #124"
+		},
+		{
+			"id": "manual-22-battle",
+			"names": {
+				"zh-Hans": "城镇升级对战",
+				"ja": "ランクアップバトルについて",
+				"en": "Rank Up Battles"
+			},
+			"category": "城镇升级",
+			"stats": {
+				"rank": "挑战对手城镇时",
+				"use": "优先选出实力强的店铺参战。地价充当体力，商品价格影响伤害，人气影响攻击速度，全年利润也影响实力。"
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 Manual.txt #22、Hints.txt #30～#33、#35"
+		},
+		{
+			"id": "manual-24-pets",
+			"names": {
+				"zh-Hans": "饲养宠物",
+				"ja": "ペットについて",
+				"en": "Pets"
+			},
+			"category": "居民生活",
+			"stats": {
+				"rank": "设施上方出现动物标记时",
+				"use": "趁标记还在时光顾设施，有机会得到宠物。不同宠物能提升地价、智商等，居民一次只能养一种。"
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 Manual.txt #24、Talk.txt #134"
+		},
+		{
+			"id": "manual-25-rides",
+			"names": {
+				"zh-Hans": "交通工具",
+				"ja": "乗り物について",
+				"en": "Rides"
+			},
+			"category": "居民出行",
+			"stats": {
+				"rank": "设施上方出现交通工具标记时",
+				"use": "此时到店有机会获得交通工具，扩大出行范围。各种交通工具的速度不同，有些只能在特定道路上使用。"
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 Manual.txt #25"
+		},
+		{
+			"id": "talk-95-nature",
+			"names": {
+				"zh-Hans": "施工条件：自然物",
+				"ja": "自然物",
+				"en": "nature"
+			},
+			"category": "施工条件",
+			"stats": {
+				"rank": "提示周围需要自然物时",
+				"use": "在工地周围种树或栽花。附近没有自然物，等再久工程也不会推进。"
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 Talk.txt #95"
+		},
+		{
+			"id": "talk-96-housing",
+			"names": {
+				"zh-Hans": "施工条件：住宅",
+				"ja": "住居",
+				"en": "residential housing"
+			},
+			"category": "施工条件",
+			"stats": {
+				"rank": "提示周围需要住宅时",
+				"use": "把设施建在住宅附近，或在工地旁补建住宅。周围没有住宅，工程就不会推进。"
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 Talk.txt #96"
+		},
+		{
+			"id": "talk-97-shops",
+			"names": {
+				"zh-Hans": "施工条件：商店",
+				"ja": "お店",
+				"en": "shops"
+			},
+			"category": "施工条件",
+			"stats": {
+				"rank": "提示周围需要商店时",
+				"use": "选址时靠近已有店铺，或在工地附近开店。周围没有商店，工程就不会推进。"
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 Talk.txt #97"
+		},
+		{
+			"id": "manual-3-facilities",
+			"names": {
+				"zh-Hans": "设施入口朝向",
+				"ja": "施設について",
+				"en": "Facilities"
+			},
+			"category": "设施经营",
+			"stats": {
+				"rank": "设施建好却无人使用时",
+				"use": "检查入口一侧是否接路。即使建筑紧挨道路，也要旋转到入口朝向道路，居民才能使用。"
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 Manual.txt #3、Talk.txt #174"
+		},
+		{
+			"id": "manual-7-combos",
+			"names": {
+				"zh-Hans": "专业街的星号提示",
+				"ja": "専門街を見つけよう",
+				"en": "Discovering Combos"
+			},
+			"category": "设施经营",
+			"stats": {
+				"rank": "摆放设施时出现星号",
+				"use": "星号表示设施相性好。让它们紧挨着摆放，有机会组成专业街，提高地价或商品价格。不接路可能不参与判定。"
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 Manual.txt #7、Hints.txt #7"
+		},
+		{
+			"id": "manual-9-equipping",
+			"names": {
+				"zh-Hans": "设施装备选择",
+				"ja": "施設にアイテムを装備",
+				"en": "Equipping Items to Facilities"
+			},
+			"category": "设施经营",
+			"stats": {
+				"rank": "给设施挑选道具时",
+				"use": "可用装备提升地价或商品价格。地铁站周围的设施如果想多吸引游客，可以优先提高人气。"
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 Manual.txt #9、Talk.txt #152"
+		},
+		{
+			"id": "manual-12-range",
+			"names": {
+				"zh-Hans": "居民出行范围",
+				"ja": "住民の移動範囲について",
+				"en": "Move Range"
+			},
+			"category": "居民出行",
+			"stats": {
+				"rank": "为住宅区配套设施时",
+				"use": "每位居民能走的距离不同。把设施建在目标居民能到达的地方，获得交通工具或宠物也能扩大出行范围。"
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 Manual.txt #12"
+		},
+		{
+			"id": "mapchip-25-office",
+			"names": {
+				"zh-Hans": "办公室选址与月薪",
+				"ja": "オフィス",
+				"en": "Office Bldg"
+			},
+			"category": "设施经营",
+			"stats": {
+				"rank": "住宅附近没有办公室时",
+				"use": "居民要到办公室上班才能领取月薪。优先在多户居民都能到达的位置建一间办公室。"
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 MapChip.txt #25、Talk.txt #94、#136、#138"
+		},
+		{
+			"id": "talk-15-lot",
+			"names": {
+				"zh-Hans": "招募居民的空地",
+				"ja": "住民募集",
+				"en": "Empty Lot"
+			},
+			"category": "居民生活",
+			"stats": {
+				"rank": "为新住户选址时",
+				"use": "从建造菜单选择招募居民的空地，沿路放置。地价和居住舒适度会影响哪些人愿意迁入，放好后要等一段时间。"
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 Manual.txt #10、Talk.txt #15、#17、#92"
+		},
+		{
+			"id": "hints-4-coziness",
+			"names": {
+				"zh-Hans": "居住舒适度与体力恢复",
+				"ja": "住み心地",
+				"en": "Coziness"
+			},
+			"category": "居民生活",
+			"stats": {
+				"rank": "居民在家休息时",
+				"use": "出行和使用设施都会消耗体力。住宅附近种树能提高居住舒适度，让居民回家后更快恢复体力。"
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 Manual.txt #10、Hints.txt #4、Talk.txt #34"
+		},
+		{
+			"id": "talk-4-rent",
+			"names": {
+				"zh-Hans": "住宅租金",
+				"ja": "家賃収入",
+				"en": "Rent"
+			},
+			"category": "设施经营",
+			"stats": {
+				"rank": "每年4月",
+				"use": "按住宅栋数收租，住宅地价越高，租金收入越多。镇上还没有住宅时，先招募居民入住。"
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 Talk.txt #4、#5、#6、#8"
+		},
+		{
+			"id": "talk-12-land-ranking",
+			"names": {
+				"zh-Hans": "地价排名",
+				"ja": "地価ランキング",
+				"en": "Real Estate Ranking"
+			},
+			"category": "设施经营",
+			"stats": {
+				"rank": "每年10月公布结果",
+				"use": "看镇上地价最高的参评设施，名列前茅有机会获得奖金。若提示没有符合条件的设施，先增建店铺。"
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 Manual.txt #19、Talk.txt #9、#12、#14"
+		},
+		{
+			"id": "manual-18-general-items",
+			"names": {
+				"zh-Hans": "通用道具持有上限",
+				"ja": "全体アイテムについて",
+				"en": "General Items"
+			},
+			"category": "设施经营",
+			"stats": {
+				"rank": "初期囤积通用道具时",
+				"use": "通用道具初期每种最多持有9个，各种分别计算。部分道具使用后能获得资金或研究点数。"
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 Manual.txt #18"
+		},
+		{
+			"id": "manual-11-visits",
+			"names": {
+				"zh-Hans": "同店到访频率",
+				"ja": "住民の行動",
+				"en": "Going Out"
+			},
+			"category": "居民生活",
+			"stats": {
+				"rank": "想让居民多逛几家店时",
+				"use": "通常一个月内，同一位居民不会反复光顾同一家店。可在他的出行范围内安排不同店铺。"
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 Manual.txt #11、#12"
+		},
+		{
+			"id": "manual-12-aura",
+			"names": {
+				"zh-Hans": "出门时的气场",
+				"ja": "住民のオーラについて",
+				"en": "Auras"
+			},
+			"category": "居民生活",
+			"stats": {
+				"rank": "想提高居民消费时",
+				"use": "才能和职业都会影响出门时触发气场的机会。气场生效时，居民买得更多、工作更快，还有机会获得存款奖励。"
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 Manual.txt #12、#11、Hints.txt #5、#6"
+		},
+		{
+			"id": "manual-13-student",
+			"names": {
+				"zh-Hans": "学生折扣与毕业",
+				"ja": "学生について",
+				"en": "Students"
+			},
+			"category": "居民生活",
+			"stats": {
+				"rank": "学生多、店铺收入偏低时",
+				"use": "学生购物享受折扣，毕业前不能转职。让他们多去学校等学习设施，举办学习大会也能增加到访次数。"
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 Manual.txt #13、TownEvent.txt #8"
+		},
+		{
+			"id": "manual-26-dream",
+			"names": {
+				"zh-Hans": "居民的梦想",
+				"ja": "住民の夢",
+				"en": "Residents' Dreams"
+			},
+			"category": "居民生活",
+			"stats": {
+				"rank": "查看居民愿望时",
+				"use": "梦想可能与职业或设施有关。帮居民转到向往的职业，或在附近放置想去的设施，实现梦想后有机会获得额外奖励。"
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 Manual.txt #26、Talk.txt #90"
+		},
+		{
+			"id": "manual-8-shop",
+			"names": {
+				"zh-Hans": "商店发现新设施",
+				"ja": "新しい施設を見つけよう",
+				"en": "Discovering New Facilities"
+			},
+			"category": "设施经营",
+			"stats": {
+				"rank": "可建种类不足时",
+				"use": "到商店寻找新设施。商店货品随星期几变化，缺少想买的商品时可以换一天再看。"
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 Manual.txt #8、Hints.txt #15"
+		},
+		{
+			"id": "manual-20-tourists",
+			"names": {
+				"zh-Hans": "本镇游客的到访与停留",
+				"ja": "観光客について",
+				"en": "Tourists"
+			},
+			"category": "设施经营",
+			"stats": {
+				"rank": "每年1、4、7、10月",
+				"use": "在地铁站等观光入口周围安排人气高的店铺来吸引游客。游客会在随身资金允许的范围内继续逛街。"
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 Manual.txt #20、#19、Talk.txt #152"
+		},
+		{
+			"id": "manual-17-voucher",
+			"names": {
+				"zh-Hans": "观光券的取得与补充",
+				"ja": "観光チケットについて",
+				"en": "Tour Vouchers"
+			},
+			"category": "邻镇经营",
+			"stats": {
+				"rank": "邻镇邀请名额还有，观光券却用完时",
+				"use": "回本镇收集。除长椅和问讯处外，垃圾桶、电话亭、狗雕像和公共厕所也可能提供观光券。居民的智商会影响取得机会。"
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 Manual.txt #17、#11、Hints.txt #24、Talk.txt #126、MapChip.txt #27～#29、#31、#34、#36"
+		},
+		{
+			"id": "manual-23-next",
+			"names": {
+				"zh-Hans": "邻镇的参与条件与奖励",
+				"ja": "となり町について",
+				"en": "Next Towns"
+			},
+			"category": "邻镇经营",
+			"stats": {
+				"rank": "准备参加邻镇活动时",
+				"use": "本镇至少要有5名居民，活动公告另列等级5起可参加。可选择主办或协助，限期内完成目标有机会获得稀有设施或大量开罗点数。"
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 Manual.txt #23、NoticeBoard.txt #5、English.lproj/text.txt 第126行"
+		},
+		{
+			"id": "event-map-0-build",
+			"names": {
+				"zh-Hans": "邻镇的可建范围",
+				"ja": "みんなで協力 街づくり",
+				"en": "Co-op Town Building"
+			},
+			"category": "邻镇经营",
+			"stats": {
+				"rank": "邻镇建设列表缺少设施时",
+				"use": "先检查本镇有没有实际建造该设施。合作建镇时，只能建设本镇已有的设施；多建几处，再邀请游客来使用。"
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 EventMap.txt #0、EventMapHintPop.txt #2、#7"
+		},
+		{
+			"id": "event-hint-5-stay",
+			"names": {
+				"zh-Hans": "邻镇游客的停留时间",
+				"ja": "となり町に呼ぶ住民",
+				"en": "Residents to Invite"
+			},
+			"category": "邻镇经营",
+			"stats": {
+				"rank": "希望游客多逛一会儿时",
+				"use": "用观光券邀请本镇居民，优先选体力高且存款多的人。留意地图中的地铁入口，游客容易从那里出现。"
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 Hints.txt #20、#21、#23、EventMapHintPop.txt #5、#8、English.lproj/text.txt 第785行"
+		},
+		{
+			"id": "event-hint-9-points",
+			"names": {
+				"zh-Hans": "邻镇的城镇点数",
+				"ja": "街ポイント獲得状況",
+				"en": "Earned Town Points"
+			},
+			"category": "邻镇经营",
+			"stats": {
+				"rank": "设施有人用，得分却偏低时",
+				"use": "增加建筑数量，提高店铺地价和商品价格，都能增加使用设施时的点数。优先邀请梦想设施已建好的居民，同时与其他玩家建设也有助于多得分。"
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 EventMapHintPop.txt #1、#4、#6、#9、English.lproj/text.txt 第790、813行"
+		},
+		{
+			"id": "hints-25-return",
+			"names": {
+				"zh-Hans": "等待游客返程",
+				"ja": "観光客を待つ",
+				"en": "Wait for Tourists"
+			},
+			"category": "邻镇经营",
+			"stats": {
+				"rank": "准备离开邻镇时",
+				"use": "等所有游客返回再关闭应用。途中游客的状态不会保存，活动结束后邻镇地图也会消失。"
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 Hints.txt #25、#27、English.lproj/text.txt 第1196～1197行"
+		},
+		{
+			"id": "event-map-11-school",
+			"names": {
+				"zh-Hans": "学校地图的考试流程",
+				"ja": "協力して学校をつくろう",
+				"en": "Co-op School Life"
+			},
+			"category": "邻镇经营",
+			"stats": {
+				"rank": "学校地图提示考生尚未准备好时",
+				"use": "先建教室和操场，用观光券邀请能力高的居民，考试时能拿到更多城镇点数。等考生在操场或体育馆集合，再点「受験」（Exam）。"
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 EventMap.txt #11、Talk.txt #379～#381、#386、MapChip.txt #255、#260、#261"
+		},
+		{
+			"id": "degree-0-titles",
+			"names": {
+				"zh-Hans": "邻镇称号对照",
+				"ja": "となり町 クリア称号",
+				"en": "Next Town: Awarded Title"
+			},
+			"category": "邻镇经营",
+			"stats": {
+				"rank": "活动地图结束时按排名决定称号。称号表中有F至S级，以及街づくり（Town Building）、箱庭の（Miniature Towns）、世界的（World-Class）等前缀。",
+				"use": "日英后缀对照：初心者（Beginner）、凡人（Fledgling）、一般人（Trainee）、挑戦者（Enthusiast）、すごい人（Adept）、大将（Veteran）、王者（Virtuoso）、達人（Rising Star）、仙人（Star）、偉人（Superstar）。"
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 Degree.txt #0～#99、English.lproj/text.txt 第497～500行"
+		},
+		{
+			"id": "talk-270",
+			"names": {
+				"zh-Hans": "全体居民能力调查",
+				"ja": "住民全員",
+				"en": "Residents' stats"
+			},
+			"category": "居民培养",
+			"stats": {
+				"rank": "组成专业街、居民换新职业或建成特定设施后",
+				"use": "秘书调查会提示全体居民的能力可能提升。专业街表单列了有建成调查台词的设施；台词数量不代表加成次数，也没有给出具体属性或幅度。"
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 Talk.txt #270～#362；简中暂译。"
+		},
+		{
+			"id": "talk-433",
+			"names": {
+				"zh-Hans": "邻镇称号等级奖励",
+				"ja": "となり町の称号ランク",
+				"en": "Next Town Rank"
+			},
+			"category": "邻镇经营",
+			"stats": {
+				"rank": "首次获得称号等级及后续里程碑",
+				"use": "领奖对白提到 5、10、15、20、30、50 级。日文写「超过」，英文写「达到」，实际发奖时点请看游戏提示。"
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 Talk.txt #433～#435、#437～#438、#440～#441；简中暂译。"
+		},
+		{
+			"id": "talk-436",
+			"names": {
+				"zh-Hans": "城镇等级上限提高",
+				"ja": "街ランクの上限",
+				"en": "maximum Town Rank"
+			},
+			"category": "城镇升级",
+			"stats": {
+				"rank": "收到上限提高通知时",
+				"use": "通知写的是城镇等级上限提高 10 级，不是当前等级直接提升。仅凭这两条通知无法确定触发条件。"
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 Talk.txt #436、#439；简中暂译。"
+		},
+		{
+			"id": "event-msg-6",
+			"names": {
+				"zh-Hans": "梦想谢礼",
+				"ja": "夢達成のお礼",
+				"en": "making a resident's dream come true"
+			},
+			"category": "活动与奖励",
+			"stats": {
+				"rank": "梦想实现后收到谢礼通知",
+				"use": "通知中的奖励已经到账，不必另找领取按钮。"
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 EventMsg.txt #6；简中暂译。"
+		},
+		{
+			"id": "event-msg-9",
+			"names": {
+				"zh-Hans": "发现与获得设施",
+				"ja": "発見",
+				"en": "Discovery"
+			},
+			"category": "活动与奖励",
+			"stats": {
+				"rank": "收到新设施通知",
+				"use": "发现新设施、获得新设施和可以建造是三种不同的提示。收到发现消息后，先查看是否已有可放置的设施。"
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 EventMsg.txt #7、#9、#10；简中暂译。"
+		},
+		{
+			"id": "event-msg-14",
+			"names": {
+				"zh-Hans": "发现活动与举办活动",
+				"ja": "新しい町おこし",
+				"en": "New town event discovered!"
+			},
+			"category": "活动与奖励",
+			"stats": {
+				"rank": "发现新活动后",
+				"use": "发现提示指向下次举办机会，活动不会立刻生效。在3月、6月、9月或12月选择活动，效果约持续两个月。"
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 EventMsg.txt #14、Talk.txt #88、#199；简中暂译。"
+		},
+		{
+			"id": "event-msg-16",
+			"names": {
+				"zh-Hans": "结婚奖励",
+				"ja": "結婚ボーナス",
+				"en": "Marriage Bonus"
+			},
+			"category": "活动与奖励",
+			"stats": {
+				"rank": "居民结婚时",
+				"use": "日文显示工资增加20万、地价增加50万；英文显示工资增加20G、地价增加50G。两种语言描述的是同一份奖励。"
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 EventMsg.txt #16；简中暂译。"
+		},
+		{
+			"id": "event-msg-17",
+			"names": {
+				"zh-Hans": "设施上新闻后的变化",
+				"ja": "ニュースにのった施設",
+				"en": "A facility was featured on the news!"
+			},
+			"category": "活动与奖励",
+			"stats": {
+				"rank": "设施登上新闻后",
+				"use": "留意报道后的提示。地价、居住舒适度、人气、商品价格都有上升和下降两种消息。仅凭新闻标题不能确定哪项数值改变。"
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 EventMsg.txt #17～#24；简中暂译。"
+		},
+		{
+			"id": "event-msg-25",
+			"names": {
+				"zh-Hans": "全体居民的设施效果",
+				"ja": "施設効果",
+				"en": "Facility Effect"
+			},
+			"category": "活动与奖励",
+			"stats": {
+				"rank": "看到全体居民的提升提示时",
+				"use": "体力、智商、勤奋、魅力、才能、移动速度、移动范围和存款各有小幅提升的提示。看具体提示确认生效项目，并非一次全加。"
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 EventMsg.txt #25～#32；简中暂译。"
+		},
+		{
+			"id": "event-msg-33",
+			"names": {
+				"zh-Hans": "全体居民增加车位",
+				"ja": "住民全員の乗物枠",
+				"en": "+1 vehicle slot for all residents."
+			},
+			"category": "活动与奖励",
+			"stats": {
+				"rank": "出现交通工具栏位提示时",
+				"use": "每位居民的交通工具栏位增加1个。增加的是可用栏位，不是直接发放一辆车。"
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 EventMsg.txt #33；简中暂译。"
+		},
+		{
+			"id": "talk-85",
+			"names": {
+				"zh-Hans": "每日任务期限与钻石",
+				"ja": "ミッション",
+				"en": "daily challenges"
+			},
+			"category": "活动与奖励",
+			"stats": {
+				"rank": "接取每日任务后",
+				"use": "在截止日期前完成任务可领奖。旧任务过期就改看当天的任务，另留意领取钻石奖励的提醒。"
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 Talk.txt #85、#86、#114、#198；简中暂译。"
+		},
+		{
+			"id": "talk-83",
+			"names": {
+				"zh-Hans": "年终高分与好友奖励",
+				"ja": "ハイスコア",
+				"en": "high score"
+			},
+			"category": "活动与奖励",
+			"stats": {
+				"rank": "年末公布成绩时",
+				"use": "取得高分有机会获赠礼物。与好友比较年度成绩还有额外奖励机会，英文提示提到要高过好友。"
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 Talk.txt #83、#202；简中暂译。"
+		},
+		{
+			"id": "talk-106",
+			"names": {
+				"zh-Hans": "加快新设施研究",
+				"ja": "新しい施設",
+				"en": "researching a new facility"
+			},
+			"category": "活动与奖励",
+			"stats": {
+				"rank": "新设施已开始研究",
+				"use": "按提示点左下角的宝箱来缩短研究时间。研究和地图上的施工是两个不同的阶段。"
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 Talk.txt #106；简中暂译。"
+		},
+		{
+			"id": "house-comment-1",
+			"names": {
+				"zh-Hans": "通勤太远",
+				"ja": "ちょっと会社が・・・遠いかもしれない。",
+				"en": "I'm gonna have to commute so far..."
+			},
+			"category": "居民在家说的话",
+			"stats": {
+				"rank": "居民抱怨公司太远",
+				"use": "核对住宅到办公室的距离。若办公室不在出行范围内，可就近增设一间，或让住户获得交通工具。"
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 HouseComment.txt #1、Manual.txt #12、Talk.txt #94；简中暂译。"
+		},
+		{
+			"id": "house-comment-2",
+			"names": {
+				"zh-Hans": "附近的店都逛过了",
+				"ja": "今月は近くのお店に全部行っちゃいました。",
+				"en": "I've checked out all the local shops."
+			},
+			"category": "居民在家说的话",
+			"stats": {
+				"rank": "居民说附近已经逛遍",
+				"use": "日文特指这个月。居民当月通常不会反复去同一家店，想让他继续购物，可在出行范围内补一家不同的店。"
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 HouseComment.txt #2、Manual.txt #11、Manual.txt #12；简中暂译。"
+		},
+		{
+			"id": "house-comment-3",
+			"names": {
+				"zh-Hans": "想换工作",
+				"ja": "そろそろ・・・転職したいかも。",
+				"en": "It's time for a career change..."
+			},
+			"category": "居民在家说的话",
+			"stats": {
+				"rank": "居民主动提起转职",
+				"use": "转职会改变薪水和能力。先检查想换的职业是否已发现，缺选择时可去不同店铺收集宝物。"
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 HouseComment.txt #3、Manual.txt #14、Manual.txt #5；简中暂译。"
+		},
+		{
+			"id": "house-comment-4",
+			"names": {
+				"zh-Hans": "存款见底",
+				"ja": "貯金がなくなってしまいました。",
+				"en": "My savings are all gone..."
+			},
+			"category": "居民在家说的话",
+			"stats": {
+				"rank": "居民说没钱出门",
+				"use": "可以考虑换份高薪工作。进店时钱不够也可能留下打工，但并非每家店都提供兼职。"
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 HouseComment.txt #4、Manual.txt #5、Manual.txt #14；简中暂译。"
+		},
+		{
+			"id": "house-comment-16",
+			"names": {
+				"zh-Hans": "还想多点绿意",
+				"ja": "住めば都ですね。そこそこの住み心地です。",
+				"en": "Home, sweet home. It's quite nice here."
+			},
+			"category": "居民在家说的话",
+			"stats": {
+				"rank": "住户说住着还行，希望更舒适",
+				"use": "看看住宅周围有没有自然景观。住户会提到附近缺绿地，可在家旁边种树。"
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 HouseComment.txt #16、Talk.txt #34；简中暂译。"
+		},
+		{
+			"id": "house-comment-17",
+			"names": {
+				"zh-Hans": "舒适到想改建",
+				"ja": "なかなかの住み心地で体力回復にも役立ちます。",
+				"en": "Loving this house! Helps me recover when tired."
+			},
+			"category": "居民在家说的话",
+			"stats": {
+				"rank": "住户提到休息能恢复体力",
+				"use": "这组评价也会提到舒适度高可能引发改建。想让住户动工，还要看存款、地价和住户能力。"
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 HouseComment.txt #17、Manual.txt #13、Talk.txt #131；简中暂译。"
+		},
+		{
+			"id": "house-comment-18",
+			"names": {
+				"zh-Hans": "转眼就有精神",
+				"ja": "良い家に住めています。かなりの住み心地。",
+				"en": "This house is great. I love it here."
+			},
+			"category": "居民在家说的话",
+			"stats": {
+				"rank": "住户很满意现在的家",
+				"use": "住户形容回家后很快就恢复了体力。舒适度影响恢复速度，这句评价没有给出具体耗时。"
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 HouseComment.txt #18、Manual.txt #10；简中暂译。"
+		},
+		{
+			"id": "house-comment-19",
+			"names": {
+				"zh-Hans": "舒服得睡过头",
+				"ja": "すんごい住み心地。味わってもらいたいわぁ。",
+				"en": "This place is simply amazing!"
+			},
+			"category": "居民在家说的话",
+			"stats": {
+				"rank": "住户称这里是理想的家",
+				"use": "日文说舒服得会睡过头，英文说放松得睡着了。这是称赞居住环境，台词没有说会耽误工作。"
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 HouseComment.txt #19；简中暂译。"
+		},
+		{
+			"id": "house-comment-20",
+			"names": {
+				"zh-Hans": "全宇宙最好的家",
+				"ja": "最高の我が家です。宇宙一の住み心地。",
+				"en": "There's no better house in the universe!"
+			},
+			"category": "居民在家说的话",
+			"stats": {
+				"rank": "住户感谢你建了这么好的房子",
+				"use": "住户认为没有比自己家更好的地方。这句赞美没有指定房型，也不能据此判断改建已经完成。"
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 HouseComment.txt #20；简中暂译。"
+		},
+		{
+			"id": "talk-58",
+			"names": {
+				"zh-Hans": "银行查的是居民存款",
+				"ja": "貯金",
+				"en": "savings"
+			},
+			"category": "城镇来访与调查",
+			"stats": {
+				"rank": "银行职员来访",
+				"use": "银行关注单个居民的存款。日文依次提到超过50万、存有100万、200万和500万，英文对应超过50G、100G、200G和500G。想让住户存下更多钱，可考虑换高薪职业。"
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 Talk.txt #58、Talk.txt #59、Talk.txt #60、Talk.txt #61；简中暂译。"
+		},
+		{
+			"id": "talk-62",
+			"names": {
+				"zh-Hans": "地价调查员的行程",
+				"ja": "地価調査員",
+				"en": "land value survey"
+			},
+			"category": "城镇来访与调查",
+			"stats": {
+				"rank": "调查员提到度假、邮轮或太空旅行",
+				"use": "四次对白关注单座设施的地价，日文分别提到超过200万、400万、600万和800万，英文写200G、400G、600G和800G。高地价有利于收入和排名，还可能吸引原本无意迁入的人。"
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 Talk.txt #62、Talk.txt #63、Talk.txt #64、Talk.txt #65；简中暂译。"
+		},
+		{
+			"id": "talk-66",
+			"names": {
+				"zh-Hans": "住宅杂志来拍照",
+				"ja": "住み心地",
+				"en": "coziness"
+			},
+			"category": "城镇来访与调查",
+			"stats": {
+				"rank": "杂志记者来访",
+				"use": "记者关注的是某一栋住宅的舒适度。三段采访分别提到超过200、300和500，并没有说达到这些数值就能改建。"
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 Talk.txt #66、Talk.txt #67、Talk.txt #68；简中暂译。"
+		},
+		{
+			"id": "talk-69",
+			"names": {
+				"zh-Hans": "电视台采访人气店",
+				"ja": "商品価格",
+				"en": "pricing"
+			},
+			"category": "城镇来访与调查",
+			"stats": {
+				"rank": "电视节目组来访",
+				"use": "看店铺的商品价格，而非地价。日文分别提到超过10万、20万和30万；英文前两次写超过10G、20G，最后一次写达到30G。"
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 Talk.txt #69、Talk.txt #70、Talk.txt #71；简中暂译。"
+		},
+		{
+			"id": "talk-99",
+			"names": {
+				"zh-Hans": "年长住户的步速",
+				"ja": "年配世代",
+				"en": "elderly resident"
+			},
+			"category": "城镇来访与调查",
+			"stats": {
+				"rank": "有年长居民迁入",
+				"use": "年长居民往往比年轻人走得慢。规划住宅区时，可以把常用设施安排得近一些。"
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 Talk.txt #99；简中暂译。"
+		},
+		{
+			"id": "manual-1-start",
+			"names": {
+				"zh-Hans": "第一批居民的生活圈",
+				"ja": "ゲームの進め方",
+				"en": "Game Flow"
+			},
+			"category": "经营手册",
+			"stats": {
+				"rank": "开局建设",
+				"use": "先准备住宅吸引居民，等有人入住再开店，然后补办公室让住户领薪。用树木和其他设施提高周围地价，有助于增加收入。"
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 Manual.txt #1；简中暂译。"
+		},
+		{
+			"id": "manual-6-benefits",
+			"names": {
+				"zh-Hans": "店铺的额外收益",
+				"ja": "獲得物",
+				"en": "Facility Benefits"
+			},
+			"category": "经营手册",
+			"stats": {
+				"rank": "比较两家价格相近的店",
+				"use": "除了比较顾客消费带来的收入和每月维护费，还要看设施能提供哪种研究点数、有无宠物或交通工具，以及能否触发大量购物。"
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 Manual.txt #6；简中暂译。"
+		},
+		{
+			"id": "manual-19-calendar",
+			"names": {
+				"zh-Hans": "全年经营日历",
+				"ja": "年間イベント",
+				"en": "Annual Events"
+			},
+			"category": "经营手册",
+			"stats": {
+				"rank": "安排资金与研究点数",
+				"use": "1、4、7、10月迎接游客；2、5、8、11月参加比赛；3、6、9、12月举办城镇活动。10月另有地价排名，12月还要结算年度高分。"
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 Manual.txt #19；简中暂译。"
+		},
+		{
+			"id": "manual-26-contests",
+			"names": {
+				"zh-Hans": "参赛申请与夺冠上限",
+				"ja": "住民のコンテスト",
+				"en": "contests"
+			},
+			"category": "经营手册",
+			"stats": {
+				"rank": "比赛月份没有收到申请",
+				"use": "居民能力提高后才有机会在比赛时节提出申请。每人最多夺冠5次，落选或参赛未夺冠不算胜场。"
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 Manual.txt #26、Manual.txt #19；简中暂译。"
+		},
+		{
+			"id": "manual-18-kairo",
+			"names": {
+				"zh-Hans": "预留开罗点数",
+				"ja": "カイロポイント",
+				"en": "Kairo Points"
+			},
+			"category": "经营手册",
+			"stats": {
+				"rank": "准备购买传说物品",
+				"use": "城镇升级需要稀有的开罗点数。商店里的传说物品可以突破多种上限，但也消耗大量开罗点数，临近升级时先留足所需份额。"
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 Manual.txt #18、Manual.txt #28；简中暂译。"
+		},
+		{
+			"id": "manual-21-points",
+			"names": {
+				"zh-Hans": "升级点数与奖杯",
+				"ja": "街のランク",
+				"en": "Town Rank"
+			},
+			"category": "经营手册",
+			"stats": {
+				"rank": "城镇升级进度停滞",
+				"use": "点数不足时，建设施、增加人口或让居民光顾商店。出现升级锁时，检查国王的奖杯条件；提升城镇等级还能增加人口上限。"
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 Manual.txt #21、Talk.txt #72、Manual.txt #10、Manual.txt #2；简中暂译。"
+		},
+		{
+			"id": "manual-15-limit",
+			"names": {
+				"zh-Hans": "提高居民能力上限",
+				"ja": "住民のランクアップ",
+				"en": "rank them up"
+			},
+			"category": "经营手册",
+			"stats": {
+				"rank": "能力道具用到上限",
+				"use": "手册建议尽早用能力道具。属性到顶后检查居民能否升阶，和到办公室积累熟练度提升职业等级是两回事。"
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 Manual.txt #15；简中暂译。"
+		},
+		{
+			"id": "manual-27-obstacles",
+			"names": {
+				"zh-Hans": "普通障碍与巨大障碍",
+				"ja": "おジャマの撤去",
+				"en": "Removing Obstacles"
+			},
+			"category": "经营手册",
+			"stats": {
+				"rank": "遇到需要居民清理的障碍",
+				"use": "普通障碍先提升附近居民的能力，日文说更易成功，英文说清理更快。巨大障碍由全体居民合力处理，失败后可增加人口再试。"
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 Manual.txt #27；简中暂译。"
+		},
+		{
+			"id": "manual-29-pass",
+			"names": {
+				"zh-Hans": "城镇通行证与工期",
+				"ja": "街パス",
+				"en": "Exclusive Pass"
+			},
+			"category": "经营手册",
+			"stats": {
+				"rank": "想进一步缩短工期",
+				"use": "除点按在建设施和使用传说物品外，手册还列出城镇通行证。日文建议在打算集中游玩时再考虑。"
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 Manual.txt #8、Manual.txt #29；简中暂译。"
+		},
+		{
+			"id": "hints-1-data",
+			"names": {
+				"zh-Hans": "卸载与存档",
+				"ja": "アンインストール",
+				"en": "Uninstalling"
+			},
+			"category": "经营手册",
+			"stats": {
+				"rank": "画面卡顿或准备重装",
+				"use": "先到菜单的设置中调整显示。游戏提示卸载会删除存档，不要把卸载重装当成普通的排障步骤。"
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 Hints.txt #0、Hints.txt #1；简中暂译。"
+		},
+		{
+			"id": "hints-36-floating",
+			"names": {
+				"zh-Hans": "空中飞过的开罗小屋",
+				"ja": "飛んでるカイロハウス",
+				"en": "floating Kairo-house"
+			},
+			"category": "经营手册",
+			"stats": {
+				"rank": "地图上空偶尔出现小屋",
+				"use": "提示说隔几天会出现一次，看到时点按可领宝箱。没有列出固定的出现日期。"
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 Hints.txt #11、Hints.txt #36；简中暂译。"
+		},
+		{
+			"id": "event-hint-41",
+			"names": {
+				"zh-Hans": "出入口与集合点",
+				"ja": "出現口",
+				"en": "entrance points"
+			},
+			"category": "邻镇地图提示",
+			"stats": {
+				"rank": "召集的人少，或人来了却没处集合",
+				"use": "出入口的数量影响出现的人数。想多召集居民就增加出入口；集合地点也尽量多放。两类设施用途不同。"
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 EventMapHintPop.txt #41、EventMapHintPop.txt #42；简中暂译。"
+		},
+		{
+			"id": "event-hint-17",
+			"names": {
+				"zh-Hans": "办公室隔墙不能拆",
+				"ja": "オフィス",
+				"en": "Office"
+			},
+			"category": "邻镇地图提示",
+			"stats": {
+				"rank": "办公室地图空间不足",
+				"use": "日文提示地图较小，墙壁不能拆除。先按隔墙划分可用空间，再安排接待处和办公桌。英文版对应的地图提示为空占位。"
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 EventMapHintPop.txt #16、EventMapHintPop.txt #17、MapChip.txt #229、MapChip.txt #225；简中暂译。"
+		},
+		{
+			"id": "event-hint-23",
+			"names": {
+				"zh-Hans": "学校的召集入口",
+				"ja": "部室",
+				"en": "Clubroom"
+			},
+			"category": "邻镇地图提示",
+			"stats": {
+				"rank": "想在教室之外再开一个入口",
+				"use": "日文提示同时提到教室和社团活动室，英文提示只提教室。设施说明还列出教职员室，这三处都可以用观光券召集考生。"
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 EventMapHintPop.txt #23、MapChip.txt #247、MapChip.txt #252、MapChip.txt #255；简中暂译。"
+		},
+		{
+			"id": "event-hint-39",
+			"names": {
+				"zh-Hans": "原始时代的道路",
+				"ja": "道を歩く動物",
+				"en": "animals on the path"
+			},
+			"category": "邻镇地图提示",
+			"stats": {
+				"rank": "动物在路上走动",
+				"use": "提示建议避开路上的动物。规划通往火山的路线时，留意会隔几分钟移动的猛犸象；移动间隔见日文提示。"
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 EventMapHintPop.txt #39、EventMapHintPop.txt #36、EventMapHintPop.txt #37；简中暂译。"
+		},
+		{
+			"id": "talk-417",
+			"names": {
+				"zh-Hans": "好友合作地价排名"
+			},
+			"category": "排名与对战",
+			"stats": {
+				"rank": "与好友组队参加地价排名",
+				"use": "与好友合力争取高名次。按游戏对白，合作排名每四年公布一次，和每年十月的地价排名要分开看。"
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 Talk.txt #417～#418、Manual.txt #19；简中暂译。"
+		},
+		{
+			"id": "talk-419",
+			"names": {
+				"zh-Hans": "玩家设施对战"
+			},
+			"category": "排名与对战",
+			"stats": {
+				"rank": "准备参战或暂时找不到对手",
+				"use": "先升级参赛设施。开战后系统自动对战，累积关卡点数有机会获得奖品。对手名单会定期更新，找不到人时提示建议稍后再试。"
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 Talk.txt #419～#422；简中暂译。"
+		},
+		{
+			"id": "talk-423",
+			"names": {
+				"zh-Hans": "世界地价排名奖励"
+			},
+			"category": "排名与对战",
+			"stats": {
+				"rank": "核对排名奖励通知",
+				"use": "奖励对白分为第1名及前5、10、50、100、500、1000、2000、5000名。奖杯目标另计，例如前5名有奖励对白，但世界地价排名奖杯的最高目标是前10名。"
+			},
+			"verified": false,
+			"source": "Android 2.3.0（net.kairosoft.android.miniature_en）日英资源 Talk.txt #423～#431、Trophy.txt #488～#496；简中暂译。"
+		}
+	]
+}

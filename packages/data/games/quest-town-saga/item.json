@@ -1,0 +1,875 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "quest-town-saga",
+	"type": "item",
+	"label": "道具效果与触发条件",
+	"columns": {
+		"hp": {
+			"label": "每人恢复HP"
+		},
+		"sp": {
+			"label": "每人恢复SP"
+		},
+		"condition": {
+			"label": "触发条件"
+		},
+		"duration": {
+			"label": "持续时间",
+			"suffix": "秒"
+		},
+		"drop": {
+			"label": "掉落敌人属性"
+		},
+		"count": {
+			"label": "每组爱心数"
+		},
+		"facilities": {
+			"label": "关联设施"
+		},
+		"commissions": {
+			"label": "相关委托（已收录）"
+		}
+	},
+	"items": [
+		{
+			"id": "item-0",
+			"names": {
+				"zh-Hans": "HP恢复（小）",
+				"ja": "HP回復小",
+				"en": "HP Recovery S"
+			},
+			"category": "恢复",
+			"description": {
+				"zh-Hans": "我方全员各恢复50点HP。"
+			},
+			"stats": {
+				"hp": 50
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "本作 Android v1.4.7 日英版 items.txt（ID 0，第2、16列）。简中暂译。"
+		},
+		{
+			"id": "item-1",
+			"names": {
+				"zh-Hans": "HP恢复（中）",
+				"ja": "HP回復中",
+				"en": "HP Recovery M"
+			},
+			"category": "恢复",
+			"description": {
+				"zh-Hans": "我方全员各恢复100点HP。"
+			},
+			"stats": {
+				"hp": 100
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "本作 Android v1.4.7 日英版 items.txt（ID 1，第2、16列）。简中暂译。"
+		},
+		{
+			"id": "item-2",
+			"names": {
+				"zh-Hans": "HP恢复（大）",
+				"ja": "HP回復大",
+				"en": "HP Recovery L"
+			},
+			"category": "恢复",
+			"description": {
+				"zh-Hans": "我方全员各恢复250点HP。"
+			},
+			"stats": {
+				"hp": 250
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "本作 Android v1.4.7 日英版 items.txt（ID 2，第2、16列）。简中暂译。"
+		},
+		{
+			"id": "item-5",
+			"names": {
+				"zh-Hans": "SP恢复（小）",
+				"ja": "SP回復小",
+				"en": "SP Recovery S"
+			},
+			"category": "恢复",
+			"description": {
+				"zh-Hans": "我方全员各恢复15点SP。"
+			},
+			"stats": {
+				"sp": 15
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "本作 Android v1.4.7 日英版 items.txt（ID 5，第2、16列）。简中暂译。"
+		},
+		{
+			"id": "item-6",
+			"names": {
+				"zh-Hans": "SP恢复（中）",
+				"ja": "SP回復中",
+				"en": "SP Recovery M"
+			},
+			"category": "恢复",
+			"description": {
+				"zh-Hans": "我方全员各恢复25点SP。"
+			},
+			"stats": {
+				"sp": 25
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "本作 Android v1.4.7 日英版 items.txt（ID 6，第2、16列）。简中暂译。"
+		},
+		{
+			"id": "item-7",
+			"names": {
+				"zh-Hans": "SP恢复（大）",
+				"ja": "SP回復大",
+				"en": "SP Recovery L"
+			},
+			"category": "恢复",
+			"description": {
+				"zh-Hans": "我方全员各恢复50点SP。"
+			},
+			"stats": {
+				"sp": 50
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "本作 Android v1.4.7 日英版 items.txt（ID 7，第2、16列）。简中暂译。"
+		},
+		{
+			"id": "item-8",
+			"names": {
+				"zh-Hans": "HP/SP全恢复",
+				"ja": "HP/SP全快",
+				"en": "Full HP/SP"
+			},
+			"category": "恢复",
+			"description": {
+				"zh-Hans": "我方全员的HP和SP全部回满。"
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "本作 Android v1.4.7 日英版 items.txt（ID 8，第2、16列）。简中暂译。"
+		},
+		{
+			"id": "item-3",
+			"names": {
+				"zh-Hans": "异常状态恢复",
+				"ja": "状態異常回復",
+				"en": "Cure Status Ailments"
+			},
+			"category": "恢复",
+			"description": {
+				"zh-Hans": "解除我方全员的异常状态。"
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "本作 Android v1.4.7 日英版 items.txt（ID 3，第2、16列）。简中暂译。"
+		},
+		{
+			"id": "item-4",
+			"names": {
+				"zh-Hans": "复活",
+				"ja": "蘇生",
+				"en": "Revival"
+			},
+			"category": "恢复",
+			"description": {
+				"zh-Hans": "复活所有倒下的队友。"
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "本作 Android v1.4.7 日英版 items.txt（ID 4，第2、16列）。简中暂译。"
+		},
+		{
+			"id": "item-9",
+			"names": {
+				"zh-Hans": "替身",
+				"ja": "身代わり",
+				"en": "Last Resort"
+			},
+			"category": "恢复",
+			"description": {
+				"zh-Hans": "HP降至0时自动恢复HP，只生效一次。"
+			},
+			"stats": {
+				"condition": "HP降至0"
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "本作 Android v1.4.7 日英版 items.txt（ID 9，第2、16列）。简中暂译。"
+		},
+		{
+			"id": "item-89",
+			"names": {
+				"zh-Hans": "体力恢复",
+				"ja": "スタミナ回復",
+				"en": "Stamina Recovery"
+			},
+			"category": "恢复",
+			"description": {
+				"zh-Hans": "回满体力。"
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "本作 Android v1.4.7 日英版 items.txt（ID 89，第2、16列）。简中暂译。"
+		},
+		{
+			"id": "item-10",
+			"names": {
+				"zh-Hans": "攻击提升",
+				"ja": "こうげきUP",
+				"en": "Attack UP"
+			},
+			"category": "战斗强化",
+			"description": {
+				"zh-Hans": "30秒内，力量和魔法各提升20%。"
+			},
+			"stats": {
+				"duration": 30
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "本作 Android v1.4.7 日英版 items.txt（ID 10，第2、16列）。简中暂译。"
+		},
+		{
+			"id": "item-11",
+			"names": {
+				"zh-Hans": "防御提升",
+				"ja": "ぼうぎょUP",
+				"en": "Defense UP"
+			},
+			"category": "战斗强化",
+			"description": {
+				"zh-Hans": "30秒内，防御和速度各提升20%。"
+			},
+			"stats": {
+				"duration": 30
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "本作 Android v1.4.7 日英版 items.txt（ID 11，第2、16列）。简中暂译。"
+		},
+		{
+			"id": "item-14",
+			"names": {
+				"zh-Hans": "召唤卡",
+				"ja": "召喚カード",
+				"en": "Summon Card"
+			},
+			"category": "召唤",
+			"description": {
+				"zh-Hans": "召唤一只怪物参战。"
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "本作 Android v1.4.7 日英版 items.txt（ID 14、15，第2、16列）。简中暂译。"
+		},
+		{
+			"id": "item-98",
+			"names": {
+				"zh-Hans": "指南针",
+				"ja": "コンパス",
+				"en": "Compass"
+			},
+			"category": "探索",
+			"description": {
+				"zh-Hans": "指示下一个区域的方向。"
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "本作 Android v1.4.7 日英版 items.txt（ID 98，第2、16列）。简中暂译。"
+		},
+		{
+			"id": "item-82",
+			"names": {
+				"zh-Hans": "HP自动恢复70光盘",
+				"ja": "ｵｰﾄｱｲﾃﾑHP回復70ﾃﾞｨｽｸ",
+				"en": "Auto-Item HP Recovery 70"
+			},
+			"category": "自动用药",
+			"description": {
+				"zh-Hans": "我方成员HP不高于70%时，自动使用HP恢复道具。日文手册第10节写作低于70%，恰好70%时是否触发待实测。"
+			},
+			"stats": {
+				"condition": "我方成员HP不高于70%"
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "本作 Android v1.4.7 日英版 items.txt（ID 82，第2、16列）、日文 manual.txt 第10节。简中暂译。"
+		},
+		{
+			"id": "item-83",
+			"names": {
+				"zh-Hans": "HP自动恢复60光盘",
+				"ja": "ｵｰﾄｱｲﾃﾑHP回復60ﾃﾞｨｽｸ",
+				"en": "Auto-Item HP Recovery 60"
+			},
+			"category": "自动用药",
+			"description": {
+				"zh-Hans": "我方成员HP不高于60%时，自动使用HP恢复道具。"
+			},
+			"stats": {
+				"condition": "我方成员HP不高于60%"
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "本作 Android v1.4.7 日英版 items.txt（ID 83，第2、16列）。简中暂译。"
+		},
+		{
+			"id": "item-29",
+			"names": {
+				"zh-Hans": "HP自动恢复50光盘",
+				"ja": "ｵｰﾄｱｲﾃﾑHP回復50ﾃﾞｨｽｸ",
+				"en": "Auto-Item HP Recovery 50"
+			},
+			"category": "自动用药",
+			"description": {
+				"zh-Hans": "我方成员HP不高于50%时，自动使用HP恢复道具。"
+			},
+			"stats": {
+				"condition": "我方成员HP不高于50%"
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "本作 Android v1.4.7 日英版 items.txt（ID 29，第2、16列）。简中暂译。"
+		},
+		{
+			"id": "item-84",
+			"names": {
+				"zh-Hans": "HP自动恢复40光盘",
+				"ja": "ｵｰﾄｱｲﾃﾑHP回復40ﾃﾞｨｽｸ",
+				"en": "Auto-Item HP Recovery 40"
+			},
+			"category": "自动用药",
+			"description": {
+				"zh-Hans": "我方成员HP不高于40%时，自动使用HP恢复道具。"
+			},
+			"stats": {
+				"condition": "我方成员HP不高于40%"
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "本作 Android v1.4.7 日英版 items.txt（ID 84，第2、16列）。简中暂译。"
+		},
+		{
+			"id": "item-85",
+			"names": {
+				"zh-Hans": "HP自动恢复30光盘",
+				"ja": "ｵｰﾄｱｲﾃﾑHP回復30ﾃﾞｨｽｸ",
+				"en": "Auto-Item HP Recovery 30"
+			},
+			"category": "自动用药",
+			"description": {
+				"zh-Hans": "我方成员HP不高于30%时，自动使用HP恢复道具。"
+			},
+			"stats": {
+				"condition": "我方成员HP不高于30%"
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "本作 Android v1.4.7 日英版 items.txt（ID 85，第2、16列）。简中暂译。"
+		},
+		{
+			"id": "item-86",
+			"names": {
+				"zh-Hans": "SP自动恢复10光盘",
+				"ja": "ｵｰﾄｱｲﾃﾑSP回復10ﾃﾞｨｽｸ",
+				"en": "Auto-Item SP Recovery 10"
+			},
+			"category": "自动用药",
+			"description": {
+				"zh-Hans": "我方成员SP不足时自动使用SP恢复道具。日文写不高于10，英文写不高于10%，实际单位待实测。"
+			},
+			"stats": {
+				"condition": "SP：日文≤10，英文≤10%"
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "本作 Android v1.4.7 日英版 items.txt（ID 86，第2、16列）。简中暂译。"
+		},
+		{
+			"id": "item-87",
+			"names": {
+				"zh-Hans": "SP自动恢复20光盘",
+				"ja": "ｵｰﾄｱｲﾃﾑSP回復20ﾃﾞｨｽｸ",
+				"en": "Auto-Item SP Recovery 20"
+			},
+			"category": "自动用药",
+			"description": {
+				"zh-Hans": "我方成员SP不足时自动使用SP恢复道具。日文写不高于20，英文写不高于20%，实际单位待实测。"
+			},
+			"stats": {
+				"condition": "SP：日文≤20，英文≤20%"
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "本作 Android v1.4.7 日英版 items.txt（ID 87，第2、16列）。简中暂译。"
+		},
+		{
+			"id": "item-88",
+			"names": {
+				"zh-Hans": "SP自动恢复30光盘",
+				"ja": "ｵｰﾄｱｲﾃﾑSP回復30ﾃﾞｨｽｸ",
+				"en": "Auto-Item SP Recovery 30"
+			},
+			"category": "自动用药",
+			"description": {
+				"zh-Hans": "我方成员SP不足时自动使用SP恢复道具。日文写不高于30，英文写不高于30%，实际单位待实测。"
+			},
+			"stats": {
+				"condition": "SP：日文≤30，英文≤30%"
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "本作 Android v1.4.7 日英版 items.txt（ID 88，第2、16列）。简中暂译。"
+		},
+		{
+			"id": "item-30",
+			"names": {
+				"zh-Hans": "SP自动恢复40光盘",
+				"ja": "ｵｰﾄｱｲﾃﾑSP回復40ﾃﾞｨｽｸ",
+				"en": "Auto-Item SP Recovery 40"
+			},
+			"category": "自动用药",
+			"description": {
+				"zh-Hans": "我方成员SP不足时自动使用SP恢复道具。日文写不高于40，英文写不高于40%，实际单位待实测。"
+			},
+			"stats": {
+				"condition": "SP：日文≤40，英文≤40%"
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "本作 Android v1.4.7 日英版 items.txt（ID 30，第2、16列）。简中暂译。"
+		},
+		{
+			"id": "item-31",
+			"names": {
+				"zh-Hans": "SP自动恢复50光盘",
+				"ja": "ｵｰﾄｱｲﾃﾑSP回復50ﾃﾞｨｽｸ",
+				"en": "Auto-Item SP Recovery 50"
+			},
+			"category": "自动用药",
+			"description": {
+				"zh-Hans": "我方成员SP不足时自动使用SP恢复道具。日文写不高于50，英文写不高于50%，实际单位待实测。"
+			},
+			"stats": {
+				"condition": "SP：日文≤50，英文≤50%"
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "本作 Android v1.4.7 日英版 items.txt（ID 31，第2、16列）。简中暂译。"
+		},
+		{
+			"id": "item-32",
+			"names": {
+				"zh-Hans": "异常状态自动恢复光盘",
+				"ja": "ｵｰﾄｱｲﾃﾑ状態異常回復ﾃﾞｨｽｸ",
+				"en": "Auto-Item Ailment Cure"
+			},
+			"category": "自动用药",
+			"description": {
+				"zh-Hans": "我方成员出现异常状态时，自动使用异常状态恢复道具。"
+			},
+			"stats": {
+				"condition": "我方成员出现异常状态"
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "本作 Android v1.4.7 日英版 items.txt（ID 32，第2、16列）。简中暂译。"
+		},
+		{
+			"id": "item-33",
+			"names": {
+				"zh-Hans": "攻防自动提升光盘",
+				"ja": "ｵｰﾄｱｲﾃﾑ攻撃防御UPﾃﾞｨｽｸ",
+				"en": "Auto-Item ATK/DEF Boost"
+			},
+			"category": "自动用药",
+			"description": {
+				"zh-Hans": "战斗中自动使用攻击提升和防御提升道具。"
+			},
+			"stats": {
+				"condition": "战斗中"
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "本作 Android v1.4.7 日英版 items.txt（ID 33，第2、16列）。简中暂译。"
+		},
+		{
+			"id": "item-288",
+			"names": {
+				"zh-Hans": "道具箱扩容",
+				"ja": "アイテムボックス拡張",
+				"en": "Item Box Expansion"
+			},
+			"category": "扩容",
+			"description": {
+				"zh-Hans": "道具箱容量增加5个。"
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "本作 Android v1.4.7 日英版 items.txt（ID 288，第2、16列）。简中暂译。"
+		},
+		{
+			"id": "item-20",
+			"names": {
+				"zh-Hans": "护身符",
+				"ja": "お守り",
+				"en": "Amulet"
+			},
+			"category": "合成与改造",
+			"description": {
+				"zh-Hans": "合成怪物或改造技能时使用，可保证本次操作成功。"
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "本作 Android v1.4.7 日英版 items.txt（ID 20，第2、16列）。简中暂译。"
+		},
+		{
+			"id": "item-17",
+			"names": {
+				"zh-Hans": "肉",
+				"ja": "お肉",
+				"en": "Meat"
+			},
+			"category": "装备强化",
+			"description": {
+				"zh-Hans": "可用来强化装备。"
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "本作 Android v1.4.7 日英版 items.txt（ID 17，第2、16列）。简中暂译。 日英 chips.txt ID 33、30、31、34、45、47、786、36、38 第30列与本道具 ID 相同，名称取第2列。 日英 irai.txt ID 16、38、40 第2、4列，按已收录委托的 0,64 条件第3项反查，不代表奖励。",
+			"stats": {
+				"facilities": "怪物巢穴、云朵小屋、温泉、陆地牧场、药草店、肉店、熊雕像、咖啡馆、西餐厅",
+				"commissions": "合成素材交换·1-1、小狗服装委托·1、小狗服装委托·3"
+			}
+		},
+		{
+			"id": "item-18",
+			"names": {
+				"zh-Hans": "蔬菜",
+				"ja": "野菜",
+				"en": "Vegetable"
+			},
+			"category": "装备强化",
+			"description": {
+				"zh-Hans": "可用来强化装备。"
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "本作 Android v1.4.7 日英版 items.txt（ID 18，第2、16列）。简中暂译。 日英 chips.txt ID 32、27、20、44、46、776、16、867 第30列与本道具 ID 相同，名称取第2列。 日英 irai.txt ID 17、41、43 第2、4列，按已收录委托的 0,64 条件第3项反查，不代表奖励。",
+			"stats": {
+				"facilities": "睡窝、花田、菜地、蔬菜店、水果店、水果篮、甜品店、面包店",
+				"commissions": "合成素材交换·1-2、狐狸服装委托·1、狐狸服装委托·3"
+			}
+		},
+		{
+			"id": "item-19",
+			"names": {
+				"zh-Hans": "鱼",
+				"ja": "お魚",
+				"en": "Fish"
+			},
+			"category": "装备强化",
+			"description": {
+				"zh-Hans": "可用来强化装备。"
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "本作 Android v1.4.7 日英版 items.txt（ID 19，第2、16列）。简中暂译。 日英 chips.txt ID 29、28、42、43、785、773、19、24 第30列与本道具 ID 相同，名称取第2列。 日英 irai.txt ID 18、44、46 第2、4列，按已收录委托的 0,64 条件第3项反查，不代表奖励。",
+			"stats": {
+				"facilities": "雪屋、养殖池、鱼店、杂货店、手推车、蓄水池、池塘、喷泉",
+				"commissions": "合成素材交换·1-3、龙服装委托·1、龙服装委托·3"
+			}
+		},
+		{
+			"id": "item-42",
+			"names": {
+				"zh-Hans": "玻璃珠",
+				"ja": "ガラス玉",
+				"en": "Glass Beads"
+			},
+			"category": "装备强化",
+			"description": {
+				"zh-Hans": "可用来强化装备。"
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "本作 Android v1.4.7 日英版 items.txt（ID 42，第2、16列）。简中暂译。 日英 irai.txt ID 19、76、78、79、81 第2、4列，按已收录委托的 0,64 条件第3项反查，不代表奖励。",
+			"stats": {
+				"commissions": "合成素材交换·2、白猫服装委托·1、白猫服装委托·3、黑猫服装委托·1、黑猫服装委托·3"
+			}
+		},
+		{
+			"id": "item-69",
+			"names": {
+				"zh-Hans": "珍珠",
+				"ja": "真珠",
+				"en": "Pearl"
+			},
+			"category": "装备强化",
+			"description": {
+				"zh-Hans": "可用来强化装备。"
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "本作 Android v1.4.7 日英版 items.txt（ID 69，第2、16列）。简中暂译。 日英 irai.txt ID 77、78、80、81 第2、4列，按已收录委托的 0,64 条件第3项反查，不代表奖励。",
+			"stats": {
+				"commissions": "白猫服装委托·2、白猫服装委托·3、黑猫服装委托·2、黑猫服装委托·3"
+			}
+		},
+		{
+			"id": "item-282",
+			"names": {
+				"zh-Hans": "蓝羽毛",
+				"ja": "青い羽根",
+				"en": "Blue Feather"
+			},
+			"category": "属性掉落",
+			"description": {
+				"zh-Hans": "雷属性的敌人会掉落蓝羽毛。"
+			},
+			"stats": {
+				"drop": "雷",
+				"commissions": "森林道具收集、岩山道具收集、黑龙服装委托·1、黑龙服装委托·2、黑龙服装委托·3"
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "本作 Android v1.4.7 日英版 items.txt（ID 282，第2、16列）。简中暂译。 日英 irai.txt ID 10、23、53、54、55 第2、4列，按已收录委托的 0,64 条件第3项反查，不代表奖励。"
+		},
+		{
+			"id": "item-283",
+			"names": {
+				"zh-Hans": "珊瑚",
+				"ja": "サンゴ",
+				"en": "Coral"
+			},
+			"category": "属性掉落",
+			"description": {
+				"zh-Hans": "水属性的敌人会掉落珊瑚。"
+			},
+			"stats": {
+				"drop": "水",
+				"commissions": "海洋道具收集、黑狐服装委托·1、黑狐服装委托·2、黑狐服装委托·3"
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "本作 Android v1.4.7 日英版 items.txt（ID 283，第2、16列）。简中暂译。 日英 irai.txt ID 24、50、51、52 第2、4列，按已收录委托的 0,64 条件第3项反查，不代表奖励。"
+		},
+		{
+			"id": "item-284",
+			"names": {
+				"zh-Hans": "陨石",
+				"ja": "隕石",
+				"en": "Meteorite"
+			},
+			"category": "属性掉落",
+			"description": {
+				"zh-Hans": "火属性的敌人会掉落陨石。"
+			},
+			"stats": {
+				"drop": "火",
+				"commissions": "火山道具收集、赤狐服装委托·1、赤狐服装委托·2、赤狐服装委托·3"
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "本作 Android v1.4.7 日英版 items.txt（ID 284，第2、16列）。简中暂译。 日英 irai.txt ID 25、59、60、61 第2、4列，按已收录委托的 0,64 条件第3项反查，不代表奖励。"
+		},
+		{
+			"id": "item-285",
+			"names": {
+				"zh-Hans": "蘑菇",
+				"ja": "キノコ",
+				"en": "Mushroom"
+			},
+			"category": "属性掉落",
+			"description": {
+				"zh-Hans": "风属性的敌人会掉落蘑菇。"
+			},
+			"stats": {
+				"drop": "风",
+				"commissions": "沙漠道具收集、秋田犬服装委托·1、秋田犬服装委托·2、秋田犬服装委托·3"
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "本作 Android v1.4.7 日英版 items.txt（ID 285，第2、16列）。简中暂译。 日英 irai.txt ID 26、47、48、49 第2、4列，按已收录委托的 0,64 条件第3项反查，不代表奖励。"
+		},
+		{
+			"id": "item-286",
+			"names": {
+				"zh-Hans": "恶魔之血",
+				"ja": "悪魔の血",
+				"en": "Demon Blood"
+			},
+			"category": "属性掉落",
+			"description": {
+				"zh-Hans": "暗属性的敌人会掉落恶魔之血。"
+			},
+			"stats": {
+				"drop": "暗",
+				"commissions": "魔界道具收集、蓝龙服装委托·1、蓝龙服装委托·2、蓝龙服装委托·3"
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "本作 Android v1.4.7 日英版 items.txt（ID 286，第2、16列）。简中暂译。 日英 irai.txt ID 28、62、63、64 第2、4列，按已收录委托的 0,64 条件第3项反查，不代表奖励。"
+		},
+		{
+			"id": "item-287",
+			"names": {
+				"zh-Hans": "天使光环",
+				"ja": "天使の輪",
+				"en": "Angel's Halo"
+			},
+			"category": "属性掉落",
+			"description": {
+				"zh-Hans": "光属性的敌人会掉落天使光环。"
+			},
+			"stats": {
+				"drop": "光",
+				"commissions": "神殿道具收集、蓝犬服装委托·1、蓝犬服装委托·2、蓝犬服装委托·3"
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "本作 Android v1.4.7 日英版 items.txt（ID 287，第2、16列）。简中暂译。 日英 irai.txt ID 27、56、57、58 第2、4列，按已收录委托的 0,64 条件第3项反查，不代表奖励。"
+		},
+		{
+			"id": "item-67",
+			"names": {
+				"zh-Hans": "金砂",
+				"ja": "砂金",
+				"en": "Gold Dust"
+			},
+			"category": "贵重品",
+			"description": {
+				"zh-Hans": "颗粒细如砂，卖价不低。"
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "本作 Android v1.4.7 日英版 items.txt（ID 67，第2、16列）。简中暂译。"
+		},
+		{
+			"id": "item-62",
+			"names": {
+				"zh-Hans": "金项链",
+				"ja": "金のネックレス",
+				"en": "Gold Necklace"
+			},
+			"category": "贵重品",
+			"description": {
+				"zh-Hans": "黄金制成的项链，卖价较高。"
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "本作 Android v1.4.7 日英版 items.txt（ID 62，第2、16列）。简中暂译。"
+		},
+		{
+			"id": "item-63",
+			"names": {
+				"zh-Hans": "金块",
+				"ja": "金塊",
+				"en": "Gold Bar"
+			},
+			"category": "贵重品",
+			"description": {
+				"zh-Hans": "整块黄金，可高价卖出。"
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "本作 Android v1.4.7 日英版 items.txt（ID 63，第2、16列）。简中暂译。"
+		},
+		{
+			"id": "item-16",
+			"names": {
+				"zh-Hans": "爱心（5个）",
+				"ja": "ハート",
+				"en": "Hearts"
+			},
+			"category": "爱心套装",
+			"description": {
+				"zh-Hans": "每组含5个爱心，可用于接取奖励任务或在特别商店消费。"
+			},
+			"stats": {
+				"count": 5
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "本作 Android v1.4.7 日英版 items.txt（ID 16，第2、16列）、日文 manual.txt 第32、34节。简中暂译。"
+		},
+		{
+			"id": "item-99",
+			"names": {
+				"zh-Hans": "爱心（10个）",
+				"ja": "ハート",
+				"en": "Hearts"
+			},
+			"category": "爱心套装",
+			"description": {
+				"zh-Hans": "每组含10个爱心，可用于接取奖励任务或在特别商店消费。"
+			},
+			"stats": {
+				"count": 10
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "本作 Android v1.4.7 日英版 items.txt（ID 99，第2、16列）、日文 manual.txt 第32、34节。简中暂译。"
+		},
+		{
+			"id": "item-100",
+			"names": {
+				"zh-Hans": "爱心（50个）",
+				"ja": "ハート",
+				"en": "Hearts"
+			},
+			"category": "爱心套装",
+			"description": {
+				"zh-Hans": "每组含50个爱心，可用于接取奖励任务或在特别商店消费。"
+			},
+			"stats": {
+				"count": 50
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "本作 Android v1.4.7 日英版 items.txt（ID 100，第2、16列）、日文 manual.txt 第32、34节。简中暂译。"
+		},
+		{
+			"id": "item-101",
+			"names": {
+				"zh-Hans": "爱心（100个）",
+				"ja": "ハート",
+				"en": "Hearts"
+			},
+			"category": "爱心套装",
+			"description": {
+				"zh-Hans": "每组含100个爱心，可用于接取奖励任务或在特别商店消费。"
+			},
+			"stats": {
+				"count": 100
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "本作 Android v1.4.7 日英版 items.txt（ID 101，第2、16列）、日文 manual.txt 第32、34节。简中暂译。"
+		},
+		{
+			"id": "item-102",
+			"names": {
+				"zh-Hans": "爱心（200个）",
+				"ja": "ハート",
+				"en": "Hearts"
+			},
+			"category": "爱心套装",
+			"description": {
+				"zh-Hans": "每组含200个爱心，可用于接取奖励任务或在特别商店消费。"
+			},
+			"stats": {
+				"count": 200
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "本作 Android v1.4.7 日英版 items.txt（ID 102，第2、16列）、日文 manual.txt 第32、34节。简中暂译。"
+		}
+	]
+}

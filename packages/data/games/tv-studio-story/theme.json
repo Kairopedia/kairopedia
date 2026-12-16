@@ -1,0 +1,765 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "tv-studio-story",
+	"type": "theme",
+	"label": "节目主题",
+	"columns": {
+		"cost": {
+			"label": "费用"
+		},
+		"need": {
+			"label": "获得方法"
+		},
+		"region": {
+			"label": "外景地点"
+		},
+		"route": {
+			"label": "前置外景视察路线"
+		},
+		"request": {
+			"label": "对应请求"
+		},
+		"target": {
+			"label": "请求达标条件"
+		}
+	},
+	"items": [
+		{
+			"id": "theme-t0",
+			"names": {
+				"zh-Hans": "食物",
+				"zh-Hant": "食物",
+				"ja": "食べ物",
+				"en": "Food"
+			},
+			"stats": {
+				"cost": 450,
+				"need": "初始拥有"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/theme.txt 第 1 行（编号 0）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "theme-t1",
+			"names": {
+				"zh-Hans": "恋爱",
+				"ja": "恋愛",
+				"zh-Hant": "戀愛",
+				"en": "Romance"
+			},
+			"stats": {
+				"cost": 250,
+				"need": "初始拥有"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/theme.txt 第 2 行（编号 1）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "theme-t2",
+			"names": {
+				"zh-Hans": "歌曲",
+				"zh-Hant": "歌",
+				"ja": "歌",
+				"en": "Music"
+			},
+			"stats": {
+				"cost": 350,
+				"need": "初始拥有"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/theme.txt 第 3 行（编号 2）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "theme-t3",
+			"names": {
+				"zh-Hans": "家庭",
+				"zh-Hant": "家庭",
+				"ja": "家庭",
+				"en": "Family"
+			},
+			"stats": {
+				"cost": 250,
+				"need": "初始拥有"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/theme.txt 第 4 行（编号 3）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "theme-t4",
+			"names": {
+				"zh-Hans": "资金",
+				"ja": "お金",
+				"zh-Hant": "資金",
+				"en": "Gold"
+			},
+			"stats": {
+				"cost": 450,
+				"need": "初始拥有"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/theme.txt 第 5 行（编号 4）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "theme-t5",
+			"names": {
+				"zh-Hans": "学校",
+				"ja": "学校",
+				"zh-Hant": "學校",
+				"en": "School"
+			},
+			"stats": {
+				"cost": 350,
+				"need": "学校外景视察 25%",
+				"region": "学校",
+				"route": "百货商店 80% → 住宅区 100%"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/theme.txt 第 6 行（编号 5）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 rokehan.txt 第 12 行、rokehan.txt 第 9 行、rokehan.txt 第 4 行"
+		},
+		{
+			"id": "theme-t6",
+			"names": {
+				"zh-Hans": "历史",
+				"ja": "歴史",
+				"zh-Hant": "歷史",
+				"en": "History"
+			},
+			"stats": {
+				"cost": 650,
+				"need": "书店外景视察 15%",
+				"region": "书店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/theme.txt 第 7 行（编号 6）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 rokehan.txt 第 1 行"
+		},
+		{
+			"id": "theme-t7",
+			"names": {
+				"zh-Hans": "家庭菜园",
+				"zh-Hant": "家庭菜園",
+				"ja": "家庭菜園",
+				"en": "Gardening"
+			},
+			"stats": {
+				"cost": 350,
+				"need": "学生的请求",
+				"request": "学生的请求：家庭",
+				"target": "趣味性 ≥ 10"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/theme.txt 第 8 行（编号 7）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 youbou.txt 第 3 行"
+		},
+		{
+			"id": "theme-t8",
+			"names": {
+				"zh-Hans": "风韵",
+				"ja": "お色気",
+				"zh-Hant": "魅力",
+				"en": "Glamour"
+			},
+			"stats": {
+				"cost": 550,
+				"need": "追星亲密度 3"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/theme.txt 第 9 行（编号 8）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 zimusyo.txt 第 4 行"
+		},
+		{
+			"id": "theme-t9",
+			"names": {
+				"zh-Hans": "搞笑",
+				"zh-Hant": "搞笑",
+				"ja": "お笑い",
+				"en": "Comedy"
+			},
+			"stats": {
+				"cost": 200,
+				"need": "公园外景视察 5%",
+				"region": "公园"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/theme.txt 第 10 行（编号 9）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 rokehan.txt 第 2 行"
+		},
+		{
+			"id": "theme-t10",
+			"names": {
+				"zh-Hans": "动物",
+				"zh-Hant": "動物",
+				"ja": "動物",
+				"en": "Animals"
+			},
+			"stats": {
+				"cost": 600,
+				"need": "公园外景视察 60%",
+				"region": "公园"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/theme.txt 第 11 行（编号 10）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 rokehan.txt 第 2 行"
+		},
+		{
+			"id": "theme-t11",
+			"names": {
+				"zh-Hans": "时尚",
+				"ja": "ファッション",
+				"zh-Hant": "時尚",
+				"en": "Fashion"
+			},
+			"stats": {
+				"cost": 500,
+				"need": "音乐家的请求",
+				"request": "音乐家的请求：歌曲",
+				"target": "话题度 ≥ 160"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/theme.txt 第 12 行（编号 11）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 youbou.txt 第 9 行"
+		},
+		{
+			"id": "theme-t12",
+			"names": {
+				"zh-Hans": "游戏",
+				"ja": "ゲーム",
+				"zh-Hant": "電玩"
+			},
+			"stats": {
+				"cost": 650,
+				"need": "游戏厅外景视察 15%",
+				"region": "游戏厅",
+				"route": "书店 80%"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/theme.txt 第 13 行（编号 12）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 rokehan.txt 第 6 行、rokehan.txt 第 1 行"
+		},
+		{
+			"id": "theme-t13",
+			"names": {
+				"zh-Hans": "自然",
+				"zh-Hant": "自然",
+				"ja": "自然",
+				"en": "Nature"
+			},
+			"stats": {
+				"cost": 350,
+				"need": "山外景视察 15%",
+				"region": "山",
+				"route": "公园 100%"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/theme.txt 第 14 行（编号 13）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 rokehan.txt 第 7 行、rokehan.txt 第 2 行"
+		},
+		{
+			"id": "theme-t14",
+			"names": {
+				"zh-Hans": "露营",
+				"ja": "キャンプ",
+				"zh-Hant": "露營",
+				"en": "Camping"
+			},
+			"stats": {
+				"cost": 750,
+				"need": "山外景视察 40%",
+				"region": "山",
+				"route": "公园 100%"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/theme.txt 第 15 行（编号 14）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 rokehan.txt 第 7 行、rokehan.txt 第 2 行"
+		},
+		{
+			"id": "theme-t15",
+			"names": {
+				"zh-Hans": "冒险",
+				"ja": "冒険",
+				"zh-Hant": "冒險",
+				"en": "Adventure"
+			},
+			"stats": {
+				"cost": 520,
+				"need": "古董商店外景视察 55%",
+				"region": "古董商店",
+				"route": "书店 80% → 游戏厅 100% → 商业区 70%"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/theme.txt 第 16 行（编号 15）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 rokehan.txt 第 14 行、rokehan.txt 第 11 行、rokehan.txt 第 6 行、rokehan.txt 第 1 行"
+		},
+		{
+			"id": "theme-t16",
+			"names": {
+				"zh-Hans": "政治",
+				"zh-Hant": "政治",
+				"ja": "政治",
+				"en": "Politics"
+			},
+			"stats": {
+				"cost": 650,
+				"need": "商业区外景视察 5%",
+				"region": "商业区",
+				"route": "书店 80% → 游戏厅 100%"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/theme.txt 第 17 行（编号 16）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 rokehan.txt 第 11 行、rokehan.txt 第 6 行、rokehan.txt 第 1 行"
+		},
+		{
+			"id": "theme-t17",
+			"names": {
+				"zh-Hans": "铁轨",
+				"ja": "鉄道",
+				"zh-Hant": "鐵路",
+				"en": "Trains"
+			},
+			"stats": {
+				"cost": 700,
+				"need": "商业区外景视察 85%",
+				"region": "商业区",
+				"route": "书店 80% → 游戏厅 100%"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/theme.txt 第 18 行（编号 17）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 rokehan.txt 第 11 行、rokehan.txt 第 6 行、rokehan.txt 第 1 行"
+		},
+		{
+			"id": "theme-t18",
+			"names": {
+				"zh-Hans": "网球",
+				"ja": "テニス",
+				"zh-Hant": "網球",
+				"en": "Tennis"
+			},
+			"stats": {
+				"cost": 800,
+				"need": "操场外景视察 40%",
+				"region": "操场",
+				"route": "乐器店 100%"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/theme.txt 第 19 行（编号 18）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 rokehan.txt 第 10 行、rokehan.txt 第 5 行"
+		},
+		{
+			"id": "theme-t19",
+			"names": {
+				"zh-Hans": "健康",
+				"zh-Hant": "健康",
+				"ja": "健康",
+				"en": "Health"
+			},
+			"stats": {
+				"cost": 600,
+				"need": "操场外景视察 80%",
+				"region": "操场",
+				"route": "乐器店 100%"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/theme.txt 第 20 行（编号 19）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 rokehan.txt 第 10 行、rokehan.txt 第 5 行"
+		},
+		{
+			"id": "theme-t20",
+			"names": {
+				"zh-Hans": "舞蹈",
+				"zh-Hant": "舞蹈",
+				"ja": "ダンス",
+				"en": "Dance"
+			},
+			"stats": {
+				"cost": 550,
+				"need": "乐器店外景视察 80%",
+				"region": "乐器店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/theme.txt 第 21 行（编号 20）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 rokehan.txt 第 5 行"
+		},
+		{
+			"id": "theme-t21",
+			"names": {
+				"zh-Hans": "古代",
+				"zh-Hant": "古代",
+				"ja": "古代",
+				"en": "Ancient Times"
+			},
+			"stats": {
+				"cost": 950,
+				"need": "博物馆外景视察 25%",
+				"region": "博物馆",
+				"route": "家电大卖场 60%"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/theme.txt 第 22 行（编号 21）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 rokehan.txt 第 8 行、rokehan.txt 第 3 行"
+		},
+		{
+			"id": "theme-t22",
+			"names": {
+				"zh-Hans": "灵异",
+				"ja": "オカルト",
+				"zh-Hant": "超自然",
+				"en": "Mystery"
+			},
+			"stats": {
+				"cost": 750,
+				"need": "博物馆外景视察 80%",
+				"region": "博物馆",
+				"route": "家电大卖场 60%"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/theme.txt 第 23 行（编号 22）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 rokehan.txt 第 8 行、rokehan.txt 第 3 行"
+		},
+		{
+			"id": "theme-t23",
+			"names": {
+				"zh-Hans": "恐龙",
+				"ja": "恐竜",
+				"zh-Hant": "恐龍",
+				"en": "Dinosaurs"
+			},
+			"stats": {
+				"cost": 850,
+				"need": "古董商店外景视察 85%",
+				"region": "古董商店",
+				"route": "书店 80% → 游戏厅 100% → 商业区 70%"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/theme.txt 第 24 行（编号 23）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 rokehan.txt 第 14 行、rokehan.txt 第 11 行、rokehan.txt 第 6 行、rokehan.txt 第 1 行"
+		},
+		{
+			"id": "theme-t24",
+			"names": {
+				"zh-Hans": "南国",
+				"ja": "南国",
+				"zh-Hant": "南國",
+				"en": "Tropical Island"
+			},
+			"stats": {
+				"cost": 950,
+				"need": "度假区外景视察 40%",
+				"region": "度假区",
+				"route": "乐器店 100% → 操场 100% → 宠物商店 85%"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/theme.txt 第 25 行（编号 24）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 rokehan.txt 第 16 行、rokehan.txt 第 13 行、rokehan.txt 第 10 行、rokehan.txt 第 5 行"
+		},
+		{
+			"id": "theme-t25",
+			"names": {
+				"zh-Hans": "钓鱼",
+				"ja": "釣り",
+				"zh-Hant": "釣魚",
+				"en": "Fishing"
+			},
+			"stats": {
+				"cost": 800,
+				"need": "少女的请求",
+				"request": "少女的请求：食物",
+				"target": "趣味性 ≥ 225、观赏性 ≥ 135"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/theme.txt 第 26 行（编号 25）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 youbou.txt 第 35 行"
+		},
+		{
+			"id": "theme-t26",
+			"names": {
+				"zh-Hans": "美容",
+				"zh-Hant": "美容",
+				"ja": "美容",
+				"en": "Beauty"
+			},
+			"stats": {
+				"cost": 650,
+				"need": "美容师的请求",
+				"request": "美容师的请求：健康",
+				"target": "特效 ≥ 114、观赏性 ≥ 190"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/theme.txt 第 27 行（编号 26）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 youbou.txt 第 30 行"
+		},
+		{
+			"id": "theme-t27",
+			"names": {
+				"zh-Hans": "机场",
+				"ja": "空港",
+				"zh-Hant": "機場",
+				"en": "Airplanes"
+			},
+			"stats": {
+				"cost": 1000,
+				"need": "章鱼星人的请求",
+				"request": "章鱼星人的请求：解说",
+				"target": "趣味性 ≥ 244、独创性 ≥ 305"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/theme.txt 第 28 行（编号 27）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 youbou.txt 第 41 行"
+		},
+		{
+			"id": "theme-t28",
+			"names": {
+				"zh-Hans": "宠物",
+				"ja": "ペット",
+				"zh-Hant": "寵物",
+				"en": "Pets"
+			},
+			"stats": {
+				"cost": 750,
+				"need": "宠物商店外景视察 15%",
+				"region": "宠物商店",
+				"route": "乐器店 100% → 操场 100%"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/theme.txt 第 29 行（编号 28）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 rokehan.txt 第 13 行、rokehan.txt 第 10 行、rokehan.txt 第 5 行"
+		},
+		{
+			"id": "theme-t29",
+			"names": {
+				"zh-Hans": "足球",
+				"zh-Hant": "足球",
+				"ja": "サッカー",
+				"en": "Soccer"
+			},
+			"stats": {
+				"cost": 900,
+				"need": "体育场外景视察 40%",
+				"region": "体育场",
+				"route": "书店 80% → 游戏厅 100% → 商业区 70% → 古董商店 100%"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/theme.txt 第 30 行（编号 29）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 rokehan.txt 第 17 行、rokehan.txt 第 14 行、rokehan.txt 第 11 行、rokehan.txt 第 6 行、rokehan.txt 第 1 行"
+		},
+		{
+			"id": "theme-t30",
+			"names": {
+				"zh-Hans": "拳击",
+				"ja": "ボクシング",
+				"zh-Hant": "拳擊",
+				"en": "Boxing"
+			},
+			"stats": {
+				"cost": 1050,
+				"need": "体育场外景视察 80%",
+				"region": "体育场",
+				"route": "书店 80% → 游戏厅 100% → 商业区 70% → 古董商店 100%"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/theme.txt 第 31 行（编号 30）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 rokehan.txt 第 17 行、rokehan.txt 第 14 行、rokehan.txt 第 11 行、rokehan.txt 第 6 行、rokehan.txt 第 1 行"
+		},
+		{
+			"id": "theme-t31",
+			"names": {
+				"zh-Hans": "偶像",
+				"zh-Hant": "偶像",
+				"ja": "アイドル",
+				"en": "Pop Star"
+			},
+			"stats": {
+				"cost": 900,
+				"need": "伯爵的请求",
+				"request": "伯爵的请求：选拔",
+				"target": "话题度 ≥ 684"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/theme.txt 第 32 行（编号 31）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 youbou.txt 第 40 行"
+		},
+		{
+			"id": "theme-t32",
+			"names": {
+				"zh-Hans": "英雄",
+				"zh-Hant": "英雄",
+				"ja": "ヒーロー"
+			},
+			"stats": {
+				"cost": 1000,
+				"need": "活动会场外景视察 80%",
+				"region": "活动会场",
+				"route": "百货商店 80% → 住宅区 100% → 学校 100%"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/theme.txt 第 33 行（编号 32）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 rokehan.txt 第 15 行、rokehan.txt 第 12 行、rokehan.txt 第 9 行、rokehan.txt 第 4 行"
+		},
+		{
+			"id": "theme-t33",
+			"names": {
+				"zh-Hans": "温泉",
+				"ja": "温泉",
+				"zh-Hant": "溫泉",
+				"en": "Hot Springs"
+			},
+			"stats": {
+				"cost": 1150,
+				"need": "旅馆外景视察 40%",
+				"region": "旅馆",
+				"route": "百货商店 80% → 住宅区 100% → 学校 100% → 活动会场 100%"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/theme.txt 第 34 行（编号 33）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 rokehan.txt 第 18 行、rokehan.txt 第 15 行、rokehan.txt 第 12 行、rokehan.txt 第 9 行、rokehan.txt 第 4 行"
+		},
+		{
+			"id": "theme-t34",
+			"names": {
+				"zh-Hans": "游乐园",
+				"ja": "遊園地",
+				"zh-Hant": "遊樂園",
+				"en": "Amusement Park"
+			},
+			"stats": {
+				"cost": 1250,
+				"need": "游乐园外景视察 60%",
+				"region": "游乐园",
+				"route": "乐器店 100% → 操场 100% → 宠物商店 85% → 度假区 80%"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/theme.txt 第 35 行（编号 34）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 rokehan.txt 第 19 行、rokehan.txt 第 16 行、rokehan.txt 第 13 行、rokehan.txt 第 10 行、rokehan.txt 第 5 行"
+		},
+		{
+			"id": "theme-t35",
+			"names": {
+				"zh-Hans": "音乐剧",
+				"ja": "ミュージカル",
+				"zh-Hant": "音樂劇",
+				"en": "Musical"
+			},
+			"stats": {
+				"cost": 1300,
+				"need": "宠物美容师的请求",
+				"request": "宠物美容师的请求：偶像",
+				"target": "趣味性 ≥ 308、观赏性 ≥ 385"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/theme.txt 第 36 行（编号 35）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 youbou.txt 第 45 行"
+		},
+		{
+			"id": "theme-t36",
+			"names": {
+				"zh-Hans": "外语",
+				"ja": "外国語",
+				"zh-Hant": "外文",
+				"en": "Foreign Language"
+			},
+			"stats": {
+				"cost": 1000,
+				"need": "国外外景视察 5%",
+				"region": "国外",
+				"route": "百货商店 80% → 住宅区 100% → 学校 100% → 活动会场 100% → 旅馆 100%"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/theme.txt 第 37 行（编号 36）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 rokehan.txt 第 21 行、rokehan.txt 第 18 行、rokehan.txt 第 15 行、rokehan.txt 第 12 行、rokehan.txt 第 9 行、rokehan.txt 第 4 行"
+		},
+		{
+			"id": "theme-t37",
+			"names": {
+				"zh-Hans": "王国",
+				"ja": "王国",
+				"zh-Hant": "王國",
+				"en": "Period Drama"
+			},
+			"stats": {
+				"cost": 1250,
+				"need": "国外外景视察 60%",
+				"region": "国外",
+				"route": "百货商店 80% → 住宅区 100% → 学校 100% → 活动会场 100% → 旅馆 100%"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/theme.txt 第 38 行（编号 37）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 rokehan.txt 第 21 行、rokehan.txt 第 18 行、rokehan.txt 第 15 行、rokehan.txt 第 12 行、rokehan.txt 第 9 行、rokehan.txt 第 4 行"
+		},
+		{
+			"id": "theme-t38",
+			"names": {
+				"zh-Hans": "拉面",
+				"ja": "ラーメン",
+				"zh-Hant": "拉麵",
+				"en": "Ramen"
+			},
+			"stats": {
+				"cost": 650,
+				"need": "武道馆外景视察 25%",
+				"region": "武道馆",
+				"route": "书店 80% → 游戏厅 100% → 商业区 70% → 古董商店 100% → 体育场 100%"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/theme.txt 第 39 行（编号 38）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 rokehan.txt 第 20 行、rokehan.txt 第 17 行、rokehan.txt 第 14 行、rokehan.txt 第 11 行、rokehan.txt 第 6 行、rokehan.txt 第 1 行"
+		},
+		{
+			"id": "theme-t39",
+			"names": {
+				"zh-Hans": "梦幻",
+				"ja": "ファンタジー",
+				"zh-Hant": "奇幻"
+			},
+			"stats": {
+				"cost": 1400,
+				"need": "电视协会会长的请求",
+				"request": "电视协会会长的请求：学校",
+				"target": "趣味性 ≥ 240"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/theme.txt 第 40 行（编号 39）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 youbou.txt 第 36 行"
+		},
+		{
+			"id": "theme-t40",
+			"names": {
+				"zh-Hans": "宇宙",
+				"zh-Hant": "宇宙",
+				"ja": "宇宙",
+				"en": "Outer Space"
+			},
+			"stats": {
+				"cost": 1650,
+				"need": "宇宙外景视察 5%",
+				"region": "宇宙",
+				"route": "乐器店 100% → 操场 100% → 宠物商店 85% → 度假区 80% → 游乐园 100%"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/theme.txt 第 41 行（编号 40）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 rokehan.txt 第 22 行、rokehan.txt 第 19 行、rokehan.txt 第 16 行、rokehan.txt 第 13 行、rokehan.txt 第 10 行、rokehan.txt 第 5 行"
+		},
+		{
+			"id": "theme-t41",
+			"names": {
+				"zh-Hans": "相扑",
+				"zh-Hant": "相撲",
+				"ja": "相撲",
+				"en": "Sumo"
+			},
+			"stats": {
+				"cost": 1200,
+				"need": "武道馆外景视察 40%",
+				"region": "武道馆",
+				"route": "书店 80% → 游戏厅 100% → 商业区 70% → 古董商店 100% → 体育场 100%"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/theme.txt 第 42 行（编号 41）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 rokehan.txt 第 20 行、rokehan.txt 第 17 行、rokehan.txt 第 14 行、rokehan.txt 第 11 行、rokehan.txt 第 6 行、rokehan.txt 第 1 行"
+		}
+	]
+}

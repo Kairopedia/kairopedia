@@ -1,0 +1,752 @@
+---
+import type { GetStaticPaths } from 'astro'
+
+import {
+	Badge,
+	buttonVariants,
+	Card,
+	CardContent,
+	Empty,
+	EmptyAction,
+	EmptyDescription,
+	EmptyTitle,
+	GameIcon,
+	PixelArrowRightIcon,
+	PixelArrowUpRightIcon,
+	PlatformIcon,
+	Separator,
+} from '@kairopedia/ui'
+import { getCollection } from 'astro:content'
+
+import { CollapsibleIntro } from '@/components/collapsible-intro'
+import GameHeader from '@/components/game-header.astro'
+import { ScreenshotGallery } from '@/components/screenshot-gallery'
+import BaseLayout from '@/layouts/base-layout.astro'
+import {
+	getAllGames,
+	getGameIconUrl,
+	getGuideHref,
+	getInitialRelease,
+	getOfficialScreenshotUrl,
+	getOtherNames,
+	isRetroGame,
+} from '@/lib/data'
+import {
+	ACCENT_STYLE,
+	EDITION_LABELS,
+	formatTag,
+	LANGUAGE_LABELS,
+	OFFICIAL_LANG_LABELS,
+	OFFICIAL_SOURCE_LABELS,
+	pickText,
+	PLATFORM_LABELS,
+	PRICING_LABELS,
+	SERIES_LABELS,
+	STOREFRONT_LABELS,
+} from '@/lib/i18n'
+import { formatDate, SITE } from '@/lib/site'
+
+export const getStaticPaths = (async () => {
+	const games = await getAllGames()
+	return games.map(bundle => ({
+		params: { game: bundle.game.id },
+		props: { bundle },
+	}))
+}) satisfies GetStaticPaths
+
+const { bundle } = Astro.props
+const { catalogs, combos, game, official } = bundle
+const allGames = await getAllGames()
+const [basics] = await getCollection('basics', entry => entry.id === game.id)
+
+const relatedGuides = (await getCollection(
+	'guides',
+	entry => !entry.data.draft && entry.data.game === game.id,
+)).toSorted((a, b) => b.data.date.getTime() - a.data.date.getTime())
+
+const title = pickText(game.names)
+const summary = pickText(game.summary) || `${title} 图鉴与攻略。`
+const accentStyle = ACCENT_STYLE[game.accent]
+const otherNames = getOtherNames(game)
+
+const screenshots = (official?.screenshots ?? []).map(shot => ({
+	file: shot.file,
+	height: shot.height,
+	source: shot.source,
+	src: getOfficialScreenshotUrl(game.id, shot.file),
+	width: shot.width,
+}))
+
+const officialDescription = official?.description
+const officialCopyright = official?.copyright ?? '© Kairosoft'
+const hasOfficialMedia = screenshots.length > 0 || Boolean(officialDescription)
+const hasDetailedData = basics || combos?.combos.length || Object.keys(catalogs).length || relatedGuides.length
+
+const releaseItems = game.releases.map(rel => ({
+	date: rel.date,
+	platform: rel.platform,
+	url: rel.url ?? (rel.platform === 'ios' && game.appStore[0]
+		? `https://apps.apple.com/app/id${game.appStore[0].id}`
+		: undefined),
+}))
+const officialUrl = official?.officialUrl
+const singleAppStoreListing = game.appStore.length === 1 ? game.appStore[0] : undefined
+
+// App Store editions & language aggregation
+const PRIORITY_LANG_ORDER = ['zh-Hans', 'zh-Hant', 'ja', 'en', 'ko']
+const allLanguages = [...new Set(game.appStore.flatMap(item => item.languages))].toSorted((a, b) => {
+	const ia = PRIORITY_LANG_ORDER.indexOf(a)
+	const ib = PRIORITY_LANG_ORDER.indexOf(b)
+	if (ia !== -1 && ib !== -1) {
+		return ia - ib
+	}
+	if (ia !== -1) {
+		return -1
+	}
+	if (ib !== -1) {
+		return 1
+	}
+	return a.localeCompare(b)
+})
+const hasZhHans = allLanguages.includes('zh-Hans')
+const hasZhHant = allLanguages.includes('zh-Hant')
+
+// Same-series games (sorted chronologically)
+const seriesGames = game.series
+	? allGames
+			.filter(item => item.game.series === game.series)
+			.toSorted((a, b) => getInitialRelease(a.game).sortKey.localeCompare(getInitialRelease(b.game).sortKey))
+	: []
+const seriesLabel = game.series ? (SERIES_LABELS[game.series] ?? game.series) : ''
+
+// Same-theme recommendations (excluding self & series siblings, staying within modern or retro era)
+const isCurrentRetro = isRetroGame(game)
+const META_TAGS = new Set(['classic', 'new-release'])
+const seriesIdSet = new Set(seriesGames.map(item => item.game.id))
+const gameThemeTags = new Set(game.tags.filter(tag => !META_TAGS.has(tag)))
+const sameThemeGames = allGames
+	.filter(item =>
+		item.game.id !== game.id
+		&& !seriesIdSet.has(item.game.id)
+		&& isRetroGame(item.game) === isCurrentRetro,
+	)
+	.map((item) => {
+		const sharedTheme = item.game.tags.filter(tag => gameThemeTags.has(tag)).length
+		const sharedMeta = item.game.tags.filter(tag => META_TAGS.has(tag) && game.tags.includes(tag)).length
+		return {
+			bundle: item,
+			score: sharedTheme * 10 + sharedMeta,
+			sortKey: getInitialRelease(item.game).sortKey,
+		}
+	})
+	.filter(entry => entry.score >= 10)
+	.toSorted((a, b) => b.score - a.score || b.sortKey.localeCompare(a.sortKey))
+	.slice(0, 4)
+	.map(entry => entry.bundle)
+
+const jsonLd = {
+	'@context': 'https://schema.org',
+	'@type': 'VideoGame',
+	'alternateName': [game.names.ja, game.names.en, ...otherNames.map(item => item.name)].filter(Boolean),
+	'description': summary,
+	'gamePlatform': game.releases.map(release => PLATFORM_LABELS[release.platform]),
+	'name': title,
+	'publisher': {
+		'@type': 'Organization',
+		'name': 'Kairosoft',
+	},
+	'url': `${SITE.url}/games/${game.id}`,
+}
+---
+
+<BaseLayout description={summary} jsonLd={jsonLd} title={`${title} 攻略百科`}>
+	<GameHeader activeTab="overview" bundle={bundle} guideCount={relatedGuides.length} slot="banner" />
+
+	<div class="
+		grid items-start gap-6
+		lg:grid-cols-12
+	"
+	>
+		<!-- Primary Content (8 cols): Screenshots + Combos + Catalogs + Guides + Collapsible Official Intro + Related -->
+		<div class="
+			min-w-0 space-y-8
+			lg:col-span-8
+		"
+		>
+			{/* Official Screenshots Gallery */}
+			{screenshots.length > 0 && (
+				<section class="space-y-3.5">
+					<div class="flex flex-wrap items-end justify-between gap-3">
+						<div>
+							<p class={`
+								font-pixel-en text-[11px]
+								${accentStyle.text}
+							`}
+							>
+								SCREENSHOTS
+							</p>
+							<h2 class="mt-0.5 font-pixel text-lg/snug text-kairo-ink">实机截图</h2>
+						</div>
+						<span class="font-pixel text-[11px] text-kairo-ink-muted">
+							点击放大 · {officialCopyright}
+						</span>
+					</div>
+
+					<ScreenshotGallery
+						copyright={officialCopyright}
+						gameTitle={title}
+						screenshots={screenshots}
+						client:load
+					/>
+				</section>
+			)}
+
+			{/* Related Guides */}
+			{relatedGuides.length > 0 && (
+				<section class="scroll-mt-20 space-y-3.5" id="guides">
+					<div class="flex flex-wrap items-end justify-between gap-3">
+						<div>
+							<p class={`
+								font-pixel-en text-[11px]
+								${accentStyle.text}
+							`}
+							>
+								GUIDES
+							</p>
+							<h2 class="mt-0.5 font-pixel text-lg/snug text-kairo-ink">攻略</h2>
+						</div>
+						<a
+							class={`
+								group inline-flex items-center gap-1 font-pixel text-xs no-underline
+								hover:underline
+								${accentStyle.text}
+							`}
+							href={`/games/${game.id}/guides`}
+						>
+							<span>全部 ({relatedGuides.length})</span>
+							<PixelArrowRightIcon className="
+								size-3.5 transition-transform duration-100 ease-pixel
+								group-hover:translate-x-0.5
+							"
+							/>
+						</a>
+					</div>
+
+					<Card className="overflow-hidden">
+						<ul class="divide-y divide-kairo-border-hairline/80">
+							{relatedGuides.slice(0, 3).map(entry => (
+								<li>
+									<a
+										class="
+											group flex flex-col gap-1 px-4 py-3.5 text-left no-underline transition-colors
+											hover:bg-kairo-amber-soft/30 hover:no-underline
+											sm:grid sm:grid-cols-[5.5rem_minmax(0,1fr)] sm:items-baseline sm:gap-x-4
+										"
+										href={getGuideHref(entry)}
+									>
+										<span class="font-pixel-en text-[11px] whitespace-nowrap text-kairo-ink-muted">
+											{formatDate(entry.data.date)}
+										</span>
+										<span class="min-w-0 space-y-0.5">
+											<span class="
+												block text-sm font-medium text-kairo-ink transition-colors
+												group-hover:text-kairo-amber-deep
+											"
+											>
+												{entry.data.title}
+											</span>
+											<span class="block text-xs text-kairo-ink-muted">{entry.data.summary}</span>
+										</span>
+									</a>
+								</li>
+							))}
+						</ul>
+					</Card>
+				</section>
+			)}
+
+			{/* Official Description (collapsible for long copy) */}
+			{officialDescription && (
+				<section class="space-y-3.5">
+					<div class="flex flex-wrap items-end justify-between gap-3">
+						<div>
+							<p class={`
+								font-pixel-en text-[11px]
+								${accentStyle.text}
+							`}
+							>
+								OFFICIAL INTRO
+							</p>
+							<h2 class="mt-0.5 font-pixel text-lg/snug text-kairo-ink">官方简介</h2>
+						</div>
+						<Badge variant="default">
+							{OFFICIAL_SOURCE_LABELS[officialDescription.source]} · {OFFICIAL_LANG_LABELS[officialDescription.lang]}
+						</Badge>
+					</div>
+
+					<Card>
+						<CardContent>
+							<CollapsibleIntro
+								copyright={officialCopyright}
+								sourceLabel={OFFICIAL_SOURCE_LABELS[officialDescription.source]}
+								text={officialDescription.text}
+								client:load
+							/>
+						</CardContent>
+					</Card>
+				</section>
+			)}
+
+			{/* Contribution Callout: compact when official media exists, full Empty fallback otherwise */}
+			{!hasDetailedData && hasOfficialMedia && (
+				<Card>
+					<CardContent className="flex flex-wrap items-center justify-between gap-4">
+						<div class="flex min-w-0 items-center gap-3.5">
+							<img
+								alt=""
+								class="h-11 w-auto shrink-0 pixel-art"
+								height={44}
+								src="/pixel/kairo-game-corner.png"
+								width={66}
+							/>
+							<div class="min-w-0 space-y-0.5">
+								<p class="font-pixel text-sm text-kairo-ink">词条图鉴、相性表与攻略待补充</p>
+								<p class="text-xs text-kairo-ink-muted">
+									欢迎对照实机数据补充本作的设施/物品词条、相性组合或入门技巧。
+								</p>
+							</div>
+						</div>
+						<a
+							class={buttonVariants({ size: 'sm', variant: 'outline' })}
+							href={`${SITE.github}/tree/main/packages/data/games/${game.id}`}
+							rel="noreferrer"
+							target="_blank"
+						>
+							<span>参与补充数据</span>
+							<PixelArrowUpRightIcon className="size-3.5" />
+						</a>
+					</CardContent>
+				</Card>
+			)}
+
+			{!hasDetailedData && !hasOfficialMedia && (
+				<Empty>
+					<img
+						alt=""
+						class="h-16 w-auto pixel-art"
+						height={64}
+						src="/pixel/kairo-game-corner.png"
+						width={96}
+					/>
+					<EmptyTitle>基础档案已收录 · 详细词条与攻略整理中</EmptyTitle>
+					<EmptyDescription>
+						当前已整理本作中/日/英官方名、发售年表与题材档案；欢迎补充实测词条、相性表或入门攻略。
+					</EmptyDescription>
+					<EmptyAction>
+						<a
+							class={buttonVariants({ size: 'sm', variant: 'primary' })}
+							href={`${SITE.github}/tree/main/packages/data/games/${game.id}`}
+							rel="noreferrer"
+							target="_blank"
+						>
+							<span>参与补充数据</span>
+							<PixelArrowUpRightIcon className="size-3.5" />
+						</a>
+					</EmptyAction>
+				</Empty>
+			)}
+
+			{/* Same-Series Evolution */}
+			{seriesGames.length >= 2 && (
+				<section class="space-y-3.5">
+					<div>
+						<p class={`
+							font-pixel-en text-[11px]
+							${accentStyle.text}
+						`}
+						>
+							SERIES
+						</p>
+						<h2 class="mt-0.5 font-pixel text-lg/snug text-kairo-ink">
+							同系列作品 · {seriesLabel}
+						</h2>
+					</div>
+
+					<div class="
+						grid gap-3
+						sm:grid-cols-2
+					"
+					>
+						{seriesGames.map((entry) => {
+							const entryTitle = pickText(entry.game.names)
+							const entryIcon = getGameIconUrl(entry.game)
+							const entryRelease = getInitialRelease(entry.game)
+							const isCurrent = entry.game.id === game.id
+							return (
+								<a
+									class="
+										no-underline
+										hover:no-underline
+									"
+									href={`/games/${entry.game.id}`}
+								>
+									<Card
+										className={isCurrent ? 'border-kairo-border-accent bg-kairo-amber-soft/20' : undefined}
+										interactive={!isCurrent}
+									>
+										<CardContent className="flex items-center gap-3 p-3.5">
+											{entryIcon && <GameIcon alt={entryTitle} className="size-11 shrink-0" src={entryIcon} />}
+											<div class="min-w-0 flex-1 space-y-0.5">
+												<div class="flex items-center justify-between gap-2">
+													<span class="truncate text-sm font-medium text-kairo-ink">
+														{entryTitle}
+													</span>
+													{isCurrent
+														? (
+																<Badge className="shrink-0 font-pixel text-[10px]" variant={game.accent}>
+																	当前
+																</Badge>
+															)
+														: entryRelease.month && (
+															<span class="shrink-0 font-pixel-en text-[10px] text-kairo-ink-muted">
+																{entryRelease.month}
+															</span>
+														)}
+												</div>
+												<div class="flex flex-wrap items-center gap-1">
+													{entry.game.releases.slice(0, 4).map(rel => (
+														<PlatformIcon className="size-3 shrink-0" platform={rel.platform} />
+													))}
+													{entry.game.names.ja && (
+														<span class="ml-1 truncate text-[11px] text-kairo-ink-muted">
+															{entry.game.names.ja}
+														</span>
+													)}
+												</div>
+											</div>
+										</CardContent>
+									</Card>
+								</a>
+							)
+						})}
+					</div>
+				</section>
+			)}
+
+			{/* Same-Theme Recommendations */}
+			{sameThemeGames.length > 0 && (
+				<section class="space-y-3.5">
+					<div>
+						<p class={`
+							font-pixel-en text-[11px]
+							${accentStyle.text}
+						`}
+						>
+							RELATED
+						</p>
+						<h2 class="mt-0.5 font-pixel text-lg/snug text-kairo-ink">同题材作品</h2>
+					</div>
+
+					<div class="
+						grid gap-3
+						sm:grid-cols-2
+					"
+					>
+						{sameThemeGames.map((entry) => {
+							const entryTitle = pickText(entry.game.names)
+							const entryIcon = getGameIconUrl(entry.game)
+							const entryRelease = getInitialRelease(entry.game)
+							return (
+								<a
+									class="
+										no-underline
+										hover:no-underline
+									"
+									href={`/games/${entry.game.id}`}
+								>
+									<Card interactive>
+										<CardContent className="flex items-center gap-3 p-3.5">
+											{entryIcon && <GameIcon alt={entryTitle} className="size-11 shrink-0" src={entryIcon} />}
+											<div class="min-w-0 flex-1 space-y-1">
+												<div class="flex items-center justify-between gap-2">
+													<span class="truncate text-sm font-medium text-kairo-ink">
+														{entryTitle}
+													</span>
+													{entryRelease.year && (
+														<span class="shrink-0 font-pixel-en text-[10px] text-kairo-ink-muted">
+															{entryRelease.year}
+														</span>
+													)}
+												</div>
+												<div class="flex flex-wrap gap-1">
+													{entry.game.tags.slice(0, 2).map(tag => (
+														<Badge className="px-1.5 py-0 text-[10px]" variant="default">
+															{formatTag(tag)}
+														</Badge>
+													))}
+												</div>
+											</div>
+										</CardContent>
+									</Card>
+								</a>
+							)
+						})}
+					</div>
+				</section>
+			)}
+		</div>
+
+		<!-- Sidebar (4 cols): Unified Release & Store Links, Tags, Languages & App Store Editions -->
+		<aside class="
+			min-w-0 space-y-4
+			lg:col-span-4
+		"
+		>
+			<Card>
+				<CardContent className="space-y-3.5">
+					<p class={`
+						font-pixel-en text-[11px]
+						${accentStyle.text}
+					`}
+					>
+						PROFILE
+					</p>
+
+					{game.summary && (
+						<p class="text-xs/relaxed text-kairo-ink-muted">{summary}</p>
+					)}
+
+					<Separator dashed />
+
+					<div>
+						<p class="font-pixel text-xs text-kairo-ink">名称</p>
+						<dl class="mt-2 grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-1.5 text-xs">
+							{game.names.ja && (
+								<>
+									<dt class="text-kairo-ink-muted">日文原名</dt>
+									<dd class="text-kairo-ink" lang="ja">{game.names.ja}</dd>
+								</>
+							)}
+							{game.names.en && (
+								<>
+									<dt class="text-kairo-ink-muted">英译名</dt>
+									<dd class="text-kairo-ink" lang="en">{game.names.en}</dd>
+								</>
+							)}
+							{otherNames.length > 0 && (
+								<>
+									<dt class="text-kairo-ink-muted">其他译名</dt>
+									<dd class="space-y-1 text-kairo-ink">
+										{otherNames.map(item => (
+											<p>
+												{item.name}
+												{item.note && <span class="ml-1.5 text-[11px] text-kairo-ink-muted">{item.note}</span>}
+											</p>
+										))}
+									</dd>
+								</>
+							)}
+						</dl>
+					</div>
+
+					<Separator dashed />
+
+					<div>
+						<p class="font-pixel text-xs text-kairo-ink">发售与商店</p>
+						<ul class="mt-2 space-y-0.5 text-xs">
+							{releaseItems.map(item => (
+								<li>
+									{item.url
+										? (
+												<a
+													class="
+														group -mx-2 flex items-center justify-between gap-2 rounded-[4px] px-2 py-1.5 text-kairo-ink-muted
+														no-underline transition-colors
+														hover:bg-kairo-surface/80 hover:text-kairo-ink hover:no-underline
+													"
+													href={item.url}
+													rel="noreferrer"
+													target="_blank"
+												>
+													<span class="inline-flex min-w-0 items-center gap-1.5">
+														<PlatformIcon className="size-3.5 shrink-0" platform={item.platform} />
+														<span class="truncate">{PLATFORM_LABELS[item.platform]}</span>
+													</span>
+													<span class="inline-flex shrink-0 items-center gap-1 font-pixel-en text-[11px] text-kairo-ink">
+														<span>{item.date ?? '—'}</span>
+														<PixelArrowUpRightIcon className="
+															size-3 text-kairo-ink-muted transition-colors
+															group-hover:text-kairo-amber-deep
+														"
+														/>
+													</span>
+												</a>
+											)
+										: (
+												<div class="-mx-2 flex items-center justify-between gap-2 px-2 py-1.5">
+													<span class="inline-flex min-w-0 items-center gap-1.5 text-kairo-ink-muted">
+														<PlatformIcon className="size-3.5 shrink-0" platform={item.platform} />
+														<span class="truncate">{PLATFORM_LABELS[item.platform]}</span>
+													</span>
+													<span class="shrink-0 font-pixel-en text-[11px] text-kairo-ink">
+														{item.date ?? '—'}
+													</span>
+												</div>
+											)}
+								</li>
+							))}
+							{officialUrl && (
+								<li>
+									<a
+										class="
+											group -mx-2 flex items-center justify-between gap-2 rounded-[4px] px-2 py-1.5 text-kairo-ink-muted
+											no-underline transition-colors
+											hover:bg-kairo-surface/80 hover:text-kairo-ink hover:no-underline
+										"
+										href={officialUrl}
+										rel="noreferrer"
+										target="_blank"
+									>
+										<span class="inline-flex min-w-0 items-center gap-1.5">
+											<PlatformIcon className="size-3.5 shrink-0" platform="web" />
+											<span class="truncate">开罗官网</span>
+										</span>
+										<span class="
+											inline-flex shrink-0 items-center gap-1 font-pixel text-[11px] text-kairo-ink-muted transition-colors
+											group-hover:text-kairo-amber-deep
+										"
+										>
+											<span>官网</span>
+											<PixelArrowUpRightIcon className="size-3" />
+										</span>
+									</a>
+								</li>
+							)}
+						</ul>
+					</div>
+
+					{game.tags.length > 0 && (
+						<>
+							<Separator dashed />
+							<div class="flex flex-wrap gap-1.5">
+								{game.tags.map(tag => (
+									<Badge variant="default">{formatTag(tag)}</Badge>
+								))}
+							</div>
+						</>
+					)}
+				</CardContent>
+			</Card>
+
+			{(allLanguages.length > 0 || game.appStore.length > 0) && (
+				<Card>
+					<CardContent className="space-y-3.5">
+						<div class="flex items-center justify-between gap-2">
+							<p class={`
+								font-pixel-en text-[11px]
+								${accentStyle.text}
+							`}
+							>
+								VERSION
+							</p>
+							{game.appStore.length > 0 && (hasZhHans
+								? <Badge variant="emerald">✓ 支持简体中文</Badge>
+								: hasZhHant
+									? <Badge variant="sky">✓ 支持繁体中文</Badge>
+									: <Badge variant="default">暂不支持中文</Badge>)}
+						</div>
+
+						{allLanguages.length > 0 && (
+							<div>
+								<p class="font-pixel text-xs text-kairo-ink">
+									支持语言（{allLanguages.length}）
+								</p>
+								<div class="mt-1.5 flex flex-wrap gap-1">
+									{allLanguages.map(lang => (
+										<Badge
+											className="px-1.5 py-0 text-[10px]"
+											variant={lang === 'zh-Hans' || lang === 'zh-Hant' ? 'sky' : 'default'}
+										>
+											{LANGUAGE_LABELS[lang] ?? lang}
+										</Badge>
+									))}
+								</div>
+							</div>
+						)}
+
+						{singleAppStoreListing && (
+							<>
+								{allLanguages.length > 0 && <Separator dashed />}
+								<div class="space-y-1">
+									<p class="text-xs text-kairo-ink-muted">
+										App Store · {PRICING_LABELS[singleAppStoreListing.pricing]} · {singleAppStoreListing.inAppPurchases ? '含内购' : '无内购'}
+									</p>
+									<p class="text-[11px] text-kairo-ink-muted">
+										地区：{singleAppStoreListing.storefronts.map(code => STOREFRONT_LABELS[code] ?? code.toUpperCase()).join(' / ')}
+									</p>
+								</div>
+							</>
+						)}
+
+						{game.appStore.length > 1 && (
+							<>
+								{allLanguages.length > 0 && <Separator dashed />}
+
+								<div class="space-y-2">
+									<p class="font-pixel text-xs text-kairo-ink">
+										App Store 多版本（{game.appStore.length}）
+									</p>
+									<ul class="space-y-1.5">
+										{game.appStore.map(listing => (
+											<li>
+												<a
+													class="
+														group block space-y-1.5 rounded-[4px] border border-kairo-border-hairline bg-kairo-canvas/65 p-2.5 text-xs no-underline
+														transition-colors
+														hover:bg-kairo-surface/80 hover:no-underline
+													"
+													href={`https://apps.apple.com/app/id${listing.id}`}
+													rel="noreferrer"
+													target="_blank"
+												>
+													<div class="flex items-center justify-between gap-2">
+														<span class="
+															font-medium text-kairo-ink transition-colors
+															group-hover:text-kairo-amber-deep
+														"
+														>
+															{listing.name ? `${listing.name}（${EDITION_LABELS[listing.edition]}）` : EDITION_LABELS[listing.edition]}
+														</span>
+														<PixelArrowUpRightIcon className="
+															size-3 shrink-0 text-kairo-ink-muted transition-colors
+															group-hover:text-kairo-amber-deep
+														"
+														/>
+													</div>
+													<div class="flex flex-wrap items-center gap-1.5">
+														<Badge className="px-1.5 py-0 text-[10px]" variant="outline">
+															{PRICING_LABELS[listing.pricing]}
+														</Badge>
+														<Badge className="px-1.5 py-0 text-[10px]" variant="default">
+															{listing.inAppPurchases ? '含内购' : '无内购'}
+														</Badge>
+														<span class="font-pixel-en text-[10px] text-kairo-ink-muted">
+															{listing.releaseDate}
+														</span>
+													</div>
+													<p class="text-[11px] text-kairo-ink-muted">
+														地区：{listing.storefronts.map(code => STOREFRONT_LABELS[code] ?? code.toUpperCase()).join(' / ')}
+													</p>
+												</a>
+											</li>
+										))}
+									</ul>
+								</div>
+							</>
+						)}
+					</CardContent>
+				</Card>
+			)}
+		</aside>
+	</div>
+</BaseLayout>

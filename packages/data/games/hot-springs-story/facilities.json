@@ -1,0 +1,914 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "hot-springs-story",
+	"type": "facility",
+	"label": "建筑设施",
+	"columns": {
+		"cost": {
+			"label": "建造费",
+			"suffix": "日元"
+		},
+		"size": {
+			"label": "占地"
+		},
+		"popularity": {
+			"label": "基础人气"
+		},
+		"price": {
+			"label": "基础收费",
+			"suffix": "日元"
+		},
+		"scenery": {
+			"label": "景色"
+		},
+		"maintenance": {
+			"label": "每月维护费",
+			"suffix": "日元"
+		},
+		"how": {
+			"label": "获取线索"
+		},
+		"alias": {
+			"label": "游戏内名称"
+		},
+		"investment": {
+			"label": "相关投资"
+		},
+		"need": {
+			"label": "投资出现条件"
+		},
+		"target": {
+			"label": "离店满意度要求"
+		},
+		"compat": {
+			"label": "基础契合度"
+		},
+		"season": {
+			"label": "四季景色"
+		}
+	},
+	"items": [
+		{
+			"id": "facility-1",
+			"names": {
+				"zh-Hans": "走廊",
+				"zh-Hant": "走廊",
+				"ja": "廊下"
+			},
+			"category": "环境",
+			"stats": {
+				"cost": 2000,
+				"size": "1×1"
+			},
+			"unlock": {
+				"zh-Hans": "初始开放"
+			},
+			"description": {
+				"zh-Hans": "供客人通行。"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/onsen/03"
+		},
+		{
+			"id": "facility-2",
+			"names": {
+				"zh-Hans": "石板路",
+				"ja": "石畳",
+				"zh-Hant": "石面道路"
+			},
+			"category": "环境",
+			"stats": {
+				"cost": 2000,
+				"size": "1×1",
+				"investment": "邀请旅馆工匠",
+				"need": "购买土地证×1",
+				"target": "≥30"
+			},
+			"unlock": {
+				"zh-Hans": "投资：邀请旅馆木匠"
+			},
+			"description": {
+				"zh-Hans": "供客人通行。"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/onsen/03"
+		},
+		{
+			"id": "facility-3",
+			"names": {
+				"zh-Hans": "松树",
+				"ja": "松",
+				"zh-Hant": "松樹",
+				"en": "Pine Tree"
+			},
+			"category": "环境",
+			"stats": {
+				"cost": 10000,
+				"size": "1×1",
+				"scenery": 6,
+				"season": "春6、夏6、秋6、冬6"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 34 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-4",
+			"names": {
+				"zh-Hans": "八仙花",
+				"ja": "あじさい",
+				"zh-Hant": "繡球花",
+				"en": "Hydrangea"
+			},
+			"otherNames": [
+				{
+					"name": "绣球花",
+					"note": "原译名"
+				}
+			],
+			"category": "环境",
+			"stats": {
+				"cost": 12000,
+				"size": "1×1",
+				"scenery": 6,
+				"alias": "八仙花",
+				"season": "春6、夏8、秋6、冬6"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 35 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-5",
+			"names": {
+				"zh-Hans": "天然石",
+				"zh-Hant": "天然石",
+				"ja": "天然石"
+			},
+			"category": "环境",
+			"stats": {
+				"cost": 14000,
+				"size": "1×1",
+				"scenery": 10,
+				"season": "春10、夏10、秋10、冬10"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 36 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-6",
+			"names": {
+				"zh-Hans": "映山红",
+				"ja": "つつじ",
+				"zh-Hant": "杜鵑花"
+			},
+			"otherNames": [
+				{
+					"name": "杜鹃",
+					"note": "原译名"
+				}
+			],
+			"category": "环境",
+			"stats": {
+				"cost": 16000,
+				"size": "1×1",
+				"scenery": 12,
+				"alias": "映山红",
+				"how": "购买 映山红",
+				"season": "春15、夏12、秋12、冬12",
+				"investment": "植物园的引入",
+				"need": "普通职员的人气≥30、女性白领的人气≥30"
+			},
+			"unlock": {
+				"zh-Hans": "完成「植物园的引入」后购买映山红"
+			},
+			"description": {
+				"zh-Hans": "春季景色＋3。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 37 行（编号 51） https://wikiwiki.jp/kairoparknew/onsen/03",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 items.txt 第 7 行、invests.txt 第 60 行、charas.txt 第 9 行、charas.txt 第 16 行"
+		},
+		{
+			"id": "facility-7",
+			"names": {
+				"zh-Hans": "灯笼",
+				"ja": "灯籠",
+				"zh-Hant": "燈籠"
+			},
+			"category": "环境",
+			"stats": {
+				"cost": 18000,
+				"size": "1×1",
+				"scenery": 13,
+				"how": "购买 灯笼",
+				"season": "春13、夏13、秋13、冬13",
+				"investment": "灯笼的制作",
+				"need": "购买天然石×8"
+			},
+			"unlock": {
+				"zh-Hans": "完成「灯笼的制作」后购买灯笼"
+			},
+			"description": {
+				"zh-Hans": "夜间景色按125%计算。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 38 行（编号 35） https://wikiwiki.jp/kairoparknew/onsen/03",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 items.txt 第 8 行、invests.txt 第 13 行、items.txt 第 6 行"
+		},
+		{
+			"id": "facility-8",
+			"names": {
+				"zh-Hans": "竹林",
+				"zh-Hant": "竹子",
+				"ja": "竹"
+			},
+			"category": "环境",
+			"stats": {
+				"cost": 22000,
+				"size": "1×1",
+				"scenery": 16,
+				"alias": "竹林",
+				"how": "购买 竹林",
+				"season": "春16、夏16、秋16、冬16",
+				"investment": "采伐竹林",
+				"need": "建造和式客房×10"
+			},
+			"unlock": {
+				"zh-Hans": "完成「采伐竹林」后购买竹林"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 39 行（编号 52） https://wikiwiki.jp/kairoparknew/onsen/03",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 items.txt 第 9 行、invests.txt 第 14 行、chips.txt 第 11 行（编号 2）"
+		},
+		{
+			"id": "facility-9",
+			"names": {
+				"zh-Hans": "枫树",
+				"ja": "カエデ",
+				"zh-Hant": "楓樹"
+			},
+			"category": "环境",
+			"stats": {
+				"cost": 24000,
+				"size": "1×1",
+				"scenery": 18,
+				"how": "购买 枫树",
+				"season": "春18、夏18、秋22、冬18",
+				"investment": "种植枫树",
+				"need": "购买竹林×8、购买映山红×10"
+			},
+			"unlock": {
+				"zh-Hans": "完成「种植枫树」后购买枫树"
+			},
+			"description": {
+				"zh-Hans": "秋季景色＋4。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 40 行（编号 54） https://wikiwiki.jp/kairoparknew/onsen/03",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 items.txt 第 10 行、invests.txt 第 15 行、items.txt 第 9 行、items.txt 第 7 行"
+		},
+		{
+			"id": "facility-10",
+			"names": {
+				"zh-Hans": "梅树",
+				"ja": "梅の木",
+				"zh-Hant": "梅花樹"
+			},
+			"category": "环境",
+			"stats": {
+				"cost": 26000,
+				"size": "1×1",
+				"scenery": 18,
+				"how": "购买 梅树",
+				"season": "春24、夏20、秋18、冬18",
+				"investment": "种植梅树",
+				"need": "购买竹林×8、购买灯笼×8、植物园的引入已完成"
+			},
+			"unlock": {
+				"zh-Hans": "完成「种植梅树」后购买梅树"
+			},
+			"description": {
+				"zh-Hans": "春季景色＋6，夏季景色＋2。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 41 行（编号 56） https://wikiwiki.jp/kairoparknew/onsen/03",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 items.txt 第 11 行、invests.txt 第 16 行、items.txt 第 9 行、items.txt 第 8 行、invests.txt 第 60 行"
+		},
+		{
+			"id": "facility-11",
+			"names": {
+				"zh-Hans": "池塘",
+				"zh-Hant": "池塘",
+				"ja": "池"
+			},
+			"category": "环境",
+			"stats": {
+				"cost": 100000,
+				"size": "2×1",
+				"scenery": 26,
+				"season": "春26、夏26、秋26、冬26"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 42 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-12",
+			"names": {
+				"zh-Hans": "正门",
+				"zh-Hant": "正門",
+				"ja": "正門",
+				"en": "Front Gate"
+			},
+			"category": "环境",
+			"stats": {
+				"cost": 50000
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 44 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-13",
+			"names": {
+				"zh-Hans": "侧门",
+				"zh-Hant": "側門",
+				"ja": "側門",
+				"en": "Side Gate"
+			},
+			"category": "环境",
+			"stats": {
+				"cost": 50000
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 45 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-14",
+			"names": {
+				"zh-Hans": "和式客房",
+				"zh-Hant": "和室",
+				"ja": "和室",
+				"en": "Tatami Room"
+			},
+			"category": "设施",
+			"stats": {
+				"cost": 15000,
+				"size": "1×1",
+				"popularity": 15,
+				"price": 4000,
+				"scenery": 3,
+				"maintenance": 1000,
+				"alias": "和式客房",
+				"compat": "年轻男性 2、年轻女性 2、中年男性 2、中年女性 2、老年男性 4、老年女性 4、团体 2"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 11 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-15",
+			"names": {
+				"zh-Hans": "西式客房",
+				"ja": "洋室",
+				"zh-Hant": "西式房間"
+			},
+			"otherNames": [
+				{
+					"name": "洋室",
+					"note": "原译名"
+				}
+			],
+			"category": "设施",
+			"stats": {
+				"cost": 15000,
+				"size": "1×1",
+				"popularity": 15,
+				"price": 4000,
+				"scenery": 3,
+				"maintenance": 1000,
+				"alias": "西式客房",
+				"compat": "年轻男性 4、年轻女性 4、中年男性 2、中年女性 2、老年男性 1、老年女性 1、团体 2"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 12 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-16",
+			"names": {
+				"zh-Hans": "贵宾客房",
+				"ja": "VIP室",
+				"zh-Hant": "貴賓室",
+				"en": "VIP Room"
+			},
+			"otherNames": [
+				{
+					"name": "VIP室",
+					"note": "原译名"
+				}
+			],
+			"category": "设施",
+			"stats": {
+				"cost": 30000,
+				"size": "1×1",
+				"popularity": 18,
+				"price": 5200,
+				"scenery": 5,
+				"maintenance": 2000,
+				"alias": "贵宾客房",
+				"compat": "年轻男性 2、年轻女性 2、中年男性 2、中年女性 2、老年男性 2、老年女性 2、团体 2"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 13 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-17",
+			"names": {
+				"zh-Hans": "茶室",
+				"zh-Hant": "茶室",
+				"ja": "茶室",
+				"en": "Tea Room"
+			},
+			"category": "设施",
+			"stats": {
+				"cost": 33000,
+				"size": "1×1",
+				"popularity": 28,
+				"price": 1200,
+				"scenery": 4,
+				"maintenance": 1500,
+				"compat": "年轻男性 1、年轻女性 1、中年男性 2、中年女性 2、老年男性 6、老年女性 6、团体 2"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 14 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-18",
+			"names": {
+				"zh-Hans": "自动贩卖机",
+				"ja": "自販機",
+				"zh-Hant": "自動販賣機",
+				"en": "Vending Mchn"
+			},
+			"otherNames": [
+				{
+					"name": "自动售货机",
+					"note": "原译名"
+				}
+			],
+			"category": "设施",
+			"stats": {
+				"cost": 10000,
+				"size": "1×1",
+				"popularity": 4,
+				"price": 800,
+				"scenery": 2,
+				"maintenance": 1000,
+				"alias": "自动贩卖机",
+				"compat": "年轻男性 2、年轻女性 2、中年男性 2、中年女性 2、老年男性 2、老年女性 2、团体 2"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 15 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-19",
+			"names": {
+				"zh-Hans": "按摩椅",
+				"zh-Hant": "按摩椅",
+				"ja": "マッサージチェア"
+			},
+			"category": "设施",
+			"stats": {
+				"cost": 25000,
+				"size": "1×1",
+				"popularity": 12,
+				"price": 700,
+				"scenery": 2,
+				"maintenance": 500,
+				"compat": "年轻男性 2、年轻女性 2、中年男性 6、中年女性 4、老年男性 4、老年女性 4、团体 2"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 16 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-20",
+			"names": {
+				"zh-Hans": "温泉（男）",
+				"ja": "温泉(男湯)",
+				"zh-Hant": "溫泉（男性）",
+				"en": "Bath (M)"
+			},
+			"otherNames": [
+				{
+					"name": "温泉（男汤）",
+					"note": "原译名"
+				}
+			],
+			"category": "设施",
+			"stats": {
+				"cost": 36000,
+				"popularity": 16,
+				"price": 1000,
+				"scenery": 4,
+				"maintenance": 1500,
+				"alias": "温泉（男）",
+				"compat": "年轻男性 2、年轻女性 0、中年男性 2、中年女性 0、老年男性 2、老年女性 0、团体 2"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 27 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-21",
+			"names": {
+				"zh-Hans": "温泉（女）",
+				"ja": "温泉(女湯)",
+				"zh-Hant": "溫泉（女性）",
+				"en": "Bath (W)"
+			},
+			"otherNames": [
+				{
+					"name": "温泉（女汤）",
+					"note": "原译名"
+				}
+			],
+			"category": "设施",
+			"stats": {
+				"cost": 36000,
+				"popularity": 16,
+				"price": 1000,
+				"scenery": 4,
+				"maintenance": 1500,
+				"alias": "温泉（女）",
+				"compat": "年轻男性 0、年轻女性 2、中年男性 0、中年女性 2、老年男性 0、老年女性 2、团体 2"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 28 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-22",
+			"names": {
+				"zh-Hans": "大浴场（男）",
+				"ja": "大浴場(男湯)",
+				"zh-Hant": "大澡堂（男性）",
+				"en": "Large Bath (M)"
+			},
+			"otherNames": [
+				{
+					"name": "大浴场（男汤）",
+					"note": "原译名"
+				}
+			],
+			"category": "设施",
+			"stats": {
+				"cost": 75000,
+				"popularity": 24,
+				"price": 2000,
+				"scenery": 4,
+				"maintenance": 5000,
+				"alias": "大浴场（男）",
+				"compat": "年轻男性 2、年轻女性 0、中年男性 2、中年女性 0、老年男性 2、老年女性 0、团体 0"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 29 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-23",
+			"names": {
+				"zh-Hans": "大浴场（女）",
+				"ja": "大浴場(女湯)",
+				"zh-Hant": "大澡堂（女性）",
+				"en": "Large Bath (W)"
+			},
+			"otherNames": [
+				{
+					"name": "大浴场（女汤）",
+					"note": "原译名"
+				}
+			],
+			"category": "设施",
+			"stats": {
+				"cost": 75000,
+				"popularity": 24,
+				"price": 2000,
+				"scenery": 4,
+				"maintenance": 5000,
+				"alias": "大浴场（女）",
+				"compat": "年轻男性 0、年轻女性 2、中年男性 0、中年女性 2、老年男性 0、老年女性 2、团体 0"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 30 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-24",
+			"names": {
+				"zh-Hans": "前台",
+				"ja": "受付玄関",
+				"zh-Hant": "接客玄關",
+				"en": "Reception"
+			},
+			"otherNames": [
+				{
+					"name": "接待大厅",
+					"note": "原译名"
+				}
+			],
+			"category": "设施",
+			"stats": {
+				"cost": 50000,
+				"maintenance": 2000,
+				"alias": "前台"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 43 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-25",
+			"names": {
+				"zh-Hans": "食堂",
+				"zh-Hant": "食堂",
+				"ja": "食堂",
+				"en": "Restaurant"
+			},
+			"category": "店铺",
+			"stats": {
+				"cost": 30000,
+				"size": "1×1",
+				"popularity": 3,
+				"price": 1000,
+				"scenery": 3,
+				"maintenance": 1500,
+				"compat": "年轻男性 2、年轻女性 2、中年男性 2、中年女性 2、老年男性 2、老年女性 2、团体 2"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 17 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-26",
+			"names": {
+				"zh-Hans": "小卖部",
+				"ja": "売店",
+				"zh-Hant": "商店",
+				"en": "Souvenir Stnd"
+			},
+			"category": "店铺",
+			"stats": {
+				"cost": 35000,
+				"size": "1×2",
+				"popularity": 6,
+				"price": 1000,
+				"scenery": 3,
+				"maintenance": 2000,
+				"compat": "年轻男性 2、年轻女性 2、中年男性 2、中年女性 2、老年男性 2、老年女性 2、团体 3"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 18 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-27",
+			"names": {
+				"zh-Hans": "游戏室",
+				"ja": "ゲームコーナー",
+				"zh-Hant": "遊戲室",
+				"en": "Arcade"
+			},
+			"otherNames": [
+				{
+					"name": "游戏角",
+					"note": "原译名"
+				}
+			],
+			"category": "店铺",
+			"stats": {
+				"cost": 32000,
+				"size": "1×1",
+				"popularity": 22,
+				"price": 2200,
+				"scenery": 2,
+				"maintenance": 1500,
+				"alias": "游戏室",
+				"compat": "年轻男性 6、年轻女性 6、中年男性 1、中年女性 1、老年男性 0、老年女性 0、团体 6"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 19 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-28",
+			"names": {
+				"zh-Hans": "读书室",
+				"ja": "読書室",
+				"zh-Hant": "讀書室",
+				"en": "Reading Room"
+			},
+			"otherNames": [
+				{
+					"name": "阅览室",
+					"note": "原译名"
+				}
+			],
+			"category": "店铺",
+			"stats": {
+				"cost": 34000,
+				"size": "1×1",
+				"popularity": 32,
+				"price": 600,
+				"scenery": 4,
+				"maintenance": 1250,
+				"alias": "读书室",
+				"compat": "年轻男性 2、年轻女性 2、中年男性 2、中年女性 2、老年男性 2、老年女性 2、团体 1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 20 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-29",
+			"names": {
+				"zh-Hans": "游艺机",
+				"ja": "パチンコ台",
+				"zh-Hant": "彈珠台",
+				"en": "Pachinko Mchn"
+			},
+			"otherNames": [
+				{
+					"name": "弹珠机",
+					"note": "原译名"
+				}
+			],
+			"category": "店铺",
+			"stats": {
+				"cost": 22000,
+				"size": "1×1",
+				"popularity": 4,
+				"price": 2800,
+				"scenery": 1,
+				"maintenance": 2000,
+				"alias": "游艺机",
+				"compat": "年轻男性 6、年轻女性 2、中年男性 6、中年女性 4、老年男性 4、老年女性 2、团体 0"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 21 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-30",
+			"names": {
+				"zh-Hans": "美容房",
+				"zh-Hant": "美容室",
+				"ja": "エステルーム",
+				"en": "Salon"
+			},
+			"category": "店铺",
+			"stats": {
+				"cost": 42000,
+				"size": "1×1",
+				"popularity": 24,
+				"price": 2400,
+				"scenery": 3,
+				"maintenance": 2000,
+				"alias": "美容房",
+				"compat": "年轻男性 0、年轻女性 6、中年男性 0、中年女性 6、老年男性 0、老年女性 2、团体 2"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 22 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-31",
+			"names": {
+				"zh-Hans": "歌厅",
+				"zh-Hant": "卡拉OK室",
+				"ja": "カラオケルーム",
+				"en": "Karaoke Room"
+			},
+			"category": "店铺",
+			"stats": {
+				"cost": 38000,
+				"size": "1×1",
+				"popularity": 30,
+				"price": 1800,
+				"scenery": 2,
+				"maintenance": 1500,
+				"alias": "歌厅",
+				"compat": "年轻男性 4、年轻女性 4、中年男性 4、中年女性 4、老年男性 2、老年女性 2、团体 6"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 23 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-32",
+			"names": {
+				"zh-Hans": "咖啡厅",
+				"zh-Hant": "酒吧",
+				"ja": "バー",
+				"en": "Cafe"
+			},
+			"category": "店铺",
+			"stats": {
+				"cost": 48000,
+				"size": "1×1",
+				"popularity": 20,
+				"price": 2800,
+				"scenery": 4,
+				"maintenance": 2500,
+				"alias": "咖啡厅",
+				"compat": "年轻男性 6、年轻女性 6、中年男性 6、中年女性 6、老年男性 1、老年女性 1、团体 0"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 24 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-33",
+			"names": {
+				"zh-Hans": "占卜屋",
+				"ja": "占い部屋",
+				"zh-Hant": "算命屋",
+				"en": "Fortuneteller"
+			},
+			"otherNames": [
+				{
+					"name": "占卜室",
+					"note": "原译名"
+				}
+			],
+			"category": "店铺",
+			"stats": {
+				"cost": 0,
+				"size": "1×1",
+				"popularity": 32,
+				"price": 1400,
+				"scenery": 3,
+				"maintenance": 2500,
+				"alias": "占卜屋",
+				"compat": "年轻男性 2、年轻女性 6、中年男性 2、中年女性 4、老年男性 2、老年女性 2、团体 4"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 25 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-34",
+			"names": {
+				"zh-Hans": "乒乓球台",
+				"ja": "卓球台",
+				"zh-Hant": "桌球桌",
+				"en": "Ping Pong Tbl"
+			},
+			"otherNames": [
+				{
+					"name": "乒乓球桌",
+					"note": "原译名"
+				}
+			],
+			"category": "店铺",
+			"stats": {
+				"cost": 50000,
+				"size": "2×1",
+				"popularity": 30,
+				"price": 3000,
+				"scenery": 3,
+				"maintenance": 2500,
+				"alias": "乒乓球台",
+				"compat": "年轻男性 0、年轻女性 0、中年男性 0、中年女性 0、老年男性 0、老年女性 0、团体 6"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 26 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-35",
+			"names": {
+				"zh-Hans": "自动取款机",
+				"zh-Hant": "提款機",
+				"ja": "ATM",
+				"en": "ATM"
+			},
+			"category": "设施",
+			"stats": {
+				"cost": 0,
+				"size": "1×1",
+				"maintenance": 2000
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 31 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		}
+	]
+}

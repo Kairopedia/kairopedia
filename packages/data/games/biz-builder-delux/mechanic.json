@@ -1,0 +1,881 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "biz-builder-delux",
+	"type": "mechanic",
+	"label": "店铺形态、营业时间、经营与继承",
+	"columns": {
+		"checkout": {
+			"label": "顾客结账方式"
+		},
+		"customers": {
+			"label": "顾客人数（推测）",
+			"suffix": "%"
+		},
+		"cost": {
+			"label": "开店费用（推测）",
+			"suffix": "G"
+		},
+		"product": {
+			"label": "初始商品（推测）"
+		},
+		"material": {
+			"label": "初始材料（推测）"
+		},
+		"gift": {
+			"label": "礼物概率（推测）",
+			"suffix": "%"
+		},
+		"trash": {
+			"label": "垃圾发生率（推测）",
+			"suffix": "%"
+		},
+		"spending": {
+			"label": "消费率（推测）",
+			"suffix": "%"
+		},
+		"hours": {
+			"label": "营业时数"
+		},
+		"carry": {
+			"label": "继承规则"
+		},
+		"operation": {
+			"label": "经营规则"
+		}
+	},
+	"items": [
+		{
+			"id": "mechanic-1",
+			"names": {
+				"zh-Hans": "基本商店",
+				"zh-Hant": "基本商店",
+				"ja": "基本ショップ",
+				"en": "Basic Store"
+			},
+			"stats": {
+				"checkout": "在收银台结账",
+				"customers": 100,
+				"cost": 1000,
+				"product": "小菜",
+				"material": "游戏软件",
+				"gift": 20,
+				"trash": 50,
+				"spending": 100
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/storeFormData.txt 第 1 行（编号 0）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "mechanic-2",
+			"names": {
+				"zh-Hans": "游戏商店",
+				"zh-Hant": "遊戲商店"
+			},
+			"stats": {
+				"checkout": "在收银台结账",
+				"customers": 80,
+				"cost": 0,
+				"product": "小菜",
+				"material": "游戏软件",
+				"gift": 15,
+				"trash": 25,
+				"spending": 45
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/storeFormData.txt 第 2 行（编号 1）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "mechanic-3",
+			"names": {
+				"zh-Hans": "汉堡店",
+				"zh-Hant": "漢堡店"
+			},
+			"stats": {
+				"checkout": "在收银台结账",
+				"customers": 120,
+				"cost": 0,
+				"product": "吐司",
+				"material": "食材",
+				"gift": 35,
+				"trash": 40,
+				"spending": 120
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/storeFormData.txt 第 3 行（编号 2）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "mechanic-4",
+			"names": {
+				"zh-Hans": "服饰店",
+				"zh-Hant": "服飾店"
+			},
+			"stats": {
+				"checkout": "在收银台结账",
+				"customers": 85,
+				"cost": 0,
+				"product": "小菜",
+				"material": "服饰",
+				"gift": 10,
+				"trash": 35,
+				"spending": 30
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/storeFormData.txt 第 4 行（编号 3）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "mechanic-5",
+			"names": {
+				"zh-Hans": "书店",
+				"zh-Hant": "書店"
+			},
+			"stats": {
+				"checkout": "在收银台结账",
+				"customers": 90,
+				"cost": 100000,
+				"product": "小菜",
+				"material": "杂志",
+				"gift": 10,
+				"trash": 80,
+				"spending": 50
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/storeFormData.txt 第 5 行（编号 4）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "mechanic-6",
+			"names": {
+				"zh-Hans": "中餐馆",
+				"zh-Hant": "中華料理店"
+			},
+			"stats": {
+				"checkout": "在收银台结账",
+				"customers": 125,
+				"cost": 100000,
+				"product": "小菜",
+				"material": "食材",
+				"gift": 35,
+				"trash": 65,
+				"spending": 100
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/storeFormData.txt 第 6 行（编号 5）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "mechanic-7",
+			"names": {
+				"zh-Hans": "面包店",
+				"zh-Hant": "麵包店"
+			},
+			"stats": {
+				"checkout": "在收银台结账",
+				"customers": 100,
+				"cost": 100000,
+				"product": "小菜",
+				"material": "食材",
+				"gift": 18,
+				"trash": 45,
+				"spending": 100
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/storeFormData.txt 第 7 行（编号 6）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "mechanic-8",
+			"names": {
+				"zh-Hans": "露天摊贩",
+				"zh-Hant": "路邊攤",
+				"ja": "出店屋台",
+				"en": "Street Stands"
+			},
+			"stats": {
+				"checkout": "无收银台",
+				"customers": 130,
+				"cost": 1000000,
+				"product": "小菜",
+				"material": "食材",
+				"gift": 8,
+				"trash": 300,
+				"spending": 130
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/storeFormData.txt 第 8 行（编号 7）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "mechanic-9",
+			"names": {
+				"zh-Hans": "博物馆",
+				"zh-Hant": "博物館"
+			},
+			"stats": {
+				"checkout": "预付门票入场费",
+				"customers": 120,
+				"cost": 1000000,
+				"product": "小菜",
+				"material": "土产品",
+				"gift": 20,
+				"trash": 200,
+				"spending": 90
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/storeFormData.txt 第 9 行（编号 8）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "mechanic-h0",
+			"names": {
+				"zh-Hans": "3:00-19:00"
+			},
+			"category": "营业时间",
+			"stats": {
+				"hours": 16
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/openingHours.txt 第 1 行（编号 0）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "mechanic-h1",
+			"names": {
+				"zh-Hans": "3:00-20:00"
+			},
+			"category": "营业时间",
+			"stats": {
+				"hours": 17
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/openingHours.txt 第 2 行（编号 1）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "mechanic-h2",
+			"names": {
+				"zh-Hans": "3:00-21:00"
+			},
+			"category": "营业时间",
+			"stats": {
+				"hours": 18
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/openingHours.txt 第 3 行（编号 2）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "mechanic-h3",
+			"names": {
+				"zh-Hans": "3:00-22:00"
+			},
+			"category": "营业时间",
+			"stats": {
+				"hours": 19
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/openingHours.txt 第 4 行（编号 3）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "mechanic-h4",
+			"names": {
+				"zh-Hans": "3:00-23:00"
+			},
+			"category": "营业时间",
+			"stats": {
+				"hours": 20
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/openingHours.txt 第 5 行（编号 4）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "mechanic-h5",
+			"names": {
+				"zh-Hans": "4:00-19:00"
+			},
+			"category": "营业时间",
+			"stats": {
+				"hours": 15
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/openingHours.txt 第 6 行（编号 5）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "mechanic-h6",
+			"names": {
+				"zh-Hans": "4:00-20:00"
+			},
+			"category": "营业时间",
+			"stats": {
+				"hours": 16
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/openingHours.txt 第 7 行（编号 6）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "mechanic-h7",
+			"names": {
+				"zh-Hans": "4:00-21:00"
+			},
+			"category": "营业时间",
+			"stats": {
+				"hours": 17
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/openingHours.txt 第 8 行（编号 7）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "mechanic-h8",
+			"names": {
+				"zh-Hans": "4:00-22:00"
+			},
+			"category": "营业时间",
+			"stats": {
+				"hours": 18
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/openingHours.txt 第 9 行（编号 8）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "mechanic-h9",
+			"names": {
+				"zh-Hans": "4:00-23:00"
+			},
+			"category": "营业时间",
+			"stats": {
+				"hours": 19
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/openingHours.txt 第 10 行（编号 9）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "mechanic-h10",
+			"names": {
+				"zh-Hans": "5:00-19:00"
+			},
+			"category": "营业时间",
+			"stats": {
+				"hours": 14
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/openingHours.txt 第 11 行（编号 10）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "mechanic-h11",
+			"names": {
+				"zh-Hans": "5:00-20:00"
+			},
+			"category": "营业时间",
+			"stats": {
+				"hours": 15
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/openingHours.txt 第 12 行（编号 11）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "mechanic-h12",
+			"names": {
+				"zh-Hans": "5:00-21:00"
+			},
+			"category": "营业时间",
+			"stats": {
+				"hours": 16
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/openingHours.txt 第 13 行（编号 12）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "mechanic-h13",
+			"names": {
+				"zh-Hans": "5:00-22:00"
+			},
+			"category": "营业时间",
+			"stats": {
+				"hours": 17
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/openingHours.txt 第 14 行（编号 13）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "mechanic-h14",
+			"names": {
+				"zh-Hans": "5:00-23:00"
+			},
+			"category": "营业时间",
+			"stats": {
+				"hours": 18
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/openingHours.txt 第 15 行（编号 14）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "mechanic-h15",
+			"names": {
+				"zh-Hans": "6:00-19:00"
+			},
+			"category": "营业时间",
+			"stats": {
+				"hours": 13
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/openingHours.txt 第 16 行（编号 15）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "mechanic-h16",
+			"names": {
+				"zh-Hans": "6:00-20:00"
+			},
+			"category": "营业时间",
+			"stats": {
+				"hours": 14
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/openingHours.txt 第 17 行（编号 16）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "mechanic-h17",
+			"names": {
+				"zh-Hans": "6:00-21:00"
+			},
+			"category": "营业时间",
+			"stats": {
+				"hours": 15
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/openingHours.txt 第 18 行（编号 17）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "mechanic-h18",
+			"names": {
+				"zh-Hans": "6:00-22:00"
+			},
+			"category": "营业时间",
+			"stats": {
+				"hours": 16
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/openingHours.txt 第 19 行（编号 18）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "mechanic-h19",
+			"names": {
+				"zh-Hans": "6:00-23:00"
+			},
+			"category": "营业时间",
+			"stats": {
+				"hours": 17
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/openingHours.txt 第 20 行（编号 19）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "mechanic-h20",
+			"names": {
+				"zh-Hans": "7:00-19:00"
+			},
+			"category": "营业时间",
+			"stats": {
+				"hours": 12
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/openingHours.txt 第 21 行（编号 20）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "mechanic-h21",
+			"names": {
+				"zh-Hans": "7:00-20:00"
+			},
+			"category": "营业时间",
+			"stats": {
+				"hours": 13
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/openingHours.txt 第 22 行（编号 21）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "mechanic-h22",
+			"names": {
+				"zh-Hans": "7:00-21:00"
+			},
+			"category": "营业时间",
+			"stats": {
+				"hours": 14
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/openingHours.txt 第 23 行（编号 22）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "mechanic-h23",
+			"names": {
+				"zh-Hans": "7:00-22:00"
+			},
+			"category": "营业时间",
+			"stats": {
+				"hours": 15
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/openingHours.txt 第 24 行（编号 23）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "mechanic-h24",
+			"names": {
+				"zh-Hans": "7:00-23:00"
+			},
+			"category": "营业时间",
+			"stats": {
+				"hours": 16
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/openingHours.txt 第 25 行（编号 24）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "mechanic-h25",
+			"names": {
+				"zh-Hans": "8:00-19:00"
+			},
+			"category": "营业时间",
+			"stats": {
+				"hours": 11
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/openingHours.txt 第 26 行（编号 25）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "mechanic-h26",
+			"names": {
+				"zh-Hans": "8:00-20:00"
+			},
+			"category": "营业时间",
+			"stats": {
+				"hours": 12
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/openingHours.txt 第 27 行（编号 26）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "mechanic-h27",
+			"names": {
+				"zh-Hans": "8:00-21:00"
+			},
+			"category": "营业时间",
+			"stats": {
+				"hours": 13
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/openingHours.txt 第 28 行（编号 27）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "mechanic-h28",
+			"names": {
+				"zh-Hans": "8:00-22:00"
+			},
+			"category": "营业时间",
+			"stats": {
+				"hours": 14
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/openingHours.txt 第 29 行（编号 28）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "mechanic-h29",
+			"names": {
+				"zh-Hans": "8:00-23:00"
+			},
+			"category": "营业时间",
+			"stats": {
+				"hours": 15
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/openingHours.txt 第 30 行（编号 29）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "mechanic-h30",
+			"names": {
+				"zh-Hans": "9:00-19:00"
+			},
+			"category": "营业时间",
+			"stats": {
+				"hours": 10
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/openingHours.txt 第 31 行（编号 30）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "mechanic-h31",
+			"names": {
+				"zh-Hans": "9:00-20:00"
+			},
+			"category": "营业时间",
+			"stats": {
+				"hours": 11
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/openingHours.txt 第 32 行（编号 31）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "mechanic-h32",
+			"names": {
+				"zh-Hans": "9:00-21:00"
+			},
+			"category": "营业时间",
+			"stats": {
+				"hours": 12
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/openingHours.txt 第 33 行（编号 32）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "mechanic-h33",
+			"names": {
+				"zh-Hans": "9:00-22:00"
+			},
+			"category": "营业时间",
+			"stats": {
+				"hours": 13
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/openingHours.txt 第 34 行（编号 33）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "mechanic-h34",
+			"names": {
+				"zh-Hans": "9:00-23:00"
+			},
+			"category": "营业时间",
+			"stats": {
+				"hours": 14
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/openingHours.txt 第 35 行（编号 34）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "mechanic-h35",
+			"names": {
+				"zh-Hans": "10:00-19:00"
+			},
+			"category": "营业时间",
+			"stats": {
+				"hours": 9
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/openingHours.txt 第 36 行（编号 35）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "mechanic-h36",
+			"names": {
+				"zh-Hans": "10:00-20:00"
+			},
+			"category": "营业时间",
+			"stats": {
+				"hours": 10
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/openingHours.txt 第 37 行（编号 36）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "mechanic-h37",
+			"names": {
+				"zh-Hans": "10:00-21:00"
+			},
+			"category": "营业时间",
+			"stats": {
+				"hours": 11
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/openingHours.txt 第 38 行（编号 37）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "mechanic-h38",
+			"names": {
+				"zh-Hans": "10:00-22:00"
+			},
+			"category": "营业时间",
+			"stats": {
+				"hours": 12
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/openingHours.txt 第 39 行（编号 38）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "mechanic-h39",
+			"names": {
+				"zh-Hans": "10:00-23:00"
+			},
+			"category": "营业时间",
+			"stats": {
+				"hours": 13
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/openingHours.txt 第 40 行（编号 39）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "mechanic-h40",
+			"names": {
+				"zh-Hans": "0:00-24:00"
+			},
+			"category": "营业时间",
+			"stats": {
+				"hours": 24
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/openingHours.txt 第 41 行（编号 40）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "mechanic-co1",
+			"names": {
+				"zh-Hans": "设施与营业时间",
+				"zh-Hant": "設施與營業時間"
+			},
+			"category": "多周目继承",
+			"stats": {
+				"carry": "继承设施的解锁状态、等级和营业时间。设施经验值归零，数量为 1。"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/townshop/02#ub27f506"
+		},
+		{
+			"id": "mechanic-co2",
+			"names": {
+				"zh-Hans": "商品与研究配方",
+				"zh-Hant": "商品與研究配方"
+			},
+			"category": "多周目继承",
+			"stats": {
+				"carry": "继承商品的发现状态、等级和研究图鉴内容。商品经验值归零。"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/townshop/02#ub27f506"
+		},
+		{
+			"id": "mechanic-co3",
+			"names": {
+				"zh-Hans": "员工与主角店长",
+				"zh-Hant": "員工與主角店長"
+			},
+			"category": "多周目继承",
+			"stats": {
+				"carry": "初始店长和已雇用的店长保留等级、经验值和能力。普通店员不继承。"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/townshop/02#ub27f506"
+		},
+		{
+			"id": "mechanic-co4",
+			"names": {
+				"zh-Hans": "硬币与道具",
+				"zh-Hant": "硬幣與道具"
+			},
+			"category": "多周目继承",
+			"stats": {
+				"carry": "保留硬币数、经营用品、装备和强化道具的数量，以及装备等级。"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/townshop/02#ub27f506"
+		},
+		{
+			"id": "mechanic-carry-save",
+			"names": {
+				"zh-Hans": "继承数据生成与存档位",
+				"ja": "引き継ぎデータの作成とスロット",
+				"en": "Replay data timing & slots",
+				"zh-Hant": "繼承資料建立與存檔位"
+			},
+			"category": "多周目继承",
+			"stats": {
+				"carry": "每年年末生成继承数据，开始新游戏时可从两个继承存档位中选择。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/text.txt 第 672 行 ； https://wikiwiki.jp/kairoparknew/townshop/02#ub27f506",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "mechanic-carry-reset",
+			"names": {
+				"zh-Hans": "重置内容",
+				"ja": "リセットされる項目",
+				"en": "What resets",
+				"zh-Hant": "重置內容"
+			},
+			"category": "多周目继承",
+			"stats": {
+				"carry": "商品和设施的经验值归零。普通店员不继承，未卸下的装备也会消失。"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/townshop/02#ub27f506"
+		},
+		{
+			"id": "reputation-gains",
+			"names": {
+				"zh-Hans": "声誉增长",
+				"ja": "評判"
+			},
+			"category": "店铺经营",
+			"stats": {
+				"operation": "顾客每升1级，声誉增加3点。完成经营指南中的目标也能提高声誉。"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/townshop/01#w39c469d"
+		},
+		{
+			"id": "delegated-store",
+			"names": {
+				"zh-Hans": "自动店铺",
+				"zh-Hant": "自動商店",
+				"ja": "おまかせ店舗"
+			},
+			"otherNames": [
+				{
+					"name": "放手经营",
+					"note": "原译名"
+				}
+			],
+			"category": "店铺经营",
+			"stats": {
+				"operation": "在店铺详情里选择设为自动店铺，指定一名店长留任。其余店员和设备归还，委托店的收入在年末结算，销售额逐渐下降。"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/townshop/01#w39c469d"
+		}
+	]
+}

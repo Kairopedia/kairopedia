@@ -1,0 +1,3230 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "wild-park-manager",
+	"type": "customer",
+	"label": "游客偏好与来园条件",
+	"columns": {
+		"job": {
+			"label": "职业"
+		},
+		"age": {
+			"label": "年龄层"
+		},
+		"sex": {
+			"label": "性别"
+		},
+		"facility": {
+			"label": "喜欢的设施"
+		},
+		"level": {
+			"label": "吸引所需设施等级"
+		},
+		"animal": {
+			"label": "喜欢的动物"
+		},
+		"speed": {
+			"label": "速度"
+		},
+		"skills": {
+			"label": "能力（技能名估算）"
+		},
+		"rewards": {
+			"label": "等级奖励（估算）"
+		},
+		"fund": {
+			"label": "投资费用"
+		},
+		"requires": {
+			"label": "投资出现条件"
+		},
+		"arrival": {
+			"label": "团体到来时间"
+		},
+		"progress": {
+			"label": "等级关联的研究、投资与动物"
+		}
+	},
+	"items": [
+		{
+			"id": "customer-h1",
+			"names": {
+				"zh-Hans": "花无田",
+				"zh-Hant": "花無田",
+				"ja": "花畑太郎",
+				"en": "Richie McSlack"
+			},
+			"category": "青年",
+			"description": {
+				"zh-Hans": "翘班来逛公园"
+			},
+			"stats": {
+				"job": "职员",
+				"age": "青年",
+				"sex": "男",
+				"facility": "长椅",
+				"level": 1,
+				"animal": "狗",
+				"speed": 9,
+				"skills": "运动 63 · 智力 79 · 感觉 66 · 感性 25",
+				"rewards": "游客等级 1 金钱 · 游客等级 7 剧情事件 · 游客等级 14 金钱",
+				"arrival": "下班后职员 17:00",
+				"progress": "Lv.7 投资：骑马体验"
+			},
+			"unlock": {
+				"zh-Hans": "剧情事件：首次放置了一个设施；随团体一同到来：下班后职员"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 1 行（编号 1）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "customer-h2",
+			"names": {
+				"zh-Hans": "学霸李",
+				"zh-Hant": "學霸李",
+				"ja": "勤勉シロウ",
+				"en": "Stu Dent"
+			},
+			"category": "青年",
+			"description": {
+				"zh-Hans": "当下最火的就是睡眠中学习"
+			},
+			"stats": {
+				"job": "中学生",
+				"age": "青年",
+				"sex": "男",
+				"facility": "垃圾箱",
+				"level": 1,
+				"animal": "兔子",
+				"speed": 10,
+				"skills": "运动 53 · 智力 5 · 感觉 46 · 感性 74",
+				"rewards": "游客等级 1 剧情事件 · 游客等级 7 金钱 · 游客等级 14 金钱",
+				"arrival": "附近的人 11:00"
+			},
+			"unlock": {
+				"zh-Hans": "随团体一同到来：附近的人"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 2 行（编号 2）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "customer-h3",
+			"names": {
+				"zh-Hans": "山海台",
+				"zh-Hant": "山海台",
+				"ja": "のり山弁三",
+				"en": "Mr. Munchester"
+			},
+			"category": "青年",
+			"description": {
+				"zh-Hans": "随身携带海苔便当"
+			},
+			"stats": {
+				"job": "高中生",
+				"age": "青年",
+				"sex": "男",
+				"facility": "看板",
+				"level": 1,
+				"animal": "猫",
+				"speed": 10,
+				"skills": "运动 9 · 智力 32 · 感觉 17 · 感性 11",
+				"rewards": "游客等级 1 金钱 · 游客等级 7 剧情事件 · 游客等级 14 金钱",
+				"progress": "Lv.7 投资：搞笑直播"
+			},
+			"unlock": {
+				"zh-Hans": "剧情事件：公园内的兔子：至少1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 3 行（编号 3）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "customer-h4",
+			"names": {
+				"zh-Hans": "原大雄",
+				"zh-Hant": "原大雄",
+				"ja": "菅原フガ雄",
+				"en": "Ernest Walker"
+			},
+			"category": "老年",
+			"description": {
+				"zh-Hans": "最喜欢在大自然中散步"
+			},
+			"stats": {
+				"job": "退休老人",
+				"age": "老年",
+				"sex": "男",
+				"facility": "废轮胎",
+				"level": 1,
+				"animal": "松鼠",
+				"speed": 7,
+				"skills": "运动 57 · 智力 78 · 感觉 24 · 感性 16",
+				"rewards": "游客等级 1 剧情事件 · 游客等级 7 剧情事件 · 游客等级 14 金钱",
+				"arrival": "早起的老人 8:00",
+				"progress": "Lv.1 研究：春季游乐设备组；Lv.7 动物：腊肠犬"
+			},
+			"unlock": {
+				"zh-Hans": "剧情事件：公园内的黑鸭：至少1；随团体一同到来：早起的老人"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 4 行（编号 4）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "customer-h5",
+			"names": {
+				"zh-Hans": "吉基德",
+				"zh-Hant": "吉吉德",
+				"ja": "木戸キッド",
+				"en": "Des Guise"
+			},
+			"category": "儿童",
+			"description": {
+				"zh-Hans": "戴上帽子后就会性格大变"
+			},
+			"stats": {
+				"job": "小学生",
+				"age": "儿童",
+				"sex": "男",
+				"facility": "熊猫号（编号75）",
+				"level": 2,
+				"animal": "狗",
+				"speed": 10,
+				"skills": "运动 38 · 智力 61 · 感觉 14 · 感性 67",
+				"rewards": "游客等级 1 金钱 · 游客等级 7 剧情事件 · 游客等级 14 金钱",
+				"fund": 11420,
+				"requires": "日期：4月, 15:00",
+				"progress": "Lv.7 投资：儿童科学发表会"
+			},
+			"unlock": {
+				"zh-Hans": "投资：清扫活动"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 5 行（编号 5）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "customer-h33",
+			"names": {
+				"zh-Hans": "小华",
+				"zh-Hant": "小華",
+				"ja": "野島ずん助",
+				"en": "Maddi Slyder"
+			},
+			"category": "儿童",
+			"description": {
+				"zh-Hans": "最喜欢滑滑梯"
+			},
+			"stats": {
+				"job": "幼儿园",
+				"age": "儿童",
+				"sex": "男",
+				"facility": "呼啦圈",
+				"level": 4,
+				"animal": "兔子",
+				"speed": 10,
+				"skills": "运动 32 · 智力 23 · 感觉 27 · 感性 44",
+				"rewards": "游客等级 1 金钱 · 游客等级 7 金钱 · 游客等级 14 金钱",
+				"arrival": "郊游的幼儿园 10:00"
+			},
+			"unlock": {
+				"zh-Hans": "剧情事件：事件1201已经发生；随团体一同到来：郊游的幼儿园"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 6 行（编号 33）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "customer-h21",
+			"names": {
+				"zh-Hans": "阿山",
+				"zh-Hant": "阿山",
+				"ja": "トリッキー鳥山",
+				"en": "Dan Quick"
+			},
+			"category": "青年",
+			"description": {
+				"zh-Hans": "潜水速度惊人"
+			},
+			"stats": {
+				"job": "白领",
+				"age": "青年",
+				"sex": "男",
+				"facility": "公共厕所",
+				"level": 6,
+				"animal": "猫",
+				"speed": 8,
+				"skills": "运动 49 · 智力 54 · 感觉 15 · 感性 7",
+				"rewards": "游客等级 1 金钱 · 游客等级 7 金钱 · 游客等级 14 金钱",
+				"arrival": "下班后职员 17:00"
+			},
+			"unlock": {
+				"zh-Hans": "剧情事件：单个区域的最高自然值为至少100；随团体一同到来：下班后职员"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 7 行（编号 21）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "customer-h23",
+			"names": {
+				"zh-Hans": "孙宝爷",
+				"zh-Hant": "孫寶爺",
+				"ja": "孫台すき太",
+				"en": "Ole Mann"
+			},
+			"category": "老年",
+			"description": {
+				"zh-Hans": "脑子里只有孙子"
+			},
+			"stats": {
+				"job": "最爱孙子",
+				"age": "老年",
+				"sex": "男",
+				"facility": "长椅",
+				"level": 7,
+				"animal": "松鼠",
+				"speed": 7,
+				"skills": "运动 58 · 智力 38 · 感觉 34 · 感性 65",
+				"rewards": "游客等级 1 金钱 · 游客等级 7 剧情事件 · 游客等级 14 金钱",
+				"fund": 42150,
+				"requires": "游客花无田达到Lv. 7",
+				"progress": "Lv.7 投资：街头演唱会"
+			},
+			"unlock": {
+				"zh-Hans": "投资：骑马体验"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 8 行（编号 23）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "customer-h20",
+			"names": {
+				"zh-Hans": "鱼得缸",
+				"zh-Hant": "魚得缸",
+				"ja": "腹巻チャブ雄",
+				"en": "Olaf Punner"
+			},
+			"category": "青年",
+			"description": {
+				"zh-Hans": "捧哏逗哏一人全包"
+			},
+			"stats": {
+				"job": "新手艺人",
+				"age": "青年",
+				"sex": "男",
+				"facility": "啊哦号",
+				"level": 10,
+				"animal": "猪",
+				"speed": 10,
+				"skills": "运动 27 · 智力 44 · 感觉 53 · 感性 22",
+				"rewards": "游客等级 1 金钱 · 游客等级 7 金钱 · 游客等级 14 金钱",
+				"fund": 52240,
+				"requires": "游客山海台达到Lv. 7",
+				"arrival": "附近的人 11:00"
+			},
+			"unlock": {
+				"zh-Hans": "投资：搞笑直播；随团体一同到来：附近的人"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 9 行（编号 20）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "customer-h35",
+			"names": {
+				"zh-Hans": "梅大吾",
+				"zh-Hant": "梅大吾",
+				"ja": "竹原うめお",
+				"en": "Will Beechoo"
+			},
+			"category": "儿童",
+			"description": {
+				"zh-Hans": "路霸II的高级玩家"
+			},
+			"stats": {
+				"job": "游戏玩家",
+				"age": "儿童",
+				"sex": "男",
+				"facility": "噗嗤号",
+				"level": 14,
+				"animal": "绵羊",
+				"speed": 10,
+				"skills": "运动 13 · 智力 26 · 感觉 5 · 感性 53",
+				"rewards": "游客等级 1 金钱 · 游客等级 7 剧情事件 · 游客等级 14 金钱",
+				"fund": 68540,
+				"requires": "游客吉基德达到Lv. 7",
+				"progress": "Lv.7 投资：宴会"
+			},
+			"unlock": {
+				"zh-Hans": "投资：儿童科学发表会"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 10 行（编号 35）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "customer-h17",
+			"names": {
+				"zh-Hans": "瑶笛",
+				"zh-Hant": "瑤笛",
+				"ja": "吉水うずき",
+				"en": "Max Talent"
+			},
+			"category": "青年",
+			"description": {
+				"zh-Hans": "可以边吹笛子边唱歌"
+			},
+			"stats": {
+				"job": "街边音乐家",
+				"age": "青年",
+				"sex": "男",
+				"facility": "圆木椅子",
+				"level": 17,
+				"animal": "牛",
+				"speed": 10,
+				"skills": "运动 27 · 智力 63 · 感觉 53 · 感性 69",
+				"rewards": "游客等级 1 金钱 · 游客等级 7 金钱 · 游客等级 14 金钱",
+				"fund": 116160,
+				"requires": "游客孙宝爷达到Lv. 7"
+			},
+			"unlock": {
+				"zh-Hans": "投资：街头演唱会"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 11 行（编号 17）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "customer-h11",
+			"names": {
+				"zh-Hans": "成大龙",
+				"zh-Hant": "成大龍",
+				"ja": "酒井よい造",
+				"en": "Ginnan Tonik"
+			},
+			"category": "中年",
+			"description": {
+				"zh-Hans": "据说正在修行醉拳"
+			},
+			"stats": {
+				"job": "爱酒的店主",
+				"age": "中年",
+				"sex": "男",
+				"facility": "红色长椅",
+				"level": 21,
+				"animal": "山羊",
+				"speed": 9,
+				"skills": "运动 36 · 智力 58 · 感觉 34 · 感性 68",
+				"rewards": "游客等级 1 金钱 · 游客等级 7 金钱 · 游客等级 14 剧情事件",
+				"fund": 147220,
+				"requires": "游客梅大吾达到Lv. 7",
+				"progress": "Lv.14 投资：超级捉迷藏"
+			},
+			"unlock": {
+				"zh-Hans": "投资：宴会"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 12 行（编号 11）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "customer-h38",
+			"names": {
+				"zh-Hans": "王追追",
+				"zh-Hant": "王追追",
+				"ja": "鬼瓦ごろう丸",
+				"en": "Randy Chaser"
+			},
+			"category": "儿童",
+			"description": {
+				"zh-Hans": "习惯追赶别人"
+			},
+			"stats": {
+				"job": "捉迷藏的鬼",
+				"age": "儿童",
+				"sex": "男",
+				"facility": "噶哦噶哦号",
+				"level": 26,
+				"animal": "白貂",
+				"speed": 12,
+				"skills": "运动 25 · 智力 56 · 感觉 45 · 感性 31",
+				"rewards": "游客等级 1 金钱 · 游客等级 7 金钱 · 游客等级 14 金钱",
+				"fund": 268800,
+				"requires": "游客成大龙达到Lv. 14"
+			},
+			"unlock": {
+				"zh-Hans": "投资：超级捉迷藏"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 13 行（编号 38）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "customer-h0",
+			"names": {
+				"zh-Hans": "刘跑跑",
+				"zh-Hant": "劉跑跑",
+				"ja": "小村川こうじ",
+				"en": "Buff Runner"
+			},
+			"category": "青年",
+			"description": {
+				"zh-Hans": "兴趣是慢跑的健康少年"
+			},
+			"stats": {
+				"job": "跑者",
+				"age": "青年",
+				"sex": "男",
+				"facility": "野鸟观察小屋",
+				"level": 1,
+				"animal": "刺猬",
+				"speed": 10,
+				"skills": "运动 22 · 智力 61 · 感觉 47 · 感性 20",
+				"rewards": "游客等级 1 剧情事件 · 游客等级 7 金钱 · 游客等级 14 金钱",
+				"fund": 6960,
+				"requires": "累计到访游客：至少330",
+				"arrival": "野性男儿 9:00",
+				"progress": "Lv.1 投资：老人门球赛"
+			},
+			"unlock": {
+				"zh-Hans": "投资：慢跑周；随团体一同到来：野性男儿"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 14 行（编号 0）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "customer-h6",
+			"names": {
+				"zh-Hans": "吉崎",
+				"zh-Hant": "吉崎",
+				"ja": "吉崎もつ三郎",
+				"en": "Mash Niblick"
+			},
+			"category": "老年",
+			"description": {
+				"zh-Hans": "真正的兴趣是高尔夫"
+			},
+			"stats": {
+				"job": "门球选手",
+				"age": "老年",
+				"sex": "男",
+				"facility": "长椅",
+				"level": 2,
+				"animal": "蛇",
+				"speed": 7,
+				"skills": "运动 71 · 智力 70 · 感觉 60 · 感性 5",
+				"rewards": "游客等级 1 金钱 · 游客等级 7 剧情事件 · 游客等级 14 金钱",
+				"fund": 10480,
+				"requires": "游客刘跑跑达到Lv. 1",
+				"progress": "Lv.7 投资：业余棒球"
+			},
+			"unlock": {
+				"zh-Hans": "投资：老人门球赛"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 15 行（编号 6）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "customer-h42",
+			"names": {
+				"zh-Hans": "马草原",
+				"zh-Hant": "馬草原",
+				"ja": "草原ゆたか",
+				"en": "Roger Dodger"
+			},
+			"category": "儿童",
+			"description": {
+				"zh-Hans": "擅长躲避死球"
+			},
+			"stats": {
+				"job": "棒球少年",
+				"age": "儿童",
+				"sex": "男",
+				"facility": "跑车号",
+				"level": 3,
+				"animal": "鹤",
+				"speed": 10,
+				"skills": "运动 15 · 智力 22 · 感觉 66 · 感性 17",
+				"rewards": "游客等级 1 金钱 · 游客等级 7 剧情事件 · 游客等级 14 剧情事件",
+				"fund": 23500,
+				"requires": "游客吉崎达到Lv. 7",
+				"progress": "Lv.7 投资：街舞对战；Lv.14 研究：棒球用设施"
+			},
+			"unlock": {
+				"zh-Hans": "投资：业余棒球"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 16 行（编号 42）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "customer-h8",
+			"names": {
+				"zh-Hans": "左左木",
+				"zh-Hant": "左左木",
+				"ja": "佐々木ともき",
+				"en": "Wally Waltz"
+			},
+			"category": "青年",
+			"description": {
+				"zh-Hans": "听到音乐就会跳舞"
+			},
+			"stats": {
+				"job": "舞者",
+				"age": "青年",
+				"sex": "男",
+				"facility": "看板",
+				"level": 4,
+				"animal": "水獭",
+				"speed": 10,
+				"skills": "运动 31 · 智力 35 · 感觉 26 · 感性 23",
+				"rewards": "游客等级 1 金钱 · 游客等级 7 剧情事件 · 游客等级 14 金钱",
+				"fund": 93200,
+				"requires": "游客马草原达到Lv. 7",
+				"progress": "Lv.7 投资：柔道部的晨练强化"
+			},
+			"unlock": {
+				"zh-Hans": "投资：街舞对战"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 17 行（编号 8）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "customer-h12",
+			"names": {
+				"zh-Hans": "龙五",
+				"zh-Hant": "龍五",
+				"ja": "ドラゴン武田",
+				"en": "Roary Armstrong"
+			},
+			"category": "青年",
+			"description": {
+				"zh-Hans": "正在喝高钙牛奶"
+			},
+			"stats": {
+				"job": "格斗家",
+				"age": "青年",
+				"sex": "男",
+				"facility": "废轮胎",
+				"level": 6,
+				"animal": "猩猩",
+				"speed": 11,
+				"skills": "运动 30 · 智力 51 · 感觉 72 · 感性 31",
+				"rewards": "游客等级 1 金钱 · 游客等级 7 剧情事件 · 游客等级 14 金钱",
+				"fund": 93200,
+				"requires": "游客左左木达到Lv. 7",
+				"progress": "Lv.7 投资：儿童足球赛"
+			},
+			"unlock": {
+				"zh-Hans": "投资：柔道部的晨练强化"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 18 行（编号 12）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "customer-h40",
+			"names": {
+				"zh-Hans": "太空翼",
+				"zh-Hant": "太空翼",
+				"ja": "大海原翼",
+				"en": "Miles Sorefoot"
+			},
+			"category": "儿童",
+			"description": {
+				"zh-Hans": "有一个最好的海归朋友叫朱俅"
+			},
+			"stats": {
+				"job": "足球少年",
+				"age": "儿童",
+				"sex": "男",
+				"facility": "喷射号",
+				"level": 7,
+				"animal": "鹦鹉",
+				"speed": 11,
+				"skills": "运动 13 · 智力 5 · 感觉 73 · 感性 70",
+				"rewards": "游客等级 1 金钱 · 游客等级 7 金钱 · 游客等级 14 金钱",
+				"fund": 42880,
+				"requires": "游客龙五达到Lv. 7",
+				"arrival": "游乐场儿童 12:00"
+			},
+			"unlock": {
+				"zh-Hans": "投资：儿童足球赛；随团体一同到来：游乐场儿童"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 19 行（编号 40）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "customer-h32",
+			"names": {
+				"zh-Hans": "约翰",
+				"zh-Hant": "約翰",
+				"ja": "印度院ジョン",
+				"en": "Tim Parks"
+			},
+			"category": "儿童",
+			"description": {
+				"zh-Hans": "在各地的公园探险"
+			},
+			"stats": {
+				"job": "冒险少年",
+				"age": "儿童",
+				"sex": "男",
+				"facility": "路灯",
+				"level": 11,
+				"animal": "水豚",
+				"speed": 10,
+				"skills": "运动 51 · 智力 66 · 感觉 14 · 感性 17",
+				"rewards": "游客等级 1 金钱 · 游客等级 7 剧情事件 · 游客等级 14 金钱",
+				"fund": 110070,
+				"requires": "公园内的洞窟：至少1",
+				"arrival": "游乐场儿童 12:00",
+				"progress": "Lv.7 投资：高尔夫体验会"
+			},
+			"unlock": {
+				"zh-Hans": "投资：角色扮演游戏；随团体一同到来：游乐场儿童"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 20 行（编号 32）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "customer-h26",
+			"names": {
+				"zh-Hans": "萨摩头",
+				"zh-Hant": "薩摩頭",
+				"ja": "薩摩カンプー",
+				"en": "Leo Groves"
+			},
+			"category": "老年",
+			"description": {
+				"zh-Hans": "事实上是天才的高尔夫球选手"
+			},
+			"stats": {
+				"job": "健康爷爷",
+				"age": "老年",
+				"sex": "男",
+				"facility": "公共厕所",
+				"level": 13,
+				"animal": "鹿",
+				"speed": 11,
+				"skills": "运动 29 · 智力 53 · 感觉 24 · 感性 23",
+				"rewards": "游客等级 1 金钱 · 游客等级 7 剧情事件 · 游客等级 14 剧情事件",
+				"fund": 140000,
+				"requires": "游客约翰达到Lv. 7",
+				"arrival": "早起的老人 8:00",
+				"progress": "Lv.7 投资：登山讲习；Lv.14 研究：门球用设施"
+			},
+			"unlock": {
+				"zh-Hans": "投资：高尔夫体验会；随团体一同到来：早起的老人"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 21 行（编号 26）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "customer-h18",
+			"names": {
+				"zh-Hans": "岳山",
+				"zh-Hant": "嶽山",
+				"ja": "山岳まさよし",
+				"en": "Tom Attoh"
+			},
+			"category": "中年",
+			"description": {
+				"zh-Hans": "健康的秘诀就是登山后喝点啤酒"
+			},
+			"stats": {
+				"job": "登山家",
+				"age": "中年",
+				"sex": "男",
+				"facility": "长椅",
+				"level": 16,
+				"animal": "熊",
+				"speed": 9,
+				"skills": "运动 47 · 智力 14 · 感觉 9 · 感性 57",
+				"rewards": "游客等级 1 金钱 · 游客等级 7 金钱 · 游客等级 14 金钱",
+				"fund": 253450,
+				"requires": "游客萨摩头达到Lv. 7",
+				"arrival": "野性团体 15:00"
+			},
+			"unlock": {
+				"zh-Hans": "投资：登山讲习；随团体一同到来：野性团体"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 22 行（编号 18）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "customer-h19",
+			"names": {
+				"zh-Hans": "施瓦猩格",
+				"zh-Hant": "施瓦猩格",
+				"ja": "ショワルツ・ヌッカー",
+				"en": "Waine Power"
+			},
+			"category": "中年",
+			"description": {
+				"zh-Hans": "蛋白质是我的原动力"
+			},
+			"stats": {
+				"job": "肌肉男",
+				"age": "中年",
+				"sex": "男",
+				"facility": "自动贩卖机",
+				"level": 19,
+				"animal": "长颈鹿",
+				"speed": 9,
+				"skills": "运动 54 · 智力 6 · 感觉 55 · 感性 63",
+				"rewards": "游客等级 1 金钱 · 游客等级 7 剧情事件 · 游客等级 14 金钱",
+				"fund": 313640,
+				"requires": "日期：15:00和公园内的湖：至少1和季节为夏",
+				"progress": "Lv.7 投资：马拉松大赛"
+			},
+			"unlock": {
+				"zh-Hans": "投资：邀请健身选手"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 23 行（编号 19）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "customer-h37",
+			"names": {
+				"zh-Hans": "快枪孙",
+				"zh-Hant": "快槍孫",
+				"ja": "早坂シェリフ",
+				"en": "Walter Sheriff"
+			},
+			"category": "儿童",
+			"description": {
+				"zh-Hans": "拥有最新型的水机关枪"
+			},
+			"stats": {
+				"job": "水枪手",
+				"age": "儿童",
+				"sex": "男",
+				"facility": "沙地",
+				"level": 48,
+				"animal": "企鹅",
+				"speed": 10,
+				"skills": "运动 70 · 智力 43 · 感觉 78 · 感性 15",
+				"rewards": "游客等级 1 剧情事件 · 游客等级 7 金钱 · 游客等级 14 金钱",
+				"fund": 372810,
+				"requires": "游客施瓦猩格达到Lv. 7",
+				"arrival": "游乐场儿童 12:00",
+				"progress": "Lv.1 投资：太极拳"
+			},
+			"unlock": {
+				"zh-Hans": "投资：马拉松大赛；随团体一同到来：游乐场儿童"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 24 行（编号 37）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "customer-h29",
+			"names": {
+				"zh-Hans": "回锅爷",
+				"zh-Hant": "回鍋爺",
+				"ja": "ホイコー老子",
+				"en": "Ness Fit"
+			},
+			"category": "老年",
+			"description": {
+				"zh-Hans": "最近喜欢上了广播体操"
+			},
+			"stats": {
+				"job": "太极拳老师",
+				"age": "老年",
+				"sex": "男",
+				"facility": "门球场",
+				"level": 27,
+				"animal": "章鱼星人",
+				"speed": 8,
+				"skills": "运动 20 · 智力 21 · 感觉 44 · 感性 56",
+				"rewards": "游客等级 1 金钱 · 游客等级 7 剧情事件 · 游客等级 14 金钱",
+				"fund": 453840,
+				"requires": "游客快枪孙达到Lv. 1",
+				"progress": "Lv.7 投资：亲子运动会"
+			},
+			"unlock": {
+				"zh-Hans": "投资：太极拳"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 25 行（编号 29）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "customer-h39",
+			"names": {
+				"zh-Hans": "疾如风",
+				"zh-Hant": "疾如風",
+				"ja": "疾風山はやて",
+				"en": "Sonny Goodkid"
+			},
+			"category": "儿童",
+			"description": {
+				"zh-Hans": "坚持绝对不在走廊上奔跑的原则"
+			},
+			"stats": {
+				"job": "暴走少年",
+				"age": "儿童",
+				"sex": "男",
+				"facility": "棒球场",
+				"level": 27,
+				"animal": "开罗犬",
+				"speed": 14,
+				"skills": "运动 17 · 智力 70 · 感觉 19 · 感性 11",
+				"rewards": "游客等级 1 金钱 · 游客等级 7 金钱 · 游客等级 14 金钱",
+				"fund": 448720,
+				"requires": "游客回锅爷达到Lv. 7"
+			},
+			"unlock": {
+				"zh-Hans": "投资：亲子运动会"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 26 行（编号 39）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "customer-h10",
+			"names": {
+				"zh-Hans": "山大富",
+				"zh-Hant": "山大富",
+				"ja": "富山やまと",
+				"en": "Clark Clerk"
+			},
+			"category": "青年",
+			"description": {
+				"zh-Hans": "不用演讲的时候都会来公园"
+			},
+			"stats": {
+				"job": "大学生",
+				"age": "青年",
+				"sex": "男",
+				"facility": "蓝色长椅",
+				"level": 1,
+				"animal": "腊肠犬",
+				"speed": 10,
+				"skills": "运动 80 · 智力 25 · 感觉 69 · 感性 13",
+				"rewards": "游客等级 1 剧情事件 · 游客等级 7 金钱 · 游客等级 14 金钱",
+				"fund": 12130,
+				"requires": "公园内的区域数：至少4",
+				"arrival": "附近的人 11:00",
+				"progress": "Lv.1 投资：举办观光旅游"
+			},
+			"unlock": {
+				"zh-Hans": "投资：协助大学的学园祭；随团体一同到来：附近的人"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 27 行（编号 10）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "customer-h14",
+			"names": {
+				"zh-Hans": "鲍伯包",
+				"zh-Hant": "鮑伯包",
+				"ja": "ボブ・ボム",
+				"en": "Rocky Boa"
+			},
+			"category": "青年",
+			"description": {
+				"zh-Hans": "为成为英雄而练习拳击3年"
+			},
+			"stats": {
+				"job": "游客",
+				"age": "青年",
+				"sex": "男",
+				"facility": "野鸟观察小屋",
+				"level": 3,
+				"animal": "野猪",
+				"speed": 10,
+				"skills": "运动 45 · 智力 61 · 感觉 39 · 感性 76",
+				"rewards": "游客等级 1 金钱 · 游客等级 7 剧情事件 · 游客等级 14 剧情事件",
+				"fund": 27680,
+				"requires": "游客山大富达到Lv. 1",
+				"arrival": "旅行团 12:00",
+				"progress": "Lv.7 投资：速写会；Lv.14 动物：宠物猪"
+			},
+			"unlock": {
+				"zh-Hans": "投资：举办观光旅游；随团体一同到来：旅行团"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 28 行（编号 14）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "customer-h15",
+			"names": {
+				"zh-Hans": "削笔郎",
+				"zh-Hant": "削筆郎",
+				"ja": "鉛筆けず郎",
+				"en": "Vinny Van Go"
+			},
+			"category": "中年",
+			"description": {
+				"zh-Hans": "上了五年班转行当画家"
+			},
+			"stats": {
+				"job": "画画",
+				"age": "中年",
+				"sex": "男",
+				"facility": "长椅",
+				"level": 4,
+				"animal": "马",
+				"speed": 10,
+				"skills": "运动 42 · 智力 47 · 感觉 75 · 感性 69",
+				"rewards": "游客等级 1 剧情事件 · 游客等级 7 剧情事件 · 游客等级 14 金钱",
+				"fund": 13750,
+				"requires": "游客鲍伯包达到Lv. 7",
+				"arrival": "艺术家团队 13:00",
+				"progress": "Lv.1 研究：风情组合；Lv.7 投资：钓鱼大赛"
+			},
+			"unlock": {
+				"zh-Hans": "投资：速写会；随团体一同到来：艺术家团队"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 29 行（编号 15）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "customer-h28",
+			"names": {
+				"zh-Hans": "秦三平",
+				"zh-Hant": "秦三平",
+				"ja": "晴天三平",
+				"en": "Finn Fischer"
+			},
+			"category": "中年",
+			"description": {
+				"zh-Hans": "用鲷鱼钓起过虾"
+			},
+			"stats": {
+				"job": "钓鱼大叔",
+				"age": "中年",
+				"sex": "男",
+				"facility": "垃圾箱",
+				"level": 7,
+				"animal": "猫头鹰",
+				"speed": 8,
+				"skills": "运动 20 · 智力 28 · 感觉 80 · 感性 53",
+				"rewards": "游客等级 1 金钱 · 游客等级 7 剧情事件 · 游客等级 14 金钱",
+				"fund": 30000,
+				"requires": "游客削笔郎达到Lv. 7",
+				"arrival": "户外同好会 11:00",
+				"progress": "Lv.7 投资：玩水节"
+			},
+			"unlock": {
+				"zh-Hans": "投资：钓鱼大赛；随团体一同到来：户外同好会"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 30 行（编号 28）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "customer-h31",
+			"names": {
+				"zh-Hans": "太山",
+				"zh-Hant": "太山",
+				"ja": "ガオ谷ウガ太",
+				"en": "Buck Bunny"
+			},
+			"category": "儿童",
+			"description": {
+				"zh-Hans": "生吃蔬菜的野性男儿"
+			},
+			"stats": {
+				"job": "野孩子",
+				"age": "儿童",
+				"sex": "男",
+				"facility": "鲸鱼滑梯",
+				"level": 10,
+				"animal": "雕",
+				"speed": 11,
+				"skills": "运动 75 · 智力 71 · 感觉 5 · 感性 60",
+				"rewards": "游客等级 1 剧情事件 · 游客等级 7 剧情事件 · 游客等级 14 剧情事件",
+				"fund": 47550,
+				"requires": "游客秦三平达到Lv. 7",
+				"arrival": "野性团体 15:00",
+				"progress": "Lv.1 研究：水井组合；Lv.7 投资：晒太阳；Lv.14 研究：大自然组合"
+			},
+			"unlock": {
+				"zh-Hans": "投资：玩水节；随团体一同到来：野性团体"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 31 行（编号 31）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "customer-h34",
+			"names": {
+				"zh-Hans": "郝能池",
+				"zh-Hant": "郝能池",
+				"ja": "青井たむと",
+				"en": "Han Grieve"
+			},
+			"category": "儿童",
+			"description": {
+				"zh-Hans": "一天必须要吃五顿饭"
+			},
+			"stats": {
+				"job": "贪吃鬼",
+				"age": "儿童",
+				"sex": "男",
+				"facility": "攀登架",
+				"level": 15,
+				"animal": "犀牛",
+				"speed": 8,
+				"skills": "运动 22 · 智力 10 · 感觉 22 · 感性 10",
+				"rewards": "游客等级 1 金钱 · 游客等级 7 剧情事件 · 游客等级 14 金钱",
+				"fund": 67160,
+				"requires": "游客太山达到Lv. 7",
+				"progress": "Lv.7 投资：昆虫采集"
+			},
+			"unlock": {
+				"zh-Hans": "投资：晒太阳"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 32 行（编号 34）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "customer-h36",
+			"names": {
+				"zh-Hans": "虫虫",
+				"zh-Hant": "蟲蟲",
+				"ja": "虫取アミオ",
+				"en": "Anthony Beatle"
+			},
+			"category": "儿童",
+			"description": {
+				"zh-Hans": "正在寻找最强的甲虫"
+			},
+			"stats": {
+				"job": "捕虫少年",
+				"age": "儿童",
+				"sex": "男",
+				"facility": "综合运动场",
+				"level": 19,
+				"animal": "孔雀",
+				"speed": 10,
+				"skills": "运动 46 · 智力 65 · 感觉 66 · 感性 27",
+				"rewards": "游客等级 1 金钱 · 游客等级 7 剧情事件 · 游客等级 14 金钱",
+				"fund": 90750,
+				"requires": "游客郝能池达到Lv. 7",
+				"arrival": "野性团体 15:00；游乐场儿童 12:00",
+				"progress": "Lv.7 投资：共同展示作品"
+			},
+			"unlock": {
+				"zh-Hans": "投资：昆虫采集；随团体一同到来：野性团体；随团体一同到来：游乐场儿童"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 33 行（编号 36）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "customer-h24",
+			"names": {
+				"zh-Hans": "宫男",
+				"zh-Hant": "宮男",
+				"ja": "宮本ヤマオ",
+				"en": "Alfred Hitchhen"
+			},
+			"category": "中年",
+			"description": {
+				"zh-Hans": "拍摄电影资料用的照片"
+			},
+			"stats": {
+				"job": "摄影师",
+				"age": "中年",
+				"sex": "男",
+				"facility": "圆柱形石头",
+				"level": 27,
+				"animal": "秃鹰",
+				"speed": 10,
+				"skills": "运动 8 · 智力 57 · 感觉 48 · 感性 22",
+				"rewards": "游客等级 1 金钱 · 游客等级 7 剧情事件 · 游客等级 14 金钱",
+				"fund": 76320,
+				"requires": "游客虫虫达到Lv. 7",
+				"arrival": "艺术家团队 13:00",
+				"progress": "Lv.7 投资：圆内植物的修剪"
+			},
+			"unlock": {
+				"zh-Hans": "投资：共同展示作品；随团体一同到来：艺术家团队"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 34 行（编号 24）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "customer-h13",
+			"names": {
+				"zh-Hans": "王庭",
+				"zh-Hant": "王庭",
+				"ja": "井川トンキチ",
+				"en": "Palmer Lawnson"
+			},
+			"category": "中年",
+			"description": {
+				"zh-Hans": "代代相传的庭师弟子"
+			},
+			"stats": {
+				"job": "庭师",
+				"age": "中年",
+				"sex": "男",
+				"facility": "公共厕所",
+				"level": 32,
+				"animal": "熊猫",
+				"speed": 10,
+				"skills": "运动 56 · 智力 24 · 感觉 16 · 感性 29",
+				"rewards": "游客等级 1 金钱 · 游客等级 7 剧情事件 · 游客等级 14 金钱",
+				"fund": 268270,
+				"requires": "游客宫男达到Lv. 7",
+				"arrival": "户外同好会 11:00",
+				"progress": "Lv.7 投资：猎友会"
+			},
+			"unlock": {
+				"zh-Hans": "投资：圆内植物的修剪；随团体一同到来：户外同好会"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 35 行（编号 13）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "customer-h7",
+			"names": {
+				"zh-Hans": "养只鸡",
+				"zh-Hant": "養只雞",
+				"ja": "半田ハンスケ",
+				"en": "Robin Hoot"
+			},
+			"category": "中年",
+			"description": {
+				"zh-Hans": "百发并不一定全中"
+			},
+			"stats": {
+				"job": "猎户",
+				"age": "中年",
+				"sex": "男",
+				"facility": "长椅",
+				"level": 39,
+				"animal": "白熊",
+				"speed": 9,
+				"skills": "运动 67 · 智力 19 · 感觉 59 · 感性 58",
+				"rewards": "游客等级 1 金钱 · 游客等级 7 剧情事件 · 游客等级 14 金钱",
+				"fund": 324280,
+				"requires": "游客王庭达到Lv. 7",
+				"arrival": "野性团体 15:00；户外同好会 11:00",
+				"progress": "Lv.7 投资：营地解放"
+			},
+			"unlock": {
+				"zh-Hans": "投资：猎友会；随团体一同到来：野性团体；随团体一同到来：户外同好会"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 36 行（编号 7）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "customer-h27",
+			"names": {
+				"zh-Hans": "贝洱",
+				"zh-Hant": "貝洱",
+				"ja": "ワイルド矢野",
+				"en": "Budd Wylde"
+			},
+			"category": "中年",
+			"description": {
+				"zh-Hans": "正在挑战野外生存"
+			},
+			"stats": {
+				"job": "赌徒",
+				"age": "中年",
+				"sex": "男",
+				"facility": "自动贩卖机",
+				"level": 48,
+				"animal": "象龟",
+				"speed": 10,
+				"skills": "运动 26 · 智力 43 · 感觉 8 · 感性 67",
+				"rewards": "游客等级 1 金钱 · 游客等级 7 金钱 · 游客等级 14 金钱",
+				"fund": 401230,
+				"requires": "游客养只鸡达到Lv. 7",
+				"arrival": "野性团体 15:00；户外同好会 11:00"
+			},
+			"unlock": {
+				"zh-Hans": "投资：营地解放；随团体一同到来：野性团体；随团体一同到来：户外同好会"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 37 行（编号 27）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "customer-h16",
+			"names": {
+				"zh-Hans": "七叶",
+				"zh-Hant": "七葉",
+				"ja": "マロニエール",
+				"en": "Sung Honeyvoice"
+			},
+			"category": "青年",
+			"description": {
+				"zh-Hans": "唱歌之前要吃很多喉糖"
+			},
+			"stats": {
+				"job": "吟游诗人",
+				"age": "青年",
+				"sex": "男",
+				"facility": "饮水池",
+				"level": 54,
+				"animal": "羊驼",
+				"speed": 9,
+				"skills": "运动 32 · 智力 49 · 感觉 79 · 感性 7",
+				"rewards": "游客等级 1 剧情事件 · 游客等级 7 金钱 · 游客等级 14 剧情事件",
+				"arrival": "艺术家团队 13:00",
+				"progress": "Lv.1 动物：章鱼星人；Lv.14 研究：自古传承下来的大树"
+			},
+			"unlock": {
+				"zh-Hans": "剧情事件：日期：19:00和公园内的路灯：至少10和大奖赛著名公园杯至少获胜过一次；随团体一同到来：艺术家团队"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 38 行（编号 16）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "customer-h22",
+			"names": {
+				"zh-Hans": "丑丑",
+				"zh-Hant": "醜醜",
+				"ja": "道化マネオ",
+				"en": "Hugo Magnifico"
+			},
+			"category": "中年",
+			"description": {
+				"zh-Hans": "马戏团团长弟弟的朋友"
+			},
+			"stats": {
+				"job": "小丑",
+				"age": "中年",
+				"sex": "男",
+				"facility": "圆木椅子",
+				"level": 1,
+				"animal": "水獭",
+				"speed": 10,
+				"skills": "运动 23 · 智力 5 · 感觉 48 · 感性 68",
+				"rewards": "游客等级 1 剧情事件 · 游客等级 7 金钱 · 游客等级 14 金钱",
+				"fund": 6960,
+				"requires": "公园内的动物数：至少5",
+				"progress": "Lv.1 投资：租借为休息场所"
+			},
+			"unlock": {
+				"zh-Hans": "投资：举办马戏团"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 39 行（编号 22）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "customer-h9",
+			"names": {
+				"zh-Hans": "马能手",
+				"zh-Hant": "馬能手",
+				"ja": "馬場山パパ夫",
+				"en": "Haywood Sawyer"
+			},
+			"category": "中年",
+			"description": {
+				"zh-Hans": "很会做东西的人"
+			},
+			"stats": {
+				"job": "休息天的爸爸",
+				"age": "中年",
+				"sex": "男",
+				"facility": "红色长椅",
+				"level": 3,
+				"animal": "猩猩",
+				"speed": 8,
+				"skills": "运动 51 · 智力 51 · 感觉 17 · 感性 75",
+				"rewards": "游客等级 1 剧情事件 · 游客等级 7 剧情事件 · 游客等级 14 金钱",
+				"fund": 21430,
+				"requires": "游客丑丑达到Lv. 1",
+				"arrival": "下班后职员 17:00",
+				"progress": "Lv.1 研究：公园大型游乐设备组；Lv.7 投资：举办手工比赛"
+			},
+			"unlock": {
+				"zh-Hans": "投资：租借为休息场所；随团体一同到来：下班后职员"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 40 行（编号 9）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "customer-h41",
+			"names": {
+				"zh-Hans": "挖铁男",
+				"zh-Hant": "挖鐵男",
+				"ja": "掘村ゴン",
+				"en": "Modesto Erning"
+			},
+			"category": "儿童",
+			"description": {
+				"zh-Hans": "很会挖沙铁"
+			},
+			"stats": {
+				"job": "沙地大师",
+				"age": "儿童",
+				"sex": "男",
+				"facility": "尼斯君",
+				"level": 5,
+				"animal": "鹦鹉",
+				"speed": 10,
+				"skills": "运动 8 · 智力 40 · 感觉 43 · 感性 22",
+				"rewards": "游客等级 1 金钱 · 游客等级 7 剧情事件 · 游客等级 14 金钱",
+				"fund": 24200,
+				"requires": "游客马能手达到Lv. 7",
+				"progress": "Lv.7 投资：玫瑰鉴赏会"
+			},
+			"unlock": {
+				"zh-Hans": "投资：举办手工比赛"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 41 行（编号 41）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "customer-h25",
+			"names": {
+				"zh-Hans": "杨洋阳",
+				"zh-Hant": "楊洋陽",
+				"ja": "羊山洋介",
+				"en": "Curt Birder"
+			},
+			"category": "中年",
+			"description": {
+				"zh-Hans": "野鸟观察日记坚持三天就不干了"
+			},
+			"stats": {
+				"job": "鸟类观察家",
+				"age": "中年",
+				"sex": "男",
+				"facility": "野鸟观察小屋",
+				"level": 7,
+				"animal": "水豚",
+				"speed": 10,
+				"skills": "运动 8 · 智力 66 · 感觉 15 · 感性 22",
+				"rewards": "游客等级 1 剧情事件 · 游客等级 7 剧情事件 · 游客等级 14 金钱",
+				"fund": 96800,
+				"requires": "游客挖铁男达到Lv. 7",
+				"progress": "Lv.1 研究：野营游乐设备组；Lv.7 投资：儿童写真大赛"
+			},
+			"unlock": {
+				"zh-Hans": "投资：玫瑰鉴赏会"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 42 行（编号 25）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "customer-h44",
+			"names": {
+				"zh-Hans": "陈登",
+				"zh-Hant": "陳登",
+				"ja": "登別ゆうま",
+				"en": "Felton Times"
+			},
+			"category": "儿童",
+			"description": {
+				"zh-Hans": "喜欢登山但是害怕下山"
+			},
+			"stats": {
+				"job": "游具攀爬者",
+				"age": "儿童",
+				"sex": "男",
+				"facility": "白熊君",
+				"level": 10,
+				"animal": "火烈鸟",
+				"speed": 10,
+				"skills": "运动 17 · 智力 7 · 感觉 6 · 感性 23",
+				"rewards": "游客等级 1 剧情事件 · 游客等级 7 剧情事件 · 游客等级 14 金钱",
+				"fund": 81400,
+				"requires": "游客杨洋阳达到Lv. 7",
+				"progress": "Lv.1 研究：开放游乐设备组；Lv.7 投资：和运动员一起游戏"
+			},
+			"unlock": {
+				"zh-Hans": "投资：儿童写真大赛"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 43 行（编号 44）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "customer-h46",
+			"names": {
+				"zh-Hans": "火华",
+				"zh-Hant": "火華",
+				"ja": "ツル谷ひろし",
+				"en": "Seymore Slides"
+			},
+			"category": "儿童",
+			"description": {
+				"zh-Hans": "比附近任何人都了解滑梯"
+			},
+			"stats": {
+				"job": "滑梯博士",
+				"age": "儿童",
+				"sex": "男",
+				"facility": "图腾柱",
+				"level": 16,
+				"animal": "鹈鹕",
+				"speed": 10,
+				"skills": "运动 9 · 智力 54 · 感觉 46 · 感性 64",
+				"rewards": "游客等级 1 金钱 · 游客等级 7 剧情事件 · 游客等级 14 金钱",
+				"fund": 167760,
+				"requires": "游客陈登达到Lv. 7",
+				"progress": "Lv.7 投资：和孙子玩游戏"
+			},
+			"unlock": {
+				"zh-Hans": "投资：和运动员一起游戏"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 44 行（编号 46）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "customer-h30",
+			"names": {
+				"zh-Hans": "大沈阳",
+				"zh-Hant": "大瀋陽",
+				"ja": "ファンキー北村",
+				"en": "Ottis Payne"
+			},
+			"category": "老年",
+			"description": {
+				"zh-Hans": "必杀技是「假装扭伤」"
+			},
+			"stats": {
+				"job": "少年之心",
+				"age": "老年",
+				"sex": "男",
+				"facility": "看板",
+				"level": 21,
+				"animal": "大朗",
+				"speed": 7,
+				"skills": "运动 58 · 智力 43 · 感觉 34 · 感性 69",
+				"rewards": "游客等级 1 金钱 · 游客等级 7 剧情事件 · 游客等级 14 金钱",
+				"fund": 230240,
+				"requires": "游客火华达到Lv. 7",
+				"progress": "Lv.7 研究：大海盗游乐设备"
+			},
+			"unlock": {
+				"zh-Hans": "投资：和孙子玩游戏"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 45 行（编号 30）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "customer-h45",
+			"names": {
+				"zh-Hans": "肥虎",
+				"zh-Hant": "肥虎",
+				"ja": "ジェイアーン",
+				"en": "Solo Tuner"
+			},
+			"category": "儿童",
+			"description": {
+				"zh-Hans": "梦想是开演唱会"
+			},
+			"stats": {
+				"job": "孩子王",
+				"age": "儿童",
+				"sex": "男",
+				"facility": "糖果之家",
+				"level": 25,
+				"animal": "企鹅",
+				"speed": 10,
+				"skills": "运动 32 · 智力 52 · 感觉 8 · 感性 40",
+				"rewards": "游客等级 1 金钱 · 游客等级 7 剧情事件 · 游客等级 14 金钱",
+				"progress": "Lv.7 投资：暴走族展示"
+			},
+			"unlock": {
+				"zh-Hans": "剧情事件：公园内的综合运动场：至少1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 46 行（编号 45）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "customer-h43",
+			"names": {
+				"zh-Hans": "山德士",
+				"zh-Hant": "山德士",
+				"ja": "門木まさし",
+				"en": "Weldon Frye"
+			},
+			"category": "儿童",
+			"description": {
+				"zh-Hans": "擅长炸出多汁的鸡排"
+			},
+			"stats": {
+				"job": "猴子老大",
+				"age": "儿童",
+				"sex": "男",
+				"facility": "蹦床",
+				"level": 30,
+				"animal": "章鱼星人",
+				"speed": 8,
+				"skills": "运动 11 · 智力 31 · 感觉 35 · 感性 47",
+				"rewards": "游客等级 1 金钱 · 游客等级 7 金钱 · 游客等级 14 金钱",
+				"fund": 371760,
+				"requires": "游客肥虎达到Lv. 7"
+			},
+			"unlock": {
+				"zh-Hans": "投资：暴走族展示"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 47 行（编号 43）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "customer-h47",
+			"names": {
+				"zh-Hans": "如花",
+				"zh-Hant": "如花",
+				"ja": "花山しげ美",
+				"en": "Sunny Breeze"
+			},
+			"category": "青年",
+			"description": {
+				"zh-Hans": "比起学校更喜欢公园"
+			},
+			"stats": {
+				"job": "中学生",
+				"age": "青年",
+				"sex": "女",
+				"facility": "圆柱形石头",
+				"level": 1,
+				"animal": "猫",
+				"speed": 10,
+				"skills": "运动 80 · 智力 68 · 感觉 77 · 感性 50",
+				"rewards": "游客等级 1 剧情事件 · 游客等级 7 金钱 · 游客等级 14 金钱",
+				"progress": "Lv.1 投资：牡丹饼试吃会"
+			},
+			"unlock": {
+				"zh-Hans": "剧情事件：公园内的动物数：至少1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 48 行（编号 47）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "customer-h48",
+			"names": {
+				"zh-Hans": "露露",
+				"zh-Hant": "露露",
+				"ja": "緑島るる",
+				"en": "Gaia Greenpark"
+			},
+			"category": "青年",
+			"description": {
+				"zh-Hans": "一说到公园就停不下来"
+			},
+			"stats": {
+				"job": "高中生",
+				"age": "青年",
+				"sex": "女",
+				"facility": "公共厕所",
+				"level": 1,
+				"animal": "松鼠",
+				"speed": 10,
+				"skills": "运动 54 · 智力 44 · 感觉 54 · 感性 58",
+				"rewards": "游客等级 1 金钱 · 游客等级 7 金钱 · 游客等级 14 金钱"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 49 行（编号 48）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "customer-h49",
+			"names": {
+				"zh-Hans": "刘爱娜",
+				"zh-Hant": "劉愛娜",
+				"ja": "茶組じむ子",
+				"en": "Reda Lott"
+			},
+			"category": "青年",
+			"description": {
+				"zh-Hans": "有七副眼镜"
+			},
+			"stats": {
+				"job": "职员",
+				"age": "青年",
+				"sex": "女",
+				"facility": "长椅",
+				"level": 1,
+				"animal": "狗",
+				"speed": 9,
+				"skills": "运动 72 · 智力 73 · 感觉 76 · 感性 58",
+				"rewards": "游客等级 1 剧情事件 · 游客等级 7 剧情事件 · 游客等级 14 金钱",
+				"arrival": "下班后职员 17:00",
+				"progress": "Lv.1 研究：令人怀念的老店；Lv.7 投资：插花教室"
+			},
+			"unlock": {
+				"zh-Hans": "剧情事件：公园内的狮子：至少1；随团体一同到来：下班后职员"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 50 行（编号 49）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "customer-h51",
+			"names": {
+				"zh-Hans": "原大女",
+				"zh-Hant": "原大女",
+				"ja": "菅原フガ子",
+				"en": "Seema Denture"
+			},
+			"category": "老年",
+			"description": {
+				"zh-Hans": "经常弄丢假牙"
+			},
+			"stats": {
+				"job": "退休老人",
+				"age": "老年",
+				"sex": "女",
+				"facility": "自动贩卖机",
+				"level": 1,
+				"animal": "兔子",
+				"speed": 7,
+				"skills": "运动 9 · 智力 68 · 感觉 70 · 感性 57",
+				"rewards": "游客等级 1 金钱 · 游客等级 7 金钱 · 游客等级 14 金钱",
+				"arrival": "早起的老人 8:00"
+			},
+			"unlock": {
+				"zh-Hans": "剧情事件：公园内的狸猫：至少1；随团体一同到来：早起的老人"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 51 行（编号 51）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "customer-h56",
+			"names": {
+				"zh-Hans": "美照",
+				"zh-Hant": "美照",
+				"ja": "神崎チョベリ美",
+				"en": "Cat Purrs"
+			},
+			"category": "青年",
+			"description": {
+				"zh-Hans": "正在拍摄野猫写真"
+			},
+			"stats": {
+				"job": "大学生",
+				"age": "青年",
+				"sex": "女",
+				"facility": "饮水池",
+				"level": 2,
+				"animal": "猫",
+				"speed": 10,
+				"skills": "运动 7 · 智力 13 · 感觉 36 · 感性 59",
+				"rewards": "游客等级 1 剧情事件 · 游客等级 7 金钱 · 游客等级 14 金钱",
+				"fund": 14480,
+				"requires": "日期：4月, 15:00",
+				"arrival": "附近的人 11:00",
+				"progress": "Lv.1 投资：早市"
+			},
+			"unlock": {
+				"zh-Hans": "投资：茶花会；随团体一同到来：附近的人"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 52 行（编号 56）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "customer-h57",
+			"names": {
+				"zh-Hans": "四叶",
+				"zh-Hant": "四葉",
+				"ja": "みなやま四葉",
+				"en": "Mimi Stake"
+			},
+			"category": "青年",
+			"description": {
+				"zh-Hans": "办公室里的马虎蛋"
+			},
+			"stats": {
+				"job": "女白领（编号47）",
+				"age": "青年",
+				"sex": "女",
+				"facility": "圆木椅子",
+				"level": 4,
+				"animal": "松鼠",
+				"speed": 9,
+				"skills": "运动 48 · 智力 68 · 感觉 41 · 感性 79",
+				"rewards": "游客等级 1 金钱 · 游客等级 7 剧情事件 · 游客等级 14 金钱",
+				"arrival": "下班后职员 17:00",
+				"progress": "Lv.7 动物：白貂"
+			},
+			"unlock": {
+				"zh-Hans": "剧情事件：公园内的路灯：至少1；随团体一同到来：下班后职员"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 53 行（编号 57）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "customer-h79",
+			"names": {
+				"zh-Hans": "陆里香",
+				"zh-Hant": "陸裡香",
+				"ja": "佐藤ひよ香",
+				"en": "Norma Nosalt"
+			},
+			"category": "儿童",
+			"description": {
+				"zh-Hans": "最喜欢海苔饭团"
+			},
+			"stats": {
+				"job": "幼儿园",
+				"age": "儿童",
+				"sex": "女",
+				"facility": "滑梯",
+				"level": 6,
+				"animal": "狗",
+				"speed": 10,
+				"skills": "运动 8 · 智力 47 · 感觉 20 · 感性 28",
+				"rewards": "游客等级 1 金钱 · 游客等级 7 剧情事件 · 游客等级 14 金钱",
+				"arrival": "郊游的幼儿园 10:00",
+				"progress": "Lv.7 投资：人偶游戏"
+			},
+			"unlock": {
+				"zh-Hans": "剧情事件：事件1201已经发生；随团体一同到来：郊游的幼儿园"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 54 行（编号 79）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "customer-h69",
+			"names": {
+				"zh-Hans": "梅姥",
+				"zh-Hant": "梅姥",
+				"ja": "真鯉のっち",
+				"en": "Eda Moore"
+			},
+			"category": "老年",
+			"description": {
+				"zh-Hans": "人称食堂大婶"
+			},
+			"stats": {
+				"job": "最爱孙子",
+				"age": "老年",
+				"sex": "女",
+				"facility": "蓝色长椅",
+				"level": 8,
+				"animal": "兔子",
+				"speed": 7,
+				"skills": "运动 21 · 智力 77 · 感觉 54 · 感性 23",
+				"rewards": "游客等级 1 金钱 · 游客等级 7 金钱 · 游客等级 14 金钱",
+				"fund": 21120,
+				"requires": "游客如花达到Lv. 1"
+			},
+			"unlock": {
+				"zh-Hans": "投资：牡丹饼试吃会"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 55 行（编号 69）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "customer-h66",
+			"names": {
+				"zh-Hans": "小美",
+				"zh-Hant": "小美",
+				"ja": "市川くま世",
+				"en": "Lola Loyale"
+			},
+			"category": "中年",
+			"description": {
+				"zh-Hans": "有三十张集点卡"
+			},
+			"stats": {
+				"job": "购物归来",
+				"age": "中年",
+				"sex": "女",
+				"facility": "野鸟观察小屋",
+				"level": 11,
+				"animal": "蛇",
+				"speed": 8,
+				"skills": "运动 37 · 智力 77 · 感觉 53 · 感性 19",
+				"rewards": "游客等级 1 金钱 · 游客等级 7 剧情事件 · 游客等级 14 金钱",
+				"fund": 50080,
+				"requires": "游客刘爱娜达到Lv. 7",
+				"arrival": "附近的人 11:00",
+				"progress": "Lv.7 投资：拳击公开赛"
+			},
+			"unlock": {
+				"zh-Hans": "投资：插花教室；随团体一同到来：附近的人"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 56 行（编号 66）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "customer-h82",
+			"names": {
+				"zh-Hans": "小茜",
+				"zh-Hant": "小茜",
+				"ja": "ママ森あかね",
+				"en": "Dolly Cooke"
+			},
+			"category": "儿童",
+			"description": {
+				"zh-Hans": "擅长的料理是手工泥团子"
+			},
+			"stats": {
+				"job": "过家家",
+				"age": "儿童",
+				"sex": "女",
+				"facility": "沙地",
+				"level": 13,
+				"animal": "刺猬",
+				"speed": 10,
+				"skills": "运动 32 · 智力 31 · 感觉 27 · 感性 48",
+				"rewards": "游客等级 1 金钱 · 游客等级 7 金钱 · 游客等级 14 金钱",
+				"fund": 71020,
+				"requires": "游客美照达到Lv. 1"
+			},
+			"unlock": {
+				"zh-Hans": "投资：早市"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 57 行（编号 82）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "customer-h80",
+			"names": {
+				"zh-Hans": "风花",
+				"zh-Hant": "風花",
+				"ja": "山川ひなこ",
+				"en": "Aroma Blossoms"
+			},
+			"category": "儿童",
+			"description": {
+				"zh-Hans": "兴趣是在公园里赏花"
+			},
+			"stats": {
+				"job": "小学生",
+				"age": "儿童",
+				"sex": "女",
+				"facility": "单杠",
+				"level": 18,
+				"animal": "白貂",
+				"speed": 10,
+				"skills": "运动 17 · 智力 42 · 感觉 12 · 感性 28",
+				"rewards": "游客等级 1 金钱 · 游客等级 7 剧情事件 · 游客等级 14 金钱",
+				"fund": 112160,
+				"requires": "游客陆里香达到Lv. 7",
+				"progress": "Lv.7 投资：天下厨房博览会"
+			},
+			"unlock": {
+				"zh-Hans": "投资：人偶游戏"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 58 行（编号 80）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "customer-h67",
+			"names": {
+				"zh-Hans": "快手阿银",
+				"zh-Hant": "快手阿銀",
+				"ja": "早内レジーン",
+				"en": "Cha Ching"
+			},
+			"category": "中年",
+			"description": {
+				"zh-Hans": "在收银方面无人能出其右"
+			},
+			"stats": {
+				"job": "短工大婶",
+				"age": "中年",
+				"sex": "女",
+				"facility": "看板",
+				"level": 21,
+				"animal": "山羊",
+				"speed": 8,
+				"skills": "运动 10 · 智力 53 · 感觉 46 · 感性 8",
+				"rewards": "游客等级 1 金钱 · 游客等级 7 金钱 · 游客等级 14 金钱",
+				"fund": 218680,
+				"requires": "游客小美达到Lv. 7"
+			},
+			"unlock": {
+				"zh-Hans": "投资：拳击公开赛"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 59 行（编号 67）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "customer-h68",
+			"names": {
+				"zh-Hans": "井下惠",
+				"zh-Hant": "井下惠",
+				"ja": "井戸端めぐみ",
+				"en": "Telma Denews"
+			},
+			"category": "中年",
+			"description": {
+				"zh-Hans": "坊间传言她很喜欢坊间传言"
+			},
+			"stats": {
+				"job": "喜欢传话",
+				"age": "中年",
+				"sex": "女",
+				"facility": "废轮胎",
+				"level": 27,
+				"animal": "牛",
+				"speed": 7,
+				"skills": "运动 28 · 智力 80 · 感觉 66 · 感性 51",
+				"rewards": "游客等级 1 金钱 · 游客等级 7 剧情事件 · 游客等级 14 金钱",
+				"fund": 262000,
+				"requires": "游客风花达到Lv. 7",
+				"progress": "Lv.7 投资：公益活动"
+			},
+			"unlock": {
+				"zh-Hans": "投资：天下厨房博览会"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 60 行（编号 68）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "customer-h74",
+			"names": {
+				"zh-Hans": "申公真",
+				"zh-Hant": "申公真",
+				"ja": "神宮寺まみち",
+				"en": "Gudrun Ryte"
+			},
+			"category": "青年",
+			"description": {
+				"zh-Hans": "他记下了所有的校规"
+			},
+			"stats": {
+				"job": "委员长",
+				"age": "青年",
+				"sex": "女",
+				"facility": "铝垃圾箱",
+				"level": 30,
+				"animal": "绵羊",
+				"speed": 10,
+				"skills": "运动 16 · 智力 68 · 感觉 30 · 感性 56",
+				"rewards": "游客等级 1 金钱 · 游客等级 7 剧情事件 · 游客等级 14 金钱",
+				"fund": 315720,
+				"requires": "游客井下惠达到Lv. 7",
+				"progress": "Lv.7 研究：美味的店铺"
+			},
+			"unlock": {
+				"zh-Hans": "投资：公益活动"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 61 行（编号 74）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "customer-h50",
+			"names": {
+				"zh-Hans": "尉迟爱",
+				"zh-Hant": "尉遲愛",
+				"ja": "早見まなみ",
+				"en": "Harrie App"
+			},
+			"category": "青年",
+			"description": {
+				"zh-Hans": "不是迟到就是奔跑在迟到的路上"
+			},
+			"stats": {
+				"job": "跑者",
+				"age": "青年",
+				"sex": "女",
+				"facility": "圆柱形石头",
+				"level": 1,
+				"animal": "猪",
+				"speed": 10,
+				"skills": "运动 16 · 智力 27 · 感觉 16 · 感性 5",
+				"rewards": "游客等级 1 剧情事件 · 游客等级 7 金钱 · 游客等级 14 金钱",
+				"fund": 13500,
+				"requires": "累计到访游客：至少360",
+				"arrival": "野性男儿 9:00",
+				"progress": "Lv.1 投资：攀岩体验"
+			},
+			"unlock": {
+				"zh-Hans": "投资：跑步周；随团体一同到来：野性男儿"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 62 行（编号 50）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "customer-h87",
+			"names": {
+				"zh-Hans": "姚晓明",
+				"zh-Hant": "姚曉明",
+				"ja": "ジャンプ明菜",
+				"en": "Roxy Climber"
+			},
+			"category": "儿童",
+			"description": {
+				"zh-Hans": "好像很喜欢攀岩"
+			},
+			"stats": {
+				"job": "运动少女",
+				"age": "儿童",
+				"sex": "女",
+				"facility": "啊哦号",
+				"level": 1,
+				"animal": "猫头鹰",
+				"speed": 11,
+				"skills": "运动 37 · 智力 56 · 感觉 59 · 感性 64",
+				"rewards": "游客等级 1 金钱 · 游客等级 7 剧情事件 · 游客等级 14 金钱",
+				"fund": 15290,
+				"requires": "游客尉迟爱达到Lv. 1",
+				"progress": "Lv.7 投资：表演日本舞蹈"
+			},
+			"unlock": {
+				"zh-Hans": "投资：攀岩体验"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 63 行（编号 87）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "customer-h73",
+			"names": {
+				"zh-Hans": "植丽美",
+				"zh-Hant": "植麗美",
+				"ja": "ボンサイ多恵子",
+				"en": "Na Rayne"
+			},
+			"category": "老年",
+			"description": {
+				"zh-Hans": "只在天气好的时候散步"
+			},
+			"stats": {
+				"job": "喜欢散步",
+				"age": "老年",
+				"sex": "女",
+				"facility": "长椅",
+				"level": 2,
+				"animal": "雕",
+				"speed": 8,
+				"skills": "运动 18 · 智力 37 · 感觉 12 · 感性 58",
+				"rewards": "游客等级 1 金钱 · 游客等级 7 剧情事件 · 游客等级 14 金钱",
+				"fund": 23340,
+				"requires": "游客姚晓明达到Lv. 7",
+				"progress": "Lv.7 投资：体力测定"
+			},
+			"unlock": {
+				"zh-Hans": "投资：表演日本舞蹈"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 64 行（编号 73）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "customer-h78",
+			"names": {
+				"zh-Hans": "淘奈力",
+				"zh-Hant": "淘奈力",
+				"ja": "ワンパック奈々",
+				"en": "Elektra Talkalot"
+			},
+			"category": "儿童",
+			"description": {
+				"zh-Hans": "憧憬成为一个文静的女子"
+			},
+			"stats": {
+				"job": "冒险少女（编号56）",
+				"age": "儿童",
+				"sex": "女",
+				"facility": "噗嗤号",
+				"level": 4,
+				"animal": "鹤",
+				"speed": 10,
+				"skills": "运动 37 · 智力 21 · 感觉 54 · 感性 44",
+				"rewards": "游客等级 1 金钱 · 游客等级 7 金钱 · 游客等级 14 金钱",
+				"fund": 93200,
+				"requires": "游客植丽美达到Lv. 7"
+			},
+			"unlock": {
+				"zh-Hans": "投资：体力测定"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 65 行（编号 78）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "customer-h63",
+			"names": {
+				"zh-Hans": "茉丽莉",
+				"zh-Hant": "茉麗莉",
+				"ja": "尾嬢れいこ",
+				"en": "Melony Belle"
+			},
+			"category": "青年",
+			"description": {
+				"zh-Hans": "平面模特排名前三十的常客"
+			},
+			"stats": {
+				"job": "模特",
+				"age": "青年",
+				"sex": "女",
+				"facility": "饮水池",
+				"level": 10,
+				"animal": "狮子",
+				"speed": 10,
+				"skills": "运动 51 · 智力 14 · 感觉 60 · 感性 77",
+				"rewards": "游客等级 1 金钱 · 游客等级 7 剧情事件 · 游客等级 14 金钱",
+				"arrival": "附近的人 11:00",
+				"progress": "Lv.7 投资：啦啦队"
+			},
+			"unlock": {
+				"zh-Hans": "剧情事件：公园内的红色长椅：至少1和公园内的蓝色长椅：至少1；随团体一同到来：附近的人"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 66 行（编号 63）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "customer-h89",
+			"names": {
+				"zh-Hans": "黎月如",
+				"zh-Hant": "黎月如",
+				"ja": "キサラギ純",
+				"en": "Bun Bundy"
+			},
+			"category": "儿童",
+			"description": {
+				"zh-Hans": "最喜欢胡萝卜"
+			},
+			"stats": {
+				"job": "羽毛球选手",
+				"age": "儿童",
+				"sex": "女",
+				"facility": "网球场",
+				"level": 8,
+				"animal": "鳄鱼",
+				"speed": 10,
+				"skills": "运动 74 · 智力 7 · 感觉 70 · 感性 8",
+				"rewards": "游客等级 1 金钱 · 游客等级 7 剧情事件 · 游客等级 14 剧情事件",
+				"fund": 56600,
+				"requires": "游客茉丽莉达到Lv. 7",
+				"progress": "Lv.7 研究：大型室内运动设施；Lv.14 投资：瑜伽教室"
+			},
+			"unlock": {
+				"zh-Hans": "投资：啦啦队"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 67 行（编号 89）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "customer-h64",
+			"names": {
+				"zh-Hans": "周瑜慧",
+				"zh-Hant": "周瑜慧",
+				"ja": "ヨガマスター恵子",
+				"en": "Yogini Savasana"
+			},
+			"category": "中年",
+			"description": {
+				"zh-Hans": "可以一边做瑜伽一边睡觉"
+			},
+			"stats": {
+				"job": "瑜伽老师",
+				"age": "中年",
+				"sex": "女",
+				"facility": "体育馆",
+				"level": 10,
+				"animal": "开罗犬",
+				"speed": 11,
+				"skills": "运动 55 · 智力 50 · 感觉 73 · 感性 14",
+				"rewards": "游客等级 1 金钱 · 游客等级 7 剧情事件 · 游客等级 14 金钱",
+				"fund": 106470,
+				"requires": "游客黎月如达到Lv. 14",
+				"progress": "Lv.7 投资：潜水演讲会"
+			},
+			"unlock": {
+				"zh-Hans": "投资：瑜伽教室"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 68 行（编号 64）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "customer-h53",
+			"names": {
+				"zh-Hans": "田海妹",
+				"zh-Hant": "田海妹",
+				"ja": "天野あまみ",
+				"en": "Diva Seaborn"
+			},
+			"category": "青年",
+			"description": {
+				"zh-Hans": "在当地是一名无人不知的海女"
+			},
+			"stats": {
+				"job": "女潜水员",
+				"age": "青年",
+				"sex": "女",
+				"facility": "蓝色长椅",
+				"level": 26,
+				"animal": "白熊",
+				"speed": 10,
+				"skills": "运动 35 · 智力 9 · 感觉 32 · 感性 37",
+				"rewards": "游客等级 1 金钱 · 游客等级 7 金钱 · 游客等级 14 金钱",
+				"fund": 199040,
+				"requires": "游客周瑜慧达到Lv. 7"
+			},
+			"unlock": {
+				"zh-Hans": "投资：潜水演讲会"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 69 行（编号 53）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "customer-h62",
+			"names": {
+				"zh-Hans": "李华花",
+				"zh-Hant": "李華花",
+				"ja": "花鳥ふうか",
+				"en": "Starr Faythe"
+			},
+			"category": "青年",
+			"description": {
+				"zh-Hans": "每天早上会用花占卜"
+			},
+			"stats": {
+				"job": "花店",
+				"age": "青年",
+				"sex": "女",
+				"facility": "野鸟观察小屋",
+				"level": 1,
+				"animal": "宠物猪",
+				"speed": 10,
+				"skills": "运动 57 · 智力 43 · 感觉 19 · 感性 40",
+				"rewards": "游客等级 1 剧情事件 · 游客等级 7 金钱 · 游客等级 14 金钱",
+				"fund": 7040,
+				"requires": "公园内的区域数：至少4",
+				"progress": "Lv.1 投资：水彩素描会"
+			},
+			"unlock": {
+				"zh-Hans": "投资：插花作品贩售"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 70 行（编号 62）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "customer-h60",
+			"names": {
+				"zh-Hans": "石艺梅",
+				"zh-Hant": "石藝梅",
+				"ja": "石川ドローイン",
+				"en": "Abby Abstract"
+			},
+			"category": "青年",
+			"description": {
+				"zh-Hans": "在美术预备学校大活跃的讲师"
+			},
+			"stats": {
+				"job": "画画",
+				"age": "青年",
+				"sex": "女",
+				"facility": "长椅",
+				"level": 3,
+				"animal": "鼹鼠",
+				"speed": 10,
+				"skills": "运动 15 · 智力 80 · 感觉 54 · 感性 64",
+				"rewards": "游客等级 1 金钱 · 游客等级 7 剧情事件 · 游客等级 14 金钱",
+				"fund": 28080,
+				"requires": "游客李华花达到Lv. 1",
+				"arrival": "艺术家团队 13:00",
+				"progress": "Lv.7 投资：在观光杂志投广告"
+			},
+			"unlock": {
+				"zh-Hans": "投资：水彩素描会；随团体一同到来：艺术家团队"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 71 行（编号 60）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "customer-h59",
+			"names": {
+				"zh-Hans": "甜甜･丽沙",
+				"zh-Hant": "甜甜･麗沙",
+				"ja": "スイーティ・リサ",
+				"en": "Candy Queene"
+			},
+			"category": "青年",
+			"description": {
+				"zh-Hans": "寻求美味的甜点"
+			},
+			"stats": {
+				"job": "游客",
+				"age": "青年",
+				"sex": "女",
+				"facility": "垃圾箱",
+				"level": 4,
+				"animal": "狐狸",
+				"speed": 10,
+				"skills": "运动 7 · 智力 16 · 感觉 12 · 感性 52",
+				"rewards": "游客等级 1 剧情事件 · 游客等级 7 剧情事件 · 游客等级 14 金钱",
+				"fund": 16350,
+				"requires": "游客石艺梅达到Lv. 7",
+				"arrival": "旅行团 12:00",
+				"progress": "Lv.1 研究：鲜美面包店；Lv.7 投资：收获祭"
+			},
+			"unlock": {
+				"zh-Hans": "投资：在观光杂志投广告；随团体一同到来：旅行团"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 72 行（编号 59）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "customer-h58",
+			"names": {
+				"zh-Hans": "西小农",
+				"zh-Hant": "西小農",
+				"ja": "西瓜のうこ",
+				"en": "Joy Greenthumb"
+			},
+			"category": "中年",
+			"description": {
+				"zh-Hans": "正在家庭菜园种植西瓜"
+			},
+			"stats": {
+				"job": "园艺家",
+				"age": "中年",
+				"sex": "女",
+				"facility": "看板",
+				"level": 7,
+				"animal": "狸猫",
+				"speed": 10,
+				"skills": "运动 7 · 智力 23 · 感觉 58 · 感性 69",
+				"rewards": "游客等级 1 金钱 · 游客等级 7 剧情事件 · 游客等级 14 金钱",
+				"fund": 68400,
+				"requires": "游客甜甜･丽沙达到Lv. 7",
+				"arrival": "户外同好会 11:00",
+				"progress": "Lv.7 投资：茶道教室的茶花会"
+			},
+			"unlock": {
+				"zh-Hans": "投资：收获祭；随团体一同到来：户外同好会"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 73 行（编号 58）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "customer-h72",
+			"names": {
+				"zh-Hans": "何早休",
+				"zh-Hant": "何早休",
+				"ja": "出雲ハヤネ",
+				"en": "Dee Hoarder"
+			},
+			"category": "老年",
+			"description": {
+				"zh-Hans": "兴趣是收集健康器材"
+			},
+			"stats": {
+				"job": "茶道家",
+				"age": "老年",
+				"sex": "女",
+				"facility": "废轮胎",
+				"level": 11,
+				"animal": "海狗",
+				"speed": 7,
+				"skills": "运动 25 · 智力 38 · 感觉 7 · 感性 39",
+				"rewards": "游客等级 1 剧情事件 · 游客等级 7 剧情事件 · 游客等级 14 金钱",
+				"fund": 46750,
+				"requires": "游客西小农达到Lv. 7",
+				"arrival": "早起的老人 8:00",
+				"progress": "Lv.1 研究：荒废的家；Lv.7 投资：午睡时间"
+			},
+			"unlock": {
+				"zh-Hans": "投资：茶道教室的茶花会；随团体一同到来：早起的老人"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 74 行（编号 72）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "customer-h85",
+			"names": {
+				"zh-Hans": "蔡睡睡",
+				"zh-Hant": "蔡睡睡",
+				"ja": "グースカねむ子",
+				"en": "Suzie Snoozie"
+			},
+			"category": "儿童",
+			"description": {
+				"zh-Hans": "梦想是连续睡24小时"
+			},
+			"stats": {
+				"job": "最喜欢睡午觉",
+				"age": "儿童",
+				"sex": "女",
+				"facility": "图腾柱",
+				"level": 10,
+				"animal": "河马",
+				"speed": 8,
+				"skills": "运动 71 · 智力 65 · 感觉 26 · 感性 38",
+				"rewards": "游客等级 1 金钱 · 游客等级 7 剧情事件 · 游客等级 14 金钱",
+				"fund": 45390,
+				"requires": "游客何早休达到Lv. 7",
+				"progress": "Lv.7 投资：举办烤肉会"
+			},
+			"unlock": {
+				"zh-Hans": "投资：午睡时间"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 75 行（编号 85）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "customer-h70",
+			"names": {
+				"zh-Hans": "郑摄江",
+				"zh-Hant": "鄭攝江",
+				"ja": "知伊豆パシ江",
+				"en": "Cam Krazy"
+			},
+			"category": "青年",
+			"description": {
+				"zh-Hans": "最近用手机拍照"
+			},
+			"stats": {
+				"job": "摄影师",
+				"age": "青年",
+				"sex": "女",
+				"facility": "圆柱形石头",
+				"level": 14,
+				"animal": "老虎",
+				"speed": 10,
+				"skills": "运动 6 · 智力 18 · 感觉 54 · 感性 19",
+				"rewards": "游客等级 1 金钱 · 游客等级 7 剧情事件 · 游客等级 14 剧情事件",
+				"fund": 66120,
+				"requires": "游客蔡睡睡达到Lv. 7",
+				"arrival": "艺术家团队 13:00",
+				"progress": "Lv.7 投资：表演纸影戏；Lv.14 研究：蘑菇之家"
+			},
+			"unlock": {
+				"zh-Hans": "投资：举办烤肉会；随团体一同到来：艺术家团队"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 76 行（编号 70）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "customer-h75",
+			"names": {
+				"zh-Hans": "赵三明",
+				"zh-Hant": "趙三明",
+				"ja": "山度いちか",
+				"en": "Daisy Scout"
+			},
+			"category": "青年",
+			"description": {
+				"zh-Hans": "随身携带饭团和水壶"
+			},
+			"stats": {
+				"job": "郊游",
+				"age": "青年",
+				"sex": "女",
+				"facility": "公共厕所",
+				"level": 20,
+				"animal": "斑马",
+				"speed": 9,
+				"skills": "运动 65 · 智力 20 · 感觉 29 · 感性 12",
+				"rewards": "游客等级 1 剧情事件 · 游客等级 7 剧情事件 · 游客等级 14 金钱",
+				"fund": 62200,
+				"requires": "游客郑摄江达到Lv. 7",
+				"arrival": "自然系女生 14:00",
+				"progress": "Lv.1 动物：长颈鹿；Lv.7 投资：动物保护活动"
+			},
+			"unlock": {
+				"zh-Hans": "投资：表演纸影戏；随团体一同到来：自然系女生"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 77 行（编号 75）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "customer-h77",
+			"names": {
+				"zh-Hans": "陈山狮",
+				"zh-Hant": "陳山獅",
+				"ja": "獅子山ドリアンヌ",
+				"en": "Barb Arien"
+			},
+			"category": "儿童",
+			"description": {
+				"zh-Hans": "他的吼叫能传到十米开外"
+			},
+			"stats": {
+				"job": "野孩子",
+				"age": "儿童",
+				"sex": "女",
+				"facility": "开洞圆顶",
+				"level": 25,
+				"animal": "象龟",
+				"speed": 12,
+				"skills": "运动 66 · 智力 76 · 感觉 58 · 感性 11",
+				"rewards": "游客等级 1 金钱 · 游客等级 7 金钱 · 游客等级 14 剧情事件",
+				"fund": 209920,
+				"requires": "游客赵三明达到Lv. 7",
+				"arrival": "自然系女生 14:00",
+				"progress": "Lv.14 投资：时尚杂志写真摄影"
+			},
+			"unlock": {
+				"zh-Hans": "投资：动物保护活动；随团体一同到来：自然系女生"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 78 行（编号 77）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "customer-h52",
+			"names": {
+				"zh-Hans": "林叶菜",
+				"zh-Hant": "林葉菜",
+				"ja": "森林もり菜",
+				"en": "Eartha Love"
+			},
+			"category": "青年",
+			"description": {
+				"zh-Hans": "朋友当中有天空女孩和大海女孩"
+			},
+			"stats": {
+				"job": "森林女孩",
+				"age": "青年",
+				"sex": "女",
+				"facility": "自动贩卖机",
+				"level": 33,
+				"animal": "羊驼",
+				"speed": 8,
+				"skills": "运动 62 · 智力 71 · 感觉 63 · 感性 76",
+				"rewards": "游客等级 1 金钱 · 游客等级 7 剧情事件 · 游客等级 14 剧情事件",
+				"fund": 268110,
+				"requires": "游客陈山狮达到Lv. 14",
+				"arrival": "自然系女生 14:00",
+				"progress": "Lv.7 研究：燃烧的大自然；Lv.14 投资：花冠教室"
+			},
+			"unlock": {
+				"zh-Hans": "投资：时尚杂志写真摄影；随团体一同到来：自然系女生"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 79 行（编号 52）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "customer-h83",
+			"names": {
+				"zh-Hans": "齐恋花",
+				"zh-Hant": "齊戀花",
+				"ja": "椿かれん",
+				"en": "Reetha Weaver"
+			},
+			"category": "儿童",
+			"description": {
+				"zh-Hans": "不管什么花都能做成头冠"
+			},
+			"stats": {
+				"job": "花冠大师",
+				"age": "儿童",
+				"sex": "女",
+				"facility": "戏水池",
+				"level": 39,
+				"animal": "大朗",
+				"speed": 10,
+				"skills": "运动 11 · 智力 14 · 感觉 6 · 感性 64",
+				"rewards": "游客等级 1 金钱 · 游客等级 7 金钱 · 游客等级 14 剧情事件",
+				"fund": 329960,
+				"requires": "游客林叶菜达到Lv. 14",
+				"arrival": "自然系女生 14:00；游乐场儿童 12:00",
+				"progress": "Lv.14 动物：羊驼"
+			},
+			"unlock": {
+				"zh-Hans": "投资：花冠教室；随团体一同到来：自然系女生；随团体一同到来：游乐场儿童"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 80 行（编号 83）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "customer-h86",
+			"names": {
+				"zh-Hans": "卢冠男",
+				"zh-Hant": "盧冠男",
+				"ja": "ボーイッシュ涼",
+				"en": "Tommy Boyce"
+			},
+			"category": "儿童",
+			"description": {
+				"zh-Hans": "头发剪太短，看起来像男孩子"
+			},
+			"stats": {
+				"job": "假小子",
+				"age": "儿童",
+				"sex": "女",
+				"facility": "熊猫号（编号75）",
+				"level": 1,
+				"animal": "大象",
+				"speed": 10,
+				"skills": "运动 67 · 智力 64 · 感觉 27 · 感性 67",
+				"rewards": "游客等级 1 剧情事件 · 游客等级 7 剧情事件 · 游客等级 14 金钱",
+				"fund": 9430,
+				"requires": "公园内的动物数：至少5",
+				"progress": "Lv.1 投资：健康器材试用会；Lv.7 研究：呼啦圈"
+			},
+			"unlock": {
+				"zh-Hans": "投资：游园会"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 81 行（编号 86）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "customer-h55",
+			"names": {
+				"zh-Hans": "谢平凡",
+				"zh-Hant": "謝平凡",
+				"ja": "塀平凡子",
+				"en": "Mercy Pityfish"
+			},
+			"category": "中年",
+			"description": {
+				"zh-Hans": "很同情带孩子的油胡瓜鱼"
+			},
+			"stats": {
+				"job": "带孩子的主妇",
+				"age": "中年",
+				"sex": "女",
+				"facility": "红色长椅",
+				"level": 2,
+				"animal": "鸵鸟",
+				"speed": 8,
+				"skills": "运动 58 · 智力 32 · 感觉 77 · 感性 77",
+				"rewards": "游客等级 1 剧情事件 · 游客等级 7 剧情事件 · 游客等级 14 金钱",
+				"fund": 16530,
+				"requires": "游客卢冠男达到Lv. 1",
+				"progress": "Lv.1 研究：动物游乐设备组（编号113）；Lv.7 投资：招待幼儿园郊游"
+			},
+			"unlock": {
+				"zh-Hans": "投资：健康器材试用会"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 82 行（编号 55）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "customer-h61",
+			"names": {
+				"zh-Hans": "张田彩",
+				"zh-Hant": "張田彩",
+				"ja": "真田あやん",
+				"en": "Mel Oddie"
+			},
+			"category": "青年",
+			"description": {
+				"zh-Hans": "很憧憬唱歌的姐姐"
+			},
+			"stats": {
+				"job": "育婴师",
+				"age": "青年",
+				"sex": "女",
+				"facility": "蓝色长椅",
+				"level": 5,
+				"animal": "白鸟",
+				"speed": 10,
+				"skills": "运动 75 · 智力 77 · 感觉 69 · 感性 49",
+				"rewards": "游客等级 1 金钱 · 游客等级 7 剧情事件 · 游客等级 14 金钱",
+				"fund": 32240,
+				"requires": "游客谢平凡达到Lv. 7",
+				"arrival": "郊游的幼儿园 10:00；自然系女生 14:00",
+				"progress": "Lv.7 投资：读书会"
+			},
+			"unlock": {
+				"zh-Hans": "投资：招待幼儿园郊游；随团体一同到来：郊游的幼儿园；随团体一同到来：自然系女生"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 83 行（编号 61）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "customer-h71",
+			"names": {
+				"zh-Hans": "白阳阳",
+				"zh-Hant": "白陽陽",
+				"ja": "あだち陽子",
+				"en": "Donna Nayme"
+			},
+			"category": "中年",
+			"description": {
+				"zh-Hans": "经常观察鸟但不知道是什么种类"
+			},
+			"stats": {
+				"job": "鸟类观察家",
+				"age": "中年",
+				"sex": "女",
+				"facility": "野鸟观察小屋",
+				"level": 8,
+				"animal": "腊肠犬",
+				"speed": 10,
+				"skills": "运动 49 · 智力 62 · 感觉 6 · 感性 12",
+				"rewards": "游客等级 1 剧情事件 · 游客等级 7 剧情事件 · 游客等级 14 金钱",
+				"fund": 55680,
+				"requires": "游客张田彩达到Lv. 7",
+				"arrival": "自然系女生 14:00",
+				"progress": "Lv.1 研究：人与野鸟一家亲组合；Lv.7 投资：时尚秀"
+			},
+			"unlock": {
+				"zh-Hans": "投资：读书会；随团体一同到来：自然系女生"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 84 行（编号 71）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "customer-h76",
+			"names": {
+				"zh-Hans": "原爱嘉",
+				"zh-Hant": "原愛嘉",
+				"ja": "ジュクハラあいか",
+				"en": "Idella Idol"
+			},
+			"category": "青年",
+			"description": {
+				"zh-Hans": "从来没有去过原宿"
+			},
+			"stats": {
+				"job": "原宿系",
+				"age": "青年",
+				"sex": "女",
+				"facility": "看板",
+				"level": 12,
+				"animal": "野猪",
+				"speed": 10,
+				"skills": "运动 73 · 智力 64 · 感觉 63 · 感性 51",
+				"rewards": "游客等级 1 剧情事件 · 游客等级 7 剧情事件 · 游客等级 14 金钱",
+				"fund": 82760,
+				"requires": "游客白阳阳达到Lv. 7",
+				"progress": "Lv.1 研究：野性游乐设备组；Lv.7 投资：亲子配对大赛"
+			},
+			"unlock": {
+				"zh-Hans": "投资：时尚秀"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 85 行（编号 76）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "customer-h81",
+			"names": {
+				"zh-Hans": "向布丁",
+				"zh-Hant": "向布丁",
+				"ja": "ポポ島ぷりん",
+				"en": "Dovie Cooington"
+			},
+			"category": "儿童",
+			"description": {
+				"zh-Hans": "偶尔会被一大群鸽子追"
+			},
+			"stats": {
+				"job": "追鸽子",
+				"age": "儿童",
+				"sex": "女",
+				"facility": "综合运动场",
+				"level": 16,
+				"animal": "马",
+				"speed": 11,
+				"skills": "运动 28 · 智力 34 · 感觉 73 · 感性 41",
+				"rewards": "游客等级 1 金钱 · 游客等级 7 剧情事件 · 游客等级 14 金钱",
+				"fund": 166560,
+				"requires": "游客原爱嘉达到Lv. 7",
+				"arrival": "游乐场儿童 12:00",
+				"progress": "Lv.7 投资：投资附近的澡堂"
+			},
+			"unlock": {
+				"zh-Hans": "投资：亲子配对大赛；随团体一同到来：游乐场儿童"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 86 行（编号 81）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "customer-h88",
+			"names": {
+				"zh-Hans": "祝沙川",
+				"zh-Hant": "祝沙川",
+				"ja": "砂川ますみ",
+				"en": "Sandy Gutz"
+			},
+			"category": "儿童",
+			"description": {
+				"zh-Hans": "对沙浴和沙肝非常了解"
+			},
+			"stats": {
+				"job": "沙地大师",
+				"age": "儿童",
+				"sex": "女",
+				"facility": "轮胎怪兽",
+				"level": 20,
+				"animal": "袋鼠",
+				"speed": 10,
+				"skills": "运动 6 · 智力 18 · 感觉 49 · 感性 61",
+				"rewards": "游客等级 1 金钱 · 游客等级 7 剧情事件 · 游客等级 14 金钱",
+				"fund": 227360,
+				"requires": "游客向布丁达到Lv. 7",
+				"arrival": "游乐场儿童 12:00",
+				"progress": "Lv.7 投资：举办芭蕾舞公演"
+			},
+			"unlock": {
+				"zh-Hans": "投资：投资附近的澡堂；随团体一同到来：游乐场儿童"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 87 行（编号 88）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "customer-h54",
+			"names": {
+				"zh-Hans": "凌舞鹤",
+				"zh-Hant": "淩舞鶴",
+				"ja": "鶴川舞子",
+				"en": "Grace Flapperson"
+			},
+			"category": "青年",
+			"description": {
+				"zh-Hans": "梦想就是跳出鹤一样优雅的舞蹈"
+			},
+			"stats": {
+				"job": "芭蕾舞者",
+				"age": "青年",
+				"sex": "女",
+				"facility": "圆柱形石头",
+				"level": 25,
+				"animal": "章鱼星人",
+				"speed": 10,
+				"skills": "运动 21 · 智力 17 · 感觉 51 · 感性 35",
+				"rewards": "游客等级 1 金钱 · 游客等级 7 剧情事件 · 游客等级 14 金钱",
+				"fund": 297520,
+				"requires": "游客祝沙川达到Lv. 7",
+				"progress": "Lv.7 投资：邀请吉祥物"
+			},
+			"unlock": {
+				"zh-Hans": "投资：举办芭蕾舞公演"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 88 行（编号 54）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "customer-h65",
+			"names": {
+				"zh-Hans": "田妮兔",
+				"zh-Hant": "田妮兔",
+				"ja": "うさ田にここ",
+				"en": "Miss Cott"
+			},
+			"category": "青年",
+			"description": {
+				"zh-Hans": "布偶装是身体的一部分"
+			},
+			"stats": {
+				"job": "最喜欢动物",
+				"age": "青年",
+				"sex": "女",
+				"facility": "公共厕所",
+				"level": 33,
+				"animal": "白熊",
+				"speed": 9,
+				"skills": "运动 45 · 智力 78 · 感觉 22 · 感性 27",
+				"rewards": "游客等级 1 金钱 · 游客等级 7 剧情事件 · 游客等级 14 金钱",
+				"fund": 374320,
+				"requires": "游客凌舞鹤达到Lv. 7",
+				"progress": "Lv.7 投资：想象节日"
+			},
+			"unlock": {
+				"zh-Hans": "投资：邀请吉祥物"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 89 行（编号 65）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "customer-h84",
+			"names": {
+				"zh-Hans": "单美秘",
+				"zh-Hant": "單美秘",
+				"ja": "花山ひめ美",
+				"en": "Princessa Peaches"
+			},
+			"category": "儿童",
+			"description": {
+				"zh-Hans": "偷偷溜出城堡来到公园"
+			},
+			"stats": {
+				"job": "公主",
+				"age": "儿童",
+				"sex": "女",
+				"facility": "气球屋",
+				"level": 38,
+				"animal": "企鹅",
+				"speed": 10,
+				"skills": "运动 46 · 智力 15 · 感觉 47 · 感性 65",
+				"rewards": "游客等级 1 金钱 · 游客等级 7 金钱 · 游客等级 14 金钱",
+				"fund": 458560,
+				"requires": "游客田妮兔达到Lv. 7"
+			},
+			"unlock": {
+				"zh-Hans": "投资：想象节日"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 90 行（编号 84）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "customer-h90",
+			"names": {
+				"zh-Hans": "开罗君",
+				"zh-Hant": "開羅君"
+			},
+			"category": "青年",
+			"description": {
+				"zh-Hans": "8兆的超高性能头脑"
+			},
+			"stats": {
+				"job": "开罗君",
+				"age": "青年",
+				"sex": "男",
+				"facility": "开罗小屋",
+				"level": 100,
+				"animal": "狗",
+				"speed": 12,
+				"skills": "运动 76 · 智力 12 · 感觉 8 · 感性 15",
+				"rewards": "游客等级 1 金钱 · 游客等级 7 金钱 · 游客等级 14 金钱",
+				"fund": 665360,
+				"requires": "大奖赛开罗公园杯至少获胜过一次",
+				"arrival": "开罗公园住客 18:00；谜之机器人集团 15:00"
+			},
+			"unlock": {
+				"zh-Hans": "投资：出售豆沙包；随团体一同到来：开罗公园住客；随团体一同到来：谜之机器人集团"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 91 行（编号 90）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "customer-h91",
+			"names": {
+				"zh-Hans": "开罗姬",
+				"zh-Hant": "開羅姬"
+			},
+			"category": "青年",
+			"description": {
+				"zh-Hans": "以一招炸裂拳赢得选美"
+			},
+			"stats": {
+				"job": "开罗姬",
+				"age": "青年",
+				"sex": "女",
+				"facility": "火箭展望台",
+				"level": 110,
+				"animal": "松鼠",
+				"speed": 11,
+				"skills": "运动 57 · 智力 67 · 感觉 40 · 感性 33",
+				"rewards": "游客等级 1 剧情事件 · 游客等级 7 金钱 · 游客等级 14 金钱",
+				"fund": 854000,
+				"requires": "挑战宝藏的传说至少完成过一次和挑战培养榉树至少完成过一次和挑战培育大朗至少完成过一次",
+				"arrival": "开罗公园住客 18:00",
+				"progress": "Lv.1 研究：世界英雄游乐设备"
+			},
+			"unlock": {
+				"zh-Hans": "投资：投资最高级甜品店；随团体一同到来：开罗公园住客"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 92 行（编号 91）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "customer-h92",
+			"names": {
+				"zh-Hans": "歪罗君",
+				"zh-Hant": "歪羅君"
+			},
+			"category": "中年",
+			"description": {
+				"zh-Hans": "到处卖黄金色的威化饼"
+			},
+			"stats": {
+				"job": "歪罗君",
+				"age": "中年",
+				"sex": "男",
+				"facility": "洞窟",
+				"level": 104,
+				"animal": "犀牛",
+				"speed": 8,
+				"skills": "运动 61 · 智力 41 · 感觉 37 · 感性 10",
+				"rewards": "游客等级 1 剧情事件 · 游客等级 7 金钱 · 游客等级 14 金钱",
+				"fund": 850000,
+				"requires": "公园内的章鱼星人：至少1和公园内的开罗犬：至少1和公园内的大朗：至少1",
+				"arrival": "开罗公园住客 18:00",
+				"progress": "Lv.1 研究：火箭型店铺"
+			},
+			"unlock": {
+				"zh-Hans": "投资：密会；随团体一同到来：开罗公园住客"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 93 行（编号 92）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "customer-h93",
+			"names": {
+				"zh-Hans": "熊克斯",
+				"zh-Hant": "熊克斯"
+			},
+			"category": "老年",
+			"description": {
+				"zh-Hans": "森野熊工厂店的大人物"
+			},
+			"stats": {
+				"job": "熊克斯",
+				"age": "老年",
+				"sex": "男",
+				"facility": "海盗船",
+				"level": 84,
+				"animal": "熊",
+				"speed": 10,
+				"skills": "运动 60 · 智力 53 · 感觉 20 · 感性 57",
+				"rewards": "游客等级 1 剧情事件 · 游客等级 7 金钱 · 游客等级 14 金钱",
+				"fund": 851400,
+				"requires": "已挖掘的格子数：至少2,600",
+				"arrival": "开罗公园住客 18:00",
+				"progress": "Lv.1 研究：轻飘气球游乐设备"
+			},
+			"unlock": {
+				"zh-Hans": "投资：击落耳环；随团体一同到来：开罗公园住客"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 94 行（编号 93）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "customer-h94",
+			"names": {
+				"zh-Hans": "小园",
+				"zh-Hant": "小園",
+				"ja": "ひしょ子",
+				"en": "Secretary"
+			},
+			"category": "青年",
+			"description": {
+				"zh-Hans": "年龄不详的超强美女秘书"
+			},
+			"stats": {
+				"job": "秘书子",
+				"age": "青年",
+				"sex": "女",
+				"facility": "铝垃圾箱",
+				"level": 124,
+				"animal": "羊驼",
+				"speed": 10,
+				"skills": "运动 13 · 智力 23 · 感觉 68 · 感性 19",
+				"rewards": "游客等级 1 金钱 · 游客等级 7 剧情事件 · 游客等级 14 金钱",
+				"fund": 999990,
+				"requires": "已达到公园评价排名11或更高",
+				"arrival": "开罗公园住客 18:00",
+				"progress": "Lv.7 研究：开放开罗广场区域"
+			},
+			"unlock": {
+				"zh-Hans": "投资：成为股东；随团体一同到来：开罗公园住客"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 95 行（编号 94）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "customer-h95",
+			"names": {
+				"zh-Hans": "摔跤手",
+				"zh-Hant": "摔跤手"
+			},
+			"category": "中年",
+			"description": {
+				"zh-Hans": "特技是德式薯条过肩摔"
+			},
+			"stats": {
+				"job": "摔跤手",
+				"age": "中年",
+				"sex": "男",
+				"facility": "开罗超人",
+				"level": 42,
+				"animal": "猩猩",
+				"speed": 7,
+				"skills": "运动 63 · 智力 46 · 感觉 23 · 感性 27",
+				"rewards": "游客等级 1 金钱 · 游客等级 7 金钱 · 游客等级 14 金钱",
+				"fund": 795000,
+				"requires": "已完成4场大奖赛"
+			},
+			"unlock": {
+				"zh-Hans": "投资：模拟摔跤比赛"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 96 行（编号 95）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "customer-h96",
+			"names": {
+				"zh-Hans": "饼本",
+				"zh-Hant": "餅本"
+			},
+			"category": "中年",
+			"description": {
+				"zh-Hans": "我是饼本"
+			},
+			"stats": {
+				"job": "饼本",
+				"age": "中年",
+				"sex": "男",
+				"facility": "图腾柱",
+				"level": 60,
+				"speed": 10,
+				"skills": "运动 53 · 智力 48 · 感觉 60 · 感性 51",
+				"rewards": "游客等级 1 金钱 · 游客等级 7 金钱 · 游客等级 14 金钱"
+			},
+			"unlock": {
+				"zh-Hans": "剧情事件：首次完成挑战宝藏的传说"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 97 行（编号 96）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		}
+	]
+}

@@ -1,0 +1,660 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "social-dev-story",
+	"type": "skill",
+	"label": "员工技能",
+	"columns": {
+		"effect": {
+			"label": "技能效果"
+		},
+		"book": {
+			"label": "对应技能道具"
+		},
+		"minCost": {
+			"label": "图鉴最低初始成本"
+		},
+		"cheapest": {
+			"label": "最低成本员工（初始）"
+		},
+		"rewardStaff": {
+			"label": "开发奖励可得员工"
+		}
+	},
+	"items": [
+		{
+			"id": "skill-1",
+			"names": {
+				"zh-Hans": "过量输出",
+				"ja": "ｵｰﾊﾞｰｷﾙ",
+				"en": "Overkill"
+			},
+			"stats": {
+				"effect": "创意体力为零时仍能稳定计入游戏参数。",
+				"book": "技能：过量输出",
+				"minCost": 2,
+				"cheapest": "田中山健太",
+				"rewardStaff": "田中山健太、江川笔美、松山六月、詹姆斯太郎、饭岛软子、滨山鳐福、威廉盖瑞、与那霸蛇雄、巴黎梦子"
+			},
+			"note": "中文暂译。",
+			"verified": false,
+			"source": "Android 联网版 2.5.0 APK 日英语言包 xls/skill.txt ID 0；item 54；按 staff.txt ID 27–129 的初始技能与成本汇总，开发奖励按员工获取途径筛选（https://wikiwiki.jp/kairoparknew/snsdev/05）"
+		},
+		{
+			"id": "skill-2",
+			"names": {
+				"zh-Hans": "热爱开会",
+				"ja": "打ち合わせ好き",
+				"en": "Loving Meetings"
+			},
+			"stats": {
+				"effect": "在开发室休息时更容易积累会议点数。",
+				"book": "技能：热爱开会",
+				"minCost": 2,
+				"cheapest": "牧岛八子",
+				"rewardStaff": "牧岛八子"
+			},
+			"note": "中文暂译。",
+			"verified": false,
+			"source": "Android 联网版 2.5.0 APK 日英语言包 xls/skill.txt ID 1；item 55；按 staff.txt ID 27–129 的初始技能与成本汇总，开发奖励按员工获取途径筛选（https://wikiwiki.jp/kairoparknew/snsdev/05）"
+		},
+		{
+			"id": "skill-3",
+			"names": {
+				"zh-Hans": "热情之心",
+				"ja": "情熱の心",
+				"en": "Motivated"
+			},
+			"stats": {
+				"effect": "受伤时更容易积累气场。",
+				"book": "技能：热情之心",
+				"minCost": 2,
+				"cheapest": "山田糊涂介、秋田雾子",
+				"rewardStaff": "山田糊涂介、秋田雾子"
+			},
+			"note": "中文暂译。",
+			"verified": false,
+			"source": "Android 联网版 2.5.0 APK 日英语言包 xls/skill.txt ID 2；item 56；按 staff.txt ID 27–129 的初始技能与成本汇总，开发奖励按员工获取途径筛选（https://wikiwiki.jp/kairoparknew/snsdev/05）"
+		},
+		{
+			"id": "skill-4",
+			"names": {
+				"zh-Hans": "气场高手",
+				"ja": "オーラ上手",
+				"en": "Aura Expert"
+			},
+			"stats": {
+				"effect": "气场发动时效果增强。",
+				"book": "技能：气场高手",
+				"minCost": 8,
+				"cheapest": "原辰子",
+				"rewardStaff": "原辰子、鲜摘新鲜、朝龙翔造、乡广子"
+			},
+			"note": "中文暂译。",
+			"verified": false,
+			"source": "Android 联网版 2.5.0 APK 日英语言包 xls/skill.txt ID 3；item 57；按 staff.txt ID 27–129 的初始技能与成本汇总，开发奖励按员工获取途径筛选（https://wikiwiki.jp/kairoparknew/snsdev/05）"
+		},
+		{
+			"id": "skill-5",
+			"names": {
+				"zh-Hans": "赚钱达人",
+				"ja": "儲けの達人",
+				"en": "Financially Savvy"
+			},
+			"stats": {
+				"effect": "擅长创意的金钱奖励等级提高1级。",
+				"book": "技能：赚钱达人",
+				"minCost": 2,
+				"cheapest": "惠比寿普雷斯雄、小宫山樱美、米饭健藏",
+				"rewardStaff": "惠比寿普雷斯雄、小宫山樱美、米饭健藏"
+			},
+			"note": "中文暂译。",
+			"verified": false,
+			"source": "Android 联网版 2.5.0 APK 日英语言包 xls/skill.txt ID 4；item 58；按 staff.txt ID 27–129 的初始技能与成本汇总，开发奖励按员工获取途径筛选（https://wikiwiki.jp/kairoparknew/snsdev/05）"
+		},
+		{
+			"id": "skill-6",
+			"names": {
+				"zh-Hans": "道具博士",
+				"ja": "ｱｲﾃﾑ博士",
+				"en": "Item Appraisal"
+			},
+			"stats": {
+				"effect": "擅长创意的道具宝箱等级提高1级。",
+				"book": "技能：道具博士",
+				"minCost": 5,
+				"cheapest": "绅士五本木",
+				"rewardStaff": "绅士五本木"
+			},
+			"note": "中文暂译。",
+			"verified": false,
+			"source": "Android 联网版 2.5.0 APK 日英语言包 xls/skill.txt ID 5；item 59；按 staff.txt ID 27–129 的初始技能与成本汇总，开发奖励按员工获取途径筛选（https://wikiwiki.jp/kairoparknew/snsdev/05）"
+		},
+		{
+			"id": "skill-7",
+			"names": {
+				"zh-Hans": "朋友众多",
+				"ja": "友達いっぱい",
+				"en": "Social Butterfly"
+			},
+			"stats": {
+				"effect": "擅长创意的应聘奖励等级提高1级。",
+				"book": "技能：朋友众多",
+				"minCost": 5,
+				"cheapest": "埼玉忠夫",
+				"rewardStaff": "埼玉忠夫"
+			},
+			"note": "中文暂译。",
+			"verified": false,
+			"source": "Android 联网版 2.5.0 APK 日英语言包 xls/skill.txt ID 6；item 60；按 staff.txt ID 27–129 的初始技能与成本汇总，开发奖励按员工获取途径筛选（https://wikiwiki.jp/kairoparknew/snsdev/05）"
+		},
+		{
+			"id": "skill-8",
+			"names": {
+				"zh-Hans": "资料收集达人",
+				"ja": "資料収集名人",
+				"en": "Clever Researcher"
+			},
+			"stats": {
+				"effect": "擅长创意的创意奖励等级提高1级。",
+				"book": "技能：资料收集达人",
+				"minCost": 2,
+				"cheapest": "大岛哈米太郎、岛田琪拉琳",
+				"rewardStaff": "大岛哈米太郎、岛田琪拉琳"
+			},
+			"note": "中文暂译。",
+			"verified": false,
+			"source": "Android 联网版 2.5.0 APK 日英语言包 xls/skill.txt ID 7；item 61；按 staff.txt ID 27–129 的初始技能与成本汇总，开发奖励按员工获取途径筛选（https://wikiwiki.jp/kairoparknew/snsdev/05）"
+		},
+		{
+			"id": "skill-9",
+			"names": {
+				"zh-Hans": "策划加料",
+				"ja": "企画にﾁｮｲ足し",
+				"en": "Good Planning"
+			},
+			"stats": {
+				"effect": "为擅长的类型构思企划时提高完成度。",
+				"book": "技能：策划加料",
+				"minCost": 8,
+				"cheapest": "长岛汪太郎、乔治布兹美",
+				"rewardStaff": "长岛汪太郎、乔治布兹美、泡泡糖美、萨摩半次郎"
+			},
+			"note": "中文暂译。",
+			"verified": false,
+			"source": "Android 联网版 2.5.0 APK 日英语言包 xls/skill.txt ID 8；item 62；按 staff.txt ID 27–129 的初始技能与成本汇总，开发奖励按员工获取途径筛选（https://wikiwiki.jp/kairoparknew/snsdev/05）"
+		},
+		{
+			"id": "skill-10",
+			"names": {
+				"zh-Hans": "内部指导",
+				"ja": "社内コーチング",
+				"en": "Employee Training"
+			},
+			"stats": {
+				"effect": "队员获得更多强化经验。",
+				"book": "技能：内部指导",
+				"minCost": 9,
+				"cheapest": "杉本义雄",
+				"rewardStaff": "杉本义雄"
+			},
+			"note": "中文暂译。",
+			"verified": false,
+			"source": "Android 联网版 2.5.0 APK 日英语言包 xls/skill.txt ID 9；item 63；按 staff.txt ID 27–129 的初始技能与成本汇总，开发奖励按员工获取途径筛选（https://wikiwiki.jp/kairoparknew/snsdev/05）"
+		},
+		{
+			"id": "skill-11",
+			"names": {
+				"zh-Hans": "组合名家",
+				"ja": "組合せ名人",
+				"en": "Mix 'n' Match"
+			},
+			"stats": {
+				"effect": "组合擅长的创意时效果增强。",
+				"book": "技能：组合名家",
+				"minCost": 2,
+				"cheapest": "坛米子、夏蜜柑",
+				"rewardStaff": "坛米子、夏蜜柑"
+			},
+			"note": "中文暂译。",
+			"verified": false,
+			"source": "Android 联网版 2.5.0 APK 日英语言包 xls/skill.txt ID 10；item 64；按 staff.txt ID 27–129 的初始技能与成本汇总，开发奖励按员工获取途径筛选（https://wikiwiki.jp/kairoparknew/snsdev/05）"
+		},
+		{
+			"id": "skill-12",
+			"names": {
+				"zh-Hans": "兴致开发",
+				"ja": "ノリノリ開発",
+				"en": "Quick Dev"
+			},
+			"stats": {
+				"effect": "自身开发速度持续提高。",
+				"book": "技能：兴致开发",
+				"minCost": 2,
+				"cheapest": "桃田秀彦",
+				"rewardStaff": "桃田秀彦、南野克、光山源二"
+			},
+			"note": "中文暂译。",
+			"verified": false,
+			"source": "Android 联网版 2.5.0 APK 日英语言包 xls/skill.txt ID 11；item 65；按 staff.txt ID 27–129 的初始技能与成本汇总，开发奖励按员工获取途径筛选（https://wikiwiki.jp/kairoparknew/snsdev/05）"
+		},
+		{
+			"id": "skill-13",
+			"names": {
+				"zh-Hans": "极速开发",
+				"ja": "マッハ開発",
+				"en": "Rocket Fast Dev"
+			},
+			"stats": {
+				"effect": "自身开发速度持续大幅提高。",
+				"book": "技能：极速开发",
+				"minCost": 23,
+				"cheapest": "寿司猫田三十朗"
+			},
+			"note": "中文暂译。",
+			"verified": false,
+			"source": "Android 联网版 2.5.0 APK 日英语言包 xls/skill.txt ID 12；item 66；按 staff.txt ID 27–129 的初始技能与成本汇总，开发奖励按员工获取途径筛选（https://wikiwiki.jp/kairoparknew/snsdev/05）"
+		},
+		{
+			"id": "skill-14",
+			"names": {
+				"zh-Hans": "体贴达人",
+				"ja": "気配り名人",
+				"en": "Attentive"
+			},
+			"stats": {
+				"effect": "有时为周围员工抵挡一半伤害。",
+				"book": "技能：体贴达人",
+				"minCost": 8,
+				"cheapest": "米切尔霍伊切尔",
+				"rewardStaff": "东野久留米、米切尔霍伊切尔"
+			},
+			"note": "中文暂译。",
+			"verified": false,
+			"source": "Android 联网版 2.5.0 APK 日英语言包 xls/skill.txt ID 13；item 67；按 staff.txt ID 27–129 的初始技能与成本汇总，开发奖励按员工获取途径筛选（https://wikiwiki.jp/kairoparknew/snsdev/05）"
+		},
+		{
+			"id": "skill-15",
+			"names": {
+				"zh-Hans": "防御大师",
+				"ja": "防御の達人",
+				"en": "Defender"
+			},
+			"stats": {
+				"effect": "有时为周围员工抵挡全部伤害。",
+				"book": "技能：防御大师",
+				"minCost": 70,
+				"cheapest": "千叶县"
+			},
+			"note": "中文暂译。",
+			"verified": false,
+			"source": "Android 联网版 2.5.0 APK 日英语言包 xls/skill.txt ID 14；item 68；按 staff.txt ID 27–129 的初始技能与成本汇总，开发奖励按员工获取途径筛选（https://wikiwiki.jp/kairoparknew/snsdev/05）"
+		},
+		{
+			"id": "skill-16",
+			"names": {
+				"zh-Hans": "治愈系",
+				"ja": "癒しキャラ",
+				"en": "Soothing Personality"
+			},
+			"stats": {
+				"effect": "发动气场时恢复周围员工的体力。",
+				"book": "技能：治愈系",
+				"minCost": 5,
+				"cheapest": "井江野芽衣子、赤井西葫芦",
+				"rewardStaff": "井江野芽衣子、赤井西葫芦"
+			},
+			"note": "中文暂译。",
+			"verified": false,
+			"source": "Android 联网版 2.5.0 APK 日英语言包 xls/skill.txt ID 15；item 69；按 staff.txt ID 27–129 的初始技能与成本汇总，开发奖励按员工获取途径筛选（https://wikiwiki.jp/kairoparknew/snsdev/05）"
+		},
+		{
+			"id": "skill-17",
+			"names": {
+				"zh-Hans": "调试高手",
+				"ja": "デバッグ上手",
+				"en": "Skilled Debugger"
+			},
+			"stats": {
+				"effect": "排除漏洞的效率为通常的2倍。",
+				"book": "技能：调试高手",
+				"minCost": 2,
+				"cheapest": "火腿坂蜜瓜子、梅田果冻、小日向桃",
+				"rewardStaff": "火腿坂蜜瓜子、梅田果冻、小日向桃、大竹秀武"
+			},
+			"note": "中文暂译。",
+			"verified": false,
+			"source": "Android 联网版 2.5.0 APK 日英语言包 xls/skill.txt ID 16；item 70；按 staff.txt ID 27–129 的初始技能与成本汇总，开发奖励按员工获取途径筛选（https://wikiwiki.jp/kairoparknew/snsdev/05）"
+		},
+		{
+			"id": "skill-18",
+			"names": {
+				"zh-Hans": "调试大师",
+				"ja": "デバッグの達人",
+				"en": "Master Debugger"
+			},
+			"stats": {
+				"effect": "排除漏洞的效率为通常的3倍。",
+				"book": "技能：调试大师",
+				"minCost": 8,
+				"cheapest": "宇佐美耳雄",
+				"rewardStaff": "高梨岚、宇佐美耳雄、我田引水、迈克春夫"
+			},
+			"note": "中文暂译。",
+			"verified": false,
+			"source": "Android 联网版 2.5.0 APK 日英语言包 xls/skill.txt ID 17；item 71；按 staff.txt ID 27–129 的初始技能与成本汇总，开发奖励按员工获取途径筛选（https://wikiwiki.jp/kairoparknew/snsdev/05）"
+		},
+		{
+			"id": "skill-19",
+			"names": {
+				"zh-Hans": "特殊气场梅",
+				"ja": "特殊オーラ梅",
+				"en": "Aura Attack S"
+			},
+			"stats": {
+				"effect": "发动气场时造成500点伤害。",
+				"book": "技能：特殊气场梅",
+				"minCost": 2,
+				"cheapest": "犬冢波妮子、大藤水晶",
+				"rewardStaff": "犬冢波妮子、大藤水晶"
+			},
+			"note": "中文暂译。",
+			"verified": false,
+			"source": "Android 联网版 2.5.0 APK 日英语言包 xls/skill.txt ID 18；item 72；按 staff.txt ID 27–129 的初始技能与成本汇总，开发奖励按员工获取途径筛选（https://wikiwiki.jp/kairoparknew/snsdev/05）"
+		},
+		{
+			"id": "skill-20",
+			"names": {
+				"zh-Hans": "特殊气场竹",
+				"ja": "特殊オーラ竹",
+				"en": "Aura Attack M"
+			},
+			"stats": {
+				"effect": "发动气场时造成1500点伤害。",
+				"book": "技能：特殊气场竹",
+				"minCost": 5,
+				"cheapest": "仓田进、毒岛典夫",
+				"rewardStaff": "仓田进、毒岛典夫"
+			},
+			"note": "中文暂译。",
+			"verified": false,
+			"source": "Android 联网版 2.5.0 APK 日英语言包 xls/skill.txt ID 19；item 73；按 staff.txt ID 27–129 的初始技能与成本汇总，开发奖励按员工获取途径筛选（https://wikiwiki.jp/kairoparknew/snsdev/05）"
+		},
+		{
+			"id": "skill-21",
+			"names": {
+				"zh-Hans": "特殊气场松",
+				"ja": "特殊オーラ松",
+				"en": "Aura Attack L"
+			},
+			"stats": {
+				"effect": "发动气场时造成5000点伤害。",
+				"book": "技能：特殊气场松",
+				"minCost": 25,
+				"cheapest": "棉花糖大王"
+			},
+			"note": "中文暂译。",
+			"verified": false,
+			"source": "Android 联网版 2.5.0 APK 日英语言包 xls/skill.txt ID 20；item 74；按 staff.txt ID 27–129 的初始技能与成本汇总，开发奖励按员工获取途径筛选（https://wikiwiki.jp/kairoparknew/snsdev/05）"
+		},
+		{
+			"id": "skill-22",
+			"names": {
+				"zh-Hans": "策划领队",
+				"ja": "ﾌﾟﾗﾝﾅﾘｰﾀﾞｰ",
+				"en": "Lead Planner"
+			},
+			"stats": {
+				"effect": "开发时暂时提高邻座策划系员工的全部能力。",
+				"book": "技能：策划领队",
+				"minCost": 8,
+				"cheapest": "酱油光代",
+				"rewardStaff": "石川半藏门、酱油光代"
+			},
+			"note": "中文暂译。",
+			"verified": false,
+			"source": "Android 联网版 2.5.0 APK 日英语言包 xls/skill.txt ID 21；item 75；按 staff.txt ID 27–129 的初始技能与成本汇总，开发奖励按员工获取途径筛选（https://wikiwiki.jp/kairoparknew/snsdev/05）"
+		},
+		{
+			"id": "skill-23",
+			"names": {
+				"zh-Hans": "程序领队",
+				"ja": "ﾌﾟﾛｸﾞﾗﾏﾘｰﾀﾞｰ",
+				"en": "Lead Programmer"
+			},
+			"stats": {
+				"effect": "开发时暂时提高邻座程序系员工的全部能力。",
+				"book": "技能：程序领队",
+				"minCost": 9,
+				"cheapest": "小松暖洋洋",
+				"rewardStaff": "小松暖洋洋"
+			},
+			"note": "中文暂译。",
+			"verified": false,
+			"source": "Android 联网版 2.5.0 APK 日英语言包 xls/skill.txt ID 22；item 76；按 staff.txt ID 27–129 的初始技能与成本汇总，开发奖励按员工获取途径筛选（https://wikiwiki.jp/kairoparknew/snsdev/05）"
+		},
+		{
+			"id": "skill-24",
+			"names": {
+				"zh-Hans": "设计领队",
+				"ja": "ﾃﾞｻﾞｲﾅﾘｰﾀﾞｰ",
+				"en": "Lead Designer"
+			},
+			"stats": {
+				"effect": "开发时暂时提高邻座设计系员工的全部能力。",
+				"book": "技能：设计领队",
+				"minCost": 8,
+				"cheapest": "小金井美雪",
+				"rewardStaff": "小金井美雪、花头良美"
+			},
+			"note": "中文暂译。",
+			"verified": false,
+			"source": "Android 联网版 2.5.0 APK 日英语言包 xls/skill.txt ID 23；item 77；按 staff.txt ID 27–129 的初始技能与成本汇总，开发奖励按员工获取途径筛选（https://wikiwiki.jp/kairoparknew/snsdev/05）"
+		},
+		{
+			"id": "skill-25",
+			"names": {
+				"zh-Hans": "音效领队",
+				"ja": "ｻｳﾝﾄﾞﾘｰﾀﾞｰ",
+				"en": "Lead Sound Engineer"
+			},
+			"stats": {
+				"effect": "开发时暂时提高邻座音效系员工的全部能力。",
+				"book": "技能：音效领队",
+				"minCost": 8,
+				"cheapest": "水田鼹朗",
+				"rewardStaff": "水田鼹朗"
+			},
+			"note": "中文暂译。",
+			"verified": false,
+			"source": "Android 联网版 2.5.0 APK 日英语言包 xls/skill.txt ID 24；item 78；按 staff.txt ID 27–129 的初始技能与成本汇总，开发奖励按员工获取途径筛选（https://wikiwiki.jp/kairoparknew/snsdev/05）"
+		},
+		{
+			"id": "skill-26",
+			"names": {
+				"zh-Hans": "网络领队",
+				"ja": "ｴﾝｼﾞﾆｱﾘｰﾀﾞｰ",
+				"en": "Lead Networker"
+			},
+			"stats": {
+				"effect": "开发时暂时提高邻座网络系员工的全部能力。",
+				"book": "技能：网络领队",
+				"minCost": 8,
+				"cheapest": "绳文太郎",
+				"rewardStaff": "绳文太郎、霍利堀米"
+			},
+			"note": "中文暂译。",
+			"verified": false,
+			"source": "Android 联网版 2.5.0 APK 日英语言包 xls/skill.txt ID 25；item 79；按 staff.txt ID 27–129 的初始技能与成本汇总，开发奖励按员工获取途径筛选（https://wikiwiki.jp/kairoparknew/snsdev/05）"
+		},
+		{
+			"id": "skill-27",
+			"names": {
+				"zh-Hans": "团队创意",
+				"ja": "ﾁｰﾑ発想力",
+				"en": "Rich Imagination"
+			},
+			"stats": {
+				"effect": "开发时提高周围员工的创意能力。",
+				"book": "技能：团队创意",
+				"minCost": 70,
+				"cheapest": "软子公主"
+			},
+			"note": "中文暂译。",
+			"verified": false,
+			"source": "Android 联网版 2.5.0 APK 日英语言包 xls/skill.txt ID 26；item 80；按 staff.txt ID 27–129 的初始技能与成本汇总，开发奖励按员工获取途径筛选（https://wikiwiki.jp/kairoparknew/snsdev/05）"
+		},
+		{
+			"id": "skill-28",
+			"names": {
+				"zh-Hans": "团队编程",
+				"ja": "ﾁｰﾑﾌﾟﾛｸﾞﾗﾑ力",
+				"en": "Programming Wizard"
+			},
+			"stats": {
+				"effect": "开发时提高周围员工的编程能力。",
+				"book": "技能：团队编程",
+				"minCost": 70,
+				"cheapest": "森野熊大"
+			},
+			"note": "中文暂译。",
+			"verified": false,
+			"source": "Android 联网版 2.5.0 APK 日英语言包 xls/skill.txt ID 27；item 81；按 staff.txt ID 27–129 的初始技能与成本汇总，开发奖励按员工获取途径筛选（https://wikiwiki.jp/kairoparknew/snsdev/05）"
+		},
+		{
+			"id": "skill-29",
+			"names": {
+				"zh-Hans": "团队美术",
+				"ja": "ﾁｰﾑｸﾞﾗﾌｨｯｸ力",
+				"en": "Gorgeous Graphics"
+			},
+			"stats": {
+				"effect": "开发时提高周围员工的美术能力。",
+				"book": "技能：团队美术",
+				"minCost": 70,
+				"cheapest": "黑猩猩G"
+			},
+			"note": "中文暂译。",
+			"verified": false,
+			"source": "Android 联网版 2.5.0 APK 日英语言包 xls/skill.txt ID 28；item 82；按 staff.txt ID 27–129 的初始技能与成本汇总，开发奖励按员工获取途径筛选（https://wikiwiki.jp/kairoparknew/snsdev/05）"
+		},
+		{
+			"id": "skill-30",
+			"names": {
+				"zh-Hans": "团队音效",
+				"ja": "ﾁｰﾑｻｳﾝﾄﾞ力",
+				"en": "Composer"
+			},
+			"stats": {
+				"effect": "开发时提高周围员工的音效能力。",
+				"book": "技能：团队音效",
+				"minCost": 70,
+				"cheapest": "开罗君"
+			},
+			"note": "中文暂译。",
+			"verified": false,
+			"source": "Android 联网版 2.5.0 APK 日英语言包 xls/skill.txt ID 29；item 83；按 staff.txt ID 27–129 的初始技能与成本汇总，开发奖励按员工获取途径筛选（https://wikiwiki.jp/kairoparknew/snsdev/05）"
+		},
+		{
+			"id": "skill-31",
+			"names": {
+				"zh-Hans": "团队网络",
+				"ja": "ﾁｰﾑﾈｯﾄﾜｰｸ力",
+				"en": "All Connected"
+			},
+			"stats": {
+				"effect": "开发时提高周围员工的网络能力。",
+				"book": "技能：团队网络",
+				"minCost": 70,
+				"cheapest": "歪罗君"
+			},
+			"note": "中文暂译。",
+			"verified": false,
+			"source": "Android 联网版 2.5.0 APK 日英语言包 xls/skill.txt ID 30；item 84；按 staff.txt ID 27–129 的初始技能与成本汇总，开发奖励按员工获取途径筛选（https://wikiwiki.jp/kairoparknew/snsdev/05）"
+		},
+		{
+			"id": "skill-32",
+			"names": {
+				"zh-Hans": "服务精神",
+				"ja": "ｻｰﾋﾞｽ精神",
+				"en": "Fan Pleaser"
+			},
+			"stats": {
+				"effect": "开发时自身对耐玩度的贡献变为1.2倍。",
+				"book": "技能：服务精神",
+				"minCost": 27,
+				"cheapest": "根津米奇"
+			},
+			"note": "中文暂译。",
+			"verified": false,
+			"source": "Android 联网版 2.5.0 APK 日英语言包 xls/skill.txt ID 31；item 85；按 staff.txt ID 27–129 的初始技能与成本汇总，开发奖励按员工获取途径筛选（https://wikiwiki.jp/kairoparknew/snsdev/05）"
+		},
+		{
+			"id": "skill-33",
+			"names": {
+				"zh-Hans": "恶作剧",
+				"ja": "いたずらっこ",
+				"en": "Prankster"
+			},
+			"stats": {
+				"effect": "开发时自身对冲击力的贡献变为1.2倍。",
+				"book": "技能：恶作剧",
+				"minCost": 19,
+				"cheapest": "大塚巨人"
+			},
+			"note": "中文暂译。",
+			"verified": false,
+			"source": "Android 联网版 2.5.0 APK 日英语言包 xls/skill.txt ID 32；item 86；按 staff.txt ID 27–129 的初始技能与成本汇总，开发奖励按员工获取途径筛选（https://wikiwiki.jp/kairoparknew/snsdev/05）"
+		},
+		{
+			"id": "skill-34",
+			"names": {
+				"zh-Hans": "追求手感",
+				"ja": "遊び心地の追及",
+				"en": "Playful"
+			},
+			"stats": {
+				"effect": "开发时自身对操作性的贡献变为1.2倍。",
+				"book": "技能：追求手感",
+				"minCost": 70,
+				"cheapest": "摩艾川岩男"
+			},
+			"note": "中文暂译。",
+			"verified": false,
+			"source": "Android 联网版 2.5.0 APK 日英语言包 xls/skill.txt ID 33；item 87；按 staff.txt ID 27–129 的初始技能与成本汇总，开发奖励按员工获取途径筛选（https://wikiwiki.jp/kairoparknew/snsdev/05）"
+		},
+		{
+			"id": "skill-35",
+			"names": {
+				"zh-Hans": "热爱交友",
+				"ja": "友達だいすき",
+				"en": "Sociable"
+			},
+			"stats": {
+				"effect": "开发时自身对社交性的贡献变为1.2倍。",
+				"book": "技能：热爱交友",
+				"minCost": 70,
+				"cheapest": "斋藤跳辅"
+			},
+			"note": "中文暂译。",
+			"verified": false,
+			"source": "Android 联网版 2.5.0 APK 日英语言包 xls/skill.txt ID 34；item 88；按 staff.txt ID 27–129 的初始技能与成本汇总，开发奖励按员工获取途径筛选（https://wikiwiki.jp/kairoparknew/snsdev/05）"
+		},
+		{
+			"id": "skill-36",
+			"names": {
+				"zh-Hans": "基础设施知识",
+				"ja": "インフラ知識",
+				"en": "Infrastructure Know-how"
+			},
+			"stats": {
+				"effect": "开发时自身对持久性的贡献变为1.2倍。",
+				"book": "技能：基础设施知识",
+				"minCost": 70,
+				"cheapest": "轻石鸭子"
+			},
+			"note": "中文暂译。",
+			"verified": false,
+			"source": "Android 联网版 2.5.0 APK 日英语言包 xls/skill.txt ID 35；item 89；按 staff.txt ID 27–129 的初始技能与成本汇总，开发奖励按员工获取途径筛选（https://wikiwiki.jp/kairoparknew/snsdev/05）"
+		}
+	]
+}

@@ -1,0 +1,4393 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "magicians-saga",
+	"type": "equipment",
+	"label": "主角装备（暂译）",
+	"columns": {
+		"shop": {
+			"label": "出售店铺"
+		},
+		"shopLevel": {
+			"label": "店铺等级"
+		},
+		"cost": {
+			"label": "售价",
+			"suffix": "金币"
+		},
+		"quest": {
+			"label": "通关宝箱来源"
+		},
+		"initial": {
+			"label": "初始加成"
+		},
+		"maxBonus": {
+			"label": "100级加成"
+		},
+		"element": {
+			"label": "魔杖属性"
+		},
+		"pattern": {
+			"label": "攻击方式"
+		},
+		"reach": {
+			"label": "射程"
+		}
+	},
+	"items": [
+		{
+			"id": "equipment-rod-1",
+			"names": {
+				"zh-Hans": "初始之杖",
+				"ja": "はじめの杖",
+				"en": "Novice Rod"
+			},
+			"category": "魔杖",
+			"stats": {
+				"initial": "MP+3、魔攻+3、移动速度+1",
+				"maxBonus": "MP+9、魔攻+5、移动速度+2",
+				"element": "无",
+				"pattern": "直线攻击",
+				"reach": 4
+			},
+			"unlock": {
+				"zh-Hans": "初始装备"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Equipment ID 1、UnlockShop ID 1；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-rod-2",
+			"names": {
+				"zh-Hans": "桧木之杖",
+				"ja": "ひのきの杖",
+				"en": "Pine Rod"
+			},
+			"category": "魔杖",
+			"stats": {
+				"quest": "草原第3关",
+				"initial": "MP+9、魔攻+5、移动速度+4",
+				"maxBonus": "MP+29、魔攻+10、移动速度+9",
+				"element": "无",
+				"pattern": "直线攻击",
+				"reach": 4
+			},
+			"unlock": {
+				"zh-Hans": "通关草原第3关获得"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Equipment ID 2、UnlockShop ID 1、Quest ID 3 → Treasure ID 36；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-rod-3",
+			"names": {
+				"zh-Hans": "铁杖",
+				"ja": "ｱｲｱﾝの杖",
+				"en": "Iron Rod"
+			},
+			"category": "魔杖",
+			"stats": {
+				"quest": "城下町第6关",
+				"shop": "魔杖店",
+				"shopLevel": 4,
+				"cost": 10000,
+				"initial": "MP+15、魔攻+9、移动速度+8",
+				"maxBonus": "MP+56、魔攻+21、移动速度+21",
+				"element": "无",
+				"pattern": "周围攻击",
+				"reach": 4
+			},
+			"unlock": {
+				"zh-Hans": "通关城下町第6关获得；或在魔杖店达到4级后花费10000金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Equipment ID 3、UnlockShop ID 1、Quest ID 51 → Treasure ID 84；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-rod-4",
+			"names": {
+				"zh-Hans": "太阳之杖",
+				"ja": "太陽の杖",
+				"en": "Sun Rod"
+			},
+			"category": "魔杖",
+			"stats": {
+				"shop": "魔杖店",
+				"shopLevel": 6,
+				"cost": 36500,
+				"initial": "MP+21、魔攻+13、移动速度+11",
+				"maxBonus": "MP+71、魔攻+28、移动速度+26",
+				"element": "无",
+				"pattern": "直线连射",
+				"reach": 5
+			},
+			"unlock": {
+				"zh-Hans": "魔杖店达到6级后花费36500金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Equipment ID 4、UnlockShop ID 1；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-rod-5",
+			"names": {
+				"zh-Hans": "面具之杖",
+				"ja": "おめんの杖",
+				"en": "Ornate Rod"
+			},
+			"category": "魔杖",
+			"stats": {
+				"shop": "魔杖店",
+				"shopLevel": 8,
+				"cost": 99000,
+				"initial": "MP+27、魔攻+17、移动速度+14",
+				"maxBonus": "MP+105、魔攻+43、移动速度+38",
+				"element": "无",
+				"pattern": "周围攻击",
+				"reach": 5
+			},
+			"unlock": {
+				"zh-Hans": "魔杖店达到8级后花费99000金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Equipment ID 5、UnlockShop ID 1；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-rod-6",
+			"names": {
+				"zh-Hans": "天使之杖",
+				"ja": "天使の杖",
+				"en": "Angel Rod"
+			},
+			"category": "魔杖",
+			"stats": {
+				"shop": "魔杖店",
+				"shopLevel": 9,
+				"cost": 151000,
+				"initial": "MP+30、魔攻+19、移动速度+16",
+				"maxBonus": "MP+91、魔攻+37、移动速度+34",
+				"element": "无",
+				"pattern": "直线连射",
+				"reach": 6
+			},
+			"unlock": {
+				"zh-Hans": "魔杖店达到9级后花费151000金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Equipment ID 6、UnlockShop ID 1；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-rod-7",
+			"names": {
+				"zh-Hans": "水之杖",
+				"ja": "みずの杖",
+				"en": "Aqua Rod"
+			},
+			"category": "魔杖",
+			"stats": {
+				"quest": "森林第5关",
+				"shop": "魔杖店",
+				"shopLevel": 1,
+				"cost": 1000,
+				"initial": "HP+3、魔攻+3、命中率+3、水+2",
+				"maxBonus": "HP+10、魔攻+6、命中率+5、水+3",
+				"element": "水",
+				"pattern": "直线攻击",
+				"reach": 4
+			},
+			"unlock": {
+				"zh-Hans": "通关森林第5关获得；或在魔杖店达到1级后花费1000金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Equipment ID 7、UnlockShop ID 1、Quest ID 10 → Treasure ID 43；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-rod-8",
+			"names": {
+				"zh-Hans": "闪光之杖",
+				"ja": "きらめき杖",
+				"en": "Shiny Rod"
+			},
+			"category": "魔杖",
+			"stats": {
+				"quest": "岩山第5关",
+				"shop": "魔杖店",
+				"shopLevel": 1,
+				"cost": 1500,
+				"initial": "HP+6、MP+6、魔攻+5、命中率+6、水+3",
+				"maxBonus": "HP+18、MP+19、魔攻+10、命中率+10、水+5",
+				"element": "水",
+				"pattern": "周围攻击",
+				"reach": 3
+			},
+			"unlock": {
+				"zh-Hans": "通关岩山第5关获得；或在魔杖店达到1级后花费1500金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Equipment ID 8、UnlockShop ID 1、Quest ID 24 → Treasure ID 57；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-rod-9",
+			"names": {
+				"zh-Hans": "寒冷之杖",
+				"ja": "冷たい杖",
+				"en": "Chill Rod"
+			},
+			"category": "魔杖",
+			"stats": {
+				"shop": "魔杖店",
+				"shopLevel": 3,
+				"cost": 5000,
+				"initial": "HP+12、魔攻+11、命中率+12、水+4",
+				"maxBonus": "HP+38、魔攻+24、命中率+21、水+7",
+				"element": "水",
+				"pattern": "直线攻击",
+				"reach": 5
+			},
+			"unlock": {
+				"zh-Hans": "魔杖店达到3级后花费5000金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Equipment ID 9、UnlockShop ID 1；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-rod-10",
+			"names": {
+				"zh-Hans": "冰之杖",
+				"ja": "氷の杖",
+				"en": "Frosty Rod"
+			},
+			"category": "魔杖",
+			"stats": {
+				"shop": "魔杖店",
+				"shopLevel": 5,
+				"cost": 20500,
+				"initial": "HP+18、MP+18、魔攻+17、命中率+18、水+5",
+				"maxBonus": "HP+54、MP+58、魔攻+35、命中率+30、水+8",
+				"element": "水",
+				"pattern": "周围攻击",
+				"reach": 4
+			},
+			"unlock": {
+				"zh-Hans": "魔杖店达到5级后花费20500金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Equipment ID 10、UnlockShop ID 1；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-rod-11",
+			"names": {
+				"zh-Hans": "华丽之杖",
+				"ja": "豪勢な杖",
+				"en": "Fancy Rod"
+			},
+			"category": "魔杖",
+			"stats": {
+				"shop": "魔杖店",
+				"shopLevel": 7,
+				"cost": 63000,
+				"initial": "HP+24、魔攻+22、命中率+24、水+6",
+				"maxBonus": "HP+84、魔攻+53、命中率+47、水+11",
+				"element": "水",
+				"pattern": "直线连射",
+				"reach": 6
+			},
+			"unlock": {
+				"zh-Hans": "魔杖店达到7级后花费63000金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Equipment ID 11、UnlockShop ID 1；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-rod-12",
+			"names": {
+				"zh-Hans": "光辉之杖",
+				"ja": "輝きの杖",
+				"en": "Glow Rod"
+			},
+			"category": "魔杖",
+			"stats": {
+				"shop": "魔杖店",
+				"shopLevel": 10,
+				"cost": 221000,
+				"initial": "HP+33、MP+33、魔攻+31、命中率+33、水+7",
+				"maxBonus": "HP+95、MP+100、魔攻+61、命中率+50、水+11",
+				"element": "水",
+				"pattern": "周围攻击",
+				"reach": 5
+			},
+			"unlock": {
+				"zh-Hans": "魔杖店达到10级后花费221000金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Equipment ID 12、UnlockShop ID 1；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-rod-13",
+			"names": {
+				"zh-Hans": "微火之杖",
+				"ja": "弱火の杖",
+				"en": "Ember Rod"
+			},
+			"category": "魔杖",
+			"stats": {
+				"quest": "雪原第5关",
+				"shop": "魔杖店",
+				"shopLevel": 1,
+				"cost": 2000,
+				"initial": "防御+6、魔攻+6、暴击率+4、火+3",
+				"maxBonus": "防御+13、魔攻+14、暴击率+8、火+5",
+				"element": "火",
+				"pattern": "直线攻击",
+				"reach": 4
+			},
+			"unlock": {
+				"zh-Hans": "通关雪原第5关获得；或在魔杖店达到1级后花费2000金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Equipment ID 13、UnlockShop ID 1、Quest ID 17 → Treasure ID 50；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-rod-14",
+			"names": {
+				"zh-Hans": "火之杖",
+				"ja": "火の杖",
+				"en": "Blaze Rod"
+			},
+			"category": "魔杖",
+			"stats": {
+				"shop": "魔杖店",
+				"shopLevel": 4,
+				"cost": 11000,
+				"initial": "MP+15、防御+15、魔攻+16、暴击率+10、火+5",
+				"maxBonus": "MP+51、防御+31、魔攻+35、暴击率+19、火+9",
+				"element": "火",
+				"pattern": "周围攻击",
+				"reach": 4
+			},
+			"unlock": {
+				"zh-Hans": "魔杖店达到4级后花费11000金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Equipment ID 14、UnlockShop ID 1；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-rod-15",
+			"names": {
+				"zh-Hans": "骷髅之杖",
+				"ja": "どくろの杖",
+				"en": "Skull Rod"
+			},
+			"category": "魔杖",
+			"stats": {
+				"shop": "魔杖店",
+				"shopLevel": 6,
+				"cost": 38000,
+				"initial": "防御+21、魔攻+23、暴击率+14、火+6",
+				"maxBonus": "防御+48、魔攻+55、暴击率+29、火+11",
+				"element": "火",
+				"pattern": "直线连射",
+				"reach": 5
+			},
+			"unlock": {
+				"zh-Hans": "魔杖店达到6级后花费38000金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Equipment ID 15、UnlockShop ID 1；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-rod-16",
+			"names": {
+				"zh-Hans": "灼热之杖",
+				"ja": "灼熱の杖",
+				"en": "Blast Rod"
+			},
+			"category": "魔杖",
+			"stats": {
+				"shop": "魔杖店",
+				"shopLevel": 8,
+				"cost": 100500,
+				"initial": "MP+27、防御+27、魔攻+30、暴击率+18、火+7",
+				"maxBonus": "MP+96、防御+59、魔攻+69、暴击率+35、火+13",
+				"element": "火",
+				"pattern": "周围攻击",
+				"reach": 5
+			},
+			"unlock": {
+				"zh-Hans": "魔杖店达到8级后花费100500金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Equipment ID 16、UnlockShop ID 1；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-rod-17",
+			"names": {
+				"zh-Hans": "静电之杖",
+				"ja": "静電気の杖",
+				"en": "Spark Rod"
+			},
+			"category": "魔杖",
+			"stats": {
+				"quest": "沙漠第5关",
+				"shop": "魔杖店",
+				"shopLevel": 2,
+				"cost": 3000,
+				"initial": "魔攻+11、移动速度+4、闪避率+9、雷+4",
+				"maxBonus": "魔攻+24、移动速度+9、闪避率+16、雷+7",
+				"element": "雷",
+				"pattern": "直线攻击",
+				"reach": 4
+			},
+			"unlock": {
+				"zh-Hans": "通关沙漠第5关获得；或在魔杖店达到2级后花费3000金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Equipment ID 17、UnlockShop ID 1、Quest ID 32 → Treasure ID 65；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-rod-18",
+			"names": {
+				"zh-Hans": "电击之杖",
+				"ja": "ﾋﾞﾘﾋﾞﾘの杖",
+				"en": "Shock Rod"
+			},
+			"category": "魔杖",
+			"stats": {
+				"shop": "魔杖店",
+				"shopLevel": 5,
+				"cost": 21500,
+				"initial": "MP+18、魔攻+22、移动速度+9、闪避率+18、雷+6",
+				"maxBonus": "MP+67、魔攻+53、移动速度+23、闪避率+35、雷+11",
+				"element": "雷",
+				"pattern": "周围攻击",
+				"reach": 4
+			},
+			"unlock": {
+				"zh-Hans": "魔杖店达到5级后花费21500金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Equipment ID 18、UnlockShop ID 1；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-rod-19",
+			"names": {
+				"zh-Hans": "闪电之杖",
+				"ja": "ｲｶﾂﾞﾁの杖",
+				"en": "Bolt Rod"
+			},
+			"category": "魔杖",
+			"stats": {
+				"shop": "魔杖店",
+				"shopLevel": 8,
+				"cost": 100500,
+				"initial": "魔攻+34、移动速度+14、闪避率+27、雷+7",
+				"maxBonus": "魔攻+67、移动速度+30、闪避率+43、雷+11",
+				"element": "雷",
+				"pattern": "直线连射",
+				"reach": 6
+			},
+			"unlock": {
+				"zh-Hans": "魔杖店达到8级后花费100500金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Equipment ID 19、UnlockShop ID 1；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-rod-20",
+			"names": {
+				"zh-Hans": "雷鸣之杖",
+				"ja": "雷鳴の杖",
+				"en": "Thunder Rod"
+			},
+			"category": "魔杖",
+			"stats": {
+				"shop": "魔杖店",
+				"shopLevel": 9,
+				"cost": 152500,
+				"initial": "MP+30、魔攻+38、移动速度+16、闪避率+30、雷+8",
+				"maxBonus": "MP+91、魔攻+75、移动速度+34、闪避率+48、雷+12",
+				"element": "雷",
+				"pattern": "周围攻击",
+				"reach": 5
+			},
+			"unlock": {
+				"zh-Hans": "魔杖店达到9级后花费152500金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Equipment ID 20、UnlockShop ID 1；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-rod-21",
+			"names": {
+				"zh-Hans": "开罗之杖",
+				"ja": "ｶｲﾛの杖",
+				"en": "Kairo Rod"
+			},
+			"category": "魔杖",
+			"stats": {
+				"quest": "火山第6关",
+				"shop": "魔杖店",
+				"shopLevel": 11,
+				"cost": 313500,
+				"initial": "魔攻+45、移动速度+19、闪避率+36、雷+9",
+				"maxBonus": "魔攻+108、移动速度+50、闪避率+50、雷+17",
+				"element": "雷",
+				"pattern": "直线连射",
+				"reach": 7
+			},
+			"unlock": {
+				"zh-Hans": "通关火山第6关获得；或在魔杖店达到11级后花费313500金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Equipment ID 21、UnlockShop ID 1、Quest ID 61 → Treasure ID 94；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-rod-22",
+			"names": {
+				"zh-Hans": "温柔之杖",
+				"ja": "優しい杖",
+				"en": "Grace Rod"
+			},
+			"category": "魔杖",
+			"stats": {
+				"quest": "沼泽第6关",
+				"shop": "魔杖店",
+				"shopLevel": 3,
+				"cost": 6500,
+				"initial": "HP+12、MP+12、魔攻+17、回复+10",
+				"maxBonus": "HP+34、MP+36、魔攻+33、回复+16",
+				"element": "圣",
+				"pattern": "直线攻击",
+				"reach": 5
+			},
+			"unlock": {
+				"zh-Hans": "通关沼泽第6关获得；或在魔杖店达到3级后花费6500金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Equipment ID 22、UnlockShop ID 1、Quest ID 41 → Treasure ID 74；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-rod-23",
+			"names": {
+				"zh-Hans": "神圣之杖",
+				"ja": "聖なる杖",
+				"en": "Holy Rod"
+			},
+			"category": "魔杖",
+			"stats": {
+				"shop": "魔杖店",
+				"shopLevel": 7,
+				"cost": 64000,
+				"initial": "HP+24、MP+24、魔攻+34、回复+20",
+				"maxBonus": "HP+92、MP+97、魔攻+89、回复+43",
+				"element": "圣",
+				"pattern": "周围攻击",
+				"reach": 5
+			},
+			"unlock": {
+				"zh-Hans": "魔杖店达到7级后花费64000金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Equipment ID 23、UnlockShop ID 1；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-rod-24",
+			"names": {
+				"zh-Hans": "龙之杖",
+				"ja": "龍の杖",
+				"en": "Dragon Rod"
+			},
+			"category": "魔杖",
+			"stats": {
+				"shop": "魔杖店",
+				"shopLevel": 9,
+				"cost": 152500,
+				"initial": "HP+30、MP+30、魔攻+42、回复+25",
+				"maxBonus": "HP+91、MP+96、魔攻+87、回复+42",
+				"element": "圣",
+				"pattern": "直线连射",
+				"reach": 6
+			},
+			"unlock": {
+				"zh-Hans": "魔杖店达到9级后花费152500金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Equipment ID 24、UnlockShop ID 1；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-rod-25",
+			"names": {
+				"zh-Hans": "自然之杖",
+				"ja": "大自然の杖",
+				"en": "Nature Rod"
+			},
+			"category": "魔杖",
+			"stats": {
+				"shop": "魔杖店",
+				"shopLevel": 12,
+				"cost": 431000,
+				"initial": "HP+39、MP+39、魔攻+55、回复+32",
+				"maxBonus": "HP+118、MP+125、魔攻+114、回复+50",
+				"element": "圣",
+				"pattern": "周围攻击",
+				"reach": 6
+			},
+			"unlock": {
+				"zh-Hans": "魔杖店达到12级后花费431000金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Equipment ID 25、UnlockShop ID 1；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-outfit-1",
+			"names": {
+				"zh-Hans": "服装 #1",
+				"ja": "服 #1",
+				"en": "Outfit 1"
+			},
+			"category": "服装",
+			"stats": {
+				"initial": "移动速度+6",
+				"maxBonus": "移动速度+30"
+			},
+			"unlock": {
+				"zh-Hans": "初始装备"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Cloth ID 0、UnlockShop ID 2；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-outfit-2",
+			"names": {
+				"zh-Hans": "服装 #2",
+				"ja": "服 #2",
+				"en": "Outfit 2"
+			},
+			"category": "服装",
+			"stats": {
+				"shop": "服装店",
+				"shopLevel": 1,
+				"cost": 300,
+				"initial": "MP+17",
+				"maxBonus": "MP+61"
+			},
+			"unlock": {
+				"zh-Hans": "服装店达到1级后花费300金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Cloth ID 1、UnlockShop ID 2；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-outfit-3",
+			"names": {
+				"zh-Hans": "服装 #3",
+				"ja": "服 #3",
+				"en": "Outfit 3"
+			},
+			"category": "服装",
+			"stats": {
+				"shop": "服装店",
+				"shopLevel": 1,
+				"cost": 400,
+				"initial": "魔攻+8",
+				"maxBonus": "魔攻+17"
+			},
+			"unlock": {
+				"zh-Hans": "服装店达到1级后花费400金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Cloth ID 2、UnlockShop ID 2；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-outfit-4",
+			"names": {
+				"zh-Hans": "服装 #4",
+				"ja": "服 #4",
+				"en": "Outfit 4"
+			},
+			"category": "服装",
+			"stats": {
+				"shop": "服装店",
+				"shopLevel": 1,
+				"cost": 500,
+				"initial": "HP+11",
+				"maxBonus": "HP+50"
+			},
+			"unlock": {
+				"zh-Hans": "服装店达到1级后花费500金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Cloth ID 3、UnlockShop ID 2；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-outfit-5",
+			"names": {
+				"zh-Hans": "服装 #5",
+				"ja": "服 #5",
+				"en": "Outfit 5"
+			},
+			"category": "服装",
+			"stats": {
+				"quest": "草原第2关",
+				"shop": "服装店",
+				"shopLevel": 1,
+				"cost": 600,
+				"initial": "攻击频率+9",
+				"maxBonus": "攻击频率+22"
+			},
+			"unlock": {
+				"zh-Hans": "通关草原第2关获得；或在服装店达到1级后花费600金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Cloth ID 4、UnlockShop ID 2、Quest ID 2 → Treasure ID 35；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-outfit-6",
+			"names": {
+				"zh-Hans": "服装 #6",
+				"ja": "服 #6",
+				"en": "Outfit 6"
+			},
+			"category": "服装",
+			"stats": {
+				"shop": "服装店",
+				"shopLevel": 1,
+				"cost": 1300,
+				"initial": "闪避率+8",
+				"maxBonus": "闪避率+16"
+			},
+			"unlock": {
+				"zh-Hans": "服装店达到1级后花费1300金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Cloth ID 5、UnlockShop ID 2；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-outfit-7",
+			"names": {
+				"zh-Hans": "服装 #7",
+				"ja": "服 #7",
+				"en": "Outfit 7"
+			},
+			"category": "服装",
+			"stats": {
+				"quest": "森林第3关",
+				"shop": "服装店",
+				"shopLevel": 1,
+				"cost": 1400,
+				"initial": "火+6",
+				"maxBonus": "火+12"
+			},
+			"unlock": {
+				"zh-Hans": "通关森林第3关获得；或在服装店达到1级后花费1400金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Cloth ID 6、UnlockShop ID 2、Quest ID 8 → Treasure ID 41；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-outfit-8",
+			"names": {
+				"zh-Hans": "服装 #8",
+				"ja": "服 #8",
+				"en": "Outfit 8"
+			},
+			"category": "服装",
+			"stats": {
+				"shop": "服装店",
+				"shopLevel": 1,
+				"cost": 1500,
+				"initial": "水+6",
+				"maxBonus": "水+12"
+			},
+			"unlock": {
+				"zh-Hans": "服装店达到1级后花费1500金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Cloth ID 7、UnlockShop ID 2；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-outfit-9",
+			"names": {
+				"zh-Hans": "服装 #9",
+				"ja": "服 #9",
+				"en": "Outfit 9"
+			},
+			"category": "服装",
+			"stats": {
+				"shop": "服装店",
+				"shopLevel": 1,
+				"cost": 1600,
+				"initial": "雷+6",
+				"maxBonus": "雷+12"
+			},
+			"unlock": {
+				"zh-Hans": "服装店达到1级后花费1600金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Cloth ID 8、UnlockShop ID 2；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-outfit-10",
+			"names": {
+				"zh-Hans": "服装 #10",
+				"ja": "服 #10",
+				"en": "Outfit 10"
+			},
+			"category": "服装",
+			"stats": {
+				"quest": "雪原第3关",
+				"shop": "服装店",
+				"shopLevel": 2,
+				"cost": 2700,
+				"initial": "HP+25",
+				"maxBonus": "HP+95"
+			},
+			"unlock": {
+				"zh-Hans": "通关雪原第3关获得；或在服装店达到2级后花费2700金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Cloth ID 9、UnlockShop ID 2、Quest ID 15 → Treasure ID 48；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-outfit-11",
+			"names": {
+				"zh-Hans": "服装 #11",
+				"ja": "服 #11",
+				"en": "Outfit 11"
+			},
+			"category": "服装",
+			"stats": {
+				"shop": "服装店",
+				"shopLevel": 2,
+				"cost": 2800,
+				"initial": "MP+29",
+				"maxBonus": "MP+104"
+			},
+			"unlock": {
+				"zh-Hans": "服装店达到2级后花费2800金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Cloth ID 10、UnlockShop ID 2；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-outfit-12",
+			"names": {
+				"zh-Hans": "服装 #12",
+				"ja": "服 #12",
+				"en": "Outfit 12"
+			},
+			"category": "服装",
+			"stats": {
+				"shop": "服装店",
+				"shopLevel": 2,
+				"cost": 2900,
+				"initial": "魔攻+20",
+				"maxBonus": "魔攻+36"
+			},
+			"unlock": {
+				"zh-Hans": "服装店达到2级后花费2900金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Cloth ID 11、UnlockShop ID 2；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-outfit-13",
+			"names": {
+				"zh-Hans": "服装 #13",
+				"ja": "服 #13",
+				"en": "Outfit 13"
+			},
+			"category": "服装",
+			"stats": {
+				"quest": "岩山第3关",
+				"shop": "服装店",
+				"shopLevel": 2,
+				"cost": 3000,
+				"initial": "移动速度+10",
+				"maxBonus": "移动速度+42"
+			},
+			"unlock": {
+				"zh-Hans": "通关岩山第3关获得；或在服装店达到2级后花费3000金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Cloth ID 12、UnlockShop ID 2、Quest ID 22 → Treasure ID 55；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-outfit-14",
+			"names": {
+				"zh-Hans": "服装 #14",
+				"ja": "服 #14",
+				"en": "Outfit 14"
+			},
+			"category": "服装",
+			"stats": {
+				"shop": "服装店",
+				"shopLevel": 3,
+				"cost": 4500,
+				"initial": "攻击频率+18",
+				"maxBonus": "攻击频率+47"
+			},
+			"unlock": {
+				"zh-Hans": "服装店达到3级后花费4500金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Cloth ID 13、UnlockShop ID 2；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-outfit-15",
+			"names": {
+				"zh-Hans": "服装 #15",
+				"ja": "服 #15",
+				"en": "Outfit 15"
+			},
+			"category": "服装",
+			"stats": {
+				"quest": "沙漠第3关",
+				"shop": "服装店",
+				"shopLevel": 3,
+				"cost": 4600,
+				"initial": "闪避率+13",
+				"maxBonus": "闪避率+26"
+			},
+			"unlock": {
+				"zh-Hans": "通关沙漠第3关获得；或在服装店达到3级后花费4600金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Cloth ID 14、UnlockShop ID 2、Quest ID 30 → Treasure ID 63；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-outfit-16",
+			"names": {
+				"zh-Hans": "服装 #16",
+				"ja": "服 #16",
+				"en": "Outfit 16"
+			},
+			"category": "服装",
+			"stats": {
+				"shop": "服装店",
+				"shopLevel": 3,
+				"cost": 4700,
+				"initial": "火+10",
+				"maxBonus": "火+20"
+			},
+			"unlock": {
+				"zh-Hans": "服装店达到3级后花费4700金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Cloth ID 15、UnlockShop ID 2；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-outfit-17",
+			"names": {
+				"zh-Hans": "服装 #17",
+				"ja": "服 #17",
+				"en": "Outfit 17"
+			},
+			"category": "服装",
+			"stats": {
+				"shop": "服装店",
+				"shopLevel": 3,
+				"cost": 4800,
+				"initial": "水+10",
+				"maxBonus": "水+20"
+			},
+			"unlock": {
+				"zh-Hans": "服装店达到3级后花费4800金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Cloth ID 16、UnlockShop ID 2；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-outfit-18",
+			"names": {
+				"zh-Hans": "服装 #18",
+				"ja": "服 #18",
+				"en": "Outfit 18"
+			},
+			"category": "服装",
+			"stats": {
+				"shop": "服装店",
+				"shopLevel": 4,
+				"cost": 6700,
+				"initial": "雷+12",
+				"maxBonus": "雷+24"
+			},
+			"unlock": {
+				"zh-Hans": "服装店达到4级后花费6700金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Cloth ID 17、UnlockShop ID 2；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-outfit-19",
+			"names": {
+				"zh-Hans": "服装 #19",
+				"ja": "服 #19",
+				"en": "Outfit 19"
+			},
+			"category": "服装",
+			"stats": {
+				"quest": "沼泽第4关",
+				"shop": "服装店",
+				"shopLevel": 4,
+				"cost": 6800,
+				"initial": "HP+47",
+				"maxBonus": "HP+169"
+			},
+			"unlock": {
+				"zh-Hans": "通关沼泽第4关获得；或在服装店达到4级后花费6800金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Cloth ID 18、UnlockShop ID 2、Quest ID 39 → Treasure ID 72；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-outfit-20",
+			"names": {
+				"zh-Hans": "服装 #20",
+				"ja": "服 #20",
+				"en": "Outfit 20"
+			},
+			"category": "服装",
+			"stats": {
+				"shop": "服装店",
+				"shopLevel": 4,
+				"cost": 6900,
+				"initial": "MP+45",
+				"maxBonus": "MP+207"
+			},
+			"unlock": {
+				"zh-Hans": "服装店达到4级后花费6900金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Cloth ID 19、UnlockShop ID 2；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-outfit-21",
+			"names": {
+				"zh-Hans": "服装 #21",
+				"ja": "服 #21",
+				"en": "Outfit 21"
+			},
+			"category": "服装",
+			"stats": {
+				"shop": "服装店",
+				"shopLevel": 4,
+				"cost": 7000,
+				"initial": "魔攻+40",
+				"maxBonus": "魔攻+76"
+			},
+			"unlock": {
+				"zh-Hans": "服装店达到4级后花费7000金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Cloth ID 20、UnlockShop ID 2；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-outfit-22",
+			"names": {
+				"zh-Hans": "服装 #22",
+				"ja": "服 #22",
+				"en": "Outfit 22"
+			},
+			"category": "服装",
+			"stats": {
+				"quest": "城下町第4关",
+				"shop": "服装店",
+				"shopLevel": 5,
+				"cost": 9300,
+				"initial": "移动速度+21",
+				"maxBonus": "移动速度+77"
+			},
+			"unlock": {
+				"zh-Hans": "通关城下町第4关获得；或在服装店达到5级后花费9300金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Cloth ID 21、UnlockShop ID 2、Quest ID 49 → Treasure ID 82；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-outfit-23",
+			"names": {
+				"zh-Hans": "服装 #23",
+				"ja": "服 #23",
+				"en": "Outfit 23"
+			},
+			"category": "服装",
+			"stats": {
+				"shop": "服装店",
+				"shopLevel": 5,
+				"cost": 9400,
+				"initial": "攻击频率+29",
+				"maxBonus": "攻击频率+75"
+			},
+			"unlock": {
+				"zh-Hans": "服装店达到5级后花费9400金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Cloth ID 22、UnlockShop ID 2；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-outfit-24",
+			"names": {
+				"zh-Hans": "服装 #24",
+				"ja": "服 #24",
+				"en": "Outfit 24"
+			},
+			"category": "服装",
+			"stats": {
+				"shop": "服装店",
+				"shopLevel": 5,
+				"cost": 9500,
+				"initial": "闪避率+21",
+				"maxBonus": "闪避率+35"
+			},
+			"unlock": {
+				"zh-Hans": "服装店达到5级后花费9500金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Cloth ID 23、UnlockShop ID 2；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-outfit-25",
+			"names": {
+				"zh-Hans": "服装 #25",
+				"ja": "服 #25",
+				"en": "Outfit 25"
+			},
+			"category": "服装",
+			"stats": {
+				"shop": "服装店",
+				"shopLevel": 5,
+				"cost": 9600,
+				"initial": "火+15",
+				"maxBonus": "火+30"
+			},
+			"unlock": {
+				"zh-Hans": "服装店达到5级后花费9600金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Cloth ID 24、UnlockShop ID 2；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-outfit-26",
+			"names": {
+				"zh-Hans": "服装 #26",
+				"ja": "服 #26",
+				"en": "Outfit 26"
+			},
+			"category": "服装",
+			"stats": {
+				"shop": "服装店",
+				"shopLevel": 6,
+				"cost": 12300,
+				"initial": "水+19",
+				"maxBonus": "水+35"
+			},
+			"unlock": {
+				"zh-Hans": "服装店达到6级后花费12300金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Cloth ID 25、UnlockShop ID 2；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-outfit-27",
+			"names": {
+				"zh-Hans": "服装 #27",
+				"ja": "服 #27",
+				"en": "Outfit 27"
+			},
+			"category": "服装",
+			"stats": {
+				"shop": "服装店",
+				"shopLevel": 6,
+				"cost": 12400,
+				"initial": "雷+19",
+				"maxBonus": "雷+35"
+			},
+			"unlock": {
+				"zh-Hans": "服装店达到6级后花费12400金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Cloth ID 26、UnlockShop ID 2；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-outfit-28",
+			"names": {
+				"zh-Hans": "服装 #28",
+				"ja": "服 #28",
+				"en": "Outfit 28"
+			},
+			"category": "服装",
+			"stats": {
+				"quest": "火山第4关",
+				"shop": "服装店",
+				"shopLevel": 6,
+				"cost": 12500,
+				"initial": "HP+77",
+				"maxBonus": "HP+292"
+			},
+			"unlock": {
+				"zh-Hans": "通关火山第4关获得；或在服装店达到6级后花费12500金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Cloth ID 27、UnlockShop ID 2、Quest ID 59 → Treasure ID 92；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-outfit-29",
+			"names": {
+				"zh-Hans": "服装 #29",
+				"ja": "服 #29",
+				"en": "Outfit 29"
+			},
+			"category": "服装",
+			"stats": {
+				"shop": "服装店",
+				"shopLevel": 6,
+				"cost": 12600,
+				"initial": "MP+65",
+				"maxBonus": "MP+247"
+			},
+			"unlock": {
+				"zh-Hans": "服装店达到6级后花费12600金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Cloth ID 28、UnlockShop ID 2；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-outfit-30",
+			"names": {
+				"zh-Hans": "服装 #30",
+				"ja": "服 #30",
+				"en": "Outfit 30"
+			},
+			"category": "服装",
+			"stats": {
+				"shop": "服装店",
+				"shopLevel": 7,
+				"cost": 15700,
+				"initial": "魔攻+85",
+				"maxBonus": "魔攻+187"
+			},
+			"unlock": {
+				"zh-Hans": "服装店达到7级后花费15700金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Cloth ID 29、UnlockShop ID 2；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-outfit-31",
+			"names": {
+				"zh-Hans": "服装 #31",
+				"ja": "服 #31",
+				"en": "Outfit 31"
+			},
+			"category": "服装",
+			"stats": {
+				"shop": "服装店",
+				"shopLevel": 7,
+				"cost": 15800,
+				"initial": "移动速度+32",
+				"maxBonus": "移动速度+80"
+			},
+			"unlock": {
+				"zh-Hans": "服装店达到7级后花费15800金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Cloth ID 30、UnlockShop ID 2；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-outfit-32",
+			"names": {
+				"zh-Hans": "服装 #32",
+				"ja": "服 #32",
+				"en": "Outfit 32"
+			},
+			"category": "服装",
+			"stats": {
+				"shop": "服装店",
+				"shopLevel": 7,
+				"cost": 15900,
+				"initial": "攻击频率+44",
+				"maxBonus": "攻击频率+75"
+			},
+			"unlock": {
+				"zh-Hans": "服装店达到7级后花费15900金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Cloth ID 31、UnlockShop ID 2；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-1",
+			"names": {
+				"zh-Hans": "帽子 #1",
+				"ja": "帽子 #1",
+				"en": "Hat 1"
+			},
+			"category": "帽子",
+			"stats": {
+				"initial": "HP+5",
+				"maxBonus": "HP+17"
+			},
+			"unlock": {
+				"zh-Hans": "初始装备"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 0、UnlockShop ID 3；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-2",
+			"names": {
+				"zh-Hans": "帽子 #2",
+				"ja": "帽子 #2",
+				"en": "Hat 2"
+			},
+			"category": "帽子",
+			"stats": {
+				"shop": "帽子店",
+				"shopLevel": 1,
+				"cost": 300,
+				"initial": "MP+5",
+				"maxBonus": "MP+28"
+			},
+			"unlock": {
+				"zh-Hans": "帽子店达到1级后花费300金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 1、UnlockShop ID 3；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-3",
+			"names": {
+				"zh-Hans": "帽子 #3",
+				"ja": "帽子 #3",
+				"en": "Hat 3"
+			},
+			"category": "帽子",
+			"stats": {
+				"shop": "帽子店",
+				"shopLevel": 1,
+				"cost": 400,
+				"initial": "防御+5",
+				"maxBonus": "防御+26"
+			},
+			"unlock": {
+				"zh-Hans": "帽子店达到1级后花费400金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 2、UnlockShop ID 3；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-4",
+			"names": {
+				"zh-Hans": "帽子 #4",
+				"ja": "帽子 #4",
+				"en": "Hat 4"
+			},
+			"category": "帽子",
+			"stats": {
+				"quest": "草原第1关",
+				"initial": "魔攻+6",
+				"maxBonus": "魔攻+16"
+			},
+			"unlock": {
+				"zh-Hans": "通关草原第1关获得"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 3、UnlockShop ID 3、Quest ID 1 → Treasure ID 34；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-5",
+			"names": {
+				"zh-Hans": "帽子 #5",
+				"ja": "帽子 #5",
+				"en": "Hat 5"
+			},
+			"category": "帽子",
+			"stats": {
+				"shop": "帽子店",
+				"shopLevel": 1,
+				"cost": 1200,
+				"initial": "回复+4",
+				"maxBonus": "回复+34"
+			},
+			"unlock": {
+				"zh-Hans": "帽子店达到1级后花费1200金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 4、UnlockShop ID 3；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-6",
+			"names": {
+				"zh-Hans": "帽子 #6",
+				"ja": "帽子 #6",
+				"en": "Hat 6"
+			},
+			"category": "帽子",
+			"stats": {
+				"shop": "帽子店",
+				"shopLevel": 1,
+				"cost": 1300,
+				"initial": "HP+8",
+				"maxBonus": "HP+46"
+			},
+			"unlock": {
+				"zh-Hans": "帽子店达到1级后花费1300金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 5、UnlockShop ID 3；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-7",
+			"names": {
+				"zh-Hans": "帽子 #7",
+				"ja": "帽子 #7",
+				"en": "Hat 7"
+			},
+			"category": "帽子",
+			"stats": {
+				"shop": "帽子店",
+				"shopLevel": 1,
+				"cost": 1400,
+				"initial": "MP+7",
+				"maxBonus": "MP+46"
+			},
+			"unlock": {
+				"zh-Hans": "帽子店达到1级后花费1400金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 6、UnlockShop ID 3；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-8",
+			"names": {
+				"zh-Hans": "帽子 #8",
+				"ja": "帽子 #8",
+				"en": "Hat 8"
+			},
+			"category": "帽子",
+			"stats": {
+				"shop": "帽子店",
+				"shopLevel": 2,
+				"cost": 2500,
+				"initial": "HP+13",
+				"maxBonus": "HP+36"
+			},
+			"unlock": {
+				"zh-Hans": "帽子店达到2级后花费2500金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 7、UnlockShop ID 3；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-9",
+			"names": {
+				"zh-Hans": "帽子 #9",
+				"ja": "帽子 #9",
+				"en": "Hat 9"
+			},
+			"category": "帽子",
+			"stats": {
+				"quest": "草原第4关",
+				"shop": "帽子店",
+				"shopLevel": 2,
+				"cost": 2600,
+				"initial": "MP+10",
+				"maxBonus": "MP+42"
+			},
+			"unlock": {
+				"zh-Hans": "通关草原第4关获得；或在帽子店达到2级后花费2600金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 8、UnlockShop ID 3、Quest ID 4 → Treasure ID 37；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-10",
+			"names": {
+				"zh-Hans": "帽子 #10",
+				"ja": "帽子 #10",
+				"en": "Hat 10"
+			},
+			"category": "帽子",
+			"stats": {
+				"shop": "帽子店",
+				"shopLevel": 2,
+				"cost": 2700,
+				"initial": "防御+9",
+				"maxBonus": "防御+34"
+			},
+			"unlock": {
+				"zh-Hans": "帽子店达到2级后花费2700金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 9、UnlockShop ID 3；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-11",
+			"names": {
+				"zh-Hans": "帽子 #11",
+				"ja": "帽子 #11",
+				"en": "Hat 11"
+			},
+			"category": "帽子",
+			"stats": {
+				"quest": "森林第1关",
+				"shop": "帽子店",
+				"shopLevel": 2,
+				"cost": 2800,
+				"initial": "魔攻+8",
+				"maxBonus": "魔攻+49"
+			},
+			"unlock": {
+				"zh-Hans": "通关森林第1关获得；或在帽子店达到2级后花费2800金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 10、UnlockShop ID 3、Quest ID 6 → Treasure ID 39；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-12",
+			"names": {
+				"zh-Hans": "帽子 #12",
+				"ja": "帽子 #12",
+				"en": "Hat 12"
+			},
+			"category": "帽子",
+			"stats": {
+				"shop": "帽子店",
+				"shopLevel": 2,
+				"cost": 2900,
+				"initial": "回复+5",
+				"maxBonus": "回复+38"
+			},
+			"unlock": {
+				"zh-Hans": "帽子店达到2级后花费2900金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 11、UnlockShop ID 3；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-13",
+			"names": {
+				"zh-Hans": "帽子 #13",
+				"ja": "帽子 #13",
+				"en": "Hat 13"
+			},
+			"category": "帽子",
+			"stats": {
+				"quest": "森林第6关",
+				"shop": "帽子店",
+				"shopLevel": 2,
+				"cost": 3000,
+				"initial": "命中率+5",
+				"maxBonus": "命中率+11"
+			},
+			"unlock": {
+				"zh-Hans": "通关森林第6关获得；或在帽子店达到2级后花费3000金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 12、UnlockShop ID 3、Quest ID 11 → Treasure ID 44；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-14",
+			"names": {
+				"zh-Hans": "帽子 #14",
+				"ja": "帽子 #14",
+				"en": "Hat 14"
+			},
+			"category": "帽子",
+			"stats": {
+				"shop": "帽子店",
+				"shopLevel": 2,
+				"cost": 3100,
+				"initial": "暴击率+7",
+				"maxBonus": "暴击率+17"
+			},
+			"unlock": {
+				"zh-Hans": "帽子店达到2级后花费3100金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 13、UnlockShop ID 3；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-15",
+			"names": {
+				"zh-Hans": "帽子 #15",
+				"ja": "帽子 #15",
+				"en": "Hat 15"
+			},
+			"category": "帽子",
+			"stats": {
+				"shop": "帽子店",
+				"shopLevel": 3,
+				"cost": 4600,
+				"initial": "HP+20",
+				"maxBonus": "HP+76"
+			},
+			"unlock": {
+				"zh-Hans": "帽子店达到3级后花费4600金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 14、UnlockShop ID 3；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-16",
+			"names": {
+				"zh-Hans": "帽子 #16",
+				"ja": "帽子 #16",
+				"en": "Hat 16"
+			},
+			"category": "帽子",
+			"stats": {
+				"shop": "帽子店",
+				"shopLevel": 3,
+				"cost": 4700,
+				"initial": "MP+14",
+				"maxBonus": "MP+61"
+			},
+			"unlock": {
+				"zh-Hans": "帽子店达到3级后花费4700金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 15、UnlockShop ID 3；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-17",
+			"names": {
+				"zh-Hans": "帽子 #17",
+				"ja": "帽子 #17",
+				"en": "Hat 17"
+			},
+			"category": "帽子",
+			"stats": {
+				"quest": "雪原第1关",
+				"shop": "帽子店",
+				"shopLevel": 3,
+				"cost": 4800,
+				"initial": "防御+13",
+				"maxBonus": "防御+78"
+			},
+			"unlock": {
+				"zh-Hans": "通关雪原第1关获得；或在帽子店达到3级后花费4800金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 16、UnlockShop ID 3、Quest ID 13 → Treasure ID 46；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-18",
+			"names": {
+				"zh-Hans": "帽子 #18",
+				"ja": "帽子 #18",
+				"en": "Hat 18"
+			},
+			"category": "帽子",
+			"stats": {
+				"shop": "帽子店",
+				"shopLevel": 3,
+				"cost": 4900,
+				"initial": "魔攻+10",
+				"maxBonus": "魔攻+58"
+			},
+			"unlock": {
+				"zh-Hans": "帽子店达到3级后花费4900金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 17、UnlockShop ID 3；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-19",
+			"names": {
+				"zh-Hans": "帽子 #19",
+				"ja": "帽子 #19",
+				"en": "Hat 19"
+			},
+			"category": "帽子",
+			"stats": {
+				"shop": "帽子店",
+				"shopLevel": 3,
+				"cost": 5000,
+				"initial": "回复+7",
+				"maxBonus": "回复+36"
+			},
+			"unlock": {
+				"zh-Hans": "帽子店达到3级后花费5000金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 18、UnlockShop ID 3；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-20",
+			"names": {
+				"zh-Hans": "帽子 #20",
+				"ja": "帽子 #20",
+				"en": "Hat 20"
+			},
+			"category": "帽子",
+			"stats": {
+				"quest": "雪原第6关",
+				"shop": "帽子店",
+				"shopLevel": 3,
+				"cost": 5100,
+				"initial": "HP+21",
+				"maxBonus": "HP+67"
+			},
+			"unlock": {
+				"zh-Hans": "通关雪原第6关获得；或在帽子店达到3级后花费5100金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 19、UnlockShop ID 3、Quest ID 18 → Treasure ID 51；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-21",
+			"names": {
+				"zh-Hans": "帽子 #21",
+				"ja": "帽子 #21",
+				"en": "Hat 21"
+			},
+			"category": "帽子",
+			"stats": {
+				"shop": "帽子店",
+				"shopLevel": 3,
+				"cost": 5200,
+				"initial": "MP+15",
+				"maxBonus": "MP+60"
+			},
+			"unlock": {
+				"zh-Hans": "帽子店达到3级后花费5200金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 20、UnlockShop ID 3；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-22",
+			"names": {
+				"zh-Hans": "帽子 #22",
+				"ja": "帽子 #22",
+				"en": "Hat 22"
+			},
+			"category": "帽子",
+			"stats": {
+				"shop": "帽子店",
+				"shopLevel": 4,
+				"cost": 7100,
+				"initial": "HP+30",
+				"maxBonus": "HP+174"
+			},
+			"unlock": {
+				"zh-Hans": "帽子店达到4级后花费7100金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 21、UnlockShop ID 3；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-23",
+			"names": {
+				"zh-Hans": "帽子 #23",
+				"ja": "帽子 #23",
+				"en": "Hat 23"
+			},
+			"category": "帽子",
+			"stats": {
+				"shop": "帽子店",
+				"shopLevel": 4,
+				"cost": 7200,
+				"initial": "MP+20",
+				"maxBonus": "MP+128"
+			},
+			"unlock": {
+				"zh-Hans": "帽子店达到4级后花费7200金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 22、UnlockShop ID 3；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-24",
+			"names": {
+				"zh-Hans": "帽子 #24",
+				"ja": "帽子 #24",
+				"en": "Hat 24"
+			},
+			"category": "帽子",
+			"stats": {
+				"quest": "岩山第1关",
+				"shop": "帽子店",
+				"shopLevel": 4,
+				"cost": 7300,
+				"initial": "防御+17",
+				"maxBonus": "防御+91"
+			},
+			"unlock": {
+				"zh-Hans": "通关岩山第1关获得；或在帽子店达到4级后花费7300金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 23、UnlockShop ID 3、Quest ID 20 → Treasure ID 53；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-25",
+			"names": {
+				"zh-Hans": "帽子 #25",
+				"ja": "帽子 #25",
+				"en": "Hat 25"
+			},
+			"category": "帽子",
+			"stats": {
+				"shop": "帽子店",
+				"shopLevel": 4,
+				"cost": 7400,
+				"initial": "魔攻+13",
+				"maxBonus": "魔攻+62"
+			},
+			"unlock": {
+				"zh-Hans": "帽子店达到4级后花费7400金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 24、UnlockShop ID 3；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-26",
+			"names": {
+				"zh-Hans": "帽子 #26",
+				"ja": "帽子 #26",
+				"en": "Hat 26"
+			},
+			"category": "帽子",
+			"stats": {
+				"shop": "帽子店",
+				"shopLevel": 4,
+				"cost": 7500,
+				"initial": "回复+9",
+				"maxBonus": "回复+48"
+			},
+			"unlock": {
+				"zh-Hans": "帽子店达到4级后花费7500金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 25、UnlockShop ID 3；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-27",
+			"names": {
+				"zh-Hans": "帽子 #27",
+				"ja": "帽子 #27",
+				"en": "Hat 27"
+			},
+			"category": "帽子",
+			"stats": {
+				"quest": "岩山第7关",
+				"shop": "帽子店",
+				"shopLevel": 4,
+				"cost": 7600,
+				"initial": "命中率+7",
+				"maxBonus": "命中率+19"
+			},
+			"unlock": {
+				"zh-Hans": "通关岩山第7关获得；或在帽子店达到4级后花费7600金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 26、UnlockShop ID 3、Quest ID 26 → Treasure ID 59；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-28",
+			"names": {
+				"zh-Hans": "帽子 #28",
+				"ja": "帽子 #28",
+				"en": "Hat 28"
+			},
+			"category": "帽子",
+			"stats": {
+				"shop": "帽子店",
+				"shopLevel": 4,
+				"cost": 7700,
+				"initial": "暴击率+10",
+				"maxBonus": "暴击率+29"
+			},
+			"unlock": {
+				"zh-Hans": "帽子店达到4级后花费7700金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 27、UnlockShop ID 3；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-29",
+			"names": {
+				"zh-Hans": "帽子 #29",
+				"ja": "帽子 #29",
+				"en": "Hat 29"
+			},
+			"category": "帽子",
+			"stats": {
+				"shop": "帽子店",
+				"shopLevel": 5,
+				"cost": 10000,
+				"initial": "HP+41",
+				"maxBonus": "HP+188"
+			},
+			"unlock": {
+				"zh-Hans": "帽子店达到5级后花费10000金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 28、UnlockShop ID 3；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-30",
+			"names": {
+				"zh-Hans": "帽子 #30",
+				"ja": "帽子 #30",
+				"en": "Hat 30"
+			},
+			"category": "帽子",
+			"stats": {
+				"quest": "沙漠第1关",
+				"shop": "帽子店",
+				"shopLevel": 5,
+				"cost": 10100,
+				"initial": "MP+26",
+				"maxBonus": "MP+124"
+			},
+			"unlock": {
+				"zh-Hans": "通关沙漠第1关获得；或在帽子店达到5级后花费10100金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 29、UnlockShop ID 3、Quest ID 28 → Treasure ID 61；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-31",
+			"names": {
+				"zh-Hans": "帽子 #31",
+				"ja": "帽子 #31",
+				"en": "Hat 31"
+			},
+			"category": "帽子",
+			"stats": {
+				"shop": "帽子店",
+				"shopLevel": 5,
+				"cost": 10200,
+				"initial": "防御+23",
+				"maxBonus": "防御+59"
+			},
+			"unlock": {
+				"zh-Hans": "帽子店达到5级后花费10200金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 30、UnlockShop ID 3；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-32",
+			"names": {
+				"zh-Hans": "帽子 #32",
+				"ja": "帽子 #32",
+				"en": "Hat 32"
+			},
+			"category": "帽子",
+			"stats": {
+				"shop": "帽子店",
+				"shopLevel": 5,
+				"cost": 10300,
+				"initial": "魔攻+17",
+				"maxBonus": "魔攻+81"
+			},
+			"unlock": {
+				"zh-Hans": "帽子店达到5级后花费10300金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 31、UnlockShop ID 3；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-33",
+			"names": {
+				"zh-Hans": "帽子 #33",
+				"ja": "帽子 #33",
+				"en": "Hat 33"
+			},
+			"category": "帽子",
+			"stats": {
+				"shop": "帽子店",
+				"shopLevel": 5,
+				"cost": 10400,
+				"initial": "回复+11",
+				"maxBonus": "回复+43"
+			},
+			"unlock": {
+				"zh-Hans": "帽子店达到5级后花费10400金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 32、UnlockShop ID 3；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-34",
+			"names": {
+				"zh-Hans": "帽子 #34",
+				"ja": "帽子 #34",
+				"en": "Hat 34"
+			},
+			"category": "帽子",
+			"stats": {
+				"quest": "沙漠第7关",
+				"shop": "帽子店",
+				"shopLevel": 5,
+				"cost": 10500,
+				"initial": "HP+42",
+				"maxBonus": "HP+134"
+			},
+			"unlock": {
+				"zh-Hans": "通关沙漠第7关获得；或在帽子店达到5级后花费10500金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 33、UnlockShop ID 3、Quest ID 34 → Treasure ID 67；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-35",
+			"names": {
+				"zh-Hans": "帽子 #35",
+				"ja": "帽子 #35",
+				"en": "Hat 35"
+			},
+			"category": "帽子",
+			"stats": {
+				"shop": "帽子店",
+				"shopLevel": 5,
+				"cost": 10600,
+				"initial": "MP+27",
+				"maxBonus": "MP+118"
+			},
+			"unlock": {
+				"zh-Hans": "帽子店达到5级后花费10600金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 34、UnlockShop ID 3；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-36",
+			"names": {
+				"zh-Hans": "帽子 #36",
+				"ja": "帽子 #36",
+				"en": "Hat 36"
+			},
+			"category": "帽子",
+			"stats": {
+				"shop": "帽子店",
+				"shopLevel": 6,
+				"cost": 13300,
+				"initial": "HP+54",
+				"maxBonus": "HP+151"
+			},
+			"unlock": {
+				"zh-Hans": "帽子店达到6级后花费13300金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 35、UnlockShop ID 3；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-37",
+			"names": {
+				"zh-Hans": "帽子 #37",
+				"ja": "帽子 #37",
+				"en": "Hat 37"
+			},
+			"category": "帽子",
+			"stats": {
+				"quest": "沼泽第1关",
+				"shop": "帽子店",
+				"shopLevel": 6,
+				"cost": 13400,
+				"initial": "MP+33",
+				"maxBonus": "MP+158"
+			},
+			"unlock": {
+				"zh-Hans": "通关沼泽第1关获得；或在帽子店达到6级后花费13400金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 36、UnlockShop ID 3、Quest ID 36 → Treasure ID 69；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-38",
+			"names": {
+				"zh-Hans": "帽子 #38",
+				"ja": "帽子 #38",
+				"en": "Hat 38"
+			},
+			"category": "帽子",
+			"stats": {
+				"shop": "帽子店",
+				"shopLevel": 6,
+				"cost": 13500,
+				"initial": "防御+29",
+				"maxBonus": "防御+81"
+			},
+			"unlock": {
+				"zh-Hans": "帽子店达到6级后花费13500金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 37、UnlockShop ID 3；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-39",
+			"names": {
+				"zh-Hans": "帽子 #39",
+				"ja": "帽子 #39",
+				"en": "Hat 39"
+			},
+			"category": "帽子",
+			"stats": {
+				"quest": "沼泽第9关",
+				"shop": "帽子店",
+				"shopLevel": 6,
+				"cost": 13600,
+				"initial": "魔攻+21",
+				"maxBonus": "魔攻+50"
+			},
+			"unlock": {
+				"zh-Hans": "通关沼泽第9关获得；或在帽子店达到6级后花费13600金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 38、UnlockShop ID 3、Quest ID 44 → Treasure ID 77；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-40",
+			"names": {
+				"zh-Hans": "帽子 #40",
+				"ja": "帽子 #40",
+				"en": "Hat 40"
+			},
+			"category": "帽子",
+			"stats": {
+				"shop": "帽子店",
+				"shopLevel": 6,
+				"cost": 13700,
+				"initial": "回复+13",
+				"maxBonus": "回复+37"
+			},
+			"unlock": {
+				"zh-Hans": "帽子店达到6级后花费13700金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 39、UnlockShop ID 3；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-41",
+			"names": {
+				"zh-Hans": "帽子 #41",
+				"ja": "帽子 #41",
+				"en": "Hat 41"
+			},
+			"category": "帽子",
+			"stats": {
+				"shop": "帽子店",
+				"shopLevel": 6,
+				"cost": 13800,
+				"initial": "命中率+9",
+				"maxBonus": "命中率+20"
+			},
+			"unlock": {
+				"zh-Hans": "帽子店达到6级后花费13800金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 40、UnlockShop ID 3；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-42",
+			"names": {
+				"zh-Hans": "帽子 #42",
+				"ja": "帽子 #42",
+				"en": "Hat 42"
+			},
+			"category": "帽子",
+			"stats": {
+				"quest": "城下町第1关",
+				"shop": "帽子店",
+				"shopLevel": 6,
+				"cost": 13900,
+				"initial": "暴击率+14",
+				"maxBonus": "暴击率+25"
+			},
+			"unlock": {
+				"zh-Hans": "通关城下町第1关获得；或在帽子店达到6级后花费13900金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 41、UnlockShop ID 3、Quest ID 46 → Treasure ID 79；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-43",
+			"names": {
+				"zh-Hans": "帽子 #43",
+				"ja": "帽子 #43",
+				"en": "Hat 43"
+			},
+			"category": "帽子",
+			"stats": {
+				"shop": "帽子店",
+				"shopLevel": 7,
+				"cost": 17000,
+				"initial": "HP+70",
+				"maxBonus": "HP+364"
+			},
+			"unlock": {
+				"zh-Hans": "帽子店达到7级后花费17000金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 42、UnlockShop ID 3；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-44",
+			"names": {
+				"zh-Hans": "帽子 #44",
+				"ja": "帽子 #44",
+				"en": "Hat 44"
+			},
+			"category": "帽子",
+			"stats": {
+				"shop": "帽子店",
+				"shopLevel": 7,
+				"cost": 17100,
+				"initial": "MP+42",
+				"maxBonus": "MP+151"
+			},
+			"unlock": {
+				"zh-Hans": "帽子店达到7级后花费17100金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 43、UnlockShop ID 3；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-45",
+			"names": {
+				"zh-Hans": "帽子 #45",
+				"ja": "帽子 #45",
+				"en": "Hat 45"
+			},
+			"category": "帽子",
+			"stats": {
+				"shop": "帽子店",
+				"shopLevel": 7,
+				"cost": 17200,
+				"initial": "防御+37",
+				"maxBonus": "防御+111"
+			},
+			"unlock": {
+				"zh-Hans": "帽子店达到7级后花费17200金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 44、UnlockShop ID 3；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-46",
+			"names": {
+				"zh-Hans": "帽子 #46",
+				"ja": "帽子 #46",
+				"en": "Hat 46"
+			},
+			"category": "帽子",
+			"stats": {
+				"quest": "城下町第9关",
+				"shop": "帽子店",
+				"shopLevel": 7,
+				"cost": 17300,
+				"initial": "魔攻+26",
+				"maxBonus": "魔攻+62"
+			},
+			"unlock": {
+				"zh-Hans": "通关城下町第9关获得；或在帽子店达到7级后花费17300金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 45、UnlockShop ID 3、Quest ID 54 → Treasure ID 87；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-47",
+			"names": {
+				"zh-Hans": "帽子 #47",
+				"ja": "帽子 #47",
+				"en": "Hat 47"
+			},
+			"category": "帽子",
+			"stats": {
+				"shop": "帽子店",
+				"shopLevel": 7,
+				"cost": 17400,
+				"initial": "回复+15",
+				"maxBonus": "回复+63"
+			},
+			"unlock": {
+				"zh-Hans": "帽子店达到7级后花费17400金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 46、UnlockShop ID 3；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-48",
+			"names": {
+				"zh-Hans": "帽子 #48",
+				"ja": "帽子 #48",
+				"en": "Hat 48"
+			},
+			"category": "帽子",
+			"stats": {
+				"shop": "帽子店",
+				"shopLevel": 7,
+				"cost": 17500,
+				"initial": "HP+70",
+				"maxBonus": "HP+280"
+			},
+			"unlock": {
+				"zh-Hans": "帽子店达到7级后花费17500金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 47、UnlockShop ID 3；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-49",
+			"names": {
+				"zh-Hans": "帽子 #49",
+				"ja": "帽子 #49",
+				"en": "Hat 49"
+			},
+			"category": "帽子",
+			"stats": {
+				"quest": "火山第1关",
+				"shop": "帽子店",
+				"shopLevel": 7,
+				"cost": 17600,
+				"initial": "MP+43",
+				"maxBonus": "MP+146"
+			},
+			"unlock": {
+				"zh-Hans": "通关火山第1关获得；或在帽子店达到7级后花费17600金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 48、UnlockShop ID 3、Quest ID 56 → Treasure ID 89；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-50",
+			"names": {
+				"zh-Hans": "帽子 #50",
+				"ja": "帽子 #50",
+				"en": "Hat 50"
+			},
+			"category": "帽子",
+			"stats": {
+				"shop": "帽子店",
+				"shopLevel": 8,
+				"cost": 21100,
+				"initial": "HP+87",
+				"maxBonus": "HP+278"
+			},
+			"unlock": {
+				"zh-Hans": "帽子店达到8级后花费21100金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 49、UnlockShop ID 3；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-51",
+			"names": {
+				"zh-Hans": "帽子 #51",
+				"ja": "帽子 #51",
+				"en": "Hat 51"
+			},
+			"category": "帽子",
+			"stats": {
+				"shop": "帽子店",
+				"shopLevel": 8,
+				"cost": 21200,
+				"initial": "MP+51",
+				"maxBonus": "MP+183"
+			},
+			"unlock": {
+				"zh-Hans": "帽子店达到8级后花费21200金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 50、UnlockShop ID 3；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-52",
+			"names": {
+				"zh-Hans": "帽子 #52",
+				"ja": "帽子 #52",
+				"en": "Hat 52"
+			},
+			"category": "帽子",
+			"stats": {
+				"shop": "帽子店",
+				"shopLevel": 8,
+				"cost": 21300,
+				"initial": "防御+45",
+				"maxBonus": "防御+135"
+			},
+			"unlock": {
+				"zh-Hans": "帽子店达到8级后花费21300金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 51、UnlockShop ID 3；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-53",
+			"names": {
+				"zh-Hans": "帽子 #53",
+				"ja": "帽子 #53",
+				"en": "Hat 53"
+			},
+			"category": "帽子",
+			"stats": {
+				"quest": "火山第8关",
+				"shop": "帽子店",
+				"shopLevel": 8,
+				"cost": 21400,
+				"initial": "魔攻+32",
+				"maxBonus": "魔攻+96"
+			},
+			"unlock": {
+				"zh-Hans": "通关火山第8关获得；或在帽子店达到8级后花费21400金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 52、UnlockShop ID 3、Quest ID 63 → Treasure ID 96；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-54",
+			"names": {
+				"zh-Hans": "帽子 #54",
+				"ja": "帽子 #54",
+				"en": "Hat 54"
+			},
+			"category": "帽子",
+			"stats": {
+				"shop": "帽子店",
+				"shopLevel": 8,
+				"cost": 21500,
+				"initial": "回复+18",
+				"maxBonus": "回复+48"
+			},
+			"unlock": {
+				"zh-Hans": "帽子店达到8级后花费21500金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 53、UnlockShop ID 3；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-55",
+			"names": {
+				"zh-Hans": "帽子 #55",
+				"ja": "帽子 #55",
+				"en": "Hat 55"
+			},
+			"category": "帽子",
+			"stats": {
+				"shop": "帽子店",
+				"shopLevel": 8,
+				"cost": 21600,
+				"initial": "命中率+12",
+				"maxBonus": "命中率+25"
+			},
+			"unlock": {
+				"zh-Hans": "帽子店达到8级后花费21600金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 54、UnlockShop ID 3；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-56",
+			"names": {
+				"zh-Hans": "帽子 #56",
+				"ja": "帽子 #56",
+				"en": "Hat 56"
+			},
+			"category": "帽子",
+			"stats": {
+				"shop": "帽子店",
+				"shopLevel": 8,
+				"cost": 21700,
+				"initial": "暴击率+19",
+				"maxBonus": "暴击率+58"
+			},
+			"unlock": {
+				"zh-Hans": "帽子店达到8级后花费21700金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 55、UnlockShop ID 3；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-57",
+			"names": {
+				"zh-Hans": "帽子 #57",
+				"ja": "帽子 #57",
+				"en": "Hat 57"
+			},
+			"category": "帽子",
+			"stats": {
+				"shop": "帽子店",
+				"shopLevel": 9,
+				"cost": 25600,
+				"initial": "HP+107",
+				"maxBonus": "HP+727"
+			},
+			"unlock": {
+				"zh-Hans": "帽子店达到9级后花费25600金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 56、UnlockShop ID 3；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-58",
+			"names": {
+				"zh-Hans": "帽子 #58",
+				"ja": "帽子 #58",
+				"en": "Hat 58"
+			},
+			"category": "帽子",
+			"stats": {
+				"shop": "帽子店",
+				"shopLevel": 9,
+				"cost": 25700,
+				"initial": "MP+62",
+				"maxBonus": "MP+161"
+			},
+			"unlock": {
+				"zh-Hans": "帽子店达到9级后花费25700金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 57、UnlockShop ID 3；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-59",
+			"names": {
+				"zh-Hans": "帽子 #59",
+				"ja": "帽子 #59",
+				"en": "Hat 59"
+			},
+			"category": "帽子",
+			"stats": {
+				"shop": "帽子店",
+				"shopLevel": 9,
+				"cost": 25800,
+				"initial": "防御+55",
+				"maxBonus": "防御+286"
+			},
+			"unlock": {
+				"zh-Hans": "帽子店达到9级后花费25800金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 58、UnlockShop ID 3；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-60",
+			"names": {
+				"zh-Hans": "帽子 #60",
+				"ja": "帽子 #60",
+				"en": "Hat 60"
+			},
+			"category": "帽子",
+			"stats": {
+				"shop": "帽子店",
+				"shopLevel": 9,
+				"cost": 25900,
+				"initial": "魔攻+38",
+				"maxBonus": "魔攻+106"
+			},
+			"unlock": {
+				"zh-Hans": "帽子店达到9级后花费25900金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 59、UnlockShop ID 3；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-61",
+			"names": {
+				"zh-Hans": "帽子 #61",
+				"ja": "帽子 #61",
+				"en": "Hat 61"
+			},
+			"category": "帽子",
+			"stats": {
+				"shop": "帽子店",
+				"shopLevel": 9,
+				"cost": 26000,
+				"initial": "回复+21",
+				"maxBonus": "回复+72"
+			},
+			"unlock": {
+				"zh-Hans": "帽子店达到9级后花费26000金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 60、UnlockShop ID 3；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-62",
+			"names": {
+				"zh-Hans": "帽子 #62",
+				"ja": "帽子 #62",
+				"en": "Hat 62"
+			},
+			"category": "帽子",
+			"stats": {
+				"shop": "帽子店",
+				"shopLevel": 9,
+				"cost": 26100,
+				"initial": "HP+107",
+				"maxBonus": "HP+577"
+			},
+			"unlock": {
+				"zh-Hans": "帽子店达到9级后花费26100金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 61、UnlockShop ID 3；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-63",
+			"names": {
+				"zh-Hans": "帽子 #63",
+				"ja": "帽子 #63",
+				"en": "Hat 63"
+			},
+			"category": "帽子",
+			"stats": {
+				"shop": "帽子店",
+				"shopLevel": 9,
+				"cost": 26200,
+				"initial": "MP+62",
+				"maxBonus": "MP+198"
+			},
+			"unlock": {
+				"zh-Hans": "帽子店达到9级后花费26200金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 62、UnlockShop ID 3；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-64",
+			"names": {
+				"zh-Hans": "帽子 #64",
+				"ja": "帽子 #64",
+				"en": "Hat 64"
+			},
+			"category": "帽子",
+			"stats": {
+				"shop": "帽子店",
+				"shopLevel": 10,
+				"cost": 30500,
+				"initial": "HP+128",
+				"maxBonus": "HP+307"
+			},
+			"unlock": {
+				"zh-Hans": "帽子店达到10级后花费30500金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 63、UnlockShop ID 3；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-65",
+			"names": {
+				"zh-Hans": "帽子 #65",
+				"ja": "帽子 #65",
+				"en": "Hat 65"
+			},
+			"category": "帽子",
+			"stats": {
+				"shop": "帽子店",
+				"shopLevel": 10,
+				"cost": 30600,
+				"initial": "MP+73",
+				"maxBonus": "MP+379"
+			},
+			"unlock": {
+				"zh-Hans": "帽子店达到10级后花费30600金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 64、UnlockShop ID 3；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-66",
+			"names": {
+				"zh-Hans": "帽子 #66",
+				"ja": "帽子 #66",
+				"en": "Hat 66"
+			},
+			"category": "帽子",
+			"stats": {
+				"shop": "帽子店",
+				"shopLevel": 10,
+				"cost": 30700,
+				"initial": "防御+65",
+				"maxBonus": "防御+156"
+			},
+			"unlock": {
+				"zh-Hans": "帽子店达到10级后花费30700金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 65、UnlockShop ID 3；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-67",
+			"names": {
+				"zh-Hans": "帽子 #67",
+				"ja": "帽子 #67",
+				"en": "Hat 67"
+			},
+			"category": "帽子",
+			"stats": {
+				"shop": "帽子店",
+				"shopLevel": 10,
+				"cost": 30800,
+				"initial": "魔攻+45",
+				"maxBonus": "魔攻+207"
+			},
+			"unlock": {
+				"zh-Hans": "帽子店达到10级后花费30800金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 66、UnlockShop ID 3；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-68",
+			"names": {
+				"zh-Hans": "帽子 #68",
+				"ja": "帽子 #68",
+				"en": "Hat 68"
+			},
+			"category": "帽子",
+			"stats": {
+				"shop": "帽子店",
+				"shopLevel": 10,
+				"cost": 30900,
+				"initial": "回复+24",
+				"maxBonus": "回复+75"
+			},
+			"unlock": {
+				"zh-Hans": "帽子店达到10级后花费30900金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 67、UnlockShop ID 3；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-69",
+			"names": {
+				"zh-Hans": "帽子 #69",
+				"ja": "帽子 #69",
+				"en": "Hat 69"
+			},
+			"category": "帽子",
+			"stats": {
+				"shop": "帽子店",
+				"shopLevel": 10,
+				"cost": 31000,
+				"initial": "命中率+16",
+				"maxBonus": "命中率+24"
+			},
+			"unlock": {
+				"zh-Hans": "帽子店达到10级后花费31000金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 68、UnlockShop ID 3；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-70",
+			"names": {
+				"zh-Hans": "帽子 #70",
+				"ja": "帽子 #70",
+				"en": "Hat 70"
+			},
+			"category": "帽子",
+			"stats": {
+				"shop": "帽子店",
+				"shopLevel": 10,
+				"cost": 31100,
+				"initial": "暴击率+24",
+				"maxBonus": "暴击率+48"
+			},
+			"unlock": {
+				"zh-Hans": "帽子店达到10级后花费31100金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 69、UnlockShop ID 3；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-71",
+			"names": {
+				"zh-Hans": "帽子 #71",
+				"ja": "帽子 #71",
+				"en": "Hat 71"
+			},
+			"category": "帽子",
+			"stats": {
+				"shop": "帽子店",
+				"shopLevel": 11,
+				"cost": 35800,
+				"initial": "HP+151",
+				"maxBonus": "HP+996"
+			},
+			"unlock": {
+				"zh-Hans": "帽子店达到11级后花费35800金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 70、UnlockShop ID 3；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-72",
+			"names": {
+				"zh-Hans": "帽子 #72",
+				"ja": "帽子 #72",
+				"en": "Hat 72"
+			},
+			"category": "帽子",
+			"stats": {
+				"shop": "帽子店",
+				"shopLevel": 11,
+				"cost": 35900,
+				"initial": "MP+85",
+				"maxBonus": "MP+476"
+			},
+			"unlock": {
+				"zh-Hans": "帽子店达到11级后花费35900金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 71、UnlockShop ID 3；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-73",
+			"names": {
+				"zh-Hans": "帽子 #73",
+				"ja": "帽子 #73",
+				"en": "Hat 73"
+			},
+			"category": "帽子",
+			"stats": {
+				"shop": "帽子店",
+				"shopLevel": 11,
+				"cost": 36000,
+				"initial": "防御+77",
+				"maxBonus": "防御+323"
+			},
+			"unlock": {
+				"zh-Hans": "帽子店达到11级后花费36000金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 72、UnlockShop ID 3；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-74",
+			"names": {
+				"zh-Hans": "帽子 #74",
+				"ja": "帽子 #74",
+				"en": "Hat 74"
+			},
+			"category": "帽子",
+			"stats": {
+				"shop": "帽子店",
+				"shopLevel": 11,
+				"cost": 36100,
+				"initial": "魔攻+53",
+				"maxBonus": "魔攻+127"
+			},
+			"unlock": {
+				"zh-Hans": "帽子店达到11级后花费36100金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 73、UnlockShop ID 3；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-75",
+			"names": {
+				"zh-Hans": "帽子 #75",
+				"ja": "帽子 #75",
+				"en": "Hat 75"
+			},
+			"category": "帽子",
+			"stats": {
+				"shop": "帽子店",
+				"shopLevel": 11,
+				"cost": 36200,
+				"initial": "回复+27",
+				"maxBonus": "回复+75"
+			},
+			"unlock": {
+				"zh-Hans": "帽子店达到11级后花费36200金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 74、UnlockShop ID 3；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-76",
+			"names": {
+				"zh-Hans": "帽子 #76",
+				"ja": "帽子 #76",
+				"en": "Hat 76"
+			},
+			"category": "帽子",
+			"stats": {
+				"shop": "帽子店",
+				"shopLevel": 11,
+				"cost": 36300,
+				"initial": "HP+152",
+				"maxBonus": "HP+668"
+			},
+			"unlock": {
+				"zh-Hans": "帽子店达到11级后花费36300金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 75、UnlockShop ID 3；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-77",
+			"names": {
+				"zh-Hans": "帽子 #77",
+				"ja": "帽子 #77",
+				"en": "Hat 77"
+			},
+			"category": "帽子",
+			"stats": {
+				"shop": "帽子店",
+				"shopLevel": 11,
+				"cost": 36400,
+				"initial": "MP+86",
+				"maxBonus": "MP+361"
+			},
+			"unlock": {
+				"zh-Hans": "帽子店达到11级后花费36400金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 76、UnlockShop ID 3；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-78",
+			"names": {
+				"zh-Hans": "帽子 #78",
+				"ja": "帽子 #78",
+				"en": "Hat 78"
+			},
+			"category": "帽子",
+			"stats": {
+				"shop": "帽子店",
+				"shopLevel": 12,
+				"cost": 41500,
+				"initial": "HP+177",
+				"maxBonus": "HP+1062"
+			},
+			"unlock": {
+				"zh-Hans": "帽子店达到12级后花费41500金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 77、UnlockShop ID 3；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-79",
+			"names": {
+				"zh-Hans": "帽子 #79",
+				"ja": "帽子 #79",
+				"en": "Hat 79"
+			},
+			"category": "帽子",
+			"stats": {
+				"shop": "帽子店",
+				"shopLevel": 12,
+				"cost": 41600,
+				"initial": "MP+99",
+				"maxBonus": "MP+316"
+			},
+			"unlock": {
+				"zh-Hans": "帽子店达到12级后花费41600金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 78、UnlockShop ID 3；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-80",
+			"names": {
+				"zh-Hans": "帽子 #80",
+				"ja": "帽子 #80",
+				"en": "Hat 80"
+			},
+			"category": "帽子",
+			"stats": {
+				"shop": "帽子店",
+				"shopLevel": 12,
+				"cost": 41700,
+				"initial": "防御+89",
+				"maxBonus": "防御+320"
+			},
+			"unlock": {
+				"zh-Hans": "帽子店达到12级后花费41700金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 79、UnlockShop ID 3；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-81",
+			"names": {
+				"zh-Hans": "帽子 #81",
+				"ja": "帽子 #81",
+				"en": "Hat 81"
+			},
+			"category": "帽子",
+			"stats": {
+				"shop": "帽子店",
+				"shopLevel": 12,
+				"cost": 41800,
+				"initial": "魔攻+61",
+				"maxBonus": "魔攻+402"
+			},
+			"unlock": {
+				"zh-Hans": "帽子店达到12级后花费41800金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 80、UnlockShop ID 3；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-82",
+			"names": {
+				"zh-Hans": "帽子 #82",
+				"ja": "帽子 #82",
+				"en": "Hat 82"
+			},
+			"category": "帽子",
+			"stats": {
+				"shop": "帽子店",
+				"shopLevel": 12,
+				"cost": 41900,
+				"initial": "回复+30",
+				"maxBonus": "回复+65"
+			},
+			"unlock": {
+				"zh-Hans": "帽子店达到12级后花费41900金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 81、UnlockShop ID 3；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-83",
+			"names": {
+				"zh-Hans": "帽子 #83",
+				"ja": "帽子 #83",
+				"en": "Hat 83"
+			},
+			"category": "帽子",
+			"stats": {
+				"shop": "帽子店",
+				"shopLevel": 12,
+				"cost": 42000,
+				"initial": "命中率+20",
+				"maxBonus": "命中率+34"
+			},
+			"unlock": {
+				"zh-Hans": "帽子店达到12级后花费42000金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 82、UnlockShop ID 3；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-84",
+			"names": {
+				"zh-Hans": "帽子 #84",
+				"ja": "帽子 #84",
+				"en": "Hat 84"
+			},
+			"category": "帽子",
+			"stats": {
+				"shop": "帽子店",
+				"shopLevel": 12,
+				"cost": 42100,
+				"initial": "暴击率+30",
+				"maxBonus": "暴击率+75"
+			},
+			"unlock": {
+				"zh-Hans": "帽子店达到12级后花费42100金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 83、UnlockShop ID 3；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-85",
+			"names": {
+				"zh-Hans": "帽子 #85",
+				"ja": "帽子 #85",
+				"en": "Hat 85"
+			},
+			"category": "帽子",
+			"stats": {
+				"shop": "帽子店",
+				"shopLevel": 13,
+				"cost": 47600,
+				"initial": "HP+204",
+				"maxBonus": "HP+612"
+			},
+			"unlock": {
+				"zh-Hans": "帽子店达到13级后花费47600金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 84、UnlockShop ID 3；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-86",
+			"names": {
+				"zh-Hans": "帽子 #86",
+				"ja": "帽子 #86",
+				"en": "Hat 86"
+			},
+			"category": "帽子",
+			"stats": {
+				"shop": "帽子店",
+				"shopLevel": 13,
+				"cost": 47700,
+				"initial": "MP+113",
+				"maxBonus": "MP+361"
+			},
+			"unlock": {
+				"zh-Hans": "帽子店达到13级后花费47700金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 85、UnlockShop ID 3；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-87",
+			"names": {
+				"zh-Hans": "帽子 #87",
+				"ja": "帽子 #87",
+				"en": "Hat 87"
+			},
+			"category": "帽子",
+			"stats": {
+				"shop": "帽子店",
+				"shopLevel": 13,
+				"cost": 47800,
+				"initial": "防御+103",
+				"maxBonus": "防御+391"
+			},
+			"unlock": {
+				"zh-Hans": "帽子店达到13级后花费47800金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 86、UnlockShop ID 3；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-88",
+			"names": {
+				"zh-Hans": "帽子 #88",
+				"ja": "帽子 #88",
+				"en": "Hat 88"
+			},
+			"category": "帽子",
+			"stats": {
+				"shop": "帽子店",
+				"shopLevel": 13,
+				"cost": 47900,
+				"initial": "魔攻+70",
+				"maxBonus": "魔攻+168"
+			},
+			"unlock": {
+				"zh-Hans": "帽子店达到13级后花费47900金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 87、UnlockShop ID 3；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-89",
+			"names": {
+				"zh-Hans": "帽子 #89",
+				"ja": "帽子 #89",
+				"en": "Hat 89"
+			},
+			"category": "帽子",
+			"stats": {
+				"shop": "帽子店",
+				"shopLevel": 13,
+				"cost": 48000,
+				"initial": "回复+34",
+				"maxBonus": "回复+75"
+			},
+			"unlock": {
+				"zh-Hans": "帽子店达到13级后花费48000金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 88、UnlockShop ID 3；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-90",
+			"names": {
+				"zh-Hans": "帽子 #90",
+				"ja": "帽子 #90",
+				"en": "Hat 90"
+			},
+			"category": "帽子",
+			"stats": {
+				"shop": "帽子店",
+				"shopLevel": 13,
+				"cost": 48100,
+				"initial": "HP+205",
+				"maxBonus": "HP+1271"
+			},
+			"unlock": {
+				"zh-Hans": "帽子店达到13级后花费48100金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 89、UnlockShop ID 3；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-91",
+			"names": {
+				"zh-Hans": "帽子 #91",
+				"ja": "帽子 #91",
+				"en": "Hat 91"
+			},
+			"category": "帽子",
+			"stats": {
+				"shop": "帽子店",
+				"shopLevel": 13,
+				"cost": 48200,
+				"initial": "MP+114",
+				"maxBonus": "MP+501"
+			},
+			"unlock": {
+				"zh-Hans": "帽子店达到13级后花费48200金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 90、UnlockShop ID 3；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-92",
+			"names": {
+				"zh-Hans": "帽子 #92",
+				"ja": "帽子 #92",
+				"en": "Hat 92"
+			},
+			"category": "帽子",
+			"stats": {
+				"shop": "帽子店",
+				"shopLevel": 14,
+				"cost": 54100,
+				"initial": "HP+233",
+				"maxBonus": "HP+1165"
+			},
+			"unlock": {
+				"zh-Hans": "帽子店达到14级后花费54100金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 91、UnlockShop ID 3；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-93",
+			"names": {
+				"zh-Hans": "帽子 #93",
+				"ja": "帽子 #93",
+				"en": "Hat 93"
+			},
+			"category": "帽子",
+			"stats": {
+				"shop": "帽子店",
+				"shopLevel": 14,
+				"cost": 54200,
+				"initial": "MP+129",
+				"maxBonus": "MP+748"
+			},
+			"unlock": {
+				"zh-Hans": "帽子店达到14级后花费54200金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 92、UnlockShop ID 3；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-94",
+			"names": {
+				"zh-Hans": "帽子 #94",
+				"ja": "帽子 #94",
+				"en": "Hat 94"
+			},
+			"category": "帽子",
+			"stats": {
+				"shop": "帽子店",
+				"shopLevel": 14,
+				"cost": 54300,
+				"initial": "防御+117",
+				"maxBonus": "防御+772"
+			},
+			"unlock": {
+				"zh-Hans": "帽子店达到14级后花费54300金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 93、UnlockShop ID 3；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-95",
+			"names": {
+				"zh-Hans": "帽子 #95",
+				"ja": "帽子 #95",
+				"en": "Hat 95"
+			},
+			"category": "帽子",
+			"stats": {
+				"shop": "帽子店",
+				"shopLevel": 14,
+				"cost": 54400,
+				"initial": "魔攻+80",
+				"maxBonus": "魔攻+208"
+			},
+			"unlock": {
+				"zh-Hans": "帽子店达到14级后花费54400金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 94、UnlockShop ID 3；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-96",
+			"names": {
+				"zh-Hans": "帽子 #96",
+				"ja": "帽子 #96",
+				"en": "Hat 96"
+			},
+			"category": "帽子",
+			"stats": {
+				"shop": "帽子店",
+				"shopLevel": 14,
+				"cost": 54500,
+				"initial": "回复+38",
+				"maxBonus": "回复+75"
+			},
+			"unlock": {
+				"zh-Hans": "帽子店达到14级后花费54500金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 95、UnlockShop ID 3；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-97",
+			"names": {
+				"zh-Hans": "帽子 #97",
+				"ja": "帽子 #97",
+				"en": "Hat 97"
+			},
+			"category": "帽子",
+			"stats": {
+				"shop": "帽子店",
+				"shopLevel": 14,
+				"cost": 54600,
+				"initial": "命中率+26",
+				"maxBonus": "命中率+50"
+			},
+			"unlock": {
+				"zh-Hans": "帽子店达到14级后花费54600金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 96、UnlockShop ID 3；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-98",
+			"names": {
+				"zh-Hans": "帽子 #98",
+				"ja": "帽子 #98",
+				"en": "Hat 98"
+			},
+			"category": "帽子",
+			"stats": {
+				"shop": "帽子店",
+				"shopLevel": 14,
+				"cost": 54700,
+				"initial": "暴击率+36",
+				"maxBonus": "暴击率+54"
+			},
+			"unlock": {
+				"zh-Hans": "帽子店达到14级后花费54700金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 97、UnlockShop ID 3；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-99",
+			"names": {
+				"zh-Hans": "帽子 #99",
+				"ja": "帽子 #99",
+				"en": "Hat 99"
+			},
+			"category": "帽子",
+			"stats": {
+				"shop": "帽子店",
+				"shopLevel": 15,
+				"cost": 61000,
+				"initial": "HP+265",
+				"maxBonus": "HP+1749"
+			},
+			"unlock": {
+				"zh-Hans": "帽子店达到15级后花费61000金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 98、UnlockShop ID 3；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-100",
+			"names": {
+				"zh-Hans": "帽子 #100",
+				"ja": "帽子 #100",
+				"en": "Hat 100"
+			},
+			"category": "帽子",
+			"stats": {
+				"shop": "帽子店",
+				"shopLevel": 15,
+				"cost": 61100,
+				"initial": "MP+145",
+				"maxBonus": "MP+609"
+			},
+			"unlock": {
+				"zh-Hans": "帽子店达到15级后花费61100金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 99、UnlockShop ID 3；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-101",
+			"names": {
+				"zh-Hans": "帽子 #101",
+				"ja": "帽子 #101",
+				"en": "Hat 101"
+			},
+			"category": "帽子",
+			"stats": {
+				"shop": "帽子店",
+				"shopLevel": 15,
+				"cost": 61200,
+				"initial": "防御+133",
+				"maxBonus": "防御+585"
+			},
+			"unlock": {
+				"zh-Hans": "帽子店达到15级后花费61200金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 100、UnlockShop ID 3；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-102",
+			"names": {
+				"zh-Hans": "帽子 #102",
+				"ja": "帽子 #102",
+				"en": "Hat 102"
+			},
+			"category": "帽子",
+			"stats": {
+				"shop": "帽子店",
+				"shopLevel": 15,
+				"cost": 61300,
+				"initial": "魔攻+90",
+				"maxBonus": "魔攻+288"
+			},
+			"unlock": {
+				"zh-Hans": "帽子店达到15级后花费61300金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 101、UnlockShop ID 3；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-103",
+			"names": {
+				"zh-Hans": "帽子 #103",
+				"ja": "帽子 #103",
+				"en": "Hat 103"
+			},
+			"category": "帽子",
+			"stats": {
+				"shop": "帽子店",
+				"shopLevel": 15,
+				"cost": 61400,
+				"initial": "回复+42",
+				"maxBonus": "回复+75"
+			},
+			"unlock": {
+				"zh-Hans": "帽子店达到15级后花费61400金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 102、UnlockShop ID 3；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-104",
+			"names": {
+				"zh-Hans": "帽子 #104",
+				"ja": "帽子 #104",
+				"en": "Hat 104"
+			},
+			"category": "帽子",
+			"stats": {
+				"shop": "帽子店",
+				"shopLevel": 15,
+				"cost": 61500,
+				"initial": "HP+265",
+				"maxBonus": "HP+1325"
+			},
+			"unlock": {
+				"zh-Hans": "帽子店达到15级后花费61500金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 103、UnlockShop ID 3；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-105",
+			"names": {
+				"zh-Hans": "帽子 #105",
+				"ja": "帽子 #105",
+				"en": "Hat 105"
+			},
+			"category": "帽子",
+			"stats": {
+				"shop": "帽子店",
+				"shopLevel": 15,
+				"cost": 61600,
+				"initial": "MP+146",
+				"maxBonus": "MP+876"
+			},
+			"unlock": {
+				"zh-Hans": "帽子店达到15级后花费61600金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 104、UnlockShop ID 3；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-106",
+			"names": {
+				"zh-Hans": "帽子 #106",
+				"ja": "帽子 #106",
+				"en": "Hat 106"
+			},
+			"category": "帽子",
+			"stats": {
+				"shop": "帽子店",
+				"shopLevel": 16,
+				"cost": 68300,
+				"initial": "HP+298",
+				"maxBonus": "HP+774"
+			},
+			"unlock": {
+				"zh-Hans": "帽子店达到16级后花费68300金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 105、UnlockShop ID 3；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-107",
+			"names": {
+				"zh-Hans": "帽子 #107",
+				"ja": "帽子 #107",
+				"en": "Hat 107"
+			},
+			"category": "帽子",
+			"stats": {
+				"shop": "帽子店",
+				"shopLevel": 16,
+				"cost": 68400,
+				"initial": "MP+162",
+				"maxBonus": "MP+615"
+			},
+			"unlock": {
+				"zh-Hans": "帽子店达到16级后花费68400金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 106、UnlockShop ID 3；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-108",
+			"names": {
+				"zh-Hans": "帽子 #108",
+				"ja": "帽子 #108",
+				"en": "Hat 108"
+			},
+			"category": "帽子",
+			"stats": {
+				"shop": "帽子店",
+				"shopLevel": 16,
+				"cost": 68500,
+				"initial": "防御+149",
+				"maxBonus": "防御+983"
+			},
+			"unlock": {
+				"zh-Hans": "帽子店达到16级后花费68500金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 107、UnlockShop ID 3；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-109",
+			"names": {
+				"zh-Hans": "帽子 #109",
+				"ja": "帽子 #109",
+				"en": "Hat 109"
+			},
+			"category": "帽子",
+			"stats": {
+				"shop": "帽子店",
+				"shopLevel": 16,
+				"cost": 68600,
+				"initial": "魔攻+101",
+				"maxBonus": "魔攻+303"
+			},
+			"unlock": {
+				"zh-Hans": "帽子店达到16级后花费68600金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 108、UnlockShop ID 3；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-110",
+			"names": {
+				"zh-Hans": "帽子 #110",
+				"ja": "帽子 #110",
+				"en": "Hat 110"
+			},
+			"category": "帽子",
+			"stats": {
+				"shop": "帽子店",
+				"shopLevel": 16,
+				"cost": 68700,
+				"initial": "回复+46",
+				"maxBonus": "回复+75"
+			},
+			"unlock": {
+				"zh-Hans": "帽子店达到16级后花费68700金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 109、UnlockShop ID 3；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-111",
+			"names": {
+				"zh-Hans": "帽子 #111",
+				"ja": "帽子 #111",
+				"en": "Hat 111"
+			},
+			"category": "帽子",
+			"stats": {
+				"shop": "帽子店",
+				"shopLevel": 16,
+				"cost": 68800,
+				"initial": "命中率+32",
+				"maxBonus": "命中率+48"
+			},
+			"unlock": {
+				"zh-Hans": "帽子店达到16级后花费68800金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 110、UnlockShop ID 3；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-112",
+			"names": {
+				"zh-Hans": "帽子 #112",
+				"ja": "帽子 #112",
+				"en": "Hat 112"
+			},
+			"category": "帽子",
+			"stats": {
+				"shop": "帽子店",
+				"shopLevel": 16,
+				"cost": 68900,
+				"initial": "暴击率+43",
+				"maxBonus": "暴击率+55"
+			},
+			"unlock": {
+				"zh-Hans": "帽子店达到16级后花费68900金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 111、UnlockShop ID 3；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-113",
+			"names": {
+				"zh-Hans": "帽子 #113",
+				"ja": "帽子 #113",
+				"en": "Hat 113"
+			},
+			"category": "帽子",
+			"stats": {
+				"shop": "帽子店",
+				"shopLevel": 17,
+				"cost": 76000,
+				"initial": "HP+334",
+				"maxBonus": "HP+801"
+			},
+			"unlock": {
+				"zh-Hans": "帽子店达到17级后花费76000金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 112、UnlockShop ID 3；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-114",
+			"names": {
+				"zh-Hans": "帽子 #114",
+				"ja": "帽子 #114",
+				"en": "Hat 114"
+			},
+			"category": "帽子",
+			"stats": {
+				"shop": "帽子店",
+				"shopLevel": 17,
+				"cost": 76100,
+				"initial": "MP+181",
+				"maxBonus": "MP+434"
+			},
+			"unlock": {
+				"zh-Hans": "帽子店达到17级后花费76100金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 113、UnlockShop ID 3；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-115",
+			"names": {
+				"zh-Hans": "帽子 #115",
+				"ja": "帽子 #115",
+				"en": "Hat 115"
+			},
+			"category": "帽子",
+			"stats": {
+				"shop": "帽子店",
+				"shopLevel": 17,
+				"cost": 76200,
+				"initial": "防御+167",
+				"maxBonus": "防御+734"
+			},
+			"unlock": {
+				"zh-Hans": "帽子店达到17级后花费76200金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 114、UnlockShop ID 3；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-116",
+			"names": {
+				"zh-Hans": "帽子 #116",
+				"ja": "帽子 #116",
+				"en": "Hat 116"
+			},
+			"category": "帽子",
+			"stats": {
+				"shop": "帽子店",
+				"shopLevel": 17,
+				"cost": 76300,
+				"initial": "魔攻+113",
+				"maxBonus": "魔攻+632"
+			},
+			"unlock": {
+				"zh-Hans": "帽子店达到17级后花费76300金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 115、UnlockShop ID 3；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-117",
+			"names": {
+				"zh-Hans": "帽子 #117",
+				"ja": "帽子 #117",
+				"en": "Hat 117"
+			},
+			"category": "帽子",
+			"stats": {
+				"shop": "帽子店",
+				"shopLevel": 17,
+				"cost": 76400,
+				"initial": "回复+50",
+				"maxBonus": "回复+73"
+			},
+			"unlock": {
+				"zh-Hans": "帽子店达到17级后花费76400金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 116、UnlockShop ID 3；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-118",
+			"names": {
+				"zh-Hans": "帽子 #118",
+				"ja": "帽子 #118",
+				"en": "Hat 118"
+			},
+			"category": "帽子",
+			"stats": {
+				"shop": "帽子店",
+				"shopLevel": 17,
+				"cost": 76500,
+				"initial": "HP+334",
+				"maxBonus": "HP+2137"
+			},
+			"unlock": {
+				"zh-Hans": "帽子店达到17级后花费76500金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 117、UnlockShop ID 3；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-119",
+			"names": {
+				"zh-Hans": "帽子 #119",
+				"ja": "帽子 #119",
+				"en": "Hat 119"
+			},
+			"category": "帽子",
+			"stats": {
+				"shop": "帽子店",
+				"shopLevel": 17,
+				"cost": 76600,
+				"initial": "MP+182",
+				"maxBonus": "MP+728"
+			},
+			"unlock": {
+				"zh-Hans": "帽子店达到17级后花费76600金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 118、UnlockShop ID 3；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-120",
+			"names": {
+				"zh-Hans": "帽子 #120",
+				"ja": "帽子 #120",
+				"en": "Hat 120"
+			},
+			"category": "帽子",
+			"stats": {
+				"shop": "帽子店",
+				"shopLevel": 18,
+				"cost": 84100,
+				"initial": "HP+371",
+				"maxBonus": "HP+2003"
+			},
+			"unlock": {
+				"zh-Hans": "帽子店达到18级后花费84100金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 119、UnlockShop ID 3；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-121",
+			"names": {
+				"zh-Hans": "帽子 #121",
+				"ja": "帽子 #121",
+				"en": "Hat 121"
+			},
+			"category": "帽子",
+			"stats": {
+				"shop": "帽子店",
+				"shopLevel": 18,
+				"cost": 84200,
+				"initial": "MP+200",
+				"maxBonus": "MP+800"
+			},
+			"unlock": {
+				"zh-Hans": "帽子店达到18级后花费84200金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 120、UnlockShop ID 3；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-122",
+			"names": {
+				"zh-Hans": "帽子 #122",
+				"ja": "帽子 #122",
+				"en": "Hat 122"
+			},
+			"category": "帽子",
+			"stats": {
+				"shop": "帽子店",
+				"shopLevel": 18,
+				"cost": 84300,
+				"initial": "防御+185",
+				"maxBonus": "防御+703"
+			},
+			"unlock": {
+				"zh-Hans": "帽子店达到18级后花费84300金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 121、UnlockShop ID 3；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-123",
+			"names": {
+				"zh-Hans": "帽子 #123",
+				"ja": "帽子 #123",
+				"en": "Hat 123"
+			},
+			"category": "帽子",
+			"stats": {
+				"shop": "帽子店",
+				"shopLevel": 18,
+				"cost": 84400,
+				"initial": "魔攻+125",
+				"maxBonus": "魔攻+375"
+			},
+			"unlock": {
+				"zh-Hans": "帽子店达到18级后花费84400金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 122、UnlockShop ID 3；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-124",
+			"names": {
+				"zh-Hans": "帽子 #124",
+				"ja": "帽子 #124",
+				"en": "Hat 124"
+			},
+			"category": "帽子",
+			"stats": {
+				"shop": "帽子店",
+				"shopLevel": 18,
+				"cost": 84500,
+				"initial": "回复+55",
+				"maxBonus": "回复+75"
+			},
+			"unlock": {
+				"zh-Hans": "帽子店达到18级后花费84500金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 123、UnlockShop ID 3；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-125",
+			"names": {
+				"zh-Hans": "帽子 #125",
+				"ja": "帽子 #125",
+				"en": "Hat 125"
+			},
+			"category": "帽子",
+			"stats": {
+				"shop": "帽子店",
+				"shopLevel": 18,
+				"cost": 84600,
+				"initial": "命中率+39",
+				"maxBonus": "命中率+50"
+			},
+			"unlock": {
+				"zh-Hans": "帽子店达到18级后花费84600金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 124、UnlockShop ID 3；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-126",
+			"names": {
+				"zh-Hans": "帽子 #126",
+				"ja": "帽子 #126",
+				"en": "Hat 126"
+			},
+			"category": "帽子",
+			"stats": {
+				"shop": "帽子店",
+				"shopLevel": 18,
+				"cost": 84700,
+				"initial": "暴击率+51",
+				"maxBonus": "暴击率+75"
+			},
+			"unlock": {
+				"zh-Hans": "帽子店达到18级后花费84700金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 125、UnlockShop ID 3；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-127",
+			"names": {
+				"zh-Hans": "帽子 #127",
+				"ja": "帽子 #127",
+				"en": "Hat 127"
+			},
+			"category": "帽子",
+			"stats": {
+				"shop": "帽子店",
+				"shopLevel": 19,
+				"cost": 92600,
+				"initial": "HP+410",
+				"maxBonus": "HP+984"
+			},
+			"unlock": {
+				"zh-Hans": "帽子店达到19级后花费92600金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 126、UnlockShop ID 3；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-128",
+			"names": {
+				"zh-Hans": "帽子 #128",
+				"ja": "帽子 #128",
+				"en": "Hat 128"
+			},
+			"category": "帽子",
+			"stats": {
+				"shop": "帽子店",
+				"shopLevel": 19,
+				"cost": 92700,
+				"initial": "MP+221",
+				"maxBonus": "MP+795"
+			},
+			"unlock": {
+				"zh-Hans": "帽子店达到19级后花费92700金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 127、UnlockShop ID 3；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-129",
+			"names": {
+				"zh-Hans": "帽子 #129",
+				"ja": "帽子 #129",
+				"en": "Hat 129"
+			},
+			"category": "帽子",
+			"stats": {
+				"shop": "帽子店",
+				"shopLevel": 19,
+				"cost": 92800,
+				"initial": "防御+205",
+				"maxBonus": "防御+1148"
+			},
+			"unlock": {
+				"zh-Hans": "帽子店达到19级后花费92800金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 128、UnlockShop ID 3；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-130",
+			"names": {
+				"zh-Hans": "帽子 #130",
+				"ja": "帽子 #130",
+				"en": "Hat 130"
+			},
+			"category": "帽子",
+			"stats": {
+				"shop": "帽子店",
+				"shopLevel": 19,
+				"cost": 92900,
+				"initial": "魔攻+138",
+				"maxBonus": "魔攻+745"
+			},
+			"unlock": {
+				"zh-Hans": "帽子店达到19级后花费92900金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 129、UnlockShop ID 3；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-131",
+			"names": {
+				"zh-Hans": "帽子 #131",
+				"ja": "帽子 #131",
+				"en": "Hat 131"
+			},
+			"category": "帽子",
+			"stats": {
+				"shop": "帽子店",
+				"shopLevel": 19,
+				"cost": 93000,
+				"initial": "回复+60",
+				"maxBonus": "回复+75"
+			},
+			"unlock": {
+				"zh-Hans": "帽子店达到19级后花费93000金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 130、UnlockShop ID 3；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-132",
+			"names": {
+				"zh-Hans": "帽子 #132",
+				"ja": "帽子 #132",
+				"en": "Hat 132"
+			},
+			"category": "帽子",
+			"stats": {
+				"shop": "帽子店",
+				"shopLevel": 19,
+				"cost": 93100,
+				"initial": "HP+411",
+				"maxBonus": "HP+1890"
+			},
+			"unlock": {
+				"zh-Hans": "帽子店达到19级后花费93100金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 131、UnlockShop ID 3；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-133",
+			"names": {
+				"zh-Hans": "帽子 #133",
+				"ja": "帽子 #133",
+				"en": "Hat 133"
+			},
+			"category": "帽子",
+			"stats": {
+				"shop": "帽子店",
+				"shopLevel": 19,
+				"cost": 93200,
+				"initial": "MP+221",
+				"maxBonus": "MP+707"
+			},
+			"unlock": {
+				"zh-Hans": "帽子店达到19级后花费93200金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 132、UnlockShop ID 3；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-134",
+			"names": {
+				"zh-Hans": "帽子 #134",
+				"ja": "帽子 #134",
+				"en": "Hat 134"
+			},
+			"category": "帽子",
+			"stats": {
+				"shop": "帽子店",
+				"shopLevel": 20,
+				"cost": 101500,
+				"initial": "HP+452",
+				"maxBonus": "HP+2350"
+			},
+			"unlock": {
+				"zh-Hans": "帽子店达到20级后花费101500金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 133、UnlockShop ID 3；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-135",
+			"names": {
+				"zh-Hans": "帽子 #135",
+				"ja": "帽子 #135",
+				"en": "Hat 135"
+			},
+			"category": "帽子",
+			"stats": {
+				"shop": "帽子店",
+				"shopLevel": 20,
+				"cost": 101600,
+				"initial": "MP+242",
+				"maxBonus": "MP+1500"
+			},
+			"unlock": {
+				"zh-Hans": "帽子店达到20级后花费101600金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 134、UnlockShop ID 3；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-136",
+			"names": {
+				"zh-Hans": "帽子 #136",
+				"ja": "帽子 #136",
+				"en": "Hat 136"
+			},
+			"category": "帽子",
+			"stats": {
+				"shop": "帽子店",
+				"shopLevel": 20,
+				"cost": 101700,
+				"initial": "防御+225",
+				"maxBonus": "防御+1440"
+			},
+			"unlock": {
+				"zh-Hans": "帽子店达到20级后花费101700金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 135、UnlockShop ID 3；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-137",
+			"names": {
+				"zh-Hans": "帽子 #137",
+				"ja": "帽子 #137",
+				"en": "Hat 137"
+			},
+			"category": "帽子",
+			"stats": {
+				"shop": "帽子店",
+				"shopLevel": 20,
+				"cost": 101800,
+				"initial": "魔攻+152",
+				"maxBonus": "魔攻+395"
+			},
+			"unlock": {
+				"zh-Hans": "帽子店达到20级后花费101800金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 136、UnlockShop ID 3；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-138",
+			"names": {
+				"zh-Hans": "帽子 #138",
+				"ja": "帽子 #138",
+				"en": "Hat 138"
+			},
+			"category": "帽子",
+			"stats": {
+				"shop": "帽子店",
+				"shopLevel": 20,
+				"cost": 101900,
+				"initial": "回复+65",
+				"maxBonus": "回复+75"
+			},
+			"unlock": {
+				"zh-Hans": "帽子店达到20级后花费101900金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 137、UnlockShop ID 3；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-139",
+			"names": {
+				"zh-Hans": "帽子 #139",
+				"ja": "帽子 #139",
+				"en": "Hat 139"
+			},
+			"category": "帽子",
+			"stats": {
+				"shop": "帽子店",
+				"shopLevel": 20,
+				"cost": 102000,
+				"initial": "命中率+47",
+				"maxBonus": "命中率+50"
+			},
+			"unlock": {
+				"zh-Hans": "帽子店达到20级后花费102000金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 138、UnlockShop ID 3；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-140",
+			"names": {
+				"zh-Hans": "帽子 #140",
+				"ja": "帽子 #140",
+				"en": "Hat 140"
+			},
+			"category": "帽子",
+			"stats": {
+				"shop": "帽子店",
+				"shopLevel": 20,
+				"cost": 102100,
+				"initial": "暴击率+60",
+				"maxBonus": "暴击率+75"
+			},
+			"unlock": {
+				"zh-Hans": "帽子店达到20级后花费102100金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 139、UnlockShop ID 3；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-141",
+			"names": {
+				"zh-Hans": "帽子 #141",
+				"ja": "帽子 #141",
+				"en": "Hat 141"
+			},
+			"category": "帽子",
+			"stats": {
+				"shop": "帽子店",
+				"shopLevel": 21,
+				"cost": 110800,
+				"initial": "HP+495",
+				"maxBonus": "HP+2376"
+			},
+			"unlock": {
+				"zh-Hans": "帽子店达到21级后花费110800金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 140、UnlockShop ID 3；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-142",
+			"names": {
+				"zh-Hans": "帽子 #142",
+				"ja": "帽子 #142",
+				"en": "Hat 142"
+			},
+			"category": "帽子",
+			"stats": {
+				"shop": "帽子店",
+				"shopLevel": 21,
+				"cost": 110900,
+				"initial": "MP+264",
+				"maxBonus": "MP+1372"
+			},
+			"unlock": {
+				"zh-Hans": "帽子店达到21级后花费110900金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 141、UnlockShop ID 3；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-143",
+			"names": {
+				"zh-Hans": "帽子 #143",
+				"ja": "帽子 #143",
+				"en": "Hat 143"
+			},
+			"category": "帽子",
+			"stats": {
+				"shop": "帽子店",
+				"shopLevel": 21,
+				"cost": 111000,
+				"initial": "防御+247",
+				"maxBonus": "防御+642"
+			},
+			"unlock": {
+				"zh-Hans": "帽子店达到21级后花费111000金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 142、UnlockShop ID 3；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-144",
+			"names": {
+				"zh-Hans": "帽子 #144",
+				"ja": "帽子 #144",
+				"en": "Hat 144"
+			},
+			"category": "帽子",
+			"stats": {
+				"shop": "帽子店",
+				"shopLevel": 21,
+				"cost": 111100,
+				"initial": "魔攻+166",
+				"maxBonus": "魔攻+398"
+			},
+			"unlock": {
+				"zh-Hans": "帽子店达到21级后花费111100金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 143、UnlockShop ID 3；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-145",
+			"names": {
+				"zh-Hans": "帽子 #145",
+				"ja": "帽子 #145",
+				"en": "Hat 145"
+			},
+			"category": "帽子",
+			"stats": {
+				"shop": "帽子店",
+				"shopLevel": 21,
+				"cost": 111200,
+				"initial": "回复+69",
+				"maxBonus": "回复+75"
+			},
+			"unlock": {
+				"zh-Hans": "帽子店达到21级后花费111200金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 144、UnlockShop ID 3；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		},
+		{
+			"id": "equipment-hat-146",
+			"names": {
+				"zh-Hans": "帽子 #146",
+				"ja": "帽子 #146",
+				"en": "Hat 146"
+			},
+			"category": "帽子",
+			"stats": {
+				"shop": "帽子店",
+				"shopLevel": 22,
+				"cost": 120300,
+				"initial": "HP+540",
+				"maxBonus": "HP+3456"
+			},
+			"unlock": {
+				"zh-Hans": "帽子店达到22级后花费120300金币购买"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Hat ID 145、UnlockShop ID 3；属性与取得方式对照 https://wikiwiki.jp/kairoparknew/wizardquest/04"
+		}
+	]
+}

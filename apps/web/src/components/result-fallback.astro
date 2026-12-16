@@ -1,0 +1,19 @@
+---
+interface Props {
+	lines: string[]
+}
+
+const { lines } = Astro.props
+---
+
+<details class="mt-4 text-sm">
+	<summary class="cursor-pointer">分页暂不可用？展开其余结果的文字版</summary>
+	<div class="mt-2 whitespace-pre-line">{lines.join('\n')}</div>
+</details>
+
+<style>
+	/* Keep the text readable if scripts fail or the reader already expanded it. */
+	:global(astro-island:not([ssr])) + details:not([open]) {
+		display: none;
+	}
+</style>

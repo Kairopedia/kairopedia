@@ -1,0 +1,513 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "pocket-league-story",
+	"type": "training",
+	"label": "球员特训费用与能力提升",
+	"columns": {
+		"unlock": {
+			"label": "解锁条件"
+		},
+		"point": {
+			"label": "研究点数类型"
+		},
+		"cost": {
+			"label": "费用（点）"
+		},
+		"gain": {
+			"label": "每人提升（速度潜力200 → 700）"
+		}
+	},
+	"items": [
+		{
+			"id": "training-1",
+			"names": {
+				"zh-Hans": "波动打腿训练",
+				"zh-Hant": "雙腿上下擺動",
+				"ja": "バタ足の練習",
+				"en": "Flutter Kicks"
+			},
+			"stats": {
+				"point": "体能",
+				"cost": 7,
+				"gain": "射门+2 → +6、速度+1 → +4"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 1 行（编号 0）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "training-2",
+			"names": {
+				"zh-Hans": "冲撞训练",
+				"zh-Hant": "碰撞練習",
+				"ja": "体当たりの練習",
+				"en": "Body Checks"
+			},
+			"stats": {
+				"point": "体能",
+				"cost": 11,
+				"gain": "射门+1 → +5、体能+2 → +6、守门+1 → +4"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 2 行（编号 1）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "training-3",
+			"names": {
+				"zh-Hans": "拖动轮胎",
+				"zh-Hant": "拖輪胎",
+				"ja": "タイヤをひく",
+				"en": "Tire Pull"
+			},
+			"stats": {
+				"point": "战术",
+				"cost": 10,
+				"gain": "射门+1 → +4、速度+2 → +6、技巧+1 → +4"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 3 行（编号 2）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "training-4",
+			"names": {
+				"zh-Hans": "声东击西",
+				"zh-Hant": "剪刀腿假動作",
+				"ja": "シザースフェイント",
+				"en": "Scissor Feint"
+			},
+			"stats": {
+				"point": "战术",
+				"cost": 14,
+				"gain": "速度+1 → +4、技巧+2 → +8、体能+1 → +4、守门+1 → +4"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 4 行（编号 3）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "training-5",
+			"names": {
+				"zh-Hans": "抢球特训",
+				"zh-Hant": "接球訓練",
+				"ja": "キャッチング特訓",
+				"en": "Catching"
+			},
+			"stats": {
+				"unlock": "赢得飞虎对决赛",
+				"point": "战术",
+				"cost": 18,
+				"gain": "速度+1 → +4、技巧+1 → +5、体能+1 → +5、守门+3 → +12"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 5 行（编号 4）",
+			"sourceVersion": "Switch 版 v5（更新 327680）；另据events.txt 第 196 行（编号 351）"
+		},
+		{
+			"id": "training-6",
+			"names": {
+				"zh-Hans": "踢击训练（12点）",
+				"ja": "キックボクシング",
+				"en": "Kickboxing",
+				"zh-Hant": "踢拳道"
+			},
+			"stats": {
+				"unlock": "教练演讲会等级1",
+				"point": "体能",
+				"cost": 12,
+				"gain": "射门+3 → +10、速度+2 → +7"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 6 行（编号 5）",
+			"sourceVersion": "Switch 版 v5（更新 327680）；另据events.txt 第 169 行（编号 324）"
+		},
+		{
+			"id": "training-7",
+			"names": {
+				"zh-Hans": "碰撞练习",
+				"zh-Hant": "相撲",
+				"ja": "ぶつかり稽古",
+				"en": "Sumo"
+			},
+			"stats": {
+				"point": "体能",
+				"cost": 17,
+				"gain": "射门+2 → +9、体能+3 → +10、守门+1 → +5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 7 行（编号 6）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "training-8",
+			"names": {
+				"zh-Hans": "全程马拉松",
+				"zh-Hant": "全程馬拉松",
+				"ja": "フルマラソン",
+				"en": "Full Marathon"
+			},
+			"stats": {
+				"unlock": "赢得天马对决赛",
+				"point": "战术",
+				"cost": 14,
+				"gain": "射门+1 → +5、速度+3 → +10、技巧+1 → +5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 8 行（编号 7）",
+			"sourceVersion": "Switch 版 v5（更新 327680）；另据events.txt 第 199 行（编号 354）"
+		},
+		{
+			"id": "training-9",
+			"names": {
+				"zh-Hans": "香蕉球射门",
+				"zh-Hant": "香蕉球射門",
+				"ja": "バナナシュート",
+				"en": "Banana Shots"
+			},
+			"stats": {
+				"unlock": "教练演讲会等级1",
+				"point": "战术",
+				"cost": 19,
+				"gain": "速度+1 → +5、技巧+3 → +12、体能+1 → +5、守门+1 → +5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 9 行（编号 8）",
+			"sourceVersion": "Switch 版 v5（更新 327680）；另据events.txt 第 169 行（编号 324）"
+		},
+		{
+			"id": "training-10",
+			"names": {
+				"zh-Hans": "点球练习",
+				"zh-Hant": "PK練習",
+				"ja": "PK練習",
+				"en": "PK Practice"
+			},
+			"stats": {
+				"point": "战术",
+				"cost": 29,
+				"gain": "速度+1 → +5、技巧+2 → +9、体能+2 → +9、守门+5 → +18"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 10 行（编号 9）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "training-11",
+			"names": {
+				"zh-Hans": "用脚背踢球",
+				"zh-Hant": "腳背踢球",
+				"ja": "インステップキック",
+				"en": "Instep Kick"
+			},
+			"stats": {
+				"unlock": "教练演讲会等级2",
+				"point": "体能",
+				"cost": 18,
+				"gain": "射门+4 → +16、速度+2 → +9"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 11 行（编号 10）",
+			"sourceVersion": "Switch 版 v5（更新 327680）；另据events.txt 第 170 行（编号 325）"
+		},
+		{
+			"id": "training-12",
+			"names": {
+				"zh-Hans": "锻炼身体",
+				"zh-Hant": "體格鍛鍊",
+				"ja": "体幹を鍛える",
+				"en": "Trunk Training"
+			},
+			"stats": {
+				"point": "体能",
+				"cost": 27,
+				"gain": "射门+4 → +14、体能+4 → +16、守门+2 → +9"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 12 行（编号 11）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "training-13",
+			"names": {
+				"zh-Hans": "假踢",
+				"zh-Hant": "老鷹抓小雞",
+				"ja": "おとりプレー",
+				"en": "Decoy Play"
+			},
+			"stats": {
+				"unlock": "教练演讲会等级2",
+				"point": "战术",
+				"cost": 24,
+				"gain": "射门+2 → +9、速度+4 → +16、技巧+2 → +9"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 13 行（编号 12）",
+			"sourceVersion": "Switch 版 v5（更新 327680）；另据events.txt 第 170 行（编号 325）"
+		},
+		{
+			"id": "training-14",
+			"names": {
+				"zh-Hans": "假回转",
+				"zh-Hant": "360度迴轉假動作",
+				"ja": "ルーレットフェイント",
+				"en": "Roulette Feint"
+			},
+			"stats": {
+				"unlock": "赢得飞跃对决赛",
+				"point": "战术",
+				"cost": 33,
+				"gain": "速度+2 → +9、技巧+5 → +20、体能+2 → +9、守门+2 → +9"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 14 行（编号 13）",
+			"sourceVersion": "Switch 版 v5（更新 327680）；另据events.txt 第 201 行（编号 356）"
+		},
+		{
+			"id": "training-15",
+			"names": {
+				"zh-Hans": "拳打特训",
+				"zh-Hant": "拳擊訓練",
+				"ja": "パンチング特訓",
+				"en": "Boxing"
+			},
+			"stats": {
+				"unlock": "教练演讲会等级3",
+				"point": "战术",
+				"cost": 41,
+				"gain": "速度+2 → +9、技巧+3 → +12、体能+4 → +14、守门+6 → +24"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 15 行（编号 14）",
+			"sourceVersion": "Switch 版 v5（更新 327680）；另据events.txt 第 171 行（编号 326）"
+		},
+		{
+			"id": "training-16",
+			"names": {
+				"zh-Hans": "无旋转射门",
+				"zh-Hant": "直線球射門",
+				"ja": "無回転シュート",
+				"en": "Straight Shot"
+			},
+			"stats": {
+				"point": "体能",
+				"cost": 29,
+				"gain": "射门+7 → +28、速度+4 → +14"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 16 行（编号 15）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "training-17",
+			"names": {
+				"zh-Hans": "举杠铃",
+				"zh-Hant": "槓鈴舉重",
+				"ja": "バーベル上げ",
+				"en": "Barbells"
+			},
+			"stats": {
+				"point": "体能",
+				"cost": 46,
+				"gain": "射门+6 → +24、体能+7 → +28、守门+4 → +14"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 17 行（编号 16）",
+			"sourceVersion": "Switch 版 v5（更新 327680）；另据events.txt 第 203 行（编号 358）、events.txt 第 171 行（编号 326）"
+		},
+		{
+			"id": "training-18",
+			"names": {
+				"zh-Hans": "踢击训练（39点）",
+				"ja": "キックボクシング",
+				"en": "Kickboxing",
+				"zh-Hant": "踢拳道"
+			},
+			"stats": {
+				"point": "战术",
+				"cost": 39,
+				"gain": "射门+4 → +14、速度+7 → +28、技巧+4 → +14"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 18 行（编号 17）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "training-19",
+			"names": {
+				"zh-Hans": "魔术练习",
+				"zh-Hant": "魔術練習",
+				"ja": "マジシャン練習",
+				"en": "Magic Practice"
+			},
+			"stats": {
+				"unlock": "教练演讲会等级4",
+				"point": "战术",
+				"cost": 57,
+				"gain": "速度+4 → +14、技巧+10 → +40、体能+4 → +14、守门+4 → +14"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 19 行（编号 18）",
+			"sourceVersion": "Switch 版 v5（更新 327680）；另据events.txt 第 172 行（编号 327）"
+		},
+		{
+			"id": "training-20",
+			"names": {
+				"zh-Hans": "守门特训",
+				"zh-Hant": "防守練習",
+				"ja": "セービング特訓",
+				"en": "Goalie Drills"
+			},
+			"stats": {
+				"unlock": "赢得公牛对决赛",
+				"point": "战术",
+				"cost": 77,
+				"gain": "速度+4 → +14、技巧+6 → +24、体能+6 → +24、守门+12 → +48"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 20 行（编号 19）",
+			"sourceVersion": "Switch 版 v5（更新 327680）；另据events.txt 第 205 行（编号 360）"
+		},
+		{
+			"id": "training-21",
+			"names": {
+				"zh-Hans": "手套拳打",
+				"zh-Hant": "打手靶",
+				"ja": "ミット打ち",
+				"en": "Mitt Punching"
+			},
+			"stats": {
+				"unlock": "教练演讲会等级4",
+				"point": "体能",
+				"cost": 50,
+				"gain": "射门+12 → +48、速度+6 → +24"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 21 行（编号 20）",
+			"sourceVersion": "Switch 版 v5（更新 327680）；另据events.txt 第 172 行（编号 327）"
+		},
+		{
+			"id": "training-22",
+			"names": {
+				"zh-Hans": "被急流击打",
+				"zh-Hant": "瀑布灌頂",
+				"ja": "滝にうたれる",
+				"en": "Zen Waterfall"
+			},
+			"stats": {
+				"point": "体能",
+				"cost": 79,
+				"gain": "射门+10 → +41、体能+12 → +48、守门+6 → +24"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 22 行（编号 21）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "training-23",
+			"names": {
+				"zh-Hans": "坐禅",
+				"zh-Hant": "禪坐",
+				"ja": "座禅",
+				"en": "Zen Meditation"
+			},
+			"stats": {
+				"unlock": "赢得快艇对决赛",
+				"point": "战术",
+				"cost": 67,
+				"gain": "射门+6 → +24、速度+12 → +48、技巧+6 → +24"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 23 行（编号 22）",
+			"sourceVersion": "Switch 版 v5（更新 327680）；另据events.txt 第 207 行（编号 362）"
+		},
+		{
+			"id": "training-24",
+			"names": {
+				"zh-Hans": "11人选拔训练",
+				"zh-Hant": "帶球突破11人",
+				"ja": "11人抜き練習",
+				"en": "11-Man Elim"
+			},
+			"stats": {
+				"unlock": "教练演讲会等级5",
+				"point": "创意",
+				"cost": 95,
+				"gain": "速度+6 → +24、技巧+16 → +64、体能+6 → +24、守门+6 → +24"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 24 行（编号 23）",
+			"sourceVersion": "Switch 版 v5（更新 327680）；另据events.txt 第 173 行（编号 328）"
+		},
+		{
+			"id": "training-25",
+			"names": {
+				"zh-Hans": "接盘子",
+				"zh-Hant": "接盤子",
+				"ja": "お皿キャッチ",
+				"en": "Plate Catch"
+			},
+			"stats": {
+				"point": "创意",
+				"cost": 116,
+				"gain": "速度+6 → +24、技巧+9 → +35、体能+9 → +35、守门+18 → +72"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 25 行（编号 24）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "training-26",
+			"names": {
+				"zh-Hans": "踢球员培养所",
+				"zh-Hant": "訓練器材",
+				"ja": "キッカー養成ギブス",
+				"en": "Training Cast"
+			},
+			"stats": {
+				"unlock": "赢得开拓者对决赛",
+				"point": "体能",
+				"cost": 85,
+				"gain": "射门+20 → +80、速度+10 → +41"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 26 行（编号 25）",
+			"sourceVersion": "Switch 版 v5（更新 327680）；另据events.txt 第 209 行（编号 364）"
+		},
+		{
+			"id": "training-27",
+			"names": {
+				"zh-Hans": "大甩卖",
+				"zh-Hant": "降價銷售",
+				"ja": "バーゲンセール",
+				"en": "Bargain Sale"
+			},
+			"stats": {
+				"unlock": "教练演讲会等级6",
+				"point": "体能",
+				"cost": 135,
+				"gain": "射门+18 → +72、体能+20 → +80、守门+10 → +41"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 27 行（编号 26）",
+			"sourceVersion": "Switch 版 v5（更新 327680）；另据events.txt 第 174 行（编号 329）"
+		},
+		{
+			"id": "training-28",
+			"names": {
+				"zh-Hans": "练习隐身术",
+				"zh-Hant": "學習忍術",
+				"ja": "忍術を覚える",
+				"en": "Ninjutsu"
+			},
+			"stats": {
+				"point": "战术",
+				"cost": 113,
+				"gain": "射门+10 → +41、速度+20 → +80、技巧+10 → +41"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 28 行（编号 27）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		}
+	]
+}

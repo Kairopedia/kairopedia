@@ -1,0 +1,422 @@
+---
+
+import type { ExplorerGameItem } from '@/components/game-explorer'
+import type { AlmanacGameRef } from '@/components/kairo-almanac'
+import type { FeedItem } from '@/components/recent-feed'
+
+import { Badge, Card, CardContent, PixelArrowRightIcon, PlatformIcon } from '@kairopedia/ui'
+import { getCollection } from 'astro:content'
+
+import { GameExplorer } from '@/components/game-explorer'
+import { KairoAlmanac } from '@/components/kairo-almanac'
+import MastheadCast from '@/components/masthead-cast.astro'
+import { RecentFeed } from '@/components/recent-feed'
+import BaseLayout from '@/layouts/base-layout.astro'
+import {
+	getAllGames,
+	getComboTabLabel,
+	getGameIconUrl,
+	getGameStats,
+	getGuideHref,
+	getInitialRelease,
+	getSearchAliases,
+	isRetroGame,
+} from '@/lib/data'
+import { CATALOG_TYPE_LABELS, pickText, PLATFORM_LABELS } from '@/lib/i18n'
+import { getNews } from '@/lib/news'
+import { formatDate } from '@/lib/site'
+
+const games = await getAllGames()
+const news = await getNews()
+const modernGames = games.filter(bundle => !isRetroGame(bundle.game))
+const retroGames = games.filter(bundle => isRetroGame(bundle.game))
+
+const devlogs = (await getCollection('devlog', entry => !entry.data.draft))
+	.toSorted((a, b) => b.data.date.getTime() - a.data.date.getTime())
+const guides = (await getCollection('guides', entry => !entry.data.draft))
+	.toSorted((a, b) => b.data.date.getTime() - a.data.date.getTime())
+
+const gameById = new Map(games.map(bundle => [bundle.game.id, bundle]))
+
+let totalQuestions = 0
+for (const entry of await getCollection('basics')) {
+	if (gameById.has(entry.id)) {
+		for (const topic of entry.data.topics) {
+			totalQuestions += topic.entries.length
+		}
+	}
+}
+
+let totalItems = 0
+for (const bundle of games) {
+	totalItems += getGameStats(bundle).catalogItemCount
+}
+
+const explorerGames: ExplorerGameItem[] = modernGames.map((bundle) => {
+	const stats = getGameStats(bundle)
+
+	const release = getInitialRelease(bundle.game)
+	const catalogLabels = bundle.game.catalogTypes
+		.slice(0, 3)
+		.map(type => bundle.catalogs[type]?.label ?? CATALOG_TYPE_LABELS[type])
+
+	const namesSearch = [
+		bundle.game.id,
+		bundle.game.names['zh-Hans'],
+		bundle.game.names.ja,
+		bundle.game.names.en,
+		...getSearchAliases(bundle.game),
+	]
+		.filter(Boolean)
+		.join(' ')
+
+	return {
+		accent: bundle.game.accent,
+		catalogItemCount: stats.catalogItemCount,
+		catalogSummary: catalogLabels.join(' · '),
+		comboCount: stats.comboCount,
+		comboTitle: bundle.game.hasCombos ? getComboTabLabel(bundle) : undefined,
+		hasCombos: bundle.game.hasCombos,
+		iconUrl: getGameIconUrl(bundle.game),
+		id: bundle.game.id,
+		isNew: bundle.game.tags.includes('new-release'),
+		name: pickText(bundle.game.names),
+		namesSearch,
+		platforms: bundle.game.releases.map(item => item.platform),
+		releaseMonth: release.month ?? '待补录',
+		releaseYear: release.year ?? '----',
+		sortKey: release.sortKey,
+		tags: bundle.game.tags,
+	}
+})
+
+const validYears = explorerGames
+	.map(item => item.releaseYear)
+	.filter(year => /^\d{4}$/.test(year))
+	.toSorted((a, b) => a.localeCompare(b))
+const yearRange = validYears.length >= 2
+	? `${validYears[0]}–${validYears.at(-1)}`
+	: validYears[0] ?? ''
+
+const latestContentDate = [
+	...devlogs.map(entry => entry.data.date),
+	...guides.map(entry => entry.data.updated ?? entry.data.date),
+	...news.map(entry => entry.data.date),
+]
+	.toSorted((a, b) => b.getTime() - a.getTime())[0]
+
+const latestDateStr = latestContentDate ? formatDate(latestContentDate) : '2026-12-09'
+
+const contentUpdates: FeedItem[] = [
+	...news.slice(0, 4).map((entry) => {
+		const primaryGame = entry.data.games[0] ? gameById.get(entry.data.games[0]) : undefined
+		return {
+			badgeVariant: 'sky' as const,
+			category: 'news' as const,
+			dateLabel: formatDate(entry.data.date),
+			href: `/news/${entry.id}`,
+			kind: '资讯',
+			subject: primaryGame ? pickText(primaryGame.game.names) : '开罗游戏',
+			summary: entry.data.summary,
+			title: entry.data.title,
+		}
+	}),
+	...devlogs.slice(0, 4).map(entry => ({
+		badgeVariant: 'violet' as const,
+		category: 'devlog' as const,
+		dateLabel: formatDate(entry.data.date),
+		href: `/devlog/${entry.id}`,
+		kind: 'Devlog',
+		subject: 'Kairopedia',
+		summary: entry.data.summary,
+		title: entry.data.title,
+	})),
+	...guides.slice(0, 3).map((entry) => {
+		const linkedGame = gameById.get(entry.data.game)
+		return {
+			badgeVariant: 'emerald' as const,
+			category: 'update' as const,
+			dateLabel: formatDate(entry.data.updated ?? entry.data.date),
+			href: getGuideHref(entry),
+			kind: '攻略',
+			subject: linkedGame ? pickText(linkedGame.game.names) : entry.data.game,
+			title: entry.data.title,
+		}
+	}),
+].toSorted((a, b) => b.dateLabel.localeCompare(a.dateLabel))
+
+const dataUpdates: FeedItem[] = explorerGames
+	.filter(game => game.hasCombos || game.catalogItemCount > 0 || game.isNew)
+	.toSorted((a, b) => b.sortKey.localeCompare(a.sortKey))
+	.map((game) => {
+		if (game.hasCombos) {
+			return {
+				badgeVariant: 'amber' as const,
+				category: 'update' as const,
+				dateLabel: game.releaseMonth,
+				href: `/games/${game.id}/combos`,
+				kind: game.comboTitle ?? '相性',
+				subject: game.name,
+				title: `${game.comboCount} 条组合 · ${game.catalogItemCount} 词条`,
+			}
+		}
+		if (game.catalogItemCount > 0) {
+			return {
+				badgeVariant: 'sky' as const,
+				category: 'update' as const,
+				dateLabel: game.releaseMonth,
+				href: `/games/${game.id}`,
+				kind: '图鉴',
+				subject: game.name,
+				title: `${game.catalogItemCount} 条基础词条`,
+			}
+		}
+		return {
+			badgeVariant: 'sky' as const,
+			category: 'update' as const,
+			dateLabel: game.releaseMonth,
+			href: `/games/${game.id}`,
+			kind: '新作',
+			subject: game.name,
+			title: '已收录官方基础档案与多平台发售信息',
+		}
+	})
+
+const feedItems = [...contentUpdates, ...dataUpdates]
+
+const initialDateIso = new Intl.DateTimeFormat('en-CA', {
+	day: '2-digit',
+	month: '2-digit',
+	timeZone: 'Asia/Tokyo',
+	year: 'numeric',
+}).format(new Date())
+
+let latestNewGame: AlmanacGameRef | undefined
+let latestPort: AlmanacGameRef | undefined
+let upcomingGame: AlmanacGameRef | undefined
+
+for (const bundle of modernGames) {
+	const name = pickText(bundle.game.names)
+	const iconUrl = getGameIconUrl(bundle.game)
+	const initialRelease = getInitialRelease(bundle.game)
+
+	if (!upcomingGame && initialRelease.year === '即将发售') {
+		const firstPlatform = bundle.game.releases[0]?.platform
+		upcomingGame = {
+			iconUrl,
+			id: bundle.game.id,
+			name,
+			platformLabel: firstPlatform ? PLATFORM_LABELS[firstPlatform] : undefined,
+		}
+	}
+
+	const exactDates = bundle.game.releases
+		.filter(rel => rel.date && /^\d{4}-\d{2}-\d{2}$/.test(rel.date) && rel.date <= initialDateIso)
+		.toSorted((a, b) => a.date!.localeCompare(b.date!))
+
+	if (exactDates.length > 0) {
+		const first = exactDates[0]!
+		if (!latestNewGame || first.date! > latestNewGame.date!) {
+			latestNewGame = {
+				date: first.date,
+				iconUrl,
+				id: bundle.game.id,
+				name,
+				platformLabel: PLATFORM_LABELS[first.platform],
+			}
+		}
+
+		const last = exactDates.at(-1)!
+		if (!latestPort || last.date! > latestPort.date!) {
+			latestPort = {
+				date: last.date,
+				iconUrl,
+				id: bundle.game.id,
+				name,
+				platformLabel: PLATFORM_LABELS[last.platform],
+			}
+		}
+	}
+}
+---
+
+<BaseLayout>
+	<!-- Compact, Mobile-First Direct-on-Canvas Editorial Masthead -->
+	<section class="
+		flex items-end justify-between gap-2 border-b border-kairo-border-hairline
+		sm:gap-4
+	"
+	>
+		<div class="
+			min-w-0 space-y-1.5 pb-5
+			sm:pb-6
+		"
+		>
+			<h1 class="
+				font-pixel text-xl/tight text-kairo-ink
+				sm:text-[26px]
+			"
+			>
+				开罗游戏百科
+			</h1>
+
+			<p class="
+				text-xs/relaxed text-kairo-ink-muted
+				sm:text-sm
+			"
+			>
+				每一部开罗物语的图鉴、年表与玩法速查。
+			</p>
+
+			<div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 pt-0.5 text-[11px] text-kairo-ink-muted">
+				<span class="inline-flex items-baseline gap-1">
+					<span class="font-pixel-en text-xs text-kairo-ink">
+						{modernGames.length}
+					</span>
+					<span>作品</span>
+				</span>
+				<span aria-hidden="true" class="text-kairo-border-soft">·</span>
+				<a
+					class="
+						inline-flex items-baseline gap-1 text-kairo-ink-muted no-underline transition-colors
+						hover:text-kairo-amber-deep hover:underline
+					"
+					href="/archive"
+				>
+					<span class="font-pixel-en text-xs text-kairo-ink">
+						{retroGames.length}
+					</span>
+					<span>早期档案</span>
+				</a>
+				<span aria-hidden="true" class="text-kairo-border-soft">·</span>
+				<span class="inline-flex items-baseline gap-1">
+					<span class="font-pixel-en text-xs text-kairo-ink">
+						{totalItems}
+					</span>
+					<span>词条</span>
+				</span>
+				{totalQuestions > 0 && (
+					<>
+						<span aria-hidden="true" class="text-kairo-border-soft">·</span>
+						<span class="inline-flex items-baseline gap-1">
+							<span class="font-pixel-en text-xs text-kairo-amber-deep">{totalQuestions}</span>
+							<span>条玩法问答</span>
+						</span>
+					</>
+				)}
+				{guides.length > 0 && (
+					<>
+						<span aria-hidden="true" class="text-kairo-border-soft">·</span>
+						<span class="inline-flex items-baseline gap-1">
+							<span class="font-pixel-en text-xs text-kairo-amber-deep">{guides.length}</span>
+							<span>篇长攻略</span>
+						</span>
+					</>
+				)}
+				<span
+					class="
+						hidden text-kairo-border-soft
+						sm:inline
+					"
+					aria-hidden="true"
+				>
+					·
+				</span>
+				<span class="
+					hidden items-center gap-1.5 font-pixel-en text-[11px] text-kairo-emerald-deep
+					sm:inline-flex
+				"
+				>
+					<span aria-hidden="true" class="size-1.5 bg-kairo-emerald" />
+					<span>{latestDateStr}</span>
+				</span>
+			</div>
+		</div>
+
+		<MastheadCast />
+	</section>
+
+	<!-- Live Kairosoft Almanac Strip (Anniversary + Days Since Latest) -->
+	<div class="
+		mt-3.5
+		sm:mt-4
+	"
+	>
+		<KairoAlmanac
+			initialDateIso={initialDateIso}
+			latestNewGame={latestNewGame}
+			latestPort={latestPort}
+			totalGamesCount={games.length}
+			upcomingGame={upcomingGame}
+			client:load
+		/>
+	</div>
+
+	<!-- Compact Latest Updates Rail -->
+	<div class="
+		mt-2.5
+		sm:mt-3
+	"
+	>
+		<RecentFeed items={feedItems} totalDevlogCount={devlogs.length} totalNewsCount={news.length} />
+	</div>
+
+	<!-- Full-Width Mobile-First Responsive Game Grid (2 -> 3 -> 4 cols) -->
+	<div class="
+		mt-5
+		sm:mt-6
+	"
+	>
+		<GameExplorer games={explorerGames} yearRange={yearRange} client:load />
+	</div>
+
+	<!-- Dedicated Retro Archive Callout (1996-2008 PC & Feature Phone) -->
+	{retroGames.length > 0 && (
+		<section class="mt-8">
+			<a
+				class="
+					group block no-underline
+					hover:no-underline
+				"
+				href="/archive"
+			>
+				<Card interactive>
+					<CardContent className="flex flex-wrap items-center justify-between gap-4 p-4">
+						<div class="flex min-w-0 items-center gap-3.5">
+							<div class="flex shrink-0 items-center gap-1.5 rounded-[4px] border border-kairo-border-hairline bg-kairo-surface/80 px-2.5 py-2">
+								<PlatformIcon className="size-4 shrink-0" platform="pc" />
+								<PlatformIcon className="size-4 shrink-0" platform="mobile-jp" />
+							</div>
+							<div class="min-w-0 space-y-0.5">
+								<div class="flex flex-wrap items-center gap-2">
+									<p class="
+										font-pixel text-sm text-kairo-ink transition-colors
+										group-hover:text-kairo-amber-deep
+									"
+									>
+										早期 PC 与功能机档案（1996–2008）
+									</p>
+									<Badge className="font-pixel-en text-[10px]" variant="default">
+										{retroGames.length} 款
+									</Badge>
+								</div>
+								<p class="text-xs text-kairo-ink-muted">
+									单独归档开罗智能手机时代之前的 6 款 PC 原点作与 10 款功能机经典。
+								</p>
+							</div>
+						</div>
+
+						<span class="inline-flex shrink-0 items-center gap-1 font-pixel text-xs text-kairo-amber-deep">
+							<span>查看早期档案</span>
+							<PixelArrowRightIcon className="
+								size-3.5 transition-transform duration-100 ease-pixel
+								group-hover:translate-x-0.5
+							"
+							/>
+						</span>
+					</CardContent>
+				</Card>
+			</a>
+		</section>
+	)}
+</BaseLayout>

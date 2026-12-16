@@ -1,0 +1,442 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "magazine-mogul",
+	"type": "activity",
+	"label": "招聘、广告与银行",
+	"columns": {
+		"cost": {
+			"label": "费用"
+		},
+		"candidates": {
+			"label": "应聘人数"
+		},
+		"level": {
+			"label": "招聘等级上限"
+		},
+		"weeks": {
+			"label": "周数"
+		},
+		"unlock": {
+			"label": "开放方式"
+		},
+		"audience": {
+			"label": "覆盖读者"
+		},
+		"clerk": {
+			"label": "银行职员"
+		},
+		"loan": {
+			"label": "借款（G）"
+		},
+		"repay": {
+			"label": "还款（G）"
+		},
+		"interest": {
+			"label": "利息"
+		},
+		"term": {
+			"label": "期限"
+		}
+	},
+	"items": [
+		{
+			"id": "activity-rc0",
+			"names": {
+				"zh-Hans": "报纸广告",
+				"zh-Hant": "報紙廣告",
+				"ja": "新聞の三行広告",
+				"en": "Newspaper Ad"
+			},
+			"category": "招聘",
+			"stats": {
+				"cost": 500,
+				"candidates": 4,
+				"level": 10,
+				"weeks": 1,
+				"unlock": "初始可用"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/recruits.txt 第 1 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "activity-rc1",
+			"names": {
+				"zh-Hans": "设置招募网站",
+				"zh-Hant": "設立招募網站",
+				"ja": "募集サイトの設置",
+				"en": "Recruitment Website"
+			},
+			"category": "招聘",
+			"stats": {
+				"cost": 1200,
+				"candidates": 6,
+				"level": 10,
+				"weeks": 2,
+				"unlock": "初始可用"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/recruits.txt 第 2 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "activity-rc2",
+			"names": {
+				"zh-Hans": "在杂志上登广告",
+				"zh-Hant": "在雜誌上登廣告",
+				"ja": "雑誌に広告掲載",
+				"en": "Magazine Ad"
+			},
+			"category": "招聘",
+			"stats": {
+				"cost": 5500,
+				"candidates": 4,
+				"level": 20,
+				"weeks": 2,
+				"unlock": "初始可用"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/recruits.txt 第 3 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "activity-rc3",
+			"names": {
+				"zh-Hans": "实行入职体验",
+				"zh-Hant": "實施體驗入職",
+				"ja": "体験入社の実施",
+				"en": "Call for Interns"
+			},
+			"category": "招聘",
+			"stats": {
+				"cost": 8000,
+				"candidates": 5,
+				"level": 30,
+				"weeks": 3,
+				"unlock": "去「广场」取材（每次300G），找到后使用招聘：入职体验"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/recruits.txt 第 4 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 items.txt 第 67 行、explore_events.txt 第 66 行、areas.txt 第 4 行"
+		},
+		{
+			"id": "activity-rc4",
+			"names": {
+				"zh-Hans": "在一流大学招聘",
+				"zh-Hant": "在一流大學招聘",
+				"ja": "一流大学で募集",
+				"en": "College Presentation"
+			},
+			"category": "招聘",
+			"stats": {
+				"cost": 15000,
+				"candidates": 6,
+				"level": 40,
+				"weeks": 3,
+				"unlock": "去「神社」取材（每次800G），找到后使用招聘：一流大学"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/recruits.txt 第 5 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 items.txt 第 68 行、explore_events.txt 第 168 行、areas.txt 第 10 行"
+		},
+		{
+			"id": "activity-rc5",
+			"names": {
+				"zh-Hans": "网罗精英",
+				"zh-Hant": "挖角名人",
+				"ja": "有名人をスカウト",
+				"en": "Headhunt"
+			},
+			"category": "招聘",
+			"stats": {
+				"cost": 25000,
+				"candidates": 6,
+				"level": 50,
+				"weeks": 3,
+				"unlock": "去「温泉街」取材（每次1050G），找到后使用招聘：网罗精英"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/recruits.txt 第 6 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "activity-pb0",
+			"names": {
+				"zh-Hans": "分发传单",
+				"zh-Hant": "分發傳單",
+				"ja": "チラシ配布",
+				"en": "Distribute Flyers"
+			},
+			"category": "广告",
+			"stats": {
+				"cost": 300,
+				"audience": "学生、白领女性、上班族、恋人、老人、家人、动物、艺人",
+				"unlock": "初始可用"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/publicities.txt 第 1 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "activity-pb1",
+			"names": {
+				"zh-Hans": "在车站贴海报",
+				"zh-Hant": "在車站貼海報",
+				"ja": "駅にポスター設置",
+				"en": "Put Up Posters"
+			},
+			"category": "广告",
+			"stats": {
+				"cost": 500,
+				"audience": "儿童、主妇、学生、白领女性、上班族、恋人、老人、家人",
+				"unlock": "初始可用"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/publicities.txt 第 2 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "activity-pb2",
+			"names": {
+				"zh-Hans": "在手机上打广告",
+				"zh-Hant": "在手機上打廣告",
+				"ja": "スマホでキャンペーン",
+				"en": "Develop App"
+			},
+			"category": "广告",
+			"stats": {
+				"cost": 800,
+				"audience": "儿童、主妇、学生、白领女性、上班族、恋人、老人",
+				"unlock": "初始可用"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/publicities.txt 第 3 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "activity-pb3",
+			"names": {
+				"zh-Hans": "放在书店显眼位置",
+				"zh-Hant": "放在書店顯眼位置",
+				"ja": "書店で平積み",
+				"en": "Display in Stores"
+			},
+			"category": "广告",
+			"stats": {
+				"cost": 1500,
+				"audience": "学生、白领女性、上班族、恋人、老人、家人、动物、艺人",
+				"unlock": "初始可用"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/publicities.txt 第 4 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "activity-pb4",
+			"names": {
+				"zh-Hans": "印有广告的体恤衫",
+				"zh-Hant": "廣告T－shirt",
+				"ja": "広告入りTシャツ",
+				"en": "Print T-shirts"
+			},
+			"category": "广告",
+			"stats": {
+				"cost": 2500,
+				"audience": "上班族、老人、家人、动物、艺人",
+				"unlock": "初始可用"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/publicities.txt 第 5 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "activity-pb5",
+			"names": {
+				"zh-Hans": "与偶像合作",
+				"zh-Hant": "與偶像合作",
+				"ja": "アイドルとコラボ",
+				"en": "Sign Pop Star"
+			},
+			"category": "广告",
+			"stats": {
+				"cost": 3000,
+				"audience": "儿童、主妇、学生、白领女性、上班族、恋人、老人",
+				"unlock": "去「广场」取材（每次300G），找到后使用宣传：与偶像合作"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/publicities.txt 第 6 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "activity-pb6",
+			"names": {
+				"zh-Hans": "电车车厢广告",
+				"zh-Hant": "電車車廂廣告",
+				"ja": "電車一両広告",
+				"en": "Buy Train Ads"
+			},
+			"category": "广告",
+			"stats": {
+				"cost": 4000,
+				"audience": "儿童、主妇、学生、白领女性、上班族、恋人、老人、家人、动物、艺人",
+				"unlock": "去「文化馆」取材（每次350G），找到后使用宣传：电车广告"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/publicities.txt 第 7 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 items.txt 第 61 行、explore_events.txt 第 100 行、areas.txt 第 6 行"
+		},
+		{
+			"id": "activity-pb7",
+			"names": {
+				"zh-Hans": "与电视节目合作",
+				"zh-Hant": "與電視節目合作",
+				"ja": "テレビ番組とコラボ",
+				"en": "Buy TV Ads"
+			},
+			"category": "广告",
+			"stats": {
+				"cost": 5000,
+				"audience": "儿童、主妇、学生、白领女性、上班族、恋人、老人、家人、动物、艺人",
+				"unlock": "去「树林」取材（每次1000G），找到后使用宣传：和电视台合作"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/publicities.txt 第 8 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 items.txt 第 62 行、explore_events.txt 第 117 行、areas.txt 第 7 行"
+		},
+		{
+			"id": "activity-pb8",
+			"names": {
+				"zh-Hans": "开发出版社游戏",
+				"zh-Hant": "開發出版社遊戲",
+				"ja": "出版社ゲーム開発",
+				"en": "Make Video Game"
+			},
+			"category": "广告",
+			"stats": {
+				"cost": 5000,
+				"audience": "儿童、主妇、学生、白领女性、上班族、恋人、老人",
+				"unlock": "去「神社」取材（每次800G），找到后使用宣传：出版社游戏"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/publicities.txt 第 9 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 items.txt 第 63 行、explore_events.txt 第 166 行、areas.txt 第 10 行"
+		},
+		{
+			"id": "activity-pb9",
+			"names": {
+				"zh-Hans": "涂装飞艇",
+				"zh-Hant": "塗裝飛行船",
+				"ja": "ラッピング飛行船",
+				"en": "Use Ad Blimp"
+			},
+			"category": "广告",
+			"stats": {
+				"cost": 8000,
+				"audience": "儿童、主妇、学生、白领女性、上班族、恋人、老人、家人、动物、艺人",
+				"unlock": "去「牧场」取材（每次850G），找到后使用宣传：飞艇"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/publicities.txt 第 10 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 items.txt 第 64 行、explore_events.txt 第 203 行、areas.txt 第 12 行"
+		},
+		{
+			"id": "activity-pb10",
+			"names": {
+				"zh-Hans": "体育馆冠名权",
+				"zh-Hant": "體育館命名權",
+				"ja": "スタジアム命名権",
+				"en": "Name Stadium"
+			},
+			"category": "广告",
+			"stats": {
+				"cost": 10000,
+				"audience": "儿童、主妇、学生、白领女性、上班族、恋人、老人、家人、动物、艺人",
+				"unlock": "去「湖畔」取材（每次800G），找到后使用宣传：为体育馆冠名"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/publicities.txt 第 11 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "activity-pb11",
+			"names": {
+				"zh-Hans": "劫持宇宙空间站",
+				"zh-Hant": "劫持空間站",
+				"ja": "宇宙ステーションジャック",
+				"en": "Name Space Station"
+			},
+			"category": "广告",
+			"stats": {
+				"cost": 30000,
+				"audience": "儿童、主妇、学生、白领女性、上班族、恋人、老人、家人、动物、艺人",
+				"unlock": "去「赛马场」取材（每次650G），找到后使用宣传：宇宙空间站"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/publicities.txt 第 12 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 items.txt 第 66 行、explore_events.txt 第 338 行、areas.txt 第 20 行"
+		},
+		{
+			"id": "activity-b0",
+			"names": {
+				"zh-Hans": "羊驼信用金库",
+				"zh-Hant": "羊駝信用金庫",
+				"ja": "アルパカ信用金庫",
+				"en": "Alpaca Bank"
+			},
+			"category": "银行",
+			"stats": {
+				"clerk": "银行职员",
+				"loan": 4000,
+				"repay": 6000,
+				"interest": "+50%",
+				"term": "3 年",
+				"unlock": "初始可用"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/banks.txt 第 1 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "activity-b1",
+			"names": {
+				"zh-Hans": "明朗帝国金融",
+				"zh-Hant": "明朗帝國金融",
+				"ja": "ほがらか帝国金融",
+				"en": "Sunny Finance"
+			},
+			"category": "银行",
+			"stats": {
+				"clerk": "银行职员",
+				"loan": 8000,
+				"repay": 16000,
+				"interest": "+100%",
+				"term": "3 年",
+				"unlock": "剧情事件: 自第5年5月，第3周起"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/banks.txt 第 2 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 events.txt 第 109 行（编号 216）、charas.txt 第 6 行"
+		},
+		{
+			"id": "activity-b2",
+			"names": {
+				"zh-Hans": "软体子",
+				"zh-Hant": "Kairo姬",
+				"ja": "ソフコちゃん",
+				"en": "Sally Prin"
+			},
+			"category": "银行",
+			"stats": {
+				"clerk": "软体子",
+				"loan": 100,
+				"repay": 500,
+				"interest": "+400%",
+				"term": "3 年",
+				"unlock": "剧情事件"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/banks.txt 第 3 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 events.txt 第 117 行（编号 225）、charas.txt 第 7 行"
+		}
+	]
+}

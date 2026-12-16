@@ -1,0 +1,208 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "pocket-league-story-2",
+	"type": "region",
+	"label": "球迷活动与等级奖励",
+	"columns": {
+		"unlock": {
+			"label": "开放条件"
+		},
+		"cost": {
+			"label": "消耗爱心（初始 → 最高）"
+		},
+		"position": {
+			"label": "球探位置"
+		},
+		"levelE": {
+			"label": "E级奖励"
+		},
+		"levelD": {
+			"label": "D级奖励"
+		},
+		"levelC": {
+			"label": "C级奖励"
+		},
+		"levelB": {
+			"label": "B级奖励"
+		},
+		"levelA": {
+			"label": "A级奖励"
+		},
+		"levelS": {
+			"label": "S级奖励"
+		}
+	},
+	"items": [
+		{
+			"id": "region-0",
+			"names": {
+				"zh-Hans": "调整票价",
+				"ja": "チケット代の変更",
+				"en": "Ticket Price"
+			},
+			"category": "票务",
+			"stats": {
+				"unlock": "开放全国甲级联赛；开放志愿清扫"
+			},
+			"note": "中文暂译。调整门票价格可能增加入场人数。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 fanActData.txt ID 0、events.txt ID 418、340、419"
+		},
+		{
+			"id": "region-1",
+			"names": {
+				"zh-Hans": "志愿清扫",
+				"ja": "ボランティア清掃",
+				"en": "Cleanup"
+			},
+			"category": "赞助商",
+			"stats": {
+				"unlock": "参加首场联赛",
+				"cost": "12 → 30",
+				"position": "前锋",
+				"levelE": "发现赞助商本地照相馆",
+				"levelD": "发现赞助商本地食品公司",
+				"levelC": "发现赞助商连锁寿司店",
+				"levelB": "发现赞助商中小乐器厂商",
+				"levelA": "发现赞助商大型航空公司",
+				"levelS": "发现赞助商歪罗财团；1金币"
+			},
+			"note": "中文暂译。等级按日版事件表标记。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 fanActData.txt ID 1、events.txt ID 419、176、588–593；global-metadata.dat FanActData；sponsorData.txt"
+		},
+		{
+			"id": "region-2",
+			"names": {
+				"zh-Hans": "球员签名会",
+				"ja": "選手サイン会",
+				"en": "Autograph Event"
+			},
+			"category": "赞助商",
+			"stats": {
+				"unlock": "球队等级5",
+				"cost": "15 → 40",
+				"position": "中场",
+				"levelE": "发现赞助商本地马戏团",
+				"levelD": "发现赞助商本地便利店",
+				"levelC": "发现赞助商大型服装厂商",
+				"levelB": "发现赞助商新兴IT企业",
+				"levelA": "发现赞助商大型汽车厂商",
+				"levelS": "发现赞助商黑猩猩香蕉园；1金币"
+			},
+			"note": "中文暂译。等级按日版事件表标记。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 fanActData.txt ID 2、events.txt ID 420、104、594–599；global-metadata.dat FanActData；sponsorData.txt"
+		},
+		{
+			"id": "region-3",
+			"names": {
+				"zh-Hans": "青空足球教室",
+				"ja": "青空サッカー教室",
+				"en": "Soccer Camp"
+			},
+			"category": "球员",
+			"stats": {
+				"unlock": "球队等级4",
+				"cost": "20 → 50",
+				"position": "中场",
+				"levelE": "可谈判球员早良誉子",
+				"levelD": "可谈判球员安艺津真",
+				"levelC": "可谈判球员富士山登",
+				"levelB": "可谈判球员中森隼十",
+				"levelA": "可谈判球员阪部康",
+				"levelS": "可谈判球员花粉田口罩；1金币"
+			},
+			"note": "中文暂译。等级按日版事件表标记。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 fanActData.txt ID 3、events.txt ID 421、103、600–605；global-metadata.dat FanActData；tradePlayer、player.txt"
+		},
+		{
+			"id": "region-4",
+			"names": {
+				"zh-Hans": "教练讲习会",
+				"ja": "コーチ講習会",
+				"en": "Coach Lecture"
+			},
+			"category": "主教练",
+			"stats": {
+				"unlock": "球队等级6",
+				"cost": "35 → 100",
+				"position": "后卫",
+				"levelE": "主教练候选：织田信玉",
+				"levelD": "主教练候选：犬山鳄夫",
+				"levelC": "主教练候选：武田罗纳乔",
+				"levelB": "主教练候选：莫斯拉斯·路易吉",
+				"levelA": "主教练候选：胶带吉田",
+				"levelS": "主教练候选：阿希凯鲁诺·费特尔；1金币"
+			},
+			"note": "中文暂译。等级按日版事件表标记。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 fanActData.txt ID 4、events.txt ID 422、105、606–611；global-metadata.dat FanActData；supervisor.txt"
+		},
+		{
+			"id": "region-5",
+			"names": {
+				"zh-Hans": "观赛旅行",
+				"ja": "観戦ツアー制作",
+				"en": "Exhibition Tour"
+			},
+			"category": "赛事",
+			"stats": {
+				"unlock": "赢得佐贺超级赛；开放志愿清扫",
+				"cost": "38 → 110",
+				"position": "门将",
+				"levelE": "开放东京超级赛",
+				"levelD": "开放爱知超级赛",
+				"levelC": "开放广岛超级赛",
+				"levelB": "开放大阪超级赛",
+				"levelA": "开放埼玉超级赛",
+				"levelS": "开放福冈超级赛；1金币"
+			},
+			"note": "中文暂译。等级按日版事件表标记。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 fanActData.txt ID 5、events.txt ID 423、676、419、612–617；global-metadata.dat FanActData；questMatch.txt"
+		},
+		{
+			"id": "region-6",
+			"names": {
+				"zh-Hans": "周边整备活动",
+				"ja": "クラブ周辺整備",
+				"en": "Team Facil."
+			},
+			"category": "设施",
+			"stats": {
+				"unlock": "球队等级3",
+				"cost": "45 → 140",
+				"position": "后卫",
+				"levelE": "解锁设施会议室",
+				"levelD": "解锁设施游泳池",
+				"levelC": "解锁设施便利店",
+				"levelB": "解锁设施餐厅",
+				"levelA": "解锁设施新式健身房",
+				"levelS": "解锁设施悠闲温泉；1金币"
+			},
+			"note": "中文暂译。等级按日版事件表标记。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 fanActData.txt ID 6、events.txt ID 424、102、618–623；global-metadata.dat FanActData；tenantData.txt"
+		},
+		{
+			"id": "region-7",
+			"names": {
+				"zh-Hans": "球迷感谢祭",
+				"ja": "ファン感謝祭",
+				"en": "Fan Appreciation"
+			},
+			"category": "赛事",
+			"stats": {
+				"unlock": "开放世界联赛；开放志愿清扫",
+				"cost": "70 → 310",
+				"position": "前锋",
+				"levelS": "开放开罗超级赛（还需赢得世界冠军杯）；2金币"
+			},
+			"note": "中文暂译。等级按日版事件表标记。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 fanActData.txt ID 7、events.txt ID 425、342、419、624–629；global-metadata.dat FanActData；questMatch.txt"
+		}
+	]
+}

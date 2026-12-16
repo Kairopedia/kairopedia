@@ -1,0 +1,184 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "epic-astro-story",
+	"type": "mechanic",
+	"label": "殖民地经营与游客来访",
+	"columns": {
+		"condition": {
+			"label": "条件"
+		},
+		"effect": {
+			"label": "效果"
+		}
+	},
+	"items": [
+		{
+			"id": "mechanic-work-range",
+			"names": {
+				"zh-Hans": "住宅工作范围与库存"
+			},
+			"category": "居民工作",
+			"stats": {
+				"condition": "选中住房，查看紫色方格标出的工作范围",
+				"effect": "居民会沿道路前往范围内的田地、工厂等设施工作。产物存放在生产该物品的设施里。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/manual.txt 第 1 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "mechanic-labor-growth",
+			"names": {
+				"zh-Hans": "居民升级与劳动效率"
+			},
+			"category": "居民工作",
+			"stats": {
+				"condition": "花费资金为居民升级",
+				"effect": "等级越高，升级费用越高。劳动能力越高，居民工作和移动的速度越快。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/manual.txt 第 1 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "mechanic-farm-work",
+			"names": {
+				"zh-Hans": "居民务农与住宅改建"
+			},
+			"category": "城镇经营",
+			"stats": {
+				"condition": "用道路连接田地",
+				"effect": "居民会沿路前往田地工作。居民等级提高后会自动改建住房，加快体力恢复，延长每次在田地和工厂的工作时间。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/news.txt 第 1 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 news.txt 第 1 行（分段 0、11，编号从 0 起）、manual.txt 第 1 行"
+		},
+		{
+			"id": "mechanic-ev130",
+			"names": {
+				"zh-Hans": "田地自动出口"
+			},
+			"category": "城镇经营",
+			"stats": {
+				"condition": "田地与出口设备相邻",
+				"effect": "出口设备会自动出口田地生产的食材。也可以在田地附近建造工厂，将食材制成售价更高的食品。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/events.txt 第 28 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 events.txt 第 32 行、talk.txt 第 1 行（对话 78、82）、manual.txt 第 1 行"
+		},
+		{
+			"id": "mechanic-emergency-funds",
+			"names": {
+				"zh-Hans": "资金不足时的两次援助"
+			},
+			"category": "城镇经营",
+			"stats": {
+				"condition": "资金不足时触发援助剧情",
+				"effect": "第一次动用储蓄保险，获得 3,000 G。再次缺钱时，她会典当家传字画，再提供 3,000 G。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/events.txt 第 30 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 events.txt 第 31 行、talk.txt 第 1 行（对话 80、81）"
+		},
+		{
+			"id": "mechanic-factory-production",
+			"names": {
+				"zh-Hans": "工厂选品与停产"
+			},
+			"category": "城镇经营",
+			"stats": {
+				"condition": "建成工厂后，选中工厂并更改产品",
+				"effect": "可指定生产的商品，教学示例为热狗面包。原材料不足时，工厂会暂停生产。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/talk.txt 第 1 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 对话 83、news.txt 第 1 行（分段 10，编号从 0 起）"
+		},
+		{
+			"id": "mechanic-souvenir-sales",
+			"names": {
+				"zh-Hans": "特产定价销售"
+			},
+			"category": "城镇经营",
+			"stats": {
+				"condition": "游客在观光酒店住宿后，相邻的田地或工厂等设施有商品可售",
+				"effect": "游客按定价购买特产，单件收入高于出口，但销量受游客人数限制。附近无货时，即使有游客到店也没有销售额。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/manual.txt 第 1 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 talk.txt 第 1 行（对话 66–68）"
+		},
+		{
+			"id": "mechanic-octopi-tourism",
+			"names": {
+				"zh-Hans": "章鱼星开放观光"
+			},
+			"category": "行星发展",
+			"stats": {
+				"condition": "恢复旧据点并通知老顾客观光酒店重开",
+				"effect": "章鱼星皇帝来电后，章鱼星人可乘飞船来访。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/talk.txt 第 1 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 对话 63–65"
+		},
+		{
+			"id": "mechanic-tourism-affinity",
+			"names": {
+				"zh-Hans": "酒店观光度与亲密度"
+			},
+			"category": "行星发展",
+			"stats": {
+				"condition": "观光酒店附近有花田或花坛",
+				"effect": "酒店观光度提高后，接待游客可提升与其母星的亲密度。亲密度越高，从该星球来访的游客越多。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/manual.txt 第 1 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "mechanic-port-capacity",
+			"names": {
+				"zh-Hans": "飞船降落与港口拥堵"
+			},
+			"category": "游客接待",
+			"stats": {
+				"condition": "没有太空港或太空港数量不足",
+				"effect": "没有太空港时飞船无法降落。已有太空港但出现拥堵时，可增建太空港分流。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/news.txt 第 1 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 分段 4、7（编号从 0 起）"
+		},
+		{
+			"id": "mechanic-hotel-capacity",
+			"names": {
+				"zh-Hans": "游客留宿与酒店拥堵"
+			},
+			"category": "游客接待",
+			"stats": {
+				"condition": "没有观光酒店或观光酒店数量不足",
+				"effect": "没有酒店时，游客夜里只能返回母星。酒店数量不足时，可增建观光酒店缓解拥堵。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/news.txt 第 1 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 分段 5、8（编号从 0 起）"
+		},
+		{
+			"id": "mechanic-tourism-research",
+			"names": {
+				"zh-Hans": "观光获取研究点数"
+			},
+			"category": "游客接待",
+			"stats": {
+				"condition": "在观光酒店附近建造地藏菩萨或小吃摊",
+				"effect": "游客来访时可获得研究点数。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/news.txt 第 1 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 分段 12、13（编号从 0 起）"
+		}
+	]
+}

@@ -1,0 +1,1167 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "dungeon-village",
+	"type": "facility",
+	"label": "城镇设施、住宅与植物",
+	"columns": {
+		"unlock": {
+			"label": "获取途径"
+		},
+		"build": {
+			"label": "建造费"
+		},
+		"bonus": {
+			"label": "周边加成"
+		},
+		"price": {
+			"label": "售价（Lv1→Lv5）"
+		},
+		"boost": {
+			"label": "使用效果（其一）"
+		},
+		"upkeep": {
+			"label": "月维护费（Lv1→Lv5）"
+		},
+		"quality": {
+			"label": "品质（Lv1→Lv5）"
+		},
+		"appeal": {
+			"label": "魅力（Lv1→Lv5）"
+		},
+		"uses": {
+			"label": "升级所需使用次数（Lv1→Lv4）"
+		},
+		"likes": {
+			"label": "相性好（×2）"
+		},
+		"dislikes": {
+			"label": "相性差（×0.5）"
+		},
+		"jobs": {
+			"label": "职业价格加成"
+		},
+		"requirements": {
+			"label": "谢礼条件或制作费用"
+		}
+	},
+	"items": [
+		{
+			"id": "facility-24",
+			"names": {
+				"zh-Hans": "募集入住",
+				"zh-Hant": "募集入住"
+			},
+			"category": "住宅",
+			"stats": {
+				"unlock": "初始拥有；设施商店（城镇等级0以上） · 40 城镇点数",
+				"build": 100
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 25 行（编号 24）",
+			"sourceVersion": "Switch 版 v7（更新 458752）"
+		},
+		{
+			"id": "facility-25",
+			"names": {
+				"zh-Hans": "舒适小屋",
+				"zh-Hant": "舒適小屋"
+			},
+			"category": "住宅",
+			"stats": {
+				"build": 800
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 26 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）"
+		},
+		{
+			"id": "facility-26",
+			"names": {
+				"zh-Hans": "舒适小屋2",
+				"zh-Hant": "舒適小屋2"
+			},
+			"category": "住宅",
+			"stats": {
+				"build": 800
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 27 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）"
+		},
+		{
+			"id": "facility-27",
+			"names": {
+				"zh-Hans": "舒适小屋3",
+				"zh-Hant": "舒適小屋3"
+			},
+			"category": "住宅",
+			"stats": {
+				"build": 800
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 28 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）"
+		},
+		{
+			"id": "facility-28",
+			"names": {
+				"zh-Hans": "旅店",
+				"zh-Hant": "旅館"
+			},
+			"category": "一般",
+			"stats": {
+				"unlock": "初始拥有；设施商店（城镇等级0以上） · 40 城镇点数",
+				"build": 1000,
+				"price": "300→450",
+				"quality": "5→50",
+				"appeal": "5→50",
+				"upkeep": "240 → 480",
+				"uses": "50 → 500",
+				"bonus": "魅力 +10",
+				"boost": "HP完全恢复"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 29 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据 Japanese.lproj/manual.txt 第 1 行（施設について）"
+		},
+		{
+			"id": "facility-29",
+			"names": {
+				"zh-Hans": "Large Inn"
+			},
+			"category": "一般",
+			"stats": {
+				"build": 1000,
+				"price": "480→720",
+				"quality": "7→70",
+				"appeal": "5→50",
+				"upkeep": "240 → 480",
+				"uses": "20 → 200",
+				"bonus": "魅力 +10",
+				"boost": "HP完全恢复"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 30 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据 Japanese.lproj/manual.txt 第 1 行（施設について）"
+		},
+		{
+			"id": "facility-31",
+			"names": {
+				"zh-Hans": "防具店",
+				"zh-Hant": "防具店"
+			},
+			"category": "一般",
+			"stats": {
+				"unlock": "初始拥有；设施商店（城镇等级0以上） · 30 城镇点数",
+				"build": 1000,
+				"appeal": "5→50",
+				"bonus": "魅力 +10",
+				"boost": "出售已发现的装备",
+				"upkeep": "240 → 480",
+				"uses": "不会升级"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 32 行（编号 31）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据 Japanese.lproj/manual.txt 第 1 行（施設について）"
+		},
+		{
+			"id": "facility-32",
+			"names": {
+				"zh-Hans": "饰品店",
+				"zh-Hant": "飾品店"
+			},
+			"category": "一般",
+			"stats": {
+				"unlock": "设施商店（城镇等级1以上） · 40 城镇点数",
+				"build": 1000,
+				"appeal": "5→50",
+				"bonus": "魅力 +10",
+				"boost": "出售已发现的装备",
+				"upkeep": "240 → 480",
+				"uses": "不会升级"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 33 行（编号 32）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据 Japanese.lproj/manual.txt 第 1 行（施設について）"
+		},
+		{
+			"id": "facility-33",
+			"names": {
+				"zh-Hans": "包子店",
+				"zh-Hant": "包子店",
+				"ja": "まんじゅう屋",
+				"en": "Cake Shop"
+			},
+			"category": "餐饮",
+			"stats": {
+				"unlock": "初始拥有；设施商店（城镇等级0以上） · 20 城镇点数",
+				"build": 400,
+				"price": "300→450",
+				"quality": "5→50",
+				"appeal": "4→40",
+				"upkeep": "120 → 240",
+				"uses": "20 → 200",
+				"bonus": "魅力 +5",
+				"boost": "体力 +1",
+				"likes": "水果、牛奶、乳制品与甜点",
+				"dislikes": "贵重品、魔法与书籍、衣物与工具",
+				"jobs": "厨师"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 34 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）"
+		},
+		{
+			"id": "facility-34",
+			"names": {
+				"zh-Hans": "冰淇淋店",
+				"zh-Hant": "霜淇淋店",
+				"ja": "アイスクリーム屋",
+				"en": "Ice Cream Shop"
+			},
+			"category": "餐饮",
+			"stats": {
+				"unlock": "设施商店（城镇等级0以上） · 30 城镇点数",
+				"build": 600,
+				"price": "360→540",
+				"quality": "6→60",
+				"appeal": "4→40",
+				"upkeep": "144 → 288",
+				"uses": "20 → 200",
+				"bonus": "魅力 +5",
+				"boost": "体力 +1",
+				"likes": "水果、牛奶",
+				"dislikes": "贵重品、魔法与书籍、衣物与工具",
+				"jobs": "厨师"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 35 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）"
+		},
+		{
+			"id": "facility-35",
+			"names": {
+				"zh-Hans": "面包店",
+				"zh-Hant": "麵包店",
+				"ja": "パン屋",
+				"en": "Bakery"
+			},
+			"category": "餐饮",
+			"stats": {
+				"unlock": "初始拥有；设施商店（城镇等级0以上） · 40 城镇点数",
+				"build": 600,
+				"price": "420→630",
+				"quality": "6→60",
+				"appeal": "4→40",
+				"upkeep": "168 → 336",
+				"uses": "20 → 200",
+				"bonus": "魅力 +10",
+				"boost": "体力 +1",
+				"likes": "蔬菜、乳制品与甜点",
+				"dislikes": "贵重品、魔法与书籍、衣物与工具",
+				"jobs": "厨师"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 36 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）"
+		},
+		{
+			"id": "facility-36",
+			"names": {
+				"zh-Hans": "咖啡店",
+				"zh-Hant": "咖啡店",
+				"ja": "カフェ",
+				"en": "Cafe"
+			},
+			"category": "餐饮",
+			"stats": {
+				"unlock": "设施商店（城镇等级0以上） · 50 城镇点数",
+				"build": 700,
+				"price": "420→630",
+				"quality": "6→60",
+				"appeal": "5→50",
+				"upkeep": "192 → 384",
+				"uses": "30 → 300",
+				"bonus": "魅力 +10",
+				"boost": "体力 +1",
+				"likes": "牛奶",
+				"dislikes": "贵重品、魔法与书籍、衣物与工具",
+				"jobs": "厨师"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 37 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）"
+		},
+		{
+			"id": "facility-37",
+			"names": {
+				"zh-Hans": "水果店",
+				"zh-Hant": "水果店",
+				"ja": "フルーツ屋",
+				"en": "Fruit Shop"
+			},
+			"category": "餐饮",
+			"stats": {
+				"unlock": "设施商店（城镇等级1以上） · 60 城镇点数",
+				"build": 800,
+				"price": "480→720",
+				"quality": "6→60",
+				"appeal": "5→50",
+				"upkeep": "240 → 480",
+				"uses": "30 → 300",
+				"bonus": "魅力 +10",
+				"boost": "体力 +1",
+				"likes": "蔬菜、水果",
+				"dislikes": "贵重品、魔法与书籍、衣物与工具",
+				"jobs": "厨师"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 38 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）"
+		},
+		{
+			"id": "facility-38",
+			"names": {
+				"zh-Hans": "咖喱店",
+				"zh-Hant": "咖喱店",
+				"ja": "カレー屋",
+				"en": "Curry Shop"
+			},
+			"category": "餐饮",
+			"stats": {
+				"unlock": "设施商店（城镇等级2以上） · 70 城镇点数",
+				"build": 900,
+				"price": "510→765",
+				"quality": "7→70",
+				"appeal": "5→50",
+				"upkeep": "288 → 576",
+				"uses": "30 → 300",
+				"bonus": "魅力 +5",
+				"boost": "体力 +2",
+				"likes": "蔬菜、肉",
+				"dislikes": "贵重品、魔法与书籍、衣物与工具",
+				"jobs": "厨师"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 39 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）"
+		},
+		{
+			"id": "facility-39",
+			"names": {
+				"zh-Hans": "炖菜店",
+				"zh-Hant": "燉菜店",
+				"ja": "シチュー屋",
+				"en": "Stew Shop"
+			},
+			"category": "餐饮",
+			"stats": {
+				"unlock": "设施商店（城镇等级3以上） · 70 城镇点数",
+				"build": 900,
+				"price": "540→810",
+				"quality": "7→70",
+				"appeal": "5→50",
+				"upkeep": "312 → 624",
+				"uses": "30 → 300",
+				"bonus": "魅力 +5",
+				"boost": "体力 +2",
+				"likes": "蔬菜、肉",
+				"dislikes": "贵重品、魔法与书籍、衣物与工具",
+				"jobs": "厨师"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 40 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）"
+		},
+		{
+			"id": "facility-40",
+			"names": {
+				"zh-Hans": "餐馆",
+				"zh-Hant": "餐館",
+				"ja": "レストラン",
+				"en": "Restaurant"
+			},
+			"category": "餐饮",
+			"stats": {
+				"unlock": "设施商店（城镇等级2以上） · 120 城镇点数",
+				"build": 1000,
+				"price": "600→900",
+				"quality": "7→70",
+				"appeal": "6→60",
+				"upkeep": "360 → 720",
+				"uses": "40 → 400",
+				"bonus": "魅力 +10",
+				"boost": "体力 +2",
+				"likes": "蔬菜、鱼、饮品、乳制品与甜点",
+				"dislikes": "贵重品、魔法与书籍、衣物与工具",
+				"jobs": "厨师"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 41 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）"
+		},
+		{
+			"id": "facility-41",
+			"names": {
+				"zh-Hans": "烤肉店",
+				"zh-Hant": "烤肉店",
+				"ja": "焼き肉屋",
+				"en": "BBQ Shop"
+			},
+			"category": "餐饮",
+			"stats": {
+				"unlock": "设施商店（城镇等级3以上） · 90 城镇点数",
+				"build": 1000,
+				"price": "690→1035",
+				"quality": "7→70",
+				"appeal": "7→70",
+				"upkeep": "372 → 744",
+				"uses": "40 → 400",
+				"bonus": "魅力 +10",
+				"boost": "体力 +2 / 力量 +2",
+				"likes": "肉",
+				"dislikes": "贵重品、魔法与书籍、衣物与工具",
+				"jobs": "厨师"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 42 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）"
+		},
+		{
+			"id": "facility-42",
+			"names": {
+				"zh-Hans": "大众酒馆",
+				"zh-Hant": "大眾酒吧",
+				"ja": "大衆バー",
+				"en": "Pub"
+			},
+			"category": "餐饮",
+			"stats": {
+				"unlock": "设施商店（城镇等级2以上） · 90 城镇点数",
+				"build": 800,
+				"price": "570→855",
+				"quality": "7→70",
+				"appeal": "7→70",
+				"upkeep": "384 → 768",
+				"uses": "30 → 300",
+				"bonus": "魅力 +10",
+				"boost": "体力 +2 / 灵巧 +2",
+				"likes": "饮品",
+				"dislikes": "贵重品、魔法与书籍、衣物与工具",
+				"jobs": "厨师"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 43 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）"
+		},
+		{
+			"id": "facility-43",
+			"names": {
+				"zh-Hans": "高级酒馆",
+				"zh-Hant": "高級酒吧",
+				"ja": "高級バー",
+				"en": "Fancy Bar"
+			},
+			"category": "餐饮",
+			"stats": {
+				"requirements": "城镇人气 4,200；满意度 70；建房 3,500 金钱",
+				"unlock": "谢礼来自田智颖",
+				"build": 1500,
+				"price": "900→1350",
+				"quality": "10→100",
+				"appeal": "8→80",
+				"upkeep": "600 → 1200",
+				"uses": "40 → 400",
+				"bonus": "魅力 +5",
+				"boost": "体力 +3 / 幸运 +1",
+				"likes": "饮品、乳制品与甜点",
+				"dislikes": "贵重品、魔法与书籍、衣物与工具",
+				"jobs": "厨师"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 44 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据 character.txt 第 20 行（编号 19）、popularBonus.txt 第 42 行（编号 41）"
+		},
+		{
+			"id": "facility-44",
+			"names": {
+				"zh-Hans": "糕点店",
+				"zh-Hant": "糕點店"
+			},
+			"category": "餐饮",
+			"stats": {
+				"requirements": "火 30、雷 30、暗 5",
+				"unlock": "可在魔法锅制作(知识 30)",
+				"build": 2000,
+				"price": "750→1125",
+				"quality": "10→100",
+				"appeal": "8→80",
+				"upkeep": "480 → 960",
+				"uses": "40 → 400",
+				"bonus": "魅力 +20",
+				"boost": "体力 +3 / 幸运 +1",
+				"likes": "饮品、乳制品与甜点",
+				"dislikes": "贵重品、魔法与书籍、衣物与工具",
+				"jobs": "厨师"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 45 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据 magicPot.txt 第 36 行（编号 35）"
+		},
+		{
+			"id": "facility-45",
+			"names": {
+				"zh-Hans": "花店",
+				"zh-Hant": "花店"
+			},
+			"category": "一般",
+			"stats": {
+				"unlock": "初始拥有；设施商店（城镇等级0以上） · 40 城镇点数",
+				"build": 500,
+				"price": "300→450",
+				"quality": "5→50",
+				"appeal": "5→50",
+				"upkeep": "120 → 240",
+				"uses": "20 → 200",
+				"bonus": "魅力 +10",
+				"boost": "灵巧 +1",
+				"likes": "蔬菜、水果",
+				"jobs": "商人、黑商"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 46 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）"
+		},
+		{
+			"id": "facility-46",
+			"names": {
+				"zh-Hans": "药店",
+				"zh-Hant": "藥店"
+			},
+			"category": "一般",
+			"stats": {
+				"unlock": "设施商店（城镇等级1以上） · 40 城镇点数",
+				"build": 600,
+				"price": "330→495",
+				"quality": "5→50",
+				"appeal": "5→50",
+				"upkeep": "168 → 336",
+				"uses": "20 → 200",
+				"bonus": "魅力 +5",
+				"boost": "灵巧 +1",
+				"likes": "水果",
+				"jobs": "商人、黑商"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 47 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）"
+		},
+		{
+			"id": "facility-47",
+			"names": {
+				"zh-Hans": "玩偶店",
+				"zh-Hant": "玩偶店"
+			},
+			"category": "一般",
+			"stats": {
+				"unlock": "设施商店（城镇等级1以上） · 50 城镇点数",
+				"build": 600,
+				"price": "360→540",
+				"quality": "5→50",
+				"appeal": "5→50",
+				"upkeep": "192 → 384",
+				"uses": "20 → 200",
+				"bonus": "魅力 +5",
+				"boost": "灵巧 +1 / 魔力 +1",
+				"likes": "衣物与工具",
+				"dislikes": "蔬菜、水果、鱼、肉",
+				"jobs": "商人、黑商"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 48 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）"
+		},
+		{
+			"id": "facility-48",
+			"names": {
+				"zh-Hans": "古董店",
+				"zh-Hant": "古董店"
+			},
+			"category": "一般",
+			"stats": {
+				"unlock": "设施商店（城镇等级2以上） · 80 城镇点数",
+				"build": 800,
+				"price": "480→720",
+				"quality": "5→50",
+				"appeal": "5→50",
+				"upkeep": "312 → 624",
+				"uses": "20 → 200",
+				"bonus": "魅力 +10",
+				"boost": "灵巧 +1 / 魔力 +1",
+				"likes": "衣物与工具",
+				"dislikes": "蔬菜、水果、鱼、肉",
+				"jobs": "商人、黑商"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 49 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）"
+		},
+		{
+			"id": "facility-49",
+			"names": {
+				"zh-Hans": "杂货店",
+				"zh-Hant": "雜貨店"
+			},
+			"category": "一般",
+			"stats": {
+				"unlock": "设施商店（城镇等级3以上） · 120 城镇点数",
+				"build": 800,
+				"price": "390→585",
+				"quality": "5→50",
+				"appeal": "7→70",
+				"upkeep": "336 → 672",
+				"uses": "30 → 300",
+				"bonus": "魅力 +5",
+				"boost": "灵巧 +2",
+				"likes": "衣物与工具",
+				"dislikes": "蔬菜、水果、鱼、肉",
+				"jobs": "商人、黑商"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 50 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）"
+		},
+		{
+			"id": "facility-50",
+			"names": {
+				"zh-Hans": "烟火店",
+				"zh-Hant": "煙火店"
+			},
+			"category": "一般",
+			"stats": {
+				"unlock": "设施商店（城镇等级3以上） · 120 城镇点数",
+				"build": 900,
+				"price": "450→675",
+				"quality": "5→50",
+				"appeal": "7→70",
+				"upkeep": "384 → 768",
+				"uses": "30 → 300",
+				"bonus": "魅力 +5",
+				"boost": "灵巧 +2",
+				"likes": "衣物与工具",
+				"dislikes": "蔬菜、水果、鱼、肉",
+				"jobs": "商人、黑商"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 51 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）"
+		},
+		{
+			"id": "facility-51",
+			"names": {
+				"zh-Hans": "畸形秀",
+				"zh-Hant": "畸形秀"
+			},
+			"category": "一般",
+			"stats": {
+				"unlock": "设施商店（城镇等级4以上） · 150 城镇点数",
+				"build": 1000,
+				"price": "600→900",
+				"quality": "5→50",
+				"appeal": "7→70",
+				"upkeep": "408 → 816",
+				"uses": "30 → 300",
+				"bonus": "魅力 +20",
+				"boost": "灵巧 +2",
+				"likes": "衣物与工具",
+				"dislikes": "蔬菜、水果、鱼、肉",
+				"jobs": "商人、黑商"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 52 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）"
+		},
+		{
+			"id": "facility-52",
+			"names": {
+				"zh-Hans": "戏水场",
+				"zh-Hant": "戲水場"
+			},
+			"category": "一般",
+			"stats": {
+				"unlock": "设施商店（城镇等级5以上） · 200 城镇点数",
+				"build": 1200,
+				"price": "600→900",
+				"quality": "6→60",
+				"appeal": "7→70",
+				"upkeep": "420 → 840",
+				"uses": "30 → 300",
+				"bonus": "魅力 +5",
+				"boost": "灵巧 +2",
+				"likes": "衣物与工具",
+				"dislikes": "蔬菜、水果、鱼、肉",
+				"jobs": "商人、黑商"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 53 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）"
+		},
+		{
+			"id": "facility-53",
+			"names": {
+				"zh-Hans": "风车",
+				"zh-Hant": "風車"
+			},
+			"category": "一般",
+			"stats": {
+				"unlock": "设施商店（城镇等级4以上） · 200 城镇点数",
+				"build": 1500,
+				"price": "540→810",
+				"quality": "6→60",
+				"appeal": "10→100",
+				"upkeep": "480 → 960",
+				"uses": "30 → 300",
+				"bonus": "魅力 +10",
+				"boost": "魔力 +2",
+				"likes": "衣物与工具",
+				"dislikes": "蔬菜、水果、鱼、肉",
+				"jobs": "商人、黑商"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 54 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）"
+		},
+		{
+			"id": "facility-54",
+			"names": {
+				"zh-Hans": "俱乐部",
+				"zh-Hant": "俱樂部"
+			},
+			"category": "一般",
+			"stats": {
+				"unlock": "设施商店（城镇等级4以上） · 250 城镇点数",
+				"build": 2000,
+				"price": "1080→1620",
+				"quality": "7→70",
+				"appeal": "7→70",
+				"upkeep": "600 → 1200",
+				"uses": "40 → 400",
+				"bonus": "魅力 +5",
+				"boost": "幸运 +3",
+				"dislikes": "蔬菜、水果、鱼、肉",
+				"jobs": "商人、黑商"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 55 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）"
+		},
+		{
+			"id": "facility-55",
+			"names": {
+				"zh-Hans": "马戏团广场",
+				"zh-Hant": "馬戲團廣場"
+			},
+			"category": "一般",
+			"stats": {
+				"requirements": "城镇人气 700；满意度 50；建房 2,500 金钱",
+				"unlock": "建房谢礼：王露",
+				"build": 3000,
+				"price": "900→1350",
+				"quality": "10→100",
+				"appeal": "8→80",
+				"upkeep": "480 → 960",
+				"uses": "40 → 400",
+				"bonus": "魅力 +20",
+				"boost": "灵巧 +3 / 幸运 +2",
+				"dislikes": "蔬菜、水果、鱼、肉",
+				"jobs": "商人、小丑、黑商"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 56 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据 character.txt 第 14 行（编号 13）、popularBonus.txt 第 7 行（编号 6）"
+		},
+		{
+			"id": "facility-56",
+			"names": {
+				"zh-Hans": "占卜屋",
+				"zh-Hant": "占卜屋"
+			},
+			"category": "一般",
+			"stats": {
+				"requirements": "冰 15、雷 15、暗 10",
+				"unlock": "可在魔法锅制作(知识 42)",
+				"build": 2000,
+				"price": "690→1035",
+				"quality": "7→70",
+				"appeal": "10→100",
+				"upkeep": "312 → 624",
+				"uses": "30 → 300",
+				"bonus": "魅力 +5",
+				"boost": "幸运 +3",
+				"dislikes": "蔬菜、水果、鱼、肉",
+				"jobs": "商人、黑商"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 57 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据 magicPot.txt 第 37 行（编号 36）"
+		},
+		{
+			"id": "facility-57",
+			"names": {
+				"zh-Hans": "鬼屋",
+				"zh-Hant": "鬼屋"
+			},
+			"category": "一般",
+			"stats": {
+				"requirements": "火 35、冰 70、暗 20",
+				"unlock": "可在魔法锅制作(知识 60)",
+				"build": 2400,
+				"price": "780→1170",
+				"quality": "7→70",
+				"appeal": "10→100",
+				"upkeep": "360 → 720",
+				"uses": "40 → 400",
+				"bonus": "魅力 +10",
+				"boost": "幸运 +3",
+				"dislikes": "蔬菜、水果、鱼、肉",
+				"jobs": "商人、黑商"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 58 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据 magicPot.txt 第 38 行（编号 37）"
+		},
+		{
+			"id": "facility-59",
+			"names": {
+				"zh-Hans": "剑术道场",
+				"zh-Hant": "劍術道場"
+			},
+			"category": "一般",
+			"stats": {
+				"requirements": "开局即在城镇；满意度 30；建房 1,500 金钱",
+				"unlock": "建房谢礼：王樱吉",
+				"build": 800,
+				"price": "450→675",
+				"quality": "5→50",
+				"appeal": "5→50",
+				"upkeep": "240 → 480",
+				"uses": "30 → 300",
+				"bonus": "魅力 +5",
+				"boost": "力量 +2 / 耐力 +1",
+				"likes": "贵重品",
+				"jobs": "战士、骑士"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 60 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据 character.txt 第 3 行（编号 2）"
+		},
+		{
+			"id": "facility-60",
+			"names": {
+				"zh-Hans": "弓箭练习场",
+				"zh-Hant": "弓箭練習場"
+			},
+			"category": "一般",
+			"stats": {
+				"unlock": "设施商店（城镇等级2以上） · 50 城镇点数",
+				"build": 800,
+				"price": "450→675",
+				"quality": "6→60",
+				"appeal": "5→50",
+				"upkeep": "264 → 528",
+				"uses": "30 → 300",
+				"bonus": "魅力 +5",
+				"boost": "力量 +1 / 灵巧 +2",
+				"likes": "贵重品",
+				"jobs": "弓箭手"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 61 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）"
+		},
+		{
+			"id": "facility-61",
+			"names": {
+				"zh-Hans": "图书馆",
+				"zh-Hant": "圖書館"
+			},
+			"category": "一般",
+			"stats": {
+				"requirements": "城镇人气 2,900；满意度 60；建房 3,000 金钱",
+				"unlock": "建房谢礼：东方龙",
+				"build": 1500,
+				"price": "480→720",
+				"quality": "8→80",
+				"appeal": "7→70",
+				"upkeep": "384 → 768",
+				"uses": "40 → 400",
+				"bonus": "魅力 +10",
+				"boost": "魔力 +2",
+				"likes": "魔法与书籍",
+				"dislikes": "蔬菜、水果、鱼、肉、牛奶、饮品、乳制品与甜点"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 62 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据 character.txt 第 15 行（编号 14）、popularBonus.txt 第 29 行（编号 28）"
+		},
+		{
+			"id": "facility-62",
+			"names": {
+				"zh-Hans": "魔法研究所",
+				"zh-Hant": "魔法研究所"
+			},
+			"category": "一般",
+			"stats": {
+				"requirements": "城镇人气 2,400；满意度 50；建房 2,500 金钱",
+				"unlock": "建房谢礼：钱浪",
+				"build": 2000,
+				"price": "780→1170",
+				"quality": "8→80",
+				"appeal": "8→80",
+				"upkeep": "480 → 960",
+				"uses": "40 → 400",
+				"bonus": "魅力 +10",
+				"boost": "魔力 +3",
+				"likes": "魔法与书籍",
+				"dislikes": "蔬菜、水果、鱼、肉、牛奶、饮品、乳制品与甜点",
+				"jobs": "魔法师、僧侣、大魔导师"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 63 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据 character.txt 第 11 行（编号 10）、popularBonus.txt 第 24 行（编号 23）"
+		},
+		{
+			"id": "facility-63",
+			"names": {
+				"zh-Hans": "学校",
+				"zh-Hant": "學校"
+			},
+			"category": "一般",
+			"stats": {
+				"unlock": "城镇等级3奖励",
+				"build": 2000,
+				"price": "690→1035",
+				"quality": "10→100",
+				"appeal": "10→100",
+				"upkeep": "600 → 1200",
+				"uses": "50 → 500",
+				"bonus": "魅力 +10",
+				"boost": "体力 +2 / 魔力 +2",
+				"likes": "魔法与书籍",
+				"dislikes": "蔬菜、水果、鱼、肉、牛奶、饮品、乳制品与甜点"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 64 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据 events.txt 第 45 行（编号 44）"
+		},
+		{
+			"id": "facility-64",
+			"names": {
+				"zh-Hans": "博物馆",
+				"zh-Hant": "博物館"
+			},
+			"category": "一般",
+			"stats": {
+				"unlock": "设施商店（城镇等级4以上） · 200 城镇点数",
+				"build": 3000,
+				"price": "900→1350",
+				"quality": "10→100",
+				"appeal": "10→100",
+				"upkeep": "720 → 1440",
+				"uses": "50 → 500",
+				"bonus": "魅力 +30",
+				"boost": "魔力 +3 / 幸运 +3",
+				"likes": "贵重品、魔法与书籍、衣物与工具",
+				"dislikes": "蔬菜、水果、鱼、肉、牛奶、饮品、乳制品与甜点"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 65 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）"
+		},
+		{
+			"id": "facility-65",
+			"names": {
+				"zh-Hans": "城堡",
+				"zh-Hant": "城堡"
+			},
+			"category": "一般",
+			"stats": {
+				"requirements": "城镇人气 5,700；满意度 100；建房 5,000 金钱",
+				"unlock": "建房谢礼：李丽",
+				"build": 12000,
+				"price": "1500→2250",
+				"quality": "15→150",
+				"appeal": "15→150",
+				"upkeep": "1200 → 2400",
+				"uses": "50 → 500",
+				"bonus": "魅力 +30",
+				"boost": "魔力 +3 / 幸运 +3",
+				"jobs": "国王、公主"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 66 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据 character.txt 第 25 行（编号 24）、popularBonus.txt 第 57 行（编号 56）"
+		},
+		{
+			"id": "facility-66",
+			"names": {
+				"zh-Hans": "向日葵",
+				"zh-Hant": "向日葵",
+				"ja": "ヒマワリ",
+				"en": "Sunflowers"
+			},
+			"category": "植物",
+			"stats": {
+				"unlock": "初始拥有；设施商店（城镇等级0以上） · 20 城镇点数",
+				"build": 400,
+				"bonus": "价格 +20、品质 +5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 67 行（编号 66）",
+			"sourceVersion": "Switch 版 v7（更新 458752）"
+		},
+		{
+			"id": "facility-67",
+			"names": {
+				"zh-Hans": "郁金香",
+				"zh-Hant": "鬱金香",
+				"ja": "チューリップ",
+				"en": "Tulips"
+			},
+			"category": "植物",
+			"stats": {
+				"unlock": "设施商店（城镇等级0以上） · 30 城镇点数",
+				"build": 500,
+				"bonus": "价格 +20、品质 +5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 68 行（编号 67）",
+			"sourceVersion": "Switch 版 v7（更新 458752）"
+		},
+		{
+			"id": "facility-68",
+			"names": {
+				"zh-Hans": "冷杉",
+				"zh-Hant": "冷杉",
+				"ja": "モミの木",
+				"en": "Fir Tree"
+			},
+			"category": "植物",
+			"stats": {
+				"unlock": "设施商店（城镇等级1以上） · 40 城镇点数",
+				"build": 500,
+				"bonus": "价格 +30、品质 +10"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 69 行（编号 68）",
+			"sourceVersion": "Switch 版 v7（更新 458752）"
+		},
+		{
+			"id": "facility-69",
+			"names": {
+				"zh-Hans": "水仙",
+				"zh-Hant": "水仙",
+				"ja": "すいせん",
+				"en": "Narcissus"
+			},
+			"category": "植物",
+			"stats": {
+				"unlock": "设施商店（城镇等级1以上） · 50 城镇点数",
+				"build": 600,
+				"bonus": "价格 +50、品质 +10"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 70 行（编号 69）",
+			"sourceVersion": "Switch 版 v7（更新 458752）"
+		},
+		{
+			"id": "facility-70",
+			"names": {
+				"zh-Hans": "枫树",
+				"zh-Hant": "楓樹",
+				"ja": "カエデ",
+				"en": "Maple"
+			},
+			"category": "植物",
+			"stats": {
+				"unlock": "设施商店（城镇等级2以上） · 80 城镇点数",
+				"build": 600,
+				"bonus": "价格 +40、品质 +10"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 71 行（编号 70）",
+			"sourceVersion": "Switch 版 v7（更新 458752）"
+		},
+		{
+			"id": "facility-71",
+			"names": {
+				"zh-Hans": "罗汉松",
+				"zh-Hant": "羅漢松",
+				"ja": "マキ",
+				"en": "Firewood"
+			},
+			"category": "植物",
+			"stats": {
+				"unlock": "设施商店（城镇等级2以上） · 100 城镇点数",
+				"build": 800,
+				"bonus": "价格 +20、品质 +25"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 72 行（编号 71）",
+			"sourceVersion": "Switch 版 v7（更新 458752）"
+		},
+		{
+			"id": "facility-72",
+			"names": {
+				"zh-Hans": "波斯菊",
+				"zh-Hant": "波斯菊",
+				"ja": "コスモス",
+				"en": "Cosmos"
+			},
+			"category": "植物",
+			"stats": {
+				"unlock": "设施商店（城镇等级3以上） · 140 城镇点数",
+				"build": 900,
+				"bonus": "价格 +70、品质 +5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 73 行（编号 72）",
+			"sourceVersion": "Switch 版 v7（更新 458752）"
+		},
+		{
+			"id": "facility-73",
+			"names": {
+				"zh-Hans": "可可树",
+				"zh-Hant": "可哥樹",
+				"ja": "カカオの木",
+				"en": "Cacao Tree"
+			},
+			"category": "植物",
+			"stats": {
+				"unlock": "设施商店（城镇等级4以上） · 180 城镇点数",
+				"build": 1000,
+				"bonus": "价格 +40、品质 +15"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 74 行（编号 73）",
+			"sourceVersion": "Switch 版 v7（更新 458752）"
+		},
+		{
+			"id": "facility-74",
+			"names": {
+				"zh-Hans": "树灵大树",
+				"zh-Hant": "樹靈大樹"
+			},
+			"category": "植物",
+			"stats": {
+				"unlock": "设施商店（城镇等级5以上） · 300 城镇点数；可在魔法锅制作(知识 45)",
+				"build": 1500,
+				"bonus": "价格 +70、品质 +20",
+				"requirements": "火 50、冰 50、雷 50、暗 10"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 75 行（编号 74）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据 magicPot.txt 第 40 行（编号 39）"
+		}
+	]
+}

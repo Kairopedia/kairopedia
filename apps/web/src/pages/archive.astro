@@ -1,0 +1,254 @@
+---
+import {
+	Badge,
+	Breadcrumb,
+	BreadcrumbItem,
+	BreadcrumbLink,
+	BreadcrumbList,
+	BreadcrumbPage,
+	BreadcrumbSeparator,
+	Card,
+	CardContent,
+	PixelArrowUpRightIcon,
+	PlatformIcon,
+} from '@kairopedia/ui'
+
+import BaseLayout from '@/layouts/base-layout.astro'
+import { getAllGames, getInitialRelease, isRetroGame } from '@/lib/data'
+import { formatTag, pickText, PLATFORM_LABELS } from '@/lib/i18n'
+
+const allGames = await getAllGames()
+const retroGames = allGames
+	.filter(bundle => isRetroGame(bundle.game))
+	.toSorted((a, b) => getInitialRelease(a.game).sortKey.localeCompare(getInitialRelease(b.game).sortKey))
+
+const pcGames = retroGames.filter(bundle => bundle.game.releases.some(rel => rel.platform === 'pc'))
+const featurePhoneGames = retroGames.filter(bundle => !bundle.game.releases.some(rel => rel.platform === 'pc'))
+---
+
+<BaseLayout
+	description=" Kairopedia 早期档案：单独收录开罗软件智能手机时代之前的 6 款 PC 原点作（1996–2001）与 10 款功能机时代经典作品（2004–2008）。"
+	title="早期 PC 与功能机档案（1996–2008）"
+>
+	<div class="space-y-8">
+		<div class="space-y-3 border-b border-kairo-border-hairline pb-5">
+			<Breadcrumb>
+				<BreadcrumbList>
+					<BreadcrumbItem>
+						<BreadcrumbLink href="/">全部作品</BreadcrumbLink>
+					</BreadcrumbItem>
+					<BreadcrumbSeparator />
+					<BreadcrumbItem>
+						<BreadcrumbPage>早期档案</BreadcrumbPage>
+					</BreadcrumbItem>
+				</BreadcrumbList>
+			</Breadcrumb>
+
+			<div>
+				<p class="font-pixel-en text-[11px] text-kairo-amber-deep">
+					RETRO ARCHIVE · 1996–2008
+				</p>
+				<h1 class="mt-0.5 font-pixel text-2xl/tight text-kairo-ink">
+					早期 PC 与功能机档案
+				</h1>
+			</div>
+
+			<p class="max-w-2xl text-sm/relaxed text-kairo-ink-muted">
+				单独归档开罗软件在智能手机时代（2010）之前的起源之作——涵盖 1996–2001 年《TechWin》等杂志刊载与免费发布的初代 PC 作品，以及 2004–2008 年面向日本功能机（i-mode / EZweb / Yahoo! ケータイ）推出的经典经营小品。
+			</p>
+
+			<div class="flex flex-wrap items-center gap-2 pt-1">
+				<Badge variant="amber">
+					<PlatformIcon className="size-3 shrink-0" platform="pc" tone="current" />
+					<span>{pcGames.length} 款 PC 原点（1996–2001）</span>
+				</Badge>
+				<Badge variant="default">
+					<PlatformIcon className="size-3 shrink-0" platform="mobile-jp" />
+					<span>{featurePhoneGames.length} 款功能机作品（2004–2008）</span>
+				</Badge>
+			</div>
+		</div>
+
+		<!-- Section 1: PC Origins (1996-2001) -->
+		<section class="space-y-3.5">
+			<div class="flex items-center justify-between gap-2">
+				<div class="flex items-center gap-2.5">
+					<PlatformIcon className="size-5 shrink-0" platform="pc" />
+					<div>
+						<p class="font-pixel-en text-[11px] text-kairo-amber-deep">1996–2001</p>
+						<h2 class="font-pixel text-lg/snug text-kairo-ink">PC 起源时代</h2>
+					</div>
+				</div>
+				<span class="font-pixel-en text-xs text-kairo-ink-muted">
+					{pcGames.length} 款
+				</span>
+			</div>
+
+			<div class="
+				grid gap-3.5
+				sm:grid-cols-2
+			"
+			>
+				{pcGames.map((bundle) => {
+					const { game } = bundle
+					const title = pickText(game.names)
+					const release = getInitialRelease(game)
+					return (
+						<a
+							class="
+								group block no-underline
+								hover:no-underline
+							"
+							href={`/games/${game.id}`}
+						>
+							<Card className="h-full" interactive>
+								<CardContent className="p-4">
+									<div class="min-w-0 space-y-2">
+										<div class="flex items-center justify-between gap-2">
+											<h3 class="
+												truncate text-[15px] font-semibold text-kairo-ink transition-colors
+												group-hover:text-kairo-amber-deep
+											"
+											>
+												{title}
+											</h3>
+											<span class="shrink-0 font-pixel-en text-[11px] text-kairo-ink-muted">
+												{release.month}
+											</span>
+										</div>
+
+										{game.names.ja && (
+											<p class="truncate text-xs text-kairo-ink-muted">{game.names.ja}</p>
+										)}
+
+										{game.summary && (
+											<p class="line-clamp-2 text-xs/relaxed text-kairo-ink-muted">
+												{pickText(game.summary)}
+											</p>
+										)}
+
+										<div class="flex flex-wrap items-center justify-between gap-2 pt-0.5">
+											<div class="flex flex-wrap items-center gap-1">
+												{game.releases.map(rel => (
+													<Badge
+														className={rel.platform === 'mobile-jp'
+															? 'px-1.5 py-0.5 font-pixel text-[11px]'
+															: 'px-1.5 py-0.5 font-pixel-en text-[10px]'}
+														variant="default"
+													>
+														<PlatformIcon className="size-3 shrink-0" platform={rel.platform} />
+														<span>{PLATFORM_LABELS[rel.platform]}</span>
+													</Badge>
+												))}
+												{game.tags.slice(0, 2).map(tag => (
+													<Badge className="px-1.5 py-0.5 text-[10px]" variant="outline">
+														{formatTag(tag)}
+													</Badge>
+												))}
+											</div>
+											<PixelArrowUpRightIcon className="
+												size-3.5 shrink-0 text-kairo-ink-muted transition-colors
+												group-hover:text-kairo-amber-deep
+											"
+											/>
+										</div>
+									</div>
+								</CardContent>
+							</Card>
+						</a>
+					)
+				})}
+			</div>
+		</section>
+
+		<!-- Section 2: Feature Phone Era (2004-2008) -->
+		<section class="space-y-3.5">
+			<div class="flex items-center justify-between gap-2">
+				<div class="flex items-center gap-2.5">
+					<PlatformIcon className="size-5 shrink-0" platform="mobile-jp" />
+					<div>
+						<p class="font-pixel-en text-[11px] text-kairo-amber-deep">2004–2008</p>
+						<h2 class="font-pixel text-lg/snug text-kairo-ink">功能机时代</h2>
+					</div>
+				</div>
+				<span class="font-pixel-en text-xs text-kairo-ink-muted">
+					{featurePhoneGames.length} 款
+				</span>
+			</div>
+
+			<div class="
+				grid gap-3.5
+				sm:grid-cols-2
+			"
+			>
+				{featurePhoneGames.map((bundle) => {
+					const { game } = bundle
+					const title = pickText(game.names)
+					const release = getInitialRelease(game)
+					return (
+						<a
+							class="
+								group block no-underline
+								hover:no-underline
+							"
+							href={`/games/${game.id}`}
+						>
+							<Card className="h-full" interactive>
+								<CardContent className="p-4">
+									<div class="min-w-0 space-y-2">
+										<div class="flex items-center justify-between gap-2">
+											<h3 class="
+												truncate text-[15px] font-semibold text-kairo-ink transition-colors
+												group-hover:text-kairo-amber-deep
+											"
+											>
+												{title}
+											</h3>
+											<span class="shrink-0 font-pixel-en text-[11px] text-kairo-ink-muted">
+												{release.month}
+											</span>
+										</div>
+
+										{game.names.ja && (
+											<p class="truncate text-xs text-kairo-ink-muted">{game.names.ja}</p>
+										)}
+
+										{game.summary && (
+											<p class="line-clamp-2 text-xs/relaxed text-kairo-ink-muted">
+												{pickText(game.summary)}
+											</p>
+										)}
+
+										<div class="flex flex-wrap items-center justify-between gap-2 pt-0.5">
+											<div class="flex flex-wrap items-center gap-1">
+												{game.releases.map(rel => (
+													<Badge
+														className="px-1.5 py-0.5 font-pixel text-[11px]"
+														variant="default"
+													>
+														<PlatformIcon className="size-3 shrink-0" platform={rel.platform} />
+														<span>{PLATFORM_LABELS[rel.platform]}</span>
+													</Badge>
+												))}
+												{game.tags.slice(0, 2).map(tag => (
+													<Badge className="px-1.5 py-0.5 text-[10px]" variant="outline">
+														{formatTag(tag)}
+													</Badge>
+												))}
+											</div>
+											<PixelArrowUpRightIcon className="
+												size-3.5 shrink-0 text-kairo-ink-muted transition-colors
+												group-hover:text-kairo-amber-deep
+											"
+											/>
+										</div>
+									</div>
+								</CardContent>
+							</Card>
+						</a>
+					)
+				})}
+			</div>
+		</section>
+	</div>
+</BaseLayout>

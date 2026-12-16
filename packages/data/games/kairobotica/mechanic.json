@@ -1,0 +1,172 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "kairobotica",
+	"type": "mechanic",
+	"label": "作物天气与殖民星经营",
+	"columns": {
+		"condition": {
+			"label": "条件"
+		},
+		"effect": {
+			"label": "效果"
+		},
+		"good": {
+			"label": "适宜的月份"
+		},
+		"bad": {
+			"label": "不适宜的月份"
+		}
+	},
+	"items": [
+		{
+			"id": "weather-w0",
+			"names": {
+				"zh-Hans": "温暖",
+				"zh-Hant": "溫暖",
+				"ja": "温暖",
+				"en": "Warm"
+			},
+			"stats": {
+				"good": "4～6月",
+				"bad": "12～3月"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/wetherList_.txt 第 1 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "weather-w1",
+			"names": {
+				"zh-Hans": "寒冷",
+				"zh-Hant": "寒冷",
+				"ja": "寒冷",
+				"en": "Cold"
+			},
+			"stats": {
+				"good": "12～3月",
+				"bad": "4～9月"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/wetherList_.txt 第 2 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "weather-w2",
+			"names": {
+				"zh-Hans": "高温",
+				"zh-Hant": "高溫",
+				"ja": "高温",
+				"en": "Hot"
+			},
+			"stats": {
+				"good": "7～9月",
+				"bad": "12～3月"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/wetherList_.txt 第 3 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "weather-w3",
+			"names": {
+				"zh-Hans": "干燥",
+				"zh-Hant": "乾燥",
+				"ja": "乾燥",
+				"en": "Dry"
+			},
+			"stats": {
+				"good": "9～11月",
+				"bad": "5～7月"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/wetherList_.txt 第 4 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "weather-w4",
+			"names": {
+				"zh-Hans": "多湿",
+				"zh-Hant": "多濕",
+				"ja": "多湿",
+				"en": "Humid"
+			},
+			"stats": {
+				"good": "5～7月",
+				"bad": "9～11月"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/wetherList_.txt 第 5 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "visitor-population",
+			"names": {
+				"zh-Hans": "行星人口与客流"
+			},
+			"category": "游客",
+			"stats": {
+				"condition": "提高游客满意度",
+				"effect": "行星人口增长。人口和友好度都会影响游客人数。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/help.txt 第 18 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "visitor-culture",
+			"names": {
+				"zh-Hans": "文明等级与知识"
+			},
+			"category": "游客",
+			"stats": {
+				"condition": "游客获得知识，推动文明等级提升",
+				"effect": "文明进化后产生更多知识点数，游客行动略微加快。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/help.txt 第 17 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "visitor-interest",
+			"names": {
+				"zh-Hans": "游客兴趣"
+			},
+			"category": "游客",
+			"stats": {
+				"condition": "长期停留在同一颗行星",
+				"effect": "游客兴趣下降。转去其他行星一段时间后，原行星游客的兴趣可能恢复。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/help.txt 第 19 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "shop-v65",
+			"names": {
+				"zh-Hans": "礼品店陈列扩充（100 件）"
+			},
+			"category": "礼品店",
+			"stats": {
+				"condition": "礼品店销量超过 100 件",
+				"effect": "可陈列的商品数量增加。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/fixEventList.txt 第 66 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 talk.txt 第 19 行"
+		},
+		{
+			"id": "shop-v66",
+			"names": {
+				"zh-Hans": "礼品店陈列扩充（5,000 件）"
+			},
+			"category": "礼品店",
+			"stats": {
+				"condition": "礼品店销量超过 5,000 件",
+				"effect": "可陈列的商品数量增加。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/fixEventList.txt 第 67 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 talk.txt 第 20 行"
+		}
+	]
+}

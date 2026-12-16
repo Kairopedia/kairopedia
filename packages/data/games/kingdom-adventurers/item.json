@@ -1,0 +1,2759 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "kingdom-adventurers",
+	"type": "item",
+	"label": "道具获取、效果、研究条件与秘宝首购（暂译）",
+	"columns": {
+		"effect": {
+			"label": "单份效果"
+		},
+		"research": {
+			"label": "研究所需最低持有量"
+		},
+		"map": {
+			"label": "地图宝箱等级（举例）"
+		},
+		"rank": {
+			"label": "战斗等级奖励（举例）"
+		},
+		"town": {
+			"label": "首份商店货：城镇等级"
+		},
+		"cups": {
+			"label": "所需奖杯"
+		},
+		"crowns": {
+			"label": "所需王冠"
+		},
+		"minimum": {
+			"label": "持有门槛最低的研究举例"
+		},
+		"treasure": {
+			"label": "宝物解析来源（举例）"
+		},
+		"survey": {
+			"label": "调查背包来源（举例）"
+		},
+		"trophy": {
+			"label": "奖杯室目标（举例）"
+		},
+		"supply": {
+			"label": "获得途径"
+		},
+		"storage": {
+			"label": "存放设施举例"
+		},
+		"monsters": {
+			"label": "同色魔物（攻略，非必出）"
+		},
+		"resource": {
+			"label": "补满的资源"
+		},
+		"materialShop": {
+			"label": "素材商店收录（非实时库存）"
+		},
+		"trade": {
+			"label": "交易用途"
+		}
+	},
+	"items": [
+		{
+			"id": "item-1",
+			"names": {
+				"zh-Hans": "生命圣水",
+				"ja": "命の聖水",
+				"en": "Water of Life"
+			},
+			"stats": {
+				"effect": "全体居民HP+10",
+				"map": "Android 2.5.9：3、10、51、58；攻略：8",
+				"rank": 7,
+				"town": 1,
+				"cups": "铜奖杯×4",
+				"crowns": 5
+			},
+			"note": "Android 2.5.9 的 8 级宝箱记录指向守护圣水。10 级有多个宝箱，并非每个都有生命圣水。",
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/kingdom/11 ；Android 2.5.9 日英 Area.txt ID 14、24、19、12 → Treasure.txt ID 272、282、277、270 → Valuable.txt ID 6、7、86、26；Android 2.5.9 日英 Valuable.txt ID 0–19（名称与效果）；日英 Area.txt ID 14、24、60、40 → Treasure.txt ID 272、282、318、298 → Valuable.txt ID 6、7、9、8（按地图等级排列）"
+		},
+		{
+			"id": "item-2",
+			"names": {
+				"zh-Hans": "智慧圣水",
+				"ja": "知の聖水",
+				"en": "Water of Wisdom"
+			},
+			"stats": {
+				"effect": "全体居民MP+10",
+				"map": "Android 2.5.9：10、30、34、44；攻略标注 10 级上方",
+				"rank": 4,
+				"town": 1,
+				"cups": "铜奖杯×4",
+				"crowns": 5
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/kingdom/11；Android 2.5.9 日英 Valuable.txt ID 20–39（名称与效果）；日英 Area.txt ID 12、28、45、63 → Treasure.txt ID 270、286、303、321 → Valuable.txt ID 26、27、28、29（按地图等级排列）"
+		},
+		{
+			"id": "item-3",
+			"names": {
+				"zh-Hans": "活力圣水",
+				"ja": "活力の聖水",
+				"en": "Water of Vitality"
+			},
+			"stats": {
+				"effect": "全体居民元气+10",
+				"map": "Android 2.5.9：13、22、40、76、1600",
+				"rank": 7,
+				"town": 8,
+				"cups": "铜奖杯×4",
+				"crowns": 7
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/kingdom/11；Android 2.5.9 日英 Valuable.txt ID 40–59（名称与效果）；日英 Area.txt ID 18、32、48、66、98 → Treasure.txt ID 276、290、306、324、356 → Valuable.txt ID 46、47、48、49、40（按地图等级排列）"
+		},
+		{
+			"id": "item-4",
+			"names": {
+				"zh-Hans": "力量圣水",
+				"ja": "力の聖水",
+				"en": "Water of Might"
+			},
+			"stats": {
+				"effect": "全体居民攻击力+10",
+				"map": "Android 2.5.9：15、18、37、90、1020",
+				"rank": 10,
+				"town": 1,
+				"cups": "铜奖杯×4",
+				"crowns": 5
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/kingdom/11；Android 2.5.9 日英 Valuable.txt ID 60–79（名称与效果）；日英 Area.txt ID 16、26、52、70、97 → Treasure.txt ID 274、284、310、328、355 → Valuable.txt ID 66、67、68、69、60（按地图等级排列）"
+		},
+		{
+			"id": "item-5",
+			"names": {
+				"zh-Hans": "守护圣水",
+				"ja": "守の聖水",
+				"en": "Water of Resilience"
+			},
+			"stats": {
+				"effect": "全体居民防御力+10",
+				"map": "Android 2.5.9：8、19、55、208、888；攻略：19",
+				"rank": 13,
+				"town": 10,
+				"cups": "铜奖杯×4",
+				"crowns": 8
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/kingdom/11 ；Android 2.5.9 日英 Area.txt ID 19、34 → Treasure.txt ID 277、292 → Valuable.txt ID 86、87；Android 2.5.9 日英 Valuable.txt ID 80–99（名称与效果）；日英 Area.txt ID 19、34、57、73、96 → Treasure.txt ID 277、292、315、331、354 → Valuable.txt ID 86、87、88、89、80（按地图等级排列）"
+		},
+		{
+			"id": "item-6",
+			"names": {
+				"zh-Hans": "古代图纸",
+				"ja": "古の図面",
+				"en": "Ancient Blueprints"
+			},
+			"stats": {
+				"effect": "所有设施耐久上限+10",
+				"map": "Android 2.5.9：14、120、1100",
+				"rank": 16,
+				"town": 1,
+				"cups": "铜奖杯×4",
+				"crowns": 5
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/kingdom/11；Android 2.5.9 日英 Valuable.txt ID 100–122（名称与效果）；日英 Area.txt ID 22、76、95 → Treasure.txt ID 280、334、353 → Valuable.txt ID 102、101、100（按地图等级排列）"
+		},
+		{
+			"id": "item-7",
+			"names": {
+				"zh-Hans": "先人地图",
+				"ja": "先人の地図",
+				"en": "Pioneer's Map"
+			},
+			"stats": {
+				"effect": "派遣费用减少5%",
+				"map": "Android 2.5.9：162",
+				"rank": 34,
+				"town": 1,
+				"cups": "铜奖杯×4",
+				"crowns": 5
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/kingdom/11；Android 2.5.9 日英 Valuable.txt ID 123–128（名称与效果）；日英 Area.txt ID 80 → Treasure.txt ID 338 → Valuable.txt ID 124（按地图等级排列）"
+		},
+		{
+			"id": "item-8",
+			"names": {
+				"zh-Hans": "秘密道具",
+				"ja": "秘密道具",
+				"en": "Master Craftsman's Tools"
+			},
+			"stats": {
+				"effect": "建设费用减少5%",
+				"map": "Android 2.5.9：54",
+				"rank": 52,
+				"town": 1,
+				"cups": "铜奖杯×4",
+				"crowns": 5
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/kingdom/11；Android 2.5.9 日英 Valuable.txt ID 129–134（名称与效果）；日英 Area.txt ID 29 → Treasure.txt ID 287 → Valuable.txt ID 130（按地图等级排列）"
+		},
+		{
+			"id": "item-9",
+			"names": {
+				"zh-Hans": "王国行业杂志",
+				"ja": "王国業界誌",
+				"en": "Know-How Journal"
+			},
+			"stats": {
+				"effect": "研究和升级时间减少5%",
+				"map": "Android 2.5.9：72",
+				"rank": 70,
+				"town": 1,
+				"cups": "铜奖杯×4",
+				"crowns": 5
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/kingdom/11；Android 2.5.9 日英 Valuable.txt ID 135–140（名称与效果）；日英 Area.txt ID 43 → Treasure.txt ID 301 → Valuable.txt ID 136（按地图等级排列）"
+		},
+		{
+			"id": "item-10",
+			"names": {
+				"zh-Hans": "钻石之书",
+				"ja": "ダイヤの書",
+				"en": "Diamond Guide"
+			},
+			"stats": {
+				"effect": "钻石消耗减少2%",
+				"map": "Android 2.5.9：33",
+				"rank": 88,
+				"town": 1,
+				"cups": "铜奖杯×4",
+				"crowns": 5
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/kingdom/11；Android 2.5.9 日英 Valuable.txt ID 141–145（名称与效果）；日英 Area.txt ID 50 → Treasure.txt ID 308 → Valuable.txt ID 142（按地图等级排列）"
+		},
+		{
+			"id": "item-11",
+			"names": {
+				"zh-Hans": "觉醒之书",
+				"ja": "覚醒の書",
+				"en": "Book of Awakening"
+			},
+			"stats": {
+				"effect": "全员觉醒次数上限：#1 至 #5 各 +5，#6 为 +1",
+				"map": "Android 2.5.9：88",
+				"rank": 90,
+				"town": 1,
+				"cups": "铜奖杯×4",
+				"crowns": 5
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/kingdom/11；Android 2.5.9 日英 Valuable.txt ID 146–150（名称与效果）、ID 227；日英 Area.txt ID 68 → Treasure.txt ID 326 → Valuable.txt ID 147（按地图等级排列）",
+			"note": "编号来自游戏数据，不代表购买顺序。#6 的实际获取条件待确认。"
+		},
+		{
+			"id": "item-12",
+			"names": {
+				"zh-Hans": "城镇建设指南",
+				"ja": "街づくり指南書",
+				"en": "Town Building Textbook"
+			},
+			"stats": {
+				"effect": "城镇等级上限+5",
+				"map": "Android 2.5.9：35、50、82、85、142、525、3200",
+				"rank": "来源未列",
+				"town": 15,
+				"cups": "铜奖杯×4",
+				"crowns": 9
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/kingdom/11；Android 2.5.9 日英 Valuable.txt ID 151–164（名称与效果）；日英 Area.txt ID 39、49、59、79、69、89、99 → Treasure.txt ID 297、307、317、337、327、347、357 → Valuable.txt ID 151、152、153、155、154、156、157（按地图等级排列）"
+		},
+		{
+			"id": "item-13",
+			"names": {
+				"zh-Hans": "兵法书",
+				"ja": "兵法書",
+				"en": "Military Training Manual"
+			},
+			"stats": {
+				"effect": "增加首领战与联网对战的出战人数（增量未列）",
+				"map": "Android 2.5.9：1、7、20、21、28、29、31、32、60、65、75、92、112、135、454、2400、4800、5100、6000、9999",
+				"rank": "来源未列",
+				"town": 3,
+				"cups": "铜奖杯×4",
+				"crowns": 5
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/kingdom/11；Android 2.5.9 日英 Valuable.txt ID 165–192（名称与效果）；日英 Area.txt ID 11、15、20、25、35、61、51、47、30、41、56、67、77、71、82、93、91、94、92、90 → Treasure.txt ID 269、273、278、283、293、319、309、305、288、299、314、325、335、329、340、351、349、352、350、348 → Valuable.txt ID 165、166、167、168、170、175、173、172、169、171、174、176、178、177、179、168、166、169、167、165（按地图等级排列）"
+		},
+		{
+			"id": "item-14",
+			"names": {
+				"zh-Hans": "铁锤奥义",
+				"ja": "金槌の極意",
+				"en": "Construction Hints"
+			},
+			"stats": {
+				"effect": "增加同时施工的项目数（增量未列）",
+				"map": "Android 2.5.9：2、11、12、16、23、26、46、70；攻略标注 2 级右侧",
+				"rank": "来源未列",
+				"town": 5,
+				"cups": "铜奖杯×4",
+				"crowns": 6
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/kingdom/11；Android 2.5.9 日英 Valuable.txt ID 211–226（名称与效果）；日英 Area.txt ID 13、17、23、21、27、38、55、42 → Treasure.txt ID 271、275、281、279、285、296、313、300 → Valuable.txt ID 211、212、215、213、214、216、218、217（按地图等级排列）"
+		},
+		{
+			"id": "valuable-193",
+			"names": {
+				"zh-Hans": "幻之探险地图",
+				"ja": "幻の探検地図",
+				"en": "Legendary Expedition Map"
+			},
+			"stats": {
+				"effect": "增加讨伐洞窟时可出战的人数（增量未列）",
+				"map": "Android 2.5.9：25、41、45、48、61、74、320"
+			},
+			"verified": false,
+			"source": "中文暂译；Android 2.5.9 日英 Valuable.txt ID 193–210（名称与效果）；日英 Area.txt ID 33、53、31、36、44、64、74 → Treasure.txt ID 291、311、289、294、302、322、332 → Valuable.txt ID 195、197、194、193、196、198、199（按地图等级排列）"
+		},
+		{
+			"id": "item-15",
+			"names": {
+				"zh-Hans": "能量回复",
+				"ja": "エナジー回復",
+				"en": "Recover Energy"
+			},
+			"stats": {
+				"effect": "补满城镇能量"
+			},
+			"verified": false,
+			"source": "Android 2.5.9 Item.txt ID 26（日、英）"
+		},
+		{
+			"id": "item-16",
+			"names": {
+				"zh-Hans": "群体回复药",
+				"ja": "拡散回復薬",
+				"en": "Recovery Potion (L)"
+			},
+			"stats": {
+				"effect": "全体居民回复50% HP",
+				"treasure": "金宝箱",
+				"map": "16、25、34"
+			},
+			"verified": false,
+			"source": "Android 2.5.9 Item.txt ID 27（日、英）；Treasure.txt ID 418、279、291、303；Area.txt ID 21、33、45，中文暂译"
+		},
+		{
+			"id": "item-17",
+			"names": {
+				"zh-Hans": "回复药",
+				"ja": "回復薬",
+				"en": "Recovery Potion (S)"
+			},
+			"stats": {
+				"effect": "一名居民回复50% HP",
+				"research": "药草×3、知识卷轴×1"
+			},
+			"verified": false,
+			"source": "Android 2.5.9 Item.txt ID 28（日、英）；Research.txt ID 279"
+		},
+		{
+			"id": "item-18",
+			"names": {
+				"zh-Hans": "魔法笛",
+				"ja": "魔法の笛",
+				"en": "Mystic Flute"
+			},
+			"stats": {
+				"effect": "立即将全体居民送回城镇大厅，讨伐中的居民除外",
+				"treasure": "金宝箱",
+				"map": "40、48、51"
+			},
+			"verified": false,
+			"source": "Android 2.5.9 Item.txt ID 29（日、英）；Treasure.txt ID 419、306、294、318；Area.txt ID 48、36、60，中文暂译"
+		},
+		{
+			"id": "item-19",
+			"names": {
+				"zh-Hans": "小型笛",
+				"ja": "小型の笛",
+				"en": "Small Flute"
+			},
+			"stats": {
+				"effect": "立即将一名居民送回城镇大厅，讨伐中的居民除外",
+				"research": "生命之叶×7、知识卷轴×3"
+			},
+			"verified": false,
+			"source": "Android 2.5.9 Item.txt ID 30（日、英）；Research.txt ID 280"
+		},
+		{
+			"id": "item-20",
+			"names": {
+				"zh-Hans": "神圣药草",
+				"ja": "聖なる薬草",
+				"en": "Holy Herb"
+			},
+			"stats": {
+				"effect": "全体居民回复100% MP",
+				"treasure": "金宝箱",
+				"map": "21、29、50"
+			},
+			"verified": false,
+			"source": "Android 2.5.9 Item.txt ID 31（日、英）；Treasure.txt ID 420、283、319、307；Area.txt ID 25、61、49，中文暂译"
+		},
+		{
+			"id": "item-21",
+			"names": {
+				"zh-Hans": "神圣之叶",
+				"ja": "聖なる葉",
+				"en": "Sacred Leaf"
+			},
+			"stats": {
+				"effect": "一名居民回复100% MP",
+				"research": "魔力之根×8、知识卷轴×2",
+				"treasure": "水域宝物"
+			},
+			"verified": false,
+			"source": "Android 2.5.9 Item.txt ID 32（日、英）；Research.txt ID 281；Treasure.txt ID 238，中文暂译"
+		},
+		{
+			"id": "item-22",
+			"names": {
+				"zh-Hans": "活力炖菜",
+				"ja": "元気シチュー",
+				"en": "Energizing Stew"
+			},
+			"stats": {
+				"effect": "全体居民回复100%活力",
+				"treasure": "金宝箱",
+				"map": "3、26、33"
+			},
+			"verified": false,
+			"source": "Android 2.5.9 Item.txt ID 33（日、英）；Treasure.txt ID 421、272、296、308；Area.txt ID 14、38、50，中文暂译"
+		},
+		{
+			"id": "item-23",
+			"names": {
+				"zh-Hans": "活力饭团",
+				"ja": "元気おにぎり",
+				"en": "Energizing Rice Ball"
+			},
+			"stats": {
+				"effect": "一名居民回复100%活力",
+				"research": "芳香花×12、知识卷轴×4"
+			},
+			"verified": false,
+			"source": "Android 2.5.9 Item.txt ID 34（日、英）；Research.txt ID 282"
+		},
+		{
+			"id": "item-24",
+			"names": {
+				"zh-Hans": "唤醒器",
+				"ja": "目覚めの器",
+				"en": "Awakening Vessel"
+			},
+			"stats": {
+				"effect": "夜间使用，叫醒所有居民"
+			},
+			"verified": false,
+			"source": "Android 2.5.9 Item.txt ID 38（日、英）"
+		},
+		{
+			"id": "item-25",
+			"names": {
+				"zh-Hans": "王国之源",
+				"ja": "王国の源",
+				"en": "Royal Gift"
+			},
+			"stats": {
+				"effect": "全体居民获得所有属性的经验"
+			},
+			"verified": false,
+			"source": "Android 2.5.9 Item.txt ID 39（日、英）"
+		},
+		{
+			"id": "item-26",
+			"names": {
+				"zh-Hans": "开罗布丁",
+				"ja": "ｶｲﾛﾌﾟﾘﾝ",
+				"en": "Kairo Flan"
+			},
+			"stats": {
+				"effect": "全体居民获得所有属性的经验"
+			},
+			"verified": false,
+			"source": "Android 2.5.9 Item.txt ID 40（日、英）"
+		},
+		{
+			"id": "item-27",
+			"names": {
+				"zh-Hans": "歪罗布丁",
+				"ja": "ﾜｲﾛﾌﾟﾘﾝ",
+				"en": "Wairo Flan"
+			},
+			"stats": {
+				"effect": "全体居民获得所有属性的经验"
+			},
+			"verified": false,
+			"source": "Android 2.5.9 Item.txt ID 41（日、英）"
+		},
+		{
+			"id": "item-28",
+			"names": {
+				"zh-Hans": "开罗芭菲蛋糕",
+				"ja": "ｶｲﾛﾊﾟﾌｪｹｰｷ",
+				"en": "Kairo Creamy Cake"
+			},
+			"stats": {
+				"effect": "全体居民获得所有属性的经验"
+			},
+			"verified": false,
+			"source": "Android 2.5.9 Item.txt ID 42（日、英）"
+		},
+		{
+			"id": "item-29",
+			"names": {
+				"zh-Hans": "歪罗芭菲蛋糕",
+				"ja": "ﾜｲﾛﾊﾟﾌｪｹｰｷ",
+				"en": "Wairo Creamy Cake"
+			},
+			"stats": {
+				"effect": "全体居民获得所有属性的经验"
+			},
+			"verified": false,
+			"source": "Android 2.5.9 Item.txt ID 43（日、英）"
+		},
+		{
+			"id": "item-30",
+			"names": {
+				"zh-Hans": "HP之源",
+				"ja": "HPの源",
+				"en": "HP Orb"
+			},
+			"stats": {
+				"effect": "全体居民获得HP经验",
+				"research": "生命小瓶×20、知识卷轴×10",
+				"treasure": "特殊宝物"
+			},
+			"verified": false,
+			"source": "Android 2.5.9 Item.txt ID 44（日、英）；Research.txt ID 283；Treasure.txt ID 248，中文暂译"
+		},
+		{
+			"id": "item-31",
+			"names": {
+				"zh-Hans": "MP之源",
+				"ja": "MPの源",
+				"en": "MP Orb"
+			},
+			"stats": {
+				"effect": "全体居民获得MP经验",
+				"research": "魔力瓶×25、知识卷轴×15",
+				"treasure": "特殊宝物"
+			},
+			"verified": false,
+			"source": "Android 2.5.9 Item.txt ID 45（日、英）；Research.txt ID 284；Treasure.txt ID 249，中文暂译"
+		},
+		{
+			"id": "item-32",
+			"names": {
+				"zh-Hans": "活力之源",
+				"ja": "元気の源",
+				"en": "Vigor Orb"
+			},
+			"stats": {
+				"effect": "全体居民获得活力经验",
+				"research": "魔法师之药×24、知识卷轴×14",
+				"treasure": "特殊宝物"
+			},
+			"verified": false,
+			"source": "Android 2.5.9 Item.txt ID 46（日、英）；Research.txt ID 285；Treasure.txt ID 250，中文暂译"
+		},
+		{
+			"id": "item-33",
+			"names": {
+				"zh-Hans": "力量之源",
+				"ja": "力の源",
+				"en": "Power Orb"
+			},
+			"stats": {
+				"effect": "全体居民获得攻击经验",
+				"research": "魔导师之药×23、知识卷轴×13",
+				"treasure": "特殊宝物"
+			},
+			"verified": false,
+			"source": "Android 2.5.9 Item.txt ID 47（日、英）；Research.txt ID 286；Treasure.txt ID 251，中文暂译"
+		},
+		{
+			"id": "item-34",
+			"names": {
+				"zh-Hans": "守护之源",
+				"ja": "守りの源",
+				"en": "Resilience Orb"
+			},
+			"stats": {
+				"effect": "全体居民获得防御经验",
+				"research": "贤者之药×22、知识卷轴×12",
+				"treasure": "特殊宝物"
+			},
+			"verified": false,
+			"source": "Android 2.5.9 Item.txt ID 48（日、英）；Research.txt ID 287；Treasure.txt ID 252，中文暂译"
+		},
+		{
+			"id": "item-35",
+			"names": {
+				"zh-Hans": "速度之源",
+				"ja": "早さの源",
+				"en": "Agility Orb"
+			},
+			"stats": {
+				"effect": "全体居民获得速度经验",
+				"research": "能量饮料×21、知识卷轴×11",
+				"treasure": "特殊宝物"
+			},
+			"verified": false,
+			"source": "Android 2.5.9 Item.txt ID 49（日、英）；Research.txt ID 288；Treasure.txt ID 253，中文暂译"
+		},
+		{
+			"id": "item-36",
+			"names": {
+				"zh-Hans": "幸运之源",
+				"ja": "運の源",
+				"en": "Fortune Orb"
+			},
+			"stats": {
+				"effect": "全体居民获得幸运经验",
+				"research": "甜药×20、知识卷轴×10",
+				"treasure": "特殊宝物"
+			},
+			"verified": false,
+			"source": "Android 2.5.9 Item.txt ID 50（日、英）；Research.txt ID 289；Treasure.txt ID 254，中文暂译"
+		},
+		{
+			"id": "item-37",
+			"names": {
+				"zh-Hans": "奇迹之锤",
+				"ja": "奇跡のｶﾅﾂﾞﾁ",
+				"en": "Miracle Mallet"
+			},
+			"stats": {
+				"effect": "让一处施工中的建筑立即完工",
+				"research": "药草×30、知识卷轴×20",
+				"map": "14、19、27"
+			},
+			"verified": false,
+			"source": "Android 2.5.9 Item.txt ID 51（日、英）；Research.txt ID 290；Treasure.txt ID 280、292、304；Area.txt ID 22、34、46，中文暂译"
+		},
+		{
+			"id": "item-38",
+			"names": {
+				"zh-Hans": "智慧之源",
+				"ja": "知恵の源",
+				"en": "Wisdom Orb"
+			},
+			"stats": {
+				"effect": "全体居民获得头脑经验。智力有助于工坊生产。",
+				"research": "生命之叶×16、知识卷轴×6",
+				"treasure": "特殊宝物"
+			},
+			"verified": false,
+			"source": "Android 2.5.9 Item.txt ID 52（日、英）；Research.txt ID 291；Treasure.txt ID 255，中文暂译；Android 2.5.9 日英 Manual.txt ID 6（简中暂译）",
+			"sourceVersion": "2.5.9"
+		},
+		{
+			"id": "item-39",
+			"names": {
+				"zh-Hans": "巧手之源",
+				"ja": "手先の源",
+				"en": "Dexterity Orb"
+			},
+			"stats": {
+				"effect": "全体居民获得灵巧经验。灵巧有助于建筑施工。",
+				"research": "魔力之根×17、知识卷轴×7",
+				"treasure": "特殊宝物"
+			},
+			"verified": false,
+			"source": "Android 2.5.9 Item.txt ID 53（日、英）；Research.txt ID 292；Treasure.txt ID 256，中文暂译；Android 2.5.9 日英 Manual.txt ID 6（简中暂译）",
+			"sourceVersion": "2.5.9"
+		},
+		{
+			"id": "item-40",
+			"names": {
+				"zh-Hans": "采集之源",
+				"ja": "採集の源",
+				"en": "Forage Orb"
+			},
+			"stats": {
+				"effect": "全体居民获得采集经验。采集有助于从自然环境中找到材料。",
+				"research": "芳香花×18、知识卷轴×8",
+				"treasure": "特殊宝物"
+			},
+			"verified": false,
+			"source": "Android 2.5.9 Item.txt ID 54（日、英）；Research.txt ID 293；Treasure.txt ID 257，中文暂译；Android 2.5.9 日英 Manual.txt ID 6（简中暂译）",
+			"sourceVersion": "2.5.9"
+		},
+		{
+			"id": "item-41",
+			"names": {
+				"zh-Hans": "移动之源",
+				"ja": "移動の源",
+				"en": "Travel Orb"
+			},
+			"stats": {
+				"effect": "全体居民获得移动经验。移动影响一次能搬运的货量。",
+				"research": "生命小瓶×19、知识卷轴×9"
+			},
+			"verified": false,
+			"source": "Android 2.5.9 Item.txt ID 55（日、英）；Research.txt ID 294；Android 2.5.9 日英 Manual.txt ID 6（简中暂译）",
+			"sourceVersion": "2.5.9"
+		},
+		{
+			"id": "item-42",
+			"names": {
+				"zh-Hans": "爱之源",
+				"ja": "愛の源",
+				"en": "Fondness Orb"
+			},
+			"stats": {
+				"effect": "全体居民获得爱心经验",
+				"research": "魔力瓶×20、知识卷轴×10"
+			},
+			"verified": false,
+			"source": "Android 2.5.9 Item.txt ID 56（日、英）；Research.txt ID 295"
+		},
+		{
+			"id": "item-43",
+			"names": {
+				"zh-Hans": "疾速鞋",
+				"ja": "ｽﾋﾟｰﾄﾞ靴",
+				"en": "Running Shoes"
+			},
+			"stats": {
+				"effect": "暂时提高全体居民的移动速度",
+				"research": "魔法师之药×22、知识卷轴×8"
+			},
+			"verified": false,
+			"source": "Android 2.5.9 Item.txt ID 57（日、英）；Research.txt ID 296"
+		},
+		{
+			"id": "item-44",
+			"names": {
+				"zh-Hans": "甘霖",
+				"ja": "恵みの雨",
+				"en": "Blessed Rain"
+			},
+			"stats": {
+				"effect": "使全部荒地恢复原来的自然环境。",
+				"map": "18、24、32"
+			},
+			"verified": false,
+			"source": "Android 2.5.9 Item.txt ID 58（日、英）；Treasure.txt ID 284、295、305；Area.txt ID 26、37、47，中文暂译；Android 2.5.9 日英 Item.txt ID 58；Hints.txt ID 35（简中暂译）",
+			"sourceVersion": "2.5.9"
+		},
+		{
+			"id": "item-45",
+			"names": {
+				"zh-Hans": "全资源袋",
+				"ja": "全資源袋",
+				"en": "Bounty Bag"
+			},
+			"stats": {
+				"effect": "补满各类城镇资源。"
+			},
+			"verified": false,
+			"source": "Android 2.5.9 Item.txt ID 59（日、英）；Android 2.5.9 日英 Item.txt ID 59（简中暂译）",
+			"sourceVersion": "2.5.9"
+		},
+		{
+			"id": "item-46",
+			"names": {
+				"zh-Hans": "技能槽扩充",
+				"ja": "ｽｷﾙｽﾛｯﾄUP",
+				"en": "Skill Slots Up"
+			},
+			"stats": {
+				"effect": "指定一名居民，增加1个技能槽",
+				"map": "12、28、82"
+			},
+			"verified": false,
+			"source": "Android 2.5.9 Item.txt ID 65（日、英）；Treasure.txt ID 281、293、317；Area.txt ID 23、35、59，中文暂译"
+		},
+		{
+			"id": "item-47",
+			"names": {
+				"zh-Hans": "铜奖杯",
+				"ja": "銅ﾄﾛﾌｨ",
+				"en": "Bronze Trophy"
+			},
+			"stats": {
+				"effect": "主要从奖杯室获得。APK 道具说明称仅供观赏；日文攻略的秘宝店首购条件则列出铜奖杯×4",
+				"research": "王国旗帜×31、知识卷轴×15",
+				"trophy": "累计游玩1小时"
+			},
+			"verified": false,
+			"source": "Android 2.5.9 Item.txt ID 66（日、英）；Research.txt ID 297；Trophy.txt ID 0，中文暂译；https://wikiwiki.jp/kairoparknew/kingdom/11"
+		},
+		{
+			"id": "item-48",
+			"names": {
+				"zh-Hans": "银奖杯",
+				"ja": "銀ﾄﾛﾌｨ",
+				"en": "Silver Trophy"
+			},
+			"stats": {
+				"effect": "主要从奖杯室获得，APK 道具说明称仅供观赏",
+				"research": "王国旗帜×54、知识卷轴×30",
+				"trophy": "累计游玩10小时"
+			},
+			"verified": false,
+			"source": "Android 2.5.9 Item.txt ID 67（日、英）；Research.txt ID 298；Trophy.txt ID 2，中文暂译"
+		},
+		{
+			"id": "item-49",
+			"names": {
+				"zh-Hans": "金奖杯",
+				"ja": "金ﾄﾛﾌｨ",
+				"en": "Gold Trophy"
+			},
+			"stats": {
+				"effect": "主要从奖杯室获得，APK 道具说明称仅供观赏",
+				"research": "王国旗帜×77、知识卷轴×45",
+				"trophy": "累计游玩20小时"
+			},
+			"verified": false,
+			"source": "Android 2.5.9 Item.txt ID 68（日、英）；Research.txt ID 299；Trophy.txt ID 3，中文暂译"
+		},
+		{
+			"id": "item-50",
+			"names": {
+				"zh-Hans": "开罗圣杯",
+				"ja": "ｶｲﾛ聖杯",
+				"en": "Kairo Grail"
+			},
+			"stats": {
+				"effect": "主要从奖杯室获得，APK 道具说明称仅供观赏",
+				"research": "王国旗帜×120、知识卷轴×80",
+				"trophy": "累计游玩30小时"
+			},
+			"verified": false,
+			"source": "Android 2.5.9 Item.txt ID 69（日、英）；Research.txt ID 300；Trophy.txt ID 4，中文暂译"
+		},
+		{
+			"id": "item-51",
+			"names": {
+				"zh-Hans": "勇气王冠",
+				"ja": "勇気の王冠",
+				"en": "Crown of Courage"
+			},
+			"stats": {
+				"effect": "主要从奖杯室获得。APK 道具说明称仅供观赏；日文攻略的秘宝店首购条件则列有王冠",
+				"research": "王国旗帜×110、知识卷轴×60",
+				"map": "3、5、7"
+			},
+			"verified": false,
+			"source": "Android 2.5.9 Item.txt ID 70（日、英）；Research.txt ID 301；Treasure.txt ID 272、267、273；Area.txt ID 14、9、15，中文暂译；https://wikiwiki.jp/kairoparknew/kingdom/11"
+		},
+		{
+			"id": "item-apk-73",
+			"names": {
+				"zh-Hans": "王国旗帜",
+				"ja": "王国の旗",
+				"en": "National Flag"
+			},
+			"category": "研究材料",
+			"stats": {
+				"minimum": "铜奖杯：至少持有31份",
+				"treasure": "黑宝箱",
+				"materialShop": "素材商店 #2"
+			},
+			"note": "只比较已收录研究中这一种材料的持有门槛。其他条件见对应研究目标，持有量不代表消耗量。",
+			"verified": false,
+			"source": "Android 2.5.9 日英 Item.txt ID 73；Research.txt ID 297；Treasure.txt ID 389，中文暂译；Android 2.5.9 日英 MaterialShop.txt ID 2 → Item.txt ID 73（简中暂译）",
+			"sourceVersion": "2.5.9"
+		},
+		{
+			"id": "item-apk-85",
+			"names": {
+				"zh-Hans": "药草",
+				"ja": "やくそう",
+				"en": "Medicinal Herb"
+			},
+			"category": "研究材料",
+			"stats": {
+				"minimum": "回复药：至少持有3份",
+				"treasure": "野草袋、木箱、沙漠宝物、沼泽宝物、蓝宝箱",
+				"survey": "寻找药品（初级、超上级）",
+				"materialShop": "素材商店 #20"
+			},
+			"note": "只比较已收录研究中这一种材料的持有门槛。其他条件见对应研究目标，持有量不代表消耗量。",
+			"verified": false,
+			"source": "Android 2.5.9 日英 Item.txt ID 85；Research.txt ID 279；Treasure.txt ID 5、132、188、228、359、780、783；Survey.txt ID 47、50，中文暂译；Android 2.5.9 日英 MaterialShop.txt ID 20 → Item.txt ID 85（简中暂译）",
+			"sourceVersion": "2.5.9"
+		},
+		{
+			"id": "item-apk-86",
+			"names": {
+				"zh-Hans": "生命之叶",
+				"ja": "いのちの葉",
+				"en": "Leaf of Life"
+			},
+			"category": "研究材料",
+			"stats": {
+				"minimum": "小型笛：至少持有7份",
+				"treasure": "野草袋、木箱、沙漠宝物、沼泽宝物、蓝宝箱",
+				"survey": "寻找药品（中级）",
+				"materialShop": "素材商店 #21"
+			},
+			"note": "只比较已收录研究中这一种材料的持有门槛。其他条件见对应研究目标，持有量不代表消耗量。",
+			"verified": false,
+			"source": "Android 2.5.9 日英 Item.txt ID 86；Research.txt ID 280；Treasure.txt ID 6、133、190、229、365、781；Survey.txt ID 48，中文暂译；Android 2.5.9 日英 MaterialShop.txt ID 21 → Item.txt ID 86（简中暂译）",
+			"sourceVersion": "2.5.9"
+		},
+		{
+			"id": "item-apk-87",
+			"names": {
+				"zh-Hans": "魔力之根",
+				"ja": "魔力の根",
+				"en": "Enchanted Root"
+			},
+			"category": "研究材料",
+			"stats": {
+				"minimum": "神圣之叶：至少持有8份",
+				"treasure": "野草袋、木箱、沙漠宝物、沼泽宝物、蓝宝箱",
+				"survey": "寻找药品（上级）",
+				"materialShop": "素材商店 #22"
+			},
+			"note": "只比较已收录研究中这一种材料的持有门槛。其他条件见对应研究目标，持有量不代表消耗量。",
+			"verified": false,
+			"source": "Android 2.5.9 日英 Item.txt ID 87；Research.txt ID 281；Treasure.txt ID 7、134、192、230、371、782；Survey.txt ID 49，中文暂译；Android 2.5.9 日英 MaterialShop.txt ID 22 → Item.txt ID 87（简中暂译）",
+			"sourceVersion": "2.5.9"
+		},
+		{
+			"id": "item-apk-88",
+			"names": {
+				"zh-Hans": "芳香花",
+				"ja": "香る花",
+				"en": "Fragrant Flower"
+			},
+			"category": "研究材料",
+			"stats": {
+				"minimum": "活力饭团：至少持有12份",
+				"treasure": "野草袋、木箱、沙漠宝物、沼泽宝物、蓝宝箱",
+				"survey": "寻找药品（超上级）",
+				"materialShop": "素材商店 #23"
+			},
+			"note": "只比较已收录研究中这一种材料的持有门槛。其他条件见对应研究目标，持有量不代表消耗量。",
+			"verified": false,
+			"source": "Android 2.5.9 日英 Item.txt ID 88；Research.txt ID 282；Treasure.txt ID 33、135、194、231、377、783；Survey.txt ID 50，中文暂译；Android 2.5.9 日英 MaterialShop.txt ID 23 → Item.txt ID 88（简中暂译）",
+			"sourceVersion": "2.5.9"
+		},
+		{
+			"id": "item-apk-89",
+			"names": {
+				"zh-Hans": "生命小瓶",
+				"ja": "生命の小瓶",
+				"en": "Vitality Bottle"
+			},
+			"category": "研究材料",
+			"stats": {
+				"minimum": "移动之源：至少持有19份",
+				"treasure": "野草袋、木箱、沙漠宝物、沼泽宝物、蓝宝箱",
+				"survey": "寻找药品（初级）",
+				"materialShop": "素材商店 #24"
+			},
+			"note": "只比较已收录研究中这一种材料的持有门槛。其他条件见对应研究目标，持有量不代表消耗量。",
+			"verified": false,
+			"source": "Android 2.5.9 日英 Item.txt ID 89；Research.txt ID 294；Treasure.txt ID 41、136、196、232、382、780；Survey.txt ID 47，中文暂译；Android 2.5.9 日英 MaterialShop.txt ID 24 → Item.txt ID 89（简中暂译）",
+			"sourceVersion": "2.5.9"
+		},
+		{
+			"id": "item-apk-90",
+			"names": {
+				"zh-Hans": "魔力瓶",
+				"ja": "魔力の瓶",
+				"en": "Magic Bottle"
+			},
+			"category": "研究材料",
+			"stats": {
+				"minimum": "爱之源：至少持有20份",
+				"treasure": "野草袋、木箱",
+				"survey": "寻找药品（中级）",
+				"materialShop": "素材商店 #25"
+			},
+			"note": "只比较已收录研究中这一种材料的持有门槛。其他条件见对应研究目标，持有量不代表消耗量。",
+			"verified": false,
+			"source": "Android 2.5.9 日英 Item.txt ID 90；Research.txt ID 295；Treasure.txt ID 43、132、781；Survey.txt ID 48，中文暂译；Android 2.5.9 日英 MaterialShop.txt ID 25 → Item.txt ID 90（简中暂译）",
+			"sourceVersion": "2.5.9"
+		},
+		{
+			"id": "item-apk-91",
+			"names": {
+				"zh-Hans": "魔法师之药",
+				"ja": "魔法使いの薬",
+				"en": "Mage's Potion"
+			},
+			"category": "研究材料",
+			"stats": {
+				"minimum": "疾速鞋：至少持有22份",
+				"treasure": "野草袋、木箱",
+				"survey": "寻找药品（上级）",
+				"materialShop": "素材商店 #26"
+			},
+			"note": "只比较已收录研究中这一种材料的持有门槛。其他条件见对应研究目标，持有量不代表消耗量。",
+			"verified": false,
+			"source": "Android 2.5.9 日英 Item.txt ID 91；Research.txt ID 296；Treasure.txt ID 72、133、782；Survey.txt ID 49，中文暂译；Android 2.5.9 日英 MaterialShop.txt ID 26 → Item.txt ID 91（简中暂译）",
+			"sourceVersion": "2.5.9"
+		},
+		{
+			"id": "item-apk-92",
+			"names": {
+				"zh-Hans": "魔导师之药",
+				"ja": "魔導士の薬",
+				"en": "Sorcerer's Potion"
+			},
+			"category": "研究材料",
+			"stats": {
+				"minimum": "力量之源：至少持有23份",
+				"treasure": "野草袋、木箱",
+				"survey": "寻找药品（超上级）",
+				"materialShop": "素材商店 #27"
+			},
+			"note": "只比较已收录研究中这一种材料的持有门槛。其他条件见对应研究目标，持有量不代表消耗量。",
+			"verified": false,
+			"source": "Android 2.5.9 日英 Item.txt ID 92；Research.txt ID 286；Treasure.txt ID 73、134、783；Survey.txt ID 50，中文暂译；Android 2.5.9 日英 MaterialShop.txt ID 27 → Item.txt ID 92（简中暂译）",
+			"sourceVersion": "2.5.9"
+		},
+		{
+			"id": "item-apk-93",
+			"names": {
+				"zh-Hans": "贤者之药",
+				"ja": "賢者の薬",
+				"en": "Sage's Potion"
+			},
+			"category": "研究材料",
+			"stats": {
+				"minimum": "守护之源：至少持有22份",
+				"treasure": "野草袋、木箱",
+				"survey": "寻找药品（初级）",
+				"materialShop": "素材商店 #28"
+			},
+			"note": "只比较已收录研究中这一种材料的持有门槛。其他条件见对应研究目标，持有量不代表消耗量。",
+			"verified": false,
+			"source": "Android 2.5.9 日英 Item.txt ID 93；Research.txt ID 287；Treasure.txt ID 85、135、780；Survey.txt ID 47，中文暂译；Android 2.5.9 日英 MaterialShop.txt ID 28 → Item.txt ID 93（简中暂译）",
+			"sourceVersion": "2.5.9"
+		},
+		{
+			"id": "item-apk-94",
+			"names": {
+				"zh-Hans": "能量饮料",
+				"ja": "ｴﾅｼﾞｰﾄﾞﾘﾝｸ",
+				"en": "Energy Drink"
+			},
+			"category": "研究材料",
+			"stats": {
+				"minimum": "速度之源：至少持有21份",
+				"treasure": "野草袋、木箱",
+				"survey": "寻找药品（中级）",
+				"materialShop": "素材商店 #29"
+			},
+			"note": "只比较已收录研究中这一种材料的持有门槛。其他条件见对应研究目标，持有量不代表消耗量。",
+			"verified": false,
+			"source": "Android 2.5.9 日英 Item.txt ID 94；Research.txt ID 288；Treasure.txt ID 86、136、781；Survey.txt ID 48，中文暂译；Android 2.5.9 日英 MaterialShop.txt ID 29 → Item.txt ID 94（简中暂译）",
+			"sourceVersion": "2.5.9"
+		},
+		{
+			"id": "item-apk-95",
+			"names": {
+				"zh-Hans": "甜药",
+				"ja": "甘い薬",
+				"en": "Sweet Medicine"
+			},
+			"category": "研究材料",
+			"stats": {
+				"minimum": "幸运之源：至少持有20份",
+				"treasure": "野草袋、木箱",
+				"survey": "寻找药品（上级）",
+				"materialShop": "素材商店 #30"
+			},
+			"note": "只比较已收录研究中这一种材料的持有门槛。其他条件见对应研究目标，持有量不代表消耗量。",
+			"verified": false,
+			"source": "Android 2.5.9 日英 Item.txt ID 95；Research.txt ID 289；Treasure.txt ID 75、137、782；Survey.txt ID 49，中文暂译；Android 2.5.9 日英 MaterialShop.txt ID 30 → Item.txt ID 95（简中暂译）",
+			"sourceVersion": "2.5.9"
+		},
+		{
+			"id": "item-apk-164",
+			"names": {
+				"zh-Hans": "武器样本",
+				"ja": "武器の素",
+				"en": "Weapon Sample"
+			},
+			"category": "研究材料",
+			"stats": {
+				"minimum": "魔力之杖：至少持有3份",
+				"treasure": "黑宝箱",
+				"survey": "寻找装备样本（初级、上级）"
+			},
+			"note": "只比较已收录研究中这一种材料的持有门槛。其他条件见对应研究目标，持有量不代表消耗量。",
+			"verified": false,
+			"source": "Android 2.5.9 日英 Item.txt ID 164；Research.txt ID 0；Treasure.txt ID 388、796、798；Survey.txt ID 63、65，中文暂译"
+		},
+		{
+			"id": "item-apk-165",
+			"names": {
+				"zh-Hans": "盾牌样本",
+				"ja": "盾の素",
+				"en": "Shield Sample"
+			},
+			"category": "研究材料",
+			"stats": {
+				"minimum": "噩梦盾：至少持有4份",
+				"treasure": "黑宝箱",
+				"survey": "寻找装备样本（中级、上级）"
+			},
+			"note": "只比较已收录研究中这一种材料的持有门槛。其他条件见对应研究目标，持有量不代表消耗量。",
+			"verified": false,
+			"source": "Android 2.5.9 日英 Item.txt ID 165；Research.txt ID 97；Treasure.txt ID 389、797、798；Survey.txt ID 64、65，中文暂译"
+		},
+		{
+			"id": "item-apk-166",
+			"names": {
+				"zh-Hans": "铠甲样本",
+				"ja": "鎧の素",
+				"en": "Armor Sample"
+			},
+			"category": "研究材料",
+			"stats": {
+				"minimum": "毛皮大衣：至少持有6份",
+				"treasure": "黑宝箱",
+				"survey": "寻找装备样本（上级）"
+			},
+			"note": "只比较已收录研究中这一种材料的持有门槛。其他条件见对应研究目标，持有量不代表消耗量。",
+			"verified": false,
+			"source": "Android 2.5.9 日英 Item.txt ID 166；Research.txt ID 109；Treasure.txt ID 390、798；Survey.txt ID 65，中文暂译"
+		},
+		{
+			"id": "item-apk-167",
+			"names": {
+				"zh-Hans": "头盔样本",
+				"ja": "ﾍﾙﾒｯﾄの素",
+				"en": "Helmet Sample"
+			},
+			"category": "研究材料",
+			"stats": {
+				"minimum": "魔法师帽：至少持有8份",
+				"treasure": "黑宝箱",
+				"survey": "寻找装备样本（初级）"
+			},
+			"note": "只比较已收录研究中这一种材料的持有门槛。其他条件见对应研究目标，持有量不代表消耗量。",
+			"verified": false,
+			"source": "Android 2.5.9 日英 Item.txt ID 167；Research.txt ID 125；Treasure.txt ID 391、796；Survey.txt ID 63，中文暂译"
+		},
+		{
+			"id": "item-apk-168",
+			"names": {
+				"zh-Hans": "饰品样本",
+				"ja": "ｱｸｾｻﾘの素",
+				"en": "Accessory Sample"
+			},
+			"category": "研究材料",
+			"stats": {
+				"minimum": "护身符：至少持有5份",
+				"treasure": "黑宝箱",
+				"survey": "寻找装备样本（中级）",
+				"materialShop": "素材商店 #7"
+			},
+			"note": "只比较已收录研究中这一种材料的持有门槛。其他条件见对应研究目标，持有量不代表消耗量。",
+			"verified": false,
+			"source": "Android 2.5.9 日英 Item.txt ID 168；Research.txt ID 143；Treasure.txt ID 392、797；Survey.txt ID 64，中文暂译；Android 2.5.9 日英 MaterialShop.txt ID 7 → Item.txt ID 168（简中暂译）",
+			"sourceVersion": "2.5.9"
+		},
+		{
+			"id": "item-apk-169",
+			"names": {
+				"zh-Hans": "贤者之书",
+				"ja": "賢者の書",
+				"en": "Sage's Tome"
+			},
+			"category": "研究材料",
+			"stats": {
+				"minimum": "魔力之杖：至少持有3份",
+				"treasure": "黑宝箱",
+				"survey": "寻找装备样本（初级）",
+				"materialShop": "素材商店 #8"
+			},
+			"note": "只比较已收录研究中这一种材料的持有门槛。其他条件见对应研究目标，持有量不代表消耗量。",
+			"verified": false,
+			"source": "Android 2.5.9 日英 Item.txt ID 169；Research.txt ID 0；Treasure.txt ID 393、796；Survey.txt ID 63，中文暂译；Android 2.5.9 日英 MaterialShop.txt ID 8 → Item.txt ID 169（简中暂译）",
+			"sourceVersion": "2.5.9"
+		},
+		{
+			"id": "item-apk-170",
+			"names": {
+				"zh-Hans": "知识卷轴",
+				"ja": "知の巻物",
+				"en": "Scroll of Knowledge"
+			},
+			"category": "研究材料",
+			"stats": {
+				"minimum": "回复药：至少持有1份",
+				"treasure": "黑宝箱",
+				"survey": "寻找装备样本（中级）",
+				"materialShop": "素材商店 #9"
+			},
+			"note": "只比较已收录研究中这一种材料的持有门槛。其他条件见对应研究目标，持有量不代表消耗量。",
+			"verified": false,
+			"source": "Android 2.5.9 日英 Item.txt ID 170；Research.txt ID 279；Treasure.txt ID 394、797；Survey.txt ID 64，中文暂译；Android 2.5.9 日英 MaterialShop.txt ID 9 → Item.txt ID 170（简中暂译）",
+			"sourceVersion": "2.5.9"
+		},
+		{
+			"id": "item-apk-71",
+			"names": {
+				"zh-Hans": "农田果实",
+				"ja": "畑の実",
+				"en": "Farm Produce"
+			},
+			"category": "生产用道具",
+			"stats": {
+				"effect": "农田定期产出野草所需的道具。",
+				"materialShop": "素材商店 #0"
+			},
+			"source": "Android 2.5.9 日英 Item.txt ID 71；日文 Talk.txt ID 210（简中暂译）；Android 2.5.9 日英 MaterialShop.txt ID 0 → Item.txt ID 71（简中暂译）",
+			"sourceVersion": "2.5.9",
+			"verified": false
+		},
+		{
+			"id": "item-apk-72",
+			"names": {
+				"zh-Hans": "树果",
+				"ja": "木の実",
+				"en": "Nuts"
+			},
+			"category": "生产用道具",
+			"stats": {
+				"effect": "造林场定期产出木材所需的道具。",
+				"materialShop": "素材商店 #1"
+			},
+			"source": "Android 2.5.9 日英 Item.txt ID 72；日文 Talk.txt ID 211（简中暂译）；Android 2.5.9 日英 MaterialShop.txt ID 1 → Item.txt ID 72（简中暂译）",
+			"sourceVersion": "2.5.9",
+			"verified": false
+		},
+		{
+			"id": "item-apk-75",
+			"names": {
+				"zh-Hans": "结实的木板",
+				"ja": "丈夫な板",
+				"en": "Sturdy Board"
+			},
+			"category": "工具",
+			"stats": {
+				"survey": "寻找工具（初级）",
+				"treasure": "建材袋、木箱",
+				"materialShop": "素材商店 #10"
+			},
+			"source": "Android 2.5.9 日英 Item.txt ID 75；Survey.txt ID 59 → Treasure.txt ID 792；Treasure.txt ID 0（建具材の袋 / Tool Box）、ID 15（木箱 / Wooden Box）（简中暂译）；Android 2.5.9 日英 MaterialShop.txt ID 10 → Item.txt ID 75（简中暂译）",
+			"sourceVersion": "2.5.9",
+			"verified": false
+		},
+		{
+			"id": "item-apk-76",
+			"names": {
+				"zh-Hans": "大钉子",
+				"ja": "大きいクギ",
+				"en": "Large Nail"
+			},
+			"category": "工具",
+			"stats": {
+				"survey": "寻找工具（中级）",
+				"treasure": "建材袋、木箱",
+				"materialShop": "素材商店 #11"
+			},
+			"source": "Android 2.5.9 日英 Item.txt ID 76；Survey.txt ID 60 → Treasure.txt ID 793；Treasure.txt ID 0（建具材の袋 / Tool Box）、ID 15（木箱 / Wooden Box）（简中暂译）；Android 2.5.9 日英 MaterialShop.txt ID 11 → Item.txt ID 76（简中暂译）",
+			"sourceVersion": "2.5.9",
+			"verified": false
+		},
+		{
+			"id": "item-apk-77",
+			"names": {
+				"zh-Hans": "结实的绳子",
+				"ja": "固めのロープ",
+				"en": "Strong Rope"
+			},
+			"category": "工具",
+			"stats": {
+				"survey": "寻找工具（上级）",
+				"treasure": "野草袋",
+				"materialShop": "素材商店 #12"
+			},
+			"source": "Android 2.5.9 日英 Item.txt ID 77；Survey.txt ID 61 → Treasure.txt ID 794；Treasure.txt ID 5（野草の袋 / Sack of Grass）（简中暂译）；Android 2.5.9 日英 MaterialShop.txt ID 12 → Item.txt ID 77（简中暂译）",
+			"sourceVersion": "2.5.9",
+			"verified": false
+		},
+		{
+			"id": "item-apk-78",
+			"names": {
+				"zh-Hans": "优质砖块",
+				"ja": "上質レンガ",
+				"en": "High Grade Brick"
+			},
+			"category": "工具",
+			"stats": {
+				"survey": "寻找工具（超上级）",
+				"treasure": "建材袋",
+				"materialShop": "素材商店 #13"
+			},
+			"source": "Android 2.5.9 日英 Item.txt ID 78；Survey.txt ID 62 → Treasure.txt ID 795；Treasure.txt ID 49（建具材の袋 / Tool Box）（简中暂译）；Android 2.5.9 日英 MaterialShop.txt ID 13 → Item.txt ID 78（简中暂译）",
+			"sourceVersion": "2.5.9",
+			"verified": false
+		},
+		{
+			"id": "item-apk-79",
+			"names": {
+				"zh-Hans": "铁矿石",
+				"ja": "鉄鉱石",
+				"en": "Iron Ore"
+			},
+			"category": "工具",
+			"stats": {
+				"survey": "寻找工具（初级）",
+				"treasure": "建材袋、木箱",
+				"materialShop": "素材商店 #14"
+			},
+			"source": "Android 2.5.9 日英 Item.txt ID 79；Survey.txt ID 59 → Treasure.txt ID 792；Treasure.txt ID 50（建具材の袋 / Tool Box）、ID 116（木箱 / Wooden Box）（简中暂译）；Android 2.5.9 日英 MaterialShop.txt ID 14 → Item.txt ID 79（简中暂译）",
+			"sourceVersion": "2.5.9",
+			"verified": false
+		},
+		{
+			"id": "item-apk-80",
+			"names": {
+				"zh-Hans": "铜",
+				"ja": "銅",
+				"en": "Bronze"
+			},
+			"category": "工具",
+			"stats": {
+				"survey": "寻找工具（中级）",
+				"treasure": "建材袋、木箱",
+				"materialShop": "素材商店 #15"
+			},
+			"source": "Android 2.5.9 日英 Item.txt ID 80；Survey.txt ID 60 → Treasure.txt ID 793；Treasure.txt ID 61（建具材の袋 / Tool Box）、ID 114（木箱 / Wooden Box）（简中暂译）；Android 2.5.9 日英 MaterialShop.txt ID 15 → Item.txt ID 80（简中暂译）",
+			"sourceVersion": "2.5.9",
+			"verified": false
+		},
+		{
+			"id": "item-apk-81",
+			"names": {
+				"zh-Hans": "金块",
+				"ja": "金塊",
+				"en": "Gold Nugget"
+			},
+			"category": "工具",
+			"stats": {
+				"survey": "寻找工具（上级）",
+				"treasure": "建材袋",
+				"materialShop": "素材商店 #16"
+			},
+			"source": "Android 2.5.9 日英 Item.txt ID 81；Survey.txt ID 61 → Treasure.txt ID 794；Treasure.txt ID 53（建具材の袋 / Tool Box）（简中暂译）；Android 2.5.9 日英 MaterialShop.txt ID 16 → Item.txt ID 81（简中暂译）",
+			"sourceVersion": "2.5.9",
+			"verified": false
+		},
+		{
+			"id": "item-apk-82",
+			"names": {
+				"zh-Hans": "丝绸",
+				"ja": "ｼﾙｸの布",
+				"en": "Silk Cloth"
+			},
+			"category": "工具",
+			"stats": {
+				"survey": "寻找工具（超上级）",
+				"treasure": "木箱、建材袋",
+				"materialShop": "素材商店 #17"
+			},
+			"source": "Android 2.5.9 日英 Item.txt ID 82；Survey.txt ID 62 → Treasure.txt ID 795；Treasure.txt ID 55（木箱 / Wooden Box）、ID 100（建具材の袋 / Tool Box）（简中暂译）；Android 2.5.9 日英 MaterialShop.txt ID 17 → Item.txt ID 82（简中暂译）",
+			"sourceVersion": "2.5.9",
+			"verified": false
+		},
+		{
+			"id": "item-apk-83",
+			"names": {
+				"zh-Hans": "结实的布",
+				"ja": "丈夫な布",
+				"en": "Strong Cloth"
+			},
+			"category": "工具",
+			"stats": {
+				"survey": "寻找工具（初级、上级）",
+				"treasure": "木箱、建材袋",
+				"materialShop": "素材商店 #18"
+			},
+			"source": "Android 2.5.9 日英 Item.txt ID 83；Survey.txt ID 59、61 → Treasure.txt ID 792、794；Treasure.txt ID 55（木箱 / Wooden Box）、ID 100（建具材の袋 / Tool Box）（简中暂译）；Android 2.5.9 日英 MaterialShop.txt ID 18 → Item.txt ID 83（简中暂译）",
+			"sourceVersion": "2.5.9",
+			"verified": false
+		},
+		{
+			"id": "item-apk-84",
+			"names": {
+				"zh-Hans": "漂亮的布",
+				"ja": "ｷﾚｲな布",
+				"en": "Pretty Cloth"
+			},
+			"category": "工具",
+			"stats": {
+				"survey": "寻找工具（中级、超上级）",
+				"treasure": "木箱、建材袋",
+				"materialShop": "素材商店 #19"
+			},
+			"source": "Android 2.5.9 日英 Item.txt ID 84；Survey.txt ID 60、62 → Treasure.txt ID 793、795；Treasure.txt ID 57（木箱 / Wooden Box）、ID 102（建具材の袋 / Tool Box）（简中暂译）；Android 2.5.9 日英 MaterialShop.txt ID 19 → Item.txt ID 84（简中暂译）",
+			"sourceVersion": "2.5.9",
+			"verified": false
+		},
+		{
+			"id": "item-apk-96",
+			"names": {
+				"zh-Hans": "香甜蘑菇",
+				"ja": "甘美なｷﾉｺ",
+				"en": "Sweet Mushroom"
+			},
+			"category": "蔬菜",
+			"stats": {
+				"survey": "寻找蔬菜（初级）",
+				"treasure": "蔬菜袋",
+				"materialShop": "素材商店 #31"
+			},
+			"source": "Android 2.5.9 日英 Item.txt ID 96；Survey.txt ID 51 → Treasure.txt ID 784；Treasure.txt ID 8（お野菜の袋 / Vegetable Pouch）（简中暂译）；Android 2.5.9 日英 MaterialShop.txt ID 31 → Item.txt ID 96（简中暂译）",
+			"sourceVersion": "2.5.9",
+			"verified": false
+		},
+		{
+			"id": "item-apk-97",
+			"names": {
+				"zh-Hans": "营养蘑菇",
+				"ja": "栄養ｷﾉｺ",
+				"en": "Healthy Mushroom"
+			},
+			"category": "蔬菜",
+			"stats": {
+				"survey": "寻找蔬菜（中级）",
+				"treasure": "蔬菜袋",
+				"materialShop": "素材商店 #32"
+			},
+			"source": "Android 2.5.9 日英 Item.txt ID 97；Survey.txt ID 52 → Treasure.txt ID 785；Treasure.txt ID 8（お野菜の袋 / Vegetable Pouch）（简中暂译）；Android 2.5.9 日英 MaterialShop.txt ID 32 → Item.txt ID 97（简中暂译）",
+			"sourceVersion": "2.5.9",
+			"verified": false
+		},
+		{
+			"id": "item-apk-98",
+			"names": {
+				"zh-Hans": "新鲜豆子",
+				"ja": "新鮮な豆",
+				"en": "Fresh Beans"
+			},
+			"category": "蔬菜",
+			"stats": {
+				"survey": "寻找蔬菜（上级）",
+				"treasure": "蔬菜袋",
+				"materialShop": "素材商店 #33"
+			},
+			"source": "Android 2.5.9 日英 Item.txt ID 98；Survey.txt ID 53 → Treasure.txt ID 786；Treasure.txt ID 90（お野菜の袋 / Vegetable Pouch）（简中暂译）；Android 2.5.9 日英 MaterialShop.txt ID 33 → Item.txt ID 98（简中暂译）",
+			"sourceVersion": "2.5.9",
+			"verified": false
+		},
+		{
+			"id": "item-apk-99",
+			"names": {
+				"zh-Hans": "土豆",
+				"ja": "ジャガイモ",
+				"en": "Potato"
+			},
+			"category": "蔬菜",
+			"stats": {
+				"survey": "寻找蔬菜（超上级）",
+				"treasure": "蔬菜袋",
+				"materialShop": "素材商店 #34"
+			},
+			"source": "Android 2.5.9 日英 Item.txt ID 99；Survey.txt ID 54 → Treasure.txt ID 787；Treasure.txt ID 9（お野菜の袋 / Vegetable Pouch）（简中暂译）；Android 2.5.9 日英 MaterialShop.txt ID 34 → Item.txt ID 99（简中暂译）",
+			"sourceVersion": "2.5.9",
+			"verified": false
+		},
+		{
+			"id": "item-apk-100",
+			"names": {
+				"zh-Hans": "白萝卜",
+				"ja": "ダイコン",
+				"en": "Radish"
+			},
+			"category": "蔬菜",
+			"stats": {
+				"survey": "寻找蔬菜（初级）",
+				"treasure": "蔬菜袋",
+				"materialShop": "素材商店 #35"
+			},
+			"source": "Android 2.5.9 日英 Item.txt ID 100；Survey.txt ID 51 → Treasure.txt ID 784；Treasure.txt ID 9（お野菜の袋 / Vegetable Pouch）（简中暂译）；Android 2.5.9 日英 MaterialShop.txt ID 35 → Item.txt ID 100（简中暂译）",
+			"sourceVersion": "2.5.9",
+			"verified": false
+		},
+		{
+			"id": "item-apk-101",
+			"names": {
+				"zh-Hans": "胡萝卜",
+				"ja": "ニンジン",
+				"en": "Carrot"
+			},
+			"category": "蔬菜",
+			"stats": {
+				"survey": "寻找蔬菜（中级）",
+				"treasure": "蔬菜袋",
+				"materialShop": "素材商店 #36"
+			},
+			"source": "Android 2.5.9 日英 Item.txt ID 101；Survey.txt ID 52 → Treasure.txt ID 785；Treasure.txt ID 10（お野菜の袋 / Vegetable Pouch）（简中暂译）；Android 2.5.9 日英 MaterialShop.txt ID 36 → Item.txt ID 101（简中暂译）",
+			"sourceVersion": "2.5.9",
+			"verified": false
+		},
+		{
+			"id": "item-apk-102",
+			"names": {
+				"zh-Hans": "洋葱",
+				"ja": "タマネギ",
+				"en": "Onion"
+			},
+			"category": "蔬菜",
+			"stats": {
+				"survey": "寻找蔬菜（上级）",
+				"treasure": "蔬菜袋",
+				"materialShop": "素材商店 #37"
+			},
+			"source": "Android 2.5.9 日英 Item.txt ID 102；Survey.txt ID 53 → Treasure.txt ID 786；Treasure.txt ID 10（お野菜の袋 / Vegetable Pouch）（简中暂译）；Android 2.5.9 日英 MaterialShop.txt ID 37 → Item.txt ID 102（简中暂译）",
+			"sourceVersion": "2.5.9",
+			"verified": false
+		},
+		{
+			"id": "item-apk-103",
+			"names": {
+				"zh-Hans": "卷心菜",
+				"ja": "キャベツ",
+				"en": "Cabbage"
+			},
+			"category": "蔬菜",
+			"stats": {
+				"survey": "寻找蔬菜（超上级）",
+				"treasure": "蔬菜袋",
+				"materialShop": "素材商店 #38"
+			},
+			"source": "Android 2.5.9 日英 Item.txt ID 103；Survey.txt ID 54 → Treasure.txt ID 787；Treasure.txt ID 26（お野菜の袋 / Vegetable Pouch）（简中暂译）；Android 2.5.9 日英 MaterialShop.txt ID 38 → Item.txt ID 103（简中暂译）",
+			"sourceVersion": "2.5.9",
+			"verified": false
+		},
+		{
+			"id": "item-apk-104",
+			"names": {
+				"zh-Hans": "番茄",
+				"ja": "トマト",
+				"en": "Tomato"
+			},
+			"category": "蔬菜",
+			"stats": {
+				"survey": "寻找蔬菜（初级）",
+				"treasure": "蔬菜袋",
+				"materialShop": "素材商店 #39"
+			},
+			"source": "Android 2.5.9 日英 Item.txt ID 104；Survey.txt ID 51 → Treasure.txt ID 784；Treasure.txt ID 26（お野菜の袋 / Vegetable Pouch）（简中暂译）；Android 2.5.9 日英 MaterialShop.txt ID 39 → Item.txt ID 104（简中暂译）",
+			"sourceVersion": "2.5.9",
+			"verified": false
+		},
+		{
+			"id": "item-apk-105",
+			"names": {
+				"zh-Hans": "玉米",
+				"ja": "ﾄｳﾓﾛｺｼ",
+				"en": "Sweetcorn"
+			},
+			"category": "蔬菜",
+			"stats": {
+				"survey": "寻找蔬菜（中级）",
+				"treasure": "蔬菜袋",
+				"materialShop": "素材商店 #40"
+			},
+			"source": "Android 2.5.9 日英 Item.txt ID 105；Survey.txt ID 52 → Treasure.txt ID 785；Treasure.txt ID 27（お野菜の袋 / Vegetable Pouch）（简中暂译）；Android 2.5.9 日英 MaterialShop.txt ID 40 → Item.txt ID 105（简中暂译）",
+			"sourceVersion": "2.5.9",
+			"verified": false
+		},
+		{
+			"id": "item-apk-106",
+			"names": {
+				"zh-Hans": "大蒜",
+				"ja": "ニンニク",
+				"en": "Garlic"
+			},
+			"category": "蔬菜",
+			"stats": {
+				"survey": "寻找蔬菜（上级）",
+				"treasure": "蔬菜袋",
+				"materialShop": "素材商店 #41"
+			},
+			"source": "Android 2.5.9 日英 Item.txt ID 106；Survey.txt ID 53 → Treasure.txt ID 786；Treasure.txt ID 27（お野菜の袋 / Vegetable Pouch）（简中暂译）；Android 2.5.9 日英 MaterialShop.txt ID 41 → Item.txt ID 106（简中暂译）",
+			"sourceVersion": "2.5.9",
+			"verified": false
+		},
+		{
+			"id": "item-apk-107",
+			"names": {
+				"zh-Hans": "沙拉",
+				"ja": "サラダ",
+				"en": "Salad"
+			},
+			"category": "蔬菜",
+			"stats": {
+				"survey": "寻找蔬菜（超上级）",
+				"materialShop": "素材商店 #42"
+			},
+			"source": "Android 2.5.9 日英 Item.txt ID 107；Survey.txt ID 54 → Treasure.txt ID 787（简中暂译）；Android 2.5.9 日英 MaterialShop.txt ID 42 → Item.txt ID 107（简中暂译）",
+			"sourceVersion": "2.5.9",
+			"verified": false
+		},
+		{
+			"id": "item-apk-108",
+			"names": {
+				"zh-Hans": "浆果",
+				"ja": "ベリー",
+				"en": "Berry"
+			},
+			"category": "水果",
+			"stats": {
+				"survey": "寻找水果（初级、上级）",
+				"treasure": "水果袋",
+				"materialShop": "素材商店 #43"
+			},
+			"source": "Android 2.5.9 日英 Item.txt ID 108；Survey.txt ID 43、45 → Treasure.txt ID 776、778；Treasure.txt ID 20（果物の袋 / Fruit Pouch）（简中暂译）；Android 2.5.9 日英 MaterialShop.txt ID 43 → Item.txt ID 108（简中暂译）",
+			"sourceVersion": "2.5.9",
+			"verified": false
+		},
+		{
+			"id": "item-apk-109",
+			"names": {
+				"zh-Hans": "橙子",
+				"ja": "オレンジ",
+				"en": "Orange"
+			},
+			"category": "水果",
+			"stats": {
+				"survey": "寻找水果（中级、超上级）",
+				"treasure": "水果袋",
+				"materialShop": "素材商店 #44"
+			},
+			"source": "Android 2.5.9 日英 Item.txt ID 109；Survey.txt ID 44、46 → Treasure.txt ID 777、779；Treasure.txt ID 20（果物の袋 / Fruit Pouch）（简中暂译）；Android 2.5.9 日英 MaterialShop.txt ID 44 → Item.txt ID 109（简中暂译）",
+			"sourceVersion": "2.5.9",
+			"verified": false
+		},
+		{
+			"id": "item-apk-110",
+			"names": {
+				"zh-Hans": "苹果",
+				"ja": "リンゴ",
+				"en": "Apple"
+			},
+			"category": "水果",
+			"stats": {
+				"survey": "寻找水果（初级）",
+				"treasure": "水果袋",
+				"materialShop": "素材商店 #45"
+			},
+			"source": "Android 2.5.9 日英 Item.txt ID 110；Survey.txt ID 43 → Treasure.txt ID 776；Treasure.txt ID 21（果物の袋 / Fruit Pouch）（简中暂译）；Android 2.5.9 日英 MaterialShop.txt ID 45 → Item.txt ID 110（简中暂译）",
+			"sourceVersion": "2.5.9",
+			"verified": false
+		},
+		{
+			"id": "item-apk-111",
+			"names": {
+				"zh-Hans": "香蕉",
+				"ja": "バナナ",
+				"en": "Banana"
+			},
+			"category": "水果",
+			"stats": {
+				"survey": "寻找水果（中级）",
+				"treasure": "水果袋",
+				"materialShop": "素材商店 #46"
+			},
+			"source": "Android 2.5.9 日英 Item.txt ID 111；Survey.txt ID 44 → Treasure.txt ID 777；Treasure.txt ID 21（果物の袋 / Fruit Pouch）（简中暂译）；Android 2.5.9 日英 MaterialShop.txt ID 46 → Item.txt ID 111（简中暂译）",
+			"sourceVersion": "2.5.9",
+			"verified": false
+		},
+		{
+			"id": "item-apk-112",
+			"names": {
+				"zh-Hans": "洋梨",
+				"ja": "洋ナシ",
+				"en": "Pear"
+			},
+			"category": "水果",
+			"stats": {
+				"survey": "寻找水果（上级）",
+				"treasure": "水果袋",
+				"materialShop": "素材商店 #47"
+			},
+			"source": "Android 2.5.9 日英 Item.txt ID 112；Survey.txt ID 45 → Treasure.txt ID 778；Treasure.txt ID 22（果物の袋 / Fruit Pouch）（简中暂译）；Android 2.5.9 日英 MaterialShop.txt ID 47 → Item.txt ID 112（简中暂译）",
+			"sourceVersion": "2.5.9",
+			"verified": false
+		},
+		{
+			"id": "item-apk-113",
+			"names": {
+				"zh-Hans": "草莓",
+				"ja": "イチゴ",
+				"en": "Strawberry"
+			},
+			"category": "水果",
+			"stats": {
+				"survey": "寻找水果（超上级）",
+				"treasure": "水果袋",
+				"materialShop": "素材商店 #48"
+			},
+			"source": "Android 2.5.9 日英 Item.txt ID 113；Survey.txt ID 46 → Treasure.txt ID 779；Treasure.txt ID 22（果物の袋 / Fruit Pouch）（简中暂译）；Android 2.5.9 日英 MaterialShop.txt ID 48 → Item.txt ID 113（简中暂译）",
+			"sourceVersion": "2.5.9",
+			"verified": false
+		},
+		{
+			"id": "item-apk-114",
+			"names": {
+				"zh-Hans": "葡萄",
+				"ja": "ブドウ",
+				"en": "Grapes"
+			},
+			"category": "水果",
+			"stats": {
+				"survey": "寻找水果（初级）",
+				"treasure": "水果袋",
+				"materialShop": "素材商店 #49"
+			},
+			"source": "Android 2.5.9 日英 Item.txt ID 114；Survey.txt ID 43 → Treasure.txt ID 776；Treasure.txt ID 23（果物の袋 / Fruit Pouch）（简中暂译）；Android 2.5.9 日英 MaterialShop.txt ID 49 → Item.txt ID 114（简中暂译）",
+			"sourceVersion": "2.5.9",
+			"verified": false
+		},
+		{
+			"id": "item-apk-115",
+			"names": {
+				"zh-Hans": "甜瓜",
+				"ja": "メロン",
+				"en": "Melon"
+			},
+			"category": "水果",
+			"stats": {
+				"survey": "寻找水果（中级）",
+				"treasure": "水果袋",
+				"materialShop": "素材商店 #50"
+			},
+			"source": "Android 2.5.9 日英 Item.txt ID 115；Survey.txt ID 44 → Treasure.txt ID 777；Treasure.txt ID 23（果物の袋 / Fruit Pouch）（简中暂译）；Android 2.5.9 日英 MaterialShop.txt ID 50 → Item.txt ID 115（简中暂译）",
+			"sourceVersion": "2.5.9",
+			"verified": false
+		},
+		{
+			"id": "item-apk-116",
+			"names": {
+				"zh-Hans": "菠萝",
+				"ja": "ﾊﾟｲﾅｯﾌﾟﾙ",
+				"en": "Pineapple"
+			},
+			"category": "水果",
+			"stats": {
+				"survey": "寻找水果（上级）",
+				"treasure": "水果袋",
+				"materialShop": "素材商店 #51"
+			},
+			"source": "Android 2.5.9 日英 Item.txt ID 116；Survey.txt ID 45 → Treasure.txt ID 778；Treasure.txt ID 66（果物の袋 / Fruit Pouch）（简中暂译）；Android 2.5.9 日英 MaterialShop.txt ID 51 → Item.txt ID 116（简中暂译）",
+			"sourceVersion": "2.5.9",
+			"verified": false
+		},
+		{
+			"id": "item-apk-117",
+			"names": {
+				"zh-Hans": "水果篮",
+				"ja": "ﾌﾙｰﾂﾊﾞｽｹｯﾄ",
+				"en": "Fruit Basket"
+			},
+			"category": "水果",
+			"stats": {
+				"survey": "寻找水果（超上级）",
+				"materialShop": "素材商店 #52"
+			},
+			"source": "Android 2.5.9 日英 Item.txt ID 117；Survey.txt ID 46 → Treasure.txt ID 779（简中暂译）；Android 2.5.9 日英 MaterialShop.txt ID 52 → Item.txt ID 117（简中暂译）",
+			"sourceVersion": "2.5.9",
+			"verified": false
+		},
+		{
+			"id": "item-apk-118",
+			"names": {
+				"zh-Hans": "海螺",
+				"ja": "さざえ",
+				"en": "Sea Snail"
+			},
+			"category": "海鲜",
+			"stats": {
+				"survey": "寻找海鲜（初级、上级）",
+				"treasure": "海产袋",
+				"materialShop": "素材商店 #53"
+			},
+			"source": "Android 2.5.9 日英 Item.txt ID 118；Survey.txt ID 55、57 → Treasure.txt ID 788、790；Treasure.txt ID 92（海産の袋 / Seafood Pouch）（简中暂译）；Android 2.5.9 日英 MaterialShop.txt ID 53 → Item.txt ID 118（简中暂译）",
+			"sourceVersion": "2.5.9",
+			"verified": false
+		},
+		{
+			"id": "item-apk-119",
+			"names": {
+				"zh-Hans": "文蛤",
+				"ja": "はまぐり",
+				"en": "Clam"
+			},
+			"category": "海鲜",
+			"stats": {
+				"survey": "寻找海鲜（中级、超上级）",
+				"treasure": "海产袋",
+				"materialShop": "素材商店 #54"
+			},
+			"source": "Android 2.5.9 日英 Item.txt ID 119；Survey.txt ID 56、58 → Treasure.txt ID 789、791；Treasure.txt ID 92（海産の袋 / Seafood Pouch）（简中暂译）；Android 2.5.9 日英 MaterialShop.txt ID 54 → Item.txt ID 119（简中暂译）",
+			"sourceVersion": "2.5.9",
+			"verified": false
+		},
+		{
+			"id": "item-apk-120",
+			"names": {
+				"zh-Hans": "竹荚鱼",
+				"ja": "アジ",
+				"en": "Mackerel"
+			},
+			"category": "海鲜",
+			"stats": {
+				"survey": "寻找海鲜（上级）",
+				"treasure": "海产袋",
+				"materialShop": "素材商店 #55"
+			},
+			"source": "Android 2.5.9 日英 Item.txt ID 120；Survey.txt ID 57 → Treasure.txt ID 790；Treasure.txt ID 92（海産の袋 / Seafood Pouch）（简中暂译）；Android 2.5.9 日英 MaterialShop.txt ID 55 → Item.txt ID 120（简中暂译）",
+			"sourceVersion": "2.5.9",
+			"verified": false,
+			"note": "简中暂译依日文名，英文表的鱼名不同。"
+		},
+		{
+			"id": "item-apk-121",
+			"names": {
+				"zh-Hans": "鲣鱼",
+				"ja": "カツオ",
+				"en": "Tuna"
+			},
+			"category": "海鲜",
+			"stats": {
+				"survey": "寻找海鲜（超上级）",
+				"treasure": "海产袋",
+				"materialShop": "素材商店 #56"
+			},
+			"source": "Android 2.5.9 日英 Item.txt ID 121；Survey.txt ID 58 → Treasure.txt ID 791；Treasure.txt ID 147（海産の袋 / Seafood Pouch）（简中暂译）；Android 2.5.9 日英 MaterialShop.txt ID 56 → Item.txt ID 121（简中暂译）",
+			"sourceVersion": "2.5.9",
+			"verified": false,
+			"note": "简中暂译依日文名，英文表的鱼名不同。"
+		},
+		{
+			"id": "item-apk-122",
+			"names": {
+				"zh-Hans": "鲷鱼",
+				"ja": "タイ",
+				"en": "Sea Bream"
+			},
+			"category": "海鲜",
+			"stats": {
+				"survey": "寻找海鲜（初级）",
+				"treasure": "海产袋",
+				"materialShop": "素材商店 #57"
+			},
+			"source": "Android 2.5.9 日英 Item.txt ID 122；Survey.txt ID 55 → Treasure.txt ID 788；Treasure.txt ID 147（海産の袋 / Seafood Pouch）（简中暂译）；Android 2.5.9 日英 MaterialShop.txt ID 57 → Item.txt ID 122（简中暂译）",
+			"sourceVersion": "2.5.9",
+			"verified": false
+		},
+		{
+			"id": "item-apk-123",
+			"names": {
+				"zh-Hans": "海胆",
+				"ja": "ウニ",
+				"en": "Sea Urchin"
+			},
+			"category": "海鲜",
+			"stats": {
+				"survey": "寻找海鲜（中级）",
+				"treasure": "海产袋",
+				"materialShop": "素材商店 #58"
+			},
+			"source": "Android 2.5.9 日英 Item.txt ID 123；Survey.txt ID 56 → Treasure.txt ID 789；Treasure.txt ID 147（海産の袋 / Seafood Pouch）（简中暂译）；Android 2.5.9 日英 MaterialShop.txt ID 58 → Item.txt ID 123（简中暂译）",
+			"sourceVersion": "2.5.9",
+			"verified": false
+		},
+		{
+			"id": "item-apk-124",
+			"names": {
+				"zh-Hans": "虾",
+				"ja": "エビ",
+				"en": "Shrimp"
+			},
+			"category": "海鲜",
+			"stats": {
+				"survey": "寻找海鲜（上级）",
+				"treasure": "海产袋",
+				"materialShop": "素材商店 #59"
+			},
+			"source": "Android 2.5.9 日英 Item.txt ID 124；Survey.txt ID 57 → Treasure.txt ID 790；Treasure.txt ID 150（海産の袋 / Seafood Pouch）（简中暂译）；Android 2.5.9 日英 MaterialShop.txt ID 59 → Item.txt ID 124（简中暂译）",
+			"sourceVersion": "2.5.9",
+			"verified": false
+		},
+		{
+			"id": "item-apk-125",
+			"names": {
+				"zh-Hans": "螃蟹",
+				"ja": "カニ",
+				"en": "Crab"
+			},
+			"category": "海鲜",
+			"stats": {
+				"survey": "寻找海鲜（超上级）",
+				"treasure": "海产袋",
+				"materialShop": "素材商店 #60"
+			},
+			"source": "Android 2.5.9 日英 Item.txt ID 125；Survey.txt ID 58 → Treasure.txt ID 791；Treasure.txt ID 150（海産の袋 / Seafood Pouch）（简中暂译）；Android 2.5.9 日英 MaterialShop.txt ID 60 → Item.txt ID 125（简中暂译）",
+			"sourceVersion": "2.5.9",
+			"verified": false
+		},
+		{
+			"id": "item-apk-126",
+			"names": {
+				"zh-Hans": "鱿鱼",
+				"ja": "イカ",
+				"en": "Squid"
+			},
+			"category": "海鲜",
+			"stats": {
+				"survey": "寻找海鲜（初级）",
+				"treasure": "海产袋",
+				"materialShop": "素材商店 #61"
+			},
+			"source": "Android 2.5.9 日英 Item.txt ID 126；Survey.txt ID 55 → Treasure.txt ID 788；Treasure.txt ID 150（海産の袋 / Seafood Pouch）（简中暂译）；Android 2.5.9 日英 MaterialShop.txt ID 61 → Item.txt ID 126（简中暂译）",
+			"sourceVersion": "2.5.9",
+			"verified": false
+		},
+		{
+			"id": "item-apk-127",
+			"names": {
+				"zh-Hans": "章鱼",
+				"ja": "タコ",
+				"en": "Octopus"
+			},
+			"category": "海鲜",
+			"stats": {
+				"survey": "寻找海鲜（中级）",
+				"treasure": "海产袋",
+				"materialShop": "素材商店 #62"
+			},
+			"source": "Android 2.5.9 日英 Item.txt ID 127；Survey.txt ID 56 → Treasure.txt ID 789；Treasure.txt ID 154（海産の袋 / Seafood Pouch）（简中暂译）；Android 2.5.9 日英 MaterialShop.txt ID 62 → Item.txt ID 127（简中暂译）",
+			"sourceVersion": "2.5.9",
+			"verified": false
+		},
+		{
+			"id": "item-apk-1",
+			"names": {
+				"zh-Hans": "野草",
+				"ja": "草",
+				"en": "Grass"
+			},
+			"category": "城镇资源",
+			"stats": {
+				"supply": "用农田果实在农田定期收获。",
+				"storage": "野草仓库"
+			},
+			"source": "Android 2.5.9 日英 Item.txt ID 1；Hints.txt ID 8；Talk.txt ID 210；Facility.txt ID 33（简中暂译）",
+			"sourceVersion": "2.5.9",
+			"verified": false
+		},
+		{
+			"id": "item-apk-2",
+			"names": {
+				"zh-Hans": "木材",
+				"ja": "木",
+				"en": "Wood"
+			},
+			"category": "城镇资源",
+			"stats": {
+				"supply": "准备树果，在造林场定期收获。",
+				"storage": "木材仓库"
+			},
+			"source": "Android 2.5.9 日英 Item.txt ID 2；Hints.txt ID 9；Talk.txt ID 211；Facility.txt ID 35（简中暂译）",
+			"sourceVersion": "2.5.9",
+			"verified": false
+		},
+		{
+			"id": "item-apk-3",
+			"names": {
+				"zh-Hans": "粮食",
+				"ja": "食糧",
+				"en": "Food"
+			},
+			"category": "城镇资源",
+			"stats": {
+				"supply": "派往结有果实的树附近，或让牧民捉动物经营牧场。",
+				"storage": "粮食仓库"
+			},
+			"source": "Android 2.5.9 日英 Item.txt ID 3；Talk.txt ID 97–98、212；JobGroup.txt ID 12；Facility.txt ID 34（简中暂译）",
+			"sourceVersion": "2.5.9",
+			"verified": false
+		},
+		{
+			"id": "item-apk-4",
+			"names": {
+				"zh-Hans": "矿石",
+				"ja": "鉄",
+				"en": "Ore"
+			},
+			"category": "城镇资源",
+			"stats": {
+				"supply": "派往沙漠或岩石多的地方挖掘。城内可安排会采矿的居民在矿石挖掘场工作。",
+				"storage": "矿石仓库"
+			},
+			"source": "Android 2.5.9 日英 Item.txt ID 4；Hints.txt ID 11；Talk.txt ID 99、213；Skill.txt ID 66；Facility.txt ID 36（简中暂译）",
+			"sourceVersion": "2.5.9",
+			"verified": false
+		},
+		{
+			"id": "item-apk-5",
+			"names": {
+				"zh-Hans": "魔石",
+				"ja": "魔石",
+				"en": "Mystic Ore"
+			},
+			"category": "城镇资源",
+			"stats": {
+				"supply": "派往发红光的岩石附近挖掘。城内可安排会采矿的居民在魔石挖掘场工作。",
+				"storage": "魔石仓库"
+			},
+			"source": "Android 2.5.9 日英 Item.txt ID 5；Hints.txt ID 12；Talk.txt ID 100、214；Skill.txt ID 66；Facility.txt ID 37（简中暂译）",
+			"sourceVersion": "2.5.9",
+			"verified": false
+		},
+		{
+			"id": "item-apk-6",
+			"names": {
+				"zh-Hans": "能量",
+				"ja": "ｴﾅｼﾞｰ",
+				"en": "Energy"
+			},
+			"category": "城镇资源",
+			"stats": {
+				"supply": "能量挖掘场会持续生产，离线时也能积累。急用时可用「能量回复」补满。",
+				"storage": "能量仓库"
+			},
+			"source": "Android 2.5.9 日英 Item.txt ID 6；Hints.txt ID 13；Talk.txt ID 215；Item.txt ID 26；Facility.txt ID 39（简中暂译）",
+			"sourceVersion": "2.5.9",
+			"verified": false
+		},
+		{
+			"id": "item-apk-12",
+			"names": {
+				"zh-Hans": "铜币",
+				"ja": "銅貨",
+				"en": "Copper Coin"
+			},
+			"category": "货币",
+			"stats": {
+				"supply": "主要来自乘船到访的游客在店内消费。宝物中偶尔也有，或在收购所出售多余道具和技能。",
+				"storage": "铜币箱",
+				"trade": "可向商人购买道具，或找兑换商换银币、金币。缺铜币时，可到收购所卖掉多余的道具和技能。"
+			},
+			"source": "Android 2.5.9 日英 Item.txt ID 12；Talk.txt ID 94、254、372；Facility.txt ID 183（简中暂译）；Android 2.5.9 日英 Talk.txt ID 337、338、372；Hints.txt ID 25、37（简中暂译）",
+			"sourceVersion": "2.5.9",
+			"verified": false
+		},
+		{
+			"id": "item-apk-13",
+			"names": {
+				"zh-Hans": "银币",
+				"ja": "銀貨",
+				"en": "Silver Coin"
+			},
+			"category": "货币",
+			"stats": {
+				"supply": "孩子出生后可招待特殊游客，通过展览赚取。也可以用铜币兑换。",
+				"storage": "银币箱"
+			},
+			"source": "Android 2.5.9 日英 Item.txt ID 13；Manual.txt ID 33；Talk.txt ID 338；Facility.txt ID 184（简中暂译）",
+			"sourceVersion": "2.5.9",
+			"verified": false
+		},
+		{
+			"id": "item-apk-14",
+			"names": {
+				"zh-Hans": "金币",
+				"ja": "金貨",
+				"en": "Gold Coin"
+			},
+			"category": "货币",
+			"stats": {
+				"supply": "可找兑换商用铜币换取金币。",
+				"storage": "金币箱",
+				"trade": "英文版设施说明：在金币兑换所用金币换取商品。"
+			},
+			"source": "Android 2.5.9 日英 Item.txt ID 14；Talk.txt ID 96、338；Facility.txt ID 185（简中暂译）；Android 2.5.9 日英 Facility.txt ID 176；MapChip.txt ID 236（简中暂译）",
+			"sourceVersion": "2.5.9",
+			"verified": false
+		},
+		{
+			"id": "egg-0",
+			"names": {
+				"zh-Hans": "白色蛋",
+				"ja": "白色タマゴ",
+				"en": "White Egg"
+			},
+			"category": "魔物蛋",
+			"stats": {
+				"effect": "攻略列出同色魔物 14 种，孵化前可查看「中身予想」。",
+				"monsters": "行走花、梅塔博克、黑闪灵、泥土鱼、叛逆小鸡、咬人菇、团子虫、羊驼骑士、大地龙、铁甲钳、焦蘑菇、哥布山、愤怒野猪、魔像"
+			},
+			"source": "Android 2.5.9 日英 Egg.txt ID 0；Manual.txt ID 16；text.txt 第731–732行；同色名单参考 https://wikiwiki.jp/kairoparknew/kingdom/13（简中暂译）",
+			"sourceVersion": "2.5.9",
+			"verified": false
+		},
+		{
+			"id": "egg-1",
+			"names": {
+				"zh-Hans": "蓝色蛋",
+				"ja": "青色タマゴ",
+				"en": "Blue Egg"
+			},
+			"category": "魔物蛋",
+			"stats": {
+				"effect": "攻略列出同色魔物 16 种，孵化前可查看「中身予想」。",
+				"monsters": "跳跳助、雪人虫、燃烧雪、冰虫、雪箱、小白犬、格瓦斯、冰精灵、卡米克拉、幽魂、冰龙、白蛇、雪龙、惊吓鱼、潮汐鱼、鸡尾魔人"
+			},
+			"source": "Android 2.5.9 日英 Egg.txt ID 1；Manual.txt ID 16；text.txt 第731–732行；同色名单参考 https://wikiwiki.jp/kairoparknew/kingdom/13（简中暂译）",
+			"sourceVersion": "2.5.9",
+			"verified": false
+		},
+		{
+			"id": "egg-2",
+			"names": {
+				"zh-Hans": "绿色蛋",
+				"ja": "緑色タマゴ",
+				"en": "Green Egg"
+			},
+			"category": "魔物蛋",
+			"stats": {
+				"effect": "攻略列出同色魔物 13 种，孵化前可查看「中身予想」。",
+				"monsters": "蓑衣象、小草、曼德拉草、土偶树、西兰花怪、假苹果、逃跑蛋、森之助、尖叫虫、一击蜂、叛逆鸟、人面树、眩晕蝶"
+			},
+			"source": "Android 2.5.9 日英 Egg.txt ID 2；Manual.txt ID 16；text.txt 第731–732行；同色名单参考 https://wikiwiki.jp/kairoparknew/kingdom/13（简中暂译）",
+			"sourceVersion": "2.5.9",
+			"verified": false
+		},
+		{
+			"id": "egg-3",
+			"names": {
+				"zh-Hans": "红色蛋",
+				"ja": "赤色タマゴ",
+				"en": "Red Egg"
+			},
+			"category": "魔物蛋",
+			"stats": {
+				"effect": "攻略列出同色魔物 15 种，孵化前可查看「中身予想」。",
+				"monsters": "小火苗、小火山、宝箱怪、瓦斯助、骷髅船长、火球精、熔岩蝙蝠、六角恐龙、岩浆鱼、灼热魔人、黑烟、火焰之手、火龙、火山卫门、火焰龙"
+			},
+			"source": "Android 2.5.9 日英 Egg.txt ID 3；Manual.txt ID 16；text.txt 第731–732行；同色名单参考 https://wikiwiki.jp/kairoparknew/kingdom/13（简中暂译）",
+			"sourceVersion": "2.5.9",
+			"verified": false
+		},
+		{
+			"id": "egg-4",
+			"names": {
+				"zh-Hans": "紫色蛋",
+				"ja": "紫色タマゴ",
+				"en": "Purple Egg"
+			},
+			"category": "魔物蛋",
+			"stats": {
+				"effect": "攻略列出同色魔物 15 种，孵化前可查看「中身予想」。",
+				"monsters": "沼泽蛙、寄居蟹、半鱼怪、莲花鱼、骷髅少女、大肚杰克逊、小史莱姆、水滴君、小龟、巨型花、大肚蝌蚪、骷髅虫、怪鸟萨萨、奶牛史莱姆、大肚蛙"
+			},
+			"source": "Android 2.5.9 日英 Egg.txt ID 4；Manual.txt ID 16；text.txt 第731–732行；同色名单参考 https://wikiwiki.jp/kairoparknew/kingdom/13（简中暂译）",
+			"sourceVersion": "2.5.9",
+			"verified": false
+		},
+		{
+			"id": "egg-5",
+			"names": {
+				"zh-Hans": "黑色蛋",
+				"ja": "黒色タマゴ",
+				"en": "Black Egg"
+			},
+			"category": "魔物蛋",
+			"stats": {
+				"effect": "攻略列出同色魔物 17 种，孵化前可查看「中身予想」。",
+				"monsters": "瓢虫岩、三胞岩、独角岩、毛毛虫、音速蝙蝠、岩卫门、岩石君、矿石蟹、尖角岩、独眼岩、石拉怪兽、岩魔人、戈利姆、长舌怪Z、椰子魔神、巨岩诺夫、龙五郎"
+			},
+			"source": "Android 2.5.9 日英 Egg.txt ID 5；Manual.txt ID 16；text.txt 第731–732行；同色名单参考 https://wikiwiki.jp/kairoparknew/kingdom/13（简中暂译）",
+			"sourceVersion": "2.5.9",
+			"verified": false
+		},
+		{
+			"id": "egg-6",
+			"names": {
+				"zh-Hans": "黄色蛋",
+				"ja": "黄色タマゴ",
+				"en": "Yellow Egg"
+			},
+			"category": "魔物蛋",
+			"stats": {
+				"effect": "攻略列出同色魔物 17 种，孵化前可查看「中身予想」。",
+				"monsters": "骷髅海盗、沙虫、针刺怪、陷阱怪、仙人掌、花园鳗、狮龙、沙漠之尾、干鱼、木乃伊之助、沙袋怪、暴躁龟、幻影鳗、刺卫门、仙人掌女王、眼镜蛇王、礼物精灵"
+			},
+			"source": "Android 2.5.9 日英 Egg.txt ID 6；Manual.txt ID 16；text.txt 第731–732行；同色名单参考 https://wikiwiki.jp/kairoparknew/kingdom/13（简中暂译）",
+			"sourceVersion": "2.5.9",
+			"verified": false
+		},
+		{
+			"id": "egg-7",
+			"names": {
+				"zh-Hans": "彩虹蛋",
+				"ja": "虹色タマゴ",
+				"en": "Rainbow Egg"
+			},
+			"category": "魔物蛋",
+			"stats": {
+				"effect": "攻略列出同色魔物 32 种，孵化前可查看「中身予想」。",
+				"monsters": "水晶次郎、幽灵、宇佐美兔夫、阿布法拉国王、章鱼星人、熊猫高志、里饭广志、有田帕卡子、连助、扁太郎、年糕猪、黑猩猩G、森野熊克斯、歪罗君、鸭田伦子、索芙子公主、开罗君、赤井秀夫、企鹅佩佩、小荒田部长、七色摔跤手、金属博克、宝物袋、剑士开罗君、魔导士开罗君、夏威夷开罗君、开罗司令、魔导歪罗君、战士歪罗君、魔王歪罗君、歪罗坦克、歪罗大魔王"
+			},
+			"source": "Android 2.5.9 日英 Egg.txt ID 7；Manual.txt ID 16；text.txt 第731–732行；同色名单参考 https://wikiwiki.jp/kairoparknew/kingdom/13（简中暂译）",
+			"sourceVersion": "2.5.9",
+			"verified": false
+		},
+		{
+			"id": "item-apk-35",
+			"names": {
+				"zh-Hans": "魔法秘药",
+				"ja": "魔法の秘薬",
+				"en": "Mystic Elixir"
+			},
+			"category": "居民寿命",
+			"stats": {
+				"effect": "全体居民寿命各增加 1。"
+			},
+			"source": "Android 2.5.9 日英 Item.txt ID 35（表内效果，获取途径待确认）（简中暂译）",
+			"sourceVersion": "2.5.9",
+			"verified": false
+		},
+		{
+			"id": "item-apk-36",
+			"names": {
+				"zh-Hans": "微量秘药",
+				"ja": "微量の秘薬",
+				"en": "Homeopathic Elixir"
+			},
+			"category": "居民寿命",
+			"stats": {
+				"effect": "一名居民寿命增加 1。"
+			},
+			"source": "Android 2.5.9 日英 Item.txt ID 36（表内效果，获取途径待确认）（简中暂译）",
+			"sourceVersion": "2.5.9",
+			"verified": false
+		},
+		{
+			"id": "item-apk-37",
+			"names": {
+				"zh-Hans": "生命蜡烛",
+				"ja": "命のろうそく",
+				"en": "Eternal Candle"
+			},
+			"category": "居民寿命",
+			"stats": {
+				"effect": "让一名居民的寿命变为无限。"
+			},
+			"source": "Android 2.5.9 日英 Item.txt ID 37（表内效果，获取途径待确认）（简中暂译）",
+			"sourceVersion": "2.5.9",
+			"verified": false
+		},
+		{
+			"id": "item-apk-7",
+			"names": {
+				"zh-Hans": "职业贸易券",
+				"ja": "職業貿易券",
+				"en": "Job Trade Ticket"
+			},
+			"category": "贸易券",
+			"stats": {
+				"supply": "地图宝箱列有此券，具体等级见关联宝箱。"
+			},
+			"verified": false,
+			"sourceVersion": "2.5.9",
+			"source": "Android 2.5.9 日英 Item.txt ID 7；Area.txt、Treasure.txt 见对应宝箱（简中暂译）"
+		},
+		{
+			"id": "item-apk-8",
+			"names": {
+				"zh-Hans": "装备贸易券",
+				"ja": "装備貿易券",
+				"en": "Equipment Trade Ticket"
+			},
+			"category": "贸易券",
+			"stats": {
+				"supply": "地图宝箱列有此券，具体等级见关联宝箱。"
+			},
+			"verified": false,
+			"sourceVersion": "2.5.9",
+			"source": "Android 2.5.9 日英 Item.txt ID 8；Area.txt、Treasure.txt 见对应宝箱（简中暂译）"
+		},
+		{
+			"id": "item-apk-9",
+			"names": {
+				"zh-Hans": "设施贸易券",
+				"ja": "施設貿易券",
+				"en": "Facility Trade Ticket"
+			},
+			"category": "贸易券",
+			"stats": {
+				"supply": "地图宝箱列有此券，具体等级见关联宝箱。"
+			},
+			"verified": false,
+			"sourceVersion": "2.5.9",
+			"source": "Android 2.5.9 日英 Item.txt ID 9；Area.txt、Treasure.txt 见对应宝箱（简中暂译）"
+		},
+		{
+			"id": "item-apk-10",
+			"names": {
+				"zh-Hans": "道具贸易券",
+				"ja": "ｱｲﾃﾑ貿易券",
+				"en": "Item Trade Ticket"
+			},
+			"category": "贸易券",
+			"stats": {
+				"supply": "地图宝箱列有此券，具体等级见关联宝箱。"
+			},
+			"verified": false,
+			"sourceVersion": "2.5.9",
+			"source": "Android 2.5.9 日英 Item.txt ID 10；Area.txt、Treasure.txt 见对应宝箱（简中暂译）"
+		},
+		{
+			"id": "item-apk-60",
+			"names": {
+				"zh-Hans": "野草补给袋",
+				"ja": "草袋",
+				"en": "Grass Pouch"
+			},
+			"category": "资源补给",
+			"stats": {
+				"effect": "补满野草，不补其他资源。",
+				"resource": "野草"
+			},
+			"verified": false,
+			"sourceVersion": "2.5.9",
+			"source": "Android 2.5.9 日英 Item.txt ID 60、1（简中暂译）"
+		},
+		{
+			"id": "item-apk-61",
+			"names": {
+				"zh-Hans": "木材补给袋",
+				"ja": "木袋",
+				"en": "Wood Pouch"
+			},
+			"category": "资源补给",
+			"stats": {
+				"effect": "补满木材，不补其他资源。",
+				"resource": "木材"
+			},
+			"verified": false,
+			"sourceVersion": "2.5.9",
+			"source": "Android 2.5.9 日英 Item.txt ID 61、2（简中暂译）"
+		},
+		{
+			"id": "item-apk-62",
+			"names": {
+				"zh-Hans": "粮食补给袋",
+				"ja": "食糧袋",
+				"en": "Food Pouch"
+			},
+			"category": "资源补给",
+			"stats": {
+				"effect": "补满粮食，不补其他资源。",
+				"resource": "粮食"
+			},
+			"verified": false,
+			"sourceVersion": "2.5.9",
+			"source": "Android 2.5.9 日英 Item.txt ID 62、3（简中暂译）"
+		},
+		{
+			"id": "item-apk-63",
+			"names": {
+				"zh-Hans": "矿石补给袋",
+				"ja": "鉄袋",
+				"en": "Ore Pouch"
+			},
+			"category": "资源补给",
+			"stats": {
+				"effect": "补满矿石，不补其他资源。",
+				"resource": "矿石"
+			},
+			"verified": false,
+			"sourceVersion": "2.5.9",
+			"source": "Android 2.5.9 日英 Item.txt ID 63、4（简中暂译）"
+		},
+		{
+			"id": "item-apk-64",
+			"names": {
+				"zh-Hans": "魔石补给袋",
+				"ja": "魔石袋",
+				"en": "Mystic Ore Pouch"
+			},
+			"category": "资源补给",
+			"stats": {
+				"effect": "补满魔石，不补其他资源。",
+				"resource": "魔石"
+			},
+			"verified": false,
+			"sourceVersion": "2.5.9",
+			"source": "Android 2.5.9 日英 Item.txt ID 64、5（简中暂译）"
+		},
+		{
+			"id": "item-apk-133",
+			"names": {
+				"zh-Hans": "蔬菜汁",
+				"ja": "野菜ｼﾞｭｰｽ",
+				"en": "Veggie Juice"
+			},
+			"category": "宝物解析物品",
+			"stats": {
+				"treasure": "金色木桶"
+			},
+			"verified": false,
+			"sourceVersion": "2.5.9",
+			"source": "Android 2.5.9 日英 Item.txt ID 133；Treasure.txt ID 19、39、59、79、99、119、139、159（简中暂译）"
+		},
+		{
+			"id": "item-apk-128",
+			"names": {
+				"zh-Hans": "带骨肉",
+				"ja": "骨付き肉",
+				"en": "Meat On The Bone"
+			},
+			"category": "宝物解析物品",
+			"stats": {
+				"treasure": "肉袋、肉类宝物、地面宝物、火山宝物、雪原宝物",
+				"materialShop": "素材商店 #63"
+			},
+			"verified": false,
+			"sourceVersion": "2.5.9",
+			"source": "Android 2.5.9 日英 Item.txt ID 128；Treasure.txt ID 68、69、70、71、110、111、112、113、127、128、129、142、143、162、163、168、169、208、209、219、221（简中暂译）；Android 2.5.9 日英 MaterialShop.txt ID 63 → Item.txt ID 128（简中暂译）"
+		},
+		{
+			"id": "item-apk-129",
+			"names": {
+				"zh-Hans": "块肉",
+				"ja": "ﾌﾞﾛｯｸ肉",
+				"en": "Cut of Meat"
+			},
+			"category": "宝物解析物品",
+			"stats": {
+				"treasure": "肉袋、肉类宝物、地面宝物、火山宝物、雪原宝物",
+				"materialShop": "素材商店 #64"
+			},
+			"verified": false,
+			"sourceVersion": "2.5.9",
+			"source": "Android 2.5.9 日英 Item.txt ID 129；Treasure.txt ID 68、69、70、71、110、111、112、113、127、128、129、142、143、162、163、170、171、210、211、223、225、227（简中暂译）；Android 2.5.9 日英 MaterialShop.txt ID 64 → Item.txt ID 129（简中暂译）"
+		},
+		{
+			"id": "item-apk-152",
+			"names": {
+				"zh-Hans": "蔬菜汤",
+				"ja": "野菜ｽｰﾌﾟ",
+				"en": "Vegetable Soup"
+			},
+			"category": "宝物解析物品",
+			"stats": {
+				"treasure": "料理宝物、特殊宝物"
+			},
+			"verified": false,
+			"sourceVersion": "2.5.9",
+			"source": "Android 2.5.9 日英 Item.txt ID 152；Treasure.txt ID 160、161、256（简中暂译）"
+		},
+		{
+			"id": "item-apk-153",
+			"names": {
+				"zh-Hans": "奶油汤",
+				"ja": "ｸﾘｰﾑｽｰﾌﾟ",
+				"en": "Creamy Soup"
+			},
+			"category": "宝物解析物品",
+			"stats": {
+				"treasure": "料理宝物"
+			},
+			"verified": false,
+			"sourceVersion": "2.5.9",
+			"source": "Android 2.5.9 日英 Item.txt ID 153；Treasure.txt ID 160、161（简中暂译）"
+		},
+		{
+			"id": "item-apk-154",
+			"names": {
+				"zh-Hans": "炖菜",
+				"ja": "シチュー",
+				"en": "Hearty Stew"
+			},
+			"category": "宝物解析物品",
+			"stats": {
+				"treasure": "料理宝物"
+			},
+			"verified": false,
+			"sourceVersion": "2.5.9",
+			"source": "Android 2.5.9 日英 Item.txt ID 154；Treasure.txt ID 160、161（简中暂译）"
+		},
+		{
+			"id": "item-apk-130",
+			"names": {
+				"zh-Hans": "烤全肉",
+				"ja": "丸焼き肉",
+				"en": "Spit Roast"
+			},
+			"category": "宝物解析物品",
+			"stats": {
+				"treasure": "肉类宝物、地面宝物、火山宝物",
+				"materialShop": "素材商店 #65"
+			},
+			"verified": false,
+			"sourceVersion": "2.5.9",
+			"source": "Android 2.5.9 日英 Item.txt ID 130；Treasure.txt ID 162、163、172、173、212、213（简中暂译）；Android 2.5.9 日英 MaterialShop.txt ID 65 → Item.txt ID 130（简中暂译）"
+		},
+		{
+			"id": "item-apk-131",
+			"names": {
+				"zh-Hans": "霜降肉",
+				"ja": "霜降り肉",
+				"en": "Marbled Beef"
+			},
+			"category": "宝物解析物品",
+			"stats": {
+				"treasure": "地面宝物、火山宝物",
+				"materialShop": "素材商店 #66"
+			},
+			"verified": false,
+			"sourceVersion": "2.5.9",
+			"source": "Android 2.5.9 日英 Item.txt ID 131；Treasure.txt ID 174、175、214、215（简中暂译）；Android 2.5.9 日英 MaterialShop.txt ID 66 → Item.txt ID 131（简中暂译）"
+		},
+		{
+			"id": "item-apk-132",
+			"names": {
+				"zh-Hans": "厚切肉",
+				"ja": "極厚肉",
+				"en": "Top-Grade Meat"
+			},
+			"category": "宝物解析物品",
+			"stats": {
+				"treasure": "地面宝物、火山宝物",
+				"materialShop": "素材商店 #67"
+			},
+			"verified": false,
+			"sourceVersion": "2.5.9",
+			"source": "Android 2.5.9 日英 Item.txt ID 132；Treasure.txt ID 176、177、216、217（简中暂译）；Android 2.5.9 日英 MaterialShop.txt ID 67 → Item.txt ID 132（简中暂译）"
+		},
+		{
+			"id": "item-apk-74",
+			"names": {
+				"zh-Hans": "王国天然水",
+				"ja": "王国の天然水",
+				"en": "Spring Water"
+			},
+			"category": "宝物解析物品",
+			"stats": {
+				"treasure": "雪原宝物、水域宝物"
+			},
+			"verified": false,
+			"sourceVersion": "2.5.9",
+			"source": "Android 2.5.9 日英 Item.txt ID 74；Treasure.txt ID 218、222、226、243、245、247（简中暂译）"
+		},
+		{
+			"id": "item-apk-140",
+			"names": {
+				"zh-Hans": "面包",
+				"ja": "パン",
+				"en": "Bread"
+			},
+			"category": "宝物解析物品",
+			"stats": {
+				"treasure": "特殊宝物"
+			},
+			"verified": false,
+			"sourceVersion": "2.5.9",
+			"source": "Android 2.5.9 日英 Item.txt ID 140；Treasure.txt ID 248（简中暂译）"
+		},
+		{
+			"id": "item-apk-141",
+			"names": {
+				"zh-Hans": "法棍",
+				"ja": "ﾌﾗﾝｽﾊﾟﾝ",
+				"en": "French Toast"
+			},
+			"category": "宝物解析物品",
+			"stats": {
+				"treasure": "特殊宝物"
+			},
+			"verified": false,
+			"sourceVersion": "2.5.9",
+			"source": "Android 2.5.9 日英 Item.txt ID 141；Treasure.txt ID 249（简中暂译）",
+			"note": "日文为法式面包，英文写作 French Toast。"
+		},
+		{
+			"id": "item-apk-142",
+			"names": {
+				"zh-Hans": "切片面包",
+				"ja": "食パン",
+				"en": "Sliced Bread"
+			},
+			"category": "宝物解析物品",
+			"stats": {
+				"treasure": "特殊宝物"
+			},
+			"verified": false,
+			"sourceVersion": "2.5.9",
+			"source": "Android 2.5.9 日英 Item.txt ID 142；Treasure.txt ID 250（简中暂译）"
+		},
+		{
+			"id": "item-apk-143",
+			"names": {
+				"zh-Hans": "汉堡包",
+				"ja": "ﾊﾝﾊﾞｰｶﾞｰ",
+				"en": "Hamburger"
+			},
+			"category": "宝物解析物品",
+			"stats": {
+				"treasure": "特殊宝物"
+			},
+			"verified": false,
+			"sourceVersion": "2.5.9",
+			"source": "Android 2.5.9 日英 Item.txt ID 143；Treasure.txt ID 251（简中暂译）"
+		},
+		{
+			"id": "item-apk-144",
+			"names": {
+				"zh-Hans": "甜甜圈",
+				"ja": "ドーナツ",
+				"en": "Donut"
+			},
+			"category": "宝物解析物品",
+			"stats": {
+				"treasure": "特殊宝物"
+			},
+			"verified": false,
+			"sourceVersion": "2.5.9",
+			"source": "Android 2.5.9 日英 Item.txt ID 144；Treasure.txt ID 252（简中暂译）"
+		},
+		{
+			"id": "item-apk-145",
+			"names": {
+				"zh-Hans": "布丁",
+				"ja": "プリン",
+				"en": "Flan"
+			},
+			"category": "宝物解析物品",
+			"stats": {
+				"treasure": "特殊宝物"
+			},
+			"verified": false,
+			"sourceVersion": "2.5.9",
+			"source": "Android 2.5.9 日英 Item.txt ID 145；Treasure.txt ID 253（简中暂译）"
+		},
+		{
+			"id": "item-apk-146",
+			"names": {
+				"zh-Hans": "冰淇淋",
+				"ja": "アイス",
+				"en": "Ice Cream"
+			},
+			"category": "宝物解析物品",
+			"stats": {
+				"treasure": "特殊宝物"
+			},
+			"verified": false,
+			"sourceVersion": "2.5.9",
+			"source": "Android 2.5.9 日英 Item.txt ID 146；Treasure.txt ID 254（简中暂译）"
+		},
+		{
+			"id": "item-apk-147",
+			"names": {
+				"zh-Hans": "蛋糕",
+				"ja": "ケーキ",
+				"en": "Cake"
+			},
+			"category": "宝物解析物品",
+			"stats": {
+				"treasure": "特殊宝物"
+			},
+			"verified": false,
+			"sourceVersion": "2.5.9",
+			"source": "Android 2.5.9 日英 Item.txt ID 147；Treasure.txt ID 255（简中暂译）"
+		},
+		{
+			"id": "item-apk-149",
+			"names": {
+				"zh-Hans": "薯条",
+				"ja": "ﾌﾗｲﾄﾞﾎﾟﾃﾄ",
+				"en": "Fried Potatoes"
+			},
+			"category": "宝物解析物品",
+			"stats": {
+				"treasure": "特殊宝物"
+			},
+			"verified": false,
+			"sourceVersion": "2.5.9",
+			"source": "Android 2.5.9 日英 Item.txt ID 149；Treasure.txt ID 257（简中暂译）"
+		},
+		{
+			"id": "item-apk-171",
+			"names": {
+				"zh-Hans": "开罗饼干",
+				"ja": "ｶｲﾛｸｯｷｰ",
+				"en": "Kairo Cookie"
+			},
+			"category": "宝物解析物品",
+			"stats": {
+				"treasure": "特殊宝物"
+			},
+			"verified": false,
+			"sourceVersion": "2.5.9",
+			"source": "Android 2.5.9 日英 Item.txt ID 171；Treasure.txt ID 248、249、250、251、252（简中暂译）"
+		},
+		{
+			"id": "item-apk-172",
+			"names": {
+				"zh-Hans": "歪罗饼干",
+				"ja": "ﾜｲﾛｸｯｷｰ",
+				"en": "Wairo Cookie"
+			},
+			"category": "宝物解析物品",
+			"stats": {
+				"treasure": "特殊宝物"
+			},
+			"verified": false,
+			"sourceVersion": "2.5.9",
+			"source": "Android 2.5.9 日英 Item.txt ID 172；Treasure.txt ID 253、254、255、256、257（简中暂译）"
+		},
+		{
+			"id": "item-apk-148",
+			"names": {
+				"zh-Hans": "开罗蛋糕",
+				"ja": "ｶｲﾛｹｰｷ",
+				"en": "Kairo Cake"
+			},
+			"category": "宝物解析物品",
+			"stats": {
+				"treasure": "金宝箱"
+			},
+			"verified": false,
+			"sourceVersion": "2.5.9",
+			"source": "Android 2.5.9 日英 Item.txt ID 148；Treasure.txt ID 427、433、439、445（简中暂译）"
+		}
+	]
+}

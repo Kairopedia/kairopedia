@@ -1,0 +1,466 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "skating-rink-story",
+	"type": "skill",
+	"label": "滑冰技巧",
+	"columns": {
+		"cost": {
+			"label": "学习费用"
+		},
+		"difficulty": {
+			"label": "难度"
+		},
+		"energy": {
+			"label": "消耗耐力"
+		},
+		"need": {
+			"label": "能力要求（估算）"
+		},
+		"score": {
+			"label": "基础分 1→3 级（估算）"
+		},
+		"points": {
+			"label": "所需点数 1→3 级（估算）"
+		},
+		"turns": {
+			"label": "旋转"
+		},
+		"bonus": {
+			"label": "加成"
+		}
+	},
+	"items": [
+		{
+			"id": "skill-t0",
+			"names": {
+				"zh-Hans": "直立旋转",
+				"zh-Hant": "直立旋轉",
+				"ja": "アップライトスピン",
+				"en": "Upright Spin"
+			},
+			"category": "旋转",
+			"stats": {
+				"difficulty": 28,
+				"energy": 0,
+				"cost": 5000,
+				"score": "100 → 210",
+				"points": "15 → 30"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/skate_technique.txt 第 2 行（编号 0）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "skill-t1",
+			"names": {
+				"zh-Hans": "蹲姿旋转",
+				"zh-Hant": "蹲踞旋轉",
+				"ja": "シットスピン",
+				"en": "Sit Spin"
+			},
+			"category": "旋转",
+			"stats": {
+				"difficulty": 79,
+				"energy": 0,
+				"cost": 10000,
+				"need": "体力 13 · 技术 27",
+				"score": "200 → 320",
+				"points": "25 → 50"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/skate_technique.txt 第 3 行（编号 1）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "skill-t2",
+			"names": {
+				"zh-Hans": "骆驼旋转",
+				"zh-Hant": "飛燕旋轉",
+				"ja": "キャメルスピン",
+				"en": "Camel Spin"
+			},
+			"category": "旋转",
+			"stats": {
+				"difficulty": 159,
+				"energy": 0,
+				"cost": 20000,
+				"need": "体力 43 · 技术 87",
+				"score": "300 → 430",
+				"points": "30 → 60"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/skate_technique.txt 第 4 行（编号 2）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "skill-t3",
+			"names": {
+				"zh-Hans": "仰身旋转",
+				"zh-Hant": "弓身旋轉",
+				"ja": "レイバックスピン",
+				"en": "Layback Spin"
+			},
+			"category": "旋转",
+			"stats": {
+				"difficulty": 260,
+				"energy": 0,
+				"cost": 30000,
+				"need": "体力 79 · 技术 158",
+				"score": "400 → 540",
+				"points": "40 → 80"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/skate_technique.txt 第 5 行（编号 3）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "skill-t4",
+			"names": {
+				"zh-Hans": "后点冰跳",
+				"zh-Hant": "托路普跳",
+				"ja": "トゥループ",
+				"en": "Toe Loop"
+			},
+			"category": "跳跃",
+			"stats": {
+				"difficulty": 42,
+				"energy": 10,
+				"cost": 10000,
+				"need": "体力 12 · 技术 25",
+				"score": "200 → 320",
+				"points": "15 → 30",
+				"turns": 1
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/skate_technique.txt 第 6 行（编号 4）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "skill-t5",
+			"names": {
+				"zh-Hans": "萨霍夫跳",
+				"zh-Hant": "沙克跳",
+				"ja": "サルコウ",
+				"en": "Salchow"
+			},
+			"category": "跳跃",
+			"stats": {
+				"difficulty": 79,
+				"energy": 15,
+				"cost": 15000,
+				"need": "体力 25 · 技术 51",
+				"score": "300 → 430",
+				"points": "20 → 40",
+				"turns": 1
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/skate_technique.txt 第 7 行（编号 5）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "skill-t6",
+			"names": {
+				"zh-Hans": "环跳",
+				"zh-Hant": "路普跳",
+				"ja": "ループ",
+				"en": "Loop"
+			},
+			"category": "跳跃",
+			"stats": {
+				"difficulty": 115,
+				"energy": 20,
+				"cost": 20000,
+				"need": "体力 39 · 技术 78",
+				"score": "450 → 595",
+				"points": "25 → 50",
+				"turns": 2
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/skate_technique.txt 第 8 行（编号 6）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "skill-t7",
+			"names": {
+				"zh-Hans": "后内点冰跳",
+				"zh-Hant": "菲力普跳",
+				"ja": "フリップ",
+				"en": "Flip"
+			},
+			"category": "跳跃",
+			"stats": {
+				"difficulty": 166,
+				"energy": 25,
+				"cost": 25000,
+				"need": "体力 57 · 技术 115",
+				"score": "550 → 705",
+				"points": "30 → 60",
+				"turns": 2
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/skate_technique.txt 第 9 行（编号 7）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "skill-t8",
+			"names": {
+				"zh-Hans": "勾手跳",
+				"zh-Hant": "勒茲跳",
+				"ja": "ルッツ",
+				"en": "Lutz"
+			},
+			"category": "跳跃",
+			"stats": {
+				"difficulty": 232,
+				"energy": 30,
+				"cost": 30000,
+				"need": "体力 84 · 技术 168",
+				"score": "700 → 870",
+				"points": "35 → 70",
+				"turns": 3
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/skate_technique.txt 第 10 行（编号 8）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "skill-t9",
+			"names": {
+				"zh-Hans": "阿克塞尔跳",
+				"zh-Hant": "艾克索跳",
+				"ja": "アクセル",
+				"en": "Axel"
+			},
+			"category": "跳跃",
+			"stats": {
+				"difficulty": 304,
+				"energy": 35,
+				"cost": 35000,
+				"need": "体力 110 · 技术 220",
+				"score": "800 → 980",
+				"points": "40 → 80",
+				"turns": 3
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/skate_technique.txt 第 11 行（编号 9）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "skill-t10",
+			"names": {
+				"zh-Hans": "开罗阿克塞尔跳",
+				"zh-Hant": "開羅艾克索跳",
+				"ja": "カイロアクセル",
+				"en": "Kairo Axel"
+			},
+			"category": "跳跃",
+			"stats": {
+				"difficulty": 380,
+				"energy": 50,
+				"cost": 50000,
+				"need": "体力 135 · 技术 270",
+				"score": "1000 → 1200",
+				"points": "60 → 120",
+				"turns": 6
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/skate_technique.txt 第 12 行（编号 10）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "skill-t11",
+			"names": {
+				"zh-Hans": "弓步滑行",
+				"zh-Hant": "拖刀",
+				"ja": "ランジ",
+				"en": "Lunge"
+			},
+			"category": "步伐",
+			"stats": {
+				"difficulty": 20,
+				"energy": 0,
+				"cost": 5000,
+				"score": "50 → 155",
+				"points": "10 → 20",
+				"bonus": "耐力提升 +50"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/skate_technique.txt 第 13 行（编号 11）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "skill-t12",
+			"names": {
+				"zh-Hans": "燕式",
+				"zh-Hant": "飛燕",
+				"ja": "スパイラル",
+				"en": "Spiral"
+			},
+			"category": "步伐",
+			"stats": {
+				"difficulty": 50,
+				"energy": 0,
+				"cost": 10000,
+				"need": "体力 9 · 技术 18",
+				"score": "100 → 210",
+				"points": "20 → 40",
+				"bonus": "基础分提升 +10"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/skate_technique.txt 第 14 行（编号 12）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "skill-t13",
+			"names": {
+				"zh-Hans": "克里姆金老鹰",
+				"zh-Hant": "克里姆金之鷹",
+				"ja": "クリムキンイーグル",
+				"en": "Krimkin Eagle"
+			},
+			"category": "步伐",
+			"stats": {
+				"difficulty": 101,
+				"energy": 0,
+				"cost": 20000,
+				"need": "体力 20 · 技术 41",
+				"score": "150 → 265",
+				"points": "25 → 50",
+				"bonus": "耐力提升 +80"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/skate_technique.txt 第 15 行（编号 13）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "skill-t14",
+			"names": {
+				"zh-Hans": "芭蕾跳",
+				"zh-Hant": "芭蕾跳",
+				"ja": "バレエジャンプ",
+				"en": "Ballet Jump"
+			},
+			"category": "步伐",
+			"stats": {
+				"difficulty": 159,
+				"energy": 0,
+				"cost": 30000,
+				"need": "体力 52 · 技术 105",
+				"score": "200 → 320",
+				"points": "35 → 70",
+				"bonus": "基础分提升 +20"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/skate_technique.txt 第 16 行（编号 14）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "skill-t15",
+			"names": {
+				"zh-Hans": "伊娜鲍尔",
+				"zh-Hant": "前滑弓箭步滑行",
+				"ja": "イナバウアー",
+				"en": "Ina Bauer"
+			},
+			"category": "步伐",
+			"stats": {
+				"difficulty": 217,
+				"energy": 0,
+				"cost": 40000,
+				"need": "体力 99 · 技术 198",
+				"score": "300 → 430",
+				"points": "40 → 80",
+				"bonus": "基础分提升 +20"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/skate_technique.txt 第 17 行（编号 15）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "skill-t16",
+			"names": {
+				"zh-Hans": "托举",
+				"zh-Hant": "撐舉",
+				"ja": "リフト",
+				"en": "Lift"
+			},
+			"category": "双人",
+			"stats": {
+				"difficulty": 57,
+				"energy": 0,
+				"cost": 20000,
+				"need": "体力 19 · 技术 38",
+				"score": "450 → 595",
+				"points": "20 → 40"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/skate_technique.txt 第 18 行（编号 16）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "skill-t17",
+			"names": {
+				"zh-Hans": "旋转托举",
+				"zh-Hant": "扭轉撐舉",
+				"ja": "ツイストリフト",
+				"en": "Twist Lift"
+			},
+			"category": "双人",
+			"stats": {
+				"difficulty": 145,
+				"energy": 25,
+				"cost": 30000,
+				"need": "体力 42 · 技术 85",
+				"score": "600 → 760",
+				"points": "30 → 60",
+				"turns": 3
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/skate_technique.txt 第 19 行（编号 17）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "skill-t18",
+			"names": {
+				"zh-Hans": "死亡螺旋",
+				"zh-Hant": "死亡迴旋",
+				"ja": "デススパイラル",
+				"en": "Death Spiral"
+			},
+			"category": "双人",
+			"stats": {
+				"difficulty": 238,
+				"energy": 0,
+				"cost": 40000,
+				"need": "体力 79 · 技术 159",
+				"score": "280 → 408",
+				"points": "40 → 80"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/skate_technique.txt 第 20 行（编号 18）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "skill-t19",
+			"names": {
+				"zh-Hans": "抛跳",
+				"zh-Hant": "拋跳",
+				"ja": "スロージャンプ",
+				"en": "Throw Jump"
+			},
+			"category": "双人",
+			"stats": {
+				"difficulty": 347,
+				"energy": 40,
+				"cost": 50000,
+				"need": "体力 119 · 技术 238",
+				"score": "900 → 1090",
+				"points": "50 → 100",
+				"turns": 4
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/skate_technique.txt 第 21 行（编号 19）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		}
+	]
+}

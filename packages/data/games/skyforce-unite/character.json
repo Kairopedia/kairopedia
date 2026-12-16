@@ -1,0 +1,1630 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "skyforce-unite",
+	"type": "character",
+	"label": "城镇人物与佣兵",
+	"columns": {
+		"service": {
+			"label": "办理事项"
+		},
+		"detail": {
+			"label": "对话提示"
+		},
+		"job": {
+			"label": "初始职业"
+		},
+		"level": {
+			"label": "佣兵等级"
+		},
+		"contract": {
+			"label": "雇用规则"
+		},
+		"rescue": {
+			"label": "救援委托"
+		},
+		"location": {
+			"label": "救援地点"
+		},
+		"permit": {
+			"label": "委托奖励"
+		}
+	},
+	"items": [
+		{
+			"id": "character-4",
+			"names": {
+				"zh-Hans": "南瓜行商",
+				"ja": "行商ﾊﾟﾝﾌﾟｷﾝ",
+				"en": "Pumpkin Products"
+			},
+			"category": "购物与兑换",
+			"stats": {
+				"service": "购买行商商品",
+				"detail": "行商带来别处少见的商品。售罄后他会再进货，可以过些时候再来看。"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 charas.txt 第 5 行，talk.txt 说话人 ID 4，第 41–45 条；简中暂译。"
+		},
+		{
+			"id": "character-5",
+			"names": {
+				"zh-Hans": "咖啡店主",
+				"ja": "マスター",
+				"en": "Master"
+			},
+			"category": "城镇服务",
+			"stats": {
+				"service": "招募佣兵、购买便当、打工",
+				"detail": "告诉店主招募条件，广告贴出后要等人应征。店主也卖便当，资金紧张时还会邀请你来打工。居民说他曾是王牌飞行员。"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 charas.txt 第 6 行，talk.txt 说话人 ID 5，第 93–94、120–122、156、204–206 条，resident_talks.txt ID 22；简中暂译。"
+		},
+		{
+			"id": "character-7",
+			"names": {
+				"zh-Hans": "黑猩猩博士",
+				"ja": "ﾁﾝﾊﾟﾝ博士",
+				"en": "Dr. Chimpan"
+			},
+			"category": "基地经营",
+			"stats": {
+				"service": "解析道具、推进科技",
+				"detail": "拿到猴子香蕉后去研究所找博士。他会告诉你当前的研究项目，完成解析或科技升级时也会通知你。"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 charas.txt 第 8 行，talk.txt 说话人 ID 7，第 113、117、119、149 条；简中暂译。"
+		},
+		{
+			"id": "character-9",
+			"names": {
+				"zh-Hans": "瓦伊罗君",
+				"ja": "ワイロくん",
+				"en": "Wairobot"
+			},
+			"category": "购物与兑换",
+			"stats": {
+				"service": "兑换新大陆物品",
+				"detail": "他带回了新大陆的珍贵物品，愿意用这些物品换你的蓝天奖牌。"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 charas.txt 第 10 行，talk.txt 说话人 ID 9，第 314、349 条；简中暂译。"
+		},
+		{
+			"id": "character-10",
+			"names": {
+				"zh-Hans": "阿布法拉国王",
+				"ja": "ｱﾌﾞﾌｧﾗ国王",
+				"en": "King Ackbar"
+			},
+			"category": "购物与兑换",
+			"stats": {
+				"service": "抽取收藏品",
+				"detail": "国王收集蓝天奖牌，回赠哪件收藏品由抽签决定。"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 charas.txt 第 11 行，talk.txt 说话人 ID 10，第 114–115 条；简中暂译。"
+		},
+		{
+			"id": "character-15",
+			"names": {
+				"zh-Hans": "森野熊师傅",
+				"ja": "森野ｸﾏｯｸｽ",
+				"en": "Grizzly Bearington"
+			},
+			"category": "基地经营",
+			"stats": {
+				"service": "改造和扩建基地",
+				"detail": "这位旅行木匠负责改造基地。拿到扩建许可证后再找他安排扩建。"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 charas.txt 第 16 行，talk.txt 说话人 ID 15，第 208–211 条；简中暂译。"
+		},
+		{
+			"id": "character-18",
+			"names": {
+				"zh-Hans": "天空日报记者",
+				"ja": "記者",
+				"en": "Reporter"
+			},
+			"category": "城镇服务",
+			"stats": {
+				"service": "领取采访费",
+				"detail": "初战告捷后，记者会询问队名，记下队名后支付采访费。"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 charas.txt 第 19 行，talk.txt 说话人 ID 18，第 2–4 条；简中暂译。"
+		},
+		{
+			"id": "character-20",
+			"names": {
+				"zh-Hans": "猎人协会会长",
+				"ja": "ﾊﾝﾀｰ協会 会長",
+				"en": "Hunter Assc. Head"
+			},
+			"category": "协会事务",
+			"stats": {
+				"service": "竞技场参赛许可",
+				"detail": "累积实绩并通过审查后，会长通知你获发参赛许可。"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 charas.txt 第 21 行，talk.txt 说话人 ID 20，第 418 条；简中暂译。"
+		},
+		{
+			"id": "character-21",
+			"names": {
+				"zh-Hans": "猎人协会职员",
+				"ja": "ﾊﾝﾀｰ協会 職員",
+				"en": "Hunter Assc. Member"
+			},
+			"category": "协会事务",
+			"stats": {
+				"service": "领取收徒许可、管理学徒",
+				"detail": "获批后向职员缴费领证。身边只能带一名学徒，其余由总部代管，可在管理界面召回。"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 charas.txt 第 22 行，talk.txt 说话人 ID 21，第 214–218、221、228 条，text.txt 第 1071–1078 行；简中暂译。"
+		},
+		{
+			"id": "character-22",
+			"names": {
+				"zh-Hans": "租赁基地管理员",
+				"ja": "管理人",
+				"en": "Caretaker"
+			},
+			"category": "基地经营",
+			"stats": {
+				"service": "领取房间",
+				"detail": "管理员接待使用租赁基地的探险家。初次接待时提到优惠活动，免费提供一间房。"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 charas.txt 第 23 行，talk.txt 说话人 ID 22，第 212 条；简中暂译。"
+		},
+		{
+			"id": "character-31",
+			"names": {
+				"zh-Hans": "神秘来电",
+				"ja": "謎の電話",
+				"en": "Mysterious Caller"
+			},
+			"category": "购物与兑换",
+			"stats": {
+				"service": "恢复体力",
+				"detail": "来电者提供用蓝天奖牌恢复体力的服务，也有特别商品。"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 charas.txt 第 32 行，talk.txt 说话人 ID 31，第 318 条；简中暂译。"
+		},
+		{
+			"id": "character-35",
+			"names": {
+				"zh-Hans": "奖牌爷爷",
+				"ja": "メダルじじい",
+				"en": "Medal Guy"
+			},
+			"category": "城镇服务",
+			"stats": {
+				"service": "查看今日课题、领取结算奖励",
+				"detail": "每天查看指定课题。最后一天按完成数结算，有未完成的课题也可能得奖，全部没完成则没有奖励。"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 charas.txt 第 36 行，talk.txt 说话人 ID 35，第 406–416 条，text.txt 第 923、1267 行；简中暂译。"
+		},
+		{
+			"id": "character-41",
+			"names": {
+				"zh-Hans": "青空春男",
+				"ja": "青空はるお",
+				"en": "Bob Springs"
+			},
+			"category": "佣兵",
+			"stats": {
+				"job": "飞行员",
+				"level": 2,
+				"contract": "佣兵招募、佣兵合约"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 charas.txt 第 42 行、jobs.txt 第 1 行，manual.txt 第 28–29 节。职业及等级列参照 https://wikiwiki.jp/kairoparknew/airplane/05 交叉辨认，简中暂译。"
+		},
+		{
+			"id": "character-40",
+			"names": {
+				"zh-Hans": "原宿涩子",
+				"ja": "原宿しぶ子",
+				"en": "Carrie Potts"
+			},
+			"category": "佣兵",
+			"stats": {
+				"job": "机械师",
+				"level": 3,
+				"contract": "佣兵招募、佣兵合约"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 charas.txt 第 41 行、jobs.txt 第 2 行，manual.txt 第 28–29 节。职业及等级列参照 https://wikiwiki.jp/kairoparknew/airplane/05 交叉辨认，简中暂译。"
+		},
+		{
+			"id": "character-42",
+			"names": {
+				"zh-Hans": "大空美智子",
+				"ja": "大空みちこ",
+				"en": "Mitzi Grand"
+			},
+			"category": "佣兵",
+			"stats": {
+				"job": "飞行员",
+				"level": 3,
+				"contract": "佣兵招募、佣兵合约"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 charas.txt 第 43 行、jobs.txt 第 1 行，manual.txt 第 28–29 节。职业及等级列参照 https://wikiwiki.jp/kairoparknew/airplane/05 交叉辨认，简中暂译。"
+		},
+		{
+			"id": "character-43",
+			"names": {
+				"zh-Hans": "木野村俊",
+				"ja": "木野村とし",
+				"en": "Rick Land"
+			},
+			"category": "佣兵",
+			"stats": {
+				"job": "游骑兵",
+				"level": 4,
+				"contract": "佣兵招募、佣兵合约",
+				"rescue": "沙漠迷路",
+				"location": "干旱沙漠第1关",
+				"permit": "训练：挖红薯"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 charas.txt 第 44 行、jobs.txt 第 3 行，manual.txt 第 28–29 节。职业及等级列参照 https://wikiwiki.jp/kairoparknew/airplane/05 交叉辨认，简中暂译。 救援：Android 2.0.9 日英 quests.txt ID 400、stages.txt 第 6 行、areas.txt ID 1、items.txt ID 522。"
+		},
+		{
+			"id": "character-44",
+			"names": {
+				"zh-Hans": "姬村穗乃子",
+				"ja": "姫村ほのこ",
+				"en": "Polly Quin"
+			},
+			"category": "佣兵",
+			"stats": {
+				"job": "飞行员",
+				"level": 5,
+				"contract": "佣兵招募、佣兵合约"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 charas.txt 第 45 行、jobs.txt 第 1 行，manual.txt 第 28–29 节。职业及等级列参照 https://wikiwiki.jp/kairoparknew/airplane/05 交叉辨认，简中暂译。"
+		},
+		{
+			"id": "character-45",
+			"names": {
+				"zh-Hans": "武田青梗",
+				"ja": "武田ちんげん",
+				"en": "Mike Tully"
+			},
+			"category": "佣兵",
+			"stats": {
+				"job": "机械师",
+				"level": 6,
+				"contract": "佣兵招募、佣兵合约"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 charas.txt 第 46 行、jobs.txt 第 2 行，manual.txt 第 28–29 节。职业及等级列参照 https://wikiwiki.jp/kairoparknew/airplane/05 交叉辨认，简中暂译。"
+		},
+		{
+			"id": "character-46",
+			"names": {
+				"zh-Hans": "李春春",
+				"ja": "ﾘｰ･ﾁｭﾝﾁｭﾝ",
+				"en": "Chung Ling"
+			},
+			"category": "佣兵",
+			"stats": {
+				"job": "游骑兵",
+				"level": 7,
+				"contract": "佣兵招募、佣兵合约",
+				"rescue": "沙漠迫降",
+				"location": "干旱沙漠第3关",
+				"permit": "训练：卧推"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 charas.txt 第 47 行、jobs.txt 第 3 行，manual.txt 第 28–29 节。职业及等级列参照 https://wikiwiki.jp/kairoparknew/airplane/05 交叉辨认，简中暂译。 救援：Android 2.0.9 日英 quests.txt ID 401、stages.txt 第 8 行、areas.txt ID 1、items.txt ID 500。"
+		},
+		{
+			"id": "character-47",
+			"names": {
+				"zh-Hans": "蓝天健",
+				"ja": "ﾌﾞﾙｰｽｶｲけん",
+				"en": "Bruce Sky"
+			},
+			"category": "佣兵",
+			"stats": {
+				"job": "飞行员",
+				"level": 8,
+				"contract": "佣兵招募、佣兵合约"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 charas.txt 第 48 行、jobs.txt 第 1 行，manual.txt 第 28–29 节。职业及等级列参照 https://wikiwiki.jp/kairoparknew/airplane/05 交叉辨认，简中暂译。"
+		},
+		{
+			"id": "character-48",
+			"names": {
+				"zh-Hans": "安部红豆",
+				"ja": "安部あんこ",
+				"en": "Amy Able"
+			},
+			"category": "佣兵",
+			"stats": {
+				"job": "机械师",
+				"level": 9,
+				"contract": "佣兵招募、佣兵合约"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 charas.txt 第 49 行、jobs.txt 第 2 行，manual.txt 第 28–29 节。职业及等级列参照 https://wikiwiki.jp/kairoparknew/airplane/05 交叉辨认，简中暂译。"
+		},
+		{
+			"id": "character-49",
+			"names": {
+				"zh-Hans": "香港碰碰",
+				"ja": "香港ﾎﾟｺﾍﾟﾝ",
+				"en": "Nick Norris"
+			},
+			"category": "佣兵",
+			"stats": {
+				"job": "飞行员",
+				"level": 10,
+				"contract": "佣兵招募、佣兵合约",
+				"rescue": "湿地迷途",
+				"location": "水润湿地第2关",
+				"permit": "训练：观鸟"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 charas.txt 第 50 行、jobs.txt 第 1 行，manual.txt 第 28–29 节。职业及等级列参照 https://wikiwiki.jp/kairoparknew/airplane/05 交叉辨认，简中暂译。 救援：Android 2.0.9 日英 quests.txt ID 402、stages.txt 第 11 行、areas.txt ID 6、items.txt ID 517。"
+		},
+		{
+			"id": "character-50",
+			"names": {
+				"zh-Hans": "高桥广子",
+				"ja": "高橋ひろこ",
+				"en": "Jill Bridges"
+			},
+			"category": "佣兵",
+			"stats": {
+				"job": "飞行员",
+				"level": 11,
+				"contract": "佣兵招募、佣兵合约"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 charas.txt 第 51 行、jobs.txt 第 1 行，manual.txt 第 28–29 节。职业及等级列参照 https://wikiwiki.jp/kairoparknew/airplane/05 交叉辨认，简中暂译。"
+		},
+		{
+			"id": "character-51",
+			"names": {
+				"zh-Hans": "何塞·冈萨雷斯",
+				"ja": "ﾎｾ･ｺﾞﾝｻﾞﾚｽ",
+				"en": "Jose Gonzales"
+			},
+			"category": "佣兵",
+			"stats": {
+				"job": "游骑兵",
+				"level": 12,
+				"contract": "佣兵招募、佣兵合约"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 charas.txt 第 52 行、jobs.txt 第 3 行，manual.txt 第 28–29 节。职业及等级列参照 https://wikiwiki.jp/kairoparknew/airplane/05 交叉辨认，简中暂译。"
+		},
+		{
+			"id": "character-52",
+			"names": {
+				"zh-Hans": "妮可莉·卡德曼",
+				"ja": "ﾆｺﾘﾙ･ｶｯﾄﾞﾏﾝ",
+				"en": "Nicole Child"
+			},
+			"category": "佣兵",
+			"stats": {
+				"job": "飞行员",
+				"level": 13,
+				"contract": "佣兵招募、佣兵合约",
+				"rescue": "熔岩包围",
+				"location": "沃尔卡诺台地第2关",
+				"permit": "训练：百米跑"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 charas.txt 第 53 行、jobs.txt 第 1 行，manual.txt 第 28–29 节。职业及等级列参照 https://wikiwiki.jp/kairoparknew/airplane/05 交叉辨认，简中暂译。 救援：Android 2.0.9 日英 quests.txt ID 403、stages.txt 第 15 行、areas.txt ID 2、items.txt ID 508。"
+		},
+		{
+			"id": "character-53",
+			"names": {
+				"zh-Hans": "铃木宏",
+				"ja": "鈴木ひろし",
+				"en": "Hiroshi Suzuki"
+			},
+			"category": "佣兵",
+			"stats": {
+				"job": "游骑兵",
+				"level": 14,
+				"contract": "佣兵招募、佣兵合约"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 charas.txt 第 54 行、jobs.txt 第 3 行，manual.txt 第 28–29 节。职业及等级列参照 https://wikiwiki.jp/kairoparknew/airplane/05 交叉辨认，简中暂译。"
+		},
+		{
+			"id": "character-54",
+			"names": {
+				"zh-Hans": "查米·维里迪安",
+				"ja": "ﾁｬｰﾐ･ﾋﾞﾘｼﾞｱﾝ",
+				"en": "Jillian James"
+			},
+			"category": "佣兵",
+			"stats": {
+				"job": "机械师",
+				"level": 15,
+				"contract": "佣兵招募、佣兵合约"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 charas.txt 第 55 行、jobs.txt 第 2 行，manual.txt 第 28–29 节。职业及等级列参照 https://wikiwiki.jp/kairoparknew/airplane/05 交叉辨认，简中暂译。"
+		},
+		{
+			"id": "character-55",
+			"names": {
+				"zh-Hans": "伊贺幸三",
+				"ja": "伊賀こうぞう",
+				"en": "Kozo Iga"
+			},
+			"category": "佣兵",
+			"stats": {
+				"job": "游骑兵",
+				"level": 16,
+				"contract": "佣兵招募、佣兵合约",
+				"rescue": "火山弹击落",
+				"location": "沃尔卡诺台地第4关",
+				"permit": "训练：阅读"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 charas.txt 第 56 行、jobs.txt 第 3 行，manual.txt 第 28–29 节。职业及等级列参照 https://wikiwiki.jp/kairoparknew/airplane/05 交叉辨认，简中暂译。 救援：Android 2.0.9 日英 quests.txt ID 404、stages.txt 第 17 行、areas.txt ID 2、items.txt ID 504。"
+		},
+		{
+			"id": "character-56",
+			"names": {
+				"zh-Hans": "三桥亚美子",
+				"ja": "三橋あみ子",
+				"en": "Mia Aimes"
+			},
+			"category": "佣兵",
+			"stats": {
+				"job": "飞行员",
+				"level": 17,
+				"contract": "佣兵招募、佣兵合约"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 charas.txt 第 57 行、jobs.txt 第 1 行，manual.txt 第 28–29 节。职业及等级列参照 https://wikiwiki.jp/kairoparknew/airplane/05 交叉辨认，简中暂译。"
+		},
+		{
+			"id": "character-57",
+			"names": {
+				"zh-Hans": "阿里安·汗",
+				"ja": "ｱﾘｱﾝ･ﾊｰﾝ",
+				"en": "Jan Jiver"
+			},
+			"category": "佣兵",
+			"stats": {
+				"job": "机械师",
+				"level": 18,
+				"contract": "佣兵招募、佣兵合约"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 charas.txt 第 58 行、jobs.txt 第 2 行，manual.txt 第 28–29 节。职业及等级列参照 https://wikiwiki.jp/kairoparknew/airplane/05 交叉辨认，简中暂译。"
+		},
+		{
+			"id": "character-58",
+			"names": {
+				"zh-Hans": "小岛切琳子",
+				"ja": "小嶋ﾁｪﾙﾘﾝｺ",
+				"en": "Belle Towns"
+			},
+			"category": "佣兵",
+			"stats": {
+				"job": "游骑兵",
+				"level": 19,
+				"contract": "佣兵招募、佣兵合约",
+				"rescue": "逃离堡垒",
+				"location": "斯蒂尔堡垒第3关",
+				"permit": "训练：溪流垂钓"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 charas.txt 第 59 行、jobs.txt 第 3 行，manual.txt 第 28–29 节。职业及等级列参照 https://wikiwiki.jp/kairoparknew/airplane/05 交叉辨认，简中暂译。 救援：Android 2.0.9 日英 quests.txt ID 405、stages.txt 第 20 行、areas.txt ID 8、items.txt ID 513。"
+		},
+		{
+			"id": "character-59",
+			"names": {
+				"zh-Hans": "渡边健三",
+				"ja": "渡辺けんぞう",
+				"en": "Kenzo Abe"
+			},
+			"category": "佣兵",
+			"stats": {
+				"job": "飞行员",
+				"level": 20,
+				"contract": "佣兵招募、佣兵合约"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 charas.txt 第 60 行、jobs.txt 第 1 行，manual.txt 第 28–29 节。职业及等级列参照 https://wikiwiki.jp/kairoparknew/airplane/05 交叉辨认，简中暂译。"
+		},
+		{
+			"id": "character-60",
+			"names": {
+				"zh-Hans": "樱川春朋",
+				"ja": "桜川はるぽん",
+				"en": "Sakura Maki"
+			},
+			"category": "佣兵",
+			"stats": {
+				"job": "机械师",
+				"level": 21,
+				"contract": "佣兵招募、佣兵合约"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 charas.txt 第 61 行、jobs.txt 第 2 行，manual.txt 第 28–29 节。职业及等级列参照 https://wikiwiki.jp/kairoparknew/airplane/05 交叉辨认，简中暂译。"
+		},
+		{
+			"id": "character-61",
+			"names": {
+				"zh-Hans": "墨镜麦卡钦",
+				"ja": "ｸﾞﾗｻﾝ･ﾏｯｶﾁﾝ",
+				"en": "Max Shades"
+			},
+			"category": "佣兵",
+			"stats": {
+				"job": "游骑兵",
+				"level": 22,
+				"contract": "佣兵招募、佣兵合约",
+				"rescue": "海上漂流",
+				"location": "马里布海第1关",
+				"permit": "训练：魔术练习"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 charas.txt 第 62 行、jobs.txt 第 3 行，manual.txt 第 28–29 节。职业及等级列参照 https://wikiwiki.jp/kairoparknew/airplane/05 交叉辨认，简中暂译。 救援：Android 2.0.9 日英 quests.txt ID 406、stages.txt 第 22 行、areas.txt ID 4、items.txt ID 509。"
+		},
+		{
+			"id": "character-62",
+			"names": {
+				"zh-Hans": "蓝夏威夷·波隆",
+				"ja": "ﾌﾞﾙｰﾊﾜｲ･ﾎﾟﾛﾝ",
+				"en": "Aoi Blue"
+			},
+			"category": "佣兵",
+			"stats": {
+				"job": "机械师",
+				"level": 23,
+				"contract": "佣兵招募、佣兵合约"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 charas.txt 第 63 行、jobs.txt 第 2 行，manual.txt 第 28–29 节。职业及等级列参照 https://wikiwiki.jp/kairoparknew/airplane/05 交叉辨认，简中暂译。"
+		},
+		{
+			"id": "character-63",
+			"names": {
+				"zh-Hans": "望月饼男",
+				"ja": "望月もちお",
+				"en": "Bo Bumper"
+			},
+			"category": "佣兵",
+			"stats": {
+				"job": "游骑兵",
+				"level": 24,
+				"contract": "佣兵招募、佣兵合约"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 charas.txt 第 64 行、jobs.txt 第 3 行，manual.txt 第 28–29 节。职业及等级列参照 https://wikiwiki.jp/kairoparknew/airplane/05 交叉辨认，简中暂译。"
+		},
+		{
+			"id": "character-64",
+			"names": {
+				"zh-Hans": "深川润子",
+				"ja": "ふかわ潤子",
+				"en": "Scarlet Jones"
+			},
+			"category": "佣兵",
+			"stats": {
+				"job": "飞行员",
+				"level": 25,
+				"contract": "佣兵招募、佣兵合约",
+				"rescue": "困在荒岛",
+				"location": "马里布海第2关",
+				"permit": "训练：快速穿针"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 charas.txt 第 65 行、jobs.txt 第 1 行，manual.txt 第 28–29 节。职业及等级列参照 https://wikiwiki.jp/kairoparknew/airplane/05 交叉辨认，简中暂译。 救援：Android 2.0.9 日英 quests.txt ID 407、stages.txt 第 23 行、areas.txt ID 4、items.txt ID 514。"
+		},
+		{
+			"id": "character-65",
+			"names": {
+				"zh-Hans": "佐藤邦彦",
+				"ja": "佐藤くにひこ",
+				"en": "Paul Laroux"
+			},
+			"category": "佣兵",
+			"stats": {
+				"job": "机械师",
+				"level": 26,
+				"contract": "佣兵招募、佣兵合约"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 charas.txt 第 66 行、jobs.txt 第 2 行，manual.txt 第 28–29 节。职业及等级列参照 https://wikiwiki.jp/kairoparknew/airplane/05 交叉辨认，简中暂译。"
+		},
+		{
+			"id": "character-66",
+			"names": {
+				"zh-Hans": "香菇苹果",
+				"ja": "しいたけ林檎",
+				"en": "Ann Appleton"
+			},
+			"category": "佣兵",
+			"stats": {
+				"job": "飞行员",
+				"level": 27,
+				"contract": "佣兵招募、佣兵合约"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 charas.txt 第 67 行、jobs.txt 第 1 行，manual.txt 第 28–29 节。职业及等级列参照 https://wikiwiki.jp/kairoparknew/airplane/05 交叉辨认，简中暂译。"
+		},
+		{
+			"id": "character-67",
+			"names": {
+				"zh-Hans": "国分寺浩二",
+				"ja": "国分寺コージ",
+				"en": "George Stash"
+			},
+			"category": "佣兵",
+			"stats": {
+				"job": "机械师",
+				"level": 28,
+				"contract": "佣兵招募、佣兵合约",
+				"rescue": "雷击后无法行动",
+				"location": "电流平原第4关",
+				"permit": "训练：击球练习"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 charas.txt 第 68 行、jobs.txt 第 2 行，manual.txt 第 28–29 节。职业及等级列参照 https://wikiwiki.jp/kairoparknew/airplane/05 交叉辨认，简中暂译。 救援：Android 2.0.9 日英 quests.txt ID 408、stages.txt 第 29 行、areas.txt ID 3、items.txt ID 518。"
+		},
+		{
+			"id": "character-68",
+			"names": {
+				"zh-Hans": "桃山桃子",
+				"ja": "桃山ももこ",
+				"en": "Alice Munn"
+			},
+			"category": "佣兵",
+			"stats": {
+				"job": "飞行员",
+				"level": 29,
+				"contract": "佣兵招募、佣兵合约"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 charas.txt 第 69 行、jobs.txt 第 1 行，manual.txt 第 28–29 节。职业及等级列参照 https://wikiwiki.jp/kairoparknew/airplane/05 交叉辨认，简中暂译。"
+		},
+		{
+			"id": "character-69",
+			"names": {
+				"zh-Hans": "绿川彦麻吕",
+				"ja": "緑川ひこ麿",
+				"en": "Jim Hicks"
+			},
+			"category": "佣兵",
+			"stats": {
+				"job": "游骑兵",
+				"level": 30,
+				"contract": "佣兵招募、佣兵合约"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 charas.txt 第 70 行、jobs.txt 第 3 行，manual.txt 第 28–29 节。职业及等级列参照 https://wikiwiki.jp/kairoparknew/airplane/05 交叉辨认，简中暂译。"
+		},
+		{
+			"id": "character-70",
+			"names": {
+				"zh-Hans": "鸭川光",
+				"ja": "鴨川ひかる",
+				"en": "Julia Clay"
+			},
+			"category": "佣兵",
+			"stats": {
+				"job": "飞行员",
+				"level": 31,
+				"contract": "佣兵招募、佣兵合约",
+				"rescue": "走不出森林",
+				"location": "竹林之森第4关",
+				"permit": "训练：清扫公园"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 charas.txt 第 71 行、jobs.txt 第 1 行，manual.txt 第 28–29 节。职业及等级列参照 https://wikiwiki.jp/kairoparknew/airplane/05 交叉辨认，简中暂译。 救援：Android 2.0.9 日英 quests.txt ID 409、stages.txt 第 33 行、areas.txt ID 7、items.txt ID 523。"
+		},
+		{
+			"id": "character-71",
+			"names": {
+				"zh-Hans": "西尔维安·布丁",
+				"ja": "ｼﾙﾋﾞｱﾝ･ﾌﾟﾘﾝ",
+				"en": "Bill Silvers"
+			},
+			"category": "佣兵",
+			"stats": {
+				"job": "飞行员",
+				"level": 32,
+				"contract": "佣兵招募、佣兵合约"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 charas.txt 第 72 行、jobs.txt 第 1 行，manual.txt 第 28–29 节。职业及等级列参照 https://wikiwiki.jp/kairoparknew/airplane/05 交叉辨认，简中暂译。"
+		},
+		{
+			"id": "character-72",
+			"names": {
+				"zh-Hans": "紫色绫子",
+				"ja": "ﾊﾟｰﾌﾟﾙ･綾子",
+				"en": "Violet Day"
+			},
+			"category": "佣兵",
+			"stats": {
+				"job": "机械师",
+				"level": 33,
+				"contract": "佣兵招募、佣兵合约"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 charas.txt 第 73 行、jobs.txt 第 2 行，manual.txt 第 28–29 节。职业及等级列参照 https://wikiwiki.jp/kairoparknew/airplane/05 交叉辨认，简中暂译。"
+		},
+		{
+			"id": "character-73",
+			"names": {
+				"zh-Hans": "神宫司小坏蛋",
+				"ja": "神宮司ﾁｮｲﾜﾙ",
+				"en": "Chuck Muntz"
+			},
+			"category": "佣兵",
+			"stats": {
+				"job": "游骑兵",
+				"level": 34,
+				"contract": "佣兵招募、佣兵合约",
+				"rescue": "林中遇险",
+				"location": "竹林之森第2关",
+				"permit": "训练：抢答竞赛"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 charas.txt 第 74 行、jobs.txt 第 3 行，manual.txt 第 28–29 节。职业及等级列参照 https://wikiwiki.jp/kairoparknew/airplane/05 交叉辨认，简中暂译。 救援：Android 2.0.9 日英 quests.txt ID 410、stages.txt 第 31 行、areas.txt ID 7、items.txt ID 505。"
+		},
+		{
+			"id": "character-74",
+			"names": {
+				"zh-Hans": "西尔维安广美",
+				"ja": "ｼﾙﾋﾞｱﾝひろみ",
+				"en": "Tia Silvers"
+			},
+			"category": "佣兵",
+			"stats": {
+				"job": "枪手",
+				"level": 35,
+				"contract": "佣兵招募、佣兵合约"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 charas.txt 第 75 行、jobs.txt 第 5 行，manual.txt 第 28–29 节。职业及等级列参照 https://wikiwiki.jp/kairoparknew/airplane/05 交叉辨认，简中暂译。"
+		},
+		{
+			"id": "character-75",
+			"names": {
+				"zh-Hans": "健康健太",
+				"ja": "すこやか健太",
+				"en": "Claude Bains"
+			},
+			"category": "佣兵",
+			"stats": {
+				"job": "消防员",
+				"level": 36,
+				"contract": "佣兵招募、佣兵合约"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 charas.txt 第 76 行、jobs.txt 第 6 行，manual.txt 第 28–29 节。职业及等级列参照 https://wikiwiki.jp/kairoparknew/airplane/05 交叉辨认，简中暂译。"
+		},
+		{
+			"id": "character-76",
+			"names": {
+				"zh-Hans": "大正丰",
+				"ja": "大正とよ",
+				"en": "Myrna Ray"
+			},
+			"category": "佣兵",
+			"stats": {
+				"job": "商人",
+				"level": 37,
+				"contract": "佣兵招募、佣兵合约",
+				"rescue": "方位不明",
+				"location": "诅咒之地第3关",
+				"permit": "训练：抗过载训练"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 charas.txt 第 77 行、jobs.txt 第 8 行，manual.txt 第 28–29 节。职业及等级列参照 https://wikiwiki.jp/kairoparknew/airplane/05 交叉辨认，简中暂译。 救援：Android 2.0.9 日英 quests.txt ID 411、stages.txt 第 36 行、areas.txt ID 9、items.txt ID 501。"
+		},
+		{
+			"id": "character-77",
+			"names": {
+				"zh-Hans": "荒川朋朋",
+				"ja": "荒川ぽんぽ",
+				"en": "Alex Orange"
+			},
+			"category": "佣兵",
+			"stats": {
+				"job": "工程师",
+				"level": 38,
+				"contract": "佣兵招募、佣兵合约"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 charas.txt 第 78 行、jobs.txt 第 10 行，manual.txt 第 28–29 节。职业及等级列参照 https://wikiwiki.jp/kairoparknew/airplane/05 交叉辨认，简中暂译。"
+		},
+		{
+			"id": "character-78",
+			"names": {
+				"zh-Hans": "梅干酸子",
+				"ja": "梅干ｽｯﾊﾟ子",
+				"en": "Cammy Plum"
+			},
+			"category": "佣兵",
+			"stats": {
+				"job": "神官",
+				"level": 39,
+				"contract": "佣兵招募、佣兵合约"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 charas.txt 第 79 行、jobs.txt 第 7 行，manual.txt 第 28–29 节。职业及等级列参照 https://wikiwiki.jp/kairoparknew/airplane/05 交叉辨认，简中暂译。"
+		},
+		{
+			"id": "character-79",
+			"names": {
+				"zh-Hans": "好样的初夫",
+				"ja": "ｸﾞｯｼﾞｮﾌﾞ初夫",
+				"en": "Bart Maxwell"
+			},
+			"category": "佣兵",
+			"stats": {
+				"job": "王牌飞行员",
+				"level": 40,
+				"contract": "佣兵招募、佣兵合约",
+				"rescue": "幽灵拦路",
+				"location": "诅咒之地第1关",
+				"permit": "训练：投香火钱"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 charas.txt 第 80 行、jobs.txt 第 4 行，manual.txt 第 28–29 节。职业及等级列参照 https://wikiwiki.jp/kairoparknew/airplane/05 交叉辨认，简中暂译。 救援：Android 2.0.9 日英 quests.txt ID 412、stages.txt 第 34 行、areas.txt ID 9、items.txt ID 524。"
+		},
+		{
+			"id": "character-80",
+			"names": {
+				"zh-Hans": "坂道登",
+				"ja": "坂道のぼり",
+				"en": "Rhea Hills"
+			},
+			"category": "佣兵",
+			"stats": {
+				"job": "商人",
+				"level": 41,
+				"contract": "佣兵招募、佣兵合约"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 charas.txt 第 81 行、jobs.txt 第 8 行，manual.txt 第 28–29 节。职业及等级列参照 https://wikiwiki.jp/kairoparknew/airplane/05 交叉辨认，简中暂译。"
+		},
+		{
+			"id": "character-81",
+			"names": {
+				"zh-Hans": "仲山工事",
+				"ja": "仲山工事",
+				"en": "Burt Morse"
+			},
+			"category": "佣兵",
+			"stats": {
+				"job": "工程师",
+				"level": 42,
+				"contract": "佣兵招募、佣兵合约"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 charas.txt 第 82 行、jobs.txt 第 10 行，manual.txt 第 28–29 节。职业及等级列参照 https://wikiwiki.jp/kairoparknew/airplane/05 交叉辨认，简中暂译。"
+		},
+		{
+			"id": "character-82",
+			"names": {
+				"zh-Hans": "赤坂兔女郎",
+				"ja": "赤坂ﾊﾞﾆｰ子",
+				"en": "Bunny Mays"
+			},
+			"category": "佣兵",
+			"stats": {
+				"job": "消防员",
+				"level": 43,
+				"contract": "佣兵招募、佣兵合约",
+				"rescue": "强风停飞",
+				"location": "龙卷大草原第2关",
+				"permit": "训练：摩托车赛"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 charas.txt 第 83 行、jobs.txt 第 6 行，manual.txt 第 28–29 节。职业及等级列参照 https://wikiwiki.jp/kairoparknew/airplane/05 交叉辨认，简中暂译。 救援：Android 2.0.9 日英 quests.txt ID 413、stages.txt 第 39 行、areas.txt ID 10、items.txt ID 510。"
+		},
+		{
+			"id": "character-83",
+			"names": {
+				"zh-Hans": "斋藤道夫",
+				"ja": "斉藤みちお",
+				"en": "Chip Powers"
+			},
+			"category": "佣兵",
+			"stats": {
+				"job": "商人",
+				"level": 44,
+				"contract": "佣兵招募、佣兵合约"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 charas.txt 第 84 行、jobs.txt 第 8 行，manual.txt 第 28–29 节。职业及等级列参照 https://wikiwiki.jp/kairoparknew/airplane/05 交叉辨认，简中暂译。"
+		},
+		{
+			"id": "character-84",
+			"names": {
+				"zh-Hans": "西成纪惠",
+				"ja": "西成のりえ",
+				"en": "Wendy West"
+			},
+			"category": "佣兵",
+			"stats": {
+				"job": "神官",
+				"level": 45,
+				"contract": "佣兵招募、佣兵合约"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 charas.txt 第 85 行、jobs.txt 第 7 行，manual.txt 第 28–29 节。职业及等级列参照 https://wikiwiki.jp/kairoparknew/airplane/05 交叉辨认，简中暂译。"
+		},
+		{
+			"id": "character-85",
+			"names": {
+				"zh-Hans": "中分青道",
+				"ja": "中分あお道",
+				"en": "Lori Rhodes"
+			},
+			"category": "佣兵",
+			"stats": {
+				"job": "王牌飞行员",
+				"level": 46,
+				"contract": "佣兵招募、佣兵合约",
+				"rescue": "飞机起火",
+				"location": "乌尔卡努火山带第3关",
+				"permit": "训练：格斗游戏"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 charas.txt 第 86 行、jobs.txt 第 4 行，manual.txt 第 28–29 节。职业及等级列参照 https://wikiwiki.jp/kairoparknew/airplane/05 交叉辨认，简中暂译。 救援：Android 2.0.9 日英 quests.txt ID 414、stages.txt 第 44 行、areas.txt ID 15、items.txt ID 519。"
+		},
+		{
+			"id": "character-86",
+			"names": {
+				"zh-Hans": "蓝帽香织",
+				"ja": "青帽かをり",
+				"en": "Hattie Dorn"
+			},
+			"category": "佣兵",
+			"stats": {
+				"job": "消防员",
+				"level": 47,
+				"contract": "佣兵招募、佣兵合约"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 charas.txt 第 87 行、jobs.txt 第 6 行，manual.txt 第 28–29 节。职业及等级列参照 https://wikiwiki.jp/kairoparknew/airplane/05 交叉辨认，简中暂译。"
+		},
+		{
+			"id": "character-87",
+			"names": {
+				"zh-Hans": "吉田芦荟之助",
+				"ja": "吉田ｱﾛｴの助",
+				"en": "Alo Borne"
+			},
+			"category": "佣兵",
+			"stats": {
+				"job": "工程师",
+				"level": 48,
+				"contract": "佣兵招募、佣兵合约"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 charas.txt 第 88 行、jobs.txt 第 10 行，manual.txt 第 28–29 节。职业及等级列参照 https://wikiwiki.jp/kairoparknew/airplane/05 交叉辨认，简中暂译。"
+		},
+		{
+			"id": "character-88",
+			"names": {
+				"zh-Hans": "伊丽莎比特DX",
+				"ja": "ｴﾘｻﾞﾋﾞｰﾄDX",
+				"en": "Lizzie DX"
+			},
+			"category": "佣兵",
+			"stats": {
+				"job": "枪手",
+				"level": 49,
+				"contract": "佣兵招募、佣兵合约",
+				"rescue": "浓雾受困",
+				"location": "迷雾原野第3关",
+				"permit": "训练：瀑布修行"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 charas.txt 第 89 行、jobs.txt 第 5 行，manual.txt 第 28–29 节。职业及等级列参照 https://wikiwiki.jp/kairoparknew/airplane/05 交叉辨认，简中暂译。 救援：Android 2.0.9 日英 quests.txt ID 415、stages.txt 第 48 行、areas.txt ID 13、items.txt ID 525。"
+		},
+		{
+			"id": "character-89",
+			"names": {
+				"zh-Hans": "岩槻健二",
+				"ja": "岩槻ケンヂ",
+				"en": "Sid Delicious"
+			},
+			"category": "佣兵",
+			"stats": {
+				"job": "枪手",
+				"level": 50,
+				"contract": "佣兵招募、佣兵合约"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 charas.txt 第 90 行、jobs.txt 第 5 行，manual.txt 第 28–29 节。职业及等级列参照 https://wikiwiki.jp/kairoparknew/airplane/05 交叉辨认，简中暂译。"
+		},
+		{
+			"id": "character-90",
+			"names": {
+				"zh-Hans": "桃色缎带",
+				"ja": "桃色りぼん",
+				"en": "Pinky Ribbon"
+			},
+			"category": "佣兵",
+			"stats": {
+				"job": "神官",
+				"level": 51,
+				"contract": "佣兵招募、佣兵合约"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 charas.txt 第 91 行、jobs.txt 第 7 行，manual.txt 第 28–29 节。职业及等级列参照 https://wikiwiki.jp/kairoparknew/airplane/05 交叉辨认，简中暂译。"
+		},
+		{
+			"id": "character-91",
+			"names": {
+				"zh-Hans": "海藻濑尾",
+				"ja": "めかぶのせお",
+				"en": "Frank Greene"
+			},
+			"category": "佣兵",
+			"stats": {
+				"job": "消防员",
+				"level": 52,
+				"contract": "佣兵招募、佣兵合约",
+				"rescue": "返程燃料耗尽",
+				"location": "迷雾原野第4关",
+				"permit": "训练：阿尔卑斯登山"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 charas.txt 第 92 行、jobs.txt 第 6 行，manual.txt 第 28–29 节。职业及等级列参照 https://wikiwiki.jp/kairoparknew/airplane/05 交叉辨认，简中暂译。 救援：Android 2.0.9 日英 quests.txt ID 416、stages.txt 第 49 行、areas.txt ID 13、items.txt ID 503。"
+		},
+		{
+			"id": "character-92",
+			"names": {
+				"zh-Hans": "雪山浮美",
+				"ja": "雪山むくみ",
+				"en": "Eva Snow"
+			},
+			"category": "佣兵",
+			"stats": {
+				"job": "商人",
+				"level": 53,
+				"contract": "佣兵招募、佣兵合约"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 charas.txt 第 93 行、jobs.txt 第 8 行，manual.txt 第 28–29 节。职业及等级列参照 https://wikiwiki.jp/kairoparknew/airplane/05 交叉辨认，简中暂译。"
+		},
+		{
+			"id": "character-93",
+			"names": {
+				"zh-Hans": "灰原武纪",
+				"ja": "灰原たけのり",
+				"en": "Nori Haibaru"
+			},
+			"category": "佣兵",
+			"stats": {
+				"job": "神官",
+				"level": 54,
+				"contract": "佣兵招募、佣兵合约"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 charas.txt 第 94 行、jobs.txt 第 7 行，manual.txt 第 28–29 节。职业及等级列参照 https://wikiwiki.jp/kairoparknew/airplane/05 交叉辨认，简中暂译。"
+		},
+		{
+			"id": "character-94",
+			"names": {
+				"zh-Hans": "横山朋吉",
+				"ja": "横山ぽんち",
+				"en": "Punch Hayes"
+			},
+			"category": "佣兵",
+			"stats": {
+				"job": "消防员",
+				"level": 56,
+				"contract": "佣兵招募、佣兵合约"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 charas.txt 第 95 行、jobs.txt 第 6 行，manual.txt 第 28–29 节。职业及等级列参照 https://wikiwiki.jp/kairoparknew/airplane/05 交叉辨认，简中暂译。"
+		},
+		{
+			"id": "character-95",
+			"names": {
+				"zh-Hans": "伯爵绿茶子",
+				"ja": "ｱｰﾙｸﾞﾘｰﾝ茶子",
+				"en": "Dolly Grey"
+			},
+			"category": "佣兵",
+			"stats": {
+				"job": "王牌飞行员",
+				"level": 57,
+				"contract": "佣兵招募、佣兵合约"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 charas.txt 第 96 行、jobs.txt 第 4 行，manual.txt 第 28–29 节。职业及等级列参照 https://wikiwiki.jp/kairoparknew/airplane/05 交叉辨认，简中暂译。"
+		},
+		{
+			"id": "character-96",
+			"names": {
+				"zh-Hans": "飞机头石神井",
+				"ja": "ﾘｰｾﾞﾝﾄ石神井",
+				"en": "Gary Regent"
+			},
+			"category": "佣兵",
+			"stats": {
+				"job": "工程师",
+				"level": 58,
+				"contract": "佣兵招募、佣兵合约"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 charas.txt 第 97 行、jobs.txt 第 10 行，manual.txt 第 28–29 节。职业及等级列参照 https://wikiwiki.jp/kairoparknew/airplane/05 交叉辨认，简中暂译。"
+		},
+		{
+			"id": "character-97",
+			"names": {
+				"zh-Hans": "八王子初音",
+				"ja": "八王子はつね",
+				"en": "Mary Prince"
+			},
+			"category": "佣兵",
+			"stats": {
+				"job": "神官",
+				"level": 59,
+				"contract": "佣兵招募、佣兵合约"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 charas.txt 第 98 行、jobs.txt 第 7 行，manual.txt 第 28–29 节。职业及等级列参照 https://wikiwiki.jp/kairoparknew/airplane/05 交叉辨认，简中暂译。"
+		},
+		{
+			"id": "character-98",
+			"names": {
+				"zh-Hans": "金发闪闪",
+				"ja": "ﾊﾟﾂｷﾝ･ｷﾝｷｰﾗ",
+				"en": "Claus Stripe"
+			},
+			"category": "佣兵",
+			"stats": {
+				"job": "王牌飞行员",
+				"level": 60,
+				"contract": "佣兵招募、佣兵合约"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 charas.txt 第 99 行、jobs.txt 第 4 行，manual.txt 第 28–29 节。职业及等级列参照 https://wikiwiki.jp/kairoparknew/airplane/05 交叉辨认，简中暂译。"
+		},
+		{
+			"id": "character-99",
+			"names": {
+				"zh-Hans": "藤子富士子",
+				"ja": "藤子富士子",
+				"en": "Marie Antoin"
+			},
+			"category": "佣兵",
+			"stats": {
+				"job": "商人",
+				"level": 61,
+				"contract": "佣兵招募、佣兵合约"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 charas.txt 第 100 行、jobs.txt 第 8 行，manual.txt 第 28–29 节。职业及等级列参照 https://wikiwiki.jp/kairoparknew/airplane/05 交叉辨认，简中暂译。"
+		},
+		{
+			"id": "character-100",
+			"names": {
+				"zh-Hans": "志村茶太郎",
+				"ja": "志村茶太郎",
+				"en": "Saburo Mura"
+			},
+			"category": "佣兵",
+			"stats": {
+				"job": "枪手",
+				"level": 62,
+				"contract": "佣兵招募、佣兵合约",
+				"rescue": "海难",
+				"location": "萨尔加大洋第1关",
+				"permit": "训练：拳击健身"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 charas.txt 第 101 行、jobs.txt 第 5 行，manual.txt 第 28–29 节。职业及等级列参照 https://wikiwiki.jp/kairoparknew/airplane/05 交叉辨认，简中暂译。 救援：Android 2.0.9 日英 quests.txt ID 419、stages.txt 第 54 行、areas.txt ID 18、items.txt ID 520。"
+		},
+		{
+			"id": "character-101",
+			"names": {
+				"zh-Hans": "阪部优子",
+				"ja": "阪部ゆーこ",
+				"en": "Jenny Katz"
+			},
+			"category": "佣兵",
+			"stats": {
+				"job": "王牌飞行员",
+				"level": 63,
+				"contract": "佣兵招募、佣兵合约"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 charas.txt 第 102 行、jobs.txt 第 4 行，manual.txt 第 28–29 节。职业及等级列参照 https://wikiwiki.jp/kairoparknew/airplane/05 交叉辨认，简中暂译。"
+		},
+		{
+			"id": "character-102",
+			"names": {
+				"zh-Hans": "宫田四驱朗",
+				"ja": "宮田四駆朗",
+				"en": "Mark Gruber"
+			},
+			"category": "佣兵",
+			"stats": {
+				"job": "工程师",
+				"level": 64,
+				"contract": "佣兵招募、佣兵合约"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 charas.txt 第 103 行、jobs.txt 第 10 行，manual.txt 第 28–29 节。职业及等级列参照 https://wikiwiki.jp/kairoparknew/airplane/05 交叉辨认，简中暂译。"
+		},
+		{
+			"id": "character-103",
+			"names": {
+				"zh-Hans": "卷发珍珠",
+				"ja": "巻髪パール",
+				"en": "Pearl Paul"
+			},
+			"category": "佣兵",
+			"stats": {
+				"job": "商人",
+				"level": 65,
+				"contract": "佣兵招募、佣兵合约",
+				"rescue": "海上迫降",
+				"location": "萨尔加大洋第4关",
+				"permit": "训练：领悟心眼"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 charas.txt 第 104 行、jobs.txt 第 8 行，manual.txt 第 28–29 节。职业及等级列参照 https://wikiwiki.jp/kairoparknew/airplane/05 交叉辨认，简中暂译。 救援：Android 2.0.9 日英 quests.txt ID 420、stages.txt 第 57 行、areas.txt ID 18、items.txt ID 516。"
+		},
+		{
+			"id": "character-104",
+			"names": {
+				"zh-Hans": "大宫正幸",
+				"ja": "大宮まさゆき",
+				"en": "Masa Miya"
+			},
+			"category": "佣兵",
+			"stats": {
+				"job": "枪手",
+				"level": 66,
+				"contract": "佣兵招募、佣兵合约"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 charas.txt 第 105 行、jobs.txt 第 5 行，manual.txt 第 28–29 节。职业及等级列参照 https://wikiwiki.jp/kairoparknew/airplane/05 交叉辨认，简中暂译。"
+		},
+		{
+			"id": "character-105",
+			"names": {
+				"zh-Hans": "青山千美美",
+				"ja": "青山ちみみ",
+				"en": "Mimi Townes"
+			},
+			"category": "佣兵",
+			"stats": {
+				"job": "消防员",
+				"level": 67,
+				"contract": "佣兵招募、佣兵合约"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 charas.txt 第 106 行、jobs.txt 第 6 行，manual.txt 第 28–29 节。职业及等级列参照 https://wikiwiki.jp/kairoparknew/airplane/05 交叉辨认，简中暂译。"
+		},
+		{
+			"id": "character-106",
+			"names": {
+				"zh-Hans": "毛茸茸房男",
+				"ja": "ﾌｻﾌｰｻ･ふさお",
+				"en": "Justin Peeper"
+			},
+			"category": "佣兵",
+			"stats": {
+				"job": "王牌飞行员",
+				"level": 68,
+				"contract": "佣兵招募、佣兵合约",
+				"rescue": "仪表失灵",
+				"location": "雷电丘陵第2关",
+				"permit": "训练：古典音乐鉴赏"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 charas.txt 第 107 行、jobs.txt 第 4 行，manual.txt 第 28–29 节。职业及等级列参照 https://wikiwiki.jp/kairoparknew/airplane/05 交叉辨认，简中暂译。 救援：Android 2.0.9 日英 quests.txt ID 421、stages.txt 第 59 行、areas.txt ID 12、items.txt ID 506。"
+		},
+		{
+			"id": "character-107",
+			"names": {
+				"zh-Hans": "都绿",
+				"ja": "都みどり",
+				"en": "Midori Greene"
+			},
+			"category": "佣兵",
+			"stats": {
+				"job": "神官",
+				"level": 69,
+				"contract": "佣兵招募、佣兵合约"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 charas.txt 第 108 行、jobs.txt 第 7 行，manual.txt 第 28–29 节。职业及等级列参照 https://wikiwiki.jp/kairoparknew/airplane/05 交叉辨认，简中暂译。"
+		},
+		{
+			"id": "character-108",
+			"names": {
+				"zh-Hans": "甲贺伊贺藏",
+				"ja": "甲賀いがぞう",
+				"en": "Igazo Iga"
+			},
+			"category": "佣兵",
+			"stats": {
+				"job": "狙击手",
+				"level": 70,
+				"contract": "佣兵招募、佣兵合约"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 charas.txt 第 109 行、jobs.txt 第 16 行，manual.txt 第 28–29 节。职业及等级列参照 https://wikiwiki.jp/kairoparknew/airplane/05 交叉辨认，简中暂译。"
+		},
+		{
+			"id": "character-109",
+			"names": {
+				"zh-Hans": "榎本纯",
+				"ja": "榎本ジュン",
+				"en": "June Summers"
+			},
+			"category": "佣兵",
+			"stats": {
+				"job": "学者",
+				"level": 71,
+				"contract": "佣兵招募、佣兵合约"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 charas.txt 第 110 行、jobs.txt 第 14 行，manual.txt 第 28–29 节。职业及等级列参照 https://wikiwiki.jp/kairoparknew/airplane/05 交叉辨认，简中暂译。"
+		},
+		{
+			"id": "character-110",
+			"names": {
+				"zh-Hans": "山田顿·塞纳男",
+				"ja": "ﾔﾏﾀﾞﾄﾝ･ｾﾅｵ",
+				"en": "Red Crimson"
+			},
+			"category": "佣兵",
+			"stats": {
+				"job": "顶尖飞行员",
+				"level": 72,
+				"contract": "佣兵招募、佣兵合约"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 charas.txt 第 111 行、jobs.txt 第 9 行，manual.txt 第 28–29 节。职业及等级列参照 https://wikiwiki.jp/kairoparknew/airplane/05 交叉辨认，简中暂译。"
+		},
+		{
+			"id": "character-111",
+			"names": {
+				"zh-Hans": "施奈策武美",
+				"ja": "ｼｭﾅｲﾂｧｰ武美",
+				"en": "Ann Schwitzer"
+			},
+			"category": "佣兵",
+			"stats": {
+				"job": "骑士",
+				"level": 73,
+				"contract": "佣兵招募、佣兵合约"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 charas.txt 第 112 行、jobs.txt 第 12 行，manual.txt 第 28–29 节。职业及等级列参照 https://wikiwiki.jp/kairoparknew/airplane/05 交叉辨认，简中暂译。"
+		},
+		{
+			"id": "character-112",
+			"names": {
+				"zh-Hans": "阵内名人",
+				"ja": "陣内名人",
+				"en": "Kyle Hacker"
+			},
+			"category": "佣兵",
+			"stats": {
+				"job": "工匠大师",
+				"level": 74,
+				"contract": "佣兵招募、佣兵合约",
+				"rescue": "密林迷途",
+				"location": "阿曼佐密林第3关",
+				"permit": "训练：60公里行军"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 charas.txt 第 113 行、jobs.txt 第 18 行，manual.txt 第 28–29 节。职业及等级列参照 https://wikiwiki.jp/kairoparknew/airplane/05 交叉辨认，简中暂译。 救援：Android 2.0.9 日英 quests.txt ID 422、stages.txt 第 64 行、areas.txt ID 17、items.txt ID 502。"
+		},
+		{
+			"id": "character-113",
+			"names": {
+				"zh-Hans": "茂名川蜜瓜",
+				"ja": "茂名川メロン",
+				"en": "Melon Park"
+			},
+			"category": "佣兵",
+			"stats": {
+				"job": "小丑",
+				"level": 75,
+				"contract": "佣兵招募、佣兵合约"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 charas.txt 第 114 行、jobs.txt 第 11 行，manual.txt 第 28–29 节。职业及等级列参照 https://wikiwiki.jp/kairoparknew/airplane/05 交叉辨认，简中暂译。"
+		},
+		{
+			"id": "character-114",
+			"names": {
+				"zh-Hans": "山下辰则",
+				"ja": "山下辰則",
+				"en": "Brice Banner"
+			},
+			"category": "佣兵",
+			"stats": {
+				"job": "学者",
+				"level": 76,
+				"contract": "佣兵招募、佣兵合约"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 charas.txt 第 115 行、jobs.txt 第 14 行，manual.txt 第 28–29 节。职业及等级列参照 https://wikiwiki.jp/kairoparknew/airplane/05 交叉辨认，简中暂译。"
+		},
+		{
+			"id": "character-115",
+			"names": {
+				"zh-Hans": "国仲波妮",
+				"ja": "国仲ぽにえ",
+				"en": "Lisa Mack"
+			},
+			"category": "佣兵",
+			"stats": {
+				"job": "狙击手",
+				"level": 77,
+				"contract": "佣兵招募、佣兵合约",
+				"rescue": "密林坠机",
+				"location": "阿曼佐密林第1关",
+				"permit": "训练：泡温泉"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 charas.txt 第 116 行、jobs.txt 第 16 行，manual.txt 第 28–29 节。职业及等级列参照 https://wikiwiki.jp/kairoparknew/airplane/05 交叉辨认，简中暂译。 救援：Android 2.0.9 日英 quests.txt ID 423、stages.txt 第 62 行、areas.txt ID 17、items.txt ID 526。"
+		},
+		{
+			"id": "character-116",
+			"names": {
+				"zh-Hans": "织田发髻",
+				"ja": "織田ﾁｮﾏｹﾞﾝ",
+				"en": "Chon Mage"
+			},
+			"category": "佣兵",
+			"stats": {
+				"job": "轰炸员",
+				"level": 78,
+				"contract": "佣兵招募、佣兵合约"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 charas.txt 第 117 行、jobs.txt 第 15 行，manual.txt 第 28–29 节。职业及等级列参照 https://wikiwiki.jp/kairoparknew/airplane/05 交叉辨认，简中暂译。"
+		},
+		{
+			"id": "character-117",
+			"names": {
+				"zh-Hans": "吉田空江",
+				"ja": "吉田そら江",
+				"en": "Sorae Yoshida"
+			},
+			"category": "佣兵",
+			"stats": {
+				"job": "顶尖飞行员",
+				"level": 79,
+				"contract": "佣兵招募、佣兵合约"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 charas.txt 第 118 行、jobs.txt 第 9 行，manual.txt 第 28–29 节。职业及等级列参照 https://wikiwiki.jp/kairoparknew/airplane/05 交叉辨认，简中暂译。"
+		},
+		{
+			"id": "character-118",
+			"names": {
+				"zh-Hans": "内藤勇气",
+				"ja": "内藤ゆうき",
+				"en": "Carl Lenz"
+			},
+			"category": "佣兵",
+			"stats": {
+				"job": "小丑",
+				"level": 80,
+				"contract": "佣兵招募、佣兵合约",
+				"rescue": "黑暗中寸步难行",
+				"location": "暗黑大陆第2关",
+				"permit": "训练：过山车"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 charas.txt 第 119 行、jobs.txt 第 11 行，manual.txt 第 28–29 节。职业及等级列参照 https://wikiwiki.jp/kairoparknew/airplane/05 交叉辨认，简中暂译。 救援：Android 2.0.9 日英 quests.txt ID 424、stages.txt 第 67 行、areas.txt ID 16、items.txt ID 511。"
+		},
+		{
+			"id": "character-119",
+			"names": {
+				"zh-Hans": "桥本朱江",
+				"ja": "橋本あかえ",
+				"en": "Tori Booker"
+			},
+			"category": "佣兵",
+			"stats": {
+				"job": "顶尖飞行员",
+				"level": 81,
+				"contract": "佣兵招募、佣兵合约"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 charas.txt 第 120 行、jobs.txt 第 9 行，manual.txt 第 28–29 节。职业及等级列参照 https://wikiwiki.jp/kairoparknew/airplane/05 交叉辨认，简中暂译。"
+		},
+		{
+			"id": "character-120",
+			"names": {
+				"zh-Hans": "四色摔跤手",
+				"ja": "四色レスラー",
+				"en": "Lucky Doro"
+			},
+			"category": "佣兵",
+			"stats": {
+				"job": "骑士",
+				"level": 82,
+				"contract": "佣兵招募、佣兵合约"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 charas.txt 第 121 行、jobs.txt 第 12 行，manual.txt 第 28–29 节。职业及等级列参照 https://wikiwiki.jp/kairoparknew/airplane/05 交叉辨认，简中暂译。"
+		},
+		{
+			"id": "character-121",
+			"names": {
+				"zh-Hans": "面具女孩",
+				"ja": "御面ガール",
+				"en": "Masked Girl"
+			},
+			"category": "佣兵",
+			"stats": {
+				"job": "狙击手",
+				"level": 83,
+				"contract": "佣兵招募、佣兵合约",
+				"rescue": "外面有脚步声",
+				"location": "暗黑大陆第3关",
+				"permit": "训练：忍者教室"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 charas.txt 第 122 行、jobs.txt 第 16 行，manual.txt 第 28–29 节。职业及等级列参照 https://wikiwiki.jp/kairoparknew/airplane/05 交叉辨认，简中暂译。 救援：Android 2.0.9 日英 quests.txt ID 425、stages.txt 第 68 行、areas.txt ID 16、items.txt ID 521。"
+		},
+		{
+			"id": "character-122",
+			"names": {
+				"zh-Hans": "爱达荷土豆琳",
+				"ja": "ｱｲﾀﾞﾎ･ﾎﾟﾃﾄﾘﾝ",
+				"en": "Spuds Tater"
+			},
+			"category": "佣兵",
+			"stats": {
+				"job": "轰炸员",
+				"level": 84,
+				"contract": "佣兵招募、佣兵合约"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 charas.txt 第 123 行、jobs.txt 第 15 行，manual.txt 第 28–29 节。职业及等级列参照 https://wikiwiki.jp/kairoparknew/airplane/05 交叉辨认，简中暂译。"
+		},
+		{
+			"id": "character-123",
+			"names": {
+				"zh-Hans": "及川洋子",
+				"ja": "及川ようこ",
+				"en": "Loni Farkas"
+			},
+			"category": "佣兵",
+			"stats": {
+				"job": "工匠大师",
+				"level": 85,
+				"contract": "佣兵招募、佣兵合约"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 charas.txt 第 124 行、jobs.txt 第 18 行，manual.txt 第 28–29 节。职业及等级列参照 https://wikiwiki.jp/kairoparknew/airplane/05 交叉辨认，简中暂译。"
+		}
+	]
+}

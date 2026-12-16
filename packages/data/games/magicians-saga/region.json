@@ -1,0 +1,251 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "magicians-saga",
+	"type": "region",
+	"label": "任务区域（暂译）",
+	"columns": {
+		"need": {
+			"label": "区域开放条件"
+		},
+		"quests": {
+			"label": "区域关卡"
+		},
+		"level": {
+			"label": "关卡等级范围"
+		},
+		"boss": {
+			"label": "区域首领"
+		},
+		"equipment": {
+			"label": "通关宝箱装备"
+		},
+		"partner": {
+			"label": "首领战对应伙伴"
+		},
+		"rescueSum": {
+			"label": "各关各过一次合计救援",
+			"suffix": "人"
+		},
+		"rescueBest": {
+			"label": "单关救援最多"
+		},
+		"hint": {
+			"label": "沿途怪物属性提示"
+		}
+	},
+	"items": [
+		{
+			"id": "region-0",
+			"names": {
+				"zh-Hans": "草原",
+				"ja": "草原",
+				"en": "Plain"
+			},
+			"stats": {
+				"need": "初始开放",
+				"quests": "草原第1关、草原第2关、草原第3关、草原第4关、草原首领战",
+				"level": "1–6",
+				"boss": "巨蝎",
+				"partner": "杂技师",
+				"equipment": "帽子 #4、服装 #5、桧木之杖、帽子 #9",
+				"rescueSum": 75,
+				"rescueBest": "草原首领战 · 25 人",
+				"hint": "火属性常见"
+			},
+			"unlock": {
+				"zh-Hans": "初始开放"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Area ID 0 → Quest ID 1–5、日文 Treasure ID 34–38；https://wikiwiki.jp/kairoparknew/wizardquest/02；救援合计按本区各关救援人数相加，简中暂译；Chara ID 71、Voice ID 49"
+		},
+		{
+			"id": "region-1",
+			"names": {
+				"zh-Hans": "森林",
+				"ja": "森林",
+				"en": "Forest"
+			},
+			"stats": {
+				"need": "打通草原首领战",
+				"quests": "森林第1关、森林第2关、森林第3关、森林第4关、森林第5关、森林第6关、森林首领战",
+				"level": "5–22",
+				"boss": "飞翼骑士",
+				"partner": "枪手",
+				"equipment": "帽子 #11、服装 #7、水之杖、帽子 #13",
+				"rescueSum": 140,
+				"rescueBest": "森林首领战 · 35 人",
+				"hint": "雷属性常见"
+			},
+			"unlock": {
+				"zh-Hans": "打通草原首领战"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Area ID 1 → Quest ID 6–12、日文 Treasure ID 39–45；https://wikiwiki.jp/kairoparknew/wizardquest/02；救援合计按本区各关救援人数相加，简中暂译；Chara ID 72、Voice ID 50"
+		},
+		{
+			"id": "region-2",
+			"names": {
+				"zh-Hans": "雪原",
+				"ja": "雪原",
+				"en": "Snow"
+			},
+			"stats": {
+				"need": "打通草原首领战",
+				"quests": "雪原第1关、雪原第2关、雪原第3关、雪原第4关、雪原第5关、雪原第6关、雪原首领战",
+				"level": "16–39",
+				"boss": "开罗君",
+				"partner": "功夫少女",
+				"equipment": "帽子 #17、服装 #10、微火之杖、帽子 #20",
+				"rescueSum": 140,
+				"rescueBest": "雪原首领战 · 35 人",
+				"hint": "水属性常见"
+			},
+			"unlock": {
+				"zh-Hans": "打通草原首领战"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Area ID 2 → Quest ID 13–19、日文 Treasure ID 46–52；https://wikiwiki.jp/kairoparknew/wizardquest/02；救援合计按本区各关救援人数相加，简中暂译；Chara ID 73、Voice ID 51"
+		},
+		{
+			"id": "region-3",
+			"names": {
+				"zh-Hans": "岩山",
+				"ja": "岩山",
+				"en": "Mountain"
+			},
+			"stats": {
+				"need": "打通森林首领战",
+				"quests": "岩山第1关、岩山第2关、岩山第3关、岩山第4关、岩山第5关、岩山第6关、岩山第7关、岩山首领战",
+				"level": "28–55",
+				"boss": "天使开罗君",
+				"partner": "小丑",
+				"equipment": "帽子 #24、服装 #13、闪光之杖、帽子 #27",
+				"rescueSum": 180,
+				"rescueBest": "岩山首领战 · 40 人",
+				"hint": "雷属性常见"
+			},
+			"unlock": {
+				"zh-Hans": "打通森林首领战"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Area ID 3 → Quest ID 20–27、日文 Treasure ID 53–60；https://wikiwiki.jp/kairoparknew/wizardquest/02；救援合计按本区各关救援人数相加，简中暂译；Chara ID 74、Voice ID 52"
+		},
+		{
+			"id": "region-4",
+			"names": {
+				"zh-Hans": "沙漠",
+				"ja": "砂漠",
+				"en": "Desert"
+			},
+			"stats": {
+				"need": "打通雪原首领战",
+				"quests": "沙漠第1关、沙漠第2关、沙漠第3关、沙漠第4关、沙漠第5关、沙漠第6关、沙漠第7关、沙漠首领战",
+				"level": "45–68",
+				"boss": "厨师开罗君",
+				"partner": "王子",
+				"equipment": "帽子 #30、服装 #15、静电之杖、帽子 #34",
+				"rescueSum": 180,
+				"rescueBest": "沙漠首领战 · 40 人",
+				"hint": "火属性常见"
+			},
+			"unlock": {
+				"zh-Hans": "打通雪原首领战"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Area ID 4 → Quest ID 28–35、日文 Treasure ID 61–68；https://wikiwiki.jp/kairoparknew/wizardquest/02；救援合计按本区各关救援人数相加，简中暂译；Chara ID 75、Voice ID 53"
+		},
+		{
+			"id": "region-5",
+			"names": {
+				"zh-Hans": "沼泽",
+				"ja": "沼地",
+				"en": "Swamp"
+			},
+			"stats": {
+				"need": "打通岩山首领战",
+				"quests": "沼泽第1关、沼泽第2关、沼泽第3关、沼泽第4关、沼泽第5关、沼泽第6关、沼泽第7关、沼泽第8关、沼泽第9关、沼泽首领战",
+				"level": "65–88",
+				"boss": "开罗君",
+				"partner": "摔跤手",
+				"equipment": "帽子 #37、服装 #19、温柔之杖、帽子 #39",
+				"rescueSum": 275,
+				"rescueBest": "沼泽首领战 · 50 人",
+				"hint": "水属性常见"
+			},
+			"unlock": {
+				"zh-Hans": "打通岩山首领战"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Area ID 5 → Quest ID 36–45、日文 Treasure ID 69–78；https://wikiwiki.jp/kairoparknew/wizardquest/02；救援合计按本区各关救援人数相加，简中暂译；Chara ID 76、Voice ID 54"
+		},
+		{
+			"id": "region-6",
+			"names": {
+				"zh-Hans": "城下町",
+				"ja": "城下町",
+				"en": "Town"
+			},
+			"stats": {
+				"need": "打通沙漠首领战",
+				"quests": "城下町第1关、城下町第2关、城下町第3关、城下町第4关、城下町第5关、城下町第6关、城下町第7关、城下町第8关、城下町第9关、城下町首领战",
+				"level": "80–105",
+				"boss": "国王开罗君",
+				"partner": "猫",
+				"equipment": "帽子 #42、服装 #22、铁杖、帽子 #46",
+				"rescueSum": 275,
+				"rescueBest": "城下町首领战 · 50 人",
+				"hint": "雷属性常见"
+			},
+			"unlock": {
+				"zh-Hans": "打通沙漠首领战"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Area ID 6 → Quest ID 46–55、日文 Treasure ID 79–88；https://wikiwiki.jp/kairoparknew/wizardquest/02；救援合计按本区各关救援人数相加，简中暂译；Chara ID 77、Voice ID 55"
+		},
+		{
+			"id": "region-7",
+			"names": {
+				"zh-Hans": "火山",
+				"ja": "火山",
+				"en": "Volcano"
+			},
+			"stats": {
+				"need": "打通城下町首领战",
+				"quests": "火山第1关、火山第2关、火山第3关、火山第4关、火山第5关、火山第6关、火山第7关、火山第8关、火山第9关、火山首领战",
+				"level": "100–500",
+				"boss": "歪罗君（火山）",
+				"partner": "歪罗君",
+				"equipment": "帽子 #49、服装 #28、开罗之杖、帽子 #53",
+				"rescueSum": 275,
+				"rescueBest": "火山首领战 · 50 人",
+				"hint": "多种属性混杂"
+			},
+			"unlock": {
+				"zh-Hans": "打通城下町首领战"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Area ID 7 → Quest ID 56–65、日文 Treasure ID 89–98；https://wikiwiki.jp/kairoparknew/wizardquest/02；救援合计按本区各关救援人数相加，简中暂译；Chara ID 78、Voice ID 56"
+		},
+		{
+			"id": "region-8",
+			"names": {
+				"zh-Hans": "大火山",
+				"ja": "大火山",
+				"en": "Big Volcano"
+			},
+			"stats": {
+				"need": "打通火山首领战",
+				"quests": "大火山第1关、大火山第2关、大火山第3关、大火山第4关、大火山第5关、大火山第6关、大火山第7关、大火山第8关、大火山第9关、大火山首领战",
+				"level": "100–500",
+				"boss": "歪罗君（大火山）",
+				"rescueSum": 110,
+				"rescueBest": "大火山首领战 · 20 人"
+			},
+			"unlock": {
+				"zh-Hans": "打通火山首领战"
+			},
+			"verified": false,
+			"source": "Android 联网版 1.4.0 日英原表 Area ID 8 → Quest ID 66–75、日文 Treasure ID 99–108；https://wikiwiki.jp/kairoparknew/wizardquest/02；救援合计按本区各关救援人数相加，简中暂译"
+		}
+	]
+}

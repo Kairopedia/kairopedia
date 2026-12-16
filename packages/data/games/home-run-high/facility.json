@@ -1,0 +1,2020 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "home-run-high",
+	"type": "facility",
+	"label": "校园设施建造费与等级效果",
+	"columns": {
+		"kind": {
+			"label": "分类"
+		},
+		"cost": {
+			"label": "基础建造费（G）"
+		},
+		"increase": {
+			"label": "每多一座加价（%）"
+		},
+		"monthly": {
+			"label": "月费（1级→10级）"
+		},
+		"fee": {
+			"label": "使用费（1级→10级）"
+		},
+		"study": {
+			"label": "学习（1级→10级）"
+		},
+		"sport": {
+			"label": "运动（1级→10级）"
+		},
+		"play": {
+			"label": "游乐（1级→10级）"
+		},
+		"nature": {
+			"label": "自然（1级→10级）"
+		},
+		"points": {
+			"label": "使用所得点数类型（估计）"
+		},
+		"unlock": {
+			"label": "获得途径"
+		},
+		"matchGate": {
+			"label": "首胜赛事门槛与报名费"
+		}
+	},
+	"items": [
+		{
+			"id": "facility-1",
+			"names": {
+				"zh-Hans": "砖块道路",
+				"zh-Hant": "磚塊道路",
+				"ja": "レンガの道",
+				"en": "Brick Paving"
+			},
+			"stats": {
+				"kind": "设备",
+				"cost": 100,
+				"monthly": "10 → 100",
+				"study": "1 → 3",
+				"points": "自然点数",
+				"unlock": "游戏开始时即可使用"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 1 行（编号 0）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-2",
+			"names": {
+				"zh-Hans": "柏油路",
+				"zh-Hant": "柏油路",
+				"ja": "アスファルト",
+				"en": "Asphalt"
+			},
+			"stats": {
+				"kind": "设备",
+				"cost": 100,
+				"monthly": "10 → 100",
+				"points": "自然点数",
+				"unlock": "游戏开始时即可使用"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 2 行（编号 1）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-3",
+			"names": {
+				"zh-Hans": "草地",
+				"zh-Hant": "草地",
+				"ja": "芝生",
+				"en": "Grass"
+			},
+			"stats": {
+				"kind": "设备",
+				"cost": 200,
+				"monthly": "20 → 160",
+				"play": "1 → 3",
+				"points": "自然点数",
+				"unlock": "学校自然等级1（0点数）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 3 行（编号 2）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-4",
+			"names": {
+				"zh-Hans": "花岗岩道路",
+				"zh-Hant": "花崗岩道路",
+				"ja": "みかげ石の道",
+				"en": "Granite Paving"
+			},
+			"stats": {
+				"kind": "设备",
+				"cost": 300,
+				"monthly": "20 → 180",
+				"sport": "1 → 3",
+				"points": "自然点数",
+				"unlock": "学校自然等级3（300点数）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 4 行（编号 3）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-5",
+			"names": {
+				"zh-Hans": "大理石道路",
+				"zh-Hant": "大理石道路",
+				"ja": "大理石の道",
+				"en": "Marble Paving"
+			},
+			"stats": {
+				"kind": "设备",
+				"cost": 400,
+				"monthly": "20 → 220",
+				"study": "2 → 6",
+				"points": "自然点数",
+				"unlock": "学校自然等级4（600点数）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 5 行（编号 4）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-6",
+			"names": {
+				"zh-Hans": "碎石道路",
+				"zh-Hant": "碎石道路",
+				"ja": "砂利道",
+				"en": "Gravel"
+			},
+			"stats": {
+				"kind": "设备",
+				"cost": 400,
+				"monthly": "20 → 220",
+				"sport": "1 → 3",
+				"play": "1 → 3",
+				"points": "自然点数",
+				"unlock": "学校自然等级7（2,400点数）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 6 行（编号 5）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-7",
+			"names": {
+				"zh-Hans": "石板路",
+				"zh-Hant": "石板路",
+				"ja": "石畳",
+				"en": "Stone Paving"
+			},
+			"stats": {
+				"kind": "设备",
+				"cost": 500,
+				"monthly": "20 → 220",
+				"play": "1 → 3",
+				"nature": "1 → 3",
+				"points": "自然点数",
+				"unlock": "学校自然等级8（3,300点数）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 7 行（编号 6）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-8",
+			"names": {
+				"zh-Hans": "香柏道路",
+				"zh-Hant": "香柏道路",
+				"ja": "ヒノキの道",
+				"en": "Wood Boarding"
+			},
+			"stats": {
+				"kind": "设备",
+				"cost": 550,
+				"monthly": "20 → 220",
+				"study": "1 → 3",
+				"nature": "2 → 6",
+				"points": "自然点数",
+				"unlock": "学校自然等级9（4,350点数）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 8 行（编号 7）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-9",
+			"names": {
+				"zh-Hans": "向日葵",
+				"zh-Hant": "向日葵",
+				"ja": "ひまわり",
+				"en": "Sunflowers"
+			},
+			"stats": {
+				"kind": "自然",
+				"cost": 1500,
+				"increase": 10,
+				"monthly": "30 → 200",
+				"nature": "10 → 30",
+				"points": "自然点数",
+				"unlock": "游戏开始时即可使用"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 9 行（编号 8）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-10",
+			"names": {
+				"zh-Hans": "郁金香",
+				"zh-Hant": "鬱金香",
+				"ja": "チューリップ",
+				"en": "Tulips"
+			},
+			"stats": {
+				"kind": "自然",
+				"cost": 2000,
+				"increase": 10,
+				"monthly": "30 → 240",
+				"nature": "13 → 39",
+				"points": "自然点数",
+				"unlock": "游戏开始时即可使用"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 10 行（编号 9）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-11",
+			"names": {
+				"zh-Hans": "杜鹃花",
+				"zh-Hant": "杜鵑花",
+				"ja": "つつじ",
+				"en": "Azaleas"
+			},
+			"stats": {
+				"kind": "自然",
+				"cost": 2700,
+				"increase": 10,
+				"monthly": "30 → 280",
+				"play": "2 → 6",
+				"nature": "13 → 39",
+				"points": "自然点数",
+				"unlock": "学校自然等级2（150点数）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 11 行（编号 10）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-12",
+			"names": {
+				"zh-Hans": "桃花",
+				"zh-Hant": "桃花",
+				"ja": "さくら",
+				"en": "Cherry Tree"
+			},
+			"stats": {
+				"kind": "自然",
+				"cost": 3200,
+				"increase": 10,
+				"monthly": "40 → 320",
+				"nature": "19 → 57",
+				"points": "自然点数",
+				"unlock": "学校自然等级3（300点数）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 12 行（编号 11）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-13",
+			"names": {
+				"zh-Hans": "八仙花",
+				"zh-Hant": "八仙花",
+				"ja": "あじさい",
+				"en": "Hydrangeas"
+			},
+			"stats": {
+				"kind": "自然",
+				"cost": 3900,
+				"increase": 10,
+				"monthly": "40 → 360",
+				"nature": "22 → 66",
+				"points": "自然点数",
+				"unlock": "学校自然等级5（1,050点数）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 13 行（编号 12）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-14",
+			"names": {
+				"zh-Hans": "苹果树",
+				"zh-Hant": "蘋果樹",
+				"ja": "りんごの木",
+				"en": "Apple Tree"
+			},
+			"stats": {
+				"kind": "自然",
+				"cost": 4500,
+				"increase": 10,
+				"monthly": "50 → 400",
+				"play": "4 → 12",
+				"nature": "20 → 60",
+				"points": "自然点数",
+				"unlock": "学校自然等级8（3,300点数）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 14 行（编号 13）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-15",
+			"names": {
+				"zh-Hans": "马齿苋",
+				"zh-Hant": "馬齒莧",
+				"ja": "ポーチュラカ",
+				"en": "Portulaca"
+			},
+			"stats": {
+				"kind": "自然",
+				"cost": 5100,
+				"increase": 10,
+				"monthly": "50 → 440",
+				"nature": "28 → 84",
+				"points": "自然点数",
+				"unlock": "学校自然等级6（1,650点数）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 15 行（编号 14）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-16",
+			"names": {
+				"zh-Hans": "葡萄架",
+				"zh-Hant": "葡萄架",
+				"ja": "ぶどう棚",
+				"en": "Grape Pergola"
+			},
+			"stats": {
+				"kind": "自然",
+				"cost": 5700,
+				"increase": 10,
+				"monthly": "50 → 480",
+				"play": "5 → 15",
+				"nature": "25 → 75",
+				"points": "自然点数",
+				"unlock": "学校自然等级10（5,550点数）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 16 行（编号 15）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-17",
+			"names": {
+				"zh-Hans": "松树",
+				"zh-Hant": "松樹",
+				"ja": "松",
+				"en": "Pine Tree"
+			},
+			"stats": {
+				"kind": "自然",
+				"cost": 6300,
+				"increase": 10,
+				"monthly": "60 → 520",
+				"study": "5 → 15",
+				"nature": "28 → 84",
+				"points": "自然点数",
+				"unlock": "学校自然等级9（4,350点数）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 17 行（编号 16）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-18",
+			"names": {
+				"zh-Hans": "学校",
+				"zh-Hant": "學校"
+			},
+			"stats": {
+				"kind": "学习",
+				"cost": 23800,
+				"increase": 30,
+				"monthly": "110 → 1000",
+				"study": "4 → 12",
+				"sport": "1 → 3",
+				"play": "1 → 3",
+				"nature": "1 → 3",
+				"points": "学习点数"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 18 行（编号 17）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-19",
+			"names": {
+				"zh-Hans": "自动售货机",
+				"zh-Hant": "自動售貨機",
+				"ja": "自販機",
+				"en": "Vending Machine"
+			},
+			"stats": {
+				"kind": "游乐",
+				"cost": 2700,
+				"increase": 30,
+				"fee": "100 → 200",
+				"monthly": "30 → 280",
+				"study": "2 → 6",
+				"sport": "2 → 6",
+				"play": "11 → 33",
+				"points": "游乐点数"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 19 行（编号 18）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-20",
+			"names": {
+				"zh-Hans": "医务室",
+				"zh-Hant": "醫務室",
+				"ja": "保健室",
+				"en": "Sick Room"
+			},
+			"stats": {
+				"kind": "学习",
+				"cost": 2700,
+				"increase": 30,
+				"monthly": "30 → 280",
+				"study": "11 → 33",
+				"sport": "2 → 6",
+				"nature": "2 → 6",
+				"points": "学习点数",
+				"unlock": "「哎呀呀……真是可惜了。」事件奖励"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 20 行（编号 19）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 events.txt 第 70 行（编号 69）"
+		},
+		{
+			"id": "facility-21",
+			"names": {
+				"zh-Hans": "兔子窝",
+				"zh-Hant": "兔子窩",
+				"ja": "ウサギ小屋",
+				"en": "Rabbit Hutch"
+			},
+			"stats": {
+				"kind": "游乐",
+				"cost": 3200,
+				"increase": 30,
+				"fee": "100 → 210",
+				"monthly": "40 → 320",
+				"study": "2 → 6",
+				"sport": "2 → 6",
+				"play": "11 → 33",
+				"nature": "2 → 6",
+				"points": "游乐点数",
+				"unlock": "学校游乐等级2（150点数）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 21 行（编号 20）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-22",
+			"names": {
+				"zh-Hans": "鸡窝",
+				"zh-Hant": "雞窩",
+				"ja": "チャボ小屋",
+				"en": "Bantam Coop"
+			},
+			"stats": {
+				"kind": "游乐",
+				"cost": 3200,
+				"increase": 30,
+				"fee": "100 → 210",
+				"monthly": "40 → 320",
+				"study": "6 → 18",
+				"sport": "1 → 3",
+				"play": "9 → 27",
+				"nature": "1 → 3",
+				"points": "游乐点数",
+				"unlock": "学校游乐等级3（300点数）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 22 行（编号 21）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-23",
+			"names": {
+				"zh-Hans": "鳄鱼水槽",
+				"zh-Hant": "鱷魚水槽",
+				"ja": "ワニ水槽",
+				"en": "Crocodile Tank"
+			},
+			"stats": {
+				"kind": "游乐",
+				"cost": 3200,
+				"increase": 30,
+				"fee": "100 → 210",
+				"monthly": "40 → 320",
+				"study": "6 → 18",
+				"sport": "1 → 3",
+				"play": "9 → 27",
+				"nature": "1 → 3",
+				"points": "游乐点数",
+				"unlock": "学校游乐等级8（3,300点数）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 23 行（编号 22）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-24",
+			"names": {
+				"zh-Hans": "书法教室",
+				"zh-Hant": "書法教室",
+				"ja": "習字教室",
+				"en": "Calligraphy Room"
+			},
+			"stats": {
+				"kind": "学习",
+				"cost": 3200,
+				"increase": 30,
+				"fee": "90 → 180",
+				"monthly": "40 → 320",
+				"study": "15 → 45",
+				"nature": "3 → 9",
+				"points": "学习点数",
+				"unlock": "学校学习等级1（0点数）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 24 行（编号 23）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-25",
+			"names": {
+				"zh-Hans": "英语口语教室",
+				"zh-Hant": "英語口語教室",
+				"ja": "英会話教室",
+				"en": "Language Lab"
+			},
+			"stats": {
+				"kind": "学习",
+				"cost": 3200,
+				"increase": 30,
+				"monthly": "40 → 320",
+				"study": "15 → 45",
+				"nature": "3 → 9",
+				"points": "学习点数",
+				"unlock": "「说起来特别教室很少呢，如果你建造这个我会很开心的。」事件奖励"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 25 行（编号 24）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 events.txt 第 129 行（编号 128）"
+		},
+		{
+			"id": "facility-26",
+			"names": {
+				"zh-Hans": "珠算教室",
+				"zh-Hant": "珠算教室",
+				"ja": "そろばん教室",
+				"en": "Abacus Classroom"
+			},
+			"stats": {
+				"kind": "学习",
+				"cost": 3200,
+				"increase": 30,
+				"monthly": "40 → 320",
+				"study": "15 → 45",
+				"nature": "3 → 9",
+				"points": "学习点数",
+				"unlock": "学校学习等级3（300点数）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 26 行（编号 25）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-27",
+			"names": {
+				"zh-Hans": "阳光房",
+				"zh-Hant": "陽光房",
+				"ja": "サンルーム",
+				"en": "Sunroom"
+			},
+			"stats": {
+				"kind": "自然",
+				"cost": 3400,
+				"increase": 30,
+				"monthly": "40 → 320",
+				"study": "6 → 18",
+				"play": "2 → 6",
+				"nature": "10 → 30",
+				"points": "自然点数",
+				"unlock": "学校自然等级7（2,400点数）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 27 行（编号 26）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-28",
+			"names": {
+				"zh-Hans": "茶室",
+				"zh-Hant": "茶室",
+				"ja": "茶室",
+				"en": "Tea Room"
+			},
+			"stats": {
+				"kind": "自然",
+				"cost": 3900,
+				"increase": 30,
+				"fee": "60 → 130",
+				"monthly": "40 → 360",
+				"study": "2 → 6",
+				"play": "7 → 21",
+				"nature": "11 → 33",
+				"points": "自然点数",
+				"unlock": "学校自然等级4（600点数）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 28 行（编号 27）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-29",
+			"names": {
+				"zh-Hans": "音乐室",
+				"zh-Hant": "音樂室",
+				"ja": "音楽室",
+				"en": "Music Room"
+			},
+			"stats": {
+				"kind": "学习",
+				"cost": 4500,
+				"increase": 30,
+				"monthly": "50 → 400",
+				"study": "20 → 60",
+				"nature": "4 → 12",
+				"points": "学习点数",
+				"unlock": "学校学习等级2（150点数）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 29 行（编号 28）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-30",
+			"names": {
+				"zh-Hans": "考古学基地",
+				"zh-Hant": "考古學基地",
+				"ja": "考古学ゾーン",
+				"en": "Archaeology Zone"
+			},
+			"stats": {
+				"kind": "学习",
+				"cost": 4500,
+				"increase": 30,
+				"fee": "90 → 190",
+				"monthly": "50 → 400",
+				"study": "13 → 39",
+				"play": "2 → 6",
+				"nature": "8 → 24",
+				"points": "学习点数",
+				"unlock": "学校学习等级5（1,050点数）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 30 行（编号 29）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-31",
+			"names": {
+				"zh-Hans": "占卜屋",
+				"zh-Hant": "占卜屋",
+				"ja": "占い屋",
+				"en": "Fortuneteller"
+			},
+			"stats": {
+				"kind": "游乐",
+				"cost": 5700,
+				"increase": 30,
+				"fee": "120 → 250",
+				"monthly": "50 → 480",
+				"study": "4 → 12",
+				"play": "22 → 66",
+				"nature": "4 → 12",
+				"points": "游乐点数",
+				"unlock": "学校游乐等级6（1,650点数）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 31 行（编号 30）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-32",
+			"names": {
+				"zh-Hans": "铜像",
+				"zh-Hant": "銅像",
+				"ja": "銅像",
+				"en": "Bronze Statue"
+			},
+			"stats": {
+				"kind": "学习",
+				"cost": 5700,
+				"increase": 30,
+				"monthly": "50 → 480",
+				"study": "10 → 30",
+				"sport": "6 → 18",
+				"play": "6 → 18",
+				"nature": "6 → 18",
+				"points": "学习点数",
+				"unlock": "学校学习等级4（600点数）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 32 行（编号 31）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-33",
+			"names": {
+				"zh-Hans": "纪念石碑",
+				"zh-Hant": "紀念石碑",
+				"ja": "記念石碑",
+				"en": "Great Monument"
+			},
+			"stats": {
+				"kind": "学习",
+				"cost": 5700,
+				"increase": 30,
+				"monthly": "50 → 480",
+				"study": "10 → 30",
+				"sport": "6 → 18",
+				"play": "6 → 18",
+				"nature": "6 → 18",
+				"points": "学习点数",
+				"unlock": "首次战胜英才杯大赛",
+				"matchGate": "英才杯大赛：排名5，2500G"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 33 行（编号 32）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 tournamentData.txt 第 3 行（编号 2）"
+		},
+		{
+			"id": "facility-34",
+			"names": {
+				"zh-Hans": "学生会教室",
+				"zh-Hant": "學生會教室",
+				"ja": "生徒会室",
+				"en": "Council Room"
+			},
+			"stats": {
+				"kind": "学习",
+				"cost": 5700,
+				"increase": 30,
+				"monthly": "50 → 480",
+				"study": "19 → 57",
+				"sport": "3 → 9",
+				"play": "3 → 9",
+				"nature": "3 → 9",
+				"points": "学习点数",
+				"unlock": "学校学习等级3（300点数）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 34 行（编号 33）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-35",
+			"names": {
+				"zh-Hans": "百叶箱",
+				"zh-Hant": "百葉箱",
+				"ja": "百葉箱",
+				"en": "Weather Box"
+			},
+			"stats": {
+				"kind": "学习",
+				"cost": 2700,
+				"increase": 30,
+				"fee": "80 → 170",
+				"monthly": "30 → 280",
+				"study": "11 → 33",
+				"play": "2 → 6",
+				"nature": "2 → 6",
+				"points": "学习点数",
+				"unlock": "学校自然等级2（150点数）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 35 行（编号 34）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-36",
+			"names": {
+				"zh-Hans": "冷饮店",
+				"zh-Hant": "冷飲店",
+				"ja": "アイス屋",
+				"en": "Ice Cream Stand"
+			},
+			"stats": {
+				"kind": "游乐",
+				"cost": 3200,
+				"increase": 30,
+				"fee": "100 → 210",
+				"monthly": "40 → 320",
+				"study": "6 → 18",
+				"sport": "1 → 3",
+				"play": "9 → 27",
+				"nature": "1 → 3",
+				"points": "游乐点数",
+				"unlock": "「时值盛暑， 谨致问候。」事件奖励"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 36 行（编号 35）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 events.txt 第 128 行（编号 127）"
+		},
+		{
+			"id": "facility-37",
+			"names": {
+				"zh-Hans": "喷泉",
+				"zh-Hant": "噴泉",
+				"ja": "噴水",
+				"en": "Fountain"
+			},
+			"stats": {
+				"kind": "自然",
+				"cost": 6300,
+				"increase": 10,
+				"monthly": "60 → 520",
+				"study": "8 → 24",
+				"sport": "2 → 6",
+				"play": "8 → 24",
+				"nature": "13 → 39",
+				"points": "自然点数",
+				"unlock": "「恭喜你扩张了学校用地！ 造点东西怎么样呢？」事件奖励"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 37 行（编号 36）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 events.txt 第 113 行（编号 112）"
+		},
+		{
+			"id": "facility-38",
+			"names": {
+				"zh-Hans": "钟楼",
+				"zh-Hant": "鐘樓",
+				"ja": "時計台",
+				"en": "Clockhouse"
+			},
+			"stats": {
+				"kind": "学习",
+				"cost": 5700,
+				"increase": 30,
+				"fee": "100 → 210",
+				"monthly": "50 → 480",
+				"study": "10 → 30",
+				"sport": "3 → 9",
+				"play": "3 → 9",
+				"nature": "12 → 36",
+				"points": "学习点数",
+				"unlock": "首次战胜春季选拔大赛",
+				"matchGate": "春季选拔大赛：排名4，1750G"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 38 行（编号 37）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 tournamentData.txt 第 7 行（编号 6）"
+		},
+		{
+			"id": "facility-39",
+			"names": {
+				"zh-Hans": "鬼屋",
+				"zh-Hant": "鬼屋",
+				"ja": "お化け屋敷",
+				"en": "Ghost House"
+			},
+			"stats": {
+				"kind": "游乐",
+				"cost": 5700,
+				"increase": 30,
+				"fee": "120 → 250",
+				"monthly": "50 → 480",
+				"sport": "4 → 12",
+				"play": "22 → 66",
+				"nature": "4 → 12",
+				"points": "游乐点数",
+				"unlock": "学校游乐等级9（4,350点数）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 39 行（编号 38）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-40",
+			"names": {
+				"zh-Hans": "咖喱店",
+				"zh-Hant": "咖喱店",
+				"ja": "カレー屋",
+				"en": "Curry Store"
+			},
+			"stats": {
+				"kind": "游乐",
+				"cost": 5700,
+				"increase": 30,
+				"fee": "120 → 250",
+				"monthly": "50 → 480",
+				"study": "4 → 12",
+				"sport": "14 → 42",
+				"play": "11 → 33",
+				"points": "游乐点数",
+				"unlock": "「第3学期结束，辛苦了。 下个月，大家都要升年级了。」事件奖励"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 40 行（编号 39）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 events.txt 第 132 行（编号 131）"
+		},
+		{
+			"id": "facility-41",
+			"names": {
+				"zh-Hans": "花店",
+				"zh-Hant": "花店",
+				"ja": "花屋",
+				"en": "Florist"
+			},
+			"stats": {
+				"kind": "自然",
+				"cost": 5700,
+				"increase": 30,
+				"fee": "70 → 140",
+				"monthly": "50 → 480",
+				"study": "4 → 12",
+				"play": "4 → 12",
+				"nature": "22 → 66",
+				"points": "自然点数",
+				"unlock": "「时值盛暑， 谨致问候。」事件奖励"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 41 行（编号 40）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 events.txt 第 128 行（编号 127）"
+		},
+		{
+			"id": "facility-42",
+			"names": {
+				"zh-Hans": "寿司店",
+				"zh-Hant": "壽司店",
+				"ja": "寿司屋",
+				"en": "Sushi Shop"
+			},
+			"stats": {
+				"kind": "游乐",
+				"cost": 5700,
+				"increase": 30,
+				"fee": "120 → 250",
+				"monthly": "50 → 480",
+				"study": "3 → 9",
+				"sport": "12 → 36",
+				"play": "10 → 30",
+				"nature": "3 → 9",
+				"points": "游乐点数",
+				"unlock": "学校游乐等级5（1,050点数）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 42 行（编号 41）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-43",
+			"names": {
+				"zh-Hans": "风车",
+				"zh-Hant": "風車",
+				"ja": "風車",
+				"en": "Windmill"
+			},
+			"stats": {
+				"kind": "自然",
+				"cost": 6300,
+				"increase": 30,
+				"fee": "70 → 150",
+				"monthly": "60 → 520",
+				"study": "4 → 12",
+				"sport": "4 → 12",
+				"play": "4 → 12",
+				"nature": "21 → 63",
+				"points": "自然点数",
+				"unlock": "学校自然等级5（1,050点数）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 43 行（编号 42）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-44",
+			"names": {
+				"zh-Hans": "小卖部",
+				"zh-Hant": "小賣部",
+				"ja": "購買",
+				"en": "School Shop"
+			},
+			"stats": {
+				"kind": "设备",
+				"cost": 5700,
+				"increase": 30,
+				"fee": "120 → 250",
+				"monthly": "50 → 480",
+				"study": "3 → 9",
+				"sport": "12 → 36",
+				"play": "10 → 30",
+				"nature": "3 → 9",
+				"points": "游乐点数"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 44 行（编号 43）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-45",
+			"names": {
+				"zh-Hans": "钓鱼池",
+				"zh-Hant": "釣魚池",
+				"ja": "釣り堀",
+				"en": "Fishing Pond"
+			},
+			"stats": {
+				"kind": "游乐",
+				"cost": 16900,
+				"increase": 30,
+				"fee": "170 → 440",
+				"monthly": "100 → 880",
+				"sport": "13 → 39",
+				"play": "8 → 24",
+				"nature": "8 → 24",
+				"points": "游乐点数",
+				"unlock": "学校游乐等级5（1,050点数）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 45 行（编号 44）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-46",
+			"names": {
+				"zh-Hans": "足球场",
+				"zh-Hant": "足球場",
+				"ja": "サッカー場",
+				"en": "Soccer Field"
+			},
+			"stats": {
+				"kind": "运动",
+				"cost": 17500,
+				"increase": 30,
+				"fee": "180 → 450",
+				"monthly": "100 → 920",
+				"sport": "18 → 54",
+				"play": "12 → 36",
+				"nature": "3 → 9",
+				"points": "运动点数",
+				"unlock": "学校运动等级5（1,050点数）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 46 行（编号 45）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-47",
+			"names": {
+				"zh-Hans": "剑道馆",
+				"zh-Hant": "劍道館",
+				"ja": "剣道場",
+				"en": "Martial Arts Gym"
+			},
+			"stats": {
+				"kind": "运动",
+				"cost": 17500,
+				"increase": 30,
+				"fee": "180 → 450",
+				"monthly": "100 → 920",
+				"study": "4 → 12",
+				"sport": "21 → 63",
+				"play": "4 → 12",
+				"nature": "4 → 12",
+				"points": "运动点数",
+				"unlock": "学校运动等级4（600点数）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 47 行（编号 46）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-48",
+			"names": {
+				"zh-Hans": "弓道馆",
+				"zh-Hant": "弓道館",
+				"ja": "弓道場",
+				"en": "Archery Range"
+			},
+			"stats": {
+				"kind": "运动",
+				"cost": 17500,
+				"increase": 30,
+				"fee": "180 → 450",
+				"monthly": "100 → 920",
+				"study": "4 → 12",
+				"sport": "21 → 63",
+				"play": "4 → 12",
+				"nature": "4 → 12",
+				"points": "运动点数",
+				"unlock": "学校运动等级6（1,650点数）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 48 行（编号 47）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-49",
+			"names": {
+				"zh-Hans": "橄榄球场",
+				"zh-Hant": "橄欖球場",
+				"ja": "ラグビー場",
+				"en": "Rugby Field"
+			},
+			"stats": {
+				"kind": "运动",
+				"cost": 17500,
+				"increase": 30,
+				"fee": "180 → 450",
+				"monthly": "100 → 920",
+				"sport": "18 → 54",
+				"play": "12 → 36",
+				"nature": "3 → 9",
+				"points": "运动点数",
+				"unlock": "学校运动等级9（4,350点数）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 49 行（编号 48）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-50",
+			"names": {
+				"zh-Hans": "家事课教室",
+				"zh-Hant": "家事課教室",
+				"ja": "家庭科室",
+				"en": "Home Ec Room"
+			},
+			"stats": {
+				"kind": "学习",
+				"cost": 18100,
+				"increase": 30,
+				"fee": "180 → 460",
+				"monthly": "110 → 960",
+				"study": "23 → 69",
+				"sport": "4 → 12",
+				"play": "4 → 12",
+				"nature": "4 → 12",
+				"points": "学习点数",
+				"unlock": "学校学习等级5（1,050点数）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 50 行（编号 49）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-51",
+			"names": {
+				"zh-Hans": "理科教室",
+				"zh-Hant": "理科教室",
+				"ja": "理科室",
+				"en": "Science Lab"
+			},
+			"stats": {
+				"kind": "学习",
+				"cost": 18100,
+				"increase": 30,
+				"fee": "180 → 460",
+				"monthly": "110 → 960",
+				"study": "26 → 78",
+				"play": "5 → 15",
+				"nature": "5 → 15",
+				"points": "学习点数",
+				"unlock": "学校学习等级8（3,300点数）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 51 行（编号 50）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-52",
+			"names": {
+				"zh-Hans": "跑道",
+				"zh-Hant": "跑道",
+				"ja": "陸上トラック",
+				"en": "Running Track"
+			},
+			"stats": {
+				"kind": "运动",
+				"cost": 18100,
+				"increase": 30,
+				"fee": "180 → 460",
+				"monthly": "110 → 960",
+				"sport": "26 → 78",
+				"play": "5 → 15",
+				"nature": "5 → 15",
+				"points": "运动点数",
+				"unlock": "学校运动等级3（300点数）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 52 行（编号 51）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-53",
+			"names": {
+				"zh-Hans": "咖啡店",
+				"zh-Hant": "咖啡店",
+				"ja": "カフェ",
+				"en": "Cafe"
+			},
+			"stats": {
+				"kind": "游乐",
+				"cost": 9100,
+				"increase": 30,
+				"fee": "220 → 550",
+				"monthly": "110 → 960",
+				"study": "5 → 15",
+				"play": "14 → 42",
+				"nature": "17 → 51",
+				"points": "游乐点数",
+				"unlock": "「最近很冷呢，棒球队很努力，请在这里取暖吧。」事件奖励"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 53 行（编号 52）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 events.txt 第 131 行（编号 130）"
+		},
+		{
+			"id": "facility-54",
+			"names": {
+				"zh-Hans": "烤肉店",
+				"zh-Hant": "烤肉店",
+				"ja": "焼肉屋",
+				"en": "Grill Restaurant"
+			},
+			"stats": {
+				"kind": "游乐",
+				"cost": 13100,
+				"increase": 30,
+				"fee": "220 → 550",
+				"monthly": "110 → 960",
+				"sport": "17 → 51",
+				"play": "14 → 42",
+				"nature": "5 → 15",
+				"points": "游乐点数",
+				"unlock": "学校游乐等级7（2,400点数）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 54 行（编号 53）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-55",
+			"names": {
+				"zh-Hans": "学生食堂",
+				"zh-Hant": "學生食堂",
+				"ja": "学生食堂",
+				"en": "Cafeteria"
+			},
+			"stats": {
+				"kind": "运动",
+				"cost": 28700,
+				"increase": 30,
+				"fee": "250 → 750",
+				"monthly": "140 → 1320",
+				"study": "3 → 9",
+				"sport": "16 → 48",
+				"play": "10 → 30",
+				"nature": "3 → 9",
+				"points": "运动点数",
+				"unlock": "首次战胜秋季全省大赛",
+				"matchGate": "秋季全省大赛：排名1，350G"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 55 行（编号 54）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 tournamentData.txt 第 4 行（编号 3）"
+		},
+		{
+			"id": "facility-56",
+			"names": {
+				"zh-Hans": "体育馆",
+				"zh-Hant": "體育館",
+				"ja": "体育館",
+				"en": "Gym Hall"
+			},
+			"stats": {
+				"kind": "运动",
+				"cost": 30700,
+				"increase": 30,
+				"monthly": "140 → 1320",
+				"sport": "20 → 60",
+				"play": "13 → 39",
+				"points": "运动点数",
+				"unlock": "学校运动等级7（2,400点数）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 56 行（编号 55）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-57",
+			"names": {
+				"zh-Hans": "健身房",
+				"zh-Hant": "健身房",
+				"ja": "トレーニングジム",
+				"en": "Gym"
+			},
+			"stats": {
+				"kind": "运动",
+				"cost": 28700,
+				"increase": 30,
+				"fee": "250 → 750",
+				"monthly": "140 → 1320",
+				"sport": "28 → 84",
+				"play": "5 → 15",
+				"points": "运动点数"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 57 行（编号 56）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-58",
+			"names": {
+				"zh-Hans": "便利店",
+				"zh-Hant": "便利店",
+				"ja": "コンビニ",
+				"en": "Store"
+			},
+			"stats": {
+				"kind": "游乐",
+				"cost": 30500,
+				"increase": 30,
+				"fee": "310 → 950",
+				"monthly": "160 → 1440",
+				"study": "5 → 15",
+				"sport": "5 → 15",
+				"play": "26 → 78",
+				"nature": "5 → 15",
+				"points": "游乐点数",
+				"unlock": "学校游乐等级3（300点数）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 58 行（编号 57）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-59",
+			"names": {
+				"zh-Hans": "书店",
+				"zh-Hant": "書店",
+				"ja": "本屋",
+				"en": "Bookstore"
+			},
+			"stats": {
+				"kind": "学习",
+				"cost": 31100,
+				"increase": 30,
+				"fee": "260 → 800",
+				"monthly": "160 → 1480",
+				"study": "32 → 96",
+				"play": "6 → 18",
+				"nature": "6 → 18",
+				"points": "学习点数",
+				"unlock": "学校学习等级7（2,400点数）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 59 行（编号 58）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-60",
+			"names": {
+				"zh-Hans": "游戏中心",
+				"zh-Hant": "遊戲中心",
+				"ja": "ゲームセンター",
+				"en": "Game Arcade"
+			},
+			"stats": {
+				"kind": "游乐",
+				"cost": 31100,
+				"increase": 30,
+				"fee": "320 → 960",
+				"monthly": "160 → 1480",
+				"play": "46 → 138",
+				"points": "游乐点数",
+				"unlock": "学校游乐等级4（600点数）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 60 行（编号 59）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-61",
+			"names": {
+				"zh-Hans": "游泳池",
+				"zh-Hant": "游泳池",
+				"ja": "プール",
+				"en": "Pool"
+			},
+			"stats": {
+				"kind": "运动",
+				"cost": 31700,
+				"increase": 30,
+				"fee": "270 → 810",
+				"monthly": "170 → 1520",
+				"sport": "26 → 78",
+				"play": "17 → 51",
+				"nature": "5 → 15",
+				"points": "运动点数",
+				"unlock": "学校运动等级8（3,300点数）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 61 行（编号 60）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-62",
+			"names": {
+				"zh-Hans": "电影院",
+				"zh-Hant": "電影院",
+				"ja": "映画館",
+				"en": "Movie Theater"
+			},
+			"stats": {
+				"kind": "游乐",
+				"cost": 32300,
+				"increase": 30,
+				"fee": "330 → 990",
+				"monthly": "170 → 1560",
+				"study": "8 → 24",
+				"play": "43 → 129",
+				"points": "游乐点数",
+				"unlock": "学校游乐等级10（5,550点数）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 62 行（编号 61）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-63",
+			"names": {
+				"zh-Hans": "电脑房",
+				"zh-Hant": "電腦房",
+				"ja": "コンピュータールーム",
+				"en": "Computer Lab"
+			},
+			"stats": {
+				"kind": "学习",
+				"cost": 32300,
+				"increase": 30,
+				"monthly": "170 → 1560",
+				"study": "43 → 129",
+				"play": "8 → 24",
+				"points": "学习点数",
+				"unlock": "学校学习等级6（1,650点数）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 63 行（编号 62）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-64",
+			"names": {
+				"zh-Hans": "医院",
+				"zh-Hant": "醫院",
+				"ja": "病院",
+				"en": "Hospital"
+			},
+			"stats": {
+				"kind": "游乐",
+				"cost": 32300,
+				"increase": 30,
+				"fee": "330 → 990",
+				"monthly": "170 → 1560",
+				"study": "5 → 15",
+				"play": "27 → 81",
+				"nature": "18 → 54",
+				"points": "游乐点数",
+				"unlock": "学校游乐等级7（2,400点数）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 64 行（编号 63）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-65",
+			"names": {
+				"zh-Hans": "温泉",
+				"zh-Hant": "溫泉",
+				"ja": "温泉",
+				"en": "Spa"
+			},
+			"stats": {
+				"kind": "游乐",
+				"cost": 33500,
+				"increase": 30,
+				"fee": "340 → 1020",
+				"monthly": "180 → 1640",
+				"study": "6 → 18",
+				"play": "31 → 93",
+				"nature": "20 → 60",
+				"points": "游乐点数",
+				"unlock": "学校游乐等级9（4,350点数）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 65 行（编号 64）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-66",
+			"names": {
+				"zh-Hans": "图书馆",
+				"zh-Hant": "圖書館",
+				"ja": "図書館",
+				"en": "Library"
+			},
+			"stats": {
+				"kind": "学习",
+				"cost": 33500,
+				"increase": 30,
+				"monthly": "180 → 1640",
+				"study": "48 → 144",
+				"nature": "9 → 27",
+				"points": "学习点数",
+				"unlock": "学校学习等级9（4,350点数）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 66 行（编号 65）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-67",
+			"names": {
+				"zh-Hans": "天象仪",
+				"zh-Hant": "天象儀",
+				"ja": "プラネタリウム",
+				"en": "Planetarium"
+			},
+			"stats": {
+				"kind": "学习",
+				"cost": 34700,
+				"increase": 30,
+				"fee": "290 → 870",
+				"monthly": "190 → 1720",
+				"study": "45 → 135",
+				"play": "9 → 27",
+				"nature": "9 → 27",
+				"points": "学习点数",
+				"unlock": "学校学习等级10（5,550点数）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 67 行（编号 66）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-68",
+			"names": {
+				"zh-Hans": "棒球博物馆",
+				"zh-Hant": "棒球博物館",
+				"ja": "野球博物館",
+				"en": "Baseball Museum"
+			},
+			"stats": {
+				"kind": "学习",
+				"cost": 34700,
+				"increase": 30,
+				"fee": "290 → 870",
+				"monthly": "190 → 1720",
+				"study": "45 → 135",
+				"play": "9 → 27",
+				"nature": "9 → 27",
+				"points": "学习点数",
+				"unlock": "首次战胜世界大赛",
+				"matchGate": "世界大赛：排名6，3500G"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 68 行（编号 67）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 tournamentData.txt 第 8 行（编号 7）"
+		},
+		{
+			"id": "facility-69",
+			"names": {
+				"zh-Hans": "开罗巨蛋",
+				"zh-Hant": "開羅巨蛋",
+				"ja": "カイロドーム",
+				"en": "Kairo Dome"
+			},
+			"stats": {
+				"kind": "运动",
+				"cost": 34700,
+				"increase": 30,
+				"fee": "290 → 870",
+				"monthly": "190 → 1720",
+				"study": "21 → 63",
+				"sport": "26 → 78",
+				"play": "8 → 24",
+				"nature": "8 → 24",
+				"points": "运动点数",
+				"unlock": "首次战胜开罗大赛",
+				"matchGate": "开罗大赛：排名6，5000G"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 69 行（编号 68）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 tournamentData.txt 第 9 行（编号 8）"
+		},
+		{
+			"id": "facility-70",
+			"names": {
+				"zh-Hans": "牧场",
+				"zh-Hant": "牧場",
+				"ja": "牧場",
+				"en": "Ranch"
+			},
+			"stats": {
+				"kind": "自然",
+				"cost": 34700,
+				"increase": 30,
+				"fee": "200 → 610",
+				"monthly": "190 → 1720",
+				"study": "9 → 27",
+				"play": "9 → 27",
+				"nature": "45 → 135",
+				"points": "自然点数",
+				"unlock": "学校自然等级10（5,550点数）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 70 行（编号 69）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-71",
+			"names": {
+				"zh-Hans": "练习运动场3",
+				"zh-Hant": "練習運動場3",
+				"ja": "練習グラウンド3",
+				"en": "Practice Field 3"
+			},
+			"stats": {
+				"kind": "设备",
+				"cost": 0,
+				"increase": 30,
+				"monthly": "110 → 1000",
+				"study": "1 → 3",
+				"sport": "6 → 18",
+				"play": "1 → 3",
+				"nature": "1 → 3",
+				"points": "运动点数"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 71 行（编号 70）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-72",
+			"names": {
+				"zh-Hans": "练习运动场",
+				"zh-Hant": "練習運動場",
+				"ja": "練習グラウンド",
+				"en": "Practice Field"
+			},
+			"stats": {
+				"kind": "设备",
+				"cost": 0,
+				"increase": 30,
+				"monthly": "110 → 1000",
+				"study": "1 → 3",
+				"sport": "6 → 18",
+				"play": "1 → 3",
+				"nature": "1 → 3",
+				"points": "运动点数"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 72 行（编号 71）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-73",
+			"names": {
+				"zh-Hans": "队员宿舍",
+				"zh-Hant": "隊員宿舍"
+			},
+			"stats": {
+				"kind": "设备",
+				"cost": 0,
+				"increase": 30,
+				"monthly": "110 → 1000",
+				"study": "1 → 3",
+				"sport": "6 → 18",
+				"play": "1 → 3",
+				"nature": "1 → 3",
+				"points": "运动点数"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 73 行（编号 72）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-74",
+			"names": {
+				"zh-Hans": "洗衣机",
+				"zh-Hant": "洗衣機",
+				"ja": "洗濯機",
+				"en": "Laundry Room"
+			},
+			"stats": {
+				"kind": "运动",
+				"cost": 3900,
+				"increase": 30,
+				"fee": "90 → 190",
+				"monthly": "40 → 360",
+				"sport": "15 → 45",
+				"play": "3 → 9",
+				"nature": "3 → 9",
+				"points": "运动点数"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 74 行（编号 73）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-75",
+			"names": {
+				"zh-Hans": "炉灶",
+				"zh-Hant": "爐灶",
+				"ja": "かまど",
+				"en": "Stove"
+			},
+			"stats": {
+				"kind": "运动",
+				"cost": 4500,
+				"increase": 30,
+				"fee": "90 → 190",
+				"monthly": "50 → 400",
+				"sport": "17 → 51",
+				"play": "3 → 9",
+				"nature": "3 → 9",
+				"points": "运动点数"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 75 行（编号 74）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-76",
+			"names": {
+				"zh-Hans": "饮水台",
+				"zh-Hant": "飲水台",
+				"ja": "水飲み場",
+				"en": "Drinking Fountain"
+			},
+			"stats": {
+				"kind": "运动",
+				"cost": 3900,
+				"increase": 30,
+				"monthly": "40 → 360",
+				"sport": "15 → 45",
+				"play": "3 → 9",
+				"nature": "3 → 9",
+				"points": "运动点数",
+				"unlock": "学校运动等级2（150点数）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 76 行（编号 75）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-77",
+			"names": {
+				"zh-Hans": "棒球击球中心",
+				"zh-Hant": "棒球擊球中心",
+				"ja": "バッティングセンター",
+				"en": "Batting Cages"
+			},
+			"stats": {
+				"kind": "运动",
+				"cost": 17500,
+				"increase": 30,
+				"fee": "180 → 450",
+				"monthly": "100 → 920",
+				"sport": "28 → 84",
+				"play": "5 → 15",
+				"points": "运动点数",
+				"unlock": "首次战胜秋季地区大赛",
+				"matchGate": "秋季地区大赛：排名3，750G"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 77 行（编号 76）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 tournamentData.txt 第 5 行（编号 4）"
+		},
+		{
+			"id": "facility-78",
+			"names": {
+				"zh-Hans": "浴室",
+				"zh-Hant": "浴室",
+				"ja": "シャワー室",
+				"en": "Showers"
+			},
+			"stats": {
+				"kind": "运动",
+				"cost": 5100,
+				"increase": 30,
+				"fee": "100 → 200",
+				"monthly": "50 → 440",
+				"sport": "23 → 69",
+				"play": "4 → 12",
+				"points": "运动点数",
+				"unlock": "「哎呀呀……真是可惜了。」事件奖励"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 78 行（编号 77）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 events.txt 第 70 行（编号 69）"
+		},
+		{
+			"id": "facility-79",
+			"names": {
+				"zh-Hans": "会议室",
+				"zh-Hant": "會議室",
+				"ja": "ミーティング室",
+				"en": "Meeting Room"
+			},
+			"stats": {
+				"kind": "运动",
+				"cost": 5100,
+				"increase": 30,
+				"monthly": "50 → 440",
+				"study": "11 → 33",
+				"sport": "16 → 48",
+				"points": "运动点数"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 79 行（编号 78）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-80",
+			"names": {
+				"zh-Hans": "接送车",
+				"zh-Hant": "接送車",
+				"ja": "リリーフカー",
+				"en": "Bullpen Car"
+			},
+			"stats": {
+				"kind": "运动",
+				"cost": 5100,
+				"increase": 30,
+				"monthly": "50 → 440",
+				"sport": "15 → 45",
+				"play": "10 → 30",
+				"nature": "3 → 9",
+				"points": "运动点数"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 80 行（编号 79）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-81",
+			"names": {
+				"zh-Hans": "教练室",
+				"zh-Hant": "教練室",
+				"ja": "監督室",
+				"en": "Coach's Office"
+			},
+			"stats": {
+				"kind": "运动",
+				"cost": 4500,
+				"increase": 30,
+				"monthly": "50 → 400",
+				"study": "10 → 30",
+				"sport": "15 → 45",
+				"points": "运动点数"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 81 行（编号 80）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-82",
+			"names": {
+				"zh-Hans": "观战席",
+				"zh-Hant": "觀戰席",
+				"ja": "観戦シート",
+				"en": "Picnic Spot"
+			},
+			"stats": {
+				"kind": "运动",
+				"cost": 3000,
+				"increase": 30,
+				"monthly": "40 → 300",
+				"sport": "9 → 27",
+				"play": "1 → 3",
+				"nature": "6 → 18",
+				"points": "运动点数",
+				"unlock": "学校运动等级2（150点数）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 82 行（编号 81）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-83",
+			"names": {
+				"zh-Hans": "观战候补席",
+				"zh-Hant": "觀戰候補席",
+				"ja": "観戦ベンチ",
+				"en": "Stadium Benches"
+			},
+			"stats": {
+				"kind": "运动",
+				"cost": 3200,
+				"increase": 30,
+				"monthly": "40 → 320",
+				"study": "2 → 6",
+				"sport": "11 → 33",
+				"play": "2 → 6",
+				"nature": "2 → 6",
+				"points": "运动点数"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 83 行（编号 82）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-84",
+			"names": {
+				"zh-Hans": "挥棒场",
+				"zh-Hant": "揮棒場",
+				"ja": "素振り場",
+				"en": "Swinging Drill Ground"
+			},
+			"stats": {
+				"kind": "运动",
+				"cost": 3400,
+				"increase": 30,
+				"monthly": "40 → 320",
+				"sport": "15 → 45",
+				"play": "3 → 9",
+				"points": "运动点数"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 84 行（编号 83）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-85",
+			"names": {
+				"zh-Hans": "仓库",
+				"zh-Hant": "倉庫"
+			},
+			"stats": {
+				"kind": "运动",
+				"cost": 3900,
+				"increase": 30,
+				"monthly": "40 → 360",
+				"sport": "22 → 66",
+				"points": "运动点数"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 85 行（编号 84）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-86",
+			"names": {
+				"zh-Hans": "投球场",
+				"zh-Hant": "投球場",
+				"ja": "ブルペン",
+				"en": "Bullpen"
+			},
+			"stats": {
+				"kind": "运动",
+				"cost": 18100,
+				"increase": 30,
+				"monthly": "110 → 960",
+				"sport": "30 → 90",
+				"play": "6 → 18",
+				"points": "运动点数"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 86 行（编号 85）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		}
+	]
+}

@@ -1,0 +1,5279 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "mega-mall-story",
+	"type": "skill",
+	"label": "店铺服务",
+	"columns": {
+		"shops": {
+			"label": "可开发店铺"
+		},
+		"hearts": {
+			"label": "每次尝试爱心数"
+		},
+		"difficulty": {
+			"label": "难度（推测）"
+		},
+		"quality": {
+			"label": "品质增量"
+		},
+		"topic": {
+			"label": "话题增量"
+		},
+		"upkeep": {
+			"label": "维护费增量"
+		},
+		"stock": {
+			"label": "最大库存增量"
+		},
+		"effect": {
+			"label": "服务说明"
+		},
+		"regulars": {
+			"label": "适用店铺的常客门槛（最低品质，推测）"
+		}
+	},
+	"items": [
+		{
+			"id": "services-s0",
+			"names": {
+				"zh-Hans": "加入高级商品",
+				"zh-Hant": "販售奢侈品"
+			},
+			"category": "多店通用",
+			"stats": {
+				"shops": "花店、游戏商店、服装店、专卖店、电脑商店、医院、家电城、宠物店、珠宝店、家具店、唱片店、美发店、音响店、化妆品店、手机商店、相机店、美甲店、钟表店、地产中介、贴身衣物店",
+				"quality": 10,
+				"topic": 10,
+				"upkeep": 2,
+				"stock": 2,
+				"effect": "购买东西时商品价格偶尔会变为1.5倍",
+				"hearts": 100,
+				"difficulty": 30
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 1 行（编号 0）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s1",
+			"names": {
+				"zh-Hans": "库存上升小",
+				"zh-Hant": "庫存小幅度上升"
+			},
+			"category": "多店通用",
+			"stats": {
+				"shops": "蔬菜店、咖啡店、面包店、花店、杂货店、食品专柜、电影院、点心店、拉面店、书店、西点店、快餐店、游戏商店、服装店、家庭餐厅、百元店、专卖店、电脑商店、医院、居酒屋、便利店、游戏厅、水族馆、家电城、餐馆、宠物店、出租录像店、珠宝店、寿司店、家具店、保龄球馆、澡堂、水产店、玩具店、唱片店、肉店、鞋店、画具店、文具店、美发店、药店、音响店、卡拉OK、化妆品店、手机商店、观景台、高级便当店、相机店、眼镜店、美甲店、室外广场、钟表店、日式料理店、地域物产展、果汁店、地产中介、贴身衣物店、赛马游戏店、演唱会会馆、博物馆、天象仪、俱乐部",
+				"upkeep": 2,
+				"stock": 10,
+				"effect": "可以略微增加库存上限。",
+				"hearts": 5,
+				"difficulty": 5
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 2 行（编号 1）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s2",
+			"names": {
+				"zh-Hans": "库存上升中",
+				"zh-Hant": "庫存中幅度上升"
+			},
+			"category": "获得方法未确认",
+			"stats": {
+				"shops": "获得方法尚未确认",
+				"upkeep": 5,
+				"stock": 30,
+				"effect": "可以增加库存上限。",
+				"hearts": 25,
+				"difficulty": 20
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 3 行（编号 2）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s3",
+			"names": {
+				"zh-Hans": "库存上升大",
+				"zh-Hant": "庫存大幅度上升"
+			},
+			"category": "多店通用",
+			"stats": {
+				"shops": "蔬菜店、咖啡店、面包店、食品专柜、电影院、点心店、拉面店、西点店、快餐店、家庭餐厅、居酒屋、游戏厅、水族馆、餐馆、出租录像店、寿司店、保龄球馆、水产店、玩具店、肉店、卡拉OK、观景台、高级便当店、室外广场、日式料理店、地域物产展、果汁店、赛马游戏店、演唱会会馆、博物馆、天象仪、俱乐部",
+				"upkeep": 10,
+				"stock": 50,
+				"effect": "可以大幅增加库存上限。",
+				"hearts": 50,
+				"difficulty": 50
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 4 行（编号 3）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s4",
+			"names": {
+				"zh-Hans": "品质上升小",
+				"zh-Hant": "品質小幅度上升"
+			},
+			"category": "获得方法未确认",
+			"stats": {
+				"shops": "获得方法尚未确认",
+				"quality": 10,
+				"upkeep": 2,
+				"stock": 3,
+				"effect": "让品质略微变好。",
+				"hearts": 5,
+				"difficulty": 5
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 5 行（编号 4）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s5",
+			"names": {
+				"zh-Hans": "品质上升中",
+				"zh-Hant": "品質中幅度上升"
+			},
+			"category": "获得方法未确认",
+			"stats": {
+				"shops": "获得方法尚未确认",
+				"quality": 20,
+				"upkeep": 2,
+				"stock": 3,
+				"effect": "让品质变好。",
+				"hearts": 25,
+				"difficulty": 20
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 6 行（编号 5）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s6",
+			"names": {
+				"zh-Hans": "品质上升大",
+				"zh-Hant": "品質大幅度上升"
+			},
+			"category": "获得方法未确认",
+			"stats": {
+				"shops": "获得方法尚未确认",
+				"quality": 30,
+				"upkeep": 2,
+				"stock": 5,
+				"effect": "让品质变得非常好。",
+				"hearts": 50,
+				"difficulty": 50
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 7 行（编号 6）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s7",
+			"names": {
+				"zh-Hans": "好评率上升小",
+				"zh-Hant": "評價小幅度上升"
+			},
+			"category": "获得方法未确认",
+			"stats": {
+				"shops": "获得方法尚未确认",
+				"topic": 10,
+				"upkeep": 2,
+				"stock": 3,
+				"effect": "让好评率略微上升。",
+				"hearts": 5,
+				"difficulty": 5
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 8 行（编号 7）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s8",
+			"names": {
+				"zh-Hans": "好评率上升中",
+				"zh-Hant": "評價中幅度上升"
+			},
+			"category": "获得方法未确认",
+			"stats": {
+				"shops": "获得方法尚未确认",
+				"topic": 15,
+				"upkeep": 2,
+				"stock": 3,
+				"effect": "让好评率上升。",
+				"hearts": 25,
+				"difficulty": 20
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 9 行（编号 8）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s9",
+			"names": {
+				"zh-Hans": "好评率上升大",
+				"zh-Hant": "評價大幅度上升"
+			},
+			"category": "获得方法未确认",
+			"stats": {
+				"shops": "获得方法尚未确认",
+				"topic": 30,
+				"upkeep": 2,
+				"stock": 5,
+				"effect": "让好评率大幅上升。",
+				"hearts": 50,
+				"difficulty": 50
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 10 行（编号 9）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s10",
+			"names": {
+				"zh-Hans": "积分卡",
+				"zh-Hant": "積分卡"
+			},
+			"category": "获得方法未确认",
+			"stats": {
+				"shops": "获得方法尚未确认",
+				"quality": 8,
+				"topic": 15,
+				"upkeep": 2,
+				"stock": 3,
+				"effect": "让好评率得到不错的提升。",
+				"hearts": 5,
+				"difficulty": 5
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 11 行（编号 10）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s11",
+			"names": {
+				"zh-Hans": "信用卡",
+				"zh-Hant": "信用卡"
+			},
+			"category": "获得方法未确认",
+			"stats": {
+				"shops": "获得方法尚未确认",
+				"quality": 12,
+				"topic": 18,
+				"upkeep": 4,
+				"stock": 3,
+				"effect": "让好评率和品质上升。",
+				"hearts": 25,
+				"difficulty": 20
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 12 行（编号 11）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s12",
+			"names": {
+				"zh-Hans": "会员卡",
+				"zh-Hant": "會員卡"
+			},
+			"category": "获得方法未确认",
+			"stats": {
+				"shops": "获得方法尚未确认",
+				"quality": 25,
+				"topic": 35,
+				"upkeep": 8,
+				"stock": 5,
+				"effect": "让品质和好评率大幅上升。",
+				"hearts": 50,
+				"difficulty": 50
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 13 行（编号 12）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s13",
+			"names": {
+				"zh-Hans": "提高网络速度",
+				"zh-Hant": "提高網路速度"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "公用电话",
+				"quality": 10,
+				"topic": 2,
+				"upkeep": 2,
+				"effect": "让好评率得到不错的提升。",
+				"hearts": 5,
+				"difficulty": 5,
+				"regulars": "仇本茂（10）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 14 行（编号 13）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s14",
+			"names": {
+				"zh-Hans": "开通电话卡",
+				"zh-Hant": "可使用電話卡"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "公用电话",
+				"quality": 15,
+				"topic": 4,
+				"upkeep": 4,
+				"effect": "让好评率和品质上升。",
+				"hearts": 25,
+				"difficulty": 20,
+				"regulars": "仇本茂（10）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 15 行（编号 14）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s15",
+			"names": {
+				"zh-Hans": "骨传导功能",
+				"zh-Hant": "骨傳導功能"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "公用电话",
+				"quality": 25,
+				"topic": 8,
+				"upkeep": 8,
+				"effect": "让品质和好评率大幅上升。",
+				"hearts": 50,
+				"difficulty": 50,
+				"regulars": "仇本茂（10）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 16 行（编号 15）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s16",
+			"names": {
+				"zh-Hans": "彻底除臭",
+				"zh-Hant": "徹底除臭"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "洗手间",
+				"quality": 10,
+				"topic": 2,
+				"upkeep": 2,
+				"effect": "让好评率得到不错的提升。",
+				"hearts": 5,
+				"difficulty": 5,
+				"regulars": "金二郎（15）、苏蒙克（10）、钟杨志（10）、莫佳（20）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 17 行（编号 16）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s17",
+			"names": {
+				"zh-Hans": "勤奋清扫",
+				"zh-Hant": "認真打掃"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "洗手间",
+				"quality": 15,
+				"topic": 4,
+				"upkeep": 4,
+				"effect": "让好评率和品质上升。",
+				"hearts": 25,
+				"difficulty": 20,
+				"regulars": "金二郎（15）、苏蒙克（10）、钟杨志（10）、莫佳（20）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 18 行（编号 17）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s18",
+			"names": {
+				"zh-Hans": "卫洗利",
+				"zh-Hant": "馬桶"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "洗手间",
+				"quality": 25,
+				"topic": 8,
+				"upkeep": 8,
+				"effect": "让品质和好评率大幅上升。",
+				"hearts": 50,
+				"difficulty": 50,
+				"regulars": "金二郎（15）、苏蒙克（10）、钟杨志（10）、莫佳（20）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 19 行（编号 18）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s19",
+			"names": {
+				"zh-Hans": "销售苹果",
+				"zh-Hant": "販售蘋果"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "蔬菜店",
+				"quality": 8,
+				"topic": 15,
+				"upkeep": 2,
+				"stock": 3,
+				"effect": "让好评率得到不错的提升。",
+				"hearts": 5,
+				"difficulty": 5,
+				"regulars": "杨秀英（15）、毕山探（15）、极猩猩（60）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 20 行（编号 19）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s20",
+			"names": {
+				"zh-Hans": "销售莴苣",
+				"zh-Hant": "販售高山蔬菜"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "蔬菜店",
+				"quality": 12,
+				"topic": 18,
+				"upkeep": 4,
+				"stock": 3,
+				"effect": "让好评率和品质上升。",
+				"hearts": 25,
+				"difficulty": 20,
+				"regulars": "杨秀英（15）、毕山探（15）、极猩猩（60）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 21 行（编号 20）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s21",
+			"names": {
+				"zh-Hans": "销售松茸",
+				"zh-Hant": "販售松茸"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "蔬菜店",
+				"quality": 25,
+				"topic": 35,
+				"upkeep": 8,
+				"stock": 5,
+				"effect": "让品质和好评率大幅上升。",
+				"hearts": 50,
+				"difficulty": 50,
+				"regulars": "杨秀英（15）、毕山探（15）、极猩猩（60）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 22 行（编号 21）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s22",
+			"names": {
+				"zh-Hans": "销售沙丁鱼",
+				"zh-Hant": "販售沙丁魚"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "水产店",
+				"quality": 8,
+				"topic": 15,
+				"upkeep": 2,
+				"stock": 3,
+				"effect": "让好评率得到不错的提升。",
+				"hearts": 5,
+				"difficulty": 5,
+				"regulars": "杨秀英（15）、毕山探（15）、陆丸（20）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 23 行（编号 22）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s23",
+			"names": {
+				"zh-Hans": "销售三文鱼",
+				"zh-Hant": "販售秋鮭"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "水产店",
+				"quality": 12,
+				"topic": 18,
+				"upkeep": 4,
+				"stock": 3,
+				"effect": "让好评率和品质上升。",
+				"hearts": 25,
+				"difficulty": 20,
+				"regulars": "杨秀英（15）、毕山探（15）、陆丸（20）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 24 行（编号 23）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s24",
+			"names": {
+				"zh-Hans": "销售金枪鱼",
+				"zh-Hant": "販售鮪魚"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "水产店",
+				"quality": 25,
+				"topic": 35,
+				"upkeep": 8,
+				"stock": 5,
+				"effect": "让品质和好评率大幅上升。",
+				"hearts": 50,
+				"difficulty": 50,
+				"regulars": "杨秀英（15）、毕山探（15）、陆丸（20）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 25 行（编号 24）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s25",
+			"names": {
+				"zh-Hans": "咖啡机",
+				"zh-Hant": "咖啡機"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "咖啡店",
+				"quality": 8,
+				"topic": 15,
+				"upkeep": 2,
+				"stock": 3,
+				"effect": "让好评率得到不错的提升。",
+				"hearts": 5,
+				"difficulty": 5,
+				"regulars": "严武（15）、马纯（40）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 26 行（编号 25）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s26",
+			"names": {
+				"zh-Hans": "5层三明治",
+				"zh-Hant": "5層三明治"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "咖啡店",
+				"quality": 12,
+				"topic": 18,
+				"upkeep": 4,
+				"stock": 3,
+				"effect": "让好评率和品质上升。",
+				"hearts": 25,
+				"difficulty": 20,
+				"regulars": "严武（15）、马纯（40）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 27 行（编号 26）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s27",
+			"names": {
+				"zh-Hans": "销售保温杯",
+				"zh-Hant": "販售保溫杯"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "咖啡店",
+				"quality": 25,
+				"topic": 35,
+				"upkeep": 8,
+				"stock": 5,
+				"effect": "让品质和好评率大幅上升。",
+				"hearts": 50,
+				"difficulty": 50,
+				"regulars": "严武（15）、马纯（40）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 28 行（编号 27）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s28",
+			"names": {
+				"zh-Hans": "销售饰品",
+				"zh-Hant": "販售飾品"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "杂货店",
+				"quality": 8,
+				"topic": 15,
+				"upkeep": 2,
+				"stock": 3,
+				"effect": "让好评率得到不错的提升。",
+				"hearts": 5,
+				"difficulty": 5,
+				"regulars": "张三毛（20）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 29 行（编号 28）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s29",
+			"names": {
+				"zh-Hans": "销售地毯",
+				"zh-Hant": "販售地毯"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "杂货店",
+				"quality": 12,
+				"topic": 18,
+				"upkeep": 4,
+				"stock": 3,
+				"effect": "让好评率和品质上升。",
+				"hearts": 25,
+				"difficulty": 20,
+				"regulars": "张三毛（20）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 30 行（编号 29）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s30",
+			"names": {
+				"zh-Hans": "销售家具",
+				"zh-Hant": "販售家具"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "杂货店",
+				"quality": 25,
+				"topic": 35,
+				"upkeep": 8,
+				"stock": 5,
+				"effect": "让品质和好评率大幅上升。",
+				"hearts": 50,
+				"difficulty": 50,
+				"regulars": "张三毛（20）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 31 行（编号 30）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s31",
+			"names": {
+				"zh-Hans": "特制方包",
+				"zh-Hant": "特製麵包"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "面包店",
+				"quality": 8,
+				"topic": 15,
+				"upkeep": 2,
+				"stock": 3,
+				"effect": "让好评率得到不错的提升。",
+				"hearts": 5,
+				"difficulty": 5,
+				"regulars": "牛小步（20）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 32 行（编号 31）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s32",
+			"names": {
+				"zh-Hans": "超辣咖喱面包",
+				"zh-Hant": "超辣咖哩麵包"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "面包店",
+				"quality": 12,
+				"topic": 18,
+				"upkeep": 4,
+				"stock": 3,
+				"effect": "让好评率和品质上升。",
+				"hearts": 25,
+				"difficulty": 20,
+				"regulars": "牛小步（20）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 33 行（编号 32）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s33",
+			"names": {
+				"zh-Hans": "手工蜜瓜包",
+				"zh-Hant": "手工菠蘿麵包"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "面包店",
+				"quality": 25,
+				"topic": 35,
+				"upkeep": 8,
+				"stock": 5,
+				"effect": "让品质和好评率大幅上升。",
+				"hearts": 50,
+				"difficulty": 50,
+				"regulars": "牛小步（20）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 34 行（编号 33）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s34",
+			"names": {
+				"zh-Hans": "销售八仙花",
+				"zh-Hant": "販售繡球花"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "花店",
+				"quality": 8,
+				"topic": 15,
+				"upkeep": 2,
+				"stock": 3,
+				"effect": "让好评率得到不错的提升。",
+				"hearts": 5,
+				"difficulty": 5,
+				"regulars": "花粉田（20）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 35 行（编号 34）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s35",
+			"names": {
+				"zh-Hans": "自制花束",
+				"zh-Hant": "特製花束"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "花店",
+				"quality": 12,
+				"topic": 18,
+				"upkeep": 4,
+				"stock": 3,
+				"effect": "让好评率和品质上升。",
+				"hearts": 25,
+				"difficulty": 20,
+				"regulars": "花粉田（20）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 36 行（编号 35）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s36",
+			"names": {
+				"zh-Hans": "销售蓝玫瑰",
+				"zh-Hant": "販售藍玫瑰"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "花店",
+				"quality": 25,
+				"topic": 35,
+				"upkeep": 8,
+				"stock": 5,
+				"effect": "让品质和好评率大幅上升。",
+				"hearts": 50,
+				"difficulty": 50,
+				"regulars": "花粉田（20）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 37 行（编号 36）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s37",
+			"names": {
+				"zh-Hans": "钥匙圈",
+				"zh-Hant": "鑰匙圈"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "扭蛋机",
+				"quality": 10,
+				"topic": 2,
+				"upkeep": 2,
+				"effect": "让好评率得到不错的提升。",
+				"hearts": 5,
+				"difficulty": 5,
+				"regulars": "孟小楚（15）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 38 行（编号 37）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s38",
+			"names": {
+				"zh-Hans": "橡皮泥",
+				"zh-Hant": "黏土"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "扭蛋机",
+				"quality": 15,
+				"topic": 4,
+				"upkeep": 4,
+				"effect": "让好评率和品质上升。",
+				"hearts": 25,
+				"difficulty": 20,
+				"regulars": "孟小楚（15）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 39 行（编号 38）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s39",
+			"names": {
+				"zh-Hans": "玩偶橡皮擦",
+				"zh-Hant": "黏土人"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "扭蛋机",
+				"quality": 25,
+				"topic": 8,
+				"upkeep": 8,
+				"effect": "让品质和好评率大幅上升。",
+				"hearts": 50,
+				"difficulty": 50,
+				"regulars": "孟小楚（15）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 40 行（编号 39）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s40",
+			"names": {
+				"zh-Hans": "无糖咖啡",
+				"zh-Hant": "無糖咖啡"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "自动贩卖机",
+				"quality": 10,
+				"topic": 2,
+				"upkeep": 2,
+				"effect": "让好评率得到不错的提升。",
+				"hearts": 5,
+				"difficulty": 5,
+				"regulars": "金二郎（15）、苏蒙克（10）、钟杨志（10）、莫佳（20）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 41 行（编号 40）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s41",
+			"names": {
+				"zh-Hans": "甄选绿茶",
+				"zh-Hant": "特選綠茶"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "自动贩卖机",
+				"quality": 15,
+				"topic": 4,
+				"upkeep": 4,
+				"effect": "让好评率和品质上升。",
+				"hearts": 25,
+				"difficulty": 20,
+				"regulars": "金二郎（15）、苏蒙克（10）、钟杨志（10）、莫佳（20）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 42 行（编号 41）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s42",
+			"names": {
+				"zh-Hans": "运动饮料",
+				"zh-Hant": "運動飲料"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "自动贩卖机",
+				"quality": 25,
+				"topic": 8,
+				"upkeep": 8,
+				"effect": "让品质和好评率大幅上升。",
+				"hearts": 50,
+				"difficulty": 50,
+				"regulars": "金二郎（15）、苏蒙克（10）、钟杨志（10）、莫佳（20）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 43 行（编号 42）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s43",
+			"names": {
+				"zh-Hans": "松树",
+				"zh-Hant": "皇冠"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "观叶植物",
+				"quality": 10,
+				"topic": 2,
+				"upkeep": 2,
+				"effect": "让好评率得到不错的提升。",
+				"hearts": 5,
+				"difficulty": 5,
+				"regulars": "金二郎（15）、苏蒙克（10）、钟杨志（10）、莫佳（20）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 44 行（编号 43）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s44",
+			"names": {
+				"zh-Hans": "仙人掌",
+				"zh-Hant": "仙人掌"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "观叶植物",
+				"quality": 15,
+				"topic": 4,
+				"upkeep": 4,
+				"effect": "让好评率和品质上升。",
+				"hearts": 25,
+				"difficulty": 20,
+				"regulars": "金二郎（15）、苏蒙克（10）、钟杨志（10）、莫佳（20）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 45 行（编号 44）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s45",
+			"names": {
+				"zh-Hans": "盆栽",
+				"zh-Hant": "盆栽"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "观叶植物",
+				"quality": 25,
+				"topic": 8,
+				"upkeep": 8,
+				"effect": "让品质和好评率大幅上升。",
+				"hearts": 50,
+				"difficulty": 50,
+				"regulars": "金二郎（15）、苏蒙克（10）、钟杨志（10）、莫佳（20）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 46 行（编号 45）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s46",
+			"names": {
+				"zh-Hans": "美味鸡肉",
+				"zh-Hant": "美味雞肉"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "肉店",
+				"quality": 8,
+				"topic": 15,
+				"upkeep": 2,
+				"stock": 3,
+				"effect": "让好评率得到不错的提升。",
+				"hearts": 5,
+				"difficulty": 5,
+				"regulars": "杨秀英（15）、毕山探（15）、徐吉（30）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 47 行（编号 46）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s47",
+			"names": {
+				"zh-Hans": "特选猪肉",
+				"zh-Hant": "特選豬肉"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "肉店",
+				"quality": 12,
+				"topic": 18,
+				"upkeep": 4,
+				"stock": 3,
+				"effect": "让好评率和品质上升。",
+				"hearts": 25,
+				"difficulty": 20,
+				"regulars": "杨秀英（15）、毕山探（15）、徐吉（30）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 48 行（编号 47）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s48",
+			"names": {
+				"zh-Hans": "国产牛肉",
+				"zh-Hant": "國產牛肉"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "肉店",
+				"quality": 25,
+				"topic": 35,
+				"upkeep": 8,
+				"stock": 5,
+				"effect": "让品质和好评率大幅上升。",
+				"hearts": 50,
+				"difficulty": 50,
+				"regulars": "杨秀英（15）、毕山探（15）、徐吉（30）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 49 行（编号 48）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s49",
+			"names": {
+				"zh-Hans": "招牌点心",
+				"zh-Hant": "推薦甜點"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "百元店",
+				"quality": 8,
+				"topic": 15,
+				"upkeep": 1,
+				"stock": 3,
+				"effect": "让好评率得到不错的提升。",
+				"hearts": 5,
+				"difficulty": 5,
+				"regulars": "程晋南（30）、昴睡睡（30）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 50 行（编号 49）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s50",
+			"names": {
+				"zh-Hans": "廉价果汁",
+				"zh-Hant": "便宜飲料"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "百元店",
+				"quality": 12,
+				"topic": 18,
+				"upkeep": 1,
+				"stock": 3,
+				"effect": "让好评率和品质上升。",
+				"hearts": 25,
+				"difficulty": 20,
+				"regulars": "程晋南（30）、昴睡睡（30）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 51 行（编号 50）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s51",
+			"names": {
+				"zh-Hans": "美味食品",
+				"zh-Hant": "美味食品"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "百元店",
+				"quality": 25,
+				"topic": 35,
+				"upkeep": 1,
+				"stock": 5,
+				"effect": "让品质和好评率大幅上升。",
+				"hearts": 50,
+				"difficulty": 50,
+				"regulars": "程晋南（30）、昴睡睡（30）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 52 行（编号 51）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s52",
+			"names": {
+				"zh-Hans": "钢笔",
+				"zh-Hant": "鋼筆"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "文具店",
+				"quality": 8,
+				"topic": 15,
+				"upkeep": 2,
+				"stock": 3,
+				"effect": "让好评率得到不错的提升。",
+				"hearts": 5,
+				"difficulty": 5,
+				"regulars": "富翔（35）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 53 行（编号 52）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s53",
+			"names": {
+				"zh-Hans": "橡皮擦",
+				"zh-Hant": "橡皮擦"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "文具店",
+				"quality": 12,
+				"topic": 18,
+				"upkeep": 4,
+				"stock": 3,
+				"effect": "让好评率和品质上升。",
+				"hearts": 25,
+				"difficulty": 20,
+				"regulars": "富翔（35）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 54 行（编号 53）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s54",
+			"names": {
+				"zh-Hans": "彩纸",
+				"zh-Hant": "色紙"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "文具店",
+				"quality": 25,
+				"topic": 35,
+				"upkeep": 8,
+				"stock": 5,
+				"effect": "让品质和好评率大幅上升。",
+				"hearts": 50,
+				"difficulty": 50,
+				"regulars": "富翔（35）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 55 行（编号 54）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s55",
+			"names": {
+				"zh-Hans": "帽子",
+				"zh-Hant": "帽子"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "服装店",
+				"quality": 8,
+				"topic": 15,
+				"upkeep": 2,
+				"stock": 3,
+				"effect": "让好评率得到不错的提升。",
+				"hearts": 5,
+				"difficulty": 5,
+				"regulars": "陈梦（20）、谢慧（20）、松子零（20）、卫谭紫（45）、毛德曼（45）、华桃（40）、梅豆萌（55）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 56 行（编号 55）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s56",
+			"names": {
+				"zh-Hans": "连衣裙",
+				"zh-Hant": "連身裙"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "服装店",
+				"quality": 12,
+				"topic": 18,
+				"upkeep": 4,
+				"stock": 3,
+				"effect": "让好评率和品质上升。",
+				"hearts": 25,
+				"difficulty": 20,
+				"regulars": "陈梦（20）、谢慧（20）、松子零（20）、卫谭紫（45）、毛德曼（45）、华桃（40）、梅豆萌（55）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 57 行（编号 56）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s57",
+			"names": {
+				"zh-Hans": "厚大衣",
+				"zh-Hant": "厚外套"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "服装店",
+				"quality": 25,
+				"topic": 35,
+				"upkeep": 8,
+				"stock": 5,
+				"effect": "让品质和好评率大幅上升。",
+				"hearts": 50,
+				"difficulty": 50,
+				"regulars": "陈梦（20）、谢慧（20）、松子零（20）、卫谭紫（45）、毛德曼（45）、华桃（40）、梅豆萌（55）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 58 行（编号 57）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s58",
+			"names": {
+				"zh-Hans": "升级门锁",
+				"zh-Hant": "強化門鎖"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "投币储物柜",
+				"quality": 10,
+				"topic": 2,
+				"upkeep": 2,
+				"effect": "让好评率得到不错的提升。",
+				"hearts": 5,
+				"difficulty": 5
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 59 行（编号 58）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s59",
+			"names": {
+				"zh-Hans": "电子化",
+				"zh-Hant": "電子鎖"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "投币储物柜",
+				"quality": 15,
+				"topic": 4,
+				"upkeep": 4,
+				"effect": "让好评率和品质上升。",
+				"hearts": 25,
+				"difficulty": 20
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 60 行（编号 59）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s60",
+			"names": {
+				"zh-Hans": "返还金钱",
+				"zh-Hant": "退錢"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "投币储物柜",
+				"quality": 25,
+				"topic": 8,
+				"upkeep": 8,
+				"effect": "让品质和好评率大幅上升。",
+				"hearts": 50,
+				"difficulty": 50
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 61 行（编号 60）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s61",
+			"names": {
+				"zh-Hans": "技术强化",
+				"zh-Hant": "技術強化"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "锁店",
+				"quality": 8,
+				"topic": 15,
+				"upkeep": 2,
+				"stock": 3,
+				"effect": "让好评率得到不错的提升。",
+				"hearts": 5,
+				"difficulty": 5
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 62 行（编号 61）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s62",
+			"names": {
+				"zh-Hans": "异地施工",
+				"zh-Hant": "維修工程"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "锁店",
+				"quality": 12,
+				"topic": 18,
+				"upkeep": 4,
+				"stock": 3,
+				"effect": "让好评率和品质上升。",
+				"hearts": 25,
+				"difficulty": 20
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 63 行（编号 62）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s63",
+			"names": {
+				"zh-Hans": "防盗措施",
+				"zh-Hant": "防盜措施"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "锁店",
+				"quality": 25,
+				"topic": 35,
+				"upkeep": 8,
+				"stock": 5,
+				"effect": "让品质和好评率大幅上升。",
+				"hearts": 50,
+				"difficulty": 50
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 64 行（编号 63）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s64",
+			"names": {
+				"zh-Hans": "创意蛋糕",
+				"zh-Hant": "創意蛋糕"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "西点店",
+				"quality": 8,
+				"topic": 15,
+				"upkeep": 2,
+				"stock": 3,
+				"effect": "让好评率得到不错的提升。",
+				"hearts": 5,
+				"difficulty": 5,
+				"regulars": "雷柔包（40）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 65 行（编号 64）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s65",
+			"names": {
+				"zh-Hans": "销售日式点心",
+				"zh-Hant": "販售日式點心"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "西点店",
+				"quality": 12,
+				"topic": 18,
+				"upkeep": 4,
+				"stock": 3,
+				"effect": "让好评率和品质上升。",
+				"hearts": 25,
+				"difficulty": 20,
+				"regulars": "雷柔包（40）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 66 行（编号 65）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s66",
+			"names": {
+				"zh-Hans": "蛋糕自助餐",
+				"zh-Hant": "蛋糕自助"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "西点店",
+				"quality": 25,
+				"topic": 35,
+				"upkeep": 8,
+				"stock": 5,
+				"effect": "让品质和好评率大幅上升。",
+				"hearts": 50,
+				"difficulty": 50,
+				"regulars": "雷柔包（40）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 67 行（编号 66）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s67",
+			"names": {
+				"zh-Hans": "设置攻略书",
+				"zh-Hant": "設定攻略書"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "游戏商店",
+				"quality": 8,
+				"topic": 15,
+				"upkeep": 2,
+				"stock": 3,
+				"effect": "让好评率得到不错的提升。",
+				"hearts": 5,
+				"difficulty": 5,
+				"regulars": "单虎（20）、阿布法拉国王（50）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 68 行（编号 67）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s68",
+			"names": {
+				"zh-Hans": "外部设备",
+				"zh-Hant": "周邊機器"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "游戏商店",
+				"quality": 12,
+				"topic": 18,
+				"upkeep": 4,
+				"stock": 3,
+				"effect": "让好评率和品质上升。",
+				"hearts": 25,
+				"difficulty": 20,
+				"regulars": "单虎（20）、阿布法拉国王（50）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 69 行（编号 68）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s69",
+			"names": {
+				"zh-Hans": "游戏主机",
+				"zh-Hant": "遊戲主機"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "游戏商店",
+				"quality": 25,
+				"topic": 35,
+				"upkeep": 8,
+				"stock": 5,
+				"effect": "让品质和好评率大幅上升。",
+				"hearts": 50,
+				"difficulty": 50,
+				"regulars": "单虎（20）、阿布法拉国王（50）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 70 行（编号 69）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s70",
+			"names": {
+				"zh-Hans": "猪骨拉面",
+				"zh-Hant": "豚骨拉麵"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "拉面店",
+				"quality": 8,
+				"topic": 15,
+				"upkeep": 2,
+				"stock": 3,
+				"effect": "让好评率得到不错的提升。",
+				"hearts": 5,
+				"difficulty": 5,
+				"regulars": "秦巴天（20）、叶萌三（30）、洪豆帆（25）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 71 行（编号 70）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s71",
+			"names": {
+				"zh-Hans": "味噌拉面",
+				"zh-Hant": "味噌拉麵"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "拉面店",
+				"quality": 12,
+				"topic": 18,
+				"upkeep": 4,
+				"stock": 3,
+				"effect": "让好评率和品质上升。",
+				"hearts": 25,
+				"difficulty": 20,
+				"regulars": "秦巴天（20）、叶萌三（30）、洪豆帆（25）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 72 行（编号 71）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s72",
+			"names": {
+				"zh-Hans": "炒饭饺子",
+				"zh-Hant": "炒飯餃子"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "拉面店",
+				"quality": 25,
+				"topic": 35,
+				"upkeep": 8,
+				"stock": 5,
+				"effect": "让品质和好评率大幅上升。",
+				"hearts": 50,
+				"difficulty": 50,
+				"regulars": "秦巴天（20）、叶萌三（30）、洪豆帆（25）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 73 行（编号 72）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s73",
+			"names": {
+				"zh-Hans": "捆绑销售",
+				"zh-Hant": "販售套裝"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "快餐店",
+				"quality": 8,
+				"topic": 15,
+				"upkeep": 2,
+				"stock": 3,
+				"effect": "让好评率得到不错的提升。",
+				"hearts": 5,
+				"difficulty": 5,
+				"regulars": "秦巴天（20）、叶萌三（30）、袁辛赐（30）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 74 行（编号 73）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s74",
+			"names": {
+				"zh-Hans": "销售奶昔",
+				"zh-Hant": "販售奶昔"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "快餐店",
+				"quality": 12,
+				"topic": 18,
+				"upkeep": 4,
+				"stock": 3,
+				"effect": "让好评率和品质上升。",
+				"hearts": 25,
+				"difficulty": 20,
+				"regulars": "秦巴天（20）、叶萌三（30）、袁辛赐（30）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 75 行（编号 74）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s75",
+			"names": {
+				"zh-Hans": "5层汉堡包",
+				"zh-Hant": "5層漢堡"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "快餐店",
+				"quality": 25,
+				"topic": 35,
+				"upkeep": 8,
+				"stock": 5,
+				"effect": "让品质和好评率大幅上升。",
+				"hearts": 50,
+				"difficulty": 50,
+				"regulars": "秦巴天（20）、叶萌三（30）、袁辛赐（30）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 76 行（编号 75）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s76",
+			"names": {
+				"zh-Hans": "销售肉包",
+				"zh-Hant": "販售肉包"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "便利店",
+				"quality": 8,
+				"topic": 15,
+				"upkeep": 2,
+				"stock": 3,
+				"effect": "让好评率得到不错的提升。",
+				"hearts": 5,
+				"difficulty": 5,
+				"regulars": "谢朱莉（40）、良乃杰（40）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 77 行（编号 76）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s77",
+			"names": {
+				"zh-Hans": "活动商品",
+				"zh-Hant": "活動商品"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "便利店",
+				"quality": 12,
+				"topic": 18,
+				"upkeep": 4,
+				"stock": 3,
+				"effect": "让好评率和品质上升。",
+				"hearts": 25,
+				"difficulty": 20,
+				"regulars": "谢朱莉（40）、良乃杰（40）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 78 行（编号 77）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s78",
+			"names": {
+				"zh-Hans": "自制便当",
+				"zh-Hant": "自製便當"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "便利店",
+				"quality": 25,
+				"topic": 35,
+				"upkeep": 8,
+				"stock": 5,
+				"effect": "让品质和好评率大幅上升。",
+				"hearts": 50,
+				"difficulty": 50,
+				"regulars": "谢朱莉（40）、良乃杰（40）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 79 行（编号 78）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s79",
+			"names": {
+				"zh-Hans": "设置禁烟区",
+				"zh-Hant": "設置吸煙區"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "休息处",
+				"quality": 10,
+				"topic": 2,
+				"upkeep": 2,
+				"effect": "让好评率得到不错的提升。",
+				"hearts": 5,
+				"difficulty": 5,
+				"regulars": "金二郎（15）、苏蒙克（10）、钟杨志（10）、莫佳（20）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 80 行（编号 79）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s80",
+			"names": {
+				"zh-Hans": "育儿区",
+				"zh-Hant": "育嬰區"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "休息处",
+				"quality": 15,
+				"topic": 4,
+				"upkeep": 4,
+				"effect": "让好评率和品质上升。",
+				"hearts": 25,
+				"difficulty": 20,
+				"regulars": "金二郎（15）、苏蒙克（10）、钟杨志（10）、莫佳（20）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 81 行（编号 80）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s81",
+			"names": {
+				"zh-Hans": "休息区",
+				"zh-Hant": "休息區"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "休息处",
+				"quality": 25,
+				"topic": 8,
+				"upkeep": 8,
+				"effect": "让品质和好评率大幅上升。",
+				"hearts": 50,
+				"difficulty": 50,
+				"regulars": "金二郎（15）、苏蒙克（10）、钟杨志（10）、莫佳（20）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 82 行（编号 81）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s82",
+			"names": {
+				"zh-Hans": "销售长靴",
+				"zh-Hant": "販售長靴"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "鞋店",
+				"quality": 8,
+				"topic": 15,
+				"upkeep": 2,
+				"stock": 3,
+				"effect": "让好评率得到不错的提升。",
+				"hearts": 5,
+				"difficulty": 5,
+				"regulars": "徐嘉晖（50）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 83 行（编号 82）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s83",
+			"names": {
+				"zh-Hans": "订制",
+				"zh-Hant": "訂制"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "鞋店",
+				"quality": 12,
+				"topic": 18,
+				"upkeep": 4,
+				"stock": 3,
+				"effect": "让好评率和品质上升。",
+				"hearts": 25,
+				"difficulty": 20,
+				"regulars": "徐嘉晖（50）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 84 行（编号 83）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s84",
+			"names": {
+				"zh-Hans": "修鞋",
+				"zh-Hant": "修理鞋子"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "鞋店",
+				"quality": 25,
+				"topic": 35,
+				"upkeep": 8,
+				"stock": 5,
+				"effect": "让品质和好评率大幅上升。",
+				"hearts": 50,
+				"difficulty": 50,
+				"regulars": "徐嘉晖（50）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 85 行（编号 84）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s85",
+			"names": {
+				"zh-Hans": "高级眼镜",
+				"zh-Hant": "高級眼鏡"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "眼镜店",
+				"quality": 8,
+				"topic": 15,
+				"upkeep": 2,
+				"stock": 3,
+				"effect": "让好评率得到不错的提升。",
+				"hearts": 5,
+				"difficulty": 5
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 86 行（编号 85）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s86",
+			"names": {
+				"zh-Hans": "隐形眼镜",
+				"zh-Hant": "隱形眼鏡"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "眼镜店",
+				"quality": 12,
+				"topic": 18,
+				"upkeep": 4,
+				"stock": 3,
+				"effect": "让好评率和品质上升。",
+				"hearts": 25,
+				"difficulty": 20
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 87 行（编号 86）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s87",
+			"names": {
+				"zh-Hans": "美瞳",
+				"zh-Hant": "美瞳隱形眼鏡"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "眼镜店",
+				"quality": 25,
+				"topic": 35,
+				"upkeep": 8,
+				"stock": 5,
+				"effect": "让品质和好评率大幅上升。",
+				"hearts": 50,
+				"difficulty": 50
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 88 行（编号 87）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s88",
+			"names": {
+				"zh-Hans": "廉价纸巾",
+				"zh-Hant": "便宜衛生紙"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "药店",
+				"quality": 8,
+				"topic": 15,
+				"upkeep": 2,
+				"stock": 3,
+				"effect": "让好评率得到不错的提升。",
+				"hearts": 5,
+				"difficulty": 5
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 89 行（编号 88）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s89",
+			"names": {
+				"zh-Hans": "健康食品",
+				"zh-Hant": "健康食品"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "药店",
+				"quality": 12,
+				"topic": 18,
+				"upkeep": 4,
+				"stock": 3,
+				"effect": "让好评率和品质上升。",
+				"hearts": 25,
+				"difficulty": 20
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 90 行（编号 89）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s90",
+			"names": {
+				"zh-Hans": "营养饮品",
+				"zh-Hant": "營養飲料"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "药店",
+				"quality": 25,
+				"topic": 35,
+				"upkeep": 8,
+				"stock": 5,
+				"effect": "让品质和好评率大幅上升。",
+				"hearts": 50,
+				"difficulty": 50
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 91 行（编号 90）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s91",
+			"names": {
+				"zh-Hans": "不加芥末",
+				"zh-Hant": "不加芥末"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "寿司店",
+				"quality": 8,
+				"topic": 15,
+				"upkeep": 2,
+				"stock": 3,
+				"effect": "让好评率得到不错的提升。",
+				"hearts": 5,
+				"difficulty": 5,
+				"regulars": "秦巴天（20）、叶萌三（30）、柯乐（60）、李青岛（60）、包晴甜（60）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 92 行（编号 91）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s92",
+			"names": {
+				"zh-Hans": "布丁",
+				"zh-Hant": "布丁"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "寿司店",
+				"quality": 12,
+				"topic": 18,
+				"upkeep": 4,
+				"stock": 3,
+				"effect": "让好评率和品质上升。",
+				"hearts": 25,
+				"difficulty": 20,
+				"regulars": "秦巴天（20）、叶萌三（30）、柯乐（60）、李青岛（60）、包晴甜（60）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 93 行（编号 92）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s93",
+			"names": {
+				"zh-Hans": "极品金枪鱼",
+				"zh-Hant": "極品金槍魚"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "寿司店",
+				"quality": 25,
+				"topic": 35,
+				"upkeep": 8,
+				"stock": 5,
+				"effect": "让品质和好评率大幅上升。",
+				"hearts": 50,
+				"difficulty": 50,
+				"regulars": "秦巴天（20）、叶萌三（30）、柯乐（60）、李青岛（60）、包晴甜（60）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 94 行（编号 93）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s94",
+			"names": {
+				"zh-Hans": "炸猪排便当",
+				"zh-Hant": "炸豬排便當"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "高级便当店",
+				"quality": 8,
+				"topic": 15,
+				"upkeep": 2,
+				"stock": 3,
+				"effect": "让好评率得到不错的提升。",
+				"hearts": 5,
+				"difficulty": 5,
+				"regulars": "于华坂（60）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 95 行（编号 94）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s95",
+			"names": {
+				"zh-Hans": "刺身便当",
+				"zh-Hant": "生魚片便當"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "高级便当店",
+				"quality": 12,
+				"topic": 18,
+				"upkeep": 4,
+				"stock": 3,
+				"effect": "让好评率和品质上升。",
+				"hearts": 25,
+				"difficulty": 20,
+				"regulars": "于华坂（60）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 96 行（编号 95）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s96",
+			"names": {
+				"zh-Hans": "送餐服务",
+				"zh-Hant": "外賣"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "高级便当店",
+				"quality": 25,
+				"topic": 35,
+				"upkeep": 8,
+				"stock": 5,
+				"effect": "让品质和好评率大幅上升。",
+				"hearts": 50,
+				"difficulty": 50,
+				"regulars": "于华坂（60）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 97 行（编号 96）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s97",
+			"names": {
+				"zh-Hans": "自制食品",
+				"zh-Hant": "自製品"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "食品专柜",
+				"quality": 8,
+				"topic": 15,
+				"upkeep": 2,
+				"stock": 3,
+				"effect": "让好评率得到不错的提升。",
+				"hearts": 5,
+				"difficulty": 5,
+				"regulars": "杨秀英（15）、毕山探（15）、金法亮（25）、吕王（30）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 98 行（编号 97）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s98",
+			"names": {
+				"zh-Hans": "专属农民合同",
+				"zh-Hant": "農民專屬契約"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "食品专柜",
+				"quality": 12,
+				"topic": 18,
+				"upkeep": 4,
+				"stock": 3,
+				"effect": "让好评率和品质上升。",
+				"hearts": 25,
+				"difficulty": 20,
+				"regulars": "杨秀英（15）、毕山探（15）、金法亮（25）、吕王（30）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 99 行（编号 98）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s99",
+			"names": {
+				"zh-Hans": "冷冻食品折扣",
+				"zh-Hant": "冷凍食品打折"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "食品专柜",
+				"quality": 25,
+				"topic": 35,
+				"upkeep": 8,
+				"stock": 5,
+				"effect": "让品质和好评率大幅上升。",
+				"hearts": 50,
+				"difficulty": 50,
+				"regulars": "杨秀英（15）、毕山探（15）、金法亮（25）、吕王（30）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 100 行（编号 99）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s100",
+			"names": {
+				"zh-Hans": "配送服务",
+				"zh-Hant": "可配送"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "服务台",
+				"quality": 10,
+				"topic": 2,
+				"upkeep": 2,
+				"effect": "让好评率得到不错的提升。",
+				"hearts": 10,
+				"difficulty": 5
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 101 行（编号 100）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s101",
+			"names": {
+				"zh-Hans": "迷路儿童中心",
+				"zh-Hant": "走失兒童中心"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "服务台",
+				"quality": 15,
+				"topic": 4,
+				"upkeep": 4,
+				"effect": "让好评率和品质上升。",
+				"hearts": 50,
+				"difficulty": 20
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 102 行（编号 101）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s102",
+			"names": {
+				"zh-Hans": "店内广播",
+				"zh-Hant": "店內廣播"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "服务台",
+				"quality": 25,
+				"topic": 8,
+				"upkeep": 8,
+				"effect": "让品质和好评率大幅上升。",
+				"hearts": 100,
+				"difficulty": 50
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 103 行（编号 102）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s103",
+			"names": {
+				"zh-Hans": "盖浇饭",
+				"zh-Hant": "丼飯類"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "日式料理店",
+				"quality": 8,
+				"topic": 15,
+				"upkeep": 2,
+				"stock": 3,
+				"effect": "让好评率得到不错的提升。",
+				"hearts": 5,
+				"difficulty": 5,
+				"regulars": "秦巴天（20）、叶萌三（30）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 104 行（编号 103）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s104",
+			"names": {
+				"zh-Hans": "乌冬荞麦面",
+				"zh-Hant": "蕎麥烏龍麵"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "日式料理店",
+				"quality": 12,
+				"topic": 18,
+				"upkeep": 4,
+				"stock": 3,
+				"effect": "让好评率和品质上升。",
+				"hearts": 25,
+				"difficulty": 20,
+				"regulars": "秦巴天（20）、叶萌三（30）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 105 行（编号 104）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s105",
+			"names": {
+				"zh-Hans": "怀石料理",
+				"zh-Hant": "懷石料理"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "日式料理店",
+				"quality": 25,
+				"topic": 35,
+				"upkeep": 8,
+				"stock": 5,
+				"effect": "让品质和好评率大幅上升。",
+				"hearts": 50,
+				"difficulty": 50,
+				"regulars": "秦巴天（20）、叶萌三（30）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 106 行（编号 105）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s106",
+			"names": {
+				"zh-Hans": "录像带·影碟",
+				"zh-Hant": "錄影帶·影碟"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "出租录像店",
+				"quality": 8,
+				"topic": 15,
+				"upkeep": 2,
+				"stock": 3,
+				"effect": "让好评率得到不错的提升。",
+				"hearts": 5,
+				"difficulty": 5,
+				"regulars": "习未増（50）、齐色（50）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 107 行（编号 106）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s107",
+			"names": {
+				"zh-Hans": "唱片·漫画",
+				"zh-Hant": "唱片·漫畫"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "出租录像店",
+				"quality": 12,
+				"topic": 18,
+				"upkeep": 4,
+				"stock": 3,
+				"effect": "让好评率和品质上升。",
+				"hearts": 25,
+				"difficulty": 20,
+				"regulars": "习未増（50）、齐色（50）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 108 行（编号 107）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s108",
+			"names": {
+				"zh-Hans": "蓝光影碟",
+				"zh-Hant": "藍光影碟"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "出租录像店",
+				"quality": 25,
+				"topic": 35,
+				"upkeep": 8,
+				"stock": 5,
+				"effect": "让品质和好评率大幅上升。",
+				"hearts": 50,
+				"difficulty": 50,
+				"regulars": "习未増（50）、齐色（50）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 109 行（编号 108）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s109",
+			"names": {
+				"zh-Hans": "书库",
+				"zh-Hant": "書籍"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "书店",
+				"quality": 8,
+				"topic": 15,
+				"upkeep": 2,
+				"stock": 3,
+				"effect": "让好评率得到不错的提升。",
+				"hearts": 5,
+				"difficulty": 5,
+				"regulars": "周谷（30）、吕蜜柑（30）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 110 行（编号 109）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s110",
+			"names": {
+				"zh-Hans": "周刊杂志",
+				"zh-Hant": "週刊"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "书店",
+				"quality": 12,
+				"topic": 18,
+				"upkeep": 4,
+				"stock": 3,
+				"effect": "让好评率和品质上升。",
+				"hearts": 25,
+				"difficulty": 20,
+				"regulars": "周谷（30）、吕蜜柑（30）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 111 行（编号 110）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s111",
+			"names": {
+				"zh-Hans": "漫画杂志",
+				"zh-Hant": "漫畫雜誌"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "书店",
+				"quality": 25,
+				"topic": 35,
+				"upkeep": 8,
+				"stock": 5,
+				"effect": "让品质和好评率大幅上升。",
+				"hearts": 50,
+				"difficulty": 50,
+				"regulars": "周谷（30）、吕蜜柑（30）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 112 行（编号 111）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s112",
+			"names": {
+				"zh-Hans": "炸鸡块",
+				"zh-Hant": "炸雞塊"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "居酒屋",
+				"quality": 8,
+				"topic": 15,
+				"upkeep": 2,
+				"stock": 3,
+				"effect": "让好评率得到不错的提升。",
+				"hearts": 5,
+				"difficulty": 5,
+				"regulars": "陶渊（40）、吴克东（40）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 113 行（编号 112）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s113",
+			"names": {
+				"zh-Hans": "冰镇啤酒",
+				"zh-Hant": "冰啤酒"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "居酒屋",
+				"quality": 12,
+				"topic": 18,
+				"upkeep": 4,
+				"stock": 3,
+				"effect": "让好评率和品质上升。",
+				"hearts": 25,
+				"difficulty": 20,
+				"regulars": "陶渊（40）、吴克东（40）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 114 行（编号 113）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s114",
+			"names": {
+				"zh-Hans": "新鲜刺身",
+				"zh-Hant": "新鮮生魚片"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "居酒屋",
+				"quality": 25,
+				"topic": 35,
+				"upkeep": 8,
+				"stock": 5,
+				"effect": "让品质和好评率大幅上升。",
+				"hearts": 50,
+				"difficulty": 50,
+				"regulars": "陶渊（40）、吴克东（40）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 115 行（编号 114）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s115",
+			"names": {
+				"zh-Hans": "张贴海报",
+				"zh-Hant": "張貼海報"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "唱片店",
+				"quality": 8,
+				"topic": 15,
+				"upkeep": 2,
+				"stock": 3,
+				"effect": "让好评率得到不错的提升。",
+				"hearts": 5,
+				"difficulty": 5,
+				"regulars": "穆小美（40）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 116 行（编号 115）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s116",
+			"names": {
+				"zh-Hans": "预约处",
+				"zh-Hant": "預約處"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "唱片店",
+				"quality": 12,
+				"topic": 18,
+				"upkeep": 4,
+				"stock": 3,
+				"effect": "让好评率和品质上升。",
+				"hearts": 25,
+				"difficulty": 20,
+				"regulars": "穆小美（40）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 117 行（编号 116）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s117",
+			"names": {
+				"zh-Hans": "视听专柜",
+				"zh-Hant": "視聽專櫃"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "唱片店",
+				"quality": 25,
+				"topic": 35,
+				"upkeep": 8,
+				"stock": 5,
+				"effect": "让品质和好评率大幅上升。",
+				"hearts": 50,
+				"difficulty": 50,
+				"regulars": "穆小美（40）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 118 行（编号 117）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s118",
+			"names": {
+				"zh-Hans": "派对菜单",
+				"zh-Hant": "派對選單"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "卡拉OK",
+				"quality": 8,
+				"topic": 15,
+				"upkeep": 2,
+				"stock": 3,
+				"effect": "让好评率得到不错的提升。",
+				"hearts": 5,
+				"difficulty": 5,
+				"regulars": "鲁耀文（20）、傅堡包（20）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 119 行（编号 118）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s119",
+			"names": {
+				"zh-Hans": "联网点唱机",
+				"zh-Hant": "卡拉OK機"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "卡拉OK",
+				"quality": 12,
+				"topic": 18,
+				"upkeep": 4,
+				"stock": 3,
+				"effect": "让好评率和品质上升。",
+				"hearts": 25,
+				"difficulty": 20,
+				"regulars": "鲁耀文（20）、傅堡包（20）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 120 行（编号 119）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s120",
+			"names": {
+				"zh-Hans": "评分功能",
+				"zh-Hant": "評分功能"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "卡拉OK",
+				"quality": 25,
+				"topic": 35,
+				"upkeep": 8,
+				"stock": 5,
+				"effect": "让品质和好评率大幅上升。",
+				"hearts": 50,
+				"difficulty": 50,
+				"regulars": "鲁耀文（20）、傅堡包（20）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 121 行（编号 120）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s121",
+			"names": {
+				"zh-Hans": "电影票",
+				"zh-Hant": "電影票"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "售票处",
+				"quality": 8,
+				"topic": 15,
+				"upkeep": 2,
+				"stock": 3,
+				"effect": "让好评率得到不错的提升。",
+				"hearts": 5,
+				"difficulty": 5,
+				"regulars": "张进（30）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 122 行（编号 121）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s122",
+			"names": {
+				"zh-Hans": "体育比赛门票",
+				"zh-Hant": "體育競賽門票"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "售票处",
+				"quality": 12,
+				"topic": 18,
+				"upkeep": 4,
+				"stock": 3,
+				"effect": "让好评率和品质上升。",
+				"hearts": 25,
+				"difficulty": 20,
+				"regulars": "张进（30）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 123 行（编号 122）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s123",
+			"names": {
+				"zh-Hans": "演唱会门票",
+				"zh-Hant": "演唱會門票"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "售票处",
+				"quality": 25,
+				"topic": 35,
+				"upkeep": 8,
+				"stock": 5,
+				"effect": "让品质和好评率大幅上升。",
+				"hearts": 50,
+				"difficulty": 50,
+				"regulars": "张进（30）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 124 行（编号 123）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s124",
+			"names": {
+				"zh-Hans": "玩偶",
+				"zh-Hant": "玩偶"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "玩具店",
+				"quality": 8,
+				"topic": 15,
+				"upkeep": 2,
+				"stock": 3,
+				"effect": "让好评率得到不错的提升。",
+				"hearts": 5,
+				"difficulty": 5,
+				"regulars": "孟小楚（15）、蒋戴夫（45）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 125 行（编号 124）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s125",
+			"names": {
+				"zh-Hans": "益智游戏",
+				"zh-Hant": "拼圖"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "玩具店",
+				"quality": 12,
+				"topic": 18,
+				"upkeep": 4,
+				"stock": 3,
+				"effect": "让好评率和品质上升。",
+				"hearts": 25,
+				"difficulty": 20,
+				"regulars": "孟小楚（15）、蒋戴夫（45）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 126 行（编号 125）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s126",
+			"names": {
+				"zh-Hans": "机器人玩具",
+				"zh-Hant": "機器人玩具"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "玩具店",
+				"quality": 25,
+				"topic": 35,
+				"upkeep": 8,
+				"stock": 5,
+				"effect": "让品质和好评率大幅上升。",
+				"hearts": 50,
+				"difficulty": 50,
+				"regulars": "孟小楚（15）、蒋戴夫（45）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 127 行（编号 126）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s127",
+			"names": {
+				"zh-Hans": "试用品",
+				"zh-Hant": "試用品"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "化妆品店",
+				"quality": 8,
+				"topic": 15,
+				"upkeep": 2,
+				"stock": 3,
+				"effect": "让好评率得到不错的提升。",
+				"hearts": 5,
+				"difficulty": 5,
+				"regulars": "陈梦（20）、谢慧（20）、松子零（20）、华桃（40）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 128 行（编号 127）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s128",
+			"names": {
+				"zh-Hans": "化妆讲座",
+				"zh-Hant": "化妝講座"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "化妆品店",
+				"quality": 12,
+				"topic": 18,
+				"upkeep": 4,
+				"stock": 3,
+				"effect": "让好评率和品质上升。",
+				"hearts": 25,
+				"difficulty": 20,
+				"regulars": "陈梦（20）、谢慧（20）、松子零（20）、华桃（40）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 129 行（编号 128）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s129",
+			"names": {
+				"zh-Hans": "名牌化妆品",
+				"zh-Hant": "名牌化妝品"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "化妆品店",
+				"quality": 25,
+				"topic": 35,
+				"upkeep": 8,
+				"stock": 5,
+				"effect": "让品质和好评率大幅上升。",
+				"hearts": 50,
+				"difficulty": 50,
+				"regulars": "陈梦（20）、谢慧（20）、松子零（20）、华桃（40）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 130 行（编号 129）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s130",
+			"names": {
+				"zh-Hans": "销售鹦鹉",
+				"zh-Hant": "販售鸚鵡"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "宠物店",
+				"quality": 8,
+				"topic": 15,
+				"upkeep": 2,
+				"stock": 3,
+				"effect": "让好评率得到不错的提升。",
+				"hearts": 5,
+				"difficulty": 5,
+				"regulars": "猫仔（40）、莫思界（40）、李琳琳（40）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 131 行（编号 130）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s131",
+			"names": {
+				"zh-Hans": "销售猫狗",
+				"zh-Hant": "販售狗·貓"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "宠物店",
+				"quality": 12,
+				"topic": 18,
+				"upkeep": 4,
+				"stock": 3,
+				"effect": "让好评率和品质上升。",
+				"hearts": 25,
+				"difficulty": 20,
+				"regulars": "猫仔（40）、莫思界（40）、李琳琳（40）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 132 行（编号 131）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s132",
+			"names": {
+				"zh-Hans": "销售骆驼",
+				"zh-Hant": "販售駱駝"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "宠物店",
+				"quality": 25,
+				"topic": 35,
+				"upkeep": 8,
+				"stock": 5,
+				"effect": "让品质和好评率大幅上升。",
+				"hearts": 50,
+				"difficulty": 50,
+				"regulars": "猫仔（40）、莫思界（40）、李琳琳（40）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 133 行（编号 132）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s133",
+			"names": {
+				"zh-Hans": "打印机",
+				"zh-Hant": "影印機"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "游戏厅",
+				"quality": 8,
+				"topic": 15,
+				"upkeep": 2,
+				"stock": 3,
+				"effect": "让好评率得到不错的提升。",
+				"hearts": 10,
+				"difficulty": 5,
+				"regulars": "鲁耀文（20）、傅堡包（20）、比尔盖齐（40）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 134 行（编号 133）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s134",
+			"names": {
+				"zh-Hans": "音乐游戏",
+				"zh-Hant": "音樂遊戲"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "游戏厅",
+				"quality": 12,
+				"topic": 18,
+				"upkeep": 4,
+				"stock": 3,
+				"effect": "让好评率和品质上升。",
+				"hearts": 50,
+				"difficulty": 20,
+				"regulars": "鲁耀文（20）、傅堡包（20）、比尔盖齐（40）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 135 行（编号 134）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s135",
+			"names": {
+				"zh-Hans": "推币机",
+				"zh-Hant": "投幣遊戲機"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "游戏厅",
+				"quality": 25,
+				"topic": 35,
+				"upkeep": 8,
+				"stock": 5,
+				"effect": "让品质和好评率大幅上升。",
+				"hearts": 100,
+				"difficulty": 50,
+				"regulars": "鲁耀文（20）、傅堡包（20）、比尔盖齐（40）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 136 行（编号 135）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s136",
+			"names": {
+				"zh-Hans": "美味葡萄汁",
+				"zh-Hant": "美味葡萄汁"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "餐馆",
+				"quality": 8,
+				"topic": 15,
+				"upkeep": 2,
+				"stock": 3,
+				"effect": "让好评率得到不错的提升。",
+				"hearts": 5,
+				"difficulty": 5,
+				"regulars": "秦巴天（20）、叶萌三（30）、邱小美（40）、莫峰（40）、施瓦格（40）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 137 行（编号 136）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s137",
+			"names": {
+				"zh-Hans": "意大利菜",
+				"zh-Hant": "義大利料理"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "餐馆",
+				"quality": 12,
+				"topic": 18,
+				"upkeep": 4,
+				"stock": 3,
+				"effect": "让好评率和品质上升。",
+				"hearts": 25,
+				"difficulty": 20,
+				"regulars": "秦巴天（20）、叶萌三（30）、邱小美（40）、莫峰（40）、施瓦格（40）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 138 行（编号 137）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s138",
+			"names": {
+				"zh-Hans": "法国菜",
+				"zh-Hant": "法式料理"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "餐馆",
+				"quality": 25,
+				"topic": 35,
+				"upkeep": 8,
+				"stock": 5,
+				"effect": "让品质和好评率大幅上升。",
+				"hearts": 50,
+				"difficulty": 50,
+				"regulars": "秦巴天（20）、叶萌三（30）、邱小美（40）、莫峰（40）、施瓦格（40）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 139 行（编号 138）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s139",
+			"names": {
+				"zh-Hans": "完善病历卡管理",
+				"zh-Hant": "完善病歷管理"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "医院",
+				"quality": 8,
+				"topic": 15,
+				"upkeep": 2,
+				"stock": 3,
+				"effect": "让好评率得到不错的提升。",
+				"hearts": 15,
+				"difficulty": 5,
+				"regulars": "徐田光（35）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 140 行（编号 139）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s140",
+			"names": {
+				"zh-Hans": "最新医疗器械",
+				"zh-Hant": "最新醫療器具"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "医院",
+				"quality": 12,
+				"topic": 18,
+				"upkeep": 4,
+				"stock": 3,
+				"effect": "让好评率和品质上升。",
+				"hearts": 75,
+				"difficulty": 20,
+				"regulars": "徐田光（35）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 141 行（编号 140）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s141",
+			"names": {
+				"zh-Hans": "远程诊断",
+				"zh-Hant": "遠程診斷"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "医院",
+				"quality": 25,
+				"topic": 35,
+				"upkeep": 8,
+				"stock": 5,
+				"effect": "让品质和好评率大幅上升。",
+				"hearts": 150,
+				"difficulty": 50,
+				"regulars": "徐田光（35）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 142 行（编号 141）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s142",
+			"names": {
+				"zh-Hans": "桌椅套件",
+				"zh-Hant": "桌椅套件"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "家具店",
+				"quality": 8,
+				"topic": 15,
+				"upkeep": 2,
+				"stock": 3,
+				"effect": "让好评率得到不错的提升。",
+				"hearts": 10,
+				"difficulty": 5,
+				"regulars": "亚小伦（50）、劳户游（50）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 143 行（编号 142）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s143",
+			"names": {
+				"zh-Hans": "销售沙发",
+				"zh-Hant": "販售沙發"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "家具店",
+				"quality": 12,
+				"topic": 18,
+				"upkeep": 4,
+				"stock": 3,
+				"effect": "让好评率和品质上升。",
+				"hearts": 50,
+				"difficulty": 20,
+				"regulars": "亚小伦（50）、劳户游（50）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 144 行（编号 143）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s144",
+			"names": {
+				"zh-Hans": "美梦床",
+				"zh-Hant": "舒眠床"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "家具店",
+				"quality": 25,
+				"topic": 35,
+				"upkeep": 8,
+				"stock": 5,
+				"effect": "让品质和好评率大幅上升。",
+				"hearts": 100,
+				"difficulty": 50,
+				"regulars": "亚小伦（50）、劳户游（50）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 145 行（编号 144）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s145",
+			"names": {
+				"zh-Hans": "香水",
+				"zh-Hant": "香水"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "专卖店",
+				"quality": 8,
+				"topic": 15,
+				"upkeep": 2,
+				"stock": 3,
+				"effect": "让好评率得到不错的提升。",
+				"hearts": 5,
+				"difficulty": 5,
+				"regulars": "陈梦（20）、谢慧（20）、松子零（20）、华桃（40）、雪山穗子（45）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 146 行（编号 145）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s146",
+			"names": {
+				"zh-Hans": "手提包",
+				"zh-Hant": "手提包"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "专卖店",
+				"quality": 12,
+				"topic": 18,
+				"upkeep": 4,
+				"stock": 3,
+				"effect": "让好评率和品质上升。",
+				"hearts": 25,
+				"difficulty": 20,
+				"regulars": "陈梦（20）、谢慧（20）、松子零（20）、华桃（40）、雪山穗子（45）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 147 行（编号 146）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s147",
+			"names": {
+				"zh-Hans": "高级钱包",
+				"zh-Hant": "高級錢包"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "专卖店",
+				"quality": 25,
+				"topic": 35,
+				"upkeep": 8,
+				"stock": 5,
+				"effect": "让品质和好评率大幅上升。",
+				"hearts": 50,
+				"difficulty": 50,
+				"regulars": "陈梦（20）、谢慧（20）、松子零（20）、华桃（40）、雪山穗子（45）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 148 行（编号 147）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s148",
+			"names": {
+				"zh-Hans": "出租鞋",
+				"zh-Hant": "出租鞋"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "保龄球馆",
+				"quality": 8,
+				"topic": 15,
+				"upkeep": 2,
+				"stock": 3,
+				"effect": "让好评率得到不错的提升。",
+				"hearts": 10,
+				"difficulty": 5,
+				"regulars": "鲁耀文（20）、傅堡包（20）、朱豚田（60）、克图拉不明飞行物（60）、阿南1号（60）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 149 行（编号 148）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s149",
+			"names": {
+				"zh-Hans": "台球",
+				"zh-Hant": "撞球"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "保龄球馆",
+				"quality": 12,
+				"topic": 18,
+				"upkeep": 4,
+				"stock": 3,
+				"effect": "让好评率和品质上升。",
+				"hearts": 50,
+				"difficulty": 20,
+				"regulars": "鲁耀文（20）、傅堡包（20）、朱豚田（60）、克图拉不明飞行物（60）、阿南1号（60）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 150 行（编号 149）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s150",
+			"names": {
+				"zh-Hans": "销售个人用球",
+				"zh-Hant": "販售個人用球"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "保龄球馆",
+				"quality": 25,
+				"topic": 35,
+				"upkeep": 8,
+				"stock": 5,
+				"effect": "让品质和好评率大幅上升。",
+				"hearts": 100,
+				"difficulty": 50,
+				"regulars": "鲁耀文（20）、傅堡包（20）、朱豚田（60）、克图拉不明飞行物（60）、阿南1号（60）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 151 行（编号 150）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s151",
+			"names": {
+				"zh-Hans": "净化功能（第152号）"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "喷泉",
+				"quality": 10,
+				"topic": 2,
+				"upkeep": 2,
+				"effect": "让好评率得到不错的提升。",
+				"hearts": 5,
+				"difficulty": 5,
+				"regulars": "金二郎（15）、苏蒙克（10）、钟杨志（10）、莫佳（20）、森野熊科斯（30）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 152 行（编号 151）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s152",
+			"names": {
+				"zh-Hans": "宽敞长椅",
+				"zh-Hant": "休閒長椅"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "喷泉",
+				"quality": 15,
+				"topic": 4,
+				"upkeep": 4,
+				"effect": "让好评率和品质上升。",
+				"hearts": 25,
+				"difficulty": 20,
+				"regulars": "金二郎（15）、苏蒙克（10）、钟杨志（10）、莫佳（20）、森野熊科斯（30）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 153 行（编号 152）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s153",
+			"names": {
+				"zh-Hans": "增添观赏鱼",
+				"zh-Hant": "增加觀賞魚"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "喷泉",
+				"quality": 25,
+				"topic": 8,
+				"upkeep": 8,
+				"effect": "让品质和好评率大幅上升。",
+				"hearts": 50,
+				"difficulty": 50,
+				"regulars": "金二郎（15）、苏蒙克（10）、钟杨志（10）、莫佳（20）、森野熊科斯（30）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 154 行（编号 153）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s154",
+			"names": {
+				"zh-Hans": "刮刮乐",
+				"zh-Hant": "刮刮樂"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "彩票店",
+				"quality": 8,
+				"topic": 15,
+				"upkeep": 2,
+				"stock": 3,
+				"effect": "让好评率得到不错的提升。",
+				"hearts": 5,
+				"difficulty": 5,
+				"regulars": "陈景查（30）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 155 行（编号 154）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s155",
+			"names": {
+				"zh-Hans": "年末彩票",
+				"zh-Hant": "年末彩劵"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "彩票店",
+				"quality": 12,
+				"topic": 18,
+				"upkeep": 4,
+				"stock": 3,
+				"effect": "让好评率和品质上升。",
+				"hearts": 25,
+				"difficulty": 20,
+				"regulars": "陈景查（30）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 156 行（编号 155）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s156",
+			"names": {
+				"zh-Hans": "6亿G彩票",
+				"zh-Hant": "6億G彩劵"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "彩票店",
+				"quality": 25,
+				"topic": 35,
+				"upkeep": 8,
+				"stock": 5,
+				"effect": "让品质和好评率大幅上升。",
+				"hearts": 50,
+				"difficulty": 50,
+				"regulars": "陈景查（30）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 157 行（编号 156）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s157",
+			"names": {
+				"zh-Hans": "护理",
+				"zh-Hant": "護理"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "美发店",
+				"quality": 8,
+				"topic": 15,
+				"upkeep": 2,
+				"stock": 3,
+				"effect": "让好评率得到不错的提升。",
+				"hearts": 5,
+				"difficulty": 5,
+				"regulars": "陈梦（20）、谢慧（20）、松子零（20）、华桃（40）、庞大郎（30）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 158 行（编号 157）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s158",
+			"names": {
+				"zh-Hans": "按摩",
+				"zh-Hant": "按摩"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "美发店",
+				"quality": 12,
+				"topic": 18,
+				"upkeep": 4,
+				"stock": 3,
+				"effect": "让好评率和品质上升。",
+				"hearts": 25,
+				"difficulty": 20,
+				"regulars": "陈梦（20）、谢慧（20）、松子零（20）、华桃（40）、庞大郎（30）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 159 行（编号 158）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s159",
+			"names": {
+				"zh-Hans": "爆炸头",
+				"zh-Hant": "爆炸頭"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "美发店",
+				"quality": 25,
+				"topic": 35,
+				"upkeep": 8,
+				"stock": 5,
+				"effect": "让品质和好评率大幅上升。",
+				"hearts": 50,
+				"difficulty": 50,
+				"regulars": "陈梦（20）、谢慧（20）、松子零（20）、华桃（40）、庞大郎（30）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 160 行（编号 159）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s160",
+			"names": {
+				"zh-Hans": "销售照相机手机",
+				"zh-Hant": "販售照相手機"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "手机商店",
+				"quality": 8,
+				"topic": 15,
+				"upkeep": 2,
+				"stock": 3,
+				"effect": "让好评率得到不错的提升。",
+				"hearts": 5,
+				"difficulty": 5,
+				"regulars": "仇本茂（10）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 161 行（编号 160）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s161",
+			"names": {
+				"zh-Hans": "外国手机",
+				"zh-Hant": "海外手機"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "手机商店",
+				"quality": 12,
+				"topic": 18,
+				"upkeep": 4,
+				"stock": 3,
+				"effect": "让好评率和品质上升。",
+				"hearts": 25,
+				"difficulty": 20,
+				"regulars": "仇本茂（10）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 162 行（编号 161）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s162",
+			"names": {
+				"zh-Hans": "卫星电话",
+				"zh-Hant": "衛星電話"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "手机商店",
+				"quality": 25,
+				"topic": 35,
+				"upkeep": 8,
+				"stock": 5,
+				"effect": "让品质和好评率大幅上升。",
+				"hearts": 50,
+				"difficulty": 50,
+				"regulars": "仇本茂（10）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 163 行（编号 162）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s163",
+			"names": {
+				"zh-Hans": "销售电脑部件",
+				"zh-Hant": "販售電腦零件"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "电脑商店",
+				"quality": 8,
+				"topic": 15,
+				"upkeep": 2,
+				"stock": 3,
+				"effect": "让好评率得到不错的提升。",
+				"hearts": 10,
+				"difficulty": 5,
+				"regulars": "鲍弥华（45）、韩波（50）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 164 行（编号 163）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s164",
+			"names": {
+				"zh-Hans": "大型液晶",
+				"zh-Hant": "大型液晶顯示器"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "电脑商店",
+				"quality": 12,
+				"topic": 18,
+				"upkeep": 4,
+				"stock": 3,
+				"effect": "让好评率和品质上升。",
+				"hearts": 50,
+				"difficulty": 20,
+				"regulars": "鲍弥华（45）、韩波（50）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 165 行（编号 164）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s165",
+			"names": {
+				"zh-Hans": "超级计算机",
+				"zh-Hant": "超級電腦"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "电脑商店",
+				"quality": 25,
+				"topic": 35,
+				"upkeep": 8,
+				"stock": 5,
+				"effect": "让品质和好评率大幅上升。",
+				"hearts": 100,
+				"difficulty": 50,
+				"regulars": "鲍弥华（45）、韩波（50）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 166 行（编号 165）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s166",
+			"names": {
+				"zh-Hans": "销售洗衣机",
+				"zh-Hant": "販售洗衣機"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "家电城",
+				"quality": 8,
+				"topic": 15,
+				"upkeep": 2,
+				"stock": 3,
+				"effect": "让好评率得到不错的提升。",
+				"hearts": 10,
+				"difficulty": 5,
+				"regulars": "杜秘山（60）、赛艾丽（60）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 167 行（编号 166）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s167",
+			"names": {
+				"zh-Hans": "销售冰箱",
+				"zh-Hant": "販售冰箱"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "家电城",
+				"quality": 12,
+				"topic": 18,
+				"upkeep": 4,
+				"stock": 3,
+				"effect": "让好评率和品质上升。",
+				"hearts": 50,
+				"difficulty": 20,
+				"regulars": "杜秘山（60）、赛艾丽（60）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 168 行（编号 167）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s168",
+			"names": {
+				"zh-Hans": "大屏电视",
+				"zh-Hant": "大尺寸電視"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "家电城",
+				"quality": 25,
+				"topic": 35,
+				"upkeep": 8,
+				"stock": 5,
+				"effect": "让品质和好评率大幅上升。",
+				"hearts": 100,
+				"difficulty": 50,
+				"regulars": "杜秘山（60）、赛艾丽（60）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 169 行（编号 168）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s169",
+			"names": {
+				"zh-Hans": "白金戒指",
+				"zh-Hant": "白金戒指"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "珠宝店",
+				"quality": 8,
+				"topic": 15,
+				"upkeep": 2,
+				"stock": 3,
+				"effect": "让好评率得到不错的提升。",
+				"hearts": 15,
+				"difficulty": 5,
+				"regulars": "任治强（60）、湘季野（60）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 170 行（编号 169）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s170",
+			"names": {
+				"zh-Hans": "钻石",
+				"zh-Hant": "鑽石"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "珠宝店",
+				"quality": 12,
+				"topic": 18,
+				"upkeep": 4,
+				"stock": 3,
+				"effect": "让好评率和品质上升。",
+				"hearts": 75,
+				"difficulty": 20,
+				"regulars": "任治强（60）、湘季野（60）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 171 行（编号 170）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s171",
+			"names": {
+				"zh-Hans": "结婚戒指",
+				"zh-Hant": "鉑金戒指"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "珠宝店",
+				"quality": 25,
+				"topic": 35,
+				"upkeep": 8,
+				"stock": 5,
+				"effect": "让品质和好评率大幅上升。",
+				"hearts": 150,
+				"difficulty": 50,
+				"regulars": "任治强（60）、湘季野（60）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 172 行（编号 171）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s172",
+			"names": {
+				"zh-Hans": "销售宣传册",
+				"zh-Hant": "販售宣傳手冊"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "电影院",
+				"quality": 8,
+				"topic": 15,
+				"upkeep": 2,
+				"stock": 3,
+				"effect": "让好评率得到不错的提升。",
+				"hearts": 10,
+				"difficulty": 5,
+				"regulars": "赵二郎（40）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 173 行（编号 172）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s173",
+			"names": {
+				"zh-Hans": "爆米花",
+				"zh-Hant": "爆米花"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "电影院",
+				"quality": 12,
+				"topic": 18,
+				"upkeep": 4,
+				"stock": 3,
+				"effect": "让好评率和品质上升。",
+				"hearts": 50,
+				"difficulty": 20,
+				"regulars": "赵二郎（40）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 174 行（编号 173）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s174",
+			"names": {
+				"zh-Hans": "情侣座",
+				"zh-Hant": "情侶座"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "电影院",
+				"quality": 25,
+				"topic": 35,
+				"upkeep": 8,
+				"stock": 5,
+				"effect": "让品质和好评率大幅上升。",
+				"hearts": 100,
+				"difficulty": 50,
+				"regulars": "赵二郎（40）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 175 行（编号 174）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s175",
+			"names": {
+				"zh-Hans": "销售独栋民居",
+				"zh-Hant": "販售獨棟民宅"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "地产中介",
+				"quality": 8,
+				"topic": 15,
+				"upkeep": 2,
+				"stock": 3,
+				"effect": "让好评率得到不错的提升。",
+				"hearts": 20,
+				"difficulty": 5,
+				"regulars": "袁壬（50）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 176 行（编号 175）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s176",
+			"names": {
+				"zh-Hans": "高级公寓",
+				"zh-Hant": "高級公寓"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "地产中介",
+				"quality": 12,
+				"topic": 18,
+				"upkeep": 4,
+				"stock": 3,
+				"effect": "让好评率和品质上升。",
+				"hearts": 100,
+				"difficulty": 20,
+				"regulars": "袁壬（50）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 177 行（编号 176）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s177",
+			"names": {
+				"zh-Hans": "销售豪宅",
+				"zh-Hant": "販售豪宅"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "地产中介",
+				"quality": 25,
+				"topic": 35,
+				"upkeep": 8,
+				"stock": 5,
+				"effect": "让品质和好评率大幅上升。",
+				"hearts": 200,
+				"difficulty": 50,
+				"regulars": "袁壬（50）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 178 行（编号 177）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s178",
+			"names": {
+				"zh-Hans": "九州物产展",
+				"zh-Hant": "九州特產展"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "地域物产展",
+				"quality": 8,
+				"topic": 15,
+				"upkeep": 2,
+				"stock": 3,
+				"effect": "让好评率得到不错的提升。",
+				"hearts": 10,
+				"difficulty": 5,
+				"regulars": "开罗姬（85）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 179 行（编号 178）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s179",
+			"names": {
+				"zh-Hans": "冲绳物产展",
+				"zh-Hant": "沖繩特產展"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "地域物产展",
+				"quality": 12,
+				"topic": 18,
+				"upkeep": 4,
+				"stock": 3,
+				"effect": "让好评率和品质上升。",
+				"hearts": 50,
+				"difficulty": 20,
+				"regulars": "开罗姬（85）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 180 行（编号 179）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s180",
+			"names": {
+				"zh-Hans": "北海道物产展",
+				"zh-Hant": "北海道特產展"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "地域物产展",
+				"quality": 25,
+				"topic": 35,
+				"upkeep": 8,
+				"stock": 5,
+				"effect": "让品质和好评率大幅上升。",
+				"hearts": 100,
+				"difficulty": 50,
+				"regulars": "开罗姬（85）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 181 行（编号 180）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s181",
+			"names": {
+				"zh-Hans": "安全防范措施",
+				"zh-Hant": "防盜措施"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "自动取款机",
+				"quality": 10,
+				"topic": 2,
+				"upkeep": 2,
+				"effect": "让好评率得到不错的提升。",
+				"hearts": 15,
+				"difficulty": 5
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 182 行（编号 181）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s182",
+			"names": {
+				"zh-Hans": "防伪",
+				"zh-Hant": "防偽"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "自动取款机",
+				"quality": 15,
+				"topic": 4,
+				"upkeep": 4,
+				"effect": "让好评率和品质上升。",
+				"hearts": 75,
+				"difficulty": 20
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 183 行（编号 182）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s183",
+			"names": {
+				"zh-Hans": "防偷窥",
+				"zh-Hant": "防偷窺"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "自动取款机",
+				"quality": 25,
+				"topic": 8,
+				"upkeep": 8,
+				"effect": "让品质和好评率大幅上升。",
+				"hearts": 150,
+				"difficulty": 50
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 184 行（编号 183）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s184",
+			"names": {
+				"zh-Hans": "手相占卜",
+				"zh-Hant": "手相占卜"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "占卜屋",
+				"quality": 8,
+				"topic": 15,
+				"upkeep": 2,
+				"stock": 3,
+				"effect": "让好评率得到不错的提升。",
+				"hearts": 5,
+				"difficulty": 5,
+				"regulars": "刑茂美（30）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 185 行（编号 184）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s185",
+			"names": {
+				"zh-Hans": "塔罗牌占卜",
+				"zh-Hant": "塔羅牌占卜"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "占卜屋",
+				"quality": 12,
+				"topic": 18,
+				"upkeep": 4,
+				"stock": 3,
+				"effect": "让好评率和品质上升。",
+				"hearts": 25,
+				"difficulty": 20,
+				"regulars": "刑茂美（30）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 186 行（编号 185）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s186",
+			"names": {
+				"zh-Hans": "姓名测试",
+				"zh-Hant": "姓名占卜"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "占卜屋",
+				"quality": 25,
+				"topic": 35,
+				"upkeep": 8,
+				"stock": 5,
+				"effect": "让品质和好评率大幅上升。",
+				"hearts": 50,
+				"difficulty": 50,
+				"regulars": "刑茂美（30）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 187 行（编号 186）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s187",
+			"names": {
+				"zh-Hans": "休闲区",
+				"zh-Hant": "休閒空間"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "吊灯商店",
+				"quality": 10,
+				"topic": 2,
+				"upkeep": 2,
+				"effect": "让好评率得到不错的提升。",
+				"hearts": 15,
+				"difficulty": 5,
+				"regulars": "金二郎（15）、苏蒙克（10）、钟杨志（10）、莫佳（20）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 188 行（编号 187）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s188",
+			"names": {
+				"zh-Hans": "迎宾饮品",
+				"zh-Hant": "迎賓音樂"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "吊灯商店",
+				"quality": 25,
+				"topic": 8,
+				"upkeep": 8,
+				"effect": "让品质和好评率大幅上升。",
+				"hearts": 150,
+				"difficulty": 50,
+				"regulars": "金二郎（15）、苏蒙克（10）、钟杨志（10）、莫佳（20）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 189 行（编号 188）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s189",
+			"names": {
+				"zh-Hans": "更换电池",
+				"zh-Hant": "更換電池"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "钟表店",
+				"quality": 8,
+				"topic": 15,
+				"upkeep": 2,
+				"stock": 3,
+				"effect": "让好评率得到不错的提升。",
+				"hearts": 5,
+				"difficulty": 5
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 190 行（编号 189）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s190",
+			"names": {
+				"zh-Hans": "怀表",
+				"zh-Hant": "懷錶"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "钟表店",
+				"quality": 12,
+				"topic": 18,
+				"upkeep": 4,
+				"stock": 3,
+				"effect": "让好评率和品质上升。",
+				"hearts": 25,
+				"difficulty": 20
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 191 行（编号 190）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s191",
+			"names": {
+				"zh-Hans": "名牌手表",
+				"zh-Hant": "名牌手錶"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "钟表店",
+				"quality": 25,
+				"topic": 35,
+				"upkeep": 8,
+				"stock": 5,
+				"effect": "让品质和好评率大幅上升。",
+				"hearts": 50,
+				"difficulty": 50
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 192 行（编号 191）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s192",
+			"names": {
+				"zh-Hans": "画布",
+				"zh-Hant": "畫布"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "画具店",
+				"quality": 8,
+				"topic": 15,
+				"upkeep": 2,
+				"stock": 3,
+				"effect": "让好评率得到不错的提升。",
+				"hearts": 5,
+				"difficulty": 5,
+				"regulars": "闻白花（40）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 193 行（编号 192）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s193",
+			"names": {
+				"zh-Hans": "油彩画用品",
+				"zh-Hant": "油畫用具"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "画具店",
+				"quality": 12,
+				"topic": 18,
+				"upkeep": 4,
+				"stock": 3,
+				"effect": "让好评率和品质上升。",
+				"hearts": 25,
+				"difficulty": 20,
+				"regulars": "闻白花（40）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 194 行（编号 193）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s194",
+			"names": {
+				"zh-Hans": "黄金边框",
+				"zh-Hant": "黃金相框"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "画具店",
+				"quality": 25,
+				"topic": 35,
+				"upkeep": 8,
+				"stock": 5,
+				"effect": "让品质和好评率大幅上升。",
+				"hearts": 50,
+				"difficulty": 50,
+				"regulars": "闻白花（40）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 195 行（编号 194）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s195",
+			"names": {
+				"zh-Hans": "高级头戴式耳机",
+				"zh-Hant": "高級耳機"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "音响店",
+				"quality": 8,
+				"topic": 15,
+				"upkeep": 2,
+				"stock": 3,
+				"effect": "让好评率得到不错的提升。",
+				"hearts": 5,
+				"difficulty": 5
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 196 行（编号 195）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s196",
+			"names": {
+				"zh-Hans": "5.1声道音响",
+				"zh-Hant": "5.1聲道音響"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "音响店",
+				"quality": 12,
+				"topic": 18,
+				"upkeep": 4,
+				"stock": 3,
+				"effect": "让好评率和品质上升。",
+				"hearts": 25,
+				"difficulty": 20
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 197 行（编号 196）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s197",
+			"names": {
+				"zh-Hans": "家庭影院",
+				"zh-Hant": "家庭影院"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "音响店",
+				"quality": 25,
+				"topic": 35,
+				"upkeep": 8,
+				"stock": 5,
+				"effect": "让品质和好评率大幅上升。",
+				"hearts": 50,
+				"difficulty": 50
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 198 行（编号 197）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s198",
+			"names": {
+				"zh-Hans": "指甲护理",
+				"zh-Hant": "護甲"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "美甲店",
+				"quality": 8,
+				"topic": 15,
+				"upkeep": 2,
+				"stock": 3,
+				"effect": "让好评率得到不错的提升。",
+				"hearts": 5,
+				"difficulty": 5,
+				"regulars": "陈梦（20）、谢慧（20）、松子零（20）、华桃（40）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 199 行（编号 198）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s199",
+			"names": {
+				"zh-Hans": "美甲",
+				"zh-Hant": "美甲"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "美甲店",
+				"quality": 12,
+				"topic": 18,
+				"upkeep": 4,
+				"stock": 3,
+				"effect": "让好评率和品质上升。",
+				"hearts": 25,
+				"difficulty": 20,
+				"regulars": "陈梦（20）、谢慧（20）、松子零（20）、华桃（40）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 200 行（编号 199）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s200",
+			"names": {
+				"zh-Hans": "水晶甲",
+				"zh-Hant": "修甲"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "美甲店",
+				"quality": 25,
+				"topic": 35,
+				"upkeep": 8,
+				"stock": 5,
+				"effect": "让品质和好评率大幅上升。",
+				"hearts": 50,
+				"difficulty": 50,
+				"regulars": "陈梦（20）、谢慧（20）、松子零（20）、华桃（40）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 201 行（编号 200）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s201",
+			"names": {
+				"zh-Hans": "苹果汁",
+				"zh-Hant": "威士忌"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "果汁店",
+				"quality": 8,
+				"topic": 15,
+				"upkeep": 2,
+				"stock": 3,
+				"effect": "让好评率得到不错的提升。",
+				"hearts": 10,
+				"difficulty": 5
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 202 行（编号 201）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s202",
+			"names": {
+				"zh-Hans": "自制果汁",
+				"zh-Hant": "自製雞尾酒"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "果汁店",
+				"quality": 12,
+				"topic": 18,
+				"upkeep": 4,
+				"stock": 3,
+				"effect": "让好评率和品质上升。",
+				"hearts": 50,
+				"difficulty": 20
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 203 行（编号 202）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s203",
+			"names": {
+				"zh-Hans": "调制果汁表演",
+				"zh-Hant": "調酒表演"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "果汁店",
+				"quality": 25,
+				"topic": 35,
+				"upkeep": 8,
+				"stock": 5,
+				"effect": "让品质和好评率大幅上升。",
+				"hearts": 100,
+				"difficulty": 50
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 204 行（编号 203）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s204",
+			"names": {
+				"zh-Hans": "证件照",
+				"zh-Hant": "證件照"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "相机店",
+				"quality": 8,
+				"topic": 15,
+				"upkeep": 2,
+				"stock": 3,
+				"effect": "让好评率得到不错的提升。",
+				"hearts": 5,
+				"difficulty": 5
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 205 行（编号 204）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s205",
+			"names": {
+				"zh-Hans": "销售镜片",
+				"zh-Hant": "販售鏡頭"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "相机店",
+				"quality": 12,
+				"topic": 18,
+				"upkeep": 4,
+				"stock": 3,
+				"effect": "让好评率和品质上升。",
+				"hearts": 25,
+				"difficulty": 20
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 206 行（编号 205）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s206",
+			"names": {
+				"zh-Hans": "印刷影集",
+				"zh-Hant": "印刷相冊"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "相机店",
+				"quality": 25,
+				"topic": 35,
+				"upkeep": 8,
+				"stock": 5,
+				"effect": "让品质和好评率大幅上升。",
+				"hearts": 50,
+				"difficulty": 50
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 207 行（编号 206）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s207",
+			"names": {
+				"zh-Hans": "温暖内衣",
+				"zh-Hant": "溫暖內衣"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "贴身衣物店",
+				"quality": 8,
+				"topic": 15,
+				"upkeep": 2,
+				"stock": 3,
+				"effect": "让好评率得到不错的提升。",
+				"hearts": 5,
+				"difficulty": 5,
+				"regulars": "陈梦（20）、谢慧（20）、松子零（20）、华桃（40）、开罗君（50）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 208 行（编号 207）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s208",
+			"names": {
+				"zh-Hans": "塑身贴身衣物",
+				"zh-Hant": "塑身內衣"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "贴身衣物店",
+				"quality": 12,
+				"topic": 18,
+				"upkeep": 4,
+				"stock": 3,
+				"effect": "让好评率和品质上升。",
+				"hearts": 25,
+				"difficulty": 20,
+				"regulars": "陈梦（20）、谢慧（20）、松子零（20）、华桃（40）、开罗君（50）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 209 行（编号 208）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s209",
+			"names": {
+				"zh-Hans": "兜裆布",
+				"zh-Hant": "兜襠布"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "贴身衣物店",
+				"quality": 25,
+				"topic": 35,
+				"upkeep": 8,
+				"stock": 5,
+				"effect": "让品质和好评率大幅上升。",
+				"hearts": 50,
+				"difficulty": 50,
+				"regulars": "陈梦（20）、谢慧（20）、松子零（20）、华桃（40）、开罗君（50）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 210 行（编号 209）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s210",
+			"names": {
+				"zh-Hans": "望远镜",
+				"zh-Hant": "望遠鏡"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "观景台",
+				"quality": 8,
+				"topic": 15,
+				"upkeep": 2,
+				"stock": 3,
+				"effect": "让好评率得到不错的提升。",
+				"hearts": 15,
+				"difficulty": 5,
+				"regulars": "鲁耀文（20）、傅堡包（20）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 211 行（编号 210）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s211",
+			"names": {
+				"zh-Hans": "显示周边区域地图",
+				"zh-Hant": "周邊地圖顯示"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "观景台",
+				"quality": 12,
+				"topic": 18,
+				"upkeep": 4,
+				"stock": 3,
+				"effect": "让好评率和品质上升。",
+				"hearts": 75,
+				"difficulty": 20,
+				"regulars": "鲁耀文（20）、傅堡包（20）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 212 行（编号 211）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s212",
+			"names": {
+				"zh-Hans": "销售钥匙圈",
+				"zh-Hant": "販售鑰匙圈"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "观景台",
+				"quality": 25,
+				"topic": 35,
+				"upkeep": 8,
+				"stock": 5,
+				"effect": "让品质和好评率大幅上升。",
+				"hearts": 150,
+				"difficulty": 50,
+				"regulars": "鲁耀文（20）、傅堡包（20）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 213 行（编号 212）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s213",
+			"names": {
+				"zh-Hans": "销售毛巾",
+				"zh-Hant": "販售毛巾"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "澡堂",
+				"quality": 8,
+				"topic": 15,
+				"upkeep": 2,
+				"stock": 3,
+				"effect": "让好评率得到不错的提升。",
+				"hearts": 10,
+				"difficulty": 5,
+				"regulars": "柳喜（40）、百货协会会长（40）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 214 行（编号 213）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s214",
+			"names": {
+				"zh-Hans": "销售牛奶",
+				"zh-Hant": "販售牛奶"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "澡堂",
+				"quality": 12,
+				"topic": 18,
+				"upkeep": 4,
+				"stock": 3,
+				"effect": "让好评率和品质上升。",
+				"hearts": 50,
+				"difficulty": 20,
+				"regulars": "柳喜（40）、百货协会会长（40）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 215 行（编号 214）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s215",
+			"names": {
+				"zh-Hans": "挖掘温泉",
+				"zh-Hant": "挖掘溫泉"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "澡堂",
+				"quality": 25,
+				"topic": 35,
+				"upkeep": 8,
+				"stock": 5,
+				"effect": "让品质和好评率大幅上升。",
+				"hearts": 100,
+				"difficulty": 50,
+				"regulars": "柳喜（40）、百货协会会长（40）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 216 行（编号 215）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s216",
+			"names": {
+				"zh-Hans": "熊猫车",
+				"zh-Hant": "熊貓車"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "室外广场",
+				"quality": 8,
+				"topic": 15,
+				"upkeep": 2,
+				"stock": 3,
+				"effect": "让好评率得到不错的提升。",
+				"hearts": 10,
+				"difficulty": 5,
+				"regulars": "鲁耀文（20）、傅堡包（20）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 217 行（编号 216）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s217",
+			"names": {
+				"zh-Hans": "迷你火车头",
+				"zh-Hant": "迷你蒸汽火車"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "室外广场",
+				"quality": 12,
+				"topic": 18,
+				"upkeep": 4,
+				"stock": 3,
+				"effect": "让好评率和品质上升。",
+				"hearts": 50,
+				"difficulty": 20,
+				"regulars": "鲁耀文（20）、傅堡包（20）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 218 行（编号 217）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s218",
+			"names": {
+				"zh-Hans": "特摄表演",
+				"zh-Hant": "特攝表演"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "室外广场",
+				"quality": 25,
+				"topic": 35,
+				"upkeep": 8,
+				"stock": 5,
+				"effect": "让品质和好评率大幅上升。",
+				"hearts": 100,
+				"difficulty": 50,
+				"regulars": "鲁耀文（20）、傅堡包（20）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 219 行（编号 218）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s219",
+			"names": {
+				"zh-Hans": "巨大鲨鱼展览",
+				"zh-Hant": "巨大鯊魚展覽"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "水族馆",
+				"quality": 8,
+				"topic": 15,
+				"upkeep": 2,
+				"stock": 3,
+				"effect": "让好评率得到不错的提升。",
+				"hearts": 40,
+				"difficulty": 5
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 220 行（编号 219）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s220",
+			"names": {
+				"zh-Hans": "举办海豚展",
+				"zh-Hant": "舉辦海豚展"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "水族馆",
+				"quality": 12,
+				"topic": 18,
+				"upkeep": 4,
+				"stock": 3,
+				"effect": "让好评率和品质上升。",
+				"hearts": 200,
+				"difficulty": 20
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 221 行（编号 220）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s221",
+			"names": {
+				"zh-Hans": "潜水体验",
+				"zh-Hant": "潛水體驗"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "水族馆",
+				"quality": 25,
+				"topic": 35,
+				"upkeep": 8,
+				"stock": 5,
+				"effect": "让品质和好评率大幅上升。",
+				"hearts": 400,
+				"difficulty": 50
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 222 行（编号 221）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s222",
+			"names": {
+				"zh-Hans": "大富翁",
+				"zh-Hant": "輪盤賭博"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "俱乐部",
+				"quality": 8,
+				"topic": 15,
+				"upkeep": 2,
+				"stock": 3,
+				"effect": "让好评率得到不错的提升。",
+				"hearts": 65,
+				"difficulty": 5,
+				"regulars": "劳木纪（160）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 223 行（编号 222）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s223",
+			"names": {
+				"zh-Hans": "拼图机",
+				"zh-Hant": "拼圖機"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "俱乐部",
+				"quality": 12,
+				"topic": 18,
+				"upkeep": 4,
+				"stock": 3,
+				"effect": "让好评率和品质上升。",
+				"hearts": 325,
+				"difficulty": 20,
+				"regulars": "劳木纪（160）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 224 行（编号 223）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s224",
+			"names": {
+				"zh-Hans": "兔女郎",
+				"zh-Hant": "兔女郎"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "俱乐部",
+				"quality": 25,
+				"topic": 35,
+				"upkeep": 8,
+				"stock": 5,
+				"effect": "让品质和好评率大幅上升。",
+				"hearts": 650,
+				"difficulty": 50,
+				"regulars": "劳木纪（160）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 225 行（编号 224）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s225",
+			"names": {
+				"zh-Hans": "增添电视画面",
+				"zh-Hant": "追加電視畫面"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "赛马游戏店",
+				"quality": 8,
+				"topic": 15,
+				"upkeep": 2,
+				"stock": 3,
+				"effect": "让好评率得到不错的提升。",
+				"hearts": 15,
+				"difficulty": 5
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 226 行（编号 225）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s226",
+			"names": {
+				"zh-Hans": "自动售票机（第227号）"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "赛马游戏店",
+				"quality": 12,
+				"topic": 18,
+				"upkeep": 4,
+				"stock": 3,
+				"effect": "让好评率和品质上升。",
+				"hearts": 75,
+				"difficulty": 20
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 227 行（编号 226）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s227",
+			"names": {
+				"zh-Hans": "引进彩票",
+				"zh-Hant": "引入3連單"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "赛马游戏店",
+				"quality": 25,
+				"topic": 35,
+				"upkeep": 8,
+				"stock": 5,
+				"effect": "让品质和好评率大幅上升。",
+				"hearts": 150,
+				"difficulty": 50
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 228 行（编号 227）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s228",
+			"names": {
+				"zh-Hans": "改善音响效果",
+				"zh-Hant": "改善音響效果"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "演唱会会馆",
+				"quality": 8,
+				"topic": 15,
+				"upkeep": 2,
+				"stock": 3,
+				"effect": "让好评率得到不错的提升。",
+				"hearts": 25,
+				"difficulty": 5
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 229 行（编号 228）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s229",
+			"names": {
+				"zh-Hans": "改善屏幕效果",
+				"zh-Hant": "改善螢幕效果"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "演唱会会馆",
+				"quality": 12,
+				"topic": 18,
+				"upkeep": 4,
+				"stock": 3,
+				"effect": "让好评率和品质上升。",
+				"hearts": 125,
+				"difficulty": 20
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 230 行（编号 229）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s230",
+			"names": {
+				"zh-Hans": "补充饮料",
+				"zh-Hant": "改善飲料"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "演唱会会馆",
+				"quality": 25,
+				"topic": 35,
+				"upkeep": 8,
+				"stock": 5,
+				"effect": "让品质和好评率大幅上升。",
+				"hearts": 250,
+				"difficulty": 50
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 231 行（编号 230）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s231",
+			"names": {
+				"zh-Hans": "展示艺术品",
+				"zh-Hant": "藝術品展示"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "博物馆",
+				"quality": 8,
+				"topic": 15,
+				"upkeep": 2,
+				"stock": 3,
+				"effect": "让好评率得到不错的提升。",
+				"hearts": 30,
+				"difficulty": 5
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 232 行（编号 231）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s232",
+			"names": {
+				"zh-Hans": "展示恐龙骨架",
+				"zh-Hant": "展示恐龍化石"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "博物馆",
+				"quality": 12,
+				"topic": 18,
+				"upkeep": 4,
+				"stock": 3,
+				"effect": "让好评率和品质上升。",
+				"hearts": 150,
+				"difficulty": 20
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 233 行（编号 232）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s233",
+			"names": {
+				"zh-Hans": "展示国宝",
+				"zh-Hant": "國寶展示"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "博物馆",
+				"quality": 25,
+				"topic": 35,
+				"upkeep": 8,
+				"stock": 5,
+				"effect": "让品质和好评率大幅上升。",
+				"hearts": 300,
+				"difficulty": 50
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 234 行（编号 233）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s234",
+			"names": {
+				"zh-Hans": "可躺座椅",
+				"zh-Hant": "躺椅"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "天象仪",
+				"quality": 8,
+				"topic": 15,
+				"upkeep": 2,
+				"stock": 3,
+				"effect": "让好评率得到不错的提升。",
+				"hearts": 50,
+				"difficulty": 5
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 235 行（编号 234）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s235",
+			"names": {
+				"zh-Hans": "大荧幕",
+				"zh-Hant": "大螢幕"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "天象仪",
+				"quality": 12,
+				"topic": 18,
+				"upkeep": 4,
+				"stock": 3,
+				"effect": "让好评率和品质上升。",
+				"hearts": 250,
+				"difficulty": 20
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 236 行（编号 235）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s236",
+			"names": {
+				"zh-Hans": "最新投影仪",
+				"zh-Hant": "新型投影機"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "天象仪",
+				"quality": 25,
+				"topic": 35,
+				"upkeep": 8,
+				"stock": 5,
+				"effect": "让品质和好评率大幅上升。",
+				"hearts": 500,
+				"difficulty": 50
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 237 行（编号 236）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s237",
+			"names": {
+				"zh-Hans": "零食",
+				"zh-Hant": "膨化食品"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "点心店",
+				"quality": 8,
+				"topic": 15,
+				"upkeep": 2,
+				"stock": 3,
+				"effect": "让好评率得到不错的提升。",
+				"hearts": 5,
+				"difficulty": 5,
+				"regulars": "叶节香（20）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 238 行（编号 237）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s238",
+			"names": {
+				"zh-Hans": "冰棒",
+				"zh-Hant": "冰棒"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "点心店",
+				"quality": 12,
+				"topic": 18,
+				"upkeep": 4,
+				"stock": 3,
+				"effect": "让好评率和品质上升。",
+				"hearts": 25,
+				"difficulty": 20,
+				"regulars": "叶节香（20）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 239 行（编号 238）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s239",
+			"names": {
+				"zh-Hans": "抽奖活动",
+				"zh-Hant": "中獎彩卷"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "点心店",
+				"quality": 25,
+				"topic": 35,
+				"upkeep": 8,
+				"stock": 5,
+				"effect": "让品质和好评率大幅上升。",
+				"hearts": 50,
+				"difficulty": 50,
+				"regulars": "叶节香（20）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 240 行（编号 239）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s240",
+			"names": {
+				"zh-Hans": "薯条",
+				"zh-Hant": "薯條"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "家庭餐厅",
+				"quality": 8,
+				"topic": 15,
+				"upkeep": 2,
+				"stock": 3,
+				"effect": "让好评率得到不错的提升。",
+				"hearts": 5,
+				"difficulty": 5,
+				"regulars": "严武（15）、秦巴天（20）、叶萌三（30）、郑千秋（30）、黄鹤茶（30）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 241 行（编号 240）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s241",
+			"names": {
+				"zh-Hans": "草莓芭菲",
+				"zh-Hant": "草莓聖代"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "家庭餐厅",
+				"quality": 12,
+				"topic": 18,
+				"upkeep": 4,
+				"stock": 3,
+				"effect": "让好评率和品质上升。",
+				"hearts": 25,
+				"difficulty": 20,
+				"regulars": "严武（15）、秦巴天（20）、叶萌三（30）、郑千秋（30）、黄鹤茶（30）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 242 行（编号 241）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "services-s242",
+			"names": {
+				"zh-Hans": "汉堡牛肉饼",
+				"zh-Hant": "漢堡排"
+			},
+			"category": "单店服务",
+			"stats": {
+				"shops": "家庭餐厅",
+				"quality": 25,
+				"topic": 35,
+				"upkeep": 8,
+				"stock": 5,
+				"effect": "让品质和好评率大幅上升。",
+				"hearts": 50,
+				"difficulty": 50,
+				"regulars": "严武（15）、秦巴天（20）、叶萌三（30）、郑千秋（30）、黄鹤茶（30）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/service.txt 第 243 行（编号 242）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		}
+	]
+}

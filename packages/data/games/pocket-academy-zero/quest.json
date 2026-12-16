@@ -1,0 +1,206 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "pocket-academy-zero",
+	"type": "quest",
+	"label": "课题学费与考试费",
+	"columns": {
+		"need": {
+			"label": "出现条件"
+		},
+		"tuition": {
+			"label": "学费（1至5级）"
+		},
+		"fee": {
+			"label": "考试费（1至4级）"
+		},
+		"research": {
+			"label": "不合格时的研究点数类型"
+		},
+		"budget": {
+			"label": "1级升至5级考试费（无重考）",
+			"suffix": "日元"
+		},
+		"gain": {
+			"label": "5级比1级增加的学费",
+			"suffix": "日元"
+		}
+	},
+	"items": [
+		{
+			"id": "quest-1",
+			"names": {
+				"zh-Hans": "语文",
+				"zh-Hant": "國文",
+				"ja": "国語"
+			},
+			"stats": {
+				"tuition": "10000、12000、14000、17000、21000",
+				"fee": "40000、60000、80000、100000",
+				"research": "文科",
+				"budget": 280000,
+				"gain": 11000
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/pokegaku/04"
+		},
+		{
+			"id": "quest-2",
+			"names": {
+				"zh-Hans": "数学",
+				"zh-Hant": "數學",
+				"ja": "数学"
+			},
+			"stats": {
+				"tuition": "10000、12000、14000、17000、21000",
+				"fee": "40000、60000、80000、100000",
+				"research": "理科",
+				"budget": 280000,
+				"gain": 11000
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/pokegaku/04"
+		},
+		{
+			"id": "quest-3",
+			"names": {
+				"zh-Hans": "英语",
+				"zh-Hant": "英文",
+				"ja": "外国語"
+			},
+			"stats": {
+				"tuition": "10000、12000、14000、17000、21000",
+				"fee": "40000、60000、80000、100000",
+				"research": "文科",
+				"budget": 280000,
+				"gain": 11000
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/pokegaku/04"
+		},
+		{
+			"id": "quest-4",
+			"names": {
+				"zh-Hans": "理科",
+				"zh-Hant": "理科",
+				"ja": "理科"
+			},
+			"stats": {
+				"tuition": "5000、7000、9000、12000、16000",
+				"fee": "60000、90000、120000、150000",
+				"research": "文科",
+				"budget": 420000,
+				"gain": 11000
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/pokegaku/04"
+		},
+		{
+			"id": "quest-5",
+			"names": {
+				"zh-Hans": "地理历史",
+				"zh-Hant": "地理歷史",
+				"ja": "地理歴史"
+			},
+			"stats": {
+				"tuition": "5000、7000、10000、13000、17000",
+				"fee": "60000、90000、120000、150000",
+				"research": "体育",
+				"budget": 420000,
+				"gain": 12000
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/pokegaku/04"
+		},
+		{
+			"id": "quest-6",
+			"names": {
+				"zh-Hans": "农业",
+				"zh-Hant": "農業",
+				"ja": "農業"
+			},
+			"stats": {
+				"need": "一名学生的成绩超过200分",
+				"tuition": "3000、6000、9000、12000、16000",
+				"fee": "50000、75000、100000、125000",
+				"research": "体育",
+				"budget": 350000,
+				"gain": 13000
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/pokegaku/04"
+		},
+		{
+			"id": "quest-7",
+			"names": {
+				"zh-Hans": "体育",
+				"zh-Hant": "體育",
+				"ja": "体育"
+			},
+			"stats": {
+				"need": "建有体育类设施，综合排名优于第150名",
+				"tuition": "3000、6000、8000、11000、15000",
+				"fee": "60000、90000、120000、150000",
+				"research": "体育",
+				"budget": 420000,
+				"gain": 12000
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/pokegaku/04"
+		},
+		{
+			"id": "quest-8",
+			"names": {
+				"zh-Hans": "IT信息",
+				"zh-Hant": "IT信息",
+				"ja": "情報IT"
+			},
+			"stats": {
+				"need": "巨型学校，建有2间电脑室",
+				"tuition": "3000、5000、8000、11000、16000",
+				"fee": "80000、120000、160000、200000",
+				"research": "理科",
+				"budget": 560000,
+				"gain": 13000
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/pokegaku/04"
+		},
+		{
+			"id": "quest-9",
+			"names": {
+				"zh-Hans": "艺术",
+				"zh-Hant": "藝術",
+				"ja": "芸術"
+			},
+			"stats": {
+				"need": "有望学园，建有2间美术室",
+				"tuition": "3000、5000、7000、10000、15000",
+				"fee": "60000、90000、120000、150000",
+				"research": "体育",
+				"budget": 420000,
+				"gain": 12000
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/pokegaku/04"
+		},
+		{
+			"id": "quest-10",
+			"names": {
+				"zh-Hans": "升学精英",
+				"zh-Hant": "升學精英",
+				"ja": "進学エリート"
+			},
+			"stats": {
+				"need": "名门学校，建有5间图书室，综合排名曾进前5",
+				"tuition": "3000、5000、7000、10000、15000",
+				"fee": "100000、150000、200000、250000",
+				"research": "文科",
+				"budget": 700000,
+				"gain": 12000
+			},
+			"note": "攻略另有排名第8时出现的记录，放宽条件仅为推测。",
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/pokegaku/04"
+		}
+	]
+}

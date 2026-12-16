@@ -1,0 +1,669 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "home-run-high",
+	"type": "theme",
+	"label": "校园主题区与相邻设施",
+	"columns": {
+		"needs": {
+			"label": "需要相邻摆放的设施"
+		},
+		"effect": {
+			"label": "奖励（估计）"
+		},
+		"facilityRoute": {
+			"label": "所需设施的获取条件"
+		}
+	},
+	"items": [
+		{
+			"id": "theme-c0",
+			"names": {
+				"zh-Hans": "语数英特别角",
+				"zh-Hant": "語數英特別角",
+				"ja": "国数英スペシャルコーナー",
+				"en": "Brain Training"
+			},
+			"stats": {
+				"needs": "书法教室 + 珠算教室 + 英语口语教室",
+				"effect": "学习 +5",
+				"facilityRoute": "书法教室：学校学习等级1（0点数）；珠算教室：学校学习等级3（300点数）；英语口语教室：「说起来特别教室很少呢，如果你建造这个我会很开心的。」事件奖励"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/specialConnerData.txt 第 1 行（编号 0）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 tenantData.txt 第 24 行（编号 23）、schoolPointLvUpData.txt 第 2 行（编号 1）、tenantData.txt 第 26 行（编号 25）、schoolPointLvUpData.txt 第 4 行（编号 3）、tenantData.txt 第 25 行（编号 24）、events.txt 第 129 行（编号 128）"
+		},
+		{
+			"id": "theme-c1",
+			"names": {
+				"zh-Hans": "自动售货机角",
+				"zh-Hant": "自動售貨機角",
+				"ja": "自販機コーナー",
+				"en": "Vending Corner"
+			},
+			"stats": {
+				"needs": "自动售货机 + 自动售货机",
+				"effect": "使用费 +50"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/specialConnerData.txt 第 2 行（编号 1）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "theme-c2",
+			"names": {
+				"zh-Hans": "花坛角",
+				"zh-Hant": "花壇角",
+				"ja": "花壇コーナー",
+				"en": "Flower Power"
+			},
+			"stats": {
+				"needs": "郁金香 + 向日葵",
+				"effect": "自然 +5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/specialConnerData.txt 第 3 行（编号 2）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "theme-c3",
+			"names": {
+				"zh-Hans": "食堂角",
+				"zh-Hant": "食堂角",
+				"ja": "食堂コーナー",
+				"en": "Dining Area"
+			},
+			"stats": {
+				"needs": "学生食堂 + 自动售货机 + 冷饮店",
+				"effect": "使用费 +50"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/specialConnerData.txt 第 4 行（编号 3）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "theme-c4",
+			"names": {
+				"zh-Hans": "丰收节角",
+				"zh-Hant": "豐收節角",
+				"ja": "収穫祭コーナー",
+				"en": "Harvest Fest"
+			},
+			"stats": {
+				"needs": "苹果树 + 葡萄架",
+				"effect": "学习 +2 自然 +5",
+				"facilityRoute": "苹果树：学校自然等级8（3,300点数）；葡萄架：学校自然等级10（5,550点数）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/specialConnerData.txt 第 5 行（编号 4）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 tenantData.txt 第 14 行（编号 13）、schoolPointLvUpData.txt 第 9 行（编号 8）、tenantData.txt 第 16 行（编号 15）、schoolPointLvUpData.txt 第 11 行（编号 10）"
+		},
+		{
+			"id": "theme-c5",
+			"names": {
+				"zh-Hans": "春风角",
+				"zh-Hant": "春風角",
+				"ja": "春一番コーナー",
+				"en": "Springtime"
+			},
+			"stats": {
+				"needs": "郁金香 + 桃花 + 马齿苋",
+				"effect": "游乐 +5",
+				"facilityRoute": "郁金香：游戏开始时即可使用；桃花：学校自然等级3（300点数）；马齿苋：学校自然等级6（1,650点数）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/specialConnerData.txt 第 6 行（编号 5）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 tenantData.txt 第 10 行（编号 9）、tenantData.txt 第 12 行（编号 11）、schoolPointLvUpData.txt 第 4 行（编号 3）、tenantData.txt 第 15 行（编号 14）、schoolPointLvUpData.txt 第 7 行（编号 6）"
+		},
+		{
+			"id": "theme-c6",
+			"names": {
+				"zh-Hans": "潮湿角",
+				"zh-Hant": "潮濕角",
+				"ja": "しっとりコーナー",
+				"en": "Quiet Spot"
+			},
+			"stats": {
+				"needs": "八仙花 + 杜鹃花 + 喷泉",
+				"effect": "自然 +6",
+				"facilityRoute": "八仙花：学校自然等级5（1,050点数）；杜鹃花：学校自然等级2（150点数）；喷泉：「恭喜你扩张了学校用地！ 造点东西怎么样呢？」事件奖励"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/specialConnerData.txt 第 7 行（编号 6）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 tenantData.txt 第 13 行（编号 12）、schoolPointLvUpData.txt 第 6 行（编号 5）、tenantData.txt 第 11 行（编号 10）、schoolPointLvUpData.txt 第 3 行（编号 2）、tenantData.txt 第 37 行（编号 36）、events.txt 第 113 行（编号 112）"
+		},
+		{
+			"id": "theme-c7",
+			"names": {
+				"zh-Hans": "闲寂角",
+				"zh-Hant": "閑寂角",
+				"ja": "わびさびコーナー",
+				"en": "Elegant Spot"
+			},
+			"stats": {
+				"needs": "松树 + 茶室 + 珠算教室",
+				"effect": "学习 +4 自然 +3",
+				"facilityRoute": "松树：学校自然等级9（4,350点数）；茶室：学校自然等级4（600点数）；珠算教室：学校学习等级3（300点数）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/specialConnerData.txt 第 8 行（编号 7）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 tenantData.txt 第 17 行（编号 16）、schoolPointLvUpData.txt 第 10 行（编号 9）、tenantData.txt 第 28 行（编号 27）、schoolPointLvUpData.txt 第 5 行（编号 4）、tenantData.txt 第 26 行（编号 25）、schoolPointLvUpData.txt 第 4 行（编号 3）"
+		},
+		{
+			"id": "theme-c8",
+			"names": {
+				"zh-Hans": "威严角",
+				"zh-Hant": "威嚴角",
+				"ja": "威厳コーナー",
+				"en": "Majestic Views"
+			},
+			"stats": {
+				"needs": "铜像 + 松树 + 学生会教室",
+				"effect": "学习 +5 自然 +2",
+				"facilityRoute": "铜像：学校学习等级4（600点数）；松树：学校自然等级9（4,350点数）；学生会教室：学校学习等级3（300点数）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/specialConnerData.txt 第 9 行（编号 8）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 tenantData.txt 第 32 行（编号 31）、schoolPointLvUpData.txt 第 5 行（编号 4）、tenantData.txt 第 17 行（编号 16）、schoolPointLvUpData.txt 第 10 行（编号 9）、tenantData.txt 第 34 行（编号 33）、schoolPointLvUpData.txt 第 4 行（编号 3）"
+		},
+		{
+			"id": "theme-c9",
+			"names": {
+				"zh-Hans": "生物角",
+				"zh-Hant": "生物角",
+				"ja": "生き物コーナー",
+				"en": "Furry Friends"
+			},
+			"stats": {
+				"needs": "兔子窝 + 鸡窝 + 鳄鱼水槽",
+				"effect": "学习 +3 运动 +3",
+				"facilityRoute": "兔子窝：学校游乐等级2（150点数）；鸡窝：学校游乐等级3（300点数）；鳄鱼水槽：学校游乐等级8（3,300点数）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/specialConnerData.txt 第 10 行（编号 9）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 tenantData.txt 第 21 行（编号 20）、schoolPointLvUpData.txt 第 3 行（编号 2）、tenantData.txt 第 22 行（编号 21）、schoolPointLvUpData.txt 第 4 行（编号 3）、tenantData.txt 第 23 行（编号 22）、schoolPointLvUpData.txt 第 9 行（编号 8）"
+		},
+		{
+			"id": "theme-c10",
+			"names": {
+				"zh-Hans": "中国风角",
+				"zh-Hant": "中國風角",
+				"ja": "和風コーナー",
+				"en": "Oriental Corner"
+			},
+			"stats": {
+				"needs": "书法教室 + 珠算教室 + 茶室",
+				"effect": "学习 +6",
+				"facilityRoute": "书法教室：学校学习等级1（0点数）；珠算教室：学校学习等级3（300点数）；茶室：学校自然等级4（600点数）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/specialConnerData.txt 第 11 行（编号 10）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 tenantData.txt 第 24 行（编号 23）、schoolPointLvUpData.txt 第 2 行（编号 1）、tenantData.txt 第 26 行（编号 25）、schoolPointLvUpData.txt 第 4 行（编号 3）、tenantData.txt 第 28 行（编号 27）、schoolPointLvUpData.txt 第 5 行（编号 4）"
+		},
+		{
+			"id": "theme-c11",
+			"names": {
+				"zh-Hans": "终生学习角",
+				"zh-Hant": "終生學習角",
+				"ja": "生涯学習コーナー",
+				"en": "Live and Learn"
+			},
+			"stats": {
+				"needs": "阳光房 + 百叶箱 + 考古学基地",
+				"effect": "游乐 +2 自然 +5",
+				"facilityRoute": "阳光房：学校自然等级7（2,400点数）；百叶箱：学校自然等级2（150点数）；考古学基地：学校学习等级5（1,050点数）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/specialConnerData.txt 第 12 行（编号 11）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 tenantData.txt 第 27 行（编号 26）、schoolPointLvUpData.txt 第 8 行（编号 7）、tenantData.txt 第 35 行（编号 34）、schoolPointLvUpData.txt 第 3 行（编号 2）、tenantData.txt 第 30 行（编号 29）、schoolPointLvUpData.txt 第 6 行（编号 5）"
+		},
+		{
+			"id": "theme-c12",
+			"names": {
+				"zh-Hans": "丝路角",
+				"zh-Hant": "絲路角",
+				"ja": "シルクロードコーナー",
+				"en": "Silk Road"
+			},
+			"stats": {
+				"needs": "咖喱店 + 占卜屋 + 鳄鱼水槽",
+				"effect": "使用费 +60 自然 +6",
+				"facilityRoute": "咖喱店：「第3学期结束，辛苦了。 下个月，大家都要升年级了。」事件奖励；占卜屋：学校游乐等级6（1,650点数）；鳄鱼水槽：学校游乐等级8（3,300点数）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/specialConnerData.txt 第 13 行（编号 12）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 tenantData.txt 第 40 行（编号 39）、events.txt 第 132 行（编号 131）、tenantData.txt 第 31 行（编号 30）、schoolPointLvUpData.txt 第 7 行（编号 6）、tenantData.txt 第 23 行（编号 22）、schoolPointLvUpData.txt 第 9 行（编号 8）"
+		},
+		{
+			"id": "theme-c13",
+			"names": {
+				"zh-Hans": "温暖角",
+				"zh-Hant": "溫暖角",
+				"ja": "ほっこりコーナー",
+				"en": "Chillout"
+			},
+			"stats": {
+				"needs": "咖啡店 + 冷饮店 + 花店",
+				"effect": "游乐 +4 自然 +4"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/specialConnerData.txt 第 14 行（编号 13）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "theme-c14",
+			"names": {
+				"zh-Hans": "赏花角",
+				"zh-Hant": "賞花角",
+				"ja": "お花見コーナー",
+				"en": "Flowery Picnic"
+			},
+			"stats": {
+				"needs": "桃花 + 茶室",
+				"effect": "使用费 +60 游乐 +3",
+				"facilityRoute": "桃花：学校自然等级3（300点数）；茶室：学校自然等级4（600点数）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/specialConnerData.txt 第 15 行（编号 14）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 tenantData.txt 第 12 行（编号 11）、schoolPointLvUpData.txt 第 4 行（编号 3）、tenantData.txt 第 28 行（编号 27）、schoolPointLvUpData.txt 第 5 行（编号 4）"
+		},
+		{
+			"id": "theme-c15",
+			"names": {
+				"zh-Hans": "纳凉角",
+				"zh-Hant": "納涼角",
+				"ja": "納涼コーナー",
+				"en": "Evening Hangout"
+			},
+			"stats": {
+				"needs": "喷泉 + 冷饮店",
+				"effect": "运动 +5",
+				"facilityRoute": "喷泉：「恭喜你扩张了学校用地！ 造点东西怎么样呢？」事件奖励；冷饮店：「时值盛暑， 谨致问候。」事件奖励"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/specialConnerData.txt 第 16 行（编号 15）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 tenantData.txt 第 37 行（编号 36）、events.txt 第 113 行（编号 112）、tenantData.txt 第 36 行（编号 35）、events.txt 第 128 行（编号 127）"
+		},
+		{
+			"id": "theme-c16",
+			"names": {
+				"zh-Hans": "文科角",
+				"zh-Hant": "文科角",
+				"ja": "文系コーナー",
+				"en": "Culture Central"
+			},
+			"stats": {
+				"needs": "音乐室 + 英语口语教室 + 学校",
+				"effect": "学习 +6"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/specialConnerData.txt 第 17 行（编号 16）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "theme-c17",
+			"names": {
+				"zh-Hans": "和谐角",
+				"zh-Hant": "和諧角",
+				"ja": "なごみコーナー",
+				"en": "Stress Relief"
+			},
+			"stats": {
+				"needs": "医务室 + 茶室",
+				"effect": "学习 +3",
+				"facilityRoute": "医务室：「哎呀呀……真是可惜了。」事件奖励；茶室：学校自然等级4（600点数）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/specialConnerData.txt 第 18 行（编号 17）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 tenantData.txt 第 20 行（编号 19）、events.txt 第 70 行（编号 69）、tenantData.txt 第 28 行（编号 27）、schoolPointLvUpData.txt 第 5 行（编号 4）"
+		},
+		{
+			"id": "theme-c18",
+			"names": {
+				"zh-Hans": "石径角",
+				"zh-Hant": "石徑角",
+				"ja": "石の道コーナー",
+				"en": "Stoneway"
+			},
+			"stats": {
+				"needs": "花岗岩道路 + 大理石道路 + 石板路",
+				"effect": "学习 +2 自然 +2",
+				"facilityRoute": "花岗岩道路：学校自然等级3（300点数）；大理石道路：学校自然等级4（600点数）；石板路：学校自然等级8（3,300点数）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/specialConnerData.txt 第 19 行（编号 18）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 tenantData.txt 第 4 行（编号 3）、schoolPointLvUpData.txt 第 4 行（编号 3）、tenantData.txt 第 5 行（编号 4）、schoolPointLvUpData.txt 第 5 行（编号 4）、tenantData.txt 第 7 行（编号 6）、schoolPointLvUpData.txt 第 9 行（编号 8）"
+		},
+		{
+			"id": "theme-c19",
+			"names": {
+				"zh-Hans": "雾气角",
+				"zh-Hant": "霧氣角",
+				"ja": "ゆけむりコーナー",
+				"en": "Steamy Spot"
+			},
+			"stats": {
+				"needs": "温泉 + 香柏道路 + 松树",
+				"effect": "运动 +2 自然 +3"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/specialConnerData.txt 第 20 行（编号 19）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "theme-c20",
+			"names": {
+				"zh-Hans": "甜汤角",
+				"zh-Hant": "甜湯角",
+				"ja": "甘い汁コーナー",
+				"en": "Milking It"
+			},
+			"stats": {
+				"needs": "杜鹃花 + 自动售货机 + 冷饮店",
+				"effect": "游乐 +5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/specialConnerData.txt 第 21 行（编号 20）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "theme-c21",
+			"names": {
+				"zh-Hans": "21世纪角",
+				"zh-Hant": "21世紀角",
+				"ja": "21世紀コーナー",
+				"en": "21st Century"
+			},
+			"stats": {
+				"needs": "电脑房 + 天象仪 + 开罗巨蛋",
+				"effect": "使用费 +120",
+				"facilityRoute": "电脑房：学校学习等级6（1,650点数）；天象仪：学校学习等级10（5,550点数）；开罗巨蛋：首次战胜开罗大赛"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/specialConnerData.txt 第 22 行（编号 21）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 tenantData.txt 第 63 行（编号 62）、schoolPointLvUpData.txt 第 7 行（编号 6）、tenantData.txt 第 67 行（编号 66）、schoolPointLvUpData.txt 第 11 行（编号 10）、tenantData.txt 第 69 行（编号 68）、tournamentData.txt 第 9 行（编号 8）"
+		},
+		{
+			"id": "theme-c22",
+			"names": {
+				"zh-Hans": "计票员角",
+				"zh-Hant": "計票員角",
+				"ja": "集計係コーナー",
+				"en": "Totaling Up"
+			},
+			"stats": {
+				"needs": "学生会教室 + 珠算教室 + 百叶箱",
+				"effect": "学习 +5 游乐 +1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/specialConnerData.txt 第 23 行（编号 22）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "theme-c23",
+			"names": {
+				"zh-Hans": "自给自足角",
+				"zh-Hant": "自給自足角",
+				"ja": "自給自足コーナー",
+				"en": "Self-Sufficiency"
+			},
+			"stats": {
+				"needs": "家事课教室 + 鸡窝 + 苹果树",
+				"effect": "游乐 +3 自然 +2",
+				"facilityRoute": "家事课教室：学校学习等级5（1,050点数）；鸡窝：学校游乐等级3（300点数）；苹果树：学校自然等级8（3,300点数）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/specialConnerData.txt 第 24 行（编号 23）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 tenantData.txt 第 50 行（编号 49）、schoolPointLvUpData.txt 第 6 行（编号 5）、tenantData.txt 第 22 行（编号 21）、schoolPointLvUpData.txt 第 4 行（编号 3）、tenantData.txt 第 14 行（编号 13）、schoolPointLvUpData.txt 第 9 行（编号 8）"
+		},
+		{
+			"id": "theme-c24",
+			"names": {
+				"zh-Hans": "雕刻角",
+				"zh-Hant": "雕刻角",
+				"ja": "彫刻コーナー",
+				"en": "Monumental"
+			},
+			"stats": {
+				"needs": "纪念石碑 + 铜像",
+				"effect": "学习 +2 运动 +4",
+				"facilityRoute": "纪念石碑：首次战胜英才杯大赛；铜像：学校学习等级4（600点数）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/specialConnerData.txt 第 25 行（编号 24）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 tenantData.txt 第 33 行（编号 32）、tournamentData.txt 第 3 行（编号 2）、tenantData.txt 第 32 行（编号 31）、schoolPointLvUpData.txt 第 5 行（编号 4）"
+		},
+		{
+			"id": "theme-c25",
+			"names": {
+				"zh-Hans": "实时竞速角",
+				"zh-Hant": "即時競速角",
+				"ja": "タイムアタックコーナー",
+				"en": "Time Attack"
+			},
+			"stats": {
+				"needs": "钟楼 + 足球场 + 跑道",
+				"effect": "运动 +6",
+				"facilityRoute": "钟楼：首次战胜春季选拔大赛；足球场：学校运动等级5（1,050点数）；跑道：学校运动等级3（300点数）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/specialConnerData.txt 第 26 行（编号 25）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 tenantData.txt 第 38 行（编号 37）、tournamentData.txt 第 7 行（编号 6）、tenantData.txt 第 46 行（编号 45）、schoolPointLvUpData.txt 第 6 行（编号 5）、tenantData.txt 第 52 行（编号 51）、schoolPointLvUpData.txt 第 4 行（编号 3）"
+		},
+		{
+			"id": "theme-c26",
+			"names": {
+				"zh-Hans": "九泉之下角",
+				"zh-Hant": "九泉之下角",
+				"ja": "草葉の陰コーナー",
+				"en": "Verdant Shade"
+			},
+			"stats": {
+				"needs": "鬼屋 + 八仙花 + 草地",
+				"effect": "运动 +2 自然 +4",
+				"facilityRoute": "鬼屋：学校游乐等级9（4,350点数）；八仙花：学校自然等级5（1,050点数）；草地：学校自然等级1（0点数）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/specialConnerData.txt 第 27 行（编号 26）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 tenantData.txt 第 39 行（编号 38）、schoolPointLvUpData.txt 第 10 行（编号 9）、tenantData.txt 第 13 行（编号 12）、schoolPointLvUpData.txt 第 6 行（编号 5）、tenantData.txt 第 3 行（编号 2）、schoolPointLvUpData.txt 第 2 行（编号 1）"
+		},
+		{
+			"id": "theme-c27",
+			"names": {
+				"zh-Hans": "海鲜角",
+				"zh-Hant": "海鮮角",
+				"ja": "海鮮コーナー",
+				"en": "Marine Spot"
+			},
+			"stats": {
+				"needs": "寿司店 + 钓鱼池 + 鳄鱼水槽",
+				"effect": "游乐 +4 自然 +2"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/specialConnerData.txt 第 28 行（编号 27）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "theme-c28",
+			"names": {
+				"zh-Hans": "盛情招待角",
+				"zh-Hant": "盛情招待角",
+				"ja": "おもてなしコーナー",
+				"en": "Catering"
+			},
+			"stats": {
+				"needs": "寿司店 + 烤肉店 + 茶室",
+				"effect": "使用费 +60 游乐 +3",
+				"facilityRoute": "寿司店：学校游乐等级5（1,050点数）；烤肉店：学校游乐等级7（2,400点数）；茶室：学校自然等级4（600点数）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/specialConnerData.txt 第 29 行（编号 28）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 tenantData.txt 第 42 行（编号 41）、schoolPointLvUpData.txt 第 6 行（编号 5）、tenantData.txt 第 54 行（编号 53）、schoolPointLvUpData.txt 第 8 行（编号 7）、tenantData.txt 第 28 行（编号 27）、schoolPointLvUpData.txt 第 5 行（编号 4）"
+		},
+		{
+			"id": "theme-c29",
+			"names": {
+				"zh-Hans": "野味角",
+				"zh-Hant": "野味角",
+				"ja": "ジビエコーナー",
+				"en": "Wild Game"
+			},
+			"stats": {
+				"needs": "牧场 + 炉灶 + 兔子窝",
+				"effect": "学习 +4 运动 +4"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/specialConnerData.txt 第 30 行（编号 29）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "theme-c30",
+			"names": {
+				"zh-Hans": "娱乐角",
+				"zh-Hant": "娛樂角",
+				"ja": "娯楽コーナー",
+				"en": "Fun & Games"
+			},
+			"stats": {
+				"needs": "便利店 + 游戏中心 + 钓鱼池",
+				"effect": "使用费 +100 游乐 +5",
+				"facilityRoute": "便利店：学校游乐等级3（300点数）；游戏中心：学校游乐等级4（600点数）；钓鱼池：学校游乐等级5（1,050点数）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/specialConnerData.txt 第 31 行（编号 30）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 tenantData.txt 第 58 行（编号 57）、schoolPointLvUpData.txt 第 4 行（编号 3）、tenantData.txt 第 60 行（编号 59）、schoolPointLvUpData.txt 第 5 行（编号 4）、tenantData.txt 第 45 行（编号 44）、schoolPointLvUpData.txt 第 6 行（编号 5）"
+		},
+		{
+			"id": "theme-c31",
+			"names": {
+				"zh-Hans": "文武双全角",
+				"zh-Hant": "文武雙全角",
+				"ja": "文武両道コーナー",
+				"en": "Pen & Sword"
+			},
+			"stats": {
+				"needs": "书法教室 + 弓道馆 + 剑道馆",
+				"effect": "学习 +2 运动 +5",
+				"facilityRoute": "书法教室：学校学习等级1（0点数）；弓道馆：学校运动等级6（1,650点数）；剑道馆：学校运动等级4（600点数）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/specialConnerData.txt 第 32 行（编号 31）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 tenantData.txt 第 24 行（编号 23）、schoolPointLvUpData.txt 第 2 行（编号 1）、tenantData.txt 第 48 行（编号 47）、schoolPointLvUpData.txt 第 7 行（编号 6）、tenantData.txt 第 47 行（编号 46）、schoolPointLvUpData.txt 第 5 行（编号 4）"
+		},
+		{
+			"id": "theme-c32",
+			"names": {
+				"zh-Hans": "球队活动角",
+				"zh-Hant": "球隊活動角",
+				"ja": "部活コーナー",
+				"en": "Team Activities"
+			},
+			"stats": {
+				"needs": "橄榄球场 + 足球场 + 跑道",
+				"effect": "运动 +5",
+				"facilityRoute": "橄榄球场：学校运动等级9（4,350点数）；足球场：学校运动等级5（1,050点数）；跑道：学校运动等级3（300点数）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/specialConnerData.txt 第 33 行（编号 32）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 tenantData.txt 第 49 行（编号 48）、schoolPointLvUpData.txt 第 10 行（编号 9）、tenantData.txt 第 46 行（编号 45）、schoolPointLvUpData.txt 第 6 行（编号 5）、tenantData.txt 第 52 行（编号 51）、schoolPointLvUpData.txt 第 4 行（编号 3）"
+		},
+		{
+			"id": "theme-c33",
+			"names": {
+				"zh-Hans": "训练角",
+				"zh-Hant": "訓練角",
+				"ja": "トレーニングコーナー",
+				"en": "Training Area"
+			},
+			"stats": {
+				"needs": "体育馆 + 健身房 + 游泳池",
+				"effect": "运动 +5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/specialConnerData.txt 第 34 行（编号 33）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "theme-c34",
+			"names": {
+				"zh-Hans": "观光角",
+				"zh-Hant": "觀光角",
+				"ja": "観光コーナー",
+				"en": "Tourist Center"
+			},
+			"stats": {
+				"needs": "风车 + 咖啡店 + 钟楼",
+				"effect": "游乐 +4 自然 +3",
+				"facilityRoute": "风车：学校自然等级5（1,050点数）；咖啡店：「最近很冷呢，棒球队很努力，请在这里取暖吧。」事件奖励；钟楼：首次战胜春季选拔大赛"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/specialConnerData.txt 第 35 行（编号 34）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 tenantData.txt 第 43 行（编号 42）、schoolPointLvUpData.txt 第 6 行（编号 5）、tenantData.txt 第 53 行（编号 52）、events.txt 第 131 行（编号 130）、tenantData.txt 第 38 行（编号 37）、tournamentData.txt 第 7 行（编号 6）"
+		},
+		{
+			"id": "theme-c35",
+			"names": {
+				"zh-Hans": "理科角",
+				"zh-Hant": "理科角",
+				"ja": "理系コーナー",
+				"en": "Science Center"
+			},
+			"stats": {
+				"needs": "理科教室 + 图书馆 + 学校",
+				"effect": "学习 +5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/specialConnerData.txt 第 36 行（编号 35）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "theme-c36",
+			"names": {
+				"zh-Hans": "寂静角",
+				"zh-Hant": "寂靜角",
+				"ja": "静寂コーナー",
+				"en": "Calm & Peace"
+			},
+			"stats": {
+				"needs": "电影院 + 图书馆 + 天象仪",
+				"effect": "使用费 +50 学习 +4",
+				"facilityRoute": "电影院：学校游乐等级10（5,550点数）；图书馆：学校学习等级9（4,350点数）；天象仪：学校学习等级10（5,550点数）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/specialConnerData.txt 第 37 行（编号 36）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 tenantData.txt 第 62 行（编号 61）、schoolPointLvUpData.txt 第 11 行（编号 10）、tenantData.txt 第 66 行（编号 65）、schoolPointLvUpData.txt 第 10 行（编号 9）、tenantData.txt 第 67 行（编号 66）"
+		},
+		{
+			"id": "theme-c37",
+			"names": {
+				"zh-Hans": "温泉疗法角",
+				"zh-Hant": "溫泉療法角",
+				"ja": "湯治コーナー",
+				"en": "Bathing Spot"
+			},
+			"stats": {
+				"needs": "医院 + 温泉 + 医务室",
+				"effect": "使用费 +60 游乐 +5 自然 +1",
+				"facilityRoute": "医院：学校游乐等级7（2,400点数）；温泉：学校游乐等级9（4,350点数）；医务室：「哎呀呀……真是可惜了。」事件奖励"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/specialConnerData.txt 第 38 行（编号 37）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 tenantData.txt 第 64 行（编号 63）、schoolPointLvUpData.txt 第 8 行（编号 7）、tenantData.txt 第 65 行（编号 64）、schoolPointLvUpData.txt 第 10 行（编号 9）、tenantData.txt 第 20 行（编号 19）、events.txt 第 70 行（编号 69）"
+		},
+		{
+			"id": "theme-c38",
+			"names": {
+				"zh-Hans": "住宿角",
+				"zh-Hant": "住宿角",
+				"ja": "お泊りコーナー",
+				"en": "Long Stay"
+			},
+			"stats": {
+				"needs": "洗衣机 + 浴室 + 饮水台",
+				"effect": "运动 +5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/specialConnerData.txt 第 39 行（编号 38）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		}
+	]
+}

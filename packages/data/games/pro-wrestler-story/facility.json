@@ -1,0 +1,1901 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "pro-wrestler-story",
+	"type": "facility",
+	"label": "设施与解锁条件",
+	"columns": {
+		"cost": {
+			"label": "建造费",
+			"suffix": "G"
+		},
+		"upkeep": {
+			"label": "维护费",
+			"suffix": "G"
+		},
+		"need": {
+			"label": "开放条件"
+		},
+		"exp": {
+			"label": "技能经验"
+		},
+		"drops": {
+			"label": "使用设施可获得的道具"
+		},
+		"event": {
+			"label": "建成后可举办的活动"
+		}
+	},
+	"items": [
+		{
+			"id": "facility-1",
+			"names": {
+				"zh-Hans": "日式房间",
+				"zh-Hant": "和室",
+				"ja": "和室",
+				"en": "Carpeted Quarters"
+			},
+			"category": "特殊",
+			"description": {
+				"zh-Hans": "选手住宿的房间。有灯心草的香味"
+			},
+			"stats": {
+				"cost": 500,
+				"upkeep": 50,
+				"need": "第1年4月第4周"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wrestling/05",
+			"sourceVersion": "Android v1.3.4 tenantData.txt ID 3，Wrestling_sc.csv #02696"
+		},
+		{
+			"id": "facility-2",
+			"names": {
+				"zh-Hans": "西式房间",
+				"zh-Hant": "洋室",
+				"ja": "洋室",
+				"en": "Wood-Floored Quarters"
+			},
+			"otherNames": [
+				{
+					"name": "洋房",
+					"note": "原译名"
+				}
+			],
+			"category": "特殊",
+			"description": {
+				"zh-Hans": "选手住宿的房间。有木头的香味"
+			},
+			"stats": {
+				"cost": 500,
+				"upkeep": 50,
+				"need": "Q队友好度2级"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wrestling/05",
+			"sourceVersion": "Android v1.3.4 tenantData.txt ID 4，Wrestling_sc.csv #02698"
+		},
+		{
+			"id": "facility-3",
+			"names": {
+				"zh-Hans": "灶台",
+				"ja": "コンロ",
+				"en": "Cooking Stove",
+				"zh-Hant": "瓦斯爐"
+			},
+			"otherNames": [
+				{
+					"name": "炉灶",
+					"note": "原译名"
+				}
+			],
+			"category": "特殊",
+			"description": {
+				"zh-Hans": "烹饪料理的设备"
+			},
+			"stats": {
+				"cost": 1000,
+				"upkeep": 50,
+				"need": "第1年6月第1周",
+				"event": "料理教室（需同时设置料理台和桌子）"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wrestling/05",
+			"sourceVersion": "Android v1.3.4 tenantData.txt ID 5，Wrestling_sc.csv #02700；A66 events#333,375；myManual#20；clubActivityData#12"
+		},
+		{
+			"id": "facility-4",
+			"names": {
+				"zh-Hans": "冰箱",
+				"zh-Hant": "冰箱",
+				"ja": "冷蔵庫",
+				"en": "Fridge"
+			},
+			"category": "特殊",
+			"description": {
+				"zh-Hans": "烹饪料理的设备"
+			},
+			"stats": {
+				"cost": 1000,
+				"upkeep": 50,
+				"need": "强者摔角友好度2级"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wrestling/05",
+			"sourceVersion": "Android v1.3.4 tenantData.txt ID 6，Wrestling_sc.csv #02702"
+		},
+		{
+			"id": "facility-5",
+			"names": {
+				"zh-Hans": "料理台",
+				"ja": "料理台",
+				"en": "Prep Table",
+				"zh-Hant": "料理檯"
+			},
+			"category": "特殊",
+			"description": {
+				"zh-Hans": "放置已烹饪料理的台子"
+			},
+			"stats": {
+				"cost": 300,
+				"upkeep": 50,
+				"need": "第1年6月第1周",
+				"event": "料理教室（需同时设置灶台和桌子）"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wrestling/05",
+			"sourceVersion": "Android v1.3.4 tenantData.txt ID 7，Wrestling_sc.csv #02703；A66 events#333,375；myManual#20；clubActivityData#12"
+		},
+		{
+			"id": "facility-6",
+			"names": {
+				"zh-Hans": "桌子",
+				"zh-Hant": "餐桌",
+				"ja": "テーブル",
+				"en": "Table"
+			},
+			"category": "特殊",
+			"description": {
+				"zh-Hans": "食用料理的桌子"
+			},
+			"stats": {
+				"cost": 500,
+				"upkeep": 50,
+				"need": "第1年6月第1周",
+				"event": "料理教室（需同时设置灶台和料理台）"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wrestling/05",
+			"sourceVersion": "Android v1.3.4 tenantData.txt ID 8，Wrestling_sc.csv #02705；A66 events#333,375；myManual#20；clubActivityData#12"
+		},
+		{
+			"id": "facility-7",
+			"names": {
+				"zh-Hans": "收银台",
+				"ja": "レジカウンター",
+				"en": "Register",
+				"zh-Hant": "收銀台"
+			},
+			"category": "特殊",
+			"description": {
+				"zh-Hans": "结算顾客所购买物品的收银设备"
+			},
+			"stats": {
+				"cost": 700,
+				"upkeep": 50,
+				"need": "团体人气100"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wrestling/05",
+			"sourceVersion": "Android v1.3.4 tenantData.txt ID 9，Wrestling_sc.csv #02707"
+		},
+		{
+			"id": "facility-8",
+			"names": {
+				"zh-Hans": "货架",
+				"zh-Hant": "商品架",
+				"ja": "商品棚",
+				"en": "Merch Shelf"
+			},
+			"category": "特殊",
+			"description": {
+				"zh-Hans": "销售选手周边产品的架子"
+			},
+			"stats": {
+				"cost": 500,
+				"upkeep": 50,
+				"need": "团体人气100"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wrestling/05",
+			"sourceVersion": "Android v1.3.4 tenantData.txt ID 10，Wrestling_sc.csv #02709"
+		},
+		{
+			"id": "facility-t11",
+			"names": {
+				"zh-Hans": "训练擂台",
+				"ja": "練習リング",
+				"en": "Ring",
+				"zh-Hant": "練習用擂台"
+			},
+			"category": "选手",
+			"description": {
+				"zh-Hans": "2人使用。可提升选手的能力"
+			},
+			"stats": {
+				"cost": 500,
+				"upkeep": 0,
+				"need": "初始开放"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wrestling/05",
+			"sourceVersion": "Android v1.3.4 tenantData.txt ID 11，Wrestling_sc.csv #02711",
+			"note": "建造费为游戏数据表中的数值，日文攻略记为0G。"
+		},
+		{
+			"id": "facility-t12",
+			"names": {
+				"zh-Hans": "自动售货机",
+				"ja": "自販機",
+				"en": "Vending Machine",
+				"zh-Hant": "自動販賣機"
+			},
+			"category": "设备",
+			"description": {
+				"zh-Hans": "销售美味的饮料，全年无休"
+			},
+			"stats": {
+				"cost": 500,
+				"upkeep": 50,
+				"need": "初始开放"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wrestling/05",
+			"sourceVersion": "Android v1.3.4 tenantData.txt ID 12，Wrestling_sc.csv #02713"
+		},
+		{
+			"id": "facility-t13",
+			"names": {
+				"zh-Hans": "扭蛋机",
+				"ja": "カプセル機",
+				"en": "Toy Capsule Machines",
+				"zh-Hant": "扭蛋機"
+			},
+			"category": "设备",
+			"description": {
+				"zh-Hans": "很期待会转出什么东西"
+			},
+			"stats": {
+				"cost": 600,
+				"upkeep": 50,
+				"need": "商店购买"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wrestling/05",
+			"sourceVersion": "Android v1.3.4 tenantData.txt ID 13，Wrestling_sc.csv #02715"
+		},
+		{
+			"id": "facility-t14",
+			"names": {
+				"zh-Hans": "冰淇淋自动售货机",
+				"ja": "アイス自販機",
+				"en": "Ice Cream Machine",
+				"zh-Hant": "冰品自動販賣機"
+			},
+			"category": "设备",
+			"description": {
+				"zh-Hans": "销售大家最喜欢的冰淇淋"
+			},
+			"stats": {
+				"cost": 700,
+				"upkeep": 50,
+				"need": "第1年7月第1周"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wrestling/05",
+			"sourceVersion": "Android v1.3.4 tenantData.txt ID 14，Wrestling_sc.csv #02717"
+		},
+		{
+			"id": "facility-t15",
+			"names": {
+				"zh-Hans": "零食自动售货机",
+				"ja": "お菓子自販機",
+				"en": "Snack Machine",
+				"zh-Hant": "零食自動販賣機"
+			},
+			"category": "设备",
+			"description": {
+				"zh-Hans": "销售零食。注意不要贪嘴哦"
+			},
+			"stats": {
+				"cost": 800,
+				"upkeep": 50,
+				"need": "怪物聚落友好度2级"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wrestling/05",
+			"sourceVersion": "Android v1.3.4 tenantData.txt ID 15，Wrestling_sc.csv #02719"
+		},
+		{
+			"id": "facility-t16",
+			"names": {
+				"zh-Hans": "跑步机",
+				"ja": "ルームランナー",
+				"en": "Treadmill",
+				"zh-Hant": "跑步機"
+			},
+			"category": "选手",
+			"description": {
+				"zh-Hans": "可以随心所欲地跑步"
+			},
+			"stats": {
+				"cost": 1000,
+				"upkeep": 50,
+				"need": "初始开放",
+				"drops": "鞋子"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wrestling/05",
+			"sourceVersion": "Android v1.3.4 tenantData.txt ID 16，Wrestling_sc.csv #02721；A66 tenantData#16→item#87"
+		},
+		{
+			"id": "facility-t17",
+			"names": {
+				"zh-Hans": "卧推架",
+				"ja": "ベンチプレス",
+				"en": "Bench Press",
+				"zh-Hant": "臥推架"
+			},
+			"category": "选手",
+			"description": {
+				"zh-Hans": "最适合用于锻炼上半身"
+			},
+			"stats": {
+				"cost": 1100,
+				"upkeep": 50,
+				"need": "第1年4月第2周",
+				"drops": "杠铃"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wrestling/05",
+			"sourceVersion": "Android v1.3.4 tenantData.txt ID 17，Wrestling_sc.csv #02723；A66 tenantData#17→item#85"
+		},
+		{
+			"id": "facility-t18",
+			"names": {
+				"zh-Hans": "沙袋",
+				"ja": "サンドバック",
+				"en": "Heavy Bag",
+				"zh-Hant": "沙包"
+			},
+			"category": "选手",
+			"description": {
+				"zh-Hans": "通过拳打脚踢抒发压力"
+			},
+			"stats": {
+				"cost": 1300,
+				"upkeep": 50,
+				"need": "新秀摔跤赛友好度2级",
+				"drops": "拳击手套"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wrestling/05",
+			"sourceVersion": "Android v1.3.4 tenantData.txt ID 18，Wrestling_sc.csv #02725；A66 tenantData#18→item#119"
+		},
+		{
+			"id": "facility-t19",
+			"names": {
+				"zh-Hans": "哑铃",
+				"ja": "ダンベル",
+				"en": "Dumbbells",
+				"zh-Hant": "啞鈴"
+			},
+			"category": "选手",
+			"description": {
+				"zh-Hans": "用适宜的重量锻炼肌肉"
+			},
+			"stats": {
+				"cost": 1300,
+				"upkeep": 50,
+				"need": "强者摔跤友好度4级",
+				"drops": "哑铃"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wrestling/05",
+			"sourceVersion": "Android v1.3.4 tenantData.txt ID 19，Wrestling_sc.csv #02727；A66 tenantData#19→item#84"
+		},
+		{
+			"id": "facility-t20",
+			"names": {
+				"zh-Hans": "倒蹬机",
+				"ja": "レッグプレスマシン",
+				"en": "Leg Press Machine",
+				"zh-Hant": "腿推機"
+			},
+			"category": "选手",
+			"description": {
+				"zh-Hans": "最适合用于锻炼下半身"
+			},
+			"stats": {
+				"cost": 1300,
+				"upkeep": 50,
+				"need": "酷飒扶桑友好度7级",
+				"drops": "铁屐"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wrestling/05",
+			"sourceVersion": "Android v1.3.4 tenantData.txt ID 20，Wrestling_sc.csv #02729；A66 tenantData#20→item#88"
+		},
+		{
+			"id": "facility-t21",
+			"names": {
+				"zh-Hans": "骑马机",
+				"ja": "ロデオマシン",
+				"en": "Mechanical Bull",
+				"zh-Hant": "騎馬機"
+			},
+			"category": "选手",
+			"description": {
+				"zh-Hans": "比狂暴的公牛更安全"
+			},
+			"stats": {
+				"cost": 1300,
+				"upkeep": 50,
+				"need": "怪物聚落友好度10级",
+				"drops": "不良少年心得"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wrestling/05",
+			"sourceVersion": "Android v1.3.4 tenantData.txt ID 21，Wrestling_sc.csv #02731；A66 tenantData#21→item#126"
+		},
+		{
+			"id": "facility-t22",
+			"names": {
+				"zh-Hans": "引体向上器",
+				"ja": "懸垂マシン",
+				"en": "Pull-Up Bar",
+				"zh-Hant": "引體向上機"
+			},
+			"category": "选手",
+			"description": {
+				"zh-Hans": "在澡堂也能看到它"
+			},
+			"stats": {
+				"cost": 1300,
+				"upkeep": 50,
+				"need": "摔跤宇宙友好度4级",
+				"drops": "杠铃"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wrestling/05",
+			"sourceVersion": "Android v1.3.4 tenantData.txt ID 22，Wrestling_sc.csv #02733；A66 tenantData#22→item#85"
+		},
+		{
+			"id": "facility-t23",
+			"names": {
+				"zh-Hans": "折叠动感单车",
+				"ja": "エアロバイク",
+				"en": "Exercise Bike",
+				"zh-Hant": "飛輪車"
+			},
+			"category": "选手",
+			"description": {
+				"zh-Hans": "有节奏地蹬车很有趣"
+			},
+			"stats": {
+				"cost": 1100,
+				"upkeep": 50,
+				"need": "团体等级达到1星",
+				"drops": "墨镜"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wrestling/05",
+			"sourceVersion": "Android v1.3.4 tenantData.txt ID 23，Wrestling_sc.csv #02735；A66 tenantData#23→item#91"
+		},
+		{
+			"id": "facility-t24",
+			"names": {
+				"zh-Hans": "蹦床",
+				"ja": "トランポリン",
+				"en": "Trampoline",
+				"zh-Hant": "彈簧床"
+			},
+			"category": "选手",
+			"description": {
+				"zh-Hans": "弹来弹去真好玩。意料之外的有趣运动"
+			},
+			"stats": {
+				"cost": 1100,
+				"upkeep": 50,
+				"need": "团体等级达到2星",
+				"exp": "体操 +1",
+				"drops": "空中技巧攻略书"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wrestling/05",
+			"sourceVersion": "Android v1.3.4 tenantData.txt ID 24，Wrestling_sc.csv #02737；A66 skillData.txt ID 56，Wrestling_sc.csv #02208；A66 tenantData#24→item#96"
+		},
+		{
+			"id": "facility-t25",
+			"names": {
+				"zh-Hans": "健身球",
+				"ja": "バランスボール",
+				"en": "Exercise Ball",
+				"zh-Hant": "平衡球"
+			},
+			"category": "选手",
+			"description": {
+				"zh-Hans": "一旦习惯了就会很稳定"
+			},
+			"stats": {
+				"cost": 1100,
+				"upkeep": 50,
+				"need": "团体等级达到1星",
+				"drops": "坐垫"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wrestling/05",
+			"sourceVersion": "Android v1.3.4 tenantData.txt ID 25，Wrestling_sc.csv #02739；A66 tenantData#25→item#135"
+		},
+		{
+			"id": "facility-t26",
+			"names": {
+				"zh-Hans": "体操垫",
+				"ja": "体操マット",
+				"en": "Gymnastics Mat",
+				"zh-Hant": "體操墊"
+			},
+			"category": "选手",
+			"description": {
+				"zh-Hans": "还可用于柔韧的垫上运动"
+			},
+			"stats": {
+				"cost": 1300,
+				"upkeep": 50,
+				"need": "团体等级达到2星",
+				"exp": "柔韧 +1",
+				"drops": "袜子"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wrestling/05",
+			"sourceVersion": "Android v1.3.4 tenantData.txt ID 26，Wrestling_sc.csv #02741；A66 skillData.txt ID 58，Wrestling_sc.csv #02208；A66 tenantData#26→item#86"
+		},
+		{
+			"id": "facility-t27",
+			"names": {
+				"zh-Hans": "击球笼",
+				"ja": "バッティング場",
+				"en": "Batting Cage",
+				"zh-Hant": "打擊場"
+			},
+			"category": "选手",
+			"description": {
+				"zh-Hans": "全力挥舞击球"
+			},
+			"stats": {
+				"cost": 1300,
+				"upkeep": 50,
+				"need": "怪物聚落友好度4级",
+				"drops": "木制球棍"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wrestling/05",
+			"sourceVersion": "Android v1.3.4 tenantData.txt ID 27，Wrestling_sc.csv #02743；A66 tenantData#27→item#138"
+		},
+		{
+			"id": "facility-t28",
+			"names": {
+				"zh-Hans": "相扑场地",
+				"zh-Hant": "土俵",
+				"ja": "土俵",
+				"en": "Sumo Ring"
+			},
+			"category": "选手",
+			"description": {
+				"zh-Hans": "感觉很神圣"
+			},
+			"stats": {
+				"cost": 1400,
+				"upkeep": 50,
+				"need": "摔跤宇宙友好度10级",
+				"exp": "相扑 +1",
+				"drops": "相扑火锅",
+				"event": "相扑教室"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wrestling/05",
+			"sourceVersion": "Android v1.3.4 tenantData.txt ID 28，Wrestling_sc.csv #02745；A66 skillData.txt ID 6，Wrestling_sc.csv #02208；A66 tenantData#28→item#19；clubActivityData#18"
+		},
+		{
+			"id": "facility-t29",
+			"names": {
+				"zh-Hans": "跳绳架",
+				"ja": "なわとび",
+				"en": "Jump Rope",
+				"zh-Hant": "跳繩"
+			},
+			"category": "选手",
+			"description": {
+				"zh-Hans": "可进行有氧运动"
+			},
+			"stats": {
+				"cost": 1100,
+				"upkeep": 50,
+				"need": "女王小队友好度7级",
+				"drops": "鞋子"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wrestling/05",
+			"sourceVersion": "Android v1.3.4 tenantData.txt ID 29，Wrestling_sc.csv #02747；A66 tenantData#29→item#87"
+		},
+		{
+			"id": "facility-t30",
+			"names": {
+				"zh-Hans": "泳池",
+				"zh-Hant": "泳池",
+				"ja": "プール",
+				"en": "Pool"
+			},
+			"category": "选手",
+			"description": {
+				"zh-Hans": "在温水泳池中漫步"
+			},
+			"stats": {
+				"cost": 1500,
+				"upkeep": 50,
+				"need": "开罗的世界友好度7级",
+				"exp": "海洋 +1",
+				"drops": "章鱼",
+				"event": "海水浴（仅夏季）"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wrestling/05",
+			"sourceVersion": "Android v1.3.4 tenantData.txt ID 30，Wrestling_sc.csv #02749；A66 skillData.txt ID 52，Wrestling_sc.csv #02208；A66 tenantData#30→item#102；clubActivityData#6"
+		},
+		{
+			"id": "facility-t31",
+			"names": {
+				"zh-Hans": "书架",
+				"ja": "本棚",
+				"en": "Bookshelf",
+				"zh-Hant": "書架"
+			},
+			"category": "选手",
+			"description": {
+				"zh-Hans": "可以轻松地看书"
+			},
+			"stats": {
+				"cost": 600,
+				"upkeep": 20,
+				"need": "初始开放",
+				"exp": "读书 +1、漫画 +1",
+				"drops": "打击攻略书、摔投攻略书、关节技攻略书"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wrestling/05",
+			"sourceVersion": "Android v1.3.4 tenantData.txt ID 31，Wrestling_sc.csv #02751；A66 skillData.txt ID 53、45，Wrestling_sc.csv #02208；A66 tenantData#31→item#93,94,95"
+		},
+		{
+			"id": "facility-t32",
+			"names": {
+				"zh-Hans": "图书室",
+				"ja": "図書室",
+				"en": "Reading Room",
+				"zh-Hant": "圖書室"
+			},
+			"category": "选手",
+			"description": {
+				"zh-Hans": "一个可以认真读书的房间"
+			},
+			"stats": {
+				"cost": 1100,
+				"upkeep": 50,
+				"need": "蒙面之王友好度2级",
+				"exp": "读书 +1",
+				"drops": "空中技巧攻略书、柔术攻略书、漫画书",
+				"event": "读书周"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wrestling/05",
+			"sourceVersion": "Android v1.3.4 tenantData.txt ID 32，Wrestling_sc.csv #02753；A66 skillData.txt ID 53，Wrestling_sc.csv #02208；A66 tenantData#32→item#96,125,130；clubActivityData#26"
+		},
+		{
+			"id": "facility-t33",
+			"names": {
+				"zh-Hans": "猫房间",
+				"ja": "ネコ部屋",
+				"en": "Cat Space",
+				"zh-Hant": "貓咪房"
+			},
+			"category": "选手",
+			"description": {
+				"zh-Hans": "可以和猫猫玩耍的房间"
+			},
+			"stats": {
+				"cost": 1000,
+				"upkeep": 50,
+				"need": "女王小队友好度10级",
+				"exp": "动物 +1",
+				"drops": "逗猫棒",
+				"event": "去猫咪咖啡馆"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wrestling/05",
+			"sourceVersion": "Android v1.3.4 tenantData.txt ID 33，Wrestling_sc.csv #02755；A66 skillData.txt ID 30，Wrestling_sc.csv #02208；A66 tenantData#33→item#128；clubActivityData#25"
+		},
+		{
+			"id": "facility-t34",
+			"names": {
+				"zh-Hans": "练歌房",
+				"ja": "カラオケルーム",
+				"en": "Karaoke Room",
+				"zh-Hant": "卡拉OK室"
+			},
+			"category": "选手",
+			"description": {
+				"zh-Hans": "可以尽情地唱歌"
+			},
+			"stats": {
+				"cost": 1000,
+				"upkeep": 50,
+				"need": "新秀摔跤赛友好度4级",
+				"exp": "歌 +1",
+				"drops": "麦克风",
+				"event": "唱歌大会"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wrestling/05",
+			"sourceVersion": "Android v1.3.4 tenantData.txt ID 34，Wrestling_sc.csv #02757；A66 skillData.txt ID 7，Wrestling_sc.csv #02208；A66 tenantData#34→item#98；clubActivityData#24"
+		},
+		{
+			"id": "facility-t35",
+			"names": {
+				"zh-Hans": "游戏房",
+				"ja": "ゲーム部屋",
+				"en": "Gaming Room",
+				"zh-Hant": "遊戲間"
+			},
+			"category": "选手",
+			"description": {
+				"zh-Hans": "可以玩电子游戏"
+			},
+			"stats": {
+				"cost": 800,
+				"upkeep": 50,
+				"need": "新秀摔跤赛友好度10级",
+				"exp": "游戏 +1",
+				"drops": "游戏手柄、游戏机"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wrestling/05",
+			"sourceVersion": "Android v1.3.4 tenantData.txt ID 35，Wrestling_sc.csv #02759；A66 skillData.txt ID 9，Wrestling_sc.csv #02208；A66 tenantData#35→item#116,117"
+		},
+		{
+			"id": "facility-t36",
+			"names": {
+				"zh-Hans": "游戏角",
+				"ja": "ゲームコーナー",
+				"en": "Arcade",
+				"zh-Hant": "遊戲區"
+			},
+			"category": "选手",
+			"description": {
+				"zh-Hans": "可以玩街机游戏"
+			},
+			"stats": {
+				"cost": 1100,
+				"upkeep": 50,
+				"need": "酷飒扶桑友好度4级",
+				"exp": "游戏 +1",
+				"drops": "游戏手柄、游戏机",
+				"event": "游戏大会"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wrestling/05",
+			"sourceVersion": "Android v1.3.4 tenantData.txt ID 36，Wrestling_sc.csv #02761；A66 skillData.txt ID 9，Wrestling_sc.csv #02208；A66 tenantData#36→item#116,117；clubActivityData#23"
+		},
+		{
+			"id": "facility-t37",
+			"names": {
+				"zh-Hans": "电影室",
+				"ja": "シアタールーム",
+				"en": "Home Theater",
+				"zh-Hant": "影音間"
+			},
+			"category": "选手",
+			"description": {
+				"zh-Hans": "可以鉴赏电影的房间"
+			},
+			"stats": {
+				"cost": 1300,
+				"upkeep": 50,
+				"need": "摔跤宇宙友好度7级",
+				"exp": "动画 +1",
+				"drops": "不良少年心得、间谍知识、动画光盘",
+				"event": "共同进行电影鉴赏"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wrestling/05",
+			"sourceVersion": "Android v1.3.4 tenantData.txt ID 37，Wrestling_sc.csv #02763；A66 skillData.txt ID 44，Wrestling_sc.csv #02208；A66 tenantData#37→item#126,127,129；clubActivityData#31"
+		},
+		{
+			"id": "facility-t38",
+			"names": {
+				"zh-Hans": "蛋白补充区",
+				"ja": "プロテインバー",
+				"en": "Protein Bar",
+				"zh-Hant": "蛋白Bar"
+			},
+			"category": "选手",
+			"description": {
+				"zh-Hans": "可以补充蛋白质的小零食。"
+			},
+			"stats": {
+				"cost": 1500,
+				"upkeep": 50,
+				"need": "开罗的世界友好度10级",
+				"exp": "肌肉 +1",
+				"drops": "蛋白果汁",
+				"event": "健身大会"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wrestling/05",
+			"sourceVersion": "Android v1.3.4 tenantData.txt ID 38，Wrestling_sc.csv #02765；A66 skillData.txt ID 8，Wrestling_sc.csv #02208；A66 tenantData#38→item#118；clubActivityData#32"
+		},
+		{
+			"id": "facility-t39",
+			"names": {
+				"zh-Hans": "圆凳",
+				"ja": "丸イス",
+				"en": "Stool",
+				"zh-Hant": "圓凳"
+			},
+			"category": "选手",
+			"description": {
+				"zh-Hans": "圆形的管椅。可回复体力"
+			},
+			"stats": {
+				"cost": 600,
+				"upkeep": 20,
+				"need": "团体人气350",
+				"drops": "坐垫"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wrestling/05",
+			"sourceVersion": "Android v1.3.4 tenantData.txt ID 39，Wrestling_sc.csv #02767；A66 tenantData#39→item#135"
+		},
+		{
+			"id": "facility-t40",
+			"names": {
+				"zh-Hans": "长椅",
+				"ja": "ベンチ",
+				"en": "Bench",
+				"zh-Hant": "長椅"
+			},
+			"category": "选手",
+			"description": {
+				"zh-Hans": "长长的椅子。坐下后可回复体力"
+			},
+			"stats": {
+				"cost": 800,
+				"upkeep": 20,
+				"need": "初始开放",
+				"drops": "王牌"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wrestling/05",
+			"sourceVersion": "Android v1.3.4 tenantData.txt ID 40，Wrestling_sc.csv #02769；A66 tenantData#40→item#121"
+		},
+		{
+			"id": "facility-t41",
+			"names": {
+				"zh-Hans": "沙发",
+				"ja": "ソファ",
+				"en": "Sofa",
+				"zh-Hant": "沙發"
+			},
+			"category": "选手",
+			"description": {
+				"zh-Hans": "可提供舒适体验的真皮沙发。可回复体力"
+			},
+			"stats": {
+				"cost": 1100,
+				"upkeep": 20,
+				"need": "团体人气1950",
+				"drops": "香氛"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wrestling/05",
+			"sourceVersion": "Android v1.3.4 tenantData.txt ID 41，Wrestling_sc.csv #02771；A66 tenantData#41→item#105"
+		},
+		{
+			"id": "facility-t42",
+			"names": {
+				"zh-Hans": "饮水处",
+				"ja": "水飲み場",
+				"en": "Water Station",
+				"zh-Hant": "飲水台"
+			},
+			"category": "选手",
+			"description": {
+				"zh-Hans": "还可以洗手。使用后可回复体力"
+			},
+			"stats": {
+				"cost": 600,
+				"upkeep": 20,
+				"need": "团体人气200",
+				"drops": "水"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wrestling/05",
+			"sourceVersion": "Android v1.3.4 tenantData.txt ID 42，Wrestling_sc.csv #02773；A66 tenantData#42→item#67"
+		},
+		{
+			"id": "facility-t43",
+			"names": {
+				"zh-Hans": "饮水机",
+				"ja": "ウォーターサーバー",
+				"en": "Water Cooler",
+				"zh-Hant": "飲水機"
+			},
+			"category": "选手",
+			"description": {
+				"zh-Hans": "矿泉水随便喝。可回复体力"
+			},
+			"stats": {
+				"cost": 1000,
+				"upkeep": 20,
+				"need": "团体人气1450",
+				"drops": "水"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wrestling/05",
+			"sourceVersion": "Android v1.3.4 tenantData.txt ID 43，Wrestling_sc.csv #02775；A66 tenantData#43→item#67"
+		},
+		{
+			"id": "facility-t44",
+			"names": {
+				"zh-Hans": "卫生间",
+				"ja": "トイレ",
+				"en": "Restroom",
+				"zh-Hant": "廁所"
+			},
+			"category": "选手",
+			"description": {
+				"zh-Hans": "厕所。使用后可回复体力"
+			},
+			"stats": {
+				"cost": 800,
+				"upkeep": 50,
+				"need": "团体人气1650",
+				"drops": "运动饮料"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wrestling/05",
+			"sourceVersion": "Android v1.3.4 tenantData.txt ID 44，Wrestling_sc.csv #02777；A66 tenantData#44→item#78"
+		},
+		{
+			"id": "facility-t45",
+			"names": {
+				"zh-Hans": "淋浴间",
+				"ja": "シャワーユニット",
+				"en": "Shower Unit",
+				"zh-Hant": "淋浴間"
+			},
+			"category": "选手",
+			"description": {
+				"zh-Hans": "可以通过热乎乎的淋浴来回复体力"
+			},
+			"stats": {
+				"cost": 1000,
+				"upkeep": 50,
+				"need": "怪物聚落友好度7级",
+				"drops": "运动饮料"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wrestling/05",
+			"sourceVersion": "Android v1.3.4 tenantData.txt ID 45，Wrestling_sc.csv #02779；A66 tenantData#45→item#78"
+		},
+		{
+			"id": "facility-t46",
+			"names": {
+				"zh-Hans": "睡眠胶囊",
+				"ja": "睡眠カプセル",
+				"en": "Sleep Capsule",
+				"zh-Hant": "睡眠艙"
+			},
+			"category": "选手",
+			"description": {
+				"zh-Hans": "高科技的睡眠装置。使用后可回复体力"
+			},
+			"stats": {
+				"cost": 1000,
+				"upkeep": 50,
+				"need": "强者摔跤友好度7级",
+				"exp": "治疗 +1",
+				"drops": "创可贴"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wrestling/05",
+			"sourceVersion": "Android v1.3.4 tenantData.txt ID 46，Wrestling_sc.csv #02781；A66 skillData.txt ID 15，Wrestling_sc.csv #02208；A66 tenantData#46→item#115"
+		},
+		{
+			"id": "facility-t47",
+			"names": {
+				"zh-Hans": "按摩椅",
+				"zh-Hant": "按摩椅",
+				"ja": "マッサージチェア",
+				"en": "Massage Chair"
+			},
+			"category": "选手",
+			"description": {
+				"zh-Hans": "震动力度很大。可回复体力"
+			},
+			"stats": {
+				"cost": 1100,
+				"upkeep": 50,
+				"need": "团体等级达到2星",
+				"exp": "治疗 +1",
+				"drops": "哑铃"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wrestling/05",
+			"sourceVersion": "Android v1.3.4 tenantData.txt ID 47，Wrestling_sc.csv #02783；A66 skillData.txt ID 15，Wrestling_sc.csv #02208；A66 tenantData#47→item#84"
+		},
+		{
+			"id": "facility-t48",
+			"names": {
+				"zh-Hans": "医务室",
+				"ja": "医務室",
+				"en": "Medical Room",
+				"zh-Hant": "醫務室"
+			},
+			"category": "选手",
+			"description": {
+				"zh-Hans": "可以在里面的床上小憩一下。可回复体力"
+			},
+			"stats": {
+				"cost": 1300,
+				"upkeep": 50,
+				"need": "酷飒扶桑友好度2级",
+				"exp": "治疗 +1",
+				"drops": "创可贴"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wrestling/05",
+			"sourceVersion": "Android v1.3.4 tenantData.txt ID 48，Wrestling_sc.csv #02785；A66 skillData.txt ID 15，Wrestling_sc.csv #02208；A66 tenantData#48→item#115"
+		},
+		{
+			"id": "facility-t49",
+			"names": {
+				"zh-Hans": "吊床",
+				"zh-Hant": "吊床",
+				"ja": "ハンモック",
+				"en": "Hammock"
+			},
+			"category": "选手",
+			"description": {
+				"zh-Hans": "可以舒适入睡的吊床。可回复体力"
+			},
+			"stats": {
+				"cost": 1300,
+				"upkeep": 50,
+				"need": "团体等级达到3星",
+				"exp": "治疗 +1",
+				"drops": "猩猩手办"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wrestling/05",
+			"sourceVersion": "Android v1.3.4 tenantData.txt ID 49，Wrestling_sc.csv #02787；A66 skillData.txt ID 15，Wrestling_sc.csv #02208；A66 tenantData#49→item#120"
+		},
+		{
+			"id": "facility-t50",
+			"names": {
+				"zh-Hans": "温泉",
+				"ja": "温泉",
+				"en": "Hot Springs",
+				"zh-Hant": "溫泉"
+			},
+			"category": "选手",
+			"description": {
+				"zh-Hans": "在天然温泉中感受极乐氛围。可回复体力"
+			},
+			"stats": {
+				"cost": 1500,
+				"upkeep": 50,
+				"need": "开罗的世界友好度4级",
+				"exp": "治疗 +1、温泉 +1",
+				"drops": "牡丹饼",
+				"event": "温泉旅行"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wrestling/05",
+			"sourceVersion": "Android v1.3.4 tenantData.txt ID 50，Wrestling_sc.csv #02789；A66 skillData.txt ID 15、31，Wrestling_sc.csv #02208；A66 tenantData#50→item#58；clubActivityData#16"
+		},
+		{
+			"id": "facility-t51",
+			"names": {
+				"zh-Hans": "立镜",
+				"ja": "立ち鏡",
+				"en": "Standing Mirror",
+				"zh-Hant": "全身鏡"
+			},
+			"category": "选手",
+			"description": {
+				"zh-Hans": "姿势练习的最佳选择"
+			},
+			"stats": {
+				"cost": 600,
+				"upkeep": 20,
+				"need": "团体人气1050",
+				"exp": "肌肉 +1",
+				"drops": "手持镜"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wrestling/05",
+			"sourceVersion": "Android v1.3.4 tenantData.txt ID 51，Wrestling_sc.csv #02791；A66 skillData.txt ID 8，Wrestling_sc.csv #02208；A66 tenantData#51→item#111"
+		},
+		{
+			"id": "facility-t52",
+			"names": {
+				"zh-Hans": "垃圾箱",
+				"ja": "ゴミ箱",
+				"en": "Trash Can",
+				"zh-Hant": "垃圾桶"
+			},
+			"category": "选手",
+			"description": {
+				"zh-Hans": "一定要严格做好分类"
+			},
+			"stats": {
+				"cost": 600,
+				"upkeep": 20,
+				"need": "团体人气550",
+				"exp": "清洁 +1",
+				"drops": "稀有金属"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wrestling/05",
+			"sourceVersion": "Android v1.3.4 tenantData.txt ID 52，Wrestling_sc.csv #02793；A66 skillData.txt ID 42，Wrestling_sc.csv #02208；A66 tenantData#52→item#114"
+		},
+		{
+			"id": "facility-t53",
+			"names": {
+				"zh-Hans": "储物柜",
+				"ja": "ロッカー",
+				"en": "Locker",
+				"zh-Hant": "置物櫃"
+			},
+			"category": "选手",
+			"description": {
+				"zh-Hans": "存放着清洁用具等物品"
+			},
+			"stats": {
+				"cost": 700,
+				"upkeep": 20,
+				"need": "团体人气150",
+				"drops": "扫把"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wrestling/05",
+			"sourceVersion": "Android v1.3.4 tenantData.txt ID 53，Wrestling_sc.csv #02795；A66 tenantData#53→item#113"
+		},
+		{
+			"id": "facility-t54",
+			"names": {
+				"zh-Hans": "洗脸台",
+				"ja": "洗面台",
+				"en": "Sink",
+				"zh-Hant": "洗臉台"
+			},
+			"category": "选手",
+			"description": {
+				"zh-Hans": "非常适合用于管理形象"
+			},
+			"stats": {
+				"cost": 1000,
+				"upkeep": 50,
+				"need": "第1年7月第1周",
+				"drops": "香氛"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wrestling/05",
+			"sourceVersion": "Android v1.3.4 tenantData.txt ID 54，Wrestling_sc.csv #02797；A66 tenantData#54→item#105"
+		},
+		{
+			"id": "facility-t55",
+			"names": {
+				"zh-Hans": "洗衣机",
+				"ja": "洗濯機",
+				"en": "Washing Machine",
+				"zh-Hant": "洗衣機"
+			},
+			"category": "选手",
+			"description": {
+				"zh-Hans": "不囤积要洗的衣物是铁则"
+			},
+			"stats": {
+				"cost": 1000,
+				"upkeep": 50,
+				"need": "团体人气950",
+				"drops": "机器人的结构"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wrestling/05",
+			"sourceVersion": "Android v1.3.4 tenantData.txt ID 55，Wrestling_sc.csv #02799；A66 tenantData#55→item#124"
+		},
+		{
+			"id": "facility-t56",
+			"names": {
+				"zh-Hans": "洗碗池",
+				"ja": "流し台",
+				"en": "Kitchen Sink",
+				"zh-Hant": "水槽"
+			},
+			"category": "选手",
+			"description": {
+				"zh-Hans": "具有排水功能的设施"
+			},
+			"stats": {
+				"cost": 800,
+				"upkeep": 50,
+				"need": "团体人气2550",
+				"drops": "香氛"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wrestling/05",
+			"sourceVersion": "Android v1.3.4 tenantData.txt ID 56，Wrestling_sc.csv #02801；A66 tenantData#56→item#105"
+		},
+		{
+			"id": "facility-t57",
+			"names": {
+				"zh-Hans": "风扇",
+				"ja": "扇風機",
+				"en": "Fan",
+				"zh-Hant": "電風扇"
+			},
+			"category": "设备",
+			"description": {
+				"zh-Hans": "春夏秋冬都能保持凉爽"
+			},
+			"stats": {
+				"cost": 700,
+				"upkeep": 50,
+				"need": "团体人气1850"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wrestling/05",
+			"sourceVersion": "Android v1.3.4 tenantData.txt ID 57，Wrestling_sc.csv #02803"
+		},
+		{
+			"id": "facility-t58",
+			"names": {
+				"zh-Hans": "鱼缸",
+				"ja": "水槽",
+				"en": "Aquarium",
+				"zh-Hant": "水族箱"
+			},
+			"category": "选手",
+			"description": {
+				"zh-Hans": "养鱼的水箱"
+			},
+			"stats": {
+				"cost": 1300,
+				"upkeep": 50,
+				"need": "团体等级达到3星",
+				"drops": "章鱼"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wrestling/05",
+			"sourceVersion": "Android v1.3.4 tenantData.txt ID 58，Wrestling_sc.csv #02805；A66 tenantData#58→item#102"
+		},
+		{
+			"id": "facility-t59",
+			"names": {
+				"zh-Hans": "电视",
+				"ja": "テレビ",
+				"en": "TV",
+				"zh-Hant": "電視"
+			},
+			"category": "选手",
+			"description": {
+				"zh-Hans": "观看摔跤直播的不二之选"
+			},
+			"stats": {
+				"cost": 1500,
+				"upkeep": 50,
+				"need": "摔跤宇宙友好度2级",
+				"exp": "动画 +1",
+				"drops": "机器人的结构"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wrestling/05",
+			"sourceVersion": "Android v1.3.4 tenantData.txt ID 59，Wrestling_sc.csv #02807；A66 skillData.txt ID 44，Wrestling_sc.csv #02208；A66 tenantData#59→item#124"
+		},
+		{
+			"id": "facility-t60",
+			"names": {
+				"zh-Hans": "摔跤手手办",
+				"ja": "レスラー人形",
+				"en": "Action Figure",
+				"zh-Hant": "摔角手雕像"
+			},
+			"category": "选手",
+			"description": {
+				"zh-Hans": "体格巨大的摔跤手手办"
+			},
+			"stats": {
+				"cost": 1300,
+				"upkeep": 50,
+				"need": "团体等级达到3星",
+				"exp": "好人 +1、肌肉 +1、超人 +1、明星 +1",
+				"drops": "正义的教科书"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wrestling/05",
+			"sourceVersion": "Android v1.3.4 tenantData.txt ID 60，Wrestling_sc.csv #02809；A66 skillData.txt ID 0、8、21、35，Wrestling_sc.csv #02208；A66 tenantData#60→item#112"
+		},
+		{
+			"id": "facility-t61",
+			"names": {
+				"zh-Hans": "猩猩手办",
+				"ja": "ゴリラ像",
+				"en": "Gorilla Statue",
+				"zh-Hant": "大猩猩雕像"
+			},
+			"category": "选手",
+			"description": {
+				"zh-Hans": "充满宽容度的猩猩手办"
+			},
+			"stats": {
+				"cost": 1600,
+				"upkeep": 50,
+				"need": "蒙面之王友好度10级",
+				"exp": "肌肉 +1、动物 +1、怪物 +1",
+				"drops": "猩猩手办"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wrestling/05",
+			"sourceVersion": "Android v1.3.4 tenantData.txt ID 61，Wrestling_sc.csv #02811；A66 skillData.txt ID 8、30、11，Wrestling_sc.csv #02208；A66 tenantData#61→item#120"
+		},
+		{
+			"id": "facility-t62",
+			"names": {
+				"zh-Hans": "黄金摔跤手手办",
+				"ja": "金のレスラー人形",
+				"en": "Golden Action Figure",
+				"zh-Hant": "金色的摔角手雕像"
+			},
+			"category": "选手",
+			"description": {
+				"zh-Hans": "人人艳羡的黄金手办。太好了"
+			},
+			"stats": {
+				"cost": 1800,
+				"upkeep": 50,
+				"need": "团体等级达到5星",
+				"exp": "好人 +1、肌肉 +1、中产女性 +1、超人 +1、明星 +1",
+				"drops": "正义的教科书"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wrestling/05",
+			"sourceVersion": "Android v1.3.4 tenantData.txt ID 62，Wrestling_sc.csv #02813；A66 skillData.txt ID 0、8、49、21、35，Wrestling_sc.csv #02208；A66 tenantData#62→item#112"
+		},
+		{
+			"id": "facility-t63",
+			"names": {
+				"zh-Hans": "观叶植物",
+				"ja": "観葉植物",
+				"en": "Houseplant",
+				"zh-Hant": "觀葉植物"
+			},
+			"category": "设备",
+			"description": {
+				"zh-Hans": "普通的植物。放置后可提升周围环境"
+			},
+			"stats": {
+				"cost": 300,
+				"upkeep": 20,
+				"need": "初始开放"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wrestling/05",
+			"sourceVersion": "Android v1.3.4 tenantData.txt ID 63，Wrestling_sc.csv #02815"
+		},
+		{
+			"id": "facility-t64",
+			"names": {
+				"zh-Hans": "大琴叶榕",
+				"ja": "カシワバゴム",
+				"en": "Banjo Fig",
+				"zh-Hant": "琴葉榕"
+			},
+			"category": "设备",
+			"description": {
+				"zh-Hans": "橡木的一种。可提升周围环境"
+			},
+			"stats": {
+				"cost": 400,
+				"upkeep": 50,
+				"need": "团体人气650"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wrestling/05",
+			"sourceVersion": "Android v1.3.4 tenantData.txt ID 64，Wrestling_sc.csv #02817"
+		},
+		{
+			"id": "facility-t65",
+			"names": {
+				"zh-Hans": "垂叶榕",
+				"ja": "ベンジャミン",
+				"en": "Ficus",
+				"zh-Hant": "垂榕"
+			},
+			"category": "设备",
+			"description": {
+				"zh-Hans": "其特征是小小的叶子。可提升周围环境"
+			},
+			"stats": {
+				"cost": 500,
+				"upkeep": 50,
+				"need": "团体人气1350"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wrestling/05",
+			"sourceVersion": "Android v1.3.4 tenantData.txt ID 65，Wrestling_sc.csv #02819"
+		},
+		{
+			"id": "facility-t66",
+			"names": {
+				"zh-Hans": "仙人掌",
+				"zh-Hant": "仙人掌",
+				"ja": "サボテン",
+				"en": "Cactus"
+			},
+			"category": "设备",
+			"description": {
+				"zh-Hans": "很多刺的多肉植物。可提升周围环境"
+			},
+			"stats": {
+				"cost": 500,
+				"upkeep": 50,
+				"need": "团体等级达到3星"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wrestling/05",
+			"sourceVersion": "Android v1.3.4 tenantData.txt ID 66，Wrestling_sc.csv #02821"
+		},
+		{
+			"id": "facility-t67",
+			"names": {
+				"zh-Hans": "竹",
+				"ja": "竹",
+				"en": "Bamboo Screen",
+				"zh-Hant": "竹子"
+			},
+			"category": "设备",
+			"description": {
+				"zh-Hans": "竹子的屏风。可提升周围环境"
+			},
+			"stats": {
+				"cost": 500,
+				"upkeep": 50,
+				"need": "团体人气2150"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wrestling/05",
+			"sourceVersion": "Android v1.3.4 tenantData.txt ID 67，Wrestling_sc.csv #02823"
+		},
+		{
+			"id": "facility-t68",
+			"names": {
+				"zh-Hans": "花瓶",
+				"zh-Hant": "花瓶",
+				"ja": "花瓶",
+				"en": "Flower Vase"
+			},
+			"category": "设备",
+			"description": {
+				"zh-Hans": "大朵的花可提升周围环境"
+			},
+			"stats": {
+				"cost": 500,
+				"upkeep": 50,
+				"need": "新秀摔跤赛友好度7级"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wrestling/05",
+			"sourceVersion": "Android v1.3.4 tenantData.txt ID 68，Wrestling_sc.csv #02825"
+		},
+		{
+			"id": "facility-t69",
+			"names": {
+				"zh-Hans": "屏风",
+				"ja": "パーテーション",
+				"en": "Partition",
+				"zh-Hant": "隔板"
+			},
+			"category": "设备",
+			"description": {
+				"zh-Hans": "用于分隔空间。可提升周围环境"
+			},
+			"stats": {
+				"cost": 500,
+				"upkeep": 50,
+				"need": "团体人气2850"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wrestling/05",
+			"sourceVersion": "Android v1.3.4 tenantData.txt ID 69，Wrestling_sc.csv #02827"
+		},
+		{
+			"id": "facility-t70",
+			"names": {
+				"zh-Hans": "柱子",
+				"zh-Hant": "柱子",
+				"ja": "柱",
+				"en": "Pillar"
+			},
+			"category": "设备",
+			"description": {
+				"zh-Hans": "直直的柱子。可提升周围环境"
+			},
+			"stats": {
+				"cost": 400,
+				"upkeep": 20,
+				"need": "初始开放"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wrestling/05",
+			"sourceVersion": "Android v1.3.4 tenantData.txt ID 70，Wrestling_sc.csv #02829"
+		},
+		{
+			"id": "facility-t71",
+			"names": {
+				"zh-Hans": "矮桌",
+				"zh-Hant": "矮桌",
+				"ja": "ローテーブル",
+				"en": "Low Table"
+			},
+			"category": "设备",
+			"description": {
+				"zh-Hans": "低矮的桌子。可提升周围环境"
+			},
+			"stats": {
+				"cost": 600,
+				"upkeep": 50,
+				"need": "团体人气2750"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wrestling/05",
+			"sourceVersion": "Android v1.3.4 tenantData.txt ID 71，Wrestling_sc.csv #02831"
+		},
+		{
+			"id": "facility-t72",
+			"names": {
+				"zh-Hans": "空气净化器",
+				"ja": "空気清浄機",
+				"en": "Air Purifier",
+				"zh-Hant": "空氣清淨機"
+			},
+			"category": "设备",
+			"description": {
+				"zh-Hans": "通过清洁空气提升周围环境"
+			},
+			"stats": {
+				"cost": 700,
+				"upkeep": 50,
+				"need": "蒙面之王友好度7级",
+				"drops": "机器人的结构"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wrestling/05",
+			"sourceVersion": "Android v1.3.4 tenantData.txt ID 72，Wrestling_sc.csv #02833；A66 tenantData#72→item#124"
+		},
+		{
+			"id": "facility-t73",
+			"names": {
+				"zh-Hans": "火炉",
+				"ja": "ストーブ",
+				"en": "Stove",
+				"zh-Hant": "暖爐"
+			},
+			"category": "设备",
+			"description": {
+				"zh-Hans": "春夏秋冬都很暖和。可提升周围环境"
+			},
+			"stats": {
+				"cost": 700,
+				"upkeep": 50,
+				"need": "开罗的世界友好度2级"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wrestling/05",
+			"sourceVersion": "Android v1.3.4 tenantData.txt ID 73，Wrestling_sc.csv #02835"
+		},
+		{
+			"id": "facility-t74",
+			"names": {
+				"zh-Hans": "喷泉",
+				"ja": "噴水",
+				"en": "Fountain",
+				"zh-Hant": "噴水池"
+			},
+			"category": "设备",
+			"description": {
+				"zh-Hans": "通过负离子提升周围环境"
+			},
+			"stats": {
+				"cost": 800,
+				"upkeep": 50,
+				"need": "蒙面之王友好度4级",
+				"drops": "四叶草"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wrestling/05",
+			"sourceVersion": "Android v1.3.4 tenantData.txt ID 74，Wrestling_sc.csv #02837；A66 tenantData#74→item#157"
+		},
+		{
+			"id": "facility-t75",
+			"names": {
+				"zh-Hans": "电脑",
+				"ja": "パソコン",
+				"en": "Computer",
+				"zh-Hant": "電腦"
+			},
+			"category": "选手",
+			"description": {
+				"zh-Hans": "轻松享受网上冲浪的乐趣"
+			},
+			"stats": {
+				"cost": 1200,
+				"upkeep": 20,
+				"need": "团体等级达到2星",
+				"exp": "机器人 +1",
+				"drops": "麦克风、游戏手柄、机器人的结构"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wrestling/05",
+			"sourceVersion": "Android v1.3.4 tenantData.txt ID 75，Wrestling_sc.csv #02839；A66 skillData.txt ID 19，Wrestling_sc.csv #02208；A66 tenantData#75→item#98,116,124"
+		},
+		{
+			"id": "facility-t76",
+			"names": {
+				"zh-Hans": "DJ台",
+				"zh-Hant": "DJ台",
+				"ja": "DJブーズ",
+				"en": "DJ Booth"
+			},
+			"category": "选手",
+			"description": {
+				"zh-Hans": "音质非常不错"
+			},
+			"stats": {
+				"cost": 1200,
+				"upkeep": 20,
+				"need": "团体等级达到4星",
+				"exp": "歌 +1、网红 +1",
+				"drops": "扩音器"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wrestling/05",
+			"sourceVersion": "Android v1.3.4 tenantData.txt ID 76，Wrestling_sc.csv #02841；A66 skillData.txt ID 7、26，Wrestling_sc.csv #02208；A66 tenantData#76→item#143"
+		},
+		{
+			"id": "facility-t77",
+			"names": {
+				"zh-Hans": "开罗君手办",
+				"ja": "カイロくん像",
+				"en": "Kairobot Statue",
+				"zh-Hant": "開羅君雕像"
+			},
+			"category": "选手",
+			"description": {
+				"zh-Hans": "人人艳羡的黄金手办。太好了！"
+			},
+			"stats": {
+				"cost": 2200,
+				"upkeep": 50,
+				"need": "完成全部收藏",
+				"exp": "明星 +1、名誉 +1、坚定 +1",
+				"drops": "星星碎片"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wrestling/05",
+			"sourceVersion": "Android v1.3.4 tenantData.txt ID 77，Wrestling_sc.csv #02843；A66 skillData.txt ID 35、60、61，Wrestling_sc.csv #02208；A66 tenantData#77→item#132",
+			"note": "建造费为游戏数据表中的数值，日文攻略记为0G。"
+		},
+		{
+			"id": "facility-t78",
+			"names": {
+				"zh-Hans": "绘画",
+				"ja": "絵画",
+				"en": "Painting",
+				"zh-Hant": "繪畫"
+			},
+			"category": "选手",
+			"description": {
+				"zh-Hans": "似乎可锻炼感性思维的绝佳画作"
+			},
+			"stats": {
+				"cost": 900,
+				"upkeep": 20,
+				"need": "团体等级达到2星",
+				"exp": "艺术 +1、创意 +1",
+				"drops": "颜料调色板"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wrestling/05",
+			"sourceVersion": "Android v1.3.4 tenantData.txt ID 78，Wrestling_sc.csv #02845；A66 skillData.txt ID 40、39，Wrestling_sc.csv #02208；A66 tenantData#78→item#99"
+		},
+		{
+			"id": "facility-t79",
+			"names": {
+				"zh-Hans": "收音机",
+				"ja": "ラジオ",
+				"en": "Radio",
+				"zh-Hant": "收音機"
+			},
+			"category": "选手",
+			"description": {
+				"zh-Hans": "可收听直播实况的高级收音机"
+			},
+			"stats": {
+				"cost": 700,
+				"upkeep": 20,
+				"need": "初始开放",
+				"exp": "宣传 +1",
+				"drops": "机器人的结构"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wrestling/05",
+			"sourceVersion": "Android v1.3.4 tenantData.txt ID 79，Wrestling_sc.csv #02847；A66 skillData.txt ID 48，Wrestling_sc.csv #02208；A66 tenantData#79→item#124"
+		},
+		{
+			"id": "facility-t0",
+			"names": {
+				"zh-Hans": "红色地垫",
+				"ja": "赤いマット床",
+				"en": "Red Mat",
+				"zh-Hant": "紅地毯地板"
+			},
+			"category": "设备",
+			"description": {
+				"zh-Hans": "颜色火热的地垫"
+			},
+			"stats": {
+				"cost": 10,
+				"upkeep": 30,
+				"need": "初始开放"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wrestling/05",
+			"sourceVersion": "Android v1.3.4 tenantData.txt ID 0，Wrestling_sc.csv #02690"
+		},
+		{
+			"id": "facility-t1",
+			"names": {
+				"zh-Hans": "白色瓷砖地板",
+				"ja": "白いタイル床",
+				"en": "White Tiles",
+				"zh-Hant": "白磁磚地板"
+			},
+			"category": "设备",
+			"description": {
+				"zh-Hans": "感觉很干净的地板"
+			},
+			"stats": {
+				"cost": 10,
+				"upkeep": 30,
+				"need": "商店购买"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wrestling/05",
+			"sourceVersion": "Android v1.3.4 tenantData.txt ID 1，Wrestling_sc.csv #02692"
+		},
+		{
+			"id": "facility-t2",
+			"names": {
+				"zh-Hans": "混凝土地板",
+				"ja": "コンクリート床",
+				"en": "Concrete",
+				"zh-Hant": "水泥地板"
+			},
+			"category": "设备",
+			"description": {
+				"zh-Hans": "干燥冰冷的地板"
+			},
+			"stats": {
+				"cost": 10,
+				"upkeep": 30,
+				"need": "商店购买"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wrestling/05",
+			"sourceVersion": "Android v1.3.4 tenantData.txt ID 2，Wrestling_sc.csv #02694"
+		},
+		{
+			"id": "facility-t80",
+			"names": {
+				"zh-Hans": "木地板",
+				"ja": "木製床",
+				"en": "Wood Floor",
+				"zh-Hant": "木質地板"
+			},
+			"category": "设备",
+			"description": {
+				"zh-Hans": "温暖的木地板"
+			},
+			"stats": {
+				"cost": 10,
+				"upkeep": 30,
+				"need": "商店购买"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wrestling/05",
+			"sourceVersion": "Android v1.3.4 tenantData.txt ID 80，Wrestling_sc.csv #02849"
+		},
+		{
+			"id": "facility-t81",
+			"names": {
+				"zh-Hans": "黑色瓷砖地板",
+				"ja": "黒いタイル床",
+				"en": "Black Tiles",
+				"zh-Hant": "黑色磁磚地板"
+			},
+			"category": "设备",
+			"description": {
+				"zh-Hans": "高级感满满的黑色地板"
+			},
+			"stats": {
+				"cost": 10,
+				"upkeep": 30,
+				"need": "团体等级达到3星"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wrestling/05",
+			"sourceVersion": "Android v1.3.4 tenantData.txt ID 81，Wrestling_sc.csv #02851"
+		},
+		{
+			"id": "facility-t82",
+			"names": {
+				"zh-Hans": "草坪",
+				"ja": "芝生",
+				"en": "Grass",
+				"zh-Hant": "草皮"
+			},
+			"category": "设备",
+			"description": {
+				"zh-Hans": "软绵绵的草坪地板"
+			},
+			"stats": {
+				"cost": 10,
+				"upkeep": 30,
+				"need": "团体等级达到4星"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wrestling/05",
+			"sourceVersion": "Android v1.3.4 tenantData.txt ID 82，Wrestling_sc.csv #02853"
+		},
+		{
+			"id": "facility-t83",
+			"names": {
+				"zh-Hans": "彩色瓷砖地板",
+				"ja": "カラフルタイル床",
+				"en": "Multicolored Tiles",
+				"zh-Hant": "七彩磁磚地板"
+			},
+			"category": "设备",
+			"description": {
+				"zh-Hans": "颜色有趣的瓷砖地板"
+			},
+			"stats": {
+				"cost": 10,
+				"upkeep": 30,
+				"need": "团体等级达到5星"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wrestling/05",
+			"sourceVersion": "Android v1.3.4 tenantData.txt ID 83，Wrestling_sc.csv #02855"
+		}
+	]
+}

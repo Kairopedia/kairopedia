@@ -1,0 +1,256 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "convenience-stories",
+	"type": "mechanic",
+	"label": "便利店继承费用",
+	"columns": {
+		"cost": {
+			"label": "单次费用",
+			"suffix": "点"
+		},
+		"limit": {
+			"label": "最多可选",
+			"suffix": "次"
+		},
+		"share": {
+			"label": "每次继承"
+		}
+	},
+	"items": [
+		{
+			"id": "mechanic-1",
+			"names": {
+				"zh-Hans": "商品等级",
+				"ja": "全商品のLvを+25%適用",
+				"en": "Product Levels +25%",
+				"zh-Hant": "套用所有商品的Lv＋25％"
+			},
+			"stats": {
+				"cost": 50,
+				"limit": 4,
+				"share": "全商品等级的25%"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/convenience/02"
+		},
+		{
+			"id": "mechanic-2",
+			"names": {
+				"zh-Hans": "继承所发现的专柜",
+				"ja": "専門ラック発見を引き継ぐ",
+				"en": "Transfers any Manager's Choice bonuses discovered.",
+				"zh-Hant": "繼承已發現的專架"
+			},
+			"otherNames": [
+				{
+					"name": "专用货架",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"cost": 5,
+				"limit": 1,
+				"share": "发现记录"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/convenience/02"
+		},
+		{
+			"id": "mechanic-3",
+			"names": {
+				"zh-Hans": "店员经验",
+				"ja": "店員の経験値を+20％適用",
+				"en": "Staff EXP +20%",
+				"zh-Hant": "套用店員的經驗值＋20％"
+			},
+			"stats": {
+				"cost": 10,
+				"limit": 3,
+				"share": "20%"
+			},
+			"note": "首日夜间结算经验，可提前设置升级点数分配。",
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/convenience/02"
+		},
+		{
+			"id": "mechanic-4",
+			"names": {
+				"zh-Hans": "应用所有店员的签约状态",
+				"ja": "全店員の契約状況を適用",
+				"en": "All Staff Contracts",
+				"zh-Hant": "套用所有店員的簽約狀況"
+			},
+			"otherNames": [
+				{
+					"name": "店员合同",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"cost": 50,
+				"limit": 1,
+				"share": "全员签约状态"
+			},
+			"note": "也会保留满意度奖励中的店员介绍。",
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/convenience/02"
+		},
+		{
+			"id": "mechanic-5",
+			"names": {
+				"zh-Hans": "资金",
+				"ja": "お金 +5％適用",
+				"en": "Funds +5%",
+				"zh-Hant": "套用資金＋5％"
+			},
+			"stats": {
+				"cost": 20,
+				"limit": 5,
+				"share": "5%"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/convenience/02"
+		},
+		{
+			"id": "mechanic-6",
+			"names": {
+				"zh-Hans": "灯泡",
+				"ja": "アイデア +20％適用",
+				"en": "Ideas +20%",
+				"zh-Hant": "套用靈感＋20％"
+			},
+			"stats": {
+				"cost": 25,
+				"limit": 3,
+				"share": "20%"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/convenience/02"
+		},
+		{
+			"id": "mechanic-7",
+			"names": {
+				"zh-Hans": "奖牌",
+				"ja": "買い物ポイント +20％適用",
+				"en": "Sales Points +20%",
+				"zh-Hant": "套用購物點數＋20％"
+			},
+			"stats": {
+				"cost": 30,
+				"limit": 3,
+				"share": "20%"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/convenience/02"
+		},
+		{
+			"id": "mechanic-8",
+			"names": {
+				"zh-Hans": "合作成功率",
+				"ja": "提携の成功率を95％まで適用",
+				"en": "95% Success Rate",
+				"zh-Hant": "套用合作的成功率至95％"
+			},
+			"stats": {
+				"cost": 100,
+				"limit": 1,
+				"share": "最高95%"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/convenience/02"
+		},
+		{
+			"id": "mechanic-9",
+			"names": {
+				"zh-Hans": "商品强化道具",
+				"ja": "商品強化アイテムを引き継ぐ",
+				"en": "Transfer Upgrade Items",
+				"zh-Hant": "繼承商品強化道具"
+			},
+			"stats": {
+				"cost": 20,
+				"limit": 1,
+				"share": "已持有道具"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/convenience/02"
+		},
+		{
+			"id": "mechanic-10",
+			"names": {
+				"zh-Hans": "顾客满意状态",
+				"ja": "9人のお客の満足状況を適用",
+				"en": "Satisfaction Level x9",
+				"zh-Hant": "套用9位顧客的滿足狀況"
+			},
+			"stats": {
+				"cost": 50,
+				"limit": 5,
+				"share": "9名顾客"
+			},
+			"note": "设定店名和制服后自选，需通过合作宣传招来的顾客不在可选范围内。",
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/convenience/02"
+		},
+		{
+			"id": "mechanic-11",
+			"names": {
+				"zh-Hans": "设备等级",
+				"ja": "設備レベルを+50%適用",
+				"en": "Fixture Levels +50%",
+				"zh-Hant": "套用裝備的等級＋50％"
+			},
+			"stats": {
+				"cost": 15,
+				"limit": 2,
+				"share": "50%"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/convenience/02"
+		},
+		{
+			"id": "mechanic-12",
+			"names": {
+				"zh-Hans": "继承所有顾客的梦想状态",
+				"ja": "お客全員の夢状態を引き継ぐ",
+				"en": "All Dreams Status",
+				"zh-Hant": "繼承所有顧客的夢想實現狀態"
+			},
+			"otherNames": [
+				{
+					"name": "顾客梦想",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"cost": 200,
+				"limit": 1,
+				"share": "全体顾客梦想状态"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/convenience/02"
+		},
+		{
+			"id": "mechanic-13",
+			"names": {
+				"zh-Hans": "继承所获得的试用品",
+				"ja": "入手した試供品を引き継ぐ",
+				"en": "Transfer Samples",
+				"zh-Hant": "繼承獲得的試用品"
+			},
+			"otherNames": [
+				{
+					"name": "试用品",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"cost": 150,
+				"limit": 1,
+				"share": "已取得的试用品"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/convenience/02"
+		}
+	]
+}

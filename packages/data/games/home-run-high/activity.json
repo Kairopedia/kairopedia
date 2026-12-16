@@ -1,0 +1,759 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "home-run-high",
+	"type": "activity",
+	"label": "校内活动消耗与收益",
+	"columns": {
+		"cost": {
+			"label": "消耗（最低→最高）"
+		},
+		"gain": {
+			"label": "获得点数"
+		},
+		"team": {
+			"label": "队伍提升（估计）"
+		},
+		"unlock": {
+			"label": "获得方法"
+		}
+	},
+	"items": [
+		{
+			"id": "activity-a0",
+			"names": {
+				"zh-Hans": "高一新生欢迎会",
+				"zh-Hant": "高一新生歡迎會",
+				"ja": "1年生歓迎会",
+				"en": "Freshmen's Party"
+			},
+			"stats": {
+				"cost": "15 → 40 游乐点数",
+				"gain": "学习点数 +5 运动点数 +5 游乐点数 +5 自然点数 +5",
+				"team": "+5 / +10 / +5",
+				"unlock": "游戏开始时即可使用"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/fanActData.txt 第 1 行（编号 0）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "activity-a1",
+			"names": {
+				"zh-Hans": "动手做饭团",
+				"zh-Hant": "動手做飯團",
+				"ja": "手作りおにぎり",
+				"en": "Snack Making"
+			},
+			"stats": {
+				"cost": "15 → 40 游乐点数",
+				"gain": "游乐点数 +14",
+				"team": "+5 / +10 / +5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/fanActData.txt 第 2 行（编号 1）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "activity-a2",
+			"names": {
+				"zh-Hans": "鲜榨果汁",
+				"zh-Hant": "鮮榨果汁",
+				"ja": "フレッシュジュース",
+				"en": "Fresh Juice"
+			},
+			"stats": {
+				"cost": "50 → 170 自然点数",
+				"gain": "游乐点数 +7 自然点数 +18",
+				"team": "+3 / +5 / +4",
+				"unlock": "任命杨安贝（开局即可）；任命郭彩婕（大赛夺冠：和青阳实验高中比赛）；任命唐语嫣（大赛夺冠：和朦牛中学比赛）；任命李润儿（大赛夺冠：和普二茶田中学比赛）；任命周捷（大赛夺冠：和趣笑学院比赛）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/fanActData.txt 第 3 行（编号 2）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 managerData.txt 第 2 行（编号 1）、managerData.txt 第 5 行（编号 4）、managerData.txt 第 10 行（编号 9）、managerData.txt 第 12 行（编号 11）、managerData.txt 第 13 行（编号 12）"
+		},
+		{
+			"id": "activity-a3",
+			"names": {
+				"zh-Hans": "曲水流面大会",
+				"zh-Hant": "曲水流面大會",
+				"ja": "流しそうめん会",
+				"en": "Noodle Party"
+			},
+			"stats": {
+				"cost": "58 → 220 游乐点数",
+				"gain": "运动点数 +8 游乐点数 +20 自然点数 +8",
+				"team": "+3 / +5 / +4",
+				"unlock": "任命狄丽（大赛夺冠：和城都第七中学比赛）；任命张诗慈（大赛夺冠：和山头实验中学比赛）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/fanActData.txt 第 4 行（编号 3）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 managerData.txt 第 4 行（编号 3）、managerData.txt 第 18 行（编号 17）"
+		},
+		{
+			"id": "activity-a4",
+			"names": {
+				"zh-Hans": "助威的练习",
+				"zh-Hant": "助威的練習",
+				"ja": "応援の練習",
+				"en": "Drum Drill"
+			},
+			"stats": {
+				"cost": "20 → 50 游乐点数",
+				"gain": "游乐点数 +16",
+				"team": "+7 / +20 / +6",
+				"unlock": "任命杨安贝（开局即可）；任命郭彩婕（大赛夺冠：和青阳实验高中比赛）；任命郑双双（大赛夺冠：和魔都机械高等专科学校比赛）；任命陈凯笛（大赛夺冠：和东文寺高中比赛）；任命王铭（大赛夺冠：和螺门高中比赛）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/fanActData.txt 第 5 行（编号 4）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 managerData.txt 第 2 行（编号 1）、managerData.txt 第 5 行（编号 4）、managerData.txt 第 7 行（编号 6）、managerData.txt 第 14 行（编号 13）、managerData.txt 第 19 行（编号 18）"
+		},
+		{
+			"id": "activity-a5",
+			"names": {
+				"zh-Hans": "啦啦队训练",
+				"zh-Hant": "啦啦隊訓練",
+				"ja": "チアガールの練習",
+				"en": "Cheerleading Practice"
+			},
+			"stats": {
+				"cost": "42 → 130 游乐点数",
+				"gain": "运动点数 +8 游乐点数 +19",
+				"team": "+20 / +10 / +10",
+				"unlock": "任命贾玲玲（大赛夺冠：和富顺高级中学比赛）；任命范雪儿（大赛夺冠：和朦牛中学比赛）；任命刘艺芳（大赛夺冠：和青阳实验高中比赛）；任命孙伶俐（大赛夺冠：和山南高级中学比赛）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/fanActData.txt 第 6 行（编号 5）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 managerData.txt 第 3 行（编号 2）、managerData.txt 第 6 行（编号 5）、managerData.txt 第 9 行（编号 8）、managerData.txt 第 16 行（编号 15）"
+		},
+		{
+			"id": "activity-a6",
+			"names": {
+				"zh-Hans": "播音练习",
+				"zh-Hant": "播音練習",
+				"ja": "アナウンスの練習",
+				"en": "Voice Training"
+			},
+			"stats": {
+				"cost": "63 → 250 学习点数",
+				"gain": "学习点数 +21 运动点数 +9 自然点数 +9",
+				"team": "+4 / +20 / +4",
+				"unlock": "任命狄丽（大赛夺冠：和城都第七中学比赛）；任命范雪儿（大赛夺冠：和朦牛中学比赛）；任命唐语嫣（大赛夺冠：和朦牛中学比赛）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/fanActData.txt 第 7 行（编号 6）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 managerData.txt 第 4 行（编号 3）、managerData.txt 第 6 行（编号 5）、managerData.txt 第 10 行（编号 9）"
+		},
+		{
+			"id": "activity-a7",
+			"names": {
+				"zh-Hans": "打球练习助手",
+				"zh-Hant": "打球練習助手",
+				"ja": "ノックのお手伝い",
+				"en": "Fungo Assistance"
+			},
+			"stats": {
+				"cost": "21 → 50 运动点数",
+				"gain": "运动点数 +16",
+				"team": "+4 / +20 / +4",
+				"unlock": "任命白小梅（开局即可）；任命贾玲玲（大赛夺冠：和富顺高级中学比赛）；任命徐安慧（大赛夺冠：和岛东高级中学比赛）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/fanActData.txt 第 8 行（编号 7）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 managerData.txt 第 1 行（编号 0）、managerData.txt 第 3 行（编号 2）、managerData.txt 第 17 行（编号 16）"
+		},
+		{
+			"id": "activity-a8",
+			"names": {
+				"zh-Hans": "马拉松跟跑",
+				"zh-Hant": "馬拉松跟跑",
+				"ja": "一緒にマラソン",
+				"en": "Marathon Participation"
+			},
+			"stats": {
+				"cost": "35 → 100 运动点数",
+				"gain": "运动点数 +16 自然点数 +7",
+				"team": "+4 / +20 / +4",
+				"unlock": "任命范茉琪（大赛夺冠：和格致中学比赛）；任命周捷（大赛夺冠：和趣笑学院比赛）；任命徐安慧（大赛夺冠：和岛东高级中学比赛）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/fanActData.txt 第 9 行（编号 8）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 managerData.txt 第 8 行（编号 7）、managerData.txt 第 13 行（编号 12）、managerData.txt 第 17 行（编号 16）"
+		},
+		{
+			"id": "activity-a9",
+			"names": {
+				"zh-Hans": "检查姿势",
+				"zh-Hant": "檢查姿勢",
+				"ja": "フォームをチェック",
+				"en": "Form Check"
+			},
+			"stats": {
+				"cost": "49 → 160 运动点数",
+				"gain": "学习点数 +9 运动点数 +22",
+				"team": "+4 / +20 / +4",
+				"unlock": "任命贾玲玲（大赛夺冠：和富顺高级中学比赛）；任命狄丽（大赛夺冠：和城都第七中学比赛）；任命刘艺芳（大赛夺冠：和青阳实验高中比赛）；任命李润儿（大赛夺冠：和普二茶田中学比赛）；任命陈凯笛（大赛夺冠：和东文寺高中比赛）；任命徐安慧（大赛夺冠：和岛东高级中学比赛）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/fanActData.txt 第 10 行（编号 9）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 managerData.txt 第 3 行（编号 2）、managerData.txt 第 4 行（编号 3）、managerData.txt 第 9 行（编号 8）、managerData.txt 第 12 行（编号 11）、managerData.txt 第 14 行（编号 13）、managerData.txt 第 17 行（编号 16）"
+		},
+		{
+			"id": "activity-a10",
+			"names": {
+				"zh-Hans": "球童见习",
+				"zh-Hant": "球童見習",
+				"ja": "ボールボーイ見習い",
+				"en": "Ball Boy Training"
+			},
+			"stats": {
+				"cost": "61 → 240 运动点数",
+				"gain": "学习点数 +9 运动点数 +21 游乐点数 +9",
+				"team": "+4 / +20 / +4",
+				"unlock": "任命赵美慧（大赛夺冠：和龙炎第一中学比赛）；任命钱玮（大赛夺冠：和执信中学比赛）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/fanActData.txt 第 11 行（编号 10）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 managerData.txt 第 11 行（编号 10）、managerData.txt 第 20 行（编号 19）"
+		},
+		{
+			"id": "activity-a11",
+			"names": {
+				"zh-Hans": "刺探强校",
+				"zh-Hant": "刺探強校",
+				"ja": "強豪校を偵察",
+				"en": "Infiltrate Rival"
+			},
+			"stats": {
+				"cost": "24 → 60 学习点数",
+				"gain": "学习点数 +12 运动点数 +5",
+				"team": "+4 / +20 / +4",
+				"unlock": "任命范茉琪（大赛夺冠：和格致中学比赛）；任命蔡琳琳（大赛夺冠：和哈秘国际高中比赛）；任命王铭（大赛夺冠：和螺门高中比赛）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/fanActData.txt 第 12 行（编号 11）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 managerData.txt 第 8 行（编号 7）、managerData.txt 第 15 行（编号 14）、managerData.txt 第 19 行（编号 18）"
+		},
+		{
+			"id": "activity-a12",
+			"names": {
+				"zh-Hans": "学习比赛规则",
+				"zh-Hant": "學習比賽規則",
+				"ja": "ルールの勉強",
+				"en": "Baseball 101"
+			},
+			"stats": {
+				"cost": "44 → 140 学习点数",
+				"gain": "学习点数 +21 运动点数 +9",
+				"team": "+4 / +20 / +4",
+				"unlock": "任命赵美慧（大赛夺冠：和龙炎第一中学比赛）；任命孙伶俐（大赛夺冠：和山南高级中学比赛）；任命钱玮（大赛夺冠：和执信中学比赛）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/fanActData.txt 第 13 行（编号 12）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 managerData.txt 第 11 行（编号 10）、managerData.txt 第 16 行（编号 15）、managerData.txt 第 20 行（编号 19）"
+		},
+		{
+			"id": "activity-a13",
+			"names": {
+				"zh-Hans": "参加教练讲座",
+				"zh-Hant": "參加教練講座",
+				"ja": "コーチ講習に参加",
+				"en": "Assistant Coach"
+			},
+			"stats": {
+				"cost": "65 → 270 学习点数",
+				"gain": "学习点数 +22 运动点数 +9 游乐点数 +9",
+				"team": "+4 / +20 / +4",
+				"unlock": "任命杨安贝（开局即可）；任命刘艺芳（大赛夺冠：和青阳实验高中比赛）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/fanActData.txt 第 14 行（编号 13）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 managerData.txt 第 2 行（编号 1）、managerData.txt 第 9 行（编号 8）"
+		},
+		{
+			"id": "activity-a14",
+			"names": {
+				"zh-Hans": "举办学习会",
+				"zh-Hant": "舉辦學習會",
+				"ja": "勉強会を開く",
+				"en": "Study Session"
+			},
+			"stats": {
+				"cost": "21 → 50 学习点数",
+				"gain": "学习点数 +16",
+				"team": "+4 / +20 / +4",
+				"unlock": "任命郑双双（大赛夺冠：和魔都机械高等专科学校比赛）；任命钱玮（大赛夺冠：和执信中学比赛）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/fanActData.txt 第 15 行（编号 14）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 managerData.txt 第 7 行（编号 6）、managerData.txt 第 20 行（编号 19）"
+		},
+		{
+			"id": "activity-a15",
+			"names": {
+				"zh-Hans": "读书会",
+				"zh-Hant": "讀書會",
+				"ja": "読書感想文",
+				"en": "Literature Essay"
+			},
+			"stats": {
+				"cost": "40 → 120 学习点数",
+				"gain": "学习点数 +19 游乐点数 +8",
+				"team": "+4 / +20 / +4",
+				"unlock": "任命郑双双（大赛夺冠：和魔都机械高等专科学校比赛）；任命周捷（大赛夺冠：和趣笑学院比赛）；任命孙伶俐（大赛夺冠：和山南高级中学比赛）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/fanActData.txt 第 16 行（编号 15）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 managerData.txt 第 7 行（编号 6）、managerData.txt 第 13 行（编号 12）、managerData.txt 第 16 行（编号 15）"
+		},
+		{
+			"id": "activity-a16",
+			"names": {
+				"zh-Hans": "志愿座谈会",
+				"zh-Hant": "志願座談會",
+				"ja": "進路相談会",
+				"en": "Career Consultation"
+			},
+			"stats": {
+				"cost": "61 → 240 学习点数",
+				"gain": "学习点数 +21 运动点数 +9 游乐点数 +9",
+				"team": "+4 / +20 / +4",
+				"unlock": "任命陈凯笛（大赛夺冠：和东文寺高中比赛）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/fanActData.txt 第 17 行（编号 16）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 managerData.txt 第 14 行（编号 13）"
+		},
+		{
+			"id": "activity-a17",
+			"names": {
+				"zh-Hans": "点心派对",
+				"zh-Hant": "點心派對",
+				"ja": "お菓子パーティー",
+				"en": "Cake Party"
+			},
+			"stats": {
+				"cost": "23 → 60 游乐点数",
+				"gain": "游乐点数 +18",
+				"team": "+4 / +20 / +4",
+				"unlock": "任命郭彩婕（大赛夺冠：和青阳实验高中比赛）；任命蔡琳琳（大赛夺冠：和哈秘国际高中比赛）；任命张诗慈（大赛夺冠：和山头实验中学比赛）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/fanActData.txt 第 18 行（编号 17）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 managerData.txt 第 5 行（编号 4）、managerData.txt 第 15 行（编号 14）、managerData.txt 第 18 行（编号 17）"
+		},
+		{
+			"id": "activity-a18",
+			"names": {
+				"zh-Hans": "生日会",
+				"zh-Hant": "生日會",
+				"ja": "お誕生日会",
+				"en": "Birthday Party"
+			},
+			"stats": {
+				"cost": "45 → 140 游乐点数",
+				"gain": "游乐点数 +21 自然点数 +9",
+				"team": "+4 / +20 / +4",
+				"unlock": "任命范茉琪（大赛夺冠：和格致中学比赛）；任命唐语嫣（大赛夺冠：和朦牛中学比赛）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/fanActData.txt 第 19 行（编号 18）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 managerData.txt 第 8 行（编号 7）、managerData.txt 第 10 行（编号 9）"
+		},
+		{
+			"id": "activity-a19",
+			"names": {
+				"zh-Hans": "烧烤大会",
+				"zh-Hant": "燒烤大會",
+				"ja": "バーベキュー大会",
+				"en": "Barbecue"
+			},
+			"stats": {
+				"cost": "65 → 270 游乐点数",
+				"gain": "运动点数 +9 游乐点数 +22 自然点数 +9",
+				"team": "+4 / +20 / +4",
+				"unlock": "任命李润儿（大赛夺冠：和普二茶田中学比赛）；任命张诗慈（大赛夺冠：和山头实验中学比赛）；任命王铭（大赛夺冠：和螺门高中比赛）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/fanActData.txt 第 20 行（编号 19）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 managerData.txt 第 12 行（编号 11）、managerData.txt 第 18 行（编号 17）、managerData.txt 第 19 行（编号 18）"
+		},
+		{
+			"id": "activity-a20",
+			"names": {
+				"zh-Hans": "大扫除",
+				"zh-Hant": "大掃除",
+				"ja": "清掃活動",
+				"en": "School Cleanup"
+			},
+			"stats": {
+				"cost": "17 → 40 自然点数",
+				"gain": "自然点数 +12",
+				"team": "+6 / +30 / +5",
+				"unlock": "事件 #144 奖励"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/fanActData.txt 第 21 行（编号 20）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 events.txt 第 145 行（编号 144）"
+		},
+		{
+			"id": "activity-a21",
+			"names": {
+				"zh-Hans": "品茶大会",
+				"zh-Hant": "品茶大會",
+				"ja": "お茶会",
+				"en": "Tea & Snacks"
+			},
+			"stats": {
+				"cost": "30 → 80 自然点数",
+				"gain": "自然点数 +18",
+				"team": "+6 / +30 / +5",
+				"unlock": "建造茶室"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/fanActData.txt 第 22 行（编号 21）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "activity-a22",
+			"names": {
+				"zh-Hans": "苹果丰收盛会",
+				"zh-Hant": "蘋果豐收盛會",
+				"ja": "りんご収穫祭",
+				"en": "Apple Picking"
+			},
+			"stats": {
+				"cost": "57 → 210 自然点数",
+				"gain": "游乐点数 +9 自然点数 +21",
+				"team": "+8 / +50 / +5",
+				"unlock": "建造苹果树"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/fanActData.txt 第 23 行（编号 22）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "activity-a23",
+			"names": {
+				"zh-Hans": "体验钓鱼大会",
+				"zh-Hant": "體驗釣魚大會",
+				"ja": "釣り体験会",
+				"en": "Fishing Demo"
+			},
+			"stats": {
+				"cost": "37 → 100 游乐点数",
+				"gain": "游乐点数 +7 自然点数 +18",
+				"team": "+10 / +80 / +5",
+				"unlock": "建造钓鱼池"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/fanActData.txt 第 24 行（编号 23）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "activity-a24",
+			"names": {
+				"zh-Hans": "电脑教室",
+				"zh-Hant": "電腦教室",
+				"ja": "パソコン教室",
+				"en": "IT Seminar"
+			},
+			"stats": {
+				"cost": "40 → 120 学习点数",
+				"gain": "学习点数 +19 游乐点数 +8",
+				"team": "+2 / +40 / +3",
+				"unlock": "建造电脑房"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/fanActData.txt 第 25 行（编号 24）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "activity-a25",
+			"names": {
+				"zh-Hans": "电影鉴赏会",
+				"zh-Hant": "電影鑒賞會",
+				"ja": "映画鑑賞会",
+				"en": "Film Screening"
+			},
+			"stats": {
+				"cost": "59 → 220 游乐点数",
+				"gain": "学习点数 +19 游乐点数 +19",
+				"team": "+2 / +100 / +3",
+				"unlock": "建造电影院"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/fanActData.txt 第 26 行（编号 25）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "activity-a26",
+			"names": {
+				"zh-Hans": "温泉一日游",
+				"zh-Hant": "溫泉一日遊",
+				"ja": "日帰り温泉旅行",
+				"en": "Day Spa Trip"
+			},
+			"stats": {
+				"cost": "85 → 440 自然点数",
+				"gain": "运动点数 +9 游乐点数 +9 自然点数 +22",
+				"team": "+6 / +70 / +3",
+				"unlock": "建造温泉"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/fanActData.txt 第 27 行（编号 26）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "activity-a27",
+			"names": {
+				"zh-Hans": "星座鉴赏会",
+				"zh-Hant": "星座鑒賞會",
+				"ja": "星座鑑賞会",
+				"en": "Stargazing"
+			},
+			"stats": {
+				"cost": "89 → 480 自然点数",
+				"gain": "学习点数 +10 游乐点数 +10 自然点数 +23",
+				"team": "+6 / +100 / +3",
+				"unlock": "建造天象仪"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/fanActData.txt 第 28 行（编号 27）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "activity-a28",
+			"names": {
+				"zh-Hans": "游泳馆开馆",
+				"zh-Hant": "游泳館開館",
+				"ja": "プールびらき",
+				"en": "Pool Opening"
+			},
+			"stats": {
+				"cost": "44 → 140 游乐点数",
+				"gain": "运动点数 +6 游乐点数 +16 自然点数 +6",
+				"team": "+4 / +150 / +5",
+				"unlock": "建造游泳池"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/fanActData.txt 第 29 行（编号 28）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "activity-a29",
+			"names": {
+				"zh-Hans": "文明交通活动",
+				"zh-Hant": "文明交通活動",
+				"ja": "交通安全運動",
+				"en": "Road Safety Talk"
+			},
+			"stats": {
+				"cost": "21 → 50 学习点数",
+				"gain": "学习点数 +16",
+				"team": "+6 / +30 / +5",
+				"unlock": "学校学习等级2（150点数）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/fanActData.txt 第 30 行（编号 29）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 schoolPointLvUpData.txt 第 3 行（编号 2）"
+		},
+		{
+			"id": "activity-a30",
+			"names": {
+				"zh-Hans": "校园文化节",
+				"zh-Hant": "校園文化節",
+				"ja": "文化祭",
+				"en": "School Open Day"
+			},
+			"stats": {
+				"cost": "37 → 100 学习点数",
+				"gain": "学习点数 +18 游乐点数 +7",
+				"team": "+4 / +150 / +5",
+				"unlock": "学校学习等级4（600点数）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/fanActData.txt 第 31 行（编号 30）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 schoolPointLvUpData.txt 第 5 行（编号 4）"
+		},
+		{
+			"id": "activity-a31",
+			"names": {
+				"zh-Hans": "撒豆大会",
+				"zh-Hant": "撒豆大會",
+				"ja": "豆まき大会",
+				"en": "Bean Throwing"
+			},
+			"stats": {
+				"cost": "21 → 50 游乐点数",
+				"gain": "游乐点数 +16",
+				"team": "+4 / +150 / +5",
+				"unlock": "学校学习等级6（1,650点数）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/fanActData.txt 第 32 行（编号 31）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 schoolPointLvUpData.txt 第 7 行（编号 6）"
+		},
+		{
+			"id": "activity-a32",
+			"names": {
+				"zh-Hans": "修学旅行",
+				"zh-Hant": "修學旅行",
+				"ja": "修学旅行",
+				"en": "School Trip"
+			},
+			"stats": {
+				"cost": "48 → 20,000 游乐点数",
+				"gain": "学习点数 +16 游乐点数 +16",
+				"team": "+4 / +150 / +5",
+				"unlock": "学校学习等级8（3,300点数）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/fanActData.txt 第 33 行（编号 32）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 schoolPointLvUpData.txt 第 9 行（编号 8）"
+		},
+		{
+			"id": "activity-a33",
+			"names": {
+				"zh-Hans": "运动会",
+				"zh-Hant": "運動會",
+				"ja": "運動会",
+				"en": "Sports Day"
+			},
+			"stats": {
+				"cost": "25 → 60 运动点数",
+				"gain": "运动点数 +12 游乐点数 +5",
+				"team": "+4 / +150 / +5",
+				"unlock": "学校运动等级5（1,050点数）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/fanActData.txt 第 34 行（编号 33）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 schoolPointLvUpData.txt 第 6 行（编号 5）"
+		},
+		{
+			"id": "activity-a34",
+			"names": {
+				"zh-Hans": "捣年糕大会",
+				"zh-Hant": "搗年糕大會",
+				"ja": "餅つき大会",
+				"en": "Mallet Mania"
+			},
+			"stats": {
+				"cost": "21 → 50 游乐点数",
+				"gain": "游乐点数 +11 自然点数 +4",
+				"team": "+4 / +150 / +5",
+				"unlock": "学校游乐等级2（150点数）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/fanActData.txt 第 35 行（编号 34）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 schoolPointLvUpData.txt 第 3 行（编号 2）"
+		},
+		{
+			"id": "activity-a35",
+			"names": {
+				"zh-Hans": "劈西瓜大会",
+				"zh-Hant": "劈西瓜大會",
+				"ja": "スイカ割り大会",
+				"en": "Watermelon Pinata"
+			},
+			"stats": {
+				"cost": "39 → 110 游乐点数",
+				"gain": "游乐点数 +18 自然点数 +7",
+				"team": "+4 / +150 / +5",
+				"unlock": "学校游乐等级4（600点数）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/fanActData.txt 第 36 行（编号 35）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 schoolPointLvUpData.txt 第 5 行（编号 4）"
+		},
+		{
+			"id": "activity-a36",
+			"names": {
+				"zh-Hans": "打雪仗",
+				"zh-Hant": "打雪仗",
+				"ja": "雪合戦",
+				"en": "Snowball Fight"
+			},
+			"stats": {
+				"cost": "47 → 150 游乐点数",
+				"gain": "运动点数 +7 游乐点数 +17 自然点数 +7",
+				"team": "+4 / +150 / +5",
+				"unlock": "学校游乐等级6（1,650点数）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/fanActData.txt 第 37 行（编号 36）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 schoolPointLvUpData.txt 第 7 行（编号 6）"
+		},
+		{
+			"id": "activity-a37",
+			"names": {
+				"zh-Hans": "万圣节派对",
+				"zh-Hant": "萬聖節派對",
+				"ja": "ハロウィンパーティー",
+				"en": "Halloween Party"
+			},
+			"stats": {
+				"cost": "49 → 160 游乐点数",
+				"gain": "学习点数 +7 游乐点数 +17 自然点数 +7",
+				"team": "+4 / +150 / +5",
+				"unlock": "学校游乐等级8（3,300点数）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/fanActData.txt 第 38 行（编号 37）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 schoolPointLvUpData.txt 第 9 行（编号 8）"
+		},
+		{
+			"id": "activity-a38",
+			"names": {
+				"zh-Hans": "圣诞派对",
+				"zh-Hant": "聖誕派對",
+				"ja": "クリスマスパーティー",
+				"en": "Christmas Party"
+			},
+			"stats": {
+				"cost": "65 → 270 游乐点数",
+				"gain": "学习点数 +9 游乐点数 +22 自然点数 +9",
+				"team": "+4 / +150 / +5",
+				"unlock": "学校游乐等级10（5,550点数）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/fanActData.txt 第 39 行（编号 38）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 schoolPointLvUpData.txt 第 11 行（编号 10）"
+		},
+		{
+			"id": "activity-a39",
+			"names": {
+				"zh-Hans": "赏花会",
+				"zh-Hant": "賞花會",
+				"ja": "お花見",
+				"en": "Spring Picnic"
+			},
+			"stats": {
+				"cost": "75 → 350 自然点数",
+				"gain": "学习点数 +8 游乐点数 +8 自然点数 +20",
+				"team": "+4 / +150 / +5",
+				"unlock": "学校自然等级2（150点数）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/fanActData.txt 第 40 行（编号 39）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 schoolPointLvUpData.txt 第 3 行（编号 2）"
+		},
+		{
+			"id": "activity-a40",
+			"names": {
+				"zh-Hans": "赏红叶会",
+				"zh-Hant": "賞紅葉會",
+				"ja": "紅葉狩り",
+				"en": "Autumn Colors"
+			},
+			"stats": {
+				"cost": "77 → 360 自然点数",
+				"gain": "运动点数 +8 游乐点数 +8 自然点数 +20",
+				"team": "+4 / +150 / +5",
+				"unlock": "学校自然等级6（1,650点数）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/fanActData.txt 第 41 行（编号 40）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 schoolPointLvUpData.txt 第 7 行（编号 6）"
+		}
+	]
+}

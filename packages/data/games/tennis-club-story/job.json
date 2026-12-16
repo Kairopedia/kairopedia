@@ -1,0 +1,474 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "tennis-club-story",
+	"type": "job",
+	"label": "选手类型与成长上限",
+	"columns": {
+		"effect": {
+			"label": "成长特点"
+		},
+		"stamina": {
+			"label": "耐力上限"
+		},
+		"spirit": {
+			"label": "精神上限"
+		},
+		"power": {
+			"label": "力量上限"
+		},
+		"speed": {
+			"label": "速度上限"
+		},
+		"tech": {
+			"label": "技术上限"
+		},
+		"coach": {
+			"label": "教练上限"
+		},
+		"shots": {
+			"label": "网球能力上限"
+		}
+	},
+	"items": [
+		{
+			"id": "job-1",
+			"names": {
+				"zh-Hans": "耐力型",
+				"zh-Hant": "持久型",
+				"ja": "スタミナタイプ",
+				"en": "Hearty"
+			},
+			"stats": {
+				"effect": "耐力更容易提升",
+				"stamina": 320,
+				"spirit": 160,
+				"power": 160,
+				"speed": 160,
+				"tech": 160,
+				"coach": 160,
+				"shots": "平击球120、上旋球120、切削球120、急坠球120、高吊球120、发球120"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/category.txt 第 1 行（编号 0）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "job-2",
+			"names": {
+				"zh-Hans": "精神型",
+				"zh-Hant": "精神型",
+				"ja": "メンタルタイプ",
+				"en": "Strong-Willed"
+			},
+			"stats": {
+				"effect": "精神更容易提升",
+				"stamina": 160,
+				"spirit": 320,
+				"power": 160,
+				"speed": 160,
+				"tech": 160,
+				"coach": 160,
+				"shots": "平击球120、上旋球120、切削球120、急坠球120、高吊球120、发球120"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/category.txt 第 2 行（编号 1）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "job-3",
+			"names": {
+				"zh-Hans": "力量型",
+				"zh-Hant": "力量型",
+				"ja": "パワータイプ",
+				"en": "Powerhouse"
+			},
+			"stats": {
+				"effect": "力量更容易提升",
+				"stamina": 160,
+				"spirit": 160,
+				"power": 320,
+				"speed": 160,
+				"tech": 160,
+				"coach": 160,
+				"shots": "平击球120、上旋球120、切削球120、急坠球120、高吊球120、发球120"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/category.txt 第 3 行（编号 2）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "job-4",
+			"names": {
+				"zh-Hans": "速度型",
+				"zh-Hant": "速度型",
+				"ja": "スピードタイプ",
+				"en": "Speedster"
+			},
+			"stats": {
+				"effect": "速度更容易提升",
+				"stamina": 160,
+				"spirit": 160,
+				"power": 160,
+				"speed": 320,
+				"tech": 160,
+				"coach": 160,
+				"shots": "平击球120、上旋球120、切削球120、急坠球120、高吊球120、发球120"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/category.txt 第 4 行（编号 3）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "job-5",
+			"names": {
+				"zh-Hans": "技术型",
+				"zh-Hant": "技巧型",
+				"ja": "テクニックタイプ",
+				"en": "Technician"
+			},
+			"stats": {
+				"effect": "技术更容易提升",
+				"stamina": 160,
+				"spirit": 160,
+				"power": 160,
+				"speed": 160,
+				"tech": 320,
+				"coach": 160,
+				"shots": "平击球120、上旋球120、切削球120、急坠球120、高吊球120、发球120"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/category.txt 第 5 行（编号 4）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "job-6",
+			"names": {
+				"zh-Hans": "教练型",
+				"zh-Hant": "教練型",
+				"ja": "コーチタイプ",
+				"en": "Natural Coach"
+			},
+			"stats": {
+				"effect": "教练值更容易提升",
+				"stamina": 160,
+				"spirit": 160,
+				"power": 160,
+				"speed": 160,
+				"tech": 160,
+				"coach": 320,
+				"shots": "平击球120、上旋球120、切削球120、急坠球120、高吊球120、发球120"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/category.txt 第 6 行（编号 5）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "job-7",
+			"names": {
+				"zh-Hans": "均衡型",
+				"zh-Hant": "萬能型",
+				"ja": "オールラウンド",
+				"en": "All-Rounder"
+			},
+			"stats": {
+				"effect": "各方面平均成长",
+				"stamina": 190,
+				"spirit": 190,
+				"power": 190,
+				"speed": 190,
+				"tech": 190,
+				"coach": 190,
+				"shots": "平击球240、上旋球240、切削球240、急坠球240、高吊球240、发球240"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/category.txt 第 7 行（编号 6）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "job-8",
+			"names": {
+				"zh-Hans": "强打型",
+				"zh-Hant": "強力擊球型",
+				"ja": "ハードヒッター",
+				"en": "Hard Hitter"
+			},
+			"stats": {
+				"effect": "击球更强，力道更深",
+				"stamina": 200,
+				"spirit": 140,
+				"power": 340,
+				"speed": 140,
+				"tech": 120,
+				"coach": 120,
+				"shots": "平击球336、上旋球336、切削球160、急坠球160、高吊球160、发球280"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/category.txt 第 8 行（编号 7）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "job-9",
+			"names": {
+				"zh-Hans": "反击型",
+				"zh-Hant": "反擊型",
+				"ja": "カウンタータイプ",
+				"en": "Counter-Type"
+			},
+			"stats": {
+				"effect": "拥有能够大范围防守的奔跑力，在危急时刻的击球更强",
+				"stamina": 220,
+				"spirit": 160,
+				"power": 250,
+				"speed": 160,
+				"tech": 160,
+				"coach": 80,
+				"shots": "平击球336、上旋球336、切削球280、急坠球160、高吊球160、发球160"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/category.txt 第 9 行（编号 8）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "job-10",
+			"names": {
+				"zh-Hans": "防守型",
+				"zh-Hant": "防守型",
+				"ja": "ディフェンスタイプ",
+				"en": "Defensive"
+			},
+			"stats": {
+				"effect": "能够进行大范围守备。对耐力也很有自信。",
+				"stamina": 220,
+				"spirit": 200,
+				"power": 80,
+				"speed": 250,
+				"tech": 200,
+				"coach": 80,
+				"shots": "平击球200、上旋球200、切削球320、急坠球280、高吊球280、发球160"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/category.txt 第 10 行（编号 9）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "job-11",
+			"names": {
+				"zh-Hans": "发球上网截击",
+				"zh-Hant": "發球上網",
+				"ja": "サーブ＆ボレー",
+				"en": "Serve & Volley"
+			},
+			"stats": {
+				"effect": "擅长发球上网截击",
+				"stamina": 120,
+				"spirit": 120,
+				"power": 340,
+				"speed": 120,
+				"tech": 200,
+				"coach": 80,
+				"shots": "平击球216、上旋球216、切削球216、急坠球216、高吊球216、发球360"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/category.txt 第 11 行（编号 10）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "job-12",
+			"names": {
+				"zh-Hans": "平凡型",
+				"zh-Hant": "平凡",
+				"ja": "平凡",
+				"en": "Average"
+			},
+			"stats": {
+				"effect": "成长效果平凡",
+				"stamina": 180,
+				"spirit": 160,
+				"power": 160,
+				"speed": 160,
+				"tech": 160,
+				"coach": 160,
+				"shots": "平击球160、上旋球160、切削球160、急坠球160、高吊球160、发球160"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/category.txt 第 12 行（编号 11）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "job-13",
+			"names": {
+				"zh-Hans": "世界级",
+				"zh-Hant": "世界級",
+				"ja": "ワールドクラス",
+				"en": "World Class"
+			},
+			"stats": {
+				"effect": "世界级的成长 成长↑↑",
+				"stamina": 260,
+				"spirit": 260,
+				"power": 260,
+				"speed": 260,
+				"tech": 260,
+				"coach": 260,
+				"shots": "平击球240、上旋球240、切削球240、急坠球240、高吊球240、发球240"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/category.txt 第 13 行（编号 12）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "job-14",
+			"names": {
+				"zh-Hans": "超级巨星",
+				"zh-Hant": "超級巨星",
+				"ja": "スーパースター",
+				"en": "Superstar"
+			},
+			"stats": {
+				"effect": "超级巨星级的成长 成长↑↑↑",
+				"stamina": 360,
+				"spirit": 360,
+				"power": 360,
+				"speed": 360,
+				"tech": 360,
+				"coach": 360,
+				"shots": "平击球320、上旋球320、切削球320、急坠球320、高吊球320、发球320"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/category.txt 第 14 行（编号 13）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "job-15",
+			"names": {
+				"zh-Hans": "热血型",
+				"zh-Hant": "熱血型",
+				"ja": "熱血タイプ",
+				"en": "Hot-Blooded"
+			},
+			"stats": {
+				"effect": "不顾一切地拼命努力。 更容易发动气场。",
+				"stamina": 400,
+				"spirit": 400,
+				"power": 320,
+				"speed": 240,
+				"tech": 120,
+				"coach": 80,
+				"shots": "平击球320、上旋球320、切削球80、急坠球80、高吊球80、发球200"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/category.txt 第 15 行（编号 14）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "job-16",
+			"names": {
+				"zh-Hans": "冷静型",
+				"zh-Hant": "冷靜型",
+				"ja": "冷静タイプ",
+				"en": "Cold-Blooded"
+			},
+			"stats": {
+				"effect": "能冷静地判断局势。 压低对手的精神值提升。",
+				"stamina": 240,
+				"spirit": 240,
+				"power": 160,
+				"speed": 320,
+				"tech": 320,
+				"coach": 240,
+				"shots": "平击球200、上旋球200、切削球240、急坠球240、高吊球240、发球160"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/category.txt 第 16 行（编号 15）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "job-17",
+			"names": {
+				"zh-Hans": "领导型",
+				"zh-Hant": "領導型",
+				"ja": "リーダータイプ",
+				"en": "Natural Leader"
+			},
+			"stats": {
+				"effect": "能够领导队伍。在双打、团体战中提升同伴能力",
+				"stamina": 280,
+				"spirit": 280,
+				"power": 240,
+				"speed": 240,
+				"tech": 240,
+				"coach": 400,
+				"shots": "平击球200、上旋球200、切削球200、急坠球200、高吊球200、发球200"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/category.txt 第 17 行（编号 16）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "job-18",
+			"names": {
+				"zh-Hans": "忍耐型",
+				"zh-Hant": "忍耐型",
+				"ja": "我慢強い",
+				"en": "Stubborn"
+			},
+			"stats": {
+				"effect": "不容易受体力减少效果（击球力减弱、速度减弱）的影响",
+				"stamina": 400,
+				"spirit": 400,
+				"power": 240,
+				"speed": 240,
+				"tech": 160,
+				"coach": 160,
+				"shots": "平击球200、上旋球200、切削球200、急坠球200、高吊球200、发球200"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/category.txt 第 18 行（编号 17）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "job-19",
+			"names": {
+				"zh-Hans": "智慧型",
+				"zh-Hant": "聰明型",
+				"ja": "かしこい",
+				"en": "Clever"
+			},
+			"stats": {
+				"effect": "会仔细研究对手，更容易成长。获得经验值提升",
+				"stamina": 200,
+				"spirit": 280,
+				"power": 200,
+				"speed": 240,
+				"tech": 320,
+				"coach": 320,
+				"shots": "平击球200、上旋球200、切削球280、急坠球280、高吊球280、发球200"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/category.txt 第 19 行（编号 18）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "job-20",
+			"names": {
+				"zh-Hans": "偶像型",
+				"zh-Hant": "偶像型",
+				"ja": "アイドル",
+				"en": "Idol"
+			},
+			"stats": {
+				"effect": "会员数量更容易提升。",
+				"stamina": 240,
+				"spirit": 400,
+				"power": 160,
+				"speed": 160,
+				"tech": 200,
+				"coach": 320,
+				"shots": "平击球240、上旋球240、切削球240、急坠球240、高吊球240、发球240"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/category.txt 第 20 行（编号 19）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		}
+	]
+}

@@ -1,0 +1,441 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "silver-screen-story",
+	"type": "region",
+	"label": "拍摄地点与解锁条件",
+	"columns": {
+		"cost": {
+			"label": "成本",
+			"suffix": "G"
+		},
+		"salary": {
+			"label": "薪水",
+			"suffix": "G"
+		},
+		"group": {
+			"label": "题材组编号"
+		},
+		"capacity": {
+			"label": "游客容量"
+		},
+		"unlock": {
+			"label": "解锁条件"
+		}
+	},
+	"items": [
+		{
+			"id": "region-1",
+			"names": {
+				"zh-Hans": "山",
+				"zh-Hant": "山",
+				"ja": "山",
+				"en": "Mountain"
+			},
+			"stats": {
+				"cost": 1000,
+				"salary": 300000,
+				"group": 0,
+				"capacity": 18
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Location.txt 第 1 行（编号 0）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "region-2",
+			"names": {
+				"zh-Hans": "海边",
+				"zh-Hant": "海邊",
+				"ja": "海辺",
+				"en": "Seaside"
+			},
+			"stats": {
+				"cost": 1000,
+				"salary": 600000,
+				"group": 10,
+				"capacity": 16
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Location.txt 第 2 行（编号 1）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "region-3",
+			"names": {
+				"zh-Hans": "河边",
+				"zh-Hant": "河邊",
+				"ja": "川辺",
+				"en": "Riverside"
+			},
+			"stats": {
+				"cost": 650000,
+				"salary": 200000,
+				"group": 0,
+				"capacity": 18,
+				"unlock": "制作2部电影并达到1,500,000 G"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Location.txt 第 3 行（编号 2）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 Event.txt 第 66 行（编号 70）"
+		},
+		{
+			"id": "region-4",
+			"names": {
+				"zh-Hans": "荒野",
+				"zh-Hant": "荒野",
+				"ja": "荒野",
+				"en": "Wilderness"
+			},
+			"stats": {
+				"cost": 900000,
+				"salary": 1000000,
+				"group": 1,
+				"capacity": 16,
+				"unlock": "将外景场地海边升至3级"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Location.txt 第 4 行（编号 3）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 Demand.txt 第 176 行（编号 175）、Event.txt 第 538 行（编号 562）"
+		},
+		{
+			"id": "region-5",
+			"names": {
+				"zh-Hans": "原野",
+				"zh-Hant": "原野",
+				"ja": "野原",
+				"en": "Field"
+			},
+			"stats": {
+				"cost": 1500000,
+				"salary": 400000,
+				"group": 2,
+				"capacity": 18,
+				"unlock": "制作2部电影并达到1,500,000 G"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Location.txt 第 5 行（编号 4）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 Event.txt 第 66 行（编号 70）"
+		},
+		{
+			"id": "region-6",
+			"names": {
+				"zh-Hans": "森林",
+				"zh-Hant": "森林",
+				"ja": "森",
+				"en": "Forest"
+			},
+			"stats": {
+				"cost": 2500000,
+				"salary": 800000,
+				"group": 10,
+				"capacity": 16,
+				"unlock": "Rank 1 (2,500,000 G)"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Location.txt 第 6 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "region-7",
+			"names": {
+				"zh-Hans": "雪原",
+				"zh-Hant": "雪原",
+				"ja": "雪原",
+				"en": "Snowfield"
+			},
+			"stats": {
+				"cost": 3200000,
+				"salary": 1500000,
+				"group": 11,
+				"capacity": 13,
+				"unlock": "将外景场地河边升至3级"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Location.txt 第 7 行（编号 6）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 Demand.txt 第 177 行（编号 176）、Event.txt 第 539 行（编号 563）"
+		},
+		{
+			"id": "region-8",
+			"names": {
+				"zh-Hans": "沙漠",
+				"zh-Hant": "沙漠",
+				"ja": "砂漠",
+				"en": "Desert"
+			},
+			"stats": {
+				"cost": 4450000,
+				"salary": 2000000,
+				"group": 1,
+				"capacity": 11,
+				"unlock": "将任一外景场地升至3级"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Location.txt 第 8 行（编号 7）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 Demand.txt 第 178 行（编号 177）、Event.txt 第 540 行（编号 564）"
+		},
+		{
+			"id": "region-9",
+			"names": {
+				"zh-Hans": "市区",
+				"zh-Hant": "市區",
+				"ja": "街中",
+				"en": "City"
+			},
+			"stats": {
+				"cost": 9000000,
+				"salary": 3000000,
+				"group": 12,
+				"capacity": 13,
+				"unlock": "Rank 1 (9,000,000 G)"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Location.txt 第 9 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "region-10",
+			"names": {
+				"zh-Hans": "市区夜景",
+				"zh-Hant": "市區夜景",
+				"ja": "街中夜",
+				"en": "Night-Time City"
+			},
+			"stats": {
+				"cost": 12000000,
+				"salary": 2000000,
+				"group": 2,
+				"capacity": 11,
+				"unlock": "Rank 2 (12,000,000 G)"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Location.txt 第 10 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "region-11",
+			"names": {
+				"zh-Hans": "民宅",
+				"zh-Hant": "民宅",
+				"ja": "民家",
+				"en": "Japanese House"
+			},
+			"stats": {
+				"cost": 15000000,
+				"salary": 1500000,
+				"group": 0,
+				"capacity": 16,
+				"unlock": "Rank 2 (15,000,000 G)"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Location.txt 第 11 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "region-12",
+			"names": {
+				"zh-Hans": "学校",
+				"zh-Hant": "學校",
+				"ja": "学校",
+				"en": "School"
+			},
+			"stats": {
+				"cost": 20400000,
+				"salary": 2700000,
+				"group": 12,
+				"capacity": 13,
+				"unlock": "将外景场地原野升至3级"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Location.txt 第 12 行（编号 11）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 Demand.txt 第 179 行（编号 178）、Event.txt 第 541 行（编号 565）"
+		},
+		{
+			"id": "region-13",
+			"names": {
+				"zh-Hans": "洋房",
+				"zh-Hant": "洋房",
+				"ja": "洋館",
+				"en": "House"
+			},
+			"stats": {
+				"cost": 31800000,
+				"salary": 2400000,
+				"group": 2,
+				"capacity": 11,
+				"unlock": "将外景场地森林升至3级"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Location.txt 第 13 行（编号 12）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 Demand.txt 第 180 行（编号 179）、Event.txt 第 542 行（编号 566）"
+		},
+		{
+			"id": "region-14",
+			"names": {
+				"zh-Hans": "废墟",
+				"zh-Hant": "廢墟",
+				"ja": "廃墟",
+				"en": "Abandoned House"
+			},
+			"stats": {
+				"cost": 53200000,
+				"salary": 2000000,
+				"group": 11,
+				"capacity": 9,
+				"unlock": "将任一外景场地升至5级"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Location.txt 第 14 行（编号 13）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 Demand.txt 第 181 行（编号 180）、Event.txt 第 543 行（编号 567）"
+		},
+		{
+			"id": "region-15",
+			"names": {
+				"zh-Hans": "江户",
+				"zh-Hant": "江戶",
+				"ja": "江戸",
+				"en": "Old Japan"
+			},
+			"stats": {
+				"cost": 75600000,
+				"salary": 3700000,
+				"group": 3,
+				"capacity": 13,
+				"unlock": "将外景场地市区升至3级"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Location.txt 第 15 行（编号 14）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 Demand.txt 第 182 行（编号 181）、Event.txt 第 544 行（编号 568）"
+		},
+		{
+			"id": "region-16",
+			"names": {
+				"zh-Hans": "办公室",
+				"zh-Hant": "辦公室"
+			},
+			"stats": {
+				"cost": 100000000,
+				"salary": 2200000,
+				"group": 12,
+				"capacity": 13,
+				"unlock": "Rank 3 (100,000,000 G)"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Location.txt 第 16 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "region-17",
+			"names": {
+				"zh-Hans": "基地",
+				"zh-Hant": "基地",
+				"ja": "基地",
+				"en": "Base"
+			},
+			"stats": {
+				"cost": 174000000,
+				"salary": 5000000,
+				"group": 13,
+				"capacity": 9,
+				"unlock": "将外景场地市区夜景升至3级"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Location.txt 第 17 行（编号 16）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 Demand.txt 第 183 行（编号 182）、Event.txt 第 545 行（编号 569）"
+		},
+		{
+			"id": "region-18",
+			"names": {
+				"zh-Hans": "洞窟",
+				"zh-Hant": "洞窟",
+				"ja": "洞窟",
+				"en": "Cavern"
+			},
+			"stats": {
+				"cost": 188000000,
+				"salary": 9000000,
+				"group": 3,
+				"capacity": 9,
+				"unlock": "将任一外景场地升至7级"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Location.txt 第 18 行（编号 17）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 Demand.txt 第 184 行（编号 183）、Event.txt 第 546 行（编号 570）"
+		},
+		{
+			"id": "region-19",
+			"names": {
+				"zh-Hans": "水中",
+				"zh-Hant": "水中",
+				"ja": "水中",
+				"en": "Underwater"
+			},
+			"stats": {
+				"cost": 250000000,
+				"salary": 12000000,
+				"group": 10,
+				"capacity": 9,
+				"unlock": "Rank 4 (250,000,000 G)"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Location.txt 第 19 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "region-20",
+			"names": {
+				"zh-Hans": "梦",
+				"zh-Hant": "夢",
+				"ja": "夢",
+				"en": "Dreamland"
+			},
+			"stats": {
+				"cost": 316000000,
+				"salary": 15700000,
+				"group": 4,
+				"capacity": 9,
+				"unlock": "将外景场地民宅升至3级"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Location.txt 第 20 行（编号 19）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 Demand.txt 第 185 行（编号 184）、Event.txt 第 547 行（编号 571）"
+		},
+		{
+			"id": "region-21",
+			"names": {
+				"zh-Hans": "天空",
+				"zh-Hant": "天空",
+				"ja": "空",
+				"en": "Sky"
+			},
+			"stats": {
+				"cost": 430000000,
+				"salary": 20000000,
+				"group": 13,
+				"capacity": 9,
+				"unlock": "将外景场地办公室升至3级"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Location.txt 第 21 行（编号 20）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 Demand.txt 第 186 行（编号 185）、Event.txt 第 548 行（编号 572）"
+		},
+		{
+			"id": "region-22",
+			"names": {
+				"zh-Hans": "星",
+				"zh-Hant": "星星",
+				"ja": "星",
+				"en": "Star"
+			},
+			"stats": {
+				"cost": 550000000,
+				"salary": 45000000,
+				"group": 14,
+				"capacity": 9,
+				"unlock": "将任一外景场地升至9级"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Location.txt 第 22 行（编号 21）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 Demand.txt 第 187 行（编号 186）、Event.txt 第 549 行（编号 573）"
+		}
+	]
+}

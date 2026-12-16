@@ -1,0 +1,358 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "tv-studio-story",
+	"type": "mechanic",
+	"label": "电视台继承费用",
+	"columns": {
+		"cost": {
+			"label": "每次通关点",
+			"suffix": "点"
+		},
+		"effect": {
+			"label": "继承效果"
+		}
+	},
+	"items": [
+		{
+			"id": "mechanic-1",
+			"names": {
+				"zh-Hans": "资金",
+				"ja": "お金",
+				"en": "Gold",
+				"zh-Hant": "資金"
+			},
+			"stats": {
+				"cost": 20,
+				"effect": "每次增加5000万"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/television/02"
+		},
+		{
+			"id": "mechanic-2",
+			"names": {
+				"zh-Hans": "研究点数",
+				"ja": "研究ﾎﾟｲﾝﾄ",
+				"en": "Research Points",
+				"zh-Hant": "研究點數"
+			},
+			"otherNames": [
+				{
+					"name": "研究点",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"cost": 20,
+				"effect": "每次增加20点"
+			},
+			"note": "上限900点。",
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/television/02"
+		},
+		{
+			"id": "mechanic-3",
+			"names": {
+				"zh-Hans": "类型等级",
+				"ja": "ｼﾞｬﾝﾙのﾚﾍﾞﾙ",
+				"en": "Genre Levels",
+				"zh-Hant": "種類等級"
+			},
+			"otherNames": [
+				{
+					"name": "节目类型等级",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"cost": 50,
+				"effect": "等级"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/television/02"
+		},
+		{
+			"id": "mechanic-4",
+			"names": {
+				"zh-Hans": "主题等级",
+				"ja": "ﾃｰﾏのﾚﾍﾞﾙ",
+				"en": "Theme Levels",
+				"zh-Hant": "主題等級"
+			},
+			"stats": {
+				"cost": 50,
+				"effect": "等级"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/television/02"
+		},
+		{
+			"id": "mechanic-5",
+			"names": {
+				"zh-Hans": "类型和主题的组合",
+				"ja": "ｼﾞｬﾝﾙ・ﾃｰﾏの組合せ",
+				"en": "Genre & Theme Combos",
+				"zh-Hant": "種類．主題組合"
+			},
+			"otherNames": [
+				{
+					"name": "类型与主题",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"cost": 30,
+				"effect": "组合记录"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/television/02"
+		},
+		{
+			"id": "mechanic-6",
+			"names": {
+				"zh-Hans": "主题和布景的组合",
+				"ja": "ﾃｰﾏ・ｾｯﾄの組合せ",
+				"en": "Theme & Set Combos",
+				"zh-Hant": "主題．布景組合"
+			},
+			"otherNames": [
+				{
+					"name": "主题与布景",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"cost": 30,
+				"effect": "组合记录"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/television/02"
+		},
+		{
+			"id": "mechanic-7",
+			"names": {
+				"zh-Hans": "员工职业等级",
+				"ja": "ｽﾀｯﾌの職業Lv",
+				"en": "Industry Levels",
+				"zh-Hant": "員工職業Lv"
+			},
+			"stats": {
+				"cost": 50,
+				"effect": "等级"
+			},
+			"note": "工资按升级后的金额计算。",
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/television/02"
+		},
+		{
+			"id": "mechanic-8",
+			"names": {
+				"zh-Hans": "员工属性值",
+				"ja": "ｽﾀｯﾌのｽﾃｰﾀｽ",
+				"en": "Staff Stats",
+				"zh-Hant": "員工能力值"
+			},
+			"otherNames": [
+				{
+					"name": "员工能力",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"cost": 25,
+				"effect": "每次保留20%"
+			},
+			"note": "以培训增加的能力为基准，125点可保留全部。",
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/television/02"
+		},
+		{
+			"id": "mechanic-9",
+			"names": {
+				"zh-Hans": "员工知识",
+				"ja": "ｽﾀｯﾌの知識",
+				"en": "Staff Knowledge",
+				"zh-Hant": "員工知識"
+			},
+			"stats": {
+				"cost": 50,
+				"effect": "知识"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/television/02"
+		},
+		{
+			"id": "mechanic-10",
+			"names": {
+				"zh-Hans": "艺人属性值",
+				"ja": "ﾀﾚﾝﾄのｽﾃｰﾀｽ",
+				"en": "Star Stats",
+				"zh-Hant": "藝人能力值"
+			},
+			"otherNames": [
+				{
+					"name": "艺人能力",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"cost": 25,
+				"effect": "每次保留20%"
+			},
+			"note": "125点可保留全部。",
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/television/02"
+		},
+		{
+			"id": "mechanic-11",
+			"names": {
+				"zh-Hans": "粉丝数",
+				"ja": "ﾌｧﾝの数",
+				"en": "Total Fans",
+				"zh-Hant": "支持者人數"
+			},
+			"otherNames": [
+				{
+					"name": "粉丝",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"cost": 50,
+				"effect": "粉丝人数"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/television/02"
+		},
+		{
+			"id": "mechanic-12",
+			"names": {
+				"zh-Hans": "道具",
+				"zh-Hant": "道具",
+				"ja": "ｱｲﾃﾑ",
+				"en": "Items"
+			},
+			"stats": {
+				"cost": 50,
+				"effect": "道具库存"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/television/02"
+		},
+		{
+			"id": "mechanic-13",
+			"names": {
+				"zh-Hans": "外景视察开拓率",
+				"ja": "ﾛｹﾊﾝの開拓率",
+				"en": "Scouting Progress",
+				"zh-Hant": "調查外景開拓率"
+			},
+			"otherNames": [
+				{
+					"name": "外景勘察",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"cost": 200,
+				"effect": "开拓率"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/television/02"
+		},
+		{
+			"id": "mechanic-14",
+			"names": {
+				"zh-Hans": "来信",
+				"ja": "お便り",
+				"en": "Requests",
+				"zh-Hant": "來信"
+			},
+			"otherNames": [
+				{
+					"name": "观众来信",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"cost": 150,
+				"effect": "来信进度"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/television/02"
+		},
+		{
+			"id": "mechanic-15",
+			"names": {
+				"zh-Hans": "美术道具等级",
+				"ja": "美術のﾚﾍﾞﾙ",
+				"en": "Decor Level",
+				"zh-Hant": "美術配件等級"
+			},
+			"otherNames": [
+				{
+					"name": "美术等级",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"cost": 100,
+				"effect": "等级"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/television/02"
+		},
+		{
+			"id": "mechanic-16",
+			"names": {
+				"zh-Hans": "投资",
+				"ja": "投資",
+				"en": "Investment",
+				"zh-Hant": "投資"
+			},
+			"stats": {
+				"cost": 250,
+				"effect": "投资进度"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/television/02"
+		},
+		{
+			"id": "mechanic-17",
+			"names": {
+				"zh-Hans": "艺人事务所",
+				"ja": "芸能事務所",
+				"en": "Talent Agency",
+				"zh-Hant": "演藝經紀公司"
+			},
+			"stats": {
+				"cost": 200,
+				"effect": "亲密度与解锁奖励"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/television/02"
+		},
+		{
+			"id": "mechanic-18",
+			"names": {
+				"zh-Hans": "美术道具和布景的组合",
+				"ja": "美術・ｾｯﾄの組合せ",
+				"en": "Decor & Set Combos",
+				"zh-Hant": "美術配件．布景組合"
+			},
+			"otherNames": [
+				{
+					"name": "美术与布景",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"cost": 30,
+				"effect": "组合记录"
+			},
+			"note": "1.5.0版新增。",
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/television/02"
+		}
+	]
+}

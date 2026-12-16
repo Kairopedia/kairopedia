@@ -1,0 +1,1001 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "boxing-gym-story",
+	"type": "skill",
+	"label": "特技与对手必杀技组合",
+	"columns": {
+		"cost": {
+			"label": "费用"
+		},
+		"success": {
+			"label": "成功率（原值）"
+		},
+		"months": {
+			"label": "学会的月份"
+		},
+		"effect": {
+			"label": "效果"
+		},
+		"detail": {
+			"label": "能力与使用参数"
+		},
+		"unlock": {
+			"label": "获得方式"
+		},
+		"moves": {
+			"label": "所含特技"
+		},
+		"trialInfo": {
+			"label": "试炼月份、计分能力与前置"
+		}
+	},
+	"items": [
+		{
+			"id": "skill-sk0",
+			"names": {
+				"zh-Hans": "闪击拳",
+				"zh-Hant": "閃擊拳",
+				"ja": "フリッカージャブ",
+				"en": "Flicker Jab"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/SpecialAttack.txt 第 1 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）",
+			"category": "特技",
+			"stats": {
+				"cost": 15,
+				"success": 225,
+				"months": 1,
+				"effect": "强化刺拳系攻击的特技",
+				"detail": "开始时已学会 是；能力值增加 技巧 +10；使用比例（估算） 30；损失的干劲（估算） 5；踉跄比例（估算） 40 (25–40)",
+				"unlock": "新游戏开始时即可获得"
+			}
+		},
+		{
+			"id": "skill-sk1",
+			"names": {
+				"zh-Hans": "螺旋拳",
+				"zh-Hant": "螺旋拳",
+				"ja": "コークスクリューパンチ",
+				"en": "Corkscrew Punch"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/SpecialAttack.txt 第 2 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）",
+			"category": "特技",
+			"stats": {
+				"cost": 10,
+				"success": 150,
+				"months": 1,
+				"effect": "强化直拳系攻击的特技",
+				"detail": "能力值增加 拳力 +10；使用比例（估算） 30；损失的干劲（估算） 5；踉跄比例（估算） 80 (25–40)",
+				"unlock": "领取奖励新的攻击技（条件：拳击场已建成；拳击手取得7以上胜）"
+			}
+		},
+		{
+			"id": "skill-sk2",
+			"names": {
+				"zh-Hans": "重击",
+				"zh-Hant": "猛擊拳",
+				"ja": "スマッシュ",
+				"en": "Smash"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/SpecialAttack.txt 第 3 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）",
+			"category": "特技",
+			"stats": {
+				"cost": 20,
+				"success": 300,
+				"months": 1,
+				"effect": "强化上勾拳系攻击，推荐近距离拳击手学习",
+				"detail": "能力值增加 拳力 +10；使用比例（估算） 30；损失的干劲（估算） 5；踉跄比例（估算） 80 (25–40)",
+				"unlock": "领取奖励新的攻击技（No.83）（条件：拳击场已建成；拳击手取得12以上胜）"
+			}
+		},
+		{
+			"id": "skill-sk3",
+			"names": {
+				"zh-Hans": "全重猛击",
+				"zh-Hant": "跳躍反擊拳",
+				"ja": "ジョルトブロー",
+				"en": "Jolt Haymaker"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/SpecialAttack.txt 第 4 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）",
+			"category": "特技",
+			"stats": {
+				"cost": 25,
+				"success": 375,
+				"months": 1,
+				"effect": "强化摆拳系攻击，推荐拳击斗士学习",
+				"detail": "能力值增加 技巧 +10；使用比例（估算） 30；损失的干劲（估算） 5；踉跄比例（估算） 80 (25–40)",
+				"unlock": "领取奖励新的攻击技（No.84）（条件：拳击场已建成；拳击手取得17以上胜）"
+			}
+		},
+		{
+			"id": "skill-sk4",
+			"names": {
+				"zh-Hans": "向下猛击",
+				"zh-Hant": "下勾拳",
+				"ja": "打ち下ろしブロー",
+				"en": "Chop Cross"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/SpecialAttack.txt 第 5 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）",
+			"category": "特技",
+			"stats": {
+				"cost": 30,
+				"success": 450,
+				"months": 1,
+				"effect": "强化斜摆拳系攻击，推荐拳击斗士学习",
+				"detail": "能力值增加 技巧 +10；使用比例（估算） 30；损失的干劲（估算） 5；踉跄比例（估算） 80 (25–40)",
+				"unlock": "领取奖励新的攻击技（No.85）（条件：拳击场已建成；拳击手取得22以上胜）"
+			}
+		},
+		{
+			"id": "skill-sk5",
+			"names": {
+				"zh-Hans": "提肩防守",
+				"zh-Hant": "提肩防守",
+				"ja": "ショルダーロール",
+				"en": "Shoulder Roll"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/SpecialAttack.txt 第 6 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）",
+			"category": "特技",
+			"stats": {
+				"cost": 3,
+				"success": 66,
+				"months": 1,
+				"effect": "提高后撤闪躲的回避率",
+				"detail": "开始时已学会 是；能力值增加 步法 +10；使用比例（估算） 35；损失的干劲（估算） 0；防御成功率（估算） 20；踉跄比例（估算） 0 (0–0)",
+				"unlock": "新游戏开始时即可获得"
+			}
+		},
+		{
+			"id": "skill-sk6",
+			"names": {
+				"zh-Hans": "交叉式防守",
+				"zh-Hant": "十字防禦",
+				"ja": "クロスアームブロック",
+				"en": "Cross Arm Block"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/SpecialAttack.txt 第 7 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）",
+			"category": "特技",
+			"stats": {
+				"cost": 6,
+				"success": 132,
+				"months": 1,
+				"effect": "提高格架的回避率",
+				"detail": "能力值增加 防御 +5；使用比例（估算） 35；损失的干劲（估算） 0；防御成功率（估算） 10；踉跄比例（估算） 0 (0–0)",
+				"unlock": "领取奖励新的防守技（条件：拳击场已建成；拳击手取得6以上胜）"
+			}
+		},
+		{
+			"id": "skill-sk7",
+			"names": {
+				"zh-Hans": "轮摆式位移",
+				"zh-Hant": "輪擺式移位",
+				"ja": "デンプシーロール",
+				"en": "Dempsey Roll"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/SpecialAttack.txt 第 8 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）",
+			"category": "特技",
+			"stats": {
+				"cost": 12,
+				"success": 264,
+				"months": 1,
+				"effect": "提高下潜的回避率",
+				"detail": "能力值增加 步法 +10；使用比例（估算） 35；损失的干劲（估算） 0；防御成功率（估算） 10；踉跄比例（估算） 0 (0–0)",
+				"unlock": "领取奖励新的防守技（No.87）（条件：拳击场已建成；拳击手取得10以上胜）"
+			}
+		},
+		{
+			"id": "skill-sk8",
+			"names": {
+				"zh-Hans": "肘部格挡",
+				"zh-Hant": "肘部阻擋",
+				"ja": "肘ブロック",
+				"en": "Elbow Block"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/SpecialAttack.txt 第 9 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）",
+			"category": "特技",
+			"stats": {
+				"cost": 9,
+				"success": 198,
+				"months": 1,
+				"effect": "提高格架的回避率",
+				"detail": "能力值增加 防御 +10；使用比例（估算） 35；损失的干劲（估算） 0；防御成功率（估算） 10；踉跄比例（估算） 0 (0–0)",
+				"unlock": "领取奖励新的防守技（No.88）（条件：拳击场已建成；拳击手取得14以上胜）"
+			}
+		},
+		{
+			"id": "skill-sk9",
+			"names": {
+				"zh-Hans": "拍击",
+				"zh-Hant": "下撥阻檔",
+				"ja": "払い落し",
+				"en": "Down Parry"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/SpecialAttack.txt 第 10 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）",
+			"category": "特技",
+			"stats": {
+				"cost": 7,
+				"success": 154,
+				"months": 1,
+				"effect": "提高拦挡的回避率",
+				"detail": "能力值增加 防御 +10；使用比例（估算） 35；损失的干劲（估算） 0；防御成功率（估算） 10；踉跄比例（估算） 0 (0–0)",
+				"unlock": "领取奖励新的防守技（No.89）（条件：拳击场已建成；拳击手取得20以上胜）"
+			}
+		},
+		{
+			"id": "skill-sk10",
+			"names": {
+				"zh-Hans": "交叉反击拳",
+				"zh-Hant": "交叉反擊拳",
+				"ja": "クロスカウンター",
+				"en": "Cross Counter"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/SpecialAttack.txt 第 11 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）",
+			"category": "特技",
+			"stats": {
+				"cost": 25,
+				"success": 550,
+				"months": 1,
+				"effect": "提高反击的发动率",
+				"detail": "能力值增加 防御 +20；使用比例（估算） 35；损失的干劲（估算） 0；防御成功率（估算） 5；踉跄比例（估算） 0 (0–0)",
+				"unlock": "领取奖励新的防守技（No.90）（条件：拳击场已建成；拳击手取得25以上胜）"
+			}
+		},
+		{
+			"id": "skill-sk11",
+			"names": {
+				"zh-Hans": "连击数 +1",
+				"zh-Hant": "連擊次數+1",
+				"ja": "コンボ数 +1",
+				"en": "Combo +1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/SpecialAttack.txt 第 12 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）",
+			"category": "特技",
+			"stats": {
+				"cost": 10,
+				"success": 150,
+				"months": 1,
+				"effect": "比赛时的最大连击数增加1",
+				"detail": "开始时已学会 是；能力值增加 步法 +5；追加连击招式 1；使用比例（估算） 100；损失的干劲（估算） 0；踉跄比例（估算） 0 (0–0)",
+				"unlock": "新游戏开始时即可获得"
+			}
+		},
+		{
+			"id": "skill-sk12",
+			"names": {
+				"zh-Hans": "连击数 +2",
+				"zh-Hant": "連擊次數+2"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/SpecialAttack.txt 第 13 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）",
+			"category": "特技",
+			"stats": {
+				"cost": 25,
+				"success": 375,
+				"months": 1,
+				"effect": "比赛时的最大连击数增加2",
+				"detail": "能力值增加 步法 +5；追加连击招式 2；使用比例（估算） 100；损失的干劲（估算） 0；踉跄比例（估算） 0 (0–0)",
+				"unlock": "领取奖励新的连击技（条件：拳击场已建成；拳击手取得5以上胜）"
+			}
+		},
+		{
+			"id": "skill-sk13",
+			"names": {
+				"zh-Hans": "连击数 +4",
+				"zh-Hant": "連擊次數+4"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/SpecialAttack.txt 第 14 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）",
+			"category": "特技",
+			"stats": {
+				"cost": 50,
+				"success": 750,
+				"months": 1,
+				"effect": "比赛时的最大连击数增加4",
+				"detail": "能力值增加 步法 +5；追加连击招式 4；使用比例（估算） 100；损失的干劲（估算） 0；踉跄比例（估算） 0 (0–0)",
+				"unlock": "领取奖励新的连击技（No.92）（条件：新的连击技已被取走；拳击场已建成；拳击手取得15以上胜）"
+			}
+		},
+		{
+			"id": "skill-sk14",
+			"names": {
+				"zh-Hans": "热衷研究",
+				"zh-Hant": "熱心研究",
+				"ja": "研究熱心",
+				"en": "Detailed Analysis"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/SpecialAttack.txt 第 15 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）",
+			"category": "特技",
+			"stats": {
+				"cost": 10,
+				"success": 150,
+				"months": 1,
+				"effect": "提高比赛时的分析力",
+				"detail": "开始时已学会 是；比赛中获得的微笑 1；使用比例（估算） 100；损失的干劲（估算） 0；踉跄比例（估算） 0 (0–0)",
+				"unlock": "新游戏开始时即可获得"
+			}
+		},
+		{
+			"id": "skill-sk15",
+			"names": {
+				"zh-Hans": "体力强化",
+				"zh-Hant": "體力提升",
+				"ja": "体力向上",
+				"en": "HP Boost"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/SpecialAttack.txt 第 16 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）",
+			"category": "特技",
+			"stats": {
+				"cost": 15,
+				"success": 225,
+				"months": 1,
+				"effect": "体力提升20",
+				"detail": "开始时已学会 是；特训效果 体力恢复 (50%)、体力 +25；使用比例（估算） 100；损失的干劲（估算） 0；踉跄比例（估算） 0 (0–0)",
+				"unlock": "新游戏开始时即可获得"
+			}
+		},
+		{
+			"id": "skill-sk16",
+			"names": {
+				"zh-Hans": "耐力强化",
+				"zh-Hant": "耐力提升",
+				"ja": "スタミナ向上",
+				"en": "Stamina Boost"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/SpecialAttack.txt 第 17 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）",
+			"category": "特技",
+			"stats": {
+				"cost": 10,
+				"success": 150,
+				"months": 1,
+				"effect": "耐力提升20",
+				"detail": "特训效果 耐力恢复 (50%)、耐力 +25；使用比例（估算） 100；损失的干劲（估算） 0；踉跄比例（估算） 0 (0–0)",
+				"unlock": "首次在瀑布修行 等级1中取得第一名",
+				"trialInfo": "6月：体力 / 防御"
+			}
+		},
+		{
+			"id": "skill-sk17",
+			"names": {
+				"zh-Hans": "拳力强化",
+				"zh-Hant": "出拳力提升",
+				"ja": "パンチ力向上",
+				"en": "Punch Boost"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/SpecialAttack.txt 第 18 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）",
+			"category": "特技",
+			"stats": {
+				"cost": 15,
+				"success": 225,
+				"months": 1,
+				"effect": "拳力提升10",
+				"detail": "特训效果 恢复 (50%)、拳力 +25；使用比例（估算） 100；损失的干劲（估算） 0；踉跄比例（估算） 0 (0–0)",
+				"unlock": "首次在跳绳 等级1中取得第一名",
+				"trialInfo": "3月：步法 / 耐力"
+			}
+		},
+		{
+			"id": "skill-sk18",
+			"names": {
+				"zh-Hans": "步法强化",
+				"zh-Hant": "步法提升",
+				"ja": "フットワーク向上",
+				"en": "Footwork Boost"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/SpecialAttack.txt 第 19 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）",
+			"category": "特技",
+			"stats": {
+				"cost": 10,
+				"success": 150,
+				"months": 1,
+				"effect": "步法提升10",
+				"detail": "特训效果 步法 +25；使用比例（估算） 100；损失的干劲（估算） 0；踉跄比例（估算） 0 (0–0)",
+				"unlock": "首次在瀑布修行 等级2中取得第一名",
+				"trialInfo": "6月：体力 / 防御；先在瀑布修行 等级1夺冠"
+			}
+		},
+		{
+			"id": "skill-sk19",
+			"names": {
+				"zh-Hans": "技巧强化",
+				"zh-Hant": "技術力提升",
+				"ja": "技術力向上",
+				"en": "Skill Boost"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/SpecialAttack.txt 第 20 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）",
+			"category": "特技",
+			"stats": {
+				"cost": 15,
+				"success": 225,
+				"months": 1,
+				"effect": "技巧提升5",
+				"detail": "特训效果 技巧 +25；使用比例（估算） 100；损失的干劲（估算） 0；踉跄比例（估算） 0 (0–0)",
+				"unlock": "首次在沙袋 等级2中取得第一名",
+				"trialInfo": "9月：拳力 / 体力；先在沙袋 等级1夺冠"
+			}
+		},
+		{
+			"id": "skill-sk20",
+			"names": {
+				"zh-Hans": "防御强化",
+				"zh-Hant": "防禦力提升",
+				"ja": "防御力向上",
+				"en": "Defense Boost"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/SpecialAttack.txt 第 21 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）",
+			"category": "特技",
+			"stats": {
+				"cost": 10,
+				"success": 150,
+				"months": 1,
+				"effect": "防御提升5",
+				"detail": "特训效果 防御 +25；使用比例（估算） 100；损失的干劲（估算） 0；踉跄比例（估算） 0 (0–0)",
+				"unlock": "首次在躲避乒乓球 等级2中取得第一名",
+				"trialInfo": "12月：防御 / 技巧；先在躲避乒乓球 等级1夺冠"
+			}
+		},
+		{
+			"id": "skill-sk21",
+			"names": {
+				"zh-Hans": "变更风格 近距离拳击手",
+				"zh-Hant": "變更風格 近戰型拳手",
+				"ja": "スタイル変更 インファイター",
+				"en": "Style: Infighter"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/SpecialAttack.txt 第 22 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）",
+			"category": "特技",
+			"stats": {
+				"cost": 15,
+				"success": 225,
+				"months": 1,
+				"effect": "将风格变更为近距离拳击手",
+				"detail": "战斗风格 近距离拳击手；能力值增加 拳力 +15；使用比例（估算） 100；损失的干劲（估算） 0；踉跄比例（估算） 0 (0–0)",
+				"unlock": "领取奖励新的风格（条件：拳击场已建成；拳击手取得10以上胜）"
+			}
+		},
+		{
+			"id": "skill-sk22",
+			"names": {
+				"zh-Hans": "变更风格 远距离拳击手",
+				"zh-Hant": "變更風格 遠攻型拳手",
+				"ja": "スタイル変更 アウトボクサー",
+				"en": "Style: Outfighter"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/SpecialAttack.txt 第 23 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）",
+			"category": "特技",
+			"stats": {
+				"cost": 15,
+				"success": 225,
+				"months": 1,
+				"effect": "将风格变更为远距离拳击手",
+				"detail": "开始时已学会 是；战斗风格 远距离拳击手；能力值增加 步法 +10；使用比例（估算） 100；损失的干劲（估算） 0；踉跄比例（估算） 0 (0–0)",
+				"unlock": "新游戏开始时即可获得"
+			}
+		},
+		{
+			"id": "skill-sk23",
+			"names": {
+				"zh-Hans": "高速移步",
+				"zh-Hant": "高速跳步",
+				"ja": "高速ステップ",
+				"en": "Dart & Dance"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/SpecialAttack.txt 第 24 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）",
+			"category": "特技",
+			"stats": {
+				"cost": 10,
+				"success": 220,
+				"months": 1,
+				"effect": "提高后移步的回避率",
+				"detail": "能力值增加 步法 +10；使用比例（估算） 35；损失的干劲（估算） 5；防御成功率（估算） 10；踉跄比例（估算） 0 (0–0)",
+				"unlock": "领取奖励新的防守技（No.99）（条件：拳击场已建成；拳击手取得18以上胜）"
+			}
+		},
+		{
+			"id": "skill-sg0",
+			"names": {
+				"zh-Hans": "必杀技组合1",
+				"zh-Hant": "必殺技組合 1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/EnemySpGroup.txt 第 1 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）",
+			"category": "对手必杀技组合",
+			"stats": {
+				"moves": "螺旋拳"
+			}
+		},
+		{
+			"id": "skill-sg1",
+			"names": {
+				"zh-Hans": "必杀技组合2",
+				"zh-Hant": "必殺技組合 2"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/EnemySpGroup.txt 第 2 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）",
+			"category": "对手必杀技组合",
+			"stats": {
+				"moves": "螺旋拳、闪击拳"
+			}
+		},
+		{
+			"id": "skill-sg2",
+			"names": {
+				"zh-Hans": "必杀技组合3",
+				"zh-Hant": "必殺技組合 3"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/EnemySpGroup.txt 第 3 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）",
+			"category": "对手必杀技组合",
+			"stats": {
+				"moves": "螺旋拳、闪击拳"
+			}
+		},
+		{
+			"id": "skill-sg3",
+			"names": {
+				"zh-Hans": "必杀技组合4",
+				"zh-Hant": "必殺技組合 4"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/EnemySpGroup.txt 第 4 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）",
+			"category": "对手必杀技组合",
+			"stats": {
+				"moves": "螺旋拳、闪击拳、重击"
+			}
+		},
+		{
+			"id": "skill-sg4",
+			"names": {
+				"zh-Hans": "必杀技组合5",
+				"zh-Hant": "必殺技組合 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/EnemySpGroup.txt 第 5 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）",
+			"category": "对手必杀技组合",
+			"stats": {
+				"moves": "螺旋拳、闪击拳、重击"
+			}
+		},
+		{
+			"id": "skill-sg5",
+			"names": {
+				"zh-Hans": "必杀技组合6",
+				"zh-Hant": "必殺技組合 6"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/EnemySpGroup.txt 第 6 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）",
+			"category": "对手必杀技组合",
+			"stats": {
+				"moves": "螺旋拳、闪击拳、重击"
+			}
+		},
+		{
+			"id": "skill-sg6",
+			"names": {
+				"zh-Hans": "必杀技组合7",
+				"zh-Hant": "必殺技組合 7"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/EnemySpGroup.txt 第 7 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）",
+			"category": "对手必杀技组合",
+			"stats": {
+				"moves": "螺旋拳、闪击拳、重击、全重猛击"
+			}
+		},
+		{
+			"id": "skill-sg7",
+			"names": {
+				"zh-Hans": "必杀技组合8",
+				"zh-Hant": "必殺技組合 8"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/EnemySpGroup.txt 第 8 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）",
+			"category": "对手必杀技组合",
+			"stats": {
+				"moves": "螺旋拳、闪击拳、重击、全重猛击"
+			}
+		},
+		{
+			"id": "skill-sg8",
+			"names": {
+				"zh-Hans": "必杀技组合9",
+				"zh-Hant": "必殺技組合 9"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/EnemySpGroup.txt 第 9 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）",
+			"category": "对手必杀技组合",
+			"stats": {
+				"moves": "螺旋拳、闪击拳、重击、全重猛击"
+			}
+		},
+		{
+			"id": "skill-sg9",
+			"names": {
+				"zh-Hans": "必杀技组合10",
+				"zh-Hant": "必殺技組合 10"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/EnemySpGroup.txt 第 10 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）",
+			"category": "对手必杀技组合",
+			"stats": {
+				"moves": "螺旋拳、闪击拳、重击、全重猛击、向下猛击"
+			}
+		},
+		{
+			"id": "skill-sg10",
+			"names": {
+				"zh-Hans": "必杀技组合11",
+				"zh-Hant": "必殺技組合 11"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/EnemySpGroup.txt 第 11 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）",
+			"category": "对手必杀技组合",
+			"stats": {
+				"moves": "螺旋拳、闪击拳、重击、全重猛击、向下猛击"
+			}
+		},
+		{
+			"id": "skill-sg11",
+			"names": {
+				"zh-Hans": "必杀技组合12",
+				"zh-Hant": "必殺技組合 12"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/EnemySpGroup.txt 第 12 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）",
+			"category": "对手必杀技组合",
+			"stats": {
+				"moves": "变更风格 远距离拳击手、螺旋拳"
+			}
+		},
+		{
+			"id": "skill-sg12",
+			"names": {
+				"zh-Hans": "必杀技组合13",
+				"zh-Hant": "必殺技組合 13"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/EnemySpGroup.txt 第 13 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）",
+			"category": "对手必杀技组合",
+			"stats": {
+				"moves": "变更风格 远距离拳击手、螺旋拳、闪击拳"
+			}
+		},
+		{
+			"id": "skill-sg13",
+			"names": {
+				"zh-Hans": "必杀技组合14",
+				"zh-Hant": "必殺技組合 14"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/EnemySpGroup.txt 第 14 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）",
+			"category": "对手必杀技组合",
+			"stats": {
+				"moves": "变更风格 远距离拳击手、螺旋拳、闪击拳"
+			}
+		},
+		{
+			"id": "skill-sg14",
+			"names": {
+				"zh-Hans": "必杀技组合15",
+				"zh-Hant": "必殺技組合 15"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/EnemySpGroup.txt 第 15 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）",
+			"category": "对手必杀技组合",
+			"stats": {
+				"moves": "变更风格 远距离拳击手、螺旋拳、闪击拳、重击"
+			}
+		},
+		{
+			"id": "skill-sg15",
+			"names": {
+				"zh-Hans": "必杀技组合16",
+				"zh-Hant": "必殺技組合 16"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/EnemySpGroup.txt 第 16 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）",
+			"category": "对手必杀技组合",
+			"stats": {
+				"moves": "变更风格 远距离拳击手、螺旋拳、闪击拳、重击"
+			}
+		},
+		{
+			"id": "skill-sg16",
+			"names": {
+				"zh-Hans": "必杀技组合17",
+				"zh-Hant": "必殺技組合 17"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/EnemySpGroup.txt 第 17 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）",
+			"category": "对手必杀技组合",
+			"stats": {
+				"moves": "变更风格 远距离拳击手、螺旋拳、闪击拳、重击"
+			}
+		},
+		{
+			"id": "skill-sg17",
+			"names": {
+				"zh-Hans": "必杀技组合18",
+				"zh-Hant": "必殺技組合 18"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/EnemySpGroup.txt 第 18 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）",
+			"category": "对手必杀技组合",
+			"stats": {
+				"moves": "变更风格 远距离拳击手、螺旋拳、闪击拳、重击、全重猛击"
+			}
+		},
+		{
+			"id": "skill-sg18",
+			"names": {
+				"zh-Hans": "必杀技组合19",
+				"zh-Hant": "必殺技組合 19"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/EnemySpGroup.txt 第 19 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）",
+			"category": "对手必杀技组合",
+			"stats": {
+				"moves": "变更风格 远距离拳击手、螺旋拳、闪击拳、重击、全重猛击"
+			}
+		},
+		{
+			"id": "skill-sg19",
+			"names": {
+				"zh-Hans": "必杀技组合20",
+				"zh-Hant": "必殺技組合 20"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/EnemySpGroup.txt 第 20 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）",
+			"category": "对手必杀技组合",
+			"stats": {
+				"moves": "变更风格 远距离拳击手、螺旋拳、闪击拳、重击、全重猛击"
+			}
+		},
+		{
+			"id": "skill-sg20",
+			"names": {
+				"zh-Hans": "必杀技组合21",
+				"zh-Hant": "必殺技組合 21"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/EnemySpGroup.txt 第 21 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）",
+			"category": "对手必杀技组合",
+			"stats": {
+				"moves": "变更风格 远距离拳击手、螺旋拳、闪击拳、重击、全重猛击、向下猛击"
+			}
+		},
+		{
+			"id": "skill-sg21",
+			"names": {
+				"zh-Hans": "必杀技组合22",
+				"zh-Hant": "必殺技組合 22"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/EnemySpGroup.txt 第 22 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）",
+			"category": "对手必杀技组合",
+			"stats": {
+				"moves": "变更风格 远距离拳击手、螺旋拳、闪击拳、重击、全重猛击、向下猛击"
+			}
+		},
+		{
+			"id": "skill-sg22",
+			"names": {
+				"zh-Hans": "必杀技组合23",
+				"zh-Hant": "必殺技組合 23"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/EnemySpGroup.txt 第 23 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）",
+			"category": "对手必杀技组合",
+			"stats": {
+				"moves": "变更风格 近距离拳击手、螺旋拳"
+			}
+		},
+		{
+			"id": "skill-sg23",
+			"names": {
+				"zh-Hans": "必杀技组合24",
+				"zh-Hant": "必殺技組合 24"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/EnemySpGroup.txt 第 24 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）",
+			"category": "对手必杀技组合",
+			"stats": {
+				"moves": "变更风格 近距离拳击手、螺旋拳、闪击拳"
+			}
+		},
+		{
+			"id": "skill-sg24",
+			"names": {
+				"zh-Hans": "必杀技组合25",
+				"zh-Hant": "必殺技組合 25"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/EnemySpGroup.txt 第 25 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）",
+			"category": "对手必杀技组合",
+			"stats": {
+				"moves": "变更风格 近距离拳击手、螺旋拳、闪击拳"
+			}
+		},
+		{
+			"id": "skill-sg25",
+			"names": {
+				"zh-Hans": "必杀技组合26",
+				"zh-Hant": "必殺技組合 26"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/EnemySpGroup.txt 第 26 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）",
+			"category": "对手必杀技组合",
+			"stats": {
+				"moves": "变更风格 近距离拳击手、螺旋拳、闪击拳、重击"
+			}
+		},
+		{
+			"id": "skill-sg26",
+			"names": {
+				"zh-Hans": "必杀技组合27",
+				"zh-Hant": "必殺技組合 27"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/EnemySpGroup.txt 第 27 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）",
+			"category": "对手必杀技组合",
+			"stats": {
+				"moves": "变更风格 近距离拳击手、螺旋拳、闪击拳、重击"
+			}
+		},
+		{
+			"id": "skill-sg27",
+			"names": {
+				"zh-Hans": "必杀技组合28",
+				"zh-Hant": "必殺技組合 28"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/EnemySpGroup.txt 第 28 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）",
+			"category": "对手必杀技组合",
+			"stats": {
+				"moves": "变更风格 近距离拳击手、螺旋拳、闪击拳、重击"
+			}
+		},
+		{
+			"id": "skill-sg28",
+			"names": {
+				"zh-Hans": "必杀技组合29",
+				"zh-Hant": "必殺技組合 29"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/EnemySpGroup.txt 第 29 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）",
+			"category": "对手必杀技组合",
+			"stats": {
+				"moves": "变更风格 近距离拳击手、螺旋拳、闪击拳、重击、全重猛击"
+			}
+		},
+		{
+			"id": "skill-sg29",
+			"names": {
+				"zh-Hans": "必杀技组合30",
+				"zh-Hant": "必殺技組合 30"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/EnemySpGroup.txt 第 30 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）",
+			"category": "对手必杀技组合",
+			"stats": {
+				"moves": "变更风格 近距离拳击手、螺旋拳、闪击拳、重击、全重猛击"
+			}
+		},
+		{
+			"id": "skill-sg30",
+			"names": {
+				"zh-Hans": "必杀技组合31",
+				"zh-Hant": "必殺技組合 31"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/EnemySpGroup.txt 第 31 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）",
+			"category": "对手必杀技组合",
+			"stats": {
+				"moves": "变更风格 近距离拳击手、螺旋拳、闪击拳、重击、全重猛击"
+			}
+		},
+		{
+			"id": "skill-sg31",
+			"names": {
+				"zh-Hans": "必杀技组合32",
+				"zh-Hant": "必殺技組合 32"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/EnemySpGroup.txt 第 32 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）",
+			"category": "对手必杀技组合",
+			"stats": {
+				"moves": "变更风格 近距离拳击手、螺旋拳、闪击拳、重击、全重猛击、向下猛击"
+			}
+		},
+		{
+			"id": "skill-sg32",
+			"names": {
+				"zh-Hans": "必杀技组合33",
+				"zh-Hant": "必殺技組合 33"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/EnemySpGroup.txt 第 33 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）",
+			"category": "对手必杀技组合",
+			"stats": {
+				"moves": "变更风格 近距离拳击手、螺旋拳、闪击拳、重击、全重猛击、向下猛击"
+			}
+		}
+	]
+}

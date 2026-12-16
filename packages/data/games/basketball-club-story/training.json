@@ -1,0 +1,1006 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "basketball-club-story",
+	"type": "training",
+	"label": "球员特训消耗与效果",
+	"columns": {
+		"kind": {
+			"label": "专项"
+		},
+		"level": {
+			"label": "等级"
+		},
+		"cost": {
+			"label": "消耗特训点"
+		},
+		"satisfaction": {
+			"label": "消耗满意点"
+		},
+		"stamina": {
+			"label": "耐力"
+		},
+		"shooting": {
+			"label": "投篮"
+		},
+		"dribble": {
+			"label": "运球"
+		},
+		"pass": {
+			"label": "传球"
+		},
+		"defense": {
+			"label": "防守"
+		},
+		"jump": {
+			"label": "弹跳"
+		},
+		"unlock": {
+			"label": "出现条件"
+		},
+		"next": {
+			"label": "下一项特训与所需次数（估计）"
+		}
+	},
+	"items": [
+		{
+			"id": "training-1",
+			"names": {
+				"zh-Hans": "慢跑",
+				"zh-Hant": "慢跑",
+				"ja": "ジョギング",
+				"en": "Jogging"
+			},
+			"stats": {
+				"kind": "耐力",
+				"level": 1,
+				"cost": 7,
+				"stamina": 1,
+				"shooting": 1,
+				"unlock": "初始",
+				"next": "游泳：10次"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 1 行（编号 0）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；成长值及初始条件：https://wikiwiki.jp/kairoparknew/basket/08"
+		},
+		{
+			"id": "training-2",
+			"names": {
+				"zh-Hans": "游泳",
+				"zh-Hant": "游泳",
+				"ja": "水泳",
+				"en": "Swimming"
+			},
+			"stats": {
+				"kind": "耐力",
+				"level": 2,
+				"cost": 11,
+				"stamina": 2,
+				"shooting": 1,
+				"dribble": 1,
+				"next": "往返跑：15次"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 2 行（编号 1）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；成长值及初始条件：https://wikiwiki.jp/kairoparknew/basket/08"
+		},
+		{
+			"id": "training-3",
+			"names": {
+				"zh-Hans": "往返跑",
+				"zh-Hant": "折返跑",
+				"ja": "シャトルラン"
+			},
+			"stats": {
+				"kind": "耐力",
+				"level": 3,
+				"cost": 15,
+				"stamina": 2,
+				"shooting": 2,
+				"dribble": 1,
+				"pass": 1,
+				"defense": 1,
+				"jump": 1,
+				"next": "全程马拉松：22次"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 3 行（编号 2）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；成长值及初始条件：https://wikiwiki.jp/kairoparknew/basket/08"
+		},
+		{
+			"id": "training-4",
+			"names": {
+				"zh-Hans": "全程马拉松",
+				"ja": "フルマラソン",
+				"zh-Hant": "全程馬拉松",
+				"en": "Full Marathon"
+			},
+			"stats": {
+				"kind": "耐力",
+				"level": 4,
+				"cost": 22,
+				"stamina": 3,
+				"shooting": 2,
+				"dribble": 1,
+				"pass": 1,
+				"defense": 1,
+				"jump": 1,
+				"next": "瀑布修行：25次"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 4 行（编号 3）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；成长值及初始条件：https://wikiwiki.jp/kairoparknew/basket/08"
+		},
+		{
+			"id": "training-5",
+			"names": {
+				"zh-Hans": "瀑布修行",
+				"zh-Hant": "瀑布修行",
+				"ja": "滝にうたれる",
+				"en": "Zen Waterfall"
+			},
+			"stats": {
+				"kind": "耐力",
+				"level": 5,
+				"cost": 31,
+				"stamina": 3,
+				"shooting": 2,
+				"dribble": 1,
+				"pass": 1,
+				"defense": 1,
+				"jump": 1,
+				"next": "环日本一周：25次"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 5 行（编号 4）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；成长值及初始条件：https://wikiwiki.jp/kairoparknew/basket/08"
+		},
+		{
+			"id": "training-6",
+			"names": {
+				"zh-Hans": "环日本一周",
+				"ja": "日本一周",
+				"zh-Hant": "環繞日本一圈"
+			},
+			"otherNames": [
+				{
+					"name": "环游日本",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"kind": "耐力",
+				"level": 6,
+				"cost": 43,
+				"stamina": 3,
+				"shooting": 2,
+				"dribble": 2,
+				"pass": 1,
+				"defense": 1,
+				"jump": 1
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 6 行（编号 5）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；成长值及初始条件：https://wikiwiki.jp/kairoparknew/basket/08"
+		},
+		{
+			"id": "training-7",
+			"names": {
+				"zh-Hans": "姿势练习",
+				"ja": "フォーム練習",
+				"zh-Hant": "姿勢練習"
+			},
+			"otherNames": [
+				{
+					"name": "投篮姿势练习",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"kind": "投篮",
+				"level": 1,
+				"cost": 7,
+				"shooting": 1,
+				"dribble": 1,
+				"unlock": "初始",
+				"next": "投篮竞赛：8次"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 7 行（编号 6）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；成长值及初始条件：https://wikiwiki.jp/kairoparknew/basket/08"
+		},
+		{
+			"id": "training-8",
+			"names": {
+				"zh-Hans": "投篮竞赛",
+				"ja": "玉入れ競争",
+				"zh-Hant": "投籃競賽"
+			},
+			"otherNames": [
+				{
+					"name": "投球入筐比赛",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"kind": "投篮",
+				"level": 2,
+				"cost": 11,
+				"shooting": 2,
+				"dribble": 1,
+				"pass": 1,
+				"next": "腿部训练：13次"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 8 行（编号 7）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；成长值及初始条件：https://wikiwiki.jp/kairoparknew/basket/08"
+		},
+		{
+			"id": "training-9",
+			"names": {
+				"zh-Hans": "腿部训练",
+				"ja": "ステップ",
+				"zh-Hant": "腿部訓練"
+			},
+			"otherNames": [
+				{
+					"name": "脚步练习",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"kind": "投篮",
+				"level": 3,
+				"cost": 15,
+				"stamina": 1,
+				"shooting": 2,
+				"dribble": 2,
+				"pass": 1,
+				"defense": 1,
+				"jump": 1,
+				"next": "负重训练：20次"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 9 行（编号 8）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；成长值及初始条件：https://wikiwiki.jp/kairoparknew/basket/08"
+		},
+		{
+			"id": "training-10",
+			"names": {
+				"zh-Hans": "负重训练",
+				"ja": "ｳｪｲﾄﾄﾚｰﾆﾝｸﾞ",
+				"zh-Hant": "重量訓練",
+				"en": "Weight Lifting"
+			},
+			"stats": {
+				"kind": "投篮",
+				"level": 4,
+				"cost": 22,
+				"stamina": 1,
+				"shooting": 3,
+				"dribble": 2,
+				"pass": 1,
+				"defense": 1,
+				"jump": 1,
+				"next": "1000次投篮：25次"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 10 行（编号 9）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；成长值及初始条件：https://wikiwiki.jp/kairoparknew/basket/08"
+		},
+		{
+			"id": "training-11",
+			"names": {
+				"zh-Hans": "1000次投篮",
+				"ja": "1000本ｼｭｰﾄ",
+				"zh-Hant": "投籃1000次"
+			},
+			"otherNames": [
+				{
+					"name": "千次投篮",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"kind": "投篮",
+				"level": 5,
+				"cost": 31,
+				"stamina": 1,
+				"shooting": 3,
+				"dribble": 2,
+				"pass": 1,
+				"defense": 1,
+				"jump": 1,
+				"next": "无限次投篮：25次"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 11 行（编号 10）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；成长值及初始条件：https://wikiwiki.jp/kairoparknew/basket/08"
+		},
+		{
+			"id": "training-12",
+			"names": {
+				"zh-Hans": "无限次投篮",
+				"ja": "∞本シュート",
+				"zh-Hant": "投籃無限次"
+			},
+			"otherNames": [
+				{
+					"name": "无限投篮",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"kind": "投篮",
+				"level": 6,
+				"cost": 43,
+				"stamina": 1,
+				"shooting": 3,
+				"dribble": 2,
+				"pass": 2,
+				"defense": 1,
+				"jump": 1
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 12 行（编号 11）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；成长值及初始条件：https://wikiwiki.jp/kairoparknew/basket/08"
+		},
+		{
+			"id": "training-13",
+			"names": {
+				"zh-Hans": "带球散步",
+				"ja": "ボールと散歩",
+				"zh-Hant": "和籃球去散步",
+				"en": "Walk the Ball"
+			},
+			"stats": {
+				"kind": "运球",
+				"level": 1,
+				"cost": 7,
+				"dribble": 1,
+				"pass": 1,
+				"unlock": "球队等级3",
+				"next": "节奏训练：10次"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 13 行（编号 12）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；成长值及初始条件：https://wikiwiki.jp/kairoparknew/basket/08"
+		},
+		{
+			"id": "training-14",
+			"names": {
+				"zh-Hans": "节奏训练",
+				"ja": "メトロノーム",
+				"zh-Hant": "節奏訓練"
+			},
+			"otherNames": [
+				{
+					"name": "节拍器",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"kind": "运球",
+				"level": 2,
+				"cost": 11,
+				"dribble": 2,
+				"pass": 1,
+				"defense": 1,
+				"next": "步法练习：15次"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 14 行（编号 13）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；成长值及初始条件：https://wikiwiki.jp/kairoparknew/basket/08"
+		},
+		{
+			"id": "training-15",
+			"names": {
+				"zh-Hans": "步法练习",
+				"ja": "ﾌｯﾄﾜｰｸ練習",
+				"zh-Hant": "步法練習"
+			},
+			"otherNames": [
+				{
+					"name": "步法训练",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"kind": "运球",
+				"level": 3,
+				"cost": 15,
+				"stamina": 1,
+				"shooting": 1,
+				"dribble": 2,
+				"pass": 2,
+				"defense": 1,
+				"jump": 1,
+				"next": "双手练习：22次"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 15 行（编号 14）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；成长值及初始条件：https://wikiwiki.jp/kairoparknew/basket/08"
+		},
+		{
+			"id": "training-16",
+			"names": {
+				"zh-Hans": "双手练习",
+				"ja": "両手練習",
+				"zh-Hant": "雙手練習",
+				"en": "Two-Hand Practice"
+			},
+			"stats": {
+				"kind": "运球",
+				"level": 4,
+				"cost": 22,
+				"stamina": 1,
+				"shooting": 1,
+				"dribble": 3,
+				"pass": 2,
+				"defense": 1,
+				"jump": 1,
+				"next": "与球交友：25次"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 16 行（编号 15）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；成长值及初始条件：https://wikiwiki.jp/kairoparknew/basket/08"
+		},
+		{
+			"id": "training-17",
+			"names": {
+				"zh-Hans": "与球交友",
+				"ja": "ボールと親友",
+				"zh-Hant": "和籃球變成好朋友"
+			},
+			"otherNames": [
+				{
+					"name": "与球为友",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"kind": "运球",
+				"level": 5,
+				"cost": 31,
+				"stamina": 1,
+				"shooting": 1,
+				"dribble": 3,
+				"pass": 2,
+				"defense": 1,
+				"jump": 1,
+				"next": "变成篮球：25次"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 17 行（编号 16）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；成长值及初始条件：https://wikiwiki.jp/kairoparknew/basket/08"
+		},
+		{
+			"id": "training-18",
+			"names": {
+				"zh-Hans": "变成篮球",
+				"ja": "ボールになる",
+				"zh-Hant": "變成籃球"
+			},
+			"otherNames": [
+				{
+					"name": "化身篮球",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"kind": "运球",
+				"level": 6,
+				"cost": 43,
+				"stamina": 1,
+				"shooting": 1,
+				"dribble": 3,
+				"pass": 2,
+				"defense": 2,
+				"jump": 1
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 18 行（编号 17）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；成长值及初始条件：https://wikiwiki.jp/kairoparknew/basket/08"
+		},
+		{
+			"id": "training-19",
+			"names": {
+				"zh-Hans": "手腕拉伸",
+				"ja": "手首ｽﾄﾚｯﾁ",
+				"zh-Hant": "手腕伸展",
+				"en": "Wrist Stretches"
+			},
+			"stats": {
+				"kind": "传球",
+				"level": 1,
+				"cost": 7,
+				"pass": 1,
+				"defense": 1,
+				"unlock": "初始",
+				"next": "劈瓦：13次"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 19 行（编号 18）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；成长值及初始条件：https://wikiwiki.jp/kairoparknew/basket/08"
+		},
+		{
+			"id": "training-20",
+			"names": {
+				"zh-Hans": "劈瓦",
+				"zh-Hant": "劈瓦",
+				"ja": "瓦割り",
+				"en": "Karate Chop"
+			},
+			"stats": {
+				"kind": "传球",
+				"level": 2,
+				"cost": 11,
+				"pass": 2,
+				"defense": 1,
+				"jump": 1,
+				"next": "空投1000次：18次"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 20 行（编号 19）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；成长值及初始条件：https://wikiwiki.jp/kairoparknew/basket/08"
+		},
+		{
+			"id": "training-21",
+			"names": {
+				"zh-Hans": "空投1000次",
+				"ja": "素振り1000回",
+				"zh-Hant": "空揮1000次"
+			},
+			"otherNames": [
+				{
+					"name": "千次挥棒",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"kind": "传球",
+				"level": 3,
+				"cost": 15,
+				"stamina": 1,
+				"shooting": 1,
+				"dribble": 1,
+				"pass": 2,
+				"defense": 2,
+				"jump": 1,
+				"next": "引体向上：25次"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 21 行（编号 20）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；成长值及初始条件：https://wikiwiki.jp/kairoparknew/basket/08"
+		},
+		{
+			"id": "training-22",
+			"names": {
+				"zh-Hans": "引体向上",
+				"ja": "懸垂",
+				"zh-Hant": "吊單槓",
+				"en": "Chin-ups"
+			},
+			"stats": {
+				"kind": "传球",
+				"level": 4,
+				"cost": 22,
+				"stamina": 1,
+				"shooting": 1,
+				"dribble": 1,
+				"pass": 3,
+				"defense": 2,
+				"jump": 1,
+				"next": "空气拳击：25次"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 22 行（编号 21）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；成长值及初始条件：https://wikiwiki.jp/kairoparknew/basket/08"
+		},
+		{
+			"id": "training-23",
+			"names": {
+				"zh-Hans": "空气拳击",
+				"ja": "ｼｬﾄﾞｳﾎﾞｸｼﾝｸﾞ",
+				"zh-Hant": "空氣拳擊"
+			},
+			"otherNames": [
+				{
+					"name": "空击训练",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"kind": "传球",
+				"level": 5,
+				"cost": 31,
+				"stamina": 1,
+				"shooting": 1,
+				"dribble": 1,
+				"pass": 3,
+				"defense": 2,
+				"jump": 1,
+				"next": "使用魔球：25次"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 23 行（编号 22）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；成长值及初始条件：https://wikiwiki.jp/kairoparknew/basket/08"
+		},
+		{
+			"id": "training-24",
+			"names": {
+				"zh-Hans": "使用魔球",
+				"zh-Hant": "使用魔球",
+				"ja": "魔球を使う",
+				"en": "Ultra Ball"
+			},
+			"stats": {
+				"kind": "传球",
+				"level": 6,
+				"cost": 43,
+				"stamina": 1,
+				"shooting": 1,
+				"dribble": 1,
+				"pass": 3,
+				"defense": 2,
+				"jump": 2
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 24 行（编号 23）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；成长值及初始条件：https://wikiwiki.jp/kairoparknew/basket/08"
+		},
+		{
+			"id": "training-25",
+			"names": {
+				"zh-Hans": "变成墙壁",
+				"ja": "壁になる",
+				"zh-Hant": "變成牆壁"
+			},
+			"otherNames": [
+				{
+					"name": "化身高墙",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"kind": "防守",
+				"level": 1,
+				"cost": 7,
+				"defense": 1,
+				"jump": 1,
+				"unlock": "球队等级2",
+				"next": "举重：16次"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 25 行（编号 24）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；成长值及初始条件：https://wikiwiki.jp/kairoparknew/basket/08"
+		},
+		{
+			"id": "training-26",
+			"names": {
+				"zh-Hans": "举重",
+				"ja": "バーベル上げ",
+				"zh-Hant": "舉槓鈴"
+			},
+			"otherNames": [
+				{
+					"name": "举杠铃",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"kind": "防守",
+				"level": 2,
+				"cost": 11,
+				"stamina": 1,
+				"defense": 2,
+				"jump": 1,
+				"next": "撞击训练：21次"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 26 行（编号 25）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；成长值及初始条件：https://wikiwiki.jp/kairoparknew/basket/08"
+		},
+		{
+			"id": "training-27",
+			"names": {
+				"zh-Hans": "撞击训练",
+				"ja": "ぶつかり稽古",
+				"zh-Hant": "推擠訓練"
+			},
+			"otherNames": [
+				{
+					"name": "冲撞练习",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"kind": "防守",
+				"level": 3,
+				"cost": 15,
+				"stamina": 1,
+				"shooting": 1,
+				"dribble": 1,
+				"pass": 1,
+				"defense": 2,
+				"jump": 2,
+				"next": "瑜伽树姿：28次"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 27 行（编号 26）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；成长值及初始条件：https://wikiwiki.jp/kairoparknew/basket/08"
+		},
+		{
+			"id": "training-28",
+			"names": {
+				"zh-Hans": "瑜伽树姿",
+				"ja": "木のポーズ",
+				"zh-Hant": "瑜伽樹姿"
+			},
+			"otherNames": [
+				{
+					"name": "树式站姿",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"kind": "防守",
+				"level": 4,
+				"cost": 22,
+				"stamina": 1,
+				"shooting": 1,
+				"dribble": 1,
+				"pass": 1,
+				"defense": 3,
+				"jump": 2,
+				"next": "摩擦御寒：25次"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 28 行（编号 27）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；成长值及初始条件：https://wikiwiki.jp/kairoparknew/basket/08"
+		},
+		{
+			"id": "training-29",
+			"names": {
+				"zh-Hans": "摩擦御寒",
+				"ja": "寒風摩擦",
+				"zh-Hant": "乾布摩擦"
+			},
+			"otherNames": [
+				{
+					"name": "寒风擦身",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"kind": "防守",
+				"level": 5,
+				"cost": 31,
+				"stamina": 1,
+				"shooting": 1,
+				"dribble": 1,
+				"pass": 1,
+				"defense": 3,
+				"jump": 2,
+				"next": "念力屏障：25次"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 29 行（编号 28）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；成长值及初始条件：https://wikiwiki.jp/kairoparknew/basket/08"
+		},
+		{
+			"id": "training-30",
+			"names": {
+				"zh-Hans": "念力屏障",
+				"zh-Hant": "念力屏障",
+				"ja": "思念シールド"
+			},
+			"otherNames": [
+				{
+					"name": "意念护盾",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"kind": "防守",
+				"level": 6,
+				"cost": 43,
+				"stamina": 2,
+				"shooting": 1,
+				"dribble": 1,
+				"pass": 1,
+				"defense": 3,
+				"jump": 2
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 30 行（编号 29）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；成长值及初始条件：https://wikiwiki.jp/kairoparknew/basket/08"
+		},
+		{
+			"id": "training-31",
+			"names": {
+				"zh-Hans": "纵跳",
+				"ja": "垂直跳び",
+				"en": "Vertical Jump",
+				"zh-Hant": "垂直跳躍"
+			},
+			"otherNames": [
+				{
+					"name": "原地纵跳",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"kind": "弹跳",
+				"level": 1,
+				"cost": 7,
+				"stamina": 1,
+				"jump": 1,
+				"unlock": "球队等级4",
+				"next": "蚱蜢的心境：10次"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 31 行（编号 30）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；成长值及初始条件：https://wikiwiki.jp/kairoparknew/basket/08"
+		},
+		{
+			"id": "training-32",
+			"names": {
+				"zh-Hans": "蚱蜢的心境",
+				"zh-Hant": "蚱蜢的心境",
+				"ja": "ﾊﾞｯﾀの気持ち"
+			},
+			"otherNames": [
+				{
+					"name": "蚱蜢体验",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"kind": "弹跳",
+				"level": 2,
+				"cost": 11,
+				"stamina": 1,
+				"shooting": 1,
+				"jump": 2,
+				"next": "蛙跳：15次"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 32 行（编号 31）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；成长值及初始条件：https://wikiwiki.jp/kairoparknew/basket/08"
+		},
+		{
+			"id": "training-33",
+			"names": {
+				"zh-Hans": "蛙跳",
+				"zh-Hant": "蛙跳",
+				"ja": "蛙ジャンプ",
+				"en": "Frog Jumps"
+			},
+			"stats": {
+				"kind": "弹跳",
+				"level": 3,
+				"cost": 15,
+				"stamina": 2,
+				"shooting": 1,
+				"dribble": 1,
+				"pass": 1,
+				"defense": 1,
+				"jump": 2,
+				"next": "跑酷：22次"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 33 行（编号 32）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；成长值及初始条件：https://wikiwiki.jp/kairoparknew/basket/08"
+		},
+		{
+			"id": "training-34",
+			"names": {
+				"zh-Hans": "跑酷",
+				"zh-Hant": "跑酷",
+				"ja": "パルクール",
+				"en": "Parkour"
+			},
+			"stats": {
+				"kind": "弹跳",
+				"level": 4,
+				"cost": 22,
+				"stamina": 2,
+				"shooting": 1,
+				"dribble": 1,
+				"pass": 1,
+				"defense": 1,
+				"jump": 3,
+				"next": "跳跃麻树：25次"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 34 行（编号 33）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；成长值及初始条件：https://wikiwiki.jp/kairoparknew/basket/08"
+		},
+		{
+			"id": "training-35",
+			"names": {
+				"zh-Hans": "跳跃麻树",
+				"ja": "麻の木ｼﾞｬﾝﾌﾟ",
+				"zh-Hant": "跳躍麻樹"
+			},
+			"otherNames": [
+				{
+					"name": "跳越麻秆",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"kind": "弹跳",
+				"level": 5,
+				"cost": 31,
+				"stamina": 2,
+				"shooting": 1,
+				"dribble": 1,
+				"pass": 1,
+				"defense": 1,
+				"jump": 3,
+				"next": "浮空：25次"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 35 行（编号 34）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；成长值及初始条件：https://wikiwiki.jp/kairoparknew/basket/08"
+		},
+		{
+			"id": "training-36",
+			"names": {
+				"zh-Hans": "浮空",
+				"zh-Hant": "浮空",
+				"ja": "空中浮遊"
+			},
+			"otherNames": [
+				{
+					"name": "空中漂浮",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"kind": "弹跳",
+				"level": 6,
+				"cost": 43,
+				"stamina": 2,
+				"shooting": 2,
+				"dribble": 1,
+				"pass": 1,
+				"defense": 1,
+				"jump": 3
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 36 行（编号 35）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；成长值及初始条件：https://wikiwiki.jp/kairoparknew/basket/08"
+		},
+		{
+			"id": "training-37",
+			"names": {
+				"zh-Hans": "一夜好眠",
+				"zh-Hant": "一夜好眠",
+				"ja": "ぐっすり快眠"
+			},
+			"otherNames": [
+				{
+					"name": "酣睡",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"kind": "恢复",
+				"level": 1,
+				"satisfaction": 20,
+				"stamina": 1,
+				"shooting": 1,
+				"dribble": 1,
+				"pass": 1,
+				"defense": 1,
+				"jump": 1,
+				"unlock": "初始"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/basket/08"
+		}
+	]
+}

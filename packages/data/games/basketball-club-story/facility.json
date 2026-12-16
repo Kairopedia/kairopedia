@@ -1,0 +1,2096 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "basketball-club-story",
+	"type": "facility",
+	"label": "设施建造与等级收益",
+	"columns": {
+		"kind": {
+			"label": "类别"
+		},
+		"build": {
+			"label": "建造费用（追加比例为估算）"
+		},
+		"price": {
+			"label": "商店价格"
+		},
+		"time": {
+			"label": "建造时间"
+		},
+		"unlock": {
+			"label": "获取方法"
+		},
+		"income": {
+			"label": "收入（Lv1→10）"
+		},
+		"upkeep": {
+			"label": "维护（Lv1→10）"
+		},
+		"popularity": {
+			"label": "人气（Lv1→10）"
+		},
+		"capacity": {
+			"label": "持有（Lv1→10）"
+		},
+		"exp": {
+			"label": "篮球经验值（Lv1→10）"
+		},
+		"satisfaction": {
+			"label": "满意点（Lv1→10）"
+		},
+		"shopping": {
+			"label": "购物点（Lv1→10）"
+		},
+		"training": {
+			"label": "特训点（Lv1→10）"
+		},
+		"cheer": {
+			"label": "声援气势（Lv1→10）"
+		},
+		"fanReward": {
+			"label": "铁杆球迷条件与奖励"
+		}
+	},
+	"items": [
+		{
+			"id": "facility-f0",
+			"names": {
+				"zh-Hans": "白砖",
+				"zh-Hant": "白磚",
+				"ja": "白レンガ",
+				"en": "White Brick Paving"
+			},
+			"stats": {
+				"kind": "装饰",
+				"build": "50G",
+				"price": "10 购物点",
+				"unlock": "初始拥有或设施商店购买",
+				"popularity": "1 → 105"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 1 行（编号 0）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-f1",
+			"names": {
+				"zh-Hans": "瓷砖",
+				"zh-Hant": "磁磚",
+				"ja": "タイル",
+				"en": "Tile"
+			},
+			"stats": {
+				"kind": "装饰",
+				"build": "70G",
+				"price": "10 购物点",
+				"unlock": "初始拥有或设施商店购买",
+				"popularity": "1 → 105"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 2 行（编号 1）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-f2",
+			"names": {
+				"zh-Hans": "红砖",
+				"zh-Hant": "紅磚",
+				"ja": "赤レンガ",
+				"en": "Red Brick Paving"
+			},
+			"stats": {
+				"kind": "装饰",
+				"build": "100G",
+				"price": "11 购物点",
+				"unlock": "初始拥有或设施商店购买",
+				"popularity": "1 → 105"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 3 行（编号 2）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-f3",
+			"names": {
+				"zh-Hans": "大块瓷砖",
+				"zh-Hant": "大片磁磚",
+				"ja": "大きいタイル",
+				"en": "Large Tile"
+			},
+			"stats": {
+				"kind": "装饰",
+				"build": "120G",
+				"price": "11 购物点",
+				"unlock": "初始拥有或设施商店购买",
+				"popularity": "1 → 105"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 4 行（编号 3）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-f4",
+			"names": {
+				"zh-Hans": "彩色瓷砖",
+				"zh-Hant": "彩色磁磚",
+				"ja": "カラータイル",
+				"en": "Color Tile"
+			},
+			"stats": {
+				"kind": "装饰",
+				"build": "150G",
+				"price": "12 购物点",
+				"unlock": "顾客钓鱼人成为铁杆球迷 (球迷Lv. 5或以上 且 该顾客已使用过设施池塘时)",
+				"popularity": "2 → 105"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 5 行（编号 4）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-f5",
+			"names": {
+				"zh-Hans": "不规则铺路石",
+				"zh-Hant": "不規則鋪路石",
+				"ja": "ランダム敷石",
+				"en": "Mixed Stone Path"
+			},
+			"stats": {
+				"kind": "装饰",
+				"build": "180G",
+				"price": "13 购物点",
+				"unlock": "顾客小说家成为铁杆球迷 (球迷Lv. 5或以上 且 与赞助商制药厂签约中时)",
+				"popularity": "2 → 110"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 6 行（编号 5）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-f6",
+			"names": {
+				"zh-Hans": "圆形砖块",
+				"zh-Hant": "圓形磚塊",
+				"ja": "丸ブロック",
+				"en": "Round Block"
+			},
+			"stats": {
+				"kind": "装饰",
+				"build": "220G",
+				"price": "14 购物点",
+				"unlock": "顾客爱猫人士成为铁杆球迷 (联赛全国甲级联赛夺冠时)",
+				"popularity": "3 → 110"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 7 行（编号 6）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-f7",
+			"names": {
+				"zh-Hans": "水泥砖块",
+				"zh-Hant": "水泥磚塊",
+				"ja": "コンクリブロック",
+				"en": "Concrete Block"
+			},
+			"stats": {
+				"kind": "装饰",
+				"build": "250G",
+				"price": "16 购物点",
+				"unlock": "顾客幼儿园男生成为铁杆球迷 (与赞助商人气百货店签约中时)",
+				"upkeep": "10 → 30",
+				"popularity": "3 → 110"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 8 行（编号 7）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-f8",
+			"names": {
+				"zh-Hans": "竹林",
+				"zh-Hant": "竹林",
+				"ja": "竹林",
+				"en": "Bamboo Grove"
+			},
+			"stats": {
+				"kind": "装饰",
+				"build": "700G (+10% 每座)",
+				"price": "10 购物点",
+				"unlock": "初始拥有或设施商店购买",
+				"popularity": "3 → 115"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 9 行（编号 8）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-f9",
+			"names": {
+				"zh-Hans": "杜鹃花",
+				"zh-Hant": "杜鵑花",
+				"ja": "つつじ",
+				"en": "Azalea"
+			},
+			"stats": {
+				"kind": "装饰",
+				"build": "800G (+10% 每座)",
+				"price": "10 购物点",
+				"unlock": "初始拥有或设施商店购买",
+				"popularity": "4 → 120"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 10 行（编号 9）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-f10",
+			"names": {
+				"zh-Hans": "灌木",
+				"zh-Hant": "灌木",
+				"ja": "低木",
+				"en": "Shrub"
+			},
+			"stats": {
+				"kind": "装饰",
+				"build": "900G (+10% 每座)",
+				"price": "11 购物点",
+				"unlock": "顾客打工人员成为铁杆球迷 (球迷Lv. 3或以上 且 与赞助商女仆咖啡店签约中时)",
+				"popularity": "5 → 125"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 11 行（编号 10）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-f11",
+			"names": {
+				"zh-Hans": "向日葵",
+				"zh-Hant": "向日葵",
+				"ja": "ひまわり",
+				"en": "Sunflower"
+			},
+			"stats": {
+				"kind": "装饰",
+				"build": "1,000G (+10% 每座)",
+				"price": "12 购物点",
+				"unlock": "事件#1003 (剧情事件)",
+				"upkeep": "10 → 30",
+				"popularity": "7 → 130"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 12 行（编号 11）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-f12",
+			"names": {
+				"zh-Hans": "椰树",
+				"zh-Hant": "椰子樹",
+				"ja": "ココヤシ",
+				"en": "Coconut Palm"
+			},
+			"stats": {
+				"kind": "装饰",
+				"build": "1,100G (+10% 每座)",
+				"price": "13 购物点",
+				"unlock": "初始拥有或设施商店购买",
+				"upkeep": "10 → 30",
+				"popularity": "8 → 135"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 13 行（编号 12）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-f13",
+			"names": {
+				"zh-Hans": "大波斯菊花坛",
+				"zh-Hant": "大波斯菊花圃",
+				"ja": "コスモス花壇",
+				"en": "Cosmos Flowerbed"
+			},
+			"stats": {
+				"kind": "装饰",
+				"build": "1,200G (+10% 每座)",
+				"price": "14 购物点",
+				"unlock": "初始拥有或设施商店购买",
+				"upkeep": "10 → 30",
+				"popularity": "10 → 140"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 14 行（编号 13）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-f14",
+			"names": {
+				"zh-Hans": "松树",
+				"zh-Hant": "松樹",
+				"ja": "松の木",
+				"en": "Pine Tree"
+			},
+			"stats": {
+				"kind": "装饰",
+				"build": "1,300G (+10% 每座)",
+				"price": "15 购物点",
+				"unlock": "初始拥有或设施商店购买",
+				"upkeep": "10 → 30",
+				"popularity": "12 → 150"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 15 行（编号 14）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-f15",
+			"names": {
+				"zh-Hans": "茶花",
+				"zh-Hant": "山茶花",
+				"ja": "椿",
+				"en": "Camellia"
+			},
+			"stats": {
+				"kind": "装饰",
+				"build": "1,400G (+10% 每座)",
+				"price": "17 购物点",
+				"unlock": "初始拥有或设施商店购买",
+				"upkeep": "20 → 60",
+				"popularity": "15 → 155"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 16 行（编号 15）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-f16",
+			"names": {
+				"zh-Hans": "兔形绿雕",
+				"zh-Hant": "兔子綠雕",
+				"ja": "ウサギトピアリー",
+				"en": "Rabbit Topiary"
+			},
+			"stats": {
+				"kind": "装饰",
+				"build": "1,600G (+10% 每座)",
+				"price": "18 购物点",
+				"unlock": "顾客童星成为铁杆球迷 (球迷Lv. 6或以上 且 与赞助商大型动物园签约中时)",
+				"upkeep": "20 → 60",
+				"popularity": "17 → 165"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 17 行（编号 16）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-f17",
+			"names": {
+				"zh-Hans": "马形绿雕",
+				"zh-Hant": "馬綠雕",
+				"ja": "ウマトピアリー",
+				"en": "Horse Topiary"
+			},
+			"stats": {
+				"kind": "装饰",
+				"build": "1,700G (+10% 每座)",
+				"price": "20 购物点",
+				"unlock": "初始拥有或设施商店购买",
+				"upkeep": "20 → 60",
+				"popularity": "20 → 175"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 18 行（编号 17）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-f18",
+			"names": {
+				"zh-Hans": "长颈鹿绿雕",
+				"zh-Hant": "長頸鹿綠雕",
+				"ja": "キリントピアリー",
+				"en": "Giraffe Topiary"
+			},
+			"stats": {
+				"kind": "装饰",
+				"build": "1,800G (+10% 每座)",
+				"price": "22 购物点",
+				"unlock": "初始拥有或设施商店购买",
+				"upkeep": "30 → 90",
+				"popularity": "23 → 185"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 19 行（编号 18）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-f19",
+			"names": {
+				"zh-Hans": "长椅",
+				"zh-Hant": "長椅",
+				"ja": "ベンチ",
+				"en": "Bench"
+			},
+			"stats": {
+				"kind": "装饰",
+				"build": "1,000G (+30% 每座)",
+				"price": "10 购物点",
+				"time": "300",
+				"unlock": "初始拥有或设施商店购买",
+				"upkeep": "10 → 30",
+				"popularity": "3 → 115",
+				"exp": "10 → 50",
+				"satisfaction": "1 → 3"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 20 行（编号 19）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-f20",
+			"names": {
+				"zh-Hans": "球队旗帜",
+				"zh-Hant": "隊旗",
+				"ja": "チームフラッグ",
+				"en": "Team Flag"
+			},
+			"stats": {
+				"kind": "装饰",
+				"build": "1,200G (+30% 每座)",
+				"price": "14 购物点",
+				"time": "200",
+				"unlock": "初始拥有或设施商店购买",
+				"upkeep": "10 → 30",
+				"popularity": "4 → 120",
+				"exp": "10 → 50",
+				"satisfaction": "1 → 3"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 21 行（编号 20）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-f21",
+			"names": {
+				"zh-Hans": "饮水点",
+				"zh-Hant": "飲水台",
+				"ja": "水飲み場",
+				"en": "Water Fountain"
+			},
+			"stats": {
+				"kind": "装饰",
+				"build": "2,200G (+30% 每座)",
+				"price": "33 购物点",
+				"time": "200",
+				"unlock": "初始拥有或设施商店购买",
+				"upkeep": "20 → 60",
+				"popularity": "5 → 125",
+				"exp": "11 → 55",
+				"satisfaction": "1 → 3",
+				"fanReward": "孩子王（已使用过该设施）：设施喷泉解锁"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 22 行（编号 21）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-f22",
+			"names": {
+				"zh-Hans": "白色长椅",
+				"zh-Hant": "白色長椅",
+				"ja": "白いベンチ",
+				"en": "White Bench"
+			},
+			"stats": {
+				"kind": "装饰",
+				"build": "1,100G (+30% 每座)",
+				"price": "11 购物点",
+				"time": "300",
+				"unlock": "初始拥有或设施商店购买",
+				"upkeep": "20 → 60",
+				"popularity": "6 → 130",
+				"exp": "12 → 60",
+				"satisfaction": "1 → 3"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 23 行（编号 22）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-f23",
+			"names": {
+				"zh-Hans": "池塘",
+				"zh-Hant": "池塘",
+				"ja": "池",
+				"en": "Pond"
+			},
+			"stats": {
+				"kind": "装饰",
+				"build": "1,900G (+30% 每座)",
+				"price": "25 购物点",
+				"time": "200",
+				"unlock": "初始拥有或设施商店购买",
+				"upkeep": "30 → 90",
+				"popularity": "8 → 140",
+				"exp": "13 → 65",
+				"satisfaction": "1 → 3",
+				"fanReward": "钓鱼人（球迷Lv. 5或以上且已使用过该设施）：设施彩色瓷砖解锁；主妇（球迷Lv. 5或以上且已使用过该设施）：顾客大少爷登场"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 24 行（编号 23）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-f24",
+			"names": {
+				"zh-Hans": "休息大树",
+				"zh-Hant": "休息大樹",
+				"ja": "休憩ツリー",
+				"en": "Sprawling Tree"
+			},
+			"stats": {
+				"kind": "装饰",
+				"build": "1,700G (+30% 每座)",
+				"price": "21 购物点",
+				"time": "200",
+				"unlock": "初始拥有或设施商店购买",
+				"upkeep": "30 → 90",
+				"popularity": "9 → 145",
+				"exp": "13 → 65",
+				"satisfaction": "1 → 3"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 25 行（编号 24）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-f25",
+			"names": {
+				"zh-Hans": "喷泉",
+				"zh-Hant": "噴水池",
+				"ja": "噴水",
+				"en": "Fountain"
+			},
+			"stats": {
+				"kind": "装饰",
+				"build": "2,100G (+10% 每座)",
+				"price": "28 购物点",
+				"time": "200",
+				"unlock": "顾客孩子王成为铁杆球迷 (该顾客已使用过设施饮水点时)",
+				"upkeep": "40 → 120",
+				"popularity": "11 → 155",
+				"exp": "14 → 70",
+				"satisfaction": "1 → 3"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 26 行（编号 25）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-f26",
+			"names": {
+				"zh-Hans": "太阳能面板",
+				"zh-Hant": "太陽能板",
+				"ja": "ソーラーパネル",
+				"en": "Solar Panel"
+			},
+			"stats": {
+				"kind": "装饰",
+				"build": "1,500G (+30% 每座)",
+				"price": "18 购物点",
+				"time": "200",
+				"unlock": "初始拥有或设施商店购买",
+				"upkeep": "50 → 150",
+				"popularity": "13 → 165",
+				"exp": "16 → 80",
+				"satisfaction": "1 → 3"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 27 行（编号 26）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-f27",
+			"names": {
+				"zh-Hans": "公园",
+				"zh-Hant": "公園",
+				"ja": "公園",
+				"en": "Park"
+			},
+			"stats": {
+				"kind": "装饰",
+				"build": "2,500G (+30% 每座)",
+				"price": "37 购物点",
+				"time": "200",
+				"unlock": "初始拥有或设施商店购买",
+				"upkeep": "50 → 150",
+				"popularity": "15 → 175",
+				"exp": "17 → 85",
+				"satisfaction": "1 → 3"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 28 行（编号 27）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-f28",
+			"names": {
+				"zh-Hans": "开罗君雕像",
+				"zh-Hant": "開羅君雕像",
+				"ja": "カイロくん像",
+				"en": "Kairobot Statue"
+			},
+			"stats": {
+				"kind": "装饰",
+				"build": "10,000G (+30% 每座)",
+				"price": "16 购物点",
+				"time": "300",
+				"unlock": "事件#109 (球队等级10或以上)",
+				"upkeep": "60 → 180",
+				"popularity": "17 → 185",
+				"exp": "18 → 90",
+				"satisfaction": "2 → 5",
+				"shopping": "2 → 5",
+				"training": "2 → 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 29 行（编号 28）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-f29",
+			"names": {
+				"zh-Hans": "自动售货机",
+				"zh-Hant": "自動售貨機",
+				"ja": "自販機",
+				"en": "Vending Machine"
+			},
+			"stats": {
+				"kind": "商店",
+				"build": "1,200G (+30% 每座)",
+				"price": "15 购物点",
+				"time": "200",
+				"unlock": "初始拥有或设施商店购买",
+				"income": "30 → 60",
+				"upkeep": "20 → 60",
+				"popularity": "3 → 115",
+				"capacity": "10 → 50",
+				"exp": "5 → 25",
+				"satisfaction": "1 → 3",
+				"shopping": "1 → 3",
+				"cheer": "1 → 3"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 30 行（编号 29）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-f30",
+			"names": {
+				"zh-Hans": "冰淇淋店",
+				"zh-Hant": "冰店",
+				"ja": "アイス屋",
+				"en": "Ice Cream Stand"
+			},
+			"stats": {
+				"kind": "商店",
+				"build": "1,800G (+30% 每座)",
+				"price": "16 购物点",
+				"time": "200",
+				"unlock": "初始拥有或设施商店购买",
+				"income": "30 → 60",
+				"upkeep": "30 → 90",
+				"popularity": "4 → 115",
+				"capacity": "10 → 50",
+				"exp": "5 → 25",
+				"satisfaction": "1 → 3",
+				"shopping": "1 → 3",
+				"cheer": "1 → 3",
+				"fanReward": "运动爱好者（球迷Lv. 2或以上且已使用过该设施）：顾客球类爱好者登场"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 31 行（编号 30）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-f31",
+			"names": {
+				"zh-Hans": "食堂",
+				"zh-Hant": "食堂",
+				"ja": "食堂",
+				"en": "Cafeteria"
+			},
+			"stats": {
+				"kind": "商店",
+				"build": "2,400G (+30% 每座)",
+				"price": "47 购物点",
+				"time": "200",
+				"unlock": "事件#1003 (剧情事件)",
+				"income": "30 → 60",
+				"upkeep": "40 → 120",
+				"popularity": "5 → 120",
+				"capacity": "11 → 55",
+				"exp": "5 → 25",
+				"satisfaction": "1 → 3",
+				"shopping": "1 → 3",
+				"training": "2 → 5",
+				"cheer": "1 → 3"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 32 行（编号 31）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-f32",
+			"names": {
+				"zh-Hans": "汉堡店",
+				"zh-Hant": "漢堡店",
+				"ja": "ハンバーガー屋",
+				"en": "Hamburger Stall"
+			},
+			"stats": {
+				"kind": "商店",
+				"build": "3,000G (+30% 每座)",
+				"price": "18 购物点",
+				"time": "200",
+				"unlock": "事件#1007 (出场比赛数2或以上)",
+				"income": "30 → 60",
+				"upkeep": "40 → 120",
+				"popularity": "6 → 125",
+				"capacity": "12 → 60",
+				"exp": "6 → 30",
+				"satisfaction": "1 → 3",
+				"shopping": "1 → 3",
+				"training": "2 → 5",
+				"cheer": "1 → 3"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 33 行（编号 32）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-f33",
+			"names": {
+				"zh-Hans": "咖啡馆",
+				"zh-Hant": "咖啡廳",
+				"ja": "喫茶店",
+				"en": "Cafe"
+			},
+			"stats": {
+				"kind": "商店",
+				"build": "3,600G (+30% 每座)",
+				"price": "20 购物点",
+				"time": "200",
+				"unlock": "地区活动招租达到等级1",
+				"income": "30 → 60",
+				"upkeep": "50 → 150",
+				"popularity": "7 → 125",
+				"capacity": "12 → 60",
+				"exp": "6 → 30",
+				"satisfaction": "1 → 3",
+				"shopping": "1 → 3"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 34 行（编号 33）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-f34",
+			"names": {
+				"zh-Hans": "饮品铺",
+				"zh-Hant": "飲料攤販",
+				"ja": "ドリンクスタンド",
+				"en": "Drink Stand"
+			},
+			"stats": {
+				"kind": "商店",
+				"build": "4,200G (+30% 每座)",
+				"price": "23 购物点",
+				"time": "200",
+				"unlock": "顾客闲散贵妇成为铁杆球迷 (球迷Lv. 3或以上 且 该顾客已使用过设施药店时)",
+				"income": "40 → 80",
+				"upkeep": "60 → 180",
+				"popularity": "9 → 130",
+				"capacity": "13 → 65",
+				"exp": "7 → 35",
+				"satisfaction": "1 → 3",
+				"shopping": "1 → 3",
+				"training": "1 → 3",
+				"cheer": "1 → 3"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 35 行（编号 34）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-f35",
+			"names": {
+				"zh-Hans": "餐厅",
+				"zh-Hant": "餐廳",
+				"ja": "レストラン",
+				"en": "Restaurant"
+			},
+			"stats": {
+				"kind": "商店",
+				"build": "22,000G (+30% 每座)",
+				"price": "76 购物点",
+				"time": "200",
+				"unlock": "初始拥有或设施商店购买",
+				"income": "100 → 200",
+				"upkeep": "310 → 930",
+				"popularity": "44 → 275",
+				"capacity": "34 → 170",
+				"exp": "20 → 100",
+				"satisfaction": "2 → 5",
+				"training": "3 → 7",
+				"cheer": "1 → 3"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 36 行（编号 35）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-f36",
+			"names": {
+				"zh-Hans": "披萨店",
+				"zh-Hant": "披薩店",
+				"ja": "ピザ屋",
+				"en": "Pizza Parlor"
+			},
+			"stats": {
+				"kind": "商店",
+				"build": "5,400G (+30% 每座)",
+				"price": "28 购物点",
+				"time": "200",
+				"unlock": "顾客大学生成为铁杆球迷 (与赞助商市内工厂签约中时)",
+				"income": "40 → 80",
+				"upkeep": "90 → 270",
+				"popularity": "12 → 140",
+				"capacity": "15 → 75",
+				"exp": "8 → 40",
+				"satisfaction": "1 → 3",
+				"shopping": "1 → 3",
+				"training": "2 → 5",
+				"cheer": "1 → 3"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 37 行（编号 36）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-f37",
+			"names": {
+				"zh-Hans": "爆米花店",
+				"zh-Hant": "爆米花店",
+				"ja": "ポップコーン屋",
+				"en": "Popcorn Stall"
+			},
+			"stats": {
+				"kind": "商店",
+				"build": "6,000G (+30% 每座)",
+				"price": "31 购物点",
+				"time": "200",
+				"unlock": "地区活动招租达到等级2",
+				"income": "50 → 100",
+				"upkeep": "100 → 300",
+				"popularity": "14 → 140",
+				"capacity": "16 → 80",
+				"exp": "9 → 45",
+				"satisfaction": "1 → 3",
+				"shopping": "1 → 3",
+				"training": "1 → 3",
+				"cheer": "1 → 3"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 38 行（编号 37）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-f38",
+			"names": {
+				"zh-Hans": "可丽饼餐车",
+				"zh-Hant": "可麗餅餐車",
+				"ja": "クレープワゴン",
+				"en": "Crepe Truck"
+			},
+			"stats": {
+				"kind": "商店",
+				"build": "12,900G (+30% 每座)",
+				"price": "54 购物点",
+				"time": "200",
+				"unlock": "地区活动招租达到等级5",
+				"income": "70 → 140",
+				"upkeep": "200 → 600",
+				"popularity": "29 → 195",
+				"capacity": "25 → 125",
+				"exp": "14 → 70",
+				"satisfaction": "2 → 5",
+				"shopping": "2 → 5",
+				"cheer": "1 → 3",
+				"fanReward": "地主（球迷Lv. 6或以上且已使用过该设施）：顾客编辑登场"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 39 行（编号 38）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-f39",
+			"names": {
+				"zh-Hans": "烤肉餐车",
+				"zh-Hant": "烤肉串餐車",
+				"ja": "ケバブワゴン",
+				"en": "Kebab Wagon"
+			},
+			"stats": {
+				"kind": "商店",
+				"build": "13,800G (+30% 每座)",
+				"price": "60 购物点",
+				"time": "200",
+				"unlock": "顾客股票交易员成为铁杆球迷 (该顾客已使用过设施摩天轮时)",
+				"income": "80 → 160",
+				"upkeep": "230 → 690",
+				"popularity": "32 → 200",
+				"capacity": "27 → 135",
+				"exp": "15 → 75",
+				"satisfaction": "1 → 3",
+				"shopping": "1 → 3",
+				"training": "2 → 5",
+				"cheer": "1 → 3"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 40 行（编号 39）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-f40",
+			"names": {
+				"zh-Hans": "章鱼烧店",
+				"zh-Hant": "章魚燒店",
+				"ja": "たこ焼き屋",
+				"en": "Fritter Stall"
+			},
+			"stats": {
+				"kind": "商店",
+				"build": "8,100G (+30% 每座)",
+				"price": "42 购物点",
+				"time": "200",
+				"unlock": "初始拥有或设施商店购买",
+				"income": "60 → 120",
+				"upkeep": "150 → 450",
+				"popularity": "21 → 155",
+				"capacity": "20 → 100",
+				"exp": "11 → 55",
+				"satisfaction": "1 → 3",
+				"training": "1 → 3",
+				"cheer": "1 → 3"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 41 行（编号 40）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-f41",
+			"names": {
+				"zh-Hans": "茶铺",
+				"zh-Hant": "茶鋪",
+				"ja": "茶屋",
+				"en": "Tea Parlor"
+			},
+			"stats": {
+				"kind": "商店",
+				"build": "8,800G (+30% 每座)",
+				"price": "42 购物点",
+				"time": "200",
+				"unlock": "顾客雕刻家成为铁杆球迷 (球迷Lv. 6或以上 且 任务比赛强劲杯淘汰赛获胜时)",
+				"income": "60 → 120",
+				"upkeep": "170 → 510",
+				"popularity": "23 → 160",
+				"capacity": "22 → 110",
+				"exp": "12 → 60",
+				"satisfaction": "1 → 3"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 42 行（编号 41）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-f42",
+			"names": {
+				"zh-Hans": "花店",
+				"zh-Hant": "花店",
+				"ja": "花屋",
+				"en": "Florist"
+			},
+			"stats": {
+				"kind": "商店",
+				"build": "3,600G (+30% 每座)",
+				"price": "15 购物点",
+				"time": "200",
+				"unlock": "事件#1007 (出场比赛数2或以上)",
+				"income": "30 → 60",
+				"upkeep": "20 → 60",
+				"popularity": "3 → 125",
+				"capacity": "10 → 50",
+				"exp": "5 → 25",
+				"satisfaction": "1 → 3",
+				"shopping": "1 → 3"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 43 行（编号 42）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-f43",
+			"names": {
+				"zh-Hans": "书店",
+				"zh-Hant": "書店",
+				"ja": "本屋",
+				"en": "Bookstore"
+			},
+			"stats": {
+				"kind": "商店",
+				"build": "3,900G (+30% 每座)",
+				"price": "15 购物点",
+				"time": "200",
+				"unlock": "地区活动招租达到等级1",
+				"income": "30 → 60",
+				"upkeep": "20 → 60",
+				"popularity": "3 → 130",
+				"capacity": "10 → 50",
+				"exp": "5 → 25",
+				"satisfaction": "1 → 3",
+				"shopping": "1 → 3"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 44 行（编号 43）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-f44",
+			"names": {
+				"zh-Hans": "游戏商店",
+				"zh-Hant": "遊戲專賣店",
+				"ja": "ゲームショップ",
+				"en": "Game Shop"
+			},
+			"stats": {
+				"kind": "商店",
+				"build": "4,300G (+30% 每座)",
+				"price": "16 购物点",
+				"time": "200",
+				"unlock": "初始拥有或设施商店购买",
+				"income": "30 → 60",
+				"upkeep": "30 → 90",
+				"popularity": "4 → 130",
+				"capacity": "10 → 50",
+				"exp": "5 → 25",
+				"satisfaction": "1 → 3",
+				"shopping": "1 → 3"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 45 行（编号 44）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-f45",
+			"names": {
+				"zh-Hans": "周边卖场",
+				"zh-Hant": "周邊商品賣場",
+				"ja": "グッズ売り場",
+				"en": "Merch Store"
+			},
+			"stats": {
+				"kind": "商店",
+				"build": "4,700G (+30% 每座)",
+				"price": "17 购物点",
+				"time": "200",
+				"unlock": "顾客保姆成为铁杆球迷 (球迷Lv. 5或以上 且 与赞助商服装店签约中时)",
+				"income": "30 → 60",
+				"upkeep": "30 → 90",
+				"popularity": "4 → 135",
+				"capacity": "10 → 50",
+				"exp": "5 → 25",
+				"satisfaction": "1 → 3",
+				"shopping": "1 → 3",
+				"training": "1 → 3",
+				"cheer": "1 → 3"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 46 行（编号 45）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-f46",
+			"names": {
+				"zh-Hans": "鞋店",
+				"zh-Hant": "鞋店",
+				"ja": "シューズショップ",
+				"en": "Shoe Store"
+			},
+			"stats": {
+				"kind": "商店",
+				"build": "5,100G (+30% 每座)",
+				"price": "18 购物点",
+				"time": "200",
+				"unlock": "地区活动招租达到等级2",
+				"income": "30 → 60",
+				"upkeep": "40 → 120",
+				"popularity": "5 → 135",
+				"capacity": "11 → 55",
+				"exp": "5 → 25",
+				"satisfaction": "1 → 3",
+				"shopping": "1 → 3",
+				"training": "1 → 3",
+				"cheer": "1 → 3"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 47 行（编号 46）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-f47",
+			"names": {
+				"zh-Hans": "药店",
+				"zh-Hant": "藥局",
+				"ja": "薬局",
+				"en": "Drugstore"
+			},
+			"stats": {
+				"kind": "商店",
+				"build": "5,500G (+30% 每座)",
+				"price": "19 购物点",
+				"time": "200",
+				"unlock": "顾客烹饪爱好者成为铁杆球迷 (球迷Lv. 4或以上 且 联赛地区联赛夺冠时)",
+				"income": "30 → 60",
+				"upkeep": "40 → 120",
+				"popularity": "5 → 140",
+				"capacity": "11 → 55",
+				"exp": "6 → 30",
+				"satisfaction": "1 → 3",
+				"shopping": "1 → 3",
+				"fanReward": "闲散贵妇（球迷Lv. 3或以上且已使用过该设施）：设施饮品铺解锁"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 48 行（编号 47）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-f48",
+			"names": {
+				"zh-Hans": "理发店",
+				"zh-Hant": "理髮店",
+				"ja": "床屋",
+				"en": "Barber Shop"
+			},
+			"stats": {
+				"kind": "商店",
+				"build": "5,900G (+30% 每座)",
+				"price": "20 购物点",
+				"time": "200",
+				"unlock": "初始拥有或设施商店购买",
+				"income": "30 → 60",
+				"upkeep": "40 → 120",
+				"popularity": "6 → 140",
+				"capacity": "11 → 55",
+				"exp": "6 → 30",
+				"satisfaction": "1 → 3",
+				"shopping": "1 → 3"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 49 行（编号 48）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-f49",
+			"names": {
+				"zh-Hans": "报刊架",
+				"zh-Hant": "報紙攤販",
+				"ja": "新聞スタンド",
+				"en": "Newspaper Stand"
+			},
+			"stats": {
+				"kind": "商店",
+				"build": "6,400G (+30% 每座)",
+				"price": "22 购物点",
+				"time": "200",
+				"unlock": "顾客补习班学生成为铁杆球迷 (球迷Lv. 4或以上 且 该顾客已使用过设施精品店时)",
+				"income": "30 → 60",
+				"upkeep": "50 → 150",
+				"popularity": "6 → 145",
+				"capacity": "12 → 60",
+				"exp": "6 → 30",
+				"shopping": "1 → 3"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 50 行（编号 49）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-f50",
+			"names": {
+				"zh-Hans": "洗衣店",
+				"zh-Hant": "洗衣店",
+				"ja": "クリーニング店",
+				"en": "Dry Cleaner"
+			},
+			"stats": {
+				"kind": "商店",
+				"build": "6,800G (+30% 每座)",
+				"price": "23 购物点",
+				"time": "200",
+				"unlock": "初始拥有或设施商店购买",
+				"income": "30 → 60",
+				"upkeep": "50 → 150",
+				"popularity": "7 → 145",
+				"capacity": "12 → 60",
+				"exp": "6 → 30",
+				"satisfaction": "1 → 3",
+				"shopping": "1 → 3"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 51 行（编号 50）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-f51",
+			"names": {
+				"zh-Hans": "玩具店",
+				"zh-Hant": "玩具店",
+				"ja": "おもちゃ屋",
+				"en": "Toy Shop"
+			},
+			"stats": {
+				"kind": "商店",
+				"build": "7,200G (+30% 每座)",
+				"price": "24 购物点",
+				"time": "200",
+				"unlock": "地区活动招租达到等级3",
+				"income": "30 → 60",
+				"upkeep": "60 → 180",
+				"popularity": "8 → 150",
+				"capacity": "13 → 65",
+				"exp": "6 → 30",
+				"satisfaction": "2 → 4",
+				"shopping": "1 → 3",
+				"fanReward": "球类爱好者（球迷Lv. 3或以上且已使用过该设施）：顾客补习班学生登场"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 52 行（编号 51）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-f52",
+			"names": {
+				"zh-Hans": "唱片商店",
+				"zh-Hant": "CD店",
+				"ja": "CDショップ",
+				"en": "CD Store"
+			},
+			"stats": {
+				"kind": "商店",
+				"build": "7,700G (+30% 每座)",
+				"price": "25 购物点",
+				"time": "200",
+				"unlock": "初始拥有或设施商店购买",
+				"income": "40 → 80",
+				"upkeep": "60 → 180",
+				"popularity": "8 → 155",
+				"capacity": "13 → 65",
+				"exp": "7 → 35",
+				"satisfaction": "1 → 3",
+				"shopping": "1 → 3"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 53 行（编号 52）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-f53",
+			"names": {
+				"zh-Hans": "票务商店",
+				"zh-Hant": "票券商店",
+				"ja": "チケットショップ",
+				"en": "Ticket Counter"
+			},
+			"stats": {
+				"kind": "商店",
+				"build": "8,100G (+30% 每座)",
+				"price": "27 购物点",
+				"time": "200",
+				"unlock": "地区活动招租达到等级3",
+				"income": "40 → 80",
+				"upkeep": "70 → 210",
+				"popularity": "9 → 155",
+				"capacity": "13 → 65",
+				"exp": "7 → 35",
+				"satisfaction": "1 → 3",
+				"shopping": "1 → 3"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 54 行（编号 53）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-f54",
+			"names": {
+				"zh-Hans": "文具店",
+				"zh-Hant": "文具店",
+				"ja": "文具店",
+				"en": "Stationery Shop"
+			},
+			"stats": {
+				"kind": "商店",
+				"build": "8,600G (+30% 每座)",
+				"price": "28 购物点",
+				"time": "200",
+				"unlock": "初始拥有或设施商店购买",
+				"income": "40 → 80",
+				"upkeep": "70 → 210",
+				"popularity": "10 → 160",
+				"capacity": "14 → 70",
+				"exp": "7 → 35",
+				"satisfaction": "1 → 3",
+				"shopping": "1 → 3"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 55 行（编号 54）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-f55",
+			"names": {
+				"zh-Hans": "精品店",
+				"zh-Hant": "精品店",
+				"ja": "ブティック",
+				"en": "Boutique"
+			},
+			"stats": {
+				"kind": "商店",
+				"build": "9,100G (+30% 每座)",
+				"price": "29 购物点",
+				"time": "200",
+				"unlock": "初始拥有或设施商店购买",
+				"income": "40 → 80",
+				"upkeep": "80 → 240",
+				"popularity": "11 → 165",
+				"capacity": "14 → 70",
+				"exp": "8 → 40",
+				"satisfaction": "1 → 3",
+				"shopping": "1 → 3",
+				"fanReward": "补习班学生（球迷Lv. 4或以上且已使用过该设施）：设施报刊架解锁"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 56 行（编号 55）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-f56",
+			"names": {
+				"zh-Hans": "占卜店",
+				"zh-Hant": "占卜屋",
+				"ja": "占い屋",
+				"en": "Fortune-teller"
+			},
+			"stats": {
+				"kind": "商店",
+				"build": "9,600G (+30% 每座)",
+				"price": "31 购物点",
+				"time": "200",
+				"unlock": "地区活动招租达到等级4",
+				"income": "40 → 80",
+				"upkeep": "80 → 240",
+				"popularity": "11 → 165",
+				"capacity": "15 → 75",
+				"exp": "8 → 40",
+				"satisfaction": "1 → 3",
+				"shopping": "1 → 3"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 57 行（编号 56）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-f57",
+			"names": {
+				"zh-Hans": "手机商店",
+				"zh-Hant": "手機行",
+				"ja": "ケータイショップ",
+				"en": "Cell Phone Outlet"
+			},
+			"stats": {
+				"kind": "商店",
+				"build": "10,100G (+30% 每座)",
+				"price": "31 购物点",
+				"time": "200",
+				"unlock": "初始拥有或设施商店购买",
+				"income": "40 → 80",
+				"upkeep": "90 → 270",
+				"popularity": "12 → 170",
+				"capacity": "15 → 75",
+				"exp": "8 → 40",
+				"satisfaction": "1 → 3",
+				"shopping": "1 → 3"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 58 行（编号 57）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-f58",
+			"names": {
+				"zh-Hans": "乐器店",
+				"zh-Hant": "樂器行",
+				"ja": "楽器屋",
+				"en": "Music Shop"
+			},
+			"stats": {
+				"kind": "商店",
+				"build": "10,600G (+30% 每座)",
+				"price": "31 购物点",
+				"time": "200",
+				"unlock": "地区活动招租达到等级4",
+				"income": "40 → 80",
+				"upkeep": "100 → 300",
+				"popularity": "13 → 175",
+				"capacity": "16 → 80",
+				"exp": "8 → 40",
+				"satisfaction": "1 → 3",
+				"shopping": "1 → 3"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 59 行（编号 58）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-f59",
+			"names": {
+				"zh-Hans": "钟表店",
+				"zh-Hant": "鐘錶行",
+				"ja": "時計屋",
+				"en": "Watchmaker"
+			},
+			"stats": {
+				"kind": "商店",
+				"build": "11,100G (+30% 每座)",
+				"price": "31 购物点",
+				"time": "200",
+				"unlock": "顾客视频博主成为铁杆球迷 (地区活动招租 等级4或以上时)",
+				"income": "50 → 100",
+				"upkeep": "100 → 300",
+				"popularity": "14 → 180",
+				"capacity": "16 → 80",
+				"exp": "9 → 45",
+				"satisfaction": "1 → 3",
+				"shopping": "1 → 3"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 60 行（编号 59）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-f60",
+			"names": {
+				"zh-Hans": "官方周边商店",
+				"zh-Hant": "官方周邊商品店",
+				"ja": "公式グッズショップ",
+				"en": "Official Merch Store"
+			},
+			"stats": {
+				"kind": "商店",
+				"build": "19,200G (+30% 每座)",
+				"price": "51 购物点",
+				"time": "300",
+				"unlock": "初始拥有或设施商店购买",
+				"income": "70 → 140",
+				"upkeep": "200 → 600",
+				"popularity": "27 → 250",
+				"capacity": "24 → 120",
+				"exp": "14 → 70",
+				"satisfaction": "2 → 5",
+				"shopping": "2 → 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 61 行（编号 60）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-f61",
+			"names": {
+				"zh-Hans": "钓鱼池",
+				"zh-Hant": "釣魚池",
+				"ja": "釣り堀",
+				"en": "Fishing Pond"
+			},
+			"stats": {
+				"kind": "商店",
+				"build": "19,900G (+30% 每座)",
+				"price": "54 购物点",
+				"time": "300",
+				"unlock": "初始拥有或设施商店购买",
+				"income": "70 → 140",
+				"upkeep": "210 → 630",
+				"popularity": "29 → 255",
+				"capacity": "25 → 125",
+				"exp": "14 → 70",
+				"satisfaction": "2 → 5",
+				"shopping": "2 → 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 62 行（编号 61）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-f62",
+			"names": {
+				"zh-Hans": "电影院",
+				"zh-Hant": "電影院",
+				"ja": "映画館",
+				"en": "Movie Theater"
+			},
+			"stats": {
+				"kind": "商店",
+				"build": "20,600G (+30% 每座)",
+				"price": "57 购物点",
+				"time": "300",
+				"unlock": "顾客探险家成为铁杆球迷 (与赞助商猩猩香蕉园签约中时)",
+				"income": "80 → 160",
+				"upkeep": "220 → 660",
+				"popularity": "31 → 260",
+				"capacity": "26 → 130",
+				"exp": "15 → 75",
+				"satisfaction": "2 → 5",
+				"shopping": "2 → 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 63 行（编号 62）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-f63",
+			"names": {
+				"zh-Hans": "游戏厅",
+				"zh-Hant": "電玩中心",
+				"ja": "ゲームセンター",
+				"en": "Game Arcade"
+			},
+			"stats": {
+				"kind": "商店",
+				"build": "21,400G (+30% 每座)",
+				"price": "60 购物点",
+				"time": "300",
+				"unlock": "地区活动招租达到等级5",
+				"income": "80 → 160",
+				"upkeep": "230 → 690",
+				"popularity": "32 → 265",
+				"capacity": "27 → 135",
+				"exp": "16 → 80",
+				"satisfaction": "2 → 5",
+				"shopping": "2 → 5",
+				"fanReward": "厨师（已使用过该设施）：顾客女服务员登场"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 64 行（编号 63）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-f64",
+			"names": {
+				"zh-Hans": "蹦床",
+				"zh-Hant": "蹦床",
+				"ja": "トランポリン",
+				"en": "Trampoline"
+			},
+			"stats": {
+				"kind": "商店",
+				"build": "13,800G (+30% 每座)",
+				"price": "40 购物点",
+				"time": "200",
+				"unlock": "初始拥有或设施商店购买",
+				"income": "60 → 120",
+				"upkeep": "140 → 420",
+				"popularity": "19 → 200",
+				"exp": "11 → 55",
+				"satisfaction": "1 → 3",
+				"training": "2 → 5",
+				"cheer": "1 → 3"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 65 行（编号 64）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-f65",
+			"names": {
+				"zh-Hans": "充气圆顶屋",
+				"zh-Hant": "充氣帳篷",
+				"ja": "バルーンドーム",
+				"en": "Bouncy House"
+			},
+			"stats": {
+				"kind": "商店",
+				"build": "38,200G (+30% 每座)",
+				"price": "112 购物点",
+				"time": "300",
+				"unlock": "地区活动招租达到等级6",
+				"income": "140 → 280",
+				"upkeep": "460 → 1,380",
+				"popularity": "65 → 430",
+				"exp": "28 → 140",
+				"satisfaction": "3 → 7",
+				"shopping": "1 → 3",
+				"training": "1 → 3",
+				"fanReward": "女仆（已使用过该设施）：顾客电影导演登场"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 66 行（编号 65）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-f66",
+			"names": {
+				"zh-Hans": "摩天轮",
+				"zh-Hant": "摩天輪",
+				"ja": "観覧車",
+				"en": "Ferris Wheel"
+			},
+			"stats": {
+				"kind": "商店",
+				"build": "23,600G (+30% 每座)",
+				"price": "69 购物点",
+				"time": "300",
+				"unlock": "事件#107 (球队等级8或以上)",
+				"income": "90 → 180",
+				"upkeep": "270 → 810",
+				"popularity": "37 → 290",
+				"exp": "17 → 85",
+				"satisfaction": "3 → 7",
+				"shopping": "1 → 3",
+				"training": "1 → 3",
+				"fanReward": "股票交易员（已使用过该设施）：设施烤肉餐车解锁；幼儿园女生（球迷Lv. 7或以上且已使用过该设施）：顾客木匠登场"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 67 行（编号 66）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-f67",
+			"names": {
+				"zh-Hans": "巨型荧屏",
+				"zh-Hant": "大螢幕",
+				"ja": "大型モニター",
+				"en": "Big Screen"
+			},
+			"stats": {
+				"kind": "商店",
+				"build": "24,300G (+30% 每座)",
+				"price": "72 购物点",
+				"time": "300",
+				"unlock": "初始拥有或设施商店购买",
+				"upkeep": "280 → 840",
+				"popularity": "39 → 295",
+				"exp": "18 → 90",
+				"satisfaction": "1 → 3",
+				"shopping": "1 → 3",
+				"training": "1 → 3",
+				"fanReward": "编辑（已使用过该设施）：满意点30"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 68 行（编号 67）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-f68",
+			"names": {
+				"zh-Hans": "迷你练习场",
+				"zh-Hant": "迷你練習場",
+				"ja": "ミニ練習場",
+				"en": "Mini Practice Court"
+			},
+			"stats": {
+				"kind": "设备",
+				"build": "2,600G (+30% 每座)",
+				"price": "13 购物点",
+				"time": "300",
+				"unlock": "事件#1011 (剧情事件)",
+				"upkeep": "60 → 180",
+				"popularity": "8 → 140",
+				"exp": "13 → 65",
+				"training": "1 → 3",
+				"cheer": "1 → 3"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 69 行（编号 68）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-f69",
+			"names": {
+				"zh-Hans": "淋浴间",
+				"zh-Hant": "淋浴間",
+				"ja": "シャワー",
+				"en": "Shower Room"
+			},
+			"stats": {
+				"kind": "设备",
+				"build": "1,700G (+30% 每座)",
+				"price": "16 购物点",
+				"time": "200",
+				"unlock": "顾客调皮小子成为铁杆球迷 (球迷Lv. 2或以上时)",
+				"income": "100 → 200",
+				"upkeep": "30 → 90",
+				"popularity": "4 → 115",
+				"exp": "10 → 50",
+				"training": "1 → 3",
+				"cheer": "1 → 3"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 70 行（编号 69）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-f70",
+			"names": {
+				"zh-Hans": "仓库",
+				"zh-Hant": "倉庫",
+				"ja": "倉庫",
+				"en": "Storehouse"
+			},
+			"stats": {
+				"kind": "设备",
+				"build": "2,500G (+30% 每座)",
+				"price": "18 购物点",
+				"time": "200",
+				"unlock": "初始拥有或设施商店购买",
+				"upkeep": "40 → 120",
+				"popularity": "5 → 120",
+				"exp": "11 → 55",
+				"training": "2 → 5",
+				"cheer": "1 → 3"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 71 行（编号 70）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-f71",
+			"names": {
+				"zh-Hans": "更衣室",
+				"zh-Hant": "更衣室",
+				"ja": "ロッカー室",
+				"en": "Locker Room"
+			},
+			"stats": {
+				"kind": "设备",
+				"build": "3,300G (+30% 每座)",
+				"price": "20 购物点",
+				"time": "200",
+				"unlock": "初始拥有或设施商店购买",
+				"upkeep": "40 → 120",
+				"popularity": "6 → 125",
+				"exp": "12 → 60",
+				"training": "2 → 5",
+				"cheer": "1 → 3"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 72 行（编号 71）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-f72",
+			"names": {
+				"zh-Hans": "健身房",
+				"zh-Hant": "健身房",
+				"ja": "スポーツジム",
+				"en": "Sports Gym"
+			},
+			"stats": {
+				"kind": "设备",
+				"build": "9,600G (+30% 每座)",
+				"price": "35 购物点",
+				"time": "300",
+				"unlock": "初始拥有或设施商店购买",
+				"income": "170 → 340",
+				"upkeep": "110 → 330",
+				"popularity": "15 → 170",
+				"exp": "17 → 85",
+				"training": "3 → 7",
+				"cheer": "1 → 3"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 73 行（编号 72）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-f73",
+			"names": {
+				"zh-Hans": "宾馆",
+				"zh-Hant": "酒店",
+				"ja": "ホテル",
+				"en": "Hotel"
+			},
+			"stats": {
+				"kind": "设备",
+				"build": "22,600G (+30% 每座)",
+				"price": "73 购物点",
+				"time": "300",
+				"unlock": "初始拥有或设施商店购买",
+				"income": "320 → 640",
+				"upkeep": "280 → 840",
+				"popularity": "40 → 280",
+				"exp": "32 → 160",
+				"satisfaction": "1 → 3",
+				"training": "1 → 3",
+				"cheer": "1 → 3"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 74 行（编号 73）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-f74",
+			"names": {
+				"zh-Hans": "体育馆",
+				"zh-Hant": "體育館",
+				"ja": "体育館",
+				"en": "Gym"
+			},
+			"stats": {
+				"kind": "设备",
+				"build": "24,200G (+30% 每座)",
+				"price": "79 购物点",
+				"time": "300",
+				"unlock": "初始拥有或设施商店购买",
+				"income": "340 → 680",
+				"upkeep": "310 → 930",
+				"popularity": "44 → 295",
+				"exp": "34 → 170",
+				"training": "3 → 7",
+				"cheer": "1 → 3"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 75 行（编号 74）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-f75",
+			"names": {
+				"zh-Hans": "温泉",
+				"zh-Hant": "溫泉",
+				"ja": "温泉",
+				"en": "Spa"
+			},
+			"stats": {
+				"kind": "设备",
+				"build": "13,000G (+30% 每座)",
+				"price": "46 购物点",
+				"time": "300",
+				"unlock": "初始拥有或设施商店购买",
+				"income": "220 → 440",
+				"upkeep": "160 → 480",
+				"popularity": "23 → 195",
+				"exp": "22 → 110",
+				"satisfaction": "2 → 5",
+				"training": "2 → 5",
+				"cheer": "1 → 3",
+				"fanReward": "代理人（已使用过该设施）：满意点30"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 76 行（编号 75）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-f76",
+			"names": {
+				"zh-Hans": "学校",
+				"zh-Hant": "學校",
+				"ja": "学校",
+				"en": "School"
+			},
+			"stats": {
+				"kind": "设备",
+				"build": "14,200G (+30% 每座)",
+				"price": "51 购物点",
+				"time": "300",
+				"unlock": "事件#105 (球队等级6或以上)",
+				"income": "230 → 460",
+				"upkeep": "180 → 540",
+				"popularity": "25 → 205",
+				"exp": "23 → 115",
+				"satisfaction": "1 → 3",
+				"training": "1 → 3",
+				"cheer": "1 → 3"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 77 行（编号 76）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-f77",
+			"names": {
+				"zh-Hans": "游泳池",
+				"zh-Hant": "游泳池",
+				"ja": "プール",
+				"en": "Pool"
+			},
+			"stats": {
+				"kind": "设备",
+				"build": "15,500G (+30% 每座)",
+				"price": "55 购物点",
+				"time": "300",
+				"unlock": "初始拥有或设施商店购买",
+				"income": "250 → 500",
+				"upkeep": "200 → 600",
+				"popularity": "29 → 215",
+				"exp": "25 → 125",
+				"training": "2 → 5",
+				"cheer": "1 → 3"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 78 行（编号 77）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-f78",
+			"names": {
+				"zh-Hans": "博物馆",
+				"zh-Hant": "博物館",
+				"ja": "博物館",
+				"en": "Museum"
+			},
+			"stats": {
+				"kind": "设备",
+				"build": "16,800G (+30% 每座)",
+				"price": "60 购物点",
+				"time": "300",
+				"unlock": "事件#106 (球队等级7或以上)",
+				"income": "270 → 540",
+				"upkeep": "230 → 690",
+				"popularity": "32 → 225",
+				"exp": "27 → 135",
+				"satisfaction": "2 → 5",
+				"shopping": "1 → 3",
+				"cheer": "1 → 3"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 79 行（编号 78）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-f79",
+			"names": {
+				"zh-Hans": "开罗之家",
+				"zh-Hant": "開羅之家",
+				"ja": "カイロハウス",
+				"en": "Kairo House"
+			},
+			"stats": {
+				"kind": "设备",
+				"build": "32,700G (+30% 每座)",
+				"price": "112 购物点",
+				"time": "300",
+				"unlock": "事件#108 (球队等级9或以上)",
+				"income": "470 → 940",
+				"upkeep": "460 → 1,380",
+				"popularity": "65 → 375",
+				"exp": "47 → 235",
+				"satisfaction": "2 → 5",
+				"shopping": "2 → 5",
+				"training": "2 → 5",
+				"cheer": "1 → 3"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 80 行（编号 79）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-f80",
+			"names": {
+				"zh-Hans": "练习球场",
+				"zh-Hant": "練習場",
+				"ja": "練習コート",
+				"en": "Practice Court"
+			},
+			"stats": {
+				"kind": "设备",
+				"build": "11,800G (+30% 每座)",
+				"price": "47 购物点",
+				"time": "300",
+				"unlock": "初始拥有或设施商店购买",
+				"upkeep": "170 → 510",
+				"popularity": "23 → 185",
+				"exp": "22 → 110",
+				"satisfaction": "1 → 3",
+				"shopping": "1 → 3",
+				"training": "2 → 5",
+				"cheer": "1 → 3"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 81 行（编号 80）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-f81",
+			"names": {
+				"zh-Hans": "左侧入口",
+				"zh-Hant": "左側入口",
+				"ja": "ゲート左",
+				"en": "Left Gate"
+			},
+			"stats": {
+				"kind": "装饰",
+				"build": "1,000G (+30% 每座)",
+				"price": "10 购物点",
+				"time": "200",
+				"unlock": "初始拥有或设施商店购买",
+				"upkeep": "10 → 30",
+				"popularity": "3 → 115",
+				"exp": "10 → 50"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 82 行（编号 81）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-f82",
+			"names": {
+				"zh-Hans": "右侧入口",
+				"zh-Hant": "右側入口",
+				"ja": "ゲート右",
+				"en": "Right Gate"
+			},
+			"stats": {
+				"kind": "装饰",
+				"build": "1,000G (+30% 每座)",
+				"price": "10 购物点",
+				"time": "200",
+				"unlock": "初始拥有或设施商店购买",
+				"upkeep": "10 → 30",
+				"popularity": "3 → 115",
+				"exp": "10 → 50"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 83 行（编号 82）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-f83",
+			"names": {
+				"zh-Hans": "地图摆设00",
+				"zh-Hant": "地圖擺設00",
+				"ja": "マップオブジェ00",
+				"en": "Map Object 00"
+			},
+			"stats": {
+				"kind": "装饰",
+				"build": "1,000G (+30% 每座)",
+				"price": "10 购物点",
+				"time": "200",
+				"unlock": "初始拥有或设施商店购买",
+				"upkeep": "10 → 30",
+				"popularity": "3 → 115",
+				"exp": "10 → 50"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 84 行（编号 83）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		}
+	]
+}

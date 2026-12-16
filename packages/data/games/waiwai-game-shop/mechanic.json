@@ -1,0 +1,98 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "waiwai-game-shop",
+	"type": "mechanic",
+	"label": "游戏店经营要素",
+	"columns": {
+		"action": {
+			"label": "经营操作"
+		},
+		"result": {
+			"label": "效果或参考行情"
+		}
+	},
+	"items": [
+		{
+			"id": "trading-fees",
+			"names": {
+				"zh-Hans": "股票交易手续费",
+				"ja": "手数料"
+			},
+			"stats": {
+				"action": "卖出前比较每股卖出价与平均买入价",
+				"result": "据玩家记录，买入和卖出都收手续费，行情小涨仍可能亏损"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/gameshop3/02"
+		},
+		{
+			"id": "shareholder-gifts",
+			"names": { "zh-Hans": "股东赠品", "ja": "株主特典" },
+			"stats": { "action": "按想要的商品选择投资对象", "result": "据玩家记录，赠品限该公司销售的商品，发放时间不固定" },
+			"unlock": { "zh-Hans": "买入对应厂商的股票后等待赠品，不能指定到货日。" },
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/gameshop3/02"
+		},
+		{
+			"id": "free-demo",
+			"names": { "zh-Hans": "免费试玩台", "ja": "無料ゲーム台" },
+			"stats": { "action": "在店内设置试玩台", "result": "玩家观察到多台设备的人气效果可以叠加" },
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/gameshop3/02"
+		},
+		{
+			"id": "stock-sego",
+			"category": "厂商股票（玩家观察，非价格上下限）",
+			"names": { "zh-Hans": "塞戈万岁股票", "ja": "セゴバンザイ" },
+			"stats": { "action": "买卖セゴバンザイ股票", "result": "每股约 1000～4000 日元" },
+			"unlock": { "zh-Hans": "在股票画面选择セゴバンザイ并买入。" },
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/gameshop3/02"
+		},
+		{
+			"id": "stock-dogonamu",
+			"category": "厂商股票（玩家观察，非价格上下限）",
+			"names": { "zh-Hans": "多戈南股票", "ja": "ドゴナム" },
+			"stats": { "action": "买卖ドゴナム股票", "result": "每股约 1100～4000 日元" },
+			"unlock": { "zh-Hans": "在股票画面选择ドゴナム并买入。" },
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/gameshop3/02"
+		},
+		{
+			"id": "stock-capcom",
+			"category": "厂商股票（玩家观察，非价格上下限）",
+			"names": { "zh-Hans": "卡普空股票", "ja": "カプコム" },
+			"stats": { "action": "买卖カプコム股票", "result": "每股约 1500～6000 日元" },
+			"unlock": { "zh-Hans": "在股票画面选择カプコム并买入。" },
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/gameshop3/02"
+		},
+		{
+			"id": "stock-somy",
+			"category": "厂商股票（玩家观察，非价格上下限）",
+			"names": { "zh-Hans": "索米元素股票", "ja": "ソミィエレメント" },
+			"stats": { "action": "买卖ソミィエレメント股票", "result": "每股约 1700～6324 日元" },
+			"unlock": { "zh-Hans": "在股票画面选择ソミィエレメント并买入。" },
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/gameshop3/02"
+		},
+		{
+			"id": "stock-heart",
+			"category": "厂商股票（玩家观察，非价格上下限）",
+			"names": { "zh-Hans": "哈特登克股票", "ja": "ハートデンク" },
+			"stats": { "action": "买卖ハートデンク股票", "result": "每股约 1863～10675 日元" },
+			"unlock": { "zh-Hans": "在股票画面选择ハートデンク并买入。" },
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/gameshop3/02"
+		},
+		{
+			"id": "stock-newtendo",
+			"category": "厂商股票（玩家观察，非价格上下限）",
+			"names": { "zh-Hans": "纽天堂股票", "ja": "ニューテンドー" },
+			"stats": { "action": "买卖ニューテンドー股票", "result": "每股约 2500～14662 日元" },
+			"unlock": { "zh-Hans": "在股票画面选择ニューテンドー并买入。" },
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/gameshop3/02"
+		}
+	]
+}

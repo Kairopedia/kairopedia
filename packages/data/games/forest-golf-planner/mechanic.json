@@ -1,0 +1,539 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "forest-golf-planner",
+	"type": "mechanic",
+	"label": "球场组合、通关与继承",
+	"columns": {
+		"condition": {
+			"label": "成立条件（需开球台和旗杆）"
+		},
+		"reward": {
+			"label": "每座球场仅计一次"
+		}
+	},
+	"items": [
+		{
+			"id": "mechanic-k0",
+			"names": {
+				"zh-Hans": "富士山景观",
+				"ja": "富士山ビュー",
+				"zh-Hant": "富士山景觀列車",
+				"en": "Mt. Fuji View"
+			},
+			"stats": {
+				"condition": "球场内放置大山",
+				"reward": "使用费+20、景观+50"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/courseCombiData.txt 第 1 行（编号 0）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据tenantData.txt 第 57 行（编号 56）"
+		},
+		{
+			"id": "mechanic-k1",
+			"names": {
+				"zh-Hans": "整洁的球道",
+				"ja": "きれいなフェアウェイ",
+				"zh-Hant": "美觀的平坦球道",
+				"en": "Scenic Fairway"
+			},
+			"stats": {
+				"reward": "使用费+30、景观+50"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/courseCombiData.txt 第 2 行（编号 1）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "mechanic-k2",
+			"names": {
+				"zh-Hans": "大沙坑",
+				"ja": "大きなバンカー",
+				"zh-Hant": "大型沙坑",
+				"en": "Large Bunker"
+			},
+			"stats": {
+				"reward": "使用费+10、难度+50"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/courseCombiData.txt 第 3 行（编号 2）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "mechanic-k3",
+			"names": {
+				"zh-Hans": "大乱草区",
+				"ja": "大きなラフ",
+				"zh-Hant": "大型長草區",
+				"en": "Large Rough"
+			},
+			"stats": {
+				"reward": "使用费+10、难度+30"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/courseCombiData.txt 第 4 行（编号 3）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "mechanic-k4",
+			"names": {
+				"zh-Hans": "大水池",
+				"ja": "大きな池",
+				"zh-Hant": "大型池塘",
+				"en": "Large Pond"
+			},
+			"stats": {
+				"reward": "使用费+10、难度+50"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/courseCombiData.txt 第 5 行（编号 4）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "mechanic-k5",
+			"names": {
+				"zh-Hans": "浮岛果岭",
+				"ja": "浮島グリーン",
+				"zh-Hant": "浮島果嶺",
+				"en": "Floating Island Green"
+			},
+			"stats": {
+				"reward": "使用费+30、景观+50、难度+30"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/courseCombiData.txt 第 6 行（编号 5）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "mechanic-k6",
+			"names": {
+				"zh-Hans": "和风球场",
+				"ja": "和風コース",
+				"zh-Hant": "和風球場",
+				"en": "Eastern Course"
+			},
+			"stats": {
+				"condition": "和风特征至少300点",
+				"reward": "使用费+30、景观+30"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/courseCombiData.txt 第 7 行（编号 6）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据attributeData.txt 第 26 行（编号 25）"
+		},
+		{
+			"id": "mechanic-k7",
+			"names": {
+				"zh-Hans": "水中球场",
+				"ja": "水中コース",
+				"zh-Hant": "水中球場",
+				"en": "Underwater Course"
+			},
+			"stats": {
+				"condition": "水中特征至少300点",
+				"reward": "使用费+30、景观+30"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/courseCombiData.txt 第 8 行（编号 7）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据attributeData.txt 第 27 行（编号 26）"
+		},
+		{
+			"id": "mechanic-k8",
+			"names": {
+				"zh-Hans": "牧场球场",
+				"ja": "牧場コース",
+				"zh-Hant": "牧場球場",
+				"en": "Farmyard Course"
+			},
+			"stats": {
+				"condition": "牧场特征至少300点",
+				"reward": "使用费+30、景观+30"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/courseCombiData.txt 第 9 行（编号 8）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据attributeData.txt 第 28 行（编号 27）"
+		},
+		{
+			"id": "mechanic-k9",
+			"names": {
+				"zh-Hans": "沙漠球场",
+				"ja": "砂漠コース",
+				"zh-Hant": "沙漠球場",
+				"en": "Desert Course"
+			},
+			"stats": {
+				"condition": "沙漠特征至少300点",
+				"reward": "使用费+30、景观+30"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/courseCombiData.txt 第 10 行（编号 9）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据attributeData.txt 第 29 行（编号 28）"
+		},
+		{
+			"id": "mechanic-k10",
+			"names": {
+				"zh-Hans": "度假胜地球场",
+				"ja": "リゾートコース",
+				"zh-Hant": "度假球場",
+				"en": "Resort Course"
+			},
+			"stats": {
+				"condition": "度假胜地特征至少300点",
+				"reward": "使用费+30、景观+30"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/courseCombiData.txt 第 11 行（编号 10）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据attributeData.txt 第 30 行（编号 29）"
+		},
+		{
+			"id": "mechanic-k11",
+			"names": {
+				"zh-Hans": "雪原球场",
+				"ja": "雪原コース",
+				"zh-Hant": "雪原球場",
+				"en": "Snowfield Course"
+			},
+			"stats": {
+				"condition": "雪原特征至少300点",
+				"reward": "使用费+30、景观+30"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/courseCombiData.txt 第 12 行（编号 11）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据attributeData.txt 第 31 行（编号 30）"
+		},
+		{
+			"id": "mechanic-k12",
+			"names": {
+				"zh-Hans": "宇宙球场",
+				"ja": "宇宙コース",
+				"zh-Hant": "宇宙球場",
+				"en": "Space Course"
+			},
+			"stats": {
+				"condition": "宇宙特征至少300点",
+				"reward": "使用费+30、景观+30"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/courseCombiData.txt 第 13 行（编号 12）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据attributeData.txt 第 32 行（编号 31）"
+		},
+		{
+			"id": "mechanic-k13",
+			"names": {
+				"zh-Hans": "豪华球场",
+				"ja": "ゴージャスコース",
+				"zh-Hant": "豪華球場",
+				"en": "Luxury Course"
+			},
+			"stats": {
+				"condition": "豪华特征至少300点",
+				"reward": "使用费+30、景观+30"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/courseCombiData.txt 第 14 行（编号 13）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据attributeData.txt 第 33 行（编号 32）"
+		},
+		{
+			"id": "mechanic-k15",
+			"names": {
+				"zh-Hans": "红色球场",
+				"ja": "赤色コース",
+				"zh-Hant": "紅色球場",
+				"en": "Red Course"
+			},
+			"stats": {
+				"condition": "红色特征至少300点",
+				"reward": "使用费+10、景观+20"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/courseCombiData.txt 第 16 行（编号 15）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据attributeData.txt 第 56 行（编号 55）"
+		},
+		{
+			"id": "mechanic-k16",
+			"names": {
+				"zh-Hans": "白色球场",
+				"ja": "白色コース",
+				"zh-Hant": "白色球場",
+				"en": "White Course"
+			},
+			"stats": {
+				"condition": "白色特征至少300点",
+				"reward": "使用费+30、景观+30"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/courseCombiData.txt 第 17 行（编号 16）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据attributeData.txt 第 57 行（编号 56）"
+		},
+		{
+			"id": "mechanic-k17",
+			"names": {
+				"zh-Hans": "黄色球场",
+				"ja": "黄色コース",
+				"zh-Hant": "黃色球場",
+				"en": "Yellow Course"
+			},
+			"stats": {
+				"condition": "黄色特征至少300点",
+				"reward": "使用费+10、景观+20"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/courseCombiData.txt 第 18 行（编号 17）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据attributeData.txt 第 58 行（编号 57）"
+		},
+		{
+			"id": "mechanic-k18",
+			"names": {
+				"zh-Hans": "紫色球场",
+				"ja": "紫色コース",
+				"zh-Hant": "紫色球場",
+				"en": "Purple Course"
+			},
+			"stats": {
+				"condition": "紫色特征至少300点",
+				"reward": "使用费+30、景观+30"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/courseCombiData.txt 第 19 行（编号 18）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据attributeData.txt 第 59 行（编号 58）"
+		},
+		{
+			"id": "mechanic-k19",
+			"names": {
+				"zh-Hans": "黄绿色球场",
+				"ja": "黄緑色コース",
+				"zh-Hant": "黃綠色球場",
+				"en": "Lime Green Course"
+			},
+			"stats": {
+				"condition": "黄绿色特征至少300点",
+				"reward": "使用费+10、景观+20"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/courseCombiData.txt 第 20 行（编号 19）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据attributeData.txt 第 60 行（编号 59）"
+		},
+		{
+			"id": "mechanic-k20",
+			"names": {
+				"zh-Hans": "绿色球场",
+				"ja": "緑色コース",
+				"zh-Hant": "綠色球場",
+				"en": "Deep Green Course"
+			},
+			"stats": {
+				"condition": "绿色特征至少300点",
+				"reward": "使用费+10、景观+20"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/courseCombiData.txt 第 21 行（编号 20）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据attributeData.txt 第 61 行（编号 60）"
+		},
+		{
+			"id": "mechanic-k21",
+			"names": {
+				"zh-Hans": "粉色球场",
+				"ja": "ピンク色コース",
+				"zh-Hant": "粉紅色球場",
+				"en": "Pink Course"
+			},
+			"stats": {
+				"condition": "粉色特征至少300点",
+				"reward": "使用费+30、景观+30"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/courseCombiData.txt 第 22 行（编号 21）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据attributeData.txt 第 62 行（编号 61）"
+		},
+		{
+			"id": "mechanic-k22",
+			"names": {
+				"zh-Hans": "蓝色球场",
+				"ja": "青色コース",
+				"zh-Hant": "藍色球場",
+				"en": "Blue Course"
+			},
+			"stats": {
+				"condition": "蓝色特征至少300点",
+				"reward": "使用费+30、景观+30"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/courseCombiData.txt 第 23 行（编号 22）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据attributeData.txt 第 63 行（编号 62）"
+		},
+		{
+			"id": "mechanic-k23",
+			"names": {
+				"zh-Hans": "黑色球场",
+				"ja": "黒色コース",
+				"zh-Hant": "黑色球場",
+				"en": "Black Course"
+			},
+			"stats": {
+				"condition": "黑色特征至少300点",
+				"reward": "使用费+30、景观+30"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/courseCombiData.txt 第 24 行（编号 23）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据attributeData.txt 第 64 行（编号 63）"
+		},
+		{
+			"id": "mechanic-k25",
+			"names": {
+				"zh-Hans": "花圃",
+				"ja": "花畑",
+				"zh-Hant": "花田",
+				"en": "Flower Field"
+			},
+			"stats": {
+				"condition": "花特征至少500点",
+				"reward": "使用费+10、景观+30"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/courseCombiData.txt 第 26 行（编号 25）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据attributeData.txt 第 40 行（编号 39）"
+		},
+		{
+			"id": "mechanic-k26",
+			"names": {
+				"zh-Hans": "水族馆",
+				"zh-Hant": "水族館",
+				"ja": "水族館",
+				"en": "Aquarium"
+			},
+			"stats": {
+				"condition": "鱼贝类特征至少600点",
+				"reward": "使用费+40、景观+40"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/courseCombiData.txt 第 27 行（编号 26）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据attributeData.txt 第 79 行（编号 78）"
+		},
+		{
+			"id": "mechanic-k27",
+			"names": {
+				"zh-Hans": "动物园",
+				"zh-Hant": "動物園",
+				"ja": "動物園",
+				"en": "Zoo"
+			},
+			"stats": {
+				"condition": "动物特征至少600点",
+				"reward": "使用费+40、景观+40"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/courseCombiData.txt 第 28 行（编号 27）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据attributeData.txt 第 48 行（编号 47）"
+		},
+		{
+			"id": "mechanic-k33",
+			"names": {
+				"zh-Hans": "仙人掌公园",
+				"ja": "サボテンパーク",
+				"zh-Hant": "仙人掌公園",
+				"en": "Cactus Park"
+			},
+			"stats": {
+				"condition": "仙人掌特征至少500点",
+				"reward": "使用费+30、景观+30"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/courseCombiData.txt 第 34 行（编号 33）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据attributeData.txt 第 55 行（编号 54）"
+		},
+		{
+			"id": "mechanic-k34",
+			"names": {
+				"zh-Hans": "水边",
+				"ja": "水辺",
+				"zh-Hant": "水邊",
+				"en": "Waterfront"
+			},
+			"stats": {
+				"condition": "水池特征至少500点",
+				"reward": "使用费+10、景观+30、难度+50"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/courseCombiData.txt 第 35 行（编号 34）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据attributeData.txt 第 44 行（编号 43）"
+		},
+		{
+			"id": "mechanic-k35",
+			"names": {
+				"zh-Hans": "小森林",
+				"ja": "小さな森",
+				"zh-Hant": "小型森林",
+				"en": "Small Woods"
+			},
+			"stats": {
+				"condition": "树特征至少300点",
+				"reward": "使用费+10、景观+20"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/courseCombiData.txt 第 36 行（编号 35）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据attributeData.txt 第 41 行（编号 40）"
+		},
+		{
+			"id": "mechanic-k36",
+			"names": {
+				"zh-Hans": "宽阔的森林",
+				"ja": "大きな森",
+				"zh-Hant": "大型森林",
+				"en": "Large Woods"
+			},
+			"stats": {
+				"condition": "树特征至少800点",
+				"reward": "使用费+40、景观+50"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/courseCombiData.txt 第 37 行（编号 36）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据attributeData.txt 第 41 行（编号 40）"
+		},
+		{
+			"id": "mechanic-k37",
+			"names": {
+				"zh-Hans": "观光胜地",
+				"ja": "観光名所",
+				"zh-Hant": "觀光景點",
+				"en": "Tourist Trap"
+			},
+			"stats": {
+				"condition": "球场内放置金字塔",
+				"reward": "使用费+30、景观+20"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/courseCombiData.txt 第 38 行（编号 37）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据tenantData.txt 第 78 行（编号 77）"
+		},
+		{
+			"id": "mechanic-k41",
+			"names": {
+				"zh-Hans": "雪人乐园",
+				"ja": "雪だるまランド",
+				"zh-Hant": "雪人樂園",
+				"en": "Snowman City"
+			},
+			"stats": {
+				"condition": "雪人特征至少400点",
+				"reward": "使用费+20、景观+30"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/courseCombiData.txt 第 42 行（编号 41）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据attributeData.txt 第 76 行（编号 75）"
+		},
+		{
+			"id": "mechanic-k45",
+			"names": {
+				"zh-Hans": "石头遍地",
+				"ja": "石だらけ",
+				"zh-Hant": "滿地石頭",
+				"en": "Rocky"
+			},
+			"stats": {
+				"condition": "石制品特征至少500点",
+				"reward": "使用费+40、景观+10"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/courseCombiData.txt 第 46 行（编号 45）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据attributeData.txt 第 38 行（编号 37）"
+		}
+	]
+}

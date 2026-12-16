@@ -1,0 +1,1551 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "world-cruise-story",
+	"type": "customer",
+	"label": "乘客与请求",
+	"columns": {
+		"profile": {
+			"label": "性别与年龄"
+		},
+		"budget": {
+			"label": "持有金钱"
+		},
+		"request": {
+			"label": "请求"
+		},
+		"requestResult": {
+			"label": "请求对应的投资结果"
+		},
+		"startBudget": {
+			"label": "初始持有金钱"
+		},
+		"capBudget": {
+			"label": "按经济实力上限推算的持有金钱"
+		},
+		"fanUnlock": {
+			"label": "粉丝达标触发的投资 → 登场乘客"
+		}
+	},
+	"items": [
+		{
+			"id": "customer-p17",
+			"names": {
+				"zh-Hans": "新成人",
+				"zh-Hant": "新成人",
+				"ja": "新成人",
+				"en": "New Grad"
+			},
+			"category": "日出国",
+			"stats": {
+				"profile": "男性 · 年轻人",
+				"budget": "出身国经济实力的100%（开始时：30,000）",
+				"request": "为了新工作",
+				"requestResult": "为了新工作 → 棋手",
+				"startBudget": 30000,
+				"capBudget": 66000,
+				"fanUnlock": "30 名：为了新工作 → 棋手"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 18 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 countries.txt 第 1 行、invests.txt 第 39 行、charas.txt 第 19 行"
+		},
+		{
+			"id": "customer-p18",
+			"names": {
+				"zh-Hans": "棋手",
+				"zh-Hant": "棋手"
+			},
+			"category": "日出国",
+			"stats": {
+				"profile": "男性 · 年轻人",
+				"budget": "出身国经济实力的110%（开始时：33,000）",
+				"startBudget": 33000,
+				"capBudget": 72600
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 19 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 countries.txt 第 1 行"
+		},
+		{
+			"id": "customer-p19",
+			"names": {
+				"zh-Hans": "校长",
+				"zh-Hant": "校長",
+				"ja": "校長先生",
+				"en": "Principal"
+			},
+			"category": "日出国",
+			"stats": {
+				"profile": "男性 · 老年人",
+				"budget": "出身国经济实力的115%（开始时：34,500）",
+				"request": "学院的修复",
+				"requestResult": "学院的修复 → 校长",
+				"startBudget": 34500,
+				"capBudget": 75900
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 20 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 countries.txt 第 1 行、invests.txt 第 40 行、charas.txt 第 20 行"
+		},
+		{
+			"id": "customer-p20",
+			"names": {
+				"zh-Hans": "拉面师傅",
+				"zh-Hant": "拉麵師傅"
+			},
+			"category": "中汉",
+			"stats": {
+				"profile": "男性 · 中年",
+				"budget": "出身国经济实力的96%（开始时：24,960）",
+				"startBudget": 24960,
+				"capBudget": 95040
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 21 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 countries.txt 第 2 行"
+		},
+		{
+			"id": "customer-p21",
+			"names": {
+				"zh-Hans": "拳法家",
+				"zh-Hant": "拳法家"
+			},
+			"category": "中汉",
+			"stats": {
+				"profile": "男性 · 年轻人",
+				"budget": "出身国经济实力的102%（开始时：26,520）",
+				"startBudget": 26520,
+				"capBudget": 100980
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 22 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 countries.txt 第 2 行"
+		},
+		{
+			"id": "customer-p22",
+			"names": {
+				"zh-Hans": "实业家",
+				"zh-Hant": "實業家",
+				"ja": "実業家",
+				"en": "Entrepreneur"
+			},
+			"category": "中汉",
+			"stats": {
+				"profile": "男性 · 年轻人",
+				"budget": "出身国经济实力的110%（开始时：28,600）",
+				"startBudget": 28600,
+				"capBudget": 108900
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 23 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 countries.txt 第 2 行"
+		},
+		{
+			"id": "customer-p23",
+			"names": {
+				"zh-Hans": "香蕉农民",
+				"zh-Hant": "香蕉農民"
+			},
+			"category": "夏夷威国",
+			"stats": {
+				"profile": "男性 · 中年",
+				"budget": "出身国经济实力的92%（开始时：18,400）",
+				"request": "观光酒店的建造",
+				"requestResult": "观光酒店的建造 → 酒店老板",
+				"startBudget": 18400,
+				"capBudget": 42320
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 24 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 countries.txt 第 9 行、invests.txt 第 44 行、charas.txt 第 26 行"
+		},
+		{
+			"id": "customer-p24",
+			"names": {
+				"zh-Hans": "冲浪手",
+				"zh-Hant": "衝浪手",
+				"ja": "サーファー",
+				"en": "Surfer"
+			},
+			"category": "夏夷威国",
+			"stats": {
+				"profile": "男性 · 年轻人",
+				"budget": "出身国经济实力的105%（开始时：21,000）",
+				"request": "犯人的追踪",
+				"requestResult": "犯人的追踪 → 冲浪手",
+				"startBudget": 21000,
+				"capBudget": 48300
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 25 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 countries.txt 第 9 行、invests.txt 第 43 行、charas.txt 第 25 行"
+		},
+		{
+			"id": "customer-p25",
+			"names": {
+				"zh-Hans": "酒店老板",
+				"zh-Hant": "酒店老闆",
+				"ja": "ホテルオーナー",
+				"en": "Hotel Owner"
+			},
+			"category": "夏夷威国",
+			"stats": {
+				"profile": "男性 · 老年人",
+				"budget": "出身国经济实力的120%（开始时：24,000）",
+				"startBudget": 24000,
+				"capBudget": 55200
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 26 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 countries.txt 第 9 行"
+		},
+		{
+			"id": "customer-p26",
+			"names": {
+				"zh-Hans": "新闻记者",
+				"zh-Hant": "新聞記者"
+			},
+			"category": "德志意",
+			"stats": {
+				"profile": "男性 · 中年",
+				"budget": "出身国经济实力的90%（开始时：28,800）",
+				"startBudget": 28800,
+				"capBudget": 54000
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 27 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 countries.txt 第 5 行"
+		},
+		{
+			"id": "customer-p27",
+			"names": {
+				"zh-Hans": "科学家",
+				"zh-Hant": "科學家"
+			},
+			"category": "德志意",
+			"stats": {
+				"profile": "男性 · 年轻人",
+				"budget": "出身国经济实力的100%（开始时：32,000）",
+				"request": "新闻记者的收买",
+				"requestResult": "新闻记者的收买 → 科学家",
+				"startBudget": 32000,
+				"capBudget": 60000
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 28 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 countries.txt 第 5 行、invests.txt 第 45 行、charas.txt 第 28 行"
+		},
+		{
+			"id": "customer-p28",
+			"names": {
+				"zh-Hans": "伯爵",
+				"zh-Hant": "伯爵",
+				"ja": "伯爵",
+				"en": "Earl"
+			},
+			"category": "德志意",
+			"stats": {
+				"profile": "男性 · 老年人",
+				"budget": "出身国经济实力的110%（开始时：35,200）",
+				"request": "巧克力的购买",
+				"requestResult": "巧克力的购买 → 伯爵",
+				"startBudget": 35200,
+				"capBudget": 66000
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 29 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 countries.txt 第 5 行、invests.txt 第 46 行、charas.txt 第 29 行"
+		},
+		{
+			"id": "customer-p29",
+			"names": {
+				"zh-Hans": "钓师",
+				"zh-Hant": "釣漁人"
+			},
+			"category": "澳法兰克",
+			"stats": {
+				"profile": "男性 · 年轻人",
+				"budget": "出身国经济实力的108%（开始时：34,560）",
+				"request": "转行成画家",
+				"requestResult": "转行成画家 → 画家",
+				"startBudget": 34560,
+				"capBudget": 69120,
+				"fanUnlock": "30 名：转行成画家 → 画家"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 30 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 countries.txt 第 6 行、invests.txt 第 47 行、charas.txt 第 31 行"
+		},
+		{
+			"id": "customer-p30",
+			"names": {
+				"zh-Hans": "画家",
+				"zh-Hant": "畫家"
+			},
+			"category": "澳法兰克",
+			"stats": {
+				"profile": "男性 · 年轻人",
+				"budget": "出身国经济实力的100%（开始时：32,000）",
+				"request": "果汁调配师考试",
+				"requestResult": "果汁调配师考试 → 果汁调配师",
+				"startBudget": 32000,
+				"capBudget": 64000,
+				"fanUnlock": "30 名：果汁调配师考试 → 果汁调配师"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 31 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 countries.txt 第 6 行、invests.txt 第 48 行、charas.txt 第 32 行"
+		},
+		{
+			"id": "customer-p31",
+			"names": {
+				"zh-Hans": "果汁调配师",
+				"zh-Hant": "調酒師",
+				"ja": "ソムリエ",
+				"en": "Sommelier"
+			},
+			"category": "澳法兰克",
+			"stats": {
+				"profile": "男性 · 年轻人",
+				"budget": "出身国经济实力的106%（开始时：33,920）",
+				"startBudget": 33920,
+				"capBudget": 67840
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 32 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 countries.txt 第 6 行"
+		},
+		{
+			"id": "customer-p32",
+			"names": {
+				"zh-Hans": "工程师",
+				"zh-Hant": "工程師"
+			},
+			"category": "美坚利",
+			"stats": {
+				"profile": "男性 · 年轻人",
+				"budget": "出身国经济实力的108%（开始时：64,800）",
+				"startBudget": 64800,
+				"capBudget": 103680
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 33 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 countries.txt 第 4 行"
+		},
+		{
+			"id": "customer-p33",
+			"names": {
+				"zh-Hans": "表演者",
+				"zh-Hant": "表演者"
+			},
+			"category": "美坚利",
+			"stats": {
+				"profile": "男性 · 年轻人",
+				"budget": "出身国经济实力的102%（开始时：61,200）",
+				"request": "开店费用",
+				"requestResult": "开店费用 → 表演者",
+				"startBudget": 61200,
+				"capBudget": 97920
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 34 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 countries.txt 第 4 行、invests.txt 第 49 行、charas.txt 第 34 行"
+		},
+		{
+			"id": "customer-p34",
+			"names": {
+				"zh-Hans": "棒球选手",
+				"zh-Hant": "棒球選手",
+				"ja": "野球選手",
+				"en": "Ballplayer"
+			},
+			"category": "美坚利",
+			"stats": {
+				"profile": "男性 · 中年",
+				"budget": "出身国经济实力的96%（开始时：57,600）",
+				"request": "球棒的开发",
+				"requestResult": "球棒的开发 → 棒球选手",
+				"startBudget": 57600,
+				"capBudget": 92160
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 35 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 countries.txt 第 4 行、invests.txt 第 50 行、charas.txt 第 35 行"
+		},
+		{
+			"id": "customer-p35",
+			"names": {
+				"zh-Hans": "侦探",
+				"zh-Hant": "偵探"
+			},
+			"category": "英兰格",
+			"stats": {
+				"profile": "男性 · 中年",
+				"budget": "出身国经济实力的104%（开始时：29,120）",
+				"startBudget": 29120,
+				"capBudget": 58240
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 36 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 countries.txt 第 3 行"
+		},
+		{
+			"id": "customer-p36",
+			"names": {
+				"zh-Hans": "银行职员",
+				"zh-Hant": "銀行職員"
+			},
+			"category": "英兰格",
+			"stats": {
+				"profile": "男性 · 中年",
+				"budget": "出身国经济实力的101%（开始时：28,280）",
+				"request": "金库的补充",
+				"requestResult": "金库的补充 → 银行职员",
+				"startBudget": 28280,
+				"capBudget": 56560
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 37 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 countries.txt 第 3 行、invests.txt 第 51 行、charas.txt 第 37 行"
+		},
+		{
+			"id": "customer-p37",
+			"names": {
+				"zh-Hans": "贵族",
+				"zh-Hant": "貴族",
+				"ja": "貴族",
+				"en": "Royalty"
+			},
+			"category": "英兰格",
+			"stats": {
+				"profile": "男性 · 年轻人",
+				"budget": "出身国经济实力的99%（开始时：27,720）",
+				"request": "绘画的修复",
+				"requestResult": "绘画的修复 → 贵族",
+				"startBudget": 27720,
+				"capBudget": 55440
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 38 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 countries.txt 第 3 行、invests.txt 第 52 行、charas.txt 第 38 行"
+		},
+		{
+			"id": "customer-p38",
+			"names": {
+				"zh-Hans": "渔民",
+				"zh-Hant": "漁民"
+			},
+			"category": "雪岛",
+			"stats": {
+				"profile": "男性 · 中年",
+				"budget": "出身国经济实力的101%（开始时：18,180）",
+				"request": "购买陆地装备",
+				"requestResult": "购买陆地装备 → 登山家",
+				"startBudget": 18180,
+				"capBudget": 42420,
+				"fanUnlock": "30 名：购买陆地装备 → 登山家"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 39 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 countries.txt 第 8 行、invests.txt 第 53 行、charas.txt 第 40 行"
+		},
+		{
+			"id": "customer-p39",
+			"names": {
+				"zh-Hans": "登山家",
+				"zh-Hant": "登山家"
+			},
+			"category": "雪岛",
+			"stats": {
+				"profile": "男性 · 中年",
+				"budget": "出身国经济实力的99%（开始时：17,820）",
+				"startBudget": 17820,
+				"capBudget": 41580
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 40 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 countries.txt 第 8 行"
+		},
+		{
+			"id": "customer-p40",
+			"names": {
+				"zh-Hans": "狗雪橇赛手",
+				"zh-Hant": "狗雪橇賽手",
+				"ja": "犬ぞりレーサー",
+				"en": "Dogsledder"
+			},
+			"category": "雪岛",
+			"stats": {
+				"profile": "男性 · 年轻人",
+				"budget": "出身国经济实力的100%（开始时：18,000）",
+				"request": "寻狗启示",
+				"requestResult": "寻狗启示 → 狗雪橇赛手",
+				"startBudget": 18000,
+				"capBudget": 42000
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 41 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 countries.txt 第 8 行、invests.txt 第 54 行、charas.txt 第 41 行"
+		},
+		{
+			"id": "customer-p41",
+			"names": {
+				"zh-Hans": "猎人",
+				"zh-Hant": "獵人"
+			},
+			"category": "苏埃维",
+			"stats": {
+				"profile": "男性 · 中年",
+				"budget": "出身国经济实力的100%（开始时：52,000）",
+				"request": "军队的出动",
+				"requestResult": "军队的出动 → 军人",
+				"startBudget": 52000,
+				"capBudget": 78000,
+				"fanUnlock": "30 名：军队的出动 → 军人"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 42 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 countries.txt 第 7 行、invests.txt 第 55 行、charas.txt 第 43 行"
+		},
+		{
+			"id": "customer-p42",
+			"names": {
+				"zh-Hans": "军人",
+				"zh-Hant": "軍人"
+			},
+			"category": "苏埃维",
+			"stats": {
+				"profile": "男性 · 年轻人",
+				"budget": "出身国经济实力的100%（开始时：52,000）",
+				"startBudget": 52000,
+				"capBudget": 78000
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 43 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 countries.txt 第 7 行"
+		},
+		{
+			"id": "customer-p43",
+			"names": {
+				"zh-Hans": "探险家",
+				"zh-Hant": "探險家",
+				"ja": "探検家",
+				"en": "Explorer"
+			},
+			"category": "苏埃维",
+			"stats": {
+				"profile": "男性 · 老年人",
+				"budget": "出身国经济实力的100%（开始时：52,000）",
+				"request": "救援委托",
+				"requestResult": "救援委托 → 探险家",
+				"startBudget": 52000,
+				"capBudget": 78000
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 44 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 countries.txt 第 7 行、invests.txt 第 56 行、charas.txt 第 44 行"
+		},
+		{
+			"id": "customer-p44",
+			"names": {
+				"zh-Hans": "神学院学生",
+				"zh-Hant": "神學院生"
+			},
+			"category": "及埃",
+			"stats": {
+				"profile": "男性 · 年轻人",
+				"budget": "出身国经济实力的80%（开始时：27,200）",
+				"startBudget": 27200,
+				"capBudget": 56000
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 45 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 countries.txt 第 10 行"
+		},
+		{
+			"id": "customer-p45",
+			"names": {
+				"zh-Hans": "医生",
+				"zh-Hant": "醫生"
+			},
+			"category": "及埃",
+			"stats": {
+				"profile": "男性 · 中年",
+				"budget": "出身国经济实力的150%（开始时：51,000）",
+				"startBudget": 51000,
+				"capBudget": 105000
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 46 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 countries.txt 第 10 行"
+		},
+		{
+			"id": "customer-p46",
+			"names": {
+				"zh-Hans": "石油商人",
+				"zh-Hant": "石油商人",
+				"ja": "石油商人",
+				"en": "Oil Merchant"
+			},
+			"category": "及埃",
+			"stats": {
+				"profile": "男性 · 中年",
+				"budget": "出身国经济实力的70%（开始时：23,800）",
+				"startBudget": 23800,
+				"capBudget": 49000
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 47 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 countries.txt 第 10 行"
+		},
+		{
+			"id": "customer-p47",
+			"names": {
+				"zh-Hans": "响葫芦演奏者",
+				"zh-Hant": "沙鈴演奏者"
+			},
+			"category": "墨哥西",
+			"stats": {
+				"profile": "男性 · 中年",
+				"budget": "出身国经济实力的98%（开始时：27,440）",
+				"request": "牧场的开发",
+				"requestResult": "牧场的开发 → 牛仔",
+				"startBudget": 27440,
+				"capBudget": 60760
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 48 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 countries.txt 第 11 行、invests.txt 第 59 行、charas.txt 第 49 行"
+		},
+		{
+			"id": "customer-p48",
+			"names": {
+				"zh-Hans": "牛仔",
+				"zh-Hant": "牛仔"
+			},
+			"category": "墨哥西",
+			"stats": {
+				"profile": "男性 · 中年",
+				"budget": "出身国经济实力的108%（开始时：30,240）",
+				"request": "酒吧的建造",
+				"requestResult": "酒吧的建造 → 果汁店老板",
+				"startBudget": 30240,
+				"capBudget": 66960,
+				"fanUnlock": "30 名：酒吧的建造 → 果汁店老板"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 49 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 countries.txt 第 11 行、invests.txt 第 60 行、charas.txt 第 50 行"
+		},
+		{
+			"id": "customer-p49",
+			"names": {
+				"zh-Hans": "果汁店老板",
+				"zh-Hant": "酒吧老闆",
+				"ja": "バーテンダー",
+				"en": "Cafe Owner"
+			},
+			"category": "墨哥西",
+			"stats": {
+				"profile": "男性 · 中年",
+				"budget": "出身国经济实力的100%（开始时：28,000）",
+				"startBudget": 28000,
+				"capBudget": 62000
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 50 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 countries.txt 第 11 行"
+		},
+		{
+			"id": "customer-p50",
+			"names": {
+				"zh-Hans": "主妇",
+				"zh-Hant": "主婦"
+			},
+			"category": "日出国",
+			"stats": {
+				"profile": "女性 · 中年",
+				"budget": "出身国经济实力的102%（开始时：30,600）",
+				"startBudget": 30600,
+				"capBudget": 67320
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 51 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 countries.txt 第 1 行"
+		},
+		{
+			"id": "customer-p51",
+			"names": {
+				"zh-Hans": "书法家",
+				"zh-Hant": "書法家"
+			},
+			"category": "日出国",
+			"stats": {
+				"profile": "女性 · 年轻人",
+				"budget": "出身国经济实力的115%（开始时：34,500）",
+				"request": "渔船的购买",
+				"requestResult": "渔船的购买 → 书法家",
+				"startBudget": 34500,
+				"capBudget": 75900
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 52 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 countries.txt 第 1 行、invests.txt 第 61 行、charas.txt 第 52 行"
+		},
+		{
+			"id": "customer-p52",
+			"names": {
+				"zh-Hans": "舞蹈家",
+				"zh-Hant": "舞蹈家",
+				"ja": "舞踏家",
+				"en": "Dancer"
+			},
+			"category": "日出国",
+			"stats": {
+				"profile": "女性 · 老年人",
+				"budget": "出身国经济实力的110%（开始时：33,000）",
+				"request": "弗拉明戈道场",
+				"requestResult": "弗拉明戈道场 → 舞蹈家",
+				"startBudget": 33000,
+				"capBudget": 72600
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 53 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 countries.txt 第 1 行、invests.txt 第 62 行、charas.txt 第 53 行"
+		},
+		{
+			"id": "customer-p53",
+			"names": {
+				"zh-Hans": "药剂师",
+				"zh-Hant": "藥劑師"
+			},
+			"category": "中汉",
+			"stats": {
+				"profile": "女性 · 年轻人",
+				"budget": "出身国经济实力的96%（开始时：24,960）",
+				"startBudget": 24960,
+				"capBudget": 95040
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 54 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 countries.txt 第 2 行"
+		},
+		{
+			"id": "customer-p54",
+			"names": {
+				"zh-Hans": "乒乓球选手",
+				"zh-Hant": "乒乓球選手"
+			},
+			"category": "中汉",
+			"stats": {
+				"profile": "女性 · 年轻人",
+				"budget": "出身国经济实力的100%（开始时：26,000）",
+				"request": "乒乓球",
+				"requestResult": "乒乓球 → 乒乓球选手",
+				"startBudget": 26000,
+				"capBudget": 99000
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 55 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 countries.txt 第 2 行、invests.txt 第 63 行、charas.txt 第 55 行"
+		},
+		{
+			"id": "customer-p55",
+			"names": {
+				"zh-Hans": "主持人",
+				"zh-Hant": "主持人",
+				"ja": "アナウンサー",
+				"en": "Announcer"
+			},
+			"category": "中汉",
+			"stats": {
+				"profile": "女性 · 中年",
+				"budget": "出身国经济实力的116%（开始时：30,160）",
+				"request": "电视台的开发",
+				"requestResult": "电视台的开发 → 主持人",
+				"startBudget": 30160,
+				"capBudget": 114840
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 56 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 countries.txt 第 2 行、invests.txt 第 64 行、charas.txt 第 56 行"
+		},
+		{
+			"id": "customer-p56",
+			"names": {
+				"zh-Hans": "花店老板",
+				"zh-Hant": "花店老闆"
+			},
+			"category": "夏夷威国",
+			"stats": {
+				"profile": "女性 · 年轻人",
+				"budget": "出身国经济实力的110%（开始时：22,000）",
+				"request": "草裙舞的教科书",
+				"requestResult": "草裙舞的教科书 → 草裙舞者",
+				"startBudget": 22000,
+				"capBudget": 50600
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 57 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 countries.txt 第 9 行、invests.txt 第 66 行、charas.txt 第 59 行"
+		},
+		{
+			"id": "customer-p57",
+			"names": {
+				"zh-Hans": "裁缝",
+				"zh-Hant": "裁縫師"
+			},
+			"category": "夏夷威国",
+			"stats": {
+				"profile": "女性 · 老年人",
+				"budget": "出身国经济实力的89%（开始时：17,800）",
+				"request": "裁缝",
+				"requestResult": "裁缝 → 裁缝",
+				"startBudget": 17800,
+				"capBudget": 40940
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 58 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 countries.txt 第 9 行、invests.txt 第 65 行、charas.txt 第 58 行"
+		},
+		{
+			"id": "customer-p58",
+			"names": {
+				"zh-Hans": "草裙舞者",
+				"zh-Hant": "草裙舞者",
+				"ja": "フラダンサー",
+				"en": "Hula Dancer"
+			},
+			"category": "夏夷威国",
+			"stats": {
+				"profile": "女性 · 年轻人",
+				"budget": "出身国经济实力的80%（开始时：16,000）",
+				"startBudget": 16000,
+				"capBudget": 36800
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 59 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 countries.txt 第 9 行"
+		},
+		{
+			"id": "customer-p59",
+			"names": {
+				"zh-Hans": "作家",
+				"zh-Hant": "作家"
+			},
+			"category": "德志意",
+			"stats": {
+				"profile": "女性 · 中年",
+				"budget": "出身国经济实力的100%（开始时：32,000）",
+				"startBudget": 32000,
+				"capBudget": 60000
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 60 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 countries.txt 第 5 行"
+		},
+		{
+			"id": "customer-p60",
+			"names": {
+				"zh-Hans": "首席女歌手",
+				"zh-Hant": "首席女歌手"
+			},
+			"category": "德志意",
+			"stats": {
+				"profile": "女性 · 中年",
+				"budget": "出身国经济实力的106%（开始时：33,920）",
+				"request": "歌剧院的再建",
+				"requestResult": "歌剧院的再建 → 首席女歌手",
+				"startBudget": 33920,
+				"capBudget": 63600
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 61 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 countries.txt 第 5 行、invests.txt 第 67 行、charas.txt 第 61 行"
+		},
+		{
+			"id": "customer-p61",
+			"names": {
+				"zh-Hans": "模特",
+				"zh-Hant": "模特兒",
+				"ja": "モデル",
+				"en": "Model"
+			},
+			"category": "德志意",
+			"stats": {
+				"profile": "女性 · 年轻人",
+				"budget": "出身国经济实力的110%（开始时：35,200）",
+				"request": "模特的试炼",
+				"requestResult": "模特的试炼 → 模特",
+				"startBudget": 35200,
+				"capBudget": 66000
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 62 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 countries.txt 第 5 行、invests.txt 第 68 行、charas.txt 第 62 行"
+		},
+		{
+			"id": "customer-p62",
+			"names": {
+				"zh-Hans": "插画家",
+				"zh-Hant": "插畫家"
+			},
+			"category": "澳法兰克",
+			"stats": {
+				"profile": "女性 · 年轻人",
+				"budget": "出身国经济实力的95%（开始时：30,400）",
+				"startBudget": 30400,
+				"capBudget": 60800
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 63 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 countries.txt 第 6 行"
+		},
+		{
+			"id": "customer-p63",
+			"names": {
+				"zh-Hans": "设计师",
+				"zh-Hant": "設計師"
+			},
+			"category": "澳法兰克",
+			"stats": {
+				"profile": "女性 · 中年",
+				"budget": "出身国经济实力的110%（开始时：35,200）",
+				"request": "设计学院",
+				"requestResult": "设计学院 → 设计师",
+				"startBudget": 35200,
+				"capBudget": 70400
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 64 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 countries.txt 第 6 行、invests.txt 第 69 行、charas.txt 第 64 行"
+		},
+		{
+			"id": "customer-p64",
+			"names": {
+				"zh-Hans": "主编",
+				"zh-Hant": "主編",
+				"ja": "編集長",
+				"en": "Head Editor"
+			},
+			"category": "澳法兰克",
+			"stats": {
+				"profile": "女性 · 中年",
+				"budget": "出身国经济实力的112%（开始时：35,840）",
+				"request": "杂志的创刊",
+				"requestResult": "杂志的创刊 → 主编",
+				"startBudget": 35840,
+				"capBudget": 71680
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 65 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 countries.txt 第 6 行、invests.txt 第 70 行、charas.txt 第 65 行"
+		},
+		{
+			"id": "customer-p65",
+			"names": {
+				"zh-Hans": "拉拉队长",
+				"zh-Hant": "拉拉隊長"
+			},
+			"category": "美坚利",
+			"stats": {
+				"profile": "女性 · 年轻人",
+				"budget": "出身国经济实力的104%（开始时：62,400）",
+				"request": "网球场",
+				"requestResult": "网球场 → 网球选手",
+				"startBudget": 62400,
+				"capBudget": 99840
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 66 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 countries.txt 第 4 行、invests.txt 第 72 行、charas.txt 第 68 行"
+		},
+		{
+			"id": "customer-p66",
+			"names": {
+				"zh-Hans": "背包客",
+				"zh-Hant": "背包客"
+			},
+			"category": "美坚利",
+			"stats": {
+				"profile": "女性 · 年轻人",
+				"budget": "出身国经济实力的99%（开始时：59,400）",
+				"request": "标语牌的购买",
+				"requestResult": "标语牌的购买 → 背包客",
+				"startBudget": 59400,
+				"capBudget": 95040
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 67 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 countries.txt 第 4 行、invests.txt 第 71 行、charas.txt 第 67 行"
+		},
+		{
+			"id": "customer-p67",
+			"names": {
+				"zh-Hans": "网球选手",
+				"zh-Hant": "網球選手",
+				"ja": "テニスプレイヤー",
+				"en": "Tennis Player"
+			},
+			"category": "美坚利",
+			"stats": {
+				"profile": "女性 · 年轻人",
+				"budget": "出身国经济实力的100%（开始时：60,000）",
+				"startBudget": 60000,
+				"capBudget": 96000
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 68 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 countries.txt 第 4 行"
+		},
+		{
+			"id": "customer-p68",
+			"names": {
+				"zh-Hans": "编剧",
+				"zh-Hant": "編劇"
+			},
+			"category": "英兰格",
+			"stats": {
+				"profile": "女性 · 年轻人",
+				"budget": "出身国经济实力的99%（开始时：27,720）",
+				"startBudget": 27720,
+				"capBudget": 55440
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 69 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 countries.txt 第 3 行"
+		},
+		{
+			"id": "customer-p69",
+			"names": {
+				"zh-Hans": "采访记者",
+				"zh-Hant": "採訪記者"
+			},
+			"category": "英兰格",
+			"stats": {
+				"profile": "女性 · 年轻人",
+				"budget": "出身国经济实力的105%（开始时：29,400）",
+				"request": "秘密服务",
+				"requestResult": "秘密服务 → 采访记者",
+				"startBudget": 29400,
+				"capBudget": 58800
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 70 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 countries.txt 第 3 行、invests.txt 第 73 行、charas.txt 第 70 行"
+		},
+		{
+			"id": "customer-p70",
+			"names": {
+				"zh-Hans": "会长夫人",
+				"zh-Hant": "會長夫人",
+				"ja": "会長夫人",
+				"en": "Noblewoman"
+			},
+			"category": "英兰格",
+			"stats": {
+				"profile": "女性 · 老年人",
+				"budget": "出身国经济实力的100%（开始时：28,000）",
+				"request": "股票的复原",
+				"requestResult": "股票的复原 → 会长夫人",
+				"startBudget": 28000,
+				"capBudget": 56000
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 71 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 countries.txt 第 3 行、invests.txt 第 74 行、charas.txt 第 71 行"
+		},
+		{
+			"id": "customer-p71",
+			"names": {
+				"zh-Hans": "冰屋技师",
+				"zh-Hant": "冰屋技師"
+			},
+			"category": "雪岛",
+			"stats": {
+				"profile": "女性 · 年轻人",
+				"budget": "出身国经济实力的98%（开始时：17,640）",
+				"request": "滑雪选手",
+				"requestResult": "滑雪选手 → 滑雪选手",
+				"startBudget": 17640,
+				"capBudget": 41160
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 72 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 countries.txt 第 8 行、invests.txt 第 75 行、charas.txt 第 73 行"
+		},
+		{
+			"id": "customer-p72",
+			"names": {
+				"zh-Hans": "滑雪选手",
+				"zh-Hant": "滑雪選手"
+			},
+			"category": "雪岛",
+			"stats": {
+				"profile": "女性 · 年轻人",
+				"budget": "出身国经济实力的100%（开始时：18,000）",
+				"startBudget": 18000,
+				"capBudget": 42000
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 73 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 countries.txt 第 8 行"
+		},
+		{
+			"id": "customer-p73",
+			"names": {
+				"zh-Hans": "溜冰选手",
+				"zh-Hant": "溜冰選手",
+				"ja": "スケート選手",
+				"en": "Skater"
+			},
+			"category": "雪岛",
+			"stats": {
+				"profile": "女性 · 年轻人",
+				"budget": "出身国经济实力的115%（开始时：20,700）",
+				"request": "溜冰场的建造",
+				"requestResult": "溜冰场的建造 → 溜冰选手",
+				"startBudget": 20700,
+				"capBudget": 48300
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 74 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 countries.txt 第 8 行、invests.txt 第 76 行、charas.txt 第 74 行"
+		},
+		{
+			"id": "customer-p74",
+			"names": {
+				"zh-Hans": "建筑师",
+				"zh-Hant": "建築家"
+			},
+			"category": "苏埃维",
+			"stats": {
+				"profile": "女性 · 中年",
+				"budget": "出身国经济实力的100%（开始时：52,000）",
+				"request": "通往厨师之路",
+				"requestResult": "通往厨师之路 → 厨师",
+				"startBudget": 52000,
+				"capBudget": 78000
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 75 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 countries.txt 第 7 行、invests.txt 第 77 行、charas.txt 第 76 行"
+		},
+		{
+			"id": "customer-p75",
+			"names": {
+				"zh-Hans": "厨师",
+				"zh-Hant": "廚師"
+			},
+			"category": "苏埃维",
+			"stats": {
+				"profile": "女性 · 中年",
+				"budget": "出身国经济实力的100%（开始时：52,000）",
+				"startBudget": 52000,
+				"capBudget": 78000
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 76 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 countries.txt 第 7 行"
+		},
+		{
+			"id": "customer-p76",
+			"names": {
+				"zh-Hans": "芭蕾舞演员",
+				"zh-Hant": "芭蕾舞演員",
+				"ja": "バレリーナ",
+				"en": "Ballerina"
+			},
+			"category": "苏埃维",
+			"stats": {
+				"profile": "女性 · 年轻人",
+				"budget": "出身国经济实力的100%（开始时：52,000）",
+				"request": "大堂的建设",
+				"requestResult": "大堂的建设 → 芭蕾舞演员",
+				"startBudget": 52000,
+				"capBudget": 78000
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 77 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 countries.txt 第 7 行、invests.txt 第 78 行、charas.txt 第 77 行"
+		},
+		{
+			"id": "customer-p77",
+			"names": {
+				"zh-Hans": "修女",
+				"zh-Hant": "修女"
+			},
+			"category": "及埃",
+			"stats": {
+				"profile": "女性 · 中年",
+				"budget": "出身国经济实力的78%（开始时：26,520）",
+				"request": "寺子屋的建造",
+				"requestResult": "寺子屋的建造 → 教育家",
+				"startBudget": 26520,
+				"capBudget": 54600,
+				"fanUnlock": "30 名：寺子屋的建造 → 教育家"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 78 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 countries.txt 第 10 行、invests.txt 第 79 行、charas.txt 第 79 行"
+		},
+		{
+			"id": "customer-p78",
+			"names": {
+				"zh-Hans": "教育家",
+				"zh-Hant": "教育家"
+			},
+			"category": "及埃",
+			"stats": {
+				"profile": "女性 · 年轻人",
+				"budget": "出身国经济实力的86%（开始时：29,240）",
+				"request": "参观会的举办",
+				"requestResult": "参观会的举办 → 资产家",
+				"startBudget": 29240,
+				"capBudget": 60200,
+				"fanUnlock": "30 名：参观会的举办 → 资产家"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 79 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 countries.txt 第 10 行、invests.txt 第 80 行、charas.txt 第 80 行"
+		},
+		{
+			"id": "customer-p79",
+			"names": {
+				"zh-Hans": "资产家",
+				"zh-Hant": "資產家",
+				"ja": "資産家",
+				"en": "Investor"
+			},
+			"category": "及埃",
+			"stats": {
+				"profile": "女性 · 中年",
+				"budget": "出身国经济实力的132%（开始时：44,880）",
+				"startBudget": 44880,
+				"capBudget": 92400
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 80 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 countries.txt 第 10 行"
+		},
+		{
+			"id": "customer-p80",
+			"names": {
+				"zh-Hans": "服务生",
+				"zh-Hant": "服務生"
+			},
+			"category": "墨哥西",
+			"stats": {
+				"profile": "女性 · 年轻人",
+				"budget": "出身国经济实力的120%（开始时：33,600）",
+				"startBudget": 33600,
+				"capBudget": 74400
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 81 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 countries.txt 第 11 行"
+		},
+		{
+			"id": "customer-p81",
+			"names": {
+				"zh-Hans": "雕刻家",
+				"zh-Hant": "雕刻家"
+			},
+			"category": "墨哥西",
+			"stats": {
+				"profile": "女性 · 年轻人",
+				"budget": "出身国经济实力的110%（开始时：30,800）",
+				"startBudget": 30800,
+				"capBudget": 68200
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 82 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 countries.txt 第 11 行"
+		},
+		{
+			"id": "customer-p82",
+			"names": {
+				"zh-Hans": "歌手",
+				"zh-Hant": "歌手",
+				"ja": "歌手",
+				"en": "Singer"
+			},
+			"category": "墨哥西",
+			"stats": {
+				"profile": "女性 · 年轻人",
+				"budget": "出身国经济实力的90%（开始时：25,200）",
+				"startBudget": 25200,
+				"capBudget": 55800
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 83 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 countries.txt 第 11 行"
+		},
+		{
+			"id": "customer-p95",
+			"names": {
+				"zh-Hans": "日出国国王",
+				"zh-Hant": "日出國國王",
+				"ja": "ジパング王",
+				"en": "King of Zipang"
+			},
+			"category": "日出国",
+			"stats": {
+				"profile": "男性 · 中年",
+				"budget": "出身国经济实力的150%（开始时：45,000）",
+				"startBudget": 45000,
+				"capBudget": 99000
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 96 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 countries.txt 第 1 行"
+		},
+		{
+			"id": "customer-p96",
+			"names": {
+				"zh-Hans": "德志意国王",
+				"zh-Hant": "德志意國王",
+				"ja": "ドイッチュ王",
+				"en": "King of Deutch"
+			},
+			"category": "德志意",
+			"stats": {
+				"profile": "男性 · 老年人",
+				"budget": "出身国经济实力的160%（开始时：51,200）",
+				"startBudget": 51200,
+				"capBudget": 96000
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 97 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 countries.txt 第 5 行"
+		},
+		{
+			"id": "customer-p97",
+			"names": {
+				"zh-Hans": "澳法兰克国王",
+				"zh-Hant": "澳法蘭克國王",
+				"ja": "オフランシア王",
+				"en": "King of Gullia"
+			},
+			"category": "澳法兰克",
+			"stats": {
+				"profile": "男性 · 中年",
+				"budget": "出身国经济实力的140%（开始时：44,800）",
+				"startBudget": 44800,
+				"capBudget": 89600
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 98 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 countries.txt 第 6 行"
+		},
+		{
+			"id": "customer-p98",
+			"names": {
+				"zh-Hans": "美坚利国王",
+				"zh-Hant": "美堅利國王",
+				"ja": "マメーリカ王",
+				"en": "King of Merica"
+			},
+			"category": "美坚利",
+			"stats": {
+				"profile": "男性 · 中年",
+				"budget": "出身国经济实力的140%（开始时：84,000）",
+				"startBudget": 84000,
+				"capBudget": 134400
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 99 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 countries.txt 第 4 行"
+		},
+		{
+			"id": "customer-p99",
+			"names": {
+				"zh-Hans": "夏夷威国王",
+				"zh-Hant": "夏夷威國王",
+				"ja": "ワイハ国王",
+				"en": "King of Wahai"
+			},
+			"category": "夏夷威国",
+			"stats": {
+				"profile": "男性 · 中年",
+				"budget": "出身国经济实力的130%（开始时：26,000）",
+				"startBudget": 26000,
+				"capBudget": 59800
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 100 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 countries.txt 第 9 行"
+		},
+		{
+			"id": "customer-p100",
+			"names": {
+				"zh-Hans": "英兰格女王",
+				"zh-Hant": "英蘭格女王",
+				"ja": "イギリッシュ女王",
+				"en": "Queen of Briton"
+			},
+			"category": "英兰格",
+			"stats": {
+				"profile": "男性 · 老年人",
+				"budget": "出身国经济实力的170%（开始时：47,600）",
+				"startBudget": 47600,
+				"capBudget": 95200
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 101 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 countries.txt 第 3 行"
+		},
+		{
+			"id": "customer-p101",
+			"names": {
+				"zh-Hans": "雪岛国王",
+				"zh-Hant": "雪島國王",
+				"ja": "スノーランド王",
+				"en": "King of Snowland"
+			},
+			"category": "雪岛",
+			"stats": {
+				"profile": "男性 · 老年人",
+				"budget": "出身国经济实力的150%（开始时：27,000）",
+				"startBudget": 27000,
+				"capBudget": 63000
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 102 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 countries.txt 第 8 行"
+		},
+		{
+			"id": "customer-p102",
+			"names": {
+				"zh-Hans": "苏埃维皇帝",
+				"zh-Hant": "貝拉斯特皇帝",
+				"ja": "ペレスト皇帝",
+				"en": "King of Ruska"
+			},
+			"category": "苏埃维",
+			"stats": {
+				"profile": "男性 · 老年人",
+				"budget": "出身国经济实力的200%（开始时：104,000）",
+				"startBudget": 104000,
+				"capBudget": 156000
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 103 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 countries.txt 第 7 行"
+		},
+		{
+			"id": "customer-p103",
+			"names": {
+				"zh-Hans": "及埃国王",
+				"zh-Hant": "及埃國王",
+				"ja": "エプジト王",
+				"en": "King of Aegyptus"
+			},
+			"category": "及埃",
+			"stats": {
+				"profile": "男性 · 中年",
+				"budget": "出身国经济实力的190%（开始时：64,600）",
+				"startBudget": 64600,
+				"capBudget": 133000
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 104 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 countries.txt 第 10 行"
+		},
+		{
+			"id": "customer-p104",
+			"names": {
+				"zh-Hans": "中汉国王",
+				"zh-Hant": "中漢國王",
+				"ja": "漢中王",
+				"en": "King of Zhongguo"
+			},
+			"category": "中汉",
+			"stats": {
+				"profile": "男性 · 老年人",
+				"budget": "出身国经济实力的130%（开始时：33,800）",
+				"startBudget": 33800,
+				"capBudget": 128700
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 105 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 countries.txt 第 2 行"
+		},
+		{
+			"id": "customer-p105",
+			"names": {
+				"zh-Hans": "墨哥西国王",
+				"zh-Hant": "墨哥西國王",
+				"ja": "メキシティ王",
+				"en": "King of Tenochtitlan"
+			},
+			"category": "墨哥西",
+			"stats": {
+				"profile": "男性 · 老年人",
+				"budget": "出身国经济实力的80%（开始时：22,400）",
+				"startBudget": 22400,
+				"capBudget": 49600
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 106 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 countries.txt 第 11 行"
+		},
+		{
+			"id": "customer-p111",
+			"names": {
+				"zh-Hans": "极猩猩",
+				"zh-Hant": "猩猩G",
+				"ja": "チンパンG",
+				"en": "Chimpan Z"
+			},
+			"category": "开罗岛",
+			"stats": {
+				"profile": "男性 · 年轻人",
+				"budget": "出身国经济实力的120%（开始时：12,000）",
+				"startBudget": 12000,
+				"capBudget": 60000
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 112 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 countries.txt 第 12 行"
+		},
+		{
+			"id": "customer-p112",
+			"names": {
+				"zh-Hans": "猩猩子",
+				"zh-Hant": "猩猩子",
+				"ja": "チンパン子",
+				"en": "Chimpan B"
+			},
+			"category": "开罗岛",
+			"stats": {
+				"profile": "女性 · 年轻人",
+				"budget": "出身国经济实力的120%（开始时：12,000）",
+				"startBudget": 12000,
+				"capBudget": 60000
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 113 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 countries.txt 第 12 行"
+		},
+		{
+			"id": "customer-p113",
+			"names": {
+				"zh-Hans": "量产开罗君",
+				"zh-Hant": "量產Kairo君",
+				"ja": "量産カイロくん",
+				"en": "Retail Kairobot"
+			},
+			"category": "开罗岛",
+			"stats": {
+				"profile": "男性 · 年轻人",
+				"budget": "出身国经济实力的80%（开始时：8,000）",
+				"startBudget": 8000,
+				"capBudget": 40000
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/charas.txt 第 114 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 countries.txt 第 12 行"
+		}
+	]
+}

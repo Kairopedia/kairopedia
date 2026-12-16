@@ -1,0 +1,1280 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "demon-castle-story",
+	"type": "facility",
+	"label": "城内设施",
+	"columns": {
+		"cost": {
+			"label": "建造费用"
+		},
+		"monthly": {
+			"label": "每月维护费"
+		},
+		"myst": {
+			"label": "魔力加成"
+		},
+		"treasure": {
+			"label": "宝物度加成"
+		},
+		"boost": {
+			"label": "周围怪物加成"
+		},
+		"output": {
+			"label": "产出道具"
+		},
+		"levels": {
+			"label": "等级效果（Lv1／10／99）"
+		}
+	},
+	"items": [
+		{
+			"id": "facility-21",
+			"names": {
+				"zh-Hans": "泥土房间",
+				"zh-Hant": "土造的房間",
+				"ja": "土の部屋",
+				"en": "Mud Room"
+			},
+			"category": "基本",
+			"stats": {
+				"cost": 10
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 22 行（编号 21）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "facility-22",
+			"names": {
+				"zh-Hans": "城堡房间",
+				"zh-Hant": "城堡的房間",
+				"ja": "お城の部屋",
+				"en": "Castle Room"
+			},
+			"category": "基本",
+			"description": {
+				"zh-Hans": "部署的怪物生命提升"
+			},
+			"stats": {
+				"cost": 10,
+				"boost": "生命 +10%"
+			},
+			"unlock": {
+				"zh-Hans": "首次介绍房间建造时解锁"
+			},
+			"verified": false,
+			"sourceVersion": "Switch 版 v5（更新 327680）；另据 events.txt 第 132 行（编号 312）",
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 23 行（编号 22）"
+		},
+		{
+			"id": "facility-23",
+			"names": {
+				"zh-Hans": "石板房间",
+				"zh-Hant": "石砌的房間",
+				"ja": "石畳の部屋",
+				"en": "Cobblestone Room"
+			},
+			"category": "基本",
+			"description": {
+				"zh-Hans": "部署的怪物防御提升"
+			},
+			"stats": {
+				"cost": 10,
+				"boost": "防御 +10%"
+			},
+			"unlock": {
+				"zh-Hans": "商店 10 怪物点数(★1 起)"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 24 行（编号 23）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "facility-24",
+			"names": {
+				"zh-Hans": "繁茂房间",
+				"zh-Hant": "茂盛的房間",
+				"ja": "茂った部屋",
+				"en": "Lush Room"
+			},
+			"category": "基本",
+			"description": {
+				"zh-Hans": "部署的怪物恢复力提升"
+			},
+			"stats": {
+				"cost": 10,
+				"boost": "恢复 +20%"
+			},
+			"unlock": {
+				"zh-Hans": "魔力 700"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 25 行（编号 24）",
+			"sourceVersion": "Switch 版 v5（更新 327680）；另据 popularBonus.txt 第 7 行（编号 6）"
+		},
+		{
+			"id": "facility-25",
+			"names": {
+				"zh-Hans": "黄金房间",
+				"zh-Hant": "黃金的房間",
+				"ja": "黄金の部屋",
+				"en": "Golden Room"
+			},
+			"category": "基本",
+			"description": {
+				"zh-Hans": "城堡的宝物度提升"
+			},
+			"stats": {
+				"cost": 300,
+				"treasure": 1
+			},
+			"unlock": {
+				"zh-Hans": "★4 达成奖励"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 26 行（编号 25）",
+			"sourceVersion": "Switch 版 v5（更新 327680）；另据 rankUpTerm.txt 第 4 行（编号 3）"
+		},
+		{
+			"id": "facility-26",
+			"names": {
+				"zh-Hans": "地毯房间",
+				"zh-Hant": "地毯的房間",
+				"ja": "絨毯の部屋",
+				"en": "Carpeted Room"
+			},
+			"category": "基本",
+			"description": {
+				"zh-Hans": "部署的怪物攻击提升"
+			},
+			"stats": {
+				"cost": 30,
+				"boost": "攻击 +10%"
+			},
+			"unlock": {
+				"zh-Hans": "魔力 3,100"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 27 行（编号 26）",
+			"sourceVersion": "Switch 版 v5（更新 327680）；另据 popularBonus.txt 第 31 行（编号 30）"
+		},
+		{
+			"id": "facility-27",
+			"names": {
+				"zh-Hans": "水晶房间",
+				"zh-Hant": "水晶的房間",
+				"ja": "水晶の部屋",
+				"en": "Crystal Room"
+			},
+			"category": "基本",
+			"description": {
+				"zh-Hans": "部署的怪物魔法提升"
+			},
+			"stats": {
+				"cost": 30,
+				"boost": "魔法 +10%"
+			},
+			"unlock": {
+				"zh-Hans": "魔力 5,500"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 28 行（编号 27）",
+			"sourceVersion": "Switch 版 v5（更新 327680）；另据 popularBonus.txt 第 55 行（编号 54）"
+		},
+		{
+			"id": "facility-29",
+			"names": {
+				"zh-Hans": "墙壁",
+				"zh-Hant": "牆壁",
+				"ja": "壁",
+				"en": "Walls"
+			},
+			"category": "基本",
+			"description": {
+				"zh-Hans": "普通墙壁"
+			},
+			"stats": {
+				"cost": 10
+			},
+			"unlock": {
+				"zh-Hans": "首次介绍房间建造时解锁"
+			},
+			"verified": false,
+			"sourceVersion": "Switch 版 v5（更新 327680）；另据 events.txt 第 132 行（编号 312）",
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 30 行（编号 29）"
+		},
+		{
+			"id": "facility-32",
+			"names": {
+				"zh-Hans": "普通宝箱",
+				"zh-Hant": "普通的寶箱",
+				"ja": "普通の宝箱",
+				"en": "Regular Treasure Chest"
+			},
+			"category": "基本",
+			"description": {
+				"zh-Hans": "放置后宝物度提升"
+			},
+			"stats": {
+				"cost": 500,
+				"monthly": 30,
+				"myst": 5,
+				"treasure": 20
+			},
+			"unlock": {
+				"zh-Hans": "首次介绍宝箱时获赠"
+			},
+			"verified": false,
+			"sourceVersion": "Switch 版 v5（更新 327680）；另据 events.txt 第 138 行（编号 318）",
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 33 行（编号 32）"
+		},
+		{
+			"id": "facility-33",
+			"names": {
+				"zh-Hans": "优质宝箱",
+				"zh-Hant": "優質寶箱",
+				"ja": "良い宝箱",
+				"en": "Good Treasure Chest"
+			},
+			"category": "基本",
+			"description": {
+				"zh-Hans": "放置后宝物度中幅提升"
+			},
+			"stats": {
+				"cost": 1500,
+				"monthly": 30,
+				"myst": 5,
+				"treasure": 40
+			},
+			"unlock": {
+				"zh-Hans": "击退危险度事件中的冒险者队伍后获赠"
+			},
+			"verified": false,
+			"sourceVersion": "Switch 版 v5（更新 327680）；另据 events.txt 第 239 行（编号 419）",
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 34 行（编号 33）"
+		},
+		{
+			"id": "facility-34",
+			"names": {
+				"zh-Hans": "非凡宝箱",
+				"zh-Hant": "超讚寶箱",
+				"ja": "凄い宝箱",
+				"en": "Great Treasure Chest"
+			},
+			"category": "基本",
+			"description": {
+				"zh-Hans": "放置后宝物度大幅提升"
+			},
+			"stats": {
+				"cost": 3000,
+				"monthly": 30,
+				"myst": 5,
+				"treasure": 60
+			},
+			"unlock": {
+				"zh-Hans": "魔力 2,500"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 35 行（编号 34）",
+			"sourceVersion": "Switch 版 v5（更新 327680）；另据 popularBonus.txt 第 25 行（编号 24）"
+		},
+		{
+			"id": "facility-35",
+			"names": {
+				"zh-Hans": "豪华宝箱",
+				"zh-Hant": "豪華寶箱",
+				"ja": "豪華な宝箱",
+				"en": "Awesome Treasure Chest"
+			},
+			"category": "基本",
+			"description": {
+				"zh-Hans": "放置后宝物度巨幅提升"
+			},
+			"stats": {
+				"cost": 5000,
+				"monthly": 30,
+				"myst": 5,
+				"treasure": 80
+			},
+			"unlock": {
+				"zh-Hans": "★4 达成奖励"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 36 行（编号 35）",
+			"sourceVersion": "Switch 版 v5（更新 327680）；另据 rankUpTerm.txt 第 4 行（编号 3）"
+		},
+		{
+			"id": "facility-36",
+			"names": {
+				"zh-Hans": "魔王宝座",
+				"zh-Hant": "魔王寶座",
+				"ja": "魔王のイス",
+				"en": "Overlord's Throne"
+			},
+			"category": "基本",
+			"stats": {
+				"cost": 500,
+				"monthly": 10,
+				"boost": "生命 +10%"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 37 行",
+			"sourceVersion": "Switch 版 v5（更新 327680）",
+			"description": {
+				"zh-Hans": "魔王坐在上面可以恢复生命的宝座"
+			}
+		},
+		{
+			"id": "facility-37",
+			"names": {
+				"zh-Hans": "魔王宝座 等级2",
+				"zh-Hant": "魔王寶座 Lv.2",
+				"ja": "魔王のイス Lv.2",
+				"en": "Overlord's Throne Lv. 2"
+			},
+			"category": "基本",
+			"stats": {
+				"cost": 500,
+				"monthly": 10,
+				"boost": "生命 +10%"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 38 行",
+			"sourceVersion": "Switch 版 v5（更新 327680）",
+			"description": {
+				"zh-Hans": "氛围奢华的珍品"
+			}
+		},
+		{
+			"id": "facility-38",
+			"names": {
+				"zh-Hans": "魔王宝座 等级3",
+				"zh-Hant": "魔王寶座 Lv.3"
+			},
+			"category": "基本",
+			"stats": {
+				"cost": 500,
+				"monthly": 10,
+				"boost": "生命 +10%"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 39 行",
+			"sourceVersion": "Switch 版 v5（更新 327680）",
+			"description": {
+				"zh-Hans": "坐上后能彰显威严的豪华宝座"
+			}
+		},
+		{
+			"id": "facility-39",
+			"names": {
+				"zh-Hans": "水缸",
+				"zh-Hant": "水瓶",
+				"ja": "水瓶",
+				"en": "Water Urn"
+			},
+			"category": "环境",
+			"description": {
+				"zh-Hans": "提升周围生命的缸"
+			},
+			"stats": {
+				"cost": 500,
+				"monthly": 30,
+				"myst": 5,
+				"treasure": 5,
+				"boost": "生命 +10%"
+			},
+			"unlock": {
+				"zh-Hans": "商店 20 怪物点数(★0 起)；发现地点：美丽花田、冰封雪山、热闹墓地、东方之岛、龙巢；礼物：夏威夷布丁怪、兔美、猩猩怪；4月魔王生日会的候选礼物"
+			},
+			"verified": false,
+			"sourceVersion": "Switch 版 v5（更新 327680）；另据 questData.txt 第 3 行（编号 2）、questData.txt 第 7 行（编号 6）、questData.txt 第 11 行（编号 10）、questData.txt 第 13 行（编号 12）、questData.txt 第 14 行（编号 13）、monster.txt 第 6 行（编号 5）、monster.txt 第 27 行（编号 26）、monster.txt 第 30 行（编号 29）、happyBirthDayPresentData.txt 第 19 行（编号 18）、events.txt 第 288 行（编号 468）",
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 40 行（编号 39）"
+		},
+		{
+			"id": "facility-40",
+			"names": {
+				"zh-Hans": "烛台",
+				"zh-Hant": "燭台",
+				"ja": "ろうそく立て",
+				"en": "Candlestick"
+			},
+			"category": "环境",
+			"description": {
+				"zh-Hans": "提升周围生命的烛台"
+			},
+			"stats": {
+				"cost": 500,
+				"monthly": 30,
+				"myst": 5,
+				"treasure": 5,
+				"boost": "生命 +20%"
+			},
+			"unlock": {
+				"zh-Hans": "魔力 6,100；商店 40 怪物点数(★3 起)；发现地点：灼热火山、高耸之塔、龙巢、歪罗城、冒险者城堡；礼物：歪罗君；4月魔王生日会的候选礼物"
+			},
+			"verified": false,
+			"sourceVersion": "Switch 版 v5（更新 327680）；另据 popularBonus.txt 第 61 行（编号 60）、questData.txt 第 10 行（编号 9）、questData.txt 第 12 行（编号 11）、questData.txt 第 14 行（编号 13）、questData.txt 第 15 行（编号 14）、questData.txt 第 18 行（编号 17）、monster.txt 第 123 行（编号 122）、happyBirthDayPresentData.txt 第 4 行（编号 3）、events.txt 第 288 行（编号 468）",
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 41 行（编号 40）"
+		},
+		{
+			"id": "facility-41",
+			"names": {
+				"zh-Hans": "篝火",
+				"zh-Hant": "火炬",
+				"ja": "かがり火",
+				"en": "Flaming Torch"
+			},
+			"category": "环境",
+			"stats": {
+				"cost": 500,
+				"monthly": 30,
+				"myst": 5,
+				"treasure": 5,
+				"boost": "攻击 +10%"
+			},
+			"verified": false,
+			"sourceVersion": "Switch 版 v5（更新 327680）",
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 42 行",
+			"description": {
+				"zh-Hans": "提升周围攻击的篝火"
+			}
+		},
+		{
+			"id": "facility-42",
+			"names": {
+				"zh-Hans": "挂毯",
+				"zh-Hant": "掛毯",
+				"ja": "タペストリー",
+				"en": "Tapestry"
+			},
+			"category": "环境",
+			"description": {
+				"zh-Hans": "提升周围攻击的装饰品"
+			},
+			"stats": {
+				"cost": 500,
+				"monthly": 30,
+				"myst": 5,
+				"treasure": 5,
+				"boost": "攻击 +20%"
+			},
+			"unlock": {
+				"zh-Hans": "商店 50 怪物点数(★3 起)；发现地点：格斗道馆、高耸之塔、东方之岛、冒险者城镇、冒险者城堡；礼物：蛹蛹侠、电击水母；4月魔王生日会的候选礼物"
+			},
+			"verified": false,
+			"sourceVersion": "Switch 版 v5（更新 327680）；另据 questData.txt 第 4 行（编号 3）、questData.txt 第 12 行（编号 11）、questData.txt 第 13 行（编号 12）、questData.txt 第 17 行（编号 16）、questData.txt 第 18 行（编号 17）、monster.txt 第 23 行（编号 22）、monster.txt 第 63 行（编号 62）、happyBirthDayPresentData.txt 第 2 行（编号 1）、events.txt 第 288 行（编号 468）",
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 43 行（编号 42）"
+		},
+		{
+			"id": "facility-43",
+			"names": {
+				"zh-Hans": "石像鬼雕像",
+				"zh-Hant": "石像鬼雕像",
+				"ja": "ガーゴイル像",
+				"en": "Gargoyle"
+			},
+			"category": "环境",
+			"stats": {
+				"cost": 500,
+				"monthly": 30,
+				"myst": 5,
+				"treasure": 5,
+				"boost": "防御 +10%"
+			},
+			"verified": false,
+			"sourceVersion": "Switch 版 v5（更新 327680）",
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 44 行",
+			"description": {
+				"zh-Hans": "提升周围防御的雕像"
+			}
+		},
+		{
+			"id": "facility-44",
+			"names": {
+				"zh-Hans": "板甲",
+				"zh-Hant": "鎧甲",
+				"ja": "プレートアーマー",
+				"en": "Suit of Armor"
+			},
+			"category": "环境",
+			"description": {
+				"zh-Hans": "提升周围防御的全身盔甲"
+			},
+			"stats": {
+				"cost": 500,
+				"monthly": 30,
+				"myst": 5,
+				"treasure": 5,
+				"boost": "防御 +20%"
+			},
+			"unlock": {
+				"zh-Hans": "魔力 1,900；商店 50 怪物点数(★4 起)；发现地点：格斗道馆、机器人研究所、热闹墓地、高耸之塔、歪罗城；礼物：刺臀虫；4月魔王生日会的候选礼物"
+			},
+			"verified": false,
+			"sourceVersion": "Switch 版 v5（更新 327680）；另据 popularBonus.txt 第 19 行（编号 18）、questData.txt 第 4 行（编号 3）、questData.txt 第 8 行（编号 7）、questData.txt 第 11 行（编号 10）、questData.txt 第 12 行（编号 11）、questData.txt 第 15 行（编号 14）、monster.txt 第 25 行（编号 24）、happyBirthDayPresentData.txt 第 9 行（编号 8）、events.txt 第 288 行（编号 468）",
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 45 行（编号 44）"
+		},
+		{
+			"id": "facility-45",
+			"names": {
+				"zh-Hans": "书架",
+				"zh-Hant": "書架",
+				"ja": "本棚",
+				"en": "Bookshelf"
+			},
+			"category": "环境",
+			"description": {
+				"zh-Hans": "提升周围魔法的书架"
+			},
+			"stats": {
+				"cost": 500,
+				"monthly": 30,
+				"myst": 5,
+				"treasure": 5,
+				"boost": "魔法 +10%"
+			},
+			"unlock": {
+				"zh-Hans": "商店 40 怪物点数(★2 起)；发现地点：邻近森林、格斗道馆、糖果屋、冒险者城镇；礼物：盒装·纸巾怪、啪嗒四世；4月魔王生日会的候选礼物"
+			},
+			"verified": false,
+			"sourceVersion": "Switch 版 v5（更新 327680）；另据 questData.txt 第 2 行（编号 1）、questData.txt 第 4 行（编号 3）、questData.txt 第 9 行（编号 8）、questData.txt 第 17 行（编号 16）、monster.txt 第 77 行（编号 76）、monster.txt 第 100 行（编号 99）、happyBirthDayPresentData.txt 第 7 行（编号 6）、events.txt 第 288 行（编号 468）",
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 46 行（编号 45）"
+		},
+		{
+			"id": "facility-46",
+			"names": {
+				"zh-Hans": "诡异石碑",
+				"zh-Hant": "不明石碑",
+				"ja": "怪しい石碑",
+				"en": "Spooky Headstone"
+			},
+			"category": "环境",
+			"description": {
+				"zh-Hans": "提升周围魔法的石碑"
+			},
+			"stats": {
+				"cost": 500,
+				"monthly": 30,
+				"myst": 5,
+				"treasure": 5,
+				"boost": "魔法 +20%"
+			},
+			"unlock": {
+				"zh-Hans": "商店 60 怪物点数(★5 起)；发现地点：潮湿洞窟、神秘金字塔、灼热火山、热闹墓地、东方之岛；礼物：蠕虫怪、毛人吉、冰块秩父"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 47 行（编号 46）",
+			"sourceVersion": "Switch 版 v5（更新 327680）；另据 questData.txt 第 1 行（编号 0）、questData.txt 第 5 行（编号 4）、questData.txt 第 10 行（编号 9）、questData.txt 第 11 行（编号 10）、questData.txt 第 13 行（编号 12）、monster.txt 第 20 行（编号 19）、monster.txt 第 28 行（编号 27）、monster.txt 第 62 行（编号 61）"
+		},
+		{
+			"id": "facility-47",
+			"names": {
+				"zh-Hans": "绿植",
+				"zh-Hant": "植栽",
+				"ja": "植え込み",
+				"en": "Shrub"
+			},
+			"category": "环境",
+			"description": {
+				"zh-Hans": "提升周围恢复力的绿植"
+			},
+			"stats": {
+				"cost": 500,
+				"monthly": 30,
+				"myst": 5,
+				"treasure": 5,
+				"boost": "恢复 +20%"
+			},
+			"unlock": {
+				"zh-Hans": "商店 20 怪物点数(★1 起)；发现地点：邻近森林、美丽花田、南国海边、冰封雪山、冒险者农场；礼物：草地密平、电击水母、假面杀手、尖角怪、茶釜丸、葱鲔斯基；4月魔王生日会的候选礼物"
+			},
+			"verified": false,
+			"sourceVersion": "Switch 版 v5（更新 327680）；另据 questData.txt 第 2 行（编号 1）、questData.txt 第 3 行（编号 2）、questData.txt 第 6 行（编号 5）、questData.txt 第 7 行（编号 6）、questData.txt 第 16 行（编号 15）、monster.txt 第 13 行（编号 12）、monster.txt 第 63 行（编号 62）、monster.txt 第 66 行（编号 65）、monster.txt 第 94 行（编号 93）、monster.txt 第 96 行（编号 95）、monster.txt 第 103 行（编号 102）、happyBirthDayPresentData.txt 第 18 行（编号 17）、events.txt 第 288 行（编号 468）",
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 48 行（编号 47）"
+		},
+		{
+			"id": "facility-48",
+			"names": {
+				"zh-Hans": "魔法阵",
+				"zh-Hant": "魔法陣",
+				"ja": "魔法陣",
+				"en": "Magic Circle"
+			},
+			"category": "环境",
+			"description": {
+				"zh-Hans": "提升周围恢复力的法阵"
+			},
+			"stats": {
+				"cost": 500,
+				"monthly": 30,
+				"myst": 5,
+				"treasure": 5,
+				"boost": "恢复 +40%"
+			},
+			"unlock": {
+				"zh-Hans": "商店 40 怪物点数(★4 起)；发现地点：神秘金字塔、灼热火山、龙巢、歪罗城、冒险者城堡；4月魔王生日会的候选礼物"
+			},
+			"verified": false,
+			"sourceVersion": "Switch 版 v5（更新 327680）；另据 questData.txt 第 5 行（编号 4）、questData.txt 第 10 行（编号 9）、questData.txt 第 14 行（编号 13）、questData.txt 第 15 行（编号 14）、questData.txt 第 18 行（编号 17）、happyBirthDayPresentData.txt 第 14 行（编号 13）、events.txt 第 288 行（编号 468）",
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 49 行（编号 48）"
+		},
+		{
+			"id": "facility-49",
+			"names": {
+				"zh-Hans": "龙雕像",
+				"zh-Hant": "巨龍雕像",
+				"ja": "ドラゴン像",
+				"en": "Dragon Statue"
+			},
+			"category": "环境",
+			"description": {
+				"zh-Hans": "提升周围全部能力的雕像"
+			},
+			"stats": {
+				"cost": 500,
+				"monthly": 30,
+				"myst": 5,
+				"treasure": 5,
+				"boost": "全能力 +10%"
+			},
+			"unlock": {
+				"zh-Hans": "怪物图鉴完成度达到100%"
+			},
+			"verified": false,
+			"sourceVersion": "Switch 版 v5（更新 327680）；另据 events.txt 第 259 行（编号 439）",
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 50 行（编号 49）"
+		},
+		{
+			"id": "facility-50",
+			"names": {
+				"zh-Hans": "歪罗君雕像",
+				"zh-Hant": "歪羅君雕像",
+				"ja": "ワイロくん像",
+				"en": "Wairobot Statue"
+			},
+			"category": "环境",
+			"description": {
+				"zh-Hans": "提升周围全部能力的雕像"
+			},
+			"stats": {
+				"cost": 500,
+				"monthly": 30,
+				"myst": 5,
+				"treasure": 5,
+				"boost": "全能力 +20%"
+			},
+			"unlock": {
+				"zh-Hans": "★5 达成奖励"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 51 行（编号 50）",
+			"sourceVersion": "Switch 版 v5（更新 327680）；另据 rankUpTerm.txt 第 5 行（编号 4）"
+		},
+		{
+			"id": "facility-51",
+			"names": {
+				"zh-Hans": "丰收之树",
+				"zh-Hant": "收穫之樹",
+				"ja": "収穫の木",
+				"en": "Tree of Abundance"
+			},
+			"category": "环境",
+			"description": {
+				"zh-Hans": "向周围分发道具的树"
+			},
+			"stats": {
+				"cost": 500,
+				"monthly": 30,
+				"myst": 5,
+				"treasure": 5,
+				"output": "超辣辣椒、坚硬牛油果、敦实南瓜"
+			},
+			"unlock": {
+				"zh-Hans": "发现地点：邻近森林、美丽花田、南国海边、糖果屋、冒险者农场；礼物：动动艾尔、老树爷爷、蠕虫怪、饱食次郎、雪团怪、家茶由纪夫、波奇拉顿、咕咕鸡、葱鲔斯基、梅利和妈咪"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 52 行（编号 51）",
+			"sourceVersion": "Switch 版 v5（更新 327680）；另据 questData.txt 第 2 行（编号 1）、questData.txt 第 3 行（编号 2）、questData.txt 第 6 行（编号 5）、questData.txt 第 9 行（编号 8）、questData.txt 第 16 行（编号 15）、monster.txt 第 8 行（编号 7）、monster.txt 第 18 行（编号 17）、monster.txt 第 20 行（编号 19）、monster.txt 第 51 行（编号 50）、monster.txt 第 53 行（编号 52）、monster.txt 第 57 行（编号 56）、monster.txt 第 72 行（编号 71）、monster.txt 第 98 行（编号 97）、monster.txt 第 103 行（编号 102）、monster.txt 第 116 行（编号 115）"
+		},
+		{
+			"id": "facility-52",
+			"names": {
+				"zh-Hans": "巨大蘑菇",
+				"zh-Hant": "巨大蘑菇",
+				"ja": "でかマッシュ",
+				"en": "Massive Mushroom"
+			},
+			"category": "环境",
+			"description": {
+				"zh-Hans": "向周围分发道具的巨大蘑菇"
+			},
+			"stats": {
+				"cost": 500,
+				"monthly": 30,
+				"myst": 5,
+				"treasure": 5,
+				"output": "厚实蘑菇"
+			},
+			"unlock": {
+				"zh-Hans": "首次部署怪物后获赠；发现地点：潮湿洞窟、邻近森林、美丽花田、冒险者农场；礼物：盒装·纸巾怪、戚斯诺夫、布罗森茂"
+			},
+			"verified": false,
+			"sourceVersion": "Switch 版 v5（更新 327680）；另据 events.txt 第 130 行（编号 310）、questData.txt 第 1 行（编号 0）、questData.txt 第 2 行（编号 1）、questData.txt 第 3 行（编号 2）、questData.txt 第 16 行（编号 15）、monster.txt 第 77 行（编号 76）、monster.txt 第 93 行（编号 92）、monster.txt 第 122 行（编号 121）",
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 53 行（编号 52）"
+		},
+		{
+			"id": "facility-53",
+			"names": {
+				"zh-Hans": "自动售货机",
+				"zh-Hant": "自動販賣機",
+				"ja": "自販機",
+				"en": "Vending Machine"
+			},
+			"category": "环境",
+			"description": {
+				"zh-Hans": "向周围分发道具的自动售货机"
+			},
+			"stats": {
+				"cost": 500,
+				"monthly": 30,
+				"myst": 5,
+				"treasure": 5,
+				"output": "经典茶饮、甜美果汁、烘焙咖啡"
+			},
+			"unlock": {
+				"zh-Hans": "魔力 4,200；发现地点：冰封雪山、机器人研究所、糖果屋、歪罗城、冒险者城镇；礼物：骷髅鱼；4月魔王生日会的候选礼物"
+			},
+			"verified": false,
+			"sourceVersion": "Switch 版 v5（更新 327680）；另据 popularBonus.txt 第 42 行（编号 41）、questData.txt 第 7 行（编号 6）、questData.txt 第 8 行（编号 7）、questData.txt 第 9 行（编号 8）、questData.txt 第 15 行（编号 14）、questData.txt 第 17 行（编号 16）、monster.txt 第 82 行（编号 81）、happyBirthDayPresentData.txt 第 12 行（编号 11）、events.txt 第 288 行（编号 468）",
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 54 行（编号 53）"
+		},
+		{
+			"id": "facility-54",
+			"names": {
+				"zh-Hans": "面包店",
+				"zh-Hant": "麵包店",
+				"ja": "パン屋",
+				"en": "Bakery"
+			},
+			"category": "环境",
+			"description": {
+				"zh-Hans": "向周围分发道具的面包店"
+			},
+			"stats": {
+				"cost": 500,
+				"monthly": 30,
+				"myst": 5,
+				"treasure": 5,
+				"output": "主食面包、纯正披萨"
+			},
+			"unlock": {
+				"zh-Hans": "发现地点：南国海边、糖果屋、东方之岛、冒险者城镇；礼物：骸骨萨；4月魔王生日会的候选礼物"
+			},
+			"verified": false,
+			"sourceVersion": "Switch 版 v5（更新 327680）；另据 questData.txt 第 6 行（编号 5）、questData.txt 第 9 行（编号 8）、questData.txt 第 13 行（编号 12）、questData.txt 第 17 行（编号 16）、monster.txt 第 99 行（编号 98）、happyBirthDayPresentData.txt 第 5 行（编号 4）、events.txt 第 288 行（编号 468）",
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 55 行（编号 54）"
+		},
+		{
+			"id": "facility-55",
+			"names": {
+				"zh-Hans": "邪恶之柱",
+				"zh-Hant": "邪惡之柱",
+				"ja": "邪悪な柱",
+				"en": "Wicked Pillar"
+			},
+			"category": "环境",
+			"description": {
+				"zh-Hans": "城堡的魔力提升"
+			},
+			"stats": {
+				"cost": 500,
+				"monthly": 30,
+				"myst": 20,
+				"treasure": 5
+			},
+			"unlock": {
+				"zh-Hans": "商店 30 怪物点数(★2 起)；发现地点：格斗道馆、机器人研究所、高耸之塔、歪罗城、冒险者城堡；礼物：岩田岩男"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 56 行（编号 55）",
+			"sourceVersion": "Switch 版 v5（更新 327680）；另据 questData.txt 第 4 行（编号 3）、questData.txt 第 8 行（编号 7）、questData.txt 第 12 行（编号 11）、questData.txt 第 15 行（编号 14）、questData.txt 第 18 行（编号 17）、monster.txt 第 24 行（编号 23）"
+		},
+		{
+			"id": "facility-56",
+			"names": {
+				"zh-Hans": "仪式台",
+				"zh-Hant": "儀式台",
+				"ja": "儀式の台",
+				"en": "Ritual Altar"
+			},
+			"category": "环境",
+			"description": {
+				"zh-Hans": "城堡的魔力提升"
+			},
+			"stats": {
+				"cost": 500,
+				"monthly": 30,
+				"myst": 20,
+				"treasure": 5
+			},
+			"unlock": {
+				"zh-Hans": "商店 30 怪物点数(★5 起)；发现地点：神秘金字塔、南国海边、灼热火山、高耸之塔、冒险者城堡；礼物：寄居蟹、弹韧斯基；4月魔王生日会的候选礼物"
+			},
+			"verified": false,
+			"sourceVersion": "Switch 版 v5（更新 327680）；另据 questData.txt 第 5 行（编号 4）、questData.txt 第 6 行（编号 5）、questData.txt 第 10 行（编号 9）、questData.txt 第 12 行（编号 11）、questData.txt 第 18 行（编号 17）、monster.txt 第 48 行（编号 47）、monster.txt 第 97 行（编号 96）、happyBirthDayPresentData.txt 第 6 行（编号 5）、events.txt 第 288 行（编号 468）",
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 57 行（编号 56）"
+		},
+		{
+			"id": "facility-57",
+			"names": {
+				"zh-Hans": "毒沼",
+				"zh-Hant": "毒沼澤",
+				"ja": "毒の沼地",
+				"en": "Toxic Swamp"
+			},
+			"category": "陷阱",
+			"description": {
+				"zh-Hans": "对站在上面的冒险者造成中毒伤害"
+			},
+			"stats": {
+				"cost": 10,
+				"monthly": 10,
+				"levels": "伤害%：1／3／7"
+			},
+			"unlock": {
+				"zh-Hans": "魔界大臣介绍★1考核时赠送 ×6"
+			},
+			"verified": false,
+			"sourceVersion": "Switch 版 v5（更新 327680）；另据 events.txt 第 25 行（编号 36）",
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 58 行（编号 57）"
+		},
+		{
+			"id": "facility-58",
+			"names": {
+				"zh-Hans": "粘鸟胶",
+				"zh-Hant": "黏鳥膠",
+				"ja": "とりもち",
+				"en": "Goo"
+			},
+			"category": "陷阱",
+			"description": {
+				"zh-Hans": "冒险者的移动速度降低"
+			},
+			"stats": {
+				"cost": 10,
+				"monthly": 10,
+				"levels": "移动降低：65／45／25"
+			},
+			"unlock": {
+				"zh-Hans": "首次击退冒险者队伍后的剧情赠礼 ×6；★1 达成奖励"
+			},
+			"verified": false,
+			"sourceVersion": "Switch 版 v5（更新 327680）；另据 events.txt 第 225 行（编号 405）、rankUpTerm.txt 第 1 行（编号 0）、talk.txt 第 1 行（对话 377）；Android 1.4.9（获取途径）",
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 59 行（编号 58）；A70 APK：xls/Japanese.lproj/events.txt（事件 405）、talk.txt。"
+		},
+		{
+			"id": "facility-59",
+			"names": {
+				"zh-Hans": "灼热地板",
+				"zh-Hant": "灼熱地板",
+				"ja": "アチチ床",
+				"en": "Fiery Floor"
+			},
+			"category": "陷阱",
+			"description": {
+				"zh-Hans": "使站在上面的冒险者陷入燃烧状态"
+			},
+			"stats": {
+				"cost": 10,
+				"monthly": 10,
+				"levels": "伤害%：1／3／7"
+			},
+			"unlock": {
+				"zh-Hans": "陷阱研发：毒沼 Lv5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 60 行（编号 59）",
+			"sourceVersion": "Switch 版 v5（更新 327680）；另据 tenantData.txt 第 58 行（编号 57）"
+		},
+		{
+			"id": "facility-61",
+			"names": {
+				"zh-Hans": "脸盆",
+				"zh-Hant": "臉盆",
+				"ja": "たらい",
+				"en": "Tub"
+			},
+			"category": "陷阱",
+			"description": {
+				"zh-Hans": "抛下脸盆攻击，使冒险者陷入混乱状态"
+			},
+			"stats": {
+				"cost": 500,
+				"monthly": 30,
+				"myst": 5,
+				"levels": "伤害：10／190／7,776；冷却时间：210／105／52"
+			},
+			"unlock": {
+				"zh-Hans": "魔界大臣在年底大扫除后赠送"
+			},
+			"verified": false,
+			"sourceVersion": "Switch 版 v5（更新 327680）；另据 events.txt 第 213 行（编号 393）",
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 62 行（编号 61）"
+		},
+		{
+			"id": "facility-62",
+			"names": {
+				"zh-Hans": "雷云",
+				"zh-Hant": "雷雲",
+				"ja": "かみなり雲",
+				"en": "Thundercloud"
+			},
+			"category": "陷阱",
+			"description": {
+				"zh-Hans": "使用雷电攻击，使冒险者陷入麻痹状态"
+			},
+			"stats": {
+				"cost": 500,
+				"monthly": 30,
+				"myst": 5,
+				"levels": "伤害：17／274／11,232；冷却时间：210／105／52"
+			},
+			"unlock": {
+				"zh-Hans": "陷阱研发：脸盆 Lv5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 63 行（编号 62）",
+			"sourceVersion": "Switch 版 v5（更新 327680）；另据 tenantData.txt 第 62 行（编号 61）"
+		},
+		{
+			"id": "facility-63",
+			"names": {
+				"zh-Hans": "拳击机",
+				"zh-Hant": "拳擊機",
+				"ja": "パンチングマシーン",
+				"en": "Punching Machine"
+			},
+			"category": "陷阱",
+			"description": {
+				"zh-Hans": "拳击冒险者"
+			},
+			"stats": {
+				"cost": 500,
+				"monthly": 30,
+				"myst": 5,
+				"levels": "伤害：11／237／9,720；冷却时间：300／150／75"
+			},
+			"unlock": {
+				"zh-Hans": "魔界大臣介绍★1考核时赠送"
+			},
+			"verified": false,
+			"sourceVersion": "Switch 版 v5（更新 327680）；另据 events.txt 第 25 行（编号 36）",
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 64 行（编号 63）"
+		},
+		{
+			"id": "facility-64",
+			"names": {
+				"zh-Hans": "四向拳击",
+				"zh-Hant": "4方向重拳",
+				"ja": "4方向パンチ",
+				"en": "Four-Way Puncher"
+			},
+			"category": "陷阱",
+			"description": {
+				"zh-Hans": "拳击击向四个方向，痛殴冒险者"
+			},
+			"stats": {
+				"cost": 500,
+				"monthly": 30,
+				"myst": 5,
+				"levels": "伤害：15／363／14,850；冷却时间：350／180／90"
+			},
+			"unlock": {
+				"zh-Hans": "陷阱研发：拳击机 Lv10"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 65 行（编号 64）",
+			"sourceVersion": "Switch 版 v5（更新 327680）；另据 tenantData.txt 第 64 行（编号 63）"
+		},
+		{
+			"id": "facility-65",
+			"names": {
+				"zh-Hans": "弓箭",
+				"zh-Hant": "弓箭",
+				"ja": "弓矢",
+				"en": "Bow and Arrow"
+			},
+			"category": "陷阱",
+			"description": {
+				"zh-Hans": "射出弓箭攻击冒险者"
+			},
+			"stats": {
+				"cost": 500,
+				"monthly": 30,
+				"myst": 5,
+				"levels": "伤害：8／85／5,686；冷却时间：440／231／121"
+			},
+			"unlock": {
+				"zh-Hans": "首次击退冒险者队伍后的剧情赠礼；★1 达成奖励"
+			},
+			"verified": false,
+			"sourceVersion": "Switch 版 v5（更新 327680）；另据 events.txt 第 225 行（编号 405）、rankUpTerm.txt 第 1 行（编号 0）",
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 66 行（编号 65）"
+		},
+		{
+			"id": "facility-66",
+			"names": {
+				"zh-Hans": "冻冻冰箱",
+				"zh-Hant": "冰凍冷藏庫",
+				"ja": "ヒエヒエ冷蔵庫",
+				"en": "Chilly Fridge"
+			},
+			"category": "陷阱",
+			"description": {
+				"zh-Hans": "使用寒气攻击，使冒险者陷入冻结状态"
+			},
+			"stats": {
+				"cost": 500,
+				"monthly": 30,
+				"myst": 5,
+				"levels": "伤害：15／290／11,880；冷却时间：300／150／75"
+			},
+			"unlock": {
+				"zh-Hans": "魔力 4,800"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 67 行（编号 66）",
+			"sourceVersion": "Switch 版 v5（更新 327680）；另据 popularBonus.txt 第 48 行（编号 47）"
+		},
+		{
+			"id": "facility-67",
+			"names": {
+				"zh-Hans": "滚动巨石",
+				"zh-Hant": "滾動巨石",
+				"ja": "大岩ころがし",
+				"en": "Rolling Boulder"
+			},
+			"category": "陷阱",
+			"description": {
+				"zh-Hans": "发射巨石碾压冒险者"
+			},
+			"stats": {
+				"cost": 500,
+				"monthly": 30,
+				"myst": 5,
+				"levels": "伤害：18／192／4,632；冷却时间：440／231／121"
+			},
+			"unlock": {
+				"zh-Hans": "★4 达成奖励"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 68 行（编号 67）",
+			"sourceVersion": "Switch 版 v5（更新 327680）；另据 rankUpTerm.txt 第 4 行（编号 3）"
+		},
+		{
+			"id": "facility-68",
+			"names": {
+				"zh-Hans": "旋转地板",
+				"zh-Hant": "旋轉地板",
+				"ja": "回転床",
+				"en": "Revolving Floor"
+			},
+			"category": "陷阱",
+			"description": {
+				"zh-Hans": "不停旋转，使冒险者陷入混乱状态"
+			},
+			"stats": {
+				"cost": 500,
+				"monthly": 30,
+				"myst": 5,
+				"levels": "旋转数：4／9／14；冷却时间：300／150／75"
+			},
+			"unlock": {
+				"zh-Hans": "魔力 1,200"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 69 行（编号 68）",
+			"sourceVersion": "Switch 版 v5（更新 327680）；另据 popularBonus.txt 第 12 行（编号 11）"
+		},
+		{
+			"id": "facility-69",
+			"names": {
+				"zh-Hans": "催眠瓦斯地板",
+				"zh-Hant": "睡眠毒氣地板",
+				"ja": "睡眠ガス床",
+				"en": "Sleeping Gas Floor"
+			},
+			"category": "陷阱",
+			"description": {
+				"zh-Hans": "喷射瓦斯，使冒险者陷入睡眠状态"
+			},
+			"stats": {
+				"cost": 500,
+				"monthly": 30,
+				"myst": 5,
+				"levels": "冷却时间：300／150／75"
+			},
+			"unlock": {
+				"zh-Hans": "魔力 3,600"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 70 行（编号 69）",
+			"sourceVersion": "Switch 版 v5（更新 327680）；另据 popularBonus.txt 第 36 行（编号 35）"
+		},
+		{
+			"id": "facility-70",
+			"names": {
+				"zh-Hans": "墨汁喷射",
+				"zh-Hant": "墨汁噴射",
+				"ja": "イカスミ噴射",
+				"en": "Squid Ink Spray"
+			},
+			"category": "陷阱",
+			"description": {
+				"zh-Hans": "喷射墨汁，使冒险者陷入黑暗状态"
+			},
+			"stats": {
+				"cost": 500,
+				"monthly": 30,
+				"myst": 5,
+				"levels": "冷却时间：300／150／75"
+			},
+			"unlock": {
+				"zh-Hans": "陷阱研发：催眠瓦斯地板 Lv5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 71 行（编号 70）",
+			"sourceVersion": "Switch 版 v5（更新 327680）；另据 tenantData.txt 第 70 行（编号 69）"
+		},
+		{
+			"id": "facility-71",
+			"names": {
+				"zh-Hans": "纪念品店",
+				"zh-Hant": "紀念品店",
+				"ja": "お土産屋",
+				"en": "Souvenir Store"
+			},
+			"category": "陷阱",
+			"description": {
+				"zh-Hans": "向冒险者出售魔王城的纪念品"
+			},
+			"stats": {
+				"cost": 500,
+				"monthly": 30,
+				"myst": 5,
+				"treasure": 5,
+				"levels": "使用费：200／600／1,800"
+			},
+			"unlock": {
+				"zh-Hans": "魔界大臣展示自制的收费陷阱时，与被褥一起获赠；大臣首次赠送供冒险者使用的设施时也会送出纪念品店。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 72 行（编号 71）",
+			"sourceVersion": "Switch 版 v5（更新 327680）；另据 events.txt 第 224 行（编号 404）、talk.txt 第 1 行（对话 375）、events.txt 第 252 行（编号 432）、talk.txt 第 1 行（对话 417–419）"
+		},
+		{
+			"id": "facility-72",
+			"names": {
+				"zh-Hans": "被褥",
+				"zh-Hant": "寢具",
+				"ja": "寝どころ",
+				"en": "Bed"
+			},
+			"category": "陷阱",
+			"description": {
+				"zh-Hans": "邀请冒险者进入香甜的梦乡，恢复生命"
+			},
+			"stats": {
+				"cost": 500,
+				"monthly": 30,
+				"myst": 5,
+				"treasure": 5,
+				"levels": "使用费：490／1,470／4,410"
+			},
+			"unlock": {
+				"zh-Hans": "魔界大臣展示自制的收费陷阱时，与纪念品店一起获赠；★2 达成奖励"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 73 行（编号 72）",
+			"sourceVersion": "Switch 版 v5（更新 327680）；另据 events.txt 第 224 行（编号 404）、talk.txt 第 1 行（对话 375）、rankUpTerm.txt 第 2 行（编号 1）"
+		},
+		{
+			"id": "facility-73",
+			"names": {
+				"zh-Hans": "恢复之泉",
+				"zh-Hant": "回復之泉",
+				"ja": "回復の泉",
+				"en": "Healing Spring"
+			},
+			"category": "陷阱",
+			"description": {
+				"zh-Hans": "冒险者使用后，可获得怪物点数的泉水"
+			},
+			"stats": {
+				"cost": 500,
+				"monthly": 30,
+				"myst": 5,
+				"treasure": 5,
+				"levels": "使用费：100／200／500；获得点数：2／5／15"
+			},
+			"unlock": {
+				"zh-Hans": "★2 达成奖励"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 74 行（编号 73）",
+			"sourceVersion": "Switch 版 v5（更新 327680）；另据 rankUpTerm.txt 第 2 行（编号 1）"
+		},
+		{
+			"id": "facility-74",
+			"names": {
+				"zh-Hans": "保存点",
+				"zh-Hant": "儲存點",
+				"ja": "セーブポイント",
+				"en": "Save Point"
+			},
+			"category": "陷阱",
+			"description": {
+				"zh-Hans": "冒险者倒地后，可以复活一次"
+			},
+			"stats": {
+				"cost": 500,
+				"monthly": 30,
+				"myst": 5,
+				"treasure": 5,
+				"levels": "使用费：600／1,800／5,400"
+			},
+			"unlock": {
+				"zh-Hans": "★2 达成奖励"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 75 行（编号 74）",
+			"sourceVersion": "Switch 版 v5（更新 327680）；另据 rankUpTerm.txt 第 2 行（编号 1）"
+		},
+		{
+			"id": "facility-75",
+			"names": {
+				"zh-Hans": "怪物箱",
+				"zh-Hant": "怪物箱",
+				"ja": "モンスター箱",
+				"en": "Trick Chest"
+			},
+			"category": "陷阱",
+			"description": {
+				"zh-Hans": "会咬住粗心冒险者的假宝箱"
+			},
+			"stats": {
+				"cost": 500,
+				"monthly": 30,
+				"myst": 5,
+				"treasure": 10,
+				"levels": "伤害：18／429／17,550"
+			},
+			"unlock": {
+				"zh-Hans": "陷阱研发：纪念品店 Lv5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/tenantData.txt 第 76 行（编号 75）",
+			"sourceVersion": "Switch 版 v5（更新 327680）；另据 tenantData.txt 第 72 行（编号 71）"
+		}
+	]
+}

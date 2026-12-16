@@ -1,0 +1,365 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "after-school-fighter-club",
+	"type": "equipment",
+	"label": "斗士可装备能力",
+	"columns": {
+		"effect": {
+			"label": "效果"
+		},
+		"tiers": {
+			"label": "能力名称中的档位"
+		},
+		"learn": {
+			"label": "有对应学习道具的档位"
+		},
+		"conflict": {
+			"label": "名称与说明差异（待核对）"
+		}
+	},
+	"items": [
+		{
+			"id": "ability-0",
+			"names": {
+				"zh-Hans": "HP提升",
+				"ja": "HPｱｯﾌﾟ"
+			},
+			"category": "基础属性",
+			"stats": {
+				"effect": "提高 HP。",
+				"tiers": "+10、+15、+20、+25、+30、+50、+75、+100、+125、+150",
+				"learn": "+50、+75、+100、+125、+150"
+			},
+			"verified": false,
+			"source": "Android 1.2.5 日文表 nouryoku.txt #23–32；stage_item.txt #62–66。中文暂译，档位据名称，实际获取途径待核对。"
+		},
+		{
+			"id": "ability-1",
+			"names": {
+				"zh-Hans": "MP提升",
+				"ja": "MPｱｯﾌﾟ"
+			},
+			"category": "基础属性",
+			"stats": {
+				"effect": "提高 MP。",
+				"tiers": "+2、+3、+4、+5、+6、+10、+12、+14、+17、+20",
+				"learn": "+10、+12、+14、+17、+20"
+			},
+			"verified": false,
+			"source": "Android 1.2.5 日文表 nouryoku.txt #33–42；stage_item.txt #67–71。中文暂译，档位据名称，实际获取途径待核对。"
+		},
+		{
+			"id": "ability-2",
+			"names": {
+				"zh-Hans": "攻击力提升",
+				"ja": "攻撃ｱｯﾌﾟ"
+			},
+			"category": "基础属性",
+			"stats": {
+				"effect": "提高攻击力。",
+				"tiers": "+2、+3、+4、+5、+6、+10、+15、+20、+25、+30",
+				"learn": "+10、+15、+20、+25、+30"
+			},
+			"verified": false,
+			"source": "Android 1.2.5 日文表 nouryoku.txt #43–52；stage_item.txt #72–76。中文暂译，档位据名称，实际获取途径待核对。"
+		},
+		{
+			"id": "ability-3",
+			"names": {
+				"zh-Hans": "防御力提升",
+				"ja": "防御ｱｯﾌﾟ"
+			},
+			"category": "基础属性",
+			"stats": {
+				"effect": "提高防御力。",
+				"tiers": "+2、+3、+4、+5、+6、+10、+15、+20、+25、+30",
+				"learn": "+10、+15、+20、+25、+30"
+			},
+			"verified": false,
+			"source": "Android 1.2.5 日文表 nouryoku.txt #53–62；stage_item.txt #77–81。中文暂译，档位据名称，实际获取途径待核对。"
+		},
+		{
+			"id": "ability-4",
+			"names": {
+				"zh-Hans": "速度提升",
+				"ja": "素早さｱｯﾌﾟ"
+			},
+			"category": "基础属性",
+			"stats": {
+				"effect": "提高速度。",
+				"tiers": "+2、+3、+4、+5、+6、+10、+15、+20、+25、+30",
+				"learn": "+10、+15、+20、+25、+30"
+			},
+			"verified": false,
+			"source": "Android 1.2.5 日文表 nouryoku.txt #63–72；stage_item.txt #82–86。中文暂译，档位据名称，实际获取途径待核对。"
+		},
+		{
+			"id": "ability-5",
+			"names": {
+				"zh-Hans": "智力提升",
+				"ja": "知力ｱｯﾌﾟ"
+			},
+			"category": "基础属性",
+			"stats": {
+				"effect": "提高智力。",
+				"tiers": "+2、+3、+4、+5、+6、+10、+15、+20、+25、+30",
+				"learn": "+10、+15、+20、+25、+30"
+			},
+			"verified": false,
+			"source": "Android 1.2.5 日文表 nouryoku.txt #73–82；stage_item.txt #87–91。中文暂译，档位据名称，实际获取途径待核对。"
+		},
+		{
+			"id": "ability-6",
+			"names": {
+				"zh-Hans": "反击",
+				"ja": "カウンター"
+			},
+			"category": "战斗特性",
+			"stats": {
+				"effect": "受到攻击时更容易反击。",
+				"tiers": "+1、+2、+3、+4、+5、+6、+7、+8、+9、+10",
+				"learn": "+6、+7、+8、+9、+10"
+			},
+			"verified": false,
+			"source": "Android 1.2.5 日文表 nouryoku.txt #123–132；stage_item.txt #112–116。中文暂译，档位据名称，实际获取途径待核对。"
+		},
+		{
+			"id": "ability-7",
+			"names": {
+				"zh-Hans": "坚持",
+				"ja": "踏ん張る"
+			},
+			"category": "战斗特性",
+			"stats": {
+				"effect": "受到超过剩余 HP 的伤害时，保留 1 HP。只能触发一次。"
+			},
+			"verified": false,
+			"source": "Android 1.2.5 日文表 nouryoku.txt #133。中文暂译，档位据名称，实际获取途径待核对。"
+		},
+		{
+			"id": "ability-8",
+			"names": {
+				"zh-Hans": "飞拳",
+				"ja": "飛ぶﾊﾟﾝﾁ"
+			},
+			"category": "战斗特性",
+			"stats": {
+				"effect": "普通攻击变为远程攻击。"
+			},
+			"verified": false,
+			"source": "Android 1.2.5 日文表 nouryoku.txt #134。中文暂译，档位据名称，实际获取途径待核对。"
+		},
+		{
+			"id": "ability-9",
+			"names": {
+				"zh-Hans": "毒防御",
+				"ja": "毒防御"
+			},
+			"category": "异常防御",
+			"stats": {
+				"effect": "提高避开毒攻击的概率。",
+				"tiers": "+15%、+18%、+21%、+24%、+27%、+50%、+60%、+70%、+80%、+100%",
+				"learn": "+50%、+60%、+70%、+80%、+100%"
+			},
+			"verified": false,
+			"source": "Android 1.2.5 日文表 nouryoku.txt #135–144；stage_item.txt #117–121。中文暂译，档位据名称，实际获取途径待核对。"
+		},
+		{
+			"id": "ability-10",
+			"names": {
+				"zh-Hans": "眩晕防御",
+				"ja": "ﾋﾟﾖﾋﾟﾖ防御"
+			},
+			"category": "异常防御",
+			"stats": {
+				"effect": "提高避开眩晕攻击的概率。",
+				"tiers": "+15%、+18%、+21%、+24%、+27%、+50%、+60%、+70%、+80%、+100%",
+				"learn": "+50%、+60%、+70%、+80%、+100%"
+			},
+			"verified": false,
+			"source": "Android 1.2.5 日文表 nouryoku.txt #145–154；stage_item.txt #122–126。中文暂译，档位据名称，实际获取途径待核对。"
+		},
+		{
+			"id": "ability-11",
+			"names": {
+				"zh-Hans": "HP自动回复",
+				"ja": "HP自動回復"
+			},
+			"category": "回复",
+			"stats": {
+				"effect": "定期回复 HP。",
+				"tiers": "+5、+10、+15、+20、+25、+30、+35、+40、+45、+50",
+				"learn": "+30、+35、+40、+45、+50"
+			},
+			"verified": false,
+			"source": "Android 1.2.5 日文表 nouryoku.txt #155–164；stage_item.txt #127–131。中文暂译，档位据名称，实际获取途径待核对。"
+		},
+		{
+			"id": "ability-12",
+			"names": {
+				"zh-Hans": "MP自动回复",
+				"ja": "MP自動回復"
+			},
+			"category": "回复",
+			"stats": {
+				"effect": "定期回复 MP。",
+				"tiers": "+3、+4、+5、+6、+7、+8、+9、+10、+11、+12",
+				"learn": "+8、+9、+10、+11、+12"
+			},
+			"verified": false,
+			"source": "Android 1.2.5 日文表 nouryoku.txt #165–174；stage_item.txt #132–136。中文暂译，档位据名称，实际获取途径待核对。"
+		},
+		{
+			"id": "ability-13",
+			"names": {
+				"zh-Hans": "击倒回复HP",
+				"ja": "倒すとHP回復"
+			},
+			"category": "回复",
+			"stats": {
+				"effect": "击倒敌人时回复 HP。",
+				"tiers": "+5%、+6%、+7%、+8%、+9%、+10%、+12%、+14%、+17%、+20%",
+				"learn": "+10%、+12%、+14%、+17%、+20%"
+			},
+			"verified": false,
+			"source": "Android 1.2.5 日文表 nouryoku.txt #175–184；stage_item.txt #137–141。中文暂译，档位据名称，实际获取途径待核对。"
+		},
+		{
+			"id": "ability-14",
+			"names": {
+				"zh-Hans": "击倒回复MP",
+				"ja": "倒すとMP回復"
+			},
+			"category": "回复",
+			"stats": {
+				"effect": "击倒敌人时回复 MP，+5% 档的说明有分歧。",
+				"tiers": "+5%、+6%、+7%、+8%、+9%、+10%、+12%、+14%、+17%、+20%",
+				"learn": "+10%、+12%、+14%、+17%、+20%",
+				"conflict": "+5% 档名称写 MP，效果说明写 HP；其余档位均写 MP。"
+			},
+			"verified": false,
+			"source": "Android 1.2.5 日文表 nouryoku.txt #185–194；stage_item.txt #142–146。中文暂译，档位据名称，实际获取途径待核对。"
+		},
+		{
+			"id": "ability-15",
+			"names": {
+				"zh-Hans": "转场回复HP",
+				"ja": "ｽﾃｰｼﾞ遷移でHP回復"
+			},
+			"category": "回复",
+			"stats": {
+				"effect": "进入下一关时回复 HP。",
+				"tiers": "+5%、+6%、+7%、+8%、+9%、+10%、+12%、+14%、+17%、+20%",
+				"learn": "+10%、+12%、+14%、+17%、+20%"
+			},
+			"verified": false,
+			"source": "Android 1.2.5 日文表 nouryoku.txt #195–204；stage_item.txt #147–151。中文暂译，档位据名称，实际获取途径待核对。"
+		},
+		{
+			"id": "ability-16",
+			"names": {
+				"zh-Hans": "转场回复MP",
+				"ja": "ｽﾃｰｼﾞ遷移でMP回復"
+			},
+			"category": "回复",
+			"stats": {
+				"effect": "进入下一关时回复 MP。",
+				"tiers": "+5%、+6%、+7%、+8%、+9%、+10%、+12%、+14%、+17%、+20%",
+				"learn": "+10%、+12%、+14%、+17%、+20%"
+			},
+			"verified": false,
+			"source": "Android 1.2.5 日文表 nouryoku.txt #205–214；stage_item.txt #152–156。中文暂译，档位据名称，实际获取途径待核对。"
+		},
+		{
+			"id": "ability-17",
+			"names": {
+				"zh-Hans": "宝箱掉落提升",
+				"ja": "お宝GET"
+			},
+			"category": "战利品",
+			"stats": {
+				"effect": "击倒敌人时更容易掉落宝箱。",
+				"tiers": "+1、+2、+3、+4、+5、+6",
+				"learn": "+2、+3、+4、+5、+6"
+			},
+			"verified": false,
+			"source": "Android 1.2.5 日文表 nouryoku.txt #215–220；stage_item.txt #157–161。中文暂译，档位据名称，实际获取途径待核对。"
+		},
+		{
+			"id": "ability-18",
+			"names": {
+				"zh-Hans": "金钱掉落提升",
+				"ja": "お金UP"
+			},
+			"category": "战利品",
+			"stats": {
+				"effect": "击倒敌人时更容易掉落金钱。",
+				"tiers": "+1、+2、+3、+4、+5、+6",
+				"learn": "+2、+3、+4、+5、+6"
+			},
+			"verified": false,
+			"source": "Android 1.2.5 日文表 nouryoku.txt #221–226；stage_item.txt #162–166。中文暂译，档位据名称，实际获取途径待核对。"
+		},
+		{
+			"id": "ability-19",
+			"names": {
+				"zh-Hans": "暴击提升",
+				"ja": "ｸﾘﾃｨｶﾙUP"
+			},
+			"category": "战斗特性",
+			"stats": {
+				"effect": "提高暴击发生率，+1 档的说明有分歧。",
+				"tiers": "+1、+2、+3、+4、+5、+6、+7、+8、+9、+10",
+				"learn": "+6、+7、+8、+9、+10",
+				"conflict": "+1 档名称写暴击，效果说明写回避；其余档位说明均写暴击。"
+			},
+			"verified": false,
+			"source": "Android 1.2.5 日文表 nouryoku.txt #103–112；stage_item.txt #102–106。中文暂译，档位据名称，实际获取途径待核对。"
+		},
+		{
+			"id": "ability-20",
+			"names": {
+				"zh-Hans": "狂热提升",
+				"ja": "ﾌｨｰﾊﾞｰUP"
+			},
+			"category": "战斗特性",
+			"stats": {
+				"effect": "加快狂热槽积累。",
+				"tiers": "+1、+2、+3、+4、+5、+6、+7、+8、+9、+10",
+				"learn": "+6、+7、+8、+9、+10"
+			},
+			"verified": false,
+			"source": "Android 1.2.5 日文表 nouryoku.txt #113–122；stage_item.txt #107–111。中文暂译，档位据名称，实际获取途径待核对。"
+		},
+		{
+			"id": "ability-21",
+			"names": {
+				"zh-Hans": "命中提升",
+				"ja": "命中UP"
+			},
+			"category": "基础属性",
+			"stats": {
+				"effect": "提高命中。",
+				"tiers": "+2、+3、+4、+5、+6、+10、+12、+14、+17、+20",
+				"learn": "+10、+12、+14、+17、+20"
+			},
+			"verified": false,
+			"source": "Android 1.2.5 日文表 nouryoku.txt #83–92；stage_item.txt #92–96。中文暂译，档位据名称，实际获取途径待核对。"
+		},
+		{
+			"id": "ability-22",
+			"names": {
+				"zh-Hans": "回避提升",
+				"ja": "回避UP"
+			},
+			"category": "基础属性",
+			"stats": {
+				"effect": "提高回避。",
+				"tiers": "+2、+3、+4、+5、+6、+8、+9、+10、+11、+12",
+				"learn": "+8、+9、+10、+11、+12"
+			},
+			"verified": false,
+			"source": "Android 1.2.5 日文表 nouryoku.txt #93–102；stage_item.txt #97–101。中文暂译，档位据名称，实际获取途径待核对。"
+		}
+	]
+}

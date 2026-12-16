@@ -1,0 +1,4055 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "dream-town-island",
+	"type": "quest",
+	"label": "请愿条件与奖励",
+	"columns": {
+		"petitioner": {
+			"label": "请愿人"
+		},
+		"cost": {
+			"label": "费用"
+		},
+		"time": {
+			"label": "时间（估算）"
+		},
+		"weight": {
+			"label": "权重（估算）"
+		},
+		"cooldown": {
+			"label": "冷却（估算）"
+		},
+		"facility": {
+			"label": "设施"
+		},
+		"repeatable": {
+			"label": "可重复"
+		},
+		"initial": {
+			"label": "开始时出现"
+		},
+		"unused": {
+			"label": "未使用（估算）"
+		},
+		"during": {
+			"label": "进行期间"
+		},
+		"finish": {
+			"label": "完成时"
+		},
+		"stock": {
+			"label": "该等级可出现的设施"
+		},
+		"chain": {
+			"label": "前置请愿顺序与费用"
+		}
+	},
+	"items": [
+		{
+			"id": "request-0",
+			"names": {
+				"zh-Hans": "上门回收点数",
+				"zh-Hant": "到府收購點數",
+				"ja": "ポイント出張買取",
+				"en": "Selling Excess Points"
+			},
+			"category": "特别措施",
+			"unlock": {
+				"zh-Hans": "当城市级别村落以上、居民数量：3以上、周：恰好4时出现"
+			},
+			"stats": {
+				"petitioner": "歪罗君",
+				"cost": "文化 1",
+				"cooldown": 3,
+				"weight": 50,
+				"repeatable": "是",
+				"finish": "开始事件5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 1 行（编号 0）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "request-1",
+			"names": {
+				"zh-Hans": "联欢会",
+				"zh-Hant": "聯歡會",
+				"ja": "親睦会",
+				"en": "Holding A Party"
+			},
+			"category": "特别措施",
+			"unlock": {
+				"zh-Hans": "当城市级别村落以上、男性居民：1以上、女性居民：1以上、居民数量：2以上时出现；可见条件：单身男性：1以上；单身女性：1以上"
+			},
+			"stats": {
+				"petitioner": "秘书 城乃建子",
+				"cost": "文化 20",
+				"time": 1,
+				"cooldown": 3,
+				"weight": 50,
+				"repeatable": "是",
+				"finish": "居民互相问候（5）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 2 行（编号 1）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "request-2",
+			"names": {
+				"zh-Hans": "上门回收道具",
+				"zh-Hant": "到府收購道具",
+				"ja": "アイテム出張買取",
+				"en": "Selling Excess Items"
+			},
+			"category": "特别措施",
+			"unlock": {
+				"zh-Hans": "当城市级别村落以上、居民数量：5以上、周：恰好4时出现"
+			},
+			"stats": {
+				"petitioner": "极猩猩",
+				"cost": "5G",
+				"cooldown": 3,
+				"weight": 50,
+				"repeatable": "是",
+				"finish": "开始事件21"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 3 行（编号 2）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "request-500",
+			"names": {
+				"zh-Hans": "资助开设商店",
+				"zh-Hant": "協助商店開設",
+				"ja": "ショップの開店支援",
+				"en": "New Business Incentives"
+			},
+			"category": "特别措施",
+			"unlock": {
+				"zh-Hans": "当完成的任务：1以上时出现"
+			},
+			"stats": {
+				"petitioner": "阿南商会",
+				"cost": "150G",
+				"time": 3,
+				"finish": "解锁菜单：商店；商店库存刷新；商店开张",
+				"stock": "招租广告、木栅栏、路灯、时钟、消防栓、长椅、饮水处、自动售货机、糖果机、公用电话、邮筒"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 4 行（编号 500）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 Shop.txt 第 1 行（编号 0）、Shop.txt 第 2 行（编号 1）、Shop.txt 第 3 行（编号 2）、Shop.txt 第 4 行（编号 3）、Shop.txt 第 5 行（编号 4）、Shop.txt 第 23 行（编号 22）、Shop.txt 第 24 行（编号 23）、Shop.txt 第 25 行（编号 24）、Shop.txt 第 26 行（编号 25）、Shop.txt 第 29 行（编号 28）、Shop.txt 第 30 行（编号 29）；A57 v1.5.0 · Mission.txt #500、Shop.txt #0、#1、#2、#3、#4、#22、#23、#24、#25、#28、#29"
+		},
+		{
+			"id": "request-501",
+			"names": {
+				"zh-Hans": "商店货源强化",
+				"zh-Hant": "強化商店流通",
+				"ja": "ショップの流通強化",
+				"en": "New-And-Improved Lineup"
+			},
+			"category": "特别措施",
+			"unlock": {
+				"zh-Hans": "当城市级别村落以上、任务“资助开设商店”已完成、周：恰好4时出现"
+			},
+			"stats": {
+				"petitioner": "阿南商会",
+				"cost": "300G",
+				"time": 3,
+				"finish": "商店等级2；商店商品阵容+2；商店库存刷新；商店开张",
+				"stock": "绿篱、绿色的路灯、窨井、喷泉、砖砌围栏、红砖围栏、灯笼、水井、爆米花车、冰淇淋车、农田",
+				"chain": "「资助开设商店」（150G）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 5 行（编号 501）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 Mission.txt 第 4 行（编号 500）、Shop.txt 第 6 行（编号 5）、Shop.txt 第 7 行（编号 6）、Shop.txt 第 8 行（编号 7）、Shop.txt 第 9 行（编号 8）、Shop.txt 第 10 行（编号 9）、Shop.txt 第 11 行（编号 10）、Shop.txt 第 12 行（编号 11）、Shop.txt 第 13 行（编号 12）、Shop.txt 第 27 行（编号 26）、Shop.txt 第 28 行（编号 27）、Shop.txt 第 65 行（编号 64）；A57 v1.5.0 · Mission.txt #500、#501、Shop.txt #5、#6、#7、#8、#9、#10、#11、#12、#26、#27、#64"
+		},
+		{
+			"id": "request-502",
+			"names": {
+				"zh-Hans": "商店货源强化 ★",
+				"zh-Hant": "強化商店流通 ★"
+			},
+			"category": "特别措施",
+			"unlock": {
+				"zh-Hans": "当城市级别偏僻小镇以上、任务“商店货源强化”已完成、周：恰好4时出现"
+			},
+			"stats": {
+				"petitioner": "阿南商会",
+				"cost": "1,000G",
+				"time": 3,
+				"finish": "商店等级3；商店商品阵容+2；商店库存刷新；商店开张",
+				"stock": "复活节彩蛋、花卉时钟、风车坊、万圣节南瓜、圣诞雪橇、扭蛋机",
+				"chain": "「资助开设商店」（150G） → 「商店货源强化」（300G）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 6 行（编号 502）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 Mission.txt 第 4 行（编号 500）、Mission.txt 第 5 行（编号 501）、Shop.txt 第 14 行（编号 13）、Shop.txt 第 15 行（编号 14）、Shop.txt 第 16 行（编号 15）、Shop.txt 第 17 行（编号 16）、Shop.txt 第 18 行（编号 17）、Shop.txt 第 31 行（编号 30）；A57 v1.5.0 · Mission.txt #500、#501、#502、Shop.txt #13、#14、#15、#16、#17、#30"
+		},
+		{
+			"id": "request-503",
+			"names": {
+				"zh-Hans": "商店货源强化 ★★",
+				"zh-Hant": "強化商店流通 ★★"
+			},
+			"category": "特别措施",
+			"unlock": {
+				"zh-Hans": "当城市级别地方城市以上、任务“商店货源强化 ★”已完成、周：恰好4时出现"
+			},
+			"stats": {
+				"petitioner": "阿南商会",
+				"cost": "2,500G",
+				"time": 3,
+				"finish": "商店等级4；商店商品阵容+2；商店库存刷新；商店开张",
+				"stock": "玫瑰花栏、气球装饰、景观水池、蘑菇屋、冰屋",
+				"chain": "「资助开设商店」（150G） → 「商店货源强化」（300G） → 「商店货源强化 ★」（1,000G）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 7 行（编号 503）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 Mission.txt 第 4 行（编号 500）、Mission.txt 第 5 行（编号 501）、Mission.txt 第 6 行（编号 502）、Shop.txt 第 19 行（编号 18）、Shop.txt 第 20 行（编号 19）、Shop.txt 第 21 行（编号 20）、Shop.txt 第 32 行（编号 31）、Shop.txt 第 33 行（编号 32）；A57 v1.5.0 · Mission.txt #500、#501、#502、#503、Shop.txt #18、#19、#20、#31、#32"
+		},
+		{
+			"id": "request-504",
+			"names": {
+				"zh-Hans": "商店货源强化 ★★★",
+				"zh-Hant": "強化商店流通 ★★★"
+			},
+			"category": "特别措施",
+			"unlock": {
+				"zh-Hans": "当城市级别大都市以上、任务“商店货源强化 ★★”已完成、周：恰好4时出现"
+			},
+			"stats": {
+				"petitioner": "阿南商会",
+				"cost": "4,000G",
+				"time": 3,
+				"finish": "商店等级5；商店商品阵容+2；商店库存刷新；商店开张",
+				"stock": "圣诞树、点心小屋、沙子城堡、冰雕城堡、幽灵的坟墓、高塔",
+				"chain": "「资助开设商店」（150G） → 「商店货源强化」（300G） → 「商店货源强化 ★」（1,000G） → 「商店货源强化 ★★」（2,500G）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 8 行（编号 504）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 Mission.txt 第 4 行（编号 500）、Mission.txt 第 5 行（编号 501）、Mission.txt 第 6 行（编号 502）、Mission.txt 第 7 行（编号 503）、Shop.txt 第 22 行（编号 21）、Shop.txt 第 34 行（编号 33）、Shop.txt 第 35 行（编号 34）、Shop.txt 第 36 行（编号 35）、Shop.txt 第 37 行（编号 36）、Shop.txt 第 38 行（编号 37）；A57 v1.5.0 · Mission.txt #500、#501、#502、#503、#504、Shop.txt #21、#33、#34、#35、#36、#37"
+		},
+		{
+			"id": "request-505",
+			"names": {
+				"zh-Hans": "未使用",
+				"zh-Hant": "未使用",
+				"ja": "未使用",
+				"en": "Not Used"
+			},
+			"category": "特别措施",
+			"stats": {
+				"petitioner": "市政厅职员",
+				"cost": "文化 5",
+				"time": 3,
+				"unused": "是"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 9 行（编号 505）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "request-506",
+			"names": {
+				"zh-Hans": "增设位置调整",
+				"zh-Hant": "導入設置更換",
+				"ja": "配置換えの導入",
+				"en": "Rearranging the Town"
+			},
+			"category": "特别措施",
+			"unlock": {
+				"zh-Hans": "立即出现"
+			},
+			"stats": {
+				"petitioner": "施工人员",
+				"cost": "文化 10",
+				"time": 3,
+				"initial": "是",
+				"finish": "移动建筑已解锁"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 10 行（编号 506）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "request-507",
+			"names": {
+				"zh-Hans": "增设地形高度",
+				"zh-Hant": "導入高度",
+				"ja": "高さの導入",
+				"en": "Building High & Low"
+			},
+			"category": "特别措施",
+			"unlock": {
+				"zh-Hans": "当城市级别偏僻小镇以上、尚未解锁切换图层、周：恰好7时出现"
+			},
+			"stats": {
+				"petitioner": "施工人员",
+				"cost": "文化 25",
+				"time": 3,
+				"finish": "切换图层已解锁"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 11 行（编号 507）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "request-508",
+			"names": {
+				"zh-Hans": "未使用（508号）",
+				"zh-Hant": "未使用（No. 508）"
+			},
+			"category": "特别措施",
+			"stats": {
+				"petitioner": "施工人员",
+				"cost": "文化 25",
+				"time": 3,
+				"unused": "是"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 12 行（编号 508）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "request-550",
+			"names": {
+				"zh-Hans": "城市扩张",
+				"zh-Hant": "擴張城鎮",
+				"ja": "町の拡張",
+				"en": "Expanding the Town"
+			},
+			"category": "扩张城市",
+			"unlock": {
+				"zh-Hans": "当城市级别村落以上、周：2以上、周：9以下时出现"
+			},
+			"stats": {
+				"petitioner": "森野熊",
+				"cost": "250G",
+				"time": 2,
+				"finish": "土地扩张（区域1）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 13 行（编号 550）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "request-551",
+			"names": {
+				"zh-Hans": "城市扩张（551号）",
+				"zh-Hant": "擴張城鎮（No. 551）"
+			},
+			"category": "扩张城市",
+			"unlock": {
+				"zh-Hans": "当城市级别村庄以上、任务“城市扩张”已完成、周：2以上、周：9以下时出现"
+			},
+			"stats": {
+				"petitioner": "森野熊",
+				"cost": "400G",
+				"time": 2,
+				"finish": "土地扩张（区域2）；获得斜坡（9006号）×1",
+				"chain": "「城市扩张」（250G）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 14 行（编号 551）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 Mission.txt 第 13 行（编号 550）、ChipModel.txt 第 274 行（编号 9006）；A57 v1.5.0 · Mission.txt #550、#551"
+		},
+		{
+			"id": "request-552",
+			"names": {
+				"zh-Hans": "城市扩张（552号）",
+				"zh-Hant": "擴張城鎮（No. 552）"
+			},
+			"category": "扩张城市",
+			"unlock": {
+				"zh-Hans": "当城市级别偏僻小镇以上、任务“城市扩张（551号）”已完成、周：2以上、周：9以下时出现"
+			},
+			"stats": {
+				"petitioner": "森野熊",
+				"cost": "750G",
+				"time": 2,
+				"finish": "土地扩张（区域3）；获得斜坡（9004号）×1",
+				"chain": "「城市扩张」（250G） → 「城市扩张（551号）」（400G）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 15 行（编号 552）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 Mission.txt 第 13 行（编号 550）、Mission.txt 第 14 行（编号 551）、ChipModel.txt 第 272 行（编号 9004）；A57 v1.5.0 · Mission.txt #550、#551、#552"
+		},
+		{
+			"id": "request-553",
+			"names": {
+				"zh-Hans": "城市扩张（553号）",
+				"zh-Hant": "擴張城鎮（No. 553）"
+			},
+			"category": "扩张城市",
+			"unlock": {
+				"zh-Hans": "当城市级别小镇以上、任务“城市扩张（552号）”已完成、周：2以上、周：9以下时出现"
+			},
+			"stats": {
+				"petitioner": "森野熊",
+				"cost": "1,000G",
+				"time": 2,
+				"finish": "土地扩张（区域4）；获得斜坡（9003号）×1",
+				"chain": "「城市扩张」（250G） → 「城市扩张（551号）」（400G） → 「城市扩张（552号）」（750G）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 16 行（编号 553）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 Mission.txt 第 13 行（编号 550）、Mission.txt 第 14 行（编号 551）、Mission.txt 第 15 行（编号 552）、ChipModel.txt 第 271 行（编号 9003）；A57 v1.5.0 · Mission.txt #550、#551、#552、#553"
+		},
+		{
+			"id": "request-554",
+			"names": {
+				"zh-Hans": "城市扩张（554号）",
+				"zh-Hant": "擴張城鎮（No. 554）"
+			},
+			"category": "扩张城市",
+			"unlock": {
+				"zh-Hans": "当城市级别地方城市以上、任务“城市扩张（553号）”已完成、周：2以上、周：9以下时出现"
+			},
+			"stats": {
+				"petitioner": "森野熊",
+				"cost": "1,500G",
+				"time": 2,
+				"finish": "土地扩张（区域5）；获得斜坡×1",
+				"chain": "「城市扩张」（250G） → 「城市扩张（551号）」（400G） → 「城市扩张（552号）」（750G） → 「城市扩张（553号）」（1,000G）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 17 行（编号 554）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 Mission.txt 第 13 行（编号 550）、Mission.txt 第 14 行（编号 551）、Mission.txt 第 15 行（编号 552）、Mission.txt 第 16 行（编号 553）、ChipModel.txt 第 268 行（编号 9000）；A57 v1.5.0 · Mission.txt #550、#551、#552、#553、#554"
+		},
+		{
+			"id": "request-555",
+			"names": {
+				"zh-Hans": "城市扩张（555号）",
+				"zh-Hant": "擴張城鎮（No. 555）"
+			},
+			"category": "扩张城市",
+			"unlock": {
+				"zh-Hans": "当城市级别都市以上、任务“城市扩张（554号）”已完成、周：2以上、周：9以下时出现"
+			},
+			"stats": {
+				"petitioner": "森野熊",
+				"cost": "3,000G",
+				"time": 2,
+				"finish": "土地扩张（区域6）；获得斜坡（9005号）×1",
+				"chain": "「城市扩张」（250G） → 「城市扩张（551号）」（400G） → 「城市扩张（552号）」（750G） → 「城市扩张（553号）」（1,000G） → 「城市扩张（554号）」（1,500G）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 18 行（编号 555）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 Mission.txt 第 13 行（编号 550）、Mission.txt 第 14 行（编号 551）、Mission.txt 第 15 行（编号 552）、Mission.txt 第 16 行（编号 553）、Mission.txt 第 17 行（编号 554）、ChipModel.txt 第 273 行（编号 9005）；A57 v1.5.0 · Mission.txt #550、#551、#552、#553、#554、#555"
+		},
+		{
+			"id": "request-556",
+			"names": {
+				"zh-Hans": "城市扩张（556号）",
+				"zh-Hant": "擴張城鎮（No. 556）"
+			},
+			"category": "扩张城市",
+			"unlock": {
+				"zh-Hans": "当城市级别大都市以上、任务“城市扩张（555号）”已完成、周：2以上、周：9以下时出现"
+			},
+			"stats": {
+				"petitioner": "森野熊",
+				"cost": "5,000G",
+				"time": 2,
+				"finish": "土地扩张（区域7）",
+				"chain": "「城市扩张」（250G） → 「城市扩张（551号）」（400G） → 「城市扩张（552号）」（750G） → 「城市扩张（553号）」（1,000G） → 「城市扩张（554号）」（1,500G） → 「城市扩张（555号）」（3,000G）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 19 行（编号 556）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 Mission.txt 第 13 行（编号 550）、Mission.txt 第 14 行（编号 551）、Mission.txt 第 15 行（编号 552）、Mission.txt 第 16 行（编号 553）、Mission.txt 第 17 行（编号 554）、Mission.txt 第 18 行（编号 555）；A57 v1.5.0 · Mission.txt #550、#551、#552、#553、#554、#555、#556"
+		},
+		{
+			"id": "request-557",
+			"names": {
+				"zh-Hans": "城市扩张（557号）",
+				"zh-Hant": "擴張城鎮（No. 557）"
+			},
+			"category": "扩张城市",
+			"unlock": {
+				"zh-Hans": "当城市级别巨型都市以上、任务“城市扩张（556号）”已完成、周：2以上、周：9以下时出现"
+			},
+			"stats": {
+				"petitioner": "森野熊",
+				"cost": "10,000G",
+				"time": 2,
+				"finish": "土地扩张（区域8）",
+				"chain": "「城市扩张」（250G） → 「城市扩张（551号）」（400G） → 「城市扩张（552号）」（750G） → 「城市扩张（553号）」（1,000G） → 「城市扩张（554号）」（1,500G） → 「城市扩张（555号）」（3,000G） → 「城市扩张（556号）」（5,000G）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 20 行（编号 557）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 Mission.txt 第 13 行（编号 550）、Mission.txt 第 14 行（编号 551）、Mission.txt 第 15 行（编号 552）、Mission.txt 第 16 行（编号 553）、Mission.txt 第 17 行（编号 554）、Mission.txt 第 18 行（编号 555）、Mission.txt 第 19 行（编号 556）；A57 v1.5.0 · Mission.txt #550、#551、#552、#553、#554、#555、#556、#557"
+		},
+		{
+			"id": "request-1000",
+			"names": {
+				"zh-Hans": "来访援助",
+				"zh-Hant": "協助來訪",
+				"ja": "来訪支援",
+				"en": "Visitor Assistance"
+			},
+			"category": "招纳居民",
+			"unlock": {
+				"zh-Hans": "居民2号来访条件：居民至少2人"
+			},
+			"stats": {
+				"petitioner": "居民2号",
+				"cost": "餐饮 5",
+				"time": 1,
+				"weight": 5,
+				"finish": "发现居民2号，想要迁入；居民2号的满意度变为满格；获得高人气的象征×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 21 行（编号 1000）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 Citizen.txt 第 2 行（编号 1）；A57 v1.5.0 · Citizen.txt #1、Mission.txt #1000"
+		},
+		{
+			"id": "request-1001",
+			"names": {
+				"zh-Hans": "来访援助（1001号）",
+				"zh-Hant": "協助來訪（No. 1001）"
+			},
+			"category": "招纳居民",
+			"unlock": {
+				"zh-Hans": "居民3号来访条件：居民至少3人"
+			},
+			"stats": {
+				"petitioner": "居民3号",
+				"cost": "50G",
+				"time": 1,
+				"weight": 5,
+				"finish": "发现居民3号，想要迁入；居民3号的满意度变为满格；获得高人气的象征×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 22 行（编号 1001）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 Citizen.txt 第 3 行（编号 2）；A57 v1.5.0 · Citizen.txt #2、Mission.txt #1001"
+		},
+		{
+			"id": "request-1002",
+			"names": {
+				"zh-Hans": "来访援助（1002号）",
+				"zh-Hant": "協助來訪（No. 1002）"
+			},
+			"category": "招纳居民",
+			"unlock": {
+				"zh-Hans": "居民4号来访条件：居民至少3人"
+			},
+			"stats": {
+				"petitioner": "居民4号",
+				"cost": "服务 5",
+				"time": 1,
+				"weight": 5,
+				"finish": "发现居民4号，想要迁入；居民4号的满意度变为满格；获得高人气的象征×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 23 行（编号 1002）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 Citizen.txt 第 4 行（编号 3）；A57 v1.5.0 · Citizen.txt #3、Mission.txt #1002"
+		},
+		{
+			"id": "request-1003",
+			"names": {
+				"zh-Hans": "来访援助（1003号）",
+				"zh-Hant": "協助來訪（No. 1003）"
+			},
+			"category": "招纳居民",
+			"unlock": {
+				"zh-Hans": "居民5号来访条件：居民至少4人"
+			},
+			"stats": {
+				"petitioner": "居民5号",
+				"cost": "餐饮 10",
+				"time": 1,
+				"weight": 5,
+				"finish": "发现居民5号，想要迁入；居民5号的满意度变为满格；获得高人气的象征×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 24 行（编号 1003）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 Citizen.txt 第 5 行（编号 4）；A57 v1.5.0 · Citizen.txt #4、Mission.txt #1003"
+		},
+		{
+			"id": "request-1004",
+			"names": {
+				"zh-Hans": "来访援助（1004号）",
+				"zh-Hant": "協助來訪（No. 1004）"
+			},
+			"category": "招纳居民",
+			"unlock": {
+				"zh-Hans": "居民6号来访条件：居民至少6人"
+			},
+			"stats": {
+				"petitioner": "居民6号",
+				"cost": "200G",
+				"time": 1,
+				"weight": 5,
+				"finish": "发现居民6号，想要迁入；居民6号的满意度变为满格；获得高人气的象征×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 25 行（编号 1004）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 Citizen.txt 第 6 行（编号 5）；A57 v1.5.0 · Citizen.txt #5、Mission.txt #1004"
+		},
+		{
+			"id": "request-1005",
+			"names": {
+				"zh-Hans": "来访援助（1005号）",
+				"zh-Hant": "協助來訪（No. 1005）"
+			},
+			"category": "招纳居民",
+			"unlock": {
+				"zh-Hans": "居民7号来访需同时满足：居民至少8人、居民6号住在城镇里"
+			},
+			"stats": {
+				"petitioner": "居民7号",
+				"cost": "服务 15",
+				"time": 1,
+				"weight": 5,
+				"finish": "发现居民7号，想要迁入；居民7号的满意度变为满格；获得高人气的象征×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 26 行（编号 1005）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 Citizen.txt 第 7 行（编号 6）；A57 v1.5.0 · Citizen.txt #6、Mission.txt #1005"
+		},
+		{
+			"id": "request-1006",
+			"names": {
+				"zh-Hans": "来访援助（1006号）",
+				"zh-Hant": "協助來訪（No. 1006）"
+			},
+			"category": "招纳居民",
+			"unlock": {
+				"zh-Hans": "居民8号来访条件：居民至少10人"
+			},
+			"stats": {
+				"petitioner": "居民8号",
+				"cost": "餐饮 20",
+				"time": 1,
+				"weight": 5,
+				"finish": "发现居民8号，想要迁入；居民8号的满意度变为满格；获得高人气的象征×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 27 行（编号 1006）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 Citizen.txt 第 8 行（编号 7）；A57 v1.5.0 · Citizen.txt #7、Mission.txt #1006"
+		},
+		{
+			"id": "request-1007",
+			"names": {
+				"zh-Hans": "来访援助（1007号）",
+				"zh-Hant": "協助來訪（No. 1007）"
+			},
+			"category": "招纳居民",
+			"unlock": {
+				"zh-Hans": "居民9号来访需同时满足：居民至少12人、城市级别新建村落以上、居民8号住在城镇里"
+			},
+			"stats": {
+				"petitioner": "居民9号",
+				"cost": "400G",
+				"time": 1,
+				"weight": 5,
+				"finish": "发现居民9号，想要迁入；居民9号的满意度变为满格；获得高人气的象征×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 28 行（编号 1007）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 Citizen.txt 第 9 行（编号 8）；A57 v1.5.0 · Citizen.txt #8、Mission.txt #1007"
+		},
+		{
+			"id": "request-1008",
+			"names": {
+				"zh-Hans": "来访援助（1008号）",
+				"zh-Hant": "協助來訪（No. 1008）"
+			},
+			"category": "招纳居民",
+			"unlock": {
+				"zh-Hans": "居民10号来访需同时满足：居民至少14人、城市级别村落以上"
+			},
+			"stats": {
+				"petitioner": "居民10号",
+				"cost": "服务 30",
+				"time": 1,
+				"weight": 5,
+				"finish": "发现居民10号，想要迁入；居民10号的满意度变为满格；获得高人气的象征×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 29 行（编号 1008）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 Citizen.txt 第 10 行（编号 9）；A57 v1.5.0 · Citizen.txt #9、Mission.txt #1008"
+		},
+		{
+			"id": "request-1009",
+			"names": {
+				"zh-Hans": "来访援助（1009号）",
+				"zh-Hant": "協助來訪（No. 1009）"
+			},
+			"category": "招纳居民",
+			"unlock": {
+				"zh-Hans": "居民11号来访需同时满足：居民至少16人、城市级别村落以上、居民10号住在城镇里"
+			},
+			"stats": {
+				"petitioner": "居民11号",
+				"cost": "餐饮 40",
+				"time": 1,
+				"weight": 5,
+				"finish": "发现居民11号，想要迁入；居民11号的满意度变为满格；获得高人气的象征×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 30 行（编号 1009）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 Citizen.txt 第 11 行（编号 10）；A57 v1.5.0 · Citizen.txt #10、Mission.txt #1009"
+		},
+		{
+			"id": "request-1010",
+			"names": {
+				"zh-Hans": "来访援助（1010号）",
+				"zh-Hant": "協助來訪（No. 1010）"
+			},
+			"category": "招纳居民",
+			"unlock": {
+				"zh-Hans": "居民12号来访需同时满足：居民至少18人、城市级别村落以上"
+			},
+			"stats": {
+				"petitioner": "居民12号",
+				"cost": "750G",
+				"time": 1,
+				"weight": 5,
+				"finish": "发现居民12号，想要迁入；居民12号的满意度变为满格；获得高人气的象征×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 31 行（编号 1010）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 Citizen.txt 第 12 行（编号 11）；A57 v1.5.0 · Citizen.txt #11、Mission.txt #1010"
+		},
+		{
+			"id": "request-1011",
+			"names": {
+				"zh-Hans": "来访援助（1011号）",
+				"zh-Hant": "協助來訪（No. 1011）"
+			},
+			"category": "招纳居民",
+			"unlock": {
+				"zh-Hans": "居民13号来访需同时满足：居民至少20人、城市级别村落以上、居民12号住在城镇里"
+			},
+			"stats": {
+				"petitioner": "居民13号",
+				"cost": "服务 55",
+				"time": 1,
+				"weight": 5,
+				"finish": "发现居民13号，想要迁入；居民13号的满意度变为满格；获得高人气的象征×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 32 行（编号 1011）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 Citizen.txt 第 13 行（编号 12）；A57 v1.5.0 · Citizen.txt #12、Mission.txt #1011"
+		},
+		{
+			"id": "request-1012",
+			"names": {
+				"zh-Hans": "来访援助（1012号）",
+				"zh-Hant": "協助來訪（No. 1012）"
+			},
+			"category": "招纳居民",
+			"unlock": {
+				"zh-Hans": "居民14号来访需同时满足：居民至少22人、城市级别村落以上"
+			},
+			"stats": {
+				"petitioner": "居民14号",
+				"cost": "餐饮 60",
+				"time": 1,
+				"weight": 5,
+				"finish": "发现居民14号，想要迁入；居民14号的满意度变为满格；获得高人气的象征×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 33 行（编号 1012）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 Citizen.txt 第 14 行（编号 13）；A57 v1.5.0 · Citizen.txt #13、Mission.txt #1012"
+		},
+		{
+			"id": "request-1013",
+			"names": {
+				"zh-Hans": "来访援助（1013号）",
+				"zh-Hant": "協助來訪（No. 1013）"
+			},
+			"category": "招纳居民",
+			"unlock": {
+				"zh-Hans": "居民15号来访需同时满足：居民至少24人、城市级别村庄以上、居民14号住在城镇里"
+			},
+			"stats": {
+				"petitioner": "居民15号",
+				"cost": "1,200G",
+				"time": 1,
+				"weight": 5,
+				"finish": "发现居民15号，想要迁入；居民15号的满意度变为满格；获得高人气的象征×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 34 行（编号 1013）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 Citizen.txt 第 15 行（编号 14）；A57 v1.5.0 · Citizen.txt #14、Mission.txt #1013"
+		},
+		{
+			"id": "request-1014",
+			"names": {
+				"zh-Hans": "来访援助（1014号）",
+				"zh-Hant": "協助來訪（No. 1014）"
+			},
+			"category": "招纳居民",
+			"unlock": {
+				"zh-Hans": "居民16号来访需同时满足：居民至少26人、城市级别村庄以上"
+			},
+			"stats": {
+				"petitioner": "居民16号",
+				"cost": "服务 80",
+				"time": 1,
+				"weight": 5,
+				"finish": "发现居民16号，想要迁入；居民16号的满意度变为满格；获得高人气的象征×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 35 行（编号 1014）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 Citizen.txt 第 16 行（编号 15）；A57 v1.5.0 · Citizen.txt #15、Mission.txt #1014"
+		},
+		{
+			"id": "request-1015",
+			"names": {
+				"zh-Hans": "来访援助（1015号）",
+				"zh-Hant": "協助來訪（No. 1015）"
+			},
+			"category": "招纳居民",
+			"unlock": {
+				"zh-Hans": "居民17号来访需同时满足：居民至少28人、城市级别村庄以上、居民16号住在城镇里"
+			},
+			"stats": {
+				"petitioner": "居民17号",
+				"cost": "餐饮 90",
+				"time": 1,
+				"weight": 5,
+				"finish": "发现居民17号，想要迁入；居民17号的满意度变为满格；获得高人气的象征×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 36 行（编号 1015）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 Citizen.txt 第 17 行（编号 16）；A57 v1.5.0 · Citizen.txt #16、Mission.txt #1015"
+		},
+		{
+			"id": "request-1016",
+			"names": {
+				"zh-Hans": "来访援助（1016号）",
+				"zh-Hant": "協助來訪（No. 1016）"
+			},
+			"category": "招纳居民",
+			"unlock": {
+				"zh-Hans": "居民18号来访需同时满足：居民至少30人、城市级别村庄以上"
+			},
+			"stats": {
+				"petitioner": "居民18号",
+				"cost": "1,750G",
+				"time": 1,
+				"weight": 5,
+				"finish": "发现居民18号，想要迁入；居民18号的满意度变为满格；获得高人气的象征×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 37 行（编号 1016）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 Citizen.txt 第 18 行（编号 17）；A57 v1.5.0 · Citizen.txt #17、Mission.txt #1016"
+		},
+		{
+			"id": "request-1017",
+			"names": {
+				"zh-Hans": "来访援助（1017号）",
+				"zh-Hant": "協助來訪（No. 1017）"
+			},
+			"category": "招纳居民",
+			"unlock": {
+				"zh-Hans": "居民19号来访需同时满足：居民至少32人、城市级别偏僻小镇以上、居民18号住在城镇里"
+			},
+			"stats": {
+				"petitioner": "居民19号",
+				"cost": "服务 115",
+				"time": 1,
+				"weight": 5,
+				"finish": "发现居民19号，想要迁入；居民19号的满意度变为满格；获得高人气的象征×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 38 行（编号 1017）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 Citizen.txt 第 19 行（编号 18）；A57 v1.5.0 · Citizen.txt #18、Mission.txt #1017"
+		},
+		{
+			"id": "request-1018",
+			"names": {
+				"zh-Hans": "来访援助（1018号）",
+				"zh-Hant": "協助來訪（No. 1018）"
+			},
+			"category": "招纳居民",
+			"unlock": {
+				"zh-Hans": "居民20号来访需同时满足：居民至少34人、城市级别偏僻小镇以上"
+			},
+			"stats": {
+				"petitioner": "居民20号",
+				"cost": "餐饮 130",
+				"time": 1,
+				"weight": 5,
+				"finish": "发现居民20号，想要迁入；居民20号的满意度变为满格；获得高人气的象征×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 39 行（编号 1018）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 Citizen.txt 第 20 行（编号 19）；A57 v1.5.0 · Citizen.txt #19、Mission.txt #1018"
+		},
+		{
+			"id": "request-1019",
+			"names": {
+				"zh-Hans": "来访援助（1019号）",
+				"zh-Hant": "協助來訪（No. 1019）"
+			},
+			"category": "招纳居民",
+			"unlock": {
+				"zh-Hans": "居民21号来访需同时满足：居民至少36人、城市级别小镇以上、居民20号住在城镇里"
+			},
+			"stats": {
+				"petitioner": "居民21号",
+				"cost": "2,450G",
+				"time": 1,
+				"weight": 5,
+				"finish": "发现居民21号，想要迁入；居民21号的满意度变为满格；获得高人气的象征×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 40 行（编号 1019）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 Citizen.txt 第 21 行（编号 20）；A57 v1.5.0 · Citizen.txt #20、Mission.txt #1019"
+		},
+		{
+			"id": "request-1020",
+			"names": {
+				"zh-Hans": "来访援助（1020号）",
+				"zh-Hant": "協助來訪（No. 1020）"
+			},
+			"category": "招纳居民",
+			"unlock": {
+				"zh-Hans": "居民22号来访需同时满足：居民至少38人、城市级别小镇以上"
+			},
+			"stats": {
+				"petitioner": "居民22号",
+				"cost": "服务 155",
+				"time": 1,
+				"weight": 5,
+				"finish": "发现居民22号，想要迁入；居民22号的满意度变为满格；获得高人气的象征×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 41 行（编号 1020）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 Citizen.txt 第 22 行（编号 21）；A57 v1.5.0 · Citizen.txt #21、Mission.txt #1020"
+		},
+		{
+			"id": "request-1021",
+			"names": {
+				"zh-Hans": "来访援助（1021号）",
+				"zh-Hant": "協助來訪（No. 1021）"
+			},
+			"category": "招纳居民",
+			"unlock": {
+				"zh-Hans": "居民23号来访需同时满足：居民至少40人、城市级别地方城市以上、居民22号住在城镇里"
+			},
+			"stats": {
+				"petitioner": "居民23号",
+				"cost": "餐饮 170",
+				"time": 1,
+				"weight": 5,
+				"finish": "发现居民23号，想要迁入；居民23号的满意度变为满格；获得高人气的象征×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 42 行（编号 1021）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 Citizen.txt 第 23 行（编号 22）；A57 v1.5.0 · Citizen.txt #22、Mission.txt #1021"
+		},
+		{
+			"id": "request-1022",
+			"names": {
+				"zh-Hans": "来访援助（1022号）",
+				"zh-Hant": "協助來訪（No. 1022）"
+			},
+			"category": "招纳居民",
+			"unlock": {
+				"zh-Hans": "居民24号来访需同时满足：居民至少42人、城市级别地方城市以上"
+			},
+			"stats": {
+				"petitioner": "居民24号",
+				"cost": "3,200G",
+				"time": 1,
+				"weight": 5,
+				"finish": "发现居民24号，想要迁入；居民24号的满意度变为满格；获得高人气的象征×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 43 行（编号 1022）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 Citizen.txt 第 24 行（编号 23）；A57 v1.5.0 · Citizen.txt #23、Mission.txt #1022"
+		},
+		{
+			"id": "request-1023",
+			"names": {
+				"zh-Hans": "来访援助（1023号）",
+				"zh-Hant": "協助來訪（No. 1023）"
+			},
+			"category": "招纳居民",
+			"unlock": {
+				"zh-Hans": "居民25号来访需同时满足：居民至少44人、城市级别都市以上、居民24号住在城镇里"
+			},
+			"stats": {
+				"petitioner": "居民25号",
+				"cost": "服务 205",
+				"time": 1,
+				"weight": 5,
+				"finish": "发现居民25号，想要迁入；居民25号的满意度变为满格；获得高人气的象征×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 44 行（编号 1023）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 Citizen.txt 第 25 行（编号 24）；A57 v1.5.0 · Citizen.txt #24、Mission.txt #1023"
+		},
+		{
+			"id": "request-1024",
+			"names": {
+				"zh-Hans": "来访援助（1024号）",
+				"zh-Hant": "協助來訪（No. 1024）"
+			},
+			"category": "招纳居民",
+			"unlock": {
+				"zh-Hans": "居民26号来访需同时满足：居民至少46人、城市级别都市以上"
+			},
+			"stats": {
+				"petitioner": "居民26号",
+				"cost": "餐饮 220",
+				"time": 1,
+				"weight": 5,
+				"finish": "发现居民26号，想要迁入；居民26号的满意度变为满格；获得高人气的象征×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 45 行（编号 1024）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 Citizen.txt 第 26 行（编号 25）；A57 v1.5.0 · Citizen.txt #25、Mission.txt #1024"
+		},
+		{
+			"id": "request-1025",
+			"names": {
+				"zh-Hans": "来访援助（1025号）",
+				"zh-Hant": "協助來訪（No. 1025）"
+			},
+			"category": "招纳居民",
+			"unlock": {
+				"zh-Hans": "居民49号来访条件：居民至少2人"
+			},
+			"stats": {
+				"petitioner": "居民49号",
+				"cost": "文化 1",
+				"time": 1,
+				"weight": 5,
+				"finish": "发现居民49号，想要迁入；居民49号的满意度变为满格；获得空气净化器×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 46 行（编号 1025）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 Citizen.txt 第 49 行（编号 48）；A57 v1.5.0 · Citizen.txt #48、Mission.txt #1025"
+		},
+		{
+			"id": "request-1026",
+			"names": {
+				"zh-Hans": "来访援助（1026号）",
+				"zh-Hant": "協助來訪（No. 1026）"
+			},
+			"category": "招纳居民",
+			"unlock": {
+				"zh-Hans": "居民50号来访条件：居民至少3人"
+			},
+			"stats": {
+				"petitioner": "居民50号",
+				"cost": "150G",
+				"time": 1,
+				"weight": 5,
+				"finish": "发现居民50号，想要迁入；居民50号的满意度变为满格；获得空气净化器×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 47 行（编号 1026）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 Citizen.txt 第 50 行（编号 49）；A57 v1.5.0 · Citizen.txt #49、Mission.txt #1026"
+		},
+		{
+			"id": "request-1027",
+			"names": {
+				"zh-Hans": "来访援助（1027号）",
+				"zh-Hant": "協助來訪（No. 1027）"
+			},
+			"category": "招纳居民",
+			"unlock": {
+				"zh-Hans": "居民51号来访条件：居民至少4人"
+			},
+			"stats": {
+				"petitioner": "居民51号",
+				"cost": "娱乐 5",
+				"time": 1,
+				"weight": 5,
+				"finish": "发现居民51号，想要迁入；居民51号的满意度变为满格；获得空气净化器×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 48 行（编号 1027）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 Citizen.txt 第 51 行（编号 50）；A57 v1.5.0 · Citizen.txt #50、Mission.txt #1027"
+		},
+		{
+			"id": "request-1028",
+			"names": {
+				"zh-Hans": "来访援助（1028号）",
+				"zh-Hant": "協助來訪（No. 1028）"
+			},
+			"category": "招纳居民",
+			"unlock": {
+				"zh-Hans": "居民52号来访条件：居民至少5人"
+			},
+			"stats": {
+				"petitioner": "居民52号",
+				"cost": "文化 4",
+				"time": 1,
+				"weight": 5,
+				"finish": "发现居民52号，想要迁入；居民52号的满意度变为满格；获得空气净化器×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 49 行（编号 1028）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 Citizen.txt 第 52 行（编号 51）；A57 v1.5.0 · Citizen.txt #51、Mission.txt #1028"
+		},
+		{
+			"id": "request-1029",
+			"names": {
+				"zh-Hans": "来访援助（1029号）",
+				"zh-Hant": "協助來訪（No. 1029）"
+			},
+			"category": "招纳居民",
+			"unlock": {
+				"zh-Hans": "居民53号来访条件：居民至少7人"
+			},
+			"stats": {
+				"petitioner": "居民53号",
+				"cost": "250G",
+				"time": 1,
+				"weight": 5,
+				"finish": "发现居民53号，想要迁入；居民53号的满意度变为满格；获得空气净化器×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 50 行（编号 1029）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 Citizen.txt 第 53 行（编号 52）；A57 v1.5.0 · Citizen.txt #52、Mission.txt #1029"
+		},
+		{
+			"id": "request-1030",
+			"names": {
+				"zh-Hans": "来访援助（1030号）",
+				"zh-Hant": "協助來訪（No. 1030）"
+			},
+			"category": "招纳居民",
+			"unlock": {
+				"zh-Hans": "居民54号来访需同时满足：居民至少9人、居民53号住在城镇里"
+			},
+			"stats": {
+				"petitioner": "居民54号",
+				"cost": "娱乐 15",
+				"time": 1,
+				"weight": 5,
+				"finish": "发现居民54号，想要迁入；居民54号的满意度变为满格；获得空气净化器×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 51 行（编号 1030）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 Citizen.txt 第 54 行（编号 53）；A57 v1.5.0 · Citizen.txt #53、Mission.txt #1030"
+		},
+		{
+			"id": "request-1031",
+			"names": {
+				"zh-Hans": "来访援助（1031号）",
+				"zh-Hant": "協助來訪（No. 1031）"
+			},
+			"category": "招纳居民",
+			"unlock": {
+				"zh-Hans": "居民55号来访需同时满足：居民至少11人、城市级别村落以上"
+			},
+			"stats": {
+				"petitioner": "居民55号",
+				"cost": "文化 7",
+				"time": 1,
+				"weight": 5,
+				"finish": "发现居民55号，想要迁入；居民55号的满意度变为满格；获得空气净化器×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 52 行（编号 1031）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 Citizen.txt 第 55 行（编号 54）；A57 v1.5.0 · Citizen.txt #54、Mission.txt #1031"
+		},
+		{
+			"id": "request-1032",
+			"names": {
+				"zh-Hans": "来访援助（1032号）",
+				"zh-Hant": "協助來訪（No. 1032）"
+			},
+			"category": "招纳居民",
+			"unlock": {
+				"zh-Hans": "居民56号来访需同时满足：居民至少13人、城市级别村落以上、居民55号住在城镇里"
+			},
+			"stats": {
+				"petitioner": "居民56号",
+				"cost": "400G",
+				"time": 1,
+				"weight": 5,
+				"finish": "发现居民56号，想要迁入；居民56号的满意度变为满格；获得空气净化器×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 53 行（编号 1032）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 Citizen.txt 第 56 行（编号 55）；A57 v1.5.0 · Citizen.txt #55、Mission.txt #1032"
+		},
+		{
+			"id": "request-1033",
+			"names": {
+				"zh-Hans": "来访援助（1033号）",
+				"zh-Hant": "協助來訪（No. 1033）"
+			},
+			"category": "招纳居民",
+			"unlock": {
+				"zh-Hans": "居民57号来访需同时满足：居民至少15人、城市级别村落以上"
+			},
+			"stats": {
+				"petitioner": "居民57号",
+				"cost": "娱乐 35",
+				"time": 1,
+				"weight": 5,
+				"finish": "发现居民57号，想要迁入；居民57号的满意度变为满格；获得空气净化器×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 54 行（编号 1033）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 Citizen.txt 第 57 行（编号 56）；A57 v1.5.0 · Citizen.txt #56、Mission.txt #1033"
+		},
+		{
+			"id": "request-1034",
+			"names": {
+				"zh-Hans": "来访援助（1034号）",
+				"zh-Hant": "協助來訪（No. 1034）"
+			},
+			"category": "招纳居民",
+			"unlock": {
+				"zh-Hans": "居民58号来访需同时满足：居民至少17人、城市级别村庄以上、居民57号住在城镇里"
+			},
+			"stats": {
+				"petitioner": "居民58号",
+				"cost": "文化 10",
+				"time": 1,
+				"weight": 5,
+				"finish": "发现居民58号，想要迁入；居民58号的满意度变为满格；获得空气净化器×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 55 行（编号 1034）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 Citizen.txt 第 58 行（编号 57）；A57 v1.5.0 · Citizen.txt #57、Mission.txt #1034"
+		},
+		{
+			"id": "request-1035",
+			"names": {
+				"zh-Hans": "来访援助（1035号）",
+				"zh-Hant": "協助來訪（No. 1035）"
+			},
+			"category": "招纳居民",
+			"unlock": {
+				"zh-Hans": "居民59号来访需同时满足：居民至少19人、城市级别村庄以上"
+			},
+			"stats": {
+				"petitioner": "居民59号",
+				"cost": "600G",
+				"time": 1,
+				"weight": 5,
+				"finish": "发现居民59号，想要迁入；居民59号的满意度变为满格；获得空气净化器×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 56 行（编号 1035）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 Citizen.txt 第 59 行（编号 58）；A57 v1.5.0 · Citizen.txt #58、Mission.txt #1035"
+		},
+		{
+			"id": "request-1036",
+			"names": {
+				"zh-Hans": "来访援助（1036号）",
+				"zh-Hant": "協助來訪（No. 1036）"
+			},
+			"category": "招纳居民",
+			"unlock": {
+				"zh-Hans": "居民60号来访需同时满足：居民至少21人、城市级别偏僻小镇以上、居民59号住在城镇里"
+			},
+			"stats": {
+				"petitioner": "居民60号",
+				"cost": "娱乐 60",
+				"time": 1,
+				"weight": 5,
+				"finish": "发现居民60号，想要迁入；居民60号的满意度变为满格；获得空气净化器×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 57 行（编号 1036）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 Citizen.txt 第 60 行（编号 59）；A57 v1.5.0 · Citizen.txt #59、Mission.txt #1036"
+		},
+		{
+			"id": "request-1037",
+			"names": {
+				"zh-Hans": "来访援助（1037号）",
+				"zh-Hant": "協助來訪（No. 1037）"
+			},
+			"category": "招纳居民",
+			"unlock": {
+				"zh-Hans": "居民61号来访需同时满足：居民至少23人、城市级别偏僻小镇以上"
+			},
+			"stats": {
+				"petitioner": "居民61号",
+				"cost": "文化 13",
+				"time": 1,
+				"weight": 5,
+				"finish": "发现居民61号，想要迁入；居民61号的满意度变为满格；获得空气净化器×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 58 行（编号 1037）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 Citizen.txt 第 61 行（编号 60）；A57 v1.5.0 · Citizen.txt #60、Mission.txt #1037"
+		},
+		{
+			"id": "request-1038",
+			"names": {
+				"zh-Hans": "来访援助（1038号）",
+				"zh-Hant": "協助來訪（No. 1038）"
+			},
+			"category": "招纳居民",
+			"unlock": {
+				"zh-Hans": "居民62号来访需同时满足：居民至少25人、城市级别小镇以上、居民61号住在城镇里"
+			},
+			"stats": {
+				"petitioner": "居民62号",
+				"cost": "900G",
+				"time": 1,
+				"weight": 5,
+				"finish": "发现居民62号，想要迁入；居民62号的满意度变为满格；获得空气净化器×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 59 行（编号 1038）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 Citizen.txt 第 62 行（编号 61）；A57 v1.5.0 · Citizen.txt #61、Mission.txt #1038"
+		},
+		{
+			"id": "request-1039",
+			"names": {
+				"zh-Hans": "来访援助（1039号）",
+				"zh-Hant": "協助來訪（No. 1039）"
+			},
+			"category": "招纳居民",
+			"unlock": {
+				"zh-Hans": "居民63号来访需同时满足：居民至少27人、城市级别小镇以上"
+			},
+			"stats": {
+				"petitioner": "居民63号",
+				"cost": "娱乐 95",
+				"time": 1,
+				"weight": 5,
+				"finish": "发现居民63号，想要迁入；居民63号的满意度变为满格；获得空气净化器×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 60 行（编号 1039）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 Citizen.txt 第 63 行（编号 62）；A57 v1.5.0 · Citizen.txt #62、Mission.txt #1039"
+		},
+		{
+			"id": "request-1040",
+			"names": {
+				"zh-Hans": "来访援助（1040号）",
+				"zh-Hant": "協助來訪（No. 1040）"
+			},
+			"category": "招纳居民",
+			"unlock": {
+				"zh-Hans": "居民64号来访需同时满足：居民至少29人、城市级别地方城市以上、居民63号住在城镇里"
+			},
+			"stats": {
+				"petitioner": "居民64号",
+				"cost": "文化 16",
+				"time": 1,
+				"weight": 5,
+				"finish": "发现居民64号，想要迁入；居民64号的满意度变为满格；获得空气净化器×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 61 行（编号 1040）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 Citizen.txt 第 64 行（编号 63）；A57 v1.5.0 · Citizen.txt #63、Mission.txt #1040"
+		},
+		{
+			"id": "request-1041",
+			"names": {
+				"zh-Hans": "来访援助（1041号）",
+				"zh-Hant": "協助來訪（No. 1041）"
+			},
+			"category": "招纳居民",
+			"unlock": {
+				"zh-Hans": "居民65号来访需同时满足：居民至少31人、城市级别地方城市以上"
+			},
+			"stats": {
+				"petitioner": "居民65号",
+				"cost": "1,300G",
+				"time": 1,
+				"weight": 5,
+				"finish": "发现居民65号，想要迁入；居民65号的满意度变为满格；获得空气净化器×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 62 行（编号 1041）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 Citizen.txt 第 65 行（编号 64）；A57 v1.5.0 · Citizen.txt #64、Mission.txt #1041"
+		},
+		{
+			"id": "request-1042",
+			"names": {
+				"zh-Hans": "来访援助（1042号）",
+				"zh-Hant": "協助來訪（No. 1042）"
+			},
+			"category": "招纳居民",
+			"unlock": {
+				"zh-Hans": "居民66号来访需同时满足：居民至少33人、城市级别都市以上、居民65号住在城镇里"
+			},
+			"stats": {
+				"petitioner": "居民66号",
+				"cost": "娱乐 130",
+				"time": 1,
+				"weight": 5,
+				"finish": "发现居民66号，想要迁入；居民66号的满意度变为满格；获得空气净化器×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 63 行（编号 1042）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 Citizen.txt 第 66 行（编号 65）；A57 v1.5.0 · Citizen.txt #65、Mission.txt #1042"
+		},
+		{
+			"id": "request-1043",
+			"names": {
+				"zh-Hans": "来访援助（1043号）",
+				"zh-Hant": "協助來訪（No. 1043）"
+			},
+			"category": "招纳居民",
+			"unlock": {
+				"zh-Hans": "居民67号来访需同时满足：居民至少35人、城市级别都市以上"
+			},
+			"stats": {
+				"petitioner": "居民67号",
+				"cost": "文化 19",
+				"time": 1,
+				"weight": 5,
+				"finish": "发现居民67号，想要迁入；居民67号的满意度变为满格；获得空气净化器×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 64 行（编号 1043）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 Citizen.txt 第 67 行（编号 66）；A57 v1.5.0 · Citizen.txt #66、Mission.txt #1043"
+		},
+		{
+			"id": "request-1044",
+			"names": {
+				"zh-Hans": "来访援助（1044号）",
+				"zh-Hant": "協助來訪（No. 1044）"
+			},
+			"category": "招纳居民",
+			"unlock": {
+				"zh-Hans": "居民68号来访需同时满足：居民至少37人、城市级别大都市以上、居民67号住在城镇里"
+			},
+			"stats": {
+				"petitioner": "居民68号",
+				"cost": "1,750G",
+				"time": 1,
+				"weight": 5,
+				"finish": "发现居民68号，想要迁入；居民68号的满意度变为满格；获得空气净化器×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 65 行（编号 1044）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 Citizen.txt 第 68 行（编号 67）；A57 v1.5.0 · Citizen.txt #67、Mission.txt #1044"
+		},
+		{
+			"id": "request-1045",
+			"names": {
+				"zh-Hans": "来访援助（1045号）",
+				"zh-Hant": "協助來訪（No. 1045）"
+			},
+			"category": "招纳居民",
+			"unlock": {
+				"zh-Hans": "居民69号来访需同时满足：居民至少39人、城市级别大都市以上"
+			},
+			"stats": {
+				"petitioner": "居民69号",
+				"cost": "娱乐 180",
+				"time": 1,
+				"weight": 5,
+				"finish": "发现居民69号，想要迁入；居民69号的满意度变为满格；获得空气净化器×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 66 行（编号 1045）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 Citizen.txt 第 69 行（编号 68）；A57 v1.5.0 · Citizen.txt #68、Mission.txt #1045"
+		},
+		{
+			"id": "request-1046",
+			"names": {
+				"zh-Hans": "来访援助（1046号）",
+				"zh-Hant": "協助來訪（No. 1046）"
+			},
+			"category": "招纳居民",
+			"unlock": {
+				"zh-Hans": "居民70号来访需同时满足：居民至少41人、城市级别巨型都市以上、居民69号住在城镇里"
+			},
+			"stats": {
+				"petitioner": "居民70号",
+				"cost": "文化 22",
+				"time": 1,
+				"weight": 5,
+				"finish": "发现居民70号，想要迁入；居民70号的满意度变为满格；获得空气净化器×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 67 行（编号 1046）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 Citizen.txt 第 70 行（编号 69）；A57 v1.5.0 · Citizen.txt #69、Mission.txt #1046"
+		},
+		{
+			"id": "request-1047",
+			"names": {
+				"zh-Hans": "来访援助（1047号）",
+				"zh-Hant": "協助來訪（No. 1047）"
+			},
+			"category": "招纳居民",
+			"unlock": {
+				"zh-Hans": "居民71号来访需同时满足：居民至少43人、城市级别巨型都市以上"
+			},
+			"stats": {
+				"petitioner": "居民71号",
+				"cost": "2,250G",
+				"time": 1,
+				"weight": 5,
+				"finish": "发现居民71号，想要迁入；居民71号的满意度变为满格；获得空气净化器×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 68 行（编号 1047）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 Citizen.txt 第 71 行（编号 70）；A57 v1.5.0 · Citizen.txt #70、Mission.txt #1047"
+		},
+		{
+			"id": "request-1048",
+			"names": {
+				"zh-Hans": "来访援助（1048号）",
+				"zh-Hant": "協助來訪（No. 1048）"
+			},
+			"category": "招纳居民",
+			"unlock": {
+				"zh-Hans": "居民72号来访需同时满足：居民至少45人、城市级别超大城市以上、居民71号住在城镇里"
+			},
+			"stats": {
+				"petitioner": "居民72号",
+				"cost": "娱乐 235",
+				"time": 1,
+				"weight": 5,
+				"finish": "发现居民72号，想要迁入；居民72号的满意度变为满格；获得空气净化器×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 69 行（编号 1048）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 Citizen.txt 第 72 行（编号 71）；A57 v1.5.0 · Citizen.txt #71、Mission.txt #1048"
+		},
+		{
+			"id": "request-1049",
+			"names": {
+				"zh-Hans": "来访援助（1049号）",
+				"zh-Hant": "協助來訪（No. 1049）"
+			},
+			"category": "招纳居民",
+			"unlock": {
+				"zh-Hans": "居民73号来访需同时满足：居民至少47人、城市级别超大城市以上"
+			},
+			"stats": {
+				"petitioner": "居民73号",
+				"cost": "文化 25",
+				"time": 1,
+				"weight": 5,
+				"finish": "发现居民73号，想要迁入；居民73号的满意度变为满格；获得空气净化器×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 70 行（编号 1049）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 Citizen.txt 第 73 行（编号 72）；A57 v1.5.0 · Citizen.txt #72、Mission.txt #1049"
+		},
+		{
+			"id": "request-1050",
+			"names": {
+				"zh-Hans": "邀请开罗君",
+				"zh-Hant": "招待Kairobot"
+			},
+			"category": "招纳居民",
+			"unlock": {
+				"zh-Hans": "开罗君来访需同时满足：城市级别超大城市以上、持有演出场馆股票的比例至少为25%、第3周、事件285（恰好获得26个高级称号）之后"
+			},
+			"stats": {
+				"petitioner": "开罗 君",
+				"cost": "文化 195",
+				"time": 1,
+				"cooldown": 12,
+				"during": "邀请开罗 君"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 71 行（编号 1050）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 Citizen.txt 第 102 行（编号 101）、Owner.txt 第 13 行（编号 12）、Event.txt 第 212 行（编号 285）；A57 v1.5.0 · Citizen.txt #101、Mission.txt #1050、Owner.txt #12、Event.txt #285"
+		},
+		{
+			"id": "request-1051",
+			"names": {
+				"zh-Hans": "邀请歪罗君",
+				"zh-Hant": "招待歪羅君"
+			},
+			"category": "招纳居民",
+			"unlock": {
+				"zh-Hans": "歪罗君来访需同时满足：城市级别超大城市以上、持有桌游馆股票的比例至少为25%、第3周、事件285（恰好获得26个高级称号）之后"
+			},
+			"stats": {
+				"petitioner": "歪罗 君",
+				"cost": "文化 195",
+				"time": 1,
+				"cooldown": 12,
+				"during": "邀请歪罗 君"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 72 行（编号 1051）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 Citizen.txt 第 103 行（编号 102）、Owner.txt 第 11 行（编号 10）、Event.txt 第 212 行（编号 285）；A57 v1.5.0 · Citizen.txt #102、Mission.txt #1051、Owner.txt #10、Event.txt #285"
+		},
+		{
+			"id": "request-1052",
+			"names": {
+				"zh-Hans": "邀请开罗姬",
+				"zh-Hant": "招待開羅姬"
+			},
+			"category": "招纳居民",
+			"unlock": {
+				"zh-Hans": "开罗姬来访需同时满足：持有游乐园股票的比例至少为25%、第3周、事件286（恰好获得26个超高级称号）之后"
+			},
+			"stats": {
+				"petitioner": "软子 姬",
+				"cost": "文化 195",
+				"time": 1,
+				"cooldown": 12,
+				"during": "邀请软子 姬"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 73 行（编号 1052）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 Citizen.txt 第 104 行（编号 103）、Owner.txt 第 14 行（编号 13）、Event.txt 第 213 行（编号 286）；A57 v1.5.0 · Citizen.txt #103、Mission.txt #1052、Owner.txt #13、Event.txt #286"
+		},
+		{
+			"id": "request-1053",
+			"names": {
+				"zh-Hans": "邀请宇佐美耳助",
+				"zh-Hant": "招待宇佐美咪咪助"
+			},
+			"category": "招纳居民",
+			"unlock": {
+				"zh-Hans": "兔尔朵来访需同时满足：持有摩托车行股票的比例至少为25%、第3周"
+			},
+			"stats": {
+				"petitioner": "兔 尔朵",
+				"cost": "文化 125",
+				"time": 1,
+				"cooldown": 12,
+				"during": "邀请兔 尔朵"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 74 行（编号 1053）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 Citizen.txt 第 105 行（编号 104）、Owner.txt 第 8 行（编号 7）；A57 v1.5.0 · Citizen.txt #104、Mission.txt #1053、Owner.txt #7"
+		},
+		{
+			"id": "request-1054",
+			"names": {
+				"zh-Hans": "邀请森野熊",
+				"zh-Hant": "招待森野熊科斯"
+			},
+			"category": "招纳居民",
+			"unlock": {
+				"zh-Hans": "森野野熊来访需同时满足：持有汽车经销店股票的比例至少为25%、第3周"
+			},
+			"stats": {
+				"petitioner": "森野 野熊",
+				"cost": "文化 125",
+				"time": 1,
+				"cooldown": 12,
+				"during": "邀请森野 野熊"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 75 行（编号 1054）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 Citizen.txt 第 106 行（编号 105）、Owner.txt 第 9 行（编号 8）；A57 v1.5.0 · Citizen.txt #105、Mission.txt #1054、Owner.txt #8"
+		},
+		{
+			"id": "request-1055",
+			"names": {
+				"zh-Hans": "邀请极猩猩",
+				"zh-Hant": "招待G猩猩"
+			},
+			"category": "招纳居民",
+			"unlock": {
+				"zh-Hans": "星猩G来访需同时满足：持有电视台股票的比例至少为25%、第3周"
+			},
+			"stats": {
+				"petitioner": "星猩 G",
+				"cost": "文化 125",
+				"time": 1,
+				"cooldown": 12,
+				"during": "邀请星猩 G"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 76 行（编号 1055）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 Citizen.txt 第 107 行（编号 106）、Owner.txt 第 10 行（编号 9）；A57 v1.5.0 · Citizen.txt #106、Mission.txt #1055、Owner.txt #9"
+		},
+		{
+			"id": "request-1056",
+			"names": {
+				"zh-Hans": "邀请阿布法拉国王",
+				"zh-Hant": "招待阿布法拉國王"
+			},
+			"category": "招纳居民",
+			"unlock": {
+				"zh-Hans": "阿布法拉国王来访需同时满足：持有足球场股票的比例至少为25%、第3周"
+			},
+			"stats": {
+				"petitioner": "阿布法拉 国王",
+				"cost": "文化 75",
+				"time": 1,
+				"cooldown": 12,
+				"during": "邀请阿布法拉 国王"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 77 行（编号 1056）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 Citizen.txt 第 108 行（编号 107）、Owner.txt 第 15 行（编号 14）；A57 v1.5.0 · Citizen.txt #107、Mission.txt #1056、Owner.txt #14"
+		},
+		{
+			"id": "request-1057",
+			"names": {
+				"zh-Hans": "邀请开罗会长",
+				"zh-Hant": "招待開羅會長"
+			},
+			"category": "招纳居民",
+			"unlock": {
+				"zh-Hans": "开罗会长来访需同时满足：持有高级酒店股票的比例至少为25%、第3周"
+			},
+			"stats": {
+				"petitioner": "开罗 会长",
+				"cost": "文化 75",
+				"time": 1,
+				"cooldown": 12,
+				"during": "邀请开罗 会长"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 78 行（编号 1057）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 Citizen.txt 第 109 行（编号 108）、Owner.txt 第 12 行（编号 11）；A57 v1.5.0 · Citizen.txt #108、Mission.txt #1057、Owner.txt #11"
+		},
+		{
+			"id": "request-1058",
+			"names": {
+				"zh-Hans": "邀请年糕嘭博士",
+				"zh-Hant": "招待年糕嘭博士"
+			},
+			"category": "招纳居民",
+			"unlock": {
+				"zh-Hans": "年糕嘭博士来访需同时满足：持有超市股票的比例至少为25%、第3周"
+			},
+			"stats": {
+				"petitioner": "年糕嘭 博士",
+				"cost": "文化 40",
+				"time": 1,
+				"cooldown": 12,
+				"during": "邀请年糕嘭 博士"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 79 行（编号 1058）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 Citizen.txt 第 110 行（编号 109）、Owner.txt 第 7 行（编号 6）；A57 v1.5.0 · Citizen.txt #109、Mission.txt #1058、Owner.txt #6"
+		},
+		{
+			"id": "request-1059",
+			"names": {
+				"zh-Hans": "邀请阿南太郎",
+				"zh-Hant": "招待阿南太郎"
+			},
+			"category": "招纳居民",
+			"unlock": {
+				"zh-Hans": "南瓜来访需同时满足：持有游戏商店股票的比例至少为25%、第3周"
+			},
+			"stats": {
+				"petitioner": "南 瓜",
+				"cost": "文化 40",
+				"time": 1,
+				"cooldown": 12,
+				"during": "邀请南 瓜"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 80 行（编号 1059）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 Citizen.txt 第 111 行（编号 110）、Owner.txt 第 6 行（编号 5）；A57 v1.5.0 · Citizen.txt #110、Mission.txt #1059、Owner.txt #5"
+		},
+		{
+			"id": "request-1060",
+			"names": {
+				"zh-Hans": "邀请四谷斯泰尔斯",
+				"zh-Hant": "招待四谷史特亞斯"
+			},
+			"category": "招纳居民",
+			"unlock": {
+				"zh-Hans": "漕运河来访需同时满足：持有家居卖场股票的比例至少为25%、第3周"
+			},
+			"stats": {
+				"petitioner": "漕 运河",
+				"cost": "文化 75",
+				"time": 1,
+				"cooldown": 12,
+				"during": "邀请漕 运河"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 81 行（编号 1060）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 Citizen.txt 第 112 行（编号 111）、Owner.txt 第 5 行（编号 4）；A57 v1.5.0 · Citizen.txt #111、Mission.txt #1060、Owner.txt #4"
+		},
+		{
+			"id": "request-1061",
+			"names": {
+				"zh-Hans": "邀请黑目川羊",
+				"zh-Hant": "招待黑牧陽"
+			},
+			"category": "招纳居民",
+			"unlock": {
+				"zh-Hans": "栾光来访需同时满足：持有便利店股票的比例至少为25%、第3周"
+			},
+			"stats": {
+				"petitioner": "栾 光",
+				"cost": "文化 40",
+				"time": 1,
+				"cooldown": 12,
+				"during": "邀请栾 光"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 82 行（编号 1061）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 Citizen.txt 第 113 行（编号 112）、Owner.txt 第 4 行（编号 3）；A57 v1.5.0 · Citizen.txt #112、Mission.txt #1061、Owner.txt #3"
+		},
+		{
+			"id": "request-1062",
+			"names": {
+				"zh-Hans": "邀请火腿野火腿姬",
+				"zh-Hant": "招待肉野火腿姬"
+			},
+			"category": "招纳居民",
+			"unlock": {
+				"zh-Hans": "花阪福来访需同时满足：持有汉堡店股票的比例至少为25%、第3周"
+			},
+			"stats": {
+				"petitioner": "花 阪福",
+				"cost": "文化 40",
+				"time": 1,
+				"cooldown": 12,
+				"during": "邀请花 阪福"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 83 行（编号 1062）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 Citizen.txt 第 114 行（编号 113）、Owner.txt 第 3 行（编号 2）；A57 v1.5.0 · Citizen.txt #113、Mission.txt #1062、Owner.txt #2"
+		},
+		{
+			"id": "request-1063",
+			"names": {
+				"zh-Hans": "邀请圣诞子",
+				"zh-Hant": "招待聖誕克拉子"
+			},
+			"category": "招纳居民",
+			"unlock": {
+				"zh-Hans": "沈奥山来访需同时满足：持有面包店股票的比例至少为25%、第3周"
+			},
+			"stats": {
+				"petitioner": "沈 奥山",
+				"cost": "文化 40",
+				"time": 1,
+				"cooldown": 12,
+				"during": "邀请沈 奥山"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 84 行（编号 1063）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 Citizen.txt 第 115 行（编号 114）、Owner.txt 第 2 行（编号 1）；A57 v1.5.0 · Citizen.txt #114、Mission.txt #1063、Owner.txt #1"
+		},
+		{
+			"id": "request-1064",
+			"names": {
+				"zh-Hans": "邀请毛鲁山",
+				"zh-Hant": "招待乳山有夠殺"
+			},
+			"category": "招纳居民",
+			"unlock": {
+				"zh-Hans": "佳山来访需同时满足：持有服饰店股票的比例至少为25%、第3周"
+			},
+			"stats": {
+				"petitioner": "佳 山",
+				"cost": "文化 40",
+				"time": 1,
+				"cooldown": 12,
+				"during": "邀请佳 山"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 85 行（编号 1064）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 Citizen.txt 第 116 行（编号 115）、Owner.txt 第 1 行（编号 0）；A57 v1.5.0 · Citizen.txt #115、Mission.txt #1064、Owner.txt #0"
+		},
+		{
+			"id": "request-2000",
+			"names": {
+				"zh-Hans": "开发农田",
+				"zh-Hant": "開發田地"
+			},
+			"category": "寻找新的设施",
+			"unlock": {
+				"zh-Hans": "立即出现"
+			},
+			"stats": {
+				"petitioner": "市政厅职员",
+				"cost": "20G",
+				"time": 3,
+				"facility": "农田",
+				"initial": "是",
+				"finish": "获得农田×1；获得风水书卷×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 86 行（编号 2000）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 ChipModel.txt 第 72 行（编号 4003）"
+		},
+		{
+			"id": "request-2001",
+			"names": {
+				"zh-Hans": "开发植树园",
+				"zh-Hant": "開發植樹場"
+			},
+			"category": "寻找新的设施",
+			"unlock": {
+				"zh-Hans": "当农田的建造数：1以上时出现"
+			},
+			"stats": {
+				"petitioner": "市政厅职员",
+				"cost": "40G",
+				"time": 3,
+				"facility": "植树园",
+				"finish": "获得植树园×1；获得高人气的象征×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 87 行（编号 2001）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 ChipModel.txt 第 73 行（编号 4004）"
+		},
+		{
+			"id": "request-2002",
+			"names": {
+				"zh-Hans": "开发婚礼会场",
+				"zh-Hant": "開發婚禮場地"
+			},
+			"category": "寻找新的设施",
+			"unlock": {
+				"zh-Hans": "当求婚成功次数：1以上时出现"
+			},
+			"stats": {
+				"petitioner": "市政厅职员",
+				"cost": "40G",
+				"time": 3,
+				"facility": "婚礼会场",
+				"finish": "获得婚礼会场×1；获得高人气的象征×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 88 行（编号 2002）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 ChipModel.txt 第 158 行（编号 5004）"
+		},
+		{
+			"id": "request-2003",
+			"names": {
+				"zh-Hans": "开发诊所",
+				"zh-Hant": "開發診所"
+			},
+			"category": "寻找新的设施",
+			"unlock": {
+				"zh-Hans": "当生病的居民：1以上时出现"
+			},
+			"stats": {
+				"petitioner": "市政厅职员",
+				"cost": "20G",
+				"time": 3,
+				"facility": "诊所",
+				"finish": "获得诊所×1；获得高人气的象征×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 89 行（编号 2003）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 ChipModel.txt 第 79 行（编号 4010）"
+		},
+		{
+			"id": "request-2004",
+			"names": {
+				"zh-Hans": "开发宠物商店",
+				"zh-Hant": "開發寵物店"
+			},
+			"category": "寻找新的设施",
+			"unlock": {
+				"zh-Hans": "立即出现"
+			},
+			"stats": {
+				"petitioner": "市政厅职员",
+				"cost": "70G",
+				"time": 3,
+				"facility": "宠物商店",
+				"initial": "是",
+				"finish": "获得宠物商店×1；获得收费增长之源×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 90 行（编号 2004）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 ChipModel.txt 第 124 行（编号 4055）"
+		},
+		{
+			"id": "request-2005",
+			"names": {
+				"zh-Hans": "开发温泉",
+				"zh-Hant": "開發溫泉"
+			},
+			"category": "寻找新的设施",
+			"unlock": {
+				"zh-Hans": "当城市级别村庄以上、周：恰好6时出现"
+			},
+			"stats": {
+				"petitioner": "市政厅职员",
+				"cost": "720G",
+				"time": 3,
+				"facility": "温泉",
+				"finish": "获得温泉×1；获得风水书卷×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 91 行（编号 2005）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 ChipModel.txt 第 173 行（编号 6001）"
+		},
+		{
+			"id": "request-2006",
+			"names": {
+				"zh-Hans": "开发水族馆",
+				"zh-Hant": "開發水族館"
+			},
+			"category": "寻找新的设施",
+			"unlock": {
+				"zh-Hans": "当城市级别偏僻小镇以上、周：恰好6时出现"
+			},
+			"stats": {
+				"petitioner": "市政厅职员",
+				"cost": "980G",
+				"time": 3,
+				"facility": "水族馆",
+				"finish": "获得水族馆×1；获得高人气的象征×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 92 行（编号 2006）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 ChipModel.txt 第 176 行（编号 6004）"
+		},
+		{
+			"id": "request-2007",
+			"names": {
+				"zh-Hans": "开发滑雪场",
+				"zh-Hant": "開發滑雪場"
+			},
+			"category": "寻找新的设施",
+			"unlock": {
+				"zh-Hans": "当城市级别小镇以上、周：恰好6时出现"
+			},
+			"stats": {
+				"petitioner": "市政厅职员",
+				"cost": "1,180G",
+				"time": 3,
+				"facility": "滑雪场",
+				"finish": "获得滑雪场×1；获得高人气的象征×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 93 行（编号 2007）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 ChipModel.txt 第 177 行（编号 6005）"
+		},
+		{
+			"id": "request-2008",
+			"names": {
+				"zh-Hans": "开发棒球场",
+				"zh-Hant": "開發棒球場"
+			},
+			"category": "寻找新的设施",
+			"unlock": {
+				"zh-Hans": "当城市级别地方城市以上、周：恰好6时出现"
+			},
+			"stats": {
+				"petitioner": "市政厅职员",
+				"cost": "2,120G",
+				"time": 3,
+				"facility": "棒球场",
+				"finish": "获得棒球场×1；获得收费增长之源×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 94 行（编号 2008）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 ChipModel.txt 第 179 行（编号 6007）"
+		},
+		{
+			"id": "request-2009",
+			"names": {
+				"zh-Hans": "开发赛马场",
+				"zh-Hant": "開發賽馬場"
+			},
+			"category": "寻找新的设施",
+			"unlock": {
+				"zh-Hans": "当城市级别都市以上、周：恰好6时出现"
+			},
+			"stats": {
+				"petitioner": "市政厅职员",
+				"cost": "3,120G",
+				"time": 3,
+				"facility": "赛马场",
+				"finish": "获得赛马场×1；获得风水书卷×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 95 行（编号 2009）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 ChipModel.txt 第 181 行（编号 6009）"
+		},
+		{
+			"id": "request-2010",
+			"names": {
+				"zh-Hans": "开发高尔夫球场",
+				"zh-Hant": "開發高爾夫球場"
+			},
+			"category": "寻找新的设施",
+			"unlock": {
+				"zh-Hans": "当城市级别大都市以上、周：恰好6时出现"
+			},
+			"stats": {
+				"petitioner": "市政厅职员",
+				"cost": "3,120G",
+				"time": 3,
+				"facility": "高尔夫球场",
+				"finish": "获得高尔夫球场×1；获得高人气的象征×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 96 行（编号 2010）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 ChipModel.txt 第 183 行（编号 6011）"
+		},
+		{
+			"id": "request-2011",
+			"names": {
+				"zh-Hans": "开发巴士隧道",
+				"zh-Hant": "開發巴士隧道"
+			},
+			"category": "寻找新的设施",
+			"unlock": {
+				"zh-Hans": "当城市级别村庄以上、周：恰好6时出现"
+			},
+			"stats": {
+				"petitioner": "市政厅职员",
+				"cost": "4,120G",
+				"time": 3,
+				"facility": "巴士隧道",
+				"finish": "获得巴士隧道×1；获得收费增长之源×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 97 行（编号 2011）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 ChipModel.txt 第 278 行（编号 10003）"
+		},
+		{
+			"id": "request-2012",
+			"names": {
+				"zh-Hans": "开发直升机停机坪",
+				"zh-Hant": "開發直升機場"
+			},
+			"otherNames": [
+				{
+					"name": "开发直升机",
+					"note": "原译名"
+				}
+			],
+			"category": "寻找新的设施",
+			"unlock": {
+				"zh-Hans": "当城市级别小镇以上、周：恰好6时出现"
+			},
+			"stats": {
+				"petitioner": "市政厅职员",
+				"cost": "5,180G",
+				"time": 3,
+				"facility": "直升机",
+				"finish": "获得直升机×1；获得风水书卷×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 98 行（编号 2012）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 ChipModel.txt 第 279 行（编号 10004）"
+		},
+		{
+			"id": "request-2013",
+			"names": {
+				"zh-Hans": "开发新道路",
+				"zh-Hant": "新道路的開發",
+				"ja": "新しい道路の開発",
+				"en": "New Road Development"
+			},
+			"category": "寻找新的设施",
+			"unlock": {
+				"zh-Hans": "当城市级别村落以上、周：恰好5时出现"
+			},
+			"stats": {
+				"petitioner": "市政厅职员",
+				"cost": "餐饮 10",
+				"time": 3,
+				"weight": 10,
+				"finish": "获得柏油路×1；获得人行道×1；获得沙地×1；获得风水书卷×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 99 行（编号 2013）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 ChipModel.txt 第 8 行（编号 7）、ChipModel.txt 第 9 行（编号 8）、ChipModel.txt 第 11 行（编号 10）"
+		},
+		{
+			"id": "request-2014",
+			"names": {
+				"zh-Hans": "开发新道路（2014号）",
+				"zh-Hant": "新道路的開發（No. 2014）"
+			},
+			"category": "寻找新的设施",
+			"unlock": {
+				"zh-Hans": "当城市级别村庄以上、周：恰好5时出现"
+			},
+			"stats": {
+				"petitioner": "市政厅职员",
+				"cost": "服务 15",
+				"time": 3,
+				"weight": 10,
+				"finish": "获得混凝土人行道×1；获得沙滩道路×1；获得木纹道路×1；获得风水书卷×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 100 行（编号 2014）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 ChipModel.txt 第 12 行（编号 11）、ChipModel.txt 第 13 行（编号 12）、ChipModel.txt 第 14 行（编号 13）"
+		},
+		{
+			"id": "request-2015",
+			"names": {
+				"zh-Hans": "开发新道路（2015号）",
+				"zh-Hant": "新道路的開發（No. 2015）"
+			},
+			"category": "寻找新的设施",
+			"unlock": {
+				"zh-Hans": "当城市级别都市以上、周：恰好5时出现"
+			},
+			"stats": {
+				"petitioner": "市政厅职员",
+				"cost": "娱乐 25",
+				"time": 3,
+				"weight": 10,
+				"finish": "获得红色人行道×1；获得彩色人行道×1；获得风水书卷×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 101 行（编号 2015）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 ChipModel.txt 第 15 行（编号 14）、ChipModel.txt 第 16 行（编号 15）"
+		},
+		{
+			"id": "request-2016",
+			"names": {
+				"zh-Hans": "开发新道路（2016号）",
+				"zh-Hant": "新道路的開發（No. 2016）"
+			},
+			"category": "寻找新的设施",
+			"unlock": {
+				"zh-Hans": "当城市级别偏僻小镇以上、周：恰好5时出现"
+			},
+			"stats": {
+				"petitioner": "市政厅职员",
+				"cost": "餐饮 50",
+				"time": 3,
+				"weight": 10,
+				"finish": "获得方格人行道×1；获得石子路×1；获得风水书卷×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 102 行（编号 2016）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 ChipModel.txt 第 17 行（编号 16）、ChipModel.txt 第 18 行（编号 17）"
+		},
+		{
+			"id": "request-2017",
+			"names": {
+				"zh-Hans": "开发新道路（2017号）",
+				"zh-Hant": "新道路的開發（No. 2017）"
+			},
+			"category": "寻找新的设施",
+			"unlock": {
+				"zh-Hans": "当城市级别地方城市以上、周：恰好5时出现"
+			},
+			"stats": {
+				"petitioner": "市政厅职员",
+				"cost": "服务 60",
+				"time": 3,
+				"weight": 10,
+				"finish": "获得冰面×1；获得砖块人行道×1；获得风水书卷×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 103 行（编号 2017）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 ChipModel.txt 第 19 行（编号 18）、ChipModel.txt 第 20 行（编号 19）"
+		},
+		{
+			"id": "request-2018",
+			"names": {
+				"zh-Hans": "开发新道路（2018号）",
+				"zh-Hant": "新道路的開發（No. 2018）"
+			},
+			"category": "寻找新的设施",
+			"unlock": {
+				"zh-Hans": "当城市级别小镇以上、周：恰好5时出现"
+			},
+			"stats": {
+				"petitioner": "市政厅职员",
+				"cost": "娱乐 20",
+				"time": 3,
+				"weight": 10,
+				"finish": "获得粗糙的地面×1；获得大理石×1；获得风水书卷×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 104 行（编号 2018）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 ChipModel.txt 第 21 行（编号 20）、ChipModel.txt 第 22 行（编号 21）"
+		},
+		{
+			"id": "request-2019",
+			"names": {
+				"zh-Hans": "开发市政厅",
+				"zh-Hant": "開發辦公處"
+			},
+			"category": "寻找新的设施",
+			"unlock": {
+				"zh-Hans": "当城市级别村落以上、市政厅的建造数：1以上、任务“城市扩张”已完成、周：恰好6时出现"
+			},
+			"stats": {
+				"petitioner": "市政厅职员",
+				"cost": "1,000G",
+				"time": 3,
+				"weight": 1000,
+				"facility": "市政厅",
+				"finish": "获得市政厅×1；获得高人气的象征×1",
+				"chain": "「城市扩张」（250G）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 105 行（编号 2019）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 Mission.txt 第 13 行（编号 550）、ChipModel.txt 第 154 行（编号 5000）；A57 v1.5.0 · Mission.txt #550、#2019"
+		},
+		{
+			"id": "request-2020",
+			"names": {
+				"zh-Hans": "开发市政厅（2020号）",
+				"zh-Hant": "開發辦公處（No. 2020）"
+			},
+			"category": "寻找新的设施",
+			"unlock": {
+				"zh-Hans": "当城市级别村庄以上、市政厅的建造数：2以上、任务“城市扩张（552号）”已完成、周：恰好6时出现"
+			},
+			"stats": {
+				"petitioner": "市政厅职员",
+				"cost": "3,000G",
+				"time": 3,
+				"weight": 1000,
+				"facility": "市政厅",
+				"finish": "获得市政厅×1；获得高人气的象征×1",
+				"chain": "「城市扩张」（250G） → 「城市扩张（551号）」（400G） → 「城市扩张（552号）」（750G）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 106 行（编号 2020）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 Mission.txt 第 13 行（编号 550）、Mission.txt 第 14 行（编号 551）、Mission.txt 第 15 行（编号 552）、ChipModel.txt 第 154 行（编号 5000）；A57 v1.5.0 · Mission.txt #550、#551、#552、#2020"
+		},
+		{
+			"id": "request-2021",
+			"names": {
+				"zh-Hans": "开发市政厅（2021号）",
+				"zh-Hant": "開發辦公處（No. 2021）"
+			},
+			"category": "寻找新的设施",
+			"unlock": {
+				"zh-Hans": "当城市级别偏僻小镇以上、市政厅的建造数：3以上、任务“城市扩张（554号）”已完成、周：恰好6时出现"
+			},
+			"stats": {
+				"petitioner": "市政厅职员",
+				"cost": "5,000G",
+				"time": 3,
+				"weight": 1000,
+				"facility": "市政厅",
+				"finish": "获得市政厅×1；获得高人气的象征×1",
+				"chain": "「城市扩张」（250G） → 「城市扩张（551号）」（400G） → 「城市扩张（552号）」（750G） → 「城市扩张（553号）」（1,000G） → 「城市扩张（554号）」（1,500G）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 107 行（编号 2021）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 Mission.txt 第 13 行（编号 550）、Mission.txt 第 14 行（编号 551）、Mission.txt 第 15 行（编号 552）、Mission.txt 第 16 行（编号 553）、Mission.txt 第 17 行（编号 554）、ChipModel.txt 第 154 行（编号 5000）；A57 v1.5.0 · Mission.txt #550、#551、#552、#553、#554、#2021"
+		},
+		{
+			"id": "request-2022",
+			"names": {
+				"zh-Hans": "开发市政厅（2022号）",
+				"zh-Hant": "開發辦公處（No. 2022）"
+			},
+			"category": "寻找新的设施",
+			"unlock": {
+				"zh-Hans": "当城市级别小镇以上、市政厅的建造数：4以上、任务“城市扩张（556号）”已完成、周：恰好6时出现"
+			},
+			"stats": {
+				"petitioner": "市政厅职员",
+				"cost": "10,000G",
+				"time": 3,
+				"weight": 1000,
+				"facility": "市政厅",
+				"finish": "获得市政厅×1；获得高人气的象征×1",
+				"chain": "「城市扩张」（250G） → 「城市扩张（551号）」（400G） → 「城市扩张（552号）」（750G） → 「城市扩张（553号）」（1,000G） → 「城市扩张（554号）」（1,500G） → 「城市扩张（555号）」（3,000G） → 「城市扩张（556号）」（5,000G）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 108 行（编号 2022）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 Mission.txt 第 13 行（编号 550）、Mission.txt 第 14 行（编号 551）、Mission.txt 第 15 行（编号 552）、Mission.txt 第 16 行（编号 553）、Mission.txt 第 17 行（编号 554）、Mission.txt 第 18 行（编号 555）、Mission.txt 第 19 行（编号 556）、ChipModel.txt 第 154 行（编号 5000）；A57 v1.5.0 · Mission.txt #550、#551、#552、#553、#554、#555、#556、#2022"
+		},
+		{
+			"id": "request-2023",
+			"names": {
+				"zh-Hans": "开发港口",
+				"zh-Hant": "開發港口"
+			},
+			"category": "寻找新的设施",
+			"unlock": {
+				"zh-Hans": "当城市级别小镇以上、地图上的港口：1以上、周：恰好4时出现"
+			},
+			"stats": {
+				"petitioner": "市政厅职员",
+				"cost": "娱乐 40",
+				"time": 3,
+				"weight": 1000,
+				"facility": "港口",
+				"finish": "获得港口×1；获得高人气的象征×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 109 行（编号 2023）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 ChipModel.txt 第 275 行（编号 10000）"
+		},
+		{
+			"id": "request-2024",
+			"names": {
+				"zh-Hans": "开发地铁",
+				"zh-Hant": "開發地鐵"
+			},
+			"category": "寻找新的设施",
+			"unlock": {
+				"zh-Hans": "当地铁的建造数：1以上、周：恰好4时出现"
+			},
+			"stats": {
+				"petitioner": "市政厅职员",
+				"cost": "娱乐 160",
+				"time": 3,
+				"weight": 1000,
+				"facility": "地铁",
+				"finish": "获得地铁×1；获得高人气的象征×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 110 行（编号 2024）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 ChipModel.txt 第 276 行（编号 10001）"
+		},
+		{
+			"id": "request-2025",
+			"names": {
+				"zh-Hans": "开发机场",
+				"zh-Hant": "開發機場"
+			},
+			"category": "寻找新的设施",
+			"unlock": {
+				"zh-Hans": "当机场的建造数：1以上、周：恰好4时出现"
+			},
+			"stats": {
+				"petitioner": "市政厅职员",
+				"cost": "娱乐 260",
+				"time": 3,
+				"weight": 1000,
+				"facility": "机场",
+				"finish": "获得机场×1；获得高人气的象征×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 111 行（编号 2025）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 ChipModel.txt 第 277 行（编号 10002）"
+		},
+		{
+			"id": "request-2026",
+			"names": {
+				"zh-Hans": "开发巴士隧道（2026号）",
+				"zh-Hant": "開發巴士隧道（No. 2026）"
+			},
+			"category": "寻找新的设施",
+			"unlock": {
+				"zh-Hans": "当巴士隧道的建造数：1以上、周：恰好4时出现"
+			},
+			"stats": {
+				"petitioner": "市政厅职员",
+				"cost": "娱乐 100",
+				"time": 3,
+				"weight": 1000,
+				"facility": "巴士隧道",
+				"finish": "获得巴士隧道×1；获得高人气的象征×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 112 行（编号 2026）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 ChipModel.txt 第 278 行（编号 10003）"
+		},
+		{
+			"id": "request-2027",
+			"names": {
+				"zh-Hans": "开发直升机停机坪（2027号）",
+				"zh-Hant": "開發直升機場（No. 2027）"
+			},
+			"otherNames": [
+				{
+					"name": "开发直升机（2027号）",
+					"note": "原译名"
+				}
+			],
+			"category": "寻找新的设施",
+			"unlock": {
+				"zh-Hans": "当直升机的建造数：1以上、周：恰好4时出现"
+			},
+			"stats": {
+				"petitioner": "市政厅职员",
+				"cost": "娱乐 160",
+				"time": 3,
+				"weight": 1000,
+				"facility": "直升机",
+				"finish": "获得直升机×1；获得高人气的象征×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 113 行（编号 2027）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 ChipModel.txt 第 279 行（编号 10004）"
+		},
+		{
+			"id": "request-2028",
+			"names": {
+				"zh-Hans": "开发海底隧道",
+				"zh-Hant": "開發海底隧道"
+			},
+			"category": "寻找新的设施",
+			"unlock": {
+				"zh-Hans": "当海底隧道的建造数：1以上、周：恰好4时出现"
+			},
+			"stats": {
+				"petitioner": "市政厅职员",
+				"cost": "娱乐 260",
+				"time": 3,
+				"weight": 1000,
+				"facility": "海底隧道",
+				"finish": "获得海底隧道×1；获得高人气的象征×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 114 行（编号 2028）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 ChipModel.txt 第 280 行（编号 10005）"
+		},
+		{
+			"id": "request-2029",
+			"names": {
+				"zh-Hans": "开发车站",
+				"zh-Hant": "開發車站"
+			},
+			"category": "寻找新的设施",
+			"unlock": {
+				"zh-Hans": "当车站的建造数：1以上、周：恰好4时出现"
+			},
+			"stats": {
+				"petitioner": "市政厅职员",
+				"cost": "娱乐 260",
+				"time": 3,
+				"weight": 1000,
+				"facility": "车站",
+				"finish": "获得车站×1；获得高人气的象征×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 115 行（编号 2029）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 ChipModel.txt 第 281 行（编号 10006）"
+		},
+		{
+			"id": "request-2030",
+			"names": {
+				"zh-Hans": "开发古董集市",
+				"zh-Hant": "開發骨董市場"
+			},
+			"category": "寻找新的设施",
+			"unlock": {
+				"zh-Hans": "当城市级别村落以上、居民数量：12以上、周：恰好3时出现"
+			},
+			"stats": {
+				"petitioner": "市政厅职员",
+				"cost": "150G",
+				"time": 3,
+				"weight": 5000,
+				"facility": "古董集市",
+				"finish": "获得古董集市×1；获得高人气的象征×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 116 行（编号 2030）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 ChipModel.txt 第 104 行（编号 4035）"
+		},
+		{
+			"id": "request-2031",
+			"names": {
+				"zh-Hans": "开发射击店",
+				"zh-Hant": "開發打靶店"
+			},
+			"category": "寻找新的设施",
+			"unlock": {
+				"zh-Hans": "当城市级别村庄以上、任务“开发古董集市”已完成、居民数量：18以上、周：恰好3时出现"
+			},
+			"stats": {
+				"petitioner": "市政厅职员",
+				"cost": "200G",
+				"time": 3,
+				"weight": 5000,
+				"facility": "射击店",
+				"finish": "获得射击店×1；获得高人气的象征×1",
+				"chain": "「开发古董集市」（150G）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 117 行（编号 2031）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 Mission.txt 第 116 行（编号 2030）、ChipModel.txt 第 123 行（编号 4054）；A57 v1.5.0 · Mission.txt #2030、#2031"
+		},
+		{
+			"id": "request-2032",
+			"names": {
+				"zh-Hans": "开发占卜帐篷",
+				"zh-Hant": "開發占卜帳篷"
+			},
+			"category": "寻找新的设施",
+			"unlock": {
+				"zh-Hans": "当城市级别偏僻小镇以上、居民数量：24以上、周：恰好3时出现"
+			},
+			"stats": {
+				"petitioner": "市政厅职员",
+				"cost": "250G",
+				"time": 3,
+				"weight": 5000,
+				"facility": "占卜帐篷",
+				"finish": "获得占卜帐篷×1；获得高人气的象征×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 118 行（编号 2032）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 ChipModel.txt 第 125 行（编号 4056）"
+		},
+		{
+			"id": "request-2033",
+			"names": {
+				"zh-Hans": "开发文具店",
+				"zh-Hant": "開發文具店"
+			},
+			"category": "寻找新的设施",
+			"unlock": {
+				"zh-Hans": "当城市级别小镇以上、居民数量：30以上、周：恰好3时出现"
+			},
+			"stats": {
+				"petitioner": "市政厅职员",
+				"cost": "300G",
+				"time": 3,
+				"weight": 5000,
+				"facility": "文具店",
+				"finish": "获得文具店×1；获得高人气的象征×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 119 行（编号 2033）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 ChipModel.txt 第 101 行（编号 4032）"
+		},
+		{
+			"id": "request-2034",
+			"names": {
+				"zh-Hans": "开发天然溜冰场",
+				"zh-Hant": "開發天然溜冰場"
+			},
+			"category": "寻找新的设施",
+			"unlock": {
+				"zh-Hans": "当城市级别地方城市以上、任务“开发文具店”已完成、居民数量：36以上、周：恰好3时出现"
+			},
+			"stats": {
+				"petitioner": "市政厅职员",
+				"cost": "350G",
+				"time": 3,
+				"weight": 5000,
+				"facility": "天然溜冰场",
+				"finish": "获得天然溜冰场×1；获得高人气的象征×1",
+				"chain": "「开发文具店」（300G）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 120 行（编号 2034）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 Mission.txt 第 119 行（编号 2033）、ChipModel.txt 第 122 行（编号 4053）；A57 v1.5.0 · Mission.txt #2033、#2034"
+		},
+		{
+			"id": "request-2035",
+			"names": {
+				"zh-Hans": "开发零食店",
+				"zh-Hant": "開發點心店"
+			},
+			"category": "寻找新的设施",
+			"unlock": {
+				"zh-Hans": "当城市级别都市以上、居民数量：42以上、周：恰好3时出现"
+			},
+			"stats": {
+				"petitioner": "市政厅职员",
+				"cost": "400G",
+				"time": 3,
+				"weight": 5000,
+				"facility": "零食店",
+				"finish": "获得零食店×1；获得高人气的象征×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 121 行（编号 2035）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 ChipModel.txt 第 83 行（编号 4014）"
+		},
+		{
+			"id": "request-2036",
+			"names": {
+				"zh-Hans": "开发海边小店",
+				"zh-Hant": "開發海邊餐館"
+			},
+			"category": "寻找新的设施",
+			"unlock": {
+				"zh-Hans": "当城市级别大都市以上、任务“开发零食店”已完成、居民数量：48以上、周：恰好3时出现"
+			},
+			"stats": {
+				"petitioner": "市政厅职员",
+				"cost": "450G",
+				"time": 3,
+				"weight": 5000,
+				"facility": "海边小店",
+				"finish": "获得海边小店×1；获得高人气的象征×1",
+				"chain": "「开发零食店」（400G）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 122 行（编号 2036）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 Mission.txt 第 121 行（编号 2035）、ChipModel.txt 第 75 行（编号 4006）；A57 v1.5.0 · Mission.txt #2035、#2036"
+		},
+		{
+			"id": "request-2037",
+			"names": {
+				"zh-Hans": "开发理发店",
+				"zh-Hant": "開發美容院"
+			},
+			"category": "寻找新的设施",
+			"unlock": {
+				"zh-Hans": "当城市级别巨型都市以上、居民数量：54以上、周：恰好3时出现"
+			},
+			"stats": {
+				"petitioner": "市政厅职员",
+				"cost": "500G",
+				"time": 3,
+				"weight": 5000,
+				"facility": "理发店",
+				"finish": "获得理发店×1；获得高人气的象征×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 123 行（编号 2037）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 ChipModel.txt 第 76 行（编号 4007）"
+		},
+		{
+			"id": "request-2038",
+			"names": {
+				"zh-Hans": "开发澡堂",
+				"zh-Hant": "開發澡堂"
+			},
+			"category": "寻找新的设施",
+			"unlock": {
+				"zh-Hans": "当城市级别超大城市以上、任务“开发理发店”已完成、居民数量：60以上、周：恰好3时出现"
+			},
+			"stats": {
+				"petitioner": "市政厅职员",
+				"cost": "550G",
+				"time": 3,
+				"weight": 5000,
+				"facility": "澡堂",
+				"finish": "获得澡堂×1；获得高人气的象征×1",
+				"chain": "「开发理发店」（500G）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 124 行（编号 2038）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 Mission.txt 第 123 行（编号 2037）、ChipModel.txt 第 77 行（编号 4008）；A57 v1.5.0 · Mission.txt #2037、#2038"
+		},
+		{
+			"id": "request-2039",
+			"names": {
+				"zh-Hans": "开发美容院",
+				"zh-Hant": "開發美體館"
+			},
+			"category": "寻找新的设施",
+			"unlock": {
+				"zh-Hans": "当城市级别新建村落以上、居民数量：7以上、周：恰好3时出现"
+			},
+			"stats": {
+				"petitioner": "市政厅职员",
+				"cost": "150G",
+				"time": 3,
+				"weight": 5000,
+				"facility": "美容院",
+				"finish": "获得美容院×1；获得高人气的象征×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 125 行（编号 2039）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 ChipModel.txt 第 78 行（编号 4009）"
+		},
+		{
+			"id": "request-2040",
+			"names": {
+				"zh-Hans": "开发药店",
+				"zh-Hant": "開發藥局"
+			},
+			"category": "寻找新的设施",
+			"unlock": {
+				"zh-Hans": "当城市级别新建村落以上、任务“开发美容院”已完成、居民数量：8以上、周：恰好3时出现"
+			},
+			"stats": {
+				"petitioner": "市政厅职员",
+				"cost": "200G",
+				"time": 3,
+				"weight": 5000,
+				"facility": "药店",
+				"finish": "获得药店×1；获得高人气的象征×1",
+				"chain": "「开发美容院」（150G）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 126 行（编号 2040）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 Mission.txt 第 125 行（编号 2039）、ChipModel.txt 第 80 行（编号 4011）；A57 v1.5.0 · Mission.txt #2039、#2040"
+		},
+		{
+			"id": "request-2041",
+			"names": {
+				"zh-Hans": "开发鞋履店",
+				"zh-Hant": "開發鞋店"
+			},
+			"category": "寻找新的设施",
+			"unlock": {
+				"zh-Hans": "当城市级别新建村落以上、居民数量：9以上、周：恰好3时出现"
+			},
+			"stats": {
+				"petitioner": "市政厅职员",
+				"cost": "250G",
+				"time": 3,
+				"weight": 5000,
+				"facility": "鞋履店",
+				"finish": "获得鞋履店×1；获得高人气的象征×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 127 行（编号 2041）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 ChipModel.txt 第 102 行（编号 4033）"
+		},
+		{
+			"id": "request-2042",
+			"names": {
+				"zh-Hans": "开发汽车用品商店",
+				"zh-Hant": "開發汽車用品"
+			},
+			"category": "寻找新的设施",
+			"unlock": {
+				"zh-Hans": "当城市级别新建村落以上、任务“开发鞋履店”已完成、居民数量：10以上、周：恰好3时出现"
+			},
+			"stats": {
+				"petitioner": "市政厅职员",
+				"cost": "300G",
+				"time": 3,
+				"weight": 5000,
+				"facility": "汽车用品商店",
+				"finish": "获得汽车用品商店×1；获得高人气的象征×1",
+				"chain": "「开发鞋履店」（250G）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 128 行（编号 2042）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 Mission.txt 第 127 行（编号 2041）、ChipModel.txt 第 103 行（编号 4034）；A57 v1.5.0 · Mission.txt #2041、#2042"
+		},
+		{
+			"id": "request-2043",
+			"names": {
+				"zh-Hans": "开发干洗店",
+				"zh-Hant": "開發洗衣店"
+			},
+			"category": "寻找新的设施",
+			"unlock": {
+				"zh-Hans": "当城市级别村落以上、居民数量：11以上、周：恰好3时出现"
+			},
+			"stats": {
+				"petitioner": "市政厅职员",
+				"cost": "350G",
+				"time": 3,
+				"weight": 5000,
+				"facility": "干洗店",
+				"finish": "获得干洗店×1；获得高人气的象征×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 129 行（编号 2043）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 ChipModel.txt 第 105 行（编号 4036）"
+		},
+		{
+			"id": "request-2044",
+			"names": {
+				"zh-Hans": "开发体育用品商店",
+				"zh-Hant": "開發運動品店"
+			},
+			"category": "寻找新的设施",
+			"unlock": {
+				"zh-Hans": "当城市级别村落以上、任务“开发干洗店”已完成、居民数量：12以上、周：恰好3时出现"
+			},
+			"stats": {
+				"petitioner": "市政厅职员",
+				"cost": "400G",
+				"time": 3,
+				"weight": 5000,
+				"facility": "体育用品商店",
+				"finish": "获得体育用品商店×1；获得高人气的象征×1",
+				"chain": "「开发干洗店」（350G）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 130 行（编号 2044）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 Mission.txt 第 129 行（编号 2043）、ChipModel.txt 第 109 行（编号 4040）；A57 v1.5.0 · Mission.txt #2043、#2044"
+		},
+		{
+			"id": "request-2045",
+			"names": {
+				"zh-Hans": "开发建筑公司",
+				"zh-Hant": "開發土木工程店"
+			},
+			"category": "寻找新的设施",
+			"unlock": {
+				"zh-Hans": "当城市级别村落以上、居民数量：13以上、周：恰好3时出现"
+			},
+			"stats": {
+				"petitioner": "市政厅职员",
+				"cost": "450G",
+				"time": 3,
+				"weight": 5000,
+				"facility": "建筑公司",
+				"finish": "获得建筑公司×1；获得高人气的象征×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 131 行（编号 2045）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 ChipModel.txt 第 117 行（编号 4048）"
+		},
+		{
+			"id": "request-2046",
+			"names": {
+				"zh-Hans": "开发钓鱼池",
+				"zh-Hant": "開發釣場"
+			},
+			"category": "寻找新的设施",
+			"unlock": {
+				"zh-Hans": "当城市级别村落以上、任务“开发建筑公司”已完成、居民数量：14以上、周：恰好3时出现"
+			},
+			"stats": {
+				"petitioner": "市政厅职员",
+				"cost": "500G",
+				"time": 3,
+				"weight": 5000,
+				"facility": "钓鱼池",
+				"finish": "获得钓鱼池×1；获得高人气的象征×1",
+				"chain": "「开发建筑公司」（450G）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 132 行（编号 2046）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 Mission.txt 第 131 行（编号 2045）、ChipModel.txt 第 127 行（编号 4058）；A57 v1.5.0 · Mission.txt #2045、#2046"
+		},
+		{
+			"id": "request-2047",
+			"names": {
+				"zh-Hans": "开发彩票店",
+				"zh-Hant": "開發幸運抽獎處"
+			},
+			"category": "寻找新的设施",
+			"unlock": {
+				"zh-Hans": "当城市级别村落以上、居民数量：15以上、周：恰好3时出现"
+			},
+			"stats": {
+				"petitioner": "市政厅职员",
+				"cost": "570G",
+				"time": 3,
+				"weight": 5000,
+				"facility": "彩票店",
+				"finish": "获得彩票店×1；获得高人气的象征×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 133 行（编号 2047）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 ChipModel.txt 第 106 行（编号 4037）"
+		},
+		{
+			"id": "request-2048",
+			"names": {
+				"zh-Hans": "开发拉面店",
+				"zh-Hant": "開發拉麵店"
+			},
+			"category": "寻找新的设施",
+			"unlock": {
+				"zh-Hans": "当城市级别村庄以上、任务“开发彩票店”已完成、居民数量：12以上、周：恰好3时出现"
+			},
+			"stats": {
+				"petitioner": "市政厅职员",
+				"cost": "620G",
+				"time": 3,
+				"weight": 5000,
+				"facility": "拉面店",
+				"finish": "获得拉面店×1；获得高人气的象征×1",
+				"chain": "「开发彩票店」（570G）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 134 行（编号 2048）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 Mission.txt 第 133 行（编号 2047）、ChipModel.txt 第 85 行（编号 4016）；A57 v1.5.0 · Mission.txt #2047、#2048"
+		},
+		{
+			"id": "request-2049",
+			"names": {
+				"zh-Hans": "开发玩具店",
+				"zh-Hant": "開發玩具店"
+			},
+			"category": "寻找新的设施",
+			"unlock": {
+				"zh-Hans": "当城市级别村庄以上、任务“开发拉面店”已完成、居民数量：14以上、周：恰好3时出现"
+			},
+			"stats": {
+				"petitioner": "市政厅职员",
+				"cost": "服务 55",
+				"time": 3,
+				"weight": 5000,
+				"facility": "玩具店",
+				"finish": "获得玩具店×1；获得高人气的象征×1",
+				"chain": "「开发彩票店」（570G） → 「开发拉面店」（620G）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 135 行（编号 2049）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 Mission.txt 第 133 行（编号 2047）、Mission.txt 第 134 行（编号 2048）、ChipModel.txt 第 111 行（编号 4042）；A57 v1.5.0 · Mission.txt #2047、#2048、#2049"
+		},
+		{
+			"id": "request-2050",
+			"names": {
+				"zh-Hans": "开发房屋中介",
+				"zh-Hant": "開發不動產經銷商"
+			},
+			"category": "寻找新的设施",
+			"unlock": {
+				"zh-Hans": "当城市级别村庄以上、居民数量：16以上、周：恰好3时出现"
+			},
+			"stats": {
+				"petitioner": "市政厅职员",
+				"cost": "娱乐 60",
+				"time": 3,
+				"weight": 5000,
+				"facility": "房屋中介",
+				"finish": "获得房屋中介×1；获得高人气的象征×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 136 行（编号 2050）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 ChipModel.txt 第 116 行（编号 4047）"
+		},
+		{
+			"id": "request-2051",
+			"names": {
+				"zh-Hans": "开发乐器店",
+				"zh-Hant": "開發樂器店"
+			},
+			"category": "寻找新的设施",
+			"unlock": {
+				"zh-Hans": "当城市级别村庄以上、任务“开发房屋中介”已完成、居民数量：18以上、周：恰好3时出现"
+			},
+			"stats": {
+				"petitioner": "市政厅职员",
+				"cost": "770G",
+				"time": 3,
+				"weight": 5000,
+				"facility": "乐器店",
+				"finish": "获得乐器店×1；获得高人气的象征×1",
+				"chain": "「开发房屋中介」（娱乐 60）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 137 行（编号 2051）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 Mission.txt 第 136 行（编号 2050）、ChipModel.txt 第 120 行（编号 4051）；A57 v1.5.0 · Mission.txt #2050、#2051"
+		},
+		{
+			"id": "request-2052",
+			"names": {
+				"zh-Hans": "开发室内泳池",
+				"zh-Hant": "開發室內游泳池"
+			},
+			"category": "寻找新的设施",
+			"unlock": {
+				"zh-Hans": "当城市级别村庄以上、任务“开发乐器店”已完成、居民数量：20以上、周：恰好3时出现"
+			},
+			"stats": {
+				"petitioner": "市政厅职员",
+				"cost": "服务 65",
+				"time": 3,
+				"weight": 5000,
+				"facility": "室内泳池",
+				"finish": "获得室内泳池×1；获得高人气的象征×1",
+				"chain": "「开发房屋中介」（娱乐 60） → 「开发乐器店」（770G）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 138 行（编号 2052）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 Mission.txt 第 136 行（编号 2050）、Mission.txt 第 137 行（编号 2051）、ChipModel.txt 第 130 行（编号 4061）；A57 v1.5.0 · Mission.txt #2050、#2051、#2052"
+		},
+		{
+			"id": "request-2053",
+			"names": {
+				"zh-Hans": "开发可丽饼店",
+				"zh-Hant": "開發可麗餅店"
+			},
+			"category": "寻找新的设施",
+			"unlock": {
+				"zh-Hans": "当城市级别偏僻小镇以上、居民数量：22以上、周：恰好3时出现"
+			},
+			"stats": {
+				"petitioner": "市政厅职员",
+				"cost": "娱乐 70",
+				"time": 3,
+				"weight": 5000,
+				"facility": "可丽饼店",
+				"finish": "获得可丽饼店×1；获得高人气的象征×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 139 行（编号 2053）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 ChipModel.txt 第 89 行（编号 4020）"
+		},
+		{
+			"id": "request-2054",
+			"names": {
+				"zh-Hans": "开发餐厅",
+				"zh-Hant": "開發餐館"
+			},
+			"category": "寻找新的设施",
+			"unlock": {
+				"zh-Hans": "当城市级别偏僻小镇以上、居民数量：24以上、周：恰好3时出现"
+			},
+			"stats": {
+				"petitioner": "市政厅职员",
+				"cost": "920G",
+				"time": 3,
+				"weight": 5000,
+				"facility": "餐厅",
+				"finish": "获得餐厅×1；获得高人气的象征×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 140 行（编号 2054）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 ChipModel.txt 第 90 行（编号 4021）"
+		},
+		{
+			"id": "request-2055",
+			"names": {
+				"zh-Hans": "开发蛋糕店",
+				"zh-Hant": "開發蛋糕店"
+			},
+			"category": "寻找新的设施",
+			"unlock": {
+				"zh-Hans": "当城市级别偏僻小镇以上、居民数量：26以上、周：恰好3时出现"
+			},
+			"stats": {
+				"petitioner": "市政厅职员",
+				"cost": "服务 75",
+				"time": 3,
+				"weight": 5000,
+				"facility": "蛋糕店",
+				"finish": "获得蛋糕店×1；获得高人气的象征×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 141 行（编号 2055）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 ChipModel.txt 第 91 行（编号 4022）"
+		},
+		{
+			"id": "request-2056",
+			"names": {
+				"zh-Hans": "开发便当店",
+				"zh-Hant": "開發便當店"
+			},
+			"category": "寻找新的设施",
+			"unlock": {
+				"zh-Hans": "当城市级别偏僻小镇以上、任务“开发蛋糕店”已完成、居民数量：28以上、周：恰好3时出现"
+			},
+			"stats": {
+				"petitioner": "市政厅职员",
+				"cost": "娱乐 80",
+				"time": 3,
+				"weight": 5000,
+				"facility": "便当店",
+				"finish": "获得便当店×1；获得高人气的象征×1",
+				"chain": "「开发蛋糕店」（服务 75）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 142 行（编号 2056）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 Mission.txt 第 141 行（编号 2055）、ChipModel.txt 第 92 行（编号 4023）；A57 v1.5.0 · Mission.txt #2055、#2056"
+		},
+		{
+			"id": "request-2057",
+			"names": {
+				"zh-Hans": "开发牛肉盖饭店",
+				"zh-Hant": "開發牛肉飯店"
+			},
+			"category": "寻找新的设施",
+			"unlock": {
+				"zh-Hans": "当城市级别偏僻小镇以上、任务“开发便当店”已完成、居民数量：30以上、周：恰好3时出现"
+			},
+			"stats": {
+				"petitioner": "市政厅职员",
+				"cost": "1,070G",
+				"time": 3,
+				"weight": 5000,
+				"facility": "牛肉盖饭店",
+				"finish": "获得牛肉盖饭店×1；获得高人气的象征×1",
+				"chain": "「开发蛋糕店」（服务 75） → 「开发便当店」（娱乐 80）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 143 行（编号 2057）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 Mission.txt 第 141 行（编号 2055）、Mission.txt 第 142 行（编号 2056）、ChipModel.txt 第 93 行（编号 4024）；A57 v1.5.0 · Mission.txt #2055、#2056、#2057"
+		},
+		{
+			"id": "request-2058",
+			"names": {
+				"zh-Hans": "开发手机店",
+				"zh-Hant": "開發手機店"
+			},
+			"category": "寻找新的设施",
+			"unlock": {
+				"zh-Hans": "当城市级别村庄以上、居民数量：10以上、周：恰好3时出现"
+			},
+			"stats": {
+				"petitioner": "市政厅职员",
+				"cost": "服务 85",
+				"time": 3,
+				"weight": 5000,
+				"facility": "手机店",
+				"finish": "获得手机店×1；获得高人气的象征×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 144 行（编号 2058）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 ChipModel.txt 第 112 行（编号 4043）"
+		},
+		{
+			"id": "request-2059",
+			"names": {
+				"zh-Hans": "开发家具店",
+				"zh-Hant": "開發家具店"
+			},
+			"category": "寻找新的设施",
+			"unlock": {
+				"zh-Hans": "当城市级别小镇以上、任务“开发手机店”已完成、居民数量：32以上、周：恰好3时出现"
+			},
+			"stats": {
+				"petitioner": "市政厅职员",
+				"cost": "娱乐 90",
+				"time": 3,
+				"weight": 5000,
+				"facility": "家具店",
+				"finish": "获得家具店×1；获得高人气的象征×1",
+				"chain": "「开发手机店」（服务 85）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 145 行（编号 2059）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 Mission.txt 第 144 行（编号 2058）、ChipModel.txt 第 115 行（编号 4046）；A57 v1.5.0 · Mission.txt #2058、#2059"
+		},
+		{
+			"id": "request-2060",
+			"names": {
+				"zh-Hans": "开发大型宠物商店",
+				"zh-Hant": "開發大型寵物店"
+			},
+			"category": "寻找新的设施",
+			"unlock": {
+				"zh-Hans": "当城市级别小镇以上、居民数量：34以上、周：恰好3时出现"
+			},
+			"stats": {
+				"petitioner": "市政厅职员",
+				"cost": "1,220G",
+				"time": 3,
+				"weight": 5000,
+				"facility": "大型宠物商店",
+				"finish": "获得大型宠物商店×1；获得高人气的象征×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 146 行（编号 2060）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 ChipModel.txt 第 126 行（编号 4057）"
+		},
+		{
+			"id": "request-2061",
+			"names": {
+				"zh-Hans": "开发保龄球馆",
+				"zh-Hant": "開發保齡球場"
+			},
+			"category": "寻找新的设施",
+			"unlock": {
+				"zh-Hans": "当城市级别小镇以上、任务“开发大型宠物商店”已完成、居民数量：36以上、周：恰好3时出现"
+			},
+			"stats": {
+				"petitioner": "市政厅职员",
+				"cost": "服务 95",
+				"time": 3,
+				"weight": 5000,
+				"facility": "保龄球馆",
+				"finish": "获得保龄球馆×1；获得高人气的象征×1",
+				"chain": "「开发大型宠物商店」（1,220G）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 147 行（编号 2061）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 Mission.txt 第 146 行（编号 2060）、ChipModel.txt 第 128 行（编号 4059）；A57 v1.5.0 · Mission.txt #2060、#2061"
+		},
+		{
+			"id": "request-2062",
+			"names": {
+				"zh-Hans": "开发游戏厅",
+				"zh-Hant": "開發遊戲中心"
+			},
+			"category": "寻找新的设施",
+			"unlock": {
+				"zh-Hans": "当城市级别小镇以上、居民数量：38以上、周：恰好3时出现"
+			},
+			"stats": {
+				"petitioner": "市政厅职员",
+				"cost": "娱乐 100",
+				"time": 3,
+				"weight": 5000,
+				"facility": "游戏厅",
+				"finish": "获得游戏厅×1；获得高人气的象征×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 148 行（编号 2062）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 ChipModel.txt 第 129 行（编号 4060）"
+		},
+		{
+			"id": "request-2063",
+			"names": {
+				"zh-Hans": "开发健身房",
+				"zh-Hant": "開發健身房"
+			},
+			"category": "寻找新的设施",
+			"unlock": {
+				"zh-Hans": "当城市级别地方城市以上、任务“开发游戏厅”已完成、居民数量：42以上、周：恰好3时出现"
+			},
+			"stats": {
+				"petitioner": "市政厅职员",
+				"cost": "1,370G",
+				"time": 3,
+				"weight": 5000,
+				"facility": "健身房",
+				"finish": "获得健身房×1；获得高人气的象征×1",
+				"chain": "「开发游戏厅」（娱乐 100）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 149 行（编号 2063）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 Mission.txt 第 148 行（编号 2062）、ChipModel.txt 第 131 行（编号 4062）；A57 v1.5.0 · Mission.txt #2062、#2063"
+		},
+		{
+			"id": "request-2064",
+			"names": {
+				"zh-Hans": "开发露营地",
+				"zh-Hant": "開發露營場"
+			},
+			"category": "寻找新的设施",
+			"unlock": {
+				"zh-Hans": "当城市级别地方城市以上、居民数量：44以上、周：恰好3时出现"
+			},
+			"stats": {
+				"petitioner": "市政厅职员",
+				"cost": "服务 105",
+				"time": 3,
+				"weight": 5000,
+				"facility": "露营地",
+				"finish": "获得露营地×1；获得高人气的象征×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 150 行（编号 2064）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 ChipModel.txt 第 137 行（编号 4068）"
+		},
+		{
+			"id": "request-2065",
+			"names": {
+				"zh-Hans": "开发天文馆",
+				"zh-Hant": "開發天文館"
+			},
+			"category": "寻找新的设施",
+			"unlock": {
+				"zh-Hans": "当城市级别地方城市以上、任务“开发露营地”已完成、居民数量：46以上、周：恰好3时出现"
+			},
+			"stats": {
+				"petitioner": "市政厅职员",
+				"cost": "娱乐 110",
+				"time": 3,
+				"weight": 5000,
+				"facility": "天文馆",
+				"finish": "获得天文馆×1；获得高人气的象征×1",
+				"chain": "「开发露营地」（服务 105）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 151 行（编号 2065）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 Mission.txt 第 150 行（编号 2064）、ChipModel.txt 第 167 行（编号 5013）；A57 v1.5.0 · Mission.txt #2064、#2065"
+		},
+		{
+			"id": "request-2066",
+			"names": {
+				"zh-Hans": "开发寿司店",
+				"zh-Hant": "開發壽司店"
+			},
+			"category": "寻找新的设施",
+			"unlock": {
+				"zh-Hans": "当城市级别地方城市以上、居民数量：48以上、周：恰好3时出现"
+			},
+			"stats": {
+				"petitioner": "市政厅职员",
+				"cost": "1,560G",
+				"time": 3,
+				"weight": 5000,
+				"facility": "寿司店",
+				"finish": "获得寿司店×1；获得高人气的象征×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 152 行（编号 2066）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 ChipModel.txt 第 94 行（编号 4025）"
+		},
+		{
+			"id": "request-2067",
+			"names": {
+				"zh-Hans": "开发甜甜圈店",
+				"zh-Hant": "開發甜甜圈店"
+			},
+			"category": "寻找新的设施",
+			"unlock": {
+				"zh-Hans": "当城市级别都市以上、任务“开发寿司店”已完成、居民数量：52以上、周：恰好3时出现"
+			},
+			"stats": {
+				"petitioner": "市政厅职员",
+				"cost": "服务 115",
+				"time": 3,
+				"weight": 5000,
+				"facility": "甜甜圈店",
+				"finish": "获得甜甜圈店×1；获得高人气的象征×1",
+				"chain": "「开发寿司店」（1,560G）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 153 行（编号 2067）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 Mission.txt 第 152 行（编号 2066）、ChipModel.txt 第 96 行（编号 4027）；A57 v1.5.0 · Mission.txt #2066、#2067"
+		},
+		{
+			"id": "request-2068",
+			"names": {
+				"zh-Hans": "开发咖啡馆",
+				"zh-Hant": "開發咖啡廳"
+			},
+			"category": "寻找新的设施",
+			"unlock": {
+				"zh-Hans": "当城市级别都市以上、居民数量：54以上、周：恰好3时出现"
+			},
+			"stats": {
+				"petitioner": "市政厅职员",
+				"cost": "娱乐 120",
+				"time": 3,
+				"weight": 5000,
+				"facility": "咖啡馆",
+				"finish": "获得咖啡馆×1；获得高人气的象征×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 154 行（编号 2068）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 ChipModel.txt 第 97 行（编号 4028）"
+		},
+		{
+			"id": "request-2069",
+			"names": {
+				"zh-Hans": "开发披萨店",
+				"zh-Hant": "開發披薩店"
+			},
+			"category": "寻找新的设施",
+			"unlock": {
+				"zh-Hans": "当城市级别都市以上、任务“开发咖啡馆”已完成、居民数量：56以上、周：恰好3时出现"
+			},
+			"stats": {
+				"petitioner": "市政厅职员",
+				"cost": "1,710G",
+				"time": 3,
+				"weight": 5000,
+				"facility": "披萨店",
+				"finish": "获得披萨店×1；获得高人气的象征×1",
+				"chain": "「开发咖啡馆」（娱乐 120）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 155 行（编号 2069）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 Mission.txt 第 154 行（编号 2068）、ChipModel.txt 第 98 行（编号 4029）；A57 v1.5.0 · Mission.txt #2068、#2069"
+		},
+		{
+			"id": "request-2070",
+			"names": {
+				"zh-Hans": "开发加油站",
+				"zh-Hant": "開發加油站"
+			},
+			"category": "寻找新的设施",
+			"unlock": {
+				"zh-Hans": "当城市级别都市以上、居民数量：58以上、周：恰好3时出现"
+			},
+			"stats": {
+				"petitioner": "市政厅职员",
+				"cost": "服务 125",
+				"time": 3,
+				"weight": 5000,
+				"facility": "加油站",
+				"finish": "获得加油站×1；获得高人气的象征×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 156 行（编号 2070）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 ChipModel.txt 第 107 行（编号 4038）"
+		},
+		{
+			"id": "request-2071",
+			"names": {
+				"zh-Hans": "开发宝石店",
+				"zh-Hant": "開發珠寶店"
+			},
+			"category": "寻找新的设施",
+			"unlock": {
+				"zh-Hans": "当城市级别大都市以上、任务“开发加油站”已完成、居民数量：62以上、周：恰好3时出现"
+			},
+			"stats": {
+				"petitioner": "市政厅职员",
+				"cost": "娱乐 130",
+				"time": 3,
+				"weight": 5000,
+				"facility": "宝石店",
+				"finish": "获得宝石店×1；获得高人气的象征×1",
+				"chain": "「开发加油站」（服务 125）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 157 行（编号 2071）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 Mission.txt 第 156 行（编号 2070）、ChipModel.txt 第 119 行（编号 4050）；A57 v1.5.0 · Mission.txt #2070、#2071"
+		},
+		{
+			"id": "request-2072",
+			"names": {
+				"zh-Hans": "开发电影院",
+				"zh-Hant": "開發電影院"
+			},
+			"category": "寻找新的设施",
+			"unlock": {
+				"zh-Hans": "当城市级别大都市以上、任务“开发宝石店”已完成、居民数量：64以上、周：恰好3时出现"
+			},
+			"stats": {
+				"petitioner": "市政厅职员",
+				"cost": "1,860G",
+				"time": 3,
+				"weight": 5000,
+				"facility": "电影院",
+				"finish": "获得电影院×1；获得高人气的象征×1",
+				"chain": "「开发加油站」（服务 125） → 「开发宝石店」（娱乐 130）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 158 行（编号 2072）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 Mission.txt 第 156 行（编号 2070）、Mission.txt 第 157 行（编号 2071）、ChipModel.txt 第 132 行（编号 4063）；A57 v1.5.0 · Mission.txt #2070、#2071、#2072"
+		},
+		{
+			"id": "request-2073",
+			"names": {
+				"zh-Hans": "开发溜冰场",
+				"zh-Hant": "開發溜冰場"
+			},
+			"category": "寻找新的设施",
+			"unlock": {
+				"zh-Hans": "当城市级别大都市以上、居民数量：66以上、周：恰好3时出现"
+			},
+			"stats": {
+				"petitioner": "市政厅职员",
+				"cost": "服务 135",
+				"time": 3,
+				"weight": 5000,
+				"facility": "溜冰场",
+				"finish": "获得溜冰场×1；获得高人气的象征×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 159 行（编号 2073）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 ChipModel.txt 第 135 行（编号 4066）"
+		},
+		{
+			"id": "request-2074",
+			"names": {
+				"zh-Hans": "开发指挥所",
+				"zh-Hant": "開發根據地"
+			},
+			"category": "寻找新的设施",
+			"unlock": {
+				"zh-Hans": "当城市级别大都市以上、任务“开发溜冰场”已完成、居民数量：68以上、周：恰好3时出现"
+			},
+			"stats": {
+				"petitioner": "市政厅职员",
+				"cost": "娱乐 145",
+				"time": 3,
+				"weight": 5000,
+				"facility": "指挥所",
+				"finish": "获得指挥所×1；获得高人气的象征×1",
+				"chain": "「开发溜冰场」（服务 135）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 160 行（编号 2074）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 Mission.txt 第 159 行（编号 2073）、ChipModel.txt 第 153 行（编号 4084）；A57 v1.5.0 · Mission.txt #2073、#2074"
+		},
+		{
+			"id": "request-2075",
+			"names": {
+				"zh-Hans": "开发高楼大厦",
+				"zh-Hant": "開發摩天高樓"
+			},
+			"category": "寻找新的设施",
+			"unlock": {
+				"zh-Hans": "当城市级别巨型都市以上、任务“开发指挥所”已完成、居民数量：70以上、周：恰好3时出现"
+			},
+			"stats": {
+				"petitioner": "市政厅职员",
+				"cost": "2,010G",
+				"time": 3,
+				"weight": 5000,
+				"facility": "高楼大厦",
+				"finish": "获得高楼大厦×1；获得高人气的象征×1",
+				"chain": "「开发溜冰场」（服务 135） → 「开发指挥所」（娱乐 145）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 161 行（编号 2075）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 Mission.txt 第 159 行（编号 2073）、Mission.txt 第 160 行（编号 2074）、ChipModel.txt 第 155 行（编号 5001）；A57 v1.5.0 · Mission.txt #2073、#2074、#2075"
+		},
+		{
+			"id": "request-2076",
+			"names": {
+				"zh-Hans": "开发百货商店",
+				"zh-Hant": "開發百貨公司"
+			},
+			"category": "寻找新的设施",
+			"unlock": {
+				"zh-Hans": "当城市级别巨型都市以上、居民数量：72以上、周：恰好3时出现"
+			},
+			"stats": {
+				"petitioner": "市政厅职员",
+				"cost": "服务 155",
+				"time": 3,
+				"weight": 5000,
+				"facility": "百货商店",
+				"finish": "获得百货商店×1；获得高人气的象征×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 162 行（编号 2076）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 ChipModel.txt 第 162 行（编号 5008）"
+		},
+		{
+			"id": "request-2077",
+			"names": {
+				"zh-Hans": "开发家电专卖店",
+				"zh-Hant": "開發家電量販店"
+			},
+			"category": "寻找新的设施",
+			"unlock": {
+				"zh-Hans": "当城市级别巨型都市以上、任务“开发百货商店”已完成、居民数量：74以上、周：恰好3时出现"
+			},
+			"stats": {
+				"petitioner": "市政厅职员",
+				"cost": "娱乐 165",
+				"time": 3,
+				"weight": 5000,
+				"facility": "家电专卖店",
+				"finish": "获得家电专卖店×1；获得高人气的象征×1",
+				"chain": "「开发百货商店」（服务 155）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 163 行（编号 2077）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 Mission.txt 第 162 行（编号 2076）、ChipModel.txt 第 163 行（编号 5009）；A57 v1.5.0 · Mission.txt #2076、#2077"
+		},
+		{
+			"id": "request-2078",
+			"names": {
+				"zh-Hans": "开发室外泳池",
+				"zh-Hant": "開發室外游泳池"
+			},
+			"category": "寻找新的设施",
+			"unlock": {
+				"zh-Hans": "当城市级别巨型都市以上、任务“开发家电专卖店”已完成、居民数量：76以上、周：恰好3时出现"
+			},
+			"stats": {
+				"petitioner": "市政厅职员",
+				"cost": "2,160G",
+				"time": 3,
+				"weight": 5000,
+				"facility": "室外泳池",
+				"finish": "获得室外泳池×1；获得高人气的象征×1",
+				"chain": "「开发百货商店」（服务 155） → 「开发家电专卖店」（娱乐 165）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 164 行（编号 2078）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 Mission.txt 第 162 行（编号 2076）、Mission.txt 第 163 行（编号 2077）、ChipModel.txt 第 169 行（编号 5015）；A57 v1.5.0 · Mission.txt #2076、#2077、#2078"
+		},
+		{
+			"id": "request-2079",
+			"names": {
+				"zh-Hans": "开发烤肉店",
+				"zh-Hant": "開發烤肉店"
+			},
+			"category": "寻找新的设施",
+			"unlock": {
+				"zh-Hans": "当城市级别巨型都市以上、居民数量：78以上、周：恰好3时出现"
+			},
+			"stats": {
+				"petitioner": "市政厅职员",
+				"cost": "服务 185",
+				"time": 3,
+				"weight": 5000,
+				"facility": "烤肉店",
+				"finish": "获得烤肉店×1；获得高人气的象征×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 165 行（编号 2079）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 ChipModel.txt 第 99 行（编号 4030）"
+		},
+		{
+			"id": "request-2080",
+			"names": {
+				"zh-Hans": "开发高尔夫练习场",
+				"zh-Hant": "開發高爾夫練習場"
+			},
+			"category": "寻找新的设施",
+			"unlock": {
+				"zh-Hans": "当城市级别超大城市以上、任务“开发烤肉店”已完成、居民数量：82以上、周：恰好3时出现"
+			},
+			"stats": {
+				"petitioner": "市政厅职员",
+				"cost": "娱乐 205",
+				"time": 3,
+				"weight": 5000,
+				"facility": "高尔夫练习场",
+				"finish": "获得高尔夫练习场×1；获得高人气的象征×1",
+				"chain": "「开发烤肉店」（服务 185）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 166 行（编号 2080）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 Mission.txt 第 165 行（编号 2079）、ChipModel.txt 第 136 行（编号 4067）；A57 v1.5.0 · Mission.txt #2079、#2080"
+		},
+		{
+			"id": "request-2081",
+			"names": {
+				"zh-Hans": "开发飞船起降场",
+				"zh-Hant": "開發UFO機場"
+			},
+			"category": "寻找新的设施",
+			"unlock": {
+				"zh-Hans": "当城市级别超大城市以上、任务“开发高尔夫练习场”已完成、居民数量：85以上、周：恰好3时出现"
+			},
+			"stats": {
+				"petitioner": "市政厅职员",
+				"cost": "2,350G",
+				"time": 3,
+				"weight": 5000,
+				"facility": "飞船起降场",
+				"finish": "获得飞船起降场×1；获得高人气的象征×1",
+				"chain": "「开发烤肉店」（服务 185） → 「开发高尔夫练习场」（娱乐 205）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 167 行（编号 2081）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 Mission.txt 第 165 行（编号 2079）、Mission.txt 第 166 行（编号 2080）、ChipModel.txt 第 151 行（编号 4082）；A57 v1.5.0 · Mission.txt #2079、#2080、#2081"
+		},
+		{
+			"id": "request-2082",
+			"names": {
+				"zh-Hans": "开发高楼",
+				"zh-Hant": "開發大樓"
+			},
+			"category": "寻找新的设施",
+			"unlock": {
+				"zh-Hans": "当城市级别超大城市以上、居民数量：90以上、周：恰好3时出现"
+			},
+			"stats": {
+				"petitioner": "市政厅职员",
+				"cost": "服务 305",
+				"time": 3,
+				"weight": 5000,
+				"facility": "高楼",
+				"finish": "获得高楼×1；获得高人气的象征×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 168 行（编号 2082）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 ChipModel.txt 第 156 行（编号 5002）"
+		},
+		{
+			"id": "request-2083",
+			"names": {
+				"zh-Hans": "开发火箭发射中心",
+				"zh-Hant": "開發火箭會場"
+			},
+			"category": "寻找新的设施",
+			"unlock": {
+				"zh-Hans": "当城市级别超大城市以上、任务“开发高楼”已完成、居民数量：95以上、周：恰好3时出现"
+			},
+			"stats": {
+				"petitioner": "市政厅职员",
+				"cost": "娱乐 505",
+				"time": 3,
+				"weight": 5000,
+				"facility": "火箭发射中心",
+				"finish": "获得火箭发射中心×1；获得高人气的象征×1",
+				"chain": "「开发高楼」（服务 305）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 169 行（编号 2083）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 Mission.txt 第 168 行（编号 2082）、ChipModel.txt 第 170 行（编号 5016）；A57 v1.5.0 · Mission.txt #2082、#2083"
+		},
+		{
+			"id": "request-2084",
+			"names": {
+				"zh-Hans": "开发豪华大厦",
+				"zh-Hant": "開發占地寬廣的大樓"
+			},
+			"category": "寻找新的设施",
+			"unlock": {
+				"zh-Hans": "当城市级别超大城市以上、任务“开发火箭发射中心”已完成、居民数量：100以上、周：恰好3时出现"
+			},
+			"stats": {
+				"petitioner": "市政厅职员",
+				"cost": "2,500G",
+				"time": 3,
+				"weight": 5000,
+				"facility": "豪华大厦",
+				"finish": "获得豪华大厦×1；获得高人气的象征×1",
+				"chain": "「开发高楼」（服务 305） → 「开发火箭发射中心」（娱乐 505）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 170 行（编号 2084）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 Mission.txt 第 168 行（编号 2082）、Mission.txt 第 169 行（编号 2083）、ChipModel.txt 第 172 行（编号 6000）；A57 v1.5.0 · Mission.txt #2082、#2083、#2084"
+		},
+		{
+			"id": "request-3000",
+			"names": {
+				"zh-Hans": "准备与出资人交涉",
+				"zh-Hant": "準備與業主交涉",
+				"ja": "オーナー交渉の準備",
+				"en": "Negotiation Preparation"
+			},
+			"category": "寻找新的设施",
+			"unlock": {
+				"zh-Hans": "当完成的任务：2以上、周：6以上、周：8以下时出现"
+			},
+			"stats": {
+				"petitioner": "出资人",
+				"cost": "文化 1",
+				"cooldown": 3,
+				"during": "与服饰店店主谈判"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 171 行（编号 3000）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "request-3001",
+			"names": {
+				"zh-Hans": "准备与出资人交涉（3001号）",
+				"zh-Hant": "準備與業主交涉（No. 3001）"
+			},
+			"category": "寻找新的设施",
+			"unlock": {
+				"zh-Hans": "当城市级别新建村落以上、完成的任务：3以上、周：6以上、周：8以下时出现"
+			},
+			"stats": {
+				"petitioner": "出资人",
+				"cost": "文化 2",
+				"cooldown": 3,
+				"during": "与面包店店主谈判"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 172 行（编号 3001）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "request-3002",
+			"names": {
+				"zh-Hans": "准备与出资人交涉（3002号）",
+				"zh-Hant": "準備與業主交涉（No. 3002）"
+			},
+			"category": "寻找新的设施",
+			"unlock": {
+				"zh-Hans": "当城市级别村落以上、持有服饰店股票的比例：1%以上、周：6以上、周：8以下时出现"
+			},
+			"stats": {
+				"petitioner": "出资人",
+				"cost": "文化 3",
+				"cooldown": 3,
+				"during": "与汉堡店店主谈判"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 173 行（编号 3002）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "request-3003",
+			"names": {
+				"zh-Hans": "准备与出资人交涉（3003号）",
+				"zh-Hant": "準備與業主交涉（No. 3003）"
+			},
+			"category": "寻找新的设施",
+			"unlock": {
+				"zh-Hans": "当城市级别村落以上、持有面包店股票的比例：1%以上、周：6以上、周：8以下时出现"
+			},
+			"stats": {
+				"petitioner": "出资人",
+				"cost": "文化 4",
+				"cooldown": 3,
+				"during": "与便利店店主谈判"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 174 行（编号 3003）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "request-3004",
+			"names": {
+				"zh-Hans": "准备与出资人交涉（3004号）",
+				"zh-Hant": "準備與業主交涉（No. 3004）"
+			},
+			"category": "寻找新的设施",
+			"unlock": {
+				"zh-Hans": "当城市级别村庄以上、持有汉堡店股票的比例：1%以上、周：6以上、周：8以下时出现"
+			},
+			"stats": {
+				"petitioner": "出资人",
+				"cost": "文化 5",
+				"cooldown": 3,
+				"during": "与家居卖场店主谈判"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 175 行（编号 3004）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "request-3005",
+			"names": {
+				"zh-Hans": "准备与出资人交涉（3005号）",
+				"zh-Hant": "準備與業主交涉（No. 3005）"
+			},
+			"category": "寻找新的设施",
+			"unlock": {
+				"zh-Hans": "当城市级别村庄以上、持有便利店股票的比例：1%以上、周：6以上、周：8以下时出现"
+			},
+			"stats": {
+				"petitioner": "出资人",
+				"cost": "文化 6",
+				"cooldown": 3,
+				"during": "与游戏商店店主谈判"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 176 行（编号 3005）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "request-3006",
+			"names": {
+				"zh-Hans": "准备与出资人交涉（3006号）",
+				"zh-Hant": "準備與業主交涉（No. 3006）"
+			},
+			"category": "寻找新的设施",
+			"unlock": {
+				"zh-Hans": "当城市级别偏僻小镇以上、持有家居卖场股票的比例：1%以上、周：6以上、周：8以下时出现"
+			},
+			"stats": {
+				"petitioner": "出资人",
+				"cost": "文化 7",
+				"cooldown": 3,
+				"during": "与超市店主谈判"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 177 行（编号 3006）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "request-3007",
+			"names": {
+				"zh-Hans": "准备与出资人交涉（3007号）",
+				"zh-Hant": "準備與業主交涉（No. 3007）"
+			},
+			"category": "寻找新的设施",
+			"unlock": {
+				"zh-Hans": "当城市级别偏僻小镇以上、持有游戏商店股票的比例：1%以上、周：6以上、周：8以下时出现"
+			},
+			"stats": {
+				"petitioner": "出资人",
+				"cost": "文化 8",
+				"cooldown": 3,
+				"during": "与摩托车行店主谈判"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 178 行（编号 3007）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "request-3008",
+			"names": {
+				"zh-Hans": "准备与出资人交涉（3008号）",
+				"zh-Hant": "準備與業主交涉（No. 3008）"
+			},
+			"category": "寻找新的设施",
+			"unlock": {
+				"zh-Hans": "当城市级别小镇以上、持有超市股票的比例：1%以上、周：6以上、周：8以下时出现"
+			},
+			"stats": {
+				"petitioner": "出资人",
+				"cost": "文化 9",
+				"cooldown": 3,
+				"during": "与汽车经销店店主谈判"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 179 行（编号 3008）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "request-3009",
+			"names": {
+				"zh-Hans": "准备与出资人交涉（3009号）",
+				"zh-Hant": "準備與業主交涉（No. 3009）"
+			},
+			"category": "寻找新的设施",
+			"unlock": {
+				"zh-Hans": "当城市级别小镇以上、持有摩托车行股票的比例：1%以上、周：6以上、周：8以下时出现"
+			},
+			"stats": {
+				"petitioner": "出资人",
+				"cost": "文化 10",
+				"cooldown": 3,
+				"during": "与电视台店主谈判"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 180 行（编号 3009）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "request-3010",
+			"names": {
+				"zh-Hans": "准备与出资人交涉（3010号）",
+				"zh-Hant": "準備與業主交涉（No. 3010）"
+			},
+			"category": "寻找新的设施",
+			"unlock": {
+				"zh-Hans": "当城市级别地方城市以上、持有汽车经销店股票的比例：1%以上、周：6以上、周：8以下时出现"
+			},
+			"stats": {
+				"petitioner": "歪罗君",
+				"cost": "文化 11",
+				"cooldown": 3,
+				"during": "与桌游馆店主谈判"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 181 行（编号 3010）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "request-3011",
+			"names": {
+				"zh-Hans": "准备与出资人交涉（3011号）",
+				"zh-Hant": "準備與業主交涉（No. 3011）"
+			},
+			"category": "寻找新的设施",
+			"unlock": {
+				"zh-Hans": "当城市级别都市以上、持有电视台股票的比例：1%以上、周：6以上、周：8以下时出现"
+			},
+			"stats": {
+				"petitioner": "城建会 会长",
+				"cost": "文化 12",
+				"cooldown": 3,
+				"during": "与高级酒店店主谈判"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 182 行（编号 3011）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "request-3012",
+			"names": {
+				"zh-Hans": "准备与出资人交涉（3012号）",
+				"zh-Hant": "準備與業主交涉（No. 3012）"
+			},
+			"category": "寻找新的设施",
+			"unlock": {
+				"zh-Hans": "当城市级别大都市以上、持有桌游馆股票的比例：1%以上、周：6以上、周：8以下时出现"
+			},
+			"stats": {
+				"petitioner": "开罗君",
+				"cost": "文化 13",
+				"cooldown": 3,
+				"during": "与演出场馆店主谈判"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 183 行（编号 3012）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "request-3013",
+			"names": {
+				"zh-Hans": "准备与出资人交涉（3013号）",
+				"zh-Hant": "準備與業主交涉（No. 3013）"
+			},
+			"category": "寻找新的设施",
+			"unlock": {
+				"zh-Hans": "当城市级别巨型都市以上、持有高级酒店股票的比例：1%以上、周：6以上、周：8以下时出现"
+			},
+			"stats": {
+				"petitioner": "施工人员",
+				"cost": "文化 14",
+				"cooldown": 3,
+				"during": "与游乐园店主谈判"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 184 行（编号 3013）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "request-3014",
+			"names": {
+				"zh-Hans": "准备与出资人交涉（3014号）",
+				"zh-Hant": "準備與業主交涉（No. 3014）"
+			},
+			"category": "寻找新的设施",
+			"unlock": {
+				"zh-Hans": "当城市级别超大城市以上、持有演出场馆股票的比例：1%以上、周：6以上、周：8以下时出现"
+			},
+			"stats": {
+				"petitioner": "阿布法拉国王",
+				"cost": "文化 15",
+				"cooldown": 3,
+				"during": "与足球场店主谈判"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Mission.txt 第 185 行（编号 3014）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		}
+	]
+}

@@ -1,0 +1,549 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "dungeon-village",
+	"type": "activity",
+	"label": "城镇活动费用与效果",
+	"columns": {
+		"cost": {
+			"label": "城镇点数"
+		},
+		"effect": {
+			"label": "效果"
+		},
+		"unlock": {
+			"label": "解锁条件"
+		},
+		"limit": {
+			"label": "举办限制"
+		}
+	},
+	"items": [
+		{
+			"id": "activity-0",
+			"names": {
+				"zh-Hans": "烧烤大会",
+				"zh-Hant": "燒烤大會",
+				"ja": "バーベキュー大会",
+				"en": "BBQ Contest"
+			},
+			"stats": {
+				"cost": 40,
+				"unlock": "城镇人气600",
+				"effect": "提升冒险者的满意度"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/asEventData.txt 第 1 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据 popularBonus.txt 第 6 行（编号 5）"
+		},
+		{
+			"id": "activity-1",
+			"names": {
+				"zh-Hans": "蒙眼打西瓜大会",
+				"zh-Hant": "蒙眼打西瓜大會",
+				"ja": "スイカ割り大会",
+				"en": "Melon Eating Contest"
+			},
+			"stats": {
+				"cost": 80,
+				"unlock": "城镇人气1,100",
+				"effect": "提升冒险者的满意度"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/asEventData.txt 第 2 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据 popularBonus.txt 第 11 行（编号 10）"
+		},
+		{
+			"id": "activity-2",
+			"names": {
+				"zh-Hans": "火锅派对",
+				"zh-Hant": "火鍋派對",
+				"ja": "鍋パーティー",
+				"en": "Stew Party"
+			},
+			"stats": {
+				"cost": 120,
+				"unlock": "城镇人气2,800",
+				"effect": "提升冒险者的满意度"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/asEventData.txt 第 3 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据 popularBonus.txt 第 28 行（编号 27）"
+		},
+		{
+			"id": "activity-3",
+			"names": {
+				"zh-Hans": "蛋糕大会",
+				"zh-Hant": "蛋糕大會",
+				"ja": "ケーキ大会",
+				"en": "Cake Contest"
+			},
+			"stats": {
+				"cost": 200,
+				"unlock": "城镇人气3,000",
+				"effect": "提升冒险者的满意度"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/asEventData.txt 第 4 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据 popularBonus.txt 第 30 行（编号 29）"
+		},
+		{
+			"id": "activity-4",
+			"names": {
+				"zh-Hans": "马拉松大赛",
+				"zh-Hant": "馬拉松大賽",
+				"ja": "マラソン大会",
+				"en": "Marathon"
+			},
+			"stats": {
+				"cost": 60,
+				"unlock": "城镇人气200",
+				"effect": "提升冒险者的体力"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/asEventData.txt 第 5 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据 popularBonus.txt 第 2 行（编号 1）"
+		},
+		{
+			"id": "activity-5",
+			"names": {
+				"zh-Hans": "运动会",
+				"zh-Hant": "運動會",
+				"ja": "運動会",
+				"en": "Athletic Meet"
+			},
+			"stats": {
+				"cost": 200,
+				"unlock": "城镇人气3,600",
+				"effect": "提升冒险者的体力"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/asEventData.txt 第 6 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据 popularBonus.txt 第 36 行（编号 35）"
+		},
+		{
+			"id": "activity-6",
+			"names": {
+				"zh-Hans": "一起训练",
+				"zh-Hant": "一起訓練",
+				"ja": "みんなで訓練",
+				"en": "Joint Training"
+			},
+			"stats": {
+				"cost": 60,
+				"unlock": "城镇人气800",
+				"effect": "提升冒险者的力量"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/asEventData.txt 第 7 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据 popularBonus.txt 第 8 行（编号 7）"
+		},
+		{
+			"id": "activity-7",
+			"names": {
+				"zh-Hans": "一起集训",
+				"zh-Hant": "一起集訓",
+				"ja": "みんなで合宿",
+				"en": "Training Camp"
+			},
+			"stats": {
+				"cost": 200,
+				"unlock": "建造学校",
+				"effect": "提升冒险者的力量"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/asEventData.txt 第 8 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据 events.txt 第 74 行（编号 73）、tenantData.txt 第 64 行（编号 63）"
+		},
+		{
+			"id": "activity-8",
+			"names": {
+				"zh-Hans": "战斗研讨会",
+				"zh-Hant": "戰鬥研討會",
+				"ja": "戦闘の勉強会",
+				"en": "Melee Training"
+			},
+			"stats": {
+				"cost": 60,
+				"unlock": "城镇人气1,700",
+				"effect": "提升冒险者的灵巧"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/asEventData.txt 第 9 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据 popularBonus.txt 第 17 行（编号 16）"
+		},
+		{
+			"id": "activity-9",
+			"names": {
+				"zh-Hans": "战术演讲会",
+				"zh-Hant": "戰術演講會",
+				"ja": "戦術講習会",
+				"en": "Weapons Lecture"
+			},
+			"stats": {
+				"cost": 200,
+				"unlock": "城镇人气3,900",
+				"effect": "提升冒险者的灵巧"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/asEventData.txt 第 10 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据 popularBonus.txt 第 39 行（编号 38）"
+		},
+		{
+			"id": "activity-10",
+			"names": {
+				"zh-Hans": "体重训练",
+				"zh-Hant": "體重訓練",
+				"ja": "ウェイトトレーニング",
+				"en": "Weight Lifting"
+			},
+			"stats": {
+				"cost": 60,
+				"unlock": "城镇等级2",
+				"effect": "提升冒险者的耐力"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/asEventData.txt 第 11 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）"
+		},
+		{
+			"id": "activity-11",
+			"names": {
+				"zh-Hans": "海边特训",
+				"zh-Hant": "海邊特訓",
+				"ja": "海で特訓",
+				"en": "Sea Training"
+			},
+			"stats": {
+				"cost": 200,
+				"unlock": "城镇人气4,300",
+				"effect": "提升冒险者的耐力"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/asEventData.txt 第 12 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据 popularBonus.txt 第 43 行（编号 42）"
+		},
+		{
+			"id": "activity-12",
+			"names": {
+				"zh-Hans": "初级魔法讲座",
+				"zh-Hant": "初級魔法講座",
+				"ja": "初級魔法講座",
+				"en": "Magic Theory 1"
+			},
+			"stats": {
+				"cost": 60,
+				"unlock": "城镇人气3,300",
+				"effect": "提升冒险者的魔力"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/asEventData.txt 第 13 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据 popularBonus.txt 第 33 行（编号 32）"
+		},
+		{
+			"id": "activity-13",
+			"names": {
+				"zh-Hans": "上级魔法讲座",
+				"zh-Hant": "上級魔法講座",
+				"ja": "上級魔法講座",
+				"en": "Magic Theory 2"
+			},
+			"stats": {
+				"cost": 200,
+				"unlock": "建造魔法研究所",
+				"effect": "提升冒险者的魔力"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/asEventData.txt 第 14 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据 events.txt 第 75 行（编号 74）、tenantData.txt 第 63 行（编号 62）"
+		},
+		{
+			"id": "activity-14",
+			"names": {
+				"zh-Hans": "流星观测会",
+				"zh-Hant": "流星觀測會",
+				"ja": "流れ星観察会",
+				"en": "Meteor Viewing"
+			},
+			"stats": {
+				"cost": 60,
+				"unlock": "城镇人气2,000",
+				"effect": "提升冒险者的幸运"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/asEventData.txt 第 15 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据 popularBonus.txt 第 20 行（编号 19）"
+		},
+		{
+			"id": "activity-15",
+			"names": {
+				"zh-Hans": "俱乐部讲座",
+				"zh-Hant": "俱樂部講座",
+				"ja": "カジノ講座",
+				"en": "Casino Party"
+			},
+			"stats": {
+				"cost": 200,
+				"unlock": "城镇人气4,900",
+				"effect": "提升冒险者的幸运"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/asEventData.txt 第 16 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据 popularBonus.txt 第 49 行（编号 48）"
+		},
+		{
+			"id": "activity-16",
+			"names": {
+				"zh-Hans": "画展",
+				"zh-Hant": "畫展",
+				"ja": "絵画展",
+				"en": "Art Show"
+			},
+			"stats": {
+				"cost": 40,
+				"effect": "城镇人气+20",
+				"unlock": "城镇等级1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/asEventData.txt 第 17 行（编号 16）",
+			"sourceVersion": "Switch 版 v7（更新 458752）"
+		},
+		{
+			"id": "activity-17",
+			"names": {
+				"zh-Hans": "音乐鉴赏会",
+				"zh-Hant": "音樂鑒賞會",
+				"ja": "音楽鑑賞会",
+				"en": "Concert"
+			},
+			"stats": {
+				"cost": 60,
+				"effect": "城镇人气+25",
+				"unlock": "城镇人气2,500"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/asEventData.txt 第 18 行（编号 17）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据 popularBonus.txt 第 25 行（编号 24）"
+		},
+		{
+			"id": "activity-18",
+			"names": {
+				"zh-Hans": "物产展",
+				"zh-Hant": "物產展",
+				"ja": "物産展",
+				"en": "Product Show"
+			},
+			"stats": {
+				"cost": 100,
+				"effect": "城镇人气+30",
+				"unlock": "城镇等级3"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/asEventData.txt 第 19 行（编号 18）",
+			"sourceVersion": "Switch 版 v7（更新 458752）"
+		},
+		{
+			"id": "activity-19",
+			"names": {
+				"zh-Hans": "烟火大会",
+				"zh-Hant": "煙火大會",
+				"ja": "花火大会",
+				"en": "Fireworks Show"
+			},
+			"stats": {
+				"cost": 150,
+				"effect": "城镇人气+40",
+				"unlock": "城镇等级4"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/asEventData.txt 第 20 行（编号 19）",
+			"sourceVersion": "Switch 版 v7（更新 458752）"
+		},
+		{
+			"id": "activity-20",
+			"names": {
+				"zh-Hans": "舞会",
+				"zh-Hant": "舞會",
+				"ja": "ダンスパーティー",
+				"en": "Dance Party"
+			},
+			"stats": {
+				"cost": 200,
+				"effect": "城镇人气+50",
+				"unlock": "城镇等级5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/asEventData.txt 第 21 行（编号 20）",
+			"sourceVersion": "Switch 版 v7（更新 458752）"
+		},
+		{
+			"id": "activity-21",
+			"names": {
+				"zh-Hans": "一起参观博物馆",
+				"zh-Hant": "一起參觀博物館",
+				"ja": "みんなで博物館",
+				"en": "Museum Tour"
+			},
+			"stats": {
+				"cost": 160,
+				"effect": "城镇人气+40",
+				"unlock": "建造博物馆"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/asEventData.txt 第 22 行（编号 21）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据 events.txt 第 76 行（编号 75）、tenantData.txt 第 65 行（编号 64）"
+		},
+		{
+			"id": "activity-22",
+			"names": {
+				"zh-Hans": "一起欣赏马戏团",
+				"zh-Hant": "一起欣賞馬戲團",
+				"ja": "みんなでサーカス",
+				"en": "Circus Party"
+			},
+			"stats": {
+				"cost": 160,
+				"effect": "城镇人气+40",
+				"unlock": "建造马戏团广场"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/asEventData.txt 第 23 行（编号 22）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据 events.txt 第 77 行（编号 76）、tenantData.txt 第 56 行（编号 55）"
+		},
+		{
+			"id": "activity-23",
+			"names": {
+				"zh-Hans": "清扫活动",
+				"zh-Hant": "清掃活動",
+				"ja": "清掃活動",
+				"en": "Cleaning Party"
+			},
+			"stats": {
+				"cost": 20,
+				"effect": "城镇人气+10",
+				"unlock": "初始解锁"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/asEventData.txt 第 24 行（编号 23）",
+			"sourceVersion": "Switch 版 v7（更新 458752）"
+		},
+		{
+			"id": "activity-24",
+			"names": {
+				"zh-Hans": "巡逻活动",
+				"zh-Hant": "巡邏活動",
+				"ja": "見回り活動",
+				"en": "Town Watch"
+			},
+			"stats": {
+				"cost": 30,
+				"effect": "城镇人气+15",
+				"unlock": "城镇等级2"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/asEventData.txt 第 25 行（编号 24）",
+			"sourceVersion": "Switch 版 v7（更新 458752）"
+		},
+		{
+			"id": "activity-25",
+			"names": {
+				"zh-Hans": "城镇的扩张1",
+				"zh-Hant": "村莊的擴張1",
+				"ja": "街の拡張１",
+				"en": "Expand Town 1"
+			},
+			"stats": {
+				"cost": 100,
+				"effect": "扩张城镇",
+				"unlock": "城镇人气1,000",
+				"limit": "仅一次"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/asEventData.txt 第 26 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据 popularBonus.txt 第 10 行（编号 9）"
+		},
+		{
+			"id": "activity-26",
+			"names": {
+				"zh-Hans": "城镇的扩张2",
+				"zh-Hant": "村莊的擴張2",
+				"ja": "街の拡張２",
+				"en": "Expand Town 2"
+			},
+			"stats": {
+				"cost": 200,
+				"effect": "扩张城镇",
+				"unlock": "城镇等级4奖励",
+				"limit": "仅一次"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/asEventData.txt 第 27 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据 events.txt 第 46 行（编号 45）"
+		},
+		{
+			"id": "activity-27",
+			"names": {
+				"zh-Hans": "庆典",
+				"zh-Hant": "慶典",
+				"ja": "お祭り"
+			},
+			"stats": {
+				"cost": 100
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/asEventData.txt 第 28 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）"
+		},
+		{
+			"id": "activity-28",
+			"names": {
+				"zh-Hans": "魔法瓶扩张1",
+				"zh-Hant": "魔法瓶擴張1",
+				"ja": "マジックポット拡張1",
+				"en": "Expand Cauldron 1"
+			},
+			"stats": {
+				"cost": 100,
+				"effect": "扩张魔法瓶",
+				"limit": "仅一次"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/asEventData.txt 第 29 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）"
+		},
+		{
+			"id": "activity-29",
+			"names": {
+				"zh-Hans": "魔法瓶扩张2",
+				"zh-Hant": "魔法瓶擴張2",
+				"ja": "マジックポット拡張2",
+				"en": "Expand Cauldron 2"
+			},
+			"stats": {
+				"cost": 100,
+				"effect": "扩张魔法瓶",
+				"limit": "仅一次"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/asEventData.txt 第 30 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）"
+		},
+		{
+			"id": "activity-30",
+			"names": {
+				"zh-Hans": "魔法瓶的引进",
+				"zh-Hant": "魔法瓶的引進",
+				"ja": "マジックポットの導入",
+				"en": "Add Cauldron"
+			},
+			"stats": {
+				"cost": 100,
+				"effect": "引进魔法瓶",
+				"unlock": "城镇等级2奖励",
+				"limit": "仅一次"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/asEventData.txt 第 31 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据 events.txt 第 44 行（编号 43）"
+		}
+	]
+}

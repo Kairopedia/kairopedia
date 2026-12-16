@@ -1,0 +1,146 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "hot-springs-story",
+	"type": "activity",
+	"label": "旅馆经营与周目继承",
+	"columns": {
+		"rule": {
+			"label": "规则"
+		},
+		"object": {
+			"label": "涉及旅馆设施"
+		}
+	},
+	"items": [
+		{
+			"id": "activity-room-shortage",
+			"names": { "zh-Hans": "满房时的等候期限" },
+			"category": "旅馆经营",
+			"stats": {
+				"rule": "住宿客到达时如果没有空房，会在入口等到日落。趁这段时间增建客房，还能接待这批客人。",
+				"object": "和式客房、西式客房、贵宾客房"
+			},
+			"source": "温泉物语 A02 v2.7.8 日英事件表 events #144 · talk #28",
+			"verified": false
+		},
+		{
+			"id": "activity-invitation-entrance",
+			"names": { "zh-Hans": "受邀客人无法进门" },
+			"category": "旅馆经营",
+			"stats": {
+				"rule": "没有可用的入口时，受邀客人会直接回家。先检查入口是否可通行，准备好后需要重新邀请。",
+				"object": "正门、侧门"
+			},
+			"source": "温泉物语 A02 v2.7.8 日英事件表 events #162 · talk #66",
+			"verified": false
+		},
+		{
+			"id": "activity-bath-rotation",
+			"names": { "zh-Hans": "调整温泉更衣区入口" },
+			"category": "旅馆经营",
+			"stats": {
+				"rule": "摆放温泉时用左侧的旋转按钮改变更衣区位置，让客人能从走廊方便地进入。",
+				"object": "走廊、温泉（男）、温泉（女）"
+			},
+			"source": "温泉物语 A02 v2.7.8 日英事件表 events #175 · talk #101",
+			"verified": false
+		},
+		{
+			"id": "activity-reserve",
+			"names": { "zh-Hans": "资金短缺时的应急存款" },
+			"category": "旅馆经营",
+			"stats": {
+				"rule": "资金不足时，助手会取出15万日元应急。这笔钱用完后银行就没有剩余存款，不能靠反复领取来维持经营。"
+			},
+			"source": "温泉物语 A02 v2.7.8 日英事件表 events #113 · talk #7",
+			"verified": false
+		},
+		{
+			"id": "activity-guest-feedback",
+			"names": { "zh-Hans": "客人赠礼与口碑反馈" },
+			"category": "旅馆经营",
+			"stats": {
+				"rule": "客人可能向朋友推荐旅馆、送出在设施里捡到的道具、下次多带钱，或帮某处设施改善景观。另有专门提到喜欢的设施和投票指南的对白，不能只凭口头推荐判断投给了哪本指南。"
+			},
+			"source": "温泉物语 A02 v2.7.8 日英事件表 events #163–167 · talk #67–71",
+			"verified": false
+		},
+		{
+			"id": "activity-ranking-report",
+			"names": { "zh-Hans": "指南排名揭晓与再次报名" },
+			"category": "旅馆经营",
+			"stats": {
+				"rule": "公布排名时可以看到投票贡献最高的客群、得票最多的设施和各自的分数。如果无人投票，会单独提示。所有指南都拿过第一名后，仍然可以继续报名。"
+			},
+			"source": "温泉物语 A02 v2.7.8 日英事件表 events #168、169、174 · talk #79、80、100",
+			"verified": false
+		},
+		{
+			"id": "activity-walk",
+			"names": {
+				"zh-Hans": "住宿客的行为步骤"
+			},
+			"category": "旅馆经营",
+			"stats": {
+				"rule": "住宿客先到客房，再去泡温泉，随后逛附近感兴趣的店铺，现金用完就回房。非住宿客只使用温泉和小卖部。",
+				"object": "和式客房、西式客房、贵宾客房、温泉（男）、温泉（女）、小卖部"
+			},
+			"source": "温泉物语 A02 v2.7.8 游戏内简中说明书 · 住宿客的行为步骤",
+			"verified": false,
+			"sourceVersion": "HotSpringsStory_SC.csv · 游戏说明"
+		},
+		{
+			"id": "activity-target",
+			"names": {
+				"zh-Hans": "目标客户层",
+				"zh-Hant": "目標客層"
+			},
+			"category": "旅馆经营",
+			"stats": {
+				"rule": "设为目标后，这类客人更常光顾。不同客群可能带来道具或新投资项目，投资又能发现新客群。"
+			},
+			"source": "温泉物语 A02 v2.7.8 游戏内简中说明书 · 目标客户层",
+			"verified": false,
+			"sourceVersion": "HotSpringsStory_SC.csv · 游戏说明"
+		},
+		{
+			"id": "activity-improve",
+			"names": {
+				"zh-Hans": "道具的效果"
+			},
+			"category": "旅馆经营",
+			"stats": {
+				"rule": "对设施使用道具，同类的其他设施也会一起受到影响。使用前要看目标设施的具体加成，同一道具也可能降低人气。"
+			},
+			"source": "温泉物语 A02 v2.7.8 游戏内简中说明书 · 道具的效果",
+			"verified": false,
+			"sourceVersion": "HotSpringsStory_SC.csv · 游戏说明"
+		},
+		{
+			"id": "activity-votes",
+			"names": {
+				"zh-Hans": "指南书评选"
+			},
+			"category": "旅馆经营",
+			"stats": {
+				"rule": "每年3月和9月根据住宿客的投票公布名次。排名越高，奖金越多。"
+			},
+			"source": "温泉物语 A02 v2.7.8 游戏内简中说明书 · 指南书评选",
+			"verified": false,
+			"sourceVersion": "HotSpringsStory_SC.csv · 游戏说明"
+		},
+		{
+			"id": "activity-garden-range",
+			"names": {
+				"zh-Hans": "庭园景观的距离衰减"
+			},
+			"category": "旅馆经营",
+			"stats": {
+				"rule": "以庭园物品为中心，紧贴边的格子获得100%效果，斜角相邻为50%。沿直线相距2格为25%；横纵分别相距2格和1格为12.5%；横纵各相距2格为10%。",
+				"object": "松树、八仙花、天然石、映山红、灯笼、竹林、枫树、梅树、池塘"
+			},
+			"source": "https://wikiwiki.jp/kairoparknew/onsen/03#s9926598",
+			"verified": false
+		}
+	]
+}

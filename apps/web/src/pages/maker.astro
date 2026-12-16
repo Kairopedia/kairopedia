@@ -1,0 +1,49 @@
+---
+import {
+	Breadcrumb,
+	BreadcrumbItem,
+	BreadcrumbLink,
+	BreadcrumbList,
+	BreadcrumbPage,
+	BreadcrumbSeparator,
+} from '@kairopedia/ui'
+
+import { FigureMaker } from '@/components/figure-maker'
+import BaseLayout from '@/layouts/base-layout.astro'
+---
+
+<BaseLayout
+	description="Kairopedia 小人生成器：选发型、上衣、下装和鞋，戴上帽子和眼镜，手里拿点东西，拼出一个开罗风格的像素小人。"
+	title="小人生成器"
+>
+	<div class="space-y-6">
+		<div class="space-y-3 border-b border-kairo-border-hairline pb-5">
+			<Breadcrumb>
+				<BreadcrumbList>
+					<BreadcrumbItem>
+						<BreadcrumbLink href="/">全部作品</BreadcrumbLink>
+					</BreadcrumbItem>
+					<BreadcrumbSeparator />
+					<BreadcrumbItem>
+						<BreadcrumbPage>小人生成器</BreadcrumbPage>
+					</BreadcrumbItem>
+				</BreadcrumbList>
+			</Breadcrumb>
+
+			<div>
+				<p class="font-pixel-en text-[11px] text-kairo-amber-deep">
+					FIGURE MAKER
+				</p>
+				<h1 class="mt-0.5 font-pixel text-2xl/tight text-kairo-ink">
+					小人生成器
+				</h1>
+			</div>
+
+			<p class="max-w-2xl text-sm/relaxed text-kairo-ink-muted">
+				给小人搭一身衣服，选件随身物品。搭配好后，可以保存图片或复制地址栏里的链接分享。
+			</p>
+		</div>
+
+		<FigureMaker client:only="react" />
+	</div>
+</BaseLayout>

@@ -1,0 +1,3531 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "pool-slide-story",
+	"type": "dish",
+	"label": "料理食谱与店铺契合度",
+	"columns": {
+		"ingredients": {
+			"label": "食材"
+		},
+		"price": {
+			"label": "基础价格"
+		},
+		"popularity": {
+			"label": "基础人气"
+		},
+		"taste": {
+			"label": "基础味道"
+		},
+		"appearance": {
+			"label": "基础外观"
+		},
+		"upkeep": {
+			"label": "基础维持费"
+		},
+		"good": {
+			"label": "契合店铺"
+		},
+		"poor": {
+			"label": "不契合店铺"
+		},
+		"shopGate": {
+			"label": "建店发现所需的顾客愿望"
+		}
+	},
+	"items": [
+		{
+			"id": "dish-1",
+			"names": {
+				"zh-Hans": "柠檬汁",
+				"zh-Hant": "檸檬水",
+				"ja": "レモネード",
+				"en": "Lemonade"
+			},
+			"category": "饮品",
+			"unlock": {
+				"zh-Hans": "料理Lv2时发现；建造果汁吧时发现"
+			},
+			"stats": {
+				"ingredients": "柠檬 + 柠檬 + 气泡水",
+				"price": 110,
+				"popularity": 20,
+				"taste": 33,
+				"appearance": 33,
+				"upkeep": 22,
+				"good": "自动售货机、刨冰店、可丽饼店、果汁吧、西点茶室",
+				"poor": "蛋糕店、烧烤店",
+				"shopGate": "时尚女子的愿望2（Lv12：拥有泳圈梦幻虎鲸）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 1 行（编号 0）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 recipeData.txt 第 1 行（编号 0）、cookCombiData.txt 第 1 行（编号 0）、tenantData.txt 第 57 行（编号 56）、guestData.txt 第 38 行（编号 37）"
+		},
+		{
+			"id": "dish-2",
+			"names": {
+				"zh-Hans": "葡萄柚汁",
+				"zh-Hant": "葡萄柚汁",
+				"ja": "グレープフルーツジュース",
+				"en": "Grapefruit Juice"
+			},
+			"category": "饮品",
+			"stats": {
+				"ingredients": "葡萄柚 + 葡萄柚",
+				"price": 110,
+				"popularity": 20,
+				"taste": 28,
+				"appearance": 42,
+				"upkeep": 24,
+				"good": "自动售货机、可丽饼店、果汁吧",
+				"poor": "蛋糕店、烧烤店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 2 行（编号 1）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 recipeData.txt 第 2 行（编号 1）、cookCombiData.txt 第 2 行（编号 1）"
+		},
+		{
+			"id": "dish-3",
+			"names": {
+				"zh-Hans": "葡萄汁",
+				"zh-Hant": "葡萄汁",
+				"ja": "ブドウジュース",
+				"en": "Grape Juice"
+			},
+			"category": "饮品",
+			"stats": {
+				"ingredients": "葡萄 + 葡萄",
+				"price": 130,
+				"popularity": 20,
+				"taste": 23,
+				"appearance": 55,
+				"upkeep": 27,
+				"good": "自动售货机、可丽饼店、果汁吧、蛋糕店",
+				"poor": "烧烤店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 3 行（编号 2）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 recipeData.txt 第 3 行（编号 2）、cookCombiData.txt 第 3 行（编号 2）"
+		},
+		{
+			"id": "dish-4",
+			"names": {
+				"zh-Hans": "麝香葡萄汁",
+				"zh-Hant": "麝香葡萄汁",
+				"ja": "マスカットジュース",
+				"en": "White Grape Juice"
+			},
+			"category": "饮品",
+			"stats": {
+				"ingredients": "麝香葡萄 + 麝香葡萄",
+				"price": 130,
+				"popularity": 20,
+				"taste": 39,
+				"appearance": 39,
+				"upkeep": 27,
+				"good": "自动售货机、可丽饼店、果汁吧",
+				"poor": "烧烤店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 4 行（编号 3）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 recipeData.txt 第 4 行（编号 3）、cookCombiData.txt 第 4 行（编号 3）"
+		},
+		{
+			"id": "dish-5",
+			"names": {
+				"zh-Hans": "苹果汁",
+				"zh-Hant": "蘋果汁",
+				"ja": "リンゴジュース",
+				"en": "Apple Juice"
+			},
+			"category": "饮品",
+			"unlock": {
+				"zh-Hans": "料理Lv2时发现"
+			},
+			"stats": {
+				"ingredients": "苹果 + 苹果",
+				"price": 130,
+				"popularity": 20,
+				"taste": 47,
+				"appearance": 31,
+				"upkeep": 27,
+				"good": "自动售货机、可丽饼店、果汁吧",
+				"poor": "—"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 5 行（编号 4）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 recipeData.txt 第 5 行（编号 4）、cookCombiData.txt 第 5 行（编号 4）"
+		},
+		{
+			"id": "dish-6",
+			"names": {
+				"zh-Hans": "橘子汁",
+				"zh-Hant": "橘子汁",
+				"ja": "オレンジジュース",
+				"en": "Orange Juice"
+			},
+			"category": "饮品",
+			"stats": {
+				"ingredients": "香橙 + 香橙",
+				"price": 130,
+				"popularity": 20,
+				"taste": 47,
+				"appearance": 31,
+				"upkeep": 27,
+				"good": "自动售货机、可丽饼店、果汁吧",
+				"poor": "—"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 6 行（编号 5）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 recipeData.txt 第 6 行（编号 5）、cookCombiData.txt 第 6 行（编号 5）"
+		},
+		{
+			"id": "dish-7",
+			"names": {
+				"zh-Hans": "西瓜汁",
+				"zh-Hant": "西瓜汁",
+				"ja": "スイカジュース",
+				"en": "Watermelon Juice"
+			},
+			"category": "饮品",
+			"stats": {
+				"ingredients": "西瓜 + 西瓜",
+				"price": 150,
+				"popularity": 20,
+				"taste": 53,
+				"appearance": 35,
+				"upkeep": 31,
+				"good": "自动售货机、果汁吧",
+				"poor": "蛋糕店、点心摊"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 7 行（编号 6）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 recipeData.txt 第 7 行（编号 6）、cookCombiData.txt 第 7 行（编号 6）"
+		},
+		{
+			"id": "dish-8",
+			"names": {
+				"zh-Hans": "火龙果汁",
+				"zh-Hant": "火龍果汁",
+				"ja": "ドラゴンジュース",
+				"en": "Dragon Fruit Juice"
+			},
+			"category": "饮品",
+			"stats": {
+				"ingredients": "火龙果 + 火龙果",
+				"price": 150,
+				"popularity": 20,
+				"taste": 53,
+				"appearance": 35,
+				"upkeep": 31,
+				"good": "自动售货机、果汁吧、沙拉吧",
+				"poor": "—"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 8 行（编号 7）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 recipeData.txt 第 8 行（编号 7）、cookCombiData.txt 第 8 行（编号 7）"
+		},
+		{
+			"id": "dish-9",
+			"names": {
+				"zh-Hans": "木瓜汁",
+				"zh-Hant": "木瓜汁",
+				"ja": "パパイヤジュース",
+				"en": "Papaya Juice"
+			},
+			"category": "饮品",
+			"stats": {
+				"ingredients": "木瓜 + 木瓜",
+				"price": 150,
+				"popularity": 20,
+				"taste": 35,
+				"appearance": 53,
+				"upkeep": 31,
+				"good": "自动售货机、果汁吧",
+				"poor": "—"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 9 行（编号 8）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 recipeData.txt 第 9 行（编号 8）、cookCombiData.txt 第 9 行（编号 8）"
+		},
+		{
+			"id": "dish-10",
+			"names": {
+				"zh-Hans": "香蕉汁",
+				"zh-Hant": "香蕉汁",
+				"ja": "バナナジュース",
+				"en": "Banana Juice"
+			},
+			"category": "饮品",
+			"stats": {
+				"ingredients": "香蕉 + 香蕉",
+				"price": 170,
+				"popularity": 20,
+				"taste": 48,
+				"appearance": 48,
+				"upkeep": 34,
+				"good": "自动售货机、果汁吧、甜甜圈店、点心摊",
+				"poor": "—"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 10 行（编号 9）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 recipeData.txt 第 10 行（编号 9）、cookCombiData.txt 第 10 行（编号 9）"
+		},
+		{
+			"id": "dish-11",
+			"names": {
+				"zh-Hans": "菠萝汁",
+				"zh-Hant": "鳳梨汁",
+				"ja": "パイナップルジュース",
+				"en": "Pineapple Juice"
+			},
+			"category": "饮品",
+			"stats": {
+				"ingredients": "菠萝 + 菠萝",
+				"price": 170,
+				"popularity": 20,
+				"taste": 67,
+				"appearance": 29,
+				"upkeep": 34,
+				"good": "自动售货机、果汁吧",
+				"poor": "—"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 11 行（编号 10）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 recipeData.txt 第 11 行（编号 10）、cookCombiData.txt 第 11 行（编号 10）"
+		},
+		{
+			"id": "dish-12",
+			"names": {
+				"zh-Hans": "蓝莓汁",
+				"zh-Hant": "藍莓汁",
+				"ja": "ブルーベリージュース",
+				"en": "Blueberry Juice"
+			},
+			"category": "饮品",
+			"stats": {
+				"ingredients": "蓝莓 + 蓝莓",
+				"price": 130,
+				"popularity": 20,
+				"taste": 62,
+				"appearance": 16,
+				"upkeep": 27,
+				"good": "自动售货机、果汁吧、蛋糕店",
+				"poor": "—"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 12 行（编号 11）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 recipeData.txt 第 12 行（编号 11）、cookCombiData.txt 第 12 行（编号 11）"
+		},
+		{
+			"id": "dish-13",
+			"names": {
+				"zh-Hans": "覆盆子汁",
+				"zh-Hant": "覆盆子汁",
+				"ja": "ラズベリージュース",
+				"en": "Raspberry Juice"
+			},
+			"category": "饮品",
+			"stats": {
+				"ingredients": "树莓 + 树莓",
+				"price": 130,
+				"popularity": 20,
+				"taste": 39,
+				"appearance": 39,
+				"upkeep": 27,
+				"good": "自动售货机、可丽饼店、果汁吧",
+				"poor": "—"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 13 行（编号 12）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 recipeData.txt 第 13 行（编号 12）、cookCombiData.txt 第 13 行（编号 12）"
+		},
+		{
+			"id": "dish-14",
+			"names": {
+				"zh-Hans": "蜜桃汁",
+				"zh-Hant": "蜜桃汁",
+				"ja": "桃ジュース",
+				"en": "Peach Juice"
+			},
+			"category": "饮品",
+			"stats": {
+				"ingredients": "桃子 + 桃子",
+				"price": 200,
+				"popularity": 30,
+				"taste": 46,
+				"appearance": 70,
+				"upkeep": 41,
+				"good": "自动售货机、可丽饼店、果汁吧、西点茶室",
+				"poor": "—"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 14 行（编号 13）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 recipeData.txt 第 14 行（编号 13）、cookCombiData.txt 第 14 行（编号 13）"
+		},
+		{
+			"id": "dish-15",
+			"names": {
+				"zh-Hans": "奇异果汁",
+				"zh-Hant": "奇異果汁",
+				"ja": "キウイジュース",
+				"en": "Kiwi Juice"
+			},
+			"category": "饮品",
+			"stats": {
+				"ingredients": "奇异果 + 奇异果",
+				"price": 150,
+				"popularity": 20,
+				"taste": 26,
+				"appearance": 62,
+				"upkeep": 31,
+				"good": "自动售货机、果汁吧、西点茶室",
+				"poor": "点心摊"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 15 行（编号 14）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 recipeData.txt 第 15 行（编号 14）、cookCombiData.txt 第 15 行（编号 14）"
+		},
+		{
+			"id": "dish-16",
+			"names": {
+				"zh-Hans": "椰子汁",
+				"zh-Hant": "椰子汁",
+				"ja": "ココナッツジュース",
+				"en": "Coconut Water"
+			},
+			"category": "饮品",
+			"stats": {
+				"ingredients": "椰子 + 椰子",
+				"price": 170,
+				"popularity": 20,
+				"taste": 48,
+				"appearance": 48,
+				"upkeep": 34,
+				"good": "自动售货机、果汁吧、西点茶室、蛋糕店、沙拉吧",
+				"poor": "点心摊"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 16 行（编号 15）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 recipeData.txt 第 16 行（编号 15）、cookCombiData.txt 第 16 行（编号 15）"
+		},
+		{
+			"id": "dish-17",
+			"names": {
+				"zh-Hans": "葡萄果汁汽水",
+				"zh-Hant": "葡萄果汁汽水",
+				"ja": "ぶどうスカッシュ",
+				"en": "Grape Soda"
+			},
+			"category": "饮品",
+			"unlock": {
+				"zh-Hans": "料理Lv3时发现"
+			},
+			"stats": {
+				"ingredients": "葡萄 + 气泡水",
+				"price": 180,
+				"popularity": 30,
+				"taste": 62,
+				"appearance": 42,
+				"upkeep": 37,
+				"good": "自动售货机、果汁吧",
+				"poor": "—"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 17 行（编号 16）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 recipeData.txt 第 17 行（编号 16）、cookCombiData.txt 第 17 行（编号 16）"
+		},
+		{
+			"id": "dish-18",
+			"names": {
+				"zh-Hans": "麝香葡萄果汁汽水",
+				"zh-Hant": "麝香葡萄果汁汽水",
+				"ja": "マスカットスカッシュ",
+				"en": "White Grape Soda"
+			},
+			"category": "饮品",
+			"stats": {
+				"ingredients": "麝香葡萄 + 气泡水",
+				"price": 200,
+				"popularity": 30,
+				"taste": 58,
+				"appearance": 58,
+				"upkeep": 41,
+				"good": "自动售货机、果汁吧、点心摊",
+				"poor": "—"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 18 行（编号 17）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 recipeData.txt 第 18 行（编号 17）、cookCombiData.txt 第 18 行（编号 17）"
+		},
+		{
+			"id": "dish-19",
+			"names": {
+				"zh-Hans": "苹果汽水",
+				"zh-Hant": "蘋果汽水",
+				"ja": "りんごソーダ",
+				"en": "Apple Soda"
+			},
+			"category": "饮品",
+			"stats": {
+				"ingredients": "苹果 + 气泡水",
+				"price": 190,
+				"popularity": 30,
+				"taste": 32,
+				"appearance": 76,
+				"upkeep": 38,
+				"good": "自动售货机、果汁吧、点心摊",
+				"poor": "—"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 19 行（编号 18）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 recipeData.txt 第 19 行（编号 18）、cookCombiData.txt 第 19 行（编号 18）"
+		},
+		{
+			"id": "dish-20",
+			"names": {
+				"zh-Hans": "橘子汽水",
+				"zh-Hant": "橘子汽水",
+				"ja": "オレンジソーダ",
+				"en": "Orange Soda"
+			},
+			"category": "饮品",
+			"stats": {
+				"ingredients": "香橙 + 气泡水",
+				"price": 190,
+				"popularity": 30,
+				"taste": 32,
+				"appearance": 76,
+				"upkeep": 38,
+				"good": "自动售货机、果汁吧、点心摊",
+				"poor": "—"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 20 行（编号 19）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 recipeData.txt 第 20 行（编号 19）、cookCombiData.txt 第 20 行（编号 19）"
+		},
+		{
+			"id": "dish-21",
+			"names": {
+				"zh-Hans": "西瓜汽水",
+				"zh-Hant": "西瓜汽水",
+				"ja": "スイカソーダ",
+				"en": "Watermelon Soda"
+			},
+			"category": "饮品",
+			"stats": {
+				"ingredients": "西瓜 + 气泡水",
+				"price": 200,
+				"popularity": 30,
+				"taste": 70,
+				"appearance": 46,
+				"upkeep": 41,
+				"good": "自动售货机、果汁吧、西点茶室",
+				"poor": "—"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 21 行（编号 20）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 recipeData.txt 第 21 行（编号 20）、cookCombiData.txt 第 21 行（编号 20）"
+		},
+		{
+			"id": "dish-22",
+			"names": {
+				"zh-Hans": "哈密瓜汽水",
+				"zh-Hant": "哈密瓜汽水",
+				"ja": "メロンソーダ",
+				"en": "Melon Soda"
+			},
+			"category": "饮品",
+			"stats": {
+				"ingredients": "哈密瓜 + 气泡水",
+				"price": 220,
+				"popularity": 30,
+				"taste": 76,
+				"appearance": 50,
+				"upkeep": 46,
+				"good": "自动售货机、果汁吧、西点茶室",
+				"poor": "沙拉吧、点心摊"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 22 行（编号 21）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 recipeData.txt 第 22 行（编号 21）、cookCombiData.txt 第 22 行（编号 21）"
+		},
+		{
+			"id": "dish-23",
+			"names": {
+				"zh-Hans": "草莓欧蕾",
+				"zh-Hant": "草莓歐蕾",
+				"ja": "イチゴオレ",
+				"en": "Strawberry Milk"
+			},
+			"category": "饮品",
+			"stats": {
+				"ingredients": "草莓 + 牛奶",
+				"price": 190,
+				"popularity": 30,
+				"taste": 54,
+				"appearance": 54,
+				"upkeep": 38,
+				"good": "自动售货机、果汁吧、西点茶室、甜甜圈店、蛋糕店",
+				"poor": "—"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 23 行（编号 22）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 recipeData.txt 第 23 行（编号 22）、cookCombiData.txt 第 23 行（编号 22）"
+		},
+		{
+			"id": "dish-24",
+			"names": {
+				"zh-Hans": "火龙果汽水",
+				"zh-Hant": "火龍果汽水",
+				"ja": "ドラゴンスカッシュ",
+				"en": "Dragon Fruit Soda"
+			},
+			"category": "饮品",
+			"stats": {
+				"ingredients": "火龙果 + 气泡水",
+				"price": 240,
+				"popularity": 30,
+				"taste": 67,
+				"appearance": 67,
+				"upkeep": 49,
+				"good": "自动售货机、果汁吧、西点茶室、沙拉吧",
+				"poor": "—"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 24 行（编号 23）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 recipeData.txt 第 24 行（编号 23）、cookCombiData.txt 第 24 行（编号 23）"
+		},
+		{
+			"id": "dish-25",
+			"names": {
+				"zh-Hans": "香蕉欧蕾",
+				"zh-Hant": "香蕉歐蕾",
+				"ja": "バナナオレ",
+				"en": "Banana Milk"
+			},
+			"category": "饮品",
+			"unlock": {
+				"zh-Hans": "料理Lv4时发现"
+			},
+			"stats": {
+				"ingredients": "香蕉 + 牛奶",
+				"price": 220,
+				"popularity": 30,
+				"taste": 61,
+				"appearance": 61,
+				"upkeep": 44,
+				"good": "自动售货机、可丽饼店、果汁吧、西点茶室、甜甜圈店、蛋糕店、沙拉吧",
+				"poor": "点心摊"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 25 行（编号 24）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 recipeData.txt 第 25 行（编号 24）、cookCombiData.txt 第 25 行（编号 24）"
+		},
+		{
+			"id": "dish-26",
+			"names": {
+				"zh-Hans": "混合果汁",
+				"zh-Hant": "混合果汁",
+				"ja": "ミックスジュース",
+				"en": "Mixed Fruit Juice"
+			},
+			"category": "饮品",
+			"unlock": {
+				"zh-Hans": "料理Lv6时发现"
+			},
+			"stats": {
+				"ingredients": "香橙 + 香蕉 + 牛奶",
+				"price": 90,
+				"popularity": 10,
+				"taste": 29,
+				"appearance": 29,
+				"upkeep": 20,
+				"good": "自动售货机、可丽饼店、果汁吧、西点茶室、甜甜圈店",
+				"poor": "—"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 26 行（编号 25）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 recipeData.txt 第 26 行（编号 25）、cookCombiData.txt 第 26 行（编号 25）"
+		},
+		{
+			"id": "dish-27",
+			"names": {
+				"zh-Hans": "热带果汁",
+				"zh-Hant": "熱帶果汁",
+				"ja": "トロピカルジュース",
+				"en": "Tropical Fruit Juice"
+			},
+			"category": "饮品",
+			"unlock": {
+				"zh-Hans": "其他获得：插画家的愿望2（Lv12：拥有泳圈红色条纹）"
+			},
+			"stats": {
+				"ingredients": "火龙果 + 木瓜 + 菠萝 + 奇异果",
+				"price": 390,
+				"popularity": 50,
+				"taste": 42,
+				"appearance": 168,
+				"upkeep": 78,
+				"good": "自动售货机、刨冰店、冰淇淋车、可丽饼店、果汁吧、西点茶室、爆米花店、甜甜圈店、蛋糕店、美式热狗店、烧烤店",
+				"poor": "—"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 27 行（编号 26）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 recipeData.txt 第 27 行（编号 26）、cookCombiData.txt 第 27 行（编号 26）、guestData.txt 第 3 行（编号 2）"
+		},
+		{
+			"id": "dish-28",
+			"names": {
+				"zh-Hans": "波子汽水",
+				"zh-Hant": "彈珠汽水",
+				"ja": "ラムネ",
+				"en": "Lemonade"
+			},
+			"category": "饮品",
+			"unlock": {
+				"zh-Hans": "建造自动售货机时发现"
+			},
+			"stats": {
+				"ingredients": "薄荷 + 气泡水 + 柠檬",
+				"price": 110,
+				"popularity": 20,
+				"taste": 40,
+				"appearance": 26,
+				"upkeep": 22,
+				"good": "自动售货机、果汁吧、甜甜圈店",
+				"poor": "墨西哥玉米饼店、美式热狗店、烧烤店、披萨店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 28 行（编号 27）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 recipeData.txt 第 28 行（编号 27）、cookCombiData.txt 第 28 行（编号 27）"
+		},
+		{
+			"id": "dish-29",
+			"names": {
+				"zh-Hans": "罐装咖啡",
+				"zh-Hant": "罐裝咖啡",
+				"ja": "缶コーヒー",
+				"en": "Canned Coffee"
+			},
+			"category": "饮品",
+			"unlock": {
+				"zh-Hans": "料理Lv3时发现"
+			},
+			"stats": {
+				"ingredients": "咖啡豆 + 热水 + 砂糖",
+				"price": 130,
+				"popularity": 20,
+				"taste": 62,
+				"appearance": 16,
+				"upkeep": 27,
+				"good": "自动售货机、果汁吧",
+				"poor": "蛋糕店、咖哩店、美式热狗店、披萨店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 29 行（编号 28）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 recipeData.txt 第 29 行（编号 28）、cookCombiData.txt 第 29 行（编号 28）"
+		},
+		{
+			"id": "dish-30",
+			"names": {
+				"zh-Hans": "绿色蔬菜汁",
+				"zh-Hant": "綠色蔬菜汁",
+				"ja": "青汁",
+				"en": "Green Smoothie"
+			},
+			"category": "饮品",
+			"unlock": {
+				"zh-Hans": "满足其一即可：料理达到Lv7；饭草兔米的愿望2（Lv12：吃香橙）"
+			},
+			"stats": {
+				"ingredients": "青椒 + 卷心菜 + 青葱 + 番茄",
+				"price": 200,
+				"popularity": 30,
+				"taste": 104,
+				"appearance": 12,
+				"upkeep": 41,
+				"good": "果汁吧、西点茶室、沙拉吧、乌冬面店",
+				"poor": "美式热狗店、披萨店、炒面店、烤鸡串店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 30 行（编号 29）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 recipeData.txt 第 30 行（编号 29）、cookCombiData.txt 第 30 行（编号 29）、guestData.txt 第 20 行（编号 19）"
+		},
+		{
+			"id": "dish-31",
+			"names": {
+				"zh-Hans": "番茄汁",
+				"zh-Hant": "番茄汁",
+				"ja": "トマトジュース",
+				"en": "Tomato Juice"
+			},
+			"category": "饮品",
+			"unlock": {
+				"zh-Hans": "其他获得：教子型妈妈的愿望2（Lv12：室外泳池、微苦气味的泳池）"
+			},
+			"stats": {
+				"ingredients": "番茄 + 番茄",
+				"price": 200,
+				"popularity": 30,
+				"taste": 70,
+				"appearance": 46,
+				"upkeep": 41,
+				"good": "自动售货机、果汁吧、西点茶室",
+				"poor": "可丽饼店、甜甜圈店、蛋糕店、面包店、美式热狗店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 31 行（编号 30）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 recipeData.txt 第 31 行（编号 30）、cookCombiData.txt 第 31 行（编号 30）、guestData.txt 第 6 行（编号 5）"
+		},
+		{
+			"id": "dish-32",
+			"names": {
+				"zh-Hans": "雪顶汽水",
+				"zh-Hant": "冰淇淋汽水",
+				"ja": "クリームソーダ",
+				"en": "Cream Soda"
+			},
+			"category": "饮品",
+			"unlock": {
+				"zh-Hans": "料理Lv8时发现"
+			},
+			"stats": {
+				"ingredients": "牛奶 + 哈密瓜 + 冰块 + 气泡水",
+				"price": 310,
+				"popularity": 40,
+				"taste": 34,
+				"appearance": 138,
+				"upkeep": 63,
+				"good": "刨冰店、果汁吧、西点茶室、点心摊",
+				"poor": "咖哩店、汉堡包店、美式热狗店、烧烤店、披萨店、饭团店、章鱼烧店、炒面店、烤鸡串店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 32 行（编号 31）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 recipeData.txt 第 32 行（编号 31）、cookCombiData.txt 第 32 行（编号 31）"
+		},
+		{
+			"id": "dish-33",
+			"names": {
+				"zh-Hans": "雪顶咖啡",
+				"zh-Hant": "漂浮咖啡",
+				"ja": "コーヒーフロート",
+				"en": "Affogato"
+			},
+			"category": "饮品",
+			"stats": {
+				"ingredients": "牛奶 + 咖啡豆 + 冰块 + 砂糖",
+				"price": 310,
+				"popularity": 40,
+				"taste": 52,
+				"appearance": 120,
+				"upkeep": 63,
+				"good": "刨冰店、果汁吧、西点茶室",
+				"poor": "汉堡包店、美式热狗店、点心摊、烧烤店、披萨店、饭团店、章鱼烧店、炒面店、烤鸡串店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 33 行（编号 32）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 recipeData.txt 第 33 行（编号 32）、cookCombiData.txt 第 33 行（编号 32）"
+		},
+		{
+			"id": "dish-34",
+			"names": {
+				"zh-Hans": "汽水棒冰",
+				"zh-Hant": "汽水冰棒",
+				"ja": "ソーダキャンディ",
+				"en": "Soda Popsicle"
+			},
+			"category": "甜点",
+			"unlock": {
+				"zh-Hans": "建造冰淇淋车时发现"
+			},
+			"stats": {
+				"ingredients": "气泡水 + 柠檬 + 冰块",
+				"price": 170,
+				"popularity": 20,
+				"taste": 43,
+				"appearance": 53,
+				"upkeep": 34,
+				"good": "刨冰店、冰淇淋车",
+				"poor": "咖哩店、墨西哥玉米饼店、汉堡包店、美式热狗店、烧烤店、披萨店、饭团店、章鱼烧店、炒面店、烤鸡串店",
+				"shopGate": "插画家的愿望1（Lv3：使用可丽饼店）。可丽饼店在第1年第3个月以后通过剧情事件解锁。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 34 行（编号 33）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 recipeData.txt 第 34 行（编号 33）、cookCombiData.txt 第 34 行（编号 33）、tenantData.txt 第 55 行（编号 54）、guestData.txt 第 3 行（编号 2）、events.txt 第 45 行（编号 44）"
+		},
+		{
+			"id": "dish-35",
+			"names": {
+				"zh-Hans": "西瓜棒冰",
+				"zh-Hant": "西瓜冰棒",
+				"ja": "スイカキャンディ",
+				"en": "Watermelon Popsicle"
+			},
+			"category": "甜点",
+			"stats": {
+				"ingredients": "西瓜 + 冰块",
+				"price": 170,
+				"popularity": 20,
+				"taste": 34,
+				"appearance": 62,
+				"upkeep": 34,
+				"good": "刨冰店、冰淇淋车",
+				"poor": "咖哩店、墨西哥玉米饼店、汉堡包店、美式热狗店、烧烤店、披萨店、饭团店、章鱼烧店、炒面店、烤鸡串店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 35 行（编号 34）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 recipeData.txt 第 35 行（编号 34）、cookCombiData.txt 第 35 行（编号 34）"
+		},
+		{
+			"id": "dish-36",
+			"names": {
+				"zh-Hans": "可乐棒冰",
+				"zh-Hant": "可樂冰棒",
+				"ja": "コーラキャンディ",
+				"en": "Cola Popsicle"
+			},
+			"category": "甜点",
+			"stats": {
+				"ingredients": "可乐 + 冰块",
+				"price": 200,
+				"popularity": 30,
+				"taste": 41,
+				"appearance": 75,
+				"upkeep": 41,
+				"good": "刨冰店、冰淇淋车",
+				"poor": "咖哩店、墨西哥玉米饼店、汉堡包店、美式热狗店、烧烤店、披萨店、饭团店、章鱼烧店、炒面店、烤鸡串店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 36 行（编号 35）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 recipeData.txt 第 36 行（编号 35）、cookCombiData.txt 第 36 行（编号 35）"
+		},
+		{
+			"id": "dish-37",
+			"names": {
+				"zh-Hans": "香草冰淇淋",
+				"zh-Hant": "香草冰淇淋",
+				"ja": "バニラアイス",
+				"en": "Vanilla Ice Cream"
+			},
+			"category": "甜点",
+			"stats": {
+				"ingredients": "牛奶 + 冰块 + 焦糖",
+				"price": 200,
+				"popularity": 30,
+				"taste": 52,
+				"appearance": 64,
+				"upkeep": 41,
+				"good": "刨冰店、冰淇淋车、蛋糕店、沙拉吧",
+				"poor": "咖哩店、墨西哥玉米饼店、汉堡包店、美式热狗店、烧烤店、披萨店、饭团店、章鱼烧店、炒面店、烤鸡串店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 37 行（编号 36）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 recipeData.txt 第 37 行（编号 36）、cookCombiData.txt 第 37 行（编号 36）"
+		},
+		{
+			"id": "dish-38",
+			"names": {
+				"zh-Hans": "巧克力冰淇淋",
+				"zh-Hant": "巧克力冰淇淋",
+				"ja": "チョコアイス",
+				"en": "Chocolate Ice Cream"
+			},
+			"category": "甜点",
+			"stats": {
+				"ingredients": "巧克力 + 牛奶 + 冰块 + 焦糖",
+				"price": 240,
+				"popularity": 30,
+				"taste": 80,
+				"appearance": 54,
+				"upkeep": 49,
+				"good": "刨冰店、冰淇淋车、蛋糕店",
+				"poor": "咖哩店、墨西哥玉米饼店、汉堡包店、美式热狗店、烧烤店、披萨店、饭团店、章鱼烧店、炒面店、烤鸡串店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 38 行（编号 37）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 recipeData.txt 第 38 行（编号 37）、cookCombiData.txt 第 38 行（编号 37）"
+		},
+		{
+			"id": "dish-39",
+			"names": {
+				"zh-Hans": "薄荷巧克力冰淇淋",
+				"zh-Hant": "薄荷巧克力冰淇淋",
+				"ja": "チョコミントアイス",
+				"en": "Choco Mint Ice Cream"
+			},
+			"category": "甜点",
+			"unlock": {
+				"zh-Hans": "料理Lv9时发现"
+			},
+			"stats": {
+				"ingredients": "巧克力 + 牛奶 + 冰块 + 薄荷",
+				"price": 240,
+				"popularity": 30,
+				"taste": 40,
+				"appearance": 94,
+				"upkeep": 49,
+				"good": "刨冰店、冰淇淋车、蛋糕店、点心摊",
+				"poor": "咖哩店、墨西哥玉米饼店、汉堡包店、美式热狗店、烧烤店、披萨店、饭团店、章鱼烧店、炒面店、烤鸡串店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 39 行（编号 38）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 recipeData.txt 第 39 行（编号 38）、cookCombiData.txt 第 39 行（编号 38）"
+		},
+		{
+			"id": "dish-40",
+			"names": {
+				"zh-Hans": "草莓冰淇淋",
+				"zh-Hant": "草莓冰淇淋",
+				"ja": "イチゴアイス",
+				"en": "Strawberry Ice Cream"
+			},
+			"category": "甜点",
+			"stats": {
+				"ingredients": "草莓 + 牛奶 + 冰块 + 焦糖",
+				"price": 240,
+				"popularity": 30,
+				"taste": 54,
+				"appearance": 80,
+				"upkeep": 49,
+				"good": "刨冰店、冰淇淋车、蛋糕店、沙拉吧",
+				"poor": "咖哩店、墨西哥玉米饼店、汉堡包店、美式热狗店、烧烤店、披萨店、饭团店、章鱼烧店、炒面店、烤鸡串店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 40 行（编号 39）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 recipeData.txt 第 40 行（编号 39）、cookCombiData.txt 第 40 行（编号 39）"
+		},
+		{
+			"id": "dish-41",
+			"names": {
+				"zh-Hans": "抹茶冰淇淋",
+				"zh-Hant": "抹茶冰淇淋",
+				"ja": "抹茶アイス",
+				"en": "Matcha Ice Cream"
+			},
+			"category": "甜点",
+			"stats": {
+				"ingredients": "抹茶 + 牛奶 + 冰块 + 焦糖",
+				"price": 280,
+				"popularity": 40,
+				"taste": 69,
+				"appearance": 85,
+				"upkeep": 56,
+				"good": "冰淇淋车、蛋糕店",
+				"poor": "咖哩店、墨西哥玉米饼店、汉堡包店、美式热狗店、烧烤店、披萨店、章鱼烧店、炒面店、烤鸡串店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 41 行（编号 40）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 recipeData.txt 第 41 行（编号 40）、cookCombiData.txt 第 41 行（编号 40）"
+		},
+		{
+			"id": "dish-42",
+			"names": {
+				"zh-Hans": "三色冰淇淋",
+				"zh-Hant": "三球冰淇淋",
+				"ja": "トリプルアイス",
+				"en": "Triple Ice Cream"
+			},
+			"category": "甜点",
+			"unlock": {
+				"zh-Hans": "料理Lv10时发现"
+			},
+			"stats": {
+				"ingredients": "牛奶 + 砂糖 + 冰块 + 薄荷 + 巧克力",
+				"price": 390,
+				"popularity": 50,
+				"taste": 63,
+				"appearance": 147,
+				"upkeep": 78,
+				"good": "冰淇淋车、蛋糕店、沙拉吧",
+				"poor": "咖哩店、墨西哥玉米饼店、烧烤店、披萨店、饭团店、章鱼烧店、炒面店、烤鸡串店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 42 行（编号 41）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 recipeData.txt 第 42 行（编号 41）、cookCombiData.txt 第 42 行（编号 41）"
+		},
+		{
+			"id": "dish-43",
+			"names": {
+				"zh-Hans": "甜筒",
+				"zh-Hant": "霜淇淋",
+				"ja": "ソフトクリーム",
+				"en": "Soft-Serve Ice Cream"
+			},
+			"category": "甜点",
+			"stats": {
+				"ingredients": "牛奶 + 砂糖 + 冰块 + 黄油",
+				"price": 240,
+				"popularity": 30,
+				"taste": 47,
+				"appearance": 87,
+				"upkeep": 49,
+				"good": "冰淇淋车、西点茶室、蛋糕店、沙拉吧、汉堡包店、美式热狗店",
+				"poor": "咖哩店、墨西哥玉米饼店、烧烤店、披萨店、饭团店、章鱼烧店、炒面店、烤鸡串店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 43 行（编号 42）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 recipeData.txt 第 43 行（编号 42）、cookCombiData.txt 第 43 行（编号 42）"
+		},
+		{
+			"id": "dish-44",
+			"names": {
+				"zh-Hans": "咖啡甜筒",
+				"zh-Hant": "咖啡霜淇淋",
+				"ja": "コーヒーソフト",
+				"en": "Coffee Soft-Serve"
+			},
+			"category": "甜点",
+			"stats": {
+				"ingredients": "牛奶 + 砂糖 + 冰块 + 黄油 + 咖啡豆",
+				"price": 280,
+				"popularity": 40,
+				"taste": 69,
+				"appearance": 85,
+				"upkeep": 56,
+				"good": "冰淇淋车、西点茶室、蛋糕店",
+				"poor": "咖哩店、墨西哥玉米饼店、点心摊、烧烤店、披萨店、饭团店、章鱼烧店、炒面店、烤鸡串店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 44 行（编号 43）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 recipeData.txt 第 44 行（编号 43）、cookCombiData.txt 第 44 行（编号 43）"
+		},
+		{
+			"id": "dish-45",
+			"names": {
+				"zh-Hans": "可丽饼",
+				"zh-Hant": "可麗餅",
+				"ja": "クレープ",
+				"en": "Crepe"
+			},
+			"category": "甜点",
+			"unlock": {
+				"zh-Hans": "建造可丽饼店时发现（第1年第3个月起，通过剧情事件解锁店铺）"
+			},
+			"stats": {
+				"ingredients": "面粉 + 鸡蛋 + 牛奶",
+				"price": 240,
+				"popularity": 30,
+				"taste": 74,
+				"appearance": 60,
+				"upkeep": 49,
+				"good": "可丽饼店、烤鸡串店",
+				"poor": "饭团店、章鱼烧店、炒面店、拉面店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 45 行（编号 44）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 recipeData.txt 第 45 行（编号 44）、cookCombiData.txt 第 45 行（编号 44）、events.txt 第 45 行（编号 44）"
+		},
+		{
+			"id": "dish-46",
+			"names": {
+				"zh-Hans": "水果可丽饼",
+				"zh-Hant": "水果可麗餅",
+				"ja": "フルーツクレープ",
+				"en": "Fruity Crepe"
+			},
+			"category": "甜点",
+			"stats": {
+				"ingredients": "面粉 + 鸡蛋 + 水果类",
+				"price": 310,
+				"popularity": 40,
+				"taste": 77,
+				"appearance": 95,
+				"upkeep": 63,
+				"good": "可丽饼店、蛋糕店",
+				"poor": "饭团店、章鱼烧店、炒面店、拉面店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 46 行（编号 45）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 recipeData.txt 第 46 行（编号 45）、cookCombiData.txt 第 46 行（编号 45）"
+		},
+		{
+			"id": "dish-47",
+			"names": {
+				"zh-Hans": "巧克力可丽饼",
+				"zh-Hant": "巧克力可麗餅",
+				"ja": "チョコクレープ",
+				"en": "Choco Crepe"
+			},
+			"category": "甜点",
+			"stats": {
+				"ingredients": "面粉 + 鸡蛋 + 巧克力",
+				"price": 310,
+				"popularity": 40,
+				"taste": 60,
+				"appearance": 112,
+				"upkeep": 63,
+				"good": "可丽饼店、蛋糕店",
+				"poor": "饭团店、章鱼烧店、炒面店、拉面店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 47 行（编号 46）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 recipeData.txt 第 47 行（编号 46）、cookCombiData.txt 第 47 行（编号 46）"
+		},
+		{
+			"id": "dish-48",
+			"names": {
+				"zh-Hans": "小仓红豆抹茶可丽饼",
+				"zh-Hant": "小倉紅豆抹茶可麗餅",
+				"ja": "小倉抹茶クレープ",
+				"en": "Matcha Hazelnut Crepe"
+			},
+			"category": "甜点",
+			"stats": {
+				"ingredients": "面粉 + 鸡蛋 + 抹茶 + 红豆馅",
+				"price": 310,
+				"popularity": 40,
+				"taste": 34,
+				"appearance": 138,
+				"upkeep": 63,
+				"good": "可丽饼店、点心摊",
+				"poor": "饭团店、章鱼烧店、炒面店、拉面店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 48 行（编号 47）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 recipeData.txt 第 48 行（编号 47）、cookCombiData.txt 第 48 行（编号 47）"
+		},
+		{
+			"id": "dish-49",
+			"names": {
+				"zh-Hans": "鸡蛋可丽饼",
+				"zh-Hant": "雞蛋可麗餅",
+				"ja": "たまごクレープ",
+				"en": "Egg Crepe"
+			},
+			"category": "简餐",
+			"stats": {
+				"ingredients": "面粉 + 鸡蛋 + 美乃滋",
+				"price": 310,
+				"popularity": 40,
+				"taste": 138,
+				"appearance": 34,
+				"upkeep": 63,
+				"good": "可丽饼店、点心摊、烤鸡串店",
+				"poor": "果汁吧、拉面店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 49 行（编号 48）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 recipeData.txt 第 49 行（编号 48）、cookCombiData.txt 第 49 行（编号 48）"
+		},
+		{
+			"id": "dish-50",
+			"names": {
+				"zh-Hans": "鸡肉可丽饼",
+				"zh-Hant": "雞肉可麗餅",
+				"ja": "チキンクレープ",
+				"en": "Chicken Crepe"
+			},
+			"category": "简餐",
+			"stats": {
+				"ingredients": "面粉 + 鸡蛋 + 鸡肉",
+				"price": 350,
+				"popularity": 50,
+				"taste": 154,
+				"appearance": 38,
+				"upkeep": 70,
+				"good": "可丽饼店、咖哩店、汉堡包店、烤鸡串店",
+				"poor": "果汁吧、拉面店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 50 行（编号 49）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 recipeData.txt 第 50 行（编号 49）、cookCombiData.txt 第 50 行（编号 49）"
+		},
+		{
+			"id": "dish-51",
+			"names": {
+				"zh-Hans": "蔬菜可丽饼",
+				"zh-Hant": "蔬菜可麗餅",
+				"ja": "野菜クレープ",
+				"en": "Veggie Crepe"
+			},
+			"category": "简餐",
+			"stats": {
+				"ingredients": "面粉 + 鸡蛋 + 蔬菜类",
+				"price": 350,
+				"popularity": 50,
+				"taste": 134,
+				"appearance": 58,
+				"upkeep": 70,
+				"good": "可丽饼店、沙拉吧、汉堡包店、披萨店",
+				"poor": "蛋糕店、拉面店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 51 行（编号 50）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 recipeData.txt 第 51 行（编号 50）、cookCombiData.txt 第 51 行（编号 50）"
+		},
+		{
+			"id": "dish-52",
+			"names": {
+				"zh-Hans": "金枪鱼美乃滋可丽饼",
+				"zh-Hant": "鮪魚美乃滋可麗餅",
+				"ja": "ツナマヨクレープ",
+				"en": "Tuna Mayo Crepe"
+			},
+			"category": "简餐",
+			"stats": {
+				"ingredients": "面粉 + 鸡蛋 + 美乃滋 + 鱼类",
+				"price": 350,
+				"popularity": 50,
+				"taste": 125,
+				"appearance": 67,
+				"upkeep": 70,
+				"good": "可丽饼店、墨西哥玉米饼店、汉堡包店、烤鸡串店、寿司店",
+				"poor": "拉面店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 52 行（编号 51）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 recipeData.txt 第 52 行（编号 51）、cookCombiData.txt 第 52 行（编号 51）"
+		},
+		{
+			"id": "dish-53",
+			"names": {
+				"zh-Hans": "超巨大可丽饼",
+				"zh-Hant": "超巨大可麗餅",
+				"ja": "メガ盛りクレープ",
+				"en": "Deluxe Crepe"
+			},
+			"category": "甜点",
+			"unlock": {
+				"zh-Hans": "料理Lv5时发现"
+			},
+			"stats": {
+				"ingredients": "面粉 + 鸡蛋 + 水果类 + 水果类 + 水果类",
+				"price": 460,
+				"popularity": 60,
+				"taste": 112,
+				"appearance": 136,
+				"upkeep": 92,
+				"good": "可丽饼店、甜甜圈店、蛋糕店、面包店",
+				"poor": "饭团店、拉面店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 53 行（编号 52）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 recipeData.txt 第 53 行（编号 52）、cookCombiData.txt 第 53 行（编号 52）"
+		},
+		{
+			"id": "dish-54",
+			"names": {
+				"zh-Hans": "甜甜圈",
+				"zh-Hant": "甜甜圈",
+				"ja": "ドーナツ",
+				"en": "Donut"
+			},
+			"category": "甜点",
+			"unlock": {
+				"zh-Hans": "建造甜甜圈店时发现"
+			},
+			"stats": {
+				"ingredients": "面粉 + 砂糖 + 色拉油",
+				"price": 150,
+				"popularity": 20,
+				"taste": 40,
+				"appearance": 48,
+				"upkeep": 31,
+				"good": "爆米花店、甜甜圈店、蛋糕店、汉堡包店",
+				"poor": "饭团店、拉面店",
+				"shopGate": "花道家的愿望1（Lv5：室外泳池、花卉气味的泳池）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 54 行（编号 53）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 recipeData.txt 第 54 行（编号 53）、cookCombiData.txt 第 54 行（编号 53）、tenantData.txt 第 60 行（编号 59）、guestData.txt 第 19 行（编号 18）"
+		},
+		{
+			"id": "dish-55",
+			"names": {
+				"zh-Hans": "巧克力甜甜圈",
+				"zh-Hant": "巧克力甜甜圈",
+				"ja": "チョコドーナツ",
+				"en": "Chocolate Donut"
+			},
+			"category": "甜点",
+			"stats": {
+				"ingredients": "面粉 + 砂糖 + 色拉油 + 巧克力",
+				"price": 170,
+				"popularity": 20,
+				"taste": 35,
+				"appearance": 65,
+				"upkeep": 35,
+				"good": "爆米花店、甜甜圈店",
+				"poor": "饭团店、拉面店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 55 行（编号 54）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 recipeData.txt 第 55 行（编号 54）、cookCombiData.txt 第 55 行（编号 54）"
+		},
+		{
+			"id": "dish-56",
+			"names": {
+				"zh-Hans": "草莓甜甜圈",
+				"zh-Hant": "草莓甜甜圈",
+				"ja": "いちごドーナツ",
+				"en": "Strawberry Donut"
+			},
+			"category": "甜点",
+			"stats": {
+				"ingredients": "面粉 + 砂糖 + 色拉油 + 草莓",
+				"price": 200,
+				"popularity": 30,
+				"taste": 35,
+				"appearance": 81,
+				"upkeep": 41,
+				"good": "爆米花店、甜甜圈店",
+				"poor": "饭团店、拉面店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 56 行（编号 55）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 recipeData.txt 第 56 行（编号 55）、cookCombiData.txt 第 56 行（编号 55）"
+		},
+		{
+			"id": "dish-57",
+			"names": {
+				"zh-Hans": "牛奶甜甜圈",
+				"zh-Hant": "牛奶甜甜圈",
+				"ja": "ミルクドーナツ",
+				"en": "Milk Donut"
+			},
+			"category": "甜点",
+			"stats": {
+				"ingredients": "面粉 + 砂糖 + 色拉油 + 牛奶",
+				"price": 200,
+				"popularity": 30,
+				"taste": 52,
+				"appearance": 64,
+				"upkeep": 41,
+				"good": "爆米花店、甜甜圈店、蛋糕店",
+				"poor": "饭团店、拉面店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 57 行（编号 56）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 recipeData.txt 第 57 行（编号 56）、cookCombiData.txt 第 57 行（编号 56）"
+		},
+		{
+			"id": "dish-58",
+			"names": {
+				"zh-Hans": "抹茶甜甜圈",
+				"zh-Hant": "抹茶甜甜圈",
+				"ja": "抹茶ドーナツ",
+				"en": "Matcha Donut"
+			},
+			"category": "甜点",
+			"stats": {
+				"ingredients": "面粉 + 砂糖 + 色拉油 + 抹茶",
+				"price": 220,
+				"popularity": 30,
+				"taste": 55,
+				"appearance": 67,
+				"upkeep": 44,
+				"good": "爆米花店、甜甜圈店、美式热狗店",
+				"poor": "饭团店、拉面店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 58 行（编号 57）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 recipeData.txt 第 58 行（编号 57）、cookCombiData.txt 第 58 行（编号 57）"
+		},
+		{
+			"id": "dish-59",
+			"names": {
+				"zh-Hans": "吉拿果",
+				"zh-Hant": "吉拿棒",
+				"ja": "チュロス",
+				"en": "Churros"
+			},
+			"category": "甜点",
+			"unlock": {
+				"zh-Hans": "其他获得：高中生的愿望2（Lv12：使用白色无纹椅）"
+			},
+			"stats": {
+				"ingredients": "面粉 + 砂糖 + 色拉油 + 杏仁",
+				"price": 220,
+				"popularity": 30,
+				"taste": 37,
+				"appearance": 85,
+				"upkeep": 44,
+				"good": "爆米花店、甜甜圈店、面包店、烧烤店",
+				"poor": "点心摊、饭团店、拉面店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 59 行（编号 58）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 recipeData.txt 第 59 行（编号 58）、cookCombiData.txt 第 59 行（编号 58）、guestData.txt 第 12 行（编号 11）"
+		},
+		{
+			"id": "dish-60",
+			"names": {
+				"zh-Hans": "红豆面包",
+				"zh-Hant": "紅豆麵包",
+				"ja": "あんパン",
+				"en": "Hazelnut Bun"
+			},
+			"category": "简餐",
+			"stats": {
+				"ingredients": "面粉 + 酵母菌 + 红豆馅",
+				"price": 170,
+				"popularity": 20,
+				"taste": 58,
+				"appearance": 38,
+				"upkeep": 34,
+				"good": "甜甜圈店、面包店、美式热狗店",
+				"poor": "冰淇淋车、饭团店、拉面店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 60 行（编号 59）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 recipeData.txt 第 60 行（编号 59）、cookCombiData.txt 第 60 行（编号 59）"
+		},
+		{
+			"id": "dish-61",
+			"names": {
+				"zh-Hans": "哈密瓜面包",
+				"zh-Hant": "哈密瓜麵包",
+				"ja": "メロンパン",
+				"en": "Melon Bun"
+			},
+			"category": "简餐",
+			"unlock": {
+				"zh-Hans": "建造面包店时发现"
+			},
+			"stats": {
+				"ingredients": "面粉 + 酵母菌 + 哈密瓜",
+				"price": 240,
+				"popularity": 30,
+				"taste": 40,
+				"appearance": 94,
+				"upkeep": 49,
+				"good": "甜甜圈店、面包店",
+				"poor": "冰淇淋车、饭团店、拉面店",
+				"shopGate": "伐木工的愿望2（Lv12：室外泳池、森林气味的泳池、绿泳池）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 61 行（编号 60）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 recipeData.txt 第 61 行（编号 60）、cookCombiData.txt 第 61 行（编号 60）、tenantData.txt 第 64 行（编号 63）、guestData.txt 第 18 行（编号 17）"
+		},
+		{
+			"id": "dish-62",
+			"names": {
+				"zh-Hans": "可颂面包",
+				"zh-Hant": "可頌麵包",
+				"ja": "クロワッサン",
+				"en": "Croissant"
+			},
+			"category": "简餐",
+			"stats": {
+				"ingredients": "面粉 + 酵母菌 + 黄油",
+				"price": 240,
+				"popularity": 30,
+				"taste": 47,
+				"appearance": 87,
+				"upkeep": 49,
+				"good": "甜甜圈店、蛋糕店、面包店",
+				"poor": "冰淇淋车、果汁吧、饭团店、拉面店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 62 行（编号 61）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 recipeData.txt 第 62 行（编号 61）、cookCombiData.txt 第 62 行（编号 61）"
+		},
+		{
+			"id": "dish-63",
+			"names": {
+				"zh-Hans": "巧克力海螺卷",
+				"zh-Hant": "巧克力螺旋卷",
+				"ja": "チョココロネ",
+				"en": "Pain au Chocolat"
+			},
+			"category": "简餐",
+			"stats": {
+				"ingredients": "面粉 + 酵母菌 + 巧克力",
+				"price": 280,
+				"popularity": 40,
+				"taste": 69,
+				"appearance": 85,
+				"upkeep": 56,
+				"good": "甜甜圈店、面包店",
+				"poor": "冰淇淋车、果汁吧、饭团店、拉面店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 63 行（编号 62）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 recipeData.txt 第 63 行（编号 62）、cookCombiData.txt 第 63 行（编号 62）"
+		},
+		{
+			"id": "dish-64",
+			"names": {
+				"zh-Hans": "三明治",
+				"zh-Hant": "三明治",
+				"ja": "サンドイッチ",
+				"en": "Sandwich"
+			},
+			"category": "简餐",
+			"stats": {
+				"ingredients": "面粉 + 酵母菌 + 肉类 + 蔬菜类",
+				"price": 280,
+				"popularity": 40,
+				"taste": 92,
+				"appearance": 62,
+				"upkeep": 56,
+				"good": "西点茶室、甜甜圈店、沙拉吧、面包店、汉堡包店、披萨店",
+				"poor": "冰淇淋车、果汁吧、拉面店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 64 行（编号 63）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 recipeData.txt 第 64 行（编号 63）、cookCombiData.txt 第 64 行（编号 63）"
+		},
+		{
+			"id": "dish-65",
+			"names": {
+				"zh-Hans": "咖哩面包",
+				"zh-Hant": "咖哩麵包",
+				"ja": "カレーパン",
+				"en": "Curry Bun"
+			},
+			"category": "简餐",
+			"stats": {
+				"ingredients": "面粉 + 酵母菌 + 混合香辛料",
+				"price": 280,
+				"popularity": 40,
+				"taste": 108,
+				"appearance": 46,
+				"upkeep": 56,
+				"good": "甜甜圈店、咖哩店、面包店、烧烤店",
+				"poor": "冰淇淋车、果汁吧、拉面店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 65 行（编号 64）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 recipeData.txt 第 65 行（编号 64）、cookCombiData.txt 第 65 行（编号 64）"
+		},
+		{
+			"id": "dish-66",
+			"names": {
+				"zh-Hans": "法式火腿蛋吐司",
+				"zh-Hant": "法式火腿蛋吐司",
+				"ja": "クロックマダム",
+				"en": "Croque Madame"
+			},
+			"category": "简餐",
+			"stats": {
+				"ingredients": "面粉 + 酵母菌 + 鸡蛋 + 黄油",
+				"price": 310,
+				"popularity": 40,
+				"taste": 86,
+				"appearance": 86,
+				"upkeep": 63,
+				"good": "西点茶室、甜甜圈店、面包店、汉堡包店、烧烤店",
+				"poor": "冰淇淋车、果汁吧、披萨店、拉面店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 66 行（编号 65）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 recipeData.txt 第 66 行（编号 65）、cookCombiData.txt 第 66 行（编号 65）"
+		},
+		{
+			"id": "dish-67",
+			"names": {
+				"zh-Hans": "熊科斯面包",
+				"zh-Hant": "小熊麵包",
+				"ja": "クマックスパン",
+				"en": "Ku-max Bun"
+			},
+			"category": "简餐",
+			"unlock": {
+				"zh-Hans": "满足其一即可：料理达到Lv21；森野熊科斯的愿望3（Lv22：吃带骨肉）"
+			},
+			"stats": {
+				"ingredients": "面粉 + 酵母菌 + 三文鱼",
+				"price": 390,
+				"popularity": 50,
+				"taste": 63,
+				"appearance": 147,
+				"upkeep": 78,
+				"good": "甜甜圈店、面包店",
+				"poor": "冰淇淋车、果汁吧、饭团店、拉面店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 67 行（编号 66）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 recipeData.txt 第 67 行（编号 66）、cookCombiData.txt 第 67 行（编号 66）、guestData.txt 第 22 行（编号 21）"
+		},
+		{
+			"id": "dish-68",
+			"names": {
+				"zh-Hans": "开罗君面包",
+				"zh-Hant": "Kairo君麵包",
+				"ja": "カイロ君パン",
+				"en": "Kairo Bun"
+			},
+			"category": "简餐",
+			"stats": {
+				"ingredients": "面粉 + 酵母菌 + 木炭",
+				"price": 530,
+				"popularity": 70,
+				"taste": 57,
+				"appearance": 229,
+				"upkeep": 107,
+				"good": "甜甜圈店、面包店",
+				"poor": "冰淇淋车、果汁吧、饭团店、拉面店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 68 行（编号 67）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 recipeData.txt 第 68 行（编号 67）、cookCombiData.txt 第 68 行（编号 67）"
+		},
+		{
+			"id": "dish-69",
+			"names": {
+				"zh-Hans": "墨西哥玉米卷",
+				"zh-Hant": "墨西哥夾餅",
+				"ja": "タコス",
+				"en": "Taco"
+			},
+			"category": "简餐",
+			"unlock": {
+				"zh-Hans": "建造墨西哥玉米饼店时发现"
+			},
+			"stats": {
+				"ingredients": "玉米 + 卷心菜 + 肉类",
+				"price": 280,
+				"popularity": 40,
+				"taste": 108,
+				"appearance": 46,
+				"upkeep": 56,
+				"good": "西点茶室、沙拉吧、墨西哥玉米饼店、汉堡包店、章鱼烧店",
+				"poor": "冰淇淋车、果汁吧、拉面店",
+				"shopGate": "落语家的愿望1（Lv5：蓝泳池、香辛料气味的泳池）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 69 行（编号 68）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 recipeData.txt 第 69 行（编号 68）、cookCombiData.txt 第 69 行（编号 68）、tenantData.txt 第 65 行（编号 64）、guestData.txt 第 40 行（编号 39）"
+		},
+		{
+			"id": "dish-70",
+			"names": {
+				"zh-Hans": "汉堡包",
+				"zh-Hant": "漢堡",
+				"ja": "ハンバーガー",
+				"en": "Hamburger"
+			},
+			"category": "简餐",
+			"unlock": {
+				"zh-Hans": "建造汉堡包店时发现"
+			},
+			"stats": {
+				"ingredients": "面粉 + 酵母菌 + 牛肉",
+				"price": 240,
+				"popularity": 30,
+				"taste": 87,
+				"appearance": 47,
+				"upkeep": 49,
+				"good": "西点茶室、爆米花店、甜甜圈店、面包店、墨西哥玉米饼店、汉堡包店、美式热狗店",
+				"poor": "刨冰店",
+				"shopGate": "绘画名师的愿望2（Lv12：使用冰淇淋车）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 70 行（编号 69）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 recipeData.txt 第 70 行（编号 69）、cookCombiData.txt 第 70 行（编号 69）、tenantData.txt 第 66 行（编号 65）、guestData.txt 第 2 行（编号 1）"
+		},
+		{
+			"id": "dish-71",
+			"names": {
+				"zh-Hans": "芝士汉堡包",
+				"zh-Hant": "起司漢堡",
+				"ja": "チーズバーガー",
+				"en": "Cheeseburger"
+			},
+			"category": "简餐",
+			"stats": {
+				"ingredients": "面粉 + 酵母菌 + 牛肉 + 芝士",
+				"price": 280,
+				"popularity": 40,
+				"taste": 85,
+				"appearance": 69,
+				"upkeep": 56,
+				"good": "爆米花店、甜甜圈店、面包店、墨西哥玉米饼店、汉堡包店、美式热狗店",
+				"poor": "刨冰店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 71 行（编号 70）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 recipeData.txt 第 71 行（编号 70）、cookCombiData.txt 第 71 行（编号 70）"
+		},
+		{
+			"id": "dish-72",
+			"names": {
+				"zh-Hans": "美式热狗",
+				"zh-Hant": "美式熱狗",
+				"ja": "アメリカンドッグ",
+				"en": "Corn Dog"
+			},
+			"category": "简餐",
+			"unlock": {
+				"zh-Hans": "建造美式热狗店时发现"
+			},
+			"stats": {
+				"ingredients": "猪肉 + 面粉 + 番茄酱",
+				"price": 200,
+				"popularity": 30,
+				"taste": 70,
+				"appearance": 46,
+				"upkeep": 41,
+				"good": "爆米花店、墨西哥玉米饼店、汉堡包店、美式热狗店",
+				"poor": "寿司店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 72 行（编号 71）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 recipeData.txt 第 72 行（编号 71）、cookCombiData.txt 第 72 行（编号 71）"
+		},
+		{
+			"id": "dish-73",
+			"names": {
+				"zh-Hans": "德式香肠",
+				"zh-Hant": "德式香腸",
+				"ja": "フランクフルト",
+				"en": "Frankfurter"
+			},
+			"category": "简餐",
+			"stats": {
+				"ingredients": "猪肉 + 胡椒 + 番茄酱",
+				"price": 240,
+				"popularity": 30,
+				"taste": 94,
+				"appearance": 40,
+				"upkeep": 49,
+				"good": "爆米花店、墨西哥玉米饼店、汉堡包店、美式热狗店、烧烤店、关东煮店",
+				"poor": "寿司店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 73 行（编号 72）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 recipeData.txt 第 73 行（编号 72）、cookCombiData.txt 第 73 行（编号 72）"
+		},
+		{
+			"id": "dish-74",
+			"names": {
+				"zh-Hans": "炸鸡",
+				"zh-Hant": "炸雞",
+				"ja": "フライドチキン",
+				"en": "Fried Chicken"
+			},
+			"category": "简餐",
+			"unlock": {
+				"zh-Hans": "料理Lv11时发现"
+			},
+			"stats": {
+				"ingredients": "鸡肉 + 色拉油",
+				"price": 310,
+				"popularity": 40,
+				"taste": 86,
+				"appearance": 86,
+				"upkeep": 63,
+				"good": "爆米花店、甜甜圈店、汉堡包店、美式热狗店、烧烤店、关东煮店",
+				"poor": "刨冰店、冰淇淋车、寿司店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 74 行（编号 73）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 recipeData.txt 第 74 行（编号 73）、cookCombiData.txt 第 74 行（编号 73）"
+		},
+		{
+			"id": "dish-75",
+			"names": {
+				"zh-Hans": "肉包",
+				"zh-Hant": "肉包",
+				"ja": "肉まん",
+				"en": "Steamed Pork Bun"
+			},
+			"category": "简餐",
+			"unlock": {
+				"zh-Hans": "建造点心摊时发现"
+			},
+			"stats": {
+				"ingredients": "面粉 + 酵母菌 + 肉类 + 热水",
+				"price": 170,
+				"popularity": 20,
+				"taste": 58,
+				"appearance": 38,
+				"upkeep": 34,
+				"good": "自动售货机、甜甜圈店、点心摊、章鱼烧店",
+				"poor": "刨冰店、冰淇淋车、果汁吧、西点茶室、寿司店",
+				"shopGate": "时尚设计师的愿望1（Lv5：香辛料气味的泳池）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 75 行（编号 74）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 recipeData.txt 第 75 行（编号 74）、cookCombiData.txt 第 75 行（编号 74）、tenantData.txt 第 68 行（编号 67）、guestData.txt 第 59 行（编号 58）"
+		},
+		{
+			"id": "dish-76",
+			"names": {
+				"zh-Hans": "红豆包",
+				"zh-Hant": "紅豆包",
+				"ja": "あんまん",
+				"en": "Steamed Sweet Bun"
+			},
+			"category": "简餐",
+			"stats": {
+				"ingredients": "面粉 + 酵母菌 + 红豆馅 + 热水",
+				"price": 180,
+				"popularity": 30,
+				"taste": 42,
+				"appearance": 62,
+				"upkeep": 37,
+				"good": "自动售货机、甜甜圈店、点心摊、章鱼烧店",
+				"poor": "刨冰店、冰淇淋车、果汁吧、西点茶室、寿司店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 76 行（编号 75）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 recipeData.txt 第 76 行（编号 75）、cookCombiData.txt 第 76 行（编号 75）"
+		},
+		{
+			"id": "dish-77",
+			"names": {
+				"zh-Hans": "披萨包",
+				"zh-Hant": "披薩包",
+				"ja": "ピザまん",
+				"en": "Steamed Pizza Bun"
+			},
+			"category": "简餐",
+			"stats": {
+				"ingredients": "面粉 + 酵母菌 + 番茄 + 芝士 + 热水",
+				"price": 200,
+				"popularity": 30,
+				"taste": 58,
+				"appearance": 58,
+				"upkeep": 41,
+				"good": "自动售货机、甜甜圈店、点心摊、披萨店、章鱼烧店",
+				"poor": "刨冰店、冰淇淋车、果汁吧、西点茶室、寿司店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 77 行（编号 76）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 recipeData.txt 第 77 行（编号 76）、cookCombiData.txt 第 77 行（编号 76）"
+		},
+		{
+			"id": "dish-78",
+			"names": {
+				"zh-Hans": "烤肉串",
+				"zh-Hant": "烤肉串",
+				"ja": "BBQ串",
+				"en": "BBQ Kebab"
+			},
+			"category": "正餐",
+			"unlock": {
+				"zh-Hans": "建造烧烤店时发现"
+			},
+			"stats": {
+				"ingredients": "肉类 + 木炭 + 洋葱 + 青椒",
+				"price": 240,
+				"popularity": 30,
+				"taste": 101,
+				"appearance": 34,
+				"upkeep": 49,
+				"good": "咖哩店、烧烤店、炒面店、烤鸡串店",
+				"poor": "自动售货机、刨冰店、冰淇淋车、果汁吧、蛋糕店、沙拉吧、寿司店",
+				"shopGate": "国宝级人物的愿望1（Lv5：吃吉拿果）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 78 行（编号 77）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 recipeData.txt 第 78 行（编号 77）、cookCombiData.txt 第 78 行（编号 77）、tenantData.txt 第 69 行（编号 68）、guestData.txt 第 43 行（编号 42）"
+		},
+		{
+			"id": "dish-79",
+			"names": {
+				"zh-Hans": "带骨肉",
+				"zh-Hant": "漫畫肉",
+				"ja": "まんが肉",
+				"en": "Bone-in Roast"
+			},
+			"category": "正餐",
+			"unlock": {
+				"zh-Hans": "料理Lv19时发现"
+			},
+			"stats": {
+				"ingredients": "鸡肉 + 猪肉 + 牛肉",
+				"price": 240,
+				"popularity": 30,
+				"taste": 40,
+				"appearance": 94,
+				"upkeep": 49,
+				"good": "烧烤店、披萨店、炒面店、烤鸡串店",
+				"poor": "自动售货机、刨冰店、冰淇淋车、果汁吧、蛋糕店、沙拉吧、寿司店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 79 行（编号 78）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 recipeData.txt 第 79 行（编号 78）、cookCombiData.txt 第 79 行（编号 78）"
+		},
+		{
+			"id": "dish-80",
+			"names": {
+				"zh-Hans": "烤鱿鱼",
+				"zh-Hant": "烤魷魚",
+				"ja": "イカ焼き",
+				"en": "Fried Calamari"
+			},
+			"category": "简餐",
+			"stats": {
+				"ingredients": "鱿鱼 + 木炭",
+				"price": 280,
+				"popularity": 40,
+				"taste": 77,
+				"appearance": 77,
+				"upkeep": 56,
+				"good": "烧烤店、披萨店、章鱼烧店、烤鸡串店、关东煮店",
+				"poor": "刨冰店、冰淇淋车、果汁吧、西点茶室、蛋糕店、沙拉吧"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 80 行（编号 79）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 recipeData.txt 第 80 行（编号 79）、cookCombiData.txt 第 80 行（编号 79）"
+		},
+		{
+			"id": "dish-81",
+			"names": {
+				"zh-Hans": "烤玉米",
+				"zh-Hant": "烤玉米",
+				"ja": "焼きもろこし",
+				"en": "Corn on the Cob"
+			},
+			"category": "简餐",
+			"stats": {
+				"ingredients": "玉米 + 木炭",
+				"price": 240,
+				"popularity": 30,
+				"taste": 74,
+				"appearance": 60,
+				"upkeep": 49,
+				"good": "爆米花店、烧烤店、章鱼烧店、烤鸡串店",
+				"poor": "刨冰店、冰淇淋车、果汁吧、西点茶室、蛋糕店、沙拉吧、寿司店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 81 行（编号 80）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 recipeData.txt 第 81 行（编号 80）、cookCombiData.txt 第 81 行（编号 80）"
+		},
+		{
+			"id": "dish-82",
+			"names": {
+				"zh-Hans": "鸡腿肉串",
+				"zh-Hant": "雞腿肉串",
+				"ja": "もも串",
+				"en": "Chicken Thigh Kebab"
+			},
+			"category": "简餐",
+			"unlock": {
+				"zh-Hans": "建造烤鸡串店时发现"
+			},
+			"stats": {
+				"ingredients": "鸡肉 + 木炭 + 鸡蛋",
+				"price": 280,
+				"popularity": 40,
+				"taste": 92,
+				"appearance": 62,
+				"upkeep": 56,
+				"good": "点心摊、烧烤店、章鱼烧店、烤鸡串店、关东煮店",
+				"poor": "刨冰店、冰淇淋车、果汁吧、西点茶室、蛋糕店、沙拉吧",
+				"shopGate": "活泼小女孩的愿望2（Lv12：花卉气味的泳池、红泳池）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 82 行（编号 81）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 recipeData.txt 第 82 行（编号 81）、cookCombiData.txt 第 82 行（编号 81）、tenantData.txt 第 74 行（编号 73）、guestData.txt 第 52 行（编号 51）"
+		},
+		{
+			"id": "dish-83",
+			"names": {
+				"zh-Hans": "葱段鸡肉串",
+				"zh-Hant": "蔥燒雞肉",
+				"ja": "ねぎま",
+				"en": "Meat & Onion Kebab"
+			},
+			"category": "正餐",
+			"stats": {
+				"ingredients": "鸡肉 + 青葱",
+				"price": 280,
+				"popularity": 40,
+				"taste": 116,
+				"appearance": 39,
+				"upkeep": 56,
+				"good": "点心摊、烧烤店、章鱼烧店、烤鸡串店、关东煮店",
+				"poor": "刨冰店、冰淇淋车、果汁吧、西点茶室、蛋糕店、沙拉吧"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 83 行（编号 82）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 recipeData.txt 第 83 行（编号 82）、cookCombiData.txt 第 83 行（编号 82）"
+		},
+		{
+			"id": "dish-84",
+			"names": {
+				"zh-Hans": "肉丸",
+				"zh-Hant": "肉丸",
+				"ja": "つくね",
+				"en": "Meatball Kebab"
+			},
+			"category": "正餐",
+			"unlock": {
+				"zh-Hans": "料理Lv15时发现"
+			},
+			"stats": {
+				"ingredients": "鸡肉 + 木炭",
+				"price": 280,
+				"popularity": 40,
+				"taste": 116,
+				"appearance": 39,
+				"upkeep": 56,
+				"good": "点心摊、烧烤店、章鱼烧店、烤鸡串店、关东煮店",
+				"poor": "刨冰店、冰淇淋车、果汁吧、西点茶室、蛋糕店、沙拉吧"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 84 行（编号 83）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 recipeData.txt 第 84 行（编号 83）、cookCombiData.txt 第 84 行（编号 83）"
+		},
+		{
+			"id": "dish-85",
+			"names": {
+				"zh-Hans": "盐味饭团",
+				"zh-Hant": "鹽味飯糰",
+				"ja": "塩にぎり",
+				"en": "Rice Ball"
+			},
+			"category": "简餐",
+			"unlock": {
+				"zh-Hans": "建造饭团店时发现"
+			},
+			"stats": {
+				"ingredients": "白米 + 盐巴",
+				"price": 130,
+				"popularity": 20,
+				"taste": 47,
+				"appearance": 31,
+				"upkeep": 27,
+				"good": "咖哩店、饭团店、炒面店、烤鸡串店、寿司店",
+				"poor": "刨冰店、果汁吧、蛋糕店",
+				"shopGate": "绘画名师的愿望1（Lv2：香橙泳池）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 85 行（编号 84）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 recipeData.txt 第 85 行（编号 84）、cookCombiData.txt 第 85 行（编号 84）、tenantData.txt 第 71 行（编号 70）、guestData.txt 第 2 行（编号 1）"
+		},
+		{
+			"id": "dish-86",
+			"names": {
+				"zh-Hans": "三文鱼饭团",
+				"zh-Hant": "鮭魚飯糰",
+				"ja": "鮭おにぎり",
+				"en": "Salmon Rice Ball"
+			},
+			"category": "简餐",
+			"stats": {
+				"ingredients": "白米 + 盐巴 + 三文鱼",
+				"price": 150,
+				"popularity": 20,
+				"taste": 53,
+				"appearance": 35,
+				"upkeep": 31,
+				"good": "饭团店、炒面店、关东煮店、寿司店",
+				"poor": "刨冰店、果汁吧、蛋糕店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 86 行（编号 85）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 recipeData.txt 第 86 行（编号 85）、cookCombiData.txt 第 86 行（编号 85）"
+		},
+		{
+			"id": "dish-87",
+			"names": {
+				"zh-Hans": "烤饭团",
+				"zh-Hant": "烤飯糰",
+				"ja": "焼おにぎり",
+				"en": "Fried Rice Ball"
+			},
+			"category": "简餐",
+			"unlock": {
+				"zh-Hans": "其他获得：研究生的愿望2（Lv12：人气110以上的泳池、水温33°C以上）"
+			},
+			"stats": {
+				"ingredients": "白米 + 盐巴 + 木炭",
+				"price": 170,
+				"popularity": 20,
+				"taste": 60,
+				"appearance": 40,
+				"upkeep": 35,
+				"good": "烧烤店、披萨店、饭团店、章鱼烧店、炒面店、烤鸡串店、寿司店",
+				"poor": "刨冰店、冰淇淋车、果汁吧、蛋糕店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 87 行（编号 86）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 recipeData.txt 第 87 行（编号 86）、cookCombiData.txt 第 87 行（编号 86）、guestData.txt 第 11 行（编号 10）"
+		},
+		{
+			"id": "dish-88",
+			"names": {
+				"zh-Hans": "红豆饭饭团",
+				"zh-Hant": "紅豆飯飯糰",
+				"ja": "赤飯にぎり",
+				"en": "Hazelnut Rice Ball"
+			},
+			"category": "简餐",
+			"stats": {
+				"ingredients": "白米 + 盐巴 + 红豆馅",
+				"price": 200,
+				"popularity": 30,
+				"taste": 70,
+				"appearance": 46,
+				"upkeep": 41,
+				"good": "饭团店、炒面店、寿司店",
+				"poor": "刨冰店、冰淇淋车、果汁吧、蛋糕店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 88 行（编号 87）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 recipeData.txt 第 88 行（编号 87）、cookCombiData.txt 第 88 行（编号 87）"
+		},
+		{
+			"id": "dish-89",
+			"names": {
+				"zh-Hans": "烤焦的面包",
+				"zh-Hant": "烤焦麵包",
+				"ja": "焦げたパン",
+				"en": "Burnt Toast"
+			},
+			"category": "简餐",
+			"stats": {
+				"price": 30,
+				"popularity": 10,
+				"taste": 12,
+				"appearance": 12,
+				"upkeep": 6,
+				"good": "—",
+				"poor": "所有店铺"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 89 行（编号 88）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据cookCombiData.txt 第 89 行（编号 88）"
+		},
+		{
+			"id": "dish-90",
+			"names": {
+				"zh-Hans": "汤浮沫",
+				"zh-Hant": "湯渣",
+				"ja": "灰汁",
+				"en": "Lye"
+			},
+			"category": "饮品",
+			"stats": {
+				"price": 30,
+				"popularity": 10,
+				"taste": 12,
+				"appearance": 12,
+				"upkeep": 6,
+				"good": "—",
+				"poor": "刨冰店、冰淇淋车、可丽饼店、西点茶室、爆米花店、甜甜圈店、蛋糕店、沙拉吧、咖哩店、面包店、墨西哥玉米饼店、汉堡包店、美式热狗店、点心摊、烧烤店、披萨店、饭团店、章鱼烧店、炒面店、烤鸡串店、乌冬面店、关东煮店、拉面店、寿司店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 90 行（编号 89）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据cookCombiData.txt 第 90 行（编号 89）"
+		},
+		{
+			"id": "dish-91",
+			"names": {
+				"zh-Hans": "草莓刨冰",
+				"zh-Hant": "草莓刨冰",
+				"ja": "イチゴかき氷",
+				"en": "Strawberry Snow Cone"
+			},
+			"category": "甜点",
+			"unlock": {
+				"zh-Hans": "建造刨冰店时发现"
+			},
+			"stats": {
+				"ingredients": "草莓 + 冰块",
+				"price": 170,
+				"popularity": 20,
+				"taste": 5,
+				"appearance": 91,
+				"upkeep": 34,
+				"good": "刨冰店、冰淇淋车",
+				"poor": "爆米花店、甜甜圈店、咖哩店、面包店、墨西哥玉米饼店、汉堡包店、烧烤店、章鱼烧店、烤鸡串店、乌冬面店、关东煮店、寿司店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 91 行（编号 90）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 recipeData.txt 第 89 行（编号 88）、cookCombiData.txt 第 91 行（编号 90）"
+		},
+		{
+			"id": "dish-92",
+			"names": {
+				"zh-Hans": "蓝色夏威夷刨冰",
+				"zh-Hant": "藍色夏威夷刨冰",
+				"ja": "ブルーハワイ氷",
+				"en": "Blue Hawaii Snow Cone"
+			},
+			"category": "甜点",
+			"unlock": {
+				"zh-Hans": "料理Lv12时发现"
+			},
+			"stats": {
+				"ingredients": "薄荷 + 冰块 + 砂糖",
+				"price": 170,
+				"popularity": 20,
+				"taste": 10,
+				"appearance": 86,
+				"upkeep": 34,
+				"good": "刨冰店、冰淇淋车",
+				"poor": "爆米花店、甜甜圈店、咖哩店、面包店、墨西哥玉米饼店、汉堡包店、烧烤店、章鱼烧店、烤鸡串店、乌冬面店、关东煮店、寿司店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 92 行（编号 91）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 recipeData.txt 第 90 行（编号 89）、cookCombiData.txt 第 92 行（编号 91）"
+		},
+		{
+			"id": "dish-93",
+			"names": {
+				"zh-Hans": "哈密瓜刨冰",
+				"zh-Hant": "哈密瓜刨冰",
+				"ja": "メロンかき氷",
+				"en": "Melon Snow Cone"
+			},
+			"category": "甜点",
+			"stats": {
+				"ingredients": "哈密瓜 + 冰块",
+				"price": 200,
+				"popularity": 30,
+				"taste": 46,
+				"appearance": 70,
+				"upkeep": 41,
+				"good": "刨冰店、冰淇淋车",
+				"poor": "果汁吧、爆米花店、甜甜圈店、咖哩店、面包店、墨西哥玉米饼店、汉堡包店、烧烤店、章鱼烧店、烤鸡串店、乌冬面店、关东煮店、寿司店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 93 行（编号 92）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 recipeData.txt 第 91 行（编号 90）、cookCombiData.txt 第 93 行（编号 92）"
+		},
+		{
+			"id": "dish-94",
+			"names": {
+				"zh-Hans": "柠檬刨冰",
+				"zh-Hant": "檸檬刨冰",
+				"ja": "レモンかき氷",
+				"en": "Lemon Snow Cone"
+			},
+			"category": "甜点",
+			"stats": {
+				"ingredients": "柠檬 + 冰块",
+				"price": 170,
+				"popularity": 20,
+				"taste": 43,
+				"appearance": 53,
+				"upkeep": 34,
+				"good": "刨冰店、冰淇淋车",
+				"poor": "果汁吧、爆米花店、甜甜圈店、咖哩店、面包店、墨西哥玉米饼店、汉堡包店、烧烤店、章鱼烧店、烤鸡串店、乌冬面店、关东煮店、寿司店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 94 行（编号 93）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 recipeData.txt 第 92 行（编号 91）、cookCombiData.txt 第 94 行（编号 93）"
+		},
+		{
+			"id": "dish-95",
+			"names": {
+				"zh-Hans": "橘子刨冰",
+				"zh-Hant": "橘子刨冰",
+				"ja": "オレンジかき氷",
+				"en": "Orange Snow Cone"
+			},
+			"category": "甜点",
+			"stats": {
+				"ingredients": "香橙 + 冰块",
+				"price": 180,
+				"popularity": 30,
+				"taste": 47,
+				"appearance": 57,
+				"upkeep": 37,
+				"good": "刨冰店、冰淇淋车",
+				"poor": "果汁吧、爆米花店、甜甜圈店、咖哩店、面包店、墨西哥玉米饼店、汉堡包店、烧烤店、章鱼烧店、烤鸡串店、乌冬面店、关东煮店、寿司店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 95 行（编号 94）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 recipeData.txt 第 93 行（编号 92）、cookCombiData.txt 第 95 行（编号 94）"
+		},
+		{
+			"id": "dish-96",
+			"names": {
+				"zh-Hans": "糖浆刨冰",
+				"zh-Hant": "糖漿刨冰",
+				"ja": "みぞれ氷",
+				"en": "Honey Snow Cone"
+			},
+			"category": "甜点",
+			"stats": {
+				"ingredients": "砂糖 + 冰块",
+				"price": 200,
+				"popularity": 30,
+				"taste": 12,
+				"appearance": 104,
+				"upkeep": 41,
+				"good": "刨冰店、冰淇淋车",
+				"poor": "果汁吧、爆米花店、甜甜圈店、咖哩店、面包店、墨西哥玉米饼店、汉堡包店、烧烤店、章鱼烧店、烤鸡串店、乌冬面店、关东煮店、寿司店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 96 行（编号 95）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 recipeData.txt 第 94 行（编号 93）、cookCombiData.txt 第 96 行（编号 95）"
+		},
+		{
+			"id": "dish-97",
+			"names": {
+				"zh-Hans": "葡萄刨冰",
+				"zh-Hant": "葡萄刨冰",
+				"ja": "ぶどうかき氷",
+				"en": "Grape Snow Cone"
+			},
+			"category": "甜点",
+			"stats": {
+				"ingredients": "葡萄 + 冰块",
+				"price": 200,
+				"popularity": 30,
+				"taste": 52,
+				"appearance": 64,
+				"upkeep": 41,
+				"good": "刨冰店、冰淇淋车",
+				"poor": "果汁吧、爆米花店、甜甜圈店、咖哩店、面包店、墨西哥玉米饼店、汉堡包店、烧烤店、章鱼烧店、烤鸡串店、乌冬面店、关东煮店、寿司店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 97 行（编号 96）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 recipeData.txt 第 95 行（编号 94）、cookCombiData.txt 第 97 行（编号 96）"
+		},
+		{
+			"id": "dish-98",
+			"names": {
+				"zh-Hans": "草莓牛奶刨冰",
+				"zh-Hant": "草莓牛奶刨冰",
+				"ja": "イチゴミルク氷",
+				"en": "Stwbrymilk Snow Cone"
+			},
+			"category": "甜点",
+			"stats": {
+				"ingredients": "草莓 + 牛奶 + 冰块",
+				"price": 200,
+				"popularity": 30,
+				"taste": 35,
+				"appearance": 81,
+				"upkeep": 41,
+				"good": "刨冰店、西点茶室",
+				"poor": "果汁吧、爆米花店、甜甜圈店、咖哩店、面包店、墨西哥玉米饼店、汉堡包店、烧烤店、章鱼烧店、烤鸡串店、乌冬面店、关东煮店、寿司店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 98 行（编号 97）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 recipeData.txt 第 96 行（编号 95）、cookCombiData.txt 第 98 行（编号 97）"
+		},
+		{
+			"id": "dish-99",
+			"names": {
+				"zh-Hans": "抹茶红豆刨冰",
+				"zh-Hant": "宇治金時",
+				"ja": "宇治金時",
+				"en": "Matcha Snow Cone"
+			},
+			"category": "甜点",
+			"stats": {
+				"ingredients": "抹茶 + 红豆馅 + 牛奶 + 冰块",
+				"price": 240,
+				"popularity": 30,
+				"taste": 47,
+				"appearance": 87,
+				"upkeep": 49,
+				"good": "刨冰店、西点茶室",
+				"poor": "爆米花店、甜甜圈店、咖哩店、面包店、墨西哥玉米饼店、汉堡包店、烧烤店、章鱼烧店、烤鸡串店、乌冬面店、关东煮店、寿司店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 99 行（编号 98）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 recipeData.txt 第 97 行（编号 96）、cookCombiData.txt 第 99 行（编号 98）"
+		},
+		{
+			"id": "dish-100",
+			"names": {
+				"zh-Hans": "彩虹刨冰",
+				"zh-Hant": "彩虹刨冰",
+				"ja": "レインボー氷",
+				"en": "Rainbow Snow Cone"
+			},
+			"category": "甜点",
+			"stats": {
+				"ingredients": "草莓 + 柠檬 + 哈密瓜 + 冰块",
+				"price": 350,
+				"popularity": 50,
+				"taste": 96,
+				"appearance": 96,
+				"upkeep": 70,
+				"good": "刨冰店、西点茶室",
+				"poor": "爆米花店、甜甜圈店、咖哩店、面包店、墨西哥玉米饼店、汉堡包店、烧烤店、章鱼烧店、烤鸡串店、乌冬面店、关东煮店、寿司店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 100 行（编号 99）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 recipeData.txt 第 98 行（编号 97）、cookCombiData.txt 第 100 行（编号 99）"
+		},
+		{
+			"id": "dish-101",
+			"names": {
+				"zh-Hans": "草莓芭菲",
+				"zh-Hant": "草莓百匯",
+				"ja": "イチゴパフェ",
+				"en": "Strawberry Sundae"
+			},
+			"category": "甜点",
+			"unlock": {
+				"zh-Hans": "建造西点茶室时发现"
+			},
+			"stats": {
+				"ingredients": "草莓 + 牛奶 + 香蕉 + 杏仁",
+				"price": 240,
+				"popularity": 30,
+				"taste": 60,
+				"appearance": 74,
+				"upkeep": 49,
+				"good": "刨冰店、西点茶室、蛋糕店",
+				"poor": "墨西哥玉米饼店、汉堡包店、烧烤店、章鱼烧店、烤鸡串店、乌冬面店、关东煮店、寿司店",
+				"shopGate": "阿布法拉国王的愿望1（Lv5：人气60以上的泳池、金钱运上升气味的泳池）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 101 行（编号 100）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 recipeData.txt 第 99 行（编号 98）、cookCombiData.txt 第 101 行（编号 100）、tenantData.txt 第 58 行（编号 57）、guestData.txt 第 67 行（编号 66）"
+		},
+		{
+			"id": "dish-102",
+			"names": {
+				"zh-Hans": "和风芭菲",
+				"zh-Hant": "和風百匯",
+				"ja": "和風パフェ",
+				"en": "Oriental Sundae"
+			},
+			"category": "甜点",
+			"unlock": {
+				"zh-Hans": "其他获得：日式甜点店店员的愿望3（Lv22：穿美人鱼比基尼）"
+			},
+			"stats": {
+				"ingredients": "抹茶 + 红豆馅 + 牛奶 + 栗子",
+				"price": 280,
+				"popularity": 40,
+				"taste": 69,
+				"appearance": 85,
+				"upkeep": 56,
+				"good": "刨冰店、西点茶室、蛋糕店",
+				"poor": "墨西哥玉米饼店、汉堡包店、烧烤店、章鱼烧店、烤鸡串店、乌冬面店、关东煮店、寿司店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 102 行（编号 101）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 recipeData.txt 第 100 行（编号 99）、cookCombiData.txt 第 102 行（编号 101）、guestData.txt 第 56 行（编号 55）"
+		},
+		{
+			"id": "dish-103",
+			"names": {
+				"zh-Hans": "巧克力芭菲",
+				"zh-Hant": "巧克力百匯",
+				"ja": "チョコパフェ",
+				"en": "Chocolate Sundae"
+			},
+			"category": "甜点",
+			"stats": {
+				"ingredients": "巧克力 + 香蕉 + 牛奶 + 杏仁",
+				"price": 280,
+				"popularity": 40,
+				"taste": 70,
+				"appearance": 86,
+				"upkeep": 57,
+				"good": "刨冰店、西点茶室、蛋糕店",
+				"poor": "墨西哥玉米饼店、汉堡包店、烧烤店、章鱼烧店、烤鸡串店、乌冬面店、关东煮店、寿司店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 103 行（编号 102）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 recipeData.txt 第 101 行（编号 100）、cookCombiData.txt 第 103 行（编号 102）"
+		},
+		{
+			"id": "dish-104",
+			"names": {
+				"zh-Hans": "水果蛋糕",
+				"zh-Hant": "水果蛋糕",
+				"ja": "ショートケーキ",
+				"en": "Shortcake"
+			},
+			"category": "甜点",
+			"unlock": {
+				"zh-Hans": "建造蛋糕店时发现"
+			},
+			"stats": {
+				"ingredients": "面粉 + 鸡蛋 + 黄油 + 草莓",
+				"price": 310,
+				"popularity": 40,
+				"taste": 34,
+				"appearance": 138,
+				"upkeep": 63,
+				"good": "西点茶室、蛋糕店",
+				"poor": "果汁吧、墨西哥玉米饼店、汉堡包店、章鱼烧店、烤鸡串店、乌冬面店、关东煮店、寿司店",
+				"shopGate": "商店店员的愿望2（Lv12：吃水果可丽饼）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 104 行（编号 103）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 recipeData.txt 第 102 行（编号 101）、cookCombiData.txt 第 104 行（编号 103）、tenantData.txt 第 61 行（编号 60）、guestData.txt 第 44 行（编号 43）"
+		},
+		{
+			"id": "dish-105",
+			"names": {
+				"zh-Hans": "芝士蛋糕",
+				"zh-Hant": "起司蛋糕",
+				"ja": "チーズケーキ",
+				"en": "Cheesecake"
+			},
+			"category": "甜点",
+			"stats": {
+				"ingredients": "面粉 + 鸡蛋 + 黄油 + 芝士",
+				"price": 350,
+				"popularity": 50,
+				"taste": 48,
+				"appearance": 144,
+				"upkeep": 70,
+				"good": "蛋糕店、面包店",
+				"poor": "果汁吧、墨西哥玉米饼店、汉堡包店、章鱼烧店、烤鸡串店、乌冬面店、关东煮店、寿司店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 105 行（编号 104）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 recipeData.txt 第 103 行（编号 102）、cookCombiData.txt 第 105 行（编号 104）"
+		},
+		{
+			"id": "dish-106",
+			"names": {
+				"zh-Hans": "巧克力蛋糕",
+				"zh-Hant": "巧克力蛋糕",
+				"ja": "ガトーショコラ",
+				"en": "Chocolate Cake"
+			},
+			"category": "甜点",
+			"stats": {
+				"ingredients": "鸡蛋 + 黄油 + 巧克力",
+				"price": 390,
+				"popularity": 50,
+				"taste": 63,
+				"appearance": 147,
+				"upkeep": 78,
+				"good": "蛋糕店、面包店",
+				"poor": "果汁吧、墨西哥玉米饼店、汉堡包店、章鱼烧店、烤鸡串店、乌冬面店、关东煮店、寿司店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 106 行（编号 105）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 recipeData.txt 第 104 行（编号 103）、cookCombiData.txt 第 106 行（编号 105）"
+		},
+		{
+			"id": "dish-107",
+			"names": {
+				"zh-Hans": "栗子蛋糕",
+				"zh-Hant": "蒙布朗",
+				"ja": "モンブラン",
+				"en": "Chestnut Cream"
+			},
+			"category": "甜点",
+			"stats": {
+				"ingredients": "面粉 + 鸡蛋 + 黄油 + 栗子",
+				"price": 400,
+				"popularity": 50,
+				"taste": 65,
+				"appearance": 153,
+				"upkeep": 80,
+				"good": "西点茶室、蛋糕店",
+				"poor": "果汁吧、墨西哥玉米饼店、汉堡包店、章鱼烧店、烤鸡串店、乌冬面店、关东煮店、寿司店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 107 行（编号 106）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 recipeData.txt 第 105 行（编号 104）、cookCombiData.txt 第 107 行（编号 106）"
+		},
+		{
+			"id": "dish-108",
+			"names": {
+				"zh-Hans": "爆米花",
+				"zh-Hant": "爆米花",
+				"ja": "ポップコーン",
+				"en": "Popcorn"
+			},
+			"category": "简餐",
+			"unlock": {
+				"zh-Hans": "建造爆米花店时发现"
+			},
+			"stats": {
+				"ingredients": "玉米 + 盐巴",
+				"price": 280,
+				"popularity": 40,
+				"taste": 92,
+				"appearance": 62,
+				"upkeep": 56,
+				"good": "爆米花店、汉堡包店",
+				"poor": "刨冰店、果汁吧、墨西哥玉米饼店、烤鸡串店、乌冬面店、关东煮店、寿司店",
+				"shopGate": "孩子王的愿望2（Lv12：穿宇宙花纹泳裤）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 108 行（编号 107）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 recipeData.txt 第 106 行（编号 105）、cookCombiData.txt 第 108 行（编号 107）、tenantData.txt 第 59 行（编号 58）、guestData.txt 第 23 行（编号 22）"
+		},
+		{
+			"id": "dish-109",
+			"names": {
+				"zh-Hans": "焦糖爆米花",
+				"zh-Hant": "焦糖爆米花",
+				"ja": "キャラメルポップコーン",
+				"en": "Caramel Popcorn"
+			},
+			"category": "简餐",
+			"stats": {
+				"ingredients": "玉米 + 盐巴 + 焦糖",
+				"price": 290,
+				"popularity": 40,
+				"taste": 88,
+				"appearance": 72,
+				"upkeep": 59,
+				"good": "爆米花店、蛋糕店",
+				"poor": "刨冰店、果汁吧、墨西哥玉米饼店、烤鸡串店、乌冬面店、关东煮店、寿司店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 109 行（编号 108）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 recipeData.txt 第 107 行（编号 106）、cookCombiData.txt 第 109 行（编号 108）"
+		},
+		{
+			"id": "dish-110",
+			"names": {
+				"zh-Hans": "草莓爆米花",
+				"zh-Hant": "草莓爆米花",
+				"ja": "イチゴポップコーン",
+				"en": "Strawberry Popcorn"
+			},
+			"category": "简餐",
+			"stats": {
+				"ingredients": "玉米 + 盐巴 + 草莓",
+				"price": 300,
+				"popularity": 40,
+				"taste": 90,
+				"appearance": 74,
+				"upkeep": 60,
+				"good": "爆米花店、甜甜圈店",
+				"poor": "刨冰店、果汁吧、墨西哥玉米饼店、烤鸡串店、乌冬面店、关东煮店、寿司店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 110 行（编号 109）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 recipeData.txt 第 108 行（编号 107）、cookCombiData.txt 第 110 行（编号 109）"
+		},
+		{
+			"id": "dish-111",
+			"names": {
+				"zh-Hans": "抹茶爆米花",
+				"zh-Hant": "抹茶爆米花",
+				"ja": "抹茶ポップコーン",
+				"en": "Matcha Popcorn"
+			},
+			"category": "简餐",
+			"stats": {
+				"ingredients": "玉米 + 盐巴 + 抹茶",
+				"price": 310,
+				"popularity": 40,
+				"taste": 86,
+				"appearance": 86,
+				"upkeep": 63,
+				"good": "西点茶室、爆米花店",
+				"poor": "刨冰店、果汁吧、墨西哥玉米饼店、烤鸡串店、乌冬面店、关东煮店、寿司店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 111 行（编号 110）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 recipeData.txt 第 109 行（编号 108）、cookCombiData.txt 第 111 行（编号 110）"
+		},
+		{
+			"id": "dish-112",
+			"names": {
+				"zh-Hans": "卷心菜沙拉",
+				"zh-Hant": "高麗菜沙拉",
+				"ja": "キャベツサラダ",
+				"en": "Coleslaw"
+			},
+			"category": "简餐",
+			"unlock": {
+				"zh-Hans": "建造沙拉吧时发现"
+			},
+			"stats": {
+				"ingredients": "卷心菜 + 蔬菜类 + 蔬菜类",
+				"price": 200,
+				"popularity": 30,
+				"taste": 35,
+				"appearance": 81,
+				"upkeep": 41,
+				"good": "西点茶室、沙拉吧、咖哩店",
+				"poor": "烧烤店、章鱼烧店、寿司店",
+				"shopGate": "医生的愿望1（Lv5：在按摩浴池玩）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 112 行（编号 111）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 recipeData.txt 第 110 行（编号 109）、cookCombiData.txt 第 112 行（编号 111）、tenantData.txt 第 62 行（编号 61）、guestData.txt 第 29 行（编号 28）"
+		},
+		{
+			"id": "dish-113",
+			"names": {
+				"zh-Hans": "凯萨沙拉",
+				"zh-Hant": "凱薩沙拉",
+				"ja": "シーザーサラダ",
+				"en": "Caesar Salad"
+			},
+			"category": "简餐",
+			"unlock": {
+				"zh-Hans": "料理Lv16时发现"
+			},
+			"stats": {
+				"ingredients": "卷心菜 + 蔬菜类 + 蔬菜类 + 芝士",
+				"price": 220,
+				"popularity": 30,
+				"taste": 44,
+				"appearance": 82,
+				"upkeep": 46,
+				"good": "西点茶室、沙拉吧、咖哩店",
+				"poor": "烧烤店、章鱼烧店、寿司店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 113 行（编号 112）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 recipeData.txt 第 111 行（编号 110）、cookCombiData.txt 第 113 行（编号 112）"
+		},
+		{
+			"id": "dish-114",
+			"names": {
+				"zh-Hans": "水果沙拉",
+				"zh-Hant": "水果沙拉",
+				"ja": "フルーツサラダ",
+				"en": "Fruit Salad"
+			},
+			"category": "简餐",
+			"stats": {
+				"ingredients": "卷心菜 + 水果类 + 水果类 + 水果类",
+				"price": 240,
+				"popularity": 30,
+				"taste": 54,
+				"appearance": 80,
+				"upkeep": 49,
+				"good": "西点茶室、沙拉吧、咖哩店",
+				"poor": "烧烤店、章鱼烧店、寿司店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 114 行（编号 113）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 recipeData.txt 第 112 行（编号 111）、cookCombiData.txt 第 114 行（编号 113）"
+		},
+		{
+			"id": "dish-115",
+			"names": {
+				"zh-Hans": "咖哩饭",
+				"zh-Hant": "咖哩飯",
+				"ja": "カレーライス",
+				"en": "Curry & Rice"
+			},
+			"category": "正餐",
+			"unlock": {
+				"zh-Hans": "建造咖哩店时发现"
+			},
+			"stats": {
+				"ingredients": "白米 + 混合香辛料 + 肉类",
+				"price": 240,
+				"popularity": 30,
+				"taste": 101,
+				"appearance": 34,
+				"upkeep": 49,
+				"good": "咖哩店、烧烤店、炒面店、拉面店",
+				"poor": "自动售货机、刨冰店、冰淇淋车、可丽饼店、果汁吧、爆米花店、甜甜圈店、蛋糕店",
+				"shopGate": "税务师的愿望1（Lv5：在流水泳池玩）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 115 行（编号 114）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 recipeData.txt 第 113 行（编号 112）、cookCombiData.txt 第 115 行（编号 114）、tenantData.txt 第 63 行（编号 62）、guestData.txt 第 35 行（编号 34）"
+		},
+		{
+			"id": "dish-116",
+			"names": {
+				"zh-Hans": "海鲜咖哩饭",
+				"zh-Hant": "海鮮咖哩飯",
+				"ja": "シーフードカレー",
+				"en": "Seafood Curry"
+			},
+			"category": "正餐",
+			"unlock": {
+				"zh-Hans": "料理Lv14时发现"
+			},
+			"stats": {
+				"ingredients": "白米 + 混合香辛料 + 鱼类",
+				"price": 310,
+				"popularity": 40,
+				"taste": 129,
+				"appearance": 43,
+				"upkeep": 63,
+				"good": "咖哩店、炒面店、拉面店、寿司店",
+				"poor": "自动售货机、刨冰店、冰淇淋车、可丽饼店、果汁吧、爆米花店、甜甜圈店、蛋糕店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 116 行（编号 115）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 recipeData.txt 第 114 行（编号 113）、cookCombiData.txt 第 116 行（编号 115）"
+		},
+		{
+			"id": "dish-117",
+			"names": {
+				"zh-Hans": "牛肉洋葱盖浇饭",
+				"zh-Hant": "牛肉燴飯",
+				"ja": "ハヤシライス",
+				"en": "Beef Curry"
+			},
+			"category": "正餐",
+			"unlock": {
+				"zh-Hans": "其他获得：料理研究家的愿望3（Lv22：吃加了栗子的抹茶红豆刨冰）"
+			},
+			"stats": {
+				"ingredients": "白米 + 混合香辛料 + 番茄",
+				"price": 310,
+				"popularity": 40,
+				"taste": 129,
+				"appearance": 43,
+				"upkeep": 63,
+				"good": "咖哩店、墨西哥玉米饼店、炒面店、拉面店",
+				"poor": "自动售货机、刨冰店、冰淇淋车、可丽饼店、果汁吧、爆米花店、甜甜圈店、蛋糕店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 117 行（编号 116）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 recipeData.txt 第 115 行（编号 114）、cookCombiData.txt 第 117 行（编号 116）、guestData.txt 第 54 行（编号 53）"
+		},
+		{
+			"id": "dish-118",
+			"names": {
+				"zh-Hans": "墨西哥饭",
+				"zh-Hant": "墨西哥飯",
+				"ja": "タコライス",
+				"en": "Beef & Veg Rice"
+			},
+			"category": "正餐",
+			"stats": {
+				"ingredients": "白米 + 卷心菜 + 肉类 + 酱汁",
+				"price": 240,
+				"popularity": 30,
+				"taste": 101,
+				"appearance": 34,
+				"upkeep": 49,
+				"good": "咖哩店、墨西哥玉米饼店、美式热狗店、炒面店",
+				"poor": "自动售货机、冰淇淋车、可丽饼店、蛋糕店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 118 行（编号 117）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 recipeData.txt 第 116 行（编号 115）、cookCombiData.txt 第 118 行（编号 117）"
+		},
+		{
+			"id": "dish-119",
+			"names": {
+				"zh-Hans": "炸薯条",
+				"zh-Hant": "炸薯條",
+				"ja": "ポテトフライ",
+				"en": "Fries"
+			},
+			"category": "简餐",
+			"stats": {
+				"ingredients": "马铃薯 + 色拉油 + 盐巴",
+				"price": 240,
+				"popularity": 30,
+				"taste": 80,
+				"appearance": 54,
+				"upkeep": 49,
+				"good": "爆米花店、沙拉吧、汉堡包店、美式热狗店、炒面店",
+				"poor": "可丽饼店、蛋糕店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 119 行（编号 118）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 recipeData.txt 第 117 行（编号 116）、cookCombiData.txt 第 119 行（编号 118）"
+		},
+		{
+			"id": "dish-120",
+			"names": {
+				"zh-Hans": "牛排",
+				"zh-Hant": "牛排",
+				"ja": "ビフテキ",
+				"en": "Beefsteak"
+			},
+			"category": "正餐",
+			"stats": {
+				"ingredients": "牛肉 + 黄油",
+				"price": 310,
+				"popularity": 40,
+				"taste": 86,
+				"appearance": 86,
+				"upkeep": 63,
+				"good": "咖哩店、点心摊、烧烤店、炒面店",
+				"poor": "自动售货机、刨冰店、冰淇淋车、可丽饼店、爆米花店、甜甜圈店、蛋糕店、饭团店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 120 行（编号 119）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 recipeData.txt 第 118 行（编号 117）、cookCombiData.txt 第 120 行（编号 119）"
+		},
+		{
+			"id": "dish-121",
+			"names": {
+				"zh-Hans": "芝士披萨",
+				"zh-Hant": "起司披薩",
+				"ja": "チーズピザ",
+				"en": "Margherita Pizza"
+			},
+			"category": "正餐",
+			"unlock": {
+				"zh-Hans": "建造披萨店时发现"
+			},
+			"stats": {
+				"ingredients": "面粉 + 酵母菌 + 芝士",
+				"price": 280,
+				"popularity": 40,
+				"taste": 116,
+				"appearance": 39,
+				"upkeep": 56,
+				"good": "沙拉吧、墨西哥玉米饼店、披萨店",
+				"poor": "自动售货机、饭团店",
+				"shopGate": "指导讲师的愿望1（Lv5：穿健身泳装）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 121 行（编号 120）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 recipeData.txt 第 119 行（编号 118）、cookCombiData.txt 第 121 行（编号 120）、tenantData.txt 第 70 行（编号 69）、guestData.txt 第 50 行（编号 49）"
+		},
+		{
+			"id": "dish-122",
+			"names": {
+				"zh-Hans": "海鲜披萨",
+				"zh-Hant": "海鮮披薩",
+				"ja": "シーフードピザ",
+				"en": "Seafood Pizza"
+			},
+			"category": "正餐",
+			"stats": {
+				"ingredients": "面粉 + 酵母菌 + 芝士 + 鱼类",
+				"price": 310,
+				"popularity": 40,
+				"taste": 120,
+				"appearance": 52,
+				"upkeep": 63,
+				"good": "沙拉吧、披萨店",
+				"poor": "自动售货机、饭团店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 122 行（编号 121）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 recipeData.txt 第 120 行（编号 119）、cookCombiData.txt 第 122 行（编号 121）"
+		},
+		{
+			"id": "dish-123",
+			"names": {
+				"zh-Hans": "热带水果披萨",
+				"zh-Hant": "熱帶水果披薩",
+				"ja": "トロピカルピザ",
+				"en": "Tropicana Pizza"
+			},
+			"category": "正餐",
+			"unlock": {
+				"zh-Hans": "满足其一即可：料理达到Lv17；超凡主妇的愿望3（Lv22：彩虹色泳池、水温30°C以上）"
+			},
+			"stats": {
+				"ingredients": "面粉 + 酵母菌 + 芝士 + 菠萝",
+				"price": 390,
+				"popularity": 50,
+				"taste": 137,
+				"appearance": 74,
+				"upkeep": 78,
+				"good": "沙拉吧、披萨店",
+				"poor": "自动售货机、饭团店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 123 行（编号 122）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 recipeData.txt 第 121 行（编号 120）、cookCombiData.txt 第 123 行（编号 122）、guestData.txt 第 58 行（编号 57）"
+		},
+		{
+			"id": "dish-124",
+			"names": {
+				"zh-Hans": "章鱼烧",
+				"zh-Hant": "章魚燒",
+				"ja": "たこ焼き",
+				"en": "Octopus Fritters"
+			},
+			"category": "简餐",
+			"unlock": {
+				"zh-Hans": "建造章鱼烧店时发现"
+			},
+			"stats": {
+				"ingredients": "面粉 + 酱汁 + 章鱼",
+				"price": 280,
+				"popularity": 40,
+				"taste": 92,
+				"appearance": 62,
+				"upkeep": 56,
+				"good": "墨西哥玉米饼店、汉堡包店、美式热狗店、饭团店、章鱼烧店、烤鸡串店",
+				"poor": "自动售货机、冰淇淋车、西点茶室、沙拉吧",
+				"shopGate": "教导主任的愿望1（Lv3：室外泳池、森林气味的泳池）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 124 行（编号 123）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 recipeData.txt 第 122 行（编号 121）、cookCombiData.txt 第 124 行（编号 123）、tenantData.txt 第 72 行（编号 71）、guestData.txt 第 14 行（编号 13）"
+		},
+		{
+			"id": "dish-125",
+			"names": {
+				"zh-Hans": "什锦烧",
+				"zh-Hant": "什錦燒",
+				"ja": "お好み焼き",
+				"en": "Meat Pie"
+			},
+			"category": "正餐",
+			"unlock": {
+				"zh-Hans": "其他获得：悠闲贵妇的愿望2（Lv12：使用黄色遮阳伞）"
+			},
+			"stats": {
+				"ingredients": "面粉 + 酱汁 + 卷心菜 + 肉类",
+				"price": 310,
+				"popularity": 40,
+				"taste": 112,
+				"appearance": 60,
+				"upkeep": 63,
+				"good": "咖哩店、烧烤店、披萨店、章鱼烧店、炒面店、烤鸡串店",
+				"poor": "自动售货机、刨冰店、冰淇淋车、可丽饼店、爆米花店、甜甜圈店、沙拉吧"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 125 行（编号 124）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 recipeData.txt 第 123 行（编号 122）、cookCombiData.txt 第 125 行（编号 124）、guestData.txt 第 7 行（编号 6）"
+		},
+		{
+			"id": "dish-126",
+			"names": {
+				"zh-Hans": "炒面",
+				"zh-Hant": "炒麵",
+				"ja": "焼きそば",
+				"en": "Fried Noodles"
+			},
+			"category": "正餐",
+			"unlock": {
+				"zh-Hans": "建造炒面店时发现"
+			},
+			"stats": {
+				"ingredients": "面 + 酱汁",
+				"price": 350,
+				"popularity": 50,
+				"taste": 144,
+				"appearance": 48,
+				"upkeep": 70,
+				"good": "咖哩店、点心摊、烧烤店、章鱼烧店、炒面店、乌冬面店、拉面店",
+				"poor": "自动售货机、刨冰店、冰淇淋车、可丽饼店、爆米花店、甜甜圈店、沙拉吧",
+				"shopGate": "顽皮少年的愿望1（Lv2：喝可乐）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 126 行（编号 125）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 recipeData.txt 第 124 行（编号 123）、cookCombiData.txt 第 126 行（编号 125）、tenantData.txt 第 73 行（编号 72）、guestData.txt 第 4 行（编号 3）"
+		},
+		{
+			"id": "dish-127",
+			"names": {
+				"zh-Hans": "盐味炒面",
+				"zh-Hant": "鹽味炒麵",
+				"ja": "塩焼きそば",
+				"en": "Fried Noodles Lite"
+			},
+			"category": "正餐",
+			"stats": {
+				"ingredients": "面 + 盐巴",
+				"price": 350,
+				"popularity": 50,
+				"taste": 134,
+				"appearance": 58,
+				"upkeep": 70,
+				"good": "咖哩店、点心摊、烧烤店、炒面店、乌冬面店、拉面店",
+				"poor": "自动售货机、刨冰店、冰淇淋车、可丽饼店、爆米花店、甜甜圈店、沙拉吧"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 127 行（编号 126）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 recipeData.txt 第 125 行（编号 124）、cookCombiData.txt 第 127 行（编号 126）"
+		},
+		{
+			"id": "dish-128",
+			"names": {
+				"zh-Hans": "炒饭",
+				"zh-Hant": "炒飯",
+				"ja": "チャーハン",
+				"en": "Stir-Fry Rice"
+			},
+			"category": "正餐",
+			"stats": {
+				"ingredients": "白米 + 酱汁 + 鸡蛋",
+				"price": 280,
+				"popularity": 40,
+				"taste": 100,
+				"appearance": 54,
+				"upkeep": 56,
+				"good": "咖哩店、点心摊、烧烤店、饭团店、炒面店",
+				"poor": "自动售货机、刨冰店、冰淇淋车、可丽饼店、爆米花店、甜甜圈店、沙拉吧"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 128 行（编号 127）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 recipeData.txt 第 126 行（编号 125）、cookCombiData.txt 第 128 行（编号 127）"
+		},
+		{
+			"id": "dish-129",
+			"names": {
+				"zh-Hans": "乌冬面",
+				"zh-Hant": "烏龍麵",
+				"ja": "うどん",
+				"en": "Thick Noodles"
+			},
+			"category": "正餐",
+			"unlock": {
+				"zh-Hans": "建造乌冬面店时发现"
+			},
+			"stats": {
+				"ingredients": "面粉 + 盐巴 + 热水",
+				"price": 280,
+				"popularity": 40,
+				"taste": 116,
+				"appearance": 39,
+				"upkeep": 56,
+				"good": "点心摊、饭团店、乌冬面店、拉面店、寿司店",
+				"poor": "自动售货机、刨冰店、冰淇淋车、可丽饼店、爆米花店、甜甜圈店、蛋糕店、沙拉吧、面包店、美式热狗店、披萨店",
+				"shopGate": "自由职业者的愿望2（Lv12：穿复古连身泳装）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 129 行（编号 128）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 recipeData.txt 第 127 行（编号 126）、cookCombiData.txt 第 129 行（编号 128）、tenantData.txt 第 75 行（编号 74）、guestData.txt 第 30 行（编号 29）"
+		},
+		{
+			"id": "dish-130",
+			"names": {
+				"zh-Hans": "咖哩乌冬面",
+				"zh-Hant": "咖哩烏龍麵",
+				"ja": "カレーうどん",
+				"en": "Curry Noodles"
+			},
+			"category": "正餐",
+			"stats": {
+				"ingredients": "面粉 + 盐巴 + 热水 + 混合香辛料",
+				"price": 350,
+				"popularity": 50,
+				"taste": 134,
+				"appearance": 58,
+				"upkeep": 70,
+				"good": "咖哩店、点心摊、乌冬面店、拉面店、寿司店",
+				"poor": "自动售货机、刨冰店、冰淇淋车、可丽饼店、爆米花店、甜甜圈店、蛋糕店、沙拉吧、面包店、美式热狗店、披萨店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 130 行（编号 129）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 recipeData.txt 第 128 行（编号 127）、cookCombiData.txt 第 130 行（编号 129）"
+		},
+		{
+			"id": "dish-131",
+			"names": {
+				"zh-Hans": "荞麦面",
+				"zh-Hant": "蕎麥麵",
+				"ja": "ざるそば",
+				"en": "Boiled Noodles"
+			},
+			"category": "正餐",
+			"unlock": {
+				"zh-Hans": "其他获得：教导主任的愿望2（Lv12：使用乌冬面店）、活泼小女孩的愿望3（Lv22：玩树屋水上滑道）"
+			},
+			"stats": {
+				"ingredients": "面粉 + 酱油 + 青葱",
+				"price": 330,
+				"popularity": 40,
+				"taste": 117,
+				"appearance": 63,
+				"upkeep": 66,
+				"good": "点心摊、乌冬面店、拉面店",
+				"poor": "自动售货机、刨冰店、冰淇淋车、可丽饼店、爆米花店、甜甜圈店、蛋糕店、沙拉吧、面包店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 131 行（编号 130）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 recipeData.txt 第 129 行（编号 128）、cookCombiData.txt 第 131 行（编号 130）、guestData.txt 第 14 行（编号 13）、guestData.txt 第 52 行（编号 51）"
+		},
+		{
+			"id": "dish-132",
+			"names": {
+				"zh-Hans": "关东煮",
+				"zh-Hant": "關東煮",
+				"ja": "おでん",
+				"en": "Hot Pot"
+			},
+			"category": "正餐",
+			"unlock": {
+				"zh-Hans": "建造关东煮店时发现"
+			},
+			"stats": {
+				"ingredients": "白萝卜 + 鸡蛋 + 酱油",
+				"price": 310,
+				"popularity": 40,
+				"taste": 129,
+				"appearance": 43,
+				"upkeep": 63,
+				"good": "饭团店、乌冬面店、关东煮店、拉面店、寿司店",
+				"poor": "自动售货机、刨冰店、冰淇淋车、可丽饼店、爆米花店、甜甜圈店、沙拉吧、面包店、美式热狗店、点心摊、披萨店",
+				"shopGate": "小男孩的愿望2（Lv12：40格以上的泳池）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 132 行（编号 131）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 recipeData.txt 第 130 行（编号 129）、cookCombiData.txt 第 132 行（编号 131）、tenantData.txt 第 76 行（编号 75）、guestData.txt 第 1 行（编号 0）"
+		},
+		{
+			"id": "dish-133",
+			"names": {
+				"zh-Hans": "煮牛筋",
+				"zh-Hant": "牛筋",
+				"ja": "牛すじ",
+				"en": "Beef Tendon"
+			},
+			"category": "正餐",
+			"stats": {
+				"ingredients": "牛肉 + 酱油",
+				"price": 310,
+				"popularity": 40,
+				"taste": 129,
+				"appearance": 43,
+				"upkeep": 63,
+				"good": "烧烤店、关东煮店、寿司店",
+				"poor": "自动售货机、刨冰店、冰淇淋车、可丽饼店、爆米花店、甜甜圈店、沙拉吧、面包店、美式热狗店、披萨店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 133 行（编号 132）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 recipeData.txt 第 131 行（编号 130）、cookCombiData.txt 第 133 行（编号 132）"
+		},
+		{
+			"id": "dish-134",
+			"names": {
+				"zh-Hans": "卷心菜包肉",
+				"zh-Hant": "高麗菜肉捲",
+				"ja": "ロールキャベツ",
+				"en": "Cabbage Rolls"
+			},
+			"category": "正餐",
+			"unlock": {
+				"zh-Hans": "料理Lv13时发现"
+			},
+			"stats": {
+				"ingredients": "卷心菜 + 肉类",
+				"price": 300,
+				"popularity": 40,
+				"taste": 82,
+				"appearance": 82,
+				"upkeep": 60,
+				"good": "乌冬面店、关东煮店",
+				"poor": "自动售货机、刨冰店、冰淇淋车、可丽饼店、爆米花店、甜甜圈店、沙拉吧、面包店、披萨店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 134 行（编号 133）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 recipeData.txt 第 132 行（编号 131）、cookCombiData.txt 第 134 行（编号 133）"
+		},
+		{
+			"id": "dish-135",
+			"names": {
+				"zh-Hans": "酱油拉面",
+				"zh-Hant": "醬油拉麵",
+				"ja": "醤油ラーメン",
+				"en": "Soy Ramen"
+			},
+			"category": "正餐",
+			"unlock": {
+				"zh-Hans": "建造拉面店时发现"
+			},
+			"stats": {
+				"ingredients": "面 + 热水 + 酱油",
+				"price": 330,
+				"popularity": 40,
+				"taste": 135,
+				"appearance": 45,
+				"upkeep": 66,
+				"good": "点心摊、乌冬面店、关东煮店、拉面店",
+				"poor": "自动售货机、刨冰店、冰淇淋车、可丽饼店、爆米花店、沙拉吧、面包店、披萨店",
+				"shopGate": "森野熊科斯的愿望1（Lv5：吃加了苹果的咖哩饭）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 135 行（编号 134）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 recipeData.txt 第 133 行（编号 132）、cookCombiData.txt 第 135 行（编号 134）、tenantData.txt 第 77 行（编号 76）、guestData.txt 第 22 行（编号 21）"
+		},
+		{
+			"id": "dish-136",
+			"names": {
+				"zh-Hans": "盐味拉面",
+				"zh-Hant": "鹽味拉麵",
+				"ja": "塩ラーメン",
+				"en": "Shio Ramen"
+			},
+			"category": "正餐",
+			"unlock": {
+				"zh-Hans": "其他获得：喇叭手的愿望2（Lv12：使用拉面店）"
+			},
+			"stats": {
+				"ingredients": "面 + 热水 + 盐巴",
+				"price": 350,
+				"popularity": 50,
+				"taste": 134,
+				"appearance": 58,
+				"upkeep": 70,
+				"good": "点心摊、乌冬面店、关东煮店、拉面店",
+				"poor": "自动售货机、刨冰店、冰淇淋车、可丽饼店、爆米花店、沙拉吧、面包店、披萨店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 136 行（编号 135）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 recipeData.txt 第 134 行（编号 133）、cookCombiData.txt 第 136 行（编号 135）、guestData.txt 第 17 行（编号 16）"
+		},
+		{
+			"id": "dish-137",
+			"names": {
+				"zh-Hans": "鱿鱼寿司",
+				"zh-Hant": "魷魚壽司",
+				"ja": "イカ寿司",
+				"en": "Squid Sushi"
+			},
+			"category": "正餐",
+			"unlock": {
+				"zh-Hans": "建造寿司店时发现"
+			},
+			"stats": {
+				"ingredients": "白米 + 醋 + 鱿鱼",
+				"price": 390,
+				"popularity": 50,
+				"taste": 158,
+				"appearance": 53,
+				"upkeep": 78,
+				"good": "饭团店、寿司店",
+				"poor": "自动售货机、刨冰店、可丽饼店、西点茶室、爆米花店、甜甜圈店、点心摊、烧烤店、披萨店",
+				"shopGate": "社长夫人的愿望1（Lv5：室外泳池、人气170以上的泳池）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 137 行（编号 136）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 recipeData.txt 第 135 行（编号 134）、cookCombiData.txt 第 137 行（编号 136）、tenantData.txt 第 78 行（编号 77）、guestData.txt 第 66 行（编号 65）"
+		},
+		{
+			"id": "dish-138",
+			"names": {
+				"zh-Hans": "章鱼寿司",
+				"zh-Hant": "章魚壽司",
+				"ja": "タコ寿司",
+				"en": "Octopus Sushi"
+			},
+			"category": "正餐",
+			"stats": {
+				"ingredients": "白米 + 醋 + 章鱼",
+				"price": 400,
+				"popularity": 50,
+				"taste": 164,
+				"appearance": 55,
+				"upkeep": 80,
+				"good": "饭团店、寿司店",
+				"poor": "自动售货机、刨冰店、可丽饼店、西点茶室、爆米花店、甜甜圈店、点心摊、烧烤店、披萨店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 138 行（编号 137）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 recipeData.txt 第 136 行（编号 135）、cookCombiData.txt 第 138 行（编号 137）"
+		},
+		{
+			"id": "dish-139",
+			"names": {
+				"zh-Hans": "三文鱼寿司",
+				"zh-Hant": "鮭魚壽司",
+				"ja": "サーモン寿司",
+				"en": "Salmon Sushi"
+			},
+			"category": "正餐",
+			"stats": {
+				"ingredients": "白米 + 醋 + 三文鱼",
+				"price": 420,
+				"popularity": 60,
+				"taste": 161,
+				"appearance": 69,
+				"upkeep": 85,
+				"good": "饭团店、寿司店",
+				"poor": "自动售货机、刨冰店、可丽饼店、西点茶室、爆米花店、甜甜圈店、点心摊、烧烤店、披萨店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 139 行（编号 138）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 recipeData.txt 第 137 行（编号 136）、cookCombiData.txt 第 139 行（编号 138）"
+		},
+		{
+			"id": "dish-140",
+			"names": {
+				"zh-Hans": "金枪鱼寿司",
+				"zh-Hant": "鮪魚壽司",
+				"ja": "大とろ寿司",
+				"en": "Tuna Sushi"
+			},
+			"category": "正餐",
+			"stats": {
+				"ingredients": "白米 + 醋 + 金枪鱼",
+				"price": 600,
+				"popularity": 80,
+				"taste": 211,
+				"appearance": 113,
+				"upkeep": 121,
+				"good": "寿司店",
+				"poor": "自动售货机、刨冰店、可丽饼店、西点茶室、爆米花店、甜甜圈店、点心摊、烧烤店、披萨店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 140 行（编号 139）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 recipeData.txt 第 138 行（编号 137）、cookCombiData.txt 第 140 行（编号 139）"
+		},
+		{
+			"id": "dish-141",
+			"names": {
+				"zh-Hans": "生鱼片拼盘",
+				"zh-Hant": "生魚片拼盤",
+				"ja": "船盛",
+				"en": "Sushi Set"
+			},
+			"category": "正餐",
+			"unlock": {
+				"zh-Hans": "料理Lv23时发现"
+			},
+			"stats": {
+				"ingredients": "鱿鱼 + 章鱼 + 三文鱼 + 金枪鱼",
+				"price": 750,
+				"popularity": 100,
+				"taste": 240,
+				"appearance": 160,
+				"upkeep": 150,
+				"good": "寿司店",
+				"poor": "自动售货机、刨冰店、可丽饼店、西点茶室、爆米花店、甜甜圈店、点心摊、烧烤店、披萨店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 141 行（编号 140）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 recipeData.txt 第 139 行（编号 138）、cookCombiData.txt 第 141 行（编号 140）"
+		},
+		{
+			"id": "dish-142",
+			"names": {
+				"zh-Hans": "烧焦的饭",
+				"zh-Hant": "燒焦的飯",
+				"ja": "焦げ米",
+				"en": "Burnt Rice"
+			},
+			"category": "正餐",
+			"stats": {
+				"price": 30,
+				"popularity": 10,
+				"taste": 12,
+				"appearance": 12,
+				"upkeep": 6,
+				"good": "—",
+				"poor": "所有店铺"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 142 行（编号 141）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据cookCombiData.txt 第 142 行（编号 141）"
+		},
+		{
+			"id": "dish-143",
+			"names": {
+				"zh-Hans": "难吃的面",
+				"zh-Hant": "難吃的麵",
+				"ja": "まずい麺",
+				"en": "Yucky Noodles"
+			},
+			"category": "正餐",
+			"stats": {
+				"price": 30,
+				"popularity": 10,
+				"taste": 12,
+				"appearance": 12,
+				"upkeep": 6,
+				"good": "—",
+				"poor": "所有店铺"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 143 行（编号 142）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据cookCombiData.txt 第 143 行（编号 142）"
+		},
+		{
+			"id": "dish-144",
+			"names": {
+				"zh-Hans": "蔬菜渣",
+				"zh-Hant": "蔬菜渣",
+				"ja": "野菜くず",
+				"en": "Veggie Peelings"
+			},
+			"category": "简餐",
+			"stats": {
+				"price": 30,
+				"popularity": 10,
+				"taste": 12,
+				"appearance": 12,
+				"upkeep": 6,
+				"good": "—",
+				"poor": "所有店铺"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/cookData.txt 第 144 行（编号 143）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据cookCombiData.txt 第 144 行（编号 143）"
+		}
+	]
+}

@@ -1,0 +1,159 @@
+import { createHash } from 'node:crypto'
+import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync } from 'node:fs'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+import sharp from 'sharp'
+
+const currentDir = path.dirname(fileURLToPath(import.meta.url))
+const webDir = path.resolve(currentDir, '..')
+const gamesDir = path.resolve(webDir, '../../packages/data/games')
+const outDir = path.join(webDir, 'public/game-icons')
+const mediaOutDir = path.join(webDir, 'public/game-media')
+const catalogDir = path.join(webDir, 'src/catalog-preview')
+
+function validKey(value) {
+	return typeof value === 'string' && /^[\w-]+$/.test(value)
+}
+
+function validDigest(value) {
+	return typeof value === 'string' && /^[a-f0-9]{64}$/.test(value)
+}
+
+// Vite emits every image matched by an eager glob, even when a page never uses it.
+rmSync(catalogDir, { force: true, recursive: true })
+rmSync(outDir, { force: true, recursive: true })
+mkdirSync(outDir, { recursive: true })
+rmSync(mediaOutDir, { force: true, recursive: true })
+mkdirSync(mediaOutDir, { recursive: true })
+
+for (const entry of readdirSync(gamesDir, { withFileTypes: true })) {
+	if (!entry.isDirectory()) {
+		continue
+	}
+
+	const gameDir = path.join(gamesDir, entry.name)
+	const metaPath = path.join(gameDir, 'game.json')
+	if (!existsSync(metaPath)) {
+		continue
+	}
+
+	const meta = JSON.parse(readFileSync(metaPath, 'utf8'))
+	const manifest = path.join(gameDir, 'combo-icons/manifest.json')
+	if (existsSync(manifest)) {
+		const { apkSha256, game, images, nspSha256, source: batch } = JSON.parse(readFileSync(manifest, 'utf8'))
+		if (game !== entry.name) {
+			throw new Error(`Game mismatch: ${manifest}`)
+		}
+		const filename = typeof batch === 'string' && !/[/\\:\0]/.test(batch)
+		const apk = filename && /^.+\.apk$/i.test(batch) && validDigest(apkSha256)
+		const nsp = filename && /^.+\.nsp$/i.test(batch) && validDigest(nspSha256)
+		if (!apk && !nsp && batch !== 'legacy-source') {
+			throw new Error(`Unsupported catalog batch: ${manifest}`)
+		}
+		// Catalog filenames can be plural. Match the declared type and the live item IDs.
+		const catalogs = new Map()
+		for (const file of readdirSync(gameDir)) {
+			if (!file.endsWith('.json') || file === 'game.json' || file === 'combos.json') {
+				continue
+			}
+			const catalog = JSON.parse(readFileSync(path.join(gameDir, file), 'utf8'))
+			if (catalog.game === game && meta.catalogTypes.includes(catalog.type)) {
+				catalogs.set(catalog.type, new Set(catalog.items.map(item => item.id)))
+			}
+		}
+		const sprites = new Map()
+		for (const { id, origin, sha256, source: provider, type } of images) {
+			if (batch === 'legacy-source' || provider === 'legacy-source') {
+				continue
+			}
+			if (!validKey(type) || !validKey(id)) {
+				throw new Error(`Invalid catalog key: ${game}/${type}/${id}`)
+			}
+			if (!catalogs.get(type)?.has(id)) {
+				continue
+			}
+			const reference = typeof origin === 'string' ? origin.trim() : origin && !Array.isArray(origin) && Object.keys(origin).length
+			if (provider !== undefined || !reference || JSON.stringify(origin).includes('://')) {
+				throw new Error(`Unsupported catalog image source: ${game}/${type}/${id}`)
+			}
+			const source = path.join(gameDir, 'combo-icons', type, `${id}.webp`)
+			if (createHash('sha256').update(readFileSync(source)).digest('hex') !== sha256) {
+				throw new Error(`Changed catalog image: ${source}`)
+			}
+			const dest = path.join(catalogDir, game, type)
+			mkdirSync(dest, { recursive: true })
+			copyFileSync(source, path.join(dest, `${id}.webp`))
+			if (type === 'facility') {
+				sprites.set(id, sha256)
+			}
+		}
+		// Scenes are optional previews. Never pair an old ground layer with a new sprite.
+		const scenes = path.join(gameDir, 'catalog/ground')
+		const sceneManifest = path.join(scenes, 'manifest.json')
+		if (batch !== 'legacy-source' && catalogs.has('facility') && existsSync(sceneManifest)) {
+			const { apkSha256: sceneApk, facilities } = JSON.parse(readFileSync(sceneManifest, 'utf8'))
+			const dest = path.join(catalogDir, game, 'grounded')
+			for (const { id, sha256, spriteSha256 } of facilities) {
+				if (!validKey(id)) {
+					throw new Error(`Invalid ground key: ${game}/${id}`)
+				}
+				if (!catalogs.get('facility').has(id)) {
+					continue
+				}
+				if (!sprites.has(id) && images.some(image => image.type === 'facility' && image.id === id && image.source === 'legacy-source')) {
+					continue
+				}
+				if (!apk || sceneApk !== apkSha256) {
+					throw new Error(`Mismatched ground APK: ${sceneManifest}`)
+				}
+				if (!sprites.has(id) || sprites.get(id) !== spriteSha256) {
+					throw new Error(`Mismatched ground sprite: ${game}/${id}`)
+				}
+				const scene = path.join(scenes, `${id}.webp`)
+				if (createHash('sha256').update(readFileSync(scene)).digest('hex') !== sha256) {
+					throw new Error(`Changed facility scene: ${scene}`)
+				}
+				mkdirSync(dest, { recursive: true })
+				copyFileSync(scene, path.join(dest, `${id}.webp`))
+			}
+		}
+	}
+	if (typeof meta.icon === 'string' && meta.icon) {
+		const srcPath = path.join(gameDir, meta.icon)
+		if (existsSync(srcPath)) {
+			// Keep animated retro sprites intact. The largest cover is 64 CSS pixels.
+			if (meta.icon.endsWith('.gif')) {
+				copyFileSync(srcPath, path.join(outDir, `${entry.name}.gif`))
+			}
+			else {
+				await sharp(srcPath)
+					.resize(192, 192, { fit: 'inside', withoutEnlargement: true })
+					.webp({ quality: 88 })
+					.toFile(path.join(outDir, `${entry.name}.webp`))
+			}
+		}
+	}
+
+	const officialMetaPath = path.join(gameDir, 'official/media.json')
+	if (!existsSync(officialMetaPath)) {
+		continue
+	}
+
+	const officialMeta = JSON.parse(readFileSync(officialMetaPath, 'utf8'))
+	if (!Array.isArray(officialMeta.screenshots) || officialMeta.screenshots.length === 0) {
+		continue
+	}
+
+	const targetGameMediaDir = path.join(mediaOutDir, entry.name)
+	mkdirSync(targetGameMediaDir, { recursive: true })
+	for (const shot of officialMeta.screenshots) {
+		if (typeof shot?.file !== 'string' || !shot.file) {
+			continue
+		}
+		const srcPath = path.join(gameDir, 'official', shot.file)
+		if (existsSync(srcPath)) {
+			copyFileSync(srcPath, path.join(targetGameMediaDir, shot.file))
+		}
+	}
+}

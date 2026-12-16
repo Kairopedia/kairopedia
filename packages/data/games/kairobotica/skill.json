@@ -1,0 +1,531 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "kairobotica",
+	"type": "skill",
+	"label": "必杀技与习得条件",
+	"columns": {
+		"effect": {
+			"label": "效果"
+		},
+		"power": {
+			"label": "威力"
+		},
+		"need": {
+			"label": "获得方式"
+		},
+		"level": {
+			"label": "学会等级"
+		},
+		"fuel": {
+			"label": "燃料消耗（估）"
+		},
+		"energy": {
+			"label": "体力消耗（估）"
+		},
+		"critical": {
+			"label": "暴击率（估）"
+		},
+		"range": {
+			"label": "范围（估）"
+		},
+		"line": {
+			"label": "列（估）"
+		}
+	},
+	"items": [
+		{
+			"id": "skill-k0",
+			"names": {
+				"zh-Hans": "通常"
+			},
+			"category": "攻击必杀技",
+			"stats": {
+				"power": 100,
+				"need": "新游戏开始时已学会",
+				"level": 0,
+				"critical": 10,
+				"range": 0,
+				"line": 0
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/skillList.txt 第 1 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "skill-k1",
+			"names": {
+				"zh-Hans": "突击",
+				"zh-Hant": "突擊",
+				"ja": "突撃",
+				"en": "Blitz"
+			},
+			"category": "攻击必杀技",
+			"stats": {
+				"power": 120,
+				"energy": 30,
+				"critical": 20,
+				"range": 2,
+				"line": 1,
+				"effect": "用舍身攻击对敌人造成伤害"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/skillList.txt 第 2 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "skill-k2",
+			"names": {
+				"zh-Hans": "协作",
+				"zh-Hant": "協力",
+				"ja": "連携",
+				"en": "Link"
+			},
+			"category": "攻击必杀技",
+			"stats": {
+				"effect": "通过协作发动旋转攻击",
+				"power": 150,
+				"need": "通过研究习得“协作”学会",
+				"fuel": 3,
+				"critical": 15,
+				"range": 1,
+				"line": 1
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/skillList.txt 第 3 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 researchList_.txt 第 2 行"
+		},
+		{
+			"id": "skill-k3",
+			"names": {
+				"zh-Hans": "用钱解决",
+				"zh-Hant": "用錢解決",
+				"ja": "金で解決",
+				"en": "Moneybags"
+			},
+			"category": "必杀技",
+			"stats": {
+				"effect": "从怪物那里买下知识点数",
+				"power": 300,
+				"need": "通过研究习得“用钱解决”学会",
+				"fuel": 10,
+				"range": 2,
+				"line": 1
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/skillList.txt 第 4 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 researchList_.txt 第 3 行"
+		},
+		{
+			"id": "skill-k4",
+			"names": {
+				"zh-Hans": "跳跃",
+				"zh-Hant": "跳躍",
+				"ja": "ジャンプ",
+				"en": "Jump"
+			},
+			"category": "攻击必杀技",
+			"stats": {
+				"effect": "用旋转跳跃对敌人造成伤害",
+				"power": 220,
+				"need": "通过研究习得“跳跃”学会",
+				"fuel": 7,
+				"critical": 15,
+				"range": 1,
+				"line": 1
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/skillList.txt 第 5 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 researchList_.txt 第 4 行"
+		},
+		{
+			"id": "skill-k5",
+			"names": {
+				"zh-Hans": "扔头攻击",
+				"zh-Hant": "用臉砸",
+				"ja": "顔投げ",
+				"en": "Head Hurl"
+			},
+			"category": "攻击必杀技",
+			"stats": {
+				"effect": "用大胆的行动对敌人造成伤害",
+				"power": 280,
+				"need": "通过研究习得“扔头攻击”学会",
+				"fuel": 12,
+				"critical": 10,
+				"range": 1,
+				"line": 1
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/skillList.txt 第 6 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 researchList_.txt 第 5 行"
+		},
+		{
+			"id": "skill-k6",
+			"names": {
+				"zh-Hans": "下跪",
+				"zh-Hant": "跪地",
+				"ja": "土下座",
+				"en": "Kowtow"
+			},
+			"category": "攻击必杀技",
+			"stats": {
+				"effect": "诚心诚意道歉",
+				"power": 310,
+				"need": "通过研究习得“下跪”学会",
+				"fuel": 18,
+				"critical": 15,
+				"range": 1,
+				"line": 1
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/skillList.txt 第 7 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 researchList_.txt 第 6 行"
+		},
+		{
+			"id": "skill-k7",
+			"names": {
+				"zh-Hans": "悲痛万分",
+				"zh-Hant": "悲痛萬分",
+				"ja": "断腸の思い",
+				"en": "Heartbreak"
+			},
+			"category": "攻击必杀技",
+			"stats": {
+				"effect": "悲痛万分地将同伴扔出去",
+				"power": 350,
+				"need": "通过研究习得“投掷”学会",
+				"fuel": 25,
+				"critical": 20,
+				"range": 1,
+				"line": 1
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/skillList.txt 第 8 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 researchList_.txt 第 7 行"
+		},
+		{
+			"id": "skill-k8",
+			"names": {
+				"zh-Hans": "哈罗拳",
+				"zh-Hant": "哈羅拳",
+				"ja": "ハロー拳",
+				"en": "Halo Fist"
+			},
+			"category": "攻击必杀技",
+			"stats": {
+				"effect": "发射能量",
+				"power": 320,
+				"need": "通过研究习得“哈罗拳”学会",
+				"fuel": 50,
+				"critical": 30,
+				"range": 2,
+				"line": 1
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/skillList.txt 第 9 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 researchList_.txt 第 8 行"
+		},
+		{
+			"id": "skill-k9",
+			"names": {
+				"zh-Hans": "霹雳",
+				"zh-Hant": "落雷",
+				"ja": "落雷",
+				"en": "Lightning"
+			},
+			"category": "攻击必杀技",
+			"stats": {
+				"effect": "用雷电一击造成伤害",
+				"power": 400,
+				"need": "通过研究习得“霹雳”学会",
+				"fuel": 120,
+				"critical": 30,
+				"range": 2,
+				"line": 1
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/skillList.txt 第 10 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 researchList_.txt 第 9 行"
+		},
+		{
+			"id": "skill-k10",
+			"names": {
+				"zh-Hans": "流星",
+				"zh-Hant": "流星",
+				"ja": "流れ星",
+				"en": "Meteor"
+			},
+			"category": "攻击必杀技",
+			"stats": {
+				"effect": "召唤流星进行多次攻击",
+				"power": 220,
+				"need": "通过研究习得“流星”学会",
+				"fuel": 350,
+				"critical": 10,
+				"range": 2,
+				"line": 1
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/skillList.txt 第 11 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 researchList_.txt 第 10 行"
+		},
+		{
+			"id": "skill-k11",
+			"names": {
+				"zh-Hans": "创可贴",
+				"zh-Hant": "OK繃",
+				"ja": "絆創膏",
+				"en": "Bandage"
+			},
+			"category": "恢复必杀技",
+			"stats": {
+				"effect": "回复30%的体力和燃料",
+				"power": 30,
+				"need": "通过研究习得“创可贴”学会",
+				"fuel": 10,
+				"range": 1
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/skillList.txt 第 12 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 researchList_.txt 第 11 行"
+		},
+		{
+			"id": "skill-k12",
+			"names": {
+				"zh-Hans": "粘合",
+				"zh-Hant": "接合",
+				"ja": "接着",
+				"en": "Glue"
+			},
+			"category": "恢复必杀技",
+			"stats": {
+				"effect": "回复50%的体力和燃料",
+				"power": 50,
+				"need": "通过研究习得“粘合”学会",
+				"fuel": 30,
+				"range": 1
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/skillList.txt 第 13 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 researchList_.txt 第 12 行"
+		},
+		{
+			"id": "skill-k13",
+			"names": {
+				"zh-Hans": "焊接",
+				"zh-Hant": "焊接",
+				"ja": "ハンダ",
+				"en": "Solder"
+			},
+			"category": "恢复必杀技",
+			"stats": {
+				"effect": "回复所有人30%的体力和燃料",
+				"power": 30,
+				"need": "通过研究习得“焊接”学会",
+				"fuel": 80,
+				"range": 2
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/skillList.txt 第 14 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 researchList_.txt 第 13 行"
+		},
+		{
+			"id": "skill-k14",
+			"names": {
+				"zh-Hans": "高级维修",
+				"zh-Hant": "高級維修",
+				"ja": "ハイリペア",
+				"en": "High Repair"
+			},
+			"category": "恢复必杀技",
+			"stats": {
+				"effect": "回复所有人70%的体力和燃料",
+				"power": 70,
+				"need": "通过研究习得“高级维修”学会",
+				"fuel": 150,
+				"range": 2
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/skillList.txt 第 15 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 researchList_.txt 第 14 行"
+		},
+		{
+			"id": "skill-k15",
+			"names": {
+				"zh-Hans": "队形强化 1",
+				"zh-Hant": "隊形強化 1"
+			},
+			"category": "队形强化",
+			"stats": {
+				"need": "通过研究研究 “增加队列”学会"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/skillList.txt 第 16 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 researchList_.txt 第 15 行"
+		},
+		{
+			"id": "skill-k16",
+			"names": {
+				"zh-Hans": "队形强化 2",
+				"zh-Hant": "隊形強化 2"
+			},
+			"category": "队形强化",
+			"stats": {
+				"need": "通过研究研究 “增加队列”（No.15）学会"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/skillList.txt 第 17 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 researchList_.txt 第 16 行"
+		},
+		{
+			"id": "skill-k17",
+			"names": {
+				"zh-Hans": "补给强化 1",
+				"zh-Hant": "補給強化 1"
+			},
+			"category": "补给强化",
+			"stats": {
+				"power": 100,
+				"need": "新游戏开始时已学会"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/skillList.txt 第 18 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "skill-k18",
+			"names": {
+				"zh-Hans": "补给强化 2",
+				"zh-Hant": "補給強化 2"
+			},
+			"category": "补给强化",
+			"stats": {
+				"power": 100,
+				"need": "通过研究增强磁盘包学会"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/skillList.txt 第 19 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 researchList_.txt 第 17 行"
+		},
+		{
+			"id": "skill-k19",
+			"names": {
+				"zh-Hans": "补给强化 3",
+				"zh-Hant": "補給強化 3"
+			},
+			"category": "补给强化",
+			"stats": {
+				"power": 100,
+				"need": "通过研究增强磁盘包（No.17）学会"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/skillList.txt 第 20 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 researchList_.txt 第 18 行"
+		},
+		{
+			"id": "skill-k20",
+			"names": {
+				"zh-Hans": "补给强化 4",
+				"zh-Hant": "補給強化 4"
+			},
+			"category": "补给强化",
+			"stats": {
+				"power": 100,
+				"need": "通过研究增强磁盘包（No.18）学会"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/skillList.txt 第 21 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 researchList_.txt 第 19 行"
+		},
+		{
+			"id": "skill-k21",
+			"names": {
+				"zh-Hans": "补给强化 5",
+				"zh-Hant": "補給強化 5"
+			},
+			"category": "补给强化",
+			"stats": {
+				"power": 100,
+				"need": "通过研究增强磁盘包（No.19）学会"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/skillList.txt 第 22 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 researchList_.txt 第 20 行"
+		},
+		{
+			"id": "skill-k22",
+			"names": {
+				"zh-Hans": "补给强化 6",
+				"zh-Hant": "補給強化 6"
+			},
+			"category": "补给强化",
+			"stats": {
+				"power": 100,
+				"need": "通过研究增强磁盘包（No.20）学会"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/skillList.txt 第 23 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 researchList_.txt 第 21 行"
+		},
+		{
+			"id": "skill-k23",
+			"names": {
+				"zh-Hans": "补给强化 7",
+				"zh-Hant": "補給強化 7"
+			},
+			"category": "补给强化",
+			"stats": {
+				"power": 100,
+				"need": "通过研究增强磁盘包（No.21）学会"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/skillList.txt 第 24 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 researchList_.txt 第 22 行"
+		},
+		{
+			"id": "skill-k24",
+			"names": {
+				"zh-Hans": "补给强化 8",
+				"zh-Hant": "補給強化 8"
+			},
+			"category": "补给强化",
+			"stats": {
+				"power": 100,
+				"need": "通过研究增强磁盘包（No.22）学会"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/skillList.txt 第 25 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 researchList_.txt 第 23 行"
+		},
+		{
+			"id": "skill-k25",
+			"names": {
+				"zh-Hans": "补给强化 9",
+				"zh-Hant": "補給強化 9"
+			},
+			"category": "补给强化",
+			"stats": {
+				"power": 100,
+				"need": "通过研究增强磁盘包（No.23）学会"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/skillList.txt 第 26 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 researchList_.txt 第 24 行"
+		},
+		{
+			"id": "skill-k26",
+			"names": {
+				"zh-Hans": "补给强化 10",
+				"zh-Hant": "補給強化 10"
+			},
+			"category": "补给强化",
+			"stats": {
+				"power": 100,
+				"need": "通过研究增强磁盘包（No.24）学会"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/skillList.txt 第 27 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 researchList_.txt 第 25 行"
+		}
+	]
+}

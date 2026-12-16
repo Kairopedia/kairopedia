@@ -1,0 +1,104 @@
+---
+import type { GetStaticPaths } from 'astro'
+
+import { buttonVariants, Card, PixelArrowRightIcon } from '@kairopedia/ui'
+import { getCollection } from 'astro:content'
+
+import GameHeader from '@/components/game-header.astro'
+import { SourceList } from '@/components/source-list'
+import BaseLayout from '@/layouts/base-layout.astro'
+import { getAllGames } from '@/lib/data'
+import { ACCENT_STYLE, CATALOG_TYPE_LABELS, pickText } from '@/lib/i18n'
+import { sourceSites } from '@/lib/source-sites'
+
+export const getStaticPaths = (async () => {
+	const games = await getAllGames()
+	const guides = new Map((await getCollection('basics')).map(entry => [entry.id, entry.data]))
+	const paths = []
+	for (const bundle of games) {
+		const basics = guides.get(bundle.game.id)
+		if (basics) {
+			paths.push({ params: { game: bundle.game.id }, props: { basics, bundle } })
+		}
+	}
+	return paths
+}) satisfies GetStaticPaths
+
+const { basics, bundle } = Astro.props
+const { catalogs, combos, game } = bundle
+
+type BasicsLink = NonNullable<typeof basics['topics'][number]['entries'][number]['links']>[number]
+function resolveBasicsLink(link: BasicsLink) {
+	const { id, type } = link
+	const key = `${type}:${id}`
+	const item = catalogs[type]?.items.find(entry => entry.id === id)
+	if (!item || !game.catalogTypes.includes(type)) {
+		throw new Error(`${game.id} basics: missing catalog target ${key}`)
+	}
+	if (link.page === 'catalog') {
+		const label = pickText(item.names)
+		return {
+			href: `/games/${game.id}/catalog?type=${type}&q=${encodeURIComponent(label)}`,
+			label,
+			typeLabel: catalogs[type]?.label ?? CATALOG_TYPE_LABELS[type],
+		}
+	}
+	const count = combos?.combos.filter(combo => combo.items.some(ref => ref.type === type && ref.id === id)).length ?? 0
+	if (count !== link.count) {
+		throw new Error(`${game.id} basics: expected ${link.count} combos for ${key}, found ${count}`)
+	}
+	return { href: `/games/${game.id}/combos?element=${encodeURIComponent(key)}`, label: `${link.label}（${count} 条）` }
+}
+
+const relatedGuides = await getCollection(
+	'guides',
+	entry => !entry.data.draft && entry.data.game === game.id,
+)
+
+const gameName = pickText(game.names)
+const accentStyle = ACCENT_STYLE[game.accent]
+---
+
+<BaseLayout
+	description={`${gameName} 玩法问答：开局、解锁条件、培养与选择的常见问题，附图鉴词条直达。`}
+	title={`${gameName} 玩法问答`}
+>
+	<GameHeader activeTab="faq" bundle={bundle} guideCount={relatedGuides.length} slot="banner" />
+
+	<Card className="divide-y divide-kairo-border-hairline overflow-hidden">
+		{basics.topics.map(topic => (
+			<section class="
+				grid gap-2 p-4
+				sm:grid-cols-[10rem_minmax(0,1fr)] sm:gap-5
+			"
+			>
+				<h2 class={`
+					font-pixel text-sm
+					${accentStyle.text}
+				`}
+				>{topic.title}</h2>
+				<dl class="space-y-3">
+					{topic.entries.map(({ answer, links, question }) => (
+						<div>
+							<dt class="text-sm font-semibold text-kairo-ink">{question}</dt>
+							<dd class="mt-1 text-sm/6 text-kairo-ink-muted">{answer}</dd>
+							{links && (
+								<dd class="mt-2 flex flex-wrap gap-2">
+									{links.map(resolveBasicsLink)
+										.filter(({ href }, i, all) => all.findIndex(link => link.href === href) === i)
+										.map(({ href, label, typeLabel }, _, all) => (
+											<a class={buttonVariants({ size: 'sm', variant: 'outline' })} href={href}>
+												{typeLabel && all.filter(link => link.label === label).length > 1 ? `${label} · ${typeLabel}` : label}
+												<PixelArrowRightIcon className="size-3.5" />
+											</a>
+										))}
+								</dd>
+							)}
+						</div>
+					))}
+				</dl>
+			</section>
+		))}
+		{basics.sources.length > 0 && <SourceList className="bg-kairo-canvas px-4 py-2.5" sites={sourceSites(basics.sources)} />}
+	</Card>
+</BaseLayout>

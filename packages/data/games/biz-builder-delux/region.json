@@ -1,0 +1,2024 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "biz-builder-delux",
+	"type": "region",
+	"label": "城镇、特征与建筑",
+	"columns": {
+		"info": {
+			"label": "说明与影响"
+		},
+		"funds": {
+			"label": "初始资金"
+		},
+		"buildings": {
+			"label": "初始建筑数（推测）"
+		},
+		"rival": {
+			"label": "对手实力（推测）"
+		},
+		"months": {
+			"label": "对手出现前月数（推测）"
+		},
+		"need": {
+			"label": "初始建造需求（推测）"
+		},
+		"size": {
+			"label": "尺寸（推测）"
+		},
+		"tax": {
+			"label": "税金"
+		},
+		"population": {
+			"label": "人口"
+		},
+		"value": {
+			"label": "地价"
+		},
+		"draw": {
+			"label": "集客力（推测）"
+		},
+		"cost": {
+			"label": "招揽费用"
+		},
+		"difficulty": {
+			"label": "招揽难易度"
+		},
+		"traits": {
+			"label": "所需城镇特征（推测）"
+		},
+		"start": {
+			"label": "初始"
+		}
+	},
+	"items": [
+		{
+			"id": "region-town0",
+			"names": {
+				"zh-Hans": "温馨镇",
+				"zh-Hant": "溫馨鎮",
+				"ja": "ほのぼのタウン",
+				"en": "Sunnyville"
+			},
+			"category": "城镇列表",
+			"stats": {
+				"info": "绿化充足的土地，可进行温馨的经营",
+				"funds": "250,000 G",
+				"buildings": 2,
+				"rival": 25,
+				"months": 6
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/townMapData.txt 第 1 行（编号 0）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "region-town1",
+			"names": {
+				"zh-Hans": "冬邮小镇",
+				"zh-Hant": "東區梅爾鎮",
+				"ja": "ヒガシクメールタウン",
+				"en": "Trainton"
+			},
+			"category": "城镇列表",
+			"stats": {
+				"info": "在镇中央奔走的电车极富魅力的发展中城镇",
+				"funds": "250,000 G",
+				"buildings": 10,
+				"rival": 35,
+				"months": 8
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/townMapData.txt 第 2 行（编号 1）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "region-town2",
+			"names": {
+				"zh-Hans": "健康镇",
+				"zh-Hant": "健康鎮",
+				"ja": "すこやかタウン",
+				"en": "Healthy Hills"
+			},
+			"category": "城镇列表",
+			"stats": {
+				"info": "茁壮成长的健康城镇",
+				"funds": "250,000 G",
+				"buildings": 25,
+				"rival": 45,
+				"months": 10
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/townMapData.txt 第 3 行（编号 2）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "region-town3",
+			"names": {
+				"zh-Hans": "雀丘镇",
+				"zh-Hant": "雀丘鎮",
+				"ja": "ヒバリーヒルズタウン",
+				"en": "Lake View"
+			},
+			"category": "城镇列表",
+			"stats": {
+				"info": "水资源丰富的氛围恬静的城镇",
+				"funds": "300,000 G",
+				"buildings": 35,
+				"rival": 50,
+				"months": 12
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/townMapData.txt 第 4 行（编号 3）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "region-town4",
+			"names": {
+				"zh-Hans": "晴天镇",
+				"zh-Hant": "晴天鎮",
+				"ja": "はれやかタウン",
+				"en": "Grandville"
+			},
+			"category": "城镇列表",
+			"stats": {
+				"info": "以机场为据点，快速发展中的城镇",
+				"funds": "300,000 G",
+				"buildings": 50,
+				"rival": 65,
+				"months": 16
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/townMapData.txt 第 5 行（编号 4）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "region-town5",
+			"names": {
+				"zh-Hans": "繁华镇",
+				"zh-Hant": "繁華鎮",
+				"ja": "にぎやかタウン",
+				"en": "Bustleton"
+			},
+			"category": "城镇列表",
+			"stats": {
+				"info": "拥有梦幻的游乐园，人气的发达城镇",
+				"funds": "350,000 G",
+				"buildings": 100,
+				"rival": 70,
+				"months": 20
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/townMapData.txt 第 6 行（编号 5）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "region-trait0",
+			"names": {
+				"zh-Hans": "来店人数",
+				"ja": "来客",
+				"en": "Visitors",
+				"zh-Hant": "來店人數"
+			},
+			"category": "城镇特征（名称推测）",
+			"stats": {
+				"info": "会影响到店铺的客流量。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/townPointExplain.txt 第 1 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "region-trait1",
+			"names": {
+				"zh-Hans": "工作人员",
+				"ja": "スタッフ",
+				"en": "Staff",
+				"zh-Hant": "員工"
+			},
+			"category": "城镇特征（名称推测）",
+			"stats": {
+				"info": "会影响到员工的配置上限。 寻找员工时也会影响到其实力。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/townPointExplain.txt 第 2 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "region-trait2",
+			"names": {
+				"zh-Hans": "能力强化",
+				"ja": "パワーアップ",
+				"en": "Power-ups",
+				"zh-Hant": "能力強化"
+			},
+			"category": "城镇特征（名称推测）",
+			"stats": {
+				"info": "强化时 会有经验值奖励。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/townPointExplain.txt 第 3 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "region-trait3",
+			"names": {
+				"zh-Hans": "设备",
+				"ja": "設備",
+				"en": "Furnishings",
+				"zh-Hant": "設備"
+			},
+			"category": "城镇特征（名称推测）",
+			"stats": {
+				"info": "会影响到设备的设置费用上限。 发展后最大值也会上升。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/townPointExplain.txt 第 4 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "region-trait4",
+			"names": {
+				"zh-Hans": "人口增长",
+				"ja": "人口の増加",
+				"en": "Population growth",
+				"zh-Hant": "人口成長"
+			},
+			"category": "城镇特征（名称推测）",
+			"stats": {
+				"info": "会影响到人口的增加速度。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/townPointExplain.txt 第 5 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "region-trait5",
+			"names": {
+				"zh-Hans": "地价",
+				"ja": "地価",
+				"en": "Land price",
+				"zh-Hant": "地價"
+			},
+			"category": "城镇特征（名称推测）",
+			"stats": {
+				"info": "会影响到地价的上升。 发展后开店费用和指标会上升。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/townPointExplain.txt 第 6 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "region-trait6",
+			"names": {
+				"zh-Hans": "设施与事件",
+				"ja": "施設とイベント",
+				"en": "Facilities and events",
+				"zh-Hant": "設施與事件"
+			},
+			"category": "城镇特征（名称推测）",
+			"stats": {
+				"info": "影响到招揽时的难易度。 也会影响到重要活动的举办率。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/townPointExplain.txt 第 7 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "region-trait7",
+			"names": {
+				"zh-Hans": "宝箱",
+				"ja": "お宝",
+				"en": "Treasure",
+				"zh-Hant": "寶箱"
+			},
+			"category": "城镇特征（名称推测）",
+			"stats": {
+				"info": "获得机会的难易度和 获得物品的品质上升。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/townPointExplain.txt 第 8 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "region-kind0",
+			"names": {
+				"zh-Hans": "住宅建造需求",
+				"ja": "住宅",
+				"en": "House",
+				"zh-Hant": "住宅"
+			},
+			"category": "建筑种类",
+			"stats": {
+				"need": 32
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/townTenantCategory.txt 第 1 行（编号 0）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "region-kind1",
+			"names": {
+				"zh-Hans": "工厂建造需求",
+				"ja": "工場",
+				"en": "Factory",
+				"zh-Hant": "工廠"
+			},
+			"category": "建筑种类",
+			"stats": {
+				"need": 8
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/townTenantCategory.txt 第 2 行（编号 1）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "region-kind2",
+			"names": {
+				"zh-Hans": "商社建造需求",
+				"ja": "商社",
+				"en": "Biz",
+				"zh-Hant": "貿易公司"
+			},
+			"category": "建筑种类",
+			"stats": {
+				"need": 12
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/townTenantCategory.txt 第 3 行（编号 2）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "region-kind3",
+			"names": {
+				"zh-Hans": "商店建造需求",
+				"ja": "ショップ",
+				"en": "Store",
+				"zh-Hant": "商店"
+			},
+			"category": "建筑种类",
+			"stats": {
+				"need": 18
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/townTenantCategory.txt 第 4 行（编号 3）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "region-kind4",
+			"names": {
+				"zh-Hans": "公共建造需求",
+				"ja": "公共",
+				"en": "Public",
+				"zh-Hant": "公共"
+			},
+			"category": "建筑种类",
+			"stats": {
+				"need": 6
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/townTenantCategory.txt 第 5 行（编号 4）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "region-kind5",
+			"names": {
+				"zh-Hans": "绿化建造需求",
+				"ja": "自然",
+				"en": "Nature",
+				"zh-Hant": "綠化"
+			},
+			"category": "建筑种类",
+			"stats": {
+				"need": 10
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/townTenantCategory.txt 第 6 行（编号 5）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "region-kind6",
+			"names": {
+				"zh-Hans": "公园建造需求",
+				"ja": "公園",
+				"en": "Park",
+				"zh-Hant": "公園"
+			},
+			"category": "建筑种类",
+			"stats": {
+				"need": 12
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/townTenantCategory.txt 第 7 行（编号 6）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "region-kind7",
+			"names": {
+				"zh-Hans": "其它建造需求",
+				"ja": "その他",
+				"en": "Other",
+				"zh-Hant": "其它"
+			},
+			"category": "建筑种类",
+			"stats": {
+				"need": 0
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/townTenantCategory.txt 第 8 行（编号 7）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "region-kind8",
+			"names": {
+				"zh-Hans": "道路建造需求",
+				"ja": "道路",
+				"en": "Road",
+				"zh-Hant": "道路"
+			},
+			"category": "建筑种类",
+			"stats": {
+				"need": 0
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/townTenantCategory.txt 第 9 行（编号 8）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "region-kind9",
+			"names": {
+				"zh-Hans": "空地建造需求",
+				"ja": "空き地",
+				"en": "Vacant",
+				"zh-Hant": "空地"
+			},
+			"category": "建筑种类",
+			"stats": {
+				"need": 0
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/townTenantCategory.txt 第 10 行（编号 9）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "region-kind10",
+			"names": {
+				"zh-Hans": "持有店铺建造需求",
+				"ja": "自店舗",
+				"en": "Your Store",
+				"zh-Hant": "自營商店"
+			},
+			"category": "建筑种类",
+			"stats": {
+				"need": 0
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/townTenantCategory.txt 第 11 行（编号 10）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "region-kind11",
+			"names": {
+				"zh-Hans": "招揽建造需求",
+				"ja": "誘致",
+				"en": "Introduce",
+				"zh-Hant": "招攬"
+			},
+			"category": "建筑种类",
+			"stats": {
+				"need": 0
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/townTenantCategory.txt 第 12 行（编号 11）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "region-t0",
+			"names": {
+				"zh-Hans": "民居",
+				"zh-Hant": "民房",
+				"ja": "民家",
+				"en": "Small House"
+			},
+			"category": "建筑·住宅",
+			"stats": {
+				"size": 0,
+				"tax": "5 → 15",
+				"population": "22 → 440",
+				"value": "28 → 3,830",
+				"draw": "学生、年轻、成年人、老手",
+				"cost": "50,000 G",
+				"difficulty": 18,
+				"traits": "来店人数 20、工作人员 15、能力强化 5、设备 10、人口增长 10、地价 15、设施与事件 10、宝箱 10",
+				"start": "初始即拥有"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/townTenant.txt 第 1 行（编号 0）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "region-t1",
+			"names": {
+				"zh-Hans": "独栋",
+				"zh-Hant": "獨棟",
+				"ja": "一軒家",
+				"en": "House"
+			},
+			"category": "建筑·住宅",
+			"stats": {
+				"size": 0,
+				"tax": "5 → 15",
+				"population": "22 → 440",
+				"value": "28 → 3,830",
+				"draw": "学生、年轻、成年人、老手",
+				"cost": "50,000 G",
+				"difficulty": 18,
+				"traits": "来店人数 20、工作人员 15、能力强化 5、设备 10、人口增长 10、地价 15、设施与事件 10、宝箱 10"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/townTenant.txt 第 2 行（编号 1）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "region-t2",
+			"names": {
+				"zh-Hans": "住宅",
+				"zh-Hant": "住宅"
+			},
+			"category": "建筑·住宅",
+			"stats": {
+				"size": 0,
+				"tax": "5 → 15",
+				"population": "27 → 540",
+				"value": "28 → 3,830",
+				"draw": "学生、年轻、成年人、老手",
+				"cost": "50,000 G",
+				"difficulty": 20,
+				"traits": "来店人数 20、工作人员 15、能力强化 5、设备 10、人口增长 10、地价 15、设施与事件 10、宝箱 10"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/townTenant.txt 第 3 行（编号 2）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "region-t3",
+			"names": {
+				"zh-Hans": "2层住宅",
+				"zh-Hant": "2層住宅",
+				"ja": "2階建て住宅",
+				"en": "2-Story House"
+			},
+			"category": "建筑·住宅",
+			"stats": {
+				"size": 1,
+				"tax": "5 → 15",
+				"population": "39 → 780",
+				"value": "36 → 6,335",
+				"draw": "学生、年轻、成年人、老手",
+				"cost": "100,000 G",
+				"difficulty": 26,
+				"traits": "来店人数 20、工作人员 15、能力强化 5、设备 10、人口增长 10、地价 15、设施与事件 10、宝箱 10"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/townTenant.txt 第 4 行（编号 3）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "region-t4",
+			"names": {
+				"zh-Hans": "公寓",
+				"zh-Hant": "公寓",
+				"ja": "アパート",
+				"en": "Apartments"
+			},
+			"category": "建筑·住宅",
+			"stats": {
+				"size": 1,
+				"tax": "5 → 15",
+				"population": "44 → 880",
+				"value": "36 → 6,335",
+				"draw": "学生、年轻、成年人、老手",
+				"cost": "100,000 G",
+				"difficulty": 28,
+				"traits": "来店人数 20、工作人员 15、能力强化 5、设备 10、人口增长 10、地价 15、设施与事件 10、宝箱 10"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/townTenant.txt 第 5 行（编号 4）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "region-t5",
+			"names": {
+				"zh-Hans": "底层公寓",
+				"zh-Hant": "底層公寓",
+				"ja": "低層マンション",
+				"en": "Small Condo"
+			},
+			"category": "建筑·住宅",
+			"stats": {
+				"size": 2,
+				"tax": "10 → 30",
+				"population": "66 → 1,320",
+				"value": "44 → 9,460",
+				"draw": "学生、年轻、成年人、老手、集团",
+				"cost": "200,000 G",
+				"difficulty": 40,
+				"traits": "来店人数 20、工作人员 15、能力强化 5、设备 10、人口增长 10、地价 15、设施与事件 10、宝箱 10"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/townTenant.txt 第 6 行（编号 5）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "region-t6",
+			"names": {
+				"zh-Hans": "高级公寓",
+				"zh-Hant": "高級公寓",
+				"ja": "マンション",
+				"en": "Condo"
+			},
+			"category": "建筑·住宅",
+			"stats": {
+				"size": 2,
+				"tax": "10 → 30",
+				"population": "71 → 1,420",
+				"value": "44 → 9,460",
+				"draw": "学生、年轻、成年人、老手、集团",
+				"cost": "250,000 G",
+				"difficulty": 41,
+				"traits": "来店人数 20、工作人员 15、能力强化 5、设备 10、人口增长 10、地价 15、设施与事件 10、宝箱 10"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/townTenant.txt 第 7 行（编号 6）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "region-t7",
+			"names": {
+				"zh-Hans": "豪宅",
+				"zh-Hant": "豪宅",
+				"ja": "豪邸",
+				"en": "Mansion"
+			},
+			"category": "建筑·住宅",
+			"stats": {
+				"size": 3,
+				"tax": "45 → 135",
+				"population": "68 → 1,360",
+				"value": "53 → 9,999",
+				"draw": "学生、年轻、成年人、老手、集团、观光",
+				"cost": "500,000 G",
+				"difficulty": 55,
+				"traits": "来店人数 20、工作人员 15、能力强化 5、设备 10、人口增长 10、地价 15、设施与事件 10、宝箱 10"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/townTenant.txt 第 8 行（编号 7）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "region-t8",
+			"names": {
+				"zh-Hans": "9层住宅",
+				"zh-Hant": "9層住宅",
+				"ja": "9階住宅",
+				"en": "9-Story Unit"
+			},
+			"category": "建筑·住宅",
+			"stats": {
+				"size": 3,
+				"tax": "15 → 45",
+				"population": "88 → 1,760",
+				"value": "53 → 9,999",
+				"draw": "学生、年轻、成年人、老手、集团、观光",
+				"cost": "450,000 G",
+				"difficulty": 52,
+				"traits": "来店人数 20、工作人员 15、能力强化 5、设备 10、人口增长 10、地价 15、设施与事件 10、宝箱 10"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/townTenant.txt 第 9 行（编号 8）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "region-t9",
+			"names": {
+				"zh-Hans": "12层住宅",
+				"zh-Hant": "12層住宅",
+				"ja": "12階住宅",
+				"en": "12-Story Unit"
+			},
+			"category": "建筑·住宅",
+			"stats": {
+				"size": 3,
+				"tax": "15 → 45",
+				"population": "98 → 1,960",
+				"value": "53 → 9,999",
+				"draw": "学生、年轻、成年人、老手、集团、观光",
+				"cost": "500,000 G",
+				"difficulty": 55,
+				"traits": "来店人数 20、工作人员 15、能力强化 5、设备 10、人口增长 10、地价 15、设施与事件 10、宝箱 10"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/townTenant.txt 第 10 行（编号 9）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "region-t10",
+			"names": {
+				"zh-Hans": "高级公馆",
+				"zh-Hant": "高級旅館",
+				"ja": "高級ペンション",
+				"en": "Luxury B&B"
+			},
+			"category": "建筑·住宅",
+			"stats": {
+				"size": 4,
+				"tax": "15 → 45",
+				"population": "120 → 2,400",
+				"value": "61 → 9,999",
+				"draw": "学生、年轻、成年人、老手、集团、观光",
+				"cost": "850,000 G",
+				"difficulty": 65,
+				"traits": "来店人数 20、工作人员 15、能力强化 5、设备 10、人口增长 10、地价 15、设施与事件 10、宝箱 10"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/townTenant.txt 第 11 行（编号 10）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "region-t11",
+			"names": {
+				"zh-Hans": "高层公寓",
+				"zh-Hant": "高層公寓",
+				"ja": "高層マンション",
+				"en": "High-Rise"
+			},
+			"category": "建筑·住宅",
+			"stats": {
+				"size": 4,
+				"tax": "35 → 105",
+				"population": "120 → 2,400",
+				"value": "61 → 9,999",
+				"draw": "学生、年轻、成年人、老手、集团、观光",
+				"cost": "1,150,000 G",
+				"difficulty": 72,
+				"traits": "来店人数 20、工作人员 15、能力强化 5、设备 10、人口增长 10、地价 15、设施与事件 10、宝箱 10"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/townTenant.txt 第 12 行（编号 11）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "region-t12",
+			"names": {
+				"zh-Hans": "城镇工厂",
+				"zh-Hant": "城鎮工廠",
+				"ja": "町工場",
+				"en": "Workshop"
+			},
+			"category": "建筑·工厂",
+			"stats": {
+				"size": 0,
+				"tax": "25 → 75",
+				"population": "7 → 140",
+				"value": "18 → 1,580",
+				"draw": "成年人、老手",
+				"cost": "50,000 G",
+				"difficulty": 16,
+				"traits": "工作人员 15、能力强化 25、设备 15、人口增长 10、地价 15、宝箱 10"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/townTenant.txt 第 13 行（编号 12）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "region-t13",
+			"names": {
+				"zh-Hans": "工厂",
+				"zh-Hant": "工廠"
+			},
+			"category": "建筑·工厂",
+			"stats": {
+				"size": 1,
+				"tax": "25 → 75",
+				"population": "14 → 280",
+				"value": "26 → 3,300",
+				"draw": "成年人、老手",
+				"cost": "50,000 G",
+				"difficulty": 21,
+				"traits": "工作人员 15、能力强化 25、设备 15、人口增长 10、地价 15、宝箱 10"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/townTenant.txt 第 14 行（编号 13）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "region-t14",
+			"names": {
+				"zh-Hans": "中型工厂",
+				"zh-Hant": "中型工廠",
+				"ja": "中型工場",
+				"en": "Factory (M)"
+			},
+			"category": "建筑·工厂",
+			"stats": {
+				"size": 2,
+				"tax": "30 → 90",
+				"population": "21 → 420",
+				"value": "34 → 5,650",
+				"draw": "成年人、老手",
+				"cost": "100,000 G",
+				"difficulty": 28,
+				"traits": "工作人员 15、能力强化 25、设备 15、人口增长 10、地价 15、宝箱 10"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/townTenant.txt 第 15 行（编号 14）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "region-t15",
+			"names": {
+				"zh-Hans": "资材工厂",
+				"zh-Hant": "資材工廠",
+				"ja": "資材工場",
+				"en": "Material Plant"
+			},
+			"category": "建筑·工厂",
+			"stats": {
+				"size": 2,
+				"tax": "30 → 90",
+				"population": "21 → 420",
+				"value": "34 → 5,650",
+				"draw": "成年人、老手",
+				"cost": "100,000 G",
+				"difficulty": 28,
+				"traits": "工作人员 15、能力强化 25、设备 15、人口增长 10、地价 15、宝箱 10"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/townTenant.txt 第 16 行（编号 15）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "region-t16",
+			"names": {
+				"zh-Hans": "大型工厂",
+				"zh-Hant": "大型工廠",
+				"ja": "大型工場",
+				"en": "Factory (L)"
+			},
+			"category": "建筑·工厂",
+			"stats": {
+				"size": 3,
+				"tax": "35 → 105",
+				"population": "33 → 660",
+				"value": "43 → 9,035",
+				"draw": "成年人、老手、集团",
+				"cost": "200,000 G",
+				"difficulty": 37,
+				"traits": "工作人员 15、能力强化 25、设备 15、人口增长 10、地价 15、宝箱 10"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/townTenant.txt 第 17 行（编号 16）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "region-t17",
+			"names": {
+				"zh-Hans": "大规模工厂",
+				"zh-Hant": "大規模工廠",
+				"ja": "大規模工場",
+				"en": "Factory (XL)"
+			},
+			"category": "建筑·工厂",
+			"stats": {
+				"size": 4,
+				"tax": "35 → 105",
+				"population": "40 → 800",
+				"value": "51 → 9,999",
+				"draw": "成年人、老手、集团、观光",
+				"cost": "250,000 G",
+				"difficulty": 42,
+				"traits": "工作人员 15、能力强化 25、设备 15、人口增长 10、地价 15、宝箱 10"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/townTenant.txt 第 18 行（编号 17）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "region-t18",
+			"names": {
+				"zh-Hans": "中小企业",
+				"zh-Hant": "中小企業",
+				"ja": "中小企業",
+				"en": "Company"
+			},
+			"category": "建筑·商社",
+			"stats": {
+				"size": 0,
+				"tax": "10 → 30",
+				"population": "17 → 340",
+				"value": "23 → 2,585",
+				"draw": "年轻、成年人",
+				"cost": "50,000 G",
+				"difficulty": 16,
+				"traits": "来店人数 10、工作人员 15、能力强化 15、设备 15、人口增长 10、地价 20、设施与事件 10、宝箱 10"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/townTenant.txt 第 19 行（编号 18）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "region-t19",
+			"names": {
+				"zh-Hans": "大楼",
+				"zh-Hant": "大樓",
+				"ja": "ビル",
+				"en": "Building"
+			},
+			"category": "建筑·商社",
+			"stats": {
+				"size": 1,
+				"tax": "10 → 30",
+				"population": "29 → 580",
+				"value": "31 → 4,695",
+				"draw": "年轻、成年人",
+				"cost": "50,000 G",
+				"difficulty": 23,
+				"traits": "来店人数 10、工作人员 15、能力强化 15、设备 15、人口增长 10、地价 20、设施与事件 10、宝箱 10"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/townTenant.txt 第 20 行（编号 19）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "region-t20",
+			"names": {
+				"zh-Hans": "商业大楼",
+				"zh-Hant": "商業樓",
+				"ja": "商業ビル",
+				"en": "Trade Bldg."
+			},
+			"category": "建筑·商社",
+			"stats": {
+				"size": 2,
+				"tax": "15 → 45",
+				"population": "46 → 920",
+				"value": "39 → 7,435",
+				"draw": "年轻、成年人",
+				"cost": "150,000 G",
+				"difficulty": 33,
+				"traits": "来店人数 10、工作人员 15、能力强化 15、设备 15、人口增长 10、地价 20、设施与事件 10、宝箱 10"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/townTenant.txt 第 21 行（编号 20）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "region-t21",
+			"names": {
+				"zh-Hans": "商务大楼",
+				"zh-Hant": "商務大樓",
+				"ja": "ビジネスビル",
+				"en": "Business Bldg."
+			},
+			"category": "建筑·商社",
+			"stats": {
+				"size": 3,
+				"tax": "20 → 60",
+				"population": "63 → 1,260",
+				"value": "48 → 9,999",
+				"draw": "学生、年轻、成年人、老手、集团、观光",
+				"cost": "250,000 G",
+				"difficulty": 43,
+				"traits": "来店人数 10、工作人员 15、能力强化 15、设备 15、人口增长 10、地价 20、设施与事件 10、宝箱 10"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/townTenant.txt 第 22 行（编号 21）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "region-t22",
+			"names": {
+				"zh-Hans": "商务高楼",
+				"zh-Hant": "商務辦公室大樓",
+				"ja": "ビジネスタワー",
+				"en": "Business Tower"
+			},
+			"category": "建筑·商社",
+			"stats": {
+				"size": 4,
+				"tax": "20 → 60",
+				"population": "80 → 1,600",
+				"value": "56 → 9,999",
+				"draw": "学生、年轻、成年人、老手、集团、观光",
+				"cost": "450,000 G",
+				"difficulty": 52,
+				"traits": "来店人数 10、工作人员 15、能力强化 15、设备 15、人口增长 10、地价 20、设施与事件 10、宝箱 10"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/townTenant.txt 第 23 行（编号 22）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "region-t23",
+			"names": {
+				"zh-Hans": "高层商业大楼",
+				"zh-Hant": "高層商業樓",
+				"ja": "高層商業ビル",
+				"en": "Trade Bldg (L)"
+			},
+			"category": "建筑·商社",
+			"stats": {
+				"size": 4,
+				"tax": "20 → 60",
+				"population": "80 → 1,600",
+				"value": "56 → 9,999",
+				"draw": "学生、年轻、成年人、集团、观光",
+				"cost": "450,000 G",
+				"difficulty": 52,
+				"traits": "来店人数 10、工作人员 15、能力强化 15、设备 15、人口增长 10、地价 20、设施与事件 10、宝箱 10"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/townTenant.txt 第 24 行（编号 23）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "region-t24",
+			"names": {
+				"zh-Hans": "商店",
+				"zh-Hant": "商店"
+			},
+			"category": "建筑·商店",
+			"stats": {
+				"size": 0,
+				"tax": "15 → 45",
+				"population": "7 → 140",
+				"value": "11 → 590",
+				"draw": "学生、年轻、成年人、老手",
+				"cost": "50,000 G",
+				"difficulty": 11,
+				"traits": "来店人数 20、工作人员 20、能力强化 10、设备 10、人口增长 15、地价 15、设施与事件 15、宝箱 15"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/townTenant.txt 第 25 行（编号 24）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "region-t25",
+			"names": {
+				"zh-Hans": "杂货店",
+				"zh-Hant": "雜貨店",
+				"ja": "雑貨屋",
+				"en": "General Store"
+			},
+			"category": "建筑·商店",
+			"stats": {
+				"size": 1,
+				"tax": "15 → 45",
+				"population": "19 → 380",
+				"value": "19 → 1,760",
+				"draw": "学生、年轻、成年人、老手",
+				"cost": "50,000 G",
+				"difficulty": 17,
+				"traits": "来店人数 20、工作人员 20、能力强化 10、设备 10、人口增长 15、地价 15、设施与事件 15、宝箱 15"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/townTenant.txt 第 26 行（编号 25）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "region-t26",
+			"names": {
+				"zh-Hans": "便利店",
+				"zh-Hant": "便利商店",
+				"ja": "コンビニ",
+				"en": "Conv. Store"
+			},
+			"category": "建筑·商店",
+			"stats": {
+				"size": 3,
+				"tax": "25 → 75",
+				"population": "43 → 860",
+				"value": "36 → 6,335",
+				"draw": "学生、年轻、成年人、老手",
+				"cost": "150,000 G",
+				"difficulty": 34,
+				"traits": "来店人数 20、工作人员 20、能力强化 10、设备 10、人口增长 15、地价 15、设施与事件 15、宝箱 15"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/townTenant.txt 第 27 行（编号 26）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "region-t27",
+			"names": {
+				"zh-Hans": "小杂货店",
+				"zh-Hant": "小雜貨店",
+				"ja": "小売店",
+				"en": "Retail Store"
+			},
+			"category": "建筑·商店",
+			"stats": {
+				"size": 2,
+				"tax": "20 → 60",
+				"population": "36 → 720",
+				"value": "27 → 3,560",
+				"draw": "学生、年轻、成年人、老手、集团",
+				"cost": "100,000 G",
+				"difficulty": 27,
+				"traits": "来店人数 20、工作人员 20、能力强化 10、设备 10、人口增长 15、地价 15、设施与事件 15、宝箱 15"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/townTenant.txt 第 28 行（编号 27）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "region-t28",
+			"names": {
+				"zh-Hans": "电器商品店",
+				"zh-Hant": "電器商品店",
+				"ja": "電気店",
+				"en": "Electr. Store"
+			},
+			"category": "建筑·商店",
+			"stats": {
+				"size": 4,
+				"tax": "25 → 75",
+				"population": "54 → 1,080",
+				"value": "40 → 7,820",
+				"draw": "学生、年轻、成年人、老手、集团、观光",
+				"cost": "200,000 G",
+				"difficulty": 39,
+				"traits": "来店人数 20、工作人员 20、能力强化 10、设备 10、人口增长 15、地价 15、设施与事件 15、宝箱 15"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/townTenant.txt 第 29 行（编号 28）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "region-t29",
+			"names": {
+				"zh-Hans": "出租录像店",
+				"zh-Hant": "錄影帶出租店",
+				"ja": "レンタルビデオ",
+				"en": "Video Store"
+			},
+			"category": "建筑·商店",
+			"stats": {
+				"size": 4,
+				"tax": "25 → 75",
+				"population": "59 → 1,180",
+				"value": "40 → 7,820",
+				"draw": "学生、年轻、成年人、老手、集团、观光",
+				"cost": "250,000 G",
+				"difficulty": 41,
+				"traits": "来店人数 20、工作人员 20、能力强化 10、设备 10、人口增长 15、地价 15、设施与事件 15、宝箱 15"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/townTenant.txt 第 30 行（编号 29）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "region-t30",
+			"names": {
+				"zh-Hans": "超级市场",
+				"zh-Hant": "超級市場",
+				"ja": "スーパーマーケット",
+				"en": "Supermarket"
+			},
+			"category": "建筑·商店",
+			"stats": {
+				"size": 4,
+				"tax": "30 → 90",
+				"population": "81 → 1,620",
+				"value": "48 → 9,999",
+				"draw": "学生、年轻、成年人、老手、集团、观光",
+				"cost": "450,000 G",
+				"difficulty": 53,
+				"traits": "来店人数 20、工作人员 20、能力强化 10、设备 10、人口增长 15、地价 15、设施与事件 15、宝箱 15"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/townTenant.txt 第 31 行（编号 30）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "region-t31",
+			"names": {
+				"zh-Hans": "百货店",
+				"zh-Hant": "百貨公司",
+				"ja": "デパート",
+				"en": "Dept. Store"
+			},
+			"category": "建筑·商店",
+			"stats": {
+				"size": 4,
+				"tax": "30 → 90",
+				"population": "98 → 1,960",
+				"value": "56 → 9,999",
+				"draw": "学生、年轻、成年人、老手、集团、观光",
+				"cost": "700,000 G",
+				"difficulty": 61,
+				"traits": "来店人数 20、工作人员 20、能力强化 10、设备 10、人口增长 15、地价 15、设施与事件 15、宝箱 15"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/townTenant.txt 第 32 行（编号 31）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "region-t32",
+			"names": {
+				"zh-Hans": "警察局",
+				"zh-Hant": "警察局",
+				"ja": "警察署",
+				"en": "Police Station"
+			},
+			"category": "建筑·公共",
+			"stats": {
+				"size": 0,
+				"tax": "5 → 15",
+				"population": "38 → 760",
+				"value": "33 → 5,320",
+				"draw": "学生、年轻、成年人、老手、集团、观光",
+				"cost": "1,550,000 G",
+				"difficulty": 80,
+				"traits": "来店人数 15、工作人员 10、能力强化 15、设备 15、人口增长 10、地价 15、设施与事件 10、宝箱 15"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/townTenant.txt 第 33 行（编号 32）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "region-t33",
+			"names": {
+				"zh-Hans": "消防局",
+				"zh-Hant": "消防局",
+				"ja": "消防署",
+				"en": "Fire Station"
+			},
+			"category": "建筑·公共",
+			"stats": {
+				"size": 0,
+				"tax": "5 → 15",
+				"population": "35 → 700",
+				"value": "30 → 4,400",
+				"draw": "学生、年轻、成年人、老手、集团、观光",
+				"cost": "1,550,000 G",
+				"difficulty": 80,
+				"traits": "来店人数 15、工作人员 10、能力强化 15、设备 15、人口增长 10、地价 15、设施与事件 10、宝箱 15"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/townTenant.txt 第 34 行（编号 33）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "region-t34",
+			"names": {
+				"zh-Hans": "图书馆",
+				"zh-Hant": "圖書館",
+				"ja": "図書館",
+				"en": "Library"
+			},
+			"category": "建筑·公共",
+			"stats": {
+				"size": 0,
+				"tax": "5 → 15",
+				"population": "33 → 660",
+				"value": "29 → 4,110",
+				"draw": "学生、年轻、成年人、老手、集团、观光",
+				"cost": "1,550,000 G",
+				"difficulty": 80,
+				"traits": "来店人数 15、工作人员 10、能力强化 15、设备 15、人口增长 10、地价 15、设施与事件 10、宝箱 15"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/townTenant.txt 第 35 行（编号 34）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "region-t35",
+			"names": {
+				"zh-Hans": "医院",
+				"zh-Hant": "醫院",
+				"ja": "病院",
+				"en": "Hospital"
+			},
+			"category": "建筑·公共",
+			"stats": {
+				"size": 0,
+				"tax": "5 → 15",
+				"population": "41 → 820",
+				"value": "39 → 7,435",
+				"draw": "学生、年轻、成年人、老手、集团、观光",
+				"cost": "1,550,000 G",
+				"difficulty": 80,
+				"traits": "来店人数 15、工作人员 10、能力强化 15、设备 15、人口增长 10、地价 15、设施与事件 10、宝箱 15"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/townTenant.txt 第 36 行（编号 35）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "region-t36",
+			"names": {
+				"zh-Hans": "邮局",
+				"zh-Hant": "快遞公司",
+				"ja": "郵便会社",
+				"en": "Post Office"
+			},
+			"category": "建筑·公共",
+			"stats": {
+				"size": 0,
+				"tax": "5 → 15",
+				"population": "31 → 620",
+				"value": "28 → 3,830",
+				"draw": "学生、年轻、成年人、老手、集团、观光",
+				"cost": "1,550,000 G",
+				"difficulty": 80,
+				"traits": "来店人数 15、工作人员 10、能力强化 15、设备 15、人口增长 10、地价 15、设施与事件 10、宝箱 15"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/townTenant.txt 第 37 行（编号 36）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "region-t37",
+			"names": {
+				"zh-Hans": "花田",
+				"zh-Hant": "花田",
+				"ja": "花畑",
+				"en": "Flower Field"
+			},
+			"category": "建筑·绿化",
+			"stats": {
+				"size": 0,
+				"tax": 0,
+				"population": 0,
+				"value": "15 → 1,100",
+				"draw": "学生、老手",
+				"cost": "50,000 G",
+				"difficulty": 5,
+				"traits": "来店人数 15、能力强化 5、设备 20、人口增长 15、地价 10、设施与事件 15、宝箱 15"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/townTenant.txt 第 38 行（编号 37）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "region-t38",
+			"names": {
+				"zh-Hans": "树林",
+				"zh-Hant": "樹林",
+				"ja": "林",
+				"en": "Woods"
+			},
+			"category": "建筑·绿化",
+			"stats": {
+				"size": 0,
+				"tax": 0,
+				"population": 0,
+				"value": "16 → 1,250",
+				"draw": "成年人、老手",
+				"cost": "50,000 G",
+				"difficulty": 5,
+				"traits": "来店人数 15、能力强化 5、设备 20、人口增长 15、地价 10、设施与事件 15、宝箱 15"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/townTenant.txt 第 39 行（编号 38）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "region-t39",
+			"names": {
+				"zh-Hans": "农田",
+				"zh-Hant": "農田",
+				"ja": "畑",
+				"en": "Field"
+			},
+			"category": "建筑·绿化",
+			"stats": {
+				"size": 0,
+				"tax": 0,
+				"population": "10 → 200",
+				"value": "18 → 1,580",
+				"draw": "老手",
+				"cost": "50,000 G",
+				"difficulty": 9,
+				"traits": "来店人数 15、能力强化 5、设备 20、人口增长 15、地价 10、设施与事件 15、宝箱 15"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/townTenant.txt 第 40 行（编号 39）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "region-t40",
+			"names": {
+				"zh-Hans": "森林",
+				"zh-Hant": "森林",
+				"ja": "森",
+				"en": "Forest"
+			},
+			"category": "建筑·其它",
+			"stats": {
+				"size": 0,
+				"tax": 0,
+				"population": 0,
+				"value": "20 → 1,955",
+				"draw": "观光",
+				"cost": "50,000 G",
+				"difficulty": 6,
+				"traits": "来店人数 15、能力强化 5、设备 20、人口增长 15、地价 10、设施与事件 15、宝箱 15"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/townTenant.txt 第 41 行（编号 40）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "region-t41",
+			"names": {
+				"zh-Hans": "山",
+				"zh-Hant": "山",
+				"ja": "山",
+				"en": "Mountain"
+			},
+			"category": "建筑·其它",
+			"stats": {
+				"size": 0,
+				"tax": 0,
+				"population": 0,
+				"value": "90 → 9,999",
+				"draw": "观光",
+				"cost": "100,000 G",
+				"difficulty": 30,
+				"traits": "来店人数 -1、工作人员 -1、能力强化 -1、设备 -1、人口增长 -1、地价 -1、设施与事件 1、宝箱 1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/townTenant.txt 第 42 行（编号 41）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "region-t42",
+			"names": {
+				"zh-Hans": "湖",
+				"zh-Hant": "湖",
+				"ja": "湖",
+				"en": "Lake"
+			},
+			"category": "建筑·其它",
+			"stats": {
+				"size": 0,
+				"tax": 0,
+				"population": 0,
+				"value": "2 → 15",
+				"draw": "观光",
+				"cost": "50,000 G",
+				"difficulty": 0,
+				"traits": "来店人数 -1、工作人员 -1、能力强化 -1、设备 -1、地价 -1、设施与事件 1、宝箱 1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/townTenant.txt 第 43 行（编号 42）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "region-t43",
+			"names": {
+				"zh-Hans": "探索地",
+				"zh-Hant": "探索地",
+				"ja": "探索地",
+				"en": "Search Area"
+			},
+			"category": "建筑·公园",
+			"stats": {
+				"size": 0,
+				"tax": "0 → 1",
+				"population": 0,
+				"value": "25 → 3,055",
+				"draw": "成年人、老手、集团",
+				"cost": "50,000 G",
+				"difficulty": 8,
+				"traits": "来店人数 15、能力强化 10、设备 10、人口增长 15、地价 15、设施与事件 15、宝箱 15"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/townTenant.txt 第 44 行（编号 43）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "region-t44",
+			"names": {
+				"zh-Hans": "公园",
+				"zh-Hant": "公園"
+			},
+			"category": "建筑·公园",
+			"stats": {
+				"size": 0,
+				"tax": "0 → 1",
+				"population": 0,
+				"value": "45 → 9,900",
+				"draw": "学生",
+				"cost": "50,000 G",
+				"difficulty": 15,
+				"traits": "来店人数 15、能力强化 10、设备 10、人口增长 15、地价 15、设施与事件 15、宝箱 15"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/townTenant.txt 第 45 行（编号 44）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "region-t45",
+			"names": {
+				"zh-Hans": "道路"
+			},
+			"category": "建筑·道路",
+			"stats": {
+				"size": 0,
+				"tax": 0,
+				"population": 0,
+				"value": "350 → 9,999",
+				"cost": "1,550,000 G",
+				"difficulty": 80
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/townTenant.txt 第 46 行（编号 45）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "region-t46",
+			"names": {
+				"zh-Hans": "空地",
+				"zh-Hant": "空地"
+			},
+			"category": "建筑·空地",
+			"stats": {
+				"size": 0,
+				"tax": 0,
+				"population": 0,
+				"value": "30 → 4,400",
+				"draw": "学生、年轻",
+				"cost": "50,000 G",
+				"difficulty": 10
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/townTenant.txt 第 47 行（编号 46）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "region-t47",
+			"names": {
+				"zh-Hans": "持有店铺",
+				"zh-Hant": "自營商店"
+			},
+			"category": "建筑·持有店铺",
+			"stats": {
+				"size": 0,
+				"tax": 0,
+				"population": 0,
+				"value": "20 → 1,955",
+				"cost": "50,000 G",
+				"difficulty": 6
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/townTenant.txt 第 48 行（编号 47）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "region-t48",
+			"names": {
+				"zh-Hans": "钓鱼池",
+				"zh-Hant": "釣魚池",
+				"ja": "釣り堀",
+				"en": "Fishing Pond"
+			},
+			"category": "建筑·招揽",
+			"stats": {
+				"size": 0,
+				"tax": "5 → 15",
+				"population": "18 → 360",
+				"value": "22 → 2,365",
+				"draw": "学生、成年人、老手",
+				"cost": "50,000 G",
+				"difficulty": 15,
+				"traits": "来店人数 10、工作人员 10、能力强化 10、设备 10、人口增长 10、地价 10、设施与事件 10、宝箱 10",
+				"start": "初始即拥有"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/townTenant.txt 第 49 行（编号 48）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "region-t49",
+			"names": {
+				"zh-Hans": "彩票",
+				"zh-Hant": "獎券",
+				"ja": "宝くじ",
+				"en": "Lottery"
+			},
+			"category": "建筑·招揽",
+			"stats": {
+				"size": 0,
+				"tax": "5 → 15",
+				"population": "18 → 360",
+				"value": "22 → 2,365",
+				"draw": "年轻、成年人、老手",
+				"cost": "50,000 G",
+				"difficulty": 15,
+				"traits": "来店人数 10、工作人员 10、能力强化 10、设备 10、人口增长 10、地价 10、设施与事件 10、宝箱 10"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/townTenant.txt 第 50 行（编号 49）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "region-t50",
+			"names": {
+				"zh-Hans": "电影院",
+				"zh-Hant": "電影院",
+				"ja": "映画館",
+				"en": "Cinema"
+			},
+			"category": "建筑·招揽",
+			"stats": {
+				"size": 0,
+				"tax": "10 → 30",
+				"population": "30 → 600",
+				"value": "30 → 4,400",
+				"draw": "学生、年轻、成年人、老手",
+				"cost": "50,000 G",
+				"difficulty": 23,
+				"traits": "来店人数 10、工作人员 10、能力强化 10、设备 10、人口增长 10、地价 10、设施与事件 10、宝箱 10"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/townTenant.txt 第 51 行（编号 50）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "region-t51",
+			"names": {
+				"zh-Hans": "神社",
+				"zh-Hant": "神社",
+				"ja": "神社",
+				"en": "Temple"
+			},
+			"category": "建筑·招揽",
+			"stats": {
+				"size": 0,
+				"tax": "10 → 30",
+				"population": "42 → 840",
+				"value": "39 → 7,435",
+				"draw": "老手、集团、观光",
+				"cost": "100,000 G",
+				"difficulty": 30,
+				"traits": "来店人数 10、工作人员 10、能力强化 10、设备 10、人口增长 10、地价 10、设施与事件 10、宝箱 10"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/townTenant.txt 第 52 行（编号 51）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "region-t52",
+			"names": {
+				"zh-Hans": "运动场",
+				"zh-Hant": "運動場",
+				"ja": "運動場",
+				"en": "Sports Field"
+			},
+			"category": "建筑·招揽",
+			"stats": {
+				"size": 0,
+				"tax": "10 → 30",
+				"population": "42 → 840",
+				"value": "39 → 7,435",
+				"draw": "学生、年轻、成年人",
+				"cost": "100,000 G",
+				"difficulty": 30,
+				"traits": "来店人数 10、工作人员 10、能力强化 10、设备 10、人口增长 10、地价 10、设施与事件 10、宝箱 10"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/townTenant.txt 第 53 行（编号 52）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "region-t53",
+			"names": {
+				"zh-Hans": "宾馆",
+				"zh-Hant": "旅館",
+				"ja": "ホテル",
+				"en": "Hotel"
+			},
+			"category": "建筑·招揽",
+			"stats": {
+				"size": 0,
+				"tax": "15 → 45",
+				"population": "54 → 1,080",
+				"value": "47 → 9,999",
+				"draw": "成年人、老手、集团、观光",
+				"cost": "200,000 G",
+				"difficulty": 38,
+				"traits": "来店人数 10、工作人员 10、能力强化 10、设备 10、人口增长 10、地价 10、设施与事件 10、宝箱 10"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/townTenant.txt 第 54 行（编号 53）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "region-t54",
+			"names": {
+				"zh-Hans": "银行",
+				"zh-Hant": "銀行",
+				"ja": "銀行",
+				"en": "Bank"
+			},
+			"category": "建筑·招揽",
+			"stats": {
+				"size": 0,
+				"tax": "65 → 195",
+				"population": "54 → 1,080",
+				"value": "47 → 9,999",
+				"draw": "年轻、成年人、老手、集团、观光",
+				"cost": "500,000 G",
+				"difficulty": 55,
+				"traits": "来店人数 10、工作人员 10、能力强化 10、设备 10、人口增长 10、地价 10、设施与事件 10、宝箱 10"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/townTenant.txt 第 55 行（编号 54）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "region-t55",
+			"names": {
+				"zh-Hans": "江户城",
+				"zh-Hant": "江戶城",
+				"ja": "江戸の城",
+				"en": "Castle"
+			},
+			"category": "建筑·招揽",
+			"stats": {
+				"size": 0,
+				"tax": "20 → 60",
+				"population": "72 → 1,440",
+				"value": "69 → 9,999",
+				"draw": "学生、成年人、老手、集团、观光",
+				"cost": "450,000 G",
+				"difficulty": 53,
+				"traits": "来店人数 10、工作人员 10、能力强化 10、设备 10、人口增长 10、地价 10、设施与事件 10、宝箱 10"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/townTenant.txt 第 56 行（编号 55）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "region-t56",
+			"names": {
+				"zh-Hans": "电波塔",
+				"zh-Hant": "電波塔",
+				"ja": "電波タワー",
+				"en": "Radio Tower"
+			},
+			"category": "建筑·招揽",
+			"stats": {
+				"size": 0,
+				"tax": "30 → 90",
+				"population": "84 → 1,680",
+				"value": "78 → 9,999",
+				"draw": "学生、年轻、成年人、老手、集团、观光",
+				"cost": "800,000 G",
+				"difficulty": 64,
+				"traits": "来店人数 10、工作人员 10、能力强化 10、设备 10、人口增长 10、地价 10、设施与事件 10、宝箱 10"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/townTenant.txt 第 57 行（编号 56）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "region-t57",
+			"names": {
+				"zh-Hans": "国际机场",
+				"zh-Hant": "國際機場",
+				"ja": "国際空港",
+				"en": "Int'l Airport"
+			},
+			"category": "建筑·招揽",
+			"stats": {
+				"size": 0,
+				"tax": "45 → 135",
+				"population": "84 → 1,680",
+				"value": "78 → 9,999",
+				"draw": "学生、年轻、成年人、老手、集团、观光",
+				"cost": "1,000,000 G",
+				"difficulty": 69,
+				"traits": "来店人数 10、工作人员 10、能力强化 10、设备 10、人口增长 10、地价 10、设施与事件 10、宝箱 10"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/townTenant.txt 第 58 行（编号 57）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "region-t58",
+			"names": {
+				"zh-Hans": "动物园",
+				"zh-Hant": "動物園",
+				"ja": "動物園",
+				"en": "Zoo"
+			},
+			"category": "建筑·招揽",
+			"stats": {
+				"size": 0,
+				"tax": "40 → 120",
+				"population": "92 → 1,840",
+				"value": "69 → 9,999",
+				"draw": "学生、年轻、成年人、老手、集团、观光",
+				"cost": "950,000 G",
+				"difficulty": 67,
+				"traits": "来店人数 10、工作人员 10、能力强化 10、设备 10、人口增长 10、地价 10、设施与事件 10、宝箱 10"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/townTenant.txt 第 59 行（编号 58）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "region-t59",
+			"names": {
+				"zh-Hans": "游乐场",
+				"zh-Hant": "遊樂場",
+				"ja": "遊園地",
+				"en": "Amusement Park"
+			},
+			"category": "建筑·招揽",
+			"stats": {
+				"size": 0,
+				"tax": "45 → 135",
+				"population": "104 → 2,080",
+				"value": "78 → 9,999",
+				"draw": "学生、年轻、成年人、老手、集团、观光",
+				"cost": "1,300,000 G",
+				"difficulty": 75,
+				"traits": "来店人数 10、工作人员 10、能力强化 10、设备 10、人口增长 10、地价 10、设施与事件 10、宝箱 10"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/townTenant.txt 第 60 行（编号 59）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "region-t60",
+			"names": {
+				"zh-Hans": "学校",
+				"zh-Hant": "學校",
+				"ja": "学校",
+				"en": "School"
+			},
+			"category": "建筑·招揽",
+			"stats": {
+				"size": 0,
+				"tax": "10 → 30",
+				"population": "42 → 840",
+				"value": "49 → 9,999",
+				"draw": "学生、年轻、成年人、老手、集团、观光",
+				"cost": "150,000 G",
+				"difficulty": 33,
+				"traits": "来店人数 10、工作人员 10、能力强化 10、设备 10、人口增长 10、地价 10、设施与事件 10、宝箱 10"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/townTenant.txt 第 61 行（编号 60）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "region-t61",
+			"names": {
+				"zh-Hans": "车站",
+				"zh-Hant": "車站",
+				"ja": "駅",
+				"en": "Station (S)"
+			},
+			"category": "建筑·招揽",
+			"stats": {
+				"size": 0,
+				"tax": "10 → 25",
+				"population": "62 → 1,240",
+				"value": "39 → 7,435",
+				"draw": "学生、年轻、成年人、老手、集团、观光",
+				"cost": "200,000 G",
+				"difficulty": 37,
+				"traits": "来店人数 10、工作人员 10、能力强化 5、设备 10、人口增长 10、地价 10、设施与事件 10、宝箱 10"
+			},
+			"verified": false,
+			"note": "小型车站。图中左上方是一排连续的红顶站台，空地在右下方。",
+			"source": "Switch 版游戏数据：xls/English.lproj/townTenant.txt 第 62 行（编号 61）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "region-t62",
+			"names": {
+				"zh-Hans": "中等规模",
+				"zh-Hant": "中規模車站",
+				"ja": "中規模駅",
+				"en": "Station (M)"
+			},
+			"category": "建筑·招揽",
+			"stats": {
+				"size": 1,
+				"tax": "20 → 50",
+				"population": "86 → 1,720",
+				"value": "55 → 9,999",
+				"draw": "学生、年轻、成年人、老手、集团、观光",
+				"cost": "450,000 G",
+				"difficulty": 53,
+				"traits": "来店人数 10、工作人员 10、能力强化 5、设备 10、人口增长 10、地价 10、设施与事件 10、宝箱 10"
+			},
+			"verified": false,
+			"note": "中型车站。图中红顶站台在左上方，蓝色站房在右下方。",
+			"source": "Switch 版游戏数据：xls/English.lproj/townTenant.txt 第 63 行（编号 62）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "region-t63",
+			"names": {
+				"zh-Hans": "大型车站",
+				"zh-Hant": "大型車站",
+				"ja": "大型駅",
+				"en": "Station (L)"
+			},
+			"category": "建筑·招揽",
+			"stats": {
+				"size": 2,
+				"tax": "25 → 100",
+				"population": "140 → 2,800",
+				"value": "72 → 9,999",
+				"draw": "学生、年轻、成年人、老手、集团、观光",
+				"cost": "1,500,000 G",
+				"difficulty": 79,
+				"traits": "来店人数 10、工作人员 10、能力强化 5、设备 10、人口增长 10、地价 10、设施与事件 10、宝箱 10"
+			},
+			"verified": false,
+			"note": "图中站台从高楼左侧露出，正面是一整排玻璃窗。",
+			"source": "Switch 版游戏数据：xls/English.lproj/townTenant.txt 第 64 行（编号 63）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "region-t64",
+			"names": {
+				"zh-Hans": "车站",
+				"zh-Hant": "車站",
+				"ja": "駅",
+				"en": "Station (S)"
+			},
+			"category": "建筑·招揽",
+			"stats": {
+				"size": 0,
+				"tax": "10 → 25",
+				"population": "62 → 1,240",
+				"value": "39 → 7,435",
+				"draw": "学生、年轻、成年人、老手、集团、观光",
+				"cost": "200,000 G",
+				"difficulty": 37,
+				"traits": "来店人数 10、工作人员 10、能力强化 5、设备 10、人口增长 10、地价 10、设施与事件 10、宝箱 10"
+			},
+			"verified": false,
+			"note": "小型车站。图中有两段并排的红顶站台，空地在左下方。",
+			"source": "Switch 版游戏数据：xls/English.lproj/townTenant.txt 第 65 行（编号 64）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "region-t65",
+			"names": {
+				"zh-Hans": "中等规模",
+				"zh-Hant": "中規模車站",
+				"ja": "中規模駅",
+				"en": "Station (M)"
+			},
+			"category": "建筑·招揽",
+			"stats": {
+				"size": 1,
+				"tax": "20 → 50",
+				"population": "86 → 1,720",
+				"value": "55 → 9,999",
+				"draw": "学生、年轻、成年人、老手、集团、观光",
+				"cost": "450,000 G",
+				"difficulty": 53,
+				"traits": "来店人数 10、工作人员 10、能力强化 5、设备 10、人口增长 10、地价 10、设施与事件 10、宝箱 10"
+			},
+			"verified": false,
+			"note": "中型车站。图中蓝色站房在左侧，右侧可见两段红顶站台。",
+			"source": "Switch 版游戏数据：xls/English.lproj/townTenant.txt 第 66 行（编号 65）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "region-t66",
+			"names": {
+				"zh-Hans": "大型车站",
+				"zh-Hant": "大型車站",
+				"ja": "大型駅",
+				"en": "Station (L)"
+			},
+			"category": "建筑·招揽",
+			"stats": {
+				"size": 2,
+				"tax": "25 → 100",
+				"population": "140 → 2,800",
+				"value": "72 → 9,999",
+				"draw": "学生、年轻、成年人、老手、集团、观光",
+				"cost": "1,500,000 G",
+				"difficulty": 79,
+				"traits": "来店人数 10、工作人员 10、能力强化 5、设备 10、人口增长 10、地价 10、设施与事件 10、宝箱 10"
+			},
+			"verified": false,
+			"note": "图中站台从高楼右侧露出，左侧可见白色外墙。",
+			"source": "Switch 版游戏数据：xls/English.lproj/townTenant.txt 第 67 行（编号 66）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		}
+	]
+}

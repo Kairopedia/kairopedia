@@ -1,0 +1,1312 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "world-cruise-story",
+	"type": "facility",
+	"label": "邮轮设施与地面铺装",
+	"columns": {
+		"cost": {
+			"label": "建造费用"
+		},
+		"size": {
+			"label": "占地"
+		},
+		"monthly": {
+			"label": "每月维护费"
+		},
+		"price": {
+			"label": "基础收费"
+		},
+		"limit": {
+			"label": "道具涨价上限"
+		},
+		"quality": {
+			"label": "基础品质"
+		},
+		"time": {
+			"label": "使用时间"
+		},
+		"charm": {
+			"label": "室内魅力"
+		},
+		"outCharm": {
+			"label": "室外魅力"
+		},
+		"energy": {
+			"label": "室内活力"
+		},
+		"outEnergy": {
+			"label": "室外活力"
+		},
+		"male": {
+			"label": "男性相性（东洋／西洋／北海／赤道，心）"
+		},
+		"female": {
+			"label": "女性相性（东洋／西洋／北海／赤道，心）"
+		},
+		"age": {
+			"label": "年龄系数"
+		}
+	},
+	"items": [
+		{
+			"id": "facility-1",
+			"names": {
+				"zh-Hans": "木地板",
+				"zh-Hant": "木地板",
+				"ja": "木の床",
+				"en": "Wood Floor"
+			},
+			"stats": {
+				"cost": 1000,
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 7 行",
+			"category": "地板与地毯",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "facility-2",
+			"names": {
+				"zh-Hans": "地毯",
+				"zh-Hant": "地毯",
+				"ja": "絨毯",
+				"en": "Carpet"
+			},
+			"stats": {
+				"cost": 2000,
+				"energy": 2,
+				"outEnergy": 2,
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 8 行",
+			"otherNames": [
+				{
+					"name": "普通地毯",
+					"note": "原译名"
+				}
+			],
+			"category": "地板与地毯",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "facility-3",
+			"names": {
+				"zh-Hans": "青蓝地毯",
+				"ja": "青い絨毯",
+				"en": "Blue Carpet",
+				"zh-Hant": "青藍地毯"
+			},
+			"stats": {
+				"cost": 3000,
+				"charm": 1,
+				"energy": 1,
+				"outCharm": 1,
+				"outEnergy": 1,
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 9 行",
+			"category": "地板与地毯",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "facility-4",
+			"names": {
+				"zh-Hans": "红色地毯",
+				"ja": "赤い絨毯",
+				"en": "Red Carpet",
+				"zh-Hant": "紅色地毯"
+			},
+			"stats": {
+				"cost": 9000,
+				"charm": 3,
+				"energy": 1,
+				"outCharm": 2,
+				"outEnergy": 1,
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 10 行",
+			"category": "地板与地毯",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "facility-5",
+			"names": {
+				"zh-Hans": "波斯地毯",
+				"zh-Hant": "波斯地毯",
+				"ja": "ペルシャ絨毯",
+				"en": "Persian Rug"
+			},
+			"stats": {
+				"cost": 15000,
+				"charm": 2,
+				"energy": 4,
+				"outCharm": 1,
+				"outEnergy": 2,
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 11 行",
+			"category": "地板与地毯",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "facility-6",
+			"names": {
+				"zh-Hans": "草坪",
+				"zh-Hant": "草坪",
+				"ja": "芝生",
+				"en": "Grass"
+			},
+			"stats": {
+				"cost": 5000,
+				"charm": 1,
+				"energy": 2,
+				"outCharm": 2,
+				"outEnergy": 4,
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 12 行",
+			"category": "地板与地毯",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "facility-7",
+			"names": {
+				"zh-Hans": "蓝色地毯",
+				"ja": "水色絨毯",
+				"en": "Blue Carpet",
+				"zh-Hant": "藍色地毯"
+			},
+			"otherNames": [
+				{
+					"name": "浅蓝地毯",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"cost": 4000,
+				"charm": 2,
+				"energy": 1,
+				"outCharm": 2,
+				"outEnergy": 1,
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 13 行",
+			"category": "地板与地毯",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "facility-8",
+			"names": {
+				"zh-Hans": "粉色地毯",
+				"ja": "桃色絨毯",
+				"en": "Pink Carpet",
+				"zh-Hant": "粉紅色地毯"
+			},
+			"stats": {
+				"cost": 3600,
+				"charm": 1,
+				"energy": 2,
+				"outCharm": 1,
+				"outEnergy": 2,
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 14 行",
+			"category": "地板与地毯",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "facility-9",
+			"names": {
+				"zh-Hans": "方格地毯",
+				"zh-Hant": "方格地毯",
+				"ja": "チェッカー絨毯",
+				"en": "Plaid Carpet"
+			},
+			"stats": {
+				"cost": 4500,
+				"charm": 2,
+				"energy": 2,
+				"outCharm": 2,
+				"outEnergy": 2,
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 15 行",
+			"otherNames": [
+				{
+					"name": "棋盘格地毯",
+					"note": "原译名"
+				}
+			],
+			"category": "地板与地毯",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "facility-10",
+			"names": {
+				"zh-Hans": "金色地毯",
+				"zh-Hant": "金色地毯",
+				"ja": "ゴールド絨毯",
+				"en": "Gold Carpet"
+			},
+			"stats": {
+				"cost": 20000,
+				"charm": 4,
+				"energy": 3,
+				"outCharm": 2,
+				"outEnergy": 3,
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 16 行",
+			"category": "地板与地毯",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "ship-2",
+			"names": {
+				"zh-Hans": "客舱",
+				"ja": "船室",
+				"zh-Hant": "客艙"
+			},
+			"category": "客房",
+			"stats": {
+				"cost": 40000,
+				"monthly": 750,
+				"price": 5000,
+				"limit": 8000,
+				"quality": 13,
+				"time": 60,
+				"charm": 6,
+				"outCharm": 6,
+				"size": "1×1",
+				"male": "3／1／2／2",
+				"female": "3／1／2／2",
+				"age": "年轻人 110% · 中年 100% · 老年人 100%"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 18 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "ship-28",
+			"names": {
+				"zh-Hans": "大客舱",
+				"ja": "広い船室",
+				"zh-Hant": "大客艙"
+			},
+			"category": "客房",
+			"stats": {
+				"cost": 80000,
+				"monthly": 1250,
+				"price": 6000,
+				"limit": 10000,
+				"quality": 26,
+				"time": 60,
+				"charm": 8,
+				"outCharm": 8,
+				"size": "1×2",
+				"male": "3／3／4／4",
+				"female": "3／3／4／4",
+				"age": "年轻人 100% · 中年 110% · 老年人 110%"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 19 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "ship-46",
+			"names": {
+				"zh-Hans": "豪华客舱",
+				"ja": "豪華な船室",
+				"zh-Hant": "豪華客艙"
+			},
+			"category": "客房",
+			"stats": {
+				"cost": 120000,
+				"monthly": 1700,
+				"price": 7000,
+				"limit": 15000,
+				"quality": 40,
+				"time": 60,
+				"charm": 18,
+				"outCharm": 18,
+				"size": "2×2",
+				"male": "4／6／6／4",
+				"female": "4／6／6／4",
+				"age": "年轻人 100% · 中年 120% · 老年人 130%"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 20 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "ship-129",
+			"names": {
+				"zh-Hans": "洗手间",
+				"ja": "トイレ",
+				"zh-Hant": "洗手間",
+				"en": "Toilet"
+			},
+			"category": "服务设施",
+			"stats": {
+				"cost": 15000,
+				"monthly": 800,
+				"price": 600,
+				"limit": 2000,
+				"quality": 9,
+				"time": 60,
+				"charm": 1,
+				"outCharm": 1,
+				"size": "1×1",
+				"male": "2／2／2／2",
+				"female": "2／2／2／2",
+				"age": "年轻人 100% · 中年 100% · 老年人 100%"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 21 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "ship-76",
+			"names": {
+				"zh-Hans": "自动贩卖机",
+				"ja": "自販機",
+				"zh-Hant": "自動販賣機",
+				"en": "Vndng Mchn"
+			},
+			"category": "服务设施",
+			"stats": {
+				"cost": 8000,
+				"monthly": 1200,
+				"price": 1200,
+				"limit": 2600,
+				"quality": 4,
+				"time": 60,
+				"charm": 2,
+				"outCharm": 2,
+				"size": "1×1",
+				"male": "3／2／2／6",
+				"female": "3／2／2／5",
+				"age": "年轻人 120% · 中年 100% · 老年人 80%"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 22 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "ship-134",
+			"names": {
+				"zh-Hans": "躺椅",
+				"zh-Hant": "躺椅",
+				"ja": "ﾃﾞｯｷﾁｪｱ",
+				"en": "Deck Chair"
+			},
+			"category": "服务设施",
+			"stats": {
+				"cost": 5000,
+				"monthly": 600,
+				"price": 400,
+				"limit": 1800,
+				"quality": 10,
+				"time": 80,
+				"charm": 3,
+				"outCharm": 3,
+				"size": "1×1",
+				"male": "2／3／3／2",
+				"female": "2／4／4／1",
+				"age": "年轻人 80% · 中年 120% · 老年人 125%"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 23 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "ship-136",
+			"names": {
+				"zh-Hans": "网络",
+				"ja": "ｲﾝﾀｰﾈｯﾄ",
+				"zh-Hant": "上網服務"
+			},
+			"category": "服务设施",
+			"stats": {
+				"cost": 20000,
+				"monthly": 1200,
+				"price": 1500,
+				"limit": 2800,
+				"quality": 11,
+				"time": 100,
+				"charm": 2,
+				"outCharm": 2,
+				"size": "1×1",
+				"male": "5／3／2／1",
+				"female": "4／2／2／1",
+				"age": "年轻人 120% · 中年 100% · 老年人 70%"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 24 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "ship-58",
+			"names": {
+				"zh-Hans": "拼图机",
+				"ja": "ｽﾛｯﾄﾏｼﾝ",
+				"zh-Hant": "拼圖機",
+				"en": "Slot Machine"
+			},
+			"category": "服务设施",
+			"stats": {
+				"cost": 15000,
+				"monthly": 1600,
+				"price": 1500,
+				"limit": 3200,
+				"quality": 1,
+				"time": 120,
+				"charm": 6,
+				"outCharm": 6,
+				"size": "1×1",
+				"male": "5／3／2／2",
+				"female": "4／3／2／2",
+				"age": "年轻人 125% · 中年 100% · 老年人 100%"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 25 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "ship-66",
+			"names": {
+				"zh-Hans": "自动取款机",
+				"zh-Hant": "ATM",
+				"ja": "ATM",
+				"en": "ATM"
+			},
+			"category": "服务设施",
+			"stats": {
+				"cost": 100000,
+				"monthly": 1000,
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 26 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "ship-143",
+			"names": {
+				"zh-Hans": "观光服务站",
+				"ja": "観光案内所",
+				"zh-Hant": "觀光服務站",
+				"en": "Tour Center"
+			},
+			"category": "服务设施",
+			"stats": {
+				"cost": 33000,
+				"monthly": 1600,
+				"price": 2000,
+				"limit": 20000,
+				"quality": 15,
+				"charm": 12,
+				"outCharm": 12,
+				"size": "1×2",
+				"male": "2／3／6／4",
+				"female": "3／2／4／6",
+				"age": "年轻人 100% · 中年 100% · 老年人 100%"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 27 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "ship-131",
+			"names": {
+				"zh-Hans": "按摩浴缸",
+				"zh-Hant": "按摩浴缸",
+				"ja": "ジャグジー"
+			},
+			"category": "服务设施",
+			"stats": {
+				"cost": 40000,
+				"monthly": 1700,
+				"price": 2000,
+				"limit": 3400,
+				"quality": 18,
+				"time": 100,
+				"charm": 5,
+				"outCharm": 5,
+				"size": "2×2",
+				"male": "3／2／5／1",
+				"female": "5／4／6／2",
+				"age": "年轻人 100% · 中年 110% · 老年人 125%"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 28 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "ship-132",
+			"names": {
+				"zh-Hans": "游泳池",
+				"zh-Hant": "游泳池",
+				"ja": "プール"
+			},
+			"category": "服务设施",
+			"stats": {
+				"cost": 70000,
+				"monthly": 1700,
+				"price": 2400,
+				"limit": 4400,
+				"quality": 14,
+				"time": 160,
+				"charm": 4,
+				"outCharm": 4,
+				"size": "2×3",
+				"male": "2／3／1／6",
+				"female": "2／4／1／6",
+				"age": "年轻人 120% · 中年 100% · 老年人 80%"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 29 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "ship-133",
+			"names": {
+				"zh-Hans": "舞厅",
+				"ja": "ﾀﾞﾝｽﾎｰﾙ",
+				"zh-Hant": "舞廳"
+			},
+			"category": "服务设施",
+			"stats": {
+				"cost": 65000,
+				"monthly": 2700,
+				"price": 1900,
+				"limit": 4000,
+				"quality": 34,
+				"time": 140,
+				"charm": 8,
+				"outCharm": 8,
+				"size": "2×2",
+				"male": "1／5／4／4",
+				"female": "2／6／4／6",
+				"age": "年轻人 100% · 中年 110% · 老年人 125%"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 30 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "ship-16",
+			"names": {
+				"zh-Hans": "餐厅",
+				"ja": "レストラン",
+				"zh-Hant": "餐廳",
+				"en": "Restaurant"
+			},
+			"category": "商店与娱乐",
+			"stats": {
+				"cost": 40000,
+				"monthly": 2500,
+				"price": 1500,
+				"limit": 4100,
+				"quality": 11,
+				"time": 140,
+				"charm": 5,
+				"outCharm": 5,
+				"size": "2×2",
+				"male": "2／4／3／2",
+				"female": "2／3／2／2",
+				"age": "年轻人 100% · 中年 100% · 老年人 100%"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 31 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "ship-77",
+			"names": {
+				"zh-Hans": "果汁店",
+				"ja": "バー",
+				"zh-Hant": "酒吧"
+			},
+			"category": "商店与娱乐",
+			"stats": {
+				"cost": 30000,
+				"monthly": 2600,
+				"price": 2000,
+				"limit": 5200,
+				"quality": 16,
+				"time": 120,
+				"charm": 7,
+				"outCharm": 7,
+				"size": "2×2",
+				"male": "3／4／4／2",
+				"female": "2／3／3／1",
+				"age": "年轻人 110% · 中年 125% · 老年人 100%"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 32 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "ship-56",
+			"names": {
+				"zh-Hans": "水果吧",
+				"ja": "ｼｶﾞﾚｯﾄﾊﾞｰ",
+				"zh-Hant": "雪茄吧台"
+			},
+			"category": "商店与娱乐",
+			"stats": {
+				"cost": 35000,
+				"monthly": 2400,
+				"price": 2600,
+				"limit": 4200,
+				"quality": 20,
+				"time": 120,
+				"charm": 6,
+				"outCharm": 6,
+				"size": "2×1",
+				"male": "4／4／6／5",
+				"female": "2／3／1／1",
+				"age": "年轻人 100% · 中年 120% · 老年人 125%"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 33 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "ship-4",
+			"names": {
+				"zh-Hans": "商店",
+				"zh-Hant": "商店",
+				"ja": "ショップ",
+				"en": "Shop"
+			},
+			"category": "商店与娱乐",
+			"stats": {
+				"cost": 35000,
+				"monthly": 2200,
+				"price": 2100,
+				"limit": 7400,
+				"quality": 3,
+				"time": 140,
+				"charm": 5,
+				"outCharm": 5,
+				"size": "2×2",
+				"male": "3／2／2／3",
+				"female": "4／3／2／2",
+				"age": "年轻人 100% · 中年 100% · 老年人 100%"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 34 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "ship-138",
+			"names": {
+				"zh-Hans": "剧院",
+				"ja": "シアター",
+				"zh-Hant": "劇院",
+				"en": "Theater"
+			},
+			"category": "商店与娱乐",
+			"stats": {
+				"cost": 100000,
+				"monthly": 4000,
+				"price": 3200,
+				"limit": 5000,
+				"quality": 28,
+				"time": 200,
+				"charm": 10,
+				"outCharm": 10,
+				"size": "3×2",
+				"male": "2／2／2／2",
+				"female": "2／2／2／2",
+				"age": "年轻人 110% · 中年 110% · 老年人 110%"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 35 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "ship-3",
+			"names": {
+				"zh-Hans": "美容院",
+				"zh-Hant": "美容院",
+				"ja": "美容室"
+			},
+			"category": "商店与娱乐",
+			"stats": {
+				"cost": 30000,
+				"monthly": 2500,
+				"price": 2800,
+				"limit": 4600,
+				"quality": 16,
+				"time": 120,
+				"charm": 6,
+				"outCharm": 6,
+				"size": "2×1",
+				"male": "2／3／3／1",
+				"female": "5／6／5／3",
+				"age": "年轻人 125% · 中年 110% · 老年人 90%"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 36 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "ship-65",
+			"names": {
+				"zh-Hans": "美容房",
+				"zh-Hant": "美容房",
+				"ja": "ｴｽﾃﾙｰﾑ"
+			},
+			"category": "商店与娱乐",
+			"stats": {
+				"cost": 34000,
+				"monthly": 2000,
+				"price": 2400,
+				"limit": 4200,
+				"quality": 24,
+				"time": 120,
+				"charm": 12,
+				"outCharm": 12,
+				"size": "1×2",
+				"male": "1／2／1／1",
+				"female": "5／6／6／4",
+				"age": "年轻人 125% · 中年 120% · 老年人 70%"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 37 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "ship-55",
+			"names": {
+				"zh-Hans": "健身房",
+				"zh-Hant": "健身房",
+				"ja": "ﾌｨｯﾄﾈｽｼﾞﾑ",
+				"en": "Gym"
+			},
+			"category": "商店与娱乐",
+			"stats": {
+				"cost": 35000,
+				"monthly": 1300,
+				"price": 2400,
+				"limit": 3800,
+				"quality": 14,
+				"time": 120,
+				"charm": 7,
+				"outCharm": 7,
+				"size": "1×2",
+				"male": "1／4／2／2",
+				"female": "4／6／4／1",
+				"age": "年轻人 120% · 中年 120% · 老年人 80%"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 38 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "ship-31",
+			"names": {
+				"zh-Hans": "网球场",
+				"ja": "ﾃﾆｽｺｰﾄ",
+				"zh-Hant": "網球場"
+			},
+			"category": "商店与娱乐",
+			"stats": {
+				"cost": 75000,
+				"monthly": 2500,
+				"price": 3100,
+				"limit": 3800,
+				"quality": 28,
+				"time": 200,
+				"charm": 7,
+				"outCharm": 7,
+				"size": "3×2",
+				"male": "3／5／5／4",
+				"female": "4／6／4／1",
+				"age": "年轻人 125% · 中年 100% · 老年人 80%"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 39 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "ship-53",
+			"names": {
+				"zh-Hans": "高尔夫练习场",
+				"ja": "ｺﾞﾙﾌ練習場",
+				"zh-Hant": "高爾夫練習場"
+			},
+			"category": "商店与娱乐",
+			"stats": {
+				"cost": 65000,
+				"monthly": 2000,
+				"price": 3600,
+				"limit": 4000,
+				"quality": 24,
+				"time": 200,
+				"charm": 6,
+				"outCharm": 6,
+				"size": "2×3",
+				"male": "2／6／5／2",
+				"female": "1／3／2／2",
+				"age": "年轻人 80% · 中年 110% · 老年人 125%"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 40 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "ship-30",
+			"names": {
+				"zh-Hans": "图书室",
+				"ja": "図書室",
+				"zh-Hant": "圖書室"
+			},
+			"category": "商店与娱乐",
+			"stats": {
+				"cost": 45000,
+				"monthly": 1200,
+				"price": 1200,
+				"limit": 2600,
+				"quality": 22,
+				"time": 120,
+				"charm": 4,
+				"outCharm": 4,
+				"size": "2×2",
+				"male": "5／4／3／1",
+				"female": "3／2／3／6",
+				"age": "年轻人 90% · 中年 125% · 老年人 120%"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 41 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "ship-54",
+			"names": {
+				"zh-Hans": "游戏厅",
+				"ja": "ｹﾞｰﾑｾﾝﾀｰ",
+				"zh-Hant": "遊戲廳"
+			},
+			"category": "商店与娱乐",
+			"stats": {
+				"cost": 30000,
+				"monthly": 1700,
+				"price": 2400,
+				"limit": 3800,
+				"quality": 14,
+				"time": 120,
+				"charm": 5,
+				"outCharm": 5,
+				"size": "2×1",
+				"male": "5／3／3／2",
+				"female": "4／1／1／3",
+				"age": "年轻人 125% · 中年 90% · 老年人 70%"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 42 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "ship-59",
+			"names": {
+				"zh-Hans": "扑克室",
+				"ja": "ﾎﾟｰｶｰﾙｰﾑ",
+				"zh-Hant": "撲克室"
+			},
+			"category": "商店与娱乐",
+			"stats": {
+				"cost": 40000,
+				"monthly": 2300,
+				"price": 2800,
+				"limit": 5400,
+				"quality": 4,
+				"time": 120,
+				"charm": 9,
+				"outCharm": 9,
+				"size": "2×1",
+				"male": "2／4／3／3",
+				"female": "3／4／4／2",
+				"age": "年轻人 100% · 中年 125% · 老年人 110%"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 43 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "ship-60",
+			"names": {
+				"zh-Hans": "大富翁游戏店",
+				"ja": "ﾙｰﾚｯﾄ場",
+				"zh-Hant": "賭場"
+			},
+			"category": "商店与娱乐",
+			"stats": {
+				"cost": 70000,
+				"monthly": 3500,
+				"price": 3200,
+				"limit": 6000,
+				"quality": 6,
+				"time": 120,
+				"charm": 12,
+				"outCharm": 12,
+				"size": "2×2",
+				"male": "1／6／3／3",
+				"female": "2／5／5／2",
+				"age": "年轻人 100% · 中年 110% · 老年人 125%"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 44 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "ship-127",
+			"names": {
+				"zh-Hans": "椰子树",
+				"ja": "ヤシの木",
+				"zh-Hant": "椰子樹"
+			},
+			"category": "装饰",
+			"stats": {
+				"cost": 8000,
+				"charm": 2,
+				"outCharm": 3,
+				"energy": 2,
+				"outEnergy": 3,
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 47 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "ship-140",
+			"names": {
+				"zh-Hans": "仙人掌",
+				"zh-Hant": "仙人掌",
+				"ja": "サボテン"
+			},
+			"category": "装饰",
+			"stats": {
+				"cost": 8500,
+				"charm": 3,
+				"outCharm": 3,
+				"energy": 4,
+				"outEnergy": 4,
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 51 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "ship-142",
+			"names": {
+				"zh-Hans": "绘画",
+				"ja": "絵画",
+				"zh-Hant": "繪畫"
+			},
+			"category": "装饰",
+			"stats": {
+				"cost": 15000,
+				"charm": 15,
+				"outCharm": 15,
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 55 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "ship-47",
+			"names": {
+				"zh-Hans": "苦恼者雕像",
+				"ja": "悩む人の像",
+				"zh-Hant": "苦惱之人的雕像"
+			},
+			"category": "装饰",
+			"stats": {
+				"cost": 20000,
+				"charm": 8,
+				"outCharm": 8,
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 56 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "ship-50",
+			"names": {
+				"zh-Hans": "天使的雕像",
+				"zh-Hant": "天使的雕像",
+				"ja": "天使の像"
+			},
+			"category": "装饰",
+			"stats": {
+				"cost": 30000,
+				"charm": 8,
+				"outCharm": 8,
+				"energy": 4,
+				"outEnergy": 4,
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 57 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "ship-51",
+			"names": {
+				"zh-Hans": "舞动者雕像",
+				"ja": "踊る人の像",
+				"zh-Hant": "舞者的雕像"
+			},
+			"category": "装饰",
+			"stats": {
+				"cost": 16000,
+				"charm": 2,
+				"outCharm": 2,
+				"energy": 7,
+				"outEnergy": 7,
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 58 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "ship-52",
+			"names": {
+				"zh-Hans": "铜开罗君雕像",
+				"ja": "銅ｶｲﾛくん像",
+				"zh-Hant": "Kairo君銅像",
+				"en": "Brnz Kairobot"
+			},
+			"category": "装饰",
+			"stats": {
+				"cost": 300000,
+				"energy": 20,
+				"outEnergy": 20,
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 59 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "ship-67",
+			"names": {
+				"zh-Hans": "银开罗君雕像",
+				"ja": "銀ｶｲﾛくん像",
+				"zh-Hant": "Kairo君銀像",
+				"en": "Slvr Kairobot"
+			},
+			"category": "装饰",
+			"stats": {
+				"cost": 500000,
+				"charm": 20,
+				"outCharm": 20,
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 60 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "ship-68",
+			"names": {
+				"zh-Hans": "金开罗君雕像",
+				"ja": "金ｶｲﾛくん像",
+				"zh-Hant": "Kairo君金像",
+				"en": "Gold Kairbot"
+			},
+			"category": "装饰",
+			"stats": {
+				"cost": 700000,
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 61 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "ship-114",
+			"names": {
+				"zh-Hans": "观叶植物",
+				"zh-Hant": "觀葉植物"
+			},
+			"category": "装饰",
+			"stats": {
+				"cost": 5000,
+				"charm": 2,
+				"outCharm": 2,
+				"energy": 1,
+				"outEnergy": 1,
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 45 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "ship-29",
+			"names": {
+				"zh-Hans": "花盆",
+				"zh-Hant": "花盆"
+			},
+			"category": "装饰",
+			"stats": {
+				"cost": 4000,
+				"charm": 1,
+				"outCharm": 1,
+				"energy": 2,
+				"outEnergy": 2,
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 46 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "ship-63",
+			"names": {
+				"zh-Hans": "盆栽",
+				"zh-Hant": "盆栽"
+			},
+			"category": "装饰",
+			"stats": {
+				"cost": 10000,
+				"charm": 6,
+				"outCharm": 6,
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 48 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "ship-62",
+			"names": {
+				"zh-Hans": "竹林",
+				"zh-Hant": "竹林"
+			},
+			"category": "装饰",
+			"stats": {
+				"cost": 9000,
+				"charm": 2,
+				"outCharm": 2,
+				"energy": 5,
+				"outEnergy": 5,
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 49 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "ship-64",
+			"names": {
+				"zh-Hans": "扶桑",
+				"zh-Hant": "扶桑"
+			},
+			"category": "装饰",
+			"stats": {
+				"cost": 18000,
+				"charm": 5,
+				"outCharm": 5,
+				"energy": 3,
+				"outEnergy": 3,
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 50 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "ship-141",
+			"names": {
+				"zh-Hans": "玫瑰",
+				"zh-Hant": "玫瑰"
+			},
+			"category": "装饰",
+			"stats": {
+				"cost": 15000,
+				"charm": 6,
+				"outCharm": 6,
+				"energy": 2,
+				"outEnergy": 2,
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 52 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "ship-61",
+			"names": {
+				"zh-Hans": "冷杉",
+				"zh-Hant": "冷杉"
+			},
+			"category": "装饰",
+			"stats": {
+				"cost": 25000,
+				"charm": 7,
+				"outCharm": 7,
+				"energy": 3,
+				"outEnergy": 3,
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 53 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "ship-45",
+			"names": {
+				"zh-Hans": "喷泉",
+				"zh-Hant": "噴泉"
+			},
+			"category": "装饰",
+			"stats": {
+				"cost": 80000,
+				"charm": 12,
+				"outCharm": 16,
+				"energy": 4,
+				"outEnergy": 6,
+				"size": "2×2"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 54 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "ship-116",
+			"names": {
+				"zh-Hans": "大型楼梯",
+				"zh-Hant": "大型樓梯"
+			},
+			"category": "楼梯",
+			"stats": {
+				"cost": 50000,
+				"size": "3×3"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 62 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		}
+	]
+}

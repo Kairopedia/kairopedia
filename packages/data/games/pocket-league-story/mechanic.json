@@ -1,0 +1,656 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "pocket-league-story",
+	"type": "mechanic",
+	"label": "赞助商交涉与收入",
+	"columns": {
+		"cost": {
+			"label": "每次交涉创意点"
+		},
+		"difficulty": {
+			"label": "交涉难度"
+		},
+		"low": {
+			"label": "满意度0每场收入（万）"
+		},
+		"high": {
+			"label": "满意度100每场收入（万）"
+		},
+		"unlock": {
+			"label": "发现条件"
+		}
+	},
+	"items": [
+		{
+			"id": "mechanic-1",
+			"names": {
+				"zh-Hans": "本地的占卜公司",
+				"zh-Hant": "當地占卜公司",
+				"ja": "地元の占い会社",
+				"en": "Fortuneteller"
+			},
+			"stats": {
+				"cost": 4,
+				"difficulty": 0,
+				"low": 20,
+				"high": 127
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/sponsorData.txt 第 1 行（编号 0）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "mechanic-2",
+			"names": {
+				"zh-Hans": "本地的商店街",
+				"zh-Hant": "當地商店街",
+				"ja": "地元の商店街",
+				"en": "Local Mall"
+			},
+			"stats": {
+				"cost": 9,
+				"difficulty": 0,
+				"low": 30,
+				"high": 190
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/sponsorData.txt 第 2 行（编号 1）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "mechanic-3",
+			"names": {
+				"zh-Hans": "附近的老铺旅馆",
+				"zh-Hant": "鄰近老字號旅館",
+				"ja": "近所の老舗旅館",
+				"en": "Hot Springs Inn"
+			},
+			"stats": {
+				"cost": 13,
+				"difficulty": 6,
+				"low": 32,
+				"high": 203
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/sponsorData.txt 第 3 行（编号 2）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "mechanic-4",
+			"names": {
+				"zh-Hans": "眼镜公司",
+				"zh-Hant": "眼鏡公司",
+				"ja": "メガネ会社",
+				"en": "Eyeglass Comp."
+			},
+			"stats": {
+				"cost": 14,
+				"difficulty": 6,
+				"low": 34,
+				"high": 215
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/sponsorData.txt 第 4 行（编号 3）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "mechanic-5",
+			"names": {
+				"zh-Hans": "地方照相馆",
+				"zh-Hant": "當地照相館",
+				"ja": "地元の写真館",
+				"en": "Photographer"
+			},
+			"stats": {
+				"cost": 18,
+				"difficulty": 10,
+				"low": 35,
+				"high": 222
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/sponsorData.txt 第 5 行（编号 4）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "mechanic-6",
+			"names": {
+				"zh-Hans": "当地马戏团",
+				"zh-Hant": "當地馬戲團",
+				"ja": "地元のサーカス",
+				"en": "Local Circus"
+			},
+			"stats": {
+				"cost": 15,
+				"difficulty": 10,
+				"low": 25,
+				"high": 158
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/sponsorData.txt 第 6 行（编号 5）",
+			"sourceVersion": "Switch 版 v5（更新 327680）；另据events.txt 第 151 行（编号 306）"
+		},
+		{
+			"id": "mechanic-7",
+			"names": {
+				"zh-Hans": "附近的食堂",
+				"zh-Hant": "附近食堂",
+				"ja": "近所の食堂",
+				"en": "Burger Shack"
+			},
+			"stats": {
+				"cost": 17,
+				"difficulty": 13,
+				"low": 25,
+				"high": 158
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/sponsorData.txt 第 7 行（编号 6）",
+			"sourceVersion": "Switch 版 v5（更新 327680）；另据events.txt 第 151 行（编号 306）"
+		},
+		{
+			"id": "mechanic-8",
+			"names": {
+				"zh-Hans": "有名的什锦火锅店",
+				"zh-Hant": "人氣相撲火鍋店",
+				"ja": "有名ちゃんこ店",
+				"en": "Chinese Rest."
+			},
+			"stats": {
+				"cost": 26,
+				"difficulty": 20,
+				"low": 35,
+				"high": 222,
+				"unlock": "与附近的食堂签约"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/sponsorData.txt 第 8 行（编号 7）",
+			"sourceVersion": "Switch 版 v5（更新 327680）；另据events.txt 第 243 行（编号 398）"
+		},
+		{
+			"id": "mechanic-9",
+			"names": {
+				"zh-Hans": "当地的食品公司",
+				"zh-Hant": "當地食品公司",
+				"ja": "地元の食品会社",
+				"en": "Food Company"
+			},
+			"stats": {
+				"cost": 27,
+				"difficulty": 24,
+				"low": 32,
+				"high": 203
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/sponsorData.txt 第 9 行（编号 8）",
+			"sourceVersion": "Switch 版 v5（更新 327680）；另据events.txt 第 152 行（编号 307）"
+		},
+		{
+			"id": "mechanic-10",
+			"names": {
+				"zh-Hans": "当地的便利店",
+				"zh-Hant": "當地超商",
+				"ja": "地元のコンビニ",
+				"en": "Convi-Mart"
+			},
+			"stats": {
+				"cost": 18,
+				"difficulty": 19,
+				"low": 20,
+				"high": 127
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/sponsorData.txt 第 10 行（编号 9）",
+			"sourceVersion": "Switch 版 v5（更新 327680）；另据events.txt 第 152 行（编号 307）"
+		},
+		{
+			"id": "mechanic-11",
+			"names": {
+				"zh-Hans": "当地运输公司",
+				"zh-Hant": "當地貨運公司",
+				"ja": "地元の運送会社",
+				"en": "Transport Comp."
+			},
+			"stats": {
+				"cost": 30,
+				"difficulty": 32,
+				"low": 30,
+				"high": 190
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/sponsorData.txt 第 11 行（编号 10）",
+			"sourceVersion": "Switch 版 v5（更新 327680）；另据events.txt 第 152 行（编号 307）"
+		},
+		{
+			"id": "mechanic-12",
+			"names": {
+				"zh-Hans": "小鸭温泉",
+				"zh-Hant": "鴨田溫泉",
+				"ja": "アヒル温泉",
+				"en": "Duck Hot Springs"
+			},
+			"stats": {
+				"cost": 35,
+				"difficulty": 41,
+				"low": 32,
+				"high": 203,
+				"unlock": "与当地运输公司签约"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/sponsorData.txt 第 12 行（编号 11）",
+			"sourceVersion": "Switch 版 v5（更新 327680）；另据events.txt 第 247 行（编号 402）"
+		},
+		{
+			"id": "mechanic-13",
+			"names": {
+				"zh-Hans": "寿司连锁店",
+				"zh-Hant": "連鎖壽司店",
+				"ja": "寿司チェーン店",
+				"en": "Sushi Bar"
+			},
+			"stats": {
+				"cost": 40,
+				"difficulty": 50,
+				"low": 34,
+				"high": 215
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/sponsorData.txt 第 13 行（编号 12）",
+			"sourceVersion": "Switch 版 v5（更新 327680）；另据events.txt 第 153 行（编号 308）"
+		},
+		{
+			"id": "mechanic-14",
+			"names": {
+				"zh-Hans": "大型服装厂",
+				"zh-Hant": "大型衣料製造商",
+				"ja": "大手衣料メーカー",
+				"en": "Clothing King"
+			},
+			"stats": {
+				"cost": 43,
+				"difficulty": 57,
+				"low": 34,
+				"high": 215
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/sponsorData.txt 第 14 行（编号 13）",
+			"sourceVersion": "Switch 版 v5（更新 327680）；另据events.txt 第 153 行（编号 308）"
+		},
+		{
+			"id": "mechanic-15",
+			"names": {
+				"zh-Hans": "快乐物产",
+				"zh-Hant": "陽光物產",
+				"ja": "ほがらか物産",
+				"en": "Bob's Billboards"
+			},
+			"stats": {
+				"cost": 27,
+				"difficulty": 44,
+				"low": 20,
+				"high": 127,
+				"unlock": "与大型服装厂签约"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/sponsorData.txt 第 15 行（编号 14）",
+			"sourceVersion": "Switch 版 v5（更新 327680）；另据events.txt 第 250 行（编号 405）"
+		},
+		{
+			"id": "mechanic-16",
+			"names": {
+				"zh-Hans": "大型建筑公司",
+				"zh-Hant": "大型建設公司"
+			},
+			"stats": {
+				"cost": 43,
+				"difficulty": 67,
+				"low": 30,
+				"high": 190
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/sponsorData.txt 第 16 行（编号 15）",
+			"sourceVersion": "Switch 版 v5（更新 327680）；另据events.txt 第 154 行（编号 309）"
+		},
+		{
+			"id": "mechanic-17",
+			"names": {
+				"zh-Hans": "中小乐器厂家",
+				"zh-Hant": "中小型樂器商"
+			},
+			"stats": {
+				"cost": 48,
+				"difficulty": 77,
+				"low": 32,
+				"high": 203
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/sponsorData.txt 第 17 行（编号 16）",
+			"sourceVersion": "Switch 版 v5（更新 327680）；另据events.txt 第 51 行（编号 102）"
+		},
+		{
+			"id": "mechanic-18",
+			"names": {
+				"zh-Hans": "新兴信息技术公司",
+				"zh-Hant": "新興IT企業"
+			},
+			"stats": {
+				"cost": 51,
+				"difficulty": 87,
+				"low": 32,
+				"high": 203,
+				"unlock": "与中小乐器厂家签约"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/sponsorData.txt 第 18 行（编号 17）",
+			"sourceVersion": "Switch 版 v5（更新 327680）；另据events.txt 第 253 行（编号 408）"
+		},
+		{
+			"id": "mechanic-19",
+			"names": {
+				"zh-Hans": "录像租赁公司",
+				"zh-Hant": "影片出租公司"
+			},
+			"stats": {
+				"cost": 53,
+				"difficulty": 94,
+				"low": 32,
+				"high": 203
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/sponsorData.txt 第 19 行（编号 18）",
+			"sourceVersion": "Switch 版 v5（更新 327680）；另据events.txt 第 155 行（编号 310）"
+		},
+		{
+			"id": "mechanic-20",
+			"names": {
+				"zh-Hans": "老铺饼干企业",
+				"zh-Hant": "老字號糖果公司"
+			},
+			"stats": {
+				"cost": 44,
+				"difficulty": 87,
+				"low": 25,
+				"high": 158
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/sponsorData.txt 第 20 行（编号 19）",
+			"sourceVersion": "Switch 版 v5（更新 327680）；另据events.txt 第 53 行（编号 104）"
+		},
+		{
+			"id": "mechanic-21",
+			"names": {
+				"zh-Hans": "新兴证券公司",
+				"zh-Hant": "新興證券公司"
+			},
+			"stats": {
+				"cost": 59,
+				"difficulty": 116,
+				"low": 32,
+				"high": 203,
+				"unlock": "与老铺饼干企业签约"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/sponsorData.txt 第 21 行（编号 20）",
+			"sourceVersion": "Switch 版 v5（更新 327680）；另据events.txt 第 256 行（编号 411）"
+		},
+		{
+			"id": "mechanic-22",
+			"names": {
+				"zh-Hans": "大型航空公司",
+				"zh-Hant": "大型航空公司"
+			},
+			"stats": {
+				"cost": 61,
+				"difficulty": 124,
+				"low": 32,
+				"high": 203
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/sponsorData.txt 第 22 行（编号 21）",
+			"sourceVersion": "Switch 版 v5（更新 327680）；另据events.txt 第 54 行（编号 105）"
+		},
+		{
+			"id": "mechanic-23",
+			"names": {
+				"zh-Hans": "大型保险公司",
+				"zh-Hant": "大型保險公司"
+			},
+			"stats": {
+				"cost": 64,
+				"difficulty": 137,
+				"low": 32,
+				"high": 203
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/sponsorData.txt 第 23 行（编号 22）",
+			"sourceVersion": "Switch 版 v5（更新 327680）；另据events.txt 第 55 行（编号 106）"
+		},
+		{
+			"id": "mechanic-24",
+			"names": {
+				"zh-Hans": "大型警卫公司",
+				"zh-Hant": "大型保全公司"
+			},
+			"stats": {
+				"cost": 71,
+				"difficulty": 156,
+				"low": 34,
+				"high": 215,
+				"unlock": "与大型保险公司签约"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/sponsorData.txt 第 24 行（编号 23）",
+			"sourceVersion": "Switch 版 v5（更新 327680）；另据events.txt 第 259 行（编号 414）"
+		},
+		{
+			"id": "mechanic-25",
+			"names": {
+				"zh-Hans": "本地有限电视台",
+				"zh-Hant": "當地有線電視公司",
+				"ja": "地元ケーブルTV局",
+				"en": "TV Station"
+			},
+			"stats": {
+				"cost": 74,
+				"difficulty": 170,
+				"low": 34,
+				"high": 215
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/sponsorData.txt 第 25 行（编号 24）",
+			"sourceVersion": "Switch 版 v5（更新 327680）；另据events.txt 第 154 行（编号 309）"
+		},
+		{
+			"id": "mechanic-26",
+			"names": {
+				"zh-Hans": "大型汽车厂家",
+				"zh-Hant": "大型汽車製造商"
+			},
+			"stats": {
+				"cost": 79,
+				"difficulty": 187,
+				"low": 35,
+				"high": 222
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/sponsorData.txt 第 26 行（编号 25）",
+			"sourceVersion": "Switch 版 v5（更新 327680）；另据events.txt 第 155 行（编号 310）"
+		},
+		{
+			"id": "mechanic-27",
+			"names": {
+				"zh-Hans": "宇宙开发事业组织",
+				"zh-Hant": "宇宙開發事業團"
+			},
+			"stats": {
+				"cost": 89,
+				"difficulty": 216,
+				"low": 38,
+				"high": 241
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/sponsorData.txt 第 27 行（编号 26）",
+			"sourceVersion": "Switch 版 v5（更新 327680）；另据events.txt 第 156 行（编号 311）"
+		},
+		{
+			"id": "mechanic-28",
+			"names": {
+				"zh-Hans": "个人资产家",
+				"zh-Hant": "個人資產家",
+				"ja": "個人資産家",
+				"en": "Investor"
+			},
+			"stats": {
+				"cost": 48,
+				"difficulty": 138,
+				"low": 20,
+				"high": 127
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/sponsorData.txt 第 28 行（编号 27）",
+			"sourceVersion": "Switch 版 v5（更新 327680）；另据events.txt 第 156 行（编号 311）"
+		},
+		{
+			"id": "mechanic-29",
+			"names": {
+				"zh-Hans": "稀有金属财阀",
+				"zh-Hant": "稀有金屬財閥"
+			},
+			"stats": {
+				"cost": 75,
+				"difficulty": 203,
+				"low": 30,
+				"high": 190
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/sponsorData.txt 第 29 行（编号 28）",
+			"sourceVersion": "Switch 版 v5（更新 327680）；另据events.txt 第 56 行（编号 107）"
+		},
+		{
+			"id": "mechanic-30",
+			"names": {
+				"zh-Hans": "歪罗财团",
+				"zh-Hant": "歪羅財團",
+				"ja": "ワイロ財団",
+				"en": "Palmgreaser Inc"
+			},
+			"stats": {
+				"cost": 16,
+				"difficulty": 230,
+				"low": 6,
+				"high": 38,
+				"unlock": "与稀有金属财阀签约"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/sponsorData.txt 第 30 行（编号 29）",
+			"sourceVersion": "Switch 版 v5（更新 327680）；另据events.txt 第 265 行（编号 420）"
+		},
+		{
+			"id": "mechanic-31",
+			"names": {
+				"zh-Hans": "考拉通讯公司",
+				"zh-Hant": "考拉電信公司",
+				"ja": "コアラ通信会社",
+				"en": "KoalaNet"
+			},
+			"stats": {
+				"cost": 80,
+				"difficulty": 230,
+				"low": 30,
+				"high": 190
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/sponsorData.txt 第 31 行（编号 30）",
+			"sourceVersion": "Switch 版 v5（更新 327680）；另据events.txt 第 57 行（编号 108）"
+		},
+		{
+			"id": "mechanic-32",
+			"names": {
+				"zh-Hans": "大型石油企业",
+				"zh-Hant": "大型石油公司",
+				"ja": "大手石油企業",
+				"en": "Oil Company"
+			},
+			"stats": {
+				"cost": 96,
+				"difficulty": 276,
+				"low": 35,
+				"high": 222
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/sponsorData.txt 第 32 行（编号 31）",
+			"sourceVersion": "Switch 版 v5（更新 327680）；另据events.txt 第 57 行（编号 108）"
+		},
+		{
+			"id": "mechanic-33",
+			"names": {
+				"zh-Hans": "大型制药公司",
+				"zh-Hant": "大型製藥商"
+			},
+			"stats": {
+				"cost": 99,
+				"difficulty": 294,
+				"low": 35,
+				"high": 222,
+				"unlock": "与大型石油企业签约"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/sponsorData.txt 第 33 行（编号 32）",
+			"sourceVersion": "Switch 版 v5（更新 327680）；另据events.txt 第 268 行（编号 423）"
+		},
+		{
+			"id": "mechanic-34",
+			"names": {
+				"zh-Hans": "大猩猩香蕉园",
+				"zh-Hant": "黑猩猩香蕉園",
+				"ja": "チンパンバナナ園",
+				"en": "Banana Gardens"
+			},
+			"stats": {
+				"cost": 73,
+				"difficulty": 240,
+				"low": 25,
+				"high": 158
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/sponsorData.txt 第 34 行（编号 33）",
+			"sourceVersion": "Switch 版 v5（更新 327680）；另据events.txt 第 58 行（编号 109）"
+		},
+		{
+			"id": "mechanic-35",
+			"names": {
+				"zh-Hans": "森野建筑公司",
+				"zh-Hant": "森野工務店",
+				"ja": "森野工務店",
+				"en": "Bearington Const."
+			},
+			"stats": {
+				"cost": 75,
+				"difficulty": 253,
+				"low": 25,
+				"high": 158
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/sponsorData.txt 第 35 行（编号 34）",
+			"sourceVersion": "Switch 版 v5（更新 327680）；另据events.txt 第 58 行（编号 109）"
+		},
+		{
+			"id": "mechanic-36",
+			"names": {
+				"zh-Hans": "开罗贸易公司",
+				"zh-Hant": "開羅商事",
+				"ja": "カイロ商事",
+				"en": "Kairo Inc."
+			},
+			"stats": {
+				"cost": 77,
+				"difficulty": 267,
+				"low": 25,
+				"high": 158,
+				"unlock": "与大猩猩香蕉园签约"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/sponsorData.txt 第 36 行（编号 35）",
+			"sourceVersion": "Switch 版 v5（更新 327680）；另据events.txt 第 270 行（编号 425）"
+		}
+	]
+}

@@ -1,0 +1,139 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "pocket-academy-zero",
+	"type": "mechanic",
+	"label": "办学与校园生活",
+	"columns": {
+		"condition": {
+			"label": "适用条件"
+		},
+		"effect": {
+			"label": "影响"
+		}
+	},
+	"items": [
+		{
+			"id": "map-unlock",
+			"names": {
+				"zh-Hans": "地图解锁"
+			},
+			"stats": {
+				"condition": "免费版通关当前地图",
+				"effect": "解锁下一张地图。付费版开局就能任选全部5张地图。"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/pokegaku/01#ifbea490"
+		},
+		{
+			"id": "art-spot-bonus",
+			"names": {
+				"zh-Hans": "艺术景点的才能加成"
+			},
+			"stats": {
+				"condition": "美术室、音乐室和多功能室同处4×4格内",
+				"effect": "理科研究点数 +3，才能 ++。"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/pokegaku/06"
+		},
+		{
+			"id": "challenge-aptitude",
+			"names": {
+				"zh-Hans": "课题挑战的选人依据"
+			},
+			"stats": {
+				"condition": "为课题挑选挑战学生",
+				"effect": "攻略观察到，运动、态度、才能和社交比学科成绩更影响成功率，尤其是农业、体育、IT信息、艺术和升学精英。"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/pokegaku/01#v59245d5"
+		},
+		{
+			"id": "failed-challenge-points",
+			"names": {
+				"zh-Hans": "课题失败的每月研究点数上限"
+			},
+			"stats": {
+				"condition": "课题挑战不合格",
+				"effect": "每月前2次失败可获得对应科目的研究点数；当月尚未成功过时，第3次失败也能获得点数。超过次数后再失败不再给点数。"
+			},
+			"note": "可将部分课题保留在4级以便再次挑战，例如语文补文科点数、IT信息补理科点数、体育补体育点数。",
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/pokegaku/01#v59245d5"
+		},
+		{
+			"id": "staff-room-research",
+			"names": {
+				"zh-Hans": "教职员室的景点收益"
+			},
+			"stats": {
+				"condition": "办公室位于热门景点的影响范围内",
+				"effect": "教师办完事会先回办公室，每次离开时都有机会获得该景点对应的研究点数。"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/pokegaku/01#pc654c9e"
+		},
+		{
+			"id": "career-discovery",
+			"names": {
+				"zh-Hans": "职业发现与定向培养"
+			},
+			"stats": {
+				"condition": "为学生设定毕业去向",
+				"effect": "选择“自由职业者”时，学生会自行寻找适合自身能力的职业。指定具体职业后，学生会着重提升通过该职业选拔所需的能力。"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/pokegaku/01#m83831a4"
+		},
+		{
+			"id": "mammoth-school",
+			"names": {
+				"zh-Hans": "巨型学校晋升条件",
+				"ja": "マンモス校"
+			},
+			"stats": {
+				"condition": "在校学生达到19人，校园内有5个热门景点",
+				"effect": "学校评价升至巨型学校，可解锁便利店和绿板走廊。"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/pokegaku/01#eb770ab4；https://wikiwiki.jp/kairoparknew/pokegaku/03"
+		},
+		{
+			"id": "prestigious-school",
+			"names": {
+				"zh-Hans": "升学人数与名校晋升"
+			},
+			"stats": {
+				"condition": "毕业生升入大学",
+				"effect": "晋升名校通常要求考试前5名，升入大学的人数可放宽排名要求。"
+			},
+			"note": "攻略记录过4人升入二流大学、考试第11名时晋升的案例，并非固定门槛。",
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/pokegaku/01#eb770ab4"
+		},
+		{
+			"id": "student-return",
+			"names": {
+				"zh-Hans": "毕业生再次入学"
+			},
+			"stats": {
+				"condition": "毕业生重新入学",
+				"effect": "各科成绩比毕业时降低15%，运动、才能、社交和态度保持不变。例如毕业时五科各100分，再入学时各85分。"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/pokegaku/05#r4c17d3f"
+		},
+		{
+			"id": "legacy-demolition",
+			"names": {
+				"zh-Hans": "拆除费用"
+			},
+			"stats": {
+				"condition": "拆除建筑",
+				"effect": "依设施不同，拆除费用为0、1,000或5,000日元。"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/pokegaku/03#t6c218cc"
+		}
+	]
+}

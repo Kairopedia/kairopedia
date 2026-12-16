@@ -1,0 +1,142 @@
+---
+import type { GetStaticPaths } from 'astro'
+
+import {
+	Badge,
+	Breadcrumb,
+	BreadcrumbItem,
+	BreadcrumbLink,
+	BreadcrumbList,
+	BreadcrumbPage,
+	BreadcrumbSeparator,
+	Card,
+	CardContent,
+	GameIcon,
+	PixelArrowUpRightIcon,
+	Separator,
+} from '@kairopedia/ui'
+import { render } from 'astro:content'
+
+import BaseLayout from '@/layouts/base-layout.astro'
+import { getAllGames, getGameIconUrl, getInitialRelease } from '@/lib/data'
+import { pickText } from '@/lib/i18n'
+import { getNews } from '@/lib/news'
+import { formatDate } from '@/lib/site'
+
+export const getStaticPaths = (async () => {
+	const news = await getNews()
+	return news.map(entry => ({
+		params: { slug: entry.id },
+		props: { entry },
+	}))
+}) satisfies GetStaticPaths
+
+const { entry } = Astro.props
+const { Content } = await render(entry)
+
+const games = await getAllGames()
+const relatedGames = entry.data.games
+	.map(gameId => games.find(bundle => bundle.game.id === gameId))
+	.filter((bundle): bundle is NonNullable<typeof bundle> => Boolean(bundle))
+---
+
+<BaseLayout description={entry.data.summary} title={entry.data.title}>
+	<div class="mx-auto max-w-3xl">
+		<Breadcrumb className="mb-5">
+			<BreadcrumbList>
+				<BreadcrumbItem>
+					<BreadcrumbLink href="/">首页</BreadcrumbLink>
+				</BreadcrumbItem>
+				<BreadcrumbSeparator />
+				<BreadcrumbItem>
+					<BreadcrumbLink href="/news">资讯</BreadcrumbLink>
+				</BreadcrumbItem>
+				<BreadcrumbSeparator />
+				<BreadcrumbItem>
+					<BreadcrumbPage className="max-w-xs truncate">{entry.data.title}</BreadcrumbPage>
+				</BreadcrumbItem>
+			</BreadcrumbList>
+		</Breadcrumb>
+
+		<Card className="overflow-hidden">
+			<CardContent className="
+				space-y-6 p-6
+				sm:p-8
+			"
+			>
+				<header class="space-y-2.5">
+					<div class="flex flex-wrap items-center gap-2">
+						<Badge variant="default">资讯</Badge>
+						<span class="font-pixel-en text-[11px] text-kairo-ink-muted">
+							{formatDate(entry.data.date)}
+						</span>
+					</div>
+					<h1 class="
+						text-xl/snug font-semibold tracking-tight text-kairo-ink
+						sm:text-2xl
+					"
+					>
+						{entry.data.title}
+					</h1>
+				</header>
+
+				<Separator dashed />
+
+				<div class="kairo-prose space-y-4 text-[15px]/7 text-kairo-ink/90">
+					<Content />
+				</div>
+
+				{relatedGames.length > 0 && (
+					<>
+						<Separator dashed />
+						<section class="space-y-3">
+							<p class="font-pixel text-xs text-kairo-ink-muted">关联作品</p>
+							<ul class="
+								grid gap-3
+								sm:grid-cols-2
+							"
+							>
+								{relatedGames.map((bundle) => {
+									const title = pickText(bundle.game.names)
+									const release = getInitialRelease(bundle.game)
+									return (
+										<li>
+											<a
+												class="
+													group flex pixel-window-hover items-center justify-between gap-3 bg-kairo-canvas p-3 no-underline
+													hover:no-underline
+												"
+												href={`/games/${bundle.game.id}`}
+											>
+												<div class="flex min-w-0 items-center gap-3">
+													<GameIcon alt={title} className="size-10" src={getGameIconUrl(bundle.game)} />
+													<div class="min-w-0">
+														<p class="
+															truncate text-sm font-medium text-kairo-ink transition-colors
+															group-hover:text-kairo-amber-deep
+														"
+														>
+															{title}
+														</p>
+														{release.year && (
+															<p class="font-pixel-en text-[11px] text-kairo-ink-muted">{release.year}</p>
+														)}
+													</div>
+												</div>
+												<PixelArrowUpRightIcon className="
+													size-3.5 shrink-0 text-kairo-ink-muted transition-colors
+													group-hover:text-kairo-amber-deep
+												"
+												/>
+											</a>
+										</li>
+									)
+								})}
+							</ul>
+						</section>
+					</>
+				)}
+			</CardContent>
+		</Card>
+	</div>
+</BaseLayout>

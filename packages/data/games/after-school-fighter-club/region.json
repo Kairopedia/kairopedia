@@ -1,0 +1,658 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "after-school-fighter-club",
+	"type": "region",
+	"label": "学园篇章、普通战统计与修行",
+	"columns": {
+		"modes": {
+			"label": "关卡构成"
+		},
+		"count": {
+			"label": "普通战敌方合计"
+		},
+		"split": {
+			"label": "各属性合计"
+		},
+		"best": {
+			"label": "单关敌方最多"
+		},
+		"detail": {
+			"label": "各属性最多的课时"
+		},
+		"hours": {
+			"label": "修行时间",
+			"suffix": "小时"
+		},
+		"money": {
+			"label": "修行费用"
+		},
+		"itemLevel": {
+			"label": "修行道具等级"
+		}
+	},
+	"items": [
+		{
+			"id": "mapgroup-0",
+			"names": {
+				"zh-Hans": "1.入学典礼",
+				"ja": "1.入学式"
+			},
+			"category": "学园主线",
+			"stats": {
+				"modes": "普通战 5 关、团体战 0 关",
+				"count": 64,
+				"split": "黄 32、蓝 8、红 11、绿 13",
+				"best": "第5课时（16）",
+				"detail": "黄 9：第4课时；蓝 2：第1课时、第2课时、第5课时；红 4：第5课时；绿 4：第4课时、第5课时",
+				"hours": 1,
+				"money": 100,
+				"itemLevel": 1
+			},
+			"unlock": {
+				"zh-Hans": "入学典礼的起始关卡。"
+			},
+			"note": "数量按各关各计算一次。 修行道具等级不代表必定获得道具。",
+			"verified": false,
+			"source": "mapgroup.txt ID 0、map.txt ID 6–10；Android 1.2.5 日文 map.txt、map_stage.txt、map_enemy.txt、charas.txt，按普通战每波配置逐个统计，同名不同属性分开。简中暂译。 修行据 Android 1.2.5 日英 mapgroup.txt ID 0 第 6–8 列，对照日版 APK MapGroupData 的 syugyouHour_、syugyouMoney_、syugyouItemLevel_，简中暂译。"
+		},
+		{
+			"id": "mapgroup-1",
+			"names": {
+				"zh-Hans": "2.春游",
+				"ja": "2.春の遠足"
+			},
+			"category": "学园主线",
+			"stats": {
+				"modes": "普通战 5 关、团体战 1 关",
+				"count": 77,
+				"split": "黄 17、蓝 17、红 27、绿 16",
+				"best": "第4课时、第5课时（18）",
+				"detail": "黄 5：第3课时；蓝 8：第4课时；红 8：第1课时、第2课时；绿 5：第3课时",
+				"hours": 1,
+				"money": 125,
+				"itemLevel": 1
+			},
+			"unlock": {
+				"zh-Hans": "需通关1.入学典礼·第5课时。"
+			},
+			"note": "团体战名单不代表出场次数，不计入数量。 修行道具等级不代表必定获得道具。",
+			"verified": false,
+			"source": "mapgroup.txt ID 1、map.txt ID 11–16；Android 1.2.5 日文 map.txt、map_stage.txt、map_enemy.txt、charas.txt，按普通战每波配置逐个统计，同名不同属性分开。简中暂译。 修行据 Android 1.2.5 日英 mapgroup.txt ID 1 第 6–8 列，对照日版 APK MapGroupData 的 syugyouHour_、syugyouMoney_、syugyouItemLevel_，简中暂译。"
+		},
+		{
+			"id": "mapgroup-2",
+			"names": {
+				"zh-Hans": "3.绿组",
+				"ja": "3.緑組"
+			},
+			"category": "学园主线",
+			"stats": {
+				"modes": "普通战 5 关、团体战 1 关",
+				"count": 87,
+				"split": "黄 17、蓝 1、绿 69",
+				"best": "第3课时（24）",
+				"detail": "黄 7：第2课时、第4课时；蓝 1：第5课时；绿 23：第3课时",
+				"hours": 1,
+				"money": 150,
+				"itemLevel": 1
+			},
+			"unlock": {
+				"zh-Hans": "需通关2.春游·团体战。"
+			},
+			"note": "团体战名单不代表出场次数，不计入数量。 修行道具等级不代表必定获得道具。",
+			"verified": false,
+			"source": "mapgroup.txt ID 2、map.txt ID 17–22；Android 1.2.5 日文 map.txt、map_stage.txt、map_enemy.txt、charas.txt，按普通战每波配置逐个统计，同名不同属性分开。简中暂译。 修行据 Android 1.2.5 日英 mapgroup.txt ID 2 第 6–8 列，对照日版 APK MapGroupData 的 syugyouHour_、syugyouMoney_、syugyouItemLevel_，简中暂译。"
+		},
+		{
+			"id": "mapgroup-3",
+			"names": {
+				"zh-Hans": "4.红组",
+				"ja": "4.赤組"
+			},
+			"category": "学园主线",
+			"stats": {
+				"modes": "普通战 5 关、团体战 1 关",
+				"count": 92,
+				"split": "黄 36、红 54、绿 2",
+				"best": "第3课时（21）",
+				"detail": "黄 13：第3课时、第5课时；红 19：第4课时；绿 2：第1课时",
+				"hours": 1,
+				"money": 175,
+				"itemLevel": 2
+			},
+			"unlock": {
+				"zh-Hans": "需通关3.绿组·团体战。"
+			},
+			"note": "团体战名单不代表出场次数，不计入数量。 修行道具等级不代表必定获得道具。",
+			"verified": false,
+			"source": "mapgroup.txt ID 3、map.txt ID 23–28；Android 1.2.5 日文 map.txt、map_stage.txt、map_enemy.txt、charas.txt，按普通战每波配置逐个统计，同名不同属性分开。简中暂译。 修行据 Android 1.2.5 日英 mapgroup.txt ID 3 第 6–8 列，对照日版 APK MapGroupData 的 syugyouHour_、syugyouMoney_、syugyouItemLevel_，简中暂译。"
+		},
+		{
+			"id": "mapgroup-4",
+			"names": {
+				"zh-Hans": "5.蓝组",
+				"ja": "5.青組"
+			},
+			"category": "学园主线",
+			"stats": {
+				"modes": "普通战 5 关、团体战 1 关",
+				"count": 89,
+				"split": "黄 25、蓝 58、红 6",
+				"best": "第2课时（22）",
+				"detail": "黄 9：第2课时；蓝 14：第3课时；红 6：第5课时",
+				"hours": 1,
+				"money": 200,
+				"itemLevel": 2
+			},
+			"unlock": {
+				"zh-Hans": "需通关4.红组·团体战。"
+			},
+			"note": "团体战名单不代表出场次数，不计入数量。 修行道具等级不代表必定获得道具。",
+			"verified": false,
+			"source": "mapgroup.txt ID 4、map.txt ID 29–34；Android 1.2.5 日文 map.txt、map_stage.txt、map_enemy.txt、charas.txt，按普通战每波配置逐个统计，同名不同属性分开。简中暂译。 修行据 Android 1.2.5 日英 mapgroup.txt ID 4 第 6–8 列，对照日版 APK MapGroupData 的 syugyouHour_、syugyouMoney_、syugyouItemLevel_，简中暂译。"
+		},
+		{
+			"id": "mapgroup-5",
+			"names": {
+				"zh-Hans": "6.黄组",
+				"ja": "6.黄組"
+			},
+			"category": "学园主线",
+			"stats": {
+				"modes": "普通战 5 关、团体战 1 关",
+				"count": 78,
+				"split": "黄 56、蓝 16、红 4、绿 2",
+				"best": "第2课时（22）",
+				"detail": "黄 18：第2课时；蓝 9：第4课时；红 2：第3课时；绿 1：第1课时、第2课时",
+				"hours": 1,
+				"money": 225,
+				"itemLevel": 2
+			},
+			"unlock": {
+				"zh-Hans": "需通关5.蓝组·团体战。"
+			},
+			"note": "团体战名单不代表出场次数，不计入数量。 修行道具等级不代表必定获得道具。",
+			"verified": false,
+			"source": "mapgroup.txt ID 5、map.txt ID 35–40；Android 1.2.5 日文 map.txt、map_stage.txt、map_enemy.txt、charas.txt，按普通战每波配置逐个统计，同名不同属性分开。简中暂译。 修行据 Android 1.2.5 日英 mapgroup.txt ID 5 第 6–8 列，对照日版 APK MapGroupData 的 syugyouHour_、syugyouMoney_、syugyouItemLevel_，简中暂译。"
+		},
+		{
+			"id": "mapgroup-6",
+			"names": {
+				"zh-Hans": "7.史莱姆实验",
+				"ja": "7.スライム実験"
+			},
+			"category": "学园主线",
+			"stats": {
+				"modes": "普通战 5 关、团体战 1 关",
+				"count": 99,
+				"split": "黄 29、蓝 23、红 23、绿 24",
+				"best": "第5课时（23）",
+				"detail": "黄 19：第1课时；蓝 18：第2课时；红 18：第3课时；绿 18：第4课时",
+				"hours": 1,
+				"money": 250,
+				"itemLevel": 2
+			},
+			"unlock": {
+				"zh-Hans": "需通关6.黄组·团体战。"
+			},
+			"note": "团体战名单不代表出场次数，不计入数量。 修行道具等级不代表必定获得道具。",
+			"verified": false,
+			"source": "mapgroup.txt ID 6、map.txt ID 41–46；Android 1.2.5 日文 map.txt、map_stage.txt、map_enemy.txt、charas.txt，按普通战每波配置逐个统计，同名不同属性分开。简中暂译。 修行据 Android 1.2.5 日英 mapgroup.txt ID 6 第 6–8 列，对照日版 APK MapGroupData 的 syugyouHour_、syugyouMoney_、syugyouItemLevel_，简中暂译。"
+		},
+		{
+			"id": "mapgroup-7",
+			"names": {
+				"zh-Hans": "8.农业体验",
+				"ja": "8.農業体験"
+			},
+			"category": "学园主线",
+			"stats": {
+				"modes": "普通战 5 关、团体战 1 关",
+				"count": 106,
+				"split": "黄 15、蓝 19、红 33、绿 39",
+				"best": "第5课时（28）",
+				"detail": "黄 7：第4课时；蓝 6：第4课时；红 15：第1课时；绿 14：第5课时",
+				"hours": 1,
+				"money": 275,
+				"itemLevel": 2
+			},
+			"unlock": {
+				"zh-Hans": "需通关7.史莱姆实验·团体战。"
+			},
+			"note": "团体战名单不代表出场次数，不计入数量。 修行道具等级不代表必定获得道具。",
+			"verified": false,
+			"source": "mapgroup.txt ID 7、map.txt ID 47–52；Android 1.2.5 日文 map.txt、map_stage.txt、map_enemy.txt、charas.txt，按普通战每波配置逐个统计，同名不同属性分开。简中暂译。 修行据 Android 1.2.5 日英 mapgroup.txt ID 7 第 6–8 列，对照日版 APK MapGroupData 的 syugyouHour_、syugyouMoney_、syugyouItemLevel_，简中暂译。"
+		},
+		{
+			"id": "mapgroup-8",
+			"names": {
+				"zh-Hans": "9.社会实践",
+				"ja": "9.社会科見学"
+			},
+			"category": "学园主线",
+			"stats": {
+				"modes": "普通战 5 关、团体战 1 关",
+				"count": 94,
+				"split": "黄 31、蓝 29、红 13、绿 21",
+				"best": "第2课时（26）",
+				"detail": "黄 14：第5课时；蓝 16：第1课时；红 5：第3课时；绿 8：第2课时",
+				"hours": 1,
+				"money": 300,
+				"itemLevel": 3
+			},
+			"unlock": {
+				"zh-Hans": "需通关8.农业体验·团体战。"
+			},
+			"note": "团体战名单不代表出场次数，不计入数量。 修行道具等级不代表必定获得道具。",
+			"verified": false,
+			"source": "mapgroup.txt ID 8、map.txt ID 53–58；Android 1.2.5 日文 map.txt、map_stage.txt、map_enemy.txt、charas.txt，按普通战每波配置逐个统计，同名不同属性分开。简中暂译。 修行据 Android 1.2.5 日英 mapgroup.txt ID 8 第 6–8 列，对照日版 APK MapGroupData 的 syugyouHour_、syugyouMoney_、syugyouItemLevel_，简中暂译。"
+		},
+		{
+			"id": "mapgroup-9",
+			"names": {
+				"zh-Hans": "10.机器人实验",
+				"ja": "10.ﾛﾎﾞ実験"
+			},
+			"category": "学园主线",
+			"stats": {
+				"modes": "普通战 5 关、团体战 1 关",
+				"count": 78,
+				"split": "黄 25、蓝 33、红 20",
+				"best": "第5课时（24）",
+				"detail": "黄 10：第5课时；蓝 12：第1课时；红 8：第2课时",
+				"hours": 1,
+				"money": 325,
+				"itemLevel": 3
+			},
+			"unlock": {
+				"zh-Hans": "需通关9.社会实践·团体战。"
+			},
+			"note": "团体战名单不代表出场次数，不计入数量。 修行道具等级不代表必定获得道具。",
+			"verified": false,
+			"source": "mapgroup.txt ID 9、map.txt ID 59–64；Android 1.2.5 日文 map.txt、map_stage.txt、map_enemy.txt、charas.txt，按普通战每波配置逐个统计，同名不同属性分开。简中暂译。 修行据 Android 1.2.5 日英 mapgroup.txt ID 9 第 6–8 列，对照日版 APK MapGroupData 的 syugyouHour_、syugyouMoney_、syugyouItemLevel_，简中暂译。"
+		},
+		{
+			"id": "mapgroup-10",
+			"names": {
+				"zh-Hans": "11.怪咖万岁",
+				"ja": "11.YES!キモキャラ"
+			},
+			"category": "学园主线",
+			"stats": {
+				"modes": "普通战 5 关、团体战 1 关",
+				"count": 94,
+				"split": "黄 36、蓝 6、红 36、绿 16",
+				"best": "第5课时（24）",
+				"detail": "黄 17：第5课时；蓝 4：第2课时；红 13：第2课时；绿 9：第4课时",
+				"hours": 1,
+				"money": 350,
+				"itemLevel": 3
+			},
+			"unlock": {
+				"zh-Hans": "需通关10.机器人实验·团体战。"
+			},
+			"note": "团体战名单不代表出场次数，不计入数量。 修行道具等级不代表必定获得道具。",
+			"verified": false,
+			"source": "mapgroup.txt ID 10、map.txt ID 65–70；Android 1.2.5 日文 map.txt、map_stage.txt、map_enemy.txt、charas.txt，按普通战每波配置逐个统计，同名不同属性分开。简中暂译。 修行据 Android 1.2.5 日英 mapgroup.txt ID 10 第 6–8 列，对照日版 APK MapGroupData 的 syugyouHour_、syugyouMoney_、syugyouItemLevel_，简中暂译。"
+		},
+		{
+			"id": "mapgroup-11",
+			"names": {
+				"zh-Hans": "12.科幻体验",
+				"ja": "12.SF体験"
+			},
+			"category": "学园主线",
+			"stats": {
+				"modes": "普通战 5 关、团体战 1 关",
+				"count": 68,
+				"split": "黄 25、蓝 25、红 12、绿 6",
+				"best": "第4课时（23）",
+				"detail": "黄 7：第4课时、第5课时；蓝 7：第1课时、第2课时；红 5：第4课时；绿 5：第4课时",
+				"hours": 1,
+				"money": 375,
+				"itemLevel": 3
+			},
+			"unlock": {
+				"zh-Hans": "需通关11.怪咖万岁·团体战。"
+			},
+			"note": "团体战名单不代表出场次数，不计入数量。 修行道具等级不代表必定获得道具。",
+			"verified": false,
+			"source": "mapgroup.txt ID 11、map.txt ID 71–76；Android 1.2.5 日文 map.txt、map_stage.txt、map_enemy.txt、charas.txt，按普通战每波配置逐个统计，同名不同属性分开。简中暂译。 修行据 Android 1.2.5 日英 mapgroup.txt ID 11 第 6–8 列，对照日版 APK MapGroupData 的 syugyouHour_、syugyouMoney_、syugyouItemLevel_，简中暂译。"
+		},
+		{
+			"id": "mapgroup-12",
+			"names": {
+				"zh-Hans": "13.黑猩猩岛之旅",
+				"ja": "13.ﾁﾝﾊﾟﾝ島旅行"
+			},
+			"category": "学园主线",
+			"stats": {
+				"modes": "普通战 5 关、团体战 1 关",
+				"count": 82,
+				"split": "黄 19、蓝 21、红 21、绿 21",
+				"best": "第5课时（21）",
+				"detail": "黄 13：第4课时；蓝 15：第1课时；红 15：第2课时；绿 15：第3课时",
+				"hours": 1,
+				"money": 400,
+				"itemLevel": 3
+			},
+			"unlock": {
+				"zh-Hans": "需通关12.科幻体验·团体战。"
+			},
+			"note": "团体战名单不代表出场次数，不计入数量。 修行道具等级不代表必定获得道具。",
+			"verified": false,
+			"source": "mapgroup.txt ID 12、map.txt ID 77–82；Android 1.2.5 日文 map.txt、map_stage.txt、map_enemy.txt、charas.txt，按普通战每波配置逐个统计，同名不同属性分开。简中暂译。 修行据 Android 1.2.5 日英 mapgroup.txt ID 12 第 6–8 列，对照日版 APK MapGroupData 的 syugyouHour_、syugyouMoney_、syugyouItemLevel_，简中暂译。"
+		},
+		{
+			"id": "mapgroup-13",
+			"names": {
+				"zh-Hans": "14.蓝组第二回",
+				"ja": "14.青組その2"
+			},
+			"category": "学园主线",
+			"stats": {
+				"modes": "普通战 5 关、团体战 1 关",
+				"count": 70,
+				"split": "黄 4、蓝 65、绿 1",
+				"best": "第4课时（21）",
+				"detail": "黄 2：第4课时；蓝 19：第4课时；绿 1：第5课时",
+				"hours": 1,
+				"money": 425,
+				"itemLevel": 4
+			},
+			"unlock": {
+				"zh-Hans": "需通关13.黑猩猩岛之旅·团体战。"
+			},
+			"note": "团体战名单不代表出场次数，不计入数量。 修行道具等级不代表必定获得道具。",
+			"verified": false,
+			"source": "mapgroup.txt ID 13、map.txt ID 83–88；Android 1.2.5 日文 map.txt、map_stage.txt、map_enemy.txt、charas.txt，按普通战每波配置逐个统计，同名不同属性分开。简中暂译。 修行据 Android 1.2.5 日英 mapgroup.txt ID 13 第 6–8 列，对照日版 APK MapGroupData 的 syugyouHour_、syugyouMoney_、syugyouItemLevel_，简中暂译。"
+		},
+		{
+			"id": "mapgroup-14",
+			"names": {
+				"zh-Hans": "15.红组第二回",
+				"ja": "15.赤組その2"
+			},
+			"category": "学园主线",
+			"stats": {
+				"modes": "普通战 5 关、团体战 1 关",
+				"count": 70,
+				"split": "黄 4、红 66",
+				"best": "第4课时（21）",
+				"detail": "黄 2：第4课时；红 19：第4课时",
+				"hours": 1,
+				"money": 450,
+				"itemLevel": 4
+			},
+			"unlock": {
+				"zh-Hans": "需通关14.蓝组第二回·团体战。"
+			},
+			"note": "团体战名单不代表出场次数，不计入数量。 修行道具等级不代表必定获得道具。",
+			"verified": false,
+			"source": "mapgroup.txt ID 14、map.txt ID 89–94；Android 1.2.5 日文 map.txt、map_stage.txt、map_enemy.txt、charas.txt，按普通战每波配置逐个统计，同名不同属性分开。简中暂译。 修行据 Android 1.2.5 日英 mapgroup.txt ID 14 第 6–8 列，对照日版 APK MapGroupData 的 syugyouHour_、syugyouMoney_、syugyouItemLevel_，简中暂译。"
+		},
+		{
+			"id": "mapgroup-15",
+			"names": {
+				"zh-Hans": "16.绿组第二回",
+				"ja": "16.緑組その2"
+			},
+			"category": "学园主线",
+			"stats": {
+				"modes": "普通战 5 关、团体战 1 关",
+				"count": 68,
+				"split": "黄 5、绿 63",
+				"best": "第4课时（19）",
+				"detail": "黄 2：第4课时；绿 17：第4课时",
+				"hours": 1,
+				"money": 475,
+				"itemLevel": 4
+			},
+			"unlock": {
+				"zh-Hans": "需通关15.红组第二回·团体战。"
+			},
+			"note": "团体战名单不代表出场次数，不计入数量。 修行道具等级不代表必定获得道具。",
+			"verified": false,
+			"source": "mapgroup.txt ID 15、map.txt ID 95–100；Android 1.2.5 日文 map.txt、map_stage.txt、map_enemy.txt、charas.txt，按普通战每波配置逐个统计，同名不同属性分开。简中暂译。 修行据 Android 1.2.5 日英 mapgroup.txt ID 15 第 6–8 列，对照日版 APK MapGroupData 的 syugyouHour_、syugyouMoney_、syugyouItemLevel_，简中暂译。"
+		},
+		{
+			"id": "mapgroup-16",
+			"names": {
+				"zh-Hans": "17.黄组第二回",
+				"ja": "17.黄組その2"
+			},
+			"category": "学园主线",
+			"stats": {
+				"modes": "普通战 5 关、团体战 1 关",
+				"count": 65,
+				"split": "黄 60、蓝 1、红 3、绿 1",
+				"best": "第4课时（20）",
+				"detail": "黄 20：第4课时；蓝 1：第1课时；红 3：第1课时；绿 1：第1课时",
+				"hours": 1,
+				"money": 500,
+				"itemLevel": 4
+			},
+			"unlock": {
+				"zh-Hans": "需通关16.绿组第二回·团体战。"
+			},
+			"note": "团体战名单不代表出场次数，不计入数量。 修行道具等级不代表必定获得道具。",
+			"verified": false,
+			"source": "mapgroup.txt ID 16、map.txt ID 101–106；Android 1.2.5 日文 map.txt、map_stage.txt、map_enemy.txt、charas.txt，按普通战每波配置逐个统计，同名不同属性分开。简中暂译。 修行据 Android 1.2.5 日英 mapgroup.txt ID 16 第 6–8 列，对照日版 APK MapGroupData 的 syugyouHour_、syugyouMoney_、syugyouItemLevel_，简中暂译。"
+		},
+		{
+			"id": "mapgroup-17",
+			"names": {
+				"zh-Hans": "18.新兵训练营",
+				"ja": "18.ﾌﾞｰﾄｷｬﾝﾌﾟ"
+			},
+			"category": "学园主线",
+			"stats": {
+				"modes": "普通战 5 关、团体战 1 关",
+				"count": 93,
+				"split": "黄 24、蓝 31、红 18、绿 20",
+				"best": "第2课时（25）",
+				"detail": "黄 7：第1课时、第2课时；蓝 12：第4课时；红 6：第1课时；绿 8：第2课时",
+				"hours": 1,
+				"money": 525,
+				"itemLevel": 4
+			},
+			"unlock": {
+				"zh-Hans": "需通关17.黄组第二回·团体战。"
+			},
+			"note": "团体战名单不代表出场次数，不计入数量。 修行道具等级不代表必定获得道具。",
+			"verified": false,
+			"source": "mapgroup.txt ID 17、map.txt ID 107–112；Android 1.2.5 日文 map.txt、map_stage.txt、map_enemy.txt、charas.txt，按普通战每波配置逐个统计，同名不同属性分开。简中暂译。 修行据 Android 1.2.5 日英 mapgroup.txt ID 17 第 6–8 列，对照日版 APK MapGroupData 的 syugyouHour_、syugyouMoney_、syugyouItemLevel_，简中暂译。"
+		},
+		{
+			"id": "mapgroup-18",
+			"names": {
+				"zh-Hans": "19.文化祭",
+				"ja": "19.文化祭"
+			},
+			"category": "学园主线",
+			"stats": {
+				"modes": "普通战 5 关、团体战 1 关",
+				"count": 67,
+				"split": "黄 24、蓝 15、红 22、绿 6",
+				"best": "第3课时（18）",
+				"detail": "黄 12：第1课时；蓝 7：第3课时；红 9：第4课时；绿 2：第3课时、第4课时",
+				"hours": 1,
+				"money": 550,
+				"itemLevel": 5
+			},
+			"unlock": {
+				"zh-Hans": "需通关18.新兵训练营·团体战。"
+			},
+			"note": "团体战名单不代表出场次数，不计入数量。 修行道具等级不代表必定获得道具。",
+			"verified": false,
+			"source": "mapgroup.txt ID 18、map.txt ID 113–118；Android 1.2.5 日文 map.txt、map_stage.txt、map_enemy.txt、charas.txt，按普通战每波配置逐个统计，同名不同属性分开。简中暂译。 修行据 Android 1.2.5 日英 mapgroup.txt ID 18 第 6–8 列，对照日版 APK MapGroupData 的 syugyouHour_、syugyouMoney_、syugyouItemLevel_，简中暂译。"
+		},
+		{
+			"id": "mapgroup-19",
+			"names": {
+				"zh-Hans": "20.决战开罗高中",
+				"ja": "20.対決ｶｲﾛ高校"
+			},
+			"category": "学园主线",
+			"stats": {
+				"modes": "普通战 5 关、团体战 1 关",
+				"count": 85,
+				"split": "黄 44、蓝 13、红 11、绿 17",
+				"best": "第3课时（29）",
+				"detail": "黄 11：第5课时；蓝 7：第3课时；红 6：第3课时；绿 9：第2课时",
+				"hours": 1,
+				"money": 575,
+				"itemLevel": 5
+			},
+			"unlock": {
+				"zh-Hans": "需通关19.文化祭·团体战。"
+			},
+			"note": "团体战名单不代表出场次数，不计入数量。 修行道具等级不代表必定获得道具。",
+			"verified": false,
+			"source": "mapgroup.txt ID 19、map.txt ID 119–124；Android 1.2.5 日文 map.txt、map_stage.txt、map_enemy.txt、charas.txt，按普通战每波配置逐个统计，同名不同属性分开。简中暂译。 修行据 Android 1.2.5 日英 mapgroup.txt ID 19 第 6–8 列，对照日版 APK MapGroupData 的 syugyouHour_、syugyouMoney_、syugyouItemLevel_，简中暂译。"
+		},
+		{
+			"id": "mapgroup-100",
+			"names": {
+				"zh-Hans": "周一特别篇",
+				"ja": "月曜ｽﾍﾟｼｬﾙ"
+			},
+			"category": "每周特别篇",
+			"stats": {
+				"modes": "普通战 5 关、团体战 0 关",
+				"count": 83,
+				"split": "黄 83",
+				"best": "第2课时（20）",
+				"detail": "黄 20：第2课时"
+			},
+			"unlock": {
+				"zh-Hans": "周一开放，需通关1.入学典礼·第5课时。"
+			},
+			"note": "数量按各关各计算一次。",
+			"verified": false,
+			"source": "mapgroup.txt ID 100、map.txt ID 125–129；Android 1.2.5 日文 map.txt、map_stage.txt、map_enemy.txt、charas.txt，按普通战每波配置逐个统计，同名不同属性分开。简中暂译。"
+		},
+		{
+			"id": "mapgroup-101",
+			"names": {
+				"zh-Hans": "周二特别篇",
+				"ja": "火曜ｽﾍﾟｼｬﾙ"
+			},
+			"category": "每周特别篇",
+			"stats": {
+				"modes": "普通战 5 关、团体战 0 关",
+				"count": 83,
+				"split": "蓝 83",
+				"best": "第2课时（20）",
+				"detail": "蓝 20：第2课时"
+			},
+			"unlock": {
+				"zh-Hans": "周二开放，需通关1.入学典礼·第5课时。"
+			},
+			"note": "数量按各关各计算一次。",
+			"verified": false,
+			"source": "mapgroup.txt ID 101、map.txt ID 130–134；Android 1.2.5 日文 map.txt、map_stage.txt、map_enemy.txt、charas.txt，按普通战每波配置逐个统计，同名不同属性分开。简中暂译。"
+		},
+		{
+			"id": "mapgroup-102",
+			"names": {
+				"zh-Hans": "周三特别篇",
+				"ja": "水曜ｽﾍﾟｼｬﾙ"
+			},
+			"category": "每周特别篇",
+			"stats": {
+				"modes": "普通战 5 关、团体战 0 关",
+				"count": 83,
+				"split": "红 83",
+				"best": "第2课时（20）",
+				"detail": "红 20：第2课时"
+			},
+			"unlock": {
+				"zh-Hans": "周三开放，需通关1.入学典礼·第5课时。"
+			},
+			"note": "数量按各关各计算一次。",
+			"verified": false,
+			"source": "mapgroup.txt ID 102、map.txt ID 135–139；Android 1.2.5 日文 map.txt、map_stage.txt、map_enemy.txt、charas.txt，按普通战每波配置逐个统计，同名不同属性分开。简中暂译。"
+		},
+		{
+			"id": "mapgroup-103",
+			"names": {
+				"zh-Hans": "周四特别篇",
+				"ja": "木曜ｽﾍﾟｼｬﾙ"
+			},
+			"category": "每周特别篇",
+			"stats": {
+				"modes": "普通战 5 关、团体战 0 关",
+				"count": 83,
+				"split": "绿 83",
+				"best": "第2课时（20）",
+				"detail": "绿 20：第2课时"
+			},
+			"unlock": {
+				"zh-Hans": "周四开放，需通关1.入学典礼·第5课时。"
+			},
+			"note": "数量按各关各计算一次。",
+			"verified": false,
+			"source": "mapgroup.txt ID 103、map.txt ID 140–144；Android 1.2.5 日文 map.txt、map_stage.txt、map_enemy.txt、charas.txt，按普通战每波配置逐个统计，同名不同属性分开。简中暂译。"
+		},
+		{
+			"id": "mapgroup-104",
+			"names": {
+				"zh-Hans": "周五特别篇",
+				"ja": "金曜ｽﾍﾟｼｬﾙ"
+			},
+			"category": "每周特别篇",
+			"stats": {
+				"modes": "普通战 5 关、团体战 0 关",
+				"count": 75,
+				"split": "黄 18、蓝 18、红 25、绿 14",
+				"best": "第1课时（21）",
+				"detail": "黄 7：第2课时；蓝 7：第3课时；红 8：第3课时；绿 5：第1课时、第2课时"
+			},
+			"unlock": {
+				"zh-Hans": "周五开放，需通关1.入学典礼·第5课时。"
+			},
+			"note": "数量按各关各计算一次。",
+			"verified": false,
+			"source": "mapgroup.txt ID 104、map.txt ID 145–149；Android 1.2.5 日文 map.txt、map_stage.txt、map_enemy.txt、charas.txt，按普通战每波配置逐个统计，同名不同属性分开。简中暂译。"
+		},
+		{
+			"id": "mapgroup-105",
+			"names": {
+				"zh-Hans": "周六特别篇",
+				"ja": "土曜ｽﾍﾟｼｬﾙ"
+			},
+			"category": "每周特别篇",
+			"stats": {
+				"modes": "普通战 5 关、团体战 0 关",
+				"count": 62,
+				"split": "黄 14、蓝 14、红 17、绿 17",
+				"best": "第1课时、第4课时、第5课时（16）",
+				"detail": "黄 4：第3课时、第4课时、第5课时；蓝 5：第1课时、第4课时；红 5：第1课时；绿 5：第1课时"
+			},
+			"unlock": {
+				"zh-Hans": "周六开放，需通关1.入学典礼·第5课时。"
+			},
+			"note": "数量按各关各计算一次。",
+			"verified": false,
+			"source": "mapgroup.txt ID 105、map.txt ID 150–154；Android 1.2.5 日文 map.txt、map_stage.txt、map_enemy.txt、charas.txt，按普通战每波配置逐个统计，同名不同属性分开。简中暂译。"
+		},
+		{
+			"id": "mapgroup-106",
+			"names": {
+				"zh-Hans": "周日特别篇",
+				"ja": "日曜ｽﾍﾟｼｬﾙ"
+			},
+			"category": "每周特别篇",
+			"stats": {
+				"modes": "普通战 0 关、团体战 5 关"
+			},
+			"unlock": {
+				"zh-Hans": "周日开放，需通关1.入学典礼·第5课时。"
+			},
+			"note": "本篇全是团体战，只能查参战名单，不能按名单推算数量。",
+			"verified": false,
+			"source": "mapgroup.txt ID 106、map.txt ID 155–159；Android 1.2.5 日文 map.txt、map_stage.txt、map_enemy.txt、charas.txt，按普通战每波配置逐个统计，同名不同属性分开。简中暂译。"
+		}
+	]
+}

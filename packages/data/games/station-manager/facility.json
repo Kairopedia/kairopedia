@@ -1,0 +1,2021 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "station-manager",
+	"type": "facility",
+	"label": "车站设施与店铺租金",
+	"columns": {
+		"size": {
+			"label": "大小"
+		},
+		"level": {
+			"label": "最高等级"
+		},
+		"values": {
+			"label": "数值（1级 → 最高等级）"
+		},
+		"fare": {
+			"label": "票价点数"
+		},
+		"customers": {
+			"label": "顾客"
+		},
+		"cost": {
+			"label": "价格与建造"
+		},
+		"limit": {
+			"label": "上限"
+		}
+	},
+	"items": [
+		{
+			"id": "facility-c109",
+			"names": {
+				"zh-Hans": "进站自动检票口",
+				"zh-Hant": "進站自動檢剪票口",
+				"ja": "入場自動改札",
+				"en": "Automatic Ticket Gate (entrance)"
+			},
+			"category": "环境",
+			"stats": {
+				"size": "1 x 1",
+				"values": "收费 300",
+				"customers": "顾客上限数 1",
+				"cost": "建造时间 10 · 费用 300 · 每次使用费用 1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip_model.txt 第 75 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-c204",
+			"names": {
+				"zh-Hans": "出站自动检票口",
+				"zh-Hant": "出站自動剪票口",
+				"ja": "退場自動改札",
+				"en": "Automatic Ticket Gate (exit)"
+			},
+			"category": "环境",
+			"stats": {
+				"size": "1 x 1",
+				"customers": "顾客上限数 1 · 等候位置 5",
+				"cost": "建造时间 10 · 费用 500 · 每次使用费用 1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip_model.txt 第 76 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-c110",
+			"names": {
+				"zh-Hans": "进站检票口",
+				"zh-Hant": "進站剪票口",
+				"ja": "入場改札",
+				"en": "Manned Ticket Gate (entrance)"
+			},
+			"category": "环境",
+			"stats": {
+				"size": "1 x 1",
+				"values": "收费 300",
+				"customers": "顾客上限数 1",
+				"cost": "建造时间 10 · 费用 300 · 每次使用费用 10"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip_model.txt 第 77 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-c201",
+			"names": {
+				"zh-Hans": "出站检票口",
+				"zh-Hant": "出站剪票口",
+				"ja": "退場改札",
+				"en": "Manned Ticket Gate (exit)"
+			},
+			"category": "环境",
+			"stats": {
+				"size": "1 x 1",
+				"customers": "顾客上限数 1 · 等候位置 5",
+				"cost": "建造时间 10 · 费用 500 · 每次使用费用 10"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip_model.txt 第 78 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-c111",
+			"names": {
+				"zh-Hans": "售票机",
+				"zh-Hant": "售票機",
+				"ja": "券売機",
+				"en": "Ticket Machine"
+			},
+			"category": "环境",
+			"stats": {
+				"size": "1 x 1",
+				"customers": "顾客上限数 3",
+				"cost": "建造时间 10 · 费用 250 · 每次使用费用 1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip_model.txt 第 79 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-c51",
+			"names": {
+				"zh-Hans": "中庭",
+				"zh-Hant": "中庭",
+				"ja": "吹き抜け",
+				"en": "Atrium"
+			},
+			"category": "环境",
+			"stats": {
+				"size": "1 x 1",
+				"cost": "第一个 30,000 · 每多一个 +20,000 · 建造时间 10 · 费用 5,000"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip_model.txt 第 80 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-c52",
+			"names": {
+				"zh-Hans": "撤除",
+				"zh-Hant": "拆除"
+			},
+			"category": "环境",
+			"stats": {
+				"size": "1 x 1",
+				"cost": "每多一个 +20,000 · 建造时间 10 · 费用 5,000"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip_model.txt 第 81 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-c13",
+			"names": {
+				"zh-Hans": "楼梯",
+				"zh-Hant": "樓梯",
+				"ja": "階段",
+				"en": "Stairway"
+			},
+			"category": "环境",
+			"stats": {
+				"size": "2 x 2",
+				"fare": "票价点数 1",
+				"cost": "第一个 600,000 · 每多一个 +3,800,000 · 建造时间 500 · 费用 100 · 每次使用费用 10",
+				"limit": "可建造 4 · 每N级增加 2"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip_model.txt 第 82 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-c14",
+			"names": {
+				"zh-Hans": "楼梯（第14号）",
+				"zh-Hant": "樓梯（第14號）"
+			},
+			"category": "环境",
+			"stats": {
+				"size": "2 x 2",
+				"cost": "第一个 600,000 · 每多一个 +3,800,000 · 建造时间 500 · 费用 100 · 每次使用费用 10"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip_model.txt 第 83 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-c305",
+			"names": {
+				"zh-Hans": "自动扶梯",
+				"zh-Hant": "電動手扶梯",
+				"ja": "エスカレータ",
+				"en": "Escalator"
+			},
+			"category": "环境",
+			"stats": {
+				"size": "2 x 2",
+				"fare": "票价点数 3",
+				"cost": "第一个 3,750,000 · 每多一个 +22,700,000 · 建造时间 900 · 费用 500 · 每次使用费用 5",
+				"limit": "可建造 4 · 每N级增加 2"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip_model.txt 第 84 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-c306",
+			"names": {
+				"zh-Hans": "自动扶梯（第306号）",
+				"zh-Hant": "電動手扶梯（第306號）"
+			},
+			"category": "环境",
+			"stats": {
+				"size": "2 x 1",
+				"cost": "第一个 3,750,000 · 每多一个 +22,700,000 · 建造时间 900 · 费用 500 · 每次使用费用 5",
+				"limit": "可建造 4 · 每N级增加 1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip_model.txt 第 85 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-c124",
+			"names": {
+				"zh-Hans": "电梯",
+				"zh-Hant": "電梯",
+				"ja": "エレベータ",
+				"en": "Elevator"
+			},
+			"category": "环境",
+			"stats": {
+				"size": "2 x 2",
+				"fare": "票价点数 2",
+				"customers": "等候位置 1",
+				"cost": "第一个 8,400,000 · 每多一个 +50,600,000 · 建造时间 900 · 费用 2,000 · 每次使用费用 3",
+				"limit": "可建造 15 · 每N级增加 2"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip_model.txt 第 86 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-c158",
+			"names": {
+				"zh-Hans": "蓝色地毯",
+				"zh-Hant": "藍色地毯",
+				"ja": "青い絨毯",
+				"en": "Blue Carpet"
+			},
+			"category": "环境",
+			"stats": {
+				"size": "1 x 1",
+				"fare": "票价点数 1 → 10",
+				"cost": "第一个 300,000 · 每多一个 +50,000 · 建造时间 5 · 费用 10 · 每次使用费用 8"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip_model.txt 第 87 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-c157",
+			"names": {
+				"zh-Hans": "黄色地毯",
+				"zh-Hant": "黃色地毯",
+				"ja": "黄色絨毯",
+				"en": "Yellow Carpet"
+			},
+			"category": "环境",
+			"stats": {
+				"size": "1 x 1",
+				"fare": "票价点数 1 → 10",
+				"cost": "第一个 540,000 · 每多一个 +90,000 · 建造时间 5 · 费用 10 · 每次使用费用 6"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip_model.txt 第 88 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-c159",
+			"names": {
+				"zh-Hans": "绿色地毯",
+				"zh-Hant": "綠色地毯",
+				"ja": "緑色絨毯",
+				"en": "Green Carpet"
+			},
+			"category": "环境",
+			"stats": {
+				"size": "1 x 1",
+				"fare": "票价点数 1 → 10",
+				"cost": "第一个 1,080,000 · 每多一个 +180,000 · 建造时间 5 · 费用 10"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip_model.txt 第 89 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-c125",
+			"names": {
+				"zh-Hans": "橙色地毯",
+				"zh-Hant": "橙色地毯",
+				"ja": "オレンジ絨毯",
+				"en": "Orange Carpet"
+			},
+			"category": "环境",
+			"stats": {
+				"size": "1 x 1",
+				"fare": "票价点数 1 → 10",
+				"cost": "第一个 1,620,000 · 每多一个 +270,000 · 建造时间 5 · 费用 10 · 每次使用费用 4"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip_model.txt 第 90 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-c160",
+			"names": {
+				"zh-Hans": "黑色地毯",
+				"zh-Hant": "黑色地毯",
+				"ja": "黒い絨毯",
+				"en": "Black Carpet"
+			},
+			"category": "环境",
+			"stats": {
+				"size": "1 x 1",
+				"fare": "票价点数 1 → 10",
+				"cost": "第一个 2,250,000 · 每多一个 +370,000 · 建造时间 5 · 费用 10 · 每次使用费用 10"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip_model.txt 第 91 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-c119",
+			"names": {
+				"zh-Hans": "观叶植物",
+				"zh-Hant": "觀賞植物",
+				"ja": "観葉植物",
+				"en": "Decorative Plant"
+			},
+			"category": "环境",
+			"stats": {
+				"size": "1 x 1",
+				"fare": "票价点数 1 → 4",
+				"cost": "第一个 30,000 · 每多一个 +300,000 · 建造时间 120 · 费用 100 · 每次使用费用 30"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip_model.txt 第 94 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-c151",
+			"names": {
+				"zh-Hans": "盆栽",
+				"zh-Hant": "花盆",
+				"ja": "鉢植え",
+				"en": "Potted Plant"
+			},
+			"category": "环境",
+			"stats": {
+				"size": "1 x 1",
+				"fare": "票价点数 1 → 4",
+				"cost": "第一个 120,000 · 每多一个 +900,000 · 建造时间 180 · 费用 100 · 每次使用费用 40",
+				"limit": "可建造 3 · 每N级增加 3"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip_model.txt 第 95 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-c153",
+			"names": {
+				"zh-Hans": "花坛",
+				"zh-Hant": "花壇",
+				"ja": "花壇",
+				"en": "Flower Bed"
+			},
+			"category": "环境",
+			"stats": {
+				"size": "1 x 1",
+				"fare": "票价点数 1 → 4",
+				"cost": "第一个 210,000 · 每多一个 +1,400,000 · 建造时间 240 · 费用 250 · 每次使用费用 60",
+				"limit": "可建造 3 · 每N级增加 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip_model.txt 第 96 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-c121",
+			"names": {
+				"zh-Hans": "喷泉",
+				"zh-Hant": "噴水",
+				"ja": "噴水",
+				"en": "Fountain"
+			},
+			"category": "环境",
+			"stats": {
+				"size": "1 x 1",
+				"level": "99",
+				"values": "品质 33 → 327 · 库存 12 → 110 · 收费 130 → 143 · 装备数 5 → 9",
+				"fare": "票价点数 3 → 6",
+				"customers": "顾客上限数 1",
+				"cost": "第一个 390,000 · 每多一个 +2,500,000 · 建造时间 360 · 费用 400",
+				"limit": "可建造 3 · 每N级增加 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip_model.txt 第 114 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-c103",
+			"names": {
+				"zh-Hans": "木质长椅",
+				"zh-Hant": "木質長椅",
+				"ja": "木製ベンチ",
+				"en": "Wooden Bench"
+			},
+			"category": "设施",
+			"stats": {
+				"size": "1 x 1",
+				"level": "99",
+				"values": "品质 5 → 201 · 库存 24 → 122 · 收费 30 → 33 · 装备数 1 → 5",
+				"fare": "票价点数 1 → 4",
+				"customers": "顾客上限数 3",
+				"cost": "第一个 90,000 · 每多一个 +700,000 · 建造时间 160 · 费用 300"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip_model.txt 第 97 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-c102",
+			"names": {
+				"zh-Hans": "长椅",
+				"zh-Hant": "長椅",
+				"ja": "ベンチ",
+				"en": "Bench"
+			},
+			"category": "设施",
+			"stats": {
+				"size": "1 x 1",
+				"level": "99",
+				"values": "品质 28 → 322 · 库存 24 → 220 · 收费 60 → 66 · 装备数 3 → 7",
+				"fare": "票价点数 1 → 4",
+				"customers": "顾客上限数 3",
+				"cost": "第一个 360,000 · 每多一个 +2,300,000 · 建造时间 340 · 费用 300",
+				"limit": "可建造 3 · 每N级增加 4"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip_model.txt 第 98 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-c141",
+			"names": {
+				"zh-Hans": "高级长椅",
+				"zh-Hant": "高級長椅",
+				"ja": "高級ベンチ",
+				"en": "Luxurious Bench"
+			},
+			"category": "设施",
+			"stats": {
+				"size": "1 x 1",
+				"level": "99",
+				"values": "品质 57 → 253 · 库存 18 → 116 · 收费 100 → 110 · 装备数 5 → 9",
+				"fare": "票价点数 2 → 5",
+				"customers": "顾客上限数 3",
+				"cost": "第一个 300,000 · 每多一个 +2,000,000 · 建造时间 300 · 费用 300",
+				"limit": "可建造 3 · 每N级增加 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip_model.txt 第 99 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-c105",
+			"names": {
+				"zh-Hans": "电子指示牌",
+				"zh-Hant": "路線導航",
+				"ja": "行先案内",
+				"en": "Destination Guide"
+			},
+			"category": "设施",
+			"stats": {
+				"size": "1 x 1",
+				"level": "99",
+				"values": "品质 5 → 201 · 库存 24 → 122 · 收费 20 → 22 · 装备数 1 → 5",
+				"fare": "票价点数 1 → 4",
+				"customers": "顾客上限数 2",
+				"cost": "第一个 60,000 · 每多一个 +500,000 · 建造时间 140 · 费用 100 · 每次使用费用 30"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip_model.txt 第 100 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-c106",
+			"names": {
+				"zh-Hans": "时刻表",
+				"zh-Hant": "時刻表",
+				"ja": "時刻表",
+				"en": "Timetable Board"
+			},
+			"category": "设施",
+			"stats": {
+				"size": "1 x 1",
+				"level": "99",
+				"values": "品质 20 → 216 · 库存 24 → 122 · 收费 30 → 33 · 装备数 1 → 5",
+				"fare": "票价点数 1 → 4",
+				"customers": "顾客上限数 2",
+				"cost": "第一个 90,000 · 每多一个 +700,000 · 建造时间 160 · 费用 100 · 每次使用费用 40",
+				"limit": "可建造 3 · 每N级增加 2"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip_model.txt 第 101 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-c117",
+			"names": {
+				"zh-Hans": "车站示意图",
+				"zh-Hant": "指示板",
+				"ja": "案内板",
+				"en": "Information Board"
+			},
+			"category": "设施",
+			"stats": {
+				"size": "1 x 1",
+				"level": "99",
+				"values": "品质 31 → 227 · 库存 24 → 122 · 收费 50 → 55 · 装备数 2 → 6",
+				"fare": "票价点数 1 → 4",
+				"customers": "顾客上限数 2",
+				"cost": "第一个 150,000 · 每多一个 +1,100,000 · 建造时间 200 · 费用 100 · 每次使用费用 50",
+				"limit": "可建造 3 · 每N级增加 3"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip_model.txt 第 102 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-c142",
+			"names": {
+				"zh-Hans": "海报",
+				"zh-Hant": "海報",
+				"ja": "ポスター",
+				"en": "Poster Board"
+			},
+			"category": "设施",
+			"stats": {
+				"size": "1 x 1",
+				"level": "99",
+				"values": "品质 17 → 213 · 库存 22 → 120 · 收费 80 → 88 · 装备数 4 → 8",
+				"fare": "票价点数 2 → 5",
+				"customers": "顾客上限数 2",
+				"cost": "第一个 240,000 · 每多一个 +1,600,000 · 建造时间 260 · 费用 100 · 每次使用费用 60",
+				"limit": "可建造 3 · 每N级增加 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip_model.txt 第 103 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-c107",
+			"names": {
+				"zh-Hans": "垃圾箱",
+				"zh-Hant": "垃圾箱",
+				"ja": "ゴミ箱",
+				"en": "Trash Cans"
+			},
+			"category": "设施",
+			"stats": {
+				"size": "1 x 1",
+				"level": "99",
+				"values": "品质 15 → 211 · 库存 24 → 122 · 收费 20 → 22 · 装备数 1 → 5",
+				"fare": "票价点数 1 → 4",
+				"customers": "顾客上限数 3",
+				"cost": "第一个 60,000 · 每多一个 +500,000 · 建造时间 140 · 费用 150 · 每次使用费用 30",
+				"limit": "可建造 3 · 每N级增加 1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip_model.txt 第 104 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-c156",
+			"names": {
+				"zh-Hans": "饮水处",
+				"zh-Hant": "飲水處",
+				"ja": "水飲み場",
+				"en": "Drinking Fountain"
+			},
+			"category": "设施",
+			"stats": {
+				"size": "1 x 1",
+				"level": "99",
+				"values": "品质 21 → 217 · 库存 24 → 122 · 收费 40 → 44 · 装备数 2 → 6",
+				"fare": "票价点数 1 → 4",
+				"customers": "顾客上限数 1",
+				"cost": "第一个 120,000 · 每多一个 +900,000 · 建造时间 180 · 费用 200",
+				"limit": "可建造 3 · 每N级增加 3"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip_model.txt 第 105 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-c196",
+			"names": {
+				"zh-Hans": "扭蛋机",
+				"zh-Hant": "扭蛋機",
+				"ja": "カプセルトイ",
+				"en": "Gumball Machine"
+			},
+			"category": "设施",
+			"stats": {
+				"size": "1 x 1",
+				"level": "99",
+				"values": "品质 26 → 222 · 库存 24 → 122 · 收费 800 → 10,700 · 装备数 3 → 7",
+				"fare": "票价点数 1 → 4",
+				"customers": "顾客上限数 3",
+				"cost": "第一个 180,000 · 每多一个 +1,200,000 · 建造时间 220 · 费用 200 · 每次使用费用 50",
+				"limit": "可建造 3 · 每N级增加 4"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip_model.txt 第 106 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-c155",
+			"names": {
+				"zh-Hans": "公用电话",
+				"zh-Hant": "公共電話",
+				"ja": "公衆電話",
+				"en": "Payphone"
+			},
+			"category": "设施",
+			"stats": {
+				"size": "1 x 1",
+				"level": "99",
+				"values": "品质 7 → 203 · 库存 24 → 122 · 收费 400 → 10,300 · 装备数 1 → 5",
+				"fare": "票价点数 1 → 4",
+				"customers": "顾客上限数 2",
+				"cost": "第一个 60,000 · 每多一个 +500,000 · 建造时间 140 · 费用 150 · 每次使用费用 30"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip_model.txt 第 107 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-c112",
+			"names": {
+				"zh-Hans": "自动贩卖机",
+				"zh-Hant": "自動販賣機",
+				"ja": "自販機",
+				"en": "Vending Machine"
+			},
+			"category": "设施",
+			"stats": {
+				"size": "1 x 1",
+				"level": "99",
+				"values": "品质 9 → 205 · 库存 24 → 122 · 收费 700 → 10,600 · 装备数 2 → 6",
+				"fare": "票价点数 1 → 4",
+				"customers": "顾客上限数 1",
+				"cost": "第一个 150,000 · 每多一个 +1,100,000 · 建造时间 200 · 费用 155",
+				"limit": "可建造 3 · 每N级增加 3"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip_model.txt 第 108 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-c144",
+			"names": {
+				"zh-Hans": "储物柜",
+				"zh-Hant": "儲物櫃",
+				"ja": "ロッカー",
+				"en": "Locker Unit"
+			},
+			"category": "设施",
+			"stats": {
+				"size": "1 x 1",
+				"level": "99",
+				"values": "品质 21 → 217 · 库存 24 → 122 · 收费 900 → 10,800 · 装备数 3 → 7",
+				"fare": "票价点数 1 → 4",
+				"customers": "顾客上限数 2",
+				"cost": "第一个 210,000 · 每多一个 +1,400,000 · 建造时间 240 · 费用 150 · 每次使用费用 60",
+				"limit": "可建造 3 · 每N级增加 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip_model.txt 第 109 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-c139",
+			"names": {
+				"zh-Hans": "ATM"
+			},
+			"category": "设施",
+			"stats": {
+				"size": "1 x 1",
+				"level": "99",
+				"values": "品质 27 → 223 · 库存 16 → 114 · 收费 1,300 → 11,200 · 装备数 5 → 9",
+				"fare": "票价点数 2 → 5",
+				"customers": "顾客上限数 2",
+				"cost": "第一个 330,000 · 每多一个 +2,100,000 · 建造时间 320 · 费用 200 · 每次使用费用 80",
+				"limit": "可建造 3 · 每N级增加 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip_model.txt 第 110 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-c140",
+			"names": {
+				"zh-Hans": "Wi-fi热点",
+				"zh-Hant": "Wi-fi熱點",
+				"ja": "Wi-fiスポット",
+				"en": "Wi-Fi Hotspot"
+			},
+			"category": "设施",
+			"stats": {
+				"size": "1 x 1",
+				"level": "99",
+				"values": "品质 36 → 232 · 库存 24 → 122 · 收费 70 → 77 · 装备数 3 → 7",
+				"fare": "票价点数 1 → 4",
+				"customers": "顾客上限数 2",
+				"cost": "第一个 210,000 · 每多一个 +1,400,000 · 建造时间 240 · 费用 100 · 每次使用费用 60",
+				"limit": "可建造 3 · 每N级增加 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip_model.txt 第 111 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-c194",
+			"names": {
+				"zh-Hans": "纪念印章收集点",
+				"zh-Hant": "紀念印章收集點",
+				"ja": "スタンプラリー",
+				"en": "Leaflet Stand"
+			},
+			"category": "设施",
+			"stats": {
+				"size": "1 x 1",
+				"level": "99",
+				"values": "品质 58 → 352 · 库存 10 → 108 · 收费 1,700 → 11,600 · 装备数 5 → 9",
+				"fare": "票价点数 3 → 6",
+				"customers": "顾客上限数 1",
+				"cost": "第一个 450,000 · 每多一个 +2,900,000 · 建造时间 400 · 费用 200 · 每次使用费用 100",
+				"limit": "可建造 3 · 每N级增加 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip_model.txt 第 112 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-c138",
+			"names": {
+				"zh-Hans": "空调",
+				"zh-Hant": "冷氣",
+				"ja": "エアコン",
+				"en": "AC Unit"
+			},
+			"category": "设施",
+			"stats": {
+				"size": "1 x 1",
+				"level": "99",
+				"values": "品质 26 → 222 · 库存 24 → 122 · 收费 60 → 66 · 装备数 3 → 7",
+				"fare": "票价点数 1 → 4",
+				"customers": "顾客上限数 2",
+				"cost": "第一个 180,000 · 每多一个 +1,200,000 · 建造时间 220 · 费用 100",
+				"limit": "可建造 3 · 每N级增加 4"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip_model.txt 第 113 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-c126",
+			"names": {
+				"zh-Hans": "开罗君",
+				"zh-Hant": "Kairobot"
+			},
+			"category": "设施",
+			"stats": {
+				"size": "1 x 1",
+				"level": "99",
+				"values": "品质 141 → 631 · 库存 10 → 108 · 收费 2,700 → 16,065 · 装备数 5 → 9",
+				"fare": "票价点数 5 → 8",
+				"customers": "顾客上限数 1",
+				"cost": "第一个 750,000 · 每多一个 +4,700,000 · 建造时间 600 · 费用 250 · 每次使用费用 150",
+				"limit": "可建造 3 · 每N级增加 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip_model.txt 第 115 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-c154",
+			"names": {
+				"zh-Hans": "金铃铛",
+				"zh-Hant": "金鈴鐺",
+				"ja": "金の鈴",
+				"en": "Golden Bell"
+			},
+			"category": "设施",
+			"stats": {
+				"size": "1 x 1",
+				"level": "99",
+				"values": "品质 59 → 451 · 库存 10 → 108 · 收费 180 → 198 · 装备数 5 → 9",
+				"fare": "票价点数 4 → 7",
+				"customers": "顾客上限数 2",
+				"cost": "第一个 540,000 · 每多一个 +3,400,000 · 建造时间 460 · 费用 250",
+				"limit": "可建造 3 · 每N级增加 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip_model.txt 第 116 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-c143",
+			"names": {
+				"zh-Hans": "汇合区",
+				"zh-Hant": "匯合處",
+				"ja": "待合せ場",
+				"en": "Meeting Point"
+			},
+			"category": "设施",
+			"stats": {
+				"size": "1 x 1",
+				"level": "99",
+				"values": "品质 85 → 477 · 库存 10 → 108 · 收费 200 → 220 · 装备数 5 → 9",
+				"fare": "票价点数 5 → 8",
+				"customers": "顾客上限数 1",
+				"cost": "第一个 600,000 · 每多一个 +3,800,000 · 建造时间 500 · 费用 250",
+				"limit": "可建造 3 · 每N级增加 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip_model.txt 第 117 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-c127",
+			"names": {
+				"zh-Hans": "犬像汇合区",
+				"zh-Hant": "犬像匯合處",
+				"ja": "犬の待合せ場",
+				"en": "Deluxe Meeting Point"
+			},
+			"category": "设施",
+			"stats": {
+				"size": "1 x 1",
+				"level": "99",
+				"values": "品质 100 → 492 · 库存 10 → 108 · 收费 220 → 242 · 装备数 5 → 9",
+				"fare": "票价点数 5 → 8",
+				"customers": "顾客上限数 1",
+				"cost": "第一个 660,000 · 每多一个 +4,100,000 · 建造时间 540 · 费用 250",
+				"limit": "可建造 3 · 每N级增加 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip_model.txt 第 118 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-c114",
+			"names": {
+				"zh-Hans": "洗手间",
+				"zh-Hant": "洗手間",
+				"ja": "トイレ",
+				"en": "Restroom"
+			},
+			"category": "设施",
+			"stats": {
+				"size": "2 x 2",
+				"level": "99",
+				"values": "品质 10 → 304 · 库存 24 → 220 · 收费 50 → 55 · 装备数 2 → 6",
+				"fare": "票价点数 1 → 4",
+				"cost": "第一个 300,000 · 每多一个 +2,000,000 · 建造时间 300 · 费用 400",
+				"limit": "可建造 3 · 每N级增加 3"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip_model.txt 第 121 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-c120",
+			"names": {
+				"zh-Hans": "候车室",
+				"zh-Hant": "等候室",
+				"ja": "待合室",
+				"en": "Waiting Area"
+			},
+			"category": "设施",
+			"stats": {
+				"size": "2 x 2",
+				"level": "99",
+				"values": "品质 14 → 308 · 库存 24 → 220 · 收费 20 → 22 · 装备数 1 → 5",
+				"fare": "票价点数 1 → 4",
+				"customers": "顾客上限数 4",
+				"cost": "第一个 120,000 · 每多一个 +900,000 · 建造时间 180 · 费用 200",
+				"limit": "可建造 3 · 每N级增加 1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip_model.txt 第 122 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-c165",
+			"names": {
+				"zh-Hans": "服务台",
+				"zh-Hant": "服務台",
+				"ja": "案内所",
+				"en": "Information Kiosk"
+			},
+			"category": "设施",
+			"stats": {
+				"size": "2 x 2",
+				"level": "99",
+				"values": "品质 47 → 439 · 库存 10 → 108 · 收费 150 → 165 · 装备数 5 → 9",
+				"fare": "票价点数 3 → 6",
+				"customers": "顾客上限数 2 · 等候位置 2",
+				"cost": "第一个 900,000 · 每多一个 +5,600,000 · 建造时间 700 · 费用 200 · 每次使用费用 170",
+				"limit": "可建造 3 · 每N级增加 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip_model.txt 第 149 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-c195",
+			"names": {
+				"zh-Hans": "水缸",
+				"zh-Hant": "水箱",
+				"ja": "水槽",
+				"en": "Fish Tank"
+			},
+			"category": "设施",
+			"stats": {
+				"size": "2 x 2",
+				"level": "99",
+				"values": "品质 43 → 435 · 库存 10 → 108 · 收费 170 → 187 · 装备数 5 → 9",
+				"fare": "票价点数 4 → 7",
+				"customers": "顾客上限数 1",
+				"cost": "第一个 1,020,000 · 每多一个 +6,300,000 · 建造时间 780 · 费用 200",
+				"limit": "可建造 3 · 每N级增加 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip_model.txt 第 150 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-c122",
+			"names": {
+				"zh-Hans": "大型喷泉",
+				"zh-Hant": "大型噴水池",
+				"ja": "大きな噴水",
+				"en": "Large Fountain"
+			},
+			"category": "设施",
+			"stats": {
+				"size": "2 x 2",
+				"level": "99",
+				"values": "品质 50 → 540 · 库存 10 → 108 · 收费 200 → 220 · 装备数 5 → 9",
+				"fare": "票价点数 5 → 8",
+				"customers": "顾客上限数 1",
+				"cost": "第一个 1,200,000 · 每多一个 +7,400,000 · 建造时间 900 · 费用 400",
+				"limit": "可建造 3 · 每N级增加 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip_model.txt 第 151 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-c118",
+			"names": {
+				"zh-Hans": "站务员办公室",
+				"zh-Hant": "站務員休息室",
+				"ja": "駅員室",
+				"en": "Station Office"
+			},
+			"category": "设施",
+			"stats": {
+				"size": "2 x 2",
+				"fare": "票价点数 3 → 6",
+				"cost": "第一个 720,000 · 每多一个 +4,500,000 · 建造时间 580 · 费用 400 · 每次使用费用 140",
+				"limit": "可建造 3 · 每N级增加 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip_model.txt 第 154 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-c148",
+			"names": {
+				"zh-Hans": "失物招领处",
+				"zh-Hant": "失物招領處",
+				"ja": "忘れ物預り所",
+				"en": "Lost and Found"
+			},
+			"category": "设施",
+			"stats": {
+				"size": "2 x 2",
+				"level": "99",
+				"values": "品质 32 → 424 · 库存 10 → 108 · 收费 140 → 154 · 装备数 5 → 9",
+				"fare": "票价点数 3 → 6",
+				"cost": "第一个 840,000 · 每多一个 +5,200,000 · 建造时间 660 · 费用 400 · 每次使用费用 160",
+				"limit": "可建造 3 · 每N级增加 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip_model.txt 第 155 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-c184",
+			"names": {
+				"zh-Hans": "清洁间",
+				"zh-Hant": "清潔間",
+				"ja": "清掃室",
+				"en": "Cleaning Closet"
+			},
+			"category": "设施",
+			"stats": {
+				"size": "2 x 2",
+				"fare": "票价点数 2 → 5",
+				"cost": "第一个 480,000 · 每多一个 +3,000,000 · 建造时间 420 · 费用 400 · 每次使用费用 100",
+				"limit": "可建造 3 · 每N级增加 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip_model.txt 第 156 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-c152",
+			"names": {
+				"zh-Hans": "售票窗口",
+				"zh-Hant": "售票窗口",
+				"ja": "切符の窓口",
+				"en": "Ticket Window"
+			},
+			"category": "设施",
+			"stats": {
+				"size": "2 x 2",
+				"level": "99",
+				"values": "品质 57 → 645 · 库存 10 → 108 · 收费 2,700 → 16,065 · 装备数 5 → 9",
+				"fare": "票价点数 5 → 8",
+				"cost": "第一个 1,500,000 · 每多一个 +9,200,000 · 建造时间 900 · 费用 400 · 每次使用费用 220",
+				"limit": "可建造 3 · 每N级增加 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip_model.txt 第 157 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-c190",
+			"names": {
+				"zh-Hans": "仓库",
+				"zh-Hant": "倉庫"
+			},
+			"category": "设施",
+			"stats": {
+				"size": "2 x 2",
+				"fare": "票价点数 2 → 5",
+				"cost": "第一个 600,000 · 每多一个 +3,800,000 · 建造时间 500 · 费用 400 · 每次使用费用 120",
+				"limit": "可建造 3 · 每N级增加 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip_model.txt 第 158 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-c188",
+			"names": {
+				"zh-Hans": "通讯室",
+				"zh-Hant": "通訊室",
+				"ja": "通信室",
+				"en": "Control Room"
+			},
+			"category": "设施",
+			"stats": {
+				"size": "2 x 2",
+				"fare": "票价点数 3 → 6",
+				"cost": "第一个 900,000 · 每多一个 +5,600,000 · 建造时间 700 · 费用 400 · 每次使用费用 170",
+				"limit": "可建造 3 · 每N级增加 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip_model.txt 第 159 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-c177",
+			"names": {
+				"zh-Hans": "安保室",
+				"zh-Hant": "保全室",
+				"ja": "セキュリティルーム",
+				"en": "Security Office"
+			},
+			"category": "设施",
+			"stats": {
+				"size": "2 x 2",
+				"fare": "票价点数 5 → 8",
+				"cost": "第一个 1,200,000 · 每多一个 +7,400,000 · 建造时间 900 · 费用 400 · 每次使用费用 220",
+				"limit": "可建造 3 · 每N级增加 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip_model.txt 第 160 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-c182",
+			"names": {
+				"zh-Hans": "宽敞的站务员办公室",
+				"zh-Hant": "寬敞的站務員休息室",
+				"ja": "広い駅員室",
+				"en": "Deluxe Station Office"
+			},
+			"category": "设施",
+			"stats": {
+				"size": "4 x 4",
+				"fare": "票价点数 5 → 8",
+				"cost": "第一个 8,400,000 · 每多一个 +50,600,000 · 建造时间 900 · 费用 500 · 每次使用费用 220",
+				"limit": "可建造 3 · 每N级增加 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip_model.txt 第 177 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-c189",
+			"names": {
+				"zh-Hans": "发电间",
+				"zh-Hant": "發電站",
+				"ja": "発電所",
+				"en": "Power Station"
+			},
+			"category": "设施",
+			"stats": {
+				"size": "4 x 4",
+				"fare": "票价点数 3 → 6",
+				"cost": "第一个 4,500,000 · 每多一个 +27,200,000 · 建造时间 900 · 费用 500 · 每次使用费用 220",
+				"limit": "可建造 3 · 每N级增加 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip_model.txt 第 178 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-c185",
+			"names": {
+				"zh-Hans": "储物间",
+				"zh-Hant": "儲藏間",
+				"ja": "資材置き場",
+				"en": "Storage Yard"
+			},
+			"category": "设施",
+			"stats": {
+				"size": "4 x 4",
+				"fare": "票价点数 3 → 6",
+				"cost": "第一个 4,500,000 · 每多一个 +27,200,000 · 建造时间 900 · 费用 500 · 每次使用费用 220",
+				"limit": "可建造 3 · 每N级增加 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip_model.txt 第 179 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-c108",
+			"names": {
+				"zh-Hans": "小卖部",
+				"zh-Hant": "小賣部",
+				"ja": "売店",
+				"en": "Kiosk"
+			},
+			"category": "店铺",
+			"stats": {
+				"values": "品质 12 → 306 · 库存 24 → 220 · 收费 700 → 10,600 · 装备数 2 → 6 · 租金 7 → 105",
+				"fare": "票价点数 1 → 4",
+				"customers": "顾客上限数 1 · 等候位置 3",
+				"cost": "第一个 300,000 · 每多一个 +2,000,000 · 建造时间 300 · 费用 400 · 每次使用费用 70",
+				"limit": "可建造 3 · 每N级增加 3"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip_model.txt 第 119 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-c113",
+			"names": {
+				"zh-Hans": "果汁店",
+				"zh-Hant": "果汁店",
+				"ja": "ジュース屋",
+				"en": "Juice Stand"
+			},
+			"category": "店铺",
+			"stats": {
+				"values": "品质 14 → 308 · 库存 24 → 220 · 收费 800 → 10,700 · 装备数 3 → 7 · 租金 8 → 106",
+				"fare": "票价点数 1 → 4",
+				"customers": "顾客上限数 1 · 等候位置 3",
+				"cost": "第一个 360,000 · 每多一个 +2,300,000 · 建造时间 340 · 费用 400",
+				"limit": "可建造 3 · 每N级增加 4"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip_model.txt 第 120 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-c128",
+			"names": {
+				"zh-Hans": "特产店",
+				"zh-Hant": "特產店",
+				"ja": "みやげ屋",
+				"en": "Gift Shop"
+			},
+			"category": "店铺",
+			"stats": {
+				"values": "品质 18 → 312 · 库存 24 → 220 · 收费 800 → 10,700 · 装备数 3 → 7 · 租金 8 → 106",
+				"fare": "票价点数 1 → 4",
+				"cost": "第一个 360,000 · 每多一个 +2,300,000 · 建造时间 340 · 费用 400 · 每次使用费用 80",
+				"limit": "可建造 3 · 每N级增加 4"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip_model.txt 第 123 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-c129",
+			"names": {
+				"zh-Hans": "蛋糕店",
+				"zh-Hant": "蛋糕店"
+			},
+			"category": "店铺",
+			"stats": {
+				"values": "品质 25 → 319 · 库存 20 → 216 · 收费 1,000 → 10,900 · 装备数 4 → 8 · 租金 10 → 108",
+				"fare": "票价点数 2 → 5",
+				"customers": "顾客上限数 1 · 等候位置 3",
+				"cost": "第一个 480,000 · 每多一个 +3,000,000 · 建造时间 420 · 费用 400 · 每次使用费用 100",
+				"limit": "可建造 3 · 每N级增加 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip_model.txt 第 124 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-c130",
+			"names": {
+				"zh-Hans": "面包店",
+				"zh-Hant": "麵包店"
+			},
+			"category": "店铺",
+			"stats": {
+				"values": "品质 21 → 315 · 库存 18 → 116 · 收费 1,100 → 11,000 · 装备数 4 → 8 · 租金 11 → 109",
+				"fare": "票价点数 2 → 5",
+				"cost": "第一个 540,000 · 每多一个 +3,400,000 · 建造时间 460 · 费用 400 · 每次使用费用 110",
+				"limit": "可建造 3 · 每N级增加 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip_model.txt 第 125 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-c132",
+			"names": {
+				"zh-Hans": "精肉铺",
+				"zh-Hant": "精肉鋪",
+				"ja": "精肉屋",
+				"en": "Butcher"
+			},
+			"category": "店铺",
+			"stats": {
+				"values": "品质 20 → 314 · 库存 16 → 114 · 收费 1,200 → 11,100 · 装备数 5 → 9 · 租金 12 → 110",
+				"fare": "票价点数 2 → 5",
+				"customers": "顾客上限数 1 · 等候位置 3",
+				"cost": "第一个 600,000 · 每多一个 +3,800,000 · 建造时间 500 · 费用 400 · 每次使用费用 120",
+				"limit": "可建造 3 · 每N级增加 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip_model.txt 第 126 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-c133",
+			"names": {
+				"zh-Hans": "蔬菜店",
+				"zh-Hant": "蔬菜店"
+			},
+			"category": "店铺",
+			"stats": {
+				"values": "品质 14 → 308 · 库存 24 → 220 · 收费 800 → 10,700 · 装备数 3 → 7 · 租金 8 → 106",
+				"fare": "票价点数 1 → 4",
+				"customers": "顾客上限数 1 · 等候位置 3",
+				"cost": "第一个 360,000 · 每多一个 +2,300,000 · 建造时间 340 · 费用 400 · 每次使用费用 80",
+				"limit": "可建造 3 · 每N级增加 4"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip_model.txt 第 127 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-c149",
+			"names": {
+				"zh-Hans": "便当店",
+				"zh-Hant": "便當店"
+			},
+			"category": "店铺",
+			"stats": {
+				"values": "品质 19 → 313 · 库存 18 → 116 · 收费 1,100 → 11,000 · 装备数 4 → 8 · 租金 11 → 109",
+				"fare": "票价点数 2 → 5",
+				"customers": "顾客上限数 1 · 等候位置 3",
+				"cost": "第一个 540,000 · 每多一个 +3,400,000 · 建造时间 460 · 费用 400 · 每次使用费用 110",
+				"limit": "可建造 3 · 每N级增加 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip_model.txt 第 128 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-c150",
+			"names": {
+				"zh-Hans": "海鲜市场",
+				"zh-Hant": "海鮮市場",
+				"ja": "魚市場",
+				"en": "Fish Market"
+			},
+			"category": "店铺",
+			"stats": {
+				"values": "品质 29 → 421 · 库存 12 → 110 · 收费 1,400 → 11,300 · 装备数 5 → 9 · 租金 14 → 210",
+				"fare": "票价点数 3 → 6",
+				"customers": "顾客上限数 1 · 等候位置 3",
+				"cost": "第一个 720,000 · 每多一个 +4,500,000 · 建造时间 580 · 费用 400 · 每次使用费用 140",
+				"limit": "可建造 3 · 每N级增加 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip_model.txt 第 129 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-c161",
+			"names": {
+				"zh-Hans": "钥匙店",
+				"zh-Hant": "鑰匙店",
+				"ja": "カギ屋",
+				"en": "Key Cutting Kiosk"
+			},
+			"category": "店铺",
+			"stats": {
+				"values": "品质 21 → 315 · 库存 20 → 216 · 收费 1,000 → 10,900 · 装备数 4 → 8 · 租金 10 → 108",
+				"fare": "票价点数 2 → 5",
+				"customers": "顾客上限数 1 · 等候位置 3",
+				"cost": "第一个 480,000 · 每多一个 +3,000,000 · 建造时间 420 · 费用 400 · 每次使用费用 100",
+				"limit": "可建造 3 · 每N级增加 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip_model.txt 第 130 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-c167",
+			"names": {
+				"zh-Hans": "花店",
+				"zh-Hant": "花店"
+			},
+			"category": "店铺",
+			"stats": {
+				"values": "品质 27 → 419 · 库存 12 → 110 · 收费 1,400 → 11,300 · 装备数 5 → 9 · 租金 14 → 210",
+				"fare": "票价点数 3 → 6",
+				"cost": "第一个 720,000 · 每多一个 +4,500,000 · 建造时间 580 · 费用 400 · 每次使用费用 140",
+				"limit": "可建造 3 · 每N级增加 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip_model.txt 第 131 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-c168",
+			"names": {
+				"zh-Hans": "杂货店",
+				"zh-Hant": "雜貨店"
+			},
+			"category": "店铺",
+			"stats": {
+				"values": "品质 30 → 422 · 库存 10 → 108 · 收费 1,700 → 11,600 · 装备数 5 → 9 · 租金 17 → 213",
+				"fare": "票价点数 3 → 6",
+				"cost": "第一个 900,000 · 每多一个 +5,600,000 · 建造时间 700 · 费用 400 · 每次使用费用 170",
+				"limit": "可建造 3 · 每N级增加 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip_model.txt 第 132 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-c171",
+			"names": {
+				"zh-Hans": "熟食店",
+				"zh-Hant": "熟食店"
+			},
+			"category": "店铺",
+			"stats": {
+				"values": "品质 34 → 524 · 库存 10 → 108 · 收费 2,000 → 11,900 · 装备数 5 → 9 · 租金 20 → 314",
+				"fare": "票价点数 4 → 7",
+				"customers": "顾客上限数 1 · 等候位置 3",
+				"cost": "第一个 1,080,000 · 每多一个 +6,600,000 · 建造时间 820 · 费用 400 · 每次使用费用 200",
+				"limit": "可建造 3 · 每N级增加 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip_model.txt 第 133 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-c173",
+			"names": {
+				"zh-Hans": "立餐荞麦面店",
+				"zh-Hant": "立食蕎麥麵店",
+				"ja": "立食いそば",
+				"en": "Taco Stand"
+			},
+			"category": "店铺",
+			"stats": {
+				"values": "品质 25 → 319 · 库存 20 → 216 · 收费 1,000 → 10,900 · 装备数 4 → 8 · 租金 10 → 108",
+				"fare": "票价点数 2 → 5",
+				"customers": "顾客上限数 4 · 等候位置 2",
+				"cost": "第一个 480,000 · 每多一个 +3,000,000 · 建造时间 420 · 费用 400",
+				"limit": "可建造 3 · 每N级增加 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip_model.txt 第 134 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-c191",
+			"names": {
+				"zh-Hans": "咖喱店",
+				"zh-Hant": "咖哩店",
+				"ja": "カレー屋",
+				"en": "Pizza Parlor"
+			},
+			"category": "店铺",
+			"stats": {
+				"values": "品质 31 → 423 · 库存 12 → 110 · 收费 1,400 → 11,300 · 装备数 5 → 9 · 租金 14 → 210",
+				"fare": "票价点数 3 → 6",
+				"cost": "第一个 720,000 · 每多一个 +4,500,000 · 建造时间 580 · 费用 400",
+				"limit": "可建造 3 · 每N级增加 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip_model.txt 第 135 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-c192",
+			"names": {
+				"zh-Hans": "迷你咖啡店",
+				"zh-Hant": "迷你咖啡店",
+				"ja": "ミニカフェ",
+				"en": "Café"
+			},
+			"category": "店铺",
+			"stats": {
+				"values": "品质 34 → 426 · 库存 10 → 108 · 收费 1,600 → 11,500 · 装备数 5 → 9 · 租金 16 → 212",
+				"fare": "票价点数 3 → 6",
+				"cost": "第一个 840,000 · 每多一个 +5,200,000 · 建造时间 660 · 费用 400",
+				"limit": "可建造 3 · 每N级增加 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip_model.txt 第 136 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-c193",
+			"names": {
+				"zh-Hans": "拉面店",
+				"zh-Hant": "拉麵店"
+			},
+			"category": "店铺",
+			"stats": {
+				"values": "品质 38 → 430 · 库存 10 → 108 · 收费 1,700 → 11,600 · 装备数 5 → 9 · 租金 17 → 213",
+				"fare": "票价点数 3 → 6",
+				"cost": "第一个 900,000 · 每多一个 +5,600,000 · 建造时间 700 · 费用 400",
+				"limit": "可建造 3 · 每N级增加 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip_model.txt 第 137 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-c162",
+			"names": {
+				"zh-Hans": "立餐寿司店",
+				"zh-Hant": "立食壽司店",
+				"ja": "立食い寿司",
+				"en": "Sushi-Go-Round"
+			},
+			"category": "店铺",
+			"stats": {
+				"values": "品质 44 → 534 · 库存 10 → 108 · 收费 2,000 → 11,900 · 装备数 5 → 9 · 租金 20 → 314",
+				"fare": "票价点数 4 → 7",
+				"customers": "顾客上限数 1 · 等候位置 3",
+				"cost": "第一个 1,080,000 · 每多一个 +6,600,000 · 建造时间 820 · 费用 400",
+				"limit": "可建造 3 · 每N级增加 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip_model.txt 第 138 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-c134",
+			"names": {
+				"zh-Hans": "服装店",
+				"zh-Hant": "服裝店",
+				"ja": "服屋",
+				"en": "Clothes Store"
+			},
+			"category": "店铺",
+			"stats": {
+				"values": "品质 38 → 430 · 库存 10 → 108 · 收费 1,700 → 11,600 · 装备数 5 → 9 · 租金 17 → 213",
+				"fare": "票价点数 3 → 6",
+				"cost": "第一个 900,000 · 每多一个 +5,600,000 · 建造时间 700 · 费用 400 · 每次使用费用 170",
+				"limit": "可建造 3 · 每N级增加 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip_model.txt 第 139 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-c169",
+			"names": {
+				"zh-Hans": "鞋店",
+				"zh-Hant": "鞋店",
+				"ja": "靴屋",
+				"en": "Shoe Store"
+			},
+			"category": "店铺",
+			"stats": {
+				"values": "品质 29 → 421 · 库存 10 → 108 · 收费 1,800 → 11,700 · 装备数 5 → 9 · 租金 18 → 312",
+				"fare": "票价点数 4 → 7",
+				"cost": "第一个 960,000 · 每多一个 +5,900,000 · 建造时间 740 · 费用 400 · 每次使用费用 180",
+				"limit": "可建造 3 · 每N级增加 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip_model.txt 第 140 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-c170",
+			"names": {
+				"zh-Hans": "理发店",
+				"zh-Hant": "理髮店",
+				"ja": "理髪店",
+				"en": "Hair Salon"
+			},
+			"category": "店铺",
+			"stats": {
+				"values": "品质 28 → 420 · 库存 10 → 108 · 收费 1,900 → 11,800 · 装备数 5 → 9 · 租金 19 → 313",
+				"fare": "票价点数 4 → 7",
+				"cost": "第一个 1,020,000 · 每多一个 +6,300,000 · 建造时间 780 · 费用 400 · 每次使用费用 190",
+				"limit": "可建造 3 · 每N级增加 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip_model.txt 第 141 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-c163",
+			"names": {
+				"zh-Hans": "游戏中心",
+				"zh-Hant": "遊戲中心",
+				"ja": "ゲーセン",
+				"en": "Video Game Arcade"
+			},
+			"category": "店铺",
+			"stats": {
+				"values": "品质 34 → 524 · 库存 10 → 108 · 收费 2,100 → 12,495 · 装备数 5 → 9 · 租金 21 → 315",
+				"fare": "票价点数 4 → 7",
+				"cost": "第一个 1,140,000 · 每多一个 +7,000,000 · 建造时间 860 · 费用 400 · 每次使用费用 210",
+				"limit": "可建造 3 · 每N级增加 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip_model.txt 第 142 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-c131",
+			"names": {
+				"zh-Hans": "迷你便利店",
+				"zh-Hant": "迷你便利商店",
+				"ja": "ミニコンビニ",
+				"en": "Convenience Store"
+			},
+			"category": "店铺",
+			"stats": {
+				"values": "品质 42 → 434 · 库存 10 → 108 · 收费 1,700 → 11,600 · 装备数 5 → 9 · 租金 17 → 213",
+				"fare": "票价点数 3 → 6",
+				"cost": "第一个 900,000 · 每多一个 +5,600,000 · 建造时间 700 · 费用 400 · 每次使用费用 170",
+				"limit": "可建造 3 · 每N级增加 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip_model.txt 第 143 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-c164",
+			"names": {
+				"zh-Hans": "旅行社",
+				"zh-Hant": "旅遊代理店",
+				"ja": "旅行代理店",
+				"en": "Travel Agency"
+			},
+			"category": "店铺",
+			"stats": {
+				"values": "品质 40 → 530 · 库存 10 → 108 · 收费 2,200 → 13,090 · 装备数 5 → 9 · 租金 22 → 316",
+				"fare": "票价点数 5 → 8",
+				"cost": "第一个 1,200,000 · 每多一个 +7,400,000 · 建造时间 900 · 费用 400 · 每次使用费用 220",
+				"limit": "可建造 3 · 每N级增加 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip_model.txt 第 144 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-c136",
+			"names": {
+				"zh-Hans": "彩票店",
+				"zh-Hant": "彩券店"
+			},
+			"category": "店铺",
+			"stats": {
+				"values": "品质 31 → 521 · 库存 10 → 108 · 收费 2,400 → 14,280 · 装备数 5 → 9 · 租金 24 → 416",
+				"fare": "票价点数 5 → 8",
+				"customers": "顾客上限数 2 · 等候位置 2",
+				"cost": "第一个 1,320,000 · 每多一个 +8,100,000 · 建造时间 900 · 费用 400 · 每次使用费用 220",
+				"limit": "可建造 3 · 每N级增加 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip_model.txt 第 145 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-c137",
+			"names": {
+				"zh-Hans": "珠宝店",
+				"zh-Hant": "珠寶店",
+				"ja": "宝飾店",
+				"en": "Jewelry Store"
+			},
+			"category": "店铺",
+			"stats": {
+				"values": "品质 52 → 640 · 库存 10 → 108 · 收费 2,600 → 15,470 · 装备数 5 → 9 · 租金 26 → 418",
+				"fare": "票价点数 5 → 8",
+				"customers": "顾客上限数 4 · 等候位置 2",
+				"cost": "第一个 1,440,000 · 每多一个 +8,800,000 · 建造时间 900 · 费用 400 · 每次使用费用 220",
+				"limit": "可建造 3 · 每N级增加 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip_model.txt 第 146 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-c135",
+			"names": {
+				"zh-Hans": "物产展",
+				"zh-Hant": "土產展",
+				"ja": "物産展",
+				"en": "Food Stand"
+			},
+			"category": "店铺",
+			"stats": {
+				"values": "品质 47 → 537 · 库存 10 → 108 · 收费 2,300 → 13,685 · 装备数 5 → 9 · 租金 23 → 415",
+				"fare": "票价点数 5 → 8",
+				"customers": "顾客上限数 4 · 等候位置 2",
+				"cost": "第一个 1,260,000 · 每多一个 +7,700,000 · 建造时间 900 · 费用 400 · 每次使用费用 220",
+				"limit": "可建造 3 · 每N级增加 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip_model.txt 第 147 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-c166",
+			"names": {
+				"zh-Hans": "银行",
+				"zh-Hant": "銀行"
+			},
+			"category": "店铺",
+			"stats": {
+				"values": "品质 42 → 630 · 库存 10 → 108 · 收费 2,700 → 16,065 · 装备数 5 → 9 · 租金 27 → 419",
+				"fare": "票价点数 5 → 8",
+				"cost": "第一个 1,500,000 · 每多一个 +9,200,000 · 建造时间 900 · 费用 400 · 每次使用费用 220",
+				"limit": "可建造 3 · 每N级增加 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip_model.txt 第 148 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-c115",
+			"names": {
+				"zh-Hans": "商务宾馆",
+				"zh-Hant": "商務旅館",
+				"ja": "ビジネスホテル",
+				"en": "Business Hotel"
+			},
+			"category": "店铺",
+			"stats": {
+				"values": "品质 33 → 621 · 库存 10 → 108 · 收费 12,800 → 42,800 · 装备数 5 → 9 · 租金 28 → 420",
+				"fare": "票价点数 5 → 8",
+				"cost": "第一个 1,560,000 · 每多一个 +9,500,000 · 建造时间 900 · 费用 400",
+				"limit": "可建造 3 · 每N级增加 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip_model.txt 第 152 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-c174",
+			"names": {
+				"zh-Hans": "贵宾室",
+				"zh-Hant": "貴賓室",
+				"ja": "VIPルーム",
+				"en": "VIP Lounge"
+			},
+			"category": "店铺",
+			"stats": {
+				"values": "品质 38 → 626 · 库存 10 → 108 · 收费 2,900 → 17,255 · 装备数 5 → 9 · 租金 29 → 519",
+				"fare": "票价点数 5 → 8",
+				"cost": "第一个 1,620,000 · 每多一个 +9,900,000 · 建造时间 900 · 费用 400 · 每次使用费用 220",
+				"limit": "可建造 3 · 每N级增加 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip_model.txt 第 153 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-c101",
+			"names": {
+				"zh-Hans": "快餐店",
+				"zh-Hant": "快餐店"
+			},
+			"category": "特别",
+			"stats": {
+				"values": "品质 45 → 1,123 · 库存 10 → 402 · 收费 1,200 → 11,100 · 装备数 5 → 9 · 租金 12 → 110",
+				"fare": "票价点数 2 → 5",
+				"cost": "第一个 3,000,000 · 每多一个 +18,200,000 · 建造时间 900 · 费用 500"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip_model.txt 第 161 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-c123",
+			"names": {
+				"zh-Hans": "书店",
+				"zh-Hant": "書店",
+				"ja": "本屋",
+				"en": "Book Store"
+			},
+			"category": "特别",
+			"stats": {
+				"values": "品质 50 → 1,226 · 库存 10 → 402 · 收费 1,400 → 11,300 · 装备数 5 → 9 · 租金 14 → 210",
+				"fare": "票价点数 3 → 6",
+				"cost": "第一个 3,600,000 · 每多一个 +21,800,000 · 建造时间 900 · 费用 500 · 每次使用费用 220"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip_model.txt 第 162 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-c116",
+			"names": {
+				"zh-Hans": "餐厅",
+				"zh-Hant": "餐廳",
+				"ja": "レストラン",
+				"en": "Restaurant"
+			},
+			"category": "特别",
+			"stats": {
+				"values": "品质 65 → 1,241 · 库存 10 → 402 · 收费 1,600 → 11,500 · 装备数 5 → 9 · 租金 16 → 212",
+				"fare": "票价点数 3 → 6",
+				"cost": "第一个 4,200,000 · 每多一个 +25,400,000 · 建造时间 900 · 费用 500"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip_model.txt 第 163 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-c198",
+			"names": {
+				"zh-Hans": "美食广场",
+				"zh-Hant": "美食廣場",
+				"ja": "フードコート",
+				"en": "Food Court"
+			},
+			"category": "特别",
+			"stats": {
+				"values": "品质 70 → 1,246 · 库存 10 → 402 · 收费 1,800 → 11,700 · 装备数 5 → 9 · 租金 18 → 312",
+				"fare": "票价点数 4 → 7",
+				"cost": "第一个 4,800,000 · 每多一个 +29,000,000 · 建造时间 900 · 费用 500"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip_model.txt 第 164 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-c178",
+			"names": {
+				"zh-Hans": "超级市场",
+				"zh-Hant": "超級市場",
+				"ja": "スーパーマーケット",
+				"en": "Supermarket"
+			},
+			"category": "特别",
+			"stats": {
+				"values": "品质 77 → 1,253 · 库存 10 → 402 · 收费 1,700 → 11,600 · 装备数 5 → 9 · 租金 17 → 311",
+				"fare": "票价点数 3 → 6",
+				"cost": "第一个 4,500,000 · 每多一个 +27,200,000 · 建造时间 900 · 费用 500 · 每次使用费用 220"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip_model.txt 第 165 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-c186",
+			"names": {
+				"zh-Hans": "补习班",
+				"zh-Hant": "補習班",
+				"ja": "学習塾",
+				"en": "Language School"
+			},
+			"category": "特别",
+			"stats": {
+				"values": "品质 65 → 1,339 · 库存 10 → 402 · 收费 2,200 → 13,090 · 装备数 5 → 9 · 租金 22 → 414",
+				"fare": "票价点数 5 → 8",
+				"cost": "第一个 6,000,000 · 每多一个 +36,200,000 · 建造时间 900 · 费用 500 · 每次使用费用 220"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip_model.txt 第 166 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-c187",
+			"names": {
+				"zh-Hans": "托儿所",
+				"zh-Hant": "托兒所小孩",
+				"ja": "託児所",
+				"en": "Creche"
+			},
+			"category": "特别",
+			"stats": {
+				"values": "品质 75 → 1,349 · 库存 10 → 402 · 收费 2,400 → 14,280 · 装备数 5 → 9 · 租金 24 → 416",
+				"fare": "票价点数 5 → 8",
+				"cost": "第一个 6,600,000 · 每多一个 +39,800,000 · 建造时间 900 · 费用 500 · 每次使用费用 220"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip_model.txt 第 167 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-c176",
+			"names": {
+				"zh-Hans": "体育馆",
+				"zh-Hant": "健身房",
+				"ja": "ジム",
+				"en": "Gym"
+			},
+			"category": "特别",
+			"stats": {
+				"values": "品质 67 → 1,341 · 库存 10 → 402 · 收费 2,500 → 14,875 · 装备数 5 → 9 · 租金 25 → 417",
+				"fare": "票价点数 5 → 8",
+				"cost": "第一个 6,900,000 · 每多一个 +41,600,000 · 建造时间 900 · 费用 500 · 每次使用费用 220"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip_model.txt 第 168 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-c175",
+			"names": {
+				"zh-Hans": "透视墙",
+				"zh-Hant": "立體模型",
+				"ja": "ジオラマ",
+				"en": "Diorama"
+			},
+			"category": "特别",
+			"stats": {
+				"values": "品质 77 → 1,253 · 库存 10 → 402 · 收费 150 → 165 · 装备数 5 → 9",
+				"fare": "票价点数 3 → 6",
+				"customers": "顾客上限数 10 · 等候位置 5",
+				"cost": "第一个 4,500,000 · 每多一个 +27,200,000 · 建造时间 900 · 费用 500 · 每次使用费用 220"
+			},
+			"otherNames": [
+				{
+					"name": "立体模型",
+					"note": "原译名"
+				}
+			],
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip_model.txt 第 169 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-c172",
+			"names": {
+				"zh-Hans": "活动广场",
+				"zh-Hant": "活動廣場",
+				"ja": "イベント広場",
+				"en": "Events Plaza"
+			},
+			"category": "特别",
+			"stats": {
+				"values": "品质 95 → 1,369 · 库存 10 → 402 · 收费 180 → 198 · 装备数 5 → 9 · 租金 20 → 314",
+				"fare": "票价点数 4 → 7",
+				"customers": "顾客上限数 16 · 等候位置 8",
+				"cost": "第一个 5,400,000 · 每多一个 +32,600,000 · 建造时间 900 · 费用 500 · 每次使用费用 220"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip_model.txt 第 170 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-c180",
+			"names": {
+				"zh-Hans": "电影院",
+				"zh-Hant": "電影院",
+				"ja": "映画館",
+				"en": "Cinema"
+			},
+			"category": "特别",
+			"stats": {
+				"values": "品质 105 → 1,379 · 库存 10 → 402 · 收费 2,200 → 13,090 · 装备数 5 → 9 · 租金 22 → 414",
+				"fare": "票价点数 5 → 8",
+				"cost": "第一个 6,000,000 · 每多一个 +36,200,000 · 建造时间 900 · 费用 500 · 每次使用费用 220"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip_model.txt 第 171 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-c181",
+			"names": {
+				"zh-Hans": "温泉",
+				"zh-Hant": "溫泉",
+				"ja": "温泉",
+				"en": "Hot Spring"
+			},
+			"category": "特别",
+			"stats": {
+				"values": "品质 105 → 1,477 · 库存 10 → 402 · 收费 2,800 → 16,660 · 装备数 5 → 9 · 租金 28 → 420",
+				"fare": "票价点数 5 → 8",
+				"cost": "第一个 7,800,000 · 每多一个 +47,000,000 · 建造时间 900 · 费用 500"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip_model.txt 第 172 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-c183",
+			"names": {
+				"zh-Hans": "水族馆",
+				"zh-Hant": "水族館"
+			},
+			"category": "特别",
+			"stats": {
+				"values": "品质 140 → 1,610 · 库存 10 → 402 · 收费 3,200 → 19,040 · 装备数 5 → 9 · 租金 32 → 522",
+				"fare": "票价点数 5 → 8",
+				"cost": "第一个 9,000,000 · 每多一个 +54,200,000 · 建造时间 900 · 费用 500 · 每次使用费用 220"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip_model.txt 第 173 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-c199",
+			"names": {
+				"zh-Hans": "电器城",
+				"zh-Hant": "家電量販店"
+			},
+			"category": "特别",
+			"stats": {
+				"values": "品质 150 → 1,620 · 库存 10 → 402 · 收费 3,400 → 20,230 · 装备数 5 → 9 · 租金 34 → 524",
+				"fare": "票价点数 5 → 8",
+				"cost": "第一个 9,600,000 · 每多一个 +57,800,000 · 建造时间 900 · 费用 500 · 每次使用费用 220"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip_model.txt 第 174 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-c179",
+			"names": {
+				"zh-Hans": "迷你游乐园",
+				"zh-Hant": "迷你遊樂園",
+				"ja": "ミニ遊園地",
+				"en": "Mini Amusement Park"
+			},
+			"category": "特别",
+			"stats": {
+				"values": "品质 195 → 1,763 · 库存 10 → 402 · 收费 4,200 → 24,200 · 装备数 5 → 9 · 租金 42 → 532",
+				"fare": "票价点数 5 → 8",
+				"cost": "第一个 12,000,000 · 每多一个 +72,200,000 · 建造时间 900 · 费用 500 · 每次使用费用 220"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip_model.txt 第 175 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-c197",
+			"names": {
+				"zh-Hans": "套房",
+				"zh-Hant": "套房",
+				"ja": "スイートルーム",
+				"en": "Luxury Suite"
+			},
+			"category": "特别",
+			"stats": {
+				"values": "品质 125 → 1,693 · 库存 10 → 402 · 收费 24,000 → 64,000 · 装备数 5 → 9 · 租金 40 → 530",
+				"fare": "票价点数 5 → 8",
+				"cost": "第一个 11,400,000 · 每多一个 +68,600,000 · 建造时间 900 · 费用 500 · 每次使用费用 220"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chip_model.txt 第 176 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		}
+	]
+}

@@ -1,0 +1,1027 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "final-frontier-story",
+	"type": "research",
+	"label": "设施与经营研究",
+	"columns": {
+		"show": {
+			"label": "出现条件"
+		},
+		"start": {
+			"label": "开始条件"
+		},
+		"resource": {
+			"label": "支付资源"
+		},
+		"cost": {
+			"label": "费用（首次 → 末次）"
+		},
+		"result": {
+			"label": "研究结果"
+		},
+		"hours": {
+			"label": "耗时（小时）"
+		},
+		"times": {
+			"label": "次数"
+		},
+		"stock": {
+			"label": "半年补货（估算）"
+		}
+	},
+	"items": [
+		{
+			"id": "research-r0",
+			"names": {
+				"zh-Hans": "天文望远镜",
+				"zh-Hant": "天文望遠鏡",
+				"ja": "天体望遠鏡"
+			},
+			"category": "设施",
+			"stats": {
+				"show": "从一开始就可使用",
+				"resource": "研究点数",
+				"cost": 3,
+				"result": "获得设施： 天文望远镜",
+				"hours": 3,
+				"times": 1
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/kenkyuu.txt 第 2 行（编号 0）",
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 chips.txt 第 65 行（编号 70）"
+		},
+		{
+			"id": "research-r2",
+			"names": {
+				"zh-Hans": "咖啡摊",
+				"zh-Hant": "咖啡小站",
+				"ja": "コーヒースタンド"
+			},
+			"category": "设施",
+			"stats": {
+				"show": "从一开始就可使用",
+				"resource": "研究点数",
+				"cost": 7,
+				"result": "获得设施： 咖啡摊",
+				"hours": 3,
+				"times": 1
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/kenkyuu.txt 第 3 行（编号 2）",
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 chips.txt 第 47 行（编号 120）"
+		},
+		{
+			"id": "research-r21",
+			"names": {
+				"zh-Hans": "牧场",
+				"zh-Hant": "牧場",
+				"ja": "牧場"
+			},
+			"category": "设施",
+			"stats": {
+				"show": "从一开始就可使用",
+				"resource": "氧气",
+				"cost": 5,
+				"result": "获得设施： 牧场",
+				"hours": 3,
+				"times": 1
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/kenkyuu.txt 第 4 行（编号 21）",
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 chips.txt 第 48 行（编号 76）"
+		},
+		{
+			"id": "research-r50",
+			"names": {
+				"zh-Hans": "行星基地（1）",
+				"ja": "惑星基地(1)"
+			},
+			"category": "设施",
+			"stats": {
+				"show": "行星生物分数达到 100 以上",
+				"start": "行星生物分数达到 200 以上",
+				"resource": "研究点数",
+				"cost": 50,
+				"result": "获得设施： 行星基地",
+				"hours": 3,
+				"times": 1
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/kenkyuu.txt 第 5 行（编号 50）",
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 chips.txt 第 12 行（编号 40）"
+		},
+		{
+			"id": "research-r51",
+			"names": {
+				"zh-Hans": "行星基地（2）",
+				"ja": "惑星基地(2)"
+			},
+			"category": "设施",
+			"stats": {
+				"show": "已完成研究： 行星基地（1）",
+				"start": "行星生物分数达到 400 以上",
+				"resource": "研究点数",
+				"cost": 100,
+				"result": "获得设施： 行星基地",
+				"hours": 3,
+				"times": 1
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/kenkyuu.txt 第 6 行（编号 51）",
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 kenkyuu.txt 第 5 行（编号 50）、chips.txt 第 12 行（编号 40）"
+		},
+		{
+			"id": "research-r52",
+			"names": {
+				"zh-Hans": "行星基地（3）",
+				"ja": "惑星基地(3)"
+			},
+			"category": "设施",
+			"stats": {
+				"show": "已完成研究： 行星基地（2）",
+				"start": "行星生物分数达到 600 以上",
+				"resource": "研究点数",
+				"cost": 150,
+				"result": "获得设施： 行星基地",
+				"hours": 3,
+				"times": 1
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/kenkyuu.txt 第 7 行（编号 52）",
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 kenkyuu.txt 第 6 行（编号 51）、chips.txt 第 12 行（编号 40）"
+		},
+		{
+			"id": "research-r54",
+			"names": {
+				"zh-Hans": "行星基地（4）",
+				"ja": "惑星基地(4)"
+			},
+			"category": "设施",
+			"stats": {
+				"show": "已完成研究： 行星基地（3）",
+				"start": "行星生物分数达到 800 以上",
+				"resource": "研究点数",
+				"cost": 200,
+				"result": "获得设施： 行星基地",
+				"hours": 3,
+				"times": 1
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/kenkyuu.txt 第 8 行（编号 54）",
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 kenkyuu.txt 第 7 行（编号 52）、chips.txt 第 12 行（编号 40）"
+		},
+		{
+			"id": "research-r81",
+			"names": {
+				"zh-Hans": "行星基地（5）",
+				"ja": "惑星基地(5)"
+			},
+			"category": "设施",
+			"stats": {
+				"show": "已完成研究： 行星基地（4）",
+				"start": "行星生物分数达到 1,100 以上",
+				"resource": "研究点数",
+				"cost": 400,
+				"result": "获得设施： 行星基地",
+				"hours": 3,
+				"times": 1
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/kenkyuu.txt 第 9 行（编号 81）",
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 kenkyuu.txt 第 8 行（编号 54）、chips.txt 第 12 行（编号 40）"
+		},
+		{
+			"id": "research-r55",
+			"names": {
+				"zh-Hans": "观众席",
+				"zh-Hant": "觀眾席",
+				"ja": "観覧席"
+			},
+			"category": "设施",
+			"stats": {
+				"show": "剧情活动 62 已发生",
+				"start": "行星科学分数达到 60 以上",
+				"resource": "电力",
+				"cost": 15,
+				"result": "获得设施： 观众席",
+				"hours": 3,
+				"times": 1
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/kenkyuu.txt 第 10 行（编号 55）",
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 events.txt 第 86 行（编号 62）、chips.txt 第 233 行（编号 117）"
+		},
+		{
+			"id": "research-r56",
+			"names": {
+				"zh-Hans": "聚光灯",
+				"zh-Hant": "聚光燈",
+				"ja": "スポットライト"
+			},
+			"category": "设施",
+			"stats": {
+				"show": "已完成研究： 观众席",
+				"resource": "矿石",
+				"cost": 15,
+				"result": "获得设施： 聚光灯",
+				"hours": 3,
+				"times": 1
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/kenkyuu.txt 第 11 行（编号 56）",
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 kenkyuu.txt 第 10 行（编号 55）、chips.txt 第 234 行（编号 118）"
+		},
+		{
+			"id": "research-r4",
+			"names": {
+				"zh-Hans": "便利店",
+				"zh-Hant": "超商",
+				"ja": "コンビニ"
+			},
+			"category": "设施",
+			"stats": {
+				"show": "从一开始就可使用",
+				"resource": "生物质",
+				"cost": 3,
+				"result": "获得设施： 便利店",
+				"hours": 3,
+				"times": 1
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/kenkyuu.txt 第 12 行（编号 4）",
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 chips.txt 第 46 行（编号 38）"
+		},
+		{
+			"id": "research-r5",
+			"names": {
+				"zh-Hans": "绿雕",
+				"zh-Hant": "綠雕",
+				"ja": "トピアリー"
+			},
+			"category": "设施",
+			"stats": {
+				"show": "从一开始就可使用",
+				"resource": "氧气",
+				"cost": 3,
+				"result": "获得设施： 绿雕",
+				"hours": 3,
+				"times": 1
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/kenkyuu.txt 第 14 行（编号 5）",
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 chips.txt 第 67 行（编号 26）"
+		},
+		{
+			"id": "research-r19",
+			"names": {
+				"zh-Hans": "公园",
+				"zh-Hant": "公園",
+				"ja": "公園"
+			},
+			"category": "设施",
+			"stats": {
+				"show": "行星生物分数达到 25 以上",
+				"start": "行星生物分数达到 50 以上",
+				"resource": "生物质",
+				"cost": 5,
+				"result": "获得设施： 公园",
+				"hours": 3,
+				"times": 1
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/kenkyuu.txt 第 23 行（编号 19）",
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 chips.txt 第 68 行（编号 75）"
+		},
+		{
+			"id": "research-r20",
+			"names": {
+				"zh-Hans": "风车",
+				"zh-Hant": "風車",
+				"ja": "風車"
+			},
+			"category": "设施",
+			"stats": {
+				"show": "从一开始就可使用",
+				"start": "行星科学分数达到 35 以上",
+				"resource": "电力",
+				"cost": 5,
+				"result": "获得设施： 风车",
+				"hours": 3,
+				"times": 1
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/kenkyuu.txt 第 24 行（编号 20）",
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 chips.txt 第 100 行（编号 42）"
+		},
+		{
+			"id": "research-r22",
+			"names": {
+				"zh-Hans": "水瓶",
+				"zh-Hant": "水瓶",
+				"ja": "水瓶"
+			},
+			"category": "设施",
+			"stats": {
+				"show": "已通关任务： 关卡 2-2",
+				"resource": "以太",
+				"cost": 5,
+				"result": "获得设施： 水瓶",
+				"hours": 3,
+				"times": 1
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/kenkyuu.txt 第 25 行（编号 22）",
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 quest.txt 第 22 行（编号 6）、chips.txt 第 105 行（编号 61）"
+		},
+		{
+			"id": "research-r23",
+			"names": {
+				"zh-Hans": "瞭望台",
+				"zh-Hant": "觀景台",
+				"ja": "展望台"
+			},
+			"category": "设施",
+			"stats": {
+				"show": "行星生物分数达到 50 以上",
+				"start": "行星生物分数达到 75 以上",
+				"resource": "电力",
+				"cost": 10,
+				"result": "获得设施： 瞭望台",
+				"hours": 3,
+				"times": 1
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/kenkyuu.txt 第 26 行（编号 23）",
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 chips.txt 第 49 行（编号 182）"
+		},
+		{
+			"id": "research-r24",
+			"names": {
+				"zh-Hans": "美术馆",
+				"zh-Hant": "美術館",
+				"ja": "美術館"
+			},
+			"category": "设施",
+			"stats": {
+				"show": "行星生物分数达到 50 以上",
+				"start": "行星生物分数达到 120 以上",
+				"resource": "氧气",
+				"cost": 15,
+				"result": "获得设施： 美术馆",
+				"hours": 3,
+				"times": 1
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/kenkyuu.txt 第 27 行（编号 24）",
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 chips.txt 第 50 行（编号 181）"
+		},
+		{
+			"id": "research-r25",
+			"names": {
+				"zh-Hans": "户外用品店",
+				"zh-Hant": "戶外用品店",
+				"ja": "ｱｳﾄﾄﾞｱ用品店"
+			},
+			"category": "设施",
+			"stats": {
+				"show": "行星生物分数达到 120 以上",
+				"start": "行星生物分数达到 200 以上",
+				"resource": "矿石",
+				"cost": 20,
+				"result": "获得设施： 户外用品店",
+				"hours": 3,
+				"times": 1
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/kenkyuu.txt 第 28 行（编号 25）",
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 chips.txt 第 51 行（编号 174）"
+		},
+		{
+			"id": "research-r26",
+			"names": {
+				"zh-Hans": "书店",
+				"zh-Hant": "書店",
+				"ja": "本屋"
+			},
+			"category": "设施",
+			"stats": {
+				"show": "行星生物分数达到 200 以上",
+				"start": "行星生物分数达到 350 以上",
+				"resource": "研究点数",
+				"cost": 30,
+				"result": "获得设施： 书店",
+				"hours": 3,
+				"times": 1
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/kenkyuu.txt 第 29 行（编号 26）",
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 chips.txt 第 52 行（编号 180）"
+		},
+		{
+			"id": "research-r27",
+			"names": {
+				"zh-Hans": "古董店",
+				"zh-Hant": "古董店",
+				"ja": "ｱﾝﾃｨｰｸｼｮｯﾌﾟ"
+			},
+			"category": "设施",
+			"stats": {
+				"show": "行星生物分数达到 350 以上",
+				"start": "行星生物分数达到 400 以上",
+				"resource": "氧气",
+				"cost": 50,
+				"result": "获得设施： 古董店",
+				"hours": 3,
+				"times": 1
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/kenkyuu.txt 第 30 行（编号 27）",
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 chips.txt 第 53 行（编号 175）"
+		},
+		{
+			"id": "research-r28",
+			"names": {
+				"zh-Hans": "玩具店",
+				"zh-Hant": "玩具店",
+				"ja": "おもちゃ屋"
+			},
+			"category": "设施",
+			"stats": {
+				"show": "行星生物分数达到 400 以上",
+				"start": "行星生物分数达到 500 以上",
+				"resource": "电力",
+				"cost": 100,
+				"result": "获得设施： 玩具店",
+				"hours": 3,
+				"times": 1
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/kenkyuu.txt 第 31 行（编号 28）",
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 chips.txt 第 54 行（编号 176）"
+		},
+		{
+			"id": "research-r85",
+			"names": {
+				"zh-Hans": "神社",
+				"zh-Hant": "神社",
+				"ja": "神社"
+			},
+			"category": "设施",
+			"stats": {
+				"show": "行星生物分数达到 500 以上",
+				"start": "行星生物分数达到 600 以上",
+				"resource": "电力",
+				"cost": 75,
+				"result": "获得设施： 神社",
+				"hours": 3,
+				"times": 1
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/kenkyuu.txt 第 32 行（编号 85）",
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 chips.txt 第 55 行（编号 198）"
+		},
+		{
+			"id": "research-r84",
+			"names": {
+				"zh-Hans": "蛋糕店",
+				"zh-Hant": "蛋糕店",
+				"ja": "ケーキ屋"
+			},
+			"category": "设施",
+			"stats": {
+				"show": "行星生物分数达到 600 以上",
+				"start": "行星生物分数达到 700 以上",
+				"resource": "以太",
+				"cost": 150,
+				"result": "获得设施： 蛋糕店",
+				"hours": 3,
+				"times": 1
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/kenkyuu.txt 第 33 行（编号 84）",
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 chips.txt 第 56 行（编号 263）"
+		},
+		{
+			"id": "research-r29",
+			"names": {
+				"zh-Hans": "电影院",
+				"zh-Hant": "電影院",
+				"ja": "映画館"
+			},
+			"category": "设施",
+			"stats": {
+				"show": "行星生物分数达到 700 以上",
+				"start": "行星生物分数达到 850 以上",
+				"resource": "生物质",
+				"cost": 200,
+				"result": "获得设施： 电影院",
+				"hours": 3,
+				"times": 1
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/kenkyuu.txt 第 34 行（编号 29）",
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 chips.txt 第 57 行（编号 178）"
+		},
+		{
+			"id": "research-r30",
+			"names": {
+				"zh-Hans": "流水素面场",
+				"zh-Hant": "流水麵線展場",
+				"ja": "流しそうめん場"
+			},
+			"category": "设施",
+			"stats": {
+				"show": "行星生物分数达到 850 以上",
+				"start": "行星生物分数达到 1,000 以上",
+				"resource": "矿石",
+				"cost": 250,
+				"result": "获得设施： 流水素面场",
+				"hours": 3,
+				"times": 1
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/kenkyuu.txt 第 35 行（编号 30）",
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 chips.txt 第 58 行（编号 179）"
+		},
+		{
+			"id": "research-r41",
+			"names": {
+				"zh-Hans": "马戏团帐篷",
+				"zh-Hant": "馬戲團帳篷",
+				"ja": "サーカステント"
+			},
+			"category": "设施",
+			"stats": {
+				"show": "行星生物分数达到 1,000 以上",
+				"start": "行星生物分数达到 1,150 以上",
+				"resource": "氧气",
+				"cost": 300,
+				"result": "获得设施： 马戏团帐篷",
+				"hours": 3,
+				"times": 1
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/kenkyuu.txt 第 36 行（编号 41）",
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 chips.txt 第 59 行（编号 205）"
+		},
+		{
+			"id": "research-r71",
+			"names": {
+				"zh-Hans": "喷泉",
+				"zh-Hant": "噴水池",
+				"ja": "噴水"
+			},
+			"category": "设施",
+			"stats": {
+				"show": "已通关任务： 关卡 2-1",
+				"resource": "矿石",
+				"cost": 25,
+				"result": "获得设施： 喷泉",
+				"hours": 3,
+				"times": 1
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/kenkyuu.txt 第 37 行（编号 71）",
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 quest.txt 第 21 行（编号 5）、chips.txt 第 81 行（编号 199）"
+		},
+		{
+			"id": "research-r83",
+			"names": {
+				"zh-Hans": "境内神社",
+				"zh-Hant": "境內社",
+				"ja": "境内社"
+			},
+			"category": "设施",
+			"stats": {
+				"show": "已通关任务： 关卡 3-1",
+				"resource": "生物质",
+				"cost": 50,
+				"result": "获得设施： 境内神社",
+				"hours": 3,
+				"times": 1
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/kenkyuu.txt 第 38 行（编号 83）",
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 quest.txt 第 26 行（编号 10）、chips.txt 第 72 行（编号 166）"
+		},
+		{
+			"id": "research-r68",
+			"names": {
+				"zh-Hans": "水族馆",
+				"zh-Hant": "水族箱",
+				"ja": "アクアリウム"
+			},
+			"category": "设施",
+			"stats": {
+				"show": "已通关任务： 关卡 5-1",
+				"resource": "以太",
+				"cost": 150,
+				"result": "获得设施： 水族馆",
+				"hours": 3,
+				"times": 1
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/kenkyuu.txt 第 39 行（编号 68）",
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 quest.txt 第 36 行（编号 20）、chips.txt 第 79 行（编号 213）"
+		},
+		{
+			"id": "research-r69",
+			"names": {
+				"zh-Hans": "全息影像装置",
+				"zh-Hant": "立體投影機",
+				"ja": "ホログラム"
+			},
+			"category": "设施",
+			"stats": {
+				"show": "已通关任务： 关卡 5-1",
+				"resource": "电力",
+				"cost": 150,
+				"result": "获得设施： 全息影像装置",
+				"hours": 3,
+				"times": 1
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/kenkyuu.txt 第 40 行（编号 69）",
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 quest.txt 第 36 行（编号 20）、chips.txt 第 80 行（编号 217）"
+		},
+		{
+			"id": "research-r70",
+			"names": {
+				"zh-Hans": "热气球",
+				"zh-Hant": "熱氣球",
+				"ja": "気球"
+			},
+			"category": "设施",
+			"stats": {
+				"show": "已通关任务： 关卡 6-1",
+				"resource": "氧气",
+				"cost": 200,
+				"result": "获得设施： 热气球",
+				"hours": 3,
+				"times": 1
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/kenkyuu.txt 第 41 行（编号 70）",
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 quest.txt 第 41 行（编号 25）、chips.txt 第 85 行（编号 223）"
+		},
+		{
+			"id": "research-r42",
+			"names": {
+				"zh-Hans": "新的宣传方法（1）",
+				"ja": "新しい宣伝方法(1)"
+			},
+			"category": "宣传方法",
+			"stats": {
+				"show": "剧情活动 62 已发生",
+				"start": "行星科学分数达到 150 以上",
+				"resource": "研究点数",
+				"cost": 30,
+				"result": "新宣传方法： 卫星广播广告",
+				"hours": 3,
+				"times": 1
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/kenkyuu.txt 第 78 行（编号 42）",
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 events.txt 第 86 行（编号 62）、senden.txt 第 4 行（编号 2）"
+		},
+		{
+			"id": "research-r43",
+			"names": {
+				"zh-Hans": "新的宣传方法（2）",
+				"ja": "新しい宣伝方法(2)"
+			},
+			"category": "宣传方法",
+			"stats": {
+				"show": "已完成研究： 新的宣传方法（1）",
+				"start": "行星科学分数达到 300 以上",
+				"resource": "研究点数",
+				"cost": 150,
+				"result": "新宣传方法： 人造卫星播放广告",
+				"hours": 3,
+				"times": 1
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/kenkyuu.txt 第 79 行（编号 43）",
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 kenkyuu.txt 第 78 行（编号 42）、senden.txt 第 5 行（编号 3）"
+		},
+		{
+			"id": "research-r44",
+			"names": {
+				"zh-Hans": "新的宣传方法（3）",
+				"ja": "新しい宣伝方法(3)"
+			},
+			"category": "宣传方法",
+			"stats": {
+				"show": "已完成研究： 新的宣传方法（2）",
+				"start": "行星科学分数达到 500 以上",
+				"resource": "研究点数",
+				"cost": 300,
+				"result": "新宣传方法： 劫持空间站",
+				"hours": 3,
+				"times": 1
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/kenkyuu.txt 第 80 行（编号 44）",
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 kenkyuu.txt 第 79 行（编号 43）、senden.txt 第 6 行（编号 4）"
+		},
+		{
+			"id": "research-r45",
+			"names": {
+				"zh-Hans": "新的宣传方法（4）",
+				"ja": "新しい宣伝方法(4)"
+			},
+			"category": "宣传方法",
+			"stats": {
+				"show": "已完成研究： 新的宣传方法（3）",
+				"start": "行星科学分数达到 750 以上",
+				"resource": "研究点数",
+				"cost": 500,
+				"result": "新宣传方法： 向流星许愿",
+				"hours": 3,
+				"times": 1
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/kenkyuu.txt 第 81 行（编号 45）",
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 kenkyuu.txt 第 80 行（编号 44）、senden.txt 第 7 行（编号 5）"
+		},
+		{
+			"id": "research-r57",
+			"names": {
+				"zh-Hans": "机器人改良（1）",
+				"ja": "ロボットの改良1"
+			},
+			"category": "机器人改良",
+			"stats": {
+				"show": "行星等级达到 2 以上",
+				"start": "行星科学分数达到 100 以上",
+				"resource": "生物质",
+				"cost": 40,
+				"result": "机器人等级 +1，移动与开拓速度提升 25%",
+				"hours": 3,
+				"times": 1
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/kenkyuu.txt 第 69 行（编号 57）",
+			"sourceVersion": "Switch 版 v0（更新 0）"
+		},
+		{
+			"id": "research-r58",
+			"names": {
+				"zh-Hans": "机器人改良（2）",
+				"ja": "ロボットの改良2"
+			},
+			"category": "机器人改良",
+			"stats": {
+				"show": "行星等级达到 3 以上；已完成研究： 机器人改良（1）",
+				"start": "行星科学分数达到 250 以上",
+				"resource": "矿石",
+				"cost": 80,
+				"result": "机器人等级 +1，移动与开拓速度提升 25%",
+				"hours": 3,
+				"times": 1
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/kenkyuu.txt 第 70 行（编号 58）",
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 kenkyuu.txt 第 69 行（编号 57）"
+		},
+		{
+			"id": "research-r59",
+			"names": {
+				"zh-Hans": "机器人改良（3）",
+				"ja": "ロボットの改良3"
+			},
+			"category": "机器人改良",
+			"stats": {
+				"show": "行星等级达到 4 以上；已完成研究： 机器人改良（2）",
+				"start": "行星科学分数达到 450 以上",
+				"resource": "氧气",
+				"cost": 150,
+				"result": "机器人等级 +1，移动与开拓速度提升 25%",
+				"hours": 3,
+				"times": 1
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/kenkyuu.txt 第 71 行（编号 59）",
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 kenkyuu.txt 第 70 行（编号 58）"
+		},
+		{
+			"id": "research-r60",
+			"names": {
+				"zh-Hans": "机器人改良（4）",
+				"ja": "ロボットの改良4"
+			},
+			"category": "机器人改良",
+			"stats": {
+				"show": "行星等级达到 5 以上；已完成研究： 机器人改良（3）",
+				"start": "行星科学分数达到 650 以上",
+				"resource": "电力",
+				"cost": 300,
+				"result": "机器人等级 +1，移动与开拓速度提升 25%",
+				"hours": 3,
+				"times": 1
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/kenkyuu.txt 第 72 行（编号 60）",
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 kenkyuu.txt 第 71 行（编号 59）"
+		},
+		{
+			"id": "research-r61",
+			"names": {
+				"zh-Hans": "机器人改良（5）",
+				"ja": "ロボットの改良5"
+			},
+			"category": "机器人改良",
+			"stats": {
+				"show": "行星等级达到 6 以上；已完成研究： 机器人改良（4）",
+				"start": "行星科学分数达到 850 以上",
+				"resource": "以太",
+				"cost": 500,
+				"result": "机器人等级 +1，移动与开拓速度提升 25%",
+				"hours": 3,
+				"times": 1
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/kenkyuu.txt 第 73 行（编号 61）",
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 kenkyuu.txt 第 72 行（编号 60）"
+		},
+		{
+			"id": "research-r62",
+			"names": {
+				"zh-Hans": "新的训练方法（1）",
+				"ja": "新しい訓練方法(1)"
+			},
+			"category": "训练方法",
+			"stats": {
+				"show": "行星科学分数达到 60 以上",
+				"start": "行星科学分数达到 80 以上",
+				"resource": "研究点数",
+				"cost": 50,
+				"result": "飞行员训练等级 +1，增加训练方法",
+				"hours": 3,
+				"times": 1
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/kenkyuu.txt 第 74 行（编号 62）",
+			"sourceVersion": "Switch 版 v0（更新 0）"
+		},
+		{
+			"id": "research-r63",
+			"names": {
+				"zh-Hans": "新的训练方法（2）",
+				"ja": "新しい訓練方法(2)"
+			},
+			"category": "训练方法",
+			"stats": {
+				"show": "已完成研究： 新的训练方法（1）",
+				"start": "行星科学分数达到 150 以上",
+				"resource": "研究点数",
+				"cost": 100,
+				"result": "飞行员训练等级 +1，增加训练方法",
+				"hours": 3,
+				"times": 1
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/kenkyuu.txt 第 75 行（编号 63）",
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 kenkyuu.txt 第 74 行（编号 62）"
+		},
+		{
+			"id": "research-r64",
+			"names": {
+				"zh-Hans": "新的训练方法（3）",
+				"ja": "新しい訓練方法(3)"
+			},
+			"category": "训练方法",
+			"stats": {
+				"show": "已完成研究： 新的训练方法（2）",
+				"start": "行星科学分数达到 250 以上",
+				"resource": "研究点数",
+				"cost": 150,
+				"result": "飞行员训练等级 +1，增加训练方法",
+				"hours": 3,
+				"times": 1
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/kenkyuu.txt 第 76 行（编号 64）",
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 kenkyuu.txt 第 75 行（编号 63）"
+		},
+		{
+			"id": "research-r65",
+			"names": {
+				"zh-Hans": "新的训练方法（4）",
+				"ja": "新しい訓練方法(4)"
+			},
+			"category": "训练方法",
+			"stats": {
+				"show": "已完成研究： 新的训练方法（3）",
+				"start": "行星科学分数达到 550 以上",
+				"resource": "研究点数",
+				"cost": 400,
+				"result": "飞行员训练等级 +1，增加训练方法",
+				"hours": 3,
+				"times": 1
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/kenkyuu.txt 第 77 行（编号 65）",
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 kenkyuu.txt 第 76 行（编号 64）"
+		},
+		{
+			"id": "research-r1",
+			"names": {
+				"zh-Hans": "科技胶囊",
+				"zh-Hant": "技術膠囊",
+				"ja": "ﾃｸﾉﾛｼﾞｰｶﾌﾟｾﾙ"
+			},
+			"category": "胶囊",
+			"stats": {
+				"show": "从一开始就可使用",
+				"resource": "研究点数",
+				"cost": "2 → 10",
+				"result": "获得道具： 科技胶囊",
+				"hours": 3,
+				"times": 20,
+				"stock": "+3"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/kenkyuu.txt 第 82 行（编号 1）",
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 item.txt 第 6 行（编号 1）"
+		},
+		{
+			"id": "research-r67",
+			"names": {
+				"zh-Hans": "使用费胶囊",
+				"zh-Hant": "使用費膠囊",
+				"ja": "利用料金ｶﾌﾟｾﾙ"
+			},
+			"category": "胶囊",
+			"stats": {
+				"show": "从一开始就可使用",
+				"resource": "研究点数",
+				"cost": "2 → 10",
+				"result": "获得道具： 使用费胶囊",
+				"hours": 3,
+				"times": 20,
+				"stock": "+3"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/kenkyuu.txt 第 83 行（编号 67）",
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 item.txt 第 5 行（编号 0）"
+		},
+		{
+			"id": "research-r86",
+			"names": {
+				"zh-Hans": "操控提升胶囊",
+				"zh-Hant": "操縱UP膠囊",
+				"ja": "操縦upｶﾌﾟｾﾙ"
+			},
+			"category": "胶囊",
+			"stats": {
+				"resource": "金钱",
+				"cost": "100,000 → 500,000",
+				"hours": 3,
+				"times": 20,
+				"stock": "+99"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/kenkyuu.txt 第 84 行",
+			"sourceVersion": "Switch 版 v0（更新 0）"
+		},
+		{
+			"id": "research-r87",
+			"names": {
+				"zh-Hans": "领导力提升胶囊",
+				"zh-Hant": "魅力UP膠囊",
+				"ja": "ｶﾘｽﾏupｶﾌﾟｾﾙ"
+			},
+			"category": "胶囊",
+			"stats": {
+				"resource": "金钱",
+				"cost": "100,000 → 500,000",
+				"hours": 3,
+				"times": 20,
+				"stock": "+99"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/kenkyuu.txt 第 85 行",
+			"sourceVersion": "Switch 版 v0（更新 0）"
+		},
+		{
+			"id": "research-r88",
+			"names": {
+				"zh-Hans": "灵巧提升胶囊",
+				"zh-Hant": "靈巧UP膠囊",
+				"ja": "器用upｶﾌﾟｾﾙ"
+			},
+			"category": "胶囊",
+			"stats": {
+				"resource": "金钱",
+				"cost": "100,000 → 500,000",
+				"hours": 3,
+				"times": 20,
+				"stock": "+99"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/kenkyuu.txt 第 86 行",
+			"sourceVersion": "Switch 版 v0（更新 0）"
+		}
+	]
+}

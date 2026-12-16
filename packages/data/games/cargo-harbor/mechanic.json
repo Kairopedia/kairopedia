@@ -1,0 +1,64 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "cargo-harbor",
+	"type": "mechanic",
+	"label": "港口发展条件",
+	"columns": {
+		"condition": {
+			"label": "前提"
+		},
+		"effect": {
+			"label": "收益"
+		}
+	},
+	"items": [
+		{
+			"id": "product-carryover",
+			"names": { "zh-Hans": "商品生产资格继承" },
+			"stats": { "condition": "第15年结算后开启下一周目", "effect": "本轮已能生产的商品，下轮无需重新解锁。" },
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/trade/02"
+		},
+		{
+			"id": "ending-score",
+			"names": { "zh-Hans": "结算计分" },
+			"stats": { "condition": "第15年结算", "effect": "最终资金＋贸易国数×10000＋讨伐次数×100＋来客数×10＋商品数×500＋研究数×1000" },
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/trade/02"
+		},
+		{
+			"id": "queue-timeout",
+			"names": { "zh-Hans": "排队超时" },
+			"stats": { "condition": "店员离店取货", "effect": "当前顾客会等店员回来，后面排队的顾客若等得太久则会生气离开。" },
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/trade/01"
+		},
+		{
+			"id": "overseas-access",
+			"names": { "zh-Hans": "海外往来前提" },
+			"stats": { "condition": "在研究所完成海图研究", "effect": "可开展跨国往来。物资进出口还需货运码头，接待海外游客还需客运码头。" },
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/trade/04"
+		},
+		{
+			"id": "manual-import",
+			"names": { "zh-Hans": "单次进口", "ja": "輸入する" },
+			"stats": { "condition": "在对话框左下角选择「輸入する」", "effect": "手动下单一次，可按商品旺季的需求控制进货量。" },
+			"note": "关闭自动进口后，可避免行情上涨时自动补货。",
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/trade/01"
+		},
+		{
+			"id": "deficit-import-limit",
+			"names": {
+				"zh-Hans": "赤字时的进口限制"
+			},
+			"stats": {
+				"condition": "持有资金降至负数",
+				"effect": "无法进口原料。进口原料耗尽后，只能依靠本国农田的收成生产商品。"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/trade/01"
+		}
+	]
+}

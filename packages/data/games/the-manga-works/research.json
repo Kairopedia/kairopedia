@@ -1,0 +1,802 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "the-manga-works",
+	"type": "research",
+	"label": "漫画企划与委托效果",
+	"columns": {
+		"unlock": {
+			"label": "获取方式"
+		},
+		"time": {
+			"label": "时间（估算）"
+		},
+		"uses": {
+			"label": "每级所需使用次数"
+		},
+		"cost": {
+			"label": "各级花费"
+		},
+		"effect": {
+			"label": "各级效果"
+		},
+		"price": {
+			"label": "价格（估算）"
+		},
+		"carry": {
+			"label": "周目继承"
+		}
+	},
+	"items": [
+		{
+			"id": "research-p1",
+			"names": {
+				"zh-Hans": "放松",
+				"zh-Hant": "放鬆",
+				"ja": "リラックスする"
+			},
+			"stats": {
+				"unlock": "开局可用",
+				"time": 2,
+				"uses": "10 / 25 / 45 / 70",
+				"cost": "1级：30G；2级：75G；3级：100G；4级：200G；5级：500G",
+				"effect": "1级：恢复最大体力的15%；2级：恢复最大体力的18%；3级：恢复最大体力的20%；4级：恢复最大体力的24%；5级：恢复最大体力的28%",
+				"price": 250
+			},
+			"note": "简中暂译。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/planMana.txt 第 2 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "research-p2",
+			"names": {
+				"zh-Hans": "喝果汁",
+				"zh-Hant": "喝果汁",
+				"ja": "ジュースを飲む"
+			},
+			"stats": {
+				"unlock": "三条路线均为2级时在购物上架",
+				"time": 2,
+				"uses": "10 / 25 / 45 / 70",
+				"cost": "1级：750G；2级：900G；3级：1,200G；4级：1,500G；5级：2,000G",
+				"effect": "1级：恢复最大体力的35%；2级：恢复最大体力的38%；3级：恢复最大体力的42%；4级：恢复最大体力的45%；5级：恢复最大体力的50%",
+				"price": 500,
+				"carry": "已开放则继承"
+			},
+			"note": "简中暂译。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/planMana.txt 第 3 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "research-p3",
+			"names": {
+				"zh-Hans": "妄想",
+				"zh-Hant": "妄想",
+				"ja": "妄想する"
+			},
+			"stats": {
+				"unlock": "剧情、少女路线开局可用；搞笑路线1级时在购物上架",
+				"time": 3,
+				"uses": "10 / 25 / 45 / 70",
+				"cost": "1级：4 体力；2级：6 体力；3级：8 体力；4级：10 体力；5级：12 体力",
+				"effect": "1级：获得4至8知识；2级：获得6至10知识；3级：获得8至12知识；4级：获得8至15知识；5级：获得10至20知识",
+				"price": 750,
+				"carry": "已开放则继承"
+			},
+			"note": "简中暂译。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/planMana.txt 第 4 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "research-p4",
+			"names": {
+				"zh-Hans": "调查流行",
+				"zh-Hant": "調查流行",
+				"ja": "流行をしらべる"
+			},
+			"stats": {
+				"unlock": "三条路线均为5级时在购物上架",
+				"time": 6,
+				"uses": "10 / 25 / 45 / 70",
+				"cost": "1级：6 体力；2级：8 体力；3级：10 体力；4级：12 体力；5级：15 体力",
+				"effect": "1级：获得16至25知识；2级：获得20至28知识；3级：获得24至32知识；4级：获得28至35知识；5级：获得35至45知识",
+				"price": 1000,
+				"carry": "已开放则继承"
+			},
+			"note": "简中暂译。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/planMana.txt 第 5 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "research-p5",
+			"names": {
+				"zh-Hans": "和编辑商讨",
+				"zh-Hant": "和編輯商討",
+				"ja": "編集者と相談"
+			},
+			"stats": {
+				"unlock": "三条路线均为2级时在购物上架",
+				"time": 5,
+				"uses": "10 / 25 / 45 / 70",
+				"cost": "1级：3 体力；2级：4 体力；3级：5 体力；4级：7 体力；5级：10 体力",
+				"effect": "1级：故事 +8至16（当前漫画）；2级：故事 +10至20（当前漫画）；3级：故事 +14至24（当前漫画）；4级：故事 +18至30（当前漫画）；5级：故事 +20至35（当前漫画）",
+				"price": 1250,
+				"carry": "已开放则继承"
+			},
+			"note": "简中暂译。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/planMana.txt 第 6 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "research-p6",
+			"names": {
+				"zh-Hans": "知识追加投入",
+				"zh-Hant": "知識追加投入",
+				"ja": "知識の追加投入"
+			},
+			"stats": {
+				"unlock": "三条路线均为3级时在购物上架",
+				"time": 2,
+				"uses": "10 / 25 / 45 / 70",
+				"cost": "1～5级：1 知识",
+				"effect": "1～5级：开始新漫画",
+				"price": 1500,
+				"carry": "已开放则继承"
+			},
+			"note": "简中暂译。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/planMana.txt 第 7 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "research-p7",
+			"names": {
+				"zh-Hans": "重新分镜",
+				"zh-Hant": "重新分鏡",
+				"ja": "ネームの再構成"
+			},
+			"stats": {
+				"unlock": "三条路线均为3级时在购物上架",
+				"time": 4,
+				"uses": "10 / 25 / 45 / 70",
+				"cost": "1级：10 知识；2级：15 知识；3级：20 知识；4级：35 知识；5级：50 知识",
+				"effect": "1级：故事 +25至30（当前漫画）；2级：故事 +30至35（当前漫画）；3级：故事 +35至40（当前漫画）；4级：故事 +40至45（当前漫画）；5级：故事 +40至50（当前漫画）",
+				"price": 1750,
+				"carry": "已开放则继承"
+			},
+			"note": "简中暂译。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/planMana.txt 第 8 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "research-p8",
+			"names": {
+				"zh-Hans": "追加新角色",
+				"zh-Hant": "追加新角色",
+				"ja": "新キャラの追加"
+			},
+			"stats": {
+				"unlock": "三条路线均为3级时在购物上架",
+				"time": 8,
+				"uses": "10 / 25 / 45 / 70",
+				"cost": "1级：25 知识；2级：30 知识；3级：35 知识；4级：40 知识；5级：75 知识",
+				"effect": "1级：角色 +15至30（当前漫画）、人气 +5至10（当前漫画）；2级：角色 +25至35（当前漫画）、人气 +5至15（当前漫画）；3级：角色 +30至40（当前漫画）、人气 +5至20（当前漫画）；4级：角色 +35至45（当前漫画）、人气 +10至20（当前漫画）；5级：角色 +40至50（当前漫画）、人气 +15至25（当前漫画）",
+				"price": 2000,
+				"carry": "已开放则继承"
+			},
+			"note": "简中暂译。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/planMana.txt 第 9 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "research-p9",
+			"names": {
+				"zh-Hans": "抄袭",
+				"zh-Hant": "抄襲",
+				"ja": "盗作する"
+			},
+			"stats": {
+				"unlock": "三条路线均为5级时在购物上架",
+				"time": 16,
+				"uses": "10 / 25 / 45 / 70",
+				"cost": "1级：2 知识；2级：4 知识；3级：6 知识；4级：8 知识；5级：10 知识",
+				"effect": "1级：全部漫画数值 +10至75（当前漫画）；2级：全部漫画数值 +10至80（当前漫画）；3级：全部漫画数值 +20至80（当前漫画）；4级：全部漫画数值 +30至90（当前漫画）；5级：全部漫画数值 +40至90（当前漫画）",
+				"price": 2250,
+				"carry": "已开放则继承"
+			},
+			"note": "简中暂译。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/planMana.txt 第 10 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "research-p10",
+			"names": {
+				"zh-Hans": "细化背景",
+				"zh-Hant": "細化背景",
+				"ja": "背景を描き込む"
+			},
+			"stats": {
+				"unlock": "三条路线均为2级时在购物上架",
+				"time": 8,
+				"uses": "10 / 25 / 45 / 70",
+				"cost": "1级：6 体力；2级：9 体力；3级：12 体力；4级：16 体力；5级：20 体力",
+				"effect": "1级：画技 +25至30（当前漫画）；2级：画技 +30至35（当前漫画）；3级：画技 +35至40（当前漫画）；4级：画技 +40至45（当前漫画）；5级：画技 +40至50（当前漫画）",
+				"price": 2500,
+				"carry": "已开放则继承"
+			},
+			"note": "简中暂译。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/planMana.txt 第 11 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "research-p11",
+			"names": {
+				"zh-Hans": "细化人物",
+				"zh-Hant": "細化人物",
+				"ja": "人物を描き込む"
+			},
+			"stats": {
+				"unlock": "三条路线均为4级时在购物上架",
+				"time": 12,
+				"uses": "10 / 25 / 45 / 70",
+				"cost": "1级：8 体力；2级：11 体力；3级：15 体力；4级：19 体力；5级：24 体力",
+				"effect": "1级：画技 +25至30（当前漫画）、故事 +5至15（当前漫画）；2级：画技 +30至35（当前漫画）、故事 +10至20（当前漫画）；3级：画技 +35至40（当前漫画）、故事 +10至25（当前漫画）；4级：画技 +40至45（当前漫画）、故事 +15至30（当前漫画）；5级：画技 +40至50（当前漫画）、故事 +20至35（当前漫画）",
+				"price": 2750,
+				"carry": "已开放则继承"
+			},
+			"note": "简中暂译。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/planMana.txt 第 12 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "research-p12",
+			"names": {
+				"zh-Hans": "速度优先",
+				"zh-Hant": "速度優先",
+				"ja": "速度優先"
+			},
+			"stats": {
+				"unlock": "三条路线均为6级时在购物上架",
+				"time": 5,
+				"uses": "10 / 25 / 45 / 70",
+				"cost": "1级：16 体力；2级：18 体力；3级：20 体力；4级：22 体力；5级：24 体力",
+				"effect": "1级：工作速度+30%，持续36小时；2级：工作速度+35%，持续36小时；3级：工作速度+40%，持续36小时；4级：工作速度+45%，持续36小时；5级：工作速度+50%，持续36小时",
+				"price": 3000,
+				"carry": "已开放则继承"
+			},
+			"note": "简中暂译。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/planMana.txt 第 13 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "research-p13",
+			"names": {
+				"zh-Hans": "加强演出",
+				"zh-Hant": "加強演出",
+				"ja": "凝った演出"
+			},
+			"stats": {
+				"unlock": "三条路线均为7级时在购物上架",
+				"time": 12,
+				"uses": "10 / 25 / 45 / 70",
+				"cost": "1级：50 知识；2级：75 知识；3级：100 知识；4级：120 知识；5级：150 知识",
+				"effect": "1级：角色 +20至70（当前漫画）、个性 +20至70（当前漫画）；2级：角色 +25至75（当前漫画）、个性 +25至75（当前漫画）；3级：角色 +30至80（当前漫画）、个性 +30至80（当前漫画）；4级：角色 +35至85（当前漫画）、个性 +35至85（当前漫画）；5级：角色 +40至95（当前漫画）、个性 +40至95（当前漫画）",
+				"price": 3250,
+				"carry": "已开放则继承"
+			},
+			"note": "简中暂译。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/planMana.txt 第 14 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "research-p14",
+			"names": {
+				"zh-Hans": "细化整体",
+				"zh-Hant": "細化整體",
+				"ja": "全体を描き込む"
+			},
+			"stats": {
+				"unlock": "三条路线均为7级时在购物上架",
+				"time": 12,
+				"uses": "10 / 25 / 45 / 70",
+				"cost": "1级：15 体力；2级：18 体力；3级：21 体力；4级：24 体力；5级：27 体力",
+				"effect": "1级：全部漫画数值 +25至30（当前漫画）；2级：全部漫画数值 +30至35（当前漫画）；3级：全部漫画数值 +35至40（当前漫画）；4级：全部漫画数值 +40至45（当前漫画）；5级：全部漫画数值 +40至50（当前漫画）",
+				"price": 3500,
+				"carry": "已开放则继承"
+			},
+			"note": "简中暂译。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/planMana.txt 第 15 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "research-p15",
+			"names": {
+				"zh-Hans": "按摩",
+				"zh-Hant": "按摩",
+				"ja": "マッサージをする"
+			},
+			"stats": {
+				"unlock": "雇用以下任一助手：刘晶晶、黄海洋、张韶华、李敏特、黄嘉雯、张青山、宋美冬",
+				"time": 4,
+				"uses": "10 / 25 / 45 / 70",
+				"cost": "1级：2,100G；2级：2,500G；3级：3,000G；4级：4,000G；5级：5,000G",
+				"effect": "1级：恢复最大体力的50%；2级：恢复最大体力的55%；3级：恢复最大体力的60%；4级：恢复最大体力的65%；5级：恢复最大体力的75%",
+				"carry": "已开放则继承，需重新雇用助手"
+			},
+			"note": "简中暂译。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/planMana.txt 第 16 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "research-p16",
+			"names": {
+				"zh-Hans": "剧情支援",
+				"zh-Hant": "劇情支援",
+				"ja": "ストーリー援護"
+			},
+			"stats": {
+				"unlock": "雇用以下任一助手：李亚刚、马文辉、赵武雄、陈光辉",
+				"time": 4,
+				"uses": "10 / 25 / 45 / 70",
+				"cost": "1级：500G；2级：800G；3级：1,200G；4级：1,500G；5级：2,500G",
+				"effect": "1级：故事 +25至30（当前漫画）；2级：故事 +30至35（当前漫画）；3级：故事 +35至40（当前漫画）；4级：故事 +40至45（当前漫画）；5级：故事 +40至50（当前漫画）",
+				"carry": "已开放则继承，需重新雇用助手"
+			},
+			"note": "简中暂译。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/planMana.txt 第 17 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "research-p17",
+			"names": {
+				"zh-Hans": "商品化谈判",
+				"zh-Hant": "商品化談判",
+				"ja": "商品化交渉"
+			},
+			"stats": {
+				"unlock": "雇用以下任一助手：李文成、赵露露、周夏君、刘和美",
+				"time": 8,
+				"uses": "10 / 25 / 45 / 70",
+				"cost": "1级：1,500G；2级：3,000G；3级：5,000G；4级：7,500G；5级：10,000G",
+				"effect": "1级：商业化几率提高10至15；2级：商业化几率提高10至20；3级：商业化几率提高15至20；4级：商业化几率提高15至25；5级：商业化几率提高20至25",
+				"carry": "已开放则继承，需重新雇用助手"
+			},
+			"note": "简中暂译。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/planMana.txt 第 18 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "research-p18",
+			"names": {
+				"zh-Hans": "动画化交涉",
+				"ja": "アニメ化交渉"
+			},
+			"stats": {
+				"unlock": "雇用以下任一助手：林家勇、黄海冰、藤元金、猩猩G",
+				"time": 12,
+				"uses": "10 / 25 / 45 / 70",
+				"cost": "1级：3,000G；2级：5,000G；3级：7,500G；4级：10,000G；5级：20,000G",
+				"effect": "1级：动画化几率提高10至15；2级：动画化几率提高10至20；3级：动画化几率提高15至20；4级：动画化几率提高15至25；5级：动画化几率提高20至30",
+				"carry": "已开放则继承，需重新雇用助手"
+			},
+			"note": "简中暂译。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/planMana.txt 第 19 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "research-p19",
+			"names": {
+				"zh-Hans": "电影化交涉",
+				"ja": "映画化交渉"
+			},
+			"stats": {
+				"unlock": "雇用以下任一助手：江程科",
+				"time": 20,
+				"uses": "10 / 25 / 45 / 70",
+				"cost": "1级：8,000G；2级：16,000G；3级：32,000G；4级：64,000G；5级：96,000G",
+				"effect": "1级：电影化几率提高10至15；2级：电影化几率提高10至20；3级：电影化几率提高15至20；4级：电影化几率提高15至25；5级：电影化几率提高20至30",
+				"carry": "已开放则继承，需重新雇用助手"
+			},
+			"note": "简中暂译。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/planMana.txt 第 20 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "research-p20",
+			"names": {
+				"zh-Hans": "媒体战略",
+				"ja": "メディア戦略"
+			},
+			"stats": {
+				"unlock": "雇用以下任一助手：黄大成、马伟明",
+				"time": 12,
+				"uses": "10 / 25 / 45 / 70",
+				"cost": "1级：10,000G；2级：11,000G；3级：12,000G；4级：15,000G；5级：20,000G",
+				"effect": "1级：媒体关注几率提高10至15；2级：媒体关注几率提高10至20；3级：媒体关注几率提高15至20；4级：媒体关注几率提高15至25；5级：媒体关注几率提高20至30",
+				"carry": "已开放则继承，需重新雇用助手"
+			},
+			"note": "简中暂译。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/planMana.txt 第 21 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "research-p21",
+			"names": {
+				"zh-Hans": "海外展开战略",
+				"ja": "海外展開戦略"
+			},
+			"stats": {
+				"unlock": "雇用以下任一助手：罗光茂、李志高",
+				"time": 16,
+				"uses": "10 / 25 / 45 / 70",
+				"cost": "1级：12,000G；2级：15,000G；3级：18,000G；4级：21,000G；5级：25,000G",
+				"effect": "1级：海外知名度几率提高10至15；2级：海外知名度几率提高10至20；3级：海外知名度几率提高15至20；4级：海外知名度几率提高15至25；5级：海外知名度几率提高20至30",
+				"carry": "已开放则继承，需重新雇用助手"
+			},
+			"note": "简中暂译。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/planMana.txt 第 22 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "research-p22",
+			"names": {
+				"zh-Hans": "书店海报",
+				"zh-Hant": "書店海報",
+				"ja": "書店用ポスター"
+			},
+			"stats": {
+				"time": 8,
+				"cost": "1～5级：8 体力",
+				"effect": "1～5级：连载销量提高50至300",
+				"carry": "已开放则继承"
+			},
+			"note": "简中暂译。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/planMana.txt 第 23 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "research-p23",
+			"names": {
+				"zh-Hans": "单行本修正",
+				"zh-Hant": "單行本修正",
+				"ja": "コミックスの修正"
+			},
+			"stats": {
+				"time": 8,
+				"cost": "1～5级：8 体力",
+				"effect": "1～5级：连载销量提高50至300",
+				"carry": "已开放则继承"
+			},
+			"note": "简中暂译。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/planMana.txt 第 24 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "research-p24",
+			"names": {
+				"zh-Hans": "附赠页",
+				"zh-Hant": "附贈頁",
+				"ja": "おまけページ"
+			},
+			"stats": {
+				"time": 8,
+				"cost": "1～5级：20 知识",
+				"effect": "1～5级：连载销量提高100至350",
+				"carry": "已开放则继承"
+			},
+			"note": "简中暂译。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/planMana.txt 第 25 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "research-p25",
+			"names": {
+				"zh-Hans": "特辑",
+				"zh-Hant": "特輯",
+				"ja": "特集"
+			},
+			"stats": {
+				"time": 8,
+				"cost": "1～5级：10 体力",
+				"effect": "1～5级：连载销量提高100至450",
+				"carry": "已开放则继承"
+			},
+			"note": "简中暂译。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/planMana.txt 第 26 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "research-p26",
+			"names": {
+				"zh-Hans": "中间彩页",
+				"zh-Hant": "中間彩頁",
+				"ja": "センターカラー"
+			},
+			"stats": {
+				"time": 12,
+				"cost": "1～5级：12 体力",
+				"effect": "1～5级：连载销量提高200至500",
+				"carry": "已开放则继承"
+			},
+			"note": "简中暂译。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/planMana.txt 第 27 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "research-p27",
+			"names": {
+				"zh-Hans": "卷头彩页",
+				"zh-Hant": "卷頭彩頁",
+				"ja": "巻頭カラー"
+			},
+			"stats": {
+				"time": 15,
+				"cost": "1～5级：20 体力",
+				"effect": "1～5级：连载销量提高200至700",
+				"carry": "已开放则继承"
+			},
+			"note": "简中暂译。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/planMana.txt 第 28 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "research-p28",
+			"names": {
+				"zh-Hans": "游戏角色设计",
+				"zh-Hant": "遊戲角色設計",
+				"ja": "ゲームキャラデザイン"
+			},
+			"stats": {
+				"time": 24,
+				"cost": "1～5级：25 体力",
+				"effect": "1～5级：连载销量提高300至800",
+				"carry": "已开放则继承"
+			},
+			"note": "简中暂译。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/planMana.txt 第 29 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "research-p29",
+			"names": {
+				"zh-Hans": "国旗设计",
+				"zh-Hant": "國旗設計",
+				"ja": "国旗デザイン"
+			},
+			"stats": {
+				"time": 18,
+				"cost": "1～5级：30 体力",
+				"effect": "1～5级：连载销量提高500至1,200",
+				"carry": "已开放则继承"
+			},
+			"note": "简中暂译。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/planMana.txt 第 30 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "research-p30",
+			"names": {
+				"zh-Hans": "全彩原稿",
+				"zh-Hant": "全彩原稿",
+				"ja": "オールカラー原稿"
+			},
+			"stats": {
+				"time": 30,
+				"cost": "1～5级：35 体力",
+				"effect": "1～5级：连载销量提高1,000至2,500",
+				"carry": "已开放则继承"
+			},
+			"note": "简中暂译。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/planMana.txt 第 31 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "research-p31",
+			"names": {
+				"zh-Hans": "路线修正",
+				"zh-Hant": "路線修正",
+				"ja": "テコ入れ"
+			},
+			"stats": {
+				"time": 12,
+				"cost": "1～5级：10 体力",
+				"effect": "1～5级：画技 +5至25（当前漫画）、故事 +5至25（当前漫画）、人气 +5至25（当前漫画）、连载销量提高50至100",
+				"carry": "已开放则继承"
+			},
+			"note": "简中暂译。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/planMana.txt 第 32 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "research-p32",
+			"names": {
+				"zh-Hans": "加强读者受众",
+				"zh-Hant": "加強讀者受眾",
+				"ja": "読者ウケ狙い"
+			},
+			"stats": {
+				"time": 12,
+				"cost": "1～5级：12 体力",
+				"effect": "1～5级：故事 +10至25（当前漫画）、个性 +10至25（当前漫画）、人气 +10至25（当前漫画）、连载销量提高50至100",
+				"carry": "已开放则继承"
+			},
+			"note": "简中暂译。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/planMana.txt 第 33 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "research-p33",
+			"names": {
+				"zh-Hans": "借用过去场景",
+				"zh-Hant": "借用過去場景",
+				"ja": "過去の場面流用"
+			},
+			"stats": {
+				"time": 12,
+				"cost": "1～5级：14 体力",
+				"effect": "1～5级：故事 +10至25（当前漫画）、角色 +15至25（当前漫画）、人气 +5至15（当前漫画）、连载销量提高50至100",
+				"carry": "已开放则继承"
+			},
+			"note": "简中暂译。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/planMana.txt 第 34 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "research-p34",
+			"names": {
+				"zh-Hans": "服务读者",
+				"zh-Hant": "服務讀者",
+				"ja": "読者サービス"
+			},
+			"stats": {
+				"time": 16,
+				"cost": "1～5级：14 体力",
+				"effect": "1～5级：画技 +20至45（当前漫画）、故事 +20至45（当前漫画）、人气 +20至40（当前漫画）、连载销量提高50至100",
+				"carry": "已开放则继承"
+			},
+			"note": "简中暂译。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/planMana.txt 第 35 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "research-p35",
+			"names": {
+				"zh-Hans": "加强儿童受众",
+				"zh-Hant": "加強兒童受眾",
+				"ja": "子供ウケ狙い"
+			},
+			"stats": {
+				"time": 16,
+				"cost": "1～5级：16 体力",
+				"effect": "1～5级：画技 +20至45（当前漫画）、角色 +20至45（当前漫画）、人气 +10至20（当前漫画）、连载销量提高50至100",
+				"carry": "已开放则继承"
+			},
+			"note": "简中暂译。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/planMana.txt 第 36 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "research-p36",
+			"names": {
+				"zh-Hans": "加入搞笑",
+				"zh-Hant": "加入搞笑",
+				"ja": "ギャグを入れる"
+			},
+			"stats": {
+				"time": 16,
+				"cost": "1～5级：20 体力",
+				"effect": "1～5级：故事 +20至45（当前漫画）、个性 +20至45（当前漫画）、人气 +10至20（当前漫画）、连载销量提高50至100",
+				"carry": "已开放则继承"
+			},
+			"note": "简中暂译。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/planMana.txt 第 37 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "research-p37",
+			"names": {
+				"zh-Hans": "变更角色",
+				"zh-Hant": "變更角色",
+				"ja": "キャラを変更"
+			},
+			"stats": {
+				"time": 20,
+				"cost": "1～5级：22 体力",
+				"effect": "1～5级：故事 +40至75（当前漫画）、角色 +40至75（当前漫画）、人气 +10至20（当前漫画）、连载销量提高50至100",
+				"carry": "已开放则继承"
+			},
+			"note": "简中暂译。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/planMana.txt 第 38 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "research-p38",
+			"names": {
+				"zh-Hans": "加入锦标赛",
+				"zh-Hant": "加入錦標賽",
+				"ja": "トーナメント戦突入"
+			},
+			"stats": {
+				"time": 20,
+				"cost": "1～5级：25 体力",
+				"effect": "1～5级：故事 +70至95（当前漫画）、角色 +70至95（当前漫画）、人气 +30至55（当前漫画）、连载销量提高50至100",
+				"carry": "已开放则继承"
+			},
+			"note": "简中暂译。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/planMana.txt 第 39 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "research-p39",
+			"names": {
+				"zh-Hans": "对手成为同伴",
+				"zh-Hant": "對手成為同伴",
+				"ja": "ライバルが仲間に"
+			},
+			"stats": {
+				"time": 24,
+				"cost": "1～5级：30 体力",
+				"effect": "1～5级：故事 +70至95（当前漫画）、个性 +70至95（当前漫画）、人气 +30至55（当前漫画）、连载销量提高50至100",
+				"carry": "已开放则继承"
+			},
+			"note": "简中暂译。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/planMana.txt 第 40 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "research-p40",
+			"names": {
+				"zh-Hans": "起死回生",
+				"zh-Hant": "起死回生",
+				"ja": "起死回生"
+			},
+			"stats": {
+				"time": 24,
+				"cost": "1～5级：35 体力",
+				"effect": "1～5级：故事 +100至150（当前漫画）、角色 +100至150（当前漫画）、个性 +100至150（当前漫画）、连载销量提高50至100",
+				"carry": "已开放则继承"
+			},
+			"note": "简中暂译。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/planMana.txt 第 41 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		}
+	]
+}

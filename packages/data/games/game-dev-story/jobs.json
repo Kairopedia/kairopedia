@@ -1,0 +1,209 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "game-dev-story",
+	"type": "job",
+	"columns": {
+		"program": {
+			"label": "编程换算",
+			"suffix": "%"
+		},
+		"scenario": {
+			"label": "编剧换算",
+			"suffix": "%"
+		},
+		"graphics": {
+			"label": "画面换算",
+			"suffix": "%"
+		},
+		"sound": {
+			"label": "作曲换算",
+			"suffix": "%"
+		}
+	},
+	"items": [
+		{
+			"id": "coder",
+			"names": {
+				"zh-Hans": "程序员",
+				"ja": "プログラマ",
+				"en": "Coder",
+				"zh-Hant": "程式設計師"
+			},
+			"tags": [],
+			"unlock": {
+				"zh-Hans": "基础职业"
+			},
+			"verified": false,
+			"source": "Switch 版程序数据：GameForm.NewGamePara（AddJobType）",
+			"sourceVersion": "Switch 版 v7（更新 458752）",
+			"stats": {
+				"program": 120,
+				"scenario": 100,
+				"graphics": 70,
+				"sound": 60,
+				"levelTable": "0/15/25/40/55/200"
+			}
+		},
+		{
+			"id": "writer",
+			"names": {
+				"zh-Hans": "剧本作家",
+				"ja": "シナリオライター",
+				"en": "Writer",
+				"zh-Hant": "腳本作家"
+			},
+			"tags": [],
+			"unlock": {
+				"zh-Hans": "基础职业"
+			},
+			"verified": false,
+			"source": "Switch 版程序数据：GameForm.NewGamePara（AddJobType）",
+			"sourceVersion": "Switch 版 v7（更新 458752）",
+			"stats": {
+				"program": 100,
+				"scenario": 120,
+				"graphics": 77,
+				"sound": 60,
+				"levelTable": "0/15/20/30/50/200"
+			}
+		},
+		{
+			"id": "designer",
+			"names": {
+				"zh-Hans": "设计师",
+				"ja": "デザイナー",
+				"en": "Designer",
+				"zh-Hant": "設計師"
+			},
+			"tags": [],
+			"unlock": {
+				"zh-Hans": "基础职业"
+			},
+			"verified": false,
+			"source": "Switch 版程序数据：GameForm.NewGamePara（AddJobType）",
+			"sourceVersion": "Switch 版 v7（更新 458752）",
+			"stats": {
+				"program": 70,
+				"scenario": 80,
+				"graphics": 120,
+				"sound": 100,
+				"levelTable": "0/15/25/28/45/200"
+			}
+		},
+		{
+			"id": "sound-engineer",
+			"names": {
+				"zh-Hans": "音响制作师",
+				"ja": "サウンドクリエイター",
+				"en": "Sound Engineer",
+				"zh-Hant": "音效師"
+			},
+			"tags": [],
+			"unlock": {
+				"zh-Hans": "基础职业"
+			},
+			"verified": false,
+			"source": "Switch 版程序数据：GameForm.NewGamePara（AddJobType）",
+			"sourceVersion": "Switch 版 v7（更新 458752）",
+			"stats": {
+				"program": 70,
+				"scenario": 80,
+				"graphics": 100,
+				"sound": 130,
+				"levelTable": "0/15/25/35/50/200"
+			}
+		},
+		{
+			"id": "director",
+			"names": {
+				"zh-Hans": "总监",
+				"ja": "ディレクター",
+				"en": "Director",
+				"zh-Hant": "總監"
+			},
+			"tags": [],
+			"unlock": {
+				"zh-Hans": "程序员 Lv5 + 剧本作家 Lv5"
+			},
+			"verified": false,
+			"source": "Switch 版程序数据：GameForm.NewGamePara（AddJobType）",
+			"sourceVersion": "Switch 版 v7（更新 458752）",
+			"stats": {
+				"program": 120,
+				"scenario": 120,
+				"graphics": 100,
+				"sound": 100,
+				"levelTable": "0/30/40/60/88/250"
+			}
+		},
+		{
+			"id": "producer",
+			"names": {
+				"zh-Hans": "制作人",
+				"ja": "プロデューサー",
+				"en": "Producer",
+				"zh-Hant": "製作人"
+			},
+			"tags": [],
+			"unlock": {
+				"zh-Hans": "设计师 Lv5 + 音响制作师 Lv5"
+			},
+			"verified": false,
+			"source": "Switch 版程序数据：GameForm.NewGamePara（AddJobType）",
+			"sourceVersion": "Switch 版 v7（更新 458752）",
+			"stats": {
+				"program": 80,
+				"scenario": 140,
+				"graphics": 130,
+				"sound": 80,
+				"levelTable": "0/35/50/77/108/250"
+			}
+		},
+		{
+			"id": "hardware-engineer",
+			"names": {
+				"zh-Hans": "硬件工程师",
+				"ja": "ハードエンジニア",
+				"en": "Hardware Engineer",
+				"zh-Hant": "硬體工程師"
+			},
+			"tags": [],
+			"unlock": {
+				"zh-Hans": "总监 Lv5 + 制作人 Lv5"
+			},
+			"verified": false,
+			"source": "Switch 版程序数据：GameForm.NewGamePara（AddJobType）",
+			"sourceVersion": "Switch 版 v7（更新 458752）",
+			"stats": {
+				"program": 140,
+				"scenario": 140,
+				"graphics": 30,
+				"sound": 30,
+				"levelTable": "0/40/60/90/135/250"
+			}
+		},
+		{
+			"id": "hacker",
+			"names": {
+				"zh-Hans": "超级黑客",
+				"ja": "スーパーハッカー",
+				"en": "Hacker",
+				"zh-Hant": "超級駭客"
+			},
+			"tags": [],
+			"unlock": {
+				"zh-Hans": "总监 Lv5 + 制作人 Lv5 + 硬件工程师 Lv5"
+			},
+			"verified": false,
+			"source": "Switch 版程序数据：GameForm.NewGamePara（AddJobType）",
+			"sourceVersion": "Switch 版 v7（更新 458752）",
+			"stats": {
+				"program": 160,
+				"scenario": 150,
+				"graphics": 130,
+				"sound": 130,
+				"levelTable": "0/32/64/128/256/250"
+			}
+		}
+	]
+}

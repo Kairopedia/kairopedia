@@ -1,0 +1,607 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "magazine-mogul",
+	"type": "region",
+	"label": "取材地区与周边城镇",
+	"columns": {
+		"cost": {
+			"label": "取材费用",
+			"suffix": "G"
+		},
+		"unlock": {
+			"label": "开放条件"
+		},
+		"series": {
+			"label": "可能发现的连载"
+		},
+		"projects": {
+			"label": "可能发现的城镇项目"
+		},
+		"items": {
+			"label": "可能发现的道具"
+		},
+		"themes": {
+			"label": "适合主题"
+		},
+		"population": {
+			"label": "人口"
+		},
+		"size": {
+			"label": "面积"
+		},
+		"merge": {
+			"label": "合并费用（G）"
+		},
+		"exchange": {
+			"label": "交换费用（G）"
+		}
+	},
+	"items": [
+		{
+			"id": "region-1",
+			"names": {
+				"zh-Hans": "商店街",
+				"ja": "商店街",
+				"zh-Hant": "商業區"
+			},
+			"stats": {
+				"cost": 350,
+				"unlock": "初始可用",
+				"series": "那是吾辈的猫",
+				"items": "地图：电影院、培训：当日交易",
+				"themes": "购物、将棋、寻宝、跳舞、俳句、猜谜、西瓜、捣年糕、角色扮演、祭典、蛋糕、占卜、圣诞节、麻将、美少女"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/areas.txt 第 1 行",
+			"category": "取材地区",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 explore_events.txt、themes.txt"
+		},
+		{
+			"id": "region-2",
+			"names": {
+				"zh-Hans": "河岸",
+				"zh-Hant": "河岸",
+				"ja": "河原"
+			},
+			"stats": {
+				"cost": 500,
+				"unlock": "初始可用",
+				"projects": "放生鲑鱼、变装大会",
+				"items": "地图：游泳池",
+				"themes": "钓鱼、烤肉、烟花、泳装、露营、西瓜、散步、素描"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/areas.txt 第 2 行",
+			"category": "取材地区",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 explore_events.txt、themes.txt"
+		},
+		{
+			"id": "region-3",
+			"names": {
+				"zh-Hans": "电影院",
+				"ja": "映画館",
+				"zh-Hant": "電影院"
+			},
+			"stats": {
+				"cost": 550,
+				"unlock": "去「商店街」取材（每次350G），找到后使用地图：电影院",
+				"series": "编程语言君、追逐人气偶像！？",
+				"projects": "电影节",
+				"items": "培训：散步",
+				"themes": "约会、音乐剧、冒险、妖怪、圣诞节"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/areas.txt 第 3 行",
+			"category": "取材地区",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 explore_events.txt、themes.txt"
+		},
+		{
+			"id": "region-4",
+			"names": {
+				"zh-Hans": "广场",
+				"ja": "広場",
+				"zh-Hant": "廣場"
+			},
+			"stats": {
+				"cost": 300,
+				"unlock": "初始可用",
+				"projects": "跳蚤市场",
+				"items": "营养液D2012、宣传：与偶像合作、招聘：入职体验",
+				"themes": "购物、躲避球、烤红薯、足球、读书、抓虫子、郊游、烤肉、园艺、拳法、职业摔跤、烟花、跳舞、减肥、体操、高尔夫、露营、滑雪、西瓜、捣年糕、相扑、散步、动力运动、马拉松、棒球"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/areas.txt 第 4 行",
+			"category": "取材地区",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 explore_events.txt、themes.txt"
+		},
+		{
+			"id": "region-5",
+			"names": {
+				"zh-Hans": "游泳池",
+				"zh-Hant": "游泳池",
+				"ja": "プール"
+			},
+			"stats": {
+				"cost": 600,
+				"unlock": "去「河岸」取材（每次500G），找到后使用地图：游泳池",
+				"projects": "滑梯",
+				"items": "培训：阅读报纸",
+				"themes": "减肥、泳装、体操、西瓜、松茸"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/areas.txt 第 5 行",
+			"category": "取材地区",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 explore_events.txt、themes.txt"
+		},
+		{
+			"id": "region-6",
+			"names": {
+				"zh-Hans": "文化馆",
+				"ja": "公民館",
+				"zh-Hant": "文化館"
+			},
+			"stats": {
+				"cost": 350,
+				"series": "下下周恋爱占卜",
+				"projects": "裁缝讲座",
+				"items": "地图：农田、宣传：电车广告",
+				"themes": "躲避球、足球、音乐剧、宴会、将棋、拳法、职业摔跤、烟花、浴衣、猜谜、捣年糕、相扑、祭典、散步、陶艺、蛋糕、美少女"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/areas.txt 第 6 行",
+			"category": "取材地区",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 explore_events.txt、themes.txt"
+		},
+		{
+			"id": "region-7",
+			"names": {
+				"zh-Hans": "树林",
+				"ja": "森林",
+				"zh-Hant": "樹林"
+			},
+			"stats": {
+				"cost": 1000,
+				"projects": "栽培蘑菇",
+				"items": "营养液D2012、地图：神社、宣传：和电视台合作",
+				"themes": "烤红薯、抓虫子、约会、园艺、花粉、收割机、露营、治愈、素描"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/areas.txt 第 7 行",
+			"category": "取材地区",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 explore_events.txt、themes.txt"
+		},
+		{
+			"id": "region-8",
+			"names": {
+				"zh-Hans": "农田",
+				"ja": "畑",
+				"zh-Hant": "農田"
+			},
+			"stats": {
+				"cost": 500,
+				"unlock": "去「文化馆」取材（每次350G），找到后使用地图：农田",
+				"series": "秘书子的回归",
+				"projects": "改良肥料",
+				"themes": "烤红薯、抓虫子、烤肉、园艺、减肥、俳句、收割机、体操、西瓜、远足、松茸"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/areas.txt 第 8 行",
+			"category": "取材地区",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 explore_events.txt、themes.txt"
+		},
+		{
+			"id": "region-9",
+			"names": {
+				"zh-Hans": "山丘",
+				"zh-Hant": "山丘",
+				"ja": "山岳"
+			},
+			"stats": {
+				"cost": 1150,
+				"projects": "山中小屋",
+				"items": "地图：牧场、培训：作诗",
+				"themes": "烤红薯、抓虫子、冒险、收割机、露营、旅馆、竞猜、素描、松茸"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/areas.txt 第 9 行",
+			"category": "取材地区",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 explore_events.txt、themes.txt"
+		},
+		{
+			"id": "region-10",
+			"names": {
+				"zh-Hans": "神社",
+				"zh-Hant": "神社",
+				"ja": "神社"
+			},
+			"stats": {
+				"cost": 800,
+				"unlock": "去「树林」取材（每次1000G），找到后使用地图：神社",
+				"projects": "骑射神事",
+				"items": "转行教科书、宣传：出版社游戏、招聘：一流大学",
+				"themes": "试胆大会、烤红薯、宴会、将棋、俳句、妖怪、浴衣、忍者、治愈、角色扮演、祭典、占卜、松茸、美少女"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/areas.txt 第 10 行",
+			"category": "取材地区",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 explore_events.txt、themes.txt"
+		},
+		{
+			"id": "region-11",
+			"names": {
+				"zh-Hans": "繁华街",
+				"ja": "繁華街",
+				"zh-Hant": "市中心"
+			},
+			"stats": {
+				"cost": 1350,
+				"series": "简单50分钟烹饪",
+				"projects": "时装秀",
+				"items": "培训：使用智能机",
+				"themes": "购物、约会、音乐剧、拼图游戏、珍珠、角色扮演、竞猜、蛋糕、占卜、圣诞节"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/areas.txt 第 11 行",
+			"category": "取材地区",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 explore_events.txt、themes.txt"
+		},
+		{
+			"id": "region-12",
+			"names": {
+				"zh-Hans": "牧场",
+				"zh-Hant": "牧場",
+				"ja": "牧場"
+			},
+			"stats": {
+				"cost": 850,
+				"unlock": "去「山丘」取材（每次1150G），找到后使用地图：牧场",
+				"projects": "浓厚奶酪",
+				"items": "宣传：飞艇",
+				"themes": "购物、抓虫子、约会、烤肉、体操、骑马、散步、陶艺、蛋糕"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/areas.txt 第 12 行",
+			"category": "取材地区",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 explore_events.txt、themes.txt"
+		},
+		{
+			"id": "region-13",
+			"names": {
+				"zh-Hans": "海",
+				"zh-Hant": "海",
+				"ja": "海"
+			},
+			"stats": {
+				"cost": 1500,
+				"projects": "观察鲸鱼",
+				"items": "地图：湖畔、培训：全程马拉松",
+				"themes": "钓鱼、约会、烤肉、寻宝、减肥、泳装、体操、西瓜、珍珠"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/areas.txt 第 13 行",
+			"category": "取材地区",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 explore_events.txt、themes.txt"
+		},
+		{
+			"id": "region-14",
+			"names": {
+				"zh-Hans": "运动公园",
+				"zh-Hant": "運動公園",
+				"ja": "運動公園"
+			},
+			"stats": {
+				"cost": 750,
+				"series": "坂上田村麻吕",
+				"projects": "市民运动会",
+				"items": "转行教科书、地图：体育馆",
+				"themes": "躲避球、烤红薯、足球、读书、郊游、拳法、职业摔跤、打猎、减肥、俳句、体操、高尔夫、滑雪、捣年糕、相扑、祭典、旅馆、散步、马拉松、棒球、素描"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/areas.txt 第 14 行",
+			"category": "取材地区",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 explore_events.txt、themes.txt"
+		},
+		{
+			"id": "region-15",
+			"names": {
+				"zh-Hans": "湖畔",
+				"zh-Hant": "湖畔",
+				"ja": "湖畔"
+			},
+			"stats": {
+				"cost": 800,
+				"unlock": "去「海」取材（每次1500G），找到后使用地图：湖畔",
+				"projects": "钓鱼大会",
+				"items": "培训：绘画培训班、宣传：为体育馆冠名",
+				"themes": "钓鱼、试胆大会、读书、寻宝、浴衣、治愈、旅馆、马拉松、素描、美少女"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/areas.txt 第 15 行",
+			"category": "取材地区",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 explore_events.txt、themes.txt"
+		},
+		{
+			"id": "region-16",
+			"names": {
+				"zh-Hans": "温泉街",
+				"ja": "温泉街",
+				"zh-Hant": "溫泉街"
+			},
+			"stats": {
+				"cost": 1050,
+				"projects": "乘凉浴衣选美",
+				"items": "转行教科书、地图：动物园、招聘：网罗精英",
+				"themes": "购物、试胆大会、宴会、将棋、寻宝、俳句、拼图游戏、收割机、妖怪、浴衣、忍者、珍珠、治愈、祭典、散步、陶艺、占卜、麻将、松茸"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/areas.txt 第 16 行",
+			"category": "取材地区",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 explore_events.txt、themes.txt"
+		},
+		{
+			"id": "region-17",
+			"names": {
+				"zh-Hans": "体育馆",
+				"ja": "体育館",
+				"zh-Hant": "體育館"
+			},
+			"stats": {
+				"cost": 700,
+				"unlock": "去「运动公园」取材（每次750G），找到后使用地图：体育馆",
+				"series": "这里是西新宿派出所",
+				"projects": "空手道培训班",
+				"items": "培训：背诵辞典",
+				"themes": "躲避球、足球、音乐剧、将棋、拳法、职业摔跤、跳舞、减肥、体操、相扑、马拉松"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/areas.txt 第 17 行",
+			"category": "取材地区",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 explore_events.txt、themes.txt"
+		},
+		{
+			"id": "region-18",
+			"names": {
+				"zh-Hans": "教会",
+				"ja": "教会",
+				"zh-Hant": "教堂"
+			},
+			"stats": {
+				"cost": 900,
+				"projects": "结婚典礼",
+				"items": "地图：游乐园、培训：学习打字",
+				"themes": "读书、音乐剧、猜谜、珍珠、治愈、蛋糕、占卜、圣诞节"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/areas.txt 第 18 行",
+			"category": "取材地区",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 explore_events.txt、themes.txt"
+		},
+		{
+			"id": "region-19",
+			"names": {
+				"zh-Hans": "动物园",
+				"zh-Hant": "動物園",
+				"ja": "動物園"
+			},
+			"stats": {
+				"cost": 950,
+				"unlock": "去「温泉街」取材（每次1050G），找到后使用地图：动物园",
+				"projects": "接触体验",
+				"items": "培训：创意训练",
+				"themes": "收割机、散步、素描"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/areas.txt 第 19 行",
+			"category": "取材地区",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 explore_events.txt、themes.txt"
+		},
+		{
+			"id": "region-20",
+			"names": {
+				"zh-Hans": "赛马场",
+				"ja": "競馬場",
+				"zh-Hant": "賽馬場"
+			},
+			"stats": {
+				"cost": 650,
+				"projects": "赛马",
+				"items": "营养液D2012、宣传：宇宙空间站",
+				"themes": "躲避球、郊游、寻宝、打猎、收割机、体操、高尔夫、骑马、竞猜、占卜"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/areas.txt 第 20 行",
+			"category": "取材地区",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 explore_events.txt、themes.txt"
+		},
+		{
+			"id": "region-21",
+			"names": {
+				"zh-Hans": "游乐园",
+				"ja": "遊園地",
+				"zh-Hant": "遊樂園"
+			},
+			"stats": {
+				"cost": 1550,
+				"unlock": "去「教会」取材（每次900G），找到后使用地图：游乐园",
+				"projects": "云霄飞车",
+				"items": "培训：周游日本",
+				"themes": "试胆大会、足球、约会、拼图游戏、妖怪、浴衣、忍者、猜谜、西瓜、相扑、远足、竞猜、棒球、占卜、圣诞节、麻将、美少女"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/areas.txt 第 21 行",
+			"category": "取材地区",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 explore_events.txt、themes.txt"
+		},
+		{
+			"id": "region-c0",
+			"names": {
+				"zh-Hans": "邻居村",
+				"zh-Hant": "鄰居村",
+				"ja": "おとなり村",
+				"en": "Nexton"
+			},
+			"category": "周边城镇",
+			"stats": {
+				"population": 3800,
+				"size": 3,
+				"merge": 40000,
+				"exchange": 5000
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/city.txt 第 1 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "region-c1",
+			"names": {
+				"zh-Hans": "东久留目村",
+				"zh-Hant": "東久留目村",
+				"ja": "東くるーめ村",
+				"en": "East Crouton"
+			},
+			"category": "周边城镇",
+			"stats": {
+				"population": 5400,
+				"size": 3,
+				"merge": 60000,
+				"exchange": 9000
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/city.txt 第 2 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "region-c2",
+			"names": {
+				"zh-Hans": "鬼岩浆村",
+				"zh-Hant": "鬼岩漿村",
+				"ja": "鬼マグマ村",
+				"en": "Magma Town"
+			},
+			"category": "周边城镇",
+			"stats": {
+				"population": 7000,
+				"size": 5,
+				"merge": 85000,
+				"exchange": 13000
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/city.txt 第 3 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "region-c3",
+			"names": {
+				"zh-Hans": "忍者镇",
+				"zh-Hant": "忍者鎮",
+				"ja": "にんじゃ町",
+				"en": "Ninjaville"
+			},
+			"category": "周边城镇",
+			"stats": {
+				"population": 14000,
+				"size": 3,
+				"merge": 121500,
+				"exchange": 15000
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/city.txt 第 4 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "region-c4",
+			"names": {
+				"zh-Hans": "摇篮曲镇",
+				"zh-Hant": "搖籃曲鎮",
+				"ja": "ららばい町",
+				"en": "Sleepytown"
+			},
+			"category": "周边城镇",
+			"stats": {
+				"population": 18600,
+				"size": 3,
+				"merge": 145000,
+				"exchange": 20000
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/city.txt 第 5 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "region-c5",
+			"names": {
+				"zh-Hans": "企鹅镇",
+				"zh-Hant": "企鵝鎮",
+				"ja": "ペンギン町",
+				"en": "Penguinton"
+			},
+			"category": "周边城镇",
+			"stats": {
+				"population": 23100,
+				"size": 5,
+				"merge": 169500,
+				"exchange": 24000
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/city.txt 第 6 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "region-c6",
+			"names": {
+				"zh-Hans": "北阿尔本市",
+				"zh-Hant": "北阿爾本市",
+				"ja": "北アルペン市",
+				"en": "Alpine"
+			},
+			"category": "周边城镇",
+			"stats": {
+				"population": 49500,
+				"size": 4,
+				"merge": 194000,
+				"exchange": 26000
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/city.txt 第 7 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "region-c7",
+			"names": {
+				"zh-Hans": "伊予蜜柑市",
+				"zh-Hant": "伊予蜜柑市",
+				"ja": "いよかん市",
+				"en": "Citron"
+			},
+			"category": "周边城镇",
+			"stats": {
+				"population": 67200,
+				"size": 3,
+				"merge": 208000,
+				"exchange": 31000
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/city.txt 第 8 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "region-c8",
+			"names": {
+				"zh-Hans": "海涅特别区",
+				"zh-Hant": "海涅特別區",
+				"ja": "ハイネス特別区",
+				"en": "Highburg"
+			},
+			"category": "周边城镇",
+			"stats": {
+				"population": 128000,
+				"size": 3,
+				"merge": 247500,
+				"exchange": 35000
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/city.txt 第 9 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		}
+	]
+}

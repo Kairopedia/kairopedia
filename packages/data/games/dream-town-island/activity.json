@@ -1,0 +1,1118 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "dream-town-island",
+	"type": "activity",
+	"label": "植树园培育、城镇计划与居民事件",
+	"columns": {
+		"seed": {
+			"label": "所需种子"
+		},
+		"place": {
+			"label": "培育地点"
+		},
+		"plant": {
+			"label": "培育结果"
+		},
+		"growth": {
+			"label": "所需成长（估算）"
+		},
+		"price": {
+			"label": "地价"
+		},
+		"effect": {
+			"label": "计划效果（限时）"
+		},
+		"strength": {
+			"label": "效果参数"
+		},
+		"cost": {
+			"label": "计划费用"
+		},
+		"shares": {
+			"label": "持股门槛与判定概率（当周符合条件的股份事件只选一个）"
+		},
+		"outcome": {
+			"label": "事件结果"
+		},
+		"gifts": {
+			"label": "事件赠送设施（各1个）"
+		},
+		"limit": {
+			"label": "发生上限"
+		}
+	},
+	"items": [
+		{
+			"id": "items-sd0",
+			"names": {
+				"zh-Hans": "培育岩石"
+			},
+			"stats": {
+				"seed": "压瘪的种子×1",
+				"place": "植树园",
+				"plant": "岩石",
+				"growth": 20,
+				"price": 1
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Seeds.txt 第 1 行（编号 0）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "items-sd1",
+			"names": {
+				"zh-Hans": "培育朴素的树"
+			},
+			"stats": {
+				"seed": "圆形的种子×1",
+				"place": "植树园",
+				"plant": "朴素的树",
+				"growth": 20,
+				"price": 10
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Seeds.txt 第 2 行（编号 1）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "items-sd2",
+			"names": {
+				"zh-Hans": "培育白花三叶草"
+			},
+			"stats": {
+				"seed": "椭圆的种子×1",
+				"place": "植树园",
+				"plant": "白花三叶草",
+				"growth": 20,
+				"price": 13
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Seeds.txt 第 3 行（编号 2）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "items-sd3",
+			"names": {
+				"zh-Hans": "培育笔直的树"
+			},
+			"stats": {
+				"seed": "圆形的种子×2",
+				"place": "植树园",
+				"plant": "笔直的树",
+				"growth": 20,
+				"price": 16
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Seeds.txt 第 4 行（编号 3）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "items-sd4",
+			"names": {
+				"zh-Hans": "培育方形灌木"
+			},
+			"stats": {
+				"seed": "椭圆的种子×2",
+				"place": "植树园",
+				"plant": "方形灌木",
+				"growth": 20,
+				"price": 19
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Seeds.txt 第 5 行（编号 4）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "items-sd5",
+			"names": {
+				"zh-Hans": "培育油菜花"
+			},
+			"stats": {
+				"seed": "椭圆的种子×3",
+				"place": "植树园",
+				"plant": "油菜花",
+				"growth": 20,
+				"price": 21
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Seeds.txt 第 6 行（编号 5）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "items-sd6",
+			"names": {
+				"zh-Hans": "培育冷杉"
+			},
+			"stats": {
+				"seed": "小巧的种子×1",
+				"place": "植树园",
+				"plant": "冷杉",
+				"growth": 24,
+				"price": 24
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Seeds.txt 第 7 行（编号 6）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "items-sd7",
+			"names": {
+				"zh-Hans": "培育郁金香"
+			},
+			"stats": {
+				"seed": "硕大的种子×1",
+				"place": "植树园",
+				"plant": "郁金香",
+				"growth": 24,
+				"price": 28
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Seeds.txt 第 8 行（编号 7）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "items-sd8",
+			"names": {
+				"zh-Hans": "培育小花"
+			},
+			"stats": {
+				"seed": "硕大的种子×3",
+				"place": "植树园",
+				"plant": "小花",
+				"growth": 24,
+				"price": 32
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Seeds.txt 第 9 行（编号 8）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "items-sd9",
+			"names": {
+				"zh-Hans": "培育三色堇"
+			},
+			"stats": {
+				"seed": "硕大的种子×4",
+				"place": "植树园",
+				"plant": "三色堇",
+				"growth": 24,
+				"price": 36
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Seeds.txt 第 10 行（编号 9）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "items-sd10",
+			"names": {
+				"zh-Hans": "培育竹林"
+			},
+			"stats": {
+				"seed": "细长的种子×2",
+				"place": "植树园",
+				"plant": "竹林",
+				"growth": 30,
+				"price": 40
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Seeds.txt 第 11 行（编号 10）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "items-sd11",
+			"names": {
+				"zh-Hans": "培育树林"
+			},
+			"stats": {
+				"seed": "细长的种子×4",
+				"place": "植树园",
+				"plant": "树林",
+				"growth": 30,
+				"price": 52
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Seeds.txt 第 12 行（编号 11）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "items-sd12",
+			"names": {
+				"zh-Hans": "培育樟树"
+			},
+			"stats": {
+				"seed": "扁扁的种子×2",
+				"place": "植树园",
+				"plant": "樟树",
+				"growth": 30,
+				"price": 64
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Seeds.txt 第 13 行（编号 12）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "items-sd13",
+			"names": {
+				"zh-Hans": "培育大波斯菊"
+			},
+			"stats": {
+				"seed": "硕大的种子×8",
+				"place": "植树园",
+				"plant": "大波斯菊",
+				"growth": 30,
+				"price": 76
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Seeds.txt 第 14 行（编号 13）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "items-sd14",
+			"names": {
+				"zh-Hans": "培育鼠尾草"
+			},
+			"stats": {
+				"seed": "带刺的种子×2",
+				"place": "植树园",
+				"plant": "鼠尾草",
+				"growth": 30,
+				"price": 88
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Seeds.txt 第 15 行（编号 14）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "items-sd15",
+			"names": {
+				"zh-Hans": "培育黄杨"
+			},
+			"stats": {
+				"seed": "心形的种子×2",
+				"place": "植树园",
+				"plant": "黄杨",
+				"growth": 30,
+				"price": 100
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Seeds.txt 第 16 行（编号 15）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "items-sd16",
+			"names": {
+				"zh-Hans": "培育杜鹃"
+			},
+			"stats": {
+				"seed": "带刺的种子×5",
+				"place": "植树园",
+				"plant": "杜鹃",
+				"growth": 40,
+				"price": 112
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Seeds.txt 第 17 行（编号 16）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "items-sd17",
+			"names": {
+				"zh-Hans": "培育山茶花"
+			},
+			"stats": {
+				"seed": "温暖的种子×2",
+				"place": "植树园",
+				"plant": "山茶花",
+				"growth": 40,
+				"price": 124
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Seeds.txt 第 18 行（编号 17）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "items-sd18",
+			"names": {
+				"zh-Hans": "培育水仙"
+			},
+			"stats": {
+				"seed": "冰冷的种子×2",
+				"place": "植树园",
+				"plant": "水仙",
+				"growth": 40,
+				"price": 136
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Seeds.txt 第 19 行（编号 18）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "items-sd19",
+			"names": {
+				"zh-Hans": "培育马醉木"
+			},
+			"stats": {
+				"seed": "温暖的种子×5",
+				"place": "植树园",
+				"plant": "马醉木",
+				"growth": 40,
+				"price": 148
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Seeds.txt 第 20 行（编号 19）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "items-sd20",
+			"names": {
+				"zh-Hans": "培育向日葵"
+			},
+			"stats": {
+				"seed": "带刺的种子×7",
+				"place": "植树园",
+				"plant": "向日葵",
+				"growth": 40,
+				"price": 160
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Seeds.txt 第 21 行（编号 20）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "items-sd21",
+			"names": {
+				"zh-Hans": "培育柿子树"
+			},
+			"stats": {
+				"seed": "扁扁的种子×5",
+				"place": "植树园",
+				"plant": "柿子树",
+				"growth": 40,
+				"price": 172
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Seeds.txt 第 22 行（编号 21）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "items-sd22",
+			"names": {
+				"zh-Hans": "培育齿叶木犀"
+			},
+			"stats": {
+				"seed": "心形的种子×5",
+				"place": "植树园",
+				"plant": "齿叶木犀",
+				"growth": 40,
+				"price": 184
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Seeds.txt 第 23 行（编号 22）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "items-sd23",
+			"names": {
+				"zh-Hans": "培育松树"
+			},
+			"stats": {
+				"seed": "方形的种子×3",
+				"place": "植树园",
+				"plant": "松树",
+				"growth": 50,
+				"price": 196
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Seeds.txt 第 24 行（编号 23）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "items-sd24",
+			"names": {
+				"zh-Hans": "培育白玫瑰"
+			},
+			"stats": {
+				"seed": "冰冷的种子×6",
+				"place": "植树园",
+				"plant": "白玫瑰",
+				"growth": 50,
+				"price": 208
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Seeds.txt 第 25 行（编号 24）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "items-sd25",
+			"names": {
+				"zh-Hans": "培育朱槿"
+			},
+			"stats": {
+				"seed": "方形的种子×6",
+				"place": "植树园",
+				"plant": "朱槿",
+				"growth": 50,
+				"price": 220
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Seeds.txt 第 26 行（编号 25）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "items-sd26",
+			"names": {
+				"zh-Hans": "培育紫薇"
+			},
+			"stats": {
+				"seed": "方形的种子×9",
+				"place": "植树园",
+				"plant": "紫薇",
+				"growth": 50,
+				"price": 232
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Seeds.txt 第 27 行（编号 26）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "items-sd27",
+			"names": {
+				"zh-Hans": "培育仙人掌"
+			},
+			"stats": {
+				"seed": "星形的种子×3",
+				"place": "植树园",
+				"plant": "仙人掌",
+				"growth": 50,
+				"price": 244
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Seeds.txt 第 28 行（编号 27）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "items-sd28",
+			"names": {
+				"zh-Hans": "培育绣球花"
+			},
+			"stats": {
+				"seed": "星形的种子×6",
+				"place": "植树园",
+				"plant": "绣球花",
+				"growth": 50,
+				"price": 256
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Seeds.txt 第 29 行（编号 28）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "items-sd29",
+			"names": {
+				"zh-Hans": "培育银杏"
+			},
+			"stats": {
+				"seed": "方形的种子×12",
+				"place": "植树园",
+				"plant": "银杏",
+				"growth": 50,
+				"price": 268
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Seeds.txt 第 30 行（编号 29）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "items-sd30",
+			"names": {
+				"zh-Hans": "培育枫树"
+			},
+			"stats": {
+				"seed": "温暖的种子×9",
+				"place": "植树园",
+				"plant": "枫树",
+				"growth": 50,
+				"price": 280
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Seeds.txt 第 31 行（编号 30）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "items-sd31",
+			"names": {
+				"zh-Hans": "培育桃树"
+			},
+			"stats": {
+				"seed": "方形的种子×15",
+				"place": "植树园",
+				"plant": "桃树",
+				"growth": 50,
+				"price": 292
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Seeds.txt 第 32 行（编号 31）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "items-sd32",
+			"names": {
+				"zh-Hans": "培育槭树"
+			},
+			"stats": {
+				"seed": "方形的种子×18",
+				"place": "植树园",
+				"plant": "槭树",
+				"growth": 50,
+				"price": 304
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Seeds.txt 第 33 行（编号 32）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "items-sd33",
+			"names": {
+				"zh-Hans": "培育苹果树"
+			},
+			"stats": {
+				"seed": "方形的种子×21",
+				"place": "植树园",
+				"plant": "苹果树",
+				"growth": 50,
+				"price": 316
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Seeds.txt 第 34 行（编号 33）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "items-sd34",
+			"names": {
+				"zh-Hans": "培育樱树"
+			},
+			"stats": {
+				"seed": "梦幻的种子×4",
+				"place": "植树园",
+				"plant": "樱树",
+				"growth": 55,
+				"price": 328
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Seeds.txt 第 35 行（编号 34）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "items-sd35",
+			"names": {
+				"zh-Hans": "培育梅树"
+			},
+			"stats": {
+				"seed": "星形的种子×11",
+				"place": "植树园",
+				"plant": "梅树",
+				"growth": 55,
+				"price": 340
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Seeds.txt 第 36 行（编号 35）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "items-sd36",
+			"names": {
+				"zh-Hans": "培育紫藤架"
+			},
+			"stats": {
+				"seed": "梦幻的种子×7",
+				"place": "植树园",
+				"plant": "紫藤架",
+				"growth": 55,
+				"price": 352
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Seeds.txt 第 37 行（编号 36）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "items-sd37",
+			"names": {
+				"zh-Hans": "培育睡莲"
+			},
+			"stats": {
+				"seed": "梦幻的种子×11",
+				"place": "植树园",
+				"plant": "睡莲",
+				"growth": 55,
+				"price": 364
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Seeds.txt 第 38 行（编号 37）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "items-sd38",
+			"names": {
+				"zh-Hans": "培育罗汉柏"
+			},
+			"stats": {
+				"seed": "梦幻的种子×14",
+				"place": "植树园",
+				"plant": "罗汉柏",
+				"growth": 55,
+				"price": 376
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Seeds.txt 第 39 行（编号 38）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "items-sd39",
+			"names": {
+				"zh-Hans": "培育枝垂樱"
+			},
+			"stats": {
+				"seed": "梦幻的种子×20",
+				"place": "植树园",
+				"plant": "枝垂樱",
+				"growth": 80,
+				"price": 388
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Seeds.txt 第 40 行（编号 39）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "items-sd40",
+			"names": {
+				"zh-Hans": "培育传说中的树"
+			},
+			"stats": {
+				"seed": "梦幻的种子×24",
+				"place": "植树园",
+				"plant": "传说中的树",
+				"growth": 80,
+				"price": 400
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Seeds.txt 第 41 行（编号 40）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "requests-p0",
+			"names": {
+				"zh-Hans": "公园使用率提升",
+				"zh-Hant": "公園使用率UP",
+				"ja": "公園利用率UP",
+				"en": "Park Use Boost"
+			},
+			"category": "城镇计划",
+			"stats": {
+				"effect": "在一段时间内，公园使用率提升＋亲密度提升。",
+				"strength": 200,
+				"cost": "50G",
+				"shares": "15股：35%；30股：45%；60股：55%；90股：65%；100股：75%"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/TownRevitalization.txt 第 1 行（编号 0）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据OwnerEvent.txt 第 1 行（编号 0）、OwnerEvent.txt 第 2 行（编号 1）、OwnerEvent.txt 第 3 行（编号 2）、OwnerEvent.txt 第 4 行（编号 3）、OwnerEvent.txt 第 5 行（编号 4）"
+		},
+		{
+			"id": "requests-p1",
+			"names": {
+				"zh-Hans": "闪耀学习周",
+				"zh-Hant": "閃閃發光學習週",
+				"ja": "きらめき学習週間",
+				"en": "Study Group Week"
+			},
+			"category": "城镇计划",
+			"stats": {
+				"effect": "在一段时间内，提升获得点数的概率。",
+				"strength": 30,
+				"cost": "200G",
+				"shares": "15股：35%；30股：45%；60股：55%；90股：65%；100股：75%"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/TownRevitalization.txt 第 2 行（编号 1）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据OwnerEvent.txt 第 1 行（编号 0）、OwnerEvent.txt 第 2 行（编号 1）、OwnerEvent.txt 第 3 行（编号 2）、OwnerEvent.txt 第 4 行（编号 3）、OwnerEvent.txt 第 5 行（编号 4）"
+		},
+		{
+			"id": "requests-p2",
+			"names": {
+				"zh-Hans": "肌肉锻炼周",
+				"zh-Hant": "肌肉筋骨鍛鍊週",
+				"ja": "マッスル筋トレウィーク",
+				"en": "Week-Long Workouts"
+			},
+			"category": "城镇计划",
+			"stats": {
+				"effect": "在一段时间内，提升获得能力的概率。",
+				"strength": 80,
+				"cost": "300G",
+				"shares": "15股：35%；30股：45%；60股：55%；90股：65%；100股：75%"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/TownRevitalization.txt 第 3 行（编号 2）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据OwnerEvent.txt 第 1 行（编号 0）、OwnerEvent.txt 第 2 行（编号 1）、OwnerEvent.txt 第 3 行（编号 2）、OwnerEvent.txt 第 4 行（编号 3）、OwnerEvent.txt 第 5 行（编号 4）"
+		},
+		{
+			"id": "requests-p3",
+			"names": {
+				"zh-Hans": "大量购买率提升",
+				"zh-Hant": "大量購買率UP",
+				"ja": "大量購入率UP",
+				"en": "Spree Chance Boost"
+			},
+			"category": "城镇计划",
+			"stats": {
+				"effect": "在一段时间内，将更容易发生大量购买。",
+				"strength": 30,
+				"cost": "100G",
+				"shares": "15股：35%；30股：45%；60股：55%；90股：65%；100股：75%"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/TownRevitalization.txt 第 4 行（编号 3）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据OwnerEvent.txt 第 1 行（编号 0）、OwnerEvent.txt 第 2 行（编号 1）、OwnerEvent.txt 第 3 行（编号 2）、OwnerEvent.txt 第 4 行（编号 3）、OwnerEvent.txt 第 5 行（编号 4）"
+		},
+		{
+			"id": "requests-p4",
+			"names": {
+				"zh-Hans": "工资提升",
+				"zh-Hant": "薪資UP",
+				"ja": "給料UP",
+				"en": "Salary Boost"
+			},
+			"category": "城镇计划",
+			"stats": {
+				"effect": "在一段时间内，将获得更多工资。",
+				"strength": 100,
+				"cost": "300G",
+				"shares": "15股：35%；30股：45%；60股：55%；90股：65%；100股：75%"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/TownRevitalization.txt 第 5 行（编号 4）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据OwnerEvent.txt 第 1 行（编号 0）、OwnerEvent.txt 第 2 行（编号 1）、OwnerEvent.txt 第 3 行（编号 2）、OwnerEvent.txt 第 4 行（编号 3）、OwnerEvent.txt 第 5 行（编号 4）"
+		},
+		{
+			"id": "requests-p5",
+			"names": {
+				"zh-Hans": "移动距离增加",
+				"zh-Hant": "移動距離UP",
+				"ja": "移動距離UP",
+				"en": "Range Boost"
+			},
+			"category": "城镇计划",
+			"stats": {
+				"effect": "在一段时间内，增加移动距离。",
+				"strength": 10,
+				"cost": "200G",
+				"shares": "15股：35%；30股：45%；60股：55%；90股：65%；100股：75%"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/TownRevitalization.txt 第 6 行（编号 5）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据OwnerEvent.txt 第 1 行（编号 0）、OwnerEvent.txt 第 2 行（编号 1）、OwnerEvent.txt 第 3 行（编号 2）、OwnerEvent.txt 第 4 行（编号 3）、OwnerEvent.txt 第 5 行（编号 4）"
+		},
+		{
+			"id": "requests-p6",
+			"names": {
+				"zh-Hans": "幸福感提升",
+				"zh-Hant": "幸福度UP",
+				"ja": "幸福度UP",
+				"en": "Happiness Boost"
+			},
+			"category": "城镇计划",
+			"stats": {
+				"effect": "在一段时间内，将更容易提升居民的幸福感。",
+				"strength": 50,
+				"cost": "300G",
+				"shares": "15股：35%；30股：45%；60股：55%；90股：65%；100股：75%"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/TownRevitalization.txt 第 7 行（编号 6）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据OwnerEvent.txt 第 1 行（编号 0）、OwnerEvent.txt 第 2 行（编号 1）、OwnerEvent.txt 第 3 行（编号 2）、OwnerEvent.txt 第 4 行（编号 3）、OwnerEvent.txt 第 5 行（编号 4）"
+		},
+		{
+			"id": "requests-p7",
+			"names": {
+				"zh-Hans": "和宠物外出",
+				"zh-Hant": "和寵物一起出門",
+				"ja": "ペットとおでかけ",
+				"en": "Walking the Dog"
+			},
+			"category": "城镇计划",
+			"stats": {
+				"effect": "在一段时间内，提升和宠物外出的概率。",
+				"cost": "400G",
+				"shares": "15股：35%；30股：45%；60股：55%；90股：65%；100股：75%"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/TownRevitalization.txt 第 8 行（编号 7）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据OwnerEvent.txt 第 1 行（编号 0）、OwnerEvent.txt 第 2 行（编号 1）、OwnerEvent.txt 第 3 行（编号 2）、OwnerEvent.txt 第 4 行（编号 3）、OwnerEvent.txt 第 5 行（编号 4）"
+		},
+		{
+			"id": "requests-p8",
+			"names": {
+				"zh-Hans": "发动爆气",
+				"zh-Hant": "氣場發動",
+				"ja": "オーラ発動",
+				"en": "Aura Burst"
+			},
+			"category": "城镇计划",
+			"stats": {
+				"effect": "在一段时间内，将可能发动爆气。",
+				"cost": "250G",
+				"shares": "15股：35%；30股：45%；60股：55%；90股：65%；100股：75%"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/TownRevitalization.txt 第 9 行（编号 8）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据OwnerEvent.txt 第 1 行（编号 0）、OwnerEvent.txt 第 2 行（编号 1）、OwnerEvent.txt 第 3 行（编号 2）、OwnerEvent.txt 第 4 行（编号 3）、OwnerEvent.txt 第 5 行（编号 4）"
+		},
+		{
+			"id": "life-1340",
+			"names": {
+				"zh-Hans": "举行婚礼"
+			},
+			"category": "居民事件",
+			"unlock": {
+				"zh-Hans": "两位居民成为情侣，城内建有婚礼会场。"
+			},
+			"stats": {
+				"outcome": "一段时间后结婚，搬进同一间房屋。"
+			},
+			"verified": false,
+			"source": "A57 v1.5.0 · language/Towns_SC.csv #01340"
+		},
+		{
+			"id": "life-3072",
+			"names": {
+				"zh-Hans": "生育下一代"
+			},
+			"category": "居民事件",
+			"unlock": {
+				"zh-Hans": "居民已婚，并将家改建为能住三人的住宅。"
+			},
+			"stats": {
+				"outcome": "孩子会继承父母的能力和住所。"
+			},
+			"verified": false,
+			"source": "A57 v1.5.0 · language/Towns_SC.csv #03072"
+		},
+		{
+			"id": "life-3072-return",
+			"names": {
+				"zh-Hans": "迎接孩子归来"
+			},
+			"category": "居民事件",
+			"unlock": {
+				"zh-Hans": "孩子成年离城历练后，准备好空地。"
+			},
+			"stats": {
+				"outcome": "孩子历练结束后可以回到城里。"
+			},
+			"verified": false,
+			"source": "A57 v1.5.0 · language/Towns_SC.csv #03072"
+		},
+		{
+			"id": "life-1339",
+			"names": {
+				"zh-Hans": "申请参加竞赛"
+			},
+			"category": "居民事件",
+			"unlock": {
+				"zh-Hans": "居民已有爱好，并多次光顾符合爱好的设施。"
+			},
+			"stats": {
+				"outcome": "居民会申请参赛。夺冠能提升居民级别，首次赢得该竞赛还会获得特别的雕像。"
+			},
+			"verified": false,
+			"source": "A57 v1.5.0 · language/Towns_SC.csv #01339"
+		},
+		{
+			"id": "events-ev102",
+			"names": {
+				"zh-Hans": "迎接居民48号（事件102）"
+			},
+			"category": "居民事件",
+			"unlock": {
+				"zh-Hans": "男性居民：1以上、女性居民：恰好0"
+			},
+			"stats": {
+				"limit": "一次",
+				"outcome": "居民48号迁入，触发事件104。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Event.txt 第 29 行（编号 102）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "events-ev103",
+			"names": {
+				"zh-Hans": "迎接居民1号（事件103）"
+			},
+			"category": "居民事件",
+			"unlock": {
+				"zh-Hans": "男性居民：恰好0、女性居民：1以上"
+			},
+			"stats": {
+				"limit": "一次",
+				"outcome": "居民1号迁入，触发事件104。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Event.txt 第 30 行（编号 103）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "events-ev104",
+			"names": {
+				"zh-Hans": "市政厅与拆除功能（事件104）"
+			},
+			"category": "居民事件",
+			"unlock": {
+				"zh-Hans": "事件102或103触发（城里只有男性居民或只有女性居民）"
+			},
+			"stats": {
+				"limit": "一次",
+				"gifts": "市政厅、饮水处、时钟"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Event.txt 第 31 行（编号 104）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据ChipModel.txt 第 154 行（编号 5000）、ChipModel.txt 第 47 行（编号 3008）、ChipModel.txt 第 229 行（编号 8002）"
+		},
+		{
+			"id": "events-ev105",
+			"names": {
+				"zh-Hans": "两位居民的店铺（事件105）"
+			},
+			"category": "居民事件",
+			"unlock": {
+				"zh-Hans": "居民数量：2以上"
+			},
+			"stats": {
+				"limit": "一次",
+				"gifts": "糕团店、蔬菜店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Event.txt 第 32 行（编号 105）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据ChipModel.txt 第 81 行（编号 4012）、ChipModel.txt 第 82 行（编号 4013）"
+		},
+		{
+			"id": "events-ev127",
+			"names": {
+				"zh-Hans": "幸福感满值的地面奖励（事件127）"
+			},
+			"category": "居民事件",
+			"unlock": {
+				"zh-Hans": "城市级别超大城市以上、幸福感达到最大的居民：3以上、周：恰好4"
+			},
+			"stats": {
+				"limit": "一次",
+				"gifts": "草地、泥土地、万年夏季的地面、万年秋季的地面、万年雪封的地面、万年春季的草地"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Event.txt 第 54 行（编号 127）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "events-ev169",
+			"names": {
+				"zh-Hans": "请愿失败援助（事件169）"
+			},
+			"category": "居民事件",
+			"unlock": {
+				"zh-Hans": "失败的请愿：1以上"
+			},
+			"stats": {
+				"limit": "一次",
+				"outcome": "获得速读本、浓厚蛋白冲剂、高科技美容仪、秘密笔记各1个。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Event.txt 第 96 行（编号 169）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "events-ev188",
+			"names": {
+				"zh-Hans": "生病时的援助（事件188）"
+			},
+			"category": "居民事件",
+			"unlock": {
+				"zh-Hans": "生病的居民：1以上"
+			},
+			"stats": {
+				"limit": "一次",
+				"outcome": "获得活力灵药1个。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Event.txt 第 115 行（编号 188）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "events-ev280",
+			"names": {
+				"zh-Hans": "开罗君的赠礼（事件280）"
+			},
+			"category": "居民事件",
+			"unlock": {
+				"zh-Hans": "开罗君住在城镇里"
+			},
+			"stats": {
+				"limit": "一次",
+				"gifts": "开罗大厦"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Event.txt 第 207 行（编号 280）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "events-ev281",
+			"names": {
+				"zh-Hans": "软子姬的赠礼（事件281）"
+			},
+			"category": "居民事件",
+			"unlock": {
+				"zh-Hans": "开罗姬住在城镇里"
+			},
+			"stats": {
+				"limit": "一次",
+				"gifts": "城堡"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Event.txt 第 208 行（编号 281）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "events-ev285",
+			"names": {
+				"zh-Hans": "高级称号奖励（事件285）"
+			},
+			"category": "居民事件",
+			"unlock": {
+				"zh-Hans": "已获得称号（高级）：恰好26"
+			},
+			"stats": {
+				"limit": "一次",
+				"gifts": "忠犬雕像"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Event.txt 第 212 行（编号 285）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "events-ev286",
+			"names": {
+				"zh-Hans": "超高级称号奖励（事件286）"
+			},
+			"category": "居民事件",
+			"unlock": {
+				"zh-Hans": "已获得称号（超高级）：恰好26"
+			},
+			"stats": {
+				"limit": "一次",
+				"gifts": "开罗雕像"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Event.txt 第 213 行（编号 286）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		}
+	]
+}

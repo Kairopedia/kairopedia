@@ -1,0 +1,1569 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "skating-rink-story",
+	"type": "quest",
+	"label": "邮件委托与邀请",
+	"columns": {
+		"sender": {
+			"label": "邮件发件人"
+		},
+		"cost": {
+			"label": "委托费用"
+		},
+		"town": {
+			"label": "委托所在城市"
+		},
+		"need": {
+			"label": "邮件出现条件"
+		},
+		"wish": {
+			"label": "愿望"
+		},
+		"diff": {
+			"label": "邀请难度（估算）"
+		},
+		"shop": {
+			"label": "商店优先（%）"
+		},
+		"skate": {
+			"label": "滑冰优先（%）"
+		},
+		"coach": {
+			"label": "教练要求"
+		},
+		"invite": {
+			"label": "邀请对象"
+		},
+		"time": {
+			"label": "所需时间（估算）"
+		},
+		"result": {
+			"label": "邮件成功效果"
+		}
+	},
+	"items": [
+		{
+			"id": "quest-q11",
+			"names": {
+				"zh-Hans": "营业建议",
+				"ja": "営業の提案",
+				"en": "Advertising Proposal",
+				"zh-Hant": "提議招攬客群"
+			},
+			"stats": {
+				"sender": "须部凛子",
+				"cost": 30000
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 2 行（编号 11）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据charas.txt 第 134 行（编号 500）",
+			"verified": false,
+			"category": "投资"
+		},
+		{
+			"id": "quest-q12",
+			"names": {
+				"zh-Hans": "善用装饰",
+				"ja": "インテリアの活用",
+				"en": "Interior Design",
+				"zh-Hant": "活用室內裝飾品"
+			},
+			"stats": {
+				"sender": "须部凛子",
+				"cost": 20000
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 3 行（编号 12）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据charas.txt 第 134 行（编号 500）",
+			"verified": false,
+			"category": "投资"
+		},
+		{
+			"id": "quest-q13",
+			"names": {
+				"zh-Hans": "寻找外部教练",
+				"ja": "外部コーチ探し",
+				"en": "Looking for a Coach",
+				"zh-Hant": "尋找外部教練"
+			},
+			"stats": {
+				"sender": "须部凛子",
+				"cost": 40000
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 4 行（编号 13）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据charas.txt 第 134 行（编号 500）",
+			"verified": false,
+			"category": "投资"
+		},
+		{
+			"id": "quest-q30",
+			"names": {
+				"zh-Hans": "寻找道具",
+				"ja": "アイテム探し",
+				"en": "Scavenger Hunt",
+				"zh-Hant": "尋找道具"
+			},
+			"stats": {
+				"sender": "阿南商会",
+				"cost": 30000,
+				"time": "400%",
+				"result": "新道具：坐垫×2；新道具：滑冰教材×2"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 5 行（编号 30）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 charas.txt 第 136 行（编号 502）",
+			"verified": false,
+			"category": "投资"
+		},
+		{
+			"id": "quest-q35",
+			"names": {
+				"zh-Hans": "请购买道具",
+				"ja": "道具を買って欲しい",
+				"en": "Tools, Pretty Please",
+				"zh-Hant": "想買道具"
+			},
+			"stats": {
+				"sender": "森野熊克斯",
+				"cost": 100000,
+				"need": "事件121（由其他事件或研究触发）",
+				"result": "向上扩建土地（+2）"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 6 行（编号 35）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 charas.txt 第 135 行（编号 501）、events.txt 第 122 行（编号 121）",
+			"verified": false,
+			"category": "投资"
+		},
+		{
+			"id": "quest-q40",
+			"names": {
+				"zh-Hans": "增加研究进行数量",
+				"ja": "研究実行数の増加",
+				"en": "More Research at Once",
+				"zh-Hant": "增加研究執行數量"
+			},
+			"stats": {
+				"sender": "须部凛子",
+				"cost": 200000
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 7 行（编号 40）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据charas.txt 第 134 行（编号 500）",
+			"verified": false,
+			"category": "投资"
+		},
+		{
+			"id": "quest-q200",
+			"names": {
+				"zh-Hans": "开设小卖部",
+				"ja": "売店の出店",
+				"en": "New Shop",
+				"zh-Hant": "開設小賣店"
+			},
+			"stats": {
+				"sender": "小卖部老板",
+				"cost": 12000,
+				"need": "事件88（第1年8月12:00或之后）",
+				"result": "新设施可用：小卖部"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 8 行（编号 200）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 charas.txt 第 132 行（编号 450）、events.txt 第 92 行（编号 88）",
+			"verified": false,
+			"category": "投资"
+		},
+		{
+			"id": "quest-q210",
+			"names": {
+				"zh-Hans": "地下通道工程",
+				"ja": "地下道の工事",
+				"en": "Underground Construction",
+				"zh-Hant": "地下道的工程"
+			},
+			"stats": {
+				"sender": "森野熊克斯",
+				"cost": 200000,
+				"need": "事件178（由其他事件或研究触发）",
+				"result": "新设施可用：自动扶梯"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 9 行（编号 210）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 charas.txt 第 135 行（编号 501）、events.txt 第 174 行（编号 178）",
+			"verified": false,
+			"category": "投资"
+		},
+		{
+			"id": "quest-q50",
+			"names": {
+				"zh-Hans": "想要门票费",
+				"ja": "チケット代が欲しい",
+				"en": "Ticket Funds",
+				"zh-Hant": "想要票券費"
+			},
+			"stats": {
+				"sender": "粗点心店老板",
+				"cost": 10000,
+				"town": "阳光市",
+				"need": "事件113（由其他事件或研究触发）",
+				"result": "新顾客类型：粗点心店老板"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 10 行（编号 50）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 events.txt 第 115 行（编号 113）",
+			"verified": false,
+			"category": "投资"
+		},
+		{
+			"id": "quest-q100",
+			"names": {
+				"zh-Hans": "第一次滑冰",
+				"ja": "初めてのスケート",
+				"en": "My First Time on Ice",
+				"zh-Hant": "第一次滑冰"
+			},
+			"stats": {
+				"sender": "消防员",
+				"cost": 7500,
+				"town": "阳光市",
+				"diff": "20",
+				"shop": "50",
+				"skate": "50",
+				"result": "新顾客类型：消防员"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 11 行（编号 100）",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"verified": false,
+			"category": "邀请滑冰者"
+		},
+		{
+			"id": "quest-q102",
+			"names": {
+				"zh-Hans": "好友推荐",
+				"ja": "友達紹介",
+				"en": "Friend Referral",
+				"zh-Hant": "朋友的介紹"
+			},
+			"stats": {
+				"sender": "缝纫工",
+				"cost": 10000,
+				"town": "阳光市",
+				"need": "粗点心店老板的常客点数达到30以上",
+				"diff": "30",
+				"shop": "40",
+				"skate": "60",
+				"coach": "魅力、男",
+				"result": "新顾客类型：缝纫工"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 12 行（编号 102）",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"verified": false,
+			"category": "邀请滑冰者"
+		},
+		{
+			"id": "quest-q103",
+			"names": {
+				"zh-Hans": "培训费赞助",
+				"ja": "受講料の援助",
+				"en": "Programming Funds",
+				"zh-Hant": "贊助補習費"
+			},
+			"stats": {
+				"sender": "自由职业者",
+				"cost": 20500,
+				"town": "阳光市",
+				"need": "自由职业者的常客点数达到30以上",
+				"result": "新顾客类型：居家办公者"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 13 行（编号 103）",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"verified": false,
+			"category": "投资"
+		},
+		{
+			"id": "quest-q104",
+			"names": {
+				"zh-Hans": "防寒服赞助",
+				"ja": "防寒着の援助",
+				"en": "Winter Gear",
+				"zh-Hant": "贊助防寒衣"
+			},
+			"stats": {
+				"sender": "主妇",
+				"cost": 24500,
+				"town": "阳光市",
+				"need": "主妇的常客点数达到30以上",
+				"result": "新顾客类型：饲养员"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 14 行（编号 104）",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"verified": false,
+			"category": "投资"
+		},
+		{
+			"id": "quest-q105",
+			"names": {
+				"zh-Hans": "寻找变装道具",
+				"ja": "変装グッズ探し",
+				"en": "Grandpa in Disguise",
+				"zh-Hant": "尋找變裝道具"
+			},
+			"stats": {
+				"sender": "退休人员",
+				"cost": 29500,
+				"town": "阳光市",
+				"need": "退休人员的常客点数达到30以上",
+				"result": "新顾客类型：早熟的孩子"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 15 行（编号 105）",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"verified": false,
+			"category": "投资"
+		},
+		{
+			"id": "quest-q106",
+			"names": {
+				"zh-Hans": "没有好去处！",
+				"ja": "お出かけ先が無い！",
+				"en": "Nowhere to Go!",
+				"zh-Hant": "沒地方可去！"
+			},
+			"stats": {
+				"sender": "邻家家族",
+				"cost": 20500,
+				"town": "阳光市",
+				"need": "阳光市居民的平均常客点数达到40以上",
+				"wish": "很有趣",
+				"diff": "35",
+				"shop": "60",
+				"skate": "40",
+				"result": "新顾客类型：邻家家族"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 16 行（编号 106）",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"verified": false,
+			"category": "邀请滑冰者"
+		},
+		{
+			"id": "quest-q0",
+			"names": {
+				"zh-Hans": "学园都市长的视察",
+				"ja": "学園都市長の視察",
+				"en": "Studie City Mayor Request",
+				"zh-Hant": "學園都市長的視察"
+			},
+			"stats": {
+				"sender": "学园都市长",
+				"cost": 38000,
+				"need": "事件158（阳光市居民的平均常客点数达到50以上）",
+				"diff": "40",
+				"shop": "50",
+				"skate": "50",
+				"coach": "指导",
+				"result": "可以搬到学园都市"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 17 行（编号 0）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 events.txt 第 154 行（编号 158）",
+			"verified": false,
+			"category": "搬到其他城镇"
+		},
+		{
+			"id": "quest-q107",
+			"names": {
+				"zh-Hans": "想招聘校医",
+				"ja": "校医を招きたい",
+				"en": "School Nurse Wanted",
+				"zh-Hant": "想招聘校醫"
+			},
+			"stats": {
+				"sender": "教师",
+				"cost": 45500,
+				"town": "学园都市",
+				"need": "教师的常客点数达到30以上",
+				"result": "新顾客类型：校医"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 18 行（编号 107）",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"verified": false,
+			"category": "投资"
+		},
+		{
+			"id": "quest-q108",
+			"names": {
+				"zh-Hans": "创意菜谱",
+				"ja": "献立のアイデア",
+				"en": "Dinner Ideas?",
+				"zh-Hant": "菜單的靈感"
+			},
+			"stats": {
+				"sender": "厨师",
+				"cost": 30500,
+				"town": "学园都市",
+				"need": "男学生的常客点数达到30以上",
+				"wish": "美食",
+				"diff": "50",
+				"shop": "60",
+				"skate": "40",
+				"result": "新顾客类型：厨师"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 19 行（编号 108）",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"verified": false,
+			"category": "邀请滑冰者"
+		},
+		{
+			"id": "quest-q109",
+			"names": {
+				"zh-Hans": "报考费赞助",
+				"ja": "受験料の援助",
+				"en": "Support My Studies",
+				"zh-Hant": "贊助報考費"
+			},
+			"stats": {
+				"sender": "勤务员",
+				"cost": 58000,
+				"town": "学园都市",
+				"need": "勤务员的常客点数达到30以上",
+				"result": "新顾客类型：校长"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 20 行（编号 109）",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"verified": false,
+			"category": "投资"
+		},
+		{
+			"id": "quest-q110",
+			"names": {
+				"zh-Hans": "开发实验机器",
+				"ja": "実験機器の開発",
+				"en": "Experimenting Around",
+				"zh-Hant": "開發實驗機器"
+			},
+			"stats": {
+				"sender": "天才少年",
+				"cost": 64500,
+				"town": "学园都市",
+				"need": "天才少年的常客点数达到30以上",
+				"result": "新顾客类型：花子小姐"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 21 行（编号 110）",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"verified": false,
+			"category": "投资"
+		},
+		{
+			"id": "quest-q111",
+			"names": {
+				"zh-Hans": "寻找占卜师",
+				"ja": "占い師探し",
+				"en": "Looking for a Fortune-Teller",
+				"zh-Hant": "尋找占卜師"
+			},
+			"stats": {
+				"sender": "女学生",
+				"cost": 71500,
+				"town": "学园都市",
+				"need": "女学生的常客点数达到30以上",
+				"result": "新顾客类型：占卜师"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 22 行（编号 111）",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"verified": false,
+			"category": "投资"
+		},
+		{
+			"id": "quest-q112",
+			"names": {
+				"zh-Hans": "纪念日约会",
+				"ja": "記念日デート",
+				"en": "Anniversary Date",
+				"zh-Hant": "紀念日約會"
+			},
+			"stats": {
+				"sender": "年轻情侣",
+				"cost": 47500,
+				"town": "学园都市",
+				"need": "学园都市居民的平均常客点数达到50以上",
+				"wish": "记忆深刻",
+				"diff": "65",
+				"shop": "60",
+				"skate": "40",
+				"result": "新顾客类型：年轻情侣"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 23 行（编号 112）",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"verified": false,
+			"category": "邀请滑冰者"
+		},
+		{
+			"id": "quest-q1",
+			"names": {
+				"zh-Hans": "舞菇市长的视察",
+				"ja": "まいたけ市長の視察",
+				"en": "Arctic City Mayor Request",
+				"zh-Hant": "舞菇市長的視察"
+			},
+			"stats": {
+				"sender": "舞菇市长",
+				"cost": 65500,
+				"need": "事件159（学园都市居民的平均常客点数达到50以上）",
+				"diff": "75",
+				"shop": "50",
+				"skate": "50",
+				"coach": "技术",
+				"result": "可以搬到舞菇市"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 24 行（编号 1）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 events.txt 第 155 行（编号 159）",
+			"verified": false,
+			"category": "搬到其他城镇"
+		},
+		{
+			"id": "quest-q113",
+			"names": {
+				"zh-Hans": "淘气孙子",
+				"ja": "わんぱくな孫",
+				"en": "Prankster Grandson",
+				"zh-Hant": "淘氣孫子"
+			},
+			"stats": {
+				"sender": "雪像技师",
+				"cost": 50500,
+				"town": "舞菇市",
+				"need": "雪像技师的常客点数达到30以上",
+				"diff": "85",
+				"shop": "50",
+				"skate": "50",
+				"coach": "体力",
+				"invite": "淘气男孩",
+				"result": "新顾客类型：淘气男孩"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 25 行（编号 113）",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"verified": false,
+			"category": "邀请滑冰者"
+		},
+		{
+			"id": "quest-q114",
+			"names": {
+				"zh-Hans": "企鹅的视察",
+				"ja": "ペンギン観察",
+				"en": "Penguin Observation",
+				"zh-Hant": "觀察企鵝"
+			},
+			"stats": {
+				"sender": "滑冰选手",
+				"cost": 92500,
+				"town": "舞菇市",
+				"need": "滑冰选手的常客点数达到30以上",
+				"result": "新顾客类型：企鹅爱好者"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 26 行（编号 114）",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"verified": false,
+			"category": "投资"
+		},
+		{
+			"id": "quest-q115",
+			"names": {
+				"zh-Hans": "想要打猎用具",
+				"ja": "狩り道具が欲しい",
+				"en": "I Need Fishing Equipment",
+				"zh-Hant": "想要打獵裝備"
+			},
+			"stats": {
+				"sender": "外来人员",
+				"cost": 101000,
+				"town": "舞菇市",
+				"need": "外来人员的常客点数达到30以上",
+				"result": "新顾客类型：冬季猎人"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 27 行（编号 115）",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"verified": false,
+			"category": "投资"
+		},
+		{
+			"id": "quest-q116",
+			"names": {
+				"zh-Hans": "寻人启事",
+				"ja": "人探しのお願い",
+				"en": "Looking for Someone",
+				"zh-Hant": "尋人請託"
+			},
+			"stats": {
+				"sender": "铲雪高手",
+				"cost": 110000,
+				"town": "舞菇市",
+				"need": "铲雪高手的常客点数达到30以上",
+				"result": "新顾客类型：雪女"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 28 行（编号 116）",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"verified": false,
+			"category": "投资"
+		},
+		{
+			"id": "quest-q117",
+			"names": {
+				"zh-Hans": "靠刨冰发财",
+				"ja": "かき氷で大儲け",
+				"en": "Shaved Ice Easy Money",
+				"zh-Hant": "靠刨冰賺大錢"
+			},
+			"stats": {
+				"sender": "雪国小姐",
+				"cost": 119000,
+				"town": "舞菇市",
+				"need": "雪国小姐的常客点数达到30以上",
+				"result": "新顾客类型：刨冰店老板"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 29 行（编号 117）",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"verified": false,
+			"category": "投资"
+		},
+		{
+			"id": "quest-q118",
+			"names": {
+				"zh-Hans": "南极探险",
+				"ja": "南極探検",
+				"en": "Antarctic Expedition",
+				"zh-Hant": "南極探險"
+			},
+			"stats": {
+				"sender": "探险队",
+				"cost": 77000,
+				"town": "舞菇市",
+				"need": "舞菇市居民的平均常客点数达到50以上",
+				"diff": "100",
+				"shop": "50",
+				"skate": "50",
+				"coach": "技术",
+				"result": "新顾客类型：探险队"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 30 行（编号 118）",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"verified": false,
+			"category": "邀请滑冰者"
+		},
+		{
+			"id": "quest-q2",
+			"names": {
+				"zh-Hans": "番木瓜市长的视察",
+				"ja": "パパイヤ市長の視察",
+				"en": "Tropica City Mayor Request",
+				"zh-Hant": "木瓜市長的視察"
+			},
+			"stats": {
+				"sender": "番木瓜市长",
+				"cost": 113500,
+				"need": "事件160（舞菇市居民的平均常客点数达到50以上）",
+				"wish": "很有趣",
+				"diff": "110",
+				"shop": "50",
+				"skate": "50",
+				"result": "可以搬到番木瓜市"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 31 行（编号 2）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 events.txt 第 156 行（编号 160）",
+			"verified": false,
+			"category": "搬到其他城镇"
+		},
+		{
+			"id": "quest-q119",
+			"names": {
+				"zh-Hans": "想开办学习会",
+				"ja": "勉強会を開きたい",
+				"en": "Study Session",
+				"zh-Hant": "想開讀書會"
+			},
+			"stats": {
+				"sender": "导游",
+				"cost": 138500,
+				"town": "番木瓜市",
+				"need": "导游的常客点数达到30以上",
+				"result": "新顾客类型：鱼博士"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 32 行（编号 119）",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"verified": false,
+			"category": "投资"
+		},
+		{
+			"id": "quest-q120",
+			"names": {
+				"zh-Hans": "钓鱼客好友",
+				"ja": "釣り人の友達",
+				"en": "My Angler Friend",
+				"zh-Hant": "釣客的朋友"
+			},
+			"stats": {
+				"sender": "钓鱼客",
+				"cost": 89000,
+				"town": "番木瓜市",
+				"need": "钓鱼客的常客点数达到30以上",
+				"diff": "120",
+				"shop": "50",
+				"skate": "50",
+				"invite": "半鱼人",
+				"result": "新顾客类型：半鱼人"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 33 行（编号 120）",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"verified": false,
+			"category": "邀请滑冰者"
+		},
+		{
+			"id": "quest-q121",
+			"names": {
+				"zh-Hans": "尤克里里的礼物",
+				"ja": "ウクレレのプレゼント",
+				"en": "Ukulele Present",
+				"zh-Hant": "烏克麗麗的禮物"
+			},
+			"stats": {
+				"sender": "冲浪手",
+				"cost": 159500,
+				"town": "番木瓜市",
+				"need": "冲浪手的常客点数达到30以上",
+				"result": "新顾客类型：尤克里里演奏家"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 34 行（编号 121）",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"verified": false,
+			"category": "投资"
+		},
+		{
+			"id": "quest-q122",
+			"names": {
+				"zh-Hans": "筹集翻修资金",
+				"ja": "リフォーム資金集め",
+				"en": "Renovation Funding",
+				"zh-Hant": "募集重建資金"
+			},
+			"stats": {
+				"sender": "草裙舞者",
+				"cost": 170000,
+				"town": "番木瓜市",
+				"need": "草裙舞者的常客点数达到30以上",
+				"result": "新顾客类型：老板娘"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 35 行（编号 122）",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"verified": false,
+			"category": "投资"
+		},
+		{
+			"id": "quest-q123",
+			"names": {
+				"zh-Hans": "寻找仙人",
+				"ja": "仙人探し",
+				"en": "Hermit Hunt",
+				"zh-Hant": "尋找仙人"
+			},
+			"stats": {
+				"sender": "背包客",
+				"cost": 181500,
+				"town": "番木瓜市",
+				"need": "背包客的常客点数达到30以上",
+				"result": "新顾客类型：仙人"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 36 行（编号 123）",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"verified": false,
+			"category": "投资"
+		},
+		{
+			"id": "quest-q124",
+			"names": {
+				"zh-Hans": "观光旅游",
+				"ja": "観光旅行",
+				"en": "Sightseeing",
+				"zh-Hant": "觀光旅行"
+			},
+			"stats": {
+				"sender": "友谊俱乐部",
+				"cost": 116000,
+				"town": "番木瓜市",
+				"need": "番木瓜市居民的平均常客点数达到50以上",
+				"diff": "135",
+				"shop": "50",
+				"skate": "50",
+				"result": "新顾客类型：友谊俱乐部"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 37 行（编号 124）",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"verified": false,
+			"category": "邀请滑冰者"
+		},
+		{
+			"id": "quest-q3",
+			"names": {
+				"zh-Hans": "名流市长的视察",
+				"ja": "セレブ市長の視察",
+				"en": "Blingbling City Mayor Request",
+				"zh-Hant": "名流市長的視察"
+			},
+			"stats": {
+				"sender": "名流市长",
+				"cost": 158000,
+				"need": "事件161（番木瓜市居民的平均常客点数达到50以上）",
+				"wish": "记忆深刻",
+				"diff": "145",
+				"shop": "50",
+				"skate": "50",
+				"result": "可以搬到钱多市"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 38 行（编号 3）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 events.txt 第 157 行（编号 161）",
+			"verified": false,
+			"category": "搬到其他城镇"
+		},
+		{
+			"id": "quest-q125",
+			"names": {
+				"zh-Hans": "为了熟悉角色",
+				"ja": "役作りのために",
+				"en": "Actress in Training",
+				"zh-Hant": "為了角色塑造"
+			},
+			"stats": {
+				"sender": "贵妇",
+				"cost": 120500,
+				"town": "钱多市",
+				"need": "贵妇的常客点数达到30以上",
+				"diff": "155",
+				"shop": "20",
+				"skate": "80",
+				"coach": "指导",
+				"invite": "天才童星",
+				"result": "新顾客类型：天才童星"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 39 行（编号 125）",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"verified": false,
+			"category": "邀请滑冰者"
+		},
+		{
+			"id": "quest-q126",
+			"names": {
+				"zh-Hans": "生日礼物",
+				"ja": "誕生日プレゼント",
+				"en": "Birthday Present",
+				"zh-Hant": "生日禮物"
+			},
+			"stats": {
+				"sender": "少爷",
+				"cost": 213500,
+				"town": "钱多市",
+				"need": "少爷的常客点数达到30以上",
+				"result": "新顾客类型：会长"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 40 行（编号 126）",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"verified": false,
+			"category": "投资"
+		},
+		{
+			"id": "quest-q127",
+			"names": {
+				"zh-Hans": "油田开发",
+				"ja": "油田の開発",
+				"en": "Oil Field Construction",
+				"zh-Hant": "開發油田"
+			},
+			"stats": {
+				"sender": "投资家",
+				"cost": 226000,
+				"town": "钱多市",
+				"need": "投资家的常客点数达到30以上",
+				"result": "新顾客类型：石油商人"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 41 行（编号 127）",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"verified": false,
+			"category": "投资"
+		},
+		{
+			"id": "quest-q128",
+			"names": {
+				"zh-Hans": "想学习语言",
+				"ja": "言葉を学びたい",
+				"en": "Language Barrier",
+				"zh-Hant": "想學語言"
+			},
+			"stats": {
+				"sender": "演员",
+				"cost": 239500,
+				"town": "钱多市",
+				"need": "演员的常客点数达到30以上",
+				"result": "新顾客类型：国王"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 42 行（编号 128）",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"verified": false,
+			"category": "投资"
+		},
+		{
+			"id": "quest-q129",
+			"names": {
+				"zh-Hans": "购买视频直播器材",
+				"ja": "配信機材の購入",
+				"en": "Streaming Gear",
+				"zh-Hant": "購買直播器材"
+			},
+			"stats": {
+				"sender": "谐星",
+				"cost": 252500,
+				"town": "钱多市",
+				"need": "谐星的常客点数达到30以上",
+				"result": "新顾客类型：主播"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 43 行（编号 129）",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"verified": false,
+			"category": "投资"
+		},
+		{
+			"id": "quest-q130",
+			"names": {
+				"zh-Hans": "大小姐的修行",
+				"ja": "ご令嬢の修行",
+				"en": "A Lady's Training",
+				"zh-Hant": "千金小姐的修行"
+			},
+			"stats": {
+				"sender": "大小姐",
+				"cost": 159500,
+				"town": "钱多市",
+				"need": "钱多市居民的平均常客点数达到50以上",
+				"diff": "175",
+				"shop": "50",
+				"skate": "50",
+				"coach": "魅力、女",
+				"result": "新顾客类型：大小姐"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 44 行（编号 130）",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"verified": false,
+			"category": "邀请滑冰者"
+		},
+		{
+			"id": "quest-q4",
+			"names": {
+				"zh-Hans": "宇宙市长的视察",
+				"ja": "宇宙市長の視察",
+				"en": "Galax-E City Mayor Request",
+				"zh-Hant": "宇宙市長的視察"
+			},
+			"stats": {
+				"sender": "宇宙市长",
+				"cost": 228000,
+				"need": "事件162（钱多市居民的平均常客点数达到50以上）",
+				"wish": "可以转换心情",
+				"diff": "180",
+				"shop": "50",
+				"skate": "50",
+				"result": "可以搬到宇宙市"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 45 行（编号 4）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 events.txt 第 158 行（编号 162）",
+			"verified": false,
+			"category": "搬到其他城镇"
+		},
+		{
+			"id": "quest-q131",
+			"names": {
+				"zh-Hans": "邀请开罗君",
+				"ja": "カイロくんの招待",
+				"en": "Kairobot Invitation",
+				"zh-Hant": "招待開羅君"
+			},
+			"stats": {
+				"sender": "开罗君",
+				"cost": 177000,
+				"town": "宇宙市",
+				"need": "未知家族的常客点数达到30以上",
+				"wish": "美食",
+				"diff": "205",
+				"shop": "50",
+				"skate": "50",
+				"invite": "开罗君",
+				"result": "获得设施：开罗长椅；新要求：邀请歪罗君；新顾客类型：开罗君"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 46 行（编号 131）",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"verified": false,
+			"category": "邀请滑冰者"
+		},
+		{
+			"id": "quest-q132",
+			"names": {
+				"zh-Hans": "邀请歪罗君",
+				"ja": "ワイロくんの招待",
+				"en": "Wairobot Invitation",
+				"zh-Hant": "招待歪羅君"
+			},
+			"stats": {
+				"sender": "开罗君",
+				"cost": 186000,
+				"town": "宇宙市",
+				"need": "邀请开罗君",
+				"wish": "可以转换心情",
+				"diff": "215",
+				"shop": "50",
+				"skate": "50",
+				"invite": "歪罗君",
+				"result": "获得设施：歪罗售票机；新要求：邀请开罗犬；新顾客类型：歪罗君"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 47 行（编号 132）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 quest.txt 第 46 行（编号 131）",
+			"verified": false,
+			"category": "邀请滑冰者"
+		},
+		{
+			"id": "quest-q133",
+			"names": {
+				"zh-Hans": "邀请开罗犬",
+				"ja": "カイロ犬の招待",
+				"en": "Kairopuppy Invitation",
+				"zh-Hant": "招待開羅犬"
+			},
+			"stats": {
+				"sender": "开罗犬",
+				"cost": 195000,
+				"town": "宇宙市",
+				"need": "邀请歪罗君",
+				"wish": "很有趣",
+				"diff": "225",
+				"shop": "50",
+				"skate": "50",
+				"invite": "开罗犬",
+				"result": "获得设施：传送装置；新要求：邀请软软公主；新顾客类型：开罗犬"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 48 行（编号 133）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 quest.txt 第 47 行（编号 132）",
+			"verified": false,
+			"category": "邀请滑冰者"
+		},
+		{
+			"id": "quest-q134",
+			"names": {
+				"zh-Hans": "邀请软软公主",
+				"ja": "ソフ子姫の招待",
+				"en": "Sally Prin Invitation",
+				"zh-Hant": "招待開羅姬"
+			},
+			"stats": {
+				"sender": "软软公主",
+				"cost": 204000,
+				"town": "宇宙市",
+				"need": "邀请开罗犬",
+				"wish": "记忆深刻",
+				"diff": "235",
+				"shop": "50",
+				"skate": "50",
+				"invite": "软软公主",
+				"result": "获得设施：开罗家族像；新顾客类型：软软公主"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 49 行（编号 134）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 quest.txt 第 48 行（编号 133）",
+			"verified": false,
+			"category": "邀请滑冰者"
+		},
+		{
+			"id": "quest-q135",
+			"names": {
+				"zh-Hans": "欢迎来到地球",
+				"ja": "地球にようこそ",
+				"en": "Earth to Me",
+				"zh-Hant": "跟地球打招呼"
+			},
+			"stats": {
+				"sender": "未知家族",
+				"cost": 168000,
+				"town": "宇宙市",
+				"need": "宇宙市居民的平均常客点数达到50以上",
+				"wish": "记忆深刻",
+				"diff": "190",
+				"shop": "50",
+				"skate": "50",
+				"result": "新顾客类型：未知家族"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 50 行（编号 135）",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"verified": false,
+			"category": "邀请滑冰者"
+		},
+		{
+			"id": "quest-q150",
+			"names": {
+				"zh-Hans": "皮肤干燥",
+				"ja": "お肌の乾燥",
+				"en": "Dry Skin",
+				"zh-Hant": "肌膚乾燥"
+			},
+			"stats": {
+				"sender": "主妇",
+				"cost": 13000,
+				"need": "主妇的常客点数达到50以上",
+				"result": "新道具：油×2；商店上架：油"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 51 行（编号 150）",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"verified": false,
+			"category": "投资"
+		},
+		{
+			"id": "quest-q220",
+			"names": {
+				"zh-Hans": "开设咖喱摊位",
+				"ja": "カレー屋台の出店",
+				"en": "Curry Stand",
+				"zh-Hant": "開設咖哩攤"
+			},
+			"stats": {
+				"sender": "白领",
+				"cost": 16500,
+				"need": "白领的常客点数达到50以上",
+				"result": "新设施可用：咖喱摊位"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 52 行（编号 220）",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"verified": false,
+			"category": "投资"
+		},
+		{
+			"id": "quest-q151",
+			"names": {
+				"zh-Hans": "想要手套",
+				"ja": "手袋が欲しい",
+				"en": "Gimme Those Gloves",
+				"zh-Hant": "想要手套"
+			},
+			"stats": {
+				"sender": "消防员",
+				"cost": 20500,
+				"need": "消防员的常客点数达到50以上",
+				"result": "新道具：手套×2；商店上架：手套"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 53 行（编号 151）",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"verified": false,
+			"category": "投资"
+		},
+		{
+			"id": "quest-q221",
+			"names": {
+				"zh-Hans": "邀请玩具店老板",
+				"ja": "おもちゃ屋店主の招待",
+				"en": "Toy Store Owner Invitation",
+				"zh-Hant": "招待玩具店店主"
+			},
+			"stats": {
+				"sender": "居家办公者",
+				"cost": 14500,
+				"need": "居家办公者的常客点数达到50以上",
+				"wish": "很有趣",
+				"diff": "25",
+				"shop": "50",
+				"skate": "50",
+				"invite": "玩具店老板",
+				"result": "新设施可用：玩具店"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 54 行（编号 221）",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"verified": false,
+			"category": "邀请滑冰者"
+		},
+		{
+			"id": "quest-q222",
+			"names": {
+				"zh-Hans": "邀请烤鸡店老板",
+				"ja": "焼き鳥店主の招待",
+				"en": "Chicken Skewer Stand Owner Invitation",
+				"zh-Hant": "招待烤雞串店店主"
+			},
+			"stats": {
+				"sender": "缝纫工",
+				"cost": 17500,
+				"need": "缝纫工的常客点数达到50以上",
+				"wish": "美食",
+				"diff": "35",
+				"shop": "50",
+				"skate": "50",
+				"invite": "烤鸡店老板",
+				"result": "新设施可用：烤鸡摊位"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 55 行（编号 222）",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"verified": false,
+			"category": "邀请滑冰者"
+		},
+		{
+			"id": "quest-q223",
+			"names": {
+				"zh-Hans": "想要餐桌席位",
+				"ja": "テーブル席が欲しい",
+				"en": "Table Seating Wanted",
+				"zh-Hant": "想要餐桌座"
+			},
+			"stats": {
+				"sender": "邻家家族",
+				"cost": 34000,
+				"need": "邻家家族的常客点数达到50以上",
+				"result": "新设施可用：餐椅"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 56 行（编号 223）",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"verified": false,
+			"category": "投资"
+		},
+		{
+			"id": "quest-q152",
+			"names": {
+				"zh-Hans": "想要学习书籍",
+				"ja": "学習書が欲しい",
+				"en": "Study Materials Wanted",
+				"zh-Hant": "想要參考書"
+			},
+			"stats": {
+				"sender": "校长",
+				"cost": 53500,
+				"need": "校长的常客点数达到50以上",
+				"result": "新道具：滑冰教材×2；商店上架：滑冰教材"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 57 行（编号 152）",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"verified": false,
+			"category": "投资"
+		},
+		{
+			"id": "quest-q224",
+			"names": {
+				"zh-Hans": "邀请汤品吧老板",
+				"ja": "スープバー店主の招待",
+				"en": "Soup Bar Owner Invitation",
+				"zh-Hant": "招待熱湯吧店主"
+			},
+			"stats": {
+				"sender": "女学生",
+				"cost": 36000,
+				"need": "女学生的常客点数达到50以上",
+				"wish": "美食",
+				"diff": "55",
+				"shop": "50",
+				"skate": "50",
+				"invite": "汤品吧老板",
+				"result": "新设施可用：汤品吧"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 58 行（编号 224）",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"verified": false,
+			"category": "邀请滑冰者"
+		},
+		{
+			"id": "quest-q226",
+			"names": {
+				"zh-Hans": "邀请摄影师",
+				"ja": "写真家の招待",
+				"en": "Photographer Invitation",
+				"zh-Hant": "招待攝影師"
+			},
+			"stats": {
+				"sender": "教师",
+				"cost": 40000,
+				"need": "教师的常客点数达到50以上",
+				"diff": "65",
+				"shop": "50",
+				"skate": "50",
+				"coach": "技术",
+				"invite": "摄影师",
+				"result": "新设施可用：放映室"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 59 行（编号 226）",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"verified": false,
+			"category": "邀请滑冰者"
+		},
+		{
+			"id": "quest-q153",
+			"names": {
+				"zh-Hans": "前沿音乐",
+				"ja": "おしゃれな音楽",
+				"en": "The Music of Romance",
+				"zh-Hant": "時髦音樂"
+			},
+			"stats": {
+				"sender": "天才少年",
+				"cost": 74000,
+				"need": "天才少年的常客点数达到50以上",
+				"result": "新道具：唱片×2；商店上架：唱片"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 60 行（编号 153）",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"verified": false,
+			"category": "投资"
+		},
+		{
+			"id": "quest-q225",
+			"names": {
+				"zh-Hans": "开设便当店",
+				"ja": "弁当屋の出店",
+				"en": "Bento Box Shop",
+				"zh-Hant": "開設便當店"
+			},
+			"stats": {
+				"sender": "厨师",
+				"cost": 82000,
+				"need": "厨师的常客点数达到50以上",
+				"result": "新设施可用：便当店"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 61 行（编号 225）",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"verified": false,
+			"category": "投资"
+		},
+		{
+			"id": "quest-q155",
+			"names": {
+				"zh-Hans": "时尚滑冰鞋",
+				"ja": "おしゃれなスケート靴",
+				"en": "Fancy Ice Skates",
+				"zh-Hant": "時髦滑冰鞋"
+			},
+			"stats": {
+				"sender": "滑冰选手",
+				"cost": 92500,
+				"need": "滑冰选手的常客点数达到50以上",
+				"result": "新道具：滑冰鞋×2；商店上架：滑冰鞋"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 62 行（编号 155）",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"verified": false,
+			"category": "投资"
+		},
+		{
+			"id": "quest-q158",
+			"names": {
+				"zh-Hans": "邀请美容师",
+				"ja": "エステティシャンの招待",
+				"en": "Esthetician Invitation",
+				"zh-Hant": "招待美容師"
+			},
+			"stats": {
+				"sender": "雪国小姐",
+				"cost": 60500,
+				"need": "雪国小姐的常客点数达到50以上",
+				"diff": "95",
+				"shop": "50",
+				"skate": "50",
+				"coach": "魅力、女",
+				"invite": "美容师",
+				"result": "新设施可用：美容室"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 63 行（编号 158）",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"verified": false,
+			"category": "邀请滑冰者"
+		},
+		{
+			"id": "quest-q154",
+			"names": {
+				"zh-Hans": "邀请碳烤师傅",
+				"ja": "炭焼き職人の招待",
+				"en": "Charcoal Grill Chef Invitation",
+				"zh-Hant": "招待製炭師傅"
+			},
+			"stats": {
+				"sender": "冬季猎人",
+				"cost": 66000,
+				"need": "冬季猎人的常客点数达到50以上",
+				"wish": "美食",
+				"diff": "105",
+				"shop": "50",
+				"skate": "50",
+				"invite": "碳烤师傅",
+				"result": "新道具：备长炭×2；商店上架：备长炭"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 64 行（编号 154）",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"verified": false,
+			"category": "邀请滑冰者"
+		},
+		{
+			"id": "quest-q227",
+			"names": {
+				"zh-Hans": "在被炉里取暖",
+				"ja": "こたつでほっこり",
+				"en": "Toasty Table Happiness",
+				"zh-Hant": "用暖桌取暖"
+			},
+			"stats": {
+				"sender": "雪女",
+				"cost": 119000,
+				"need": "雪女的常客点数达到50以上",
+				"result": "新设施可用：被炉"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 65 行（编号 227）",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"verified": false,
+			"category": "投资"
+		},
+		{
+			"id": "quest-q228",
+			"names": {
+				"zh-Hans": "购买摆件",
+				"ja": "オブジェの買い取り",
+				"en": "Items for Sale",
+				"zh-Hant": "收購裝飾品"
+			},
+			"stats": {
+				"sender": "刨冰店老板",
+				"cost": 128500,
+				"need": "刨冰店老板的常客点数达到50以上",
+				"result": "获得设施：北极熊摆设"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 66 行（编号 228）",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"verified": false,
+			"category": "投资"
+		},
+		{
+			"id": "quest-q230",
+			"names": {
+				"zh-Hans": "赞助材料费",
+				"ja": "材料費の提供",
+				"en": "Resources, Please",
+				"zh-Hant": "提供材料費"
+			},
+			"stats": {
+				"sender": "背包客",
+				"cost": 152000,
+				"need": "背包客的常客点数达到50以上",
+				"result": "新设施可用：炒面摊位"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 67 行（编号 230）",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"verified": false,
+			"category": "投资"
+		},
+		{
+			"id": "quest-q156",
+			"names": {
+				"zh-Hans": "想要湿气",
+				"ja": "しめり気が欲しい",
+				"en": "Need...More...Humidity...",
+				"zh-Hant": "想要有濕氣"
+			},
+			"stats": {
+				"sender": "半鱼人",
+				"cost": 163000,
+				"need": "半鱼人的常客点数达到50以上",
+				"result": "新道具：加湿器×2；商店上架：加湿器"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 68 行（编号 156）",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"verified": false,
+			"category": "投资"
+		},
+		{
+			"id": "quest-q229",
+			"names": {
+				"zh-Hans": "邀请酒保",
+				"ja": "バーテンダーの招待",
+				"en": "Bartender Invitation",
+				"zh-Hant": "招待酒保"
+			},
+			"stats": {
+				"sender": "尤克里里演奏家",
+				"cost": 104500,
+				"need": "尤克里里演奏家的常客点数达到50以上",
+				"wish": "记忆深刻",
+				"diff": "125",
+				"shop": "50",
+				"skate": "50",
+				"invite": "酒保",
+				"result": "新设施可用：饮品吧"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 69 行（编号 229）",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"verified": false,
+			"category": "邀请滑冰者"
+		},
+		{
+			"id": "quest-q157",
+			"names": {
+				"zh-Hans": "赞助开发资金",
+				"ja": "開発資金の提供",
+				"en": "Development Money",
+				"zh-Hant": "提供開發資金"
+			},
+			"stats": {
+				"sender": "投资家",
+				"cost": 222000,
+				"need": "投资家的常客点数达到50以上",
+				"result": "新道具：电脑×2；商店上架：电脑"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 70 行（编号 157）",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"verified": false,
+			"category": "投资"
+		},
+		{
+			"id": "quest-q233",
+			"names": {
+				"zh-Hans": "想吃拉面",
+				"ja": "ラーメンが食べたい",
+				"en": "Ramen Soothes the Soul",
+				"zh-Hant": "想吃拉麵"
+			},
+			"stats": {
+				"sender": "谐星",
+				"cost": 235000,
+				"need": "谐星的常客点数达到50以上",
+				"result": "新设施可用：拉面摊位"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 71 行（编号 233）",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"verified": false,
+			"category": "投资"
+		},
+		{
+			"id": "quest-q231",
+			"names": {
+				"zh-Hans": "邀请花匠",
+				"ja": "植木職人の招待",
+				"en": "Gardener Invitation",
+				"zh-Hant": "招待園藝師傅"
+			},
+			"stats": {
+				"sender": "会长",
+				"cost": 149000,
+				"need": "会长的常客点数达到50以上",
+				"wish": "可以转换心情",
+				"diff": "165",
+				"shop": "50",
+				"skate": "50",
+				"invite": "花匠",
+				"result": "新设施可用：日本冷杉"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 72 行（编号 231）",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"verified": false,
+			"category": "邀请滑冰者"
+		},
+		{
+			"id": "quest-q232",
+			"names": {
+				"zh-Hans": "国王的要求",
+				"ja": "王さまの望み",
+				"en": "A King's Dream",
+				"zh-Hant": "國王的願望"
+			},
+			"stats": {
+				"sender": "国王",
+				"cost": 262000,
+				"need": "国王的常客点数达到50以上",
+				"result": "新设施可用：美食广场"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 73 行（编号 232）",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"verified": false,
+			"category": "投资"
+		}
+	]
+}

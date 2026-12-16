@@ -1,0 +1,783 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "the-manga-works",
+	"type": "region",
+	"label": "漫画舞台",
+	"columns": {
+		"weight": {
+			"label": "分量（估算）"
+		},
+		"pop": {
+			"label": "人气（估算）"
+		},
+		"price": {
+			"label": "价格（估算）"
+		},
+		"like": {
+			"label": "喜欢（估算）"
+		},
+		"dislike": {
+			"label": "不喜欢（估算）"
+		},
+		"unlock": {
+			"label": "初始或外出获取"
+		},
+		"paths": {
+			"label": "购物上架路线"
+		},
+		"rank": {
+			"label": "购物上架等级"
+		},
+		"carry": {
+			"label": "周目继承"
+		},
+		"rankNeed": {
+			"label": "购物上架所需晋级条件"
+		}
+	},
+	"items": [
+		{
+			"id": "region-s0",
+			"names": {
+				"zh-Hans": "教室",
+				"zh-Hant": "教室",
+				"ja": "教室",
+				"en": "Classroom"
+			},
+			"stats": {
+				"weight": 10,
+				"pop": 25,
+				"price": 500,
+				"like": "高中女生层",
+				"dislike": "大叔层",
+				"carry": "通关时已开放则继承",
+				"rank": "1级",
+				"paths": "搞笑",
+				"unlock": "在剧情漫画家之路和少女漫画家之路的新游戏开始时即可使用"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/comStageMana.txt 第 1 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "region-s1",
+			"names": {
+				"zh-Hans": "公寓",
+				"zh-Hant": "公寓",
+				"ja": "アパート",
+				"en": "Apartment"
+			},
+			"stats": {
+				"weight": 10,
+				"pop": 10,
+				"price": 750,
+				"like": "工薪族层",
+				"dislike": "大学男生层",
+				"unlock": "新游戏开始时即可使用"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/comStageMana.txt 第 2 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "region-s2",
+			"names": {
+				"zh-Hans": "家",
+				"zh-Hant": "家",
+				"ja": "家",
+				"en": "House"
+			},
+			"stats": {
+				"weight": 15,
+				"pop": 25,
+				"price": 1000,
+				"like": "大学女生层",
+				"dislike": "少年层",
+				"carry": "通关时已开放则继承",
+				"rank": "1级",
+				"paths": "剧情",
+				"unlock": "在少女漫画家之路和搞笑漫画家之路的新游戏开始时即可使用"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/comStageMana.txt 第 3 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "region-s3",
+			"names": {
+				"zh-Hans": "体育场",
+				"ja": "スタジアム",
+				"zh-Hant": "體育場",
+				"en": "Stadium"
+			},
+			"stats": {
+				"weight": 10,
+				"pop": 30,
+				"price": 1250,
+				"like": "高中男生层",
+				"dislike": "高中女生层",
+				"carry": "通关时已开放则继承",
+				"rank": "1级",
+				"paths": "少女、搞笑",
+				"unlock": "在剧情漫画家之路的新游戏开始时即可使用"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/comStageMana.txt 第 4 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "region-s4",
+			"names": {
+				"zh-Hans": "公司",
+				"zh-Hant": "公司",
+				"ja": "会社",
+				"en": "Office"
+			},
+			"stats": {
+				"weight": 20,
+				"pop": 20,
+				"price": 1500,
+				"like": "工薪族层",
+				"dislike": "大学男生层",
+				"unlock": "新游戏开始时即可使用"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/comStageMana.txt 第 5 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "region-s5",
+			"names": {
+				"zh-Hans": "大海",
+				"zh-Hant": "大海",
+				"ja": "大海原",
+				"en": "Open Sea"
+			},
+			"stats": {
+				"weight": 35,
+				"pop": 20,
+				"price": 1750,
+				"like": "少年层",
+				"dislike": "主妇层",
+				"carry": "通关时已开放则继承",
+				"rank": "1级",
+				"paths": "少女、搞笑",
+				"unlock": "在剧情漫画家之路的新游戏开始时即可使用"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/comStageMana.txt 第 6 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "region-s6",
+			"names": {
+				"zh-Hans": "都市",
+				"zh-Hant": "都市",
+				"ja": "都会",
+				"en": "City"
+			},
+			"stats": {
+				"weight": 40,
+				"pop": 20,
+				"price": 2000,
+				"like": "职场女性层",
+				"dislike": "大学男生层",
+				"carry": "通关时已开放则继承",
+				"rank": "1级",
+				"paths": "剧情",
+				"unlock": "在少女漫画家之路和搞笑漫画家之路的新游戏开始时即可使用"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/comStageMana.txt 第 7 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "region-s7",
+			"names": {
+				"zh-Hans": "大自然",
+				"zh-Hant": "大自然",
+				"ja": "大自然",
+				"en": "Nature"
+			},
+			"stats": {
+				"weight": 35,
+				"pop": 25,
+				"price": 2250,
+				"like": "大学男生层",
+				"dislike": "少女层",
+				"carry": "通关时已开放则继承",
+				"rank": "2级",
+				"paths": "剧情、少女、搞笑",
+				"rankNeed": "任一出版社信赖度达到3"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/comStageMana.txt 第 8 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "region-s8",
+			"names": {
+				"zh-Hans": "三国",
+				"ja": "江戸",
+				"zh-Hant": "三國",
+				"en": "Old Jpn"
+			},
+			"stats": {
+				"weight": 50,
+				"pop": 35,
+				"price": 2500,
+				"like": "大学男生层",
+				"dislike": "高中女生层",
+				"carry": "通关时已开放则继承",
+				"rank": "2级",
+				"paths": "剧情、少女、搞笑",
+				"rankNeed": "任一出版社信赖度达到3"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/comStageMana.txt 第 9 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "region-s9",
+			"names": {
+				"zh-Hans": "明朝",
+				"zh-Hant": "明朝",
+				"ja": "明治",
+				"en": "Trad. Jpn"
+			},
+			"stats": {
+				"weight": 45,
+				"pop": 35,
+				"price": 2750,
+				"like": "大学女生层",
+				"dislike": "高中女生层",
+				"carry": "通关时已开放则继承",
+				"rank": "2级",
+				"paths": "剧情、少女、搞笑",
+				"rankNeed": "任一出版社信赖度达到3"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/comStageMana.txt 第 10 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "region-s10",
+			"names": {
+				"zh-Hans": "小房间",
+				"ja": "四畳半",
+				"zh-Hant": "小房間",
+				"en": "Pagoda"
+			},
+			"stats": {
+				"weight": 60,
+				"pop": 35,
+				"price": 3000,
+				"like": "大叔层",
+				"dislike": "工薪族层",
+				"carry": "通关时已开放则继承",
+				"rank": "2级",
+				"paths": "剧情、少女、搞笑",
+				"rankNeed": "任一出版社信赖度达到3"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/comStageMana.txt 第 11 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "region-s11",
+			"names": {
+				"zh-Hans": "饭店",
+				"ja": "ホテル",
+				"zh-Hant": "飯店",
+				"en": "Hotel"
+			},
+			"stats": {
+				"weight": 50,
+				"pop": 30,
+				"price": 3250,
+				"like": "工薪族层",
+				"dislike": "少女层",
+				"carry": "通关时已开放则继承",
+				"rank": "3级",
+				"paths": "剧情、少女、搞笑",
+				"rankNeed": "单部销量：剧情5万册、少女4万册、搞笑7.5万册"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/comStageMana.txt 第 12 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "region-s12",
+			"names": {
+				"zh-Hans": "厕所",
+				"ja": "トイレ",
+				"zh-Hant": "廁所"
+			},
+			"stats": {
+				"weight": 20,
+				"pop": 50,
+				"price": 3500,
+				"like": "工薪族层",
+				"dislike": "大学女生层",
+				"carry": "通关时已开放则继承",
+				"rank": "3级",
+				"paths": "剧情、少女、搞笑",
+				"rankNeed": "单部销量：剧情5万册、少女4万册、搞笑7.5万册"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/comStageMana.txt 第 13 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "region-s13",
+			"names": {
+				"zh-Hans": "地球",
+				"zh-Hant": "地球",
+				"ja": "地球",
+				"en": "Earth"
+			},
+			"stats": {
+				"weight": 35,
+				"pop": 35,
+				"price": 3750,
+				"like": "高中男生层",
+				"dislike": "少女层",
+				"carry": "通关时已开放则继承",
+				"rank": "3级",
+				"paths": "剧情、少女、搞笑",
+				"rankNeed": "单部销量：剧情5万册、少女4万册、搞笑7.5万册"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/comStageMana.txt 第 14 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "region-s14",
+			"names": {
+				"zh-Hans": "遗迹",
+				"zh-Hant": "遺跡",
+				"ja": "遺跡",
+				"en": "Ruins"
+			},
+			"stats": {
+				"weight": 35,
+				"pop": 20,
+				"price": 4000,
+				"like": "少年层",
+				"dislike": "高中女生层",
+				"carry": "通关时已开放则继承",
+				"rank": "4级",
+				"paths": "剧情、少女、搞笑",
+				"rankNeed": "单部销量：剧情30万册、少女24万册、搞笑45万册"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/comStageMana.txt 第 15 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "region-s15",
+			"names": {
+				"zh-Hans": "原始时代",
+				"zh-Hant": "原始時代",
+				"ja": "原始時代",
+				"en": "Stone Age"
+			},
+			"stats": {
+				"weight": 35,
+				"pop": 20,
+				"price": 4250,
+				"like": "少年层",
+				"dislike": "职场女性层",
+				"carry": "通关时已开放则继承",
+				"rank": "4级",
+				"paths": "剧情、少女、搞笑",
+				"rankNeed": "单部销量：剧情30万册、少女24万册、搞笑45万册"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/comStageMana.txt 第 16 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "region-s16",
+			"names": {
+				"zh-Hans": "牢狱",
+				"zh-Hant": "牢獄",
+				"ja": "牢獄",
+				"en": "Prison"
+			},
+			"stats": {
+				"weight": 40,
+				"pop": 20,
+				"price": 4500,
+				"like": "大学男生层",
+				"dislike": "少女层",
+				"carry": "通关时已开放则继承",
+				"rank": "2级",
+				"paths": "剧情、少女、搞笑",
+				"rankNeed": "任一出版社信赖度达到3"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/comStageMana.txt 第 17 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "region-s17",
+			"names": {
+				"zh-Hans": "孤岛",
+				"zh-Hant": "孤島",
+				"ja": "孤島",
+				"en": "Island"
+			},
+			"stats": {
+				"weight": 35,
+				"pop": 20,
+				"price": 4750,
+				"like": "高中男生层",
+				"dislike": "大学女生层",
+				"carry": "通关时已开放则继承",
+				"rank": "2级",
+				"paths": "剧情、少女、搞笑",
+				"rankNeed": "任一出版社信赖度达到3"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/comStageMana.txt 第 18 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "region-s18",
+			"names": {
+				"zh-Hans": "战场",
+				"ja": "戦場",
+				"zh-Hant": "戰場",
+				"en": "Warzone"
+			},
+			"stats": {
+				"weight": 50,
+				"pop": 20,
+				"price": 5000,
+				"like": "大学男生层",
+				"dislike": "高中女生层",
+				"carry": "通关时已开放则继承",
+				"rank": "4级",
+				"paths": "剧情、少女、搞笑",
+				"rankNeed": "单部销量：剧情30万册、少女24万册、搞笑45万册"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/comStageMana.txt 第 19 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "region-s19",
+			"names": {
+				"zh-Hans": "古代",
+				"zh-Hant": "古代",
+				"ja": "古代"
+			},
+			"stats": {
+				"weight": 60,
+				"pop": 35,
+				"price": 5250,
+				"like": "高中男生层",
+				"dislike": "少女层",
+				"carry": "通关时已开放则继承",
+				"rank": "3级",
+				"paths": "剧情、少女、搞笑",
+				"rankNeed": "单部销量：剧情5万册、少女4万册、搞笑7.5万册"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/comStageMana.txt 第 20 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "region-s20",
+			"names": {
+				"zh-Hans": "幕末",
+				"zh-Hant": "幕末",
+				"ja": "幕末",
+				"en": "Feudal Jpn"
+			},
+			"stats": {
+				"weight": 65,
+				"pop": 35,
+				"price": 5500,
+				"like": "职场女性层",
+				"dislike": "大学女生层",
+				"carry": "通关时已开放则继承",
+				"rank": "3级",
+				"paths": "剧情、少女、搞笑",
+				"rankNeed": "单部销量：剧情5万册、少女4万册、搞笑7.5万册"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/comStageMana.txt 第 21 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "region-s21",
+			"names": {
+				"zh-Hans": "假想空间",
+				"ja": "仮想空間",
+				"zh-Hant": "假想空間",
+				"en": "VR"
+			},
+			"stats": {
+				"weight": 45,
+				"pop": 40,
+				"price": 5750,
+				"like": "大学男生层",
+				"dislike": "少女层",
+				"carry": "通关时已开放则继承",
+				"rank": "5级",
+				"paths": "剧情、少女、搞笑",
+				"rankNeed": "单部销量：剧情100万册、少女80万册、搞笑150万册"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/comStageMana.txt 第 22 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "region-s22",
+			"names": {
+				"zh-Hans": "宇宙",
+				"zh-Hant": "宇宙",
+				"ja": "宇宙"
+			},
+			"stats": {
+				"weight": 75,
+				"pop": 50,
+				"price": 6000,
+				"like": "工薪族层",
+				"dislike": "高中女生层",
+				"carry": "通关时已开放则继承",
+				"rank": "5级",
+				"paths": "剧情、少女、搞笑",
+				"rankNeed": "单部销量：剧情100万册、少女80万册、搞笑150万册"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/comStageMana.txt 第 23 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "region-s23",
+			"names": {
+				"zh-Hans": "中国",
+				"ja": "日本",
+				"zh-Hant": "中國",
+				"en": "Modern Jpn"
+			},
+			"stats": {
+				"weight": 80,
+				"pop": 65,
+				"price": 6250,
+				"like": "高中女生层",
+				"dislike": "大叔层",
+				"carry": "通关时已开放则继承",
+				"rank": "5级",
+				"paths": "剧情、少女、搞笑",
+				"rankNeed": "单部销量：剧情100万册、少女80万册、搞笑150万册"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/comStageMana.txt 第 24 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "region-s24",
+			"names": {
+				"zh-Hans": "欧洲",
+				"ja": "ヨーロッパ",
+				"zh-Hant": "歐洲",
+				"en": "Europe"
+			},
+			"stats": {
+				"weight": 70,
+				"pop": 60,
+				"price": 6500,
+				"like": "高中女生层",
+				"dislike": "少年层",
+				"carry": "通关时已开放则继承",
+				"rank": "6级",
+				"paths": "剧情、少女、搞笑",
+				"rankNeed": "单部销量：剧情300万册、少女240万册、搞笑450万册"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/comStageMana.txt 第 25 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "region-s25",
+			"names": {
+				"zh-Hans": "西部剧",
+				"zh-Hant": "西部劇",
+				"ja": "西部劇"
+			},
+			"stats": {
+				"weight": 70,
+				"pop": 65,
+				"price": 6750,
+				"like": "大学男生层",
+				"dislike": "大学女生层",
+				"carry": "通关时已开放则继承",
+				"rank": "6级",
+				"paths": "剧情、少女、搞笑",
+				"rankNeed": "单部销量：剧情300万册、少女240万册、搞笑450万册"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/comStageMana.txt 第 26 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "region-s26",
+			"names": {
+				"zh-Hans": "未来",
+				"ja": "未来",
+				"zh-Hant": "未來"
+			},
+			"stats": {
+				"weight": 65,
+				"pop": 70,
+				"price": 7000,
+				"like": "高中女生层",
+				"dislike": "大叔层",
+				"carry": "通关时已开放则继承",
+				"rank": "6级",
+				"paths": "剧情、少女、搞笑",
+				"rankNeed": "单部销量：剧情300万册、少女240万册、搞笑450万册"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/comStageMana.txt 第 27 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "region-s27",
+			"names": {
+				"zh-Hans": "异世界",
+				"zh-Hant": "異世界",
+				"ja": "異世界",
+				"en": "Alt. World"
+			},
+			"stats": {
+				"weight": 75,
+				"pop": 60,
+				"price": 7250,
+				"like": "工薪族层",
+				"dislike": "职场女性层",
+				"carry": "通关时已开放则继承",
+				"rank": "6级",
+				"paths": "剧情、少女、搞笑",
+				"rankNeed": "单部销量：剧情300万册、少女240万册、搞笑450万册"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/comStageMana.txt 第 28 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "region-s28",
+			"names": {
+				"zh-Hans": "科幻",
+				"zh-Hant": "科幻",
+				"ja": "SF"
+			},
+			"stats": {
+				"weight": 80,
+				"pop": 80,
+				"price": 7500,
+				"like": "大学男生层",
+				"dislike": "主妇层",
+				"carry": "通关时已开放则继承",
+				"rank": "7级",
+				"paths": "剧情、少女、搞笑",
+				"rankNeed": "单部销量：剧情1000万册、少女800万册、搞笑1500万册"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/comStageMana.txt 第 29 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "region-s29",
+			"names": {
+				"zh-Hans": "学园",
+				"ja": "学園",
+				"zh-Hant": "學園"
+			},
+			"stats": {
+				"weight": 80,
+				"pop": 95,
+				"price": 7750,
+				"like": "职场女性层",
+				"dislike": "大学男生层",
+				"carry": "通关时已开放则继承",
+				"rank": "7级",
+				"paths": "剧情、少女、搞笑",
+				"rankNeed": "单部销量：剧情1000万册、少女800万册、搞笑1500万册"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/comStageMana.txt 第 30 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "region-s30",
+			"names": {
+				"zh-Hans": "现代",
+				"zh-Hant": "現代",
+				"ja": "現代",
+				"en": "Present Day"
+			},
+			"stats": {
+				"weight": 75,
+				"pop": 100,
+				"price": 8000,
+				"like": "大学女生层",
+				"dislike": "大叔层",
+				"carry": "通关时已开放则继承",
+				"rank": "8级",
+				"paths": "剧情、少女、搞笑",
+				"rankNeed": "单部销量：剧情3000万册、少女2400万册、搞笑4500万册"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/comStageMana.txt 第 31 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "region-s31",
+			"names": {
+				"zh-Hans": "奇幻",
+				"zh-Hant": "奇幻",
+				"ja": "ファンタジー"
+			},
+			"stats": {
+				"weight": 90,
+				"pop": 95,
+				"price": 8250,
+				"like": "高中女生层",
+				"dislike": "大叔层",
+				"carry": "通关时已开放则继承",
+				"rank": "8级",
+				"paths": "剧情、少女、搞笑",
+				"rankNeed": "单部销量：剧情3000万册、少女2400万册、搞笑4500万册"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/comStageMana.txt 第 32 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "region-s32",
+			"names": {
+				"zh-Hans": "开罗公司",
+				"ja": "カイロ社",
+				"zh-Hant": "開羅公司",
+				"en": "Kairocorp"
+			},
+			"stats": {
+				"weight": 100,
+				"pop": 75,
+				"price": 8500,
+				"like": "主妇层",
+				"dislike": "大叔层",
+				"carry": "通关时已开放则继承",
+				"unlock": "外出到宇宙旅行至少150次后发现"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/comStageMana.txt 第 33 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		}
+	]
+}

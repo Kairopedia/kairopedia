@@ -1,0 +1,424 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "wild-park-manager",
+	"type": "region",
+	"label": "区域规划与动物容量",
+	"columns": {
+		"size": {
+			"label": "区域大小"
+		},
+		"limits": {
+			"label": "动物限制"
+		},
+		"values": {
+			"label": "区域数值"
+		}
+	},
+	"items": [
+		{
+			"id": "region-z0",
+			"names": {
+				"zh-Hans": "区域撤除",
+				"zh-Hant": "區域撤除",
+				"ja": "ｴﾘｱ撤去",
+				"en": "Demolish Area"
+			},
+			"description": {
+				"zh-Hans": "将区域连同设施一并撤除"
+			},
+			"stats": {
+				"values": "自然 0 · 舒适 0 · 运动 0 · 娱乐 0"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/area.txt 第 1 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "region-z1",
+			"names": {
+				"zh-Hans": "更改配置",
+				"zh-Hant": "更改配置",
+				"ja": "施設配置換え",
+				"en": "Move Facility"
+			},
+			"description": {
+				"zh-Hans": "将设施移动到其他格"
+			},
+			"stats": {
+				"values": "自然 0 · 舒适 0 · 运动 0 · 娱乐 0"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/area.txt 第 2 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "region-z2",
+			"names": {
+				"zh-Hans": "广场区域",
+				"zh-Hant": "廣場區域",
+				"ja": "広場ｴﾘｱ",
+				"en": "Plaza"
+			},
+			"description": {
+				"zh-Hans": "可放置设备的标准区域"
+			},
+			"stats": {
+				"size": "5×5",
+				"values": "自然 0 · 舒适 10 · 运动 0 · 娱乐 20"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/area.txt 第 3 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "region-z3",
+			"names": {
+				"zh-Hans": "接触区域",
+				"zh-Hant": "接觸區域",
+				"ja": "ふれあいｴﾘｱ",
+				"en": "Petting Zone"
+			},
+			"description": {
+				"zh-Hans": "可叫来1只动物的区域"
+			},
+			"stats": {
+				"size": "2×2",
+				"limits": "最大动物数 1 · 最强动物 2",
+				"values": "自然 5 · 舒适 5 · 运动 5 · 娱乐 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/area.txt 第 4 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "region-z4",
+			"names": {
+				"zh-Hans": "大广场区域",
+				"zh-Hant": "大廣場區域",
+				"ja": "大広場ｴﾘｱ",
+				"en": "Big Plaza"
+			},
+			"description": {
+				"zh-Hans": "可放置设备的标准区域"
+			},
+			"stats": {
+				"size": "7×7",
+				"values": "自然 0 · 舒适 40 · 运动 10 · 娱乐 60"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/area.txt 第 5 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "region-z5",
+			"names": {
+				"zh-Hans": "饮食区域",
+				"zh-Hant": "飲食區域",
+				"ja": "飲食ｴﾘｱ",
+				"en": "Snack Zone"
+			},
+			"description": {
+				"zh-Hans": "可放置饮食设施的区域"
+			},
+			"stats": {
+				"size": "6×4",
+				"values": "自然 0 · 舒适 20 · 运动 0 · 娱乐 40"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/area.txt 第 6 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "region-z6",
+			"names": {
+				"zh-Hans": "游乐区域",
+				"zh-Hant": "遊樂區域",
+				"ja": "わんぱくｴﾘｱ",
+				"en": "Playground"
+			},
+			"description": {
+				"zh-Hans": "可放置游乐设备的区域"
+			},
+			"stats": {
+				"size": "5×5",
+				"values": "自然 5 · 舒适 10 · 运动 30 · 娱乐 30"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/area.txt 第 7 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "region-z7",
+			"names": {
+				"zh-Hans": "友情区域",
+				"zh-Hant": "友情區域",
+				"ja": "なかよしｴﾘｱ",
+				"en": "Animal Zone"
+			},
+			"description": {
+				"zh-Hans": "可叫来2只动物的区域"
+			},
+			"stats": {
+				"size": "4×3",
+				"limits": "最大动物数 2 · 最强动物 2",
+				"values": "自然 30 · 舒适 10 · 运动 0 · 娱乐 20"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/area.txt 第 8 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "region-z8",
+			"names": {
+				"zh-Hans": "钓鱼区域",
+				"zh-Hant": "釣魚區域",
+				"ja": "釣りｴﾘｱ",
+				"en": "Fishing Zone"
+			},
+			"description": {
+				"zh-Hans": "游客们能享受钓鱼乐趣的区域"
+			},
+			"stats": {
+				"size": "5×5",
+				"values": "自然 60 · 舒适 0 · 运动 0 · 娱乐 20"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/area.txt 第 9 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "region-z9",
+			"names": {
+				"zh-Hans": "猛兽区域",
+				"zh-Hant": "猛獸區域",
+				"ja": "猛獣ｴﾘｱ",
+				"en": "Wild Beast Zone"
+			},
+			"description": {
+				"zh-Hans": "猛兽动物的专用区域"
+			},
+			"stats": {
+				"size": "6×6",
+				"limits": "最大动物数 2 · 最强动物 3",
+				"values": "自然 20 · 舒适 0 · 运动 50 · 娱乐 30"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/area.txt 第 10 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "region-z10",
+			"names": {
+				"zh-Hans": "畜牧区域",
+				"zh-Hant": "畜牧區域",
+				"ja": "牧畜ｴﾘｱ",
+				"en": "Livestock Zone"
+			},
+			"description": {
+				"zh-Hans": "畜牧动物的专用区域"
+			},
+			"stats": {
+				"size": "6×6",
+				"limits": "最大动物数 2 · 最强动物 2",
+				"values": "自然 70 · 舒适 10 · 运动 0 · 娱乐 20"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/area.txt 第 11 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "region-z11",
+			"names": {
+				"zh-Hans": "水边区域",
+				"zh-Hant": "水邊區域",
+				"ja": "水辺ｴﾘｱ",
+				"en": "Waterside"
+			},
+			"description": {
+				"zh-Hans": "水边动物的专用区域"
+			},
+			"stats": {
+				"size": "6×6",
+				"limits": "最大动物数 2 · 最强动物 3",
+				"values": "自然 60 · 舒适 0 · 运动 0 · 娱乐 0"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/area.txt 第 12 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "region-z12",
+			"names": {
+				"zh-Hans": "运动区域",
+				"zh-Hant": "運動區域",
+				"ja": "ｽﾎﾟｰﾂｴﾘｱ",
+				"en": "Sports Zone"
+			},
+			"description": {
+				"zh-Hans": "能享受运动乐趣的区域"
+			},
+			"stats": {
+				"size": "8×6",
+				"values": "自然 0 · 舒适 0 · 运动 70 · 娱乐 30"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/area.txt 第 13 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "region-z13",
+			"names": {
+				"zh-Hans": "娱乐区域",
+				"zh-Hant": "娛樂區域",
+				"ja": "プレイｴﾘｱ",
+				"en": "Recreation Zone"
+			},
+			"description": {
+				"zh-Hans": "能进行娱乐活动的区域"
+			},
+			"stats": {
+				"size": "10×8",
+				"values": "自然 10 · 舒适 30 · 运动 0 · 娱乐 60"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/area.txt 第 14 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "region-z14",
+			"names": {
+				"zh-Hans": "挖掘区域",
+				"zh-Hant": "挖掘區域",
+				"ja": "発掘ｴﾘｱ",
+				"en": "Digging Zone"
+			},
+			"description": {
+				"zh-Hans": "随时都可以挖掘的区域"
+			},
+			"stats": {
+				"size": "4×6",
+				"values": "自然 0 · 舒适 0 · 运动 0 · 娱乐 10"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/area.txt 第 15 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "region-z15",
+			"names": {
+				"zh-Hans": "开罗广场区域",
+				"zh-Hant": "開羅廣場區域",
+				"ja": "カイロ広場ｴﾘｱ",
+				"en": "Kairo Plaza"
+			},
+			"description": {
+				"zh-Hans": "非常大的广场区域"
+			},
+			"stats": {
+				"size": "11×13",
+				"limits": "最大动物数 4 · 最强动物 2",
+				"values": "自然 0 · 舒适 0 · 运动 0 · 娱乐 0"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/area.txt 第 16 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "region-z16",
+			"names": {
+				"zh-Hans": "超友情区域",
+				"zh-Hant": "超友情區域",
+				"ja": "超なかよしｴﾘｱ",
+				"en": "Animal Paradise"
+			},
+			"description": {
+				"zh-Hans": "可以叫来5只动物的区域"
+			},
+			"stats": {
+				"size": "7×6",
+				"limits": "最大动物数 5 · 最强动物 2",
+				"values": "自然 90 · 舒适 20 · 运动 0 · 娱乐 40"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/area.txt 第 17 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "region-z17",
+			"names": {
+				"zh-Hans": "大渔区域",
+				"zh-Hant": "大漁區域",
+				"ja": "大漁ｴﾘｱ",
+				"en": "Big Catch Zone"
+			},
+			"description": {
+				"zh-Hans": "游客们能享受钓鱼乐趣的区域"
+			},
+			"stats": {
+				"size": "9×6",
+				"values": "自然 60 · 舒适 0 · 运动 0 · 娱乐 20"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/area.txt 第 18 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "region-z18",
+			"names": {
+				"zh-Hans": "超游乐区域",
+				"zh-Hant": "超遊樂區域",
+				"ja": "超わんぱくｴﾘｱ",
+				"en": "Big Playground"
+			},
+			"description": {
+				"zh-Hans": "能放置更多游乐设备的区域"
+			},
+			"stats": {
+				"size": "9×8",
+				"values": "自然 20 · 舒适 40 · 运动 60 · 娱乐 80"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/area.txt 第 19 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "region-z19",
+			"names": {
+				"zh-Hans": "饮食城区域",
+				"zh-Hant": "飲食城區域",
+				"ja": "ﾌｰﾄﾞｺｰﾄｴﾘｱ",
+				"en": "Food Court"
+			},
+			"description": {
+				"zh-Hans": "可放置饮食设施的区域"
+			},
+			"stats": {
+				"size": "9×8",
+				"values": "自然 0 · 舒适 150 · 运动 0 · 娱乐 120"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/area.txt 第 20 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "region-z20",
+			"names": {
+				"zh-Hans": "度假区域",
+				"zh-Hant": "度假區域",
+				"ja": "サファリｴﾘｱ",
+				"en": "Safari Zone"
+			},
+			"description": {
+				"zh-Hans": "猛兽动物的专用区域"
+			},
+			"stats": {
+				"size": "10×9",
+				"limits": "最大动物数 8 · 最强动物 3",
+				"values": "自然 200 · 舒适 0 · 运动 30 · 娱乐 100"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/area.txt 第 21 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		}
+	]
+}

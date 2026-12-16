@@ -1,0 +1,1443 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "high-sea-saga",
+	"type": "facility",
+	"label": "船内设施（原版与 DX 未分列）",
+	"columns": {
+		"cost": {
+			"label": "建造费用"
+		},
+		"gain": {
+			"label": "最大收益"
+		},
+		"nearby": {
+			"label": "周边效果上限"
+		},
+		"dxName": {
+			"label": "DX 名称"
+		},
+		"dxWays": {
+			"label": "DX 初始持有与兑换"
+		},
+		"jobs": {
+			"label": "DX 偏好该设施的职业"
+		}
+	},
+	"items": [
+		{
+			"id": "facility-1",
+			"names": {
+				"zh-Hans": "寝室",
+				"zh-Hant": "寢室",
+				"ja": "寝室",
+				"en": "Cabin"
+			},
+			"otherNames": [
+				{
+					"name": "卧室",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"cost": 100,
+				"nearby": "随船员职业变化",
+				"dxName": "寝室",
+				"dxWays": "初始拥有 ×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ship_in_model.txt 第 5 行 ； https://wikiwiki.jp/kairoparknew/pirate/09（寝室）",
+			"category": "设备",
+			"unlock": {
+				"zh-Hans": "初始"
+			},
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "facility-2",
+			"names": {
+				"zh-Hans": "宠物小屋",
+				"zh-Hant": "寵物小屋",
+				"ja": "モンスター小屋",
+				"en": "Monster Nest"
+			},
+			"otherNames": [
+				{
+					"name": "怪物小屋",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"cost": 1500,
+				"nearby": "收获56、舒适20",
+				"dxName": "宠物小屋"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ship_in_model.txt 第 39 行 ； https://wikiwiki.jp/kairoparknew/pirate/09（モンスター小屋）",
+			"category": "设备",
+			"unlock": {
+				"zh-Hans": "例如：获得蛋后"
+			},
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "facility-3",
+			"names": {
+				"zh-Hans": "解析室",
+				"zh-Hant": "解析室",
+				"ja": "解析所",
+				"en": "Lab"
+			},
+			"otherNames": [
+				{
+					"name": "解析所",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"cost": 200,
+				"gain": "探索190",
+				"nearby": "解析124、舒适82",
+				"jobs": "发明家",
+				"dxName": "解析室",
+				"dxWays": "开罗中心 · 10,000 开罗点数"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ship_in_model.txt 第 16 行 ； https://wikiwiki.jp/kairoparknew/pirate/09（解析所）",
+			"category": "设备",
+			"unlock": {
+				"zh-Hans": "奖励"
+			},
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 job.txt 第 17 行"
+		},
+		{
+			"id": "facility-4",
+			"names": {
+				"zh-Hans": "牢房",
+				"zh-Hant": "牢房",
+				"ja": "牢屋",
+				"en": "Brig"
+			},
+			"stats": {
+				"cost": 1200,
+				"nearby": "锻炼20、解析6",
+				"dxName": "牢房",
+				"dxWays": "初始拥有 ×1；开罗中心 · 5,000 开罗点数"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ship_in_model.txt 第 58 行 ； https://wikiwiki.jp/kairoparknew/pirate/09（牢屋）",
+			"category": "设备",
+			"unlock": {
+				"zh-Hans": "例如：奖励"
+			},
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "facility-5",
+			"names": {
+				"zh-Hans": "仓库",
+				"zh-Hant": "倉庫",
+				"ja": "倉庫",
+				"en": "Hold"
+			},
+			"stats": {
+				"cost": 1300,
+				"nearby": "收获22、解析6",
+				"dxName": "仓库",
+				"dxWays": "初始拥有 ×2；开罗中心 · 2,500 开罗点数"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ship_in_model.txt 第 13 行 ； https://wikiwiki.jp/kairoparknew/pirate/09（倉庫）",
+			"category": "设备",
+			"unlock": {
+				"zh-Hans": "企鹅海贼团奖励"
+			},
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "facility-6",
+			"names": {
+				"zh-Hans": "巨大仓库",
+				"zh-Hant": "巨大倉庫",
+				"ja": "巨大倉庫",
+				"en": "Large Hold"
+			},
+			"otherNames": [
+				{
+					"name": "巨型仓库",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"cost": 2800,
+				"nearby": "收获40、解析14",
+				"dxName": "巨大仓库",
+				"dxWays": "开罗中心 · 6,500 开罗点数"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ship_in_model.txt 第 14 行 ； https://wikiwiki.jp/kairoparknew/pirate/09（巨大倉庫）",
+			"category": "设备",
+			"unlock": {
+				"zh-Hans": "奖励"
+			},
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "facility-7",
+			"names": {
+				"zh-Hans": "农田",
+				"zh-Hant": "農田",
+				"ja": "畑",
+				"en": "Field"
+			},
+			"stats": {
+				"cost": 500,
+				"gain": "劳动250、物资31",
+				"nearby": "收获74",
+				"jobs": "农民",
+				"dxName": "农田",
+				"dxWays": "初始拥有 ×2；开罗中心 · 50 开罗点数"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ship_in_model.txt 第 40 行 ； https://wikiwiki.jp/kairoparknew/pirate/09（畑）",
+			"category": "设备",
+			"unlock": {
+				"zh-Hans": "例如：据点E"
+			},
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 job.txt 第 5 行"
+		},
+		{
+			"id": "facility-8",
+			"names": {
+				"zh-Hans": "植树厂",
+				"zh-Hant": "植樹廠",
+				"ja": "造林所",
+				"en": "Tree Nursery"
+			},
+			"otherNames": [
+				{
+					"name": "造林所",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"cost": 1000,
+				"gain": "劳动350、物资32",
+				"nearby": "收获78",
+				"jobs": "农民",
+				"dxName": "植树厂",
+				"dxWays": "开罗中心 · 150 开罗点数"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ship_in_model.txt 第 41 行 ； https://wikiwiki.jp/kairoparknew/pirate/09（造林所）",
+			"category": "设备",
+			"unlock": {
+				"zh-Hans": "例如：タイコクD+++"
+			},
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 job.txt 第 5 行"
+		},
+		{
+			"id": "facility-9",
+			"names": {
+				"zh-Hans": "牧场(鸡)",
+				"zh-Hant": "牧場(雞)",
+				"ja": "牧場(鶏)",
+				"en": "Chicken Stall"
+			},
+			"otherNames": [
+				{
+					"name": "养鸡场",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"cost": 1400,
+				"gain": "航海230、物资32",
+				"nearby": "收获82",
+				"jobs": "召唤师",
+				"dxName": "牧场(鸡)",
+				"dxWays": "开罗中心 · 200 开罗点数"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ship_in_model.txt 第 42 行 ； https://wikiwiki.jp/kairoparknew/pirate/09（牧場(鶏)）",
+			"category": "设备",
+			"unlock": {
+				"zh-Hans": "例如：セマールE"
+			},
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 job.txt 第 30 行"
+		},
+		{
+			"id": "facility-10",
+			"names": {
+				"zh-Hans": "牧场(猪)",
+				"zh-Hant": "牧場(豬)",
+				"ja": "牧場(豚)",
+				"en": "Pig Stall"
+			},
+			"otherNames": [
+				{
+					"name": "养猪场",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"cost": 1800,
+				"gain": "航海290、物资34",
+				"nearby": "收获86",
+				"jobs": "召唤师、机器人",
+				"dxName": "牧场(猪)",
+				"dxWays": "开罗中心 · 350 开罗点数"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ship_in_model.txt 第 43 行 ； https://wikiwiki.jp/kairoparknew/pirate/09（牧場(豚)）",
+			"category": "设备",
+			"unlock": {
+				"zh-Hans": "例如：ふしぎD+++"
+			},
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 job.txt 第 30 行、job.txt 第 45 行"
+		},
+		{
+			"id": "facility-11",
+			"names": {
+				"zh-Hans": "牧场(牛)",
+				"zh-Hant": "牧場(牛)",
+				"ja": "牧場(牛)",
+				"en": "Cow Stall"
+			},
+			"otherNames": [
+				{
+					"name": "养牛场",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"cost": 2800,
+				"gain": "航海330、物资35",
+				"nearby": "收获100",
+				"jobs": "召唤师",
+				"dxName": "牧场(牛)",
+				"dxWays": "开罗中心 · 800 开罗点数"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ship_in_model.txt 第 44 行 ； https://wikiwiki.jp/kairoparknew/pirate/09（牧場(牛)）",
+			"category": "设备",
+			"unlock": {
+				"zh-Hans": "例如：ウッカリD++"
+			},
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 job.txt 第 30 行"
+		},
+		{
+			"id": "facility-12",
+			"names": {
+				"zh-Hans": "拼块地板",
+				"zh-Hant": "拼塊地板",
+				"ja": "パネル床",
+				"en": "Floor Panel"
+			},
+			"otherNames": [
+				{
+					"name": "拼板地面",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"cost": 100,
+				"dxName": "拼块地板"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ship_in_model.txt 第 4 行 ； https://wikiwiki.jp/kairoparknew/pirate/09（パネル床）",
+			"category": "设备",
+			"unlock": {
+				"zh-Hans": "例如：解放ナンゴク岛"
+			},
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "facility-13",
+			"names": {
+				"zh-Hans": "红色绒毯",
+				"zh-Hant": "紅色絨毯",
+				"ja": "赤い絨毯",
+				"en": "Red Carpet"
+			},
+			"otherNames": [
+				{
+					"name": "红地毯",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"cost": 200,
+				"dxName": "红色绒毯"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ship_in_model.txt 第 59 行 ； https://wikiwiki.jp/kairoparknew/pirate/09（赤い絨毯）",
+			"category": "设备",
+			"unlock": {
+				"zh-Hans": "例如：解放まいなす岛"
+			},
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "facility-14",
+			"names": {
+				"zh-Hans": "澡堂",
+				"zh-Hant": "澡堂",
+				"ja": "お風呂",
+				"en": "Bath"
+			},
+			"otherNames": [
+				{
+					"name": "浴室",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"cost": 400,
+				"gain": "劳动250",
+				"nearby": "舒适92、锻炼70",
+				"jobs": "水手、忍者",
+				"dxName": "澡堂",
+				"dxWays": "初始拥有 ×2；开罗中心 · 50 开罗点数"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ship_in_model.txt 第 27 行 ； https://wikiwiki.jp/kairoparknew/pirate/09（お風呂）",
+			"category": "建筑",
+			"unlock": {
+				"zh-Hans": "例如：据点F+++"
+			},
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 job.txt 第 1 行、job.txt 第 36 行"
+		},
+		{
+			"id": "facility-15",
+			"names": {
+				"zh-Hans": "厨房",
+				"zh-Hant": "廚房",
+				"ja": "キッチン",
+				"en": "Kitchen"
+			},
+			"stats": {
+				"cost": 600,
+				"gain": "劳动270",
+				"nearby": "舒适136、锻炼86",
+				"jobs": "厨子",
+				"dxName": "厨房",
+				"dxWays": "开罗中心 · 50 开罗点数"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ship_in_model.txt 第 21 行 ； https://wikiwiki.jp/kairoparknew/pirate/09（キッチン）",
+			"category": "建筑",
+			"unlock": {
+				"zh-Hans": "例如：据点E"
+			},
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 job.txt 第 4 行"
+		},
+		{
+			"id": "facility-16",
+			"names": {
+				"zh-Hans": "船员食堂",
+				"zh-Hant": "船員食堂",
+				"ja": "船員食堂",
+				"en": "Mess Hall"
+			},
+			"stats": {
+				"cost": 600,
+				"gain": "劳动270",
+				"nearby": "舒适106、收获76",
+				"jobs": "厨子、维京海盗、大海贼、魔人、相扑选手",
+				"dxName": "船员食堂",
+				"dxWays": "开罗中心 · 50 开罗点数"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ship_in_model.txt 第 15 行 ； https://wikiwiki.jp/kairoparknew/pirate/09（船員食堂）",
+			"category": "建筑",
+			"unlock": {
+				"zh-Hans": "例如：据点E"
+			},
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 job.txt 第 4 行、job.txt 第 29 行、job.txt 第 33 行、job.txt 第 35 行、job.txt 第 47 行"
+		},
+		{
+			"id": "facility-17",
+			"names": {
+				"zh-Hans": "图书馆",
+				"zh-Hant": "圖書館",
+				"ja": "図書室",
+				"en": "Library"
+			},
+			"otherNames": [
+				{
+					"name": "图书室",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"cost": 600,
+				"gain": "探索350",
+				"nearby": "舒适74、解析64",
+				"jobs": "魔法师、经营者",
+				"dxName": "图书馆",
+				"dxWays": "开罗中心 · 50 开罗点数"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ship_in_model.txt 第 28 行 ； https://wikiwiki.jp/kairoparknew/pirate/09（図書室）",
+			"category": "建筑",
+			"unlock": {
+				"zh-Hans": "例如：ナンゴクD+"
+			},
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 job.txt 第 20 行、job.txt 第 39 行"
+		},
+		{
+			"id": "facility-18",
+			"names": {
+				"zh-Hans": "弹药库",
+				"zh-Hant": "彈藥庫",
+				"ja": "弾薬庫",
+				"en": "Ammo Room"
+			},
+			"stats": {
+				"cost": 600,
+				"gain": "远战270",
+				"nearby": "锻炼98、解析72",
+				"jobs": "火枪手、大海贼",
+				"dxName": "弹药库",
+				"dxWays": "开罗中心 · 50 开罗点数"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ship_in_model.txt 第 33 行 ； https://wikiwiki.jp/kairoparknew/pirate/09（弾薬庫）",
+			"category": "建筑",
+			"unlock": {
+				"zh-Hans": "例如：とじょうD+"
+			},
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 job.txt 第 18 行、job.txt 第 33 行"
+		},
+		{
+			"id": "facility-19",
+			"names": {
+				"zh-Hans": "训练设施",
+				"zh-Hant": "訓練設施",
+				"ja": "訓練施設",
+				"en": "Training Room"
+			},
+			"stats": {
+				"cost": 600,
+				"gain": "近战270",
+				"nearby": "锻炼74、收获64",
+				"jobs": "枪兵、忍者、剑斗士",
+				"dxName": "训练设施",
+				"dxWays": "初始拥有 ×2；开罗中心 · 50 开罗点数"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ship_in_model.txt 第 38 行 ； https://wikiwiki.jp/kairoparknew/pirate/09（訓練施設）",
+			"category": "建筑",
+			"unlock": {
+				"zh-Hans": "例如：とっとり"
+			},
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 job.txt 第 19 行、job.txt 第 36 行、job.txt 第 46 行"
+		},
+		{
+			"id": "facility-20",
+			"names": {
+				"zh-Hans": "画室",
+				"zh-Hant": "畫室",
+				"ja": "絵画室",
+				"en": "Art Room"
+			},
+			"otherNames": [
+				{
+					"name": "绘画室",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"cost": 700,
+				"gain": "探索330",
+				"nearby": "舒适74、解析64",
+				"jobs": "经营者、极猩猩",
+				"dxName": "画室",
+				"dxWays": "开罗中心 · 50 开罗点数"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ship_in_model.txt 第 31 行 ； https://wikiwiki.jp/kairoparknew/pirate/09（絵画室）",
+			"category": "建筑",
+			"unlock": {
+				"zh-Hans": "例如：セマールD"
+			},
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 job.txt 第 39 行、job.txt 第 44 行"
+		},
+		{
+			"id": "facility-21",
+			"names": {
+				"zh-Hans": "钓鱼竿保存处",
+				"zh-Hant": "釣魚竿保存處",
+				"ja": "釣り竿置場",
+				"en": "Tackle Room"
+			},
+			"otherNames": [
+				{
+					"name": "鱼竿架",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"cost": 700,
+				"gain": "劳动270",
+				"nearby": "锻炼76、收获64",
+				"jobs": "渔师",
+				"dxName": "钓鱼竿保存处",
+				"dxWays": "开罗中心 · 50 开罗点数"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ship_in_model.txt 第 35 行 ； https://wikiwiki.jp/kairoparknew/pirate/09（釣り竿置場）",
+			"category": "建筑",
+			"unlock": {
+				"zh-Hans": "例如：ことりD+"
+			},
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 job.txt 第 8 行"
+		},
+		{
+			"id": "facility-22",
+			"names": {
+				"zh-Hans": "谈话室",
+				"zh-Hant": "談話室",
+				"ja": "談話室",
+				"en": "Chat Room"
+			},
+			"otherNames": [
+				{
+					"name": "会客室",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"cost": 800,
+				"gain": "航海270",
+				"nearby": "舒适86、锻炼68",
+				"jobs": "小丑、经营者",
+				"dxName": "谈话室",
+				"dxWays": "开罗中心 · 100 开罗点数"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ship_in_model.txt 第 36 行 ； https://wikiwiki.jp/kairoparknew/pirate/09（談話室）",
+			"category": "建筑",
+			"unlock": {
+				"zh-Hans": "例如：やすらぎD+"
+			},
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 job.txt 第 15 行、job.txt 第 39 行"
+		},
+		{
+			"id": "facility-23",
+			"names": {
+				"zh-Hans": "饮料吧",
+				"zh-Hant": "飲料吧",
+				"ja": "ドリンクバー",
+				"en": "Juice Bar"
+			},
+			"stats": {
+				"cost": 1000,
+				"gain": "近战230",
+				"nearby": "舒适106、锻炼76",
+				"jobs": "冒险家、维京海盗、富豪、机器人",
+				"dxName": "饮料吧",
+				"dxWays": "开罗中心 · 150 开罗点数"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ship_in_model.txt 第 34 行 ； https://wikiwiki.jp/kairoparknew/pirate/09（ドリンクバー）",
+			"category": "建筑",
+			"unlock": {
+				"zh-Hans": "例如：タイコクE+++"
+			},
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 job.txt 第 16 行、job.txt 第 29 行、job.txt 第 40 行、job.txt 第 45 行"
+		},
+		{
+			"id": "facility-24",
+			"names": {
+				"zh-Hans": "厕所",
+				"zh-Hant": "廁所",
+				"ja": "トイレ",
+				"en": "Lavatory"
+			},
+			"stats": {
+				"cost": 1000,
+				"gain": "劳动270",
+				"nearby": "舒适82、收获66",
+				"jobs": "机器人",
+				"dxName": "厕所",
+				"dxWays": "初始拥有 ×2；开罗中心 · 150 开罗点数"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ship_in_model.txt 第 37 行 ； https://wikiwiki.jp/kairoparknew/pirate/09（トイレ）",
+			"category": "建筑",
+			"unlock": {
+				"zh-Hans": "例如：タイコクD++"
+			},
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 job.txt 第 45 行"
+		},
+		{
+			"id": "facility-25",
+			"names": {
+				"zh-Hans": "探测室",
+				"zh-Hant": "探測室",
+				"ja": "測量室",
+				"en": "Map Room"
+			},
+			"otherNames": [
+				{
+					"name": "测量室",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"cost": 1100,
+				"gain": "航海350",
+				"nearby": "锻炼80、解析66",
+				"jobs": "航海士、提督",
+				"dxName": "探测室",
+				"dxWays": "开罗中心 · 150 开罗点数"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ship_in_model.txt 第 29 行 ； https://wikiwiki.jp/kairoparknew/pirate/09（測量室）",
+			"category": "建筑",
+			"unlock": {
+				"zh-Hans": "例如：タイコクE+++"
+			},
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 job.txt 第 26 行、job.txt 第 31 行"
+		},
+		{
+			"id": "facility-26",
+			"names": {
+				"zh-Hans": "医务室",
+				"zh-Hant": "醫務室",
+				"ja": "救護室",
+				"en": "Aid Station"
+			},
+			"stats": {
+				"cost": 1200,
+				"gain": "探索270",
+				"nearby": "舒适188",
+				"jobs": "医者、魔界斗士",
+				"dxName": "医务室",
+				"dxWays": "开罗中心 · 150 开罗点数"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ship_in_model.txt 第 7 行 ； https://wikiwiki.jp/kairoparknew/pirate/09（救護室）",
+			"category": "建筑",
+			"unlock": {
+				"zh-Hans": "例如：タイコクE+++"
+			},
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 job.txt 第 22 行、job.txt 第 49 行"
+		},
+		{
+			"id": "facility-27",
+			"names": {
+				"zh-Hans": "通信室",
+				"zh-Hant": "通信室",
+				"ja": "通信室",
+				"en": "Mail Room"
+			},
+			"stats": {
+				"cost": 1200,
+				"gain": "探索350",
+				"nearby": "锻炼80、收获66",
+				"jobs": "商人、经营者",
+				"dxName": "通信室",
+				"dxWays": "开罗中心 · 150 开罗点数"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ship_in_model.txt 第 32 行 ； https://wikiwiki.jp/kairoparknew/pirate/09（通信室）",
+			"category": "建筑",
+			"unlock": {
+				"zh-Hans": "例如：セマールE"
+			},
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 job.txt 第 6 行、job.txt 第 39 行"
+		},
+		{
+			"id": "facility-28",
+			"names": {
+				"zh-Hans": "射击训练场",
+				"zh-Hant": "射擊訓練場",
+				"ja": "射撃訓練場",
+				"en": "Shooting Range"
+			},
+			"stats": {
+				"cost": 1400,
+				"gain": "远战310",
+				"nearby": "锻炼82、解析66",
+				"jobs": "狙击手",
+				"dxName": "射击训练场",
+				"dxWays": "开罗中心 · 200 开罗点数"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ship_in_model.txt 第 22 行 ； https://wikiwiki.jp/kairoparknew/pirate/09（射撃訓練場）",
+			"category": "建筑",
+			"unlock": {
+				"zh-Hans": "例如：セマールE"
+			},
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 job.txt 第 24 行"
+		},
+		{
+			"id": "facility-29",
+			"names": {
+				"zh-Hans": "宝物资料馆",
+				"zh-Hant": "寶物資料館",
+				"ja": "宝物資料館",
+				"en": "Museum"
+			},
+			"stats": {
+				"cost": 1400,
+				"gain": "探索330",
+				"nearby": "收获94、解析72",
+				"jobs": "勇者、大王、富豪",
+				"dxName": "宝物资料馆",
+				"dxWays": "开罗中心 · 200 开罗点数"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ship_in_model.txt 第 25 行 ； https://wikiwiki.jp/kairoparknew/pirate/09（宝物資料館）",
+			"category": "建筑",
+			"unlock": {
+				"zh-Hans": "例如：秘境B+"
+			},
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 job.txt 第 37 行、job.txt 第 38 行、job.txt 第 40 行"
+		},
+		{
+			"id": "facility-30",
+			"names": {
+				"zh-Hans": "情报信息馆",
+				"zh-Hant": "情報訊息館",
+				"ja": "情報発信館",
+				"en": "News Room"
+			},
+			"otherNames": [
+				{
+					"name": "信息发布馆",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"cost": 1400,
+				"gain": "航海290",
+				"nearby": "锻炼82、解析66",
+				"jobs": "船夫、经营者",
+				"dxName": "情报信息馆",
+				"dxWays": "开罗中心 · 200 开罗点数"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ship_in_model.txt 第 26 行 ； https://wikiwiki.jp/kairoparknew/pirate/09（情報発信館）",
+			"category": "建筑",
+			"unlock": {
+				"zh-Hans": "例如：セマールE"
+			},
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 job.txt 第 2 行、job.txt 第 39 行"
+		},
+		{
+			"id": "facility-31",
+			"names": {
+				"zh-Hans": "职务室",
+				"zh-Hant": "職務室",
+				"ja": "執務室",
+				"en": "Study"
+			},
+			"otherNames": [
+				{
+					"name": "办公室",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"cost": 1400,
+				"gain": "探索310",
+				"nearby": "收获82、解析66",
+				"jobs": "药剂师、生物学者",
+				"dxName": "职务室",
+				"dxWays": "开罗中心 · 200 开罗点数"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ship_in_model.txt 第 30 行 ； https://wikiwiki.jp/kairoparknew/pirate/09（執務室）",
+			"category": "建筑",
+			"unlock": {
+				"zh-Hans": "例如：ふしぎD++"
+			},
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 job.txt 第 27 行、job.txt 第 48 行"
+		},
+		{
+			"id": "facility-32",
+			"names": {
+				"zh-Hans": "游泳池",
+				"zh-Hant": "遊泳池",
+				"ja": "プール",
+				"en": "Pool"
+			},
+			"stats": {
+				"cost": 1800,
+				"gain": "航海370",
+				"nearby": "锻炼172、舒适100",
+				"jobs": "贵族、富豪、相扑选手",
+				"dxName": "游泳池",
+				"dxWays": "开罗中心 · 350 开罗点数"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ship_in_model.txt 第 19 行 ； https://wikiwiki.jp/kairoparknew/pirate/09（プール）",
+			"category": "建筑",
+			"unlock": {
+				"zh-Hans": "例如：ふしぎD++"
+			},
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 job.txt 第 34 行、job.txt 第 40 行、job.txt 第 47 行"
+		},
+		{
+			"id": "facility-33",
+			"names": {
+				"zh-Hans": "投标盘",
+				"zh-Hant": "投標盤",
+				"ja": "ダーツ",
+				"en": "Dart Room"
+			},
+			"otherNames": [
+				{
+					"name": "飞镖",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"cost": 1900,
+				"gain": "远战270",
+				"nearby": "锻炼94、解析72",
+				"jobs": "弓箭手、极猩猩",
+				"dxName": "投标盘",
+				"dxWays": "开罗中心 · 400 开罗点数"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ship_in_model.txt 第 79 行 ； https://wikiwiki.jp/kairoparknew/pirate/09（ダーツ）",
+			"category": "建筑",
+			"unlock": {
+				"zh-Hans": "例如：ふしぎD++"
+			},
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 job.txt 第 13 行、job.txt 第 44 行"
+		},
+		{
+			"id": "facility-34",
+			"names": {
+				"zh-Hans": "舞厅",
+				"zh-Hant": "舞廳",
+				"ja": "ダンスホール",
+				"en": "Dance Hall"
+			},
+			"stats": {
+				"cost": 2200,
+				"gain": "秘传290",
+				"nearby": "锻炼92、舒适70",
+				"jobs": "舞者、忍者",
+				"dxName": "舞厅",
+				"dxWays": "开罗中心 · 500 开罗点数"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ship_in_model.txt 第 20 行 ； https://wikiwiki.jp/kairoparknew/pirate/09（ダンスホール）",
+			"category": "建筑",
+			"unlock": {
+				"zh-Hans": "例如：ふしぎD++"
+			},
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 job.txt 第 28 行、job.txt 第 36 行"
+		},
+		{
+			"id": "facility-35",
+			"names": {
+				"zh-Hans": "祈祷处",
+				"zh-Hant": "祈禱處",
+				"ja": "お祈り場",
+				"en": "Chapel"
+			},
+			"otherNames": [
+				{
+					"name": "祈祷室",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"cost": 2300,
+				"gain": "秘传290",
+				"nearby": "舒适92、锻炼70",
+				"jobs": "僧侣、魔界斗士",
+				"dxName": "祈祷处",
+				"dxWays": "开罗中心 · 550 开罗点数"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ship_in_model.txt 第 24 行 ； https://wikiwiki.jp/kairoparknew/pirate/09（お祈り場）",
+			"category": "建筑",
+			"unlock": {
+				"zh-Hans": "例如：砂の島"
+			},
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 job.txt 第 14 行、job.txt 第 49 行"
+		},
+		{
+			"id": "facility-36",
+			"names": {
+				"zh-Hans": "特训场",
+				"zh-Hant": "特訓場",
+				"ja": "猛特訓場",
+				"en": "Master Dojo"
+			},
+			"otherNames": [
+				{
+					"name": "强化特训场",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"cost": 2400,
+				"gain": "勇气290",
+				"nearby": "锻炼94、解析72",
+				"jobs": "战士、剑斗士",
+				"dxName": "特训场",
+				"dxWays": "开罗中心 · 600 开罗点数"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ship_in_model.txt 第 23 行 ； https://wikiwiki.jp/kairoparknew/pirate/09（猛特訓場）",
+			"category": "建筑",
+			"unlock": {
+				"zh-Hans": "例如：ウッカーリD++"
+			},
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 job.txt 第 11 行、job.txt 第 46 行"
+		},
+		{
+			"id": "facility-37",
+			"names": {
+				"zh-Hans": "桌游室",
+				"zh-Hant": "桌遊室",
+				"ja": "カードゲーム室",
+				"en": "Casino"
+			},
+			"otherNames": [
+				{
+					"name": "纸牌室",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"cost": 2400,
+				"gain": "航海290",
+				"nearby": "解析94、锻炼72",
+				"jobs": "赌徒、极猩猩",
+				"dxName": "桌游室",
+				"dxWays": "开罗中心 · 600 开罗点数"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ship_in_model.txt 第 78 行 ； https://wikiwiki.jp/kairoparknew/pirate/09（カードゲーム室）",
+			"category": "建筑",
+			"unlock": {
+				"zh-Hans": "例如：セマールD"
+			},
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 job.txt 第 23 行、job.txt 第 44 行"
+		},
+		{
+			"id": "facility-38",
+			"names": {
+				"zh-Hans": "格斗场",
+				"zh-Hant": "格鬥場",
+				"ja": "闘技場",
+				"en": "Dojo"
+			},
+			"otherNames": [
+				{
+					"name": "竞技场",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"cost": 3500,
+				"gain": "勇气310",
+				"nearby": "锻炼110、解析76",
+				"jobs": "大海贼、勇者、格斗家、剑斗士、相扑选手",
+				"dxName": "格斗场",
+				"dxWays": "开罗中心 · 1,250 开罗点数"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ship_in_model.txt 第 18 行 ； https://wikiwiki.jp/kairoparknew/pirate/09（闘技場）",
+			"category": "建筑",
+			"unlock": {
+				"zh-Hans": "例如：ナンゴクD+"
+			},
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 job.txt 第 33 行、job.txt 第 37 行、job.txt 第 42 行、job.txt 第 46 行、job.txt 第 47 行"
+		},
+		{
+			"id": "facility-39",
+			"names": {
+				"zh-Hans": "椅子",
+				"zh-Hant": "椅子",
+				"ja": "ベンチ",
+				"en": "Bench"
+			},
+			"otherNames": [
+				{
+					"name": "长椅",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"cost": 100,
+				"gain": "探索170",
+				"nearby": "舒适78、锻炼66",
+				"jobs": "大王、生物学者",
+				"dxName": "椅子",
+				"dxWays": "初始拥有 ×2；开罗中心 · 50 开罗点数"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ship_in_model.txt 第 46 行 ； https://wikiwiki.jp/kairoparknew/pirate/09（ベンチ）",
+			"category": "环境",
+			"unlock": {
+				"zh-Hans": "例如：据点F+++"
+			},
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 job.txt 第 38 行、job.txt 第 48 行"
+		},
+		{
+			"id": "facility-40",
+			"names": {
+				"zh-Hans": "电灯",
+				"zh-Hant": "電燈",
+				"ja": "ランプ",
+				"en": "Lamp"
+			},
+			"otherNames": [
+				{
+					"name": "灯",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"cost": 200,
+				"gain": "航海170",
+				"nearby": "舒适80、锻炼66",
+				"jobs": "武道家、大剑士",
+				"dxName": "电灯",
+				"dxWays": "初始拥有 ×4；开罗中心 · 50 开罗点数"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ship_in_model.txt 第 45 行 ； https://wikiwiki.jp/kairoparknew/pirate/09（ランプ）",
+			"category": "环境",
+			"unlock": {
+				"zh-Hans": "例如：据点F+++"
+			},
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 job.txt 第 12 行、job.txt 第 32 行"
+		},
+		{
+			"id": "facility-41",
+			"names": {
+				"zh-Hans": "花",
+				"zh-Hant": "花",
+				"ja": "花",
+				"en": "Flowers"
+			},
+			"otherNames": [
+				{
+					"name": "花卉",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"cost": 200,
+				"gain": "探索250",
+				"nearby": "舒适78、收获66",
+				"jobs": "海贼、武士",
+				"dxName": "花",
+				"dxWays": "初始拥有 ×2；开罗中心 · 50 开罗点数"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ship_in_model.txt 第 80 行 ； https://wikiwiki.jp/kairoparknew/pirate/09（花）",
+			"category": "环境",
+			"unlock": {
+				"zh-Hans": "例如：据点F+++"
+			},
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 job.txt 第 3 行、job.txt 第 41 行"
+		},
+		{
+			"id": "facility-42",
+			"names": {
+				"zh-Hans": "观叶植物",
+				"zh-Hant": "觀葉植物",
+				"ja": "観葉植物",
+				"en": "Bush"
+			},
+			"stats": {
+				"cost": 400,
+				"gain": "航海170",
+				"nearby": "舒适82、锻炼66",
+				"jobs": "武士",
+				"dxName": "观叶植物",
+				"dxWays": "初始拥有 ×2；开罗中心 · 50 开罗点数"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ship_in_model.txt 第 47 行 ； https://wikiwiki.jp/kairoparknew/pirate/09（観葉植物）",
+			"category": "环境",
+			"unlock": {
+				"zh-Hans": "例如：据点F+++"
+			},
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 job.txt 第 41 行"
+		},
+		{
+			"id": "facility-43",
+			"names": {
+				"zh-Hans": "观叶树木",
+				"zh-Hant": "觀葉樹木",
+				"ja": "観葉樹木",
+				"en": "Tree"
+			},
+			"stats": {
+				"cost": 400,
+				"gain": "航海290",
+				"nearby": "舒适86、锻炼68",
+				"jobs": "武士、人偶装、生物学者",
+				"dxName": "观叶树木",
+				"dxWays": "开罗中心 · 50 开罗点数"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ship_in_model.txt 第 48 行 ； https://wikiwiki.jp/kairoparknew/pirate/09（観葉樹木）",
+			"category": "环境",
+			"unlock": {
+				"zh-Hans": "例如：据点F+++"
+			},
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 job.txt 第 41 行、job.txt 第 43 行、job.txt 第 48 行"
+		},
+		{
+			"id": "facility-44",
+			"names": {
+				"zh-Hans": "水瓮",
+				"zh-Hant": "水甕",
+				"ja": "水がめ",
+				"en": "Water Jug"
+			},
+			"otherNames": [
+				{
+					"name": "水缸",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"cost": 600,
+				"gain": "航海270",
+				"nearby": "舒适82、锻炼66",
+				"jobs": "鲁莽汉、维京海盗",
+				"dxName": "水瓮",
+				"dxWays": "初始拥有 ×1；开罗中心 · 50 开罗点数"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ship_in_model.txt 第 54 行 ； https://wikiwiki.jp/kairoparknew/pirate/09（水がめ）",
+			"category": "环境",
+			"unlock": {
+				"zh-Hans": "例如：ほのか"
+			},
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 job.txt 第 10 行、job.txt 第 29 行"
+		},
+		{
+			"id": "facility-45",
+			"names": {
+				"zh-Hans": "绘画角",
+				"zh-Hant": "繪畫角",
+				"ja": "絵画スペース",
+				"en": "Painting"
+			},
+			"otherNames": [
+				{
+					"name": "绘画区",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"cost": 1800,
+				"gain": "勇气270",
+				"nearby": "舒适88、解析70",
+				"jobs": "怪盗",
+				"dxName": "绘画角",
+				"dxWays": "开罗中心 · 350 开罗点数"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ship_in_model.txt 第 53 行 ； https://wikiwiki.jp/kairoparknew/pirate/09（絵画スペース）",
+			"category": "环境",
+			"unlock": {
+				"zh-Hans": "例如：ふしぎD++"
+			},
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 job.txt 第 25 行"
+		},
+		{
+			"id": "facility-46",
+			"names": {
+				"zh-Hans": "水槽",
+				"zh-Hant": "水槽",
+				"ja": "水槽",
+				"en": "Aquarium"
+			},
+			"otherNames": [
+				{
+					"name": "水族箱",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"cost": 3400,
+				"gain": "劳动310",
+				"nearby": "舒适108、收获76",
+				"jobs": "木工、生物学者",
+				"dxName": "水槽",
+				"dxWays": "开罗中心 · 1,200 开罗点数"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ship_in_model.txt 第 56 行 ； https://wikiwiki.jp/kairoparknew/pirate/09（水槽）",
+			"category": "环境",
+			"unlock": {
+				"zh-Hans": "例如：据点F+++"
+			},
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 job.txt 第 9 行、job.txt 第 48 行"
+		},
+		{
+			"id": "facility-47",
+			"names": {
+				"zh-Hans": "伟大的椅子",
+				"zh-Hant": "偉大的椅子",
+				"ja": "偉大な椅子",
+				"en": "Fancy Chair"
+			},
+			"stats": {
+				"cost": 3600,
+				"gain": "勇气310",
+				"nearby": "舒适112、解析78",
+				"jobs": "大王、魔界斗士",
+				"dxName": "伟大的椅子",
+				"dxWays": "开罗中心 · 1,300 开罗点数"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ship_in_model.txt 第 52 行 ； https://wikiwiki.jp/kairoparknew/pirate/09（偉大な椅子）",
+			"category": "环境",
+			"unlock": {
+				"zh-Hans": "例如：とじょうD+"
+			},
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 job.txt 第 38 行、job.txt 第 49 行"
+		},
+		{
+			"id": "facility-48",
+			"names": {
+				"zh-Hans": "守护之铠",
+				"zh-Hant": "守護之鎧",
+				"ja": "守護の鎧",
+				"en": "Guardian Armor"
+			},
+			"stats": {
+				"cost": 5400,
+				"gain": "秘传330",
+				"nearby": "舒适142、锻炼88",
+				"jobs": "王国兵、大剑士、勇者",
+				"dxName": "守护之铠",
+				"dxWays": "开罗中心 · 2,950 开罗点数"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ship_in_model.txt 第 50 行 ； https://wikiwiki.jp/kairoparknew/pirate/09（守護の鎧）",
+			"category": "环境",
+			"unlock": {
+				"zh-Hans": "例如：タイコクD++"
+			},
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 job.txt 第 21 行、job.txt 第 32 行、job.txt 第 37 行"
+		},
+		{
+			"id": "facility-49",
+			"names": {
+				"zh-Hans": "女神像",
+				"zh-Hant": "女神像",
+				"ja": "女神像",
+				"en": "Goddess Statue"
+			},
+			"stats": {
+				"cost": 5800,
+				"gain": "勇气330",
+				"nearby": "舒适148、收获90",
+				"jobs": "大剑士、人偶装、机器人",
+				"dxName": "女神像",
+				"dxWays": "开罗中心 · 3,400 开罗点数"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ship_in_model.txt 第 51 行 ； https://wikiwiki.jp/kairoparknew/pirate/09（女神像）",
+			"category": "环境",
+			"unlock": {
+				"zh-Hans": "例如：セマールE"
+			},
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 job.txt 第 32 行、job.txt 第 43 行、job.txt 第 45 行"
+		},
+		{
+			"id": "facility-50",
+			"names": {
+				"zh-Hans": "幸运之鸟",
+				"zh-Hant": "幸運之鳥",
+				"ja": "幸運のとり",
+				"en": "Lucky Bird"
+			},
+			"otherNames": [
+				{
+					"name": "幸运鸟",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"cost": 6000,
+				"gain": "远战330",
+				"nearby": "舒适152、收获92",
+				"jobs": "提督",
+				"dxName": "幸运之鸟",
+				"dxWays": "开罗中心 · 3,650 开罗点数"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ship_in_model.txt 第 57 行 ； https://wikiwiki.jp/kairoparknew/pirate/09（幸運のとり）",
+			"category": "环境",
+			"unlock": {
+				"zh-Hans": "例如：ふしぎD++"
+			},
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 job.txt 第 31 行"
+		},
+		{
+			"id": "facility-51",
+			"names": {
+				"zh-Hans": "传说之剑",
+				"zh-Hant": "傳說之劍",
+				"ja": "伝説の剣",
+				"en": "Legendary Sword"
+			},
+			"stats": {
+				"cost": 6600,
+				"gain": "勇气350",
+				"nearby": "锻炼164、解析96",
+				"jobs": "铁匠、勇者",
+				"dxName": "传说之剑",
+				"dxWays": "开罗中心 · 4,400 开罗点数"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ship_in_model.txt 第 49 行 ； https://wikiwiki.jp/kairoparknew/pirate/09（伝説の剣）",
+			"category": "环境",
+			"unlock": {
+				"zh-Hans": "例如：ウッカーリD++"
+			},
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 job.txt 第 7 行、job.txt 第 37 行"
+		},
+		{
+			"id": "facility-52",
+			"names": {
+				"zh-Hans": "指南针",
+				"zh-Hant": "指南針",
+				"ja": "羅針盤",
+				"en": "Compass"
+			},
+			"otherNames": [
+				{
+					"name": "罗盘",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"cost": 7600,
+				"gain": "航海370",
+				"nearby": "舒适184、解析104",
+				"jobs": "提督、大海贼",
+				"dxName": "指南针",
+				"dxWays": "开罗中心 · 5,800 开罗点数"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ship_in_model.txt 第 55 行 ； https://wikiwiki.jp/kairoparknew/pirate/09（羅針盤）",
+			"category": "环境",
+			"unlock": {
+				"zh-Hans": "例如：やすらぎD+"
+			},
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 job.txt 第 31 行、job.txt 第 33 行"
+		}
+	]
+}

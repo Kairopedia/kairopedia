@@ -1,0 +1,3157 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "biz-builder-delux",
+	"type": "furniture",
+	"label": "店铺设备与装饰",
+	"columns": {
+		"effect": {
+			"label": "效果"
+		},
+		"position": {
+			"label": "位置"
+		},
+		"stores": {
+			"label": "店铺形态"
+		},
+		"cost": {
+			"label": "建造费用"
+		},
+		"fee": {
+			"label": "解锁费用（推测）"
+		},
+		"points": {
+			"label": "费用点数（推测）"
+		},
+		"stock": {
+			"label": "库存"
+		},
+		"get": {
+			"label": "获取途径"
+		}
+	},
+	"items": [
+		{
+			"id": "furniture-f0",
+			"names": {
+				"zh-Hans": "道路",
+				"zh-Hant": "通道",
+				"ja": "通路",
+				"en": "Path"
+			},
+			"category": "基础",
+			"stats": {
+				"effect": "顾客优先使用的道路",
+				"position": "店内",
+				"stores": "游戏商店、书店、博物馆",
+				"cost": "2,000 G",
+				"fee": "20,000 G",
+				"points": 0,
+				"get": "发现条件：经营游戏商店达4个月以上；店铺的评价60以上"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 1 行（编号 0）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 events.txt 第 367 行（编号 370）"
+		},
+		{
+			"id": "furniture-f1",
+			"names": {
+				"zh-Hans": "瓷砖路",
+				"zh-Hant": "瓷磚路",
+				"ja": "タイル道",
+				"en": "Tile Path"
+			},
+			"category": "基础",
+			"stats": {
+				"effect": "顾客优先使用的道路",
+				"position": "店内",
+				"stores": "露天摊贩",
+				"cost": "6,000 G",
+				"fee": "20,000 G",
+				"points": 0,
+				"get": "发现条件：经营露天摊贩达7个月以上；店铺的评价90以上"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 2 行（编号 1）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 events.txt 第 368 行（编号 371）"
+		},
+		{
+			"id": "furniture-f2",
+			"names": {
+				"zh-Hans": "木板路",
+				"zh-Hant": "木板路",
+				"ja": "木目通路",
+				"en": "Wooden Path"
+			},
+			"category": "基础",
+			"stats": {
+				"effect": "顾客优先使用的道路",
+				"position": "店内",
+				"stores": "服饰店、面包店",
+				"cost": "2,000 G",
+				"fee": "20,000 G",
+				"points": 0,
+				"get": "发现条件：经营服饰店达4个月以上；店铺的评价60以上"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 3 行（编号 2）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 events.txt 第 369 行（编号 372）"
+		},
+		{
+			"id": "furniture-f3",
+			"names": {
+				"zh-Hans": "蓝色街道",
+				"zh-Hant": "藍色通道",
+				"ja": "青い通路",
+				"en": "Blue Path"
+			},
+			"category": "基础",
+			"stats": {
+				"effect": "顾客优先使用的道路",
+				"position": "店内",
+				"stores": "汉堡店、中餐馆、面包店",
+				"cost": "6,000 G",
+				"fee": "20,000 G",
+				"points": 0,
+				"get": "发现条件：经营汉堡店达7个月以上；店铺的评价90以上"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 4 行（编号 3）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 events.txt 第 370 行（编号 373）"
+		},
+		{
+			"id": "furniture-f4",
+			"names": {
+				"zh-Hans": "小型收银台",
+				"zh-Hant": "小型收銀台",
+				"ja": "小型レジ",
+				"en": "Register (S)"
+			},
+			"category": "基础",
+			"stats": {
+				"effect": "店内必须有1台的设备",
+				"position": "店内",
+				"stores": "游戏商店、汉堡店、服饰店、书店、中餐馆、面包店、博物馆",
+				"cost": "8,000 G",
+				"points": 3,
+				"get": "初始即拥有"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 5 行（编号 4）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "furniture-f5",
+			"names": {
+				"zh-Hans": "大型收银台",
+				"zh-Hant": "大型收銀台",
+				"ja": "大型レジ",
+				"en": "Register (L)"
+			},
+			"category": "基础",
+			"stats": {
+				"effect": "店内必须有1台的设备",
+				"position": "店内",
+				"stores": "游戏商店、汉堡店、服饰店、书店、中餐馆、面包店、博物馆",
+				"cost": "212,000 G",
+				"fee": "350,000 G",
+				"points": 4,
+				"get": "发现条件：经营书店达25个月以上；店铺的评价270以上"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 6 行（编号 5）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 events.txt 第 371 行（编号 374）"
+		},
+		{
+			"id": "furniture-f6",
+			"names": {
+				"zh-Hans": "材料仓库",
+				"zh-Hant": "材料倉庫",
+				"ja": "材料倉庫",
+				"en": "Material Depot"
+			},
+			"category": "基础",
+			"stats": {
+				"effect": "每月的早晨和中午都可补充材料",
+				"position": "后院（推测）",
+				"stores": "游戏商店、汉堡店、服饰店、书店、中餐馆、面包店",
+				"cost": "2,000 G",
+				"points": 1,
+				"get": "初始即可使用（推测）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 7 行（编号 6）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "furniture-f7",
+			"names": {
+				"zh-Hans": "员工室",
+				"zh-Hant": "員工休息室",
+				"ja": "スタッフルーム",
+				"en": "Staff Room"
+			},
+			"category": "基础",
+			"stats": {
+				"effect": "为员工扫除疲劳的空间",
+				"position": "后院（推测）",
+				"stores": "任意位置",
+				"cost": "18,000 G",
+				"points": 1,
+				"get": "初始即拥有"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 8 行（编号 7）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "furniture-f8",
+			"names": {
+				"zh-Hans": "2层货架",
+				"zh-Hant": "2層貨架",
+				"ja": "2段棚",
+				"en": "Double Shelf"
+			},
+			"category": "店内设备",
+			"stats": {
+				"effect": "摆放商品进行销售的设备",
+				"stores": "游戏商店、书店",
+				"cost": "6,000 G",
+				"points": 1,
+				"stock": 5,
+				"get": "初始即可使用（推测）",
+				"position": "店内"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 9 行（编号 8）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "furniture-f9",
+			"names": {
+				"zh-Hans": "大型陈列货架",
+				"zh-Hant": "大型陳列貨架",
+				"ja": "大型陳列棚",
+				"en": "Large Shelf"
+			},
+			"category": "店内设备",
+			"stats": {
+				"effect": "摆放商品进行销售的设备",
+				"stores": "游戏商店、书店",
+				"cost": "124,000 G",
+				"fee": "210,000 G",
+				"points": 3,
+				"stock": 25,
+				"get": "初始即可使用（推测）",
+				"position": "店内"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 10 行（编号 9）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "furniture-f10",
+			"names": {
+				"zh-Hans": "挂衣架",
+				"zh-Hant": "大衣架",
+				"ja": "ハンガーラック",
+				"en": "Hanger Rack"
+			},
+			"category": "店内设备",
+			"stats": {
+				"effect": "摆放商品进行销售的设备",
+				"stores": "服饰店",
+				"cost": "2,000 G",
+				"points": 1,
+				"stock": 5,
+				"get": "初始即可使用（推测）",
+				"position": "店内"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 11 行（编号 10）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "furniture-f11",
+			"names": {
+				"zh-Hans": "并排厢式架",
+				"zh-Hant": "手推車",
+				"ja": "平積みワゴン",
+				"en": "Horiz. Rack"
+			},
+			"category": "店内设备",
+			"stats": {
+				"effect": "摆放商品进行销售的设备",
+				"stores": "服饰店",
+				"cost": "14,000 G",
+				"points": 2,
+				"stock": 8,
+				"get": "初始即可使用（推测）",
+				"position": "店内"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 12 行（编号 11）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "furniture-f12",
+			"names": {
+				"zh-Hans": "书架",
+				"zh-Hant": "書架",
+				"ja": "本棚",
+				"en": "Bookshelf"
+			},
+			"category": "店内设备",
+			"stats": {
+				"effect": "摆放商品进行销售的设备",
+				"stores": "书店",
+				"cost": "26,000 G",
+				"points": 1,
+				"stock": 8,
+				"get": "初始即可使用（推测）",
+				"position": "店内"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 13 行（编号 12）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "furniture-f13",
+			"names": {
+				"zh-Hans": "厢式架",
+				"zh-Hant": "貨架推車",
+				"ja": "ワゴン棚",
+				"en": "Wagon Shelf"
+			},
+			"category": "店内设备",
+			"stats": {
+				"effect": "摆放商品进行销售的设备",
+				"stores": "游戏商店、书店、面包店",
+				"cost": "82,000 G",
+				"points": 2,
+				"stock": 12,
+				"get": "初始即可使用（推测）",
+				"position": "店内"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 14 行（编号 13）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "furniture-f14",
+			"names": {
+				"zh-Hans": "面包的货架",
+				"zh-Hant": "麵包的貨架",
+				"ja": "パンの棚",
+				"en": "Bread Shelf"
+			},
+			"category": "店内设备",
+			"stats": {
+				"effect": "摆放商品进行销售的设备",
+				"stores": "面包店",
+				"cost": "40,000 G",
+				"points": 1,
+				"stock": 15,
+				"get": "初始即可使用（推测）",
+				"position": "店内"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 15 行（编号 14）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "furniture-f15",
+			"names": {
+				"zh-Hans": "冰箱",
+				"zh-Hant": "冷凍庫",
+				"ja": "冷蔵ケース",
+				"en": "Cool Case"
+			},
+			"otherNames": [
+				{
+					"name": "冷藏展示柜",
+					"note": "原译名"
+				}
+			],
+			"category": "店内设备",
+			"stats": {
+				"effect": "摆放商品进行销售的设备",
+				"stores": "面包店",
+				"cost": "120,000 G",
+				"points": 3,
+				"stock": 10,
+				"get": "初始即可使用（推测）",
+				"position": "店内"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 16 行（编号 15）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "furniture-f16",
+			"names": {
+				"zh-Hans": "管架",
+				"zh-Hant": "管式壁架",
+				"ja": "パイプ棚",
+				"en": "Pipe Shelf"
+			},
+			"category": "店内设备",
+			"stats": {
+				"effect": "摆放商品进行销售的设备",
+				"stores": "服饰店",
+				"cost": "40,000 G",
+				"points": 2,
+				"stock": 15,
+				"get": "初始即可使用（推测）",
+				"position": "店内"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 17 行（编号 16）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "furniture-f17",
+			"names": {
+				"zh-Hans": "玻璃陈列柜",
+				"zh-Hant": "玻璃陳列櫃",
+				"ja": "ガラスショーケース",
+				"en": "Showcase"
+			},
+			"category": "店内设备",
+			"stats": {
+				"effect": "摆放商品进行销售的设备",
+				"stores": "游戏商店、服饰店",
+				"cost": "540,000 G",
+				"points": 4,
+				"stock": 8,
+				"get": "初始即可使用（推测）",
+				"position": "店内"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 18 行（编号 17）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "furniture-f18",
+			"names": {
+				"zh-Hans": "玻璃台",
+				"zh-Hant": "玻璃台",
+				"ja": "ガラス台",
+				"en": "Pedestal"
+			},
+			"category": "店内设备",
+			"stats": {
+				"effect": "通过展示品吸引顾客",
+				"stores": "博物馆",
+				"cost": "120,000 G",
+				"points": 2,
+				"get": "初始即可使用（推测）",
+				"position": "店内"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 19 行（编号 18）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "furniture-f19",
+			"names": {
+				"zh-Hans": "绘画",
+				"zh-Hant": "繪畫",
+				"ja": "絵画",
+				"en": "Picture"
+			},
+			"category": "店内设备",
+			"stats": {
+				"effect": "通过展示品吸引顾客",
+				"stores": "博物馆",
+				"cost": "212,000 G",
+				"points": 1,
+				"get": "初始即可使用（推测）",
+				"position": "店内"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 20 行（编号 19）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "furniture-f20",
+			"names": {
+				"zh-Hans": "石像",
+				"zh-Hant": "石像",
+				"ja": "石像",
+				"en": "Statue"
+			},
+			"category": "店内设备",
+			"stats": {
+				"effect": "通过展示品吸引顾客",
+				"stores": "博物馆",
+				"cost": "332,000 G",
+				"points": 4,
+				"get": "初始即可使用（推测）",
+				"position": "店内"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 21 行（编号 20）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "furniture-f21",
+			"names": {
+				"zh-Hans": "梦幻的王冠",
+				"zh-Hant": "夢幻的王冠",
+				"ja": "幻の王冠",
+				"en": "Crown"
+			},
+			"category": "店内设备",
+			"stats": {
+				"effect": "通过展示品吸引顾客",
+				"stores": "博物馆",
+				"cost": "326,000 G",
+				"fee": "540,000 G",
+				"points": 6,
+				"get": "发现条件：经营博物馆达22个月以上；店铺的评价240以上",
+				"position": "店内"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 22 行（编号 21）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 events.txt 第 372 行（编号 375）"
+		},
+		{
+			"id": "furniture-f22",
+			"names": {
+				"zh-Hans": "梦幻的遗迹",
+				"zh-Hant": "夢幻的遺跡",
+				"ja": "幻の遺跡",
+				"en": "Relic"
+			},
+			"category": "店内设备",
+			"stats": {
+				"effect": "通过展示品吸引顾客",
+				"stores": "博物馆",
+				"cost": "540,000 G",
+				"fee": "880,000 G",
+				"points": 6,
+				"get": "发现条件：经营博物馆达29个月以上；店铺的评价330以上",
+				"position": "店内"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 23 行（编号 22）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 events.txt 第 373 行（编号 376）"
+		},
+		{
+			"id": "furniture-f23",
+			"names": {
+				"zh-Hans": "梦幻的巨大生物",
+				"zh-Hant": "夢幻的巨大生物",
+				"ja": "幻の巨大生物",
+				"en": "Creature"
+			},
+			"category": "店内设备",
+			"stats": {
+				"effect": "通过展示品吸引顾客",
+				"stores": "博物馆",
+				"cost": "250,000 G",
+				"fee": "420,000 G",
+				"points": 8,
+				"get": "发现条件：经营博物馆达33个月以上；店铺的评价390以上",
+				"position": "店内"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 24 行（编号 23）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 events.txt 第 374 行（编号 377）"
+		},
+		{
+			"id": "furniture-f24",
+			"names": {
+				"zh-Hans": "梦幻的发掘品",
+				"zh-Hant": "夢幻的發掘品",
+				"ja": "幻の発掘品",
+				"en": "Artifact"
+			},
+			"category": "店内设备",
+			"stats": {
+				"effect": "通过展示品吸引顾客",
+				"stores": "博物馆",
+				"cost": "320,000 G",
+				"fee": "530,000 G",
+				"points": 10,
+				"get": "发现条件：经营博物馆达28个月以上；店铺的评价360以上",
+				"position": "店内"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 25 行（编号 24）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 events.txt 第 375 行（编号 378）"
+		},
+		{
+			"id": "furniture-f25",
+			"names": {
+				"zh-Hans": "炒面露天摊",
+				"zh-Hant": "炒麵攤",
+				"ja": "ヤキソバ屋台",
+				"en": "Noodle Booth"
+			},
+			"category": "店内设备",
+			"stats": {
+				"effect": "直接销售商品增加营业额",
+				"stores": "露天摊贩",
+				"cost": "22,000 G",
+				"fee": "50,000 G",
+				"points": 4,
+				"get": "发现条件：经营露天摊贩达1个月以上；游戏内时间达到11:10以后（推测）",
+				"position": "店内"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 26 行（编号 25）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 events.txt 第 478 行（编号 481）"
+		},
+		{
+			"id": "furniture-f26",
+			"names": {
+				"zh-Hans": "射击游戏露天摊",
+				"zh-Hant": "射擊遊戲攤",
+				"ja": "射的屋台",
+				"en": "Target Booth"
+			},
+			"category": "店内设备",
+			"stats": {
+				"effect": "直接销售商品增加营业额",
+				"stores": "露天摊贩",
+				"cost": "82,000 G",
+				"fee": "150,000 G",
+				"points": 4,
+				"get": "发现条件：经营露天摊贩达17个月以上；店铺的评价210以上",
+				"position": "店内"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 27 行（编号 26）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 events.txt 第 376 行（编号 379）"
+		},
+		{
+			"id": "furniture-f27",
+			"names": {
+				"zh-Hans": "跳蚤市场",
+				"zh-Hant": "自由市場",
+				"ja": "フリーマーケット",
+				"en": "Flea Market"
+			},
+			"category": "店内设备",
+			"stats": {
+				"effect": "直接销售商品增加营业额",
+				"stores": "露天摊贩",
+				"cost": "6,000 G",
+				"fee": "20,000 G",
+				"points": 4,
+				"get": "发现条件：经营露天摊贩达6个月以上；店铺的评价120以上",
+				"position": "店内"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 28 行（编号 27）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 events.txt 第 377 行（编号 380）"
+		},
+		{
+			"id": "furniture-f28",
+			"names": {
+				"zh-Hans": "咖哩露天摊",
+				"zh-Hant": "咖哩店",
+				"ja": "カレー屋台",
+				"en": "Curry Stand"
+			},
+			"category": "店内设备",
+			"stats": {
+				"effect": "直接销售商品增加营业额",
+				"stores": "露天摊贩",
+				"cost": "66,000 G",
+				"fee": "120,000 G",
+				"points": 4,
+				"get": "发现条件：经营露天摊贩达16个月以上；店铺的评价240以上",
+				"position": "店内"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 29 行（编号 28）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 events.txt 第 378 行（编号 381）"
+		},
+		{
+			"id": "furniture-f29",
+			"names": {
+				"zh-Hans": "刨冰露天摊",
+				"zh-Hant": "剉冰店",
+				"ja": "カキ氷屋台",
+				"en": "Ice Booth"
+			},
+			"category": "店内设备",
+			"stats": {
+				"effect": "直接销售商品增加营业额",
+				"stores": "露天摊贩",
+				"cost": "36,000 G",
+				"fee": "70,000 G",
+				"points": 4,
+				"get": "发现条件：经营露天摊贩达1个月以上；游戏内时间达到11:10以后（推测）",
+				"position": "店内"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 30 行（编号 29）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 events.txt 第 478 行（编号 481）"
+		},
+		{
+			"id": "furniture-f30",
+			"names": {
+				"zh-Hans": "可丽饼露天摊",
+				"zh-Hant": "可麗餅店",
+				"ja": "クレープ屋台",
+				"en": "Crepe Stand"
+			},
+			"category": "店内设备",
+			"stats": {
+				"effect": "直接销售商品增加营业额",
+				"stores": "露天摊贩",
+				"cost": "16,000 G",
+				"points": 4,
+				"get": "初始即可使用（推测）",
+				"position": "店内"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 31 行（编号 30）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "furniture-f31",
+			"names": {
+				"zh-Hans": "章鱼烧露天摊",
+				"zh-Hant": "章魚燒店",
+				"ja": "タコ焼き屋台",
+				"en": "Takoyaki Stand"
+			},
+			"category": "店内设备",
+			"stats": {
+				"effect": "直接销售商品增加营业额",
+				"stores": "露天摊贩",
+				"cost": "120,000 G",
+				"fee": "210,000 G",
+				"points": 4,
+				"get": "发现条件：经营露天摊贩达1个月以上；游戏内时间达到11:10以后（推测）",
+				"position": "店内"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 32 行（编号 31）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 events.txt 第 478 行（编号 481）"
+		},
+		{
+			"id": "furniture-f32",
+			"names": {
+				"zh-Hans": "智能厕所",
+				"zh-Hant": "免治馬桶",
+				"ja": "水洗トイレ",
+				"en": "Toilets"
+			},
+			"category": "店内设备",
+			"stats": {
+				"effect": "直接销售商品增加营业额",
+				"stores": "露天摊贩",
+				"cost": "8,000 G",
+				"points": 4,
+				"get": "初始即可使用（推测）",
+				"position": "店内"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 33 行（编号 32）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "furniture-f33",
+			"names": {
+				"zh-Hans": "蹦床",
+				"zh-Hant": "彈跳床",
+				"ja": "トランポリン",
+				"en": "Trampoline"
+			},
+			"category": "店内设备",
+			"stats": {
+				"effect": "直接销售商品增加营业额",
+				"stores": "露天摊贩",
+				"cost": "606,000 G",
+				"fee": "980,000 G",
+				"points": 4,
+				"get": "发现条件：经营露天摊贩达32个月以上；店铺的评价420以上",
+				"position": "店内"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 34 行（编号 33）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 events.txt 第 379 行（编号 382）"
+		},
+		{
+			"id": "furniture-f34",
+			"names": {
+				"zh-Hans": "烤鸡肉串露天摊",
+				"zh-Hant": "串燒攤",
+				"ja": "焼き鳥屋台",
+				"en": "Chicken Stand"
+			},
+			"category": "店内设备",
+			"stats": {
+				"effect": "直接销售商品增加营业额",
+				"stores": "露天摊贩",
+				"cost": "180,000 G",
+				"fee": "300,000 G",
+				"points": 4,
+				"get": "发现条件：经营露天摊贩达1个月以上；游戏内时间达到11:10以后（推测）",
+				"position": "店内"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 35 行（编号 34）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 events.txt 第 478 行（编号 481）"
+		},
+		{
+			"id": "furniture-f35",
+			"names": {
+				"zh-Hans": "烤肠店",
+				"zh-Hant": "香腸攤",
+				"ja": "フランク屋",
+				"en": "Hot Dog Stand"
+			},
+			"category": "店内设备",
+			"stats": {
+				"effect": "直接销售商品增加营业额",
+				"stores": "露天摊贩",
+				"cost": "326,000 G",
+				"fee": "540,000 G",
+				"points": 4,
+				"get": "发现条件：经营露天摊贩达27个月以上；店铺的评价390以上",
+				"position": "店内"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 36 行（编号 35）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 events.txt 第 380 行（编号 383）"
+		},
+		{
+			"id": "furniture-f36",
+			"names": {
+				"zh-Hans": "树木",
+				"zh-Hant": "樹木",
+				"ja": "樹木",
+				"en": "Tree"
+			},
+			"category": "店内设备",
+			"stats": {
+				"effect": "周围的单价有上升的可能",
+				"stores": "露天摊贩",
+				"cost": "12,000 G",
+				"points": 4,
+				"get": "初始即拥有",
+				"position": "店内"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 37 行（编号 36）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "furniture-f37",
+			"names": {
+				"zh-Hans": "餐台",
+				"zh-Hant": "吧台座",
+				"ja": "カウンターテーブル",
+				"en": "Counter Table"
+			},
+			"category": "店内设备",
+			"stats": {
+				"effect": "供1人用餐的空间",
+				"stores": "汉堡店",
+				"cost": "28,000 G",
+				"points": 2,
+				"get": "初始即可使用（推测）",
+				"position": "店内"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 38 行（编号 37）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "furniture-f38",
+			"names": {
+				"zh-Hans": "单人桌",
+				"zh-Hant": "單人桌",
+				"ja": "1人席テーブル",
+				"en": "Single Table"
+			},
+			"category": "店内设备",
+			"stats": {
+				"effect": "供1人用餐的空间",
+				"stores": "中餐馆",
+				"cost": "30,000 G",
+				"points": 2,
+				"get": "初始即可使用（推测）",
+				"position": "店内"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 39 行（编号 38）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "furniture-f39",
+			"names": {
+				"zh-Hans": "餐桌",
+				"zh-Hant": "餐桌",
+				"ja": "テーブル",
+				"en": "Table"
+			},
+			"category": "店内设备",
+			"stats": {
+				"effect": "供2人用餐的空间",
+				"stores": "汉堡店、中餐馆",
+				"cost": "36,000 G",
+				"fee": "70,000 G",
+				"points": 3,
+				"get": "发现条件：经营汉堡店达11个月以上；店铺的评价150以上",
+				"position": "店内"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 40 行（编号 39）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 events.txt 第 381 行（编号 384）"
+		},
+		{
+			"id": "furniture-f40",
+			"names": {
+				"zh-Hans": "汉堡桌",
+				"zh-Hant": "漢堡桌",
+				"ja": "バーガーテーブル",
+				"en": "Burger Table"
+			},
+			"category": "店内设备",
+			"stats": {
+				"effect": "供2人用餐的空间",
+				"stores": "汉堡店",
+				"cost": "60,000 G",
+				"fee": "110,000 G",
+				"points": 4,
+				"get": "初始即可使用（推测）",
+				"position": "店内"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 41 行（编号 40）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "furniture-f41",
+			"names": {
+				"zh-Hans": "中餐桌位",
+				"zh-Hant": "中華料理店桌位",
+				"ja": "中華テーブル",
+				"en": "Noodle Table"
+			},
+			"category": "店内设备",
+			"stats": {
+				"effect": "供2人用餐的空间",
+				"stores": "中餐馆",
+				"cost": "108,000 G",
+				"fee": "190,000 G",
+				"points": 4,
+				"get": "发现条件：经营中餐馆达13个月以上；店铺的评价150以上",
+				"position": "店内"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 42 行（编号 41）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 events.txt 第 382 行（编号 385）"
+		},
+		{
+			"id": "furniture-f42",
+			"names": {
+				"zh-Hans": "顺路",
+				"zh-Hant": "順道",
+				"ja": "順路",
+				"en": "Path"
+			},
+			"category": "店内设备",
+			"stats": {
+				"effect": "为顾客的移动增加限制",
+				"stores": "任意位置",
+				"cost": "60,000 G",
+				"fee": "110,000 G",
+				"points": 1,
+				"get": "发现条件：经营服饰店达20个月以上；店铺的评价240以上",
+				"position": "店内"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 43 行（编号 42）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 events.txt 第 383 行（编号 386）"
+		},
+		{
+			"id": "furniture-f43",
+			"names": {
+				"zh-Hans": "自动取款机",
+				"zh-Hant": "ATM",
+				"en": "ATM"
+			},
+			"category": "店内设备",
+			"stats": {
+				"effect": "可补充顾客的钱包",
+				"stores": "游戏商店、汉堡店、服饰店、书店、中餐馆、面包店",
+				"cost": "960,000 G",
+				"fee": "1,550,000 G",
+				"points": 3,
+				"get": "发现条件：经营游戏商店达26个月以上；店铺的评价300以上",
+				"position": "店内"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 44 行（编号 43）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 events.txt 第 384 行（编号 387）"
+		},
+		{
+			"id": "furniture-f44",
+			"names": {
+				"zh-Hans": "等候处",
+				"zh-Hant": "等候處",
+				"ja": "待合せ場",
+				"en": "Waiting Area"
+			},
+			"category": "店内设备",
+			"stats": {
+				"effect": "顾客之间可能会组成团队",
+				"stores": "游戏商店、服饰店、书店、露天摊贩",
+				"cost": "30,000 G",
+				"points": 2,
+				"get": "初始即拥有",
+				"position": "店内"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 45 行（编号 44）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "furniture-f45",
+			"names": {
+				"zh-Hans": "休息处",
+				"zh-Hant": "休息處",
+				"ja": "憩いの場",
+				"en": "Rest Area"
+			},
+			"category": "店内设备",
+			"stats": {
+				"effect": "顾客之间可能会组成团队",
+				"stores": "汉堡店",
+				"cost": "300,000 G",
+				"fee": "500,000 G",
+				"points": 4,
+				"get": "发现条件：经营书店达20个月以上；店铺的评价240以上",
+				"position": "店内"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 46 行（编号 45）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 events.txt 第 385 行（编号 388）"
+		},
+		{
+			"id": "furniture-f46",
+			"names": {
+				"zh-Hans": "购物篮",
+				"zh-Hant": "購物籃",
+				"ja": "買い物カゴ",
+				"en": "Baskets"
+			},
+			"category": "店内设备",
+			"stats": {
+				"effect": "提升周围设备的品质",
+				"stores": "游戏商店、服饰店、书店",
+				"cost": "8,000 G",
+				"points": 1,
+				"get": "初始即拥有",
+				"position": "店内"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 47 行（编号 46）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "furniture-f47",
+			"names": {
+				"zh-Hans": "购物车停放处",
+				"zh-Hant": "推車放置處",
+				"ja": "カート置場",
+				"en": "Carts"
+			},
+			"category": "店内设备",
+			"stats": {
+				"effect": "提升周围设备的品质",
+				"stores": "游戏商店、服饰店、书店",
+				"cost": "106,000 G",
+				"fee": "180,000 G",
+				"points": 1,
+				"get": "发现条件：经营游戏商店达15个月以上；店铺的评价210以上",
+				"position": "店内"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 48 行（编号 47）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 events.txt 第 386 行（编号 389）"
+		},
+		{
+			"id": "furniture-f48",
+			"names": {
+				"zh-Hans": "自动贩卖机",
+				"zh-Hant": "自動販賣機",
+				"ja": "自販機",
+				"en": "Vend-o-matic"
+			},
+			"category": "店内设备",
+			"stats": {
+				"effect": "直接销售商品增加营业额",
+				"stores": "游戏商店、汉堡店、服饰店、书店、中餐馆、面包店、露天摊贩、博物馆",
+				"cost": "36,000 G",
+				"points": 1,
+				"get": "初始即可使用（推测）",
+				"position": "店内"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 49 行（编号 48）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "furniture-f49",
+			"names": {
+				"zh-Hans": "特产柜台",
+				"zh-Hant": "特產櫃檯",
+				"ja": "おみやげコーナー",
+				"en": "Gift Shop"
+			},
+			"category": "店内设备",
+			"stats": {
+				"effect": "直接销售商品增加营业额",
+				"stores": "博物馆",
+				"cost": "120,000 G",
+				"points": 1,
+				"get": "发现条件：经营博物馆达23个月以上；店铺的评价330以上",
+				"position": "店内"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 50 行（编号 49）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 events.txt 第 387 行（编号 390）"
+		},
+		{
+			"id": "furniture-f50",
+			"names": {
+				"zh-Hans": "胶囊机器",
+				"zh-Hant": "扭蛋機",
+				"ja": "カプセルマシーン",
+				"en": "Toy Capsules"
+			},
+			"category": "店内设备",
+			"stats": {
+				"effect": "可从使用顾客处获得营业额",
+				"stores": "游戏商店、服饰店、书店、露天摊贩",
+				"cost": "10,000 G",
+				"points": 1,
+				"get": "初始即拥有",
+				"position": "店内"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 51 行（编号 50）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "furniture-f51",
+			"names": {
+				"zh-Hans": "街机游戏",
+				"zh-Hant": "大型機台",
+				"ja": "アーケードゲーム",
+				"en": "Arcade Game"
+			},
+			"category": "店内设备",
+			"stats": {
+				"effect": "可从使用顾客处获得营业额",
+				"stores": "游戏商店、书店",
+				"cost": "40,000 G",
+				"fee": "80,000 G",
+				"points": 1,
+				"get": "发现条件：经营游戏商店达16个月以上；店铺的评价240以上",
+				"position": "店内"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 52 行（编号 51）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 events.txt 第 388 行（编号 391）"
+		},
+		{
+			"id": "furniture-f52",
+			"names": {
+				"zh-Hans": "娃娃机",
+				"zh-Hant": "夾娃娃機",
+				"ja": "クレーンゲーム",
+				"en": "Crane Game"
+			},
+			"category": "店内设备",
+			"stats": {
+				"effect": "更容易使顾客驻足的设备",
+				"stores": "游戏商店、书店",
+				"cost": "150,000 G",
+				"fee": "260,000 G",
+				"points": 1,
+				"get": "发现条件：经营游戏商店达23个月以上；店铺的评价330以上",
+				"position": "店内"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 53 行（编号 52）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 events.txt 第 389 行（编号 392）"
+		},
+		{
+			"id": "furniture-f53",
+			"names": {
+				"zh-Hans": "打印机",
+				"zh-Hant": "影印機",
+				"ja": "プリントマシーン",
+				"en": "Photo Booth"
+			},
+			"otherNames": [
+				{
+					"name": "大头贴机",
+					"note": "原译名"
+				}
+			],
+			"category": "店内设备",
+			"stats": {
+				"effect": "可使顾客行动变缓的设备",
+				"stores": "游戏商店、书店",
+				"cost": "426,000 G",
+				"fee": "700,000 G",
+				"points": 1,
+				"get": "发现条件：经营游戏商店达30个月以上；店铺的评价420以上",
+				"position": "店内"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 54 行（编号 53）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 events.txt 第 390 行（编号 393）"
+		},
+		{
+			"id": "furniture-f54",
+			"names": {
+				"zh-Hans": "保险公司",
+				"zh-Hant": "保險公司",
+				"ja": "保険見直し所",
+				"en": "Insurance Agent"
+			},
+			"category": "店内设备",
+			"stats": {
+				"effect": "可从使用顾客处获得营业额",
+				"stores": "游戏商店、服饰店、书店、露天摊贩",
+				"cost": "120,000 G",
+				"fee": "210,000 G",
+				"points": 1,
+				"get": "发现条件：经营书店达21个月以上；店铺的评价270以上",
+				"position": "店内"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 55 行（编号 54）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 events.txt 第 391 行（编号 394）"
+		},
+		{
+			"id": "furniture-f55",
+			"names": {
+				"zh-Hans": "占卜柜台",
+				"zh-Hant": "占卜櫃檯",
+				"ja": "占いコーナー",
+				"en": "Fortune Teller"
+			},
+			"category": "店内设备",
+			"stats": {
+				"effect": "可从使用顾客处获得营业额",
+				"stores": "游戏商店、服饰店、书店、露天摊贩",
+				"cost": "30,000 G",
+				"fee": "60,000 G",
+				"points": 1,
+				"get": "发现条件：经营书店达13个月以上；店铺的评价210以上",
+				"position": "店内"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 56 行（编号 55）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 events.txt 第 392 行（编号 395）"
+		},
+		{
+			"id": "furniture-f56",
+			"names": {
+				"zh-Hans": "人物速写画柜台",
+				"zh-Hant": "肖像畫櫃檯",
+				"ja": "似顔絵コーナー",
+				"en": "Sketch Artist"
+			},
+			"category": "店内设备",
+			"stats": {
+				"effect": "可从使用顾客处获得营业额",
+				"stores": "游戏商店、服饰店、书店、露天摊贩、博物馆",
+				"cost": "26,000 G",
+				"fee": "60,000 G",
+				"points": 1,
+				"get": "发现条件：经营书店达11个月以上；店铺的评价210以上",
+				"position": "店内"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 57 行（编号 56）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 events.txt 第 393 行（编号 396）"
+		},
+		{
+			"id": "furniture-f57",
+			"names": {
+				"zh-Hans": "地区特产柜台",
+				"zh-Hant": "地區特產櫃檯",
+				"ja": "地域物産コーナー",
+				"en": "Souvenirs"
+			},
+			"category": "店内设备",
+			"stats": {
+				"effect": "可从使用顾客处获得营业额",
+				"stores": "游戏商店、服饰店、书店、露天摊贩",
+				"cost": "366,000 G",
+				"fee": "600,000 G",
+				"points": 1,
+				"get": "发现条件：经营露天摊贩达28个月以上；店铺的评价420以上",
+				"position": "店内"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 58 行（编号 57）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 events.txt 第 394 行（编号 397）"
+		},
+		{
+			"id": "furniture-f58",
+			"names": {
+				"zh-Hans": "吧台",
+				"zh-Hant": "吧台",
+				"ja": "カウンターバー",
+				"en": "Counter Bar"
+			},
+			"category": "店内设备",
+			"stats": {
+				"effect": "可从使用顾客处获得营业额",
+				"stores": "汉堡店、中餐馆、露天摊贩",
+				"cost": "674,000 G",
+				"fee": "1,090,000 G",
+				"points": 1,
+				"get": "发现条件：经营中餐馆达29个月以上；店铺的评价330以上",
+				"position": "店内"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 59 行（编号 58）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 events.txt 第 395 行（编号 398）"
+		},
+		{
+			"id": "furniture-f59",
+			"names": {
+				"zh-Hans": "保安",
+				"zh-Hant": "保全",
+				"ja": "警備員",
+				"en": "Security Guard"
+			},
+			"category": "店内设备",
+			"stats": {
+				"effect": "有使顾客行动变缓的效果",
+				"stores": "服饰店、露天摊贩、博物馆",
+				"cost": "660,000 G",
+				"fee": "1,070,000 G",
+				"points": 1,
+				"get": "发现条件：经营博物馆达24个月以上；店铺的评价360以上",
+				"position": "店内"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 60 行（编号 59）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 events.txt 第 396 行（编号 399）"
+		},
+		{
+			"id": "furniture-f60",
+			"names": {
+				"zh-Hans": "衣架",
+				"zh-Hant": "衣架",
+				"ja": "ハンガー",
+				"en": "Hangers"
+			},
+			"category": "店内设备",
+			"stats": {
+				"effect": "提升周围设备的品质",
+				"stores": "汉堡店、中餐馆",
+				"cost": "4,000 G",
+				"points": 1,
+				"get": "初始即拥有",
+				"position": "店内"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 61 行（编号 60）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "furniture-f61",
+			"names": {
+				"zh-Hans": "陈列假人",
+				"zh-Hant": "人型模特兒",
+				"ja": "マネキン",
+				"en": "Mannequin"
+			},
+			"category": "店内设备",
+			"stats": {
+				"effect": "有让顾客回到入口附近的效果",
+				"stores": "服饰店",
+				"cost": "30,000 G",
+				"fee": "60,000 G",
+				"points": 1,
+				"get": "发现条件：经营服饰店达12个月以上；店铺的评价180以上",
+				"position": "店内"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 62 行（编号 61）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 events.txt 第 397 行（编号 400）"
+		},
+		{
+			"id": "furniture-f62",
+			"names": {
+				"zh-Hans": "试衣间",
+				"zh-Hant": "試衣間",
+				"ja": "試着室",
+				"en": "Fitting Room"
+			},
+			"category": "店内设备",
+			"stats": {
+				"effect": "有使顾客更易驻足的效果",
+				"stores": "服饰店",
+				"cost": "180,000 G",
+				"fee": "300,000 G",
+				"points": 1,
+				"get": "发现条件：经营服饰店达22个月以上；店铺的评价300以上",
+				"position": "店内"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 63 行（编号 62）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 events.txt 第 398 行（编号 401）"
+		},
+		{
+			"id": "furniture-f63",
+			"names": {
+				"zh-Hans": "红色的花",
+				"zh-Hant": "紅色的花",
+				"ja": "赤い花",
+				"en": "Red Flowers"
+			},
+			"category": "店内设备",
+			"stats": {
+				"effect": "提升周围设备的魅力",
+				"stores": "任意位置",
+				"cost": "4,000 G",
+				"points": 1,
+				"get": "初始即拥有",
+				"position": "店内"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 64 行（编号 63）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "furniture-f64",
+			"names": {
+				"zh-Hans": "盆栽树",
+				"zh-Hant": "盆栽樹",
+				"ja": "植木",
+				"en": "Potted Plant"
+			},
+			"category": "店内设备",
+			"stats": {
+				"effect": "提升周围设备的品质",
+				"stores": "任意位置",
+				"cost": "10,000 G",
+				"fee": "30,000 G",
+				"points": 1,
+				"get": "初始即可使用（推测）",
+				"position": "店内"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 65 行（编号 64）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "furniture-f65",
+			"names": {
+				"zh-Hans": "植物",
+				"zh-Hant": "植物",
+				"ja": "植物",
+				"en": "Plant"
+			},
+			"category": "店内设备",
+			"stats": {
+				"effect": "提升周围设备的单价",
+				"stores": "任意位置",
+				"cost": "52,000 G",
+				"fee": "100,000 G",
+				"points": 1,
+				"get": "发现条件：经营面包店达13个月以上；店铺的评价150以上",
+				"position": "店内"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 66 行（编号 65）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 events.txt 第 399 行（编号 402）"
+		},
+		{
+			"id": "furniture-f66",
+			"names": {
+				"zh-Hans": "伞架",
+				"zh-Hant": "立傘架",
+				"ja": "傘立て",
+				"en": "Umbrella Stand"
+			},
+			"category": "店内设备",
+			"stats": {
+				"effect": "可使顾客行动变缓的设备",
+				"stores": "任意位置",
+				"cost": "4,000 G",
+				"points": 1,
+				"get": "初始即拥有",
+				"position": "店内"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 67 行（编号 66）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "furniture-f67",
+			"names": {
+				"zh-Hans": "照明",
+				"zh-Hant": "燈光",
+				"ja": "ライト",
+				"en": "Light"
+			},
+			"category": "店内设备",
+			"stats": {
+				"effect": "可使顾客行动变缓的设备",
+				"stores": "游戏商店、汉堡店、服饰店、书店、中餐馆、面包店、博物馆",
+				"cost": "10,000 G",
+				"points": 1,
+				"get": "初始即拥有",
+				"position": "店内"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 68 行（编号 67）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "furniture-f68",
+			"names": {
+				"zh-Hans": "托盘区",
+				"zh-Hant": "托盤區",
+				"ja": "トレー置場",
+				"en": "Tray Holder"
+			},
+			"category": "店内设备",
+			"stats": {
+				"effect": "提升周围设备的品质",
+				"stores": "汉堡店",
+				"cost": "6,000 G",
+				"fee": "20,000 G",
+				"points": 1,
+				"get": "初始即可使用（推测）",
+				"position": "店内"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 69 行（编号 68）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "furniture-f69",
+			"names": {
+				"zh-Hans": "托盘和夹具",
+				"zh-Hant": "托盤和夾子",
+				"ja": "トングとトレイ",
+				"en": "Tongs & Trays"
+			},
+			"category": "店内设备",
+			"stats": {
+				"effect": "提升周围设备的品质",
+				"stores": "面包店",
+				"cost": "30,000 G",
+				"fee": "60,000 G",
+				"points": 1,
+				"get": "初始即可使用（推测）",
+				"position": "店内"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 70 行（编号 69）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "furniture-f70",
+			"names": {
+				"zh-Hans": "投币式自动存放柜",
+				"zh-Hant": "投幣式置物櫃",
+				"ja": "コインロッカー",
+				"en": "Coin Lockers"
+			},
+			"category": "店内设备",
+			"stats": {
+				"effect": "可从使用顾客处获得营业额",
+				"stores": "任意位置",
+				"cost": "80,000 G",
+				"points": 1,
+				"get": "初始即拥有",
+				"position": "店内"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 71 行（编号 70）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "furniture-f71",
+			"names": {
+				"zh-Hans": "饮品区",
+				"zh-Hant": "飲料櫃檯",
+				"ja": "ドリンクコーナー",
+				"en": "Drink Corner"
+			},
+			"category": "店内设备",
+			"stats": {
+				"effect": "提升周围设备的品质",
+				"stores": "汉堡店、中餐馆",
+				"cost": "44,000 G",
+				"fee": "90,000 G",
+				"points": 1,
+				"get": "发现条件：经营中餐馆达12个月以上；店铺的评价180以上",
+				"position": "店内"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 72 行（编号 71）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 events.txt 第 400 行（编号 403）"
+		},
+		{
+			"id": "furniture-f72",
+			"names": {
+				"zh-Hans": "杂志架",
+				"zh-Hant": "雜誌架",
+				"ja": "マガジンラック",
+				"en": "Magazine Rack"
+			},
+			"category": "店内设备",
+			"stats": {
+				"effect": "提升周围设备的魅力",
+				"stores": "汉堡店、中餐馆",
+				"cost": "124,000 G",
+				"fee": "210,000 G",
+				"points": 1,
+				"get": "发现条件：经营中餐馆达19个月以上；店铺的评价270以上",
+				"position": "店内"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 73 行（编号 72）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 events.txt 第 401 行（编号 404）"
+		},
+		{
+			"id": "furniture-f73",
+			"names": {
+				"zh-Hans": "电视机",
+				"zh-Hant": "電視機",
+				"ja": "テレビ",
+				"en": "TV"
+			},
+			"category": "店内设备",
+			"stats": {
+				"effect": "更容易使顾客驻足的设备",
+				"stores": "汉堡店、中餐馆",
+				"cost": "480,000 G",
+				"fee": "780,000 G",
+				"points": 1,
+				"get": "发现条件：经营中餐馆达23个月以上；店铺的评价330以上",
+				"position": "店内"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 74 行（编号 73）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 events.txt 第 402 行（编号 405）"
+		},
+		{
+			"id": "furniture-f74",
+			"names": {
+				"zh-Hans": "指南板",
+				"zh-Hant": "指示板",
+				"ja": "ご案内板",
+				"en": "Notice Board"
+			},
+			"category": "店内设备",
+			"stats": {
+				"effect": "可使顾客行动变缓的设备",
+				"stores": "汉堡店、中餐馆、露天摊贩",
+				"cost": "12,000 G",
+				"fee": "30,000 G",
+				"points": 1,
+				"get": "初始即可使用（推测）",
+				"position": "店内"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 75 行（编号 74）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "furniture-f75",
+			"names": {
+				"zh-Hans": "无线网络区",
+				"zh-Hant": "wi-fi區",
+				"ja": "wi-fiコーナー",
+				"en": "Hotspot"
+			},
+			"category": "店内设备",
+			"stats": {
+				"effect": "提升周围设备的魅力",
+				"stores": "汉堡店、中餐馆",
+				"cost": "408,000 G",
+				"fee": "670,000 G",
+				"points": 1,
+				"get": "发现条件：经营中餐馆达27个月以上；店铺的评价390以上",
+				"position": "店内"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 76 行（编号 75）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 events.txt 第 403 行（编号 406）"
+		},
+		{
+			"id": "furniture-f76",
+			"names": {
+				"zh-Hans": "招财猫",
+				"zh-Hant": "招財貓",
+				"ja": "招き猫",
+				"en": "Cat Statue"
+			},
+			"category": "店内设备",
+			"stats": {
+				"effect": "提升周围设备的魅力",
+				"stores": "游戏商店、服饰店、书店、面包店",
+				"cost": "270,000 G",
+				"fee": "450,000 G",
+				"points": 1,
+				"get": "发现条件：经营面包店达20个月以上；店铺的评价240以上",
+				"position": "店内"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 77 行（编号 76）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 events.txt 第 404 行（编号 407）"
+		},
+		{
+			"id": "furniture-f77",
+			"names": {
+				"zh-Hans": "立体声音响",
+				"zh-Hant": "立體聲音響組",
+				"ja": "ステレオコンポ",
+				"en": "Stereo"
+			},
+			"category": "店内设备",
+			"stats": {
+				"effect": "可使顾客行动变缓的设备",
+				"stores": "汉堡店、中餐馆、面包店",
+				"cost": "120,000 G",
+				"fee": "210,000 G",
+				"points": 1,
+				"get": "发现条件：经营汉堡店达15个月以上；店铺的评价210以上",
+				"position": "店内"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 78 行（编号 77）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 events.txt 第 405 行（编号 408）"
+		},
+		{
+			"id": "furniture-f78",
+			"names": {
+				"zh-Hans": "留声机",
+				"zh-Hant": "留聲機",
+				"ja": "蓄音器",
+				"en": "Phonograph"
+			},
+			"category": "店内设备",
+			"stats": {
+				"effect": "更容易使顾客驻足的设备",
+				"stores": "汉堡店、中餐馆、面包店",
+				"cost": "640,000 G",
+				"fee": "1,040,000 G",
+				"points": 1,
+				"get": "发现条件：经营汉堡店达28个月以上；店铺的评价360以上",
+				"position": "店内"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 79 行（编号 78）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 events.txt 第 406 行（编号 409）"
+		},
+		{
+			"id": "furniture-f79",
+			"names": {
+				"zh-Hans": "钢琴",
+				"zh-Hant": "鋼琴",
+				"ja": "ピアノ",
+				"en": "Piano"
+			},
+			"category": "店内设备",
+			"stats": {
+				"effect": "可让顾客回到入口附近的设备",
+				"stores": "汉堡店、中餐馆",
+				"cost": "490,000 G",
+				"fee": "800,000 G",
+				"points": 1,
+				"get": "发现条件：经营汉堡店达26个月以上；店铺的评价360以上",
+				"position": "店内"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 80 行（编号 79）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 events.txt 第 407 行（编号 410）"
+		},
+		{
+			"id": "furniture-f80",
+			"names": {
+				"zh-Hans": "水槽",
+				"zh-Hant": "水槽",
+				"ja": "水槽",
+				"en": "Aquarium"
+			},
+			"otherNames": [
+				{
+					"name": "鱼缸",
+					"note": "原译名"
+				}
+			],
+			"category": "店内设备",
+			"stats": {
+				"effect": "提升周围设备的单价",
+				"stores": "汉堡店、中餐馆、面包店",
+				"cost": "60,000 G",
+				"fee": "110,000 G",
+				"points": 2,
+				"get": "发现条件：经营面包店达21个月以上；店铺的评价270以上",
+				"position": "店内"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 81 行（编号 80）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 events.txt 第 408 行（编号 411）"
+		},
+		{
+			"id": "furniture-f81",
+			"names": {
+				"zh-Hans": "料理样品",
+				"zh-Hant": "料理樣品",
+				"ja": "料理サンプル",
+				"en": "Sample Dishes"
+			},
+			"category": "店内设备",
+			"stats": {
+				"effect": "可使顾客行动变缓的设备",
+				"stores": "中餐馆",
+				"cost": "32,000 G",
+				"points": 1,
+				"get": "初始即可使用（推测）",
+				"position": "店内"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 82 行（编号 81）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "furniture-f82",
+			"names": {
+				"zh-Hans": "玻璃隔板",
+				"zh-Hant": "玻璃隔板",
+				"ja": "ガラス仕切り",
+				"en": "Glass Wall"
+			},
+			"category": "店内设备",
+			"stats": {
+				"effect": "提升周围设备的魅力",
+				"stores": "游戏商店、汉堡店、服饰店、书店、中餐馆、面包店、博物馆",
+				"cost": "22,000 G",
+				"fee": "50,000 G",
+				"points": 1,
+				"get": "发现条件：经营博物馆达13个月以上；店铺的评价270以上",
+				"position": "店内"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 83 行（编号 82）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 events.txt 第 409 行（编号 412）"
+		},
+		{
+			"id": "furniture-f83",
+			"names": {
+				"zh-Hans": "间壁",
+				"zh-Hant": "隔間牆",
+				"ja": "間仕切り",
+				"en": "Partition"
+			},
+			"category": "店内设备",
+			"stats": {
+				"effect": "提升周围设备的魅力",
+				"stores": "游戏商店、汉堡店、服饰店、书店、中餐馆、面包店、博物馆",
+				"cost": "66,000 G",
+				"fee": "120,000 G",
+				"points": 1,
+				"get": "发现条件：经营中餐馆达16个月以上；店铺的评价300以上",
+				"position": "店内"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 84 行（编号 83）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 events.txt 第 410 行（编号 413）"
+		},
+		{
+			"id": "furniture-f84",
+			"names": {
+				"zh-Hans": "柔软的沙发",
+				"zh-Hant": "柔軟的沙發",
+				"ja": "ふかふかソファ",
+				"en": "Comfy Sofa"
+			},
+			"category": "店内设备",
+			"stats": {
+				"effect": "可供顾客小憩的设备",
+				"stores": "游戏商店、汉堡店、服饰店、中餐馆、面包店、博物馆",
+				"cost": "240,000 G",
+				"fee": "400,000 G",
+				"points": 2,
+				"get": "发现条件：经营服饰店达17个月以上；店铺的评价270以上",
+				"position": "店内"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 85 行（编号 84）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 events.txt 第 411 行（编号 414）"
+		},
+		{
+			"id": "furniture-f85",
+			"names": {
+				"zh-Hans": "休息沙发",
+				"zh-Hant": "休息沙發",
+				"ja": "休憩ソファ",
+				"en": "Resting Sofa"
+			},
+			"category": "店内设备",
+			"stats": {
+				"effect": "可供顾客小憩的设备",
+				"stores": "书店、露天摊贩",
+				"cost": "104,000 G",
+				"fee": "180,000 G",
+				"points": 2,
+				"get": "发现条件：经营书店达15个月以上；店铺的评价270以上",
+				"position": "店内"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 86 行（编号 85）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 events.txt 第 412 行（编号 415）"
+		},
+		{
+			"id": "furniture-f86",
+			"names": {
+				"zh-Hans": "小憩沙发",
+				"zh-Hant": "小憩沙發",
+				"ja": "一息ソファ",
+				"en": "Break Couch"
+			},
+			"category": "店内设备",
+			"stats": {
+				"effect": "可供顾客小憩的设备",
+				"stores": "博物馆",
+				"cost": "72,000 G",
+				"fee": "130,000 G",
+				"points": 2,
+				"get": "发现条件：经营博物馆达14个月以上；店铺的评价300以上",
+				"position": "店内"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 87 行（编号 86）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 events.txt 第 413 行（编号 416）"
+		},
+		{
+			"id": "furniture-f87",
+			"names": {
+				"zh-Hans": "商品介绍所",
+				"zh-Hant": "商品介紹所",
+				"ja": "商品紹介所",
+				"en": "Product Demo"
+			},
+			"category": "店内设备",
+			"stats": {
+				"effect": "使用时偶尔会出现宝箱",
+				"stores": "游戏商店、服饰店、书店、面包店",
+				"cost": "900,000 G",
+				"fee": "1,460,000 G",
+				"points": 4,
+				"get": "发现条件：经营面包店达22个月以上；店铺的评价300以上",
+				"position": "店内"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 88 行（编号 87）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 events.txt 第 414 行（编号 417）"
+		},
+		{
+			"id": "furniture-f95",
+			"names": {
+				"zh-Hans": "烹饪储物台",
+				"zh-Hant": "食品儲藏台",
+				"ja": "料理ストック台",
+				"en": "Food Shelf"
+			},
+			"category": "后院装备",
+			"stats": {
+				"effect": "可暂时储藏烹饪的设备",
+				"stores": "汉堡店、中餐馆、面包店",
+				"cost": "104,000 G",
+				"get": "初始即拥有",
+				"position": "后院（推测）",
+				"points": 1
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 96 行（编号 95）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "furniture-f96",
+			"names": {
+				"zh-Hans": "大型储物台",
+				"zh-Hant": "大型儲藏台",
+				"ja": "大型ストック台",
+				"en": "Food Shelf (L)"
+			},
+			"category": "后院装备",
+			"stats": {
+				"effect": "可暂时储藏烹饪的设备",
+				"stores": "汉堡店、中餐馆、面包店",
+				"cost": "266,000 G",
+				"fee": "440,000 G",
+				"get": "发现条件：经营汉堡店达31个月以上；店铺的评价450以上",
+				"position": "后院（推测）",
+				"points": 1
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 97 行（编号 96）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 events.txt 第 417 行（编号 420）"
+		},
+		{
+			"id": "furniture-f97",
+			"names": {
+				"zh-Hans": "焦炉",
+				"zh-Hant": "石窯",
+				"ja": "いしがま",
+				"en": "Brick Oven"
+			},
+			"otherNames": [
+				{
+					"name": "面包石窑",
+					"note": "原译名"
+				}
+			],
+			"category": "后院装备",
+			"stats": {
+				"effect": "面包类的烹饪器具",
+				"stores": "汉堡店、面包店",
+				"cost": "150,000 G",
+				"fee": "260,000 G",
+				"get": "初始即可使用（推测）",
+				"position": "后院（推测）",
+				"points": 1
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 98 行（编号 97）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "furniture-f98",
+			"names": {
+				"zh-Hans": "炉灶",
+				"zh-Hant": "瓦斯爐",
+				"ja": "コンロ",
+				"en": "Stove"
+			},
+			"category": "后院装备",
+			"stats": {
+				"effect": "需要火的料理烹饪器具",
+				"stores": "汉堡店、中餐馆、面包店",
+				"cost": "8,000 G",
+				"get": "初始即拥有",
+				"position": "后院（推测）",
+				"points": 1
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 99 行（编号 98）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "furniture-f99",
+			"names": {
+				"zh-Hans": "高性能炉灶",
+				"zh-Hant": "高性能瓦斯爐",
+				"ja": "高機能コンロ",
+				"en": "Gourmet Stove"
+			},
+			"category": "后院装备",
+			"stats": {
+				"effect": "需要炖煮的料理烹饪器具",
+				"stores": "汉堡店、中餐馆、面包店",
+				"cost": "104,000 G",
+				"fee": "180,000 G",
+				"points": 1
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 100 行（编号 99）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "furniture-f100",
+			"names": {
+				"zh-Hans": "水槽",
+				"zh-Hant": "水槽",
+				"ja": "シンク",
+				"en": "Sink"
+			},
+			"category": "后院装备",
+			"stats": {
+				"effect": "提升后院环境·效率的设备",
+				"stores": "游戏商店、汉堡店、服饰店、书店、中餐馆、面包店、博物馆",
+				"cost": "8,000 G",
+				"get": "初始即拥有",
+				"position": "后院（推测）",
+				"points": 1
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 101 行（编号 100）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "furniture-f101",
+			"names": {
+				"zh-Hans": "饮料机",
+				"zh-Hant": "飲料機",
+				"ja": "ドリンクマシン",
+				"en": "Drink Machine"
+			},
+			"category": "后院装备",
+			"stats": {
+				"effect": "制作饮品的烹饪器具",
+				"stores": "汉堡店、中餐馆、面包店",
+				"cost": "16,000 G",
+				"fee": "40,000 G",
+				"points": 1
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 102 行（编号 101）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "furniture-f102",
+			"names": {
+				"zh-Hans": "油炸锅",
+				"zh-Hant": "油炸鍋",
+				"ja": "フライヤー",
+				"en": "Fryer"
+			},
+			"category": "后院装备",
+			"stats": {
+				"effect": "制作油炸物的烹饪器具",
+				"stores": "汉堡店、中餐馆、面包店",
+				"cost": "66,000 G",
+				"fee": "120,000 G",
+				"points": 1
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 103 行（编号 102）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "furniture-f103",
+			"names": {
+				"zh-Hans": "料理台",
+				"zh-Hant": "料理台",
+				"ja": "作業台",
+				"en": "Work Space"
+			},
+			"category": "后院装备",
+			"stats": {
+				"effect": "制作新鲜料理的烹饪器具",
+				"stores": "汉堡店、中餐馆、面包店",
+				"cost": "16,000 G",
+				"get": "初始即拥有",
+				"position": "后院（推测）",
+				"points": 1
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 104 行（编号 103）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "furniture-f104",
+			"names": {
+				"zh-Hans": "梳洗台",
+				"zh-Hant": "洗手台",
+				"ja": "洗面台",
+				"en": "Wash Basin"
+			},
+			"category": "后院装备",
+			"stats": {
+				"effect": "提升后院环境·效率的设备",
+				"stores": "游戏商店、汉堡店、服饰店、书店、中餐馆、面包店、露天摊贩、博物馆",
+				"cost": "8,000 G",
+				"fee": "30,000 G",
+				"get": "初始即可使用（推测）",
+				"position": "后院（推测）",
+				"points": 1
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 105 行（编号 104）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "furniture-f105",
+			"names": {
+				"zh-Hans": "烤箱",
+				"zh-Hant": "烤箱",
+				"ja": "オーブンレンジ",
+				"en": "Microwave"
+			},
+			"category": "后院装备",
+			"stats": {
+				"effect": "加热料理的烹饪器具",
+				"stores": "汉堡店、中餐馆、面包店",
+				"cost": "66,000 G",
+				"fee": "120,000 G",
+				"points": 1
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 106 行（编号 105）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "furniture-f106",
+			"names": {
+				"zh-Hans": "电话",
+				"zh-Hant": "電話",
+				"ja": "電話機",
+				"en": "Telephone"
+			},
+			"category": "后院装备",
+			"stats": {
+				"effect": "提升后院环境·效率的设备",
+				"stores": "游戏商店、汉堡店、服饰店、书店、中餐馆、面包店、露天摊贩、博物馆",
+				"cost": "8,000 G",
+				"get": "初始即拥有",
+				"position": "后院（推测）",
+				"points": 1
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 107 行（编号 106）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "furniture-f107",
+			"names": {
+				"zh-Hans": "冰箱",
+				"zh-Hant": "冷凍庫",
+				"ja": "冷蔵庫",
+				"en": "Refrigerator"
+			},
+			"category": "后院装备",
+			"stats": {
+				"effect": "冷菜的烹饪器具",
+				"stores": "汉堡店、中餐馆、面包店",
+				"cost": "36,000 G",
+				"fee": "70,000 G",
+				"get": "发现条件：开设了汉堡店",
+				"position": "后院（推测）",
+				"points": 1
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 108 行（编号 107）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 events.txt 第 206 行（编号 209）"
+		},
+		{
+			"id": "furniture-f108",
+			"names": {
+				"zh-Hans": "扫除用具",
+				"zh-Hant": "打掃用具",
+				"ja": "掃除用具",
+				"en": "Cleaning Tools"
+			},
+			"category": "后院装备",
+			"stats": {
+				"effect": "提升后院环境·效率的设备",
+				"stores": "游戏商店、汉堡店、服饰店、书店、中餐馆、面包店、露天摊贩、博物馆",
+				"cost": "66,000 G",
+				"fee": "120,000 G",
+				"get": "发现条件：经营中餐馆达20个月以上；店铺的评价360以上",
+				"position": "后院（推测）",
+				"points": 1
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 109 行（编号 108）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 events.txt 第 418 行（编号 421）"
+		},
+		{
+			"id": "furniture-f109",
+			"names": {
+				"zh-Hans": "工作桌",
+				"zh-Hant": "工作桌",
+				"ja": "作業つくえ",
+				"en": "Work Table"
+			},
+			"category": "后院装备",
+			"stats": {
+				"effect": "提升后院环境·效率的设备",
+				"stores": "游戏商店、汉堡店、服饰店、书店、中餐馆、面包店、露天摊贩、博物馆",
+				"cost": "36,000 G",
+				"get": "初始即拥有",
+				"position": "后院（推测）",
+				"points": 1
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 110 行（编号 109）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "furniture-f89",
+			"names": {
+				"zh-Hans": "壁灯",
+				"zh-Hant": "壁燈",
+				"ja": "壁面ランプ",
+				"en": "Wall Lamp"
+			},
+			"category": "墙上装饰",
+			"stats": {
+				"effect": "提升周围设备的品质",
+				"position": "店内",
+				"stores": "游戏商店、汉堡店、服饰店、书店、中餐馆、面包店、露天摊贩、博物馆",
+				"cost": "80,000 G",
+				"points": 1,
+				"get": "初始即拥有"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 90 行（编号 89）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "furniture-f90",
+			"names": {
+				"zh-Hans": "挂钟",
+				"zh-Hant": "掛鐘",
+				"ja": "壁掛け時計",
+				"en": "Wall Clock"
+			},
+			"category": "墙上装饰",
+			"stats": {
+				"effect": "提升周围设备的品质",
+				"position": "店内",
+				"stores": "游戏商店、汉堡店、服饰店、书店、中餐馆、面包店、博物馆",
+				"cost": "6,000 G",
+				"fee": "20,000 G",
+				"points": 1,
+				"get": "初始即可使用（推测）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 91 行（编号 90）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "furniture-f91",
+			"names": {
+				"zh-Hans": "风景画",
+				"zh-Hant": "風景畫",
+				"ja": "風景画",
+				"en": "Painting"
+			},
+			"category": "墙上装饰",
+			"stats": {
+				"effect": "提升周围设备的品质",
+				"position": "店内",
+				"stores": "游戏商店、汉堡店、服饰店、书店、中餐馆、面包店、露天摊贩、博物馆",
+				"cost": "26,000 G",
+				"points": 1,
+				"get": "初始即拥有"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 92 行（编号 91）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "furniture-f92",
+			"names": {
+				"zh-Hans": "汉堡海报",
+				"zh-Hant": "漢堡海報",
+				"ja": "バーガーポスター",
+				"en": "Burger Poster"
+			},
+			"category": "墙上装饰",
+			"stats": {
+				"effect": "提升周围设备的魅力",
+				"position": "店内",
+				"stores": "汉堡店",
+				"cost": "66,000 G",
+				"fee": "120,000 G",
+				"points": 1,
+				"get": "初始即可使用（推测）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 93 行（编号 92）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "furniture-f93",
+			"names": {
+				"zh-Hans": "面包海报",
+				"zh-Hant": "麵包的海報",
+				"ja": "パンのポスター",
+				"en": "Bread Poster"
+			},
+			"category": "墙上装饰",
+			"stats": {
+				"effect": "提升周围设备的品质",
+				"position": "店内",
+				"stores": "面包店",
+				"cost": "186,000 G",
+				"fee": "310,000 G",
+				"points": 1,
+				"get": "初始即可使用（推测）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 94 行（编号 93）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "furniture-f94",
+			"names": {
+				"zh-Hans": "空调",
+				"zh-Hant": "空調",
+				"ja": "エアコン",
+				"en": "Air Con."
+			},
+			"category": "墙上装饰",
+			"stats": {
+				"effect": "提升周围设备的品质",
+				"position": "店内",
+				"stores": "游戏商店、汉堡店、服饰店、书店、中餐馆、面包店、博物馆",
+				"cost": "390,000 G",
+				"fee": "640,000 G",
+				"points": 1,
+				"get": "发现条件：经营汉堡店达24个月以上；店铺的评价360以上"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 95 行（编号 94）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 events.txt 第 416 行（编号 419）"
+		},
+		{
+			"id": "furniture-f110",
+			"names": {
+				"zh-Hans": "日程表",
+				"zh-Hant": "行事曆",
+				"ja": "スケジュール表",
+				"en": "Schedule"
+			},
+			"category": "墙上装饰",
+			"stats": {
+				"effect": "提升后院环境·效率的设备",
+				"position": "后院（推测）",
+				"stores": "游戏商店、汉堡店、服饰店、书店、中餐馆、面包店、露天摊贩、博物馆",
+				"cost": "36,000 G",
+				"points": 1,
+				"get": "初始即拥有"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 111 行（编号 110）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "furniture-f111",
+			"names": {
+				"zh-Hans": "大型排风扇",
+				"zh-Hant": "大型抽風機",
+				"ja": "大型換気扇",
+				"en": "Fan (L)"
+			},
+			"category": "墙上装饰",
+			"stats": {
+				"effect": "提升后院环境·效率的设备",
+				"position": "后院（推测）",
+				"stores": "游戏商店、汉堡店、服饰店、书店、中餐馆、面包店、博物馆",
+				"cost": "66,000 G",
+				"fee": "120,000 G",
+				"points": 1,
+				"get": "发现条件：经营面包店达17个月以上；店铺的评价270以上"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 112 行（编号 111）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 events.txt 第 419 行（编号 422）"
+		},
+		{
+			"id": "furniture-f112",
+			"names": {
+				"zh-Hans": "排风扇",
+				"zh-Hant": "抽風機",
+				"ja": "換気扇",
+				"en": "Fan"
+			},
+			"category": "墙上装饰",
+			"stats": {
+				"effect": "提升后院环境·效率的设备",
+				"position": "后院（推测）",
+				"stores": "游戏商店、汉堡店、服饰店、书店、中餐馆、面包店、博物馆",
+				"cost": "8,000 G",
+				"fee": "30,000 G",
+				"points": 1,
+				"get": "初始即可使用（推测）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 113 行（编号 112）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "furniture-f113",
+			"names": {
+				"zh-Hans": "时钟",
+				"zh-Hant": "時鐘",
+				"ja": "時計",
+				"en": "Clock"
+			},
+			"category": "墙上装饰",
+			"stats": {
+				"effect": "提升后院环境·效率的设备",
+				"position": "后院（推测）",
+				"stores": "游戏商店、汉堡店、服饰店、书店、中餐馆、面包店、博物馆",
+				"cost": "8,000 G",
+				"points": 1,
+				"get": "初始即拥有"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 114 行（编号 113）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "furniture-f136",
+			"names": {
+				"zh-Hans": "挂壁显示器",
+				"zh-Hant": "壁掛式顯示器",
+				"ja": "壁面モニタ",
+				"en": "Wall Monitor"
+			},
+			"category": "墙上装饰",
+			"stats": {
+				"effect": "吸引路人进店的设备",
+				"position": "店外",
+				"stores": "任意位置",
+				"cost": "692,000 G",
+				"fee": "1,120,000 G",
+				"points": 1,
+				"get": "发现条件：经营服饰店达31个月以上；店铺的评价450以上；升级奖品：级别21套件"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 137 行（编号 136）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 events.txt 第 426 行（编号 429）、rankUpPrize.txt 第 32 行（编号 31）"
+		},
+		{
+			"id": "furniture-f137",
+			"names": {
+				"zh-Hans": "商店海报",
+				"zh-Hant": "商店海報",
+				"ja": "ショップポスター",
+				"en": "Store Poster"
+			},
+			"category": "墙上装饰",
+			"stats": {
+				"effect": "吸引路人进店的设备",
+				"position": "店外",
+				"stores": "任意位置",
+				"cost": "66,000 G",
+				"fee": "120,000 G",
+				"points": 0,
+				"get": "初始即可使用（推测）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 138 行（编号 137）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "furniture-f138",
+			"names": {
+				"zh-Hans": "灯笼",
+				"zh-Hant": "電燈",
+				"ja": "ランプ",
+				"en": "Lamp"
+			},
+			"otherNames": [
+				{
+					"name": "壁灯",
+					"note": "原译名"
+				}
+			],
+			"category": "墙上装饰",
+			"stats": {
+				"effect": "吸引路人进店的设备",
+				"position": "店外",
+				"stores": "任意位置",
+				"cost": "6,000 G",
+				"fee": "20,000 G",
+				"points": 0,
+				"get": "发现条件：经营游戏商店达11个月以上；店铺的评价270以上；升级奖品：级别3套件"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 139 行（编号 138）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 events.txt 第 427 行（编号 430）、rankUpPrize.txt 第 26 行（编号 25）"
+		},
+		{
+			"id": "furniture-f139",
+			"names": {
+				"zh-Hans": "窗",
+				"zh-Hant": "窗",
+				"ja": "窓",
+				"en": "Window"
+			},
+			"category": "墙上装饰",
+			"stats": {
+				"effect": "吸引路人进店的设备",
+				"position": "店外",
+				"stores": "游戏商店、汉堡店、服饰店、书店、中餐馆、面包店、博物馆",
+				"cost": "104,000 G",
+				"fee": "180,000 G",
+				"points": 1,
+				"get": "发现条件：经营汉堡店达24个月以上；店铺的评价420以上；升级奖品：级别12套件"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 140 行（编号 139）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 events.txt 第 428 行（编号 431）、rankUpPrize.txt 第 29 行（编号 28）"
+		},
+		{
+			"id": "furniture-f88",
+			"names": {
+				"zh-Hans": "自行车停放处",
+				"zh-Hant": "腳踏車停放處",
+				"ja": "自転車置き場",
+				"en": "Bike Rack"
+			},
+			"category": "室外装饰",
+			"stats": {
+				"effect": "能够让骑自行车的顾客来店的设备",
+				"stores": "任意位置",
+				"cost": "1,920,000 G",
+				"fee": "3,090,000 G",
+				"points": 2,
+				"get": "发现条件：经营游戏商店达31个月以上；店铺的评价450以上",
+				"position": "店外"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 89 行（编号 88）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 events.txt 第 415 行（编号 418）"
+		},
+		{
+			"id": "furniture-f114",
+			"names": {
+				"zh-Hans": "商店招牌",
+				"zh-Hant": "商店招牌",
+				"ja": "ショップ看板",
+				"en": "Store Sign"
+			},
+			"category": "室外装饰",
+			"stats": {
+				"effect": "吸引路人进店的设备",
+				"stores": "任意位置",
+				"cost": "10,000 G",
+				"points": 1,
+				"get": "初始即拥有",
+				"position": "店外"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 115 行（编号 114）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "furniture-f115",
+			"names": {
+				"zh-Hans": "垃圾箱",
+				"zh-Hant": "垃圾桶",
+				"ja": "ゴミ箱",
+				"en": "Trash Can"
+			},
+			"category": "室外装饰",
+			"stats": {
+				"effect": "吸引路人进店的设备",
+				"stores": "任意位置",
+				"cost": "10,000 G",
+				"fee": "30,000 G",
+				"points": 1,
+				"get": "初始即可使用（推测）",
+				"position": "店外"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 116 行（编号 115）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "furniture-f116",
+			"names": {
+				"zh-Hans": "竖旗",
+				"zh-Hant": "上坡路",
+				"ja": "のぼり",
+				"en": "Flag"
+			},
+			"category": "室外装饰",
+			"stats": {
+				"effect": "吸引路人进店的设备",
+				"stores": "任意位置",
+				"cost": "66,000 G",
+				"fee": "120,000 G",
+				"points": 1,
+				"get": "发现条件：经营服饰店达15个月以上；店铺的评价270以上；升级奖品：级别6套件",
+				"position": "店外"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 117 行（编号 116）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 events.txt 第 420 行（编号 423）、rankUpPrize.txt 第 27 行（编号 26）"
+		},
+		{
+			"id": "furniture-f117",
+			"names": {
+				"zh-Hans": "邮筒",
+				"zh-Hant": "郵筒",
+				"ja": "ポスト",
+				"en": "Mailbox"
+			},
+			"category": "室外装饰",
+			"stats": {
+				"effect": "吸引路人进店的设备",
+				"stores": "任意位置",
+				"cost": "270,000 G",
+				"fee": "450,000 G",
+				"points": 1,
+				"get": "发现条件：经营露天摊贩达23个月以上；店铺的评价390以上；升级奖品：级别9套件",
+				"position": "店外"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 118 行（编号 117）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 events.txt 第 421 行（编号 424）、rankUpPrize.txt 第 28 行（编号 27）"
+		},
+		{
+			"id": "furniture-f118",
+			"names": {
+				"zh-Hans": "花圈",
+				"zh-Hant": "花環",
+				"ja": "花輪",
+				"en": "Garland"
+			},
+			"category": "室外装饰",
+			"stats": {
+				"effect": "吸引路人进店的设备",
+				"stores": "任意位置",
+				"cost": "300,000 G",
+				"fee": "500,000 G",
+				"points": 1,
+				"get": "发现条件：经营汉堡店达26个月以上；店铺的评价420以上；升级奖品：级别15套件",
+				"position": "店外"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 119 行（编号 118）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 events.txt 第 422 行（编号 425）、rankUpPrize.txt 第 30 行（编号 29）"
+		},
+		{
+			"id": "furniture-f119",
+			"names": {
+				"zh-Hans": "公用电话",
+				"zh-Hant": "公共電話",
+				"ja": "公衆電話",
+				"en": "Pay Phone"
+			},
+			"category": "室外装饰",
+			"stats": {
+				"effect": "吸引路人进店的设备",
+				"stores": "任意位置",
+				"cost": "40,000 G",
+				"fee": "80,000 G",
+				"points": 1,
+				"get": "初始即可使用（推测）",
+				"position": "店外"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 120 行（编号 119）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "furniture-f120",
+			"names": {
+				"zh-Hans": "三角柜",
+				"zh-Hant": "三角櫃",
+				"ja": "三角ボード",
+				"en": "Sign Board"
+			},
+			"category": "室外装饰",
+			"stats": {
+				"effect": "吸引路人进店的设备",
+				"stores": "任意位置",
+				"cost": "132,000 G",
+				"fee": "230,000 G",
+				"points": 1,
+				"get": "初始即可使用（推测）",
+				"position": "店外"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 121 行（编号 120）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "furniture-f121",
+			"names": {
+				"zh-Hans": "观叶植物",
+				"zh-Hant": "景觀植物",
+				"ja": "観葉植物",
+				"en": "Leafy Plant"
+			},
+			"category": "室外装饰",
+			"stats": {
+				"effect": "吸引路人进店的设备",
+				"stores": "任意位置",
+				"cost": "82,000 G",
+				"points": 1,
+				"get": "初始即拥有",
+				"position": "店外"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 122 行（编号 121）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "furniture-f122",
+			"names": {
+				"zh-Hans": "食品样品",
+				"zh-Hant": "食品樣品",
+				"ja": "食品サンプル",
+				"en": "Food Samples"
+			},
+			"category": "室外装饰",
+			"stats": {
+				"effect": "吸引路人进店的设备",
+				"stores": "汉堡店、中餐馆、面包店",
+				"cost": "300,000 G",
+				"fee": "500,000 G",
+				"points": 1,
+				"get": "发现条件：经营中餐馆达27个月以上；店铺的评价450以上",
+				"position": "店外"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 123 行（编号 122）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 events.txt 第 423 行（编号 426）"
+		},
+		{
+			"id": "furniture-f123",
+			"names": {
+				"zh-Hans": "灯笼",
+				"zh-Hant": "燈籠",
+				"ja": "ちょうちん",
+				"en": "Lantern"
+			},
+			"category": "室外装饰",
+			"stats": {
+				"effect": "吸引路人进店的设备",
+				"stores": "中餐馆",
+				"cost": "360,000 G",
+				"fee": "590,000 G",
+				"points": 1,
+				"get": "发现条件：经营中餐馆达28个月以上；店铺的评价480以上",
+				"position": "店外"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 124 行（编号 123）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 events.txt 第 424 行（编号 427）"
+		},
+		{
+			"id": "furniture-f124",
+			"names": {
+				"zh-Hans": "电子显示板",
+				"zh-Hant": "電子看板",
+				"ja": "電光ボード",
+				"en": "Neon Sign"
+			},
+			"category": "室外装饰",
+			"stats": {
+				"effect": "吸引路人进店的设备",
+				"stores": "任意位置",
+				"cost": "26,000 G",
+				"fee": "60,000 G",
+				"points": 1,
+				"get": "初始即可使用（推测）",
+				"position": "店外"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 125 行（编号 124）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "furniture-f125",
+			"names": {
+				"zh-Hans": "花坛",
+				"zh-Hant": "花壇",
+				"ja": "花壇",
+				"en": "Flower Bed"
+			},
+			"category": "室外装饰",
+			"stats": {
+				"effect": "吸引路人进店的设备",
+				"stores": "任意位置",
+				"cost": "6,000 G",
+				"fee": "20,000 G",
+				"points": 0,
+				"get": "初始即可使用（推测）",
+				"position": "店外"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 126 行（编号 125）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "furniture-f126",
+			"names": {
+				"zh-Hans": "喷泉",
+				"zh-Hant": "噴泉",
+				"ja": "噴水",
+				"en": "Fountain"
+			},
+			"category": "室外装饰",
+			"stats": {
+				"effect": "吸引路人进店的设备",
+				"stores": "任意位置",
+				"cost": "600,000 G",
+				"fee": "980,000 G",
+				"points": 1,
+				"get": "发现条件：经营博物馆达27个月以上；店铺的评价450以上；升级奖品：级别18套件",
+				"position": "店外"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 127 行（编号 126）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 events.txt 第 425 行（编号 428）、rankUpPrize.txt 第 31 行（编号 30）"
+		},
+		{
+			"id": "furniture-f127",
+			"names": {
+				"zh-Hans": "汉堡招牌",
+				"zh-Hant": "漢堡招牌",
+				"ja": "バーガー看板",
+				"en": "Burger Sign"
+			},
+			"category": "室外装饰",
+			"stats": {
+				"effect": "吸引路人进店的设备",
+				"stores": "汉堡店",
+				"cost": "300,000 G",
+				"points": 1,
+				"get": "初始即拥有",
+				"position": "店外"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 128 行（编号 127）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "furniture-f128",
+			"names": {
+				"zh-Hans": "中餐招牌",
+				"zh-Hant": "中華料理招牌",
+				"ja": "中華看板",
+				"en": "Noodle Sign"
+			},
+			"category": "室外装饰",
+			"stats": {
+				"effect": "吸引路人进店的设备",
+				"stores": "中餐馆",
+				"cost": "300,000 G",
+				"points": 1,
+				"get": "初始即拥有",
+				"position": "店外"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 129 行（编号 128）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "furniture-f129",
+			"names": {
+				"zh-Hans": "面包店招牌",
+				"zh-Hant": "麵包店招牌",
+				"ja": "パン屋看板",
+				"en": "Bakery Sign"
+			},
+			"category": "室外装饰",
+			"stats": {
+				"effect": "吸引路人进店的设备",
+				"stores": "面包店",
+				"cost": "300,000 G",
+				"points": 1,
+				"get": "初始即拥有",
+				"position": "店外"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 130 行（编号 129）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "furniture-f130",
+			"names": {
+				"zh-Hans": "露天摊贩招牌",
+				"zh-Hant": "路邊攤招牌",
+				"ja": "露店看板",
+				"en": "Stand Sign"
+			},
+			"category": "室外装饰",
+			"stats": {
+				"effect": "吸引路人进店的设备",
+				"stores": "露天摊贩",
+				"cost": "300,000 G",
+				"points": 1,
+				"get": "初始即拥有",
+				"position": "店外"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 131 行（编号 130）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "furniture-f131",
+			"names": {
+				"zh-Hans": "服装店招牌",
+				"zh-Hant": "服裝店招牌",
+				"ja": "服屋看板",
+				"en": "Clothing Sign"
+			},
+			"category": "室外装饰",
+			"stats": {
+				"effect": "吸引路人进店的设备",
+				"stores": "服饰店",
+				"cost": "300,000 G",
+				"points": 1,
+				"get": "初始即拥有",
+				"position": "店外"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 132 行（编号 131）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "furniture-f132",
+			"names": {
+				"zh-Hans": "游戏商店招牌",
+				"zh-Hant": "遊戲商店招牌",
+				"ja": "ゲームショップ看板",
+				"en": "Game Store Sign"
+			},
+			"category": "室外装饰",
+			"stats": {
+				"effect": "吸引路人进店的设备",
+				"stores": "游戏商店",
+				"cost": "300,000 G",
+				"points": 1,
+				"get": "初始即拥有",
+				"position": "店外"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 133 行（编号 132）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "furniture-f133",
+			"names": {
+				"zh-Hans": "书店招牌",
+				"zh-Hant": "書店招牌",
+				"ja": "本屋看板",
+				"en": "Bookstore Sign"
+			},
+			"category": "室外装饰",
+			"stats": {
+				"effect": "吸引路人进店的设备",
+				"stores": "书店",
+				"cost": "300,000 G",
+				"points": 1,
+				"get": "初始即拥有",
+				"position": "店外"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 134 行（编号 133）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "furniture-f134",
+			"names": {
+				"zh-Hans": "博物馆招牌",
+				"zh-Hant": "博物館招牌",
+				"ja": "博物館看板",
+				"en": "Museum Sign"
+			},
+			"category": "室外装饰",
+			"stats": {
+				"effect": "吸引路人进店的设备",
+				"stores": "博物馆",
+				"cost": "300,000 G",
+				"points": 1,
+				"get": "初始即拥有",
+				"position": "店外"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 135 行（编号 134）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "furniture-f135",
+			"names": {
+				"zh-Hans": "长椅",
+				"zh-Hant": "長椅",
+				"ja": "ベンチ",
+				"en": "Bench"
+			},
+			"category": "室外装饰",
+			"stats": {
+				"effect": "吸引路人进店的设备",
+				"stores": "任意位置",
+				"cost": "240,000 G",
+				"fee": "400,000 G",
+				"points": 2,
+				"get": "初始即可使用（推测）",
+				"position": "店外"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 136 行（编号 135）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "furniture-f140",
+			"names": {
+				"zh-Hans": "花草丛",
+				"zh-Hant": "草叢",
+				"ja": "植え込み",
+				"en": "Bushes"
+			},
+			"category": "室外装饰",
+			"stats": {
+				"stores": "任意位置",
+				"cost": "80,000 G",
+				"fee": "140,000 G",
+				"points": 0,
+				"get": "发现条件：经营露天摊贩达9个月以上；店铺的评价270以上",
+				"position": "店外"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 141 行（编号 140）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 events.txt 第 429 行（编号 432）"
+		},
+		{
+			"id": "furniture-f141",
+			"names": {
+				"zh-Hans": "围墙",
+				"zh-Hant": "圍牆",
+				"ja": "垣根",
+				"en": "Fence"
+			},
+			"category": "室外装饰",
+			"stats": {
+				"stores": "任意位置",
+				"cost": "100,000 G",
+				"fee": "180,000 G",
+				"points": 0,
+				"get": "发现条件：经营露天摊贩达13个月以上；店铺的评价330以上",
+				"position": "店外"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 142 行（编号 141）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 events.txt 第 430 行（编号 433）"
+		},
+		{
+			"id": "furniture-f142",
+			"names": {
+				"zh-Hans": "路灯",
+				"zh-Hant": "路燈",
+				"ja": "街灯",
+				"en": "Street Lamp"
+			},
+			"category": "室外装饰",
+			"stats": {
+				"stores": "任意位置",
+				"cost": "200,000 G",
+				"fee": "340,000 G",
+				"points": 0,
+				"get": "发现条件：经营露天摊贩达17个月以上；店铺的评价390以上",
+				"position": "店外"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/shelfData.txt 第 143 行（编号 142）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 events.txt 第 431 行（编号 434）"
+		}
+	]
+}

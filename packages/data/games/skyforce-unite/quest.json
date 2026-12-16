@@ -1,0 +1,1821 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "skyforce-unite",
+	"type": "quest",
+	"label": "委托与解锁奖励",
+	"columns": {
+		"rank": {
+			"label": "队伍Rank"
+		},
+		"level": {
+			"label": "委托等级"
+		},
+		"region": {
+			"label": "委托地区"
+		},
+		"stage": {
+			"label": "关卡"
+		},
+		"boss": {
+			"label": "首领怪"
+		},
+		"group": {
+			"label": "固定战斗"
+		},
+		"need": {
+			"label": "交付物品"
+		},
+		"cost": {
+			"label": "投资金额"
+		},
+		"time": {
+			"label": "投资用时"
+		},
+		"reward": {
+			"label": "完成奖励"
+		},
+		"amount": {
+			"label": "奖励数量"
+		},
+		"money": {
+			"label": "资金奖励"
+		},
+		"points": {
+			"label": "里程奖励"
+		},
+		"effect": {
+			"label": "完成效果"
+		},
+		"opens": {
+			"label": "开放地区"
+		},
+		"required": {
+			"label": "前置委托"
+		},
+		"rescue": {
+			"label": "求救人"
+		},
+		"stageEn": {
+			"label": "英文关卡"
+		},
+		"attrs": {
+			"label": "许可对应属性"
+		},
+		"fee": {
+			"label": "训练费用（G）"
+		}
+	},
+	"items": [
+		{
+			"id": "quest-1",
+			"names": {
+				"zh-Hans": "交付妖精鞋",
+				"ja": "妖精の靴を届けて。",
+				"en": "Give Fairy Shoes"
+			},
+			"category": "收集",
+			"stats": {
+				"need": "妖精鞋",
+				"points": 8
+			},
+			"unlock": {
+				"zh-Hans": "通关启程草原"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 quests.txt ID 1 ； items.txt ID 74 ； https://wikiwiki.jp/kairoparknew/airplane/03 ； items.txt ID 10"
+		},
+		{
+			"id": "quest-110",
+			"names": {
+				"zh-Hans": "讨伐贪吃怪",
+				"ja": "メタボックを退治して!!",
+				"en": "Defeat the Metaboks!"
+			},
+			"category": "讨伐",
+			"stats": {
+				"region": "启程草原",
+				"stage": "第2关 · 小さな森達",
+				"boss": "贪吃怪",
+				"group": "贪吃怪×4",
+				"level": 2,
+				"reward": "妖精鞋",
+				"amount": 3
+			},
+			"unlock": {
+				"zh-Hans": "通关启程草原"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 quests.txt ID 110 ； stages.txt 行 2 ； areas.txt ID 0 ； creatures.txt ID 203 ； https://wikiwiki.jp/kairoparknew/airplane/03 ； items.txt ID 74"
+		},
+		{
+			"id": "quest-101",
+			"names": {
+				"zh-Hans": "可疑的影子",
+				"ja": "怪しい影...。",
+				"en": "A Suspicious Shadow"
+			},
+			"category": "讨伐",
+			"stats": {
+				"region": "启程草原",
+				"stage": "第1关 · 旅の始まり",
+				"boss": "麻薯机器人（损坏）",
+				"group": "风之小精灵×2、麻薯机器人（损坏）",
+				"level": 2,
+				"effect": "队伍晋升至1星",
+				"opens": "干旱沙漠、水润湿地",
+				"money": "2,500G",
+				"required": "讨伐贪吃怪"
+			},
+			"unlock": {
+				"zh-Hans": "完成「讨伐贪吃怪」"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 quests.txt ID 101 ； stages.txt 行 1 ； areas.txt ID 0 ； creatures.txt ID 96、23 ； https://wikiwiki.jp/kairoparknew/airplane/03 ； team_ratings.txt 行 2 ； https://wikiwiki.jp/kairoparknew/airplane/02 ； items.txt ID 0"
+		},
+		{
+			"id": "quest-102",
+			"names": {
+				"zh-Hans": "讨伐麻薯君Ⅰ",
+				"ja": "モチポンを退治して!!",
+				"en": "Defeat Mochipon"
+			},
+			"category": "讨伐",
+			"stats": {
+				"region": "沃尔卡诺台地",
+				"stage": "第3关 · 地獄の獄吏",
+				"boss": "麻薯机器人1号",
+				"level": 15,
+				"rank": 15,
+				"effect": "队伍晋升至2星",
+				"opens": "马里布海",
+				"money": "25,000G",
+				"required": "可疑的影子"
+			},
+			"unlock": {
+				"zh-Hans": "队伍达到 Rank 15，完成「可疑的影子」"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 quests.txt ID 102 ； stages.txt 行 16 ； areas.txt ID 2 ； creatures.txt ID 229 ； team_ratings.txt 行 3 ； https://wikiwiki.jp/kairoparknew/airplane/02 ； items.txt ID 0"
+		},
+		{
+			"id": "quest-103",
+			"names": {
+				"zh-Hans": "讨伐麻薯君Ⅱ",
+				"ja": "モチポンを退治して!!",
+				"en": "Defeat Mochipon"
+			},
+			"category": "讨伐",
+			"stats": {
+				"region": "电流平原",
+				"stage": "第3关 · アニマルスパーク",
+				"boss": "麻薯机器人2号",
+				"level": 30,
+				"rank": 30,
+				"effect": "队伍晋升至3星",
+				"opens": "龙卷大草原、乌尔卡努火山带",
+				"money": "100,000G",
+				"required": "讨伐麻薯君Ⅰ"
+			},
+			"unlock": {
+				"zh-Hans": "队伍达到 Rank 30，完成「讨伐麻薯君Ⅰ」"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 quests.txt ID 103 ； stages.txt 行 28 ； areas.txt ID 3 ； creatures.txt ID 24 ； team_ratings.txt 行 4 ； https://wikiwiki.jp/kairoparknew/airplane/02 ； items.txt ID 0"
+		},
+		{
+			"id": "quest-104",
+			"names": {
+				"zh-Hans": "讨伐麻薯君Ⅲ",
+				"ja": "モチポンを退治して!!",
+				"en": "Defeat Mochipon"
+			},
+			"category": "讨伐",
+			"stats": {
+				"region": "乌尔卡努火山带",
+				"stage": "第4关 · 火山大噴火",
+				"boss": "麻薯机器人3号",
+				"level": 45,
+				"rank": 45,
+				"effect": "队伍晋升至4星",
+				"opens": "萨尔加大洋",
+				"money": "250,000G",
+				"required": "讨伐麻薯君Ⅱ"
+			},
+			"unlock": {
+				"zh-Hans": "队伍达到 Rank 45，完成「讨伐麻薯君Ⅱ」"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 quests.txt ID 104 ； stages.txt 行 45 ； areas.txt ID 15 ； creatures.txt ID 25 ； team_ratings.txt 行 5 ； https://wikiwiki.jp/kairoparknew/airplane/02 ； items.txt ID 0"
+		},
+		{
+			"id": "quest-105",
+			"names": {
+				"zh-Hans": "决战麻薯君",
+				"ja": "モチポンと決戦だ!!",
+				"en": "Mochipon Faceoff"
+			},
+			"category": "讨伐",
+			"stats": {
+				"region": "雷电丘陵",
+				"stage": "第4关 · 雷の悪魔",
+				"boss": "麻薯机器人4号",
+				"level": 60,
+				"rank": 60,
+				"effect": "队伍晋升至5星；另获蓝天奖牌×10、里程点×100",
+				"money": "500,000G",
+				"required": "讨伐麻薯君Ⅲ"
+			},
+			"unlock": {
+				"zh-Hans": "队伍达到 Rank 60，完成「讨伐麻薯君Ⅲ」"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 quests.txt ID 105 ； stages.txt 行 61 ； areas.txt ID 12 ； creatures.txt ID 26 ； team_ratings.txt 行 6 ； https://wikiwiki.jp/kairoparknew/airplane/02 ； items.txt ID 20、10 ； items.txt ID 0"
+		},
+		{
+			"id": "quest-106",
+			"names": {
+				"zh-Hans": "营救博士",
+				"ja": "博士を助けて!!",
+				"en": "Help the Doctor"
+			},
+			"category": "讨伐",
+			"stats": {
+				"region": "沃尔卡诺台地",
+				"stage": "第2关 · 火を噴くカボチャ",
+				"boss": "歪罗机器人",
+				"level": 9,
+				"rank": 9,
+				"effect": "开放研究所",
+				"money": "10,000G"
+			},
+			"unlock": {
+				"zh-Hans": "队伍达到 Rank 9"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 quests.txt ID 106 ； stages.txt 行 15 ； areas.txt ID 2 ； creatures.txt ID 27 ； https://wikiwiki.jp/kairoparknew/airplane/03 ； floors.txt ID 3 ； items.txt ID 0"
+		},
+		{
+			"id": "quest-112",
+			"names": {
+				"zh-Hans": "夺回传家宝壶",
+				"ja": "家宝の壺を取り返して!!",
+				"en": "Retrieve the Vase"
+			},
+			"category": "讨伐",
+			"stats": {
+				"region": "干旱沙漠",
+				"stage": "第3关 · 巨人の通り道",
+				"boss": "克尔维特飞艇",
+				"level": 11,
+				"rank": 11,
+				"effect": "找回传家宝壶后可扩建基地",
+				"reward": "扩建许可证",
+				"amount": 1
+			},
+			"unlock": {
+				"zh-Hans": "队伍达到 Rank 11"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 quests.txt ID 112 ； stages.txt 行 8 ； areas.txt ID 1 ； creatures.txt ID 46 ； https://wikiwiki.jp/kairoparknew/airplane/03 ； items.txt ID 200 ； items.txt ID 201",
+			"note": "除队伍等级外，另有一项前置条件尚待确认。"
+		},
+		{
+			"id": "quest-120",
+			"names": {
+				"zh-Hans": "营救同事Ⅰ",
+				"ja": "同僚を助けて!!",
+				"en": "Coworker Rescue"
+			},
+			"category": "讨伐",
+			"stats": {
+				"region": "水润湿地",
+				"stage": "第3关 · 湖の守護隊",
+				"boss": "章鱼飞碟",
+				"level": 12,
+				"rank": 12,
+				"reward": "工房建造许可",
+				"amount": 1
+			},
+			"unlock": {
+				"zh-Hans": "队伍达到 Rank 12"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 quests.txt ID 120 ； stages.txt 行 12 ； areas.txt ID 6 ； creatures.txt ID 10 ； https://wikiwiki.jp/kairoparknew/airplane/03 ； items.txt ID 551"
+		},
+		{
+			"id": "quest-121",
+			"names": {
+				"zh-Hans": "营救同事Ⅱ",
+				"ja": "同僚を助けて!!",
+				"en": "Coworker Rescue"
+			},
+			"category": "讨伐",
+			"stats": {
+				"region": "竹林之森",
+				"stage": "第3关 · 宵闇の魔物",
+				"boss": "蛇颈龙",
+				"level": 32,
+				"rank": 32,
+				"reward": "工房建造许可",
+				"amount": 1
+			},
+			"unlock": {
+				"zh-Hans": "队伍达到 Rank 32"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 quests.txt ID 121 ； stages.txt 行 32 ； areas.txt ID 7 ； creatures.txt ID 38 ； items.txt ID 551"
+		},
+		{
+			"id": "quest-146",
+			"names": {
+				"zh-Hans": "营救同事Ⅲ",
+				"ja": "同僚を助けて!!",
+				"en": "Coworker Rescue"
+			},
+			"category": "讨伐",
+			"stats": {
+				"region": "诅咒之地",
+				"stage": "第3关 · 妖精の廃里",
+				"boss": "幽灵老爹",
+				"level": 52,
+				"rank": 52,
+				"reward": "工房建造许可",
+				"amount": 1
+			},
+			"unlock": {
+				"zh-Hans": "队伍达到 Rank 52"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 quests.txt ID 146 ； stages.txt 行 36 ； areas.txt ID 9 ； creatures.txt ID 167 ； items.txt ID 551"
+		},
+		{
+			"id": "quest-115",
+			"names": {
+				"zh-Hans": "讨伐蜻蜓",
+				"ja": "ドラゴンフライを退治して!!",
+				"en": "Dragonfly Outbreak"
+			},
+			"category": "讨伐",
+			"stats": {
+				"region": "水润湿地",
+				"stage": "第2关 · 潮干狩り",
+				"boss": "蜻蜓",
+				"level": 3,
+				"rank": 3,
+				"reward": "机枪设计图",
+				"amount": 1
+			},
+			"unlock": {
+				"zh-Hans": "队伍达到 Rank 3"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 quests.txt ID 115 ； stages.txt 行 11 ； areas.txt ID 6 ； creatures.txt ID 55 ； quests.txt 模板 100 ； https://wikiwiki.jp/kairoparknew/airplane/03 ； items.txt ID 357",
+			"note": "日文攻略记作 Rank 4；本表按 Android 2.0.9 的日英数据列 Rank 3。"
+		},
+		{
+			"id": "quest-147",
+			"names": {
+				"zh-Hans": "讨伐超重战车",
+				"ja": "超重戦車を退治して!!",
+				"en": "Heavy Tank Outbreak"
+			},
+			"category": "讨伐",
+			"stats": {
+				"region": "斯蒂尔堡垒",
+				"stage": "第3关 · 防衛ライン2",
+				"boss": "超重战车",
+				"level": 28,
+				"rank": 28,
+				"reward": "回收技术",
+				"amount": 1
+			},
+			"unlock": {
+				"zh-Hans": "队伍达到 Rank 28"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 quests.txt ID 147 ； stages.txt 行 20 ； areas.txt ID 8 ； creatures.txt ID 227 ； quests.txt 模板 100 ； items.txt ID 203"
+		},
+		{
+			"id": "quest-122",
+			"names": {
+				"zh-Hans": "讨伐独角仙",
+				"ja": "カブトンを退治して!!",
+				"en": "Rhinor Outbreak"
+			},
+			"category": "讨伐",
+			"stats": {
+				"region": "干旱沙漠",
+				"stage": "第3关 · 巨人の通り道",
+				"boss": "独角仙",
+				"level": 7,
+				"rank": 7,
+				"reward": "沃尔卡诺台地地图",
+				"amount": 1,
+				"opens": "沃尔卡诺台地"
+			},
+			"unlock": {
+				"zh-Hans": "队伍达到 Rank 7"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 quests.txt ID 122 ； stages.txt 行 8 ； areas.txt ID 1 ； creatures.txt ID 54 ； quests.txt 模板 100 ； https://wikiwiki.jp/kairoparknew/airplane/03 ； items.txt ID 400"
+		},
+		{
+			"id": "quest-123",
+			"names": {
+				"zh-Hans": "讨伐飞碟特使",
+				"ja": "円盤特使を退治して!!",
+				"en": "Saucer Envoy Outbreak"
+			},
+			"category": "讨伐",
+			"stats": {
+				"region": "水润湿地",
+				"stage": "第3关 · 湖の守護隊",
+				"boss": "飞碟特使",
+				"level": 12,
+				"rank": 12,
+				"reward": "斯蒂尔堡垒地图",
+				"amount": 1,
+				"opens": "斯蒂尔堡垒"
+			},
+			"unlock": {
+				"zh-Hans": "队伍达到 Rank 12"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 quests.txt ID 123 ； stages.txt 行 12 ； areas.txt ID 6 ； creatures.txt ID 216 ； quests.txt 模板 100 ； items.txt ID 401"
+		},
+		{
+			"id": "quest-125",
+			"names": {
+				"zh-Hans": "讨伐八岐大蛇",
+				"ja": "オロチを退治して!!",
+				"en": "Orochi Outbreak"
+			},
+			"category": "讨伐",
+			"stats": {
+				"region": "竹林之森",
+				"stage": "第3关 · 宵闇の魔物",
+				"boss": "八岐大蛇",
+				"level": 25,
+				"rank": 25,
+				"reward": "诅咒之地地图",
+				"amount": 1,
+				"opens": "诅咒之地"
+			},
+			"unlock": {
+				"zh-Hans": "队伍达到 Rank 25"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 quests.txt ID 125 ； stages.txt 行 32 ； areas.txt ID 7 ； creatures.txt ID 157 ； quests.txt 模板 100 ； items.txt ID 402"
+		},
+		{
+			"id": "quest-127",
+			"names": {
+				"zh-Hans": "讨伐熔岩魔像",
+				"ja": "溶岩ゴーレムを退治して!!",
+				"en": "Lava Golem Outbreak"
+			},
+			"category": "讨伐",
+			"stats": {
+				"region": "乌尔卡努火山带",
+				"stage": "第3关 · 灼熱の魔人",
+				"boss": "熔岩魔像",
+				"level": 35,
+				"rank": 35,
+				"reward": "迷雾原野地图",
+				"amount": 1,
+				"opens": "迷雾原野"
+			},
+			"unlock": {
+				"zh-Hans": "队伍达到 Rank 35"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 quests.txt ID 127 ； stages.txt 行 44 ； areas.txt ID 15 ； creatures.txt ID 160 ； quests.txt 模板 100 ； items.txt ID 403"
+		},
+		{
+			"id": "quest-128",
+			"names": {
+				"zh-Hans": "讨伐奇美拉",
+				"ja": "キマイラを退治して!!",
+				"en": "Chimera Outbreak"
+			},
+			"category": "讨伐",
+			"stats": {
+				"region": "龙卷大草原",
+				"stage": "第3关 · 竜巻の悪魔",
+				"boss": "奇美拉",
+				"level": 40,
+				"rank": 40,
+				"reward": "王家之谷地图",
+				"amount": 1,
+				"opens": "王家之谷"
+			},
+			"unlock": {
+				"zh-Hans": "队伍达到 Rank 40"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 quests.txt ID 128 ； stages.txt 行 40 ； areas.txt ID 10 ； creatures.txt ID 152 ； quests.txt 模板 100 ； items.txt ID 404"
+		},
+		{
+			"id": "quest-129",
+			"names": {
+				"zh-Hans": "讨伐九头蛇",
+				"ja": "ヒュドラを退治して!!",
+				"en": "Hydra Outbreak"
+			},
+			"category": "讨伐",
+			"stats": {
+				"region": "萨尔加大洋",
+				"stage": "第4关 · 海賊達の集結地",
+				"boss": "九头蛇",
+				"level": 55,
+				"rank": 55,
+				"reward": "暗黑大陆地图",
+				"amount": 1,
+				"opens": "暗黑大陆"
+			},
+			"unlock": {
+				"zh-Hans": "队伍达到 Rank 55"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 quests.txt ID 129 ； stages.txt 行 57 ； areas.txt ID 18 ； creatures.txt ID 158 ； quests.txt 模板 100 ； items.txt ID 405"
+		},
+		{
+			"id": "quest-130",
+			"names": {
+				"zh-Hans": "讨伐太郎",
+				"ja": "たろうを退治して!!",
+				"en": "Jim Bob Outbreak"
+			},
+			"category": "讨伐",
+			"stats": {
+				"region": "启程草原",
+				"stage": "第4关 · 黒い襲撃者",
+				"boss": "太郎",
+				"level": 8,
+				"rank": 8,
+				"reward": "蓝色猴子香蕉",
+				"amount": 1
+			},
+			"unlock": {
+				"zh-Hans": "队伍达到 Rank 8"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 quests.txt ID 130 ； stages.txt 行 4 ； areas.txt ID 0 ； creatures.txt ID 3 ； quests.txt 模板 100 ； items.txt ID 30"
+		},
+		{
+			"id": "quest-131",
+			"names": {
+				"zh-Hans": "讨伐三郎",
+				"ja": "さぶろうを退治して!!",
+				"en": "Jay Bob Outbreak"
+			},
+			"category": "讨伐",
+			"stats": {
+				"region": "沃尔卡诺台地",
+				"stage": "第3关 · 地獄の獄吏",
+				"boss": "三郎",
+				"level": 12,
+				"rank": 12,
+				"reward": "蓝色猴子香蕉",
+				"amount": 1
+			},
+			"unlock": {
+				"zh-Hans": "队伍达到 Rank 12"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 quests.txt ID 131 ； stages.txt 行 16 ； areas.txt ID 2 ； creatures.txt ID 5 ； quests.txt 模板 100 ； items.txt ID 30"
+		},
+		{
+			"id": "quest-132",
+			"names": {
+				"zh-Hans": "讨伐次郎",
+				"ja": "じろうを退治して!!",
+				"en": "Ray Bob Outbreak"
+			},
+			"category": "讨伐",
+			"stats": {
+				"region": "马里布海",
+				"stage": "第3关 · 波に乗る者",
+				"boss": "次郎",
+				"level": 16,
+				"rank": 16,
+				"reward": "蓝色猴子香蕉",
+				"amount": 1
+			},
+			"unlock": {
+				"zh-Hans": "队伍达到 Rank 16"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 quests.txt ID 132 ； stages.txt 行 24 ； areas.txt ID 4 ； creatures.txt ID 4 ； quests.txt 模板 100 ； items.txt ID 30"
+		},
+		{
+			"id": "quest-133",
+			"names": {
+				"zh-Hans": "讨伐机械太郎",
+				"ja": "メカ太郎を退治して!!",
+				"en": "Mecha Bob Outbreak"
+			},
+			"category": "讨伐",
+			"stats": {
+				"region": "斯蒂尔堡垒",
+				"stage": "第3关 · 防衛ライン2",
+				"boss": "机械太郎",
+				"level": 20,
+				"rank": 20,
+				"reward": "黄色猴子香蕉",
+				"amount": 1
+			},
+			"unlock": {
+				"zh-Hans": "队伍达到 Rank 20"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 quests.txt ID 133 ； stages.txt 行 20 ； areas.txt ID 8 ； creatures.txt ID 9 ； quests.txt 模板 100 ； items.txt ID 31"
+		},
+		{
+			"id": "quest-134",
+			"names": {
+				"zh-Hans": "讨伐花子",
+				"ja": "はなこを退治して!!",
+				"en": "Billy Jean Outbreak"
+			},
+			"category": "讨伐",
+			"stats": {
+				"region": "电流平原",
+				"stage": "第3关 · アニマルスパーク",
+				"boss": "花子",
+				"level": 24,
+				"rank": 24,
+				"reward": "黄色猴子香蕉",
+				"amount": 1
+			},
+			"unlock": {
+				"zh-Hans": "队伍达到 Rank 24"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 quests.txt ID 134 ； stages.txt 行 28 ； areas.txt ID 3 ； creatures.txt ID 8 ； quests.txt 模板 100 ； items.txt ID 31"
+		},
+		{
+			"id": "quest-135",
+			"names": {
+				"zh-Hans": "讨伐老妈",
+				"ja": "オカンを退治して!!",
+				"en": "Momma Outbreak"
+			},
+			"category": "讨伐",
+			"stats": {
+				"region": "竹林之森",
+				"stage": "第3关 · 宵闇の魔物",
+				"boss": "老妈",
+				"level": 28,
+				"rank": 28,
+				"reward": "黄色猴子香蕉",
+				"amount": 1
+			},
+			"unlock": {
+				"zh-Hans": "队伍达到 Rank 28"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 quests.txt ID 135 ； stages.txt 行 32 ； areas.txt ID 7 ； creatures.txt ID 7 ； quests.txt 模板 100 ； items.txt ID 31"
+		},
+		{
+			"id": "quest-136",
+			"names": {
+				"zh-Hans": "讨伐吸血鬼",
+				"ja": "ヴァンパイヤを退治して!!",
+				"en": "Vampire Outbreak"
+			},
+			"category": "讨伐",
+			"stats": {
+				"region": "诅咒之地",
+				"stage": "第3关 · 妖精の廃里",
+				"boss": "吸血鬼",
+				"level": 32,
+				"rank": 32,
+				"reward": "红色猴子香蕉",
+				"amount": 1
+			},
+			"unlock": {
+				"zh-Hans": "队伍达到 Rank 32"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 quests.txt ID 136 ； stages.txt 行 36 ； areas.txt ID 9 ； creatures.txt ID 242 ； quests.txt 模板 100 ； items.txt ID 32"
+		},
+		{
+			"id": "quest-137",
+			"names": {
+				"zh-Hans": "讨伐水上飞机",
+				"ja": "飛行艇を退治して!!",
+				"en": "Seaplane Outbreak"
+			},
+			"category": "讨伐",
+			"stats": {
+				"region": "龙卷大草原",
+				"stage": "第3关 · 竜巻の悪魔",
+				"boss": "水上飞机",
+				"level": 36,
+				"rank": 36,
+				"reward": "红色猴子香蕉",
+				"amount": 1
+			},
+			"unlock": {
+				"zh-Hans": "队伍达到 Rank 36"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 quests.txt ID 137 ； stages.txt 行 40 ； areas.txt ID 10 ； creatures.txt ID 168 ； quests.txt 模板 100 ； items.txt ID 32"
+		},
+		{
+			"id": "quest-138",
+			"names": {
+				"zh-Hans": "讨伐凤凰",
+				"ja": "ホウオウを退治して!!",
+				"en": "Phoenix Outbreak"
+			},
+			"category": "讨伐",
+			"stats": {
+				"region": "乌尔卡努火山带",
+				"stage": "第3关 · 灼熱の魔人",
+				"boss": "凤凰",
+				"level": 40,
+				"rank": 40,
+				"reward": "红色猴子香蕉",
+				"amount": 1
+			},
+			"unlock": {
+				"zh-Hans": "队伍达到 Rank 40"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 quests.txt ID 138 ； stages.txt 行 44 ； areas.txt ID 15 ； creatures.txt ID 36 ； quests.txt 模板 100 ； items.txt ID 32"
+		},
+		{
+			"id": "quest-139",
+			"names": {
+				"zh-Hans": "讨伐河童将军",
+				"ja": "カッパ将軍を退治して!!",
+				"en": "General Kappa Outbreak"
+			},
+			"category": "讨伐",
+			"stats": {
+				"region": "迷雾原野",
+				"stage": "第3关 · 河童一家の根城",
+				"boss": "河童将军",
+				"group": "河童太郎、河童老大、河童将军",
+				"level": 45,
+				"rank": 45,
+				"reward": "银色猴子香蕉",
+				"amount": 1
+			},
+			"unlock": {
+				"zh-Hans": "队伍达到 Rank 45"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 quests.txt ID 139 ； stages.txt 行 48 ； areas.txt ID 13 ； creatures.txt ID 104、236、237 ； quests.txt 模板 100 ； items.txt ID 33"
+		},
+		{
+			"id": "quest-140",
+			"names": {
+				"zh-Hans": "讨伐沙虫",
+				"ja": "サンドワームを退治して!!",
+				"en": "Sand Worm Outbreak"
+			},
+			"category": "讨伐",
+			"stats": {
+				"region": "王家之谷",
+				"stage": "第3关 · 古代の防衛兵器",
+				"boss": "沙虫",
+				"level": 50,
+				"rank": 50,
+				"reward": "银色猴子香蕉",
+				"amount": 1
+			},
+			"unlock": {
+				"zh-Hans": "队伍达到 Rank 50"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 quests.txt ID 140 ； stages.txt 行 52 ； areas.txt ID 11 ； creatures.txt ID 115 ； quests.txt 模板 100 ； items.txt ID 33"
+		},
+		{
+			"id": "quest-141",
+			"names": {
+				"zh-Hans": "讨伐贝希摩斯",
+				"ja": "ベヒーモスを退治して!!",
+				"en": "Behemoth Outbreak"
+			},
+			"category": "讨伐",
+			"stats": {
+				"region": "阿曼佐密林",
+				"stage": "第3关 · キノコ王国",
+				"boss": "贝希摩斯",
+				"level": 55,
+				"rank": 55,
+				"reward": "银色猴子香蕉",
+				"amount": 1
+			},
+			"unlock": {
+				"zh-Hans": "队伍达到 Rank 55"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 quests.txt ID 141 ； stages.txt 行 64 ； areas.txt ID 17 ； creatures.txt ID 182 ； quests.txt 模板 100 ； items.txt ID 33"
+		},
+		{
+			"id": "quest-142",
+			"names": {
+				"zh-Hans": "讨伐浮游要塞",
+				"ja": "浮遊要塞を退治して!!",
+				"en": "Floating Base Outbreak"
+			},
+			"category": "讨伐",
+			"stats": {
+				"region": "萨尔加大洋",
+				"stage": "第3关 · 海底に潜む者",
+				"boss": "浮游要塞",
+				"level": 61,
+				"rank": 61,
+				"reward": "虹色猴子香蕉",
+				"amount": 1
+			},
+			"unlock": {
+				"zh-Hans": "队伍达到 Rank 61"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 quests.txt ID 142 ； stages.txt 行 56 ； areas.txt ID 18 ； creatures.txt ID 218 ； quests.txt 模板 100 ； items.txt ID 34"
+		},
+		{
+			"id": "quest-143",
+			"names": {
+				"zh-Hans": "讨伐黑龙",
+				"ja": "ブラックドラゴンを退治して!!",
+				"en": "Black Dragon Outbreak"
+			},
+			"category": "讨伐",
+			"stats": {
+				"region": "乌尔卡努火山带",
+				"stage": "第3关 · 灼熱の魔人",
+				"boss": "黑龙",
+				"level": 67,
+				"rank": 67,
+				"reward": "虹色猴子香蕉",
+				"amount": 1
+			},
+			"unlock": {
+				"zh-Hans": "队伍达到 Rank 67"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 quests.txt ID 143 ； stages.txt 行 44 ； areas.txt ID 15 ； creatures.txt ID 31 ； quests.txt 模板 100 ； items.txt ID 34"
+		},
+		{
+			"id": "quest-144",
+			"names": {
+				"zh-Hans": "讨伐大眼怪",
+				"ja": "バックベアードを退治して!!",
+				"en": "Beholder Outbreak"
+			},
+			"category": "讨伐",
+			"stats": {
+				"region": "暗黑大陆",
+				"stage": "第3关 · 騎士の墓",
+				"boss": "大眼怪",
+				"level": 73,
+				"rank": 73,
+				"reward": "虹色猴子香蕉",
+				"amount": 1
+			},
+			"unlock": {
+				"zh-Hans": "队伍达到 Rank 73"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 quests.txt ID 144 ； stages.txt 行 68 ； areas.txt ID 16 ； creatures.txt ID 240 ； quests.txt 模板 100 ； items.txt ID 34"
+		},
+		{
+			"id": "quest-145",
+			"names": {
+				"zh-Hans": "讨伐龙神",
+				"ja": "龍神を退治して!!",
+				"en": "Long Shen Outbreak"
+			},
+			"category": "讨伐",
+			"stats": {
+				"region": "雷电丘陵",
+				"stage": "第3关 · 捨てられた発電所",
+				"boss": "龙神",
+				"level": 79,
+				"rank": 79,
+				"reward": "虹色猴子香蕉",
+				"amount": 1
+			},
+			"unlock": {
+				"zh-Hans": "队伍达到 Rank 79"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 quests.txt ID 145 ； stages.txt 行 60 ； areas.txt ID 12 ； creatures.txt ID 48 ； quests.txt 模板 100 ； items.txt ID 34"
+		},
+		{
+			"id": "quest-201",
+			"names": {
+				"zh-Hans": "护送至启程草原",
+				"ja": "旅立ちの草原へ!!",
+				"en": "Go to Primary Plains"
+			},
+			"category": "护送",
+			"stats": {
+				"region": "启程草原",
+				"stage": "第4关 · 黒い襲撃者",
+				"level": 4,
+				"rank": 4,
+				"money": "1,000G"
+			},
+			"unlock": {
+				"zh-Hans": "队伍达到 Rank 4"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 quests.txt ID 201 ； stages.txt 行 4 ； areas.txt ID 0 ； quests.txt 模板 200 ； https://wikiwiki.jp/kairoparknew/airplane/03 ； items.txt ID 0"
+		},
+		{
+			"id": "quest-202",
+			"names": {
+				"zh-Hans": "护送至干旱沙漠",
+				"ja": "カラカラ砂漠へ!!",
+				"en": "Go to Dry Desert"
+			},
+			"category": "护送",
+			"stats": {
+				"region": "干旱沙漠",
+				"stage": "第3关 · 巨人の通り道",
+				"level": 8,
+				"rank": 8,
+				"reward": "那不勒斯意面食谱",
+				"amount": 1
+			},
+			"unlock": {
+				"zh-Hans": "队伍达到 Rank 8"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 quests.txt ID 202 ； stages.txt 行 8 ； areas.txt ID 1 ； quests.txt 模板 200 ； items.txt ID 306"
+		},
+		{
+			"id": "quest-203",
+			"names": {
+				"zh-Hans": "护送至水润湿地",
+				"ja": "うるるん湿原へ!!",
+				"en": "Go to Moist Marsh"
+			},
+			"category": "护送",
+			"stats": {
+				"region": "水润湿地",
+				"stage": "第3关 · 湖の守護隊",
+				"level": 13,
+				"rank": 13,
+				"reward": "圣水瓶食谱",
+				"amount": 1
+			},
+			"unlock": {
+				"zh-Hans": "队伍达到 Rank 13"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 quests.txt ID 203 ； stages.txt 行 12 ； areas.txt ID 6 ； quests.txt 模板 200 ； items.txt ID 308"
+		},
+		{
+			"id": "quest-208",
+			"names": {
+				"zh-Hans": "护送至沃尔卡诺台地",
+				"ja": "ボルカノ台地へ!!",
+				"en": "Go to Volcano Plateau"
+			},
+			"category": "护送",
+			"stats": {
+				"region": "沃尔卡诺台地",
+				"stage": "第3关 · 地獄の獄吏",
+				"level": 18,
+				"rank": 18,
+				"reward": "核桃饼干食谱",
+				"amount": 1
+			},
+			"unlock": {
+				"zh-Hans": "队伍达到 Rank 18"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 quests.txt ID 208 ； stages.txt 行 16 ； areas.txt ID 2 ； quests.txt 模板 200 ； items.txt ID 317"
+		},
+		{
+			"id": "quest-204",
+			"names": {
+				"zh-Hans": "护送至马里布海",
+				"ja": "マリブ海へ!!",
+				"en": "Go to Malibu Sea"
+			},
+			"category": "护送",
+			"stats": {
+				"region": "马里布海",
+				"stage": "第3关 · 波に乗る者",
+				"level": 24,
+				"rank": 24,
+				"reward": "竹轮笛食谱",
+				"amount": 1
+			},
+			"unlock": {
+				"zh-Hans": "队伍达到 Rank 24"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 quests.txt ID 204 ； stages.txt 行 24 ； areas.txt ID 4 ； quests.txt 模板 200 ； items.txt ID 309"
+		},
+		{
+			"id": "quest-207",
+			"names": {
+				"zh-Hans": "护送至电流平原",
+				"ja": "ビリビリ平野へ!!",
+				"en": "Go to Tingle Plains"
+			},
+			"category": "护送",
+			"stats": {
+				"region": "电流平原",
+				"stage": "第3关 · アニマルスパーク",
+				"level": 30,
+				"rank": 30,
+				"reward": "黄金年糕食谱",
+				"amount": 1
+			},
+			"unlock": {
+				"zh-Hans": "队伍达到 Rank 30"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 quests.txt ID 207 ； stages.txt 行 28 ； areas.txt ID 3 ； quests.txt 模板 200 ； items.txt ID 319"
+		},
+		{
+			"id": "quest-206",
+			"names": {
+				"zh-Hans": "护送至诅咒之地",
+				"ja": "カースランドへ!!",
+				"en": "Go to Cursed Land"
+			},
+			"category": "护送",
+			"stats": {
+				"region": "诅咒之地",
+				"stage": "第3关 · 妖精の廃里",
+				"level": 37,
+				"rank": 37,
+				"reward": "彩虹年糕食谱",
+				"amount": 1
+			},
+			"unlock": {
+				"zh-Hans": "队伍达到 Rank 37"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 quests.txt ID 206 ； stages.txt 行 36 ； areas.txt ID 9 ； quests.txt 模板 200 ； items.txt ID 320"
+		},
+		{
+			"id": "quest-300",
+			"names": {
+				"zh-Hans": "开办佣兵中介",
+				"ja": "傭兵を紹介したい!!",
+				"en": "Merc Agency"
+			},
+			"category": "投资",
+			"stats": {
+				"cost": "5,000G",
+				"time": "30分钟",
+				"effect": "开放佣兵招募",
+				"rank": 4,
+				"required": "可疑的影子"
+			},
+			"unlock": {
+				"zh-Hans": "队伍达到 Rank 4，完成「可疑的影子」"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 quests.txt ID 300 ； https://wikiwiki.jp/kairoparknew/airplane/03"
+		},
+		{
+			"id": "quest-301",
+			"names": {
+				"zh-Hans": "资助工房",
+				"ja": "工房の資金が尽きました...",
+				"en": "Workshop Funding"
+			},
+			"category": "投资",
+			"stats": {
+				"cost": "5,000G",
+				"time": "30分钟",
+				"effect": "开放工房",
+				"rank": 5
+			},
+			"unlock": {
+				"zh-Hans": "队伍达到 Rank 5"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 quests.txt ID 301 ； events.txt ID 175 ； https://wikiwiki.jp/kairoparknew/airplane/03"
+		},
+		{
+			"id": "quest-302",
+			"names": {
+				"zh-Hans": "购置便当盒",
+				"ja": "お弁当箱を買いたい!!",
+				"en": "Lunches"
+			},
+			"category": "投资",
+			"stats": {
+				"cost": "2,000G",
+				"time": "5分钟",
+				"effect": "开始出售便当",
+				"reward": "便当券"
+			},
+			"unlock": {
+				"zh-Hans": "通关启程草原"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 quests.txt ID 302 ； items.txt ID 5 ； https://wikiwiki.jp/kairoparknew/airplane/03"
+		},
+		{
+			"id": "quest-303",
+			"names": {
+				"zh-Hans": "引入坠机减损软件",
+				"ja": "墜落軽減ソフトの導入",
+				"en": "Soft Crash Software"
+			},
+			"category": "投资",
+			"stats": {
+				"cost": "10,000G",
+				"time": "60分钟",
+				"effect": "减少坠机时损失的耐久度",
+				"rank": 6
+			},
+			"unlock": {
+				"zh-Hans": "队伍达到 Rank 6"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 quests.txt ID 303",
+			"note": "是否还需先完成「营救博士」尚待确认。"
+		},
+		{
+			"id": "quest-304",
+			"names": {
+				"zh-Hans": "开发教育计划Ⅰ",
+				"ja": "教育プログラムの開発",
+				"en": "Training Program"
+			},
+			"category": "投资",
+			"stats": {
+				"cost": "800,000G",
+				"time": "60分钟",
+				"effect": "飞行员等级上限提高到120级"
+			},
+			"unlock": {
+				"zh-Hans": "飞行员达到99级"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 quests.txt ID 304 ； https://wikiwiki.jp/kairoparknew/airplane/03"
+		},
+		{
+			"id": "quest-305",
+			"names": {
+				"zh-Hans": "开发教育计划Ⅱ",
+				"ja": "教育プログラムの開発II",
+				"en": "Training Program II"
+			},
+			"category": "投资",
+			"stats": {
+				"cost": "4,000,000G",
+				"time": "60分钟",
+				"effect": "飞行员等级上限提高到140级"
+			},
+			"unlock": {
+				"zh-Hans": "飞行员达到120级"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 quests.txt ID 305 ； https://wikiwiki.jp/kairoparknew/airplane/03"
+		},
+		{
+			"id": "quest-400",
+			"names": {
+				"zh-Hans": "沙漠迷路",
+				"ja": "砂漠で迷いました...",
+				"en": "Lost in the Desert"
+			},
+			"category": "救援",
+			"stats": {
+				"region": "干旱沙漠",
+				"stage": "第1关 · サボテン群生地",
+				"reward": "训练：挖红薯",
+				"amount": 1,
+				"rescue": "木野村俊",
+				"stageEn": "Cactus Country",
+				"attrs": "韧性、幸运",
+				"fee": 600
+			},
+			"unlock": {
+				"zh-Hans": "开放干旱沙漠"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 quests.txt ID 400 ； stages.txt 行 6 ； areas.txt ID 1 ； https://wikiwiki.jp/kairoparknew/airplane/03 ； items.txt ID 522 ； charas.txt ID 43（第 44 行） ； trainings.txt 第 26 行；简中暂译。"
+		},
+		{
+			"id": "quest-401",
+			"names": {
+				"zh-Hans": "沙漠迫降",
+				"ja": "砂漠に不時着...",
+				"en": "Desert Landing"
+			},
+			"category": "救援",
+			"stats": {
+				"region": "干旱沙漠",
+				"stage": "第3关 · 巨人の通り道",
+				"reward": "训练：卧推",
+				"amount": 1,
+				"rescue": "李春春",
+				"stageEn": "Giants' Causeway",
+				"attrs": "韧性",
+				"fee": 1600
+			},
+			"unlock": {
+				"zh-Hans": "通关干旱沙漠"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 quests.txt ID 401 ； stages.txt 行 8 ； areas.txt ID 1 ； https://wikiwiki.jp/kairoparknew/airplane/03 ； items.txt ID 500 ； charas.txt ID 46（第 47 行） ； trainings.txt 第 2 行；简中暂译。"
+		},
+		{
+			"id": "quest-402",
+			"names": {
+				"zh-Hans": "湿地迷途",
+				"ja": "湿原で迷子!!",
+				"en": "Lost in the Swamp"
+			},
+			"category": "救援",
+			"stats": {
+				"region": "水润湿地",
+				"stage": "第2关 · 潮干狩り",
+				"reward": "训练：观鸟",
+				"amount": 1,
+				"rescue": "香港碰碰",
+				"stageEn": "Ebb Tide Hunt",
+				"attrs": "反应",
+				"fee": 1300
+			},
+			"unlock": {
+				"zh-Hans": "开放水润湿地"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 quests.txt ID 402 ； stages.txt 行 11 ； areas.txt ID 6 ； https://wikiwiki.jp/kairoparknew/airplane/03 ； items.txt ID 517 ； charas.txt ID 49（第 50 行） ； trainings.txt 第 21 行；简中暂译。"
+		},
+		{
+			"id": "quest-403",
+			"names": {
+				"zh-Hans": "熔岩包围",
+				"ja": "溶岩に囲まれてる!!",
+				"en": "Surrounded by Lava"
+			},
+			"category": "救援",
+			"stats": {
+				"region": "沃尔卡诺台地",
+				"stage": "第2关 · 火を噴くカボチャ",
+				"reward": "训练：百米跑",
+				"amount": 1,
+				"rescue": "妮可莉·卡德曼",
+				"stageEn": "Fire-Breathing Pumpkins",
+				"attrs": "速度",
+				"fee": 1000
+			},
+			"unlock": {
+				"zh-Hans": "开放沃尔卡诺台地"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 quests.txt ID 403 ； stages.txt 行 15 ； areas.txt ID 2 ； items.txt ID 508 ； charas.txt ID 52（第 53 行） ； trainings.txt 第 11 行；简中暂译。"
+		},
+		{
+			"id": "quest-404",
+			"names": {
+				"zh-Hans": "火山弹击落",
+				"ja": "火山弾で墜落...",
+				"en": "Crashed in a Volcano"
+			},
+			"category": "救援",
+			"stats": {
+				"region": "沃尔卡诺台地",
+				"stage": "第4关 · 噂の両生類",
+				"reward": "训练：阅读",
+				"amount": 1,
+				"rescue": "伊贺幸三",
+				"stageEn": "Mysterious Amphibians",
+				"attrs": "智力",
+				"fee": 3000
+			},
+			"unlock": {
+				"zh-Hans": "通关沃尔卡诺台地"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 quests.txt ID 404 ； stages.txt 行 17 ； areas.txt ID 2 ； items.txt ID 504 ； charas.txt ID 55（第 56 行） ； trainings.txt 第 7 行；简中暂译。"
+		},
+		{
+			"id": "quest-405",
+			"names": {
+				"zh-Hans": "逃离堡垒",
+				"ja": "砦から脱出したい!!",
+				"en": "Fortress Escape"
+			},
+			"category": "救援",
+			"stats": {
+				"region": "斯蒂尔堡垒",
+				"stage": "第3关 · 防衛ライン2",
+				"reward": "训练：溪流垂钓",
+				"amount": 1,
+				"rescue": "小岛切琳子",
+				"stageEn": "Defensive Line 2",
+				"attrs": "智力、瞄准",
+				"fee": 2400
+			},
+			"unlock": {
+				"zh-Hans": "开放斯蒂尔堡垒"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 quests.txt ID 405 ； stages.txt 行 20 ； areas.txt ID 8 ； items.txt ID 513 ； charas.txt ID 58（第 59 行） ； trainings.txt 第 17 行；简中暂译。"
+		},
+		{
+			"id": "quest-406",
+			"names": {
+				"zh-Hans": "海上漂流",
+				"ja": "海に漂っています...",
+				"en": "Lost at Sea"
+			},
+			"category": "救援",
+			"stats": {
+				"region": "马里布海",
+				"stage": "第1关 · 海へ",
+				"reward": "训练：魔术练习",
+				"amount": 1,
+				"rescue": "墨镜麦卡钦",
+				"stageEn": "To the Sea",
+				"attrs": "速度、瞄准",
+				"fee": 1900
+			},
+			"unlock": {
+				"zh-Hans": "开放马里布海"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 quests.txt ID 406 ； stages.txt 行 22 ； areas.txt ID 4 ； items.txt ID 509 ； charas.txt ID 61（第 62 行） ； trainings.txt 第 12 行；简中暂译。"
+		},
+		{
+			"id": "quest-407",
+			"names": {
+				"zh-Hans": "困在荒岛",
+				"ja": "無人島にいます!!",
+				"en": "On a Deserted Island"
+			},
+			"category": "救援",
+			"stats": {
+				"region": "马里布海",
+				"stage": "第2关 · 空の海藻",
+				"reward": "训练：快速穿针",
+				"amount": 1,
+				"rescue": "深川润子",
+				"stageEn": "Seaweed of the Sky",
+				"attrs": "速度、瞄准",
+				"fee": 3000
+			},
+			"unlock": {
+				"zh-Hans": "通关马里布海"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 quests.txt ID 407 ； stages.txt 行 23 ； areas.txt ID 4 ； items.txt ID 514 ； charas.txt ID 64（第 65 行） ； trainings.txt 第 18 行；简中暂译。"
+		},
+		{
+			"id": "quest-408",
+			"names": {
+				"zh-Hans": "雷击后无法行动",
+				"ja": "落雷で動けません!!",
+				"en": "Struck by Lightning"
+			},
+			"category": "救援",
+			"stats": {
+				"region": "电流平原",
+				"stage": "第4关 · 電気の精霊",
+				"reward": "训练：击球练习",
+				"amount": 1,
+				"rescue": "国分寺浩二",
+				"stageEn": "Electric Spirits",
+				"attrs": "瞄准、反应",
+				"fee": 2000
+			},
+			"unlock": {
+				"zh-Hans": "开放电流平原"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 quests.txt ID 408 ； stages.txt 行 29 ； areas.txt ID 3 ； items.txt ID 518 ； charas.txt ID 67（第 68 行） ； trainings.txt 第 22 行；简中暂译。"
+		},
+		{
+			"id": "quest-409",
+			"names": {
+				"zh-Hans": "走不出森林",
+				"ja": "森から出られない...",
+				"en": "Stuck in the Forest"
+			},
+			"category": "救援",
+			"stats": {
+				"region": "竹林之森",
+				"stage": "第4关 · 吠える枯れ樹",
+				"reward": "训练：清扫公园",
+				"amount": 1,
+				"rescue": "鸭川光",
+				"stageEn": "Screaming Trees",
+				"attrs": "反应、幸运",
+				"fee": 1200
+			},
+			"unlock": {
+				"zh-Hans": "开放竹林之森"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 quests.txt ID 409 ； stages.txt 行 33 ； areas.txt ID 7 ； items.txt ID 523 ； charas.txt ID 70（第 71 行） ； trainings.txt 第 27 行；简中暂译。"
+		},
+		{
+			"id": "quest-410",
+			"names": {
+				"zh-Hans": "林中遇险",
+				"ja": "森で遭難中!!",
+				"en": "Lost in the Woods"
+			},
+			"category": "救援",
+			"stats": {
+				"region": "竹林之森",
+				"stage": "第2关 · 天狗の縄張り",
+				"reward": "训练：抢答竞赛",
+				"amount": 1,
+				"rescue": "神宫司小坏蛋",
+				"stageEn": "Tengu Territory",
+				"attrs": "智力、反应",
+				"fee": 5200
+			},
+			"unlock": {
+				"zh-Hans": "通关竹林之森"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 quests.txt ID 410 ； stages.txt 行 31 ； areas.txt ID 7 ； items.txt ID 505 ； charas.txt ID 73（第 74 行） ； trainings.txt 第 8 行；简中暂译。"
+		},
+		{
+			"id": "quest-411",
+			"names": {
+				"zh-Hans": "方位不明",
+				"ja": "現在地不明...",
+				"en": "Lost"
+			},
+			"category": "救援",
+			"stats": {
+				"region": "诅咒之地",
+				"stage": "第3关 · 妖精の廃里",
+				"reward": "训练：抗过载训练",
+				"amount": 1,
+				"rescue": "大正丰",
+				"stageEn": "Ruined Fairyland",
+				"attrs": "韧性、速度",
+				"fee": 3900
+			},
+			"unlock": {
+				"zh-Hans": "开放诅咒之地"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 quests.txt ID 411 ； stages.txt 行 36 ； areas.txt ID 9 ； items.txt ID 501 ； charas.txt ID 76（第 77 行） ； trainings.txt 第 3 行；简中暂译。"
+		},
+		{
+			"id": "quest-412",
+			"names": {
+				"zh-Hans": "幽灵拦路",
+				"ja": "幽霊の妨害で帰れない!!",
+				"en": "Ghosts in the Way"
+			},
+			"category": "救援",
+			"stats": {
+				"region": "诅咒之地",
+				"stage": "第1关 · 呪われた廃墟",
+				"reward": "训练：投香火钱",
+				"amount": 1,
+				"rescue": "好样的初夫",
+				"stageEn": "Cursed Ruins",
+				"attrs": "幸运",
+				"fee": 10050
+			},
+			"unlock": {
+				"zh-Hans": "通关诅咒之地"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 quests.txt ID 412 ； stages.txt 行 34 ； areas.txt ID 9 ； https://wikiwiki.jp/kairoparknew/airplane/03 ； items.txt ID 524 ； charas.txt ID 79（第 80 行） ； trainings.txt 第 28 行；简中暂译。"
+		},
+		{
+			"id": "quest-413",
+			"names": {
+				"zh-Hans": "强风停飞",
+				"ja": "強風で飛べません!!",
+				"en": "Too Windy to Fly"
+			},
+			"category": "救援",
+			"stats": {
+				"region": "龙卷大草原",
+				"stage": "第2关 · 緑の機動戦士",
+				"reward": "训练：摩托车赛",
+				"amount": 1,
+				"rescue": "赤坂兔女郎",
+				"stageEn": "Green Warriors",
+				"attrs": "速度、反应",
+				"fee": 4200
+			},
+			"unlock": {
+				"zh-Hans": "开放龙卷大草原"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 quests.txt ID 413 ； stages.txt 行 39 ； areas.txt ID 10 ； items.txt ID 510 ； charas.txt ID 82（第 83 行） ； trainings.txt 第 13 行；简中暂译。"
+		},
+		{
+			"id": "quest-414",
+			"names": {
+				"zh-Hans": "飞机起火",
+				"ja": "飛行機が燃えました...",
+				"en": "Plane on Fire"
+			},
+			"category": "救援",
+			"stats": {
+				"region": "乌尔卡努火山带",
+				"stage": "第3关 · 灼熱の魔人",
+				"reward": "训练：格斗游戏",
+				"amount": 1,
+				"rescue": "中分青道",
+				"stageEn": "Scorched Devils",
+				"attrs": "智力、反应",
+				"fee": 3900
+			},
+			"unlock": {
+				"zh-Hans": "开放乌尔卡努火山带"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 quests.txt ID 414 ； stages.txt 行 44 ； areas.txt ID 15 ； items.txt ID 519 ； charas.txt ID 85（第 86 行） ； trainings.txt 第 23 行；简中暂译。"
+		},
+		{
+			"id": "quest-415",
+			"names": {
+				"zh-Hans": "浓雾受困",
+				"ja": "濃霧で身動きとれない!!",
+				"en": "Too Foggy to Move"
+			},
+			"category": "救援",
+			"stats": {
+				"region": "迷雾原野",
+				"stage": "第3关 · 河童一家の根城",
+				"reward": "训练：瀑布修行",
+				"amount": 1,
+				"rescue": "伊丽莎比特DX",
+				"stageEn": "Kappa Base",
+				"attrs": "韧性、智力",
+				"fee": 3800
+			},
+			"unlock": {
+				"zh-Hans": "开放迷雾原野"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 quests.txt ID 415 ； stages.txt 行 48 ； areas.txt ID 13 ； items.txt ID 525 ； charas.txt ID 88（第 89 行） ； trainings.txt 第 29 行；简中暂译。"
+		},
+		{
+			"id": "quest-416",
+			"names": {
+				"zh-Hans": "返程燃料耗尽",
+				"ja": "帰りの燃料が尽きた...",
+				"en": "Out of Fuel on Trip Home"
+			},
+			"category": "救援",
+			"stats": {
+				"region": "迷雾原野",
+				"stage": "第4关 · 液体の王",
+				"reward": "训练：阿尔卑斯登山",
+				"amount": 1,
+				"rescue": "海藻濑尾",
+				"stageEn": "Water King",
+				"attrs": "韧性",
+				"fee": 6200
+			},
+			"unlock": {
+				"zh-Hans": "通关迷雾原野"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 quests.txt ID 416 ； stages.txt 行 49 ； areas.txt ID 13 ； items.txt ID 503 ； charas.txt ID 91（第 92 行） ； trainings.txt 第 5 行；简中暂译。"
+		},
+		{
+			"id": "quest-417",
+			"names": {
+				"zh-Hans": "坠入谷底",
+				"ja": "谷底に転落...助けて!!",
+				"en": "Fallen into the Valley"
+			},
+			"category": "救援",
+			"stats": {
+				"region": "王家之谷",
+				"stage": "第2关 · 渓谷の門番",
+				"reward": "训练：飞碟射击",
+				"amount": 1
+			},
+			"unlock": {
+				"zh-Hans": "开放王家之谷"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 quests.txt ID 417 ； stages.txt 行 51 ； areas.txt ID 11 ； items.txt ID 515"
+		},
+		{
+			"id": "quest-418",
+			"names": {
+				"zh-Hans": "飞机故障",
+				"ja": "飛行機が故障しました...",
+				"en": "Plane Malfunction"
+			},
+			"category": "救援",
+			"stats": {
+				"region": "王家之谷",
+				"stage": "第3关 · 古代の防衛兵器",
+				"reward": "训练：航空力学研究",
+				"amount": 1
+			},
+			"unlock": {
+				"zh-Hans": "通关王家之谷"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 quests.txt ID 418 ； stages.txt 行 52 ； areas.txt ID 11 ； items.txt ID 507"
+		},
+		{
+			"id": "quest-419",
+			"names": {
+				"zh-Hans": "海难",
+				"ja": "船が難破しました...",
+				"en": "Shipwreck"
+			},
+			"category": "救援",
+			"stats": {
+				"region": "萨尔加大洋",
+				"stage": "第1关 · 飛来する魔物",
+				"reward": "训练：拳击健身",
+				"amount": 1,
+				"rescue": "志村茶太郎",
+				"stageEn": "Fishy Flying Menace",
+				"attrs": "韧性、瞄准、反应",
+				"fee": 8400
+			},
+			"unlock": {
+				"zh-Hans": "开放萨尔加大洋"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 quests.txt ID 419 ； stages.txt 行 54 ； areas.txt ID 18 ； items.txt ID 520 ； charas.txt ID 100（第 101 行） ； trainings.txt 第 24 行；简中暂译。"
+		},
+		{
+			"id": "quest-420",
+			"names": {
+				"zh-Hans": "海上迫降",
+				"ja": "海上に着水中!!",
+				"en": "Ocean Splashdown"
+			},
+			"category": "救援",
+			"stats": {
+				"region": "萨尔加大洋",
+				"stage": "第4关 · 海賊達の集結地",
+				"reward": "训练：领悟心眼",
+				"amount": 1,
+				"rescue": "卷发珍珠",
+				"stageEn": "Pirate Staging Area",
+				"attrs": "瞄准",
+				"fee": 8100
+			},
+			"unlock": {
+				"zh-Hans": "通关萨尔加大洋"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 quests.txt ID 420 ； stages.txt 行 57 ； areas.txt ID 18 ； items.txt ID 516 ； charas.txt ID 103（第 104 行） ； trainings.txt 第 20 行；简中暂译。"
+		},
+		{
+			"id": "quest-421",
+			"names": {
+				"zh-Hans": "仪表失灵",
+				"ja": "計器が狂って飛べない!!",
+				"en": "Instruments Going Crazy"
+			},
+			"category": "救援",
+			"stats": {
+				"region": "雷电丘陵",
+				"stage": "第2关 · 雲間の翼竜",
+				"reward": "训练：古典音乐鉴赏",
+				"amount": 1,
+				"rescue": "毛茸茸房男",
+				"stageEn": "Cloud Pterosaurs",
+				"attrs": "智力",
+				"fee": 8100
+			},
+			"unlock": {
+				"zh-Hans": "开放雷电丘陵"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 quests.txt ID 421 ； stages.txt 行 59 ； areas.txt ID 12 ； items.txt ID 506 ； charas.txt ID 106（第 107 行） ； trainings.txt 第 9 行；简中暂译。"
+		},
+		{
+			"id": "quest-426",
+			"names": {
+				"zh-Hans": "食物烧光了",
+				"ja": "食料が燃え付きました...",
+				"en": "Running out of Food"
+			},
+			"category": "救援",
+			"stats": {
+				"region": "雷电丘陵",
+				"stage": "第4关 · 雷の悪魔",
+				"reward": "训练：发射火箭",
+				"amount": 1
+			},
+			"unlock": {
+				"zh-Hans": "通关雷电丘陵"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 quests.txt ID 426 ； stages.txt 行 61 ； areas.txt ID 12 ； items.txt ID 512"
+		},
+		{
+			"id": "quest-422",
+			"names": {
+				"zh-Hans": "密林迷途",
+				"ja": "密林から出られません!!",
+				"en": "Can't Escape the Jungle"
+			},
+			"category": "救援",
+			"stats": {
+				"region": "阿曼佐密林",
+				"stage": "第3关 · キノコ王国",
+				"reward": "训练：60公里行军",
+				"amount": 1,
+				"rescue": "阵内名人",
+				"stageEn": "Mushroom Land",
+				"attrs": "韧性",
+				"fee": 4800
+			},
+			"unlock": {
+				"zh-Hans": "开放阿曼佐密林"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 quests.txt ID 422 ； stages.txt 行 64 ； areas.txt ID 17 ； items.txt ID 502 ； charas.txt ID 112（第 113 行） ； trainings.txt 第 4 行；简中暂译。"
+		},
+		{
+			"id": "quest-423",
+			"names": {
+				"zh-Hans": "密林坠机",
+				"ja": "密林に墜落しました...",
+				"en": "Crashed in the Jungle"
+			},
+			"category": "救援",
+			"stats": {
+				"region": "阿曼佐密林",
+				"stage": "第1关 · 濃密な密林",
+				"reward": "训练：泡温泉",
+				"amount": 1,
+				"rescue": "国仲波妮",
+				"stageEn": "Dense Jungle",
+				"attrs": "韧性、智力、速度、瞄准、反应、幸运",
+				"fee": 8000
+			},
+			"unlock": {
+				"zh-Hans": "通关阿曼佐密林"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 quests.txt ID 423 ； stages.txt 行 62 ； areas.txt ID 17 ； items.txt ID 526 ； charas.txt ID 115（第 116 行） ； trainings.txt 第 30 行；简中暂译。"
+		},
+		{
+			"id": "quest-424",
+			"names": {
+				"zh-Hans": "黑暗中寸步难行",
+				"ja": "真っ暗で進めません...",
+				"en": "Too Dark to Move"
+			},
+			"category": "救援",
+			"stats": {
+				"region": "暗黑大陆",
+				"stage": "第2关 · 古戦場跡地2",
+				"reward": "训练：过山车",
+				"amount": 1,
+				"rescue": "内藤勇气",
+				"stageEn": "Ancient Battleground 2",
+				"attrs": "韧性、速度",
+				"fee": 6900
+			},
+			"unlock": {
+				"zh-Hans": "开放暗黑大陆"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 quests.txt ID 424 ； stages.txt 行 67 ； areas.txt ID 16 ； items.txt ID 511 ； charas.txt ID 118（第 119 行） ； trainings.txt 第 14 行；简中暂译。"
+		},
+		{
+			"id": "quest-425",
+			"names": {
+				"zh-Hans": "外面有脚步声",
+				"ja": "外から足音が...!!",
+				"en": "I Hear Footsteps Outside"
+			},
+			"category": "救援",
+			"stats": {
+				"region": "暗黑大陆",
+				"stage": "第3关 · 騎士の墓",
+				"reward": "训练：忍者教室",
+				"amount": 1,
+				"rescue": "面具女孩",
+				"stageEn": "Soldier's Grave",
+				"attrs": "速度、反应",
+				"fee": 12400
+			},
+			"unlock": {
+				"zh-Hans": "通关暗黑大陆"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 quests.txt ID 425 ； stages.txt 行 68 ； areas.txt ID 16 ； items.txt ID 521 ； charas.txt ID 121（第 122 行） ； trainings.txt 第 25 行；简中暂译。"
+		}
+	]
+}

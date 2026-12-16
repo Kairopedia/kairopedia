@@ -1,0 +1,467 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "dungeon-village",
+	"type": "job",
+	"label": "职业与转职条件",
+	"columns": {
+		"cost": {
+			"label": "转职费用",
+			"suffix": "P"
+		},
+		"medals": {
+			"label": "所需勋章",
+			"suffix": "枚"
+		},
+		"restriction": {
+			"label": "其他限制"
+		},
+		"salary": {
+			"label": "月薪",
+			"suffix": "G"
+		},
+		"mastery": {
+			"label": "精通奖励"
+		}
+	},
+	"items": [
+		{
+			"id": "job-1",
+			"names": {
+				"zh-Hans": "冒险者",
+				"ja": "冒険者",
+				"zh-Hant": "冒險者"
+			},
+			"stats": {
+				"cost": 5,
+				"salary": 150,
+				"mastery": "体力+20"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/job.txt 第 1 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）"
+		},
+		{
+			"id": "job-2",
+			"names": {
+				"zh-Hans": "农民",
+				"ja": "農家",
+				"zh-Hant": "農民",
+				"en": "Farmer"
+			},
+			"stats": {
+				"cost": 6,
+				"salary": 150,
+				"mastery": "灵巧+20"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/job.txt 第 2 行",
+			"otherNames": [
+				{
+					"name": "农夫",
+					"note": "原译名"
+				}
+			],
+			"sourceVersion": "Switch 版 v7（更新 458752）"
+		},
+		{
+			"id": "job-3",
+			"names": {
+				"zh-Hans": "木匠",
+				"zh-Hant": "木匠",
+				"ja": "大工",
+				"en": "Carpenter"
+			},
+			"stats": {
+				"cost": 10,
+				"salary": 180,
+				"restriction": "男",
+				"mastery": "力量+20"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/job.txt 第 3 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）"
+		},
+		{
+			"id": "job-4",
+			"names": {
+				"zh-Hans": "商人",
+				"zh-Hant": "商人",
+				"ja": "商人",
+				"en": "Merchant"
+			},
+			"stats": {
+				"cost": 7,
+				"salary": 180,
+				"mastery": "灵巧+20"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/job.txt 第 4 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）"
+		},
+		{
+			"id": "job-5",
+			"names": {
+				"zh-Hans": "战士",
+				"ja": "戦士",
+				"zh-Hant": "戰士",
+				"en": "Warrior"
+			},
+			"stats": {
+				"cost": 8,
+				"salary": 150,
+				"medals": 1,
+				"mastery": "力量+20"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/job.txt 第 5 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）"
+		},
+		{
+			"id": "job-6",
+			"names": {
+				"zh-Hans": "魔法师",
+				"ja": "魔法使い",
+				"zh-Hant": "魔法師",
+				"en": "Mage"
+			},
+			"stats": {
+				"cost": 18,
+				"salary": 225,
+				"medals": 1,
+				"mastery": "火魔法"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/job.txt 第 6 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）"
+		},
+		{
+			"id": "job-7",
+			"names": {
+				"zh-Hans": "僧侣",
+				"zh-Hant": "僧侶",
+				"ja": "僧侶",
+				"en": "Monk"
+			},
+			"stats": {
+				"cost": 15,
+				"salary": 225,
+				"medals": 1,
+				"mastery": "回复魔法"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/job.txt 第 7 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）"
+		},
+		{
+			"id": "job-8",
+			"names": {
+				"zh-Hans": "弓箭手",
+				"zh-Hant": "弓箭手",
+				"ja": "弓使い",
+				"en": "Archer"
+			},
+			"stats": {
+				"cost": 10,
+				"salary": 225,
+				"medals": 1,
+				"mastery": "灵巧+20"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/job.txt 第 8 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）"
+		},
+		{
+			"id": "job-9",
+			"names": {
+				"zh-Hans": "骑士",
+				"zh-Hant": "騎士",
+				"ja": "騎士",
+				"en": "Knight"
+			},
+			"stats": {
+				"cost": 10,
+				"salary": 225,
+				"medals": 2,
+				"mastery": "耐力+20"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/job.txt 第 9 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）"
+		},
+		{
+			"id": "job-10",
+			"names": {
+				"zh-Hans": "厨师",
+				"ja": "料理人",
+				"zh-Hant": "廚師",
+				"en": "Cook"
+			},
+			"stats": {
+				"cost": 14,
+				"salary": 255,
+				"medals": 1,
+				"mastery": "魔力+20"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/job.txt 第 10 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）"
+		},
+		{
+			"id": "job-11",
+			"names": {
+				"zh-Hans": "小丑",
+				"zh-Hant": "小丑",
+				"ja": "ピエロ",
+				"en": "Clown"
+			},
+			"stats": {
+				"cost": 18,
+				"salary": 300,
+				"medals": 1,
+				"mastery": "魔力+20"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/job.txt 第 11 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）"
+		},
+		{
+			"id": "job-12",
+			"names": {
+				"zh-Hans": "演奏家",
+				"zh-Hant": "演奏家",
+				"ja": "演奏家",
+				"en": "Bard"
+			},
+			"stats": {
+				"cost": 17,
+				"salary": 300,
+				"mastery": "魔力+20",
+				"restriction": "男"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/job.txt 第 12 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）"
+		},
+		{
+			"id": "job-13",
+			"names": {
+				"zh-Hans": "忍者",
+				"zh-Hant": "忍者",
+				"ja": "忍者",
+				"en": "Ninja"
+			},
+			"stats": {
+				"cost": 22,
+				"salary": 375,
+				"mastery": "冰魔法"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/job.txt 第 13 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）"
+		},
+		{
+			"id": "job-14",
+			"names": {
+				"zh-Hans": "黑商",
+				"zh-Hant": "黑商",
+				"ja": "闇商人",
+				"en": "Black Marketer"
+			},
+			"stats": {
+				"cost": 23,
+				"salary": 450,
+				"mastery": "灵巧+30"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/job.txt 第 14 行",
+			"otherNames": [
+				{
+					"name": "黑市商人",
+					"note": "原译名"
+				}
+			],
+			"sourceVersion": "Switch 版 v7（更新 458752）"
+		},
+		{
+			"id": "job-15",
+			"names": {
+				"zh-Hans": "佣兵",
+				"zh-Hant": "傭兵",
+				"ja": "傭兵",
+				"en": "Mercenary"
+			},
+			"stats": {
+				"cost": 25,
+				"salary": 525,
+				"medals": 2,
+				"restriction": "男",
+				"mastery": "力量+30"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/job.txt 第 16 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）"
+		},
+		{
+			"id": "job-16",
+			"names": {
+				"zh-Hans": "摔跤手",
+				"zh-Hant": "摔跤手",
+				"ja": "レスラー",
+				"en": "Wrestler"
+			},
+			"stats": {
+				"cost": 25,
+				"salary": 525,
+				"medals": 2,
+				"restriction": "男",
+				"mastery": "体力+30"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/job.txt 第 17 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）"
+		},
+		{
+			"id": "job-17",
+			"names": {
+				"zh-Hans": "武术家",
+				"ja": "カンフー",
+				"zh-Hant": "武術家",
+				"en": "Kung Fu Master"
+			},
+			"stats": {
+				"cost": 20,
+				"salary": 375,
+				"medals": 1,
+				"restriction": "女",
+				"mastery": "力量+20"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/job.txt 第 15 行",
+			"otherNames": [
+				{
+					"name": "功夫家",
+					"note": "原译名"
+				}
+			],
+			"sourceVersion": "Switch 版 v7（更新 458752）"
+		},
+		{
+			"id": "job-18",
+			"names": {
+				"zh-Hans": "勇者",
+				"zh-Hant": "勇者",
+				"ja": "勇者",
+				"en": "Hero"
+			},
+			"stats": {
+				"cost": 32,
+				"salary": 750,
+				"medals": 3,
+				"mastery": "力量+30"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/job.txt 第 18 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）"
+		},
+		{
+			"id": "job-19",
+			"names": {
+				"zh-Hans": "大魔导师",
+				"ja": "大魔導士",
+				"zh-Hant": "大魔導師",
+				"en": "Wizard"
+			},
+			"stats": {
+				"cost": 26,
+				"salary": 750,
+				"medals": 3,
+				"mastery": "雷魔法"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/job.txt 第 19 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）"
+		},
+		{
+			"id": "job-20",
+			"names": {
+				"zh-Hans": "国王",
+				"ja": "王様",
+				"zh-Hant": "國王",
+				"en": "King"
+			},
+			"stats": {
+				"cost": 40,
+				"salary": 1200,
+				"medals": 5,
+				"restriction": "男",
+				"mastery": "幸运+30"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/job.txt 第 20 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）"
+		},
+		{
+			"id": "job-21",
+			"names": {
+				"zh-Hans": "公主",
+				"zh-Hant": "公主",
+				"ja": "お姫様",
+				"en": "Princess"
+			},
+			"stats": {
+				"cost": 40,
+				"salary": 1200,
+				"medals": 5,
+				"restriction": "女",
+				"mastery": "幸运+30"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/job.txt 第 21 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）"
+		},
+		{
+			"id": "job-22",
+			"names": {
+				"zh-Hans": "开罗君",
+				"ja": "カイロ君",
+				"zh-Hant": "Kairobot",
+				"en": "Kairobot"
+			},
+			"stats": {
+				"cost": 50,
+				"salary": 1200,
+				"medals": 5,
+				"mastery": "幸运+30",
+				"restriction": "男"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/job.txt 第 22 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）"
+		},
+		{
+			"id": "job-23",
+			"names": {
+				"zh-Hans": "开罗姬",
+				"ja": "ソフ子姫",
+				"zh-Hant": "Kairo姬",
+				"en": "Princess Prin"
+			},
+			"stats": {
+				"cost": 55,
+				"salary": 1200,
+				"medals": 5,
+				"mastery": "幸运+30",
+				"restriction": "女"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/job.txt 第 23 行",
+			"otherNames": [
+				{
+					"name": "苏芙子公主",
+					"note": "原译名"
+				}
+			],
+			"sourceVersion": "Switch 版 v7（更新 458752）"
+		}
+	]
+}

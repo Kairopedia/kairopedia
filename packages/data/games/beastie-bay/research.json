@@ -1,0 +1,1240 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "beastie-bay",
+	"type": "research",
+	"label": "研究与逐次奖励",
+	"columns": {
+		"unlock": {
+			"label": "既有出现条件参考"
+		},
+		"effect": {
+			"label": "既有成果摘要"
+		},
+		"limit": {
+			"label": "研究次数上限"
+		},
+		"cost": {
+			"label": "联网版首次研究木材"
+		},
+		"upgrade": {
+			"label": "联网版强化路径"
+		},
+		"lab": {
+			"label": "联网版研究设施"
+		},
+		"onlineUnlock": {
+			"label": "联网版出现条件"
+		},
+		"area": {
+			"label": "联网版触发区域"
+		},
+		"onlineLevels": {
+			"label": "联网版每次木材与奖励"
+		},
+		"use": {
+			"label": "联网版用途"
+		}
+	},
+	"items": [
+		{
+			"id": "research-1",
+			"names": {
+				"zh-Hans": "田地的研究",
+				"zh-Hant": "田地的研究",
+				"ja": "畑の研究",
+				"en": "Farm Fields"
+			},
+			"stats": {
+				"effect": "食品田×2",
+				"cost": 50
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 24 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据chipmodel.txt 第 99 行"
+		},
+		{
+			"id": "research-2",
+			"names": {
+				"zh-Hans": "造林的研究",
+				"zh-Hant": "造林的研究",
+				"ja": "造林の研究",
+				"en": "Forestry"
+			},
+			"stats": {
+				"effect": "造林所×2",
+				"cost": 70
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 25 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据chipmodel.txt 第 98 行"
+		},
+		{
+			"id": "research-3",
+			"names": {
+				"zh-Hans": "果树园的研究",
+				"zh-Hant": "果樹園的研究",
+				"ja": "果樹園研究",
+				"en": "Orchards"
+			},
+			"stats": {
+				"effect": "果树园×2",
+				"cost": 150
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 26 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据chipmodel.txt 第 97 行"
+		},
+		{
+			"id": "research-4",
+			"names": {
+				"zh-Hans": "引退的准备",
+				"zh-Hant": "引退的準備",
+				"ja": "引退の準備",
+				"en": "Retirement Prep"
+			},
+			"stats": {
+				"effect": "道场×1",
+				"cost": 70
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 41 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据chipmodel.txt 第 17 行"
+		},
+		{
+			"id": "research-5",
+			"names": {
+				"zh-Hans": "资材的管理",
+				"zh-Hant": "資材的管理",
+				"ja": "資材の管理",
+				"en": "Lumber Storage"
+			},
+			"stats": {
+				"cost": 150
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 39 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据chipmodel.txt 第 15 行"
+		},
+		{
+			"id": "research-6",
+			"names": {
+				"zh-Hans": "食品保存法",
+				"zh-Hant": "食品保存法",
+				"ja": "食料保存法",
+				"en": "Food Storage"
+			},
+			"stats": {
+				"cost": 70
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 40 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据chipmodel.txt 第 16 行"
+		},
+		{
+			"id": "research-7",
+			"names": {
+				"zh-Hans": "铲子的研究",
+				"zh-Hant": "鏟子的研究",
+				"ja": "ｽｺｯﾌﾟ研究",
+				"en": "Shovel"
+			},
+			"stats": {
+				"cost": 70
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 10 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "research-8",
+			"names": {
+				"zh-Hans": "喷水壶的研究",
+				"zh-Hant": "噴水壺的研究",
+				"ja": "ｼﾞｮｳﾛ研究",
+				"en": "Watering Can"
+			},
+			"stats": {
+				"cost": 120
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 8 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "research-9",
+			"names": {
+				"zh-Hans": "锤子的研究",
+				"zh-Hant": "錘子的研究",
+				"ja": "ﾊﾝﾏｰ研究",
+				"en": "Hammer"
+			},
+			"stats": {
+				"cost": 70
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 9 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "research-10",
+			"names": {
+				"zh-Hans": "斧子的研究",
+				"zh-Hant": "斧子的研究",
+				"ja": "斧の研究",
+				"en": "Axe"
+			},
+			"stats": {
+				"cost": 70
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 7 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "research-11",
+			"names": {
+				"zh-Hans": "休息的研究",
+				"zh-Hant": "休息的研究",
+				"ja": "仮眠の研究",
+				"en": "Siesta Set"
+			},
+			"stats": {
+				"cost": 120
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 11 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据chipmodel.txt 第 105 行"
+		},
+		{
+			"id": "research-12",
+			"names": {
+				"zh-Hans": "料理知识",
+				"zh-Hant": "料理知識",
+				"ja": "料理の知識",
+				"en": "Cooking Expertise"
+			},
+			"stats": {
+				"cost": 120
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 5 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "research-13",
+			"names": {
+				"zh-Hans": "镰刀的研究",
+				"zh-Hant": "鐮刀的研究",
+				"ja": "カマの研究",
+				"en": "Sickle"
+			},
+			"stats": {
+				"cost": 70
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 6 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "research-14",
+			"names": {
+				"zh-Hans": "复活之秘药",
+				"zh-Hant": "復活之秘藥",
+				"ja": "蘇生の秘薬",
+				"en": "Revival Potion"
+			},
+			"stats": {
+				"cost": 50
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 48 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据consumables.txt 第 15 行"
+		},
+		{
+			"id": "research-15",
+			"names": {
+				"zh-Hans": "怪兽的饵料",
+				"zh-Hant": "怪獸的餌料",
+				"ja": "獣のエサ",
+				"en": "Beast Bait"
+			},
+			"stats": {
+				"effect": "少量饵料×2",
+				"cost": 25
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 49 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据consumables.txt 第 21 行"
+		},
+		{
+			"id": "research-16",
+			"names": {
+				"zh-Hans": "收获道具",
+				"zh-Hant": "收穫道具",
+				"ja": "収穫の道具",
+				"en": "Harvest Tools"
+			},
+			"stats": {
+				"cost": 70
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/research.txt 第 12 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "research-17",
+			"names": {
+				"zh-Hans": "怪兽白皮书",
+				"zh-Hant": "怪獸白皮書",
+				"ja": "ケモノ白書",
+				"en": "Bestiary"
+			},
+			"otherNames": [
+				{
+					"name": "野兽白书",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"unlock": "建造研究所，并有至少1只伙伴达到 Lv.20",
+				"effect": "伙伴等级上限由 Lv.20 提升至 Lv.25",
+				"limit": 1,
+				"cost": 350,
+				"upgrade": "在「道具」的生存工具中强化白书。各级上限：Lv.25 → Lv.35 → Lv.55 → Lv.70 → Lv.99",
+				"lab": "研究所",
+				"onlineLevels": "350 木材 → 怪兽白皮书",
+				"use": "怪兽白皮书：提高伙伴等级上限",
+				"onlineUnlock": "至少1只伙伴达到 Lv.20"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.3.6（中文暂译）",
+			"source": "日英语言包 xls/research 49 → survival 16；fixevent 29、524、525；talk 30、419～422；eventmessage 53 ； Android 联网版 2.3.6 research 49 → survival 16；fixevent 524"
+		},
+		{
+			"id": "research-r0",
+			"names": {
+				"zh-Hans": "搬运的开发",
+				"zh-Hant": "搬運的開發",
+				"ja": "運搬の開発",
+				"en": "Transport"
+			},
+			"otherNames": [
+				{
+					"name": "运输开发",
+					"note": "原译名"
+				}
+			],
+			"category": "岛屿开发",
+			"stats": {
+				"lab": "研究所",
+				"limit": 1,
+				"cost": 200,
+				"onlineLevels": "200 木材 → 搬运车",
+				"use": "搬运车：增加探险同行伙伴人数",
+				"area": "萧条社区",
+				"onlineUnlock": "在萧条社区触发探险事件"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.3.6（中文暂译）",
+			"source": "日英语言包 xls/research 0 ； Android 联网版 2.3.6 research 0 → survival 0；course 27 → searchevent 57"
+		},
+		{
+			"id": "research-r1",
+			"names": {
+				"zh-Hans": "航海知识",
+				"zh-Hant": "航海知識",
+				"ja": "航海の知識",
+				"en": "Maritime Skills"
+			},
+			"category": "岛屿开发",
+			"stats": {
+				"lab": "研究所",
+				"limit": 1,
+				"cost": 70,
+				"onlineLevels": "70 木材 → 木筏",
+				"use": "木筏：乘木筏前往其他岛屿",
+				"onlineUnlock": "完成古老港口的救援事件",
+				"area": "古老港口"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.3.6（中文暂译）",
+			"source": "日英语言包 xls/research 1 ； Android 联网版 2.3.6 research 1 → survival 13；fixevent 351、area 4"
+		},
+		{
+			"id": "research-r2",
+			"names": {
+				"zh-Hans": "游览飞行术",
+				"zh-Hant": "遊覽飛行術",
+				"ja": "遊覧飛行術",
+				"en": "Flight Technology"
+			},
+			"otherNames": [
+				{
+					"name": "观光飞行术",
+					"note": "原译名"
+				}
+			],
+			"category": "岛屿开发",
+			"stats": {
+				"lab": "研究所",
+				"limit": 1,
+				"cost": 1000,
+				"onlineLevels": "1000 木材 → 热气球",
+				"use": "热气球：乘热气球跨岛移动",
+				"area": "极寒山脉",
+				"onlineUnlock": "在极寒山脉触发探险事件"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.3.6（中文暂译）",
+			"source": "日英语言包 xls/research 2 ； Android 联网版 2.3.6 research 2 → survival 14；course 33 → searchevent 106"
+		},
+		{
+			"id": "research-r3",
+			"names": {
+				"zh-Hans": "建筑心得",
+				"zh-Hant": "建築心得",
+				"ja": "建築の極意",
+				"en": "Construction"
+			},
+			"otherNames": [
+				{
+					"name": "建筑诀窍",
+					"note": "原译名"
+				}
+			],
+			"category": "岛屿开发",
+			"stats": {
+				"lab": "研究所",
+				"limit": 2,
+				"cost": 500,
+				"onlineLevels": "第1次：500 木材 → 回收技术；第2次：900 木材 → 配置更换",
+				"use": "回收技术：拆除建筑和自然物时回收木材；配置更换：调整地图布局",
+				"area": "灼热山丘",
+				"onlineUnlock": "在灼热山丘触发探险事件"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.3.6（中文暂译）",
+			"source": "日英语言包 xls/research 3 ； Android 联网版 2.3.6 research 3 → survival 12、survival 15；course 29 → searchevent 59"
+		},
+		{
+			"id": "research-r12",
+			"names": {
+				"zh-Hans": "住居环境",
+				"zh-Hant": "住居環境",
+				"ja": "住まい環境",
+				"en": "Island Amenities"
+			},
+			"otherNames": [
+				{
+					"name": "居住环境",
+					"note": "原译名"
+				}
+			],
+			"category": "岛屿开发",
+			"stats": {
+				"lab": "研究所",
+				"limit": 2,
+				"cost": 120,
+				"onlineLevels": "第1次：120 木材 → 躺椅、命之卷轴×2；第2次：300 木材 → 户外烧烤场×2、火炬×2、命之卷轴×2",
+				"onlineUnlock": "触发住宅满足改建条件的提示"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.3.6（中文暂译）",
+			"source": "日英语言包 xls/research 12 ； Android 联网版 2.3.6 research 12 → chipmodel 26、consumables 34、chipmodel 27、chipmodel 95；fixevent 33、talk 84"
+		},
+		{
+			"id": "research-r13",
+			"names": {
+				"zh-Hans": "建设直升机停机坪",
+				"zh-Hant": "建設直升機停機坪",
+				"ja": "ヘリポート建設",
+				"en": "Heliport"
+			},
+			"otherNames": [
+				{
+					"name": "直升机坪建设",
+					"note": "原译名"
+				}
+			],
+			"category": "岛屿开发",
+			"stats": {
+				"lab": "研究所",
+				"limit": 1,
+				"cost": 500,
+				"onlineLevels": "500 木材 → 直升机停机坪×2",
+				"onlineUnlock": "沙漠岛交通投资达到最高档（8,000）"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.3.6（中文暂译）",
+			"source": "日英语言包 xls/research 13 ； Android 联网版 2.3.6 research 13 → chipmodel 8；fixevent 468、island 4、talk 270～271；https://wikiwiki.jp/kairoparknew/survival/16"
+		},
+		{
+			"id": "research-r14",
+			"names": {
+				"zh-Hans": "建设医院",
+				"zh-Hant": "建設醫院",
+				"ja": "病院の建設",
+				"en": "Clinic"
+			},
+			"otherNames": [
+				{
+					"name": "医院建设",
+					"note": "原译名"
+				}
+			],
+			"category": "岛屿开发",
+			"stats": {
+				"lab": "研究所",
+				"limit": 1,
+				"cost": 150,
+				"onlineLevels": "150 木材 → 医院×2",
+				"area": "大盛山脉",
+				"onlineUnlock": "在大盛山脉触发探险事件"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.3.6（中文暂译）",
+			"source": "日英语言包 xls/research 14 ； Android 联网版 2.3.6 research 14 → chipmodel 36；course 9 → searchevent 33"
+		},
+		{
+			"id": "research-r15",
+			"names": {
+				"zh-Hans": "观光准备",
+				"zh-Hant": "觀光準備",
+				"ja": "観光の準備",
+				"en": "Tourism Prep"
+			},
+			"category": "岛屿开发",
+			"stats": {
+				"lab": "研究所",
+				"limit": 2,
+				"cost": 120,
+				"onlineLevels": "第1次：120 木材 → 观光地点、小道；第2次：250 木材 → 食材贩卖店",
+				"onlineUnlock": "龟岛樱花森林救援后触发游客来访，或全部开拓龟岛",
+				"area": "樱花森林"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.3.6（中文暂译）",
+			"source": "日英语言包 xls/research 15 ； Android 联网版 2.3.6 research 15 → chipmodel 31、chipmodel 102、chipmodel 34；fixevent 367、area 20、talk 138／142～143、fixevent 408、eventmessage 40"
+		},
+		{
+			"id": "research-r16",
+			"names": {
+				"zh-Hans": "露营地研究",
+				"zh-Hant": "露營地研究",
+				"ja": "キャンプ場研究",
+				"en": "Campground"
+			},
+			"category": "岛屿开发",
+			"stats": {
+				"lab": "研究所",
+				"limit": 1,
+				"cost": 70,
+				"onlineLevels": "70 木材 → 露营地",
+				"area": "风车山脉",
+				"onlineUnlock": "在风车山脉触发探险事件"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.3.6（中文暂译）",
+			"source": "日英语言包 xls/research 16 ； Android 联网版 2.3.6 research 16 → chipmodel 19；course 17 → searchevent 43"
+		},
+		{
+			"id": "research-r17",
+			"names": {
+				"zh-Hans": "民宿的研究",
+				"zh-Hant": "民宿的研究",
+				"ja": "民宿の研究",
+				"en": "Inn"
+			},
+			"otherNames": [
+				{
+					"name": "民宿研究",
+					"note": "原译名"
+				}
+			],
+			"category": "岛屿开发",
+			"stats": {
+				"lab": "研究所",
+				"limit": 1,
+				"cost": 200,
+				"onlineLevels": "200 木材 → 民宿",
+				"area": "长滩",
+				"onlineUnlock": "在长滩触发探险事件"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.3.6（中文暂译）",
+			"source": "日英语言包 xls/research 17 ； Android 联网版 2.3.6 research 17 → chipmodel 103；course 10 → searchevent 34"
+		},
+		{
+			"id": "research-r18",
+			"names": {
+				"zh-Hans": "旅馆的研究",
+				"zh-Hant": "旅館的研究",
+				"ja": "ホテル研究",
+				"en": "Hotel"
+			},
+			"otherNames": [
+				{
+					"name": "酒店研究",
+					"note": "原译名"
+				}
+			],
+			"category": "岛屿开发",
+			"stats": {
+				"lab": "研究所",
+				"limit": 1,
+				"cost": 500,
+				"onlineLevels": "500 木材 → 旅馆",
+				"area": "优雅湖泊",
+				"onlineUnlock": "在优雅湖泊触发探险事件"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.3.6（中文暂译）",
+			"source": "日英语言包 xls/research 18 ； Android 联网版 2.3.6 research 18 → chipmodel 104；course 42 → searchevent 72"
+		},
+		{
+			"id": "research-r19",
+			"names": {
+				"zh-Hans": "灯台的研究",
+				"zh-Hant": "燈檯的研究",
+				"ja": "灯台の研究",
+				"en": "Lighthouse"
+			},
+			"otherNames": [
+				{
+					"name": "灯塔研究",
+					"note": "原译名"
+				}
+			],
+			"category": "岛屿开发",
+			"stats": {
+				"lab": "研究所",
+				"limit": 1,
+				"cost": 500,
+				"onlineLevels": "500 木材 → 灯塔",
+				"area": "麻痹洞窟",
+				"onlineUnlock": "在麻痹洞窟触发探险事件"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.3.6（中文暂译）",
+			"source": "日英语言包 xls/research 19 ； Android 联网版 2.3.6 research 19 → chipmodel 35；course 25 → searchevent 54"
+		},
+		{
+			"id": "research-r20",
+			"names": {
+				"zh-Hans": "温泉的研究",
+				"zh-Hant": "溫泉的研究",
+				"ja": "温泉の研究",
+				"en": "Hot Spring"
+			},
+			"otherNames": [
+				{
+					"name": "温泉研究",
+					"note": "原译名"
+				}
+			],
+			"category": "岛屿开发",
+			"stats": {
+				"lab": "研究所",
+				"limit": 1,
+				"cost": 600,
+				"onlineLevels": "600 木材 → 温泉",
+				"area": "热气大地",
+				"onlineUnlock": "在热气大地触发探险事件"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.3.6（中文暂译）",
+			"source": "日英语言包 xls/research 20 ； Android 联网版 2.3.6 research 20 → chipmodel 30；course 37 → searchevent 67"
+		},
+		{
+			"id": "research-r21",
+			"names": {
+				"zh-Hans": "文化建筑的研究",
+				"zh-Hant": "文化建築的研究",
+				"ja": "文化的建物",
+				"en": "Cultural Building"
+			},
+			"otherNames": [
+				{
+					"name": "文化建筑",
+					"note": "原译名"
+				}
+			],
+			"category": "岛屿开发",
+			"stats": {
+				"lab": "研究所",
+				"limit": 1,
+				"cost": 300,
+				"onlineLevels": "300 木材 → 餐厅",
+				"area": "晴朗港湾",
+				"onlineUnlock": "在晴朗港湾触发探险事件"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.3.6（中文暂译）",
+			"source": "日英语言包 xls/research 21 ； Android 联网版 2.3.6 research 21 → chipmodel 39；course 8 → searchevent 32"
+		},
+		{
+			"id": "research-r22",
+			"names": {
+				"zh-Hans": "充实观光设施",
+				"zh-Hant": "充實觀光設施",
+				"ja": "観光の充実",
+				"en": "Enhancements"
+			},
+			"otherNames": [
+				{
+					"name": "观光设施扩充",
+					"note": "原译名"
+				}
+			],
+			"category": "岛屿开发",
+			"stats": {
+				"lab": "研究所",
+				"limit": 2,
+				"cost": 400,
+				"onlineLevels": "第1次：400 木材 → 游泳池；第2次：500 木材 → 便利店",
+				"area": "名水山地",
+				"onlineUnlock": "在名水山地触发探险事件"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.3.6（中文暂译）",
+			"source": "日英语言包 xls/research 22 ； Android 联网版 2.3.6 research 22 → chipmodel 38、chipmodel 29；course 7 → searchevent 31"
+		},
+		{
+			"id": "research-r26",
+			"names": {
+				"zh-Hans": "草原的研究·草",
+				"zh-Hant": "草原的研究·草",
+				"ja": "草原の研究",
+				"en": "Meadows"
+			},
+			"otherNames": [
+				{
+					"name": "草原研究·草",
+					"note": "原译名"
+				}
+			],
+			"category": "岛屿开发",
+			"stats": {
+				"lab": "研究所",
+				"limit": 1,
+				"cost": 200,
+				"onlineLevels": "200 木材 → 草",
+				"area": "温泉山地",
+				"onlineUnlock": "在温泉山地触发探险事件"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.3.6（中文暂译）",
+			"source": "日英语言包 xls/research 26 ； Android 联网版 2.3.6 research 26 → chipmodel 42；course 18 → searchevent 44"
+		},
+		{
+			"id": "research-r27",
+			"names": {
+				"zh-Hans": "草原的研究·草原",
+				"zh-Hant": "草原的研究·草原",
+				"ja": "草原の研究",
+				"en": "Meadows"
+			},
+			"otherNames": [
+				{
+					"name": "草原研究·草原",
+					"note": "原译名"
+				}
+			],
+			"category": "岛屿开发",
+			"stats": {
+				"lab": "研究所",
+				"limit": 1,
+				"cost": 200,
+				"onlineLevels": "200 木材 → 草原",
+				"area": "温泉山地",
+				"onlineUnlock": "在温泉山地触发探险事件"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.3.6（中文暂译）",
+			"source": "日英语言包 xls/research 27 ； Android 联网版 2.3.6 research 27 → chipmodel 43；course 18 → searchevent 98"
+		},
+		{
+			"id": "research-r28",
+			"names": {
+				"zh-Hans": "草原的研究·原野",
+				"zh-Hant": "草原的研究·原野",
+				"ja": "草原の研究",
+				"en": "Meadows"
+			},
+			"otherNames": [
+				{
+					"name": "草原研究·原野",
+					"note": "原译名"
+				}
+			],
+			"category": "岛屿开发",
+			"stats": {
+				"lab": "研究所",
+				"limit": 2,
+				"cost": 200,
+				"onlineLevels": "第1次：200 木材 → 原野；第2次：200 木材 → 草地",
+				"area": "大活火山",
+				"onlineUnlock": "在大活火山触发探险事件"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.3.6（中文暂译）",
+			"source": "日英语言包 xls/research 28 ； Android 联网版 2.3.6 research 28 → chipmodel 44、chipmodel 45；course 38 → searchevent 109"
+		},
+		{
+			"id": "research-r29",
+			"names": {
+				"zh-Hans": "鲜花的研究",
+				"zh-Hant": "鮮花的研究",
+				"ja": "お花の研究",
+				"en": "Flowers"
+			},
+			"otherNames": [
+				{
+					"name": "花卉研究",
+					"note": "原译名"
+				}
+			],
+			"category": "岛屿开发",
+			"stats": {
+				"lab": "研究所",
+				"limit": 1,
+				"cost": 200,
+				"onlineLevels": "200 木材 → 花田",
+				"area": "流冰海角",
+				"onlineUnlock": "在流冰海角触发探险事件"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.3.6（中文暂译）",
+			"source": "日英语言包 xls/research 29 ； Android 联网版 2.3.6 research 29 → chipmodel 62；course 31 → searchevent 61"
+		},
+		{
+			"id": "research-r30",
+			"names": {
+				"zh-Hans": "砂砾的研究",
+				"zh-Hant": "砂礫的研究",
+				"ja": "砂利の研究",
+				"en": "Gravel"
+			},
+			"otherNames": [
+				{
+					"name": "砂砾研究",
+					"note": "原译名"
+				}
+			],
+			"category": "岛屿开发",
+			"stats": {
+				"lab": "研究所",
+				"limit": 1,
+				"cost": 200,
+				"onlineLevels": "200 木材 → 砂砾",
+				"area": "发电研究所",
+				"onlineUnlock": "在发电研究所触发探险事件"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.3.6（中文暂译）",
+			"source": "日英语言包 xls/research 30 ； Android 联网版 2.3.6 research 30 → chipmodel 90；course 35 → searchevent 65"
+		},
+		{
+			"id": "research-r31",
+			"names": {
+				"zh-Hans": "采掘的研究",
+				"zh-Hant": "採掘的研究",
+				"ja": "採掘の研究",
+				"en": "Mines"
+			},
+			"otherNames": [
+				{
+					"name": "采掘研究",
+					"note": "原译名"
+				}
+			],
+			"category": "原表项目（开放情况未确认）",
+			"stats": {
+				"lab": "研究所",
+				"limit": "不限",
+				"cost": 1000,
+				"onlineLevels": "1000 木材 → 采掘场"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.3.6（中文暂译）",
+			"source": "日英语言包 xls/research 31 ； Android 联网版 2.3.6 research 31 → chipmodel 13"
+		},
+		{
+			"id": "research-r32",
+			"names": {
+				"zh-Hans": "桥梁的研究",
+				"zh-Hant": "橋樑的研究",
+				"ja": "橋の研究",
+				"en": "Bridges"
+			},
+			"otherNames": [
+				{
+					"name": "桥梁研究",
+					"note": "原译名"
+				}
+			],
+			"category": "岛屿开发",
+			"stats": {
+				"lab": "研究所",
+				"limit": 1,
+				"cost": 800,
+				"onlineLevels": "800 木材 → 桥梁",
+				"area": "暴雪森林",
+				"onlineUnlock": "在暴雪森林触发探险事件"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.3.6（中文暂译）",
+			"source": "日英语言包 xls/research 32 ； Android 联网版 2.3.6 research 32 → chipmodel 111；course 32 → searchevent 62"
+		},
+		{
+			"id": "research-r33",
+			"names": {
+				"zh-Hans": "发电的知识",
+				"zh-Hant": "發電的知識",
+				"ja": "発電の知識",
+				"en": "Electric Power"
+			},
+			"otherNames": [
+				{
+					"name": "发电知识",
+					"note": "原译名"
+				}
+			],
+			"category": "岛屿开发",
+			"stats": {
+				"lab": "研究所",
+				"limit": "不限",
+				"cost": 120,
+				"onlineLevels": "120 木材 → 自家发电机×2",
+				"area": "寂静瀑布",
+				"onlineUnlock": "在寂静瀑布触发探险事件"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.3.6（中文暂译）",
+			"source": "日英语言包 xls/research 33 ； Android 联网版 2.3.6 research 33 → chipmodel 20；course 26 → searchevent 56"
+		},
+		{
+			"id": "research-r34",
+			"names": {
+				"zh-Hans": "太阳的知识",
+				"zh-Hant": "太陽的知識",
+				"ja": "太陽の知識",
+				"en": "Solar Power"
+			},
+			"otherNames": [
+				{
+					"name": "太阳能知识",
+					"note": "原译名"
+				}
+			],
+			"category": "岛屿开发",
+			"stats": {
+				"lab": "研究所",
+				"limit": "不限",
+				"cost": 180,
+				"onlineLevels": "180 木材 → 太阳能发电板×2",
+				"area": "热风大地",
+				"onlineUnlock": "在热风大地触发探险事件"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.3.6（中文暂译）",
+			"source": "日英语言包 xls/research 34 ； Android 联网版 2.3.6 research 34 → chipmodel 21；course 30 → searchevent 60"
+		},
+		{
+			"id": "research-r35",
+			"names": {
+				"zh-Hans": "风力的知识",
+				"zh-Hant": "風力的知識",
+				"ja": "風力の知識",
+				"en": "Wind Power"
+			},
+			"otherNames": [
+				{
+					"name": "风力知识",
+					"note": "原译名"
+				}
+			],
+			"category": "原表项目（开放情况未确认）",
+			"stats": {
+				"lab": "研究所",
+				"limit": "不限",
+				"cost": 300,
+				"onlineLevels": "300 木材 → 风力发电×2"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.3.6（中文暂译）",
+			"source": "日英语言包 xls/research 35 ； Android 联网版 2.3.6 research 35 → chipmodel 22"
+		},
+		{
+			"id": "research-r36",
+			"names": {
+				"zh-Hans": "火力的知识",
+				"zh-Hant": "火力的知識",
+				"ja": "火力の知識",
+				"en": "Thermal Power"
+			},
+			"otherNames": [
+				{
+					"name": "火力知识",
+					"note": "原译名"
+				}
+			],
+			"category": "岛屿开发",
+			"stats": {
+				"lab": "研究所",
+				"limit": "不限",
+				"cost": 500,
+				"onlineLevels": "500 木材 → 火力发电所×2",
+				"area": "大活火山",
+				"onlineUnlock": "在大活火山触发探险事件"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.3.6（中文暂译）",
+			"source": "日英语言包 xls/research 36 ； Android 联网版 2.3.6 research 36 → chipmodel 23；course 38 → searchevent 68"
+		},
+		{
+			"id": "research-r37",
+			"names": {
+				"zh-Hans": "电气之精髓",
+				"zh-Hant": "電氣之精髓",
+				"ja": "電気の極意",
+				"en": "Next-Gen Power"
+			},
+			"otherNames": [
+				{
+					"name": "电力诀窍",
+					"note": "原译名"
+				}
+			],
+			"category": "岛屿开发",
+			"stats": {
+				"lab": "研究所",
+				"limit": "不限",
+				"cost": 1000,
+				"onlineLevels": "1000 木材 → 次世代发电所",
+				"onlineUnlock": "通过竞技场专家路线",
+				"area": "专家路线"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.3.6（中文暂译）",
+			"source": "日英语言包 xls/research 37 ； Android 联网版 2.3.6 research 37 → chipmodel 24；fixevent 478、course 57 → searchevent 91"
+		},
+		{
+			"id": "research-r41",
+			"names": {
+				"zh-Hans": "年代久远的书籍",
+				"zh-Hant": "年代久遠的書籍",
+				"ja": "古びた書物",
+				"en": "Ancient Book"
+			},
+			"otherNames": [
+				{
+					"name": "古旧书籍",
+					"note": "原译名"
+				}
+			],
+			"category": "书籍研究",
+			"stats": {
+				"lab": "研究所",
+				"limit": 4,
+				"cost": 120,
+				"onlineLevels": "第1次：120 木材 → 急救书1号；第2次：350 木材 → 急救书2号；第3次：500 木材 → 急救书3号；第4次：700 木材 → 复活术书1",
+				"area": "萧条社区",
+				"onlineUnlock": "在萧条社区触发探险事件"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.3.6（中文暂译）",
+			"source": "日英语言包 xls/research 41 ； Android 联网版 2.3.6 research 41 → equip 118、equip 119、equip 120、equip 124；course 27 → searchevent 103"
+		},
+		{
+			"id": "research-r42",
+			"names": {
+				"zh-Hans": "重要的书籍",
+				"zh-Hant": "重要的書籍",
+				"ja": "重大な書物",
+				"en": "Hefty Book"
+			},
+			"otherNames": [
+				{
+					"name": "厚重书籍",
+					"note": "原译名"
+				}
+			],
+			"category": "书籍研究",
+			"stats": {
+				"lab": "研究所",
+				"limit": 5,
+				"cost": 150,
+				"onlineLevels": "第1次：150 木材 → 急救全书1号；第2次：350 木材 → 急救全书2号；第3次：500 木材 → 复活术书2；第4次：700 木材 → 急救全书3号；第5次：900 木材 → 复活术书3",
+				"area": "热气大地",
+				"onlineUnlock": "在热气大地触发探险事件"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.3.6（中文暂译）",
+			"source": "日英语言包 xls/research 42 ； Android 联网版 2.3.6 research 42 → equip 121、equip 122、equip 125、equip 123、equip 126；course 37 → searchevent 108"
+		},
+		{
+			"id": "research-r43",
+			"names": {
+				"zh-Hans": "厚重的书籍",
+				"zh-Hant": "厚重的書籍",
+				"ja": "分厚い書物",
+				"en": "Thick Book"
+			},
+			"otherNames": [
+				{
+					"name": "大部头书",
+					"note": "原译名"
+				}
+			],
+			"category": "书籍研究",
+			"stats": {
+				"lab": "研究所",
+				"limit": 4,
+				"cost": 70,
+				"onlineLevels": "第1次：70 木材 → 解毒书、改善书；第2次：350 木材 → 麻痹改善书、苏醒书；第3次：500 木材 → 解毒全书、改善全书；第4次：700 木材 → 麻痹改善全书、苏醒全书",
+				"area": "深邃洞窟",
+				"onlineUnlock": "在深邃洞窟触发探险事件"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.3.6（中文暂译）",
+			"source": "日英语言包 xls/research 43 ； Android 联网版 2.3.6 research 43 → equip 127、equip 129、equip 131、equip 133、equip 128、equip 130、equip 132、equip 134；course 19 → searchevent 46"
+		},
+		{
+			"id": "research-r44",
+			"names": {
+				"zh-Hans": "烈药的书籍",
+				"zh-Hant": "烈藥的書籍",
+				"ja": "劇薬の書物",
+				"en": "Potent Book"
+			},
+			"otherNames": [
+				{
+					"name": "猛药之书",
+					"note": "原译名"
+				}
+			],
+			"category": "书籍研究",
+			"stats": {
+				"lab": "研究所",
+				"limit": 4,
+				"cost": 100,
+				"onlineLevels": "第1次：100 木材 → 毒药书、混乱书；第2次：350 木材 → 麻痹书、瞌睡书；第3次：500 木材 → 毒药全书、混乱全书；第4次：700 木材 → 麻痹全书、瞌睡全书",
+				"area": "电车大桥",
+				"onlineUnlock": "在电车大桥触发探险事件"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.3.6（中文暂译）",
+			"source": "日英语言包 xls/research 44 ； Android 联网版 2.3.6 research 44 → equip 135、equip 137、equip 139、equip 141、equip 136、equip 138、equip 140、equip 142；course 24 → searchevent 53"
+		},
+		{
+			"id": "research-r45",
+			"names": {
+				"zh-Hans": "破损的书籍",
+				"zh-Hant": "破損的書籍",
+				"ja": "破れた書物",
+				"en": "Tattered Book"
+			},
+			"otherNames": [
+				{
+					"name": "残破书籍",
+					"note": "原译名"
+				}
+			],
+			"category": "书籍研究",
+			"stats": {
+				"lab": "研究所",
+				"limit": 4,
+				"cost": 120,
+				"onlineLevels": "第1次：120 木材 → 肌力书、防御书；第2次：350 木材 → 运动书、4格漫画；第3次：500 木材 → 肌力全书、防御全书；第4次：700 木材 → 运动全书、恶搞漫画",
+				"area": "传说山巅",
+				"onlineUnlock": "在传说山巅触发探险事件"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.3.6（中文暂译）",
+			"source": "日英语言包 xls/research 45 ； Android 联网版 2.3.6 research 45 → equip 143、equip 145、equip 147、equip 149、equip 144、equip 146、equip 148、equip 150；course 12 → searchevent 36"
+		},
+		{
+			"id": "research-r46",
+			"names": {
+				"zh-Hans": "谜之书籍",
+				"zh-Hant": "謎之書籍",
+				"ja": "謎の書物",
+				"en": "Mysterious Book"
+			},
+			"otherNames": [
+				{
+					"name": "神秘书籍",
+					"note": "原译名"
+				}
+			],
+			"category": "书籍研究",
+			"stats": {
+				"lab": "研究所",
+				"limit": 4,
+				"cost": 120,
+				"onlineLevels": "第1次：120 木材 → 战略书、周旋书；第2次：350 木材 → 兽医书、声援书；第3次：500 木材 → 战略全书、周旋全书；第4次：700 木材 → 兽医全书、声援书",
+				"area": "猛兽丛林",
+				"onlineUnlock": "在猛兽丛林触发探险事件"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.3.6（中文暂译）",
+			"source": "日英语言包 xls/research 46 ； Android 联网版 2.3.6 research 46 → equip 151、equip 153、equip 155、equip 157、equip 152、equip 154、equip 156、equip 158；course 41 → searchevent 71"
+		},
+		{
+			"id": "research-r50",
+			"names": {
+				"zh-Hans": "集合之心得",
+				"zh-Hant": "集合之心得",
+				"ja": "集合の極意",
+				"en": "Mobilizer"
+			},
+			"otherNames": [
+				{
+					"name": "集合诀窍",
+					"note": "原译名"
+				}
+			],
+			"category": "岛屿开发",
+			"stats": {
+				"lab": "研究所",
+				"limit": 1,
+				"cost": 400,
+				"onlineLevels": "400 木材 → 集合之心得",
+				"use": "集合之心得：加快在港口集合的速度",
+				"onlineUnlock": "通过竞技场初级路线",
+				"area": "初级路线"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.3.6（中文暂译）",
+			"source": "日英语言包 xls/research 50 ； Android 联网版 2.3.6 research 50 → survival 17；fixevent 527、course 53 → searchevent 87 → fixevent 474"
+		},
+		{
+			"id": "research-r51",
+			"names": {
+				"zh-Hans": "最新式飞机",
+				"zh-Hant": "最新式飛機",
+				"ja": "最新飛行機",
+				"en": "Modern Aircraft"
+			},
+			"otherNames": [
+				{
+					"name": "最新型飞机",
+					"note": "原译名"
+				}
+			],
+			"category": "岛屿开发",
+			"stats": {
+				"lab": "研究所",
+				"limit": 1,
+				"cost": 1000,
+				"onlineLevels": "1000 木材 → 开罗超人",
+				"use": "开罗超人：以音速跨岛移动",
+				"onlineUnlock": "全部开拓奇异岛；另有一项前置条件尚未核实（fixevent 530 条件码10）"
+			},
+			"verified": false,
+			"sourceVersion": "Android 联网版 2.3.6（中文暂译）",
+			"source": "日英语言包 xls/research 51 ； Android 联网版 2.3.6 research 51 → survival 18；fixevent 530、fixevent 414、eventmessage 46"
+		}
+	]
+}

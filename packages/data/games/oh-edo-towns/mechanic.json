@@ -1,0 +1,257 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "oh-edo-towns",
+	"type": "mechanic",
+	"label": "通关计分、继承、居民出行与城镇排名",
+	"columns": {
+		"carry": {
+			"label": "新周目处理"
+		},
+		"unit": {
+			"label": "计分基数"
+		},
+		"score": {
+			"label": "对应得分",
+			"suffix": "分"
+		},
+		"rule": {
+			"label": "计算规则"
+		},
+		"range": {
+			"label": "移动范围（格）"
+		}
+	},
+	"items": [
+		{
+			"id": "mechanic-1",
+			"names": {
+				"zh-Hans": "最终资金",
+				"zh-Hant": "最終資金"
+			},
+			"stats": {
+				"unit": "1单位资金",
+				"score": 1
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/edotowns/02"
+		},
+		{
+			"id": "mechanic-2",
+			"names": {
+				"zh-Hans": "居民"
+			},
+			"stats": {
+				"unit": "1人",
+				"score": 1000
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/edotowns/02"
+		},
+		{
+			"id": "mechanic-3",
+			"names": {
+				"zh-Hans": "建筑"
+			},
+			"stats": {
+				"unit": "1栋",
+				"score": 300
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/edotowns/02"
+		},
+		{
+			"id": "mechanic-4",
+			"names": {
+				"zh-Hans": "商店总等级"
+			},
+			"stats": {
+				"unit": "1级",
+				"score": 30
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/edotowns/02"
+		},
+		{
+			"id": "mechanic-5",
+			"names": {
+				"zh-Hans": "发现横丁"
+			},
+			"stats": {
+				"unit": "1种",
+				"score": 1000
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/edotowns/02"
+		},
+		{
+			"id": "mechanic-6",
+			"names": {
+				"zh-Hans": "总石高"
+			},
+			"stats": {
+				"unit": "10石",
+				"score": 3
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/edotowns/02"
+		},
+		{
+			"id": "mechanic-7",
+			"names": {
+				"zh-Hans": "居民钱包"
+			},
+			"stats": {
+				"unit": "1单位金额",
+				"score": 5
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/edotowns/02"
+		},
+		{
+			"id": "mechanic-8",
+			"names": {
+				"zh-Hans": "白马",
+				"zh-Hant": "白馬"
+			},
+			"stats": {
+				"unit": "1匹",
+				"score": 1000
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/edotowns/02"
+		},
+		{
+			"id": "mechanic-9",
+			"names": {
+				"zh-Hans": "工艺品",
+				"zh-Hant": "工藝品"
+			},
+			"stats": {
+				"unit": "1种",
+				"score": 500
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/edotowns/02"
+		},
+		{
+			"id": "mechanic-10",
+			"names": {
+				"zh-Hans": "到访游客"
+			},
+			"stats": {
+				"unit": "1人",
+				"score": 1000
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/edotowns/02"
+		},
+		{
+			"id": "mechanic-shops",
+			"names": {
+				"zh-Hans": "店铺等级"
+			},
+			"category": "多周目",
+			"stats": {
+				"carry": "通关后也可继承"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/edotowns/02"
+		},
+		{
+			"id": "mechanic-alleys",
+			"names": {
+				"zh-Hans": "小巷图鉴"
+			},
+			"category": "多周目",
+			"stats": {
+				"carry": "通关后也可继承"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/edotowns/02"
+		},
+		{
+			"id": "mechanic-resident-visit-exp",
+			"names": {
+				"zh-Hans": "居民到访设施与职业经验"
+			},
+			"category": "居民培养",
+			"stats": {
+				"rule": "居民到访设施时可获得职业经验，数值取决于当前职业和设施"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/edotowns/05#db0caab4"
+		},
+		{
+			"id": "mechanic-travel-walk",
+			"names": {
+				"zh-Hans": "步行",
+				"ja": "徒歩"
+			},
+			"category": "居民出行",
+			"stats": {
+				"range": "9–14",
+				"rule": "初始移动方式。"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/edotowns/10"
+		},
+		{
+			"id": "mechanic-travel-horse",
+			"names": {
+				"zh-Hans": "马",
+				"ja": "馬"
+			},
+			"category": "居民出行",
+			"stats": {
+				"range": "+10",
+				"rule": "所有职业均可在马厩购买。"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/edotowns/10#i3c70bef"
+		},
+		{
+			"id": "mechanic-travel-white-horse",
+			"names": {
+				"zh-Hans": "白马出行",
+				"ja": "白馬"
+			},
+			"category": "居民出行",
+			"stats": {
+				"range": "+20",
+				"rule": "武士达到4级且钱包达到30两，可在马厩购买白马。"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/edotowns/10#i3c70bef"
+		},
+		{
+			"id": "mechanic-travel-car",
+			"names": {
+				"zh-Hans": "汽车",
+				"zh-Hant": "汽車",
+				"ja": "自動車"
+			},
+			"category": "居民出行",
+			"stats": {
+				"range": "不限",
+				"rule": "幕臣达到5级且钱包达到50两，可在文明开化小巷附近的马厩购买。"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/edotowns/10#i3c70bef"
+		},
+		{
+			"id": "mechanic-town-ranking",
+			"names": {
+				"zh-Hans": "总俸禄排名与城下町等级"
+			},
+			"category": "城镇排名",
+			"stats": {
+				"rule": "每年11月第3周公布总俸禄排名。总俸禄下降不会使城下町降级。"
+			},
+			"description": {
+				"zh-Hans": "第100、80、40、10名的总俸禄分别为5,000、10,000、30,000、60,000。第4至第1名依次为100,000、120,000、140,000、150,000。"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/edotowns/03#i3940a45"
+		}
+	]
+}

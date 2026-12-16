@@ -1,0 +1,92 @@
+{
+	"$schema": "https://json-schema.org/draft/2020-12/schema",
+	"type": "object",
+	"properties": {
+		"$schema": {
+			"type": "string"
+		},
+		"copyright": {
+			"default": "© Kairosoft",
+			"type": "string",
+			"minLength": 1
+		},
+		"description": {
+			"type": "object",
+			"properties": {
+				"lang": {
+					"type": "string",
+					"enum": [
+						"ja",
+						"zh-Hans",
+						"zh-Hant"
+					]
+				},
+				"source": {
+					"type": "string",
+					"enum": [
+						"app-store",
+						"kairosoft",
+						"steam"
+					]
+				},
+				"text": {
+					"type": "string",
+					"minLength": 1
+				}
+			},
+			"required": [
+				"lang",
+				"source",
+				"text"
+			]
+		},
+		"game": {
+			"type": "string",
+			"pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+		},
+		"officialUrl": {
+			"type": "string",
+			"format": "uri"
+		},
+		"screenshots": {
+			"default": [],
+			"type": "array",
+			"items": {
+				"type": "object",
+				"properties": {
+					"file": {
+						"type": "string",
+						"pattern": "^[\\w.-]+\\.(?:gif|jpe?g|png|webp)$"
+					},
+					"height": {
+						"type": "integer",
+						"exclusiveMinimum": 0,
+						"maximum": 9007199254740991
+					},
+					"source": {
+						"type": "string",
+						"enum": [
+							"app-store",
+							"kairosoft",
+							"steam"
+						]
+					},
+					"width": {
+						"type": "integer",
+						"exclusiveMinimum": 0,
+						"maximum": 9007199254740991
+					}
+				},
+				"required": [
+					"file",
+					"height",
+					"source",
+					"width"
+				]
+			}
+		}
+	},
+	"required": [
+		"game"
+	]
+}

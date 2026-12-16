@@ -1,0 +1,261 @@
+import { mkdir, mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promises'
+import os from 'node:os'
+import path from 'node:path'
+
+import { catalogFileSchema, gameBasicsSchema } from '@kairopedia/schema'
+import { describe, expect, it } from 'vitest'
+
+import { GAMES_DIR, validateGamesDir } from '../src/validate.ts'
+
+describe('validateGamesDir', () => {
+	it('validates the repository dataset with zero issues', async () => {
+		const result = await validateGamesDir(GAMES_DIR)
+		expect(result.issues).toEqual([])
+		expect(result.bundles.length).toBeGreaterThan(0)
+	})
+
+	it('only accepts up to two distinct highlights from the catalog’s own stats', () => {
+		const catalog = {
+			game: 'demo-game',
+			items: [{ id: 'park', names: { 'zh-Hans': '公园' }, stats: { cost: 0, size: '2×1', time: 5 }, verified: false }],
+			type: 'facility',
+		}
+		expect(catalogFileSchema.parse({ ...catalog, highlights: ['size', 'cost'] }).highlights).toEqual(['size', 'cost'])
+		for (const highlights of [['build'], ['cost', 'cost'], ['size', 'cost', 'time']]) {
+			expect(catalogFileSchema.safeParse({ ...catalog, highlights }).success).toBe(false)
+		}
+	})
+
+	it('keeps game-specific tables searchable and traceable to their sources', async () => {
+		const { bundles } = await validateGamesDir(GAMES_DIR)
+		for (const { catalogs, combos, game } of bundles) {
+			const entries = [...Object.values(catalogs).flatMap(catalog => catalog.items), ...combos?.combos ?? []]
+			for (const entry of entries) {
+				const key = `${game.id}/${entry.id}`
+				expect(entry.source, key).toMatch(/Switch|APK|Android|xls\/|A\d{2}|语言包|https?:\/\/wikiwiki\.jp\//i)
+				expect(JSON.stringify(entry), key).not.toMatch(/legacy-source|legacy-source|https?:\/\/(?!wikiwiki\.jp\/)/i)
+			}
+			for (const catalog of Object.values(catalogs)) {
+				const key = `${game.id}/${catalog.type}`
+				if (catalog.type === 'mechanic') {
+					expect(catalog.label, key).toBeTruthy()
+				}
+				expect(catalog.items.length, key).toBeGreaterThan(0)
+				for (const stat of Object.keys(catalog.columns ?? {})) {
+					expect(catalog.items.some(item => item.stats?.[stat] !== undefined), `${key}/${stat}`).toBe(true)
+				}
+			}
+		}
+	})
+
+	it('keeps sourced quick guides linked to existing games and entries', async () => {
+		const { bundles } = await validateGamesDir(GAMES_DIR)
+		const dir = path.resolve(GAMES_DIR, '../../../content/guides/basics')
+		const files = (await readdir(dir)).filter(file => file.endsWith('.json'))
+		const games = new Map(bundles.map(bundle => [`${bundle.game.id}.json`, bundle]))
+		expect(files.length).toBeGreaterThan(0)
+		for (const file of files) {
+			const bundle = games.get(file)
+			expect.assert(bundle, file)
+			const data = JSON.parse(await readFile(path.join(dir, file), 'utf8'))
+			const { topics } = gameBasicsSchema.parse(data)
+			expect(new Set(topics.map(topic => topic.title)).size, file).toBe(topics.length)
+			// Readers see the title; versions, data files and translation notes belong in `source`.
+			for (const { entries, title } of topics) {
+				expect(title, file).not.toMatch(/（[^）]*(?:Android|APK|Switch|版本|暂译|原表|ID|txt|\d\.\d+\.\d)/)
+				for (const link of entries.flatMap(entry => entry.links ?? [])) {
+					const key = `${file}/${link.type}/${link.id}`
+					expect(bundle.catalogs[link.type]?.items.some(item => item.id === link.id), key).toBe(true)
+					if (link.page === 'combos') {
+						const matches = bundle.combos?.combos.filter(combo => combo.items.some(item => item.type === link.type && item.id === link.id))
+						expect(matches, key).toHaveLength(link.count)
+					}
+				}
+			}
+		}
+	})
+
+	it('preserves school rank requirements and game-specific units', async () => {
+		const { bundles } = await validateGamesDir(GAMES_DIR)
+		const school = bundles.find(bundle => bundle.game.id === 'pocket-academy-3')?.catalogs.school
+		expect(Object.keys(school?.columns ?? {})).toEqual(['popular', 'level', 'score', 'spot', 'cost', 'fee'])
+		expect(school?.columns?.cost).toEqual({ label: '升级费用', suffix: ' G' })
+		expect(school?.items.at(-1)?.stats).toMatchObject({ cost: 3000000, score: 400, spot: 16 })
+	})
+
+	it('includes all Pocket Academy 3 spots with searchable effects and three facilities', async () => {
+		const { bundles } = await validateGamesDir(GAMES_DIR)
+		const spots = bundles.find(bundle => bundle.game.id === 'pocket-academy-3')?.combos?.combos ?? []
+		expect(spots).toHaveLength(66)
+		for (const spot of spots) {
+			expect(spot.bonus?.['zh-Hans']).toBeTruthy()
+			expect(new Set(spot.items.map(item => item.id)).size).toBe(3)
+		}
+		expect(spots.find(spot => spot.name?.['zh-Hans'] === '考试')?.items.map(item => item.id).sort())
+			.toEqual(['cherry-tree', 'daffodil', 'library'])
+	})
+
+	it('distinguishes repeated plant requirements from selectable animals in zoo areas', async () => {
+		const { bundles } = await validateGamesDir(GAMES_DIR)
+		const { combos } = bundles.find(bundle => bundle.game.id === 'zoo-park-story')!
+		const flowers = combos!.combos.find(combo => combo.name?.['zh-Hans'] === '赏花区')!
+		expect(flowers.items.map(item => item.id)).toEqual(['facility-3', 'facility-f25', 'facility-f25'])
+		const ranch = combos!.combos.find(combo => combo.name?.['zh-Hans'] === '牧场区')!
+		expect(ranch.items).toHaveLength(4)
+		expect(ranch.bonus?.['zh-Hans']).toContain('任意3个')
+	})
+
+	it('keeps skating textbook requirements separate from overlapping food affinities', async () => {
+		const { bundles } = await validateGamesDir(GAMES_DIR)
+		const { combos } = bundles.find(bundle => bundle.game.id === 'skating-rink-story')!
+		expect(combos?.connectors).toEqual({ normal: { 'zh-Hans': '需要' } })
+		const water = combos!.combos.filter(({ items }) => items[0]?.id === 'dish-f0' && items[1]?.id === 'ingredient-i100')
+		expect(water.map(combo => combo.rating).sort()).toEqual(['creative', 'good'])
+		const pairs = combos!.combos.map(combo => [combo.rating, ...combo.items.map(item => item.id)].join(':'))
+		expect(new Set(pairs).size).toBe(pairs.length)
+	})
+
+	it('keeps visitor gift thresholds separate from sponsor unlocks and first wins', async () => {
+		const { bundles } = await validateGamesDir(GAMES_DIR)
+		const { combos } = bundles.find(bundle => bundle.game.id === 'pocket-stables')!
+		const gifts = combos!.combos.filter(combo => combo.rating === 'creative' && combo.items[0]?.id === 'customer-c52')
+		expect(gifts.map(combo => [combo.items[1]?.id, combo.bonus?.['zh-Hans']])).toEqual([
+			['item-i1', expect.stringContaining('30%')],
+			['item-i70', expect.stringContaining('60%')],
+			['item-i85', expect.stringContaining('100%')],
+		])
+	})
+
+	it('keeps arcade corner recipes distinct from the rewards that unlock them', async () => {
+		const { bundles } = await validateGamesDir(GAMES_DIR)
+		const { catalogs, combos } = bundles.find(bundle => bundle.game.id === 'pocket-arcade-story')!
+		const machines = new Map(catalogs.equipment!.items.map(item => [item.id, item.names['zh-Hans']]))
+		const recipes = new Map(catalogs.region!.items.map(item => [item.id, item.stats?.devices]))
+		for (const { items: [corner, ...inputs] } of combos!.combos.filter(combo => combo.rating === 'great')) {
+			expect(inputs.map(input => machines.get(input.id)).join('、')).toBe(recipes.get(corner!.id))
+			recipes.delete(corner!.id)
+		}
+		expect(recipes.size).toBe(0)
+	})
+
+	it('keeps Fashion Mall recipes and reverse lookups consistent with the clothing catalog', async () => {
+		const { bundles } = await validateGamesDir(GAMES_DIR)
+		const { catalogs, combos } = bundles.find(bundle => bundle.game.id === 'fashion-mall-story')!
+		expect(combos?.connectors?.normal?.['zh-Hans']).toBe('＝')
+		const materials = new Map(catalogs.ingredient!.items.map(item => [item.id, item.names['zh-Hans']]))
+		const recipes = new Map(catalogs.product!.items.filter(item => item.stats?.recipe).map(item => [item.id, item.stats?.recipe]))
+		const uses = new Map<string, number>()
+		for (const { items: [result, ...inputs] } of combos!.combos) {
+			expect(recipes.get(result!.id)).toBe(inputs.map(item => materials.get(item.id)).join(' + '))
+			recipes.delete(result!.id)
+			for (const input of inputs) {
+				uses.set(input.id, (uses.get(input.id) ?? 0) + 1)
+			}
+		}
+		expect(recipes.size).toBe(0)
+		for (const item of catalogs.ingredient!.items) {
+			expect(uses.get(item.id) ?? 0, item.id).toBe(item.stats?.count)
+		}
+	})
+
+	it('catches broken references and duplicate relationships even with different IDs', async () => {
+		const tmpRoot = await mkdtemp(path.join(os.tmpdir(), 'kairopedia-data-test-'))
+		try {
+			const gameDir = path.join(tmpRoot, 'demo-game')
+			await mkdir(gameDir, { recursive: true })
+			await writeFile(
+				path.join(gameDir, 'game.json'),
+				JSON.stringify({
+					catalogTypes: ['genre'],
+					hasCombos: true,
+					id: 'demo-game',
+					names: { 'zh-Hans': '测试游戏' },
+					releases: [],
+					tags: [],
+					verified: false,
+				}),
+			)
+			await writeFile(
+				path.join(gameDir, 'genres.json'),
+				JSON.stringify({
+					game: 'demo-game',
+					items: [
+						{ id: 'rpg', names: { 'zh-Hans': 'RPG' }, tags: [], verified: false },
+						{ id: 'racing', names: { 'zh-Hans': '竞速' }, tags: [], verified: false },
+					],
+					type: 'genre',
+				}),
+			)
+			const items = [{ id: 'rpg', type: 'genre' }, { id: 'racing', type: 'genre' }]
+			await writeFile(
+				path.join(gameDir, 'combos.json'),
+				JSON.stringify({
+					combos: [
+						{ id: 'original', items, rating: 'great' },
+						{ id: 'duplicate', items, rating: 'great', source: 'another source' },
+						{ id: 'reverse', items: items.toReversed(), rating: 'great' },
+						{ id: 'other-role', items, rating: 'good' },
+						{ id: 'extra-input', items: [...items, items[0]], rating: 'great' },
+						{ bonus: { 'zh-Hans': '另一种效果' }, id: 'other-effect', items, rating: 'great' },
+						{
+							id: 'broken-combo',
+							items: [
+								{ id: 'rpg', type: 'genre' },
+								{ id: 'does-not-exist', type: 'genre' },
+							],
+							rating: 'great',
+							verified: false,
+						},
+					],
+					game: 'demo-game',
+				}),
+			)
+
+			const result = await validateGamesDir(tmpRoot)
+			const messages = result.issues.filter(issue => issue.file === 'demo-game/combos.json').map(issue => issue.message)
+			expect(messages).toHaveLength(2)
+			expect(messages).toContain('Combo "duplicate" duplicates "original"')
+			expect(messages).toContain('Combo "broken-combo" references unknown genre id "does-not-exist"')
+		}
+		finally {
+			await rm(tmpRoot, { force: true, recursive: true })
+		}
+	})
+
+	it('catches missing screenshot files declared in official/media.json', async () => {
+		const tmpRoot = await mkdtemp(path.join(os.tmpdir(), 'kairopedia-data-test-'))
+		try {
+			const gameDir = path.join(tmpRoot, 'demo-game')
+			const officialDir = path.join(gameDir, 'official')
+			await mkdir(officialDir, { recursive: true })
+			await writeFile(
+				path.join(gameDir, 'game.json'),
+				JSON.stringify({
+					catalogTypes: [],
+					hasCombos: false,
+					id: 'demo-game',
+					names: { 'zh-Hans': '测试游戏' },
+					releases: [],
+					tags: [],
+					verified: false,
+				}),
+			)
+			await writeFile(
+				path.join(officialDir, 'media.json'),
+				JSON.stringify({
+					copyright: '© Kairosoft',
+					game: 'demo-game',
+					screenshots: [
+						{ file: '01.webp', height: 540, source: 'steam', width: 960 },
+					],
+				}),
+			)
+
+			const result = await validateGamesDir(tmpRoot)
+			expect(result.issues.some(issue => issue.message.includes('01.webp'))).toBe(true)
+		}
+		finally {
+			await rm(tmpRoot, { force: true, recursive: true })
+		}
+	})
+})

@@ -1,0 +1,189 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "8-bit-farm",
+	"type": "mechanic",
+	"label": "牧场经营与继承费用",
+	"columns": {
+		"cost": {
+			"label": "所需点数",
+			"suffix": "点"
+		},
+		"scope": {
+			"label": "规则与保留内容"
+		}
+	},
+	"items": [
+		{
+			"id": "mechanic-1",
+			"names": {
+				"zh-Hans": "花卉与动物等级",
+				"ja": "作物・花・動物のレベル",
+				"en": "Crop, flower & livestock levels",
+				"zh-Hant": "作物·花卉·動物等級"
+			},
+			"stats": {
+				"cost": 300,
+				"scope": "等级及幼崽小屋效果"
+			},
+			"note": "新牧场仍需满足发现条件。",
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/bokujou/02"
+		},
+		{
+			"id": "mechanic-2",
+			"names": {
+				"zh-Hans": "员工能力",
+				"ja": "スタッフ",
+				"en": "Staff",
+				"zh-Hant": "員工"
+			},
+			"stats": {
+				"cost": 300,
+				"scope": "能力及身上装备"
+			},
+			"note": "非初始员工再次登场时恢复能力。装备熟练度另选。",
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/bokujou/02"
+		},
+		{
+			"id": "mechanic-3",
+			"names": {
+				"zh-Hans": "设施数量",
+				"ja": "施設",
+				"en": "Facilities",
+				"zh-Hant": "設施"
+			},
+			"stats": {
+				"cost": 300,
+				"scope": "持有数量"
+			},
+			"note": "再次发现后恢复原有数量。",
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/bokujou/02"
+		},
+		{
+			"id": "mechanic-4",
+			"names": {
+				"zh-Hans": "游客满意度",
+				"ja": "お客のレベル",
+				"en": "Visitor levels",
+				"zh-Hant": "顧客等級"
+			},
+			"stats": {
+				"cost": 300,
+				"scope": "满意等级"
+			},
+			"note": "仍需重新发现游客。",
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/bokujou/02"
+		},
+		{
+			"id": "mechanic-5",
+			"names": {
+				"zh-Hans": "道具库存",
+				"ja": "アイテム",
+				"en": "Items"
+			},
+			"stats": {
+				"cost": 300,
+				"scope": "全部持有道具"
+			},
+			"note": "不必先提升商店等级就能买到对应道具。",
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/bokujou/02"
+		},
+		{
+			"id": "mechanic-6",
+			"names": {
+				"zh-Hans": "装备与熟练度",
+				"ja": "装備",
+				"en": "Equipment",
+				"zh-Hant": "裝備"
+			},
+			"stats": {
+				"cost": 150,
+				"scope": "已发现装备、等级及经验"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/bokujou/02"
+		},
+		{
+			"id": "mechanic-7",
+			"names": {
+				"zh-Hans": "资金",
+				"ja": "資金",
+				"en": "Funds",
+				"zh-Hant": "資金"
+			},
+			"stats": {
+				"cost": 150,
+				"scope": "结算时余额"
+			},
+			"note": "以第26年4月结算时为准，之后的收入不计入。",
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/bokujou/02"
+		},
+		{
+			"id": "mechanic-8",
+			"names": {
+				"zh-Hans": "游客发现条件",
+				"ja": "お客の発見状態",
+				"en": "Visitor discovery",
+				"zh-Hant": "顧客發現狀態"
+			},
+			"stats": {
+				"cost": 75,
+				"scope": "条件显示状态"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/bokujou/02"
+		},
+		{
+			"id": "mechanic-9",
+			"names": {
+				"zh-Hans": "景区图鉴",
+				"ja": "スポット辞典",
+				"en": "Combos & spots",
+				"zh-Hant": "組合景點圖鑑"
+			},
+			"stats": {
+				"cost": 25,
+				"scope": "已收录组合"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/bokujou/02"
+		},
+		{
+			"id": "mechanic-10",
+			"names": {
+				"zh-Hans": "评选优胜记录",
+				"ja": "コンテスト制覇（解放後）",
+				"en": "Contest clears (after unlocking)",
+				"zh-Hant": "競賽通關（解鎖後）"
+			},
+			"stats": {
+				"cost": 150,
+				"scope": "评选冠军次数"
+			},
+			"note": "对应日文「コンテスト」。",
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/bokujou/02"
+		},
+		{
+			"id": "mechanic-11",
+			"names": {
+				"zh-Hans": "大赛优胜记录",
+				"ja": "大会制覇（解放後）",
+				"en": "Festival clears (after unlocking)",
+				"zh-Hant": "大會通關（解鎖後）"
+			},
+			"stats": {
+				"cost": 150,
+				"scope": "大赛冠军次数"
+			},
+			"note": "对应日文「大会」。",
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/bokujou/02"
+		}
+	]
+}

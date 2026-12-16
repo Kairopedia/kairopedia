@@ -1,0 +1,1201 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "high-sea-saga",
+	"type": "region",
+	"label": "七大区域探险与魔物出没（解析物等级仅前两区，中文暂译）",
+	"columns": {
+		"population": {
+			"label": "区域所需势力（人）"
+		},
+		"quests": {
+			"label": "岛上任务数（含隐藏）"
+		},
+		"monsters": {
+			"label": "任务敌群中的魔物（含隐藏任务）"
+		},
+		"enemy": {
+			"label": "普通难度怪物等级"
+		},
+		"normal": {
+			"label": "普通：解析物等级"
+		},
+		"hard": {
+			"label": "困难：解析物等级"
+		},
+		"nightmare": {
+			"label": "噩梦：解析物等级"
+		},
+		"hidden": {
+			"label": "隐藏任务（按岛内原表序号）"
+		},
+		"lots": {
+			"label": "空地数（岛屿原始布局）"
+		},
+		"port": {
+			"label": "港口设施选录（不含自建）"
+		}
+	},
+	"items": [
+		{
+			"id": "region-1",
+			"names": {
+				"zh-Hans": "近邻岛",
+				"zh-Hant": "近鄰島",
+				"ja": "ごきんじょ島",
+				"en": "Neighbor Island"
+			},
+			"otherNames": [
+				{
+					"name": "邻居岛",
+					"note": "原译名"
+				}
+			],
+			"category": "尤里皮安共和国",
+			"stats": {
+				"enemy": 1,
+				"normal": "1、2",
+				"hard": "1、2",
+				"nightmare": "1、3",
+				"population": 0,
+				"quests": 4,
+				"monsters": "波波洛利、小海蛇、奇酷虾、红龙小助",
+				"hidden": "第4项：初级",
+				"lots": 0,
+				"port": "民家"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/pirate/26；Android 联网版 2.6.2 日英语言包：land 0（ﾕｰﾘﾋﾟｱﾝ共和国 / Euripitan Union）→ city 1 → wharf_area 10 → search_course 8–11 → search_event 11–14 → enemy_group 263–266 → enemy 0,2,9,65；港口：city.txt ID 1 → wharf_area.txt ID 10、11、12 → wharf_block.txt ID 10；简中暂译",
+			"sourceVersion": "Android 联网版 2.6.2"
+		},
+		{
+			"id": "region-2",
+			"names": {
+				"zh-Hans": "怠倦岛",
+				"zh-Hant": "怠倦島",
+				"ja": "くたびれ島",
+				"en": "Shabby Island"
+			},
+			"otherNames": [
+				{
+					"name": "疲惫岛",
+					"note": "原译名"
+				}
+			],
+			"category": "尤里皮安共和国",
+			"stats": {
+				"enemy": 2,
+				"normal": "1、2",
+				"hard": "1、3",
+				"nightmare": "2、3",
+				"population": 0,
+				"quests": 5,
+				"monsters": "梅塔可、小海蛇、水滴君、奇酷虾、古瓦斯",
+				"hidden": "第4项：见习；第5项：中级",
+				"lots": 0,
+				"port": "民家"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/pirate/26；Android 联网版 2.6.2 日英语言包：land 0（ﾕｰﾘﾋﾟｱﾝ共和国 / Euripitan Union）→ city 2 → wharf_area 13 → search_course 12–16 → search_event 15–19 → enemy_group 267–271 → enemy 1,2,5,9,35；港口：city.txt ID 2 → wharf_area.txt ID 13、14、15 → wharf_block.txt ID 10；简中暂译",
+			"sourceVersion": "Android 联网版 2.6.2"
+		},
+		{
+			"id": "region-3",
+			"names": {
+				"zh-Hans": "商业岛",
+				"zh-Hant": "商業島",
+				"ja": "しょーばい島",
+				"en": "Business Island"
+			},
+			"category": "尤里皮安共和国",
+			"stats": {
+				"enemy": 6,
+				"normal": "1、3",
+				"hard": "2、3",
+				"nightmare": "4、5",
+				"population": 0,
+				"quests": 5,
+				"monsters": "波波洛利、梅塔可、哔哩兔、岩卫门、磐石花",
+				"hidden": "第4项：初级；第5项：中级",
+				"lots": 2,
+				"port": "宠物牧场、饰品店"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/pirate/26；Android 联网版 2.6.2 日英语言包：land 0（ﾕｰﾘﾋﾟｱﾝ共和国 / Euripitan Union）→ city 4 → wharf_area 21 → search_course 22–26 → search_event 25–29 → enemy_group 277–281 → enemy 0,1,10,11,67；港口：city.txt ID 4 → wharf_area.txt ID 21、22、23、24、25 → wharf_block.txt ID 0、37、19；简中暂译",
+			"sourceVersion": "Android 联网版 2.6.2"
+		},
+		{
+			"id": "region-4",
+			"names": {
+				"zh-Hans": "小鸡海贼团遗址",
+				"ja": "ひよこ海賊団跡"
+			},
+			"category": "尤里皮安共和国",
+			"stats": {
+				"enemy": 6,
+				"normal": "1、3",
+				"hard": "2、3",
+				"nightmare": "4、5"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/pirate/26"
+		},
+		{
+			"id": "region-5",
+			"names": {
+				"zh-Hans": "砂之岛",
+				"zh-Hant": "砂之島",
+				"ja": "砂の島",
+				"en": "Sandy Island"
+			},
+			"otherNames": [
+				{
+					"name": "沙之岛",
+					"note": "原译名"
+				}
+			],
+			"category": "尤里皮安共和国",
+			"stats": {
+				"enemy": 8,
+				"normal": "1、3",
+				"hard": "2、3",
+				"nightmare": "4、5",
+				"population": 0,
+				"quests": 4,
+				"monsters": "奇酷虾、骨子海贼",
+				"hidden": "第4项：上级",
+				"lots": 0
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/pirate/26；Android 联网版 2.6.2 日英语言包：land 0（ﾕｰﾘﾋﾟｱﾝ共和国 / Euripitan Union）→ city 5 → wharf_area 26 → search_course 27–30 → search_event 30–33 → enemy_group 282–285 → enemy 9,42；港口：city.txt ID 5 → wharf_area.txt ID 26；简中暂译",
+			"sourceVersion": "Android 联网版 2.6.2"
+		},
+		{
+			"id": "region-6",
+			"names": {
+				"zh-Hans": "荣华岛",
+				"zh-Hant": "榮華島",
+				"ja": "にぎやか島",
+				"en": "Cheery Island"
+			},
+			"otherNames": [
+				{
+					"name": "热闹岛",
+					"note": "原译名"
+				}
+			],
+			"category": "尤里皮安共和国",
+			"stats": {
+				"enemy": 8,
+				"normal": "1、3",
+				"hard": "2、3",
+				"nightmare": "4、5",
+				"population": 0,
+				"quests": 5,
+				"monsters": "淡黄水母、杉叶藻姐妹、岩魔石、波哟嘭、铁炮鳗鱼",
+				"hidden": "第4项：初级；第5项：上级",
+				"lots": 2,
+				"port": "一户家"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/pirate/26；Android 联网版 2.6.2 日英语言包：land 0（ﾕｰﾘﾋﾟｱﾝ共和国 / Euripitan Union）→ city 3 → wharf_area 16 → search_course 17–21 → search_event 20–24 → enemy_group 272–276 → enemy 3,13,21,45,46；港口：city.txt ID 3 → wharf_area.txt ID 16、17、18、19、20 → wharf_block.txt ID 0、11；简中暂译",
+			"sourceVersion": "Android 联网版 2.6.2"
+		},
+		{
+			"id": "region-7",
+			"names": {
+				"zh-Hans": "温和岛",
+				"zh-Hant": "溫和島",
+				"ja": "あったか島",
+				"en": "Toasty Island"
+			},
+			"otherNames": [
+				{
+					"name": "温暖岛",
+					"note": "原译名"
+				}
+			],
+			"category": "尤里皮安共和国",
+			"stats": {
+				"enemy": 12,
+				"normal": "1、3",
+				"hard": "3、4",
+				"nightmare": "5、6",
+				"population": 0,
+				"quests": 5,
+				"monsters": "哔哩兔、岩卫门、哇尼鳄鱼、磐石花",
+				"hidden": "第4项：初级；第5项：上级",
+				"lots": 0,
+				"port": "双六屋"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/pirate/26；Android 联网版 2.6.2 日英语言包：land 0（ﾕｰﾘﾋﾟｱﾝ共和国 / Euripitan Union）→ city 6 → wharf_area 27 → search_course 31–35 → search_event 34–38 → enemy_group 286–290 → enemy 10,11,44,67；港口：city.txt ID 6 → wharf_area.txt ID 27、28、29 → wharf_block.txt ID 33；简中暂译",
+			"sourceVersion": "Android 联网版 2.6.2"
+		},
+		{
+			"id": "region-8",
+			"names": {
+				"zh-Hans": "南国岛",
+				"zh-Hant": "南國島",
+				"ja": "ナンゴク島",
+				"en": "Tropical Island"
+			},
+			"category": "尤里皮安共和国",
+			"stats": {
+				"enemy": 12,
+				"normal": "1、3",
+				"hard": "3、4",
+				"nightmare": "5、6",
+				"population": 0,
+				"quests": 5,
+				"monsters": "岩卫门、哇尼鳄鱼、磐石花",
+				"hidden": "第4项：中级；第5项：上级",
+				"lots": 3,
+				"port": "俘虏交接处"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/pirate/26；Android 联网版 2.6.2 日英语言包：land 0（ﾕｰﾘﾋﾟｱﾝ共和国 / Euripitan Union）→ city 8 → wharf_area 33 → search_course 41–45 → search_event 44–48 → enemy_group 296–300 → enemy 11,44,67；港口：city.txt ID 8 → wharf_area.txt ID 33、34、35、36、37 → wharf_block.txt ID 0、34；简中暂译",
+			"sourceVersion": "Android 联网版 2.6.2"
+		},
+		{
+			"id": "region-9",
+			"names": {
+				"zh-Hans": "黑尾鸥海贼团遗址",
+				"ja": "うみねこ海賊団跡"
+			},
+			"category": "尤里皮安共和国",
+			"stats": {
+				"enemy": 12,
+				"normal": "1、3",
+				"hard": "3、4",
+				"nightmare": "5、6"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/pirate/26"
+		},
+		{
+			"id": "region-10",
+			"names": {
+				"zh-Hans": "湖畔岛",
+				"zh-Hant": "湖畔島",
+				"ja": "ミズウミ半島",
+				"en": "Lake Island"
+			},
+			"otherNames": [
+				{
+					"name": "湖泊半岛",
+					"note": "原译名"
+				}
+			],
+			"category": "尤里皮安共和国",
+			"stats": {
+				"enemy": 15,
+				"normal": "2、3",
+				"hard": "3、4",
+				"nightmare": "5、6",
+				"population": 0,
+				"quests": 5,
+				"monsters": "淡黄水母、杉叶藻姐妹、小火山、岩魔石、青龙助仔",
+				"hidden": "第4项：中级；第5项：上级",
+				"lots": 0,
+				"port": "风车小屋、宠物牧场"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/pirate/26；Android 联网版 2.6.2 日英语言包：land 0（ﾕｰﾘﾋﾟｱﾝ共和国 / Euripitan Union）→ city 7 → wharf_area 30 → search_course 36–40 → search_event 39–43 → enemy_group 291–295 → enemy 3,13,17,21,58；港口：city.txt ID 7 → wharf_area.txt ID 30、31、32 → wharf_block.txt ID 13、37；简中暂译",
+			"sourceVersion": "Android 联网版 2.6.2"
+		},
+		{
+			"id": "region-11",
+			"names": {
+				"zh-Hans": "海鸥海贼团遗址",
+				"ja": "かもめ海賊団跡"
+			},
+			"category": "尤里皮安共和国",
+			"stats": {
+				"enemy": 25,
+				"normal": "3、4",
+				"hard": "4、6",
+				"nightmare": "6、7"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/pirate/26"
+		},
+		{
+			"id": "region-12",
+			"names": {
+				"zh-Hans": "登城岛",
+				"zh-Hant": "登城島",
+				"ja": "とじょう島",
+				"en": "Dev Island"
+			},
+			"otherNames": [
+				{
+					"name": "发展岛",
+					"note": "原译名"
+				}
+			],
+			"category": "尤里皮安共和国",
+			"stats": {
+				"enemy": 25,
+				"normal": "3、4",
+				"hard": "4、6",
+				"nightmare": "6、7",
+				"population": 0,
+				"quests": 5,
+				"monsters": "鱼骨怪、福克林王、宿化夫、比布汽笛",
+				"hidden": "第4项：中级；第5项：上级",
+				"lots": 0,
+				"port": "灯台小屋、民家"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/pirate/26；Android 联网版 2.6.2 日英语言包：land 0（ﾕｰﾘﾋﾟｱﾝ共和国 / Euripitan Union）→ city 9 → wharf_area 38 → search_course 46–50 → search_event 49–53 → enemy_group 301–305 → enemy 24,29,33,40；港口：city.txt ID 9 → wharf_area.txt ID 38、39、40 → wharf_block.txt ID 14、10；简中暂译",
+			"sourceVersion": "Android 联网版 2.6.2"
+		},
+		{
+			"id": "region-13",
+			"names": {
+				"zh-Hans": "大国岛",
+				"zh-Hant": "大國島",
+				"ja": "タイコク島",
+				"en": "Big Island"
+			},
+			"category": "尤里皮安共和国",
+			"stats": {
+				"enemy": 25,
+				"normal": "3、4",
+				"hard": "4、6",
+				"nightmare": "6、7",
+				"population": 0,
+				"quests": 4,
+				"monsters": "钛金君、怪鸟沙沙",
+				"hidden": "第4项：上级",
+				"lots": 3,
+				"port": "双六屋"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/pirate/26；Android 联网版 2.6.2 日英语言包：land 0（ﾕｰﾘﾋﾟｱﾝ共和国 / Euripitan Union）→ city 10 → wharf_area 41 → search_course 51–54 → search_event 54–57 → enemy_group 306–309 → enemy 18,75；港口：city.txt ID 10 → wharf_area.txt ID 41、42、43、44、45 → wharf_block.txt ID 0、33；简中暂译",
+			"sourceVersion": "Android 联网版 2.6.2"
+		},
+		{
+			"id": "region-14",
+			"names": {
+				"zh-Hans": "企鹅海贼团遗址",
+				"ja": "ぺんぎん海賊団跡"
+			},
+			"category": "尤里皮安共和国",
+			"stats": {
+				"enemy": 50,
+				"normal": "4、6",
+				"hard": "6、7",
+				"nightmare": "7、8"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/pirate/26"
+		},
+		{
+			"id": "region-15",
+			"names": {
+				"zh-Hans": "开朗岛",
+				"zh-Hant": "開朗島",
+				"ja": "ほがらか島",
+				"en": "Bright Island"
+			},
+			"category": "尤里皮安共和国",
+			"stats": {
+				"enemy": 50,
+				"normal": "4、6",
+				"hard": "6、7",
+				"nightmare": "7、8",
+				"population": 0,
+				"quests": 5,
+				"monsters": "福克林王、宿化夫、比布汽笛、岩魔人",
+				"hidden": "第5项：上级",
+				"lots": 0
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/pirate/26；Android 联网版 2.6.2 日英语言包：land 0（ﾕｰﾘﾋﾟｱﾝ共和国 / Euripitan Union）→ city 11 → wharf_area 46 → search_course 55–59 → search_event 58–62 → enemy_group 310–314 → enemy 29,33,40,69；港口：city.txt ID 11 → wharf_area.txt ID 46；简中暂译",
+			"sourceVersion": "Android 联网版 2.6.2"
+		},
+		{
+			"id": "region-16",
+			"names": {
+				"zh-Hans": "寒冷大陆",
+				"zh-Hant": "寒冷大陸",
+				"ja": "さむい大陸",
+				"en": "Chilly Island"
+			},
+			"category": "尤里皮安共和国",
+			"stats": {
+				"enemy": 50,
+				"normal": "4、6",
+				"hard": "6、7",
+				"nightmare": "7、8",
+				"population": 0,
+				"quests": 5,
+				"monsters": "背背多、草泥马骑士、风拳龙",
+				"hidden": "第4项：上级；第5项：上级",
+				"lots": 0
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/pirate/26；Android 联网版 2.6.2 日英语言包：land 0（ﾕｰﾘﾋﾟｱﾝ共和国 / Euripitan Union）→ city 13 → wharf_area 52 → search_course 65–69 → search_event 68–72 → enemy_group 320–324 → enemy 32,55,77；港口：city.txt ID 13 → wharf_area.txt ID 52；简中暂译",
+			"sourceVersion": "Android 联网版 2.6.2"
+		},
+		{
+			"id": "region-17",
+			"names": {
+				"zh-Hans": "极寒岛",
+				"zh-Hant": "極寒島",
+				"ja": "ごっかん島",
+				"en": "Frigid Island"
+			},
+			"category": "尤里皮安共和国",
+			"stats": {
+				"enemy": 50,
+				"normal": "4、6",
+				"hard": "6、7",
+				"nightmare": "7、8",
+				"population": 0,
+				"quests": 6,
+				"monsters": "骨子剑士、骨子海贼、骨子船长、皮皮孩改",
+				"hidden": "第4项：上级；第5项：上级；第6项：超上级",
+				"lots": 0,
+				"port": "一户家、俘虏交接处"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/pirate/26；Android 联网版 2.6.2 日英语言包：land 0（ﾕｰﾘﾋﾟｱﾝ共和国 / Euripitan Union）→ city 14 → wharf_area 53 → search_course 70–75 → search_event 73–78 → enemy_group 325–330 → enemy 39,42,63,114；港口：city.txt ID 14 → wharf_area.txt ID 53、54、55 → wharf_block.txt ID 11、34；简中暂译",
+			"sourceVersion": "Android 联网版 2.6.2"
+		},
+		{
+			"id": "region-18",
+			"names": {
+				"zh-Hans": "文静岛",
+				"zh-Hant": "文靜島",
+				"ja": "おっとり島",
+				"en": "Placid Island"
+			},
+			"otherNames": [
+				{
+					"name": "悠闲岛",
+					"note": "原译名"
+				}
+			],
+			"category": "尤里皮安共和国",
+			"stats": {
+				"enemy": 75,
+				"normal": "5、6",
+				"hard": "6、7",
+				"nightmare": "9、10",
+				"population": 0,
+				"quests": 5,
+				"monsters": "背背多、歪罗王君",
+				"hidden": "第5项：上级",
+				"lots": 3,
+				"port": "豪华的家"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/pirate/26；Android 联网版 2.6.2 日英语言包：land 0（ﾕｰﾘﾋﾟｱﾝ共和国 / Euripitan Union）→ city 12 → wharf_area 47 → search_course 60–64 → search_event 63–67 → enemy_group 315–319 → enemy 32,78；港口：city.txt ID 12 → wharf_area.txt ID 47、48、49、50、51 → wharf_block.txt ID 0、12；简中暂译",
+			"sourceVersion": "Android 联网版 2.6.2"
+		},
+		{
+			"id": "region-19",
+			"names": {
+				"zh-Hans": "不思议之岛",
+				"zh-Hant": "不思議之島",
+				"ja": "ふしぎ島",
+				"en": "Mystery Island"
+			},
+			"otherNames": [
+				{
+					"name": "神奇岛",
+					"note": "原译名"
+				}
+			],
+			"category": "尤里皮安共和国",
+			"stats": {
+				"enemy": 75,
+				"normal": "5、6",
+				"hard": "6、7",
+				"nightmare": "9、10",
+				"population": 0,
+				"quests": 6,
+				"monsters": "背背多、骨子海贼、骨子船长、棉花糖大王、大舌Z、梅塔可改",
+				"hidden": "第5项：上级；第6项：超上级",
+				"lots": 3
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/pirate/26；Android 联网版 2.6.2 日英语言包：land 0（ﾕｰﾘﾋﾟｱﾝ共和国 / Euripitan Union）→ city 15 → wharf_area 56 → search_course 76–81 → search_event 79–84 → enemy_group 331–336 → enemy 32,42,63,71,82,84；港口：city.txt ID 15 → wharf_area.txt ID 56、57、58、59、60 → wharf_block.txt ID 0；简中暂译",
+			"sourceVersion": "Android 联网版 2.6.2"
+		},
+		{
+			"id": "region-20",
+			"names": {
+				"zh-Hans": "潜水海贼团遗址",
+				"ja": "すもぐり海賊団跡"
+			},
+			"category": "阿里莫尼卡大陆",
+			"stats": {
+				"enemy": "据点（等级未列）",
+				"normal": "1、2",
+				"hard": "2、3",
+				"nightmare": "来源未列"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/pirate/26"
+		},
+		{
+			"id": "region-21",
+			"names": {
+				"zh-Hans": "暖和岛",
+				"zh-Hant": "暖和島",
+				"ja": "ほっこり島",
+				"en": "Warm Island"
+			},
+			"otherNames": [
+				{
+					"name": "暖心岛",
+					"note": "原译名"
+				}
+			],
+			"category": "阿里莫尼卡大陆",
+			"stats": {
+				"enemy": 16,
+				"normal": "2、3",
+				"hard": "3、5",
+				"nightmare": "5、6",
+				"population": 3500,
+				"quests": 4,
+				"monsters": "小火山、岩魔石、波哟嘭、铁炮鳗鱼",
+				"hidden": "第4项：上级",
+				"lots": 0
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/pirate/26；Android 联网版 2.6.2 日英语言包：land 1（ｱﾘﾓﾆｶ大陸 / Armonica）→ city 16 → wharf_area 61 → search_course 82–85 → search_event 85–88 → enemy_group 337–340 → enemy 17,21,45,46；港口：city.txt ID 16 → wharf_area.txt ID 61；简中暂译",
+			"sourceVersion": "Android 联网版 2.6.2"
+		},
+		{
+			"id": "region-22",
+			"names": {
+				"zh-Hans": "小鸟岛",
+				"zh-Hant": "小鳥島",
+				"ja": "ことりの島",
+				"en": "Birdy Island"
+			},
+			"category": "阿里莫尼卡大陆",
+			"stats": {
+				"enemy": 18,
+				"normal": "2、4",
+				"hard": "4、5",
+				"nightmare": "5、7",
+				"population": 3500,
+				"quests": 4,
+				"monsters": "飘呼呼、骨子海贼、凉风飘飘",
+				"hidden": "第4项：上级",
+				"lots": 0
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/pirate/26；Android 联网版 2.6.2 日英语言包：land 1（ｱﾘﾓﾆｶ大陸 / Armonica）→ city 18 → wharf_area 65 → search_course 90–93 → search_event 93–96 → enemy_group 345–348 → enemy 20,42,57；港口：city.txt ID 18 → wharf_area.txt ID 65；简中暂译",
+			"sourceVersion": "Android 联网版 2.6.2"
+		},
+		{
+			"id": "region-23",
+			"names": {
+				"zh-Hans": "近迫岛",
+				"zh-Hant": "近迫島",
+				"ja": "せまーる島",
+				"en": "Pressing Island"
+			},
+			"otherNames": [
+				{
+					"name": "狭窄岛",
+					"note": "原译名"
+				}
+			],
+			"category": "阿里莫尼卡大陆",
+			"stats": {
+				"enemy": 22,
+				"normal": "3、4",
+				"hard": "4、5",
+				"nightmare": "6、7",
+				"population": 3500,
+				"quests": 4,
+				"monsters": "针左卫门、贝贝子、马赫蝙蝠、喵可草、绷带助人",
+				"hidden": "第4项：上级",
+				"lots": 0,
+				"port": "宠物牧场、一户家"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/pirate/26；Android 联网版 2.6.2 日英语言包：land 1（ｱﾘﾓﾆｶ大陸 / Armonica）→ city 17 → wharf_area 62 → search_course 86–89 → search_event 89–92 → enemy_group 341–344 → enemy 8,16,19,22,53；港口：city.txt ID 17 → wharf_area.txt ID 62、63、64 → wharf_block.txt ID 37、11；简中暂译",
+			"sourceVersion": "Android 联网版 2.6.2"
+		},
+		{
+			"id": "region-24",
+			"names": {
+				"zh-Hans": "安宁岛",
+				"zh-Hant": "安寧島",
+				"ja": "やすらぎ島",
+				"en": "Calm Island"
+			},
+			"category": "阿里莫尼卡大陆",
+			"stats": {
+				"enemy": 28,
+				"normal": "3、4",
+				"hard": "5、6",
+				"nightmare": "6、7",
+				"population": 3500,
+				"quests": 4,
+				"monsters": "马赫蝙蝠、喵可草、青龙助仔、家布龙先生、火焱龙",
+				"hidden": "第4项：上级",
+				"lots": 3
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/pirate/26；Android 联网版 2.6.2 日英语言包：land 1（ｱﾘﾓﾆｶ大陸 / Armonica）→ city 19 → wharf_area 66 → search_course 94–97 → search_event 97–100 → enemy_group 349–352 → enemy 19,22,58,61,81；港口：city.txt ID 19 → wharf_area.txt ID 66、67、68、69 → wharf_block.txt ID 0；简中暂译",
+			"sourceVersion": "Android 联网版 2.6.2"
+		},
+		{
+			"id": "region-25",
+			"names": {
+				"zh-Hans": "半袖岛",
+				"zh-Hant": "半袖島",
+				"ja": "はんそで島",
+				"en": "Short-Sleeve Island"
+			},
+			"otherNames": [
+				{
+					"name": "短袖岛",
+					"note": "原译名"
+				}
+			],
+			"category": "阿里莫尼卡大陆",
+			"stats": {
+				"enemy": 40,
+				"normal": "4、5",
+				"hard": "5、6",
+				"nightmare": "7、8",
+				"population": 3500,
+				"quests": 4,
+				"monsters": "龟诺、暴食鸟、贝贝子、煞鱼、花椰怪、青龙助仔、红龙小助、怪鸟沙沙",
+				"hidden": "第4项：上级",
+				"lots": 3
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/pirate/26；Android 联网版 2.6.2 日英语言包：land 1（ｱﾘﾓﾆｶ大陸 / Armonica）→ city 21 → wharf_area 73 → search_course 102–105 → search_event 105–108 → enemy_group 357–360 → enemy 14,15,16,26,27,58,65,75；港口：city.txt ID 21 → wharf_area.txt ID 73、74、75、76 → wharf_block.txt ID 0；简中暂译",
+			"sourceVersion": "Android 联网版 2.6.2"
+		},
+		{
+			"id": "region-26",
+			"names": {
+				"zh-Hans": "暖心海贼团遗址",
+				"ja": "ほっこり海賊団跡"
+			},
+			"category": "阿里莫尼卡大陆",
+			"stats": {
+				"enemy": 40,
+				"normal": "4、5",
+				"hard": "5、6",
+				"nightmare": "7、8"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/pirate/26"
+		},
+		{
+			"id": "region-27",
+			"names": {
+				"zh-Hans": "莞尔岛",
+				"zh-Hant": "莞爾島",
+				"ja": "にっこり島",
+				"en": "Smile Island"
+			},
+			"otherNames": [
+				{
+					"name": "微笑岛",
+					"note": "原译名"
+				}
+			],
+			"category": "阿里莫尼卡大陆",
+			"stats": {
+				"enemy": 55,
+				"normal": "5、6",
+				"hard": "6、7",
+				"nightmare": "8、9",
+				"population": 3500,
+				"quests": 4,
+				"monsters": "飘呼呼、河童太郎、咪咪子、凉风飘飘、棉花糖大王",
+				"hidden": "第4项：上级",
+				"lots": 0,
+				"port": "民家、一户家"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/pirate/26；Android 联网版 2.6.2 日英语言包：land 1（ｱﾘﾓﾆｶ大陸 / Armonica）→ city 20 → wharf_area 70 → search_course 98–101 → search_event 101–104 → enemy_group 353–356 → enemy 20,41,51,57,71；港口：city.txt ID 20 → wharf_area.txt ID 70、71、72 → wharf_block.txt ID 10、11；简中暂译",
+			"sourceVersion": "Android 联网版 2.6.2"
+		},
+		{
+			"id": "region-28",
+			"names": {
+				"zh-Hans": "冰冷岛",
+				"zh-Hant": "冰冷島",
+				"ja": "げきさむい島",
+				"en": "Frozen Island"
+			},
+			"otherNames": [
+				{
+					"name": "酷寒岛",
+					"note": "原译名"
+				}
+			],
+			"category": "阿里莫尼卡大陆",
+			"stats": {
+				"enemy": 64,
+				"normal": "5、6",
+				"hard": "6、7",
+				"nightmare": "8、9",
+				"population": 3500,
+				"quests": 4,
+				"hidden": "第4项：上级",
+				"lots": 0
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/pirate/26；Android 联网版 2.6.2 日英语言包：land 1（ｱﾘﾓﾆｶ大陸 / Armonica）→ city 24 → wharf_area 86 → search_course 115–118 → search_event 118–121 → enemy_group 370–373；港口：city.txt ID 24 → wharf_area.txt ID 86；简中暂译",
+			"sourceVersion": "Android 联网版 2.6.2"
+		},
+		{
+			"id": "region-29",
+			"names": {
+				"zh-Hans": "负极岛",
+				"zh-Hant": "負極島",
+				"ja": "まいなす島",
+				"en": "Minus Island"
+			},
+			"otherNames": [
+				{
+					"name": "零下岛",
+					"note": "原译名"
+				}
+			],
+			"category": "阿里莫尼卡大陆",
+			"stats": {
+				"enemy": 64,
+				"normal": "5、6",
+				"hard": "6、7",
+				"nightmare": "8、9",
+				"population": 3500,
+				"quests": 5,
+				"monsters": "煞鱼、背背多、骨子剑士、骨子海贼、幽浮、骨子船长、炽热魔人",
+				"hidden": "第5项：上级",
+				"lots": 0,
+				"port": "双六屋、俘虏交接处、豪华的家"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/pirate/26；Android 联网版 2.6.2 日英语言包：land 1（ｱﾘﾓﾆｶ大陸 / Armonica）→ city 22 → wharf_area 77 → search_course 106–110 → search_event 109–113 → enemy_group 361–365 → enemy 26,32,39,42,50,63,70；港口：city.txt ID 22 → wharf_area.txt ID 77、78、79、80 → wharf_block.txt ID 33、34、12；简中暂译",
+			"sourceVersion": "Android 联网版 2.6.2"
+		},
+		{
+			"id": "region-30",
+			"names": {
+				"zh-Hans": "明朗大国",
+				"zh-Hant": "明朗大國",
+				"ja": "ほがらか大国",
+				"en": "Bright Kingdom"
+			},
+			"otherNames": [
+				{
+					"name": "开朗大国",
+					"note": "原译名"
+				}
+			],
+			"category": "阿里莫尼卡大陆",
+			"stats": {
+				"enemy": 95,
+				"normal": "6、7",
+				"hard": "7、8",
+				"nightmare": "10、11",
+				"population": 3500,
+				"quests": 4,
+				"monsters": "幽浮、欧巴太郎",
+				"hidden": "第4项：超上级",
+				"lots": 4
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/pirate/26；Android 联网版 2.6.2 日英语言包：land 1（ｱﾘﾓﾆｶ大陸 / Armonica）→ city 23 → wharf_area 81 → search_course 111–114 → search_event 114–117 → enemy_group 366–369 → enemy 50,80；港口：city.txt ID 23 → wharf_area.txt ID 81、82、83、84、85 → wharf_block.txt ID 0；简中暂译",
+			"sourceVersion": "Android 联网版 2.6.2"
+		},
+		{
+			"id": "region-31",
+			"names": {
+				"zh-Hans": "休闲岛",
+				"zh-Hant": "休閑島",
+				"ja": "のんびり島",
+				"en": "Comfort Island"
+			},
+			"otherNames": [
+				{
+					"name": "慢悠悠岛",
+					"note": "原译名"
+				}
+			],
+			"category": "阿里莫尼卡大陆",
+			"stats": {
+				"enemy": 95,
+				"normal": "6、7",
+				"hard": "7、8",
+				"nightmare": "10、11",
+				"population": 3500,
+				"quests": 4,
+				"monsters": "河童太郎、牛楠楠、大佬君、粉祐兔改",
+				"hidden": "第4项：上级",
+				"lots": 0,
+				"port": "豪华的家、开罗中心"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/pirate/26；Android 联网版 2.6.2 日英语言包：land 1（ｱﾘﾓﾆｶ大陸 / Armonica）→ city 25 → wharf_area 87 → search_course 119–122 → search_event 122–125 → enemy_group 374–377 → enemy 41,72,73,95；港口：city.txt ID 25 → wharf_area.txt ID 87、88、89 → wharf_block.txt ID 12、35；简中暂译",
+			"sourceVersion": "Android 联网版 2.6.2"
+		},
+		{
+			"id": "region-32",
+			"names": {
+				"zh-Hans": "夜安岛",
+				"zh-Hant": "夜安島",
+				"ja": "ｵﾔｽｰﾐ島",
+				"en": "Sleepy Island"
+			},
+			"otherNames": [
+				{
+					"name": "安睡岛",
+					"note": "原译名"
+				}
+			],
+			"category": "梅里提波王国",
+			"stats": {
+				"population": 10000,
+				"quests": 5,
+				"monsters": "皮皮孩、哈皮狮、火焱龙、水滴君改",
+				"hidden": "第5项：超上级",
+				"lots": 0,
+				"port": "软子的房间、灯台小屋"
+			},
+			"verified": false,
+			"source": "Android 联网版 2.6.2 日英语言包：land 2（ﾒﾘﾃｨﾎﾟｰ王国 / Meripito）→ city 26 → wharf_area 90 → search_course 123–127 → search_event 139–143 → enemy_group 378–382 → enemy 31,36,81,88；港口：city.txt ID 26 → wharf_area.txt ID 90、91、92 → wharf_block.txt ID 36、14；简中暂译",
+			"sourceVersion": "Android 联网版 2.6.2"
+		},
+		{
+			"id": "region-33",
+			"names": {
+				"zh-Hans": "糊涂岛",
+				"zh-Hant": "糊塗島",
+				"ja": "ｳｯｶｰﾘ島",
+				"en": "Forgetful Island"
+			},
+			"otherNames": [
+				{
+					"name": "迷糊岛",
+					"note": "原译名"
+				}
+			],
+			"category": "梅里提波王国",
+			"stats": {
+				"population": 10000,
+				"quests": 5,
+				"monsters": "煞鱼、梅塔可改、骨子剑士改",
+				"hidden": "第5项：猛烈",
+				"lots": 1,
+				"port": "宠物牧场、开罗中心"
+			},
+			"verified": false,
+			"source": "Android 联网版 2.6.2 日英语言包：land 2（ﾒﾘﾃｨﾎﾟｰ王国 / Meripito）→ city 27 → wharf_area 93 → search_course 128–132 → search_event 144–148 → enemy_group 383–387 → enemy 26,84,122；港口：city.txt ID 27 → wharf_area.txt ID 93、94、95、96 → wharf_block.txt ID 37、35、0；简中暂译",
+			"sourceVersion": "Android 联网版 2.6.2"
+		},
+		{
+			"id": "region-34",
+			"names": {
+				"zh-Hans": "微微岛",
+				"zh-Hant": "微微島",
+				"ja": "ﾎﾝﾉｰﾘ島",
+				"en": "Mellow Island"
+			},
+			"otherNames": [
+				{
+					"name": "微醺岛",
+					"note": "原译名"
+				}
+			],
+			"category": "梅里提波王国",
+			"stats": {
+				"population": 10000,
+				"quests": 5,
+				"monsters": "煞鱼、奇酷虾改、背背多改、比布汽笛改",
+				"hidden": "第5项：极上",
+				"lots": 1,
+				"port": "双六屋、俘虏交接处"
+			},
+			"verified": false,
+			"source": "Android 联网版 2.6.2 日英语言包：land 2（ﾒﾘﾃｨﾎﾟｰ王国 / Meripito）→ city 28 → wharf_area 97 → search_course 133–137 → search_event 149–153 → enemy_group 388–392 → enemy 26,92,115,123；港口：city.txt ID 28 → wharf_area.txt ID 97、98、99、100 → wharf_block.txt ID 33、34、0；简中暂译",
+			"sourceVersion": "Android 联网版 2.6.2"
+		},
+		{
+			"id": "region-35",
+			"names": {
+				"zh-Hans": "慰问岛",
+				"zh-Hant": "慰問島",
+				"ja": "ｵｯﾂｶﾚ島",
+				"en": "Tired Island"
+			},
+			"otherNames": [
+				{
+					"name": "辛苦岛",
+					"note": "原译名"
+				}
+			],
+			"category": "梅里提波王国",
+			"stats": {
+				"population": 10000,
+				"quests": 5,
+				"monsters": "梅塔可改、塔罗盘改、热情诺斯改",
+				"hidden": "第5项：极上",
+				"lots": 0,
+				"port": "灯台小屋"
+			},
+			"verified": false,
+			"source": "Android 联网版 2.6.2 日英语言包：land 2（ﾒﾘﾃｨﾎﾟｰ王国 / Meripito）→ city 29 → wharf_area 101 → search_course 138–142 → search_event 154–158 → enemy_group 393–397 → enemy 84,106,126；港口：city.txt ID 29 → wharf_area.txt ID 101、102 → wharf_block.txt ID 14；简中暂译",
+			"sourceVersion": "Android 联网版 2.6.2"
+		},
+		{
+			"id": "region-36",
+			"names": {
+				"zh-Hans": "明晰岛",
+				"zh-Hant": "明晰島",
+				"ja": "ﾏﾙﾜｶｰﾘ島",
+				"en": "Gotcha Island"
+			},
+			"otherNames": [
+				{
+					"name": "一目了然岛",
+					"note": "原译名"
+				}
+			],
+			"category": "南德伊大陆",
+			"stats": {
+				"population": 40000,
+				"quests": 5,
+				"monsters": "粉祐兔、马赫蝙蝠改、煞鱼改、花椰怪改、潜水兽改、黑露露改、顾家风暴改",
+				"hidden": "第5项：极上",
+				"lots": 0
+			},
+			"verified": false,
+			"source": "Android 联网版 2.6.2 日英语言包：land 3（ﾅﾝﾃﾞｰｲ大陸 / Treelania）→ city 30 → wharf_area 103 → search_course 143–147 → search_event 159–163 → enemy_group 398–402 → enemy 12,102,109,110,111,120,121；港口：city.txt ID 30 → wharf_area.txt ID 103；简中暂译",
+			"sourceVersion": "Android 联网版 2.6.2"
+		},
+		{
+			"id": "region-37",
+			"names": {
+				"zh-Hans": "吃货岛",
+				"zh-Hant": "吃貨島",
+				"ja": "ﾖｸﾀﾍﾞｰﾙ島",
+				"en": "Chomper Island"
+			},
+			"otherNames": [
+				{
+					"name": "大胃王岛",
+					"note": "原译名"
+				}
+			],
+			"category": "南德伊大陆",
+			"stats": {
+				"population": 40000,
+				"quests": 5,
+				"monsters": "乌贼鲁塔改、飘呼呼改、凉风飘飘改",
+				"hidden": "第5项：极上",
+				"lots": 0,
+				"port": "豪华的家"
+			},
+			"verified": false,
+			"source": "Android 联网版 2.6.2 日英语言包：land 3（ﾅﾝﾃﾞｰｲ大陸 / Treelania）→ city 31 → wharf_area 104 → search_course 148–152 → search_event 164–168 → enemy_group 403–407 → enemy 89,103,140；港口：city.txt ID 31 → wharf_area.txt ID 104、105、106 → wharf_block.txt ID 12；简中暂译",
+			"sourceVersion": "Android 联网版 2.6.2"
+		},
+		{
+			"id": "region-38",
+			"names": {
+				"zh-Hans": "深处岛",
+				"zh-Hant": "深處島",
+				"ja": "ｵｸﾏｯﾀ島",
+				"en": "Secluded Island"
+			},
+			"category": "南德伊大陆",
+			"stats": {
+				"population": 40000,
+				"quests": 5,
+				"monsters": "小海蛇改、哔哩兔改、岩魔人改",
+				"hidden": "第5项：梦幻",
+				"lots": 0,
+				"port": "风车小屋、饰品店"
+			},
+			"verified": false,
+			"source": "Android 联网版 2.6.2 日英语言包：land 3（ﾅﾝﾃﾞｰｲ大陸 / Treelania）→ city 32 → wharf_area 107 → search_course 153–157 → search_event 169–173 → enemy_group 408–412 → enemy 85,93,152；港口：city.txt ID 32 → wharf_area.txt ID 107、108、109、110 → wharf_block.txt ID 13、19；简中暂译",
+			"sourceVersion": "Android 联网版 2.6.2"
+		},
+		{
+			"id": "region-39",
+			"names": {
+				"zh-Hans": "开罗岛",
+				"zh-Hant": "開羅島",
+				"ja": "かいろ島",
+				"en": "Kairo Island"
+			},
+			"category": "开罗群岛",
+			"stats": {
+				"population": 100000,
+				"quests": 15,
+				"monsters": "骨子海贼改、炽热魔人改、棉花糖大王改、牛楠楠改、大佬君改、蛙蛙君改、怪鸟沙沙改、朵拉卜改、风拳龙改、歪罗王君君改、烤串大王改、欧巴太郎改、火焱龙改、大舌Z改",
+				"hidden": "第15项：开罗",
+				"lots": 2,
+				"port": "双六屋、开罗中心"
+			},
+			"verified": false,
+			"source": "Android 联网版 2.6.2 日英语言包：land 4（ｶｲﾛ諸島 / Kairo Islands）→ city 33 → wharf_area 111 → search_course 179–193 → search_event 174–188 → enemy_group 434–448 → enemy 125,153,154,155,156,157,158,159,160,161,162,163,164,165；港口：city.txt ID 33 → wharf_area.txt ID 111、112、113、114、115 → wharf_block.txt ID 0、33、35；简中暂译",
+			"sourceVersion": "Android 联网版 2.6.2"
+		},
+		{
+			"id": "region-40",
+			"names": {
+				"zh-Hans": "森林公园",
+				"zh-Hant": "森林公園",
+				"ja": "森林パーク",
+				"en": "Forest Park"
+			},
+			"category": "东南尽头群岛",
+			"stats": {
+				"population": 25000,
+				"quests": 3,
+				"monsters": "幽浮、骨子船长、磐石花改",
+				"hidden": "第3项：极上",
+				"lots": 0
+			},
+			"verified": false,
+			"source": "Android 联网版 2.6.2 日英语言包：land 5（東南ｴﾝﾄﾞ諸島 / Umadbro Islands）→ city 34 → wharf_area 116 → search_course 158–160 → search_event 190–192 → enemy_group 413–415 → enemy 50,63,150；港口：city.txt ID 34 → wharf_area.txt ID 116；简中暂译",
+			"sourceVersion": "Android 联网版 2.6.2"
+		},
+		{
+			"id": "region-41",
+			"names": {
+				"zh-Hans": "秘境小岛",
+				"zh-Hant": "秘境小島",
+				"ja": "秘境ｱｲﾗﾝﾄﾞ",
+				"en": "Unexplored Island"
+			},
+			"otherNames": [
+				{
+					"name": "秘境岛",
+					"note": "原译名"
+				}
+			],
+			"category": "东南尽头群岛",
+			"stats": {
+				"population": 25000,
+				"quests": 4,
+				"monsters": "小火山改、红龙小助改",
+				"hidden": "第2项：超上级；第4项：极上",
+				"lots": 3
+			},
+			"verified": false,
+			"source": "Android 联网版 2.6.2 日英语言包：land 5（東南ｴﾝﾄﾞ諸島 / Umadbro Islands）→ city 35 → wharf_area 117 → search_course 161–164 → search_event 193–196 → enemy_group 416–419 → enemy 100,148；港口：city.txt ID 35 → wharf_area.txt ID 117、118、119、120 → wharf_block.txt ID 0；简中暂译",
+			"sourceVersion": "Android 联网版 2.6.2"
+		},
+		{
+			"id": "region-42",
+			"names": {
+				"zh-Hans": "沉闷岛",
+				"zh-Hant": "沉悶島",
+				"ja": "おもたい島",
+				"en": "Heavy Island"
+			},
+			"otherNames": [
+				{
+					"name": "沉重岛",
+					"note": "原译名"
+				}
+			],
+			"category": "东南尽头群岛",
+			"stats": {
+				"population": 25000,
+				"quests": 2,
+				"monsters": "暴食鸟改、丸太君改",
+				"hidden": "第2项：梦幻",
+				"lots": 0,
+				"port": "俘虏交接处、风车小屋"
+			},
+			"verified": false,
+			"source": "Android 联网版 2.6.2 日英语言包：land 5（東南ｴﾝﾄﾞ諸島 / Umadbro Islands）→ city 36 → wharf_area 121 → search_course 165–166 → search_event 197–198 → enemy_group 420–421 → enemy 98,151；港口：city.txt ID 36 → wharf_area.txt ID 121、122、123 → wharf_block.txt ID 34、13；简中暂译",
+			"sourceVersion": "Android 联网版 2.6.2"
+		},
+		{
+			"id": "region-43",
+			"names": {
+				"zh-Hans": "鸟取岛",
+				"zh-Hant": "鳥取島",
+				"ja": "とっとり島",
+				"en": "Tottori Island"
+			},
+			"category": "大海贼地带",
+			"stats": {
+				"population": 70000,
+				"quests": 3,
+				"monsters": "加布龙头鱼改、哇尼鳄鱼改、铁炮鳗鱼改、蛙蛙君改",
+				"hidden": "第3项：梦幻",
+				"lots": 0,
+				"port": "双六屋、软子的房间"
+			},
+			"verified": false,
+			"source": "Android 联网版 2.6.2 日英语言包：land 6（大海賊地帯 / Pirate Seas）→ city 37 → wharf_area 124 → search_course 167–169 → search_event 199–201 → enemy_group 422–424 → enemy 87,127,129,157；港口：city.txt ID 37 → wharf_area.txt ID 124、125、126 → wharf_block.txt ID 33、36；简中暂译",
+			"sourceVersion": "Android 联网版 2.6.2"
+		},
+		{
+			"id": "region-44",
+			"names": {
+				"zh-Hans": "朦胧岛",
+				"zh-Hant": "朦朧島",
+				"ja": "ほのか島",
+				"en": "Faint Island"
+			},
+			"otherNames": [
+				{
+					"name": "微光岛",
+					"note": "原译名"
+				}
+			],
+			"category": "大海贼地带",
+			"stats": {
+				"population": 70000,
+				"quests": 3,
+				"monsters": "卡布林贝改、针左卫门改、炽热魔人改",
+				"hidden": "第3项：传说",
+				"lots": 2
+			},
+			"verified": false,
+			"source": "Android 联网版 2.6.2 日英语言包：land 6（大海賊地帯 / Pirate Seas）→ city 38 → wharf_area 127 → search_course 170–172 → search_event 202–204 → enemy_group 425–427 → enemy 90,91,153；港口：city.txt ID 38 → wharf_area.txt ID 127、128、129 → wharf_block.txt ID 0；简中暂译",
+			"sourceVersion": "Android 联网版 2.6.2"
+		},
+		{
+			"id": "region-45",
+			"names": {
+				"zh-Hans": "凹凸岛",
+				"zh-Hant": "凹凸島",
+				"ja": "ｺﾞﾂｺﾞﾂ島",
+				"en": "Craggy Island"
+			},
+			"otherNames": [
+				{
+					"name": "崎岖岛",
+					"note": "原译名"
+				}
+			],
+			"category": "大海贼地带",
+			"stats": {
+				"population": 70000,
+				"quests": 6,
+				"monsters": "淡黄水母改、乌贼鲁塔改、粉祐兔改、喵可草改、河童太郎改、棉花糖大王改、牛楠楠改、大佬君改",
+				"hidden": "第6项：究极",
+				"lots": 0
+			},
+			"verified": false,
+			"source": "Android 联网版 2.6.2 日英语言包：land 6（大海賊地帯 / Pirate Seas）→ city 39 → wharf_area 130 → search_course 173–178 → search_event 205–210 → enemy_group 428–433 → enemy 86,89,95,105,124,154,155,156；港口：city.txt ID 39 → wharf_area.txt ID 130；简中暂译",
+			"sourceVersion": "Android 联网版 2.6.2"
+		}
+	]
+}

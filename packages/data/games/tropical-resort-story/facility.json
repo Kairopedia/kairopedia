@@ -1,0 +1,2560 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "tropical-resort-story",
+	"type": "facility",
+	"label": "设施解锁与经营成本",
+	"highlights": [
+		"build",
+		"size"
+	],
+	"columns": {
+		"need": {
+			"label": "解锁条件"
+		},
+		"size": {
+			"label": "占地"
+		},
+		"build": {
+			"label": "建造费"
+		},
+		"monthly": {
+			"label": "每月维护费"
+		},
+		"fee": {
+			"label": "使用费（初始→9级）"
+		},
+		"stay": {
+			"label": "住宿费"
+		},
+		"appeal": {
+			"label": "魅力"
+		},
+		"pop": {
+			"label": "人气"
+		},
+		"groups": {
+			"label": "所属组合（* 仅给对方加成）"
+		},
+		"consultation": {
+			"label": "洽谈前置与目标"
+		},
+		"stampGoal": {
+			"label": "印章解锁目标"
+		}
+	},
+	"items": [
+		{
+			"id": "facility-f16",
+			"names": {
+				"zh-Hans": "桥",
+				"zh-Hant": "橋樑",
+				"ja": "橋",
+				"en": "Bridge"
+			},
+			"category": "环境",
+			"stats": {
+				"need": "已购买无人岛；商店：桥",
+				"build": 10000,
+				"size": "2×2"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 3 行（编号 16）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 events.txt 第 51 行（编号 25）、kounyuu.txt 第 9 行（编号 7）、kounyuu.txt 第 10 行（编号 8）、kounyuu.txt 第 11 行（编号 9）、kounyuu.txt 第 12 行（编号 10）、kounyuu.txt 第 13 行（编号 11）"
+		},
+		{
+			"id": "facility-f17",
+			"names": {
+				"zh-Hans": "栈桥",
+				"zh-Hant": "棧橋",
+				"ja": "桟橋",
+				"en": "Pier"
+			},
+			"category": "环境",
+			"stats": {
+				"need": "已购买无人岛",
+				"build": 5000,
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 4 行（编号 17）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 events.txt 第 118 行（编号 105）"
+		},
+		{
+			"id": "facility-f20",
+			"names": {
+				"zh-Hans": "道路",
+				"zh-Hant": "道路",
+				"ja": "道路",
+				"en": "Road"
+			},
+			"category": "环境",
+			"stats": {
+				"need": "初始即有",
+				"build": 5000,
+				"size": "2×2"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 5 行（编号 20）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-f1",
+			"names": {
+				"zh-Hans": "步行道",
+				"zh-Hant": "步道",
+				"ja": "歩道",
+				"en": "Walkway"
+			},
+			"category": "环境",
+			"stats": {
+				"need": "初始即有",
+				"build": 2000,
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 6 行（编号 1）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-f22",
+			"names": {
+				"zh-Hans": "沙滩",
+				"zh-Hant": "沙灘",
+				"ja": "砂浜",
+				"en": "Sandy Beach"
+			},
+			"category": "环境",
+			"stats": {
+				"need": "初始即有",
+				"build": 2500,
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 9 行（编号 22）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-f2",
+			"names": {
+				"zh-Hans": "草地",
+				"zh-Hant": "草地",
+				"ja": "芝生",
+				"en": "Lawn"
+			},
+			"category": "环境",
+			"stats": {
+				"build": 0,
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 12 行（编号 2）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-f18",
+			"names": {
+				"zh-Hans": "草丛",
+				"zh-Hant": "草叢"
+			},
+			"category": "环境",
+			"stats": {
+				"build": 0,
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 13 行（编号 18）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-f19",
+			"names": {
+				"zh-Hans": "港口",
+				"zh-Hant": "港口",
+				"ja": "港",
+				"en": "Port"
+			},
+			"category": "环境",
+			"stats": {
+				"need": "初始即有",
+				"build": 35000,
+				"size": "3×3"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 14 行（编号 19）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-f37",
+			"names": {
+				"zh-Hans": "机场",
+				"zh-Hant": "機場",
+				"ja": "空港",
+				"en": "Airport"
+			},
+			"category": "环境",
+			"stats": {
+				"need": "洽谈：引入机场",
+				"build": 100000,
+				"size": "3×3",
+				"consultation": "引入机场：已完成「购买无人岛（编号 3）」；费用 25 研究点数；目标 800"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 15 行（编号 37）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 soudan.txt 第 13 行（编号 15）、kounyuu.txt 第 5 行（编号 3）"
+		},
+		{
+			"id": "facility-f78",
+			"names": {
+				"zh-Hans": "工作人员居所",
+				"zh-Hant": "員工住宅"
+			},
+			"category": "环境",
+			"stats": {
+				"need": "初始即有；商店：购买工作人员居所",
+				"build": 5000,
+				"size": "2×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 16 行（编号 78）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 kounyuu.txt 第 14 行（编号 12）、kounyuu.txt 第 15 行（编号 13）、kounyuu.txt 第 16 行（编号 14）、kounyuu.txt 第 17 行（编号 15）、kounyuu.txt 第 18 行（编号 16）、kounyuu.txt 第 19 行（编号 17）、kounyuu.txt 第 20 行（编号 18）"
+		},
+		{
+			"id": "facility-f42",
+			"names": {
+				"zh-Hans": "泳装商店",
+				"zh-Hant": "泳裝店"
+			},
+			"category": "商店·休闲",
+			"stats": {
+				"need": "洽谈：开设泳装商店",
+				"build": 32000,
+				"monthly": 640,
+				"appeal": "10 → 27 (Lv9)",
+				"pop": "年轻人 100 名流 50",
+				"groups": "树木加成, 花加成, 水果加成, 大海加成, 烟花加成, 试衣景点, 海洋运动景点, 时尚景点",
+				"size": "2×1",
+				"consultation": "开设泳装商店：初始即有；费用 3 研究点数；目标 50"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 17 行（编号 42）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 combination.txt 第 2 行（编号 0）、combination.txt 第 3 行（编号 1）、combination.txt 第 4 行（编号 2）、combination.txt 第 5 行（编号 48）、combination.txt 第 6 行（编号 49）、combination.txt 第 15 行（编号 11）、combination.txt 第 17 行（编号 13）、combination.txt 第 22 行（编号 18）、soudan.txt 第 2 行（编号 0）"
+		},
+		{
+			"id": "facility-f41",
+			"names": {
+				"zh-Hans": "游泳圈商店",
+				"zh-Hant": "泳圈店"
+			},
+			"category": "商店·休闲",
+			"stats": {
+				"need": "家人满意等级2以上",
+				"build": 38400,
+				"monthly": 1000,
+				"appeal": "11 → 28 (Lv9)",
+				"pop": "家人 100 外国人 50",
+				"groups": "树木加成, 花加成, 水果加成, 大海加成, 烟花加成, 漂浮景点",
+				"size": "2×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 18 行（编号 41）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 combination.txt 第 2 行（编号 0）、combination.txt 第 3 行（编号 1）、combination.txt 第 4 行（编号 2）、combination.txt 第 5 行（编号 48）、combination.txt 第 6 行（编号 49）、combination.txt 第 30 行（编号 26）、events.txt 第 352 行（编号 411）"
+		},
+		{
+			"id": "facility-f44",
+			"names": {
+				"zh-Hans": "冲浪板商店",
+				"zh-Hant": "衝浪板店",
+				"ja": "サーフボードショップ",
+				"en": "Surfboard Store"
+			},
+			"category": "商店·休闲",
+			"stats": {
+				"need": "外国人满意等级2以上",
+				"build": 44800,
+				"monthly": 1300,
+				"appeal": "13 → 30 (Lv9)",
+				"pop": "年轻人 100 外国人 75",
+				"groups": "树木加成, 花加成, 水果加成, 大海加成, 烟花加成, 海洋运动景点",
+				"size": "2×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 19 行（编号 44）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 combination.txt 第 2 行（编号 0）、combination.txt 第 3 行（编号 1）、combination.txt 第 4 行（编号 2）、combination.txt 第 5 行（编号 48）、combination.txt 第 6 行（编号 49）、combination.txt 第 17 行（编号 13）、events.txt 第 374 行（编号 433）"
+		},
+		{
+			"id": "facility-f120",
+			"names": {
+				"zh-Hans": "小摊",
+				"zh-Hant": "攤販",
+				"ja": "屋台",
+				"en": "Food Stall"
+			},
+			"category": "商店·美食",
+			"stats": {
+				"need": "初始即有",
+				"build": 18000,
+				"monthly": 450,
+				"appeal": "5 → 20 (Lv9)",
+				"pop": "家人 50 名流 100",
+				"groups": "树木加成, 花加成, 水果加成, 大海加成, 烟花加成, 饮食景点, 果味景点",
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 20 行（编号 120）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 combination.txt 第 2 行（编号 0）、combination.txt 第 3 行（编号 1）、combination.txt 第 4 行（编号 2）、combination.txt 第 5 行（编号 48）、combination.txt 第 6 行（编号 49）、combination.txt 第 8 行（编号 4）、combination.txt 第 13 行（编号 9）"
+		},
+		{
+			"id": "facility-f119",
+			"names": {
+				"zh-Hans": "土特产店",
+				"zh-Hant": "伴手禮店"
+			},
+			"category": "商店·观光",
+			"stats": {
+				"need": "剧情事件",
+				"build": 21600,
+				"monthly": 500,
+				"appeal": "5 → 20 (Lv9)",
+				"pop": "年轻人 75 外国人 75",
+				"groups": "树木加成, 花加成, 水果加成, 大海加成, 烟花加成, 道路车站景点, 购物景点",
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 21 行（编号 119）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 combination.txt 第 2 行（编号 0）、combination.txt 第 3 行（编号 1）、combination.txt 第 4 行（编号 2）、combination.txt 第 5 行（编号 48）、combination.txt 第 6 行（编号 49）、combination.txt 第 21 行（编号 17）、combination.txt 第 34 行（编号 30）、events.txt 第 71 行（编号 57）"
+		},
+		{
+			"id": "facility-f88",
+			"names": {
+				"zh-Hans": "果汁站",
+				"zh-Hant": "果汁吧",
+				"ja": "ジューススタンド",
+				"en": "Juice Stand"
+			},
+			"category": "商店·美食",
+			"stats": {
+				"need": "商店：果汁站",
+				"build": 25200,
+				"monthly": 600,
+				"appeal": "6 → 21 (Lv9)",
+				"pop": "名流 100 外国人 50",
+				"groups": "树木加成, 花加成, 水果加成, 大海加成, 烟花加成, 饮食景点, 果味景点, 零食景点",
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 22 行（编号 88）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 combination.txt 第 2 行（编号 0）、combination.txt 第 3 行（编号 1）、combination.txt 第 4 行（编号 2）、combination.txt 第 5 行（编号 48）、combination.txt 第 6 行（编号 49）、combination.txt 第 8 行（编号 4）、combination.txt 第 13 行（编号 9）、combination.txt 第 47 行（编号 43）、kounyuu.txt 第 29 行（编号 27）"
+		},
+		{
+			"id": "facility-f114",
+			"names": {
+				"zh-Hans": "茶馆",
+				"zh-Hant": "咖啡店",
+				"ja": "喫茶店",
+				"en": "Cafe"
+			},
+			"category": "商店·美食",
+			"stats": {
+				"need": "洽谈：开设茶馆",
+				"build": 28800,
+				"monthly": 700,
+				"appeal": "6 → 23 (Lv9)",
+				"pop": "年轻人 50 名流 100",
+				"groups": "树木加成, 花加成, 水果加成, 大海加成, 烟花加成, 美食景点, 小憩景点",
+				"size": "2×1",
+				"consultation": "开设茶馆：初始即有；费用 4 研究点数；目标 120"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 23 行（编号 114）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 combination.txt 第 2 行（编号 0）、combination.txt 第 3 行（编号 1）、combination.txt 第 4 行（编号 2）、combination.txt 第 5 行（编号 48）、combination.txt 第 6 行（编号 49）、combination.txt 第 12 行（编号 8）、combination.txt 第 32 行（编号 28）、soudan.txt 第 4 行（编号 2）"
+		},
+		{
+			"id": "facility-f118",
+			"names": {
+				"zh-Hans": "冰淇凌车",
+				"zh-Hant": "冰淇淋車"
+			},
+			"category": "商店·美食",
+			"stats": {
+				"need": "魅力印章册2 #3；商店：冰淇凌车",
+				"build": 32400,
+				"monthly": 800,
+				"appeal": "7 → 22 (Lv9)",
+				"pop": "家人 100 名流 50",
+				"groups": "树木加成, 花加成, 水果加成, 大海加成, 烟花加成, 饮食景点, 果味景点, 清凉景点",
+				"size": "1×1",
+				"stampGoal": "美食魅力≥150"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 24 行（编号 118）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 combination.txt 第 2 行（编号 0）、combination.txt 第 3 行（编号 1）、combination.txt 第 4 行（编号 2）、combination.txt 第 5 行（编号 48）、combination.txt 第 6 行（编号 49）、combination.txt 第 8 行（编号 4）、combination.txt 第 13 行（编号 9）、combination.txt 第 20 行（编号 16）、events.txt 第 407 行（编号 522）、kounyuu.txt 第 66 行（编号 64）、stamp.txt 第 11 行（编号 9）"
+		},
+		{
+			"id": "facility-f62",
+			"names": {
+				"zh-Hans": "水果店",
+				"zh-Hant": "水果店",
+				"ja": "果物屋",
+				"en": "Fruit Stall"
+			},
+			"category": "商店·美食",
+			"stats": {
+				"need": "洽谈：开设水果店",
+				"build": 36000,
+				"monthly": 900,
+				"appeal": "7 → 22 (Lv9)",
+				"pop": "家人 75 名流 75",
+				"groups": "树木加成, 花加成, 水果加成, 大海加成, 烟花加成, 购物景点, 采摘水果景点",
+				"size": "1×1",
+				"consultation": "开设水果店：洽谈「开设茶馆」已解决；费用 8 研究点数；目标 220"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 25 行（编号 62）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 combination.txt 第 2 行（编号 0）、combination.txt 第 3 行（编号 1）、combination.txt 第 4 行（编号 2）、combination.txt 第 5 行（编号 48）、combination.txt 第 6 行（编号 49）、combination.txt 第 34 行（编号 30）、combination.txt 第 35 行（编号 31）、soudan.txt 第 6 行（编号 4）、soudan.txt 第 4 行（编号 2）"
+		},
+		{
+			"id": "facility-f59",
+			"names": {
+				"zh-Hans": "鱼店",
+				"zh-Hant": "魚店",
+				"ja": "魚屋",
+				"en": "Fishmonger"
+			},
+			"category": "商店·美食",
+			"stats": {
+				"need": "洽谈：开设鱼店",
+				"build": 49500,
+				"monthly": 1000,
+				"appeal": "8 → 23 (Lv9)",
+				"pop": "家人 100 外国人 50",
+				"groups": "树木加成, 花加成, 水果加成, 大海加成, 烟花加成, 海鲜景点, 购物景点",
+				"size": "1×1",
+				"consultation": "开设鱼店：年 ≥ 2 且 月 ≥ 4；费用 7 鱼奖章；目标 350"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 26 行（编号 59）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 combination.txt 第 2 行（编号 0）、combination.txt 第 3 行（编号 1）、combination.txt 第 4 行（编号 2）、combination.txt 第 5 行（编号 48）、combination.txt 第 6 行（编号 49）、combination.txt 第 28 行（编号 24）、combination.txt 第 34 行（编号 30）、soudan.txt 第 9 行（编号 7）"
+		},
+		{
+			"id": "facility-f61",
+			"names": {
+				"zh-Hans": "服装店",
+				"zh-Hant": "服飾店",
+				"ja": "洋服屋",
+				"en": "Apparel Shop"
+			},
+			"category": "商店·观光",
+			"stats": {
+				"need": "商店：服装店",
+				"build": 64800,
+				"monthly": 1100,
+				"appeal": "8 → 25 (Lv9)",
+				"pop": "年轻人 100 名流 50",
+				"groups": "树木加成, 花加成, 水果加成, 大海加成, 烟花加成, 时尚景点, 购物景点",
+				"size": "2×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 27 行（编号 61）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 combination.txt 第 2 行（编号 0）、combination.txt 第 3 行（编号 1）、combination.txt 第 4 行（编号 2）、combination.txt 第 5 行（编号 48）、combination.txt 第 6 行（编号 49）、combination.txt 第 22 行（编号 18）、combination.txt 第 34 行（编号 30）、kounyuu.txt 第 34 行（编号 32）"
+		},
+		{
+			"id": "facility-f63",
+			"names": {
+				"zh-Hans": "花店",
+				"zh-Hant": "花店",
+				"ja": "花屋",
+				"en": "Florist"
+			},
+			"category": "商店·观光",
+			"stats": {
+				"need": "洽谈：开设花店",
+				"build": 81900,
+				"monthly": 1200,
+				"appeal": "9 → 24 (Lv9)",
+				"pop": "家人 50 名流 100",
+				"groups": "树木加成, 花加成, 水果加成, 大海加成, 烟花加成, 鲜花景点, 购物景点",
+				"size": "1×1",
+				"consultation": "开设花店：年 ≥ 3 且 月 ≥ 4；费用 20 研究点数；目标 600"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 28 行（编号 63）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 combination.txt 第 2 行（编号 0）、combination.txt 第 3 行（编号 1）、combination.txt 第 4 行（编号 2）、combination.txt 第 5 行（编号 48）、combination.txt 第 6 行（编号 49）、combination.txt 第 33 行（编号 29）、combination.txt 第 34 行（编号 30）、soudan.txt 第 12 行（编号 10）"
+		},
+		{
+			"id": "facility-f60",
+			"names": {
+				"zh-Hans": "寿司店",
+				"zh-Hant": "壽司店",
+				"ja": "寿司屋",
+				"en": "Sushi Restaurant"
+			},
+			"category": "商店·美食",
+			"stats": {
+				"need": "名流满意等级2以上",
+				"build": 54000,
+				"monthly": 900,
+				"appeal": "10 → 27 (Lv9)",
+				"pop": "名流 150",
+				"groups": "树木加成, 花加成, 水果加成, 大海加成, 烟花加成, 美食景点, 海鲜景点",
+				"size": "2×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 29 行（编号 60）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 combination.txt 第 2 行（编号 0）、combination.txt 第 3 行（编号 1）、combination.txt 第 4 行（编号 2）、combination.txt 第 5 行（编号 48）、combination.txt 第 6 行（编号 49）、combination.txt 第 12 行（编号 8）、combination.txt 第 28 行（编号 24）、events.txt 第 363 行（编号 422）"
+		},
+		{
+			"id": "facility-f38",
+			"names": {
+				"zh-Hans": "便利店",
+				"zh-Hant": "超商"
+			},
+			"category": "商店·美食",
+			"stats": {
+				"need": "洽谈：开设便利店",
+				"build": 88200,
+				"monthly": 1300,
+				"appeal": "11 → 28 (Lv9)",
+				"pop": "年轻人 75 家人 75",
+				"groups": "树木加成, 花加成, 水果加成, 大海加成, 烟花加成, 实用景点, 购物景点",
+				"size": "2×1",
+				"consultation": "开设便利店：年 ≥ 5 且 月 ≥ 4；费用 35 研究点数；目标 800"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 30 行（编号 38）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 combination.txt 第 2 行（编号 0）、combination.txt 第 3 行（编号 1）、combination.txt 第 4 行（编号 2）、combination.txt 第 5 行（编号 48）、combination.txt 第 6 行（编号 49）、combination.txt 第 19 行（编号 15）、combination.txt 第 34 行（编号 30）、soudan.txt 第 16 行（编号 13）"
+		},
+		{
+			"id": "facility-f87",
+			"names": {
+				"zh-Hans": "汉堡店",
+				"zh-Hant": "漢堡店"
+			},
+			"category": "商店·美食",
+			"stats": {
+				"need": "美食印章册1 #3",
+				"build": 115200,
+				"monthly": 1400,
+				"appeal": "13 → 28 (Lv9)",
+				"pop": "年轻人 50 外国人 100",
+				"groups": "树木加成, 花加成, 水果加成, 大海加成, 烟花加成, 美食景点, 饱腹景点",
+				"size": "1×1",
+				"stampGoal": "名流旅店人气≥70"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 31 行（编号 87）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 combination.txt 第 2 行（编号 0）、combination.txt 第 3 行（编号 1）、combination.txt 第 4 行（编号 2）、combination.txt 第 5 行（编号 48）、combination.txt 第 6 行（编号 49）、combination.txt 第 12 行（编号 8）、combination.txt 第 46 行（编号 42）、events.txt 第 435 行（编号 554）、stamp.txt 第 14 行（编号 12）"
+		},
+		{
+			"id": "facility-f90",
+			"names": {
+				"zh-Hans": "披萨店",
+				"zh-Hant": "披薩店"
+			},
+			"category": "商店·美食",
+			"stats": {
+				"need": "洽谈：开设披萨店",
+				"build": 162000,
+				"monthly": 1800,
+				"appeal": "14 → 29 (Lv9)",
+				"pop": "家人 50 外国人 100",
+				"groups": "树木加成, 花加成, 水果加成, 大海加成, 烟花加成, 美食景点, 果味景点, 饱腹景点",
+				"size": "1×1",
+				"consultation": "开设披萨店：年 ≥ 5 且 月 ≥ 10；费用 45 研究点数；目标 850"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 32 行（编号 90）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 combination.txt 第 2 行（编号 0）、combination.txt 第 3 行（编号 1）、combination.txt 第 4 行（编号 2）、combination.txt 第 5 行（编号 48）、combination.txt 第 6 行（编号 49）、combination.txt 第 12 行（编号 8）、combination.txt 第 13 行（编号 9）、combination.txt 第 46 行（编号 42）、soudan.txt 第 17 行（编号 21）"
+		},
+		{
+			"id": "facility-f89",
+			"names": {
+				"zh-Hans": "薄煎饼店",
+				"zh-Hant": "鬆餅店"
+			},
+			"otherNames": [
+				{
+					"name": "薄煎饼店店长",
+					"note": "原译名"
+				}
+			],
+			"category": "商店·美食",
+			"stats": {
+				"need": "洽谈：开设薄煎饼店",
+				"build": 198000,
+				"monthly": 2000,
+				"appeal": "15 → 30 (Lv9)",
+				"pop": "年轻人 50 名流 100",
+				"groups": "树木加成, 花加成, 水果加成, 大海加成, 烟花加成, 美食景点, 零食景点",
+				"size": "1×1",
+				"consultation": "开设薄煎饼店：年 ≥ 9 且 月 ≥ 4；费用 55 研究点数；目标 1200"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 33 行（编号 89）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 combination.txt 第 2 行（编号 0）、combination.txt 第 3 行（编号 1）、combination.txt 第 4 行（编号 2）、combination.txt 第 5 行（编号 48）、combination.txt 第 6 行（编号 49）、combination.txt 第 12 行（编号 8）、combination.txt 第 47 行（编号 43）、soudan.txt 第 23 行（编号 14）"
+		},
+		{
+			"id": "facility-f36",
+			"names": {
+				"zh-Hans": "餐厅",
+				"zh-Hant": "餐廳"
+			},
+			"category": "商店·美食",
+			"stats": {
+				"need": "洽谈：开设餐厅",
+				"build": 227700,
+				"monthly": 2100,
+				"appeal": "17 → 34 (Lv9)",
+				"pop": "年轻人 50 家人 100",
+				"groups": "树木加成, 花加成, 水果加成, 大海加成, 烟花加成, 美食景点",
+				"size": "2×1",
+				"consultation": "开设餐厅：年 ≥ 6 且 月 ≥ 10；费用 35 鱼奖章；目标 1000"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 34 行（编号 36）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 combination.txt 第 2 行（编号 0）、combination.txt 第 3 行（编号 1）、combination.txt 第 4 行（编号 2）、combination.txt 第 5 行（编号 48）、combination.txt 第 6 行（编号 49）、combination.txt 第 12 行（编号 8）、soudan.txt 第 19 行（编号 18）"
+		},
+		{
+			"id": "facility-f47",
+			"names": {
+				"zh-Hans": "烧烤场",
+				"zh-Hant": "烤肉區"
+			},
+			"category": "商店·美食",
+			"stats": {
+				"need": "商店：烧烤场",
+				"build": 259200,
+				"monthly": 2200,
+				"appeal": "19 → 36 (Lv9)",
+				"pop": "年轻人 75 家人 75",
+				"groups": "树木加成, 花加成, 水果加成, 大海加成, 烟花加成, 饮食景点, 野营景点",
+				"size": "2×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 35 行（编号 47）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 combination.txt 第 2 行（编号 0）、combination.txt 第 3 行（编号 1）、combination.txt 第 4 行（编号 2）、combination.txt 第 5 行（编号 48）、combination.txt 第 6 行（编号 49）、combination.txt 第 8 行（编号 4）、combination.txt 第 10 行（编号 6）、kounyuu.txt 第 80 行（编号 78）"
+		},
+		{
+			"id": "facility-f64",
+			"names": {
+				"zh-Hans": "甜品店",
+				"zh-Hant": "甜點店"
+			},
+			"category": "商店·美食",
+			"stats": {
+				"need": "商店：甜品店",
+				"build": 450000,
+				"monthly": 2300,
+				"appeal": "21 → 38 (Lv9)",
+				"pop": "家人 50 名流 100",
+				"groups": "树木加成, 花加成, 水果加成, 大海加成, 烟花加成, 美食景点, 果味景点, 小憩景点",
+				"size": "2×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 36 行（编号 64）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 combination.txt 第 2 行（编号 0）、combination.txt 第 3 行（编号 1）、combination.txt 第 4 行（编号 2）、combination.txt 第 5 行（编号 48）、combination.txt 第 6 行（编号 49）、combination.txt 第 12 行（编号 8）、combination.txt 第 13 行（编号 9）、combination.txt 第 32 行（编号 28）、kounyuu.txt 第 81 行（编号 79）"
+		},
+		{
+			"id": "facility-f85",
+			"names": {
+				"zh-Hans": "水上餐厅",
+				"zh-Hant": "水上餐廳"
+			},
+			"stats": {
+				"build": 540000,
+				"monthly": 2700,
+				"appeal": "23",
+				"pop": "名流 150",
+				"size": "2×2"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 37 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-f52",
+			"names": {
+				"zh-Hans": "别墅",
+				"zh-Hant": "木屋"
+			},
+			"category": "旅店",
+			"stats": {
+				"need": "初始即有；商店：别墅",
+				"build": 20000,
+				"monthly": 800,
+				"stay": "1,000",
+				"size": "2×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 38 行（编号 52）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 kounyuu.txt 第 26 行（编号 24）"
+		},
+		{
+			"id": "facility-f40",
+			"names": {
+				"zh-Hans": "酒店",
+				"zh-Hant": "飯店"
+			},
+			"category": "旅店",
+			"stats": {
+				"need": "倍受期待的新人手册 #4；商店：酒店",
+				"build": 60000,
+				"monthly": 2400,
+				"stay": "1,500",
+				"size": "2×2",
+				"stampGoal": "建造别墅×5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 39 行（编号 40）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 events.txt 第 404 行（编号 519）、kounyuu.txt 第 35 行（编号 33）、stamp.txt 第 4 行（编号 2）"
+		},
+		{
+			"id": "facility-f39",
+			"names": {
+				"zh-Hans": "旅馆",
+				"zh-Hant": "旅館",
+				"ja": "旅館",
+				"en": "Inn"
+			},
+			"category": "旅店",
+			"stats": {
+				"need": "老手印章册 #4；商店：旅馆",
+				"build": 200000,
+				"monthly": 4000,
+				"stay": "2,000",
+				"size": "2×1",
+				"stampGoal": "建造酒店×5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 40 行（编号 39）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 events.txt 第 412 行（编号 531）、kounyuu.txt 第 37 行（编号 35）、stamp.txt 第 5 行（编号 3）"
+		},
+		{
+			"id": "facility-f56",
+			"names": {
+				"zh-Hans": "水上别墅",
+				"zh-Hant": "水上木屋",
+				"ja": "水上コテージ",
+				"en": "Floating Cottage"
+			},
+			"category": "旅店",
+			"stats": {
+				"need": "度假大师手册 #4；商店：水上别墅",
+				"build": 500000,
+				"monthly": 4800,
+				"stay": "2,500",
+				"size": "2×1",
+				"stampGoal": "发现30种以上生物"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 41 行（编号 56）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 events.txt 第 420 行（编号 539）、kounyuu.txt 第 36 行（编号 34）、stamp.txt 第 7 行（编号 5）"
+		},
+		{
+			"id": "facility-f28",
+			"names": {
+				"zh-Hans": "休闲酒店",
+				"zh-Hant": "休閒飯店",
+				"ja": "レジャーホテル",
+				"en": "Grand Hotel"
+			},
+			"category": "旅店",
+			"stats": {
+				"need": "度假传奇手册 #4；商店：休闲酒店",
+				"build": 1500000,
+				"monthly": 8000,
+				"stay": "3,000",
+				"size": "3×2",
+				"stampGoal": "发现46种以上生物"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 42 行（编号 28）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 events.txt 第 424 行（编号 543）、kounyuu.txt 第 38 行（编号 36）、stamp.txt 第 8 行（编号 6）"
+		},
+		{
+			"id": "facility-f29",
+			"names": {
+				"zh-Hans": "扶桑",
+				"zh-Hant": "木槿"
+			},
+			"category": "植物·观光",
+			"stats": {
+				"need": "初始即有",
+				"build": 20000,
+				"appeal": "4",
+				"pop": "年轻人 25 家人 25 名流 25 外国人 25",
+				"groups": "花加成*, 观测景点*, 南国景点*, 鲜花景点*",
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 43 行（编号 29）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 combination.txt 第 3 行（编号 1）、combination.txt 第 11 行（编号 7）、combination.txt 第 25 行（编号 21）、combination.txt 第 33 行（编号 29）"
+		},
+		{
+			"id": "facility-f133",
+			"names": {
+				"zh-Hans": "扶桑（黄）",
+				"zh-Hant": "木槿（黃）"
+			},
+			"category": "植物·观光",
+			"stats": {
+				"need": "初始即有",
+				"build": 20000,
+				"appeal": "4",
+				"pop": "年轻人 25 家人 25 名流 25 外国人 25",
+				"groups": "花加成*, 观测景点*, 南国景点*, 鲜花景点*",
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 44 行（编号 133）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 combination.txt 第 3 行（编号 1）、combination.txt 第 11 行（编号 7）、combination.txt 第 25 行（编号 21）、combination.txt 第 33 行（编号 29）"
+		},
+		{
+			"id": "facility-f134",
+			"names": {
+				"zh-Hans": "扶桑（白）",
+				"zh-Hant": "木槿（白）"
+			},
+			"category": "植物·观光",
+			"stats": {
+				"need": "初始即有",
+				"build": 20000,
+				"appeal": "4",
+				"pop": "年轻人 25 家人 25 名流 25 外国人 25",
+				"groups": "花加成*, 观测景点*, 南国景点*, 鲜花景点*",
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 45 行（编号 134）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 combination.txt 第 3 行（编号 1）、combination.txt 第 11 行（编号 7）、combination.txt 第 25 行（编号 21）、combination.txt 第 33 行（编号 29）"
+		},
+		{
+			"id": "facility-f112",
+			"names": {
+				"zh-Hans": "向日葵",
+				"zh-Hant": "向日葵"
+			},
+			"category": "植物·观光",
+			"stats": {
+				"need": "度假村等级 E",
+				"build": 16000,
+				"appeal": "3",
+				"pop": "年轻人 25 家人 25 名流 25 外国人 25",
+				"groups": "花加成*, 观测景点*, 鲜花景点*",
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 46 行（编号 112）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 combination.txt 第 3 行（编号 1）、combination.txt 第 11 行（编号 7）、combination.txt 第 33 行（编号 29）、events.txt 第 100 行（编号 122）"
+		},
+		{
+			"id": "facility-f65",
+			"names": {
+				"zh-Hans": "鸡蛋花",
+				"zh-Hant": "緬梔花"
+			},
+			"category": "植物·观光",
+			"stats": {
+				"need": "商店：鸡蛋花",
+				"build": 48000,
+				"appeal": "6",
+				"pop": "年轻人 25 家人 25 名流 25 外国人 25",
+				"groups": "花加成*, 观测景点*, 鲜花景点*",
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 47 行（编号 65）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 combination.txt 第 3 行（编号 1）、combination.txt 第 11 行（编号 7）、combination.txt 第 33 行（编号 29）、kounyuu.txt 第 40 行（编号 38）"
+		},
+		{
+			"id": "facility-f136",
+			"names": {
+				"zh-Hans": "仙人掌",
+				"zh-Hant": "仙人掌"
+			},
+			"category": "植物·观光",
+			"stats": {
+				"need": "浅滩",
+				"build": 52000,
+				"appeal": "6",
+				"pop": "年轻人 25 家人 25 名流 25 外国人 25",
+				"groups": "花加成*, 观测景点*, 鲜花景点*",
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 48 行（编号 136）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 combination.txt 第 3 行（编号 1）、combination.txt 第 11 行（编号 7）、combination.txt 第 33 行（编号 29）、tsuri.txt 第 3 行（编号 1）"
+		},
+		{
+			"id": "facility-f135",
+			"names": {
+				"zh-Hans": "蓝玫瑰",
+				"zh-Hant": "藍玫瑰"
+			},
+			"category": "植物·观光",
+			"stats": {
+				"need": "商店：蓝玫瑰",
+				"build": 60000,
+				"appeal": "7",
+				"pop": "年轻人 25 家人 25 名流 25 外国人 25",
+				"groups": "花加成*, 观测景点*, 鲜花景点*",
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 49 行（编号 135）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 combination.txt 第 3 行（编号 1）、combination.txt 第 11 行（编号 7）、combination.txt 第 33 行（编号 29）、kounyuu.txt 第 43 行（编号 41）"
+		},
+		{
+			"id": "facility-f127",
+			"names": {
+				"zh-Hans": "月桃",
+				"zh-Hant": "月桃",
+				"ja": "月桃",
+				"en": "Shell Gingers"
+			},
+			"category": "植物·观光",
+			"stats": {
+				"need": "度假村等级 C",
+				"build": 64000,
+				"appeal": "7",
+				"pop": "年轻人 25 家人 25 名流 25 外国人 25",
+				"groups": "花加成*, 观测景点*, 鲜花景点*",
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 50 行（编号 127）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 combination.txt 第 3 行（编号 1）、combination.txt 第 11 行（编号 7）、combination.txt 第 33 行（编号 29）、events.txt 第 102 行（编号 124）"
+		},
+		{
+			"id": "facility-f128",
+			"names": {
+				"zh-Hans": "马缨丹",
+				"zh-Hant": "馬纓丹"
+			},
+			"category": "植物·观光",
+			"stats": {
+				"need": "度假村等级 B",
+				"build": 72000,
+				"appeal": "7",
+				"pop": "年轻人 25 家人 25 名流 25 外国人 25",
+				"groups": "花加成*, 观测景点*, 鲜花景点*",
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 51 行（编号 128）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 combination.txt 第 3 行（编号 1）、combination.txt 第 11 行（编号 7）、combination.txt 第 33 行（编号 29）、events.txt 第 103 行（编号 125）"
+		},
+		{
+			"id": "facility-f129",
+			"names": {
+				"zh-Hans": "九重葛",
+				"zh-Hant": "九重葛"
+			},
+			"category": "植物·观光",
+			"stats": {
+				"need": "观光印章册5 #3",
+				"build": 100000,
+				"appeal": "9",
+				"pop": "年轻人 25 家人 25 名流 25 外国人 25",
+				"groups": "花加成*, 观测景点*, 鲜花景点*",
+				"size": "1×1",
+				"stampGoal": "外国人旅店人气≥250"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 52 行（编号 129）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 combination.txt 第 3 行（编号 1）、combination.txt 第 11 行（编号 7）、combination.txt 第 33 行（编号 29）、events.txt 第 503 行（编号 590）、stamp.txt 第 31 行（编号 21）"
+		},
+		{
+			"id": "facility-f130",
+			"names": {
+				"zh-Hans": "红蝴蝶",
+				"zh-Hant": "紅蝴蝶"
+			},
+			"category": "植物·观光",
+			"stats": {
+				"need": "观光印章册7 #3",
+				"build": 140000,
+				"appeal": "10",
+				"pop": "年轻人 25 家人 25 名流 25 外国人 25",
+				"groups": "花加成*, 观测景点*, 鲜花景点*",
+				"size": "1×1",
+				"stampGoal": "外国人旅店人气≥450"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 53 行（编号 130）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 combination.txt 第 3 行（编号 1）、combination.txt 第 11 行（编号 7）、combination.txt 第 33 行（编号 29）、events.txt 第 535 行（编号 606）、stamp.txt 第 39 行（编号 25）"
+		},
+		{
+			"id": "facility-f131",
+			"names": {
+				"zh-Hans": "大王花",
+				"zh-Hant": "大王花"
+			},
+			"category": "植物·观光",
+			"stats": {
+				"need": "度假村等级 A",
+				"build": 200000,
+				"appeal": "10",
+				"pop": "年轻人 25 家人 25 名流 25 外国人 25",
+				"groups": "花加成*, 观测景点*, 鲜花景点*",
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 54 行（编号 131）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 combination.txt 第 3 行（编号 1）、combination.txt 第 11 行（编号 7）、combination.txt 第 33 行（编号 29）、events.txt 第 104 行（编号 126）"
+		},
+		{
+			"id": "facility-f26",
+			"names": {
+				"zh-Hans": "正榕",
+				"zh-Hant": "榕樹"
+			},
+			"category": "植物·观光",
+			"stats": {
+				"need": "目标：大学生",
+				"build": 24000,
+				"appeal": "5",
+				"pop": "年轻人 25 家人 25 名流 25 外国人 25",
+				"groups": "树木加成*, 观测景点*, 探险景点*",
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 55 行（编号 26）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 combination.txt 第 2 行（编号 0）、combination.txt 第 11 行（编号 7）、combination.txt 第 39 行（编号 35）、mokuteki.txt 第 2 行（编号 0）"
+		},
+		{
+			"id": "facility-f24",
+			"names": {
+				"zh-Hans": "椰子树",
+				"zh-Hant": "椰子樹"
+			},
+			"category": "植物·观光",
+			"stats": {
+				"need": "初始即有",
+				"build": 40000,
+				"appeal": "6",
+				"pop": "年轻人 25 家人 25 名流 25 外国人 25",
+				"groups": "树木加成*, 观测景点*, 度假景点*, 探险景点*",
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 56 行（编号 24）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 combination.txt 第 2 行（编号 0）、combination.txt 第 11 行（编号 7）、combination.txt 第 16 行（编号 12）、combination.txt 第 39 行（编号 35）"
+		},
+		{
+			"id": "facility-f67",
+			"names": {
+				"zh-Hans": "仙茅",
+				"zh-Hant": "仙茅"
+			},
+			"category": "植物·观光",
+			"stats": {
+				"need": "商店：仙茅",
+				"build": 44000,
+				"appeal": "6",
+				"pop": "年轻人 25 家人 25 名流 25 外国人 25",
+				"groups": "树木加成*, 观测景点*, 探险景点*",
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 57 行（编号 67）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 combination.txt 第 2 行（编号 0）、combination.txt 第 11 行（编号 7）、combination.txt 第 39 行（编号 35）、kounyuu.txt 第 42 行（编号 40）"
+		},
+		{
+			"id": "facility-f66",
+			"names": {
+				"zh-Hans": "散尾葵",
+				"zh-Hant": "散尾葵"
+			},
+			"category": "植物·观光",
+			"stats": {
+				"need": "商店：散尾葵",
+				"build": 56000,
+				"appeal": "7",
+				"pop": "年轻人 25 家人 25 名流 25 外国人 25",
+				"groups": "树木加成*, 观测景点*, 探险景点*",
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 58 行（编号 66）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 combination.txt 第 2 行（编号 0）、combination.txt 第 11 行（编号 7）、combination.txt 第 39 行（编号 35）、kounyuu.txt 第 41 行（编号 39）"
+		},
+		{
+			"id": "facility-f25",
+			"names": {
+				"zh-Hans": "椰树",
+				"zh-Hant": "可可椰子"
+			},
+			"category": "植物·观光",
+			"stats": {
+				"need": "度假村等级 D；商店：椰树",
+				"build": 68000,
+				"appeal": "9",
+				"pop": "年轻人 25 家人 25 名流 25 外国人 25",
+				"groups": "树木加成*, 观测景点*, 探险景点*",
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 59 行（编号 25）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 combination.txt 第 2 行（编号 0）、combination.txt 第 11 行（编号 7）、combination.txt 第 39 行（编号 35）、events.txt 第 101 行（编号 123）、kounyuu.txt 第 39 行（编号 37）"
+		},
+		{
+			"id": "facility-f68",
+			"names": {
+				"zh-Hans": "露兜树",
+				"zh-Hant": "露兜樹"
+			},
+			"category": "植物·观光",
+			"stats": {
+				"need": "观光印章册3 #3；商店：露兜树",
+				"build": 80000,
+				"appeal": "9",
+				"pop": "年轻人 25 家人 25 名流 25 外国人 25",
+				"groups": "树木加成*, 观测景点*, 探险景点*",
+				"size": "1×1",
+				"stampGoal": "外国人旅店人气≥130"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 60 行（编号 68）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 combination.txt 第 2 行（编号 0）、combination.txt 第 11 行（编号 7）、combination.txt 第 39 行（编号 35）、events.txt 第 471 行（编号 574）、kounyuu.txt 第 44 行（编号 42）、stamp.txt 第 23 行（编号 17）"
+		},
+		{
+			"id": "facility-f69",
+			"names": {
+				"zh-Hans": "旅人蕉",
+				"zh-Hant": "旅人蕉"
+			},
+			"category": "植物·观光",
+			"stats": {
+				"need": "商店：旅人蕉；珊瑚礁海洋",
+				"build": 120000,
+				"appeal": "10",
+				"pop": "年轻人 25 家人 25 名流 25 外国人 25",
+				"groups": "树木加成*, 观测景点*, 绝景景点*, 探险景点*",
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 61 行（编号 69）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 combination.txt 第 2 行（编号 0）、combination.txt 第 11 行（编号 7）、combination.txt 第 31 行（编号 27）、combination.txt 第 39 行（编号 35）、kounyuu.txt 第 45 行（编号 43）、tsuri.txt 第 5 行（编号 3）"
+		},
+		{
+			"id": "facility-f86",
+			"names": {
+				"zh-Hans": "桉树",
+				"zh-Hant": "尤加利樹"
+			},
+			"category": "植物·观光",
+			"stats": {
+				"need": "商店：桉树；洽谈：想爬上桉树",
+				"build": 1000000,
+				"appeal": "10",
+				"pop": "年轻人 25 家人 25 名流 25 外国人 25",
+				"groups": "树木加成*, 观测景点*, 探险景点*",
+				"size": "1×1",
+				"consultation": "想爬上桉树：年 ≥ 15 且 月 ≥ 4；费用 100 研究点数；目标 2000"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 62 行（编号 86）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 combination.txt 第 2 行（编号 0）、combination.txt 第 11 行（编号 7）、combination.txt 第 39 行（编号 35）、kounyuu.txt 第 46 行（编号 44）、soudan.txt 第 29 行（编号 27）"
+		},
+		{
+			"id": "facility-f51",
+			"names": {
+				"zh-Hans": "香蕉",
+				"zh-Hant": "香蕉"
+			},
+			"category": "植物·美食",
+			"stats": {
+				"need": "商店：香蕉",
+				"build": 38000,
+				"appeal": "8",
+				"pop": "年轻人 25 家人 25 名流 25 外国人 25",
+				"groups": "水果加成*, 观测景点*, 果味景点*, 采摘水果景点*",
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 63 行（编号 51）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 combination.txt 第 4 行（编号 2）、combination.txt 第 11 行（编号 7）、combination.txt 第 13 行（编号 9）、combination.txt 第 35 行（编号 31）、kounyuu.txt 第 28 行（编号 26）"
+		},
+		{
+			"id": "facility-f50",
+			"names": {
+				"zh-Hans": "猕猴桃",
+				"zh-Hant": "奇異果"
+			},
+			"category": "植物·美食",
+			"stats": {
+				"need": "商店：猕猴桃；浅滩",
+				"build": 53200,
+				"appeal": "9",
+				"pop": "年轻人 25 家人 25 名流 25 外国人 25",
+				"groups": "水果加成*, 观测景点*, 果味景点*, 采摘水果景点*",
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 64 行（编号 50）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 combination.txt 第 4 行（编号 2）、combination.txt 第 11 行（编号 7）、combination.txt 第 13 行（编号 9）、combination.txt 第 35 行（编号 31）、kounyuu.txt 第 47 行（编号 45）、tsuri.txt 第 3 行（编号 1）"
+		},
+		{
+			"id": "facility-f125",
+			"names": {
+				"zh-Hans": "桃子",
+				"zh-Hant": "桃子",
+				"ja": "桃",
+				"en": "Peach Tree"
+			},
+			"category": "植物·美食",
+			"stats": {
+				"need": "美食印章册5 #3",
+				"build": 68400,
+				"appeal": "10",
+				"pop": "年轻人 25 家人 25 名流 25 外国人 25",
+				"groups": "水果加成*, 观测景点*, 果味景点*, 采摘水果景点*",
+				"size": "1×1",
+				"stampGoal": "名流旅店人气≥250"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 65 行（编号 125）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 combination.txt 第 4 行（编号 2）、combination.txt 第 11 行（编号 7）、combination.txt 第 13 行（编号 9）、combination.txt 第 35 行（编号 31）、events.txt 第 499 行（编号 586）、stamp.txt 第 30 行（编号 20）"
+		},
+		{
+			"id": "facility-f124",
+			"names": {
+				"zh-Hans": "西洋梨",
+				"zh-Hant": "西洋梨"
+			},
+			"category": "植物·美食",
+			"stats": {
+				"need": "美食印章册3 #3",
+				"build": 83600,
+				"appeal": "12",
+				"pop": "年轻人 25 家人 25 名流 25 外国人 25",
+				"groups": "水果加成*, 观测景点*, 果味景点*, 采摘水果景点*",
+				"size": "1×1",
+				"stampGoal": "名流旅店人气≥130"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 66 行（编号 124）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 combination.txt 第 4 行（编号 2）、combination.txt 第 11 行（编号 7）、combination.txt 第 13 行（编号 9）、combination.txt 第 35 行（编号 31）、events.txt 第 467 行（编号 570）、stamp.txt 第 22 行（编号 16）"
+		},
+		{
+			"id": "facility-f126",
+			"names": {
+				"zh-Hans": "樱桃",
+				"zh-Hant": "櫻桃"
+			},
+			"category": "植物·美食",
+			"stats": {
+				"need": "美食印章册7 #3",
+				"build": 98800,
+				"appeal": "13",
+				"pop": "年轻人 25 家人 25 名流 25 外国人 25",
+				"groups": "水果加成*, 观测景点*, 果味景点*, 采摘水果景点*",
+				"size": "1×1",
+				"stampGoal": "名流旅店人气≥450"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 67 行（编号 126）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 combination.txt 第 4 行（编号 2）、combination.txt 第 11 行（编号 7）、combination.txt 第 13 行（编号 9）、combination.txt 第 35 行（编号 31）、events.txt 第 531 行（编号 602）、stamp.txt 第 38 行（编号 24）"
+		},
+		{
+			"id": "facility-f49",
+			"names": {
+				"zh-Hans": "菠萝",
+				"zh-Hant": "鳳梨"
+			},
+			"category": "植物·美食",
+			"stats": {
+				"need": "商店：菠萝；冰冷的海洋",
+				"build": 114000,
+				"appeal": "14",
+				"pop": "年轻人 25 家人 25 名流 25 外国人 25",
+				"groups": "水果加成*, 观测景点*, 果味景点*, 采摘水果景点*",
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 68 行（编号 49）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 combination.txt 第 4 行（编号 2）、combination.txt 第 11 行（编号 7）、combination.txt 第 13 行（编号 9）、combination.txt 第 35 行（编号 31）、kounyuu.txt 第 48 行（编号 46）、tsuri.txt 第 4 行（编号 2）"
+		},
+		{
+			"id": "facility-f30",
+			"names": {
+				"zh-Hans": "石头",
+				"zh-Hant": "石頭",
+				"ja": "石",
+				"en": "Rock"
+			},
+			"stats": {
+				"build": 18000,
+				"pop": "年轻人 35 家人 35 名流 35 外国人 35",
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 69 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-f31",
+			"names": {
+				"zh-Hans": "喜盐草",
+				"zh-Hant": "鹽藻"
+			},
+			"stats": {
+				"build": 21600,
+				"pop": "年轻人 35 家人 35 名流 35 外国人 35",
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 70 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-f35",
+			"names": {
+				"zh-Hans": "海带",
+				"zh-Hant": "海帶"
+			},
+			"stats": {
+				"build": 25200,
+				"pop": "年轻人 35 家人 35 名流 35 外国人 35",
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 71 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-f45",
+			"names": {
+				"zh-Hans": "裙带菜",
+				"zh-Hant": "海帶芽"
+			},
+			"stats": {
+				"build": 28800,
+				"pop": "年轻人 35 家人 35 名流 35 外国人 35",
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 72 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-f32",
+			"names": {
+				"zh-Hans": "岩石",
+				"zh-Hant": "岩石",
+				"ja": "岩",
+				"en": "Boulder"
+			},
+			"stats": {
+				"build": 32400,
+				"pop": "年轻人 35 家人 35 名流 35 外国人 35",
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 73 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-f34",
+			"names": {
+				"zh-Hans": "海葵",
+				"zh-Hant": "海葵"
+			},
+			"stats": {
+				"build": 36000,
+				"pop": "年轻人 35 家人 35 名流 35 外国人 35",
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 74 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-f76",
+			"names": {
+				"zh-Hans": "贴生美叶藻",
+				"zh-Hant": "美葉藻",
+				"ja": "ﾈｻﾞｼﾉﾄｻｶﾓﾄﾞｷ",
+				"en": "Red Algae"
+			},
+			"stats": {
+				"build": 54000,
+				"pop": "年轻人 35 家人 35 名流 35 外国人 35",
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 75 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-f75",
+			"names": {
+				"zh-Hans": "酸藻",
+				"zh-Hant": "酸藻"
+			},
+			"stats": {
+				"build": 63000,
+				"pop": "年轻人 35 家人 35 名流 35 外国人 35",
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 76 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-f71",
+			"names": {
+				"zh-Hans": "仙掌藻",
+				"zh-Hant": "仙掌藻"
+			},
+			"stats": {
+				"build": 72000,
+				"pop": "年轻人 35 家人 35 名流 35 外国人 35",
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 77 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-f74",
+			"names": {
+				"zh-Hans": "海棍藻",
+				"zh-Hant": "海問荊"
+			},
+			"stats": {
+				"build": 90000,
+				"pop": "年轻人 35 家人 35 名流 35 外国人 35",
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 78 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-f33",
+			"names": {
+				"zh-Hans": "美丽轴孔珊瑚",
+				"zh-Hant": "美麗軸孔珊瑚",
+				"ja": "ｽｷﾞﾉｷﾐﾄﾞﾘｲｼ",
+				"en": "Staghorn Coral"
+			},
+			"stats": {
+				"build": 108000,
+				"pop": "年轻人 35 家人 35 名流 35 外国人 35",
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 79 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-f70",
+			"names": {
+				"zh-Hans": "荧光环节藻",
+				"zh-Hant": "平環接藻",
+				"ja": "ﾋﾗﾜﾂﾅｷﾞｿｳ",
+				"en": "Blue Algae"
+			},
+			"stats": {
+				"build": 126000,
+				"pop": "年轻人 35 家人 35 名流 35 外国人 35",
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 80 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-f54",
+			"names": {
+				"zh-Hans": "红珊瑚",
+				"zh-Hant": "紅珊瑚"
+			},
+			"stats": {
+				"build": 144000,
+				"pop": "年轻人 35 家人 35 名流 35 外国人 35",
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 81 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-f72",
+			"names": {
+				"zh-Hans": "软珊瑚",
+				"zh-Hant": "軟珊瑚"
+			},
+			"stats": {
+				"build": 162000,
+				"pop": "年轻人 35 家人 35 名流 35 外国人 35",
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 82 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-f73",
+			"names": {
+				"zh-Hans": "奶嘴海葵",
+				"zh-Hant": "篷錐海葵",
+				"ja": "ﾀﾏｲﾀﾀﾞｷｲｿｷﾞﾝﾁｬｸ",
+				"en": "Bubble-Tip Anemone"
+			},
+			"stats": {
+				"build": 216000,
+				"pop": "年轻人 35 家人 35 名流 35 外国人 35",
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 83 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-f46",
+			"names": {
+				"zh-Hans": "珊瑚礁",
+				"zh-Hant": "珊瑚礁"
+			},
+			"stats": {
+				"build": 306000,
+				"pop": "年轻人 35 家人 35 名流 35 外国人 35",
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 84 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-f55",
+			"names": {
+				"zh-Hans": "砗磲",
+				"zh-Hant": "硨磲"
+			},
+			"stats": {
+				"build": 900000,
+				"pop": "年轻人 35 家人 35 名流 35 外国人 35",
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 85 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-f43",
+			"names": {
+				"zh-Hans": "海之家",
+				"zh-Hant": "海之家"
+			},
+			"category": "设施·休闲",
+			"stats": {
+				"need": "剧情事件",
+				"build": 30000,
+				"monthly": 1200,
+				"fee": "950 → 1,450 (Lv9)",
+				"appeal": "8 → 27 (Lv9)",
+				"pop": "年轻人 100 家人 50",
+				"groups": "树木加成, 花加成, 水果加成, 大海加成, 烟花加成, 试衣景点",
+				"size": "3×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 86 行（编号 43）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 combination.txt 第 2 行（编号 0）、combination.txt 第 3 行（编号 1）、combination.txt 第 4 行（编号 2）、combination.txt 第 5 行（编号 48）、combination.txt 第 6 行（编号 49）、combination.txt 第 15 行（编号 11）、events.txt 第 30 行（编号 4）"
+		},
+		{
+			"id": "facility-f21",
+			"names": {
+				"zh-Hans": "长椅",
+				"zh-Hant": "長椅"
+			},
+			"category": "设施·观光",
+			"stats": {
+				"need": "初始即有",
+				"build": 8000,
+				"monthly": 200,
+				"fee": "400 → 600 (Lv9)",
+				"appeal": "4 → 19 (Lv9)",
+				"pop": "家人 100 外国人 50",
+				"groups": "树木加成, 花加成, 水果加成, 大海加成, 烟花加成, 休息景点, 饮食景点, 清洁景点",
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 87 行（编号 21）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 combination.txt 第 2 行（编号 0）、combination.txt 第 3 行（编号 1）、combination.txt 第 4 行（编号 2）、combination.txt 第 5 行（编号 48）、combination.txt 第 6 行（编号 49）、combination.txt 第 7 行（编号 3）、combination.txt 第 8 行（编号 4）、combination.txt 第 9 行（编号 5）"
+		},
+		{
+			"id": "facility-f110",
+			"names": {
+				"zh-Hans": "垃圾桶",
+				"zh-Hant": "垃圾桶"
+			},
+			"category": "设施·观光",
+			"stats": {
+				"need": "初始即有",
+				"build": 9600,
+				"monthly": 300,
+				"fee": "550 → 850 (Lv9)",
+				"appeal": "5 → 20 (Lv9)",
+				"pop": "家人 75 外国人 75",
+				"groups": "树木加成, 花加成, 水果加成, 大海加成, 烟花加成, 清洁景点, 净化景点",
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 88 行（编号 110）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 combination.txt 第 2 行（编号 0）、combination.txt 第 3 行（编号 1）、combination.txt 第 4 行（编号 2）、combination.txt 第 5 行（编号 48）、combination.txt 第 6 行（编号 49）、combination.txt 第 9 行（编号 5）、combination.txt 第 18 行（编号 14）"
+		},
+		{
+			"id": "facility-f97",
+			"names": {
+				"zh-Hans": "招牌",
+				"zh-Hant": "看板",
+				"ja": "看板",
+				"en": "Info Board"
+			},
+			"category": "设施·观光",
+			"stats": {
+				"need": "剧情事件",
+				"build": 11200,
+				"monthly": 400,
+				"fee": "600 → 900 (Lv9)",
+				"appeal": "5 → 20 (Lv9)",
+				"pop": "年轻人 50 外国人 100",
+				"groups": "树木加成, 花加成, 水果加成, 大海加成, 烟花加成, 纪念照景点",
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 89 行（编号 97）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 combination.txt 第 2 行（编号 0）、combination.txt 第 3 行（编号 1）、combination.txt 第 4 行（编号 2）、combination.txt 第 5 行（编号 48）、combination.txt 第 6 行（编号 49）、combination.txt 第 44 行（编号 40）、events.txt 第 71 行（编号 57）"
+		},
+		{
+			"id": "facility-f116",
+			"names": {
+				"zh-Hans": "自动售货机",
+				"zh-Hant": "自動販賣機",
+				"ja": "自動販売機",
+				"en": "Vending Machine"
+			},
+			"category": "设施·美食",
+			"stats": {
+				"need": "初始即有",
+				"build": 12800,
+				"monthly": 500,
+				"fee": "650 → 1,000 (Lv9)",
+				"appeal": "6 → 21 (Lv9)",
+				"pop": "年轻人 100 家人 50",
+				"groups": "树木加成, 花加成, 水果加成, 大海加成, 烟花加成, 休息景点, 实用景点",
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 90 行（编号 116）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 combination.txt 第 2 行（编号 0）、combination.txt 第 3 行（编号 1）、combination.txt 第 4 行（编号 2）、combination.txt 第 5 行（编号 48）、combination.txt 第 6 行（编号 49）、combination.txt 第 7 行（编号 3）、combination.txt 第 19 行（编号 15）"
+		},
+		{
+			"id": "facility-f115",
+			"names": {
+				"zh-Hans": "饮水处",
+				"zh-Hant": "飲水區"
+			},
+			"category": "设施·休闲",
+			"stats": {
+				"need": "初始即有",
+				"build": 14400,
+				"monthly": 600,
+				"fee": "700 → 1,050 (Lv9)",
+				"appeal": "7 → 22 (Lv9)",
+				"pop": "家人 100 外国人 50",
+				"groups": "树木加成, 花加成, 水果加成, 大海加成, 烟花加成, 摇摆景点",
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 91 行（编号 115）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 combination.txt 第 2 行（编号 0）、combination.txt 第 3 行（编号 1）、combination.txt 第 4 行（编号 2）、combination.txt 第 5 行（编号 48）、combination.txt 第 6 行（编号 49）、combination.txt 第 26 行（编号 22）"
+		},
+		{
+			"id": "facility-f109",
+			"names": {
+				"zh-Hans": "百叶箱",
+				"zh-Hant": "百葉箱",
+				"ja": "百葉箱",
+				"en": "Meteobox"
+			},
+			"category": "设施·休闲",
+			"stats": {
+				"need": "商店：百叶箱",
+				"build": 16000,
+				"monthly": 600,
+				"fee": "700 → 1,050 (Lv9)",
+				"appeal": "7 → 22 (Lv9)",
+				"pop": "家人 50 外国人 100",
+				"groups": "树木加成, 花加成, 水果加成, 大海加成, 烟花加成, 观测景点",
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 92 行（编号 109）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 combination.txt 第 2 行（编号 0）、combination.txt 第 3 行（编号 1）、combination.txt 第 4 行（编号 2）、combination.txt 第 5 行（编号 48）、combination.txt 第 6 行（编号 49）、combination.txt 第 11 行（编号 7）、kounyuu.txt 第 31 行（编号 29）"
+		},
+		{
+			"id": "facility-f27",
+			"names": {
+				"zh-Hans": "带桌子的长椅",
+				"zh-Hant": "桌椅"
+			},
+			"stats": {
+				"build": 17600,
+				"monthly": 700,
+				"appeal": "8",
+				"pop": "年轻人 100 外国人 50",
+				"size": "2×2"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 93 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-f96",
+			"names": {
+				"zh-Hans": "沙滩游乐区",
+				"zh-Hant": "玩沙區"
+			},
+			"category": "设施·休闲",
+			"stats": {
+				"need": "商店：沙滩游乐区",
+				"build": 19200,
+				"monthly": 800,
+				"fee": "800 → 1,200 (Lv9)",
+				"appeal": "9 → 24 (Lv9)",
+				"pop": "年轻人 50 家人 100",
+				"groups": "树木加成, 花加成, 水果加成, 大海加成, 烟花加成, 休闲景点",
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 94 行（编号 96）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 combination.txt 第 2 行（编号 0）、combination.txt 第 3 行（编号 1）、combination.txt 第 4 行（编号 2）、combination.txt 第 5 行（编号 48）、combination.txt 第 6 行（编号 49）、combination.txt 第 43 行（编号 39）、kounyuu.txt 第 30 行（编号 28）"
+		},
+		{
+			"id": "facility-f48",
+			"names": {
+				"zh-Hans": "遮阳椅",
+				"zh-Hant": "遮陽椅"
+			},
+			"category": "设施·休闲",
+			"stats": {
+				"need": "商店：遮阳椅",
+				"build": 20800,
+				"monthly": 900,
+				"fee": "850 → 1,300 (Lv9)",
+				"appeal": "9 → 24 (Lv9)",
+				"pop": "年轻人 50 名流 100",
+				"groups": "树木加成, 花加成, 水果加成, 大海加成, 烟花加成, 休息景点, 饮食景点, 清洁景点, 度假景点",
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 95 行（编号 48）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 combination.txt 第 2 行（编号 0）、combination.txt 第 3 行（编号 1）、combination.txt 第 4 行（编号 2）、combination.txt 第 5 行（编号 48）、combination.txt 第 6 行（编号 49）、combination.txt 第 7 行（编号 3）、combination.txt 第 8 行（编号 4）、combination.txt 第 9 行（编号 5）、combination.txt 第 16 行（编号 12）、kounyuu.txt 第 27 行（编号 25）"
+		},
+		{
+			"id": "facility-f117",
+			"names": {
+				"zh-Hans": "烧烤炉",
+				"zh-Hant": "烤肉架"
+			},
+			"category": "设施·美食",
+			"stats": {
+				"need": "商店：烧烤炉",
+				"build": 22400,
+				"monthly": 900,
+				"fee": "850 → 1,300 (Lv9)",
+				"appeal": "10 → 25 (Lv9)",
+				"pop": "名流 100 外国人 50",
+				"groups": "树木加成, 花加成, 水果加成, 大海加成, 烟花加成, 野营景点",
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 96 行（编号 117）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 combination.txt 第 2 行（编号 0）、combination.txt 第 3 行（编号 1）、combination.txt 第 4 行（编号 2）、combination.txt 第 5 行（编号 48）、combination.txt 第 6 行（编号 49）、combination.txt 第 10 行（编号 6）、kounyuu.txt 第 32 行（编号 30）"
+		},
+		{
+			"id": "facility-f101",
+			"names": {
+				"zh-Hans": "室外淋浴间",
+				"zh-Hant": "室外淋浴柱"
+			},
+			"category": "设施·休闲",
+			"stats": {
+				"need": "商店：室外淋浴间",
+				"build": 25600,
+				"monthly": 1000,
+				"fee": "900 → 1,350 (Lv9)",
+				"appeal": "10 → 25 (Lv9)",
+				"pop": "年轻人 100 外国人 50",
+				"groups": "树木加成, 花加成, 水果加成, 大海加成, 烟花加成, 海水浴景点",
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 97 行（编号 101）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 combination.txt 第 2 行（编号 0）、combination.txt 第 3 行（编号 1）、combination.txt 第 4 行（编号 2）、combination.txt 第 5 行（编号 48）、combination.txt 第 6 行（编号 49）、combination.txt 第 40 行（编号 36）、kounyuu.txt 第 33 行（编号 31）"
+		},
+		{
+			"id": "facility-f77",
+			"names": {
+				"zh-Hans": "租用车店",
+				"zh-Hant": "租車店"
+			},
+			"category": "设施·观光",
+			"stats": {
+				"need": "商店：租用车店；洽谈：开设租用车店",
+				"build": 112000,
+				"monthly": 1400,
+				"fee": "500 → 750 (Lv9)",
+				"appeal": "4 → 21 (Lv9)",
+				"pop": "年轻人 100 外国人 50",
+				"groups": "树木加成, 花加成, 水果加成, 大海加成, 烟花加成, 道路车站景点",
+				"size": "2×1",
+				"consultation": "开设租用车店：已完成「购买无人岛（编号 1）」；费用 40,000 金钱；目标 300"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 98 行（编号 77）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 combination.txt 第 2 行（编号 0）、combination.txt 第 3 行（编号 1）、combination.txt 第 4 行（编号 2）、combination.txt 第 5 行（编号 48）、combination.txt 第 6 行（编号 49）、combination.txt 第 21 行（编号 17）、kounyuu.txt 第 75 行（编号 73）、soudan.txt 第 8 行（编号 6）、kounyuu.txt 第 3 行（编号 1）"
+		},
+		{
+			"id": "facility-f53",
+			"names": {
+				"zh-Hans": "厕所",
+				"zh-Hant": "廁所"
+			},
+			"category": "设施·观光",
+			"stats": {
+				"need": "商店：厕所",
+				"build": 36000,
+				"monthly": 1100,
+				"fee": "950 → 1,450 (Lv9)",
+				"appeal": "11 → 26 (Lv9)",
+				"pop": "年轻人 50 外国人 100",
+				"groups": "树木加成, 花加成, 水果加成, 大海加成, 烟花加成, 净化景点",
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 99 行（编号 53）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 combination.txt 第 2 行（编号 0）、combination.txt 第 3 行（编号 1）、combination.txt 第 4 行（编号 2）、combination.txt 第 5 行（编号 48）、combination.txt 第 6 行（编号 49）、combination.txt 第 18 行（编号 14）、kounyuu.txt 第 61 行（编号 59）"
+		},
+		{
+			"id": "facility-f102",
+			"names": {
+				"zh-Hans": "投币式自动存放柜",
+				"zh-Hant": "投幣式置物櫃"
+			},
+			"category": "设施·观光",
+			"stats": {
+				"need": "商店：投币式自动存放柜",
+				"build": 43200,
+				"monthly": 1100,
+				"fee": "950 → 1,450 (Lv9)",
+				"appeal": "11 → 26 (Lv9)",
+				"pop": "外国人 150",
+				"groups": "树木加成, 花加成, 水果加成, 大海加成, 烟花加成, 海水浴景点",
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 100 行（编号 102）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 combination.txt 第 2 行（编号 0）、combination.txt 第 3 行（编号 1）、combination.txt 第 4 行（编号 2）、combination.txt 第 5 行（编号 48）、combination.txt 第 6 行（编号 49）、combination.txt 第 40 行（编号 36）、kounyuu.txt 第 62 行（编号 60）"
+		},
+		{
+			"id": "facility-f93",
+			"names": {
+				"zh-Hans": "合影板",
+				"zh-Hant": "相片板"
+			},
+			"category": "设施·观光",
+			"stats": {
+				"need": "商店：合影板",
+				"build": 38000,
+				"monthly": 1100,
+				"fee": "950 → 1,450 (Lv9)",
+				"appeal": "11 → 26 (Lv9)",
+				"pop": "家人 50 外国人 100",
+				"groups": "树木加成, 花加成, 水果加成, 大海加成, 烟花加成, 纪念照景点, 回忆景点",
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 101 行（编号 93）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 combination.txt 第 2 行（编号 0）、combination.txt 第 3 行（编号 1）、combination.txt 第 4 行（编号 2）、combination.txt 第 5 行（编号 48）、combination.txt 第 6 行（编号 49）、combination.txt 第 44 行（编号 40）、combination.txt 第 49 行（编号 45）、kounyuu.txt 第 63 行（编号 61）"
+		},
+		{
+			"id": "facility-f103",
+			"names": {
+				"zh-Hans": "鲜花拱门",
+				"zh-Hant": "花朵拱門"
+			},
+			"category": "设施·休闲",
+			"stats": {
+				"need": "商店：鲜花拱门",
+				"build": 45600,
+				"monthly": 1200,
+				"fee": "1,000 → 1,500 (Lv9)",
+				"appeal": "12 → 27 (Lv9)",
+				"pop": "年轻人 10 家人 10 名流 10 外国人 10",
+				"groups": "树木加成, 花加成, 水果加成, 大海加成, 烟花加成, 隧道景点, 摄影景点, 散步景点",
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 102 行（编号 103）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 combination.txt 第 2 行（编号 0）、combination.txt 第 3 行（编号 1）、combination.txt 第 4 行（编号 2）、combination.txt 第 5 行（编号 48）、combination.txt 第 6 行（编号 49）、combination.txt 第 14 行（编号 10）、combination.txt 第 23 行（编号 19）、combination.txt 第 27 行（编号 23）、kounyuu.txt 第 64 行（编号 62）"
+		},
+		{
+			"id": "facility-f92",
+			"names": {
+				"zh-Hans": "遮阳桌",
+				"zh-Hant": "遮陽桌"
+			},
+			"stats": {
+				"build": 64000,
+				"monthly": 1200,
+				"appeal": "12",
+				"pop": "名流 75 外国人 75",
+				"size": "2×2"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 103 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-f95",
+			"names": {
+				"zh-Hans": "切西瓜区",
+				"zh-Hant": "打西瓜區"
+			},
+			"category": "设施·休闲",
+			"stats": {
+				"need": "魅力印章册2 #2；商店：切西瓜区",
+				"build": 58800,
+				"monthly": 1300,
+				"fee": "1,050 → 1,600 (Lv9)",
+				"appeal": "12 → 27 (Lv9)",
+				"pop": "年轻人 100 家人 50",
+				"groups": "树木加成, 花加成, 水果加成, 大海加成, 烟花加成, 休闲景点",
+				"size": "1×1",
+				"stampGoal": "休闲魅力≥150"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 104 行（编号 95）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 combination.txt 第 2 行（编号 0）、combination.txt 第 3 行（编号 1）、combination.txt 第 4 行（编号 2）、combination.txt 第 5 行（编号 48）、combination.txt 第 6 行（编号 49）、combination.txt 第 43 行（编号 39）、events.txt 第 406 行（编号 521）、kounyuu.txt 第 65 行（编号 63）、stamp.txt 第 11 行（编号 9）"
+		},
+		{
+			"id": "facility-f94",
+			"names": {
+				"zh-Hans": "捞金鱼",
+				"zh-Hant": "撈金魚"
+			},
+			"category": "设施·休闲",
+			"stats": {
+				"need": "洽谈：开设捞金鱼店",
+				"build": 70400,
+				"monthly": 1400,
+				"fee": "1,100 → 1,650 (Lv9)",
+				"appeal": "13 → 28 (Lv9)",
+				"pop": "年轻人 50 家人 100",
+				"groups": "树木加成, 花加成, 水果加成, 大海加成, 烟花加成, 风情景点",
+				"size": "1×1",
+				"consultation": "开设捞金鱼店：年 ≥ 4 且 月 ≥ 4；费用 20 鱼奖章；目标 700"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 105 行（编号 94）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 combination.txt 第 2 行（编号 0）、combination.txt 第 3 行（编号 1）、combination.txt 第 4 行（编号 2）、combination.txt 第 5 行（编号 48）、combination.txt 第 6 行（编号 49）、combination.txt 第 45 行（编号 41）、soudan.txt 第 14 行（编号 11）"
+		},
+		{
+			"id": "facility-f98",
+			"names": {
+				"zh-Hans": "豪华沙城",
+				"zh-Hant": "豪華沙堡"
+			},
+			"category": "设施·观光",
+			"stats": {
+				"need": "商店：豪华沙城",
+				"build": 82800,
+				"monthly": 1400,
+				"fee": "1,100 → 1,650 (Lv9)",
+				"appeal": "14 → 29 (Lv9)",
+				"pop": "名流 50 外国人 100",
+				"groups": "树木加成, 花加成, 水果加成, 大海加成, 烟花加成, 沙之庆典景点",
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 106 行（编号 98）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 combination.txt 第 2 行（编号 0）、combination.txt 第 3 行（编号 1）、combination.txt 第 4 行（编号 2）、combination.txt 第 5 行（编号 48）、combination.txt 第 6 行（编号 49）、combination.txt 第 42 行（编号 38）、kounyuu.txt 第 67 行（编号 65）"
+		},
+		{
+			"id": "facility-f121",
+			"names": {
+				"zh-Hans": "喷泉",
+				"zh-Hant": "噴水池",
+				"ja": "噴水",
+				"en": "Fountain"
+			},
+			"stats": {
+				"build": 96000,
+				"monthly": 1500,
+				"appeal": "14",
+				"pop": "家人 100 外国人 50",
+				"size": "2×2"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 107 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-f107",
+			"names": {
+				"zh-Hans": "游戏中心",
+				"zh-Hant": "遊戲中心"
+			},
+			"category": "设施·休闲",
+			"stats": {
+				"need": "休闲印章册3 #3；商店：游戏中心",
+				"build": 110000,
+				"monthly": 1500,
+				"fee": "1,150 → 1,750 (Lv9)",
+				"appeal": "14 → 31 (Lv9)",
+				"pop": "年轻人 100 家人 50",
+				"groups": "树木加成, 花加成, 水果加成, 大海加成, 烟花加成, 娱乐景点",
+				"size": "2×1",
+				"stampGoal": "年轻人旅店人气≥130"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 108 行（编号 107）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 combination.txt 第 2 行（编号 0）、combination.txt 第 3 行（编号 1）、combination.txt 第 4 行（编号 2）、combination.txt 第 5 行（编号 48）、combination.txt 第 6 行（编号 49）、combination.txt 第 41 行（编号 37）、events.txt 第 463 行（编号 566）、kounyuu.txt 第 71 行（编号 69）、stamp.txt 第 21 行（编号 15）"
+		},
+		{
+			"id": "facility-f57",
+			"names": {
+				"zh-Hans": "游泳池",
+				"zh-Hant": "泳池"
+			},
+			"category": "设施·休闲",
+			"stats": {
+				"need": "休闲印章册1 #3；商店：游泳池",
+				"build": 124800,
+				"monthly": 1600,
+				"fee": "1,200 → 1,800 (Lv9)",
+				"appeal": "15 → 32 (Lv9)",
+				"pop": "年轻人 100 名流 50",
+				"groups": "树木加成, 花加成, 水果加成, 大海加成, 烟花加成, 漂浮景点",
+				"size": "2×1",
+				"stampGoal": "年轻人旅店人气≥70"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 109 行（编号 57）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 combination.txt 第 2 行（编号 0）、combination.txt 第 3 行（编号 1）、combination.txt 第 4 行（编号 2）、combination.txt 第 5 行（编号 48）、combination.txt 第 6 行（编号 49）、combination.txt 第 30 行（编号 26）、events.txt 第 431 行（编号 550）、kounyuu.txt 第 70 行（编号 68）、stamp.txt 第 13 行（编号 11）"
+		},
+		{
+			"id": "facility-f106",
+			"names": {
+				"zh-Hans": "网球场",
+				"zh-Hant": "網球場"
+			},
+			"category": "设施·休闲",
+			"stats": {
+				"need": "商店：网球场",
+				"build": 151200,
+				"monthly": 1600,
+				"fee": "1,200 → 1,800 (Lv9)",
+				"appeal": "15 → 32 (Lv9)",
+				"pop": "年轻人 50 名流 100",
+				"groups": "树木加成, 花加成, 水果加成, 大海加成, 烟花加成, 运动景点",
+				"size": "2×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 110 行（编号 106）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 combination.txt 第 2 行（编号 0）、combination.txt 第 3 行（编号 1）、combination.txt 第 4 行（编号 2）、combination.txt 第 5 行（编号 48）、combination.txt 第 6 行（编号 49）、combination.txt 第 38 行（编号 34）、kounyuu.txt 第 69 行（编号 67）"
+		},
+		{
+			"id": "facility-f104",
+			"names": {
+				"zh-Hans": "健身房",
+				"zh-Hant": "健身房",
+				"ja": "フィットネスジム",
+				"en": "Fitness Center"
+			},
+			"category": "设施·休闲",
+			"stats": {
+				"need": "休闲印章册5 #3",
+				"build": 201600,
+				"monthly": 1700,
+				"fee": "1,250 → 1,900 (Lv9)",
+				"appeal": "16 → 33 (Lv9)",
+				"pop": "名流 100 外国人 50",
+				"groups": "树木加成, 花加成, 水果加成, 大海加成, 烟花加成, 运动景点, 奋斗景点",
+				"size": "2×1",
+				"stampGoal": "年轻人旅店人气≥250"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 111 行（编号 104）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 combination.txt 第 2 行（编号 0）、combination.txt 第 3 行（编号 1）、combination.txt 第 4 行（编号 2）、combination.txt 第 5 行（编号 48）、combination.txt 第 6 行（编号 49）、combination.txt 第 38 行（编号 34）、combination.txt 第 48 行（编号 44）、events.txt 第 495 行（编号 582）、stamp.txt 第 29 行（编号 19）"
+		},
+		{
+			"id": "facility-f105",
+			"names": {
+				"zh-Hans": "电影院",
+				"zh-Hant": "電影院",
+				"ja": "映画館",
+				"en": "Movie Theater"
+			},
+			"category": "设施·观光",
+			"stats": {
+				"need": "商店：电影院",
+				"build": 232000,
+				"monthly": 1700,
+				"fee": "1,250 → 1,900 (Lv9)",
+				"appeal": "16 → 33 (Lv9)",
+				"pop": "家人 50 外国人 100",
+				"groups": "树木加成, 花加成, 水果加成, 大海加成, 烟花加成, 娱乐景点",
+				"size": "2×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 112 行（编号 105）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 combination.txt 第 2 行（编号 0）、combination.txt 第 3 行（编号 1）、combination.txt 第 4 行（编号 2）、combination.txt 第 5 行（编号 48）、combination.txt 第 6 行（编号 49）、combination.txt 第 41 行（编号 37）、kounyuu.txt 第 73 行（编号 71）"
+		},
+		{
+			"id": "facility-f58",
+			"names": {
+				"zh-Hans": "草裙舞台",
+				"zh-Hant": "草裙舞舞台",
+				"ja": "フラダンスステージ",
+				"en": "Hula Dancing Stage"
+			},
+			"category": "设施·观光",
+			"stats": {
+				"need": "商店：草裙舞台；洽谈：开设草裙舞台",
+				"build": 264000,
+				"monthly": 1800,
+				"fee": "1,300 → 1,950 (Lv9)",
+				"appeal": "17 → 34 (Lv9)",
+				"pop": "名流 50 外国人 100",
+				"groups": "树木加成, 花加成, 水果加成, 大海加成, 烟花加成, 南国景点, 舞台景点",
+				"size": "2×1",
+				"consultation": "开设草裙舞台：年 ≥ 8 且 月 ≥ 4；费用 50 研究点数；目标 1100"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 113 行（编号 58）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 combination.txt 第 2 行（编号 0）、combination.txt 第 3 行（编号 1）、combination.txt 第 4 行（编号 2）、combination.txt 第 5 行（编号 48）、combination.txt 第 6 行（编号 49）、combination.txt 第 25 行（编号 21）、combination.txt 第 50 行（编号 46）、kounyuu.txt 第 74 行（编号 72）、soudan.txt 第 21 行（编号 16）"
+		},
+		{
+			"id": "facility-f123",
+			"names": {
+				"zh-Hans": "水上舞台",
+				"zh-Hant": "水上舞台"
+			},
+			"category": "设施·观光",
+			"stats": {
+				"need": "商店：水上舞台",
+				"build": 288000,
+				"monthly": 1800,
+				"fee": "1,300 → 1,950 (Lv9)",
+				"appeal": "17 → 34 (Lv9)",
+				"pop": "外国人 150",
+				"groups": "树木加成, 花加成, 水果加成, 大海加成, 烟花加成, 舞台景点",
+				"size": "2×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 114 行（编号 123）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 combination.txt 第 2 行（编号 0）、combination.txt 第 3 行（编号 1）、combination.txt 第 4 行（编号 2）、combination.txt 第 5 行（编号 48）、combination.txt 第 6 行（编号 49）、combination.txt 第 50 行（编号 46）、kounyuu.txt 第 72 行（编号 70）"
+		},
+		{
+			"id": "facility-f108",
+			"names": {
+				"zh-Hans": "美术馆",
+				"zh-Hant": "美術館",
+				"ja": "美術館",
+				"en": "Art Gallery"
+			},
+			"category": "设施·观光",
+			"stats": {
+				"need": "商店：美术馆",
+				"build": 332800,
+				"monthly": 2000,
+				"fee": "1,400 → 2,100 (Lv9)",
+				"appeal": "18 → 35 (Lv9)",
+				"pop": "名流 100 外国人 50",
+				"groups": "树木加成, 花加成, 水果加成, 大海加成, 烟花加成, 展览景点",
+				"size": "2×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 115 行（编号 108）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 combination.txt 第 2 行（编号 0）、combination.txt 第 3 行（编号 1）、combination.txt 第 4 行（编号 2）、combination.txt 第 5 行（编号 48）、combination.txt 第 6 行（编号 49）、combination.txt 第 37 行（编号 33）、kounyuu.txt 第 76 行（编号 74）"
+		},
+		{
+			"id": "facility-f79",
+			"names": {
+				"zh-Hans": "高尔夫场",
+				"zh-Hant": "高爾夫球場"
+			},
+			"stats": {
+				"build": 369600,
+				"monthly": 2100,
+				"appeal": "19",
+				"pop": "年轻人 50 名流 100",
+				"size": "2×2"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 116 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-f137",
+			"names": {
+				"zh-Hans": "鱼形纪念像",
+				"zh-Hant": "魚兒紀念像"
+			},
+			"category": "设施·休闲",
+			"stats": {
+				"need": "专家印章册 #4",
+				"build": 360000,
+				"monthly": 2100,
+				"fee": "1,450 → 2,200 (Lv9)",
+				"appeal": "19 → 34 (Lv9)",
+				"pop": "家人 75 名流 75",
+				"groups": "树木加成, 花加成, 水果加成, 大海加成, 烟花加成",
+				"size": "1×1",
+				"stampGoal": "发现25种以上生物"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 117 行（编号 137）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 combination.txt 第 2 行（编号 0）、combination.txt 第 3 行（编号 1）、combination.txt 第 4 行（编号 2）、combination.txt 第 5 行（编号 48）、combination.txt 第 6 行（编号 49）、events.txt 第 416 行（编号 535）、stamp.txt 第 6 行（编号 4）"
+		},
+		{
+			"id": "facility-f81",
+			"names": {
+				"zh-Hans": "植物园",
+				"zh-Hant": "植物園",
+				"ja": "植物園",
+				"en": "Botanical Garden"
+			},
+			"category": "设施·观光",
+			"stats": {
+				"need": "商店：植物园",
+				"build": 435200,
+				"monthly": 2200,
+				"fee": "1,500 → 2,250 (Lv9)",
+				"appeal": "20 → 37 (Lv9)",
+				"pop": "家人 100 外国人 50",
+				"groups": "树木加成, 花加成, 水果加成, 大海加成, 烟花加成, 散步景点",
+				"size": "2×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 118 行（编号 81）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 combination.txt 第 2 行（编号 0）、combination.txt 第 3 行（编号 1）、combination.txt 第 4 行（编号 2）、combination.txt 第 5 行（编号 48）、combination.txt 第 6 行（编号 49）、combination.txt 第 27 行（编号 23）、kounyuu.txt 第 78 行（编号 76）"
+		},
+		{
+			"id": "facility-f100",
+			"names": {
+				"zh-Hans": "洞窟",
+				"zh-Hant": "洞窟",
+				"ja": "洞窟",
+				"en": "Cave"
+			},
+			"category": "设施·观光",
+			"stats": {
+				"need": "商店：洞窟",
+				"build": 476000,
+				"monthly": 2300,
+				"fee": "1,550 → 2,350 (Lv9)",
+				"appeal": "21 → 36 (Lv9)",
+				"pop": "年轻人 50 外国人 100",
+				"groups": "树木加成, 花加成, 水果加成, 大海加成, 烟花加成, 探险景点",
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 119 行（编号 100）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 combination.txt 第 2 行（编号 0）、combination.txt 第 3 行（编号 1）、combination.txt 第 4 行（编号 2）、combination.txt 第 5 行（编号 48）、combination.txt 第 6 行（编号 49）、combination.txt 第 39 行（编号 35）、kounyuu.txt 第 79 行（编号 77）"
+		},
+		{
+			"id": "facility-f132",
+			"names": {
+				"zh-Hans": "图腾柱",
+				"zh-Hant": "圖騰柱"
+			},
+			"category": "设施·观光",
+			"stats": {
+				"need": "度假村等级 S",
+				"build": 518400,
+				"monthly": 2400,
+				"fee": "1,600 → 2,400 (Lv9)",
+				"appeal": "22 → 37 (Lv9)",
+				"pop": "家人 150",
+				"groups": "树木加成, 花加成, 水果加成, 大海加成, 烟花加成, 回忆景点",
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 120 行（编号 132）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 combination.txt 第 2 行（编号 0）、combination.txt 第 3 行（编号 1）、combination.txt 第 4 行（编号 2）、combination.txt 第 5 行（编号 48）、combination.txt 第 6 行（编号 49）、combination.txt 第 49 行（编号 45）、events.txt 第 105 行（编号 127）"
+		},
+		{
+			"id": "facility-f111",
+			"names": {
+				"zh-Hans": "水族馆",
+				"zh-Hant": "水族館",
+				"ja": "水族館",
+				"en": "Aquarium"
+			},
+			"category": "设施·观光",
+			"stats": {
+				"need": "洽谈：开设水族馆",
+				"build": 562400,
+				"monthly": 2500,
+				"fee": "1,650 → 2,500 (Lv9)",
+				"appeal": "22 → 39 (Lv9)",
+				"pop": "年轻人 100 家人 50",
+				"groups": "树木加成, 花加成, 水果加成, 大海加成, 烟花加成, 展览景点",
+				"size": "2×1",
+				"consultation": "开设水族馆：年 ≥ 10 且 月 ≥ 4；费用 50 鱼奖章；目标 1300"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 121 行（编号 111）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 combination.txt 第 2 行（编号 0）、combination.txt 第 3 行（编号 1）、combination.txt 第 4 行（编号 2）、combination.txt 第 5 行（编号 48）、combination.txt 第 6 行（编号 49）、combination.txt 第 37 行（编号 33）、soudan.txt 第 24 行（编号 22）"
+		},
+		{
+			"id": "facility-f80",
+			"names": {
+				"zh-Hans": "动物园",
+				"zh-Hant": "動物園",
+				"ja": "動物園",
+				"en": "Zoo"
+			},
+			"category": "设施·休闲",
+			"stats": {
+				"need": "休闲印章册7 #3",
+				"build": 608000,
+				"monthly": 2600,
+				"fee": "1,700 → 2,550 (Lv9)",
+				"appeal": "23 → 40 (Lv9)",
+				"pop": "年轻人 75 家人 75",
+				"groups": "树木加成, 花加成, 水果加成, 大海加成, 烟花加成, 心动景点",
+				"size": "2×1",
+				"stampGoal": "年轻人旅店人气≥450"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 122 行（编号 80）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 combination.txt 第 2 行（编号 0）、combination.txt 第 3 行（编号 1）、combination.txt 第 4 行（编号 2）、combination.txt 第 5 行（编号 48）、combination.txt 第 6 行（编号 49）、combination.txt 第 29 行（编号 25）、events.txt 第 527 行（编号 598）、stamp.txt 第 37 行（编号 23）"
+		},
+		{
+			"id": "facility-f83",
+			"names": {
+				"zh-Hans": "展望台",
+				"zh-Hant": "瞭望台",
+				"ja": "展望台",
+				"en": "Observation Deck"
+			},
+			"category": "设施·观光",
+			"stats": {
+				"need": "商店：展望台",
+				"build": 655200,
+				"monthly": 2700,
+				"fee": "1,750 → 2,650 (Lv9)",
+				"appeal": "24 → 39 (Lv9)",
+				"pop": "家人 100 外国人 50",
+				"groups": "树木加成, 花加成, 水果加成, 大海加成, 烟花加成, 绝景景点",
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 123 行（编号 83）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 combination.txt 第 2 行（编号 0）、combination.txt 第 3 行（编号 1）、combination.txt 第 4 行（编号 2）、combination.txt 第 5 行（编号 48）、combination.txt 第 6 行（编号 49）、combination.txt 第 31 行（编号 27）、kounyuu.txt 第 82 行（编号 80）"
+		},
+		{
+			"id": "facility-f99",
+			"names": {
+				"zh-Hans": "屋形船",
+				"zh-Hant": "屋形船",
+				"ja": "屋形船",
+				"en": "Pleasure Boat"
+			},
+			"category": "设施·观光",
+			"stats": {
+				"need": "洽谈：开设屋形船",
+				"build": 704000,
+				"monthly": 2700,
+				"fee": "1,750 → 2,650 (Lv9)",
+				"appeal": "24 → 41 (Lv9)",
+				"pop": "名流 150",
+				"groups": "树木加成, 花加成, 水果加成, 大海加成, 烟花加成, 风情景点",
+				"size": "2×1",
+				"consultation": "开设屋形船：已解锁栈桥 且 年 ≥ 12 且 月 ≥ 4；费用 450,000 金钱；目标 1500"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 124 行（编号 99）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 combination.txt 第 2 行（编号 0）、combination.txt 第 3 行（编号 1）、combination.txt 第 4 行（编号 2）、combination.txt 第 5 行（编号 48）、combination.txt 第 6 行（编号 49）、combination.txt 第 45 行（编号 41）、soudan.txt 第 26 行（编号 24）"
+		},
+		{
+			"id": "facility-f122",
+			"names": {
+				"zh-Hans": "水上运动场",
+				"zh-Hant": "水上遊樂區",
+				"ja": "水上ｱｽﾚﾁｯｸ",
+				"en": "Floating Sports Area"
+			},
+			"stats": {
+				"build": 754400,
+				"monthly": 2800,
+				"appeal": "25",
+				"pop": "年轻人 50 家人 100",
+				"size": "2×2"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 125 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-f84",
+			"names": {
+				"zh-Hans": "温泉",
+				"zh-Hant": "溫泉",
+				"ja": "温泉",
+				"en": "Hot Spring"
+			},
+			"category": "设施·观光",
+			"stats": {
+				"need": "商店：温泉",
+				"build": 806400,
+				"monthly": 2900,
+				"fee": "1,850 → 2,800 (Lv9)",
+				"appeal": "26 → 43 (Lv9)",
+				"pop": "名流 150",
+				"groups": "树木加成, 花加成, 水果加成, 大海加成, 烟花加成, 放松景点",
+				"size": "2×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 126 行（编号 84）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 combination.txt 第 2 行（编号 0）、combination.txt 第 3 行（编号 1）、combination.txt 第 4 行（编号 2）、combination.txt 第 5 行（编号 48）、combination.txt 第 6 行（编号 49）、combination.txt 第 24 行（编号 20）、kounyuu.txt 第 84 行（编号 82）"
+		},
+		{
+			"id": "facility-f82",
+			"names": {
+				"zh-Hans": "游乐场",
+				"zh-Hant": "遊樂園",
+				"ja": "遊園地",
+				"en": "Amusement Park"
+			},
+			"stats": {
+				"build": 840000,
+				"monthly": 3000,
+				"appeal": "26",
+				"pop": "年轻人 150",
+				"size": "2×2"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 127 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "facility-f91",
+			"names": {
+				"zh-Hans": "开罗君沙雕",
+				"zh-Hant": "開羅君的沙雕"
+			},
+			"category": "设施·观光",
+			"stats": {
+				"need": "洽谈：想建造我的雕像",
+				"build": 963200,
+				"monthly": 3000,
+				"fee": "1,900 → 2,850 (Lv9)",
+				"appeal": "26 → 41 (Lv9)",
+				"pop": "年轻人 50 家人 50 名流 50 外国人 50",
+				"groups": "树木加成, 花加成, 水果加成, 大海加成, 烟花加成, 沙之庆典景点",
+				"size": "1×1",
+				"consultation": "想建造我的雕像：开罗君已来访；费用 2,500,000 金钱；目标 3000"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 128 行（编号 91）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 combination.txt 第 2 行（编号 0）、combination.txt 第 3 行（编号 1）、combination.txt 第 4 行（编号 2）、combination.txt 第 5 行（编号 48）、combination.txt 第 6 行（编号 49）、combination.txt 第 42 行（编号 38）、soudan.txt 第 30 行（编号 28）"
+		},
+		{
+			"id": "facility-f140",
+			"names": {
+				"zh-Hans": "开罗君千钧一发",
+				"zh-Hant": "開羅君千鈞一髮"
+			},
+			"category": "设施·休闲",
+			"stats": {
+				"need": "开罗印章册 #4",
+				"build": 999000,
+				"monthly": 3000,
+				"fee": "1,900 → 2,850 (Lv9)",
+				"appeal": "26 → 41 (Lv9)",
+				"pop": "年轻人 50 家人 50 名流 50 外国人 50",
+				"groups": "树木加成, 花加成, 水果加成, 大海加成, 烟花加成",
+				"size": "1×1",
+				"stampGoal": "旅店人气合计≥11000"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 129 行（编号 140）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 combination.txt 第 2 行（编号 0）、combination.txt 第 3 行（编号 1）、combination.txt 第 4 行（编号 2）、combination.txt 第 5 行（编号 48）、combination.txt 第 6 行（编号 49）、events.txt 第 546 行（编号 665）、stamp.txt 第 41 行（编号 39）"
+		},
+		{
+			"id": "facility-f141",
+			"names": {
+				"zh-Hans": "烟花",
+				"zh-Hant": "煙火",
+				"ja": "花火",
+				"en": "Fireworks"
+			},
+			"category": "设施·休闲",
+			"stats": {
+				"need": "开罗印章册 #3",
+				"build": 999000,
+				"monthly": 3000,
+				"appeal": "20",
+				"pop": "年轻人 50 家人 50 名流 50 外国人 50",
+				"groups": "烟花加成*",
+				"size": "1×1",
+				"stampGoal": "旅店人气合计≥5000"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 130 行（编号 141）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 combination.txt 第 6 行（编号 49）、events.txt 第 545 行（编号 664）、stamp.txt 第 41 行（编号 39）"
+		},
+		{
+			"id": "facility-f142",
+			"names": {
+				"zh-Hans": "开罗姬气球",
+				"zh-Hant": "開羅姬氣球"
+			},
+			"category": "设施·休闲",
+			"stats": {
+				"need": "开罗印章册 #2",
+				"build": 999000,
+				"monthly": 3000,
+				"fee": "1,900 → 2,850 (Lv9)",
+				"appeal": "26 → 41 (Lv9)",
+				"pop": "年轻人 50 家人 50 名流 50 外国人 50",
+				"groups": "树木加成, 花加成, 水果加成, 大海加成, 烟花加成",
+				"size": "1×1",
+				"stampGoal": "住宿费≥37500"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 131 行（编号 142）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 combination.txt 第 2 行（编号 0）、combination.txt 第 3 行（编号 1）、combination.txt 第 4 行（编号 2）、combination.txt 第 5 行（编号 48）、combination.txt 第 6 行（编号 49）、events.txt 第 544 行（编号 663）、stamp.txt 第 41 行（编号 39）"
+		},
+		{
+			"id": "facility-f143",
+			"names": {
+				"zh-Hans": "歪罗君喷泉",
+				"zh-Hant": "歪羅君噴水池"
+			},
+			"category": "设施·休闲",
+			"stats": {
+				"need": "开罗印章册 #1",
+				"build": 999000,
+				"monthly": 3000,
+				"fee": "1,900 → 2,850 (Lv9)",
+				"appeal": "26 → 41 (Lv9)",
+				"pop": "年轻人 50 家人 50 名流 50 外国人 50",
+				"groups": "树木加成, 花加成, 水果加成, 大海加成, 烟花加成",
+				"size": "1×1",
+				"stampGoal": "商品126个以上"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 132 行（编号 143）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 combination.txt 第 2 行（编号 0）、combination.txt 第 3 行（编号 1）、combination.txt 第 4 行（编号 2）、combination.txt 第 5 行（编号 48）、combination.txt 第 6 行（编号 49）、events.txt 第 543 行（编号 662）、stamp.txt 第 41 行（编号 39）"
+		}
+	]
+}

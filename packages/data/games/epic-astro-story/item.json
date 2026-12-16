@@ -1,0 +1,1291 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "epic-astro-story",
+	"type": "item",
+	"label": "道具、材料与开发项目",
+	"columns": {
+		"need": {
+			"label": "获取途径与前置"
+		},
+		"materials": {
+			"label": "材料"
+		},
+		"price": {
+			"label": "价格（G）"
+		},
+		"cost": {
+			"label": "研究费用"
+		},
+		"time": {
+			"label": "栽培或开采时间"
+		},
+		"effect": {
+			"label": "效果"
+		}
+	},
+	"items": [
+		{
+			"id": "item-it0",
+			"names": {
+				"zh-Hans": "食材",
+				"zh-Hant": "食材",
+				"ja": "食材",
+				"en": "Food"
+			},
+			"category": "材料",
+			"stats": {
+				"need": "初始可用",
+				"price": 20,
+				"time": 40
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 1 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "item-it1",
+			"names": {
+				"zh-Hans": "高级食材",
+				"zh-Hant": "高級食材",
+				"ja": "高級食材",
+				"en": "Fancy Food"
+			},
+			"category": "材料",
+			"stats": {
+				"need": "开发 高级食材加工",
+				"materials": "食材",
+				"price": 30,
+				"time": 40
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 2 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 items.txt 第 81 行、items.txt 第 1 行"
+		},
+		{
+			"id": "item-it2",
+			"names": {
+				"zh-Hans": "酒精",
+				"zh-Hant": "酒精",
+				"ja": "エタノール",
+				"en": "Ethanol"
+			},
+			"category": "材料",
+			"stats": {
+				"need": "开发 乙醇加工",
+				"materials": "食材 ×2",
+				"price": 60,
+				"time": 60
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 3 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 items.txt 第 82 行、items.txt 第 1 行"
+		},
+		{
+			"id": "item-it3",
+			"names": {
+				"zh-Hans": "岩石",
+				"zh-Hant": "岩石",
+				"ja": "岩石",
+				"en": "Rock"
+			},
+			"category": "材料",
+			"stats": {
+				"need": "初始可用",
+				"price": 30,
+				"time": 40
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 4 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "item-it4",
+			"names": {
+				"zh-Hans": "铁矿石",
+				"zh-Hant": "鐵礦石",
+				"ja": "鉄鉱石",
+				"en": "Iron Ore"
+			},
+			"category": "材料",
+			"stats": {
+				"need": "开发 铁矿石开采",
+				"price": 40,
+				"time": 40
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 5 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 items.txt 第 85 行"
+		},
+		{
+			"id": "item-it5",
+			"names": {
+				"zh-Hans": "超合金",
+				"zh-Hant": "超合金",
+				"ja": "超合金",
+				"en": "Superalloy"
+			},
+			"category": "材料",
+			"stats": {
+				"need": "开发 超合金加工",
+				"materials": "铁矿石",
+				"price": 60,
+				"time": 40
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 6 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 items.txt 第 83 行、items.txt 第 5 行"
+		},
+		{
+			"id": "item-it6",
+			"names": {
+				"zh-Hans": "稀有金属",
+				"zh-Hant": "稀有金屬",
+				"ja": "レアメタル",
+				"en": "Rare Metal"
+			},
+			"category": "材料",
+			"stats": {
+				"need": "开发 稀有金属开采",
+				"price": 50,
+				"time": 60
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 7 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 items.txt 第 86 行"
+		},
+		{
+			"id": "item-it7",
+			"names": {
+				"zh-Hans": "电子芯片",
+				"zh-Hant": "電子晶片",
+				"ja": "電子チップ",
+				"en": "Circuit"
+			},
+			"category": "材料",
+			"stats": {
+				"need": "开发 电子芯片加工",
+				"materials": "稀有金属",
+				"price": 75,
+				"time": 80
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 8 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 items.txt 第 84 行、items.txt 第 7 行"
+		},
+		{
+			"id": "item-it8",
+			"names": {
+				"zh-Hans": "宝石",
+				"zh-Hant": "寶石",
+				"ja": "宝石",
+				"en": "Jewel"
+			},
+			"category": "材料",
+			"stats": {
+				"need": "开发 宝石开采",
+				"price": 100,
+				"time": 120
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 9 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 items.txt 第 87 行"
+		},
+		{
+			"id": "item-it9",
+			"names": {
+				"zh-Hans": "石油",
+				"zh-Hant": "石油",
+				"ja": "石油",
+				"en": "Oil"
+			},
+			"category": "材料",
+			"stats": {
+				"need": "开发 石油开采",
+				"price": 40,
+				"time": 60
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 10 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 items.txt 第 88 行"
+		},
+		{
+			"id": "item-it10",
+			"names": {
+				"zh-Hans": "热狗面包",
+				"zh-Hant": "熱狗麵包",
+				"ja": "コッペパン",
+				"en": "Rolls"
+			},
+			"category": "商品",
+			"stats": {
+				"need": "初始可用",
+				"materials": "食材",
+				"price": 35
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 11 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 items.txt 第 1 行"
+		},
+		{
+			"id": "item-it11",
+			"names": {
+				"zh-Hans": "三明治",
+				"zh-Hant": "三明治",
+				"ja": "サンドイッチ",
+				"en": "Sandwiches"
+			},
+			"category": "商品",
+			"stats": {
+				"need": "烹饪 Lv. 1+",
+				"materials": "食材",
+				"price": 43
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 12 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 technique.txt 第 1 行、items.txt 第 1 行"
+		},
+		{
+			"id": "item-it12",
+			"names": {
+				"zh-Hans": "汉堡包",
+				"zh-Hant": "漢堡包",
+				"ja": "ハンバーガー",
+				"en": "Hamburgers"
+			},
+			"category": "商品",
+			"stats": {
+				"need": "烹饪 Lv. 2+",
+				"materials": "食材 ×3",
+				"price": 153,
+				"cost": 2500
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 13 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 technique.txt 第 1 行、items.txt 第 1 行"
+		},
+		{
+			"id": "item-it13",
+			"names": {
+				"zh-Hans": "巧克力海螺面包",
+				"zh-Hant": "巧克力海螺麵包",
+				"ja": "チョココロネ",
+				"en": "Eclairs"
+			},
+			"category": "商品",
+			"stats": {
+				"need": "烹饪 Lv. 2+",
+				"materials": "食材 ×2",
+				"price": 94,
+				"cost": 2000
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 14 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 technique.txt 第 1 行、items.txt 第 1 行"
+		},
+		{
+			"id": "item-it14",
+			"names": {
+				"zh-Hans": "巧克力蛋糕",
+				"zh-Hant": "巧克力蛋糕",
+				"ja": "チョコレートケーキ",
+				"en": "Chocolate Cakes"
+			},
+			"category": "商品",
+			"stats": {
+				"need": "烹饪 Lv. 3+",
+				"materials": "高级食材",
+				"price": 88,
+				"cost": 4000
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 15 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 technique.txt 第 1 行、items.txt 第 2 行"
+		},
+		{
+			"id": "item-it15",
+			"names": {
+				"zh-Hans": "俄式炒牛肉",
+				"zh-Hant": "俄式炒牛肉",
+				"ja": "ビーフストロガノフ",
+				"en": "Beef Stroganoff"
+			},
+			"category": "商品",
+			"stats": {
+				"need": "烹饪 Lv. 3+",
+				"materials": "高级食材 ×2",
+				"price": 189,
+				"cost": 5000
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 16 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 technique.txt 第 1 行、items.txt 第 2 行"
+		},
+		{
+			"id": "item-it16",
+			"names": {
+				"zh-Hans": "结婚蛋糕",
+				"zh-Hant": "結婚蛋糕",
+				"ja": "ウェディングケーキ",
+				"en": "Wedding Cakes"
+			},
+			"category": "商品",
+			"stats": {
+				"need": "烹饪 Lv. 4+",
+				"materials": "高级食材 ×2",
+				"price": 201,
+				"cost": 8000
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 17 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 technique.txt 第 1 行、items.txt 第 2 行"
+		},
+		{
+			"id": "item-it17",
+			"names": {
+				"zh-Hans": "鹅肝牛排",
+				"zh-Hant": "鵝肝牛排",
+				"ja": "フォアグラステーキ",
+				"en": "Foie Gras Steaks"
+			},
+			"category": "商品",
+			"stats": {
+				"need": "烹饪 Lv. 4+",
+				"materials": "高级食材 ×3",
+				"price": 319,
+				"cost": 10000
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 18 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 technique.txt 第 1 行、items.txt 第 2 行"
+		},
+		{
+			"id": "item-it18",
+			"names": {
+				"zh-Hans": "水壶",
+				"zh-Hant": "水壺",
+				"ja": "やかん",
+				"en": "Teapots"
+			},
+			"category": "商品",
+			"stats": {
+				"need": "机械 Lv. 1+",
+				"materials": "铁矿石",
+				"price": 70,
+				"cost": 500
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 19 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 technique.txt 第 2 行、items.txt 第 5 行"
+		},
+		{
+			"id": "item-it19",
+			"names": {
+				"zh-Hans": "山地自行车",
+				"zh-Hant": "山地自行車",
+				"ja": "マウンテンバイク",
+				"en": "Mountain Bikes"
+			},
+			"category": "商品",
+			"stats": {
+				"need": "机械 Lv. 2+",
+				"materials": "铁矿石 ×2",
+				"price": 156,
+				"cost": 2000
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 20 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 technique.txt 第 2 行、items.txt 第 5 行"
+		},
+		{
+			"id": "item-it20",
+			"names": {
+				"zh-Hans": "石油加热器",
+				"zh-Hant": "石油加熱器",
+				"ja": "石油ストーブ",
+				"en": "Oil Heaters"
+			},
+			"category": "商品",
+			"stats": {
+				"need": "机械 Lv. 2+",
+				"materials": "铁矿石、石油 ×2",
+				"price": 282,
+				"cost": 6000
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 21 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 technique.txt 第 2 行、items.txt 第 5 行、items.txt 第 10 行"
+		},
+		{
+			"id": "item-it21",
+			"names": {
+				"zh-Hans": "摩托车",
+				"zh-Hant": "摩托車",
+				"ja": "オートバイ",
+				"en": "Motorcycles"
+			},
+			"category": "商品",
+			"stats": {
+				"need": "机械 Lv. 3+",
+				"materials": "铁矿石 ×2、石油 ×3",
+				"price": 510,
+				"cost": 7000
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 22 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 technique.txt 第 2 行、items.txt 第 5 行、items.txt 第 10 行"
+		},
+		{
+			"id": "item-it22",
+			"names": {
+				"zh-Hans": "卡车",
+				"zh-Hant": "卡車",
+				"ja": "トラック",
+				"en": "Trucks"
+			},
+			"category": "商品",
+			"stats": {
+				"need": "机械 Lv. 3+",
+				"materials": "超合金 ×2、石油 ×3",
+				"price": 660,
+				"cost": 8000
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 23 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 technique.txt 第 2 行、items.txt 第 6 行、items.txt 第 10 行"
+		},
+		{
+			"id": "item-it23",
+			"names": {
+				"zh-Hans": "跑车",
+				"zh-Hant": "跑車",
+				"ja": "スポーツカー",
+				"en": "Sportscars"
+			},
+			"category": "商品",
+			"stats": {
+				"need": "机械 Lv. 4+",
+				"materials": "超合金 ×3、石油 ×3",
+				"price": 885,
+				"cost": 12000
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 24 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 technique.txt 第 2 行、items.txt 第 6 行、items.txt 第 10 行"
+		},
+		{
+			"id": "item-it24",
+			"names": {
+				"zh-Hans": "战车",
+				"zh-Hant": "戰車",
+				"ja": "戦車",
+				"en": "Tanks"
+			},
+			"category": "商品",
+			"stats": {
+				"need": "机械 Lv. 4+",
+				"materials": "超合金 ×4、石油 ×4",
+				"price": 1260,
+				"cost": 15000
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 25 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 technique.txt 第 2 行、items.txt 第 6 行、items.txt 第 10 行"
+		},
+		{
+			"id": "item-it25",
+			"names": {
+				"zh-Hans": "小型飞碟",
+				"zh-Hant": "小型飛碟",
+				"ja": "小型UFO",
+				"en": "Small UFOs"
+			},
+			"category": "商品",
+			"stats": {
+				"need": "机械 Lv. 4+ 电子 Lv. 3+",
+				"materials": "超合金 ×3、电子芯片 ×3",
+				"price": 1275,
+				"cost": 20000
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 26 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 technique.txt 第 2 行、technique.txt 第 3 行、items.txt 第 6 行、items.txt 第 8 行"
+		},
+		{
+			"id": "item-it26",
+			"names": {
+				"zh-Hans": "环保车",
+				"zh-Hant": "環保車",
+				"ja": "ECOカー",
+				"en": "Eco Cars"
+			},
+			"category": "商品",
+			"stats": {
+				"need": "机械 Lv. 4+",
+				"materials": "超合金 ×3、酒精 ×2",
+				"price": 945,
+				"cost": 16000
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 27 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 technique.txt 第 2 行、items.txt 第 6 行、items.txt 第 3 行"
+		},
+		{
+			"id": "item-it27",
+			"names": {
+				"zh-Hans": "高级手表",
+				"zh-Hant": "高級手錶",
+				"ja": "高級腕時計",
+				"en": "Fancy Wristwatches"
+			},
+			"category": "商品",
+			"stats": {
+				"need": "机械 Lv. 2+",
+				"materials": "铁矿石 ×2、宝石",
+				"price": 423,
+				"cost": 5000
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 28 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 technique.txt 第 2 行、items.txt 第 5 行、items.txt 第 9 行"
+		},
+		{
+			"id": "item-it28",
+			"names": {
+				"zh-Hans": "等离子电视",
+				"zh-Hant": "等離子電視",
+				"ja": "プラズマテレビ",
+				"en": "Plasma TVs"
+			},
+			"category": "商品",
+			"stats": {
+				"need": "机械 Lv. 3+",
+				"materials": "铁矿石 ×2、稀有金属 ×2",
+				"price": 423,
+				"cost": 8000
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 29 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 technique.txt 第 2 行、items.txt 第 5 行、items.txt 第 7 行"
+		},
+		{
+			"id": "item-it29",
+			"names": {
+				"zh-Hans": "家庭影院套装",
+				"zh-Hant": "家庭影院套裝",
+				"ja": "ホームシアターセット",
+				"en": "Home Theater Sets"
+			},
+			"category": "商品",
+			"stats": {
+				"need": "机械 Lv. 4+",
+				"materials": "铁矿石 ×3、稀有金属 ×3",
+				"price": 661,
+				"cost": 12000
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 30 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 technique.txt 第 2 行、items.txt 第 5 行、items.txt 第 7 行"
+		},
+		{
+			"id": "item-it30",
+			"names": {
+				"zh-Hans": "5.1声道音箱",
+				"zh-Hant": "5.1聲道音箱",
+				"ja": "5.1chスピーカー",
+				"en": "5.1ch Speaker Sets"
+			},
+			"category": "商品",
+			"stats": {
+				"need": "机械 Lv. 3+",
+				"materials": "铁矿石 ×3、稀有金属",
+				"price": 365,
+				"cost": 6000
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 31 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 technique.txt 第 2 行、items.txt 第 5 行、items.txt 第 7 行"
+		},
+		{
+			"id": "item-it31",
+			"names": {
+				"zh-Hans": "微型计算机",
+				"zh-Hant": "微型電腦",
+				"ja": "マイコン",
+				"en": "Micro Computers"
+			},
+			"category": "商品",
+			"stats": {
+				"need": "机械 Lv. 1+ 电子 Lv. 1+",
+				"materials": "铁矿石、稀有金属",
+				"price": 202,
+				"cost": 2000
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 32 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 technique.txt 第 2 行、technique.txt 第 3 行、items.txt 第 5 行、items.txt 第 7 行"
+		},
+		{
+			"id": "item-it32",
+			"names": {
+				"zh-Hans": "笔记本电脑",
+				"zh-Hant": "筆記型電腦",
+				"ja": "ノートパソコン",
+				"en": "Laptops"
+			},
+			"category": "商品",
+			"stats": {
+				"need": "机械 Lv. 2+ 电子 Lv. 2+",
+				"materials": "铁矿石、电子芯片",
+				"price": 270,
+				"cost": 5000
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 33 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 technique.txt 第 2 行、technique.txt 第 3 行、items.txt 第 5 行、items.txt 第 8 行"
+		},
+		{
+			"id": "item-it33",
+			"names": {
+				"zh-Hans": "巨型计算机",
+				"zh-Hant": "巨型電腦",
+				"ja": "スーパーコンピュータ",
+				"en": "Supercomputers"
+			},
+			"category": "商品",
+			"stats": {
+				"need": "机械 Lv. 3+ 电子 Lv. 3+",
+				"materials": "超合金 ×2、电子芯片 ×2",
+				"price": 661,
+				"cost": 10000
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 34 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 technique.txt 第 2 行、technique.txt 第 3 行、items.txt 第 6 行、items.txt 第 8 行"
+		},
+		{
+			"id": "item-it34",
+			"names": {
+				"zh-Hans": "量子计算机",
+				"zh-Hant": "量子電腦",
+				"ja": "量子コンピューター",
+				"en": "Atomic Computers"
+			},
+			"category": "商品",
+			"stats": {
+				"need": "机械 Lv. 3+ 电子 Lv. 4+",
+				"materials": "酒精 ×4、电子芯片 ×4",
+				"price": 1377,
+				"cost": 20000
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 35 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 technique.txt 第 2 行、technique.txt 第 3 行、items.txt 第 3 行、items.txt 第 8 行"
+		},
+		{
+			"id": "item-it67",
+			"names": {
+				"zh-Hans": "开采场",
+				"zh-Hant": "開採場"
+			},
+			"category": "研究",
+			"stats": {
+				"need": "开采 Lv. 1+",
+				"cost": 1000,
+				"effect": "解锁设施： 开采场"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 68 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 technique.txt 第 6 行、chips.txt 第 23 行（编号 103）"
+		},
+		{
+			"id": "item-it68",
+			"names": {
+				"zh-Hans": "材料加工厂",
+				"zh-Hant": "材料加工廠"
+			},
+			"category": "研究",
+			"stats": {
+				"need": "加工 Lv. 1+",
+				"cost": 3000,
+				"effect": "解锁设施： 材料加工厂"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 69 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 technique.txt 第 4 行、chips.txt 第 24 行（编号 129）"
+		},
+		{
+			"id": "item-it69",
+			"names": {
+				"zh-Hans": "桥",
+				"zh-Hant": "橋",
+				"ja": "橋",
+				"en": "Bridge"
+			},
+			"category": "研究",
+			"stats": {
+				"cost": 5000,
+				"effect": "解锁设施： 桥梁"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 70 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 chips.txt 第 14 行"
+		},
+		{
+			"id": "item-it70",
+			"names": {
+				"zh-Hans": "花坛",
+				"zh-Hant": "花壇"
+			},
+			"category": "研究",
+			"stats": {
+				"cost": 500,
+				"effect": "解锁设施： 花坛"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 71 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 chips.txt 第 36 行"
+		},
+		{
+			"id": "item-it71",
+			"names": {
+				"zh-Hans": "烹饪技能书",
+				"zh-Hant": "烹飪技能書"
+			},
+			"category": "研究",
+			"stats": {
+				"cost": 500,
+				"effect": "掌握 烹饪 Lv. 1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 72 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 technique.txt 第 1 行"
+		},
+		{
+			"id": "item-it72",
+			"names": {
+				"zh-Hans": "机械技能书",
+				"zh-Hant": "機械技能書"
+			},
+			"category": "研究",
+			"stats": {
+				"cost": 2000,
+				"effect": "掌握 机械 Lv. 1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 73 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 technique.txt 第 2 行"
+		},
+		{
+			"id": "item-it73",
+			"names": {
+				"zh-Hans": "电子技能书",
+				"zh-Hant": "電子技能書"
+			},
+			"category": "研究",
+			"stats": {
+				"cost": 4000,
+				"effect": "掌握 电子 Lv. 1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 74 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 technique.txt 第 3 行"
+		},
+		{
+			"id": "item-it74",
+			"names": {
+				"zh-Hans": "开采技能书",
+				"zh-Hant": "開採技能書",
+				"ja": "採掘の技術書",
+				"en": "Mining Specs"
+			},
+			"category": "研究",
+			"stats": {
+				"cost": 3000,
+				"effect": "掌握 开采 Lv. 1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 75 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 technique.txt 第 6 行"
+		},
+		{
+			"id": "item-it75",
+			"names": {
+				"zh-Hans": "加工技能书",
+				"zh-Hant": "加工技能書",
+				"ja": "加工の技術書",
+				"en": "Processing Specs"
+			},
+			"category": "研究",
+			"stats": {
+				"cost": 3000,
+				"effect": "掌握 加工 Lv. 1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 76 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 technique.txt 第 4 行"
+		},
+		{
+			"id": "item-it76",
+			"names": {
+				"zh-Hans": "拆除技能书",
+				"zh-Hant": "拆除技能書"
+			},
+			"category": "研究",
+			"stats": {
+				"cost": 3000,
+				"effect": "掌握 拆除 Lv. 1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 77 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 technique.txt 第 5 行"
+		},
+		{
+			"id": "item-it77",
+			"names": {
+				"zh-Hans": "武器技能书",
+				"zh-Hant": "武器技能書"
+			},
+			"category": "研究",
+			"stats": {
+				"cost": 500,
+				"effect": "掌握 武器 Lv. 1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 78 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 technique.txt 第 7 行"
+		},
+		{
+			"id": "item-it78",
+			"names": {
+				"zh-Hans": "防具技能书",
+				"zh-Hant": "防具技能書"
+			},
+			"category": "研究",
+			"stats": {
+				"cost": 1500,
+				"effect": "掌握 装甲 Lv. 1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 79 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 technique.txt 第 8 行"
+		},
+		{
+			"id": "item-it79",
+			"names": {
+				"zh-Hans": "火箭技能书",
+				"zh-Hant": "火箭技能書"
+			},
+			"category": "研究",
+			"stats": {
+				"cost": 2000,
+				"effect": "掌握 火箭 Lv. 1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 80 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 technique.txt 第 9 行"
+		},
+		{
+			"id": "item-it80",
+			"names": {
+				"zh-Hans": "高级食材加工",
+				"zh-Hant": "高級食材加工",
+				"ja": "高級食材の加工",
+				"en": "Fancy Food Processing"
+			},
+			"category": "研究",
+			"stats": {
+				"need": "加工 Lv. 1+",
+				"cost": 1500,
+				"effect": "发现 高级食材"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 81 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 technique.txt 第 4 行、items.txt 第 2 行"
+		},
+		{
+			"id": "item-it81",
+			"names": {
+				"zh-Hans": "乙醇加工",
+				"zh-Hant": "乙醇加工",
+				"ja": "エタノールの加工",
+				"en": "Ethanol Processing"
+			},
+			"category": "研究",
+			"stats": {
+				"need": "烹饪 Lv. 3+ 加工 Lv. 3+",
+				"cost": 8000,
+				"effect": "发现 酒精"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 82 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 technique.txt 第 1 行、technique.txt 第 4 行、items.txt 第 3 行"
+		},
+		{
+			"id": "item-it82",
+			"names": {
+				"zh-Hans": "超合金加工",
+				"zh-Hant": "超合金加工",
+				"ja": "超合金の加工",
+				"en": "Superalloy Processing"
+			},
+			"category": "研究",
+			"stats": {
+				"need": "加工 Lv. 2+",
+				"cost": 5000,
+				"effect": "发现 超合金"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 83 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 technique.txt 第 4 行、items.txt 第 6 行"
+		},
+		{
+			"id": "item-it83",
+			"names": {
+				"zh-Hans": "电子芯片加工",
+				"zh-Hant": "電子晶片加工",
+				"ja": "電子チップの加工",
+				"en": "Circuit Processing"
+			},
+			"category": "研究",
+			"stats": {
+				"need": "加工 Lv. 3+",
+				"cost": 8000,
+				"effect": "发现 电子芯片"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 84 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 technique.txt 第 4 行、items.txt 第 8 行"
+		},
+		{
+			"id": "item-it84",
+			"names": {
+				"zh-Hans": "铁矿石开采",
+				"zh-Hant": "鐵礦石開採",
+				"ja": "鉄鉱石の採掘",
+				"en": "Iron Ore Mining"
+			},
+			"category": "研究",
+			"stats": {
+				"need": "开采 Lv. 1+",
+				"cost": 4000,
+				"effect": "发现 铁矿石"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 85 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 technique.txt 第 6 行、items.txt 第 5 行"
+		},
+		{
+			"id": "item-it85",
+			"names": {
+				"zh-Hans": "稀有金属开采",
+				"zh-Hant": "稀有金屬開採",
+				"ja": "レアメタルの採掘",
+				"en": "Rare Metal Mining"
+			},
+			"category": "研究",
+			"stats": {
+				"need": "开采 Lv. 2+",
+				"cost": 4000,
+				"effect": "发现 稀有金属"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 86 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 technique.txt 第 6 行、items.txt 第 7 行"
+		},
+		{
+			"id": "item-it86",
+			"names": {
+				"zh-Hans": "宝石开采",
+				"zh-Hant": "寶石開採",
+				"ja": "宝石の採掘",
+				"en": "Jewel Mining"
+			},
+			"category": "研究",
+			"stats": {
+				"need": "开采 Lv. 3+",
+				"cost": 6000,
+				"effect": "发现 宝石"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 87 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 technique.txt 第 6 行、items.txt 第 9 行"
+		},
+		{
+			"id": "item-it87",
+			"names": {
+				"zh-Hans": "石油开采",
+				"zh-Hant": "石油開採",
+				"ja": "石油の採掘",
+				"en": "Oil Mining"
+			},
+			"category": "研究",
+			"stats": {
+				"need": "开采 Lv. 2+",
+				"cost": 4000,
+				"effect": "发现 石油"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 88 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 technique.txt 第 6 行、items.txt 第 10 行"
+		},
+		{
+			"id": "item-it88",
+			"names": {
+				"zh-Hans": "火箭扩张 1",
+				"zh-Hant": "火箭擴張 1"
+			},
+			"category": "研究",
+			"stats": {
+				"need": "火箭 Lv. 1+",
+				"cost": 4000,
+				"effect": "探索队人数+2"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 89 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 technique.txt 第 9 行"
+		},
+		{
+			"id": "item-it89",
+			"names": {
+				"zh-Hans": "火箭扩张 2",
+				"zh-Hant": "火箭擴張 2"
+			},
+			"category": "研究",
+			"stats": {
+				"need": "火箭 Lv. 2+",
+				"cost": 10000,
+				"effect": "探索队人数+2"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 90 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 technique.txt 第 9 行"
+		},
+		{
+			"id": "item-it90",
+			"names": {
+				"zh-Hans": "火箭扩张 3",
+				"zh-Hant": "火箭擴張 3"
+			},
+			"category": "研究",
+			"stats": {
+				"need": "火箭 Lv. 3+",
+				"cost": 20000,
+				"effect": "探索队人数+2"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 91 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 technique.txt 第 9 行"
+		},
+		{
+			"id": "item-it91",
+			"names": {
+				"zh-Hans": "火箭扩张 4",
+				"zh-Hant": "火箭擴張 4"
+			},
+			"category": "研究",
+			"stats": {
+				"need": "火箭 Lv. 4+",
+				"cost": 30000,
+				"effect": "探索队人数+2"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 92 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 technique.txt 第 9 行"
+		},
+		{
+			"id": "item-it92",
+			"names": {
+				"zh-Hans": "森林砍伐",
+				"zh-Hant": "森林砍伐",
+				"ja": "森林の伐採",
+				"en": "Logging"
+			},
+			"category": "研究",
+			"stats": {
+				"need": "拆除 Lv. 1+",
+				"cost": 4000
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 93 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 technique.txt 第 5 行"
+		},
+		{
+			"id": "item-it93",
+			"names": {
+				"zh-Hans": "巨岩拆除",
+				"zh-Hant": "巨岩拆除",
+				"ja": "大岩の撤去",
+				"en": "Boulder Removal"
+			},
+			"category": "研究",
+			"stats": {
+				"need": "拆除 Lv. 2+",
+				"cost": 15000
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 94 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 technique.txt 第 5 行"
+		},
+		{
+			"id": "item-it94",
+			"names": {
+				"zh-Hans": "山地拆除",
+				"zh-Hant": "山地拆除",
+				"ja": "山の撤去",
+				"en": "Hill Removal"
+			},
+			"category": "研究",
+			"stats": {
+				"need": "拆除 Lv. 3+",
+				"cost": 30000
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 95 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 technique.txt 第 5 行"
+		},
+		{
+			"id": "item-it95",
+			"names": {
+				"zh-Hans": "天文仪",
+				"zh-Hant": "天文儀",
+				"ja": "アストロスコープ",
+				"en": "Astroscope"
+			},
+			"category": "研究",
+			"stats": {
+				"cost": 1000
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 96 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "item-it96",
+			"names": {
+				"zh-Hans": "愤怒技能书",
+				"zh-Hant": "憤怒技能書",
+				"ja": "怒りのスキル本",
+				"en": "Skill Book: \"Rage\""
+			},
+			"category": "技能",
+			"stats": {
+				"effect": "传授 愤怒"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 97 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 skills.txt 第 1 行"
+		},
+		{
+			"id": "item-it97",
+			"names": {
+				"zh-Hans": "狙击技能书",
+				"zh-Hant": "狙擊技能書",
+				"ja": "狙撃のスキル本",
+				"en": "Skill Book: \"Sharpshooter\""
+			},
+			"category": "技能",
+			"stats": {
+				"effect": "传授 狙击"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 98 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 skills.txt 第 13 行"
+		},
+		{
+			"id": "item-it98",
+			"names": {
+				"zh-Hans": "防御技能书",
+				"zh-Hant": "防禦技能書",
+				"ja": "防御のスキル本",
+				"en": "Skill Book: \"Guard\""
+			},
+			"category": "技能",
+			"stats": {
+				"effect": "传授 防御"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 99 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 skills.txt 第 22 行"
+		},
+		{
+			"id": "item-it99",
+			"names": {
+				"zh-Hans": "恢复技能书",
+				"zh-Hant": "恢復技能書",
+				"ja": "回復のスキル本",
+				"en": "Skill Book: \"Recovery\""
+			},
+			"category": "技能",
+			"stats": {
+				"effect": "传授 恢复"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 100 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 skills.txt 第 4 行"
+		},
+		{
+			"id": "item-it100",
+			"names": {
+				"zh-Hans": "力量射击技能书",
+				"zh-Hant": "力量射擊技能書",
+				"ja": "パワーショットのスキル本",
+				"en": "Skill Book: \"Power Shot\""
+			},
+			"category": "技能",
+			"stats": {
+				"effect": "传授 力量射击"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 101 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 skills.txt 第 19 行（编号 18）"
+		},
+		{
+			"id": "item-it101",
+			"names": {
+				"zh-Hans": "强击技能书",
+				"zh-Hant": "強擊技能書",
+				"ja": "パワーストライクのスキル本",
+				"en": "Skill Book: \"Power Strike\""
+			},
+			"category": "技能",
+			"stats": {
+				"effect": "传授 强击"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 102 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 skills.txt 第 16 行（编号 15）"
+		},
+		{
+			"id": "item-it102",
+			"names": {
+				"zh-Hans": "鼓舞技能书",
+				"zh-Hant": "鼓舞技能書",
+				"ja": "鼓舞のスキル本",
+				"en": "Skill Book: \"Battle Cry\""
+			},
+			"category": "技能",
+			"stats": {
+				"effect": "传授 鼓舞"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 103 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 skills.txt 第 10 行（编号 9）"
+		},
+		{
+			"id": "item-it103",
+			"names": {
+				"zh-Hans": "同伴恢复技能书",
+				"zh-Hant": "同伴恢復技能書",
+				"ja": "仲間回復のスキル本",
+				"en": "Skill Book: \"Heal Allly\""
+			},
+			"category": "技能",
+			"stats": {
+				"effect": "传授 同伴恢复"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 104 行",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 skills.txt 第 7 行（编号 6）"
+		}
+	]
+}

@@ -1,0 +1,905 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "the-ramen-sensei",
+	"type": "dish",
+	"label": "速食面与速食汤底",
+	"columns": {
+		"kind": {
+			"label": "粗细 · 形状 · 加水率"
+		},
+		"flavor": {
+			"label": "风味"
+		},
+		"texture": {
+			"label": "口感"
+		},
+		"soup": {
+			"label": "汤底能力值"
+		},
+		"buy": {
+			"label": "商店价格",
+			"suffix": "G"
+		},
+		"price": {
+			"label": "出售价格",
+			"suffix": "G"
+		},
+		"cost": {
+			"label": "材料费",
+			"suffix": "G"
+		},
+		"obtain": {
+			"label": "获得方法"
+		}
+	},
+	"items": [
+		{
+			"id": "dish-1",
+			"names": {
+				"zh-Hans": "直软面",
+				"ja": "ストレートモチモチ麺",
+				"en": "Straight Springy",
+				"zh-Hant": "直軟面"
+			},
+			"category": "速食面",
+			"stats": {
+				"kind": "普通 · 直 · 多加水",
+				"flavor": 36,
+				"texture": 24,
+				"buy": 950,
+				"price": 190,
+				"cost": 20,
+				"obtain": "开局即可在商店购买"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/instant_noodles.txt 第 1 行（编号 0）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "dish-2",
+			"names": {
+				"zh-Hans": "直粗面",
+				"zh-Hant": "直粗面",
+				"ja": "ストレート太麺",
+				"en": "Straight Thick"
+			},
+			"category": "速食面",
+			"stats": {
+				"kind": "粗 · 直 · 低加水",
+				"flavor": 30,
+				"texture": 48,
+				"buy": 1000,
+				"price": 200,
+				"cost": 40,
+				"obtain": "开局即可在商店购买"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/instant_noodles.txt 第 2 行（编号 1）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "dish-3",
+			"names": {
+				"zh-Hans": "直细面",
+				"ja": "ストレート細麺",
+				"en": "Straight Thin",
+				"zh-Hant": "直細面"
+			},
+			"category": "速食面",
+			"stats": {
+				"kind": "细 · 直 · 低加水",
+				"flavor": 27,
+				"texture": 46,
+				"buy": 1100,
+				"price": 220,
+				"cost": 50,
+				"obtain": "开局即可在商店购买"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/instant_noodles.txt 第 3 行（编号 2）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "dish-4",
+			"names": {
+				"zh-Hans": "微卷面",
+				"zh-Hant": "微卷面",
+				"ja": "ちょい縮れ麺",
+				"en": "Slightly Curly"
+			},
+			"category": "速食面",
+			"stats": {
+				"kind": "普通 · 微卷 · 多加水",
+				"flavor": 42,
+				"texture": 22,
+				"buy": 1050,
+				"price": 210,
+				"cost": 40,
+				"obtain": "开局即可在商店购买"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/instant_noodles.txt 第 4 行（编号 3）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "dish-5",
+			"names": {
+				"zh-Hans": "风味面",
+				"ja": "風味の麺",
+				"en": "Flavor Noodles",
+				"zh-Hant": "風味面"
+			},
+			"category": "速食面",
+			"stats": {
+				"kind": "普通 · 直 · 微低加水",
+				"flavor": 114,
+				"texture": 27,
+				"buy": 2400,
+				"price": 260,
+				"cost": 60
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/instant_noodles.txt 第 5 行（编号 4）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "dish-6",
+			"names": {
+				"zh-Hans": "筋道面",
+				"zh-Hant": "筋道面",
+				"ja": "コシの麺",
+				"en": "Springy Noodles"
+			},
+			"category": "速食面",
+			"stats": {
+				"kind": "普通 · 微卷 · 微多加水",
+				"flavor": 29,
+				"texture": 115,
+				"buy": 2500,
+				"price": 250,
+				"cost": 50
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/instant_noodles.txt 第 6 行（编号 5）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "dish-7",
+			"names": {
+				"zh-Hans": "软卷面",
+				"ja": "モチモチちぢれ麺",
+				"en": "Springy Curly",
+				"zh-Hant": "軟卷面"
+			},
+			"category": "速食面",
+			"stats": {
+				"kind": "粗 · 卷 · 多加水",
+				"flavor": 211,
+				"texture": 131,
+				"buy": 3500,
+				"price": 380,
+				"cost": 140
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/instant_noodles.txt 第 7 行（编号 6）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "dish-8",
+			"names": {
+				"zh-Hans": "硬直面",
+				"zh-Hant": "硬直面",
+				"ja": "サクサクストレート麺",
+				"en": "Dry Straight"
+			},
+			"category": "速食面",
+			"stats": {
+				"kind": "细 · 直 · 低加水",
+				"flavor": 129,
+				"texture": 245,
+				"buy": 3600,
+				"price": 400,
+				"cost": 160
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/instant_noodles.txt 第 8 行（编号 7）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "dish-9",
+			"names": {
+				"zh-Hans": "软直面",
+				"ja": "モチモチストレート麺",
+				"en": "Springy Straight",
+				"zh-Hant": "軟直面"
+			},
+			"category": "速食面",
+			"stats": {
+				"kind": "细 · 直 · 多加水",
+				"flavor": 131,
+				"texture": 234,
+				"buy": 4100,
+				"price": 430,
+				"cost": 190
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/instant_noodles.txt 第 9 行（编号 8）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "dish-10",
+			"names": {
+				"zh-Hans": "硬卷面",
+				"zh-Hant": "硬卷面",
+				"ja": "サクサクちぢれ麺",
+				"en": "Dry Curly"
+			},
+			"category": "速食面",
+			"stats": {
+				"kind": "粗 · 卷 · 超低加水",
+				"flavor": 228,
+				"texture": 125,
+				"buy": 3800,
+				"price": 410,
+				"cost": 160
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/instant_noodles.txt 第 10 行（编号 9）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "dish-11",
+			"names": {
+				"zh-Hans": "风味面·改",
+				"ja": "風味の麺・改",
+				"en": "Flavor Noodles II",
+				"zh-Hant": "風味面·改"
+			},
+			"category": "速食面",
+			"stats": {
+				"kind": "细 · 卷 · 多加水",
+				"flavor": 326,
+				"texture": 113,
+				"buy": 6900,
+				"price": 600,
+				"cost": 350,
+				"obtain": "事件条件： 经营者级别 11"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/instant_noodles.txt 第 11 行（编号 10）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "dish-12",
+			"names": {
+				"zh-Hans": "筋道面·改",
+				"zh-Hant": "筋道面·改",
+				"ja": "コシの麺・改",
+				"en": "Springy Noodles II"
+			},
+			"category": "速食面",
+			"stats": {
+				"kind": "粗 · 直 · 普通",
+				"flavor": 125,
+				"texture": 288,
+				"buy": 6200,
+				"price": 500,
+				"cost": 250,
+				"obtain": "事件条件： 经营者级别 11"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/instant_noodles.txt 第 12 行（编号 11）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "dish-13",
+			"names": {
+				"zh-Hans": "黄金面",
+				"ja": "黄金麺",
+				"en": "Golden Noodles",
+				"zh-Hant": "黃金面"
+			},
+			"category": "速食面",
+			"stats": {
+				"kind": "细 · 直 · 多加水",
+				"flavor": 169,
+				"texture": 224,
+				"buy": 8700,
+				"price": 1000,
+				"cost": 600,
+				"obtain": "事件条件： 经营者级别 11"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/instant_noodles.txt 第 13 行（编号 12）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "dish-14",
+			"names": {
+				"zh-Hans": "实惠面",
+				"ja": "お得麺",
+				"en": "Value Noodles",
+				"zh-Hant": "實惠面"
+			},
+			"category": "速食面",
+			"stats": {
+				"kind": "粗 · 卷 · 普通",
+				"flavor": 252,
+				"texture": 185,
+				"buy": 8100,
+				"price": 300,
+				"cost": 60,
+				"obtain": "事件条件： 经营者级别 11"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/instant_noodles.txt 第 14 行（编号 13）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "dish-15",
+			"names": {
+				"zh-Hans": "酱油制面所面",
+				"ja": "ショウユ製麺所麺",
+				"en": "Shoyu Special",
+				"zh-Hant": "醬油制面所面"
+			},
+			"category": "速食面",
+			"stats": {
+				"kind": "极细 · 强卷 · 多加水",
+				"flavor": 424,
+				"texture": 255,
+				"buy": 10900,
+				"price": 750,
+				"cost": 380,
+				"obtain": "事件条件： 赢得40次大赛"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/instant_noodles.txt 第 15 行（编号 14）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "dish-16",
+			"names": {
+				"zh-Hans": "味噌制面所面",
+				"zh-Hant": "味噌制面所面",
+				"ja": "ミソ製麺所麺",
+				"en": "Miso Special"
+			},
+			"category": "速食面",
+			"stats": {
+				"kind": "极粗 · 强卷 · 低加水",
+				"flavor": 440,
+				"texture": 236,
+				"buy": 12000,
+				"price": 800,
+				"cost": 450,
+				"obtain": "事件条件： 赢得40次大赛"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/instant_noodles.txt 第 16 行（编号 15）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "dish-17",
+			"names": {
+				"zh-Hans": "豚骨制面所面",
+				"zh-Hant": "豚骨制面所面",
+				"ja": "トンコツ製麺所麺",
+				"en": "Tonkotsu Special"
+			},
+			"category": "速食面",
+			"stats": {
+				"kind": "极细 · 直 · 低加水",
+				"flavor": 238,
+				"texture": 432,
+				"buy": 14100,
+				"price": 900,
+				"cost": 560,
+				"obtain": "事件条件： 赢得40次大赛"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/instant_noodles.txt 第 17 行（编号 16）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "dish-18",
+			"names": {
+				"zh-Hans": "盐味制面所面",
+				"ja": "シオ製麺所麺",
+				"en": "Shio Special",
+				"zh-Hant": "鹽味制面所面"
+			},
+			"category": "速食面",
+			"stats": {
+				"kind": "极细 · 直 · 多加水",
+				"flavor": 429,
+				"texture": 257,
+				"buy": 13300,
+				"price": 840,
+				"cost": 500,
+				"obtain": "事件条件： 赢得40次大赛"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/instant_noodles.txt 第 18 行（编号 17）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "dish-19",
+			"names": {
+				"zh-Hans": "星猩面",
+				"zh-Hant": "星猩面",
+				"ja": "チンパン麺",
+				"en": "Chimpan Noodles"
+			},
+			"category": "速食面",
+			"stats": {
+				"kind": "普通 · 强卷 · 普通",
+				"flavor": 510,
+				"texture": 305,
+				"buy": 23000,
+				"price": 1400,
+				"cost": 800,
+				"obtain": "事件条件： 经营者级别 40，获胜：北方大地的挑战书最终章，获胜：汤爱好者的挑战书最终章"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/instant_noodles.txt 第 19 行（编号 18）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "dish-20",
+			"names": {
+				"zh-Hans": "歪罗面",
+				"ja": "ワイロ麺",
+				"en": "Wairo Noodles",
+				"zh-Hant": "歪羅面"
+			},
+			"category": "速食面",
+			"stats": {
+				"kind": "极细 · 卷 · 超低加水",
+				"flavor": 348,
+				"texture": 521,
+				"buy": 22500,
+				"price": 1200,
+				"cost": 550,
+				"obtain": "事件条件： 经营者级别 44，获胜：北方大地的挑战书最终章，获胜：汤爱好者的挑战书最终章"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/instant_noodles.txt 第 20 行（编号 19）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "dish-21",
+			"names": {
+				"zh-Hans": "酱油汤底",
+				"ja": "醤油スープ",
+				"en": "Shoyu Soup",
+				"zh-Hant": "醬油湯底"
+			},
+			"category": "速食汤底",
+			"stats": {
+				"soup": "酱油 88 鲜味 33 香味 11 浓度 9",
+				"buy": 1080,
+				"price": 400,
+				"cost": 30,
+				"obtain": "开局即可在商店购买"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/instant_soup.txt 第 1 行（编号 0）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "dish-22",
+			"names": {
+				"zh-Hans": "味噌汤底",
+				"ja": "味噌スープ",
+				"en": "Miso Soup",
+				"zh-Hant": "味噌湯底"
+			},
+			"category": "速食汤底",
+			"stats": {
+				"soup": "味噌 88 鲜味 16 香味 11 浓度 30",
+				"buy": 1200,
+				"price": 450,
+				"cost": 80,
+				"obtain": "开局即可在商店购买"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/instant_soup.txt 第 2 行（编号 1）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "dish-23",
+			"names": {
+				"zh-Hans": "豚骨汤底",
+				"ja": "豚骨スープ",
+				"en": "Tonkotsu Soup",
+				"zh-Hant": "豚骨湯底"
+			},
+			"category": "速食汤底",
+			"stats": {
+				"soup": "豚骨 88 鲜味 6 香味 33 浓度 22",
+				"buy": 1400,
+				"price": 500,
+				"cost": 110
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/instant_soup.txt 第 3 行（编号 2）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "dish-24",
+			"names": {
+				"zh-Hans": "盐味汤底",
+				"ja": "塩スープ",
+				"en": "Shio Soup",
+				"zh-Hant": "鹽味湯底"
+			},
+			"category": "速食汤底",
+			"stats": {
+				"soup": "盐 88 鲜味 25 香味 26 浓度 13",
+				"buy": 1320,
+				"price": 460,
+				"cost": 90
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/instant_soup.txt 第 4 行（编号 3）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "dish-25",
+			"names": {
+				"zh-Hans": "昭和汤底",
+				"ja": "昭和スープ",
+				"en": "Vintage Soup",
+				"zh-Hant": "昭和湯底"
+			},
+			"category": "速食汤底",
+			"stats": {
+				"soup": "酱油 105 豚骨 22 盐 11 鲜味 163 香味 11 浓度 9",
+				"buy": 3200,
+				"price": 550,
+				"cost": 130,
+				"obtain": "事件条件： 制作5碗拉面"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/instant_soup.txt 第 5 行（编号 4）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "dish-26",
+			"names": {
+				"zh-Hans": "北地汤底",
+				"ja": "北の大地スープ",
+				"en": "Northern Soup",
+				"zh-Hant": "北地湯底"
+			},
+			"category": "速食汤底",
+			"stats": {
+				"soup": "味噌 106 盐 22 鲜味 16 香味 165 浓度 30",
+				"buy": 3000,
+				"price": 510,
+				"cost": 110,
+				"obtain": "事件条件： 制作5碗拉面"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/instant_soup.txt 第 6 行（编号 5）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "dish-27",
+			"names": {
+				"zh-Hans": "海鲜鱼贝汤底",
+				"ja": "魚介出汁スープ",
+				"en": "Seafood Soup",
+				"zh-Hant": "海鮮魚貝湯底"
+			},
+			"category": "速食汤底",
+			"stats": {
+				"soup": "豚骨 37 盐 11 鱼 108 鲜味 16 香味 11 浓度 161",
+				"buy": 3600,
+				"price": 570,
+				"cost": 150,
+				"obtain": "事件条件： 制作5碗拉面"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/instant_soup.txt 第 7 行（编号 6）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "dish-28",
+			"names": {
+				"zh-Hans": "芳醇酱油汤底",
+				"ja": "芳醇醤油スープ",
+				"en": "Mellow Shoyu Soup",
+				"zh-Hant": "芳醇醬油湯底"
+			},
+			"category": "速食汤底",
+			"stats": {
+				"soup": "酱油 158 鲜味 54 香味 124 浓度 93",
+				"buy": 4000,
+				"price": 590,
+				"cost": 220
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/instant_soup.txt 第 8 行（编号 7）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "dish-29",
+			"names": {
+				"zh-Hans": "鲜美味噌汤底",
+				"ja": "旨み味噌スープ",
+				"en": "Umami Miso Soup",
+				"zh-Hant": "鮮美味噌湯底"
+			},
+			"category": "速食汤底",
+			"stats": {
+				"soup": "味噌 159 鲜味 139 香味 47 浓度 62",
+				"buy": 4500,
+				"price": 650,
+				"cost": 240
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/instant_soup.txt 第 9 行（编号 8）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "dish-30",
+			"names": {
+				"zh-Hans": "浓厚豚骨汤底",
+				"ja": "濃厚豚骨スープ",
+				"en": "Rich Tonkotsu Soup",
+				"zh-Hant": "濃厚豚骨湯底"
+			},
+			"category": "速食汤底",
+			"stats": {
+				"soup": "豚骨 164 鱼 124 鲜味 17 香味 108 浓度 130",
+				"buy": 5080,
+				"price": 730,
+				"cost": 300
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/instant_soup.txt 第 10 行（编号 9）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "dish-31",
+			"names": {
+				"zh-Hans": "天然盐味汤底",
+				"ja": "天然塩スープ",
+				"en": "Natural Shio Soup",
+				"zh-Hant": "天然鹽味湯底"
+			},
+			"category": "速食汤底",
+			"stats": {
+				"soup": "盐 162 鱼 62 鲜味 57 香味 65 浓度 93",
+				"buy": 4650,
+				"price": 690,
+				"cost": 270
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/instant_soup.txt 第 11 行（编号 10）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "dish-32",
+			"names": {
+				"zh-Hans": "煮干酱油汤底",
+				"ja": "煮干醤油スープ",
+				"en": "Fish Shoyu Soup",
+				"zh-Hant": "煮幹醬油湯底"
+			},
+			"category": "速食汤底",
+			"stats": {
+				"soup": "酱油 314 鱼 176 鲜味 154 香味 121 浓度 132",
+				"buy": 12500,
+				"price": 730,
+				"cost": 330,
+				"obtain": "事件条件： 经营者级别 16"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/instant_soup.txt 第 12 行（编号 11）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "dish-33",
+			"names": {
+				"zh-Hans": "凝缩味噌汤底",
+				"ja": "凝縮味噌スープ",
+				"en": "Thick Miso Soup",
+				"zh-Hant": "凝縮味噌湯底"
+			},
+			"category": "速食汤底",
+			"stats": {
+				"soup": "味噌 325 鲜味 66 香味 143 浓度 198",
+				"buy": 12700,
+				"price": 800,
+				"cost": 480,
+				"obtain": "事件条件： 经营者级别 16"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/instant_soup.txt 第 13 行（编号 12）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "dish-34",
+			"names": {
+				"zh-Hans": "鱼贝豚骨汤底",
+				"ja": "魚介豚骨スープ",
+				"en": "Fish Tonkotsu Soup",
+				"zh-Hant": "魚貝豚骨湯底"
+			},
+			"category": "速食汤底",
+			"stats": {
+				"soup": "豚骨 347 鱼 242 鲜味 55 香味 121 浓度 132",
+				"buy": 14200,
+				"price": 930,
+				"cost": 570,
+				"obtain": "事件条件： 经营者级别 16"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/instant_soup.txt 第 14 行（编号 13）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "dish-35",
+			"names": {
+				"zh-Hans": "上品盐味汤底",
+				"ja": "上品塩スープ",
+				"en": "Fancy Shio Soup",
+				"zh-Hant": "上品鹽味湯底"
+			},
+			"category": "速食汤底",
+			"stats": {
+				"soup": "盐 325 鱼 77 鲜味 99 香味 198 浓度 99",
+				"buy": 13400,
+				"price": 850,
+				"cost": 500,
+				"obtain": "事件条件： 经营者级别 16"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/instant_soup.txt 第 15 行（编号 14）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "dish-36",
+			"names": {
+				"zh-Hans": "名匠酱油汤底",
+				"ja": "名匠醤油スープ",
+				"en": "Master Shoyu Soup",
+				"zh-Hant": "名匠醬油湯底"
+			},
+			"category": "速食汤底",
+			"stats": {
+				"soup": "酱油 512 豚骨 132 鱼 33 鲜味 116 香味 248 浓度 281",
+				"buy": 32300,
+				"price": 990,
+				"cost": 570,
+				"obtain": "事件条件： 经营者级别 28"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/instant_soup.txt 第 16 行（编号 15）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "dish-37",
+			"names": {
+				"zh-Hans": "名匠味噌汤底",
+				"ja": "名匠味噌スープ",
+				"en": "Master Miso Soup",
+				"zh-Hant": "名匠味噌湯底"
+			},
+			"category": "速食汤底",
+			"stats": {
+				"soup": "味噌 536 盐 83 鲜味 297 香味 116 浓度 264",
+				"buy": 34000,
+				"price": 1050,
+				"cost": 650,
+				"obtain": "事件条件： 经营者级别 28"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/instant_soup.txt 第 17 行（编号 16）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "dish-38",
+			"names": {
+				"zh-Hans": "名匠豚骨汤底",
+				"ja": "名匠豚骨スープ",
+				"en": "Master Tonkotsu Soup",
+				"zh-Hant": "名匠豚骨湯底"
+			},
+			"category": "速食汤底",
+			"stats": {
+				"soup": "豚骨 548 鱼 132 鲜味 50 香味 240 浓度 289",
+				"buy": 35800,
+				"price": 1220,
+				"cost": 760,
+				"obtain": "事件条件： 经营者级别 28"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/instant_soup.txt 第 18 行（编号 17）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "dish-39",
+			"names": {
+				"zh-Hans": "名匠盐味汤底",
+				"ja": "名匠塩スープ",
+				"en": "Master Shio Soup",
+				"zh-Hant": "名匠鹽味湯底"
+			},
+			"category": "速食汤底",
+			"stats": {
+				"soup": "盐 488 鱼 66 鲜味 132 香味 141 浓度 157",
+				"buy": 34900,
+				"price": 1140,
+				"cost": 720,
+				"obtain": "事件条件： 经营者级别 28"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/instant_soup.txt 第 19 行（编号 18）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "dish-40",
+			"names": {
+				"zh-Hans": "阿普杜拉汤底",
+				"ja": "アブファラスープ",
+				"en": "Ackbar Soup",
+				"zh-Hant": "阿普杜拉湯底"
+			},
+			"category": "速食汤底",
+			"stats": {
+				"soup": "酱油 88 味噌 667 豚骨 132 盐 220 鱼 365 鲜味 165 香味 88 浓度 132",
+				"buy": 58000,
+				"price": 2500,
+				"cost": 1800,
+				"obtain": "事件条件： 经营者级别 42，获胜：北方大地的挑战书最终章，获胜：汤爱好者的挑战书最终章"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/instant_soup.txt 第 20 行（编号 19）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "dish-41",
+			"names": {
+				"zh-Hans": "歪罗即席汤底",
+				"ja": "ワイロ即席スープ",
+				"en": "Wairo Instant Soup",
+				"zh-Hant": "歪羅即席湯底"
+			},
+			"category": "速食汤底",
+			"stats": {
+				"soup": "酱油 33 味噌 55 豚骨 664 盐 176 鱼 22 鲜味 209 香味 11 浓度 403",
+				"buy": 52000,
+				"price": 2000,
+				"cost": 1400,
+				"obtain": "事件条件： 经营者级别 43，获胜：北方大地的挑战书最终章，获胜：汤爱好者的挑战书最终章"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/instant_soup.txt 第 21 行（编号 20）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "dish-42",
+			"names": {
+				"zh-Hans": "森野熊汤底",
+				"ja": "クマックスープ",
+				"en": "Bearington Soup",
+				"zh-Hant": "森野熊湯底"
+			},
+			"category": "速食汤底",
+			"stats": {
+				"soup": "酱油 660 味噌 33 豚骨 165 盐 165 鱼 99 鲜味 477 香味 220 浓度 66",
+				"buy": 63000,
+				"price": 2350,
+				"cost": 1650,
+				"obtain": "事件条件： 经营者级别 45，获胜：北方大地的挑战书最终章，获胜：汤爱好者的挑战书最终章"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/instant_soup.txt 第 22 行（编号 21）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		}
+	]
+}

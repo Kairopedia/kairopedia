@@ -1,0 +1,534 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "game-dev-story",
+	"type": "activity",
+	"label": "广告与招募",
+	"columns": {
+		"cost": {
+			"label": "费用",
+			"suffix": "万日元"
+		},
+		"awareness": {
+			"label": "知名度提升"
+		},
+		"limit": {
+			"label": "知名度上限"
+		},
+		"days": {
+			"label": "招募耗时",
+			"suffix": "天"
+		},
+		"primary": {
+			"label": "小学生粉丝（估算增量 / 上限）"
+		},
+		"middle": {
+			"label": "中学生粉丝（估算增量 / 上限）"
+		},
+		"college": {
+			"label": "大学生粉丝（估算增量 / 上限）"
+		},
+		"adult": {
+			"label": "社会人士粉丝（估算增量 / 上限）"
+		},
+		"senior": {
+			"label": "中老年粉丝（估算增量 / 上限）"
+		}
+	},
+	"items": [
+		{
+			"id": "activity-1",
+			"names": {
+				"zh-Hans": "在杂志登广告",
+				"ja": "雑誌に広告",
+				"zh-Hant": "在雜誌刊登廣告",
+				"en": "Magazine Ads"
+			},
+			"otherNames": [
+				{
+					"name": "杂志广告",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"cost": 300,
+				"awareness": 6,
+				"limit": 20,
+				"primary": "男 +5 / 30 · 女 +2 / 20",
+				"middle": "男 +6 / 20 · 女 +5 / 20",
+				"college": "男 +6 / 30 · 女 +6 / 40",
+				"adult": "男 +3 / 40 · 女 +4 / 40",
+				"senior": "男 +0 / 20 · 女 +0 / 20",
+				"bonusUpPer": 5
+			},
+			"unlock": {
+				"zh-Hans": "初始可用"
+			},
+			"verified": false,
+			"source": "Switch 版程序数据：GameForm.NewGamePara（AddSenden/AddSdKouka）",
+			"sourceVersion": "Switch 版 v7（更新 458752）",
+			"category": "广告"
+		},
+		{
+			"id": "activity-2",
+			"names": {
+				"zh-Hans": "在网络登广告",
+				"ja": "ネット広告",
+				"zh-Hant": "在網路刊登廣告",
+				"en": "Online Ads"
+			},
+			"otherNames": [
+				{
+					"name": "网络广告",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"cost": 500,
+				"awareness": 6,
+				"limit": 25,
+				"primary": "男 +0 / 40 · 女 +0 / 20",
+				"middle": "男 +5 / 40 · 女 +6 / 50",
+				"college": "男 +10 / 40 · 女 +6 / 40",
+				"adult": "男 +11 / 50 · 女 +8 / 50",
+				"senior": "男 +0 / 30 · 女 +0 / 20",
+				"bonusUpPer": 5
+			},
+			"verified": false,
+			"source": "Switch 版程序数据：GameForm.NewGamePara（AddSenden/AddSdKouka）",
+			"sourceVersion": "Switch 版 v7（更新 458752）",
+			"category": "广告",
+			"unlock": {
+				"zh-Hans": "初始可用"
+			}
+		},
+		{
+			"id": "activity-3",
+			"names": {
+				"zh-Hans": "在电台播广告",
+				"ja": "ラジオ広告",
+				"zh-Hant": "在電台播廣告",
+				"en": "Radio Ads"
+			},
+			"otherNames": [
+				{
+					"name": "广播广告",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"cost": 800,
+				"awareness": 7,
+				"limit": 30,
+				"primary": "男 +0 / 60 · 女 +0 / 20",
+				"middle": "男 +4 / 60 · 女 +2 / 50",
+				"college": "男 +8 / 50 · 女 +3 / 80",
+				"adult": "男 +8 / 50 · 女 +10 / 50",
+				"senior": "男 +9 / 110 · 女 +6 / 110",
+				"bonusUpPer": 5
+			},
+			"verified": false,
+			"source": "Switch 版程序数据：GameForm.NewGamePara（AddSenden/AddSdKouka）",
+			"sourceVersion": "Switch 版 v7（更新 458752）",
+			"category": "广告",
+			"unlock": {
+				"zh-Hans": "初始可用"
+			}
+		},
+		{
+			"id": "activity-4",
+			"names": {
+				"zh-Hans": "发布体验版",
+				"ja": "体験版を配布",
+				"zh-Hant": "發佈體驗版",
+				"en": "Demo Distribution"
+			},
+			"otherNames": [
+				{
+					"name": "发放试玩版",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"cost": 1500,
+				"awareness": 7,
+				"limit": 30,
+				"primary": "男 +5 / 80 · 女 +5 / 20",
+				"middle": "男 +6 / 30 · 女 +5 / 20",
+				"college": "男 +12 / 50 · 女 +16 / 90",
+				"adult": "男 +6 / 50 · 女 +6 / 80",
+				"senior": "男 +6 / 80 · 女 +6 / 50",
+				"bonusUpPer": 5
+			},
+			"verified": false,
+			"source": "Switch 版程序数据：GameForm.NewGamePara（AddSenden/AddSdKouka）",
+			"sourceVersion": "Switch 版 v7（更新 458752）",
+			"category": "广告",
+			"unlock": {
+				"zh-Hans": "初始可用"
+			}
+		},
+		{
+			"id": "activity-5",
+			"names": {
+				"zh-Hans": "街头宣传",
+				"ja": "ちんどん屋",
+				"zh-Hant": "街頭宣傳",
+				"en": "Marching Band"
+			},
+			"otherNames": [
+				{
+					"name": "街头宣传队",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"cost": 2500,
+				"awareness": 7,
+				"limit": 40,
+				"primary": "男 +6 / 120 · 女 +6 / 120",
+				"middle": "男 +14 / 30 · 女 +15 / 20",
+				"college": "男 +0 / 50 · 女 +0 / 80",
+				"adult": "男 +2 / 80 · 女 +4 / 150",
+				"senior": "男 +12 / 160 · 女 +8 / 160",
+				"bonusUpPer": 7
+			},
+			"verified": false,
+			"source": "Switch 版程序数据：GameForm.NewGamePara（AddSenden/AddSdKouka）",
+			"sourceVersion": "Switch 版 v7（更新 458752）",
+			"category": "广告",
+			"unlock": {
+				"zh-Hans": "初始可用"
+			}
+		},
+		{
+			"id": "activity-6",
+			"names": {
+				"zh-Hans": "电视广告",
+				"ja": "テレビCM",
+				"zh-Hant": "電視廣告",
+				"en": "TV Ads"
+			},
+			"stats": {
+				"cost": 3500,
+				"awareness": 8,
+				"limit": 50,
+				"primary": "男 +15 / 150 · 女 +12 / 150",
+				"middle": "男 +9 / 120 · 女 +8 / 120",
+				"college": "男 +12 / 100 · 女 +11 / 180",
+				"adult": "男 +8 / 140 · 女 +7 / 220",
+				"senior": "男 +7 / 150 · 女 +8 / 150",
+				"bonusUpPer": 10
+			},
+			"unlock": {
+				"zh-Hans": "搬入中等规模的办公室后"
+			},
+			"verified": false,
+			"source": "Switch 版程序数据：GameForm.NewGamePara（AddSenden/AddSdKouka）",
+			"sourceVersion": "Switch 版 v7（更新 458752）",
+			"category": "广告"
+		},
+		{
+			"id": "activity-7",
+			"names": {
+				"zh-Hans": "卡通人偶秀",
+				"zh-Hant": "卡通人偶秀",
+				"ja": "着ぐるみショウ",
+				"en": "Animal Costumes"
+			},
+			"otherNames": [
+				{
+					"name": "人偶表演",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"cost": 5000,
+				"awareness": 8,
+				"limit": 50,
+				"primary": "男 +18 / 100 · 女 +18 / 100",
+				"middle": "男 +10 / 120 · 女 +12 / 150",
+				"college": "男 +6 / 80 · 女 +8 / 80",
+				"adult": "男 +6 / 50 · 女 +6 / 40",
+				"senior": "男 +6 / 100 · 女 +6 / 100",
+				"bonusUpPer": 8
+			},
+			"verified": false,
+			"source": "Switch 版程序数据：GameForm.NewGamePara（AddSenden/AddSdKouka）",
+			"sourceVersion": "Switch 版 v7（更新 458752）",
+			"category": "广告",
+			"unlock": {
+				"zh-Hans": "搬入中等规模的办公室后"
+			}
+		},
+		{
+			"id": "activity-8",
+			"names": {
+				"zh-Hans": "电视节目赞助",
+				"ja": "テレビ番組スポンサー",
+				"zh-Hant": "電視節目贊助",
+				"en": "TV Sponsorship"
+			},
+			"otherNames": [
+				{
+					"name": "赞助电视节目",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"cost": 6500,
+				"awareness": 8,
+				"limit": 60,
+				"primary": "男 +5 / 350 · 女 +7 / 200",
+				"middle": "男 +12 / 300 · 女 +10 / 270",
+				"college": "男 +6 / 80 · 女 +6 / 300",
+				"adult": "男 +6 / 150 · 女 +10 / 50",
+				"senior": "男 +6 / 200 · 女 +6 / 250",
+				"bonusUpPer": 6
+			},
+			"verified": false,
+			"source": "Switch 版程序数据：GameForm.NewGamePara（AddSenden/AddSdKouka）",
+			"sourceVersion": "Switch 版 v7（更新 458752）",
+			"category": "广告",
+			"unlock": {
+				"zh-Hans": "搬入中等规模的办公室后"
+			}
+		},
+		{
+			"id": "activity-9",
+			"names": {
+				"zh-Hans": "广告宣传车",
+				"ja": "キャラバンカーが走る",
+				"zh-Hant": "廣告宣傳車",
+				"en": "Racecar Sponsorship"
+			},
+			"otherNames": [
+				{
+					"name": "巡回宣传车",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"cost": 12000,
+				"awareness": 9,
+				"limit": 60,
+				"primary": "男 +8 / 350 · 女 +12 / 200",
+				"middle": "男 +6 / 300 · 女 +5 / 270",
+				"college": "男 +6 / 250 · 女 +8 / 350",
+				"adult": "男 +10 / 150 · 女 +6 / 50",
+				"senior": "男 +6 / 180 · 女 +6 / 180",
+				"bonusUpPer": 12
+			},
+			"verified": false,
+			"source": "Switch 版程序数据：GameForm.NewGamePara（AddSenden/AddSdKouka）",
+			"sourceVersion": "Switch 版 v7（更新 458752）",
+			"category": "广告",
+			"unlock": {
+				"zh-Hans": "搬入中等规模的办公室后"
+			}
+		},
+		{
+			"id": "activity-10",
+			"names": {
+				"zh-Hans": "卡牌游戏大赛",
+				"ja": "カードゲーム大会",
+				"zh-Hant": "卡片遊戲大賽",
+				"en": "Card Game Contest"
+			},
+			"stats": {
+				"cost": 33000,
+				"awareness": 15,
+				"limit": 55,
+				"primary": "男 +9 / 400 · 女 +6 / 400",
+				"middle": "男 +9 / 370 · 女 +8 / 350",
+				"college": "男 +6 / 200 · 女 +6 / 200",
+				"adult": "男 +6 / 400 · 女 +6 / 300",
+				"senior": "男 +6 / 120 · 女 +6 / 150",
+				"bonusUpPer": 10
+			},
+			"unlock": {
+				"zh-Hans": "搬入大规模的办公室后"
+			},
+			"verified": false,
+			"source": "Switch 版程序数据：GameForm.NewGamePara（AddSenden/AddSdKouka）",
+			"sourceVersion": "Switch 版 v7（更新 458752）",
+			"category": "广告"
+		},
+		{
+			"id": "activity-11",
+			"names": {
+				"zh-Hans": "广告宣传飞艇",
+				"ja": "飛行船を飛ばす",
+				"zh-Hant": "廣告宣傳飛艇",
+				"en": "Blimp Sponsorship"
+			},
+			"otherNames": [
+				{
+					"name": "广告飞艇",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"cost": 55000,
+				"awareness": 12,
+				"limit": 70,
+				"primary": "男 +12 / 580 · 女 +10 / 540",
+				"middle": "男 +12 / 660 · 女 +5 / 620",
+				"college": "男 +6 / 600 · 女 +10 / 580",
+				"adult": "男 +12 / 520 · 女 +14 / 500",
+				"senior": "男 +13 / 350 · 女 +15 / 400",
+				"bonusUpPer": 14
+			},
+			"verified": false,
+			"source": "Switch 版程序数据：GameForm.NewGamePara（AddSenden/AddSdKouka）",
+			"sourceVersion": "Switch 版 v7（更新 458752）",
+			"category": "广告",
+			"unlock": {
+				"zh-Hans": "搬入大规模的办公室后"
+			}
+		},
+		{
+			"id": "activity-12",
+			"names": {
+				"zh-Hans": "月面广告",
+				"ja": "月面広告",
+				"zh-Hant": "月面廣告",
+				"en": "Lunar Writing"
+			},
+			"stats": {
+				"cost": 99000,
+				"awareness": 20,
+				"limit": 80,
+				"primary": "男 +23 / 999 · 女 +24 / 999",
+				"middle": "男 +20 / 999 · 女 +20 / 999",
+				"college": "男 +20 / 959 · 女 +20 / 959",
+				"adult": "男 +20 / 929 · 女 +20 / 929",
+				"senior": "男 +20 / 899 · 女 +20 / 899",
+				"bonusUpPer": 20
+			},
+			"verified": false,
+			"source": "Switch 版程序数据：GameForm.NewGamePara（AddSenden/AddSdKouka）",
+			"sourceVersion": "Switch 版 v7（更新 458752）",
+			"category": "广告",
+			"unlock": {
+				"zh-Hans": "搬入大规模的办公室后"
+			}
+		},
+		{
+			"id": "referral-hiring",
+			"names": {
+				"zh-Hans": "通过熟人介绍",
+				"ja": "知り合い経由",
+				"zh-Hant": "透過熟人介紹",
+				"en": "Word of Mouth"
+			},
+			"category": "招募",
+			"stats": {
+				"cost": 500,
+				"days": 1
+			},
+			"verified": false,
+			"source": "Switch 版程序数据：GameForm.NewGamePara（AddSenden/AddSdKouka）",
+			"sourceVersion": "Switch 版 v7（更新 458752）",
+			"unlock": {
+				"zh-Hans": "初始可用"
+			}
+		},
+		{
+			"id": "magazine-hiring",
+			"names": {
+				"zh-Hans": "通过杂志招募",
+				"ja": "雑誌で募集",
+				"zh-Hant": "透過雜誌招聘",
+				"en": "Magazine Ad"
+			},
+			"category": "招募",
+			"stats": {
+				"cost": 1200,
+				"days": 2
+			},
+			"verified": false,
+			"source": "Switch 版程序数据：GameForm.NewGamePara（AddSenden/AddSdKouka）",
+			"sourceVersion": "Switch 版 v7（更新 458752）",
+			"unlock": {
+				"zh-Hans": "初始可用"
+			}
+		},
+		{
+			"id": "online-hiring",
+			"names": {
+				"zh-Hans": "通过网络招募",
+				"ja": "ネットで募集",
+				"zh-Hant": "透過網路招聘",
+				"en": "Online Ad"
+			},
+			"category": "招募",
+			"stats": {
+				"cost": 5500,
+				"days": 2
+			},
+			"verified": false,
+			"source": "Switch 版程序数据：GameForm.NewGamePara（AddSenden/AddSdKouka）",
+			"sourceVersion": "Switch 版 v7（更新 458752）",
+			"unlock": {
+				"zh-Hans": "初始可用"
+			}
+		},
+		{
+			"id": "college-hiring",
+			"names": {
+				"zh-Hans": "在专科学校寻找",
+				"ja": "専門学校で探す",
+				"zh-Hant": "在專科學校尋找",
+				"en": "Vocational School"
+			},
+			"category": "招募",
+			"stats": {
+				"cost": 8000,
+				"days": 3
+			},
+			"verified": false,
+			"source": "Switch 版程序数据：GameForm.NewGamePara（AddSenden/AddSdKouka）",
+			"sourceVersion": "Switch 版 v7（更新 458752）",
+			"unlock": {
+				"zh-Hans": "搬入中等规模的办公室"
+			}
+		},
+		{
+			"id": "briefing-hiring",
+			"names": {
+				"zh-Hans": "开展公司介绍会",
+				"ja": "会社説明会を開く",
+				"zh-Hant": "開設公司介紹會",
+				"en": "Open House"
+			},
+			"category": "招募",
+			"stats": {
+				"cost": 18000,
+				"days": 3
+			},
+			"verified": false,
+			"source": "Switch 版程序数据：GameForm.NewGamePara（AddSenden/AddSdKouka）",
+			"sourceVersion": "Switch 版 v7（更新 458752）"
+		},
+		{
+			"id": "hollywood-hiring",
+			"names": {
+				"zh-Hans": "在好莱坞寻找",
+				"ja": "ハリウッドで探す",
+				"zh-Hant": "在好萊塢尋找",
+				"en": "Hollywood Agent"
+			},
+			"category": "招募",
+			"stats": {
+				"cost": 35000,
+				"days": 3
+			},
+			"verified": false,
+			"source": "Switch 版程序数据：GameForm.NewGamePara（AddSenden/AddSdKouka）",
+			"sourceVersion": "Switch 版 v7（更新 458752）",
+			"unlock": {
+				"zh-Hans": "搬入大规模的办公室"
+			}
+		}
+	]
+}

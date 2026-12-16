@@ -1,0 +1,2211 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "dream-town-island",
+	"type": "character",
+	"label": "居民与迁入线索",
+	"columns": {
+		"need": {
+			"label": "来访条件"
+		},
+		"aid": {
+			"label": "来访援助（完成后申请迁入）"
+		},
+		"invite": {
+			"label": "邀请任务（进行期间）"
+		},
+		"place": {
+			"label": "地图"
+		},
+		"level": {
+			"label": "等级"
+		},
+		"mood": {
+			"label": "满意度"
+		},
+		"reward": {
+			"label": "奖励参数"
+		},
+		"flags": {
+			"label": "迁入标记"
+		},
+		"gift": {
+			"label": "定居赠送设施（一次）"
+		}
+	},
+	"items": [
+		{
+			"id": "character-r0",
+			"names": {
+				"zh-Hans": "居民1号",
+				"zh-Hant": "居民 No. 1"
+			},
+			"category": "男性",
+			"stats": {
+				"level": 1,
+				"mood": 10,
+				"reward": 17
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Citizen.txt 第 1 行（编号 0）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "character-r1",
+			"names": {
+				"zh-Hans": "居民2号",
+				"zh-Hant": "居民 No. 2"
+			},
+			"category": "男性",
+			"stats": {
+				"need": "居民至少2人",
+				"level": 1,
+				"mood": 10,
+				"reward": 19,
+				"flags": "开始时已发现、可再次到来、仅限一个",
+				"aid": "来访援助"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Citizen.txt 第 2 行（编号 1）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "character-r2",
+			"names": {
+				"zh-Hans": "居民3号",
+				"zh-Hant": "居民 No. 3"
+			},
+			"category": "男性",
+			"stats": {
+				"need": "居民至少3人",
+				"level": 1,
+				"mood": 10,
+				"reward": 21,
+				"flags": "开始时已发现、可再次到来、仅限一个",
+				"aid": "来访援助（1001号）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Citizen.txt 第 3 行（编号 2）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "character-r3",
+			"names": {
+				"zh-Hans": "居民4号",
+				"zh-Hant": "居民 No. 4"
+			},
+			"category": "男性",
+			"stats": {
+				"need": "居民至少3人",
+				"level": 2,
+				"mood": 20,
+				"reward": 27,
+				"flags": "开始时已发现、可再次到来、仅限一个",
+				"aid": "来访援助（1002号）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Citizen.txt 第 4 行（编号 3）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "character-r4",
+			"names": {
+				"zh-Hans": "居民5号",
+				"zh-Hant": "居民 No. 5"
+			},
+			"category": "男性",
+			"stats": {
+				"need": "居民至少4人",
+				"level": 2,
+				"mood": 20,
+				"reward": 30,
+				"flags": "开始时已发现、可再次到来、仅限一个",
+				"aid": "来访援助（1003号）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Citizen.txt 第 5 行（编号 4）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "character-r5",
+			"names": {
+				"zh-Hans": "居民6号",
+				"zh-Hant": "居民 No. 6"
+			},
+			"category": "男性",
+			"stats": {
+				"need": "居民至少6人",
+				"level": 2,
+				"mood": 20,
+				"reward": 33,
+				"aid": "来访援助（1004号）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Citizen.txt 第 6 行（编号 5）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据Mission.txt 第 25 行（编号 1004）"
+		},
+		{
+			"id": "character-r6",
+			"names": {
+				"zh-Hans": "居民7号",
+				"zh-Hant": "居民 No. 7"
+			},
+			"category": "男性",
+			"stats": {
+				"need": "同时满足：居民至少8人、居民6号住在城镇里",
+				"level": 3,
+				"mood": 30,
+				"reward": 43,
+				"flags": "可再次到来、仅限一个",
+				"aid": "来访援助（1005号）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Citizen.txt 第 7 行（编号 6）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "character-r7",
+			"names": {
+				"zh-Hans": "居民8号",
+				"zh-Hant": "居民 No. 8"
+			},
+			"category": "男性",
+			"stats": {
+				"need": "居民至少10人",
+				"level": 3,
+				"mood": 30,
+				"reward": 47,
+				"aid": "来访援助（1006号）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Citizen.txt 第 8 行（编号 7）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据Mission.txt 第 27 行（编号 1006）"
+		},
+		{
+			"id": "character-r8",
+			"names": {
+				"zh-Hans": "居民9号",
+				"zh-Hant": "居民 No. 9"
+			},
+			"category": "男性",
+			"stats": {
+				"need": "同时满足：居民至少12人、城市级别新建村落以上、居民8号住在城镇里",
+				"level": 3,
+				"mood": 30,
+				"reward": 51,
+				"flags": "可再次到来、仅限一个",
+				"aid": "来访援助（1007号）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Citizen.txt 第 9 行（编号 8）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "character-r9",
+			"names": {
+				"zh-Hans": "居民10号",
+				"zh-Hant": "居民 No. 10"
+			},
+			"category": "男性",
+			"stats": {
+				"need": "同时满足：居民至少14人、城市级别村落以上",
+				"level": 3,
+				"mood": 30,
+				"reward": 55,
+				"flags": "可再次到来、仅限一个",
+				"aid": "来访援助（1008号）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Citizen.txt 第 10 行（编号 9）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "character-r10",
+			"names": {
+				"zh-Hans": "居民11号",
+				"zh-Hant": "居民 No. 11"
+			},
+			"category": "男性",
+			"stats": {
+				"need": "同时满足：居民至少16人、城市级别村落以上、居民10号住在城镇里",
+				"level": 4,
+				"mood": 40,
+				"reward": 70,
+				"flags": "可再次到来、仅限一个",
+				"aid": "来访援助（1009号）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Citizen.txt 第 11 行（编号 10）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "character-r11",
+			"names": {
+				"zh-Hans": "居民12号",
+				"zh-Hant": "居民 No. 12"
+			},
+			"category": "男性",
+			"stats": {
+				"need": "同时满足：居民至少18人、城市级别村落以上",
+				"level": 4,
+				"mood": 40,
+				"reward": 75,
+				"flags": "可再次到来、仅限一个",
+				"aid": "来访援助（1010号）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Citizen.txt 第 12 行（编号 11）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "character-r12",
+			"names": {
+				"zh-Hans": "居民13号",
+				"zh-Hant": "居民 No. 13"
+			},
+			"category": "男性",
+			"stats": {
+				"need": "同时满足：居民至少20人、城市级别村落以上、居民12号住在城镇里",
+				"level": 4,
+				"mood": 40,
+				"reward": 80,
+				"flags": "可再次到来、仅限一个",
+				"aid": "来访援助（1011号）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Citizen.txt 第 13 行（编号 12）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "character-r13",
+			"names": {
+				"zh-Hans": "居民14号",
+				"zh-Hant": "居民 No. 14"
+			},
+			"category": "男性",
+			"stats": {
+				"need": "同时满足：居民至少22人、城市级别村落以上",
+				"level": 4,
+				"mood": 40,
+				"reward": 85,
+				"flags": "可再次到来、仅限一个",
+				"aid": "来访援助（1012号）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Citizen.txt 第 14 行（编号 13）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "character-r14",
+			"names": {
+				"zh-Hans": "居民15号",
+				"zh-Hant": "居民 No. 15"
+			},
+			"category": "男性",
+			"stats": {
+				"need": "同时满足：居民至少24人、城市级别村庄以上、居民14号住在城镇里",
+				"level": 4,
+				"mood": 40,
+				"reward": 90,
+				"flags": "可再次到来、仅限一个",
+				"aid": "来访援助（1013号）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Citizen.txt 第 15 行（编号 14）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "character-r15",
+			"names": {
+				"zh-Hans": "居民16号",
+				"zh-Hant": "居民 No. 16"
+			},
+			"category": "男性",
+			"stats": {
+				"need": "同时满足：居民至少26人、城市级别村庄以上",
+				"level": 5,
+				"mood": 50,
+				"reward": 111,
+				"flags": "可再次到来、仅限一个",
+				"aid": "来访援助（1014号）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Citizen.txt 第 16 行（编号 15）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "character-r16",
+			"names": {
+				"zh-Hans": "居民17号",
+				"zh-Hant": "居民 No. 17"
+			},
+			"category": "男性",
+			"stats": {
+				"need": "同时满足：居民至少28人、城市级别村庄以上、居民16号住在城镇里",
+				"level": 5,
+				"mood": 50,
+				"reward": 117,
+				"flags": "可再次到来、仅限一个",
+				"aid": "来访援助（1015号）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Citizen.txt 第 17 行（编号 16）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "character-r17",
+			"names": {
+				"zh-Hans": "居民18号",
+				"zh-Hant": "居民 No. 18"
+			},
+			"category": "男性",
+			"stats": {
+				"need": "同时满足：居民至少30人、城市级别村庄以上",
+				"level": 5,
+				"mood": 50,
+				"reward": 123,
+				"flags": "可再次到来、仅限一个",
+				"aid": "来访援助（1016号）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Citizen.txt 第 18 行（编号 17）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "character-r18",
+			"names": {
+				"zh-Hans": "居民19号",
+				"zh-Hant": "居民 No. 19"
+			},
+			"category": "男性",
+			"stats": {
+				"need": "同时满足：居民至少32人、城市级别偏僻小镇以上、居民18号住在城镇里",
+				"level": 5,
+				"mood": 50,
+				"reward": 129,
+				"flags": "可再次到来、仅限一个",
+				"aid": "来访援助（1017号）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Citizen.txt 第 19 行（编号 18）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "character-r19",
+			"names": {
+				"zh-Hans": "居民20号",
+				"zh-Hant": "居民 No. 20"
+			},
+			"category": "男性",
+			"stats": {
+				"need": "同时满足：居民至少34人、城市级别偏僻小镇以上",
+				"level": 5,
+				"mood": 50,
+				"reward": 135,
+				"flags": "可再次到来、仅限一个",
+				"aid": "来访援助（1018号）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Citizen.txt 第 20 行（编号 19）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "character-r20",
+			"names": {
+				"zh-Hans": "居民21号",
+				"zh-Hant": "居民 No. 21"
+			},
+			"category": "男性",
+			"stats": {
+				"need": "同时满足：居民至少36人、城市级别小镇以上、居民20号住在城镇里",
+				"level": 6,
+				"mood": 60,
+				"reward": 162,
+				"flags": "可再次到来、仅限一个",
+				"aid": "来访援助（1019号）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Citizen.txt 第 21 行（编号 20）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "character-r21",
+			"names": {
+				"zh-Hans": "居民22号",
+				"zh-Hant": "居民 No. 22"
+			},
+			"category": "男性",
+			"stats": {
+				"need": "同时满足：居民至少38人、城市级别小镇以上",
+				"level": 6,
+				"mood": 60,
+				"reward": 169,
+				"flags": "可再次到来、仅限一个",
+				"aid": "来访援助（1020号）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Citizen.txt 第 22 行（编号 21）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "character-r22",
+			"names": {
+				"zh-Hans": "居民23号",
+				"zh-Hant": "居民 No. 23"
+			},
+			"category": "男性",
+			"stats": {
+				"need": "同时满足：居民至少40人、城市级别地方城市以上、居民22号住在城镇里",
+				"level": 6,
+				"mood": 60,
+				"reward": 176,
+				"flags": "可再次到来、仅限一个",
+				"aid": "来访援助（1021号）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Citizen.txt 第 23 行（编号 22）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "character-r23",
+			"names": {
+				"zh-Hans": "居民24号",
+				"zh-Hant": "居民 No. 24"
+			},
+			"category": "男性",
+			"stats": {
+				"need": "同时满足：居民至少42人、城市级别地方城市以上",
+				"level": 6,
+				"mood": 60,
+				"reward": 183,
+				"flags": "可再次到来、仅限一个",
+				"aid": "来访援助（1022号）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Citizen.txt 第 24 行（编号 23）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "character-r24",
+			"names": {
+				"zh-Hans": "居民25号",
+				"zh-Hant": "居民 No. 25"
+			},
+			"category": "男性",
+			"stats": {
+				"need": "同时满足：居民至少44人、城市级别都市以上、居民24号住在城镇里",
+				"level": 6,
+				"mood": 60,
+				"reward": 190,
+				"flags": "可再次到来、仅限一个",
+				"aid": "来访援助（1023号）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Citizen.txt 第 25 行（编号 24）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "character-r25",
+			"names": {
+				"zh-Hans": "居民26号",
+				"zh-Hant": "居民 No. 26"
+			},
+			"category": "男性",
+			"stats": {
+				"need": "同时满足：居民至少46人、城市级别都市以上",
+				"level": 6,
+				"mood": 60,
+				"reward": 197,
+				"flags": "可再次到来、仅限一个",
+				"aid": "来访援助（1024号）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Citizen.txt 第 26 行（编号 25）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "character-r26",
+			"names": {
+				"zh-Hans": "居民27号",
+				"zh-Hant": "居民 No. 27"
+			},
+			"category": "男性",
+			"stats": {
+				"need": "同时满足：居民至少2人、地图上至少有15个设施、第3周",
+				"level": 1,
+				"mood": 10,
+				"reward": 37,
+				"flags": "可再次到来、仅限一个"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Citizen.txt 第 27 行（编号 26）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "character-r27",
+			"names": {
+				"zh-Hans": "居民28号",
+				"zh-Hant": "居民 No. 28"
+			},
+			"category": "男性",
+			"stats": {
+				"need": "同时满足：居民至少4人、地图上至少有20个设施、第4周、居民27号住在城镇里",
+				"level": 2,
+				"mood": 20,
+				"reward": 51,
+				"flags": "可再次到来、仅限一个"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Citizen.txt 第 28 行（编号 27）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "character-r28",
+			"names": {
+				"zh-Hans": "居民29号",
+				"zh-Hant": "居民 No. 29"
+			},
+			"category": "男性",
+			"stats": {
+				"need": "同时满足：居民至少6人、地图上至少有25个设施、第5周、居民28号住在城镇里",
+				"level": 2,
+				"mood": 20,
+				"reward": 54,
+				"flags": "可再次到来、仅限一个"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Citizen.txt 第 29 行（编号 28）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "character-r29",
+			"names": {
+				"zh-Hans": "居民30号",
+				"zh-Hant": "居民 No. 30"
+			},
+			"category": "男性",
+			"stats": {
+				"need": "同时满足：居民至少8人、地图上至少有30个设施、城市级别村落以上、第6周、居民29号住在城镇里",
+				"level": 3,
+				"mood": 30,
+				"reward": 71,
+				"flags": "可再次到来、仅限一个"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Citizen.txt 第 30 行（编号 29）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "character-r30",
+			"names": {
+				"zh-Hans": "居民31号",
+				"zh-Hant": "居民 No. 31"
+			},
+			"category": "男性",
+			"stats": {
+				"need": "同时满足：居民至少10人、地图上至少有35个设施、城市级别村落以上、第7周、居民30号住在城镇里",
+				"level": 3,
+				"mood": 30,
+				"reward": 75,
+				"flags": "可再次到来、仅限一个"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Citizen.txt 第 31 行（编号 30）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "character-r31",
+			"names": {
+				"zh-Hans": "居民32号",
+				"zh-Hant": "居民 No. 32"
+			},
+			"category": "男性",
+			"stats": {
+				"need": "同时满足：居民至少12人、地图上至少有40个设施、城市级别村庄以上、第2周、居民31号住在城镇里",
+				"level": 3,
+				"mood": 30,
+				"reward": 79,
+				"flags": "可再次到来、仅限一个"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Citizen.txt 第 32 行（编号 31）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "character-r32",
+			"names": {
+				"zh-Hans": "居民33号",
+				"zh-Hant": "居民 No. 33"
+			},
+			"category": "男性",
+			"stats": {
+				"need": "同时满足：居民至少14人、地图上至少有45个设施、城市级别村庄以上、第3周、居民32号住在城镇里",
+				"level": 4,
+				"mood": 40,
+				"reward": 100,
+				"flags": "可再次到来、仅限一个"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Citizen.txt 第 33 行（编号 32）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "character-r33",
+			"names": {
+				"zh-Hans": "居民34号",
+				"zh-Hant": "居民 No. 34"
+			},
+			"category": "男性",
+			"stats": {
+				"need": "同时满足：居民至少16人、地图上至少有50个设施、城市级别偏僻小镇以上、第4周、居民33号住在城镇里",
+				"level": 4,
+				"mood": 40,
+				"reward": 105,
+				"flags": "可再次到来、仅限一个"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Citizen.txt 第 34 行（编号 33）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "character-r34",
+			"names": {
+				"zh-Hans": "居民35号",
+				"zh-Hant": "居民 No. 35"
+			},
+			"category": "男性",
+			"stats": {
+				"need": "同时满足：居民至少18人、地图上至少有55个设施、城市级别偏僻小镇以上、第5周、居民34号住在城镇里",
+				"level": 5,
+				"mood": 50,
+				"reward": 129,
+				"flags": "可再次到来、仅限一个"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Citizen.txt 第 35 行（编号 34）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "character-r35",
+			"names": {
+				"zh-Hans": "居民36号",
+				"zh-Hant": "居民 No. 36"
+			},
+			"category": "男性",
+			"stats": {
+				"need": "同时满足：居民至少20人、地图上至少有60个设施、城市级别小镇以上、第6周、居民35号住在城镇里",
+				"level": 5,
+				"mood": 50,
+				"reward": 135,
+				"flags": "可再次到来、仅限一个"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Citizen.txt 第 36 行（编号 35）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "character-r36",
+			"names": {
+				"zh-Hans": "居民37号",
+				"zh-Hant": "居民 No. 37"
+			},
+			"category": "男性",
+			"stats": {
+				"need": "同时满足：居民至少22人、地图上至少有65个设施、城市级别小镇以上、第7周、居民36号住在城镇里",
+				"level": 5,
+				"mood": 50,
+				"reward": 141,
+				"flags": "可再次到来、仅限一个"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Citizen.txt 第 37 行（编号 36）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "character-r37",
+			"names": {
+				"zh-Hans": "居民38号",
+				"zh-Hant": "居民 No. 38"
+			},
+			"category": "男性",
+			"stats": {
+				"need": "同时满足：居民至少24人、地图上至少有70个设施、城市级别地方城市以上、第2周、居民37号住在城镇里",
+				"level": 6,
+				"mood": 60,
+				"reward": 169,
+				"flags": "可再次到来、仅限一个"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Citizen.txt 第 38 行（编号 37）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "character-r38",
+			"names": {
+				"zh-Hans": "居民39号",
+				"zh-Hant": "居民 No. 39"
+			},
+			"category": "男性",
+			"stats": {
+				"need": "同时满足：居民至少26人、地图上至少有75个设施、城市级别地方城市以上、第3周、居民38号住在城镇里",
+				"level": 6,
+				"mood": 60,
+				"reward": 176,
+				"flags": "可再次到来、仅限一个"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Citizen.txt 第 39 行（编号 38）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "character-r39",
+			"names": {
+				"zh-Hans": "居民40号",
+				"zh-Hant": "居民 No. 40"
+			},
+			"category": "男性",
+			"stats": {
+				"need": "同时满足：居民至少28人、地图上至少有80个设施、城市级别都市以上、第4周、居民39号住在城镇里",
+				"level": 6,
+				"mood": 60,
+				"reward": 183,
+				"flags": "可再次到来、仅限一个"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Citizen.txt 第 40 行（编号 39）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "character-r40",
+			"names": {
+				"zh-Hans": "居民41号",
+				"zh-Hant": "居民 No. 41"
+			},
+			"category": "男性",
+			"stats": {
+				"need": "同时满足：居民至少30人、地图上至少有85个设施、城市级别都市以上、第5周、居民40号住在城镇里",
+				"level": 6,
+				"mood": 60,
+				"reward": 190,
+				"flags": "可再次到来、仅限一个"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Citizen.txt 第 41 行（编号 40）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "character-r41",
+			"names": {
+				"zh-Hans": "居民42号",
+				"zh-Hant": "居民 No. 42"
+			},
+			"category": "男性",
+			"stats": {
+				"need": "同时满足：居民至少32人、地图上至少有90个设施、城市级别大都市以上、第6周、居民41号住在城镇里",
+				"level": 6,
+				"mood": 60,
+				"reward": 197,
+				"flags": "可再次到来、仅限一个"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Citizen.txt 第 42 行（编号 41）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "character-r42",
+			"names": {
+				"zh-Hans": "居民43号",
+				"zh-Hant": "居民 No. 43"
+			},
+			"category": "男性",
+			"stats": {
+				"need": "同时满足：居民至少34人、地图上至少有95个设施、城市级别大都市以上、第7周、居民42号住在城镇里",
+				"level": 6,
+				"mood": 60,
+				"reward": 204,
+				"flags": "可再次到来、仅限一个"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Citizen.txt 第 43 行（编号 42）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "character-r43",
+			"names": {
+				"zh-Hans": "居民44号",
+				"zh-Hant": "居民 No. 44"
+			},
+			"category": "男性",
+			"stats": {
+				"need": "同时满足：居民至少36人、地图上至少有100个设施、城市级别巨型都市以上、第2周、居民43号住在城镇里",
+				"level": 6,
+				"mood": 60,
+				"reward": 211,
+				"flags": "可再次到来、仅限一个"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Citizen.txt 第 44 行（编号 43）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "character-r44",
+			"names": {
+				"zh-Hans": "居民45号",
+				"zh-Hant": "居民 No. 45"
+			},
+			"category": "男性",
+			"stats": {
+				"need": "同时满足：居民至少38人、地图上至少有105个设施、城市级别巨型都市以上、第3周、居民44号住在城镇里",
+				"place": "健康之都",
+				"level": 7,
+				"mood": 70,
+				"reward": 247,
+				"flags": "可再次到来、仅限一个"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Citizen.txt 第 45 行（编号 44）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "character-r45",
+			"names": {
+				"zh-Hans": "居民46号",
+				"zh-Hant": "居民 No. 46"
+			},
+			"category": "男性",
+			"stats": {
+				"need": "同时满足：居民至少40人、地图上至少有110个设施、城市级别超大城市以上、第4周、居民44号住在城镇里",
+				"place": "晴朗之都",
+				"level": 7,
+				"mood": 70,
+				"reward": 255,
+				"flags": "可再次到来、仅限一个"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Citizen.txt 第 46 行（编号 45）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "character-r46",
+			"names": {
+				"zh-Hans": "居民47号",
+				"zh-Hant": "居民 No. 47"
+			},
+			"category": "男性",
+			"stats": {
+				"need": "同时满足：居民至少42人、地图上至少有115个设施、城市级别超大城市以上、第5周、居民44号住在城镇里",
+				"place": "欢闹之都",
+				"level": 7,
+				"mood": 70,
+				"reward": 263,
+				"flags": "可再次到来、仅限一个"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Citizen.txt 第 47 行（编号 46）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "character-r47",
+			"names": {
+				"zh-Hans": "居民48号",
+				"zh-Hant": "居民 No. 48"
+			},
+			"category": "女性",
+			"stats": {
+				"level": 1,
+				"mood": 10,
+				"reward": 19
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Citizen.txt 第 48 行（编号 47）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "character-r48",
+			"names": {
+				"zh-Hans": "居民49号",
+				"zh-Hant": "居民 No. 49"
+			},
+			"category": "女性",
+			"stats": {
+				"need": "居民至少2人",
+				"level": 1,
+				"mood": 10,
+				"reward": 21,
+				"flags": "开始时已发现、可再次到来、仅限一个",
+				"aid": "来访援助（1025号）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Citizen.txt 第 49 行（编号 48）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "character-r49",
+			"names": {
+				"zh-Hans": "居民50号",
+				"zh-Hant": "居民 No. 50"
+			},
+			"category": "女性",
+			"stats": {
+				"need": "居民至少3人",
+				"level": 1,
+				"mood": 10,
+				"reward": 23,
+				"flags": "开始时已发现、可再次到来、仅限一个",
+				"aid": "来访援助（1026号）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Citizen.txt 第 50 行（编号 49）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "character-r50",
+			"names": {
+				"zh-Hans": "居民51号",
+				"zh-Hant": "居民 No. 51"
+			},
+			"category": "女性",
+			"stats": {
+				"need": "居民至少4人",
+				"level": 2,
+				"mood": 20,
+				"reward": 30,
+				"flags": "开始时已发现、可再次到来、仅限一个",
+				"aid": "来访援助（1027号）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Citizen.txt 第 51 行（编号 50）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "character-r51",
+			"names": {
+				"zh-Hans": "居民52号",
+				"zh-Hant": "居民 No. 52"
+			},
+			"category": "女性",
+			"stats": {
+				"need": "居民至少5人",
+				"level": 2,
+				"mood": 20,
+				"reward": 33,
+				"flags": "开始时已发现、可再次到来、仅限一个",
+				"aid": "来访援助（1028号）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Citizen.txt 第 52 行（编号 51）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "character-r52",
+			"names": {
+				"zh-Hans": "居民53号",
+				"zh-Hant": "居民 No. 53"
+			},
+			"category": "女性",
+			"stats": {
+				"need": "居民至少7人",
+				"level": 2,
+				"mood": 20,
+				"reward": 36,
+				"aid": "来访援助（1029号）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Citizen.txt 第 53 行（编号 52）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据Mission.txt 第 50 行（编号 1029）"
+		},
+		{
+			"id": "character-r53",
+			"names": {
+				"zh-Hans": "居民54号",
+				"zh-Hant": "居民 No. 54"
+			},
+			"category": "女性",
+			"stats": {
+				"need": "同时满足：居民至少9人、居民53号住在城镇里",
+				"level": 2,
+				"mood": 20,
+				"reward": 39,
+				"flags": "可再次到来、仅限一个",
+				"aid": "来访援助（1030号）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Citizen.txt 第 54 行（编号 53）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "character-r54",
+			"names": {
+				"zh-Hans": "居民55号",
+				"zh-Hant": "居民 No. 55"
+			},
+			"category": "女性",
+			"stats": {
+				"need": "同时满足：居民至少11人、城市级别村落以上",
+				"level": 3,
+				"mood": 30,
+				"reward": 51,
+				"flags": "可再次到来、仅限一个",
+				"aid": "来访援助（1031号）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Citizen.txt 第 55 行（编号 54）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "character-r55",
+			"names": {
+				"zh-Hans": "居民56号",
+				"zh-Hant": "居民 No. 56"
+			},
+			"category": "女性",
+			"stats": {
+				"need": "同时满足：居民至少13人、城市级别村落以上、居民55号住在城镇里",
+				"level": 3,
+				"mood": 30,
+				"reward": 55,
+				"flags": "可再次到来、仅限一个",
+				"aid": "来访援助（1032号）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Citizen.txt 第 56 行（编号 55）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "character-r56",
+			"names": {
+				"zh-Hans": "居民57号",
+				"zh-Hant": "居民 No. 57"
+			},
+			"category": "女性",
+			"stats": {
+				"need": "同时满足：居民至少15人、城市级别村落以上",
+				"level": 3,
+				"mood": 30,
+				"reward": 59,
+				"flags": "可再次到来、仅限一个",
+				"aid": "来访援助（1033号）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Citizen.txt 第 57 行（编号 56）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "character-r57",
+			"names": {
+				"zh-Hans": "居民58号",
+				"zh-Hant": "居民 No. 58"
+			},
+			"category": "女性",
+			"stats": {
+				"need": "同时满足：居民至少17人、城市级别村庄以上、居民57号住在城镇里",
+				"level": 3,
+				"mood": 30,
+				"reward": 63,
+				"flags": "可再次到来、仅限一个",
+				"aid": "来访援助（1034号）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Citizen.txt 第 58 行（编号 57）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "character-r58",
+			"names": {
+				"zh-Hans": "居民59号",
+				"zh-Hant": "居民 No. 59"
+			},
+			"category": "女性",
+			"stats": {
+				"need": "同时满足：居民至少19人、城市级别村庄以上",
+				"level": 3,
+				"mood": 30,
+				"reward": 67,
+				"flags": "可再次到来、仅限一个",
+				"aid": "来访援助（1035号）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Citizen.txt 第 59 行（编号 58）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "character-r59",
+			"names": {
+				"zh-Hans": "居民60号",
+				"zh-Hant": "居民 No. 60"
+			},
+			"category": "女性",
+			"stats": {
+				"need": "同时满足：居民至少21人、城市级别偏僻小镇以上、居民59号住在城镇里",
+				"level": 4,
+				"mood": 40,
+				"reward": 85,
+				"flags": "可再次到来、仅限一个",
+				"aid": "来访援助（1036号）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Citizen.txt 第 60 行（编号 59）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "character-r60",
+			"names": {
+				"zh-Hans": "居民61号",
+				"zh-Hant": "居民 No. 61"
+			},
+			"category": "女性",
+			"stats": {
+				"need": "同时满足：居民至少23人、城市级别偏僻小镇以上",
+				"level": 4,
+				"mood": 40,
+				"reward": 90,
+				"flags": "可再次到来、仅限一个",
+				"aid": "来访援助（1037号）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Citizen.txt 第 61 行（编号 60）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "character-r61",
+			"names": {
+				"zh-Hans": "居民62号",
+				"zh-Hant": "居民 No. 62"
+			},
+			"category": "女性",
+			"stats": {
+				"need": "同时满足：居民至少25人、城市级别小镇以上、居民61号住在城镇里",
+				"level": 4,
+				"mood": 40,
+				"reward": 95,
+				"flags": "可再次到来、仅限一个",
+				"aid": "来访援助（1038号）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Citizen.txt 第 62 行（编号 61）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "character-r62",
+			"names": {
+				"zh-Hans": "居民63号",
+				"zh-Hant": "居民 No. 63"
+			},
+			"category": "女性",
+			"stats": {
+				"need": "同时满足：居民至少27人、城市级别小镇以上",
+				"level": 4,
+				"mood": 40,
+				"reward": 100,
+				"flags": "可再次到来、仅限一个",
+				"aid": "来访援助（1039号）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Citizen.txt 第 63 行（编号 62）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "character-r63",
+			"names": {
+				"zh-Hans": "居民64号",
+				"zh-Hant": "居民 No. 64"
+			},
+			"category": "女性",
+			"stats": {
+				"need": "同时满足：居民至少29人、城市级别地方城市以上、居民63号住在城镇里",
+				"level": 4,
+				"mood": 40,
+				"reward": 105,
+				"flags": "可再次到来、仅限一个",
+				"aid": "来访援助（1040号）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Citizen.txt 第 64 行（编号 63）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "character-r64",
+			"names": {
+				"zh-Hans": "居民65号",
+				"zh-Hant": "居民 No. 65"
+			},
+			"category": "女性",
+			"stats": {
+				"need": "同时满足：居民至少31人、城市级别地方城市以上",
+				"level": 5,
+				"mood": 50,
+				"reward": 129,
+				"flags": "可再次到来、仅限一个",
+				"aid": "来访援助（1041号）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Citizen.txt 第 65 行（编号 64）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "character-r65",
+			"names": {
+				"zh-Hans": "居民66号",
+				"zh-Hant": "居民 No. 66"
+			},
+			"category": "女性",
+			"stats": {
+				"need": "同时满足：居民至少33人、城市级别都市以上、居民65号住在城镇里",
+				"level": 5,
+				"mood": 50,
+				"reward": 135,
+				"flags": "可再次到来、仅限一个",
+				"aid": "来访援助（1042号）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Citizen.txt 第 66 行（编号 65）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "character-r66",
+			"names": {
+				"zh-Hans": "居民67号",
+				"zh-Hant": "居民 No. 67"
+			},
+			"category": "女性",
+			"stats": {
+				"need": "同时满足：居民至少35人、城市级别都市以上",
+				"level": 5,
+				"mood": 50,
+				"reward": 141,
+				"flags": "可再次到来、仅限一个",
+				"aid": "来访援助（1043号）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Citizen.txt 第 67 行（编号 66）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "character-r67",
+			"names": {
+				"zh-Hans": "居民68号",
+				"zh-Hant": "居民 No. 68"
+			},
+			"category": "女性",
+			"stats": {
+				"need": "同时满足：居民至少37人、城市级别大都市以上、居民67号住在城镇里",
+				"level": 5,
+				"mood": 50,
+				"reward": 147,
+				"flags": "可再次到来、仅限一个",
+				"aid": "来访援助（1044号）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Citizen.txt 第 68 行（编号 67）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "character-r68",
+			"names": {
+				"zh-Hans": "居民69号",
+				"zh-Hant": "居民 No. 69"
+			},
+			"category": "女性",
+			"stats": {
+				"need": "同时满足：居民至少39人、城市级别大都市以上",
+				"level": 5,
+				"mood": 50,
+				"reward": 153,
+				"flags": "可再次到来、仅限一个",
+				"aid": "来访援助（1045号）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Citizen.txt 第 69 行（编号 68）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "character-r69",
+			"names": {
+				"zh-Hans": "居民70号",
+				"zh-Hant": "居民 No. 70"
+			},
+			"category": "女性",
+			"stats": {
+				"need": "同时满足：居民至少41人、城市级别巨型都市以上、居民69号住在城镇里",
+				"level": 6,
+				"mood": 60,
+				"reward": 183,
+				"flags": "可再次到来、仅限一个",
+				"aid": "来访援助（1046号）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Citizen.txt 第 70 行（编号 69）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "character-r70",
+			"names": {
+				"zh-Hans": "居民71号",
+				"zh-Hant": "居民 No. 71"
+			},
+			"category": "女性",
+			"stats": {
+				"need": "同时满足：居民至少43人、城市级别巨型都市以上",
+				"level": 6,
+				"mood": 60,
+				"reward": 190,
+				"flags": "可再次到来、仅限一个",
+				"aid": "来访援助（1047号）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Citizen.txt 第 71 行（编号 70）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "character-r71",
+			"names": {
+				"zh-Hans": "居民72号",
+				"zh-Hant": "居民 No. 72"
+			},
+			"category": "女性",
+			"stats": {
+				"need": "同时满足：居民至少45人、城市级别超大城市以上、居民71号住在城镇里",
+				"level": 6,
+				"mood": 60,
+				"reward": 197,
+				"flags": "可再次到来、仅限一个",
+				"aid": "来访援助（1048号）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Citizen.txt 第 72 行（编号 71）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "character-r72",
+			"names": {
+				"zh-Hans": "居民73号",
+				"zh-Hant": "居民 No. 73"
+			},
+			"category": "女性",
+			"stats": {
+				"need": "同时满足：居民至少47人、城市级别超大城市以上",
+				"level": 6,
+				"mood": 60,
+				"reward": 204,
+				"flags": "可再次到来、仅限一个",
+				"aid": "来访援助（1049号）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Citizen.txt 第 73 行（编号 72）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "character-r73",
+			"names": {
+				"zh-Hans": "居民74号",
+				"zh-Hant": "居民 No. 74"
+			},
+			"category": "女性",
+			"stats": {
+				"need": "同时满足：居民至少3人、人气至少100、第2周",
+				"level": 1,
+				"mood": 10,
+				"reward": 39,
+				"flags": "可再次到来、仅限一个"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Citizen.txt 第 74 行（编号 73）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "character-r74",
+			"names": {
+				"zh-Hans": "居民75号",
+				"zh-Hant": "居民 No. 75"
+			},
+			"category": "女性",
+			"stats": {
+				"need": "同时满足：居民至少5人、人气至少200、第3周、居民74号住在城镇里",
+				"level": 2,
+				"mood": 20,
+				"reward": 54,
+				"flags": "可再次到来、仅限一个"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Citizen.txt 第 75 行（编号 74）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "character-r75",
+			"names": {
+				"zh-Hans": "居民76号",
+				"zh-Hant": "居民 No. 76"
+			},
+			"category": "女性",
+			"stats": {
+				"need": "同时满足：居民至少7人、人气至少300、第4周、居民75号住在城镇里",
+				"level": 2,
+				"mood": 20,
+				"reward": 57,
+				"flags": "可再次到来、仅限一个"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Citizen.txt 第 76 行（编号 75）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "character-r76",
+			"names": {
+				"zh-Hans": "居民77号",
+				"zh-Hant": "居民 No. 77"
+			},
+			"category": "女性",
+			"stats": {
+				"need": "同时满足：居民至少9人、人气至少400、城市级别村落以上、第5周、居民76号住在城镇里",
+				"level": 3,
+				"mood": 30,
+				"reward": 75,
+				"flags": "可再次到来、仅限一个"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Citizen.txt 第 77 行（编号 76）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "character-r77",
+			"names": {
+				"zh-Hans": "居民78号",
+				"zh-Hant": "居民 No. 78"
+			},
+			"category": "女性",
+			"stats": {
+				"need": "同时满足：居民至少11人、人气至少500、城市级别村落以上、第6周、居民77号住在城镇里",
+				"level": 3,
+				"mood": 30,
+				"reward": 79,
+				"flags": "可再次到来、仅限一个"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Citizen.txt 第 78 行（编号 77）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "character-r78",
+			"names": {
+				"zh-Hans": "居民79号",
+				"zh-Hant": "居民 No. 79"
+			},
+			"category": "女性",
+			"stats": {
+				"need": "同时满足：居民至少13人、人气至少600、城市级别村庄以上、第7周、居民78号住在城镇里",
+				"level": 3,
+				"mood": 30,
+				"reward": 83,
+				"flags": "可再次到来、仅限一个"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Citizen.txt 第 79 行（编号 78）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "character-r79",
+			"names": {
+				"zh-Hans": "居民80号",
+				"zh-Hant": "居民 No. 80"
+			},
+			"category": "女性",
+			"stats": {
+				"need": "同时满足：居民至少15人、人气至少700、城市级别村庄以上、第2周、居民79号住在城镇里",
+				"level": 4,
+				"mood": 40,
+				"reward": 105,
+				"flags": "可再次到来、仅限一个"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Citizen.txt 第 80 行（编号 79）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "character-r80",
+			"names": {
+				"zh-Hans": "居民81号",
+				"zh-Hant": "居民 No. 81"
+			},
+			"category": "女性",
+			"stats": {
+				"need": "同时满足：居民至少17人、人气至少800、城市级别偏僻小镇以上、第3周、居民80号住在城镇里",
+				"level": 4,
+				"mood": 40,
+				"reward": 110,
+				"flags": "可再次到来、仅限一个"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Citizen.txt 第 81 行（编号 80）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "character-r81",
+			"names": {
+				"zh-Hans": "居民82号",
+				"zh-Hant": "居民 No. 82"
+			},
+			"category": "女性",
+			"stats": {
+				"need": "同时满足：居民至少19人、人气至少900、城市级别偏僻小镇以上、第4周、居民81号住在城镇里",
+				"level": 4,
+				"mood": 40,
+				"reward": 115,
+				"flags": "可再次到来、仅限一个"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Citizen.txt 第 82 行（编号 81）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "character-r82",
+			"names": {
+				"zh-Hans": "居民83号",
+				"zh-Hant": "居民 No. 83"
+			},
+			"category": "女性",
+			"stats": {
+				"need": "同时满足：居民至少21人、人气至少1,000、城市级别小镇以上、第5周、居民82号住在城镇里",
+				"level": 4,
+				"mood": 40,
+				"reward": 120,
+				"flags": "可再次到来、仅限一个"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Citizen.txt 第 83 行（编号 82）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "character-r83",
+			"names": {
+				"zh-Hans": "居民84号",
+				"zh-Hant": "居民 No. 84"
+			},
+			"category": "女性",
+			"stats": {
+				"need": "同时满足：居民至少23人、人气至少1,100、城市级别小镇以上、第6周、居民83号住在城镇里",
+				"level": 5,
+				"mood": 50,
+				"reward": 147,
+				"flags": "可再次到来、仅限一个"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Citizen.txt 第 84 行（编号 83）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "character-r84",
+			"names": {
+				"zh-Hans": "居民85号",
+				"zh-Hant": "居民 No. 85"
+			},
+			"category": "女性",
+			"stats": {
+				"need": "同时满足：居民至少25人、人气至少1,200、城市级别小镇以上、第7周、居民84号住在城镇里",
+				"level": 5,
+				"mood": 50,
+				"reward": 153,
+				"flags": "可再次到来、仅限一个"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Citizen.txt 第 85 行（编号 84）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "character-r85",
+			"names": {
+				"zh-Hans": "居民86号",
+				"zh-Hant": "居民 No. 86"
+			},
+			"category": "女性",
+			"stats": {
+				"need": "同时满足：居民至少27人、人气至少1,300、城市级别地方城市以上、第2周、居民85号住在城镇里",
+				"level": 5,
+				"mood": 50,
+				"reward": 159,
+				"flags": "可再次到来、仅限一个"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Citizen.txt 第 86 行（编号 85）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "character-r86",
+			"names": {
+				"zh-Hans": "居民87号",
+				"zh-Hant": "居民 No. 87"
+			},
+			"category": "女性",
+			"stats": {
+				"need": "同时满足：居民至少29人、人气至少1,400、城市级别地方城市以上、第3周、居民86号住在城镇里",
+				"level": 5,
+				"mood": 50,
+				"reward": 165,
+				"flags": "可再次到来、仅限一个"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Citizen.txt 第 87 行（编号 86）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "character-r87",
+			"names": {
+				"zh-Hans": "居民88号",
+				"zh-Hant": "居民 No. 88"
+			},
+			"category": "女性",
+			"stats": {
+				"need": "同时满足：居民至少31人、人气至少1,500、城市级别地方城市以上、第4周、居民87号住在城镇里",
+				"level": 6,
+				"mood": 60,
+				"reward": 197,
+				"flags": "可再次到来、仅限一个"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Citizen.txt 第 88 行（编号 87）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "character-r88",
+			"names": {
+				"zh-Hans": "居民89号",
+				"zh-Hant": "居民 No. 89"
+			},
+			"category": "女性",
+			"stats": {
+				"need": "同时满足：居民至少33人、人气至少1,600、城市级别地方城市以上、第5周、居民88号住在城镇里",
+				"level": 6,
+				"mood": 60,
+				"reward": 204,
+				"flags": "可再次到来、仅限一个"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Citizen.txt 第 89 行（编号 88）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "character-r89",
+			"names": {
+				"zh-Hans": "居民90号",
+				"zh-Hant": "居民 No. 90"
+			},
+			"category": "女性",
+			"stats": {
+				"need": "同时满足：居民至少35人、人气至少1,700、城市级别都市以上、第6周、居民89号住在城镇里",
+				"level": 6,
+				"mood": 60,
+				"reward": 211,
+				"flags": "可再次到来、仅限一个"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Citizen.txt 第 90 行（编号 89）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "character-r90",
+			"names": {
+				"zh-Hans": "上糸膳子",
+				"zh-Hant": "嘉 膳"
+			},
+			"category": "女性",
+			"stats": {
+				"need": "同时满足：居民至少37人、人气至少1,800、城市级别都市以上、第7周、居民82号住在城镇里",
+				"place": "健康之都",
+				"level": 6,
+				"mood": 60,
+				"reward": 218,
+				"flags": "可再次到来、仅限一个"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Citizen.txt 第 91 行（编号 90）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "character-r91",
+			"names": {
+				"zh-Hans": "大和川百货子",
+				"zh-Hant": "大和川 百貨子"
+			},
+			"category": "女性",
+			"stats": {
+				"need": "同时满足：居民至少39人、人气至少1,900、城市级别都市以上、第2周、居民82号住在城镇里",
+				"place": "晴朗之都",
+				"level": 6,
+				"mood": 60,
+				"reward": 225,
+				"flags": "可再次到来、仅限一个"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Citizen.txt 第 92 行（编号 91）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "character-r92",
+			"names": {
+				"zh-Hans": "秘山秘书子",
+				"zh-Hant": "秘山 秘淑子"
+			},
+			"category": "女性",
+			"stats": {
+				"need": "同时满足：居民至少41人、人气至少2,000、城市级别都市以上、第3周、居民82号住在城镇里",
+				"place": "欢闹之都",
+				"level": 6,
+				"mood": 60,
+				"reward": 232,
+				"flags": "可再次到来、仅限一个"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Citizen.txt 第 93 行（编号 92）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "character-r93",
+			"names": {
+				"zh-Hans": "梅莉北",
+				"zh-Hant": "瑪麗 北"
+			},
+			"category": "女性",
+			"stats": {
+				"need": "同时满足：居民至少43人、人气至少2,100、城市级别大都市以上、第4周、上糸膳子住在城镇里",
+				"place": "健康之都",
+				"level": 6,
+				"mood": 60,
+				"reward": 239,
+				"flags": "可再次到来、仅限一个"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Citizen.txt 第 94 行（编号 93）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "character-r94",
+			"names": {
+				"zh-Hans": "姬川千亚子",
+				"zh-Hant": "姬川 加油子"
+			},
+			"category": "女性",
+			"stats": {
+				"need": "同时满足：居民至少45人、人气至少2,200、城市级别大都市以上、第5周、大和川百货子住在城镇里",
+				"place": "晴朗之都",
+				"level": 6,
+				"mood": 60,
+				"reward": 246,
+				"flags": "可再次到来、仅限一个"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Citizen.txt 第 95 行（编号 94）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "character-r95",
+			"names": {
+				"zh-Hans": "黎光"
+			},
+			"category": "女性",
+			"stats": {
+				"need": "同时满足：居民至少47人、人气至少2,300、城市级别大都市以上、第6周、秘山秘书子住在城镇里",
+				"place": "欢闹之都",
+				"level": 6,
+				"mood": 60,
+				"reward": 253,
+				"flags": "可再次到来、仅限一个"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Citizen.txt 第 96 行（编号 95）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "character-r96",
+			"names": {
+				"zh-Hans": "四条章子",
+				"zh-Hant": "四條 絆子"
+			},
+			"category": "女性",
+			"stats": {
+				"need": "同时满足：居民至少49人、人气至少2,400、城市级别巨型都市以上、第7周、梅莉北住在城镇里",
+				"place": "健康之都",
+				"level": 6,
+				"mood": 60,
+				"reward": 260,
+				"flags": "可再次到来、仅限一个"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Citizen.txt 第 97 行（编号 96）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "character-r97",
+			"names": {
+				"zh-Hans": "盛弘美",
+				"zh-Hant": "盛 裕美"
+			},
+			"category": "女性",
+			"stats": {
+				"need": "同时满足：居民至少51人、人气至少2,500、城市级别巨型都市以上、第2周、姬川千亚子住在城镇里",
+				"place": "晴朗之都",
+				"level": 6,
+				"mood": 60,
+				"reward": 267,
+				"flags": "可再次到来、仅限一个"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Citizen.txt 第 98 行（编号 97）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "character-r98",
+			"names": {
+				"zh-Hans": "铁路媛",
+				"zh-Hant": "電鐵 猿子"
+			},
+			"category": "女性",
+			"stats": {
+				"need": "同时满足：居民至少53人、人气至少2,600、城市级别巨型都市以上、第3周、黎光住在城镇里",
+				"place": "欢闹之都",
+				"level": 6,
+				"mood": 60,
+				"reward": 274,
+				"flags": "可再次到来、仅限一个"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Citizen.txt 第 99 行（编号 98）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "character-r99",
+			"names": {
+				"zh-Hans": "卓明美"
+			},
+			"category": "女性",
+			"stats": {
+				"need": "同时满足：居民至少55人、人气至少2,700、城市级别超大城市以上、第4周、四条章子住在城镇里",
+				"place": "健康之都",
+				"level": 7,
+				"mood": 70,
+				"reward": 319,
+				"flags": "可再次到来、仅限一个"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Citizen.txt 第 100 行（编号 99）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "character-r100",
+			"names": {
+				"zh-Hans": "花面"
+			},
+			"category": "女性",
+			"stats": {
+				"need": "同时满足：居民至少57人、人气至少2,800、城市级别超大城市以上、第5周、盛弘美住在城镇里",
+				"place": "晴朗之都",
+				"level": 7,
+				"mood": 70,
+				"reward": 327,
+				"flags": "可再次到来、仅限一个"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Citizen.txt 第 101 行（编号 100）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "character-r101",
+			"names": {
+				"zh-Hans": "开罗君",
+				"zh-Hant": "開羅 君"
+			},
+			"category": "男性",
+			"stats": {
+				"need": "同时满足：城市级别超大城市以上、持有演出场馆股票的比例至少为25%、第3周、事件285（恰好获得26个高级称号）之后",
+				"level": 7,
+				"mood": 49,
+				"reward": 263,
+				"flags": "仅限一个、特殊居民",
+				"gift": "开罗大厦",
+				"invite": "邀请开罗君"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Citizen.txt 第 102 行（编号 101）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "character-r102",
+			"names": {
+				"zh-Hans": "歪罗君",
+				"zh-Hant": "歪羅 君"
+			},
+			"category": "男性",
+			"stats": {
+				"need": "同时满足：城市级别超大城市以上、持有桌游馆股票的比例至少为25%、第3周、事件285（恰好获得26个高级称号）之后",
+				"place": "欢闹之都",
+				"level": 7,
+				"mood": 49,
+				"reward": 183,
+				"flags": "仅限一个、特殊居民",
+				"invite": "邀请歪罗君"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Citizen.txt 第 103 行（编号 102）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "character-r103",
+			"names": {
+				"zh-Hans": "开罗姬",
+				"zh-Hant": "開羅 姬"
+			},
+			"otherNames": [
+				{
+					"name": "软子姬",
+					"note": "原译名"
+				}
+			],
+			"category": "女性",
+			"stats": {
+				"need": "同时满足：持有游乐园股票的比例至少为25%、第3周、事件286（恰好获得26个超高级称号）之后",
+				"level": 7,
+				"mood": 49,
+				"reward": 343,
+				"flags": "仅限一个、特殊居民",
+				"gift": "城堡",
+				"invite": "邀请开罗姬"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Citizen.txt 第 104 行（编号 103）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "character-r104",
+			"names": {
+				"zh-Hans": "兔尔朵",
+				"zh-Hant": "兔 爾朵"
+			},
+			"category": "男性",
+			"stats": {
+				"need": "同时满足：持有摩托车行股票的比例至少为25%、第3周",
+				"place": "健康之都",
+				"level": 6,
+				"mood": 42,
+				"reward": 57,
+				"flags": "仅限一个、特殊居民",
+				"invite": "邀请宇佐美耳助"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Citizen.txt 第 105 行（编号 104）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "character-r105",
+			"names": {
+				"zh-Hans": "森野野熊"
+			},
+			"category": "男性",
+			"stats": {
+				"need": "同时满足：持有汽车经销店股票的比例至少为25%、第3周",
+				"place": "晴朗之都",
+				"level": 6,
+				"mood": 42,
+				"reward": 78,
+				"flags": "仅限一个、特殊居民",
+				"invite": "邀请森野熊"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Citizen.txt 第 106 行（编号 105）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "character-r106",
+			"names": {
+				"zh-Hans": "星猩G"
+			},
+			"category": "男性",
+			"stats": {
+				"need": "同时满足：持有电视台股票的比例至少为25%、第3周",
+				"place": "欢闹之都",
+				"level": 6,
+				"mood": 42,
+				"reward": 127,
+				"flags": "仅限一个、特殊居民",
+				"invite": "邀请极猩猩"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Citizen.txt 第 107 行（编号 106）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "character-r107",
+			"names": {
+				"zh-Hans": "阿布法拉国王",
+				"zh-Hant": "阿布法拉 國王"
+			},
+			"category": "男性",
+			"stats": {
+				"need": "同时满足：持有足球场股票的比例至少为25%、第3周",
+				"place": "健康之都",
+				"level": 5,
+				"mood": 35,
+				"reward": 81,
+				"flags": "仅限一个、特殊居民",
+				"invite": "邀请阿布法拉国王"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Citizen.txt 第 108 行（编号 107）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "character-r108",
+			"names": {
+				"zh-Hans": "开罗会长",
+				"zh-Hant": "開羅 會長"
+			},
+			"category": "男性",
+			"stats": {
+				"need": "同时满足：持有高级酒店股票的比例至少为25%、第3周",
+				"place": "晴朗之都",
+				"level": 5,
+				"mood": 35,
+				"reward": 111,
+				"flags": "仅限一个、特殊居民",
+				"invite": "邀请开罗会长"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Citizen.txt 第 109 行（编号 108）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "character-r109",
+			"names": {
+				"zh-Hans": "年糕嘭博士",
+				"zh-Hant": "年糕嘭博士"
+			},
+			"category": "男性",
+			"stats": {
+				"need": "同时满足：持有超市股票的比例至少为25%、第3周",
+				"place": "欢闹之都",
+				"level": 4,
+				"mood": 28,
+				"reward": 45,
+				"flags": "仅限一个、特殊居民",
+				"invite": "邀请年糕嘭博士"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Citizen.txt 第 110 行（编号 109）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "character-r110",
+			"names": {
+				"zh-Hans": "南瓜"
+			},
+			"category": "男性",
+			"stats": {
+				"need": "同时满足：持有游戏商店股票的比例至少为25%、第3周",
+				"place": "健康之都",
+				"level": 4,
+				"mood": 28,
+				"reward": 35,
+				"flags": "仅限一个、特殊居民",
+				"invite": "邀请阿南太郎"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Citizen.txt 第 111 行（编号 110）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "character-r111",
+			"names": {
+				"zh-Hans": "漕运河",
+				"zh-Hant": "漕 運河"
+			},
+			"category": "男性",
+			"stats": {
+				"need": "同时满足：持有家居卖场股票的比例至少为25%、第3周",
+				"place": "晴朗之都",
+				"level": 5,
+				"mood": 35,
+				"reward": 33,
+				"flags": "仅限一个、特殊居民",
+				"invite": "邀请四谷斯泰尔斯"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Citizen.txt 第 112 行（编号 111）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "character-r112",
+			"names": {
+				"zh-Hans": "栾光",
+				"zh-Hant": "欒 光"
+			},
+			"category": "男性",
+			"stats": {
+				"need": "同时满足：持有便利店股票的比例至少为25%、第3周",
+				"place": "欢闹之都",
+				"level": 4,
+				"mood": 28,
+				"reward": 25,
+				"flags": "仅限一个、特殊居民",
+				"invite": "邀请黑目川羊"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Citizen.txt 第 113 行（编号 112）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "character-r113",
+			"names": {
+				"zh-Hans": "花阪福",
+				"zh-Hant": "華 坂福"
+			},
+			"category": "女性",
+			"stats": {
+				"need": "同时满足：持有汉堡店股票的比例至少为25%、第3周",
+				"place": "健康之都",
+				"level": 4,
+				"mood": 28,
+				"reward": 40,
+				"flags": "仅限一个、特殊居民",
+				"invite": "邀请火腿野火腿姬"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Citizen.txt 第 114 行（编号 113）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "character-r114",
+			"names": {
+				"zh-Hans": "沈奥山",
+				"zh-Hant": "沈 奧山"
+			},
+			"category": "女性",
+			"stats": {
+				"need": "同时满足：持有面包店股票的比例至少为25%、第3周",
+				"place": "晴朗之都",
+				"level": 4,
+				"mood": 28,
+				"reward": 40,
+				"flags": "仅限一个、特殊居民",
+				"invite": "邀请圣诞子"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Citizen.txt 第 115 行（编号 114）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "character-r115",
+			"names": {
+				"zh-Hans": "佳山"
+			},
+			"category": "女性",
+			"stats": {
+				"need": "同时满足：持有服饰店股票的比例至少为25%、第3周",
+				"place": "欢闹之都",
+				"level": 4,
+				"mood": 28,
+				"reward": 40,
+				"flags": "仅限一个、特殊居民",
+				"invite": "邀请毛鲁山"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Citizen.txt 第 116 行（编号 115）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		}
+	]
+}

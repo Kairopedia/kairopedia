@@ -1,0 +1,1564 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "pocket-league-story-2",
+	"type": "competition",
+	"label": "联赛、杯赛与练习赛",
+	"columns": {
+		"unlock": {
+			"label": "参赛条件"
+		},
+		"teams": {
+			"label": "对手"
+		},
+		"fee": {
+			"label": "基础参赛费（万）"
+		},
+		"prize": {
+			"label": "胜出奖金（万）"
+		},
+		"perWin": {
+			"label": "单场胜奖（万）"
+		},
+		"players": {
+			"label": "获胜后可谈判球员"
+		},
+		"complete": {
+			"label": "联赛达成度100%奖励"
+		},
+		"bonus": {
+			"label": "地图挑战奖励"
+		},
+		"online": {
+			"label": "联机消耗与胜奖"
+		}
+	},
+	"items": [
+		{
+			"id": "competition-league-0",
+			"names": {
+				"zh-Hans": "业余联赛",
+				"ja": "アマチュアリーグ",
+				"en": "Amateur League"
+			},
+			"category": "联赛",
+			"stats": {
+				"unlock": "累计获胜2场",
+				"teams": "群马温泉、栃木柠檬、冈山桃太郎",
+				"fee": 500,
+				"prize": 3000,
+				"perWin": 500,
+				"players": "壁山探索、饼月兔美、春风壹朗、新田圣子、三场乌鸦",
+				"complete": "20000万、5金币、天赋转换·松"
+			},
+			"note": "中文暂译。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 leagueData.txt ID 0、events.txt ID 336、worldMap.txt ID 5、team.txt；global-metadata.dat LeagueData；tradePlayer.txt、player.txt；达成度 events.txt ID 344、evtmsgs.txt、item.txt"
+		},
+		{
+			"id": "competition-league-1",
+			"names": {
+				"zh-Hans": "地区联赛",
+				"ja": "地域リーグ",
+				"en": "Regional League"
+			},
+			"category": "联赛",
+			"stats": {
+				"unlock": "赢得业余联赛",
+				"teams": "山口河豚FC、富山良药、兵库姬路、三重眼皮FC、大分温泉",
+				"fee": 800,
+				"prize": 7500,
+				"perWin": 800,
+				"complete": "30000万、5金币、天赋转换·松"
+			},
+			"note": "中文暂译。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 leagueData.txt ID 1、events.txt ID 337、worldMap.txt ID 13、team.txt；global-metadata.dat LeagueData；达成度 events.txt ID 345、evtmsgs.txt、item.txt"
+		},
+		{
+			"id": "competition-league-2",
+			"names": {
+				"zh-Hans": "西部联赛",
+				"ja": "ウェスタンリーグ",
+				"en": "Western League"
+			},
+			"category": "联赛",
+			"stats": {
+				"unlock": "赢得业余王者杯",
+				"teams": "奈良飞鹿、香川乌冬城、高知坚冰、石川小松FC、和歌山冒险",
+				"fee": 1400,
+				"prize": 15000,
+				"perWin": 1500,
+				"players": "安艺明雄、戈麦斯雏雄、半田汉堡、长崎碰太",
+				"complete": "40000万、5金币、门将天赋提升·甲"
+			},
+			"note": "中文暂译。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 leagueData.txt ID 2、events.txt ID 338、worldMap.txt ID 23、team.txt；global-metadata.dat LeagueData；tradePlayer.txt、player.txt；达成度 events.txt ID 346、evtmsgs.txt、item.txt"
+		},
+		{
+			"id": "competition-league-3",
+			"names": {
+				"zh-Hans": "全国乙级联赛",
+				"ja": "全国2部リーグ",
+				"en": "National Division II"
+			},
+			"category": "联赛",
+			"stats": {
+				"unlock": "赢得地区联赛",
+				"teams": "京都欢迎FC、鸟取感谢、山形樱桃、德岛阿波舞、福井奥巴马、爱媛伊予柑FC、熊本熊五郎FC",
+				"fee": 2200,
+				"prize": 30000,
+				"perWin": 2500,
+				"players": "芝生绿、松居弗兰索、三云云雄",
+				"complete": "50000万、5金币、天赋转换·松"
+			},
+			"note": "中文暂译。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 leagueData.txt ID 3、events.txt ID 339、worldMap.txt ID 33、team.txt；global-metadata.dat LeagueData；tradePlayer.txt、player.txt；达成度 events.txt ID 347、evtmsgs.txt、item.txt"
+		},
+		{
+			"id": "competition-league-4",
+			"names": {
+				"zh-Hans": "全国甲级联赛",
+				"ja": "全国1部リーグ",
+				"en": "National Division I"
+			},
+			"category": "联赛",
+			"stats": {
+				"unlock": "赢得全国乙级联赛",
+				"teams": "佐贺肥前、东京圆球、静冈鳗鱼、爱知外郎、茨城纳豆、广岛红叶、神奈川海鸥、大阪浪花、千叶花生、埼玉意面、山梨葡萄",
+				"fee": 3800,
+				"prize": 52500,
+				"perWin": 4400,
+				"players": "友永尤蒂、彭佩伦太",
+				"complete": "100000万、5金币、天赋转换·松"
+			},
+			"note": "中文暂译。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 leagueData.txt ID 4、events.txt ID 340、worldMap.txt ID 47、team.txt；global-metadata.dat LeagueData；tradePlayer.txt、player.txt；达成度 events.txt ID 348、evtmsgs.txt、item.txt"
+		},
+		{
+			"id": "competition-league-5",
+			"names": {
+				"zh-Hans": "北国联赛",
+				"ja": "北国リーグ",
+				"en": "Northern League"
+			},
+			"category": "联赛",
+			"stats": {
+				"unlock": "赢得福冈超级赛",
+				"teams": "北海道玉米FC、青森苹果、秋田美人、福岛喜多方、长野阿尔卑斯、岩手小狗FC、新潟笹团子",
+				"fee": 1700,
+				"prize": 22500,
+				"perWin": 1900,
+				"players": "迈克尔卡辛",
+				"complete": "50000万、5金币、特殊技能A"
+			},
+			"note": "中文暂译。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 leagueData.txt ID 5、events.txt ID 341、worldMap.txt ID 57、team.txt；global-metadata.dat LeagueData；tradePlayer.txt、player.txt；达成度 events.txt ID 349、evtmsgs.txt、item.txt"
+		},
+		{
+			"id": "competition-league-6",
+			"names": {
+				"zh-Hans": "世界联赛",
+				"ja": "ワールドリーグ",
+				"en": "World League"
+			},
+			"category": "联赛",
+			"stats": {
+				"unlock": "赢得全国甲级联赛",
+				"teams": "西班牙FC、意大利FC、英格兰FC、巴西FC、德国FC",
+				"fee": 5400,
+				"prize": 75000,
+				"perWin": 6300,
+				"complete": "100000万、5金币、特殊技能A"
+			},
+			"note": "中文暂译。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 leagueData.txt ID 6、events.txt ID 342、worldMap.txt ID 64、team.txt；global-metadata.dat LeagueData；达成度 events.txt ID 350、evtmsgs.txt、item.txt"
+		},
+		{
+			"id": "competition-league-7",
+			"names": {
+				"zh-Hans": "开罗联赛",
+				"ja": "カイロリーグ",
+				"en": "Kairo League"
+			},
+			"category": "联赛",
+			"stats": {
+				"unlock": "赢得新手杯；赢得业余王者杯；赢得环保杯；赢得黑猩猩奖杯；赢得全国统一杯；赢得白熊杯；赢得世界锦标赛",
+				"teams": "黑猩猩FC、阿布法拉FC、忍者FC、摔跤手FC、开罗FC",
+				"fee": 7000,
+				"prize": 99999,
+				"perWin": 8300,
+				"complete": "200000万、10金币、特殊技能A"
+			},
+			"note": "中文暂译。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 leagueData.txt ID 7、events.txt ID 343、worldMap.txt ID 72、team.txt；global-metadata.dat LeagueData；达成度 events.txt ID 351、evtmsgs.txt、item.txt"
+		},
+		{
+			"id": "competition-match-3",
+			"names": {
+				"zh-Hans": "新手杯",
+				"ja": "ビギナートーナメント",
+				"en": "Novice Cup"
+			},
+			"category": "淘汰赛",
+			"stats": {
+				"unlock": "赢得业余联赛；赢得冈山超级赛",
+				"teams": "群马温泉、冈山桃太郎、岐阜笑脸FC",
+				"fee": 250,
+				"prize": 5000,
+				"perWin": 700
+			},
+			"note": "中文暂译。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 questMatch.txt ID 3、events.txt ID 352、worldMap.txt ID 6、team.txt；global-metadata.dat QuestMatchData"
+		},
+		{
+			"id": "competition-match-4",
+			"names": {
+				"zh-Hans": "业余王者杯",
+				"ja": "キングアマチュア杯",
+				"en": "King Cup"
+			},
+			"category": "淘汰赛",
+			"stats": {
+				"unlock": "赢得地区联赛；赢得鹿儿岛超级赛",
+				"teams": "富山良药、三重眼皮FC、鹿儿岛萨摩",
+				"fee": 500,
+				"prize": 8000,
+				"perWin": 800,
+				"players": "川端波勇、玉川河畔、山田蓬朗、清濑日男、乌龙戈蕾莉娜、丸山玛丽"
+			},
+			"note": "中文暂译。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 questMatch.txt ID 4、events.txt ID 353、worldMap.txt ID 14、team.txt；global-metadata.dat QuestMatchData；tradePlayer.txt、player.txt"
+		},
+		{
+			"id": "competition-match-5",
+			"names": {
+				"zh-Hans": "环保杯",
+				"ja": "エコ杯トーナメント",
+				"en": "Eco Cup"
+			},
+			"category": "淘汰赛",
+			"stats": {
+				"unlock": "赢得西部联赛；赢得冲绳超级赛",
+				"teams": "香川乌冬城、石川小松FC、宫崎木瓜、长崎雨天",
+				"fee": 800,
+				"prize": 10000,
+				"perWin": 900,
+				"players": "尼库斯基·三鹰、松木岛直进"
+			},
+			"note": "中文暂译。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 questMatch.txt ID 5、events.txt ID 354、worldMap.txt ID 24、team.txt；global-metadata.dat QuestMatchData；tradePlayer.txt、player.txt"
+		},
+		{
+			"id": "competition-match-6",
+			"names": {
+				"zh-Hans": "黑猩猩奖杯",
+				"ja": "チンパン賞トーナメント",
+				"en": "Chimpan Cup"
+			},
+			"category": "淘汰赛",
+			"stats": {
+				"unlock": "赢得爱媛超级赛",
+				"teams": "京都欢迎FC、鸟取感谢、爱媛伊予柑FC、滋贺琵琶湖",
+				"fee": 1200,
+				"prize": 15000,
+				"perWin": 1000,
+				"players": "三村和雄、摔跤手雷斯雄、富城屋芝麻男、阿戈诺比尔"
+			},
+			"note": "中文暂译。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 questMatch.txt ID 6、events.txt ID 355、worldMap.txt ID 34、team.txt；global-metadata.dat QuestMatchData；tradePlayer.txt、player.txt"
+		},
+		{
+			"id": "competition-match-7",
+			"names": {
+				"zh-Hans": "全国统一杯",
+				"ja": "全国統一杯",
+				"en": "National Cup"
+			},
+			"category": "淘汰赛",
+			"stats": {
+				"unlock": "赢得爱知超级赛",
+				"teams": "佐贺肥前、爱知外郎、千叶花生、埼玉意面、山梨葡萄、福冈明太子",
+				"fee": 1500,
+				"prize": 20000,
+				"perWin": 2000,
+				"players": "济托科因博、斯波孔比茨、喷嚏先生、吉村玛尔斯"
+			},
+			"note": "中文暂译。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 questMatch.txt ID 7、events.txt ID 356、worldMap.txt ID 48、team.txt；global-metadata.dat QuestMatchData；tradePlayer.txt、player.txt"
+		},
+		{
+			"id": "competition-match-8",
+			"names": {
+				"zh-Hans": "白熊杯",
+				"ja": "白クマックスカップ",
+				"en": "Polar Bearington Cup"
+			},
+			"category": "淘汰赛",
+			"stats": {
+				"unlock": "赢得北国联赛；赢得福岛超级赛",
+				"teams": "北海道玉米FC、青森苹果、福岛喜多方、岩手小狗FC、宫城三陆FC",
+				"fee": 2000,
+				"prize": 30000,
+				"perWin": 3000,
+				"players": "巴滕本田、泽拉廷·奥布拉奇、阿布法拉国王"
+			},
+			"note": "中文暂译。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 questMatch.txt ID 8、events.txt ID 357、worldMap.txt ID 58、team.txt；global-metadata.dat QuestMatchData；tradePlayer.txt、player.txt"
+		},
+		{
+			"id": "competition-match-9",
+			"names": {
+				"zh-Hans": "世界锦标赛",
+				"ja": "ワールドトーナメント",
+				"en": "World Tournament"
+			},
+			"category": "淘汰赛",
+			"stats": {
+				"unlock": "赢得世界联赛；赢得英格兰超级赛",
+				"teams": "西班牙FC、意大利FC、英格兰FC、巴西FC、德国FC",
+				"fee": 10000,
+				"prize": 50000,
+				"perWin": 5000
+			},
+			"note": "中文暂译。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 questMatch.txt ID 9、events.txt ID 358、worldMap.txt ID 65、team.txt；global-metadata.dat QuestMatchData"
+		},
+		{
+			"id": "competition-match-10",
+			"names": {
+				"zh-Hans": "世界冠军杯",
+				"ja": "世界一チャンピオン",
+				"en": "World Championships"
+			},
+			"category": "淘汰赛",
+			"stats": {
+				"unlock": "赢得开罗联赛；赢得忍者超级赛",
+				"teams": "群马温泉、奈良飞鹿、京都欢迎FC、佐贺肥前、北海道玉米FC、西班牙FC、阿布法拉FC、开罗FC",
+				"fee": 10000,
+				"prize": 99999,
+				"perWin": 5000
+			},
+			"note": "中文暂译。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 questMatch.txt ID 10、events.txt ID 359、worldMap.txt ID 73、team.txt；global-metadata.dat QuestMatchData"
+		},
+		{
+			"id": "competition-match-11",
+			"names": {
+				"zh-Hans": "群马超级赛",
+				"ja": "群馬スーパーマッチ",
+				"en": "Smoothies"
+			},
+			"category": "超级赛",
+			"stats": {
+				"unlock": "完成加盟手续",
+				"teams": "群马温泉",
+				"fee": 0,
+				"prize": 1000,
+				"players": "高梨苹果",
+				"bonus": "获胜：1金币；净胜至少4球：3000万；净胜至少7球：随机道具；帽子戏法：随机道具；累计进30球：天赋转换·竹"
+			},
+			"note": "中文暂译。挑战奖励按世界地图记录，随机道具不指定具体品种。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 questMatch.txt ID 11、events.txt ID 308、worldMap.txt ID 0、team.txt；global-metadata.dat QuestMatchData；tradePlayer.txt、player.txt；events.txt 招募指令17；WorldMapData、item.txt、sponsorData.txt"
+		},
+		{
+			"id": "competition-match-12",
+			"names": {
+				"zh-Hans": "栃木超级赛",
+				"ja": "栃木スーパーマッチ",
+				"en": "Lemons Match"
+			},
+			"category": "超级赛",
+			"stats": {
+				"unlock": "完成首场比赛",
+				"teams": "栃木柠檬",
+				"fee": 0,
+				"prize": 1100,
+				"players": "乐川卡佐",
+				"bonus": "获胜：1500万；零封获胜：随机道具；净胜至少3球：随机道具；净胜至少7球：4000万；派出3名小孩获胜：环境技能B"
+			},
+			"note": "中文暂译。挑战奖励按世界地图记录，随机道具不指定具体品种。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 questMatch.txt ID 12、events.txt ID 312、worldMap.txt ID 1、team.txt；global-metadata.dat QuestMatchData；tradePlayer.txt、player.txt；events.txt 招募指令17；WorldMapData、item.txt、sponsorData.txt"
+		},
+		{
+			"id": "competition-match-13",
+			"names": {
+				"zh-Hans": "冈山超级赛",
+				"ja": "岡山スーパーマッチ",
+				"en": "Ferns Match"
+			},
+			"category": "超级赛",
+			"stats": {
+				"unlock": "赢得栃木超级赛",
+				"teams": "冈山桃太郎",
+				"fee": 0,
+				"prize": 1400,
+				"players": "流山罗哈斯",
+				"bonus": "获胜：1500万；净胜至少4球：发现赞助商眼镜公司；净胜至少7球：随机道具；净胜至少10球：随机道具；派出3名女足球员获胜：环境技能C"
+			},
+			"note": "中文暂译。挑战奖励按世界地图记录，随机道具不指定具体品种。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 questMatch.txt ID 13、events.txt ID 362、worldMap.txt ID 2、team.txt；global-metadata.dat QuestMatchData；tradePlayer.txt、player.txt；events.txt 招募指令17；WorldMapData、item.txt、sponsorData.txt"
+		},
+		{
+			"id": "competition-match-14",
+			"names": {
+				"zh-Hans": "岐阜超级赛",
+				"ja": "岐阜スーパーマッチ",
+				"en": "Gigglers Match"
+			},
+			"category": "超级赛",
+			"stats": {
+				"unlock": "赢得业余联赛",
+				"teams": "岐阜笑脸FC",
+				"fee": 200,
+				"prize": 1500,
+				"bonus": "获胜：1500万；零封获胜：1000万；净胜至少3球：随机道具；净胜至少6球：随机道具；净胜至少9球：天赋转换·竹"
+			},
+			"note": "中文暂译。挑战奖励按世界地图记录，随机道具不指定具体品种。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 questMatch.txt ID 14、events.txt ID 363、worldMap.txt ID 3、team.txt；global-metadata.dat QuestMatchData；WorldMapData、item.txt、sponsorData.txt"
+		},
+		{
+			"id": "competition-match-15",
+			"names": {
+				"zh-Hans": "岛根超级赛",
+				"ja": "島根スーパーマッチ",
+				"en": "Dynamos Match"
+			},
+			"category": "超级赛",
+			"stats": {
+				"unlock": "赢得新手杯",
+				"teams": "岛根条纹FC",
+				"fee": 200,
+				"prize": 1600,
+				"bonus": "获胜：1金币；净胜至少4球：5000万；净胜至少8球：随机道具；帽子戏法：随机道具；累计进30球：天赋转换·竹"
+			},
+			"note": "中文暂译。挑战奖励按世界地图记录，随机道具不指定具体品种。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 questMatch.txt ID 15、events.txt ID 364、worldMap.txt ID 4、team.txt；global-metadata.dat QuestMatchData；WorldMapData、item.txt、sponsorData.txt"
+		},
+		{
+			"id": "competition-match-16",
+			"names": {
+				"zh-Hans": "山口超级赛",
+				"ja": "山口スーパーマッチ",
+				"en": "Blowfish Match"
+			},
+			"category": "超级赛",
+			"stats": {
+				"unlock": "开放地区联赛",
+				"teams": "山口河豚FC",
+				"fee": 100,
+				"prize": 1400,
+				"players": "服部金二郎",
+				"bonus": "获胜：1金币；零封获胜：随机道具；净胜至少3球：随机道具；净胜至少7球：5000万；派出3名小孩获胜：环境技能D"
+			},
+			"note": "中文暂译。挑战奖励按世界地图记录，随机道具不指定具体品种。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 questMatch.txt ID 16、events.txt ID 365、worldMap.txt ID 7、team.txt；global-metadata.dat QuestMatchData；tradePlayer.txt、player.txt；events.txt 招募指令17；WorldMapData、item.txt、sponsorData.txt"
+		},
+		{
+			"id": "competition-match-17",
+			"names": {
+				"zh-Hans": "富山超级赛",
+				"ja": "富山スーパーマッチ",
+				"en": "Pharmas Match"
+			},
+			"category": "超级赛",
+			"stats": {
+				"unlock": "赢得山口超级赛",
+				"teams": "富山良药",
+				"fee": 100,
+				"prize": 1400,
+				"bonus": "获胜：1500万；净胜至少4球：3500万；净胜至少7球：随机道具；净胜至少10球：随机道具；派出3名女足球员获胜：环境技能F"
+			},
+			"note": "中文暂译。挑战奖励按世界地图记录，随机道具不指定具体品种。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 questMatch.txt ID 17、events.txt ID 366、worldMap.txt ID 8、team.txt；global-metadata.dat QuestMatchData；WorldMapData、item.txt、sponsorData.txt"
+		},
+		{
+			"id": "competition-match-18",
+			"names": {
+				"zh-Hans": "兵库超级赛",
+				"ja": "兵庫スーパーマッチ",
+				"en": "Burgers Match"
+			},
+			"category": "超级赛",
+			"stats": {
+				"unlock": "赢得山口超级赛",
+				"teams": "兵库姬路",
+				"fee": 200,
+				"prize": 1600,
+				"players": "阵堂清五郎",
+				"bonus": "获胜：1500万；零封获胜：随机道具；净胜至少3球：发现赞助商知名相扑火锅店；净胜至少6球：随机道具；净胜至少9球：天赋转换·竹"
+			},
+			"note": "中文暂译。挑战奖励按世界地图记录，随机道具不指定具体品种。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 questMatch.txt ID 18、events.txt ID 367、worldMap.txt ID 9、team.txt；global-metadata.dat QuestMatchData；tradePlayer.txt、player.txt；events.txt 招募指令17；WorldMapData、item.txt、sponsorData.txt"
+		},
+		{
+			"id": "competition-match-19",
+			"names": {
+				"zh-Hans": "三重超级赛",
+				"ja": "三重スーパーマッチ",
+				"en": "Eyeballs Match"
+			},
+			"category": "超级赛",
+			"stats": {
+				"unlock": "赢得兵库超级赛",
+				"teams": "三重眼皮FC",
+				"fee": 200,
+				"prize": 1600,
+				"bonus": "获胜：1500万；净胜至少3球：随机道具；净胜至少7球：随机道具；帽子戏法：随机道具；累计进30球：天赋转换·竹"
+			},
+			"note": "中文暂译。挑战奖励按世界地图记录，随机道具不指定具体品种。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 questMatch.txt ID 19、events.txt ID 368、worldMap.txt ID 10、team.txt；global-metadata.dat QuestMatchData；WorldMapData、item.txt、sponsorData.txt"
+		},
+		{
+			"id": "competition-match-20",
+			"names": {
+				"zh-Hans": "大分超级赛",
+				"ja": "大分スーパーマッチ",
+				"en": "Bathers Match"
+			},
+			"category": "超级赛",
+			"stats": {
+				"unlock": "赢得三重超级赛",
+				"teams": "大分温泉",
+				"fee": 200,
+				"prize": 2200,
+				"players": "犬猫田喵藏",
+				"bonus": "获胜：1500万；零封获胜：3000万；净胜至少3球：随机道具；净胜至少7球：随机道具；派出3名小孩获胜：环境技能B"
+			},
+			"note": "中文暂译。挑战奖励按世界地图记录，随机道具不指定具体品种。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 questMatch.txt ID 20、events.txt ID 369、worldMap.txt ID 11、team.txt；global-metadata.dat QuestMatchData；tradePlayer.txt、player.txt；events.txt 招募指令17；WorldMapData、item.txt、sponsorData.txt"
+		},
+		{
+			"id": "competition-match-21",
+			"names": {
+				"zh-Hans": "鹿儿岛超级赛",
+				"ja": "鹿児島スーパーマッチ",
+				"en": "Volcanoes Match"
+			},
+			"category": "超级赛",
+			"stats": {
+				"unlock": "赢得山口超级赛；签约眼镜公司",
+				"teams": "鹿儿岛萨摩",
+				"fee": 200,
+				"prize": 2200,
+				"bonus": "获胜：1金币；净胜至少4球：随机道具；净胜至少7球：随机道具；净胜至少10球：随机道具；派出3名女足球员获胜：环境技能C"
+			},
+			"note": "中文暂译。挑战奖励按世界地图记录，随机道具不指定具体品种。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 questMatch.txt ID 21、events.txt ID 370、worldMap.txt ID 12、team.txt；global-metadata.dat QuestMatchData、sponsorData.txt；WorldMapData、item.txt、sponsorData.txt"
+		},
+		{
+			"id": "competition-match-22",
+			"names": {
+				"zh-Hans": "奈良超级赛",
+				"ja": "奈良スーパーマッチ",
+				"en": "Deer Match"
+			},
+			"category": "超级赛",
+			"stats": {
+				"unlock": "开放西部联赛",
+				"teams": "奈良飞鹿",
+				"fee": 100,
+				"prize": 1400,
+				"bonus": "获胜：1金币；零封获胜：随机道具；净胜至少3球：发现赞助商鸭子温泉；净胜至少6球：3000万；净胜至少9球：天赋转换·竹"
+			},
+			"note": "中文暂译。挑战奖励按世界地图记录，随机道具不指定具体品种。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 questMatch.txt ID 22、events.txt ID 371、worldMap.txt ID 15、team.txt；global-metadata.dat QuestMatchData；WorldMapData、item.txt、sponsorData.txt"
+		},
+		{
+			"id": "competition-match-23",
+			"names": {
+				"zh-Hans": "香川超级赛",
+				"ja": "香川スーパーマッチ",
+				"en": "Noodles Match"
+			},
+			"category": "超级赛",
+			"stats": {
+				"unlock": "赢得奈良超级赛",
+				"teams": "香川乌冬城",
+				"fee": 100,
+				"prize": 1400,
+				"bonus": "获胜：2000万；净胜至少3球：随机道具；净胜至少7球：随机道具；帽子戏法：4000万；累计进30球：天赋转换·竹"
+			},
+			"note": "中文暂译。挑战奖励按世界地图记录，随机道具不指定具体品种。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 questMatch.txt ID 23、events.txt ID 372、worldMap.txt ID 16、team.txt；global-metadata.dat QuestMatchData；WorldMapData、item.txt、sponsorData.txt"
+		},
+		{
+			"id": "competition-match-24",
+			"names": {
+				"zh-Hans": "高知超级赛",
+				"ja": "高知スーパーマッチ",
+				"en": "Dragons Match"
+			},
+			"category": "超级赛",
+			"stats": {
+				"unlock": "赢得奈良超级赛",
+				"teams": "高知坚冰",
+				"fee": 100,
+				"prize": 1400,
+				"bonus": "获胜：2000万；零封获胜：随机道具；净胜至少3球：随机道具；净胜至少7球：随机道具；派出3名小孩获胜：环境技能D"
+			},
+			"note": "中文暂译。挑战奖励按世界地图记录，随机道具不指定具体品种。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 questMatch.txt ID 24、events.txt ID 373、worldMap.txt ID 17、team.txt；global-metadata.dat QuestMatchData；WorldMapData、item.txt、sponsorData.txt"
+		},
+		{
+			"id": "competition-match-25",
+			"names": {
+				"zh-Hans": "石川超级赛",
+				"ja": "石川スーパーマッチ",
+				"en": "Boulders Match"
+			},
+			"category": "超级赛",
+			"stats": {
+				"unlock": "赢得香川超级赛",
+				"teams": "石川小松FC",
+				"fee": 200,
+				"prize": 1600,
+				"players": "宫茂步",
+				"bonus": "获胜：2000万；净胜至少4球：5000万；净胜至少7球：随机道具；净胜至少10球：随机道具；派出3名女足球员获胜：环境技能F"
+			},
+			"note": "中文暂译。挑战奖励按世界地图记录，随机道具不指定具体品种。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 questMatch.txt ID 25、events.txt ID 374、worldMap.txt ID 18、team.txt；global-metadata.dat QuestMatchData；tradePlayer.txt、player.txt；events.txt 招募指令17；WorldMapData、item.txt、sponsorData.txt"
+		},
+		{
+			"id": "competition-match-26",
+			"names": {
+				"zh-Hans": "和歌山超级赛",
+				"ja": "和歌山スーパーマッチ",
+				"en": "Knights Match"
+			},
+			"category": "超级赛",
+			"stats": {
+				"unlock": "赢得石川超级赛",
+				"teams": "和歌山冒险",
+				"fee": 200,
+				"prize": 1600,
+				"bonus": "获胜：2000万；零封获胜：随机道具；净胜至少3球：随机道具；净胜至少6球：随机道具；净胜至少9球：天赋转换·竹"
+			},
+			"note": "中文暂译。挑战奖励按世界地图记录，随机道具不指定具体品种。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 questMatch.txt ID 26、events.txt ID 375、worldMap.txt ID 19、team.txt；global-metadata.dat QuestMatchData；WorldMapData、item.txt、sponsorData.txt"
+		},
+		{
+			"id": "competition-match-27",
+			"names": {
+				"zh-Hans": "宫崎超级赛",
+				"ja": "宮崎スーパーマッチ",
+				"en": "Papayas Match"
+			},
+			"category": "超级赛",
+			"stats": {
+				"unlock": "赢得奈良超级赛；签约知名相扑火锅店",
+				"teams": "宫崎木瓜",
+				"fee": 200,
+				"prize": 2200,
+				"bonus": "获胜：2000万；净胜至少3球：5000万；净胜至少7球：随机道具；帽子戏法：随机道具；累计进30球：天赋转换·竹"
+			},
+			"note": "中文暂译。挑战奖励按世界地图记录，随机道具不指定具体品种。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 questMatch.txt ID 27、events.txt ID 376、worldMap.txt ID 20、team.txt；global-metadata.dat QuestMatchData、sponsorData.txt；WorldMapData、item.txt、sponsorData.txt"
+		},
+		{
+			"id": "competition-match-28",
+			"names": {
+				"zh-Hans": "冲绳超级赛",
+				"ja": "沖縄スーパーマッチ",
+				"en": "Serpents Match"
+			},
+			"category": "超级赛",
+			"stats": {
+				"unlock": "赢得奈良超级赛；签约鸭子温泉",
+				"teams": "冲绳蝮蛇",
+				"fee": 300,
+				"prize": 3200,
+				"bonus": "获胜：2000万；零封获胜：随机道具；净胜至少3球：随机道具；净胜至少7球：随机道具；派出3名小孩获胜：环境技能B"
+			},
+			"note": "中文暂译。挑战奖励按世界地图记录，随机道具不指定具体品种。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 questMatch.txt ID 28、events.txt ID 377、worldMap.txt ID 21、team.txt；global-metadata.dat QuestMatchData、sponsorData.txt；WorldMapData、item.txt、sponsorData.txt"
+		},
+		{
+			"id": "competition-match-29",
+			"names": {
+				"zh-Hans": "长崎超级赛",
+				"ja": "長崎スーパーマッチ",
+				"en": "Rainbows Match"
+			},
+			"category": "超级赛",
+			"stats": {
+				"unlock": "赢得奈良超级赛；签约大型建筑公司",
+				"teams": "长崎雨天",
+				"fee": 300,
+				"prize": 3200,
+				"players": "三田三毛",
+				"bonus": "获胜：1金币；净胜至少4球：随机道具；净胜至少7球：随机道具；净胜至少10球：随机道具；派出3名女足球员获胜：环境技能C"
+			},
+			"note": "中文暂译。挑战奖励按世界地图记录，随机道具不指定具体品种。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 questMatch.txt ID 29、events.txt ID 378、worldMap.txt ID 22、team.txt；global-metadata.dat QuestMatchData、sponsorData.txt；tradePlayer.txt、player.txt；events.txt 招募指令17；WorldMapData、item.txt、sponsorData.txt"
+		},
+		{
+			"id": "competition-match-30",
+			"names": {
+				"zh-Hans": "京都超级赛",
+				"ja": "京都スーパーマッチ",
+				"en": "Doorstops Match"
+			},
+			"category": "超级赛",
+			"stats": {
+				"unlock": "开放全国乙级联赛",
+				"teams": "京都欢迎FC",
+				"fee": 200,
+				"prize": 2000,
+				"players": "五里山猩藏",
+				"bonus": "获胜：1金币；零封获胜：随机道具；净胜至少3球：发现赞助商大型建筑公司；净胜至少6球：随机道具；净胜至少9球：天赋转换·竹"
+			},
+			"note": "中文暂译。挑战奖励按世界地图记录，随机道具不指定具体品种。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 questMatch.txt ID 30、events.txt ID 379、worldMap.txt ID 25、team.txt；global-metadata.dat QuestMatchData；tradePlayer.txt、player.txt；events.txt 招募指令17；WorldMapData、item.txt、sponsorData.txt"
+		},
+		{
+			"id": "competition-match-31",
+			"names": {
+				"zh-Hans": "鸟取超级赛",
+				"ja": "鳥取スーパーマッチ",
+				"en": "Tapeworms Match"
+			},
+			"category": "超级赛",
+			"stats": {
+				"unlock": "赢得京都超级赛",
+				"teams": "鸟取感谢",
+				"fee": 200,
+				"prize": 2000,
+				"players": "玛丽马里奥",
+				"bonus": "获胜：2500万；净胜至少3球：随机道具；净胜至少7球：10000万；帽子戏法：随机道具；累计进30球：天赋转换·竹"
+			},
+			"note": "中文暂译。挑战奖励按世界地图记录，随机道具不指定具体品种。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 questMatch.txt ID 31、events.txt ID 380、worldMap.txt ID 26、team.txt；global-metadata.dat QuestMatchData；tradePlayer.txt、player.txt；events.txt 招募指令17；WorldMapData、item.txt、sponsorData.txt"
+		},
+		{
+			"id": "competition-match-32",
+			"names": {
+				"zh-Hans": "山形超级赛",
+				"ja": "山形スーパーマッチ",
+				"en": "Peach Pits Match"
+			},
+			"category": "超级赛",
+			"stats": {
+				"unlock": "赢得京都超级赛",
+				"teams": "山形樱桃",
+				"fee": 200,
+				"prize": 2000,
+				"bonus": "获胜：2500万；零封获胜：随机道具；净胜至少3球：随机道具；净胜至少7球：随机道具；派出3名小孩获胜：环境技能D"
+			},
+			"note": "中文暂译。挑战奖励按世界地图记录，随机道具不指定具体品种。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 questMatch.txt ID 32、events.txt ID 381、worldMap.txt ID 27、team.txt；global-metadata.dat QuestMatchData；WorldMapData、item.txt、sponsorData.txt"
+		},
+		{
+			"id": "competition-match-33",
+			"names": {
+				"zh-Hans": "德岛超级赛",
+				"ja": "徳島スーパーマッチ",
+				"en": "Chocos Match"
+			},
+			"category": "超级赛",
+			"stats": {
+				"unlock": "赢得鸟取超级赛",
+				"teams": "德岛阿波舞",
+				"fee": 200,
+				"prize": 2000,
+				"bonus": "获胜：2500万；净胜至少4球：随机道具；净胜至少7球：8000万；净胜至少10球：随机道具；派出3名女足球员获胜：环境技能F"
+			},
+			"note": "中文暂译。挑战奖励按世界地图记录，随机道具不指定具体品种。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 questMatch.txt ID 33、events.txt ID 382、worldMap.txt ID 28、team.txt；global-metadata.dat QuestMatchData；WorldMapData、item.txt、sponsorData.txt"
+		},
+		{
+			"id": "competition-match-34",
+			"names": {
+				"zh-Hans": "福井超级赛",
+				"ja": "福井スーパーマッチ",
+				"en": "Burrowers Match"
+			},
+			"category": "超级赛",
+			"stats": {
+				"unlock": "赢得山形超级赛",
+				"teams": "福井奥巴马",
+				"fee": 200,
+				"prize": 2000,
+				"players": "乌斯蓬帕斯",
+				"bonus": "获胜：2500万；零封获胜：发现赞助商老字号点心企业；净胜至少3球：随机道具；净胜至少6球：随机道具；净胜至少9球：天赋转换·竹"
+			},
+			"note": "中文暂译。挑战奖励按世界地图记录，随机道具不指定具体品种。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 questMatch.txt ID 34、events.txt ID 383、worldMap.txt ID 29、team.txt；global-metadata.dat QuestMatchData；tradePlayer.txt、player.txt；events.txt 招募指令17；WorldMapData、item.txt、sponsorData.txt"
+		},
+		{
+			"id": "competition-match-35",
+			"names": {
+				"zh-Hans": "爱媛超级赛",
+				"ja": "愛媛スーパーマッチ",
+				"en": "Jellyfish Match"
+			},
+			"category": "超级赛",
+			"stats": {
+				"unlock": "赢得鸟取超级赛",
+				"teams": "爱媛伊予柑FC",
+				"fee": 200,
+				"prize": 2000,
+				"players": "前山久雄",
+				"bonus": "获胜：2500万；净胜至少3球：随机道具；净胜至少7球：随机道具；帽子戏法：随机道具；累计进30球：天赋转换·竹"
+			},
+			"note": "中文暂译。挑战奖励按世界地图记录，随机道具不指定具体品种。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 questMatch.txt ID 35、events.txt ID 384、worldMap.txt ID 30、team.txt；global-metadata.dat QuestMatchData；tradePlayer.txt、player.txt；events.txt 招募指令17；WorldMapData、item.txt、sponsorData.txt"
+		},
+		{
+			"id": "competition-match-36",
+			"names": {
+				"zh-Hans": "熊本超级赛",
+				"ja": "熊本スーパーマッチ",
+				"en": "Grizzlies Match"
+			},
+			"category": "超级赛",
+			"stats": {
+				"unlock": "赢得爱媛超级赛",
+				"teams": "熊本熊五郎FC",
+				"fee": 300,
+				"prize": 2500,
+				"players": "丰岛园二朗",
+				"bonus": "获胜：2500万；零封获胜：随机道具；净胜至少3球：随机道具；净胜至少7球：随机道具；派出3名小孩获胜：环境技能B"
+			},
+			"note": "中文暂译。挑战奖励按世界地图记录，随机道具不指定具体品种。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 questMatch.txt ID 36、events.txt ID 385、worldMap.txt ID 31、team.txt；global-metadata.dat QuestMatchData；tradePlayer.txt、player.txt；events.txt 招募指令17；WorldMapData、item.txt、sponsorData.txt"
+		},
+		{
+			"id": "competition-match-37",
+			"names": {
+				"zh-Hans": "滋贺超级赛",
+				"ja": "滋賀スーパーマッチ",
+				"en": "Gorillas Match"
+			},
+			"category": "超级赛",
+			"stats": {
+				"unlock": "赢得京都超级赛；签约老字号点心企业",
+				"teams": "滋贺琵琶湖",
+				"fee": 300,
+				"prize": 2500,
+				"bonus": "获胜：1金币；净胜至少4球：随机道具；净胜至少7球：随机道具；净胜至少10球：随机道具；派出3名女足球员获胜：环境技能C"
+			},
+			"note": "中文暂译。挑战奖励按世界地图记录，随机道具不指定具体品种。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 questMatch.txt ID 37、events.txt ID 386、worldMap.txt ID 32、team.txt；global-metadata.dat QuestMatchData、sponsorData.txt；WorldMapData、item.txt、sponsorData.txt"
+		},
+		{
+			"id": "competition-match-38",
+			"names": {
+				"zh-Hans": "佐贺超级赛",
+				"ja": "佐賀スーパーマッチ",
+				"en": "Blue Stars Match"
+			},
+			"category": "超级赛",
+			"stats": {
+				"unlock": "开放全国甲级联赛",
+				"teams": "佐贺肥前",
+				"fee": 200,
+				"prize": 2000,
+				"players": "火腿姬子",
+				"bonus": "获胜：1金币；零封获胜：随机道具；净胜至少3球：随机道具；净胜至少6球：发现赞助商大型安保公司；净胜至少9球：天赋转换·竹"
+			},
+			"note": "中文暂译。挑战奖励按世界地图记录，随机道具不指定具体品种。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 questMatch.txt ID 38、events.txt ID 387、worldMap.txt ID 35、team.txt；global-metadata.dat QuestMatchData；tradePlayer.txt、player.txt；events.txt 招募指令17；WorldMapData、item.txt、sponsorData.txt"
+		},
+		{
+			"id": "competition-match-39",
+			"names": {
+				"zh-Hans": "东京超级赛",
+				"ja": "東京スーパーマッチ",
+				"en": "Shortcakes Match"
+			},
+			"category": "超级赛",
+			"stats": {
+				"unlock": "观赛旅行达到E级",
+				"teams": "东京圆球",
+				"fee": 200,
+				"prize": 2000,
+				"bonus": "获胜：3000万；净胜至少3球：随机道具；净胜至少7球：随机道具；帽子戏法：6500万；累计进30球：天赋转换·竹"
+			},
+			"note": "中文暂译。挑战奖励按世界地图记录，随机道具不指定具体品种。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 questMatch.txt ID 39、events.txt ID 388、worldMap.txt ID 36、team.txt；global-metadata.dat QuestMatchData；WorldMapData、item.txt、sponsorData.txt"
+		},
+		{
+			"id": "competition-match-40",
+			"names": {
+				"zh-Hans": "静冈超级赛",
+				"ja": "静岡スーパーマッチ",
+				"en": "Eels Match"
+			},
+			"category": "超级赛",
+			"stats": {
+				"unlock": "赢得佐贺超级赛",
+				"teams": "静冈鳗鱼",
+				"fee": 200,
+				"prize": 2000,
+				"players": "唐纳德麦助",
+				"bonus": "获胜：3000万；零封获胜：随机道具；净胜至少3球：随机道具；净胜至少7球：随机道具；派出3名小孩获胜：环境技能D"
+			},
+			"note": "中文暂译。挑战奖励按世界地图记录，随机道具不指定具体品种。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 questMatch.txt ID 40、events.txt ID 389、worldMap.txt ID 37、team.txt；global-metadata.dat QuestMatchData；tradePlayer.txt、player.txt；events.txt 招募指令17；WorldMapData、item.txt、sponsorData.txt"
+		},
+		{
+			"id": "competition-match-41",
+			"names": {
+				"zh-Hans": "爱知超级赛",
+				"ja": "愛知スーパーマッチ",
+				"en": "Hamsters Match"
+			},
+			"category": "超级赛",
+			"stats": {
+				"unlock": "观赛旅行达到D级",
+				"teams": "爱知外郎",
+				"fee": 200,
+				"prize": 2000,
+				"bonus": "获胜：3000万；净胜至少4球：随机道具；净胜至少7球：8000万；净胜至少10球：随机道具；派出3名女足球员获胜：环境技能F"
+			},
+			"note": "中文暂译。挑战奖励按世界地图记录，随机道具不指定具体品种。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 questMatch.txt ID 41、events.txt ID 390、worldMap.txt ID 38、team.txt；global-metadata.dat QuestMatchData；WorldMapData、item.txt、sponsorData.txt"
+		},
+		{
+			"id": "competition-match-42",
+			"names": {
+				"zh-Hans": "茨城超级赛",
+				"ja": "茨城スーパーマッチ",
+				"en": "Nachos Match"
+			},
+			"category": "超级赛",
+			"stats": {
+				"unlock": "赢得佐贺超级赛",
+				"teams": "茨城纳豆",
+				"fee": 200,
+				"prize": 2000,
+				"players": "川津妙司",
+				"bonus": "获胜：3000万；零封获胜：随机道具；净胜至少3球：随机道具；净胜至少6球：随机道具；净胜至少9球：天赋转换·竹"
+			},
+			"note": "中文暂译。挑战奖励按世界地图记录，随机道具不指定具体品种。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 questMatch.txt ID 42、events.txt ID 391、worldMap.txt ID 39、team.txt；global-metadata.dat QuestMatchData；tradePlayer.txt、player.txt；events.txt 招募指令17；WorldMapData、item.txt、sponsorData.txt"
+		},
+		{
+			"id": "competition-match-43",
+			"names": {
+				"zh-Hans": "广岛超级赛",
+				"ja": "広島スーパーマッチ",
+				"en": "Poison Oaks Match"
+			},
+			"category": "超级赛",
+			"stats": {
+				"unlock": "观赛旅行达到C级",
+				"teams": "广岛红叶",
+				"fee": 200,
+				"prize": 2000,
+				"players": "托皮弗兰科",
+				"bonus": "获胜：3000万；净胜至少3球：5000万；净胜至少7球：随机道具；帽子戏法：随机道具；累计进30球：天赋转换·竹"
+			},
+			"note": "中文暂译。挑战奖励按世界地图记录，随机道具不指定具体品种。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 questMatch.txt ID 43、events.txt ID 392、worldMap.txt ID 40、team.txt；global-metadata.dat QuestMatchData；tradePlayer.txt、player.txt；events.txt 招募指令17；WorldMapData、item.txt、sponsorData.txt"
+		},
+		{
+			"id": "competition-match-44",
+			"names": {
+				"zh-Hans": "神奈川超级赛",
+				"ja": "神奈川スーパーマッチ",
+				"en": "Seagulls Match"
+			},
+			"category": "超级赛",
+			"stats": {
+				"unlock": "赢得静冈超级赛",
+				"teams": "神奈川海鸥",
+				"fee": 200,
+				"prize": 2000,
+				"bonus": "获胜：3000万；零封获胜：随机道具；净胜至少3球：随机道具；净胜至少7球：随机道具；派出3名小孩获胜：环境技能B"
+			},
+			"note": "中文暂译。挑战奖励按世界地图记录，随机道具不指定具体品种。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 questMatch.txt ID 44、events.txt ID 393、worldMap.txt ID 41、team.txt；global-metadata.dat QuestMatchData；WorldMapData、item.txt、sponsorData.txt"
+		},
+		{
+			"id": "competition-match-45",
+			"names": {
+				"zh-Hans": "大阪超级赛",
+				"ja": "大阪スーパーマッチ",
+				"en": "Hipsters Match"
+			},
+			"category": "超级赛",
+			"stats": {
+				"unlock": "观赛旅行达到B级",
+				"teams": "大阪浪花",
+				"fee": 200,
+				"prize": 2000,
+				"bonus": "获胜：3000万；净胜至少4球：随机道具；净胜至少7球：随机道具；净胜至少10球：随机道具；派出3名女足球员获胜：环境技能C"
+			},
+			"note": "中文暂译。挑战奖励按世界地图记录，随机道具不指定具体品种。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 questMatch.txt ID 45、events.txt ID 394、worldMap.txt ID 42、team.txt；global-metadata.dat QuestMatchData；WorldMapData、item.txt、sponsorData.txt"
+		},
+		{
+			"id": "competition-match-46",
+			"names": {
+				"zh-Hans": "千叶超级赛",
+				"ja": "千葉スーパーマッチ",
+				"en": "Peanuts Match"
+			},
+			"category": "超级赛",
+			"stats": {
+				"unlock": "赢得茨城超级赛",
+				"teams": "千叶花生",
+				"fee": 200,
+				"prize": 2000,
+				"bonus": "获胜：3000万；零封获胜：随机道具；净胜至少3球：随机道具；净胜至少6球：8500万；净胜至少9球：天赋转换·竹"
+			},
+			"note": "中文暂译。挑战奖励按世界地图记录，随机道具不指定具体品种。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 questMatch.txt ID 46、events.txt ID 395、worldMap.txt ID 43、team.txt；global-metadata.dat QuestMatchData；WorldMapData、item.txt、sponsorData.txt"
+		},
+		{
+			"id": "competition-match-47",
+			"names": {
+				"zh-Hans": "埼玉超级赛",
+				"ja": "埼玉スーパーマッチ",
+				"en": "Pastafarian Match"
+			},
+			"category": "超级赛",
+			"stats": {
+				"unlock": "观赛旅行达到A级",
+				"teams": "埼玉意面",
+				"fee": 200,
+				"prize": 2000,
+				"players": "风上达助",
+				"bonus": "获胜：3000万；净胜至少3球：随机道具；净胜至少7球：随机道具；帽子戏法：随机道具；累计进30球：天赋转换·竹"
+			},
+			"note": "中文暂译。挑战奖励按世界地图记录，随机道具不指定具体品种。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 questMatch.txt ID 47、events.txt ID 396、worldMap.txt ID 44、team.txt；global-metadata.dat QuestMatchData；tradePlayer.txt、player.txt；events.txt 招募指令17；WorldMapData、item.txt、sponsorData.txt"
+		},
+		{
+			"id": "competition-match-48",
+			"names": {
+				"zh-Hans": "山梨超级赛",
+				"ja": "山梨スーパーマッチ",
+				"en": "Sweetbreads Match"
+			},
+			"category": "超级赛",
+			"stats": {
+				"unlock": "赢得埼玉超级赛",
+				"teams": "山梨葡萄",
+				"fee": 200,
+				"prize": 2000,
+				"bonus": "获胜：3000万；零封获胜：随机道具；净胜至少3球：随机道具；净胜至少7球：随机道具；派出3名小孩获胜：环境技能D"
+			},
+			"note": "中文暂译。挑战奖励按世界地图记录，随机道具不指定具体品种。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 questMatch.txt ID 48、events.txt ID 397、worldMap.txt ID 45、team.txt；global-metadata.dat QuestMatchData；WorldMapData、item.txt、sponsorData.txt"
+		},
+		{
+			"id": "competition-match-49",
+			"names": {
+				"zh-Hans": "福冈超级赛",
+				"ja": "福岡スーパーマッチ",
+				"en": "Milkers Match"
+			},
+			"category": "超级赛",
+			"stats": {
+				"unlock": "观赛旅行达到S级",
+				"teams": "福冈明太子",
+				"fee": 200,
+				"prize": 2000,
+				"bonus": "获胜：1金币；净胜至少4球：随机道具；净胜至少7球：随机道具；净胜至少10球：随机道具；派出3名女足球员获胜：环境技能F"
+			},
+			"note": "中文暂译。挑战奖励按世界地图记录，随机道具不指定具体品种。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 questMatch.txt ID 49、events.txt ID 398、worldMap.txt ID 46、team.txt；global-metadata.dat QuestMatchData；WorldMapData、item.txt、sponsorData.txt"
+		},
+		{
+			"id": "competition-match-50",
+			"names": {
+				"zh-Hans": "北海道超级赛",
+				"ja": "北海道スーパーマッチ",
+				"en": "Sweetcorn Match"
+			},
+			"category": "超级赛",
+			"stats": {
+				"unlock": "开放北国联赛",
+				"teams": "北海道玉米FC",
+				"fee": 500,
+				"prize": 4500,
+				"players": "保罗安纽伊",
+				"bonus": "获胜：1金币；零封获胜：随机道具；净胜至少3球：随机道具；净胜至少6球：随机道具；净胜至少9球：天赋转换·竹"
+			},
+			"note": "中文暂译。挑战奖励按世界地图记录，随机道具不指定具体品种。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 questMatch.txt ID 50、events.txt ID 399、worldMap.txt ID 49、team.txt；global-metadata.dat QuestMatchData；tradePlayer.txt、player.txt；events.txt 招募指令17；WorldMapData、item.txt、sponsorData.txt"
+		},
+		{
+			"id": "competition-match-51",
+			"names": {
+				"zh-Hans": "青森超级赛",
+				"ja": "青森スーパーマッチ",
+				"en": "Dribblers Match"
+			},
+			"category": "超级赛",
+			"stats": {
+				"unlock": "赢得北海道超级赛",
+				"teams": "青森苹果",
+				"fee": 500,
+				"prize": 4500,
+				"players": "法博坎诺巴",
+				"bonus": "获胜：3000万；净胜至少3球：随机道具；净胜至少7球：随机道具；帽子戏法：发现赞助商私人投资家；累计进30球：天赋转换·竹"
+			},
+			"note": "中文暂译。挑战奖励按世界地图记录，随机道具不指定具体品种。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 questMatch.txt ID 51、events.txt ID 400、worldMap.txt ID 50、team.txt；global-metadata.dat QuestMatchData；tradePlayer.txt、player.txt；events.txt 招募指令17；WorldMapData、item.txt、sponsorData.txt"
+		},
+		{
+			"id": "competition-match-52",
+			"names": {
+				"zh-Hans": "秋田超级赛",
+				"ja": "秋田スーパーマッチ",
+				"en": "Wildflowers Match"
+			},
+			"category": "超级赛",
+			"stats": {
+				"unlock": "赢得北海道超级赛",
+				"teams": "秋田美人",
+				"fee": 500,
+				"prize": 4500,
+				"bonus": "获胜：3000万；零封获胜：随机道具；净胜至少3球：随机道具；净胜至少7球：随机道具；派出3名小孩获胜：环境技能B"
+			},
+			"note": "中文暂译。挑战奖励按世界地图记录，随机道具不指定具体品种。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 questMatch.txt ID 52、events.txt ID 401、worldMap.txt ID 51、team.txt；global-metadata.dat QuestMatchData；WorldMapData、item.txt、sponsorData.txt"
+		},
+		{
+			"id": "competition-match-53",
+			"names": {
+				"zh-Hans": "福岛超级赛",
+				"ja": "福島スーパーマッチ",
+				"en": "Cows Match"
+			},
+			"category": "超级赛",
+			"stats": {
+				"unlock": "赢得青森超级赛",
+				"teams": "福岛喜多方",
+				"fee": 500,
+				"prize": 4500,
+				"players": "莱昂内尔·戈汉",
+				"bonus": "获胜：3000万；净胜至少4球：随机道具；净胜至少7球：随机道具；净胜至少10球：随机道具；派出3名女足球员获胜：环境技能C"
+			},
+			"note": "中文暂译。挑战奖励按世界地图记录，随机道具不指定具体品种。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 questMatch.txt ID 53、events.txt ID 402、worldMap.txt ID 52、team.txt；global-metadata.dat QuestMatchData；tradePlayer.txt、player.txt；events.txt 招募指令17；WorldMapData、item.txt、sponsorData.txt"
+		},
+		{
+			"id": "competition-match-54",
+			"names": {
+				"zh-Hans": "长野超级赛",
+				"ja": "長野スーパーマッチ",
+				"en": "Sea Slugs Match"
+			},
+			"category": "超级赛",
+			"stats": {
+				"unlock": "赢得秋田超级赛",
+				"teams": "长野阿尔卑斯",
+				"fee": 500,
+				"prize": 4500,
+				"players": "奥利弗卡特",
+				"bonus": "获胜：3000万；零封获胜：随机道具；净胜至少3球：随机道具；净胜至少6球：随机道具；净胜至少9球：天赋转换·竹"
+			},
+			"note": "中文暂译。挑战奖励按世界地图记录，随机道具不指定具体品种。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 questMatch.txt ID 54、events.txt ID 403、worldMap.txt ID 53、team.txt；global-metadata.dat QuestMatchData；tradePlayer.txt、player.txt；events.txt 招募指令17；WorldMapData、item.txt、sponsorData.txt"
+		},
+		{
+			"id": "competition-match-55",
+			"names": {
+				"zh-Hans": "岩手超级赛",
+				"ja": "岩手スーパーマッチ",
+				"en": "Wild Dogs Match"
+			},
+			"category": "超级赛",
+			"stats": {
+				"unlock": "赢得福岛超级赛",
+				"teams": "岩手小狗FC",
+				"fee": 500,
+				"prize": 4500,
+				"bonus": "获胜：3000万；净胜至少3球：随机道具；净胜至少7球：随机道具；帽子戏法：随机道具；累计进30球：天赋转换·竹"
+			},
+			"note": "中文暂译。挑战奖励按世界地图记录，随机道具不指定具体品种。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 questMatch.txt ID 55、events.txt ID 404、worldMap.txt ID 54、team.txt；global-metadata.dat QuestMatchData；WorldMapData、item.txt、sponsorData.txt"
+		},
+		{
+			"id": "competition-match-56",
+			"names": {
+				"zh-Hans": "新潟超级赛",
+				"ja": "新潟スーパーマッチ",
+				"en": "Cafe Lattes Match"
+			},
+			"category": "超级赛",
+			"stats": {
+				"unlock": "赢得长野超级赛",
+				"teams": "新潟笹团子",
+				"fee": 500,
+				"prize": 4500,
+				"bonus": "获胜：3000万；零封获胜：随机道具；净胜至少3球：随机道具；净胜至少7球：随机道具；派出3名小孩获胜：环境技能D"
+			},
+			"note": "中文暂译。挑战奖励按世界地图记录，随机道具不指定具体品种。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 questMatch.txt ID 56、events.txt ID 405、worldMap.txt ID 55、team.txt；global-metadata.dat QuestMatchData；WorldMapData、item.txt、sponsorData.txt"
+		},
+		{
+			"id": "competition-match-57",
+			"names": {
+				"zh-Hans": "宫城超级赛",
+				"ja": "宮城スーパーマッチ",
+				"en": "Rooks Match"
+			},
+			"category": "超级赛",
+			"stats": {
+				"unlock": "赢得北海道超级赛；签约大型安保公司",
+				"teams": "宫城三陆FC",
+				"fee": 500,
+				"prize": 4500,
+				"bonus": "获胜：1金币；净胜至少4球：随机道具；净胜至少7球：随机道具；净胜至少10球：随机道具；派出3名女足球员获胜：环境技能F"
+			},
+			"note": "中文暂译。挑战奖励按世界地图记录，随机道具不指定具体品种。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 questMatch.txt ID 57、events.txt ID 406、worldMap.txt ID 56、team.txt；global-metadata.dat QuestMatchData、sponsorData.txt；WorldMapData、item.txt、sponsorData.txt"
+		},
+		{
+			"id": "competition-match-58",
+			"names": {
+				"zh-Hans": "西班牙超级赛",
+				"ja": "スペインスーパーマッチ",
+				"en": "Spain Match"
+			},
+			"category": "超级赛",
+			"stats": {
+				"unlock": "开放世界联赛",
+				"teams": "西班牙FC",
+				"fee": 600,
+				"prize": 6000,
+				"bonus": "获胜：1金币；零封获胜：随机道具；净胜至少3球：随机道具；净胜至少6球：随机道具；净胜至少9球：天赋转换·竹"
+			},
+			"note": "中文暂译。挑战奖励按世界地图记录，随机道具不指定具体品种。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 questMatch.txt ID 58、events.txt ID 407、worldMap.txt ID 59、team.txt；global-metadata.dat QuestMatchData；WorldMapData、item.txt、sponsorData.txt"
+		},
+		{
+			"id": "competition-match-59",
+			"names": {
+				"zh-Hans": "意大利超级赛",
+				"ja": "イタリアスーパーマッチ",
+				"en": "Italy Match"
+			},
+			"category": "超级赛",
+			"stats": {
+				"unlock": "赢得西班牙超级赛",
+				"teams": "意大利FC",
+				"fee": 600,
+				"prize": 6000,
+				"bonus": "获胜：1金币；净胜至少3球：随机道具；净胜至少7球：随机道具；帽子戏法：发现赞助商开罗商事；累计进30球：天赋转换·竹"
+			},
+			"note": "中文暂译。挑战奖励按世界地图记录，随机道具不指定具体品种。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 questMatch.txt ID 59、events.txt ID 408、worldMap.txt ID 60、team.txt；global-metadata.dat QuestMatchData；WorldMapData、item.txt、sponsorData.txt"
+		},
+		{
+			"id": "competition-match-60",
+			"names": {
+				"zh-Hans": "英格兰超级赛",
+				"ja": "イングランドスーパーマッチ",
+				"en": "England Match"
+			},
+			"category": "超级赛",
+			"stats": {
+				"unlock": "赢得西班牙超级赛；签约私人投资家",
+				"teams": "英格兰FC",
+				"fee": 600,
+				"prize": 6000,
+				"bonus": "获胜：1金币；零封获胜：随机道具；净胜至少3球：随机道具；净胜至少7球：随机道具；派出3名小孩获胜：环境技能B"
+			},
+			"note": "中文暂译。挑战奖励按世界地图记录，随机道具不指定具体品种。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 questMatch.txt ID 60、events.txt ID 409、worldMap.txt ID 61、team.txt；global-metadata.dat QuestMatchData、sponsorData.txt；WorldMapData、item.txt、sponsorData.txt"
+		},
+		{
+			"id": "competition-match-61",
+			"names": {
+				"zh-Hans": "巴西超级赛",
+				"ja": "ブラジルスーパーマッチ",
+				"en": "Brazil Match"
+			},
+			"category": "超级赛",
+			"stats": {
+				"unlock": "赢得西班牙超级赛；签约大型石油企业",
+				"teams": "巴西FC",
+				"fee": 600,
+				"prize": 6000,
+				"bonus": "获胜：1金币；净胜至少4球：随机道具；净胜至少7球：随机道具；净胜至少10球：随机道具；派出3名女足球员获胜：环境技能C"
+			},
+			"note": "中文暂译。挑战奖励按世界地图记录，随机道具不指定具体品种。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 questMatch.txt ID 61、events.txt ID 410、worldMap.txt ID 62、team.txt；global-metadata.dat QuestMatchData、sponsorData.txt；WorldMapData、item.txt、sponsorData.txt"
+		},
+		{
+			"id": "competition-match-62",
+			"names": {
+				"zh-Hans": "德国超级赛",
+				"ja": "ドイツスーパーマッチ",
+				"en": "Germany Match"
+			},
+			"category": "超级赛",
+			"stats": {
+				"unlock": "赢得世界锦标赛",
+				"teams": "德国FC",
+				"fee": 600,
+				"prize": 6000,
+				"bonus": "获胜：1金币；零封获胜：随机道具；净胜至少3球：随机道具；净胜至少6球：随机道具；净胜至少9球：天赋转换·竹"
+			},
+			"note": "中文暂译。挑战奖励按世界地图记录，随机道具不指定具体品种。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 questMatch.txt ID 62、events.txt ID 411、worldMap.txt ID 63、team.txt；global-metadata.dat QuestMatchData；WorldMapData、item.txt、sponsorData.txt"
+		},
+		{
+			"id": "competition-match-63",
+			"names": {
+				"zh-Hans": "黑猩猩超级赛",
+				"ja": "チンパンスーパーマッチ",
+				"en": "Chimpan Match"
+			},
+			"category": "超级赛",
+			"stats": {
+				"unlock": "开放开罗联赛",
+				"teams": "黑猩猩FC",
+				"fee": 1000,
+				"prize": 9500,
+				"bonus": "获胜：1金币；净胜至少3球：随机道具；净胜至少7球：随机道具；帽子戏法：随机道具；累计进30球：天赋转换·竹"
+			},
+			"note": "中文暂译。挑战奖励按世界地图记录，随机道具不指定具体品种。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 questMatch.txt ID 63、events.txt ID 412、worldMap.txt ID 66、team.txt；global-metadata.dat QuestMatchData；WorldMapData、item.txt、sponsorData.txt"
+		},
+		{
+			"id": "competition-match-64",
+			"names": {
+				"zh-Hans": "阿布法拉超级赛",
+				"ja": "アブファラスーパーマッチ",
+				"en": "Ackbar Match"
+			},
+			"category": "超级赛",
+			"stats": {
+				"unlock": "赢得黑猩猩超级赛",
+				"teams": "阿布法拉FC",
+				"fee": 1000,
+				"prize": 9500,
+				"bonus": "获胜：1金币；零封获胜：随机道具；净胜至少3球：随机道具；净胜至少7球：随机道具；派出3名小孩获胜：发现赞助商大型石油企业"
+			},
+			"note": "中文暂译。挑战奖励按世界地图记录，随机道具不指定具体品种。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 questMatch.txt ID 64、events.txt ID 413、worldMap.txt ID 67、team.txt；global-metadata.dat QuestMatchData；WorldMapData、item.txt、sponsorData.txt"
+		},
+		{
+			"id": "competition-match-65",
+			"names": {
+				"zh-Hans": "忍者超级赛",
+				"ja": "ニンジャスーパーマッチ",
+				"en": "Ninja Match"
+			},
+			"category": "超级赛",
+			"stats": {
+				"unlock": "赢得阿布法拉超级赛",
+				"teams": "忍者FC",
+				"fee": 1000,
+				"prize": 9500,
+				"bonus": "获胜：1金币；净胜至少4球：随机道具；净胜至少7球：随机道具；净胜至少10球：随机道具；派出3名女足球员获胜：环境技能D"
+			},
+			"note": "中文暂译。挑战奖励按世界地图记录，随机道具不指定具体品种。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 questMatch.txt ID 65、events.txt ID 414、worldMap.txt ID 68、team.txt；global-metadata.dat QuestMatchData；WorldMapData、item.txt、sponsorData.txt"
+		},
+		{
+			"id": "competition-match-66",
+			"names": {
+				"zh-Hans": "摔跤手超级赛",
+				"ja": "レスラースーパーマッチ",
+				"en": "Wrestlers Match"
+			},
+			"category": "超级赛",
+			"stats": {
+				"unlock": "赢得黑猩猩超级赛；签约开罗商事",
+				"teams": "摔跤手FC",
+				"fee": 1000,
+				"prize": 9500,
+				"bonus": "获胜：1金币；零封获胜：随机道具；净胜至少3球：随机道具；净胜至少6球：随机道具；净胜至少9球：天赋转换·竹"
+			},
+			"note": "中文暂译。挑战奖励按世界地图记录，随机道具不指定具体品种。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 questMatch.txt ID 66、events.txt ID 415、worldMap.txt ID 69、team.txt；global-metadata.dat QuestMatchData、sponsorData.txt；WorldMapData、item.txt、sponsorData.txt"
+		},
+		{
+			"id": "competition-match-67",
+			"names": {
+				"zh-Hans": "开罗超级赛",
+				"ja": "カイロスーパーマッチ",
+				"en": "Kairo Match"
+			},
+			"category": "超级赛",
+			"stats": {
+				"unlock": "赢得世界冠军杯；球迷感谢祭达到S级",
+				"teams": "开罗FC",
+				"fee": 1000,
+				"prize": 10000,
+				"players": "森野熊马克斯",
+				"bonus": "获胜：1金币；零封获胜：环境技能A；净胜至少2球：环境技能A；净胜至少5球：环境技能A；净胜至少9球：环境技能A；帽子戏法：环境技能A；派出3名女足球员获胜：环境技能A；派出3名小孩获胜：环境技能A；累计进50球：环境技能A"
+			},
+			"note": "中文暂译。挑战奖励按世界地图记录，随机道具不指定具体品种。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 questMatch.txt ID 67、events.txt ID 416、worldMap.txt ID 70、team.txt；global-metadata.dat QuestMatchData；tradePlayer.txt、player.txt；events.txt 招募指令17；WorldMapData、item.txt、sponsorData.txt"
+		},
+		{
+			"id": "competition-match-68",
+			"names": {
+				"zh-Hans": "索芙子超级赛",
+				"ja": "ソフ子スーパーマッチ",
+				"en": "Prins Match"
+			},
+			"category": "超级赛",
+			"stats": {
+				"unlock": "赢得开罗超级赛；赢得福冈超级赛",
+				"teams": "索芙子FC",
+				"fee": 3500,
+				"prize": 35000,
+				"players": "索芙子姬",
+				"bonus": "获胜：1金币；零封获胜：天赋转换·松；净胜至少2球：天赋转换·松；净胜至少5球：天赋转换·松；净胜至少9球：天赋转换·松；帽子戏法：天赋转换·松；派出3名女足球员获胜：天赋转换·松；派出3名小孩获胜：天赋转换·松；累计进50球：天赋转换·松"
+			},
+			"note": "中文暂译。挑战奖励按世界地图记录，随机道具不指定具体品种。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 questMatch.txt ID 68、events.txt ID 417、worldMap.txt ID 71、team.txt；global-metadata.dat QuestMatchData；tradePlayer.txt、player.txt；events.txt 招募指令17；WorldMapData、item.txt、sponsorData.txt"
+		},
+		{
+			"id": "competition-match-0",
+			"names": {
+				"zh-Hans": "练习赛",
+				"ja": "練習試合",
+				"en": "Practice Match"
+			},
+			"category": "练习赛",
+			"stats": {
+				"teams": "实力相近的球队"
+			},
+			"note": "简中暂译。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 questMatch.txt ID 0"
+		},
+		{
+			"id": "competition-match-1",
+			"names": {
+				"zh-Hans": "调整赛",
+				"ja": "調整試合",
+				"en": "Tune-Up Match"
+			},
+			"category": "练习赛",
+			"stats": {
+				"teams": "实力较低的球队"
+			},
+			"note": "简中暂译。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 questMatch.txt ID 1"
+		},
+		{
+			"id": "competition-match-2",
+			"names": {
+				"zh-Hans": "强化赛",
+				"ja": "強化試合",
+				"en": "Strengthening Match"
+			},
+			"category": "练习赛",
+			"stats": {
+				"teams": "实力较高的球队"
+			},
+			"note": "简中暂译。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 questMatch.txt ID 2"
+		},
+		{
+			"id": "competition-match-69",
+			"names": {
+				"zh-Hans": "好友杯",
+				"ja": "ﾌﾚﾝﾄﾞ対戦ｶｯﾌﾟ",
+				"en": "Friends Cup"
+			},
+			"category": "联机表演赛",
+			"stats": {
+				"teams": "好友的球队",
+				"unlock": "球队等级达到5级",
+				"online": "每场消耗1点联机体力，获胜得1金币"
+			},
+			"note": "简中暂译。联机体力离线也能恢复。场地：ふれんどｽﾀｼﾞｱﾑ／Friend Stadium。联机服务现状待确认。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 questMatch.txt ID 69–78、team.txt ID 59–68、events.txt ID 263、753–762、evtmsgs.txt ID 113–122、manual.txt 第38、42节、talk.txt ID 525"
+		},
+		{
+			"id": "competition-match-79",
+			"names": {
+				"zh-Hans": "网络杯",
+				"ja": "NET対戦ｶｯﾌﾟ",
+				"en": "Online Cup"
+			},
+			"category": "联机表演赛",
+			"stats": {
+				"teams": "其他在线玩家的球队",
+				"unlock": "球队等级达到5级",
+				"online": "每场消耗1点联机体力，获胜得1金币"
+			},
+			"note": "简中暂译。联机体力离线也能恢复。场地：ネット対戦ｽﾀｼﾞｱﾑ／Online Match Stadium。联机服务现状待确认。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 questMatch.txt ID 79–82、team.txt ID 69–72、events.txt ID 263、763–766、evtmsgs.txt ID 123–126、manual.txt 第38、42节、talk.txt ID 525"
+		}
+	]
+}

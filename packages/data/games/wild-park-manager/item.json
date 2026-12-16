@@ -1,0 +1,2411 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "wild-park-manager",
+	"type": "item",
+	"label": "素材获取与消耗品合成",
+	"columns": {
+		"rarity": {
+			"label": "稀有度顺序"
+		},
+		"price": {
+			"label": "售价"
+		},
+		"points": {
+			"label": "素材点数"
+		},
+		"experience": {
+			"label": "经验"
+		},
+		"limit": {
+			"label": "上限"
+		},
+		"effect": {
+			"label": "效果值"
+		},
+		"recipe": {
+			"label": "所需素材"
+		},
+		"use": {
+			"label": "可合成"
+		},
+		"dropFacilities": {
+			"label": "设施页列出的掉落来源"
+		},
+		"recycle": {
+			"label": "移除回收来源"
+		},
+		"play": {
+			"label": "互动掉落动物"
+		}
+	},
+	"items": [
+		{
+			"id": "item-i0",
+			"names": {
+				"zh-Hans": "土的碎片",
+				"zh-Hant": "土的碎片",
+				"ja": "土のカケラ",
+				"en": "Dirt Lump"
+			},
+			"category": "素材",
+			"stats": {
+				"rarity": 1,
+				"price": 10,
+				"points": "自然点数 1 → 3",
+				"experience": 10
+			},
+			"unlock": {
+				"zh-Hans": "挖掘泥时掉落；挖掘树时掉落；挖掘土时掉落；挖掘粘土时掉落；挖掘煤时掉落；挖掘钻石时掉落；挖掘青苔时掉落；挖掘银杏时掉落"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/item.txt 第 1 行（编号 0）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "item-i1",
+			"names": {
+				"zh-Hans": "优质木材",
+				"zh-Hant": "優質木材",
+				"ja": "良質の木材",
+				"en": "Fine Timber"
+			},
+			"category": "素材",
+			"stats": {
+				"rarity": 1,
+				"price": 10,
+				"points": "自然点数 2 → 6",
+				"experience": 10,
+				"dropFacilities": "沙地、秋千、简单的路灯、箱式秋千、休息地、健身机"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/item.txt 第 2 行（编号 1）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "item-i2",
+			"names": {
+				"zh-Hans": "绿宝石",
+				"zh-Hant": "綠寶石"
+			},
+			"category": "素材",
+			"stats": {
+				"rarity": 3,
+				"price": 500,
+				"points": "金属点数 15 → 45",
+				"experience": 30,
+				"use": "炸弹、发光收集机",
+				"dropFacilities": "糖果之家"
+			},
+			"unlock": {
+				"zh-Hans": "剧情事件：已挖掘的格子数：至少400；剧情事件：公园内的花坛：至少5；游客使用洞窟时掉落；挖掘绿宝石时掉落"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/item.txt 第 3 行（编号 2）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 event.txt 第 53 行（编号 52）、event.txt 第 182 行（编号 181）"
+		},
+		{
+			"id": "item-i3",
+			"names": {
+				"zh-Hans": "奇怪的蘑菇",
+				"zh-Hant": "奇怪的蘑菇",
+				"ja": "変なきのこ",
+				"en": "Mushroom"
+			},
+			"category": "素材",
+			"stats": {
+				"rarity": 3,
+				"price": 100,
+				"points": "自然点数 10 → 30",
+				"experience": 30,
+				"use": "营养饮料",
+				"dropFacilities": "废屋、火箭展望台、洞窟"
+			},
+			"unlock": {
+				"zh-Hans": "剧情事件：已挖掘的格子数：至少100；剧情事件：公园内的鹿：至少1；游客使用蘑菇屋时掉落；移除以下任意一项时留下：蘑菇屋；挖掘草时掉落；挖掘青苔时掉落；挖掘沼泽时掉落；挖掘银杏时掉落"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/item.txt 第 4 行（编号 3）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 event.txt 第 50 行（编号 49）、event.txt 第 110 行（编号 109）"
+		},
+		{
+			"id": "item-i4",
+			"names": {
+				"zh-Hans": "木材",
+				"zh-Hant": "木材",
+				"ja": "木材",
+				"en": "Timber"
+			},
+			"category": "素材",
+			"stats": {
+				"rarity": 1,
+				"price": 20,
+				"points": "自然点数 2 → 6",
+				"experience": 10,
+				"use": "自然之力",
+				"dropFacilities": "火箭展望台",
+				"recycle": "长椅、看板、野鸟观察小屋、图腾柱、松树、艺术系植木、营火、树桩、巢箱、鸟巢、野茉莉、山茱萸、银杏、榉树、栗子树、大枫叶树、乙女椿树、樱花树、紫薇花、白桦树、柳杉、杜鹃花、可丽饼店、章鱼烧店、咖啡厅、传说之树、废屋、风车、向日葵、薰衣草、虞美人、多色虞美人、波斯菊、圆木椅子、公共厕所、百叶箱、烤番薯店、糖果屋、冰糖店、饲料箱、大饲料箱、木头、大栖木、磨爪树、木箱、烤肉店、汉堡包店、面包店、便当店"
+			},
+			"unlock": {
+				"zh-Hans": "移除长椅等49种设施中的任一种时留下"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/item.txt 第 5 行（编号 4）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "item-i5",
+			"names": {
+				"zh-Hans": "蛋壳",
+				"zh-Hant": "蛋殼",
+				"ja": "卵のカラ",
+				"en": "Eggshell"
+			},
+			"category": "素材",
+			"stats": {
+				"rarity": 1,
+				"price": 30,
+				"points": "自然点数 1 → 3 · 石头点数 1 → 3",
+				"experience": 10
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/item.txt 第 6 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "item-i6",
+			"names": {
+				"zh-Hans": "柏油",
+				"zh-Hant": "柏油",
+				"ja": "アスファルト",
+				"en": "Asphalt"
+			},
+			"category": "素材",
+			"stats": {
+				"rarity": 1,
+				"price": 200,
+				"points": "石头点数 8 → 24",
+				"experience": 10,
+				"use": "中级材料、满意徽章10枚",
+				"recycle": "单杠、滑梯、攀登架、开洞圆顶、综合运动场、鲸鱼滑梯、熊猫号（编号75）、网球场、气球屋、体育馆、棒球场、糖果之家、海盗船、门球场、蹦床、呼啦圈、啊哦号、噗嗤号、噶哦噶哦号、跑车号、喷射号、开罗超人、尼斯君、白熊君"
+			},
+			"unlock": {
+				"zh-Hans": "移除单杠等24种设施中的任一种时留下；挖掘白银时掉落"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/item.txt 第 7 行（编号 6）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "item-i7",
+			"names": {
+				"zh-Hans": "破烂",
+				"zh-Hant": "破爛",
+				"ja": "ガラクタ",
+				"en": "Junk"
+			},
+			"category": "素材",
+			"stats": {
+				"rarity": 1,
+				"price": 10,
+				"points": "金属点数 2 → 6",
+				"experience": 10,
+				"recycle": "路灯、垃圾箱、自动贩卖机、废轮胎、轮胎怪兽、时钟、火箭展望台、电话亭、铝垃圾箱、红色长椅、蓝色长椅、轮胎、大型厕所"
+			},
+			"unlock": {
+				"zh-Hans": "剧情事件：公园内的狗：至少1；游客与章鱼星人玩耍时掉落；移除路灯等13种设施中的任一种时留下；挖掘黄金时掉落；挖掘大理石时掉落；挖掘黑曜石时掉落；挖掘白银时掉落"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/item.txt 第 8 行（编号 7）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 event.txt 第 102 行（编号 101）"
+		},
+		{
+			"id": "item-i8",
+			"names": {
+				"zh-Hans": "闪光玻璃",
+				"zh-Hant": "閃光玻璃",
+				"ja": "キラキラガラス",
+				"en": "Shiny Glass"
+			},
+			"category": "素材",
+			"stats": {
+				"rarity": 3,
+				"price": 300,
+				"points": "石头点数 6 → 18 · 金属点数 6 → 18",
+				"experience": 30,
+				"use": "感性大徽章、带特典门票",
+				"dropFacilities": "火箭展望台"
+			},
+			"unlock": {
+				"zh-Hans": "剧情事件：公园内的单杠：至少1；游客使用火箭展望台时掉落；挖掘玻璃时掉落"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/item.txt 第 9 行（编号 8）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 event.txt 第 183 行（编号 182）"
+		},
+		{
+			"id": "item-i9",
+			"names": {
+				"zh-Hans": "玻璃加工",
+				"zh-Hant": "玻璃加工",
+				"ja": "ガラス細工",
+				"en": "Glasswork"
+			},
+			"category": "素材",
+			"stats": {
+				"rarity": 4,
+				"price": 900,
+				"points": "自然点数 3 → 9 · 石头点数 4 → 12 · 金属点数 12 → 36",
+				"experience": 40,
+				"use": "发现超镜片、带特典门票"
+			},
+			"unlock": {
+				"zh-Hans": "挖掘玻璃时掉落；挖掘沼泽时掉落"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/item.txt 第 10 行（编号 9）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "item-i10",
+			"names": {
+				"zh-Hans": "四叶草",
+				"zh-Hant": "四葉草",
+				"ja": "クローバー",
+				"en": "Clover"
+			},
+			"category": "素材",
+			"stats": {
+				"rarity": 3,
+				"price": 1200,
+				"points": "自然点数 12 → 36",
+				"experience": 30,
+				"use": "大自然之力、魅力勋章",
+				"dropFacilities": "自动贩卖机、废屋"
+			},
+			"unlock": {
+				"zh-Hans": "剧情事件：公园内的猪：至少1；挖掘花时掉落"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/item.txt 第 11 行（编号 10）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 event.txt 第 107 行（编号 106）"
+		},
+		{
+			"id": "item-i11",
+			"names": {
+				"zh-Hans": "浓密青苔",
+				"zh-Hant": "濃密青苔",
+				"ja": "モッサリコケ",
+				"en": "Moss Clump"
+			},
+			"category": "素材",
+			"stats": {
+				"rarity": 1,
+				"price": 20,
+				"points": "自然点数 1 → 3 · 水点数 1 → 3",
+				"experience": 10,
+				"use": "爆气之力"
+			},
+			"unlock": {
+				"zh-Hans": "剧情事件：公园内的野猪：至少1；挖掘青苔时掉落；挖掘沼泽时掉落"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/item.txt 第 12 行（编号 11）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 event.txt 第 108 行（编号 107）"
+		},
+		{
+			"id": "item-i12",
+			"names": {
+				"zh-Hans": "银汤匙",
+				"zh-Hant": "銀湯匙",
+				"ja": "銀のスプーン",
+				"en": "Silver Spoon"
+			},
+			"category": "素材",
+			"stats": {
+				"rarity": 2,
+				"price": 200,
+				"points": "金属点数 8 → 24",
+				"experience": 20
+			},
+			"unlock": {
+				"zh-Hans": "游客使用废屋时掉落"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/item.txt 第 13 行（编号 12）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "item-i13",
+			"names": {
+				"zh-Hans": "钻石",
+				"zh-Hant": "鑽石",
+				"ja": "ダイヤモンド",
+				"en": "Diamond"
+			},
+			"category": "素材",
+			"stats": {
+				"rarity": 5,
+				"price": 2000,
+				"points": "自然点数 5 → 15 · 金属点数 25 → 75",
+				"experience": 50,
+				"use": "大炸弹、发热爆竹、多周目的极意"
+			},
+			"unlock": {
+				"zh-Hans": "剧情事件：已挖掘的格子数：至少2,300；剧情事件：公园内的海盗船：至少1；游客与章鱼星人玩耍时掉落；游客使用洞窟时掉落；挖掘煤时掉落；挖掘钻石时掉落"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/item.txt 第 14 行（编号 13）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 event.txt 第 63 行（编号 62）、event.txt 第 247 行（编号 246）"
+		},
+		{
+			"id": "item-i14",
+			"names": {
+				"zh-Hans": "小瓷砖",
+				"zh-Hant": "小瓷磚",
+				"ja": "リトルタイル",
+				"en": "Little Tile"
+			},
+			"category": "素材",
+			"stats": {
+				"rarity": 2,
+				"price": 100,
+				"points": "石头点数 10 → 30",
+				"experience": 20,
+				"use": "发现牌放大镜、感性徽章"
+			},
+			"unlock": {
+				"zh-Hans": "剧情事件：公园内的糖果屋：至少1；挖掘砖头时掉落"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/item.txt 第 15 行（编号 14）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 event.txt 第 276 行（编号 275）"
+		},
+		{
+			"id": "item-i15",
+			"names": {
+				"zh-Hans": "银匕首",
+				"zh-Hant": "銀匕首",
+				"ja": "銀のナイフ",
+				"en": "Silver Knife"
+			},
+			"category": "素材",
+			"stats": {
+				"rarity": 3,
+				"price": 300,
+				"points": "石头点数 4 → 12 · 金属点数 12 → 36",
+				"experience": 30,
+				"dropFacilities": "看板、废轮胎、可丽饼店、章鱼烧店、咖啡厅、洞窟、风车、烤番薯店、糖果屋、冰糖店、烤肉店、汉堡包店、面包店、便当店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/item.txt 第 16 行（编号 15）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "item-i16",
+			"names": {
+				"zh-Hans": "炒锅",
+				"zh-Hant": "炒鍋",
+				"ja": "フライパン",
+				"en": "Frying Pan"
+			},
+			"category": "素材",
+			"stats": {
+				"rarity": 3,
+				"price": 800,
+				"points": "石头点数 8 → 24 · 金属点数 9 → 27",
+				"experience": 30
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/item.txt 第 17 行（编号 16）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "item-i17",
+			"names": {
+				"zh-Hans": "白金",
+				"zh-Hant": "白金"
+			},
+			"category": "素材",
+			"stats": {
+				"rarity": 5,
+				"price": 3000,
+				"points": "金属点数 30 → 90",
+				"experience": 50,
+				"use": "黄金大炸弹、多周目的极意"
+			},
+			"unlock": {
+				"zh-Hans": "剧情事件：已挖掘的格子数：至少2,400；游客与章鱼星人玩耍时掉落；游客使用洞窟时掉落；挖掘白金时掉落"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/item.txt 第 18 行（编号 17）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 event.txt 第 64 行（编号 63）"
+		},
+		{
+			"id": "item-i18",
+			"names": {
+				"zh-Hans": "熔岩",
+				"zh-Hant": "熔岩"
+			},
+			"category": "素材",
+			"stats": {
+				"rarity": 4,
+				"price": 250,
+				"points": "火点数 25 → 75",
+				"experience": 40,
+				"use": "发热爆竹"
+			},
+			"unlock": {
+				"zh-Hans": "剧情事件：已挖掘的格子数：至少1,800；移除以下任意一项时留下：火山；挖掘熔岩时掉落"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/item.txt 第 19 行（编号 18）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 event.txt 第 60 行（编号 59）"
+		},
+		{
+			"id": "item-i19",
+			"names": {
+				"zh-Hans": "白金戒指",
+				"zh-Hant": "白金戒指",
+				"ja": "プラチナリング",
+				"en": "Platinum Ring"
+			},
+			"category": "素材",
+			"stats": {
+				"rarity": 5,
+				"price": 1000,
+				"points": "自然点数 5 → 15 · 水点数 5 → 15 · 石头点数 10 → 30 · 金属点数 15 → 45 · 火点数 5 → 15",
+				"experience": 50,
+				"use": "多周目的极意"
+			},
+			"unlock": {
+				"zh-Hans": "剧情事件：已挖掘的格子数：至少2,500；剧情事件：首次完成挑战追踪谜之巨大生物！2；挖掘熔岩时掉落；挖掘白金时掉落"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/item.txt 第 20 行（编号 19）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 event.txt 第 65 行（编号 64）、event.txt 第 617 行（编号 5020）"
+		},
+		{
+			"id": "item-i20",
+			"names": {
+				"zh-Hans": "怀旧砖头",
+				"zh-Hant": "懷舊磚頭",
+				"ja": "レトロレンガ",
+				"en": "Retro Brick"
+			},
+			"category": "素材",
+			"stats": {
+				"rarity": 3,
+				"price": 100,
+				"points": "石头点数 15 → 45",
+				"experience": 30,
+				"use": "超级爆气、运动徽章、发光收集机",
+				"dropFacilities": "可丽饼店、章鱼烧店、咖啡厅、糖果之家、废屋、开罗小屋、电话亭、烤番薯店、糖果屋、冰糖店、烤肉店、汉堡包店、面包店、便当店"
+			},
+			"unlock": {
+				"zh-Hans": "挖掘沙时掉落；挖掘大理石时掉落"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/item.txt 第 21 行（编号 20）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "item-i21",
+			"names": {
+				"zh-Hans": "西太公鱼",
+				"zh-Hant": "西太公魚"
+			},
+			"category": "素材",
+			"stats": {
+				"rarity": 2,
+				"price": 50,
+				"points": "自然点数 5 → 15 · 水点数 10 → 30",
+				"experience": 20
+			},
+			"unlock": {
+				"zh-Hans": "剧情事件：公园内的企鹅：至少1；挖掘冰时掉落"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/item.txt 第 22 行（编号 21）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 event.txt 第 112 行（编号 111）"
+		},
+		{
+			"id": "item-i22",
+			"names": {
+				"zh-Hans": "黄金的碎片",
+				"zh-Hant": "黃金的碎片",
+				"ja": "金のカケラ",
+				"en": "Gold Nugget"
+			},
+			"category": "素材",
+			"stats": {
+				"rarity": 4,
+				"price": 200,
+				"points": "金属点数 14 → 42",
+				"experience": 40,
+				"use": "黄金炸弹、超满意徽章、发现超镜片、运动大会长"
+			},
+			"unlock": {
+				"zh-Hans": "剧情事件：已挖掘的格子数：至少1,000；剧情事件：公园内的鹤：至少1；剧情事件：公园内的沙地：至少1；游客使用火箭展望台时掉落；移除以下任意一项时留下：开罗小屋；挖掘黄金时掉落"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/item.txt 第 23 行（编号 22）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 event.txt 第 56 行（编号 55）、event.txt 第 134 行（编号 133）、event.txt 第 194 行（编号 193）"
+		},
+		{
+			"id": "item-i23",
+			"names": {
+				"zh-Hans": "白银的碎片",
+				"zh-Hant": "白銀的碎片",
+				"ja": "銀のカケラ",
+				"en": "Silver Nugget"
+			},
+			"category": "素材",
+			"stats": {
+				"rarity": 3,
+				"price": 100,
+				"points": "金属点数 8 → 24",
+				"experience": 30,
+				"use": "黄金炸弹、高级材料、魅力大徽章、带特典门票"
+			},
+			"unlock": {
+				"zh-Hans": "剧情事件：已挖掘的格子数：至少600；剧情事件：公园内的垃圾箱：至少1和事件1203已经发生；游客使用火箭展望台时掉落；挖掘白银时掉落"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/item.txt 第 24 行（编号 23）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 event.txt 第 54 行（编号 53）、event.txt 第 185 行（编号 184）"
+		},
+		{
+			"id": "item-i24",
+			"names": {
+				"zh-Hans": "黑曜石",
+				"zh-Hant": "黑曜石"
+			},
+			"category": "素材",
+			"stats": {
+				"rarity": 4,
+				"price": 600,
+				"points": "石头点数 10 → 30 · 金属点数 15 → 45",
+				"experience": 40,
+				"use": "标准降低"
+			},
+			"unlock": {
+				"zh-Hans": "剧情事件：已挖掘的格子数：至少800；挖掘泥时掉落；挖掘熔岩时掉落；挖掘黑曜石时掉落"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/item.txt 第 25 行（编号 24）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 event.txt 第 55 行（编号 54）"
+		},
+		{
+			"id": "item-i25",
+			"names": {
+				"zh-Hans": "小花",
+				"zh-Hant": "小花",
+				"ja": "小さな花",
+				"en": "Small Flower"
+			},
+			"category": "素材",
+			"stats": {
+				"rarity": 1,
+				"price": 50,
+				"points": "自然点数 2 → 6",
+				"experience": 10,
+				"use": "营养饮料",
+				"dropFacilities": "长椅、饮水池、垃圾箱、野鸟观察小屋、图腾柱、攀登架、开洞圆顶、综合运动场、轮胎怪兽、鲸鱼滑梯、网球场、体育馆、棒球场、风车、戏水池、开罗小屋、门球场、蹦床、开罗超人、铝垃圾箱、圆柱形石头、圆木椅子、红色长椅、蓝色长椅、公共厕所、大型厕所"
+			},
+			"unlock": {
+				"zh-Hans": "移除以下任意一项时留下：花坛, 植木；挖掘草坪时掉落；挖掘花时掉落"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/item.txt 第 26 行（编号 25）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "item-i26",
+			"names": {
+				"zh-Hans": "小石头",
+				"zh-Hant": "小石頭",
+				"ja": "小石",
+				"en": "Pebble"
+			},
+			"category": "素材",
+			"stats": {
+				"rarity": 1,
+				"price": 10,
+				"points": "石头点数 1 → 3",
+				"experience": 10,
+				"use": "炸弹、爆气之力、中级材料",
+				"recycle": "岩石、拱心石、井、古井、地藏菩萨、洞窟、圆柱形石头、乌龟的石像、岩山、人鱼像"
+			},
+			"unlock": {
+				"zh-Hans": "移除岩石等10种设施中的任一种时留下；挖掘沙时掉落；挖掘钻石时掉落；挖掘绿宝石时掉落；挖掘白金时掉落；挖掘砖头时掉落"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/item.txt 第 27 行（编号 26）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "item-i27",
+			"names": {
+				"zh-Hans": "钱币",
+				"zh-Hant": "錢幣",
+				"ja": "小判",
+				"en": "Gold Coin"
+			},
+			"category": "素材",
+			"stats": {
+				"rarity": 5,
+				"price": 5000,
+				"points": "金属点数 20 → 60",
+				"experience": 50,
+				"use": "黄金大炸弹"
+			},
+			"unlock": {
+				"zh-Hans": "剧情事件：已挖掘的格子数：至少2,100；游客使用沙地, 废屋时掉落；挖掘黄金时掉落"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/item.txt 第 28 行（编号 27）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 event.txt 第 62 行（编号 61）"
+		},
+		{
+			"id": "item-i28",
+			"names": {
+				"zh-Hans": "煤",
+				"zh-Hant": "煤"
+			},
+			"category": "素材",
+			"stats": {
+				"rarity": 2,
+				"price": 50,
+				"points": "自然点数 5 → 15 · 石头点数 5 → 15",
+				"experience": 20,
+				"use": "大炸弹"
+			},
+			"unlock": {
+				"zh-Hans": "剧情事件：已挖掘的格子数：至少200；挖掘煤时掉落；挖掘黑曜石时掉落"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/item.txt 第 29 行（编号 28）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 event.txt 第 51 行（编号 50）"
+		},
+		{
+			"id": "item-i29",
+			"names": {
+				"zh-Hans": "雪兔",
+				"zh-Hant": "雪兔",
+				"ja": "雪うさぎ",
+				"en": "Snow Bunny"
+			},
+			"category": "素材",
+			"stats": {
+				"rarity": 3,
+				"price": 500,
+				"points": "自然点数 10 → 30 · 水点数 10 → 30",
+				"experience": 30
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/item.txt 第 30 行（编号 29）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "item-i30",
+			"names": {
+				"zh-Hans": "雪人",
+				"zh-Hant": "雪人",
+				"ja": "雪だるま",
+				"en": "Snowman"
+			},
+			"category": "素材",
+			"stats": {
+				"rarity": 4,
+				"price": 700,
+				"points": "自然点数 14 → 42 · 水点数 14 → 42",
+				"experience": 40,
+				"dropFacilities": "单杠、沙地、滑梯、熊猫号（编号75）、蘑菇屋、呼啦圈、啊哦号、噗嗤号、噶哦噶哦号、跑车号、喷射号"
+			},
+			"unlock": {
+				"zh-Hans": "剧情事件：公园内的白熊：至少1；挖掘雪时掉落"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/item.txt 第 31 行（编号 30）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 event.txt 第 139 行（编号 138）"
+		},
+		{
+			"id": "item-i31",
+			"names": {
+				"zh-Hans": "雪结晶",
+				"zh-Hant": "雪結晶",
+				"ja": "雪の結晶",
+				"en": "Snowflake"
+			},
+			"category": "素材",
+			"stats": {
+				"rarity": 5,
+				"price": 1000,
+				"points": "自然点数 20 → 60 · 水点数 20 → 60",
+				"experience": 50,
+				"use": "发光收集机"
+			},
+			"unlock": {
+				"zh-Hans": "剧情事件：已挖掘的格子数：至少1,900；挖掘雪时掉落"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/item.txt 第 32 行（编号 31）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 event.txt 第 61 行（编号 60）"
+		},
+		{
+			"id": "item-i32",
+			"names": {
+				"zh-Hans": "有光泽的草",
+				"zh-Hant": "有光澤的草",
+				"ja": "ツヤツヤ草",
+				"en": "Glossy Grass"
+			},
+			"category": "素材",
+			"stats": {
+				"rarity": 1,
+				"price": 10,
+				"points": "自然点数 2 → 6",
+				"experience": 10,
+				"use": "动物徽章、自然之力"
+			},
+			"unlock": {
+				"zh-Hans": "剧情事件：公园内的马：至少1；剧情事件：公园内的时钟：至少1；挖掘草坪时掉落；挖掘草时掉落"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/item.txt 第 33 行（编号 32）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 event.txt 第 109 行（编号 108）、event.txt 第 205 行（编号 204）"
+		},
+		{
+			"id": "item-i33",
+			"names": {
+				"zh-Hans": "大花",
+				"zh-Hant": "大花",
+				"ja": "大きな花",
+				"en": "Big Flower"
+			},
+			"category": "素材",
+			"stats": {
+				"rarity": 2,
+				"price": 300,
+				"points": "自然点数 7 → 21 · 水点数 2 → 6",
+				"experience": 20,
+				"use": "大自然之力、爱心勋章"
+			},
+			"unlock": {
+				"zh-Hans": "挖掘草坪时掉落；挖掘花时掉落"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/item.txt 第 34 行（编号 33）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "item-i34",
+			"names": {
+				"zh-Hans": "大理石",
+				"zh-Hant": "大理石"
+			},
+			"category": "素材",
+			"stats": {
+				"rarity": 4,
+				"price": 200,
+				"points": "自然点数 6 → 18 · 金属点数 16 → 48",
+				"experience": 40,
+				"use": "高级材料、爱心大徽章、标准降低"
+			},
+			"unlock": {
+				"zh-Hans": "剧情事件：已挖掘的格子数：至少1,400；剧情事件：公园内的门球场：至少1；挖掘大理石时掉落"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/item.txt 第 35 行（编号 34）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 event.txt 第 58 行（编号 57）、event.txt 第 249 行（编号 248）"
+		},
+		{
+			"id": "item-i35",
+			"names": {
+				"zh-Hans": "沙子",
+				"zh-Hant": "沙子",
+				"ja": "サラサラの砂",
+				"en": "Dry Sand"
+			},
+			"category": "素材",
+			"stats": {
+				"rarity": 1,
+				"price": 10,
+				"points": "自然点数 1 → 3 · 石头点数 1 → 3",
+				"experience": 10,
+				"dropFacilities": "长椅、饮水池、垃圾箱、看板、野鸟观察小屋、废轮胎、铝垃圾箱、圆柱形石头、圆木椅子、红色长椅、蓝色长椅、公共厕所、大型厕所"
+			},
+			"unlock": {
+				"zh-Hans": "剧情事件：公园内的滑梯：至少1；移除以下任意一项时留下：沙地；挖掘沙时掉落"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/item.txt 第 36 行（编号 35）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 event.txt 第 196 行（编号 195）"
+		},
+		{
+			"id": "item-i36",
+			"names": {
+				"zh-Hans": "铁屑",
+				"zh-Hant": "鐵屑",
+				"ja": "鉄くず",
+				"en": "Iron Filings"
+			},
+			"category": "素材",
+			"stats": {
+				"rarity": 2,
+				"price": 20,
+				"points": "金属点数 6 → 18",
+				"experience": 20
+			},
+			"unlock": {
+				"zh-Hans": "游客使用沙地, 废屋时掉落；挖掘铁时掉落"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/item.txt 第 37 行（编号 36）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "item-i37",
+			"names": {
+				"zh-Hans": "丰饶的土",
+				"zh-Hant": "豐饒的土",
+				"ja": "豊かな土",
+				"en": "Rich Soil"
+			},
+			"category": "素材",
+			"stats": {
+				"rarity": 1,
+				"price": 10,
+				"points": "自然点数 1 → 3",
+				"experience": 10
+			},
+			"unlock": {
+				"zh-Hans": "挖掘土时掉落；挖掘粘土时掉落"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/item.txt 第 38 行（编号 37）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "item-i38",
+			"names": {
+				"zh-Hans": "粘土",
+				"zh-Hant": "粘土"
+			},
+			"category": "素材",
+			"stats": {
+				"rarity": 2,
+				"price": 90,
+				"points": "自然点数 2 → 6 · 水点数 5 → 15 · 石头点数 1 → 3",
+				"experience": 20,
+				"use": "超级爆气"
+			},
+			"unlock": {
+				"zh-Hans": "挖掘泥时掉落；挖掘粘土时掉落"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/item.txt 第 39 行（编号 38）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "item-i39",
+			"names": {
+				"zh-Hans": "透明的水",
+				"zh-Hant": "透明的水",
+				"ja": "透明な水",
+				"en": "Clear Water"
+			},
+			"category": "素材",
+			"stats": {
+				"rarity": 1,
+				"price": 100,
+				"points": "水点数 3 → 9",
+				"experience": 10,
+				"use": "营养饮料",
+				"recycle": "饮水池、喷泉、瀑布、湖、戏水池、游泳池、水池、大水池"
+			},
+			"unlock": {
+				"zh-Hans": "剧情事件：公园内的猫：至少1；剧情事件：公园内的饮水池：至少1；移除饮水池等8种设施中的任一种时留下；挖掘冰时掉落；挖掘雪时掉落"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/item.txt 第 40 行（编号 39）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 event.txt 第 103 行（编号 102）、event.txt 第 184 行（编号 183）"
+		},
+		{
+			"id": "item-i40",
+			"names": {
+				"zh-Hans": "冰像",
+				"zh-Hant": "冰像",
+				"ja": "氷像",
+				"en": "Ice Sculpture"
+			},
+			"category": "素材",
+			"stats": {
+				"rarity": 4,
+				"price": 900,
+				"points": "水点数 20 → 60",
+				"experience": 40
+			},
+			"unlock": {
+				"zh-Hans": "剧情事件：已挖掘的格子数：至少1,200；挖掘冰时掉落"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/item.txt 第 41 行（编号 40）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 event.txt 第 57 行（编号 56）"
+		},
+		{
+			"id": "item-i41",
+			"names": {
+				"zh-Hans": "落叶",
+				"zh-Hant": "落葉",
+				"ja": "落ち葉",
+				"en": "Fallen Leaves"
+			},
+			"category": "素材",
+			"stats": {
+				"rarity": 2,
+				"price": 10,
+				"points": "自然点数 3 → 9",
+				"experience": 20
+			},
+			"unlock": {
+				"zh-Hans": "挖掘草时掉落；挖掘银杏时掉落"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/item.txt 第 42 行（编号 41）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "item-i42",
+			"names": {
+				"zh-Hans": "小经验球",
+				"zh-Hant": "小經驗球",
+				"ja": "ミニ経験玉",
+				"en": "Mini EXP Orb"
+			},
+			"category": "素材",
+			"stats": {
+				"rarity": 2,
+				"price": 10,
+				"experience": 50
+			},
+			"unlock": {
+				"zh-Hans": "游客使用看板, 废轮胎, 电话亭时掉落"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/item.txt 第 43 行（编号 42）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "item-i43",
+			"names": {
+				"zh-Hans": "经验球",
+				"zh-Hant": "經驗球",
+				"ja": "経験玉",
+				"en": "EXP Orb"
+			},
+			"category": "素材",
+			"stats": {
+				"rarity": 4,
+				"price": 10,
+				"experience": 200
+			},
+			"unlock": {
+				"zh-Hans": "剧情事件：已挖掘的格子数：至少1,600；剧情事件：公园内的绵羊：至少1；剧情事件：公园内的蛇：至少1；剧情事件：公园内的火箭展望台：至少1；游客使用自动贩卖机, 糖果之家时掉落"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/item.txt 第 44 行（编号 43）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 event.txt 第 59 行（编号 58）、event.txt 第 111 行（编号 110）、event.txt 第 151 行（编号 150）、event.txt 第 239 行（编号 238）"
+		},
+		{
+			"id": "item-i44",
+			"names": {
+				"zh-Hans": "超经验球",
+				"zh-Hant": "超經驗球",
+				"ja": "超経験玉",
+				"en": "Super EXP Orb"
+			},
+			"category": "素材",
+			"stats": {
+				"rarity": 5,
+				"price": 10,
+				"experience": 1000
+			},
+			"unlock": {
+				"zh-Hans": "游客使用糖果之家时掉落"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/item.txt 第 45 行（编号 44）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "item-i45",
+			"names": {
+				"zh-Hans": "金枪鱼",
+				"zh-Hant": "金槍魚"
+			},
+			"category": "素材",
+			"stats": {
+				"rarity": 5,
+				"price": 1500,
+				"points": "水点数 25 → 75",
+				"experience": 10
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/item.txt 第 46 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "item-i46",
+			"names": {
+				"zh-Hans": "沙丁鱼",
+				"zh-Hant": "沙丁魚"
+			},
+			"category": "素材",
+			"stats": {
+				"rarity": 2,
+				"price": 50,
+				"points": "水点数 10 → 30",
+				"experience": 10
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/item.txt 第 47 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "item-i47",
+			"names": {
+				"zh-Hans": "秋刀鱼",
+				"zh-Hant": "秋刀魚"
+			},
+			"category": "素材",
+			"stats": {
+				"rarity": 1,
+				"price": 200,
+				"points": "水点数 5 → 15",
+				"experience": 10
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/item.txt 第 48 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "item-i48",
+			"names": {
+				"zh-Hans": "翻车鱼",
+				"zh-Hant": "翻車魚"
+			},
+			"category": "素材",
+			"stats": {
+				"rarity": 5,
+				"price": 3000,
+				"points": "水点数 25 → 75",
+				"experience": 10
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/item.txt 第 49 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "item-i49",
+			"names": {
+				"zh-Hans": "西太公鱼（编号49）",
+				"zh-Hant": "西太公魚"
+			},
+			"category": "素材",
+			"stats": {
+				"rarity": 2,
+				"price": 300,
+				"points": "水点数 10 → 30",
+				"experience": 10
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/item.txt 第 50 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "item-i50",
+			"names": {
+				"zh-Hans": "墨鱼",
+				"zh-Hant": "墨魚"
+			},
+			"category": "素材",
+			"stats": {
+				"rarity": 2,
+				"price": 50,
+				"points": "水点数 10 → 30",
+				"experience": 10
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/item.txt 第 51 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "item-i51",
+			"names": {
+				"zh-Hans": "香鱼",
+				"zh-Hant": "香魚"
+			},
+			"category": "素材",
+			"stats": {
+				"rarity": 2,
+				"price": 100,
+				"points": "水点数 10 → 30",
+				"experience": 10
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/item.txt 第 52 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "item-i52",
+			"names": {
+				"zh-Hans": "章鱼",
+				"zh-Hant": "章魚"
+			},
+			"category": "素材",
+			"stats": {
+				"rarity": 3,
+				"price": 600,
+				"points": "水点数 15 → 45",
+				"experience": 10
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/item.txt 第 53 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "item-i53",
+			"names": {
+				"zh-Hans": "鲽鱼",
+				"zh-Hant": "鰈魚"
+			},
+			"category": "素材",
+			"stats": {
+				"rarity": 2,
+				"price": 200,
+				"points": "水点数 10 → 30",
+				"experience": 10
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/item.txt 第 54 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "item-i54",
+			"names": {
+				"zh-Hans": "河豚",
+				"zh-Hant": "河豚"
+			},
+			"category": "素材",
+			"stats": {
+				"rarity": 3,
+				"price": 900,
+				"points": "水点数 15 → 45",
+				"experience": 10
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/item.txt 第 55 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "item-i55",
+			"names": {
+				"zh-Hans": "鲑鱼",
+				"zh-Hant": "鮭魚"
+			},
+			"category": "素材",
+			"stats": {
+				"rarity": 1,
+				"price": 300,
+				"points": "水点数 5 → 15",
+				"experience": 10
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/item.txt 第 56 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "item-i56",
+			"names": {
+				"zh-Hans": "剥皮鱼",
+				"zh-Hant": "剝皮魚"
+			},
+			"category": "素材",
+			"stats": {
+				"rarity": 1,
+				"price": 200,
+				"points": "水点数 5 → 15",
+				"experience": 10
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/item.txt 第 57 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "item-i57",
+			"names": {
+				"zh-Hans": "条石鲷",
+				"zh-Hant": "條石鯛"
+			},
+			"category": "素材",
+			"stats": {
+				"rarity": 1,
+				"price": 100,
+				"points": "水点数 5 → 15",
+				"experience": 10
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/item.txt 第 58 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "item-i58",
+			"names": {
+				"zh-Hans": "飞鱼",
+				"zh-Hant": "飛魚"
+			},
+			"category": "素材",
+			"stats": {
+				"rarity": 1,
+				"price": 400,
+				"points": "水点数 5 → 15",
+				"experience": 10
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/item.txt 第 59 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "item-i59",
+			"names": {
+				"zh-Hans": "海螺",
+				"zh-Hant": "海螺"
+			},
+			"category": "素材",
+			"stats": {
+				"rarity": 3,
+				"price": 500,
+				"points": "水点数 15 → 45",
+				"experience": 10
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/item.txt 第 60 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "item-i60",
+			"names": {
+				"zh-Hans": "鳐鱼",
+				"zh-Hant": "鰩魚"
+			},
+			"category": "素材",
+			"stats": {
+				"rarity": 2,
+				"price": 500,
+				"points": "水点数 10 → 30",
+				"experience": 10
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/item.txt 第 61 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "item-i61",
+			"names": {
+				"zh-Hans": "鲷鱼",
+				"zh-Hant": "鯛魚"
+			},
+			"category": "素材",
+			"stats": {
+				"rarity": 1,
+				"price": 1500,
+				"points": "水点数 5 → 15",
+				"experience": 10
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/item.txt 第 62 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "item-i62",
+			"names": {
+				"zh-Hans": "长靴",
+				"zh-Hant": "長靴"
+			},
+			"category": "素材",
+			"stats": {
+				"rarity": 1,
+				"price": 10,
+				"points": "水点数 1 → 3",
+				"experience": 10
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/item.txt 第 63 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "item-i63",
+			"names": {
+				"zh-Hans": "空罐",
+				"zh-Hant": "空罐"
+			},
+			"category": "素材",
+			"stats": {
+				"rarity": 1,
+				"price": 10,
+				"points": "水点数 2 → 6",
+				"experience": 10
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/item.txt 第 64 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "item-i64",
+			"names": {
+				"zh-Hans": "海草",
+				"zh-Hant": "海草"
+			},
+			"category": "素材",
+			"stats": {
+				"rarity": 1,
+				"price": 10,
+				"points": "水点数 2 → 6",
+				"experience": 10
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/item.txt 第 65 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "item-i65",
+			"names": {
+				"zh-Hans": "垃圾袋",
+				"zh-Hant": "垃圾袋"
+			},
+			"category": "素材",
+			"stats": {
+				"rarity": 1,
+				"price": 10,
+				"points": "水点数 1 → 3",
+				"experience": 10
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/item.txt 第 66 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "item-i66",
+			"names": {
+				"zh-Hans": "宝藏",
+				"zh-Hant": "寶藏"
+			},
+			"category": "素材",
+			"stats": {
+				"rarity": 5,
+				"price": 10000,
+				"experience": 10
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/item.txt 第 67 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "item-i67",
+			"names": {
+				"zh-Hans": "休息之心",
+				"zh-Hant": "休息之心",
+				"ja": "リラックスハート",
+				"en": "Relax Love"
+			},
+			"category": "素材",
+			"stats": {
+				"rarity": 1,
+				"price": 100,
+				"experience": 30,
+				"use": "自然之力、爆气之力、中级材料、发现牌放大镜"
+			},
+			"unlock": {
+				"zh-Hans": "剧情事件：公园内的喷泉：至少1；剧情事件：公园内的开洞圆顶：至少1；剧情事件：公园内的公共厕所：至少1；游客使用可丽饼店, 章鱼烧店, 咖啡厅, 风车, 烤番薯店, 糖果屋和另外5个时掉落"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/item.txt 第 68 行（编号 67）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 event.txt 第 190 行（编号 189）、event.txt 第 201 行（编号 200）、event.txt 第 272 行（编号 271）"
+		},
+		{
+			"id": "item-i68",
+			"names": {
+				"zh-Hans": "体育之心",
+				"zh-Hant": "體育之心",
+				"ja": "スポーツハート",
+				"en": "Sports Love"
+			},
+			"category": "素材",
+			"stats": {
+				"rarity": 1,
+				"price": 100,
+				"experience": 30
+			},
+			"unlock": {
+				"zh-Hans": "游客使用秋千, 简单的路灯, 箱式秋千, 休息地, 健身机时掉落"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/item.txt 第 69 行（编号 68）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "item-i69",
+			"names": {
+				"zh-Hans": "白银开罗像",
+				"zh-Hant": "白銀開羅像",
+				"ja": "銀のカイロ像",
+				"en": "Silver Kairo Statue"
+			},
+			"category": "素材",
+			"stats": {
+				"rarity": 4,
+				"price": 100,
+				"experience": 300
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/item.txt 第 70 行（编号 69）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "item-i70",
+			"names": {
+				"zh-Hans": "黄金开罗像",
+				"zh-Hant": "黃金開羅像",
+				"ja": "金のカイロ像",
+				"en": "Golden Kairo Statue"
+			},
+			"category": "素材",
+			"stats": {
+				"rarity": 5,
+				"price": 100,
+				"experience": 800
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/item.txt 第 71 行（编号 70）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "item-i71",
+			"names": {
+				"zh-Hans": "超休息之心",
+				"zh-Hant": "超休息之心",
+				"ja": "超リラックスハート",
+				"en": "Relax Love+"
+			},
+			"category": "素材",
+			"stats": {
+				"rarity": 3,
+				"price": 100,
+				"experience": 150,
+				"use": "大自然之力、超级爆气、高级材料、发现超镜片"
+			},
+			"unlock": {
+				"zh-Hans": "剧情事件：首次完成挑战钓大鱼挑战 15；游客使用可丽饼店, 章鱼烧店, 咖啡厅, 风车, 烤番薯店, 糖果屋和另外5个时掉落"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/item.txt 第 72 行（编号 71）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 event.txt 第 615 行（编号 5018）"
+		},
+		{
+			"id": "item-i72",
+			"names": {
+				"zh-Hans": "超运动之心",
+				"zh-Hant": "超運動之心",
+				"ja": "超スポーツハート",
+				"en": "Sports Love+"
+			},
+			"category": "素材",
+			"stats": {
+				"rarity": 3,
+				"price": 100,
+				"experience": 150
+			},
+			"unlock": {
+				"zh-Hans": "游客使用秋千, 简单的路灯, 箱式秋千, 休息地, 健身机时掉落"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/item.txt 第 73 行（编号 72）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "item-i73",
+			"names": {
+				"zh-Hans": "动物之心",
+				"zh-Hant": "動物之心",
+				"ja": "アニマルハート",
+				"en": "Animal Love"
+			},
+			"category": "素材",
+			"stats": {
+				"rarity": 1,
+				"price": 100,
+				"experience": 30,
+				"use": "运动徽章、魅力勋章、爱心勋章、感性徽章、挖掘点数20点",
+				"play": "家鸭、狗、猫、黑鸭、腊肠犬、兔子、猪、野猪、马、绵羊、牛、狐狸、狸猫、海狗、河马、大象、鸵鸟、鸽子、猫头鹰、雕、鹤、水獭、猩猩、鸡、山羊、鹦鹉、白貂、水豚、犀牛、刺猬、蛇、宠物猪、鼹鼠、豚鼠、松鼠、白鸟"
+			},
+			"unlock": {
+				"zh-Hans": "首次完成钓大鱼挑战 1 至 5 中的任一挑战或味增汤材料；游客与家鸭等36种动物玩耍时掉落"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/item.txt 第 74 行（编号 73）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 event.txt 第 597 行（编号 5000）、event.txt 第 598 行（编号 5001）、event.txt 第 599 行（编号 5002）、event.txt 第 600 行（编号 5003）、event.txt 第 601 行（编号 5004）、event.txt 第 604 行（编号 5007）"
+		},
+		{
+			"id": "item-i74",
+			"names": {
+				"zh-Hans": "超动物之心",
+				"zh-Hant": "超動物之心",
+				"ja": "超アニマルハート",
+				"en": "Animal Love+"
+			},
+			"category": "素材",
+			"stats": {
+				"rarity": 3,
+				"price": 100,
+				"experience": 150,
+				"use": "运动大会长、魅力大徽章、爱心大徽章、感性大徽章",
+				"play": "鹿、企鹅、熊、开罗犬、长颈鹿、孔雀、秃鹰、熊猫、火烈鸟、鹈鹕、狮子、鳄鱼、老虎、斑马、白熊、象龟、羊驼、袋鼠、大朗"
+			},
+			"unlock": {
+				"zh-Hans": "首次完成钓大鱼挑战 6 至 14 中的任一挑战；游客与鹿等19种动物玩耍时掉落"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/item.txt 第 75 行（编号 74）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 event.txt 第 606 行（编号 5009）、event.txt 第 607 行（编号 5010）、event.txt 第 608 行（编号 5011）、event.txt 第 609 行（编号 5012）、event.txt 第 610 行（编号 5013）、event.txt 第 611 行（编号 5014）、event.txt 第 612 行（编号 5015）、event.txt 第 613 行（编号 5016）、event.txt 第 614 行（编号 5017）"
+		},
+		{
+			"id": "item-i75",
+			"names": {
+				"zh-Hans": "漂亮的羽毛",
+				"zh-Hant": "漂亮的羽毛",
+				"ja": "キレイな羽",
+				"en": "Pretty Feather"
+			},
+			"category": "素材",
+			"stats": {
+				"rarity": 2,
+				"price": 1000,
+				"points": "自然点数 20 → 60 · 水点数 20 → 60",
+				"experience": 20,
+				"use": "满意徽章",
+				"play": "家鸭、黑鸭、企鹅、孔雀、鸵鸟、秃鹰、鸽子、火烈鸟、鹈鹕、猫头鹰、雕、鹤、鸡、鹦鹉、白鸟"
+			},
+			"unlock": {
+				"zh-Hans": "游客与家鸭等15种动物玩耍时掉落"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/item.txt 第 76 行（编号 75）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "item-i76",
+			"names": {
+				"zh-Hans": "圆圆的蛋",
+				"zh-Hant": "圓圓的蛋",
+				"ja": "まんまる卵",
+				"en": "Round Egg"
+			},
+			"category": "素材",
+			"stats": {
+				"rarity": 4,
+				"price": 1000,
+				"points": "自然点数 20 → 60 · 水点数 20 → 60",
+				"experience": 40,
+				"use": "满意徽章",
+				"play": "家鸭、黑鸭、企鹅、孔雀、鸵鸟、秃鹰、鸽子、火烈鸟、鹈鹕、猫头鹰、雕、鹤、鸡、鹦鹉、蛇、白鸟"
+			},
+			"unlock": {
+				"zh-Hans": "剧情事件：已挖掘的格子数：至少300；剧情事件：公园内的鸡：至少1；剧情事件：公园内的野鸟观察小屋：至少1；剧情事件：首次完成挑战追踪谜之巨大生物！1；游客与家鸭等16种动物玩耍时掉落"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/item.txt 第 77 行（编号 76）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 event.txt 第 52 行（编号 51）、event.txt 第 141 行（编号 140）、event.txt 第 188 行（编号 187）、event.txt 第 616 行（编号 5019）"
+		},
+		{
+			"id": "item-i77",
+			"names": {
+				"zh-Hans": "软软的毛",
+				"zh-Hant": "軟軟的毛",
+				"ja": "フワフワな毛",
+				"en": "Furball"
+			},
+			"category": "素材",
+			"stats": {
+				"rarity": 3,
+				"price": 1000,
+				"points": "自然点数 20 → 60 · 水点数 20 → 60",
+				"experience": 30,
+				"use": "满意徽章",
+				"play": "狗、猫、腊肠犬、兔子、野猪、马、鹿、绵羊、牛、狐狸、狸猫、熊、开罗犬、海狗、河马、长颈鹿、大象、熊猫、狮子、老虎、水獭、猩猩、斑马、白熊、羊驼、袋鼠、山羊、白貂、水豚、犀牛、刺猬、宠物猪、鼹鼠、豚鼠、松鼠"
+			},
+			"unlock": {
+				"zh-Hans": "剧情事件：公园内的羊驼：至少1；游客与狗等35种动物玩耍时掉落"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/item.txt 第 78 行（编号 77）",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据 event.txt 第 142 行（编号 141）"
+		},
+		{
+			"id": "item-i78",
+			"names": {
+				"zh-Hans": "锋利的牙",
+				"zh-Hant": "鋒利的牙",
+				"ja": "するどい牙",
+				"en": "Sharp Fang"
+			},
+			"category": "素材",
+			"stats": {
+				"rarity": 4,
+				"price": 1000,
+				"points": "自然点数 20 → 60 · 水点数 20 → 60",
+				"experience": 40,
+				"use": "超满意徽章",
+				"play": "猪、野猪、绵羊、熊、海狗、河马、大象、鳄鱼、象龟、大朗、犀牛、蛇、鼹鼠"
+			},
+			"unlock": {
+				"zh-Hans": "游客与猪等13种动物玩耍时掉落"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/item.txt 第 79 行（编号 78）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "item-i79",
+			"names": {
+				"zh-Hans": "亮亮的爪子",
+				"zh-Hant": "亮亮的爪子",
+				"ja": "ぴかぴか爪",
+				"en": "Shiny Talon"
+			},
+			"category": "素材",
+			"stats": {
+				"rarity": 3,
+				"price": 1000,
+				"points": "自然点数 20 → 60 · 水点数 20 → 60",
+				"experience": 30,
+				"use": "超满意徽章",
+				"play": "狗、猫、腊肠犬、兔子、猪、马、鹿、牛、狐狸、狸猫、开罗犬、长颈鹿、熊猫、狮子、鳄鱼、老虎、水獭、猩猩、斑马、白熊、象龟、羊驼、袋鼠、山羊、大朗、白貂、水豚、刺猬、宠物猪、豚鼠、松鼠"
+			},
+			"unlock": {
+				"zh-Hans": "游客与狗等31种动物玩耍时掉落"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/item.txt 第 80 行（编号 79）",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "item-m0",
+			"names": {
+				"zh-Hans": "炸弹",
+				"zh-Hant": "炸彈",
+				"ja": "爆弾",
+				"en": "Bomb"
+			},
+			"category": "消耗品",
+			"description": {
+				"zh-Hans": "破坏3×3范围的设施和地面"
+			},
+			"stats": {
+				"rarity": 1,
+				"limit": 99,
+				"effect": 0,
+				"recipe": "绿宝石 ×3；小石头 ×5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/compItem.txt 第 1 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据item.txt 第 3 行、item.txt 第 27 行"
+		},
+		{
+			"id": "item-m1",
+			"names": {
+				"zh-Hans": "大炸弹",
+				"zh-Hant": "大炸彈",
+				"ja": "ﾃﾞｶ爆弾",
+				"en": "Mega Bomb"
+			},
+			"category": "消耗品",
+			"description": {
+				"zh-Hans": "破坏5×5范围的设施和地面"
+			},
+			"stats": {
+				"rarity": 3,
+				"limit": 99,
+				"effect": 0,
+				"recipe": "钻石 ×1；煤 ×3"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/compItem.txt 第 2 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据item.txt 第 14 行、item.txt 第 29 行"
+		},
+		{
+			"id": "item-m2",
+			"names": {
+				"zh-Hans": "黄金炸弹",
+				"zh-Hant": "黃金炸彈",
+				"ja": "黄金爆弾",
+				"en": "Golden Bomb"
+			},
+			"category": "消耗品",
+			"description": {
+				"zh-Hans": "容易出稀有物的炸弹"
+			},
+			"stats": {
+				"rarity": 3,
+				"limit": 99,
+				"effect": 0,
+				"recipe": "黄金的碎片 ×3；白银的碎片 ×3"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/compItem.txt 第 3 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据item.txt 第 23 行、item.txt 第 24 行"
+		},
+		{
+			"id": "item-m3",
+			"names": {
+				"zh-Hans": "黄金大炸弹",
+				"zh-Hant": "黃金大炸彈",
+				"ja": "黄金ﾃﾞｶ爆弾",
+				"en": "Mega Golden Bomb"
+			},
+			"category": "消耗品",
+			"description": {
+				"zh-Hans": "容易出稀有物的大炸弹"
+			},
+			"stats": {
+				"rarity": 5,
+				"limit": 99,
+				"effect": 0,
+				"recipe": "白金 ×1；钱币 ×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/compItem.txt 第 4 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据item.txt 第 18 行、item.txt 第 28 行"
+		},
+		{
+			"id": "item-m4",
+			"names": {
+				"zh-Hans": "满意徽章",
+				"zh-Hant": "滿意徽章",
+				"ja": "ﾏﾝｿﾞｸﾊﾞｯｼﾞ",
+				"en": "Badge of Joy"
+			},
+			"category": "消耗品",
+			"stats": {
+				"rarity": 2,
+				"limit": 10,
+				"effect": 10,
+				"recipe": "软软的毛 ×5；漂亮的羽毛 ×5；圆圆的蛋 ×2"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/compItem.txt 第 5 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据item.txt 第 78 行、item.txt 第 76 行、item.txt 第 77 行"
+		},
+		{
+			"id": "item-m5",
+			"names": {
+				"zh-Hans": "超满意徽章",
+				"zh-Hant": "超滿意徽章",
+				"ja": "超ﾏﾝｿﾞｸﾊﾞｯｼﾞ",
+				"en": "Ultra Badge of Joy"
+			},
+			"category": "消耗品",
+			"stats": {
+				"rarity": 3,
+				"limit": 5,
+				"effect": 20,
+				"recipe": "锋利的牙 ×8；亮亮的爪子 ×8；黄金的碎片 ×5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/compItem.txt 第 6 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据item.txt 第 79 行、item.txt 第 80 行、item.txt 第 23 行"
+		},
+		{
+			"id": "item-m6",
+			"names": {
+				"zh-Hans": "动物徽章",
+				"zh-Hant": "動物徽章",
+				"ja": "ｱﾆﾏﾙﾊﾞｯｼﾞ",
+				"en": "Animal Badge"
+			},
+			"category": "消耗品",
+			"stats": {
+				"rarity": 2,
+				"limit": 20,
+				"effect": 10,
+				"recipe": "有光泽的草 ×30"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/compItem.txt 第 7 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据item.txt 第 33 行"
+		},
+		{
+			"id": "item-m7",
+			"names": {
+				"zh-Hans": "投资的诀窍",
+				"zh-Hant": "投資的訣竅",
+				"ja": "投資の秘訣",
+				"en": "Investment Manual"
+			},
+			"category": "消耗品",
+			"stats": {
+				"rarity": 2,
+				"limit": 99,
+				"effect": 1000,
+				"recipe": "蛋壳 ×4"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/compItem.txt 第 8 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据item.txt 第 6 行"
+		},
+		{
+			"id": "item-m8",
+			"names": {
+				"zh-Hans": "自然之力",
+				"zh-Hant": "自然之力",
+				"ja": "自然ﾊﾟﾜｰ",
+				"en": "Nature Charm"
+			},
+			"category": "消耗品",
+			"stats": {
+				"rarity": 3,
+				"limit": 10,
+				"effect": 10,
+				"recipe": "木材 ×10；休息之心 ×10；有光泽的草 ×3"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/compItem.txt 第 9 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据item.txt 第 5 行、item.txt 第 68 行、item.txt 第 33 行"
+		},
+		{
+			"id": "item-m9",
+			"names": {
+				"zh-Hans": "大自然之力",
+				"zh-Hant": "大自然之力",
+				"ja": "大自然ﾊﾟﾜｰ",
+				"en": "Great Nature Charm"
+			},
+			"category": "消耗品",
+			"stats": {
+				"rarity": 3,
+				"limit": 10,
+				"effect": 20,
+				"recipe": "大花 ×10；超休息之心 ×10；四叶草 ×2"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/compItem.txt 第 10 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据item.txt 第 34 行、item.txt 第 72 行、item.txt 第 11 行"
+		},
+		{
+			"id": "item-m10",
+			"names": {
+				"zh-Hans": "爆气之力",
+				"zh-Hant": "爆氣之力",
+				"ja": "ｵｰﾗﾊﾟﾜｰ",
+				"en": "Aura Booster"
+			},
+			"category": "消耗品",
+			"stats": {
+				"rarity": 3,
+				"limit": 10,
+				"effect": 1,
+				"recipe": "浓密青苔 ×10；休息之心 ×10；小石头 ×3"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/compItem.txt 第 11 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据item.txt 第 12 行、item.txt 第 68 行、item.txt 第 27 行"
+		},
+		{
+			"id": "item-m11",
+			"names": {
+				"zh-Hans": "超级爆气",
+				"zh-Hant": "超級爆氣",
+				"ja": "ｽｰﾊﾟｰｵｰﾗ",
+				"en": "Super Aura Booster"
+			},
+			"category": "消耗品",
+			"stats": {
+				"rarity": 3,
+				"limit": 10,
+				"effect": 2,
+				"recipe": "粘土 ×10；超休息之心 ×10；怀旧砖头 ×2"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/compItem.txt 第 12 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据item.txt 第 39 行、item.txt 第 72 行、item.txt 第 21 行"
+		},
+		{
+			"id": "item-m12",
+			"names": {
+				"zh-Hans": "中级材料",
+				"zh-Hant": "中級材料",
+				"ja": "中級材料",
+				"en": "Good Materials"
+			},
+			"category": "消耗品",
+			"stats": {
+				"rarity": 3,
+				"limit": 10,
+				"effect": 2,
+				"recipe": "柏油 ×10；休息之心 ×5；小石头 ×3"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/compItem.txt 第 13 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据item.txt 第 7 行、item.txt 第 68 行、item.txt 第 27 行"
+		},
+		{
+			"id": "item-m13",
+			"names": {
+				"zh-Hans": "高级材料",
+				"zh-Hant": "高級材料",
+				"ja": "高級材料",
+				"en": "Finest Materials"
+			},
+			"category": "消耗品",
+			"stats": {
+				"rarity": 3,
+				"limit": 5,
+				"effect": 5,
+				"recipe": "白银的碎片 ×5；超休息之心 ×5；大理石 ×2"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/compItem.txt 第 14 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据item.txt 第 24 行、item.txt 第 72 行、item.txt 第 35 行"
+		},
+		{
+			"id": "item-m14",
+			"names": {
+				"zh-Hans": "发现牌放大镜",
+				"zh-Hant": "發現牌放大鏡",
+				"ja": "発見虫ﾒｶﾞﾈ",
+				"en": "Hand Lens"
+			},
+			"category": "消耗品",
+			"stats": {
+				"rarity": 3,
+				"limit": 5,
+				"effect": 1,
+				"recipe": "小瓷砖 ×5；休息之心 ×5；蛋壳 ×3"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/compItem.txt 第 15 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据item.txt 第 15 行、item.txt 第 68 行、item.txt 第 6 行"
+		},
+		{
+			"id": "item-m15",
+			"names": {
+				"zh-Hans": "发现超镜片",
+				"zh-Hant": "發現超鏡片",
+				"ja": "発見超ﾚﾝｽﾞ",
+				"en": "Super Lens"
+			},
+			"category": "消耗品",
+			"stats": {
+				"rarity": 3,
+				"limit": 5,
+				"effect": 2,
+				"recipe": "黄金的碎片 ×5；超休息之心 ×5；玻璃加工 ×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/compItem.txt 第 16 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据item.txt 第 23 行、item.txt 第 72 行、item.txt 第 10 行"
+		},
+		{
+			"id": "item-m16",
+			"names": {
+				"zh-Hans": "运动徽章",
+				"zh-Hant": "運動徽章",
+				"ja": "ｽﾎﾟｰﾂ勲章",
+				"en": "Sporty Badge"
+			},
+			"category": "消耗品",
+			"stats": {
+				"rarity": 3,
+				"limit": 99,
+				"effect": 1,
+				"recipe": "怀旧砖头 ×3；动物之心 ×3"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/compItem.txt 第 17 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据item.txt 第 21 行、item.txt 第 74 行"
+		},
+		{
+			"id": "item-m17",
+			"names": {
+				"zh-Hans": "魅力勋章",
+				"zh-Hant": "魅力勳章",
+				"ja": "ﾁｬｰﾑ勲章",
+				"en": "Fancy Badge"
+			},
+			"category": "消耗品",
+			"stats": {
+				"rarity": 3,
+				"limit": 99,
+				"effect": 1,
+				"recipe": "四叶草 ×3；动物之心 ×3"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/compItem.txt 第 18 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据item.txt 第 11 行、item.txt 第 74 行"
+		},
+		{
+			"id": "item-m18",
+			"names": {
+				"zh-Hans": "爱心勋章",
+				"zh-Hant": "愛心勳章",
+				"ja": "ﾗﾌﾞ勲章",
+				"en": "Lovely Badge"
+			},
+			"category": "消耗品",
+			"stats": {
+				"rarity": 3,
+				"limit": 99,
+				"effect": 1,
+				"recipe": "大花 ×5；动物之心 ×3"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/compItem.txt 第 19 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据item.txt 第 34 行、item.txt 第 74 行"
+		},
+		{
+			"id": "item-m19",
+			"names": {
+				"zh-Hans": "感性徽章",
+				"zh-Hant": "感性徽章",
+				"ja": "ｶﾘｽﾏ勲章",
+				"en": "Charming Badge"
+			},
+			"category": "消耗品",
+			"stats": {
+				"rarity": 3,
+				"limit": 99,
+				"effect": 1,
+				"recipe": "小瓷砖 ×3；动物之心 ×3"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/compItem.txt 第 20 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据item.txt 第 15 行、item.txt 第 74 行"
+		},
+		{
+			"id": "item-m20",
+			"names": {
+				"zh-Hans": "运动大会长",
+				"zh-Hant": "運動大會長",
+				"ja": "ｽﾎﾟｰﾂ大勲章",
+				"en": "Sporty Medal (large)"
+			},
+			"category": "消耗品",
+			"stats": {
+				"rarity": 4,
+				"limit": 99,
+				"effect": 5,
+				"recipe": "黄金的碎片 ×3；超动物之心 ×5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/compItem.txt 第 21 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据item.txt 第 23 行、item.txt 第 75 行"
+		},
+		{
+			"id": "item-m21",
+			"names": {
+				"zh-Hans": "魅力大徽章",
+				"zh-Hant": "魅力大徽章",
+				"ja": "ﾁｬｰﾑ大勲章",
+				"en": "Fancy Medal (large)"
+			},
+			"category": "消耗品",
+			"stats": {
+				"rarity": 4,
+				"limit": 99,
+				"effect": 5,
+				"recipe": "白银的碎片 ×3；超动物之心 ×5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/compItem.txt 第 22 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据item.txt 第 24 行、item.txt 第 75 行"
+		},
+		{
+			"id": "item-m22",
+			"names": {
+				"zh-Hans": "爱心大徽章",
+				"zh-Hant": "愛心大徽章",
+				"ja": "ﾗﾌﾞ大勲章",
+				"en": "Lovely Medal (large)"
+			},
+			"category": "消耗品",
+			"stats": {
+				"rarity": 4,
+				"limit": 99,
+				"effect": 5,
+				"recipe": "大理石 ×3；超动物之心 ×5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/compItem.txt 第 23 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据item.txt 第 35 行、item.txt 第 75 行"
+		},
+		{
+			"id": "item-m23",
+			"names": {
+				"zh-Hans": "感性大徽章",
+				"zh-Hant": "感性大徽章",
+				"ja": "ｶﾘｽﾏ大勲章",
+				"en": "Charm Medal (large)"
+			},
+			"category": "消耗品",
+			"stats": {
+				"rarity": 4,
+				"limit": 99,
+				"effect": 5,
+				"recipe": "闪光玻璃 ×3；超动物之心 ×5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/compItem.txt 第 24 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据item.txt 第 9 行、item.txt 第 75 行"
+		},
+		{
+			"id": "item-m24",
+			"names": {
+				"zh-Hans": "营养饮料",
+				"zh-Hant": "營養飲料",
+				"ja": "栄養ﾄﾞﾘﾝｸ",
+				"en": "Energy Drink"
+			},
+			"category": "消耗品",
+			"stats": {
+				"rarity": 2,
+				"limit": 99,
+				"effect": 1,
+				"recipe": "透明的水 ×3；奇怪的蘑菇 ×3；小花 ×2"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/compItem.txt 第 25 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据item.txt 第 40 行、item.txt 第 4 行、item.txt 第 26 行"
+		},
+		{
+			"id": "item-m25",
+			"names": {
+				"zh-Hans": "鱼类精华",
+				"zh-Hant": "魚類精華",
+				"ja": "魚介ｴｷｽ",
+				"en": "Supplement"
+			},
+			"category": "消耗品",
+			"stats": {
+				"rarity": 3,
+				"limit": 99,
+				"effect": 3,
+				"recipe": "墨鱼 ×3；鲷鱼 ×3；章鱼 ×3"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/compItem.txt 第 26 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据item.txt 第 51 行、item.txt 第 62 行、item.txt 第 53 行"
+		},
+		{
+			"id": "item-m26",
+			"names": {
+				"zh-Hans": "超高级精华",
+				"zh-Hant": "超高級精華",
+				"ja": "超高級ｴｷｽ",
+				"en": "Super Supplement"
+			},
+			"category": "消耗品",
+			"stats": {
+				"rarity": 4,
+				"limit": 99,
+				"effect": 5,
+				"recipe": "河豚 ×5；海螺 ×4；金枪鱼 ×3"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/compItem.txt 第 27 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据item.txt 第 55 行、item.txt 第 60 行、item.txt 第 46 行"
+		},
+		{
+			"id": "item-m27",
+			"names": {
+				"zh-Hans": "南国爆竹",
+				"zh-Hant": "南國爆竹",
+				"ja": "南国ｸﾗｯｶｰ",
+				"en": "Fishy Cracker"
+			},
+			"category": "消耗品",
+			"stats": {
+				"rarity": 4,
+				"limit": 10,
+				"effect": 2,
+				"recipe": "翻车鱼 ×5；鳐鱼 ×4；鲽鱼 ×3"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/compItem.txt 第 28 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据item.txt 第 49 行、item.txt 第 61 行、item.txt 第 54 行"
+		},
+		{
+			"id": "item-m28",
+			"names": {
+				"zh-Hans": "发热爆竹",
+				"zh-Hant": "發熱爆竹",
+				"ja": "発熱ｸﾗｯｶｰ",
+				"en": "Firecracker"
+			},
+			"category": "消耗品",
+			"stats": {
+				"rarity": 4,
+				"limit": 10,
+				"effect": 5,
+				"recipe": "熔岩 ×5；钻石 ×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/compItem.txt 第 29 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据item.txt 第 19 行、item.txt 第 14 行"
+		},
+		{
+			"id": "item-m29",
+			"names": {
+				"zh-Hans": "带特典门票",
+				"zh-Hant": "帶特典門票",
+				"ja": "特典付ﾁｹｯﾄ",
+				"en": "Premium Ticket"
+			},
+			"category": "消耗品",
+			"stats": {
+				"rarity": 4,
+				"limit": 10,
+				"effect": 10,
+				"recipe": "闪光玻璃 ×1；玻璃加工 ×1；白银的碎片 ×3"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/compItem.txt 第 30 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据item.txt 第 9 行、item.txt 第 10 行、item.txt 第 24 行"
+		},
+		{
+			"id": "item-m30",
+			"names": {
+				"zh-Hans": "麻雀徽章",
+				"zh-Hant": "麻雀徽章",
+				"ja": "ｽｽﾞﾒﾊﾞｯｼﾞ",
+				"en": "Sparrow Charm"
+			},
+			"category": "消耗品",
+			"description": {
+				"zh-Hans": "来园的麻雀数量增加"
+			},
+			"stats": {
+				"rarity": 2,
+				"limit": 30,
+				"effect": 0,
+				"recipe": "长靴 ×5；空罐 ×5；垃圾袋 ×5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/compItem.txt 第 31 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据item.txt 第 63 行、item.txt 第 64 行、item.txt 第 66 行"
+		},
+		{
+			"id": "item-m31",
+			"names": {
+				"zh-Hans": "标准降低",
+				"zh-Hant": "標準降低",
+				"ja": "ﾉﾙﾏﾀﾞｳﾝ",
+				"en": "Easy Mode"
+			},
+			"category": "消耗品",
+			"description": {
+				"zh-Hans": "挑战的标准分稍微降低"
+			},
+			"stats": {
+				"rarity": 4,
+				"limit": 10,
+				"effect": 0,
+				"recipe": "大理石 ×10；黑曜石 ×10"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/compItem.txt 第 32 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据item.txt 第 35 行、item.txt 第 25 行"
+		},
+		{
+			"id": "item-m32",
+			"names": {
+				"zh-Hans": "发光收集机",
+				"zh-Hant": "發光收集機",
+				"ja": "ｷﾗｷﾗ収集機",
+				"en": "Shiny Poll Box"
+			},
+			"category": "消耗品",
+			"description": {
+				"zh-Hans": "大奖赛投票时会变得稍微有利"
+			},
+			"stats": {
+				"rarity": 4,
+				"limit": 10,
+				"effect": 0,
+				"recipe": "雪结晶 ×2；绿宝石 ×2；怀旧砖头 ×3"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/compItem.txt 第 33 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据item.txt 第 32 行、item.txt 第 3 行、item.txt 第 21 行"
+		},
+		{
+			"id": "item-m33",
+			"names": {
+				"zh-Hans": "多周目的极意",
+				"zh-Hant": "多周目的極意",
+				"ja": "周回ﾌﾟﾚｲの極意",
+				"en": "NG+ Perk"
+			},
+			"category": "消耗品",
+			"description": {
+				"zh-Hans": "生成多周目游戏存档"
+			},
+			"stats": {
+				"rarity": 5,
+				"limit": 9999,
+				"effect": 0,
+				"recipe": "钻石 ×5；白金 ×4；白金戒指 ×3"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/compItem.txt 第 34 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据item.txt 第 14 行、item.txt 第 18 行、item.txt 第 20 行"
+		},
+		{
+			"id": "item-m34",
+			"names": {
+				"zh-Hans": "挖掘点数20点",
+				"zh-Hant": "挖掘點數20點",
+				"ja": "掘ﾎﾟｲﾝﾄ20P",
+				"en": "20 Dig Pts"
+			},
+			"category": "消耗品",
+			"stats": {
+				"rarity": 1,
+				"limit": 9999,
+				"effect": 20,
+				"recipe": "动物之心 ×10"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/compItem.txt 第 35 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据item.txt 第 74 行"
+		},
+		{
+			"id": "item-m35",
+			"names": {
+				"zh-Hans": "满意徽章10枚",
+				"zh-Hant": "滿意徽章10枚",
+				"ja": "満足ﾒﾀﾞﾙ10枚",
+				"en": "10 Happy Medals"
+			},
+			"category": "消耗品",
+			"stats": {
+				"rarity": 1,
+				"limit": 9999,
+				"effect": 10,
+				"recipe": "柏油 ×60"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/compItem.txt 第 36 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）；另据item.txt 第 7 行"
+		}
+	]
+}

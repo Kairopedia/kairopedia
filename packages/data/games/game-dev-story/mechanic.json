@@ -1,0 +1,116 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "game-dev-story",
+	"type": "mechanic",
+	"label": "开发方针、年度评奖与周目继承",
+	"columns": {
+		"extra": {
+			"label": "追加预算",
+			"suffix": "%"
+		},
+		"effect": {
+			"label": "效果"
+		}
+	},
+	"items": [
+		{
+			"id": "standard",
+			"names": {
+				"zh-Hans": "普通开发",
+				"ja": "通常開発",
+				"zh-Hant": "普通開發",
+				"en": "Normal"
+			},
+			"stats": {
+				"extra": 0,
+				"effect": "按原预算开发，无额外效果"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/gamedev/04"
+		},
+		{
+			"id": "speed",
+			"names": {
+				"zh-Hans": "速度优先",
+				"zh-Hant": "速度優先",
+				"ja": "速度優先",
+				"en": "Speed"
+			},
+			"stats": {
+				"extra": 20,
+				"effect": "缩短开发时间，但会降低品质"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/gamedev/04"
+		},
+		{
+			"id": "quality",
+			"names": {
+				"zh-Hans": "重视品质",
+				"ja": "クオリティ重視",
+				"zh-Hant": "重視品質",
+				"en": "Quality"
+			},
+			"stats": {
+				"extra": 30,
+				"effect": "更容易产生灵感，但开发速度下降"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/gamedev/04"
+		},
+		{
+			"id": "research",
+			"names": {
+				"zh-Hans": "重视研究",
+				"ja": "研究重視",
+				"zh-Hant": "重視研究",
+				"en": "Research"
+			},
+			"stats": {
+				"extra": 30,
+				"effect": "获得更多研究数据"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/gamedev/04"
+		},
+		{
+			"id": "budget",
+			"names": {
+				"zh-Hans": "增加预算",
+				"ja": "予算増額",
+				"zh-Hant": "增加預算",
+				"en": "Budget +"
+			},
+			"stats": {
+				"extra": 100,
+				"effect": "大幅提升员工干劲，同时提高开发速度和品质"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/gamedev/04"
+		},
+		{
+			"id": "award-release-window",
+			"names": {
+				"zh-Hans": "年度评奖的发售窗口"
+			},
+			"category": "年度评奖",
+			"stats": {
+				"effect": "每年 12 月第 3 周评奖，参评游戏须在当年 1 月第 1 周至 12 月第 3 周发售。12 月第 4 周发售的游戏也不会转入次年评选。"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/gamedev/16"
+		},
+		{
+			"id": "genre-theme-carryover",
+			"names": {
+				"zh-Hans": "类型与题材等级继承"
+			},
+			"category": "周目继承",
+			"stats": {
+				"effect": "第 21 年 1 月通关。下一周目保留已取得的方向点数，继承的类型和题材等级须重新解锁对应类型和题材后才能使用。"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/gamedev/02"
+		}
+	]
+}

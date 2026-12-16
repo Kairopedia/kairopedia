@@ -1,0 +1,1426 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "hot-springs-story",
+	"type": "quest",
+	"label": "投资与邀请",
+	"columns": {
+		"cost": {
+			"label": "费用"
+		},
+		"weeks": {
+			"label": "所需时间（周）"
+		},
+		"client": {
+			"label": "委托人"
+		},
+		"target": {
+			"label": "离店满意度要求"
+		},
+		"guest": {
+			"label": "到访客人"
+		},
+		"facility": {
+			"label": "解锁设施"
+		},
+		"sale": {
+			"label": "商店上架"
+		}
+	},
+	"items": [
+		{
+			"id": "quest-v0",
+			"names": {
+				"zh-Hans": "旅馆的宣传",
+				"zh-Hant": "宣傳旅館",
+				"ja": "旅館の宣伝",
+				"en": "Advertise"
+			},
+			"category": "其他投资",
+			"stats": {
+				"cost": 50000,
+				"weeks": 1
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/invests.txt 第 1 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "quest-v1",
+			"names": {
+				"zh-Hans": "邀请咖啡厅老板",
+				"zh-Hant": "招待調酒師",
+				"ja": "バーテンダーの招待",
+				"en": "Cafe Owner"
+			},
+			"category": "邀请",
+			"stats": {
+				"cost": 40000,
+				"guest": "咖啡厅老板",
+				"target": "≥50",
+				"facility": "咖啡厅"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/invests.txt 第 2 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"unlock": {
+				"zh-Hans": "全部中年客人的人气合计≥180"
+			}
+		},
+		{
+			"id": "quest-v2",
+			"names": {
+				"zh-Hans": "邀请美容师",
+				"zh-Hant": "招待美容師",
+				"ja": "エステティシャンの招待",
+				"en": "Beautician"
+			},
+			"category": "邀请",
+			"stats": {
+				"cost": 40000,
+				"guest": "美容师",
+				"target": "≥50",
+				"facility": "美容房"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/invests.txt 第 3 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"unlock": {
+				"zh-Hans": "全部女性客人的人气合计≥200"
+			}
+		},
+		{
+			"id": "quest-v3",
+			"names": {
+				"zh-Hans": "邀请茶道大师",
+				"zh-Hant": "招待茶道大師",
+				"ja": "茶道家元の招待",
+				"en": "Tea Master"
+			},
+			"category": "邀请",
+			"stats": {
+				"cost": 60000,
+				"guest": "茶道大师",
+				"target": "≥40",
+				"facility": "茶室"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/invests.txt 第 4 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"unlock": {
+				"zh-Hans": "茶道家的人气≥40"
+			}
+		},
+		{
+			"id": "quest-v4",
+			"names": {
+				"zh-Hans": "邀请旅馆工匠",
+				"zh-Hant": "招待旅館建築師",
+				"ja": "旅館大工の招待",
+				"en": "Architect"
+			},
+			"category": "邀请",
+			"stats": {
+				"cost": 100000,
+				"guest": "旅馆工匠",
+				"target": "≥30",
+				"facility": "前台、石板路、正门、侧门"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/invests.txt 第 5 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"unlock": {
+				"zh-Hans": "购买土地证×1"
+			}
+		},
+		{
+			"id": "quest-v5",
+			"names": {
+				"zh-Hans": "邀请著名占卜师",
+				"zh-Hant": "招待算命師",
+				"ja": "出張占い師招待",
+				"en": "Famous FT"
+			},
+			"category": "邀请",
+			"stats": {
+				"cost": 60000,
+				"weeks": 4,
+				"guest": "著名占卜师",
+				"target": "≥40",
+				"facility": "占卜屋"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/invests.txt 第 6 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"unlock": {
+				"zh-Hans": "占卜师的人气≥40"
+			}
+		},
+		{
+			"id": "quest-v6",
+			"names": {
+				"zh-Hans": "邀请开罗君",
+				"zh-Hant": "招待Kairobot",
+				"ja": "カイロくん招待",
+				"en": "Kairobot"
+			},
+			"category": "邀请",
+			"stats": {
+				"cost": 120
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/invests.txt 第 7 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "quest-v7",
+			"names": {
+				"zh-Hans": "邀请极猩猩",
+				"zh-Hant": "招待G猩猩",
+				"ja": "チンパンＧ招待",
+				"en": "Chimpan Z"
+			},
+			"category": "邀请",
+			"stats": {
+				"cost": 36000
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/invests.txt 第 8 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "quest-v8",
+			"names": {
+				"zh-Hans": "举办乒乓球大赛",
+				"zh-Hant": "招開桌球大會",
+				"ja": "卓球大会の開催",
+				"en": "Ping Pong"
+			},
+			"category": "其他投资",
+			"stats": {
+				"cost": 280000,
+				"weeks": 8,
+				"client": "老爷爷",
+				"facility": "乒乓球台"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/invests.txt 第 9 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"unlock": {
+				"zh-Hans": "年轻家族的人气≥50"
+			}
+		},
+		{
+			"id": "quest-v9",
+			"names": {
+				"zh-Hans": "图书馆的引入",
+				"zh-Hant": "建設圖書館",
+				"ja": "図書館の誘致",
+				"en": "Library"
+			},
+			"category": "其他投资",
+			"stats": {
+				"cost": 150000,
+				"weeks": 8,
+				"client": "大学生",
+				"facility": "读书室"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/invests.txt 第 10 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"unlock": {
+				"zh-Hans": "大学生的人气≥30"
+			}
+		},
+		{
+			"id": "quest-v10",
+			"names": {
+				"zh-Hans": "游艺城的引入",
+				"zh-Hant": "建設遊樂中心",
+				"ja": "ゲームセンターの誘致",
+				"en": "Arcade"
+			},
+			"category": "其他投资",
+			"stats": {
+				"cost": 180000,
+				"weeks": 8,
+				"client": "大学生",
+				"facility": "游戏室"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/invests.txt 第 11 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"unlock": {
+				"zh-Hans": "程序员（普通客人）的人气≥20"
+			}
+		},
+		{
+			"id": "quest-v11",
+			"names": {
+				"zh-Hans": "歌厅的引入",
+				"zh-Hant": "建設卡拉OK店",
+				"ja": "カラオケ店の誘致",
+				"en": "Karaoke Bar"
+			},
+			"category": "其他投资",
+			"stats": {
+				"cost": 320000,
+				"weeks": 8,
+				"client": "女生",
+				"facility": "歌厅"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/invests.txt 第 12 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"unlock": {
+				"zh-Hans": "主持人的人气≥20"
+			}
+		},
+		{
+			"id": "quest-v12",
+			"names": {
+				"zh-Hans": "灯笼的制作",
+				"zh-Hant": "製作燈籠台",
+				"ja": "灯篭の製作",
+				"en": "Lanterns"
+			},
+			"category": "其他投资",
+			"stats": {
+				"cost": 180000,
+				"weeks": 4,
+				"client": "石匠",
+				"sale": "灯笼"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/invests.txt 第 13 行",
+			"note": "APK 投资表按购买数量记录；日文攻略另记为摆放10块天然石，尚未实机核对。",
+			"unlock": {
+				"zh-Hans": "购买天然石×8"
+			},
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "quest-v13",
+			"names": {
+				"zh-Hans": "采伐竹林",
+				"zh-Hant": "處理後山的竹林",
+				"ja": "放置竹林の伐採",
+				"en": "Bamboo"
+			},
+			"category": "其他投资",
+			"stats": {
+				"cost": 220000,
+				"weeks": 4,
+				"client": "樵夫",
+				"sale": "竹林"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/invests.txt 第 14 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"unlock": {
+				"zh-Hans": "建造和式客房×10"
+			}
+		},
+		{
+			"id": "quest-v14",
+			"names": {
+				"zh-Hans": "种植枫树",
+				"zh-Hant": "種植楓樹",
+				"ja": "カエデの植樹",
+				"en": "Maple Trees"
+			},
+			"category": "其他投资",
+			"stats": {
+				"cost": 240000,
+				"weeks": 4,
+				"client": "植物园园长",
+				"sale": "枫树"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/invests.txt 第 15 行",
+			"note": "APK 投资表按购买数量记录；日文攻略仅列种植10株杜鹃，尚未实机核对。",
+			"unlock": {
+				"zh-Hans": "购买竹林×8、购买映山红×10"
+			},
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "quest-v15",
+			"names": {
+				"zh-Hans": "种植梅树",
+				"zh-Hant": "種植梅花樹",
+				"ja": "梅の植樹",
+				"en": "Plum Trees"
+			},
+			"category": "其他投资",
+			"stats": {
+				"cost": 260000,
+				"weeks": 4,
+				"client": "植物园园长",
+				"sale": "梅树"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/invests.txt 第 16 行",
+			"note": "APK 投资表按购买数量记录；日文攻略另列灯笼与竹子的摆放条件，尚未实机核对。",
+			"unlock": {
+				"zh-Hans": "购买竹林×8、购买灯笼×8、植物园的引入已完成"
+			},
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "quest-v16",
+			"names": {
+				"zh-Hans": "池塘的制作",
+				"zh-Hant": "製作池塘",
+				"ja": "池の製作",
+				"en": "Pond"
+			},
+			"category": "其他投资",
+			"stats": {
+				"cost": 400000,
+				"weeks": 4,
+				"client": "石匠",
+				"facility": "池塘"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/invests.txt 第 17 行",
+			"note": "APK 投资表按购买数量记录。日文攻略另记摆放天然石和灯笼各20个，尚未实机核对。",
+			"unlock": {
+				"zh-Hans": "购买灯笼×18、购买天然石×14、购买映山红×10"
+			},
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "quest-v17",
+			"names": {
+				"zh-Hans": "新游戏的开发",
+				"zh-Hant": "開發新遊戲",
+				"ja": "新作ゲームの開発",
+				"en": "Video Game"
+			},
+			"category": "其他投资",
+			"stats": {
+				"cost": 100000,
+				"weeks": 4,
+				"client": "程序员"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/invests.txt 第 18 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "quest-v18",
+			"names": {
+				"zh-Hans": "花圃的开发",
+				"zh-Hant": "設立花圃",
+				"ja": "お花畑の開発",
+				"en": "Garden"
+			},
+			"category": "其他投资",
+			"stats": {
+				"cost": 60000,
+				"weeks": 2
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/invests.txt 第 19 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "quest-v19",
+			"names": {
+				"zh-Hans": "牧场的开发",
+				"zh-Hant": "設立牧場",
+				"ja": "牧場の開発",
+				"en": "Pasture"
+			},
+			"category": "其他投资",
+			"stats": {
+				"cost": 120000,
+				"weeks": 4,
+				"client": "养牛人",
+				"sale": "牛奶"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/invests.txt 第 20 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"unlock": {
+				"zh-Hans": "年轻家族的人气≥20"
+			}
+		},
+		{
+			"id": "quest-v20",
+			"names": {
+				"zh-Hans": "游戏公司的设立",
+				"zh-Hant": "設立遊戲公司",
+				"ja": "ゲーム会社の設立",
+				"en": "Game Company"
+			},
+			"category": "招揽客人",
+			"stats": {
+				"cost": 80000,
+				"weeks": 4,
+				"client": "程序员",
+				"guest": "程序员（普通客人）"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/invests.txt 第 21 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"unlock": {
+				"zh-Hans": "普通职员的人气≥30"
+			}
+		},
+		{
+			"id": "quest-v21",
+			"names": {
+				"zh-Hans": "研究所的搬迁",
+				"zh-Hant": "轉移研究室",
+				"ja": "研究所の移転",
+				"en": "Move Lab"
+			},
+			"category": "招揽客人",
+			"stats": {
+				"cost": 150000,
+				"weeks": 8,
+				"client": "研究所所长",
+				"guest": "研究者"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/invests.txt 第 22 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"unlock": {
+				"zh-Hans": "程序员（普通客人）的人气≥30"
+			}
+		},
+		{
+			"id": "quest-v22",
+			"names": {
+				"zh-Hans": "电视台的开设",
+				"zh-Hant": "設立電視台",
+				"ja": "テレビ局の開設",
+				"en": "TV Station"
+			},
+			"category": "招揽客人",
+			"stats": {
+				"cost": 180000,
+				"weeks": 8,
+				"client": "局长",
+				"guest": "艺人"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/invests.txt 第 23 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"unlock": {
+				"zh-Hans": "研究者的人气≥30"
+			}
+		},
+		{
+			"id": "quest-v23",
+			"names": {
+				"zh-Hans": "音乐厅的建设",
+				"zh-Hant": "設立演唱會場",
+				"ja": "コンサートホールの建設",
+				"en": "Concert Hall"
+			},
+			"category": "招揽客人",
+			"stats": {
+				"cost": 240000,
+				"weeks": 8,
+				"client": "居民",
+				"guest": "钢琴家"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/invests.txt 第 24 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"unlock": {
+				"zh-Hans": "艺人的人气≥30"
+			}
+		},
+		{
+			"id": "quest-v24",
+			"names": {
+				"zh-Hans": "证券交易所",
+				"zh-Hant": "股票交易所",
+				"ja": "株式取引所",
+				"en": "Stock Exchange"
+			},
+			"category": "招揽客人",
+			"stats": {
+				"cost": 380000,
+				"weeks": 8,
+				"client": "商人",
+				"guest": "商人"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/invests.txt 第 25 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"unlock": {
+				"zh-Hans": "钢琴家的人气≥30"
+			}
+		},
+		{
+			"id": "quest-v25",
+			"names": {
+				"zh-Hans": "机场的引入",
+				"zh-Hant": "設立機場",
+				"ja": "空港の誘致",
+				"en": "Airport"
+			},
+			"category": "招揽客人",
+			"stats": {
+				"cost": 420000,
+				"weeks": 8,
+				"client": "市长",
+				"guest": "贵族"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/invests.txt 第 26 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"unlock": {
+				"zh-Hans": "商人的人气≥30"
+			}
+		},
+		{
+			"id": "quest-v26",
+			"names": {
+				"zh-Hans": "插画公司的设立",
+				"zh-Hant": "設立插畫公司",
+				"ja": "イラスト会社の設立",
+				"en": "Design Studio"
+			},
+			"category": "招揽客人",
+			"stats": {
+				"cost": 130000,
+				"weeks": 4,
+				"client": "插画家",
+				"sale": "花圃的海报",
+				"guest": "插画家"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/invests.txt 第 27 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"unlock": {
+				"zh-Hans": "女性白领的人气≥30、花圃的开发已完成"
+			}
+		},
+		{
+			"id": "quest-v27",
+			"names": {
+				"zh-Hans": "东京庄的建设",
+				"zh-Hant": "設立漫畫工作室",
+				"ja": "トキオ荘の建築",
+				"en": "Art Colony"
+			},
+			"category": "招揽客人",
+			"stats": {
+				"cost": 160000,
+				"weeks": 6,
+				"client": "插画家",
+				"guest": "漫画家",
+				"sale": "经典漫画"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/invests.txt 第 28 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"unlock": {
+				"zh-Hans": "插画家的人气≥30"
+			}
+		},
+		{
+			"id": "quest-v28",
+			"names": {
+				"zh-Hans": "活动会场的建设",
+				"zh-Hant": "設立活動會場",
+				"ja": "イベント会場の建設",
+				"en": "Convention Center"
+			},
+			"category": "招揽客人",
+			"stats": {
+				"cost": 180000,
+				"weeks": 8,
+				"client": "居民",
+				"guest": "展会模特"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/invests.txt 第 29 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"unlock": {
+				"zh-Hans": "漫画家的人气≥30"
+			}
+		},
+		{
+			"id": "quest-v29",
+			"names": {
+				"zh-Hans": "秘书的募集",
+				"zh-Hant": "募集秘書",
+				"ja": "秘書の募集",
+				"en": "Hire Secretary"
+			},
+			"category": "招揽客人",
+			"stats": {
+				"cost": 260000,
+				"weeks": 8,
+				"client": "部长",
+				"guest": "秘书"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/invests.txt 第 30 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"unlock": {
+				"zh-Hans": "漫画家的人气≥30、部长的人气≥30"
+			}
+		},
+		{
+			"id": "quest-v30",
+			"names": {
+				"zh-Hans": "举办时装秀",
+				"zh-Hant": "舉行時裝秀",
+				"ja": "ファッションショーの開催",
+				"en": "Fashion Show"
+			},
+			"category": "招揽客人",
+			"stats": {
+				"cost": 290000,
+				"weeks": 8
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/invests.txt 第 31 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "quest-v31",
+			"names": {
+				"zh-Hans": "律师事务所",
+				"zh-Hant": "律師事務所",
+				"ja": "弁護士事務所",
+				"en": "Law Office"
+			},
+			"category": "招揽客人",
+			"stats": {
+				"cost": 330000,
+				"weeks": 8,
+				"client": "律师",
+				"guest": "律师"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/invests.txt 第 32 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"unlock": {
+				"zh-Hans": "模特的人气≥30"
+			}
+		},
+		{
+			"id": "quest-v32",
+			"names": {
+				"zh-Hans": "建造高级住宅区",
+				"zh-Hant": "打造高級住宅區",
+				"ja": "高級住宅街の造成",
+				"en": "Luxury Apts"
+			},
+			"category": "招揽客人",
+			"stats": {
+				"cost": 360000,
+				"weeks": 8,
+				"client": "名人",
+				"guest": "名人"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/invests.txt 第 33 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"unlock": {
+				"zh-Hans": "律师的人气≥30"
+			}
+		},
+		{
+			"id": "quest-v33",
+			"names": {
+				"zh-Hans": "偶像处女秀",
+				"zh-Hant": "偶像出道",
+				"ja": "アイドルデビュー",
+				"en": "Pop Star Debut"
+			},
+			"category": "招揽客人",
+			"stats": {
+				"cost": 420000,
+				"weeks": 8,
+				"client": "制片人",
+				"guest": "偶像"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/invests.txt 第 34 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"unlock": {
+				"zh-Hans": "名人的人气≥30"
+			}
+		},
+		{
+			"id": "quest-v34",
+			"names": {
+				"zh-Hans": "中小企业的引入",
+				"zh-Hant": "創立中小企業",
+				"ja": "中小企業の誘致",
+				"en": "Start Venture"
+			},
+			"category": "招揽客人",
+			"stats": {
+				"cost": 90000,
+				"weeks": 4,
+				"client": "自由工作者",
+				"guest": "科长"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/invests.txt 第 35 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"unlock": {
+				"zh-Hans": "普通职员的人气≥30"
+			}
+		},
+		{
+			"id": "quest-v35",
+			"names": {
+				"zh-Hans": "山中小屋的开发",
+				"zh-Hant": "設立山中小屋",
+				"ja": "山小屋の開発",
+				"en": "Mountain Hut"
+			},
+			"category": "招揽客人",
+			"stats": {
+				"cost": 180000,
+				"weeks": 4,
+				"client": "格斗家",
+				"guest": "格斗家"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/invests.txt 第 36 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"unlock": {
+				"zh-Hans": "科长的人气≥30"
+			}
+		},
+		{
+			"id": "quest-v36",
+			"names": {
+				"zh-Hans": "小说家的教育",
+				"zh-Hant": "培育小說家",
+				"ja": "小説家の教育",
+				"en": "Writing Classes"
+			},
+			"category": "招揽客人",
+			"stats": {
+				"cost": 240000,
+				"weeks": 8,
+				"client": "书生",
+				"guest": "小说家"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/invests.txt 第 37 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"unlock": {
+				"zh-Hans": "格斗家的人气≥30"
+			}
+		},
+		{
+			"id": "quest-v37",
+			"names": {
+				"zh-Hans": "高尔夫球场的开发",
+				"zh-Hant": "設立高爾夫球場",
+				"ja": "ゴルフ場の開発",
+				"en": "Golf Course"
+			},
+			"category": "招揽客人",
+			"stats": {
+				"cost": 300000,
+				"weeks": 8,
+				"client": "科长",
+				"guest": "部长"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/invests.txt 第 38 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"unlock": {
+				"zh-Hans": "小说家的人气≥30"
+			}
+		},
+		{
+			"id": "quest-v38",
+			"names": {
+				"zh-Hans": "画廊的设立",
+				"zh-Hant": "設立畫廊",
+				"ja": "画廊の設立",
+				"en": "Art Gallery"
+			},
+			"category": "招揽客人",
+			"stats": {
+				"cost": 360000,
+				"weeks": 8,
+				"client": "画家",
+				"guest": "画家"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/invests.txt 第 39 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"unlock": {
+				"zh-Hans": "部长的人气≥30"
+			}
+		},
+		{
+			"id": "quest-v39",
+			"names": {
+				"zh-Hans": "大企业的引入",
+				"zh-Hant": "設立大公司",
+				"ja": "大企業の誘致",
+				"en": "Move Large Firm"
+			},
+			"category": "招揽客人",
+			"stats": {
+				"cost": 420000,
+				"weeks": 8,
+				"client": "社长",
+				"guest": "社长"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/invests.txt 第 40 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"unlock": {
+				"zh-Hans": "画家的人气≥30、秘书的人气≥30"
+			}
+		},
+		{
+			"id": "quest-v40",
+			"names": {
+				"zh-Hans": "投身政治",
+				"zh-Hant": "轉型政治家",
+				"ja": "政治家への転身",
+				"en": "Career Change"
+			},
+			"category": "招揽客人",
+			"stats": {
+				"cost": 480000,
+				"weeks": 8,
+				"client": "社长",
+				"guest": "政治家"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/invests.txt 第 41 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"unlock": {
+				"zh-Hans": "社长的人气≥30"
+			}
+		},
+		{
+			"id": "quest-v41",
+			"names": {
+				"zh-Hans": "进入国会",
+				"zh-Hant": "進出國會",
+				"ja": "国会への進出",
+				"en": "Go National"
+			},
+			"category": "招揽客人",
+			"stats": {
+				"cost": 550000,
+				"weeks": 8,
+				"client": "政治家",
+				"guest": "议员"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/invests.txt 第 42 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"unlock": {
+				"zh-Hans": "政治家的人气≥30"
+			}
+		},
+		{
+			"id": "quest-v42",
+			"names": {
+				"zh-Hans": "设立糕点师学院",
+				"zh-Hant": "設立甜點學校",
+				"ja": "パティシエスクール設立",
+				"en": "Pastry School"
+			},
+			"category": "招揽客人",
+			"stats": {
+				"cost": 140000,
+				"weeks": 6,
+				"client": "女生",
+				"guest": "糕点师"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/invests.txt 第 43 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"unlock": {
+				"zh-Hans": "主妇的人气≥30"
+			}
+		},
+		{
+			"id": "quest-v43",
+			"names": {
+				"zh-Hans": "杂志的创刊",
+				"zh-Hant": "雜誌創刊",
+				"ja": "雑誌の創刊",
+				"en": "Magazine"
+			},
+			"category": "招揽客人",
+			"stats": {
+				"cost": 200000,
+				"weeks": 7,
+				"client": "主编",
+				"guest": "杂志记者"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/invests.txt 第 44 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"unlock": {
+				"zh-Hans": "糕点师的人气≥30"
+			}
+		},
+		{
+			"id": "quest-v44",
+			"names": {
+				"zh-Hans": "新闻节目的制作",
+				"zh-Hant": "製作新聞節目",
+				"ja": "ニュース番組の制作",
+				"en": "News Program"
+			},
+			"category": "招揽客人",
+			"stats": {
+				"cost": 290000,
+				"weeks": 7,
+				"client": "局长",
+				"guest": "主持人"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/invests.txt 第 45 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"unlock": {
+				"zh-Hans": "杂志记者的人气≥30"
+			}
+		},
+		{
+			"id": "quest-v45",
+			"names": {
+				"zh-Hans": "医院的引入",
+				"zh-Hant": "設立醫院",
+				"ja": "病院の誘致",
+				"en": "Big Hospital"
+			},
+			"category": "招揽客人",
+			"stats": {
+				"cost": 340000,
+				"weeks": 7,
+				"client": "市长",
+				"guest": "女医生"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/invests.txt 第 46 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"unlock": {
+				"zh-Hans": "主持人的人气≥30"
+			}
+		},
+		{
+			"id": "quest-v46",
+			"names": {
+				"zh-Hans": "戏剧学院的开设",
+				"zh-Hant": "設立演藝學校",
+				"ja": "演劇スクールの開校",
+				"en": "Acting School"
+			},
+			"category": "招揽客人",
+			"stats": {
+				"cost": 380000,
+				"weeks": 7,
+				"client": "校长",
+				"guest": "女演员"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/invests.txt 第 47 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"unlock": {
+				"zh-Hans": "女医生的人气≥30"
+			}
+		},
+		{
+			"id": "quest-v47",
+			"names": {
+				"zh-Hans": "著名大学的引入",
+				"zh-Hant": "設立著名大學",
+				"ja": "有名大学の誘致",
+				"en": "Famous College"
+			},
+			"category": "招揽客人",
+			"stats": {
+				"cost": 460000,
+				"weeks": 7,
+				"client": "居民",
+				"guest": "理事长"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/invests.txt 第 48 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"unlock": {
+				"zh-Hans": "女演员的人气≥30"
+			}
+		},
+		{
+			"id": "quest-v48",
+			"names": {
+				"zh-Hans": "度假胜地的开发",
+				"zh-Hant": "開發度假勝地",
+				"ja": "リゾート地の開発",
+				"en": "Develop Resort"
+			},
+			"category": "招揽客人",
+			"stats": {
+				"cost": 520000,
+				"weeks": 7,
+				"client": "市长",
+				"guest": "贵妇人"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/invests.txt 第 49 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"unlock": {
+				"zh-Hans": "理事长的人气≥30"
+			}
+		},
+		{
+			"id": "quest-v49",
+			"names": {
+				"zh-Hans": "徒步旅行路线的修整",
+				"zh-Hant": "整頓健行道路",
+				"ja": "ハイキングコースの整備",
+				"en": "Hiking Course"
+			},
+			"category": "招揽客人",
+			"stats": {
+				"cost": 40000,
+				"weeks": 4,
+				"client": "老爷爷",
+				"guest": "远足者",
+				"sale": "蘑菇"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/invests.txt 第 50 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "quest-v50",
+			"names": {
+				"zh-Hans": "渔场的开发",
+				"zh-Hant": "開發漁場",
+				"ja": "漁場の開発",
+				"en": "Fishing Grounds"
+			},
+			"category": "招揽客人",
+			"stats": {
+				"cost": 80000,
+				"weeks": 4,
+				"client": "渔民",
+				"guest": "渔民"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/invests.txt 第 51 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"unlock": {
+				"zh-Hans": "远足者的人气≥10"
+			}
+		},
+		{
+			"id": "quest-v51",
+			"names": {
+				"zh-Hans": "相声大赛",
+				"zh-Hant": "搞笑競賽",
+				"ja": "お笑いグランプリ",
+				"en": "Comedy Jam"
+			},
+			"category": "招揽客人",
+			"stats": {
+				"cost": 320000,
+				"weeks": 8,
+				"client": "制片人",
+				"guest": "喜剧演员"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/invests.txt 第 52 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"unlock": {
+				"zh-Hans": "地主的人气≥30"
+			}
+		},
+		{
+			"id": "quest-v52",
+			"names": {
+				"zh-Hans": "直升机场的建设",
+				"zh-Hant": "建設直升機場",
+				"ja": "ヘリポートの建築",
+				"en": "Heliport"
+			},
+			"category": "招揽客人",
+			"stats": {
+				"cost": 480000,
+				"weeks": 8,
+				"client": "社长",
+				"guest": "总经理"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/invests.txt 第 53 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"unlock": {
+				"zh-Hans": "喜剧演员的人气≥30、社长的人气≥30"
+			}
+		},
+		{
+			"id": "quest-v53",
+			"names": {
+				"zh-Hans": "派对",
+				"zh-Hant": "舉辦派對",
+				"ja": "パーティー",
+				"en": "Lavish Party"
+			},
+			"category": "招揽客人",
+			"stats": {
+				"cost": 600000,
+				"weeks": 8,
+				"client": "市长",
+				"guest": "财阀当家"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/invests.txt 第 54 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"unlock": {
+				"zh-Hans": "总经理的人气≥30"
+			}
+		},
+		{
+			"id": "quest-v54",
+			"names": {
+				"zh-Hans": "占卜学院的开设",
+				"zh-Hant": "創立算命學校",
+				"ja": "占いスクールの開校",
+				"en": "FT School"
+			},
+			"category": "招揽客人",
+			"stats": {
+				"cost": 40000,
+				"weeks": 4,
+				"client": "主妇",
+				"guest": "占卜师"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/invests.txt 第 55 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"unlock": {
+				"zh-Hans": "腌制师的人气≥30"
+			}
+		},
+		{
+			"id": "quest-v55",
+			"names": {
+				"zh-Hans": "茶道大会的举办",
+				"zh-Hant": "舉辦茶道大會",
+				"ja": "茶道大会の開催",
+				"en": "Tea Contest"
+			},
+			"category": "招揽客人",
+			"stats": {
+				"cost": 160000,
+				"weeks": 4,
+				"client": "茶道家",
+				"guest": "茶道家"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/invests.txt 第 56 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"unlock": {
+				"zh-Hans": "占卜师的人气≥30"
+			}
+		},
+		{
+			"id": "quest-v56",
+			"names": {
+				"zh-Hans": "歌剧院的建设",
+				"zh-Hant": "建築歌劇院",
+				"ja": "オペラホールの建築",
+				"en": "Opera House"
+			},
+			"category": "招揽客人",
+			"stats": {
+				"cost": 300000,
+				"weeks": 4,
+				"client": "居民",
+				"guest": "美声歌唱家"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/invests.txt 第 57 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"unlock": {
+				"zh-Hans": "茶道家的人气≥30"
+			}
+		},
+		{
+			"id": "quest-v57",
+			"names": {
+				"zh-Hans": "豪宅的建造",
+				"zh-Hant": "建造豪宅",
+				"ja": "豪邸の造成",
+				"en": "Mansion Land"
+			},
+			"category": "招揽客人",
+			"stats": {
+				"cost": 480000,
+				"weeks": 4,
+				"client": "女老板",
+				"guest": "女老板"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/invests.txt 第 58 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"unlock": {
+				"zh-Hans": "美声歌唱家的人气≥30"
+			}
+		},
+		{
+			"id": "quest-v58",
+			"names": {
+				"zh-Hans": "选举声援",
+				"zh-Hant": "選舉造勢",
+				"ja": "選挙応援",
+				"en": "Electioneering"
+			},
+			"category": "招揽客人",
+			"stats": {
+				"cost": 580000,
+				"weeks": 4,
+				"client": "女老板",
+				"guest": "首相夫人"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/invests.txt 第 59 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"unlock": {
+				"zh-Hans": "女老板的人气≥30"
+			}
+		},
+		{
+			"id": "quest-v59",
+			"names": {
+				"zh-Hans": "植物园的引入",
+				"zh-Hant": "設立植物園",
+				"ja": "植物園の誘致",
+				"en": "Botanical Garden"
+			},
+			"category": "招揽客人",
+			"stats": {
+				"cost": 160000,
+				"weeks": 8,
+				"client": "自由工作者",
+				"sale": "映山红",
+				"guest": "年轻恋人"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/invests.txt 第 60 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"unlock": {
+				"zh-Hans": "普通职员的人气≥30、女性白领的人气≥30"
+			}
+		},
+		{
+			"id": "quest-v60",
+			"names": {
+				"zh-Hans": "教堂的建设",
+				"zh-Hant": "設立教堂",
+				"ja": "教会の建築",
+				"en": "Church"
+			},
+			"category": "招揽客人",
+			"stats": {
+				"cost": 200000,
+				"weeks": 8,
+				"client": "年轻恋人",
+				"guest": "年轻家族"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/invests.txt 第 61 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"unlock": {
+				"zh-Hans": "年轻恋人的人气≥30"
+			}
+		},
+		{
+			"id": "quest-v61",
+			"names": {
+				"zh-Hans": "登山道路的修整",
+				"zh-Hant": "整頓登山道路",
+				"ja": "登山道の整備",
+				"en": "Mountain Path"
+			},
+			"category": "招揽客人",
+			"stats": {
+				"cost": 180000,
+				"weeks": 8,
+				"client": "老夫妇",
+				"guest": "老夫妇"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/invests.txt 第 62 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"unlock": {
+				"zh-Hans": "远足者的人气≥40、腌制师的人气≥40、山中小屋的开发已完成"
+			}
+		},
+		{
+			"id": "quest-v62",
+			"names": {
+				"zh-Hans": "庆典的举办",
+				"zh-Hant": "舉辦典禮",
+				"ja": "セレモニーの開催",
+				"en": "Ceremony"
+			},
+			"category": "招揽客人",
+			"stats": {
+				"cost": 700000,
+				"weeks": 8,
+				"client": "市长",
+				"guest": "当家夫妇"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/invests.txt 第 63 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）",
+			"unlock": {
+				"zh-Hans": "财阀当家的人气≥40、首相夫人的人气≥40"
+			}
+		},
+		{
+			"id": "quest-v63",
+			"names": {
+				"zh-Hans": "阿南资金援助",
+				"zh-Hant": "資金援助",
+				"ja": "パンプキン資金援助",
+				"en": "Expand Store"
+			},
+			"category": "其他投资",
+			"stats": {
+				"cost": 130000,
+				"weeks": 4
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/invests.txt 第 64 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		},
+		{
+			"id": "quest-v64",
+			"names": {
+				"zh-Hans": "阿南资金援助（第64号）",
+				"ja": "パンプキン資金援助",
+				"en": "Expand Store",
+				"zh-Hant": "資金援助"
+			},
+			"category": "其他投资",
+			"stats": {
+				"cost": 500000,
+				"weeks": 4
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/invests.txt 第 65 行",
+			"sourceVersion": "Switch 版 v3（更新 196608）"
+		}
+	]
+}

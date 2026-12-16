@@ -1,0 +1,498 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "station-manager",
+	"type": "mechanic",
+	"label": "铁路路线与票价",
+	"columns": {
+		"level": {
+			"label": "等级"
+		},
+		"cost": {
+			"label": "费用"
+		},
+		"population": {
+			"label": "人口"
+		},
+		"facilities": {
+			"label": "满分所需设施（估计）"
+		},
+		"quality": {
+			"label": "满分所需品质（估计）"
+		},
+		"interval": {
+			"label": "发车间隔",
+			"suffix": "帧"
+		},
+		"initialFare": {
+			"label": "起始票价"
+		},
+		"maxFare": {
+			"label": "最高票价"
+		},
+		"hours": {
+			"label": "运行时间"
+		},
+		"interest": {
+			"label": "顾客兴趣"
+		},
+		"ratio": {
+			"label": "顾客比例（估计，非百分比）"
+		},
+		"mapRule": {
+			"label": "换图规则"
+		}
+	},
+	"items": [
+		{
+			"id": "route-0",
+			"names": {
+				"zh-Hans": "萧条田园线",
+				"zh-Hant": "蕭條田園線",
+				"ja": "サビレタ田園線",
+				"en": "Outback Line"
+			},
+			"stats": {
+				"level": 1,
+				"cost": 10000,
+				"population": 15,
+				"facilities": 24,
+				"quality": 43,
+				"interval": 330,
+				"initialFare": 130,
+				"maxFare": 5000,
+				"hours": "5:00–24:00",
+				"interest": "畜牧 30 · 农业 20 · 工业 10",
+				"ratio": "男学生 10 · 女学生 0 · 男性社会人士 20 · 女性社会人士 7 · 老年男性 7 · 老年女性 7"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/route.txt 第 1 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "route-1",
+			"names": {
+				"zh-Hans": "明朗慢车线",
+				"zh-Hant": "明朗慢車線",
+				"ja": "ホガラカ鈍行線",
+				"en": "Lazydays Local Line"
+			},
+			"stats": {
+				"level": 1,
+				"cost": 20000,
+				"population": 24,
+				"facilities": 38,
+				"quality": 71,
+				"interval": 320,
+				"initialFare": 160,
+				"maxFare": 10000,
+				"hours": "5:00–24:00",
+				"interest": "水产 10 · 畜牧 10 · 农业 30 · 文化 10",
+				"ratio": "男学生 0 · 女学生 10 · 男性社会人士 12 · 女性社会人士 12 · 老年男性 12 · 老年女性 29"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/route.txt 第 2 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "route-2",
+			"names": {
+				"zh-Hans": "歌谣站站停线",
+				"zh-Hant": "傲嬌站站停線",
+				"ja": "各停ズンドコ線",
+				"en": "Every Streetlight Line"
+			},
+			"stats": {
+				"level": 2,
+				"cost": 30000,
+				"population": 32,
+				"facilities": 51,
+				"quality": 96,
+				"interval": 290,
+				"initialFare": 190,
+				"maxFare": 15000,
+				"hours": "5:00–24:00",
+				"interest": "畜牧 20 · 工业 10 · 娱乐 10",
+				"ratio": "男学生 16 · 女学生 16 · 男性社会人士 16 · 女性社会人士 37 · 老年男性 0 · 老年女性 10"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/route.txt 第 3 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "route-3",
+			"names": {
+				"zh-Hans": "东西普通线",
+				"zh-Hant": "東西普通線",
+				"ja": "東西フツウ線",
+				"en": "East to West Mainline"
+			},
+			"stats": {
+				"level": 2,
+				"cost": 40000,
+				"population": 38,
+				"facilities": 60,
+				"quality": 115,
+				"interval": 280,
+				"initialFare": 220,
+				"maxFare": 20000,
+				"hours": "5:00–24:00",
+				"interest": "水产 10 · 农业 10 · 工业 10 · 文化 10 · 娱乐 20",
+				"ratio": "男学生 19 · 女学生 19 · 男性社会人士 43 · 女性社会人士 19 · 老年男性 10 · 老年女性 0"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/route.txt 第 4 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "route-4",
+			"names": {
+				"zh-Hans": "西部棒呆线",
+				"zh-Hant": "西部棒呆線",
+				"ja": "西部イケテル線",
+				"en": "On-Point Western Line"
+			},
+			"stats": {
+				"level": 2,
+				"cost": 50000,
+				"population": 44,
+				"facilities": 70,
+				"quality": 134,
+				"interval": 280,
+				"initialFare": 250,
+				"maxFare": 25000,
+				"hours": "5:00–24:00",
+				"interest": "水产 10 · 畜牧 10 · 文化 20 · 娱乐 10",
+				"ratio": "男学生 22 · 女学生 22 · 男性社会人士 22 · 女性社会人士 49 · 老年男性 0 · 老年女性 10"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/route.txt 第 5 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "route-5",
+			"names": {
+				"zh-Hans": "南部快车线",
+				"zh-Hant": "南部快車線",
+				"ja": "南ジュンキュー線",
+				"en": "South Semi-Express Line"
+			},
+			"stats": {
+				"level": 3,
+				"cost": 60000,
+				"population": 50,
+				"facilities": 80,
+				"quality": 153,
+				"interval": 260,
+				"initialFare": 280,
+				"maxFare": 30000,
+				"hours": "5:00–24:00",
+				"interest": "农业 10 · 工业 20 · 文化 10 · 娱乐 10",
+				"ratio": "男学生 0 · 女学生 10 · 男性社会人士 25 · 女性社会人士 55 · 老年男性 25 · 老年女性 25"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/route.txt 第 6 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "route-6",
+			"names": {
+				"zh-Hans": "稳健山脉线",
+				"zh-Hant": "穩健山脈線",
+				"ja": "スコヤカ山脈線",
+				"en": "Hearty Mountain Line"
+			},
+			"stats": {
+				"level": 3,
+				"cost": 70000,
+				"population": 56,
+				"facilities": 89,
+				"quality": 173,
+				"interval": 300,
+				"initialFare": 310,
+				"maxFare": 35000,
+				"hours": "5:00–24:00",
+				"interest": "畜牧 30 · 农业 30 · 工业 10 · 娱乐 10",
+				"ratio": "男学生 61 · 女学生 61 · 男性社会人士 0 · 女性社会人士 0 · 老年男性 28 · 老年女性 28"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/route.txt 第 7 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "route-7",
+			"names": {
+				"zh-Hans": "南北海岸线",
+				"zh-Hant": "南北海岸線",
+				"ja": "南北海岸線",
+				"en": "North-South Coastal Line"
+			},
+			"stats": {
+				"level": 3,
+				"cost": 20000,
+				"population": 62,
+				"facilities": 99,
+				"quality": 193,
+				"interval": 280,
+				"initialFare": 340,
+				"maxFare": 40000,
+				"hours": "5:00–24:00",
+				"interest": "水产 30 · 农业 10 · 工业 20 · 娱乐 10",
+				"ratio": "男学生 31 · 女学生 31 · 男性社会人士 31 · 女性社会人士 31 · 老年男性 67 · 老年女性 31"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/route.txt 第 8 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "route-8",
+			"names": {
+				"zh-Hans": "草坪快速线",
+				"zh-Hant": "草坪快速線",
+				"ja": "しばふ快速線",
+				"en": "Verdant Rapid Line"
+			},
+			"stats": {
+				"level": 4,
+				"cost": 30000,
+				"population": 68,
+				"facilities": 108,
+				"quality": 213,
+				"interval": 250,
+				"initialFare": 370,
+				"maxFare": 45000,
+				"hours": "5:00–24:00",
+				"interest": "畜牧 10 · 农业 10 · 工业 20 · 文化 30",
+				"ratio": "男学生 34 · 女学生 34 · 男性社会人士 10 · 女性社会人士 0 · 老年男性 73 · 老年女性 34"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/route.txt 第 9 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "route-9",
+			"names": {
+				"zh-Hans": "英雄特快铁路",
+				"zh-Hant": "英雄火車電鐵",
+				"ja": "急行ヒーロー電鉄",
+				"en": "Hero Express Railway"
+			},
+			"stats": {
+				"level": 4,
+				"cost": 40000,
+				"population": 74,
+				"facilities": 118,
+				"quality": 234,
+				"interval": 230,
+				"initialFare": 400,
+				"maxFare": 50000,
+				"hours": "5:00–24:00",
+				"interest": "水产 10 · 工业 30 · 文化 20 · 娱乐 10",
+				"ratio": "男学生 37 · 女学生 37 · 男性社会人士 79 · 女性社会人士 37 · 老年男性 37 · 老年女性 37"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/route.txt 第 10 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "route-10",
+			"names": {
+				"zh-Hans": "温和高铁线",
+				"zh-Hant": "溫和高鐵線",
+				"ja": "マロヤカ特急線",
+				"en": "Circle Express Line"
+			},
+			"stats": {
+				"level": 5,
+				"cost": 50000,
+				"population": 80,
+				"facilities": 128,
+				"quality": 255,
+				"interval": 220,
+				"initialFare": 430,
+				"maxFare": 55000,
+				"hours": "5:00–24:00",
+				"interest": "水产 10 · 畜牧 20 · 农业 10 · 工业 20 · 文化 10 · 娱乐 20",
+				"ratio": "男学生 10 · 女学生 0 · 男性社会人士 85 · 女性社会人士 40 · 老年男性 40 · 老年女性 40"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/route.txt 第 11 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "route-11",
+			"names": {
+				"zh-Hans": "青空高铁线",
+				"zh-Hant": "青空高鐵線",
+				"ja": "アオゾラ特急線",
+				"en": "Blue Sky Express Line"
+			},
+			"stats": {
+				"level": 5,
+				"cost": 60000,
+				"population": 86,
+				"facilities": 137,
+				"quality": 277,
+				"interval": 200,
+				"initialFare": 460,
+				"maxFare": 60000,
+				"hours": "5:00–24:00",
+				"interest": "水产 20 · 畜牧 10 · 农业 20 · 工业 10 · 文化 20 · 娱乐 10",
+				"ratio": "男学生 43 · 女学生 43 · 男性社会人士 43 · 女性社会人士 43 · 老年男性 43 · 老年女性 91"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/route.txt 第 12 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "route-12",
+			"names": {
+				"zh-Hans": "东海高铁线",
+				"zh-Hant": "東海高鐵線",
+				"ja": "東海特急線",
+				"en": "East Coast Express Line"
+			},
+			"stats": {
+				"level": 5,
+				"cost": 70000,
+				"population": 92,
+				"facilities": 147,
+				"quality": 299,
+				"interval": 200,
+				"initialFare": 490,
+				"maxFare": 65000,
+				"hours": "5:00–24:00",
+				"interest": "水产 30 · 畜牧 30 · 农业 30 · 工业 30 · 文化 20 · 娱乐 30",
+				"ratio": "男学生 0 · 女学生 10 · 男性社会人士 46 · 女性社会人士 97 · 老年男性 46 · 老年女性 46"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/route.txt 第 13 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "route-13",
+			"names": {
+				"zh-Hans": "霓虹高铁线",
+				"zh-Hant": "霓虹高鐵線",
+				"ja": "ニホン特急線",
+				"en": "Coastal Express Line"
+			},
+			"stats": {
+				"level": 5,
+				"cost": 80000,
+				"population": 98,
+				"facilities": 156,
+				"quality": 321,
+				"interval": 180,
+				"initialFare": 520,
+				"maxFare": 70000,
+				"hours": "5:00–24:00",
+				"interest": "水产 30 · 畜牧 40 · 农业 30 · 工业 10 · 文化 30 · 娱乐 20",
+				"ratio": "男学生 100 · 女学生 100 · 男性社会人士 49 · 女性社会人士 49 · 老年男性 49 · 老年女性 49"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/route.txt 第 14 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "route-14",
+			"names": {
+				"zh-Hans": "地铁丸野线",
+				"zh-Hant": "地鐵丸野線",
+				"ja": "地下鉄マルノ線",
+				"en": "Oval Link Metro Line"
+			},
+			"stats": {
+				"level": 1,
+				"cost": 80000,
+				"population": 50,
+				"facilities": 80,
+				"quality": 165,
+				"interval": 300,
+				"initialFare": 550,
+				"maxFare": 75000,
+				"hours": "5:00–24:00",
+				"interest": "畜牧 10 · 工业 10 · 娱乐 10",
+				"ratio": "男学生 25 · 女学生 25 · 男性社会人士 10 · 女性社会人士 0 · 老年男性 55 · 老年女性 25"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/route.txt 第 15 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "route-15",
+			"names": {
+				"zh-Hans": "漆黑营团线",
+				"zh-Hant": "漆黑營團線",
+				"ja": "営団マックラ線",
+				"en": "Deep Dark Metro Line"
+			},
+			"stats": {
+				"level": 3,
+				"cost": 80000,
+				"population": 65,
+				"facilities": 104,
+				"quality": 217,
+				"interval": 280,
+				"initialFare": 580,
+				"maxFare": 80000,
+				"hours": "5:00–24:00",
+				"interest": "水产 10 · 农业 10 · 文化 10",
+				"ratio": "男学生 32 · 女学生 32 · 男性社会人士 32 · 女性社会人士 70 · 老年男性 0 · 老年女性 10"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/route.txt 第 16 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "route-16",
+			"names": {
+				"zh-Hans": "鼹鼠铁路",
+				"zh-Hant": "鼴鼠鐵路",
+				"ja": "大もぐら鉄道",
+				"en": "Mole Hole Subway"
+			},
+			"stats": {
+				"level": 4,
+				"cost": 80000,
+				"population": 80,
+				"facilities": 128,
+				"quality": 269,
+				"interval": 260,
+				"initialFare": 610,
+				"maxFare": 85000,
+				"hours": "5:00–24:00",
+				"interest": "水产 10 · 畜牧 20 · 农业 10 · 工业 20 · 文化 10 · 娱乐 20",
+				"ratio": "男学生 85 · 女学生 85 · 男性社会人士 40 · 女性社会人士 40 · 老年男性 40 · 老年女性 40"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/route.txt 第 17 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "year-end-map-choice",
+			"names": {
+				"zh-Hans": "年末地图选择"
+			},
+			"category": "年度排名与换图",
+			"stats": {
+				"mapRule": "每年12月结束时按年度排名解锁地图。可留在原站继续经营，也可换到已开放的地图。"
+			},
+			"note": "选择时会自动保存，下次换图要等到下一年末。",
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/densha/02"
+		},
+		{
+			"id": "map-carryover",
+			"names": {
+				"zh-Hans": "跨站继承"
+			},
+			"category": "年度排名与换图",
+			"stats": {
+				"mapRule": "换图时，已发现的车辆和设施每种各带走一件并保留等级。资金、灯泡、道具、研究员和部分车站收入也会保留。"
+			},
+			"note": "乘客及其等级、线路和研究进度不继承。",
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/densha/02"
+		}
+	]
+}

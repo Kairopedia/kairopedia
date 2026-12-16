@@ -1,0 +1,1627 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "kairobotica",
+	"type": "commission",
+	"label": "委托条件与报酬",
+	"columns": {
+		"target": {
+			"label": "交付给"
+		},
+		"reward": {
+			"label": "报酬"
+		},
+		"weeks": {
+			"label": "所需周数（估）"
+		},
+		"need": {
+			"label": "提供条件"
+		},
+		"items": {
+			"label": "所需物品"
+		},
+		"place": {
+			"label": "领取地点"
+		},
+		"client": {
+			"label": "委托人"
+		},
+		"patrol": {
+			"label": "巡视"
+		},
+		"repeat": {
+			"label": "再次出现前周数（估）"
+		}
+	},
+	"items": [
+		{
+			"id": "commission-q0",
+			"names": {
+				"zh-Hans": "发现了年糕嘭",
+				"zh-Hant": "發現了年糕嘭",
+				"ja": "モチポンが見つかった",
+				"en": "Mochipon discovered."
+			},
+			"category": "探查行星",
+			"stats": {
+				"target": "海洋星",
+				"reward": "持有现金3,000",
+				"weeks": 32,
+				"need": "殖民星位于火辣星；宇宙信赖度为25以上；已完成委托请消灭年糕嘭！！",
+				"client": "河童三四郎",
+				"patrol": "探查海洋星",
+				"repeat": 4
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/req2List_.txt 第 1 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "commission-q1",
+			"names": {
+				"zh-Hans": "发现了新的星球！！",
+				"zh-Hant": "發現了新的星球！！",
+				"ja": "新惑星が発見された!!",
+				"en": "New planet discovered!"
+			},
+			"category": "探查行星",
+			"stats": {
+				"target": "大福星",
+				"reward": "持有现金5,000",
+				"weeks": 32,
+				"need": "殖民星位于潮湿星；宇宙信赖度为35以上；4个以上行星的居民可以来访殖民星",
+				"client": "宇宙调查团",
+				"patrol": "探查大福星",
+				"repeat": 4
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/req2List_.txt 第 2 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "commission-q2",
+			"names": {
+				"zh-Hans": "发现了新的星球！！（No.2）",
+				"zh-Hant": "發現了新的星球！！（No.2）"
+			},
+			"category": "探查行星",
+			"stats": {
+				"target": "双子星",
+				"reward": "持有现金7,500",
+				"weeks": 32,
+				"need": "宇宙信赖度为50以上；5个以上行星的居民可以来访殖民星；已完成委托请消灭甜甜圈魔王！！",
+				"client": "宇宙调查团",
+				"patrol": "探查双子星",
+				"repeat": 4
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/req2List_.txt 第 3 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "commission-q3",
+			"names": {
+				"zh-Hans": "发现了新的星球！！（No.3）",
+				"zh-Hant": "發現了新的星球！！（No.3）"
+			},
+			"category": "探查行星",
+			"stats": {
+				"target": "冰冻星",
+				"reward": "持有现金10,000",
+				"weeks": 32,
+				"need": "宇宙信赖度为80以上；8个以上行星的居民可以来访殖民星",
+				"client": "宇宙调查团",
+				"patrol": "探查冰冻星",
+				"repeat": 4
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/req2List_.txt 第 4 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "commission-q4",
+			"names": {
+				"zh-Hans": "请送到歪罗星去。",
+				"zh-Hant": "請送到歪羅星去。",
+				"ja": "ワイロ星まで送ってください。",
+				"en": "Take me to the planet Wairo."
+			},
+			"category": "探查行星",
+			"stats": {
+				"target": "歪罗星",
+				"reward": "持有现金100",
+				"weeks": 999,
+				"need": "宇宙信赖度为85以上；6个以上行星的居民可以来访殖民星；已完成委托请消灭年糕嘭坦克！！",
+				"client": "神秘机器人",
+				"patrol": "年糕嘭最终圣战",
+				"repeat": 4
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/req2List_.txt 第 5 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "commission-q5",
+			"names": {
+				"zh-Hans": "和歪罗君进行决战！！",
+				"zh-Hant": "和歪羅君進行決戰！！",
+				"ja": "ワイロくんと決戦だ!!",
+				"en": "Showdown with Wairobot!"
+			},
+			"category": "消灭",
+			"stats": {
+				"target": "歪罗星",
+				"reward": "持有现金100",
+				"weeks": 999,
+				"need": "已完成委托请送到歪罗星去。",
+				"client": "歪罗君",
+				"patrol": "决战歪罗星！！",
+				"repeat": 4
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/req2List_.txt 第 6 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "commission-q6",
+			"names": {
+				"zh-Hans": "请消灭年糕嘭！！",
+				"zh-Hant": "請擊退年糕嘭！！",
+				"ja": "モチポンを退治して!!",
+				"en": "Defeat Mochipon!"
+			},
+			"category": "消灭",
+			"stats": {
+				"target": "地球",
+				"reward": "持有现金1,000；金色的纸箱",
+				"weeks": 32,
+				"need": "殖民星位于地球；宇宙信赖度为4以上",
+				"client": "相扑火锅丸",
+				"patrol": "消灭年糕嘭博士",
+				"repeat": 4
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/req2List_.txt 第 7 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "commission-q7",
+			"names": {
+				"zh-Hans": "请消灭环保先生！！",
+				"zh-Hant": "請擊退Mr.環保波依！！",
+				"ja": "Mr.エコポイを退治して!!",
+				"en": "Defeat the Econauts!"
+			},
+			"category": "消灭",
+			"stats": {
+				"target": "地球",
+				"reward": "持有现金1,500；高筒礼帽",
+				"weeks": 32,
+				"need": "殖民星位于火辣星；宇宙信赖度为15以上；已完成委托请消灭闷热怪！！",
+				"client": "宇宙护士",
+				"patrol": "消灭环保先生",
+				"repeat": 4
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/req2List_.txt 第 8 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "commission-q8",
+			"names": {
+				"zh-Hans": "请消灭闷热怪！！",
+				"zh-Hant": "請擊退悶熱怪！！",
+				"ja": "アッチキチーを退治して!!",
+				"en": "Defeat the Achikichi!"
+			},
+			"category": "消灭",
+			"stats": {
+				"target": "火辣星",
+				"reward": "持有现金2,000；手机",
+				"weeks": 32,
+				"need": "殖民星位于火辣星；宇宙信赖度为18以上",
+				"client": "服务业",
+				"patrol": "消灭闷热怪",
+				"repeat": 4
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/req2List_.txt 第 9 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "commission-q9",
+			"names": {
+				"zh-Hans": "请消灭浣熊150！！",
+				"zh-Hant": "請擊退浣熊150R！！",
+				"ja": "ラクーン150Rを退治して!!",
+				"en": "Defeat the Raccoon 150R!"
+			},
+			"category": "消灭",
+			"stats": {
+				"target": "火辣星",
+				"reward": "持有现金3,000；老旧的工具",
+				"weeks": 32,
+				"need": "殖民星位于海洋星；宇宙信赖度为25以上；已完成委托请消灭闷热怪！！",
+				"client": "宅急送",
+				"patrol": "消灭浣熊150",
+				"repeat": 4
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/req2List_.txt 第 10 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "commission-q10",
+			"names": {
+				"zh-Hans": "请消灭海洋魔人！！",
+				"zh-Hant": "請擊退海洋魔人！！",
+				"ja": "オミジュまじんを退治して!!",
+				"en": "Defeat the Oceana Devil!"
+			},
+			"category": "消灭",
+			"stats": {
+				"target": "海洋星",
+				"reward": "持有现金4,000；手里剑",
+				"weeks": 32,
+				"need": "殖民星位于海洋星；宇宙信赖度为30以上",
+				"client": "研究员",
+				"patrol": "消灭海洋魔人",
+				"repeat": 4
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/req2List_.txt 第 11 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "commission-q11",
+			"names": {
+				"zh-Hans": "请消灭海洋魔人！！（No.11）",
+				"zh-Hant": "請擊退海洋魔人！！（No.11）"
+			},
+			"category": "消灭",
+			"stats": {
+				"target": "海洋星",
+				"reward": "持有现金5,000；发光水晶",
+				"weeks": 32,
+				"need": "殖民星位于潮湿星；宇宙信赖度为45以上；已完成委托请消灭海洋魔人！！",
+				"client": "研究员",
+				"patrol": "消灭海洋魔人（No.21）",
+				"repeat": 4
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/req2List_.txt 第 12 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "commission-q12",
+			"names": {
+				"zh-Hans": "请消灭机械猩猩！！",
+				"zh-Hant": "請擊退機械黑猩猩！！",
+				"ja": "メカチンパンを退治して!!",
+				"en": "Defeat the Mecha Chimps!"
+			},
+			"category": "消灭",
+			"stats": {
+				"target": "潮湿星",
+				"reward": "持有现金3,500；火箭烟花",
+				"weeks": 32,
+				"need": "殖民星位于潮湿星；宇宙信赖度为42以上",
+				"client": "猩猩博士",
+				"patrol": "消灭机械猩猩",
+				"repeat": 4
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/req2List_.txt 第 13 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "commission-q13",
+			"names": {
+				"zh-Hans": "请消灭甜甜圈魔王！！",
+				"zh-Hant": "請擊退甜甜圈魔王！！",
+				"ja": "ドーナツ魔王を退治して!!",
+				"en": "Defeat the Donut Kings!"
+			},
+			"category": "消灭",
+			"stats": {
+				"target": "大福星",
+				"reward": "持有现金2,500；礼花弹",
+				"weeks": 32,
+				"need": "殖民星位于大福星；宇宙信赖度为55以上；已完成委托发现了新的星球！！",
+				"client": "法兰昄",
+				"patrol": "消灭甜甜圈魔王",
+				"repeat": 4
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/req2List_.txt 第 14 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "commission-q14",
+			"names": {
+				"zh-Hans": "请消灭电池星人！！",
+				"zh-Hant": "請擊退電池星人！！",
+				"ja": "バッテリー星人を退治して!!",
+				"en": "Defeat the Batterites!"
+			},
+			"category": "消灭",
+			"stats": {
+				"target": "双子星",
+				"reward": "持有现金2,000；安全注射器",
+				"weeks": 32,
+				"need": "殖民星位于双子星；宇宙信赖度为55以上",
+				"client": "上班族",
+				"patrol": "消灭电池星人",
+				"repeat": 4
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/req2List_.txt 第 15 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "commission-q15",
+			"names": {
+				"zh-Hans": "请消灭蜥蜴怪！！",
+				"zh-Hant": "請擊退蜥蜴！！",
+				"ja": "ザウルスを退治して!!",
+				"en": "Defeat the Zauruses!"
+			},
+			"category": "消灭",
+			"stats": {
+				"target": "冰冻星",
+				"reward": "持有现金2,500；廉价的包袱布",
+				"weeks": 32,
+				"need": "殖民星位于冰冻星；宇宙信赖度为75以上；已完成委托请消灭海洋魔人！！（No.11）",
+				"client": "魔女",
+				"patrol": "消灭蜥蜴怪",
+				"repeat": 4
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/req2List_.txt 第 16 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "commission-q16",
+			"names": {
+				"zh-Hans": "请消灭软软怪！！",
+				"zh-Hant": "請擊退軟軟怪！！",
+				"ja": "ポヨポヨンを退治して!!",
+				"en": "Defeat the Poyopoyon!"
+			},
+			"category": "消灭",
+			"stats": {
+				"target": "冰冻星",
+				"reward": "持有现金2,800；生锈的刀",
+				"weeks": 32,
+				"need": "宇宙信赖度为85以上；7个以上行星的居民可以来访殖民星；已完成委托请消灭蜥蜴怪！！",
+				"client": "宇宙护士",
+				"patrol": "消灭软软怪",
+				"repeat": 4
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/req2List_.txt 第 17 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "commission-q17",
+			"names": {
+				"zh-Hans": "请消灭年糕嘭！！（No.17）",
+				"zh-Hant": "請擊退年糕嘭！！（No.17）"
+			},
+			"category": "消灭",
+			"stats": {
+				"target": "土豪星",
+				"reward": "持有现金3,000；干净的矮饭桌",
+				"weeks": 32,
+				"need": "殖民星位于土豪星；宇宙信赖度为60以上；5个以上行星的居民可以来访殖民星；已完成委托请消灭机械猩猩！！",
+				"client": "宇宙偶像",
+				"patrol": "消灭年糕嘭博士（No.59）",
+				"repeat": 4
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/req2List_.txt 第 18 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "commission-q18",
+			"names": {
+				"zh-Hans": "请消灭机械金刚藏！！",
+				"zh-Hant": "請擊退機械金剛藏！！",
+				"ja": "メカごりぞうを退治して!!",
+				"en": "Defeat Mecha Gorizo!"
+			},
+			"category": "消灭",
+			"stats": {
+				"target": "土豪星",
+				"reward": "持有现金1,000；皇冠",
+				"weeks": 32,
+				"need": "殖民星位于土豪星；宇宙信赖度为68以上；已完成委托请消灭年糕嘭！！（No.17）",
+				"client": "猩猩博士",
+				"patrol": "消灭机械金刚藏",
+				"repeat": 4
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/req2List_.txt 第 19 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "commission-q19",
+			"names": {
+				"zh-Hans": "请消灭滚烫魔人！！",
+				"zh-Hant": "請擊退滾燙魔人！！",
+				"ja": "アチチ魔人を退治して!!",
+				"en": "Defeat the Hotalot Devil!"
+			},
+			"category": "消灭",
+			"stats": {
+				"target": "滚烫星",
+				"reward": "持有现金6,500；假胡子",
+				"weeks": 32,
+				"need": "殖民星位于滚烫星；宇宙信赖度为75以上",
+				"client": "英雄",
+				"patrol": "消灭滚烫魔人",
+				"repeat": 4
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/req2List_.txt 第 20 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "commission-q20",
+			"names": {
+				"zh-Hans": "请消灭年糕嘭坦克！！",
+				"zh-Hant": "請擊退年糕嘭坦克！！",
+				"ja": "モチポンタンクを退治して!!",
+				"en": "Defeat the Mochipon Tank!"
+			},
+			"category": "消灭",
+			"stats": {
+				"target": "滚烫星",
+				"reward": "持有现金1,500；厚重的车轮",
+				"weeks": 32,
+				"need": "殖民星位于滚烫星；宇宙信赖度为82以上；已完成委托请消灭机械金刚藏！！",
+				"client": "极猩猩",
+				"patrol": "消灭年糕嘭坦克",
+				"repeat": 4
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/req2List_.txt 第 21 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "commission-q21",
+			"names": {
+				"zh-Hans": "带我去 ！",
+				"zh-Hant": "帶我去 ！"
+			},
+			"category": "护卫",
+			"stats": {
+				"target": "地球",
+				"reward": "坐垫 ×3",
+				"weeks": 15,
+				"need": "殖民星位于地球；宇宙信赖度为1以上；2个以上行星的居民可以来访殖民星",
+				"place": "火辣星",
+				"client": "宇宙偶像 宇宙护士 服务业",
+				"repeat": 12
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/req2List_.txt 第 22 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "commission-q22",
+			"names": {
+				"zh-Hans": "带我去 ！（No.22）",
+				"zh-Hant": "帶我去 ！（No.22）"
+			},
+			"category": "护卫",
+			"stats": {
+				"target": "火辣星",
+				"reward": "学习套装 ×3",
+				"weeks": 15,
+				"need": "殖民星位于地球；宇宙信赖度为10以上；2个以上行星的居民可以来访殖民星",
+				"place": "地球",
+				"client": "专业摔跤手 旅客 上班族",
+				"repeat": 12
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/req2List_.txt 第 23 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）",
+			"note": "原表领取地点重复列出地球，按同一地点展示。"
+		},
+		{
+			"id": "commission-q23",
+			"names": {
+				"zh-Hans": "带我去 ！（No.23）",
+				"zh-Hant": "帶我去 ！（No.23）"
+			},
+			"category": "护卫",
+			"stats": {
+				"target": "火辣星",
+				"reward": "锄头 ×3",
+				"weeks": 15,
+				"need": "宇宙信赖度为15以上；2个以上行星的居民可以来访殖民星",
+				"place": "火辣星",
+				"client": "魔女 英雄 宇航员",
+				"repeat": 12
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/req2List_.txt 第 24 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "commission-q24",
+			"names": {
+				"zh-Hans": "带我去 ！（No.24）",
+				"zh-Hant": "帶我去 ！（No.24）"
+			},
+			"category": "护卫",
+			"stats": {
+				"weeks": 15,
+				"repeat": 12,
+				"need": "殖民星位于火辣星；宇宙信赖度为10以上；3个以上行星的居民可以来访殖民星；已完成委托带我去 ！",
+				"reward": "收纳盒 ×3",
+				"client": "服务业 宅急送 宇宙老人 研究员",
+				"place": "火辣星",
+				"target": "候选：地球、火辣星"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/req2List_.txt 第 25 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "commission-q25",
+			"names": {
+				"zh-Hans": "带我去 ！（No.25）",
+				"zh-Hant": "帶我去 ！（No.25）"
+			},
+			"category": "护卫",
+			"stats": {
+				"weeks": 15,
+				"repeat": 12,
+				"need": "殖民星位于火辣星；宇宙信赖度为10以上；3个以上行星的居民可以来访殖民星；已完成委托带我去 ！（No.22）",
+				"reward": "学习辞典 ×3",
+				"client": "专业摔跤手 旅客 上班族",
+				"place": "候选：地球、火辣星",
+				"target": "火辣星"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/req2List_.txt 第 26 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "commission-q26",
+			"names": {
+				"zh-Hans": "带我去 ！（No.26）",
+				"zh-Hant": "帶我去 ！（No.26）"
+			},
+			"category": "护卫",
+			"stats": {
+				"target": "火辣星",
+				"reward": "塑料帐篷 ×3",
+				"weeks": 15,
+				"need": "宇宙信赖度为15以上；3个以上行星的居民可以来访殖民星；已完成委托带我去 ！（No.23）",
+				"place": "火辣星",
+				"client": "魔女 英雄 宇航员",
+				"repeat": 12
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/req2List_.txt 第 27 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "commission-q27",
+			"names": {
+				"zh-Hans": "带我去 ！（No.27）",
+				"zh-Hant": "帶我去 ！（No.27）"
+			},
+			"category": "护卫",
+			"stats": {
+				"weeks": 15,
+				"repeat": 12,
+				"need": "殖民星位于海洋星；宇宙信赖度为15以上；4个以上行星的居民可以来访殖民星；已完成委托带我去 ！（No.24）",
+				"reward": "吊床 ×3",
+				"client": "宇宙偶像 宇宙护士 服务业",
+				"place": "火辣星",
+				"target": "候选：地球、海洋星"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/req2List_.txt 第 28 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "commission-q28",
+			"names": {
+				"zh-Hans": "带我去 ！（No.28）",
+				"zh-Hant": "帶我去 ！（No.28）"
+			},
+			"category": "护卫",
+			"stats": {
+				"weeks": 15,
+				"repeat": 12,
+				"need": "殖民星位于海洋星；宇宙信赖度为20以上；4个以上行星的居民可以来访殖民星；已完成委托带我去 ！（No.25）",
+				"reward": "细管子 ×3",
+				"client": "专业摔跤手 旅客 上班族",
+				"place": "候选：地球、海洋星",
+				"target": "火辣星"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/req2List_.txt 第 29 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "commission-q29",
+			"names": {
+				"zh-Hans": "带我去 ！（No.29）",
+				"zh-Hant": "帶我去 ！（No.29）"
+			},
+			"category": "护卫",
+			"stats": {
+				"target": "火辣星",
+				"reward": "吊床 ×3",
+				"weeks": 15,
+				"need": "宇宙信赖度为25以上；4个以上行星的居民可以来访殖民星；已完成委托带我去 ！（No.26）",
+				"place": "火辣星",
+				"client": "魔女 英雄 宇航员",
+				"repeat": 12
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/req2List_.txt 第 30 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "commission-q30",
+			"names": {
+				"zh-Hans": "带我去 ！（No.30）",
+				"zh-Hant": "帶我去 ！（No.30）"
+			},
+			"category": "护卫",
+			"stats": {
+				"weeks": 15,
+				"repeat": 12,
+				"need": "殖民星位于潮湿星；宇宙信赖度为28以上；5个以上行星的居民可以来访殖民星；已完成委托带我去 ！（No.27）",
+				"reward": "兜裆布 ×3",
+				"client": "服务业 宅急送 宇宙老人 研究员",
+				"place": "火辣星",
+				"target": "候选：地球、潮湿星"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/req2List_.txt 第 31 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "commission-q31",
+			"names": {
+				"zh-Hans": "带我去 ！（No.31）",
+				"zh-Hant": "帶我去 ！（No.31）"
+			},
+			"category": "护卫",
+			"stats": {
+				"weeks": 15,
+				"repeat": 12,
+				"need": "殖民星位于潮湿星；宇宙信赖度为32以上；5个以上行星的居民可以来访殖民星；已完成委托带我去 ！（No.28）",
+				"reward": "净水装置 ×3",
+				"client": "专业摔跤手 旅客 上班族",
+				"place": "候选：地球、潮湿星",
+				"target": "火辣星"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/req2List_.txt 第 32 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "commission-q32",
+			"names": {
+				"zh-Hans": "带我去 ！（No.32）",
+				"zh-Hant": "帶我去 ！（No.32）"
+			},
+			"category": "护卫",
+			"stats": {
+				"target": "火辣星",
+				"reward": "兜裆布 ×3",
+				"weeks": 15,
+				"need": "宇宙信赖度为35以上；5个以上行星的居民可以来访殖民星；已完成委托带我去 ！（No.29）",
+				"place": "火辣星",
+				"client": "魔女 英雄 宇航员",
+				"repeat": 12
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/req2List_.txt 第 33 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "commission-q33",
+			"names": {
+				"zh-Hans": "带我去 ！（No.33）",
+				"zh-Hant": "帶我去 ！（No.33）"
+			},
+			"category": "护卫",
+			"stats": {
+				"weeks": 15,
+				"repeat": 12,
+				"need": "殖民星位于大福星；宇宙信赖度为40以上；6个以上行星的居民可以来访殖民星；已完成委托带我去 ！（No.30）",
+				"reward": "茶杯 ×3",
+				"client": "宇宙偶像 宇宙护士 服务业",
+				"place": "火辣星",
+				"target": "候选：地球、大福星"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/req2List_.txt 第 34 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "commission-q34",
+			"names": {
+				"zh-Hans": "带我去 ！（No.34）",
+				"zh-Hant": "帶我去 ！（No.34）"
+			},
+			"category": "护卫",
+			"stats": {
+				"weeks": 15,
+				"repeat": 12,
+				"need": "殖民星位于大福星；宇宙信赖度为42以上；6个以上行星的居民可以来访殖民星；已完成委托带我去 ！（No.31）",
+				"reward": "高速运输机 ×3",
+				"client": "专业摔跤手 旅客 上班族",
+				"place": "候选：地球、大福星",
+				"target": "火辣星"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/req2List_.txt 第 35 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "commission-q35",
+			"names": {
+				"zh-Hans": "带我去 ！（No.35）",
+				"zh-Hant": "帶我去 ！（No.35）"
+			},
+			"category": "护卫",
+			"stats": {
+				"target": "火辣星",
+				"reward": "有机肥料 ×3",
+				"weeks": 15,
+				"need": "宇宙信赖度为46以上；6个以上行星的居民可以来访殖民星；已完成委托带我去 ！（No.32）",
+				"place": "火辣星",
+				"client": "魔女 英雄 宇航员",
+				"repeat": 12
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/req2List_.txt 第 36 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "commission-q36",
+			"names": {
+				"zh-Hans": "带我去 ！（No.36）",
+				"zh-Hant": "帶我去 ！（No.36）"
+			},
+			"category": "护卫",
+			"stats": {
+				"weeks": 15,
+				"repeat": 12,
+				"need": "殖民星位于双子星；宇宙信赖度为50以上；7个以上行星的居民可以来访殖民星；已完成委托带我去 ！（No.33）",
+				"reward": "发梳 ×3",
+				"client": "服务业 宅急送 宇宙老人 研究员",
+				"place": "火辣星",
+				"target": "候选：地球、双子星"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/req2List_.txt 第 37 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "commission-q37",
+			"names": {
+				"zh-Hans": "带我去 ！（No.37）",
+				"zh-Hant": "帶我去 ！（No.37）"
+			},
+			"category": "护卫",
+			"stats": {
+				"weeks": 15,
+				"repeat": 12,
+				"need": "殖民星位于双子星；宇宙信赖度为55以上；7个以上行星的居民可以来访殖民星；已完成委托带我去 ！（No.34）",
+				"reward": "大规模照明 ×3",
+				"client": "专业摔跤手 旅客 上班族",
+				"place": "候选：地球、双子星",
+				"target": "火辣星"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/req2List_.txt 第 38 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "commission-q38",
+			"names": {
+				"zh-Hans": "带我去 ！（No.38）",
+				"zh-Hant": "帶我去 ！（No.38）"
+			},
+			"category": "护卫",
+			"stats": {
+				"target": "火辣星",
+				"reward": "脱壳机 ×3",
+				"weeks": 15,
+				"need": "宇宙信赖度为60以上；7个以上行星的居民可以来访殖民星；已完成委托带我去 ！（No.35）",
+				"place": "火辣星",
+				"client": "魔女 英雄 宇航员",
+				"repeat": 12
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/req2List_.txt 第 39 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "commission-q39",
+			"names": {
+				"zh-Hans": "带我去 ！（No.39）",
+				"zh-Hant": "帶我去 ！（No.39）"
+			},
+			"category": "护卫",
+			"stats": {
+				"weeks": 15,
+				"repeat": 12,
+				"need": "殖民星位于冰冻星；宇宙信赖度为65以上；8个以上行星的居民可以来访殖民星；已完成委托带我去 ！（No.36）",
+				"reward": "高级手巾 ×3",
+				"client": "服务业 宅急送 宇宙老人 研究员",
+				"place": "火辣星",
+				"target": "候选：地球、冰冻星"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/req2List_.txt 第 40 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "commission-q40",
+			"names": {
+				"zh-Hans": "带我去 ！（No.40）",
+				"zh-Hant": "帶我去 ！（No.40）"
+			},
+			"category": "护卫",
+			"stats": {
+				"weeks": 15,
+				"repeat": 12,
+				"need": "殖民星位于冰冻星；宇宙信赖度为70以上；8个以上行星的居民可以来访殖民星；已完成委托带我去 ！（No.37）",
+				"reward": "银 ×3",
+				"client": "专业摔跤手 旅客 上班族",
+				"place": "候选：地球、冰冻星",
+				"target": "火辣星"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/req2List_.txt 第 41 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "commission-q41",
+			"names": {
+				"zh-Hans": "带我去 ！（No.41）",
+				"zh-Hant": "帶我去 ！（No.41）"
+			},
+			"category": "护卫",
+			"stats": {
+				"target": "火辣星",
+				"reward": "拖拉机 ×3",
+				"weeks": 15,
+				"need": "宇宙信赖度为75以上；8个以上行星的居民可以来访殖民星；已完成委托带我去 ！（No.38）",
+				"place": "火辣星",
+				"client": "魔女 英雄 宇航员",
+				"repeat": 12
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/req2List_.txt 第 42 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "commission-q42",
+			"names": {
+				"zh-Hans": "带我去 ！（No.42）",
+				"zh-Hant": "帶我去 ！（No.42）"
+			},
+			"category": "护卫",
+			"stats": {
+				"weeks": 15,
+				"repeat": 12,
+				"need": "殖民星位于土豪星；宇宙信赖度为78以上；9个以上行星的居民可以来访殖民星；已完成委托带我去 ！（No.39）",
+				"reward": "园艺书籍 ×3",
+				"client": "宅急送 宇宙老人 研究员",
+				"place": "火辣星",
+				"target": "候选：地球、土豪星"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/req2List_.txt 第 43 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "commission-q43",
+			"names": {
+				"zh-Hans": "带我去 ！（No.43）",
+				"zh-Hant": "帶我去 ！（No.43）"
+			},
+			"category": "护卫",
+			"stats": {
+				"weeks": 15,
+				"repeat": 12,
+				"need": "殖民星位于土豪星；宇宙信赖度为82以上；9个以上行星的居民可以来访殖民星；已完成委托带我去 ！（No.40）",
+				"reward": "桑拿房 ×3",
+				"client": "专业摔跤手 旅客 上班族",
+				"place": "候选：地球、土豪星",
+				"target": "火辣星"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/req2List_.txt 第 44 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "commission-q44",
+			"names": {
+				"zh-Hans": "带我去 ！（No.44）",
+				"zh-Hant": "帶我去 ！（No.44）"
+			},
+			"category": "护卫",
+			"stats": {
+				"target": "火辣星",
+				"reward": "巨石 ×3",
+				"weeks": 15,
+				"need": "宇宙信赖度为85以上；9个以上行星的居民可以来访殖民星；已完成委托带我去 ！（No.41）",
+				"place": "火辣星",
+				"client": "魔女 英雄 宇航员",
+				"repeat": 12
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/req2List_.txt 第 45 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "commission-q45",
+			"names": {
+				"zh-Hans": "人手不足……",
+				"zh-Hant": "人手不足……",
+				"ja": "人手がたりないのです…。",
+				"en": "We're shorthanded..."
+			},
+			"category": "配送",
+			"stats": {
+				"target": "火辣星",
+				"reward": "动物诱捕器 ×2",
+				"weeks": 15,
+				"need": "宇宙信赖度为5以上；殖民星位于地球；1个以上行星的居民可以来访殖民星",
+				"items": "开罗君 ×10",
+				"client": "阿布法拉国王 豚骨太郎 宇宙乐团",
+				"repeat": 12
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/req2List_.txt 第 46 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "commission-q46",
+			"names": {
+				"zh-Hans": "人手不足……（No.46）"
+			},
+			"category": "配送",
+			"stats": {
+				"target": "火辣星",
+				"reward": "动物诱捕器 ×2",
+				"weeks": 15,
+				"need": "宇宙信赖度为10以上；殖民星位于火辣星；已完成委托人手不足……；1个以上行星的居民可以来访殖民星",
+				"items": "开罗君 ×20",
+				"client": "阿布法拉国王 豚骨太郎 宇宙乐团",
+				"repeat": 12
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/req2List_.txt 第 47 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "commission-q47",
+			"names": {
+				"zh-Hans": "人手不足……（No.47）"
+			},
+			"category": "配送",
+			"stats": {
+				"target": "火辣星",
+				"reward": "动物诱捕器 ×3",
+				"weeks": 15,
+				"need": "2个以上行星的居民可以来访殖民星；已完成委托人手不足……（No.46）",
+				"items": "开罗君 ×25",
+				"client": "阿布法拉国王 豚骨太郎 宇宙乐团",
+				"repeat": 12
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/req2List_.txt 第 48 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "commission-q48",
+			"names": {
+				"zh-Hans": "人手不足……（No.48）"
+			},
+			"category": "配送",
+			"stats": {
+				"target": "火辣星",
+				"reward": "动物诱捕器 ×3",
+				"weeks": 15,
+				"need": "3个以上行星的居民可以来访殖民星；已完成委托人手不足……（No.47）",
+				"items": "开罗君 ×35",
+				"client": "阿布法拉国王 豚骨太郎 宇宙乐团",
+				"repeat": 12
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/req2List_.txt 第 49 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "commission-q49",
+			"names": {
+				"zh-Hans": "人手不足……（No.49）"
+			},
+			"category": "配送",
+			"stats": {
+				"target": "火辣星",
+				"reward": "捕兽器 ×2",
+				"weeks": 15,
+				"need": "3个以上行星的居民可以来访殖民星；已完成委托人手不足……（No.48）",
+				"items": "开罗君 ×50",
+				"client": "阿布法拉国王 豚骨太郎 宇宙乐团",
+				"repeat": 12
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/req2List_.txt 第 50 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "commission-q50",
+			"names": {
+				"zh-Hans": "人手不足……（No.50）"
+			},
+			"category": "配送",
+			"stats": {
+				"target": "火辣星",
+				"reward": "捕兽器 ×2",
+				"weeks": 15,
+				"need": "4个以上行星的居民可以来访殖民星；已完成委托人手不足……（No.49）",
+				"items": "开罗君 ×60",
+				"client": "阿布法拉国王 豚骨太郎 宇宙乐团",
+				"repeat": 12
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/req2List_.txt 第 51 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "commission-q51",
+			"names": {
+				"zh-Hans": "人手不足……（No.51）"
+			},
+			"category": "配送",
+			"stats": {
+				"target": "火辣星",
+				"reward": "捕兽器 ×2",
+				"weeks": 15,
+				"need": "5个以上行星的居民可以来访殖民星；已完成委托人手不足……（No.50）",
+				"items": "开罗君 ×80",
+				"client": "阿布法拉国王 豚骨太郎 宇宙乐团",
+				"repeat": 12
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/req2List_.txt 第 52 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "commission-q52",
+			"names": {
+				"zh-Hans": "人手不足……（No.52）"
+			},
+			"category": "配送",
+			"stats": {
+				"target": "火辣星",
+				"reward": "捕兽器 ×2",
+				"weeks": 15,
+				"need": "6个以上行星的居民可以来访殖民星；已完成委托人手不足……（No.51）",
+				"items": "开罗君 ×100",
+				"client": "阿布法拉国王 豚骨太郎 宇宙乐团",
+				"repeat": 12
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/req2List_.txt 第 53 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "commission-q53",
+			"names": {
+				"zh-Hans": "人手不足……（No.53）"
+			},
+			"category": "配送",
+			"stats": {
+				"target": "火辣星",
+				"reward": "怪物诱捕器 ×2",
+				"weeks": 15,
+				"need": "7个以上行星的居民可以来访殖民星；已完成委托人手不足……（No.52）",
+				"items": "开罗君 ×120",
+				"client": "阿布法拉国王 豚骨太郎 宇宙乐团",
+				"repeat": 12
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/req2List_.txt 第 54 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "commission-q54",
+			"names": {
+				"zh-Hans": "人手不足……（No.54）"
+			},
+			"category": "配送",
+			"stats": {
+				"target": "火辣星",
+				"reward": "怪物诱捕器 ×2",
+				"weeks": 15,
+				"need": "8个以上行星的居民可以来访殖民星；已完成委托人手不足……（No.53）",
+				"items": "开罗君 ×150",
+				"client": "阿布法拉国王 豚骨太郎 宇宙乐团",
+				"repeat": 12
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/req2List_.txt 第 55 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "commission-q55",
+			"names": {
+				"zh-Hans": "人手不足……（No.55）"
+			},
+			"category": "配送",
+			"stats": {
+				"target": "火辣星",
+				"reward": "怪物诱捕器 ×2",
+				"weeks": 15,
+				"need": "宇宙信赖度为80以上；8个以上行星的居民可以来访殖民星；已完成委托人手不足……（No.54）",
+				"items": "开罗君 ×200",
+				"client": "阿布法拉国王 豚骨太郎 宇宙乐团",
+				"repeat": 12
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/req2List_.txt 第 56 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "commission-q56",
+			"names": {
+				"zh-Hans": "人手不足……（No.56）"
+			},
+			"category": "配送",
+			"stats": {
+				"target": "火辣星",
+				"reward": "歪罗球 ×2",
+				"weeks": 15,
+				"need": "9个以上行星的居民可以来访殖民星；已完成委托人手不足……（No.55）",
+				"items": "开罗君 ×500",
+				"client": "阿布法拉国王 豚骨太郎 宇宙乐团",
+				"repeat": 12
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/req2List_.txt 第 57 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "commission-q57",
+			"names": {
+				"zh-Hans": "请把知识点数送来。",
+				"zh-Hant": "請提交知識點數。",
+				"ja": "知識ポイントを届けて下さい。",
+				"en": "Please deliver info points."
+			},
+			"category": "配送",
+			"stats": {
+				"target": "火辣星",
+				"reward": "持有现金500",
+				"weeks": 15,
+				"need": "宇宙信赖度为8以上；1个以上行星的居民可以来访殖民星",
+				"items": "知识点数 ×10",
+				"client": "法兰昄 慕容雪 魔女",
+				"repeat": 12
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/req2List_.txt 第 58 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "commission-q58",
+			"names": {
+				"zh-Hans": "请把知识点数送来。（No.58）",
+				"zh-Hant": "請提交知識點數。（No.58）"
+			},
+			"category": "配送",
+			"stats": {
+				"target": "火辣星",
+				"reward": "持有现金1,000",
+				"weeks": 15,
+				"need": "宇宙信赖度为20以上；2个以上行星的居民可以来访殖民星；已完成委托请把知识点数送来。",
+				"items": "知识点数 ×30",
+				"client": "法兰昄 慕容雪 魔女",
+				"repeat": 12
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/req2List_.txt 第 59 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "commission-q59",
+			"names": {
+				"zh-Hans": "请把知识点数送来。（No.59）",
+				"zh-Hant": "請提交知識點數。（No.59）"
+			},
+			"category": "配送",
+			"stats": {
+				"target": "火辣星",
+				"reward": "持有现金3,000",
+				"weeks": 15,
+				"need": "宇宙信赖度为35以上；3个以上行星的居民可以来访殖民星；已完成委托请把知识点数送来。（No.58）",
+				"items": "知识点数 ×50",
+				"client": "法兰昄 慕容雪 魔女",
+				"repeat": 12
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/req2List_.txt 第 60 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "commission-q60",
+			"names": {
+				"zh-Hans": "请把知识点数送来。（No.60）",
+				"zh-Hant": "請提交知識點數。（No.60）"
+			},
+			"category": "配送",
+			"stats": {
+				"target": "火辣星",
+				"reward": "持有现金5,000",
+				"weeks": 15,
+				"need": "宇宙信赖度为50以上；4个以上行星的居民可以来访殖民星；已完成委托请把知识点数送来。（No.59）",
+				"items": "知识点数 ×150",
+				"client": "法兰昄 慕容雪 魔女",
+				"repeat": 12
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/req2List_.txt 第 61 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "commission-q61",
+			"names": {
+				"zh-Hans": "请把 送来。",
+				"zh-Hant": "請提交 。"
+			},
+			"category": "配送",
+			"stats": {
+				"target": "火辣星",
+				"reward": "金色的纸箱",
+				"weeks": 15,
+				"need": "2个以上行星的居民可以来访殖民星",
+				"items": "坐垫 ×3",
+				"client": "包田高 美食国王",
+				"repeat": 12
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/req2List_.txt 第 62 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "commission-q62",
+			"names": {
+				"zh-Hans": "请把 送来。（No.62）",
+				"zh-Hant": "請提交 。（No.62）"
+			},
+			"category": "配送",
+			"stats": {
+				"target": "火辣星",
+				"reward": "蝙蝠的翅膀",
+				"weeks": 15,
+				"need": "3个以上行星的居民可以来访殖民星",
+				"items": "学习套装 ×3",
+				"client": "包田高 美食国王",
+				"repeat": 12
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/req2List_.txt 第 63 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "commission-q63",
+			"names": {
+				"zh-Hans": "请把 送来。（No.63）",
+				"zh-Hant": "請提交 。（No.63）"
+			},
+			"category": "配送",
+			"stats": {
+				"target": "火辣星",
+				"reward": "高筒礼帽",
+				"weeks": 15,
+				"need": "3个以上行星的居民可以来访殖民星；已完成委托请把 送来。",
+				"items": "锄头 ×3",
+				"client": "包田高 美食国王",
+				"repeat": 12
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/req2List_.txt 第 64 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "commission-q64",
+			"names": {
+				"zh-Hans": "请把 送来。（No.64）",
+				"zh-Hant": "請提交 。（No.64）"
+			},
+			"category": "配送",
+			"stats": {
+				"target": "火辣星",
+				"reward": "手机",
+				"weeks": 15,
+				"need": "4个以上行星的居民可以来访殖民星；已完成委托请把 送来。",
+				"items": "收纳盒 ×3",
+				"client": "包田高 美食国王 章鱼星人",
+				"repeat": 12
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/req2List_.txt 第 65 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "commission-q65",
+			"names": {
+				"zh-Hans": "请把 送来。（No.65）",
+				"zh-Hant": "請提交 。（No.65）"
+			},
+			"category": "配送",
+			"stats": {
+				"target": "火辣星",
+				"reward": "老旧的工具",
+				"weeks": 15,
+				"need": "4个以上行星的居民可以来访殖民星；已完成委托请把 送来。（No.62）",
+				"items": "学习辞典 ×3",
+				"client": "包田高 美食国王 章鱼星人",
+				"repeat": 12
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/req2List_.txt 第 66 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "commission-q66",
+			"names": {
+				"zh-Hans": "请把 送来。（No.66）",
+				"zh-Hant": "請提交 。（No.66）"
+			},
+			"category": "配送",
+			"stats": {
+				"target": "火辣星",
+				"reward": "手里剑",
+				"weeks": 15,
+				"need": "5个以上行星的居民可以来访殖民星；已完成委托请把 送来。（No.62）",
+				"items": "塑料帐篷 ×3",
+				"client": "包田高 美食国王 章鱼星人",
+				"repeat": 12
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/req2List_.txt 第 67 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "commission-q67",
+			"names": {
+				"zh-Hans": "请把 送来。（No.67）",
+				"zh-Hant": "請提交 。（No.67）"
+			},
+			"category": "配送",
+			"stats": {
+				"target": "火辣星",
+				"reward": "发光水晶",
+				"weeks": 15,
+				"need": "5个以上行星的居民可以来访殖民星；已完成委托请把 送来。（No.63）",
+				"items": "吊床 ×3",
+				"client": "包田高 美食国王 章鱼星人",
+				"repeat": 12
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/req2List_.txt 第 68 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "commission-q68",
+			"names": {
+				"zh-Hans": "请把 送来。（No.68）",
+				"zh-Hant": "請提交 。（No.68）"
+			},
+			"category": "配送",
+			"stats": {
+				"target": "火辣星",
+				"reward": "火箭烟花",
+				"weeks": 15,
+				"need": "6个以上行星的居民可以来访殖民星；已完成委托请把 送来。（No.63）",
+				"items": "细管子 ×3",
+				"client": "包田高 美食国王 章鱼星人",
+				"repeat": 12
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/req2List_.txt 第 69 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "commission-q69",
+			"names": {
+				"zh-Hans": "请把 送来。（No.69）",
+				"zh-Hant": "請提交 。（No.69）"
+			},
+			"category": "配送",
+			"stats": {
+				"target": "火辣星",
+				"reward": "礼花弹",
+				"weeks": 15,
+				"need": "6个以上行星的居民可以来访殖民星；已完成委托请把 送来。（No.64）",
+				"items": "吊床 ×3",
+				"client": "包田高 美食国王 章鱼星人",
+				"repeat": 12
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/req2List_.txt 第 70 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "commission-q70",
+			"names": {
+				"zh-Hans": "请把 送来。（No.70）",
+				"zh-Hant": "請提交 。（No.70）"
+			},
+			"category": "配送",
+			"stats": {
+				"target": "火辣星",
+				"reward": "安全注射器",
+				"weeks": 15,
+				"need": "7个以上行星的居民可以来访殖民星；已完成委托请把 送来。（No.64）",
+				"items": "兜裆布 ×3",
+				"client": "包田高 美食国王 章鱼星人",
+				"repeat": 12
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/req2List_.txt 第 71 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "commission-q71",
+			"names": {
+				"zh-Hans": "请把 送来。（No.71）",
+				"zh-Hant": "請提交 。（No.71）"
+			},
+			"category": "配送",
+			"stats": {
+				"target": "火辣星",
+				"reward": "假胡子",
+				"weeks": 15,
+				"need": "7个以上行星的居民可以来访殖民星；已完成委托请把 送来。（No.65）",
+				"items": "净水装置 ×3",
+				"client": "包田高 美食国王 章鱼星人",
+				"repeat": 12
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/req2List_.txt 第 72 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "commission-q72",
+			"names": {
+				"zh-Hans": "请把 送来。（No.72）",
+				"zh-Hant": "請提交 。（No.72）"
+			},
+			"category": "配送",
+			"stats": {
+				"target": "火辣星",
+				"reward": "厚重的车轮",
+				"weeks": 15,
+				"need": "8个以上行星的居民可以来访殖民星；已完成委托请把 送来。（No.65）",
+				"items": "兜裆布 ×3",
+				"client": "包田高 美食国王 章鱼星人",
+				"repeat": 12
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/req2List_.txt 第 73 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "commission-q73",
+			"names": {
+				"zh-Hans": "请把 送来。（No.73）",
+				"zh-Hant": "請提交 。（No.73）"
+			},
+			"category": "配送",
+			"stats": {
+				"target": "火辣星",
+				"reward": "高度数眼镜",
+				"weeks": 15,
+				"need": "8个以上行星的居民可以来访殖民星；已完成委托请把 送来。（No.66）",
+				"items": "茶杯 ×3",
+				"client": "包田高 美食国王 章鱼星人",
+				"repeat": 12
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/req2List_.txt 第 74 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "commission-q74",
+			"names": {
+				"zh-Hans": "请把 送来。（No.74）",
+				"zh-Hant": "請提交 。（No.74）"
+			},
+			"category": "配送",
+			"stats": {
+				"target": "火辣星",
+				"reward": "天鹅摆设",
+				"weeks": 15,
+				"need": "8个以上行星的居民可以来访殖民星；已完成委托请把 送来。（No.66）",
+				"items": "高速运输机 ×3",
+				"client": "包田高 美食国王 章鱼星人",
+				"repeat": 12
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/req2List_.txt 第 75 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "commission-q75",
+			"names": {
+				"zh-Hans": "请把 送来。（No.75）",
+				"zh-Hant": "請提交 。（No.75）"
+			},
+			"category": "配送",
+			"stats": {
+				"target": "火辣星",
+				"reward": "月代头假发",
+				"weeks": 15,
+				"need": "9个以上行星的居民可以来访殖民星；已完成委托请把 送来。（No.67）",
+				"items": "有机肥料 ×3",
+				"client": "包田高 美食国王 章鱼星人",
+				"repeat": 12
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/req2List_.txt 第 76 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "commission-q76",
+			"names": {
+				"zh-Hans": "请把 送来。（No.76）",
+				"zh-Hant": "請提交 。（No.76）"
+			},
+			"category": "配送",
+			"stats": {
+				"target": "火辣星",
+				"reward": "鸽子羽毛",
+				"weeks": 15,
+				"need": "9个以上行星的居民可以来访殖民星；已完成委托请把 送来。（No.67）",
+				"items": "发梳 ×3",
+				"client": "包田高 美食国王 章鱼星人",
+				"repeat": 12
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/req2List_.txt 第 77 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "commission-q77",
+			"names": {
+				"zh-Hans": "请把钱送来。",
+				"zh-Hant": "請提交錢。",
+				"ja": "お金を届けてください。",
+				"en": "Please deliver some money."
+			},
+			"category": "配送",
+			"stats": {
+				"target": "地球",
+				"reward": "手里剑 ×2；火箭烟花 ×2",
+				"weeks": 15,
+				"need": "宇宙信赖度为50以上；5个以上行星的居民可以来访殖民星",
+				"items": "持有现金5,000",
+				"client": "秘山秘书子",
+				"repeat": 12
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/req2List_.txt 第 78 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		}
+	]
+}

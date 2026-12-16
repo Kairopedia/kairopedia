@@ -1,0 +1,5857 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "biz-builder-delux",
+	"type": "product",
+	"label": "商品（等级1→99）",
+	"columns": {
+		"price": {
+			"label": "价格"
+		},
+		"appeal": {
+			"label": "魅力"
+		},
+		"quality": {
+			"label": "品质"
+		},
+		"efficiency": {
+			"label": "效率（推测）"
+		},
+		"material": {
+			"label": "材料"
+		},
+		"get": {
+			"label": "获取途径"
+		},
+		"base": {
+			"label": "研究基础商品"
+		},
+		"items": {
+			"label": "研究所需道具"
+		},
+		"teacher": {
+			"label": "传授配方的常客"
+		}
+	},
+	"items": [
+		{
+			"id": "product-g1",
+			"names": {
+				"zh-Hans": "运动饮料",
+				"zh-Hant": "運動飲料",
+				"ja": "スポーツ飲料",
+				"en": "Sports Drink"
+			},
+			"category": "全店铺形态均有售",
+			"stats": {
+				"price": "200 → 400 G",
+				"appeal": "10 → 100",
+				"quality": "5 → 50",
+				"efficiency": "2 → 30",
+				"get": "最初即有"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 2 行（编号 1）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g2",
+			"names": {
+				"zh-Hans": "碳酸饮料",
+				"zh-Hant": "碳酸飲料",
+				"ja": "炭酸飲料",
+				"en": "Soda"
+			},
+			"category": "全店铺形态均有售",
+			"stats": {
+				"price": "200 → 500 G",
+				"appeal": "10 → 70",
+				"quality": "5 → 30",
+				"efficiency": "2 → 30",
+				"get": "研究配方",
+				"base": "运动饮料",
+				"items": "清爽香甜料×2"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 3 行（编号 2）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 goodsCombiData.txt 第 1 行（编号 0）"
+		},
+		{
+			"id": "product-g3",
+			"names": {
+				"zh-Hans": "咖啡饮料",
+				"zh-Hant": "咖啡飲料",
+				"ja": "コーヒー飲料",
+				"en": "Coffee Drink"
+			},
+			"category": "全店铺形态均有售",
+			"stats": {
+				"price": "200 → 600 G",
+				"appeal": "10 → 120",
+				"quality": "5 → 60",
+				"efficiency": "2 → 30",
+				"get": "研究配方",
+				"base": "碳酸饮料",
+				"items": "果汁行业报、高级谷物、鸡蛋和牛奶",
+				"teacher": "时装模特"
+			},
+			"note": "没有碳酸饮料时，先用运动饮料搭配清爽香甜料×2研究。600,000G是吸引时装模特的电影院广告费，不是咖啡饮料的研究费。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 4 行（编号 3）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 goodsCombiData.txt 第 2 行（编号 1）、guestData.txt 第 59 行（编号 58）"
+		},
+		{
+			"id": "product-g4",
+			"names": {
+				"zh-Hans": "攻略书",
+				"zh-Hant": "攻略本",
+				"ja": "攻略本",
+				"en": "Game Guide"
+			},
+			"category": "游戏商店",
+			"stats": {
+				"price": "300 → 600 G",
+				"appeal": "15 → 70",
+				"quality": "15 → 70",
+				"efficiency": "5 → 75",
+				"material": "杂志×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 5 行（编号 4）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g5",
+			"names": {
+				"zh-Hans": "动作游戏",
+				"zh-Hant": "動作遊戲",
+				"ja": "アクションゲーム",
+				"en": "Action Game"
+			},
+			"category": "游戏商店",
+			"stats": {
+				"price": "1,100 → 7,900 G",
+				"appeal": "60 → 500",
+				"quality": "20 → 200",
+				"efficiency": "1 → 15",
+				"material": "游戏软件×1",
+				"get": "最初即有"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 6 行（编号 5）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g6",
+			"names": {
+				"zh-Hans": "角色扮演游戏",
+				"zh-Hant": "RPG",
+				"en": "RPG"
+			},
+			"category": "游戏商店",
+			"stats": {
+				"price": "1,300 → 9,300 G",
+				"appeal": "70 → 500",
+				"quality": "20 → 200",
+				"efficiency": "1 → 15",
+				"material": "游戏软件×2",
+				"get": "出现条件：冒险游戏 达到等级 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 7 行（编号 6）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g7",
+			"names": {
+				"zh-Hans": "消除类游戏",
+				"zh-Hant": "消除類遊戲",
+				"ja": "パズルゲーム",
+				"en": "Puzzle Game"
+			},
+			"category": "游戏商店",
+			"stats": {
+				"price": "800 → 5,700 G",
+				"appeal": "50 → 500",
+				"quality": "15 → 150",
+				"efficiency": "1 → 15",
+				"material": "游戏软件×1",
+				"get": "最初即有"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 8 行（编号 7）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g8",
+			"names": {
+				"zh-Hans": "冒险游戏",
+				"zh-Hant": "冒險遊戲",
+				"ja": "アドベンチャー",
+				"en": "Adventure"
+			},
+			"category": "游戏商店",
+			"stats": {
+				"price": "1,100 → 7,900 G",
+				"appeal": "60 → 500",
+				"quality": "20 → 200",
+				"efficiency": "1 → 15",
+				"material": "游戏软件×1",
+				"get": "研究配方",
+				"base": "攻略书",
+				"items": "游戏的知识、育儿书",
+				"teacher": "教导主任"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 9 行（编号 8）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 goodsCombiData.txt 第 3 行（编号 2）、guestData.txt 第 41 行（编号 40）"
+		},
+		{
+			"id": "product-g9",
+			"names": {
+				"zh-Hans": "模拟游戏",
+				"zh-Hant": "模擬遊戲",
+				"ja": "シミュレーション",
+				"en": "Simulation"
+			},
+			"category": "游戏商店",
+			"stats": {
+				"price": "1,300 → 9,300 G",
+				"appeal": "70 → 500",
+				"quality": "20 → 200",
+				"efficiency": "1 → 15",
+				"material": "游戏软件×2",
+				"get": "出现条件：棋盘游戏 达到等级 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 10 行（编号 9）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g10",
+			"names": {
+				"zh-Hans": "射击游戏",
+				"zh-Hant": "射擊遊戲",
+				"ja": "シューティング",
+				"en": "Shooter"
+			},
+			"category": "游戏商店",
+			"stats": {
+				"price": "600 → 4,300 G",
+				"appeal": "40 → 400",
+				"quality": "15 → 150",
+				"efficiency": "1 → 15",
+				"material": "游戏软件×1",
+				"get": "最初即有"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 11 行（编号 10）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g11",
+			"names": {
+				"zh-Hans": "体育游戏",
+				"zh-Hant": "體育遊戲",
+				"ja": "スポーツゲーム",
+				"en": "Sports Game"
+			},
+			"category": "游戏商店",
+			"stats": {
+				"price": "1,100 → 7,900 G",
+				"appeal": "60 → 500",
+				"quality": "20 → 200",
+				"efficiency": "1 → 15",
+				"material": "游戏软件×1",
+				"get": "研究配方",
+				"base": "聚会游戏",
+				"items": "游戏的知识、体育影碟",
+				"teacher": "忍者"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 12 行（编号 11）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 goodsCombiData.txt 第 4 行（编号 3）、guestData.txt 第 42 行（编号 41）"
+		},
+		{
+			"id": "product-g12",
+			"names": {
+				"zh-Hans": "智力竞猜游戏",
+				"zh-Hant": "搶答遊戲",
+				"ja": "クイズゲーム",
+				"en": "Quiz Game"
+			},
+			"category": "游戏商店",
+			"stats": {
+				"price": "800 → 5,700 G",
+				"appeal": "50 → 500",
+				"quality": "15 → 150",
+				"efficiency": "1 → 15",
+				"material": "游戏软件×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 13 行（编号 12）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g13",
+			"names": {
+				"zh-Hans": "棋盘游戏",
+				"zh-Hant": "棋盤遊戲",
+				"ja": "ボードゲーム",
+				"en": "Board game"
+			},
+			"category": "游戏商店",
+			"stats": {
+				"price": "500 → 3,600 G",
+				"appeal": "30 → 300",
+				"quality": "15 → 150",
+				"efficiency": "1 → 15",
+				"material": "游戏软件×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 14 行（编号 13）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g14",
+			"names": {
+				"zh-Hans": "聚会游戏",
+				"zh-Hant": "派對遊戲",
+				"ja": "パーティゲーム",
+				"en": "Party Game"
+			},
+			"category": "游戏商店",
+			"stats": {
+				"price": "600 → 4,300 G",
+				"appeal": "40 → 400",
+				"quality": "15 → 150",
+				"efficiency": "1 → 15",
+				"material": "游戏软件×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 15 行（编号 14）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g15",
+			"names": {
+				"zh-Hans": "二手游戏",
+				"zh-Hant": "二手遊戲",
+				"ja": "中古ゲーム",
+				"en": "Used Game"
+			},
+			"category": "游戏商店",
+			"stats": {
+				"price": "300 → 2,100 G",
+				"appeal": "15 → 150",
+				"quality": "15 → 150",
+				"efficiency": "5 → 75",
+				"material": "游戏软件×1",
+				"get": "研究配方",
+				"base": "消除类游戏",
+				"items": "游戏的知识、古物说明书"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 16 行（编号 15）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 goodsCombiData.txt 第 5 行（编号 4）"
+		},
+		{
+			"id": "product-g16",
+			"names": {
+				"zh-Hans": "超级珍藏版游戏",
+				"zh-Hant": "超級珍藏版遊戲",
+				"ja": "超プレミアゲーム",
+				"en": "Prem. Game"
+			},
+			"category": "游戏商店",
+			"stats": {
+				"price": "6,200 → 44,600 G",
+				"appeal": "190 → 500",
+				"quality": "40 → 400",
+				"efficiency": "3 → 45",
+				"material": "游戏软件×3",
+				"get": "出现条件：二手游戏 达到等级 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 17 行（编号 16）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g17",
+			"names": {
+				"zh-Hans": "红白机",
+				"zh-Hant": "紅灰機",
+				"ja": "ファミオン",
+				"en": "IES"
+			},
+			"category": "游戏商店",
+			"stats": {
+				"price": "2,100 → 8,400 G",
+				"appeal": "70 → 500",
+				"quality": "35 → 350",
+				"efficiency": "2 → 30",
+				"material": "电子机器×4"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 18 行（编号 17）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g18",
+			"names": {
+				"zh-Hans": "Ultra Drive",
+				"zh-Hant": "Ultra Drive",
+				"ja": "ウルトラドライブ",
+				"en": "Exodus"
+			},
+			"category": "游戏商店",
+			"stats": {
+				"price": "2,100 → 8,400 G",
+				"appeal": "70 → 500",
+				"quality": "35 → 350",
+				"efficiency": "2 → 30",
+				"material": "电子机器×4",
+				"get": "研究配方",
+				"base": "红白机",
+				"items": "游戏的知识、存储盒式磁带",
+				"teacher": "资产家"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 19 行（编号 18）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 goodsCombiData.txt 第 6 行（编号 5）、guestData.txt 第 47 行（编号 46）"
+		},
+		{
+			"id": "product-g19",
+			"names": {
+				"zh-Hans": "超级雨天堂",
+				"zh-Hant": "超級雨天堂",
+				"ja": "スーパーファミオン",
+				"en": "Super IES"
+			},
+			"category": "游戏商店",
+			"stats": {
+				"price": "4,200 → 20,100 G",
+				"appeal": "145 → 500",
+				"quality": "35 → 350",
+				"efficiency": "3 → 45",
+				"material": "电子机器×5",
+				"get": "出现条件：红白机 达到等级 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 20 行（编号 19）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g20",
+			"names": {
+				"zh-Hans": "Game Boya",
+				"zh-Hant": "GAME BOYA",
+				"ja": "ゲームボーヤ",
+				"en": "Game Kid"
+			},
+			"category": "游戏商店",
+			"stats": {
+				"price": "2,400 → 9,600 G",
+				"appeal": "110 → 500",
+				"quality": "25 → 250",
+				"efficiency": "1 → 15",
+				"material": "电子机器×3",
+				"get": "研究配方",
+				"base": "超级雨天堂",
+				"items": "游戏的知识、优盘、古物说明书",
+				"teacher": "时装设计师"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 21 行（编号 20）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 goodsCombiData.txt 第 7 行（编号 6）、guestData.txt 第 49 行（编号 48）"
+		},
+		{
+			"id": "product-g21",
+			"names": {
+				"zh-Hans": "PST",
+				"zh-Hant": "PST",
+				"ja": "プレステータス",
+				"en": "PlayStatus"
+			},
+			"category": "游戏商店",
+			"stats": {
+				"price": "3,000 → 19,200 G",
+				"appeal": "90 → 500",
+				"quality": "40 → 400",
+				"efficiency": "2 → 30",
+				"material": "电子机器×5",
+				"get": "出现条件：超级雨天堂 达到等级 3"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 22 行（编号 21）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g22",
+			"names": {
+				"zh-Hans": "世佳木星",
+				"zh-Hant": "SETA YATURN",
+				"ja": "セタガヤターン",
+				"en": "Uranus"
+			},
+			"category": "游戏商店",
+			"stats": {
+				"price": "2,900 → 11,600 G",
+				"appeal": "85 → 500",
+				"quality": "40 → 400",
+				"efficiency": "2 → 30",
+				"material": "电子机器×5",
+				"get": "出现条件：超级雨天堂 达到等级 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 23 行（编号 22）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g23",
+			"names": {
+				"zh-Hans": "梦终点",
+				"zh-Hant": "Dream Last",
+				"ja": "ドリームラスト",
+				"en": "Dreamlast"
+			},
+			"category": "游戏商店",
+			"stats": {
+				"price": "2,900 → 11,600 G",
+				"appeal": "85 → 500",
+				"quality": "40 → 400",
+				"efficiency": "2 → 30",
+				"material": "电子机器×5",
+				"get": "出现条件：世佳木星 达到等级 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 24 行（编号 23）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g24",
+			"names": {
+				"zh-Hans": "雨天堂64",
+				"zh-Hant": "雨天堂64",
+				"ja": "ウテンタウンズ64",
+				"en": "Admiral 64"
+			},
+			"category": "游戏商店",
+			"stats": {
+				"price": "3,800 → 15,200 G",
+				"appeal": "100 → 500",
+				"quality": "45 → 450",
+				"efficiency": "2 → 30",
+				"material": "电子机器×6",
+				"get": "出现条件：超级雨天堂 达到等级 10"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 25 行（编号 24）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g25",
+			"names": {
+				"zh-Hans": "PST2",
+				"zh-Hant": "PST2",
+				"ja": "プレステータス2",
+				"en": "PlayStatus 2"
+			},
+			"category": "游戏商店",
+			"stats": {
+				"price": "6,200 → 39,600 G",
+				"appeal": "190 → 500",
+				"quality": "40 → 400",
+				"efficiency": "3 → 45",
+				"material": "电子机器×6",
+				"get": "出现条件：PST 达到等级 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 26 行（编号 25）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g26",
+			"names": {
+				"zh-Hans": "REVOLUTION",
+				"zh-Hant": "REVOLUTION",
+				"ja": "ラボリューシュン",
+				"en": "Game-Box"
+			},
+			"category": "游戏商店",
+			"stats": {
+				"price": "4,500 → 18,000 G",
+				"appeal": "120 → 500",
+				"quality": "45 → 450",
+				"efficiency": "2 → 30",
+				"material": "电子机器×7",
+				"get": "研究配方",
+				"base": "雨天堂64",
+				"items": "游戏的知识、唱片盒"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 27 行（编号 26）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 goodsCombiData.txt 第 8 行（编号 7）"
+		},
+		{
+			"id": "product-g27",
+			"names": {
+				"zh-Hans": "微盒480",
+				"zh-Hant": "微盒480",
+				"ja": "マイクロックス480",
+				"en": "Microx 480"
+			},
+			"category": "游戏商店",
+			"stats": {
+				"price": "5,600 → 22,400 G",
+				"appeal": "135 → 500",
+				"quality": "50 → 500",
+				"efficiency": "2 → 30",
+				"material": "电子机器×8",
+				"get": "研究配方",
+				"base": "梦终点",
+				"items": "游戏的知识、电子现金券"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 28 行（编号 27）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 goodsCombiData.txt 第 9 行（编号 8）"
+		},
+		{
+			"id": "product-g28",
+			"names": {
+				"zh-Hans": "雨天堂DM",
+				"zh-Hant": "雨天堂DM",
+				"ja": "ウテンドウDM",
+				"en": "Intendro DM"
+			},
+			"category": "游戏商店",
+			"stats": {
+				"price": "8,300 → 53,100 G",
+				"appeal": "225 → 500",
+				"quality": "45 → 450",
+				"efficiency": "3 → 45",
+				"material": "电子机器×8",
+				"get": "出现条件：Game Boya 达到等级 15"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 29 行（编号 28）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g29",
+			"names": {
+				"zh-Hans": "PSTP",
+				"zh-Hant": "PSTP",
+				"ja": "プレスポケット",
+				"en": "Mini Status"
+			},
+			"category": "游戏商店",
+			"stats": {
+				"price": "5,600 → 22,400 G",
+				"appeal": "135 → 500",
+				"quality": "50 → 500",
+				"efficiency": "2 → 30",
+				"material": "电子机器×8",
+				"get": "出现条件：PST2 达到等级 10"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 30 行（编号 29）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g30",
+			"names": {
+				"zh-Hans": "Opportunity 512",
+				"zh-Hant": "Opportunity 512",
+				"ja": "オポチュニティ512",
+				"en": "Jupiter 512"
+			},
+			"category": "游戏商店",
+			"stats": {
+				"price": "5,800 → 34,800 G",
+				"appeal": "140 → 500",
+				"quality": "50 → 500",
+				"efficiency": "2 → 30",
+				"material": "电子机器×8",
+				"get": "研究配方",
+				"base": "PST2",
+				"items": "游戏的知识、无线网卡、育儿书"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 31 行（编号 30）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 goodsCombiData.txt 第 10 行（编号 9）"
+		},
+		{
+			"id": "product-g31",
+			"names": {
+				"zh-Hans": "PSTX",
+				"zh-Hant": "PSTX",
+				"ja": "プレイポッポX",
+				"en": "Play Popo X"
+			},
+			"category": "游戏商店",
+			"stats": {
+				"price": "6,800 → 40,800 G",
+				"appeal": "150 → 500",
+				"quality": "55 → 500",
+				"efficiency": "2 → 30",
+				"material": "电子机器×9",
+				"get": "出现条件：PST 达到等级 30"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 32 行（编号 31）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g32",
+			"names": {
+				"zh-Hans": "微盒NEO",
+				"zh-Hant": "微盒NEO",
+				"ja": "マイクロックスNEO",
+				"en": "Microx NEO"
+			},
+			"category": "游戏商店",
+			"stats": {
+				"price": "7,000 → 42,000 G",
+				"appeal": "155 → 500",
+				"quality": "55 → 500",
+				"efficiency": "2 → 30",
+				"material": "电子机器×9",
+				"get": "出现条件：微盒480 达到等级 10"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 33 行（编号 32）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g33",
+			"names": {
+				"zh-Hans": "吐司",
+				"zh-Hant": "吐司",
+				"ja": "トースト",
+				"en": "Toast"
+			},
+			"category": "汉堡店",
+			"stats": {
+				"price": "300 → 3,600 G",
+				"appeal": "15 → 180",
+				"quality": "10 → 120",
+				"efficiency": "5 → 75",
+				"material": "食材×1",
+				"get": "最初即有"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 34 行（编号 33）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g34",
+			"names": {
+				"zh-Hans": "汉堡包",
+				"zh-Hant": "漢堡",
+				"ja": "ハンバーガー",
+				"en": "Hamburger"
+			},
+			"category": "汉堡店",
+			"stats": {
+				"price": "600 → 7,200 G",
+				"appeal": "20 → 250",
+				"quality": "25 → 310",
+				"efficiency": "2 → 30",
+				"material": "食材×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 35 行（编号 34）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g35",
+			"names": {
+				"zh-Hans": "芝士汉堡包",
+				"zh-Hant": "起司漢堡",
+				"ja": "チーズバーガー",
+				"en": "Cheeseburger"
+			},
+			"category": "汉堡店",
+			"stats": {
+				"price": "600 → 7,200 G",
+				"appeal": "40 → 500",
+				"quality": "15 → 180",
+				"efficiency": "1 → 15",
+				"material": "食材×1",
+				"get": "出现条件：汉堡包 达到等级 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 36 行（编号 35）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g36",
+			"names": {
+				"zh-Hans": "蔬菜汉堡包",
+				"zh-Hant": "蔬菜漢堡",
+				"ja": "野菜バーガー",
+				"en": "Veggie Burger"
+			},
+			"category": "汉堡店",
+			"stats": {
+				"price": "1,100 → 13,200 G",
+				"appeal": "45 → 500",
+				"quality": "25 → 310",
+				"efficiency": "3 → 45",
+				"material": "食材×1",
+				"get": "研究配方",
+				"base": "汉堡包",
+				"items": "制作西餐的知识、新鲜蔬菜"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 37 行（编号 36）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 goodsCombiData.txt 第 11 行（编号 10）"
+		},
+		{
+			"id": "product-g37",
+			"names": {
+				"zh-Hans": "番茄汉堡包",
+				"zh-Hant": "番茄漢堡",
+				"ja": "トマトバーガー",
+				"en": "Tomato Burger"
+			},
+			"category": "汉堡店",
+			"stats": {
+				"price": "800 → 9,600 G",
+				"appeal": "30 → 370",
+				"quality": "25 → 310",
+				"efficiency": "2 → 30",
+				"material": "食材×1",
+				"get": "出现条件：蔬菜汉堡包 达到等级 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 38 行（编号 37）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g38",
+			"names": {
+				"zh-Hans": "贝格三明治",
+				"zh-Hant": "貝果三明治",
+				"ja": "ベーグルサンド",
+				"en": "Bagelwich"
+			},
+			"category": "汉堡店",
+			"stats": {
+				"price": "800 → 9,600 G",
+				"appeal": "30 → 370",
+				"quality": "25 → 310",
+				"efficiency": "2 → 30",
+				"material": "食材×1",
+				"get": "出现条件：薄煎饼 达到等级 10"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 39 行（编号 38）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g39",
+			"names": {
+				"zh-Hans": "3层汉堡包",
+				"zh-Hant": "3層漢堡",
+				"ja": "3段バーガー",
+				"en": "Double Burger"
+			},
+			"category": "汉堡店",
+			"stats": {
+				"price": "1,600 → 19,200 G",
+				"appeal": "70 → 500",
+				"quality": "25 → 310",
+				"efficiency": "3 → 45",
+				"material": "高级食材×2",
+				"get": "出现条件：汉堡包 达到等级 15"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 40 行（编号 39）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g40",
+			"names": {
+				"zh-Hans": "5层汉堡包",
+				"zh-Hant": "5層漢堡",
+				"ja": "5段バーガー",
+				"en": "Triple Burger"
+			},
+			"category": "汉堡店",
+			"stats": {
+				"price": "2,200 → 26,400 G",
+				"appeal": "85 → 500",
+				"quality": "30 → 370",
+				"efficiency": "3 → 45",
+				"material": "高级食材×3",
+				"get": "出现条件：芝士汉堡包 达到等级 15"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 41 行（编号 40）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g41",
+			"names": {
+				"zh-Hans": "厚肉汉堡包",
+				"zh-Hant": "厚肉漢堡包",
+				"ja": "肉厚バーガー",
+				"en": "Thick Burger"
+			},
+			"category": "汉堡店",
+			"stats": {
+				"price": "3,500 → 42,000 G",
+				"appeal": "120 → 500",
+				"quality": "35 → 430",
+				"efficiency": "3 → 45",
+				"material": "高级食材×5",
+				"get": "出现条件：3层汉堡包 达到等级 10"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 42 行（编号 41）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g42",
+			"names": {
+				"zh-Hans": "迷你披萨",
+				"zh-Hant": "迷你披薩",
+				"ja": "ミニピザ",
+				"en": "Mini Pizza"
+			},
+			"category": "汉堡店",
+			"stats": {
+				"price": "1,400 → 16,800 G",
+				"appeal": "50 → 500",
+				"quality": "30 → 370",
+				"efficiency": "2 → 30",
+				"material": "食材×3",
+				"get": "出现条件：吐司 达到等级 15"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 43 行（编号 42）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g43",
+			"names": {
+				"zh-Hans": "小薯条",
+				"zh-Hant": "薯條 小",
+				"ja": "ポテト Ｓ",
+				"en": "Fries (S)"
+			},
+			"category": "汉堡店",
+			"stats": {
+				"price": "300 → 3,600 G",
+				"appeal": "10 → 120",
+				"quality": "20 → 250",
+				"efficiency": "2 → 30",
+				"material": "食材×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 44 行（编号 43）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g44",
+			"names": {
+				"zh-Hans": "中薯条",
+				"zh-Hant": "薯條 中",
+				"ja": "ポテト Ｍ",
+				"en": "Fries (M)"
+			},
+			"category": "汉堡店",
+			"stats": {
+				"price": "400 → 4,800 G",
+				"appeal": "15 → 180",
+				"quality": "20 → 250",
+				"efficiency": "2 → 30",
+				"material": "食材×1",
+				"get": "出现条件：小薯条 达到等级 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 45 行（编号 44）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g45",
+			"names": {
+				"zh-Hans": "大薯条",
+				"zh-Hant": "薯條 大",
+				"ja": "ポテト Ｌ",
+				"en": "Fries (L)"
+			},
+			"category": "汉堡店",
+			"stats": {
+				"price": "800 → 9,600 G",
+				"appeal": "40 → 500",
+				"quality": "20 → 250",
+				"efficiency": "3 → 45",
+				"material": "食材×1",
+				"get": "研究配方",
+				"base": "中薯条",
+				"items": "制作西餐的知识、高级色拉油、新鲜蔬菜"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 46 行（编号 45）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 goodsCombiData.txt 第 12 行（编号 11）"
+		},
+		{
+			"id": "product-g46",
+			"names": {
+				"zh-Hans": "洋葱圈",
+				"zh-Hant": "洋蔥圈",
+				"ja": "オニオンリング",
+				"en": "Onion Rings"
+			},
+			"category": "汉堡店",
+			"stats": {
+				"price": "600 → 7,200 G",
+				"appeal": "20 → 250",
+				"quality": "25 → 310",
+				"efficiency": "2 → 30",
+				"material": "食材×1",
+				"get": "研究配方",
+				"base": "小薯条",
+				"items": "万能调味料、高级色拉油、新鲜蔬菜",
+				"teacher": "北国少女"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 47 行（编号 46）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 goodsCombiData.txt 第 13 行（编号 12）、guestData.txt 第 67 行（编号 66）"
+		},
+		{
+			"id": "product-g47",
+			"names": {
+				"zh-Hans": "热狗",
+				"zh-Hant": "熱狗",
+				"ja": "ホットドッグ",
+				"en": "Hot Dog"
+			},
+			"category": "汉堡店",
+			"stats": {
+				"price": "600 → 7,200 G",
+				"appeal": "40 → 500",
+				"quality": "15 → 180",
+				"efficiency": "1 → 15",
+				"material": "食材×1",
+				"get": "出现条件：三明治 达到等级 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 48 行（编号 47）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g48",
+			"names": {
+				"zh-Hans": "芝士热狗",
+				"zh-Hant": "起司熱狗",
+				"ja": "チーズドッグ",
+				"en": "Cheese Dog"
+			},
+			"category": "汉堡店",
+			"stats": {
+				"price": "700 → 8,400 G",
+				"appeal": "25 → 310",
+				"quality": "25 → 310",
+				"efficiency": "2 → 30",
+				"material": "食材×1",
+				"get": "研究配方",
+				"base": "热狗",
+				"items": "制作西餐的知识、鸡蛋和牛奶、高级谷物",
+				"teacher": "随笔作家"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 49 行（编号 48）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 goodsCombiData.txt 第 14 行（编号 13）、guestData.txt 第 31 行（编号 30）"
+		},
+		{
+			"id": "product-g49",
+			"names": {
+				"zh-Hans": "炸鸡排",
+				"zh-Hant": "炸雞排",
+				"ja": "フライドチキン",
+				"en": "Fried Chicken"
+			},
+			"category": "汉堡店",
+			"stats": {
+				"price": "400 → 4,800 G",
+				"appeal": "15 → 180",
+				"quality": "20 → 250",
+				"efficiency": "2 → 30",
+				"material": "甜味材料×1",
+				"get": "出现条件：中薯条 达到等级 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 50 行（编号 49）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g50",
+			"names": {
+				"zh-Hans": "大炸鸡排",
+				"zh-Hant": "超大雞排",
+				"ja": "ドデカチキン",
+				"en": "Jumbo Chicken"
+			},
+			"category": "汉堡店",
+			"stats": {
+				"price": "600 → 7,200 G",
+				"appeal": "30 → 370",
+				"quality": "20 → 250",
+				"efficiency": "3 → 45",
+				"material": "甜味材料×1",
+				"get": "研究配方",
+				"base": "炸鸡块",
+				"items": "制作西餐的知识、高级肉类、高级色拉油"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 51 行（编号 50）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 goodsCombiData.txt 第 15 行（编号 14）"
+		},
+		{
+			"id": "product-g51",
+			"names": {
+				"zh-Hans": "炸鸡块",
+				"zh-Hant": "炸雞塊",
+				"ja": "チキンナゲット",
+				"en": "Chicken Bites"
+			},
+			"category": "汉堡店",
+			"stats": {
+				"price": "400 → 4,800 G",
+				"appeal": "25 → 310",
+				"quality": "10 → 120",
+				"efficiency": "1 → 15",
+				"material": "甜味材料×1",
+				"get": "出现条件：小薯条 达到等级 20"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 52 行（编号 51）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g52",
+			"names": {
+				"zh-Hans": "甜甜圈",
+				"zh-Hant": "甜甜圈",
+				"ja": "ドーナツ",
+				"en": "Donut"
+			},
+			"category": "汉堡店",
+			"stats": {
+				"price": "300 → 3,600 G",
+				"appeal": "15 → 180",
+				"quality": "10 → 120",
+				"efficiency": "1 → 15",
+				"material": "甜味材料×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 53 行（编号 52）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g53",
+			"names": {
+				"zh-Hans": "巧克力甜甜圈",
+				"zh-Hant": "巧克力甜甜圈",
+				"ja": "チョコドーナツ",
+				"en": "Choco Donut"
+			},
+			"category": "汉堡店",
+			"stats": {
+				"price": "600 → 7,200 G",
+				"appeal": "25 → 310",
+				"quality": "20 → 250",
+				"efficiency": "3 → 45",
+				"material": "甜味材料×1",
+				"get": "研究配方",
+				"base": "甜甜圈",
+				"items": "汉堡包行业报、清爽香甜料、高级谷物",
+				"teacher": "美容师"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 54 行（编号 53）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 goodsCombiData.txt 第 16 行（编号 15）、guestData.txt 第 24 行（编号 23）"
+		},
+		{
+			"id": "product-g54",
+			"names": {
+				"zh-Hans": "三明治",
+				"zh-Hant": "三明治",
+				"ja": "サンドイッチ",
+				"en": "Sandwich"
+			},
+			"category": "汉堡店",
+			"stats": {
+				"price": "500 → 6,000 G",
+				"appeal": "25 → 310",
+				"quality": "15 → 180",
+				"efficiency": "5 → 75",
+				"material": "食材×1",
+				"get": "出现条件：吐司 达到等级 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 55 行（编号 54）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g55",
+			"names": {
+				"zh-Hans": "薄煎饼",
+				"zh-Hant": "鬆餅",
+				"ja": "ホットケーキ",
+				"en": "Pancakes"
+			},
+			"category": "汉堡店",
+			"stats": {
+				"price": "400 → 4,800 G",
+				"appeal": "25 → 310",
+				"quality": "10 → 120",
+				"efficiency": "1 → 15",
+				"material": "甜味材料×1",
+				"get": "研究配方",
+				"base": "热松饼",
+				"items": "汉堡包行业报、高级谷物、鸡蛋和牛奶",
+				"teacher": "体育委员"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 56 行（编号 55）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 goodsCombiData.txt 第 17 行（编号 16）、guestData.txt 第 10 行（编号 9）"
+		},
+		{
+			"id": "product-g56",
+			"names": {
+				"zh-Hans": "迷你色拉",
+				"zh-Hant": "迷你沙拉",
+				"ja": "ミニサラダ",
+				"en": "Side Salad"
+			},
+			"category": "汉堡店",
+			"stats": {
+				"price": "600 → 7,200 G",
+				"appeal": "30 → 370",
+				"quality": "20 → 250",
+				"efficiency": "3 → 45",
+				"material": "食材×2"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 57 行（编号 56）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g57",
+			"names": {
+				"zh-Hans": "热松饼",
+				"zh-Hant": "熱比斯吉",
+				"ja": "ホットビスケット",
+				"en": "Hot Biscuits"
+			},
+			"category": "汉堡店",
+			"stats": {
+				"price": "400 → 4,800 G",
+				"appeal": "15 → 180",
+				"quality": "20 → 250",
+				"efficiency": "2 → 30",
+				"material": "甜味材料×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 58 行（编号 57）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g58",
+			"names": {
+				"zh-Hans": "苹果派",
+				"zh-Hant": "蘋果派",
+				"ja": "リンゴのパイ",
+				"en": "Apple Pie"
+			},
+			"category": "汉堡店",
+			"stats": {
+				"price": "300 → 3,600 G",
+				"appeal": "10 → 120",
+				"quality": "20 → 250",
+				"efficiency": "2 → 30",
+				"material": "甜味材料×1",
+				"get": "出现条件：热松饼 达到等级 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 59 行（编号 58）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g59",
+			"names": {
+				"zh-Hans": "巧克力派",
+				"zh-Hant": "巧克力派",
+				"ja": "チョコのパイ",
+				"en": "Choco Pie"
+			},
+			"category": "汉堡店",
+			"stats": {
+				"price": "400 → 4,800 G",
+				"appeal": "15 → 180",
+				"quality": "20 → 250",
+				"efficiency": "2 → 30",
+				"material": "甜味材料×1",
+				"get": "研究配方",
+				"base": "苹果派（汉堡店）",
+				"items": "清爽香甜料、高级谷物、鸡蛋和牛奶",
+				"teacher": "乒乓社团社长"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 60 行（编号 59）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 goodsCombiData.txt 第 18 行（编号 17）、guestData.txt 第 11 行（编号 10）"
+		},
+		{
+			"id": "product-g60",
+			"names": {
+				"zh-Hans": "冰淇淋",
+				"zh-Hant": "冰淇淋",
+				"ja": "アイスクリーム",
+				"en": "Ice Cream"
+			},
+			"category": "汉堡店",
+			"stats": {
+				"price": "400 → 4,800 G",
+				"appeal": "15 → 180",
+				"quality": "20 → 250",
+				"efficiency": "3 → 45",
+				"material": "甜味材料×1",
+				"get": "最初即有"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 61 行（编号 60）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g61",
+			"names": {
+				"zh-Hans": "软冰淇淋",
+				"zh-Hant": "霜淇淋",
+				"ja": "ソフトクリーム",
+				"en": "Soft Serve"
+			},
+			"category": "汉堡店",
+			"stats": {
+				"price": "600 → 7,200 G",
+				"appeal": "25 → 310",
+				"quality": "20 → 250",
+				"efficiency": "3 → 45",
+				"material": "甜味材料×1",
+				"get": "出现条件：冰淇淋 达到等级 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 62 行（编号 61）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g62",
+			"names": {
+				"zh-Hans": "3层冰淇淋",
+				"zh-Hant": "3層冰淇淋",
+				"ja": "3段アイス",
+				"en": "Triple Cone"
+			},
+			"category": "汉堡店",
+			"stats": {
+				"price": "800 → 9,600 G",
+				"appeal": "50 → 500",
+				"quality": "15 → 180",
+				"efficiency": "1 → 15",
+				"material": "甜味材料×1",
+				"get": "出现条件：巧克力甜甜圈 达到等级 20"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 63 行（编号 62）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g63",
+			"names": {
+				"zh-Hans": "番茄汤",
+				"zh-Hant": "番茄湯",
+				"ja": "トマトスープ",
+				"en": "Tomato Juice"
+			},
+			"category": "汉堡店",
+			"stats": {
+				"price": "400 → 4,800 G",
+				"appeal": "15 → 180",
+				"quality": "20 → 250",
+				"efficiency": "2 → 30",
+				"material": "食材×1",
+				"get": "出现条件：迷你色拉 达到等级 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 64 行（编号 63）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g64",
+			"names": {
+				"zh-Hans": "玉米浓汤",
+				"zh-Hant": "玉米濃湯",
+				"ja": "コーンスープ",
+				"en": "Corn Soup"
+			},
+			"category": "汉堡店",
+			"stats": {
+				"price": "600 → 7,200 G",
+				"appeal": "20 → 250",
+				"quality": "25 → 310",
+				"efficiency": "2 → 30",
+				"material": "食材×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 65 行（编号 64）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g65",
+			"names": {
+				"zh-Hans": "碳酸果汁",
+				"zh-Hant": "碳酸果汁",
+				"ja": "炭酸ジュース",
+				"en": "Fizzy Juice"
+			},
+			"category": "汉堡店",
+			"stats": {
+				"price": "300 → 3,600 G",
+				"appeal": "15 → 180",
+				"quality": "10 → 120",
+				"efficiency": "1 → 15",
+				"material": "甜味材料×1",
+				"get": "研究配方",
+				"base": "蔬菜汁",
+				"items": "果汁行业报、清爽香甜料",
+				"teacher": "绘画名人"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 66 行（编号 65）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 goodsCombiData.txt 第 19 行（编号 18）、guestData.txt 第 4 行（编号 3）"
+		},
+		{
+			"id": "product-g66",
+			"names": {
+				"zh-Hans": "蔬菜汁",
+				"zh-Hant": "蔬菜果汁",
+				"ja": "野菜ジュース",
+				"en": "Veggie Juice"
+			},
+			"category": "汉堡店",
+			"stats": {
+				"price": "400 → 4,800 G",
+				"appeal": "25 → 310",
+				"quality": "10 → 120",
+				"efficiency": "1 → 15",
+				"material": "甜味材料×1",
+				"get": "研究配方",
+				"base": "热咖啡",
+				"items": "果汁行业报、汉堡包行业报、新鲜蔬菜",
+				"teacher": "女学生"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 67 行（编号 66）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 goodsCombiData.txt 第 20 行（编号 19）、guestData.txt 第 2 行（编号 1）"
+		},
+		{
+			"id": "product-g67",
+			"names": {
+				"zh-Hans": "热咖啡",
+				"zh-Hant": "熱咖啡",
+				"ja": "ホットコーヒー",
+				"en": "Coffee"
+			},
+			"category": "汉堡店",
+			"stats": {
+				"price": "600 → 7,200 G",
+				"appeal": "35 → 430",
+				"quality": "15 → 180",
+				"efficiency": "1 → 15",
+				"material": "甜味材料×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 68 行（编号 67）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g68",
+			"names": {
+				"zh-Hans": "女士衬衫",
+				"zh-Hant": "女士襯衫",
+				"ja": "ブラウス",
+				"en": "Blouse"
+			},
+			"category": "服饰店",
+			"stats": {
+				"price": "1,100 → 4,400 G",
+				"appeal": "60 → 450",
+				"quality": "20 → 150",
+				"efficiency": "1 → 15",
+				"material": "服饰×1",
+				"get": "最初即有"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 69 行（编号 68）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g69",
+			"names": {
+				"zh-Hans": "针织衫",
+				"zh-Hant": "針織衫",
+				"ja": "カットソーシャツ",
+				"en": "Bespoke Top"
+			},
+			"category": "服饰店",
+			"stats": {
+				"price": "1,300 → 7,800 G",
+				"appeal": "70 → 500",
+				"quality": "20 → 180",
+				"efficiency": "1 → 15",
+				"material": "服饰×2",
+				"get": "出现条件：女士衬衫 达到等级 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 70 行（编号 69）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g70",
+			"names": {
+				"zh-Hans": "红色开襟衫",
+				"zh-Hant": "紅色開襟毛衣",
+				"ja": "赤いカーディガン",
+				"en": "Red Cardigan"
+			},
+			"category": "服饰店",
+			"stats": {
+				"price": "1,100 → 6,600 G",
+				"appeal": "40 → 360",
+				"quality": "30 → 270",
+				"efficiency": "2 → 30",
+				"material": "服饰×2"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 71 行（编号 70）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g71",
+			"names": {
+				"zh-Hans": "休闲夹克衫",
+				"zh-Hant": "休閒夾克",
+				"ja": "カジュアルジャケット",
+				"en": "Casual Jacket"
+			},
+			"category": "服饰店",
+			"stats": {
+				"price": "1,800 → 10,800 G",
+				"appeal": "70 → 500",
+				"quality": "30 → 270",
+				"efficiency": "3 → 45",
+				"material": "服饰×2",
+				"get": "研究配方",
+				"base": "针织衫",
+				"items": "服饰的知识",
+				"teacher": "电视明星"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 72 行（编号 71）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 goodsCombiData.txt 第 21 行（编号 20）、guestData.txt 第 46 行（编号 45）"
+		},
+		{
+			"id": "product-g72",
+			"names": {
+				"zh-Hans": "带耳朵的卫衣",
+				"zh-Hant": "帶耳朵的連帽外套",
+				"ja": "耳付きパーカー",
+				"en": "Hooded Parka"
+			},
+			"category": "服饰店",
+			"stats": {
+				"price": "1,000 → 6,000 G",
+				"appeal": "55 → 490",
+				"quality": "20 → 180",
+				"efficiency": "5 → 75",
+				"material": "服饰×2",
+				"get": "出现条件：毛皮大衣 达到等级 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 73 行（编号 72）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g73",
+			"names": {
+				"zh-Hans": "蕾丝上衣",
+				"zh-Hant": "蕾絲邊的束腰外衣",
+				"ja": "レースのチュニック",
+				"en": "Lace Tunic"
+			},
+			"category": "服饰店",
+			"stats": {
+				"price": "1,200 → 7,200 G",
+				"appeal": "45 → 400",
+				"quality": "30 → 270",
+				"efficiency": "2 → 30",
+				"material": "服饰×2",
+				"get": "研究配方",
+				"base": "女士衬衫",
+				"items": "服饰的知识、柔软的布料",
+				"teacher": "经理"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 74 行（编号 73）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 goodsCombiData.txt 第 22 行（编号 21）、guestData.txt 第 23 行（编号 22）"
+		},
+		{
+			"id": "product-g74",
+			"names": {
+				"zh-Hans": "吊带衫",
+				"zh-Hant": "細肩帶背心",
+				"ja": "キャミソール",
+				"en": "Camisole"
+			},
+			"category": "服饰店",
+			"stats": {
+				"price": "900 → 5,400 G",
+				"appeal": "35 → 310",
+				"quality": "25 → 220",
+				"efficiency": "3 → 45",
+				"material": "服饰×1",
+				"get": "最初即有"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 75 行（编号 74）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g75",
+			"names": {
+				"zh-Hans": "毛皮大衣",
+				"zh-Hant": "毛皮大衣",
+				"ja": "毛皮のコート",
+				"en": "Fur Coat"
+			},
+			"category": "服饰店",
+			"stats": {
+				"price": "4,200 → 25,200 G",
+				"appeal": "145 → 500",
+				"quality": "35 → 310",
+				"efficiency": "3 → 45",
+				"material": "高级服饰×5",
+				"get": "研究配方",
+				"base": "长裙",
+				"items": "时装行业报、花哨的布料、皮革的素材"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 76 行（编号 75）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 goodsCombiData.txt 第 23 行（编号 22）"
+		},
+		{
+			"id": "product-g76",
+			"names": {
+				"zh-Hans": "连衣裙",
+				"zh-Hant": "連衣裙",
+				"ja": "ワンピース",
+				"en": "Dress"
+			},
+			"category": "服饰店",
+			"stats": {
+				"price": "1,100 → 6,600 G",
+				"appeal": "40 → 360",
+				"quality": "30 → 270",
+				"efficiency": "2 → 30",
+				"material": "服饰×2",
+				"get": "最初即有"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 77 行（编号 76）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g77",
+			"names": {
+				"zh-Hans": "长裙",
+				"zh-Hant": "長裙",
+				"ja": "ロングドレス",
+				"en": "Long Dress"
+			},
+			"category": "服饰店",
+			"stats": {
+				"price": "2,800 → 16,800 G",
+				"appeal": "130 → 500",
+				"quality": "25 → 220",
+				"efficiency": "1 → 15",
+				"material": "高级服饰×4",
+				"get": "出现条件：连衣裙 达到等级 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 78 行（编号 77）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g78",
+			"names": {
+				"zh-Hans": "花纹短裙",
+				"zh-Hant": "花邊裙",
+				"ja": "花柄スカート",
+				"en": "Flowery Skirt"
+			},
+			"category": "服饰店",
+			"stats": {
+				"price": "1,400 → 8,400 G",
+				"appeal": "80 → 500",
+				"quality": "20 → 180",
+				"efficiency": "1 → 15",
+				"material": "服饰×2",
+				"get": "出现条件：裙子 达到等级 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 79 行（编号 78）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g79",
+			"names": {
+				"zh-Hans": "短裤",
+				"zh-Hant": "短褲",
+				"ja": "ショートパンツ",
+				"en": "Shorts"
+			},
+			"category": "服饰店",
+			"stats": {
+				"price": "1,100 → 6,600 G",
+				"appeal": "40 → 360",
+				"quality": "30 → 270",
+				"efficiency": "2 → 30",
+				"material": "服饰×2"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 80 行（编号 79）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g80",
+			"names": {
+				"zh-Hans": "裙裤",
+				"zh-Hant": "褲裙",
+				"ja": "キュロット",
+				"en": "Culottes"
+			},
+			"category": "服饰店",
+			"stats": {
+				"price": "1,600 → 9,600 G",
+				"appeal": "90 → 500",
+				"quality": "20 → 180",
+				"efficiency": "1 → 15",
+				"material": "服饰×2",
+				"get": "研究配方",
+				"base": "短裤",
+				"items": "服饰的知识、柔软的布料",
+				"teacher": "花道家"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 81 行（编号 80）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 goodsCombiData.txt 第 24 行（编号 23）、guestData.txt 第 44 行（编号 43）"
+		},
+		{
+			"id": "product-g81",
+			"names": {
+				"zh-Hans": "紧身裙",
+				"zh-Hant": "緊身裙",
+				"ja": "タイトスカート",
+				"en": "Tight Skirt"
+			},
+			"category": "服饰店",
+			"stats": {
+				"price": "1,600 → 9,600 G",
+				"appeal": "50 → 450",
+				"quality": "35 → 310",
+				"efficiency": "2 → 30",
+				"material": "服饰×2",
+				"get": "出现条件：短裤 达到等级 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 82 行（编号 81）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g82",
+			"names": {
+				"zh-Hans": "裙子",
+				"zh-Hant": "裙子",
+				"ja": "スカート",
+				"en": "Skirt"
+			},
+			"category": "服饰店",
+			"stats": {
+				"price": "1,100 → 6,600 G",
+				"appeal": "60 → 500",
+				"quality": "20 → 180",
+				"efficiency": "1 → 15",
+				"material": "服饰×1",
+				"get": "最初即有"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 83 行（编号 82）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g83",
+			"names": {
+				"zh-Hans": "无袖连衣裙",
+				"zh-Hant": "無袖連衣裙",
+				"ja": "ジャンパースカート",
+				"en": "Bright Dress"
+			},
+			"category": "服饰店",
+			"stats": {
+				"price": "2,600 → 15,600 G",
+				"appeal": "100 → 500",
+				"quality": "30 → 270",
+				"efficiency": "3 → 45",
+				"material": "服饰×3",
+				"get": "研究配方",
+				"base": "紧身裙",
+				"items": "结实的布料",
+				"teacher": "校长"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 84 行（编号 83）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 goodsCombiData.txt 第 25 行（编号 24）、guestData.txt 第 51 行（编号 50）"
+		},
+		{
+			"id": "product-g84",
+			"names": {
+				"zh-Hans": "针织帽",
+				"zh-Hant": "針織帽",
+				"ja": "ニット帽",
+				"en": "Knit Hat"
+			},
+			"category": "服饰店",
+			"stats": {
+				"price": "900 → 5,400 G",
+				"appeal": "45 → 400",
+				"quality": "20 → 180",
+				"efficiency": "5 → 75",
+				"material": "服饰×1",
+				"get": "出现条件：长裙 达到等级 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 85 行（编号 84）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g85",
+			"names": {
+				"zh-Hans": "公主裙",
+				"zh-Hant": "公主裙",
+				"ja": "メルヘンワンピース",
+				"en": "Flowing Gown"
+			},
+			"category": "服饰店",
+			"stats": {
+				"price": "2,600 → 15,600 G",
+				"appeal": "100 → 500",
+				"quality": "30 → 270",
+				"efficiency": "3 → 45",
+				"material": "服饰×3",
+				"get": "研究配方",
+				"base": "连衣裙",
+				"items": "服饰的知识、柔软的布料、花哨的布料"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 86 行（编号 85）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 goodsCombiData.txt 第 26 行（编号 25）"
+		},
+		{
+			"id": "product-g86",
+			"names": {
+				"zh-Hans": "项链",
+				"zh-Hant": "項鍊",
+				"ja": "ネックレス",
+				"en": "Necklace"
+			},
+			"category": "服饰店",
+			"stats": {
+				"price": "6,200 → 49,600 G",
+				"appeal": "190 → 500",
+				"quality": "40 → 360",
+				"efficiency": "3 → 45",
+				"material": "高级服饰×6",
+				"get": "出现条件：针织帽 达到等级 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 87 行（编号 86）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g87",
+			"names": {
+				"zh-Hans": "轻便女鞋",
+				"zh-Hant": "輕便女鞋",
+				"ja": "パンプス",
+				"en": "Pumps"
+			},
+			"category": "服饰店",
+			"stats": {
+				"price": "4,200 → 25,200 G",
+				"appeal": "170 → 500",
+				"quality": "30 → 270",
+				"efficiency": "1 → 15",
+				"material": "高级服饰×5",
+				"get": "研究配方",
+				"base": "项链",
+				"items": "时装行业报、花哨的布料、防水素材",
+				"teacher": "高中联赛常客"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 88 行（编号 87）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 goodsCombiData.txt 第 27 行（编号 26）、guestData.txt 第 58 行（编号 57）"
+		},
+		{
+			"id": "product-g88",
+			"names": {
+				"zh-Hans": "T恤衫",
+				"zh-Hant": "T恤",
+				"ja": "Ｔシャツ",
+				"en": "T-Shirt"
+			},
+			"category": "服饰店",
+			"stats": {
+				"price": "1,600 → 9,600 G",
+				"appeal": "50 → 450",
+				"quality": "35 → 310",
+				"efficiency": "2 → 30",
+				"material": "服饰×2",
+				"get": "最初即有"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 89 行（编号 88）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g89",
+			"names": {
+				"zh-Hans": "商务装",
+				"zh-Hant": "商務襯衫",
+				"ja": "ビジネスシャツ",
+				"en": "Collared Top"
+			},
+			"category": "服饰店",
+			"stats": {
+				"price": "3,900 → 23,400 G",
+				"appeal": "135 → 500",
+				"quality": "35 → 310",
+				"efficiency": "3 → 45",
+				"material": "服饰×4",
+				"get": "研究配方",
+				"base": "格纹衬衫",
+				"items": "服饰的知识、结实的布料",
+				"teacher": "冒险家"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 90 行（编号 89）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 goodsCombiData.txt 第 28 行（编号 27）、guestData.txt 第 56 行（编号 55）"
+		},
+		{
+			"id": "product-g90",
+			"names": {
+				"zh-Hans": "运动服",
+				"zh-Hant": "運動服",
+				"ja": "ジャンパー",
+				"en": "Jacket"
+			},
+			"category": "服饰店",
+			"stats": {
+				"price": "2,700 → 16,200 G",
+				"appeal": "80 → 500",
+				"quality": "40 → 360",
+				"efficiency": "2 → 30",
+				"material": "服饰×4",
+				"get": "出现条件：格纹衬衫 达到等级 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 91 行（编号 90）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g91",
+			"names": {
+				"zh-Hans": "格纹衬衫",
+				"zh-Hant": "格紋襯衫",
+				"ja": "チェックのシャツ",
+				"en": "Check Shirt"
+			},
+			"category": "服饰店",
+			"stats": {
+				"price": "1,600 → 9,600 G",
+				"appeal": "90 → 500",
+				"quality": "20 → 180",
+				"efficiency": "1 → 15",
+				"material": "服饰×2"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 92 行（编号 91）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g92",
+			"names": {
+				"zh-Hans": "开襟衫",
+				"zh-Hant": "開襟毛衣",
+				"ja": "カーディガン",
+				"en": "Cardigan"
+			},
+			"category": "服饰店",
+			"stats": {
+				"price": "1,100 → 6,600 G",
+				"appeal": "40 → 360",
+				"quality": "30 → 270",
+				"efficiency": "2 → 30",
+				"material": "服饰×2",
+				"get": "出现条件：马甲 达到等级 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 93 行（编号 92）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g93",
+			"names": {
+				"zh-Hans": "马甲",
+				"zh-Hant": "馬甲",
+				"ja": "ベスト",
+				"en": "Vest"
+			},
+			"category": "服饰店",
+			"stats": {
+				"price": "2,800 → 16,800 G",
+				"appeal": "130 → 500",
+				"quality": "25 → 220",
+				"efficiency": "1 → 15",
+				"material": "服饰×4",
+				"get": "研究配方",
+				"base": "条纹针织衫",
+				"items": "服饰的知识、结实的布料",
+				"teacher": "医生"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 94 行（编号 93）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 goodsCombiData.txt 第 29 行（编号 28）、guestData.txt 第 54 行（编号 53）"
+		},
+		{
+			"id": "product-g94",
+			"names": {
+				"zh-Hans": "条纹针织衫",
+				"zh-Hant": "條紋針織衫",
+				"ja": "ボーダーカットソー",
+				"en": "Border Shirt"
+			},
+			"category": "服饰店",
+			"stats": {
+				"price": "1,100 → 6,600 G",
+				"appeal": "40 → 360",
+				"quality": "30 → 270",
+				"efficiency": "2 → 30",
+				"material": "服饰×2",
+				"get": "出现条件：T恤衫 达到等级 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 95 行（编号 94）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g95",
+			"names": {
+				"zh-Hans": "拉链衫",
+				"zh-Hant": "拉鍊夾克",
+				"ja": "ブルゾン",
+				"en": "Zip-Up Jacket"
+			},
+			"category": "服饰店",
+			"stats": {
+				"price": "2,600 → 15,600 G",
+				"appeal": "75 → 500",
+				"quality": "40 → 360",
+				"efficiency": "2 → 30",
+				"material": "服饰×4",
+				"get": "研究配方",
+				"base": "运动服",
+				"items": "服饰的知识、结实的布料、稀有金属素材",
+				"teacher": "针灸师"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 96 行（编号 95）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 goodsCombiData.txt 第 30 行（编号 29）、guestData.txt 第 52 行（编号 51）"
+		},
+		{
+			"id": "product-g96",
+			"names": {
+				"zh-Hans": "皮夹克",
+				"zh-Hant": "皮外套",
+				"ja": "皮ジャン",
+				"en": "L. Jacket"
+			},
+			"category": "服饰店",
+			"stats": {
+				"price": "3,800 → 22,800 G",
+				"appeal": "100 → 500",
+				"quality": "45 → 400",
+				"efficiency": "2 → 30",
+				"material": "高级服饰×6",
+				"get": "出现条件：运动服 达到等级 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 97 行（编号 96）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g97",
+			"names": {
+				"zh-Hans": "吊带式女背心",
+				"zh-Hant": "吊帶式女背心",
+				"ja": "タンクトップ",
+				"en": "Tank Top"
+			},
+			"category": "服饰店",
+			"stats": {
+				"price": "1,000 → 6,000 G",
+				"appeal": "35 → 310",
+				"quality": "30 → 270",
+				"efficiency": "2 → 30",
+				"material": "服饰×1",
+				"get": "最初即有"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 98 行（编号 97）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g98",
+			"names": {
+				"zh-Hans": "牛仔服",
+				"zh-Hant": "牛仔褲",
+				"ja": "デニム",
+				"en": "Jeans"
+			},
+			"category": "服饰店",
+			"stats": {
+				"price": "3,400 → 20,400 G",
+				"appeal": "115 → 500",
+				"quality": "35 → 310",
+				"efficiency": "3 → 45",
+				"material": "高级服饰×4",
+				"get": "研究配方",
+				"base": "皮夹克",
+				"items": "服饰的知识、牛仔布素材",
+				"teacher": "蔬菜店老板"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 99 行（编号 98）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 goodsCombiData.txt 第 31 行（编号 30）、guestData.txt 第 55 行（编号 54）"
+		},
+		{
+			"id": "product-g99",
+			"names": {
+				"zh-Hans": "格纹短裤",
+				"zh-Hant": "格紋短褲",
+				"ja": "チェックショートパンツ",
+				"en": "Check Shorts"
+			},
+			"category": "服饰店",
+			"stats": {
+				"price": "2,400 → 14,400 G",
+				"appeal": "110 → 500",
+				"quality": "25 → 220",
+				"efficiency": "1 → 15",
+				"material": "服饰×3",
+				"get": "出现条件：吊带式女背心 达到等级 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 100 行（编号 99）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g100",
+			"names": {
+				"zh-Hans": "工作裤",
+				"zh-Hant": "工作褲",
+				"ja": "作業ズボン",
+				"en": "Work Pants"
+			},
+			"category": "服饰店",
+			"stats": {
+				"price": "1,700 → 10,200 G",
+				"appeal": "55 → 490",
+				"quality": "35 → 310",
+				"efficiency": "2 → 30",
+				"material": "服饰×3"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 101 行（编号 100）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g101",
+			"names": {
+				"zh-Hans": "高档西裤",
+				"zh-Hant": "高級西裝褲",
+				"ja": "高級スラックス",
+				"en": "Fancy Slacks"
+			},
+			"category": "服饰店",
+			"stats": {
+				"price": "4,000 → 32,000 G",
+				"appeal": "160 → 500",
+				"quality": "30 → 270",
+				"efficiency": "1 → 15",
+				"material": "高级服饰×5",
+				"get": "研究配方",
+				"base": "斜纹布裤",
+				"items": "时装行业报、结实的布料、清爽的布料"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 102 行（编号 101）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 goodsCombiData.txt 第 32 行（编号 31）"
+		},
+		{
+			"id": "product-g102",
+			"names": {
+				"zh-Hans": "斜纹布裤",
+				"zh-Hant": "卡其褲",
+				"ja": "チノパン",
+				"en": "Chinos"
+			},
+			"category": "服饰店",
+			"stats": {
+				"price": "3,700 → 22,200 G",
+				"appeal": "125 → 500",
+				"quality": "35 → 310",
+				"efficiency": "3 → 45",
+				"material": "服饰×4",
+				"get": "出现条件：工作裤 达到等级 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 103 行（编号 102）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g103",
+			"names": {
+				"zh-Hans": "裤子",
+				"zh-Hant": "褲子",
+				"ja": "パンツ",
+				"en": "Underwear"
+			},
+			"category": "服饰店",
+			"stats": {
+				"price": "2,600 → 15,600 G",
+				"appeal": "100 → 500",
+				"quality": "30 → 270",
+				"efficiency": "3 → 45",
+				"material": "服饰×3",
+				"get": "研究配方",
+				"base": "格纹短裤",
+				"items": "服饰的知识、皮革的素材",
+				"teacher": "音乐家"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 104 行（编号 103）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 goodsCombiData.txt 第 33 行（编号 32）、guestData.txt 第 53 行（编号 52）"
+		},
+		{
+			"id": "product-g104",
+			"names": {
+				"zh-Hans": "手表",
+				"zh-Hant": "手錶",
+				"ja": "腕時計",
+				"en": "Watch"
+			},
+			"category": "服饰店",
+			"stats": {
+				"price": "6,200 → 49,600 G",
+				"appeal": "190 → 500",
+				"quality": "40 → 360",
+				"efficiency": "3 → 45",
+				"material": "高级服饰×6",
+				"get": "出现条件：商务装 达到等级 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 105 行（编号 104）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g105",
+			"names": {
+				"zh-Hans": "高档手表",
+				"zh-Hant": "高級手錶",
+				"ja": "高級腕時計",
+				"en": "Luxury Watch"
+			},
+			"category": "服饰店",
+			"stats": {
+				"price": "11,000 → 88,000 G",
+				"appeal": "300 → 500",
+				"quality": "45 → 400",
+				"efficiency": "1 → 15",
+				"material": "高级服饰×10",
+				"get": "研究配方",
+				"base": "手表",
+				"items": "时装行业报、稀有金属素材、防水素材"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 106 行（编号 105）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 goodsCombiData.txt 第 34 行（编号 33）"
+		},
+		{
+			"id": "product-g106",
+			"names": {
+				"zh-Hans": "高档帽子",
+				"zh-Hant": "高級帽子",
+				"ja": "高級帽子",
+				"en": "Luxury Hat"
+			},
+			"category": "服饰店",
+			"stats": {
+				"price": "5,000 → 40,000 G",
+				"appeal": "150 → 500",
+				"quality": "40 → 360",
+				"efficiency": "3 → 45",
+				"material": "高级服饰×5",
+				"get": "出现条件：商务装 达到等级 15"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 107 行（编号 106）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g107",
+			"names": {
+				"zh-Hans": "披肩",
+				"zh-Hant": "披肩",
+				"ja": "ストール",
+				"en": "Stole"
+			},
+			"category": "服饰店",
+			"stats": {
+				"price": "1,600 → 9,600 G",
+				"appeal": "50 → 450",
+				"quality": "35 → 310",
+				"efficiency": "2 → 30",
+				"material": "高级服饰×2",
+				"get": "研究配方",
+				"base": "针织帽",
+				"items": "服饰的知识、清爽的布料"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 108 行（编号 107）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 goodsCombiData.txt 第 35 行（编号 34）"
+		},
+		{
+			"id": "product-g108",
+			"names": {
+				"zh-Hans": "运动鞋",
+				"zh-Hant": "運動鞋",
+				"ja": "スニーカー",
+				"en": "Sneakers"
+			},
+			"category": "服饰店",
+			"stats": {
+				"price": "2,100 → 12,600 G",
+				"appeal": "70 → 500",
+				"quality": "35 → 310",
+				"efficiency": "2 → 30",
+				"material": "高级服饰×4",
+				"get": "出现条件：牛仔服 达到等级 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 109 行（编号 108）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g109",
+			"names": {
+				"zh-Hans": "高档运动鞋",
+				"zh-Hant": "高級運動鞋",
+				"ja": "高級スニーカー",
+				"en": "Fancy Shoes"
+			},
+			"category": "服饰店",
+			"stats": {
+				"price": "5,600 → 44,800 G",
+				"appeal": "170 → 500",
+				"quality": "40 → 360",
+				"efficiency": "3 → 45",
+				"material": "高级服饰×6",
+				"get": "研究配方",
+				"base": "运动鞋",
+				"items": "时装行业报、防水素材"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 110 行（编号 109）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 goodsCombiData.txt 第 36 行（编号 35）"
+		},
+		{
+			"id": "product-g110",
+			"names": {
+				"zh-Hans": "报纸",
+				"zh-Hant": "新聞",
+				"ja": "新聞",
+				"en": "Newspapers"
+			},
+			"category": "书店",
+			"stats": {
+				"price": "300 → 3,000 G",
+				"appeal": "10 → 50",
+				"quality": "15 → 70",
+				"efficiency": "2 → 30",
+				"material": "杂志×1",
+				"get": "最初即有"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 111 行（编号 110）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g111",
+			"names": {
+				"zh-Hans": "少年漫画杂志",
+				"zh-Hant": "少年漫畫雜誌",
+				"ja": "少年コミック誌",
+				"en": "Boys Comics"
+			},
+			"category": "书店",
+			"stats": {
+				"price": "400 → 5,600 G",
+				"appeal": "20 → 150",
+				"quality": "15 → 110",
+				"efficiency": "3 → 45",
+				"material": "杂志×1",
+				"get": "最初即有"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 112 行（编号 111）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g112",
+			"names": {
+				"zh-Hans": "少女漫画杂志",
+				"zh-Hant": "少女漫畫雜誌",
+				"ja": "少女マンガ誌",
+				"en": "Girls Comics"
+			},
+			"category": "书店",
+			"stats": {
+				"price": "300 → 4,200 G",
+				"appeal": "20 → 100",
+				"quality": "10 → 50",
+				"efficiency": "1 → 15",
+				"material": "杂志×1",
+				"get": "最初即有"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 113 行（编号 112）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g113",
+			"names": {
+				"zh-Hans": "青年杂志",
+				"zh-Hant": "青年雜誌",
+				"ja": "青年誌",
+				"en": "Teen Mags"
+			},
+			"category": "书店",
+			"stats": {
+				"price": "500 → 7,000 G",
+				"appeal": "20 → 100",
+				"quality": "20 → 100",
+				"efficiency": "2 → 30",
+				"material": "杂志×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 114 行（编号 113）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g114",
+			"names": {
+				"zh-Hans": "时装杂志",
+				"zh-Hant": "時尚雜誌",
+				"ja": "ファッション誌",
+				"en": "Fashion Mags"
+			},
+			"category": "书店",
+			"stats": {
+				"price": "600 → 8,400 G",
+				"appeal": "40 → 200",
+				"quality": "15 → 70",
+				"efficiency": "1 → 15",
+				"material": "杂志×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 115 行（编号 114）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g115",
+			"names": {
+				"zh-Hans": "娱乐杂志",
+				"zh-Hant": "娛樂雜誌",
+				"ja": "エンタメ誌",
+				"en": "Movie Mags"
+			},
+			"category": "书店",
+			"stats": {
+				"price": "400 → 5,600 G",
+				"appeal": "35 → 260",
+				"quality": "10 → 70",
+				"efficiency": "1 → 15",
+				"material": "杂志×1",
+				"get": "出现条件：少年漫画杂志 达到等级 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 116 行（编号 115）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g116",
+			"names": {
+				"zh-Hans": "信息周刊杂志",
+				"zh-Hant": "情報週刊",
+				"ja": "情報週刊誌",
+				"en": "Weekly Mags"
+			},
+			"category": "书店",
+			"stats": {
+				"price": "400 → 5,600 G",
+				"appeal": "30 → 150",
+				"quality": "10 → 50",
+				"efficiency": "1 → 15",
+				"material": "杂志×1",
+				"get": "出现条件：报纸 达到等级 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 117 行（编号 116）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g117",
+			"names": {
+				"zh-Hans": "漫画书",
+				"zh-Hant": "漫畫雜誌",
+				"ja": "コミックス",
+				"en": "Comics"
+			},
+			"category": "书店",
+			"stats": {
+				"price": "400 → 5,600 G",
+				"appeal": "20 → 100",
+				"quality": "15 → 70",
+				"efficiency": "3 → 45",
+				"material": "书籍×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 118 行（编号 117）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g118",
+			"names": {
+				"zh-Hans": "影集",
+				"zh-Hant": "寫真集",
+				"ja": "写真集",
+				"en": "Photo Book"
+			},
+			"category": "书店",
+			"stats": {
+				"price": "900 → 12,600 G",
+				"appeal": "35 → 350",
+				"quality": "25 → 250",
+				"efficiency": "2 → 30",
+				"material": "书籍×2",
+				"get": "研究配方",
+				"base": "信息周刊杂志",
+				"items": "书籍的知识、偶像照片",
+				"teacher": "摄影师"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 119 行（编号 118）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 goodsCombiData.txt 第 37 行（编号 36）、guestData.txt 第 35 行（编号 34）"
+		},
+		{
+			"id": "product-g119",
+			"names": {
+				"zh-Hans": "电视·文化杂志",
+				"zh-Hant": "電視文化雜誌",
+				"ja": "TV・カルチャー誌",
+				"en": "Culture Mags"
+			},
+			"category": "书店",
+			"stats": {
+				"price": "600 → 8,400 G",
+				"appeal": "40 → 200",
+				"quality": "15 → 70",
+				"efficiency": "1 → 15",
+				"material": "杂志×1",
+				"get": "出现条件：娱乐杂志 达到等级 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 120 行（编号 119）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g120",
+			"names": {
+				"zh-Hans": "新书",
+				"zh-Hant": "新書",
+				"ja": "新書",
+				"en": "New Books"
+			},
+			"category": "书店",
+			"stats": {
+				"price": "600 → 8,400 G",
+				"appeal": "30 → 220",
+				"quality": "20 → 150",
+				"efficiency": "3 → 45",
+				"material": "书籍×1",
+				"get": "出现条件：小说 达到等级 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 121 行（编号 120）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g121",
+			"names": {
+				"zh-Hans": "小说",
+				"zh-Hant": "小說",
+				"ja": "小説",
+				"en": "Novels"
+			},
+			"category": "书店",
+			"stats": {
+				"price": "600 → 8,400 G",
+				"appeal": "30 → 300",
+				"quality": "20 → 200",
+				"efficiency": "3 → 45",
+				"material": "书籍×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 122 行（编号 121）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g122",
+			"names": {
+				"zh-Hans": "地图·旅游杂志",
+				"zh-Hant": "地圖·旅遊雜誌",
+				"ja": "地図・旅行誌",
+				"en": "Travel Mags"
+			},
+			"category": "书店",
+			"stats": {
+				"price": "800 → 11,200 G",
+				"appeal": "50 → 250",
+				"quality": "15 → 70",
+				"efficiency": "1 → 15",
+				"material": "杂志×2",
+				"get": "出现条件：信息周刊杂志 达到等级 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 123 行（编号 122）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g123",
+			"names": {
+				"zh-Hans": "游戏杂志",
+				"zh-Hant": "遊戲雜誌",
+				"ja": "ゲーム誌",
+				"en": "Game Mags"
+			},
+			"category": "书店",
+			"stats": {
+				"price": "600 → 8,400 G",
+				"appeal": "25 → 150",
+				"quality": "20 → 120",
+				"efficiency": "2 → 30",
+				"material": "杂志×1",
+				"get": "出现条件：电视·文化杂志 达到等级 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 124 行（编号 123）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g124",
+			"names": {
+				"zh-Hans": "图画书·儿童书籍",
+				"zh-Hant": "繪本·兒童書",
+				"ja": "絵本・児童書",
+				"en": "Kids Books"
+			},
+			"category": "书店",
+			"stats": {
+				"price": "400 → 5,600 G",
+				"appeal": "35 → 280",
+				"quality": "10 → 80",
+				"efficiency": "1 → 15",
+				"material": "书籍×1",
+				"get": "研究配方",
+				"base": "少年漫画杂志",
+				"items": "书籍的知识、儿童的涂鸦",
+				"teacher": "英俊男孩"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 125 行（编号 124）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 goodsCombiData.txt 第 38 行（编号 37）、guestData.txt 第 12 行（编号 11）"
+		},
+		{
+			"id": "product-g125",
+			"names": {
+				"zh-Hans": "学习书籍",
+				"zh-Hant": "學習參考書",
+				"ja": "学習書",
+				"en": "Study Aids"
+			},
+			"category": "书店",
+			"stats": {
+				"price": "800 → 11,200 G",
+				"appeal": "50 → 200",
+				"quality": "15 → 60",
+				"efficiency": "1 → 15",
+				"material": "书籍×2",
+				"get": "出现条件：图画书·儿童书籍 达到等级 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 126 行（编号 125）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g126",
+			"names": {
+				"zh-Hans": "字典",
+				"zh-Hant": "辭典",
+				"ja": "辞書",
+				"en": "Dictionaries"
+			},
+			"category": "书店",
+			"stats": {
+				"price": "1,600 → 22,400 G",
+				"appeal": "60 → 210",
+				"quality": "30 → 100",
+				"efficiency": "2 → 30",
+				"material": "书籍×5",
+				"get": "出现条件：地图·旅游杂志 达到等级 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 127 行（编号 126）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g127",
+			"names": {
+				"zh-Hans": "图鉴",
+				"zh-Hant": "圖鑒",
+				"ja": "図鑑",
+				"en": "Field Guides"
+			},
+			"category": "书店",
+			"stats": {
+				"price": "3,000 → 48,000 G",
+				"appeal": "90 → 450",
+				"quality": "40 → 200",
+				"efficiency": "2 → 30",
+				"material": "书籍×8",
+				"get": "研究配方",
+				"base": "字典",
+				"items": "书籍的知识、便利贴、A4纸"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 128 行（编号 127）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 goodsCombiData.txt 第 39 行（编号 38）"
+		},
+		{
+			"id": "product-g128",
+			"names": {
+				"zh-Hans": "烹饪书",
+				"zh-Hant": "烹飪書",
+				"ja": "料理本",
+				"en": "Cookbooks"
+			},
+			"category": "书店",
+			"stats": {
+				"price": "1,000 → 14,000 G",
+				"appeal": "40 → 200",
+				"quality": "25 → 120",
+				"efficiency": "2 → 30",
+				"material": "书籍×3",
+				"get": "出现条件：时装杂志 达到等级 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 129 行（编号 128）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g129",
+			"names": {
+				"zh-Hans": "体育书籍",
+				"zh-Hant": "體育雜誌",
+				"ja": "スポーツ本",
+				"en": "Sports Books"
+			},
+			"category": "书店",
+			"stats": {
+				"price": "1,600 → 22,400 G",
+				"appeal": "90 → 450",
+				"quality": "20 → 100",
+				"efficiency": "1 → 15",
+				"material": "杂志×4",
+				"get": "研究配方",
+				"base": "时装杂志",
+				"items": "书籍的知识、陈旧的笔记",
+				"teacher": "女老板"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 130 行（编号 129）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 goodsCombiData.txt 第 40 行（编号 39）、guestData.txt 第 45 行（编号 44）"
+		},
+		{
+			"id": "product-g130",
+			"names": {
+				"zh-Hans": "兴趣杂志",
+				"zh-Hant": "休閒雜誌",
+				"ja": "趣味雑誌",
+				"en": "Hobby Mags"
+			},
+			"category": "书店",
+			"stats": {
+				"price": "800 → 11,200 G",
+				"appeal": "30 → 150",
+				"quality": "25 → 120",
+				"efficiency": "2 → 30",
+				"material": "杂志×2",
+				"get": "出现条件：游戏杂志 达到等级 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 131 行（编号 130）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g131",
+			"names": {
+				"zh-Hans": "围棋将棋",
+				"zh-Hant": "圍棋將棋",
+				"ja": "囲碁将棋",
+				"en": "Chess"
+			},
+			"category": "书店",
+			"stats": {
+				"price": "900 → 12,600 G",
+				"appeal": "35 → 170",
+				"quality": "25 → 120",
+				"efficiency": "2 → 30",
+				"material": "杂志×2",
+				"get": "出现条件：青年杂志 达到等级 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 132 行（编号 131）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g132",
+			"names": {
+				"zh-Hans": "电车·模型",
+				"zh-Hant": "鐵路·模型",
+				"ja": "鉄道・模型",
+				"en": "Trains/Models"
+			},
+			"category": "书店",
+			"stats": {
+				"price": "1,000 → 14,000 G",
+				"appeal": "40 → 200",
+				"quality": "25 → 120",
+				"efficiency": "2 → 30",
+				"material": "杂志×3",
+				"get": "研究配方",
+				"base": "青年杂志",
+				"items": "书籍的知识、全国的时刻表",
+				"teacher": "国王"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 133 行（编号 132）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 goodsCombiData.txt 第 41 行（编号 40）、guestData.txt 第 70 行（编号 69）"
+		},
+		{
+			"id": "product-g133",
+			"names": {
+				"zh-Hans": "实用书籍",
+				"zh-Hant": "工具書",
+				"ja": "実用書",
+				"en": "Manuals"
+			},
+			"category": "书店",
+			"stats": {
+				"price": "1,000 → 14,000 G",
+				"appeal": "40 → 200",
+				"quality": "25 → 120",
+				"efficiency": "2 → 30",
+				"material": "杂志×3",
+				"get": "研究配方",
+				"base": "围棋将棋",
+				"items": "书籍的知识、漂亮的包装纸、便利贴",
+				"teacher": "飞行员"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 134 行（编号 133）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 goodsCombiData.txt 第 42 行（编号 41）、guestData.txt 第 38 行（编号 37）"
+		},
+		{
+			"id": "product-g134",
+			"names": {
+				"zh-Hans": "钓鱼杂志",
+				"zh-Hant": "釣魚雜誌",
+				"ja": "釣り雑誌",
+				"en": "Fishing Mags"
+			},
+			"category": "书店",
+			"stats": {
+				"price": "900 → 12,600 G",
+				"appeal": "35 → 170",
+				"quality": "25 → 120",
+				"efficiency": "2 → 30",
+				"material": "杂志×2",
+				"get": "出现条件：体育书籍 达到等级 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 135 行（编号 134）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g135",
+			"names": {
+				"zh-Hans": "电子机械书籍",
+				"zh-Hant": "電子機械雜誌",
+				"ja": "電子機器本",
+				"en": "Electronics"
+			},
+			"category": "书店",
+			"stats": {
+				"price": "1,000 → 14,000 G",
+				"appeal": "40 → 200",
+				"quality": "25 → 120",
+				"efficiency": "2 → 30",
+				"material": "杂志×3",
+				"get": "出现条件：漫画书 达到等级 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 136 行（编号 135）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g136",
+			"names": {
+				"zh-Hans": "育儿书",
+				"zh-Hant": "育兒書",
+				"ja": "育児本",
+				"en": "Child Rearing"
+			},
+			"category": "书店",
+			"stats": {
+				"price": "800 → 11,200 G",
+				"appeal": "40 → 200",
+				"quality": "20 → 100",
+				"efficiency": "3 → 45",
+				"material": "书籍×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 137 行（编号 136）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g137",
+			"names": {
+				"zh-Hans": "学习外语书籍",
+				"zh-Hant": "外語學習書",
+				"ja": "外国語学習本",
+				"en": "Languages"
+			},
+			"category": "书店",
+			"stats": {
+				"price": "1,000 → 14,000 G",
+				"appeal": "40 → 200",
+				"quality": "25 → 120",
+				"efficiency": "2 → 30",
+				"material": "书籍×3",
+				"get": "出现条件：围棋将棋 达到等级 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 138 行（编号 137）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g138",
+			"names": {
+				"zh-Hans": "健康书籍",
+				"zh-Hant": "養生雜誌",
+				"ja": "健康本",
+				"en": "Health Books"
+			},
+			"category": "书店",
+			"stats": {
+				"price": "1,600 → 22,400 G",
+				"appeal": "90 → 450",
+				"quality": "20 → 100",
+				"efficiency": "1 → 15",
+				"material": "书籍×4",
+				"get": "出现条件：电车·模型 达到等级 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 139 行（编号 138）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g139",
+			"names": {
+				"zh-Hans": "旧书",
+				"zh-Hant": "舊書",
+				"ja": "古書",
+				"en": "Classics"
+			},
+			"category": "书店",
+			"stats": {
+				"price": "7,000 → 99,999 G",
+				"appeal": "190 → 500",
+				"quality": "45 → 500",
+				"efficiency": "3 → 45",
+				"material": "书籍×10",
+				"get": "研究配方",
+				"base": "学习书籍",
+				"items": "书籍的知识、国宝级日本纸、漂亮的包装纸"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 140 行（编号 139）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 goodsCombiData.txt 第 43 行（编号 42）"
+		},
+		{
+			"id": "product-g140",
+			"names": {
+				"zh-Hans": "小菜",
+				"zh-Hant": "小菜",
+				"ja": "おつまみ",
+				"en": "Snacks"
+			},
+			"category": "中餐馆",
+			"stats": {
+				"price": "800 → 9,600 G",
+				"appeal": "30 → 150",
+				"quality": "25 → 120",
+				"efficiency": "2 → 30",
+				"material": "食材×1",
+				"get": "最初即有"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 141 行（编号 140）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g141",
+			"names": {
+				"zh-Hans": "拉面",
+				"zh-Hant": "拉麵",
+				"ja": "ラーメン",
+				"en": "Ramen"
+			},
+			"category": "中餐馆",
+			"stats": {
+				"price": "700 → 8,400 G",
+				"appeal": "25 → 500",
+				"quality": "25 → 500",
+				"efficiency": "3 → 45",
+				"material": "食材×1",
+				"get": "最初即有"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 142 行（编号 141）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g142",
+			"names": {
+				"zh-Hans": "蔬菜拉面",
+				"zh-Hant": "蔬菜拉麵",
+				"ja": "野菜ラーメン",
+				"en": "Veggie Ramen"
+			},
+			"category": "中餐馆",
+			"stats": {
+				"price": "600 → 7,200 G",
+				"appeal": "30 → 500",
+				"quality": "20 → 350",
+				"efficiency": "3 → 45",
+				"material": "食材×1",
+				"get": "出现条件：小菜 达到等级 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 143 行（编号 142）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g143",
+			"names": {
+				"zh-Hans": "叉烧面",
+				"zh-Hant": "叉燒麵",
+				"ja": "チャーシューメン",
+				"en": "Pork Noodles"
+			},
+			"category": "中餐馆",
+			"stats": {
+				"price": "900 → 10,800 G",
+				"appeal": "45 → 500",
+				"quality": "20 → 350",
+				"efficiency": "1 → 15",
+				"material": "食材×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 144 行（编号 143）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g144",
+			"names": {
+				"zh-Hans": "什锦面",
+				"zh-Hant": "什錦麵",
+				"ja": "ちゃんぽん",
+				"en": "Champon"
+			},
+			"category": "中餐馆",
+			"stats": {
+				"price": "800 → 9,600 G",
+				"appeal": "30 → 500",
+				"quality": "25 → 430",
+				"efficiency": "3 → 45",
+				"material": "食材×1",
+				"get": "研究配方",
+				"base": "拉面",
+				"items": "制作中餐的知识、万能调味料、新鲜蔬菜",
+				"teacher": "建筑师"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 145 行（编号 144）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 goodsCombiData.txt 第 44 行（编号 43）、guestData.txt 第 25 行（编号 24）"
+		},
+		{
+			"id": "product-g145",
+			"names": {
+				"zh-Hans": "味噌拉面",
+				"zh-Hant": "味增拉麵",
+				"ja": "みそらーめん",
+				"en": "Miso Ramen"
+			},
+			"category": "中餐馆",
+			"stats": {
+				"price": "600 → 7,200 G",
+				"appeal": "25 → 430",
+				"quality": "20 → 350",
+				"efficiency": "3 → 45",
+				"material": "食材×1",
+				"get": "出现条件：拉面 达到等级 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 146 行（编号 145）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g146",
+			"names": {
+				"zh-Hans": "蘸汁面",
+				"zh-Hant": "沾麵",
+				"ja": "つけめん",
+				"en": "Dip Noodles"
+			},
+			"category": "中餐馆",
+			"stats": {
+				"price": "900 → 12,600 G",
+				"appeal": "35 → 500",
+				"quality": "25 → 500",
+				"efficiency": "3 → 45",
+				"material": "食材×1",
+				"get": "研究配方",
+				"base": "味噌拉面",
+				"items": "拉面行业报、海鲜、高级谷物",
+				"teacher": "高尔夫选手"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 147 行（编号 146）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 goodsCombiData.txt 第 45 行（编号 44）、guestData.txt 第 26 行（编号 25）"
+		},
+		{
+			"id": "product-g147",
+			"names": {
+				"zh-Hans": "未定",
+				"zh-Hant": "未定",
+				"ja": "未定"
+			},
+			"category": "中餐馆",
+			"stats": {
+				"price": "500 → 2,000 G",
+				"appeal": "20 → 100",
+				"quality": "20 → 100",
+				"efficiency": "3 → 45",
+				"material": "食材×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 148 行（编号 147）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g148",
+			"names": {
+				"zh-Hans": "未定",
+				"zh-Hant": "未定",
+				"ja": "未定"
+			},
+			"category": "中餐馆",
+			"stats": {
+				"price": "500 → 2,000 G",
+				"appeal": "20 → 100",
+				"quality": "20 → 100",
+				"efficiency": "3 → 45",
+				"material": "食材×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 149 行（编号 148）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g149",
+			"names": {
+				"zh-Hans": "未定",
+				"zh-Hant": "未定",
+				"ja": "未定"
+			},
+			"category": "中餐馆",
+			"stats": {
+				"price": "500 → 2,000 G",
+				"appeal": "20 → 100",
+				"quality": "20 → 100",
+				"efficiency": "3 → 45",
+				"material": "食材×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 150 行（编号 149）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g150",
+			"names": {
+				"zh-Hans": "炒面",
+				"zh-Hant": "炒麵",
+				"ja": "やきそば",
+				"en": "Yakisoba"
+			},
+			"category": "中餐馆",
+			"stats": {
+				"price": "700 → 8,400 G",
+				"appeal": "25 → 430",
+				"quality": "25 → 430",
+				"efficiency": "2 → 30",
+				"material": "食材×1",
+				"get": "出现条件：小菜 达到等级 10"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 151 行（编号 150）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g151",
+			"names": {
+				"zh-Hans": "浇汁炒面",
+				"zh-Hant": "勾芡炒麵",
+				"ja": "アンカケやきそば",
+				"en": "Chow Mein"
+			},
+			"category": "中餐馆",
+			"stats": {
+				"price": "900 → 10,800 G",
+				"appeal": "35 → 500",
+				"quality": "25 → 430",
+				"efficiency": "3 → 45",
+				"material": "食材×1",
+				"get": "研究配方",
+				"base": "炒面",
+				"items": "制作中餐的知识、新鲜蔬菜、万能调味料",
+				"teacher": "棒球选手"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 152 行（编号 151）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 goodsCombiData.txt 第 46 行（编号 45）、guestData.txt 第 27 行（编号 26）"
+		},
+		{
+			"id": "product-g152",
+			"names": {
+				"zh-Hans": "炒饭",
+				"zh-Hant": "炒飯",
+				"ja": "チャーハン",
+				"en": "Fried Rice"
+			},
+			"category": "中餐馆",
+			"stats": {
+				"price": "800 → 9,600 G",
+				"appeal": "30 → 500",
+				"quality": "25 → 430",
+				"efficiency": "3 → 45",
+				"material": "食材×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 153 行（编号 152）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g153",
+			"names": {
+				"zh-Hans": "浇汁炒饭",
+				"zh-Hant": "勾芡炒飯",
+				"ja": "アンカケチャーハン",
+				"en": "Special Rice"
+			},
+			"category": "中餐馆",
+			"stats": {
+				"price": "1,100 → 13,200 G",
+				"appeal": "45 → 500",
+				"quality": "25 → 430",
+				"efficiency": "3 → 45",
+				"material": "食材×2",
+				"get": "研究配方",
+				"base": "炒面",
+				"items": "制作中餐的知识、高级色拉油、高级谷物",
+				"teacher": "知名画家"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 154 行（编号 153）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 goodsCombiData.txt 第 47 行（编号 46）、guestData.txt 第 68 行（编号 67）"
+		},
+		{
+			"id": "product-g154",
+			"names": {
+				"zh-Hans": "芙蓉蟹盖浇饭",
+				"zh-Hant": "芙蓉蟹蓋飯",
+				"ja": "天津飯",
+				"en": "Egg Rolls"
+			},
+			"category": "中餐馆",
+			"stats": {
+				"price": "1,100 → 13,200 G",
+				"appeal": "45 → 500",
+				"quality": "25 → 430",
+				"efficiency": "3 → 45",
+				"material": "食材×2",
+				"get": "研究配方",
+				"base": "八宝菜",
+				"items": "拉面行业报、高级谷物、鸡蛋和牛奶",
+				"teacher": "专栏作家"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 155 行（编号 154）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 goodsCombiData.txt 第 48 行（编号 47）、guestData.txt 第 32 行（编号 31）"
+		},
+		{
+			"id": "product-g155",
+			"names": {
+				"zh-Hans": "甜辣虾仁",
+				"zh-Hant": "乾燒蝦仁",
+				"ja": "エビちり",
+				"en": "Chili Shrimp"
+			},
+			"category": "中餐馆",
+			"stats": {
+				"price": "1,000 → 12,000 G",
+				"appeal": "40 → 500",
+				"quality": "25 → 430",
+				"efficiency": "3 → 45",
+				"material": "高级食材×1",
+				"get": "出现条件：炒面 达到等级 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 156 行（编号 155）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g156",
+			"names": {
+				"zh-Hans": "麻婆豆腐",
+				"zh-Hant": "麻婆豆腐",
+				"ja": "麻婆豆腐",
+				"en": "Fried Tofu"
+			},
+			"category": "中餐馆",
+			"stats": {
+				"price": "1,500 → 18,000 G",
+				"appeal": "55 → 500",
+				"quality": "30 → 500",
+				"efficiency": "3 → 45",
+				"material": "食材×2",
+				"get": "研究配方",
+				"base": "甜辣虾仁",
+				"items": "拉面行业报、超辣香料、高级谷物",
+				"teacher": "舞蹈家"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 157 行（编号 156）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 goodsCombiData.txt 第 49 行（编号 48）、guestData.txt 第 39 行（编号 38）"
+		},
+		{
+			"id": "product-g157",
+			"names": {
+				"zh-Hans": "八宝菜",
+				"zh-Hant": "八寶菜",
+				"ja": "八宝菜",
+				"en": "Ramen"
+			},
+			"category": "中餐馆",
+			"stats": {
+				"price": "2,500 → 30,000 G",
+				"appeal": "85 → 500",
+				"quality": "35 → 500",
+				"efficiency": "3 → 45",
+				"material": "食材×5",
+				"get": "出现条件：蔬菜拉面 达到等级 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 158 行（编号 157）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g158",
+			"names": {
+				"zh-Hans": "龙虾",
+				"zh-Hant": "龍蝦",
+				"ja": "伊勢海老",
+				"en": "Crab Rangoon"
+			},
+			"category": "中餐馆",
+			"stats": {
+				"price": "3,400 → 40,800 G",
+				"appeal": "100 → 500",
+				"quality": "40 → 500",
+				"efficiency": "3 → 45",
+				"material": "高级食材×6",
+				"get": "研究配方",
+				"base": "浇汁炒饭",
+				"items": "拉面行业报、海鲜、万能调味料",
+				"teacher": "便当销售员"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 159 行（编号 158）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 goodsCombiData.txt 第 50 行（编号 49）、guestData.txt 第 48 行（编号 47）"
+		},
+		{
+			"id": "product-g159",
+			"names": {
+				"zh-Hans": "北京烤鸭",
+				"zh-Hant": "北京烤鴨",
+				"ja": "北京ダック",
+				"en": "Peking Duck"
+			},
+			"category": "中餐馆",
+			"stats": {
+				"price": "4,800 → 57,600 G",
+				"appeal": "130 → 500",
+				"quality": "45 → 500",
+				"efficiency": "3 → 45",
+				"material": "高级食材×8",
+				"get": "研究配方",
+				"base": "饺子",
+				"items": "拉面行业报、高级肉类"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 160 行（编号 159）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 goodsCombiData.txt 第 51 行（编号 50）"
+		},
+		{
+			"id": "product-g160",
+			"names": {
+				"zh-Hans": "饺子",
+				"zh-Hant": "餃子",
+				"ja": "餃子",
+				"en": "Potstickers"
+			},
+			"category": "中餐馆",
+			"stats": {
+				"price": "600 → 7,200 G",
+				"appeal": "30 → 500",
+				"quality": "20 → 350",
+				"efficiency": "5 → 75",
+				"material": "食材×1",
+				"get": "研究配方",
+				"base": "小菜",
+				"items": "制作中餐的知识、高级谷物",
+				"teacher": "艺术家"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 161 行（编号 160）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 goodsCombiData.txt 第 52 行（编号 51）、guestData.txt 第 21 行（编号 20）"
+		},
+		{
+			"id": "product-g161",
+			"names": {
+				"zh-Hans": "油炸食物",
+				"zh-Hant": "鹹酥雞",
+				"ja": "唐揚げ",
+				"en": "Chicken Wings"
+			},
+			"category": "中餐馆",
+			"stats": {
+				"price": "600 → 7,200 G",
+				"appeal": "30 → 500",
+				"quality": "20 → 350",
+				"efficiency": "5 → 75",
+				"material": "食材×1",
+				"get": "出现条件：芙蓉蟹盖浇饭 达到等级 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 162 行（编号 161）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g162",
+			"names": {
+				"zh-Hans": "烧麦",
+				"zh-Hant": "燒賣",
+				"ja": "しゅうまい",
+				"en": "Dumplings"
+			},
+			"category": "中餐馆",
+			"stats": {
+				"price": "600 → 7,200 G",
+				"appeal": "30 → 500",
+				"quality": "20 → 350",
+				"efficiency": "5 → 75",
+				"material": "食材×1",
+				"get": "出现条件：饺子 达到等级 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 163 行（编号 162）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g163",
+			"names": {
+				"zh-Hans": "肉包",
+				"zh-Hant": "肉包",
+				"ja": "肉まん",
+				"en": "Meat Buns"
+			},
+			"category": "中餐馆",
+			"stats": {
+				"price": "600 → 7,200 G",
+				"appeal": "30 → 500",
+				"quality": "20 → 350",
+				"efficiency": "5 → 75",
+				"material": "食材×1",
+				"get": "出现条件：烧麦 达到等级 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 164 行（编号 163）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g164",
+			"names": {
+				"zh-Hans": "汤",
+				"zh-Hant": "湯",
+				"ja": "スープ",
+				"en": "Soup"
+			},
+			"category": "中餐馆",
+			"stats": {
+				"price": "700 → 8,400 G",
+				"appeal": "25 → 430",
+				"quality": "25 → 430",
+				"efficiency": "2 → 30",
+				"material": "食材×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 165 行（编号 164）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g165",
+			"names": {
+				"zh-Hans": "裙带菜汤",
+				"zh-Hant": "海帶湯",
+				"ja": "わかめスープ",
+				"en": "Hot/Sour Soup"
+			},
+			"category": "中餐馆",
+			"stats": {
+				"price": "700 → 8,400 G",
+				"appeal": "25 → 430",
+				"quality": "25 → 430",
+				"efficiency": "2 → 30",
+				"material": "食材×1",
+				"get": "研究配方",
+				"base": "鸡蛋汤",
+				"items": "制作中餐的知识、海鲜",
+				"teacher": "相扑选手"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 166 行（编号 165）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 goodsCombiData.txt 第 53 行（编号 52）、guestData.txt 第 28 行（编号 27）"
+		},
+		{
+			"id": "product-g166",
+			"names": {
+				"zh-Hans": "鸡蛋汤",
+				"zh-Hant": "雞蛋湯",
+				"ja": "たまごスープ",
+				"en": "Egg Drop Soup"
+			},
+			"category": "中餐馆",
+			"stats": {
+				"price": "800 → 9,600 G",
+				"appeal": "30 → 500",
+				"quality": "25 → 430",
+				"efficiency": "2 → 30",
+				"material": "食材×1",
+				"get": "出现条件：拉面 达到等级 10"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 167 行（编号 166）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g167",
+			"names": {
+				"zh-Hans": "芒果布丁",
+				"zh-Hant": "芒果布丁",
+				"ja": "マンゴープリン",
+				"en": "Mango Pudding"
+			},
+			"category": "中餐馆",
+			"stats": {
+				"price": "900 → 10,800 G",
+				"appeal": "45 → 500",
+				"quality": "20 → 350",
+				"efficiency": "1 → 15",
+				"material": "高级食材×1",
+				"get": "出现条件：杏仁豆腐 达到等级 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 168 行（编号 167）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g168",
+			"names": {
+				"zh-Hans": "杏仁豆腐",
+				"zh-Hant": "杏仁豆腐",
+				"ja": "杏仁豆腐",
+				"en": "Almond Jelly"
+			},
+			"category": "中餐馆",
+			"stats": {
+				"price": "900 → 10,800 G",
+				"appeal": "35 → 500",
+				"quality": "25 → 430",
+				"efficiency": "2 → 30",
+				"material": "甜味材料×2",
+				"get": "研究配方",
+				"base": "汤",
+				"items": "制作中餐的知识、清爽香甜料",
+				"teacher": "超凡主妇"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 169 行（编号 168）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 goodsCombiData.txt 第 54 行（编号 53）、guestData.txt 第 33 行（编号 32）"
+		},
+		{
+			"id": "product-g169",
+			"names": {
+				"zh-Hans": "果汁",
+				"zh-Hant": "果汁",
+				"ja": "ジュース",
+				"en": "Juice"
+			},
+			"category": "中餐馆",
+			"stats": {
+				"price": "400 → 4,800 G",
+				"appeal": "20 → 350",
+				"quality": "15 → 260",
+				"efficiency": "5 → 75",
+				"material": "甜味材料×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 170 行（编号 169）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g170",
+			"names": {
+				"zh-Hans": "素面包",
+				"zh-Hant": "長麵包",
+				"ja": "食パン",
+				"en": "Sliced Bread"
+			},
+			"category": "面包店",
+			"stats": {
+				"price": "200 → 3,600 G",
+				"appeal": "10 → 170",
+				"quality": "10 → 170",
+				"efficiency": "2 → 30",
+				"material": "食材×1",
+				"get": "最初即有"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 171 行（编号 170）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g171",
+			"names": {
+				"zh-Hans": "法式面包",
+				"zh-Hant": "法國麵包",
+				"ja": "フランスパン",
+				"en": "Baguettes"
+			},
+			"category": "面包店",
+			"stats": {
+				"price": "400 → 7,300 G",
+				"appeal": "30 → 500",
+				"quality": "10 → 180",
+				"efficiency": "1 → 15",
+				"material": "食材×2",
+				"get": "最初即有"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 172 行（编号 171）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g172",
+			"names": {
+				"zh-Hans": "羊角面包",
+				"zh-Hant": "牛角麵包",
+				"ja": "クロワッサン",
+				"en": "Croissant"
+			},
+			"category": "面包店",
+			"stats": {
+				"price": "300 → 5,500 G",
+				"appeal": "15 → 270",
+				"quality": "10 → 180",
+				"efficiency": "2 → 30",
+				"material": "食材×1",
+				"get": "最初即有"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 173 行（编号 172）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g173",
+			"names": {
+				"zh-Hans": "黄油面包卷",
+				"zh-Hant": "奶油捲",
+				"ja": "バターロール",
+				"en": "Butter Roll"
+			},
+			"category": "面包店",
+			"stats": {
+				"price": "200 → 3,800 G",
+				"appeal": "10 → 190",
+				"quality": "10 → 190",
+				"efficiency": "2 → 30",
+				"material": "食材×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 174 行（编号 173）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g174",
+			"names": {
+				"zh-Hans": "香肠面包卷",
+				"zh-Hant": "熱狗捲",
+				"ja": "ウィンナーロール",
+				"en": "Wiener Roll"
+			},
+			"category": "面包店",
+			"stats": {
+				"price": "400 → 7,500 G",
+				"appeal": "25 → 460",
+				"quality": "10 → 180",
+				"efficiency": "1 → 15",
+				"material": "食材×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 175 行（编号 174）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g175",
+			"names": {
+				"zh-Hans": "豆沙面包",
+				"zh-Hant": "紅豆麵包",
+				"ja": "あんぱん",
+				"en": "Jelly Roll"
+			},
+			"category": "面包店",
+			"stats": {
+				"price": "300 → 5,800 G",
+				"appeal": "20 → 380",
+				"quality": "10 → 190",
+				"efficiency": "3 → 45",
+				"material": "甜味材料×1",
+				"get": "出现条件：黄油面包卷 达到等级 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 176 行（编号 175）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g176",
+			"names": {
+				"zh-Hans": "蜜瓜包",
+				"zh-Hant": "菠蘿麵包",
+				"ja": "メロンパン",
+				"en": "Glazed Donut"
+			},
+			"category": "面包店",
+			"stats": {
+				"price": "400 → 8,000 G",
+				"appeal": "30 → 500",
+				"quality": "10 → 200",
+				"efficiency": "1 → 15",
+				"material": "甜味材料×2",
+				"get": "研究配方",
+				"base": "法式面包",
+				"items": "面包的知识、水果篮",
+				"teacher": "时髦学生"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 177 行（编号 176）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 goodsCombiData.txt 第 55 行（编号 54）、guestData.txt 第 13 行（编号 12）"
+		},
+		{
+			"id": "product-g177",
+			"names": {
+				"zh-Hans": "夹心面包",
+				"zh-Hant": "三明治",
+				"ja": "サンドイッチパン",
+				"en": "White Bread"
+			},
+			"category": "面包店",
+			"stats": {
+				"price": "400 → 8,100 G",
+				"appeal": "25 → 500",
+				"quality": "10 → 200",
+				"efficiency": "3 → 45",
+				"material": "食材×1",
+				"get": "最初即有"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 178 行（编号 177）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g178",
+			"names": {
+				"zh-Hans": "巧克力面包卷",
+				"zh-Hant": "巧克力捲",
+				"ja": "チョココルネ",
+				"en": "Choco Roll"
+			},
+			"category": "面包店",
+			"stats": {
+				"price": "400 → 8,000 G",
+				"appeal": "20 → 400",
+				"quality": "15 → 300",
+				"efficiency": "2 → 30",
+				"material": "甜味材料×2",
+				"get": "出现条件：羊角面包 达到等级 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 179 行（编号 178）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g179",
+			"names": {
+				"zh-Hans": "咖喱面包",
+				"zh-Hant": "咖哩麵包",
+				"ja": "カレーパン",
+				"en": "Curry Bun"
+			},
+			"category": "面包店",
+			"stats": {
+				"price": "400 → 7,200 G",
+				"appeal": "25 → 430",
+				"quality": "10 → 170",
+				"efficiency": "3 → 45",
+				"material": "食材×2",
+				"get": "研究配方",
+				"base": "香肠面包卷",
+				"items": "面包的知识、超辣香料",
+				"teacher": "爱猫少年"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 180 行（编号 179）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 goodsCombiData.txt 第 56 行（编号 55）、guestData.txt 第 14 行（编号 13）"
+		},
+		{
+			"id": "product-g180",
+			"names": {
+				"zh-Hans": "巧克力面包",
+				"zh-Hant": "巧克力麵包",
+				"ja": "チョコパン",
+				"en": "Choco Bun"
+			},
+			"category": "面包店",
+			"stats": {
+				"price": "400 → 8,300 G",
+				"appeal": "25 → 500",
+				"quality": "10 → 210",
+				"efficiency": "1 → 15",
+				"material": "甜味材料×1",
+				"get": "研究配方",
+				"base": "羊角面包",
+				"items": "世界面包史、清爽香甜料",
+				"teacher": "职场新人"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 181 行（编号 180）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 goodsCombiData.txt 第 57 行（编号 56）、guestData.txt 第 16 行（编号 15）"
+		},
+		{
+			"id": "product-g181",
+			"names": {
+				"zh-Hans": "芝士橄榄形面包",
+				"zh-Hant": "起司橄欖麵包",
+				"ja": "チーズクッペ",
+				"en": "Cheesy Bun"
+			},
+			"category": "面包店",
+			"stats": {
+				"price": "400 → 7,600 G",
+				"appeal": "20 → 380",
+				"quality": "15 → 280",
+				"efficiency": "2 → 30",
+				"material": "食材×2",
+				"get": "出现条件：法式面包 达到等级 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 182 行（编号 181）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g182",
+			"names": {
+				"zh-Hans": "奶油面包",
+				"zh-Hant": "奶油麵包",
+				"ja": "クリームパン",
+				"en": "Cream Bun"
+			},
+			"category": "面包店",
+			"stats": {
+				"price": "300 → 5,500 G",
+				"appeal": "15 → 270",
+				"quality": "10 → 180",
+				"efficiency": "3 → 45",
+				"material": "甜味材料×1",
+				"get": "研究配方",
+				"base": "夹心面包",
+				"items": "面包的知识、清爽香甜料",
+				"teacher": "爱做梦的少女"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 183 行（编号 182）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 goodsCombiData.txt 第 58 行（编号 57）、guestData.txt 第 5 行（编号 4）"
+		},
+		{
+			"id": "product-g183",
+			"names": {
+				"zh-Hans": "果酱面包",
+				"zh-Hant": "果醬麵包",
+				"ja": "ジャムパン",
+				"en": "Jam Bun"
+			},
+			"category": "面包店",
+			"stats": {
+				"price": "300 → 6,200 G",
+				"appeal": "15 → 310",
+				"quality": "10 → 210",
+				"efficiency": "2 → 30",
+				"material": "甜味材料×1",
+				"get": "出现条件：夹心面包 达到等级 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 184 行（编号 183）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g184",
+			"names": {
+				"zh-Hans": "法式吐司",
+				"zh-Hant": "法式吐司",
+				"ja": "フレンチトースト",
+				"en": "French Toast"
+			},
+			"category": "面包店",
+			"stats": {
+				"price": "300 → 6,300 G",
+				"appeal": "15 → 320",
+				"quality": "10 → 210",
+				"efficiency": "2 → 30",
+				"material": "食材×1",
+				"get": "研究配方",
+				"base": "素面包",
+				"items": "面包的知识、鸡蛋和牛奶",
+				"teacher": "学生会会长"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 185 行（编号 184）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 goodsCombiData.txt 第 59 行（编号 58）、guestData.txt 第 6 行（编号 5）"
+		},
+		{
+			"id": "product-g185",
+			"names": {
+				"zh-Hans": "匹萨面包",
+				"zh-Hant": "披薩麵包",
+				"ja": "ピザパン",
+				"en": "Pizza Bun"
+			},
+			"category": "面包店",
+			"stats": {
+				"price": "400 → 8,000 G",
+				"appeal": "25 → 500",
+				"quality": "10 → 200",
+				"efficiency": "3 → 45",
+				"material": "食材×2",
+				"get": "出现条件：素面包 达到等级 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 186 行（编号 185）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g186",
+			"names": {
+				"zh-Hans": "巧克力皮利卡面包",
+				"zh-Hant": "巧克力麻花麵包",
+				"ja": "チョコツイスト",
+				"en": "Choco Twist"
+			},
+			"category": "面包店",
+			"stats": {
+				"price": "300 → 5,700 G",
+				"appeal": "20 → 380",
+				"quality": "10 → 190",
+				"efficiency": "5 → 75",
+				"material": "甜味材料×1",
+				"get": "研究配方",
+				"base": "羊角面包",
+				"items": "世界面包史、清爽香甜料、高级谷物",
+				"teacher": "读者模特"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 187 行（编号 186）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 goodsCombiData.txt 第 60 行（编号 59）、guestData.txt 第 7 行（编号 6）"
+		},
+		{
+			"id": "product-g187",
+			"names": {
+				"zh-Hans": "炒面面包",
+				"zh-Hant": "炒麵麵包",
+				"ja": "焼きそばパン",
+				"en": "Beef Sandwich"
+			},
+			"category": "面包店",
+			"stats": {
+				"price": "400 → 8,300 G",
+				"appeal": "20 → 420",
+				"quality": "15 → 310",
+				"efficiency": "2 → 30",
+				"material": "食材×2",
+				"get": "出现条件：黄油面包卷 达到等级 10"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 188 行（编号 187）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g188",
+			"names": {
+				"zh-Hans": "煎蛋面包",
+				"zh-Hant": "雞蛋麵包",
+				"ja": "目玉焼きパン",
+				"en": "Egg Sandwich"
+			},
+			"category": "面包店",
+			"stats": {
+				"price": "400 → 7,300 G",
+				"appeal": "25 → 450",
+				"quality": "10 → 180",
+				"efficiency": "1 → 15",
+				"material": "食材×1",
+				"get": "研究配方",
+				"base": "黄油面包卷",
+				"items": "面包的知识、鸡蛋和牛奶、万能调味料",
+				"teacher": "助威团员"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 189 行（编号 188）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 goodsCombiData.txt 第 61 行（编号 60）、guestData.txt 第 62 行（编号 61）"
+		},
+		{
+			"id": "product-g189",
+			"names": {
+				"zh-Hans": "可乐饼面包",
+				"zh-Hant": "可樂餅麵包",
+				"ja": "コロッケパン",
+				"en": "Filet Burger"
+			},
+			"category": "面包店",
+			"stats": {
+				"price": "400 → 6,700 G",
+				"appeal": "20 → 320",
+				"quality": "15 → 240",
+				"efficiency": "2 → 30",
+				"material": "食材×2",
+				"get": "出现条件：咖喱面包 达到等级 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 190 行（编号 189）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g190",
+			"names": {
+				"zh-Hans": "烤面包",
+				"zh-Hant": "烤麵包",
+				"ja": "おやきのパン",
+				"en": "Jelly Donut"
+			},
+			"category": "面包店",
+			"stats": {
+				"price": "400 → 8,000 G",
+				"appeal": "30 → 500",
+				"quality": "10 → 200",
+				"efficiency": "1 → 15",
+				"material": "食材×2",
+				"get": "研究配方",
+				"base": "匹萨面包",
+				"items": "世界面包史、新鲜蔬菜",
+				"teacher": "骑师"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 191 行（编号 190）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 goodsCombiData.txt 第 62 行（编号 61）、guestData.txt 第 63 行（编号 62）"
+		},
+		{
+			"id": "product-g191",
+			"names": {
+				"zh-Hans": "贝格",
+				"zh-Hant": "貝果",
+				"ja": "ベーグル",
+				"en": "Bagel"
+			},
+			"category": "面包店",
+			"stats": {
+				"price": "200 → 4,100 G",
+				"appeal": "15 → 310",
+				"quality": "5 → 100",
+				"efficiency": "5 → 75",
+				"material": "食材×1",
+				"get": "出现条件：羊角面包 达到等级 15"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 192 行（编号 191）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g192",
+			"names": {
+				"zh-Hans": "司康饼",
+				"zh-Hant": "烤餅",
+				"ja": "スコーン",
+				"en": "Scone"
+			},
+			"category": "面包店",
+			"stats": {
+				"price": "300 → 6,300 G",
+				"appeal": "20 → 430",
+				"quality": "10 → 210",
+				"efficiency": "5 → 75",
+				"material": "食材×1",
+				"get": "出现条件：烤面包 达到等级 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 193 行（编号 192）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g193",
+			"names": {
+				"zh-Hans": "炸面包",
+				"zh-Hant": "炸麵包",
+				"ja": "揚げパン",
+				"en": "Fried Bread"
+			},
+			"category": "面包店",
+			"stats": {
+				"price": "300 → 5,500 G",
+				"appeal": "15 → 270",
+				"quality": "10 → 180",
+				"efficiency": "2 → 30",
+				"material": "食材×1",
+				"get": "出现条件：巧克力面包卷 达到等级 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 194 行（编号 193）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g194",
+			"names": {
+				"zh-Hans": "饺子披萨",
+				"zh-Hant": "餡餅麵包",
+				"ja": "カルツォーネ",
+				"en": "Calzone"
+			},
+			"category": "面包店",
+			"stats": {
+				"price": "400 → 7,600 G",
+				"appeal": "30 → 500",
+				"quality": "10 → 190",
+				"efficiency": "1 → 15",
+				"material": "食材×2",
+				"get": "研究配方",
+				"base": "匹萨面包",
+				"items": "世界面包史、高级肉类、鸡蛋和牛奶",
+				"teacher": "角色扮演者"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 195 行（编号 194）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 goodsCombiData.txt 第 63 行（编号 62）、guestData.txt 第 66 行（编号 65）"
+		},
+		{
+			"id": "product-g195",
+			"names": {
+				"zh-Hans": "培根麦穗面包",
+				"zh-Hant": "培根麥穗麵包",
+				"ja": "ベーコンエピ",
+				"en": "Bacon Wrap"
+			},
+			"category": "面包店",
+			"stats": {
+				"price": "500 → 10,000 G",
+				"appeal": "30 → 500",
+				"quality": "15 → 300",
+				"efficiency": "3 → 45",
+				"material": "食材×2",
+				"get": "出现条件：芝士橄榄形面包 达到等级 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 196 行（编号 195）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g196",
+			"names": {
+				"zh-Hans": "桂皮面包卷",
+				"zh-Hant": "肉桂捲",
+				"ja": "シナモンロール",
+				"en": "Cinnamon Roll"
+			},
+			"category": "面包店",
+			"stats": {
+				"price": "400 → 8,300 G",
+				"appeal": "25 → 500",
+				"quality": "10 → 210",
+				"efficiency": "3 → 45",
+				"material": "甜味材料×1",
+				"get": "研究配方",
+				"base": "豆沙面包",
+				"items": "面包的知识、清爽香甜料、万能调味料",
+				"teacher": "商店店员"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 197 行（编号 196）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 goodsCombiData.txt 第 64 行（编号 63）、guestData.txt 第 17 行（编号 16）"
+		},
+		{
+			"id": "product-g197",
+			"names": {
+				"zh-Hans": "酥皮果子饼",
+				"zh-Hant": "丹麥麵包",
+				"ja": "デニッシュ",
+				"en": "Danish"
+			},
+			"category": "面包店",
+			"stats": {
+				"price": "200 → 4,000 G",
+				"appeal": "20 → 410",
+				"quality": "5 → 100",
+				"efficiency": "1 → 15",
+				"material": "甜味材料×1",
+				"get": "出现条件：法式吐司 达到等级 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 198 行（编号 197）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g198",
+			"names": {
+				"zh-Hans": "乳酪面包",
+				"zh-Hant": "起司球",
+				"ja": "ポンデケージョ",
+				"en": "Cheese Roll"
+			},
+			"category": "面包店",
+			"stats": {
+				"price": "300 → 6,600 G",
+				"appeal": "15 → 330",
+				"quality": "10 → 220",
+				"efficiency": "2 → 30",
+				"material": "食材×1",
+				"get": "研究配方",
+				"base": "芝士橄榄形面包",
+				"items": "世界面包史、鸡蛋和牛奶",
+				"teacher": "社长夫人"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 199 行（编号 198）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 goodsCombiData.txt 第 65 行（编号 64）、guestData.txt 第 60 行（编号 59）"
+		},
+		{
+			"id": "product-g199",
+			"names": {
+				"zh-Hans": "田园风味法国面包",
+				"zh-Hant": "田園風法國麵包",
+				"ja": "カンパーニュ",
+				"en": "Sourdough"
+			},
+			"category": "面包店",
+			"stats": {
+				"price": "400 → 8,300 G",
+				"appeal": "20 → 420",
+				"quality": "15 → 310",
+				"efficiency": "2 → 30",
+				"material": "食材×2",
+				"get": "研究配方",
+				"base": "法式面包",
+				"items": "面包的知识、高级谷物、万能调味料",
+				"teacher": "白领女性"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 200 行（编号 199）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 goodsCombiData.txt 第 66 行（编号 65）、guestData.txt 第 18 行（编号 17）"
+		},
+		{
+			"id": "product-g200",
+			"names": {
+				"zh-Hans": "面包干",
+				"zh-Hant": "乾麵包",
+				"ja": "ラスク",
+				"en": "Rusk"
+			},
+			"category": "面包店",
+			"stats": {
+				"price": "200 → 4,400 G",
+				"appeal": "20 → 450",
+				"quality": "5 → 110",
+				"efficiency": "1 → 15",
+				"material": "食材×1",
+				"get": "出现条件：素面包 达到等级 25"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 201 行（编号 200）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g201",
+			"names": {
+				"zh-Hans": "乳蛋饼",
+				"zh-Hant": "法式鹹派",
+				"ja": "キッシュ",
+				"en": "Quiche"
+			},
+			"category": "面包店",
+			"stats": {
+				"price": "300 → 6,400 G",
+				"appeal": "15 → 330",
+				"quality": "10 → 220",
+				"efficiency": "2 → 30",
+				"material": "食材×1",
+				"get": "研究配方",
+				"base": "香肠面包卷",
+				"items": "世界面包史、鸡蛋和牛奶、新鲜蔬菜",
+				"teacher": "认真少年"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 202 行（编号 201）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 goodsCombiData.txt 第 67 行（编号 66）、guestData.txt 第 9 行（编号 8）"
+		},
+		{
+			"id": "product-g202",
+			"names": {
+				"zh-Hans": "盒装牛奶",
+				"zh-Hant": "盒裝牛奶",
+				"ja": "パック牛乳",
+				"en": "Milk Box"
+			},
+			"category": "面包店",
+			"stats": {
+				"price": "200 → 2,800 G",
+				"appeal": "10 → 120",
+				"quality": "10 → 120",
+				"efficiency": "2 → 30",
+				"material": "甜味材料×1",
+				"get": "最初即有"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 203 行（编号 202）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g203",
+			"names": {
+				"zh-Hans": "盒装果汁",
+				"zh-Hant": "盒裝果汁",
+				"ja": "パックジュース",
+				"en": "Juice Box"
+			},
+			"category": "面包店",
+			"stats": {
+				"price": "300 → 5,400 G",
+				"appeal": "15 → 260",
+				"quality": "10 → 170",
+				"efficiency": "2 → 30",
+				"material": "甜味材料×1",
+				"get": "出现条件：盒装牛奶 达到等级 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 204 行（编号 203）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g204",
+			"names": {
+				"zh-Hans": "混合果汁",
+				"zh-Hant": "混合果汁",
+				"ja": "ミックスジュース",
+				"en": "Mixed Juice"
+			},
+			"category": "面包店",
+			"stats": {
+				"price": "400 → 8,300 G",
+				"appeal": "25 → 500",
+				"quality": "10 → 210",
+				"efficiency": "1 → 15",
+				"material": "甜味材料×1",
+				"get": "研究配方",
+				"base": "盒装果汁",
+				"items": "果汁行业报、水果篮",
+				"teacher": "运动员"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 205 行（编号 204）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 goodsCombiData.txt 第 68 行（编号 67）、guestData.txt 第 19 行（编号 18）"
+		},
+		{
+			"id": "product-g205",
+			"names": {
+				"zh-Hans": "苹果派",
+				"zh-Hant": "蘋果派",
+				"ja": "アップルパイ",
+				"en": "Fruit Pie"
+			},
+			"category": "面包店",
+			"stats": {
+				"price": "600 → 12,000 G",
+				"appeal": "40 → 500",
+				"quality": "15 → 300",
+				"efficiency": "3 → 45",
+				"material": "甜味材料×3",
+				"get": "出现条件：果酱面包 达到等级 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 206 行（编号 205）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g206",
+			"names": {
+				"zh-Hans": "小熊面包",
+				"zh-Hant": "小熊麵包",
+				"ja": "くまパン",
+				"en": "Bear Bun"
+			},
+			"category": "面包店",
+			"stats": {
+				"price": "400 → 8,800 G",
+				"appeal": "30 → 500",
+				"quality": "10 → 220",
+				"efficiency": "1 → 15",
+				"material": "高级食材×2",
+				"get": "研究配方",
+				"base": "贝格",
+				"items": "世界面包史、清爽香甜料",
+				"teacher": "社长"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 207 行（编号 206）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 goodsCombiData.txt 第 69 行（编号 68）、guestData.txt 第 64 行（编号 63）"
+		},
+		{
+			"id": "product-g207",
+			"names": {
+				"zh-Hans": "小猫面包",
+				"zh-Hant": "小貓麵包",
+				"ja": "ねこパン",
+				"en": "Cat Bun"
+			},
+			"category": "面包店",
+			"stats": {
+				"price": "400 → 8,800 G",
+				"appeal": "30 → 500",
+				"quality": "10 → 220",
+				"efficiency": "1 → 15",
+				"material": "高级食材×2",
+				"get": "研究配方",
+				"base": "培根麦穗面包",
+				"items": "世界面包史、海鲜"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 208 行（编号 207）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 goodsCombiData.txt 第 70 行（编号 69）"
+		},
+		{
+			"id": "product-g208",
+			"names": {
+				"zh-Hans": "雪人面包",
+				"zh-Hant": "雪人麵包",
+				"ja": "雪だるまパン",
+				"en": "Snowman Bun"
+			},
+			"category": "面包店",
+			"stats": {
+				"price": "500 → 11,200 G",
+				"appeal": "30 → 500",
+				"quality": "15 → 340",
+				"efficiency": "3 → 45",
+				"material": "高级食材×2",
+				"get": "研究配方",
+				"base": "酥皮果子饼",
+				"items": "世界面包史、超辣香料"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 209 行（编号 208）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 goodsCombiData.txt 第 71 行（编号 70）"
+		},
+		{
+			"id": "product-g209",
+			"names": {
+				"zh-Hans": "热狗面包",
+				"zh-Hant": "熱狗麵包",
+				"ja": "ホットドッグパン",
+				"en": "Hot Dog Bun"
+			},
+			"category": "面包店",
+			"stats": {
+				"price": "400 → 9,200 G",
+				"appeal": "30 → 500",
+				"quality": "10 → 240",
+				"efficiency": "5 → 75",
+				"material": "食材×3",
+				"get": "出现条件：香肠面包卷 达到等级 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 210 行（编号 209）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g210",
+			"names": {
+				"zh-Hans": "摊贩炒面",
+				"zh-Hant": "路邊攤炒麵",
+				"ja": "屋台ヤキソバ",
+				"en": "Yakisoba"
+			},
+			"category": "露天摊贩",
+			"stats": {
+				"price": "600 → 13,200 G",
+				"appeal": "40 → 100",
+				"quality": "15 → 30",
+				"efficiency": "1 → 15"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 211 行（编号 210）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g211",
+			"names": {
+				"zh-Hans": "摊贩肉丝炒面",
+				"zh-Hant": "路邊攤肉絲炒麵",
+				"ja": "屋台肉ヤキソバ",
+				"en": "Beef Yakisoba"
+			},
+			"category": "露天摊贩",
+			"stats": {
+				"price": "800 → 17,600 G",
+				"appeal": "55 → 220",
+				"quality": "15 → 60",
+				"efficiency": "1 → 15",
+				"get": "出现条件：摊贩炒面 达到等级 10"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 212 行（编号 211）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g212",
+			"names": {
+				"zh-Hans": "摊贩炒面大份",
+				"zh-Hant": "路邊攤大份炒麵",
+				"ja": "屋台ヤキソバ大",
+				"en": "Yakisoba (L)"
+			},
+			"category": "露天摊贩",
+			"stats": {
+				"price": "1,000 → 22,000 G",
+				"appeal": "55 → 270",
+				"quality": "20 → 100",
+				"efficiency": "3 → 45",
+				"get": "研究配方",
+				"base": "摊贩肉丝炒面",
+				"items": "摊贩的知识、高级肉类、高级谷物",
+				"teacher": "爱旅行的人"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 213 行（编号 212）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 goodsCombiData.txt 第 72 行（编号 71）、guestData.txt 第 71 行（编号 70）"
+		},
+		{
+			"id": "product-g213",
+			"names": {
+				"zh-Hans": "点心赠品",
+				"zh-Hant": "點心獎品",
+				"ja": "お菓子景品",
+				"en": "Candy Prize"
+			},
+			"category": "露天摊贩",
+			"stats": {
+				"price": "200 → 4,400 G",
+				"appeal": "20 → 50",
+				"quality": "5 → 10",
+				"efficiency": "1 → 15"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 214 行（编号 213）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g214",
+			"names": {
+				"zh-Hans": "玩具赠品",
+				"zh-Hant": "玩具獎品",
+				"ja": "オモチャの景品",
+				"en": "Toy Prize"
+			},
+			"category": "露天摊贩",
+			"stats": {
+				"price": "400 → 8,800 G",
+				"appeal": "25 → 60",
+				"quality": "10 → 20",
+				"efficiency": "1 → 15",
+				"get": "出现条件：点心赠品 达到等级 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 215 行（编号 214）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g215",
+			"names": {
+				"zh-Hans": "偶像赠品",
+				"zh-Hant": "偶像獎品",
+				"ja": "アイドル景品",
+				"en": "Celeb Prize"
+			},
+			"category": "露天摊贩",
+			"stats": {
+				"price": "400 → 10,500 G",
+				"appeal": "30 → 70",
+				"quality": "10 → 20",
+				"efficiency": "1 → 15",
+				"get": "出现条件：点心赠品 达到等级 10"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 216 行（编号 215）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g216",
+			"names": {
+				"zh-Hans": "游戏机赠品",
+				"zh-Hant": "主機獎品",
+				"ja": "ゲーム機景品",
+				"en": "Game Prize"
+			},
+			"category": "露天摊贩",
+			"stats": {
+				"price": "600 → 15,800 G",
+				"appeal": "40 → 100",
+				"quality": "15 → 30",
+				"efficiency": "3 → 45",
+				"get": "研究配方",
+				"base": "玩具赠品",
+				"items": "摊贩行业报、存储盒式磁带",
+				"teacher": "烹饪研究家"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 217 行（编号 216）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 goodsCombiData.txt 第 73 行（编号 72）、guestData.txt 第 30 行（编号 29）"
+		},
+		{
+			"id": "product-g217",
+			"names": {
+				"zh-Hans": "音乐赠品",
+				"zh-Hant": "音樂播放獎品",
+				"ja": "音楽再生景品",
+				"en": "Music Prize"
+			},
+			"category": "露天摊贩",
+			"stats": {
+				"price": "1,000 → 30,800 G",
+				"appeal": "55 → 130",
+				"quality": "20 → 50",
+				"efficiency": "3 → 45",
+				"get": "研究配方",
+				"base": "偶像赠品",
+				"items": "摊贩行业报、优盘",
+				"teacher": "电视主持人"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 218 行（编号 217）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 goodsCombiData.txt 第 74 行（编号 73）、guestData.txt 第 72 行（编号 71）"
+		},
+		{
+			"id": "product-g218",
+			"names": {
+				"zh-Hans": "跳蚤市场的旧衣",
+				"zh-Hant": "跳蚤市場的舊衣",
+				"ja": "フリマの古着",
+				"en": "Used Clothes"
+			},
+			"category": "露天摊贩",
+			"stats": {
+				"price": "600 → 13,200 G",
+				"appeal": "20 → 70",
+				"quality": "30 → 110",
+				"efficiency": "2 → 30"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 219 行（编号 218）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g219",
+			"names": {
+				"zh-Hans": "跳蚤市场的杂货",
+				"zh-Hant": "跳蚤市場的雜貨",
+				"ja": "フリマの雑貨",
+				"en": "Used Mags"
+			},
+			"category": "露天摊贩",
+			"stats": {
+				"price": "600 → 13,200 G",
+				"appeal": "30 → 110",
+				"quality": "20 → 70",
+				"efficiency": "5 → 75",
+				"get": "出现条件：跳蚤市场的旧衣 达到等级 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 220 行（编号 219）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g220",
+			"names": {
+				"zh-Hans": "跳蚤市场的玩具",
+				"zh-Hant": "跳蚤市場的玩具",
+				"ja": "フリマのオモチャ",
+				"en": "Used Toys"
+			},
+			"category": "露天摊贩",
+			"stats": {
+				"price": "1,200 → 26,400 G",
+				"appeal": "65 → 240",
+				"quality": "20 → 70",
+				"efficiency": "1 → 15",
+				"get": "出现条件：跳蚤市场的旧衣 达到等级 10"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 221 行（编号 220）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g221",
+			"names": {
+				"zh-Hans": "跳蚤市场的家电",
+				"zh-Hant": "跳蚤市場的家電",
+				"ja": "フリマの家電",
+				"en": "Used Electr."
+			},
+			"category": "露天摊贩",
+			"stats": {
+				"price": "1,600 → 42,200 G",
+				"appeal": "90 → 330",
+				"quality": "20 → 70",
+				"efficiency": "1 → 15",
+				"get": "研究配方",
+				"base": "跳蚤市场的玩具",
+				"items": "摊贩行业报、稀有金属素材"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 222 行（编号 221）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 goodsCombiData.txt 第 75 行（编号 74）"
+		},
+		{
+			"id": "product-g222",
+			"names": {
+				"zh-Hans": "跳蚤市场的古董",
+				"zh-Hant": "跳蚤市場的古董",
+				"ja": "フリマの骨董品",
+				"en": "Antiques"
+			},
+			"category": "露天摊贩",
+			"stats": {
+				"price": "5,400 → 99,999 G",
+				"appeal": "165 → 500",
+				"quality": "40 → 150",
+				"efficiency": "3 → 45",
+				"get": "研究配方",
+				"base": "跳蚤市场的杂货",
+				"items": "摊贩行业报、历史资料集"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 223 行（编号 222）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 goodsCombiData.txt 第 76 行（编号 75）"
+		},
+		{
+			"id": "product-g223",
+			"names": {
+				"zh-Hans": "摊贩咖喱饭",
+				"zh-Hant": "路邊攤咖哩飯",
+				"ja": "屋台カレーライス",
+				"en": "Curry Rice"
+			},
+			"category": "露天摊贩",
+			"stats": {
+				"price": "500 → 8,800 G",
+				"appeal": "30 → 130",
+				"quality": "15 → 60",
+				"efficiency": "1 → 15"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 224 行（编号 223）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g224",
+			"names": {
+				"zh-Hans": "摊贩咖喱饭大份",
+				"zh-Hant": "路邊攤大份咖哩飯",
+				"ja": "屋台カレーライス大",
+				"en": "Curry Goat"
+			},
+			"category": "露天摊贩",
+			"stats": {
+				"price": "900 → 15,800 G",
+				"appeal": "30 → 130",
+				"quality": "30 → 130",
+				"efficiency": "2 → 30",
+				"get": "出现条件：摊贩咖喱饭 达到等级 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 225 行（编号 224）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g225",
+			"names": {
+				"zh-Hans": "摊贩咖喱猪排",
+				"zh-Hant": "路邊攤咖哩豬排飯",
+				"ja": "屋台カツカレー",
+				"en": "Cutlet Curry"
+			},
+			"category": "露天摊贩",
+			"stats": {
+				"price": "1,600 → 28,100 G",
+				"appeal": "60 → 270",
+				"quality": "30 → 130",
+				"efficiency": "3 → 45",
+				"get": "出现条件：摊贩咖喱饭 达到等级 10"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 226 行（编号 225）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g226",
+			"names": {
+				"zh-Hans": "摊贩印度咖喱",
+				"zh-Hant": "路邊攤印度咖哩",
+				"ja": "屋台インドカレー",
+				"en": "Indian Curry"
+			},
+			"category": "露天摊贩",
+			"stats": {
+				"price": "1,000 → 26,400 G",
+				"appeal": "35 → 150",
+				"quality": "30 → 130",
+				"efficiency": "2 → 30",
+				"get": "研究配方",
+				"base": "摊贩咖喱饭",
+				"items": "摊贩的知识、超辣香料",
+				"teacher": "厨师"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 227 行（编号 226）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 goodsCombiData.txt 第 77 行（编号 76）、guestData.txt 第 40 行（编号 39）"
+		},
+		{
+			"id": "product-g227",
+			"names": {
+				"zh-Hans": "摊贩咖喱汤",
+				"zh-Hant": "路邊攤咖哩湯",
+				"ja": "屋台スープカレー",
+				"en": "Curry Soup"
+			},
+			"category": "露天摊贩",
+			"stats": {
+				"price": "1,200 → 36,900 G",
+				"appeal": "45 → 200",
+				"quality": "30 → 130",
+				"efficiency": "2 → 30",
+				"get": "研究配方",
+				"base": "摊贩咖喱猪排",
+				"items": "摊贩行业报、超辣香料、新鲜蔬菜"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 228 行（编号 227）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 goodsCombiData.txt 第 78 行（编号 77）"
+		},
+		{
+			"id": "product-g228",
+			"names": {
+				"zh-Hans": "摊贩草莓刨冰",
+				"zh-Hant": "路邊攤草莓剉冰",
+				"ja": "屋台イチゴカキ氷",
+				"en": "Berry Ice"
+			},
+			"category": "露天摊贩",
+			"stats": {
+				"price": "200 → 4,400 G",
+				"appeal": "20 → 100",
+				"quality": "5 → 20",
+				"efficiency": "1 → 15"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 229 行（编号 228）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g229",
+			"names": {
+				"zh-Hans": "摊贩蓝色夏威夷",
+				"zh-Hant": "路邊攤藍色夏威夷剉冰",
+				"ja": "屋台ブルーハワイ",
+				"en": "Blue Hawaiian"
+			},
+			"category": "露天摊贩",
+			"stats": {
+				"price": "400 → 10,500 G",
+				"appeal": "25 → 120",
+				"quality": "10 → 50",
+				"efficiency": "1 → 15",
+				"get": "出现条件：摊贩草莓刨冰 达到等级 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 230 行（编号 229）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g230",
+			"names": {
+				"zh-Hans": "摊贩蜜瓜刨冰",
+				"zh-Hant": "路邊攤哈蜜瓜剉冰",
+				"ja": "屋台メロンカキ氷",
+				"en": "Melon Ice"
+			},
+			"category": "露天摊贩",
+			"stats": {
+				"price": "400 → 17,600 G",
+				"appeal": "35 → 170",
+				"quality": "10 → 50",
+				"efficiency": "1 → 15",
+				"get": "研究配方",
+				"base": "摊贩蓝色夏威夷",
+				"items": "摊贩行业报、水果篮、清爽香甜料",
+				"teacher": "超凡模特"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 231 行（编号 230）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 goodsCombiData.txt 第 79 行（编号 78）、guestData.txt 第 20 行（编号 19）"
+		},
+		{
+			"id": "product-g231",
+			"names": {
+				"zh-Hans": "摊贩可丽饼",
+				"zh-Hant": "路邊攤可麗餅",
+				"ja": "屋台クレープ",
+				"en": "Crepe"
+			},
+			"category": "露天摊贩",
+			"stats": {
+				"price": "600 → 13,200 G",
+				"appeal": "25 → 60",
+				"quality": "20 → 50",
+				"efficiency": "3 → 45"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 232 行（编号 231）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g232",
+			"names": {
+				"zh-Hans": "摊贩草莓可丽饼",
+				"zh-Hant": "路邊攤草莓可麗餅",
+				"ja": "屋台苺クレープ",
+				"en": "Berry Crepe"
+			},
+			"category": "露天摊贩",
+			"stats": {
+				"price": "800 → 21,100 G",
+				"appeal": "40 → 100",
+				"quality": "20 → 50",
+				"efficiency": "3 → 45",
+				"get": "出现条件：摊贩可丽饼 达到等级 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 233 行（编号 232）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g233",
+			"names": {
+				"zh-Hans": "吞拿鱼色拉可丽饼",
+				"zh-Hant": "鮪魚沙拉可麗餅",
+				"ja": "ツナサラダクレープ",
+				"en": "Tuna Crepe"
+			},
+			"category": "露天摊贩",
+			"stats": {
+				"price": "1,300 → 34,300 G",
+				"appeal": "55 → 130",
+				"quality": "25 → 60",
+				"efficiency": "3 → 45",
+				"get": "研究配方",
+				"base": "摊贩草莓可丽饼",
+				"items": "摊贩的知识、海鲜、新鲜蔬菜"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 234 行（编号 233）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 goodsCombiData.txt 第 80 行（编号 79）"
+		},
+		{
+			"id": "product-g234",
+			"names": {
+				"zh-Hans": "摊贩果汁",
+				"zh-Hant": "路邊攤果汁",
+				"ja": "屋台ジュース",
+				"en": "Juice"
+			},
+			"category": "露天摊贩",
+			"stats": {
+				"price": "200 → 6,100 G",
+				"appeal": "10 → 20",
+				"quality": "5 → 10",
+				"efficiency": "3 → 45",
+				"get": "研究配方",
+				"base": "摊贩可丽饼",
+				"items": "果汁行业报、清爽香甜料",
+				"teacher": "时髦女生"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 235 行（编号 234）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 goodsCombiData.txt 第 81 行（编号 80）、guestData.txt 第 3 行（编号 2）"
+		},
+		{
+			"id": "product-g235",
+			"names": {
+				"zh-Hans": "摊贩特制果汁",
+				"zh-Hant": "路邊攤特製果汁",
+				"ja": "屋台特製ジュース",
+				"en": "Special Juice"
+			},
+			"category": "露天摊贩",
+			"stats": {
+				"price": "300 → 9,200 G",
+				"appeal": "15 → 30",
+				"quality": "10 → 20",
+				"efficiency": "3 → 45",
+				"get": "出现条件：摊贩果汁 达到等级 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 236 行（编号 235）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g236",
+			"names": {
+				"zh-Hans": "摊贩宇治茶",
+				"zh-Hant": "路邊攤焙茶",
+				"ja": "屋台ほうじ茶",
+				"en": "Green Tea"
+			},
+			"category": "露天摊贩",
+			"stats": {
+				"price": "400 → 12,300 G",
+				"appeal": "25 → 60",
+				"quality": "10 → 20",
+				"efficiency": "3 → 45",
+				"get": "出现条件：摊贩特制果汁 达到等级 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 237 行（编号 236）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g237",
+			"names": {
+				"zh-Hans": "摊贩章鱼烧",
+				"zh-Hant": "路邊攤章魚小丸子",
+				"ja": "屋台タコヤキ",
+				"en": "Takoyaki"
+			},
+			"category": "露天摊贩",
+			"stats": {
+				"price": "300 → 7,900 G",
+				"appeal": "20 → 150",
+				"quality": "10 → 70",
+				"efficiency": "1 → 15"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 238 行（编号 237）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g238",
+			"names": {
+				"zh-Hans": "摊贩芝士章鱼烧",
+				"zh-Hant": "路邊攤起司章魚小丸子",
+				"ja": "屋台チーズタコヤキ",
+				"en": "Ham Takoyaki"
+			},
+			"category": "露天摊贩",
+			"stats": {
+				"price": "500 → 13,200 G",
+				"appeal": "20 → 150",
+				"quality": "20 → 150",
+				"efficiency": "2 → 30",
+				"get": "出现条件：摊贩章鱼烧 达到等级 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 239 行（编号 238）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g239",
+			"names": {
+				"zh-Hans": "摊贩巨型章鱼烧",
+				"zh-Hant": "路邊攤巨型章魚小丸子",
+				"ja": "屋台デカタコヤキ",
+				"en": "Big Takoyaki"
+			},
+			"category": "露天摊贩",
+			"stats": {
+				"price": "900 → 35,600 G",
+				"appeal": "45 → 330",
+				"quality": "20 → 150",
+				"efficiency": "3 → 45",
+				"get": "研究配方",
+				"base": "摊贩芝士章鱼烧",
+				"items": "摊贩的知识、高级谷物、海鲜"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 240 行（编号 239）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 goodsCombiData.txt 第 82 行（编号 81）"
+		},
+		{
+			"id": "product-g240",
+			"names": {
+				"zh-Hans": "环保纸巾",
+				"zh-Hant": "環保衛生紙",
+				"ja": "流せるティッシュ",
+				"en": "Tissues"
+			},
+			"category": "露天摊贩",
+			"stats": {
+				"price": "200 → 7,900 G",
+				"appeal": "10 → 120",
+				"quality": "5 → 60",
+				"efficiency": "2 → 30"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 241 行（编号 240）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g241",
+			"names": {
+				"zh-Hans": "入场券",
+				"zh-Hant": "入場券",
+				"ja": "入場チケット",
+				"en": "Entry Ticket"
+			},
+			"category": "露天摊贩",
+			"stats": {
+				"price": "400 → 26,400 G",
+				"appeal": "15 → 180",
+				"quality": "20 → 250",
+				"efficiency": "3 → 45"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 242 行（编号 241）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g242",
+			"names": {
+				"zh-Hans": "摊贩烤鸡肉串",
+				"zh-Hant": "路邊攤烤雞肉串",
+				"ja": "屋台焼き鳥",
+				"en": "BBQ Chicken"
+			},
+			"category": "露天摊贩",
+			"stats": {
+				"price": "400 → 7,000 G",
+				"appeal": "20 → 150",
+				"quality": "15 → 110",
+				"efficiency": "3 → 45"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 243 行（编号 242）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g243",
+			"names": {
+				"zh-Hans": "摊贩葱肉烤串",
+				"zh-Hant": "路邊攤大蔥肉串",
+				"ja": "屋台ネギま",
+				"en": "Fish Hotpot"
+			},
+			"category": "露天摊贩",
+			"stats": {
+				"price": "800 → 17,600 G",
+				"appeal": "40 → 300",
+				"quality": "20 → 150",
+				"efficiency": "3 → 45",
+				"get": "出现条件：摊贩烤鸡肉串 达到等级 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 244 行（编号 243）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g244",
+			"names": {
+				"zh-Hans": "摊贩烤鸡肉串拼盘",
+				"zh-Hant": "路邊攤烤雞肉串拼盤",
+				"ja": "屋台ヤキトリ盛り",
+				"en": "Mixed BBQ"
+			},
+			"category": "露天摊贩",
+			"stats": {
+				"price": "800 → 35,200 G",
+				"appeal": "40 → 300",
+				"quality": "20 → 150",
+				"efficiency": "3 → 45",
+				"get": "研究配方",
+				"base": "摊贩葱肉烤串",
+				"items": "摊贩的知识、高级肉类、新鲜蔬菜",
+				"teacher": "女王大人"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 245 行（编号 244）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 goodsCombiData.txt 第 83 行（编号 82）、guestData.txt 第 34 行（编号 33）"
+		},
+		{
+			"id": "product-g245",
+			"names": {
+				"zh-Hans": "美式热狗肠",
+				"zh-Hant": "美式熱狗",
+				"ja": "アメリカンdog",
+				"en": "Hot Dog"
+			},
+			"category": "露天摊贩",
+			"stats": {
+				"price": "400 → 14,000 G",
+				"appeal": "15 → 30",
+				"quality": "20 → 50",
+				"efficiency": "2 → 30"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 246 行（编号 245）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g246",
+			"names": {
+				"zh-Hans": "巨型美式热狗肠",
+				"zh-Hant": "巨型美式熱狗",
+				"ja": "デカアメリカンdog",
+				"en": "Foot Long Dog"
+			},
+			"category": "露天摊贩",
+			"stats": {
+				"price": "600 → 21,100 G",
+				"appeal": "25 → 60",
+				"quality": "20 → 50",
+				"efficiency": "2 → 30",
+				"get": "出现条件：美式热狗肠 达到等级 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 247 行（编号 246）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g247",
+			"names": {
+				"zh-Hans": "巨型烤肠",
+				"zh-Hant": "大熱狗",
+				"ja": "ジャンボフランク",
+				"en": "Jumbo Frank"
+			},
+			"category": "露天摊贩",
+			"stats": {
+				"price": "900 → 31,600 G",
+				"appeal": "35 → 80",
+				"quality": "25 → 60",
+				"efficiency": "2 → 30",
+				"get": "研究配方",
+				"base": "美式热狗肠",
+				"items": "摊贩行业报、高级肉类、高级谷物",
+				"teacher": "银行职员"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 248 行（编号 247）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 goodsCombiData.txt 第 84 行（编号 83）、guestData.txt 第 37 行（编号 36）"
+		},
+		{
+			"id": "product-g0",
+			"names": {
+				"zh-Hans": "名画明信片",
+				"zh-Hant": "名畫明信片",
+				"ja": "名画ポストカード",
+				"en": "Movie Cards"
+			},
+			"category": "博物馆",
+			"stats": {
+				"price": "200 → 400 G",
+				"appeal": "15 → 150",
+				"quality": "5 → 50",
+				"efficiency": "1 → 15",
+				"get": "最初即有"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 1 行（编号 0）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g248",
+			"names": {
+				"zh-Hans": "上古之壶",
+				"zh-Hant": "上古之壺",
+				"ja": "太古の壺",
+				"en": "Ancient Vase"
+			},
+			"category": "博物馆",
+			"stats": {
+				"price": "700 → 5,600 G",
+				"appeal": "15 → 90",
+				"quality": "45 → 270",
+				"efficiency": "2 → 30",
+				"get": "最初即有"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 249 行（编号 248）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g249",
+			"names": {
+				"zh-Hans": "陶俑",
+				"zh-Hant": "陶俑",
+				"ja": "ハニワ",
+				"en": "Haniwa Figure"
+			},
+			"category": "博物馆",
+			"stats": {
+				"price": "1,000 → 8,000 G",
+				"appeal": "40 → 240",
+				"quality": "25 → 150",
+				"efficiency": "1 → 15",
+				"get": "出现条件：上古之壶 达到等级 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 250 行（编号 249）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g250",
+			"names": {
+				"zh-Hans": "卷轴书画",
+				"zh-Hant": "卷軸",
+				"ja": "まきもの",
+				"en": "Scroll"
+			},
+			"category": "博物馆",
+			"stats": {
+				"price": "1,400 → 11,200 G",
+				"appeal": "35 → 210",
+				"quality": "45 → 270",
+				"efficiency": "2 → 30",
+				"get": "出现条件：陶俑 达到等级 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 251 行（编号 250）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g251",
+			"names": {
+				"zh-Hans": "木乃伊",
+				"zh-Hant": "木乃伊",
+				"ja": "ミイラ",
+				"en": "Mummy"
+			},
+			"category": "博物馆",
+			"stats": {
+				"price": "3,200 → 25,600 G",
+				"appeal": "85 → 500",
+				"quality": "45 → 270",
+				"efficiency": "3 → 45",
+				"get": "研究配方",
+				"base": "上古之壶",
+				"items": "博物馆行业报、海外旅行宣传册"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 252 行（编号 251）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 goodsCombiData.txt 第 85 行（编号 84）"
+		},
+		{
+			"id": "product-g252",
+			"names": {
+				"zh-Hans": "鹦鹉螺化石",
+				"zh-Hant": "鸚鵡螺化石",
+				"ja": "アンモナイト",
+				"en": "Ammonite"
+			},
+			"category": "博物馆",
+			"stats": {
+				"price": "1,400 → 11,200 G",
+				"appeal": "35 → 210",
+				"quality": "45 → 270",
+				"efficiency": "2 → 30",
+				"get": "出现条件：陶俑 达到等级 20"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 253 行（编号 252）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g253",
+			"names": {
+				"zh-Hans": "法老",
+				"zh-Hant": "法老",
+				"ja": "ファラオ",
+				"en": "Pharaoh"
+			},
+			"category": "博物馆",
+			"stats": {
+				"price": "2,400 → 19,200 G",
+				"appeal": "70 → 420",
+				"quality": "40 → 240",
+				"efficiency": "3 → 45",
+				"get": "研究配方",
+				"base": "陶俑",
+				"items": "博物馆行业报、历史资料集"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 254 行（编号 253）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 goodsCombiData.txt 第 86 行（编号 85）"
+		},
+		{
+			"id": "product-g254",
+			"names": {
+				"zh-Hans": "土器",
+				"zh-Hant": "土器",
+				"ja": "土器",
+				"en": "Clay Vessel"
+			},
+			"category": "博物馆",
+			"stats": {
+				"price": "800 → 6,400 G",
+				"appeal": "30 → 180",
+				"quality": "25 → 150",
+				"efficiency": "5 → 75",
+				"get": "出现条件：上古之壶 达到等级 20"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 255 行（编号 254）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g255",
+			"names": {
+				"zh-Hans": "国宝级壶",
+				"zh-Hant": "國寶級別的壺",
+				"ja": "国宝級の壺",
+				"en": "Rare Vase"
+			},
+			"category": "博物馆",
+			"stats": {
+				"price": "800 → 6,400 G",
+				"appeal": "30 → 180",
+				"quality": "25 → 150",
+				"efficiency": "5 → 75",
+				"get": "最初即有"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 256 行（编号 255）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g256",
+			"names": {
+				"zh-Hans": "偶像雕像",
+				"zh-Hant": "偶像雕像",
+				"ja": "アイドル像",
+				"en": "Celeb Statue"
+			},
+			"category": "博物馆",
+			"stats": {
+				"price": "1,400 → 11,200 G",
+				"appeal": "60 → 360",
+				"quality": "25 → 150",
+				"efficiency": "1 → 15",
+				"get": "出现条件：木乃伊 达到等级 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 257 行（编号 256）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g257",
+			"names": {
+				"zh-Hans": "骑士雕像",
+				"zh-Hant": "騎士雕像",
+				"ja": "ナイトの像",
+				"en": "Knight Statue"
+			},
+			"category": "博物馆",
+			"stats": {
+				"price": "2,200 → 17,600 G",
+				"appeal": "50 → 300",
+				"quality": "50 → 300",
+				"efficiency": "2 → 30",
+				"get": "出现条件：法老 达到等级 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 258 行（编号 257）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g258",
+			"names": {
+				"zh-Hans": "女神雕像",
+				"zh-Hant": "女神雕像",
+				"ja": "女神の像",
+				"en": "Goddess Icon"
+			},
+			"category": "博物馆",
+			"stats": {
+				"price": "4,300 → 34,400 G",
+				"appeal": "115 → 500",
+				"quality": "45 → 270",
+				"efficiency": "3 → 45",
+				"get": "研究配方",
+				"base": "偶像雕像",
+				"items": "博物馆行业报、国内旅行宣传册"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 259 行（编号 258）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 goodsCombiData.txt 第 87 行（编号 86）"
+		},
+		{
+			"id": "product-g259",
+			"names": {
+				"zh-Hans": "小猪",
+				"zh-Hant": "小豬",
+				"ja": "ブタ",
+				"en": "Pig Statue"
+			},
+			"category": "博物馆",
+			"stats": {
+				"price": "800 → 6,400 G",
+				"appeal": "30 → 180",
+				"quality": "25 → 150",
+				"efficiency": "5 → 75",
+				"get": "出现条件：鹦鹉螺化石 达到等级 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 260 行（编号 259）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g260",
+			"names": {
+				"zh-Hans": "恐龙雕像",
+				"zh-Hant": "恐龍雕像",
+				"ja": "恐竜の像",
+				"en": "Dragon Statue"
+			},
+			"category": "博物馆",
+			"stats": {
+				"price": "4,800 → 38,400 G",
+				"appeal": "130 → 500",
+				"quality": "45 → 270",
+				"efficiency": "3 → 45",
+				"get": "研究配方",
+				"base": "小猪",
+				"items": "博物馆行业报、古代资料集"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 261 行（编号 260）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 goodsCombiData.txt 第 88 行（编号 87）"
+		},
+		{
+			"id": "product-g261",
+			"names": {
+				"zh-Hans": "开罗君雕像",
+				"zh-Hant": "Kairo君雕像",
+				"ja": "カイロくん像",
+				"en": "Kairobot Icon"
+			},
+			"category": "博物馆",
+			"stats": {
+				"price": "5,400 → 43,200 G",
+				"appeal": "145 → 500",
+				"quality": "45 → 270",
+				"efficiency": "3 → 45",
+				"get": "研究配方",
+				"base": "恐龙雕像",
+				"items": "稀有金属素材、未来资料集、存储盒式磁带"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 262 行（编号 261）",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 goodsCombiData.txt 第 89 行（编号 88）"
+		},
+		{
+			"id": "product-g262",
+			"names": {
+				"zh-Hans": "风景画",
+				"zh-Hant": "風景畫",
+				"ja": "風景絵画",
+				"en": "Landscape"
+			},
+			"category": "博物馆",
+			"stats": {
+				"price": "2,900 → 23,200 G",
+				"appeal": "85 → 500",
+				"quality": "40 → 240",
+				"efficiency": "1 → 15",
+				"get": "最初即有"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 263 行（编号 262）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g263",
+			"names": {
+				"zh-Hans": "中世纪画",
+				"zh-Hant": "中世紀畫",
+				"ja": "中世絵画",
+				"en": "Old Etching"
+			},
+			"category": "博物馆",
+			"stats": {
+				"price": "3,700 → 29,600 G",
+				"appeal": "110 → 500",
+				"quality": "40 → 240",
+				"efficiency": "1 → 15",
+				"get": "出现条件：风景画 达到等级 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 264 行（编号 263）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g264",
+			"names": {
+				"zh-Hans": "抽象画",
+				"zh-Hant": "抽象畫",
+				"ja": "抽象画",
+				"en": "Abstract"
+			},
+			"category": "博物馆",
+			"stats": {
+				"price": "4,500 → 36,000 G",
+				"appeal": "135 → 500",
+				"quality": "40 → 240",
+				"efficiency": "1 → 15",
+				"get": "出现条件：中世纪画 达到等级 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 265 行（编号 264）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g265",
+			"names": {
+				"zh-Hans": "印象派画",
+				"zh-Hant": "印象派畫",
+				"ja": "印象派絵画",
+				"en": "Impressionist"
+			},
+			"category": "博物馆",
+			"stats": {
+				"price": "5,300 → 42,400 G",
+				"appeal": "160 → 500",
+				"quality": "40 → 240",
+				"efficiency": "1 → 15",
+				"get": "出现条件：抽象画 达到等级 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 266 行（编号 265）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g266",
+			"names": {
+				"zh-Hans": "浮世绘版画",
+				"zh-Hant": "浮世繪",
+				"ja": "浮世絵",
+				"en": "Ukiyoe"
+			},
+			"category": "博物馆",
+			"stats": {
+				"price": "6,100 → 48,800 G",
+				"appeal": "185 → 500",
+				"quality": "40 → 240",
+				"efficiency": "1 → 15",
+				"get": "出现条件：印象派画 达到等级 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 267 行（编号 266）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g267",
+			"names": {
+				"zh-Hans": "画家肖像画",
+				"zh-Hant": "畫家的肖像畫",
+				"ja": "画家の肖像",
+				"en": "Portrait"
+			},
+			"category": "博物馆",
+			"stats": {
+				"price": "7,700 → 61,600 G",
+				"appeal": "210 → 500",
+				"quality": "45 → 270",
+				"efficiency": "1 → 15",
+				"get": "出现条件：浮世绘版画 达到等级 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 268 行（编号 267）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g268",
+			"names": {
+				"zh-Hans": "富士山画",
+				"zh-Hant": "富士山的畫",
+				"ja": "富士山の絵",
+				"en": "Rare Picture"
+			},
+			"category": "博物馆",
+			"stats": {
+				"price": "8,600 → 68,800 G",
+				"appeal": "235 → 500",
+				"quality": "45 → 270",
+				"efficiency": "1 → 15",
+				"get": "出现条件：画家肖像画 达到等级 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 269 行（编号 268）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g269",
+			"names": {
+				"zh-Hans": "近代画",
+				"zh-Hant": "近代畫",
+				"ja": "近代絵画",
+				"en": "Rare Painting"
+			},
+			"category": "博物馆",
+			"stats": {
+				"price": "9,500 → 76,000 G",
+				"appeal": "260 → 500",
+				"quality": "45 → 270",
+				"efficiency": "1 → 15",
+				"get": "出现条件：富士山画 达到等级 5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 270 行（编号 269）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "product-g270",
+			"names": {
+				"zh-Hans": "开罗肖像画",
+				"zh-Hant": "Kairo的肖像畫",
+				"ja": "カイロの肖像",
+				"en": "Kairobot Pic."
+			},
+			"category": "博物馆",
+			"stats": {
+				"price": "12,200 → 97,600 G",
+				"appeal": "300 → 500",
+				"quality": "50 → 300",
+				"efficiency": "1 → 15",
+				"get": "出现条件：近代画 达到等级 20"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/goods.txt 第 271 行（编号 270）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		}
+	]
+}

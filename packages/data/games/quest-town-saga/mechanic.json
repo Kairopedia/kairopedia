@@ -1,0 +1,1822 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "quest-town-saga",
+	"type": "mechanic",
+	"label": "占卜、怪物特征与冒险提示",
+	"columns": {
+		"cost": {
+			"label": "费用",
+			"suffix": "点"
+		},
+		"low": {
+			"label": "效果较差",
+			"suffix": "%"
+		},
+		"normal": {
+			"label": "普通",
+			"suffix": "%"
+		},
+		"high": {
+			"label": "大成功",
+			"suffix": "%"
+		},
+		"target": {
+			"label": "下次任务提升项"
+		},
+		"effect": {
+			"label": "效果或提示"
+		},
+		"job": {
+			"label": "可同时召唤两只的职业"
+		},
+		"related": {
+			"label": "相关玩法"
+		}
+	},
+	"items": [
+		{
+			"id": "mechanic-1",
+			"names": {
+				"zh-Hans": "金钱·初档",
+				"ja": "お金UP",
+				"en": "Gold Bonus"
+			},
+			"stats": {
+				"cost": 10,
+				"low": 10,
+				"normal": 30,
+				"high": 50,
+				"target": "获得的金钱"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/lobby/07；Android 1.4.7 日英 uranai.txt ID 1（第2、4至8、9列），简中暂译。 时效参见 hint.txt ID 15。",
+			"sourceVersion": "1.4.7",
+			"category": "单次占卜",
+			"description": {
+				"zh-Hans": "只影响下一次任务的获得的金钱。任务结束后，效果消失。"
+			}
+		},
+		{
+			"id": "mechanic-2",
+			"names": {
+				"zh-Hans": "金钱·中档",
+				"ja": "お金UP",
+				"en": "Gold Bonus"
+			},
+			"stats": {
+				"cost": 50,
+				"low": 30,
+				"normal": 50,
+				"high": 70,
+				"target": "获得的金钱"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/lobby/07；Android 1.4.7 日英 uranai.txt ID 1（第2、4至8、10列），简中暂译。 时效参见 hint.txt ID 15。",
+			"sourceVersion": "1.4.7",
+			"category": "单次占卜",
+			"description": {
+				"zh-Hans": "只影响下一次任务的获得的金钱。任务结束后，效果消失。"
+			}
+		},
+		{
+			"id": "mechanic-3",
+			"names": {
+				"zh-Hans": "金钱·高档",
+				"ja": "お金UP",
+				"en": "Gold Bonus"
+			},
+			"stats": {
+				"cost": 250,
+				"low": 60,
+				"normal": 80,
+				"high": 100,
+				"target": "获得的金钱"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/lobby/07；Android 1.4.7 日英 uranai.txt ID 1（第2、4至8、11列），简中暂译。 时效参见 hint.txt ID 15。",
+			"sourceVersion": "1.4.7",
+			"category": "单次占卜",
+			"description": {
+				"zh-Hans": "只影响下一次任务的获得的金钱。任务结束后，效果消失。"
+			}
+		},
+		{
+			"id": "mechanic-4",
+			"names": {
+				"zh-Hans": "经验·初档",
+				"ja": "経験値UP",
+				"en": "EXP Bonus"
+			},
+			"stats": {
+				"cost": 10,
+				"low": 10,
+				"normal": 15,
+				"high": 20,
+				"target": "经验值"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/lobby/07；Android 1.4.7 日英 uranai.txt ID 0（第2、4至8、9列），简中暂译。 时效参见 hint.txt ID 15。",
+			"sourceVersion": "1.4.7",
+			"category": "单次占卜",
+			"description": {
+				"zh-Hans": "只影响下一次任务的经验值。任务结束后，效果消失。"
+			}
+		},
+		{
+			"id": "mechanic-5",
+			"names": {
+				"zh-Hans": "经验·中档",
+				"ja": "経験値UP",
+				"en": "EXP Bonus"
+			},
+			"stats": {
+				"cost": 50,
+				"low": 25,
+				"normal": 30,
+				"high": 35,
+				"target": "经验值"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/lobby/07；Android 1.4.7 日英 uranai.txt ID 0（第2、4至8、10列），简中暂译。 时效参见 hint.txt ID 15。",
+			"sourceVersion": "1.4.7",
+			"category": "单次占卜",
+			"description": {
+				"zh-Hans": "只影响下一次任务的经验值。任务结束后，效果消失。"
+			}
+		},
+		{
+			"id": "mechanic-6",
+			"names": {
+				"zh-Hans": "经验·高档",
+				"ja": "経験値UP",
+				"en": "EXP Bonus"
+			},
+			"stats": {
+				"cost": 250,
+				"low": 40,
+				"normal": 45,
+				"high": 50,
+				"target": "经验值"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/lobby/07；Android 1.4.7 日英 uranai.txt ID 0（第2、4至8、11列），简中暂译。 时效参见 hint.txt ID 15。",
+			"sourceVersion": "1.4.7",
+			"category": "单次占卜",
+			"description": {
+				"zh-Hans": "只影响下一次任务的经验值。任务结束后，效果消失。"
+			}
+		},
+		{
+			"id": "mechanic-7",
+			"names": {
+				"zh-Hans": "天气变化·初档",
+				"ja": "天候変化率UP",
+				"en": "Changeable Weather"
+			},
+			"stats": {
+				"cost": 10,
+				"low": 1,
+				"normal": 2,
+				"high": 3,
+				"target": "天气变化概率"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/lobby/07；Android 1.4.7 日英 uranai.txt ID 4（第2、4至8、9列），简中暂译。 时效参见 hint.txt ID 15。",
+			"sourceVersion": "1.4.7",
+			"category": "单次占卜",
+			"description": {
+				"zh-Hans": "只影响下一次任务的天气变化概率。任务结束后，效果消失。"
+			}
+		},
+		{
+			"id": "mechanic-8",
+			"names": {
+				"zh-Hans": "天气变化·中档",
+				"ja": "天候変化率UP",
+				"en": "Changeable Weather"
+			},
+			"stats": {
+				"cost": 50,
+				"low": 2,
+				"normal": 3,
+				"high": 4,
+				"target": "天气变化概率"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/lobby/07；Android 1.4.7 日英 uranai.txt ID 4（第2、4至8、10列），简中暂译。 时效参见 hint.txt ID 15。",
+			"sourceVersion": "1.4.7",
+			"category": "单次占卜",
+			"description": {
+				"zh-Hans": "只影响下一次任务的天气变化概率。任务结束后，效果消失。"
+			}
+		},
+		{
+			"id": "mechanic-9",
+			"names": {
+				"zh-Hans": "天气变化·高档",
+				"ja": "天候変化率UP",
+				"en": "Changeable Weather"
+			},
+			"stats": {
+				"cost": 250,
+				"low": 3,
+				"normal": 4,
+				"high": 5,
+				"target": "天气变化概率"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/lobby/07；Android 1.4.7 日英 uranai.txt ID 4（第2、4至8、11列），简中暂译。 时效参见 hint.txt ID 15。",
+			"sourceVersion": "1.4.7",
+			"category": "单次占卜",
+			"description": {
+				"zh-Hans": "只影响下一次任务的天气变化概率。任务结束后，效果消失。"
+			}
+		},
+		{
+			"id": "mechanic-10",
+			"names": {
+				"zh-Hans": "自身能力·初档",
+				"ja": "あなたの運勢",
+				"en": "You're Lucky"
+			},
+			"stats": {
+				"cost": 10,
+				"low": 6,
+				"normal": 8,
+				"high": 10,
+				"target": "自身能力"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/lobby/07；Android 1.4.7 日英 uranai.txt ID 2（第2、4至8、9列），简中暂译。 时效参见 hint.txt ID 15。",
+			"sourceVersion": "1.4.7",
+			"category": "单次占卜",
+			"description": {
+				"zh-Hans": "只影响下一次任务的自身能力。任务结束后，效果消失。"
+			}
+		},
+		{
+			"id": "mechanic-11",
+			"names": {
+				"zh-Hans": "自身能力·中档",
+				"ja": "あなたの運勢",
+				"en": "You're Lucky"
+			},
+			"stats": {
+				"cost": 50,
+				"low": 11,
+				"normal": 13,
+				"high": 15,
+				"target": "自身能力"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/lobby/07；Android 1.4.7 日英 uranai.txt ID 2（第2、4至8、10列），简中暂译。 时效参见 hint.txt ID 15。",
+			"sourceVersion": "1.4.7",
+			"category": "单次占卜",
+			"description": {
+				"zh-Hans": "只影响下一次任务的自身能力。任务结束后，效果消失。"
+			}
+		},
+		{
+			"id": "mechanic-12",
+			"names": {
+				"zh-Hans": "自身能力·高档",
+				"ja": "あなたの運勢",
+				"en": "You're Lucky"
+			},
+			"stats": {
+				"cost": 250,
+				"low": 16,
+				"normal": 18,
+				"high": 20,
+				"target": "自身能力"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/lobby/07；Android 1.4.7 日英 uranai.txt ID 2（第2、4至8、11列），简中暂译。 时效参见 hint.txt ID 15。",
+			"sourceVersion": "1.4.7",
+			"category": "单次占卜",
+			"description": {
+				"zh-Hans": "只影响下一次任务的自身能力。任务结束后，效果消失。"
+			}
+		},
+		{
+			"id": "mechanic-13",
+			"names": {
+				"zh-Hans": "魔物能力·初档",
+				"ja": "ペットの調子",
+				"en": "Happy Pets"
+			},
+			"stats": {
+				"cost": 10,
+				"low": 6,
+				"normal": 8,
+				"high": 10,
+				"target": "同行怪物的能力"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/lobby/07；Android 1.4.7 日英 uranai.txt ID 3（第2、4至8、9列），简中暂译。 时效参见 hint.txt ID 15。",
+			"sourceVersion": "1.4.7",
+			"category": "单次占卜",
+			"description": {
+				"zh-Hans": "只影响下一次任务的同行怪物的能力。任务结束后，效果消失。"
+			}
+		},
+		{
+			"id": "mechanic-14",
+			"names": {
+				"zh-Hans": "魔物能力·中档",
+				"ja": "ペットの調子",
+				"en": "Happy Pets"
+			},
+			"stats": {
+				"cost": 50,
+				"low": 11,
+				"normal": 13,
+				"high": 15,
+				"target": "同行怪物的能力"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/lobby/07；Android 1.4.7 日英 uranai.txt ID 3（第2、4至8、10列），简中暂译。 时效参见 hint.txt ID 15。",
+			"sourceVersion": "1.4.7",
+			"category": "单次占卜",
+			"description": {
+				"zh-Hans": "只影响下一次任务的同行怪物的能力。任务结束后，效果消失。"
+			}
+		},
+		{
+			"id": "mechanic-15",
+			"names": {
+				"zh-Hans": "魔物能力·高档",
+				"ja": "ペットの調子",
+				"en": "Happy Pets"
+			},
+			"stats": {
+				"cost": 250,
+				"low": 16,
+				"normal": 18,
+				"high": 20,
+				"target": "同行怪物的能力"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/lobby/07；Android 1.4.7 日英 uranai.txt ID 3（第2、4至8、11列），简中暂译。 时效参见 hint.txt ID 15。",
+			"sourceVersion": "1.4.7",
+			"category": "单次占卜",
+			"description": {
+				"zh-Hans": "只影响下一次任务的同行怪物的能力。任务结束后，效果消失。"
+			}
+		},
+		{
+			"id": "trait-0",
+			"names": {
+				"zh-Hans": "普通",
+				"ja": "ふつう",
+				"en": "Normal"
+			},
+			"category": "怪物特征",
+			"stats": {
+				"effect": "没有特殊效果。"
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "Android 1.4.7 日英 tokutyou.txt ID 0，简中暂译。"
+		},
+		{
+			"id": "trait-1",
+			"names": {
+				"zh-Hans": "坦率",
+				"ja": "すなお",
+				"en": "Studious"
+			},
+			"category": "怪物特征",
+			"stats": {
+				"effect": "命中弱点属性时，伤害提高50%。"
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "Android 1.4.7 日英 tokutyou.txt ID 1，简中暂译。"
+		},
+		{
+			"id": "trait-2",
+			"names": {
+				"zh-Hans": "任性",
+				"ja": "わがまま",
+				"en": "Self-Centered"
+			},
+			"category": "怪物特征",
+			"stats": {
+				"effect": "技能造成的伤害提高50%。"
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "Android 1.4.7 日英 tokutyou.txt ID 2，简中暂译。"
+		},
+		{
+			"id": "trait-3",
+			"names": {
+				"zh-Hans": "温柔",
+				"ja": "やさしい",
+				"en": "Kind"
+			},
+			"category": "怪物特征",
+			"stats": {
+				"effect": "造成的伤害降低15%，受到的伤害降低35%。"
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "Android 1.4.7 日英 tokutyou.txt ID 3，简中暂译。"
+		},
+		{
+			"id": "trait-4",
+			"names": {
+				"zh-Hans": "软弱",
+				"ja": "よわむし",
+				"en": "Weakling"
+			},
+			"category": "怪物特征",
+			"stats": {
+				"effect": "HP较高时伤害提高50%。"
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "Android 1.4.7 日英 tokutyou.txt ID 4，简中暂译。"
+		},
+		{
+			"id": "trait-5",
+			"names": {
+				"zh-Hans": "爱欺负人",
+				"ja": "いじわる",
+				"en": "Bully"
+			},
+			"category": "怪物特征",
+			"stats": {
+				"effect": "对等级低于自己的敌人，伤害提高50%。"
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "Android 1.4.7 日英 tokutyou.txt ID 5，简中暂译。"
+		},
+		{
+			"id": "trait-6",
+			"names": {
+				"zh-Hans": "胆小",
+				"ja": "おくびょう",
+				"en": "Coward"
+			},
+			"category": "怪物特征",
+			"stats": {
+				"effect": "回避率提高20%。"
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "Android 1.4.7 日英 tokutyou.txt ID 6，简中暂译。"
+		},
+		{
+			"id": "trait-7",
+			"names": {
+				"zh-Hans": "淘气",
+				"ja": "やんちゃ",
+				"en": "Naughty"
+			},
+			"category": "怪物特征",
+			"stats": {
+				"effect": "暴击率提高10%。"
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "Android 1.4.7 日英 tokutyou.txt ID 7，简中暂译。"
+		},
+		{
+			"id": "trait-8",
+			"names": {
+				"zh-Hans": "天真",
+				"ja": "むじゃき",
+				"en": "Artless"
+			},
+			"category": "怪物特征",
+			"stats": {
+				"effect": "造成的伤害提高35%，受到的伤害提高15%。"
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "Android 1.4.7 日英 tokutyou.txt ID 8，简中暂译。"
+		},
+		{
+			"id": "trait-9",
+			"names": {
+				"zh-Hans": "沉稳",
+				"ja": "おだやか",
+				"en": "Calm"
+			},
+			"category": "怪物特征",
+			"stats": {
+				"effect": "SP自动恢复速度提高20%。"
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "Android 1.4.7 日英 tokutyou.txt ID 9，简中暂译。"
+		},
+		{
+			"id": "trait-10",
+			"names": {
+				"zh-Hans": "开朗",
+				"ja": "あかるい",
+				"en": "Cheerful"
+			},
+			"category": "怪物特征",
+			"stats": {
+				"effect": "暗属性抗性提高25%。"
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "Android 1.4.7 日英 tokutyou.txt ID 10，简中暂译。"
+		},
+		{
+			"id": "trait-11",
+			"names": {
+				"zh-Hans": "阴郁",
+				"ja": "くらい",
+				"en": "Gloomy"
+			},
+			"category": "怪物特征",
+			"stats": {
+				"effect": "光属性抗性提高25%。"
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "Android 1.4.7 日英 tokutyou.txt ID 11，简中暂译。"
+		},
+		{
+			"id": "trait-12",
+			"names": {
+				"zh-Hans": "洒脱",
+				"ja": "さばさば",
+				"en": "Laid-Back"
+			},
+			"category": "怪物特征",
+			"stats": {
+				"effect": "异常状态抗性提高50%。"
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "Android 1.4.7 日英 tokutyou.txt ID 12，简中暂译。"
+		},
+		{
+			"id": "trait-13",
+			"names": {
+				"zh-Hans": "贪心",
+				"ja": "よくばり",
+				"en": "Hot-Head"
+			},
+			"category": "怪物特征",
+			"stats": {
+				"effect": "火属性抗性提高25%。"
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "Android 1.4.7 日英 tokutyou.txt ID 13，简中暂译。"
+		},
+		{
+			"id": "trait-15",
+			"names": {
+				"zh-Hans": "爱撒谎",
+				"ja": "うそつき",
+				"en": "Liar"
+			},
+			"category": "怪物特征",
+			"stats": {
+				"effect": "异常状态发生率提高20%。"
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "Android 1.4.7 日英 tokutyou.txt ID 15，简中暂译。"
+		},
+		{
+			"id": "trait-16",
+			"names": {
+				"zh-Hans": "马虎",
+				"ja": "いいかげん",
+				"en": "Snappy"
+			},
+			"category": "怪物特征",
+			"stats": {
+				"effect": "额外伤害在0%至50%之间浮动。"
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "Android 1.4.7 日英 tokutyou.txt ID 16，简中暂译。"
+		},
+		{
+			"id": "trait-17",
+			"names": {
+				"zh-Hans": "贪吃",
+				"ja": "くいしんぼう",
+				"en": "Glutton"
+			},
+			"category": "怪物特征",
+			"stats": {
+				"effect": "自动恢复10%HP。"
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "Android 1.4.7 日英 tokutyou.txt ID 17，简中暂译。"
+		},
+		{
+			"id": "trait-18",
+			"names": {
+				"zh-Hans": "一丝不苟",
+				"ja": "きちょうめん",
+				"en": "Unflappable"
+			},
+			"category": "怪物特征",
+			"stats": {
+				"effect": "风属性抗性提高25%。"
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "Android 1.4.7 日英 tokutyou.txt ID 18，简中暂译。"
+		},
+		{
+			"id": "trait-19",
+			"names": {
+				"zh-Hans": "爱出风头",
+				"ja": "めだちたがり",
+				"en": "Attention Seeker"
+			},
+			"category": "怪物特征",
+			"stats": {
+				"effect": "雷属性抗性提高25%。"
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "Android 1.4.7 日英 tokutyou.txt ID 19，简中暂译。"
+		},
+		{
+			"id": "trait-20",
+			"names": {
+				"zh-Hans": "冷淡",
+				"ja": "つめたい",
+				"en": "Dry Humor"
+			},
+			"category": "怪物特征",
+			"stats": {
+				"effect": "水属性抗性提高25%。"
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "Android 1.4.7 日英 tokutyou.txt ID 20，简中暂译。"
+		},
+		{
+			"id": "trait-21",
+			"names": {
+				"zh-Hans": "拼命",
+				"ja": "がむしゃら",
+				"en": "Daredevil"
+			},
+			"category": "怪物特征",
+			"stats": {
+				"effect": "HP较低时伤害提高50%。"
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "Android 1.4.7 日英 tokutyou.txt ID 21，简中暂译。"
+		},
+		{
+			"id": "trait-93",
+			"names": {
+				"zh-Hans": "暴躁",
+				"ja": "あばれんぼう",
+				"en": "Feisty"
+			},
+			"category": "怪物特征",
+			"stats": {
+				"effect": "同时攻击前方的敌人。"
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "Android 1.4.7 日英 tokutyou.txt ID 93，简中暂译。"
+		},
+		{
+			"id": "trait-94",
+			"names": {
+				"zh-Hans": "冲击波",
+				"ja": "しょうげきは",
+				"en": "Reserved"
+			},
+			"category": "怪物特征",
+			"stats": {
+				"effect": "与敌人保持距离进行攻击。"
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "Android 1.4.7 日英 tokutyou.txt ID 94，简中暂译。"
+		},
+		{
+			"id": "trait-25",
+			"names": {
+				"zh-Hans": "恐惧之手",
+				"ja": "震える手",
+				"en": "Spooky Touch"
+			},
+			"category": "怪物特征",
+			"stats": {
+				"effect": "普通攻击有5%概率附加恐惧。力量和魔法降低25%。"
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "Android 1.4.7 日英 tokutyou.txt ID 25、manual.txt 第24–25节，简中暂译。"
+		},
+		{
+			"id": "trait-26",
+			"names": {
+				"zh-Hans": "斗志下降之手",
+				"ja": "くさい手",
+				"en": "Draining Touch"
+			},
+			"category": "怪物特征",
+			"stats": {
+				"effect": "普通攻击有5%概率附加斗志下降。行动中攻击的频率降低。"
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "Android 1.4.7 日英 tokutyou.txt ID 26、manual.txt 第24–25节，简中暂译。"
+		},
+		{
+			"id": "trait-27",
+			"names": {
+				"zh-Hans": "失忆之手",
+				"ja": "光の手",
+				"en": "Forgetful Touch"
+			},
+			"category": "怪物特征",
+			"stats": {
+				"effect": "普通攻击有5%概率附加失忆。无法使用技能。"
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "Android 1.4.7 日英 tokutyou.txt ID 27、manual.txt 第24–25节，简中暂译。"
+		},
+		{
+			"id": "trait-28",
+			"names": {
+				"zh-Hans": "冻结之手",
+				"ja": "凍える手",
+				"en": "Cold Touch"
+			},
+			"category": "怪物特征",
+			"stats": {
+				"effect": "普通攻击有5%概率附加冻结。无法移动。"
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "Android 1.4.7 日英 tokutyou.txt ID 28、manual.txt 第24–25节，简中暂译。"
+		},
+		{
+			"id": "trait-29",
+			"names": {
+				"zh-Hans": "麻痹之手",
+				"ja": "痺れる手",
+				"en": "Paralyzing Touch"
+			},
+			"category": "怪物特征",
+			"stats": {
+				"effect": "普通攻击有5%概率附加麻痹。无法普通攻击。"
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "Android 1.4.7 日英 tokutyou.txt ID 29、manual.txt 第24–25节，简中暂译。"
+		},
+		{
+			"id": "trait-30",
+			"names": {
+				"zh-Hans": "中毒之手",
+				"ja": "汚い手",
+				"en": "Venomous Touch"
+			},
+			"category": "怪物特征",
+			"stats": {
+				"effect": "普通攻击有5%概率附加中毒。每3秒损失5%生命值。"
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "Android 1.4.7 日英 tokutyou.txt ID 30、manual.txt 第24–25节，简中暂译。"
+		},
+		{
+			"id": "trait-31",
+			"names": {
+				"zh-Hans": "失明之手",
+				"ja": "暗闇の手",
+				"en": "Dark Touch"
+			},
+			"category": "怪物特征",
+			"stats": {
+				"effect": "普通攻击有5%概率附加失明。命中和回避降低50%。"
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "Android 1.4.7 日英 tokutyou.txt ID 31、manual.txt 第24–25节，简中暂译。"
+		},
+		{
+			"id": "trait-32",
+			"names": {
+				"zh-Hans": "愤怒之手",
+				"ja": "いかりの手",
+				"en": "Insolent Touch"
+			},
+			"category": "怪物特征",
+			"stats": {
+				"effect": "普通攻击有5%概率附加愤怒。力量和魔法提高25%，防御和速度降低25%。"
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "Android 1.4.7 日英 tokutyou.txt ID 32、manual.txt 第24–25节，简中暂译。"
+		},
+		{
+			"id": "trait-33",
+			"names": {
+				"zh-Hans": "灼伤之手",
+				"ja": "熱い手",
+				"en": "Hot Touch"
+			},
+			"category": "怪物特征",
+			"stats": {
+				"effect": "普通攻击有5%概率附加灼伤。每3秒损失3%生命值，力量和魔法降低25%。"
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "Android 1.4.7 日英 tokutyou.txt ID 33、manual.txt 第24–25节，简中暂译。"
+		},
+		{
+			"id": "hint-1",
+			"names": {
+				"zh-Hans": "弱点属性",
+				"ja": "モンスターの弱点属性で攻撃すると、ダメージが25%アップするよ",
+				"en": "Elemental attacks enemies are weak to deal 25% more damage."
+			},
+			"category": "伤害判定",
+			"stats": {
+				"effect": "攻击命中敌人的弱点属性时，伤害提高25%。"
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "Android 1.4.7 日英 hint.txt ID 1 第2列（原文为整句提示），标题概括，简中暂译。"
+		},
+		{
+			"id": "hint-2",
+			"names": {
+				"zh-Hans": "同属性攻击",
+				"ja": "モンスターと同じ属性で攻撃すると、ダメージが25%ダウンするよ",
+				"en": "Elemental attacks which match enemies' affinity deal 25% less damage."
+			},
+			"category": "伤害判定",
+			"stats": {
+				"effect": "攻击属性与敌人属性相同时，伤害降低25%。"
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "Android 1.4.7 日英 hint.txt ID 2 第2列（原文为整句提示），标题概括，简中暂译。"
+		},
+		{
+			"id": "hint-3",
+			"names": {
+				"zh-Hans": "暴击伤害",
+				"ja": "クリティカルは30%ダメージがアップするよ",
+				"en": "Critical hits deal 30% more damage."
+			},
+			"category": "伤害判定",
+			"stats": {
+				"effect": "暴击时伤害提高30%。"
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "Android 1.4.7 日英 hint.txt ID 3 第2列（原文为整句提示），标题概括，简中暂译。"
+		},
+		{
+			"id": "hint-5",
+			"names": {
+				"zh-Hans": "相同特征合成",
+				"ja": "同じ特徴を持っているモンスター同士を合成すると、特徴の継承率が上がるよ",
+				"en": "Fuse monsters with the same traits for a higher chance to keep those traits."
+			},
+			"category": "伙伴培养",
+			"stats": {
+				"effect": "两只怪物具有相同特征时，合成更容易保留该特征。"
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "Android 1.4.7 日英 hint.txt ID 5 第2列（原文为整句提示），标题概括，简中暂译。"
+		},
+		{
+			"id": "hint-6",
+			"names": {
+				"zh-Hans": "同种合成",
+				"ja": "同じモンスター同士を合成すると、特徴の継承率が上がるよ",
+				"en": "Fuse the same monsters for a higher chance to keep their traits."
+			},
+			"category": "伙伴培养",
+			"stats": {
+				"effect": "用同种怪物合成，特征继承率会提高。"
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "Android 1.4.7 日英 hint.txt ID 6 第2列（原文为整句提示），标题概括，简中暂译。"
+		},
+		{
+			"id": "hint-7",
+			"names": {
+				"zh-Hans": "新装出任务",
+				"ja": "新しい服装を手に入れたら、着こなしてとハートを手に入れよう",
+				"en": "Wear new outfits when questing to get Hearts."
+			},
+			"category": "爱心获取",
+			"stats": {
+				"effect": "穿上新服装执行任务，可以获得爱心。"
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "Android 1.4.7 日英 hint.txt ID 7 第2列（原文为整句提示），标题概括，简中暂译。"
+		},
+		{
+			"id": "hint-8",
+			"names": {
+				"zh-Hans": "刮刮卡设施",
+				"ja": "スクラッチで手に入れた施設はすぐに町に設置しよう、ハートが手に入りやすいよ",
+				"en": "Install facilities obtained from Scratch Cards right away to get Hearts easily."
+			},
+			"category": "爱心获取",
+			"stats": {
+				"effect": "把刮刮卡抽到的设施放进城镇，更容易获得爱心。"
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "Android 1.4.7 日英 hint.txt ID 8 第2列（原文为整句提示），标题概括，简中暂译。"
+		},
+		{
+			"id": "hint-9",
+			"names": {
+				"zh-Hans": "通关与进度条",
+				"ja": "服装の着こなしや、施設の親しみは、クエストに勝つごとにゲージが貯まるよ",
+				"en": "Winning quests fills your outfits' Style, and facilities' Popularity."
+			},
+			"category": "爱心获取",
+			"stats": {
+				"effect": "每次任务获胜，服装的穿搭度和设施的亲近度都会增长。"
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "Android 1.4.7 日英 hint.txt ID 9 第2列（原文为整句提示），标题概括，简中暂译。"
+		},
+		{
+			"id": "hint-11",
+			"names": {
+				"zh-Hans": "星标位置",
+				"ja": "仲間のモンスターの詳細画面で、★マークの位置を変更すると強さが変わるよ。",
+				"en": "Move the ★ on a pet monster's details screen to change its strengths."
+			},
+			"category": "伙伴培养",
+			"stats": {
+				"effect": "在伙伴详情页移动★标记，可以改变怪物的强项。"
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "Android 1.4.7 日英 hint.txt ID 11 第2列（原文为整句提示），标题概括，简中暂译。"
+		},
+		{
+			"id": "hint-13",
+			"names": {
+				"zh-Hans": "好天气",
+				"ja": "クエスト中に天気が良いと、ドロップ数が増えるよ",
+				"en": "You get more items on days with fair weather."
+			},
+			"category": "任务天气",
+			"stats": {
+				"effect": "好天气会增加任务中的道具掉落量。"
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "Android 1.4.7 日英 hint.txt ID 13 第2列（原文为整句提示），标题概括，简中暂译。"
+		},
+		{
+			"id": "hint-14",
+			"names": {
+				"zh-Hans": "坏天气",
+				"ja": "クエスト中に天気が悪いと、レアモンスターが出現していことがあるかもね",
+				"en": "Rare monsters are more likely to appear on days with rough weather."
+			},
+			"category": "任务天气",
+			"stats": {
+				"effect": "坏天气时更有机会遇到稀有怪物。"
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "Android 1.4.7 日英 hint.txt ID 14 第2列（原文为整句提示），标题概括，简中暂译。"
+		},
+		{
+			"id": "hint-17",
+			"names": {
+				"zh-Hans": "同种怪物的品阶",
+				"ja": "同じモンスターでもランクが高い方が強いよ",
+				"en": "When two monsters are the same, the one with higher rank is stronger."
+			},
+			"category": "伙伴培养",
+			"stats": {
+				"effect": "同种怪物中，品阶较高的更强。"
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "Android 1.4.7 日英 hint.txt ID 17 第2列（原文为整句提示），标题概括，简中暂译。"
+		},
+		{
+			"id": "hint-19",
+			"names": {
+				"zh-Hans": "自动使用开关",
+				"ja": "オート系のアイテムは戦闘中にON/OFFを切り替えれるよ",
+				"en": "You can enable or disable automatic item use during battles."
+			},
+			"category": "战斗道具",
+			"stats": {
+				"effect": "战斗中也可以开启或关闭道具的自动使用。"
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "Android 1.4.7 日英 hint.txt ID 19 第2列（原文为整句提示），标题概括，简中暂译。"
+		},
+		{
+			"id": "talk-382",
+			"names": {
+				"zh-Hans": "广场购置设施",
+				"ja": "広場の北側の店",
+				"en": "Building Company on the north end of the Plaza"
+			},
+			"category": "城镇经营",
+			"stats": {
+				"effect": "到广场北边的建筑店购买城镇设施。",
+				"related": "扩建用地、人口与自然值、设施收益入库"
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "Android 1.4.7 日英 talk.txt 第383段（按 | 从0计索引382，无独立ID，原文节选），简中暂译。"
+		},
+		{
+			"id": "evtmsgs-2",
+			"names": {
+				"zh-Hans": "扩建用地",
+				"ja": "新しい土地を手に入れてさらに施設を建築できるようになりました！！",
+				"en": "You got more land and can build more facilities!"
+			},
+			"category": "城镇经营",
+			"stats": {
+				"effect": "取得新土地后，就有地方建造更多设施。"
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "Android 1.4.7 日英 evtmsgs.txt 第3段（按 | 从0计索引2，无独立ID，原文节选），简中暂译。"
+		},
+		{
+			"id": "talk-50",
+			"names": {
+				"zh-Hans": "人口与自然值",
+				"ja": "町の住居やお店の数が増えると人口が増えて",
+				"en": "Build more houses and shops to allow the population increase"
+			},
+			"category": "城镇经营",
+			"stats": {
+				"effect": "增建住宅和商店能提高人口，更容易赚取金钱和道具；种树和栽花能提高自然值，让留守怪物获得更多经验。"
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "Android 1.4.7 日英 talk.txt 第51段（按 | 从0计索引50，无独立ID，原文节选），简中暂译。"
+		},
+		{
+			"id": "manual-26",
+			"names": {
+				"zh-Hans": "设施收益入库",
+				"ja": "町の説明2",
+				"en": "Town Basics 2"
+			},
+			"category": "城镇经营",
+			"stats": {
+				"effect": "回来后点左下角的仓库，再点领取，取出设施赚到的钱和道具。提升成就等级可逐步扩容。"
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "Android 1.4.7 日英 manual.txt 第27段（按 | 从0计索引26，无独立ID，原题）；左下角位置见 talk.txt 索引61，简中暂译。"
+		},
+		{
+			"id": "manual-29",
+			"names": {
+				"zh-Hans": "发起城镇振兴",
+				"ja": "町おこしの説明",
+				"en": "Town Events"
+			},
+			"category": "城镇经营",
+			"stats": {
+				"effect": "从菜单进入「城镇信息 → 城镇振兴」，选择活动并执行。住在镇里的好友越多，活动持续越久。",
+				"related": "广场结交好友"
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "Android 1.4.7 日英 manual.txt 第30段（按 | 从0计索引29，无独立ID，原题）；操作见 talk.txt 索引283–287，简中暂译。"
+		},
+		{
+			"id": "talk-436",
+			"names": {
+				"zh-Hans": "广场结交好友",
+				"ja": "すれ違い履歴",
+				"en": "Players Met"
+			},
+			"category": "城镇经营",
+			"stats": {
+				"effect": "在线广场的好友菜单里，可从附近好友列表发出申请；对方已经走远时，还能从相遇记录里找人。",
+				"related": "广场好友点数"
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "Android 1.4.7 日英 talk.txt 第437段（按 | 从0计索引436，无独立ID，原文节选），简中暂译。"
+		},
+		{
+			"id": "talk-411",
+			"names": {
+				"zh-Hans": "广场好友点数",
+				"ja": "フレンドポイントも手に入りやすい",
+				"en": "That makes it really easy to get Friend Points."
+			},
+			"category": "城镇经营",
+			"stats": {
+				"effect": "在线广场可以与好友聊天，在开放时段共同出任务，也更容易获得好友点数。",
+				"related": "在线广场限时协作"
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "Android 1.4.7 日英 talk.txt 第412段（按 | 从0计索引411，无独立ID，原文节选），简中暂译。"
+		},
+		{
+			"id": "talk-296",
+			"names": {
+				"zh-Hans": "副职业属性加成",
+				"ja": "サブ職業を設定してみましょう！！",
+				"en": "Tap Sub to select your secondary Class."
+			},
+			"category": "职业与技能",
+			"stats": {
+				"effect": "开放副职业后，到冒险者公会点「副」进行设置。除了能用副职业的技能，还会加上它的部分属性。"
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "Android 1.4.7 日英 talk.txt 第297段（按 | 从0计索引296，无独立ID，原文节选）；地点见 evtmsgs.txt 索引15，简中暂译。"
+		},
+		{
+			"id": "manual-3",
+			"names": {
+				"zh-Hans": "力量、防御、速度和魔法",
+				"ja": "ステータスについて2",
+				"en": "Character Parameters 2"
+			},
+			"category": "职业与技能",
+			"stats": {
+				"effect": "力量影响造成的伤害，防御影响受到的伤害。速度影响行动顺序、命中和闪避，魔法影响魔法技能的攻防。"
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "Android 1.4.7 日英 manual.txt 第4段（按 | 从0计索引3，无独立ID，原题），简中暂译。"
+		},
+		{
+			"id": "talk-312",
+			"names": {
+				"zh-Hans": "常驻属性提升",
+				"ja": "パラメータが上がるスキル",
+				"en": "a skill that boosts stats"
+			},
+			"category": "职业与技能",
+			"stats": {
+				"effect": "提升属性的被动技能学会后持续生效，不用在任务中手动施放。"
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "Android 1.4.7 日英 talk.txt 第313段（按 | 从0计索引312，无独立ID，原文节选），简中暂译。"
+		},
+		{
+			"id": "talk-321",
+			"names": {
+				"zh-Hans": "技能改造顺序",
+				"ja": "改造したいスキルを選択してください。",
+				"en": "Select a skill you'd like to upgrade."
+			},
+			"category": "职业与技能",
+			"stats": {
+				"effect": "先选要改造的技能，再选带有所需效果的材料技能，最后点下方按钮确认。改造会花费金钱。"
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "Android 1.4.7 日英 talk.txt 第322段（按 | 从0计索引321，无独立ID，原文节选）；后续步骤见 talk.txt 索引322，简中暂译。"
+		},
+		{
+			"id": "evtmsgs-10",
+			"names": {
+				"zh-Hans": "登记召唤卡",
+				"ja": "『メニュー』ボタンをタッチしてモンスターを召喚カードに登録してみましょう",
+				"en": "Tap the Menu tab icon and assign a monster to a Summon Card."
+			},
+			"category": "职业与技能",
+			"stats": {
+				"effect": "打开菜单，把想召唤的伙伴怪物登记到召唤卡上。"
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "Android 1.4.7 日英 evtmsgs.txt 第11段（按 | 从0计索引10，无独立ID，原文节选），简中暂译。"
+		},
+		{
+			"id": "talk-11",
+			"names": {
+				"zh-Hans": "携带与同时召唤",
+				"ja": "画面下の呼ぶボタン",
+				"en": "Call icon on the bottom of the screen"
+			},
+			"category": "职业与技能",
+			"stats": {
+				"effect": "任务最多带两只伙伴。点屏幕下方的呼叫按钮召唤；驯兽师可以同时叫出两只，其他职业一次只能叫出一只。",
+				"job": "驯兽师",
+				"related": "登记召唤卡"
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "Android 1.4.7 日英 talk.txt 第12段（按 | 从0计索引11，无独立ID，原文节选），简中暂译。"
+		},
+		{
+			"id": "manual-21",
+			"names": {
+				"zh-Hans": "任务快捷栏",
+				"ja": "戦いの説明2\u3000ショートカット",
+				"en": "Battles: Battle Actions"
+			},
+			"category": "职业与技能",
+			"stats": {
+				"effect": "出发前把新道具或转职后的技能放入快捷栏。任务中点画面下方的对应图标使用。",
+				"related": "设置SP恢复药、副职业属性加成"
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "Android 1.4.7 日英 manual.txt 第22段（按 | 从0计索引21，无独立ID，原题），简中暂译。"
+		},
+		{
+			"id": "talk-333",
+			"names": {
+				"zh-Hans": "设置SP恢复药",
+				"ja": "青い薬のアイコンを2回タッチ",
+				"en": "double-tap the blue potion icon"
+			},
+			"category": "职业与技能",
+			"stats": {
+				"effect": "打开「菜单 → 装备 → 道具/技能」，点上方空位，再点两次蓝色药瓶图标。只把药放在道具箱里还不能手动使用。"
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "Android 1.4.7 日英 talk.txt 第334段（按 | 从0计索引333，无独立ID，原文节选）；菜单步骤见 talk.txt 索引329–332，简中暂译。"
+		},
+		{
+			"id": "talk-7",
+			"names": {
+				"zh-Hans": "怪物掉落自动拾取",
+				"ja": "モンスターを倒して出現したお金やお宝",
+				"en": "Coins and treasure dropped by defeated monsters"
+			},
+			"category": "探索与获取",
+			"stats": {
+				"effect": "击败怪物后掉落的金钱和宝物会自动入手，不用折返捡取。",
+				"related": "拾取场景宝箱"
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "Android 1.4.7 日英 talk.txt 第8段（按 | 从0计索引7，无独立ID，原文节选），简中暂译。"
+		},
+		{
+			"id": "evtmsgs-5",
+			"names": {
+				"zh-Hans": "拾取场景宝箱",
+				"ja": "キャラクタを移動させてお宝を拾ってみましょう",
+				"en": "Move your character to the treasure chest to pick up the treasure."
+			},
+			"category": "探索与获取",
+			"stats": {
+				"effect": "移动角色靠近宝箱拾取，里面可能有道具或金钱。"
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "Android 1.4.7 日英 evtmsgs.txt 第6段（按 | 从0计索引5，无独立ID，原文节选）；内容见 talk.txt 索引326，简中暂译。"
+		},
+		{
+			"id": "evtmsgs-7",
+			"names": {
+				"zh-Hans": "前往下一区域",
+				"ja": "赤く光っているところに向かって次のエリアに行きましょう",
+				"en": "Head towards the glowing red portals to progress to the next area."
+			},
+			"category": "探索与获取",
+			"stats": {
+				"effect": "朝发红光的入口移动，进入下一区域。",
+				"related": "从光圈返程"
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "Android 1.4.7 日英 evtmsgs.txt 第8段（按 | 从0计索引7，无独立ID，原文节选），简中暂译。"
+		},
+		{
+			"id": "evtmsgs-8",
+			"names": {
+				"zh-Hans": "从光圈返程",
+				"ja": "光の輪までいどうさせて帰還ボタンをタッチしてみましょう",
+				"en": "Step into the glowing circle and tap the Return icon."
+			},
+			"category": "探索与获取",
+			"stats": {
+				"effect": "走进发光的圆圈，再点返回按钮。"
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "Android 1.4.7 日英 evtmsgs.txt 第9段（按 | 从0计索引8，无独立ID，原文节选），简中暂译。"
+		},
+		{
+			"id": "talk-424",
+			"names": {
+				"zh-Hans": "连续登录奖励",
+				"ja": "5日目、10日目",
+				"en": "extra Tickets and Hearts on days 5 and 10"
+			},
+			"category": "探索与获取",
+			"stats": {
+				"effect": "每天登录可获得票券和爱心，连续登录会增加奖励，第5天和第10天还有额外奖励。"
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "Android 1.4.7 日英 talk.txt 第425段（按 | 从0计索引424，无独立ID，原文节选），简中暂译。"
+		},
+		{
+			"id": "talk-422",
+			"names": {
+				"zh-Hans": "奖励任务所需爱心",
+				"ja": "ハートが50コあると",
+				"en": "At the cost of 50 Hearts you can undertake a Bonus Quest."
+			},
+			"category": "探索与获取",
+			"stats": {
+				"effect": "花50个爱心可参加奖励任务，获取大量经验和宝物。服装熟练度和刮刮卡设施亲密度满后都能拿到爱心。",
+				"related": "连续登录奖励、在线广场限时协作"
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "Android 1.4.7 日英 talk.txt 第423段（按 | 从0计索引422，无独立ID，原文节选），简中暂译。"
+		},
+		{
+			"id": "manual-34",
+			"names": {
+				"zh-Hans": "在线广场限时协作",
+				"ja": "ｵﾝﾗｲﾝ広場ｸｴｽﾄ1",
+				"en": "Online Plaza Quests 1"
+			},
+			"category": "探索与获取",
+			"stats": {
+				"effect": "在指定时段，可与好友一起参加不消耗体力和爱心的在线广场任务。日文说明以日本时间为准。",
+				"related": "协作任务失败条件"
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "Android 1.4.7 日英 manual.txt 第35段（按 | 从0计索引34，无独立ID，原题），简中暂译。"
+		},
+		{
+			"id": "manual-35",
+			"names": {
+				"zh-Hans": "协作任务失败条件",
+				"ja": "ｵﾝﾗｲﾝ広場ｸｴｽﾄ2",
+				"en": "Online Plaza Quests 2"
+			},
+			"category": "探索与获取",
+			"stats": {
+				"effect": "两名玩家的HP都降至0时任务才失败。带上复活道具，好友倒下后及时救援。"
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "Android 1.4.7 日英 manual.txt 第36段（按 | 从0计索引35，无独立ID，原题），简中暂译。"
+		},
+		{
+			"id": "manual-1",
+			"names": {
+				"zh-Hans": "城镇视角与缩放",
+				"ja": "基本操作の説明",
+				"en": "How to Play"
+			},
+			"category": "城镇经营",
+			"stats": {
+				"effect": "在城镇里拖动可移动镜头，双指捏合或展开可缩放。在广场和任务里，按住方向键拖动则是移动人物。"
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "Android 1.4.7 日英 manual.txt 第2段（按 | 从0计索引1）。简中暂译。"
+		},
+		{
+			"id": "manual-2",
+			"names": {
+				"zh-Hans": "续关与SP恢复",
+				"ja": "ステータスについて1",
+				"en": "Character Parameters 1"
+			},
+			"category": "探索与获取",
+			"stats": {
+				"effect": "一般任务中HP归零会倒下，失败后可选继续来重开任务。施放技能消耗的SP会随时间恢复，攻击敌人也能回复。"
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "Android 1.4.7 日英 manual.txt 第3段（按 | 从0计索引2）。简中暂译。"
+		},
+		{
+			"id": "manual-6",
+			"names": {
+				"zh-Hans": "主副职业经验分配",
+				"ja": "職業の説明4",
+				"en": "Character Classes 3"
+			},
+			"category": "职业与技能",
+			"stats": {
+				"effect": "开放副职业后可以使用两个职业学过的技能，但任务经验只记到主职业。要练副职业，先把它换到主位。"
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "Android 1.4.7 日英 manual.txt 第7段（按 | 从0计索引6）。简中暂译。"
+		},
+		{
+			"id": "manual-16",
+			"names": {
+				"zh-Hans": "技能改造的变化",
+				"ja": "スキルの改造の説明",
+				"en": "Upgrading Skills"
+			},
+			"category": "职业与技能",
+			"stats": {
+				"effect": "组合多个已学技能，可改变威力、范围、次数或属性。大成功时有机会得到更强的技能。"
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "Android 1.4.7 日英 manual.txt 第17段（按 | 从0计索引16）。简中暂译。"
+		},
+		{
+			"id": "manual-18",
+			"names": {
+				"zh-Hans": "同行与留守经验",
+				"ja": "モンスター育成の説明",
+				"en": "Leveling Up Monsters"
+			},
+			"category": "城镇经营",
+			"stats": {
+				"effect": "任务通关时，同行怪物和冒险者获得相同经验。留在镇里的怪物按自然值获得经验。"
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "Android 1.4.7 日英 manual.txt 第19段（按 | 从0计索引18）。简中暂译。"
+		},
+		{
+			"id": "manual-20",
+			"names": {
+				"zh-Hans": "自动攻击与切换目标",
+				"ja": "戦いの説明1\u3000移動と攻撃",
+				"en": "Battles: Exploring and Attacking"
+			},
+			"category": "探索与获取",
+			"stats": {
+				"effect": "靠近敌人会自动攻击。多只敌人同时靠近时，点想优先对付的那一只，就能切换目标。"
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "Android 1.4.7 日英 manual.txt 第21段（按 | 从0计索引20）。简中暂译。"
+		},
+		{
+			"id": "manual-25",
+			"names": {
+				"zh-Hans": "未启动时的设施收益",
+				"ja": "町の説明1",
+				"en": "Town Basics 1"
+			},
+			"category": "城镇经营",
+			"stats": {
+				"effect": "取得城镇后先把设施放下。即使没有启动游戏，已放置的设施也能随时间积累金钱和道具。"
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "Android 1.4.7 日英 manual.txt 第26段（按 | 从0计索引25）、manual.txt 索引37。简中暂译。"
+		},
+		{
+			"id": "manual-28",
+			"names": {
+				"zh-Hans": "开启城镇特性",
+				"ja": "町の特徴",
+				"en": "Town Character"
+			},
+			"category": "城镇经营",
+			"stats": {
+				"effect": "在「菜单 → 城镇信息 → 城镇特性」选择已发现的特性并切到 ON。先对照好处和代价，再按缺钱还是缺道具来选。"
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "Android 1.4.7 日英 manual.txt 第29段（按 | 从0计索引28）、talk.txt 索引279–282。简中暂译。"
+		},
+		{
+			"id": "manual-31",
+			"names": {
+				"zh-Hans": "穿搭度与爱心用途",
+				"ja": "服装の着こなし",
+				"en": "Outfits and Style"
+			},
+			"category": "探索与获取",
+			"stats": {
+				"effect": "完成任务会提高身上服装的穿搭度。练满后可拿爱心，用于奖励任务或特别商店。再换一套未穿熟的服装继续积攒。"
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "Android 1.4.7 日英 manual.txt 第32段（按 | 从0计索引31）。简中暂译。"
+		},
+		{
+			"id": "manual-39",
+			"names": {
+				"zh-Hans": "公共无线网络限制",
+				"ja": "オンライン広場の注意点1",
+				"en": "Online Plaza Precautions 1"
+			},
+			"category": "广场与好友",
+			"stats": {
+				"effect": "该版手册建议在家使用 Wi-Fi，提醒公共热点等网络环境可能无法使用广场功能。"
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "Android 1.4.7 日英 manual.txt 第40段（按 | 从0计索引39）。简中暂译。"
+		},
+		{
+			"id": "manual-40",
+			"names": {
+				"zh-Hans": "好友名单双向移除",
+				"ja": "オンライン広場の注意点2",
+				"en": "Online Plaza Precautions 2"
+			},
+			"category": "广场与好友",
+			"stats": {
+				"effect": "按该版手册，若对方解除好友关系，对方也会自动从你的好友列表消失。"
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "Android 1.4.7 日英 manual.txt 第41段（按 | 从0计索引40）。简中暂译。"
+		},
+		{
+			"id": "manual-41",
+			"names": {
+				"zh-Hans": "广场连接中断",
+				"ja": "オンライン広場の注意点3",
+				"en": "Online Plaza Precautions 3"
+			},
+			"category": "广场与好友",
+			"stats": {
+				"effect": "该版手册列出的断开原因包括连接不稳定、长时间没有操作。部分设备或地区可能无法使用，服务也可能无预告停止。"
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "Android 1.4.7 日英 manual.txt 第42段（按 | 从0计索引41）。简中暂译。"
+		},
+		{
+			"id": "text-635",
+			"names": {
+				"zh-Hans": "主副职业不能重复"
+			},
+			"category": "职业与技能",
+			"stats": {
+				"effect": "选副职业时必须避开当前主职业。想换组合，先确认主位，再选不同的副职业。"
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "Android 1.4.7 English.lproj/text.txt 日英对照第635行（从1计）。简中暂译。"
+		},
+		{
+			"id": "text-622",
+			"names": {
+				"zh-Hans": "重置改造技能"
+			},
+			"category": "职业与技能",
+			"stats": {
+				"effect": "把技能恢复到改造前需要50个爱心。未经改造的技能不能重置。"
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "Android 1.4.7 English.lproj/text.txt 日英对照第622、685、686行（从1计）。简中暂译。"
+		},
+		{
+			"id": "text-691",
+			"names": {
+				"zh-Hans": "道具箱已满"
+			},
+			"category": "探索与获取",
+			"stats": {
+				"effect": "道具箱满时可扩充道具箱或出售道具。扩充提示会列出扩充前后的持有上限。"
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "Android 1.4.7 English.lproj/text.txt 日英对照第691、692、693行（从1计）、日英 evtmsgs.txt 索引23（从0计）。简中暂译。"
+		},
+		{
+			"id": "evtmsgs-13",
+			"names": {
+				"zh-Hans": "升级奖励体力"
+			},
+			"category": "探索与获取",
+			"stats": {
+				"effect": "升级奖励提示会显示角色名和回复的体力数，具体数值随提示填入。"
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "Android 1.4.7 日英 evtmsgs.txt 索引13（按 | 从0计）。简中暂译。"
+		},
+		{
+			"id": "talk-434",
+			"names": {
+				"zh-Hans": "伙伴升级的礼物"
+			},
+			"category": "城镇经营",
+			"stats": {
+				"effect": "伙伴怪物升级后可能留下礼物，留意助手的提示。"
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "Android 1.4.7 日英 talk.txt 索引434（按 | 从0计）。简中暂译。"
+		},
+		{
+			"id": "talk-286",
+			"names": {
+				"zh-Hans": "振兴教学赠点",
+				"ja": "フレンドポイントをプレゼント",
+				"en": "Let me give you some Friend Points"
+			},
+			"category": "城镇经营",
+			"stats": {
+				"effect": "助手会赠送好友点数，让你试办城镇振兴。"
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "Android 1.4.7 日英 talk.txt 索引286（按 | 从0计，第4列节选），events.txt ID 138 第4列含 2,286。简中暂译。"
+		},
+		{
+			"id": "text-490",
+			"names": {
+				"zh-Hans": "振兴进行与结束",
+				"ja": "開催中",
+				"en": "Underway"
+			},
+			"category": "城镇经营",
+			"stats": {
+				"effect": "选好城镇振兴后点「开始」。看到「開催中」表示正在举办；「町おこしが終了しました。」表示活动已经结束。"
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "Android 1.4.7 English.lproj/text.txt 日英对照第490、475、476、489、859行（从1计，第1列日文、第2列英文）。简中暂译。"
+		},
+		{
+			"id": "talk-288",
+			"names": {
+				"zh-Hans": "公会重开后的同行好友",
+				"ja": "最大2人のフレンドを連れて行くことができますよ。",
+				"en": "Up to two friends can go adventuring with you at a time."
+			},
+			"category": "城镇经营",
+			"stats": {
+				"effect": "冒险者公会重新开放后，助手要留在公会。此后出发时最多可带两位好友同行。"
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "Android 1.4.7 日英 talk.txt 索引288（按 | 从0计，第5列节选），events.txt ID 31 第4列含 2,288。简中暂译。"
+		},
+		{
+			"id": "text-294",
+			"names": {
+				"zh-Hans": "每日设施商店刷新",
+				"ja": "日替わり施設ショップ",
+				"en": "Daily Facility Sales"
+			},
+			"category": "城镇经营",
+			"stats": {
+				"effect": "领取每日登录奖励时，每日设施商店会更新。"
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "Android 1.4.7 English.lproj/text.txt 日英对照第294、295行（从1计，第1列日文、第2列英文）。简中暂译。"
+		},
+		{
+			"id": "text-297",
+			"names": {
+				"zh-Hans": "设施搬迁费用",
+				"ja": "配置換え",
+				"en": "Rearrange"
+			},
+			"category": "城镇经营",
+			"stats": {
+				"effect": "想保留设施并更换位置，选「重新布置」，再选设施和目的地。搬迁费用因设施而异，「撤去」则是移除设施。"
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "Android 1.4.7 English.lproj/text.txt 日英对照第297、145、146、296、298行（从1计，第1列日文、第2列英文）。简中暂译。"
+		},
+		{
+			"id": "text-306",
+			"names": {
+				"zh-Hans": "设施可建数量增加",
+				"ja": "『…』の設置できる数が増えました!!",
+				"en": "The max number of … facilities you can place has increased!"
+			},
+			"category": "城镇经营",
+			"stats": {
+				"effect": "「可放置数量增加」表示指定设施的数量上限提高。「现在可以放置」则是解锁该设施的放置权限。"
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "Android 1.4.7 English.lproj/text.txt 日英对照第306、307行（从1计，第1列日文、第2列英文）。简中暂译。"
+		},
+		{
+			"id": "text-617",
+			"names": {
+				"zh-Hans": "设施数量不足",
+				"ja": "数が足りません既存の設置物を撤去して下さい",
+				"en": "Not enough left. Remove one already placed."
+			},
+			"category": "城镇经营",
+			"stats": {
+				"effect": "若提示数量不足并要求撤去现有设施，先检查已放置数，撤下一座再试。「此处无法放置」说的是位置，「缺货」说的是库存。"
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "Android 1.4.7 English.lproj/text.txt 日英对照第617、140、439、616行（从1计，第1列日文、第2列英文）。简中暂译。"
+		},
+		{
+			"id": "text-559",
+			"names": {
+				"zh-Hans": "升级获得技能点",
+				"ja": "スキルポイントを…Get!!",
+				"en": "Acquired … Skill Pts!"
+			},
+			"category": "职业与技能",
+			"stats": {
+				"effect": "升级提示会显示获得的技能点数。看到「技能点不足」时，核对界面上的 Skill Pts；每次获得多少以提示为准。"
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "Android 1.4.7 English.lproj/text.txt 日英对照第559、558、451、620行（从1计，第1列日文、第2列英文）。简中暂译。"
+		},
+		{
+			"id": "text-449",
+			"names": {
+				"zh-Hans": "按职业查找技能",
+				"ja": "どの職業のスキルを覚えますか？",
+				"en": "Select Class skill to learn."
+			},
+			"category": "职业与技能",
+			"stats": {
+				"effect": "选择「学习技能」时，先选职业，再从该职业的技能列表中选择想学的技能。"
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "Android 1.4.7 English.lproj/text.txt 日英对照第449、205、567、569、570行（从1计，第1列日文、第2列英文）。简中暂译。"
+		},
+		{
+			"id": "talk-311",
+			"names": {
+				"zh-Hans": "登记新学的主动技能",
+				"ja": "覚えたスキルをショートカットに登録しておきましょう。",
+				"en": "Now assign the new skill to a shortcut."
+			},
+			"category": "职业与技能",
+			"stats": {
+				"effect": "技能店员提醒：要在任务中施放新学的技能，在「装备 → 道具/技能」中把它登记到快捷栏。"
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "Android 1.4.7 日英 talk.txt 索引311（按 | 从0计，第6列节选），events.txt ID 50 第4列含 2,311。简中暂译。"
+		},
+		{
+			"id": "talk-439",
+			"names": {
+				"zh-Hans": "转职后重选技能",
+				"ja": "職業の変更が完了しました。",
+				"en": "You've changed Class."
+			},
+			"category": "职业与技能",
+			"stats": {
+				"effect": "职业不同，可用技能也不同。转职完成后，打开装备菜单，按新职业重新选择技能。"
+			},
+			"verified": false,
+			"sourceVersion": "1.4.7",
+			"source": "Android 1.4.7 日英 talk.txt 索引439（按 | 从0计，第3列节选），events.txt ID 166 第4列含 2,439。简中暂译。"
+		},
+		{
+			"id": "friend-level-cap",
+			"names": {
+				"zh-Hans": "同行好友等级限制"
+			},
+			"category": "广场与好友",
+			"stats": {
+				"effect": "任务中，同行好友的角色等级和装备等级以你的等级为上限，超出的部分会下调。"
+			},
+			"note": "已购买的角色可以代替好友，多次随队参加任务。",
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/lobby/all"
+		}
+	]
+}

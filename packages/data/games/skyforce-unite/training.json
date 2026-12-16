@@ -1,0 +1,812 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "skyforce-unite",
+	"type": "training",
+	"label": "飞行员训练",
+	"columns": {
+		"cost": {
+			"label": "训练费用",
+			"suffix": "G"
+		},
+		"income": {
+			"label": "打工收入",
+			"suffix": "G"
+		},
+		"attrs": {
+			"label": "提升属性"
+		},
+		"permit": {
+			"label": "训练许可"
+		},
+		"quest": {
+			"label": "来源委托"
+		},
+		"location": {
+			"label": "救援地点"
+		},
+		"rescue": {
+			"label": "求救人"
+		},
+		"condition": {
+			"label": "委托条件"
+		}
+	},
+	"items": [
+		{
+			"id": "training-0",
+			"names": {
+				"zh-Hans": "体能锻炼",
+				"ja": "体力作り",
+				"en": "Endurance"
+			},
+			"category": "综合训练",
+			"stats": {
+				"cost": 600,
+				"attrs": "韧性、速度"
+			},
+			"description": {
+				"zh-Hans": "韧性：减少受到的伤害；速度：提前行动顺序。"
+			},
+			"unlock": {
+				"zh-Hans": "飞行员 → 训练（基础项目）"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 trainings.txt 行 1 ； manual.txt Pilots 1–3 ； talk.txt"
+		},
+		{
+			"id": "training-1",
+			"names": {
+				"zh-Hans": "卧推",
+				"ja": "ベンチプレス",
+				"en": "Bench Press"
+			},
+			"category": "韧性训练",
+			"stats": {
+				"cost": 1600,
+				"attrs": "韧性",
+				"permit": "训练：卧推",
+				"quest": "沙漠迫降",
+				"location": "干旱沙漠第3关",
+				"rescue": "李春春",
+				"condition": "通关干旱沙漠"
+			},
+			"description": {
+				"zh-Hans": "韧性：减少受到的伤害。"
+			},
+			"unlock": {
+				"zh-Hans": "完成「沙漠迫降」获得「训练：卧推」，再进入飞行员 → 训练"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 trainings.txt 行 2 ； manual.txt Pilots 1–3 ； talk.txt ； Android 2.0.9 日英 items.txt ID 500 ； quests.txt ID 401 ； trainings.txt 行 2 ； charas.txt ID 46（第 47 行）、stages.txt 第 8 行、areas.txt ID 1；简中暂译。"
+		},
+		{
+			"id": "training-2",
+			"names": {
+				"zh-Hans": "抗过载训练",
+				"ja": "耐G訓練",
+				"en": "G-Force Training"
+			},
+			"category": "综合训练",
+			"stats": {
+				"cost": 3900,
+				"attrs": "韧性、速度",
+				"permit": "训练：抗过载训练",
+				"quest": "方位不明",
+				"location": "诅咒之地第3关",
+				"rescue": "大正丰",
+				"condition": "开放诅咒之地"
+			},
+			"description": {
+				"zh-Hans": "韧性：减少受到的伤害；速度：提前行动顺序。"
+			},
+			"unlock": {
+				"zh-Hans": "完成「方位不明」获得「训练：抗过载训练」，再进入飞行员 → 训练"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 trainings.txt 行 3 ； manual.txt Pilots 1–3 ； talk.txt ； Android 2.0.9 日英 items.txt ID 501 ； quests.txt ID 411 ； trainings.txt 行 3 ； charas.txt ID 76（第 77 行）、stages.txt 第 36 行、areas.txt ID 9；简中暂译。"
+		},
+		{
+			"id": "training-3",
+			"names": {
+				"zh-Hans": "60公里行军",
+				"ja": "60キロ行軍",
+				"en": "60k March"
+			},
+			"category": "韧性训练",
+			"stats": {
+				"cost": 4800,
+				"attrs": "韧性",
+				"permit": "训练：60公里行军",
+				"quest": "密林迷途",
+				"location": "阿曼佐密林第3关",
+				"rescue": "阵内名人",
+				"condition": "开放阿曼佐密林"
+			},
+			"description": {
+				"zh-Hans": "韧性：减少受到的伤害。"
+			},
+			"unlock": {
+				"zh-Hans": "完成「密林迷途」获得「训练：60公里行军」，再进入飞行员 → 训练"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 trainings.txt 行 4 ； manual.txt Pilots 1–3 ； talk.txt ； Android 2.0.9 日英 items.txt ID 502 ； quests.txt ID 422 ； trainings.txt 行 4 ； charas.txt ID 112（第 113 行）、stages.txt 第 64 行、areas.txt ID 17；简中暂译。"
+		},
+		{
+			"id": "training-4",
+			"names": {
+				"zh-Hans": "阿尔卑斯登山",
+				"ja": "アルプス登山",
+				"en": "Mountaineering"
+			},
+			"category": "韧性训练",
+			"stats": {
+				"cost": 6200,
+				"attrs": "韧性",
+				"permit": "训练：阿尔卑斯登山",
+				"quest": "返程燃料耗尽",
+				"location": "迷雾原野第4关",
+				"rescue": "海藻濑尾",
+				"condition": "通关迷雾原野"
+			},
+			"description": {
+				"zh-Hans": "韧性：减少受到的伤害。"
+			},
+			"unlock": {
+				"zh-Hans": "完成「返程燃料耗尽」获得「训练：阿尔卑斯登山」，再进入飞行员 → 训练"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 trainings.txt 行 5 ； manual.txt Pilots 1–3 ； talk.txt ； Android 2.0.9 日英 items.txt ID 503 ； quests.txt ID 416 ； trainings.txt 行 5 ； charas.txt ID 91（第 92 行）、stages.txt 第 49 行、areas.txt ID 13；简中暂译。"
+		},
+		{
+			"id": "training-5",
+			"names": {
+				"zh-Hans": "散步",
+				"ja": "散歩する",
+				"en": "Strolling"
+			},
+			"category": "综合训练",
+			"stats": {
+				"cost": 500,
+				"attrs": "智力、反应、幸运"
+			},
+			"description": {
+				"zh-Hans": "智力：提高技能习得成功率，并影响部分技能的威力和异常状态概率；反应：提高闪避率；幸运：提高暴击率与物品掉落率，降低受到暴击的概率。"
+			},
+			"unlock": {
+				"zh-Hans": "飞行员 → 训练（基础项目）"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 trainings.txt 行 6 ； manual.txt Pilots 1–3 ； talk.txt"
+		},
+		{
+			"id": "training-6",
+			"names": {
+				"zh-Hans": "阅读",
+				"ja": "本を読む",
+				"en": "Reading"
+			},
+			"category": "智力训练",
+			"stats": {
+				"cost": 3000,
+				"attrs": "智力",
+				"permit": "训练：阅读",
+				"quest": "火山弹击落",
+				"location": "沃尔卡诺台地第4关",
+				"rescue": "伊贺幸三",
+				"condition": "通关沃尔卡诺台地"
+			},
+			"description": {
+				"zh-Hans": "智力：提高技能习得成功率，并影响部分技能的威力和异常状态概率。"
+			},
+			"unlock": {
+				"zh-Hans": "完成「火山弹击落」获得「训练：阅读」，再进入飞行员 → 训练"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 trainings.txt 行 7 ； manual.txt Pilots 1–3 ； talk.txt ； Android 2.0.9 日英 items.txt ID 504 ； quests.txt ID 404 ； trainings.txt 行 7 ； charas.txt ID 55（第 56 行）、stages.txt 第 17 行、areas.txt ID 2；简中暂译。"
+		},
+		{
+			"id": "training-7",
+			"names": {
+				"zh-Hans": "抢答竞赛",
+				"ja": "早押しクイズ",
+				"en": "Trivia Quiz"
+			},
+			"category": "综合训练",
+			"stats": {
+				"cost": 5200,
+				"attrs": "智力、反应",
+				"permit": "训练：抢答竞赛",
+				"quest": "林中遇险",
+				"location": "竹林之森第2关",
+				"rescue": "神宫司小坏蛋",
+				"condition": "通关竹林之森"
+			},
+			"description": {
+				"zh-Hans": "智力：提高技能习得成功率，并影响部分技能的威力和异常状态概率；反应：提高闪避率。"
+			},
+			"unlock": {
+				"zh-Hans": "完成「林中遇险」获得「训练：抢答竞赛」，再进入飞行员 → 训练"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 trainings.txt 行 8 ； manual.txt Pilots 1–3 ； talk.txt ； Android 2.0.9 日英 items.txt ID 505 ； quests.txt ID 410 ； trainings.txt 行 8 ； charas.txt ID 73（第 74 行）、stages.txt 第 31 行、areas.txt ID 7；简中暂译。"
+		},
+		{
+			"id": "training-8",
+			"names": {
+				"zh-Hans": "古典音乐鉴赏",
+				"ja": "クラシック鑑賞",
+				"en": "Classical Music"
+			},
+			"category": "智力训练",
+			"stats": {
+				"cost": 8100,
+				"attrs": "智力",
+				"permit": "训练：古典音乐鉴赏",
+				"quest": "仪表失灵",
+				"location": "雷电丘陵第2关",
+				"rescue": "毛茸茸房男",
+				"condition": "开放雷电丘陵"
+			},
+			"description": {
+				"zh-Hans": "智力：提高技能习得成功率，并影响部分技能的威力和异常状态概率。"
+			},
+			"unlock": {
+				"zh-Hans": "完成「仪表失灵」获得「训练：古典音乐鉴赏」，再进入飞行员 → 训练"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 trainings.txt 行 9 ； manual.txt Pilots 1–3 ； talk.txt ； Android 2.0.9 日英 items.txt ID 506 ； quests.txt ID 421 ； trainings.txt 行 9 ； charas.txt ID 106（第 107 行）、stages.txt 第 59 行、areas.txt ID 12；简中暂译。"
+		},
+		{
+			"id": "training-9",
+			"names": {
+				"zh-Hans": "航空力学研究",
+				"ja": "航空力学の研究",
+				"en": "Aeromechanics"
+			},
+			"category": "智力训练",
+			"stats": {
+				"cost": 9700,
+				"attrs": "智力",
+				"permit": "训练：航空力学研究",
+				"quest": "飞机故障"
+			},
+			"description": {
+				"zh-Hans": "智力：提高技能习得成功率，并影响部分技能的威力和异常状态概率。"
+			},
+			"unlock": {
+				"zh-Hans": "完成「飞机故障」获得「训练：航空力学研究」，再进入飞行员 → 训练"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 trainings.txt 行 10 ； manual.txt Pilots 1–3 ； talk.txt ； Android 2.0.9 日英 items.txt ID 507 ； quests.txt ID 418 ； trainings.txt 行 10"
+		},
+		{
+			"id": "training-10",
+			"names": {
+				"zh-Hans": "百米跑",
+				"ja": "100M走",
+				"en": "100m Dash"
+			},
+			"category": "速度训练",
+			"stats": {
+				"cost": 1000,
+				"attrs": "速度",
+				"permit": "训练：百米跑",
+				"quest": "熔岩包围",
+				"location": "沃尔卡诺台地第2关",
+				"rescue": "妮可莉·卡德曼",
+				"condition": "开放沃尔卡诺台地"
+			},
+			"description": {
+				"zh-Hans": "速度：提前行动顺序。"
+			},
+			"unlock": {
+				"zh-Hans": "完成「熔岩包围」获得「训练：百米跑」，再进入飞行员 → 训练"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 trainings.txt 行 11 ； manual.txt Pilots 1–3 ； talk.txt ； Android 2.0.9 日英 items.txt ID 508 ； quests.txt ID 403 ； trainings.txt 行 11 ； charas.txt ID 52（第 53 行）、stages.txt 第 15 行、areas.txt ID 2；简中暂译。"
+		},
+		{
+			"id": "training-11",
+			"names": {
+				"zh-Hans": "魔术练习",
+				"ja": "手品の練習",
+				"en": "Magic Tricks"
+			},
+			"category": "综合训练",
+			"stats": {
+				"cost": 1900,
+				"attrs": "速度、瞄准",
+				"permit": "训练：魔术练习",
+				"quest": "海上漂流",
+				"location": "马里布海第1关",
+				"rescue": "墨镜麦卡钦",
+				"condition": "开放马里布海"
+			},
+			"description": {
+				"zh-Hans": "速度：提前行动顺序；瞄准：提高命中率。"
+			},
+			"unlock": {
+				"zh-Hans": "完成「海上漂流」获得「训练：魔术练习」，再进入飞行员 → 训练"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 trainings.txt 行 12 ； manual.txt Pilots 1–3 ； talk.txt ； Android 2.0.9 日英 items.txt ID 509 ； quests.txt ID 406 ； trainings.txt 行 12 ； charas.txt ID 61（第 62 行）、stages.txt 第 22 行、areas.txt ID 4；简中暂译。"
+		},
+		{
+			"id": "training-12",
+			"names": {
+				"zh-Hans": "摩托车赛",
+				"ja": "バイクレース",
+				"en": "Bike Racing"
+			},
+			"category": "综合训练",
+			"stats": {
+				"cost": 4200,
+				"attrs": "速度、反应",
+				"permit": "训练：摩托车赛",
+				"quest": "强风停飞",
+				"location": "龙卷大草原第2关",
+				"rescue": "赤坂兔女郎",
+				"condition": "开放龙卷大草原"
+			},
+			"description": {
+				"zh-Hans": "速度：提前行动顺序；反应：提高闪避率。"
+			},
+			"unlock": {
+				"zh-Hans": "完成「强风停飞」获得「训练：摩托车赛」，再进入飞行员 → 训练"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 trainings.txt 行 13 ； manual.txt Pilots 1–3 ； talk.txt ； Android 2.0.9 日英 items.txt ID 510 ； quests.txt ID 413 ； trainings.txt 行 13 ； charas.txt ID 82（第 83 行）、stages.txt 第 39 行、areas.txt ID 10；简中暂译。"
+		},
+		{
+			"id": "training-13",
+			"names": {
+				"zh-Hans": "过山车",
+				"ja": "ジェットコースター",
+				"en": "Roller Coaster"
+			},
+			"category": "综合训练",
+			"stats": {
+				"cost": 6900,
+				"attrs": "韧性、速度",
+				"permit": "训练：过山车",
+				"quest": "黑暗中寸步难行",
+				"location": "暗黑大陆第2关",
+				"rescue": "内藤勇气",
+				"condition": "开放暗黑大陆"
+			},
+			"description": {
+				"zh-Hans": "韧性：减少受到的伤害；速度：提前行动顺序。"
+			},
+			"unlock": {
+				"zh-Hans": "完成「黑暗中寸步难行」获得「训练：过山车」，再进入飞行员 → 训练"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 trainings.txt 行 14 ； manual.txt Pilots 1–3 ； talk.txt ； Android 2.0.9 日英 items.txt ID 511 ； quests.txt ID 424 ； trainings.txt 行 14 ； charas.txt ID 118（第 119 行）、stages.txt 第 67 行、areas.txt ID 16；简中暂译。"
+		},
+		{
+			"id": "training-14",
+			"names": {
+				"zh-Hans": "发射火箭",
+				"ja": "ロケット打ち上げ",
+				"en": "Model Rockets"
+			},
+			"category": "速度训练",
+			"stats": {
+				"cost": 14300,
+				"attrs": "速度",
+				"permit": "训练：发射火箭",
+				"quest": "食物烧光了"
+			},
+			"description": {
+				"zh-Hans": "速度：提前行动顺序。"
+			},
+			"unlock": {
+				"zh-Hans": "完成「食物烧光了」获得「训练：发射火箭」，再进入飞行员 → 训练"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 trainings.txt 行 15 ； manual.txt Pilots 1–3 ； talk.txt ； Android 2.0.9 日英 items.txt ID 512 ； quests.txt ID 426 ； trainings.txt 行 15"
+		},
+		{
+			"id": "training-15",
+			"names": {
+				"zh-Hans": "投飞镖",
+				"ja": "ダーツ投げ",
+				"en": "Throwing Darts"
+			},
+			"category": "瞄准训练",
+			"stats": {
+				"cost": 800,
+				"attrs": "瞄准"
+			},
+			"description": {
+				"zh-Hans": "瞄准：提高命中率。"
+			},
+			"unlock": {
+				"zh-Hans": "飞行员 → 训练（基础项目）"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 trainings.txt 行 16 ； manual.txt Pilots 1–3 ； talk.txt"
+		},
+		{
+			"id": "training-16",
+			"names": {
+				"zh-Hans": "溪流垂钓",
+				"ja": "渓流釣り",
+				"en": "Fly Fishing"
+			},
+			"category": "综合训练",
+			"stats": {
+				"cost": 2400,
+				"attrs": "智力、瞄准",
+				"permit": "训练：溪流垂钓",
+				"quest": "逃离堡垒",
+				"location": "斯蒂尔堡垒第3关",
+				"rescue": "小岛切琳子",
+				"condition": "开放斯蒂尔堡垒"
+			},
+			"description": {
+				"zh-Hans": "智力：提高技能习得成功率，并影响部分技能的威力和异常状态概率；瞄准：提高命中率。"
+			},
+			"unlock": {
+				"zh-Hans": "完成「逃离堡垒」获得「训练：溪流垂钓」，再进入飞行员 → 训练"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 trainings.txt 行 17 ； manual.txt Pilots 1–3 ； talk.txt ； Android 2.0.9 日英 items.txt ID 513 ； quests.txt ID 405 ； trainings.txt 行 17 ； charas.txt ID 58（第 59 行）、stages.txt 第 20 行、areas.txt ID 8；简中暂译。"
+		},
+		{
+			"id": "training-17",
+			"names": {
+				"zh-Hans": "快速穿针",
+				"ja": "高速針通し",
+				"en": "Needle Threading"
+			},
+			"category": "综合训练",
+			"stats": {
+				"cost": 3000,
+				"attrs": "速度、瞄准",
+				"permit": "训练：快速穿针",
+				"quest": "困在荒岛",
+				"location": "马里布海第2关",
+				"rescue": "深川润子",
+				"condition": "通关马里布海"
+			},
+			"description": {
+				"zh-Hans": "速度：提前行动顺序；瞄准：提高命中率。"
+			},
+			"unlock": {
+				"zh-Hans": "完成「困在荒岛」获得「训练：快速穿针」，再进入飞行员 → 训练"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 trainings.txt 行 18 ； manual.txt Pilots 1–3 ； talk.txt ； Android 2.0.9 日英 items.txt ID 514 ； quests.txt ID 407 ； trainings.txt 行 18 ； charas.txt ID 64（第 65 行）、stages.txt 第 23 行、areas.txt ID 4；简中暂译。"
+		},
+		{
+			"id": "training-18",
+			"names": {
+				"zh-Hans": "飞碟射击",
+				"ja": "クレー射撃",
+				"en": "Clay Shooting"
+			},
+			"category": "综合训练",
+			"stats": {
+				"cost": 7200,
+				"attrs": "瞄准、反应",
+				"permit": "训练：飞碟射击",
+				"quest": "坠入谷底"
+			},
+			"description": {
+				"zh-Hans": "瞄准：提高命中率；反应：提高闪避率。"
+			},
+			"unlock": {
+				"zh-Hans": "完成「坠入谷底」获得「训练：飞碟射击」，再进入飞行员 → 训练"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 trainings.txt 行 19 ； manual.txt Pilots 1–3 ； talk.txt ； Android 2.0.9 日英 items.txt ID 515 ； quests.txt ID 417 ； trainings.txt 行 19"
+		},
+		{
+			"id": "training-19",
+			"names": {
+				"zh-Hans": "领悟心眼",
+				"ja": "心眼の体得",
+				"en": "Meditation"
+			},
+			"category": "瞄准训练",
+			"stats": {
+				"cost": 8100,
+				"attrs": "瞄准",
+				"permit": "训练：领悟心眼",
+				"quest": "海上迫降",
+				"location": "萨尔加大洋第4关",
+				"rescue": "卷发珍珠",
+				"condition": "通关萨尔加大洋"
+			},
+			"description": {
+				"zh-Hans": "瞄准：提高命中率。"
+			},
+			"unlock": {
+				"zh-Hans": "完成「海上迫降」获得「训练：领悟心眼」，再进入飞行员 → 训练"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 trainings.txt 行 20 ； manual.txt Pilots 1–3 ； talk.txt ； Android 2.0.9 日英 items.txt ID 516 ； quests.txt ID 420 ； trainings.txt 行 20 ； charas.txt ID 103（第 104 行）、stages.txt 第 57 行、areas.txt ID 18；简中暂译。"
+		},
+		{
+			"id": "training-20",
+			"names": {
+				"zh-Hans": "观鸟",
+				"ja": "バードウォッチング",
+				"en": "Bird Watching"
+			},
+			"category": "反应训练",
+			"stats": {
+				"cost": 1300,
+				"attrs": "反应",
+				"permit": "训练：观鸟",
+				"quest": "湿地迷途",
+				"location": "水润湿地第2关",
+				"rescue": "香港碰碰",
+				"condition": "开放水润湿地"
+			},
+			"description": {
+				"zh-Hans": "反应：提高闪避率。"
+			},
+			"unlock": {
+				"zh-Hans": "完成「湿地迷途」获得「训练：观鸟」，再进入飞行员 → 训练"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 trainings.txt 行 21 ； manual.txt Pilots 1–3 ； talk.txt ； Android 2.0.9 日英 items.txt ID 517 ； quests.txt ID 402 ； trainings.txt 行 21 ； charas.txt ID 49（第 50 行）、stages.txt 第 11 行、areas.txt ID 6；简中暂译。"
+		},
+		{
+			"id": "training-21",
+			"names": {
+				"zh-Hans": "击球练习",
+				"ja": "バッティング練習",
+				"en": "Batting Practice"
+			},
+			"category": "综合训练",
+			"stats": {
+				"cost": 2000,
+				"attrs": "瞄准、反应",
+				"permit": "训练：击球练习",
+				"quest": "雷击后无法行动",
+				"location": "电流平原第4关",
+				"rescue": "国分寺浩二",
+				"condition": "开放电流平原"
+			},
+			"description": {
+				"zh-Hans": "瞄准：提高命中率；反应：提高闪避率。"
+			},
+			"unlock": {
+				"zh-Hans": "完成「雷击后无法行动」获得「训练：击球练习」，再进入飞行员 → 训练"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 trainings.txt 行 22 ； manual.txt Pilots 1–3 ； talk.txt ； Android 2.0.9 日英 items.txt ID 518 ； quests.txt ID 408 ； trainings.txt 行 22 ； charas.txt ID 67（第 68 行）、stages.txt 第 29 行、areas.txt ID 3；简中暂译。"
+		},
+		{
+			"id": "training-22",
+			"names": {
+				"zh-Hans": "格斗游戏",
+				"ja": "格闘ゲームで遊ぶ",
+				"en": "Fighting Games"
+			},
+			"category": "综合训练",
+			"stats": {
+				"cost": 3900,
+				"attrs": "智力、反应",
+				"permit": "训练：格斗游戏",
+				"quest": "飞机起火",
+				"location": "乌尔卡努火山带第3关",
+				"rescue": "中分青道",
+				"condition": "开放乌尔卡努火山带"
+			},
+			"description": {
+				"zh-Hans": "智力：提高技能习得成功率，并影响部分技能的威力和异常状态概率；反应：提高闪避率。"
+			},
+			"unlock": {
+				"zh-Hans": "完成「飞机起火」获得「训练：格斗游戏」，再进入飞行员 → 训练"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 trainings.txt 行 23 ； manual.txt Pilots 1–3 ； talk.txt ； Android 2.0.9 日英 items.txt ID 519 ； quests.txt ID 414 ； trainings.txt 行 23 ； charas.txt ID 85（第 86 行）、stages.txt 第 44 行、areas.txt ID 15；简中暂译。"
+		},
+		{
+			"id": "training-23",
+			"names": {
+				"zh-Hans": "拳击健身",
+				"ja": "ボクシングジム",
+				"en": "Boxing"
+			},
+			"category": "综合训练",
+			"stats": {
+				"cost": 8400,
+				"attrs": "韧性、瞄准、反应",
+				"permit": "训练：拳击健身",
+				"quest": "海难",
+				"location": "萨尔加大洋第1关",
+				"rescue": "志村茶太郎",
+				"condition": "开放萨尔加大洋"
+			},
+			"description": {
+				"zh-Hans": "韧性：减少受到的伤害；瞄准：提高命中率；反应：提高闪避率。"
+			},
+			"unlock": {
+				"zh-Hans": "完成「海难」获得「训练：拳击健身」，再进入飞行员 → 训练"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 trainings.txt 行 24 ； manual.txt Pilots 1–3 ； talk.txt ； Android 2.0.9 日英 items.txt ID 520 ； quests.txt ID 419 ； trainings.txt 行 24 ； charas.txt ID 100（第 101 行）、stages.txt 第 54 行、areas.txt ID 18；简中暂译。"
+		},
+		{
+			"id": "training-24",
+			"names": {
+				"zh-Hans": "忍者教室",
+				"ja": "忍者教室",
+				"en": "Ninja Training"
+			},
+			"category": "综合训练",
+			"stats": {
+				"cost": 12400,
+				"attrs": "速度、反应",
+				"permit": "训练：忍者教室",
+				"quest": "外面有脚步声",
+				"location": "暗黑大陆第3关",
+				"rescue": "面具女孩",
+				"condition": "通关暗黑大陆"
+			},
+			"description": {
+				"zh-Hans": "速度：提前行动顺序；反应：提高闪避率。"
+			},
+			"unlock": {
+				"zh-Hans": "完成「外面有脚步声」获得「训练：忍者教室」，再进入飞行员 → 训练"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 trainings.txt 行 25 ； manual.txt Pilots 1–3 ； talk.txt ； Android 2.0.9 日英 items.txt ID 521 ； quests.txt ID 425 ； trainings.txt 行 25 ； charas.txt ID 121（第 122 行）、stages.txt 第 68 行、areas.txt ID 16；简中暂译。"
+		},
+		{
+			"id": "training-25",
+			"names": {
+				"zh-Hans": "挖红薯",
+				"ja": "芋掘り",
+				"en": "Gardening"
+			},
+			"category": "综合训练",
+			"stats": {
+				"cost": 600,
+				"attrs": "韧性、幸运",
+				"permit": "训练：挖红薯",
+				"quest": "沙漠迷路",
+				"location": "干旱沙漠第1关",
+				"rescue": "木野村俊",
+				"condition": "开放干旱沙漠"
+			},
+			"description": {
+				"zh-Hans": "韧性：减少受到的伤害；幸运：提高暴击率与物品掉落率，降低受到暴击的概率。"
+			},
+			"unlock": {
+				"zh-Hans": "完成「沙漠迷路」获得「训练：挖红薯」，再进入飞行员 → 训练"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 trainings.txt 行 26 ； manual.txt Pilots 1–3 ； talk.txt ； Android 2.0.9 日英 items.txt ID 522 ； quests.txt ID 400 ； trainings.txt 行 26 ； charas.txt ID 43（第 44 行）、stages.txt 第 6 行、areas.txt ID 1；简中暂译。"
+		},
+		{
+			"id": "training-26",
+			"names": {
+				"zh-Hans": "清扫公园",
+				"ja": "公園の清掃",
+				"en": "Park Cleaning"
+			},
+			"category": "综合训练",
+			"stats": {
+				"cost": 1200,
+				"attrs": "反应、幸运",
+				"permit": "训练：清扫公园",
+				"quest": "走不出森林",
+				"location": "竹林之森第4关",
+				"rescue": "鸭川光",
+				"condition": "开放竹林之森"
+			},
+			"description": {
+				"zh-Hans": "反应：提高闪避率；幸运：提高暴击率与物品掉落率，降低受到暴击的概率。"
+			},
+			"unlock": {
+				"zh-Hans": "完成「走不出森林」获得「训练：清扫公园」，再进入飞行员 → 训练"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 trainings.txt 行 27 ； manual.txt Pilots 1–3 ； talk.txt ； Android 2.0.9 日英 items.txt ID 523 ； quests.txt ID 409 ； trainings.txt 行 27 ； charas.txt ID 70（第 71 行）、stages.txt 第 33 行、areas.txt ID 7；简中暂译。"
+		},
+		{
+			"id": "training-27",
+			"names": {
+				"zh-Hans": "投香火钱",
+				"ja": "お賽銭",
+				"en": "Charity Donation"
+			},
+			"category": "幸运训练",
+			"stats": {
+				"cost": 10050,
+				"attrs": "幸运",
+				"permit": "训练：投香火钱",
+				"quest": "幽灵拦路",
+				"location": "诅咒之地第1关",
+				"rescue": "好样的初夫",
+				"condition": "通关诅咒之地"
+			},
+			"description": {
+				"zh-Hans": "幸运：提高暴击率与物品掉落率，降低受到暴击的概率。"
+			},
+			"unlock": {
+				"zh-Hans": "完成「幽灵拦路」获得「训练：投香火钱」，再进入飞行员 → 训练"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 trainings.txt 行 28 ； manual.txt Pilots 1–3 ； talk.txt ； Android 2.0.9 日英 items.txt ID 524 ； quests.txt ID 412 ； trainings.txt 行 28 ； charas.txt ID 79（第 80 行）、stages.txt 第 34 行、areas.txt ID 9；简中暂译。"
+		},
+		{
+			"id": "training-28",
+			"names": {
+				"zh-Hans": "瀑布修行",
+				"ja": "滝行",
+				"en": "Ascetic Practice"
+			},
+			"category": "综合训练",
+			"stats": {
+				"cost": 3800,
+				"attrs": "韧性、智力",
+				"permit": "训练：瀑布修行",
+				"quest": "浓雾受困",
+				"location": "迷雾原野第3关",
+				"rescue": "伊丽莎比特DX",
+				"condition": "开放迷雾原野"
+			},
+			"description": {
+				"zh-Hans": "韧性：减少受到的伤害；智力：提高技能习得成功率，并影响部分技能的威力和异常状态概率。"
+			},
+			"unlock": {
+				"zh-Hans": "完成「浓雾受困」获得「训练：瀑布修行」，再进入飞行员 → 训练"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 trainings.txt 行 29 ； manual.txt Pilots 1–3 ； talk.txt ； Android 2.0.9 日英 items.txt ID 525 ； quests.txt ID 415 ； trainings.txt 行 29 ； charas.txt ID 88（第 89 行）、stages.txt 第 48 行、areas.txt ID 13；简中暂译。"
+		},
+		{
+			"id": "training-29",
+			"names": {
+				"zh-Hans": "泡温泉",
+				"ja": "温泉に入る",
+				"en": "Hot Spring Bath"
+			},
+			"category": "综合训练",
+			"stats": {
+				"cost": 8000,
+				"attrs": "韧性、智力、速度、瞄准、反应、幸运",
+				"permit": "训练：泡温泉",
+				"quest": "密林坠机",
+				"location": "阿曼佐密林第1关",
+				"rescue": "国仲波妮",
+				"condition": "通关阿曼佐密林"
+			},
+			"description": {
+				"zh-Hans": "韧性：减少受到的伤害；智力：提高技能习得成功率，并影响部分技能的威力和异常状态概率；速度：提前行动顺序；瞄准：提高命中率；反应：提高闪避率；幸运：提高暴击率与物品掉落率，降低受到暴击的概率。"
+			},
+			"unlock": {
+				"zh-Hans": "完成「密林坠机」获得「训练：泡温泉」，再进入飞行员 → 训练"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 trainings.txt 行 30 ； manual.txt Pilots 1–3 ； talk.txt ； Android 2.0.9 日英 items.txt ID 526 ； quests.txt ID 423 ； trainings.txt 行 30 ； charas.txt ID 115（第 116 行）、stages.txt 第 62 行、areas.txt ID 17；简中暂译。"
+		},
+		{
+			"id": "training-30",
+			"names": {
+				"zh-Hans": "咖啡店打工",
+				"ja": "アルバイト",
+				"en": "Part-Time Work"
+			},
+			"category": "打工",
+			"stats": {
+				"income": 300
+			},
+			"description": {
+				"zh-Hans": "在咖啡店打工赚取金钱。"
+			},
+			"unlock": {
+				"zh-Hans": "飞行员 → 训练（基础项目）"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 trainings.txt 行 31 ； manual.txt Pilots 1–3 ； talk.txt"
+		}
+	]
+}

@@ -1,0 +1,672 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "final-frontier-story",
+	"type": "equipment",
+	"label": "战斗机与装备研发",
+	"columns": {
+		"hp": {
+			"label": "耐久度（初始 → 上限）"
+		},
+		"attack": {
+			"label": "攻击力（初始 → 上限）"
+		},
+		"weapon": {
+			"label": "主武器"
+		},
+		"effect": {
+			"label": "效果"
+		},
+		"difficulty": {
+			"label": "研发难度"
+		},
+		"points": {
+			"label": "研究点数"
+		},
+		"jobEffect": {
+			"label": "对应职业的任务效果"
+		}
+	},
+	"items": [
+		{
+			"id": "equipment-f0",
+			"names": {
+				"zh-Hans": "宇宙战斗机",
+				"ja": "スペースファイター",
+				"en": "Space Fighter",
+				"zh-Hant": "太空戰將"
+			},
+			"category": "战斗机",
+			"verified": false,
+			"source": "Android v1.1.1 日英 sentouki.txt ID 0，简中 Wakusei_sc.csv #00751；bullet.txt ID 0；job.txt ID 0",
+			"stats": {
+				"hp": "15 → 450",
+				"attack": "15 → 450",
+				"weapon": "火神炮",
+				"jobEffect": "更容易获得额外装备与炸弹"
+			},
+			"unlock": {
+				"zh-Hans": "初始职业：宇航员"
+			},
+			"sourceVersion": "Wakusei_sc.csv #00613"
+		},
+		{
+			"id": "equipment-f4",
+			"names": {
+				"zh-Hans": "制胜一击",
+				"ja": "ウィニングショット",
+				"en": "Winning Shot",
+				"zh-Hant": "致勝一擊"
+			},
+			"category": "战斗机",
+			"verified": false,
+			"source": "Android v1.1.1 日英 sentouki.txt ID 4，简中 Wakusei_sc.csv #00752；bullet.txt ID 26；job.txt ID 2",
+			"stats": {
+				"hp": "20 → 600",
+				"attack": "10 → 300",
+				"weapon": "网球",
+				"jobEffect": "受到怪物攻击时会进行反击"
+			},
+			"unlock": {
+				"zh-Hans": "转职为网球选手"
+			},
+			"sourceVersion": "Wakusei_sc.csv #00615"
+		},
+		{
+			"id": "equipment-f2",
+			"names": {
+				"zh-Hans": "纸飞机Z",
+				"ja": "紙飛行機Z",
+				"en": "Paper Airplane Z",
+				"zh-Hant": "紙飛機Z"
+			},
+			"category": "战斗机",
+			"verified": false,
+			"source": "Android v1.1.1 日英 sentouki.txt ID 2，简中 Wakusei_sc.csv #00753；bullet.txt ID 2；job.txt ID 1",
+			"stats": {
+				"hp": "14 → 420",
+				"attack": "16 → 480",
+				"weapon": "泡泡",
+				"jobEffect": "战术时间增加2秒"
+			},
+			"unlock": {
+				"zh-Hans": "转职为小学生"
+			},
+			"sourceVersion": "Wakusei_sc.csv #00617"
+		},
+		{
+			"id": "equipment-f1",
+			"names": {
+				"zh-Hans": "银河金枪鱼",
+				"ja": "ギャラクシーマグロ",
+				"en": "Galaxy Tuna",
+				"zh-Hant": "銀河鮪魚"
+			},
+			"category": "战斗机",
+			"verified": false,
+			"source": "Android v1.1.1 日英 sentouki.txt ID 1，简中 Wakusei_sc.csv #00754；bullet.txt ID 8；job.txt ID 6",
+			"stats": {
+				"hp": "18 → 540",
+				"attack": "12 → 360",
+				"weapon": "水枪",
+				"jobEffect": "道具的回收范围扩大"
+			},
+			"unlock": {
+				"zh-Hans": "转职为鱼贩"
+			},
+			"sourceVersion": "Wakusei_sc.csv #00619"
+		},
+		{
+			"id": "equipment-f5",
+			"names": {
+				"zh-Hans": "喷射烟花",
+				"ja": "ジェット花火",
+				"en": "Jet Fireworks",
+				"zh-Hant": "噴射煙火"
+			},
+			"category": "战斗机",
+			"verified": false,
+			"source": "Android v1.1.1 日英 sentouki.txt ID 5，简中 Wakusei_sc.csv #00755；bullet.txt ID 5；job.txt ID 3",
+			"stats": {
+				"hp": "13 → 390",
+				"attack": "17 → 510",
+				"weapon": "烟花弹",
+				"jobEffect": "最多可携带3枚炸弹"
+			},
+			"unlock": {
+				"zh-Hans": "转职为烟花匠人"
+			},
+			"sourceVersion": "Wakusei_sc.csv #00621"
+		},
+		{
+			"id": "equipment-f3",
+			"names": {
+				"zh-Hans": "笹野玲琳",
+				"ja": "笹野リンリン",
+				"en": "Sunny Ling",
+				"zh-Hant": "笹野琳琳"
+			},
+			"category": "战斗机",
+			"verified": false,
+			"source": "Android v1.1.1 日英 sentouki.txt ID 3，简中 Wakusei_sc.csv #00756；bullet.txt ID 24；job.txt ID 4",
+			"stats": {
+				"hp": "12 → 360",
+				"attack": "18 → 540",
+				"weapon": "莎莎激光",
+				"jobEffect": "最多可携带3只伙伴怪物"
+			},
+			"unlock": {
+				"zh-Hans": "转职为动物饲养员"
+			},
+			"sourceVersion": "Wakusei_sc.csv #00623"
+		},
+		{
+			"id": "equipment-f6",
+			"names": {
+				"zh-Hans": "究极空气滑板",
+				"ja": "エアースケボーMax",
+				"en": "Air Skateboard EXTREME",
+				"zh-Hant": "飛空滑板Max"
+			},
+			"category": "战斗机",
+			"verified": false,
+			"source": "Android v1.1.1 日英 sentouki.txt ID 6，简中 Wakusei_sc.csv #00757；bullet.txt ID 69；job.txt ID 5",
+			"stats": {
+				"hp": "16 → 480",
+				"attack": "14 → 420",
+				"weapon": "悠悠球",
+				"jobEffect": "任务开始时，补充额外装备与炸弹至最大值"
+			},
+			"unlock": {
+				"zh-Hans": "转职为游戏达人"
+			},
+			"sourceVersion": "Wakusei_sc.csv #00625"
+		},
+		{
+			"id": "equipment-f7",
+			"names": {
+				"zh-Hans": "开罗君",
+				"ja": "カイロくん",
+				"en": "Kairobot",
+				"zh-Hant": "開羅君"
+			},
+			"category": "战斗机",
+			"verified": false,
+			"source": "Android v1.1.1 日英 sentouki.txt ID 7，简中 Wakusei_sc.csv #00758；bullet.txt ID 65；job.txt ID 7",
+			"stats": {
+				"hp": "10 → 300",
+				"attack": "20 → 600",
+				"weapon": "开罗破坏者",
+				"jobEffect": "在耐久度只剩1的情况下有1次复活的机会哦"
+			},
+			"unlock": {
+				"zh-Hans": "转职为Kairo Softy"
+			},
+			"sourceVersion": "Wakusei_sc.csv #00627"
+		},
+		{
+			"id": "equipment-f8",
+			"names": {
+				"zh-Hans": "开罗犬",
+				"ja": "カイロ犬",
+				"en": "Kairowoof",
+				"zh-Hant": "開羅犬"
+			},
+			"category": "战斗机",
+			"verified": false,
+			"source": "Android v1.1.1 日英 sentouki.txt ID 8，简中 Wakusei_sc.csv #00759；bullet.txt ID 68",
+			"stats": {
+				"hp": "10 → 300",
+				"attack": "20 → 600",
+				"weapon": "开罗破坏者"
+			}
+		},
+		{
+			"id": "equipment-f9",
+			"names": {
+				"zh-Hans": "歪罗君",
+				"ja": "ワイロくん",
+				"en": "Wairobot",
+				"zh-Hant": "歪羅君"
+			},
+			"category": "战斗机",
+			"verified": false,
+			"source": "Android v1.1.1 日英 sentouki.txt ID 9，简中 Wakusei_sc.csv #00760；bullet.txt ID 66",
+			"stats": {
+				"hp": "10 → 300",
+				"attack": "20 → 600",
+				"weapon": "开罗破坏者"
+			}
+		},
+		{
+			"id": "equipment-f10",
+			"names": {
+				"zh-Hans": "软软公主",
+				"ja": "ソフ子姫",
+				"en": "Sally Prin",
+				"zh-Hant": "開羅姬"
+			},
+			"category": "战斗机",
+			"verified": false,
+			"source": "Android v1.1.1 日英 sentouki.txt ID 10，简中 Wakusei_sc.csv #00761；bullet.txt ID 67",
+			"stats": {
+				"hp": "10 → 300",
+				"attack": "20 → 600",
+				"weapon": "开罗破坏者"
+			}
+		},
+		{
+			"id": "equipment-e0",
+			"names": {
+				"zh-Hans": "导弹",
+				"ja": "ミサイル",
+				"en": "Missile",
+				"zh-Hant": "飛彈"
+			},
+			"category": "武器",
+			"verified": false,
+			"source": "Android v1.1.1 日英 soubi.txt ID 0，简中 Wakusei_sc.csv #00862；item.txt ID 11，研发选项 #01336",
+			"description": {
+				"zh-Hans": "追击敌人！发射2枚具备追踪功能的多功能导弹进行攻击。"
+			},
+			"unlock": {
+				"zh-Hans": "使用超合金，选择「放飞」"
+			},
+			"stats": {
+				"effect": "追踪弹",
+				"difficulty": 2,
+				"points": "10–25"
+			}
+		},
+		{
+			"id": "equipment-e1",
+			"names": {
+				"zh-Hans": "超合金球",
+				"zh-Hant": "超合金球",
+				"ja": "超合金の玉",
+				"en": "Superalloy Orb"
+			},
+			"category": "武器",
+			"verified": false,
+			"source": "Android v1.1.1 日英 soubi.txt ID 1，简中 Wakusei_sc.csv #00867；item.txt ID 11，研发选项 #01337",
+			"description": {
+				"zh-Hans": "直线滚动穿透敌人进行攻击的球，仿佛化身职业保龄球选手。"
+			},
+			"unlock": {
+				"zh-Hans": "使用超合金，选择「滚动」"
+			},
+			"stats": {
+				"effect": "穿透弹",
+				"difficulty": 2,
+				"points": "10–25"
+			}
+		},
+		{
+			"id": "equipment-e2",
+			"names": {
+				"zh-Hans": "装甲",
+				"ja": "装甲",
+				"en": "Armor",
+				"zh-Hant": "裝甲"
+			},
+			"category": "辅助装备",
+			"verified": false,
+			"source": "Android v1.1.1 日英 soubi.txt ID 2，简中 Wakusei_sc.csv #00872；item.txt ID 11，研发选项 #01338",
+			"description": {
+				"zh-Hans": "正在被强大怪物攻击所困扰吗？那就用超合金装甲来提升耐久度吧！"
+			},
+			"unlock": {
+				"zh-Hans": "使用超合金，选择「安装」"
+			},
+			"stats": {
+				"effect": "耐久度提升",
+				"difficulty": 4,
+				"points": "5–25"
+			}
+		},
+		{
+			"id": "equipment-e3",
+			"names": {
+				"zh-Hans": "香蕉回旋镖",
+				"ja": "バナナブーメラン",
+				"en": "Banana Boomerang",
+				"zh-Hant": "香蕉迴力鏢"
+			},
+			"category": "武器",
+			"verified": false,
+			"source": "Android v1.1.1 日英 soubi.txt ID 3，简中 Wakusei_sc.csv #00877；item.txt ID 15，研发选项 #01336",
+			"description": {
+				"zh-Hans": "像回旋镖一样投掷香蕉攻击敌人，能穿透敌人还能拾取道具。"
+			},
+			"unlock": {
+				"zh-Hans": "使用宇宙香蕉，选择「放飞」"
+			},
+			"stats": {
+				"effect": "旋转·穿透",
+				"difficulty": 3,
+				"points": "10–25"
+			}
+		},
+		{
+			"id": "equipment-e4",
+			"names": {
+				"zh-Hans": "滑滑香蕉",
+				"ja": "ツルっとバナナ",
+				"en": "Banana Peel",
+				"zh-Hant": "滑溜香蕉"
+			},
+			"category": "武器",
+			"verified": false,
+			"source": "Android v1.1.1 日英 soubi.txt ID 4，简中 Wakusei_sc.csv #00882；item.txt ID 15，研发选项 #01341",
+			"description": {
+				"zh-Hans": "用香蕉皮让敌人滑倒，摔倒后可能会掉落奖章或道具哦！"
+			},
+			"unlock": {
+				"zh-Hans": "使用宇宙香蕉，选择「剥皮」"
+			},
+			"stats": {
+				"effect": "滑倒",
+				"difficulty": 2,
+				"points": "10–25"
+			}
+		},
+		{
+			"id": "equipment-e5",
+			"names": {
+				"zh-Hans": "美味香蕉",
+				"zh-Hant": "美味香蕉",
+				"ja": "おいしいバナナ",
+				"en": "Yummy Banana"
+			},
+			"category": "研发效果（不可装备）",
+			"verified": false,
+			"source": "Android v1.1.1 日英 soubi.txt ID 5，简中 Wakusei_sc.csv #00887；item.txt ID 15，研发选项 #01340",
+			"description": {
+				"zh-Hans": "香甜的口感让飞行员的能力值略微提升。我也会每天吃一根！"
+			},
+			"unlock": {
+				"zh-Hans": "使用宇宙香蕉，选择「偷吃」"
+			},
+			"stats": {
+				"effect": "飞行员成长",
+				"difficulty": 2,
+				"points": "5–25"
+			}
+		},
+		{
+			"id": "equipment-e6",
+			"names": {
+				"zh-Hans": "火箭拳",
+				"ja": "ロケットパンチ",
+				"en": "Robot Punch",
+				"zh-Hant": "火箭飛拳"
+			},
+			"category": "武器",
+			"verified": false,
+			"source": "Android v1.1.1 日英 soubi.txt ID 6，简中 Wakusei_sc.csv #00892；item.txt ID 19，研发选项 #01336",
+			"description": {
+				"zh-Hans": "打中会很痛的火箭拳。中弹后还会引发爆炸，对更多敌人造成伤害。"
+			},
+			"unlock": {
+				"zh-Hans": "使用兆吨手套，选择「放飞」"
+			},
+			"stats": {
+				"effect": "爆炸",
+				"difficulty": 2,
+				"points": "10–25"
+			}
+		},
+		{
+			"id": "equipment-e7",
+			"names": {
+				"zh-Hans": "铁拳",
+				"ja": "げんこつ",
+				"en": "Furious Fists",
+				"zh-Hant": "拳頭"
+			},
+			"category": "武器",
+			"verified": false,
+			"source": "Android v1.1.1 日英 soubi.txt ID 7，简中 Wakusei_sc.csv #00897；item.txt ID 19，研发选项 #01339",
+			"description": {
+				"zh-Hans": "砸下老爹的铁拳。击中地面或敌人会引发小型冲击波，进一步对周围敌人造成伤害。"
+			},
+			"unlock": {
+				"zh-Hans": "使用兆吨手套，选择「掉落」"
+			},
+			"stats": {
+				"effect": "冲击波",
+				"difficulty": 2,
+				"points": "10–25"
+			}
+		},
+		{
+			"id": "equipment-e8",
+			"names": {
+				"zh-Hans": "招财猫手套",
+				"ja": "招き猫ハンド",
+				"en": "Lucky Cat's Paw",
+				"zh-Hant": "招財貓的手"
+			},
+			"category": "辅助装备",
+			"verified": false,
+			"source": "Android v1.1.1 日英 soubi.txt ID 8，简中 Wakusei_sc.csv #00902；item.txt ID 19，研发选项 #01338",
+			"description": {
+				"zh-Hans": "戴上这双手套，就会遇到好运喵！？不仅提升宝箱和奖章出现率，还能自动吸引奖章和道具喵！？"
+			},
+			"unlock": {
+				"zh-Hans": "使用兆吨手套，选择「安装」"
+			},
+			"stats": {
+				"effect": "好运与回收",
+				"difficulty": 2,
+				"points": "5–25"
+			}
+		},
+		{
+			"id": "equipment-e12",
+			"names": {
+				"zh-Hans": "雷电太鼓",
+				"ja": "デンデン太鼓",
+				"en": "Lightning Taiko Drum",
+				"zh-Hant": "咚咚太鼓"
+			},
+			"category": "武器",
+			"verified": false,
+			"source": "Android v1.1.1 日英 soubi.txt ID 12，简中 Wakusei_sc.csv #00907；item.txt ID 27，研发选项 #01343",
+			"description": {
+				"zh-Hans": "能召唤雷电的神奇太鼓。落雷会对附近敌人造成连锁伤害。"
+			},
+			"unlock": {
+				"zh-Hans": "使用超级太鼓，选择「奏响」"
+			},
+			"stats": {
+				"effect": "连锁",
+				"difficulty": 3,
+				"points": "10–25"
+			}
+		},
+		{
+			"id": "equipment-e13",
+			"names": {
+				"zh-Hans": "声纳太鼓",
+				"ja": "ソナー太鼓",
+				"en": "Seismic Taiko Drum",
+				"zh-Hant": "聲納太鼓"
+			},
+			"category": "武器",
+			"verified": false,
+			"source": "Android v1.1.1 日英 soubi.txt ID 13，简中 Wakusei_sc.csv #00912；item.txt ID 27，研发选项 #01342",
+			"description": {
+				"zh-Hans": "用力猛击太鼓，释放冲击波对周围敌人造成伤害。"
+			},
+			"unlock": {
+				"zh-Hans": "使用超级太鼓，选择「敲打」"
+			},
+			"stats": {
+				"effect": "冲击波",
+				"difficulty": 3,
+				"points": "10–25"
+			}
+		},
+		{
+			"id": "equipment-e14",
+			"names": {
+				"zh-Hans": "千客万来太鼓",
+				"ja": "千客万来太鼓",
+				"en": "Booming Taiko Drum",
+				"zh-Hant": "千客萬來太鼓"
+			},
+			"category": "研发效果（不可装备）",
+			"verified": false,
+			"source": "Android v1.1.1 日英 soubi.txt ID 14，简中 Wakusei_sc.csv #00916；item.txt ID 27，研发选项 #01348",
+			"description": {
+				"zh-Hans": "敲响太鼓，能在一定时间内吸引更多游客。"
+			},
+			"unlock": {
+				"zh-Hans": "使用超级太鼓，选择「演奏」"
+			},
+			"stats": {
+				"effect": "游客增加",
+				"difficulty": 2,
+				"points": "5–25"
+			}
+		},
+		{
+			"id": "equipment-e15",
+			"names": {
+				"zh-Hans": "贝陀螺",
+				"ja": "ベーゴマ",
+				"en": "Blitzer Top",
+				"zh-Hant": "貝陀螺"
+			},
+			"category": "武器",
+			"verified": false,
+			"source": "Android v1.1.1 日英 soubi.txt ID 15，简中 Wakusei_sc.csv #00921；item.txt ID 31，研发选项 #01344",
+			"description": {
+				"zh-Hans": "配备最新人工智能，被瞄准的敌人无处可逃！持续撞击敌人并造成伤害。"
+			},
+			"unlock": {
+				"zh-Hans": "使用旋转陀螺，选择「撞击」"
+			},
+			"stats": {
+				"effect": "追踪弹",
+				"difficulty": 3,
+				"points": "10–25"
+			}
+		},
+		{
+			"id": "equipment-e16",
+			"names": {
+				"zh-Hans": "防御陀螺",
+				"ja": "守りのコマ",
+				"en": "Deflector Top",
+				"zh-Hant": "守護陀螺"
+			},
+			"category": "武器",
+			"verified": false,
+			"source": "Android v1.1.1 日英 soubi.txt ID 16，简中 Wakusei_sc.csv #00925；item.txt ID 31，研发选项 #01345",
+			"description": {
+				"zh-Hans": "奇迹般地用陀螺抵挡部分子弹并发起攻击（仅能格挡部分子弹）"
+			},
+			"unlock": {
+				"zh-Hans": "使用旋转陀螺，选择「旋转」"
+			},
+			"stats": {
+				"effect": "防弹",
+				"difficulty": 3,
+				"points": "10–25"
+			}
+		},
+		{
+			"id": "equipment-e17",
+			"names": {
+				"zh-Hans": "放松陀螺",
+				"ja": "リフレッシュコマ",
+				"en": "Refreshing Top",
+				"zh-Hant": "振作陀螺"
+			},
+			"category": "研发效果（不可装备）",
+			"verified": false,
+			"source": "Android v1.1.1 日英 soubi.txt ID 17，简中 Wakusei_sc.csv #00930；item.txt ID 31，研发选项 #01349",
+			"description": {
+				"zh-Hans": "旋转陀螺放松身心，下次训练必大获成功！"
+			},
+			"unlock": {
+				"zh-Hans": "使用旋转陀螺，选择「游玩」"
+			},
+			"stats": {
+				"effect": "放松",
+				"difficulty": 2,
+				"points": "5–25"
+			}
+		},
+		{
+			"id": "equipment-e9",
+			"names": {
+				"zh-Hans": "火焰魔法",
+				"zh-Hant": "火焰魔法",
+				"ja": "炎の魔法",
+				"en": "Magic Flames"
+			},
+			"category": "武器",
+			"verified": false,
+			"source": "Android v1.1.1 日英 soubi.txt ID 9，简中 Wakusei_sc.csv #00935；item.txt ID 23，研发选项 #01346",
+			"description": {
+				"zh-Hans": "咏唱咒语“解开我心中封印的火焰！”，深信自己已化身魔法师，用火焰魔法攻击周围的敌人。"
+			},
+			"unlock": {
+				"zh-Hans": "使用魔法杖，选择「点燃」"
+			},
+			"stats": {
+				"effect": "爆炸",
+				"difficulty": 3,
+				"points": "10–25"
+			}
+		},
+		{
+			"id": "equipment-e10",
+			"names": {
+				"zh-Hans": "风之魔法",
+				"ja": "風の魔法",
+				"en": "Magic Wind",
+				"zh-Hant": "狂風魔法"
+			},
+			"category": "武器",
+			"verified": false,
+			"source": "Android v1.1.1 日英 soubi.txt ID 10，简中 Wakusei_sc.csv #00939；item.txt ID 23，研发选项 #01347",
+			"description": {
+				"zh-Hans": "咏唱咒语“风之精灵啊……请赐予我力量！”深信自己已化身精灵使者，召唤强大的龙卷风！"
+			},
+			"unlock": {
+				"zh-Hans": "使用魔法杖，选择「挥舞」"
+			},
+			"stats": {
+				"effect": "穿透弹",
+				"difficulty": 3,
+				"points": "10–25"
+			}
+		},
+		{
+			"id": "equipment-e11",
+			"names": {
+				"zh-Hans": "女神像",
+				"zh-Hant": "女神像",
+				"ja": "女神の像",
+				"en": "Goddess Statue"
+			},
+			"category": "辅助装备",
+			"verified": false,
+			"source": "Android v1.1.1 日英 soubi.txt ID 11，简中 Wakusei_sc.csv #00943；item.txt ID 23，研发选项 #01338",
+			"description": {
+				"zh-Hans": "向女神像祈祷，能获得提升暴击率的庇佑。"
+			},
+			"unlock": {
+				"zh-Hans": "使用魔法杖，选择「安装」"
+			},
+			"stats": {
+				"effect": "庇佑",
+				"difficulty": 2,
+				"points": "5–25"
+			}
+		}
+	]
+}

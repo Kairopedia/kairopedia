@@ -1,0 +1,2139 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "station-manager",
+	"type": "customer",
+	"label": "顾客来访与成长事件",
+	"columns": {
+		"like": {
+			"label": "喜好"
+		},
+		"hours": {
+			"label": "活动时间"
+		},
+		"researcher": {
+			"label": "对应研究员"
+		},
+		"funds": {
+			"label": "资金（1级→99级）"
+		},
+		"stamina": {
+			"label": "体力（1级→99级）"
+		},
+		"satisfaction": {
+			"label": "满意标准（1级→99级）"
+		},
+		"wealth": {
+			"label": "财产（1级→99级）"
+		},
+		"experience": {
+			"label": "经验倍率"
+		}
+	},
+	"items": [
+		{
+			"id": "customers-h11",
+			"names": {
+				"zh-Hans": "托儿所小孩",
+				"zh-Hant": "托兒所小孩"
+			},
+			"category": "学生 男",
+			"stats": {
+				"like": "娱乐",
+				"hours": "7:00 - 15:00",
+				"researcher": "玲慕言",
+				"funds": "400 → 14,000",
+				"stamina": "170 → 760",
+				"satisfaction": "15 → 7,960",
+				"wealth": "5 → 200",
+				"experience": 100
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/character.txt 第 12 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 character.txt 第 110 行"
+		},
+		{
+			"id": "customers-h12",
+			"names": {
+				"zh-Hans": "小男孩",
+				"zh-Hant": "小男孩"
+			},
+			"category": "学生 男",
+			"stats": {
+				"like": "农业",
+				"hours": "7:00 - 15:00",
+				"researcher": "吉村正",
+				"funds": "600 → 16,000",
+				"stamina": "190 → 820",
+				"satisfaction": "18 → 7,980",
+				"wealth": "5 → 200",
+				"experience": 110
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/character.txt 第 13 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 character.txt 第 111 行"
+		},
+		{
+			"id": "customers-h13",
+			"names": {
+				"zh-Hans": "正派少年",
+				"zh-Hant": "正派少年"
+			},
+			"category": "学生 男",
+			"stats": {
+				"like": "娱乐",
+				"hours": "7:00 - 15:00",
+				"researcher": "贝雷茂",
+				"funds": "800 → 18,000",
+				"stamina": "210 → 880",
+				"satisfaction": "24 → 8,010",
+				"wealth": "10 → 400",
+				"experience": 120
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/character.txt 第 14 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 character.txt 第 112 行"
+		},
+		{
+			"id": "customers-h14",
+			"names": {
+				"zh-Hans": "小学生",
+				"zh-Hant": "小學生"
+			},
+			"category": "学生 男",
+			"stats": {
+				"like": "畜牧",
+				"hours": "7:00 - 15:00",
+				"researcher": "东晶大",
+				"funds": "1,000 → 20,000",
+				"stamina": "230 → 940",
+				"satisfaction": "30 → 8,050",
+				"wealth": "10 → 400",
+				"experience": 130
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/character.txt 第 15 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 character.txt 第 113 行"
+		},
+		{
+			"id": "customers-h15",
+			"names": {
+				"zh-Hans": "初中生",
+				"zh-Hant": "國中生"
+			},
+			"category": "学生 男",
+			"stats": {
+				"like": "文化",
+				"hours": "7:00 - 17:00",
+				"researcher": "成天线",
+				"funds": "1,200 → 22,000",
+				"stamina": "250 → 1,000",
+				"satisfaction": "37 → 8,090",
+				"wealth": "10 → 400",
+				"experience": 140
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/character.txt 第 16 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 character.txt 第 114 行"
+		},
+		{
+			"id": "customers-h16",
+			"names": {
+				"zh-Hans": "高中生",
+				"zh-Hant": "高中生"
+			},
+			"category": "学生 男",
+			"stats": {
+				"like": "娱乐",
+				"hours": "7:00 - 18:00",
+				"researcher": "贺铁男",
+				"funds": "1,400 → 24,000",
+				"stamina": "270 → 1,060",
+				"satisfaction": "43 → 8,130",
+				"wealth": "20 → 800",
+				"experience": 150
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/character.txt 第 17 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 character.txt 第 115 行"
+		},
+		{
+			"id": "customers-h17",
+			"names": {
+				"zh-Hans": "大学生",
+				"zh-Hant": "大學生"
+			},
+			"category": "学生 男",
+			"stats": {
+				"like": "畜牧",
+				"hours": "7:00 - 18:00",
+				"researcher": "齐帕·睡相君",
+				"funds": "1,600 → 26,000",
+				"stamina": "290 → 1,120",
+				"satisfaction": "49 → 8,160",
+				"wealth": "20 → 800",
+				"experience": 160
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/character.txt 第 18 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 character.txt 第 116 行"
+		},
+		{
+			"id": "customers-h18",
+			"names": {
+				"zh-Hans": "贪睡学生",
+				"zh-Hant": "貪睡學生"
+			},
+			"category": "学生 男",
+			"stats": {
+				"like": "工业",
+				"hours": "7:00 - 20:00",
+				"researcher": "安眠夫",
+				"funds": "2,000 → 30,000",
+				"stamina": "340 → 1,270",
+				"satisfaction": "61 → 8,240",
+				"wealth": "30 → 1,200",
+				"experience": 200
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/character.txt 第 19 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 character.txt 第 117 行"
+		},
+		{
+			"id": "customers-h19",
+			"names": {
+				"zh-Hans": "上班族",
+				"zh-Hant": "上班族"
+			},
+			"category": "社会人士 男",
+			"stats": {
+				"like": "农业",
+				"hours": "6:00 - 20:00",
+				"researcher": "柒三分",
+				"funds": "1,300 → 23,000",
+				"stamina": "200 → 850",
+				"satisfaction": "15 → 7,960",
+				"wealth": "30 → 1,200",
+				"experience": 100
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/character.txt 第 20 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 character.txt 第 118 行"
+		},
+		{
+			"id": "customers-h20",
+			"names": {
+				"zh-Hans": "自由职承租人",
+				"zh-Hant": "自由職業者"
+			},
+			"category": "社会人士 男",
+			"stats": {
+				"like": "娱乐",
+				"hours": "6:00 - 20:00",
+				"researcher": "彭太",
+				"funds": "2,000 → 30,000",
+				"stamina": "220 → 910",
+				"satisfaction": "20 → 7,990",
+				"wealth": "40 → 1,600",
+				"experience": 110
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/character.txt 第 21 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 character.txt 第 119 行"
+		},
+		{
+			"id": "customers-h21",
+			"names": {
+				"zh-Hans": "信息技术公司职员",
+				"zh-Hant": "IT職員"
+			},
+			"category": "社会人士 男",
+			"stats": {
+				"like": "工业",
+				"hours": "6:00 - 20:00",
+				"researcher": "明日香",
+				"funds": "2,700 → 37,000",
+				"stamina": "250 → 1,000",
+				"satisfaction": "27 → 8,030",
+				"wealth": "60 → 2,400",
+				"experience": 120
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/character.txt 第 22 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 character.txt 第 120 行"
+		},
+		{
+			"id": "customers-h22",
+			"names": {
+				"zh-Hans": "音乐家",
+				"zh-Hant": "音樂家"
+			},
+			"category": "社会人士 男",
+			"stats": {
+				"like": "工业",
+				"hours": "6:00 - 20:00",
+				"researcher": "尼古拉斯·奈吉奥",
+				"funds": "3,400 → 44,000",
+				"stamina": "270 → 1,060",
+				"satisfaction": "34 → 8,070",
+				"wealth": "70 → 2,800",
+				"experience": 130
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/character.txt 第 23 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 character.txt 第 121 行"
+		},
+		{
+			"id": "customers-h23",
+			"names": {
+				"zh-Hans": "证券师",
+				"zh-Hant": "證券專員"
+			},
+			"category": "社会人士 男",
+			"stats": {
+				"like": "文化",
+				"hours": "6:00 - 20:00",
+				"researcher": "东铁陆",
+				"funds": "4,000 → 50,000",
+				"stamina": "300 → 1,150",
+				"satisfaction": "41 → 8,120",
+				"wealth": "90 → 3,600",
+				"experience": 140
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/character.txt 第 24 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 character.txt 第 122 行"
+		},
+		{
+			"id": "customers-h24",
+			"names": {
+				"zh-Hans": "购物者",
+				"zh-Hant": "購物後回家中"
+			},
+			"category": "社会人士 男",
+			"stats": {
+				"like": "农业",
+				"hours": "6:00 - 20:00",
+				"researcher": "龚卓狂",
+				"funds": "4,700 → 57,000",
+				"stamina": "320 → 1,210",
+				"satisfaction": "48 → 8,160",
+				"wealth": "100 → 4,000",
+				"experience": 150
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/character.txt 第 25 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 character.txt 第 123 行"
+		},
+		{
+			"id": "customers-h25",
+			"names": {
+				"zh-Hans": "背包客",
+				"zh-Hant": "背包客"
+			},
+			"category": "社会人士 男",
+			"stats": {
+				"like": "水产",
+				"hours": "6:00 - 20:00",
+				"researcher": "矶兵卫",
+				"funds": "5,400 → 64,000",
+				"stamina": "350 → 1,300",
+				"satisfaction": "55 → 8,200",
+				"wealth": "120 → 4,800",
+				"experience": 160
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/character.txt 第 26 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 character.txt 第 124 行"
+		},
+		{
+			"id": "customers-h26",
+			"names": {
+				"zh-Hans": "旅行者",
+				"zh-Hant": "旅行者"
+			},
+			"category": "社会人士 男",
+			"stats": {
+				"like": "娱乐",
+				"hours": "6:00 - 20:00",
+				"researcher": "巴王子",
+				"funds": "6,100 → 71,000",
+				"stamina": "370 → 1,360",
+				"satisfaction": "61 → 8,240",
+				"wealth": "130 → 5,200",
+				"experience": 170
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/character.txt 第 27 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 character.txt 第 125 行"
+		},
+		{
+			"id": "customers-h27",
+			"names": {
+				"zh-Hans": "兼职清洁工",
+				"zh-Hant": "兼職清潔工"
+			},
+			"category": "社会人士 男",
+			"stats": {
+				"like": "文化",
+				"hours": "6:00 - 20:00",
+				"researcher": "邹焦界",
+				"funds": "6,800 → 78,000",
+				"stamina": "400 → 1,450",
+				"satisfaction": "68 → 8,280",
+				"wealth": "150 → 6,000",
+				"experience": 180
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/character.txt 第 28 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 character.txt 第 126 行"
+		},
+		{
+			"id": "customers-h28",
+			"names": {
+				"zh-Hans": "厨师",
+				"zh-Hant": "廚師"
+			},
+			"category": "社会人士 男",
+			"stats": {
+				"like": "畜牧",
+				"hours": "6:00 - 20:00",
+				"researcher": "国钟春",
+				"funds": "7,400 → 84,000",
+				"stamina": "420 → 1,510",
+				"satisfaction": "75 → 8,320",
+				"wealth": "160 → 6,400",
+				"experience": 190
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/character.txt 第 29 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 character.txt 第 127 行"
+		},
+		{
+			"id": "customers-h29",
+			"names": {
+				"zh-Hans": "兼职领班",
+				"zh-Hant": "兼職組長"
+			},
+			"category": "社会人士 男",
+			"stats": {
+				"like": "农业",
+				"hours": "6:00 - 20:00",
+				"researcher": "艾书殿",
+				"funds": "8,100 → 91,000",
+				"stamina": "450 → 1,600",
+				"satisfaction": "82 → 8,360",
+				"wealth": "180 → 7,200",
+				"experience": 200
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/character.txt 第 30 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 character.txt 第 128 行"
+		},
+		{
+			"id": "customers-h30",
+			"names": {
+				"zh-Hans": "横纲",
+				"zh-Hant": "橫綱"
+			},
+			"category": "社会人士 男",
+			"stats": {
+				"like": "水产",
+				"hours": "6:00 - 20:00",
+				"researcher": "福华柚",
+				"funds": "8,800 → 98,000",
+				"stamina": "470 → 1,660",
+				"satisfaction": "89 → 8,400",
+				"wealth": "190 → 7,600",
+				"experience": 210
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/character.txt 第 31 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 character.txt 第 129 行"
+		},
+		{
+			"id": "customers-h31",
+			"names": {
+				"zh-Hans": "幼儿园儿童",
+				"zh-Hant": "幼稚園兒童"
+			},
+			"category": "学生 女",
+			"stats": {
+				"like": "娱乐",
+				"hours": "7:00 - 15:00",
+				"researcher": "嬴桃花",
+				"funds": "400 → 14,000",
+				"stamina": "140 → 670",
+				"satisfaction": "15 → 7,960",
+				"wealth": "5 → 200",
+				"experience": 100
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/character.txt 第 32 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 character.txt 第 130 行"
+		},
+		{
+			"id": "customers-h32",
+			"names": {
+				"zh-Hans": "小女孩（第32号）"
+			},
+			"category": "学生 女",
+			"stats": {
+				"like": "文化",
+				"hours": "7:00 - 15:00",
+				"researcher": "唐双尾",
+				"funds": "600 → 16,000",
+				"stamina": "150 → 700",
+				"satisfaction": "19 → 7,980",
+				"wealth": "10 → 400",
+				"experience": 110
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/character.txt 第 33 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 character.txt 第 131 行"
+		},
+		{
+			"id": "customers-h33",
+			"names": {
+				"zh-Hans": "小小孩",
+				"zh-Hant": "小孩"
+			},
+			"category": "学生 女",
+			"stats": {
+				"like": "文化",
+				"hours": "7:00 - 15:00",
+				"researcher": "朱天春",
+				"funds": "800 → 18,000",
+				"stamina": "170 → 760",
+				"satisfaction": "26 → 8,030",
+				"wealth": "10 → 400",
+				"experience": 120
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/character.txt 第 34 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 character.txt 第 132 行"
+		},
+		{
+			"id": "customers-h34",
+			"names": {
+				"zh-Hans": "小学女生（第34号）"
+			},
+			"category": "学生 女",
+			"stats": {
+				"like": "娱乐",
+				"hours": "7:00 - 15:00",
+				"researcher": "高马薇",
+				"funds": "1,000 → 20,000",
+				"stamina": "190 → 820",
+				"satisfaction": "32 → 8,060",
+				"wealth": "20 → 800",
+				"experience": 130
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/character.txt 第 35 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 character.txt 第 133 行"
+		},
+		{
+			"id": "customers-h35",
+			"names": {
+				"zh-Hans": "初中女生（第35号）"
+			},
+			"category": "学生 女",
+			"stats": {
+				"like": "文化",
+				"hours": "7:00 - 17:00",
+				"researcher": "剧团光",
+				"funds": "1,200 → 22,000",
+				"stamina": "210 → 880",
+				"satisfaction": "39 → 8,100",
+				"wealth": "20 → 800",
+				"experience": 140
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/character.txt 第 36 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 character.txt 第 134 行"
+		},
+		{
+			"id": "customers-h36",
+			"names": {
+				"zh-Hans": "高中女生（第36号）"
+			},
+			"category": "学生 女",
+			"stats": {
+				"like": "娱乐",
+				"hours": "7:00 - 18:00",
+				"researcher": "森明美",
+				"funds": "1,400 → 24,000",
+				"stamina": "220 → 910",
+				"satisfaction": "45 → 8,140",
+				"wealth": "30 → 1,200",
+				"experience": 150
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/character.txt 第 37 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 character.txt 第 135 行"
+		},
+		{
+			"id": "customers-h37",
+			"names": {
+				"zh-Hans": "大学女生（第37号）"
+			},
+			"category": "学生 女",
+			"stats": {
+				"like": "农业",
+				"hours": "7:00 - 18:00",
+				"researcher": "白宾纳",
+				"funds": "1,600 → 26,000",
+				"stamina": "240 → 970",
+				"satisfaction": "52 → 8,180",
+				"wealth": "30 → 1,200",
+				"experience": 160
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/character.txt 第 38 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 character.txt 第 136 行"
+		},
+		{
+			"id": "customers-h38",
+			"names": {
+				"zh-Hans": "白领女性（第38号）"
+			},
+			"category": "社会人士 女",
+			"stats": {
+				"like": "农业",
+				"hours": "6:00 - 20:00",
+				"researcher": "景辣椒",
+				"funds": "1,200 → 22,000",
+				"stamina": "180 → 790",
+				"satisfaction": "15 → 7,960",
+				"wealth": "20 → 800",
+				"experience": 100
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/character.txt 第 39 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 character.txt 第 137 行"
+		},
+		{
+			"id": "customers-h39",
+			"names": {
+				"zh-Hans": "女性保险营销员",
+				"zh-Hant": "女性保險銷售員"
+			},
+			"category": "社会人士 女",
+			"stats": {
+				"like": "文化",
+				"hours": "6:00 - 20:00",
+				"researcher": "珊晶晶",
+				"funds": "1,900 → 29,000",
+				"stamina": "200 → 850",
+				"satisfaction": "20 → 7,990",
+				"wealth": "30 → 1,200",
+				"experience": 110
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/character.txt 第 40 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 character.txt 第 138 行"
+		},
+		{
+			"id": "customers-h40",
+			"names": {
+				"zh-Hans": "服装店店员",
+				"zh-Hant": "服裝店員"
+			},
+			"category": "社会人士 女",
+			"stats": {
+				"like": "娱乐",
+				"hours": "6:00 - 20:00",
+				"researcher": "艾刘莱",
+				"funds": "2,500 → 35,000",
+				"stamina": "220 → 910",
+				"satisfaction": "27 → 8,030",
+				"wealth": "40 → 1,600",
+				"experience": 120
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/character.txt 第 41 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 character.txt 第 139 行"
+		},
+		{
+			"id": "customers-h41",
+			"names": {
+				"zh-Hans": "主妇",
+				"zh-Hant": "主婦"
+			},
+			"category": "社会人士 女",
+			"stats": {
+				"like": "畜牧",
+				"hours": "6:00 - 20:00",
+				"researcher": "田杏仁",
+				"funds": "3,200 → 42,000",
+				"stamina": "240 → 970",
+				"satisfaction": "34 → 8,070",
+				"wealth": "60 → 2,400",
+				"experience": 130
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/character.txt 第 42 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 character.txt 第 140 行"
+		},
+		{
+			"id": "customers-h42",
+			"names": {
+				"zh-Hans": "购物妈妈",
+				"zh-Hant": "購物媽媽"
+			},
+			"category": "社会人士 女",
+			"stats": {
+				"like": "水产",
+				"hours": "6:00 - 20:00",
+				"researcher": "江乔尼",
+				"funds": "3,800 → 48,000",
+				"stamina": "270 → 1,060",
+				"satisfaction": "41 → 8,120",
+				"wealth": "70 → 2,800",
+				"experience": 140
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/character.txt 第 43 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 character.txt 第 141 行"
+		},
+		{
+			"id": "customers-h43",
+			"names": {
+				"zh-Hans": "携子妈妈",
+				"zh-Hant": "帶小孩的媽媽"
+			},
+			"category": "社会人士 女",
+			"stats": {
+				"like": "文化",
+				"hours": "6:00 - 20:00",
+				"researcher": "明泰鱼",
+				"funds": "4,400 → 54,000",
+				"stamina": "290 → 1,120",
+				"satisfaction": "48 → 8,160",
+				"wealth": "80 → 3,200",
+				"experience": 150
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/character.txt 第 44 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 character.txt 第 142 行"
+		},
+		{
+			"id": "customers-h44",
+			"names": {
+				"zh-Hans": "女服务员",
+				"zh-Hant": "服務生"
+			},
+			"category": "社会人士 女",
+			"stats": {
+				"like": "农业",
+				"hours": "6:00 - 20:00",
+				"researcher": "范桐",
+				"funds": "5,100 → 61,000",
+				"stamina": "310 → 1,180",
+				"satisfaction": "55 → 8,200",
+				"wealth": "90 → 3,600",
+				"experience": 200
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/character.txt 第 45 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 character.txt 第 143 行"
+		},
+		{
+			"id": "customers-h45",
+			"names": {
+				"zh-Hans": "女研究员",
+				"zh-Hant": "研究女孩"
+			},
+			"category": "社会人士 女",
+			"stats": {
+				"like": "水产",
+				"hours": "6:00 - 20:00",
+				"researcher": "白雪",
+				"funds": "5,700 → 67,000",
+				"stamina": "330 → 1,240",
+				"satisfaction": "61 → 8,240",
+				"wealth": "100 → 4,000",
+				"experience": 160
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/character.txt 第 46 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 character.txt 第 144 行"
+		},
+		{
+			"id": "customers-h46",
+			"names": {
+				"zh-Hans": "记者",
+				"zh-Hant": "記者"
+			},
+			"category": "社会人士 女",
+			"stats": {
+				"like": "农业",
+				"hours": "6:00 - 20:00",
+				"researcher": "路广美",
+				"funds": "6,400 → 74,000",
+				"stamina": "360 → 1,330",
+				"satisfaction": "68 → 8,280",
+				"wealth": "120 → 4,800",
+				"experience": 200
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/character.txt 第 47 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 character.txt 第 145 行"
+		},
+		{
+			"id": "customers-h47",
+			"names": {
+				"zh-Hans": "护士",
+				"zh-Hant": "護士"
+			},
+			"category": "社会人士 女",
+			"stats": {
+				"like": "娱乐",
+				"hours": "6:00 - 20:00",
+				"researcher": "陶川桃",
+				"funds": "7,000 → 80,000",
+				"stamina": "380 → 1,390",
+				"satisfaction": "75 → 8,320",
+				"wealth": "130 → 5,200",
+				"experience": 200
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/character.txt 第 48 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 character.txt 第 146 行"
+		},
+		{
+			"id": "customers-h48",
+			"names": {
+				"zh-Hans": "科长",
+				"zh-Hant": "課長"
+			},
+			"category": "老年人 男",
+			"stats": {
+				"like": "工业",
+				"hours": "5:00 - 20:00",
+				"researcher": "遼初之",
+				"funds": "1,000 → 20,000",
+				"stamina": "120 → 610",
+				"satisfaction": "15 → 7,960",
+				"wealth": "60 → 2,400",
+				"experience": 100
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/character.txt 第 49 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 character.txt 第 147 行"
+		},
+		{
+			"id": "customers-h49",
+			"names": {
+				"zh-Hans": "远足爱好者",
+				"zh-Hant": "喜歡郊遊"
+			},
+			"category": "老年人 男",
+			"stats": {
+				"like": "水产",
+				"hours": "5:00 - 20:00",
+				"researcher": "西园寺",
+				"funds": "1,500 → 25,000",
+				"stamina": "130 → 640",
+				"satisfaction": "20 → 7,990",
+				"wealth": "90 → 3,600",
+				"experience": 110
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/character.txt 第 50 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 character.txt 第 148 行"
+		},
+		{
+			"id": "customers-h50",
+			"names": {
+				"zh-Hans": "散步爱好者",
+				"zh-Hant": "喜歡散步"
+			},
+			"category": "老年人 男",
+			"stats": {
+				"like": "农业",
+				"hours": "5:00 - 20:00",
+				"researcher": "金泽",
+				"funds": "2,000 → 30,000",
+				"stamina": "150 → 700",
+				"satisfaction": "27 → 8,030",
+				"wealth": "120 → 4,800",
+				"experience": 120
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/character.txt 第 51 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 character.txt 第 149 行"
+		},
+		{
+			"id": "customers-h51",
+			"names": {
+				"zh-Hans": "调查员",
+				"zh-Hant": "調查員"
+			},
+			"category": "老年人 男",
+			"stats": {
+				"like": "工业",
+				"hours": "5:00 - 20:00",
+				"researcher": "田岛平",
+				"funds": "2,600 → 36,000",
+				"stamina": "160 → 730",
+				"satisfaction": "34 → 8,070",
+				"wealth": "150 → 6,000",
+				"experience": 200
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/character.txt 第 52 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 character.txt 第 150 行"
+		},
+		{
+			"id": "customers-h52",
+			"names": {
+				"zh-Hans": "医生",
+				"zh-Hant": "醫生"
+			},
+			"category": "老年人 男",
+			"stats": {
+				"like": "畜牧",
+				"hours": "5:00 - 20:00",
+				"researcher": "贤微镜",
+				"funds": "3,100 → 41,000",
+				"stamina": "180 → 790",
+				"satisfaction": "41 → 8,120",
+				"wealth": "180 → 7,200",
+				"experience": 200
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/character.txt 第 53 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 character.txt 第 151 行"
+		},
+		{
+			"id": "customers-h53",
+			"names": {
+				"zh-Hans": "观光客",
+				"zh-Hant": "觀光客"
+			},
+			"category": "老年人 男",
+			"stats": {
+				"like": "文化",
+				"hours": "5:00 - 20:00",
+				"researcher": "加藤健",
+				"funds": "3,600 → 46,000",
+				"stamina": "190 → 820",
+				"satisfaction": "48 → 8,160",
+				"wealth": "210 → 8,400",
+				"experience": 130
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/character.txt 第 54 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 character.txt 第 152 行"
+		},
+		{
+			"id": "customers-h54",
+			"names": {
+				"zh-Hans": "邻近居民",
+				"zh-Hant": "近鄰居民"
+			},
+			"category": "老年人 男",
+			"stats": {
+				"like": "娱乐",
+				"hours": "5:00 - 20:00",
+				"researcher": "茂教授",
+				"funds": "4,100 → 51,000",
+				"stamina": "210 → 880",
+				"satisfaction": "55 → 8,200",
+				"wealth": "240 → 9,600",
+				"experience": 140
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/character.txt 第 55 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 character.txt 第 153 行"
+		},
+		{
+			"id": "customers-h55",
+			"names": {
+				"zh-Hans": "推销员",
+				"zh-Hant": "推銷員"
+			},
+			"category": "老年人 男",
+			"stats": {
+				"like": "水产",
+				"hours": "5:00 - 20:00",
+				"researcher": "齐藤武",
+				"funds": "4,600 → 56,000",
+				"stamina": "220 → 910",
+				"satisfaction": "61 → 8,240",
+				"wealth": "270 → 10,800",
+				"experience": 200
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/character.txt 第 56 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 character.txt 第 154 行"
+		},
+		{
+			"id": "customers-h56",
+			"names": {
+				"zh-Hans": "社长",
+				"zh-Hant": "老闆"
+			},
+			"category": "老年人 男",
+			"stats": {
+				"like": "农业",
+				"hours": "5:00 - 20:00",
+				"researcher": "左夜伟",
+				"funds": "5,200 → 62,000",
+				"stamina": "240 → 970",
+				"satisfaction": "68 → 8,280",
+				"wealth": "300 → 12,000",
+				"experience": 150
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/character.txt 第 57 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 character.txt 第 155 行"
+		},
+		{
+			"id": "customers-h57",
+			"names": {
+				"zh-Hans": "会长",
+				"zh-Hant": "總經理"
+			},
+			"category": "老年人 男",
+			"stats": {
+				"like": "畜牧",
+				"hours": "5:00 - 20:00",
+				"researcher": "严布胖",
+				"funds": "5,700 → 67,000",
+				"stamina": "250 → 1,000",
+				"satisfaction": "75 → 8,320",
+				"wealth": "330 → 13,200",
+				"experience": 160
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/character.txt 第 58 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 character.txt 第 156 行"
+		},
+		{
+			"id": "customers-h58",
+			"names": {
+				"zh-Hans": "临时工",
+				"zh-Hant": "臨時工"
+			},
+			"category": "老年人 女",
+			"stats": {
+				"like": "文化",
+				"hours": "5:00 - 20:00",
+				"researcher": "明古屋",
+				"funds": "1,400 → 24,000",
+				"stamina": "100 → 550",
+				"satisfaction": "15 → 7,960",
+				"wealth": "40 → 1,600",
+				"experience": 100
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/character.txt 第 59 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 character.txt 第 157 行"
+		},
+		{
+			"id": "customers-h59",
+			"names": {
+				"zh-Hans": "名流",
+				"zh-Hant": "上流人士"
+			},
+			"category": "老年人 女",
+			"stats": {
+				"like": "农业",
+				"hours": "5:00 - 20:00",
+				"researcher": "庆谷透",
+				"funds": "3,000 → 40,000",
+				"stamina": "40 → 370",
+				"satisfaction": "30 → 8,050",
+				"wealth": "110 → 4,400",
+				"experience": 110
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/character.txt 第 60 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 character.txt 第 158 行"
+		},
+		{
+			"id": "customers-h60",
+			"names": {
+				"zh-Hans": "旅行团",
+				"zh-Hant": "旅行團"
+			},
+			"category": "老年人 女",
+			"stats": {
+				"like": "水产",
+				"hours": "5:00 - 20:00",
+				"researcher": "庆森初",
+				"funds": "2,800 → 38,000",
+				"stamina": "120 → 610",
+				"satisfaction": "30 → 8,050",
+				"wealth": "90 → 3,600",
+				"experience": 120
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/character.txt 第 61 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 character.txt 第 159 行"
+		},
+		{
+			"id": "customers-h61",
+			"names": {
+				"zh-Hans": "旅馆老板娘",
+				"zh-Hant": "旅館老闆娘"
+			},
+			"category": "老年人 女",
+			"stats": {
+				"like": "农业",
+				"hours": "5:00 - 20:00",
+				"researcher": "东海道",
+				"funds": "3,600 → 46,000",
+				"stamina": "130 → 640",
+				"satisfaction": "37 → 8,090",
+				"wealth": "110 → 4,400",
+				"experience": 130
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/character.txt 第 62 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 character.txt 第 160 行"
+		},
+		{
+			"id": "customers-h62",
+			"names": {
+				"zh-Hans": "购物狂",
+				"zh-Hant": "購物狂"
+			},
+			"category": "老年人 女",
+			"stats": {
+				"like": "农业",
+				"hours": "5:00 - 20:00",
+				"researcher": "封大正",
+				"funds": "4,300 → 53,000",
+				"stamina": "150 → 700",
+				"satisfaction": "45 → 8,140",
+				"wealth": "130 → 5,200",
+				"experience": 140
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/character.txt 第 63 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 character.txt 第 161 行"
+		},
+		{
+			"id": "customers-h63",
+			"names": {
+				"zh-Hans": "老年人",
+				"zh-Hant": "老年人"
+			},
+			"category": "老年人 女",
+			"stats": {
+				"like": "娱乐",
+				"hours": "5:00 - 20:00",
+				"researcher": "青岛阿姨",
+				"funds": "5,000 → 60,000",
+				"stamina": "160 → 730",
+				"satisfaction": "52 → 8,180",
+				"wealth": "150 → 6,000",
+				"experience": 150
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/character.txt 第 64 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 character.txt 第 162 行"
+		},
+		{
+			"id": "customers-h64",
+			"names": {
+				"zh-Hans": "房东",
+				"zh-Hant": "房東"
+			},
+			"category": "老年人 女",
+			"stats": {
+				"like": "水产",
+				"hours": "5:00 - 20:00",
+				"researcher": "刘大冢",
+				"funds": "5,700 → 67,000",
+				"stamina": "170 → 760",
+				"satisfaction": "60 → 8,230",
+				"wealth": "180 → 7,200",
+				"experience": 160
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/character.txt 第 65 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 character.txt 第 163 行"
+		},
+		{
+			"id": "customers-h65",
+			"names": {
+				"zh-Hans": "公主大人",
+				"zh-Hant": "公主大人"
+			},
+			"category": "老年人 女",
+			"stats": {
+				"like": "娱乐",
+				"hours": "5:00 - 20:00",
+				"researcher": "花公主",
+				"funds": "9,000 → 100,000",
+				"stamina": "70 → 460",
+				"satisfaction": "92 → 8,420",
+				"wealth": "330 → 13,200",
+				"experience": 200
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/character.txt 第 66 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 character.txt 第 164 行"
+		},
+		{
+			"id": "customers-h66",
+			"names": {
+				"zh-Hans": "婴儿车妈妈",
+				"zh-Hant": "嬰兒車媽媽",
+				"ja": "ベビーカーママ",
+				"en": "Baby Buggy Pusher"
+			},
+			"stats": {
+				"like": "文化",
+				"hours": "5:00 - 20:00",
+				"researcher": "清汤郭",
+				"funds": "1,800 → 28,000",
+				"stamina": "220 → 910",
+				"satisfaction": "24 → 8,010",
+				"wealth": "90 → 3,600",
+				"experience": 400
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/character.txt 第 67 行",
+			"category": "特别的顾客 女",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 character.txt 第 165 行"
+		},
+		{
+			"id": "customers-h67",
+			"names": {
+				"zh-Hans": "坐轮椅的人",
+				"zh-Hant": "坐輪椅的人",
+				"ja": "車いすの人",
+				"en": "Wheelchair Master"
+			},
+			"stats": {
+				"like": "工业",
+				"hours": "5:00 - 20:00",
+				"researcher": "戴西虎",
+				"funds": "2,400 → 34,000",
+				"stamina": "250 → 1,000",
+				"satisfaction": "33 → 8,070",
+				"wealth": "120 → 4,800",
+				"experience": 400
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/character.txt 第 68 行",
+			"category": "特别的顾客 男",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 character.txt 第 166 行"
+		},
+		{
+			"id": "customers-h68",
+			"names": {
+				"zh-Hans": "伤病人士",
+				"zh-Hant": "傷殘人士",
+				"ja": "けが中の人",
+				"en": "Klutz"
+			},
+			"stats": {
+				"like": "娱乐",
+				"hours": "5:00 - 20:00",
+				"researcher": "阿克凶·哈克凶",
+				"funds": "900 → 19,000",
+				"stamina": "190 → 820",
+				"satisfaction": "15 → 7,960",
+				"wealth": "40 → 1,600",
+				"experience": 400
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/character.txt 第 69 行",
+			"category": "特别的顾客 男",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 character.txt 第 167 行"
+		},
+		{
+			"id": "customers-h69",
+			"names": {
+				"zh-Hans": "导游",
+				"zh-Hant": "導遊",
+				"ja": "ツアーガイド",
+				"en": "Tour Guide"
+			},
+			"stats": {
+				"like": "娱乐",
+				"hours": "5:00 - 20:00",
+				"researcher": "解藤美",
+				"funds": "600 → 16,000",
+				"stamina": "170 → 760",
+				"satisfaction": "15 → 7,960",
+				"wealth": "30 → 1,200",
+				"experience": 800
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/character.txt 第 70 行",
+			"category": "特别的顾客 女",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 character.txt 第 168 行"
+		},
+		{
+			"id": "customers-h70",
+			"names": {
+				"zh-Hans": "消防员",
+				"zh-Hant": "消防員",
+				"ja": "消防士",
+				"en": "Firefighter"
+			},
+			"stats": {
+				"like": "水产",
+				"hours": "5:00 - 20:00",
+				"researcher": "鑫六弟",
+				"funds": "700 → 17,000",
+				"stamina": "180 → 790",
+				"satisfaction": "15 → 7,960",
+				"wealth": "30 → 1,200",
+				"experience": 800
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/character.txt 第 71 行",
+			"category": "特别的顾客 男",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 character.txt 第 169 行"
+		},
+		{
+			"id": "customers-h71",
+			"names": {
+				"zh-Hans": "三流调查员",
+				"zh-Hant": "三流調查員",
+				"ja": "三流調査員",
+				"en": "Survey Taker"
+			},
+			"stats": {
+				"like": "农业",
+				"hours": "5:00 - 20:00",
+				"researcher": "马大哥",
+				"funds": "800 → 18,000",
+				"stamina": "180 → 790",
+				"satisfaction": "15 → 7,960",
+				"wealth": "40 → 1,600",
+				"experience": 800
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/character.txt 第 72 行",
+			"category": "特别的顾客 男",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 character.txt 第 170 行"
+		},
+		{
+			"id": "customers-h72",
+			"names": {
+				"zh-Hans": "一流调查员",
+				"zh-Hant": "一流調查員",
+				"ja": "一流調査員",
+				"en": "Top Investigator"
+			},
+			"stats": {
+				"like": "畜牧",
+				"hours": "5:00 - 20:00",
+				"researcher": "普鲁斯助",
+				"funds": "900 → 19,000",
+				"stamina": "190 → 820",
+				"satisfaction": "15 → 7,960",
+				"wealth": "40 → 1,600",
+				"experience": 800
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/character.txt 第 73 行",
+			"category": "特别的顾客 男",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 character.txt 第 171 行"
+		},
+		{
+			"id": "customers-h73",
+			"names": {
+				"zh-Hans": "新闻记者",
+				"zh-Hant": "新聞記者",
+				"ja": "新聞記者",
+				"en": "Journalist"
+			},
+			"stats": {
+				"like": "文化",
+				"hours": "5:00 - 20:00",
+				"researcher": "陆备忘",
+				"funds": "1,000 → 20,000",
+				"stamina": "190 → 820",
+				"satisfaction": "15 → 7,960",
+				"wealth": "50 → 2,000",
+				"experience": 800
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/character.txt 第 74 行",
+			"category": "特别的顾客 男",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 character.txt 第 172 行"
+		},
+		{
+			"id": "customers-h74",
+			"names": {
+				"zh-Hans": "列车发烧友",
+				"zh-Hant": "列車發燒友"
+			},
+			"category": "特别的顾客 男",
+			"stats": {
+				"like": "工业",
+				"hours": "5:00 - 20:00",
+				"researcher": "关哲男",
+				"funds": "1,200 → 22,000",
+				"stamina": "200 → 850",
+				"satisfaction": "96 → 7,970",
+				"wealth": "60 → 2,400",
+				"experience": 800
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/character.txt 第 75 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 character.txt 第 173 行"
+		},
+		{
+			"id": "customers-h75",
+			"names": {
+				"zh-Hans": "摄影师",
+				"zh-Hant": "攝影師",
+				"ja": "カメラマン",
+				"en": "Cameraman"
+			},
+			"stats": {
+				"like": "农业",
+				"hours": "5:00 - 20:00",
+				"researcher": "龟仙鹤",
+				"funds": "1,400 → 24,000",
+				"stamina": "210 → 880",
+				"satisfaction": "19 → 7,980",
+				"wealth": "70 → 2,800",
+				"experience": 800
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/character.txt 第 76 行",
+			"category": "特别的顾客 男",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 character.txt 第 174 行"
+		},
+		{
+			"id": "customers-h76",
+			"names": {
+				"zh-Hans": "司仪",
+				"zh-Hant": "司儀",
+				"ja": "司会者",
+				"en": "Chat Show Host"
+			},
+			"stats": {
+				"like": "工业",
+				"hours": "5:00 - 20:00",
+				"researcher": "田茂仁",
+				"funds": "1,800 → 28,000",
+				"stamina": "220 → 910",
+				"satisfaction": "24 → 8,010",
+				"wealth": "90 → 3,600",
+				"experience": 800
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/character.txt 第 77 行",
+			"category": "特别的顾客 男",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 character.txt 第 175 行"
+		},
+		{
+			"id": "customers-h77",
+			"names": {
+				"zh-Hans": "导演",
+				"zh-Hant": "導演",
+				"ja": "監督",
+				"en": "Movie Mogul"
+			},
+			"stats": {
+				"like": "娱乐",
+				"hours": "5:00 - 20:00",
+				"researcher": "斯皮尔巴耿",
+				"funds": "2,400 → 34,000",
+				"stamina": "250 → 1,000",
+				"satisfaction": "33 → 8,070",
+				"wealth": "120 → 4,800",
+				"experience": 800
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/character.txt 第 78 行",
+			"category": "特别的顾客 男",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 character.txt 第 176 行"
+		},
+		{
+			"id": "customers-h78",
+			"names": {
+				"zh-Hans": "清洁工",
+				"zh-Hant": "清潔工",
+				"ja": "清掃員",
+				"en": "Cleaner"
+			},
+			"stats": {
+				"like": "文化",
+				"hours": "5:00 - 20:00",
+				"researcher": "曹扫除",
+				"funds": "900 → 19,000",
+				"stamina": "190 → 820",
+				"satisfaction": "15 → 7,960",
+				"wealth": "40 → 1,600",
+				"experience": 800
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/character.txt 第 79 行",
+			"category": "特别的顾客 男",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 character.txt 第 177 行"
+		},
+		{
+			"id": "customers-h79",
+			"names": {
+				"zh-Hans": "兼职",
+				"zh-Hant": "打工",
+				"ja": "アルバイト",
+				"en": "Weekend Worker"
+			},
+			"stats": {
+				"like": "水产",
+				"hours": "5:00 - 20:00",
+				"researcher": "晴皓",
+				"funds": "1,200 → 22,000",
+				"stamina": "200 → 850",
+				"satisfaction": "16 → 7,970",
+				"wealth": "60 → 2,400",
+				"experience": 800
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/character.txt 第 80 行",
+			"category": "特别的顾客 女",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 character.txt 第 178 行"
+		},
+		{
+			"id": "customers-h80",
+			"names": {
+				"zh-Hans": "销售员",
+				"zh-Hant": "銷售員",
+				"ja": "販売員",
+				"en": "Clerk"
+			},
+			"stats": {
+				"like": "工业",
+				"hours": "5:00 - 20:00",
+				"researcher": "金东网",
+				"funds": "1,400 → 24,000",
+				"stamina": "210 → 880",
+				"satisfaction": "19 → 7,980",
+				"wealth": "70 → 2,800",
+				"experience": 800
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/character.txt 第 81 行",
+			"category": "特别的顾客 男",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 character.txt 第 179 行"
+		},
+		{
+			"id": "customers-h81",
+			"names": {
+				"zh-Hans": "宇航员",
+				"zh-Hant": "太空人"
+			},
+			"category": "特别的顾客 男",
+			"stats": {
+				"like": "工业",
+				"hours": "5:00 - 20:00",
+				"researcher": "戴空翔",
+				"funds": "1,800 → 28,000",
+				"stamina": "220 → 910",
+				"satisfaction": "114 → 8,010",
+				"wealth": "90 → 3,600",
+				"experience": 800
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/character.txt 第 82 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 character.txt 第 180 行"
+		},
+		{
+			"id": "customers-h82",
+			"names": {
+				"zh-Hans": "幽灵",
+				"zh-Hant": "幽靈",
+				"ja": "ゆうれい",
+				"en": "Ghost"
+			},
+			"stats": {
+				"like": "农业",
+				"hours": "5:00 - 20:00",
+				"researcher": "山田恨",
+				"funds": "3,000 → 40,000",
+				"stamina": "270 → 1,060",
+				"satisfaction": "41 → 8,120",
+				"wealth": "150 → 6,000",
+				"experience": 800
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/character.txt 第 83 行",
+			"category": "特别的顾客 男",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 character.txt 第 181 行"
+		},
+		{
+			"id": "customers-h83",
+			"names": {
+				"zh-Hans": "国王（投资王国）",
+				"zh-Hant": "國王",
+				"ja": "王様",
+				"en": "King Bristles"
+			},
+			"stats": {
+				"like": "娱乐",
+				"hours": "5:00 - 20:00",
+				"funds": "2,400 → 34,000",
+				"stamina": "250 → 1,000",
+				"satisfaction": "33 → 8,070",
+				"wealth": "120 → 4,800",
+				"experience": 800
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/character.txt 第 84 行",
+			"category": "特别的顾客 男",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 character.txt 第 182 行"
+		},
+		{
+			"id": "customers-h84",
+			"names": {
+				"zh-Hans": "摔跤手",
+				"zh-Hant": "摔角手",
+				"ja": "レスラー",
+				"en": "Luchador"
+			},
+			"stats": {
+				"like": "文化",
+				"hours": "5:00 - 20:00",
+				"researcher": "七色摔跤手",
+				"funds": "2,600 → 36,000",
+				"stamina": "260 → 1,030",
+				"satisfaction": "36 → 8,090",
+				"wealth": "130 → 5,200",
+				"experience": 800
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/character.txt 第 85 行",
+			"category": "特别的顾客 男",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 character.txt 第 183 行"
+		},
+		{
+			"id": "customers-h85",
+			"names": {
+				"zh-Hans": "英雄",
+				"zh-Hant": "英雄"
+			},
+			"category": "特别的顾客 男",
+			"stats": {
+				"like": "水产",
+				"hours": "5:00 - 20:00",
+				"researcher": "宏圆博",
+				"funds": "2,800 → 38,000",
+				"stamina": "270 → 1,060",
+				"satisfaction": "159 → 8,100",
+				"wealth": "140 → 5,600",
+				"experience": 800
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/character.txt 第 86 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 character.txt 第 184 行"
+		},
+		{
+			"id": "customers-h86",
+			"names": {
+				"zh-Hans": "勇者",
+				"zh-Hant": "勇者",
+				"ja": "勇者",
+				"en": "Knight"
+			},
+			"stats": {
+				"like": "畜牧",
+				"hours": "5:00 - 20:00",
+				"researcher": "勇士透",
+				"funds": "3,100 → 41,000",
+				"stamina": "280 → 1,090",
+				"satisfaction": "42 → 8,120",
+				"wealth": "150 → 6,000",
+				"experience": 800
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/character.txt 第 87 行",
+			"category": "特别的顾客 男",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 character.txt 第 185 行"
+		},
+		{
+			"id": "customers-h87",
+			"names": {
+				"zh-Hans": "搭乘型机器人",
+				"zh-Hant": "搭乘型機器人",
+				"ja": "乗用ロボ",
+				"en": "Robot"
+			},
+			"stats": {
+				"like": "工业",
+				"hours": "5:00 - 20:00",
+				"researcher": "健壮慕斯里",
+				"funds": "3,300 → 43,000",
+				"stamina": "290 → 1,120",
+				"satisfaction": "46 → 8,150",
+				"wealth": "160 → 6,400",
+				"experience": 800
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/character.txt 第 88 行",
+			"category": "特别的顾客 男",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 character.txt 第 186 行"
+		},
+		{
+			"id": "customers-h88",
+			"names": {
+				"zh-Hans": "国王（赏花之旅）"
+			},
+			"category": "特别的顾客 男",
+			"stats": {
+				"like": "娱乐",
+				"hours": "5:00 - 20:00",
+				"researcher": "阿布法拉国王",
+				"funds": "3,600 → 46,000",
+				"stamina": "300 → 1,150",
+				"satisfaction": "249 → 8,160",
+				"wealth": "180 → 7,200",
+				"experience": 800
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/character.txt 第 89 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 character.txt 第 187 行"
+		},
+		{
+			"id": "customers-h89",
+			"names": {
+				"zh-Hans": "经商人士",
+				"zh-Hant": "經商人士",
+				"ja": "行商人",
+				"en": "Peddler"
+			},
+			"stats": {
+				"like": "文化",
+				"hours": "5:00 - 20:00",
+				"researcher": "阿·南",
+				"funds": "3,800 → 48,000",
+				"stamina": "310 → 1,180",
+				"satisfaction": "52 → 8,180",
+				"wealth": "190 → 7,600",
+				"experience": 800
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/character.txt 第 90 行",
+			"category": "特别的顾客 男",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 character.txt 第 188 行"
+		},
+		{
+			"id": "customers-h90",
+			"names": {
+				"zh-Hans": "施工工人",
+				"zh-Hant": "施工工人",
+				"ja": "工事員",
+				"en": "Builder"
+			},
+			"stats": {
+				"like": "畜牧",
+				"hours": "5:00 - 20:00",
+				"researcher": "仲通",
+				"funds": "4,200 → 52,000",
+				"stamina": "320 → 1,210",
+				"satisfaction": "57 → 8,210",
+				"wealth": "210 → 8,400",
+				"experience": 800
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/character.txt 第 91 行",
+			"category": "特别的顾客 男",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 character.txt 第 189 行"
+		},
+		{
+			"id": "customers-h91",
+			"names": {
+				"zh-Hans": "男性站务员（第91号）",
+				"zh-Hant": "男性站務員（第91號）"
+			},
+			"stats": {
+				"like": "工业",
+				"hours": "5:00 - 20:00",
+				"researcher": "列车大哥",
+				"funds": "4,500 → 55,000",
+				"stamina": "340 → 1,270",
+				"satisfaction": "62 → 8,240",
+				"wealth": "220 → 8,800",
+				"experience": 800
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/character.txt 第 92 行",
+			"category": "特别的顾客 男",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 character.txt 第 190 行"
+		},
+		{
+			"id": "customers-h92",
+			"names": {
+				"zh-Hans": "女性站务员（第92号）"
+			},
+			"category": "特别的顾客 女",
+			"stats": {
+				"like": "文化",
+				"hours": "5:00 - 20:00",
+				"researcher": "列车小妹",
+				"funds": "4,800 → 58,000",
+				"stamina": "350 → 1,300",
+				"satisfaction": "136 → 8,270",
+				"wealth": "240 → 9,600",
+				"experience": 800
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/character.txt 第 93 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 character.txt 第 191 行"
+		},
+		{
+			"id": "customers-h93",
+			"names": {
+				"zh-Hans": "小鸭",
+				"zh-Hant": "小鴨",
+				"ja": "アヒル",
+				"en": "Duck"
+			},
+			"stats": {
+				"like": "水产",
+				"hours": "5:00 - 20:00",
+				"researcher": "恬小鸭",
+				"funds": "5,400 → 64,000",
+				"stamina": "370 → 1,360",
+				"satisfaction": "74 → 8,310",
+				"wealth": "270 → 10,800",
+				"experience": 800
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/character.txt 第 94 行",
+			"category": "特别的顾客 女",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 character.txt 第 192 行"
+		},
+		{
+			"id": "customers-h94",
+			"names": {
+				"zh-Hans": "外星人",
+				"zh-Hant": "外星人"
+			},
+			"category": "特别的顾客 女",
+			"stats": {
+				"like": "农业",
+				"hours": "5:00 - 20:00",
+				"researcher": "章鱼星人",
+				"funds": "6,000 → 70,000",
+				"stamina": "400 → 1,450",
+				"satisfaction": "332 → 8,360",
+				"wealth": "300 → 12,000",
+				"experience": 800
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/character.txt 第 95 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 character.txt 第 193 行"
+		},
+		{
+			"id": "customers-h95",
+			"names": {
+				"zh-Hans": "小猪",
+				"zh-Hant": "小豬",
+				"ja": "ブタ",
+				"en": "Pig"
+			},
+			"stats": {
+				"like": "娱乐",
+				"hours": "5:00 - 20:00",
+				"researcher": "猪二郎",
+				"funds": "6,600 → 76,000",
+				"stamina": "420 → 1,510",
+				"satisfaction": "90 → 8,410",
+				"wealth": "330 → 13,200",
+				"experience": 800
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/character.txt 第 96 行",
+			"category": "特别的顾客 男",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 character.txt 第 194 行"
+		},
+		{
+			"id": "customers-h96",
+			"names": {
+				"zh-Hans": "小猫",
+				"zh-Hant": "小貓",
+				"ja": "ネコ",
+				"en": "Cat"
+			},
+			"stats": {
+				"like": "文化",
+				"hours": "5:00 - 20:00",
+				"researcher": "猫美眉",
+				"funds": "3,600 → 46,000",
+				"stamina": "300 → 1,150",
+				"satisfaction": "49 → 8,160",
+				"wealth": "180 → 7,200",
+				"experience": 800
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/character.txt 第 97 行",
+			"category": "特别的顾客 女",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 character.txt 第 195 行"
+		},
+		{
+			"id": "customers-h97",
+			"names": {
+				"zh-Hans": "小狗",
+				"zh-Hant": "小狗"
+			},
+			"category": "特别的顾客 男",
+			"stats": {
+				"like": "畜牧",
+				"hours": "5:00 - 20:00",
+				"researcher": "犬莲藏",
+				"funds": "3,800 → 48,000",
+				"stamina": "310 → 1,180",
+				"satisfaction": "112 → 8,180",
+				"wealth": "190 → 7,600",
+				"experience": 800
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/character.txt 第 98 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 character.txt 第 196 行"
+		},
+		{
+			"id": "customers-h98",
+			"names": {
+				"zh-Hans": "超级婴儿",
+				"zh-Hant": "超級嬰兒",
+				"ja": "スーパーベビー",
+				"en": "Baby"
+			},
+			"stats": {
+				"like": "文化",
+				"hours": "5:00 - 20:00",
+				"researcher": "超级婴儿",
+				"funds": "5,700 → 67,000",
+				"stamina": "390 → 1,420",
+				"satisfaction": "79 → 8,340",
+				"wealth": "280 → 11,200",
+				"experience": 800
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/character.txt 第 99 行",
+			"category": "特别的顾客 男",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 character.txt 第 197 行"
+		},
+		{
+			"id": "customers-h99",
+			"names": {
+				"zh-Hans": "羊驼",
+				"zh-Hant": "羊駝",
+				"ja": "アルパカ",
+				"en": "Alpaca"
+			},
+			"stats": {
+				"like": "文化",
+				"hours": "5:00 - 20:00",
+				"researcher": "游田助",
+				"funds": "6,200 → 72,000",
+				"stamina": "410 → 1,480",
+				"satisfaction": "85 → 8,380",
+				"wealth": "310 → 12,400",
+				"experience": 800
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/character.txt 第 100 行",
+			"category": "特别的顾客 男",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 character.txt 第 198 行"
+		},
+		{
+			"id": "customers-h100",
+			"names": {
+				"zh-Hans": "熊猫",
+				"zh-Hant": "熊貓"
+			},
+			"category": "特别的顾客 男",
+			"stats": {
+				"like": "娱乐",
+				"hours": "5:00 - 20:00",
+				"researcher": "熊猫隆",
+				"funds": "6,600 → 76,000",
+				"stamina": "420 → 1,510",
+				"satisfaction": "470 → 8,410",
+				"wealth": "330 → 13,200",
+				"experience": 800
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/character.txt 第 101 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 character.txt 第 199 行"
+		},
+		{
+			"id": "customers-h101",
+			"names": {
+				"zh-Hans": "兔子",
+				"zh-Hant": "兔子",
+				"ja": "ウサギ",
+				"en": "Bunny"
+			},
+			"stats": {
+				"like": "农业",
+				"hours": "5:00 - 20:00",
+				"researcher": "兔尔朵",
+				"funds": "6,800 → 78,000",
+				"stamina": "430 → 1,540",
+				"satisfaction": "94 → 8,430",
+				"wealth": "340 → 13,600",
+				"experience": 800
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/character.txt 第 102 行",
+			"category": "特别的顾客 男",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 character.txt 第 200 行"
+		},
+		{
+			"id": "customers-h102",
+			"names": {
+				"zh-Hans": "企鹅",
+				"zh-Hant": "企鵝"
+			},
+			"category": "特别的顾客 女",
+			"stats": {
+				"like": "水产",
+				"hours": "5:00 - 20:00",
+				"researcher": "企奇鹅",
+				"funds": "7,200 → 82,000",
+				"stamina": "450 → 1,600",
+				"satisfaction": "419 → 8,460",
+				"wealth": "360 → 14,400",
+				"experience": 800
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/character.txt 第 103 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 character.txt 第 201 行"
+		},
+		{
+			"id": "customers-h103",
+			"names": {
+				"zh-Hans": "树袋熊",
+				"zh-Hant": "無尾熊"
+			},
+			"category": "特别的顾客 男",
+			"stats": {
+				"like": "文化",
+				"hours": "5:00 - 20:00",
+				"researcher": "浣熊野",
+				"funds": "7,400 → 84,000",
+				"stamina": "460 → 1,630",
+				"satisfaction": "452 → 8,480",
+				"wealth": "370 → 14,800",
+				"experience": 800
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/character.txt 第 104 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 character.txt 第 202 行"
+		},
+		{
+			"id": "customers-h104",
+			"names": {
+				"zh-Hans": "小熊",
+				"zh-Hant": "熊",
+				"ja": "クマ",
+				"en": "Bear"
+			},
+			"stats": {
+				"like": "娱乐",
+				"hours": "5:00 - 20:00",
+				"researcher": "森野熊科斯",
+				"funds": "7,800 → 88,000",
+				"stamina": "470 → 1,660",
+				"satisfaction": "107 → 8,510",
+				"wealth": "390 → 15,600",
+				"experience": 800
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/character.txt 第 105 行",
+			"category": "特别的顾客 男",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 character.txt 第 203 行"
+		},
+		{
+			"id": "customers-h105",
+			"names": {
+				"zh-Hans": "神秘动物",
+				"zh-Hant": "神秘動物"
+			},
+			"category": "特别的顾客 男",
+			"stats": {
+				"like": "农业",
+				"hours": "5:00 - 20:00",
+				"funds": "8,400 → 94,000",
+				"stamina": "500 → 1,750",
+				"satisfaction": "615 → 8,560",
+				"wealth": "420 → 16,800",
+				"experience": 800
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/character.txt 第 106 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 character.txt 第 204 行"
+		},
+		{
+			"id": "customers-h106",
+			"names": {
+				"zh-Hans": "小恶魔机器人",
+				"zh-Hant": "小惡魔機器人",
+				"ja": "チョイ悪ロボ",
+				"en": "Badbot W"
+			},
+			"stats": {
+				"like": "工业",
+				"hours": "5:00 - 20:00",
+				"funds": "8,600 → 96,000",
+				"stamina": "510 → 1,780",
+				"satisfaction": "118 → 8,580",
+				"wealth": "430 → 17,200",
+				"experience": 800
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/character.txt 第 107 行",
+			"category": "特别的顾客 男",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 character.txt 第 205 行"
+		},
+		{
+			"id": "customers-h107",
+			"names": {
+				"zh-Hans": "机器人公主",
+				"zh-Hant": "機器人公主"
+			},
+			"category": "特别的顾客 女",
+			"stats": {
+				"like": "农业",
+				"hours": "5:00 - 20:00",
+				"funds": "9,000 → 100,000",
+				"stamina": "520 → 1,810",
+				"satisfaction": "923 → 8,610",
+				"wealth": "450 → 18,000",
+				"experience": 800
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/character.txt 第 108 行",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 character.txt 第 206 行"
+		},
+		{
+			"id": "customers-h108",
+			"names": {
+				"zh-Hans": "量产机器人",
+				"zh-Hant": "量產型機器人",
+				"ja": "量産ロボ",
+				"en": "Reduplicatron K"
+			},
+			"stats": {
+				"like": "娱乐",
+				"hours": "5:00 - 20:00",
+				"funds": "9,600 → 106,000",
+				"stamina": "550 → 1,900",
+				"satisfaction": "132 → 8,660",
+				"wealth": "480 → 19,200",
+				"experience": 800
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/character.txt 第 109 行",
+			"category": "特别的顾客 男",
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 character.txt 第 207 行"
+		}
+	]
+}

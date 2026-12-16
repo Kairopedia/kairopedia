@@ -1,0 +1,958 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "kairobotica",
+	"type": "facility",
+	"label": "殖民星设施与地块",
+	"columns": {
+		"education": {
+			"label": "升级所需学识"
+		},
+		"production": {
+			"label": "每周最大产量",
+			"suffix": "体"
+		},
+		"unlock": {
+			"label": "获得方式"
+		},
+		"next": {
+			"label": "强化条件"
+		},
+		"capacity": {
+			"label": "容纳开罗君数"
+		},
+		"cost": {
+			"label": "建造价格"
+		},
+		"time": {
+			"label": "建造时间（估）"
+		},
+		"upkeep": {
+			"label": "维护费"
+		},
+		"fee": {
+			"label": "初始参观费"
+		},
+		"satisfaction": {
+			"label": "初始满意度"
+		},
+		"knowledge": {
+			"label": "初始学识"
+		},
+		"size": {
+			"label": "大小"
+		},
+		"view": {
+			"label": "观景点（估）"
+		}
+	},
+	"items": [
+		{
+			"id": "facility-1",
+			"names": {
+				"zh-Hans": "开罗君工厂",
+				"ja": "カイロくん工場Lv1",
+				"zh-Hant": "開羅君工廠",
+				"en": "Factory"
+			},
+			"stats": {
+				"size": "2×2",
+				"view": 2,
+				"cost": 500,
+				"time": 1,
+				"upkeep": 4,
+				"fee": 3,
+				"satisfaction": 5,
+				"knowledge": 2,
+				"production": 4,
+				"next": "当学识达到10时，变为开罗君工厂等级2"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/block.txt 第 11 行",
+			"category": "开罗君工厂",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据 block.txt 第 12 行"
+		},
+		{
+			"id": "facility-2",
+			"names": {
+				"zh-Hans": "开罗君工厂等级2",
+				"ja": "カイロくん工場Lv2",
+				"zh-Hant": "開羅君工廠Lv2",
+				"en": "Factory Lv. 2"
+			},
+			"stats": {
+				"education": 10,
+				"production": 8,
+				"size": "2×2",
+				"view": 2,
+				"cost": 500,
+				"time": 1,
+				"upkeep": 4,
+				"fee": 3,
+				"satisfaction": 5,
+				"knowledge": 2,
+				"unlock": "学识达到10后，开罗君工厂的强化",
+				"next": "当学识达到30时，变为开罗君工厂等级3"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/block.txt 第 12 行（编号 11）",
+			"sourceVersion": "Switch 版 v1（更新 65536）",
+			"category": "开罗君工厂"
+		},
+		{
+			"id": "facility-3",
+			"names": {
+				"zh-Hans": "开罗君工厂等级3",
+				"ja": "カイロくん工場Lv3",
+				"zh-Hant": "開羅君工廠Lv3",
+				"en": "Factory Lv. 3"
+			},
+			"stats": {
+				"education": 30,
+				"production": 12,
+				"size": "2×2",
+				"view": 2,
+				"cost": 500,
+				"time": 1,
+				"upkeep": 4,
+				"fee": 3,
+				"satisfaction": 5,
+				"knowledge": 2,
+				"unlock": "学识达到30后，开罗君工厂等级2的强化",
+				"next": "当学识达到55时，变为开罗君工厂等级4"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/block.txt 第 13 行（编号 12）",
+			"sourceVersion": "Switch 版 v1（更新 65536）",
+			"category": "开罗君工厂"
+		},
+		{
+			"id": "facility-4",
+			"names": {
+				"zh-Hans": "开罗君工厂等级4",
+				"ja": "カイロくん工場Lv4",
+				"zh-Hant": "開羅君工廠Lv4",
+				"en": "Factory Lv. 4"
+			},
+			"stats": {
+				"education": 55,
+				"production": 18,
+				"size": "2×2",
+				"view": 2,
+				"cost": 500,
+				"time": 1,
+				"upkeep": 4,
+				"fee": 3,
+				"satisfaction": 5,
+				"knowledge": 2,
+				"unlock": "学识达到55后，开罗君工厂等级3的强化",
+				"next": "当学识达到100时，变为开罗君工厂等级5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/block.txt 第 14 行（编号 13）",
+			"sourceVersion": "Switch 版 v1（更新 65536）",
+			"category": "开罗君工厂"
+		},
+		{
+			"id": "facility-5",
+			"names": {
+				"zh-Hans": "开罗君工厂等级5",
+				"ja": "カイロくん工場Lv5",
+				"zh-Hant": "開羅君工廠Lv5",
+				"en": "Factory Lv. 5"
+			},
+			"stats": {
+				"education": 100,
+				"production": 26,
+				"size": "2×2",
+				"view": 2,
+				"cost": 500,
+				"time": 1,
+				"upkeep": 4,
+				"fee": 3,
+				"satisfaction": 5,
+				"knowledge": 2,
+				"unlock": "学识达到100后，开罗君工厂等级4的强化",
+				"next": "当学识达到180时，变为开罗君工厂等级6"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/block.txt 第 15 行（编号 14）",
+			"sourceVersion": "Switch 版 v1（更新 65536）",
+			"category": "开罗君工厂"
+		},
+		{
+			"id": "facility-6",
+			"names": {
+				"zh-Hans": "开罗君工厂等级6",
+				"ja": "カイロくん工場Lv6",
+				"zh-Hant": "開羅君工廠Lv6",
+				"en": "Factory Lv. 6"
+			},
+			"stats": {
+				"education": 180,
+				"production": 32,
+				"size": "2×2",
+				"view": 2,
+				"cost": 500,
+				"time": 1,
+				"upkeep": 4,
+				"fee": 3,
+				"satisfaction": 5,
+				"knowledge": 2,
+				"unlock": "学识达到180后，开罗君工厂等级5的强化",
+				"next": "当学识达到250时，变为开罗君工厂等级7"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/block.txt 第 16 行（编号 15）",
+			"sourceVersion": "Switch 版 v1（更新 65536）",
+			"category": "开罗君工厂"
+		},
+		{
+			"id": "facility-7",
+			"names": {
+				"zh-Hans": "开罗君工厂等级7",
+				"ja": "カイロくん工場Lv7",
+				"zh-Hant": "開羅君工廠Lv7",
+				"en": "Factory Lv. 7"
+			},
+			"stats": {
+				"education": 250,
+				"production": 45,
+				"size": "2×2",
+				"view": 2,
+				"cost": 500,
+				"time": 1,
+				"upkeep": 4,
+				"fee": 3,
+				"satisfaction": 5,
+				"knowledge": 2,
+				"unlock": "学识达到250后，开罗君工厂等级6的强化",
+				"next": "当学识达到500时，变为开罗君工厂等级最高"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/block.txt 第 17 行（编号 16）",
+			"sourceVersion": "Switch 版 v1（更新 65536）",
+			"category": "开罗君工厂"
+		},
+		{
+			"id": "facility-8",
+			"names": {
+				"zh-Hans": "开罗君工厂等级最高",
+				"ja": "カイロくん工場Lv8",
+				"zh-Hant": "開羅君工廠max",
+				"en": "Factory Lv. 8"
+			},
+			"stats": {
+				"education": 500,
+				"production": 120,
+				"size": "2×2",
+				"view": 2,
+				"cost": 500,
+				"time": 1,
+				"upkeep": 4,
+				"fee": 3,
+				"satisfaction": 5,
+				"knowledge": 2,
+				"unlock": "学识达到500后，开罗君工厂等级7的强化"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/block.txt 第 18 行（编号 17）",
+			"sourceVersion": "Switch 版 v1（更新 65536）",
+			"otherNames": [
+				{
+					"name": "开罗君工厂8级",
+					"note": "原译名"
+				}
+			],
+			"category": "开罗君工厂"
+		},
+		{
+			"id": "facility-b5",
+			"names": {
+				"zh-Hans": "研究设施",
+				"zh-Hant": "研究設施"
+			},
+			"category": "研究室",
+			"stats": {
+				"size": "2×2",
+				"view": 2,
+				"cost": 1000,
+				"time": 2,
+				"upkeep": 15,
+				"knowledge": 5
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/block.txt 第 6 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "facility-b6",
+			"names": {
+				"zh-Hans": "食物农场"
+			},
+			"category": "农田",
+			"stats": {
+				"size": "2×2",
+				"view": 2,
+				"cost": 250,
+				"time": 1,
+				"upkeep": 5,
+				"satisfaction": 25
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/block.txt 第 7 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "facility-b8",
+			"names": {
+				"zh-Hans": "动物牧场",
+				"zh-Hant": "動物牧場"
+			},
+			"category": "动物牧场",
+			"stats": {
+				"size": "2×2",
+				"view": 2,
+				"cost": 500,
+				"time": 2,
+				"upkeep": 5,
+				"fee": 5,
+				"satisfaction": 5,
+				"knowledge": 2
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/block.txt 第 9 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "facility-b19",
+			"names": {
+				"zh-Hans": "礼品店"
+			},
+			"category": "礼品店",
+			"stats": {
+				"size": "2×2",
+				"view": 2,
+				"cost": 1000,
+				"time": 1,
+				"upkeep": 10,
+				"knowledge": 2
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/block.txt 第 20 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "facility-b20",
+			"names": {
+				"zh-Hans": "开罗小屋",
+				"zh-Hant": "開羅小屋"
+			},
+			"category": "开罗小屋",
+			"stats": {
+				"size": "2×2",
+				"view": 2,
+				"cost": 400,
+				"time": 1,
+				"upkeep": 3,
+				"fee": 2,
+				"satisfaction": 1,
+				"knowledge": 5,
+				"capacity": 2,
+				"next": "当学识达到10时，变为开罗小屋等级2"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/block.txt 第 21 行",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "facility-b21",
+			"names": {
+				"zh-Hans": "开罗小屋等级2",
+				"zh-Hant": "開羅小屋Lv2"
+			},
+			"category": "开罗小屋",
+			"stats": {
+				"size": "2×2",
+				"view": 2,
+				"cost": 400,
+				"time": 1,
+				"upkeep": 3,
+				"fee": 2,
+				"satisfaction": 5,
+				"knowledge": 10,
+				"capacity": 4,
+				"unlock": "学识达到10后，开罗小屋的强化",
+				"next": "当学识达到20时，变为开罗小屋等级3"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/block.txt 第 22 行（编号 21）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "facility-b22",
+			"names": {
+				"zh-Hans": "开罗小屋等级3",
+				"zh-Hant": "開羅小屋Lv3"
+			},
+			"category": "开罗小屋",
+			"stats": {
+				"size": "2×2",
+				"view": 2,
+				"cost": 400,
+				"time": 1,
+				"upkeep": 3,
+				"fee": 2,
+				"satisfaction": 10,
+				"knowledge": 20,
+				"capacity": 8,
+				"unlock": "学识达到20后，开罗小屋等级2的强化",
+				"next": "当学识达到30时，变为开罗小屋等级4"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/block.txt 第 23 行（编号 22）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "facility-b23",
+			"names": {
+				"zh-Hans": "开罗小屋等级4",
+				"zh-Hant": "開羅小屋Lv4"
+			},
+			"category": "开罗小屋",
+			"stats": {
+				"size": "2×2",
+				"view": 2,
+				"cost": 400,
+				"time": 1,
+				"upkeep": 3,
+				"fee": 2,
+				"satisfaction": 15,
+				"knowledge": 30,
+				"capacity": 10,
+				"unlock": "学识达到30后，开罗小屋等级3的强化",
+				"next": "当学识达到40时，变为开罗小屋等级5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/block.txt 第 24 行（编号 23）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "facility-b24",
+			"names": {
+				"zh-Hans": "开罗小屋等级5",
+				"zh-Hant": "開羅小屋Lv5"
+			},
+			"category": "开罗小屋",
+			"stats": {
+				"size": "2×2",
+				"view": 2,
+				"cost": 400,
+				"time": 1,
+				"upkeep": 3,
+				"fee": 2,
+				"satisfaction": 20,
+				"knowledge": 40,
+				"capacity": 12,
+				"unlock": "学识达到40后，开罗小屋等级4的强化",
+				"next": "当学识达到50时，变为开罗小屋等级6"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/block.txt 第 25 行（编号 24）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "facility-b25",
+			"names": {
+				"zh-Hans": "开罗小屋等级6",
+				"zh-Hant": "開羅小屋Lv6"
+			},
+			"category": "开罗小屋",
+			"stats": {
+				"size": "2×2",
+				"view": 2,
+				"cost": 400,
+				"time": 1,
+				"upkeep": 3,
+				"fee": 2,
+				"satisfaction": 25,
+				"knowledge": 50,
+				"capacity": 15,
+				"unlock": "学识达到50后，开罗小屋等级5的强化",
+				"next": "当学识达到60时，变为开罗小屋等级7"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/block.txt 第 26 行（编号 25）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "facility-b26",
+			"names": {
+				"zh-Hans": "开罗小屋等级7",
+				"zh-Hant": "開羅小屋Lv7"
+			},
+			"category": "开罗小屋",
+			"stats": {
+				"size": "2×2",
+				"view": 2,
+				"cost": 400,
+				"time": 1,
+				"upkeep": 3,
+				"fee": 2,
+				"satisfaction": 30,
+				"knowledge": 60,
+				"capacity": 18,
+				"unlock": "学识达到60后，开罗小屋等级6的强化",
+				"next": "当学识达到70时，变为开罗小屋等级8"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/block.txt 第 27 行（编号 26）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "facility-b27",
+			"names": {
+				"zh-Hans": "开罗小屋等级8",
+				"zh-Hant": "開羅小屋Lv8"
+			},
+			"category": "开罗小屋",
+			"stats": {
+				"size": "2×2",
+				"view": 2,
+				"cost": 400,
+				"time": 1,
+				"upkeep": 3,
+				"fee": 2,
+				"satisfaction": 35,
+				"knowledge": 70,
+				"capacity": 20,
+				"unlock": "学识达到70后，开罗小屋等级7的强化",
+				"next": "当学识达到80时，变为开罗小屋等级9"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/block.txt 第 28 行（编号 27）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "facility-b28",
+			"names": {
+				"zh-Hans": "开罗小屋等级9",
+				"zh-Hant": "開羅小屋Lv9"
+			},
+			"category": "开罗小屋",
+			"stats": {
+				"size": "2×2",
+				"view": 2,
+				"cost": 400,
+				"time": 1,
+				"upkeep": 3,
+				"fee": 2,
+				"satisfaction": 40,
+				"knowledge": 80,
+				"capacity": 22,
+				"unlock": "学识达到80后，开罗小屋等级8的强化",
+				"next": "当学识达到90时，变为开罗小屋等级10"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/block.txt 第 29 行（编号 28）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "facility-b29",
+			"names": {
+				"zh-Hans": "开罗小屋等级10",
+				"zh-Hant": "開羅小屋Lv10"
+			},
+			"category": "开罗小屋",
+			"stats": {
+				"size": "2×2",
+				"view": 2,
+				"cost": 400,
+				"time": 1,
+				"upkeep": 3,
+				"fee": 2,
+				"satisfaction": 45,
+				"knowledge": 90,
+				"capacity": 24,
+				"unlock": "学识达到90后，开罗小屋等级9的强化",
+				"next": "当学识达到100时，变为开罗小屋等级11"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/block.txt 第 30 行（编号 29）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "facility-b30",
+			"names": {
+				"zh-Hans": "开罗小屋等级11",
+				"zh-Hant": "開羅小屋Lv11"
+			},
+			"category": "开罗小屋",
+			"stats": {
+				"size": "2×2",
+				"view": 2,
+				"cost": 400,
+				"time": 1,
+				"upkeep": 3,
+				"fee": 2,
+				"satisfaction": 50,
+				"knowledge": 100,
+				"capacity": 26,
+				"unlock": "学识达到100后，开罗小屋等级10的强化",
+				"next": "当学识达到110时，变为开罗小屋等级12"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/block.txt 第 31 行（编号 30）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "facility-b31",
+			"names": {
+				"zh-Hans": "开罗小屋等级12",
+				"zh-Hant": "開羅小屋Lv12"
+			},
+			"category": "开罗小屋",
+			"stats": {
+				"size": "2×2",
+				"view": 2,
+				"cost": 400,
+				"time": 1,
+				"upkeep": 3,
+				"fee": 2,
+				"satisfaction": 55,
+				"knowledge": 110,
+				"capacity": 28,
+				"unlock": "学识达到110后，开罗小屋等级11的强化",
+				"next": "当参观费达到35时，变为洋风开罗小屋Ⅰ；当学识达到150时，变为宇宙开罗小屋；当满意度达到120时，变为和风开罗小屋梅"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/block.txt 第 32 行（编号 31）",
+			"sourceVersion": "Switch 版 v1（更新 65536）",
+			"note": "多项同时达标时，依次检查参观费、满意度、学识。"
+		},
+		{
+			"id": "facility-b32",
+			"names": {
+				"zh-Hans": "和风开罗小屋梅",
+				"zh-Hant": "和風開羅小屋梅"
+			},
+			"category": "开罗小屋",
+			"stats": {
+				"size": "2×2",
+				"view": 2,
+				"cost": 400,
+				"time": 1,
+				"upkeep": 3,
+				"fee": 2,
+				"satisfaction": 120,
+				"knowledge": 50,
+				"capacity": 32,
+				"unlock": "满意度达到120后，开罗小屋等级12的强化",
+				"next": "当满意度达到150时，变为和风开罗小屋竹"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/block.txt 第 33 行（编号 32）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "facility-b33",
+			"names": {
+				"zh-Hans": "和风开罗小屋竹",
+				"zh-Hant": "和風開羅小屋竹"
+			},
+			"category": "开罗小屋",
+			"stats": {
+				"size": "2×2",
+				"view": 2,
+				"cost": 400,
+				"time": 1,
+				"upkeep": 3,
+				"fee": 2,
+				"satisfaction": 150,
+				"knowledge": 70,
+				"capacity": 34,
+				"unlock": "满意度达到150后，和风开罗小屋梅的强化",
+				"next": "当满意度达到180时，变为和风开罗小屋松"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/block.txt 第 34 行（编号 33）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "facility-b34",
+			"names": {
+				"zh-Hans": "和风开罗小屋松",
+				"zh-Hant": "和風開羅小屋松"
+			},
+			"category": "开罗小屋",
+			"stats": {
+				"size": "2×2",
+				"view": 2,
+				"cost": 400,
+				"time": 1,
+				"upkeep": 3,
+				"fee": 2,
+				"satisfaction": 180,
+				"knowledge": 100,
+				"capacity": 36,
+				"unlock": "满意度达到180后，和风开罗小屋竹的强化"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/block.txt 第 35 行（编号 34）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "facility-b35",
+			"names": {
+				"zh-Hans": "宇宙开罗小屋",
+				"zh-Hant": "宇宙開羅小屋"
+			},
+			"category": "开罗小屋",
+			"stats": {
+				"size": "2×2",
+				"view": 2,
+				"cost": 400,
+				"time": 1,
+				"upkeep": 3,
+				"fee": 2,
+				"satisfaction": 50,
+				"knowledge": 120,
+				"capacity": 30,
+				"unlock": "学识达到150后，开罗小屋等级12的强化",
+				"next": "当学识达到200时，变为宇宙开罗小屋超级"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/block.txt 第 36 行（编号 35）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "facility-b36",
+			"names": {
+				"zh-Hans": "宇宙开罗小屋超级",
+				"zh-Hant": "宇宙開羅小屋s"
+			},
+			"category": "开罗小屋",
+			"stats": {
+				"size": "2×2",
+				"view": 2,
+				"cost": 400,
+				"time": 1,
+				"upkeep": 3,
+				"fee": 2,
+				"satisfaction": 60,
+				"knowledge": 150,
+				"capacity": 32,
+				"unlock": "学识达到200后，宇宙开罗小屋的强化",
+				"next": "当学识达到250时，变为宇宙开罗小屋究极"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/block.txt 第 37 行（编号 36）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "facility-b37",
+			"names": {
+				"zh-Hans": "宇宙开罗小屋究极",
+				"zh-Hant": "宇宙開羅小屋ss"
+			},
+			"category": "开罗小屋",
+			"stats": {
+				"size": "2×2",
+				"view": 2,
+				"cost": 400,
+				"time": 1,
+				"upkeep": 3,
+				"fee": 2,
+				"satisfaction": 80,
+				"knowledge": 180,
+				"capacity": 34,
+				"unlock": "学识达到250后，宇宙开罗小屋超级的强化"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/block.txt 第 38 行（编号 37）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "facility-b38",
+			"names": {
+				"zh-Hans": "洋风开罗小屋Ⅰ",
+				"zh-Hant": "洋風開羅小屋Ⅰ"
+			},
+			"category": "开罗小屋",
+			"stats": {
+				"size": "2×2",
+				"view": 2,
+				"cost": 400,
+				"time": 1,
+				"upkeep": 3,
+				"fee": 2,
+				"satisfaction": 50,
+				"knowledge": 50,
+				"capacity": 34,
+				"unlock": "参观费达到35后，开罗小屋等级12的强化",
+				"next": "当参观费达到40时，变为洋风开罗小屋Ⅱ"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/block.txt 第 39 行（编号 38）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "facility-b39",
+			"names": {
+				"zh-Hans": "洋风开罗小屋Ⅱ",
+				"zh-Hant": "洋風開羅小屋Ⅱ"
+			},
+			"category": "开罗小屋",
+			"stats": {
+				"size": "2×2",
+				"view": 2,
+				"cost": 400,
+				"time": 1,
+				"upkeep": 3,
+				"fee": 2,
+				"satisfaction": 60,
+				"knowledge": 60,
+				"capacity": 38,
+				"unlock": "参观费达到40后，洋风开罗小屋Ⅰ的强化",
+				"next": "当参观费达到46时，变为洋风开罗小屋Ⅲ"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/block.txt 第 40 行（编号 39）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "facility-b40",
+			"names": {
+				"zh-Hans": "洋风开罗小屋Ⅲ",
+				"zh-Hant": "洋風開羅小屋Ⅲ"
+			},
+			"category": "开罗小屋",
+			"stats": {
+				"size": "2×2",
+				"view": 2,
+				"cost": 400,
+				"time": 1,
+				"upkeep": 3,
+				"fee": 2,
+				"satisfaction": 80,
+				"knowledge": 80,
+				"capacity": 45,
+				"unlock": "参观费达到46后，洋风开罗小屋Ⅱ的强化"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/block.txt 第 41 行（编号 40）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "facility-b0",
+			"names": {
+				"zh-Hans": "道路等级1",
+				"zh-Hant": "Road Lv. 1"
+			},
+			"category": "道路",
+			"stats": {
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/block.txt 第 1 行（编号 0）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "facility-b1",
+			"names": {
+				"zh-Hans": "道路等级2",
+				"zh-Hant": "Road Lv. 2"
+			},
+			"category": "道路",
+			"stats": {
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/block.txt 第 2 行（编号 1）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "facility-b2",
+			"names": {
+				"zh-Hans": "道路等级3",
+				"zh-Hant": "Road Lv. 3"
+			},
+			"category": "道路",
+			"stats": {
+				"size": "1×1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/block.txt 第 3 行（编号 2）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "facility-b3",
+			"names": {
+				"zh-Hans": "空地",
+				"zh-Hant": "空地"
+			},
+			"category": "空地",
+			"stats": {
+				"size": "2×2"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/block.txt 第 4 行（编号 3）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "facility-b4",
+			"names": {
+				"zh-Hans": "空地（No.4）"
+			},
+			"category": "空地",
+			"stats": {
+				"size": "2×2"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/block.txt 第 5 行（编号 4）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "facility-b7",
+			"names": {
+				"zh-Hans": "入口",
+				"zh-Hant": "入口"
+			},
+			"category": "入口",
+			"stats": {
+				"size": "3×3"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/block.txt 第 8 行（编号 7）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "facility-b9",
+			"names": {
+				"zh-Hans": "指令室",
+				"zh-Hant": "指令室"
+			},
+			"category": "指令室",
+			"stats": {
+				"size": "4×2",
+				"view": 4
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/block.txt 第 10 行（编号 9）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "facility-b18",
+			"names": {
+				"zh-Hans": "特殊道路",
+				"zh-Hant": "特殊道路"
+			},
+			"category": "特殊道路",
+			"stats": {
+				"size": "3×10"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/block.txt 第 19 行（编号 18）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		}
+	]
+}

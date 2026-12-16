@@ -1,0 +1,676 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "jumbo-airport-story",
+	"type": "activity",
+	"label": "展览会与旅客偏好",
+	"columns": {
+		"venue": {
+			"label": "展览会举办设施"
+		},
+		"bonus": {
+			"label": "旅客偏好 +1（推测）"
+		},
+		"penalty": {
+			"label": "旅客偏好 −1（推测）"
+		},
+		"effect": {
+			"label": "展览效果（推测）"
+		},
+		"ratio": {
+			"label": "价格比例（%，推测）"
+		}
+	},
+	"items": [
+		{
+			"id": "activity-fa0",
+			"names": {
+				"zh-Hans": "趣味罐装果汁展",
+				"zh-Hant": "趣味易開罐飲料展",
+				"ja": "おもしろ缶ジュースフェア",
+				"en": "Weird Juice Fair"
+			},
+			"description": {
+				"zh-Hans": "收集了各地的奇异本土饮料。"
+			},
+			"stats": {
+				"venue": "自动售货机",
+				"bonus": "背包客、投机者、探险家、女大学生、自由职业者、女白领、程序员、喜剧演员、摄影家、职业玩家、研究员、冲浪手、牛仔",
+				"penalty": "酒店老板、名流",
+				"effect": 100,
+				"ratio": 80
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/fair.txt 第 2 行（编号 0）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "activity-fa1",
+			"names": {
+				"zh-Hans": "世界咖啡展",
+				"zh-Hant": "世界咖啡展",
+				"ja": "世界の珈琲フェア",
+				"en": "World Coffee Fair"
+			},
+			"description": {
+				"zh-Hans": "由冠军咖啡师带来特调咖啡。"
+			},
+			"stats": {
+				"venue": "咖啡馆",
+				"bonus": "普通职员、课长、自由撰稿人、翻译家、女白领、程序员、樵夫、水手、漫画家、职业玩家、画家、研究员、天文学家、商队、大富翁、设计师（No.137）、牛仔、电影导演",
+				"penalty": "女演员、舞伎、面点师",
+				"effect": 110,
+				"ratio": 150
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/fair.txt 第 3 行（编号 1）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "activity-fa2",
+			"names": {
+				"zh-Hans": "饮料展",
+				"zh-Hant": "飲品展",
+				"ja": "ドリンクフェア",
+				"en": "Drink Fair"
+			},
+			"description": {
+				"zh-Hans": "可定制专属于每位客人的饮料。"
+			},
+			"stats": {
+				"venue": "娱乐饮品店",
+				"bonus": "陶艺家、会长、政治家、女大学生、自由撰稿人、小提琴家、园艺家、女演员、摄影家、化妆品柜台导购（No.117）、钢琴家、芭蕾舞者、厨师、超级模特、名流",
+				"penalty": "散步老人、舞伎、水手、商队、大富翁",
+				"effect": 100,
+				"ratio": 100
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/fair.txt 第 4 行（编号 2）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "activity-fa3",
+			"names": {
+				"zh-Hans": "饥肠辘辘大碗展",
+				"zh-Hant": "大胃王大碗展",
+				"ja": "はらぺこ大盛りフェア",
+				"en": "Hungry Gourmand Fair"
+			},
+			"description": {
+				"zh-Hans": "免费提供堪比珠穆朗玛峰的大碗米饭。"
+			},
+			"stats": {
+				"venue": "食堂",
+				"bonus": "普通职员、背包客、探险家、自由职业者、商人、樵夫、相扑选手、登山家、水手、动作明星、猎人、牛仔",
+				"penalty": "散步老人、女大学生、化妆品柜台导购（No.117）、芭蕾舞者、超级模特、名流、啦啦队",
+				"effect": 80,
+				"ratio": 100
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/fair.txt 第 5 行（编号 3）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "activity-fa4",
+			"names": {
+				"zh-Hans": "海鲜畅享展",
+				"zh-Hant": "海鮮吃到破產展",
+				"ja": "海鮮食いだおれフェア",
+				"en": "Endless Seafood Fair"
+			},
+			"description": {
+				"zh-Hans": "奢侈地使用大量新鲜捕捞的鱼贝类。"
+			},
+			"stats": {
+				"venue": "寿司店",
+				"bonus": "陶艺家、会长、政治家、主妇、女演员、垂钓者、相扑选手、女老板、水手、厨师、冲浪手",
+				"penalty": "牛仔",
+				"effect": 100,
+				"ratio": 100
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/fair.txt 第 6 行（编号 4）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "activity-fa5",
+			"names": {
+				"zh-Hans": "三星级美食展",
+				"zh-Hant": "三星美食展",
+				"ja": "三ツ星グルメフェア",
+				"en": "3-Star Food Fair"
+			},
+			"description": {
+				"zh-Hans": "由远道而来的三星厨师破例呈现。"
+			},
+			"stats": {
+				"venue": "餐厅",
+				"bonus": "陶艺家、会长、政治家、自由撰稿人、小提琴家、花道老师、女演员、摄影家、化妆品柜台导购（No.117）、偶像、动作明星、钢琴家、芭蕾舞者、画家、天文学家、商队、大富翁、厨师、设计师（No.137）、超级模特、酒店老板、名流、电影导演",
+				"penalty": "舞伎",
+				"effect": 120,
+				"ratio": 200
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/fair.txt 第 7 行（编号 5）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "activity-fa6",
+			"names": {
+				"zh-Hans": "知名飞机餐展览会",
+				"zh-Hant": "知名飛機便當展",
+				"ja": "名物空弁フェア",
+				"en": "Airport Cuisine Fair"
+			},
+			"description": {
+				"zh-Hans": "各种各样的飞机餐齐聚于此。"
+			},
+			"stats": {
+				"venue": "便当店",
+				"bonus": "普通职员、背包客、探险家、散步老人、志愿者、女白领、程序员、商人、樵夫、垂钓者、相扑选手、登山家、摄影家、水手、职业玩家、猎人、画家、研究员、天文学家、商队、大富翁、牛仔、电影导演",
+				"effect": 100,
+				"ratio": 100
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/fair.txt 第 8 行（编号 6）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "activity-fa7",
+			"names": {
+				"zh-Hans": "极品甜点展",
+				"zh-Hant": "絕品甜點展",
+				"ja": "絶品スイーツフェア",
+				"en": "Delectable Dessert Fair"
+			},
+			"description": {
+				"zh-Hans": "由知名糕点师监修的甜点展览会。"
+			},
+			"stats": {
+				"venue": "甜品店",
+				"bonus": "女大学生、志愿者、自由撰稿人、主妇、翻译家、小提琴家、花道老师、女白领、女演员、服装业者、摄影家、漫画家、化妆品柜台导购（No.117）、偶像、滑冰选手、钢琴家、芭蕾舞者、研究员、天文学家、厨师、设计师（No.137）、草裙舞者、名流、啦啦队",
+				"penalty": "散步老人",
+				"effect": 100,
+				"ratio": 100
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/fair.txt 第 9 行（编号 7）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "activity-fa8",
+			"names": {
+				"zh-Hans": "特产美食展",
+				"zh-Hant": "佳餚名產展",
+				"ja": "うまいもの物産展",
+				"en": "Exhibition of Yumminess"
+			},
+			"description": {
+				"zh-Hans": "各地土特产汇聚一堂。"
+			},
+			"stats": {
+				"venue": "小卖铺",
+				"bonus": "背包客、课长、探险家、散步老人、女大学生、自由撰稿人、主妇、园艺家、自由职业者、女白领、商人、登山家、水手、商队",
+				"penalty": "钢琴家、芭蕾舞者、超级模特、酒店老板、名流",
+				"effect": 100,
+				"ratio": 100
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/fair.txt 第 10 行（编号 8）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "activity-fa9",
+			"names": {
+				"zh-Hans": "航空周边展销会",
+				"zh-Hant": "航空紀念品現場販售展",
+				"ja": "航空グッズ即売フェア",
+				"en": "Airport Gift Fair"
+			},
+			"description": {
+				"zh-Hans": "限时销售唯独这里才有的周边。"
+			},
+			"stats": {
+				"venue": "文创商店",
+				"bonus": "背包客、投机者、政治家、程序员、商人、职业玩家、动作明星、猎人、商队、大富翁",
+				"effect": 100,
+				"ratio": 100
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/fair.txt 第 11 行（编号 9）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "activity-fa10",
+			"names": {
+				"zh-Hans": "时尚穿搭展览会",
+				"zh-Hant": "流行穿搭展",
+				"ja": "流行コーディネートフェア",
+				"en": "Fashion Fair"
+			},
+			"description": {
+				"zh-Hans": "新锐设计师带来的时装展览会。"
+			},
+			"stats": {
+				"venue": "精品店",
+				"bonus": "女大学生、女白领、服装业者、化妆品柜台导购（No.117）、偶像、设计师（No.137）、超级模特、名流、啦啦队",
+				"penalty": "相扑选手",
+				"effect": 110,
+				"ratio": 150
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/fair.txt 第 12 行（编号 10）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "activity-fa11",
+			"names": {
+				"zh-Hans": "店员推荐书本展",
+				"zh-Hant": "店員推薦書籍展",
+				"ja": "店員おすすめ本フェア",
+				"en": "Bookworm Fair"
+			},
+			"description": {
+				"zh-Hans": "同时举办畅销书作家的签名会。"
+			},
+			"stats": {
+				"venue": "书店",
+				"bonus": "背包客、自由撰稿人、翻译家、摄影家、漫画家、画家、研究员、天文学家、电影导演",
+				"effect": 100,
+				"ratio": 100
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/fair.txt 第 13 行（编号 11）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "activity-fa12",
+			"names": {
+				"zh-Hans": "人气药剂师座谈会",
+				"zh-Hant": "當紅藥劑師座談會",
+				"ja": "人気薬剤師トークフェア",
+				"en": "Pharmaceutical Fair"
+			},
+			"description": {
+				"zh-Hans": "展示效果显著的珍贵药材。"
+			},
+			"stats": {
+				"venue": "药店",
+				"bonus": "背包客、投机者、探险家、园艺家、程序员、樵夫、水手、漫画家、化妆品柜台导购（No.117）、职业玩家、研究员、超级模特、名流",
+				"penalty": "陶艺家、相扑选手",
+				"effect": 100,
+				"ratio": 100
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/fair.txt 第 14 行（编号 12）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "activity-fa13",
+			"names": {
+				"zh-Hans": "健康咨询会",
+				"zh-Hant": "健康諮詢會",
+				"ja": "健康相談会",
+				"en": "Health Meet"
+			},
+			"description": {
+				"zh-Hans": "正确的建议有助于您的健康。"
+			},
+			"stats": {
+				"venue": "诊所",
+				"bonus": "探险家、陶艺家、散步老人、会长、主妇、园艺家、相扑选手、动作明星、猎人",
+				"penalty": "女大学生、自由职业者、酒店老板、名流",
+				"effect": 100,
+				"ratio": 100
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/fair.txt 第 15 行（编号 13）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "activity-fa14",
+			"names": {
+				"zh-Hans": "美容按摩会",
+				"zh-Hant": "舒緩美膚展",
+				"ja": "リラクゼーション美肌フェア",
+				"en": "Perfect Skin Fair"
+			},
+			"description": {
+				"zh-Hans": "极致的全身护理有助您恢复精神。"
+			},
+			"stats": {
+				"venue": "美容沙龙",
+				"bonus": "背包客、女大学生、主妇、女白领、女演员、化妆品柜台导购（No.117）、偶像、芭蕾舞者、超级模特、草裙舞者、名流、啦啦队",
+				"penalty": "探险家、散步老人",
+				"effect": 120,
+				"ratio": 200
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/fair.txt 第 16 行（编号 14）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "activity-fa15",
+			"names": {
+				"zh-Hans": "形象改造美发展",
+				"zh-Hant": "搖身一變迷人髮型展",
+				"ja": "ヘアチェンジモテ髪フェア",
+				"en": "New Hair Fair"
+			},
+			"description": {
+				"zh-Hans": "美发大师为您打造深受异性欢迎的发型。"
+			},
+			"stats": {
+				"venue": "理发店",
+				"bonus": "普通职员、投机者、政治家、女大学生、志愿者、自由撰稿人、自由职业者、女白领、服装业者、化妆品柜台导购（No.117）、啦啦队",
+				"penalty": "散步老人、喜剧演员、相扑选手、面点师、商队、大富翁",
+				"effect": 110,
+				"ratio": 150
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/fair.txt 第 17 行（编号 15）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "activity-fa16",
+			"names": {
+				"zh-Hans": "推拿展",
+				"zh-Hant": "按摩展",
+				"ja": "もみほぐしフェア",
+				"en": "Massage Fair"
+			},
+			"description": {
+				"zh-Hans": "具备人工智能的最新款按摩机让您飘飘欲仙。"
+			},
+			"stats": {
+				"venue": "按摩椅",
+				"bonus": "普通职员、背包客、课长、探险家、会长、政治家、程序员、樵夫、相扑选手、登山家、水手、漫画家、动作明星、猎人、滑冰选手、研究员、牛仔",
+				"effect": 100,
+				"ratio": 100
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/fair.txt 第 18 行（编号 16）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "activity-fa17",
+			"names": {
+				"zh-Hans": "高速网络试用会",
+				"zh-Hant": "高速網路體驗會",
+				"ja": "高速インターネット体験会",
+				"en": "High-Speed Internet Meet"
+			},
+			"description": {
+				"zh-Hans": "来体验量子通信带来的异次元速度吧。"
+			},
+			"stats": {
+				"venue": "网吧",
+				"bonus": "政治家、自由撰稿人、程序员、商人、职业玩家、天文学家、电影导演",
+				"penalty": "散步老人",
+				"effect": 100,
+				"ratio": 100
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/fair.txt 第 19 行（编号 17）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "activity-fa18",
+			"names": {
+				"zh-Hans": "最新款机型试用会",
+				"zh-Hant": "最新機型試用展",
+				"ja": "最新機種お試しフェア",
+				"en": "Mobile Phone Fair"
+			},
+			"description": {
+				"zh-Hans": "以实惠的价格租借热门最新款机型。"
+			},
+			"stats": {
+				"venue": "租赁公司",
+				"bonus": "背包客、志愿者、翻译家、女白领、程序员、商人、水手、漫画家、职业玩家、研究员、商队、大富翁",
+				"penalty": "散步老人",
+				"effect": 100,
+				"ratio": 100
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/fair.txt 第 20 行（编号 18）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "activity-fa19",
+			"names": {
+				"zh-Hans": "传统大祭",
+				"zh-Hant": "例行大祭典",
+				"ja": "例大祭",
+				"en": "Local Festival"
+			},
+			"description": {
+				"zh-Hans": "只要来参拜必能开运。"
+			},
+			"stats": {
+				"venue": "神社",
+				"bonus": "投机者、散步老人、会长、政治家、园艺家、商人、舞伎、相扑选手、女老板、电影导演",
+				"penalty": "超级模特、名流",
+				"effect": 100,
+				"ratio": 100
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/fair.txt 第 21 行（编号 19）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "activity-fa20",
+			"names": {
+				"zh-Hans": "高浓度氧气体验会",
+				"zh-Hant": "高濃度O2體驗會",
+				"ja": "高濃度O2体験会",
+				"en": "Oxygen Expo"
+			},
+			"description": {
+				"zh-Hans": "在医用高浓度氧气中由内而外放松身心。"
+			},
+			"stats": {
+				"venue": "氧气舱",
+				"bonus": "翻译家、女演员、樵夫、漫画家、动作明星、芭蕾舞者、画家、研究员、天文学家",
+				"penalty": "相扑选手",
+				"effect": 100,
+				"ratio": 100
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/fair.txt 第 22 行（编号 20）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "activity-fa21",
+			"names": {
+				"zh-Hans": "飞行表演",
+				"zh-Hant": "飛行表演",
+				"ja": "航空ショー",
+				"en": "Air Show"
+			},
+			"description": {
+				"zh-Hans": "为老练飞行员们带来的飞行表演拍手叫绝吧。"
+			},
+			"stats": {
+				"venue": "瞭望台",
+				"bonus": "普通职员、背包客、课长、探险家、散步老人、女大学生、志愿者、自由撰稿人、主妇、小提琴家、花道老师、自由职业者、女白领、商人、服装业者、摄影家、水手、漫画家、猎人、钢琴家、画家、商队、草裙舞者、牛仔、啦啦队、电影导演",
+				"effect": 120,
+				"ratio": 200
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/fair.txt 第 23 行（编号 21）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "activity-fa22",
+			"names": {
+				"zh-Hans": "航空电影节",
+				"zh-Hant": "航空電影祭",
+				"ja": "航空映画祭",
+				"en": "Airplane Film Festival"
+			},
+			"description": {
+				"zh-Hans": "将以飞机为主题的经典电影同时搬上荧幕。"
+			},
+			"stats": {
+				"venue": "迷你影院",
+				"bonus": "会长、翻译家、自由职业者、女演员、喜剧演员、漫画家、动作明星、电影导演",
+				"effect": 100,
+				"ratio": 100
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/fair.txt 第 24 行（编号 22）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "activity-fa23",
+			"names": {
+				"zh-Hans": "室内高尔夫赛",
+				"zh-Hant": "室內高爾夫錦標賽",
+				"ja": "インドアゴルフコンペ",
+				"en": "Indoor Golf Contest"
+			},
+			"description": {
+				"zh-Hans": "还原身临其境的感觉。"
+			},
+			"stats": {
+				"venue": "模拟高尔夫",
+				"bonus": "普通职员、课长、会长、政治家、女白领、喜剧演员、职业玩家、偶像、酒店老板",
+				"penalty": "舞伎",
+				"effect": 100,
+				"ratio": 100
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/fair.txt 第 25 行（编号 23）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "activity-fa24",
+			"names": {
+				"zh-Hans": "飞行游戏大赛",
+				"zh-Hant": "飛行遊戲大賽",
+				"ja": "フライトゲーム大会",
+				"en": "Aviation Game Convention"
+			},
+			"description": {
+				"zh-Hans": "冠军可能会受邀成为飞行员。"
+			},
+			"stats": {
+				"venue": "飞行模拟器",
+				"bonus": "普通职员、探险家、自由职业者、程序员、水手、职业玩家、动作明星、猎人、滑冰选手、天文学家、商队、冲浪手、牛仔",
+				"penalty": "陶艺家、散步老人、园艺家",
+				"effect": 100,
+				"ratio": 100
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/fair.txt 第 26 行（编号 24）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "activity-fa25",
+			"names": {
+				"zh-Hans": "水雾缭绕展览会",
+				"zh-Hant": "熱氣氤氳展",
+				"ja": "ゆけむりフェア",
+				"en": "The Steamy Fair"
+			},
+			"description": {
+				"zh-Hans": "由温泉调配师亲自为大家调节水温。"
+			},
+			"stats": {
+				"venue": "温泉",
+				"bonus": "课长、探险家、陶艺家、散步老人、会长、政治家、女大学生、志愿者、自由撰稿人、主妇、翻译家、小提琴家、园艺家、花道老师、自由职业者、女白领、程序员、女演员、商人、服装业者、喜剧演员、樵夫、垂钓者、相扑选手、女老板、登山家、摄影家、水手、漫画家、化妆品柜台导购（No.117）、职业玩家、偶像、面点师、动作明星、猎人、滑冰选手、钢琴家、芭蕾舞者、画家、研究员、天文学家、商队、大富翁、厨师、设计师（No.137）、超级模特、冲浪手、草裙舞者、酒店老板、名流、牛仔、啦啦队、电影导演",
+				"effect": 100,
+				"ratio": 100
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/fair.txt 第 27 行（编号 25）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "activity-fa26",
+			"names": {
+				"zh-Hans": "闪亮擦鞋展览会",
+				"zh-Hant": "亮晶晶擦鞋展",
+				"ja": "ピカピカ靴磨きフェア",
+				"en": "Shiny Shoe Fair"
+			},
+			"description": {
+				"zh-Hans": "时尚从鞋开始，让它们比平时更闪耀吧。"
+			},
+			"stats": {
+				"venue": "擦鞋铺",
+				"bonus": "普通职员、课长、散步老人、会长、政治家、喜剧演员、芭蕾舞者、画家、酒店老板、电影导演",
+				"penalty": "女大学生、女白领、女演员、舞伎、相扑选手、女老板、偶像、滑冰选手、超级模特、冲浪手、名流、啦啦队",
+				"effect": 100,
+				"ratio": 100
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/fair.txt 第 28 行（编号 26）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "activity-fa27",
+			"names": {
+				"zh-Hans": "先进洗手间体验会",
+				"zh-Hant": "最新洗手間體驗會",
+				"ja": "最新トイレ体験会",
+				"en": "Toilet Tester"
+			},
+			"description": {
+				"zh-Hans": "体验融入尖端技术的洗手间。"
+			},
+			"stats": {
+				"venue": "洗手间",
+				"bonus": "陶艺家、散步老人、商人、登山家、商队",
+				"penalty": "女白领、女演员、偶像、芭蕾舞者、超级模特、名流",
+				"effect": 100,
+				"ratio": 100
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/fair.txt 第 29 行（编号 27）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "activity-fa28",
+			"names": {
+				"zh-Hans": "最新款家电博览会",
+				"zh-Hant": "最新家電展示會",
+				"ja": "最新家電展示会",
+				"en": "Electronics Exhibition"
+			},
+			"description": {
+				"zh-Hans": "同时展出各类最新款家电的博览会。"
+			},
+			"stats": {
+				"venue": "家电商城",
+				"bonus": "普通职员、背包客、课长、探险家、散步老人、会长、政治家、女大学生、志愿者、自由撰稿人、主妇、翻译家、年轻恋人、年轻家族、姐妹团、出差职员、自由职业者、女白领、程序员、女演员、商人、服装业者、登山家、摄影家、漫画家、化妆品柜台导购（No.117）、职业玩家、偶像、美容师（No.121）、旅游代购、研究员、F1赛车手、天文学家、商队、大富翁、大学教授、设计师（No.137）、贵族家庭、超级模特、酒店老板、名流、啦啦队、电影导演",
+				"effect": 100,
+				"ratio": 100
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/fair.txt 第 30 行（编号 28）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "activity-fa29",
+			"names": {
+				"zh-Hans": "足浴节",
+				"zh-Hant": "足浴節",
+				"ja": "足湯フェスティバル",
+				"en": "Footbath Festival"
+			},
+			"description": {
+				"zh-Hans": "稍烫的热水刺激血液循环。"
+			},
+			"stats": {
+				"venue": "足浴",
+				"bonus": "背包客、课长、探险家、散步老人、会长、女大学生、志愿者、主妇、年轻恋人、年轻家族、老夫妇、姐妹团、出差职员、女白领、女演员、商人、服装业者、樵夫、垂钓者、相扑选手、登山家、水手、漫画家、跆拳道手、化妆品柜台导购（No.117）、美容师（No.121）、动作明星、旅游代购、猎人、滑冰选手、芭蕾舞者、F1赛车手、商队、贵族家庭、超级模特、冲浪手、草裙舞者、牛仔、啦啦队、财阀夫妻",
+				"effect": 100,
+				"ratio": 100
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/fair.txt 第 31 行（编号 29）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		}
+	]
+}

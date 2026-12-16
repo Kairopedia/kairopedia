@@ -1,0 +1,40 @@
+---
+import { cn } from '@kairopedia/ui'
+
+import { getCharacters, isFullFigure, PICK_CHARACTERS_SCRIPT, sampleCharacters } from '@/lib/characters'
+
+// Reserve a short path for the leftmost visible figure, even on narrow screens.
+const UNIT = 2
+const PACE = 12
+const SHOWN = ['flex', 'flex', 'hidden sm:flex', 'hidden md:flex']
+
+// Four of these walk on each visit.
+const pool = sampleCharacters((await getCharacters()).filter(isFullFigure), 'masthead', 32)
+const tallest = Math.max(...pool.map(({ sprite }) => sprite.height))
+---
+
+{pool.length >= SHOWN.length && (
+	<>
+		<div
+			class="flex shrink-0 items-end gap-1"
+			data-pool={JSON.stringify(pool)}
+			data-unit={UNIT}
+			style={`--pixel-unit:${UNIT}px;--pace:${PACE};height:${tallest * UNIT}px`}
+		>
+			{SHOWN.map((shown, nth) => (
+				<button
+					class={cn('cursor-pointer items-end', shown)}
+					data-character="body"
+					data-walk={nth === 0 ? 'pace' : 'idle'}
+					popovertarget="character-card"
+					style={nth === 0 ? `padding-right:${PACE * UNIT}px` : undefined}
+					type="button"
+					hidden
+				>
+					<span class="block"><img alt="" class="max-w-none pixel-art" /></span>
+				</button>
+			))}
+		</div>
+		<script set:html={PICK_CHARACTERS_SCRIPT} is:inline />
+	</>
+)}

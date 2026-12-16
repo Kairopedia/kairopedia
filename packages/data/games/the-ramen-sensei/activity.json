@@ -1,0 +1,58 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "the-ramen-sensei",
+	"type": "activity",
+	"label": "通关与周目继承",
+	"columns": {
+		"timing": { "label": "生效时间" },
+		"effect": { "label": "效果" }
+	},
+	"items": [
+		{
+			"id": "ingredient-progress",
+			"names": { "zh-Hans": "原料等级与制面选项" },
+			"stats": {
+				"timing": "继承存档开始新周目时",
+				"effect": "面粉、碱水和汤底食材保留等级与经验。升段奖励和解锁进度重置，极细、极粗、强卷曲和超低加水等选项要重新开放。"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/noodle/02#ba5bec7b"
+		},
+		{
+			"id": "topping-carryover",
+			"names": { "zh-Hans": "配料继承" },
+			"stats": {
+				"timing": "第 11 年 4 月 7:00 结算时",
+				"effect": "只保留已放到拉面上的配料。库存中尚未使用的配料，以及通关后才取得的配料，都无法带到新周目。"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/noodle/02#ba5bec7b"
+		},
+		{
+			"id": "soul-points-reset",
+			"names": { "zh-Hans": "面魂点数结算", "zh-Hant": "面魂點數結算", "ja": "魂ポイント" },
+			"otherNames": [
+				{
+					"name": "灵魂点数结算",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"timing": "第 11 年 4 月 7:00 结算时",
+				"effect": "新周目不保留灵魂点数，但会继承道具。想利用剩余点数，须在结算前完成兑换。"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/noodle/02#ba5bec7b"
+		},
+		{
+			"id": "clear-modes",
+			"names": { "zh-Hans": "高速模式与困难模式" },
+			"stats": {
+				"timing": "第 11 年 4 月 7:00 通关后",
+				"effect": "通关即解锁高速模式，可加快经营节奏。困难模式从下一局起可选，开启后对手能力提高。"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/noodle/02#ba5bec7b"
+		}
+	]
+}

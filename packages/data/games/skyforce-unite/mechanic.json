@@ -1,0 +1,1363 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "skyforce-unite",
+	"type": "mechanic",
+	"label": "飞行员属性、探险状态与城镇生活",
+	"columns": {
+		"effect": {
+			"label": "作用或提示"
+		},
+		"supplies": {
+			"label": "相关补给道具"
+		},
+		"reward": {
+			"label": "侦察点数奖励"
+		}
+	},
+	"items": [
+		{
+			"id": "pilot-600",
+			"names": {
+				"zh-Hans": "韧性",
+				"ja": "タフ",
+				"en": "Resilience"
+			},
+			"stats": {
+				"effect": "减轻受到的伤害。",
+				"supplies": "韧性种子"
+			},
+			"category": "飞行员属性",
+			"verified": false,
+			"source": "Android 2.0.9 日英 manual.txt 第 22 节、items.txt ID 600，中文暂译。"
+		},
+		{
+			"id": "pilot-601",
+			"names": {
+				"zh-Hans": "智力",
+				"ja": "ＩＱ",
+				"en": "IQ"
+			},
+			"stats": {
+				"effect": "影响学习技能的成功率、部分技能的效果和异常状态发生概率。",
+				"supplies": "智力种子"
+			},
+			"category": "飞行员属性",
+			"verified": false,
+			"source": "Android 2.0.9 日英 manual.txt 第 22 节、items.txt ID 601，中文暂译。"
+		},
+		{
+			"id": "pilot-602",
+			"names": {
+				"zh-Hans": "速度",
+				"ja": "早さ",
+				"en": "Quickness"
+			},
+			"stats": {
+				"effect": "影响行动先后，速度越高越早行动。居民说，速度极高时有可能一回合行动两次。",
+				"supplies": "速度种子"
+			},
+			"category": "飞行员属性",
+			"verified": false,
+			"source": "Android 2.0.9 日英 manual.txt 第 23 节、items.txt ID 602，中文暂译。 resident_talks.txt ID 36。"
+		},
+		{
+			"id": "pilot-603",
+			"names": {
+				"zh-Hans": "瞄准",
+				"ja": "狙い",
+				"en": "Aim"
+			},
+			"stats": {
+				"effect": "影响命中率。",
+				"supplies": "瞄准种子"
+			},
+			"category": "飞行员属性",
+			"verified": false,
+			"source": "Android 2.0.9 日英 manual.txt 第 23 节、items.txt ID 603，中文暂译。"
+		},
+		{
+			"id": "pilot-604",
+			"names": {
+				"zh-Hans": "反应",
+				"ja": "反応",
+				"en": "Dexterity"
+			},
+			"stats": {
+				"effect": "影响回避率。",
+				"supplies": "反应种子"
+			},
+			"category": "飞行员属性",
+			"verified": false,
+			"source": "Android 2.0.9 日英 manual.txt 第 23 节、items.txt ID 604，中文暂译。"
+		},
+		{
+			"id": "pilot-605",
+			"names": {
+				"zh-Hans": "幸运",
+				"ja": "幸運",
+				"en": "Luck"
+			},
+			"stats": {
+				"effect": "更容易打出暴击，也更容易避开对方的暴击。还会影响道具掉落率。",
+				"supplies": "幸运种子"
+			},
+			"category": "飞行员属性",
+			"verified": false,
+			"source": "Android 2.0.9 日英 manual.txt 第 24 节、items.txt ID 605，中文暂译。"
+		},
+		{
+			"id": "supply-ap",
+			"names": {
+				"zh-Hans": "装甲（AP）",
+				"ja": "AP",
+				"en": "Armor Points"
+			},
+			"stats": {
+				"effect": "受到伤害时先消耗 AP，耗尽后才会损失耐久。",
+				"supplies": "修理包、修理包Ⅱ、修理包Ⅲ、修理包Ⅳ、EX修理包、修理无人机、修理无人机Ⅱ、修理无人机Ⅲ、EX修理无人机"
+			},
+			"category": "机体状态",
+			"verified": false,
+			"source": "Android 2.0.9 日英 manual.txt 第 16 节、items.txt ID 650–658，中文暂译。"
+		},
+		{
+			"id": "supply-fp",
+			"names": {
+				"zh-Hans": "燃料（FP）",
+				"ja": "FP",
+				"en": "Fuel Points"
+			},
+			"stats": {
+				"effect": "移动和行动都会消耗 FP，不足时攻击力会下降。",
+				"supplies": "燃料罐、燃料罐Ⅱ、燃料罐Ⅲ、燃料罐Ⅳ、EX燃料罐、加油无人机、加油无人机Ⅱ、加油无人机Ⅲ、EX加油无人机"
+			},
+			"category": "机体状态",
+			"verified": false,
+			"source": "Android 2.0.9 日英 manual.txt 第 16 节、items.txt ID 660–668，中文暂译。"
+		},
+		{
+			"id": "event-27",
+			"names": {
+				"zh-Hans": "起火",
+				"ja": "炎上",
+				"en": "Burning"
+			},
+			"stats": {
+				"effect": "机体冒火。",
+				"supplies": "灭火剂"
+			},
+			"category": "探险异常",
+			"verified": false,
+			"source": "Android 2.0.9 日英 randomEvents.txt ID 27、items.txt ID 670，中文暂译。"
+		},
+		{
+			"id": "event-28",
+			"names": {
+				"zh-Hans": "短路",
+				"ja": "ｼｮｰﾄ",
+				"en": "Short Circuit"
+			},
+			"stats": {
+				"effect": "机体发生短路。",
+				"supplies": "绝缘剂"
+			},
+			"category": "探险异常",
+			"verified": false,
+			"source": "Android 2.0.9 日英 randomEvents.txt ID 28、items.txt ID 671，中文暂译。"
+		},
+		{
+			"id": "event-24",
+			"names": {
+				"zh-Hans": "燃料泄漏",
+				"ja": "燃料漏れ",
+				"en": "Fuel Leak"
+			},
+			"stats": {
+				"effect": "机体正在漏油。",
+				"supplies": "密封剂"
+			},
+			"category": "探险异常",
+			"verified": false,
+			"source": "Android 2.0.9 日英 randomEvents.txt ID 24、items.txt ID 672，中文暂译。"
+		},
+		{
+			"id": "event-25",
+			"names": {
+				"zh-Hans": "失速",
+				"ja": "失速",
+				"en": "Stall"
+			},
+			"stats": {
+				"effect": "发动机输出下降。",
+				"supplies": "浓缩氧气剂"
+			},
+			"category": "探险异常",
+			"verified": false,
+			"source": "Android 2.0.9 日英 randomEvents.txt ID 25、items.txt ID 673，中文暂译。"
+		},
+		{
+			"id": "event-29",
+			"names": {
+				"zh-Hans": "失明",
+				"ja": "盲目",
+				"en": "Blind"
+			},
+			"stats": {
+				"effect": "视线受阻，无法看清。",
+				"supplies": "眼药水"
+			},
+			"category": "探险异常",
+			"verified": false,
+			"source": "Android 2.0.9 日英 randomEvents.txt ID 29、items.txt ID 674，中文暂译。"
+		},
+		{
+			"id": "recon",
+			"names": {
+				"zh-Hans": "侦察度",
+				"ja": "偵察度",
+				"en": "Recon Lvl"
+			},
+			"stats": {
+				"effect": "战斗中拍摄怪物，提升侦察度。侦察度会影响伤害和掉落率，累计点数还能领取奖励。",
+				"supplies": "侦察相机、高速相机",
+				"reward": "里程点、蓝色强化蛋、银色强化蛋、金色强化蛋"
+			},
+			"category": "怪物摄影",
+			"verified": false,
+			"source": "Android 2.0.9 日英 manual.txt 第 35 节、text.txt 第 802–817 行、photoBonus.txt ID 0–26、items.txt ID 680–681，中文暂译。"
+		},
+		{
+			"id": "town-board",
+			"names": {
+				"zh-Hans": "居民委托公告板",
+				"ja": "掲示板",
+				"en": "Bulletin Board"
+			},
+			"stats": {
+				"effect": "世界猎人协会把居民委托贴在公告板上，内容随现实时间更新。接委托和凑齐物品后交货都要选公告板。即使是同一张地图，敌人等级也会随委托内容变化。"
+			},
+			"category": "协会事务",
+			"verified": false,
+			"source": "Android 2.0.9 日英 manual.txt 第 33 节、resident_talks.txt ID 38、talk.txt 第 132–133、199–201 条，中文暂译。 resident_talks.txt ID 30。"
+		},
+		{
+			"id": "town-master-license",
+			"names": {
+				"zh-Hans": "收徒许可",
+				"ja": "親方免許",
+				"en": "Master License"
+			},
+			"stats": {
+				"effect": "协会批准后，向协会工作人员缴费领证，之后也找他管理学徒。按协会规定，身边只能留 1 名学徒，其余由总部代管。"
+			},
+			"category": "协会事务",
+			"verified": false,
+			"source": "Android 2.0.9 日英 talk.txt 第 214–218、228 条，中文暂译。"
+		},
+		{
+			"id": "town-apprentice-pay",
+			"names": {
+				"zh-Hans": "学徒报酬",
+				"ja": "弟子の評価",
+				"en": "Apprentice Evaluations"
+			},
+			"stats": {
+				"effect": "离线时，学徒也可能受雇协助其他玩家。启动游戏时领取报酬，学徒获得好评时报酬更高。"
+			},
+			"category": "协会事务",
+			"verified": false,
+			"source": "Android 2.0.9 日英 manual.txt 第 30–31 节、resident_talks.txt ID 14，中文暂译。"
+		},
+		{
+			"id": "town-cafe",
+			"names": {
+				"zh-Hans": "咖啡店",
+				"ja": "カフェ",
+				"en": "Cafe"
+			},
+			"stats": {
+				"effect": "常客推荐这里的冰咖啡。想出发探险，点店后的机场跑道；想在店里打工赚钱，从「飞行员 → 训练」选择打工。"
+			},
+			"category": "城镇生活",
+			"verified": false,
+			"source": "Android 2.0.9 日英 resident_talks.txt ID 25、44、talk.txt 第 155–156 条、trainings.txt 第 31 行，中文暂译。"
+		},
+		{
+			"id": "town-stamina",
+			"names": {
+				"zh-Hans": "体力恢复",
+				"ja": "スタミナ",
+				"en": "Stamina"
+			},
+			"stats": {
+				"effect": "体力随时间恢复，退出游戏后也会继续恢复。也可通过神秘来电用蓝天奖牌恢复。"
+			},
+			"category": "城镇生活",
+			"verified": false,
+			"source": "Android 2.0.9 日英 talk.txt 第 131 条，中文暂译。 talk.txt 第 318 条。"
+		},
+		{
+			"id": "town-aura",
+			"names": {
+				"zh-Hans": "气场槽",
+				"ja": "オーラゲージ",
+				"en": "Aura Gauge"
+			},
+			"stats": {
+				"effect": "在探险地图上走得越远，气场槽积累得越多。槽满出现气场时训练，飞行员成长更快。气场槽满时使用技能，也有望获得更好的效果。",
+				"supplies": "蝮蛇饮料"
+			},
+			"category": "居民提示",
+			"verified": false,
+			"source": "Android 2.0.9 日英 resident_talks.txt ID 8、9、talk.txt 第 233 条，简中暂译。 items.txt ID 257。"
+		},
+		{
+			"id": "town-bay",
+			"names": {
+				"zh-Hans": "远处的港湾",
+				"ja": "奥に見える港",
+				"en": "Bay in the Background"
+			},
+			"stats": {
+				"effect": "居民说，背景里的港湾也是《豪华大游轮物语》的舞台，偶尔还能看见海盗船。"
+			},
+			"category": "居民见闻",
+			"verified": false,
+			"source": "Android 2.0.9 日英 resident_talks.txt ID 19（クルーズ大紀行／World Cruise Story），中文暂译。"
+		},
+		{
+			"id": "town-souvenir",
+			"names": {
+				"zh-Hans": "温泉伴手礼",
+				"ja": "お土産",
+				"en": "Souvenir"
+			},
+			"stats": {
+				"effect": "有居民会送来慰劳品，也有居民从温泉旅行回来，特意带了伴手礼。两段对话都没说送的是什么。"
+			},
+			"category": "居民见闻",
+			"verified": false,
+			"source": "Android 2.0.9 日英 resident_talks.txt ID 100、101，中文暂译。"
+		},
+		{
+			"id": "town-recruit",
+			"names": {
+				"zh-Hans": "佣兵招募",
+				"ja": "傭兵募集",
+				"en": "Recruit Mercs"
+			},
+			"category": "队员招募",
+			"stats": {
+				"effect": "向咖啡店主填写条件、支付广告费，等招募倒计时结束再挑选应征者。也可能无人报名。"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 text.txt 第 558 行、第 557–563 行，talk.txt 第 93–94、120–122 条；简中暂译。"
+		},
+		{
+			"id": "town-contract",
+			"names": {
+				"zh-Hans": "佣兵合约",
+				"ja": "傭兵の契約",
+				"en": "Mercenary Contract"
+			},
+			"category": "队员招募",
+			"stats": {
+				"effect": "雇用要付签约金。名额已满时，先解雇一人再签新人。佣兵不能转职、训练或更改技能；可出动次数用尽后，选择付费续约或结束合约。"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 text.txt 第 965 行、第 754–755、963–970、1064–1066 行，talk.txt 第 123、126 条，manual.txt 第 29 节；简中暂译。"
+		},
+		{
+			"id": "town-manage",
+			"names": {
+				"zh-Hans": "学徒管理",
+				"ja": "弟子の管理",
+				"en": "Apprentice Management"
+			},
+			"category": "队员招募",
+			"stats": {
+				"effect": "可登记新学徒，也可从总部召回其他学徒替换随行人选。交替和删除登记是两个操作。学徒能训练、转职和学习技能。"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 text.txt 第 662 行、第 284–286、892–894、1071–1078 行，talk.txt 第 227–228 条，manual.txt 第 30 节；简中暂译。"
+		},
+		{
+			"id": "town-market",
+			"names": {
+				"zh-Hans": "村庄信息",
+				"ja": "村情報",
+				"en": "Village Info"
+			},
+			"category": "村庄经营",
+			"stats": {
+				"effect": "在村庄信息里可将该村设为目的地。村庄发展看附近怪物的清理情况，和剩余云量无关。发展后能买到更贵重的商品，售罄时可下次再来。"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 text.txt 第 782 行、第 783 行，resident_talks.txt ID 29，manual.txt 第 32 节，talk.txt 第 175 条；简中暂译。"
+		},
+		{
+			"id": "town-lunch",
+			"names": {
+				"zh-Hans": "咖啡店便当",
+				"ja": "お弁当",
+				"en": "Lunch"
+			},
+			"category": "城镇生活",
+			"stats": {
+				"effect": "购置便当盒后开始出售便当。交出食谱可增加菜单品种；用便当券可免单。还在烹调时，店主会提示剩余等待时间。"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 text.txt 第 66 行、第 760–761、1160、1336–1337 行，quests.txt ID 302，talk.txt 第 204–206 条，resident_talks.txt ID 15；简中暂译。"
+		},
+		{
+			"id": "town-login",
+			"names": {
+				"zh-Hans": "连续登录奖励",
+				"ja": "起動ﾎﾞｰﾅｽ",
+				"en": "Login Bonus"
+			},
+			"category": "城镇奖励",
+			"stats": {
+				"effect": "连续启动游戏两天会收到达成提示。此后继续每天登录，有机会获得奖牌。"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 text.txt 第 1204 行、talk.txt 第 244 条；简中暂译。"
+		},
+		{
+			"id": "town-friends",
+			"names": {
+				"zh-Hans": "好友",
+				"ja": "フレンド",
+				"en": "Friends"
+			},
+			"category": "队员招募",
+			"stats": {
+				"effect": "输入好友 ID 登记好友。开放佣兵雇用后，除了游戏提供的人选，还能雇用好友的角色。可用左右箭头切换查看好友队伍和进度。"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 manual.txt 第 28、42 节，talk.txt 第 341 条，resident_talks.txt ID 16；简中暂译。"
+		},
+		{
+			"id": "town-tasks",
+			"names": {
+				"zh-Hans": "今日课题",
+				"ja": "本日の課題",
+				"en": "Today's Assignment"
+			},
+			"category": "城镇奖励",
+			"stats": {
+				"effect": "奖牌爷爷的课题包括出战、合成、前往新大陆、开启地图宝箱、训练飞行员、完成委托、用侦察相机拍照。当天按提示完成指定次数，最后一天按完成的课题数结算。"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 text.txt 第 923、1267 行，trials.txt ID 0–6，talk.txt 第 406–416 条；简中暂译。"
+		},
+		{
+			"id": "event-0",
+			"names": {
+				"zh-Hans": "落雷",
+				"ja": "落雷",
+				"en": "Lightning Strike"
+			},
+			"category": "探险险情",
+			"stats": {
+				"effect": "提示进入雷暴区。英文提示用 thunderstorm，事件名则是 Lightning Strike。"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 randomEvents.txt ID 0；简中暂译。"
+		},
+		{
+			"id": "event-1",
+			"names": {
+				"zh-Hans": "龙卷风",
+				"ja": "竜巻",
+				"en": "Tornado"
+			},
+			"category": "探险险情",
+			"stats": {
+				"effect": "提示被卷入龙卷风，英文关键词是 tornado。"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 randomEvents.txt ID 1；简中暂译。"
+		},
+		{
+			"id": "event-2",
+			"names": {
+				"zh-Hans": "鸟群撞击",
+				"ja": "ﾊﾞｰﾄﾞｽﾄﾗｲｸ",
+				"en": "Bird Strike"
+			},
+			"category": "探险险情",
+			"stats": {
+				"effect": "提示迎面遇到大群飞鸟。英文提示中的 flock of birds 指这起事件。"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 randomEvents.txt ID 2；简中暂译。"
+		},
+		{
+			"id": "event-3",
+			"names": {
+				"zh-Hans": "火山落石",
+				"ja": "火山弾",
+				"en": "Volcano Bomb"
+			},
+			"category": "探险险情",
+			"stats": {
+				"effect": "日文提示火山喷出的岩块纷纷落下，英文提示火山正在喷发。"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 randomEvents.txt ID 3；简中暂译。"
+		},
+		{
+			"id": "event-4",
+			"names": {
+				"zh-Hans": "沙尘暴",
+				"ja": "砂嵐",
+				"en": "Sandstorm"
+			},
+			"category": "探险险情",
+			"stats": {
+				"effect": "提示被卷入沙尘暴，英文关键词是 sandstorm。"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 randomEvents.txt ID 4；简中暂译。"
+		},
+		{
+			"id": "event-5",
+			"names": {
+				"zh-Hans": "暴雨",
+				"ja": "豪雨",
+				"en": "Rainstorm"
+			},
+			"category": "探险险情",
+			"stats": {
+				"effect": "提示遭遇倾盆大雨。英文提示用 rainstorm，与雷暴区的 thunderstorm 不同。"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 randomEvents.txt ID 5；简中暂译。"
+		},
+		{
+			"id": "event-10",
+			"names": {
+				"zh-Hans": "隐身增强",
+				"ja": "ｽﾃﾙｽｱｯﾌﾟ",
+				"en": "Stealth Up"
+			},
+			"category": "探险增益",
+			"stats": {
+				"effect": "提升隐身能力。"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 randomEvents.txt ID 10；简中暂译。"
+		},
+		{
+			"id": "event-11",
+			"names": {
+				"zh-Hans": "恢复装甲",
+				"ja": "AP回復",
+				"en": "Recover AP"
+			},
+			"category": "探险增益",
+			"stats": {
+				"effect": "恢复 AP，不是补充燃料。"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 randomEvents.txt ID 11；简中暂译。"
+		},
+		{
+			"id": "event-12",
+			"names": {
+				"zh-Hans": "补充燃料",
+				"ja": "FP補給",
+				"en": "Recover FP"
+			},
+			"category": "探险增益",
+			"stats": {
+				"effect": "补充 FP，燃料不足时也可找蓝格。"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 randomEvents.txt ID 12，manual.txt 第 6 节；简中暂译。"
+		},
+		{
+			"id": "event-20",
+			"names": {
+				"zh-Hans": "攻击增强",
+				"ja": "攻撃ｱｯﾌﾟ",
+				"en": "Attack Up"
+			},
+			"category": "探险增益",
+			"stats": {
+				"effect": "提示中点名的对象攻击力上升。"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 randomEvents.txt ID 20，talk.txt 第 265 条；简中暂译。"
+		},
+		{
+			"id": "event-21",
+			"names": {
+				"zh-Hans": "速度增强",
+				"ja": "速度ｱｯﾌﾟ",
+				"en": "Speed Up"
+			},
+			"category": "探险增益",
+			"stats": {
+				"effect": "提示中点名的对象速度上升。速度影响行动先后。"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 randomEvents.txt ID 21，manual.txt 第 17 节，talk.txt 第 265 条；简中暂译。"
+		},
+		{
+			"id": "event-22",
+			"names": {
+				"zh-Hans": "命中增强",
+				"ja": "命中ｱｯﾌﾟ",
+				"en": "Aim Up"
+			},
+			"category": "探险增益",
+			"stats": {
+				"effect": "提示中点名的对象命中率上升。"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 randomEvents.txt ID 22，talk.txt 第 265 条；简中暂译。"
+		},
+		{
+			"id": "event-23",
+			"names": {
+				"zh-Hans": "回避增强",
+				"ja": "回避ｱｯﾌﾟ",
+				"en": "Dodge Up"
+			},
+			"category": "探险增益",
+			"stats": {
+				"effect": "提示中点名的对象更容易避开攻击。"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 randomEvents.txt ID 23，talk.txt 第 265 条；简中暂译。"
+		},
+		{
+			"id": "event-26",
+			"names": {
+				"zh-Hans": "敌人来袭",
+				"ja": "ｴﾝｶｳﾝﾄ",
+				"en": "Encounter"
+			},
+			"category": "探险遭遇",
+			"stats": {
+				"effect": "出现敌袭提示。移动和使用技能都会推进回合，回合推进时可能遇袭。"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 randomEvents.txt ID 26，manual.txt 第 7 节；简中暂译。"
+		},
+		{
+			"id": "map-move",
+			"names": {
+				"zh-Hans": "移动与拨云",
+				"ja": "探検しよう 1",
+				"en": "Expeditions 1"
+			},
+			"category": "探险路线",
+			"stats": {
+				"effect": "按卡面数字前进相应格数。要揭开云层，落点得选在云下的格子上，里面可能藏着宝箱。"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 manual.txt 第 5 节，talk.txt 第 71 条；简中暂译。"
+		},
+		{
+			"id": "map-colors",
+			"names": {
+				"zh-Hans": "四色落点",
+				"ja": "探検しよう 2",
+				"en": "Expeditions 2"
+			},
+			"category": "探险路线",
+			"stats": {
+				"effect": "看停下来的格子：白格无事，红格受伤，蓝格补充燃料，黄格可能强化也可能弱化。"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 randomEvents.txt ID 50，manual.txt 第 6 节；简中暂译。"
+		},
+		{
+			"id": "map-limit",
+			"names": {
+				"zh-Hans": "回合与时限",
+				"ja": "探検しよう 3",
+				"en": "Expeditions 3"
+			},
+			"category": "探险路线",
+			"stats": {
+				"effect": "移动和使用技能都会推进回合。每张地图有自己的时限，超时会被迫撤退。"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 manual.txt 第 7 节；简中暂译。"
+		},
+		{
+			"id": "map-goal",
+			"names": {
+				"zh-Hans": "通关条件",
+				"ja": "探検しよう 4",
+				"en": "Expeditions 4"
+			},
+			"category": "探险路线",
+			"stats": {
+				"effect": "接触地图深处的首领会进入战斗。击败首领才算过关，可获得经验和道具。"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 manual.txt 第 8 节；简中暂译。"
+		},
+		{
+			"id": "map-gauge",
+			"names": {
+				"zh-Hans": "事件计量条",
+				"ja": "メーター",
+				"en": "Gauge"
+			},
+			"category": "探险路线",
+			"stats": {
+				"effect": "遇到计量条时看清提示再按停。好事件可借此决定受益的飞机数量，坏事件则有机会避开。"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 talk.txt 第 72–73 条；简中暂译。"
+		},
+		{
+			"id": "map-status",
+			"names": {
+				"zh-Hans": "状态图标",
+				"ja": "状態",
+				"en": "Status"
+			},
+			"category": "探险路线",
+			"stats": {
+				"effect": "增益和异常都会显示为画面上方属性旁的小图标。选「状态」可查看具体效果。"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 talk.txt 第 265–266 条；简中暂译。"
+		},
+		{
+			"id": "map-radar",
+			"names": {
+				"zh-Hans": "地图雷达",
+				"ja": "レーダー",
+				"en": "Radar"
+			},
+			"category": "探险路线",
+			"stats": {
+				"effect": "雷达出现在画面右上角，能显示附近的宝箱和敌人。找宝箱时可以先看这里，再决定落点。"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 talk.txt 第 235 条；简中暂译。"
+		},
+		{
+			"id": "map-chest",
+			"names": {
+				"zh-Hans": "上锁的宝箱",
+				"ja": "鍵付き宝箱",
+				"en": "Locked Chests"
+			},
+			"category": "探险路线",
+			"stats": {
+				"effect": "遇到带锁宝箱可以尝试开锁。游骑兵的「开锁」技能能让开箱更容易。"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 skills.txt ID 128、jobs.txt 第 3 行第 9 列、talk.txt 第 129 条；简中暂译。"
+		},
+		{
+			"id": "map-contact",
+			"names": {
+				"zh-Hans": "新大陆同格交流",
+				"ja": "新大陸で協力プレイ",
+				"en": "Co-op Play in the New World"
+			},
+			"category": "探险路线",
+			"stats": {
+				"effect": "在新大陆收到附近有其他探险家的提示时，可试着移到同一格交谈。对话里有分享情报、转赠放不下的物品等情形。"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 events.txt ID 521、522，manual.txt 第 36 节，talk.txt 第 298–299、347 条；简中暂译。"
+		},
+		{
+			"id": "card-trouble",
+			"names": {
+				"zh-Hans": "麻烦卡",
+				"ja": "トラブルカード",
+				"en": "Trouble Cards"
+			},
+			"category": "探险手牌",
+			"stats": {
+				"effect": "战斗中使用会发生坏事，数字越大越糟。优先在地图移动时消耗，记得先看落点。"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 manual.txt 第 6、11 节，talk.txt 第 71、79 条；简中暂译。"
+		},
+		{
+			"id": "card-recovery",
+			"names": {
+				"zh-Hans": "恢复卡",
+				"ja": "回復カード",
+				"en": "Recovery Cards"
+			},
+			"category": "探险手牌",
+			"stats": {
+				"effect": "用于恢复 AP。卡面数字越大，恢复量越多。"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 manual.txt 第 11 节，talk.txt 第 78 条；简中暂译。"
+		},
+		{
+			"id": "card-skill",
+			"names": {
+				"zh-Hans": "技能卡",
+				"ja": "スキルカード",
+				"en": "Skill Cards"
+			},
+			"category": "探险手牌",
+			"stats": {
+				"effect": "发动飞行员学过的技能。若是攻击技能，卡面数字越高越容易命中。"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 manual.txt 第 10 节，talk.txt 第 77 条；简中暂译。"
+		},
+		{
+			"id": "card-combo",
+			"names": {
+				"zh-Hans": "卡牌连击",
+				"ja": "カードのコンボ",
+				"en": "Card Combos"
+			},
+			"category": "探险手牌",
+			"stats": {
+				"effect": "与上一张牌比：同色积攒气场，同数字强化攻击。想攒气场时不用等到颜色和数字都相同。"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 manual.txt 第 13 节，talk.txt 第 270 条；简中暂译。"
+		},
+		{
+			"id": "team-retreat",
+			"names": {
+				"zh-Hans": "正式队员离队",
+				"ja": "正規ﾒﾝﾊﾞｰ",
+				"en": "Full Members"
+			},
+			"category": "队伍管理",
+			"stats": {
+				"effect": "若这次撤退会让队内不再有正式队员，就无法继续战斗。决定让谁离场前先确认队伍构成。"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 talk.txt 第 66 条；简中暂译。"
+		},
+		{
+			"id": "team-switch",
+			"names": {
+				"zh-Hans": "切换飞行员与座机",
+				"ja": "パイロット",
+				"en": "Pilot"
+			},
+			"category": "队伍管理",
+			"stats": {
+				"effect": "点飞行员头像可以换人。想改乘刚拿到的飞机，则点飞机本身。"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 talk.txt 第 269、328 条；简中暂译。"
+		},
+		{
+			"id": "team-tools",
+			"names": {
+				"zh-Hans": "携带探险道具",
+				"ja": "道具",
+				"en": "Tools"
+			},
+			"category": "队伍管理",
+			"stats": {
+				"effect": "出发前点「道具」栏里的方格，再选要带去探险的道具。"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 talk.txt 第 307 条；简中暂译。"
+		},
+		{
+			"id": "team-practice",
+			"names": {
+				"zh-Hans": "技能学习失败",
+				"ja": "スキルの習得",
+				"en": "Learn Skills"
+			},
+			"category": "队伍管理",
+			"stats": {
+				"effect": "学习技能要花里程点，智力越高越容易学会。失败时也可能出现练习收获，留意提示中增加的能力和数值。"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 talk.txt 第 302、313 条；简中暂译。"
+		},
+		{
+			"id": "team-rank",
+			"names": {
+				"zh-Hans": "队伍评级",
+				"ja": "チームのランク",
+				"en": "Team Rank"
+			},
+			"category": "队伍管理",
+			"stats": {
+				"effect": "探险和完成委托可提升知名度，进而提高队伍评级。升级后会有新地点和委托，还可能增加体力或触发事件。"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 manual.txt 第 3 节，talk.txt 第 234 条；简中暂译。"
+		},
+		{
+			"id": "rating-1",
+			"names": {
+				"zh-Hans": "无名队",
+				"ja": "無名チーム",
+				"en": "Unnamed Team"
+			},
+			"category": "队伍称号",
+			"stats": {
+				"effect": "称号表首项。下一项：新手队。"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 team_ratings.txt 第 1 行（仅按表序，非 Rank 数字）；简中暂译。"
+		},
+		{
+			"id": "rating-2",
+			"names": {
+				"zh-Hans": "新手队",
+				"ja": "駆け出しチーム",
+				"en": "Starting Team"
+			},
+			"category": "队伍称号",
+			"stats": {
+				"effect": "上一项：无名队。下一项：老练队。"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 team_ratings.txt 第 2 行（仅按表序，非 Rank 数字）；简中暂译。"
+		},
+		{
+			"id": "rating-3",
+			"names": {
+				"zh-Hans": "老练队",
+				"ja": "ベテランチーム",
+				"en": "Veteran Team"
+			},
+			"category": "队伍称号",
+			"stats": {
+				"effect": "上一项：新手队。下一项：王牌队。"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 team_ratings.txt 第 3 行（仅按表序，非 Rank 数字）；简中暂译。"
+		},
+		{
+			"id": "rating-4",
+			"names": {
+				"zh-Hans": "王牌队",
+				"ja": "エースチーム",
+				"en": "Ace Team"
+			},
+			"category": "队伍称号",
+			"stats": {
+				"effect": "上一项：老练队。下一项：顶尖队。"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 team_ratings.txt 第 4 行（仅按表序，非 Rank 数字）；简中暂译。"
+		},
+		{
+			"id": "rating-5",
+			"names": {
+				"zh-Hans": "顶尖队",
+				"ja": "トップチーム",
+				"en": "Top Team"
+			},
+			"category": "队伍称号",
+			"stats": {
+				"effect": "上一项：王牌队。下一项：传奇队。"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 team_ratings.txt 第 5 行（仅按表序，非 Rank 数字）；简中暂译。"
+		},
+		{
+			"id": "rating-6",
+			"names": {
+				"zh-Hans": "传奇队",
+				"ja": "伝説のチーム",
+				"en": "Legendary Team"
+			},
+			"category": "队伍称号",
+			"stats": {
+				"effect": "上一项：顶尖队。称号表末项。"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 team_ratings.txt 第 6 行（仅按表序，非 Rank 数字）；简中暂译。"
+		},
+		{
+			"id": "town-coach",
+			"names": {
+				"zh-Hans": "旅行教官佩钦",
+				"ja": "ペッチン太",
+				"en": "Pechin"
+			},
+			"category": "城镇来客",
+			"stats": {
+				"effect": "准备好后再找教官谈话，选择要提升的能力。他收的是里程点，能力越高，需要的点数越多。"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 talk.txt 第 142–145 条；简中暂译。"
+		},
+		{
+			"id": "town-painter",
+			"names": {
+				"zh-Hans": "画家皮埃尔猪",
+				"ja": "ピエール・ブタ",
+				"en": "Pierre Pig"
+			},
+			"category": "城镇来客",
+			"stats": {
+				"effect": "先听画家介绍带来的颜料，再选飞机和配色。画家有时会说无法上色，也可能提醒这架飞机已有相同涂装。"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 talk.txt 第 158–159、162–164、167 条；简中暂译。"
+		},
+		{
+			"id": "town-pumpkin",
+			"names": {
+				"zh-Hans": "南瓜行商",
+				"ja": "行商ﾊﾟﾝﾌﾟｷﾝ",
+				"en": "Pumpkin Products Salesman"
+			},
+			"category": "城镇来客",
+			"stats": {
+				"effect": "行商带来别处难找的商品。若他说已全部卖完，可等他重新进货后再来看。"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 talk.txt 第 41、45 条；简中暂译。"
+		},
+		{
+			"id": "town-bard",
+			"names": {
+				"zh-Hans": "旅行吟游诗人",
+				"ja": "さすらいの吟遊詩人",
+				"en": "Traveling Bard"
+			},
+			"category": "城镇来客",
+			"stats": {
+				"effect": "诗人会谈起队伍升级、获勋和探险经历。唱完后报出的是歌声打动的人数。"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 talk.txt 第 236、239–243 条；简中暂译。"
+		},
+		{
+			"id": "town-draw",
+			"names": {
+				"zh-Hans": "免费抽签券",
+				"ja": "くじ引き券",
+				"en": "Lucky Draw Tickets"
+			},
+			"category": "城镇来客",
+			"stats": {
+				"effect": "拿到抽签券后，再找发券的人谈话使用，可以免费抽一次奖。"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 talk.txt 第 400–401 条；简中暂译。"
+		},
+		{
+			"id": "town-storage",
+			"names": {
+				"zh-Hans": "飞机寄存处",
+				"ja": "預かり所",
+				"en": "Plane Yard"
+			},
+			"category": "城镇事务",
+			"stats": {
+				"effect": "闲置飞机可以寄存。取回时选中想要的飞机，工作人员会送回。若提示超出合约数量，先减少本次选择的飞机数。"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 talk.txt 第 391、394–398 条；简中暂译。"
+		},
+		{
+			"id": "town-overflow",
+			"names": {
+				"zh-Hans": "仓库超量",
+				"ja": "倉庫",
+				"en": "Warehouse"
+			},
+			"category": "城镇事务",
+			"stats": {
+				"effect": "收到仓库装不下的提醒后，尽快卖掉不需要的物品腾出空间。放着不管，装不下的部分会被丢弃。"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 talk.txt 第 157 条；简中暂译。"
+		},
+		{
+			"id": "town-current",
+			"names": {
+				"zh-Hans": "在手委托",
+				"ja": "受注した依頼",
+				"en": "Current Mission"
+			},
+			"category": "城镇事务",
+			"stats": {
+				"effect": "选中已接的委托即可复查条件。若提示已达接单上限，就暂时不能再接新委托。"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 talk.txt 第 57、133 条；简中暂译。"
+		},
+		{
+			"id": "town-ceremony",
+			"names": {
+				"zh-Hans": "授勋与副奖",
+				"ja": "授賞式",
+				"en": "Awards Ceremony"
+			},
+			"category": "城镇事务",
+			"stats": {
+				"effect": "选择「信息 → 队伍信息」，翻到第 3 页查看获勋条件。协会通知后去参加授勋仪式，副奖稍后送达。"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 talk.txt 第 230–232 条；简中暂译。"
+		},
+		{
+			"id": "town-arena",
+			"names": {
+				"zh-Hans": "竞技场参赛许可",
+				"ja": "闘技場",
+				"en": "Arena"
+			},
+			"category": "城镇事务",
+			"stats": {
+				"effect": "收到会长发放参赛许可的通知后，从菜单「探险」进入。首次参加先查看规则，再选择对手。若收到别人发来的挑战，点提示确认。"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 talk.txt 第 418–419、423–425 条；简中暂译。"
+		},
+		{
+			"id": "town-dealer",
+			"names": {
+				"zh-Hans": "飞机经销商",
+				"ja": "ディーラー",
+				"en": "Airplane Dealer"
+			},
+			"category": "城镇事务",
+			"stats": {
+				"effect": "开局在咖啡店找经销商，从目录订购飞机。拿到新设计图后，经销商会把新机型加入目录。收到飞机后，从「探险」出城试飞。"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 talk.txt 第 1、10、14、16–17、68、247 条；简中暂译。"
+		},
+		{
+			"id": "town-journal",
+			"names": {
+				"zh-Hans": "天空日报采访",
+				"ja": "ｽｶｲｼﾞｬｰﾅﾙ",
+				"en": "Sky Journal"
+			},
+			"category": "城镇事务",
+			"stats": {
+				"effect": "首战获胜后，记者会询问队名，记下名字后付给你采访费。读过报道的世界猎人协会代表会介绍居民委托公告板。"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 talk.txt 第 2–5、199 条；简中暂译。"
+		},
+		{
+			"id": "town-assistant",
+			"names": {
+				"zh-Hans": "空野美奈子",
+				"ja": "空野みなこ",
+				"en": "Skylar"
+			},
+			"category": "城镇事务",
+			"stats": {
+				"effect": "这位曾在温泉旅馆工作的探险家受咖啡店主所托，陪你出发。完成委托并领到报酬后，她打算退休做秘书，主动问你是否愿意雇她。"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 talk.txt 第 70、81–83 条；简中暂译。"
+		},
+		{
+			"id": "town-tools",
+			"names": {
+				"zh-Hans": "流动道具店",
+				"ja": "出張道具屋",
+				"en": "Tool Seller"
+			},
+			"category": "城镇事务",
+			"stats": {
+				"effect": "流动商人既卖道具也收购道具。选择想卖的物品后，商人会报出收购价。"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 talk.txt 第 34–40 条；简中暂译。"
+		},
+		{
+			"id": "town-hangar",
+			"names": {
+				"zh-Hans": "机库满员",
+				"ja": "格納庫",
+				"en": "Hangar"
+			},
+			"category": "城镇事务",
+			"stats": {
+				"effect": "飞机多到机库装不下时，按提示从「指令」出售飞机。卖飞机时先选机型，再看经销商的报价。"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 talk.txt 第 108–109、187、323、335 条；简中暂译。"
+		},
+		{
+			"id": "town-retrieve",
+			"names": {
+				"zh-Hans": "找回遗留飞机",
+				"ja": "機体を回収する",
+				"en": "Retrieve Plane"
+			},
+			"category": "城镇事务",
+			"stats": {
+				"effect": "飞机坠落后留在原地，可从「飞机 → 回收机体」找回。出现即将消失的警告时仍来得及回收；若提示奖牌不足，可从「指令」获取奖牌。"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 talk.txt 第 105、245、321–322 条；简中暂译。"
+		},
+		{
+			"id": "town-rental",
+			"names": {
+				"zh-Hans": "租赁基地入住",
+				"ja": "レンタル基地",
+				"en": "Rental Base"
+			},
+			"category": "城镇事务",
+			"stats": {
+				"effect": "初次入住时，接待员会介绍免费提供一间房的活动。打开「租赁基地」可以查看存放飞机和道具的地方。"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 talk.txt 第 212、327 条；简中暂译。"
+		},
+		{
+			"id": "town-builder",
+			"names": {
+				"zh-Hans": "流浪木匠森野熊",
+				"ja": "森野ｸﾏｯｸｽ",
+				"en": "Grizzly Bearington"
+			},
+			"category": "城镇事务",
+			"stats": {
+				"effect": "改造基地找流浪木匠。拿到扩建许可证后，选最下面的房间扩建。若工房或研究所还在施工，等竣工通知。"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 talk.txt 第 208–211、324–326 条；简中暂译。"
+		},
+		{
+			"id": "town-guidebook",
+			"names": {
+				"zh-Hans": "协会图鉴征稿",
+				"ja": "図鑑",
+				"en": "Guidebook"
+			},
+			"category": "怪物摄影",
+			"stats": {
+				"effect": "协会为研究城外生物征集照片。同行助手会代为转交，协会按侦察总点数通知达标。想回看照片，从「信息 → 相册」进入。"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 talk.txt 第 303–305、310 条；简中暂译。"
+		},
+		{
+			"id": "town-finale",
+			"names": {
+				"zh-Hans": "主线结束后",
+				"ja": "ゲームの一区切り",
+				"en": "End of the Main Story"
+			},
+			"category": "城镇事务",
+			"stats": {
+				"effect": "收到主线告一段落的提示后仍可继续游玩。助手预计此后不会再有太多大事件。"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 talk.txt 第 274 条；简中暂译。"
+		},
+		{
+			"id": "team-change-job",
+			"names": {
+				"zh-Hans": "转职入口",
+				"ja": "転職する",
+				"en": "Change Jobs"
+			},
+			"category": "队伍管理",
+			"stats": {
+				"effect": "收到达到转职等级的提示后，从「指令 → 转职」进入。转职可以学习新技能或提升能力。"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 talk.txt 第 260 条；简中暂译。"
+		},
+		{
+			"id": "team-study",
+			"names": {
+				"zh-Hans": "训练与学习入口",
+				"ja": "訓練",
+				"en": "Training"
+			},
+			"category": "队伍管理",
+			"stats": {
+				"effect": "想提升飞行员能力，从「飞行员 → 训练」进入。想花里程点学技能，打开角色信息，向下滚动找学习选项。"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 talk.txt 第 84–85、91 条；简中暂译。"
+		},
+		{
+			"id": "team-use-item",
+			"names": {
+				"zh-Hans": "使用道具",
+				"ja": "アイテム使用",
+				"en": "Use Item"
+			},
+			"category": "队伍管理",
+			"stats": {
+				"effect": "拿到道具时，若提示从行动菜单使用，打开「行动 → 使用道具」。"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 talk.txt 第 290 条；简中暂译。"
+		},
+		{
+			"id": "team-offer",
+			"names": {
+				"zh-Hans": "主动求职的佣兵",
+				"ja": "傭兵の売り込み",
+				"en": "Mercenary Looking for Work"
+			},
+			"category": "队员招募",
+			"stats": {
+				"effect": "有人直接询问是否愿意雇用他时，这是佣兵在主动求职。雇用仍需付费，对方只会随队一段时间。"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 talk.txt 第 203、207 条；简中暂译。"
+		},
+		{
+			"id": "map-checkpoint",
+			"names": {
+				"zh-Hans": "新大陆 P 格续行"
+			},
+			"category": "探险路线",
+			"stats": {
+				"effect": "击败 P 格上的首领后，下次探险可从该格继续。出击机会最多积攒两次，不消耗体力或出击费，便当等费用另计。"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/airplane/02#p80eb5ef"
+		},
+		{
+			"id": "emblem-selection",
+			"names": {
+				"zh-Hans": "徽章选择",
+				"ja": "エンブレムの選択",
+				"en": "Emblem Selection"
+			},
+			"category": "外观设置",
+			"stats": {
+				"effect": "在主翼（Main Wing）栏选择要显示的图案，或选无（None）隐藏徽章，再按确定（Confirm）。"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 text.txt 第 481、572–576 行；简中暂译。"
+		},
+		{
+			"id": "challenge-bell",
+			"names": {
+				"zh-Hans": "挑战铃",
+				"ja": "招きベル",
+				"en": "Challenge Bell"
+			},
+			"category": "探险路线",
+			"stats": {
+				"effect": "只能在已通关的地区敲铃。敲铃会增强当地怪物，也让经验和道具更容易获得。此操作无法撤销。"
+			},
+			"verified": false,
+			"source": "Android 2.0.9 日英 talk.txt 第 191、197 条；简中暂译。"
+		}
+	]
+}

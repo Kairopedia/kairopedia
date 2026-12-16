@@ -1,0 +1,1444 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "ninja-village",
+	"type": "product",
+	"label": "商品与研究",
+	"columns": {
+		"price": {
+			"label": "商品售价"
+		},
+		"materials": {
+			"label": "所需材料"
+		},
+		"shop": {
+			"label": "销售店铺"
+		},
+		"production": {
+			"label": "生产或采集地点"
+		},
+		"research": {
+			"label": "研究费用"
+		},
+		"purchase": {
+			"label": "商店初始价格"
+		},
+		"increase": {
+			"label": "每次购买涨价"
+		}
+	},
+	"items": [
+		{
+			"id": "product-0",
+			"names": {
+				"zh-Hans": "食材",
+				"ja": "食材",
+				"en": "Food",
+				"zh-Hant": "食材"
+			},
+			"category": "材料",
+			"stats": {
+				"price": 3,
+				"production": "农田、水田"
+			},
+			"description": {
+				"zh-Hans": "点心店、茶馆和餐馆的12种商品都要用食材。点心店的4种商品只用食材；茶馆的麦茶、乌龙茶和餐馆的鳗鱼饭、盛舟海鲜还需木材。"
+			},
+			"note": "按 APK A19 items.txt 商品109至142的配方和销售店铺统计，食材编号0。",
+			"unlock": {
+				"zh-Hans": "开局可建农田生产食材，研究水田后也可用水田生产。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 1 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据 items.txt 第 9 行、chips.txt 第 15 行（编号 103）、items.txt 第 110–143 行"
+		},
+		{
+			"id": "product-1",
+			"names": {
+				"zh-Hans": "木材",
+				"ja": "木材",
+				"en": "Lumber",
+				"zh-Hant": "木材"
+			},
+			"category": "材料",
+			"stats": {
+				"price": 8,
+				"production": "木材场"
+			},
+			"description": {
+				"zh-Hans": "工房有18种商品要用木材：和服店4种，特产店、书画店、小饰品店各3种，茶馆和餐馆各2种，道具店1种。"
+			},
+			"note": "按 APK A19 items.txt 商品109至142的配方和销售店铺统计，木材编号1。",
+			"unlock": {
+				"zh-Hans": "在新土地发现树木后，在树木附近建木材场采伐。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 2 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据 events.txt 第 45 行（编号 148）、language/NinjaVillage_SC.csv #00937、items.txt 第 110–143 行"
+		},
+		{
+			"id": "product-2",
+			"names": {
+				"zh-Hans": "矿石",
+				"zh-Hant": "礦石",
+				"ja": "鉱石",
+				"en": "Ore"
+			},
+			"category": "材料",
+			"stats": {
+				"price": 12,
+				"production": "矿场"
+			},
+			"description": {
+				"zh-Hans": "工房有13种商品要用矿石：铁匠铺和小饰品店各4种，道具店3种，和服店2种。其中振袖、打挂、手镜、玉簪和金莳绘梳还需木材。"
+			},
+			"note": "按 APK A19 items.txt 商品109至142的配方和销售店铺统计，矿石编号2。",
+			"unlock": {
+				"zh-Hans": "发现矿坑后，在矿坑附近建矿场采掘。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 3 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据 events.txt 第 46 行（编号 149）、language/NinjaVillage_SC.csv #00938、items.txt 第 110–143 行"
+		},
+		{
+			"id": "product-3",
+			"names": {
+				"zh-Hans": "金块",
+				"zh-Hant": "金塊",
+				"ja": "金塊",
+				"en": "Gold"
+			},
+			"category": "材料",
+			"stats": {
+				"price": 12,
+				"production": "矿场"
+			},
+			"description": {
+				"zh-Hans": "工房的34种店铺商品都不消耗金块。金莳绘梳的配方是矿石2份、木材1份。"
+			},
+			"note": "APK A19 items.txt 商品109至142的配方中未列金块（材料编号3）。",
+			"unlock": {
+				"zh-Hans": "在金矿附近建矿场采掘。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 4 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据 chips.txt 第 21 行（编号 11）、items.txt 第 110–143 行"
+		},
+		{
+			"id": "product-4",
+			"names": {
+				"zh-Hans": "为幕府提供资金",
+				"zh-Hant": "為幕府提供資金",
+				"ja": "幕府に資金提供",
+				"en": "Fund Shogunate"
+			},
+			"category": "命令书、技术等",
+			"description": {
+				"zh-Hans": "为幕府提供资金"
+			},
+			"stats": {
+				"research": 200
+			},
+			"unlock": {
+				"zh-Hans": "研究"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 5 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）"
+		},
+		{
+			"id": "product-5",
+			"names": {
+				"zh-Hans": "桥梁",
+				"zh-Hant": "橋樑"
+			},
+			"category": "设施",
+			"stats": {
+				"research": 1200
+			},
+			"unlock": {
+				"zh-Hans": "研究；战胜大友家族"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 6 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据 lords.txt 第 18 行"
+		},
+		{
+			"id": "product-6",
+			"names": {
+				"zh-Hans": "宅邸",
+				"zh-Hant": "宅邸"
+			},
+			"category": "设施",
+			"stats": {
+				"research": 800
+			},
+			"unlock": {
+				"zh-Hans": "研究；战胜尼子家族"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 7 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据 lords.txt 第 13 行"
+		},
+		{
+			"id": "product-7",
+			"names": {
+				"zh-Hans": "豪宅",
+				"zh-Hant": "豪宅"
+			},
+			"category": "设施",
+			"stats": {
+				"research": 1600
+			},
+			"unlock": {
+				"zh-Hans": "研究；战胜北条家族"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 8 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据 lords.txt 第 6 行"
+		},
+		{
+			"id": "product-8",
+			"names": {
+				"zh-Hans": "水田",
+				"zh-Hant": "水田"
+			},
+			"category": "设施",
+			"stats": {
+				"research": 600
+			},
+			"unlock": {
+				"zh-Hans": "研究；战胜入山"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 9 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据 lords.txt 第 42 行"
+		},
+		{
+			"id": "product-9",
+			"names": {
+				"zh-Hans": "茶馆",
+				"zh-Hant": "茶館"
+			},
+			"category": "设施",
+			"stats": {
+				"research": 400
+			},
+			"unlock": {
+				"zh-Hans": "研究；战胜杂贺众"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 10 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据 lords.txt 第 23 行"
+		},
+		{
+			"id": "product-10",
+			"names": {
+				"zh-Hans": "餐馆",
+				"zh-Hant": "餐館"
+			},
+			"category": "设施",
+			"stats": {
+				"research": 800
+			},
+			"unlock": {
+				"zh-Hans": "研究；战胜岛津家族"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 11 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据 lords.txt 第 10 行"
+		},
+		{
+			"id": "product-11",
+			"names": {
+				"zh-Hans": "特产店",
+				"zh-Hant": "特產店"
+			},
+			"category": "设施",
+			"stats": {
+				"research": 400
+			},
+			"unlock": {
+				"zh-Hans": "研究；战胜种子岛家族"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 12 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据 lords.txt 第 24 行"
+		},
+		{
+			"id": "product-12",
+			"names": {
+				"zh-Hans": "道具店",
+				"zh-Hant": "道具店"
+			},
+			"category": "设施",
+			"stats": {
+				"research": 600
+			},
+			"unlock": {
+				"zh-Hans": "研究；战胜浅井家族"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 13 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据 lords.txt 第 16 行"
+		},
+		{
+			"id": "product-13",
+			"names": {
+				"zh-Hans": "和服店",
+				"zh-Hant": "和服店"
+			},
+			"category": "设施",
+			"stats": {
+				"research": 1400
+			},
+			"unlock": {
+				"zh-Hans": "研究；战胜最上家族"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 14 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据 lords.txt 第 19 行"
+		},
+		{
+			"id": "product-14",
+			"names": {
+				"zh-Hans": "铁匠铺",
+				"zh-Hant": "鍛造店"
+			},
+			"category": "设施",
+			"stats": {
+				"research": 1000
+			},
+			"unlock": {
+				"zh-Hans": "研究；战胜南部家族"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 15 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据 lords.txt 第 21 行"
+		},
+		{
+			"id": "product-15",
+			"names": {
+				"zh-Hans": "小饰品店",
+				"zh-Hant": "小飾品店"
+			},
+			"category": "设施",
+			"stats": {
+				"research": 1200
+			},
+			"unlock": {
+				"zh-Hans": "研究；战胜上杉家族"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 16 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据 lords.txt 第 8 行"
+		},
+		{
+			"id": "product-16",
+			"names": {
+				"zh-Hans": "书画店",
+				"zh-Hant": "書畫店"
+			},
+			"category": "设施",
+			"stats": {
+				"research": 800
+			},
+			"unlock": {
+				"zh-Hans": "研究；战胜真田家族"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 17 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据 lords.txt 第 22 行"
+		},
+		{
+			"id": "product-17",
+			"names": {
+				"zh-Hans": "花圃",
+				"zh-Hant": "花圃"
+			},
+			"category": "设施",
+			"stats": {
+				"purchase": 100,
+				"increase": 60
+			},
+			"unlock": {
+				"zh-Hans": "在商店购买；战胜宇喜多家族"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 18 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据 lords.txt 第 15 行"
+		},
+		{
+			"id": "product-18",
+			"names": {
+				"zh-Hans": "稻草人",
+				"zh-Hant": "稻草人"
+			},
+			"category": "设施",
+			"stats": {
+				"purchase": 150,
+				"increase": 100
+			},
+			"unlock": {
+				"zh-Hans": "在商店购买；战胜六角家族"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 19 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据 lords.txt 第 17 行"
+		},
+		{
+			"id": "product-19",
+			"names": {
+				"zh-Hans": "水井",
+				"zh-Hant": "井"
+			},
+			"category": "设施",
+			"stats": {
+				"purchase": 200,
+				"increase": 160
+			},
+			"unlock": {
+				"zh-Hans": "在商店购买；战胜今川家族"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 20 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据 lords.txt 第 14 行"
+		},
+		{
+			"id": "product-20",
+			"names": {
+				"zh-Hans": "庭院",
+				"zh-Hant": "庭院"
+			},
+			"category": "设施",
+			"stats": {
+				"purchase": 250,
+				"increase": 240
+			},
+			"unlock": {
+				"zh-Hans": "在商店购买；演习场奖励 Lv21"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 21 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据 imperial.txt 第 13 行"
+		},
+		{
+			"id": "product-21",
+			"names": {
+				"zh-Hans": "祭典太鼓",
+				"zh-Hant": "祭典太鼓"
+			},
+			"category": "设施",
+			"stats": {
+				"purchase": 500,
+				"increase": 440
+			},
+			"unlock": {
+				"zh-Hans": "在商店购买；战胜德川家族"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 22 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据 lords.txt 第 3 行"
+		},
+		{
+			"id": "product-22",
+			"names": {
+				"zh-Hans": "烟花筒",
+				"zh-Hant": "煙火筒"
+			},
+			"category": "设施",
+			"stats": {
+				"purchase": 600,
+				"increase": 500
+			},
+			"unlock": {
+				"zh-Hans": "在商店购买；战胜石山本愿寺"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 23 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据 lords.txt 第 41 行"
+		},
+		{
+			"id": "product-109",
+			"names": {
+				"zh-Hans": "红豆大福饼",
+				"zh-Hant": "豆大福",
+				"ja": "豆大福",
+				"en": "Rice Cake"
+			},
+			"category": "商品",
+			"stats": {
+				"price": 5,
+				"materials": "食材×1",
+				"shop": "点心店",
+				"production": "工房"
+			},
+			"unlock": {
+				"zh-Hans": "开局即可制作"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 110 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）"
+		},
+		{
+			"id": "product-110",
+			"names": {
+				"zh-Hans": "年糕小豆粥",
+				"zh-Hant": "小豆粥",
+				"ja": "ぜんざい",
+				"en": "Bean Soup"
+			},
+			"category": "商品",
+			"stats": {
+				"price": 10,
+				"materials": "食材×1",
+				"shop": "点心店",
+				"production": "工房",
+				"research": 200
+			},
+			"unlock": {
+				"zh-Hans": "售出10个红豆大福饼后研究"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 111 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）"
+		},
+		{
+			"id": "product-111",
+			"names": {
+				"zh-Hans": "甘薯羊羹",
+				"zh-Hant": "甘薯羊羹",
+				"ja": "芋ようかん",
+				"en": "Sweet Jelly"
+			},
+			"category": "商品",
+			"stats": {
+				"price": 15,
+				"materials": "食材×2",
+				"shop": "点心店",
+				"production": "工房",
+				"research": 400
+			},
+			"unlock": {
+				"zh-Hans": "售出30个年糕小豆粥后研究"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 112 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）"
+		},
+		{
+			"id": "product-112",
+			"names": {
+				"zh-Hans": "玉露",
+				"zh-Hant": "玉露",
+				"ja": "玉露",
+				"en": "Green Tea"
+			},
+			"category": "商品",
+			"stats": {
+				"price": 27,
+				"materials": "食材×3",
+				"shop": "点心店",
+				"production": "工房",
+				"research": 600
+			},
+			"unlock": {
+				"zh-Hans": "售出60个甘薯羊羹后研究"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 113 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）"
+		},
+		{
+			"id": "product-113",
+			"names": {
+				"zh-Hans": "绿茶",
+				"zh-Hant": "綠茶",
+				"ja": "濁酒",
+				"en": "Soy Milk"
+			},
+			"category": "商品",
+			"stats": {
+				"price": 6,
+				"materials": "食材×1",
+				"shop": "茶馆",
+				"production": "工房"
+			},
+			"unlock": {
+				"zh-Hans": "开局即可制作"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 114 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）"
+		},
+		{
+			"id": "product-114",
+			"names": {
+				"zh-Hans": "红茶",
+				"zh-Hant": "紅茶",
+				"ja": "諸白酒",
+				"en": "White Miso"
+			},
+			"category": "商品",
+			"stats": {
+				"price": 13,
+				"materials": "食材×2",
+				"shop": "茶馆",
+				"production": "工房",
+				"research": 200
+			},
+			"unlock": {
+				"zh-Hans": "售出30个绿茶后研究"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 115 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）"
+		},
+		{
+			"id": "product-115",
+			"names": {
+				"zh-Hans": "麦茶",
+				"zh-Hant": "麥茶",
+				"ja": "僧坊酒",
+				"en": "Hatcho Miso"
+			},
+			"category": "商品",
+			"stats": {
+				"price": 37,
+				"materials": "食材×2、木材×1",
+				"shop": "茶馆",
+				"production": "工房",
+				"research": 400
+			},
+			"unlock": {
+				"zh-Hans": "售出60个红茶后研究"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 116 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）"
+		},
+		{
+			"id": "product-116",
+			"names": {
+				"zh-Hans": "乌龙茶",
+				"zh-Hant": "烏龍茶",
+				"ja": "純米大吟醸",
+				"en": "Top Tofu"
+			},
+			"category": "商品",
+			"stats": {
+				"price": 46,
+				"materials": "食材×2、木材×1",
+				"shop": "茶馆",
+				"production": "工房",
+				"research": 600
+			},
+			"unlock": {
+				"zh-Hans": "售出100个麦茶后研究"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 117 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）"
+		},
+		{
+			"id": "product-117",
+			"names": {
+				"zh-Hans": "日式清汤",
+				"zh-Hant": "清醬湯",
+				"ja": "すまし汁",
+				"en": "Clear Soup"
+			},
+			"category": "商品",
+			"stats": {
+				"price": 14,
+				"materials": "食材×2",
+				"shop": "餐馆",
+				"production": "工房"
+			},
+			"unlock": {
+				"zh-Hans": "开局即可制作"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 118 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）"
+		},
+		{
+			"id": "product-118",
+			"names": {
+				"zh-Hans": "天妇罗",
+				"zh-Hant": "天婦羅",
+				"ja": "てんぷら",
+				"en": "Tempura"
+			},
+			"category": "商品",
+			"stats": {
+				"price": 16,
+				"materials": "食材×2",
+				"shop": "餐馆",
+				"production": "工房",
+				"research": 200
+			},
+			"unlock": {
+				"zh-Hans": "售出30个日式清汤后研究"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 119 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）"
+		},
+		{
+			"id": "product-119",
+			"names": {
+				"zh-Hans": "鳗鱼饭",
+				"zh-Hant": "鰻魚飯",
+				"ja": "うな重",
+				"en": "Eel Bowl"
+			},
+			"category": "商品",
+			"stats": {
+				"price": 30,
+				"materials": "食材×2、木材×1",
+				"shop": "餐馆",
+				"production": "工房",
+				"research": 400
+			},
+			"unlock": {
+				"zh-Hans": "售出60个天妇罗后研究"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 120 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）"
+		},
+		{
+			"id": "product-120",
+			"names": {
+				"zh-Hans": "盛舟海鲜",
+				"zh-Hant": "舟盛",
+				"ja": "舟盛り",
+				"en": "Sushi"
+			},
+			"category": "商品",
+			"stats": {
+				"price": 50,
+				"materials": "食材×2、木材×1",
+				"shop": "餐馆",
+				"production": "工房",
+				"research": 600
+			},
+			"unlock": {
+				"zh-Hans": "售出100个鳗鱼饭后研究"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 121 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）"
+		},
+		{
+			"id": "product-121",
+			"names": {
+				"zh-Hans": "风车",
+				"zh-Hant": "風車",
+				"ja": "かざぐるま",
+				"en": "Pinwheel"
+			},
+			"category": "商品",
+			"stats": {
+				"price": 16,
+				"materials": "木材×1",
+				"shop": "特产店",
+				"production": "工房"
+			},
+			"unlock": {
+				"zh-Hans": "开局即可制作"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 122 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）"
+		},
+		{
+			"id": "product-122",
+			"names": {
+				"zh-Hans": "木芥子",
+				"zh-Hant": "木芥子",
+				"ja": "こけし",
+				"en": "Kokeshi Doll"
+			},
+			"category": "商品",
+			"stats": {
+				"price": 41,
+				"materials": "木材×2",
+				"shop": "特产店",
+				"production": "工房",
+				"research": 200
+			},
+			"unlock": {
+				"zh-Hans": "售出50个风车后研究"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 123 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）"
+		},
+		{
+			"id": "product-123",
+			"names": {
+				"zh-Hans": "不倒翁",
+				"zh-Hant": "不倒翁",
+				"ja": "だるま",
+				"en": "Daruma"
+			},
+			"category": "商品",
+			"stats": {
+				"price": 52,
+				"materials": "木材×2",
+				"shop": "特产店",
+				"production": "工房",
+				"research": 400
+			},
+			"unlock": {
+				"zh-Hans": "售出100个木芥子后研究"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 124 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）"
+		},
+		{
+			"id": "product-124",
+			"names": {
+				"zh-Hans": "锦绘",
+				"zh-Hant": "錦繪",
+				"ja": "錦絵",
+				"en": "Block Print"
+			},
+			"category": "商品",
+			"stats": {
+				"price": 16,
+				"materials": "木材×1",
+				"shop": "书画店",
+				"production": "工房"
+			},
+			"unlock": {
+				"zh-Hans": "开局即可制作"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 125 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）"
+		},
+		{
+			"id": "product-125",
+			"names": {
+				"zh-Hans": "洒落本",
+				"zh-Hant": "風情文物",
+				"ja": "洒落本",
+				"en": "Novella"
+			},
+			"category": "商品",
+			"stats": {
+				"price": 44,
+				"materials": "木材×2",
+				"shop": "书画店",
+				"production": "工房",
+				"research": 400
+			},
+			"unlock": {
+				"zh-Hans": "售出50个锦绘后研究"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 126 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）"
+		},
+		{
+			"id": "product-126",
+			"names": {
+				"zh-Hans": "平家物语",
+				"zh-Hant": "平家物語",
+				"ja": "平家物語",
+				"en": "Tale of Heike"
+			},
+			"category": "商品",
+			"stats": {
+				"price": 56,
+				"materials": "木材×2",
+				"shop": "书画店",
+				"production": "工房",
+				"research": 600
+			},
+			"unlock": {
+				"zh-Hans": "售出100个洒落本后研究"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 127 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）"
+		},
+		{
+			"id": "product-127",
+			"names": {
+				"zh-Hans": "绸缎",
+				"zh-Hant": "反物",
+				"ja": "反物",
+				"en": "Cloth"
+			},
+			"category": "商品",
+			"stats": {
+				"price": 17,
+				"materials": "木材×1",
+				"shop": "和服店",
+				"production": "工房"
+			},
+			"unlock": {
+				"zh-Hans": "开局即可制作"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 128 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）"
+		},
+		{
+			"id": "product-128",
+			"names": {
+				"zh-Hans": "小袖",
+				"zh-Hant": "小袖",
+				"ja": "小袖",
+				"en": "Undergarment"
+			},
+			"category": "商品",
+			"stats": {
+				"price": 46,
+				"materials": "木材×2",
+				"shop": "和服店",
+				"production": "工房",
+				"research": 400
+			},
+			"unlock": {
+				"zh-Hans": "售出30个绸缎后研究"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 129 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）"
+		},
+		{
+			"id": "product-129",
+			"names": {
+				"zh-Hans": "振袖",
+				"zh-Hant": "振袖",
+				"ja": "振袖",
+				"en": "Formal Kimono"
+			},
+			"category": "商品",
+			"stats": {
+				"price": 100,
+				"materials": "木材×2、矿石×1",
+				"shop": "和服店",
+				"production": "工房",
+				"research": 600
+			},
+			"unlock": {
+				"zh-Hans": "售出60个小袖后研究"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 130 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）"
+		},
+		{
+			"id": "product-130",
+			"names": {
+				"zh-Hans": "打挂",
+				"zh-Hant": "打掛",
+				"ja": "打掛",
+				"en": "Bridal Robe"
+			},
+			"category": "商品",
+			"stats": {
+				"price": 117,
+				"materials": "木材×2、矿石×1",
+				"shop": "和服店",
+				"production": "工房",
+				"research": 800
+			},
+			"unlock": {
+				"zh-Hans": "售出100个振袖后研究"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 131 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）"
+		},
+		{
+			"id": "product-131",
+			"names": {
+				"zh-Hans": "漆碗",
+				"zh-Hant": "漆碗",
+				"ja": "漆塗り茶碗",
+				"en": "Lacquer Teacup"
+			},
+			"category": "商品",
+			"stats": {
+				"price": 16,
+				"materials": "木材×1",
+				"shop": "道具店",
+				"production": "工房"
+			},
+			"unlock": {
+				"zh-Hans": "开局即可制作"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 132 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）"
+		},
+		{
+			"id": "product-132",
+			"names": {
+				"zh-Hans": "花瓶",
+				"zh-Hant": "花瓶",
+				"ja": "花瓶",
+				"en": "Flower Vase"
+			},
+			"category": "商品",
+			"stats": {
+				"price": 30,
+				"materials": "矿石×1",
+				"shop": "道具店",
+				"production": "工房",
+				"research": 400
+			},
+			"unlock": {
+				"zh-Hans": "售出30个漆碗后研究"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 133 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）"
+		},
+		{
+			"id": "product-133",
+			"names": {
+				"zh-Hans": "信乐烧",
+				"zh-Hant": "信樂燒",
+				"ja": "信楽焼",
+				"en": "Shigaraki Ware"
+			},
+			"category": "商品",
+			"stats": {
+				"price": 74,
+				"materials": "矿石×2",
+				"shop": "道具店",
+				"production": "工房",
+				"research": 600
+			},
+			"unlock": {
+				"zh-Hans": "售出60个花瓶后研究"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 134 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）"
+		},
+		{
+			"id": "product-134",
+			"names": {
+				"zh-Hans": "土偶",
+				"zh-Hant": "土偶",
+				"ja": "土偶",
+				"en": "Clay Doll"
+			},
+			"category": "商品",
+			"stats": {
+				"price": 86,
+				"materials": "矿石×2",
+				"shop": "道具店",
+				"production": "工房",
+				"research": 800
+			},
+			"unlock": {
+				"zh-Hans": "售出100个信乐烧后研究"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 135 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）"
+		},
+		{
+			"id": "product-135",
+			"names": {
+				"zh-Hans": "镰刀",
+				"zh-Hant": "鐮刀",
+				"ja": "草刈鎌",
+				"en": "Grass Sickle"
+			},
+			"category": "商品",
+			"stats": {
+				"price": 24,
+				"materials": "矿石×1",
+				"shop": "铁匠铺",
+				"production": "工房"
+			},
+			"unlock": {
+				"zh-Hans": "开局即可制作"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 136 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）"
+		},
+		{
+			"id": "product-136",
+			"names": {
+				"zh-Hans": "铁风铃",
+				"zh-Hant": "鐵風鈴",
+				"ja": "鉄風鈴",
+				"en": "Iron Bell"
+			},
+			"category": "商品",
+			"stats": {
+				"price": 30,
+				"materials": "矿石×1",
+				"shop": "铁匠铺",
+				"production": "工房",
+				"research": 400
+			},
+			"unlock": {
+				"zh-Hans": "售出30个镰刀后研究"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 137 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）"
+		},
+		{
+			"id": "product-137",
+			"names": {
+				"zh-Hans": "铁瓶",
+				"zh-Hant": "鐵瓶",
+				"ja": "鉄瓶",
+				"en": "Iron Bottle"
+			},
+			"category": "商品",
+			"stats": {
+				"price": 72,
+				"materials": "矿石×2",
+				"shop": "铁匠铺",
+				"production": "工房",
+				"research": 600
+			},
+			"unlock": {
+				"zh-Hans": "售出60个铁风铃后研究"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 138 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）"
+		},
+		{
+			"id": "product-138",
+			"names": {
+				"zh-Hans": "铁锅",
+				"zh-Hant": "鐵鍋",
+				"ja": "鉄鍋",
+				"en": "Iron Pot"
+			},
+			"category": "商品",
+			"stats": {
+				"price": 84,
+				"materials": "矿石×2",
+				"shop": "铁匠铺",
+				"production": "工房",
+				"research": 800
+			},
+			"unlock": {
+				"zh-Hans": "售出100个铁瓶后研究"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 139 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）"
+		},
+		{
+			"id": "product-139",
+			"names": {
+				"zh-Hans": "香粉",
+				"zh-Hant": "白粉",
+				"ja": "おしろい",
+				"en": "White Makeup"
+			},
+			"category": "商品",
+			"stats": {
+				"price": 28,
+				"materials": "矿石×1",
+				"shop": "小饰品店",
+				"production": "工房"
+			},
+			"unlock": {
+				"zh-Hans": "开局即可制作"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 140 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）"
+		},
+		{
+			"id": "product-140",
+			"names": {
+				"zh-Hans": "手镜",
+				"zh-Hant": "手鏡",
+				"ja": "手鏡",
+				"en": "Hand Mirror"
+			},
+			"category": "商品",
+			"stats": {
+				"price": 62,
+				"materials": "矿石×1、木材×1",
+				"shop": "小饰品店",
+				"production": "工房",
+				"research": 600
+			},
+			"unlock": {
+				"zh-Hans": "售出30个香粉后研究"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 141 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）"
+		},
+		{
+			"id": "product-141",
+			"names": {
+				"zh-Hans": "玉簪",
+				"zh-Hant": "玉簪",
+				"ja": "玉かんざし",
+				"en": "Ball Hairpin"
+			},
+			"category": "商品",
+			"stats": {
+				"price": 76,
+				"materials": "矿石×1、木材×1",
+				"shop": "小饰品店",
+				"production": "工房",
+				"research": 800
+			},
+			"unlock": {
+				"zh-Hans": "售出60个手镜后研究"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 142 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）"
+		},
+		{
+			"id": "product-142",
+			"names": {
+				"zh-Hans": "金莳绘梳",
+				"zh-Hant": "金蒔繪梳",
+				"ja": "金蒔絵の櫛",
+				"en": "Gold Comb"
+			},
+			"category": "商品",
+			"stats": {
+				"price": 144,
+				"materials": "矿石×2、木材×1",
+				"shop": "小饰品店",
+				"production": "工房",
+				"research": 1000
+			},
+			"unlock": {
+				"zh-Hans": "售出100个玉簪后研究"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 143 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）"
+		},
+		{
+			"id": "product-143",
+			"names": {
+				"zh-Hans": "弓兵部队的指南书",
+				"zh-Hant": "弓箭隊的指南書",
+				"ja": "弓射隊の指南書",
+				"en": "Archer Orders"
+			},
+			"category": "命令书、技术等",
+			"description": {
+				"zh-Hans": "可以向幕府军派遣弓兵部队"
+			},
+			"stats": {
+				"research": 400
+			},
+			"unlock": {
+				"zh-Hans": "研究；战胜宇喜多家族"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 144 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据 lords.txt 第 15 行"
+		},
+		{
+			"id": "product-144",
+			"names": {
+				"zh-Hans": "火枪部队的指南书",
+				"zh-Hant": "火槍隊的指南書",
+				"ja": "鉄砲隊の指南書",
+				"en": "Gunner Orders"
+			},
+			"category": "命令书、技术等",
+			"description": {
+				"zh-Hans": "可以向幕府军派遣火枪部队"
+			},
+			"stats": {
+				"research": 800
+			},
+			"unlock": {
+				"zh-Hans": "研究；战胜杂贺众"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 145 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据 lords.txt 第 23 行"
+		},
+		{
+			"id": "product-145",
+			"names": {
+				"zh-Hans": "骑兵部队的指南书",
+				"zh-Hant": "騎兵隊的指南書",
+				"ja": "騎馬隊の指南書",
+				"en": "Cavalry Orders"
+			},
+			"category": "命令书、技术等",
+			"description": {
+				"zh-Hans": "可以向幕府军派遣骑兵部队"
+			},
+			"stats": {
+				"research": 1200
+			},
+			"unlock": {
+				"zh-Hans": "研究；战胜最上家族"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 146 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据 lords.txt 第 19 行"
+		},
+		{
+			"id": "product-146",
+			"names": {
+				"zh-Hans": "刀的技术",
+				"zh-Hant": "刀的技術",
+				"ja": "刀の技術",
+				"en": "Sword Tech"
+			},
+			"category": "命令书、技术等",
+			"unlock": {
+				"zh-Hans": "战胜上杉家族；战胜伊达家族；战胜朝仓家族；战胜世鬼一族"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 147 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据 lords.txt 第 8 行、lords.txt 第 9 行、lords.txt 第 11 行、lords.txt 第 54 行"
+		},
+		{
+			"id": "product-147",
+			"names": {
+				"zh-Hans": "长枪的技术",
+				"zh-Hant": "槍的技術",
+				"ja": "槍の技術",
+				"en": "Spear Tech"
+			},
+			"category": "命令书、技术等",
+			"unlock": {
+				"zh-Hans": "战胜岛津家族；战胜长宗我部家族；战胜浅井家族；战胜越前一向一揆"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 148 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据 lords.txt 第 10 行、lords.txt 第 12 行、lords.txt 第 16 行、lords.txt 第 40 行"
+		},
+		{
+			"id": "product-148",
+			"names": {
+				"zh-Hans": "弓的技术",
+				"zh-Hant": "弓的技術",
+				"ja": "弓の技術",
+				"en": "Bow Tech"
+			},
+			"category": "命令书、技术等",
+			"unlock": {
+				"zh-Hans": "战胜武田家族；战胜今川家族；战胜山贼团；战胜轩辕众"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 149 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据 lords.txt 第 7 行、lords.txt 第 14 行、lords.txt 第 38 行、lords.txt 第 48 行"
+		},
+		{
+			"id": "product-149",
+			"names": {
+				"zh-Hans": "火枪的技术",
+				"zh-Hant": "槍支的技術",
+				"ja": "鉄砲の技術",
+				"en": "Firearms Tech"
+			},
+			"category": "命令书、技术等",
+			"unlock": {
+				"zh-Hans": "战胜织田家族；战胜大友家族；战胜种子岛家族；战胜根来寺"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 150 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据 lords.txt 第 2 行、lords.txt 第 18 行、lords.txt 第 24 行、lords.txt 第 44 行"
+		},
+		{
+			"id": "product-150",
+			"names": {
+				"zh-Hans": "忍具的技术",
+				"zh-Hant": "忍具的技術",
+				"ja": "忍具の技術",
+				"en": "Ninja Tools Tech"
+			},
+			"category": "命令书、技术等",
+			"unlock": {
+				"zh-Hans": "战胜三人众；战胜风魔一党；战胜甲贺村；战胜伊贺村"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 151 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据 lords.txt 第 47 行、lords.txt 第 49 行、lords.txt 第 52 行、lords.txt 第 53 行"
+		},
+		{
+			"id": "product-151",
+			"names": {
+				"zh-Hans": "甲胄的技术",
+				"zh-Hant": "甲胄的技術",
+				"ja": "甲冑の技術",
+				"en": "Armor Tech"
+			},
+			"category": "命令书、技术等",
+			"unlock": {
+				"zh-Hans": "战胜毛利家族；战胜南部家族；战胜加贺一向一揆；战胜黑胫巾组；战胜钵屋众"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 152 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据 lords.txt 第 5 行、lords.txt 第 21 行、lords.txt 第 39 行、lords.txt 第 46 行、lords.txt 第 50 行"
+		},
+		{
+			"id": "product-152",
+			"names": {
+				"zh-Hans": "兵法书",
+				"zh-Hant": "兵法書",
+				"ja": "兵法書",
+				"en": "Tactics"
+			},
+			"category": "命令书、技术等",
+			"unlock": {
+				"zh-Hans": "战胜织田家族；战胜武田家族；战胜朝仓家族；战胜尼子家族；战胜真田家族；演习场奖励 Lv8；演习场奖励 Lv14；演习场奖励 Lv40"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 153 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据 lords.txt 第 2 行、lords.txt 第 7 行、lords.txt 第 11 行、lords.txt 第 13 行、lords.txt 第 22 行、imperial.txt 第 7 行、imperial.txt 第 11 行、imperial.txt 第 18 行"
+		},
+		{
+			"id": "product-153",
+			"names": {
+				"zh-Hans": "土地产权证",
+				"zh-Hant": "土地產權證",
+				"ja": "土地の権利証",
+				"en": "Land Deed"
+			},
+			"category": "命令书、技术等",
+			"unlock": {
+				"zh-Hans": "战胜织田家族；战胜三好家族；战胜毛利家族；战胜北条家族；战胜伊达家族；战胜长宗我部家族；战胜六角家族；战胜里见家族；战胜破关"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 154 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据 lords.txt 第 2 行、lords.txt 第 4 行、lords.txt 第 5 行、lords.txt 第 6 行、lords.txt 第 9 行、lords.txt 第 12 行、lords.txt 第 17 行、lords.txt 第 20 行、lords.txt 第 43 行"
+		},
+		{
+			"id": "product-154",
+			"names": {
+				"zh-Hans": "更换位置的技术",
+				"zh-Hant": "變更位置的技術",
+				"ja": "配置換えの技術",
+				"en": "Move Tech"
+			},
+			"category": "命令书、技术等",
+			"unlock": {
+				"zh-Hans": "战胜三好家族"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/items.txt 第 155 行",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据 lords.txt 第 4 行"
+		}
+	]
+}

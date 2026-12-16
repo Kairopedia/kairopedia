@@ -1,0 +1,125 @@
+---
+import {
+	Badge,
+	Breadcrumb,
+	BreadcrumbItem,
+	BreadcrumbLink,
+	BreadcrumbList,
+	BreadcrumbPage,
+	BreadcrumbSeparator,
+	buttonVariants,
+	Card,
+	Empty,
+	EmptyAction,
+	EmptyDescription,
+	EmptyTitle,
+	PixelArrowUpRightIcon,
+} from '@kairopedia/ui'
+import { getCollection } from 'astro:content'
+
+import BaseLayout from '@/layouts/base-layout.astro'
+import { formatDate } from '@/lib/site'
+
+const devlogs = (await getCollection('devlog', entry => !entry.data.draft))
+	.toSorted((a, b) => b.data.date.getTime() - a.data.date.getTime())
+---
+
+<BaseLayout description="Kairopedia 站点建设、功能演进、架构调整与数据收录里程碑记录。" title="开发日志 (Devlog)">
+	<Breadcrumb className="mb-4">
+		<BreadcrumbList>
+			<BreadcrumbItem>
+				<BreadcrumbLink href="/">首页</BreadcrumbLink>
+			</BreadcrumbItem>
+			<BreadcrumbSeparator />
+			<BreadcrumbItem>
+				<BreadcrumbPage>开发日志</BreadcrumbPage>
+			</BreadcrumbItem>
+		</BreadcrumbList>
+	</Breadcrumb>
+
+	<header class="mb-6 flex items-end justify-between gap-4">
+		<div class="space-y-1">
+			<p class="font-pixel-en text-[11px] text-kairo-violet-deep">DEVLOG</p>
+			<h1 class="font-pixel text-2xl/tight text-kairo-ink">开发日志</h1>
+			<p class="text-xs/relaxed text-kairo-ink-muted">
+				Kairopedia 站点建设、架构演进与百科数据收录里程碑记录。
+			</p>
+		</div>
+		<img
+			class="
+				hidden h-16 w-auto shrink-0 pixel-art
+				sm:block
+			"
+			alt=""
+			height={64}
+			src="/pixel/kairo-dev-desk.png"
+			width={96}
+		/>
+	</header>
+
+	{devlogs.length > 0
+		? (
+				<Card className="overflow-hidden">
+					<ul class="divide-y divide-kairo-border-hairline/80">
+						{devlogs.map(entry => (
+							<li>
+								<a
+									class="
+										group flex flex-col gap-1.5 px-5 py-4 text-left no-underline transition-colors
+										hover:bg-kairo-violet-soft/30 hover:no-underline
+										sm:grid sm:grid-cols-[6rem_minmax(0,1fr)] sm:items-baseline sm:gap-x-4
+									"
+									href={`/devlog/${entry.id}`}
+								>
+									<span class="font-pixel-en text-[11px] whitespace-nowrap text-kairo-ink-muted">
+										{formatDate(entry.data.date)}
+									</span>
+									<span class="min-w-0 space-y-1.5">
+										<span class="flex flex-wrap items-center justify-between gap-2">
+											<span class="
+												text-[15px] font-semibold text-kairo-ink transition-colors
+												group-hover:text-kairo-violet-deep
+											"
+											>
+												{entry.data.title}
+											</span>
+											{entry.data.tags.length > 0 && (
+												<span class="flex items-center gap-1.5">
+													{entry.data.tags.slice(0, 3).map(tag => (
+														<Badge className="px-1.5 py-0.5" variant="violet">
+															{tag}
+														</Badge>
+													))}
+												</span>
+											)}
+										</span>
+										<span class="block text-xs/relaxed text-kairo-ink-muted">{entry.data.summary}</span>
+									</span>
+								</a>
+							</li>
+						))}
+					</ul>
+				</Card>
+			)
+		: (
+				<Empty>
+					<img
+						alt=""
+						class="h-16 w-auto pixel-art"
+						height={64}
+						src="/pixel/kairo-dev-desk.png"
+						width={96}
+					/>
+					<EmptyTitle>暂无开发日志</EmptyTitle>
+					<EmptyDescription>
+						站点的阶段性里程碑与架构记录整理后将陆续发布在这里。
+					</EmptyDescription>
+					<EmptyAction>
+						<a class={buttonVariants({ size: 'sm', variant: 'outline' })} href="/">
+							<span>返回作品百科</span>
+							<PixelArrowUpRightIcon className="size-3.5" />
+						</a>
+					</EmptyAction>
+				</Empty>
+			)}
+</BaseLayout>

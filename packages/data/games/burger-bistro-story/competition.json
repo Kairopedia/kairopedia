@@ -1,0 +1,403 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "burger-bistro-story",
+	"type": "competition",
+	"label": "汉堡竞赛与首胜奖励",
+	"columns": {
+		"condition": {
+			"label": "出现条件"
+		},
+		"criteria": {
+			"label": "评判项目"
+		},
+		"reward": {
+			"label": "首胜奖励"
+		},
+		"prize": {
+			"label": "首胜奖金"
+		},
+		"again": {
+			"label": "再次获胜奖金"
+		},
+		"effect": {
+			"label": "获胜效果"
+		},
+		"medal": {
+			"label": "勋章"
+		}
+	},
+	"items": [
+		{
+			"id": "competition-ct0",
+			"names": {
+				"zh-Hans": "初级汉堡",
+				"zh-Hant": "漢堡初級",
+				"ja": "ハンバーガー初級",
+				"en": "Burgers for Beginners"
+			},
+			"stats": {
+				"condition": "第1年9月起开放竞赛，无额外参赛条件",
+				"criteria": "香气 40, 美味 120",
+				"reward": "炸鸡块×2",
+				"prize": "50,000G",
+				"again": "30,000G",
+				"effect": "24小时内客人增多（+1）",
+				"medal": "勋章0"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Contest.txt 第 1 行（编号 0）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据 IngredientParams.txt 第 187 行、Event.txt 第 46 行"
+		},
+		{
+			"id": "competition-ct1",
+			"names": {
+				"zh-Hans": "中级汉堡",
+				"zh-Hant": "漢堡中級",
+				"ja": "ハンバーガー中級",
+				"en": "Junk Food Intermediates"
+			},
+			"stats": {
+				"condition": "已赢得初级汉堡",
+				"criteria": "香气 200, 美味 300",
+				"reward": "烤香肠×2",
+				"prize": "200,000G",
+				"again": "100,000G",
+				"effect": "24小时内客人增多（+2）",
+				"medal": "勋章1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Contest.txt 第 2 行（编号 1）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据 IngredientParams.txt 第 188 行"
+		},
+		{
+			"id": "competition-ct2",
+			"names": {
+				"zh-Hans": "高级汉堡",
+				"zh-Hant": "漢堡高級",
+				"ja": "ハンバーガー上級",
+				"en": "Fast Food Elites"
+			},
+			"stats": {
+				"condition": "已赢得中级汉堡",
+				"criteria": "香气 500, 美味 800",
+				"reward": "煎饼×2",
+				"prize": "500,000G",
+				"again": "300,000G",
+				"effect": "24小时内客人增多（+3）",
+				"medal": "勋章2"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Contest.txt 第 3 行（编号 2）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据 IngredientParams.txt 第 189 行"
+		},
+		{
+			"id": "competition-ct3",
+			"names": {
+				"zh-Hans": "超级汉堡",
+				"zh-Hant": "漢堡超級",
+				"ja": "ハンバーガー超級",
+				"en": "Cream of the Crop"
+			},
+			"stats": {
+				"condition": "已赢得高级汉堡",
+				"criteria": "香气 900, 美味 1,300",
+				"reward": "厚芝士×2",
+				"prize": "2,000,000G",
+				"again": "1,000,000G",
+				"effect": "24小时内客人增多（+4）",
+				"medal": "勋章4"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Contest.txt 第 4 行（编号 3）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据 IngredientParams.txt 第 190 行"
+		},
+		{
+			"id": "competition-ct4",
+			"names": {
+				"zh-Hans": "开罗级汉堡",
+				"zh-Hant": "漢堡Kairo級",
+				"ja": "ハンバーガーカイロ級",
+				"en": "Kairo Kontest"
+			},
+			"stats": {
+				"condition": "已赢得超级汉堡",
+				"criteria": "香气 2,000, 美味 2,000",
+				"reward": "开罗汉堡面包×2",
+				"prize": "8,000,000G",
+				"again": "5,000,000G",
+				"effect": "24小时内客人增多（+6）",
+				"medal": "勋章5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Contest.txt 第 5 行（编号 4）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据 IngredientParams.txt 第 191 行"
+		},
+		{
+			"id": "competition-ct5",
+			"names": {
+				"zh-Hans": "健康汉堡竞赛",
+				"zh-Hant": "健康漢堡大賽",
+				"ja": "健康バーガーコンテスト",
+				"en": "Burgers for the Healthy"
+			},
+			"stats": {
+				"condition": "你在健康镇拥有店铺",
+				"criteria": "苦味 240",
+				"reward": "卷心菜切丝×2",
+				"prize": "100,000G",
+				"again": "40,000G",
+				"effect": "24小时内客人增多（+1）",
+				"medal": "勋章0"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Contest.txt 第 6 行（编号 5）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据 IngredientParams.txt 第 194 行"
+		},
+		{
+			"id": "competition-ct6",
+			"names": {
+				"zh-Hans": "超级健康汉堡竞赛",
+				"zh-Hant": "超健康漢堡大賽",
+				"ja": "超健康バーガーコンテスト",
+				"en": "Fast Food, Super Food!"
+			},
+			"stats": {
+				"condition": "已赢得健康汉堡竞赛",
+				"criteria": "苦味 280",
+				"reward": "洋葱×2",
+				"prize": "300,000G",
+				"again": "100,000G",
+				"effect": "24小时内客人增多（+3）",
+				"medal": "勋章3"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Contest.txt 第 7 行（编号 6）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据 IngredientParams.txt 第 195 行"
+		},
+		{
+			"id": "competition-ct7",
+			"names": {
+				"zh-Hans": "浓郁汉堡竞赛",
+				"zh-Hant": "濃郁漢堡大賽",
+				"ja": "濃厚バーガーコンテスト",
+				"en": "Thick Burger Challenge"
+			},
+			"stats": {
+				"condition": "你在浓郁镇拥有店铺",
+				"criteria": "咸味 240",
+				"reward": "炸肉排×2",
+				"prize": "300,000G",
+				"again": "150,000G",
+				"effect": "24小时内客人增多（+1）",
+				"medal": "勋章0"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Contest.txt 第 8 行（编号 7）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据 IngredientParams.txt 第 198 行"
+		},
+		{
+			"id": "competition-ct8",
+			"names": {
+				"zh-Hans": "超浓郁汉堡竞赛",
+				"zh-Hant": "超濃郁漢堡大賽",
+				"ja": "超濃厚バーガーコンテスト",
+				"en": "Destined for Density"
+			},
+			"stats": {
+				"condition": "已赢得浓郁汉堡竞赛",
+				"criteria": "咸味 300",
+				"reward": "满满的混合酱汁×2",
+				"prize": "1,000,000G",
+				"again": "200,000G",
+				"effect": "24小时内客人增多（+3）",
+				"medal": "勋章3"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Contest.txt 第 9 行（编号 8）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据 IngredientParams.txt 第 199 行"
+		},
+		{
+			"id": "competition-ct9",
+			"names": {
+				"zh-Hans": "甜品汉堡竞赛",
+				"zh-Hant": "甘甜漢堡大賽",
+				"ja": "スイーツバーガーコンテスト",
+				"en": "Sweet Burger Challenge"
+			},
+			"stats": {
+				"condition": "你在香甜镇拥有店铺",
+				"criteria": "甜味 260",
+				"reward": "樱桃×2",
+				"prize": "1,000,000G",
+				"again": "200,000G",
+				"effect": "24小时内客人增多（+1）",
+				"medal": "勋章0"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Contest.txt 第 10 行（编号 9）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据 IngredientParams.txt 第 196 行"
+		},
+		{
+			"id": "competition-ct10",
+			"names": {
+				"zh-Hans": "特别甜汉堡竞赛",
+				"zh-Hant": "超甜漢堡大賽",
+				"ja": "激甘バーガーコンテスト",
+				"en": "Sweet Tooth Committee"
+			},
+			"stats": {
+				"condition": "已赢得甜品汉堡竞赛",
+				"criteria": "甜味 300",
+				"reward": "草莓×2",
+				"prize": "1,500,000G",
+				"again": "400,000G",
+				"effect": "24小时内客人增多（+3）",
+				"medal": "勋章3"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Contest.txt 第 11 行（编号 10）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据 IngredientParams.txt 第 197 行"
+		},
+		{
+			"id": "competition-ct11",
+			"names": {
+				"zh-Hans": "中辣汉堡竞赛",
+				"zh-Hant": "中辣漢堡大賽",
+				"ja": "中辛バーガーコンテスト",
+				"en": "Spicy Burger Challenge"
+			},
+			"stats": {
+				"condition": "你在热烈市拥有店铺",
+				"criteria": "辣味 240",
+				"reward": "腊肠×2",
+				"prize": "1,500,000G",
+				"again": "300,000G",
+				"effect": "24小时内客人增多（+1）",
+				"medal": "勋章0"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Contest.txt 第 12 行（编号 11）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据 IngredientParams.txt 第 192 行"
+		},
+		{
+			"id": "competition-ct12",
+			"names": {
+				"zh-Hans": "重辣汉堡竞赛",
+				"zh-Hant": "超辣漢堡大賽",
+				"ja": "激辛バーガーコンテスト",
+				"en": "Crazy for Capsaicin"
+			},
+			"stats": {
+				"condition": "已赢得中辣汉堡竞赛",
+				"criteria": "辣味 280",
+				"reward": "辣椒×2",
+				"prize": "2,000,000G",
+				"again": "500,000G",
+				"effect": "24小时内客人增多（+3）",
+				"medal": "勋章3"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Contest.txt 第 13 行（编号 12）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据 IngredientParams.txt 第 193 行"
+		},
+		{
+			"id": "competition-ct13",
+			"names": {
+				"zh-Hans": "新人店员竞赛",
+				"zh-Hant": "新人店員大賽",
+				"ja": "新米店員コンテスト",
+				"en": "Newbie Staff Contest"
+			},
+			"stats": {
+				"reward": "饭团×2",
+				"prize": "50,000G",
+				"again": "30,000G",
+				"effect": "24小时内客人增多（+1）",
+				"medal": "勋章0"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Contest.txt 第 14 行（编号 13）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据Ingredient.txt 第 91 行（编号 174）"
+		},
+		{
+			"id": "competition-ct14",
+			"names": {
+				"zh-Hans": "店员竞赛",
+				"zh-Hant": "店員大賽",
+				"ja": "店員コンテスト",
+				"en": "Regular Staff Contest"
+			},
+			"stats": {
+				"condition": "已赢得新人店员竞赛",
+				"reward": "培根×2",
+				"prize": "300,000G",
+				"again": "150,000G",
+				"effect": "24小时内客人增多（+2）",
+				"medal": "勋章1"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Contest.txt 第 15 行（编号 14）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据Ingredient.txt 第 79 行（编号 162）、Contest.txt 第 14 行（编号 13）"
+		},
+		{
+			"id": "competition-ct15",
+			"names": {
+				"zh-Hans": "老练店员竞赛",
+				"zh-Hant": "資深店員大賽",
+				"ja": "ベテラン店員コンテスト",
+				"en": "Veteran Staff Contest"
+			},
+			"stats": {
+				"condition": "已赢得店员竞赛",
+				"reward": "炸虾×2",
+				"prize": "500,000G",
+				"again": "300,000G",
+				"effect": "24小时内客人增多（+3）",
+				"medal": "勋章2"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Contest.txt 第 16 行（编号 15）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据Ingredient.txt 第 69 行（编号 152）、Contest.txt 第 15 行（编号 14）"
+		},
+		{
+			"id": "competition-ct16",
+			"names": {
+				"zh-Hans": "超级老练店员竞赛",
+				"zh-Hant": "超資深店員大賽",
+				"ja": "超ベテラン店員コンテスト",
+				"en": "Elite Staff Contest"
+			},
+			"stats": {
+				"condition": "已赢得老练店员竞赛",
+				"reward": "奶油炖菜×2",
+				"prize": "2,000,000G",
+				"again": "1,000,000G",
+				"effect": "24小时内客人增多（+4）",
+				"medal": "勋章3"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Contest.txt 第 17 行（编号 16）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据Ingredient.txt 第 100 行（编号 183）、Contest.txt 第 16 行（编号 15）"
+		},
+		{
+			"id": "competition-ct17",
+			"names": {
+				"zh-Hans": "店员之王决定战",
+				"zh-Hant": "店員王決定賽",
+				"ja": "店員王決定戦",
+				"en": "Fast Food Thunderdome"
+			},
+			"stats": {
+				"condition": "已赢得超级老练店员竞赛",
+				"reward": "歪罗汉堡面包×2",
+				"prize": "5,000,000G",
+				"again": "3,000,000G",
+				"effect": "24小时内客人增多（+6）",
+				"medal": "勋章4"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Contest.txt 第 18 行（编号 17）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据Ingredient.txt 第 13 行（编号 12）、Contest.txt 第 17 行（编号 16）"
+		}
+	]
+}

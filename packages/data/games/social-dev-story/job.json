@@ -1,0 +1,611 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "social-dev-story",
+	"type": "job",
+	"label": "职业与进化路线",
+	"columns": {
+		"group": {
+			"label": "职业系别"
+		},
+		"rank": {
+			"label": "职业阶级"
+		},
+		"level": {
+			"label": "等级上限"
+		},
+		"next": {
+			"label": "进化职业"
+		},
+		"minCost": {
+			"label": "图鉴最低初始成本"
+		},
+		"cheapest": {
+			"label": "最低成本员工（初始）"
+		},
+		"rewardStaff": {
+			"label": "开发奖励可得员工"
+		}
+	},
+	"items": [
+		{
+			"id": "job-1",
+			"names": {
+				"zh-Hans": "创意员",
+				"ja": "ｱｲﾃﾞｱﾏﾝ",
+				"en": "Creative Staff"
+			},
+			"stats": {
+				"group": "策划",
+				"rank": 1,
+				"level": 20,
+				"next": "策划脚本师",
+				"minCost": 2,
+				"cheapest": "牧岛八子、米饭健藏、秋田雾子、岛田琪拉琳",
+				"rewardStaff": "牧岛八子、米饭健藏、秋田雾子、岛田琪拉琳、大竹秀武、毒岛典夫"
+			},
+			"note": "中文暂译。",
+			"verified": false,
+			"source": "Android 联网版 2.5.0 APK 日英语言包 xls/job.txt ID 0；https://wikiwiki.jp/kairoparknew/snsdev/06；按 staff.txt ID 27–129 的初始职业与成本汇总，开发奖励按员工获取途径筛选（https://wikiwiki.jp/kairoparknew/snsdev/05）"
+		},
+		{
+			"id": "job-2",
+			"names": {
+				"zh-Hans": "策划脚本师",
+				"ja": "企画ｽｸﾘﾌﾟﾀｰ",
+				"en": "Script Writer"
+			},
+			"stats": {
+				"group": "策划",
+				"rank": 2,
+				"level": 35,
+				"next": "策划师",
+				"minCost": 8,
+				"cheapest": "滨山鳐福、长岛汪太郎、宇佐美耳雄、乔治布兹美、酱油光代",
+				"rewardStaff": "滨山鳐福、长岛汪太郎、石川半藏门、宇佐美耳雄、乔治布兹美、酱油光代、萨摩半次郎、巴黎梦子"
+			},
+			"note": "中文暂译。",
+			"verified": false,
+			"source": "Android 联网版 2.5.0 APK 日英语言包 xls/job.txt ID 1；https://wikiwiki.jp/kairoparknew/snsdev/06；按 staff.txt ID 27–129 的初始职业与成本汇总，开发奖励按员工获取途径筛选（https://wikiwiki.jp/kairoparknew/snsdev/05）"
+		},
+		{
+			"id": "job-3",
+			"names": {
+				"zh-Hans": "策划师",
+				"ja": "ﾌﾟﾗﾝﾅｰ",
+				"en": "Planner"
+			},
+			"stats": {
+				"group": "策划",
+				"rank": 3,
+				"level": 50,
+				"next": "资深策划师",
+				"minCost": 27,
+				"cheapest": "根津米奇"
+			},
+			"note": "中文暂译。",
+			"verified": false,
+			"source": "Android 联网版 2.5.0 APK 日英语言包 xls/job.txt ID 2；https://wikiwiki.jp/kairoparknew/snsdev/06；按 staff.txt ID 27–129 的初始职业与成本汇总，开发奖励按员工获取途径筛选（https://wikiwiki.jp/kairoparknew/snsdev/05）"
+		},
+		{
+			"id": "job-4",
+			"names": {
+				"zh-Hans": "资深策划师",
+				"ja": "敏腕ﾌﾟﾗﾝﾅｰ",
+				"en": "Skilled Planner"
+			},
+			"stats": {
+				"group": "策划",
+				"rank": 4,
+				"level": 70,
+				"next": "知名策划师",
+				"minCost": 29,
+				"cheapest": "飞碟德利卡特"
+			},
+			"note": "中文暂译。",
+			"verified": false,
+			"source": "Android 联网版 2.5.0 APK 日英语言包 xls/job.txt ID 3；https://wikiwiki.jp/kairoparknew/snsdev/06；按 staff.txt ID 27–129 的初始职业与成本汇总，开发奖励按员工获取途径筛选（https://wikiwiki.jp/kairoparknew/snsdev/05）"
+		},
+		{
+			"id": "job-5",
+			"names": {
+				"zh-Hans": "知名策划师",
+				"ja": "著名ﾌﾟﾗﾝﾅｰ",
+				"en": "Senior Planner"
+			},
+			"stats": {
+				"group": "策划",
+				"rank": 5,
+				"level": 99,
+				"next": "制作人",
+				"minCost": 63,
+				"cheapest": "仙台仁"
+			},
+			"note": "中文暂译。",
+			"verified": false,
+			"source": "Android 联网版 2.5.0 APK 日英语言包 xls/job.txt ID 4；https://wikiwiki.jp/kairoparknew/snsdev/06；按 staff.txt ID 27–129 的初始职业与成本汇总，开发奖励按员工获取途径筛选（https://wikiwiki.jp/kairoparknew/snsdev/05）"
+		},
+		{
+			"id": "job-6",
+			"names": {
+				"zh-Hans": "业余程序员",
+				"ja": "ｱﾏﾁｭｱﾌﾟﾛｸﾞﾗﾏ",
+				"en": "Amateur Programmer"
+			},
+			"stats": {
+				"group": "程序",
+				"rank": 1,
+				"level": 20,
+				"next": "程序员",
+				"minCost": 2,
+				"cheapest": "犬冢波妮子、小宫山樱美、大岛哈米太郎、桃田秀彦、田中山健太",
+				"rewardStaff": "犬冢波妮子、小宫山樱美、大岛哈米太郎、桃田秀彦、田中山健太、南野克、井江野芽衣子、绅士五本木"
+			},
+			"note": "中文暂译。",
+			"verified": false,
+			"source": "Android 联网版 2.5.0 APK 日英语言包 xls/job.txt ID 5；https://wikiwiki.jp/kairoparknew/snsdev/06；按 staff.txt ID 27–129 的初始职业与成本汇总，开发奖励按员工获取途径筛选（https://wikiwiki.jp/kairoparknew/snsdev/05）"
+		},
+		{
+			"id": "job-7",
+			"names": {
+				"zh-Hans": "程序员",
+				"ja": "ﾌﾟﾛｸﾞﾗﾏ",
+				"en": "Programmer"
+			},
+			"stats": {
+				"group": "程序",
+				"rank": 2,
+				"level": 35,
+				"next": "骨干程序员",
+				"minCost": 8,
+				"cheapest": "詹姆斯太郎、原辰子、米切尔霍伊切尔",
+				"rewardStaff": "詹姆斯太郎、原辰子、东野久留米、高梨岚、小松暖洋洋、米切尔霍伊切尔、乡广子、威廉盖瑞"
+			},
+			"note": "中文暂译。",
+			"verified": false,
+			"source": "Android 联网版 2.5.0 APK 日英语言包 xls/job.txt ID 6；https://wikiwiki.jp/kairoparknew/snsdev/06；按 staff.txt ID 27–129 的初始职业与成本汇总，开发奖励按员工获取途径筛选（https://wikiwiki.jp/kairoparknew/snsdev/05）"
+		},
+		{
+			"id": "job-8",
+			"names": {
+				"zh-Hans": "骨干程序员",
+				"ja": "中堅ﾌﾟﾛｸﾞﾗﾏ",
+				"en": "Core Programmer"
+			},
+			"stats": {
+				"group": "程序",
+				"rank": 3,
+				"level": 50,
+				"next": "高级程序员",
+				"minCost": 25,
+				"cheapest": "棉花糖大王"
+			},
+			"note": "中文暂译。",
+			"verified": false,
+			"source": "Android 联网版 2.5.0 APK 日英语言包 xls/job.txt ID 7；https://wikiwiki.jp/kairoparknew/snsdev/06；按 staff.txt ID 27–129 的初始职业与成本汇总，开发奖励按员工获取途径筛选（https://wikiwiki.jp/kairoparknew/snsdev/05）"
+		},
+		{
+			"id": "job-9",
+			"names": {
+				"zh-Hans": "高级程序员",
+				"ja": "上級ﾌﾟﾛｸﾞﾗﾏ",
+				"en": "Senior Programmer"
+			},
+			"stats": {
+				"group": "程序",
+				"rank": 4,
+				"level": 70,
+				"next": "编程大师",
+				"minCost": 27,
+				"cheapest": "荒野真吾朗"
+			},
+			"note": "中文暂译。",
+			"verified": false,
+			"source": "Android 联网版 2.5.0 APK 日英语言包 xls/job.txt ID 8；https://wikiwiki.jp/kairoparknew/snsdev/06；按 staff.txt ID 27–129 的初始职业与成本汇总，开发奖励按员工获取途径筛选（https://wikiwiki.jp/kairoparknew/snsdev/05）"
+		},
+		{
+			"id": "job-10",
+			"names": {
+				"zh-Hans": "编程大师",
+				"ja": "ﾌﾟﾛｸﾞﾗﾑの達人",
+				"en": "Master Programmer"
+			},
+			"stats": {
+				"group": "程序",
+				"rank": 5,
+				"level": 99,
+				"next": "游戏总监",
+				"minCost": 63,
+				"cheapest": "舞狮姐妹、白井面包一郎"
+			},
+			"note": "中文暂译。",
+			"verified": false,
+			"source": "Android 联网版 2.5.0 APK 日英语言包 xls/job.txt ID 9；https://wikiwiki.jp/kairoparknew/snsdev/06；按 staff.txt ID 27–129 的初始职业与成本汇总，开发奖励按员工获取途径筛选（https://wikiwiki.jp/kairoparknew/snsdev/05）"
+		},
+		{
+			"id": "job-11",
+			"names": {
+				"zh-Hans": "设计师",
+				"ja": "デザイナー",
+				"en": "Designer"
+			},
+			"stats": {
+				"group": "设计",
+				"rank": 1,
+				"level": 20,
+				"next": "CG创作者",
+				"minCost": 2,
+				"cheapest": "火腿坂蜜瓜子、坛米子、梅田果冻、夏蜜柑、小日向桃",
+				"rewardStaff": "火腿坂蜜瓜子、坛米子、梅田果冻、夏蜜柑、小日向桃、江川笔美、埼玉忠夫"
+			},
+			"note": "中文暂译。",
+			"verified": false,
+			"source": "Android 联网版 2.5.0 APK 日英语言包 xls/job.txt ID 10；https://wikiwiki.jp/kairoparknew/snsdev/06；按 staff.txt ID 27–129 的初始职业与成本汇总，开发奖励按员工获取途径筛选（https://wikiwiki.jp/kairoparknew/snsdev/05）"
+		},
+		{
+			"id": "job-12",
+			"names": {
+				"zh-Hans": "CG创作者",
+				"ja": "CGｸﾘｴｲﾀｰ",
+				"en": "CG Artist"
+			},
+			"stats": {
+				"group": "设计",
+				"rank": 2,
+				"level": 35,
+				"next": "插画师",
+				"minCost": 8,
+				"cheapest": "饭岛软子、小金井美雪",
+				"rewardStaff": "饭岛软子、小金井美雪、花头良美、与那霸蛇雄、迈克春夫"
+			},
+			"note": "中文暂译。",
+			"verified": false,
+			"source": "Android 联网版 2.5.0 APK 日英语言包 xls/job.txt ID 11；https://wikiwiki.jp/kairoparknew/snsdev/06；按 staff.txt ID 27–129 的初始职业与成本汇总，开发奖励按员工获取途径筛选（https://wikiwiki.jp/kairoparknew/snsdev/05）"
+		},
+		{
+			"id": "job-13",
+			"names": {
+				"zh-Hans": "插画师",
+				"ja": "ｲﾗｽﾄﾚｰﾀｰ",
+				"en": "Illustrator"
+			},
+			"stats": {
+				"group": "设计",
+				"rank": 3,
+				"level": 50,
+				"next": "3D设计师",
+				"minCost": 19,
+				"cheapest": "大塚巨人"
+			},
+			"note": "中文暂译。",
+			"verified": false,
+			"source": "Android 联网版 2.5.0 APK 日英语言包 xls/job.txt ID 12；https://wikiwiki.jp/kairoparknew/snsdev/06；按 staff.txt ID 27–129 的初始职业与成本汇总，开发奖励按员工获取途径筛选（https://wikiwiki.jp/kairoparknew/snsdev/05）"
+		},
+		{
+			"id": "job-14",
+			"names": {
+				"zh-Hans": "3D设计师",
+				"ja": "3Dﾃﾞｻﾞｲﾅｰ",
+				"en": "3D Designer"
+			},
+			"stats": {
+				"group": "设计",
+				"rank": 4,
+				"level": 70,
+				"next": "角色设计师",
+				"minCost": 36,
+				"cheapest": "森田企鹅"
+			},
+			"note": "中文暂译。",
+			"verified": false,
+			"source": "Android 联网版 2.5.0 APK 日英语言包 xls/job.txt ID 13；https://wikiwiki.jp/kairoparknew/snsdev/06；按 staff.txt ID 27–129 的初始职业与成本汇总，开发奖励按员工获取途径筛选（https://wikiwiki.jp/kairoparknew/snsdev/05）"
+		},
+		{
+			"id": "job-15",
+			"names": {
+				"zh-Hans": "角色设计师",
+				"ja": "ｷｬﾗｸﾀﾃﾞｻﾞｲﾅｰ",
+				"en": "Character Designer"
+			},
+			"stats": {
+				"group": "设计",
+				"rank": 5,
+				"level": 99,
+				"next": "美术总监",
+				"minCost": 70,
+				"cheapest": "千叶县、仓鼠公主、梅塔博克"
+			},
+			"note": "中文暂译。",
+			"verified": false,
+			"source": "Android 联网版 2.5.0 APK 日英语言包 xls/job.txt ID 14；https://wikiwiki.jp/kairoparknew/snsdev/06；按 staff.txt ID 27–129 的初始职业与成本汇总，开发奖励按员工获取途径筛选（https://wikiwiki.jp/kairoparknew/snsdev/05）"
+		},
+		{
+			"id": "job-16",
+			"names": {
+				"zh-Hans": "钢琴爱好者",
+				"ja": "ピアノ経験者",
+				"en": "Piano Player"
+			},
+			"stats": {
+				"group": "音效",
+				"rank": 1,
+				"level": 20,
+				"next": "见习作曲家",
+				"minCost": 2,
+				"cheapest": "惠比寿普雷斯雄、大藤水晶",
+				"rewardStaff": "惠比寿普雷斯雄、大藤水晶、光山源二"
+			},
+			"note": "中文暂译。",
+			"verified": false,
+			"source": "Android 联网版 2.5.0 APK 日英语言包 xls/job.txt ID 15；https://wikiwiki.jp/kairoparknew/snsdev/06；按 staff.txt ID 27–129 的初始职业与成本汇总，开发奖励按员工获取途径筛选（https://wikiwiki.jp/kairoparknew/snsdev/05）"
+		},
+		{
+			"id": "job-17",
+			"names": {
+				"zh-Hans": "见习作曲家",
+				"ja": "見習い作曲家",
+				"en": "Novice Composer"
+			},
+			"stats": {
+				"group": "音效",
+				"rank": 2,
+				"level": 35,
+				"next": "词曲作者",
+				"minCost": 8,
+				"cheapest": "水田鼹朗",
+				"rewardStaff": "杉本义雄、水田鼹朗、泡泡糖美"
+			},
+			"note": "中文暂译。",
+			"verified": false,
+			"source": "Android 联网版 2.5.0 APK 日英语言包 xls/job.txt ID 16；https://wikiwiki.jp/kairoparknew/snsdev/06；按 staff.txt ID 27–129 的初始职业与成本汇总，开发奖励按员工获取途径筛选（https://wikiwiki.jp/kairoparknew/snsdev/05）"
+		},
+		{
+			"id": "job-18",
+			"names": {
+				"zh-Hans": "词曲作者",
+				"ja": "ｿﾝｸﾞﾗｲﾀｰ",
+				"en": "Song Writer"
+			},
+			"stats": {
+				"group": "音效",
+				"rank": 3,
+				"level": 50,
+				"next": "音效师",
+				"minCost": 23,
+				"cheapest": "寿司猫田三十朗"
+			},
+			"note": "中文暂译。",
+			"verified": false,
+			"source": "Android 联网版 2.5.0 APK 日英语言包 xls/job.txt ID 17；https://wikiwiki.jp/kairoparknew/snsdev/06；按 staff.txt ID 27–129 的初始职业与成本汇总，开发奖励按员工获取途径筛选（https://wikiwiki.jp/kairoparknew/snsdev/05）"
+		},
+		{
+			"id": "job-19",
+			"names": {
+				"zh-Hans": "音效师",
+				"ja": "ｻｳﾝﾄﾞｸﾘｴｲﾀ",
+				"en": "SFX Engineer"
+			},
+			"stats": {
+				"group": "音效",
+				"rank": 4,
+				"level": 70,
+				"next": "音乐家",
+				"minCost": 40,
+				"cheapest": "苔口木偶"
+			},
+			"note": "中文暂译。",
+			"verified": false,
+			"source": "Android 联网版 2.5.0 APK 日英语言包 xls/job.txt ID 18；https://wikiwiki.jp/kairoparknew/snsdev/06；按 staff.txt ID 27–129 的初始职业与成本汇总，开发奖励按员工获取途径筛选（https://wikiwiki.jp/kairoparknew/snsdev/05）"
+		},
+		{
+			"id": "job-20",
+			"names": {
+				"zh-Hans": "音乐家",
+				"ja": "ﾐｭｰｼﾞｼｬﾝ",
+				"en": "Musician"
+			},
+			"stats": {
+				"group": "音效",
+				"rank": 5,
+				"level": 99,
+				"next": "世界级音乐家",
+				"minCost": 70,
+				"cheapest": "小开罗君、桃子酱、熊猫隆"
+			},
+			"note": "中文暂译。",
+			"verified": false,
+			"source": "Android 联网版 2.5.0 APK 日英语言包 xls/job.txt ID 19；https://wikiwiki.jp/kairoparknew/snsdev/06；按 staff.txt ID 27–129 的初始职业与成本汇总，开发奖励按员工获取途径筛选（https://wikiwiki.jp/kairoparknew/snsdev/05）"
+		},
+		{
+			"id": "job-21",
+			"names": {
+				"zh-Hans": "见习工程师",
+				"ja": "見習いｴﾝｼﾞﾆｱ",
+				"en": "Novice Engineer"
+			},
+			"stats": {
+				"group": "网络",
+				"rank": 1,
+				"level": 20,
+				"next": "系统工程师",
+				"minCost": 2,
+				"cheapest": "山田糊涂介",
+				"rewardStaff": "山田糊涂介、仓田进、赤井西葫芦"
+			},
+			"note": "中文暂译。",
+			"verified": false,
+			"source": "Android 联网版 2.5.0 APK 日英语言包 xls/job.txt ID 20；https://wikiwiki.jp/kairoparknew/snsdev/06；按 staff.txt ID 27–129 的初始职业与成本汇总，开发奖励按员工获取途径筛选（https://wikiwiki.jp/kairoparknew/snsdev/05）"
+		},
+		{
+			"id": "job-22",
+			"names": {
+				"zh-Hans": "系统工程师",
+				"ja": "ｼｽﾃﾑｴﾝｼﾞﾆｱ",
+				"en": "System Engineer"
+			},
+			"stats": {
+				"group": "网络",
+				"rank": 2,
+				"level": 35,
+				"next": "服务器管理员",
+				"minCost": 8,
+				"cheapest": "松山六月、绳文太郎",
+				"rewardStaff": "松山六月、鲜摘新鲜、朝龙翔造、绳文太郎、我田引水、霍利堀米"
+			},
+			"note": "中文暂译。",
+			"verified": false,
+			"source": "Android 联网版 2.5.0 APK 日英语言包 xls/job.txt ID 21；https://wikiwiki.jp/kairoparknew/snsdev/06；按 staff.txt ID 27–129 的初始职业与成本汇总，开发奖励按员工获取途径筛选（https://wikiwiki.jp/kairoparknew/snsdev/05）"
+		},
+		{
+			"id": "job-23",
+			"names": {
+				"zh-Hans": "服务器管理员",
+				"ja": "ｻｰﾊﾞｰ管理者",
+				"en": "Server Admin"
+			},
+			"stats": {
+				"group": "网络",
+				"rank": 3,
+				"level": 50,
+				"next": "操作系统开发者",
+				"minCost": 25,
+				"cheapest": "羊驼田爱丽丝"
+			},
+			"note": "中文暂译。",
+			"verified": false,
+			"source": "Android 联网版 2.5.0 APK 日英语言包 xls/job.txt ID 22；https://wikiwiki.jp/kairoparknew/snsdev/06；按 staff.txt ID 27–129 的初始职业与成本汇总，开发奖励按员工获取途径筛选（https://wikiwiki.jp/kairoparknew/snsdev/05）"
+		},
+		{
+			"id": "job-24",
+			"names": {
+				"zh-Hans": "操作系统开发者",
+				"ja": "OS開発者",
+				"en": "OS Dev"
+			},
+			"stats": {
+				"group": "网络",
+				"rank": 4,
+				"level": 70,
+				"next": "硬件工程师",
+				"minCost": 27,
+				"cheapest": "双门冰箱"
+			},
+			"note": "中文暂译。",
+			"verified": false,
+			"source": "Android 联网版 2.5.0 APK 日英语言包 xls/job.txt ID 23；https://wikiwiki.jp/kairoparknew/snsdev/06；按 staff.txt ID 27–129 的初始职业与成本汇总，开发奖励按员工获取途径筛选（https://wikiwiki.jp/kairoparknew/snsdev/05）"
+		},
+		{
+			"id": "job-25",
+			"names": {
+				"zh-Hans": "硬件工程师",
+				"ja": "ﾊｰﾄﾞｴﾝｼﾞﾆｱ",
+				"en": "Hardware Engineer"
+			},
+			"stats": {
+				"group": "网络",
+				"rank": 5,
+				"level": 99,
+				"next": "超级黑客",
+				"minCost": 60,
+				"cheapest": "大章鱼康夫"
+			},
+			"note": "中文暂译。",
+			"verified": false,
+			"source": "Android 联网版 2.5.0 APK 日英语言包 xls/job.txt ID 24；https://wikiwiki.jp/kairoparknew/snsdev/06；按 staff.txt ID 27–129 的初始职业与成本汇总，开发奖励按员工获取途径筛选（https://wikiwiki.jp/kairoparknew/snsdev/05）"
+		},
+		{
+			"id": "job-26",
+			"names": {
+				"zh-Hans": "世界级音乐家",
+				"ja": "世界的音楽家",
+				"en": "World-Class Musician"
+			},
+			"stats": {
+				"group": "音效",
+				"rank": 6,
+				"level": 99,
+				"next": "创意员",
+				"minCost": 70,
+				"cheapest": "开罗君"
+			},
+			"note": "中文暂译。",
+			"verified": false,
+			"source": "Android 联网版 2.5.0 APK 日英语言包 xls/job.txt ID 25；https://wikiwiki.jp/kairoparknew/snsdev/06；按 staff.txt ID 27–129 的初始职业与成本汇总，开发奖励按员工获取途径筛选（https://wikiwiki.jp/kairoparknew/snsdev/05）"
+		},
+		{
+			"id": "job-27",
+			"names": {
+				"zh-Hans": "超级黑客",
+				"ja": "ｽｰﾊﾟｰﾊｯｶｰ",
+				"en": "Super Hacker"
+			},
+			"stats": {
+				"group": "网络",
+				"rank": 6,
+				"level": 99,
+				"next": "设计师",
+				"minCost": 70,
+				"cheapest": "歪罗君"
+			},
+			"note": "中文暂译。",
+			"verified": false,
+			"source": "Android 联网版 2.5.0 APK 日英语言包 xls/job.txt ID 26；https://wikiwiki.jp/kairoparknew/snsdev/06；按 staff.txt ID 27–129 的初始职业与成本汇总，开发奖励按员工获取途径筛选（https://wikiwiki.jp/kairoparknew/snsdev/05）"
+		},
+		{
+			"id": "job-28",
+			"names": {
+				"zh-Hans": "游戏总监",
+				"ja": "ﾃﾞｨﾚｸﾀｰ",
+				"en": "Director"
+			},
+			"stats": {
+				"group": "程序",
+				"rank": 6,
+				"level": 99,
+				"next": "见习工程师",
+				"minCost": 70,
+				"cheapest": "森野熊大"
+			},
+			"note": "中文暂译。",
+			"verified": false,
+			"source": "Android 联网版 2.5.0 APK 日英语言包 xls/job.txt ID 27；https://wikiwiki.jp/kairoparknew/snsdev/06；按 staff.txt ID 27–129 的初始职业与成本汇总，开发奖励按员工获取途径筛选（https://wikiwiki.jp/kairoparknew/snsdev/05）"
+		},
+		{
+			"id": "job-29",
+			"names": {
+				"zh-Hans": "美术总监",
+				"ja": "ｱｰﾄﾃﾞｨﾚｸﾀｰ",
+				"en": "Art Director"
+			},
+			"stats": {
+				"group": "设计",
+				"rank": 6,
+				"level": 99,
+				"next": "钢琴爱好者",
+				"minCost": 70,
+				"cheapest": "黑猩猩G"
+			},
+			"note": "中文暂译。",
+			"verified": false,
+			"source": "Android 联网版 2.5.0 APK 日英语言包 xls/job.txt ID 28；https://wikiwiki.jp/kairoparknew/snsdev/06；按 staff.txt ID 27–129 的初始职业与成本汇总，开发奖励按员工获取途径筛选（https://wikiwiki.jp/kairoparknew/snsdev/05）"
+		},
+		{
+			"id": "job-30",
+			"names": {
+				"zh-Hans": "制作人",
+				"ja": "ﾌﾟﾛﾃﾞｭｰｻｰ",
+				"en": "Producer"
+			},
+			"stats": {
+				"group": "策划",
+				"rank": 6,
+				"level": 99,
+				"next": "程序员",
+				"minCost": 70,
+				"cheapest": "软子公主"
+			},
+			"note": "中文暂译。",
+			"verified": false,
+			"source": "Android 联网版 2.5.0 APK 日英语言包 xls/job.txt ID 29；https://wikiwiki.jp/kairoparknew/snsdev/06；按 staff.txt ID 27–129 的初始职业与成本汇总，开发奖励按员工获取途径筛选（https://wikiwiki.jp/kairoparknew/snsdev/05）"
+		}
+	]
+}

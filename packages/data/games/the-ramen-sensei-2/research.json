@@ -1,0 +1,4302 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "the-ramen-sensei-2",
+	"type": "research",
+	"label": "地区投资计划与进货（暂译）",
+	"columns": {
+		"area": {
+			"label": "投资营业地区"
+		},
+		"donor": {
+			"label": "投资计划赠礼人"
+		},
+		"levels": {
+			"label": "投资等级数"
+		},
+		"customers": {
+			"label": "新顾客"
+		},
+		"material": {
+			"label": "新食材"
+		},
+		"topping": {
+			"label": "投资后进货的配料"
+		},
+		"decor": {
+			"label": "投资表关联的馆内设施"
+		},
+		"prior": {
+			"label": "前置投资"
+		}
+	},
+	"items": [
+		{
+			"id": "invest-100",
+			"names": {
+				"zh-Hans": "住宅区（北海道西北）",
+				"ja": "住宅地",
+				"en": "Houses"
+			},
+			"category": "北海道",
+			"stats": {
+				"area": "北海道西北",
+				"levels": 4,
+				"donor": "大学生（北海道西北）",
+				"customers": "工程师（北海道西北）、诗人（北海道西北）、警察（北海道西北）、游客（北海道西北）"
+			},
+			"unlock": {
+				"zh-Hans": "大学生（北海道西北）第1次赠礼。在北海道西北营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 0、invest_build.txt ID 100（简中暂译）；customer.txt ID 0 第1次赠礼 → fixevent.txt ID 212",
+			"note": "按 Lv1 至 Lv4 排列，每级新增一位顾客。"
+		},
+		{
+			"id": "invest-104",
+			"names": {
+				"zh-Hans": "宽阔农田（北海道西北）",
+				"ja": "ﾋﾛｰｲ畑",
+				"en": "Vastgreen Field"
+			},
+			"category": "北海道",
+			"stats": {
+				"area": "北海道西北",
+				"levels": 3,
+				"donor": "女大学生（北海道西北）"
+			},
+			"unlock": {
+				"zh-Hans": "女大学生（北海道西北）第2次赠礼。在北海道西北营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 0、invest_build.txt ID 104（简中暂译）；customer.txt ID 5 第2次赠礼 → fixevent.txt ID 1293"
+		},
+		{
+			"id": "invest-105",
+			"names": {
+				"zh-Hans": "寒冷农田（北海道西北）",
+				"ja": "ｻｰﾑｲ畑",
+				"en": "Flowerdale Field"
+			},
+			"category": "北海道",
+			"stats": {
+				"area": "北海道西北",
+				"levels": 3,
+				"donor": "女孩（北海道西北）"
+			},
+			"unlock": {
+				"zh-Hans": "女孩（北海道西北）第2次赠礼。在北海道西北营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 0、invest_build.txt ID 105（简中暂译）；customer.txt ID 4 第2次赠礼 → fixevent.txt ID 1294"
+		},
+		{
+			"id": "invest-115",
+			"names": {
+				"zh-Hans": "丰收稻田（北海道西北）",
+				"ja": "ﾐﾉﾘ米畑",
+				"en": "Huskyhusk Field"
+			},
+			"category": "北海道",
+			"stats": {
+				"area": "北海道西北",
+				"levels": 3,
+				"donor": "诗人（北海道西北）",
+				"prior": "住宅区（北海道西北）"
+			},
+			"unlock": {
+				"zh-Hans": "诗人（北海道西北）第1次赠礼。在北海道西北营业，投资当地住宅区至 Lv2。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 0、invest_build.txt ID 115（简中暂译）；customer.txt ID 6 第1次赠礼 → fixevent.txt ID 1304"
+		},
+		{
+			"id": "invest-124",
+			"names": {
+				"zh-Hans": "钟楼（北海道西北）",
+				"ja": "時計台",
+				"en": "Clocktower"
+			},
+			"category": "北海道",
+			"stats": {
+				"area": "北海道西北",
+				"levels": 2,
+				"donor": "勤奋学生（北海道西北）",
+				"decor": "最新游戏"
+			},
+			"unlock": {
+				"zh-Hans": "勤奋学生（北海道西北）第1次赠礼。在北海道西北营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 0、invest_build.txt ID 124（简中暂译）；customer.txt ID 1 第1次赠礼 → fixevent.txt ID 472；mapchip.txt ID 269",
+			"note": "投资表第1级列出最新游戏，其他获取条件见设施图鉴。"
+		},
+		{
+			"id": "invest-126",
+			"names": {
+				"zh-Hans": "丰收港（北海道西北）",
+				"ja": "ﾀｲﾘｮｳ港",
+				"en": "Tides Harbor"
+			},
+			"category": "北海道",
+			"stats": {
+				"area": "北海道西北",
+				"levels": 3,
+				"material": "干贝"
+			},
+			"unlock": {
+				"zh-Hans": "对应北海道西北的地区事件。触发条件待确认。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 0、invest_build.txt ID 126（简中暂译）；fixevent.txt ID 508；fixevent.txt ID 1119 → talk.txt ID 346；soupmaterial.txt ID 20",
+			"note": "完成投资后去南瓜食材店购买干贝。"
+		},
+		{
+			"id": "invest-200",
+			"names": {
+				"zh-Hans": "住宅区（青森县）",
+				"ja": "住宅地",
+				"en": "Houses"
+			},
+			"category": "东北",
+			"stats": {
+				"area": "青森县",
+				"levels": 4,
+				"donor": "销售员（青森县）",
+				"customers": "新闻记者（青森县）、小说家（青森县）、钓鱼人（青森县）、甜点师（青森县）"
+			},
+			"unlock": {
+				"zh-Hans": "销售员（青森县）第1次赠礼。在青森县营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 1、invest_build.txt ID 200（简中暂译）；customer.txt ID 32 第1次赠礼 → fixevent.txt ID 228",
+			"note": "按 Lv1 至 Lv4 排列，每级新增一位顾客。"
+		},
+		{
+			"id": "invest-213",
+			"names": {
+				"zh-Hans": "苹果园（青森县）",
+				"ja": "りんご畑",
+				"en": "Apple Orchard"
+			},
+			"category": "东北",
+			"stats": {
+				"area": "青森县",
+				"levels": 1,
+				"donor": "家庭主妇（青森县）"
+			},
+			"unlock": {
+				"zh-Hans": "家庭主妇（青森县）第1次赠礼。在青森县营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 1、invest_build.txt ID 213（简中暂译）；customer.txt ID 37 第1次赠礼 → fixevent.txt ID 473"
+		},
+		{
+			"id": "invest-214",
+			"names": {
+				"zh-Hans": "大蒜田（青森县）",
+				"ja": "ﾆﾝﾆｸ畑",
+				"en": "Garlic Patch"
+			},
+			"category": "东北",
+			"stats": {
+				"area": "青森县",
+				"levels": 1,
+				"donor": "家庭主妇（青森县）"
+			},
+			"unlock": {
+				"zh-Hans": "家庭主妇（青森县）第2次赠礼。在青森县营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 1、invest_build.txt ID 214（简中暂译）；customer.txt ID 37 第2次赠礼 → fixevent.txt ID 1322"
+		},
+		{
+			"id": "invest-215",
+			"names": {
+				"zh-Hans": "边陲灯塔（青森县）",
+				"ja": "ﾊｼﾞｯｺ灯台",
+				"en": "Stormy Coast Lighthouse"
+			},
+			"category": "东北",
+			"stats": {
+				"area": "青森县",
+				"levels": 1,
+				"donor": "新闻记者（青森县）",
+				"prior": "住宅区（青森县）"
+			},
+			"unlock": {
+				"zh-Hans": "新闻记者（青森县）第1次赠礼。在青森县营业，投资当地住宅区至 Lv1。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 1、invest_build.txt ID 215（简中暂译）；customer.txt ID 34 第1次赠礼 → fixevent.txt ID 1323"
+		},
+		{
+			"id": "invest-216",
+			"names": {
+				"zh-Hans": "隐居地藏（青森县）",
+				"ja": "ﾋｯｿﾘ地蔵",
+				"en": "Jizo Statue"
+			},
+			"category": "东北",
+			"stats": {
+				"area": "青森县",
+				"levels": 1,
+				"material": "酱油汁"
+			},
+			"unlock": {
+				"zh-Hans": "对应青森县的地区事件。触发条件待确认。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 1、invest_build.txt ID 216（简中暂译）；fixevent.txt ID 510；fixevent.txt ID 1119 → talk.txt ID 346；soupmaterial.txt ID 28",
+			"note": "完成投资后去南瓜食材店购买酱油汁。"
+		},
+		{
+			"id": "invest-217",
+			"names": {
+				"zh-Hans": "五环大楼（青森县）",
+				"ja": "ｺﾞﾘﾝビル",
+				"en": "Olympus Building"
+			},
+			"category": "东北",
+			"stats": {
+				"area": "青森县",
+				"levels": 1,
+				"donor": "游戏玩家（青森县）"
+			},
+			"unlock": {
+				"zh-Hans": "游戏玩家（青森县）第2次赠礼。在青森县营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 1、invest_build.txt ID 217（简中暂译）；customer.txt ID 33 第2次赠礼 → fixevent.txt ID 1324"
+		},
+		{
+			"id": "invest-218",
+			"names": {
+				"zh-Hans": "炙烤港（青森县）",
+				"ja": "あぶり港",
+				"en": "Flamegrill Harbor"
+			},
+			"category": "东北",
+			"stats": {
+				"area": "青森县",
+				"levels": 3,
+				"donor": "女白领（青森县）"
+			},
+			"unlock": {
+				"zh-Hans": "女白领（青森县）第2次赠礼。在青森县营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 1、invest_build.txt ID 218（简中暂译）；customer.txt ID 36 第2次赠礼 → fixevent.txt ID 1325"
+		},
+		{
+			"id": "invest-201",
+			"names": {
+				"zh-Hans": "住宅区（岩手县）",
+				"ja": "住宅地",
+				"en": "Houses"
+			},
+			"category": "东北",
+			"stats": {
+				"area": "岩手县",
+				"levels": 4,
+				"donor": "女孩（岩手县）",
+				"customers": "工地主管（岩手县）、配音演员（岩手县）、公务员（岩手县）、药剂师（岩手县）"
+			},
+			"unlock": {
+				"zh-Hans": "女孩（岩手县）第1次赠礼。在岩手县营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 2、invest_build.txt ID 201（简中暂译）；customer.txt ID 44 第1次赠礼 → fixevent.txt ID 232",
+			"note": "按 Lv1 至 Lv4 排列，每级新增一位顾客。"
+		},
+		{
+			"id": "invest-206",
+			"names": {
+				"zh-Hans": "睡意农田（岩手县）",
+				"ja": "ﾈﾌﾞﾃｲ畑",
+				"en": "Seedling Field"
+			},
+			"category": "东北",
+			"stats": {
+				"area": "岩手县",
+				"levels": 3,
+				"donor": "工地主管（岩手县）",
+				"prior": "住宅区（岩手县）"
+			},
+			"unlock": {
+				"zh-Hans": "工地主管（岩手县）第1次赠礼。在岩手县营业，投资当地住宅区至 Lv1。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 2、invest_build.txt ID 206（简中暂译）；customer.txt ID 42 第1次赠礼 → fixevent.txt ID 1315"
+		},
+		{
+			"id": "invest-219",
+			"names": {
+				"zh-Hans": "牛奶牧场（岩手县）",
+				"ja": "ﾐﾙｸﾙ牧場",
+				"en": "Cowabunga Dairy"
+			},
+			"category": "东北",
+			"stats": {
+				"area": "岩手县",
+				"levels": 1,
+				"donor": "厨师（岩手县）"
+			},
+			"unlock": {
+				"zh-Hans": "厨师（岩手县）第1次赠礼。在岩手县营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 2、invest_build.txt ID 219（简中暂译）；customer.txt ID 41 第1次赠礼 → fixevent.txt ID 1326"
+		},
+		{
+			"id": "invest-220",
+			"names": {
+				"zh-Hans": "年糕店（岩手县）",
+				"ja": "うまﾓﾁ屋",
+				"en": "Moreish Mochi"
+			},
+			"category": "东北",
+			"stats": {
+				"area": "岩手县",
+				"levels": 1,
+				"donor": "女孩（岩手县）",
+				"topping": "年糕"
+			},
+			"unlock": {
+				"zh-Hans": "女孩（岩手县）第2次赠礼。在岩手县营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 2、invest_build.txt ID 220（简中暂译）；customer.txt ID 44 第2次赠礼 → fixevent.txt ID 1327；fixevent.txt ID 1118 → talk.txt ID 345；topping.txt ID 55",
+			"note": "完成投资后去南瓜食材店购买年糕。"
+		},
+		{
+			"id": "invest-221",
+			"names": {
+				"zh-Hans": "养殖场（岩手县）",
+				"ja": "養殖場",
+				"en": "Fish Farm"
+			},
+			"category": "东北",
+			"stats": {
+				"area": "岩手县",
+				"levels": 1,
+				"donor": "便利店店员（岩手县）"
+			},
+			"unlock": {
+				"zh-Hans": "便利店店员（岩手县）第1次赠礼。在岩手县营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 2、invest_build.txt ID 221（简中暂译）；customer.txt ID 45 第1次赠礼 → fixevent.txt ID 1328"
+		},
+		{
+			"id": "invest-222",
+			"names": {
+				"zh-Hans": "岩手港（岩手县）",
+				"ja": "ｲﾜｰﾃ港",
+				"en": "Rockcliff Harbor"
+			},
+			"category": "东北",
+			"stats": {
+				"area": "岩手县",
+				"levels": 3,
+				"donor": "配音演员（岩手县）",
+				"prior": "住宅区（岩手县）"
+			},
+			"unlock": {
+				"zh-Hans": "配音演员（岩手县）第1次赠礼。在岩手县营业，投资当地住宅区至 Lv2。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 2、invest_build.txt ID 222（简中暂译）；customer.txt ID 46 第1次赠礼 → fixevent.txt ID 475"
+		},
+		{
+			"id": "invest-204",
+			"names": {
+				"zh-Hans": "住宅区（宫城县）",
+				"ja": "住宅地",
+				"en": "Houses"
+			},
+			"category": "东北",
+			"stats": {
+				"area": "宫城县",
+				"levels": 4,
+				"donor": "艺术家（宫城县）",
+				"customers": "教授（宫城县）、美发师（宫城县）、部长（宫城县）、木偶工匠（宫城县）"
+			},
+			"unlock": {
+				"zh-Hans": "艺术家（宫城县）第1次赠礼。在宫城县营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 3、invest_build.txt ID 204（简中暂译）；customer.txt ID 60 第1次赠礼 → fixevent.txt ID 240",
+			"note": "按 Lv1 至 Lv4 排列，每级新增一位顾客。"
+		},
+		{
+			"id": "invest-225",
+			"names": {
+				"zh-Hans": "向日葵田（宫城县）",
+				"ja": "ﾋﾏﾜﾘ畑",
+				"en": "Sunflower Field"
+			},
+			"category": "东北",
+			"stats": {
+				"area": "宫城县",
+				"levels": 1,
+				"donor": "老人（宫城县）"
+			},
+			"unlock": {
+				"zh-Hans": "老人（宫城县）第1次赠礼。在宫城县营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 3、invest_build.txt ID 225（简中暂译）；customer.txt ID 57 第1次赠礼 → fixevent.txt ID 1330"
+		},
+		{
+			"id": "invest-226",
+			"names": {
+				"zh-Hans": "畅游港（宫城县）",
+				"ja": "ｽｲｽｲ港",
+				"en": "Ploppy Harbor"
+			},
+			"category": "东北",
+			"stats": {
+				"area": "宫城县",
+				"levels": 3,
+				"donor": "大学生（宫城县）",
+				"topping": "菠菜"
+			},
+			"unlock": {
+				"zh-Hans": "大学生（宫城县）第1次赠礼。在宫城县营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 3、invest_build.txt ID 226（简中暂译）；customer.txt ID 56 第1次赠礼 → fixevent.txt ID 1331；fixevent.txt ID 1118 → talk.txt ID 345；topping.txt ID 11",
+			"note": "完成投资后去南瓜食材店购买菠菜。"
+		},
+		{
+			"id": "invest-227",
+			"names": {
+				"zh-Hans": "餐厅大楼（宫城县）",
+				"ja": "ﾚｽﾄﾗビル",
+				"en": "Food Mall"
+			},
+			"category": "东北",
+			"stats": {
+				"area": "宫城县",
+				"levels": 2,
+				"donor": "美发师（宫城县）",
+				"prior": "住宅区（宫城县）",
+				"topping": "蛋黄"
+			},
+			"unlock": {
+				"zh-Hans": "美发师（宫城县）第1次赠礼。在宫城县营业，投资当地住宅区至 Lv2。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 3、invest_build.txt ID 227（简中暂译）；customer.txt ID 62 第1次赠礼 → fixevent.txt ID 1332；fixevent.txt ID 1118 → talk.txt ID 345；topping.txt ID 9",
+			"note": "完成投资后去南瓜食材店购买蛋黄。"
+		},
+		{
+			"id": "invest-228",
+			"names": {
+				"zh-Hans": "八木大楼（宫城县）",
+				"ja": "八木ビル",
+				"en": "Skyhigh Building"
+			},
+			"category": "东北",
+			"stats": {
+				"area": "宫城县",
+				"levels": 1,
+				"donor": "教授（宫城县）",
+				"prior": "住宅区（宫城县）"
+			},
+			"unlock": {
+				"zh-Hans": "教授（宫城县）第2次赠礼。在宫城县营业，投资当地住宅区至 Lv1。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 3、invest_build.txt ID 228（简中暂译）；customer.txt ID 58 第2次赠礼 → fixevent.txt ID 1333"
+		},
+		{
+			"id": "invest-202",
+			"names": {
+				"zh-Hans": "住宅区（秋田县）",
+				"ja": "住宅地",
+				"en": "Houses"
+			},
+			"category": "东北",
+			"stats": {
+				"area": "秋田县",
+				"levels": 4,
+				"donor": "男孩（秋田县）",
+				"customers": "播音员（秋田县）、杂志记者（秋田县）、法官（秋田县）、绘本作家（秋田县）"
+			},
+			"unlock": {
+				"zh-Hans": "男孩（秋田县）第1次赠礼。在秋田县营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 4、invest_build.txt ID 202（简中暂译）；customer.txt ID 48 第1次赠礼 → fixevent.txt ID 236",
+			"note": "按 Lv1 至 Lv4 排列，每级新增一位顾客。"
+		},
+		{
+			"id": "invest-210",
+			"names": {
+				"zh-Hans": "大份农田（秋田县）",
+				"ja": "ｵｵﾓﾘ畑",
+				"en": "Goodcrop Field"
+			},
+			"category": "东北",
+			"stats": {
+				"area": "秋田县",
+				"levels": 3,
+				"donor": "公司高管（秋田县）"
+			},
+			"unlock": {
+				"zh-Hans": "公司高管（秋田县）第1次赠礼。在秋田县营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 4、invest_build.txt ID 210（简中暂译）；customer.txt ID 49 第1次赠礼 → fixevent.txt ID 1319"
+		},
+		{
+			"id": "invest-211",
+			"names": {
+				"zh-Hans": "特大份农田（秋田县）",
+				"ja": "ﾄｸﾓﾘ畑",
+				"en": "Highgrow Field"
+			},
+			"category": "东北",
+			"stats": {
+				"area": "秋田县",
+				"levels": 3,
+				"donor": "老人（秋田县）"
+			},
+			"unlock": {
+				"zh-Hans": "老人（秋田县）第1次赠礼。在秋田县营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 4、invest_build.txt ID 211（简中暂译）；customer.txt ID 52 第1次赠礼 → fixevent.txt ID 1320"
+		},
+		{
+			"id": "invest-212",
+			"names": {
+				"zh-Hans": "烤米棒店（秋田县）",
+				"ja": "ｷﾘﾀﾝﾎﾟ屋",
+				"en": "Kiritanpo Shop"
+			},
+			"category": "东北",
+			"stats": {
+				"area": "秋田县",
+				"levels": 1,
+				"donor": "男孩（秋田县）",
+				"topping": "烤米棒"
+			},
+			"unlock": {
+				"zh-Hans": "男孩（秋田县）第2次赠礼。在秋田县营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 4、invest_build.txt ID 212（简中暂译）；customer.txt ID 48 第2次赠礼 → fixevent.txt ID 1321；fixevent.txt ID 1118 → talk.txt ID 345；topping.txt ID 56",
+			"note": "完成投资后去南瓜食材店购买烤米棒。"
+		},
+		{
+			"id": "invest-203",
+			"names": {
+				"zh-Hans": "住宅区（山形县）",
+				"ja": "住宅地",
+				"en": "Houses"
+			},
+			"category": "东北",
+			"stats": {
+				"area": "山形县",
+				"levels": 4,
+				"donor": "兼职店员（山形县）",
+				"customers": "剧团成员（山形县）、老板娘（山形县）、滑雪选手（山形县）、服装店员（山形县）"
+			},
+			"unlock": {
+				"zh-Hans": "兼职店员（山形县）第1次赠礼。在山形县营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 5、invest_build.txt ID 203（简中暂译）；customer.txt ID 64 第1次赠礼 → fixevent.txt ID 244",
+			"note": "按 Lv1 至 Lv4 排列，每级新增一位顾客。"
+		},
+		{
+			"id": "invest-207",
+			"names": {
+				"zh-Hans": "筑田（山形县）",
+				"ja": "ﾂｸ畑",
+				"en": "Patchwork Field"
+			},
+			"category": "东北",
+			"stats": {
+				"area": "山形县",
+				"levels": 3,
+				"donor": "兼职店员（山形县）"
+			},
+			"unlock": {
+				"zh-Hans": "兼职店员（山形县）第2次赠礼。在山形县营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 5、invest_build.txt ID 207（简中暂译）；customer.txt ID 64 第2次赠礼 → fixevent.txt ID 1316"
+		},
+		{
+			"id": "invest-208",
+			"names": {
+				"zh-Hans": "茄子田（山形县）",
+				"ja": "ﾅｽｷﾞﾓ畑",
+				"en": "Bushy Field"
+			},
+			"category": "东北",
+			"stats": {
+				"area": "山形县",
+				"levels": 3,
+				"donor": "偶像（山形县）"
+			},
+			"unlock": {
+				"zh-Hans": "偶像（山形县）第2次赠礼。在山形县营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 5、invest_build.txt ID 208（简中暂译）；customer.txt ID 68 第2次赠礼 → fixevent.txt ID 1317"
+		},
+		{
+			"id": "invest-209",
+			"names": {
+				"zh-Hans": "小津南农田（山形县）",
+				"ja": "ｺﾂﾅﾝ畑",
+				"en": "Leafshade Field"
+			},
+			"category": "东北",
+			"stats": {
+				"area": "山形县",
+				"levels": 3,
+				"donor": "设计师（山形县）"
+			},
+			"unlock": {
+				"zh-Hans": "设计师（山形县）第2次赠礼。在山形县营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 5、invest_build.txt ID 209（简中暂译）；customer.txt ID 69 第2次赠礼 → fixevent.txt ID 1318"
+		},
+		{
+			"id": "invest-223",
+			"names": {
+				"zh-Hans": "藏王滑雪场（山形县）",
+				"ja": "ｻﾞｵｽｷｰ場",
+				"en": "Shiny Ski Resort"
+			},
+			"category": "东北",
+			"stats": {
+				"area": "山形县",
+				"levels": 1,
+				"donor": "政治家（山形县）",
+				"decor": "冰淇淋售货机"
+			},
+			"unlock": {
+				"zh-Hans": "政治家（山形县）第1次赠礼。在山形县营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 5、invest_build.txt ID 223（简中暂译）；customer.txt ID 65 第1次赠礼 → fixevent.txt ID 488；mapchip.txt ID 274",
+			"note": "投资表第1级列出冰淇淋售货机，其他获取条件见设施图鉴。"
+		},
+		{
+			"id": "invest-224",
+			"names": {
+				"zh-Hans": "服装店（山形县）",
+				"ja": "ｱﾊﾟﾚﾙ店",
+				"en": "Amazing Apparel"
+			},
+			"category": "东北",
+			"stats": {
+				"area": "山形县",
+				"levels": 1,
+				"donor": "偶像（山形县）"
+			},
+			"unlock": {
+				"zh-Hans": "偶像（山形县）第1次赠礼。在山形县营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 5、invest_build.txt ID 224（简中暂译）；customer.txt ID 68 第1次赠礼 → fixevent.txt ID 1329"
+		},
+		{
+			"id": "invest-205",
+			"names": {
+				"zh-Hans": "住宅区（福岛县）",
+				"ja": "住宅地",
+				"en": "Houses"
+			},
+			"category": "东北",
+			"stats": {
+				"area": "福岛县",
+				"levels": 4,
+				"donor": "女大学生（福岛县）",
+				"customers": "侍酒师（福岛县）、艺人（福岛县）、铁路摄影师（福岛县）、和果子师傅（福岛县）"
+			},
+			"unlock": {
+				"zh-Hans": "女大学生（福岛县）第1次赠礼。在福岛县营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 6、invest_build.txt ID 205（简中暂译）；customer.txt ID 76 第1次赠礼 → fixevent.txt ID 248",
+			"note": "按 Lv1 至 Lv4 排列，每级新增一位顾客。"
+		},
+		{
+			"id": "invest-229",
+			"names": {
+				"zh-Hans": "烧烤会场（福岛县）",
+				"ja": "BBQ会場",
+				"en": "BBQ Area"
+			},
+			"category": "东北",
+			"stats": {
+				"area": "福岛县",
+				"levels": 1,
+				"donor": "贵妇（福岛县）",
+				"decor": "可丽饼店"
+			},
+			"unlock": {
+				"zh-Hans": "贵妇（福岛县）第1次赠礼。在福岛县营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 6、invest_build.txt ID 229（简中暂译）；customer.txt ID 77 第1次赠礼 → fixevent.txt ID 497；mapchip.txt ID 294",
+			"note": "投资表第1级列出可丽饼店，其他获取条件见设施图鉴。"
+		},
+		{
+			"id": "invest-230",
+			"names": {
+				"zh-Hans": "阿罗哈海滩（福岛县）",
+				"ja": "ｱﾛﾊﾋﾞｰﾁ",
+				"en": "Coconut Beach"
+			},
+			"category": "东北",
+			"stats": {
+				"area": "福岛县",
+				"levels": 1,
+				"donor": "肉商（福岛县）",
+				"material": "宇宙碱水"
+			},
+			"unlock": {
+				"zh-Hans": "肉商（福岛县）第2次赠礼。在福岛县营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 6、invest_build.txt ID 230（简中暂译）；customer.txt ID 72 第2次赠礼 → fixevent.txt ID 1334；fixevent.txt ID 1117 → talk.txt ID 344；noodlesmaterial.txt ID 25",
+			"note": "完成投资后去南瓜食材店购买宇宙碱水。"
+		},
+		{
+			"id": "invest-303",
+			"names": {
+				"zh-Hans": "住宅区（茨城县）",
+				"ja": "住宅地",
+				"en": "Houses"
+			},
+			"category": "关东",
+			"stats": {
+				"area": "茨城县",
+				"levels": 4,
+				"donor": "上班族（茨城县）",
+				"customers": "热血教师（茨城县）、花店店员（茨城县）、出租车司机（茨城县）、研究员（茨城县）"
+			},
+			"unlock": {
+				"zh-Hans": "上班族（茨城县）第1次赠礼。第2周目起，在茨城县营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 7、invest_build.txt ID 303（简中暂译）；customer.txt ID 96 第1次赠礼 → fixevent.txt ID 260",
+			"note": "按 Lv1 至 Lv4 排列，每级新增一位顾客。"
+		},
+		{
+			"id": "invest-314",
+			"names": {
+				"zh-Hans": "坐垫店（茨城县）",
+				"ja": "座布団屋",
+				"en": "Cushion Shop"
+			},
+			"category": "关东",
+			"stats": {
+				"area": "茨城县",
+				"levels": 1,
+				"donor": "上班族（茨城县）"
+			},
+			"unlock": {
+				"zh-Hans": "上班族（茨城县）第2次赠礼。第2周目起，在茨城县营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 7、invest_build.txt ID 314（简中暂译）；customer.txt ID 96 第2次赠礼 → fixevent.txt ID 1338"
+		},
+		{
+			"id": "invest-315",
+			"names": {
+				"zh-Hans": "研究都市（茨城县）",
+				"ja": "研究都市",
+				"en": "Research Lab"
+			},
+			"category": "关东",
+			"stats": {
+				"area": "茨城县",
+				"levels": 1,
+				"donor": "热血教师（茨城县）",
+				"prior": "住宅区（茨城县）"
+			},
+			"unlock": {
+				"zh-Hans": "热血教师（茨城县）第1次赠礼。第2周目起，在茨城县营业，投资当地住宅区至 Lv1。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 7、invest_build.txt ID 315（简中暂译）；customer.txt ID 98 第1次赠礼 → fixevent.txt ID 1339"
+		},
+		{
+			"id": "invest-316",
+			"names": {
+				"zh-Hans": "荆棘港（茨城县）",
+				"ja": "いばら港",
+				"en": "Rosethorn Harbor"
+			},
+			"category": "关东",
+			"stats": {
+				"area": "茨城县",
+				"levels": 3,
+				"donor": "老人（茨城县）"
+			},
+			"unlock": {
+				"zh-Hans": "老人（茨城县）第1次赠礼。第2周目起，在茨城县营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 7、invest_build.txt ID 316（简中暂译）；customer.txt ID 100 第1次赠礼 → fixevent.txt ID 1340"
+		},
+		{
+			"id": "invest-302",
+			"names": {
+				"zh-Hans": "住宅区（栃木县）",
+				"ja": "住宅地",
+				"en": "Houses"
+			},
+			"category": "关东",
+			"stats": {
+				"area": "栃木县",
+				"levels": 4,
+				"donor": "女孩（栃木县）",
+				"customers": "体操选手（栃木县）、艺人（栃木县）、珠算少年（栃木县）、插画师（栃木县）"
+			},
+			"unlock": {
+				"zh-Hans": "女孩（栃木县）第1次赠礼。第2周目起，在栃木县营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 8、invest_build.txt ID 302（简中暂译）；customer.txt ID 92 第1次赠礼 → fixevent.txt ID 256",
+			"note": "按 Lv1 至 Lv4 排列，每级新增一位顾客。"
+		},
+		{
+			"id": "invest-310",
+			"names": {
+				"zh-Hans": "算盘教室（栃木县）",
+				"ja": "ｿﾛﾊﾞﾝ教室",
+				"en": "Abacus Academy"
+			},
+			"category": "关东",
+			"stats": {
+				"area": "栃木县",
+				"levels": 1,
+				"donor": "农户（栃木县）"
+			},
+			"unlock": {
+				"zh-Hans": "农户（栃木县）第2次赠礼。第2周目起，在栃木县营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 8、invest_build.txt ID 310（简中暂译）；customer.txt ID 88 第2次赠礼 → fixevent.txt ID 1335"
+		},
+		{
+			"id": "invest-311",
+			"names": {
+				"zh-Hans": "花卉公园（栃木县）",
+				"ja": "ﾌﾗﾜｰﾊﾟｰｸ",
+				"en": "Bloomful Gardens"
+			},
+			"category": "关东",
+			"stats": {
+				"area": "栃木县",
+				"levels": 1,
+				"donor": "兼职店员（栃木县）",
+				"decor": "观赏花卉",
+				"topping": "菠萝"
+			},
+			"unlock": {
+				"zh-Hans": "兼职店员（栃木县）第1次赠礼。第2周目起，在栃木县营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 8、invest_build.txt ID 311（简中暂译）；customer.txt ID 93 第1次赠礼 → fixevent.txt ID 486；mapchip.txt ID 291；fixevent.txt ID 1118 → talk.txt ID 345；topping.txt ID 60",
+			"note": "投资表第1级列出观赏花卉，其他获取条件见设施图鉴。完成投资后去南瓜食材店购买菠萝。"
+		},
+		{
+			"id": "invest-312",
+			"names": {
+				"zh-Hans": "饺子大楼（栃木县）",
+				"ja": "ｷﾞｮｰｻﾞﾋﾞﾙ",
+				"en": "The Gyoza Building"
+			},
+			"category": "关东",
+			"stats": {
+				"area": "栃木县",
+				"levels": 1,
+				"donor": "体操选手（栃木县）",
+				"prior": "住宅区（栃木县）"
+			},
+			"unlock": {
+				"zh-Hans": "体操选手（栃木县）第1次赠礼。第2周目起，在栃木县营业，投资当地住宅区至 Lv1。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 8、invest_build.txt ID 312（简中暂译）；customer.txt ID 90 第1次赠礼 → fixevent.txt ID 1336"
+		},
+		{
+			"id": "invest-313",
+			"names": {
+				"zh-Hans": "食品工厂（栃木县）",
+				"ja": "食品工場",
+				"en": "Food Factory"
+			},
+			"category": "关东",
+			"stats": {
+				"area": "栃木县",
+				"levels": 3,
+				"donor": "女孩（栃木县）"
+			},
+			"unlock": {
+				"zh-Hans": "女孩（栃木县）第2次赠礼。第2周目起，在栃木县营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 8、invest_build.txt ID 313（简中暂译）；customer.txt ID 92 第2次赠礼 → fixevent.txt ID 1337"
+		},
+		{
+			"id": "invest-301",
+			"names": {
+				"zh-Hans": "住宅区（群马县）",
+				"ja": "住宅地",
+				"en": "Houses"
+			},
+			"category": "关东",
+			"stats": {
+				"area": "群马县",
+				"levels": 4,
+				"donor": "男孩（群马县）",
+				"customers": "演员（群马县）、茶水员（群马县）、达摩工匠（群马县）、天气预报员（群马县）"
+			},
+			"unlock": {
+				"zh-Hans": "男孩（群马县）第1次赠礼。第2周目起，在群马县营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 9、invest_build.txt ID 301（简中暂译）；customer.txt ID 80 第1次赠礼 → fixevent.txt ID 252",
+			"note": "按 Lv1 至 Lv4 排列，每级新增一位顾客。"
+		},
+		{
+			"id": "invest-308",
+			"names": {
+				"zh-Hans": "达摩王（群马县）",
+				"ja": "だるま王",
+				"en": "Daruma King"
+			},
+			"category": "关东",
+			"stats": {
+				"area": "群马县",
+				"levels": 1,
+				"topping": "蒜片"
+			},
+			"unlock": {
+				"zh-Hans": "对应群马县的地区事件。触发条件待确认。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 9、invest_build.txt ID 308（简中暂译）；fixevent.txt ID 500；fixevent.txt ID 1118 → talk.txt ID 345；topping.txt ID 7",
+			"note": "完成投资后去南瓜食材店购买蒜片。"
+		},
+		{
+			"id": "invest-309",
+			"names": {
+				"zh-Hans": "休闲温泉（群马县）",
+				"ja": "ﾘﾗｸｽ温泉",
+				"en": "Steamy Springs"
+			},
+			"category": "关东",
+			"stats": {
+				"area": "群马县",
+				"levels": 1,
+				"donor": "艺术家（群马县）",
+				"decor": "现代观叶植物"
+			},
+			"unlock": {
+				"zh-Hans": "艺术家（群马县）第1次赠礼。第2周目起，在群马县营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 9、invest_build.txt ID 309（简中暂译）；customer.txt ID 85 第1次赠礼 → fixevent.txt ID 481；mapchip.txt ID 286",
+			"note": "投资表第1级列出现代观叶植物，其他获取条件见设施图鉴。"
+		},
+		{
+			"id": "invest-304",
+			"names": {
+				"zh-Hans": "住宅区（埼玉县）",
+				"ja": "住宅地",
+				"en": "Houses"
+			},
+			"category": "关东",
+			"stats": {
+				"area": "埼玉县",
+				"levels": 4,
+				"donor": "家务见习生（埼玉县）",
+				"customers": "学生会书记（埼玉县）、天文学家（埼玉县）、高科技店员（埼玉县）、豆腐店主（埼玉县）"
+			},
+			"unlock": {
+				"zh-Hans": "家务见习生（埼玉县）第1次赠礼。第2周目起，在埼玉县营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 10、invest_build.txt ID 304（简中暂译）；customer.txt ID 108 第1次赠礼 → fixevent.txt ID 264",
+			"note": "按 Lv1 至 Lv4 排列，每级新增一位顾客。"
+		},
+		{
+			"id": "invest-320",
+			"names": {
+				"zh-Hans": "高科技商店（埼玉县）",
+				"ja": "ﾊｲﾃｸｼｮｯﾌﾟ",
+				"en": "Hi-Tech Shop"
+			},
+			"category": "关东",
+			"stats": {
+				"area": "埼玉县",
+				"levels": 1,
+				"donor": "女主播（埼玉县）",
+				"decor": "公用电话"
+			},
+			"unlock": {
+				"zh-Hans": "女主播（埼玉县）第1次赠礼。第2周目起，在埼玉县营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 10、invest_build.txt ID 320（简中暂译）；customer.txt ID 109 第1次赠礼 → fixevent.txt ID 478；mapchip.txt ID 278",
+			"note": "投资表第1级列出公用电话，其他获取条件见设施图鉴。"
+		},
+		{
+			"id": "invest-306",
+			"names": {
+				"zh-Hans": "住宅区（千叶县）",
+				"ja": "住宅地",
+				"en": "Houses"
+			},
+			"category": "关东",
+			"stats": {
+				"area": "千叶县",
+				"levels": 4,
+				"donor": "肉商（千叶县）",
+				"customers": "鼓手（千叶县）、偶像（千叶县）、渔民（千叶县）、造型师（千叶县）"
+			},
+			"unlock": {
+				"zh-Hans": "肉商（千叶县）第1次赠礼。第2周目起，在千叶县营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 11、invest_build.txt ID 306（简中暂译）；customer.txt ID 112 第1次赠礼 → fixevent.txt ID 268",
+			"note": "按 Lv1 至 Lv4 排列，每级新增一位顾客。"
+		},
+		{
+			"id": "invest-323",
+			"names": {
+				"zh-Hans": "直升机坪（千叶县）",
+				"ja": "ﾍﾘﾎﾟｰﾄ",
+				"en": "Helipad"
+			},
+			"category": "关东",
+			"stats": {
+				"area": "千叶县",
+				"levels": 1,
+				"donor": "工程师（千叶县）"
+			},
+			"unlock": {
+				"zh-Hans": "工程师（千叶县）第2次赠礼。第2周目起，在千叶县营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 11、invest_build.txt ID 323（简中暂译）；customer.txt ID 113 第2次赠礼 → fixevent.txt ID 1343"
+		},
+		{
+			"id": "invest-324",
+			"names": {
+				"zh-Hans": "开罗乐园（千叶县）",
+				"ja": "ｶｲﾛﾗﾝﾄﾞ",
+				"en": "Kairoland"
+			},
+			"category": "关东",
+			"stats": {
+				"area": "千叶县",
+				"levels": 1,
+				"donor": "鼓手（千叶县）",
+				"prior": "住宅区（千叶县）"
+			},
+			"unlock": {
+				"zh-Hans": "鼓手（千叶县）第2次赠礼。第2周目起，在千叶县营业，投资当地住宅区至 Lv1。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 11、invest_build.txt ID 324（简中暂译）；customer.txt ID 114 第2次赠礼 → fixevent.txt ID 1344"
+		},
+		{
+			"id": "invest-325",
+			"names": {
+				"zh-Hans": "国际机场（千叶县）",
+				"ja": "国際空港",
+				"en": "International Airport"
+			},
+			"category": "关东",
+			"stats": {
+				"area": "千叶县",
+				"levels": 1,
+				"material": "胡萝卜"
+			},
+			"unlock": {
+				"zh-Hans": "对应千叶县的地区事件。触发条件待确认。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 11、invest_build.txt ID 325（简中暂译）；fixevent.txt ID 502；fixevent.txt ID 1119 → talk.txt ID 346；soupmaterial.txt ID 6",
+			"note": "完成投资后去南瓜食材店购买胡萝卜。"
+		},
+		{
+			"id": "invest-326",
+			"names": {
+				"zh-Hans": "农业设施（千叶县）",
+				"ja": "農業施設",
+				"en": "Farm Facilities"
+			},
+			"category": "关东",
+			"stats": {
+				"area": "千叶县",
+				"levels": 3,
+				"donor": "百货店员（千叶县）",
+				"topping": "花生"
+			},
+			"unlock": {
+				"zh-Hans": "百货店员（千叶县）第1次赠礼。第2周目起，在千叶县营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 11、invest_build.txt ID 326（简中暂译）；customer.txt ID 117 第1次赠礼 → fixevent.txt ID 1345；fixevent.txt ID 1118 → talk.txt ID 345；topping.txt ID 65",
+			"note": "完成投资后去南瓜食材店购买花生。"
+		},
+		{
+			"id": "invest-327",
+			"names": {
+				"zh-Hans": "养殖场·女大学生（千叶县）",
+				"ja": "養殖場",
+				"en": "Fish Farm"
+			},
+			"category": "关东",
+			"stats": {
+				"area": "千叶县",
+				"levels": 1,
+				"donor": "女大学生（千叶县）"
+			},
+			"unlock": {
+				"zh-Hans": "女大学生（千叶县）第1次赠礼。第2周目起，在千叶县营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 11、invest_build.txt ID 327（简中暂译）；customer.txt ID 116 第1次赠礼 → fixevent.txt ID 1346",
+			"note": "千叶县有两处同名养殖场，按赠礼人区分。"
+		},
+		{
+			"id": "invest-328",
+			"names": {
+				"zh-Hans": "养殖场·偶像（千叶县）",
+				"ja": "養殖場",
+				"en": "Fish Farm"
+			},
+			"category": "关东",
+			"stats": {
+				"area": "千叶县",
+				"levels": 1,
+				"donor": "偶像（千叶县）",
+				"prior": "住宅区（千叶县）"
+			},
+			"unlock": {
+				"zh-Hans": "偶像（千叶县）第2次赠礼。第2周目起，在千叶县营业，投资当地住宅区至 Lv2。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 11、invest_build.txt ID 328（简中暂译）；customer.txt ID 118 第2次赠礼 → fixevent.txt ID 1347",
+			"note": "千叶县有两处同名养殖场，按赠礼人区分。"
+		},
+		{
+			"id": "invest-329",
+			"names": {
+				"zh-Hans": "海洋港（千叶县）",
+				"ja": "マリン港",
+				"en": "Seaworth Harbor"
+			},
+			"category": "关东",
+			"stats": {
+				"area": "千叶县",
+				"levels": 3,
+				"donor": "工程师（千叶县）"
+			},
+			"unlock": {
+				"zh-Hans": "工程师（千叶县）第1次赠礼。第2周目起，在千叶县营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 11、invest_build.txt ID 329（简中暂译）；customer.txt ID 113 第1次赠礼 → fixevent.txt ID 1348"
+		},
+		{
+			"id": "invest-305",
+			"names": {
+				"zh-Hans": "住宅区（东京都）",
+				"ja": "住宅地",
+				"en": "Houses"
+			},
+			"category": "关东",
+			"stats": {
+				"area": "东京都",
+				"levels": 4,
+				"donor": "女白领（东京都）",
+				"customers": "电器店员（东京都）、餐厅店员（东京都）、海盗（东京都）、公园达人（东京都）"
+			},
+			"unlock": {
+				"zh-Hans": "女白领（东京都）第1次赠礼。第2周目起，在东京都营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 12、invest_build.txt ID 305（简中暂译）；customer.txt ID 124 第1次赠礼 → fixevent.txt ID 272",
+			"note": "按 Lv1 至 Lv4 排列，每级新增一位顾客。"
+		},
+		{
+			"id": "invest-321",
+			"names": {
+				"zh-Hans": "午休公园（东京都）",
+				"ja": "ﾋﾙﾔｽﾐ公園",
+				"en": "Peaceful Park"
+			},
+			"category": "关东",
+			"stats": {
+				"area": "东京都",
+				"levels": 1,
+				"donor": "前台小姐（东京都）",
+				"decor": "零食店"
+			},
+			"unlock": {
+				"zh-Hans": "前台小姐（东京都）第1次赠礼。第2周目起，在东京都营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 12、invest_build.txt ID 321（简中暂译）；customer.txt ID 125 第1次赠礼 → fixevent.txt ID 498；mapchip.txt ID 295",
+			"note": "投资表第1级列出零食店，其他获取条件见设施图鉴。"
+		},
+		{
+			"id": "invest-322",
+			"names": {
+				"zh-Hans": "海盗船（东京都）",
+				"ja": "海賊船",
+				"en": "Pirate Ship"
+			},
+			"category": "关东",
+			"stats": {
+				"area": "东京都",
+				"levels": 1,
+				"donor": "公务员（东京都）",
+				"decor": "海盗观叶植物"
+			},
+			"unlock": {
+				"zh-Hans": "公务员（东京都）第1次赠礼。第2周目起，在东京都营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 12、invest_build.txt ID 322（简中暂译）；customer.txt ID 121 第1次赠礼 → fixevent.txt ID 485；mapchip.txt ID 290",
+			"note": "投资表第1级列出海盗观叶植物，其他获取条件见设施图鉴。"
+		},
+		{
+			"id": "invest-307",
+			"names": {
+				"zh-Hans": "住宅区（神奈川县）",
+				"ja": "住宅地",
+				"en": "Houses"
+			},
+			"category": "关东",
+			"stats": {
+				"area": "神奈川县",
+				"levels": 4,
+				"donor": "蔬果商（神奈川县）",
+				"customers": "律师（神奈川县）、调音师（神奈川县）、社长（神奈川县）、发型化妆师（神奈川县）"
+			},
+			"unlock": {
+				"zh-Hans": "蔬果商（神奈川县）第1次赠礼。第2周目起，在神奈川县营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 13、invest_build.txt ID 307（简中暂译）；customer.txt ID 128 第1次赠礼 → fixevent.txt ID 276",
+			"note": "按 Lv1 至 Lv4 排列，每级新增一位顾客。"
+		},
+		{
+			"id": "invest-317",
+			"names": {
+				"zh-Hans": "开罗像（神奈川县）",
+				"ja": "カイロ像",
+				"en": "Kairo Statue"
+			},
+			"category": "关东",
+			"stats": {
+				"area": "神奈川县",
+				"levels": 1,
+				"donor": "保育员（神奈川县）",
+				"decor": "新型扭蛋机"
+			},
+			"unlock": {
+				"zh-Hans": "保育员（神奈川县）第1次赠礼。第2周目起，在神奈川县营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 13、invest_build.txt ID 317（简中暂译）；customer.txt ID 133 第1次赠礼 → fixevent.txt ID 487；mapchip.txt ID 273",
+			"note": "投资表第1级列出新型扭蛋机，其他获取条件见设施图鉴。"
+		},
+		{
+			"id": "invest-318",
+			"names": {
+				"zh-Hans": "军队咖喱店（神奈川县）",
+				"ja": "軍隊ｶﾚｰ屋",
+				"en": "Daredevil Curry"
+			},
+			"category": "关东",
+			"stats": {
+				"area": "神奈川县",
+				"levels": 1,
+				"donor": "厨师（神奈川县）"
+			},
+			"unlock": {
+				"zh-Hans": "厨师（神奈川县）第1次赠礼。第2周目起，在神奈川县营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 13、invest_build.txt ID 318（简中暂译）；customer.txt ID 129 第1次赠礼 → fixevent.txt ID 1341"
+		},
+		{
+			"id": "invest-319",
+			"names": {
+				"zh-Hans": "红砖楼（神奈川县）",
+				"ja": "赤ﾚﾝｶﾞ棟",
+				"en": "Brickhouse Lane"
+			},
+			"category": "关东",
+			"stats": {
+				"area": "神奈川县",
+				"levels": 2,
+				"donor": "便利店店员（神奈川县）"
+			},
+			"unlock": {
+				"zh-Hans": "便利店店员（神奈川县）第1次赠礼。第2周目起，在神奈川县营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 13、invest_build.txt ID 319（简中暂译）；customer.txt ID 132 第1次赠礼 → fixevent.txt ID 1342"
+		},
+		{
+			"id": "invest-400",
+			"names": {
+				"zh-Hans": "住宅区（新潟县）",
+				"ja": "住宅地",
+				"en": "Houses"
+			},
+			"category": "中部",
+			"stats": {
+				"area": "新潟县",
+				"levels": 4,
+				"donor": "女孩（新潟县）",
+				"customers": "格斗家（新潟县）、公务员（新潟县）、部长（新潟县）、歌手（新潟县）"
+			},
+			"unlock": {
+				"zh-Hans": "女孩（新潟县）第1次赠礼。在新潟县营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 14、invest_build.txt ID 400（简中暂译）；customer.txt ID 204 第1次赠礼 → fixevent.txt ID 312",
+			"note": "按 Lv1 至 Lv4 排列，每级新增一位顾客。"
+		},
+		{
+			"id": "invest-414",
+			"names": {
+				"zh-Hans": "中部农田（新潟县）",
+				"ja": "ﾁｭｰﾌﾞ畑",
+				"en": "Diggidug Field"
+			},
+			"category": "中部",
+			"stats": {
+				"area": "新潟县",
+				"levels": 3,
+				"donor": "喜剧演员（新潟县）"
+			},
+			"unlock": {
+				"zh-Hans": "喜剧演员（新潟县）第1次赠礼。在新潟县营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 14、invest_build.txt ID 414（简中暂译）；customer.txt ID 200 第1次赠礼 → fixevent.txt ID 1349"
+		},
+		{
+			"id": "invest-415",
+			"names": {
+				"zh-Hans": "稻草人农田（新潟县）",
+				"ja": "ｶｶｰｼ畑",
+				"en": "Pebbly Field"
+			},
+			"category": "中部",
+			"stats": {
+				"area": "新潟县",
+				"levels": 3,
+				"donor": "兼职店员（新潟县）"
+			},
+			"unlock": {
+				"zh-Hans": "兼职店员（新潟县）第1次赠礼。在新潟县营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 14、invest_build.txt ID 415（简中暂译）；customer.txt ID 205 第1次赠礼 → fixevent.txt ID 1350"
+		},
+		{
+			"id": "invest-416",
+			"names": {
+				"zh-Hans": "嚼嚼农田（新潟县）",
+				"ja": "ﾓｸﾞﾓｸﾞ畑",
+				"en": "Yuckmuck Field"
+			},
+			"category": "中部",
+			"stats": {
+				"area": "新潟县",
+				"levels": 3,
+				"donor": "蔬果商（新潟县）"
+			},
+			"unlock": {
+				"zh-Hans": "蔬果商（新潟县）第3次赠礼。在新潟县营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 14、invest_build.txt ID 416（简中暂译）；customer.txt ID 201 第3次赠礼 → fixevent.txt ID 1351"
+		},
+		{
+			"id": "invest-419",
+			"names": {
+				"zh-Hans": "黄金稻田（新潟县）",
+				"ja": "ｵｳｺﾞﾝ米畑",
+				"en": "Haystack Field"
+			},
+			"category": "中部",
+			"stats": {
+				"area": "新潟县",
+				"levels": 3,
+				"donor": "兼职店员（新潟县）"
+			},
+			"unlock": {
+				"zh-Hans": "兼职店员（新潟县）第2次赠礼。在新潟县营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 14、invest_build.txt ID 419（简中暂译）；customer.txt ID 205 第2次赠礼 → fixevent.txt ID 1354"
+		},
+		{
+			"id": "invest-420",
+			"names": {
+				"zh-Hans": "闪耀稻田（新潟县）",
+				"ja": "ｷﾗﾒｷ米畑",
+				"en": "Flour-Power Field"
+			},
+			"category": "中部",
+			"stats": {
+				"area": "新潟县",
+				"levels": 3,
+				"donor": "公务员（新潟县）",
+				"prior": "住宅区（新潟县）"
+			},
+			"unlock": {
+				"zh-Hans": "公务员（新潟县）第2次赠礼。在新潟县营业，投资当地住宅区至 Lv2。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 14、invest_build.txt ID 420（简中暂译）；customer.txt ID 206 第2次赠礼 → fixevent.txt ID 1355"
+		},
+		{
+			"id": "invest-426",
+			"names": {
+				"zh-Hans": "金矿发掘（新潟县）",
+				"ja": "金鉱発掘",
+				"en": "Goldmine"
+			},
+			"category": "中部",
+			"stats": {
+				"area": "新潟县",
+				"levels": 1,
+				"donor": "喜剧演员（新潟县）",
+				"topping": "金箔"
+			},
+			"unlock": {
+				"zh-Hans": "喜剧演员（新潟县）第3次赠礼。在新潟县营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 14、invest_build.txt ID 426（简中暂译）；customer.txt ID 200 第3次赠礼 → fixevent.txt ID 1360；fixevent.txt ID 1118 → talk.txt ID 345；topping.txt ID 64",
+			"note": "完成投资后去南瓜食材店购买金箔。"
+		},
+		{
+			"id": "invest-427",
+			"names": {
+				"zh-Hans": "味噌工厂（新潟县）",
+				"ja": "ミソ工場",
+				"en": "Miso Factory"
+			},
+			"category": "中部",
+			"stats": {
+				"area": "新潟县",
+				"levels": 3,
+				"donor": "格斗家（新潟县）",
+				"prior": "住宅区（新潟县）",
+				"material": "特产味噌"
+			},
+			"unlock": {
+				"zh-Hans": "格斗家（新潟县）第1次赠礼。在新潟县营业，投资当地住宅区至 Lv1。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 14、invest_build.txt ID 427（简中暂译）；customer.txt ID 202 第1次赠礼 → fixevent.txt ID 1361；fixevent.txt ID 1119 → talk.txt ID 346；soupmaterial.txt ID 33",
+			"note": "完成投资后去南瓜食材店购买特产味噌。"
+		},
+		{
+			"id": "invest-428",
+			"names": {
+				"zh-Hans": "电视工厂（新潟县）",
+				"ja": "ﾃﾚﾋﾞ工場",
+				"en": "TV Factory"
+			},
+			"category": "中部",
+			"stats": {
+				"area": "新潟县",
+				"levels": 3,
+				"donor": "蔬果商（新潟县）",
+				"decor": "新型电视"
+			},
+			"unlock": {
+				"zh-Hans": "蔬果商（新潟县）第1次赠礼。在新潟县营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 14、invest_build.txt ID 428（简中暂译）；customer.txt ID 201 第1次赠礼 → fixevent.txt ID 490；mapchip.txt ID 279",
+			"note": "投资表第1级列出新型电视，其他获取条件见设施图鉴。"
+		},
+		{
+			"id": "invest-406",
+			"names": {
+				"zh-Hans": "住宅区（山梨县）",
+				"ja": "住宅地",
+				"en": "Houses"
+			},
+			"category": "中部",
+			"stats": {
+				"area": "山梨县",
+				"levels": 4,
+				"donor": "上班族（山梨县）",
+				"customers": "吉他手（山梨县）、插画师（山梨县）、守门员（山梨县）、指压师（山梨县）"
+			},
+			"unlock": {
+				"zh-Hans": "上班族（山梨县）第1次赠礼。在山梨县营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 15、invest_build.txt ID 406（简中暂译）；customer.txt ID 144 第1次赠礼 → fixevent.txt ID 284",
+			"note": "按 Lv1 至 Lv4 排列，每级新增一位顾客。"
+		},
+		{
+			"id": "invest-433",
+			"names": {
+				"zh-Hans": "葡萄园（山梨县）",
+				"ja": "ぶどう園",
+				"en": "Vineyard"
+			},
+			"category": "中部",
+			"stats": {
+				"area": "山梨县",
+				"levels": 2,
+				"donor": "上班族（山梨县）、偶像（山梨县）"
+			},
+			"unlock": {
+				"zh-Hans": "两位顾客的赠礼指向同一计划：上班族（山梨县）第2次赠礼、偶像（山梨县）第1次赠礼。两人均可在山梨县直接遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 15、invest_build.txt ID 433（简中暂译）；customer.txt ID 144 第2次赠礼 → fixevent.txt ID 1365；customer.txt ID 149 第1次赠礼 → fixevent.txt ID 1365"
+		},
+		{
+			"id": "invest-405",
+			"names": {
+				"zh-Hans": "住宅区（长野县）",
+				"ja": "住宅地",
+				"en": "Houses"
+			},
+			"category": "中部",
+			"stats": {
+				"area": "长野县",
+				"levels": 4,
+				"donor": "女大学生（长野县）",
+				"customers": "学者（长野县）、驯兔师（长野县）、医生（长野县）、登山家（长野县）"
+			},
+			"unlock": {
+				"zh-Hans": "女大学生（长野县）第1次赠礼。在长野县营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 16、invest_build.txt ID 405（简中暂译）；customer.txt ID 156 第1次赠礼 → fixevent.txt ID 288",
+			"note": "按 Lv1 至 Lv4 排列，每级新增一位顾客。"
+		},
+		{
+			"id": "invest-417",
+			"names": {
+				"zh-Hans": "饥肠农田（长野县）",
+				"ja": "ﾊﾗﾍﾘ畑",
+				"en": "Dewy Field"
+			},
+			"category": "中部",
+			"stats": {
+				"area": "长野县",
+				"levels": 3,
+				"donor": "演员（长野县）"
+			},
+			"unlock": {
+				"zh-Hans": "演员（长野县）第2次赠礼。在长野县营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 16、invest_build.txt ID 417（简中暂译）；customer.txt ID 152 第2次赠礼 → fixevent.txt ID 1352"
+		},
+		{
+			"id": "invest-418",
+			"names": {
+				"zh-Hans": "饿肚子农田（长野县）",
+				"ja": "ﾍﾟｺﾘ畑",
+				"en": "Fruitful Field"
+			},
+			"category": "中部",
+			"stats": {
+				"area": "长野县",
+				"levels": 3,
+				"donor": "女大学生（长野县）"
+			},
+			"unlock": {
+				"zh-Hans": "女大学生（长野县）第2次赠礼。在长野县营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 16、invest_build.txt ID 418（简中暂译）；customer.txt ID 156 第2次赠礼 → fixevent.txt ID 1353"
+		},
+		{
+			"id": "invest-421",
+			"names": {
+				"zh-Hans": "亮晶晶稻田（长野县）",
+				"ja": "ﾋﾟｶﾘﾝ米畑",
+				"en": "Goodgrain Field"
+			},
+			"category": "中部",
+			"stats": {
+				"area": "长野县",
+				"levels": 3,
+				"donor": "便利店店员（长野县）",
+				"material": "梦幻面粉"
+			},
+			"unlock": {
+				"zh-Hans": "便利店店员（长野县）第1次赠礼。在长野县营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 16、invest_build.txt ID 421（简中暂译）；customer.txt ID 157 第1次赠礼 → fixevent.txt ID 1356；fixevent.txt ID 1117 → talk.txt ID 344；noodlesmaterial.txt ID 8",
+			"note": "完成投资后去南瓜食材店购买梦幻面粉。"
+		},
+		{
+			"id": "invest-434",
+			"names": {
+				"zh-Hans": "避暑地（长野县）",
+				"ja": "避暑地",
+				"en": "Summer Resort"
+			},
+			"category": "中部",
+			"stats": {
+				"area": "长野县",
+				"levels": 1,
+				"donor": "播音员（长野县）",
+				"topping": "韭菜"
+			},
+			"unlock": {
+				"zh-Hans": "播音员（长野县）第2次赠礼。在长野县营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 16、invest_build.txt ID 434（简中暂译）；customer.txt ID 153 第2次赠礼 → fixevent.txt ID 1366；fixevent.txt ID 1118 → talk.txt ID 345；topping.txt ID 25",
+			"note": "完成投资后去南瓜食材店购买韭菜。"
+		},
+		{
+			"id": "invest-435",
+			"names": {
+				"zh-Hans": "缆车（长野县）",
+				"ja": "ﾛｰﾌﾟｳｪｲ",
+				"en": "Sky Tram"
+			},
+			"category": "中部",
+			"stats": {
+				"area": "长野县",
+				"levels": 1,
+				"donor": "播音员（长野县）",
+				"decor": "湿巾机"
+			},
+			"unlock": {
+				"zh-Hans": "播音员（长野县）第1次赠礼。在长野县营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 16、invest_build.txt ID 435（简中暂译）；customer.txt ID 153 第1次赠礼 → fixevent.txt ID 474；mapchip.txt ID 271",
+			"note": "投资表第1级列出湿巾机，其他获取条件见设施图鉴。"
+		},
+		{
+			"id": "invest-401",
+			"names": {
+				"zh-Hans": "住宅区（富山县）",
+				"ja": "住宅地",
+				"en": "Houses"
+			},
+			"category": "中部",
+			"stats": {
+				"area": "富山县",
+				"levels": 4,
+				"donor": "日料厨师（富山县）",
+				"customers": "新闻记者（富山县）、女演员（富山县）、药商（富山县）、汉堡店员（富山县）"
+			},
+			"unlock": {
+				"zh-Hans": "日料厨师（富山县）第1次赠礼。在富山县营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 17、invest_build.txt ID 401（简中暂译）；customer.txt ID 176 第1次赠礼 → fixevent.txt ID 300",
+			"note": "按 Lv1 至 Lv4 排列，每级新增一位顾客。"
+		},
+		{
+			"id": "invest-436",
+			"names": {
+				"zh-Hans": "矿车列车（富山县）",
+				"ja": "ﾄﾛｯｺ列車",
+				"en": "Tramway"
+			},
+			"category": "中部",
+			"stats": {
+				"area": "富山县",
+				"levels": 1,
+				"donor": "诗人（富山县）",
+				"topping": "鸡叉烧"
+			},
+			"unlock": {
+				"zh-Hans": "诗人（富山县）第1次赠礼。在富山县营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 17、invest_build.txt ID 436（简中暂译）；customer.txt ID 181 第1次赠礼 → fixevent.txt ID 1367；fixevent.txt ID 1118 → talk.txt ID 345；topping.txt ID 30",
+			"note": "完成投资后去南瓜食材店购买鸡叉烧。"
+		},
+		{
+			"id": "invest-437",
+			"names": {
+				"zh-Hans": "大和工厂（富山县）",
+				"ja": "ﾔﾏﾄ工場",
+				"en": "Fyne Products Factory"
+			},
+			"category": "中部",
+			"stats": {
+				"area": "富山县",
+				"levels": 3,
+				"donor": "女老人（富山县）",
+				"material": "鲷鱼"
+			},
+			"unlock": {
+				"zh-Hans": "女老人（富山县）第2次赠礼。在富山县营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 17、invest_build.txt ID 437（简中暂译）；customer.txt ID 180 第2次赠礼 → fixevent.txt ID 1368；fixevent.txt ID 1119 → talk.txt ID 346；soupmaterial.txt ID 17",
+			"note": "完成投资后去南瓜食材店购买鲷鱼。"
+		},
+		{
+			"id": "invest-402",
+			"names": {
+				"zh-Hans": "住宅区（石川县）",
+				"ja": "住宅地",
+				"en": "Houses"
+			},
+			"category": "中部",
+			"stats": {
+				"area": "石川县",
+				"levels": 4,
+				"donor": "编辑（石川县）",
+				"customers": "保安（石川县）、巴士导游（石川县）、公务员（石川县）、动画师（石川县）"
+			},
+			"unlock": {
+				"zh-Hans": "编辑（石川县）第1次赠礼。在石川县营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 18、invest_build.txt ID 402（简中暂译）；customer.txt ID 188 第1次赠礼 → fixevent.txt ID 304",
+			"note": "按 Lv1 至 Lv4 排列，每级新增一位顾客。"
+		},
+		{
+			"id": "invest-438",
+			"names": {
+				"zh-Hans": "小岛（石川县）",
+				"ja": "小さな島",
+				"en": "Small Island"
+			},
+			"category": "中部",
+			"stats": {
+				"area": "石川县",
+				"levels": 1,
+				"donor": "鱼贩（石川县）",
+				"topping": "姬竹笋"
+			},
+			"unlock": {
+				"zh-Hans": "鱼贩（石川县）第1次赠礼。在石川县营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 18、invest_build.txt ID 438（简中暂译）；customer.txt ID 185 第1次赠礼 → fixevent.txt ID 1369；fixevent.txt ID 1118 → talk.txt ID 345；topping.txt ID 45",
+			"note": "完成投资后去南瓜食材店购买姬竹笋。"
+		},
+		{
+			"id": "invest-439",
+			"names": {
+				"zh-Hans": "音响工厂（石川县）",
+				"ja": "ｽﾃﾚｵ工場",
+				"en": "Stereo Factory"
+			},
+			"category": "中部",
+			"stats": {
+				"area": "石川县",
+				"levels": 3,
+				"donor": "设计师（石川县）",
+				"decor": "新型音响"
+			},
+			"unlock": {
+				"zh-Hans": "设计师（石川县）第1次赠礼。在石川县营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 18、invest_build.txt ID 439（简中暂译）；customer.txt ID 189 第1次赠礼 → fixevent.txt ID 493；mapchip.txt ID 284",
+			"note": "投资表第1级列出新型音响，其他获取条件见设施图鉴。"
+		},
+		{
+			"id": "invest-403",
+			"names": {
+				"zh-Hans": "住宅区（福井县）",
+				"ja": "住宅地",
+				"en": "Houses"
+			},
+			"category": "中部",
+			"stats": {
+				"area": "福井县",
+				"levels": 4,
+				"donor": "教师（福井县）",
+				"customers": "美食家（福井县）、前台小姐（福井县）、间谍（福井县）、药剂师（福井县）"
+			},
+			"unlock": {
+				"zh-Hans": "教师（福井县）第1次赠礼。在福井县营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 19、invest_build.txt ID 403（简中暂译）；customer.txt ID 192 第1次赠礼 → fixevent.txt ID 308",
+			"note": "按 Lv1 至 Lv4 排列，每级新增一位顾客。"
+		},
+		{
+			"id": "invest-404",
+			"names": {
+				"zh-Hans": "住宅区（岐阜县）",
+				"ja": "住宅地",
+				"en": "Houses"
+			},
+			"category": "中部",
+			"stats": {
+				"area": "岐阜县",
+				"levels": 4,
+				"donor": "贵妇（岐阜县）",
+				"customers": "考古学家（岐阜县）、漫画家（岐阜县）、进口杂货大王（岐阜县）、公关员（岐阜县）"
+			},
+			"unlock": {
+				"zh-Hans": "贵妇（岐阜县）第1次赠礼。在岐阜县营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 20、invest_build.txt ID 404（简中暂译）；customer.txt ID 172 第1次赠礼 → fixevent.txt ID 296",
+			"note": "按 Lv1 至 Lv4 排列，每级新增一位顾客。"
+		},
+		{
+			"id": "invest-407",
+			"names": {
+				"zh-Hans": "住宅区（静冈县）",
+				"ja": "住宅地",
+				"en": "Houses"
+			},
+			"category": "中部",
+			"stats": {
+				"area": "静冈县",
+				"levels": 4,
+				"donor": "女主播（静冈县）",
+				"customers": "电影导演（静冈县）、护士（静冈县）、三分钟热度者（静冈县）、采茶师（静冈县）"
+			},
+			"unlock": {
+				"zh-Hans": "女主播（静冈县）第1次赠礼。在静冈县营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 21、invest_build.txt ID 407（简中暂译）；customer.txt ID 140 第1次赠礼 → fixevent.txt ID 280",
+			"note": "按 Lv1 至 Lv4 排列，每级新增一位顾客。"
+		},
+		{
+			"id": "invest-429",
+			"names": {
+				"zh-Hans": "富士山（静冈县）",
+				"ja": "富士山",
+				"en": "Mt Snowcap"
+			},
+			"category": "中部",
+			"stats": {
+				"area": "静冈县",
+				"levels": 1,
+				"donor": "农户（静冈县）"
+			},
+			"unlock": {
+				"zh-Hans": "农户（静冈县）第2次赠礼。在静冈县营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 21、invest_build.txt ID 429（简中暂译）；customer.txt ID 136 第2次赠礼 → fixevent.txt ID 1362"
+		},
+		{
+			"id": "invest-430",
+			"names": {
+				"zh-Hans": "鲣鱼茶室（静冈县）",
+				"ja": "ｶﾂｵ茶室",
+				"en": "Zany Zen Teahouse"
+			},
+			"category": "中部",
+			"stats": {
+				"area": "静冈县",
+				"levels": 1,
+				"material": "木鱼花"
+			},
+			"unlock": {
+				"zh-Hans": "对应静冈县的地区事件。触发条件待确认。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 21、invest_build.txt ID 430（简中暂译）；fixevent.txt ID 509；fixevent.txt ID 1119 → talk.txt ID 346；soupmaterial.txt ID 21",
+			"note": "完成投资后去南瓜食材店购买木鱼花。"
+		},
+		{
+			"id": "invest-431",
+			"names": {
+				"zh-Hans": "绿茶园（静冈县）",
+				"ja": "ｵﾁｬ茶畑",
+				"en": "Tippytips Tea Field"
+			},
+			"category": "中部",
+			"stats": {
+				"area": "静冈县",
+				"levels": 1,
+				"donor": "兼职店员（静冈县）"
+			},
+			"unlock": {
+				"zh-Hans": "兼职店员（静冈县）第2次赠礼。在静冈县营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 21、invest_build.txt ID 431（简中暂译）；customer.txt ID 137 第2次赠礼 → fixevent.txt ID 1363"
+		},
+		{
+			"id": "invest-432",
+			"names": {
+				"zh-Hans": "鳗鱼港（静冈县）",
+				"ja": "ウナギ港",
+				"en": "Eeling Harbor"
+			},
+			"category": "中部",
+			"stats": {
+				"area": "静冈县",
+				"levels": 3,
+				"donor": "女主播（静冈县）"
+			},
+			"unlock": {
+				"zh-Hans": "女主播（静冈县）第2次赠礼。在静冈县营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 21、invest_build.txt ID 432（简中暂译）；customer.txt ID 140 第2次赠礼 → fixevent.txt ID 1364"
+		},
+		{
+			"id": "invest-408",
+			"names": {
+				"zh-Hans": "住宅区（爱知县）",
+				"ja": "住宅地",
+				"en": "Houses"
+			},
+			"category": "中部",
+			"stats": {
+				"area": "爱知县",
+				"levels": 4,
+				"donor": "大学生（爱知县）",
+				"customers": "证券从业者（爱知县）、宠物美容师（爱知县）、交易员（爱知县）、美发师（爱知县）"
+			},
+			"unlock": {
+				"zh-Hans": "大学生（爱知县）第1次赠礼。在爱知县营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 22、invest_build.txt ID 408（简中暂译）；customer.txt ID 160 第1次赠礼 → fixevent.txt ID 292",
+			"note": "按 Lv1 至 Lv4 排列，每级新增一位顾客。"
+		},
+		{
+			"id": "invest-422",
+			"names": {
+				"zh-Hans": "金鯱大楼（爱知县）",
+				"ja": "ｼｬﾁﾎｺﾋﾞﾙ",
+				"en": "Shiny Skyscraper"
+			},
+			"category": "中部",
+			"stats": {
+				"area": "爱知县",
+				"levels": 1,
+				"donor": "业余木匠（爱知县）"
+			},
+			"unlock": {
+				"zh-Hans": "业余木匠（爱知县）第1次赠礼。在爱知县营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 22、invest_build.txt ID 422（简中暂译）；customer.txt ID 161 第1次赠礼 → fixevent.txt ID 1357"
+		},
+		{
+			"id": "invest-423",
+			"names": {
+				"zh-Hans": "观叶大楼（爱知县）",
+				"ja": "ｶﾝﾖｳﾋﾞﾙ",
+				"en": "Big Boy Building"
+			},
+			"category": "中部",
+			"stats": {
+				"area": "爱知县",
+				"levels": 1,
+				"donor": "营养师（爱知县）",
+				"decor": "隔断绿植"
+			},
+			"unlock": {
+				"zh-Hans": "营养师（爱知县）第1次赠礼。在爱知县营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 22、invest_build.txt ID 423（简中暂译）；customer.txt ID 164 第1次赠礼 → fixevent.txt ID 484；mapchip.txt ID 289",
+			"note": "投资表第1级列出隔断绿植，其他获取条件见设施图鉴。"
+		},
+		{
+			"id": "invest-424",
+			"names": {
+				"zh-Hans": "阳光大楼（爱知县）",
+				"ja": "ｼｬｲﾝﾋﾞﾙ",
+				"en": "Monumental Bldg."
+			},
+			"category": "中部",
+			"stats": {
+				"area": "爱知县",
+				"levels": 1,
+				"donor": "营养师（爱知县）"
+			},
+			"unlock": {
+				"zh-Hans": "营养师（爱知县）第2次赠礼。在爱知县营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 22、invest_build.txt ID 424（简中暂译）；customer.txt ID 164 第2次赠礼 → fixevent.txt ID 1358"
+		},
+		{
+			"id": "invest-425",
+			"names": {
+				"zh-Hans": "爱知工厂（爱知县）",
+				"ja": "ｱｲﾁ工場",
+				"en": "No-Sweat Shop"
+			},
+			"category": "中部",
+			"stats": {
+				"area": "爱知县",
+				"levels": 3,
+				"donor": "大学生（爱知县）"
+			},
+			"unlock": {
+				"zh-Hans": "大学生（爱知县）第2次赠礼。在爱知县营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 22、invest_build.txt ID 425（简中暂译）；customer.txt ID 160 第2次赠礼 → fixevent.txt ID 1359"
+		},
+		{
+			"id": "invest-504",
+			"names": {
+				"zh-Hans": "住宅区（三重县）",
+				"ja": "住宅地",
+				"en": "Houses"
+			},
+			"category": "近畿",
+			"stats": {
+				"area": "三重县",
+				"levels": 4,
+				"donor": "兼职店员（三重县）",
+				"customers": "投资家（三重县）、钢琴家（三重县）、贵族（三重县）、空乘人员（三重县）"
+			},
+			"unlock": {
+				"zh-Hans": "兼职店员（三重县）第1次赠礼。在三重县营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 23、invest_build.txt ID 504（简中暂译）；customer.txt ID 236 第1次赠礼 → fixevent.txt ID 328",
+			"note": "按 Lv1 至 Lv4 排列，每级新增一位顾客。"
+		},
+		{
+			"id": "invest-518",
+			"names": {
+				"zh-Hans": "豪华宫殿（三重县）",
+				"ja": "豪華宮殿",
+				"en": "Gorgeous Palace"
+			},
+			"category": "近畿",
+			"stats": {
+				"area": "三重县",
+				"levels": 1,
+				"donor": "驯兔师（三重县）"
+			},
+			"unlock": {
+				"zh-Hans": "驯兔师（三重县）第1次赠礼。在三重县营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 23、invest_build.txt ID 518（简中暂译）；customer.txt ID 237 第1次赠礼 → fixevent.txt ID 476"
+		},
+		{
+			"id": "invest-519",
+			"names": {
+				"zh-Hans": "三重大楼（三重县）",
+				"ja": "ミエビル",
+				"en": "Highview Building"
+			},
+			"category": "近畿",
+			"stats": {
+				"area": "三重县",
+				"levels": 1,
+				"donor": "蔬果商（三重县）"
+			},
+			"unlock": {
+				"zh-Hans": "蔬果商（三重县）第1次赠礼。在三重县营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 23、invest_build.txt ID 519（简中暂译）；customer.txt ID 233 第1次赠礼 → fixevent.txt ID 1378"
+		},
+		{
+			"id": "invest-503",
+			"names": {
+				"zh-Hans": "住宅区（滋贺县）",
+				"ja": "住宅地",
+				"en": "Houses"
+			},
+			"category": "近畿",
+			"stats": {
+				"area": "滋贺县",
+				"levels": 4,
+				"donor": "上班族（滋贺县）",
+				"customers": "游戏玩家（滋贺县）、舞者（滋贺县）、竖笛演奏家（滋贺县）、造型师（滋贺县）"
+			},
+			"unlock": {
+				"zh-Hans": "上班族（滋贺县）第1次赠礼。在滋贺县营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 24、invest_build.txt ID 503（简中暂译）；customer.txt ID 208 第1次赠礼 → fixevent.txt ID 316",
+			"note": "按 Lv1 至 Lv4 排列，每级新增一位顾客。"
+		},
+		{
+			"id": "invest-512",
+			"names": {
+				"zh-Hans": "乘船处（滋贺县）",
+				"ja": "ﾎﾞｰﾄ乗場",
+				"en": "Boat Pier"
+			},
+			"category": "近畿",
+			"stats": {
+				"area": "滋贺县",
+				"levels": 1,
+				"donor": "女大学生（滋贺县）"
+			},
+			"unlock": {
+				"zh-Hans": "女大学生（滋贺县）第2次赠礼。在滋贺县营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 24、invest_build.txt ID 512（简中暂译）；customer.txt ID 212 第2次赠礼 → fixevent.txt ID 1374"
+		},
+		{
+			"id": "invest-500",
+			"names": {
+				"zh-Hans": "住宅区（京都府）",
+				"ja": "住宅地",
+				"en": "Houses"
+			},
+			"category": "近畿",
+			"stats": {
+				"area": "京都府",
+				"levels": 4,
+				"donor": "女孩（京都府）",
+				"customers": "补习班教师（京都府）、舞伎（京都府）、电影导演（京都府）、茶道家（京都府）"
+			},
+			"unlock": {
+				"zh-Hans": "女孩（京都府）第1次赠礼。在京都府营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 25、invest_build.txt ID 500（简中暂译）；customer.txt ID 220 第1次赠礼 → fixevent.txt ID 320",
+			"note": "按 Lv1 至 Lv4 排列，每级新增一位顾客。"
+		},
+		{
+			"id": "invest-507",
+			"names": {
+				"zh-Hans": "京都茶室（京都府）",
+				"ja": "ﾄﾞｽｴ茶室",
+				"en": "Elegant Teahouse"
+			},
+			"category": "近畿",
+			"stats": {
+				"area": "京都府",
+				"levels": 2,
+				"donor": "男孩（京都府）"
+			},
+			"unlock": {
+				"zh-Hans": "男孩（京都府）第2次赠礼。在京都府营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 25、invest_build.txt ID 507（简中暂译）；customer.txt ID 216 第2次赠礼 → fixevent.txt ID 1370"
+		},
+		{
+			"id": "invest-508",
+			"names": {
+				"zh-Hans": "鹌鹑寺（京都府）",
+				"ja": "ウズラ寺",
+				"en": "Terrific Temple"
+			},
+			"category": "近畿",
+			"stats": {
+				"area": "京都府",
+				"levels": 2,
+				"donor": "小说家（京都府）",
+				"topping": "鹌鹑蛋"
+			},
+			"unlock": {
+				"zh-Hans": "小说家（京都府）第2次赠礼。在京都府营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 25、invest_build.txt ID 508（简中暂译）；customer.txt ID 221 第2次赠礼 → fixevent.txt ID 1371；fixevent.txt ID 1118 → talk.txt ID 345；topping.txt ID 23",
+			"note": "完成投资后去南瓜食材店购买鹌鹑蛋。"
+		},
+		{
+			"id": "invest-502",
+			"names": {
+				"zh-Hans": "住宅区（大阪府）",
+				"ja": "住宅地",
+				"en": "Houses"
+			},
+			"category": "近畿",
+			"stats": {
+				"area": "大阪府",
+				"levels": 4,
+				"donor": "大学生（大阪府）",
+				"customers": "侦探（大阪府）、书店店员（大阪府）、领主（大阪府）、占卜师（大阪府）"
+			},
+			"unlock": {
+				"zh-Hans": "大学生（大阪府）第1次赠礼。在大阪府营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 26、invest_build.txt ID 502（简中暂译）；customer.txt ID 256 第1次赠礼 → fixevent.txt ID 340",
+			"note": "按 Lv1 至 Lv4 排列，每级新增一位顾客。"
+		},
+		{
+			"id": "invest-509",
+			"names": {
+				"zh-Hans": "大阪城（大阪府）",
+				"ja": "大阪城",
+				"en": "Castle Grand"
+			},
+			"category": "近畿",
+			"stats": {
+				"area": "大阪府",
+				"levels": 1,
+				"donor": "女主播（大阪府）"
+			},
+			"unlock": {
+				"zh-Hans": "女主播（大阪府）第2次赠礼。在大阪府营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 26、invest_build.txt ID 509（简中暂译）；customer.txt ID 261 第2次赠礼 → fixevent.txt ID 1372"
+		},
+		{
+			"id": "invest-510",
+			"names": {
+				"zh-Hans": "章鱼烧店（大阪府）",
+				"ja": "ﾀｺﾔｷ屋",
+				"en": "Takoyaki Stall"
+			},
+			"category": "近畿",
+			"stats": {
+				"area": "大阪府",
+				"levels": 2,
+				"donor": "日料厨师（大阪府）",
+				"decor": "章鱼烧店",
+				"topping": "章鱼烧"
+			},
+			"unlock": {
+				"zh-Hans": "日料厨师（大阪府）第1次赠礼。在大阪府营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 26、invest_build.txt ID 510（简中暂译）；customer.txt ID 257 第1次赠礼 → fixevent.txt ID 499；mapchip.txt ID 296；fixevent.txt ID 1118 → talk.txt ID 345；topping.txt ID 54",
+			"note": "投资表第1级列出章鱼烧店，其他获取条件见设施图鉴。完成投资后去南瓜食材店购买章鱼烧。"
+		},
+		{
+			"id": "invest-511",
+			"names": {
+				"zh-Hans": "古坟（大阪府）",
+				"ja": "古墳",
+				"en": "Burial Mound"
+			},
+			"category": "近畿",
+			"stats": {
+				"area": "大阪府",
+				"levels": 2,
+				"donor": "女主播（大阪府）"
+			},
+			"unlock": {
+				"zh-Hans": "女主播（大阪府）第1次赠礼。在大阪府营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 26、invest_build.txt ID 511（简中暂译）；customer.txt ID 261 第1次赠礼 → fixevent.txt ID 1373"
+		},
+		{
+			"id": "invest-501",
+			"names": {
+				"zh-Hans": "住宅区（兵库县）",
+				"ja": "住宅地",
+				"en": "Houses"
+			},
+			"category": "近畿",
+			"stats": {
+				"area": "兵库县",
+				"levels": 4,
+				"donor": "公务员（兵库县）",
+				"customers": "程序员（兵库县）、瑜伽教练（兵库县）、职业高尔夫球手（兵库县）、蛋糕店员（兵库县）"
+			},
+			"unlock": {
+				"zh-Hans": "公务员（兵库县）第1次赠礼。在兵库县营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 27、invest_build.txt ID 501（简中暂译）；customer.txt ID 252 第1次赠礼 → fixevent.txt ID 336",
+			"note": "按 Lv1 至 Lv4 排列，每级新增一位顾客。"
+		},
+		{
+			"id": "invest-513",
+			"names": {
+				"zh-Hans": "高尔夫球场（兵库县）",
+				"ja": "ゴルフ場",
+				"en": "Golf Course"
+			},
+			"category": "近畿",
+			"stats": {
+				"area": "兵库县",
+				"levels": 1,
+				"donor": "农户（兵库县）"
+			},
+			"unlock": {
+				"zh-Hans": "农户（兵库县）第2次赠礼。在兵库县营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 27、invest_build.txt ID 513（简中暂译）；customer.txt ID 248 第2次赠礼 → fixevent.txt ID 1375"
+		},
+		{
+			"id": "invest-514",
+			"names": {
+				"zh-Hans": "鲣鱼工厂（兵库县）",
+				"ja": "ｶﾂｵ工場",
+				"en": "Katsuo Factory"
+			},
+			"category": "近畿",
+			"stats": {
+				"area": "兵库县",
+				"levels": 3,
+				"material": "鲣鱼"
+			},
+			"unlock": {
+				"zh-Hans": "对应兵库县的地区事件。触发条件待确认。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 27、invest_build.txt ID 514（简中暂译）；fixevent.txt ID 511；fixevent.txt ID 1119 → talk.txt ID 346；soupmaterial.txt ID 16",
+			"note": "完成投资后去南瓜食材店购买鲣鱼。"
+		},
+		{
+			"id": "invest-515",
+			"names": {
+				"zh-Hans": "照相大楼（兵库县）",
+				"ja": "ｼｬｼｰﾝﾋﾞﾙ",
+				"en": "Niceview Building"
+			},
+			"category": "近畿",
+			"stats": {
+				"area": "兵库县",
+				"levels": 1,
+				"donor": "公司高管（兵库县）"
+			},
+			"unlock": {
+				"zh-Hans": "公司高管（兵库县）第1次赠礼。在兵库县营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 27、invest_build.txt ID 515（简中暂译）；customer.txt ID 249 第1次赠礼 → fixevent.txt ID 477"
+		},
+		{
+			"id": "invest-505",
+			"names": {
+				"zh-Hans": "住宅区（奈良县）",
+				"ja": "住宅地",
+				"en": "Houses"
+			},
+			"category": "近畿",
+			"stats": {
+				"area": "奈良县",
+				"levels": 4,
+				"donor": "兼职店员（奈良县）",
+				"customers": "格斗家（奈良县）、甜点师（奈良县）、飞行员（奈良县）、会计师（奈良县）"
+			},
+			"unlock": {
+				"zh-Hans": "兼职店员（奈良县）第1次赠礼。在奈良县营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 28、invest_build.txt ID 505（简中暂译）；customer.txt ID 224 第1次赠礼 → fixevent.txt ID 324",
+			"note": "按 Lv1 至 Lv4 排列，每级新增一位顾客。"
+		},
+		{
+			"id": "invest-516",
+			"names": {
+				"zh-Hans": "奈良大佛（奈良县）",
+				"ja": "奈良大仏",
+				"en": "Famous Statue"
+			},
+			"category": "近畿",
+			"stats": {
+				"area": "奈良县",
+				"levels": 1,
+				"donor": "配音演员（奈良县）",
+				"topping": "辣椒丝"
+			},
+			"unlock": {
+				"zh-Hans": "配音演员（奈良县）第1次赠礼。在奈良县营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 28、invest_build.txt ID 516（简中暂译）；customer.txt ID 229 第1次赠礼 → fixevent.txt ID 1376；fixevent.txt ID 1118 → talk.txt ID 345；topping.txt ID 34",
+			"note": "完成投资后去南瓜食材店购买辣椒丝。"
+		},
+		{
+			"id": "invest-506",
+			"names": {
+				"zh-Hans": "住宅区（和歌山县）",
+				"ja": "住宅地",
+				"en": "Houses"
+			},
+			"category": "近畿",
+			"stats": {
+				"area": "和歌山县",
+				"levels": 4,
+				"donor": "老人（和歌山县）",
+				"customers": "勤奋学生（和歌山县）、百货店员（和歌山县）、警察（和歌山县）、口译员（和歌山县）"
+			},
+			"unlock": {
+				"zh-Hans": "老人（和歌山县）第1次赠礼。在和歌山县营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 29、invest_build.txt ID 506（简中暂译）；customer.txt ID 240 第1次赠礼 → fixevent.txt ID 332",
+			"note": "按 Lv1 至 Lv4 排列，每级新增一位顾客。"
+		},
+		{
+			"id": "invest-517",
+			"names": {
+				"zh-Hans": "报社（和歌山县）",
+				"ja": "新聞社",
+				"en": "News Agency"
+			},
+			"category": "近畿",
+			"stats": {
+				"area": "和歌山县",
+				"levels": 1,
+				"donor": "演员（和歌山县）",
+				"topping": "葱花2"
+			},
+			"unlock": {
+				"zh-Hans": "演员（和歌山县）第1次赠礼。在和歌山县营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 29、invest_build.txt ID 517（简中暂译）；customer.txt ID 241 第1次赠礼 → fixevent.txt ID 1377；fixevent.txt ID 1118 → talk.txt ID 345；topping.txt ID 22",
+			"note": "完成投资后去南瓜食材店购买葱花2。"
+		},
+		{
+			"id": "invest-600",
+			"names": {
+				"zh-Hans": "住宅区（鸟取县）",
+				"ja": "住宅地",
+				"en": "Houses"
+			},
+			"category": "中国地方",
+			"stats": {
+				"area": "鸟取县",
+				"levels": 4,
+				"donor": "女白领（鸟取县）",
+				"customers": "面包师（鸟取县）、发型化妆师（鸟取县）、驯驼师（鸟取县）、美术讲师（鸟取县）"
+			},
+			"unlock": {
+				"zh-Hans": "女白领（鸟取县）第1次赠礼。在鸟取县营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 30、invest_build.txt ID 600（简中暂译）；customer.txt ID 268 第1次赠礼 → fixevent.txt ID 344",
+			"note": "按 Lv1 至 Lv4 排列，每级新增一位顾客。"
+		},
+		{
+			"id": "invest-616",
+			"names": {
+				"zh-Hans": "骆驼乘坐处（鸟取县）",
+				"ja": "ﾗｸﾀﾞ乗場",
+				"en": "Camel Station"
+			},
+			"category": "中国地方",
+			"stats": {
+				"area": "鸟取县",
+				"levels": 1,
+				"donor": "上班族（鸟取县）",
+				"topping": "天妇罗碎"
+			},
+			"unlock": {
+				"zh-Hans": "上班族（鸟取县）第2次赠礼。在鸟取县营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 30、invest_build.txt ID 616（简中暂译）；customer.txt ID 264 第2次赠礼 → fixevent.txt ID 1386；fixevent.txt ID 1118 → talk.txt ID 345；topping.txt ID 46",
+			"note": "完成投资后去南瓜食材店购买天妇罗碎。"
+		},
+		{
+			"id": "invest-601",
+			"names": {
+				"zh-Hans": "住宅区（岛根县）",
+				"ja": "住宅地",
+				"en": "Houses"
+			},
+			"category": "中国地方",
+			"stats": {
+				"area": "岛根县",
+				"levels": 4,
+				"donor": "肉商（岛根县）",
+				"customers": "公务员（岛根县）、动画师（岛根县）、教授（岛根县）、配音演员（岛根县）"
+			},
+			"unlock": {
+				"zh-Hans": "肉商（岛根县）第1次赠礼。在岛根县营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 31、invest_build.txt ID 601（简中暂译）；customer.txt ID 288 第1次赠礼 → fixevent.txt ID 356",
+			"note": "按 Lv1 至 Lv4 排列，每级新增一位顾客。"
+		},
+		{
+			"id": "invest-614",
+			"names": {
+				"zh-Hans": "熏蛋寺（岛根县）",
+				"ja": "ｸﾝﾀﾏ寺",
+				"en": "Tempest Temple"
+			},
+			"category": "中国地方",
+			"stats": {
+				"area": "岛根县",
+				"levels": 1,
+				"donor": "女孩（岛根县）",
+				"topping": "熏蛋"
+			},
+			"unlock": {
+				"zh-Hans": "女孩（岛根县）第1次赠礼。在岛根县营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 31、invest_build.txt ID 614（简中暂译）；customer.txt ID 292 第1次赠礼 → fixevent.txt ID 1384；fixevent.txt ID 1118 → talk.txt ID 345；topping.txt ID 16",
+			"note": "完成投资后去南瓜食材店购买熏蛋。"
+		},
+		{
+			"id": "invest-615",
+			"names": {
+				"zh-Hans": "电影港（岛根县）",
+				"ja": "ｼﾈﾏ港",
+				"en": "Conchbunch Harbor"
+			},
+			"category": "中国地方",
+			"stats": {
+				"area": "岛根县",
+				"levels": 3,
+				"donor": "肉商（岛根县）"
+			},
+			"unlock": {
+				"zh-Hans": "肉商（岛根县）第2次赠礼。在岛根县营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 31、invest_build.txt ID 615（简中暂译）；customer.txt ID 288 第2次赠礼 → fixevent.txt ID 1385"
+		},
+		{
+			"id": "invest-602",
+			"names": {
+				"zh-Hans": "住宅区（冈山县）",
+				"ja": "住宅地",
+				"en": "Houses"
+			},
+			"category": "中国地方",
+			"stats": {
+				"area": "冈山县",
+				"levels": 4,
+				"donor": "男孩（冈山县）",
+				"customers": "厨师（冈山县）、贵妇（冈山县）、社长（冈山县）、老板娘（冈山县）"
+			},
+			"unlock": {
+				"zh-Hans": "男孩（冈山县）第1次赠礼。在冈山县营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 32、invest_build.txt ID 602（简中暂译）；customer.txt ID 272 第1次赠礼 → fixevent.txt ID 348",
+			"note": "按 Lv1 至 Lv4 排列，每级新增一位顾客。"
+		},
+		{
+			"id": "invest-606",
+			"names": {
+				"zh-Hans": "山阳农田（冈山县）",
+				"ja": "ｻﾝﾖｳ畑",
+				"en": "Pickings Field"
+			},
+			"category": "中国地方",
+			"stats": {
+				"area": "冈山县",
+				"levels": 3,
+				"donor": "喜剧演员（冈山县）"
+			},
+			"unlock": {
+				"zh-Hans": "喜剧演员（冈山县）第2次赠礼。在冈山县营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 32、invest_build.txt ID 606（简中暂译）；customer.txt ID 273 第2次赠礼 → fixevent.txt ID 1380"
+		},
+		{
+			"id": "invest-613",
+			"names": {
+				"zh-Hans": "角煮农场（冈山县）",
+				"ja": "ｶｸﾆ農場",
+				"en": "Pig Farm"
+			},
+			"category": "中国地方",
+			"stats": {
+				"area": "冈山县",
+				"levels": 1,
+				"topping": "红烧肉"
+			},
+			"unlock": {
+				"zh-Hans": "对应冈山县的地区事件。触发条件待确认。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 32、invest_build.txt ID 613（简中暂译）；fixevent.txt ID 501；fixevent.txt ID 1118 → talk.txt ID 345；topping.txt ID 10",
+			"note": "完成投资后去南瓜食材店购买红烧肉。"
+		},
+		{
+			"id": "invest-603",
+			"names": {
+				"zh-Hans": "住宅区（广岛县）",
+				"ja": "住宅地",
+				"en": "Houses"
+			},
+			"category": "中国地方",
+			"stats": {
+				"area": "广岛县",
+				"levels": 4,
+				"donor": "女大学生（广岛县）",
+				"customers": "消防员（广岛县）、艺术家（广岛县）、将军（广岛县）、策划师（广岛县）"
+			},
+			"unlock": {
+				"zh-Hans": "女大学生（广岛县）第1次赠礼。在广岛县营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 33、invest_build.txt ID 603（简中暂译）；customer.txt ID 284 第1次赠礼 → fixevent.txt ID 352",
+			"note": "按 Lv1 至 Lv4 排列，每级新增一位顾客。"
+		},
+		{
+			"id": "invest-605",
+			"names": {
+				"zh-Hans": "山阴农田（广岛县）",
+				"ja": "ｻﾝｲﾝ畑",
+				"en": "Rainalot Field"
+			},
+			"category": "中国地方",
+			"stats": {
+				"area": "广岛县",
+				"levels": 3,
+				"donor": "大学生（广岛县）"
+			},
+			"unlock": {
+				"zh-Hans": "大学生（广岛县）第1次赠礼。在广岛县营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 33、invest_build.txt ID 605（简中暂译）；customer.txt ID 280 第1次赠礼 → fixevent.txt ID 1379"
+		},
+		{
+			"id": "invest-607",
+			"names": {
+				"zh-Hans": "山间稻田（广岛县）",
+				"ja": "ｻﾝｶﾝ米畑",
+				"en": "Goldenwheat Field"
+			},
+			"category": "中国地方",
+			"stats": {
+				"area": "广岛县",
+				"levels": 3,
+				"donor": "女大学生（广岛县）"
+			},
+			"unlock": {
+				"zh-Hans": "女大学生（广岛县）第2次赠礼。在广岛县营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 33、invest_build.txt ID 607（简中暂译）；customer.txt ID 284 第2次赠礼 → fixevent.txt ID 1381"
+		},
+		{
+			"id": "invest-610",
+			"names": {
+				"zh-Hans": "合战幕府（广岛县）",
+				"ja": "合戦幕府",
+				"en": "Battleground"
+			},
+			"category": "中国地方",
+			"stats": {
+				"area": "广岛县",
+				"levels": 1,
+				"donor": "小说家（广岛县）"
+			},
+			"unlock": {
+				"zh-Hans": "小说家（广岛县）第1次赠礼。在广岛县营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 33、invest_build.txt ID 610（简中暂译）；customer.txt ID 285 第1次赠礼 → fixevent.txt ID 483"
+		},
+		{
+			"id": "invest-611",
+			"names": {
+				"zh-Hans": "蒜末工厂（广岛县）",
+				"ja": "ｷｻﾞﾆﾝ工場",
+				"en": "Cloudtickle Bldg."
+			},
+			"category": "中国地方",
+			"stats": {
+				"area": "广岛县",
+				"levels": 3,
+				"donor": "大学生（广岛县）",
+				"topping": "蒜末"
+			},
+			"unlock": {
+				"zh-Hans": "大学生（广岛县）第2次赠礼。在广岛县营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 33、invest_build.txt ID 611（简中暂译）；customer.txt ID 280 第2次赠礼 → fixevent.txt ID 1382；fixevent.txt ID 1118 → talk.txt ID 345；topping.txt ID 61",
+			"note": "完成投资后去南瓜食材店购买蒜末。"
+		},
+		{
+			"id": "invest-612",
+			"names": {
+				"zh-Hans": "白菜大楼（广岛县）",
+				"ja": "ﾊｸｻｲﾋﾞﾙ",
+				"en": "Vertigo Building"
+			},
+			"category": "中国地方",
+			"stats": {
+				"area": "广岛县",
+				"levels": 2,
+				"donor": "消防员（广岛县）",
+				"prior": "住宅区（广岛县）",
+				"topping": "白菜"
+			},
+			"unlock": {
+				"zh-Hans": "消防员（广岛县）第1次赠礼。在广岛县营业，投资当地住宅区至 Lv1。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 33、invest_build.txt ID 612（简中暂译）；customer.txt ID 282 第1次赠礼 → fixevent.txt ID 1383；fixevent.txt ID 1118 → talk.txt ID 345；topping.txt ID 40",
+			"note": "完成投资后去南瓜食材店购买白菜。"
+		},
+		{
+			"id": "invest-604",
+			"names": {
+				"zh-Hans": "住宅区（山口县）",
+				"ja": "住宅地",
+				"en": "Houses"
+			},
+			"category": "中国地方",
+			"stats": {
+				"area": "山口县",
+				"levels": 4,
+				"donor": "漫画家（山口县）",
+				"customers": "政治家（山口县）、营养师（山口县）、搬家工（山口县）、天气预报员（山口县）"
+			},
+			"unlock": {
+				"zh-Hans": "漫画家（山口县）第1次赠礼。在山口县营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 34、invest_build.txt ID 604（简中暂译）；customer.txt ID 300 第1次赠礼 → fixevent.txt ID 360",
+			"note": "按 Lv1 至 Lv4 排列，每级新增一位顾客。"
+		},
+		{
+			"id": "invest-608",
+			"names": {
+				"zh-Hans": "尽头灯塔（山口县）",
+				"ja": "ﾊｼｸﾚ灯台",
+				"en": "Tuckaway Lighthouse"
+			},
+			"category": "中国地方",
+			"stats": {
+				"area": "山口县",
+				"levels": 1,
+				"donor": "保安（山口县）",
+				"decor": "古董扬声器",
+				"topping": "葱丝"
+			},
+			"unlock": {
+				"zh-Hans": "保安（山口县）第1次赠礼。在山口县营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 34、invest_build.txt ID 608（简中暂译）；customer.txt ID 297 第1次赠礼 → fixevent.txt ID 494；mapchip.txt ID 285；fixevent.txt ID 1118 → talk.txt ID 345；topping.txt ID 43",
+			"note": "投资表第1级列出古董扬声器，其他获取条件见设施图鉴。完成投资后去南瓜食材店购买葱丝。"
+		},
+		{
+			"id": "invest-609",
+			"names": {
+				"zh-Hans": "大豆工厂（山口县）",
+				"ja": "大豆工場",
+				"en": "Soy&More Factory"
+			},
+			"category": "中国地方",
+			"stats": {
+				"area": "山口县",
+				"levels": 3,
+				"donor": "男老人（山口县）",
+				"material": "大豆酱油"
+			},
+			"unlock": {
+				"zh-Hans": "男老人（山口县）第1次赠礼。在山口县营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 34、invest_build.txt ID 609（简中暂译）；customer.txt ID 296 第1次赠礼 → fixevent.txt ID 479；fixevent.txt ID 1119 → talk.txt ID 346；soupmaterial.txt ID 29",
+			"note": "完成投资后去南瓜食材店购买大豆酱油。"
+		},
+		{
+			"id": "invest-703",
+			"names": {
+				"zh-Hans": "住宅区（德岛县）",
+				"ja": "住宅地",
+				"en": "Houses"
+			},
+			"category": "四国",
+			"stats": {
+				"area": "德岛县",
+				"levels": 4,
+				"donor": "女白领（德岛县）",
+				"customers": "游戏玩家（德岛县）、珠宝鉴定师（德岛县）、男阿波舞者（德岛县）、女阿波舞者（德岛县）"
+			},
+			"unlock": {
+				"zh-Hans": "女白领（德岛县）第1次赠礼。在德岛县营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 35、invest_build.txt ID 703（简中暂译）；customer.txt ID 316 第1次赠礼 → fixevent.txt ID 368",
+			"note": "按 Lv1 至 Lv4 排列，每级新增一位顾客。"
+		},
+		{
+			"id": "invest-717",
+			"names": {
+				"zh-Hans": "番茄工厂（德岛县）",
+				"ja": "ﾄﾒｲﾄ工場",
+				"en": "Tomato Cannery"
+			},
+			"category": "四国",
+			"stats": {
+				"area": "德岛县",
+				"levels": 3,
+				"donor": "兼职店员（德岛县）",
+				"topping": "番茄"
+			},
+			"unlock": {
+				"zh-Hans": "兼职店员（德岛县）第1次赠礼。在德岛县营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 35、invest_build.txt ID 717（简中暂译）；customer.txt ID 312 第1次赠礼 → fixevent.txt ID 1396；fixevent.txt ID 1118 → talk.txt ID 345；topping.txt ID 51",
+			"note": "完成投资后去南瓜食材店购买番茄。"
+		},
+		{
+			"id": "invest-701",
+			"names": {
+				"zh-Hans": "住宅区（香川县）",
+				"ja": "住宅地",
+				"en": "Houses"
+			},
+			"category": "四国",
+			"stats": {
+				"area": "香川县",
+				"levels": 4,
+				"donor": "上班族（香川县）",
+				"customers": "业余木匠（香川县）、芭蕾舞者（香川县）、IT顾问（香川县）、艺人（香川县）"
+			},
+			"unlock": {
+				"zh-Hans": "上班族（香川县）第1次赠礼。在香川县营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 36、invest_build.txt ID 701（简中暂译）；customer.txt ID 304 第1次赠礼 → fixevent.txt ID 364",
+			"note": "按 Lv1 至 Lv4 排列，每级新增一位顾客。"
+		},
+		{
+			"id": "invest-704",
+			"names": {
+				"zh-Hans": "巡礼稻田（香川县）",
+				"ja": "ｵﾍﾝﾛ米畑",
+				"en": "Southsun Field"
+			},
+			"category": "四国",
+			"stats": {
+				"area": "香川县",
+				"levels": 3,
+				"donor": "上班族（香川县）"
+			},
+			"unlock": {
+				"zh-Hans": "上班族（香川县）第2次赠礼。在香川县营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 36、invest_build.txt ID 704（简中暂译）；customer.txt ID 304 第2次赠礼 → fixevent.txt ID 1387"
+		},
+		{
+			"id": "invest-705",
+			"names": {
+				"zh-Hans": "大坝（香川县）",
+				"ja": "大きいﾀﾞﾑ",
+				"en": "Big Dam"
+			},
+			"category": "四国",
+			"stats": {
+				"area": "香川县",
+				"levels": 1,
+				"donor": "偶像（香川县）"
+			},
+			"unlock": {
+				"zh-Hans": "偶像（香川县）第2次赠礼。在香川县营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 36、invest_build.txt ID 705（简中暂译）；customer.txt ID 309 第2次赠礼 → fixevent.txt ID 1388"
+		},
+		{
+			"id": "invest-706",
+			"names": {
+				"zh-Hans": "橄榄田（香川县）",
+				"ja": "ｵﾘｰﾌﾞ畑",
+				"en": "Olive Grove"
+			},
+			"category": "四国",
+			"stats": {
+				"area": "香川县",
+				"levels": 1,
+				"donor": "女孩（香川县）",
+				"topping": "黄瓜"
+			},
+			"unlock": {
+				"zh-Hans": "女孩（香川县）第2次赠礼。在香川县营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 36、invest_build.txt ID 706（简中暂译）；customer.txt ID 308 第2次赠礼 → fixevent.txt ID 1389；fixevent.txt ID 1118 → talk.txt ID 345；topping.txt ID 52",
+			"note": "完成投资后去南瓜食材店购买黄瓜。"
+		},
+		{
+			"id": "invest-707",
+			"names": {
+				"zh-Hans": "雨伞架大楼（香川县）",
+				"ja": "ｶｻﾀﾃﾋﾞﾙ",
+				"en": "Bigbucks Building"
+			},
+			"category": "四国",
+			"stats": {
+				"area": "香川县",
+				"levels": 1,
+				"donor": "女孩（香川县）",
+				"decor": "雨伞架"
+			},
+			"unlock": {
+				"zh-Hans": "女孩（香川县）第1次赠礼。在香川县营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 36、invest_build.txt ID 707（简中暂译）；customer.txt ID 308 第1次赠礼 → fixevent.txt ID 480；mapchip.txt ID 281",
+			"note": "投资表第1级列出雨伞架，其他获取条件见设施图鉴。"
+		},
+		{
+			"id": "invest-700",
+			"names": {
+				"zh-Hans": "住宅区（爱媛县）",
+				"ja": "住宅地",
+				"en": "Houses"
+			},
+			"category": "四国",
+			"stats": {
+				"area": "爱媛县",
+				"levels": 4,
+				"donor": "诗人（爱媛县）",
+				"customers": "厂长（爱媛县）、药剂师（爱媛县）、相扑力士（爱媛县）、女主播（爱媛县）"
+			},
+			"unlock": {
+				"zh-Hans": "诗人（爱媛县）第1次赠礼。在爱媛县营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 37、invest_build.txt ID 700（简中暂译）；customer.txt ID 332 第1次赠礼 → fixevent.txt ID 376",
+			"note": "按 Lv1 至 Lv4 排列，每级新增一位顾客。"
+		},
+		{
+			"id": "invest-712",
+			"names": {
+				"zh-Hans": "小鱼干工厂（爱媛县）",
+				"ja": "煮干工場",
+				"en": "Sardine Suppliers"
+			},
+			"category": "四国",
+			"stats": {
+				"area": "爱媛县",
+				"levels": 1,
+				"material": "小鱼干"
+			},
+			"unlock": {
+				"zh-Hans": "对应爱媛县的地区事件。触发条件待确认。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 37、invest_build.txt ID 712（简中暂译）；fixevent.txt ID 512；fixevent.txt ID 1119 → talk.txt ID 346；soupmaterial.txt ID 18",
+			"note": "完成投资后去南瓜食材店购买小鱼干。"
+		},
+		{
+			"id": "invest-713",
+			"names": {
+				"zh-Hans": "橘子园（爱媛县）",
+				"ja": "みかん畑",
+				"en": "Tangerine Orchard"
+			},
+			"category": "四国",
+			"stats": {
+				"area": "爱媛县",
+				"levels": 1,
+				"donor": "大学生（爱媛县）",
+				"topping": "五花肉"
+			},
+			"unlock": {
+				"zh-Hans": "大学生（爱媛县）第2次赠礼。在爱媛县营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 37、invest_build.txt ID 713（简中暂译）；customer.txt ID 328 第2次赠礼 → fixevent.txt ID 1394；fixevent.txt ID 1118 → talk.txt ID 345；topping.txt ID 38",
+			"note": "完成投资后去南瓜食材店购买五花肉。"
+		},
+		{
+			"id": "invest-714",
+			"names": {
+				"zh-Hans": "制盐工厂（爱媛县）",
+				"ja": "塩工場",
+				"en": "Salt Plant"
+			},
+			"category": "四国",
+			"stats": {
+				"area": "爱媛县",
+				"levels": 1,
+				"donor": "老人（爱媛县）"
+			},
+			"unlock": {
+				"zh-Hans": "老人（爱媛县）第2次赠礼。在爱媛县营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 37、invest_build.txt ID 714（简中暂译）；customer.txt ID 329 第2次赠礼 → fixevent.txt ID 1395"
+		},
+		{
+			"id": "invest-715",
+			"names": {
+				"zh-Hans": "梅希耶工厂（爱媛县）",
+				"ja": "ﾒﾋｴ工場",
+				"en": "X-cellent Factory"
+			},
+			"category": "四国",
+			"stats": {
+				"area": "爱媛县",
+				"levels": 3,
+				"donor": "老人（爱媛县）",
+				"decor": "面食售货机"
+			},
+			"unlock": {
+				"zh-Hans": "老人（爱媛县）第1次赠礼。在爱媛县营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 37、invest_build.txt ID 715（简中暂译）；customer.txt ID 329 第1次赠礼 → fixevent.txt ID 489；mapchip.txt ID 275",
+			"note": "投资表第1级列出面食售货机，其他获取条件见设施图鉴。"
+		},
+		{
+			"id": "invest-716",
+			"names": {
+				"zh-Hans": "背脂工厂（爱媛县）",
+				"ja": "ｾｱﾌﾞﾗ工場",
+				"en": "Ackbar Industries"
+			},
+			"category": "四国",
+			"stats": {
+				"area": "爱媛县",
+				"levels": 3,
+				"material": "背脂原料"
+			},
+			"unlock": {
+				"zh-Hans": "对应爱媛县的地区事件。触发条件待确认。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 37、invest_build.txt ID 716（简中暂译）；fixevent.txt ID 507；fixevent.txt ID 1119 → talk.txt ID 346；soupmaterial.txt ID 12",
+			"note": "完成投资后去南瓜食材店购买背脂原料。"
+		},
+		{
+			"id": "invest-702",
+			"names": {
+				"zh-Hans": "住宅区（高知县）",
+				"ja": "住宅地",
+				"en": "Houses"
+			},
+			"category": "四国",
+			"stats": {
+				"area": "高知县",
+				"levels": 4,
+				"donor": "男孩（高知县）",
+				"customers": "足球选手（高知县）、人气模特（高知县）、酒店职员（高知县）、和果子师傅（高知县）"
+			},
+			"unlock": {
+				"zh-Hans": "男孩（高知县）第1次赠礼。在高知县营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 38、invest_build.txt ID 702（简中暂译）；customer.txt ID 320 第1次赠礼 → fixevent.txt ID 372",
+			"note": "按 Lv1 至 Lv4 排列，每级新增一位顾客。"
+		},
+		{
+			"id": "invest-708",
+			"names": {
+				"zh-Hans": "独木舟乘坐处（高知县）",
+				"ja": "ｶﾇｰ乗場",
+				"en": "Canoe Pier"
+			},
+			"category": "四国",
+			"stats": {
+				"area": "高知县",
+				"levels": 2,
+				"donor": "女大学生（高知县）",
+				"topping": "蛋皮丝"
+			},
+			"unlock": {
+				"zh-Hans": "女大学生（高知县）第1次赠礼。在高知县营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 38、invest_build.txt ID 708（简中暂译）；customer.txt ID 324 第1次赠礼 → fixevent.txt ID 1390；fixevent.txt ID 1118 → talk.txt ID 345；topping.txt ID 49",
+			"note": "完成投资后去南瓜食材店购买蛋皮丝。"
+		},
+		{
+			"id": "invest-709",
+			"names": {
+				"zh-Hans": "柚子田（高知县）",
+				"ja": "ゆず畑",
+				"en": "Yuzu Orchard"
+			},
+			"category": "四国",
+			"stats": {
+				"area": "高知县",
+				"levels": 1,
+				"donor": "男孩（高知县）"
+			},
+			"unlock": {
+				"zh-Hans": "男孩（高知县）第2次赠礼。在高知县营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 38、invest_build.txt ID 709（简中暂译）；customer.txt ID 320 第2次赠礼 → fixevent.txt ID 1391"
+		},
+		{
+			"id": "invest-710",
+			"names": {
+				"zh-Hans": "小桥（高知县）",
+				"ja": "ｽﾓｰﾙ橋",
+				"en": "Smallish Bridge"
+			},
+			"category": "四国",
+			"stats": {
+				"area": "高知县",
+				"levels": 2,
+				"donor": "女大学生（高知县）"
+			},
+			"unlock": {
+				"zh-Hans": "女大学生（高知县）第2次赠礼。在高知县营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 38、invest_build.txt ID 710（简中暂译）；customer.txt ID 324 第2次赠礼 → fixevent.txt ID 1392"
+		},
+		{
+			"id": "invest-711",
+			"names": {
+				"zh-Hans": "养殖场（高知县）",
+				"ja": "養殖場",
+				"en": "Fish Farm"
+			},
+			"category": "四国",
+			"stats": {
+				"area": "高知县",
+				"levels": 1,
+				"donor": "足球选手（高知县）",
+				"prior": "住宅区（高知县）"
+			},
+			"unlock": {
+				"zh-Hans": "足球选手（高知县）第1次赠礼。在高知县营业，投资当地住宅区至 Lv1。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 38、invest_build.txt ID 711（简中暂译）；customer.txt ID 322 第1次赠礼 → fixevent.txt ID 1393"
+		},
+		{
+			"id": "invest-800",
+			"names": {
+				"zh-Hans": "住宅区（福冈县）",
+				"ja": "住宅地",
+				"en": "Houses"
+			},
+			"category": "九州与冲绳",
+			"stats": {
+				"area": "福冈县",
+				"levels": 4,
+				"donor": "大学生（福冈县）",
+				"customers": "日料厨师（福冈县）、保育员（福冈县）、公务员（福冈县）、发型化妆师（福冈县）"
+			},
+			"unlock": {
+				"zh-Hans": "大学生（福冈县）第1次赠礼。在福冈县营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 39、invest_build.txt ID 800（简中暂译）；customer.txt ID 336 第1次赠礼 → fixevent.txt ID 380",
+			"note": "按 Lv1 至 Lv4 排列，每级新增一位顾客。"
+		},
+		{
+			"id": "invest-808",
+			"names": {
+				"zh-Hans": "炎热农田（福冈县）",
+				"ja": "ｱｯﾂｲ畑",
+				"en": "Scarecrow Field"
+			},
+			"category": "九州与冲绳",
+			"stats": {
+				"area": "福冈县",
+				"levels": 3,
+				"donor": "杂志记者（福冈县）"
+			},
+			"unlock": {
+				"zh-Hans": "杂志记者（福冈县）第2次赠礼。在福冈县营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 39、invest_build.txt ID 808（简中暂译）；customer.txt ID 340 第2次赠礼 → fixevent.txt ID 1397"
+		},
+		{
+			"id": "invest-824",
+			"names": {
+				"zh-Hans": "屋台村（福冈县）",
+				"ja": "屋台村",
+				"en": "Food Stall Town"
+			},
+			"category": "九州与冲绳",
+			"stats": {
+				"area": "福冈县",
+				"levels": 2,
+				"donor": "日料厨师（福冈县）",
+				"prior": "住宅区（福冈县）",
+				"topping": "木耳"
+			},
+			"unlock": {
+				"zh-Hans": "日料厨师（福冈县）第1次赠礼。在福冈县营业，投资当地住宅区至 Lv1。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 39、invest_build.txt ID 824（简中暂译）；customer.txt ID 338 第1次赠礼 → fixevent.txt ID 1408；fixevent.txt ID 1118 → talk.txt ID 345；topping.txt ID 13",
+			"note": "完成投资后去南瓜食材店购买木耳。"
+		},
+		{
+			"id": "invest-825",
+			"names": {
+				"zh-Hans": "松软大楼（福冈县）",
+				"ja": "ﾌﾜｵｶﾋﾞﾙ",
+				"en": "Sunstar Building"
+			},
+			"category": "九州与冲绳",
+			"stats": {
+				"area": "福冈县",
+				"levels": 2,
+				"donor": "诗人（福冈县）"
+			},
+			"unlock": {
+				"zh-Hans": "诗人（福冈县）第2次赠礼。在福冈县营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 39、invest_build.txt ID 825（简中暂译）；customer.txt ID 341 第2次赠礼 → fixevent.txt ID 1409"
+		},
+		{
+			"id": "invest-801",
+			"names": {
+				"zh-Hans": "住宅区（佐贺县）",
+				"ja": "住宅地",
+				"en": "Houses"
+			},
+			"category": "九州与冲绳",
+			"stats": {
+				"area": "佐贺县",
+				"levels": 4,
+				"donor": "老人（佐贺县）",
+				"customers": "园艺师（佐贺县）、作曲家（佐贺县）、贪吃鬼（佐贺县）、书法老师（佐贺县）"
+			},
+			"unlock": {
+				"zh-Hans": "老人（佐贺县）第1次赠礼。在佐贺县营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 40、invest_build.txt ID 801（简中暂译）；customer.txt ID 348 第1次赠礼 → fixevent.txt ID 384",
+			"note": "按 Lv1 至 Lv4 排列，每级新增一位顾客。"
+		},
+		{
+			"id": "invest-826",
+			"names": {
+				"zh-Hans": "古代遗迹（佐贺县）",
+				"ja": "古代遺跡",
+				"en": "Ancient Ruins"
+			},
+			"category": "九州与冲绳",
+			"stats": {
+				"area": "佐贺县",
+				"levels": 1,
+				"donor": "程序员（佐贺县）",
+				"topping": "火腿"
+			},
+			"unlock": {
+				"zh-Hans": "程序员（佐贺县）第1次赠礼。在佐贺县营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 40、invest_build.txt ID 826（简中暂译）；customer.txt ID 344 第1次赠礼 → fixevent.txt ID 1410；fixevent.txt ID 1118 → talk.txt ID 345；topping.txt ID 53",
+			"note": "完成投资后去南瓜食材店购买火腿。"
+		},
+		{
+			"id": "invest-802",
+			"names": {
+				"zh-Hans": "住宅区（长崎县）",
+				"ja": "住宅地",
+				"en": "Houses"
+			},
+			"category": "九州与冲绳",
+			"stats": {
+				"area": "长崎县",
+				"levels": 4,
+				"donor": "蔬果商（长崎县）",
+				"customers": "指挥家（长崎县）、女服务员（长崎县）、船长（长崎县）、理疗师（长崎县）"
+			},
+			"unlock": {
+				"zh-Hans": "蔬果商（长崎县）第1次赠礼。在长崎县营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 41、invest_build.txt ID 802（简中暂译）；customer.txt ID 352 第1次赠礼 → fixevent.txt ID 388",
+			"note": "按 Lv1 至 Lv4 排列，每级新增一位顾客。"
+		},
+		{
+			"id": "invest-816",
+			"names": {
+				"zh-Hans": "长崎港（长崎县）",
+				"ja": "ｶﾞｻｷ港",
+				"en": "Saltspray Harbor"
+			},
+			"category": "九州与冲绳",
+			"stats": {
+				"area": "长崎县",
+				"levels": 3,
+				"donor": "新闻记者（长崎县）",
+				"topping": "海苔丝"
+			},
+			"unlock": {
+				"zh-Hans": "新闻记者（长崎县）第1次赠礼。在长崎县营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 41、invest_build.txt ID 816（简中暂译）；customer.txt ID 353 第1次赠礼 → fixevent.txt ID 1404；fixevent.txt ID 1118 → talk.txt ID 345；topping.txt ID 50",
+			"note": "完成投资后去南瓜食材店购买海苔丝。"
+		},
+		{
+			"id": "invest-817",
+			"names": {
+				"zh-Hans": "泳池港（长崎县）",
+				"ja": "ﾌﾟｰﾙ港",
+				"en": "Swiftcurrent Harbor"
+			},
+			"category": "九州与冲绳",
+			"stats": {
+				"area": "长崎县",
+				"levels": 3,
+				"donor": "护士（长崎县）"
+			},
+			"unlock": {
+				"zh-Hans": "护士（长崎县）第1次赠礼。在长崎县营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 41、invest_build.txt ID 817（简中暂译）；customer.txt ID 357 第1次赠礼 → fixevent.txt ID 482"
+		},
+		{
+			"id": "invest-803",
+			"names": {
+				"zh-Hans": "住宅区（熊本县）",
+				"ja": "住宅地",
+				"en": "Houses"
+			},
+			"category": "九州与冲绳",
+			"stats": {
+				"area": "熊本县",
+				"levels": 4,
+				"donor": "上班族（熊本县）",
+				"customers": "职业保龄球手（熊本县）、茶水员（熊本县）、补习班教师（熊本县）、会计师（熊本县）"
+			},
+			"unlock": {
+				"zh-Hans": "上班族（熊本县）第1次赠礼。在熊本县营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 42、invest_build.txt ID 803（简中暂译）；customer.txt ID 368 第1次赠礼 → fixevent.txt ID 396",
+			"note": "按 Lv1 至 Lv4 排列，每级新增一位顾客。"
+		},
+		{
+			"id": "invest-810",
+			"names": {
+				"zh-Hans": "日晒农田（熊本县）",
+				"ja": "ﾋﾃﾞﾘ畑",
+				"en": "Verdant Field"
+			},
+			"category": "九州与冲绳",
+			"stats": {
+				"area": "熊本县",
+				"levels": 3,
+				"donor": "厨师（熊本县）"
+			},
+			"unlock": {
+				"zh-Hans": "厨师（熊本县）第1次赠礼。在熊本县营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 42、invest_build.txt ID 810（简中暂译）；customer.txt ID 369 第1次赠礼 → fixevent.txt ID 1399"
+		},
+		{
+			"id": "invest-811",
+			"names": {
+				"zh-Hans": "米欧农田（熊本县）",
+				"ja": "ｺﾒｰｵ畑",
+				"en": "Yummies Field"
+			},
+			"category": "九州与冲绳",
+			"stats": {
+				"area": "熊本县",
+				"levels": 3,
+				"donor": "女孩（熊本县）"
+			},
+			"unlock": {
+				"zh-Hans": "女孩（熊本县）第1次赠礼。在熊本县营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 42、invest_build.txt ID 811（简中暂译）；customer.txt ID 372 第1次赠礼 → fixevent.txt ID 1400"
+		},
+		{
+			"id": "invest-812",
+			"names": {
+				"zh-Hans": "水良农田（熊本县）",
+				"ja": "ｽｲﾗ畑",
+				"en": "Munchies Field"
+			},
+			"category": "九州与冲绳",
+			"stats": {
+				"area": "熊本县",
+				"levels": 3,
+				"donor": "女孩（熊本县）"
+			},
+			"unlock": {
+				"zh-Hans": "女孩（熊本县）第2次赠礼。在熊本县营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 42、invest_build.txt ID 812（简中暂译）；customer.txt ID 372 第2次赠礼 → fixevent.txt ID 1401"
+		},
+		{
+			"id": "invest-804",
+			"names": {
+				"zh-Hans": "住宅区（大分县）",
+				"ja": "住宅地",
+				"en": "Houses"
+			},
+			"category": "九州与冲绳",
+			"stats": {
+				"area": "大分县",
+				"levels": 4,
+				"donor": "女白领（大分县）",
+				"customers": "教师（大分县）、音乐教师（大分县）、部长（大分县）、温泉迷（大分县）"
+			},
+			"unlock": {
+				"zh-Hans": "女白领（大分县）第1次赠礼。在大分县营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 43、invest_build.txt ID 804（简中暂译）；customer.txt ID 364 第1次赠礼 → fixevent.txt ID 392",
+			"note": "按 Lv1 至 Lv4 排列，每级新增一位顾客。"
+		},
+		{
+			"id": "invest-809",
+			"names": {
+				"zh-Hans": "暖暖农田（大分县）",
+				"ja": "ﾎｶﾎｶ畑",
+				"en": "Sunpatch Field"
+			},
+			"category": "九州与冲绳",
+			"stats": {
+				"area": "大分县",
+				"levels": 3,
+				"donor": "教师（大分县）",
+				"prior": "住宅区（大分县）",
+				"topping": "扇贝"
+			},
+			"unlock": {
+				"zh-Hans": "教师（大分县）第1次赠礼。在大分县营业，投资当地住宅区至 Lv1。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 43、invest_build.txt ID 809（简中暂译）；customer.txt ID 362 第1次赠礼 → fixevent.txt ID 1398；fixevent.txt ID 1118 → talk.txt ID 345；topping.txt ID 26",
+			"note": "完成投资后去南瓜食材店购买扇贝。"
+		},
+		{
+			"id": "invest-820",
+			"names": {
+				"zh-Hans": "地狱温泉（大分县）",
+				"ja": "ヘル温泉",
+				"en": "Hot Spring Resort"
+			},
+			"category": "九州与冲绳",
+			"stats": {
+				"area": "大分县",
+				"levels": 1,
+				"donor": "老人（大分县）"
+			},
+			"unlock": {
+				"zh-Hans": "老人（大分县）第2次赠礼。在大分县营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 43、invest_build.txt ID 820（简中暂译）；customer.txt ID 360 第2次赠礼 → fixevent.txt ID 1406"
+		},
+		{
+			"id": "invest-821",
+			"names": {
+				"zh-Hans": "音乐教室（大分县）",
+				"ja": "音楽教室",
+				"en": "Music Academy"
+			},
+			"category": "九州与冲绳",
+			"stats": {
+				"area": "大分县",
+				"levels": 1,
+				"donor": "公司高管（大分县）",
+				"decor": "钢琴"
+			},
+			"unlock": {
+				"zh-Hans": "公司高管（大分县）第1次赠礼。在大分县营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 43、invest_build.txt ID 821（简中暂译）；customer.txt ID 361 第1次赠礼 → fixevent.txt ID 492；mapchip.txt ID 283",
+			"note": "投资表第1级列出钢琴，其他获取条件见设施图鉴。"
+		},
+		{
+			"id": "invest-805",
+			"names": {
+				"zh-Hans": "住宅区（宫崎县）",
+				"ja": "住宅地",
+				"en": "Houses"
+			},
+			"category": "九州与冲绳",
+			"stats": {
+				"area": "宫崎县",
+				"levels": 4,
+				"donor": "家庭主妇（宫崎县）",
+				"customers": "教授（宫崎县）、教练（宫崎县）、社长（宫崎县）、作画监督（宫崎县）"
+			},
+			"unlock": {
+				"zh-Hans": "家庭主妇（宫崎县）第1次赠礼。在宫崎县营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 44、invest_build.txt ID 805（简中暂译）；customer.txt ID 380 第1次赠礼 → fixevent.txt ID 400",
+			"note": "按 Lv1 至 Lv4 排列，每级新增一位顾客。"
+		},
+		{
+			"id": "invest-818",
+			"names": {
+				"zh-Hans": "摩艾像（宫崎县）",
+				"ja": "モアイ像",
+				"en": "Moai Statue"
+			},
+			"category": "九州与冲绳",
+			"stats": {
+				"area": "宫崎县",
+				"levels": 1,
+				"donor": "男孩（宫崎县）"
+			},
+			"unlock": {
+				"zh-Hans": "男孩（宫崎县）第1次赠礼。在宫崎县营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 44、invest_build.txt ID 818（简中暂译）；customer.txt ID 376 第1次赠礼 → fixevent.txt ID 1405"
+		},
+		{
+			"id": "invest-819",
+			"names": {
+				"zh-Hans": "咖啡大楼（宫崎县）",
+				"ja": "ｶﾌｪﾋﾞﾙ",
+				"en": "Cafe Building"
+			},
+			"category": "九州与冲绳",
+			"stats": {
+				"area": "宫崎县",
+				"levels": 1,
+				"donor": "家务见习生（宫崎县）",
+				"decor": "咖啡馆"
+			},
+			"unlock": {
+				"zh-Hans": "家务见习生（宫崎县）第1次赠礼。在宫崎县营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 44、invest_build.txt ID 819（简中暂译）；customer.txt ID 381 第1次赠礼 → fixevent.txt ID 496；mapchip.txt ID 293",
+			"note": "投资表第1级列出咖啡馆，其他获取条件见设施图鉴。"
+		},
+		{
+			"id": "invest-806",
+			"names": {
+				"zh-Hans": "住宅区（鹿儿岛县）",
+				"ja": "住宅地",
+				"en": "Houses"
+			},
+			"category": "九州与冲绳",
+			"stats": {
+				"area": "鹿儿岛县",
+				"levels": 4,
+				"donor": "勤奋学生（鹿儿岛县）",
+				"customers": "仙贝师傅（鹿儿岛县）、宠物美容师（鹿儿岛县）、宇航员（鹿儿岛县）、歌手（鹿儿岛县）"
+			},
+			"unlock": {
+				"zh-Hans": "勤奋学生（鹿儿岛县）第1次赠礼。在鹿儿岛县营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 45、invest_build.txt ID 806（简中暂译）；customer.txt ID 384 第1次赠礼 → fixevent.txt ID 404",
+			"note": "按 Lv1 至 Lv4 排列，每级新增一位顾客。"
+		},
+		{
+			"id": "invest-813",
+			"names": {
+				"zh-Hans": "红薯田（鹿儿岛县）",
+				"ja": "いも畑",
+				"en": "Sweet Potato Field"
+			},
+			"category": "九州与冲绳",
+			"stats": {
+				"area": "鹿儿岛县",
+				"levels": 1,
+				"donor": "政治家（鹿儿岛县）",
+				"material": "背脂原料"
+			},
+			"unlock": {
+				"zh-Hans": "政治家（鹿儿岛县）第1次赠礼。在鹿儿岛县营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 45、invest_build.txt ID 813（简中暂译）；customer.txt ID 385 第1次赠礼 → fixevent.txt ID 1402；fixevent.txt ID 1119 → talk.txt ID 346；soupmaterial.txt ID 12",
+			"note": "完成投资后去南瓜食材店购买背脂原料。"
+		},
+		{
+			"id": "invest-814",
+			"names": {
+				"zh-Hans": "火箭岛（鹿儿岛县）",
+				"ja": "ﾛｹｯﾄ島",
+				"en": "Rocket Isle"
+			},
+			"category": "九州与冲绳",
+			"stats": {
+				"area": "鹿儿岛县",
+				"levels": 1,
+				"material": "黑胡椒"
+			},
+			"unlock": {
+				"zh-Hans": "对应鹿儿岛县的地区事件。触发条件待确认。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 45、invest_build.txt ID 814（简中暂译）；fixevent.txt ID 504；fixevent.txt ID 1119 → talk.txt ID 346；soupmaterial.txt ID 22",
+			"note": "完成投资后去南瓜食材店购买黑胡椒。"
+		},
+		{
+			"id": "invest-815",
+			"names": {
+				"zh-Hans": "鹿儿港（鹿儿岛县）",
+				"ja": "ｶｺﾞｼ港",
+				"en": "Fishnet Harbor"
+			},
+			"category": "九州与冲绳",
+			"stats": {
+				"area": "鹿儿岛县",
+				"levels": 3,
+				"donor": "花店店员（鹿儿岛县）",
+				"topping": "鲑鱼"
+			},
+			"unlock": {
+				"zh-Hans": "花店店员（鹿儿岛县）第1次赠礼。在鹿儿岛县营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 45、invest_build.txt ID 815（简中暂译）；customer.txt ID 388 第1次赠礼 → fixevent.txt ID 1403；fixevent.txt ID 1118 → talk.txt ID 345；topping.txt ID 33",
+			"note": "完成投资后去南瓜食材店购买鲑鱼。"
+		},
+		{
+			"id": "invest-807",
+			"names": {
+				"zh-Hans": "住宅区（冲绳县）",
+				"ja": "住宅地",
+				"en": "Houses"
+			},
+			"category": "九州与冲绳",
+			"stats": {
+				"area": "冲绳县",
+				"levels": 4,
+				"donor": "便利店店员（冲绳县）",
+				"customers": "落语家（冲绳县）、乒乓球选手（冲绳县）、岛上歌手（冲绳县）、草裙舞者（冲绳县）"
+			},
+			"unlock": {
+				"zh-Hans": "便利店店员（冲绳县）第1次赠礼。在冲绳县营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 46、invest_build.txt ID 807（简中暂译）；customer.txt ID 396 第1次赠礼 → fixevent.txt ID 408",
+			"note": "按 Lv1 至 Lv4 排列，每级新增一位顾客。"
+		},
+		{
+			"id": "invest-822",
+			"names": {
+				"zh-Hans": "扶桑花（冲绳县）",
+				"ja": "ﾊｲﾋﾞｽｶｽ",
+				"en": "Hibiscus"
+			},
+			"category": "九州与冲绳",
+			"stats": {
+				"area": "冲绳县",
+				"levels": 2,
+				"material": "硬水"
+			},
+			"unlock": {
+				"zh-Hans": "对应冲绳县的地区事件。触发条件待确认。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 46、invest_build.txt ID 822（简中暂译）；fixevent.txt ID 513；fixevent.txt ID 1119 → talk.txt ID 346；soupmaterial.txt ID 1",
+			"note": "完成投资后去南瓜食材店购买硬水。"
+		},
+		{
+			"id": "invest-823",
+			"names": {
+				"zh-Hans": "首里城（冲绳县）",
+				"ja": "ｼｭﾗｲ城",
+				"en": "Regal Castle"
+			},
+			"category": "九州与冲绳",
+			"stats": {
+				"area": "冲绳县",
+				"levels": 1,
+				"donor": "喜剧演员（冲绳县）",
+				"material": "传说碱水"
+			},
+			"unlock": {
+				"zh-Hans": "喜剧演员（冲绳县）第2次赠礼。在冲绳县营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 46、invest_build.txt ID 823（简中暂译）；customer.txt ID 392 第2次赠礼 → fixevent.txt ID 1407；fixevent.txt ID 1117 → talk.txt ID 344；noodlesmaterial.txt ID 26",
+			"note": "完成投资后去南瓜食材店购买传说碱水。"
+		},
+		{
+			"id": "invest-101",
+			"names": {
+				"zh-Hans": "住宅区（北海道西南）",
+				"ja": "住宅地",
+				"en": "Houses"
+			},
+			"category": "北海道",
+			"stats": {
+				"area": "北海道西南",
+				"levels": 4,
+				"donor": "兼职店员（北海道西南）",
+				"customers": "喜剧演员（北海道西南）、文学少女（北海道西南）、散步达人（北海道西南）、宠物美容师（北海道西南）"
+			},
+			"unlock": {
+				"zh-Hans": "兼职店员（北海道西南）第1次赠礼。在北海道西南营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 47、invest_build.txt ID 101（简中暂译）；customer.txt ID 12 第1次赠礼 → fixevent.txt ID 216",
+			"note": "按 Lv1 至 Lv4 排列，每级新增一位顾客。"
+		},
+		{
+			"id": "invest-106",
+			"names": {
+				"zh-Hans": "冰冻农田（北海道西南）",
+				"ja": "ｺｺﾞｴ畑",
+				"en": "Hushyhush Field"
+			},
+			"category": "北海道",
+			"stats": {
+				"area": "北海道西南",
+				"levels": 3,
+				"donor": "老人（北海道西南）"
+			},
+			"unlock": {
+				"zh-Hans": "老人（北海道西南）第2次赠礼。在北海道西南营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 47、invest_build.txt ID 106（简中暂译）；customer.txt ID 9 第2次赠礼 → fixevent.txt ID 1295"
+		},
+		{
+			"id": "invest-107",
+			"names": {
+				"zh-Hans": "暖心农田（北海道西南）",
+				"ja": "ﾎｸﾎｸ畑",
+				"en": "Smiley Field"
+			},
+			"category": "北海道",
+			"stats": {
+				"area": "北海道西南",
+				"levels": 3,
+				"donor": "兼职店员（北海道西南）"
+			},
+			"unlock": {
+				"zh-Hans": "兼职店员（北海道西南）第2次赠礼。在北海道西南营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 47、invest_build.txt ID 107（简中暂译）；customer.txt ID 12 第2次赠礼 → fixevent.txt ID 1296"
+		},
+		{
+			"id": "invest-108",
+			"names": {
+				"zh-Hans": "霜降农田（北海道西南）",
+				"ja": "ｼﾓﾊﾞｼ畑",
+				"en": "Sunkissed Field"
+			},
+			"category": "北海道",
+			"stats": {
+				"area": "北海道西南",
+				"levels": 3,
+				"donor": "文学少女（北海道西南）",
+				"prior": "住宅区（北海道西南）"
+			},
+			"unlock": {
+				"zh-Hans": "文学少女（北海道西南）第2次赠礼。在北海道西南营业，投资当地住宅区至 Lv2。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 47、invest_build.txt ID 108（简中暂译）；customer.txt ID 14 第2次赠礼 → fixevent.txt ID 1297"
+		},
+		{
+			"id": "invest-119",
+			"names": {
+				"zh-Hans": "笑脸农场（北海道西南）",
+				"ja": "ﾆｺﾆｺ農場",
+				"en": "Greenacre Ranch"
+			},
+			"category": "北海道",
+			"stats": {
+				"area": "北海道西南",
+				"levels": 1,
+				"material": "猪肉"
+			},
+			"unlock": {
+				"zh-Hans": "对应北海道西南的地区事件。触发条件待确认。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 47、invest_build.txt ID 119（简中暂译）；fixevent.txt ID 505；fixevent.txt ID 1119 → talk.txt ID 346；soupmaterial.txt ID 13",
+			"note": "完成投资后去南瓜食材店购买猪肉。"
+		},
+		{
+			"id": "invest-122",
+			"names": {
+				"zh-Hans": "鱿鱼渔港（北海道西南）",
+				"ja": "ｲｶ漁港",
+				"en": "Squid Fishing Harbor"
+			},
+			"category": "北海道",
+			"stats": {
+				"area": "北海道西南",
+				"levels": 1,
+				"donor": "男孩（北海道西南）",
+				"topping": "鱿鱼"
+			},
+			"unlock": {
+				"zh-Hans": "男孩（北海道西南）第1次赠礼。在北海道西南营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 47、invest_build.txt ID 122（简中暂译）；customer.txt ID 8 第1次赠礼 → fixevent.txt ID 1310；fixevent.txt ID 1118 → talk.txt ID 345；topping.txt ID 58",
+			"note": "完成投资后去南瓜食材店购买鱿鱼。"
+		},
+		{
+			"id": "invest-102",
+			"names": {
+				"zh-Hans": "住宅区（北海道东南）",
+				"ja": "住宅地",
+				"en": "Houses"
+			},
+			"category": "北海道",
+			"stats": {
+				"area": "北海道东南",
+				"levels": 4,
+				"donor": "程序员（北海道东南）",
+				"customers": "博学少年（北海道东南）、跳绳高手（北海道东南）、陶艺家（北海道东南）、退休人士（北海道东南）"
+			},
+			"unlock": {
+				"zh-Hans": "程序员（北海道东南）第1次赠礼。在北海道东南营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 48、invest_build.txt ID 102（简中暂译）；customer.txt ID 16 第1次赠礼 → fixevent.txt ID 220",
+			"note": "按 Lv1 至 Lv4 排列，每级新增一位顾客。"
+		},
+		{
+			"id": "invest-109",
+			"names": {
+				"zh-Hans": "北方农田（北海道东南）",
+				"ja": "ｷﾀﾉ畑",
+				"en": "Windswept Field"
+			},
+			"category": "北海道",
+			"stats": {
+				"area": "北海道东南",
+				"levels": 3,
+				"donor": "程序员（北海道东南）"
+			},
+			"unlock": {
+				"zh-Hans": "程序员（北海道东南）第2次赠礼。在北海道东南营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 48、invest_build.txt ID 109（简中暂译）；customer.txt ID 16 第2次赠礼 → fixevent.txt ID 1298"
+		},
+		{
+			"id": "invest-110",
+			"names": {
+				"zh-Hans": "零度农田（北海道东南）",
+				"ja": "ﾚｲﾄﾞ畑",
+				"en": "Leaftip Field"
+			},
+			"category": "北海道",
+			"stats": {
+				"area": "北海道东南",
+				"levels": 3,
+				"donor": "老人（北海道东南）"
+			},
+			"unlock": {
+				"zh-Hans": "老人（北海道东南）第1次赠礼。在北海道东南营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 48、invest_build.txt ID 110（简中暂译）；customer.txt ID 21 第1次赠礼 → fixevent.txt ID 1299"
+		},
+		{
+			"id": "invest-111",
+			"names": {
+				"zh-Hans": "冰封农田（北海道东南）",
+				"ja": "ｺﾁｺﾁ畑",
+				"en": "Rustles Field"
+			},
+			"category": "北海道",
+			"stats": {
+				"area": "北海道东南",
+				"levels": 3,
+				"donor": "跳绳高手（北海道东南）",
+				"prior": "住宅区（北海道东南）"
+			},
+			"unlock": {
+				"zh-Hans": "跳绳高手（北海道东南）第1次赠礼。在北海道东南营业，投资当地住宅区至 Lv2。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 48、invest_build.txt ID 111（简中暂译）；customer.txt ID 22 第1次赠礼 → fixevent.txt ID 1300"
+		},
+		{
+			"id": "invest-116",
+			"names": {
+				"zh-Hans": "萤火稻田（北海道东南）",
+				"ja": "ﾎﾀﾙ米畑",
+				"en": "Grainrich Field"
+			},
+			"category": "北海道",
+			"stats": {
+				"area": "北海道东南",
+				"levels": 3,
+				"donor": "公司高管（北海道东南）"
+			},
+			"unlock": {
+				"zh-Hans": "公司高管（北海道东南）第2次赠礼。在北海道东南营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 48、invest_build.txt ID 116（简中暂译）；customer.txt ID 17 第2次赠礼 → fixevent.txt ID 1305"
+		},
+		{
+			"id": "invest-118",
+			"names": {
+				"zh-Hans": "气球村（北海道东南）",
+				"ja": "気球村",
+				"en": "Ballooney Town"
+			},
+			"category": "北海道",
+			"stats": {
+				"area": "北海道东南",
+				"levels": 1,
+				"donor": "老人（北海道东南）",
+				"topping": "焦葱"
+			},
+			"unlock": {
+				"zh-Hans": "老人（北海道东南）第2次赠礼。在北海道东南营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 48、invest_build.txt ID 118（简中暂译）；customer.txt ID 21 第2次赠礼 → fixevent.txt ID 1307；fixevent.txt ID 1118 → talk.txt ID 345；topping.txt ID 6",
+			"note": "完成投资后去南瓜食材店购买焦葱。"
+		},
+		{
+			"id": "invest-120",
+			"names": {
+				"zh-Hans": "健康农场（北海道东南）",
+				"ja": "ｽｺﾔｶ農場",
+				"en": "Madmud Ranch"
+			},
+			"category": "北海道",
+			"stats": {
+				"area": "北海道东南",
+				"levels": 1,
+				"donor": "陶艺家（北海道东南）",
+				"prior": "住宅区（北海道东南）"
+			},
+			"unlock": {
+				"zh-Hans": "陶艺家（北海道东南）第1次赠礼。在北海道东南营业，投资当地住宅区至 Lv3。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 48、invest_build.txt ID 120（简中暂译）；customer.txt ID 19 第1次赠礼 → fixevent.txt ID 1308"
+		},
+		{
+			"id": "invest-123",
+			"names": {
+				"zh-Hans": "新鲜寿司（北海道东南）",
+				"ja": "ｼﾝｾﾝ寿司",
+				"en": "Super Sushi"
+			},
+			"category": "北海道",
+			"stats": {
+				"area": "北海道东南",
+				"levels": 1,
+				"donor": "程序员（北海道东南）",
+				"topping": "蛤蜊"
+			},
+			"unlock": {
+				"zh-Hans": "程序员（北海道东南）第3次赠礼。在北海道东南营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 48、invest_build.txt ID 123（简中暂译）；customer.txt ID 16 第3次赠礼 → fixevent.txt ID 1311；fixevent.txt ID 1118 → talk.txt ID 345；topping.txt ID 18",
+			"note": "完成投资后去南瓜食材店购买蛤蜊。"
+		},
+		{
+			"id": "invest-127",
+			"names": {
+				"zh-Hans": "夜来祭港（北海道东南）",
+				"ja": "ﾖｻｺｲ港",
+				"en": "Seabreeze Harbor"
+			},
+			"category": "北海道",
+			"stats": {
+				"area": "北海道东南",
+				"levels": 3,
+				"material": "昆布"
+			},
+			"unlock": {
+				"zh-Hans": "对应北海道东南的地区事件。触发条件待确认。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 48、invest_build.txt ID 127（简中暂译）；fixevent.txt ID 503；fixevent.txt ID 1119 → talk.txt ID 346；soupmaterial.txt ID 14",
+			"note": "完成投资后去南瓜食材店购买昆布。"
+		},
+		{
+			"id": "invest-128",
+			"names": {
+				"zh-Hans": "索兰港（北海道东南）",
+				"ja": "ｿｰﾗﾝ港",
+				"en": "Smoothsail Harbor"
+			},
+			"category": "北海道",
+			"stats": {
+				"area": "北海道东南",
+				"levels": 3,
+				"material": "软水"
+			},
+			"unlock": {
+				"zh-Hans": "对应北海道东南的地区事件。触发条件待确认。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 48、invest_build.txt ID 128（简中暂译）；fixevent.txt ID 506；fixevent.txt ID 1119 → talk.txt ID 346；soupmaterial.txt ID 0",
+			"note": "完成投资后去南瓜食材店购买软水。"
+		},
+		{
+			"id": "invest-131",
+			"names": {
+				"zh-Hans": "小卖场（北海道东南）",
+				"ja": "ﾊﾞｲﾃﾝ場",
+				"en": "Industrious Industries"
+			},
+			"category": "北海道",
+			"stats": {
+				"area": "北海道东南",
+				"levels": 3,
+				"donor": "公司高管（北海道东南）",
+				"decor": "小卖部"
+			},
+			"unlock": {
+				"zh-Hans": "公司高管（北海道东南）第1次赠礼。在北海道东南营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 48、invest_build.txt ID 131（简中暂译）；customer.txt ID 17 第1次赠礼 → fixevent.txt ID 495；mapchip.txt ID 292",
+			"note": "投资表第1级列出小卖部，其他获取条件见设施图鉴。"
+		},
+		{
+			"id": "invest-132",
+			"names": {
+				"zh-Hans": "猪颈肉工厂（北海道东南）",
+				"ja": "ﾄﾝﾄﾛ工場",
+				"en": "Mini Manufacture"
+			},
+			"category": "北海道",
+			"stats": {
+				"area": "北海道东南",
+				"levels": 3,
+				"donor": "博学少年（北海道东南）",
+				"prior": "住宅区（北海道东南）"
+			},
+			"unlock": {
+				"zh-Hans": "博学少年（北海道东南）第2次赠礼。在北海道东南营业，投资当地住宅区至 Lv1。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 48、invest_build.txt ID 132（简中暂译）；customer.txt ID 18 第2次赠礼 → fixevent.txt ID 1314"
+		},
+		{
+			"id": "invest-103",
+			"names": {
+				"zh-Hans": "住宅区（北海道东北）",
+				"ja": "住宅地",
+				"en": "Houses"
+			},
+			"category": "北海道",
+			"stats": {
+				"area": "北海道东北",
+				"levels": 4,
+				"donor": "女演员（北海道东北）",
+				"customers": "面包师（北海道东北）、美容护理师（北海道东北）、税务师（北海道东北）、美术讲师（北海道东北）"
+			},
+			"unlock": {
+				"zh-Hans": "女演员（北海道东北）第1次赠礼。在北海道东北营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 49、invest_build.txt ID 103（简中暂译）；customer.txt ID 28 第1次赠礼 → fixevent.txt ID 224",
+			"note": "按 Lv1 至 Lv4 排列，每级新增一位顾客。"
+		},
+		{
+			"id": "invest-112",
+			"names": {
+				"zh-Hans": "悠闲农田（北海道东北）",
+				"ja": "ﾉﾝﾋﾞﾘ畑",
+				"en": "Melloway Field"
+			},
+			"category": "北海道",
+			"stats": {
+				"area": "北海道东北",
+				"levels": 3,
+				"donor": "上班族（北海道东北）"
+			},
+			"unlock": {
+				"zh-Hans": "上班族（北海道东北）第1次赠礼。在北海道东北营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 49、invest_build.txt ID 112（简中暂译）；customer.txt ID 24 第1次赠礼 → fixevent.txt ID 1301"
+		},
+		{
+			"id": "invest-113",
+			"names": {
+				"zh-Hans": "午睡农田（北海道东北）",
+				"ja": "ｳﾀﾀﾈ畑",
+				"en": "Dozington Field"
+			},
+			"category": "北海道",
+			"stats": {
+				"area": "北海道东北",
+				"levels": 3,
+				"donor": "女演员（北海道东北）"
+			},
+			"unlock": {
+				"zh-Hans": "女演员（北海道东北）第2次赠礼。在北海道东北营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 49、invest_build.txt ID 113（简中暂译）；customer.txt ID 28 第2次赠礼 → fixevent.txt ID 1302"
+		},
+		{
+			"id": "invest-114",
+			"names": {
+				"zh-Hans": "晴朗农田（北海道东北）",
+				"ja": "ﾎｶﾞﾗｶ畑",
+				"en": "Cheery Field"
+			},
+			"category": "北海道",
+			"stats": {
+				"area": "北海道东北",
+				"levels": 3,
+				"donor": "美容护理师（北海道东北）",
+				"prior": "住宅区（北海道东北）"
+			},
+			"unlock": {
+				"zh-Hans": "美容护理师（北海道东北）第2次赠礼。在北海道东北营业，投资当地住宅区至 Lv2。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 49、invest_build.txt ID 114（简中暂译）；customer.txt ID 30 第2次赠礼 → fixevent.txt ID 1303"
+		},
+		{
+			"id": "invest-117",
+			"names": {
+				"zh-Hans": "清爽稻田（北海道东北）",
+				"ja": "ｽｶﾞｽｶﾞ米畑",
+				"en": "Goldsheaf Field"
+			},
+			"category": "北海道",
+			"stats": {
+				"area": "北海道东北",
+				"levels": 3,
+				"donor": "面包师（北海道东北）",
+				"prior": "住宅区（北海道东北）",
+				"material": "北国恩赐"
+			},
+			"unlock": {
+				"zh-Hans": "面包师（北海道东北）第1次赠礼。在北海道东北营业，投资当地住宅区至 Lv1。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 49、invest_build.txt ID 117（简中暂译）；customer.txt ID 26 第1次赠礼 → fixevent.txt ID 1306；fixevent.txt ID 1117 → talk.txt ID 344；noodlesmaterial.txt ID 7",
+			"note": "完成投资后去南瓜食材店购买北国恩赐。"
+		},
+		{
+			"id": "invest-121",
+			"names": {
+				"zh-Hans": "日照农场（北海道东北）",
+				"ja": "ﾋﾃﾞﾘ農場",
+				"en": "Sunshine Ranch"
+			},
+			"category": "北海道",
+			"stats": {
+				"area": "北海道东北",
+				"levels": 1,
+				"donor": "税务师（北海道东北）",
+				"prior": "住宅区（北海道东北）"
+			},
+			"unlock": {
+				"zh-Hans": "税务师（北海道东北）第1次赠礼。在北海道东北营业，投资当地住宅区至 Lv3。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 49、invest_build.txt ID 121（简中暂译）；customer.txt ID 27 第1次赠礼 → fixevent.txt ID 1309"
+		},
+		{
+			"id": "invest-125",
+			"names": {
+				"zh-Hans": "动物园（北海道东北）",
+				"ja": "動物園",
+				"en": "ZOO"
+			},
+			"category": "北海道",
+			"stats": {
+				"area": "北海道东北",
+				"levels": 1,
+				"donor": "女服务员（北海道东北）",
+				"decor": "招财猫摆件"
+			},
+			"unlock": {
+				"zh-Hans": "女服务员（北海道东北）第1次赠礼。在北海道东北营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 49、invest_build.txt ID 125（简中暂译）；customer.txt ID 29 第1次赠礼 → fixevent.txt ID 491；mapchip.txt ID 282",
+			"note": "投资表第1级列出招财猫摆件，其他获取条件见设施图鉴。"
+		},
+		{
+			"id": "invest-129",
+			"names": {
+				"zh-Hans": "北海港（北海道东北）",
+				"ja": "ﾎｯｶｲ港",
+				"en": "Bluebay Harbor"
+			},
+			"category": "北海道",
+			"stats": {
+				"area": "北海道东北",
+				"levels": 3,
+				"donor": "播音员（北海道东北）"
+			},
+			"unlock": {
+				"zh-Hans": "播音员（北海道东北）第2次赠礼。在北海道东北营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 49、invest_build.txt ID 129（简中暂译）；customer.txt ID 25 第2次赠礼 → fixevent.txt ID 1312"
+		},
+		{
+			"id": "invest-130",
+			"names": {
+				"zh-Hans": "南南港（北海道东北）",
+				"ja": "ﾐﾅﾐﾅ港",
+				"en": "Li'l Cove Harbor"
+			},
+			"category": "北海道",
+			"stats": {
+				"area": "北海道东北",
+				"levels": 3,
+				"donor": "税务师（北海道东北）",
+				"prior": "住宅区（北海道东北）"
+			},
+			"unlock": {
+				"zh-Hans": "税务师（北海道东北）第2次赠礼。在北海道东北营业，投资当地住宅区至 Lv3。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 49、invest_build.txt ID 130（简中暂译）；customer.txt ID 27 第2次赠礼 → fixevent.txt ID 1313"
+		},
+		{
+			"id": "invest-900",
+			"names": {
+				"zh-Hans": "住宅区（开罗岛）",
+				"ja": "住宅地",
+				"en": "Houses"
+			},
+			"category": "开罗岛",
+			"stats": {
+				"area": "开罗岛",
+				"levels": 4,
+				"donor": "开罗君大军（开罗岛）",
+				"customers": "兔子们（开罗岛）、南瓜商会（开罗岛）、量产歪罗君（开罗岛）、石油大王（开罗岛）"
+			},
+			"unlock": {
+				"zh-Hans": "开罗君大军（开罗岛）第1次赠礼。第3周目起，在开罗岛营业即可遇到。"
+			},
+			"verified": false,
+			"source": "Android 1.6.4 日英 prefecture.txt ID 50、invest_build.txt ID 900（简中暂译）；customer.txt ID 400 第1次赠礼 → fixevent.txt ID 412",
+			"note": "按 Lv1 至 Lv4 排列，每级新增一位顾客。"
+		}
+	]
+}

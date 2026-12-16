@@ -1,0 +1,104 @@
+---
+import type { GetStaticPaths } from 'astro'
+
+import { Badge, buttonVariants, Card, CardContent, CardFooter, Separator } from '@kairopedia/ui'
+import { getCollection, render } from 'astro:content'
+
+import GameHeader from '@/components/game-header.astro'
+import BaseLayout from '@/layouts/base-layout.astro'
+import { getAllGames, getComboTabLabel, getGuideSlug } from '@/lib/data'
+import { pickText } from '@/lib/i18n'
+import { formatDate } from '@/lib/site'
+
+export const getStaticPaths = (async () => {
+	const games = await getAllGames()
+	const guides = await getCollection('guides', entry => !entry.data.draft)
+	const gameById = new Map(games.map(bundle => [bundle.game.id, bundle]))
+
+	return guides
+		.map((entry) => {
+			const bundle = gameById.get(entry.data.game)
+			if (!bundle) {
+				return null
+			}
+			const gameGuideCount = guides.filter(item => item.data.game === entry.data.game).length
+			return {
+				params: {
+					game: entry.data.game,
+					slug: getGuideSlug(entry),
+				},
+				props: {
+					bundle,
+					entry,
+					gameGuideCount,
+				},
+			}
+		})
+		.filter((item): item is NonNullable<typeof item> => item !== null)
+}) satisfies GetStaticPaths
+
+const { bundle, entry, gameGuideCount } = Astro.props
+const { Content } = await render(entry)
+const gameName = pickText(bundle.game.names)
+const comboTabLabel = getComboTabLabel(bundle)
+---
+
+<BaseLayout description={entry.data.summary} title={`${entry.data.title} - ${gameName}`}>
+	<GameHeader
+		activeTab="guides"
+		bundle={bundle}
+		guideCount={gameGuideCount}
+		guideTitle={entry.data.title}
+		slot="banner"
+	/>
+
+	<div class="mx-auto max-w-3xl">
+		<Card className="overflow-hidden">
+			<CardContent className="
+				space-y-6 p-6
+				sm:p-8
+			"
+			>
+				<header class="space-y-2.5">
+					<div class="flex flex-wrap items-center gap-2">
+						<Badge variant="emerald">攻略</Badge>
+						<span class="font-pixel-en text-[11px] text-kairo-ink-muted">
+							{formatDate(entry.data.date)}
+							{entry.data.updated ? ` · UPDATE ${formatDate(entry.data.updated)}` : ''}
+						</span>
+					</div>
+					<h2 class="
+						text-xl/snug font-semibold tracking-tight text-kairo-ink
+						sm:text-2xl
+					"
+					>
+						{entry.data.title}
+					</h2>
+				</header>
+
+				<Separator dashed />
+
+				<div class="kairo-prose space-y-4 text-[15px]/7 text-kairo-ink/90">
+					<Content />
+				</div>
+			</CardContent>
+
+			<CardFooter className="flex-wrap">
+				<a
+					class={buttonVariants({ size: 'sm', variant: 'outline' })}
+					href={`/games/${bundle.game.id}/guides`}
+				>
+					← {gameName}攻略
+				</a>
+				{bundle.game.hasCombos && (
+					<a
+						class={buttonVariants({ size: 'sm', variant: 'primary' })}
+						href={`/games/${bundle.game.id}/combos`}
+					>
+						◎ {comboTabLabel} →
+					</a>
+				)}
+			</CardFooter>
+		</Card>
+	</div>
+</BaseLayout>

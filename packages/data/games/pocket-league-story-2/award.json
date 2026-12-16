@@ -1,0 +1,1714 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "pocket-league-story-2",
+	"type": "award",
+	"label": "球迷增减与通关点数",
+	"columns": {
+		"condition": {
+			"label": "触发条件"
+		},
+		"fans": {
+			"label": "球迷增减"
+		},
+		"support": {
+			"label": "应援热度增减"
+		},
+		"points": {
+			"label": "通关点数"
+		}
+	},
+	"items": [
+		{
+			"id": "award-0",
+			"names": {
+				"zh-Hans": "比赛获胜",
+				"ja": "試合に勝利!",
+				"en": "Match won!"
+			},
+			"category": "比赛结果",
+			"stats": {
+				"condition": "赢得比赛",
+				"fans": 1,
+				"support": 10,
+				"points": 100
+			},
+			"note": "中文暂译。数值为单项基础值。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 fanBonus.txt ID 0、global-metadata.dat HistoryData"
+		},
+		{
+			"id": "award-1",
+			"names": {
+				"zh-Hans": "以弱胜强",
+				"ja": "格上に勝利!!",
+				"en": "Beat a higher team!"
+			},
+			"category": "比赛结果",
+			"stats": {
+				"condition": "战胜实力更强的对手",
+				"fans": 10,
+				"support": 30,
+				"points": 300
+			},
+			"note": "中文暂译。数值为单项基础值。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 fanBonus.txt ID 1、global-metadata.dat HistoryData"
+		},
+		{
+			"id": "award-2",
+			"names": {
+				"zh-Hans": "历史性大胜",
+				"ja": "歴史的大勝利!!!",
+				"en": "Historic victory!"
+			},
+			"category": "比赛结果",
+			"stats": {
+				"condition": "获判历史性大胜，具体标准待核",
+				"fans": 50,
+				"support": 50,
+				"points": 500
+			},
+			"note": "中文暂译。数值为单项基础值。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 fanBonus.txt ID 2、global-metadata.dat HistoryData"
+		},
+		{
+			"id": "award-3",
+			"names": {
+				"zh-Hans": "逼平强队",
+				"ja": "格上と引き分け!",
+				"en": "Tied with a higher team!"
+			},
+			"category": "比赛结果",
+			"stats": {
+				"condition": "与实力更强的对手打平",
+				"fans": 10,
+				"support": 20,
+				"points": 100
+			},
+			"note": "中文暂译。数值为单项基础值。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 fanBonus.txt ID 3、global-metadata.dat HistoryData"
+		},
+		{
+			"id": "award-4",
+			"names": {
+				"zh-Hans": "被弱队逼平",
+				"ja": "格下に引き分け…",
+				"en": "Tied with a lower team..."
+			},
+			"category": "比赛结果",
+			"stats": {
+				"condition": "与实力较弱的对手打平",
+				"fans": -20,
+				"support": -300,
+				"points": 0
+			},
+			"note": "中文暂译。数值为单项基础值。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 fanBonus.txt ID 4、global-metadata.dat HistoryData"
+		},
+		{
+			"id": "award-5",
+			"names": {
+				"zh-Hans": "比赛失利",
+				"ja": "試合に敗北",
+				"en": "Match lost"
+			},
+			"category": "比赛结果",
+			"stats": {
+				"condition": "输掉比赛",
+				"fans": 0,
+				"support": -100,
+				"points": 0
+			},
+			"note": "中文暂译。数值为单项基础值。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 fanBonus.txt ID 5、global-metadata.dat HistoryData"
+		},
+		{
+			"id": "award-6",
+			"names": {
+				"zh-Hans": "不敌弱队",
+				"ja": "格下に敗北…",
+				"en": "Lost against lower team..."
+			},
+			"category": "比赛结果",
+			"stats": {
+				"condition": "输给实力较弱的对手",
+				"fans": -50,
+				"support": -600,
+				"points": 0
+			},
+			"note": "中文暂译。数值为单项基础值。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 fanBonus.txt ID 6、global-metadata.dat HistoryData"
+		},
+		{
+			"id": "award-7",
+			"names": {
+				"zh-Hans": "惨败",
+				"ja": "屈辱的敗北…",
+				"en": "Humiliating loss..."
+			},
+			"category": "比赛结果",
+			"stats": {
+				"condition": "获判惨败，具体标准待核",
+				"fans": -100,
+				"support": -800,
+				"points": 0
+			},
+			"note": "中文暂译。数值为单项基础值。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 fanBonus.txt ID 7、global-metadata.dat HistoryData"
+		},
+		{
+			"id": "award-8",
+			"names": {
+				"zh-Hans": "三场不胜",
+				"ja": "3戦勝ち無し…",
+				"en": "3 games, 3 losses..."
+			},
+			"category": "比赛结果",
+			"stats": {
+				"condition": "连续3场未获胜",
+				"fans": -2,
+				"support": -200,
+				"points": 0
+			},
+			"note": "中文暂译。数值为单项基础值。日文为三场不胜，英文为三连败。按日文和条件名 NOTWINNUM 暂译，平局是否计入待核。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 fanBonus.txt ID 8、global-metadata.dat HistoryData"
+		},
+		{
+			"id": "award-9",
+			"names": {
+				"zh-Hans": "3连胜",
+				"ja": "3連勝!",
+				"en": "3 wins in a row!"
+			},
+			"category": "连胜",
+			"stats": {
+				"condition": "球队连续赢下3场比赛",
+				"fans": 3,
+				"support": 10,
+				"points": 100
+			},
+			"note": "中文暂译。数值为单项基础值。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 fanBonus.txt ID 9、global-metadata.dat HistoryData"
+		},
+		{
+			"id": "award-10",
+			"names": {
+				"zh-Hans": "5连胜",
+				"ja": "5連勝!",
+				"en": "5 wins in a row!"
+			},
+			"category": "连胜",
+			"stats": {
+				"condition": "球队连续赢下5场比赛",
+				"fans": 8,
+				"support": 10,
+				"points": 200
+			},
+			"note": "中文暂译。数值为单项基础值。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 fanBonus.txt ID 10、global-metadata.dat HistoryData"
+		},
+		{
+			"id": "award-11",
+			"names": {
+				"zh-Hans": "10连胜",
+				"ja": "10連勝!",
+				"en": "10 wins in a row!"
+			},
+			"category": "连胜",
+			"stats": {
+				"condition": "球队连续赢下10场比赛",
+				"fans": 19,
+				"support": 30,
+				"points": 300
+			},
+			"note": "中文暂译。数值为单项基础值。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 fanBonus.txt ID 11、global-metadata.dat HistoryData"
+		},
+		{
+			"id": "award-12",
+			"names": {
+				"zh-Hans": "20连胜",
+				"ja": "20連勝!",
+				"en": "20 wins in a row!"
+			},
+			"category": "连胜",
+			"stats": {
+				"condition": "球队连续赢下20场比赛",
+				"fans": 50,
+				"support": 50,
+				"points": 500
+			},
+			"note": "中文暂译。数值为单项基础值。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 fanBonus.txt ID 12、global-metadata.dat HistoryData"
+		},
+		{
+			"id": "award-13",
+			"names": {
+				"zh-Hans": "50连胜",
+				"ja": "50連勝!",
+				"en": "50 wins in a row!"
+			},
+			"category": "连胜",
+			"stats": {
+				"condition": "球队连续赢下50场比赛",
+				"fans": 75,
+				"support": 100,
+				"points": 1000
+			},
+			"note": "中文暂译。数值为单项基础值。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 fanBonus.txt ID 13、global-metadata.dat HistoryData"
+		},
+		{
+			"id": "award-14",
+			"names": {
+				"zh-Hans": "F级杯赛冠军",
+				"ja": "ｶｯﾌﾟ戦 Fﾗﾝｸ優勝",
+				"en": "Cup Match F Rank Won"
+			},
+			"category": "杯赛夺冠",
+			"stats": {
+				"condition": "赢得F级杯赛冠军",
+				"fans": 1,
+				"support": 10,
+				"points": 100
+			},
+			"note": "中文暂译。数值为单项基础值。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 fanBonus.txt ID 14、global-metadata.dat HistoryData"
+		},
+		{
+			"id": "award-15",
+			"names": {
+				"zh-Hans": "E级杯赛冠军",
+				"ja": "ｶｯﾌﾟ戦 Eﾗﾝｸ優勝",
+				"en": "Cup Match E Rank Won"
+			},
+			"category": "杯赛夺冠",
+			"stats": {
+				"condition": "赢得E级杯赛冠军",
+				"fans": 1,
+				"support": 10,
+				"points": 100
+			},
+			"note": "中文暂译。数值为单项基础值。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 fanBonus.txt ID 15、global-metadata.dat HistoryData"
+		},
+		{
+			"id": "award-16",
+			"names": {
+				"zh-Hans": "D级杯赛冠军",
+				"ja": "ｶｯﾌﾟ戦 Dﾗﾝｸ優勝",
+				"en": "Cup Match D Rank Won"
+			},
+			"category": "杯赛夺冠",
+			"stats": {
+				"condition": "赢得D级杯赛冠军",
+				"fans": 1,
+				"support": 10,
+				"points": 100
+			},
+			"note": "中文暂译。数值为单项基础值。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 fanBonus.txt ID 16、global-metadata.dat HistoryData"
+		},
+		{
+			"id": "award-17",
+			"names": {
+				"zh-Hans": "C级杯赛冠军",
+				"ja": "ｶｯﾌﾟ戦 Cﾗﾝｸ優勝",
+				"en": "Cup Match C Rank Won"
+			},
+			"category": "杯赛夺冠",
+			"stats": {
+				"condition": "赢得C级杯赛冠军",
+				"fans": 1,
+				"support": 10,
+				"points": 100
+			},
+			"note": "中文暂译。数值为单项基础值。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 fanBonus.txt ID 17、global-metadata.dat HistoryData"
+		},
+		{
+			"id": "award-18",
+			"names": {
+				"zh-Hans": "B级杯赛冠军",
+				"ja": "ｶｯﾌﾟ戦 Bﾗﾝｸ優勝",
+				"en": "Cup Match B Rank Won"
+			},
+			"category": "杯赛夺冠",
+			"stats": {
+				"condition": "赢得B级杯赛冠军",
+				"fans": 1,
+				"support": 10,
+				"points": 100
+			},
+			"note": "中文暂译。数值为单项基础值。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 fanBonus.txt ID 18、global-metadata.dat HistoryData"
+		},
+		{
+			"id": "award-19",
+			"names": {
+				"zh-Hans": "A级杯赛冠军",
+				"ja": "ｶｯﾌﾟ戦 Aﾗﾝｸ優勝",
+				"en": "Cup Match A Rank Won"
+			},
+			"category": "杯赛夺冠",
+			"stats": {
+				"condition": "赢得A级杯赛冠军",
+				"fans": 1,
+				"support": 10,
+				"points": 100
+			},
+			"note": "中文暂译。数值为单项基础值。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 fanBonus.txt ID 19、global-metadata.dat HistoryData"
+		},
+		{
+			"id": "award-20",
+			"names": {
+				"zh-Hans": "S级杯赛冠军",
+				"ja": "ｶｯﾌﾟ戦 Sﾗﾝｸ優勝",
+				"en": "Cup Match S Rank Won"
+			},
+			"category": "杯赛夺冠",
+			"stats": {
+				"condition": "赢得S级杯赛冠军",
+				"fans": 1,
+				"support": 10,
+				"points": 100
+			},
+			"note": "中文暂译。数值为单项基础值。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 fanBonus.txt ID 20、global-metadata.dat HistoryData"
+		},
+		{
+			"id": "award-21",
+			"names": {
+				"zh-Hans": "F级淘汰赛冠军",
+				"ja": "Fﾗﾝｸﾄｰﾅﾒﾝﾄ優勝",
+				"en": "F Rank Tournament Won"
+			},
+			"category": "淘汰赛夺冠",
+			"stats": {
+				"condition": "赢得F级淘汰赛冠军",
+				"fans": 10,
+				"support": 50,
+				"points": 1000
+			},
+			"note": "中文暂译。数值为单项基础值。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 fanBonus.txt ID 21、global-metadata.dat HistoryData"
+		},
+		{
+			"id": "award-22",
+			"names": {
+				"zh-Hans": "E级淘汰赛冠军",
+				"ja": "Eﾗﾝｸﾄｰﾅﾒﾝﾄ優勝",
+				"en": "E Rank Tournament Won"
+			},
+			"category": "淘汰赛夺冠",
+			"stats": {
+				"condition": "赢得E级淘汰赛冠军",
+				"fans": 15,
+				"support": 50,
+				"points": 1000
+			},
+			"note": "中文暂译。数值为单项基础值。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 fanBonus.txt ID 22、global-metadata.dat HistoryData"
+		},
+		{
+			"id": "award-23",
+			"names": {
+				"zh-Hans": "D级淘汰赛冠军",
+				"ja": "Dﾗﾝｸﾄｰﾅﾒﾝﾄ優勝",
+				"en": "D Rank Tournament Won"
+			},
+			"category": "淘汰赛夺冠",
+			"stats": {
+				"condition": "赢得D级淘汰赛冠军",
+				"fans": 20,
+				"support": 50,
+				"points": 1000
+			},
+			"note": "中文暂译。数值为单项基础值。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 fanBonus.txt ID 23、global-metadata.dat HistoryData"
+		},
+		{
+			"id": "award-24",
+			"names": {
+				"zh-Hans": "C级淘汰赛冠军",
+				"ja": "Cﾗﾝｸﾄｰﾅﾒﾝﾄ優勝",
+				"en": "C Rank Tournament Won"
+			},
+			"category": "淘汰赛夺冠",
+			"stats": {
+				"condition": "赢得C级淘汰赛冠军",
+				"fans": 25,
+				"support": 50,
+				"points": 1000
+			},
+			"note": "中文暂译。数值为单项基础值。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 fanBonus.txt ID 24、global-metadata.dat HistoryData"
+		},
+		{
+			"id": "award-25",
+			"names": {
+				"zh-Hans": "B级淘汰赛冠军",
+				"ja": "Bﾗﾝｸﾄｰﾅﾒﾝﾄ優勝",
+				"en": "B Rank Tournament Won"
+			},
+			"category": "淘汰赛夺冠",
+			"stats": {
+				"condition": "赢得B级淘汰赛冠军",
+				"fans": 35,
+				"support": 50,
+				"points": 1000
+			},
+			"note": "中文暂译。数值为单项基础值。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 fanBonus.txt ID 25、global-metadata.dat HistoryData"
+		},
+		{
+			"id": "award-26",
+			"names": {
+				"zh-Hans": "A级淘汰赛冠军",
+				"ja": "Aﾗﾝｸﾄｰﾅﾒﾝﾄ優勝",
+				"en": "A Rank Tournament Won"
+			},
+			"category": "淘汰赛夺冠",
+			"stats": {
+				"condition": "赢得A级淘汰赛冠军",
+				"fans": 45,
+				"support": 50,
+				"points": 1000
+			},
+			"note": "中文暂译。数值为单项基础值。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 fanBonus.txt ID 26、global-metadata.dat HistoryData"
+		},
+		{
+			"id": "award-27",
+			"names": {
+				"zh-Hans": "S级淘汰赛冠军",
+				"ja": "Sﾗﾝｸﾄｰﾅﾒﾝﾄ優勝",
+				"en": "S Rank Tournament Won"
+			},
+			"category": "淘汰赛夺冠",
+			"stats": {
+				"condition": "赢得S级淘汰赛冠军",
+				"fans": 50,
+				"support": 50,
+				"points": 1000
+			},
+			"note": "中文暂译。数值为单项基础值。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 fanBonus.txt ID 27、global-metadata.dat HistoryData"
+		},
+		{
+			"id": "award-28",
+			"names": {
+				"zh-Hans": "业余联赛冠军",
+				"ja": "アマチュアリーグ優勝",
+				"en": "Amateur League Won"
+			},
+			"category": "联赛夺冠",
+			"stats": {
+				"condition": "在业余联赛夺冠",
+				"fans": 15,
+				"support": 100,
+				"points": 500
+			},
+			"note": "中文暂译。数值为单项基础值。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 fanBonus.txt ID 28、global-metadata.dat HistoryData"
+		},
+		{
+			"id": "award-29",
+			"names": {
+				"zh-Hans": "地区联赛冠军",
+				"ja": "地域リーグ優勝",
+				"en": "Regional League Won"
+			},
+			"category": "联赛夺冠",
+			"stats": {
+				"condition": "在地区联赛夺冠",
+				"fans": 20,
+				"support": 100,
+				"points": 500
+			},
+			"note": "中文暂译。数值为单项基础值。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 fanBonus.txt ID 29、global-metadata.dat HistoryData"
+		},
+		{
+			"id": "award-30",
+			"names": {
+				"zh-Hans": "西部联赛冠军",
+				"ja": "ウェスタンリーグ優勝",
+				"en": "Western League Won"
+			},
+			"category": "联赛夺冠",
+			"stats": {
+				"condition": "在西部联赛夺冠",
+				"fans": 75,
+				"support": 100,
+				"points": 500
+			},
+			"note": "中文暂译。数值为单项基础值。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 fanBonus.txt ID 30、global-metadata.dat HistoryData"
+		},
+		{
+			"id": "award-31",
+			"names": {
+				"zh-Hans": "全国乙级联赛冠军",
+				"ja": "全国2部リーグ優勝",
+				"en": "National Division II Won"
+			},
+			"category": "联赛夺冠",
+			"stats": {
+				"condition": "在全国乙级联赛夺冠",
+				"fans": 50,
+				"support": 100,
+				"points": 500
+			},
+			"note": "中文暂译。数值为单项基础值。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 fanBonus.txt ID 31、global-metadata.dat HistoryData"
+		},
+		{
+			"id": "award-32",
+			"names": {
+				"zh-Hans": "全国甲级联赛冠军",
+				"ja": "全国1部リーグ優勝",
+				"en": "National Division I Won"
+			},
+			"category": "联赛夺冠",
+			"stats": {
+				"condition": "在全国甲级联赛夺冠",
+				"fans": 70,
+				"support": 100,
+				"points": 1000
+			},
+			"note": "中文暂译。数值为单项基础值。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 fanBonus.txt ID 32、global-metadata.dat HistoryData"
+		},
+		{
+			"id": "award-33",
+			"names": {
+				"zh-Hans": "北国联赛冠军",
+				"ja": "北国リーグ優勝",
+				"en": "Northern League Won"
+			},
+			"category": "联赛夺冠",
+			"stats": {
+				"condition": "在北国联赛夺冠",
+				"fans": 50,
+				"support": 100,
+				"points": 2000
+			},
+			"note": "中文暂译。数值为单项基础值。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 fanBonus.txt ID 33、global-metadata.dat HistoryData"
+		},
+		{
+			"id": "award-34",
+			"names": {
+				"zh-Hans": "世界联赛冠军",
+				"ja": "ワールドリーグ優勝",
+				"en": "World League Won"
+			},
+			"category": "联赛夺冠",
+			"stats": {
+				"condition": "在世界联赛夺冠",
+				"fans": 50,
+				"support": 100,
+				"points": 3000
+			},
+			"note": "中文暂译。数值为单项基础值。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 fanBonus.txt ID 34、global-metadata.dat HistoryData"
+		},
+		{
+			"id": "award-35",
+			"names": {
+				"zh-Hans": "开罗联赛冠军",
+				"ja": "カイロリーグ優勝",
+				"en": "Kairo League Won"
+			},
+			"category": "联赛夺冠",
+			"stats": {
+				"condition": "在开罗联赛夺冠",
+				"fans": 100,
+				"support": 100,
+				"points": 5000
+			},
+			"note": "中文暂译。数值为单项基础值。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 fanBonus.txt ID 35、global-metadata.dat HistoryData"
+		},
+		{
+			"id": "award-36",
+			"names": {
+				"zh-Hans": "射手榜第一",
+				"ja": "得点ﾗﾝｷﾝｸﾞ1位",
+				"en": "Score Ranking #1"
+			},
+			"category": "球员表现",
+			"stats": {
+				"condition": "球员登上进球排行榜首位",
+				"fans": 15,
+				"support": 30,
+				"points": 100
+			},
+			"note": "中文暂译。数值为单项基础值。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 fanBonus.txt ID 36、global-metadata.dat HistoryData"
+		},
+		{
+			"id": "award-37",
+			"names": {
+				"zh-Hans": "进球大战",
+				"ja": "点の撃ちあい",
+				"en": "Point Contest"
+			},
+			"category": "比赛结果",
+			"stats": {
+				"condition": "双方展开进球大战，具体比分要求待核",
+				"fans": 3,
+				"support": 20,
+				"points": 100
+			},
+			"note": "中文暂译。数值为单项基础值。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 fanBonus.txt ID 37、global-metadata.dat HistoryData"
+		},
+		{
+			"id": "award-38",
+			"names": {
+				"zh-Hans": "帽子戏法",
+				"ja": "ﾊｯﾄﾄﾘｯｸ達成",
+				"en": "Hat Trick"
+			},
+			"category": "球员表现",
+			"stats": {
+				"condition": "同一名球员在一场比赛中上演帽子戏法",
+				"fans": 1,
+				"support": 10,
+				"points": 100
+			},
+			"note": "中文暂译。数值为单项基础值。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 fanBonus.txt ID 38、global-metadata.dat HistoryData"
+		},
+		{
+			"id": "award-39",
+			"names": {
+				"zh-Hans": "出场100次",
+				"ja": "100試合出場",
+				"en": "100 matches"
+			},
+			"category": "球员表现",
+			"stats": {
+				"condition": "同一名球员累计出场100次",
+				"fans": 5,
+				"support": 30,
+				"points": 100
+			},
+			"note": "中文暂译。数值为单项基础值。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 fanBonus.txt ID 39、global-metadata.dat HistoryData"
+		},
+		{
+			"id": "award-40",
+			"names": {
+				"zh-Hans": "出场500次",
+				"ja": "500試合出場",
+				"en": "500 matches"
+			},
+			"category": "球员表现",
+			"stats": {
+				"condition": "同一名球员累计出场500次",
+				"fans": 20,
+				"support": 50,
+				"points": 200
+			},
+			"note": "中文暂译。数值为单项基础值。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 fanBonus.txt ID 40、global-metadata.dat HistoryData"
+		},
+		{
+			"id": "award-41",
+			"names": {
+				"zh-Hans": "连续3场进球",
+				"ja": "選手 3戦連続ｺﾞｰﾙ",
+				"en": "3-match scoring streak!"
+			},
+			"category": "球员表现",
+			"stats": {
+				"condition": "同一名球员连续3场比赛都有进球",
+				"fans": 3,
+				"support": 10,
+				"points": 100
+			},
+			"note": "中文暂译。数值为单项基础值。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 fanBonus.txt ID 41、global-metadata.dat HistoryData"
+		},
+		{
+			"id": "award-42",
+			"names": {
+				"zh-Hans": "连续5场进球",
+				"ja": "選手 5戦連続ｺﾞｰﾙ",
+				"en": "5-match scoring streak!"
+			},
+			"category": "球员表现",
+			"stats": {
+				"condition": "同一名球员连续5场比赛都有进球",
+				"fans": 5,
+				"support": 10,
+				"points": 200
+			},
+			"note": "中文暂译。数值为单项基础值。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 fanBonus.txt ID 42、global-metadata.dat HistoryData"
+		},
+		{
+			"id": "award-43",
+			"names": {
+				"zh-Hans": "连续10场进球",
+				"ja": "選手10戦連続ｺﾞｰﾙ",
+				"en": "10-match scoring streak!"
+			},
+			"category": "球员表现",
+			"stats": {
+				"condition": "同一名球员连续10场比赛都有进球",
+				"fans": 8,
+				"support": 30,
+				"points": 300
+			},
+			"note": "中文暂译。数值为单项基础值。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 fanBonus.txt ID 43、global-metadata.dat HistoryData"
+		},
+		{
+			"id": "award-44",
+			"names": {
+				"zh-Hans": "连续20场进球",
+				"ja": "選手20戦連続ｺﾞｰﾙ",
+				"en": "20-match scoring streak!"
+			},
+			"category": "球员表现",
+			"stats": {
+				"condition": "同一名球员连续20场比赛都有进球",
+				"fans": 15,
+				"support": 50,
+				"points": 500
+			},
+			"note": "中文暂译。数值为单项基础值。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 fanBonus.txt ID 44、global-metadata.dat HistoryData"
+		},
+		{
+			"id": "award-45",
+			"names": {
+				"zh-Hans": "连续50场进球",
+				"ja": "選手50戦連続ｺﾞｰﾙ",
+				"en": "50-match scoring streak!"
+			},
+			"category": "球员表现",
+			"stats": {
+				"condition": "同一名球员连续50场比赛都有进球",
+				"fans": 25,
+				"support": 100,
+				"points": 5000
+			},
+			"note": "中文暂译。数值为单项基础值。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 fanBonus.txt ID 45、global-metadata.dat HistoryData"
+		},
+		{
+			"id": "award-46",
+			"names": {
+				"zh-Hans": "累计50球",
+				"ja": "選手 通算50ｺﾞｰﾙ",
+				"en": "Scored 50 goals"
+			},
+			"category": "球员表现",
+			"stats": {
+				"condition": "同一名球员累计打进50球",
+				"fans": 15,
+				"support": 10,
+				"points": 100
+			},
+			"note": "中文暂译。数值为单项基础值。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 fanBonus.txt ID 46、global-metadata.dat HistoryData"
+		},
+		{
+			"id": "award-47",
+			"names": {
+				"zh-Hans": "累计100球",
+				"ja": "選手 通算100ｺﾞｰﾙ",
+				"en": "Scored 100 goals"
+			},
+			"category": "球员表现",
+			"stats": {
+				"condition": "同一名球员累计打进100球",
+				"fans": 20,
+				"support": 50,
+				"points": 300
+			},
+			"note": "中文暂译。数值为单项基础值。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 fanBonus.txt ID 47、global-metadata.dat HistoryData"
+		},
+		{
+			"id": "award-48",
+			"names": {
+				"zh-Hans": "球员人气100",
+				"ja": "選手 人気100",
+				"en": "Player popularity of 100"
+			},
+			"category": "球员表现",
+			"stats": {
+				"condition": "一名球员的人气达到100",
+				"fans": 2,
+				"support": 10,
+				"points": 100
+			},
+			"note": "中文暂译。数值为单项基础值。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 fanBonus.txt ID 48、global-metadata.dat HistoryData"
+		},
+		{
+			"id": "award-49",
+			"names": {
+				"zh-Hans": "球员人气500",
+				"ja": "選手 人気500",
+				"en": "Player popularity of 500"
+			},
+			"category": "球员表现",
+			"stats": {
+				"condition": "一名球员的人气达到500",
+				"fans": 50,
+				"support": 10,
+				"points": 100
+			},
+			"note": "中文暂译。数值为单项基础值。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 fanBonus.txt ID 49、global-metadata.dat HistoryData"
+		},
+		{
+			"id": "award-50",
+			"names": {
+				"zh-Hans": "连续3场零封",
+				"ja": "3試合連続無失点",
+				"en": "3-Match Shutout"
+			},
+			"category": "连续零封",
+			"stats": {
+				"condition": "球队连续3场比赛没有失球",
+				"fans": 3,
+				"support": 10,
+				"points": 100
+			},
+			"note": "中文暂译。数值为单项基础值。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 fanBonus.txt ID 50、global-metadata.dat HistoryData"
+		},
+		{
+			"id": "award-51",
+			"names": {
+				"zh-Hans": "连续10场零封",
+				"ja": "10試合連続無失点",
+				"en": "10-Match Shutout"
+			},
+			"category": "连续零封",
+			"stats": {
+				"condition": "球队连续10场比赛没有失球",
+				"fans": 5,
+				"support": 20,
+				"points": 300
+			},
+			"note": "中文暂译。数值为单项基础值。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 fanBonus.txt ID 51、global-metadata.dat HistoryData"
+		},
+		{
+			"id": "award-52",
+			"names": {
+				"zh-Hans": "连续30场零封",
+				"ja": "30試合連続無失点",
+				"en": "30-Match Shutout"
+			},
+			"category": "连续零封",
+			"stats": {
+				"condition": "球队连续30场比赛没有失球",
+				"fans": 5,
+				"support": 30,
+				"points": 5000
+			},
+			"note": "中文暂译。数值为单项基础值。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 fanBonus.txt ID 52、global-metadata.dat HistoryData"
+		},
+		{
+			"id": "award-53",
+			"names": {
+				"zh-Hans": "教练累计30胜",
+				"ja": "監督 通算30勝",
+				"en": "Coach won 30 games"
+			},
+			"category": "教练战绩",
+			"stats": {
+				"condition": "同一名主教练累计赢下30场比赛",
+				"fans": 20,
+				"support": 10,
+				"points": 100
+			},
+			"note": "中文暂译。数值为单项基础值。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 fanBonus.txt ID 53、global-metadata.dat HistoryData"
+		},
+		{
+			"id": "award-54",
+			"names": {
+				"zh-Hans": "教练累计100胜",
+				"ja": "監督 通算100勝",
+				"en": "Coach won 100 games"
+			},
+			"category": "教练战绩",
+			"stats": {
+				"condition": "同一名主教练累计赢下100场比赛",
+				"fans": 30,
+				"support": 30,
+				"points": 500
+			},
+			"note": "中文暂译。数值为单项基础值。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 fanBonus.txt ID 54、global-metadata.dat HistoryData"
+		},
+		{
+			"id": "award-55",
+			"names": {
+				"zh-Hans": "累计10万人次",
+				"ja": "観客 10万人突破",
+				"en": "100K spectators"
+			},
+			"category": "观众人数",
+			"stats": {
+				"condition": "累计观众达到10万人次",
+				"fans": 12,
+				"support": 50,
+				"points": 100
+			},
+			"note": "中文暂译。数值为单项基础值。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 fanBonus.txt ID 55、global-metadata.dat HistoryData"
+		},
+		{
+			"id": "award-56",
+			"names": {
+				"zh-Hans": "累计50万人次",
+				"ja": "観客 50万人突破",
+				"en": "500K spectators"
+			},
+			"category": "观众人数",
+			"stats": {
+				"condition": "累计观众达到50万人次",
+				"fans": 16,
+				"support": 50,
+				"points": 100
+			},
+			"note": "中文暂译。数值为单项基础值。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 fanBonus.txt ID 56、global-metadata.dat HistoryData"
+		},
+		{
+			"id": "award-57",
+			"names": {
+				"zh-Hans": "累计100万人次",
+				"ja": "観客100万人突破",
+				"en": "1 mil. spectators total"
+			},
+			"category": "观众人数",
+			"stats": {
+				"condition": "累计观众达到100万人次",
+				"fans": 25,
+				"support": 50,
+				"points": 500
+			},
+			"note": "中文暂译。数值为单项基础值。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 fanBonus.txt ID 57、global-metadata.dat HistoryData"
+		},
+		{
+			"id": "award-58",
+			"names": {
+				"zh-Hans": "累计1000万人次",
+				"ja": "観客1000万人突破",
+				"en": "10 mil. spectators"
+			},
+			"category": "观众人数",
+			"stats": {
+				"condition": "累计观众达到1000万人次",
+				"fans": 50,
+				"support": 50,
+				"points": 5000
+			},
+			"note": "中文暂译。数值为单项基础值。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 fanBonus.txt ID 58、global-metadata.dat HistoryData"
+		},
+		{
+			"id": "award-59",
+			"names": {
+				"zh-Hans": "球迷1千人",
+				"ja": "ﾌｧﾝ1千人突破",
+				"en": "1K fans"
+			},
+			"category": "球迷规模",
+			"stats": {
+				"condition": "球迷人数达到1千人",
+				"fans": 0,
+				"support": 0,
+				"points": 100
+			},
+			"note": "简中暂译。数值为单项基础值。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 fanBonus.txt ID 59、global-metadata.dat HistoryData"
+		},
+		{
+			"id": "award-60",
+			"names": {
+				"zh-Hans": "球迷5千人",
+				"ja": "ﾌｧﾝ5千人突破",
+				"en": "5K fans"
+			},
+			"category": "球迷规模",
+			"stats": {
+				"condition": "球迷人数达到5千人",
+				"fans": 0,
+				"support": 0,
+				"points": 200
+			},
+			"note": "简中暂译。数值为单项基础值。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 fanBonus.txt ID 60、global-metadata.dat HistoryData"
+		},
+		{
+			"id": "award-61",
+			"names": {
+				"zh-Hans": "球迷1万人",
+				"ja": "ﾌｧﾝ1万人突破",
+				"en": "10K fans"
+			},
+			"category": "球迷规模",
+			"stats": {
+				"condition": "球迷人数达到1万人",
+				"fans": 0,
+				"support": 0,
+				"points": 300
+			},
+			"note": "简中暂译。数值为单项基础值。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 fanBonus.txt ID 61、global-metadata.dat HistoryData"
+		},
+		{
+			"id": "award-62",
+			"names": {
+				"zh-Hans": "球迷5万人",
+				"ja": "ﾌｧﾝ5万人突破",
+				"en": "50K fans"
+			},
+			"category": "球迷规模",
+			"stats": {
+				"condition": "球迷人数达到5万人",
+				"fans": 0,
+				"support": 0,
+				"points": 500
+			},
+			"note": "简中暂译。数值为单项基础值。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 fanBonus.txt ID 62、global-metadata.dat HistoryData"
+		},
+		{
+			"id": "award-63",
+			"names": {
+				"zh-Hans": "球迷10万人",
+				"ja": "ﾌｧﾝ10万人突破",
+				"en": "100K fans"
+			},
+			"category": "球迷规模",
+			"stats": {
+				"condition": "球迷人数达到10万人",
+				"fans": 0,
+				"support": 0,
+				"points": 1000
+			},
+			"note": "简中暂译。数值为单项基础值。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 fanBonus.txt ID 63、global-metadata.dat HistoryData"
+		},
+		{
+			"id": "award-64",
+			"names": {
+				"zh-Hans": "资金1亿",
+				"ja": "ｸﾗﾌﾞ資産1億",
+				"en": "10 mil. in team funds"
+			},
+			"category": "俱乐部资金",
+			"stats": {
+				"condition": "持有资金达到1亿（日版）",
+				"fans": 0,
+				"support": 0,
+				"points": 100
+			},
+			"note": "简中暂译。数值为单项基础值。英文版对应 10 mil.，金额按各版显示。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 fanBonus.txt ID 64、global-metadata.dat HistoryData"
+		},
+		{
+			"id": "award-65",
+			"names": {
+				"zh-Hans": "资金5亿",
+				"ja": "ｸﾗﾌﾞ資産5億",
+				"en": "50 mil. in team funds"
+			},
+			"category": "俱乐部资金",
+			"stats": {
+				"condition": "持有资金达到5亿（日版）",
+				"fans": 0,
+				"support": 0,
+				"points": 200
+			},
+			"note": "简中暂译。数值为单项基础值。英文版对应 50 mil.，金额按各版显示。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 fanBonus.txt ID 65、global-metadata.dat HistoryData"
+		},
+		{
+			"id": "award-66",
+			"names": {
+				"zh-Hans": "资金10亿",
+				"ja": "ｸﾗﾌﾞ資産10億",
+				"en": "100 mil. in team funds"
+			},
+			"category": "俱乐部资金",
+			"stats": {
+				"condition": "持有资金达到10亿（日版）",
+				"fans": 0,
+				"support": 0,
+				"points": 300
+			},
+			"note": "简中暂译。数值为单项基础值。英文版对应 100 mil.，金额按各版显示。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 fanBonus.txt ID 66、global-metadata.dat HistoryData"
+		},
+		{
+			"id": "award-67",
+			"names": {
+				"zh-Hans": "资金50亿",
+				"ja": "ｸﾗﾌﾞ資産50億",
+				"en": "500 mil. in team funds"
+			},
+			"category": "俱乐部资金",
+			"stats": {
+				"condition": "持有资金达到50亿（日版）",
+				"fans": 0,
+				"support": 0,
+				"points": 500
+			},
+			"note": "简中暂译。数值为单项基础值。英文版对应 500 mil.，金额按各版显示。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 fanBonus.txt ID 67、global-metadata.dat HistoryData"
+		},
+		{
+			"id": "award-68",
+			"names": {
+				"zh-Hans": "资金1000亿",
+				"ja": "ｸﾗﾌﾞ資産1000億",
+				"en": "10 bil. in team funds"
+			},
+			"category": "俱乐部资金",
+			"stats": {
+				"condition": "持有资金达到1000亿（日版）",
+				"fans": 0,
+				"support": 0,
+				"points": 2000
+			},
+			"note": "简中暂译。数值为单项基础值。英文版对应 10 bil.，金额按各版显示。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 fanBonus.txt ID 68、global-metadata.dat HistoryData"
+		},
+		{
+			"id": "award-69",
+			"names": {
+				"zh-Hans": "100枚金币",
+				"ja": "コイン100枚到達",
+				"en": "Got 100 coins"
+			},
+			"category": "金币收集",
+			"stats": {
+				"condition": "累计获得100枚金币",
+				"fans": 0,
+				"support": 0,
+				"points": 100
+			},
+			"note": "简中暂译。数值为单项基础值。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 fanBonus.txt ID 69、global-metadata.dat HistoryData"
+		},
+		{
+			"id": "award-70",
+			"names": {
+				"zh-Hans": "500枚金币",
+				"ja": "コイン500枚到達",
+				"en": "Got 500 coins"
+			},
+			"category": "金币收集",
+			"stats": {
+				"condition": "累计获得500枚金币",
+				"fans": 0,
+				"support": 0,
+				"points": 500
+			},
+			"note": "简中暂译。数值为单项基础值。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 fanBonus.txt ID 70、global-metadata.dat HistoryData"
+		},
+		{
+			"id": "award-71",
+			"names": {
+				"zh-Hans": "999枚金币",
+				"ja": "コイン999枚到達",
+				"en": "Got 999 coins"
+			},
+			"category": "金币收集",
+			"stats": {
+				"condition": "累计获得999枚金币",
+				"fans": 0,
+				"support": 0,
+				"points": 2000
+			},
+			"note": "简中暂译。数值为单项基础值。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 fanBonus.txt ID 71、global-metadata.dat HistoryData"
+		},
+		{
+			"id": "award-72",
+			"names": {
+				"zh-Hans": "出场50次",
+				"ja": "出場50試合",
+				"en": "Played in 50 matches"
+			},
+			"category": "球员荣誉",
+			"stats": {
+				"condition": "球员出场达到50次",
+				"fans": 0,
+				"support": 0,
+				"points": 100
+			},
+			"note": "简中暂译。数值为单项基础值。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 fanBonus.txt ID 72、global-metadata.dat HistoryData"
+		},
+		{
+			"id": "award-73",
+			"names": {
+				"zh-Hans": "帽子戏法荣誉",
+				"ja": "ﾊｯﾄﾄﾘｯｸ達成",
+				"en": "Hat Trick"
+			},
+			"category": "球员荣誉",
+			"stats": {
+				"condition": "获得帽子戏法荣誉",
+				"fans": 0,
+				"support": 0,
+				"points": 200
+			},
+			"note": "简中暂译。数值为单项基础值。赛后帽子戏法另有记录，两项能否同时结算待实测。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 fanBonus.txt ID 73、global-metadata.dat HistoryData"
+		},
+		{
+			"id": "award-74",
+			"names": {
+				"zh-Hans": "最佳十一人",
+				"ja": "ﾍﾞｽﾄｲﾚﾌﾞﾝ",
+				"en": "Best Eleven"
+			},
+			"category": "球员荣誉",
+			"stats": {
+				"condition": "球员入选最佳十一人",
+				"fans": 0,
+				"support": 0,
+				"points": 100
+			},
+			"note": "简中暂译。数值为单项基础值。保持较高的比赛评价并提升球员人气，有机会入选。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 fanBonus.txt ID 74、global-metadata.dat HistoryData、manual.txt 第9节"
+		},
+		{
+			"id": "award-75",
+			"names": {
+				"zh-Hans": "联赛射手王",
+				"ja": "ﾘｰｸﾞ得点王",
+				"en": "Top League Scorer"
+			},
+			"category": "球员荣誉",
+			"stats": {
+				"condition": "球员成为联赛射手王",
+				"fans": 0,
+				"support": 0,
+				"points": 500
+			},
+			"note": "简中暂译。数值为单项基础值。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 fanBonus.txt ID 75、global-metadata.dat HistoryData"
+		},
+		{
+			"id": "award-76",
+			"names": {
+				"zh-Hans": "国家队入选",
+				"ja": "代表選出",
+				"en": "National Team"
+			},
+			"category": "球员荣誉",
+			"stats": {
+				"condition": "球员入选国家队",
+				"fans": 0,
+				"support": 0,
+				"points": 1500
+			},
+			"note": "简中暂译。数值为单项基础值。保持较高的比赛评价并提升球员人气，有机会入选。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 fanBonus.txt ID 76、global-metadata.dat HistoryData、manual.txt 第9节"
+		},
+		{
+			"id": "award-77",
+			"names": {
+				"zh-Hans": "世界MVP",
+				"ja": "ﾜｰﾙﾄﾞMVP受賞",
+				"en": "World MVP Award"
+			},
+			"category": "球员荣誉",
+			"stats": {
+				"condition": "球员获评世界MVP",
+				"fans": 0,
+				"support": 0,
+				"points": 3000
+			},
+			"note": "简中暂译。数值为单项基础值。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 fanBonus.txt ID 77、global-metadata.dat HistoryData"
+		},
+		{
+			"id": "award-78",
+			"names": {
+				"zh-Hans": "业余联赛全达成",
+				"ja": "ｱﾏﾁｭｱALLｸﾘｱ",
+				"en": "Amateur Complete"
+			},
+			"category": "地图完成度",
+			"stats": {
+				"condition": "业余联赛地图达成度达到100%",
+				"fans": 0,
+				"support": 0,
+				"points": 300
+			},
+			"note": "简中暂译。数值为单项基础值。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 fanBonus.txt ID 78、global-metadata.dat HistoryData、leagueData.txt ID 0"
+		},
+		{
+			"id": "award-79",
+			"names": {
+				"zh-Hans": "地区联赛全达成",
+				"ja": "地域ALLｸﾘｱ",
+				"en": "Regional Complete"
+			},
+			"category": "地图完成度",
+			"stats": {
+				"condition": "地区联赛地图达成度达到100%",
+				"fans": 0,
+				"support": 0,
+				"points": 300
+			},
+			"note": "简中暂译。数值为单项基础值。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 fanBonus.txt ID 79、global-metadata.dat HistoryData、leagueData.txt ID 1"
+		},
+		{
+			"id": "award-80",
+			"names": {
+				"zh-Hans": "西部联赛全达成",
+				"ja": "ｳｪｽﾀﾝALLｸﾘｱ",
+				"en": "Western Complete"
+			},
+			"category": "地图完成度",
+			"stats": {
+				"condition": "西部联赛地图达成度达到100%",
+				"fans": 0,
+				"support": 0,
+				"points": 300
+			},
+			"note": "简中暂译。数值为单项基础值。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 fanBonus.txt ID 80、global-metadata.dat HistoryData、leagueData.txt ID 2"
+		},
+		{
+			"id": "award-81",
+			"names": {
+				"zh-Hans": "全国乙级联赛全达成",
+				"ja": "全国2部ALLｸﾘｱ",
+				"en": "National II Complete"
+			},
+			"category": "地图完成度",
+			"stats": {
+				"condition": "全国乙级联赛地图达成度达到100%",
+				"fans": 0,
+				"support": 0,
+				"points": 300
+			},
+			"note": "简中暂译。数值为单项基础值。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 fanBonus.txt ID 81、global-metadata.dat HistoryData、leagueData.txt ID 3"
+		},
+		{
+			"id": "award-82",
+			"names": {
+				"zh-Hans": "全国甲级联赛全达成",
+				"ja": "全国1部ALLｸﾘｱ",
+				"en": "National I Complete"
+			},
+			"category": "地图完成度",
+			"stats": {
+				"condition": "全国甲级联赛地图达成度达到100%",
+				"fans": 0,
+				"support": 0,
+				"points": 300
+			},
+			"note": "简中暂译。数值为单项基础值。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 fanBonus.txt ID 82、global-metadata.dat HistoryData、leagueData.txt ID 4"
+		},
+		{
+			"id": "award-83",
+			"names": {
+				"zh-Hans": "北国联赛全达成",
+				"ja": "北国ALLｸﾘｱ",
+				"en": "Northern Complete"
+			},
+			"category": "地图完成度",
+			"stats": {
+				"condition": "北国联赛地图达成度达到100%",
+				"fans": 0,
+				"support": 0,
+				"points": 300
+			},
+			"note": "简中暂译。数值为单项基础值。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 fanBonus.txt ID 83、global-metadata.dat HistoryData、leagueData.txt ID 5"
+		},
+		{
+			"id": "award-84",
+			"names": {
+				"zh-Hans": "世界联赛全达成",
+				"ja": "ﾜｰﾙﾄﾞALLｸﾘｱ",
+				"en": "World Complete"
+			},
+			"category": "地图完成度",
+			"stats": {
+				"condition": "世界联赛地图达成度达到100%",
+				"fans": 0,
+				"support": 0,
+				"points": 300
+			},
+			"note": "简中暂译。数值为单项基础值。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 fanBonus.txt ID 84、global-metadata.dat HistoryData、leagueData.txt ID 6"
+		},
+		{
+			"id": "award-85",
+			"names": {
+				"zh-Hans": "开罗联赛全达成",
+				"ja": "ｶｲﾛALLｸﾘｱ",
+				"en": "Kairo Complete"
+			},
+			"category": "地图完成度",
+			"stats": {
+				"condition": "开罗联赛地图达成度达到100%",
+				"fans": 0,
+				"support": 0,
+				"points": 300
+			},
+			"note": "简中暂译。数值为单项基础值。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 fanBonus.txt ID 85、global-metadata.dat HistoryData、leagueData.txt ID 7"
+		},
+		{
+			"id": "award-86",
+			"names": {
+				"zh-Hans": "好友对战10胜",
+				"ja": "ﾌﾚﾝﾄﾞ戦10勝達成",
+				"en": "Win 10 friend matches"
+			},
+			"category": "好友对战",
+			"stats": {
+				"condition": "好友对战累计获胜10场",
+				"fans": 30,
+				"support": 10,
+				"points": 100
+			},
+			"note": "简中暂译。数值为单项基础值。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 fanBonus.txt ID 86、global-metadata.dat HistoryData、manual.txt 第42节"
+		},
+		{
+			"id": "award-87",
+			"names": {
+				"zh-Hans": "好友对战50胜",
+				"ja": "ﾌﾚﾝﾄﾞ戦50勝達成",
+				"en": "Win 50 friend matches"
+			},
+			"category": "好友对战",
+			"stats": {
+				"condition": "好友对战累计获胜50场",
+				"fans": 30,
+				"support": 10,
+				"points": 500
+			},
+			"note": "简中暂译。数值为单项基础值。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 fanBonus.txt ID 87、global-metadata.dat HistoryData、manual.txt 第42节"
+		},
+		{
+			"id": "award-88",
+			"names": {
+				"zh-Hans": "好友对战100胜",
+				"ja": "ﾌﾚﾝﾄﾞ戦100勝達成",
+				"en": "Win 100 friend matches"
+			},
+			"category": "好友对战",
+			"stats": {
+				"condition": "好友对战累计获胜100场",
+				"fans": 30,
+				"support": 10,
+				"points": 1000
+			},
+			"note": "简中暂译。数值为单项基础值。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 fanBonus.txt ID 88、global-metadata.dat HistoryData、manual.txt 第42节"
+		},
+		{
+			"id": "award-89",
+			"names": {
+				"zh-Hans": "好友对战500胜",
+				"ja": "ﾌﾚﾝﾄﾞ戦500勝達成",
+				"en": "Win 500 friend matches"
+			},
+			"category": "好友对战",
+			"stats": {
+				"condition": "好友对战累计获胜500场",
+				"fans": 30,
+				"support": 10,
+				"points": 5000
+			},
+			"note": "简中暂译。数值为单项基础值。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 fanBonus.txt ID 89、global-metadata.dat HistoryData、manual.txt 第42节"
+		},
+		{
+			"id": "award-90",
+			"names": {
+				"zh-Hans": "网络对战10胜",
+				"ja": "NET対戦10勝達成",
+				"en": "Win 10 online matches"
+			},
+			"category": "网络对战",
+			"stats": {
+				"condition": "网络对战累计获胜10场",
+				"fans": 30,
+				"support": 10,
+				"points": 100
+			},
+			"note": "简中暂译。数值为单项基础值。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 fanBonus.txt ID 90、global-metadata.dat HistoryData、manual.txt 第42节"
+		},
+		{
+			"id": "award-91",
+			"names": {
+				"zh-Hans": "网络对战50胜",
+				"ja": "NET対戦50勝達成",
+				"en": "Win 50 online matches"
+			},
+			"category": "网络对战",
+			"stats": {
+				"condition": "网络对战累计获胜50场",
+				"fans": 30,
+				"support": 10,
+				"points": 500
+			},
+			"note": "简中暂译。数值为单项基础值。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 fanBonus.txt ID 91、global-metadata.dat HistoryData、manual.txt 第42节"
+		},
+		{
+			"id": "award-92",
+			"names": {
+				"zh-Hans": "网络对战100胜",
+				"ja": "NET対戦100勝達成",
+				"en": "Win 100 online matches"
+			},
+			"category": "网络对战",
+			"stats": {
+				"condition": "网络对战累计获胜100场",
+				"fans": 30,
+				"support": 10,
+				"points": 1000
+			},
+			"note": "简中暂译。数值为单项基础值。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 fanBonus.txt ID 92、global-metadata.dat HistoryData、manual.txt 第42节"
+		},
+		{
+			"id": "award-93",
+			"names": {
+				"zh-Hans": "网络对战500胜",
+				"ja": "NET対戦500勝達成",
+				"en": "Win 500 online matches"
+			},
+			"category": "网络对战",
+			"stats": {
+				"condition": "网络对战累计获胜500场",
+				"fans": 30,
+				"support": 10,
+				"points": 5000
+			},
+			"note": "简中暂译。数值为单项基础值。",
+			"verified": false,
+			"source": "Android 2.2.7 日英 fanBonus.txt ID 93、global-metadata.dat HistoryData、manual.txt 第42节"
+		}
+	]
+}

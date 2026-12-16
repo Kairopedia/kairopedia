@@ -1,0 +1,2677 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "mega-mall-story",
+	"type": "customer",
+	"label": "顾客、常客奖励与评论",
+	"columns": {
+		"job": {
+			"label": "职业"
+		},
+		"area": {
+			"label": "区域"
+		},
+		"appear": {
+			"label": "出现条件"
+		},
+		"regular": {
+			"label": "常客条件"
+		},
+		"reward": {
+			"label": "成为常客时的奖励"
+		},
+		"hint": {
+			"label": "提示"
+		},
+		"likes": {
+			"label": "喜好（推测）"
+		},
+		"cash": {
+			"label": "持有现金"
+		},
+		"count": {
+			"label": "每次到访购买数（推测）"
+		},
+		"level": {
+			"label": "满意度等级（推测）"
+		},
+		"comments": {
+			"label": "评论编号"
+		},
+		"text": {
+			"label": "评论内容"
+		},
+		"prerequisite": {
+			"label": "开发项目前置条件"
+		},
+		"rewardNeed": {
+			"label": "前置顾客的出现与常客条件"
+		}
+	},
+	"items": [
+		{
+			"id": "customer-1",
+			"names": {
+				"zh-Hans": "杨秀英",
+				"zh-Hant": "楊秀英",
+				"ja": "村西ひで子",
+				"en": "Amy Jones"
+			},
+			"category": "顾客",
+			"stats": {
+				"job": "学生",
+				"area": "住宅区",
+				"appear": "新游戏开始时即可使用",
+				"regular": "在这些店铺之一品质足够高时使用后成为常客：蔬菜店（品质15以上）、食品专柜（品质15以上）、水产店（品质15以上）、肉店（品质15以上）",
+				"reward": "新顾客：李琳琳",
+				"hint": "最喜欢能买到食材的店铺。",
+				"likes": "用餐, 电化, 娱乐",
+				"cash": 5000,
+				"count": 1,
+				"level": 0,
+				"comments": "1 – 14"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customer.txt 第 2 行（编号 1）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "customer-2",
+			"names": {
+				"zh-Hans": "金二郎",
+				"zh-Hant": "金二郎",
+				"ja": "服部金二郎",
+				"en": "Ken Hays"
+			},
+			"category": "顾客",
+			"stats": {
+				"job": "上班族",
+				"area": "商务中心",
+				"appear": "新游戏开始时即可使用",
+				"regular": "在这些店铺之一品质足够高时使用后成为常客：自动贩卖机（品质15以上）、休息处（品质15以上）、洗手间（品质15以上）、喷泉（品质15以上）、观叶植物（品质15以上）、吊灯商店（品质15以上）",
+				"reward": "资金1,000",
+				"hint": "喜欢能放松的地方。",
+				"likes": "日用, 电化, 用餐",
+				"cash": 5000,
+				"count": 1,
+				"level": 0,
+				"comments": "1 – 14"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customer.txt 第 3 行（编号 2）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "customer-3",
+			"names": {
+				"zh-Hans": "毕山探",
+				"zh-Hant": "畢山探",
+				"ja": "壁山タンサク",
+				"en": "Cletus Munn"
+			},
+			"category": "顾客",
+			"stats": {
+				"job": "牧场经营家",
+				"area": "公园",
+				"appear": "新游戏开始时即可使用",
+				"regular": "在这些店铺之一品质足够高时使用后成为常客：蔬菜店（品质15以上）、食品专柜（品质15以上）、水产店（品质15以上）、肉店（品质15以上）",
+				"reward": "新店铺：扭蛋机",
+				"hint": "最喜欢能买到食材的店铺。",
+				"likes": "娱乐, 美容, 用餐",
+				"cash": 5000,
+				"count": 1,
+				"level": 0,
+				"comments": "1 – 14"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customer.txt 第 4 行（编号 3）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "customer-4",
+			"names": {
+				"zh-Hans": "孟小楚",
+				"zh-Hant": "孟戈麥斯",
+				"ja": "ゴメスひなこ",
+				"en": "May Gomez"
+			},
+			"category": "顾客",
+			"stats": {
+				"job": "小学生",
+				"area": "住宅区",
+				"appear": "完成开发项目“平房”",
+				"regular": "在这些店铺之一品质足够高时使用后成为常客：玩具店（品质15以上）、扭蛋机（品质15以上）",
+				"reward": "新顾客：吴克东",
+				"hint": "喜欢能买到玩具的店铺。",
+				"likes": "用餐, 电化, 娱乐",
+				"cash": 5000,
+				"count": 1,
+				"level": 0,
+				"comments": "1 – 14",
+				"prerequisite": "住宅区的第一个开发项目；推测还需咖啡店达到1级"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customer.txt 第 5 行（编号 4）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "customer-5",
+			"names": {
+				"zh-Hans": "严武",
+				"zh-Hant": "嚴武",
+				"ja": "内藤たけを",
+				"en": "Jim Maxwell"
+			},
+			"category": "顾客",
+			"stats": {
+				"job": "服务员",
+				"area": "住宅区",
+				"appear": "完成开发项目“平房”",
+				"regular": "在这些店铺之一品质足够高时使用后成为常客：咖啡店（品质15以上）、家庭餐厅（品质15以上）",
+				"reward": "资金1,000",
+				"hint": "最喜欢喝茶。",
+				"likes": "用餐, 电化, 娱乐",
+				"cash": 5000,
+				"count": 1,
+				"level": 0,
+				"comments": "1 – 14",
+				"prerequisite": "住宅区的第一个开发项目；推测还需咖啡店达到1级"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customer.txt 第 6 行（编号 5）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "customer-6",
+			"names": {
+				"zh-Hans": "仇本茂",
+				"zh-Hant": "仇本茂",
+				"ja": "穐本シゲル",
+				"en": "Kent Dellan"
+			},
+			"category": "顾客",
+			"stats": {
+				"job": "部长",
+				"area": "商务中心",
+				"appear": "完成开发项目“停车场”",
+				"regular": "在这些店铺之一品质足够高时使用后成为常客：公用电话（品质10以上）、手机商店（品质10以上）",
+				"reward": "新店铺：水产店",
+				"hint": "在寻找可以打电话的地方。",
+				"likes": "日用, 电化, 用餐",
+				"cash": 5000,
+				"count": 1,
+				"level": 0,
+				"comments": "1 – 14",
+				"prerequisite": "商务中心的第一个开发项目；推测还需休息处达到1级"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customer.txt 第 7 行（编号 6）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "customer-7",
+			"names": {
+				"zh-Hans": "秦巴天",
+				"zh-Hant": "秦巴頓",
+				"ja": "バッテン本田",
+				"en": "Ryu Honda"
+			},
+			"category": "顾客",
+			"stats": {
+				"job": "拉面店店长",
+				"area": "商务中心",
+				"appear": "完成开发项目“停车场”",
+				"regular": "在这些店铺之一品质足够高时使用后成为常客：拉面店（品质20以上）、快餐店（品质20以上）、家庭餐厅（品质20以上）、餐馆（品质20以上）、寿司店（品质20以上）、日式料理店（品质20以上）",
+				"reward": "资金2,000",
+				"hint": "最喜欢吃饭的地方。",
+				"likes": "日用, 电化, 用餐",
+				"cash": 5000,
+				"count": 1,
+				"level": 0,
+				"comments": "1 – 14",
+				"prerequisite": "商务中心的第一个开发项目；推测还需休息处达到1级"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customer.txt 第 8 行（编号 7）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "customer-8",
+			"names": {
+				"zh-Hans": "苏蒙克",
+				"zh-Hant": "蘇蒙克",
+				"ja": "西新宿ムンク",
+				"en": "Pablo P"
+			},
+			"category": "顾客",
+			"stats": {
+				"job": "画家",
+				"area": "公园",
+				"appear": "完成开发项目“平地”",
+				"regular": "在这些店铺之一品质足够高时使用后成为常客：自动贩卖机（品质10以上）、休息处（品质10以上）、洗手间（品质10以上）、喷泉（品质10以上）、观叶植物（品质10以上）、吊灯商店（品质10以上）",
+				"reward": "新店铺：观叶植物",
+				"hint": "喜欢能放松的地方。",
+				"likes": "娱乐, 美容, 用餐",
+				"cash": 5000,
+				"count": 1,
+				"level": 0,
+				"comments": "1 – 14",
+				"prerequisite": "公园的第一个开发项目；推测还需食品专柜达到1级"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customer.txt 第 9 行（编号 8）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "customer-9",
+			"names": {
+				"zh-Hans": "陈梦",
+				"zh-Hant": "陳夢",
+				"ja": "竹山ゆめ子",
+				"en": "Serena Lam"
+			},
+			"category": "顾客",
+			"stats": {
+				"job": "声优",
+				"area": "住宅区",
+				"appear": "完成开发项目“独栋”",
+				"regular": "在这些店铺之一品质足够高时使用后成为常客：服装店（品质20以上）、专卖店（品质20以上）、美发店（品质20以上）、化妆品店（品质20以上）、美甲店（品质20以上）、贴身衣物店（品质20以上）",
+				"reward": "新店铺：肉店",
+				"hint": "喜欢时尚的店铺。",
+				"likes": "用餐, 电化, 娱乐",
+				"cash": 5000,
+				"count": 1,
+				"level": 0,
+				"comments": "1 – 14",
+				"prerequisite": "开发项目“平房”完成后可使用"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customer.txt 第 10 行（编号 9）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "customer-10",
+			"names": {
+				"zh-Hans": "钟杨志",
+				"zh-Hant": "鐘楊志",
+				"ja": "田中ようじ",
+				"en": "Ben Donner"
+			},
+			"category": "顾客",
+			"stats": {
+				"job": "按摩师",
+				"area": "住宅区",
+				"appear": "完成开发项目“独栋”",
+				"regular": "在这些店铺之一品质足够高时使用后成为常客：自动贩卖机（品质10以上）、休息处（品质10以上）、洗手间（品质10以上）、喷泉（品质10以上）、观叶植物（品质10以上）、吊灯商店（品质10以上）",
+				"reward": "资金2,000",
+				"hint": "喜欢能放松的地方。",
+				"likes": "用餐, 电化, 娱乐",
+				"cash": 5000,
+				"count": 1,
+				"level": 0,
+				"comments": "1 – 14",
+				"prerequisite": "开发项目“平房”完成后可使用"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customer.txt 第 11 行（编号 10）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "customer-11",
+			"names": {
+				"zh-Hans": "张三毛",
+				"zh-Hant": "張三毛",
+				"ja": "三田みけ",
+				"en": "Mabel Smith"
+			},
+			"category": "顾客",
+			"stats": {
+				"job": "秘书",
+				"area": "商务中心",
+				"appear": "完成开发项目“停车场（第32号）”",
+				"regular": "在这些店铺之一品质足够高时使用后成为常客：杂货店（品质20以上）",
+				"reward": "新店员：古志藏",
+				"hint": "最喜欢杂货商店。",
+				"likes": "日用, 电化, 用餐",
+				"cash": 5000,
+				"count": 1,
+				"level": 0,
+				"comments": "1 – 14",
+				"prerequisite": "开发项目“停车场”完成后可使用；推测还需杂货店达到1级"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customer.txt 第 12 行（编号 11）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "customer-12",
+			"names": {
+				"zh-Hans": "莫佳",
+				"zh-Hant": "莫佳",
+				"ja": "山田モジャ朗",
+				"en": "Gordon G"
+			},
+			"category": "顾客",
+			"stats": {
+				"job": "商人",
+				"area": "商务中心",
+				"appear": "完成开发项目“停车场（第32号）”",
+				"regular": "在这些店铺之一品质足够高时使用后成为常客：自动贩卖机（品质20以上）、休息处（品质20以上）、洗手间（品质20以上）、喷泉（品质20以上）、观叶植物（品质20以上）、吊灯商店（品质20以上）",
+				"reward": "新店铺：唱片店",
+				"hint": "喜欢能放松的地方。",
+				"likes": "日用, 电化, 用餐",
+				"cash": 5000,
+				"count": 1,
+				"level": 0,
+				"comments": "1 – 14",
+				"prerequisite": "开发项目“停车场”完成后可使用；推测还需杂货店达到1级"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customer.txt 第 13 行（编号 12）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "customer-13",
+			"names": {
+				"zh-Hans": "金法亮",
+				"zh-Hant": "金法亮",
+				"ja": "金髪ひかり",
+				"en": "Blondie Cay"
+			},
+			"category": "顾客",
+			"stats": {
+				"job": "餐饮店店员",
+				"area": "公园",
+				"appear": "完成开发项目“平地”",
+				"regular": "在这些店铺之一品质足够高时使用后成为常客：食品专柜（品质25以上）",
+				"reward": "资金1,000",
+				"hint": "最喜欢食品区。",
+				"likes": "娱乐, 美容, 用餐",
+				"cash": 5000,
+				"count": 1,
+				"level": 0,
+				"comments": "1 – 14",
+				"prerequisite": "公园的第一个开发项目；推测还需食品专柜达到1级"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customer.txt 第 14 行（编号 13）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "customer-14",
+			"names": {
+				"zh-Hans": "叶萌三",
+				"zh-Hant": "葉萌三",
+				"ja": "秋葉原萌三",
+				"en": "Dan Green"
+			},
+			"category": "顾客",
+			"stats": {
+				"job": "饰品工匠",
+				"area": "住宅区",
+				"appear": "完成开发项目“平房（第14号）”",
+				"regular": "在这些店铺之一品质足够高时使用后成为常客：拉面店（品质30以上）、快餐店（品质30以上）、家庭餐厅（品质30以上）、餐馆（品质30以上）、寿司店（品质30以上）、日式料理店（品质30以上）",
+				"reward": "新店铺：售票处",
+				"hint": "最喜欢吃饭的地方。",
+				"likes": "用餐, 电化, 娱乐",
+				"cash": 5000,
+				"count": 1,
+				"level": 0,
+				"comments": "1 – 14",
+				"prerequisite": "开发项目“独栋”完成后可使用"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customer.txt 第 15 行（编号 14）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "customer-15",
+			"names": {
+				"zh-Hans": "谢慧",
+				"zh-Hant": "謝慧",
+				"ja": "本村めぐ子",
+				"en": "Max Clay"
+			},
+			"category": "顾客",
+			"stats": {
+				"job": "设计师",
+				"area": "住宅区",
+				"appear": "完成开发项目“平房（第14号）”",
+				"regular": "在这些店铺之一品质足够高时使用后成为常客：服装店（品质20以上）、专卖店（品质20以上）、美发店（品质20以上）、化妆品店（品质20以上）、美甲店（品质20以上）、贴身衣物店（品质20以上）",
+				"reward": "资金1,000",
+				"hint": "喜欢时尚的店铺。",
+				"likes": "用餐, 电化, 娱乐",
+				"cash": 5000,
+				"count": 1,
+				"level": 0,
+				"comments": "1 – 14",
+				"prerequisite": "开发项目“独栋”完成后可使用"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customer.txt 第 16 行（编号 15）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "customer-16",
+			"names": {
+				"zh-Hans": "鲁耀文",
+				"zh-Hant": "魯條芠",
+				"ja": "島パン・パース",
+				"en": "Jeeves"
+			},
+			"category": "顾客",
+			"stats": {
+				"job": "管家",
+				"area": "商务中心",
+				"appear": "完成开发项目“杂居公寓”",
+				"regular": "在这些店铺之一品质足够高时使用后成为常客：游戏厅（品质20以上）、保龄球馆（品质20以上）、卡拉OK（品质20以上）、观景台（品质20以上）、室外广场（品质20以上）",
+				"reward": "新顾客：比尔盖齐",
+				"hint": "最喜欢能玩耍的地方。",
+				"likes": "日用, 电化, 用餐",
+				"cash": 5000,
+				"count": 1,
+				"level": 0,
+				"comments": "1 – 14",
+				"prerequisite": "开发项目“停车场（第32号）”完成后可使用"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customer.txt 第 17 行（编号 16）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "customer-17",
+			"names": {
+				"zh-Hans": "傅堡包",
+				"zh-Hant": "傅堡包",
+				"ja": "バーガーヒメコ",
+				"en": "Hana Burger"
+			},
+			"category": "顾客",
+			"stats": {
+				"job": "兼职",
+				"area": "商务中心",
+				"appear": "完成开发项目“杂居公寓”",
+				"regular": "在这些店铺之一品质足够高时使用后成为常客：游戏厅（品质20以上）、保龄球馆（品质20以上）、卡拉OK（品质20以上）、观景台（品质20以上）、室外广场（品质20以上）",
+				"reward": "资金1,000",
+				"hint": "最喜欢能玩耍的地方。",
+				"likes": "日用, 电化, 用餐",
+				"cash": 5000,
+				"count": 1,
+				"level": 0,
+				"comments": "1 – 14",
+				"prerequisite": "开发项目“停车场（第32号）”完成后可使用"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customer.txt 第 18 行（编号 17）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "customer-18",
+			"names": {
+				"zh-Hans": "陆丸",
+				"zh-Hant": "陸丸",
+				"ja": "能丸マルコム",
+				"en": "Bunny Ford"
+			},
+			"category": "顾客",
+			"stats": {
+				"job": "落语家",
+				"area": "公园",
+				"appear": "完成开发项目“平地（第51号）”",
+				"regular": "在这些店铺之一品质足够高时使用后成为常客：水产店（品质20以上）",
+				"reward": "新顾客：梅豆萌",
+				"hint": "最喜欢水产店。",
+				"likes": "娱乐, 美容, 用餐",
+				"cash": 5000,
+				"count": 1,
+				"level": 0,
+				"comments": "1 – 14",
+				"prerequisite": "开发项目“平地”完成后可使用"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customer.txt 第 19 行（编号 18）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "customer-19",
+			"names": {
+				"zh-Hans": "周谷",
+				"zh-Hant": "周穀",
+				"ja": "ジェームズ保谷",
+				"en": "Scoop Dodd"
+			},
+			"category": "顾客",
+			"stats": {
+				"job": "采访记者",
+				"area": "住宅区",
+				"appear": "完成开发项目“住宅”",
+				"regular": "在这些店铺之一品质足够高时使用后成为常客：书店（品质30以上）",
+				"reward": "资金3,000",
+				"hint": "最喜欢书店。",
+				"likes": "用餐, 电化, 娱乐",
+				"cash": 5000,
+				"count": 1,
+				"level": 0,
+				"comments": "1 – 14",
+				"prerequisite": "开发项目“平房（第14号）”完成后可使用；推测还需蔬菜店达到1级"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customer.txt 第 20 行（编号 19）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "customer-20",
+			"names": {
+				"zh-Hans": "张进",
+				"zh-Hant": "張進",
+				"ja": "ポンポコすすむ",
+				"en": "Jack Hayes"
+			},
+			"category": "顾客",
+			"stats": {
+				"job": "艺术家",
+				"area": "商务中心",
+				"appear": "完成开发项目“杂居公寓（第34号）”",
+				"regular": "在这些店铺之一品质足够高时使用后成为常客：售票处（品质30以上）",
+				"reward": "新顾客：良乃杰",
+				"hint": "最喜欢售票处。",
+				"likes": "日用, 电化, 用餐",
+				"cash": 5000,
+				"count": 1,
+				"level": 0,
+				"comments": "1 – 14",
+				"prerequisite": "开发项目“杂居公寓”完成后可使用；推测还需咖啡店达到1级"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customer.txt 第 21 行（编号 20）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "customer-21",
+			"names": {
+				"zh-Hans": "马纯",
+				"zh-Hant": "馬純",
+				"ja": "小笠原ジュン",
+				"en": "Yoyo Ha"
+			},
+			"category": "顾客",
+			"stats": {
+				"job": "乐团成员",
+				"area": "商务中心",
+				"appear": "完成开发项目“杂居公寓（第34号）”",
+				"regular": "在这些店铺之一品质足够高时使用后成为常客：咖啡店（品质40以上）",
+				"reward": "新店铺：玩具店",
+				"hint": "最喜欢咖啡店。",
+				"likes": "日用, 电化, 用餐",
+				"cash": 5000,
+				"count": 1,
+				"level": 0,
+				"comments": "1 – 14",
+				"prerequisite": "开发项目“杂居公寓”完成后可使用；推测还需咖啡店达到1级"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customer.txt 第 22 行（编号 21）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "customer-22",
+			"names": {
+				"zh-Hans": "牛小步",
+				"zh-Hant": "牛小步",
+				"ja": "藤原ポク子",
+				"en": "Pam Daily"
+			},
+			"category": "顾客",
+			"stats": {
+				"job": "家政钟点工",
+				"area": "公园",
+				"appear": "完成开发项目“平地（第51号）”",
+				"regular": "在这些店铺之一品质足够高时使用后成为常客：面包店（品质20以上）",
+				"reward": "资金1,000",
+				"hint": "最喜欢面包店。",
+				"likes": "娱乐, 美容, 用餐",
+				"cash": 5000,
+				"count": 1,
+				"level": 0,
+				"comments": "1 – 14",
+				"prerequisite": "开发项目“平地”完成后可使用"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customer.txt 第 23 行（编号 22）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "customer-23",
+			"names": {
+				"zh-Hans": "花粉田",
+				"zh-Hant": "花粉田",
+				"ja": "花粉田ハクション",
+				"en": "Sneezy Hays"
+			},
+			"category": "顾客",
+			"stats": {
+				"job": "摄影师",
+				"area": "住宅区",
+				"appear": "完成开发项目“公寓”",
+				"regular": "在这些店铺之一品质足够高时使用后成为常客：花店（品质20以上）",
+				"reward": "新店铺：鞋店",
+				"hint": "最喜欢花店。",
+				"likes": "用餐, 电化, 娱乐",
+				"cash": 5000,
+				"count": 1,
+				"level": 0,
+				"comments": "1 – 14",
+				"prerequisite": "开发项目“住宅”完成后可使用"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customer.txt 第 24 行（编号 23）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "customer-24",
+			"names": {
+				"zh-Hans": "松子零",
+				"zh-Hant": "松子零",
+				"ja": "松本零子",
+				"en": "Tam Bruise"
+			},
+			"category": "顾客",
+			"stats": {
+				"job": "演员",
+				"area": "住宅区",
+				"appear": "完成开发项目“公寓”",
+				"regular": "在这些店铺之一品质足够高时使用后成为常客：服装店（品质20以上）、专卖店（品质20以上）、美发店（品质20以上）、化妆品店（品质20以上）、美甲店（品质20以上）、贴身衣物店（品质20以上）",
+				"reward": "资金1,000",
+				"hint": "喜欢时尚的店铺。",
+				"likes": "用餐, 电化, 娱乐",
+				"cash": 5000,
+				"count": 1,
+				"level": 0,
+				"comments": "1 – 14",
+				"prerequisite": "开发项目“住宅”完成后可使用"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customer.txt 第 25 行（编号 24）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "customer-25",
+			"names": {
+				"zh-Hans": "蒋戴夫",
+				"zh-Hant": "蔣戴夫",
+				"ja": "加藤デイブ",
+				"en": "Dave Kato"
+			},
+			"category": "顾客",
+			"stats": {
+				"job": "程序员",
+				"area": "商务中心",
+				"appear": "完成开发项目“办公楼”",
+				"regular": "在这些店铺之一品质足够高时使用后成为常客：玩具店（品质45以上）",
+				"reward": "新顾客：昴睡睡",
+				"hint": "最喜欢玩具店。",
+				"likes": "日用, 电化, 用餐",
+				"cash": 5000,
+				"count": 1,
+				"level": 0,
+				"comments": "1 – 14",
+				"prerequisite": "开发项目“杂居公寓（第34号）”完成后可使用"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customer.txt 第 26 行（编号 25）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "customer-26",
+			"names": {
+				"zh-Hans": "穆小美",
+				"zh-Hant": "穆小美",
+				"ja": "木下ミミユキ",
+				"en": "Jay Hooks"
+			},
+			"category": "顾客",
+			"stats": {
+				"job": "钓鱼爱好者",
+				"area": "公园",
+				"appear": "完成开发项目“平地（第52号）”",
+				"regular": "在这些店铺之一品质足够高时使用后成为常客：唱片店（品质40以上）",
+				"reward": "新顾客：施瓦格",
+				"hint": "最喜欢唱片店。",
+				"likes": "娱乐, 美容, 用餐",
+				"cash": 5000,
+				"count": 1,
+				"level": 0,
+				"comments": "1 – 14",
+				"prerequisite": "开发项目“平地（第51号）”完成后可使用"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customer.txt 第 27 行（编号 26）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "customer-27",
+			"names": {
+				"zh-Hans": "洪豆帆",
+				"zh-Hant": "洪豆帆",
+				"ja": "お赤飯丸",
+				"en": "Soupy Dorn"
+			},
+			"category": "顾客",
+			"stats": {
+				"job": "相扑火锅店店长",
+				"area": "住宅区",
+				"appear": "完成开发项目“公寓（第17号）”",
+				"regular": "在这些店铺之一品质足够高时使用后成为常客：拉面店（品质25以上）",
+				"reward": "资金1,000",
+				"hint": "最喜欢拉面店。",
+				"likes": "用餐, 电化, 娱乐",
+				"cash": 5000,
+				"count": 1,
+				"level": 0,
+				"comments": "1 – 14",
+				"prerequisite": "开发项目“公寓”完成后可使用"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customer.txt 第 28 行（编号 27）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "customer-28",
+			"names": {
+				"zh-Hans": "赵二郎",
+				"zh-Hant": "趙二郎",
+				"ja": "東京じろう",
+				"en": "Dave Beck"
+			},
+			"category": "顾客",
+			"stats": {
+				"job": "足球选手",
+				"area": "住宅区",
+				"appear": "完成开发项目“公寓（第17号）”",
+				"regular": "在这些店铺之一品质足够高时使用后成为常客：电影院（品质40以上）",
+				"reward": "资金1,000",
+				"hint": "最喜欢电影院。",
+				"likes": "用餐, 电化, 娱乐",
+				"cash": 5000,
+				"count": 1,
+				"level": 0,
+				"comments": "1 – 14",
+				"prerequisite": "开发项目“公寓”完成后可使用"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customer.txt 第 29 行（编号 28）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "customer-29",
+			"names": {
+				"zh-Hans": "徐吉",
+				"zh-Hant": "徐吉",
+				"ja": "初台カンキチ",
+				"en": "Ray Coffer"
+			},
+			"category": "顾客",
+			"stats": {
+				"job": "绅士",
+				"area": "商务中心",
+				"appear": "完成开发项目“办公楼（第36号）”",
+				"regular": "在这些店铺之一品质足够高时使用后成为常客：肉店（品质30以上）",
+				"reward": "新顾客：包晴甜",
+				"hint": "最喜欢肉店。",
+				"likes": "日用, 电化, 用餐",
+				"cash": 5000,
+				"count": 1,
+				"level": 0,
+				"comments": "1 – 14",
+				"prerequisite": "开发项目“办公楼”完成后可使用"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customer.txt 第 30 行（编号 29）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "customer-30",
+			"names": {
+				"zh-Hans": "叶节香",
+				"zh-Hant": "葉節香",
+				"ja": "千葉せつこ",
+				"en": "Alice Bee"
+			},
+			"category": "顾客",
+			"stats": {
+				"job": "钟点工",
+				"area": "商务中心",
+				"appear": "完成开发项目“办公楼（第36号）”",
+				"regular": "在这些店铺之一品质足够高时使用后成为常客：点心店（品质20以上）",
+				"reward": "资金1,000",
+				"hint": "最喜欢点心店。",
+				"likes": "日用, 电化, 用餐",
+				"cash": 5000,
+				"count": 1,
+				"level": 0,
+				"comments": "1 – 14",
+				"prerequisite": "开发项目“办公楼”完成后可使用"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customer.txt 第 31 行（编号 30）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "customer-31",
+			"names": {
+				"zh-Hans": "闻白花",
+				"zh-Hant": "紋白花",
+				"ja": "紋白ハナコ",
+				"en": "Ann Yuill"
+			},
+			"category": "顾客",
+			"stats": {
+				"job": "接待员",
+				"area": "公园",
+				"appear": "完成开发项目“平地（第52号）”",
+				"regular": "在这些店铺之一品质足够高时使用后成为常客：画具店（品质40以上）",
+				"reward": "新顾客：黄鹤茶",
+				"hint": "最喜欢画具店。",
+				"likes": "娱乐, 美容, 用餐",
+				"cash": 5000,
+				"count": 1,
+				"level": 0,
+				"comments": "1 – 14",
+				"prerequisite": "开发项目“平地（第51号）”完成后可使用"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customer.txt 第 32 行（编号 31）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "customer-32",
+			"names": {
+				"zh-Hans": "吕蜜柑",
+				"zh-Hant": "呂蜜柑",
+				"ja": "春みかん",
+				"en": "Clementine"
+			},
+			"category": "顾客",
+			"stats": {
+				"job": "漫画家",
+				"area": "住宅区",
+				"appear": "完成开发项目“住宅”",
+				"regular": "在这些店铺之一品质足够高时使用后成为常客：书店（品质30以上）",
+				"reward": "资金1,000",
+				"hint": "最喜欢书店。",
+				"likes": "用餐, 电化, 娱乐",
+				"cash": 5000,
+				"count": 1,
+				"level": 0,
+				"comments": "1 – 14",
+				"prerequisite": "开发项目“公寓（第17号）”完成后可使用"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customer.txt 第 33 行（编号 32）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "customer-33",
+			"names": {
+				"zh-Hans": "雷柔包",
+				"zh-Hant": "雷柔葆",
+				"ja": "黒沢マンジュウ",
+				"en": "Shay Crock"
+			},
+			"category": "顾客",
+			"stats": {
+				"job": "公寓管理员",
+				"area": "商务中心",
+				"appear": "完成开发项目“杂居公寓（第37号）”",
+				"regular": "在这些店铺之一品质足够高时使用后成为常客：西点店（品质40以上）",
+				"reward": "新店铺：美发店",
+				"hint": "最喜欢西点店。",
+				"likes": "日用, 电化, 用餐",
+				"cash": 5000,
+				"count": 1,
+				"level": 0,
+				"comments": "1 – 14",
+				"prerequisite": "开发项目“办公楼（第36号）”完成后可使用"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customer.txt 第 34 行（编号 33）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "customer-34",
+			"names": {
+				"zh-Hans": "徐嘉晖",
+				"zh-Hant": "徐嘉暉",
+				"ja": "六本木ヒロシ",
+				"en": "Mic Jackson"
+			},
+			"category": "顾客",
+			"stats": {
+				"job": "歌手",
+				"area": "商务中心",
+				"appear": "完成开发项目“杂居公寓（第37号）”",
+				"regular": "在这些店铺之一品质足够高时使用后成为常客：鞋店（品质50以上）",
+				"reward": "新顾客：雪山穗子",
+				"hint": "最喜欢鞋店。",
+				"likes": "日用, 电化, 用餐",
+				"cash": 5000,
+				"count": 1,
+				"level": 0,
+				"comments": "1 – 14",
+				"prerequisite": "开发项目“办公楼（第36号）”完成后可使用"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customer.txt 第 35 行（编号 34）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "customer-35",
+			"names": {
+				"zh-Hans": "卫谭紫",
+				"zh-Hant": "衛緞紫",
+				"ja": "東尾たん子",
+				"en": "Jamie Lee"
+			},
+			"category": "顾客",
+			"stats": {
+				"job": "护士",
+				"area": "公园",
+				"appear": "完成开发项目“游乐设备”",
+				"regular": "在这些店铺之一品质足够高时使用后成为常客：服装店（品质45以上）",
+				"reward": "新店铺：画具店",
+				"hint": "最喜欢服装店。",
+				"likes": "娱乐, 美容, 用餐",
+				"cash": 5000,
+				"count": 1,
+				"level": 0,
+				"comments": "1 – 14",
+				"prerequisite": "开发项目“平地（第52号）”完成后可使用；推测还需服装店达到1级"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customer.txt 第 36 行（编号 35）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "customer-36",
+			"names": {
+				"zh-Hans": "袁辛赐",
+				"zh-Hant": "袁辛賜",
+				"ja": "石原新次郎",
+				"en": "Ronald Day"
+			},
+			"category": "顾客",
+			"stats": {
+				"job": "学生",
+				"area": "住宅区",
+				"appear": "完成开发项目“高级公寓”",
+				"regular": "在这些店铺之一品质足够高时使用后成为常客：快餐店（品质30以上）",
+				"reward": "资金1,000",
+				"hint": "最喜欢快餐店。",
+				"likes": "用餐, 电化, 娱乐",
+				"cash": 5000,
+				"count": 1,
+				"level": 0,
+				"comments": "1 – 14",
+				"prerequisite": "开发项目“拱廊连接”完成后可使用"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customer.txt 第 37 行（编号 36）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "customer-37",
+			"names": {
+				"zh-Hans": "单虎",
+				"zh-Hant": "單虎",
+				"ja": "丸山タイガー",
+				"en": "Tiger Hoods"
+			},
+			"category": "顾客",
+			"stats": {
+				"job": "学生",
+				"area": "住宅区",
+				"appear": "完成开发项目“高级公寓”",
+				"regular": "在这些店铺之一品质足够高时使用后成为常客：游戏商店（品质20以上）",
+				"reward": "新店铺：文具店",
+				"hint": "最喜欢游戏店。",
+				"likes": "用餐, 电化, 娱乐",
+				"cash": 5000,
+				"count": 1,
+				"level": 0,
+				"comments": "1 – 14",
+				"prerequisite": "开发项目“拱廊连接”完成后可使用"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customer.txt 第 38 行（编号 37）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "customer-38",
+			"names": {
+				"zh-Hans": "吕王",
+				"zh-Hant": "呂王",
+				"ja": "緑川シーサー",
+				"en": "Caesar Murn"
+			},
+			"category": "顾客",
+			"stats": {
+				"job": "年轻艺人",
+				"area": "商务中心",
+				"appear": "完成开发项目“大厦”",
+				"regular": "在这些店铺之一品质足够高时使用后成为常客：食品专柜（品质30以上）",
+				"reward": "新店铺：彩票店",
+				"hint": "最喜欢食品区。",
+				"likes": "日用, 电化, 用餐",
+				"cash": 5000,
+				"count": 1,
+				"level": 0,
+				"comments": "1 – 14",
+				"prerequisite": "开发项目“拱廊连接（第38号）”完成后可使用"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customer.txt 第 39 行（编号 38）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "customer-39",
+			"names": {
+				"zh-Hans": "郑千秋",
+				"zh-Hant": "鄭千秋",
+				"ja": "武蔵境ちあき",
+				"en": "Betsy Fay"
+			},
+			"category": "顾客",
+			"stats": {
+				"job": "啦啦队成员",
+				"area": "公园",
+				"appear": "完成开发项目“牧场”",
+				"regular": "在这些店铺之一品质足够高时使用后成为常客：家庭餐厅（品质30以上）",
+				"reward": "新店铺：占卜屋",
+				"hint": "最喜欢家庭餐厅。",
+				"likes": "娱乐, 美容, 用餐",
+				"cash": 5000,
+				"count": 1,
+				"level": 0,
+				"comments": "1 – 14",
+				"prerequisite": "开发项目“游乐设备”完成后可使用"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customer.txt 第 40 行（编号 39）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "customer-40",
+			"names": {
+				"zh-Hans": "程晋南",
+				"zh-Hant": "程晉南",
+				"ja": "南有プス雄",
+				"en": "Jim Franks"
+			},
+			"category": "顾客",
+			"stats": {
+				"job": "登山家",
+				"area": "公园",
+				"appear": "完成开发项目“牧场”",
+				"regular": "在这些店铺之一品质足够高时使用后成为常客：百元店（品质30以上）",
+				"reward": "新店铺：药店",
+				"hint": "最喜欢百元店。",
+				"likes": "娱乐, 美容, 用餐",
+				"cash": 5000,
+				"count": 1,
+				"level": 0,
+				"comments": "1 – 14",
+				"prerequisite": "开发项目“游乐设备”完成后可使用"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customer.txt 第 41 行（编号 40）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "customer-41",
+			"names": {
+				"zh-Hans": "富翔",
+				"zh-Hant": "富翔",
+				"ja": "ふと島大翔",
+				"en": "Mick Roony"
+			},
+			"category": "顾客",
+			"stats": {
+				"job": "童星",
+				"area": "住宅区",
+				"appear": "完成开发项目“高级住宅”",
+				"regular": "在这些店铺之一品质足够高时使用后成为常客：文具店（品质35以上）",
+				"reward": "新顾客：劳户游",
+				"hint": "最喜欢文具店。",
+				"likes": "用餐, 电化, 娱乐",
+				"cash": 5000,
+				"count": 1,
+				"level": 0,
+				"comments": "1 – 14",
+				"prerequisite": "开发项目“高级公寓”完成后可使用；推测还需医院达到1级"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customer.txt 第 42 行（编号 41）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "customer-42",
+			"names": {
+				"zh-Hans": "徐田光",
+				"zh-Hant": "徐田光",
+				"ja": "ヒゲ田ピカリン",
+				"en": "Andy Mays"
+			},
+			"category": "顾客",
+			"stats": {
+				"job": "医生",
+				"area": "住宅区",
+				"appear": "完成开发项目“高级住宅”",
+				"regular": "在这些店铺之一品质足够高时使用后成为常客：医院（品质35以上）",
+				"reward": "新店铺：音响店",
+				"hint": "最喜欢医院。",
+				"likes": "用餐, 电化, 娱乐",
+				"cash": 5000,
+				"count": 1,
+				"level": 0,
+				"comments": "1 – 14",
+				"prerequisite": "开发项目“高级公寓”完成后可使用；推测还需医院达到1级"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customer.txt 第 43 行（编号 42）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "customer-43",
+			"names": {
+				"zh-Hans": "毛德曼",
+				"zh-Hant": "毛德曼",
+				"ja": "猫耳キッドマン",
+				"en": "Cat Kidman"
+			},
+			"category": "顾客",
+			"stats": {
+				"job": "模特",
+				"area": "商务中心",
+				"appear": "完成开发项目“商务楼”",
+				"regular": "在这些店铺之一品质足够高时使用后成为常客：服装店（品质45以上）",
+				"reward": "新店铺：卡拉OK",
+				"hint": "最喜欢服装店。",
+				"likes": "日用, 电化, 用餐",
+				"cash": 5000,
+				"count": 1,
+				"level": 0,
+				"comments": "1 – 14",
+				"prerequisite": "开发项目“大厦”完成后可使用"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customer.txt 第 44 行（编号 43）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "customer-44",
+			"names": {
+				"zh-Hans": "鲍弥华",
+				"zh-Hant": "鮑彌華",
+				"ja": "ポップ田コーン",
+				"en": "Poppy Smith"
+			},
+			"category": "顾客",
+			"stats": {
+				"job": "厨师",
+				"area": "商务中心",
+				"appear": "完成开发项目“商务楼”",
+				"regular": "在这些店铺之一品质足够高时使用后成为常客：电脑商店（品质45以上）",
+				"reward": "新店铺：手机商店",
+				"hint": "最喜欢电脑商店。",
+				"likes": "日用, 电化, 用餐",
+				"cash": 5000,
+				"count": 1,
+				"level": 0,
+				"comments": "1 – 14",
+				"prerequisite": "开发项目“大厦”完成后可使用"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customer.txt 第 45 行（编号 44）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "customer-45",
+			"names": {
+				"zh-Hans": "陶渊",
+				"zh-Hant": "陶淵",
+				"ja": "浦島たろり",
+				"en": "Festus Kay"
+			},
+			"category": "顾客",
+			"stats": {
+				"job": "退休人员",
+				"area": "公园",
+				"appear": "完成开发项目“游乐设备（第55号）”",
+				"regular": "在这些店铺之一品质足够高时使用后成为常客：居酒屋（品质40以上）",
+				"reward": "新店铺：锁店",
+				"hint": "最喜欢居酒屋。",
+				"likes": "娱乐, 美容, 用餐",
+				"cash": 5000,
+				"count": 1,
+				"level": 0,
+				"comments": "1 – 14",
+				"prerequisite": "开发项目“牧场”完成后可使用"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customer.txt 第 46 行（编号 45）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "customer-46",
+			"names": {
+				"zh-Hans": "谢朱莉",
+				"zh-Hant": "謝朱莉",
+				"ja": "北島ジュエリー",
+				"en": "Jenny Sein"
+			},
+			"category": "顾客",
+			"stats": {
+				"job": "游泳选手",
+				"area": "公园",
+				"appear": "完成开发项目“游乐设备（第55号）”",
+				"regular": "在这些店铺之一品质足够高时使用后成为常客：便利店（品质40以上）",
+				"reward": "新店铺：高级便当店",
+				"hint": "最喜欢便利店。",
+				"likes": "娱乐, 美容, 用餐",
+				"cash": 5000,
+				"count": 1,
+				"level": 0,
+				"comments": "1 – 14",
+				"prerequisite": "开发项目“牧场”完成后可使用"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customer.txt 第 47 行（编号 46）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "customer-47",
+			"names": {
+				"zh-Hans": "华桃",
+				"zh-Hant": "華桃",
+				"ja": "谷山ももこ",
+				"en": "Crystal Mann"
+			},
+			"category": "顾客",
+			"stats": {
+				"job": "教师",
+				"area": "住宅区",
+				"appear": "完成开发项目“学校”",
+				"regular": "在这些店铺之一品质足够高时使用后成为常客：服装店（品质40以上）、专卖店（品质40以上）、美发店（品质40以上）、化妆品店（品质40以上）、美甲店（品质40以上）、贴身衣物店（品质40以上）",
+				"reward": "新店铺：相机店",
+				"hint": "喜欢时尚的店铺。",
+				"likes": "用餐, 电化, 娱乐",
+				"cash": 5000,
+				"count": 1,
+				"level": 0,
+				"comments": "1 – 14",
+				"prerequisite": "开发项目“景气对策”完成后可使用"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customer.txt 第 48 行（编号 47）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "customer-48",
+			"names": {
+				"zh-Hans": "杜秘山",
+				"zh-Hant": "杜秘山",
+				"ja": "秘山ひしょ絵",
+				"en": "Sarah Hong"
+			},
+			"category": "顾客",
+			"stats": {
+				"job": "宇航员",
+				"area": "商务中心",
+				"appear": "完成开发项目“商务楼（第42号）”",
+				"regular": "在这些店铺之一品质足够高时使用后成为常客：家电城（品质60以上）",
+				"reward": "新店铺：室外广场",
+				"hint": "最喜欢家电城。",
+				"likes": "日用, 电化, 用餐",
+				"cash": 5000,
+				"count": 1,
+				"level": 0,
+				"comments": "1 – 14",
+				"prerequisite": "开发项目“景气对策（第41号）”完成后可使用"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customer.txt 第 49 行（编号 48）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "customer-49",
+			"names": {
+				"zh-Hans": "邱小美",
+				"zh-Hant": "邱小美",
+				"ja": "バルサみこ",
+				"en": "Sister Mary"
+			},
+			"category": "顾客",
+			"stats": {
+				"job": "巫女",
+				"area": "公园",
+				"appear": "完成开发项目“水滨”",
+				"regular": "在这些店铺之一品质足够高时使用后成为常客：餐馆（品质40以上）",
+				"reward": "新店铺：化妆品店",
+				"hint": "最喜欢餐厅。",
+				"likes": "娱乐, 美容, 用餐",
+				"cash": 5000,
+				"count": 1,
+				"level": 0,
+				"comments": "1 – 14",
+				"prerequisite": "开发项目“游乐设备（第55号）”完成后可使用"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customer.txt 第 50 行（编号 49）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "customer-50",
+			"names": {
+				"zh-Hans": "柯乐",
+				"zh-Hant": "柯樂",
+				"ja": "コーラ・シンノスケ",
+				"en": "Toby Pots"
+			},
+			"category": "顾客",
+			"stats": {
+				"job": "杂技演员",
+				"area": "公园",
+				"appear": "完成开发项目“水滨”",
+				"regular": "在这些店铺之一品质足够高时使用后成为常客：寿司店（品质60以上）",
+				"reward": "新店铺：美甲店",
+				"hint": "最喜欢寿司店。 想吃金枪鱼。",
+				"likes": "娱乐, 美容, 用餐",
+				"cash": 5000,
+				"count": 1,
+				"level": 0,
+				"comments": "1 – 14",
+				"prerequisite": "开发项目“游乐设备（第55号）”完成后可使用"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customer.txt 第 51 行（编号 50）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "customer-51",
+			"names": {
+				"zh-Hans": "庞大郎",
+				"zh-Hant": "龐大郎",
+				"ja": "金剛パンタロウ",
+				"en": "Dick Bando"
+			},
+			"category": "顾客",
+			"stats": {
+				"job": "顾问室",
+				"area": "住宅区",
+				"appear": "完成开发项目“高级公寓（第24号）”",
+				"regular": "在这些店铺之一品质足够高时使用后成为常客：美发店（品质30以上）",
+				"reward": "新顾客：赛艾丽",
+				"hint": "最喜欢美发店。",
+				"likes": "用餐, 电化, 娱乐",
+				"cash": 5000,
+				"count": 1,
+				"level": 0,
+				"comments": "1 – 14",
+				"prerequisite": "开发项目“学校”完成后可使用"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customer.txt 第 52 行（编号 51）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "customer-52",
+			"names": {
+				"zh-Hans": "习未増",
+				"zh-Hant": "謝未増",
+				"ja": "細田みそ",
+				"en": "Miso Hosoda"
+			},
+			"category": "顾客",
+			"stats": {
+				"job": "评论家",
+				"area": "商务中心",
+				"appear": "完成开发项目“大厦（第43号）”",
+				"regular": "在这些店铺之一品质足够高时使用后成为常客：出租录像店（品质50以上）",
+				"reward": "新店铺：眼镜店",
+				"hint": "最喜欢租借录像。",
+				"likes": "日用, 电化, 用餐",
+				"cash": 5000,
+				"count": 1,
+				"level": 0,
+				"comments": "1 – 14",
+				"prerequisite": "开发项目“商务楼（第42号）”完成后可使用"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customer.txt 第 53 行（编号 52）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "customer-53",
+			"names": {
+				"zh-Hans": "陈景查",
+				"zh-Hant": "陳景查",
+				"ja": "ポリス上村",
+				"en": "Clem Danes"
+			},
+			"category": "顾客",
+			"stats": {
+				"job": "警官",
+				"area": "公园",
+				"appear": "完成开发项目“马戏团”",
+				"regular": "在这些店铺之一品质足够高时使用后成为常客：彩票店（品质30以上）",
+				"reward": "新顾客：韩波",
+				"hint": "最喜欢彩票店。",
+				"likes": "娱乐, 美容, 用餐",
+				"cash": 5000,
+				"count": 1,
+				"level": 0,
+				"comments": "1 – 14",
+				"prerequisite": "开发项目“拱廊连接（第57号）”完成后可使用"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customer.txt 第 54 行（编号 53）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "customer-54",
+			"names": {
+				"zh-Hans": "任治强",
+				"zh-Hant": "任治強",
+				"ja": "中野板助",
+				"en": "Butch Pitt"
+			},
+			"category": "顾客",
+			"stats": {
+				"job": "特技演员",
+				"area": "住宅区",
+				"appear": "完成开发项目“高层公寓”",
+				"regular": "在这些店铺之一品质足够高时使用后成为常客：珠宝店（品质60以上）",
+				"reward": "新店铺：钟表店",
+				"hint": "最喜欢珠宝店。",
+				"likes": "用餐, 电化, 娱乐",
+				"cash": 5000,
+				"count": 1,
+				"level": 0,
+				"comments": "1 – 14",
+				"prerequisite": "开发项目“高级拱廊”完成后可使用"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customer.txt 第 55 行（编号 54）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "customer-55",
+			"names": {
+				"zh-Hans": "刑茂美",
+				"zh-Hant": "刑茂美",
+				"ja": "モチ星ビーナス",
+				"en": "Venus Winn"
+			},
+			"category": "顾客",
+			"stats": {
+				"job": "测试员",
+				"area": "商务中心",
+				"appear": "完成开发项目“高层大厦”",
+				"regular": "在这些店铺之一品质足够高时使用后成为常客：占卜屋（品质30以上）",
+				"reward": "新顾客：阿南1号",
+				"hint": "最喜欢占卜屋。",
+				"likes": "日用, 电化, 用餐",
+				"cash": 5000,
+				"count": 1,
+				"level": 0,
+				"comments": "1 – 14",
+				"prerequisite": "开发项目“大厦（第43号）”完成后可使用；推测还需占卜屋达到1级"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customer.txt 第 56 行（编号 55）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "customer-56",
+			"names": {
+				"zh-Hans": "李青岛",
+				"zh-Hant": "李青島",
+				"ja": "青島レイ子",
+				"en": "Mary Moon"
+			},
+			"category": "顾客",
+			"stats": {
+				"job": "演歌歌手",
+				"area": "公园",
+				"appear": "完成开发项目“马戏团”",
+				"regular": "在这些店铺之一品质足够高时使用后成为常客：寿司店（品质60以上）",
+				"reward": "新店铺：日式料理店",
+				"hint": "最喜欢寿司店。",
+				"likes": "娱乐, 美容, 用餐",
+				"cash": 5000,
+				"count": 1,
+				"level": 0,
+				"comments": "1 – 14",
+				"prerequisite": "开发项目“拱廊连接（第57号）”完成后可使用"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customer.txt 第 57 行（编号 56）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "customer-57",
+			"names": {
+				"zh-Hans": "阿布法拉国王",
+				"zh-Hant": "阿布法拉國王",
+				"ja": "アブファラ国王",
+				"en": "King Ackbar"
+			},
+			"category": "顾客",
+			"stats": {
+				"job": "暴发户",
+				"area": "公园",
+				"appear": "完成开发项目“游乐园”",
+				"regular": "在这些店铺之一品质足够高时使用后成为常客：游戏商店（品质50以上）",
+				"reward": "资金15,000",
+				"hint": "专程来日本买游戏来了。 最喜欢游戏店。",
+				"likes": "娱乐, 美容, 用餐",
+				"cash": 5000,
+				"count": 1,
+				"level": 0,
+				"comments": "1 – 14",
+				"prerequisite": "开发项目“马戏团”完成后可使用；推测还需游戏商店达到1级"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customer.txt 第 58 行（编号 57）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "customer-58",
+			"names": {
+				"zh-Hans": "朱豚田",
+				"zh-Hant": "朱豚田",
+				"ja": "豚田ブー悟朗",
+				"en": "Porky Feeny"
+			},
+			"category": "顾客",
+			"stats": {
+				"job": "种植蘑菇",
+				"area": "住宅区",
+				"appear": "完成开发项目“豪宅”",
+				"regular": "在这些店铺之一品质足够高时使用后成为常客：保龄球馆（品质60以上）",
+				"reward": "新店铺：地域物产展",
+				"hint": "最喜欢保龄球馆。",
+				"likes": "娱乐, 美容, 用餐",
+				"cash": 5000,
+				"count": 1,
+				"level": 0,
+				"comments": "1 – 14",
+				"prerequisite": "开发项目“高层公寓”完成后可使用"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customer.txt 第 59 行（编号 58）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "customer-59",
+			"names": {
+				"zh-Hans": "柳喜",
+				"zh-Hant": "柳喜",
+				"ja": "なぎらけん子",
+				"en": "Mary Cats"
+			},
+			"category": "顾客",
+			"stats": {
+				"job": "艺人",
+				"area": "商务中心",
+				"appear": "完成开发项目“酒店”",
+				"regular": "在这些店铺之一品质足够高时使用后成为常客：澡堂（品质40以上）",
+				"reward": "新店铺：吊灯商店",
+				"hint": "最喜欢澡堂。",
+				"likes": "用餐, 电化, 娱乐",
+				"cash": 5000,
+				"count": 1,
+				"level": 0,
+				"comments": "1 – 14",
+				"prerequisite": "开发项目“景气对策（第45号）”完成后可使用"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customer.txt 第 60 行（编号 59）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "customer-60",
+			"names": {
+				"zh-Hans": "于华坂",
+				"zh-Hant": "于華阪",
+				"ja": "福与華坂子",
+				"en": "May Bee"
+			},
+			"category": "顾客",
+			"stats": {
+				"job": "衣物销售员",
+				"area": "商务中心",
+				"appear": "完成开发项目“酒店”",
+				"regular": "在这些店铺之一品质足够高时使用后成为常客：高级便当店（品质60以上）",
+				"reward": "新顾客：极猩猩",
+				"hint": "最喜欢高级便当店 想去试吃。",
+				"likes": "日用, 电化, 用餐",
+				"cash": 5000,
+				"count": 1,
+				"level": 0,
+				"comments": "1 – 14",
+				"prerequisite": "开发项目“景气对策（第45号）”完成后可使用"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customer.txt 第 61 行（编号 60）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "customer-61",
+			"names": {
+				"zh-Hans": "莫峰",
+				"zh-Hant": "莫峰",
+				"ja": "岐阜モッカ",
+				"en": "Mocha Latte"
+			},
+			"category": "顾客",
+			"stats": {
+				"job": "工匠",
+				"area": "公园",
+				"appear": "完成开发项目“游乐园”",
+				"regular": "在这些店铺之一品质足够高时使用后成为常客：餐馆（品质40以上）",
+				"reward": "新店铺：自动取款机",
+				"hint": "最喜欢餐厅。",
+				"likes": "日用, 电化, 用餐",
+				"cash": 5000,
+				"count": 1,
+				"level": 0,
+				"comments": "1 – 14",
+				"prerequisite": "开发项目“马戏团”完成后可使用；推测还需游戏商店达到1级"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customer.txt 第 62 行（编号 61）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "customer-62",
+			"names": {
+				"zh-Hans": "劳木纪",
+				"zh-Hant": "勞木紀",
+				"ja": "ニーワ・トリーナ",
+				"en": "Hen Penny"
+			},
+			"category": "顾客",
+			"stats": {
+				"job": "厂长",
+				"area": "住宅区",
+				"appear": "完成开发项目“大学”",
+				"regular": "在这些店铺之一品质足够高时使用后成为常客：俱乐部（品质160以上）",
+				"reward": "特卖槽20",
+				"hint": "最喜欢俱乐部。 一兴奋就会下蛋。",
+				"likes": "娱乐, 美容, 用餐",
+				"cash": 5000,
+				"count": 1,
+				"level": 0,
+				"comments": "1 – 14",
+				"prerequisite": "开发项目“景气对策（第28号）”完成后可使用；推测还需宠物店达到1级"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customer.txt 第 63 行（编号 62）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "customer-63",
+			"names": {
+				"zh-Hans": "猫仔",
+				"zh-Hant": "貓仔",
+				"ja": "猫丸",
+				"en": "Nekomaru"
+			},
+			"category": "顾客",
+			"stats": {
+				"job": "忍者",
+				"area": "住宅区",
+				"appear": "完成开发项目“大学”",
+				"regular": "在这些店铺之一品质足够高时使用后成为常客：宠物店（品质40以上）",
+				"reward": "新店铺：果汁店",
+				"hint": "最喜欢宠物店。 想要养育忍犬。",
+				"likes": "用餐, 电化, 娱乐",
+				"cash": 5000,
+				"count": 1,
+				"level": 0,
+				"comments": "1 – 14",
+				"prerequisite": "开发项目“景气对策（第28号）”完成后可使用；推测还需宠物店达到1级"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customer.txt 第 64 行（编号 63）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "customer-64",
+			"names": {
+				"zh-Hans": "齐色",
+				"zh-Hant": "齊色",
+				"ja": "七色レスラー",
+				"en": "Hulk Grogan"
+			},
+			"category": "顾客",
+			"stats": {
+				"job": "摔跤手",
+				"area": "商务中心",
+				"appear": "完成开发项目“高级大厦”",
+				"regular": "在这些店铺之一品质足够高时使用后成为常客：出租录像店（品质50以上）",
+				"reward": "新顾客：百货协会会长",
+				"hint": "最喜欢租借录像。",
+				"likes": "日用, 电化, 用餐",
+				"cash": 5000,
+				"count": 1,
+				"level": 0,
+				"comments": "1 – 14",
+				"prerequisite": "开发项目“酒店”完成后可使用；推测还需出租录像店达到1级"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customer.txt 第 65 行（编号 64）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "customer-65",
+			"names": {
+				"zh-Hans": "湘季野",
+				"zh-Hant": "湘季野",
+				"ja": "磯野かおり",
+				"en": "Cindy Gray"
+			},
+			"category": "顾客",
+			"stats": {
+				"job": "主妇",
+				"area": "公园",
+				"appear": "完成开发项目“体育场”",
+				"regular": "在这些店铺之一品质足够高时使用后成为常客：珠宝店（品质60以上）",
+				"reward": "新店铺：地产中介",
+				"hint": "最喜欢珠宝店。",
+				"likes": "娱乐, 美容, 用餐",
+				"cash": 5000,
+				"count": 1,
+				"level": 0,
+				"comments": "1 – 14",
+				"prerequisite": "开发项目“景气对策（第60号）”完成后可使用；推测还需珠宝店达到1级"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customer.txt 第 66 行（编号 65）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "customer-66",
+			"names": {
+				"zh-Hans": "亚小伦",
+				"zh-Hant": "亞小倫",
+				"ja": "アヒル田ルン子",
+				"en": "Ducky Bills"
+			},
+			"category": "顾客",
+			"stats": {
+				"job": "按摩师",
+				"area": "住宅区",
+				"appear": "完成开发项目“高层公寓（第30号）”",
+				"regular": "在这些店铺之一品质足够高时使用后成为常客：家具店（品质50以上）",
+				"reward": "新店铺：贴身衣物店",
+				"hint": "最喜欢家具。",
+				"likes": "娱乐, 美容, 用餐",
+				"cash": 5000,
+				"count": 1,
+				"level": 0,
+				"comments": "1 – 14",
+				"prerequisite": "开发项目“大学”完成后可使用；推测还需家具店达到1级"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customer.txt 第 67 行（编号 66）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "customer-67",
+			"names": {
+				"zh-Hans": "莫思界",
+				"zh-Hant": "莫思界",
+				"ja": "カル田ガモスケ",
+				"en": "Jed Quacks"
+			},
+			"category": "顾客",
+			"stats": {
+				"job": "种米农民",
+				"area": "住宅区",
+				"appear": "完成开发项目“高层公寓（第30号）”",
+				"regular": "在这些店铺之一品质足够高时使用后成为常客：宠物店（品质40以上）",
+				"reward": "资金5,000",
+				"hint": "最喜欢宠物店。",
+				"likes": "用餐, 电化, 娱乐",
+				"cash": 5000,
+				"count": 1,
+				"level": 0,
+				"comments": "1 – 14",
+				"prerequisite": "开发项目“大学”完成后可使用；推测还需家具店达到1级"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customer.txt 第 68 行（编号 67）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "customer-68",
+			"names": {
+				"zh-Hans": "克图拉不明飞行物",
+				"zh-Hant": "克圖拉不明飛行物",
+				"ja": "ケトラーUFO",
+				"en": "Kettler UFO"
+			},
+			"category": "顾客",
+			"stats": {
+				"job": "谈判专家",
+				"area": "商务中心",
+				"appear": "完成开发项目“城堡”",
+				"regular": "在这些店铺之一品质足够高时使用后成为常客：保龄球馆（品质60以上）",
+				"reward": "新店铺：赛马游戏店",
+				"hint": "最喜欢保龄球馆。",
+				"likes": "用餐, 电化, 娱乐",
+				"cash": 5000,
+				"count": 1,
+				"level": 0,
+				"comments": "1 – 14",
+				"prerequisite": "开发项目“高级大厦”完成后可使用；推测还需保龄球馆达到1级"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customer.txt 第 69 行（编号 68）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "customer-69",
+			"names": {
+				"zh-Hans": "开罗君",
+				"zh-Hant": "Kairo君",
+				"ja": "カイロくん",
+				"en": "Kairobot"
+			},
+			"category": "顾客",
+			"stats": {
+				"job": "神秘机器人",
+				"area": "公园",
+				"appear": "完成开发项目“开罗大厦”",
+				"regular": "在这些店铺之一品质足够高时使用后成为常客：贴身衣物店（品质50以上）",
+				"reward": "新顾客：开罗姬",
+				"hint": "悄悄说一句，最喜欢 贴身衣物店。",
+				"likes": "日用, 电化, 用餐",
+				"cash": 5000,
+				"count": 1,
+				"level": 0,
+				"comments": "1 – 12 18",
+				"prerequisite": "开发项目“景气对策（第63号）”完成后可使用；推测还需贴身衣物店达到1级"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customer.txt 第 70 行（编号 69）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "customer-70",
+			"names": {
+				"zh-Hans": "袁壬",
+				"zh-Hant": "袁壬",
+				"ja": "ヒカル原人",
+				"en": "Manny Cave"
+			},
+			"category": "顾客",
+			"stats": {
+				"job": "滑冰运动员",
+				"area": "公园",
+				"appear": "完成开发项目“开罗大厦”",
+				"regular": "在这些店铺之一品质足够高时使用后成为常客：地产中介（品质50以上）",
+				"reward": "特卖槽30",
+				"hint": "最喜欢地产中介。",
+				"likes": "日用, 电化, 用餐",
+				"cash": 5000,
+				"count": 1,
+				"level": 0,
+				"comments": "1 – 14",
+				"prerequisite": "开发项目“景气对策（第63号）”完成后可使用；推测还需贴身衣物店达到1级"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customer.txt 第 71 行（编号 70）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "customer-71",
+			"names": {
+				"zh-Hans": "梅豆萌",
+				"zh-Hant": "梅豆萌",
+				"ja": "メイド萌子",
+				"en": "Jen Collins"
+			},
+			"category": "顾客",
+			"stats": {
+				"job": "作家",
+				"area": "公园",
+				"appear": "陆丸成为常客时的奖励",
+				"regular": "在这些店铺之一品质足够高时使用后成为常客：服装店（品质55以上）",
+				"reward": "特卖槽30",
+				"hint": "最喜欢服装店。",
+				"likes": "娱乐, 美容, 用餐",
+				"cash": 5000,
+				"count": 1,
+				"level": 0,
+				"comments": "1 – 14",
+				"rewardNeed": "陆丸：完成开发项目“平地（第51号）”；使用品质20以上的水产店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customer.txt 第 72 行（编号 71）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 Customer.txt 第 19 行"
+		},
+		{
+			"id": "customer-72",
+			"names": {
+				"zh-Hans": "黄鹤茶",
+				"zh-Hant": "渤鶴茶",
+				"ja": "加藤ミントティー",
+				"en": "Mark Sans"
+			},
+			"category": "顾客",
+			"stats": {
+				"job": "远足者",
+				"area": "公园",
+				"appear": "闻白花成为常客时的奖励",
+				"regular": "在这些店铺之一品质足够高时使用后成为常客：家庭餐厅（品质30以上）",
+				"reward": "资金5,000",
+				"hint": "最喜欢家庭餐厅。",
+				"likes": "娱乐, 美容, 用餐",
+				"cash": 5000,
+				"count": 1,
+				"level": 0,
+				"comments": "1 – 14",
+				"rewardNeed": "闻白花：完成开发项目“平地（第52号）”；使用品质40以上的画具店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customer.txt 第 73 行（编号 72）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 Customer.txt 第 32 行"
+		},
+		{
+			"id": "customer-73",
+			"names": {
+				"zh-Hans": "昴睡睡",
+				"zh-Hant": "昴睡睡",
+				"ja": "ネルネル子猫",
+				"en": "Karen Heller"
+			},
+			"category": "顾客",
+			"stats": {
+				"job": "魔女",
+				"area": "公园",
+				"appear": "蒋戴夫成为常客时的奖励",
+				"regular": "在这些店铺之一品质足够高时使用后成为常客：百元店（品质30以上）",
+				"reward": "新顾客：森野熊科斯",
+				"hint": "最喜欢百元店。",
+				"likes": "娱乐, 美容, 用餐",
+				"cash": 5000,
+				"count": 1,
+				"level": 0,
+				"comments": "1 – 12 15",
+				"rewardNeed": "蒋戴夫：完成开发项目“办公楼”；使用品质45以上的玩具店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customer.txt 第 74 行（编号 73）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 Customer.txt 第 26 行"
+		},
+		{
+			"id": "customer-74",
+			"names": {
+				"zh-Hans": "雪山穗子",
+				"zh-Hant": "雪山穗子",
+				"ja": "雪山ほの子",
+				"en": "Claire Lune"
+			},
+			"category": "顾客",
+			"stats": {
+				"job": "驾驶员",
+				"area": "公园",
+				"appear": "徐嘉晖成为常客时的奖励",
+				"regular": "在这些店铺之一品质足够高时使用后成为常客：专卖店（品质45以上）",
+				"reward": "资金5,000",
+				"hint": "最喜欢专卖店。",
+				"likes": "娱乐, 美容, 用餐",
+				"cash": 5000,
+				"count": 1,
+				"level": 0,
+				"comments": "1 – 14",
+				"rewardNeed": "徐嘉晖：完成开发项目“杂居公寓（第37号）”；使用品质50以上的鞋店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customer.txt 第 75 行（编号 74）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 Customer.txt 第 35 行"
+		},
+		{
+			"id": "customer-75",
+			"names": {
+				"zh-Hans": "韩波",
+				"zh-Hant": "韓波",
+				"ja": "水島ぼーと",
+				"en": "Ray Keys"
+			},
+			"category": "顾客",
+			"stats": {
+				"job": "钢琴家",
+				"area": "公园",
+				"appear": "陈景查成为常客时的奖励",
+				"regular": "在这些店铺之一品质足够高时使用后成为常客：电脑商店（品质50以上）",
+				"reward": "资金5,000",
+				"hint": "最喜欢电脑商店。",
+				"likes": "娱乐, 美容, 用餐",
+				"cash": 5000,
+				"count": 1,
+				"level": 0,
+				"comments": "1 – 14",
+				"rewardNeed": "陈景查：完成开发项目“马戏团”；使用品质30以上的彩票店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customer.txt 第 76 行（编号 75）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 Customer.txt 第 54 行"
+		},
+		{
+			"id": "customer-76",
+			"names": {
+				"zh-Hans": "森野熊科斯",
+				"zh-Hant": "森野熊科斯",
+				"ja": "森野クマックス",
+				"en": "Bearington"
+			},
+			"category": "顾客",
+			"stats": {
+				"job": "唱片公司",
+				"area": "公园",
+				"appear": "昴睡睡成为常客时的奖励",
+				"regular": "在这些店铺之一品质足够高时使用后成为常客：喷泉（品质30以上）",
+				"reward": "新店铺：演唱会会馆",
+				"hint": "最喜欢喷泉。 让人想起故乡的森林。",
+				"likes": "日用, 电化, 用餐",
+				"cash": 5000,
+				"count": 1,
+				"level": 0,
+				"comments": "1 – 14",
+				"rewardNeed": "昴睡睡：蒋戴夫成为常客时的奖励；使用品质30以上的百元店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customer.txt 第 77 行（编号 76）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 Customer.txt 第 74 行"
+		},
+		{
+			"id": "customer-77",
+			"names": {
+				"zh-Hans": "吴克东",
+				"zh-Hant": "吳克東",
+				"ja": "ジューク東条",
+				"en": "Duke Higgs"
+			},
+			"category": "顾客",
+			"stats": {
+				"job": "狙击手",
+				"area": "住宅区",
+				"appear": "孟小楚成为常客时的奖励",
+				"regular": "在这些店铺之一品质足够高时使用后成为常客：居酒屋（品质40以上）",
+				"reward": "资金5,000",
+				"hint": "最喜欢居酒屋。",
+				"likes": "用餐, 电化, 娱乐",
+				"cash": 5000,
+				"count": 1,
+				"level": 0,
+				"comments": "1 – 14",
+				"rewardNeed": "孟小楚：完成开发项目“平房”；使用品质15以上的玩具店或扭蛋机"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customer.txt 第 78 行（编号 77）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 Customer.txt 第 5 行"
+		},
+		{
+			"id": "customer-78",
+			"names": {
+				"zh-Hans": "良乃杰",
+				"zh-Hant": "良乃傑",
+				"ja": "ナイジェル中村",
+				"en": "Indy Smith"
+			},
+			"category": "顾客",
+			"stats": {
+				"job": "探险家",
+				"area": "住宅区",
+				"appear": "张进成为常客时的奖励",
+				"regular": "在这些店铺之一品质足够高时使用后成为常客：便利店（品质40以上）",
+				"reward": "资金5,000",
+				"hint": "最喜欢便利店。",
+				"likes": "用餐, 电化, 娱乐",
+				"cash": 5000,
+				"count": 1,
+				"level": 0,
+				"comments": "1 – 14",
+				"rewardNeed": "张进：完成开发项目“杂居公寓（第34号）”；使用品质30以上的售票处"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customer.txt 第 79 行（编号 78）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 Customer.txt 第 21 行"
+		},
+		{
+			"id": "customer-79",
+			"names": {
+				"zh-Hans": "比尔盖齐",
+				"zh-Hant": "比爾蓋7",
+				"ja": "ビルゲー7",
+				"en": "Gil Bates"
+			},
+			"category": "顾客",
+			"stats": {
+				"job": "幼儿园儿童",
+				"area": "住宅区",
+				"appear": "鲁耀文成为常客时的奖励",
+				"regular": "在这些店铺之一品质足够高时使用后成为常客：游戏厅（品质40以上）",
+				"reward": "资金5,000",
+				"hint": "喜欢游戏厅喜欢得 想把自己家弄成游戏厅。",
+				"likes": "用餐, 电化, 娱乐",
+				"cash": 5000,
+				"count": 1,
+				"level": 0,
+				"comments": "1 – 14",
+				"rewardNeed": "鲁耀文：完成开发项目“杂居公寓”；使用品质20以上的游戏厅或保龄球馆或卡拉OK或观景台或室外广场"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customer.txt 第 80 行（编号 79）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 Customer.txt 第 17 行"
+		},
+		{
+			"id": "customer-80",
+			"names": {
+				"zh-Hans": "赛艾丽",
+				"zh-Hant": "賽艾麗",
+				"ja": "サイバーエリカワ",
+				"en": "Lucy Naiman"
+			},
+			"category": "顾客",
+			"stats": {
+				"job": "小说家",
+				"area": "住宅区",
+				"appear": "庞大郎成为常客时的奖励",
+				"regular": "在这些店铺之一品质足够高时使用后成为常客：家电城（品质60以上）",
+				"reward": "50颗爱心",
+				"hint": "最喜欢家电城。",
+				"likes": "用餐, 电化, 娱乐",
+				"cash": 5000,
+				"count": 1,
+				"level": 0,
+				"comments": "1 – 14",
+				"rewardNeed": "庞大郎：完成开发项目“高级公寓（第24号）”；使用品质30以上的美发店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customer.txt 第 81 行（编号 80）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 Customer.txt 第 52 行"
+		},
+		{
+			"id": "customer-81",
+			"names": {
+				"zh-Hans": "施瓦格",
+				"zh-Hant": "施瓦格",
+				"ja": "アーノルドシュワ子",
+				"en": "Arnie Swan"
+			},
+			"category": "顾客",
+			"stats": {
+				"job": "省长",
+				"area": "住宅区",
+				"appear": "穆小美成为常客时的奖励",
+				"regular": "在这些店铺之一品质足够高时使用后成为常客：餐馆（品质40以上）",
+				"reward": "特卖槽30",
+				"hint": "最喜欢餐厅。",
+				"likes": "日用, 电化, 用餐",
+				"cash": 5000,
+				"count": 1,
+				"level": 0,
+				"comments": "1 – 14",
+				"rewardNeed": "穆小美：完成开发项目“平地（第52号）”；使用品质40以上的唱片店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customer.txt 第 82 行（编号 81）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 Customer.txt 第 27 行"
+		},
+		{
+			"id": "customer-82",
+			"names": {
+				"zh-Hans": "李琳琳",
+				"zh-Hant": "李琳琳",
+				"ja": "リーリンリン",
+				"en": "Lenny Ling"
+			},
+			"category": "顾客",
+			"stats": {
+				"job": "语文教师",
+				"area": "商务中心",
+				"appear": "杨秀英成为常客时的奖励",
+				"regular": "在这些店铺之一品质足够高时使用后成为常客：宠物店（品质40以上）",
+				"reward": "50颗爱心",
+				"hint": "最喜欢宠物店。",
+				"likes": "日用, 电化, 用餐",
+				"cash": 5000,
+				"count": 1,
+				"level": 0,
+				"comments": "1 – 14",
+				"rewardNeed": "杨秀英：新游戏开始时即可使用；使用品质15以上的蔬菜店或食品专柜或水产店或肉店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customer.txt 第 83 行（编号 82）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 Customer.txt 第 2 行"
+		},
+		{
+			"id": "customer-83",
+			"names": {
+				"zh-Hans": "开罗姬",
+				"zh-Hant": "Kario姬",
+				"ja": "ソフ子姫",
+				"en": "Sally Prin"
+			},
+			"category": "顾客",
+			"stats": {
+				"job": "注册会计师",
+				"area": "商务中心",
+				"appear": "开罗君成为常客时的奖励",
+				"regular": "在这些店铺之一品质足够高时使用后成为常客：地域物产展（品质85以上）",
+				"reward": "新店铺：博物馆",
+				"hint": "最喜欢地域物产展。 螃蟹让人停不下来啊。喔吼吼",
+				"likes": "用餐, 电化, 娱乐",
+				"cash": 5000,
+				"count": 1,
+				"level": 0,
+				"comments": "1 – 12 17",
+				"rewardNeed": "开罗君：完成开发项目“开罗大厦”；使用品质50以上的贴身衣物店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customer.txt 第 84 行（编号 83）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 Customer.txt 第 70 行"
+		},
+		{
+			"id": "customer-84",
+			"names": {
+				"zh-Hans": "极猩猩",
+				"zh-Hant": "猩猩G",
+				"ja": "チンパンG",
+				"en": "Chimpan Z"
+			},
+			"category": "顾客",
+			"stats": {
+				"job": "政治家",
+				"area": "商务中心",
+				"appear": "于华坂成为常客时的奖励",
+				"regular": "在这些店铺之一品质足够高时使用后成为常客：蔬菜店（品质60以上）",
+				"reward": "资金50,000",
+				"hint": "最喜欢蔬菜店。 不如说是喜欢香蕉。",
+				"likes": "用餐, 电化, 娱乐",
+				"cash": 5000,
+				"count": 1,
+				"level": 0,
+				"comments": "1 – 12 16",
+				"rewardNeed": "于华坂：完成开发项目“酒店”；使用品质60以上的高级便当店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customer.txt 第 85 行（编号 84）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 Customer.txt 第 61 行"
+		},
+		{
+			"id": "customer-85",
+			"names": {
+				"zh-Hans": "包晴甜",
+				"zh-Hant": "包眨投",
+				"ja": "アフロ田ルン子",
+				"en": "Robin Froe"
+			},
+			"category": "顾客",
+			"stats": {
+				"job": "美容师",
+				"area": "商务中心",
+				"appear": "徐吉成为常客时的奖励",
+				"regular": "在这些店铺之一品质足够高时使用后成为常客：寿司店（品质60以上）",
+				"reward": "特卖槽30",
+				"hint": "最喜欢寿司店。",
+				"likes": "日用, 电化, 用餐",
+				"cash": 5000,
+				"count": 1,
+				"level": 0,
+				"comments": "1 – 14",
+				"rewardNeed": "徐吉：完成开发项目“办公楼（第36号）”；使用品质30以上的肉店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customer.txt 第 86 行（编号 85）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 Customer.txt 第 30 行"
+		},
+		{
+			"id": "customer-86",
+			"names": {
+				"zh-Hans": "劳户游",
+				"zh-Hant": "勞戶遊",
+				"ja": "ジュテーム乳山",
+				"en": "Ginny Love"
+			},
+			"category": "顾客",
+			"stats": {
+				"job": "导游",
+				"area": "商务中心",
+				"appear": "富翔成为常客时的奖励",
+				"regular": "在这些店铺之一品质足够高时使用后成为常客：家具店（品质50以上）",
+				"reward": "特卖槽30",
+				"hint": "最喜欢家具。",
+				"likes": "日用, 电化, 用餐",
+				"cash": 5000,
+				"count": 1,
+				"level": 0,
+				"comments": "1 – 14",
+				"rewardNeed": "富翔：完成开发项目“高级住宅”；使用品质35以上的文具店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customer.txt 第 87 行（编号 86）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 Customer.txt 第 42 行"
+		},
+		{
+			"id": "customer-87",
+			"names": {
+				"zh-Hans": "阿南1号",
+				"zh-Hant": "阿南1號",
+				"ja": "パンプキン1号",
+				"en": "Pumpkin 1"
+			},
+			"category": "顾客",
+			"stats": {
+				"job": "园丁",
+				"area": "商务中心",
+				"appear": "刑茂美成为常客时的奖励",
+				"regular": "在这些店铺之一品质足够高时使用后成为常客：保龄球馆（品质60以上）",
+				"reward": "特卖槽30",
+				"hint": "最喜欢保龄球馆。 最近刚退休，隐居中。",
+				"likes": "娱乐, 美容, 用餐",
+				"cash": 5000,
+				"count": 1,
+				"level": 0,
+				"comments": "1 – 14",
+				"rewardNeed": "刑茂美：完成开发项目“高层大厦”；使用品质30以上的占卜屋"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customer.txt 第 88 行（编号 87）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 Customer.txt 第 56 行"
+		},
+		{
+			"id": "customer-88",
+			"names": {
+				"zh-Hans": "百货协会会长",
+				"zh-Hant": "百貨協會會長",
+				"ja": "デパート協会長",
+				"en": "Chairman"
+			},
+			"category": "顾客",
+			"stats": {
+				"job": "百货协会",
+				"area": "商务中心",
+				"appear": "齐色成为常客时的奖励",
+				"regular": "在这些店铺之一品质足够高时使用后成为常客：澡堂（品质40以上）",
+				"reward": "特卖槽30",
+				"hint": "最喜欢澡堂。",
+				"likes": "娱乐, 美容, 用餐",
+				"cash": 5000,
+				"count": 1,
+				"level": 0,
+				"comments": "1 – 14",
+				"rewardNeed": "齐色：完成开发项目“高级大厦”；使用品质50以上的出租录像店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customer.txt 第 89 行（编号 88）",
+			"sourceVersion": "Switch 版 v4（更新 262144）；另据 Customer.txt 第 65 行"
+		},
+		{
+			"id": "customer-89",
+			"names": {
+				"zh-Hans": "顾客评论1"
+			},
+			"category": "顾客评论",
+			"stats": {
+				"comments": 1,
+				"text": "你好。 这家店真的很不错。让人一逛就是好久。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customer_comment.txt 第 1 行（编号 0）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "customer-90",
+			"names": {
+				"zh-Hans": "顾客评论2"
+			},
+			"category": "顾客评论",
+			"stats": {
+				"comments": 2,
+				"text": "在这家店购物很开心。感觉一不小心就会买多的样子。 诶嘿嘿。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customer_comment.txt 第 2 行（编号 1）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "customer-91",
+			"names": {
+				"zh-Hans": "顾客评论3"
+			},
+			"category": "顾客评论",
+			"stats": {
+				"comments": 3,
+				"text": "你好啊 今天我心情也很好。每天都过得很充实。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customer_comment.txt 第 3 行（编号 2）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "customer-92",
+			"names": {
+				"zh-Hans": "顾客评论4"
+			},
+			"category": "顾客评论",
+			"stats": {
+				"comments": 4,
+				"text": "配合商战开展的降价促销让我激动不已。好期待啊。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customer_comment.txt 第 4 行（编号 3）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "customer-93",
+			"names": {
+				"zh-Hans": "顾客评论5"
+			},
+			"category": "顾客评论",
+			"stats": {
+				"comments": 5,
+				"text": "知道吗？ 听说狂热现象竟然会持续4周。啊，是么。 失言了。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customer_comment.txt 第 5 行（编号 4）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "customer-94",
+			"names": {
+				"zh-Hans": "顾客评论6"
+			},
+			"category": "顾客评论",
+			"stats": {
+				"comments": 6,
+				"text": "品质高的话，就会不由得越买越多。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customer_comment.txt 第 6 行（编号 5）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "customer-95",
+			"names": {
+				"zh-Hans": "顾客评论7"
+			},
+			"category": "顾客评论",
+			"stats": {
+				"comments": 7,
+				"text": "好评率高的话，就会不由得经常去那家店里转转。果然那是家好店铺，能让人心满意足。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customer_comment.txt 第 7 行（编号 6）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "customer-96",
+			"names": {
+				"zh-Hans": "顾客评论8"
+			},
+			"category": "顾客评论",
+			"stats": {
+				"comments": 8,
+				"text": "这家店铺一直都干干净净的，让人感觉很舒适。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customer_comment.txt 第 8 行（编号 7）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "customer-97",
+			"names": {
+				"zh-Hans": "顾客评论9"
+			},
+			"category": "顾客评论",
+			"stats": {
+				"comments": 9,
+				"text": "总是被本来想去的店铺旁边的店铺给吸引，每次都超预算。布局真不错。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customer_comment.txt 第 9 行（编号 8）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "customer-98",
+			"names": {
+				"zh-Hans": "顾客评论10"
+			},
+			"category": "顾客评论",
+			"stats": {
+				"comments": 10,
+				"text": "楼梯和自动扶梯，相比之下肯定是想乘坐自动扶梯嘛。最好是能乘坐自动扶梯。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customer_comment.txt 第 10 行（编号 9）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "customer-99",
+			"names": {
+				"zh-Hans": "顾客评论11"
+			},
+			"category": "顾客评论",
+			"stats": {
+				"comments": 11,
+				"text": "听说通过调换位置经常能够发现一些专卖楼层。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customer_comment.txt 第 11 行（编号 10）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "customer-100",
+			"names": {
+				"zh-Hans": "顾客评论12"
+			},
+			"category": "顾客评论",
+			"stats": {
+				"comments": 12,
+				"text": "乘坐直升机去购物……太憧憬了。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customer_comment.txt 第 12 行（编号 11）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "customer-101",
+			"names": {
+				"zh-Hans": "顾客评论13"
+			},
+			"category": "顾客评论",
+			"stats": {
+				"comments": 13,
+				"text": "乘坐巴士来购物真是不错。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customer_comment.txt 第 13 行（编号 12）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "customer-102",
+			"names": {
+				"zh-Hans": "顾客评论14"
+			},
+			"category": "顾客评论",
+			"stats": {
+				"comments": 14,
+				"text": "这是个让人想乘坐列车来购物的地方。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customer_comment.txt 第 14 行（编号 13）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "customer-103",
+			"names": {
+				"zh-Hans": "顾客评论15"
+			},
+			"category": "顾客评论",
+			"stats": {
+				"comments": 15,
+				"text": "我的唱片公司依旧是一帆风顺。有不少新人歌手展露头角。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customer_comment.txt 第 15 行（编号 14）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "customer-104",
+			"names": {
+				"zh-Hans": "顾客评论16"
+			},
+			"category": "顾客评论",
+			"stats": {
+				"comments": 16,
+				"text": "我想把分辨这个店铺种植的香蕉的方法作为下一篇论文的内容。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customer_comment.txt 第 16 行（编号 15）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "customer-105",
+			"names": {
+				"zh-Hans": "顾客评论17"
+			},
+			"category": "顾客评论",
+			"stats": {
+				"comments": 17,
+				"text": "直到不久之前都在当歌手。现在在考虑接下来干什么好。这次想试着环游下世界。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customer_comment.txt 第 17 行（编号 16）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		},
+		{
+			"id": "customer-106",
+			"names": {
+				"zh-Hans": "顾客评论18"
+			},
+			"category": "顾客评论",
+			"stats": {
+				"comments": 18,
+				"text": "冬天适合配上被炉、橘子跟火锅。另外，还想吃年糕。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/customer_comment.txt 第 18 行（编号 17）",
+			"sourceVersion": "Switch 版 v4（更新 262144）"
+		}
+	]
+}

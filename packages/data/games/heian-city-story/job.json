@@ -1,0 +1,943 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "heian-city-story",
+	"type": "job",
+	"label": "居民职业与转职",
+	"columns": {
+		"salary": {
+			"label": "基本工资"
+		},
+		"cost": {
+			"label": "转职费用"
+		},
+		"work": {
+			"label": "工作地点"
+		},
+		"prerequisite": {
+			"label": "个人转职前提"
+		},
+		"ability": {
+			"label": "确保转职所需能力"
+		}
+	},
+	"items": [
+		{
+			"id": "job-0",
+			"names": {
+				"zh-Hans": "农户",
+				"zh-Hant": "農民",
+				"ja": "農家",
+				"en": "Farmer"
+			},
+			"category": "阶梯职业",
+			"description": {
+				"zh-Hans": "以在水田中种植水稻为生之人。"
+			},
+			"stats": {
+				"salary": 21,
+				"cost": 140,
+				"work": "水田、田地",
+				"ability": "无"
+			},
+			"unlock": {
+				"zh-Hans": "初始可用"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/jobs.txt 第 2 行（编号 0）",
+			"sourceVersion": "Switch 版 v0（更新 0）"
+		},
+		{
+			"id": "job-1",
+			"names": {
+				"zh-Hans": "老练农户",
+				"zh-Hant": "資深農民",
+				"ja": "ベテラン農家",
+				"en": "Veteran Farmer"
+			},
+			"category": "阶梯职业",
+			"description": {
+				"zh-Hans": "经验丰富的种稻老手。"
+			},
+			"stats": {
+				"salary": 43,
+				"cost": 390,
+				"work": "水田、田地",
+				"prerequisite": "精通农户",
+				"ability": "体力 30、灵巧 15"
+			},
+			"unlock": {
+				"zh-Hans": "精通农户的居民达3人"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/jobs.txt 第 3 行（编号 1）",
+			"sourceVersion": "Switch 版 v0（更新 0）"
+		},
+		{
+			"id": "job-2",
+			"names": {
+				"zh-Hans": "知名农户",
+				"zh-Hant": "大名農民",
+				"ja": "大名農家",
+				"en": "Daimyo Farmer"
+			},
+			"category": "阶梯职业",
+			"description": {
+				"zh-Hans": "精通种稻之事的有名农户。"
+			},
+			"stats": {
+				"salary": 74,
+				"cost": 650,
+				"work": "水田、田地",
+				"prerequisite": "精通老练农户",
+				"ability": "体力 60、智力 20、灵巧 30"
+			},
+			"unlock": {
+				"zh-Hans": "精通老练农户的居民达6人"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/jobs.txt 第 4 行（编号 2）",
+			"sourceVersion": "Switch 版 v0（更新 0）"
+		},
+		{
+			"id": "job-3",
+			"names": {
+				"zh-Hans": "达人农户",
+				"zh-Hant": "達人農民",
+				"ja": "達人農家",
+				"en": "Master Farmer"
+			},
+			"category": "阶梯职业",
+			"description": {
+				"zh-Hans": "能独自研发新品种水稻的种稻达人。"
+			},
+			"stats": {
+				"salary": 115,
+				"cost": 1150,
+				"work": "水田、田地",
+				"prerequisite": "精通知名农户",
+				"ability": "体力 90、智力 30、灵巧 45、感受性 30"
+			},
+			"unlock": {
+				"zh-Hans": "精通知名农户的居民达12人"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/jobs.txt 第 5 行（编号 3）",
+			"sourceVersion": "Switch 版 v0（更新 0）"
+		},
+		{
+			"id": "job-4",
+			"names": {
+				"zh-Hans": "佣人",
+				"zh-Hant": "傭人",
+				"ja": "使用人",
+				"en": "Civil Servant"
+			},
+			"category": "阶梯职业",
+			"description": {
+				"zh-Hans": "负责处理政务殿杂务的人员。"
+			},
+			"stats": {
+				"salary": 28,
+				"cost": 210,
+				"work": "贵族宅邸、政务殿",
+				"ability": "灵巧 15"
+			},
+			"unlock": {
+				"zh-Hans": "委托「想在政务殿工作」的奖励"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/jobs.txt 第 6 行（编号 4）",
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 quest.txt 第 33 行（编号 53）"
+		},
+		{
+			"id": "job-5",
+			"names": {
+				"zh-Hans": "青侍",
+				"zh-Hant": "青侍",
+				"ja": "青侍",
+				"en": "Squire"
+			},
+			"category": "阶梯职业",
+			"description": {
+				"zh-Hans": "负责处理事务工作的下级官员。"
+			},
+			"stats": {
+				"salary": 43,
+				"cost": 390,
+				"work": "贵族宅邸、政务殿",
+				"prerequisite": "精通佣人",
+				"ability": "智力 15、灵巧 30"
+			},
+			"unlock": {
+				"zh-Hans": "精通佣人的居民达3人"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/jobs.txt 第 7 行（编号 5）",
+			"sourceVersion": "Switch 版 v0（更新 0）"
+		},
+		{
+			"id": "job-6",
+			"names": {
+				"zh-Hans": "家令",
+				"zh-Hant": "家令",
+				"ja": "家令",
+				"en": "Butler"
+			},
+			"category": "阶梯职业",
+			"description": {
+				"zh-Hans": "掌管宅邸事务的佣人总管。"
+			},
+			"stats": {
+				"salary": 74,
+				"cost": 650,
+				"work": "贵族宅邸、政务殿",
+				"prerequisite": "精通青侍",
+				"ability": "智力 30、灵巧 60、感受性 20"
+			},
+			"unlock": {
+				"zh-Hans": "精通青侍的居民达6人"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/jobs.txt 第 8 行（编号 6）",
+			"sourceVersion": "Switch 版 v0（更新 0）"
+		},
+		{
+			"id": "job-7",
+			"names": {
+				"zh-Hans": "藏人",
+				"zh-Hant": "藏人",
+				"ja": "蔵人",
+				"en": "Archivist"
+			},
+			"category": "阶梯职业",
+			"description": {
+				"zh-Hans": "在宫中服侍殿上之人的秘书官。"
+			},
+			"stats": {
+				"salary": 132,
+				"cost": 1400,
+				"work": "贵族宅邸、政务殿",
+				"prerequisite": "精通家令",
+				"ability": "体力 20、智力 90、灵巧 45、感受性 30"
+			},
+			"unlock": {
+				"zh-Hans": "精通家令的居民达12人"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/jobs.txt 第 9 行（编号 7）",
+			"sourceVersion": "Switch 版 v0（更新 0）"
+		},
+		{
+			"id": "job-8",
+			"names": {
+				"zh-Hans": "公卿",
+				"zh-Hant": "公卿",
+				"ja": "公卿",
+				"en": "Courtier"
+			},
+			"category": "阶梯职业",
+			"description": {
+				"zh-Hans": "拥有三位及以上位阶的上级贵族。"
+			},
+			"stats": {
+				"salary": 223,
+				"cost": 3250,
+				"work": "贵族宅邸、政务殿",
+				"prerequisite": "精通藏人",
+				"ability": "体力 30、智力 120、灵巧 80、感受性 60"
+			},
+			"unlock": {
+				"zh-Hans": "精通藏人的居民达24人"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/jobs.txt 第 10 行（编号 8）",
+			"sourceVersion": "Switch 版 v0（更新 0）"
+		},
+		{
+			"id": "job-9",
+			"names": {
+				"zh-Hans": "卫士",
+				"zh-Hant": "衛士",
+				"ja": "衛士",
+				"en": "Gate Guard"
+			},
+			"category": "阶梯职业",
+			"description": {
+				"zh-Hans": "负责宅邸警备与巡逻工作的人员。"
+			},
+			"stats": {
+				"salary": 36,
+				"cost": 300,
+				"work": "贵族宅邸、政务殿",
+				"ability": "体力 30"
+			},
+			"unlock": {
+				"zh-Hans": "居民使用地价达100的贵族宅邸后出现委托「任用警卫」"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/jobs.txt 第 11 行（编号 9）",
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 quest.txt 第 38 行（编号 58）"
+		},
+		{
+			"id": "job-10",
+			"names": {
+				"zh-Hans": "舍人",
+				"zh-Hant": "舍人",
+				"ja": "舎人",
+				"en": "Retainer"
+			},
+			"category": "阶梯职业",
+			"description": {
+				"zh-Hans": "负责保护重要人物的士兵。"
+			},
+			"stats": {
+				"salary": 64,
+				"cost": 560,
+				"work": "贵族宅邸、政务殿",
+				"prerequisite": "精通卫士",
+				"ability": "体力 60、智力 30"
+			},
+			"unlock": {
+				"zh-Hans": "精通卫士的居民达4人"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/jobs.txt 第 12 行（编号 10）",
+			"sourceVersion": "Switch 版 v0（更新 0）"
+		},
+		{
+			"id": "job-11",
+			"names": {
+				"zh-Hans": "滝口武者",
+				"zh-Hant": "瀧口武士",
+				"ja": "滝口武者",
+				"en": "Warrior of the Waterfall"
+			},
+			"category": "阶梯职业",
+			"description": {
+				"zh-Hans": "负责宫中警备的近卫兵。"
+			},
+			"stats": {
+				"salary": 100,
+				"cost": 950,
+				"work": "贵族宅邸、政务殿",
+				"prerequisite": "精通舍人",
+				"ability": "体力 90、智力 45、灵巧 30"
+			},
+			"unlock": {
+				"zh-Hans": "精通舍人的居民达8人"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/jobs.txt 第 13 行（编号 11）",
+			"sourceVersion": "Switch 版 v0（更新 0）"
+		},
+		{
+			"id": "job-12",
+			"names": {
+				"zh-Hans": "检非违使",
+				"zh-Hant": "檢非違使",
+				"ja": "検非違使",
+				"en": "Chief of Police"
+			},
+			"category": "阶梯职业",
+			"description": {
+				"zh-Hans": "手握大权的犯罪搜查官。"
+			},
+			"stats": {
+				"salary": 180,
+				"cost": 2300,
+				"work": "贵族宅邸、政务殿",
+				"prerequisite": "精通滝口武者",
+				"ability": "体力 120、智力 60、灵巧 60、感受性 30"
+			},
+			"unlock": {
+				"zh-Hans": "精通滝口武者的居民达16人"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/jobs.txt 第 14 行（编号 12）",
+			"sourceVersion": "Switch 版 v0（更新 0）"
+		},
+		{
+			"id": "job-27",
+			"names": {
+				"zh-Hans": "书生",
+				"zh-Hant": "書生",
+				"ja": "書生",
+				"en": "Scholar"
+			},
+			"category": "阶梯职业",
+			"description": {
+				"zh-Hans": "勤奋好学的学生。"
+			},
+			"stats": {
+				"salary": 36,
+				"cost": 300,
+				"work": "贵族宅邸、政务殿",
+				"ability": "体力 20、智力 30"
+			},
+			"unlock": {
+				"zh-Hans": "居民使用地价达100的大学斋舍后出现委托「成为书生」"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/jobs.txt 第 15 行（编号 27）",
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 quest.txt 第 42 行（编号 62）"
+		},
+		{
+			"id": "job-28",
+			"names": {
+				"zh-Hans": "阴阳师",
+				"zh-Hant": "陰陽師",
+				"ja": "陰陽師",
+				"en": "Summoner"
+			},
+			"category": "阶梯职业",
+			"description": {
+				"zh-Hans": "钻研天文学与占卜术的专家。"
+			},
+			"stats": {
+				"salary": 86,
+				"cost": 780,
+				"work": "贵族宅邸、政务殿",
+				"prerequisite": "精通书生",
+				"ability": "体力 30、智力 60、感受性 45"
+			},
+			"unlock": {
+				"zh-Hans": "精通书生的居民达6人"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/jobs.txt 第 16 行（编号 28）",
+			"sourceVersion": "Switch 版 v0（更新 0）"
+		},
+		{
+			"id": "job-29",
+			"names": {
+				"zh-Hans": "大学博士",
+				"zh-Hant": "大學博士",
+				"ja": "大学博士",
+				"en": "Professor"
+			},
+			"category": "阶梯职业",
+			"description": {
+				"zh-Hans": "习得高深学问的学界大拿。"
+			},
+			"stats": {
+				"salary": 158,
+				"cost": 1850,
+				"work": "贵族宅邸、政务殿",
+				"prerequisite": "精通阴阳师",
+				"ability": "体力 30、智力 120、灵巧 45、感受性 60"
+			},
+			"unlock": {
+				"zh-Hans": "精通阴阳师的居民达12人"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/jobs.txt 第 17 行（编号 29）",
+			"sourceVersion": "Switch 版 v0（更新 0）"
+		},
+		{
+			"id": "job-13",
+			"names": {
+				"zh-Hans": "和歌诗人",
+				"zh-Hant": "歌人",
+				"ja": "歌人",
+				"en": "Singer"
+			},
+			"category": "其他职业",
+			"description": {
+				"zh-Hans": "擅于创作优美和歌的文人。"
+			},
+			"stats": {
+				"salary": 108,
+				"cost": 1050,
+				"work": "贵族宅邸、政务殿",
+				"ability": "智力 30、灵巧 50、感受性 80"
+			},
+			"unlock": {
+				"zh-Hans": "居民使用地价达300的和歌学堂后出现委托「无所事事」"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/jobs.txt 第 18 行（编号 13）",
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 quest.txt 第 45 行（编号 65）"
+		},
+		{
+			"id": "job-14",
+			"names": {
+				"zh-Hans": "作家",
+				"zh-Hant": "作家",
+				"ja": "作家",
+				"en": "Author"
+			},
+			"category": "其他职业",
+			"description": {
+				"zh-Hans": "擅于创作日记和故事的文人。"
+			},
+			"stats": {
+				"salary": 120,
+				"cost": 1200,
+				"work": "贵族宅邸、政务殿",
+				"ability": "体力 15、智力 80、灵巧 30、感受性 40"
+			},
+			"unlock": {
+				"zh-Hans": "居民使用地价达400的习字学堂后出现委托「成为作家」"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/jobs.txt 第 19 行（编号 14）",
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 quest.txt 第 46 行（编号 66）"
+		},
+		{
+			"id": "job-15",
+			"names": {
+				"zh-Hans": "猿乐师",
+				"zh-Hant": "猿樂師",
+				"ja": "猿楽師",
+				"en": "Performer"
+			},
+			"category": "其他职业",
+			"description": {
+				"zh-Hans": "表演从大陆传入的短剧及杂技的演员。"
+			},
+			"stats": {
+				"salary": 67,
+				"cost": 590,
+				"work": "贵族宅邸、政务殿",
+				"ability": "体力 10、灵巧 60、感受性 25"
+			},
+			"unlock": {
+				"zh-Hans": "居民使用地价达150的散乐小屋后出现委托「学习猿乐」"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/jobs.txt 第 20 行（编号 15）",
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 quest.txt 第 47 行（编号 67）"
+		},
+		{
+			"id": "job-16",
+			"names": {
+				"zh-Hans": "画师",
+				"zh-Hant": "畫師",
+				"ja": "絵師",
+				"en": "Artist"
+			},
+			"category": "其他职业",
+			"description": {
+				"zh-Hans": "装饰建筑物与家具的艺术家。"
+			},
+			"stats": {
+				"salary": 134,
+				"cost": 1400,
+				"work": "贵族宅邸、政务殿",
+				"ability": "体力 30、智力 20、灵巧 70、感受性 70"
+			},
+			"unlock": {
+				"zh-Hans": "居民使用地价达400的游船屋后出现委托「成为画家」"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/jobs.txt 第 21 行（编号 16）",
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 quest.txt 第 48 行（编号 68）"
+		},
+		{
+			"id": "job-17",
+			"names": {
+				"zh-Hans": "舞者",
+				"zh-Hant": "舞者",
+				"ja": "舞人",
+				"en": "Dancer"
+			},
+			"category": "其他职业",
+			"description": {
+				"zh-Hans": "伴随着音乐翩翩起舞之人。"
+			},
+			"stats": {
+				"salary": 74,
+				"cost": 650,
+				"work": "贵族宅邸、政务殿",
+				"ability": "体力 40、灵巧 30、感受性 40"
+			},
+			"unlock": {
+				"zh-Hans": "居民使用地价达200的神乐殿后出现委托「成为舞者」"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/jobs.txt 第 22 行（编号 17）",
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 quest.txt 第 49 行（编号 69）"
+		},
+		{
+			"id": "job-18",
+			"names": {
+				"zh-Hans": "雅乐师",
+				"zh-Hant": "雅樂家",
+				"ja": "雅楽家",
+				"en": "Musician"
+			},
+			"category": "其他职业",
+			"description": {
+				"zh-Hans": "演奏从大陆传入的乐器之人。"
+			},
+			"stats": {
+				"salary": 84,
+				"cost": 760,
+				"work": "贵族宅邸、政务殿",
+				"ability": "体力 10、智力 30、灵巧 40、感受性 50"
+			},
+			"unlock": {
+				"zh-Hans": "居民使用地价达200的管弦学堂后出现委托「成为雅乐师」"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/jobs.txt 第 23 行（编号 18）",
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 quest.txt 第 50 行（编号 70）"
+		},
+		{
+			"id": "job-19",
+			"names": {
+				"zh-Hans": "厨师",
+				"zh-Hant": "廚師",
+				"ja": "庖丁人",
+				"en": "Cook"
+			},
+			"category": "其他职业",
+			"description": {
+				"zh-Hans": "精通食材切法与做法之人。"
+			},
+			"stats": {
+				"salary": 74,
+				"cost": 650,
+				"work": "贵族宅邸、政务殿",
+				"ability": "体力 20、智力 10、灵巧 50、感受性 30"
+			},
+			"unlock": {
+				"zh-Hans": "居民使用地价达200的乌冬面馆后出现委托「成为厨师」"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/jobs.txt 第 24 行（编号 19）",
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 quest.txt 第 51 行（编号 71）"
+		},
+		{
+			"id": "job-20",
+			"names": {
+				"zh-Hans": "园丁",
+				"zh-Hant": "園藝師",
+				"ja": "庭師",
+				"en": "Gardener"
+			},
+			"category": "其他职业",
+			"description": {
+				"zh-Hans": "从事宅邸庭园修建与维护工作之人。"
+			},
+			"stats": {
+				"salary": 55,
+				"cost": 480,
+				"work": "贵族宅邸、政务殿",
+				"ability": "体力 30、智力 10、灵巧 20、感受性 40"
+			},
+			"unlock": {
+				"zh-Hans": "居民使用地价达150的花鸟园后出现委托「想在花鸟园工作」"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/jobs.txt 第 25 行（编号 20）",
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 quest.txt 第 52 行（编号 72）"
+		},
+		{
+			"id": "job-21",
+			"names": {
+				"zh-Hans": "医师",
+				"zh-Hant": "醫師",
+				"ja": "医師",
+				"en": "Doctor"
+			},
+			"category": "其他职业",
+			"description": {
+				"zh-Hans": "努力以药草医治病患之人。"
+			},
+			"stats": {
+				"salary": 105,
+				"cost": 1000,
+				"work": "贵族宅邸、政务殿",
+				"ability": "体力 20、智力 60、灵巧 45、感受性 30"
+			},
+			"unlock": {
+				"zh-Hans": "居民使用地价达300的施药院后出现委托「良药可口」"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/jobs.txt 第 26 行（编号 21）",
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 quest.txt 第 53 行（编号 73）"
+		},
+		{
+			"id": "job-22",
+			"names": {
+				"zh-Hans": "陶艺家",
+				"zh-Hant": "陶藝家",
+				"ja": "陶芸家",
+				"en": "Potter"
+			},
+			"category": "其他职业",
+			"description": {
+				"zh-Hans": "以土器及釉子制作陶瓷的手艺人。"
+			},
+			"stats": {
+				"salary": 50,
+				"cost": 450,
+				"work": "贵族宅邸、政务殿",
+				"ability": "体力 10、灵巧 30、感受性 20"
+			},
+			"unlock": {
+				"zh-Hans": "居民使用地价达150的舶来品店后出现委托「制作饭碗」"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/jobs.txt 第 27 行（编号 22）",
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 quest.txt 第 54 行（编号 74）"
+		},
+		{
+			"id": "job-23",
+			"names": {
+				"zh-Hans": "木匠",
+				"zh-Hant": "木工",
+				"ja": "大工",
+				"en": "Carpenter"
+			},
+			"category": "其他职业",
+			"description": {
+				"zh-Hans": "组合木材建造建筑物的工匠。"
+			},
+			"stats": {
+				"salary": 69,
+				"cost": 610,
+				"work": "贵族宅邸、政务殿",
+				"ability": "体力 30、智力 20、灵巧 40、感受性 10"
+			},
+			"unlock": {
+				"zh-Hans": "居民使用地价达150的大佛殿后出现委托「成为木匠」"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/jobs.txt 第 28 行（编号 23）",
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 quest.txt 第 55 行（编号 75）"
+		},
+		{
+			"id": "job-24",
+			"names": {
+				"zh-Hans": "锻造师",
+				"zh-Hant": "鑄造師",
+				"ja": "鋳物師",
+				"en": "Metalworker"
+			},
+			"category": "其他职业",
+			"description": {
+				"zh-Hans": "用金属制造农具及武器之人。"
+			},
+			"stats": {
+				"salary": 93,
+				"cost": 860,
+				"work": "贵族宅邸、政务殿",
+				"ability": "体力 20、智力 30、灵巧 60、感受性 40"
+			},
+			"unlock": {
+				"zh-Hans": "居民使用地价达200的铁匠铺后出现委托「想要高炉」"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/jobs.txt 第 29 行（编号 24）",
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 quest.txt 第 56 行（编号 76）"
+		},
+		{
+			"id": "job-25",
+			"names": {
+				"zh-Hans": "相扑力士",
+				"zh-Hant": "相撲力士",
+				"ja": "相撲人",
+				"en": "Sumo Wrestler"
+			},
+			"category": "其他职业",
+			"description": {
+				"zh-Hans": "力大无穷的相扑选手。"
+			},
+			"stats": {
+				"salary": 64,
+				"cost": 560,
+				"work": "贵族宅邸、政务殿",
+				"ability": "体力 60、灵巧 30"
+			},
+			"unlock": {
+				"zh-Hans": "居民使用地价达150的相扑小屋后出现委托「我的兜裆布」"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/jobs.txt 第 30 行（编号 25）",
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 quest.txt 第 57 行（编号 77）"
+		},
+		{
+			"id": "job-26",
+			"names": {
+				"zh-Hans": "蹴鞠名人",
+				"zh-Hant": "蹴鞠名人",
+				"ja": "蹴鞠名人",
+				"en": "Kickball Master"
+			},
+			"category": "其他职业",
+			"description": {
+				"zh-Hans": "为蹴鞠而生之人。"
+			},
+			"stats": {
+				"salary": 136,
+				"cost": 1450,
+				"work": "贵族宅邸、政务殿",
+				"ability": "体力 60、智力 30、灵巧 80、感受性 45"
+			},
+			"unlock": {
+				"zh-Hans": "居民使用地价达400的蹴鞠场后出现委托「想要蹴鞠服」"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/jobs.txt 第 31 行（编号 26）",
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 quest.txt 第 58 行（编号 78）"
+		},
+		{
+			"id": "job-30",
+			"names": {
+				"zh-Hans": "牛童",
+				"zh-Hant": "放牛人",
+				"ja": "牛飼童",
+				"en": "Cattle Farmer"
+			},
+			"category": "其他职业",
+			"description": {
+				"zh-Hans": "负责驾驶牛车及饲养牛的人。"
+			},
+			"stats": {
+				"salary": 48,
+				"cost": 430,
+				"work": "贵族宅邸、政务殿",
+				"ability": "体力 30、灵巧 30、感受性 20"
+			},
+			"unlock": {
+				"zh-Hans": "居民使用地价达150的牧场后出现委托「成为牧牛人」"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/jobs.txt 第 32 行（编号 30）",
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 quest.txt 第 59 行（编号 79）"
+		},
+		{
+			"id": "job-31",
+			"names": {
+				"zh-Hans": "飞驿使",
+				"zh-Hant": "飛驛使",
+				"ja": "飛駅使",
+				"en": "Courier"
+			},
+			"category": "其他职业",
+			"description": {
+				"zh-Hans": "快马加鞭运送机密文件的使者。"
+			},
+			"stats": {
+				"salary": 129,
+				"cost": 1350,
+				"work": "贵族宅邸、政务殿",
+				"ability": "体力 50、智力 30、灵巧 50、感受性 50"
+			},
+			"unlock": {
+				"zh-Hans": "居民使用地价达400的和纸店后出现委托「让旅行成为工作」"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/jobs.txt 第 33 行（编号 31）",
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 quest.txt 第 60 行（编号 80）"
+		},
+		{
+			"id": "job-32",
+			"names": {
+				"zh-Hans": "盗贼",
+				"zh-Hant": "盜賊",
+				"ja": "盗賊",
+				"en": "Bandit"
+			},
+			"category": "其他职业",
+			"description": {
+				"zh-Hans": "为非作歹之徒。"
+			},
+			"stats": {
+				"salary": 81,
+				"cost": 730,
+				"work": "贵族宅邸、政务殿",
+				"ability": "体力 30、灵巧 40"
+			},
+			"unlock": {
+				"zh-Hans": "居民使用地价达200的宝物殿后出现委托「向往盗贼」"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/jobs.txt 第 34 行（编号 32）",
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 quest.txt 第 61 行（编号 81）"
+		},
+		{
+			"id": "job-33",
+			"names": {
+				"zh-Hans": "僧侣",
+				"zh-Hant": "僧侶",
+				"ja": "僧侶",
+				"en": "Monk"
+			},
+			"category": "其他职业",
+			"description": {
+				"zh-Hans": "念经祈求平安的修行僧。"
+			},
+			"stats": {
+				"salary": 36,
+				"cost": 300,
+				"work": "贵族宅邸、政务殿",
+				"ability": "体力 20、智力 40、感受性 20"
+			},
+			"unlock": {
+				"zh-Hans": "居民使用地价达100的寺庙后出现委托「消除烦恼」"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/jobs.txt 第 35 行（编号 33）",
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 quest.txt 第 62 行（编号 82）"
+		},
+		{
+			"id": "job-34",
+			"names": {
+				"zh-Hans": "棋手",
+				"zh-Hant": "棋士",
+				"ja": "碁打ち",
+				"en": "Go Player"
+			},
+			"category": "其他职业",
+			"description": {
+				"zh-Hans": "在贵族之中也大受欢迎的围棋专家。"
+			},
+			"stats": {
+				"salary": 100,
+				"cost": 950,
+				"work": "贵族宅邸、政务殿",
+				"ability": "体力 30、智力 60、灵巧 30、感受性 30"
+			},
+			"unlock": {
+				"zh-Hans": "居民使用地价达300的围棋会馆后出现委托「成为棋手」"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/jobs.txt 第 36 行（编号 34）",
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 quest.txt 第 63 行（编号 83）"
+		},
+		{
+			"id": "job-35",
+			"names": {
+				"zh-Hans": "纨绔",
+				"zh-Hant": "賭徒",
+				"ja": "博徒",
+				"en": "Gamer"
+			},
+			"category": "其他职业",
+			"description": {
+				"zh-Hans": "成日游手好闲的富家子弟。"
+			},
+			"stats": {
+				"salary": 129,
+				"cost": 1350,
+				"work": "贵族宅邸、政务殿",
+				"ability": "体力 45、智力 45、灵巧 45、感受性 45"
+			},
+			"unlock": {
+				"zh-Hans": "居民使用地价达400的双陆屋后出现委托「我会加倍偿还」"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/jobs.txt 第 37 行（编号 35）",
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 quest.txt 第 64 行（编号 84）",
+			"otherNames": [
+				{
+					"name": "赌徒",
+					"note": "日文「博徒」指以赌博为生的人，简中改写为纨绔。"
+				}
+			]
+		}
+	]
+}

@@ -1,0 +1,1613 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "cafeteria-nipponica",
+	"type": "research",
+	"label": "经营计划与完成奖励",
+	"columns": {
+		"condition": {
+			"label": "获得方法"
+		},
+		"staff": {
+			"label": "店员"
+		},
+		"guest": {
+			"label": "顾客"
+		},
+		"reward": {
+			"label": "完成奖励"
+		},
+		"effect": {
+			"label": "计划内容"
+		}
+	},
+	"items": [
+		{
+			"id": "research-p0",
+			"names": {
+				"zh-Hans": "阿南商会",
+				"zh-Hant": "阿南商會"
+			},
+			"stats": {
+				"effect": "在阿南商会购物"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/leader_instruct.txt 第 1 行（编号 0）",
+			"sourceVersion": "Switch 版 v7（更新 458752）"
+		},
+		{
+			"id": "research-p1",
+			"names": {
+				"zh-Hans": "开设2号店",
+				"zh-Hant": "開2號店",
+				"ja": "2号店の出店",
+				"en": "Open Store #2"
+			},
+			"stats": {
+				"condition": "自动触发条件 资金达到500,000G或以上, 店员4人以上, 已发现3道或以上料理菜单",
+				"effect": "新开设2号店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/leader_instruct.txt 第 2 行（编号 1）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据events.txt 第 76 行（编号 75）"
+		},
+		{
+			"id": "research-p2",
+			"names": {
+				"zh-Hans": "开设3号店",
+				"zh-Hant": "建立3號店",
+				"ja": "3号店の出店",
+				"en": "Open Store #3"
+			},
+			"stats": {
+				"condition": "自动触发条件 资金达到1,500,000G或以上, 店员8人以上, 已发现8道或以上料理菜单, 店铺2家以上",
+				"effect": "新开设3号店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/leader_instruct.txt 第 3 行（编号 2）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据events.txt 第 77 行（编号 76）"
+		},
+		{
+			"id": "research-p3",
+			"names": {
+				"zh-Hans": "扩建许可证",
+				"zh-Hant": "擴建許可證",
+				"ja": "増築の権利書",
+				"en": "Expansion Permit"
+			},
+			"stats": {
+				"effect": "开始扩建工程"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/leader_instruct.txt 第 4 行（编号 3）",
+			"sourceVersion": "Switch 版 v7（更新 458752）"
+		},
+		{
+			"id": "research-p4",
+			"names": {
+				"zh-Hans": "招聘店员",
+				"zh-Hant": "招聘員工"
+			},
+			"stats": {
+				"condition": "从第1年第5月起",
+				"effect": "招聘新店员"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/leader_instruct.txt 第 5 行（编号 4）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据events.txt 第 124 行（编号 124）"
+		},
+		{
+			"id": "research-p5",
+			"names": {
+				"zh-Hans": "获得邱小美",
+				"zh-Hant": "獲得巴爾薩美子",
+				"ja": "バルサみこ獲得",
+				"en": "Hire Balsa Mick"
+			},
+			"stats": {
+				"condition": "运动少年 对你的店铺评价达到25或以上",
+				"staff": "邱小美",
+				"effect": "与特别店员交涉"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/leader_instruct.txt 第 6 行（编号 5）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据guest.txt 第 4 行（编号 3）、clerk.txt 第 35 行（编号 34）"
+		},
+		{
+			"id": "research-p6",
+			"names": {
+				"zh-Hans": "获得吕蜜柑",
+				"zh-Hant": "獲得春橘",
+				"ja": "春みかん獲得",
+				"en": "Hire Clemin Tyne"
+			},
+			"stats": {
+				"condition": "女学生 对你的店铺评价达到60或以上",
+				"staff": "吕蜜柑",
+				"effect": "与特别店员交涉"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/leader_instruct.txt 第 7 行（编号 6）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据guest.txt 第 7 行（编号 6）、clerk.txt 第 36 行（编号 35）"
+		},
+		{
+			"id": "research-p7",
+			"names": {
+				"zh-Hans": "获得关晓暮",
+				"zh-Hant": "獲得匿名木暮子",
+				"ja": "匿名きぼこ獲得",
+				"en": "Hire Ann Nonymous"
+			},
+			"stats": {
+				"condition": "歌手 对你的店铺评价达到40或以上",
+				"staff": "关晓暮",
+				"effect": "与特别店员交涉"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/leader_instruct.txt 第 8 行（编号 7）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据guest.txt 第 27 行（编号 26）、clerk.txt 第 37 行（编号 36）"
+		},
+		{
+			"id": "research-p8",
+			"names": {
+				"zh-Hans": "获得梅桃姿",
+				"zh-Hant": "獲得須桃張子",
+				"ja": "須桃ちゃん子獲得",
+				"en": "Hire Julia Kid"
+			},
+			"stats": {
+				"condition": "武士 对你的店铺评价达到25或以上",
+				"staff": "梅桃姿",
+				"effect": "与特别店员交涉"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/leader_instruct.txt 第 9 行（编号 8）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据guest.txt 第 20 行（编号 19）、clerk.txt 第 38 行（编号 37）"
+		},
+		{
+			"id": "research-p9",
+			"names": {
+				"zh-Hans": "获得柳喜",
+				"zh-Hant": "獲得奈喜良健子",
+				"ja": "なぎらけん子獲得",
+				"en": "Hire Ginela Clawson"
+			},
+			"stats": {
+				"condition": "雏人偶皇后 对你的店铺评价达到25或以上",
+				"staff": "柳喜",
+				"effect": "与特别店员交涉"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/leader_instruct.txt 第 10 行（编号 9）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据guest.txt 第 30 行（编号 29）、clerk.txt 第 39 行（编号 38）"
+		},
+		{
+			"id": "research-p10",
+			"names": {
+				"zh-Hans": "获得东方虎",
+				"zh-Hant": "獲得福林虎之助",
+				"ja": "フーリン虎之助獲得",
+				"en": "Hire Gordy Ramsly"
+			},
+			"stats": {
+				"condition": "将棋棋手 对你的店铺评价达到60或以上",
+				"staff": "东方虎",
+				"effect": "与特别店员交涉"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/leader_instruct.txt 第 11 行（编号 10）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据guest.txt 第 33 行（编号 32）、clerk.txt 第 40 行（编号 39）"
+		},
+		{
+			"id": "research-p11",
+			"names": {
+				"zh-Hans": "获得牛小步",
+				"zh-Hant": "獲得藤原步子",
+				"ja": "藤原ポク子獲得",
+				"en": "Hire Rachel Raygun"
+			},
+			"stats": {
+				"condition": "冒险家 对你的店铺评价达到60或以上",
+				"staff": "牛小步",
+				"effect": "与特别店员交涉"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/leader_instruct.txt 第 12 行（编号 11）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据guest.txt 第 28 行（编号 27）、clerk.txt 第 41 行（编号 40）"
+		},
+		{
+			"id": "research-p12",
+			"names": {
+				"zh-Hans": "获得温穗兰",
+				"zh-Hant": "雪山保野子",
+				"ja": "雪山ほの子獲得",
+				"en": "Hire Snowy Hilton"
+			},
+			"stats": {
+				"condition": "灵媒师 对你的店铺评价达到20或以上",
+				"staff": "温穗兰",
+				"effect": "与特别店员交涉"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/leader_instruct.txt 第 13 行（编号 12）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据guest.txt 第 44 行（编号 43）、clerk.txt 第 42 行（编号 41）"
+		},
+		{
+			"id": "research-p13",
+			"names": {
+				"zh-Hans": "获得鲁筱筱",
+				"zh-Hant": "獲得居部川咲子",
+				"ja": "居部川サキ子獲得",
+				"en": "Hire Natalie Duvet"
+			},
+			"stats": {
+				"condition": "歌剧演员 对你的店铺评价达到20或以上",
+				"staff": "鲁筱筱",
+				"effect": "与特别店员交涉"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/leader_instruct.txt 第 14 行（编号 13）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据guest.txt 第 46 行（编号 45）、clerk.txt 第 43 行（编号 42）"
+		},
+		{
+			"id": "research-p14",
+			"names": {
+				"zh-Hans": "获得凤莉美",
+				"zh-Hant": "獲得鳳梨美",
+				"ja": "パイナップル美獲得",
+				"en": "Hire Pine Appleton"
+			},
+			"stats": {
+				"condition": "名流 对你的店铺评价达到80或以上",
+				"staff": "凤莉美",
+				"effect": "与特别店员交涉"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/leader_instruct.txt 第 15 行（编号 14）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据guest.txt 第 29 行（编号 28）、clerk.txt 第 44 行（编号 43）"
+		},
+		{
+			"id": "research-p15",
+			"names": {
+				"zh-Hans": "获得姬光",
+				"zh-Hant": "獲得磯野光",
+				"ja": "磯野ヒカリ獲得",
+				"en": "Hire Margie Fuller"
+			},
+			"stats": {
+				"condition": "职场新人 对你的店铺评价达到80或以上",
+				"staff": "姬光",
+				"effect": "与特别店员交涉"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/leader_instruct.txt 第 16 行（编号 15）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据guest.txt 第 13 行（编号 12）、clerk.txt 第 45 行（编号 44）"
+		},
+		{
+			"id": "research-p16",
+			"names": {
+				"zh-Hans": "获得保雫",
+				"zh-Hant": "獲得滿腹雫",
+				"ja": "まんぷくシズク獲得",
+				"en": "Hire Alton Green"
+			},
+			"stats": {
+				"condition": "茶道家 对你的店铺评价达到95或以上",
+				"staff": "保雫",
+				"effect": "与特别店员交涉"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/leader_instruct.txt 第 17 行（编号 16）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据guest.txt 第 38 行（编号 37）、clerk.txt 第 46 行（编号 45）"
+		},
+		{
+			"id": "research-p17",
+			"names": {
+				"zh-Hans": "宣传活动",
+				"zh-Hant": "宣傳活動"
+			},
+			"stats": {
+				"effect": "进行店铺宣传活动"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/leader_instruct.txt 第 18 行（编号 17）",
+			"sourceVersion": "Switch 版 v7（更新 458752）"
+		},
+		{
+			"id": "research-p18",
+			"names": {
+				"zh-Hans": "探索食材",
+				"zh-Hant": "探索食材"
+			},
+			"stats": {
+				"effect": "前去探索食材"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/leader_instruct.txt 第 19 行（编号 18）",
+			"sourceVersion": "Switch 版 v7（更新 458752）"
+		},
+		{
+			"id": "research-p19",
+			"names": {
+				"zh-Hans": "购买桌位",
+				"zh-Hant": "購買桌子"
+			},
+			"stats": {
+				"effect": "购买各种桌位"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/leader_instruct.txt 第 20 行（编号 19）",
+			"sourceVersion": "Switch 版 v7（更新 458752）"
+		},
+		{
+			"id": "research-p20",
+			"names": {
+				"zh-Hans": "志愿者活动",
+				"zh-Hant": "志工活動",
+				"ja": "ボランティア",
+				"en": "Volunteer"
+			},
+			"stats": {
+				"effect": "努力参与志愿者活动"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/leader_instruct.txt 第 21 行（编号 20）",
+			"sourceVersion": "Switch 版 v7（更新 458752）"
+		},
+		{
+			"id": "research-p21",
+			"names": {
+				"zh-Hans": "招待开罗姬",
+				"zh-Hant": "招待開羅姬",
+				"ja": "ソフ子姫を招く",
+				"en": "Invite Princess Prin"
+			},
+			"stats": {
+				"condition": "英雄 对你的店铺评价达到80或以上",
+				"guest": "开罗姬",
+				"reward": "桌椅套装 纯金开罗雕像"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/leader_instruct.txt 第 22 行（编号 21）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据guest.txt 第 48 行（编号 47）、guest.txt 第 49 行（编号 48）、furniture_set.txt 第 38 行（编号 37）"
+		},
+		{
+			"id": "research-p22",
+			"names": {
+				"zh-Hans": "招待韦尼熊",
+				"zh-Hant": "招待森野熊科斯",
+				"ja": "森野クマックスを招く",
+				"en": "Invite Grizzly Bearington"
+			},
+			"stats": {
+				"condition": "国王 对你的店铺评价达到80或以上",
+				"guest": "韦尼熊",
+				"reward": "桌椅套装 宽敞空间"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/leader_instruct.txt 第 23 行（编号 22）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据guest.txt 第 36 行（编号 35）、guest.txt 第 50 行（编号 49）、furniture_set.txt 第 27 行（编号 26）"
+		},
+		{
+			"id": "research-p23",
+			"names": {
+				"zh-Hans": "招待歪罗君",
+				"zh-Hant": "招待Heiro君",
+				"ja": "ワイロくんを招く",
+				"en": "Invite Wairobot"
+			},
+			"stats": {
+				"condition": "黑手党 对你的店铺评价达到80或以上",
+				"guest": "歪罗君",
+				"reward": "新顾客 歪罗君；桌椅套装 橘子箱"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/leader_instruct.txt 第 24 行（编号 23）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据guest.txt 第 42 行（编号 41）、guest.txt 第 40 行（编号 39）、events.txt 第 249 行（编号 343）、furniture_set.txt 第 12 行（编号 11）"
+		},
+		{
+			"id": "research-p24",
+			"names": {
+				"zh-Hans": "招待职业摔跤手",
+				"zh-Hant": "招待摔跤手",
+				"ja": "プロレスラーを招く",
+				"en": "Invite Pro Wrestler"
+			},
+			"stats": {
+				"condition": "大关 对你的店铺评价达到80或以上",
+				"guest": "职业摔跤手",
+				"reward": "桌椅套装 时尚桌位"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/leader_instruct.txt 第 25 行（编号 24）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据guest.txt 第 22 行（编号 21）、guest.txt 第 52 行（编号 51）、furniture_set.txt 第 8 行（编号 7）"
+		},
+		{
+			"id": "research-p25",
+			"names": {
+				"zh-Hans": "招待受伤的国王",
+				"zh-Hant": "招待受傷的國王",
+				"ja": "怪我の国王を招く",
+				"en": "Invite Injured King"
+			},
+			"stats": {
+				"condition": "采购员 对你的店铺评价达到60或以上",
+				"guest": "受伤的国王",
+				"reward": "新顾客 石油王"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/leader_instruct.txt 第 26 行（编号 25）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据guest.txt 第 45 行（编号 44）、guest.txt 第 53 行（编号 52）、events.txt 第 250 行（编号 344）、guest.txt 第 43 行（编号 42）"
+		},
+		{
+			"id": "research-p26",
+			"names": {
+				"zh-Hans": "招待美食杂志记者",
+				"zh-Hant": "招待美食雜誌記者",
+				"ja": "グルメ雑誌記者を招く",
+				"en": "Invite Reporter"
+			},
+			"stats": {
+				"condition": "小学生美食家 对你的店铺评价达到60或以上",
+				"guest": "美食杂志记者",
+				"reward": "桌椅套装 简约包间"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/leader_instruct.txt 第 27 行（编号 26）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据guest.txt 第 2 行（编号 1）、guest.txt 第 54 行（编号 53）、events.txt 第 251 行（编号 345）、furniture_set.txt 第 25 行（编号 24）"
+		},
+		{
+			"id": "research-p27",
+			"names": {
+				"zh-Hans": "招待蒙面调查员",
+				"zh-Hant": "招待蒙面調查員",
+				"ja": "覆面調査員を招く",
+				"en": "Invite Masked Reviewer"
+			},
+			"stats": {
+				"condition": "猪骨镇排名前50",
+				"guest": "蒙面调查员",
+				"reward": "桌椅套装 高级包间"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/leader_instruct.txt 第 28 行（编号 27）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据events.txt 第 109 行（编号 109）、guest.txt 第 55 行（编号 54）、furniture_set.txt 第 26 行（编号 25）"
+		},
+		{
+			"id": "research-p28",
+			"names": {
+				"zh-Hans": "招待餐饮协会成员",
+				"zh-Hant": "招待餐飲協會成員",
+				"ja": "レストラン協会員を招く",
+				"en": "Invite Assoc. Member"
+			},
+			"stats": {
+				"condition": "湖畔镇排名前50",
+				"guest": "餐饮协会成员",
+				"reward": "桌椅套装 宽敞空间"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/leader_instruct.txt 第 29 行（编号 28）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据events.txt 第 114 行（编号 114）、guest.txt 第 56 行（编号 55）、furniture_set.txt 第 27 行（编号 26）"
+		},
+		{
+			"id": "research-p29",
+			"names": {
+				"zh-Hans": "清洁志愿者",
+				"zh-Hant": "打掃志工",
+				"ja": "清掃ボランティア",
+				"en": "Cleaning"
+			},
+			"stats": {
+				"condition": "将棋棋手 对你的店铺评价达到40或以上",
+				"reward": "食谱 日式意面"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/leader_instruct.txt 第 30 行（编号 29）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据guest.txt 第 33 行（编号 32）、events.txt 第 211 行（编号 305）、recipe.txt 第 32 行（编号 31）"
+		},
+		{
+			"id": "research-p30",
+			"names": {
+				"zh-Hans": "大扫除",
+				"zh-Hant": "大掃除",
+				"ja": "大掃除をする",
+				"en": "Store Cleaning"
+			},
+			"stats": {
+				"condition": "自由职业者 对你的店铺评价达到25或以上",
+				"reward": "食谱 杂烩粥；食谱 咖哩饭；新顾客 职场新人"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/leader_instruct.txt 第 31 行（编号 30）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据guest.txt 第 10 行（编号 9）、events.txt 第 87 行（编号 87）、recipe.txt 第 16 行（编号 15）、recipe.txt 第 18 行（编号 17）、guest.txt 第 13 行（编号 12）"
+		},
+		{
+			"id": "research-p31",
+			"names": {
+				"zh-Hans": "饮料试喝会",
+				"zh-Hant": "啤酒試喝會",
+				"ja": "ビール試飲会",
+				"en": "Chocolate Tasting"
+			},
+			"stats": {
+				"condition": "艺人 对你的店铺评价达到60或以上",
+				"reward": "食谱 炒面"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/leader_instruct.txt 第 32 行（编号 31）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据guest.txt 第 16 行（编号 15）、events.txt 第 206 行（编号 300）、recipe.txt 第 30 行（编号 29）"
+		},
+		{
+			"id": "research-p32",
+			"names": {
+				"zh-Hans": "引入学生优惠",
+				"zh-Hant": "學生優惠",
+				"ja": "学割導入",
+				"en": "Student Discount"
+			},
+			"stats": {
+				"condition": "小学生美食家 对你的店铺评价达到25或以上",
+				"reward": "新顾客 女学生"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/leader_instruct.txt 第 33 行（编号 32）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据guest.txt 第 2 行（编号 1）、events.txt 第 230 行（编号 324）、guest.txt 第 7 行（编号 6）"
+		},
+		{
+			"id": "research-p33",
+			"names": {
+				"zh-Hans": "引入积分卡",
+				"zh-Hant": "積分卡",
+				"ja": "ポイントカード導入",
+				"en": "Point Cards"
+			},
+			"stats": {
+				"condition": "手工艺家 对你的店铺评价达到35或以上",
+				"reward": "新菜单 米饭；新顾客 衣物销售员"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/leader_instruct.txt 第 34 行（编号 33）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据guest.txt 第 25 行（编号 24）、events.txt 第 91 行（编号 91）、menu.txt 第 1 行（编号 0）、guest.txt 第 26 行（编号 25）"
+		},
+		{
+			"id": "research-p34",
+			"names": {
+				"zh-Hans": "发放传单",
+				"zh-Hant": "發傳單",
+				"ja": "ビラ配り",
+				"en": "Pamphlets"
+			},
+			"stats": {
+				"condition": "职场新人 对你的店铺评价达到30或以上",
+				"reward": "食谱 拉面；新顾客 研究生"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/leader_instruct.txt 第 35 行（编号 34）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据guest.txt 第 13 行（编号 12）、events.txt 第 89 行（编号 89）、recipe.txt 第 24 行（编号 23）、guest.txt 第 11 行（编号 10）"
+		},
+		{
+			"id": "research-p35",
+			"names": {
+				"zh-Hans": "矿泉水畅饮活动",
+				"zh-Hant": "礦泉水試喝會",
+				"ja": "ミネラル水を飲む会",
+				"en": "Water Tasting"
+			},
+			"stats": {
+				"condition": "商人 对你的店铺评价达到30或以上",
+				"reward": "食谱 味噌汤"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/leader_instruct.txt 第 36 行（编号 35）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据guest.txt 第 9 行（编号 8）、events.txt 第 216 行（编号 310）、recipe.txt 第 35 行（编号 34）"
+		},
+		{
+			"id": "research-p36",
+			"names": {
+				"zh-Hans": "海藻裙带菜料理会",
+				"zh-Hant": "海帶料理會",
+				"ja": "海藻ワカメ料理会",
+				"en": "Seaweed Cooking"
+			},
+			"stats": {
+				"condition": "温泉同好会会员 对你的店铺评价达到60或以上",
+				"reward": "新菜单 火锅"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/leader_instruct.txt 第 37 行（编号 36）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据guest.txt 第 34 行（编号 33）、events.txt 第 225 行（编号 319）、menu.txt 第 41 行（编号 40）"
+		},
+		{
+			"id": "research-p37",
+			"names": {
+				"zh-Hans": "简单烹饪讲座",
+				"zh-Hant": "簡單烹飪講座",
+				"ja": "簡単クッキング講座",
+				"en": "EZ Cooking Class"
+			},
+			"stats": {
+				"condition": "手工艺家 对你的店铺评价达到60或以上",
+				"reward": "食谱 火锅"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/leader_instruct.txt 第 38 行（编号 37）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据guest.txt 第 25 行（编号 24）、events.txt 第 228 行（编号 322）、recipe.txt 第 42 行（编号 41）"
+		},
+		{
+			"id": "research-p38",
+			"names": {
+				"zh-Hans": "当地厨师集会",
+				"zh-Hant": "當地廚師集會",
+				"ja": "ご近所シェフを呼ぶ会",
+				"en": "Chef Lecture"
+			},
+			"stats": {
+				"condition": "衣物销售员 对你的店铺评价达到60或以上",
+				"reward": "食谱 肉包"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/leader_instruct.txt 第 39 行（编号 38）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据guest.txt 第 26 行（编号 25）、events.txt 第 222 行（编号 316）、recipe.txt 第 45 行（编号 44）"
+		},
+		{
+			"id": "research-p39",
+			"names": {
+				"zh-Hans": "推出优惠券",
+				"zh-Hant": "打折券",
+				"ja": "クーポン券",
+				"en": "Coupons"
+			},
+			"stats": {
+				"condition": "部长 对你的店铺评价达到40或以上",
+				"reward": "食谱 蟹肉炒饭；新顾客 秘书"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/leader_instruct.txt 第 40 行（编号 39）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据guest.txt 第 18 行（编号 17）、events.txt 第 92 行（编号 92）、recipe.txt 第 17 行（编号 16）、guest.txt 第 21 行（编号 20）"
+		},
+		{
+			"id": "research-p40",
+			"names": {
+				"zh-Hans": "外语海报",
+				"zh-Hant": "外語海報",
+				"ja": "外国語ポスター",
+				"en": "Foreign Posters"
+			},
+			"stats": {
+				"condition": "游客 对你的店铺评价达到40或以上",
+				"reward": "食谱 牛肉烩饭；新顾客 采购员"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/leader_instruct.txt 第 41 行（编号 40）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据guest.txt 第 41 行（编号 40）、events.txt 第 95 行（编号 95）、recipe.txt 第 21 行（编号 20）、guest.txt 第 45 行（编号 44）"
+		},
+		{
+			"id": "research-p41",
+			"names": {
+				"zh-Hans": "投递传单",
+				"zh-Hant": "投遞傳單",
+				"ja": "チラシ投函",
+				"en": "Distribute Menus"
+			},
+			"stats": {
+				"condition": "小学生美食家 对你的店铺评价达到60或以上",
+				"reward": "新顾客 调皮的中学生"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/leader_instruct.txt 第 42 行（编号 41）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据guest.txt 第 2 行（编号 1）、events.txt 第 233 行（编号 327）、guest.txt 第 3 行（编号 2）"
+		},
+		{
+			"id": "research-p42",
+			"names": {
+				"zh-Hans": "创作原创歌曲",
+				"zh-Hant": "創作原創歌曲",
+				"ja": "オリジナルソング制作",
+				"en": "Theme Song"
+			},
+			"stats": {
+				"condition": "冒险家 对你的店铺评价达到25或以上",
+				"reward": "新顾客 歌手"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/leader_instruct.txt 第 43 行（编号 42）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据guest.txt 第 28 行（编号 27）、events.txt 第 240 行（编号 334）、guest.txt 第 27 行（编号 26）"
+		},
+		{
+			"id": "research-p43",
+			"names": {
+				"zh-Hans": "大胃王比赛",
+				"zh-Hant": "大胃王比賽",
+				"ja": "大食い挑戦イベント",
+				"en": "Eating Contest"
+			},
+			"stats": {
+				"condition": "执行董事 对你的店铺评价达到30或以上",
+				"reward": "新顾客 大胃王职员"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/leader_instruct.txt 第 44 行（编号 43）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据guest.txt 第 19 行（编号 18）、events.txt 第 241 行（编号 335）、guest.txt 第 23 行（编号 22）"
+		},
+		{
+			"id": "research-p44",
+			"names": {
+				"zh-Hans": "平衡膳食讲座",
+				"zh-Hant": "平衡膳食講座",
+				"ja": "栄養バランス講座",
+				"en": "Nutrition Class"
+			},
+			"stats": {
+				"condition": "冒险家 对你的店铺评价达到50或以上",
+				"reward": "食谱 饺子"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/leader_instruct.txt 第 45 行（编号 44）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据guest.txt 第 28 行（编号 27）、events.txt 第 227 行（编号 321）、recipe.txt 第 48 行（编号 47）"
+		},
+		{
+			"id": "research-p45",
+			"names": {
+				"zh-Hans": "外语菜单",
+				"zh-Hant": "外語菜單",
+				"ja": "外国語メニュー",
+				"en": "Foreign Menus"
+			},
+			"stats": {
+				"condition": "女学生 对你的店铺评价达到30或以上",
+				"reward": "食谱 印度咖喱；新顾客 游客"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/leader_instruct.txt 第 46 行（编号 45）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据guest.txt 第 7 行（编号 6）、events.txt 第 94 行（编号 94）、recipe.txt 第 20 行（编号 19）、guest.txt 第 41 行（编号 40）"
+		},
+		{
+			"id": "research-p46",
+			"names": {
+				"zh-Hans": "赠送当地特产",
+				"zh-Hant": "當地特產",
+				"ja": "土産プレゼント",
+				"en": "Free Souvenirs"
+			},
+			"stats": {
+				"condition": "大胃王职员 对你的店铺评价达到40或以上",
+				"reward": "新顾客 部长"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/leader_instruct.txt 第 47 行（编号 46）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据guest.txt 第 23 行（编号 22）、events.txt 第 234 行（编号 328）、guest.txt 第 18 行（编号 17）"
+		},
+		{
+			"id": "research-p47",
+			"names": {
+				"zh-Hans": "试吃会",
+				"zh-Hant": "試吃會",
+				"ja": "試食会",
+				"en": "Food Tasting"
+			},
+			"stats": {
+				"condition": "玩偶服演员 对你的店铺评价达到60或以上",
+				"reward": "食谱 蘸汁面"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/leader_instruct.txt 第 48 行（编号 47）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据guest.txt 第 12 行（编号 11）、events.txt 第 207 行（编号 301）、recipe.txt 第 28 行（编号 27）"
+		},
+		{
+			"id": "research-p48",
+			"names": {
+				"zh-Hans": "推出招待券",
+				"zh-Hant": "優惠券",
+				"ja": "サービス券",
+				"en": "Free Vouchers"
+			},
+			"stats": {
+				"condition": "女演员 对你的店铺评价达到30或以上",
+				"reward": "食谱 咖喱牛肉饭；新顾客 社长秘书"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/leader_instruct.txt 第 49 行（编号 48）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据guest.txt 第 31 行（编号 30）、events.txt 第 93 行（编号 93）、recipe.txt 第 19 行（编号 18）、guest.txt 第 32 行（编号 31）"
+		},
+		{
+			"id": "research-p49",
+			"names": {
+				"zh-Hans": "推出生日折扣券",
+				"zh-Hant": "生日折扣券",
+				"ja": "お誕生日割引券",
+				"en": "Birthday Discount"
+			},
+			"stats": {
+				"condition": "未成年偶像 对你的店铺评价达到30或以上",
+				"reward": "食谱 日式炒乌冬；新顾客 小男孩"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/leader_instruct.txt 第 50 行（编号 49）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据guest.txt 第 8 行（编号 7）、events.txt 第 96 行（编号 96）、recipe.txt 第 22 行（编号 21）、guest.txt 第 1 行（编号 0）"
+		},
+		{
+			"id": "research-p50",
+			"names": {
+				"zh-Hans": "餐桌礼仪讲座",
+				"zh-Hant": "餐桌禮儀講座",
+				"ja": "テーブルマナー講習会",
+				"en": "Manners Class"
+			},
+			"stats": {
+				"condition": "大胃王职员 对你的店铺评价达到60或以上",
+				"reward": "食谱 玉米浓汤"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/leader_instruct.txt 第 51 行（编号 50）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据guest.txt 第 23 行（编号 22）、events.txt 第 215 行（编号 309）、recipe.txt 第 36 行（编号 35）"
+		},
+		{
+			"id": "research-p51",
+			"names": {
+				"zh-Hans": "观看体育比赛",
+				"zh-Hant": "觀看體育比賽",
+				"ja": "スポーツ観戦イベント",
+				"en": "Watch Sports"
+			},
+			"stats": {
+				"condition": "自由职业者 对你的店铺评价达到60或以上",
+				"reward": "食谱 章鱼烧"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/leader_instruct.txt 第 52 行（编号 51）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据guest.txt 第 10 行（编号 9）、events.txt 第 219 行（编号 313）、recipe.txt 第 46 行（编号 45）"
+		},
+		{
+			"id": "research-p52",
+			"names": {
+				"zh-Hans": "大盘美食同好会",
+				"zh-Hant": "大碗美食同好會",
+				"ja": "大盛グルメ愛好会",
+				"en": "Gourmet Food Club"
+			},
+			"stats": {
+				"condition": "树袋熊 对你的店铺评价达到60或以上",
+				"reward": "食谱 御好烧"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/leader_instruct.txt 第 53 行（编号 52）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据guest.txt 第 47 行（编号 46）、events.txt 第 226 行（编号 320）、recipe.txt 第 47 行（编号 46）"
+		},
+		{
+			"id": "research-p53",
+			"names": {
+				"zh-Hans": "与旅馆合作",
+				"zh-Hant": "與旅館合作",
+				"ja": "旅館と提携",
+				"en": "Inn Promotion"
+			},
+			"stats": {
+				"condition": "温泉同好会会员 对你的店铺评价达到25或以上",
+				"reward": "新顾客 投机者"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/leader_instruct.txt 第 54 行（编号 53）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据guest.txt 第 34 行（编号 33）、events.txt 第 238 行（编号 332）、guest.txt 第 35 行（编号 34）"
+		},
+		{
+			"id": "research-p54",
+			"names": {
+				"zh-Hans": "专业吃法讲座",
+				"zh-Hant": "壽司的食用方法講座",
+				"ja": "ツウの食べ方講座",
+				"en": "Expert Eating Class"
+			},
+			"stats": {
+				"condition": "灵媒师 对你的店铺评价达到60或以上",
+				"reward": "食谱 意大利杂菜汤"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/leader_instruct.txt 第 55 行（编号 54）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据guest.txt 第 44 行（编号 43）、events.txt 第 218 行（编号 312）、recipe.txt 第 39 行（编号 38）"
+		},
+		{
+			"id": "research-p55",
+			"names": {
+				"zh-Hans": "高层大楼广告牌",
+				"zh-Hant": "高層大樓看板",
+				"ja": "高層ビル看板",
+				"en": "Skyscraper Ads"
+			},
+			"stats": {
+				"condition": "茶道家 对你的店铺评价达到25或以上",
+				"reward": "新顾客 PTA会长"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/leader_instruct.txt 第 56 行（编号 55）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据guest.txt 第 38 行（编号 37）、events.txt 第 237 行（编号 331）、guest.txt 第 37 行（编号 36）"
+		},
+		{
+			"id": "research-p56",
+			"names": {
+				"zh-Hans": "制作移动广告",
+				"zh-Hant": "製作手機廣告",
+				"ja": "モバイル広告制作",
+				"en": "Mobile Phone Ads"
+			},
+			"stats": {
+				"condition": "信息技术公司职员 对你的店铺评价达到30或以上",
+				"reward": "新顾客 执行董事"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/leader_instruct.txt 第 57 行（编号 56）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据guest.txt 第 17 行（编号 16）、events.txt 第 246 行（编号 340）、guest.txt 第 19 行（编号 18）"
+		},
+		{
+			"id": "research-p57",
+			"names": {
+				"zh-Hans": "世界珍味试吃会",
+				"zh-Hant": "世界珍饈試吃會",
+				"ja": "世界珍味の試食会",
+				"en": "Exotic Food Tasting"
+			},
+			"stats": {
+				"condition": "采购员 对你的店铺评价达到50或以上",
+				"reward": "食谱 番茄肉酱意面"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/leader_instruct.txt 第 58 行（编号 57）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据guest.txt 第 45 行（编号 44）、events.txt 第 213 行（编号 307）、recipe.txt 第 34 行（编号 33）"
+		},
+		{
+			"id": "research-p58",
+			"names": {
+				"zh-Hans": "发放纸巾",
+				"zh-Hant": "發放紙巾",
+				"ja": "ティッシュ配布",
+				"en": "Hand Out Tissues"
+			},
+			"stats": {
+				"condition": "秘书 对你的店铺评价达到30或以上",
+				"reward": "食谱 特选猪排饭；新顾客 精干社长"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/leader_instruct.txt 第 59 行（编号 58）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据guest.txt 第 21 行（编号 20）、events.txt 第 90 行（编号 90）、recipe.txt 第 13 行（编号 12）、guest.txt 第 24 行（编号 23）"
+		},
+		{
+			"id": "research-p59",
+			"names": {
+				"zh-Hans": "醇香咖啡会",
+				"zh-Hant": "微醺葡萄酒會",
+				"ja": "ほろよいワイン会",
+				"en": "Cheese Tasting"
+			},
+			"stats": {
+				"condition": "部长 对你的店铺评价达到60或以上",
+				"reward": "食谱 炖菜"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/leader_instruct.txt 第 60 行（编号 59）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据guest.txt 第 18 行（编号 17）、events.txt 第 214 行（编号 308）、recipe.txt 第 37 行（编号 36）"
+		},
+		{
+			"id": "research-p60",
+			"names": {
+				"zh-Hans": "吃鱼方法讲座",
+				"zh-Hant": "吃魚方法講座",
+				"ja": "魚の食べ方講座",
+				"en": "Fish Cooking"
+			},
+			"stats": {
+				"condition": "投机者 对你的店铺评价达到60或以上",
+				"reward": "食谱 相扑火锅"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/leader_instruct.txt 第 61 行（编号 60）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据guest.txt 第 35 行（编号 34）、events.txt 第 217 行（编号 311）、recipe.txt 第 43 行（编号 42）"
+		},
+		{
+			"id": "research-p61",
+			"names": {
+				"zh-Hans": "引进儿童专用餐具",
+				"zh-Hant": "引進兒童專用餐具",
+				"ja": "子供向け食器導入",
+				"en": "Kids' Dishes"
+			},
+			"stats": {
+				"condition": "调皮的中学生 对你的店铺评价达到25或以上",
+				"reward": "新顾客 小女孩"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/leader_instruct.txt 第 62 行（编号 61）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据guest.txt 第 3 行（编号 2）、events.txt 第 232 行（编号 326）、guest.txt 第 5 行（编号 4）"
+		},
+		{
+			"id": "research-p62",
+			"names": {
+				"zh-Hans": "自制原创罐装食品",
+				"zh-Hant": "自製罐頭",
+				"ja": "オリジナル缶詰",
+				"en": "Canned Foods"
+			},
+			"stats": {
+				"condition": "研究生 对你的店铺评价达到40或以上",
+				"reward": "新顾客 舞蹈家"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/leader_instruct.txt 第 63 行（编号 62）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据guest.txt 第 11 行（编号 10）、events.txt 第 239 行（编号 333）、guest.txt 第 14 行（编号 13）"
+		},
+		{
+			"id": "research-p63",
+			"names": {
+				"zh-Hans": "与民间旅馆合作",
+				"zh-Hant": "與民宿合作",
+				"ja": "民宿と提携",
+				"en": "Hostel Promotion"
+			},
+			"stats": {
+				"condition": "衣物销售员 对你的店铺评价达到40或以上",
+				"reward": "新顾客 冒险家"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/leader_instruct.txt 第 64 行（编号 63）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据guest.txt 第 26 行（编号 25）、events.txt 第 244 行（编号 338）、guest.txt 第 28 行（编号 27）"
+		},
+		{
+			"id": "research-p64",
+			"names": {
+				"zh-Hans": "供应生日蛋糕",
+				"zh-Hant": "供應生日蛋糕",
+				"ja": "バースデーケーキ導入",
+				"en": "Birthday Cakes"
+			},
+			"stats": {
+				"condition": "幼儿园儿童 对你的店铺评价达到30或以上",
+				"reward": "食谱 什锦面；新顾客 未成年偶像"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/leader_instruct.txt 第 65 行（编号 64）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据guest.txt 第 6 行（编号 5）、events.txt 第 97 行（编号 97）、recipe.txt 第 23 行（编号 22）、guest.txt 第 8 行（编号 7）"
+		},
+		{
+			"id": "research-p65",
+			"names": {
+				"zh-Hans": "投资当地庆典",
+				"zh-Hant": "投資當地慶典",
+				"ja": "地域お祭り出資",
+				"en": "Local Festival"
+			},
+			"stats": {
+				"condition": "武士 对你的店铺评价达到60或以上",
+				"reward": "食谱 冷面"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/leader_instruct.txt 第 66 行（编号 65）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据guest.txt 第 20 行（编号 19）、events.txt 第 208 行（编号 302）、recipe.txt 第 29 行（编号 28）"
+		},
+		{
+			"id": "research-p66",
+			"names": {
+				"zh-Hans": "开办烹饪课程",
+				"zh-Hant": "料理教室",
+				"ja": "料理教室の開催",
+				"en": "Cooking Class"
+			},
+			"stats": {
+				"condition": "雏人偶皇后 对你的店铺评价达到60或以上",
+				"reward": "食谱 浇汁炒面"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/leader_instruct.txt 第 67 行（编号 66）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据guest.txt 第 30 行（编号 29）、events.txt 第 210 行（编号 304）、recipe.txt 第 31 行（编号 30）"
+		},
+		{
+			"id": "research-p67",
+			"names": {
+				"zh-Hans": "健康食品说明会",
+				"zh-Hant": "健康食品說明會",
+				"ja": "健康食品説明会",
+				"en": "Health Food Club"
+			},
+			"stats": {
+				"condition": "歌剧演员 对你的店铺评价达到60或以上",
+				"reward": "食谱 肉馅饺子"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/leader_instruct.txt 第 68 行（编号 67）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据guest.txt 第 46 行（编号 45）、events.txt 第 220 行（编号 314）、recipe.txt 第 49 行（编号 48）"
+		},
+		{
+			"id": "research-p68",
+			"names": {
+				"zh-Hans": "引入天然水",
+				"zh-Hant": "引入天然水",
+				"ja": "天然水の導入",
+				"en": "Add Spring Water"
+			},
+			"stats": {
+				"condition": "歌手 对你的店铺评价达到40或以上",
+				"reward": "食谱 鲔鱼饭；新顾客 名流"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/leader_instruct.txt 第 69 行（编号 68）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据guest.txt 第 27 行（编号 26）、events.txt 第 98 行（编号 98）、recipe.txt 第 15 行（编号 14）、guest.txt 第 29 行（编号 28）"
+		},
+		{
+			"id": "research-p69",
+			"names": {
+				"zh-Hans": "开办儿童活动",
+				"zh-Hant": "兒童活動",
+				"ja": "チビッコイベント開催",
+				"en": "Kids' Event"
+			},
+			"stats": {
+				"condition": "运动少年 对你的店铺评价达到60或以上",
+				"reward": "食谱 叉烧面"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/leader_instruct.txt 第 70 行（编号 69）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据guest.txt 第 4 行（编号 3）、events.txt 第 209 行（编号 303）、recipe.txt 第 27 行（编号 26）"
+		},
+		{
+			"id": "research-p70",
+			"names": {
+				"zh-Hans": "胶原蛋白美肤大会",
+				"zh-Hant": "膠原蛋白美膚大會",
+				"ja": "プルプルコラーゲン大会",
+				"en": "Skin Care Class"
+			},
+			"stats": {
+				"condition": "大师 对你的店铺评价达到60或以上",
+				"reward": "食谱 培根蛋面"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/leader_instruct.txt 第 71 行（编号 70）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据guest.txt 第 39 行（编号 38）、events.txt 第 212 行（编号 306）、recipe.txt 第 33 行（编号 32）"
+		},
+		{
+			"id": "research-p71",
+			"names": {
+				"zh-Hans": "本地主厨烹饪课程",
+				"zh-Hant": "當地廚師料理教室",
+				"ja": "本場シェフ料理教室",
+				"en": "Pro Chef Class"
+			},
+			"stats": {
+				"condition": "精干社长 对你的店铺评价达到60或以上",
+				"reward": "食谱 碳火烤肉"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/leader_instruct.txt 第 72 行（编号 71）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据guest.txt 第 24 行（编号 23）、events.txt 第 223 行（编号 317）、recipe.txt 第 44 行（编号 43）"
+		},
+		{
+			"id": "research-p72",
+			"names": {
+				"zh-Hans": "火锅达人育成讲座",
+				"zh-Hant": "火鍋料理放入順序講座",
+				"ja": "鍋奉行育成講座",
+				"en": "Stew Cooking"
+			},
+			"stats": {
+				"condition": "大关 对你的店铺评价达到60或以上",
+				"reward": "新菜单 可乐饼"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/leader_instruct.txt 第 73 行（编号 72）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据guest.txt 第 22 行（编号 21）、events.txt 第 224 行（编号 318）、menu.txt 第 58 行（编号 57）"
+		},
+		{
+			"id": "research-p73",
+			"names": {
+				"zh-Hans": "产地直送料理",
+				"zh-Hant": "產地直送料理",
+				"ja": "産地直送",
+				"en": "Farm-Fresh Food"
+			},
+			"stats": {
+				"condition": "PTA会长 对你的店铺评价达到25或以上",
+				"reward": "新顾客 大师"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/leader_instruct.txt 第 74 行（编号 73）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据guest.txt 第 37 行（编号 36）、events.txt 第 235 行（编号 329）、guest.txt 第 39 行（编号 38）"
+		},
+		{
+			"id": "research-p74",
+			"names": {
+				"zh-Hans": "引进烹饪器材",
+				"zh-Hant": "引進烹飪器材",
+				"ja": "調理機材の導入",
+				"en": "New Equipment"
+			},
+			"stats": {
+				"condition": "小男孩 对你的店铺评价达到25或以上",
+				"reward": "食谱 鳗鱼饭；新顾客 运动少年"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/leader_instruct.txt 第 75 行（编号 74）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据guest.txt 第 1 行（编号 0）、events.txt 第 88 行（编号 88）、recipe.txt 第 14 行（编号 13）、guest.txt 第 4 行（编号 3）"
+		},
+		{
+			"id": "research-p75",
+			"names": {
+				"zh-Hans": "制作电台广告",
+				"zh-Hant": "製作電台廣告",
+				"ja": "ラジオCM制作",
+				"en": "Radio Ads"
+			},
+			"stats": {
+				"condition": "舞蹈家 点单 西式蛋饼",
+				"reward": "食谱 味噌拉面；新顾客 温泉同好会会员"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/leader_instruct.txt 第 76 行（编号 75）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据guest.txt 第 14 行（编号 13）、events.txt 第 100 行（编号 100）、recipe.txt 第 26 行（编号 25）、guest.txt 第 34 行（编号 33）"
+		},
+		{
+			"id": "research-p76",
+			"names": {
+				"zh-Hans": "知名厨师演讲会",
+				"zh-Hant": "知名廚師演講會",
+				"ja": "有名シェフの講演会",
+				"en": "Pro Chef Lecture"
+			},
+			"stats": {
+				"condition": "社长秘书 对你的店铺评价达到40或以上",
+				"reward": "食谱 牛肉炖菜"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/leader_instruct.txt 第 77 行（编号 76）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据guest.txt 第 32 行（编号 31）、events.txt 第 221 行（编号 315）、recipe.txt 第 38 行（编号 37）"
+		},
+		{
+			"id": "research-p77",
+			"names": {
+				"zh-Hans": "赠送玩具",
+				"zh-Hant": "玩具禮品",
+				"ja": "おもちゃプレゼント",
+				"en": "Toy Prizes"
+			},
+			"stats": {
+				"condition": "小女孩 对你的店铺评价达到25或以上",
+				"reward": "新顾客 幼儿园儿童"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/leader_instruct.txt 第 78 行（编号 77）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据guest.txt 第 5 行（编号 4）、events.txt 第 231 行（编号 325）、guest.txt 第 6 行（编号 5）"
+		},
+		{
+			"id": "research-p78",
+			"names": {
+				"zh-Hans": "引入鲤鱼旗",
+				"zh-Hant": "掛鯉魚旗",
+				"ja": "のぼりの導入",
+				"en": "Banners"
+			},
+			"stats": {
+				"condition": "偶像 对你的店铺评价达到30或以上",
+				"reward": "新顾客 艺人"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/leader_instruct.txt 第 79 行（编号 78）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据guest.txt 第 15 行（编号 14）、events.txt 第 236 行（编号 330）、guest.txt 第 16 行（编号 15）"
+		},
+		{
+			"id": "research-p79",
+			"names": {
+				"zh-Hans": "与著名人物合作",
+				"zh-Hant": "與著名角色合作",
+				"ja": "有名人とコラボ",
+				"en": "Endorsement"
+			},
+			"stats": {
+				"condition": "名流 对你的店铺评价达到30或以上",
+				"reward": "新顾客 女演员"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/leader_instruct.txt 第 80 行（编号 79）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据guest.txt 第 29 行（编号 28）、events.txt 第 243 行（编号 337）、guest.txt 第 31 行（编号 30）"
+		},
+		{
+			"id": "research-p80",
+			"names": {
+				"zh-Hans": "制作网络广告",
+				"zh-Hant": "製作網路廣告",
+				"ja": "ネット広告制作",
+				"en": "Online Ads"
+			},
+			"stats": {
+				"condition": "投机者 对你的店铺评价达到40或以上",
+				"reward": "新顾客 茶道家"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/leader_instruct.txt 第 81 行（编号 80）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据guest.txt 第 35 行（编号 34）、events.txt 第 247 行（编号 341）、guest.txt 第 38 行（编号 37）"
+		},
+		{
+			"id": "research-p81",
+			"names": {
+				"zh-Hans": "宇宙饮料试喝会",
+				"zh-Hant": "宇宙啤酒試喝會",
+				"ja": "宇宙ビール試飲会",
+				"en": "Space Choco Tasting"
+			},
+			"stats": {
+				"condition": "石油王 对你的店铺评价达到60或以上",
+				"reward": "食谱 海鲜饺子"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/leader_instruct.txt 第 82 行（编号 81）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据guest.txt 第 43 行（编号 42）、events.txt 第 229 行（编号 323）、recipe.txt 第 50 行（编号 49）"
+		},
+		{
+			"id": "research-p82",
+			"names": {
+				"zh-Hans": "制作杂志广告",
+				"zh-Hant": "製作雜誌廣告",
+				"ja": "雑誌広告制作",
+				"en": "Magazine Ads"
+			},
+			"stats": {
+				"condition": "采购员 对你的店铺评价达到25或以上",
+				"reward": "新顾客 歌剧演员"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/leader_instruct.txt 第 83 行（编号 82）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据guest.txt 第 45 行（编号 44）、events.txt 第 248 行（编号 342）、guest.txt 第 46 行（编号 45）"
+		},
+		{
+			"id": "research-p83",
+			"names": {
+				"zh-Hans": "制作电视广告",
+				"zh-Hant": "製作電視廣告",
+				"ja": "テレビCM制作",
+				"en": "TV Ads"
+			},
+			"stats": {
+				"condition": "幼儿园儿童 点单 饭团",
+				"reward": "食谱 豚骨拉面；新顾客 黑手党"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/leader_instruct.txt 第 84 行（编号 83）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据guest.txt 第 6 行（编号 5）、events.txt 第 99 行（编号 99）、recipe.txt 第 25 行（编号 24）、guest.txt 第 42 行（编号 41）"
+		},
+		{
+			"id": "research-p84",
+			"names": {
+				"zh-Hans": "命名权投标",
+				"zh-Hant": "命名權投標",
+				"ja": "ネーミングライツ入札",
+				"en": "Naming Rights"
+			},
+			"stats": {
+				"condition": "舞蹈家 对你的店铺评价达到30或以上",
+				"reward": "新顾客 偶像"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/leader_instruct.txt 第 85 行（编号 84）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据guest.txt 第 14 行（编号 13）、events.txt 第 242 行（编号 336）、guest.txt 第 15 行（编号 14）"
+		},
+		{
+			"id": "research-p85",
+			"names": {
+				"zh-Hans": "供应高级湿毛巾",
+				"zh-Hant": "供應高級濕毛巾",
+				"ja": "高級おしぼり導入",
+				"en": "Fancy Napkins"
+			},
+			"stats": {
+				"condition": "精干社长 对你的店铺评价达到30或以上",
+				"reward": "新顾客 大关"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/leader_instruct.txt 第 86 行（编号 85）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据guest.txt 第 24 行（编号 23）、events.txt 第 245 行（编号 339）、guest.txt 第 22 行（编号 21）"
+		},
+		{
+			"id": "research-p86",
+			"names": {
+				"zh-Hans": "强化佐料销售渠道",
+				"zh-Hant": "強化調料銷售管道",
+				"ja": "薬味販売ルート強化",
+				"en": "Upgrade Spices"
+			},
+			"stats": {
+				"condition": "明朗村排名前15",
+				"reward": "阿南商会新商品"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/leader_instruct.txt 第 87 行（编号 86）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据events.txt 第 150 行（编号 150）"
+		},
+		{
+			"id": "research-p87",
+			"names": {
+				"zh-Hans": "强化蔬菜销售渠道",
+				"zh-Hant": "強化蔬菜銷售管道",
+				"ja": "野菜販売ルート強化",
+				"en": "Upgrade Veggies"
+			},
+			"stats": {
+				"condition": "猪骨镇排名前15",
+				"reward": "阿南商会新商品"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/leader_instruct.txt 第 88 行（编号 87）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据events.txt 第 151 行（编号 151）"
+		},
+		{
+			"id": "research-p88",
+			"names": {
+				"zh-Hans": "强化谷物销售渠道",
+				"zh-Hant": "強化糧食銷售管道",
+				"ja": "穀類販売ルート強化",
+				"en": "Upgrade Grains"
+			},
+			"stats": {
+				"condition": "健康镇排名前100",
+				"reward": "阿南商会新商品"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/leader_instruct.txt 第 89 行（编号 88）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据events.txt 第 152 行（编号 152）"
+		},
+		{
+			"id": "research-p89",
+			"names": {
+				"zh-Hans": "强化肉类销售渠道",
+				"zh-Hant": "強化肉類銷售管道",
+				"ja": "お肉販売ルート強化",
+				"en": "Upgrade Meat"
+			},
+			"stats": {
+				"condition": "湖畔镇排名前50",
+				"reward": "阿南商会新商品"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/leader_instruct.txt 第 90 行（编号 89）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据events.txt 第 153 行（编号 153）"
+		},
+		{
+			"id": "research-p90",
+			"names": {
+				"zh-Hans": "强化水果销售渠道",
+				"zh-Hant": "強化水果銷售管道",
+				"ja": "フルーツ販売ルート強化",
+				"en": "Upgrade Fruit"
+			},
+			"stats": {
+				"condition": "健康镇排名前15",
+				"reward": "阿南商会新商品"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/leader_instruct.txt 第 91 行（编号 90）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据events.txt 第 154 行（编号 154）"
+		},
+		{
+			"id": "research-p91",
+			"names": {
+				"zh-Hans": "强化海鲜销售渠道",
+				"zh-Hant": "強化海鮮銷售管道",
+				"ja": "魚介販売ルート強化",
+				"en": "Upgrade Fish"
+			},
+			"stats": {
+				"condition": "湖畔镇排名前300",
+				"reward": "阿南商会新商品"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/leader_instruct.txt 第 92 行（编号 91）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据events.txt 第 155 行（编号 155）"
+		},
+		{
+			"id": "research-p92",
+			"names": {
+				"zh-Hans": "强化高级销售渠道",
+				"zh-Hant": "強化高級銷售管道",
+				"ja": "高級販売ルート強化",
+				"en": "Luxury Supplier"
+			},
+			"stats": {
+				"condition": "雀丘市排名前300",
+				"reward": "阿南商会新商品"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/leader_instruct.txt 第 93 行（编号 92）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据events.txt 第 156 行（编号 156）"
+		},
+		{
+			"id": "research-p93",
+			"names": {
+				"zh-Hans": "迁移1号店",
+				"zh-Hant": "轉移1號店",
+				"ja": "1号店の移転",
+				"en": "Move Store #1"
+			},
+			"stats": {
+				"condition": "明朗村排名第1",
+				"effect": "对1号店进行迁移"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/leader_instruct.txt 第 94 行（编号 93）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据events.txt 第 105 行（编号 105）"
+		},
+		{
+			"id": "research-p94",
+			"names": {
+				"zh-Hans": "迁移2号店",
+				"zh-Hant": "轉移2號店",
+				"ja": "2号店の移転",
+				"en": "Move Store #2"
+			},
+			"stats": {
+				"condition": "自动触发条件 资金达到2,000,000G或以上, 店员8人以上, 已发现8道或以上料理菜单, 店铺2家以上",
+				"effect": "对2号店进行迁移"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/leader_instruct.txt 第 95 行（编号 94）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据events.txt 第 127 行（编号 127）"
+		},
+		{
+			"id": "research-p95",
+			"names": {
+				"zh-Hans": "迁移3号店",
+				"zh-Hant": "轉移3號店",
+				"ja": "3号店の移転",
+				"en": "Move Store #3"
+			},
+			"stats": {
+				"condition": "自动触发条件 资金达到2,500,000G或以上, 店员12人以上, 已发现12道或以上料理菜单, 店铺3家以上",
+				"effect": "对3号店进行迁移"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/leader_instruct.txt 第 96 行（编号 95）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据events.txt 第 128 行（编号 128）"
+		},
+		{
+			"id": "research-p96",
+			"names": {
+				"zh-Hans": "翻新1号店",
+				"zh-Hant": "改建1號店",
+				"ja": "1号店のリフォーム",
+				"en": "Remodel Store #1"
+			},
+			"stats": {
+				"condition": "自动触发条件 店铺2家以上",
+				"effect": "可以翻新店铺，令其焕然一新。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/leader_instruct.txt 第 97 行（编号 96）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据events.txt 第 148 行（编号 148）"
+		},
+		{
+			"id": "research-p97",
+			"names": {
+				"zh-Hans": "翻新2号店",
+				"zh-Hant": "改建2號店",
+				"ja": "2号店のリフォーム",
+				"en": "Remodel Store #2"
+			},
+			"stats": {
+				"condition": "自动触发条件 店铺3家以上",
+				"effect": "可以翻新店铺，令其焕然一新。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/leader_instruct.txt 第 98 行（编号 97）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据events.txt 第 149 行（编号 149）"
+		},
+		{
+			"id": "research-p98",
+			"names": {
+				"zh-Hans": "翻新3号店",
+				"zh-Hant": "改建3號店",
+				"ja": "3号店のリフォーム",
+				"en": "Remodel Store #3"
+			},
+			"stats": {
+				"condition": "自动触发条件 资金达到1,500,000G或以上, 店员12人以上, 已发现8道或以上料理菜单, 店铺3家以上",
+				"effect": "可以翻新店铺，令其焕然一新。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/leader_instruct.txt 第 99 行（编号 98）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据events.txt 第 126 行（编号 126）"
+		}
+	]
+}

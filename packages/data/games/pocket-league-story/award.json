@@ -1,0 +1,887 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "pocket-league-story",
+	"type": "award",
+	"label": "球迷奖励（随票价变化）、俱乐部历史与平台成就",
+	"columns": {
+		"fans": {
+			"label": "球迷变化"
+		},
+		"heat": {
+			"label": "助威热变化"
+		},
+		"fame": {
+			"label": "知名度变化"
+		},
+		"history": {
+			"label": "俱乐部历史编号"
+		},
+		"condition": {
+			"label": "达成条件"
+		}
+	},
+	"items": [
+		{
+			"id": "award-1",
+			"names": {
+				"zh-Hans": "比赛胜利了!",
+				"ja": "試合に勝利!",
+				"en": "Match won!",
+				"zh-Hant": "贏得比賽!"
+			},
+			"stats": {
+				"fans": "+80",
+				"heat": "+5%",
+				"fame": "+1",
+				"history": "01"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/fanBonus.txt 第 1 行（编号 0）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "award-2",
+			"names": {
+				"zh-Hans": "战胜了强队!!",
+				"ja": "格上に勝利!!",
+				"en": "Beat a higher team!",
+				"zh-Hant": "打敗高等級隊伍!!"
+			},
+			"stats": {
+				"fans": "+400",
+				"heat": "+15%",
+				"fame": "+5",
+				"history": "02"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/fanBonus.txt 第 2 行（编号 1）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "award-3",
+			"names": {
+				"zh-Hans": "是历史性的大胜!!!",
+				"ja": "歴史的大勝利!!!",
+				"en": "Historic victory!",
+				"zh-Hant": "歷史性大勝利!!"
+			},
+			"stats": {
+				"fans": "+2,000",
+				"heat": "+25%",
+				"fame": "+15",
+				"history": "03",
+				"condition": "获胜后的评价值约为200或更高。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/fanBonus.txt 第 3 行（编号 2）；https://wikiwiki.jp/kairoparknew/soccer/07",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "award-4",
+			"names": {
+				"zh-Hans": "和强队打平了!",
+				"ja": "格上と引き分け!",
+				"en": "Tied with a higher team!",
+				"zh-Hant": "與高等級隊伍不分上下!"
+			},
+			"stats": {
+				"fans": "+400",
+				"heat": "+15%",
+				"fame": "+3",
+				"history": "04"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/fanBonus.txt 第 4 行（编号 3）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "award-5",
+			"names": {
+				"zh-Hans": "和弱队打平了…",
+				"ja": "格下に引き分け…",
+				"en": "Tied with a lower team…",
+				"zh-Hant": "與低等級隊伍不分上下…"
+			},
+			"stats": {
+				"fans": "−200",
+				"heat": "−15%",
+				"fame": "−2"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/fanBonus.txt 第 5 行（编号 4）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "award-6",
+			"names": {
+				"zh-Hans": "比赛被打败了",
+				"ja": "試合に敗北",
+				"en": "Match lost",
+				"zh-Hant": "比賽落敗"
+			},
+			"stats": {
+				"fans": "−50",
+				"heat": "−20%",
+				"fame": "−0.5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/fanBonus.txt 第 6 行（编号 5）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "award-7",
+			"names": {
+				"zh-Hans": "被弱队打败…",
+				"ja": "格下に敗北…",
+				"en": "Lost against lower team...",
+				"zh-Hant": "輸給低等級隊伍…"
+			},
+			"stats": {
+				"fans": "−500",
+				"heat": "−40%",
+				"fame": "−5"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/fanBonus.txt 第 7 行（编号 6）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "award-8",
+			"names": {
+				"zh-Hans": "屈辱性败北…",
+				"ja": "屈辱的敗北…",
+				"en": "Humiliating loss...",
+				"zh-Hant": "屈辱落敗…"
+			},
+			"stats": {
+				"fans": "−1,000",
+				"heat": "−60%",
+				"fame": "−10"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/fanBonus.txt 第 8 行（编号 7）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "award-9",
+			"names": {
+				"zh-Hans": "3连胜!",
+				"ja": "3連勝!",
+				"en": "3 wins in a row!",
+				"zh-Hant": "3連勝!"
+			},
+			"stats": {
+				"fans": "+100",
+				"heat": "+2%",
+				"fame": "+3",
+				"history": "05"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/fanBonus.txt 第 9 行（编号 8）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "award-10",
+			"names": {
+				"zh-Hans": "5连胜!",
+				"ja": "5連勝!",
+				"en": "5 wins in a row!",
+				"zh-Hant": "5連勝!"
+			},
+			"stats": {
+				"fans": "+300",
+				"heat": "+5%",
+				"fame": "+5",
+				"history": "06"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/fanBonus.txt 第 10 行（编号 9）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "award-11",
+			"names": {
+				"zh-Hans": "10连胜!",
+				"ja": "10連勝!",
+				"en": "10 wins in a row!",
+				"zh-Hant": "10連勝!"
+			},
+			"stats": {
+				"fans": "+750",
+				"heat": "+25%",
+				"fame": "+8",
+				"history": "07"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/fanBonus.txt 第 11 行（编号 10）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "award-12",
+			"names": {
+				"zh-Hans": "20连胜!",
+				"ja": "20連勝!",
+				"en": "20 wins in a row!",
+				"zh-Hant": "20連勝!"
+			},
+			"stats": {
+				"fans": "+2,000",
+				"heat": "+35%",
+				"fame": "+10",
+				"history": "08"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/fanBonus.txt 第 12 行（编号 11）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "award-13",
+			"names": {
+				"zh-Hans": "50连胜!",
+				"ja": "50連勝!",
+				"en": "50 wins in a row!",
+				"zh-Hant": "50連勝!"
+			},
+			"stats": {
+				"fans": "+3,000",
+				"heat": "+50%",
+				"fame": "+15",
+				"history": "09"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/fanBonus.txt 第 13 行（编号 12）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "award-14",
+			"names": {
+				"zh-Hans": "奖杯赛 F级别获胜",
+				"ja": "カップ戦 Fランク優勝",
+				"en": "Cup Match F Rank Won",
+				"zh-Hant": "獎盃賽 F級冠軍"
+			},
+			"stats": {
+				"fans": "+80",
+				"heat": "+5%",
+				"fame": "+1",
+				"history": "10"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/fanBonus.txt 第 14 行（编号 13）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "award-15",
+			"names": {
+				"zh-Hans": "奖杯赛 E级别获胜",
+				"ja": "カップ戦 Eランク優勝",
+				"en": "Cup Match E Rank Won",
+				"zh-Hant": "獎盃賽 E級冠軍"
+			},
+			"stats": {
+				"fans": "+120",
+				"heat": "+5%",
+				"fame": "+2",
+				"history": "11"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/fanBonus.txt 第 15 行（编号 14）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "award-16",
+			"names": {
+				"zh-Hans": "奖杯赛 D级别获胜",
+				"ja": "カップ戦 Dランク優勝",
+				"en": "Cup Match D Rank Won",
+				"zh-Hant": "獎盃賽 D級冠軍"
+			},
+			"stats": {
+				"fans": "+150",
+				"heat": "+5%",
+				"fame": "+3",
+				"history": "12"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/fanBonus.txt 第 16 行（编号 15）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "award-17",
+			"names": {
+				"zh-Hans": "奖杯赛 C级别获胜",
+				"ja": "カップ戦 Cランク優勝",
+				"en": "Cup Match C Rank Won",
+				"zh-Hant": "獎盃賽 C級冠軍"
+			},
+			"stats": {
+				"fans": "+200",
+				"heat": "+5%",
+				"fame": "+4",
+				"history": "13"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/fanBonus.txt 第 17 行（编号 16）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "award-18",
+			"names": {
+				"zh-Hans": "奖杯赛 B级别获胜",
+				"ja": "カップ戦 Bランク優勝",
+				"en": "Cup Match B Rank Won",
+				"zh-Hant": "獎盃賽 B級冠軍"
+			},
+			"stats": {
+				"fans": "+250",
+				"heat": "+5%",
+				"fame": "+5",
+				"history": "14"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/fanBonus.txt 第 18 行（编号 17）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "award-19",
+			"names": {
+				"zh-Hans": "奖杯赛 A级别获胜",
+				"ja": "カップ戦 Aランク優勝",
+				"en": "Cup Match A Rank Won",
+				"zh-Hant": "獎盃賽 A級冠軍"
+			},
+			"stats": {
+				"fans": "+300",
+				"heat": "+5%",
+				"fame": "+6",
+				"history": "15"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/fanBonus.txt 第 19 行（编号 18）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "award-20",
+			"names": {
+				"zh-Hans": "奖杯赛 S级别获胜",
+				"ja": "カップ戦 Sランク優勝",
+				"en": "Cup Match S Rank Won",
+				"zh-Hant": "獎盃賽 S級冠軍"
+			},
+			"stats": {
+				"fans": "+350",
+				"heat": "+5%",
+				"fame": "+7",
+				"history": "16"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/fanBonus.txt 第 20 行（编号 19）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "award-21",
+			"names": {
+				"zh-Hans": "F级别锦标赛获胜",
+				"ja": "Fランクトーナメント優勝",
+				"en": "F Rank Tournament Won",
+				"zh-Hant": "F級淘汰賽冠軍"
+			},
+			"stats": {
+				"fans": "+100",
+				"heat": "+10%",
+				"fame": "+3",
+				"history": "17"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/fanBonus.txt 第 21 行（编号 20）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "award-22",
+			"names": {
+				"zh-Hans": "E级别锦标赛获胜",
+				"ja": "Eランクトーナメント優勝",
+				"en": "E Rank Tournament Won",
+				"zh-Hant": "E級淘汰賽冠軍"
+			},
+			"stats": {
+				"fans": "+150",
+				"heat": "+10%",
+				"fame": "+4",
+				"history": "18"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/fanBonus.txt 第 22 行（编号 21）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "award-23",
+			"names": {
+				"zh-Hans": "D级别锦标赛获胜",
+				"ja": "Dランクトーナメント優勝",
+				"en": "D Rank Tournament Won",
+				"zh-Hant": "D級淘汰賽冠軍"
+			},
+			"stats": {
+				"fans": "+180",
+				"heat": "+10%",
+				"fame": "+5",
+				"history": "19"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/fanBonus.txt 第 23 行（编号 22）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "award-24",
+			"names": {
+				"zh-Hans": "C级别锦标赛获胜",
+				"ja": "Cランクトーナメント優勝",
+				"en": "C Rank Tournament Won",
+				"zh-Hant": "C級淘汰賽冠軍"
+			},
+			"stats": {
+				"fans": "+300",
+				"heat": "+10%",
+				"fame": "+6",
+				"history": "20"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/fanBonus.txt 第 24 行（编号 23）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "award-25",
+			"names": {
+				"zh-Hans": "B级别锦标赛获胜",
+				"ja": "Bランクトーナメント優勝",
+				"en": "B Rank Tournament Won",
+				"zh-Hant": "B級淘汰賽冠軍"
+			},
+			"stats": {
+				"fans": "+400",
+				"heat": "+10%",
+				"fame": "+7",
+				"history": "21"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/fanBonus.txt 第 25 行（编号 24）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "award-26",
+			"names": {
+				"zh-Hans": "A级别锦标赛获胜",
+				"ja": "Aランクトーナメント優勝",
+				"en": "A Rank Tournament Won",
+				"zh-Hant": "A級淘汰賽冠軍"
+			},
+			"stats": {
+				"fans": "+500",
+				"heat": "+10%",
+				"fame": "+8",
+				"history": "22"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/fanBonus.txt 第 26 行（编号 25）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "award-27",
+			"names": {
+				"zh-Hans": "S级别锦标赛获胜",
+				"ja": "Sランクトーナメント優勝",
+				"en": "S Rank Tournament Won",
+				"zh-Hant": "S級淘汰賽冠軍"
+			},
+			"stats": {
+				"fans": "+1,000",
+				"heat": "+10%",
+				"fame": "+9",
+				"history": "23"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/fanBonus.txt 第 27 行（编号 26）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "award-28",
+			"names": {
+				"zh-Hans": "业余联赛获胜",
+				"ja": "アマチュアリーグ優勝",
+				"en": "Amateur League Won",
+				"zh-Hant": "業餘聯賽冠軍"
+			},
+			"stats": {
+				"fans": "+500",
+				"heat": "+50%",
+				"fame": "+5",
+				"history": "24"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/fanBonus.txt 第 28 行（编号 27）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "award-29",
+			"names": {
+				"zh-Hans": "地区联赛获胜",
+				"ja": "地域リーグ優勝",
+				"en": "Regional League Won",
+				"zh-Hant": "地區聯賽冠軍"
+			},
+			"stats": {
+				"fans": "+800",
+				"heat": "+50%",
+				"fame": "+8",
+				"history": "25"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/fanBonus.txt 第 29 行（编号 28）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "award-30",
+			"names": {
+				"zh-Hans": "全国联赛获胜",
+				"ja": "全国リーグ優勝",
+				"en": "National League Won",
+				"zh-Hant": "全國聯賽冠軍"
+			},
+			"stats": {
+				"fans": "+3,000",
+				"heat": "+50%",
+				"fame": "+20",
+				"history": "26"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/fanBonus.txt 第 30 行（编号 29）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "award-31",
+			"names": {
+				"zh-Hans": "世界联赛获胜",
+				"ja": "ワールドリーグ優勝",
+				"en": "World League Won",
+				"zh-Hant": "世界聯賽冠軍"
+			},
+			"stats": {
+				"fans": "+2,000",
+				"heat": "+50%",
+				"fame": "+5",
+				"history": "27"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/fanBonus.txt 第 31 行（编号 30）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "award-32",
+			"names": {
+				"zh-Hans": "开罗联赛获胜",
+				"ja": "カイロリーグ優勝",
+				"en": "Kairo League Won",
+				"zh-Hant": "開羅聯賽冠軍"
+			},
+			"stats": {
+				"fans": "+2,500",
+				"heat": "+50%",
+				"fame": "+10",
+				"history": "28"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/fanBonus.txt 第 32 行（编号 31）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "award-33",
+			"names": {
+				"zh-Hans": "得分排名 第１位",
+				"ja": "得点ランキング1位",
+				"en": "Score Ranking #1",
+				"zh-Hant": "分數排名第一"
+			},
+			"stats": {
+				"fans": "+500",
+				"heat": "+15%",
+				"fame": "+5",
+				"history": "29"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/fanBonus.txt 第 33 行（编号 32）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "award-34",
+			"names": {
+				"zh-Hans": "积分竞争",
+				"ja": "点の撃ちあい",
+				"en": "Point Contest",
+				"zh-Hant": "得分競賽"
+			},
+			"stats": {
+				"fans": "+100",
+				"heat": "+20%",
+				"fame": "+3",
+				"history": "30",
+				"condition": "双方各进至少3球（如3比3）。"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/fanBonus.txt 第 34 行（编号 33）；https://wikiwiki.jp/kairoparknew/soccer/07",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "award-35",
+			"names": {
+				"zh-Hans": "实现帽子戏法",
+				"ja": "ハットトリック達成",
+				"en": "Hat Trick",
+				"zh-Hant": "上演帽子戲法"
+			},
+			"stats": {
+				"fans": "+100",
+				"heat": "+10%",
+				"fame": "+3",
+				"history": "31"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/fanBonus.txt 第 35 行（编号 34）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "award-36",
+			"names": {
+				"zh-Hans": "出场100回合",
+				"ja": "100試合出場",
+				"en": "100 matches",
+				"zh-Hant": "參加100場比賽"
+			},
+			"stats": {
+				"fans": "+300",
+				"heat": "+20%",
+				"fame": "+3",
+				"history": "32"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/fanBonus.txt 第 36 行（编号 35）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "award-37",
+			"names": {
+				"zh-Hans": "球员 3场连续进球",
+				"ja": "選手 3戦連続ゴール",
+				"en": "3 match scoring streak!",
+				"zh-Hant": "選手連續3場比賽進球得分"
+			},
+			"stats": {
+				"fans": "+100",
+				"heat": "+5%",
+				"fame": "+3",
+				"history": "33"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/fanBonus.txt 第 37 行（编号 36）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "award-38",
+			"names": {
+				"zh-Hans": "球员 5场连续进球",
+				"ja": "選手 5戦連続ゴール",
+				"en": "5 match scoring streak!",
+				"zh-Hant": "選手連續5場比賽進球得分"
+			},
+			"stats": {
+				"fans": "+200",
+				"heat": "+10%",
+				"fame": "+5",
+				"history": "34"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/fanBonus.txt 第 38 行（编号 37）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "award-39",
+			"names": {
+				"zh-Hans": "球员 10场连续进球",
+				"ja": "選手10戦連続ゴール",
+				"en": "10 match scoring streak!",
+				"zh-Hant": "選手連續10場比賽進球得分"
+			},
+			"stats": {
+				"fans": "+300",
+				"heat": "+20%",
+				"fame": "+3",
+				"history": "35"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/fanBonus.txt 第 39 行（编号 38）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "award-40",
+			"names": {
+				"zh-Hans": "球员 15场连续进球",
+				"ja": "選手15戦連続ゴール",
+				"en": "15 match scoring streak!",
+				"zh-Hant": "選手連續15場比賽進球得分"
+			},
+			"stats": {
+				"fans": "+500",
+				"heat": "+40%",
+				"fame": "+5",
+				"history": "36"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/fanBonus.txt 第 40 行（编号 39）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "award-41",
+			"names": {
+				"zh-Hans": "球员 20场连续进球",
+				"ja": "選手20戦連続ゴール",
+				"en": "20 match scoring streak!",
+				"zh-Hant": "選手連續20場比賽進球得分"
+			},
+			"stats": {
+				"fans": "+500",
+				"heat": "+50%",
+				"fame": "+10",
+				"history": "37"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/fanBonus.txt 第 41 行（编号 40）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "award-42",
+			"names": {
+				"zh-Hans": "球员 总计50个进球",
+				"ja": "選手 通算50ゴール",
+				"en": "Scored 50 goals",
+				"zh-Hant": "選手達成50個進球"
+			},
+			"stats": {
+				"fans": "+800",
+				"heat": "+20%",
+				"fame": "+10",
+				"history": "38"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/fanBonus.txt 第 42 行（编号 41）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "award-43",
+			"names": {
+				"zh-Hans": "球员 总计100个进球",
+				"ja": "選手 通算100ゴール",
+				"en": "Scored 100 goals",
+				"zh-Hant": "選手達成100個進球"
+			},
+			"stats": {
+				"fans": "+1,000",
+				"heat": "+30%",
+				"fame": "+20",
+				"history": "39"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/fanBonus.txt 第 43 行（编号 42）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "award-44",
+			"names": {
+				"zh-Hans": "教练 总计30胜",
+				"ja": "監督 通算30勝",
+				"en": "Coach won 30 games",
+				"zh-Hant": "教練贏得30次勝利"
+			},
+			"stats": {
+				"fans": "+800",
+				"heat": "+10%",
+				"fame": "+10",
+				"history": "40"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/fanBonus.txt 第 44 行（编号 43）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "award-45",
+			"names": {
+				"zh-Hans": "教练 总计100胜",
+				"ja": "監督 通算100勝",
+				"en": "Coach won 100 games",
+				"zh-Hant": "教練贏得100次勝利"
+			},
+			"stats": {
+				"fans": "+1,200",
+				"heat": "+20%",
+				"fame": "+20",
+				"history": "41"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/fanBonus.txt 第 45 行（编号 44）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "award-46",
+			"names": {
+				"zh-Hans": "观众突破了 10万人",
+				"ja": "観客 10万人突破",
+				"en": "100K spectators",
+				"zh-Hant": "觀眾突破10萬人"
+			},
+			"stats": {
+				"fans": "+500",
+				"heat": "+10%",
+				"fame": "+5",
+				"history": "42"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/fanBonus.txt 第 46 行（编号 45）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "award-47",
+			"names": {
+				"zh-Hans": "观众突破了100万人",
+				"ja": "観客100万人突破",
+				"en": "1 mil spectators",
+				"zh-Hant": "觀眾突破100萬人"
+			},
+			"stats": {
+				"fans": "+1,000",
+				"heat": "+20%",
+				"fame": "+10",
+				"history": "43"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/fanBonus.txt 第 47 行（编号 46）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "award-48",
+			"names": {
+				"zh-Hans": "观众突破了500万人",
+				"ja": "観客500万人突破",
+				"en": "5 mil spectators",
+				"zh-Hant": "觀眾突破500萬人"
+			},
+			"stats": {
+				"fans": "+2,000",
+				"heat": "+30%",
+				"fame": "+20",
+				"history": "44"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/fanBonus.txt 第 48 行（编号 47）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		}
+	]
+}

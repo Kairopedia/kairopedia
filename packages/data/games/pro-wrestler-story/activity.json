@@ -1,0 +1,795 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "pro-wrestler-story",
+	"type": "activity",
+	"label": "团体活动与奖励",
+	"columns": {
+		"unlock": {
+			"label": "解锁方法"
+		},
+		"season": {
+			"label": "季节"
+		},
+		"cost": {
+			"label": "花费"
+		},
+		"skill": {
+			"label": "技能经验"
+		},
+		"reward": {
+			"label": "可能获得的道具"
+		}
+	},
+	"items": [
+		{
+			"id": "activity-e0",
+			"names": {
+				"zh-Hans": "迎新会",
+				"zh-Hant": "新人歡迎會",
+				"ja": "新入り歓迎会",
+				"en": "Welcome Party"
+			},
+			"stats": {
+				"cost": "基础：20",
+				"skill": "好人 +3",
+				"reward": "披萨、寿司、相扑火锅、大块肉、寿喜烧、西瓜、哈密瓜、冰淇淋、牡丹饼、零食、爆米花、蛋糕、筷子、麦克风、平底锅、领结等"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/clubActivityData.txt 第 1 行（编号 0）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "activity-e1",
+			"names": {
+				"zh-Hans": "优胜纪念派对",
+				"zh-Hant": "優勝慶祝派對",
+				"ja": "優勝記念パーティー",
+				"en": "Victory Bash"
+			},
+			"stats": {
+				"cost": "基础：30",
+				"skill": "好人 +3",
+				"reward": "披萨、寿司、相扑火锅、大块肉、寿喜烧、西瓜、哈密瓜、冰淇淋、牡丹饼、零食、爆米花、蛋糕、筷子、麦克风、平底锅、领结等"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/clubActivityData.txt 第 2 行（编号 1）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "activity-e2",
+			"names": {
+				"zh-Hans": "升级纪念派对",
+				"zh-Hant": "升等慶祝派對",
+				"ja": "ランクアップ記念パーティー",
+				"en": "Rank Up Celebration"
+			},
+			"stats": {
+				"cost": "基础：30",
+				"skill": "好人 +3",
+				"reward": "披萨、寿司、相扑火锅、大块肉、寿喜烧、西瓜、哈密瓜、冰淇淋、牡丹饼、零食、爆米花、蛋糕、筷子、麦克风、平底锅、领结等"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/clubActivityData.txt 第 3 行（编号 2）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "activity-e3",
+			"names": {
+				"zh-Hans": "采摘草莓",
+				"zh-Hant": "採草莓",
+				"ja": "いちご狩り",
+				"en": "Strawberry Picking"
+			},
+			"stats": {
+				"unlock": "送给选手：草莓",
+				"season": "仅春季",
+				"cost": "基础：37",
+				"skill": "猎人 +3",
+				"reward": "草莓"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/clubActivityData.txt 第 4 行（编号 3）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据item.txt 第 74 行（编号 73）"
+		},
+		{
+			"id": "activity-e4",
+			"names": {
+				"zh-Hans": "烤红薯派对",
+				"zh-Hant": "烤地瓜派對",
+				"ja": "焼き芋パーティー",
+				"en": "Potato Bake-Off"
+			},
+			"stats": {
+				"unlock": "送给选手：烤红薯",
+				"season": "仅秋季",
+				"cost": "基础：43",
+				"skill": "料理 +3",
+				"reward": "烤红薯"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/clubActivityData.txt 第 5 行（编号 4）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据item.txt 第 75 行（编号 74）"
+		},
+		{
+			"id": "activity-e5",
+			"names": {
+				"zh-Hans": "打年糕大会",
+				"zh-Hant": "搗麻糬大會",
+				"ja": "餅つき大会",
+				"en": "Mochi Mash-Off"
+			},
+			"stats": {
+				"unlock": "送给选手：年糕",
+				"season": "仅冬季",
+				"cost": "基础：48",
+				"skill": "料理 +3",
+				"reward": "年糕"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/clubActivityData.txt 第 6 行（编号 5）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据item.txt 第 76 行（编号 75）"
+		},
+		{
+			"id": "activity-e6",
+			"names": {
+				"zh-Hans": "海水浴",
+				"zh-Hant": "海水浴",
+				"ja": "海水浴",
+				"en": "Beach Trip"
+			},
+			"stats": {
+				"season": "仅夏季",
+				"cost": "基础：43",
+				"skill": "海洋 +3",
+				"reward": "西瓜、刨冰、拉面、冰淇淋"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/clubActivityData.txt 第 7 行（编号 6）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "activity-e7",
+			"names": {
+				"zh-Hans": "打雪仗",
+				"zh-Hant": "雪球大戰",
+				"ja": "雪合戦",
+				"en": "Snowball Fight"
+			},
+			"stats": {
+				"unlock": "送给选手：刨冰",
+				"season": "仅冬季",
+				"cost": "基础：48",
+				"skill": "战略 +3",
+				"reward": "刨冰、冰淇淋"
+			},
+			"verified": false,
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据item.txt 第 60 行（编号 59）",
+			"source": "Switch 版游戏数据：xls/English.lproj/clubActivityData.txt 第 8 行（编号 7）"
+		},
+		{
+			"id": "activity-e8",
+			"names": {
+				"zh-Hans": "赏花",
+				"zh-Hant": "賞花",
+				"ja": "お花見",
+				"en": "Spring Picnic"
+			},
+			"stats": {
+				"unlock": "送给选手：花束",
+				"season": "仅春季",
+				"cost": "基础：32",
+				"skill": "花朵 +3",
+				"reward": "花束、四叶草"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/clubActivityData.txt 第 9 行（编号 8）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据item.txt 第 132 行（编号 131）"
+		},
+		{
+			"id": "activity-e9",
+			"names": {
+				"zh-Hans": "鬼屋",
+				"zh-Hant": "鬼屋",
+				"ja": "お化け屋敷",
+				"en": "Haunted House"
+			},
+			"stats": {
+				"season": "仅夏季",
+				"cost": "基础：43",
+				"skill": "灵感 +3",
+				"reward": "邪恶的教科书"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/clubActivityData.txt 第 10 行（编号 9）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "activity-e10",
+			"names": {
+				"zh-Hans": "万圣节",
+				"zh-Hant": "萬聖節",
+				"ja": "ハロウィン",
+				"en": "Trick or Treating"
+			},
+			"stats": {
+				"unlock": "送给选手：南瓜",
+				"season": "仅秋季",
+				"cost": "基础：54",
+				"skill": "时装 +3 小丑 +3",
+				"reward": "南瓜、蘑菇、曲奇饼干"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/clubActivityData.txt 第 11 行（编号 10）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据item.txt 第 78 行（编号 77）"
+		},
+		{
+			"id": "activity-e11",
+			"names": {
+				"zh-Hans": "烤肉派对",
+				"zh-Hant": "烤肉派對",
+				"ja": "焼肉パーティー",
+				"en": "BBQ"
+			},
+			"stats": {
+				"cost": "基础：25",
+				"skill": "怪物 +3",
+				"reward": "牛排、烧肉盖饭、炸鸡块"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/clubActivityData.txt 第 12 行（编号 11）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "activity-e12",
+			"names": {
+				"zh-Hans": "料理教室",
+				"zh-Hant": "料理教室",
+				"ja": "お料理教室",
+				"en": "Cooking Lessons"
+			},
+			"stats": {
+				"cost": "基础：23",
+				"skill": "创意 +3 料理 +3",
+				"reward": "蛋包饭、披萨、拿破仑意面、炖菜、脆皮烙菜、可乐饼、土豆炖肉、糖醋里脊、韭菜炒猪肝、嫩煎鸡肉、炸猪排、炸虾、天妇罗、白菜卷、平底锅、叉子"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/clubActivityData.txt 第 13 行（编号 12）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "activity-e13",
+			"names": {
+				"zh-Hans": "摘蘑菇",
+				"zh-Hant": "採蘑菇",
+				"ja": "キノコ狩り",
+				"en": "Mushroom Hunt"
+			},
+			"stats": {
+				"unlock": "送给选手：蘑菇",
+				"cost": "基础：26",
+				"skill": "猎人 +3",
+				"reward": "蘑菇"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/clubActivityData.txt 第 14 行（编号 13）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据item.txt 第 73 行（编号 72）"
+		},
+		{
+			"id": "activity-e14",
+			"names": {
+				"zh-Hans": "蛋糕大会",
+				"zh-Hant": "蛋糕大會",
+				"ja": "ケーキ大会",
+				"en": "Cake Bake"
+			},
+			"stats": {
+				"unlock": "送给选手：蛋糕",
+				"cost": "基础：37",
+				"skill": "甜点 +3",
+				"reward": "松饼、蛋糕、甜甜圈、芭菲"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/clubActivityData.txt 第 15 行（编号 14）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据item.txt 第 66 行（编号 65）"
+		},
+		{
+			"id": "activity-e15",
+			"names": {
+				"zh-Hans": "晚宴秀",
+				"zh-Hant": "晚餐秀",
+				"ja": "ディナーショー",
+				"en": "Dinner and a Show"
+			},
+			"stats": {
+				"unlock": "送给选手：皇家红茶",
+				"cost": "基础：54",
+				"skill": "皇家 +3",
+				"reward": "皇家红茶、脆皮烙菜、炸虾、刺身船、天妇罗、蛋糕"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/clubActivityData.txt 第 16 行（编号 15）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据item.txt 第 72 行（编号 71）"
+		},
+		{
+			"id": "activity-e16",
+			"names": {
+				"zh-Hans": "温泉旅行",
+				"zh-Hant": "溫泉旅行",
+				"ja": "温泉旅行",
+				"en": "Hot Springs Trip"
+			},
+			"stats": {
+				"cost": "基础：48",
+				"skill": "温泉 +3 治疗 +3",
+				"reward": "包子、牛奶、水煮蛋"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/clubActivityData.txt 第 17 行（编号 16）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "activity-e17",
+			"names": {
+				"zh-Hans": "马拉松大赛",
+				"zh-Hant": "馬拉松大賽",
+				"ja": "マラソン大会",
+				"en": "Marathon"
+			},
+			"stats": {
+				"cost": "基础：21",
+				"skill": "忍耐 +3 超人 +3",
+				"reward": "运动饮料、水"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/clubActivityData.txt 第 18 行（编号 17）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "activity-e18",
+			"names": {
+				"zh-Hans": "相扑教室",
+				"zh-Hant": "相撲教室",
+				"ja": "相撲教室",
+				"en": "Sumo Lessons"
+			},
+			"stats": {
+				"cost": "基础：37",
+				"skill": "相扑 +3",
+				"reward": "相扑火锅、咖喱、拉面、大块肉、牛排"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/clubActivityData.txt 第 19 行（编号 18）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "activity-e19",
+			"names": {
+				"zh-Hans": "山中静修",
+				"zh-Hant": "隱居山中",
+				"ja": "山ごもり",
+				"en": "Survival Hike"
+			},
+			"stats": {
+				"cost": "基础：40",
+				"skill": "怪物 +3 超人 +3",
+				"reward": "荞麦面、考伯沙拉、水、相机"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/clubActivityData.txt 第 20 行（编号 19）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "activity-e20",
+			"names": {
+				"zh-Hans": "瀑布修行",
+				"zh-Hant": "讓瀑布沖打",
+				"ja": "滝に打たれる",
+				"en": "Waterfall Meditation"
+			},
+			"stats": {
+				"cost": "基础：43",
+				"skill": "专注力 +3 超人 +3",
+				"reward": "烤鱼、石头、水"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/clubActivityData.txt 第 21 行（编号 20）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "activity-e21",
+			"names": {
+				"zh-Hans": "忍术合宿",
+				"zh-Hant": "忍術集訓",
+				"ja": "忍術合宿",
+				"en": "Ninja Training Camp"
+			},
+			"stats": {
+				"cost": "基础：54",
+				"skill": "忍者 +3",
+				"reward": "手里剑、包子、牡丹饼"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/clubActivityData.txt 第 22 行（编号 21）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "activity-e22",
+			"names": {
+				"zh-Hans": "极限跳伞",
+				"zh-Hant": "高空跳傘",
+				"ja": "スカイダイビング",
+				"en": "Skydiving"
+			},
+			"stats": {
+				"cost": "基础：65",
+				"skill": "胆量 +3 超人 +3",
+				"reward": "空中技巧攻略书、相机"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/clubActivityData.txt 第 23 行（编号 22）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "activity-e23",
+			"names": {
+				"zh-Hans": "游戏大会",
+				"zh-Hant": "電玩大賽",
+				"ja": "ゲーム大会",
+				"en": "Video Game Contest"
+			},
+			"stats": {
+				"cost": "基础：18",
+				"skill": "游戏 +3 专注力 +3",
+				"reward": "游戏手柄、游戏机"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/clubActivityData.txt 第 24 行（编号 23）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "activity-e24",
+			"names": {
+				"zh-Hans": "唱歌大会",
+				"zh-Hant": "卡拉OK大會",
+				"ja": "カラオケ大会",
+				"en": "Karaoke Contest"
+			},
+			"stats": {
+				"cost": "基础：19",
+				"skill": "歌 +3",
+				"reward": "麦克风、可丽饼、吐司"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/clubActivityData.txt 第 25 行（编号 24）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "activity-e25",
+			"names": {
+				"zh-Hans": "去猫咪咖啡馆",
+				"zh-Hant": "去貓咪咖啡廳",
+				"ja": "ネコ喫茶に行く",
+				"en": "Go to a Cat Cafe"
+			},
+			"stats": {
+				"cost": "基础：21",
+				"skill": "动物 +3 老虎 +3",
+				"reward": "逗猫棒、曲奇饼干"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/clubActivityData.txt 第 26 行（编号 25）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "activity-e26",
+			"names": {
+				"zh-Hans": "读书周",
+				"zh-Hant": "讀書週",
+				"ja": "読書週間",
+				"en": "Reading Week"
+			},
+			"stats": {
+				"cost": "基础：22",
+				"skill": "读书 +3 学习 +1",
+				"reward": "打击攻略书、摔投攻略书、关节技攻略书、空中技巧攻略书、待客心得、拳击攻略书、机器人的结构、柔术攻略书、漫画书、正义的教科书"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/clubActivityData.txt 第 27 行（编号 26）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "activity-e27",
+			"names": {
+				"zh-Hans": "坐禅",
+				"zh-Hant": "坐禪",
+				"ja": "座禅を組む",
+				"en": "Zen Session"
+			},
+			"stats": {
+				"cost": "基础：29",
+				"skill": "专注力 +3",
+				"reward": "豆腐、牡丹饼"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/clubActivityData.txt 第 28 行（编号 27）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "activity-e28",
+			"names": {
+				"zh-Hans": "宾果游戏大会",
+				"zh-Hant": "賓果大會",
+				"ja": "ビンゴ大会",
+				"en": "Bingo Night"
+			},
+			"stats": {
+				"cost": "基础：30",
+				"skill": "牌客 +3",
+				"reward": "魔方、国际象棋、吓人箱子"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/clubActivityData.txt 第 29 行（编号 28）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "activity-e29",
+			"names": {
+				"zh-Hans": "绘画展",
+				"zh-Hant": "繪畫展",
+				"ja": "絵画展",
+				"en": "Art Gallery Trip"
+			},
+			"stats": {
+				"unlock": "送给选手：颜料调色板",
+				"cost": "基础：30",
+				"skill": "艺术 +3",
+				"reward": "颜料调色板"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/clubActivityData.txt 第 30 行（编号 29）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据item.txt 第 100 行（编号 99）"
+		},
+		{
+			"id": "activity-e30",
+			"names": {
+				"zh-Hans": "共赴动物园",
+				"zh-Hant": "大家一起去動物園",
+				"ja": "みんなで動物園",
+				"en": "Zoo Trip"
+			},
+			"stats": {
+				"unlock": "送给选手：毛绒玩具",
+				"cost": "基础：32",
+				"skill": "动物 +3",
+				"reward": "饭团、三明治、相机、毛绒玩具"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/clubActivityData.txt 第 31 行（编号 30）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据item.txt 第 102 行（编号 101）"
+		},
+		{
+			"id": "activity-e31",
+			"names": {
+				"zh-Hans": "共同进行电影鉴赏",
+				"zh-Hant": "大家一起看電影",
+				"ja": "みんなで映画鑑賞",
+				"en": "Movie Night"
+			},
+			"stats": {
+				"cost": "基础：34",
+				"skill": "艺术 +3",
+				"reward": "不良少年心得、间谍知识、动画光盘"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/clubActivityData.txt 第 32 行（编号 31）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "activity-e32",
+			"names": {
+				"zh-Hans": "健身大会",
+				"zh-Hant": "健美大會",
+				"ja": "ボディビル大会",
+				"en": "Bodybuilding Competition"
+			},
+			"stats": {
+				"cost": "基础：37",
+				"skill": "肌肉 +3 超人 +3",
+				"reward": "烧肉盖饭、水煮蛋、西蓝花、鸡脯肉、蛋白果汁"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/clubActivityData.txt 第 33 行（编号 32）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "activity-e33",
+			"names": {
+				"zh-Hans": "魔术大会",
+				"zh-Hant": "魔術大會",
+				"ja": "マジック大会",
+				"en": "Magic Show"
+			},
+			"stats": {
+				"cost": "基础：38",
+				"skill": "魔术 +3",
+				"reward": "王牌、吓人箱子、毛绒玩具、魔方"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/clubActivityData.txt 第 34 行（编号 33）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "activity-e34",
+			"names": {
+				"zh-Hans": "整蛊大作战",
+				"zh-Hant": "整人大作戰",
+				"ja": "ドッキリ大作戦",
+				"en": "Operation: Punk'd"
+			},
+			"stats": {
+				"unlock": "送给选手：吓人箱子",
+				"cost": "基础：45",
+				"skill": "恶作剧 +3",
+				"reward": "吓人箱子、章鱼烧、邪恶的教科书"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/clubActivityData.txt 第 35 行（编号 34）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据item.txt 第 110 行（编号 109）"
+		},
+		{
+			"id": "activity-e35",
+			"names": {
+				"zh-Hans": "天文观测",
+				"zh-Hant": "天體觀測",
+				"ja": "天体観測",
+				"en": "Stargazing"
+			},
+			"stats": {
+				"unlock": "送给选手：星星碎片",
+				"cost": "基础：46",
+				"skill": "明星 +3",
+				"reward": "星星碎片、化石"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/clubActivityData.txt 第 36 行（编号 35）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据item.txt 第 133 行（编号 132）"
+		},
+		{
+			"id": "activity-e36",
+			"names": {
+				"zh-Hans": "舞会",
+				"zh-Hant": "舞會",
+				"ja": "ダンスパーティー",
+				"en": "Dance Party"
+			},
+			"stats": {
+				"cost": "基础：48",
+				"skill": "舞蹈 +3 皇家 +3 时装 +3",
+				"reward": "皇家红茶、袜子、领结"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/clubActivityData.txt 第 37 行（编号 36）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "activity-e37",
+			"names": {
+				"zh-Hans": "地区清洁活动",
+				"zh-Hant": "地區清掃活動",
+				"ja": "地域の清掃活動",
+				"en": "Town Cleanup Day"
+			},
+			"stats": {
+				"cost": "基础：15",
+				"skill": "清洁 +3 好人 +3",
+				"reward": "扫把"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/clubActivityData.txt 第 38 行（编号 37）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "activity-e38",
+			"names": {
+				"zh-Hans": "派发传单",
+				"zh-Hant": "發傳單",
+				"ja": "ビラ配り",
+				"en": "Pass Out Flyers"
+			},
+			"stats": {
+				"cost": "基础：17",
+				"skill": "宣传 +3",
+				"reward": "饭团、墨镜、领结"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/clubActivityData.txt 第 39 行（编号 38）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "activity-e39",
+			"names": {
+				"zh-Hans": "签名会",
+				"zh-Hant": "簽名會",
+				"ja": "サイン会",
+				"en": "Meet 'n' Greet"
+			},
+			"stats": {
+				"unlock": "送给选手：签名色卡",
+				"cost": "基础：21",
+				"skill": "喜欢小孩 +3",
+				"reward": "签名色卡"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/clubActivityData.txt 第 40 行（编号 39）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据item.txt 第 135 行（编号 134）"
+		},
+		{
+			"id": "activity-e40",
+			"names": {
+				"zh-Hans": "少儿体验活动",
+				"zh-Hant": "小小孩體驗會",
+				"ja": "チビッ子体験会",
+				"en": "Pint-Sized Pro Wrestlers' Club"
+			},
+			"stats": {
+				"cost": "基础：26",
+				"skill": "喜欢小孩 +3 指导 +3",
+				"reward": "炸鸡块、冰淇淋、甜甜圈、零食、布丁、爆米花、毛绒玩具、粉丝来信、吓人箱子、正义的教科书"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/clubActivityData.txt 第 41 行（编号 40）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "activity-e41",
+			"names": {
+				"zh-Hans": "规则讲座",
+				"zh-Hant": "禮節講座",
+				"ja": "マナー講座",
+				"en": "Etiquette Seminar"
+			},
+			"stats": {
+				"unlock": "送给选手：待客心得",
+				"cost": "基础：32",
+				"skill": "待客 +3 指导 +3 好人 +3 学习 +3",
+				"reward": "待客心得、正义的教科书"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/clubActivityData.txt 第 42 行（编号 41）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；另据item.txt 第 123 行（编号 122）"
+		},
+		{
+			"id": "activity-e42",
+			"names": {
+				"zh-Hans": "发布视频",
+				"zh-Hant": "發布影片",
+				"ja": "動画配信",
+				"en": "Live Stream"
+			},
+			"stats": {
+				"cost": "基础：37",
+				"skill": "网红 +3",
+				"reward": "拉面、冰淇淋、零食、墨镜、游戏手柄"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/clubActivityData.txt 第 43 行（编号 42）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "activity-e43",
+			"names": {
+				"zh-Hans": "用地扩张",
+				"zh-Hant": "擴張場地",
+				"ja": "敷地拡張",
+				"en": "Expand Gym"
+			},
+			"stats": {
+				"cost": "基础：50",
+				"reward": "哑铃、杠铃、扫把"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/clubActivityData.txt 第 44 行（编号 43）",
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		}
+	]
+}

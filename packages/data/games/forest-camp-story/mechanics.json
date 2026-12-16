@@ -1,0 +1,549 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "forest-camp-story",
+	"type": "mechanic",
+	"label": "露营地继承费用",
+	"columns": {
+		"cost": {
+			"label": "单次消耗",
+			"suffix": "点"
+		},
+		"amount": {
+			"label": "继承范围"
+		}
+	},
+	"items": [
+		{
+			"id": "mechanic-1",
+			"names": {
+				"zh-Hans": "资金",
+				"ja": "お金",
+				"zh-Hant": "金錢"
+			},
+			"stats": {
+				"cost": 100,
+				"amount": "100万"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/camp/02"
+		},
+		{
+			"id": "mechanic-2",
+			"names": {
+				"zh-Hans": "研究点数",
+				"ja": "研究ポイント",
+				"zh-Hant": "研究點數"
+			},
+			"otherNames": [
+				{
+					"name": "研究点",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"cost": 100,
+				"amount": "200点"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/camp/02"
+		},
+		{
+			"id": "mechanic-3",
+			"names": {
+				"zh-Hans": "营火",
+				"ja": "キャンプファイヤー",
+				"zh-Hant": "營火"
+			},
+			"stats": {
+				"cost": 5,
+				"amount": "每周目加1座"
+			},
+			"note": "开局即可设置。",
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/camp/02"
+		},
+		{
+			"id": "mechanic-4",
+			"names": {
+				"zh-Hans": "顾客的持有物",
+				"ja": "お客さんの所持品",
+				"zh-Hant": "客人的持有物品"
+			},
+			"otherNames": [
+				{
+					"name": "顾客物品",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"cost": 250,
+				"amount": "随身物品"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/camp/02"
+		},
+		{
+			"id": "mechanic-5",
+			"names": {
+				"zh-Hans": "商店商品",
+				"ja": "お店の商品レベル",
+				"en": "Product levels (min 1)",
+				"zh-Hant": "商品等級（最低1）"
+			},
+			"stats": {
+				"cost": 250,
+				"amount": "等级"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/camp/02"
+		},
+		{
+			"id": "mechanic-6",
+			"names": {
+				"zh-Hans": "设施等级",
+				"ja": "施設レベル",
+				"en": "Unlocked Facility levels (min 1)",
+				"zh-Hant": "已解鎖設施等級（最低1）"
+			},
+			"stats": {
+				"cost": 250,
+				"amount": "等级"
+			},
+			"note": "下一周目通关前若未再次解锁，相应等级会在后续周目重置。",
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/camp/02"
+		},
+		{
+			"id": "mechanic-7",
+			"names": {
+				"zh-Hans": "设施道具的强化度",
+				"ja": "施設のアイテム強化値",
+				"zh-Hant": "設施的道具強化值"
+			},
+			"otherNames": [
+				{
+					"name": "设施道具强化",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"cost": 250,
+				"amount": "强化值"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/camp/02"
+		},
+		{
+			"id": "mechanic-8",
+			"names": {
+				"zh-Hans": "使用费上升种子",
+				"ja": "利用料金アップの種",
+				"zh-Hant": "使用費提升種子"
+			},
+			"otherNames": [
+				{
+					"name": "收费提升种子",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"cost": 50,
+				"amount": "1颗"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/camp/02"
+		},
+		{
+			"id": "mechanic-9",
+			"names": {
+				"zh-Hans": "人气上升种子",
+				"ja": "人気アップの種",
+				"zh-Hant": "人氣提升種子"
+			},
+			"otherNames": [
+				{
+					"name": "人气提升种子",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"cost": 50,
+				"amount": "1颗"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/camp/02"
+		},
+		{
+			"id": "mechanic-10",
+			"names": {
+				"zh-Hans": "环境上升种子",
+				"ja": "環境アップの種",
+				"zh-Hant": "環境提升種子"
+			},
+			"otherNames": [
+				{
+					"name": "环境提升种子",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"cost": 50,
+				"amount": "1颗"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/camp/02"
+		},
+		{
+			"id": "mechanic-11",
+			"names": {
+				"zh-Hans": "郁金香",
+				"ja": "チューリップ",
+				"zh-Hant": "鬱金香"
+			},
+			"stats": {
+				"cost": 50,
+				"amount": "结算时库存全数"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/camp/02"
+		},
+		{
+			"id": "mechanic-12",
+			"names": {
+				"zh-Hans": "牵牛花",
+				"ja": "アサガオ",
+				"zh-Hant": "牽牛花"
+			},
+			"stats": {
+				"cost": 50,
+				"amount": "结算时库存全数"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/camp/02"
+		},
+		{
+			"id": "mechanic-13",
+			"names": {
+				"zh-Hans": "波斯菊",
+				"ja": "コスモス",
+				"zh-Hant": "大波斯菊"
+			},
+			"stats": {
+				"cost": 50,
+				"amount": "结算时库存全数"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/camp/02"
+		},
+		{
+			"id": "mechanic-14",
+			"names": {
+				"zh-Hans": "水仙",
+				"zh-Hant": "水仙",
+				"ja": "水仙"
+			},
+			"stats": {
+				"cost": 50,
+				"amount": "结算时库存全数"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/camp/02"
+		},
+		{
+			"id": "mechanic-15",
+			"names": {
+				"zh-Hans": "杜鹃花",
+				"ja": "ツツジ",
+				"zh-Hant": "杜鵑花"
+			},
+			"otherNames": [
+				{
+					"name": "杜鹃",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"cost": 50,
+				"amount": "结算时库存全数"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/camp/02"
+		},
+		{
+			"id": "mechanic-16",
+			"names": {
+				"zh-Hans": "睡莲",
+				"ja": "スイレン",
+				"zh-Hant": "睡蓮"
+			},
+			"stats": {
+				"cost": 50,
+				"amount": "结算时库存全数"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/camp/02"
+		},
+		{
+			"id": "mechanic-17",
+			"names": {
+				"zh-Hans": "仙人掌",
+				"zh-Hant": "仙人掌",
+				"ja": "サボテン"
+			},
+			"stats": {
+				"cost": 50,
+				"amount": "结算时库存全数"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/camp/02"
+		},
+		{
+			"id": "mechanic-18",
+			"names": {
+				"zh-Hans": "一串红",
+				"ja": "サルビア",
+				"zh-Hant": "一串紅"
+			},
+			"stats": {
+				"cost": 50,
+				"amount": "结算时库存全数"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/camp/02"
+		},
+		{
+			"id": "mechanic-19",
+			"names": {
+				"zh-Hans": "三色堇",
+				"ja": "パンジー",
+				"zh-Hant": "三色菫"
+			},
+			"stats": {
+				"cost": 50,
+				"amount": "结算时库存全数"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/camp/02"
+		},
+		{
+			"id": "mechanic-20",
+			"names": {
+				"zh-Hans": "万寿菊",
+				"ja": "マリーゴールド",
+				"zh-Hant": "萬壽菊"
+			},
+			"stats": {
+				"cost": 50,
+				"amount": "结算时库存全数"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/camp/02"
+		},
+		{
+			"id": "mechanic-21",
+			"names": {
+				"zh-Hans": "油菜花",
+				"zh-Hant": "油菜花",
+				"ja": "菜の花"
+			},
+			"stats": {
+				"cost": 50,
+				"amount": "结算时库存全数"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/camp/02"
+		},
+		{
+			"id": "mechanic-22",
+			"names": {
+				"zh-Hans": "绣球花",
+				"ja": "アジサイ",
+				"zh-Hant": "繡球花"
+			},
+			"stats": {
+				"cost": 50,
+				"amount": "结算时库存全数"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/camp/02"
+		},
+		{
+			"id": "mechanic-23",
+			"names": {
+				"zh-Hans": "竹林",
+				"zh-Hant": "竹林",
+				"ja": "竹やぶ"
+			},
+			"stats": {
+				"cost": 50,
+				"amount": "结算时库存全数"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/camp/02"
+		},
+		{
+			"id": "mechanic-24",
+			"names": {
+				"zh-Hans": "松树",
+				"ja": "松",
+				"zh-Hant": "松樹"
+			},
+			"stats": {
+				"cost": 50,
+				"amount": "结算时库存全数"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/camp/02"
+		},
+		{
+			"id": "mechanic-25",
+			"names": {
+				"zh-Hans": "樱花树",
+				"ja": "桜",
+				"zh-Hant": "櫻樹"
+			},
+			"otherNames": [
+				{
+					"name": "樱树",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"cost": 50,
+				"amount": "结算时库存全数"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/camp/02"
+		},
+		{
+			"id": "mechanic-26",
+			"names": {
+				"zh-Hans": "枫树",
+				"ja": "楓",
+				"zh-Hant": "楓樹"
+			},
+			"stats": {
+				"cost": 50,
+				"amount": "结算时库存全数"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/camp/02"
+		},
+		{
+			"id": "mechanic-27",
+			"names": {
+				"zh-Hans": "桃子树",
+				"zh-Hant": "桃子",
+				"ja": "桃"
+			},
+			"otherNames": [
+				{
+					"name": "桃树",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"cost": 50,
+				"amount": "结算时库存全数"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/camp/02"
+		},
+		{
+			"id": "mechanic-28",
+			"names": {
+				"zh-Hans": "香蕉树",
+				"zh-Hant": "香蕉",
+				"ja": "バナナ"
+			},
+			"stats": {
+				"cost": 50,
+				"amount": "结算时库存全数"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/camp/02"
+		},
+		{
+			"id": "mechanic-29",
+			"names": {
+				"zh-Hans": "柿子树",
+				"zh-Hant": "柿子",
+				"ja": "柿"
+			},
+			"otherNames": [
+				{
+					"name": "柿树",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"cost": 50,
+				"amount": "结算时库存全数"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/camp/02"
+		},
+		{
+			"id": "mechanic-30",
+			"names": {
+				"zh-Hans": "苹果树",
+				"zh-Hant": "蘋果",
+				"ja": "リンゴ"
+			},
+			"stats": {
+				"cost": 50,
+				"amount": "结算时库存全数"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/camp/02"
+		},
+		{
+			"id": "mechanic-31",
+			"names": {
+				"zh-Hans": "白檀",
+				"zh-Hant": "灰木",
+				"ja": "ハイノキ"
+			},
+			"stats": {
+				"cost": 50,
+				"amount": "结算时库存全数"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/camp/02"
+		},
+		{
+			"id": "mechanic-32",
+			"names": {
+				"zh-Hans": "欧丁香",
+				"ja": "ライラック",
+				"zh-Hant": "紫丁香"
+			},
+			"otherNames": [
+				{
+					"name": "丁香",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"cost": 50,
+				"amount": "结算时库存全数"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/camp/02"
+		},
+		{
+			"id": "mechanic-33",
+			"names": {
+				"zh-Hans": "白玫瑰",
+				"zh-Hant": "白玫瑰",
+				"ja": "白バラ"
+			},
+			"stats": {
+				"cost": 50,
+				"amount": "结算时库存全数"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/camp/02"
+		}
+	]
+}

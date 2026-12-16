@@ -1,0 +1,690 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "ninja-village",
+	"type": "facility",
+	"label": "生产、住宅与店铺",
+	"columns": {
+		"cost": {
+			"label": "建造费"
+		},
+		"monthly": {
+			"label": "每月维持费"
+		},
+		"power": {
+			"label": "基础能力"
+		},
+		"stock": {
+			"label": "库存上限"
+		},
+		"energy": {
+			"label": "体力上限"
+		},
+		"goods": {
+			"label": "产出或出售商品"
+		},
+		"bonus": {
+			"label": "紧邻加成"
+		}
+	},
+	"items": [
+		{
+			"id": "facility-110",
+			"names": {
+				"zh-Hans": "工房",
+				"ja": "工房",
+				"en": "Workshop",
+				"zh-Hant": "工房"
+			},
+			"category": "生产",
+			"stats": {
+				"cost": 100,
+				"monthly": 5,
+				"power": "生产力 10",
+				"stock": 2,
+				"goods": "所有商品"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 14 行（编号 110）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据 language/NinjaVillage_SC.csv #00921",
+			"unlock": {
+				"zh-Hans": "初期经营教学中，朝龙家族的土地上已有工房和点心店。"
+			},
+			"description": {
+				"zh-Hans": "用材料制作商品"
+			}
+		},
+		{
+			"id": "facility-103",
+			"names": {
+				"zh-Hans": "农田",
+				"zh-Hant": "田地",
+				"ja": "畑",
+				"en": "Field"
+			},
+			"category": "生产",
+			"stats": {
+				"cost": 10,
+				"monthly": 2,
+				"power": "生产力 8",
+				"stock": 6,
+				"goods": "食材"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 15 行（编号 103）",
+			"sourceVersion": "Switch 版 v7（更新 458752）",
+			"unlock": {
+				"zh-Hans": "开局即可建造"
+			},
+			"description": {
+				"zh-Hans": "生产材料“食材”"
+			}
+		},
+		{
+			"id": "facility-104",
+			"names": {
+				"zh-Hans": "水田",
+				"zh-Hant": "水田",
+				"ja": "水田",
+				"en": "Rice Paddy"
+			},
+			"category": "生产",
+			"stats": {
+				"cost": 100,
+				"monthly": 5,
+				"power": "生产力 15",
+				"stock": 10,
+				"goods": "食材"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 16 行（编号 104）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据 items.txt 第 9 行",
+			"unlock": {
+				"zh-Hans": "花600研究水田，再按地块支付建造费。"
+			},
+			"description": {
+				"zh-Hans": "大量生产“食材”"
+			}
+		},
+		{
+			"id": "facility-111",
+			"names": {
+				"zh-Hans": "木材场",
+				"zh-Hant": "木材放置場",
+				"ja": "材木置き場",
+				"en": "Lumber Depot"
+			},
+			"category": "生产",
+			"stats": {
+				"cost": 100,
+				"monthly": 5,
+				"power": "生产力 10",
+				"stock": 15,
+				"goods": "木材"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 17 行（编号 111）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据 events.txt 第 45 行（编号 148）、language/NinjaVillage_SC.csv #00937",
+			"unlock": {
+				"zh-Hans": "在新土地发现树木后开放建造。"
+			},
+			"description": {
+				"zh-Hans": "从附近的树木采伐木材"
+			}
+		},
+		{
+			"id": "facility-112",
+			"names": {
+				"zh-Hans": "矿场",
+				"zh-Hant": "礦石放置場",
+				"ja": "鉱石置き場",
+				"en": "Ore Depot"
+			},
+			"category": "生产",
+			"stats": {
+				"cost": 100,
+				"monthly": 5,
+				"power": "生产力 10",
+				"stock": 15,
+				"goods": "矿石、金块"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 18 行（编号 112）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据 events.txt 第 46 行（编号 149）、language/NinjaVillage_SC.csv #00938",
+			"unlock": {
+				"zh-Hans": "发现矿坑后开放建造。"
+			},
+			"description": {
+				"zh-Hans": "从附近的矿坑采掘矿石"
+			}
+		},
+		{
+			"id": "facility-4",
+			"names": {
+				"zh-Hans": "树木",
+				"zh-Hant": "樹木",
+				"ja": "樹木",
+				"en": "Tree"
+			},
+			"category": "环境与道路",
+			"stats": {
+				"cost": 50
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 19 行（编号 4）",
+			"sourceVersion": "Switch 版 v7（更新 458752）",
+			"description": {
+				"zh-Hans": "附近有木材场的话就可以获得木材"
+			}
+		},
+		{
+			"id": "facility-10",
+			"names": {
+				"zh-Hans": "矿坑",
+				"zh-Hant": "礦坑",
+				"ja": "坑道",
+				"en": "Mine"
+			},
+			"category": "环境与道路",
+			"stats": {
+				"cost": 150
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 20 行（编号 10）",
+			"sourceVersion": "Switch 版 v7（更新 458752）",
+			"description": {
+				"zh-Hans": "附近有矿场的话就可以采掘矿石"
+			}
+		},
+		{
+			"id": "facility-11",
+			"names": {
+				"zh-Hans": "金矿",
+				"zh-Hant": "金礦",
+				"ja": "金鉱",
+				"en": "Gold Mine"
+			},
+			"category": "环境与道路",
+			"stats": {
+				"cost": 200
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 21 行（编号 11）",
+			"sourceVersion": "Switch 版 v7（更新 458752）",
+			"description": {
+				"zh-Hans": "附近有矿场的话就可以采掘金块"
+			}
+		},
+		{
+			"id": "facility-50",
+			"names": {
+				"zh-Hans": "田间小道",
+				"zh-Hant": "田間小道",
+				"ja": "あぜ道",
+				"en": "Footpath"
+			},
+			"category": "环境与道路",
+			"stats": {
+				"cost": 5
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 22 行（编号 50）",
+			"sourceVersion": "Switch 版 v7（更新 458752）",
+			"unlock": {
+				"zh-Hans": "开局即可建造"
+			},
+			"description": {
+				"zh-Hans": "村民和旅客通行的道路。"
+			}
+		},
+		{
+			"id": "facility-31",
+			"names": {
+				"zh-Hans": "桥梁",
+				"zh-Hant": "橋樑",
+				"ja": "橋",
+				"en": "Bridge"
+			},
+			"category": "环境与道路",
+			"stats": {
+				"cost": 500
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 23 行（编号 31）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据 items.txt 第 6 行",
+			"note": "建造费取自 A19 原表 chips.txt 第31号，另计研究费。",
+			"unlock": {
+				"zh-Hans": "花1200研究桥梁后开放建造。"
+			},
+			"description": {
+				"zh-Hans": "可以越过河流"
+			}
+		},
+		{
+			"id": "facility-100",
+			"names": {
+				"zh-Hans": "农舍",
+				"zh-Hant": "農民",
+				"ja": "農家",
+				"en": "Farmhouse"
+			},
+			"category": "住宅",
+			"stats": {
+				"cost": 40,
+				"monthly": 2,
+				"power": "回复力 10",
+				"energy": 20
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 24 行（编号 100）",
+			"sourceVersion": "Switch 版 v7（更新 458752）",
+			"unlock": {
+				"zh-Hans": "开局即可建造"
+			},
+			"description": {
+				"zh-Hans": "居民用来回复体力的休息处"
+			}
+		},
+		{
+			"id": "facility-101",
+			"names": {
+				"zh-Hans": "宅邸",
+				"zh-Hant": "宅邸",
+				"ja": "屋敷",
+				"en": "House"
+			},
+			"category": "住宅",
+			"stats": {
+				"cost": 100,
+				"monthly": 5,
+				"power": "回复力 18",
+				"energy": 35
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 25 行（编号 101）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据 items.txt 第 7 行",
+			"unlock": {
+				"zh-Hans": "花800研究宅邸，完成后即可建造。"
+			},
+			"description": {
+				"zh-Hans": "劳动效率是住在农舍时的1.5倍"
+			}
+		},
+		{
+			"id": "facility-102",
+			"names": {
+				"zh-Hans": "豪宅",
+				"zh-Hant": "豪宅",
+				"ja": "豪邸",
+				"en": "Mansion"
+			},
+			"category": "住宅",
+			"stats": {
+				"cost": 200,
+				"monthly": 10,
+				"power": "回复力 25",
+				"energy": 50
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 26 行（编号 102）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据 items.txt 第 8 行",
+			"unlock": {
+				"zh-Hans": "花1600研究豪宅，完成后即可建造。"
+			},
+			"description": {
+				"zh-Hans": "劳动效率是住在农舍时的2倍"
+			}
+		},
+		{
+			"id": "facility-7",
+			"names": {
+				"zh-Hans": "樱花树",
+				"zh-Hant": "櫻花樹",
+				"ja": "桜の木",
+				"en": "Cherry Tree"
+			},
+			"category": "装饰",
+			"stats": {
+				"cost": 20,
+				"bonus": "+4：农舍、宅邸、豪宅、农田、水田、木材场、矿场、点心店、茶馆、餐馆、特产店、道具店、和服店、铁匠铺、小饰品店、书画店、工房"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 27 行（编号 7）",
+			"sourceVersion": "Switch 版 v7（更新 458752）",
+			"unlock": {
+				"zh-Hans": "开局即可建造"
+			}
+		},
+		{
+			"id": "facility-123",
+			"names": {
+				"zh-Hans": "花圃",
+				"zh-Hant": "花圃",
+				"ja": "お花畑",
+				"en": "Flower Garden"
+			},
+			"category": "装饰",
+			"stats": {
+				"cost": 100,
+				"bonus": "+10：点心店、茶馆、餐馆、特产店、道具店、和服店、铁匠铺、小饰品店、书画店；+6：农舍、宅邸、豪宅；+4：农田、水田、木材场、矿场、工房"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 28 行（编号 123）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据 items.txt 第 18 行",
+			"unlock": {
+				"zh-Hans": "在商店购买花圃，首次花100，之后每买一次涨60。"
+			}
+		},
+		{
+			"id": "facility-124",
+			"names": {
+				"zh-Hans": "水井",
+				"zh-Hant": "井",
+				"ja": "井戸",
+				"en": "Well"
+			},
+			"category": "装饰",
+			"stats": {
+				"cost": 150,
+				"bonus": "+10：农田、水田、木材场、矿场、工房；+6：农舍、宅邸、豪宅；+4：点心店、茶馆、餐馆、特产店、道具店、和服店、铁匠铺、小饰品店、书画店"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 29 行（编号 124）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据 items.txt 第 20 行",
+			"unlock": {
+				"zh-Hans": "在商店购买水井，首次花200，之后每买一次涨160。"
+			}
+		},
+		{
+			"id": "facility-125",
+			"names": {
+				"zh-Hans": "庭院",
+				"zh-Hant": "庭院",
+				"ja": "庭園",
+				"en": "Garden"
+			},
+			"category": "装饰",
+			"stats": {
+				"cost": 200,
+				"bonus": "+10：农舍、宅邸、豪宅；+6：点心店、茶馆、餐馆、特产店、道具店、和服店、铁匠铺、小饰品店、书画店；+4：农田、水田、木材场、矿场、工房"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 30 行（编号 125）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据 items.txt 第 21 行、imperial.txt 第 13 行",
+			"unlock": {
+				"zh-Hans": "演习场达到Lv21可获庭院奖励。在商店购买时，首次花250，之后每买一次涨240。"
+			}
+		},
+		{
+			"id": "facility-126",
+			"names": {
+				"zh-Hans": "稻草人",
+				"zh-Hant": "稻草人",
+				"ja": "かかし",
+				"en": "Scarecrow"
+			},
+			"category": "装饰",
+			"stats": {
+				"cost": 100,
+				"bonus": "+10：农田、水田；+6：农舍；+4：宅邸、豪宅、木材场、矿场、点心店、茶馆、餐馆、特产店、道具店、和服店、铁匠铺、小饰品店、书画店、工房"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 31 行（编号 126）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据 items.txt 第 19 行",
+			"unlock": {
+				"zh-Hans": "在商店购买稻草人，首次花150，之后每买一次涨100。"
+			}
+		},
+		{
+			"id": "facility-127",
+			"names": {
+				"zh-Hans": "祭典太鼓",
+				"zh-Hant": "祭典太鼓",
+				"ja": "祭太鼓",
+				"en": "Festival Drum"
+			},
+			"category": "装饰",
+			"stats": {
+				"cost": 300,
+				"monthly": 10,
+				"bonus": "+15：农田、水田、木材场、矿场、工房；+8：点心店、茶馆、餐馆、特产店、道具店、和服店、铁匠铺、小饰品店、书画店；-5：农舍、宅邸、豪宅"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 32 行（编号 127）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据 items.txt 第 22 行",
+			"unlock": {
+				"zh-Hans": "在商店购买祭典太鼓，首次花500，之后每买一次涨440。"
+			}
+		},
+		{
+			"id": "facility-128",
+			"names": {
+				"zh-Hans": "烟花筒",
+				"zh-Hant": "煙火筒",
+				"ja": "花火筒",
+				"en": "Fireworks"
+			},
+			"category": "装饰",
+			"stats": {
+				"cost": 250,
+				"monthly": 20,
+				"bonus": "+15：点心店、茶馆、餐馆、特产店、道具店、和服店、铁匠铺、小饰品店、书画店；+4：农田、水田、木材场、矿场、工房；-5：农舍、宅邸、豪宅"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 33 行（编号 128）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据 items.txt 第 23 行",
+			"unlock": {
+				"zh-Hans": "在商店购买烟花筒，首次花600，之后每买一次涨500。"
+			}
+		},
+		{
+			"id": "facility-108",
+			"names": {
+				"zh-Hans": "点心店",
+				"zh-Hant": "點心店",
+				"ja": "茶店",
+				"en": "Tea Shop"
+			},
+			"category": "店铺",
+			"stats": {
+				"cost": 50,
+				"monthly": 5,
+				"power": "销售力 16",
+				"stock": 10,
+				"goods": "红豆大福饼、年糕小豆粥、甘薯羊羹、玉露"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 34 行（编号 108）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据 language/NinjaVillage_SC.csv #00921",
+			"unlock": {
+				"zh-Hans": "初期经营教学中，朝龙家族的土地上已有点心店和工房。"
+			},
+			"description": {
+				"zh-Hans": "销售在旅客之间大有人气的甜点"
+			}
+		},
+		{
+			"id": "facility-109",
+			"names": {
+				"zh-Hans": "茶馆",
+				"zh-Hant": "茶館",
+				"ja": "酒屋",
+				"en": "Tofu Shop"
+			},
+			"category": "店铺",
+			"stats": {
+				"cost": 100,
+				"monthly": 10,
+				"power": "销售力 20",
+				"stock": 10,
+				"goods": "绿茶、红茶、麦茶、乌龙茶"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 35 行（编号 109）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据 items.txt 第 10 行",
+			"unlock": {
+				"zh-Hans": "花400研究茶馆，完成后即可建造。"
+			}
+		},
+		{
+			"id": "facility-116",
+			"names": {
+				"zh-Hans": "餐馆",
+				"zh-Hant": "餐館",
+				"ja": "めし屋",
+				"en": "Restaurant"
+			},
+			"category": "店铺",
+			"stats": {
+				"cost": 150,
+				"monthly": 15,
+				"power": "销售力 10",
+				"stock": 10,
+				"goods": "日式清汤、天妇罗、鳗鱼饭、盛舟海鲜"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 36 行（编号 116）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据 items.txt 第 11 行",
+			"unlock": {
+				"zh-Hans": "花800研究餐馆，完成后即可建造。"
+			}
+		},
+		{
+			"id": "facility-117",
+			"names": {
+				"zh-Hans": "特产店",
+				"zh-Hant": "特產店",
+				"ja": "土産屋",
+				"en": "Gift Shop"
+			},
+			"category": "店铺",
+			"stats": {
+				"cost": 100,
+				"monthly": 10,
+				"power": "销售力 12",
+				"stock": 10,
+				"goods": "风车、木芥子、不倒翁"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 37 行（编号 117）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据 items.txt 第 12 行",
+			"unlock": {
+				"zh-Hans": "花400研究特产店，完成后即可建造。"
+			}
+		},
+		{
+			"id": "facility-118",
+			"names": {
+				"zh-Hans": "道具店",
+				"zh-Hant": "道具店",
+				"ja": "道具屋",
+				"en": "Tool Shop"
+			},
+			"category": "店铺",
+			"stats": {
+				"cost": 100,
+				"monthly": 20,
+				"power": "销售力 4",
+				"stock": 10,
+				"goods": "漆碗、花瓶、信乐烧、土偶"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 38 行（编号 118）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据 items.txt 第 13 行",
+			"unlock": {
+				"zh-Hans": "花600研究道具店，完成后即可建造。"
+			}
+		},
+		{
+			"id": "facility-119",
+			"names": {
+				"zh-Hans": "和服店",
+				"zh-Hant": "和服店",
+				"ja": "呉服屋",
+				"en": "Clothing Shop"
+			},
+			"category": "店铺",
+			"stats": {
+				"cost": 250,
+				"monthly": 15,
+				"power": "销售力 3",
+				"stock": 10,
+				"goods": "绸缎、小袖、振袖、打挂"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 39 行（编号 119）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据 items.txt 第 14 行",
+			"unlock": {
+				"zh-Hans": "花1400研究和服店，完成后即可建造。"
+			}
+		},
+		{
+			"id": "facility-121",
+			"names": {
+				"zh-Hans": "铁匠铺",
+				"zh-Hant": "鍛造店",
+				"ja": "鍛冶屋",
+				"en": "Blacksmith"
+			},
+			"category": "店铺",
+			"stats": {
+				"cost": 200,
+				"monthly": 20,
+				"power": "销售力 3",
+				"stock": 10,
+				"goods": "镰刀、铁风铃、铁瓶、铁锅"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 40 行（编号 121）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据 items.txt 第 15 行",
+			"unlock": {
+				"zh-Hans": "花1000研究铁匠铺，完成后即可建造。"
+			}
+		},
+		{
+			"id": "facility-120",
+			"names": {
+				"zh-Hans": "小饰品店",
+				"zh-Hant": "小飾品店",
+				"ja": "小間物屋",
+				"en": "Fancy Goods Shop"
+			},
+			"category": "店铺",
+			"stats": {
+				"cost": 100,
+				"monthly": 50,
+				"power": "销售力 8",
+				"stock": 10,
+				"goods": "香粉、手镜、玉簪、金莳绘梳"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 41 行（编号 120）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据 items.txt 第 16 行",
+			"unlock": {
+				"zh-Hans": "花1200研究小饰品店，完成后即可建造。"
+			}
+		},
+		{
+			"id": "facility-122",
+			"names": {
+				"zh-Hans": "书画店",
+				"zh-Hant": "書畫店",
+				"ja": "絵草紙屋",
+				"en": "Art Shop"
+			},
+			"category": "店铺",
+			"stats": {
+				"cost": 100,
+				"monthly": 30,
+				"power": "销售力 6",
+				"stock": 10,
+				"goods": "锦绘、洒落本、平家物语"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 42 行（编号 122）",
+			"sourceVersion": "Switch 版 v7（更新 458752）；另据 items.txt 第 17 行",
+			"unlock": {
+				"zh-Hans": "花800研究书画店，完成后即可建造。"
+			}
+		}
+	]
+}

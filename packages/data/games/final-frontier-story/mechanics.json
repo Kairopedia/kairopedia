@@ -1,0 +1,483 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "final-frontier-story",
+	"type": "mechanic",
+	"label": "通关计分、评级与继承",
+	"columns": {
+		"cost": {
+			"label": "最低消耗",
+			"suffix": "点"
+		},
+		"mode": {
+			"label": "计价"
+		},
+		"maxPoints": {
+			"label": "计分上限（估算）"
+		},
+		"range": {
+			"label": "通关得分区间"
+		}
+	},
+	"items": [
+		{
+			"id": "mechanic-1",
+			"names": {
+				"zh-Hans": "飞行员能力值",
+				"ja": "パイロットのステータス",
+				"zh-Hant": "飛行員能力值"
+			},
+			"otherNames": [
+				{
+					"name": "飞行员属性",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"cost": 250,
+				"mode": "定额"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wakusei/02"
+		},
+		{
+			"id": "mechanic-2",
+			"names": {
+				"zh-Hans": "战斗机等级",
+				"ja": "戦闘機のレベル",
+				"zh-Hant": "戰鬥機等級"
+			},
+			"otherNames": [
+				{
+					"name": "战机等级",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"cost": 250,
+				"mode": "定额"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wakusei/02"
+		},
+		{
+			"id": "mechanic-3",
+			"names": {
+				"zh-Hans": "高科技芯片",
+				"ja": "ハイテクチップ",
+				"en": "Hi-Tech Chips",
+				"zh-Hant": "高科技晶片"
+			},
+			"stats": {
+				"cost": 250,
+				"mode": "定额"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wakusei/02"
+		},
+		{
+			"id": "mechanic-4",
+			"names": {
+				"zh-Hans": "设施强化值",
+				"ja": "施設の強化",
+				"en": "Facility Upgrades",
+				"zh-Hant": "設施強化值"
+			},
+			"otherNames": [
+				{
+					"name": "设施强化",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"cost": 250,
+				"mode": "定额"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wakusei/02"
+		},
+		{
+			"id": "mechanic-5",
+			"names": {
+				"zh-Hans": "装备研发杂志",
+				"ja": "装備開発マガジン",
+				"zh-Hant": "裝備開發雜誌"
+			},
+			"otherNames": [
+				{
+					"name": "装备开发杂志",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"cost": 95,
+				"mode": "定额"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wakusei/02"
+		},
+		{
+			"id": "mechanic-6",
+			"names": {
+				"zh-Hans": "机器人改良",
+				"ja": "ロボット改良",
+				"en": "Robot Enhancement",
+				"zh-Hant": "機器人改良"
+			},
+			"stats": {
+				"cost": 95,
+				"mode": "定额"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wakusei/02"
+		},
+		{
+			"id": "mechanic-7",
+			"names": {
+				"zh-Hans": "训练方法",
+				"zh-Hant": "訓練方法",
+				"ja": "訓練方法"
+			},
+			"stats": {
+				"cost": 95,
+				"mode": "定额"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wakusei/02"
+		},
+		{
+			"id": "mechanic-8",
+			"names": {
+				"zh-Hans": "宣传方法",
+				"ja": "宣伝方法",
+				"zh-Hant": "宣傳方法"
+			},
+			"stats": {
+				"cost": 95,
+				"mode": "定额"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wakusei/02"
+		},
+		{
+			"id": "mechanic-9",
+			"names": {
+				"zh-Hans": "徽章",
+				"zh-Hant": "徽章",
+				"ja": "バッジ",
+				"en": "Badges"
+			},
+			"stats": {
+				"cost": 95,
+				"mode": "定额"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wakusei/02"
+		},
+		{
+			"id": "mechanic-10",
+			"names": {
+				"zh-Hans": "道具",
+				"zh-Hant": "道具",
+				"ja": "アイテム",
+				"en": "Items"
+			},
+			"stats": {
+				"cost": 25,
+				"mode": "定额"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wakusei/02"
+		},
+		{
+			"id": "mechanic-11",
+			"names": {
+				"zh-Hans": "永不放弃",
+				"ja": "ネバーギブアップ",
+				"en": "Fighting Spirit",
+				"zh-Hant": "永不放棄"
+			},
+			"stats": {
+				"cost": 0,
+				"mode": "定额"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wakusei/02"
+		},
+		{
+			"id": "mechanic-12",
+			"names": {
+				"zh-Hans": "金钱",
+				"ja": "お金",
+				"zh-Hant": "金錢"
+			},
+			"otherNames": [
+				{
+					"name": "资金",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"cost": 15,
+				"mode": "起价"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wakusei/02"
+		},
+		{
+			"id": "mechanic-13",
+			"names": {
+				"zh-Hans": "资源",
+				"zh-Hant": "資源",
+				"ja": "資源"
+			},
+			"stats": {
+				"cost": 15,
+				"mode": "起价"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wakusei/02"
+		},
+		{
+			"id": "mechanic-14",
+			"names": {
+				"zh-Hans": "研究点数",
+				"ja": "研究ポイント",
+				"en": "Research Points",
+				"zh-Hant": "研究點數"
+			},
+			"otherNames": [
+				{
+					"name": "研究点",
+					"note": "原译名"
+				}
+			],
+			"stats": {
+				"cost": 15,
+				"mode": "起价"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/wakusei/02"
+		},
+		{
+			"id": "mechanic-cp0",
+			"names": {
+				"zh-Hans": "宜居行星排行榜计分"
+			},
+			"category": "计分项目",
+			"stats": {
+				"maxPoints": 175
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/clear_point.txt 第 2 行（编号 0）",
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 ranking.txt 第 2 行（编号 0）"
+		},
+		{
+			"id": "mechanic-cp1",
+			"names": {
+				"zh-Hans": "击坠排行榜计分"
+			},
+			"category": "计分项目",
+			"stats": {
+				"maxPoints": 175
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/clear_point.txt 第 3 行（编号 1）",
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 ranking.txt 第 3 行（编号 1）"
+		},
+		{
+			"id": "mechanic-cp2",
+			"names": {
+				"zh-Hans": "宇宙活动排名榜计分"
+			},
+			"category": "计分项目",
+			"stats": {
+				"maxPoints": 175
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/clear_point.txt 第 4 行（编号 2）",
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 ranking.txt 第 4 行（编号 2）"
+		},
+		{
+			"id": "mechanic-cp3",
+			"names": {
+				"zh-Hans": "热门基地排行榜计分"
+			},
+			"category": "计分项目",
+			"stats": {
+				"maxPoints": 175
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/clear_point.txt 第 5 行（编号 3）",
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 ranking.txt 第 5 行（编号 3）"
+		},
+		{
+			"id": "mechanic-cp4",
+			"names": {
+				"zh-Hans": "勋章计分"
+			},
+			"category": "计分项目",
+			"stats": {
+				"maxPoints": 175
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/clear_point.txt 第 6 行（编号 4）",
+			"sourceVersion": "Switch 版 v0（更新 0）"
+		},
+		{
+			"id": "mechanic-cp5",
+			"names": {
+				"zh-Hans": "人口计分"
+			},
+			"category": "计分项目",
+			"stats": {
+				"maxPoints": 175
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/clear_point.txt 第 7 行（编号 5）",
+			"sourceVersion": "Switch 版 v0（更新 0）"
+		},
+		{
+			"id": "mechanic-cp6",
+			"names": {
+				"zh-Hans": "任务完成计分"
+			},
+			"category": "计分项目",
+			"stats": {
+				"maxPoints": 175
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/clear_point.txt 第 8 行（编号 6）",
+			"sourceVersion": "Switch 版 v0（更新 0）"
+		},
+		{
+			"id": "mechanic-cp7",
+			"names": {
+				"zh-Hans": "好感度：地球人计分"
+			},
+			"category": "计分项目",
+			"stats": {
+				"maxPoints": 100
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/clear_point.txt 第 9 行（编号 7）",
+			"sourceVersion": "Switch 版 v0（更新 0）"
+		},
+		{
+			"id": "mechanic-cp8",
+			"names": {
+				"zh-Hans": "好感度：怪物计分"
+			},
+			"category": "计分项目",
+			"stats": {
+				"maxPoints": 100
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/clear_point.txt 第 10 行（编号 8）",
+			"sourceVersion": "Switch 版 v0（更新 0）"
+		},
+		{
+			"id": "mechanic-cp9",
+			"names": {
+				"zh-Hans": "已发现的景点计分"
+			},
+			"category": "计分项目",
+			"stats": {
+				"maxPoints": 75
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/clear_point.txt 第 11 行（编号 9）",
+			"sourceVersion": "Switch 版 v0（更新 0）"
+		},
+		{
+			"id": "mechanic-gr1",
+			"names": {
+				"zh-Hans": "通关评级 1"
+			},
+			"category": "通关评级",
+			"stats": {
+				"range": "0～99点"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/suuchi.txt 第 30 行（编号 28）",
+			"sourceVersion": "Switch 版 v0（更新 0）"
+		},
+		{
+			"id": "mechanic-gr2",
+			"names": {
+				"zh-Hans": "通关评级 2"
+			},
+			"category": "通关评级",
+			"stats": {
+				"range": "100～299点"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/suuchi.txt 第 31 行（编号 29）",
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 suuchi.txt 第 30 行（编号 28）"
+		},
+		{
+			"id": "mechanic-gr3",
+			"names": {
+				"zh-Hans": "通关评级 3"
+			},
+			"category": "通关评级",
+			"stats": {
+				"range": "300～499点"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/suuchi.txt 第 32 行（编号 30）",
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 suuchi.txt 第 31 行（编号 29）"
+		},
+		{
+			"id": "mechanic-gr4",
+			"names": {
+				"zh-Hans": "通关评级 4"
+			},
+			"category": "通关评级",
+			"stats": {
+				"range": "500～799点"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/suuchi.txt 第 33 行（编号 31）",
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 suuchi.txt 第 32 行（编号 30）"
+		},
+		{
+			"id": "mechanic-gr5",
+			"names": {
+				"zh-Hans": "通关评级 5"
+			},
+			"category": "通关评级",
+			"stats": {
+				"range": "800～1099点"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/suuchi.txt 第 34 行（编号 32）",
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 suuchi.txt 第 33 行（编号 31）"
+		},
+		{
+			"id": "mechanic-gr6",
+			"names": {
+				"zh-Hans": "通关评级 6"
+			},
+			"category": "通关评级",
+			"stats": {
+				"range": "1100～1489点"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/suuchi.txt 第 35 行（编号 33）",
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 suuchi.txt 第 34 行（编号 32）"
+		},
+		{
+			"id": "mechanic-gr7",
+			"names": {
+				"zh-Hans": "通关评级 7"
+			},
+			"category": "通关评级",
+			"stats": {
+				"range": "1490～9998点"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/suuchi.txt 第 36 行（编号 34）",
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 suuchi.txt 第 35 行（编号 33）"
+		}
+	]
+}

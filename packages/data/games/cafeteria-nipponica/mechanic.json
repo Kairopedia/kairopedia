@@ -1,0 +1,40 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "cafeteria-nipponica",
+	"type": "mechanic",
+	"label": "第16年3月底的周目继承",
+	"columns": {
+		"keep": {
+			"label": "保留内容"
+		},
+		"reset": {
+			"label": "不保留的内容"
+		}
+	},
+	"items": [
+		{
+			"id": "staff-carryover",
+			"names": {
+				"zh-Hans": "店员能力与月薪继承"
+			},
+			"stats": {
+				"keep": "普通店员和特别店员都保留能力与职业等级。普通店员还保留月薪。",
+				"reset": "特别店员的月薪恢复到签约时的金额。"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/restaurant/02#k1e0342a"
+		},
+		{
+			"id": "menu-carryover",
+			"names": {
+				"zh-Hans": "菜品参数与食谱图鉴继承"
+			},
+			"stats": {
+				"keep": "保留结算前改良的菜品参数。只有 SP 版还保留食谱图鉴。",
+				"reset": "已经做好的菜品和购入的食材不会带到下一周目。"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/restaurant/02"
+		}
+	]
+}

@@ -1,0 +1,1333 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "magicians-saga",
+	"type": "mechanic",
+	"label": "店铺扩充与采购预算（暂译）",
+	"columns": {
+		"level": {
+			"label": "店铺等级"
+		},
+		"count": {
+			"label": "本级新增数"
+		},
+		"total": {
+			"label": "截至本级共计"
+		},
+		"stock": {
+			"label": "新增伙伴或商品"
+		},
+		"cheapest": {
+			"label": "最低价选择"
+		},
+		"hire": {
+			"label": "本级全部雇用（水晶）"
+		},
+		"buy": {
+			"label": "本级全购（金币）"
+		},
+		"chest": {
+			"label": "也可从宝箱获得"
+		},
+		"save": {
+			"label": "用宝箱替代购买可省（金币）"
+		},
+		"net": {
+			"label": "拿齐对应宝箱后补购（金币）"
+		},
+		"shop": {
+			"label": "对应店铺"
+		}
+	},
+	"items": [
+		{
+			"id": "mechanic-inn-1",
+			"names": {
+				"zh-Hans": "酒馆 1 级",
+				"ja": "酒場 Lv.1",
+				"en": "Inn Lv.1"
+			},
+			"category": "酒馆",
+			"stats": {
+				"level": 1,
+				"count": 6,
+				"total": 6,
+				"stock": "学徒、棍棒手、弓手、老师傅、杂技师、骑士",
+				"cheapest": "学徒 · 100 水晶",
+				"hire": 1800,
+				"shop": "酒馆"
+			},
+			"note": "仅计本级新增伙伴的雇用费，不含住房、建店和升级费用。",
+			"verified": false,
+			"source": "Android 1.4.0 日英原表 UnlockShop ID 4、Chara ID 1、2、3、4、5、6；简中暂译。等级与价格沿用伙伴目录，按本级新增项合计：https://wikiwiki.jp/kairoparknew/wizardquest/05",
+			"tags": [
+				"facility-5",
+				"character-1",
+				"character-2",
+				"character-3",
+				"character-4",
+				"character-5",
+				"character-6"
+			]
+		},
+		{
+			"id": "mechanic-inn-2",
+			"names": {
+				"zh-Hans": "酒馆 2 级",
+				"ja": "酒場 Lv.2",
+				"en": "Inn Lv.2"
+			},
+			"category": "酒馆",
+			"stats": {
+				"level": 2,
+				"count": 3,
+				"total": 9,
+				"stock": "商人、厨师、枪手",
+				"cheapest": "商人 · 600 水晶",
+				"hire": 2000,
+				"shop": "酒馆"
+			},
+			"note": "仅计本级新增伙伴的雇用费，不含住房、建店和升级费用。",
+			"verified": false,
+			"source": "Android 1.4.0 日英原表 UnlockShop ID 4、Chara ID 7、8、9；简中暂译。等级与价格沿用伙伴目录，按本级新增项合计：https://wikiwiki.jp/kairoparknew/wizardquest/05",
+			"tags": [
+				"facility-5",
+				"character-7",
+				"character-8",
+				"character-9"
+			]
+		},
+		{
+			"id": "mechanic-inn-3",
+			"names": {
+				"zh-Hans": "酒馆 3 级",
+				"ja": "酒場 Lv.3",
+				"en": "Inn Lv.3"
+			},
+			"category": "酒馆",
+			"stats": {
+				"level": 3,
+				"count": 3,
+				"total": 12,
+				"stock": "冒险家、狙击手、行商",
+				"cheapest": "冒险家 · 800 水晶",
+				"hire": 2650,
+				"shop": "酒馆"
+			},
+			"note": "仅计本级新增伙伴的雇用费，不含住房、建店和升级费用。",
+			"verified": false,
+			"source": "Android 1.4.0 日英原表 UnlockShop ID 4、Chara ID 10、11、12；简中暂译。等级与价格沿用伙伴目录，按本级新增项合计：https://wikiwiki.jp/kairoparknew/wizardquest/05",
+			"tags": [
+				"facility-5",
+				"character-10",
+				"character-11",
+				"character-12"
+			]
+		},
+		{
+			"id": "mechanic-inn-4",
+			"names": {
+				"zh-Hans": "酒馆 4 级",
+				"ja": "酒場 Lv.4",
+				"en": "Inn Lv.4"
+			},
+			"category": "酒馆",
+			"stats": {
+				"level": 4,
+				"count": 3,
+				"total": 15,
+				"stock": "功夫少女、探险家、红骑士",
+				"cheapest": "功夫少女 · 1000 水晶",
+				"hire": 3250,
+				"shop": "酒馆"
+			},
+			"note": "仅计本级新增伙伴的雇用费，不含住房、建店和升级费用。",
+			"verified": false,
+			"source": "Android 1.4.0 日英原表 UnlockShop ID 4、Chara ID 13、14、15；简中暂译。等级与价格沿用伙伴目录，按本级新增项合计：https://wikiwiki.jp/kairoparknew/wizardquest/05",
+			"tags": [
+				"facility-5",
+				"character-13",
+				"character-14",
+				"character-15"
+			]
+		},
+		{
+			"id": "mechanic-inn-5",
+			"names": {
+				"zh-Hans": "酒馆 5 级",
+				"ja": "酒場 Lv.5",
+				"en": "Inn Lv.5"
+			},
+			"category": "酒馆",
+			"stats": {
+				"level": 5,
+				"count": 3,
+				"total": 18,
+				"stock": "重骑士、魔女、小丑",
+				"cheapest": "重骑士 · 1250 水晶",
+				"hire": 3900,
+				"shop": "酒馆"
+			},
+			"note": "仅计本级新增伙伴的雇用费，不含住房、建店和升级费用。",
+			"verified": false,
+			"source": "Android 1.4.0 日英原表 UnlockShop ID 4、Chara ID 16、17、18；简中暂译。等级与价格沿用伙伴目录，按本级新增项合计：https://wikiwiki.jp/kairoparknew/wizardquest/05",
+			"tags": [
+				"facility-5",
+				"character-16",
+				"character-17",
+				"character-18"
+			]
+		},
+		{
+			"id": "mechanic-inn-6",
+			"names": {
+				"zh-Hans": "酒馆 6 级",
+				"ja": "酒場 Lv.6",
+				"en": "Inn Lv.6"
+			},
+			"category": "酒馆",
+			"stats": {
+				"level": 6,
+				"count": 3,
+				"total": 21,
+				"stock": "雷骑士、勇者、王子",
+				"cheapest": "雷骑士 · 1450 水晶",
+				"hire": 4650,
+				"shop": "酒馆"
+			},
+			"note": "仅计本级新增伙伴的雇用费，不含住房、建店和升级费用。",
+			"verified": false,
+			"source": "Android 1.4.0 日英原表 UnlockShop ID 4、Chara ID 19、20、21；简中暂译。等级与价格沿用伙伴目录，按本级新增项合计：https://wikiwiki.jp/kairoparknew/wizardquest/05",
+			"tags": [
+				"facility-5",
+				"character-19",
+				"character-20",
+				"character-21"
+			]
+		},
+		{
+			"id": "mechanic-inn-7",
+			"names": {
+				"zh-Hans": "酒馆 7 级",
+				"ja": "酒場 Lv.7",
+				"en": "Inn Lv.7"
+			},
+			"category": "酒馆",
+			"stats": {
+				"level": 7,
+				"count": 3,
+				"total": 24,
+				"stock": "女勇者、人鱼、传说勇者",
+				"cheapest": "女勇者 · 1750 水晶",
+				"hire": 5550,
+				"shop": "酒馆"
+			},
+			"note": "仅计本级新增伙伴的雇用费，不含住房、建店和升级费用。",
+			"verified": false,
+			"source": "Android 1.4.0 日英原表 UnlockShop ID 4、Chara ID 22、23、24；简中暂译。等级与价格沿用伙伴目录，按本级新增项合计：https://wikiwiki.jp/kairoparknew/wizardquest/05",
+			"tags": [
+				"facility-5",
+				"character-22",
+				"character-23",
+				"character-24"
+			]
+		},
+		{
+			"id": "mechanic-inn-8",
+			"names": {
+				"zh-Hans": "酒馆 8 级",
+				"ja": "酒場 Lv.8",
+				"en": "Inn Lv.8"
+			},
+			"category": "酒馆",
+			"stats": {
+				"level": 8,
+				"count": 3,
+				"total": 27,
+				"stock": "忍者、摔跤手、骷髅",
+				"cheapest": "忍者 · 2050 水晶",
+				"hire": 6450,
+				"shop": "酒馆"
+			},
+			"note": "仅计本级新增伙伴的雇用费，不含住房、建店和升级费用。",
+			"verified": false,
+			"source": "Android 1.4.0 日英原表 UnlockShop ID 4、Chara ID 25、26、27；简中暂译。等级与价格沿用伙伴目录，按本级新增项合计：https://wikiwiki.jp/kairoparknew/wizardquest/05",
+			"tags": [
+				"facility-5",
+				"character-25",
+				"character-26",
+				"character-27"
+			]
+		},
+		{
+			"id": "mechanic-inn-9",
+			"names": {
+				"zh-Hans": "酒馆 9 级",
+				"ja": "酒場 Lv.9",
+				"en": "Inn Lv.9"
+			},
+			"category": "酒馆",
+			"stats": {
+				"level": 9,
+				"count": 3,
+				"total": 30,
+				"stock": "魔王、英雄、国王",
+				"cheapest": "魔王 · 2350 水晶",
+				"hire": 7350,
+				"shop": "酒馆"
+			},
+			"note": "仅计本级新增伙伴的雇用费，不含住房、建店和升级费用。",
+			"verified": false,
+			"source": "Android 1.4.0 日英原表 UnlockShop ID 4、Chara ID 28、29、30；简中暂译。等级与价格沿用伙伴目录，按本级新增项合计：https://wikiwiki.jp/kairoparknew/wizardquest/05",
+			"tags": [
+				"facility-5",
+				"character-28",
+				"character-29",
+				"character-30"
+			]
+		},
+		{
+			"id": "mechanic-inn-10",
+			"names": {
+				"zh-Hans": "酒馆 10 级",
+				"ja": "酒場 Lv.10",
+				"en": "Inn Lv.10"
+			},
+			"category": "酒馆",
+			"stats": {
+				"level": 10,
+				"count": 3,
+				"total": 33,
+				"stock": "猫、狗、牛",
+				"cheapest": "猫 · 2650 水晶",
+				"hire": 8250,
+				"shop": "酒馆"
+			},
+			"note": "仅计本级新增伙伴的雇用费，不含住房、建店和升级费用。",
+			"verified": false,
+			"source": "Android 1.4.0 日英原表 UnlockShop ID 4、Chara ID 31、32、33；简中暂译。等级与价格沿用伙伴目录，按本级新增项合计：https://wikiwiki.jp/kairoparknew/wizardquest/05",
+			"tags": [
+				"facility-5",
+				"character-31",
+				"character-32",
+				"character-33"
+			]
+		},
+		{
+			"id": "mechanic-inn-11",
+			"names": {
+				"zh-Hans": "酒馆 11 级",
+				"ja": "酒場 Lv.11",
+				"en": "Inn Lv.11"
+			},
+			"category": "酒馆",
+			"stats": {
+				"level": 11,
+				"count": 2,
+				"total": 35,
+				"stock": "黑猩猩G、开罗君",
+				"cheapest": "黑猩猩G · 3200 水晶",
+				"hire": 6700,
+				"shop": "酒馆"
+			},
+			"note": "仅计本级新增伙伴的雇用费，不含住房、建店和升级费用。",
+			"verified": false,
+			"source": "Android 1.4.0 日英原表 UnlockShop ID 4、Chara ID 34、35；简中暂译。等级与价格沿用伙伴目录，按本级新增项合计：https://wikiwiki.jp/kairoparknew/wizardquest/05",
+			"tags": [
+				"facility-5",
+				"character-34",
+				"character-35"
+			]
+		},
+		{
+			"id": "mechanic-inn-12",
+			"names": {
+				"zh-Hans": "酒馆 12 级",
+				"ja": "酒場 Lv.12",
+				"en": "Inn Lv.12"
+			},
+			"category": "酒馆",
+			"stats": {
+				"level": 12,
+				"count": 2,
+				"total": 37,
+				"stock": "歪罗君、开罗姬",
+				"cheapest": "歪罗君 · 3400 水晶",
+				"hire": 7750,
+				"shop": "酒馆"
+			},
+			"note": "仅计本级新增伙伴的雇用费，不含住房、建店和升级费用。",
+			"verified": false,
+			"source": "Android 1.4.0 日英原表 UnlockShop ID 4、Chara ID 36、37；简中暂译。等级与价格沿用伙伴目录，按本级新增项合计：https://wikiwiki.jp/kairoparknew/wizardquest/05",
+			"tags": [
+				"facility-5",
+				"character-36",
+				"character-37"
+			]
+		},
+		{
+			"id": "mechanic-cloth-1",
+			"names": {
+				"zh-Hans": "服装店 1 级",
+				"ja": "ふく屋 Lv.1",
+				"en": "Clothier Lv.1"
+			},
+			"category": "服装店",
+			"stats": {
+				"level": 1,
+				"count": 8,
+				"total": 8,
+				"stock": "服装 #2、服装 #3、服装 #4、服装 #5、服装 #6、服装 #7、服装 #8、服装 #9",
+				"cheapest": "服装 #2 · 300 金币",
+				"buy": 7600,
+				"save": 2000,
+				"net": 5600,
+				"chest": "草原第2关：服装 #5；森林第3关：服装 #7",
+				"shop": "服装店"
+			},
+			"note": "只算本级新品，不含建店和升级费用。补购按先领取所列宝箱、再各买一件其余新品计算。",
+			"verified": false,
+			"source": "Android 1.4.0 日英原表 UnlockShop ID 2、Cloth ID 1、2、3、4、5、6、7、8、Quest ID 2、8；简中暂译。等级与价格沿用服饰目录，按本级新增项合计：https://wikiwiki.jp/kairoparknew/wizardquest/04",
+			"tags": [
+				"facility-3",
+				"equipment-outfit-2",
+				"equipment-outfit-3",
+				"equipment-outfit-4",
+				"equipment-outfit-5",
+				"quest-2",
+				"equipment-outfit-6",
+				"equipment-outfit-7",
+				"quest-8",
+				"equipment-outfit-8",
+				"equipment-outfit-9"
+			]
+		},
+		{
+			"id": "mechanic-cloth-2",
+			"names": {
+				"zh-Hans": "服装店 2 级",
+				"ja": "ふく屋 Lv.2",
+				"en": "Clothier Lv.2"
+			},
+			"category": "服装店",
+			"stats": {
+				"level": 2,
+				"count": 4,
+				"total": 12,
+				"stock": "服装 #10、服装 #11、服装 #12、服装 #13",
+				"cheapest": "服装 #10 · 2700 金币",
+				"buy": 11400,
+				"save": 5700,
+				"net": 5700,
+				"chest": "雪原第3关：服装 #10；岩山第3关：服装 #13",
+				"shop": "服装店"
+			},
+			"note": "只算本级新品，不含建店和升级费用。补购按先领取所列宝箱、再各买一件其余新品计算。",
+			"verified": false,
+			"source": "Android 1.4.0 日英原表 UnlockShop ID 2、Cloth ID 9、10、11、12、Quest ID 15、22；简中暂译。等级与价格沿用服饰目录，按本级新增项合计：https://wikiwiki.jp/kairoparknew/wizardquest/04",
+			"tags": [
+				"facility-3",
+				"equipment-outfit-10",
+				"quest-15",
+				"equipment-outfit-11",
+				"equipment-outfit-12",
+				"equipment-outfit-13",
+				"quest-22"
+			]
+		},
+		{
+			"id": "mechanic-cloth-3",
+			"names": {
+				"zh-Hans": "服装店 3 级",
+				"ja": "ふく屋 Lv.3",
+				"en": "Clothier Lv.3"
+			},
+			"category": "服装店",
+			"stats": {
+				"level": 3,
+				"count": 4,
+				"total": 16,
+				"stock": "服装 #14、服装 #15、服装 #16、服装 #17",
+				"cheapest": "服装 #14 · 4500 金币",
+				"buy": 18600,
+				"save": 4600,
+				"net": 14000,
+				"chest": "沙漠第3关：服装 #15",
+				"shop": "服装店"
+			},
+			"note": "只算本级新品，不含建店和升级费用。补购按先领取所列宝箱、再各买一件其余新品计算。",
+			"verified": false,
+			"source": "Android 1.4.0 日英原表 UnlockShop ID 2、Cloth ID 13、14、15、16、Quest ID 30；简中暂译。等级与价格沿用服饰目录，按本级新增项合计：https://wikiwiki.jp/kairoparknew/wizardquest/04",
+			"tags": [
+				"facility-3",
+				"equipment-outfit-14",
+				"equipment-outfit-15",
+				"quest-30",
+				"equipment-outfit-16",
+				"equipment-outfit-17"
+			]
+		},
+		{
+			"id": "mechanic-cloth-4",
+			"names": {
+				"zh-Hans": "服装店 4 级",
+				"ja": "ふく屋 Lv.4",
+				"en": "Clothier Lv.4"
+			},
+			"category": "服装店",
+			"stats": {
+				"level": 4,
+				"count": 4,
+				"total": 20,
+				"stock": "服装 #18、服装 #19、服装 #20、服装 #21",
+				"cheapest": "服装 #18 · 6700 金币",
+				"buy": 27400,
+				"save": 6800,
+				"net": 20600,
+				"chest": "沼泽第4关：服装 #19",
+				"shop": "服装店"
+			},
+			"note": "只算本级新品，不含建店和升级费用。补购按先领取所列宝箱、再各买一件其余新品计算。",
+			"verified": false,
+			"source": "Android 1.4.0 日英原表 UnlockShop ID 2、Cloth ID 17、18、19、20、Quest ID 39；简中暂译。等级与价格沿用服饰目录，按本级新增项合计：https://wikiwiki.jp/kairoparknew/wizardquest/04",
+			"tags": [
+				"facility-3",
+				"equipment-outfit-18",
+				"equipment-outfit-19",
+				"quest-39",
+				"equipment-outfit-20",
+				"equipment-outfit-21"
+			]
+		},
+		{
+			"id": "mechanic-cloth-5",
+			"names": {
+				"zh-Hans": "服装店 5 级",
+				"ja": "ふく屋 Lv.5",
+				"en": "Clothier Lv.5"
+			},
+			"category": "服装店",
+			"stats": {
+				"level": 5,
+				"count": 4,
+				"total": 24,
+				"stock": "服装 #22、服装 #23、服装 #24、服装 #25",
+				"cheapest": "服装 #22 · 9300 金币",
+				"buy": 37800,
+				"save": 9300,
+				"net": 28500,
+				"chest": "城下町第4关：服装 #22",
+				"shop": "服装店"
+			},
+			"note": "只算本级新品，不含建店和升级费用。补购按先领取所列宝箱、再各买一件其余新品计算。",
+			"verified": false,
+			"source": "Android 1.4.0 日英原表 UnlockShop ID 2、Cloth ID 21、22、23、24、Quest ID 49；简中暂译。等级与价格沿用服饰目录，按本级新增项合计：https://wikiwiki.jp/kairoparknew/wizardquest/04",
+			"tags": [
+				"facility-3",
+				"equipment-outfit-22",
+				"quest-49",
+				"equipment-outfit-23",
+				"equipment-outfit-24",
+				"equipment-outfit-25"
+			]
+		},
+		{
+			"id": "mechanic-cloth-6",
+			"names": {
+				"zh-Hans": "服装店 6 级",
+				"ja": "ふく屋 Lv.6",
+				"en": "Clothier Lv.6"
+			},
+			"category": "服装店",
+			"stats": {
+				"level": 6,
+				"count": 4,
+				"total": 28,
+				"stock": "服装 #26、服装 #27、服装 #28、服装 #29",
+				"cheapest": "服装 #26 · 12300 金币",
+				"buy": 49800,
+				"save": 12500,
+				"net": 37300,
+				"chest": "火山第4关：服装 #28",
+				"shop": "服装店"
+			},
+			"note": "只算本级新品，不含建店和升级费用。补购按先领取所列宝箱、再各买一件其余新品计算。",
+			"verified": false,
+			"source": "Android 1.4.0 日英原表 UnlockShop ID 2、Cloth ID 25、26、27、28、Quest ID 59；简中暂译。等级与价格沿用服饰目录，按本级新增项合计：https://wikiwiki.jp/kairoparknew/wizardquest/04",
+			"tags": [
+				"facility-3",
+				"equipment-outfit-26",
+				"equipment-outfit-27",
+				"equipment-outfit-28",
+				"quest-59",
+				"equipment-outfit-29"
+			]
+		},
+		{
+			"id": "mechanic-cloth-7",
+			"names": {
+				"zh-Hans": "服装店 7 级",
+				"ja": "ふく屋 Lv.7",
+				"en": "Clothier Lv.7"
+			},
+			"category": "服装店",
+			"stats": {
+				"level": 7,
+				"count": 3,
+				"total": 31,
+				"stock": "服装 #30、服装 #31、服装 #32",
+				"cheapest": "服装 #30 · 15700 金币",
+				"buy": 47400,
+				"save": 0,
+				"net": 47400,
+				"shop": "服装店"
+			},
+			"note": "只算本级新品，不含建店和升级费用。未查到对应的通关宝箱。",
+			"verified": false,
+			"source": "Android 1.4.0 日英原表 UnlockShop ID 2、Cloth ID 29、30、31；简中暂译。等级与价格沿用服饰目录，按本级新增项合计：https://wikiwiki.jp/kairoparknew/wizardquest/04",
+			"tags": [
+				"facility-3",
+				"equipment-outfit-30",
+				"equipment-outfit-31",
+				"equipment-outfit-32"
+			]
+		},
+		{
+			"id": "mechanic-hat-1",
+			"names": {
+				"zh-Hans": "帽子店 1 级",
+				"ja": "ぼうし屋 Lv.1",
+				"en": "Top Hatter Lv.1"
+			},
+			"category": "帽子店",
+			"stats": {
+				"level": 1,
+				"count": 5,
+				"total": 5,
+				"stock": "帽子 #2、帽子 #3、帽子 #5、帽子 #6、帽子 #7",
+				"cheapest": "帽子 #2 · 300 金币",
+				"buy": 4600,
+				"save": 0,
+				"net": 4600,
+				"shop": "帽子店"
+			},
+			"note": "只算本级新品，不含建店和升级费用。未查到对应的通关宝箱。",
+			"verified": false,
+			"source": "Android 1.4.0 日英原表 UnlockShop ID 3、Hat ID 1、2、4、5、6；简中暂译。等级与价格沿用服饰目录，按本级新增项合计：https://wikiwiki.jp/kairoparknew/wizardquest/04",
+			"tags": [
+				"facility-4",
+				"equipment-hat-2",
+				"equipment-hat-3",
+				"equipment-hat-5",
+				"equipment-hat-6",
+				"equipment-hat-7"
+			]
+		},
+		{
+			"id": "mechanic-hat-2",
+			"names": {
+				"zh-Hans": "帽子店 2 级",
+				"ja": "ぼうし屋 Lv.2",
+				"en": "Top Hatter Lv.2"
+			},
+			"category": "帽子店",
+			"stats": {
+				"level": 2,
+				"count": 7,
+				"total": 12,
+				"stock": "帽子 #8、帽子 #9、帽子 #10、帽子 #11、帽子 #12、帽子 #13、帽子 #14",
+				"cheapest": "帽子 #8 · 2500 金币",
+				"buy": 19600,
+				"save": 8400,
+				"net": 11200,
+				"chest": "草原第4关：帽子 #9；森林第1关：帽子 #11；森林第6关：帽子 #13",
+				"shop": "帽子店"
+			},
+			"note": "只算本级新品，不含建店和升级费用。补购按先领取所列宝箱、再各买一件其余新品计算。",
+			"verified": false,
+			"source": "Android 1.4.0 日英原表 UnlockShop ID 3、Hat ID 7、8、9、10、11、12、13、Quest ID 4、6、11；简中暂译。等级与价格沿用服饰目录，按本级新增项合计：https://wikiwiki.jp/kairoparknew/wizardquest/04",
+			"tags": [
+				"facility-4",
+				"equipment-hat-8",
+				"equipment-hat-9",
+				"quest-4",
+				"equipment-hat-10",
+				"equipment-hat-11",
+				"quest-6",
+				"equipment-hat-12",
+				"equipment-hat-13",
+				"quest-11",
+				"equipment-hat-14"
+			]
+		},
+		{
+			"id": "mechanic-hat-3",
+			"names": {
+				"zh-Hans": "帽子店 3 级",
+				"ja": "ぼうし屋 Lv.3",
+				"en": "Top Hatter Lv.3"
+			},
+			"category": "帽子店",
+			"stats": {
+				"level": 3,
+				"count": 7,
+				"total": 19,
+				"stock": "帽子 #15、帽子 #16、帽子 #17、帽子 #18、帽子 #19、帽子 #20、帽子 #21",
+				"cheapest": "帽子 #15 · 4600 金币",
+				"buy": 34300,
+				"save": 9900,
+				"net": 24400,
+				"chest": "雪原第1关：帽子 #17；雪原第6关：帽子 #20",
+				"shop": "帽子店"
+			},
+			"note": "只算本级新品，不含建店和升级费用。补购按先领取所列宝箱、再各买一件其余新品计算。",
+			"verified": false,
+			"source": "Android 1.4.0 日英原表 UnlockShop ID 3、Hat ID 14、15、16、17、18、19、20、Quest ID 13、18；简中暂译。等级与价格沿用服饰目录，按本级新增项合计：https://wikiwiki.jp/kairoparknew/wizardquest/04",
+			"tags": [
+				"facility-4",
+				"equipment-hat-15",
+				"equipment-hat-16",
+				"equipment-hat-17",
+				"quest-13",
+				"equipment-hat-18",
+				"equipment-hat-19",
+				"equipment-hat-20",
+				"quest-18",
+				"equipment-hat-21"
+			]
+		},
+		{
+			"id": "mechanic-hat-4",
+			"names": {
+				"zh-Hans": "帽子店 4 级",
+				"ja": "ぼうし屋 Lv.4",
+				"en": "Top Hatter Lv.4"
+			},
+			"category": "帽子店",
+			"stats": {
+				"level": 4,
+				"count": 7,
+				"total": 26,
+				"stock": "帽子 #22、帽子 #23、帽子 #24、帽子 #25、帽子 #26、帽子 #27、帽子 #28",
+				"cheapest": "帽子 #22 · 7100 金币",
+				"buy": 51800,
+				"save": 14900,
+				"net": 36900,
+				"chest": "岩山第1关：帽子 #24；岩山第7关：帽子 #27",
+				"shop": "帽子店"
+			},
+			"note": "只算本级新品，不含建店和升级费用。补购按先领取所列宝箱、再各买一件其余新品计算。",
+			"verified": false,
+			"source": "Android 1.4.0 日英原表 UnlockShop ID 3、Hat ID 21、22、23、24、25、26、27、Quest ID 20、26；简中暂译。等级与价格沿用服饰目录，按本级新增项合计：https://wikiwiki.jp/kairoparknew/wizardquest/04",
+			"tags": [
+				"facility-4",
+				"equipment-hat-22",
+				"equipment-hat-23",
+				"equipment-hat-24",
+				"quest-20",
+				"equipment-hat-25",
+				"equipment-hat-26",
+				"equipment-hat-27",
+				"quest-26",
+				"equipment-hat-28"
+			]
+		},
+		{
+			"id": "mechanic-hat-5",
+			"names": {
+				"zh-Hans": "帽子店 5 级",
+				"ja": "ぼうし屋 Lv.5",
+				"en": "Top Hatter Lv.5"
+			},
+			"category": "帽子店",
+			"stats": {
+				"level": 5,
+				"count": 7,
+				"total": 33,
+				"stock": "帽子 #29、帽子 #30、帽子 #31、帽子 #32、帽子 #33、帽子 #34、帽子 #35",
+				"cheapest": "帽子 #29 · 10000 金币",
+				"buy": 72100,
+				"save": 20600,
+				"net": 51500,
+				"chest": "沙漠第1关：帽子 #30；沙漠第7关：帽子 #34",
+				"shop": "帽子店"
+			},
+			"note": "只算本级新品，不含建店和升级费用。补购按先领取所列宝箱、再各买一件其余新品计算。",
+			"verified": false,
+			"source": "Android 1.4.0 日英原表 UnlockShop ID 3、Hat ID 28、29、30、31、32、33、34、Quest ID 28、34；简中暂译。等级与价格沿用服饰目录，按本级新增项合计：https://wikiwiki.jp/kairoparknew/wizardquest/04",
+			"tags": [
+				"facility-4",
+				"equipment-hat-29",
+				"equipment-hat-30",
+				"quest-28",
+				"equipment-hat-31",
+				"equipment-hat-32",
+				"equipment-hat-33",
+				"equipment-hat-34",
+				"quest-34",
+				"equipment-hat-35"
+			]
+		},
+		{
+			"id": "mechanic-hat-6",
+			"names": {
+				"zh-Hans": "帽子店 6 级",
+				"ja": "ぼうし屋 Lv.6",
+				"en": "Top Hatter Lv.6"
+			},
+			"category": "帽子店",
+			"stats": {
+				"level": 6,
+				"count": 7,
+				"total": 40,
+				"stock": "帽子 #36、帽子 #37、帽子 #38、帽子 #39、帽子 #40、帽子 #41、帽子 #42",
+				"cheapest": "帽子 #36 · 13300 金币",
+				"buy": 95200,
+				"save": 40900,
+				"net": 54300,
+				"chest": "沼泽第1关：帽子 #37；沼泽第9关：帽子 #39；城下町第1关：帽子 #42",
+				"shop": "帽子店"
+			},
+			"note": "只算本级新品，不含建店和升级费用。补购按先领取所列宝箱、再各买一件其余新品计算。",
+			"verified": false,
+			"source": "Android 1.4.0 日英原表 UnlockShop ID 3、Hat ID 35、36、37、38、39、40、41、Quest ID 36、44、46；简中暂译。等级与价格沿用服饰目录，按本级新增项合计：https://wikiwiki.jp/kairoparknew/wizardquest/04",
+			"tags": [
+				"facility-4",
+				"equipment-hat-36",
+				"equipment-hat-37",
+				"quest-36",
+				"equipment-hat-38",
+				"equipment-hat-39",
+				"quest-44",
+				"equipment-hat-40",
+				"equipment-hat-41",
+				"equipment-hat-42",
+				"quest-46"
+			]
+		},
+		{
+			"id": "mechanic-hat-7",
+			"names": {
+				"zh-Hans": "帽子店 7 级",
+				"ja": "ぼうし屋 Lv.7",
+				"en": "Top Hatter Lv.7"
+			},
+			"category": "帽子店",
+			"stats": {
+				"level": 7,
+				"count": 7,
+				"total": 47,
+				"stock": "帽子 #43、帽子 #44、帽子 #45、帽子 #46、帽子 #47、帽子 #48、帽子 #49",
+				"cheapest": "帽子 #43 · 17000 金币",
+				"buy": 121100,
+				"save": 34900,
+				"net": 86200,
+				"chest": "城下町第9关：帽子 #46；火山第1关：帽子 #49",
+				"shop": "帽子店"
+			},
+			"note": "只算本级新品，不含建店和升级费用。补购按先领取所列宝箱、再各买一件其余新品计算。",
+			"verified": false,
+			"source": "Android 1.4.0 日英原表 UnlockShop ID 3、Hat ID 42、43、44、45、46、47、48、Quest ID 54、56；简中暂译。等级与价格沿用服饰目录，按本级新增项合计：https://wikiwiki.jp/kairoparknew/wizardquest/04",
+			"tags": [
+				"facility-4",
+				"equipment-hat-43",
+				"equipment-hat-44",
+				"equipment-hat-45",
+				"equipment-hat-46",
+				"quest-54",
+				"equipment-hat-47",
+				"equipment-hat-48",
+				"equipment-hat-49",
+				"quest-56"
+			]
+		},
+		{
+			"id": "mechanic-hat-8",
+			"names": {
+				"zh-Hans": "帽子店 8 级",
+				"ja": "ぼうし屋 Lv.8",
+				"en": "Top Hatter Lv.8"
+			},
+			"category": "帽子店",
+			"stats": {
+				"level": 8,
+				"count": 7,
+				"total": 54,
+				"stock": "帽子 #50、帽子 #51、帽子 #52、帽子 #53、帽子 #54、帽子 #55、帽子 #56",
+				"cheapest": "帽子 #50 · 21100 金币",
+				"buy": 149800,
+				"save": 21400,
+				"net": 128400,
+				"chest": "火山第8关：帽子 #53",
+				"shop": "帽子店"
+			},
+			"note": "只算本级新品，不含建店和升级费用。补购按先领取所列宝箱、再各买一件其余新品计算。",
+			"verified": false,
+			"source": "Android 1.4.0 日英原表 UnlockShop ID 3、Hat ID 49、50、51、52、53、54、55、Quest ID 63；简中暂译。等级与价格沿用服饰目录，按本级新增项合计：https://wikiwiki.jp/kairoparknew/wizardquest/04",
+			"tags": [
+				"facility-4",
+				"equipment-hat-50",
+				"equipment-hat-51",
+				"equipment-hat-52",
+				"equipment-hat-53",
+				"quest-63",
+				"equipment-hat-54",
+				"equipment-hat-55",
+				"equipment-hat-56"
+			]
+		},
+		{
+			"id": "mechanic-hat-9",
+			"names": {
+				"zh-Hans": "帽子店 9 级",
+				"ja": "ぼうし屋 Lv.9",
+				"en": "Top Hatter Lv.9"
+			},
+			"category": "帽子店",
+			"stats": {
+				"level": 9,
+				"count": 7,
+				"total": 61,
+				"stock": "帽子 #57、帽子 #58、帽子 #59、帽子 #60、帽子 #61、帽子 #62、帽子 #63",
+				"cheapest": "帽子 #57 · 25600 金币",
+				"buy": 181300,
+				"save": 0,
+				"net": 181300,
+				"shop": "帽子店"
+			},
+			"note": "只算本级新品，不含建店和升级费用。未查到对应的通关宝箱。",
+			"verified": false,
+			"source": "Android 1.4.0 日英原表 UnlockShop ID 3、Hat ID 56、57、58、59、60、61、62；简中暂译。等级与价格沿用服饰目录，按本级新增项合计：https://wikiwiki.jp/kairoparknew/wizardquest/04",
+			"tags": [
+				"facility-4",
+				"equipment-hat-57",
+				"equipment-hat-58",
+				"equipment-hat-59",
+				"equipment-hat-60",
+				"equipment-hat-61",
+				"equipment-hat-62",
+				"equipment-hat-63"
+			]
+		},
+		{
+			"id": "mechanic-hat-10",
+			"names": {
+				"zh-Hans": "帽子店 10 级",
+				"ja": "ぼうし屋 Lv.10",
+				"en": "Top Hatter Lv.10"
+			},
+			"category": "帽子店",
+			"stats": {
+				"level": 10,
+				"count": 7,
+				"total": 68,
+				"stock": "帽子 #64、帽子 #65、帽子 #66、帽子 #67、帽子 #68、帽子 #69、帽子 #70",
+				"cheapest": "帽子 #64 · 30500 金币",
+				"buy": 215600,
+				"save": 0,
+				"net": 215600,
+				"shop": "帽子店"
+			},
+			"note": "只算本级新品，不含建店和升级费用。未查到对应的通关宝箱。",
+			"verified": false,
+			"source": "Android 1.4.0 日英原表 UnlockShop ID 3、Hat ID 63、64、65、66、67、68、69；简中暂译。等级与价格沿用服饰目录，按本级新增项合计：https://wikiwiki.jp/kairoparknew/wizardquest/04",
+			"tags": [
+				"facility-4",
+				"equipment-hat-64",
+				"equipment-hat-65",
+				"equipment-hat-66",
+				"equipment-hat-67",
+				"equipment-hat-68",
+				"equipment-hat-69",
+				"equipment-hat-70"
+			]
+		},
+		{
+			"id": "mechanic-hat-11",
+			"names": {
+				"zh-Hans": "帽子店 11 级",
+				"ja": "ぼうし屋 Lv.11",
+				"en": "Top Hatter Lv.11"
+			},
+			"category": "帽子店",
+			"stats": {
+				"level": 11,
+				"count": 7,
+				"total": 75,
+				"stock": "帽子 #71、帽子 #72、帽子 #73、帽子 #74、帽子 #75、帽子 #76、帽子 #77",
+				"cheapest": "帽子 #71 · 35800 金币",
+				"buy": 252700,
+				"save": 0,
+				"net": 252700,
+				"shop": "帽子店"
+			},
+			"note": "只算本级新品，不含建店和升级费用。未查到对应的通关宝箱。",
+			"verified": false,
+			"source": "Android 1.4.0 日英原表 UnlockShop ID 3、Hat ID 70、71、72、73、74、75、76；简中暂译。等级与价格沿用服饰目录，按本级新增项合计：https://wikiwiki.jp/kairoparknew/wizardquest/04",
+			"tags": [
+				"facility-4",
+				"equipment-hat-71",
+				"equipment-hat-72",
+				"equipment-hat-73",
+				"equipment-hat-74",
+				"equipment-hat-75",
+				"equipment-hat-76",
+				"equipment-hat-77"
+			]
+		},
+		{
+			"id": "mechanic-hat-12",
+			"names": {
+				"zh-Hans": "帽子店 12 级",
+				"ja": "ぼうし屋 Lv.12",
+				"en": "Top Hatter Lv.12"
+			},
+			"category": "帽子店",
+			"stats": {
+				"level": 12,
+				"count": 7,
+				"total": 82,
+				"stock": "帽子 #78、帽子 #79、帽子 #80、帽子 #81、帽子 #82、帽子 #83、帽子 #84",
+				"cheapest": "帽子 #78 · 41500 金币",
+				"buy": 292600,
+				"save": 0,
+				"net": 292600,
+				"shop": "帽子店"
+			},
+			"note": "只算本级新品，不含建店和升级费用。未查到对应的通关宝箱。",
+			"verified": false,
+			"source": "Android 1.4.0 日英原表 UnlockShop ID 3、Hat ID 77、78、79、80、81、82、83；简中暂译。等级与价格沿用服饰目录，按本级新增项合计：https://wikiwiki.jp/kairoparknew/wizardquest/04",
+			"tags": [
+				"facility-4",
+				"equipment-hat-78",
+				"equipment-hat-79",
+				"equipment-hat-80",
+				"equipment-hat-81",
+				"equipment-hat-82",
+				"equipment-hat-83",
+				"equipment-hat-84"
+			]
+		},
+		{
+			"id": "mechanic-hat-13",
+			"names": {
+				"zh-Hans": "帽子店 13 级",
+				"ja": "ぼうし屋 Lv.13",
+				"en": "Top Hatter Lv.13"
+			},
+			"category": "帽子店",
+			"stats": {
+				"level": 13,
+				"count": 7,
+				"total": 89,
+				"stock": "帽子 #85、帽子 #86、帽子 #87、帽子 #88、帽子 #89、帽子 #90、帽子 #91",
+				"cheapest": "帽子 #85 · 47600 金币",
+				"buy": 335300,
+				"save": 0,
+				"net": 335300,
+				"shop": "帽子店"
+			},
+			"note": "只算本级新品，不含建店和升级费用。未查到对应的通关宝箱。",
+			"verified": false,
+			"source": "Android 1.4.0 日英原表 UnlockShop ID 3、Hat ID 84、85、86、87、88、89、90；简中暂译。等级与价格沿用服饰目录，按本级新增项合计：https://wikiwiki.jp/kairoparknew/wizardquest/04",
+			"tags": [
+				"facility-4",
+				"equipment-hat-85",
+				"equipment-hat-86",
+				"equipment-hat-87",
+				"equipment-hat-88",
+				"equipment-hat-89",
+				"equipment-hat-90",
+				"equipment-hat-91"
+			]
+		},
+		{
+			"id": "mechanic-hat-14",
+			"names": {
+				"zh-Hans": "帽子店 14 级",
+				"ja": "ぼうし屋 Lv.14",
+				"en": "Top Hatter Lv.14"
+			},
+			"category": "帽子店",
+			"stats": {
+				"level": 14,
+				"count": 7,
+				"total": 96,
+				"stock": "帽子 #92、帽子 #93、帽子 #94、帽子 #95、帽子 #96、帽子 #97、帽子 #98",
+				"cheapest": "帽子 #92 · 54100 金币",
+				"buy": 380800,
+				"save": 0,
+				"net": 380800,
+				"shop": "帽子店"
+			},
+			"note": "只算本级新品，不含建店和升级费用。未查到对应的通关宝箱。",
+			"verified": false,
+			"source": "Android 1.4.0 日英原表 UnlockShop ID 3、Hat ID 91、92、93、94、95、96、97；简中暂译。等级与价格沿用服饰目录，按本级新增项合计：https://wikiwiki.jp/kairoparknew/wizardquest/04",
+			"tags": [
+				"facility-4",
+				"equipment-hat-92",
+				"equipment-hat-93",
+				"equipment-hat-94",
+				"equipment-hat-95",
+				"equipment-hat-96",
+				"equipment-hat-97",
+				"equipment-hat-98"
+			]
+		},
+		{
+			"id": "mechanic-hat-15",
+			"names": {
+				"zh-Hans": "帽子店 15 级",
+				"ja": "ぼうし屋 Lv.15",
+				"en": "Top Hatter Lv.15"
+			},
+			"category": "帽子店",
+			"stats": {
+				"level": 15,
+				"count": 7,
+				"total": 103,
+				"stock": "帽子 #99、帽子 #100、帽子 #101、帽子 #102、帽子 #103、帽子 #104、帽子 #105",
+				"cheapest": "帽子 #99 · 61000 金币",
+				"buy": 429100,
+				"save": 0,
+				"net": 429100,
+				"shop": "帽子店"
+			},
+			"note": "只算本级新品，不含建店和升级费用。未查到对应的通关宝箱。",
+			"verified": false,
+			"source": "Android 1.4.0 日英原表 UnlockShop ID 3、Hat ID 98、99、100、101、102、103、104；简中暂译。等级与价格沿用服饰目录，按本级新增项合计：https://wikiwiki.jp/kairoparknew/wizardquest/04",
+			"tags": [
+				"facility-4",
+				"equipment-hat-99",
+				"equipment-hat-100",
+				"equipment-hat-101",
+				"equipment-hat-102",
+				"equipment-hat-103",
+				"equipment-hat-104",
+				"equipment-hat-105"
+			]
+		},
+		{
+			"id": "mechanic-hat-16",
+			"names": {
+				"zh-Hans": "帽子店 16 级",
+				"ja": "ぼうし屋 Lv.16",
+				"en": "Top Hatter Lv.16"
+			},
+			"category": "帽子店",
+			"stats": {
+				"level": 16,
+				"count": 7,
+				"total": 110,
+				"stock": "帽子 #106、帽子 #107、帽子 #108、帽子 #109、帽子 #110、帽子 #111、帽子 #112",
+				"cheapest": "帽子 #106 · 68300 金币",
+				"buy": 480200,
+				"save": 0,
+				"net": 480200,
+				"shop": "帽子店"
+			},
+			"note": "只算本级新品，不含建店和升级费用。未查到对应的通关宝箱。",
+			"verified": false,
+			"source": "Android 1.4.0 日英原表 UnlockShop ID 3、Hat ID 105、106、107、108、109、110、111；简中暂译。等级与价格沿用服饰目录，按本级新增项合计：https://wikiwiki.jp/kairoparknew/wizardquest/04",
+			"tags": [
+				"facility-4",
+				"equipment-hat-106",
+				"equipment-hat-107",
+				"equipment-hat-108",
+				"equipment-hat-109",
+				"equipment-hat-110",
+				"equipment-hat-111",
+				"equipment-hat-112"
+			]
+		},
+		{
+			"id": "mechanic-hat-17",
+			"names": {
+				"zh-Hans": "帽子店 17 级",
+				"ja": "ぼうし屋 Lv.17",
+				"en": "Top Hatter Lv.17"
+			},
+			"category": "帽子店",
+			"stats": {
+				"level": 17,
+				"count": 7,
+				"total": 117,
+				"stock": "帽子 #113、帽子 #114、帽子 #115、帽子 #116、帽子 #117、帽子 #118、帽子 #119",
+				"cheapest": "帽子 #113 · 76000 金币",
+				"buy": 534100,
+				"save": 0,
+				"net": 534100,
+				"shop": "帽子店"
+			},
+			"note": "只算本级新品，不含建店和升级费用。未查到对应的通关宝箱。",
+			"verified": false,
+			"source": "Android 1.4.0 日英原表 UnlockShop ID 3、Hat ID 112、113、114、115、116、117、118；简中暂译。等级与价格沿用服饰目录，按本级新增项合计：https://wikiwiki.jp/kairoparknew/wizardquest/04",
+			"tags": [
+				"facility-4",
+				"equipment-hat-113",
+				"equipment-hat-114",
+				"equipment-hat-115",
+				"equipment-hat-116",
+				"equipment-hat-117",
+				"equipment-hat-118",
+				"equipment-hat-119"
+			]
+		},
+		{
+			"id": "mechanic-hat-18",
+			"names": {
+				"zh-Hans": "帽子店 18 级",
+				"ja": "ぼうし屋 Lv.18",
+				"en": "Top Hatter Lv.18"
+			},
+			"category": "帽子店",
+			"stats": {
+				"level": 18,
+				"count": 7,
+				"total": 124,
+				"stock": "帽子 #120、帽子 #121、帽子 #122、帽子 #123、帽子 #124、帽子 #125、帽子 #126",
+				"cheapest": "帽子 #120 · 84100 金币",
+				"buy": 590800,
+				"save": 0,
+				"net": 590800,
+				"shop": "帽子店"
+			},
+			"note": "只算本级新品，不含建店和升级费用。未查到对应的通关宝箱。",
+			"verified": false,
+			"source": "Android 1.4.0 日英原表 UnlockShop ID 3、Hat ID 119、120、121、122、123、124、125；简中暂译。等级与价格沿用服饰目录，按本级新增项合计：https://wikiwiki.jp/kairoparknew/wizardquest/04",
+			"tags": [
+				"facility-4",
+				"equipment-hat-120",
+				"equipment-hat-121",
+				"equipment-hat-122",
+				"equipment-hat-123",
+				"equipment-hat-124",
+				"equipment-hat-125",
+				"equipment-hat-126"
+			]
+		},
+		{
+			"id": "mechanic-hat-19",
+			"names": {
+				"zh-Hans": "帽子店 19 级",
+				"ja": "ぼうし屋 Lv.19",
+				"en": "Top Hatter Lv.19"
+			},
+			"category": "帽子店",
+			"stats": {
+				"level": 19,
+				"count": 7,
+				"total": 131,
+				"stock": "帽子 #127、帽子 #128、帽子 #129、帽子 #130、帽子 #131、帽子 #132、帽子 #133",
+				"cheapest": "帽子 #127 · 92600 金币",
+				"buy": 650300,
+				"save": 0,
+				"net": 650300,
+				"shop": "帽子店"
+			},
+			"note": "只算本级新品，不含建店和升级费用。未查到对应的通关宝箱。",
+			"verified": false,
+			"source": "Android 1.4.0 日英原表 UnlockShop ID 3、Hat ID 126、127、128、129、130、131、132；简中暂译。等级与价格沿用服饰目录，按本级新增项合计：https://wikiwiki.jp/kairoparknew/wizardquest/04",
+			"tags": [
+				"facility-4",
+				"equipment-hat-127",
+				"equipment-hat-128",
+				"equipment-hat-129",
+				"equipment-hat-130",
+				"equipment-hat-131",
+				"equipment-hat-132",
+				"equipment-hat-133"
+			]
+		},
+		{
+			"id": "mechanic-hat-20",
+			"names": {
+				"zh-Hans": "帽子店 20 级",
+				"ja": "ぼうし屋 Lv.20",
+				"en": "Top Hatter Lv.20"
+			},
+			"category": "帽子店",
+			"stats": {
+				"level": 20,
+				"count": 7,
+				"total": 138,
+				"stock": "帽子 #134、帽子 #135、帽子 #136、帽子 #137、帽子 #138、帽子 #139、帽子 #140",
+				"cheapest": "帽子 #134 · 101500 金币",
+				"buy": 712600,
+				"save": 0,
+				"net": 712600,
+				"shop": "帽子店"
+			},
+			"note": "只算本级新品，不含建店和升级费用。未查到对应的通关宝箱。",
+			"verified": false,
+			"source": "Android 1.4.0 日英原表 UnlockShop ID 3、Hat ID 133、134、135、136、137、138、139；简中暂译。等级与价格沿用服饰目录，按本级新增项合计：https://wikiwiki.jp/kairoparknew/wizardquest/04",
+			"tags": [
+				"facility-4",
+				"equipment-hat-134",
+				"equipment-hat-135",
+				"equipment-hat-136",
+				"equipment-hat-137",
+				"equipment-hat-138",
+				"equipment-hat-139",
+				"equipment-hat-140"
+			]
+		},
+		{
+			"id": "mechanic-hat-21",
+			"names": {
+				"zh-Hans": "帽子店 21 级",
+				"ja": "ぼうし屋 Lv.21",
+				"en": "Top Hatter Lv.21"
+			},
+			"category": "帽子店",
+			"stats": {
+				"level": 21,
+				"count": 5,
+				"total": 143,
+				"stock": "帽子 #141、帽子 #142、帽子 #143、帽子 #144、帽子 #145",
+				"cheapest": "帽子 #141 · 110800 金币",
+				"buy": 555000,
+				"save": 0,
+				"net": 555000,
+				"shop": "帽子店"
+			},
+			"note": "只算本级新品，不含建店和升级费用。未查到对应的通关宝箱。",
+			"verified": false,
+			"source": "Android 1.4.0 日英原表 UnlockShop ID 3、Hat ID 140、141、142、143、144；简中暂译。等级与价格沿用服饰目录，按本级新增项合计：https://wikiwiki.jp/kairoparknew/wizardquest/04",
+			"tags": [
+				"facility-4",
+				"equipment-hat-141",
+				"equipment-hat-142",
+				"equipment-hat-143",
+				"equipment-hat-144",
+				"equipment-hat-145"
+			]
+		},
+		{
+			"id": "mechanic-hat-22",
+			"names": {
+				"zh-Hans": "帽子店 22 级",
+				"ja": "ぼうし屋 Lv.22",
+				"en": "Top Hatter Lv.22"
+			},
+			"category": "帽子店",
+			"stats": {
+				"level": 22,
+				"count": 1,
+				"total": 144,
+				"stock": "帽子 #146",
+				"cheapest": "帽子 #146 · 120300 金币",
+				"buy": 120300,
+				"save": 0,
+				"net": 120300,
+				"shop": "帽子店"
+			},
+			"note": "只算本级新品，不含建店和升级费用。未查到对应的通关宝箱。",
+			"verified": false,
+			"source": "Android 1.4.0 日英原表 UnlockShop ID 3、Hat ID 145；简中暂译。等级与价格沿用服饰目录，按本级新增项合计：https://wikiwiki.jp/kairoparknew/wizardquest/04",
+			"tags": [
+				"facility-4",
+				"equipment-hat-146"
+			]
+		}
+	]
+}

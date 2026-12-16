@@ -1,0 +1,416 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "silver-screen-story",
+	"type": "facility",
+	"label": "工坊设施解锁与费用",
+	"columns": {
+		"unlock": {
+			"label": "解锁条件"
+		},
+		"cost": {
+			"label": "成本（G）"
+		},
+		"maintenance": {
+			"label": "维护费（G）"
+		},
+		"upgrade": {
+			"label": "升级成本（G）"
+		}
+	},
+	"items": [
+		{
+			"id": "facility-b0",
+			"names": {
+				"zh-Hans": "总部",
+				"zh-Hant": "總公司",
+				"ja": "本社",
+				"en": "Head Office"
+			},
+			"stats": {
+				"cost": 100000,
+				"maintenance": "10,000至50,000",
+				"upgrade": "5,000至6,000,000"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Building.txt 第 1 行（编号 0）",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-b1",
+			"names": {
+				"zh-Hans": "摄影工坊",
+				"zh-Hant": "攝影工坊",
+				"ja": "撮影スタジオ",
+				"en": "Filming Studio"
+			},
+			"stats": {
+				"cost": 0,
+				"maintenance": "20,000至100,000",
+				"upgrade": "5,000至6,000,000"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Building.txt 第 2 行（编号 1）",
+			"description": {
+				"zh-Hans": "摄影所需的工坊"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-b2",
+			"names": {
+				"zh-Hans": "温泉",
+				"zh-Hant": "溫泉",
+				"ja": "温泉",
+				"en": "Spa"
+			},
+			"stats": {
+				"unlock": "举办制作发布会进行宣传",
+				"cost": 1500000,
+				"maintenance": "8,000至24,000",
+				"upgrade": "350,000至16,800,000"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Building.txt 第 3 行（编号 2）",
+			"description": {
+				"zh-Hans": "供员工享受的场所，可能会更容易释放灵气"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 Demand.txt 第 163 行（编号 162）、Event.txt 第 525 行（编号 549）"
+		},
+		{
+			"id": "facility-b3",
+			"names": {
+				"zh-Hans": "纪念品商店",
+				"zh-Hant": "伴手禮商店",
+				"ja": "お土産屋",
+				"en": "Gift Shop"
+			},
+			"stats": {
+				"unlock": "举办试映会进行宣传",
+				"cost": 3000000,
+				"maintenance": "4,000至12,000",
+				"upgrade": "750,000至36,000,000"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Building.txt 第 4 行（编号 3）",
+			"description": {
+				"zh-Hans": "面向游客开放的商店，出售电影周边"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 Demand.txt 第 164 行（编号 163）、Event.txt 第 526 行（编号 550）"
+		},
+		{
+			"id": "facility-b4",
+			"names": {
+				"zh-Hans": "代理室",
+				"zh-Hant": "代理室",
+				"ja": "エージェント室",
+				"en": "Agency Office"
+			},
+			"stats": {
+				"unlock": "集客数达到10,000人",
+				"cost": 3000000,
+				"maintenance": "4,000至12,000",
+				"upgrade": "750,000至36,000,000"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Building.txt 第 5 行（编号 4）",
+			"description": {
+				"zh-Hans": "可以发掘新的演出人员，增加签约影院"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 Demand.txt 第 3 行（编号 2）、Event.txt 第 364 行（编号 388）"
+		},
+		{
+			"id": "facility-b5",
+			"names": {
+				"zh-Hans": "动画工作室",
+				"zh-Hant": "CG工作室",
+				"ja": "CGスタジオ",
+				"en": "CG Studio"
+			},
+			"stats": {
+				"unlock": "等级3 (2,000,000 G)",
+				"cost": 2000000,
+				"maintenance": "2,000至6,000",
+				"upgrade": "550,000至26,400,000"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Building.txt 第 6 行（编号 5）",
+			"description": {
+				"zh-Hans": "也许能提高影像技术"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "facility-b6",
+			"names": {
+				"zh-Hans": "音乐工作室",
+				"zh-Hant": "音樂工作室",
+				"ja": "音楽スタジオ",
+				"en": "Music Studio"
+			},
+			"stats": {
+				"unlock": "集客数达到5,000,000人",
+				"cost": 5000000,
+				"maintenance": "8,000至24,000",
+				"upgrade": "1,150,000至55,200,000"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Building.txt 第 7 行（编号 6）",
+			"description": {
+				"zh-Hans": "提高音乐质量"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 Demand.txt 第 10 行（编号 9）、Event.txt 第 371 行（编号 395）"
+		},
+		{
+			"id": "facility-b7",
+			"names": {
+				"zh-Hans": "戏剧教室",
+				"zh-Hant": "戲劇教室",
+				"ja": "演劇教室",
+				"en": "Acting Classroom"
+			},
+			"stats": {
+				"unlock": "集客数达到35,000人",
+				"cost": 3000000,
+				"maintenance": "4,000至12,000",
+				"upgrade": "750,000至36,000,000"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Building.txt 第 8 行（编号 7）",
+			"description": {
+				"zh-Hans": "提高演技基础，主要供演出人员使用"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 Demand.txt 第 4 行（编号 3）、Event.txt 第 365 行（编号 389）"
+		},
+		{
+			"id": "facility-b8",
+			"names": {
+				"zh-Hans": "餐厅",
+				"zh-Hant": "餐廳",
+				"ja": "レストラン",
+				"en": "Restaurant"
+			},
+			"stats": {
+				"unlock": "集客数达到5,000人",
+				"cost": 2000000,
+				"maintenance": "2,000至6,000",
+				"upgrade": "550,000至26,400,000"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Building.txt 第 9 行（编号 8）",
+			"description": {
+				"zh-Hans": "提供美味佳肴的食堂，作为收入来源面向游客开放"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 Demand.txt 第 2 行（编号 1）、Event.txt 第 363 行（编号 387）"
+		},
+		{
+			"id": "facility-b9",
+			"names": {
+				"zh-Hans": "技术学校",
+				"zh-Hant": "技術學校",
+				"ja": "技術学校",
+				"en": "Technical School"
+			},
+			"stats": {
+				"unlock": "集客数达到500,000人",
+				"cost": 4000000,
+				"maintenance": "6,000至18,000",
+				"upgrade": "950,000至45,600,000"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Building.txt 第 10 行（编号 9）",
+			"description": {
+				"zh-Hans": "也许能提高技术，还有可能发现新的人才"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 Demand.txt 第 8 行（编号 7）、Event.txt 第 369 行（编号 393）"
+		},
+		{
+			"id": "facility-b10",
+			"names": {
+				"zh-Hans": "员工宿舍",
+				"zh-Hant": "員工宿舍",
+				"ja": "社員寮",
+				"en": "Staff Housing"
+			},
+			"stats": {
+				"unlock": "集客数达到1,000,000人",
+				"cost": 4000000,
+				"maintenance": "6,000至18,000",
+				"upgrade": "950,000至45,600,000"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Building.txt 第 11 行（编号 10）",
+			"description": {
+				"zh-Hans": "供员工享受的场所，可能会更容易释放灵气"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 Demand.txt 第 9 行（编号 8）、Event.txt 第 370 行（编号 394）"
+		},
+		{
+			"id": "facility-b11",
+			"names": {
+				"zh-Hans": "体育馆",
+				"zh-Hant": "體育館",
+				"ja": "体育館",
+				"en": "Gym"
+			},
+			"stats": {
+				"unlock": "集客数达到100,000人",
+				"cost": 3000000,
+				"maintenance": "4,000至12,000",
+				"upgrade": "750,000至36,000,000"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Building.txt 第 12 行（编号 11）",
+			"description": {
+				"zh-Hans": "供员工享受的场所，可能会更容易释放灵气"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 Demand.txt 第 5 行（编号 4）、Event.txt 第 366 行（编号 390）"
+		},
+		{
+			"id": "facility-b12",
+			"names": {
+				"zh-Hans": "观光宾馆",
+				"zh-Hant": "觀光酒店",
+				"ja": "観光ホテル",
+				"en": "Resort Hotel"
+			},
+			"stats": {
+				"unlock": "通过预告片进行宣传",
+				"cost": 4000000,
+				"maintenance": "6,000至18,000",
+				"upgrade": "950,000至45,600,000"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Building.txt 第 13 行（编号 12）",
+			"description": {
+				"zh-Hans": "可以参观摄影场地，作为收入来源面向游客开放"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 Demand.txt 第 165 行（编号 164）、Event.txt 第 527 行（编号 551）"
+		},
+		{
+			"id": "facility-b13",
+			"names": {
+				"zh-Hans": "迷你游乐园",
+				"zh-Hant": "迷你遊樂園",
+				"ja": "ミニ遊園地",
+				"en": "Mini Amusement Park"
+			},
+			"stats": {
+				"unlock": "完成电影的技术 150以上",
+				"cost": 5000000,
+				"maintenance": "8,000至24,000",
+				"upgrade": "1,150,000至55,200,000"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Building.txt 第 14 行（编号 13）",
+			"description": {
+				"zh-Hans": "以电影为主题，作为收入来源面向游客开放"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 Demand.txt 第 166 行（编号 165）、Event.txt 第 528 行（编号 552）"
+		},
+		{
+			"id": "facility-b14",
+			"names": {
+				"zh-Hans": "公园",
+				"zh-Hant": "公園",
+				"ja": "公園",
+				"en": "Park"
+			},
+			"stats": {
+				"unlock": "集客数达到2,000人",
+				"cost": 500000,
+				"maintenance": "2,000至6,000",
+				"upgrade": "150,000至7,200,000"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Building.txt 第 15 行（编号 14）",
+			"description": {
+				"zh-Hans": "供员工享受的场所，可能会更容易释放灵气"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 Demand.txt 第 1 行（编号 0）、Event.txt 第 362 行（编号 386）"
+		},
+		{
+			"id": "facility-b15",
+			"names": {
+				"zh-Hans": "游泳池",
+				"zh-Hant": "游泳池",
+				"ja": "プール",
+				"en": "Swimming Pool"
+			},
+			"stats": {
+				"unlock": "集客数达到150,000人",
+				"cost": 3000000,
+				"maintenance": "4,000至12,000",
+				"upgrade": "750,000至36,000,000"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Building.txt 第 16 行（编号 15）",
+			"description": {
+				"zh-Hans": "供员工享受的场所，可能会更容易释放灵气"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 Demand.txt 第 6 行（编号 5）、Event.txt 第 367 行（编号 391）"
+		},
+		{
+			"id": "facility-b16",
+			"names": {
+				"zh-Hans": "运动场",
+				"zh-Hant": "運動場",
+				"ja": "運動場",
+				"en": "Sports Grounds"
+			},
+			"stats": {
+				"unlock": "集客数达到200,000人",
+				"cost": 3000000,
+				"maintenance": "4,000至12,000",
+				"upgrade": "750,000至36,000,000"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Building.txt 第 17 行（编号 16）",
+			"description": {
+				"zh-Hans": "供员工享受的场所，可能会更容易释放灵气"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 Demand.txt 第 7 行（编号 6）、Event.txt 第 368 行（编号 392）"
+		},
+		{
+			"id": "facility-b17",
+			"names": {
+				"zh-Hans": "资料馆",
+				"zh-Hant": "資料館",
+				"ja": "資料館",
+				"en": "Museum"
+			},
+			"stats": {
+				"unlock": "完成电影的技术 250以上",
+				"cost": 4000000,
+				"maintenance": "6,000至18,000",
+				"upgrade": "950,000至45,600,000"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Building.txt 第 18 行（编号 17）",
+			"description": {
+				"zh-Hans": "资料馆，作为收入来源面向游客开放"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 Demand.txt 第 167 行（编号 166）、Event.txt 第 529 行（编号 553）"
+		},
+		{
+			"id": "facility-b18",
+			"names": {
+				"zh-Hans": "树屋",
+				"zh-Hant": "樹屋",
+				"ja": "木のおうち",
+				"en": "Log House"
+			},
+			"stats": {
+				"unlock": "完成电影的技术 500以上",
+				"cost": 5000000,
+				"maintenance": "8,000至24,000",
+				"upgrade": "1,150,000至55,200,000"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/Building.txt 第 19 行（编号 18）",
+			"description": {
+				"zh-Hans": "供员工享受的场所，可能会更容易释放灵气"
+			},
+			"sourceVersion": "Switch 版 v2（更新 131072）；另据 Demand.txt 第 168 行（编号 167）、Event.txt 第 530 行（编号 554）"
+		}
+	]
+}

@@ -1,0 +1,44 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "anime-studio-story",
+	"type": "mechanic",
+	"label": "题材组合、播出评价与周目继承",
+	"columns": {
+		"timing": {
+			"label": "条件或时机"
+		},
+		"result": {
+			"label": "结果或影响"
+		}
+	},
+	"items": [
+		{
+			"id": "mechanic-hall-of-fame",
+			"names": {
+				"zh-Hans": "殿堂评分门槛",
+				"ja": "殿堂入り"
+			},
+			"category": "作品评价",
+			"stats": {
+				"timing": "评论评分达到 80 分（含）",
+				"result": "动画进入殿堂。"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/animestudio/all"
+		},
+		{
+			"id": "mechanic-broadcast-accident",
+			"names": {
+				"zh-Hans": "播出事故",
+				"ja": "放送事故"
+			},
+			"category": "播出风险",
+			"stats": {
+				"timing": "开播时仍有 NG 片段",
+				"result": "可能引发播出事故，导致停播、支付赔偿金和粉丝减少。清除 NG 片段还能获得资料点数。"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/animestudio/all"
+		}
+	]
+}

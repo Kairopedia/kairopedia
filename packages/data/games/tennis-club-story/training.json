@@ -1,0 +1,886 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "tennis-club-story",
+	"type": "training",
+	"label": "特训效果格数",
+	"columns": {
+		"kind": {
+			"label": "专项"
+		},
+		"level": {
+			"label": "等级"
+		},
+		"stamina": {
+			"label": "耐力",
+			"suffix": "格"
+		},
+		"mental": {
+			"label": "精神",
+			"suffix": "格"
+		},
+		"power": {
+			"label": "力量",
+			"suffix": "格"
+		},
+		"speed": {
+			"label": "速度",
+			"suffix": "格"
+		},
+		"technique": {
+			"label": "技巧",
+			"suffix": "格"
+		},
+		"coach": {
+			"label": "教练",
+			"suffix": "格"
+		},
+		"unlock": {
+			"label": "开启条件"
+		},
+		"expense": {
+			"label": "每次消耗"
+		},
+		"fatigue": {
+			"label": "疲劳"
+		},
+		"exp": {
+			"label": "经验"
+		}
+	},
+	"items": [
+		{
+			"id": "training-1",
+			"names": {
+				"zh-Hans": "慢跑",
+				"zh-Hant": "慢跑",
+				"ja": "ジョギング",
+				"en": "Jogging"
+			},
+			"stats": {
+				"kind": "耐力",
+				"level": 1,
+				"stamina": 2,
+				"mental": 1,
+				"power": 1,
+				"unlock": "新游戏开始时即可使用",
+				"expense": "7 练习点数",
+				"fatigue": 100,
+				"exp": 5
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 1 行（编号 0）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；效果格数：https://wikiwiki.jp/kairoparknew/tennis/04"
+		},
+		{
+			"id": "training-2",
+			"names": {
+				"zh-Hans": "游泳练习",
+				"ja": "スイミング練習",
+				"en": "Swimming",
+				"zh-Hant": "游泳練習"
+			},
+			"stats": {
+				"kind": "耐力",
+				"level": 2,
+				"expense": "12 练习点数",
+				"fatigue": 160,
+				"exp": 9
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 2 行（编号 1）",
+			"otherNames": [
+				{
+					"name": "课堂训练",
+					"note": "原译名"
+				}
+			],
+			"sourceVersion": "Switch 版 v1（更新 65536）"
+		},
+		{
+			"id": "training-3",
+			"names": {
+				"zh-Hans": "全程马拉松",
+				"zh-Hant": "全程馬拉松",
+				"ja": "フルマラソン",
+				"en": "Full Marathon"
+			},
+			"stats": {
+				"kind": "耐力",
+				"level": 3,
+				"stamina": 3,
+				"mental": 2,
+				"power": 1,
+				"speed": 1,
+				"technique": 1,
+				"coach": 1,
+				"expense": "24 练习点数",
+				"fatigue": 220,
+				"exp": 12
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 3 行（编号 2）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；效果格数：https://wikiwiki.jp/kairoparknew/tennis/04"
+		},
+		{
+			"id": "training-4",
+			"names": {
+				"zh-Hans": "瀑布拍打",
+				"ja": "滝にうたれる",
+				"en": "Waterfall Training",
+				"zh-Hant": "淋瀑布"
+			},
+			"stats": {
+				"kind": "耐力",
+				"level": 4,
+				"stamina": 4,
+				"mental": 3,
+				"power": 2,
+				"speed": 1,
+				"technique": 1,
+				"coach": 1,
+				"expense": "40 练习点数",
+				"fatigue": 320,
+				"exp": 18
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 4 行（编号 3）",
+			"otherNames": [
+				{
+					"name": "瀑布修行",
+					"note": "原译名"
+				}
+			],
+			"sourceVersion": "Switch 版 v1（更新 65536）；效果格数：https://wikiwiki.jp/kairoparknew/tennis/04"
+		},
+		{
+			"id": "training-5",
+			"names": {
+				"zh-Hans": "环游地球",
+				"zh-Hant": "地球一圈",
+				"ja": "地球一周",
+				"en": "World Tour"
+			},
+			"stats": {
+				"kind": "耐力",
+				"level": 5,
+				"stamina": 5,
+				"mental": 3,
+				"power": 2,
+				"speed": 2,
+				"technique": 2,
+				"coach": 2,
+				"expense": "70 练习点数",
+				"fatigue": 450,
+				"exp": 50
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 5 行（编号 4）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；效果格数：https://wikiwiki.jp/kairoparknew/tennis/04"
+		},
+		{
+			"id": "training-6",
+			"names": {
+				"zh-Hans": "散步",
+				"zh-Hant": "散步",
+				"ja": "散歩する",
+				"en": "Stroll"
+			},
+			"stats": {
+				"kind": "精神",
+				"level": 1,
+				"mental": 2,
+				"power": 1,
+				"speed": 1,
+				"unlock": "新游戏开始时即可使用",
+				"expense": "6 练习点数",
+				"fatigue": 100,
+				"exp": 5
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 6 行（编号 5）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；效果格数：https://wikiwiki.jp/kairoparknew/tennis/04"
+		},
+		{
+			"id": "training-7",
+			"names": {
+				"zh-Hans": "在图书馆学习",
+				"ja": "図書館で勉強",
+				"en": "Library Study",
+				"zh-Hant": "在圖書館念書"
+			},
+			"stats": {
+				"kind": "精神",
+				"level": 2,
+				"stamina": 1,
+				"mental": 2,
+				"power": 2,
+				"speed": 1,
+				"technique": 1,
+				"coach": 1,
+				"expense": "12 练习点数",
+				"fatigue": 160,
+				"exp": 9
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 7 行（编号 6）",
+			"otherNames": [
+				{
+					"name": "图书馆学习",
+					"note": "原译名"
+				}
+			],
+			"sourceVersion": "Switch 版 v1（更新 65536）；效果格数：https://wikiwiki.jp/kairoparknew/tennis/04"
+		},
+		{
+			"id": "training-8",
+			"names": {
+				"zh-Hans": "写俳句",
+				"zh-Hant": "寫詩",
+				"ja": "俳句を書く",
+				"en": "Write Poetry"
+			},
+			"stats": {
+				"kind": "精神",
+				"level": 3,
+				"stamina": 1,
+				"mental": 3,
+				"power": 2,
+				"speed": 1,
+				"technique": 1,
+				"coach": 1,
+				"expense": "24 练习点数",
+				"fatigue": 220,
+				"exp": 12
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 8 行（编号 7）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；效果格数：https://wikiwiki.jp/kairoparknew/tennis/04"
+		},
+		{
+			"id": "training-9",
+			"names": {
+				"zh-Hans": "冥想",
+				"zh-Hant": "冥想",
+				"ja": "瞑想する",
+				"en": "Meditation"
+			},
+			"stats": {
+				"kind": "精神",
+				"level": 4,
+				"stamina": 1,
+				"mental": 4,
+				"power": 3,
+				"speed": 2,
+				"technique": 1,
+				"coach": 1,
+				"expense": "40 练习点数",
+				"fatigue": 320,
+				"exp": 18
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 9 行（编号 8）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；效果格数：https://wikiwiki.jp/kairoparknew/tennis/04"
+		},
+		{
+			"id": "training-10",
+			"names": {
+				"zh-Hans": "蹦极",
+				"zh-Hant": "高空彈跳",
+				"ja": "バンジージャンプ",
+				"en": "Bungee Jumping"
+			},
+			"stats": {
+				"kind": "精神",
+				"level": 5,
+				"stamina": 2,
+				"mental": 5,
+				"power": 3,
+				"speed": 2,
+				"technique": 2,
+				"coach": 2,
+				"expense": "70 练习点数",
+				"fatigue": 450,
+				"exp": 50
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 10 行（编号 9）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；效果格数：https://wikiwiki.jp/kairoparknew/tennis/04"
+		},
+		{
+			"id": "training-11",
+			"names": {
+				"zh-Hans": "俯卧撑",
+				"zh-Hant": "伏地挺身",
+				"ja": "腕立て",
+				"en": "Pushups"
+			},
+			"stats": {
+				"kind": "力量",
+				"level": 1,
+				"power": 2,
+				"speed": 1,
+				"technique": 1,
+				"unlock": "新游戏开始时即可使用",
+				"expense": "7 练习点数",
+				"fatigue": 100,
+				"exp": 5
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 11 行（编号 10）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；效果格数：https://wikiwiki.jp/kairoparknew/tennis/04"
+		},
+		{
+			"id": "training-12",
+			"names": {
+				"zh-Hans": "锻炼躯干",
+				"ja": "体幹を鍛える",
+				"en": "Core Body Workout",
+				"zh-Hant": "鍛鍊身體"
+			},
+			"stats": {
+				"kind": "力量",
+				"level": 2,
+				"stamina": 1,
+				"mental": 1,
+				"power": 2,
+				"speed": 2,
+				"technique": 1,
+				"coach": 1,
+				"expense": "12 练习点数",
+				"fatigue": 160,
+				"exp": 9
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 12 行（编号 11）",
+			"otherNames": [
+				{
+					"name": "核心训练",
+					"note": "原译名"
+				}
+			],
+			"sourceVersion": "Switch 版 v1（更新 65536）；效果格数：https://wikiwiki.jp/kairoparknew/tennis/04"
+		},
+		{
+			"id": "training-13",
+			"names": {
+				"zh-Hans": "搬沙袋",
+				"ja": "俵上げ",
+				"en": "Lift Bales",
+				"zh-Hant": "背米袋"
+			},
+			"stats": {
+				"kind": "力量",
+				"level": 3,
+				"stamina": 1,
+				"mental": 1,
+				"power": 3,
+				"speed": 2,
+				"technique": 1,
+				"coach": 1,
+				"expense": "24 练习点数",
+				"fatigue": 220,
+				"exp": 12
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 13 行（编号 12）",
+			"otherNames": [
+				{
+					"name": "举草包",
+					"note": "原译名"
+				}
+			],
+			"sourceVersion": "Switch 版 v1（更新 65536）；效果格数：https://wikiwiki.jp/kairoparknew/tennis/04"
+		},
+		{
+			"id": "training-14",
+			"names": {
+				"zh-Hans": "卧推",
+				"zh-Hant": "舉重",
+				"ja": "ベンチプレス",
+				"en": "Bench-Press"
+			},
+			"stats": {
+				"kind": "力量",
+				"level": 4,
+				"stamina": 1,
+				"mental": 1,
+				"power": 4,
+				"speed": 3,
+				"technique": 2,
+				"coach": 1,
+				"expense": "40 练习点数",
+				"fatigue": 320,
+				"exp": 18
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 14 行（编号 13）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；效果格数：https://wikiwiki.jp/kairoparknew/tennis/04"
+		},
+		{
+			"id": "training-15",
+			"names": {
+				"zh-Hans": "举大象",
+				"ja": "象を持ち上げる",
+				"en": "Lift Elephants",
+				"zh-Hant": "舉大象"
+			},
+			"stats": {
+				"kind": "力量",
+				"level": 5,
+				"stamina": 2,
+				"mental": 2,
+				"power": 5,
+				"speed": 3,
+				"technique": 2,
+				"coach": 2,
+				"expense": "70 练习点数",
+				"fatigue": 450,
+				"exp": 50
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 15 行（编号 14）",
+			"otherNames": [
+				{
+					"name": "举雕像",
+					"note": "原译名"
+				}
+			],
+			"sourceVersion": "Switch 版 v1（更新 65536）；效果格数：https://wikiwiki.jp/kairoparknew/tennis/04"
+		},
+		{
+			"id": "training-16",
+			"names": {
+				"zh-Hans": "跑腿",
+				"zh-Hant": "跑腿",
+				"ja": "おつかいに行く",
+				"en": "Run Errands"
+			},
+			"stats": {
+				"kind": "速度",
+				"level": 1,
+				"speed": 2,
+				"technique": 1,
+				"coach": 1,
+				"expense": "6 练习点数",
+				"fatigue": 100,
+				"exp": 5
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 16 行（编号 15）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；效果格数：https://wikiwiki.jp/kairoparknew/tennis/04"
+		},
+		{
+			"id": "training-17",
+			"names": {
+				"zh-Hans": "短距离冲刺",
+				"ja": "短距離ダッシュ",
+				"en": "Sprinting",
+				"zh-Hant": "短距離衝刺"
+			},
+			"stats": {
+				"kind": "速度",
+				"level": 2,
+				"stamina": 1,
+				"mental": 1,
+				"power": 1,
+				"speed": 2,
+				"technique": 2,
+				"coach": 1,
+				"expense": "12 练习点数",
+				"fatigue": 160,
+				"exp": 9
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 17 行（编号 16）",
+			"otherNames": [
+				{
+					"name": "短跑冲刺",
+					"note": "原译名"
+				}
+			],
+			"sourceVersion": "Switch 版 v1（更新 65536）；效果格数：https://wikiwiki.jp/kairoparknew/tennis/04"
+		},
+		{
+			"id": "training-18",
+			"names": {
+				"zh-Hans": "步法练习",
+				"ja": "フットワーク練習",
+				"en": "Practice Footwork",
+				"zh-Hant": "步法練習"
+			},
+			"stats": {
+				"kind": "速度",
+				"level": 3,
+				"stamina": 1,
+				"mental": 1,
+				"power": 1,
+				"speed": 3,
+				"technique": 2,
+				"coach": 1,
+				"expense": "24 练习点数",
+				"fatigue": 220,
+				"exp": 12
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 18 行（编号 17）",
+			"otherNames": [
+				{
+					"name": "步法训练",
+					"note": "原译名"
+				}
+			],
+			"sourceVersion": "Switch 版 v1（更新 65536）；效果格数：https://wikiwiki.jp/kairoparknew/tennis/04"
+		},
+		{
+			"id": "training-19",
+			"names": {
+				"zh-Hans": "间歇快跑练习",
+				"ja": "インターバル練習",
+				"en": "Practice Timing",
+				"zh-Hant": "間歇訓練"
+			},
+			"stats": {
+				"kind": "速度",
+				"level": 4,
+				"stamina": 2,
+				"mental": 1,
+				"power": 1,
+				"speed": 1,
+				"technique": 4,
+				"coach": 3,
+				"expense": "40 练习点数",
+				"fatigue": 320,
+				"exp": 18
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 19 行（编号 18）",
+			"otherNames": [
+				{
+					"name": "间歇训练",
+					"note": "原译名"
+				}
+			],
+			"sourceVersion": "Switch 版 v1（更新 65536）；效果格数：https://wikiwiki.jp/kairoparknew/tennis/04"
+		},
+		{
+			"id": "training-20",
+			"names": {
+				"zh-Hans": "与特快列车并跑",
+				"ja": "特急と並走",
+				"en": "Race a Train",
+				"zh-Hant": "和特急列車並行"
+			},
+			"stats": {
+				"kind": "速度",
+				"level": 5,
+				"stamina": 2,
+				"mental": 2,
+				"power": 2,
+				"speed": 5,
+				"technique": 3,
+				"coach": 2,
+				"expense": "70 练习点数",
+				"fatigue": 450,
+				"exp": 50
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 20 行（编号 19）",
+			"otherNames": [
+				{
+					"name": "与特快列车赛跑",
+					"note": "原译名"
+				}
+			],
+			"sourceVersion": "Switch 版 v1（更新 65536）；效果格数：https://wikiwiki.jp/kairoparknew/tennis/04"
+		},
+		{
+			"id": "training-21",
+			"names": {
+				"zh-Hans": "挥拍",
+				"ja": "素振り",
+				"en": "Practice Swings",
+				"zh-Hant": "空揮"
+			},
+			"stats": {
+				"kind": "技巧",
+				"level": 1,
+				"stamina": 1,
+				"speed": 2,
+				"technique": 1,
+				"expense": "6 练习点数",
+				"fatigue": 100,
+				"exp": 5
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 21 行（编号 20）",
+			"otherNames": [
+				{
+					"name": "空挥拍",
+					"note": "原译名"
+				}
+			],
+			"sourceVersion": "Switch 版 v1（更新 65536）；效果格数：https://wikiwiki.jp/kairoparknew/tennis/04"
+		},
+		{
+			"id": "training-22",
+			"names": {
+				"zh-Hans": "高吊球练习",
+				"zh-Hant": "高吊球練習",
+				"ja": "ロブ練習",
+				"en": "Lob Practice"
+			},
+			"stats": {
+				"kind": "技巧",
+				"level": 2,
+				"stamina": 1,
+				"mental": 1,
+				"power": 1,
+				"speed": 1,
+				"technique": 2,
+				"coach": 2,
+				"expense": "12 练习点数",
+				"fatigue": 160,
+				"exp": 9
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 22 行（编号 21）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；效果格数：https://wikiwiki.jp/kairoparknew/tennis/04"
+		},
+		{
+			"id": "training-23",
+			"names": {
+				"zh-Hans": "掷飞镖",
+				"ja": "的当て",
+				"en": "Target Practice",
+				"zh-Hant": "瞄準目標"
+			},
+			"stats": {
+				"kind": "技巧",
+				"level": 3,
+				"stamina": 1,
+				"mental": 1,
+				"power": 1,
+				"speed": 1,
+				"technique": 3,
+				"coach": 2,
+				"expense": "24 练习点数",
+				"fatigue": 220,
+				"exp": 12
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 23 行（编号 22）",
+			"otherNames": [
+				{
+					"name": "打靶",
+					"note": "原译名"
+				}
+			],
+			"sourceVersion": "Switch 版 v1（更新 65536）；效果格数：https://wikiwiki.jp/kairoparknew/tennis/04"
+		},
+		{
+			"id": "training-24",
+			"names": {
+				"zh-Hans": "学习魔术",
+				"ja": "手品を学ぶ",
+				"en": "Learn Magic",
+				"zh-Hant": "學習魔術"
+			},
+			"stats": {
+				"kind": "技巧",
+				"level": 4,
+				"stamina": 2,
+				"mental": 1,
+				"power": 1,
+				"speed": 1,
+				"technique": 4,
+				"coach": 3,
+				"expense": "40 练习点数",
+				"fatigue": 320,
+				"exp": 18
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 24 行（编号 23）",
+			"otherNames": [
+				{
+					"name": "学魔术",
+					"note": "原译名"
+				}
+			],
+			"sourceVersion": "Switch 版 v1（更新 65536）；效果格数：https://wikiwiki.jp/kairoparknew/tennis/04"
+		},
+		{
+			"id": "training-25",
+			"names": {
+				"zh-Hans": "看录像学习",
+				"ja": "DVDで学習",
+				"en": "Watch DVDs",
+				"zh-Hant": "看DVD學習"
+			},
+			"stats": {
+				"kind": "技巧",
+				"level": 5,
+				"stamina": 2,
+				"mental": 2,
+				"power": 2,
+				"speed": 2,
+				"technique": 5,
+				"coach": 3,
+				"expense": "70 练习点数",
+				"fatigue": 450,
+				"exp": 50
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 25 行（编号 24）",
+			"otherNames": [
+				{
+					"name": "观看教学光盘",
+					"note": "原译名"
+				}
+			],
+			"sourceVersion": "Switch 版 v1（更新 65536）；效果格数：https://wikiwiki.jp/kairoparknew/tennis/04"
+		},
+		{
+			"id": "training-26",
+			"names": {
+				"zh-Hans": "教练讲习",
+				"ja": "コーチ講習",
+				"en": "Coach Lecture",
+				"zh-Hant": "教練講習"
+			},
+			"stats": {
+				"kind": "教练",
+				"level": 1,
+				"stamina": 2,
+				"mental": 2,
+				"power": 1,
+				"speed": 1,
+				"technique": 1,
+				"coach": 2,
+				"expense": "6 创意点数",
+				"fatigue": 100,
+				"exp": 10
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 26 行（编号 25）",
+			"otherNames": [
+				{
+					"name": "执教练习",
+					"note": "原译名"
+				}
+			],
+			"sourceVersion": "Switch 版 v1（更新 65536）；效果格数：https://wikiwiki.jp/kairoparknew/tennis/04"
+		},
+		{
+			"id": "training-27",
+			"names": {
+				"zh-Hans": "采访客人",
+				"ja": "お客に聞き込み",
+				"en": "Ask Customers",
+				"zh-Hant": "採訪客人"
+			},
+			"stats": {
+				"kind": "教练",
+				"level": 2,
+				"stamina": 2,
+				"mental": 2,
+				"power": 2,
+				"speed": 2,
+				"technique": 2,
+				"coach": 3,
+				"expense": "12 创意点数",
+				"fatigue": 160,
+				"exp": 20
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 27 行（编号 26）",
+			"otherNames": [
+				{
+					"name": "走访顾客",
+					"note": "原译名"
+				}
+			],
+			"sourceVersion": "Switch 版 v1（更新 65536）；效果格数：https://wikiwiki.jp/kairoparknew/tennis/04"
+		},
+		{
+			"id": "training-28",
+			"names": {
+				"zh-Hans": "攀登雪山",
+				"zh-Hant": "攀登雪山",
+				"ja": "雪山に登る",
+				"en": "Climb Mountain"
+			},
+			"stats": {
+				"kind": "教练",
+				"level": 3,
+				"stamina": 3,
+				"mental": 3,
+				"power": 2,
+				"speed": 2,
+				"technique": 2,
+				"coach": 4,
+				"expense": "24 创意点数",
+				"fatigue": 220,
+				"exp": 30
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 28 行（编号 27）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；效果格数：https://wikiwiki.jp/kairoparknew/tennis/04"
+		},
+		{
+			"id": "training-29",
+			"names": {
+				"zh-Hans": "成为恶鬼教官",
+				"ja": "鬼軍曹になる",
+				"en": "Be Drill Sergeant",
+				"zh-Hant": "成為鬼軍曹"
+			},
+			"stats": {
+				"kind": "教练",
+				"level": 4,
+				"stamina": 3,
+				"mental": 3,
+				"power": 2,
+				"speed": 2,
+				"technique": 2,
+				"coach": 5,
+				"expense": "40 创意点数",
+				"fatigue": 320,
+				"exp": 50
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 29 行（编号 28）",
+			"otherNames": [
+				{
+					"name": "严厉教官",
+					"note": "原译名"
+				}
+			],
+			"sourceVersion": "Switch 版 v1（更新 65536）；效果格数：https://wikiwiki.jp/kairoparknew/tennis/04"
+		},
+		{
+			"id": "training-30",
+			"names": {
+				"zh-Hans": "军事训练",
+				"zh-Hant": "軍事練習",
+				"ja": "軍事練習",
+				"en": "Military Training"
+			},
+			"stats": {
+				"kind": "教练",
+				"level": 5,
+				"stamina": 4,
+				"mental": 4,
+				"power": 3,
+				"speed": 3,
+				"technique": 3,
+				"coach": 5,
+				"expense": "70 创意点数",
+				"fatigue": 450,
+				"exp": 100
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/trainingData.txt 第 30 行（编号 29）",
+			"sourceVersion": "Switch 版 v1（更新 65536）；效果格数：https://wikiwiki.jp/kairoparknew/tennis/04"
+		}
+	]
+}

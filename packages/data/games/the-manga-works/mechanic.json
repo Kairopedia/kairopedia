@@ -1,0 +1,192 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "the-manga-works",
+	"type": "mechanic",
+	"label": "单部连载晋级销量与周目继承",
+	"columns": {
+		"story": {
+			"label": "剧情漫画",
+			"suffix": "万册"
+		},
+		"girls": {
+			"label": "少女漫画",
+			"suffix": "万册"
+		},
+		"comedy": {
+			"label": "搞笑漫画",
+			"suffix": "万册"
+		},
+		"knowledge": {
+			"label": "知识上限"
+		},
+		"carryover": {
+			"label": "继承规则"
+		}
+	},
+	"items": [
+		{
+			"id": "mechanic-1",
+			"names": {
+				"zh-Hans": "1级"
+			},
+			"stats": {
+				"knowledge": 50
+			},
+			"note": "初始等级。",
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/manga-ippon/03"
+		},
+		{
+			"id": "mechanic-2",
+			"names": {
+				"zh-Hans": "2级"
+			},
+			"stats": {
+				"knowledge": 150
+			},
+			"note": "至少一家出版社评为佳作或更高，搬入公寓需要300万日元。",
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/manga-ippon/03"
+		},
+		{
+			"id": "mechanic-3",
+			"names": {
+				"zh-Hans": "3级"
+			},
+			"stats": {
+				"story": 5,
+				"girls": 4,
+				"comedy": 7.5,
+				"knowledge": 250
+			},
+			"note": "设定数增加1项。销量按单部连载计算。",
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/rankMana.txt 第 3、13、23 行；https://wikiwiki.jp/kairoparknew/manga-ippon/03",
+			"sourceVersion": "Switch 版 v2（更新 131072）"
+		},
+		{
+			"id": "mechanic-4",
+			"names": {
+				"zh-Hans": "4级"
+			},
+			"stats": {
+				"story": 30,
+				"girls": 24,
+				"comedy": 45,
+				"knowledge": 350
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/manga-ippon/03"
+		},
+		{
+			"id": "mechanic-5",
+			"names": {
+				"zh-Hans": "5级"
+			},
+			"stats": {
+				"story": 100,
+				"girls": 80,
+				"comedy": 150,
+				"knowledge": 450
+			},
+			"note": "设定数增加1项。",
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/manga-ippon/03"
+		},
+		{
+			"id": "mechanic-6",
+			"names": {
+				"zh-Hans": "6级"
+			},
+			"stats": {
+				"story": 300,
+				"girls": 240,
+				"comedy": 450,
+				"knowledge": 550
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/manga-ippon/03"
+		},
+		{
+			"id": "mechanic-7",
+			"names": {
+				"zh-Hans": "7级"
+			},
+			"stats": {
+				"story": 1000,
+				"girls": 800,
+				"comedy": 1500,
+				"knowledge": 650
+			},
+			"note": "设定数增加1项。",
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/manga-ippon/03"
+		},
+		{
+			"id": "mechanic-8",
+			"names": {
+				"zh-Hans": "8级"
+			},
+			"stats": {
+				"story": 3000,
+				"girls": 2400,
+				"comedy": 4500,
+				"knowledge": 750
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/manga-ippon/03"
+		},
+		{
+			"id": "mechanic-9",
+			"names": {
+				"zh-Hans": "9级"
+			},
+			"stats": {
+				"story": 5000,
+				"girls": 4000,
+				"comedy": 7500,
+				"knowledge": 850
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/manga-ippon/03"
+		},
+		{
+			"id": "mechanic-10",
+			"names": {
+				"zh-Hans": "10级"
+			},
+			"stats": {
+				"story": 10000,
+				"girls": 8000,
+				"comedy": 15000,
+				"knowledge": 999
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/manga-ippon/03"
+		},
+		{
+			"id": "mechanic-creator-carryover",
+			"names": {
+				"zh-Hans": "继承角色的创建"
+			},
+			"category": "周目继承",
+			"stats": {
+				"carryover": "第 5 年过 25 岁生日时通关，可为下一周目创建角色。脸、服装和名字可以改，姓氏和生日固定为首次建角时的设置。"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/manga-ippon/02"
+		},
+		{
+			"id": "mechanic-assistant-carryover",
+			"names": {
+				"zh-Hans": "助手企划与重新雇用"
+			},
+			"category": "周目继承",
+			"stats": {
+				"carryover": "助手的能力和薪资、已发现的企划都会保留。助手自带的企划要重新雇用该助手后才能使用。"
+			},
+			"verified": false,
+			"source": "https://wikiwiki.jp/kairoparknew/manga-ippon/02"
+		}
+	]
+}

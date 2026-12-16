@@ -1,0 +1,2372 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "heian-city-story",
+	"type": "quest",
+	"label": "委托条件与奖励",
+	"columns": {
+		"cost": {
+			"label": "费用"
+		},
+		"reward": {
+			"label": "平安京委托奖励"
+		},
+		"effect": {
+			"label": "后续变化"
+		},
+		"jobRequirement": {
+			"label": "目标职业解锁条件"
+		},
+		"client": {
+			"label": "平安京委托人"
+		},
+		"enemy": {
+			"label": "敌人"
+		}
+	},
+	"items": [
+		{
+			"id": "quest-0",
+			"names": {
+				"zh-Hans": "消灭妖怪",
+				"zh-Hant": "消滅鬼怪",
+				"ja": "お化け退治",
+				"en": "Giving up the Ghost"
+			},
+			"category": "战斗",
+			"stats": {
+				"cost": 500,
+				"reward": "金钱 ×1,000",
+				"effect": "下一个委托: 恶灵退散",
+				"enemy": "妖怪"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 2 行（编号 0）",
+			"sourceVersion": "Switch 版 v0（更新 0）",
+			"unlock": {
+				"zh-Hans": "1年 11月 1周以后"
+			}
+		},
+		{
+			"id": "quest-7",
+			"names": {
+				"zh-Hans": "恶灵退散",
+				"zh-Hant": "怨靈退散",
+				"ja": "怨霊退散",
+				"en": "Expelling Evil Spirits"
+			},
+			"category": "战斗",
+			"stats": {
+				"cost": 500,
+				"reward": "介绍信",
+				"effect": "下一个委托: 击退盗贼",
+				"client": "朝比奈巡",
+				"enemy": "妖怪、人魂、鬼火"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 3 行（编号 7）",
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 quest.txt 第 2 行（编号 0）",
+			"unlock": {
+				"zh-Hans": "完成消灭妖怪后"
+			}
+		},
+		{
+			"id": "quest-2",
+			"names": {
+				"zh-Hans": "击退盗贼",
+				"zh-Hant": "幫我抵禦盜賊",
+				"ja": "盗賊から守って",
+				"en": "Bother the Bandits"
+			},
+			"category": "战斗",
+			"stats": {
+				"cost": 500,
+				"reward": "研究点数 ×30",
+				"effect": "下一个委托: 消灭恶鬼"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 4 行（编号 2）",
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 quest.txt 第 3 行（编号 7）",
+			"unlock": {
+				"zh-Hans": "完成恶灵退散后"
+			}
+		},
+		{
+			"id": "quest-1",
+			"names": {
+				"zh-Hans": "消灭恶鬼",
+				"zh-Hant": "消滅惡鬼",
+				"ja": "鬼退治",
+				"en": "Drive Out the Demons"
+			},
+			"category": "战斗",
+			"stats": {
+				"cost": 500,
+				"reward": "开拓许可证",
+				"client": "福原美奈子",
+				"enemy": "小鬼"
+			},
+			"verified": false,
+			"sourceVersion": "Switch 版 v0（更新 0）",
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 5 行（编号 1）",
+			"unlock": {
+				"zh-Hans": "完成击退盗贼后"
+			}
+		},
+		{
+			"id": "quest-4",
+			"names": {
+				"zh-Hans": "上级贵族来访",
+				"zh-Hant": "上級貴族訪問行",
+				"ja": "上級貴族の訪問",
+				"en": "A Distinguished Visitor"
+			},
+			"category": "邀请",
+			"stats": {
+				"cost": 500,
+				"client": "上级贵族"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 6 行（编号 4）",
+			"sourceVersion": "Switch 版 v0（更新 0）",
+			"unlock": {
+				"zh-Hans": "发展度达95"
+			}
+		},
+		{
+			"id": "quest-5",
+			"names": {
+				"zh-Hans": "消灭大老鼠",
+				"zh-Hant": "消滅巨大老鼠",
+				"ja": "大ネズミ退治",
+				"en": "Pest Control"
+			},
+			"category": "战斗",
+			"stats": {
+				"cost": 500,
+				"effect": "解锁贵族宅邸",
+				"client": "上级贵族",
+				"enemy": "老鼠、大老鼠"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 7 行（编号 5）",
+			"sourceVersion": "Switch 版 v0（更新 0）",
+			"unlock": {
+				"zh-Hans": "解锁2个年度活动"
+			}
+		},
+		{
+			"id": "quest-8",
+			"names": {
+				"zh-Hans": "大妖怪",
+				"zh-Hant": "巨大的鬼怪",
+				"ja": "でかいお化け",
+				"en": "Big Trouble"
+			},
+			"category": "战斗",
+			"stats": {
+				"cost": 500,
+				"effect": "解锁贵族宅邸",
+				"client": "上级贵族",
+				"enemy": "大妖怪"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 8 行（编号 8）",
+			"sourceVersion": "Switch 版 v0（更新 0）",
+			"unlock": {
+				"zh-Hans": "解锁4个年度活动"
+			}
+		},
+		{
+			"id": "quest-9",
+			"names": {
+				"zh-Hans": "濑户的付丧神",
+				"zh-Hant": "瓷器付喪神",
+				"ja": "瀬戸の付喪神",
+				"en": "Beware the Ware"
+			},
+			"category": "战斗",
+			"stats": {
+				"cost": 500,
+				"effect": "解锁贵族宅邸",
+				"client": "上级贵族",
+				"enemy": "濑户大将"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 9 行（编号 9）",
+			"sourceVersion": "Switch 版 v0（更新 0）",
+			"unlock": {
+				"zh-Hans": "解锁6个年度活动"
+			}
+		},
+		{
+			"id": "quest-10",
+			"names": {
+				"zh-Hans": "刀伊的余党",
+				"zh-Hant": "刀伊的餘黨",
+				"ja": "刀伊の残党達",
+				"en": "Riling the Raiders"
+			},
+			"category": "战斗",
+			"stats": {
+				"cost": 500,
+				"effect": "解锁贵族宅邸",
+				"client": "上级贵族",
+				"enemy": "刀伊队长"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 10 行（编号 10）",
+			"sourceVersion": "Switch 版 v0（更新 0）",
+			"unlock": {
+				"zh-Hans": "解锁8个年度活动"
+			}
+		},
+		{
+			"id": "quest-12",
+			"names": {
+				"zh-Hans": "消灭土蜘蛛",
+				"zh-Hant": "消滅土蜘蛛",
+				"ja": "土蜘蛛退治",
+				"en": "Squish the Bug"
+			},
+			"category": "战斗",
+			"stats": {
+				"cost": 500,
+				"effect": "解锁贵族宅邸",
+				"client": "上级贵族",
+				"enemy": "土蜘蛛"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 11 行（编号 12）",
+			"sourceVersion": "Switch 版 v0（更新 0）",
+			"unlock": {
+				"zh-Hans": "解锁10个年度活动"
+			}
+		},
+		{
+			"id": "quest-13",
+			"names": {
+				"zh-Hans": "除灵委托",
+				"zh-Hant": "除靈委託",
+				"ja": "除霊依頼",
+				"en": "Expedient Exorcism"
+			},
+			"category": "战斗",
+			"stats": {
+				"cost": 500,
+				"effect": "解锁贵族宅邸",
+				"client": "上级贵族",
+				"enemy": "饿者骷髅"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 12 行（编号 13）",
+			"sourceVersion": "Switch 版 v0（更新 0）",
+			"unlock": {
+				"zh-Hans": "解锁13个年度活动"
+			}
+		},
+		{
+			"id": "quest-14",
+			"names": {
+				"zh-Hans": "保护我的女儿",
+				"zh-Hant": "保護女兒",
+				"ja": "娘を守って",
+				"en": "An Unwanted Suitor"
+			},
+			"category": "战斗",
+			"stats": {
+				"cost": 500,
+				"effect": "解锁贵族宅邸",
+				"client": "上级贵族",
+				"enemy": "酒吞童子"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 13 行（编号 14）",
+			"sourceVersion": "Switch 版 v0（更新 0）",
+			"unlock": {
+				"zh-Hans": "解锁16个年度活动"
+			}
+		},
+		{
+			"id": "quest-11",
+			"names": {
+				"zh-Hans": "被夺走的材料",
+				"zh-Hant": "被搶走的建材",
+				"ja": "奪われた資材",
+				"en": "Stolen Materials"
+			},
+			"category": "战斗",
+			"stats": {
+				"cost": 500,
+				"reward": "城门",
+				"client": "福原美奈子",
+				"enemy": "山贼、持盾山贼、持弓山贼、山贼队长"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 14 行（编号 11）",
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 talk.txt 第 155 行（编号 153）",
+			"unlock": {
+				"zh-Hans": "开拓10次"
+			}
+		},
+		{
+			"id": "quest-15",
+			"names": {
+				"zh-Hans": "救助开罗君",
+				"zh-Hant": "救出開羅君",
+				"ja": "カイロくん救出",
+				"en": "Save Kairobot!"
+			},
+			"category": "战斗",
+			"stats": {
+				"cost": 500,
+				"client": "开罗君",
+				"enemy": "外星人、光线枪外星人、圆盘大使"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 15 行（编号 15）",
+			"sourceVersion": "Switch 版 v0（更新 0）"
+		},
+		{
+			"id": "quest-6",
+			"names": {
+				"zh-Hans": "旅店",
+				"zh-Hant": "旅行住處",
+				"ja": "旅の宿",
+				"en": "Traveler's Travail"
+			},
+			"category": "任务",
+			"stats": {
+				"cost": 500,
+				"effect": "解锁小旅店",
+				"client": "年轻旅行者"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 16 行（编号 6）",
+			"sourceVersion": "Switch 版 v0（更新 0）"
+		},
+		{
+			"id": "quest-40",
+			"names": {
+				"zh-Hans": "开发咒符（治愈符）",
+				"ja": "呪符の開発",
+				"en": "Talisman Development",
+				"zh-Hant": "開發咒符"
+			},
+			"category": "任务",
+			"stats": {
+				"cost": 1800,
+				"reward": "咒符“治愈符” ×2",
+				"effect": "之后可在政务殿制作咒符“治愈符”",
+				"client": "猩猩博士"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 17 行（编号 40）",
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 item_products.txt 第 27 行（编号 42）",
+			"unlock": {
+				"zh-Hans": "战斗8次"
+			}
+		},
+		{
+			"id": "quest-41",
+			"names": {
+				"zh-Hans": "开发咒符（麻痹符）",
+				"ja": "呪符の開発Ⅱ",
+				"en": "Talisman Development Ⅱ",
+				"zh-Hant": "開發咒符"
+			},
+			"category": "任务",
+			"stats": {
+				"cost": 3500,
+				"reward": "咒符“麻痹符” ×2",
+				"effect": "之后可在政务殿制作咒符“麻痹符”",
+				"client": "猩猩博士"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 18 行（编号 41）",
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 item_products.txt 第 26 行（编号 41）",
+			"unlock": {
+				"zh-Hans": "战斗12次"
+			}
+		},
+		{
+			"id": "quest-42",
+			"names": {
+				"zh-Hans": "开发咒符（燃烧符）",
+				"ja": "呪符の開発Ⅲ",
+				"en": "Talisman Development Ⅲ",
+				"zh-Hant": "開發咒符"
+			},
+			"category": "任务",
+			"stats": {
+				"cost": 7700,
+				"reward": "咒符“燃烧符” ×2",
+				"effect": "之后可在政务殿制作咒符“燃烧符”",
+				"client": "猩猩博士"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 19 行（编号 42）",
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 item_products.txt 第 25 行（编号 40）",
+			"unlock": {
+				"zh-Hans": "战斗16次"
+			}
+		},
+		{
+			"id": "quest-43",
+			"names": {
+				"zh-Hans": "开发道祖神",
+				"zh-Hant": "開發道祖神",
+				"ja": "道祖神の開発",
+				"en": "Roadside Guardian Development"
+			},
+			"category": "任务",
+			"stats": {
+				"cost": 5000,
+				"reward": "道祖神",
+				"effect": "之后可在政务殿制作道祖神",
+				"client": "猩猩博士"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 20 行（编号 43）",
+			"unlock": {
+				"zh-Hans": "战斗5次"
+			},
+			"sourceVersion": "Switch 版 v0（更新 0）"
+		},
+		{
+			"id": "quest-44",
+			"names": {
+				"zh-Hans": "式神的帮助",
+				"zh-Hant": "式神幫手",
+				"ja": "式神のお手伝い",
+				"en": "Spirit Training"
+			},
+			"category": "任务",
+			"stats": {
+				"cost": 3000,
+				"client": "猩猩博士"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 21 行（编号 44）",
+			"sourceVersion": "Switch 版 v0（更新 0）",
+			"unlock": {
+				"zh-Hans": "战斗4次"
+			}
+		},
+		{
+			"id": "quest-45",
+			"names": {
+				"zh-Hans": "强化采购（商店购买55次）",
+				"ja": "仕入れの強化",
+				"en": "Stock Upgrade",
+				"zh-Hant": "加強進貨"
+			},
+			"category": "任务",
+			"stats": {
+				"cost": 3000,
+				"client": "商人阿南"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 22 行（编号 45）",
+			"sourceVersion": "Switch 版 v0（更新 0）",
+			"unlock": {
+				"zh-Hans": "商店购买55次"
+			}
+		},
+		{
+			"id": "quest-46",
+			"names": {
+				"zh-Hans": "强化采购（商店购买150次）",
+				"ja": "仕入れの強化",
+				"en": "Stock Upgrade",
+				"zh-Hant": "加強進貨"
+			},
+			"category": "任务",
+			"stats": {
+				"cost": 3000,
+				"client": "商人阿南"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 23 行（编号 46）",
+			"sourceVersion": "Switch 版 v0（更新 0）",
+			"unlock": {
+				"zh-Hans": "商店购买150次 · 完成强化采购后"
+			}
+		},
+		{
+			"id": "quest-47",
+			"names": {
+				"zh-Hans": "开发道具",
+				"zh-Hant": "道具開發",
+				"ja": "アイテム開発",
+				"en": "Item Development"
+			},
+			"category": "任务",
+			"stats": {
+				"cost": 5000,
+				"client": "福原美奈子"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 24 行（编号 47）",
+			"sourceVersion": "Switch 版 v0（更新 0）",
+			"unlock": {
+				"zh-Hans": "发展度达80"
+			}
+		},
+		{
+			"id": "quest-48",
+			"names": {
+				"zh-Hans": "学习风水",
+				"zh-Hant": "想學習風水",
+				"ja": "風水を学びたい",
+				"en": "Hurray for feng shui"
+			},
+			"category": "任务",
+			"stats": {
+				"cost": 3000,
+				"client": "福原美奈子"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 25 行（编号 48）",
+			"sourceVersion": "Switch 版 v0（更新 0）",
+			"unlock": {
+				"zh-Hans": "发展度达60"
+			}
+		},
+		{
+			"id": "quest-49",
+			"names": {
+				"zh-Hans": "解决人手不足",
+				"zh-Hant": "舒緩人手不足",
+				"ja": "人手不足の解消",
+				"en": "Overworked and Understaffed"
+			},
+			"category": "任务",
+			"stats": {
+				"cost": 12000,
+				"client": "福原美奈子"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 26 行（编号 49）",
+			"sourceVersion": "Switch 版 v0（更新 0）",
+			"unlock": {
+				"zh-Hans": "发展度达200"
+			}
+		},
+		{
+			"id": "quest-170",
+			"names": {
+				"zh-Hans": "追加研究官（发展度达150）",
+				"ja": "研究官の追加",
+				"en": "Additional Research"
+			},
+			"category": "任务",
+			"stats": {
+				"cost": 7000,
+				"effect": "增加可同时研究的项目数",
+				"client": "福原美奈子"
+			},
+			"verified": false,
+			"sourceVersion": "Switch 版 v0（更新 0）",
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 27 行（编号 170）",
+			"unlock": {
+				"zh-Hans": "发展度达150"
+			}
+		},
+		{
+			"id": "quest-171",
+			"names": {
+				"zh-Hans": "追加研究官（发展度达300）",
+				"ja": "研究官の追加",
+				"en": "Additional Research"
+			},
+			"category": "任务",
+			"stats": {
+				"cost": 25000,
+				"effect": "增加可同时研究的项目数",
+				"client": "福原美奈子"
+			},
+			"verified": false,
+			"sourceVersion": "Switch 版 v0（更新 0）",
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 28 行（编号 171）",
+			"unlock": {
+				"zh-Hans": "发展度达300"
+			}
+		},
+		{
+			"id": "quest-172",
+			"names": {
+				"zh-Hans": "追加研究官（发展度达550）",
+				"ja": "研究官の追加",
+				"en": "Additional Research"
+			},
+			"category": "任务",
+			"stats": {
+				"cost": 60000,
+				"effect": "增加可同时研究的项目数",
+				"client": "福原美奈子"
+			},
+			"verified": false,
+			"sourceVersion": "Switch 版 v0（更新 0）",
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 29 行（编号 172）",
+			"unlock": {
+				"zh-Hans": "发展度达550"
+			}
+		},
+		{
+			"id": "quest-50",
+			"names": {
+				"zh-Hans": "成为老练农户",
+				"zh-Hant": "資深農民之道",
+				"ja": "ベテラン農家への道",
+				"en": "Veteran Farmer Challenge"
+			},
+			"category": "任务",
+			"sourceVersion": "Switch 版 v0（更新 0）",
+			"stats": {
+				"jobRequirement": "精通农户的居民达3人",
+				"effect": "居民转职: 老练农户"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 30 行（编号 50）"
+		},
+		{
+			"id": "quest-51",
+			"names": {
+				"zh-Hans": "成为知名农户",
+				"zh-Hant": "大名農民之道",
+				"ja": "大名農家への道",
+				"en": "Daimyo Farmer Challenge"
+			},
+			"category": "任务",
+			"sourceVersion": "Switch 版 v0（更新 0）",
+			"stats": {
+				"jobRequirement": "精通老练农户的居民达6人",
+				"effect": "居民转职: 知名农户"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 31 行（编号 51）"
+		},
+		{
+			"id": "quest-52",
+			"names": {
+				"zh-Hans": "对农业的极致钻研",
+				"zh-Hant": "登上農業之頂點",
+				"ja": "農業の極みへ",
+				"en": "Farming Mastery"
+			},
+			"category": "任务",
+			"sourceVersion": "Switch 版 v0（更新 0）",
+			"stats": {
+				"jobRequirement": "精通知名农户的居民达12人",
+				"effect": "居民转职: 达人农户"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 32 行（编号 52）"
+		},
+		{
+			"id": "quest-53",
+			"names": {
+				"zh-Hans": "想在政务殿工作",
+				"zh-Hant": "想在政務殿工作",
+				"ja": "政務殿で働きたい",
+				"en": "Dreams of Bureaucracy"
+			},
+			"category": "任务",
+			"stats": {
+				"effect": "居民转职: 佣人"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 33 行（编号 53）",
+			"sourceVersion": "Switch 版 v0（更新 0）"
+		},
+		{
+			"id": "quest-54",
+			"names": {
+				"zh-Hans": "成为青侍",
+				"zh-Hant": "青侍之道",
+				"ja": "青侍への道",
+				"en": "Squire Challenge"
+			},
+			"category": "任务",
+			"sourceVersion": "Switch 版 v0（更新 0）",
+			"stats": {
+				"jobRequirement": "精通佣人的居民达3人",
+				"effect": "居民转职: 青侍"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 34 行（编号 54）"
+		},
+		{
+			"id": "quest-55",
+			"names": {
+				"zh-Hans": "购买新和服",
+				"zh-Hant": "增添新衣",
+				"ja": "着物の新調",
+				"en": "Clothing Maketh the Man"
+			},
+			"category": "任务",
+			"sourceVersion": "Switch 版 v0（更新 0）",
+			"stats": {
+				"jobRequirement": "精通青侍的居民达6人",
+				"effect": "居民转职: 家令"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 35 行（编号 55）"
+		},
+		{
+			"id": "quest-56",
+			"names": {
+				"zh-Hans": "成为藏人",
+				"zh-Hant": "藏人之道",
+				"ja": "蔵人への道",
+				"en": "Archivist Challenge"
+			},
+			"category": "任务",
+			"sourceVersion": "Switch 版 v0（更新 0）",
+			"stats": {
+				"jobRequirement": "精通家令的居民达12人",
+				"effect": "居民转职: 藏人"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 36 行（编号 56）"
+		},
+		{
+			"id": "quest-57",
+			"names": {
+				"zh-Hans": "成为向往的公卿",
+				"zh-Hant": "成為夢想中的公卿",
+				"ja": "憧れの公卿へ",
+				"en": "Court Service"
+			},
+			"category": "任务",
+			"sourceVersion": "Switch 版 v0（更新 0）",
+			"stats": {
+				"jobRequirement": "精通藏人的居民达24人",
+				"effect": "居民转职: 公卿"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 37 行（编号 57）"
+		},
+		{
+			"id": "quest-58",
+			"names": {
+				"zh-Hans": "任用警卫",
+				"zh-Hant": "任命為警衛",
+				"ja": "警護に任命",
+				"en": "Security Detail"
+			},
+			"category": "任务",
+			"stats": {
+				"effect": "居民转职: 卫士"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 38 行（编号 58）",
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 jobs.txt 第 11 行（编号 9）",
+			"unlock": {
+				"zh-Hans": "居民使用地价达100的贵族宅邸后"
+			}
+		},
+		{
+			"id": "quest-59",
+			"names": {
+				"zh-Hans": "成为舍人",
+				"zh-Hant": "舍人之道",
+				"ja": "舎人への道",
+				"en": "Retainer Challenge"
+			},
+			"category": "任务",
+			"sourceVersion": "Switch 版 v0（更新 0）",
+			"stats": {
+				"jobRequirement": "精通卫士的居民达4人",
+				"effect": "居民转职: 舍人"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 39 行（编号 59）"
+		},
+		{
+			"id": "quest-60",
+			"names": {
+				"zh-Hans": "购买新装备",
+				"zh-Hant": "增添新裝備",
+				"ja": "装備の新調",
+				"en": "New Gear, New Me"
+			},
+			"category": "任务",
+			"sourceVersion": "Switch 版 v0（更新 0）",
+			"stats": {
+				"jobRequirement": "精通舍人的居民达8人",
+				"effect": "居民转职: 滝口武者"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 40 行（编号 60）"
+		},
+		{
+			"id": "quest-61",
+			"names": {
+				"zh-Hans": "检非违使的野心",
+				"zh-Hant": "檢非違使的雄心",
+				"ja": "検非違使の野望",
+				"en": "Chief Concerns"
+			},
+			"category": "任务",
+			"sourceVersion": "Switch 版 v0（更新 0）",
+			"stats": {
+				"jobRequirement": "精通滝口武者的居民达16人",
+				"effect": "居民转职: 检非违使"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 41 行（编号 61）"
+		},
+		{
+			"id": "quest-62",
+			"names": {
+				"zh-Hans": "成为书生",
+				"zh-Hant": "書生之道",
+				"ja": "書生への道",
+				"en": "Scholar Challenge"
+			},
+			"category": "任务",
+			"stats": {
+				"effect": "居民转职: 书生"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 42 行（编号 62）",
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 jobs.txt 第 15 行（编号 27）",
+			"unlock": {
+				"zh-Hans": "居民使用地价达100的大学斋舍后"
+			}
+		},
+		{
+			"id": "quest-63",
+			"names": {
+				"zh-Hans": "展开结界",
+				"zh-Hant": "結界展開",
+				"ja": "結界展開",
+				"en": "Build Walls, Not Bridges"
+			},
+			"category": "任务",
+			"sourceVersion": "Switch 版 v0（更新 0）",
+			"stats": {
+				"jobRequirement": "精通书生的居民达6人",
+				"effect": "居民转职: 阴阳师"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 43 行（编号 63）"
+		},
+		{
+			"id": "quest-64",
+			"names": {
+				"zh-Hans": "举荐博士",
+				"zh-Hant": "推舉為博士",
+				"ja": "博士へ推挙",
+				"en": "Professional Professorship"
+			},
+			"category": "任务",
+			"sourceVersion": "Switch 版 v0（更新 0）",
+			"stats": {
+				"jobRequirement": "精通阴阳师的居民达12人",
+				"effect": "居民转职: 大学博士"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 44 行（编号 64）"
+		},
+		{
+			"id": "quest-65",
+			"names": {
+				"zh-Hans": "无所事事",
+				"zh-Hant": "無所事事",
+				"ja": "徒然なるままに",
+				"en": "Aspirations of Idleness"
+			},
+			"category": "任务",
+			"stats": {
+				"effect": "居民转职: 和歌诗人"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 45 行（编号 65）",
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 jobs.txt 第 18 行（编号 13）",
+			"unlock": {
+				"zh-Hans": "居民使用地价达300的和歌学堂后"
+			}
+		},
+		{
+			"id": "quest-66",
+			"names": {
+				"zh-Hans": "成为作家",
+				"zh-Hant": "作家之道",
+				"ja": "作家への道",
+				"en": "Author Challenge"
+			},
+			"category": "任务",
+			"stats": {
+				"effect": "居民转职: 作家"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 46 行（编号 66）",
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 jobs.txt 第 19 行（编号 14）",
+			"unlock": {
+				"zh-Hans": "居民使用地价达400的习字学堂后"
+			}
+		},
+		{
+			"id": "quest-67",
+			"names": {
+				"zh-Hans": "学习猿乐",
+				"zh-Hant": "學會猿樂",
+				"ja": "猿楽の習得",
+				"en": "Acrobatic Training"
+			},
+			"category": "任务",
+			"stats": {
+				"effect": "居民转职: 猿乐师"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 47 行（编号 67）",
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 jobs.txt 第 20 行（编号 15）",
+			"unlock": {
+				"zh-Hans": "居民使用地价达150的散乐小屋后"
+			}
+		},
+		{
+			"id": "quest-68",
+			"names": {
+				"zh-Hans": "成为画家",
+				"zh-Hant": "畫師之道",
+				"ja": "絵師への道",
+				"en": "Artist Challenge"
+			},
+			"category": "任务",
+			"stats": {
+				"effect": "居民转职: 画师"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 48 行（编号 68）",
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 jobs.txt 第 21 行（编号 16）",
+			"unlock": {
+				"zh-Hans": "居民使用地价达400的游船屋后"
+			}
+		},
+		{
+			"id": "quest-69",
+			"names": {
+				"zh-Hans": "成为舞者",
+				"zh-Hant": "舞者之道",
+				"ja": "舞人への道",
+				"en": "Dancer Challenge"
+			},
+			"category": "任务",
+			"stats": {
+				"effect": "居民转职: 舞者"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 49 行（编号 69）",
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 jobs.txt 第 22 行（编号 17）",
+			"unlock": {
+				"zh-Hans": "居民使用地价达200的神乐殿后"
+			}
+		},
+		{
+			"id": "quest-70",
+			"names": {
+				"zh-Hans": "成为雅乐师",
+				"zh-Hant": "雅樂家之道",
+				"ja": "雅楽家への道",
+				"en": "Musician Challenge"
+			},
+			"category": "任务",
+			"stats": {
+				"effect": "居民转职: 雅乐师"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 50 行（编号 70）",
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 jobs.txt 第 23 行（编号 18）",
+			"unlock": {
+				"zh-Hans": "居民使用地价达200的管弦学堂后"
+			}
+		},
+		{
+			"id": "quest-71",
+			"names": {
+				"zh-Hans": "成为厨师",
+				"zh-Hant": "廚師之道",
+				"ja": "庖丁人への道",
+				"en": "Cook Challenge"
+			},
+			"category": "任务",
+			"stats": {
+				"effect": "居民转职: 厨师"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 51 行（编号 71）",
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 jobs.txt 第 24 行（编号 19）",
+			"unlock": {
+				"zh-Hans": "居民使用地价达200的乌冬面馆后"
+			}
+		},
+		{
+			"id": "quest-72",
+			"names": {
+				"zh-Hans": "想在花鸟园工作",
+				"zh-Hant": "想在花鳥園工作",
+				"ja": "花鳥園で働きたい",
+				"en": "Nature Lover"
+			},
+			"category": "任务",
+			"stats": {
+				"effect": "居民转职: 园丁"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 52 行（编号 72）",
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 jobs.txt 第 25 行（编号 20）",
+			"unlock": {
+				"zh-Hans": "居民使用地价达150的花鸟园后"
+			}
+		},
+		{
+			"id": "quest-73",
+			"names": {
+				"zh-Hans": "良药可口",
+				"zh-Hant": "良藥甘口",
+				"ja": "良薬口に甘し",
+				"en": "Good Medicine Tastes Sweet"
+			},
+			"category": "任务",
+			"stats": {
+				"effect": "居民转职: 医师"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 53 行（编号 73）",
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 jobs.txt 第 26 行（编号 21）",
+			"unlock": {
+				"zh-Hans": "居民使用地价达300的施药院后"
+			}
+		},
+		{
+			"id": "quest-74",
+			"names": {
+				"zh-Hans": "制作饭碗",
+				"zh-Hant": "製作碗公",
+				"ja": "茶碗づくり",
+				"en": "Bowled Over"
+			},
+			"category": "任务",
+			"stats": {
+				"effect": "居民转职: 陶艺家"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 54 行（编号 74）",
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 jobs.txt 第 27 行（编号 22）",
+			"unlock": {
+				"zh-Hans": "居民使用地价达150的舶来品店后"
+			}
+		},
+		{
+			"id": "quest-75",
+			"names": {
+				"zh-Hans": "成为木匠",
+				"zh-Hant": "木工之道",
+				"ja": "大工への道",
+				"en": "Carpenter Challenge"
+			},
+			"category": "任务",
+			"stats": {
+				"effect": "居民转职: 木匠"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 55 行（编号 75）",
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 jobs.txt 第 28 行（编号 23）",
+			"unlock": {
+				"zh-Hans": "居民使用地价达150的大佛殿后"
+			}
+		},
+		{
+			"id": "quest-76",
+			"names": {
+				"zh-Hans": "想要高炉",
+				"zh-Hant": "想要高爐",
+				"ja": "高炉が欲しい",
+				"en": "Hot Stuff"
+			},
+			"category": "任务",
+			"stats": {
+				"effect": "居民转职: 锻造师"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 56 行（编号 76）",
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 jobs.txt 第 29 行（编号 24）",
+			"unlock": {
+				"zh-Hans": "居民使用地价达200的铁匠铺后"
+			}
+		},
+		{
+			"id": "quest-77",
+			"names": {
+				"zh-Hans": "我的兜裆布",
+				"zh-Hant": "我的兜襠布",
+				"ja": "マイふん",
+				"en": "Fun With Fundoshi"
+			},
+			"category": "任务",
+			"stats": {
+				"effect": "居民转职: 相扑力士"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 57 行（编号 77）",
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 jobs.txt 第 30 行（编号 25）",
+			"unlock": {
+				"zh-Hans": "居民使用地价达150的相扑小屋后"
+			}
+		},
+		{
+			"id": "quest-78",
+			"names": {
+				"zh-Hans": "想要蹴鞠服",
+				"zh-Hant": "想要球服",
+				"ja": "鞠装束が欲しい",
+				"en": "Belle of the Ball"
+			},
+			"category": "任务",
+			"stats": {
+				"effect": "居民转职: 蹴鞠名人"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 58 行（编号 78）",
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 jobs.txt 第 31 行（编号 26）",
+			"unlock": {
+				"zh-Hans": "居民使用地价达400的蹴鞠场后"
+			}
+		},
+		{
+			"id": "quest-79",
+			"names": {
+				"zh-Hans": "成为牧牛人",
+				"zh-Hant": "放牛人之道",
+				"ja": "牛飼いへの道",
+				"en": "Cattle Farmer Challenge"
+			},
+			"category": "任务",
+			"stats": {
+				"effect": "居民转职: 牛童"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 59 行（编号 79）",
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 jobs.txt 第 32 行（编号 30）",
+			"unlock": {
+				"zh-Hans": "居民使用地价达150的牧场后"
+			}
+		},
+		{
+			"id": "quest-80",
+			"names": {
+				"zh-Hans": "让旅行成为工作",
+				"zh-Hant": "把旅行當工作",
+				"ja": "旅を仕事に",
+				"en": "Hit the Road"
+			},
+			"category": "任务",
+			"stats": {
+				"effect": "居民转职: 飞驿使"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 60 行（编号 80）",
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 jobs.txt 第 33 行（编号 31）",
+			"unlock": {
+				"zh-Hans": "居民使用地价达400的和纸店后"
+			}
+		},
+		{
+			"id": "quest-81",
+			"names": {
+				"zh-Hans": "向往盗贼",
+				"zh-Hant": "對盜賊的憧憬",
+				"ja": "盗賊への憧れ",
+				"en": "Five Finger Discount"
+			},
+			"category": "任务",
+			"stats": {
+				"effect": "居民转职: 盗贼"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 61 行（编号 81）",
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 jobs.txt 第 34 行（编号 32）",
+			"unlock": {
+				"zh-Hans": "居民使用地价达200的宝物殿后"
+			}
+		},
+		{
+			"id": "quest-82",
+			"names": {
+				"zh-Hans": "消除烦恼",
+				"zh-Hant": "煩惱退散",
+				"ja": "煩悩退散",
+				"en": "Overcoming Temptation"
+			},
+			"category": "任务",
+			"stats": {
+				"effect": "居民转职: 僧侣"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 62 行（编号 82）",
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 jobs.txt 第 35 行（编号 33）",
+			"unlock": {
+				"zh-Hans": "居民使用地价达100的寺庙后"
+			}
+		},
+		{
+			"id": "quest-83",
+			"names": {
+				"zh-Hans": "成为棋手",
+				"zh-Hant": "棋士之道",
+				"ja": "碁打ちへの道",
+				"en": "Go Player Challenge"
+			},
+			"category": "任务",
+			"stats": {
+				"effect": "居民转职: 棋手"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 63 行（编号 83）",
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 jobs.txt 第 36 行（编号 34）",
+			"unlock": {
+				"zh-Hans": "居民使用地价达300的围棋会馆后"
+			}
+		},
+		{
+			"id": "quest-84",
+			"names": {
+				"zh-Hans": "我会加倍偿还",
+				"zh-Hant": "我會加倍奉還",
+				"ja": "倍で返します",
+				"en": "Make a Killing"
+			},
+			"category": "任务",
+			"stats": {
+				"effect": "居民转职: 纨绔"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 64 行（编号 84）",
+			"sourceVersion": "Switch 版 v0（更新 0）；另据 jobs.txt 第 37 行（编号 35）",
+			"unlock": {
+				"zh-Hans": "居民使用地价达400的双陆屋后"
+			}
+		},
+		{
+			"id": "quest-100",
+			"names": {
+				"zh-Hans": "种植草莓",
+				"zh-Hant": "栽種草莓",
+				"ja": "いちごの栽培",
+				"en": "Berry Nice"
+			},
+			"category": "任务",
+			"stats": {
+				"reward": "草莓",
+				"effect": "草莓开始贩卖"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 65 行（编号 100）",
+			"sourceVersion": "Switch 版 v0（更新 0）",
+			"unlock": {
+				"zh-Hans": "发展度达35"
+			}
+		},
+		{
+			"id": "quest-101",
+			"names": {
+				"zh-Hans": "制作麻花",
+				"zh-Hant": "製作索餅",
+				"ja": "麦縄の作成",
+				"en": "Live by the Braid"
+			},
+			"category": "任务",
+			"stats": {
+				"reward": "麻花",
+				"effect": "麻花开始贩卖"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 66 行（编号 101）",
+			"sourceVersion": "Switch 版 v0（更新 0）",
+			"unlock": {
+				"zh-Hans": "发展度达106"
+			}
+		},
+		{
+			"id": "quest-102",
+			"names": {
+				"zh-Hans": "寻求酥蜜",
+				"zh-Hant": "尋求蘇蜜",
+				"ja": "蘇蜜を求めて",
+				"en": "A Land of Milk & Honey"
+			},
+			"category": "任务",
+			"stats": {
+				"reward": "酥蜜",
+				"effect": "酥蜜开始贩卖"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 67 行（编号 102）",
+			"sourceVersion": "Switch 版 v0（更新 0）",
+			"unlock": {
+				"zh-Hans": "发展度达249"
+			}
+		},
+		{
+			"id": "quest-103",
+			"names": {
+				"zh-Hans": "保护山茶树",
+				"zh-Hant": "保護山茶花",
+				"ja": "椿を守って",
+				"en": "Camellia Cavalier"
+			},
+			"category": "战斗",
+			"stats": {
+				"reward": "山茶油",
+				"effect": "山茶油开始贩卖"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 68 行（编号 103）",
+			"sourceVersion": "Switch 版 v0（更新 0）",
+			"unlock": {
+				"zh-Hans": "发展度达60"
+			}
+		},
+		{
+			"id": "quest-104",
+			"names": {
+				"zh-Hans": "夺回桧扇",
+				"zh-Hant": "幫我拿回檜扇",
+				"ja": "檜扇を取り戻して",
+				"en": "Fanning the Flames"
+			},
+			"category": "战斗",
+			"stats": {
+				"reward": "桧扇",
+				"effect": "桧扇开始贩卖"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 69 行（编号 104）",
+			"sourceVersion": "Switch 版 v0（更新 0）",
+			"unlock": {
+				"zh-Hans": "发展度达77"
+			}
+		},
+		{
+			"id": "quest-105",
+			"names": {
+				"zh-Hans": "被盯上的手巾",
+				"zh-Hant": "被盯上的手拭巾",
+				"ja": "狙われた手ぬぐい",
+				"en": "A Towel in Trouble"
+			},
+			"category": "战斗",
+			"stats": {
+				"reward": "手巾",
+				"effect": "手巾开始贩卖"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 70 行（编号 105）",
+			"sourceVersion": "Switch 版 v0（更新 0）",
+			"unlock": {
+				"zh-Hans": "发展度达130"
+			}
+		},
+		{
+			"id": "quest-106",
+			"names": {
+				"zh-Hans": "夺回鞋子",
+				"zh-Hant": "幫我拿回鞋子",
+				"ja": "沓を取り戻して",
+				"en": "Shoo-In, Shoe Off"
+			},
+			"category": "战斗",
+			"stats": {
+				"reward": "运动鞋",
+				"effect": "运动鞋开始贩卖"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 71 行（编号 106）",
+			"sourceVersion": "Switch 版 v0（更新 0）",
+			"unlock": {
+				"zh-Hans": "发展度达173"
+			}
+		},
+		{
+			"id": "quest-107",
+			"names": {
+				"zh-Hans": "守护万叶集",
+				"zh-Hant": "保護萬葉集",
+				"ja": "万葉集を守って",
+				"en": "Poetry Protector"
+			},
+			"category": "战斗",
+			"stats": {
+				"reward": "万叶集",
+				"effect": "万叶集开始贩卖"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 72 行（编号 107）",
+			"sourceVersion": "Switch 版 v0（更新 0）",
+			"unlock": {
+				"zh-Hans": "发展度达198"
+			}
+		},
+		{
+			"id": "quest-108",
+			"names": {
+				"zh-Hans": "夺回笛子",
+				"zh-Hant": "幫我拿回笛子",
+				"ja": "笛を取り戻して",
+				"en": "Flustered Flautist"
+			},
+			"category": "战斗",
+			"stats": {
+				"reward": "龙笛",
+				"effect": "龙笛开始贩卖"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 73 行（编号 108）",
+			"sourceVersion": "Switch 版 v0（更新 0）",
+			"unlock": {
+				"zh-Hans": "发展度达230"
+			}
+		},
+		{
+			"id": "quest-109",
+			"names": {
+				"zh-Hans": "夺回太刀",
+				"zh-Hant": "幫我拿回太刀",
+				"ja": "太刀を取り戻して",
+				"en": "Sword Swipers"
+			},
+			"category": "战斗",
+			"stats": {
+				"reward": "银制太刀",
+				"effect": "银制太刀开始贩卖"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 74 行（编号 109）",
+			"sourceVersion": "Switch 版 v0（更新 0）",
+			"unlock": {
+				"zh-Hans": "发展度达268"
+			}
+		},
+		{
+			"id": "quest-110",
+			"names": {
+				"zh-Hans": "保护匣子",
+				"zh-Hant": "保護匣子",
+				"ja": "手箱を守って",
+				"en": "Box Bandits"
+			},
+			"category": "战斗",
+			"stats": {
+				"reward": "螺钿描金漆匣",
+				"effect": "螺钿描金漆匣开始贩卖"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 75 行（编号 110）",
+			"sourceVersion": "Switch 版 v0（更新 0）",
+			"unlock": {
+				"zh-Hans": "发展度达301"
+			}
+		},
+		{
+			"id": "quest-111",
+			"names": {
+				"zh-Hans": "种植梅花",
+				"zh-Hant": "栽培梅花",
+				"ja": "梅の栽培",
+				"en": "Plum Crazy"
+			},
+			"category": "任务",
+			"stats": {
+				"reward": "梅花",
+				"effect": "梅花开始贩卖"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 76 行（编号 111）",
+			"sourceVersion": "Switch 版 v0（更新 0）",
+			"unlock": {
+				"zh-Hans": "餐食文化达65"
+			}
+		},
+		{
+			"id": "quest-112",
+			"names": {
+				"zh-Hans": "种植菊花",
+				"zh-Hant": "栽培菊花",
+				"ja": "菊の栽培",
+				"en": "Chrysanthemum Crop"
+			},
+			"category": "任务",
+			"stats": {
+				"reward": "菊花",
+				"effect": "菊花开始贩卖"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 77 行（编号 112）",
+			"sourceVersion": "Switch 版 v0（更新 0）",
+			"unlock": {
+				"zh-Hans": "菊着绵解锁后"
+			}
+		},
+		{
+			"id": "quest-113",
+			"names": {
+				"zh-Hans": "种植枫树",
+				"zh-Hant": "栽培楓樹",
+				"ja": "もみじの栽培",
+				"en": "Maple Leaf Mania"
+			},
+			"category": "任务",
+			"stats": {
+				"reward": "枫树",
+				"effect": "枫树开始贩卖"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 78 行（编号 113）",
+			"sourceVersion": "Switch 版 v0（更新 0）",
+			"unlock": {
+				"zh-Hans": "生活文化达100"
+			}
+		},
+		{
+			"id": "quest-114",
+			"names": {
+				"zh-Hans": "种植芒草",
+				"zh-Hant": "栽培芒草",
+				"ja": "ススキの栽培",
+				"en": "Silver Grass Overgrowth"
+			},
+			"category": "任务",
+			"stats": {
+				"reward": "芒草",
+				"effect": "芒草开始贩卖"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 79 行（编号 114）",
+			"sourceVersion": "Switch 版 v0（更新 0）",
+			"unlock": {
+				"zh-Hans": "修养文化达150"
+			}
+		},
+		{
+			"id": "quest-115",
+			"names": {
+				"zh-Hans": "种植柳树",
+				"zh-Hant": "栽培柳樹",
+				"ja": "やなぎの栽培",
+				"en": "Willow Woes"
+			},
+			"category": "任务",
+			"stats": {
+				"reward": "柳树",
+				"effect": "柳树开始贩卖"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 80 行（编号 115）",
+			"sourceVersion": "Switch 版 v0（更新 0）",
+			"unlock": {
+				"zh-Hans": "娱乐文化达215"
+			}
+		},
+		{
+			"id": "quest-116",
+			"names": {
+				"zh-Hans": "种植山茶花",
+				"zh-Hant": "栽培山茶花",
+				"ja": "つばきの栽培",
+				"en": "Camellia Cultivator"
+			},
+			"category": "任务",
+			"stats": {
+				"reward": "山茶花",
+				"effect": "山茶花开始贩卖"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 81 行（编号 116）",
+			"sourceVersion": "Switch 版 v0（更新 0）",
+			"unlock": {
+				"zh-Hans": "餐食文化达330"
+			}
+		},
+		{
+			"id": "quest-117",
+			"names": {
+				"zh-Hans": "栽培竹林",
+				"zh-Hant": "栽培竹林",
+				"ja": "竹林の栽培",
+				"en": "Bamboo Bumper Crop"
+			},
+			"category": "任务",
+			"stats": {
+				"reward": "竹林",
+				"effect": "竹林开始贩卖"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 82 行（编号 117）",
+			"sourceVersion": "Switch 版 v0（更新 0）",
+			"unlock": {
+				"zh-Hans": "生活文化达420"
+			}
+		},
+		{
+			"id": "quest-118",
+			"names": {
+				"zh-Hans": "种植樱花树",
+				"zh-Hant": "栽培櫻花",
+				"ja": "さくらの栽培",
+				"en": "Cherry Blossom Champ"
+			},
+			"category": "任务",
+			"stats": {
+				"reward": "樱花",
+				"effect": "樱花开始贩卖"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 83 行（编号 118）",
+			"sourceVersion": "Switch 版 v0（更新 0）",
+			"unlock": {
+				"zh-Hans": "娱乐文化达500"
+			}
+		},
+		{
+			"id": "quest-120",
+			"names": {
+				"zh-Hans": "脚夫的书信",
+				"zh-Hant": "腳伕的信",
+				"ja": "運脚さんの手紙",
+				"en": "Messenger's Letter"
+			},
+			"category": "邀请",
+			"stats": {
+				"effect": "脚夫开始来访",
+				"client": "脚夫"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 84 行（编号 120）",
+			"sourceVersion": "Switch 版 v0（更新 0）",
+			"unlock": {
+				"zh-Hans": "发展度达50"
+			}
+		},
+		{
+			"id": "quest-122",
+			"names": {
+				"zh-Hans": "年轻武士的书信",
+				"zh-Hant": "年輕武者的信",
+				"ja": "若武者さんの手紙",
+				"en": "Young Warrior's Letter"
+			},
+			"category": "邀请",
+			"stats": {
+				"effect": "年轻武士开始来访",
+				"client": "年轻武士"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 85 行（编号 122）",
+			"sourceVersion": "Switch 版 v0（更新 0）",
+			"unlock": {
+				"zh-Hans": "发展度达282"
+			}
+		},
+		{
+			"id": "quest-123",
+			"names": {
+				"zh-Hans": "猎人的书信",
+				"zh-Hant": "獵師的信",
+				"ja": "猟師さんの手紙",
+				"en": "Hunter's Letter"
+			},
+			"category": "邀请",
+			"stats": {
+				"effect": "猎人开始来访",
+				"client": "猎人"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 86 行（编号 123）",
+			"sourceVersion": "Switch 版 v0（更新 0）",
+			"unlock": {
+				"zh-Hans": "发展度达86"
+			}
+		},
+		{
+			"id": "quest-127",
+			"names": {
+				"zh-Hans": "汤治客的书信",
+				"zh-Hant": "泡湯客的信",
+				"ja": "湯治客さんの手紙",
+				"en": "Spa Visitor's Letter"
+			},
+			"category": "邀请",
+			"stats": {
+				"effect": "汤治客开始来访",
+				"client": "汤治客"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 87 行（编号 127）",
+			"sourceVersion": "Switch 版 v0（更新 0）",
+			"unlock": {
+				"zh-Hans": "发展度达132"
+			}
+		},
+		{
+			"id": "quest-128",
+			"names": {
+				"zh-Hans": "木工的书信",
+				"zh-Hant": "飛驒工的信",
+				"ja": "飛騨工さんの手紙",
+				"en": "Carpenter's Letter"
+			},
+			"category": "邀请",
+			"stats": {
+				"effect": "木工开始来访",
+				"client": "木工"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 88 行（编号 128）",
+			"sourceVersion": "Switch 版 v0（更新 0）",
+			"unlock": {
+				"zh-Hans": "发展度达181"
+			}
+		},
+		{
+			"id": "quest-130",
+			"names": {
+				"zh-Hans": "庄头的书信",
+				"zh-Hant": "地頭的信",
+				"ja": "地頭さんの手紙",
+				"en": "Land Owner's Letter"
+			},
+			"category": "邀请",
+			"stats": {
+				"effect": "庄头开始来访",
+				"client": "庄头"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 89 行（编号 130）",
+			"sourceVersion": "Switch 版 v0（更新 0）",
+			"unlock": {
+				"zh-Hans": "发展度达308"
+			}
+		},
+		{
+			"id": "quest-131",
+			"names": {
+				"zh-Hans": "木偶师的书信",
+				"zh-Hant": "傀儡女的信",
+				"ja": "傀儡女さんの手紙",
+				"en": "Geisha's Letter"
+			},
+			"category": "邀请",
+			"stats": {
+				"effect": "木偶师开始来访",
+				"client": "木偶师"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 90 行（编号 131）",
+			"sourceVersion": "Switch 版 v0（更新 0）",
+			"unlock": {
+				"zh-Hans": "发展度达66"
+			}
+		},
+		{
+			"id": "quest-132",
+			"names": {
+				"zh-Hans": "驯鹰师的书信",
+				"zh-Hant": "鷹匠的信",
+				"ja": "鷹匠さんの手紙",
+				"en": "Falconer's Letter"
+			},
+			"category": "邀请",
+			"stats": {
+				"effect": "训鹰师开始来访",
+				"client": "训鹰师"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 91 行（编号 132）",
+			"sourceVersion": "Switch 版 v0（更新 0）",
+			"unlock": {
+				"zh-Hans": "发展度达269"
+			}
+		},
+		{
+			"id": "quest-135",
+			"names": {
+				"zh-Hans": "卖柴女行商的书信",
+				"zh-Hant": "大原女的信",
+				"ja": "大原女さんの手紙",
+				"en": "Peddler's Letter"
+			},
+			"category": "邀请",
+			"stats": {
+				"effect": "卖柴女行商开始来访",
+				"client": "卖柴女行商"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 92 行（编号 135）",
+			"sourceVersion": "Switch 版 v0（更新 0）",
+			"unlock": {
+				"zh-Hans": "发展度达109"
+			}
+		},
+		{
+			"id": "quest-137",
+			"names": {
+				"zh-Hans": "旅行作家的书信",
+				"zh-Hant": "旅行作家的信",
+				"ja": "旅作家さんの手紙",
+				"en": "Travel Writer's Letter"
+			},
+			"category": "邀请",
+			"stats": {
+				"effect": "旅行作家开始来访",
+				"client": "旅行作家"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 93 行（编号 137）",
+			"sourceVersion": "Switch 版 v0（更新 0）",
+			"unlock": {
+				"zh-Hans": "发展度达230"
+			}
+		},
+		{
+			"id": "quest-139",
+			"names": {
+				"zh-Hans": "药师的书信",
+				"zh-Hant": "藥師的信",
+				"ja": "薬師さんの手紙",
+				"en": "Apothecary's Letter"
+			},
+			"category": "邀请",
+			"stats": {
+				"effect": "药师开始来访",
+				"client": "药师"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 94 行（编号 139）",
+			"sourceVersion": "Switch 版 v0（更新 0）",
+			"unlock": {
+				"zh-Hans": "发展度达156"
+			}
+		},
+		{
+			"id": "quest-141",
+			"names": {
+				"zh-Hans": "比丘尼的书信",
+				"zh-Hant": "比丘尼的信",
+				"ja": "比丘尼さんの手紙",
+				"en": "Holy Woman's Letter"
+			},
+			"category": "邀请",
+			"stats": {
+				"effect": "比丘尼开始来访",
+				"client": "比丘尼"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 95 行（编号 141）",
+			"sourceVersion": "Switch 版 v0（更新 0）",
+			"unlock": {
+				"zh-Hans": "发展度达256"
+			}
+		},
+		{
+			"id": "quest-121",
+			"names": {
+				"zh-Hans": "想要钓鱼用具",
+				"zh-Hant": "想要釣具",
+				"ja": "釣り道具が欲しい",
+				"en": "Fishing for Compliments"
+			},
+			"category": "任务",
+			"stats": {
+				"client": "年轻旅行者"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 96 行（编号 121）",
+			"sourceVersion": "Switch 版 v0（更新 0）",
+			"unlock": {
+				"zh-Hans": "年轻旅行者的粉丝等级达30"
+			}
+		},
+		{
+			"id": "quest-124",
+			"names": {
+				"zh-Hans": "新买卖",
+				"zh-Hant": "新生意",
+				"ja": "新しいビジネス",
+				"en": "New Business Venture"
+			},
+			"category": "任务",
+			"stats": {
+				"client": "脚夫"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 97 行（编号 124）",
+			"sourceVersion": "Switch 版 v0（更新 0）",
+			"unlock": {
+				"zh-Hans": "脚夫的粉丝等级达30"
+			}
+		},
+		{
+			"id": "quest-125",
+			"names": {
+				"zh-Hans": "开始修行吧",
+				"zh-Hant": "我要來修行",
+				"ja": "修行するぞ",
+				"en": "Time for Training"
+			},
+			"category": "任务",
+			"stats": {
+				"client": "猎人"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 98 行（编号 125）",
+			"sourceVersion": "Switch 版 v0（更新 0）",
+			"unlock": {
+				"zh-Hans": "猎人的粉丝等级达30"
+			}
+		},
+		{
+			"id": "quest-126",
+			"names": {
+				"zh-Hans": "前往外国",
+				"zh-Hant": "前往外國",
+				"ja": "外国へ",
+				"en": "Across the Sea"
+			},
+			"category": "任务",
+			"stats": {
+				"client": "海盗"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 99 行（编号 126）",
+			"sourceVersion": "Switch 版 v0（更新 0）",
+			"unlock": {
+				"zh-Hans": "海盗的粉丝等级达30"
+			}
+		},
+		{
+			"id": "quest-129",
+			"names": {
+				"zh-Hans": "想要雕刻佛像",
+				"zh-Hant": "想雕刻佛像",
+				"ja": "仏像を彫りたい",
+				"en": "Carving Out a Niche"
+			},
+			"category": "任务",
+			"stats": {
+				"client": "木工"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 100 行（编号 129）",
+			"sourceVersion": "Switch 版 v0（更新 0）",
+			"unlock": {
+				"zh-Hans": "木工的粉丝等级达30"
+			}
+		},
+		{
+			"id": "quest-133",
+			"names": {
+				"zh-Hans": "练习舞蹈",
+				"zh-Hant": "練習舞蹈",
+				"ja": "舞の練習",
+				"en": "Dance Practice"
+			},
+			"category": "任务",
+			"stats": {
+				"client": "木偶师"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 101 行（编号 133）",
+			"sourceVersion": "Switch 版 v0（更新 0）",
+			"unlock": {
+				"zh-Hans": "木偶师的粉丝等级达30"
+			}
+		},
+		{
+			"id": "quest-134",
+			"names": {
+				"zh-Hans": "谍报活动",
+				"zh-Hant": "諜報活動",
+				"ja": "諜報活動",
+				"en": "I Spy..."
+			},
+			"category": "任务",
+			"stats": {
+				"client": "白拍子"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 102 行（编号 134）",
+			"sourceVersion": "Switch 版 v0（更新 0）",
+			"unlock": {
+				"zh-Hans": "白拍子的粉丝等级达30"
+			}
+		},
+		{
+			"id": "quest-136",
+			"names": {
+				"zh-Hans": "想要贩卖寿司",
+				"zh-Hant": "想賣壽司",
+				"ja": "すしを売りたい",
+				"en": "She Sells Sushi on the Sea Shore"
+			},
+			"category": "任务",
+			"stats": {
+				"client": "卖柴女行商"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 103 行（编号 136）",
+			"sourceVersion": "Switch 版 v0（更新 0）",
+			"unlock": {
+				"zh-Hans": "卖柴女行商的粉丝等级达30"
+			}
+		},
+		{
+			"id": "quest-138",
+			"names": {
+				"zh-Hans": "当上女官",
+				"zh-Hant": "成為女官",
+				"ja": "女官に就職",
+				"en": "Lady in Waiting"
+			},
+			"category": "任务",
+			"stats": {
+				"client": "旅行作家"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 104 行（编号 138）",
+			"sourceVersion": "Switch 版 v0（更新 0）",
+			"unlock": {
+				"zh-Hans": "旅行作家的粉丝等级达30"
+			}
+		},
+		{
+			"id": "quest-140",
+			"names": {
+				"zh-Hans": "想开始占卜",
+				"zh-Hant": "想開始占卜",
+				"ja": "占いを始めたい",
+				"en": "The Future is Now"
+			},
+			"category": "任务",
+			"stats": {
+				"client": "药师"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 105 行（编号 140）",
+			"sourceVersion": "Switch 版 v0（更新 0）",
+			"unlock": {
+				"zh-Hans": "药师的粉丝等级达30"
+			}
+		},
+		{
+			"id": "quest-142",
+			"names": {
+				"zh-Hans": "教育子女",
+				"zh-Hant": "教育子女",
+				"ja": "子女の教育",
+				"en": "The Next Generation"
+			},
+			"category": "任务",
+			"stats": {
+				"client": "女官"
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 106 行（编号 142）",
+			"sourceVersion": "Switch 版 v0（更新 0）",
+			"unlock": {
+				"zh-Hans": "女官的粉丝等级达30"
+			}
+		},
+		{
+			"id": "quest-150",
+			"names": {
+				"zh-Hans": "拦路妖怪",
+				"zh-Hant": "擋路的妖怪",
+				"ja": "通せんぼ妖怪",
+				"en": "A Ghostly Roadblock"
+			},
+			"category": "战斗",
+			"stats": {},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 107 行（编号 150）",
+			"sourceVersion": "Switch 版 v0（更新 0）",
+			"unlock": {
+				"zh-Hans": "发展度达66"
+			}
+		},
+		{
+			"id": "quest-151",
+			"names": {
+				"zh-Hans": "妖怪运动会",
+				"zh-Hant": "鬼怪運動會",
+				"ja": "お化けの運動会",
+				"en": "Spooky Sports Day"
+			},
+			"category": "战斗",
+			"stats": {},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 108 行（编号 151）",
+			"sourceVersion": "Switch 版 v0（更新 0）",
+			"unlock": {
+				"zh-Hans": "发展度达95"
+			}
+		},
+		{
+			"id": "quest-152",
+			"names": {
+				"zh-Hans": "盗贼的传闻",
+				"zh-Hant": "盜賊的傳聞",
+				"ja": "盗賊の噂",
+				"en": "A Risky Journey"
+			},
+			"category": "战斗",
+			"stats": {},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 109 行（编号 152）",
+			"sourceVersion": "Switch 版 v0（更新 0）",
+			"unlock": {
+				"zh-Hans": "发展度达124"
+			}
+		},
+		{
+			"id": "quest-153",
+			"names": {
+				"zh-Hans": "救救我朋友（发展度达155）",
+				"ja": "友達を助けて",
+				"en": "Save My Friend!",
+				"zh-Hant": "救救我的朋友"
+			},
+			"category": "战斗",
+			"stats": {},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 110 行（编号 153）",
+			"sourceVersion": "Switch 版 v0（更新 0）",
+			"unlock": {
+				"zh-Hans": "发展度达155"
+			}
+		},
+		{
+			"id": "quest-154",
+			"names": {
+				"zh-Hans": "同行的妖怪",
+				"zh-Hant": "鬼怪旅伴",
+				"ja": "お化けの同伴者",
+				"en": "Otherworldly Companions"
+			},
+			"category": "战斗",
+			"stats": {},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 111 行（编号 154）",
+			"sourceVersion": "Switch 版 v0（更新 0）",
+			"unlock": {
+				"zh-Hans": "发展度达185"
+			}
+		},
+		{
+			"id": "quest-155",
+			"names": {
+				"zh-Hans": "救救我朋友（发展度达217）",
+				"ja": "知り合いを助けて",
+				"en": "Save My Casual Acquaintance!",
+				"zh-Hant": "救救我的熟人"
+			},
+			"category": "战斗",
+			"stats": {},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 112 行（编号 155）",
+			"sourceVersion": "Switch 版 v0（更新 0）",
+			"unlock": {
+				"zh-Hans": "发展度达217"
+			}
+		},
+		{
+			"id": "quest-156",
+			"names": {
+				"zh-Hans": "击退变装集团",
+				"zh-Hant": "擊退變裝集團",
+				"ja": "仮装集団の撃退",
+				"en": "Protection Outfit"
+			},
+			"category": "战斗",
+			"stats": {},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 113 行（编号 156）",
+			"sourceVersion": "Switch 版 v0（更新 0）",
+			"unlock": {
+				"zh-Hans": "发展度达249"
+			}
+		},
+		{
+			"id": "quest-157",
+			"names": {
+				"zh-Hans": "恶灵退散！",
+				"zh-Hant": "惡靈退散！",
+				"ja": "悪霊退散！",
+				"en": "Bad Spirits, Begone!"
+			},
+			"category": "战斗",
+			"stats": {},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 114 行（编号 157）",
+			"sourceVersion": "Switch 版 v0（更新 0）",
+			"unlock": {
+				"zh-Hans": "发展度达282"
+			}
+		},
+		{
+			"id": "quest-158",
+			"names": {
+				"zh-Hans": "被掳走的友人",
+				"zh-Hant": "被綁架的朋友",
+				"ja": "さらわれた友達",
+				"en": "A Friend in Need"
+			},
+			"category": "战斗",
+			"stats": {},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 115 行（编号 158）",
+			"sourceVersion": "Switch 版 v0（更新 0）",
+			"unlock": {
+				"zh-Hans": "发展度达315"
+			}
+		},
+		{
+			"id": "quest-159",
+			"names": {
+				"zh-Hans": "古怪的伙伴",
+				"zh-Hant": "詭異的夥伴",
+				"ja": "怪しい仲間",
+				"en": "A Ghoul Friend"
+			},
+			"category": "战斗",
+			"stats": {},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 116 行（编号 159）",
+			"sourceVersion": "Switch 版 v0（更新 0）",
+			"unlock": {
+				"zh-Hans": "发展度达349"
+			}
+		},
+		{
+			"id": "quest-160",
+			"names": {
+				"zh-Hans": "是我不好……",
+				"zh-Hant": "是我不好……",
+				"ja": "私が悪いんです…",
+				"en": "Just Desserts"
+			},
+			"category": "战斗",
+			"stats": {},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 117 行（编号 160）",
+			"sourceVersion": "Switch 版 v0（更新 0）",
+			"unlock": {
+				"zh-Hans": "发展度达383"
+			}
+		},
+		{
+			"id": "quest-161",
+			"names": {
+				"zh-Hans": "因盗贼而进退两难",
+				"zh-Hant": "被盜賊困住",
+				"ja": "盗賊で立ち往生",
+				"en": "Deadlock Dilemma"
+			},
+			"category": "战斗",
+			"stats": {},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 118 行（编号 161）",
+			"sourceVersion": "Switch 版 v0（更新 0）",
+			"unlock": {
+				"zh-Hans": "发展度达418"
+			}
+		},
+		{
+			"id": "quest-162",
+			"names": {
+				"zh-Hans": "真的是妖怪？",
+				"zh-Hant": "真正的妖怪？",
+				"ja": "本物の妖怪？",
+				"en": "Real Monsters?"
+			},
+			"category": "战斗",
+			"stats": {},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 119 行（编号 162）",
+			"sourceVersion": "Switch 版 v0（更新 0）",
+			"unlock": {
+				"zh-Hans": "发展度达454"
+			}
+		},
+		{
+			"id": "quest-163",
+			"names": {
+				"zh-Hans": "向往的都城",
+				"zh-Hant": "夢想中的都城",
+				"ja": "憧れの都",
+				"en": "My New Doommate"
+			},
+			"category": "战斗",
+			"stats": {},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 120 行（编号 163）",
+			"sourceVersion": "Switch 版 v0（更新 0）",
+			"unlock": {
+				"zh-Hans": "发展度达490"
+			}
+		},
+		{
+			"id": "quest-164",
+			"names": {
+				"zh-Hans": "击退盗贼团",
+				"zh-Hant": "擊退盜賊團",
+				"ja": "盗賊団の撃退",
+				"en": "Sweet Dreams"
+			},
+			"category": "战斗",
+			"stats": {},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 121 行（编号 164）",
+			"sourceVersion": "Switch 版 v0（更新 0）",
+			"unlock": {
+				"zh-Hans": "发展度达527"
+			}
+		},
+		{
+			"id": "quest-165",
+			"names": {
+				"zh-Hans": "穿过百鬼夜行",
+				"zh-Hant": "穿過百鬼夜行",
+				"ja": "百鬼夜行を抜けて",
+				"en": "Night Parade Aid"
+			},
+			"category": "战斗",
+			"stats": {},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 122 行（编号 165）",
+			"sourceVersion": "Switch 版 v0（更新 0）",
+			"unlock": {
+				"zh-Hans": "发展度达564"
+			}
+		},
+		{
+			"id": "quest-166",
+			"names": {
+				"zh-Hans": "灵感体质",
+				"zh-Hant": "靈異體質",
+				"ja": "霊感体質",
+				"en": "Sixth Sense City"
+			},
+			"category": "战斗",
+			"stats": {},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/quest.txt 第 123 行（编号 166）",
+			"sourceVersion": "Switch 版 v0（更新 0）",
+			"unlock": {
+				"zh-Hans": "发展度达603"
+			}
+		}
+	]
+}

@@ -1,0 +1,29 @@
+{
+	"name": "@kairopedia/data",
+	"type": "module",
+	"version": "0.1.0",
+	"description": "Structured Kairosoft game database for Kairopedia (CC BY-SA 4.0)",
+	"license": "CC-BY-SA-4.0",
+	"exports": {
+		".": "./src/index.ts",
+		"./validate": "./src/validate.ts"
+	},
+	"scripts": {
+		"validate": "node scripts/validate.ts",
+		"test": "vitest run",
+		"typecheck": "tsc --noEmit",
+		"lint": "eslint"
+	},
+	"dependencies": {
+		"@kairopedia/schema": "workspace:*"
+	},
+	"devDependencies": {
+		"@types/node": "catalog:devtool",
+		"@withxat/eslint-config": "catalog:devtool",
+		"@withxat/tsconfig": "catalog:devtool",
+		"eslint": "catalog:devtool",
+		"jiti": "catalog:devtool",
+		"typescript": "catalog:devtool",
+		"vitest": "catalog:devtool"
+	}
+}

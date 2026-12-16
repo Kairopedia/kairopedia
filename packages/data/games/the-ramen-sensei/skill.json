@@ -1,0 +1,784 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "the-ramen-sensei",
+	"type": "skill",
+	"label": "拉面技能与配料点数",
+	"columns": {
+		"effect": {
+			"label": "技能效果"
+		},
+		"requirements": {
+			"label": "制作时的候选条件（数值上限999）"
+		},
+		"points": {
+			"label": "额外附加所需同类配料点数"
+		}
+	},
+	"items": [
+		{
+			"id": "skill-0-0",
+			"names": {
+				"zh-Hans": "致酱油爱好者",
+				"ja": "醤油好きへ送る一杯",
+				"zh-Hant": "致醬油愛好者",
+				"en": "Shoyu Lover's Bowl"
+			},
+			"stats": {
+				"effect": "酱油拉面爱好者的评分+8分",
+				"requirements": "酱油汤底",
+				"points": 5
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ramen_skill.txt 第 1 行（编号 0）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "skill-0-1",
+			"names": {
+				"zh-Hans": "致味噌爱好者",
+				"ja": "味噌好きへ送る一杯",
+				"zh-Hant": "致味噌愛好者",
+				"en": "Miso Lover's Bowl"
+			},
+			"stats": {
+				"effect": "味噌拉面爱好者的评分+8分",
+				"requirements": "味噌汤底",
+				"points": 5
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ramen_skill.txt 第 2 行（编号 1）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "skill-0-2",
+			"names": {
+				"zh-Hans": "致豚骨爱好者",
+				"ja": "豚骨好きへ送る一杯",
+				"zh-Hant": "致豚骨愛好者",
+				"en": "Tonkotsu Lover's Bowl"
+			},
+			"stats": {
+				"effect": "豚骨拉面爱好者的评分+8分",
+				"requirements": "豚骨汤底",
+				"points": 5
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ramen_skill.txt 第 3 行（编号 2）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "skill-0-3",
+			"names": {
+				"zh-Hans": "致盐爱好者",
+				"ja": "塩好きへ送る一杯",
+				"zh-Hant": "致鹽愛好者",
+				"en": "Shio Lover's Bowl"
+			},
+			"stats": {
+				"effect": "盐拉面爱好者的评分+8分",
+				"requirements": "盐汤底",
+				"points": 5
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ramen_skill.txt 第 4 行（编号 3）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "skill-1-4",
+			"names": {
+				"zh-Hans": "浓郁初级",
+				"ja": "コクまろ初級",
+				"zh-Hant": "濃郁初級",
+				"en": "Tasty I"
+			},
+			"stats": {
+				"effect": "味道+8",
+				"requirements": "浓郁 50–100",
+				"points": 1
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ramen_skill.txt 第 5 行（编号 4）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "skill-1-5",
+			"names": {
+				"zh-Hans": "浓郁中级",
+				"ja": "コクまろ中級",
+				"zh-Hant": "濃郁中級",
+				"en": "Tasty II"
+			},
+			"stats": {
+				"effect": "味道+24",
+				"requirements": "浓郁 150–250",
+				"points": 5
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ramen_skill.txt 第 6 行（编号 5）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "skill-1-6",
+			"names": {
+				"zh-Hans": "浓郁上级",
+				"ja": "コクまろ上級",
+				"zh-Hant": "濃郁上級",
+				"en": "Tasty III"
+			},
+			"stats": {
+				"effect": "味道+48",
+				"requirements": "浓郁 250–400",
+				"points": 10
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ramen_skill.txt 第 7 行（编号 6）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "skill-1-7",
+			"names": {
+				"zh-Hans": "浓郁特技",
+				"ja": "コクまろ特級",
+				"zh-Hant": "濃郁特技",
+				"en": "Tasty IV"
+			},
+			"stats": {
+				"effect": "味道+80",
+				"requirements": "浓郁 400–999",
+				"points": 15
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ramen_skill.txt 第 8 行（编号 7）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "skill-2-8",
+			"names": {
+				"zh-Hans": "芳醇初级",
+				"zh-Hant": "芳醇初級",
+				"ja": "芳醇初級",
+				"en": "Rich I"
+			},
+			"stats": {
+				"effect": "魅力+8",
+				"requirements": "香味 50–150、感性 50–150",
+				"points": 1
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ramen_skill.txt 第 9 行（编号 8）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "skill-2-9",
+			"names": {
+				"zh-Hans": "芳醇中级",
+				"zh-Hant": "芳醇中級",
+				"ja": "芳醇中級",
+				"en": "Rich II"
+			},
+			"stats": {
+				"effect": "魅力+24",
+				"requirements": "香味 100–300、感性 100–300",
+				"points": 5
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ramen_skill.txt 第 10 行（编号 9）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "skill-2-10",
+			"names": {
+				"zh-Hans": "芳醇上级",
+				"zh-Hant": "芳醇上級",
+				"ja": "芳醇上級",
+				"en": "Rich III"
+			},
+			"stats": {
+				"effect": "魅力+48",
+				"requirements": "香味 250–400、感性 250–400",
+				"points": 10
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ramen_skill.txt 第 11 行（编号 10）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "skill-2-11",
+			"names": {
+				"zh-Hans": "芳醇特级",
+				"zh-Hant": "芳醇特級",
+				"ja": "芳醇特級",
+				"en": "Rich IV"
+			},
+			"stats": {
+				"effect": "魅力+80",
+				"requirements": "香味 300–999、感性 300–999",
+				"points": 15
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ramen_skill.txt 第 12 行（编号 11）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "skill-3-12",
+			"names": {
+				"zh-Hans": "健康初级",
+				"ja": "ヘルシー初級",
+				"zh-Hant": "健康初級",
+				"en": "Healthy I"
+			},
+			"stats": {
+				"effect": "女性顾客评分+2点",
+				"requirements": "香味 50–200、面量 0–100",
+				"points": 1
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ramen_skill.txt 第 13 行（编号 12）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "skill-3-13",
+			"names": {
+				"zh-Hans": "健康中级",
+				"ja": "ヘルシー中級",
+				"zh-Hant": "健康中級",
+				"en": "Healthy II"
+			},
+			"stats": {
+				"effect": "女性顾客评分+4点",
+				"requirements": "香味 150–300、面量 50–150",
+				"points": 5
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ramen_skill.txt 第 14 行（编号 13）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "skill-3-14",
+			"names": {
+				"zh-Hans": "健康上级",
+				"ja": "ヘルシー上級",
+				"zh-Hant": "健康上級",
+				"en": "Healthy III"
+			},
+			"stats": {
+				"effect": "女性顾客评分+6点",
+				"requirements": "香味 250–450、面量 100–250",
+				"points": 10
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ramen_skill.txt 第 15 行（编号 14）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "skill-3-15",
+			"names": {
+				"zh-Hans": "健康特级",
+				"ja": "ヘルシー特級",
+				"zh-Hant": "健康特級",
+				"en": "Healthy IV"
+			},
+			"stats": {
+				"effect": "女性顾客评分+10点",
+				"requirements": "香味 400–999、面量 200–300",
+				"points": 15
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ramen_skill.txt 第 16 行（编号 15）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "skill-4-16",
+			"names": {
+				"zh-Hans": "大碗初级",
+				"ja": "大盛り初級",
+				"zh-Hant": "大碗初級",
+				"en": "Volume I"
+			},
+			"stats": {
+				"effect": "男性顾客评分+2分",
+				"requirements": "浓郁 50–150、面量 100–200",
+				"points": 1
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ramen_skill.txt 第 17 行（编号 16）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "skill-4-17",
+			"names": {
+				"zh-Hans": "大碗中级",
+				"ja": "大盛り中級",
+				"zh-Hant": "大碗中級",
+				"en": "Volume II"
+			},
+			"stats": {
+				"effect": "男性顾客评分+4分",
+				"requirements": "浓郁 100–300、面量 150–300",
+				"points": 5
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ramen_skill.txt 第 18 行（编号 17）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "skill-4-18",
+			"names": {
+				"zh-Hans": "大碗上级",
+				"ja": "大盛り上級",
+				"zh-Hant": "大碗上級",
+				"en": "Volume III"
+			},
+			"stats": {
+				"effect": "男性顾客评分+6分",
+				"requirements": "浓郁 200–450、面量 200–500",
+				"points": 10
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ramen_skill.txt 第 19 行（编号 18）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "skill-4-19",
+			"names": {
+				"zh-Hans": "大碗特级",
+				"ja": "大盛り特級",
+				"zh-Hant": "大碗特級",
+				"en": "Volume IV"
+			},
+			"stats": {
+				"effect": "男性顾客评分+10分",
+				"requirements": "浓郁 300–999、面量 400–999",
+				"points": 15
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ramen_skill.txt 第 20 行（编号 19）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "skill-5-20",
+			"names": {
+				"zh-Hans": "口感初级",
+				"ja": "のどごし初級",
+				"zh-Hant": "口感初級",
+				"en": "Smooth I"
+			},
+			"stats": {
+				"effect": "这碗拉面的食用时间缩短8%",
+				"requirements": "浓郁 0–100、面量 0–100",
+				"points": 1
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ramen_skill.txt 第 21 行（编号 20）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "skill-5-21",
+			"names": {
+				"zh-Hans": "口感中级",
+				"ja": "のどごし中級",
+				"zh-Hant": "口感中級",
+				"en": "Smooth II"
+			},
+			"stats": {
+				"effect": "这碗拉面的食用时间缩短12%",
+				"requirements": "浓郁 50–200、面量 50–200",
+				"points": 5
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ramen_skill.txt 第 22 行（编号 21）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "skill-5-22",
+			"names": {
+				"zh-Hans": "口感上级",
+				"ja": "のどごし上級",
+				"zh-Hant": "口感上級",
+				"en": "Smooth III"
+			},
+			"stats": {
+				"effect": "这碗拉面的食用时间缩短16%",
+				"requirements": "浓郁 150–400、面量 150–400",
+				"points": 10
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ramen_skill.txt 第 23 行（编号 22）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "skill-5-23",
+			"names": {
+				"zh-Hans": "口感特级",
+				"ja": "のどごし特級",
+				"zh-Hant": "口感特級",
+				"en": "Smooth IV"
+			},
+			"stats": {
+				"effect": "这碗拉面的食用时间缩短24%",
+				"requirements": "浓郁 300–999、面量 300–999",
+				"points": 15
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ramen_skill.txt 第 24 行（编号 23）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "skill-6-24",
+			"names": {
+				"zh-Hans": "豪华初级",
+				"ja": "エレガント初級",
+				"zh-Hant": "豪華初級",
+				"en": "Elegant I"
+			},
+			"stats": {
+				"effect": "这碗拉面的材料费降低8%",
+				"requirements": "感性 50–200",
+				"points": 1
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ramen_skill.txt 第 25 行（编号 24）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "skill-6-25",
+			"names": {
+				"zh-Hans": "豪华中级",
+				"ja": "エレガント中級",
+				"zh-Hant": "豪華中級",
+				"en": "Elegant II"
+			},
+			"stats": {
+				"effect": "这碗拉面的材料费降低16%",
+				"requirements": "感性 100–300",
+				"points": 5
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ramen_skill.txt 第 26 行（编号 25）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "skill-6-26",
+			"names": {
+				"zh-Hans": "豪华上级",
+				"ja": "エレガント上級",
+				"zh-Hant": "豪華上級",
+				"en": "Elegant III"
+			},
+			"stats": {
+				"effect": "这碗拉面的材料费降低24%",
+				"requirements": "感性 200–600",
+				"points": 10
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ramen_skill.txt 第 27 行（编号 26）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "skill-6-27",
+			"names": {
+				"zh-Hans": "豪华特级",
+				"ja": "エレガント特級",
+				"zh-Hant": "豪華特級",
+				"en": "Elegant IV"
+			},
+			"stats": {
+				"effect": "这碗拉面的材料费降低48%",
+				"requirements": "感性 400–999",
+				"points": 15
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ramen_skill.txt 第 28 行（编号 27）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "skill-7-28",
+			"names": {
+				"zh-Hans": "稀有度初级",
+				"ja": "レア度初級",
+				"zh-Hant": "稀有度初級",
+				"en": "Rarity I"
+			},
+			"stats": {
+				"effect": "这碗拉面的价格提升8%",
+				"requirements": "香味 100–300",
+				"points": 1
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ramen_skill.txt 第 29 行（编号 28）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "skill-7-29",
+			"names": {
+				"zh-Hans": "稀有度中级",
+				"ja": "レア度中級",
+				"zh-Hant": "稀有度中級",
+				"en": "Rarity II"
+			},
+			"stats": {
+				"effect": "这碗拉面的价格提升16%",
+				"requirements": "香味 150–400",
+				"points": 6
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ramen_skill.txt 第 30 行（编号 29）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "skill-7-30",
+			"names": {
+				"zh-Hans": "稀有度上级",
+				"ja": "レア度上級",
+				"zh-Hant": "稀有度上級",
+				"en": "Rarity III"
+			},
+			"stats": {
+				"effect": "这碗拉面的价格提升24%",
+				"requirements": "香味 300–500",
+				"points": 12
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ramen_skill.txt 第 31 行（编号 30）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "skill-7-31",
+			"names": {
+				"zh-Hans": "稀有度特级",
+				"ja": "レア度特級",
+				"zh-Hant": "稀有度特級",
+				"en": "Rarity IV"
+			},
+			"stats": {
+				"effect": "这碗拉面的价格提升32%",
+				"requirements": "香味 400–999",
+				"points": 16
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ramen_skill.txt 第 32 行（编号 31）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "skill-8-32",
+			"names": {
+				"zh-Hans": "魅力初级",
+				"ja": "カリスマ初級",
+				"zh-Hant": "魅力初級",
+				"en": "Charisma I"
+			},
+			"stats": {
+				"effect": "顾客来店概率提升4%",
+				"requirements": "香味 100–300、感性 100–300",
+				"points": 1
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ramen_skill.txt 第 33 行（编号 32）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "skill-8-33",
+			"names": {
+				"zh-Hans": "魅力中级",
+				"ja": "カリスマ中級",
+				"zh-Hant": "魅力中級",
+				"en": "Charisma II"
+			},
+			"stats": {
+				"effect": "顾客来店概率提升8%",
+				"requirements": "香味 200–800、感性 200–800",
+				"points": 5
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ramen_skill.txt 第 34 行（编号 33）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "skill-8-34",
+			"names": {
+				"zh-Hans": "魅力上级",
+				"ja": "カリスマ上級",
+				"zh-Hant": "魅力上級",
+				"en": "Charisma III"
+			},
+			"stats": {
+				"effect": "顾客来店概率提升12%",
+				"requirements": "香味 600–999、感性 600–999",
+				"points": 10
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ramen_skill.txt 第 35 行（编号 34）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "skill-8-35",
+			"names": {
+				"zh-Hans": "魅力特级",
+				"ja": "カリスマ特級",
+				"zh-Hant": "魅力特級",
+				"en": "Charisma IV"
+			},
+			"stats": {
+				"effect": "顾客来店概率提升16%",
+				"requirements": "香味 700–999、感性 700–999",
+				"points": 15
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ramen_skill.txt 第 36 行（编号 35）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "skill-9-36",
+			"names": {
+				"zh-Hans": "回味力量",
+				"zh-Hant": "回味力量",
+				"ja": "はしごパワー",
+				"en": "Bar Hop Power"
+			},
+			"stats": {
+				"effect": "降低20%的餐后兴趣减少值",
+				"requirements": "浓郁 150–300、香味 100–999",
+				"points": 3
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ramen_skill.txt 第 37 行（编号 36）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "skill-9-37",
+			"names": {
+				"zh-Hans": "真·回味力量",
+				"zh-Hant": "真·回味力量",
+				"ja": "真・はしごパワー",
+				"en": "Bar Hop Power II"
+			},
+			"stats": {
+				"effect": "降低40%的餐后兴趣减少值",
+				"requirements": "浓郁 200–500、香味 100–999",
+				"points": 8
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ramen_skill.txt 第 38 行（编号 37）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "skill-9-38",
+			"names": {
+				"zh-Hans": "究极回味力量",
+				"ja": "究極はしごパワー",
+				"zh-Hant": "究極回味力量",
+				"en": "Bar Hop Power III"
+			},
+			"stats": {
+				"effect": "降低60%的餐后兴趣减少值",
+				"requirements": "浓郁 300–999、香味 300–999",
+				"points": 15
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ramen_skill.txt 第 39 行（编号 38）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "skill-10-39",
+			"names": {
+				"zh-Hans": "体力之源",
+				"ja": "スタミナの元",
+				"zh-Hant": "體力之源",
+				"en": "Staminizer"
+			},
+			"stats": {
+				"effect": "餐后一定时间内顾客的速度提升10%",
+				"requirements": "面量 100–200、感性 50–200",
+				"points": 3
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ramen_skill.txt 第 40 行（编号 39）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "skill-10-40",
+			"names": {
+				"zh-Hans": "真·体力之源",
+				"ja": "真・スタミナの元",
+				"zh-Hant": "真·體力之源",
+				"en": "Staminizer II"
+			},
+			"stats": {
+				"effect": "餐后一定时间内顾客的速度提升12%",
+				"requirements": "面量 150–400、感性 150–400",
+				"points": 6
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ramen_skill.txt 第 41 行（编号 40）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "skill-10-41",
+			"names": {
+				"zh-Hans": "究极体力之源",
+				"ja": "究極スタミナの元",
+				"zh-Hant": "究極體力之源",
+				"en": "Staminizer III"
+			},
+			"stats": {
+				"effect": "餐后一定时间内顾客的速度提升16%",
+				"requirements": "面量 300–999、感性 300–999",
+				"points": 10
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ramen_skill.txt 第 42 行（编号 41）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "skill-11-42",
+			"names": {
+				"zh-Hans": "名门风",
+				"ja": "セレブ風",
+				"zh-Hant": "名門風",
+				"en": "Celeb Style I"
+			},
+			"stats": {
+				"effect": "拉面价格提升10%，材料费降低8%",
+				"requirements": "浓郁 200–400、感性 200–400",
+				"points": 2
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ramen_skill.txt 第 43 行（编号 42）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "skill-11-43",
+			"names": {
+				"zh-Hans": "真·名门风",
+				"ja": "真・セレブ風",
+				"zh-Hant": "真·名門風",
+				"en": "Celeb Style II"
+			},
+			"stats": {
+				"effect": "拉面价格提升12%，材料费降低16%",
+				"requirements": "浓郁 250–600、感性 250–600",
+				"points": 6
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ramen_skill.txt 第 44 行（编号 43）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		},
+		{
+			"id": "skill-11-44",
+			"names": {
+				"zh-Hans": "究极名门风",
+				"ja": "究極セレブ風",
+				"zh-Hant": "究極名門風",
+				"en": "Celeb Style III"
+			},
+			"stats": {
+				"effect": "拉面价格提升16%，材料费降低24%",
+				"requirements": "浓郁 300–999、感性 300–999",
+				"points": 12
+			},
+			"verified": false,
+			"source": "Switch 版游戏数据：xls/English.lproj/ramen_skill.txt 第 45 行（编号 44）",
+			"sourceVersion": "Switch 版 v5（更新 327680）"
+		}
+	]
+}
