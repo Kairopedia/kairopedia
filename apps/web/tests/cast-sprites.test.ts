@@ -179,4 +179,21 @@ it('clears shadows, mirrors per cell, and keeps cross-frame vertical alignment i
 		'ogogo..ogogo',
 		'.ooo....ooo.',
 	])
+
+	// The standing frame's feet are the ground. The stepping frame reaches a row lower, with the sole
+	// that closes its open shoe. That row is cut, or the standing frame would hang in the air.
+	const step = path.join(dir, 'step.png')
+	await draw([
+		'.ooo..ooo.',
+		'obbboobbbo',
+		'oooooobrbo',
+		'wwwwwwwwww',
+		'.www..www.',
+	], step)
+	await writeCastWalkStrip('convenience-stories', step, path.join(dir, 'step.webp'), 2)
+	assert.deepEqual(await read(path.join(dir, 'step.webp')), [
+		'.ooo..ooo.',
+		'obbboobbbo',
+		'oooooobrbo',
+	])
 })

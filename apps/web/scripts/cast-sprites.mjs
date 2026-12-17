@@ -177,7 +177,10 @@ export async function writeCastSprite(game, source, dest) {
 	await sharp(out, { raw: { channels: 4, height: outHeight, width: outWidth } }).webp({ lossless: true }).toFile(dest)
 }
 
-/** Writes a left-facing, shadowless horizontal walk strip to `dest`, preserving cross-frame alignment. */
+/**
+ * Writes a left-facing, shadowless horizontal walk strip to `dest`, preserving cross-frame alignment.
+ * The strip ends at the feet of frame 0, the standing pose.
+ */
 export async function writeCastWalkStrip(game, source, dest, frames = 4) {
 	const { data, info: { height, width } } = await sharp(source).ensureAlpha().raw().toBuffer({ resolveWithObject: true })
 	if (width % frames !== 0) {
@@ -198,7 +201,10 @@ export async function writeCastWalkStrip(game, source, dest, frames = 4) {
 		cells.push(cell)
 		for (let y = 0; y < height; y++) {
 			for (let x = 0; x < cellWidth; x++) {
-				if (cell[(y * cellWidth + x) * 4 + 3] > 0) {
+				// Frame 0 stands still, so its feet are the ground. A later frame can reach a row lower,
+				// with a staff or with the sole that closes an open shoe. Those rows are left out, or the
+				// standing figure would hang in the air.
+				if (cell[(y * cellWidth + x) * 4 + 3] > 0 && (i === 0 || y <= bottom)) {
 					[left, top, right, bottom] = [Math.min(left, x), Math.min(top, y), Math.max(right, x), Math.max(bottom, y)]
 				}
 			}
