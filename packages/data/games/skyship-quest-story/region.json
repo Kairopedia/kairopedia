@@ -1,0 +1,998 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "skyship-quest-story",
+	"type": "region",
+	"label": "岛屿与空域",
+	"columns": {
+		"level": {
+			"label": "岛屿等级"
+		},
+		"enemy": {
+			"label": "敌人Lv"
+		},
+		"battle": {
+			"label": "岛内战斗Lv"
+		},
+		"quests": {
+			"label": "任务数"
+		},
+		"chest": {
+			"label": "宝箱装备"
+		},
+		"dropLevel": {
+			"label": "掉落等级段"
+		},
+		"rate": {
+			"label": "掉落率"
+		},
+		"grade": {
+			"label": "掉落档位"
+		},
+		"equipment": {
+			"label": "掉落装备"
+		},
+		"monsters": {
+			"label": "登场魔物"
+		},
+		"boss": {
+			"label": "空域首领"
+		},
+		"energy": {
+			"label": "消耗燃料"
+		},
+		"distance": {
+			"label": "距离"
+		},
+		"count": {
+			"label": "遭遇次数"
+		},
+		"safety": {
+			"label": "初始安全度"
+		},
+		"maximum": {
+			"label": "岛内发展力上限"
+		},
+		"supplies": {
+			"label": "素材掉落"
+		},
+		"other": {
+			"label": "食物掉落"
+		},
+		"gold": {
+			"label": "金币掉落"
+		},
+		"food": {
+			"label": "物资掉落"
+		},
+		"fuel": {
+			"label": "燃料掉落"
+		},
+		"orbs": {
+			"label": "通关宝珠"
+		},
+		"clearItems": {
+			"label": "通关道具奖励"
+		}
+	},
+	"items": [
+		{
+			"id": "region-c0",
+			"names": {
+				"zh-Hans": "公会浮岛",
+				"zh-Hant": "公會浮島",
+				"ja": "ギルド浮島",
+				"en": "Guild Island"
+			},
+			"stats": {
+				"level": 1,
+				"enemy": 1,
+				"battle": "1~3",
+				"quests": 12,
+				"chest": "标枪、打斗扫帚、船员服、新叶头巾、新叶之剑",
+				"dropLevel": "1–20",
+				"rate": "60%",
+				"grade": "F",
+				"equipment": "标枪、打斗扫帚、船员服、新叶头巾、新叶之剑",
+				"monsters": "电击兔、艾路三郎、哥尔布林、精灵、暴龙怪、水晶塔姆",
+				"safety": 200,
+				"maximum": 606,
+				"supplies": "星尘矿石 ×1、野性料理 ×1、天之蜜蜡 ×1、经典风味油 ×1、守护之四叶草 ×1",
+				"other": "新鲜的野草、早晨采摘的豆子",
+				"gold": "1,295G–2,960G",
+				"food": "1–4",
+				"fuel": "1–5"
+			},
+			"verified": false,
+			"source": "Android v1.2.7 xls/Japanese.lproj/city.txt 第 2 行（编号 0）；enemytable.txt ID 12；简繁语言包 #00316"
+		},
+		{
+			"id": "region-c1",
+			"names": {
+				"zh-Hans": "露珠浮岛",
+				"zh-Hant": "滴答浮島",
+				"ja": "シズク浮島",
+				"en": "Dewdrop Island"
+			},
+			"stats": {
+				"level": 2,
+				"enemy": 2,
+				"battle": "1~4",
+				"quests": 9,
+				"chest": "标枪、打斗扫帚、船员服、新叶头巾、新叶之剑",
+				"dropLevel": "2–20",
+				"rate": "39%",
+				"grade": "F+",
+				"equipment": "标枪、打斗扫帚、船员服、新叶头巾、新叶之剑",
+				"monsters": "古代碎片、暴龙怪、天使波克、树桩次郎、哥尔布林萨满、哥尔布王、小歪罗君、歪罗君、小歪罗君、水晶塔姆",
+				"safety": 890,
+				"maximum": -1,
+				"supplies": "星尘矿石 ×1、野性料理 ×1、天之蜜蜡 ×1、经典风味油 ×1、守护之四叶草 ×1",
+				"other": "新鲜的野草、早晨采摘的豆子",
+				"gold": "1,400G–3,200G",
+				"food": "1–5",
+				"fuel": "5–11"
+			},
+			"verified": false,
+			"source": "Android v1.2.7 xls/Japanese.lproj/city.txt 第 3 行（编号 1）；enemytable.txt ID 13；简繁语言包 #00318"
+		},
+		{
+			"id": "region-c2",
+			"names": {
+				"zh-Hans": "浜浜岛",
+				"zh-Hant": "濱濱浮島",
+				"ja": "ハマハマ島",
+				"en": "Seaside Island"
+			},
+			"stats": {
+				"level": 27,
+				"enemy": 27,
+				"battle": "25~29",
+				"quests": 9,
+				"chest": "船员服、新叶头巾、新叶之剑、银指环、小圆盾",
+				"dropLevel": "27–33",
+				"rate": "36%",
+				"grade": "E+",
+				"equipment": "船员服、新叶头巾、新叶之剑、银指环、小圆盾",
+				"monsters": "哥尔布林、精灵、大芜菁、艾路三郎、利齿锹甲、马赫蝙蝠、暴龙怪、水晶塔姆",
+				"safety": -1,
+				"maximum": 13,
+				"supplies": "星尘矿石 ×1–2、野性料理 ×1–2、天之蜜蜡 ×1–2、经典风味油 ×1–2、守护之四叶草 ×1–2",
+				"other": "香甜的浆果、熟透的橙子",
+				"gold": "1,960G–4,480G",
+				"food": "7–16",
+				"fuel": "21–43"
+			},
+			"verified": false,
+			"source": "Android v1.2.7 xls/Japanese.lproj/city.txt 第 4 行（编号 2）；enemytable.txt ID 15；简繁语言包 #00319"
+		},
+		{
+			"id": "region-c3",
+			"names": {
+				"zh-Hans": "马奇浮岛",
+				"zh-Hant": "小鎮浮島",
+				"ja": "マーチ浮島",
+				"en": "Merch Island"
+			},
+			"stats": {
+				"level": 50,
+				"enemy": 50,
+				"battle": "48~52",
+				"quests": 10,
+				"chest": "护额、钢之弓、银之杖、兔之锤、回避之书",
+				"dropLevel": "50–70",
+				"rate": "33%",
+				"grade": "D",
+				"equipment": "护额、钢之弓、银之杖、兔之锤、回避之书",
+				"monsters": "古代碎片、暴龙怪、飞鮟鱇、河童太郎、河童次郎、水晶塔姆",
+				"safety": 7,
+				"maximum": 49,
+				"supplies": "星尘矿石 ×1–3、野性料理 ×1–3、天之蜜蜡 ×1–3、经典风味油 ×1–3、守护之四叶草 ×1–3",
+				"other": "菠萝、葡萄汁",
+				"gold": "2,170G–4,960G",
+				"food": "11–23",
+				"fuel": "21–43"
+			},
+			"verified": false,
+			"source": "Android v1.2.7 xls/Japanese.lproj/city.txt 第 5 行（编号 3）；enemytable.txt ID 17；简繁语言包 #00320"
+		},
+		{
+			"id": "region-c4",
+			"names": {
+				"zh-Hans": "袅袅岛",
+				"zh-Hant": "煙霧浮島",
+				"ja": "モクモク島",
+				"en": "Nimbus Island"
+			},
+			"stats": {
+				"level": 71,
+				"enemy": 71,
+				"battle": "69~73",
+				"quests": 8,
+				"chest": "兔之锤、回避之书、板甲、细剑、护目镜头盔",
+				"dropLevel": "71–120",
+				"rate": "31%",
+				"grade": "D+",
+				"equipment": "兔之锤、回避之书、板甲、细剑、护目镜头盔",
+				"monsters": "波波怪、掘地藏、暴龙怪、佐犸象、水晶塔姆、毒灵、绿绿蚁、宝箱怪、古代碎片",
+				"safety": 40,
+				"maximum": 1026,
+				"supplies": "星尘矿石 ×2–3、野性料理 ×2–3、天之蜜蜡 ×2–3、经典风味油 ×2–3、守护之四叶草 ×2–3",
+				"other": "菠萝、葡萄汁",
+				"gold": "2,240G–5,120G",
+				"food": "11–23",
+				"fuel": "21–43"
+			},
+			"verified": false,
+			"source": "Android v1.2.7 xls/Japanese.lproj/city.txt 第 6 行（编号 4）；enemytable.txt ID 18；简繁语言包 #00321"
+		},
+		{
+			"id": "region-c5",
+			"names": {
+				"zh-Hans": "花纱浮岛",
+				"zh-Hant": "花開浮島",
+				"ja": "ハナサ浮島",
+				"en": "Miracle Island"
+			},
+			"stats": {
+				"level": 217,
+				"enemy": 217,
+				"battle": "215~219",
+				"quests": 11,
+				"chest": "青铜头盔、青铜铠甲、愿望水晶、突击枪、枪手帽",
+				"dropLevel": "217–264",
+				"rate": "27%",
+				"grade": "C+",
+				"equipment": "青铜头盔、青铜铠甲、愿望水晶、突击枪、枪手帽",
+				"monsters": "古代碎片、暴龙怪、片片鱼、片片鱼、水晶塔姆、空空鲨、蝴蝶史莱姆、蝴蝶头、精灵、精灵、假面哈尼、运输精灵",
+				"safety": 16,
+				"maximum": 14,
+				"supplies": "星尘矿石 ×2–4、野性料理 ×2–4、天之蜜蜡 ×2–4、经典风味油 ×2–4、守护之四叶草 ×2–4",
+				"other": "高级番茄、混合果汁",
+				"gold": "2,520G–5,760G",
+				"food": "11–23",
+				"fuel": "21–43"
+			},
+			"verified": false,
+			"source": "Android v1.2.7 xls/Japanese.lproj/city.txt 第 7 行（编号 5）；enemytable.txt ID 21；简繁语言包 #00322"
+		},
+		{
+			"id": "region-c6",
+			"names": {
+				"zh-Hans": "商店浮岛",
+				"zh-Hant": "購物浮島",
+				"ja": "オミセ浮島",
+				"en": "Storefront Island"
+			},
+			"stats": {
+				"level": 361,
+				"enemy": 361,
+				"battle": "359~363",
+				"quests": 10,
+				"chest": "坚硬铲子、园艺钉耙·极、发簪、神之平底锅、肉球",
+				"dropLevel": "361–408",
+				"rate": "24%",
+				"grade": "B",
+				"equipment": "坚硬铲子、园艺钉耙·极、发簪、神之平底锅、肉球",
+				"monsters": "变色龙太、奇奇松鼠、胖肚克、暴龙怪、小蓝蚤、小西兰花怪、水晶塔姆、古代碎片",
+				"safety": 5000,
+				"maximum": 890,
+				"supplies": "星尘矿石 ×3–5、野性料理 ×3–5、天之蜜蜡 ×3–5、经典风味油 ×3–5、守护之四叶草 ×3–5",
+				"other": "玉米、熏制肉",
+				"gold": "7,000G–16,000G",
+				"food": "11–23",
+				"fuel": "21–43"
+			},
+			"verified": false,
+			"source": "Android v1.2.7 xls/Japanese.lproj/city.txt 第 8 行（编号 6）；enemytable.txt ID 23；简繁语言包 #00323"
+		},
+		{
+			"id": "region-c7",
+			"names": {
+				"zh-Hans": "冰云寒岛",
+				"zh-Hant": "冰雲寒島",
+				"ja": "氷雲サム島",
+				"en": "Frozen Cloud Island"
+			},
+			"stats": {
+				"level": 553,
+				"enemy": 553,
+				"battle": "551~555",
+				"quests": 11,
+				"chest": "星星玻璃之弓、翼之鞋、锋利杀器、陨石滚滚、水晶铠",
+				"dropLevel": "553–600",
+				"rate": "24%",
+				"grade": "A",
+				"equipment": "星星玻璃之弓、翼之鞋、锋利杀器、陨石滚滚、水晶铠",
+				"monsters": "古代碎片、蜜糖怪、我行我素的少女、巴莱勒拉顿、蜜糖怪、巴莱勒拉顿、灼热龙虾、艾比虾、水晶塔姆",
+				"safety": 894,
+				"maximum": -1,
+				"supplies": "星尘矿石 ×5–7、野性料理 ×5–7、天之蜜蜡 ×5–7、经典风味油 ×5–7、守护之四叶草 ×5–7",
+				"other": "特选牛奶、严选胡萝卜",
+				"gold": "14,000G–32,000G",
+				"food": "11–23",
+				"fuel": "21–43"
+			},
+			"verified": false,
+			"source": "Android v1.2.7 xls/Japanese.lproj/city.txt 第 9 行（编号 7）；enemytable.txt ID 26；简繁语言包 #00324"
+		},
+		{
+			"id": "region-c8",
+			"names": {
+				"zh-Hans": "造船岛",
+				"zh-Hant": "造船浮島",
+				"ja": "ゾウセン島",
+				"en": "Shipwright Island"
+			},
+			"stats": {
+				"level": 601,
+				"enemy": 601,
+				"battle": "599~603",
+				"quests": 12,
+				"chest": "噩梦玛莉、无重力保险杠、王者之冠、银之臂、高级斗篷",
+				"dropLevel": "601–648",
+				"rate": "24%",
+				"grade": "A+",
+				"equipment": "噩梦玛莉、无重力保险杠、王者之冠、银之臂、高级斗篷",
+				"monsters": "古代碎片、咬人草、河童次郎、河童三郎、魔法狐、蒙布怪、大蓝蚤、大蓝蚤、小蓝蚤、大蓝蚤、魔法狐、水晶塔姆、毒灵、山贼、野猪狮",
+				"safety": 100,
+				"maximum": 101,
+				"supplies": "星尘矿石 ×6–8、野性料理 ×6–8、天之蜜蜡 ×6–8、经典风味油 ×6–8、守护之四叶草 ×6–8",
+				"other": "特选牛奶、严选胡萝卜",
+				"gold": "14,700G–33,600G",
+				"food": "11–23",
+				"fuel": "21–43"
+			},
+			"verified": false,
+			"source": "Android v1.2.7 xls/Japanese.lproj/city.txt 第 10 行（编号 8）；enemytable.txt ID 27；简繁语言包 #00325"
+		},
+		{
+			"id": "region-c9",
+			"names": {
+				"zh-Hans": "普通浮岛",
+				"zh-Hant": "普通浮島",
+				"ja": "タダノ浮島",
+				"en": "Freebie Island"
+			},
+			"stats": {
+				"level": 6,
+				"enemy": 6,
+				"battle": "4~8",
+				"quests": 9,
+				"chest": "标枪、打斗扫帚、船员服、新叶头巾、新叶之剑",
+				"dropLevel": "6–20",
+				"rate": "37%",
+				"grade": "F++",
+				"equipment": "标枪、打斗扫帚、船员服、新叶头巾、新叶之剑",
+				"monsters": "古代碎片、飘飘怪、哥尔布林萨满、哥尔布王、天使波克、大猩藏、霍皮皮、猩藏大王、西比比、水晶塔姆",
+				"safety": 180,
+				"maximum": 636,
+				"supplies": "星尘矿石 ×1、野性料理 ×1、天之蜜蜡 ×1、经典风味油 ×1、守护之四叶草 ×1",
+				"other": "新鲜的野草、早晨采摘的豆子",
+				"gold": "1,610G–3,680G",
+				"food": "3–8",
+				"fuel": "9–21"
+			},
+			"verified": false,
+			"source": "Android v1.2.7 xls/Japanese.lproj/city.txt 第 11 行（编号 9）；enemytable.txt ID 14；简繁语言包 #00326"
+		},
+		{
+			"id": "region-c10",
+			"names": {
+				"zh-Hans": "空之浮岛",
+				"zh-Hant": "天空浮島",
+				"ja": "ソラノ浮島",
+				"en": "Soaring Island"
+			},
+			"stats": {
+				"level": 34,
+				"enemy": 34,
+				"battle": "32~36",
+				"quests": 9,
+				"chest": "银指环、小圆盾、护额、钢之弓、银之杖",
+				"dropLevel": "34–49",
+				"rate": "34%",
+				"grade": "E++",
+				"equipment": "银指环、小圆盾、护额、钢之弓、银之杖",
+				"monsters": "利奇鸟、暴龙怪、水晶塔姆",
+				"safety": -1,
+				"maximum": 21,
+				"supplies": "星尘矿石 ×1–2、野性料理 ×1–2、天之蜜蜡 ×1–2、经典风味油 ×1–2、守护之四叶草 ×1–2",
+				"other": "菠萝、葡萄汁",
+				"gold": "2,030G–4,640G",
+				"food": "9–19",
+				"fuel": "21–43"
+			},
+			"verified": false,
+			"source": "Android v1.2.7 xls/Japanese.lproj/city.txt 第 12 行（编号 10）；enemytable.txt ID 16；简繁语言包 #00327"
+		},
+		{
+			"id": "region-c11",
+			"names": {
+				"zh-Hans": "毒奇岛",
+				"zh-Hant": "毒氣浮島",
+				"ja": "ドクチー島",
+				"en": "Cult Hit Island"
+			},
+			"stats": {
+				"level": 121,
+				"enemy": 121,
+				"battle": "119~123",
+				"quests": 10,
+				"chest": "护目镜头盔、古老的咒符、毒步枪、魔石碎片、护身符",
+				"dropLevel": "121–168",
+				"rate": "30%",
+				"grade": "D+++",
+				"equipment": "护目镜头盔、古老的咒符、毒步枪、魔石碎片、护身符",
+				"monsters": "古代碎片、艾姆猩、飘飘怪、暴龙怪、水晶塔姆、青蛙达克、蘑菇原人、蘑菇巨人、恶之王、恶老大、电浆怪、利维坦鳗鱼",
+				"safety": -1,
+				"maximum": 22,
+				"supplies": "星尘矿石 ×2–3、野性料理 ×2–3、天之蜜蜡 ×2–3、经典风味油 ×2–3、守护之四叶草 ×2–3",
+				"other": "高级番茄、混合果汁",
+				"gold": "2,380G–5,440G",
+				"food": "11–23",
+				"fuel": "21–43"
+			},
+			"verified": false,
+			"source": "Android v1.2.7 xls/Japanese.lproj/city.txt 第 13 行（编号 11）；enemytable.txt ID 19；简繁语言包 #00328"
+		},
+		{
+			"id": "region-c12",
+			"names": {
+				"zh-Hans": "恶之岛",
+				"zh-Hant": "邪惡浮島",
+				"ja": "アクーノ島",
+				"en": "Wild Island"
+			},
+			"stats": {
+				"level": 169,
+				"enemy": 169,
+				"battle": "167~171",
+				"quests": 11,
+				"chest": "金枪鱼刀、船长之斧、青铜头盔、青铜铠甲、愿望水晶",
+				"dropLevel": "169–216",
+				"rate": "28%",
+				"grade": "C",
+				"equipment": "金枪鱼刀、船长之斧、青铜头盔、青铜铠甲、愿望水晶",
+				"monsters": "波波怪、暴龙怪、艾姆猩、欧帕太郎、欧帕太郎、幽灵怪、蒙布怪、蒙布怪、魔法狐、水晶塔姆、飘飘怪、飘飘怪、暗黑蜥蜴、利奇鸟、狮鹫怪",
+				"safety": 1614,
+				"maximum": 892,
+				"supplies": "星尘矿石 ×2–3、野性料理 ×2–3、天之蜜蜡 ×2–3、经典风味油 ×2–3、守护之四叶草 ×2–3",
+				"other": "高级番茄、混合果汁",
+				"gold": "2,450G–5,600G",
+				"food": "11–23",
+				"fuel": "21–43"
+			},
+			"verified": false,
+			"source": "Android v1.2.7 xls/Japanese.lproj/city.txt 第 14 行（编号 12）；enemytable.txt ID 20；简繁语言包 #00329"
+		},
+		{
+			"id": "region-c13",
+			"names": {
+				"zh-Hans": "无名浮岛",
+				"zh-Hant": "無名浮島",
+				"ja": "ナナシ浮島",
+				"en": "Nameless Island"
+			},
+			"stats": {
+				"level": 265,
+				"enemy": 265,
+				"battle": "263~267",
+				"quests": 11,
+				"chest": "突击枪、枪手帽、古代刀、希望、古老的电话簿",
+				"dropLevel": "265–360",
+				"rate": "25%",
+				"grade": "C++",
+				"equipment": "突击枪、枪手帽、古代刀、希望、古老的电话簿",
+				"monsters": "变色龙太、奇奇松鼠、暴龙怪、利奇鸟、利奇鸟、蘑菇原人、蘑菇巨人、山贼、古代碎片",
+				"safety": 2500,
+				"maximum": 890,
+				"supplies": "星尘矿石 ×2–4、野性料理 ×2–4、天之蜜蜡 ×2–4、经典风味油 ×2–4、守护之四叶草 ×2–4",
+				"other": "玉米、熏制肉",
+				"gold": "3,150G–7,200G",
+				"food": "11–23",
+				"fuel": "21–43"
+			},
+			"verified": false,
+			"source": "Android v1.2.7 xls/Japanese.lproj/city.txt 第 15 行（编号 13）；enemytable.txt ID 22；简繁语言包 #00330"
+		},
+		{
+			"id": "region-c14",
+			"names": {
+				"zh-Hans": "堡垒岛",
+				"zh-Hant": "要塞浮島",
+				"ja": "トリーデ島",
+				"en": "Fortress Island"
+			},
+			"stats": {
+				"level": 409,
+				"enemy": 409,
+				"battle": "407~411",
+				"quests": 12,
+				"chest": "神之平底锅、肉球、钢太刀、全身铠、黑色头盔",
+				"dropLevel": "409–456",
+				"rate": "24%",
+				"grade": "B+",
+				"equipment": "神之平底锅、肉球、钢太刀、全身铠、黑色头盔",
+				"monsters": "古代碎片、艾姆猩、欧帕太郎、欧帕太郎、天空鳐、暴龙怪、水晶塔姆、恶之王、恶老大、蟹尼拉、大卡蟹、龙卷怪、龙卷怪、岚海泰芬诺、龙卷怪、红龙助、龙助、天空龙、龙助、小天空龙、水晶塔姆、水晶塔戈、水晶塔列、水晶塔姆、水晶塔戈、水晶塔列",
+				"safety": 25,
+				"maximum": 3,
+				"supplies": "星尘矿石 ×3–5、野性料理 ×3–5、天之蜜蜡 ×3–5、经典风味油 ×3–5、守护之四叶草 ×3–5",
+				"other": "玉米、熏制肉",
+				"gold": "7,700G–17,600G",
+				"food": "11–23",
+				"fuel": "21–43"
+			},
+			"verified": false,
+			"source": "Android v1.2.7 xls/Japanese.lproj/city.txt 第 16 行（编号 14）；enemytable.txt ID 24；简繁语言包 #00331"
+		},
+		{
+			"id": "region-c15",
+			"names": {
+				"zh-Hans": "天空遗迹",
+				"zh-Hant": "天空遺跡",
+				"ja": "テンク遺跡",
+				"en": "Twisting Ruins"
+			},
+			"stats": {
+				"level": 457,
+				"enemy": 457,
+				"battle": "455~459",
+				"quests": 12,
+				"chest": "神之劈柴斧、陈旧的扳手、天空之铠、星星玻璃之弓、翼之鞋",
+				"dropLevel": "457–552",
+				"rate": "24%",
+				"grade": "B++",
+				"equipment": "神之劈柴斧、陈旧的扳手、天空之铠、星星玻璃之弓、翼之鞋",
+				"monsters": "火红猪、火烧鸟、蟹尼拉、艾姆猩、欧帕太郎、欧帕太郎、天空鳐、暴龙怪、利奇鸟、利奇鸟、摩尔精灵、海盗、水晶塔姆、电浆怪、！、章鱼星人、？、章鱼星人",
+				"safety": 2,
+				"maximum": 28,
+				"supplies": "星尘矿石 ×4–6、野性料理 ×4–6、天之蜜蜡 ×4–6、经典风味油 ×4–6、守护之四叶草 ×4–6",
+				"other": "特选牛奶、严选胡萝卜",
+				"gold": "8,400G–19,200G",
+				"food": "11–23",
+				"fuel": "21–43"
+			},
+			"verified": false,
+			"source": "Android v1.2.7 xls/Japanese.lproj/city.txt 第 17 行（编号 15）；enemytable.txt ID 25；简繁语言包 #00332"
+		},
+		{
+			"id": "region-c16",
+			"names": {
+				"zh-Hans": "热砂国",
+				"zh-Hant": "熱砂之國",
+				"ja": "アツスナ国",
+				"en": "Burning Sand Land"
+			},
+			"stats": {
+				"level": 649,
+				"enemy": 649,
+				"battle": "647~651",
+				"quests": 12,
+				"chest": "忍者匕首、星辰之杖、吸收之盾、太阳守卫者、神圣之帽",
+				"dropLevel": "649–744",
+				"rate": "24%",
+				"grade": "A++",
+				"equipment": "忍者匕首、星辰之杖、吸收之盾、太阳守卫者、神圣之帽",
+				"monsters": "蟹尼拉、掘地藏、电浆怪、暴龙怪、蒙布怪、蒙布怪、小西兰花怪、水晶塔姆、山贼、恶老大、龙卷怪、古代碎片",
+				"safety": 4,
+				"maximum": 30,
+				"supplies": "星尘矿石 ×6–8、野性料理 ×6–8、天之蜜蜡 ×6–8、经典风味油 ×6–8、守护之四叶草 ×6–8",
+				"other": "香脆烤肉、高品质鸡蛋",
+				"gold": "15,400G–35,200G",
+				"food": "11–23",
+				"fuel": "21–43"
+			},
+			"verified": false,
+			"source": "Android v1.2.7 xls/Japanese.lproj/city.txt 第 18 行（编号 16）；enemytable.txt ID 28；简繁语言包 #00333"
+		},
+		{
+			"id": "region-c17",
+			"names": {
+				"zh-Hans": "甜甜圈岛",
+				"zh-Hant": "甜甜圈島",
+				"ja": "ドーナッ島",
+				"en": "Donut Island"
+			},
+			"stats": {
+				"level": 745,
+				"enemy": 745,
+				"battle": "743~747",
+				"quests": 12,
+				"chest": "暴龙枪、甜甜圈眼镜、软糯糯套装、最终之刀、真·修罗之布",
+				"dropLevel": "745–889",
+				"rate": "24%",
+				"grade": "S",
+				"equipment": "暴龙枪、甜甜圈眼镜、软糯糯套装、最终之刀、真·修罗之布",
+				"monsters": "掘地藏、电浆怪、莫尼拉尼亚、暴龙怪、灼热龙虾、艾比虾、海盗、大猩藏、魔术怪、古代碎片",
+				"safety": 34,
+				"maximum": 35,
+				"supplies": "星尘矿石 ×7–10、野性料理 ×7–10、天之蜜蜡 ×7–10、经典风味油 ×7–10、守护之四叶草 ×7–10",
+				"other": "香脆烤肉、高品质鸡蛋",
+				"gold": "16,800G–38,400G",
+				"food": "11–23",
+				"fuel": "21–43"
+			},
+			"verified": false,
+			"source": "Android v1.2.7 xls/Japanese.lproj/city.txt 第 19 行（编号 17）；enemytable.txt ID 29；简繁语言包 #00334"
+		},
+		{
+			"id": "region-r0",
+			"names": {
+				"zh-Hans": "未知空域 1",
+				"zh-Hant": "未知空域 1",
+				"ja": "未知の空域 1",
+				"en": "Unexplored Region 1"
+			},
+			"stats": {
+				"enemy": 2,
+				"energy": 2,
+				"distance": 700,
+				"count": "1",
+				"monsters": "古代碎片、暴龙怪、天使波克、树桩次郎、哥尔布林萨满、哥尔布王、小歪罗君、歪罗君、小歪罗君、水晶塔姆",
+				"boss": "利奇鸟、狮鹫怪",
+				"dropLevel": "2–20",
+				"rate": "39%",
+				"grade": "F+",
+				"equipment": "标枪、打斗扫帚、船员服、新叶头巾、新叶之剑",
+				"supplies": "星尘矿石 ×1、野性料理 ×1、天之蜜蜡 ×1、经典风味油 ×1、守护之四叶草 ×1",
+				"other": "新鲜的野草、早晨采摘的豆子",
+				"gold": "1,400G–3,200G",
+				"food": "1–5",
+				"fuel": "5–11",
+				"orbs": 20
+			},
+			"verified": false,
+			"source": "Android v1.2.7 xls/Japanese.lproj/landarea.txt 第 2 行（编号 0）；eventdata.txt ID 5003；简繁语言包 #00957"
+		},
+		{
+			"id": "region-r1",
+			"names": {
+				"zh-Hans": "未知空域 2",
+				"zh-Hant": "未知空域 2",
+				"ja": "未知の空域 2",
+				"en": "Unexplored Region 2"
+			},
+			"stats": {
+				"enemy": 27,
+				"energy": 2,
+				"distance": 350,
+				"count": "1",
+				"monsters": "哥尔布林、精灵、大芜菁、艾路三郎、利齿锹甲、马赫蝙蝠、暴龙怪、水晶塔姆",
+				"boss": "片片鱼、空空鲨",
+				"dropLevel": "27–33",
+				"rate": "36%",
+				"grade": "E+",
+				"equipment": "船员服、新叶头巾、新叶之剑、银指环、小圆盾",
+				"supplies": "星尘矿石 ×1–2、野性料理 ×1–2、天之蜜蜡 ×1–2、经典风味油 ×1–2、守护之四叶草 ×1–2",
+				"other": "香甜的浆果、熟透的橙子",
+				"gold": "1,960G–4,480G",
+				"food": "7–16",
+				"fuel": "21–43",
+				"orbs": 30
+			},
+			"verified": false,
+			"source": "Android v1.2.7 xls/Japanese.lproj/landarea.txt 第 3 行（编号 1）；eventdata.txt ID 5005；简繁语言包 #00957"
+		},
+		{
+			"id": "region-r2",
+			"names": {
+				"zh-Hans": "未知空域 3",
+				"zh-Hant": "未知空域 3",
+				"ja": "未知の空域 3",
+				"en": "Unexplored Region 3"
+			},
+			"stats": {
+				"enemy": 34,
+				"energy": 2,
+				"distance": 500,
+				"count": "1",
+				"monsters": "利奇鸟、暴龙怪、水晶塔姆",
+				"boss": "火烧鸟、火热诺斯、火球、烈火太郎",
+				"dropLevel": "34–49",
+				"rate": "34%",
+				"grade": "E++",
+				"equipment": "银指环、小圆盾、护额、钢之弓、银之杖",
+				"supplies": "星尘矿石 ×1–2、野性料理 ×1–2、天之蜜蜡 ×1–2、经典风味油 ×1–2、守护之四叶草 ×1–2",
+				"other": "菠萝、葡萄汁",
+				"gold": "2,030G–4,640G",
+				"food": "9–19",
+				"fuel": "21–43",
+				"orbs": 40
+			},
+			"verified": false,
+			"source": "Android v1.2.7 xls/Japanese.lproj/landarea.txt 第 4 行（编号 2）；eventdata.txt ID 5007；简繁语言包 #00957"
+		},
+		{
+			"id": "region-r3",
+			"names": {
+				"zh-Hans": "未知空域 4",
+				"zh-Hant": "未知空域 4",
+				"ja": "未知の空域 4",
+				"en": "Unexplored Region 4"
+			},
+			"stats": {
+				"enemy": 50,
+				"energy": 2,
+				"distance": 800,
+				"count": "1–2",
+				"monsters": "古代碎片、暴龙怪、飞鮟鱇、河童太郎、河童次郎、水晶塔姆",
+				"boss": "电浆怪、利维坦鳗鱼",
+				"dropLevel": "50–70",
+				"rate": "33%",
+				"grade": "D",
+				"equipment": "护额、钢之弓、银之杖、兔之锤、回避之书",
+				"supplies": "星尘矿石 ×1–3、野性料理 ×1–3、天之蜜蜡 ×1–3、经典风味油 ×1–3、守护之四叶草 ×1–3",
+				"other": "菠萝、葡萄汁",
+				"gold": "2,170G–4,960G",
+				"food": "11–23",
+				"fuel": "21–43",
+				"orbs": 50
+			},
+			"verified": false,
+			"source": "Android v1.2.7 xls/Japanese.lproj/landarea.txt 第 5 行（编号 3）；eventdata.txt ID 5009；简繁语言包 #00957"
+		},
+		{
+			"id": "region-r4",
+			"names": {
+				"zh-Hans": "未知空域 5",
+				"zh-Hant": "未知空域 5",
+				"ja": "未知の空域 5",
+				"en": "Unexplored Region 5"
+			},
+			"stats": {
+				"enemy": 71,
+				"energy": 2,
+				"distance": 800,
+				"count": "1–2",
+				"monsters": "波波怪、掘地藏、暴龙怪、佐犸象、水晶塔姆、毒灵、绿绿蚁、宝箱怪、古代碎片",
+				"boss": "飘飘怪、飘飘怪、暗黑蜥蜴",
+				"dropLevel": "71–120",
+				"rate": "31%",
+				"grade": "D+",
+				"equipment": "兔之锤、回避之书、板甲、细剑、护目镜头盔",
+				"supplies": "星尘矿石 ×2–3、野性料理 ×2–3、天之蜜蜡 ×2–3、经典风味油 ×2–3、守护之四叶草 ×2–3",
+				"other": "菠萝、葡萄汁",
+				"gold": "2,240G–5,120G",
+				"food": "11–23",
+				"fuel": "21–43",
+				"orbs": 60
+			},
+			"verified": false,
+			"source": "Android v1.2.7 xls/Japanese.lproj/landarea.txt 第 6 行（编号 4）；eventdata.txt ID 5011；简繁语言包 #00957"
+		},
+		{
+			"id": "region-r5",
+			"names": {
+				"zh-Hans": "未知空域 6",
+				"zh-Hant": "未知空域 6",
+				"ja": "未知の空域 6",
+				"en": "Unexplored Region 6"
+			},
+			"stats": {
+				"enemy": 169,
+				"energy": 2,
+				"distance": 800,
+				"count": "1–2",
+				"monsters": "波波怪、暴龙怪、艾姆猩、欧帕太郎、欧帕太郎、幽灵怪、蒙布怪、蒙布怪、魔法狐、水晶塔姆、飘飘怪、飘飘怪、暗黑蜥蜴、利奇鸟、狮鹫怪",
+				"boss": "蝴蝶史莱姆、蝴蝶头",
+				"dropLevel": "169–216",
+				"rate": "28%",
+				"grade": "C",
+				"equipment": "金枪鱼刀、船长之斧、青铜头盔、青铜铠甲、愿望水晶",
+				"supplies": "星尘矿石 ×2–3、野性料理 ×2–3、天之蜜蜡 ×2–3、经典风味油 ×2–3、守护之四叶草 ×2–3",
+				"other": "高级番茄、混合果汁",
+				"gold": "2,450G–5,600G",
+				"food": "11–23",
+				"fuel": "21–43",
+				"orbs": 70
+			},
+			"verified": false,
+			"source": "Android v1.2.7 xls/Japanese.lproj/landarea.txt 第 7 行（编号 5）；eventdata.txt ID 5013；简繁语言包 #00957"
+		},
+		{
+			"id": "region-r6",
+			"names": {
+				"zh-Hans": "未知空域 7",
+				"zh-Hant": "未知空域 7",
+				"ja": "未知の空域 7",
+				"en": "Unexplored Region 7"
+			},
+			"stats": {
+				"enemy": 217,
+				"energy": 2,
+				"distance": 800,
+				"count": "1–2",
+				"monsters": "古代碎片、暴龙怪、片片鱼、片片鱼、水晶塔姆、空空鲨、蝴蝶史莱姆、蝴蝶头、精灵、精灵、假面哈尼、运输精灵",
+				"boss": "龙卷怪、龙卷怪、岚海泰芬诺、龙卷怪",
+				"dropLevel": "217–264",
+				"rate": "27%",
+				"grade": "C+",
+				"equipment": "青铜头盔、青铜铠甲、愿望水晶、突击枪、枪手帽",
+				"supplies": "星尘矿石 ×2–4、野性料理 ×2–4、天之蜜蜡 ×2–4、经典风味油 ×2–4、守护之四叶草 ×2–4",
+				"other": "高级番茄、混合果汁",
+				"gold": "2,520G–5,760G",
+				"food": "11–23",
+				"fuel": "21–43",
+				"orbs": 80
+			},
+			"verified": false,
+			"source": "Android v1.2.7 xls/Japanese.lproj/landarea.txt 第 8 行（编号 6）；eventdata.txt ID 5015；简繁语言包 #00957"
+		},
+		{
+			"id": "region-r7",
+			"names": {
+				"zh-Hans": "未知空域 8",
+				"zh-Hant": "未知空域 8",
+				"ja": "未知の空域 8",
+				"en": "Unexplored Region 8"
+			},
+			"stats": {
+				"enemy": 361,
+				"energy": 2,
+				"distance": 800,
+				"count": "1–2",
+				"monsters": "变色龙太、奇奇松鼠、胖肚克、暴龙怪、小蓝蚤、小西兰花怪、水晶塔姆、古代碎片",
+				"boss": "红龙助、龙助、天空龙、龙助、小天空龙",
+				"dropLevel": "361–408",
+				"rate": "24%",
+				"grade": "B",
+				"equipment": "坚硬铲子、园艺钉耙·极、发簪、神之平底锅、肉球",
+				"supplies": "星尘矿石 ×3–5、野性料理 ×3–5、天之蜜蜡 ×3–5、经典风味油 ×3–5、守护之四叶草 ×3–5",
+				"other": "玉米、熏制肉",
+				"gold": "7,000G–16,000G",
+				"food": "11–23",
+				"fuel": "21–43",
+				"orbs": 90
+			},
+			"verified": false,
+			"source": "Android v1.2.7 xls/Japanese.lproj/landarea.txt 第 9 行（编号 7）；eventdata.txt ID 5017；简繁语言包 #00957"
+		},
+		{
+			"id": "region-r8",
+			"names": {
+				"zh-Hans": "未知空域 9",
+				"zh-Hant": "未知空域 9",
+				"ja": "未知の空域 9",
+				"en": "Unexplored Region 9"
+			},
+			"stats": {
+				"enemy": 409,
+				"energy": 2,
+				"distance": 800,
+				"count": "1–2",
+				"monsters": "古代碎片、艾姆猩、欧帕太郎、欧帕太郎、天空鳐、暴龙怪、水晶塔姆、恶之王、恶老大、蟹尼拉、大卡蟹、龙卷怪、龙卷怪、岚海泰芬诺、龙卷怪、红龙助、龙助、天空龙、龙助、小天空龙、水晶塔姆、水晶塔戈、水晶塔列、水晶塔姆、水晶塔戈、水晶塔列",
+				"boss": "空空鲨、墨汁、塔克斯章鱼",
+				"dropLevel": "409–456",
+				"rate": "24%",
+				"grade": "B+",
+				"equipment": "神之平底锅、肉球、钢太刀、全身铠、黑色头盔",
+				"supplies": "星尘矿石 ×3–5、野性料理 ×3–5、天之蜜蜡 ×3–5、经典风味油 ×3–5、守护之四叶草 ×3–5",
+				"other": "玉米、熏制肉",
+				"gold": "7,700G–17,600G",
+				"food": "11–23",
+				"fuel": "21–43",
+				"orbs": 100
+			},
+			"verified": false,
+			"source": "Android v1.2.7 xls/Japanese.lproj/landarea.txt 第 10 行（编号 8）；eventdata.txt ID 5019；简繁语言包 #00957"
+		},
+		{
+			"id": "region-r9",
+			"names": {
+				"zh-Hans": "未知空域 10",
+				"zh-Hant": "未知空域 10",
+				"ja": "未知の空域 10",
+				"en": "Unexplored Region 10"
+			},
+			"stats": {
+				"enemy": 457,
+				"energy": 2,
+				"distance": 800,
+				"count": "1–2",
+				"monsters": "火红猪、火烧鸟、蟹尼拉、艾姆猩、欧帕太郎、欧帕太郎、天空鳐、暴龙怪、利奇鸟、利奇鸟、摩尔精灵、海盗、水晶塔姆、电浆怪、！、章鱼星人、？、章鱼星人",
+				"boss": "电浆怪、！、章鱼星人、？、章鱼星人",
+				"dropLevel": "457–552",
+				"rate": "24%",
+				"grade": "B++",
+				"equipment": "神之劈柴斧、陈旧的扳手、天空之铠、星星玻璃之弓、翼之鞋",
+				"supplies": "星尘矿石 ×4–6、野性料理 ×4–6、天之蜜蜡 ×4–6、经典风味油 ×4–6、守护之四叶草 ×4–6",
+				"other": "特选牛奶、严选胡萝卜",
+				"gold": "8,400G–19,200G",
+				"food": "11–23",
+				"fuel": "21–43",
+				"orbs": 110,
+				"clearItems": "章鱼牌章鱼烧 ×20"
+			},
+			"verified": false,
+			"source": "Android v1.2.7 xls/Japanese.lproj/landarea.txt 第 11 行（编号 9）；eventdata.txt ID 5021；简繁语言包 #00957"
+		},
+		{
+			"id": "region-r10",
+			"names": {
+				"zh-Hans": "未知空域 11",
+				"zh-Hant": "未知空域 11",
+				"ja": "未知の空域 11",
+				"en": "Unexplored Region 11"
+			},
+			"stats": {
+				"enemy": 553,
+				"energy": 2,
+				"distance": 800,
+				"count": "1–2",
+				"monsters": "古代碎片、蜜糖怪、我行我素的少女、巴莱勒拉顿、蜜糖怪、巴莱勒拉顿、灼热龙虾、艾比虾、水晶塔姆",
+				"boss": "水晶塔姆、水晶塔戈、水晶塔列、水晶塔姆、水晶塔戈、水晶塔列",
+				"dropLevel": "553–600",
+				"rate": "24%",
+				"grade": "A",
+				"equipment": "星星玻璃之弓、翼之鞋、锋利杀器、陨石滚滚、水晶铠",
+				"supplies": "星尘矿石 ×5–7、野性料理 ×5–7、天之蜜蜡 ×5–7、经典风味油 ×5–7、守护之四叶草 ×5–7",
+				"other": "特选牛奶、严选胡萝卜",
+				"gold": "14,000G–32,000G",
+				"food": "11–23",
+				"fuel": "21–43",
+				"orbs": 120
+			},
+			"verified": false,
+			"source": "Android v1.2.7 xls/Japanese.lproj/landarea.txt 第 12 行（编号 10）；eventdata.txt ID 5023；简繁语言包 #00957"
+		},
+		{
+			"id": "region-r11",
+			"names": {
+				"zh-Hans": "未知空域 12",
+				"zh-Hant": "未知空域 12",
+				"ja": "未知の空域 12",
+				"en": "Unexplored Region 12"
+			},
+			"stats": {
+				"enemy": 601,
+				"energy": 2,
+				"distance": 800,
+				"count": "1–2",
+				"monsters": "古代碎片、咬人草、河童次郎、河童三郎、魔法狐、蒙布怪、大蓝蚤、大蓝蚤、小蓝蚤、大蓝蚤、魔法狐、水晶塔姆、毒灵、山贼、野猪狮",
+				"boss": "精灵、精灵、假面哈尼、运输精灵",
+				"dropLevel": "601–648",
+				"rate": "24%",
+				"grade": "A+",
+				"equipment": "噩梦玛莉、无重力保险杠、王者之冠、银之臂、高级斗篷",
+				"supplies": "星尘矿石 ×6–8、野性料理 ×6–8、天之蜜蜡 ×6–8、经典风味油 ×6–8、守护之四叶草 ×6–8",
+				"other": "特选牛奶、严选胡萝卜",
+				"gold": "14,700G–33,600G",
+				"food": "11–23",
+				"fuel": "21–43",
+				"orbs": 130,
+				"clearItems": "金色蜂蜜 ×8"
+			},
+			"verified": false,
+			"source": "Android v1.2.7 xls/Japanese.lproj/landarea.txt 第 13 行（编号 11）；eventdata.txt ID 5025；简繁语言包 #00957"
+		},
+		{
+			"id": "region-r12",
+			"names": {
+				"zh-Hans": "未知空域 13",
+				"zh-Hant": "未知空域 13",
+				"ja": "未知の空域 13",
+				"en": "Unexplored Region 13"
+			},
+			"stats": {
+				"enemy": 745,
+				"energy": 2,
+				"distance": 800,
+				"count": "1–2",
+				"monsters": "掘地藏、电浆怪、莫尼拉尼亚、暴龙怪、灼热龙虾、艾比虾、海盗、大猩藏、魔术怪、古代碎片",
+				"boss": "无头骑士、腰痛怪、火球、颈痛怪、背痛怪",
+				"dropLevel": "745–889",
+				"rate": "24%",
+				"grade": "S",
+				"equipment": "暴龙枪、甜甜圈眼镜、软糯糯套装、最终之刀、真·修罗之布",
+				"supplies": "星尘矿石 ×7–10、野性料理 ×7–10、天之蜜蜡 ×7–10、经典风味油 ×7–10、守护之四叶草 ×7–10",
+				"other": "香脆烤肉、高品质鸡蛋",
+				"gold": "16,800G–38,400G",
+				"food": "11–23",
+				"fuel": "21–43",
+				"orbs": 150
+			},
+			"verified": false,
+			"source": "Android v1.2.7 xls/Japanese.lproj/landarea.txt 第 14 行（编号 12）；eventdata.txt ID 5027；简繁语言包 #00957"
+		}
+	]
+}

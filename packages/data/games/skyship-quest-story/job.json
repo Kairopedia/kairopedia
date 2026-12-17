@@ -1,0 +1,1484 @@
+{
+	"$schema": "../../../schema/schemas/catalog.schema.json",
+	"game": "skyship-quest-story",
+	"type": "job",
+	"label": "船员职业与精通奖励",
+	"columns": {
+		"required": {
+			"label": "所需精通职业数"
+		},
+		"hp": {
+			"label": "体力"
+		},
+		"mp": {
+			"label": "魔力"
+		},
+		"attack": {
+			"label": "攻击"
+		},
+		"defense": {
+			"label": "防御"
+		},
+		"agility": {
+			"label": "敏捷"
+		},
+		"wisdom": {
+			"label": "智慧"
+		},
+		"mastery": {
+			"label": "精通奖励"
+		},
+		"training": {
+			"label": "转职知识P获取示例"
+		}
+	},
+	"items": [
+		{
+			"id": "job-j0",
+			"names": {
+				"zh-Hans": "乘组人员",
+				"zh-Hant": "飛船員",
+				"ja": "乗組員",
+				"en": "Crew Member"
+			},
+			"description": {
+				"zh-Hans": "自身的任务经验值变为2倍",
+				"zh-Hant": "自己的委託經驗值變成2倍",
+				"ja": "自分のｸｴｽﾄ経験値が2倍になる",
+				"en": "EXP earned from quests x2"
+			},
+			"stats": {
+				"hp": "34 → 98",
+				"mp": "4 → 13",
+				"attack": "9 → 37",
+				"defense": "9 → 35",
+				"agility": "8 → 16",
+				"wisdom": "22 → 63",
+				"mastery": "体力 +39、魔力 +2、攻击 +13、防御 +10、敏捷 +1、智慧 +18",
+				"training": "在寝室附近建造设施，供船员使用（海员：飞艇内农场）。转职会消耗知识P，不会扣减职业精通数。"
+			},
+			"unlock": {
+				"zh-Hans": "海员 ×1"
+			},
+			"verified": false,
+			"source": "Android v1.2.7 xls/Japanese.lproj/jobdata.txt 第 2 行（编号 0）；简繁语言包 #00862"
+		},
+		{
+			"id": "job-j1",
+			"names": {
+				"zh-Hans": "飞行员",
+				"zh-Hant": "飛行員",
+				"ja": "飛空士",
+				"en": "Aeronaut"
+			},
+			"description": {
+				"zh-Hans": "动作轻盈，步行速度提升",
+				"zh-Hant": "身手矯捷，提升步行速度",
+				"ja": "軽やかに活動し、歩行速度が上昇",
+				"en": "Works fast and boosts movement speed."
+			},
+			"stats": {
+				"hp": "48 → 139",
+				"mp": "10 → 31",
+				"attack": "15 → 61",
+				"defense": "13 → 44",
+				"agility": "17 → 32",
+				"wisdom": "31 → 89",
+				"mastery": "体力 +55、魔力 +6、攻击 +21、防御 +14、敏捷 +1、智慧 +26",
+				"training": "在寝室附近建造设施，供船员使用（海员：飞艇内农场）。转职会消耗知识P，不会扣减职业精通数。"
+			},
+			"unlock": {
+				"zh-Hans": "海员 ×1"
+			},
+			"verified": false,
+			"source": "Android v1.2.7 xls/Japanese.lproj/jobdata.txt 第 3 行（编号 1）；简繁语言包 #00864"
+		},
+		{
+			"id": "job-j2",
+			"names": {
+				"zh-Hans": "旅行者",
+				"zh-Hant": "旅客",
+				"ja": "旅人",
+				"en": "Traveler"
+			},
+			"description": {
+				"zh-Hans": "自己在岛上通过交涉获得的数量+10",
+				"zh-Hant": "自己在島上交涉時獲得的+10個",
+				"ja": "自分が島で交渉入手する+10個",
+				"en": "gained from island negotiations +10."
+			},
+			"stats": {
+				"hp": "30 → 85",
+				"mp": "3 → 9",
+				"attack": "9 → 35",
+				"defense": "5 → 26",
+				"agility": "10 → 18",
+				"wisdom": "24 → 67",
+				"mastery": "体力 +34、魔力 +2、攻击 +13、防御 +6、敏捷 +1、智慧 +20",
+				"training": "在寝室附近建造设施，供船员使用（探究心：食物储存库）。转职会消耗知识P，不会扣减职业精通数。"
+			},
+			"unlock": {
+				"zh-Hans": "探究心 ×1"
+			},
+			"verified": false,
+			"source": "Android v1.2.7 xls/Japanese.lproj/jobdata.txt 第 4 行（编号 2）；简繁语言包 #00866"
+		},
+		{
+			"id": "job-j3",
+			"names": {
+				"zh-Hans": "采掘家",
+				"zh-Hant": "挖掘工",
+				"ja": "採掘家",
+				"en": "Miner"
+			},
+			"description": {
+				"zh-Hans": "自己击败敌人时，物品掉落率+30%",
+				"zh-Hant": "由自己打倒時掉落率+30%",
+				"ja": "自分で倒すとﾄﾞﾛｯﾌﾟ率+30%",
+				"en": "Drop rate when defeating foes +30%."
+			},
+			"stats": {
+				"hp": "43 → 124",
+				"mp": "6 → 20",
+				"attack": "11 → 45",
+				"defense": "13 → 44",
+				"agility": "12 → 23",
+				"wisdom": "24 → 69",
+				"mastery": "体力 +49、魔力 +4、攻击 +16、防御 +14、敏捷 +1、智慧 +20",
+				"training": "在寝室附近建造设施，供船员使用（探究心：食物储存库）。转职会消耗知识P，不会扣减职业精通数。"
+			},
+			"unlock": {
+				"zh-Hans": "探究心 ×1"
+			},
+			"verified": false,
+			"source": "Android v1.2.7 xls/Japanese.lproj/jobdata.txt 第 5 行（编号 3）；简繁语言包 #00868"
+		},
+		{
+			"id": "job-j4",
+			"names": {
+				"zh-Hans": "木匠",
+				"zh-Hant": "建築工",
+				"ja": "大工",
+				"en": "Carpenter"
+			},
+			"description": {
+				"zh-Hans": "缩短全部建造与开拓所需时间",
+				"zh-Hant": "縮短整體建造和開拓時間",
+				"ja": "全体の建築や開拓を時間短縮",
+				"en": "Decreases time needed for building facilities and developing land."
+			},
+			"stats": {
+				"hp": "31 → 85",
+				"mp": "3 → 10",
+				"attack": "10 → 38",
+				"defense": "6 → 28",
+				"agility": "9 → 16",
+				"wisdom": "3 → 9",
+				"mastery": "体力 +35、魔力 +2、攻击 +14、防御 +7、敏捷 +1、智慧 +2",
+				"training": "在寝室附近建造设施，供船员使用（工作心：牧场（猪））。转职会消耗知识P，不会扣减职业精通数。"
+			},
+			"unlock": {
+				"zh-Hans": "工作心 ×1"
+			},
+			"verified": false,
+			"source": "Android v1.2.7 xls/Japanese.lproj/jobdata.txt 第 6 行（编号 4）；简繁语言包 #00870"
+		},
+		{
+			"id": "job-j5",
+			"names": {
+				"zh-Hans": "厨师",
+				"zh-Hant": "廚師",
+				"ja": "コック",
+				"en": "Cook"
+			},
+			"description": {
+				"zh-Hans": "食物的经验值+5%（全体：上限30%）",
+				"zh-Hant": "食物經驗值+5%（整體：上限30%）",
+				"ja": "たべもの経験値+5%(全体:上限30%)",
+				"en": "Food EXP +5%. (Overall: Max 30%)"
+			},
+			"stats": {
+				"hp": "32 → 88",
+				"mp": "19 → 52",
+				"attack": "8 → 30",
+				"defense": "4 → 24",
+				"agility": "9 → 16",
+				"wisdom": "41 → 109",
+				"mastery": "体力 +36、魔力 +11、攻击 +11、防御 +4、敏捷 +1、智慧 +34",
+				"training": "在寝室附近建造设施，供船员使用（工作心：牧场（猪））。转职会消耗知识P，不会扣减职业精通数。"
+			},
+			"unlock": {
+				"zh-Hans": "工作心 ×1"
+			},
+			"verified": false,
+			"source": "Android v1.2.7 xls/Japanese.lproj/jobdata.txt 第 7 行（编号 5）；简繁语言包 #00872"
+		},
+		{
+			"id": "job-j6",
+			"names": {
+				"zh-Hans": "铁匠",
+				"zh-Hant": "鍛造師",
+				"ja": "鍛冶師",
+				"en": "Blacksmith"
+			},
+			"description": {
+				"zh-Hans": "使用斧类装备时，更容易触发爆气",
+				"zh-Hant": "裝備斧頭時較容易產生光環",
+				"ja": "斧装備でｵｰﾗが発生しやすい",
+				"en": "Auras trigger more easily when equipped with an ax."
+			},
+			"stats": {
+				"hp": "32 → 93",
+				"mp": "5 → 16",
+				"attack": "11 → 44",
+				"defense": "7 → 31",
+				"agility": "12 → 23",
+				"wisdom": "26 → 74",
+				"mastery": "体力 +36、魔力 +3、攻击 +16、防御 +8、敏捷 +1、智慧 +21",
+				"training": "在寝室附近建造设施，供船员使用（近程战斗：牧场（牛））。转职会消耗知识P，不会扣减职业精通数。"
+			},
+			"unlock": {
+				"zh-Hans": "近程战斗 ×1"
+			},
+			"verified": false,
+			"source": "Android v1.2.7 xls/Japanese.lproj/jobdata.txt 第 8 行（编号 6）；简繁语言包 #00874"
+		},
+		{
+			"id": "job-j7",
+			"names": {
+				"zh-Hans": "农夫",
+				"zh-Hant": "農民",
+				"ja": "ファーマー",
+				"en": "Farmer"
+			},
+			"description": {
+				"zh-Hans": "飞艇设施的收获量+2（全体：无上限）",
+				"zh-Hant": "飛船設施收穫+2（整體：無上限）",
+				"ja": "船施設収穫+2(全体:上限なし)",
+				"en": "Ship Facility +2. (Overall: No Limit)"
+			},
+			"stats": {
+				"hp": "45 → 132",
+				"mp": "9 → 31",
+				"attack": "18 → 74",
+				"defense": "13 → 46",
+				"agility": "17 → 35",
+				"wisdom": "9 → 30",
+				"mastery": "体力 +51、魔力 +5、攻击 +26、防御 +14、敏捷 +1、智慧 +7",
+				"training": "在寝室附近建造设施，供船员使用（近程战斗：牧场（牛））。转职会消耗知识P，不会扣减职业精通数。"
+			},
+			"unlock": {
+				"zh-Hans": "近程战斗 ×1"
+			},
+			"verified": false,
+			"source": "Android v1.2.7 xls/Japanese.lproj/jobdata.txt 第 9 行（编号 7）；简繁语言包 #00876"
+		},
+		{
+			"id": "job-j8",
+			"names": {
+				"zh-Hans": "商人",
+				"zh-Hant": "商人",
+				"ja": "商人",
+				"en": "Merchant"
+			},
+			"description": {
+				"zh-Hans": "在商店购物可享5%折扣（全体：上限30%）",
+				"zh-Hant": "商店折價5%（整體：上限30%）",
+				"ja": "店で5%引き(全体:上限30%)",
+				"en": "5% discount at stores. (Overall: Max 30%)"
+			},
+			"stats": {
+				"hp": "27 → 77",
+				"mp": "14 → 41",
+				"attack": "7 → 28",
+				"defense": "4 → 24",
+				"agility": "7 → 13",
+				"wisdom": "39 → 109",
+				"mastery": "体力 +31、魔力 +8、攻击 +10、防御 +4、敏捷 +1、智慧 +32",
+				"training": "在寝室附近建造设施，供船员使用（远程战斗：牧场（鸡））。转职会消耗知识P，不会扣减职业精通数。"
+			},
+			"unlock": {
+				"zh-Hans": "远程战斗 ×1"
+			},
+			"verified": false,
+			"source": "Android v1.2.7 xls/Japanese.lproj/jobdata.txt 第 10 行（编号 8）；简繁语言包 #00878"
+		},
+		{
+			"id": "job-j9",
+			"names": {
+				"zh-Hans": "流浪艺人",
+				"zh-Hant": "流浪藝人",
+				"ja": "旅芸人",
+				"en": "Performer"
+			},
+			"description": {
+				"zh-Hans": "站在最前排攻击时，可获得100",
+				"zh-Hant": "在最前列攻擊時獲得100",
+				"ja": "最前列で攻撃すると100獲得",
+				"en": "Gain 100 when attacking from the front line."
+			},
+			"stats": {
+				"hp": "34 → 99",
+				"mp": "6 → 20",
+				"attack": "12 → 49",
+				"defense": "9 → 36",
+				"agility": "23 → 43",
+				"wisdom": "28 → 80",
+				"mastery": "体力 +39、魔力 +4、攻击 +17、防御 +10、敏捷 +1、智慧 +23",
+				"training": "在寝室附近建造设施，供船员使用（远程战斗：牧场（鸡））。转职会消耗知识P，不会扣减职业精通数。"
+			},
+			"unlock": {
+				"zh-Hans": "远程战斗 ×1"
+			},
+			"verified": false,
+			"source": "Android v1.2.7 xls/Japanese.lproj/jobdata.txt 第 11 行（编号 9）；简繁语言包 #00880"
+		},
+		{
+			"id": "job-j10",
+			"names": {
+				"zh-Hans": "冒险者",
+				"zh-Hant": "冒險者",
+				"ja": "冒険者",
+				"en": "Adventurer"
+			},
+			"description": {
+				"zh-Hans": "从任务中生还时，有概率使获得物品+2（上限5人）",
+				"zh-Hant": "完成委託時獲得物品可能+2（上限5人）",
+				"ja": "ｸｴｽﾄ生存で獲得品+2のﾁｬﾝｽ(上限5人)",
+				"en": "Chance for 2 extra items from quests. (Max 5 characters with this trait)"
+			},
+			"stats": {
+				"required": 3,
+				"hp": "109 → 310",
+				"mp": "21 → 61",
+				"attack": "31 → 121",
+				"defense": "29 → 75",
+				"agility": "40 → 71",
+				"wisdom": "42 → 118",
+				"mastery": "体力 +124、魔力 +13、攻击 +44、防御 +32、敏捷 +1、智慧 +35",
+				"training": "在寝室附近建造设施，供船员使用（海员：飞艇内农场；勇敢战士：胖肚神之家）。转职会消耗知识P，不会扣减职业精通数。"
+			},
+			"unlock": {
+				"zh-Hans": "海员 ×3、勇敢战士 ×1、职业精通数 3"
+			},
+			"verified": false,
+			"source": "Android v1.2.7 xls/Japanese.lproj/jobdata.txt 第 12 行（编号 10）；简繁语言包 #00882"
+		},
+		{
+			"id": "job-j11",
+			"names": {
+				"zh-Hans": "诗人",
+				"zh-Hant": "詩人",
+				"ja": "詩人",
+				"en": "Bard"
+			},
+			"description": {
+				"zh-Hans": "以25%的魔力为代价，在受到伤害时反弹晕厥效果",
+				"zh-Hant": "消耗25%SP在受到傷害時反彈暈厥",
+				"ja": "25%SPでﾀﾞﾒｰｼﾞ時の気絶を反射",
+				"en": "Inflicts stun when taking damage at 25% SP."
+			},
+			"stats": {
+				"required": 3,
+				"hp": "91 → 260",
+				"mp": "13 → 39",
+				"attack": "28 → 110",
+				"defense": "18 → 54",
+				"agility": "47 → 84",
+				"wisdom": "37 → 105",
+				"mastery": "体力 +104、魔力 +8、攻击 +40、防御 +20、敏捷 +1、智慧 +31",
+				"training": "在寝室附近建造设施，供船员使用（海员：飞艇内农场；秘传：魔物冷冻库）。转职会消耗知识P，不会扣减职业精通数。"
+			},
+			"unlock": {
+				"zh-Hans": "海员 ×3、秘传 ×1、职业精通数 3"
+			},
+			"verified": false,
+			"source": "Android v1.2.7 xls/Japanese.lproj/jobdata.txt 第 13 行（编号 11）；简繁语言包 #00884"
+		},
+		{
+			"id": "job-j12",
+			"names": {
+				"zh-Hans": "学者",
+				"zh-Hant": "學者",
+				"ja": "学者",
+				"en": "Scholar"
+			},
+			"description": {
+				"zh-Hans": "更容易出现辅助技能",
+				"zh-Hant": "較容易發動輔助技能",
+				"ja": "補助アビリティが出やすくなる",
+				"en": "Support abilities activate more easily."
+			},
+			"stats": {
+				"required": 3,
+				"hp": "72 → 206",
+				"mp": "59 → 169",
+				"attack": "18 → 72",
+				"defense": "11 → 40",
+				"agility": "28 → 51",
+				"wisdom": "66 → 185",
+				"mastery": "体力 +82、魔力 +35、攻击 +26、防御 +12、敏捷 +1、智慧 +54",
+				"training": "在寝室附近建造设施，供船员使用（探究心：食物储存库；勇敢战士：胖肚神之家）。转职会消耗知识P，不会扣减职业精通数。"
+			},
+			"unlock": {
+				"zh-Hans": "探究心 ×3、勇敢战士 ×1、职业精通数 3"
+			},
+			"verified": false,
+			"source": "Android v1.2.7 xls/Japanese.lproj/jobdata.txt 第 14 行（编号 12）；简繁语言包 #00886"
+		},
+		{
+			"id": "job-j13",
+			"names": {
+				"zh-Hans": "神官",
+				"zh-Hant": "神官",
+				"ja": "神官",
+				"en": "Cleric"
+			},
+			"description": {
+				"zh-Hans": "魔力上限越高，造成的伤害威力越强",
+				"zh-Hant": "最大SP越高，傷害威力越高",
+				"ja": "最大SPが高いほどダメージ威力アップ",
+				"en": "Deals greater damage based on Max SP."
+			},
+			"stats": {
+				"required": 3,
+				"hp": "101 → 291",
+				"mp": "13 → 42",
+				"attack": "24 → 97",
+				"defense": "33 → 86",
+				"agility": "32 → 60",
+				"wisdom": "33 → 96",
+				"mastery": "体力 +115、魔力 +8、攻击 +34、防御 +36、敏捷 +1、智慧 +27",
+				"training": "在寝室附近建造设施，供船员使用（探究心：食物储存库；秘传：魔物冷冻库）。转职会消耗知识P，不会扣减职业精通数。"
+			},
+			"unlock": {
+				"zh-Hans": "探究心 ×3、秘传 ×1、职业精通数 3"
+			},
+			"verified": false,
+			"source": "Android v1.2.7 xls/Japanese.lproj/jobdata.txt 第 15 行（编号 13）；简繁语言包 #00888"
+		},
+		{
+			"id": "job-j14",
+			"names": {
+				"zh-Hans": "猎人",
+				"zh-Hant": "獵人",
+				"ja": "ハンター",
+				"en": "Hunter"
+			},
+			"description": {
+				"zh-Hans": "使用弓类装备时，攻击可贯穿至后排",
+				"zh-Hant": "裝備弓時，攻擊可以貫穿至後排",
+				"ja": "弓装備で後列まで貫通する",
+				"en": "Attacks reach rear ranks when equipped with a bow."
+			},
+			"stats": {
+				"required": 3,
+				"hp": "64 → 176",
+				"mp": "9 → 27",
+				"attack": "19 → 72",
+				"defense": "15 → 46",
+				"agility": "57 → 97",
+				"wisdom": "38 → 103",
+				"mastery": "体力 +73、魔力 +5、攻击 +27、防御 +17、敏捷 +1、智慧 +31",
+				"training": "在寝室附近建造设施，供船员使用（工作心：牧场（猪）；勇敢战士：胖肚神之家）。转职会消耗知识P，不会扣减职业精通数。"
+			},
+			"unlock": {
+				"zh-Hans": "工作心 ×3、勇敢战士 ×1、职业精通数 3"
+			},
+			"verified": false,
+			"source": "Android v1.2.7 xls/Japanese.lproj/jobdata.txt 第 16 行（编号 14）；简繁语言包 #00890"
+		},
+		{
+			"id": "job-j15",
+			"names": {
+				"zh-Hans": "发明家",
+				"zh-Hant": "發明家",
+				"ja": "発明家",
+				"en": "Inventor"
+			},
+			"description": {
+				"zh-Hans": "在飞艇内获得的知识Ｐ+5%（全体：上限30%）",
+				"zh-Hant": "船內獲得的知識P+5%（整體：上限30%）",
+				"ja": "船内獲得の知識Ｐ+5%(全体:上限30%)",
+				"en": "Knowhow Points +5%. (Overall: Max 30%)"
+			},
+			"stats": {
+				"required": 3,
+				"hp": "104 → 283",
+				"mp": "20 → 56",
+				"attack": "29 → 108",
+				"defense": "27 → 68",
+				"agility": "38 → 64",
+				"wisdom": "40 → 107",
+				"mastery": "体力 +119、魔力 +12、攻击 +41、防御 +30、敏捷 +1、智慧 +33",
+				"training": "在寝室附近建造设施，供船员使用（工作心：牧场（猪）；探究心：食物储存库）。转职会消耗知识P，不会扣减职业精通数。"
+			},
+			"unlock": {
+				"zh-Hans": "工作心 ×3、探究心 ×1、职业精通数 3"
+			},
+			"verified": false,
+			"source": "Android v1.2.7 xls/Japanese.lproj/jobdata.txt 第 17 行（编号 15）；简繁语言包 #00892"
+		},
+		{
+			"id": "job-j16",
+			"names": {
+				"zh-Hans": "佣兵",
+				"zh-Hant": "傭兵",
+				"ja": "傭兵",
+				"en": "Mercenary"
+			},
+			"description": {
+				"zh-Hans": "有30%的概率使非浮空敌人的攻击无效",
+				"zh-Hant": "非飄浮敵人的攻擊有30%機率失效",
+				"ja": "浮いてない敵の攻撃を30%で無効",
+				"en": "Nullifies 30% of non-flying enemies' attacks."
+			},
+			"stats": {
+				"required": 3,
+				"hp": "89 → 253",
+				"mp": "8 → 24",
+				"attack": "30 → 116",
+				"defense": "18 → 52",
+				"agility": "32 → 56",
+				"wisdom": "8 → 23",
+				"mastery": "体力 +101、魔力 +5、攻击 +43、防御 +20、敏捷 +1、智慧 +7",
+				"training": "在寝室附近建造设施，供船员使用（近程战斗：牧场（牛）；勇敢战士：胖肚神之家）。转职会消耗知识P，不会扣减职业精通数。"
+			},
+			"unlock": {
+				"zh-Hans": "近程战斗 ×3、勇敢战士 ×1、职业精通数 3"
+			},
+			"verified": false,
+			"source": "Android v1.2.7 xls/Japanese.lproj/jobdata.txt 第 18 行（编号 16）；简繁语言包 #00894"
+		},
+		{
+			"id": "job-j17",
+			"names": {
+				"zh-Hans": "僧兵",
+				"zh-Hant": "武僧",
+				"ja": "僧兵",
+				"en": "Warrior Monk"
+			},
+			"description": {
+				"zh-Hans": "越高，造成的伤害威力越强",
+				"zh-Hant": "越高，傷害威力越高",
+				"ja": "が高いほどダメージ威力アップ",
+				"en": "Deals greater damage based on ."
+			},
+			"stats": {
+				"required": 3,
+				"hp": "68 → 197",
+				"mp": "12 → 38",
+				"attack": "22 → 89",
+				"defense": "18 → 55",
+				"agility": "61 → 109",
+				"wisdom": "41 → 117",
+				"mastery": "体力 +78、魔力 +7、攻击 +31、防御 +20、敏捷 +1、智慧 +34",
+				"training": "在寝室附近建造设施，供船员使用（近程战斗：牧场（牛）；秘传：魔物冷冻库）。转职会消耗知识P，不会扣减职业精通数。"
+			},
+			"unlock": {
+				"zh-Hans": "近程战斗 ×3、秘传 ×1、职业精通数 3"
+			},
+			"verified": false,
+			"source": "Android v1.2.7 xls/Japanese.lproj/jobdata.txt 第 19 行（编号 17）；简繁语言包 #00896"
+		},
+		{
+			"id": "job-j18",
+			"names": {
+				"zh-Hans": "枪手",
+				"zh-Hant": "槍手",
+				"ja": "銃士",
+				"en": "Gunner"
+			},
+			"description": {
+				"zh-Hans": "使用枪械装备时，可进行快速射击",
+				"zh-Hant": "裝備槍時可以快速射擊",
+				"ja": "銃装備で素早く撃てる",
+				"en": "Attacks faster when equipped with a gun."
+			},
+			"stats": {
+				"required": 3,
+				"hp": "65 → 186",
+				"mp": "9 → 28",
+				"attack": "19 → 75",
+				"defense": "15 → 47",
+				"agility": "59 → 104",
+				"wisdom": "39 → 110",
+				"mastery": "体力 +74、魔力 +5、攻击 +27、防御 +17、敏捷 +1、智慧 +32",
+				"training": "在寝室附近建造设施，供船员使用（远程战斗：牧场（鸡）；勇敢战士：胖肚神之家）。转职会消耗知识P，不会扣减职业精通数。"
+			},
+			"unlock": {
+				"zh-Hans": "远程战斗 ×3、勇敢战士 ×1、职业精通数 3"
+			},
+			"verified": false,
+			"source": "Android v1.2.7 xls/Japanese.lproj/jobdata.txt 第 20 行（编号 18）；简繁语言包 #00898"
+		},
+		{
+			"id": "job-j19",
+			"names": {
+				"zh-Hans": "魔导士",
+				"zh-Hant": "魔導士",
+				"ja": "魔導士",
+				"en": "Mage"
+			},
+			"description": {
+				"zh-Hans": "越高，造成的伤害威力越强",
+				"zh-Hant": "越高，傷害威力越高",
+				"ja": "が高いほどダメージ威力アップ",
+				"en": "Deals greater damage based on ."
+			},
+			"stats": {
+				"required": 3,
+				"hp": "74 → 213",
+				"mp": "61 → 176",
+				"attack": "19 → 77",
+				"defense": "12 → 43",
+				"agility": "30 → 55",
+				"wisdom": "67 → 189",
+				"mastery": "体力 +84、魔力 +37、攻击 +27、防御 +13、敏捷 +1、智慧 +55",
+				"training": "在寝室附近建造设施，供船员使用（远程战斗：牧场（鸡）；秘传：魔物冷冻库）。转职会消耗知识P，不会扣减职业精通数。"
+			},
+			"unlock": {
+				"zh-Hans": "远程战斗 ×3、秘传 ×1、职业精通数 3"
+			},
+			"verified": false,
+			"source": "Android v1.2.7 xls/Japanese.lproj/jobdata.txt 第 21 行（编号 19）；简繁语言包 #00900"
+		},
+		{
+			"id": "job-j20",
+			"names": {
+				"zh-Hans": "贵族",
+				"zh-Hant": "貴族",
+				"ja": "貴族",
+				"en": "Noble"
+			},
+			"description": {
+				"zh-Hans": "使用盾进行防御时，消耗20魔力进行反击",
+				"zh-Hant": "以盾牌防禦時消耗20SP反擊",
+				"ja": "盾でｶﾞｰﾄﾞ時に20SP使って反撃",
+				"en": "Shield block reflects damage. (20 SP cost)"
+			},
+			"stats": {
+				"required": 7,
+				"hp": "165 → 469",
+				"mp": "22 → 65",
+				"attack": "50 → 195",
+				"defense": "32 → 82",
+				"agility": "90 → 158",
+				"wisdom": "49 → 138",
+				"mastery": "体力 +188、魔力 +13、攻击 +71、防御 +35、敏捷 +1、智慧 +40",
+				"training": "在寝室附近建造设施，供船员使用（海员：飞艇内农场；近程战斗：牧场（牛）；勇敢战士：胖肚神之家）。转职会消耗知识P，不会扣减职业精通数。"
+			},
+			"unlock": {
+				"zh-Hans": "海员 ×7、近程战斗 ×3、勇敢战士 ×2、职业精通数 7"
+			},
+			"verified": false,
+			"source": "Android v1.2.7 xls/Japanese.lproj/jobdata.txt 第 22 行（编号 20）；简繁语言包 #00902"
+		},
+		{
+			"id": "job-j21",
+			"names": {
+				"zh-Hans": "特工",
+				"zh-Hant": "特務",
+				"ja": "ｴｰｼﾞｪﾝﾄ",
+				"en": "Spy"
+			},
+			"description": {
+				"zh-Hans": "战斗中的前3回合以最快速度行动",
+				"zh-Hant": "戰鬥中可以用最快速度行動3次",
+				"ja": "戦闘中3回目まで最速で行動",
+				"en": "Begins battle with 3 full speed actions."
+			},
+			"stats": {
+				"required": 7,
+				"hp": "206 → 588",
+				"mp": "44 → 130",
+				"attack": "60 → 236",
+				"defense": "58 → 136",
+				"agility": "81 → 145",
+				"wisdom": "65 → 185",
+				"mastery": "体力 +235、魔力 +26、攻击 +86、防御 +64、敏捷 +1、智慧 +54",
+				"training": "在寝室附近建造设施，供船员使用（海员：飞艇内农场；远程战斗：牧场（鸡）；秘传：魔物冷冻库）。转职会消耗知识P，不会扣减职业精通数。"
+			},
+			"unlock": {
+				"zh-Hans": "海员 ×7、远程战斗 ×3、秘传 ×2、职业精通数 7"
+			},
+			"verified": false,
+			"source": "Android v1.2.7 xls/Japanese.lproj/jobdata.txt 第 23 行（编号 21）；简繁语言包 #00904"
+		},
+		{
+			"id": "job-j22",
+			"names": {
+				"zh-Hans": "舞者",
+				"zh-Hant": "舞者",
+				"ja": "ダンサー",
+				"en": "Dancer"
+			},
+			"description": {
+				"zh-Hans": "同一队伍的爆气持续时间增加至2倍",
+				"zh-Hant": "同一小隊的光環持續時間2倍",
+				"ja": "同じ隊のｵｰﾗ持続時間2倍",
+				"en": "Doubles team's Aura duration."
+			},
+			"stats": {
+				"required": 7,
+				"hp": "117 → 335",
+				"mp": "17 → 52",
+				"attack": "35 → 138",
+				"defense": "11 → 41",
+				"agility": "117 → 205",
+				"wisdom": "59 → 166",
+				"mastery": "体力 +133、魔力 +10、攻击 +50、防御 +12、敏捷 +1、智慧 +49",
+				"training": "在寝室附近建造设施，供船员使用（探究心：食物储存库；近程战斗：牧场（牛）；勇敢战士：胖肚神之家）。转职会消耗知识P，不会扣减职业精通数。"
+			},
+			"unlock": {
+				"zh-Hans": "探究心 ×7、近程战斗 ×3、勇敢战士 ×2、职业精通数 7"
+			},
+			"verified": false,
+			"source": "Android v1.2.7 xls/Japanese.lproj/jobdata.txt 第 24 行（编号 22）；简繁语言包 #00906"
+		},
+		{
+			"id": "job-j23",
+			"names": {
+				"zh-Hans": "炼金术师",
+				"zh-Hant": "鍊金術師",
+				"ja": "錬金術師",
+				"en": "Alchemist"
+			},
+			"description": {
+				"zh-Hans": "将爆气值分配给同队伍中的前排成员",
+				"zh-Hant": "將光環值分配給同一小隊的前排",
+				"ja": "ｵｰﾗ値を同じ隊の前列に配分",
+				"en": "Shares Aura across the team's front line."
+			},
+			"stats": {
+				"required": 7,
+				"hp": "129 → 368",
+				"mp": "116 → 331",
+				"attack": "30 → 118",
+				"defense": "18 → 54",
+				"agility": "54 → 96",
+				"wisdom": "97 → 271",
+				"mastery": "体力 +147、魔力 +70、攻击 +43、防御 +20、敏捷 +1、智慧 +80",
+				"training": "在寝室附近建造设施，供船员使用（探究心：食物储存库；工作心：牧场（猪）；秘传：魔物冷冻库）。转职会消耗知识P，不会扣减职业精通数。"
+			},
+			"unlock": {
+				"zh-Hans": "探究心 ×7、工作心 ×3、秘传 ×2、职业精通数 7"
+			},
+			"verified": false,
+			"source": "Android v1.2.7 xls/Japanese.lproj/jobdata.txt 第 25 行（编号 23）；简繁语言包 #00908"
+		},
+		{
+			"id": "job-j24",
+			"names": {
+				"zh-Hans": "侍从",
+				"zh-Hant": "侍從",
+				"ja": "従者",
+				"en": "Attendant"
+			},
+			"description": {
+				"zh-Hans": "恢复所造成伤害的5%",
+				"zh-Hant": "回復造成傷害的5%",
+				"ja": "与えたダメージの5%を回復",
+				"en": "Recover 5% of damage dealt."
+			},
+			"stats": {
+				"required": 7,
+				"hp": "170 → 462",
+				"mp": "15 → 43",
+				"attack": "33 → 123",
+				"defense": "52 → 117",
+				"agility": "50 → 84",
+				"wisdom": "37 → 100",
+				"mastery": "体力 +194、魔力 +9、攻击 +47、防御 +57、敏捷 +1、智慧 +31",
+				"training": "在寝室附近建造设施，供船员使用（工作心：牧场（猪）；海员：飞艇内农场；勇敢战士：胖肚神之家）。转职会消耗知识P，不会扣减职业精通数。"
+			},
+			"unlock": {
+				"zh-Hans": "工作心 ×7、海员 ×3、勇敢战士 ×2、职业精通数 7"
+			},
+			"verified": false,
+			"source": "Android v1.2.7 xls/Japanese.lproj/jobdata.txt 第 26 行（编号 24）；简繁语言包 #00910"
+		},
+		{
+			"id": "job-j25",
+			"names": {
+				"zh-Hans": "医生",
+				"zh-Hant": "醫生",
+				"ja": "ドクター",
+				"en": "Doctor"
+			},
+			"description": {
+				"zh-Hans": "卧室的恢复速度+45%（全体：上限90%）",
+				"zh-Hant": "寢室的回復率+45%（整體：上限90%）",
+				"ja": "寝室の回復率+45%(全体:上限90%)",
+				"en": "Cabin recovery rate +45%. (Overall: Max 90%)"
+			},
+			"stats": {
+				"required": 7,
+				"hp": "125 → 342",
+				"mp": "112 → 307",
+				"attack": "29 → 110",
+				"defense": "18 → 53",
+				"agility": "52 → 89",
+				"wisdom": "94 → 252",
+				"mastery": "体力 +143、魔力 +67、攻击 +41、防御 +20、敏捷 +1、智慧 +78",
+				"training": "在寝室附近建造设施，供船员使用（工作心：牧场（猪）；探究心：食物储存库；秘传：魔物冷冻库）。转职会消耗知识P，不会扣减职业精通数。"
+			},
+			"unlock": {
+				"zh-Hans": "工作心 ×7、探究心 ×3、秘传 ×2、职业精通数 7"
+			},
+			"verified": false,
+			"source": "Android v1.2.7 xls/Japanese.lproj/jobdata.txt 第 27 行（编号 25）；简繁语言包 #00912"
+		},
+		{
+			"id": "job-j26",
+			"names": {
+				"zh-Hans": "圣骑士",
+				"zh-Hant": "聖騎士",
+				"ja": "聖騎士",
+				"en": "Paladin"
+			},
+			"description": {
+				"zh-Hans": "爆气状态下，攻击力降低至1/2，而防御力提升至4倍",
+				"zh-Hant": "光環狀態時攻擊1/2，防禦4倍",
+				"ja": "ｵｰﾗ時攻撃1/2 防御4倍",
+				"en": "Halved Attack but 400% Defense when Aura is active."
+			},
+			"stats": {
+				"required": 7,
+				"hp": "164 → 466",
+				"mp": "21 → 61",
+				"attack": "49 → 190",
+				"defense": "30 → 77",
+				"agility": "89 → 155",
+				"wisdom": "48 → 134",
+				"mastery": "体力 +187、魔力 +13、攻击 +70、防御 +33、敏捷 +1、智慧 +40",
+				"training": "在寝室附近建造设施，供船员使用（近程战斗：牧场（牛）；探究心：食物储存库；勇敢战士：胖肚神之家）。转职会消耗知识P，不会扣减职业精通数。"
+			},
+			"unlock": {
+				"zh-Hans": "近程战斗 ×7、探究心 ×3、勇敢战士 ×2、职业精通数 7"
+			},
+			"verified": false,
+			"source": "Android v1.2.7 xls/Japanese.lproj/jobdata.txt 第 28 行（编号 26）；简繁语言包 #00914"
+		},
+		{
+			"id": "job-j27",
+			"names": {
+				"zh-Hans": "蛮族",
+				"zh-Hant": "狂戰士",
+				"ja": "ﾜｲﾙﾄﾞﾘﾝｸﾞ",
+				"en": "Pioneer"
+			},
+			"description": {
+				"zh-Hans": "使用斧类装备时，攻击可贯穿至后排",
+				"zh-Hant": "裝備斧頭時，攻擊可以貫穿至後排",
+				"ja": "斧装備で後列まで貫通",
+				"en": "Attacks reach rear ranks when equipped with an ax."
+			},
+			"stats": {
+				"required": 7,
+				"hp": "169 → 483",
+				"mp": "19 → 59",
+				"attack": "61 → 240",
+				"defense": "39 → 98",
+				"agility": "69 → 124",
+				"wisdom": "19 → 58",
+				"mastery": "体力 +193、魔力 +11、攻击 +87、防御 +43、敏捷 +1、智慧 +16",
+				"training": "在寝室附近建造设施，供船员使用（近程战斗：牧场（牛）；远程战斗：牧场（鸡）；秘传：魔物冷冻库）。转职会消耗知识P，不会扣减职业精通数。"
+			},
+			"unlock": {
+				"zh-Hans": "近程战斗 ×7、远程战斗 ×3、秘传 ×2、职业精通数 7"
+			},
+			"verified": false,
+			"source": "Android v1.2.7 xls/Japanese.lproj/jobdata.txt 第 29 行（编号 27）；简繁语言包 #00916"
+		},
+		{
+			"id": "job-j28",
+			"names": {
+				"zh-Hans": "空贼",
+				"zh-Hant": "空賊",
+				"ja": "空賊",
+				"en": "Sky Pirate"
+			},
+			"description": {
+				"zh-Hans": "小型艇的燃料消耗减半",
+				"zh-Hant": "小艇消耗的燃料減半",
+				"ja": "小型艇の燃料消費が半分になる",
+				"en": "Halves mini-ship fuel usage."
+			},
+			"stats": {
+				"required": 7,
+				"hp": "201 → 570",
+				"mp": "39 → 112",
+				"attack": "55 → 213",
+				"defense": "53 → 123",
+				"agility": "77 → 134",
+				"wisdom": "60 → 167",
+				"mastery": "体力 +229、魔力 +23、攻击 +78、防御 +58、敏捷 +1、智慧 +50",
+				"training": "在寝室附近建造设施，供船员使用（远程战斗：牧场（鸡）；海员：飞艇内农场；勇敢战士：胖肚神之家）。转职会消耗知识P，不会扣减职业精通数。"
+			},
+			"unlock": {
+				"zh-Hans": "远程战斗 ×7、海员 ×3、勇敢战士 ×2、职业精通数 7"
+			},
+			"verified": false,
+			"source": "Android v1.2.7 xls/Japanese.lproj/jobdata.txt 第 30 行（编号 28）；简繁语言包 #00918"
+		},
+		{
+			"id": "job-j29",
+			"names": {
+				"zh-Hans": "阴阳师",
+				"zh-Hant": "陰陽師",
+				"ja": "陰陽師",
+				"en": "Diviner"
+			},
+			"description": {
+				"zh-Hans": "攻击时吸收5魔力",
+				"zh-Hant": "攻擊時吸收5SP",
+				"ja": "攻撃時にSPを5吸収",
+				"en": "Absorbs 5 SP when attacking."
+			},
+			"stats": {
+				"required": 7,
+				"hp": "163 → 462",
+				"mp": "19 → 54",
+				"attack": "47 → 181",
+				"defense": "29 → 74",
+				"agility": "88 → 152",
+				"wisdom": "46 → 127",
+				"mastery": "体力 +186、魔力 +11、攻击 +67、防御 +32、敏捷 +1、智慧 +38",
+				"training": "在寝室附近建造设施，供船员使用（远程战斗：牧场（鸡）；工作心：牧场（猪）；秘传：魔物冷冻库）。转职会消耗知识P，不会扣减职业精通数。"
+			},
+			"unlock": {
+				"zh-Hans": "远程战斗 ×7、工作心 ×3、秘传 ×2、职业精通数 7"
+			},
+			"verified": false,
+			"source": "Android v1.2.7 xls/Japanese.lproj/jobdata.txt 第 31 行（编号 29）；简繁语言包 #00920"
+		},
+		{
+			"id": "job-j30",
+			"names": {
+				"zh-Hans": "泉边居民",
+				"zh-Hant": "水邊居民",
+				"ja": "泉の隣人",
+				"en": "Hot Spring Local"
+			},
+			"description": {
+				"zh-Hans": "不穿戴护具时，始终处于爆气状态",
+				"zh-Hant": "不裝備防具時常駐光環狀態",
+				"ja": "防具なしにすると常にｵｰﾗ",
+				"en": "Permanent Aura when no armor is equipped."
+			},
+			"stats": {
+				"required": 7,
+				"hp": "200 → 566",
+				"mp": "38 → 108",
+				"attack": "53 → 204",
+				"defense": "51 → 118",
+				"agility": "97 → 168",
+				"wisdom": "59 → 163",
+				"mastery": "体力 +228、魔力 +23、攻击 +76、防御 +56、敏捷 +1、智慧 +49",
+				"training": "在寝室附近建造设施，供船员使用（海员：飞艇内农场；勇敢战士：胖肚神之家；秘传：魔物冷冻库）。转职会消耗知识P，不会扣减职业精通数。"
+			},
+			"unlock": {
+				"zh-Hans": "海员 ×7、勇敢战士 ×3、秘传 ×2、职业精通数 7"
+			},
+			"verified": false,
+			"source": "Android v1.2.7 xls/Japanese.lproj/jobdata.txt 第 32 行（编号 30）；简繁语言包 #00922"
+		},
+		{
+			"id": "job-j31",
+			"names": {
+				"zh-Hans": "拟态骷髅",
+				"zh-Hant": "偽骸骨怪",
+				"ja": "ﾎﾈｯｺﾓﾄﾞｷ",
+				"en": "Un-Undead"
+			},
+			"description": {
+				"zh-Hans": "使用剑类装备时，可进行两次攻击",
+				"zh-Hant": "裝備劍時固定二連擊",
+				"ja": "剣装備で二回攻撃",
+				"en": "Attacks twice when equipped with a sword."
+			},
+			"stats": {
+				"required": 7,
+				"hp": "175 → 496",
+				"mp": "13 → 37",
+				"attack": "32 → 124",
+				"defense": "53 → 122",
+				"agility": "50 → 87",
+				"wisdom": "37 → 103",
+				"mastery": "体力 +200、魔力 +8、攻击 +46、防御 +58、敏捷 +1、智慧 +31",
+				"training": "在寝室附近建造设施，供船员使用（探究心：食物储存库；近程战斗：牧场（牛）；秘传：魔物冷冻库）。转职会消耗知识P，不会扣减职业精通数。"
+			},
+			"unlock": {
+				"zh-Hans": "探究心 ×7、近程战斗 ×3、秘传 ×2、职业精通数 7"
+			},
+			"verified": false,
+			"source": "Android v1.2.7 xls/Japanese.lproj/jobdata.txt 第 33 行（编号 31）；简繁语言包 #00924"
+		},
+		{
+			"id": "job-j32",
+			"names": {
+				"zh-Hans": "武士",
+				"zh-Hant": "武士",
+				"ja": "サムライ",
+				"en": "Samurai"
+			},
+			"description": {
+				"zh-Hans": "使用剑类装备时，攻击可贯穿至后排",
+				"zh-Hant": "裝備劍時，攻擊可以貫穿至後排",
+				"ja": "剣装備で後列まで貫通",
+				"en": "Attacks reach rear ranks when equipped with a sword."
+			},
+			"stats": {
+				"required": 13,
+				"hp": "232 → 659",
+				"mp": "22 → 65",
+				"attack": "81 → 314",
+				"defense": "50 → 118",
+				"agility": "94 → 165",
+				"wisdom": "22 → 64",
+				"mastery": "体力 +264、魔力 +13、攻击 +115、防御 +55、敏捷 +1、智慧 +18",
+				"training": "在寝室附近建造设施，供船员使用（近程战斗：牧场（牛）；工作心：牧场（猪）；勇敢战士：胖肚神之家）。转职会消耗知识P，不会扣减职业精通数。"
+			},
+			"unlock": {
+				"zh-Hans": "近程战斗 ×11、工作心 ×5、勇敢战士 ×4、职业精通数 13"
+			},
+			"verified": false,
+			"source": "Android v1.2.7 xls/Japanese.lproj/jobdata.txt 第 34 行（编号 32）；简繁语言包 #00926"
+		},
+		{
+			"id": "job-j33",
+			"names": {
+				"zh-Hans": "机械师",
+				"zh-Hant": "機關士",
+				"ja": "機関士",
+				"en": "Mecha Warrior"
+			},
+			"description": {
+				"zh-Hans": "使用小型艇装备时，攻击可贯穿至后排",
+				"zh-Hant": "搭乘小艇時，攻擊可以貫穿至後排",
+				"ja": "小型艇の装備で後列まで貫通",
+				"en": "Attacks reach rear ranks when using mini-ship weapons."
+			},
+			"stats": {
+				"required": 13,
+				"hp": "230 → 652",
+				"mp": "29 → 84",
+				"attack": "68 → 263",
+				"defense": "43 → 103",
+				"agility": "128 → 222",
+				"wisdom": "59 → 164",
+				"mastery": "体力 +262、魔力 +17、攻击 +97、防御 +47、敏捷 +1、智慧 +49",
+				"training": "在寝室附近建造设施，供船员使用（海员：飞艇内农场；探究心：食物储存库；勇敢战士：胖肚神之家）。转职会消耗知识P，不会扣减职业精通数。"
+			},
+			"unlock": {
+				"zh-Hans": "海员 ×11、探究心 ×5、勇敢战士 ×4、职业精通数 13"
+			},
+			"verified": false,
+			"source": "Android v1.2.7 xls/Japanese.lproj/jobdata.txt 第 35 行（编号 33）；简繁语言包 #00928"
+		},
+		{
+			"id": "job-j34",
+			"names": {
+				"zh-Hans": "魔枪使",
+				"zh-Hant": "魔槍使",
+				"ja": "魔銃使い",
+				"en": "Magic Gunner"
+			},
+			"description": {
+				"zh-Hans": "使用枪械攻击时，消耗10%魔力使威力翻倍",
+				"zh-Hant": "以槍攻擊時消耗10%SP使威力加倍",
+				"ja": "銃で攻撃に10%SP使って威力倍増",
+				"en": "Double Force when attacking with a gun. (10% SP cost)"
+			},
+			"stats": {
+				"required": 13,
+				"hp": "287 → 816",
+				"mp": "59 → 171",
+				"attack": "80 → 311",
+				"defense": "78 → 175",
+				"agility": "112 → 197",
+				"wisdom": "79 → 222",
+				"mastery": "体力 +327、魔力 +35、攻击 +114、防御 +86、敏捷 +1、智慧 +65",
+				"training": "在寝室附近建造设施，供船员使用（远程战斗：牧场（鸡）；海员：飞艇内农场；秘传：魔物冷冻库）。转职会消耗知识P，不会扣减职业精通数。"
+			},
+			"unlock": {
+				"zh-Hans": "远程战斗 ×11、海员 ×5、秘传 ×4、职业精通数 13"
+			},
+			"verified": false,
+			"source": "Android v1.2.7 xls/Japanese.lproj/jobdata.txt 第 36 行（编号 34）；简繁语言包 #00930"
+		},
+		{
+			"id": "job-j35",
+			"names": {
+				"zh-Hans": "侦探",
+				"zh-Hant": "偵探",
+				"ja": "探偵",
+				"en": "Detective"
+			},
+			"description": {
+				"zh-Hans": "同一队伍的命中率提升",
+				"zh-Hant": "提升同一小隊的命中率",
+				"ja": "同じ隊の命中率が上昇",
+				"en": "Boosts team's Accuracy."
+			},
+			"stats": {
+				"required": 13,
+				"hp": "180 → 513",
+				"mp": "167 → 477",
+				"attack": "41 → 162",
+				"defense": "24 → 67",
+				"agility": "77 → 137",
+				"wisdom": "126 → 352",
+				"mastery": "体力 +205、魔力 +100、攻击 +58、防御 +26、敏捷 +1、智慧 +104",
+				"training": "在寝室附近建造设施，供船员使用（探究心：食物储存库；远程战斗：牧场（鸡）；秘传：魔物冷冻库）。转职会消耗知识P，不会扣减职业精通数。"
+			},
+			"unlock": {
+				"zh-Hans": "探究心 ×11、远程战斗 ×5、秘传 ×4、职业精通数 13"
+			},
+			"verified": false,
+			"source": "Android v1.2.7 xls/Japanese.lproj/jobdata.txt 第 37 行（编号 35）；简繁语言包 #00932"
+		},
+		{
+			"id": "job-j36",
+			"names": {
+				"zh-Hans": "皇族",
+				"zh-Hant": "王族",
+				"ja": "ロイヤル",
+				"en": "Royal"
+			},
+			"description": {
+				"zh-Hans": "对浮空敌人造成的伤害+25%",
+				"zh-Hant": "對飄浮敵人的傷害+25%",
+				"ja": "浮いてる敵へのダメージ+25%",
+				"en": "Damage +25% to flying enemies."
+			},
+			"stats": {
+				"required": 14,
+				"hp": "236 → 640",
+				"mp": "29 → 79",
+				"attack": "69 → 255",
+				"defense": "43 → 98",
+				"agility": "131 → 217",
+				"wisdom": "58 → 154",
+				"mastery": "体力 +269、魔力 +17、攻击 +98、防御 +47、敏捷 +1、智慧 +48",
+				"training": "在寝室附近建造设施，供船员使用（工作心：牧场（猪）；勇敢战士：胖肚神之家）。转职会消耗知识P，不会扣减职业精通数。"
+			},
+			"unlock": {
+				"zh-Hans": "工作心 ×15、勇敢战士 ×5、职业精通数 14"
+			},
+			"verified": false,
+			"source": "Android v1.2.7 xls/Japanese.lproj/jobdata.txt 第 38 行（编号 36）；简繁语言包 #00934"
+		},
+		{
+			"id": "job-j37",
+			"names": {
+				"zh-Hans": "冠军",
+				"zh-Hant": "冠軍",
+				"ja": "チャンプ",
+				"en": "Champion"
+			},
+			"description": {
+				"zh-Hans": "使用打击类装备时，攻击可贯穿至后排",
+				"zh-Hant": "裝備鈍器時，攻擊可以貫穿至後排",
+				"ja": "打装備で後列まで貫通",
+				"en": "Can hit rear ranks with an equipped Striking Weapon."
+			},
+			"stats": {
+				"required": 14,
+				"hp": "249 → 708",
+				"mp": "23 → 68",
+				"attack": "86 → 334",
+				"defense": "53 → 124",
+				"agility": "101 → 177",
+				"wisdom": "23 → 67",
+				"mastery": "体力 +284、魔力 +14、攻击 +123、防御 +58、敏捷 +1、智慧 +19",
+				"training": "在寝室附近建造设施，供船员使用（海员：飞艇内农场；勇敢战士：胖肚神之家）。转职会消耗知识P，不会扣减职业精通数。"
+			},
+			"unlock": {
+				"zh-Hans": "海员 ×15、勇敢战士 ×5、职业精通数 14"
+			},
+			"verified": false,
+			"source": "Android v1.2.7 xls/Japanese.lproj/jobdata.txt 第 39 行（编号 37）；简繁语言包 #00936"
+		},
+		{
+			"id": "job-j38",
+			"names": {
+				"zh-Hans": "龙骑士",
+				"zh-Hant": "龍騎士",
+				"ja": "ドラ騎士",
+				"en": "Wyvern Knight"
+			},
+			"description": {
+				"zh-Hans": "使用长枪攻击时，可削减对方爆气值",
+				"zh-Hant": "以矛攻擊時削減目標的光環",
+				"ja": "槍攻撃で相手のｵｰﾗを削る",
+				"en": "Removes enemy's Aura when attacking with a spear."
+			},
+			"stats": {
+				"required": 14,
+				"hp": "271 → 772",
+				"mp": "26 → 79",
+				"attack": "54 → 213",
+				"defense": "87 → 194",
+				"agility": "84 → 150",
+				"wisdom": "53 → 151",
+				"mastery": "体力 +309、魔力 +16、攻击 +77、防御 +96、敏捷 +1、智慧 +44",
+				"training": "在寝室附近建造设施，供船员使用（远程战斗：牧场（鸡）；秘传：魔物冷冻库）。转职会消耗知识P，不会扣减职业精通数。"
+			},
+			"unlock": {
+				"zh-Hans": "远程战斗 ×15、秘传 ×5、职业精通数 14"
+			},
+			"verified": false,
+			"source": "Android v1.2.7 xls/Japanese.lproj/jobdata.txt 第 40 行（编号 38）；简繁语言包 #00938"
+		},
+		{
+			"id": "job-j39",
+			"names": {
+				"zh-Hans": "忍者",
+				"zh-Hant": "忍者",
+				"ja": "にんじゃ",
+				"en": "Ninja"
+			},
+			"description": {
+				"zh-Hans": "使用剑类装备时，可快速攻击",
+				"zh-Hant": "裝備劍時可以快速攻擊",
+				"ja": "剣装備で素早く攻撃",
+				"en": "Attacks faster when equipped with a sword."
+			},
+			"stats": {
+				"required": 14,
+				"hp": "174 → 497",
+				"mp": "26 → 79",
+				"attack": "52 → 205",
+				"defense": "43 → 106",
+				"agility": "181 → 317",
+				"wisdom": "82 → 231",
+				"mastery": "体力 +198、魔力 +16、攻击 +74、防御 +47、敏捷 +5、智慧 +68",
+				"training": "在寝室附近建造设施，供船员使用（探究心：食物储存库；秘传：魔物冷冻库）。转职会消耗知识P，不会扣减职业精通数。"
+			},
+			"unlock": {
+				"zh-Hans": "探究心 ×15、秘传 ×5、职业精通数 14"
+			},
+			"verified": false,
+			"source": "Android v1.2.7 xls/Japanese.lproj/jobdata.txt 第 41 行（编号 39）；简繁语言包 #00940"
+		},
+		{
+			"id": "job-j40",
+			"names": {
+				"zh-Hans": "大英雄",
+				"zh-Hant": "大英雄",
+				"ja": "大英雄",
+				"en": "Great Hero"
+			},
+			"description": {
+				"zh-Hans": "使用剑类装备时，可进行水平攻击",
+				"zh-Hant": "裝備劍時固定水平攻擊",
+				"ja": "剣装備で水平ｱﾀｯｸ",
+				"en": "Attacks all front line foes when equipped with a sword."
+			},
+			"stats": {
+				"required": 14,
+				"hp": "247 → 700",
+				"mp": "31 → 89",
+				"attack": "73 → 282",
+				"defense": "46 → 109",
+				"agility": "137 → 238",
+				"wisdom": "61 → 170",
+				"mastery": "体力 +282、魔力 +19、攻击 +104、防御 +51、敏捷 +1、智慧 +50",
+				"training": "在寝室附近建造设施，供船员使用（近程战斗：牧场（牛）；秘传：魔物冷冻库）。转职会消耗知识P，不会扣减职业精通数。"
+			},
+			"unlock": {
+				"zh-Hans": "近程战斗 ×15、秘传 ×5、职业精通数 14"
+			},
+			"verified": false,
+			"source": "Android v1.2.7 xls/Japanese.lproj/jobdata.txt 第 42 行（编号 40）；简繁语言包 #00942"
+		},
+		{
+			"id": "job-j41",
+			"names": {
+				"zh-Hans": "名流",
+				"zh-Hant": "名流",
+				"ja": "ｾﾚﾌﾞﾘﾃｨ",
+				"en": "Celebrity"
+			},
+			"description": {
+				"zh-Hans": "使用飞艇内设施时，可获得",
+				"zh-Hant": "使用飛船設施時獲得",
+				"ja": "船の施設を使うと入手",
+				"en": "Earns when using ship facilities."
+			},
+			"stats": {
+				"required": 14,
+				"hp": "267 → 814",
+				"mp": "26 → 83",
+				"attack": "93 → 387",
+				"defense": "58 → 143",
+				"agility": "109 → 206",
+				"wisdom": "26 → 81",
+				"mastery": "体力 +304、魔力 +16、攻击 +133、防御 +64、敏捷 +1、智慧 +21",
+				"training": "在寝室附近建造设施，供船员使用（勇敢战士：胖肚神之家；秘传：魔物冷冻库）。转职会消耗知识P，不会扣减职业精通数。"
+			},
+			"unlock": {
+				"zh-Hans": "勇敢战士 ×15、秘传 ×5、职业精通数 14"
+			},
+			"verified": false,
+			"source": "Android v1.2.7 xls/Japanese.lproj/jobdata.txt 第 43 行（编号 41）；简繁语言包 #00944"
+		},
+		{
+			"id": "job-j42",
+			"names": {
+				"zh-Hans": "会长",
+				"zh-Hant": "會長",
+				"ja": "会長",
+				"en": "Chairman"
+			},
+			"description": {
+				"zh-Hans": "从任务中生还时，获得的变为400%（仅限1人）",
+				"zh-Hant": "完成委託時獲得400%（限1人）",
+				"ja": "ｸｴｽﾄ生存で取得を400%(1人限定)",
+				"en": "Quest +400%. (Max 1 character with this trait)"
+			},
+			"stats": {
+				"required": 14,
+				"hp": "228 → 773",
+				"mp": "215 → 729",
+				"attack": "53 → 248",
+				"defense": "32 → 97",
+				"agility": "100 → 211",
+				"wisdom": "160 → 531",
+				"mastery": "体力 +260、魔力 +129、攻击 +76、防御 +35、敏捷 +1、智慧 +132",
+				"training": "在寝室附近建造设施，供船员使用（秘传：魔物冷冻库；勇敢战士：胖肚神之家）。转职会消耗知识P，不会扣减职业精通数。"
+			},
+			"unlock": {
+				"zh-Hans": "秘传 ×15、勇敢战士 ×5、职业精通数 14"
+			},
+			"verified": false,
+			"source": "Android v1.2.7 xls/Japanese.lproj/jobdata.txt 第 44 行（编号 42）；简繁语言包 #00946"
+		},
+		{
+			"id": "job-j43",
+			"names": {
+				"zh-Hans": "装扮人偶",
+				"zh-Hant": "布偶裝",
+				"ja": "キグルミ",
+				"en": "Mascot"
+			},
+			"description": {
+				"zh-Hans": "使用打击类装备时，可快速攻击",
+				"zh-Hant": "裝備鈍器時可以快速攻擊",
+				"ja": "打装備で素早く攻撃",
+				"en": "Attacks faster when equipped with a striking weapon."
+			},
+			"stats": {
+				"required": 21,
+				"hp": "330 → 936",
+				"mp": "27 → 78",
+				"attack": "61 → 237",
+				"defense": "103 → 223",
+				"agility": "99 → 173",
+				"wisdom": "56 → 157",
+				"mastery": "体力 +376、魔力 +16、攻击 +87、防御 +113、敏捷 +2、智慧 +46",
+				"training": "在寝室附近建造设施，供船员使用（海员：飞艇内农场；工作心：牧场（猪）；近程战斗：牧场（牛））。转职会消耗知识P，不会扣减职业精通数。"
+			},
+			"unlock": {
+				"zh-Hans": "海员 ×15、工作心 ×7、近程战斗 ×3、职业精通数 21"
+			},
+			"verified": false,
+			"source": "Android v1.2.7 xls/Japanese.lproj/jobdata.txt 第 45 行（编号 43）；简繁语言包 #00948"
+		},
+		{
+			"id": "job-j44",
+			"names": {
+				"zh-Hans": "猩猩",
+				"zh-Hant": "猩猩",
+				"ja": "チンパン",
+				"en": "Chimpan"
+			},
+			"description": {
+				"zh-Hans": "消耗100魔力可使敌方特殊行动无效",
+				"zh-Hant": "消耗100SP使敵人的特殊行動無效",
+				"ja": "100SP使って敵の特殊行動を無効化",
+				"en": "Nullifies enemies' special actions. (100 SP cost)"
+			},
+			"stats": {
+				"required": 21,
+				"hp": "232 → 657",
+				"mp": "219 → 621",
+				"attack": "48 → 186",
+				"defense": "27 → 70",
+				"agility": "98 → 170",
+				"wisdom": "153 → 423",
+				"mastery": "体力 +264、魔力 +131、攻击 +68、防御 +30、敏捷 +3、智慧 +126",
+				"training": "在寝室附近建造设施，供船员使用（探究心：食物储存库；工作心：牧场（猪）；远程战斗：牧场（鸡））。转职会消耗知识P，不会扣减职业精通数。"
+			},
+			"unlock": {
+				"zh-Hans": "探究心 ×15、工作心 ×7、远程战斗 ×3、职业精通数 21"
+			},
+			"verified": false,
+			"source": "Android v1.2.7 xls/Japanese.lproj/jobdata.txt 第 46 行（编号 44）；简繁语言包 #00950"
+		},
+		{
+			"id": "job-j45",
+			"names": {
+				"zh-Hans": "歪罗星人",
+				"zh-Hant": "歪羅星人",
+				"ja": "ワイロ星人",
+				"en": "Waironian"
+			},
+			"description": {
+				"zh-Hans": "使用小型艇装备时，可进行水平攻击",
+				"zh-Hant": "搭乘小艇時固定水平攻擊",
+				"ja": "小型艇の装備で水平ｱﾀｯｸ",
+				"en": "Mini-ship weapon attacks hit all front-line foes."
+			},
+			"stats": {
+				"required": 21,
+				"hp": "306 → 868",
+				"mp": "138 → 393",
+				"attack": "91 → 352",
+				"defense": "58 → 134",
+				"agility": "173 → 301",
+				"wisdom": "72 → 201",
+				"mastery": "体力 +349、魔力 +83、攻击 +130、防御 +64、敏捷 +5、智慧 +59",
+				"training": "在寝室附近建造设施，供船员使用（远程战斗：牧场（鸡）；海员：飞艇内农场；探究心：食物储存库）。转职会消耗知识P，不会扣减职业精通数。"
+			},
+			"unlock": {
+				"zh-Hans": "远程战斗 ×15、海员 ×7、探究心 ×3、职业精通数 21"
+			},
+			"verified": false,
+			"source": "Android v1.2.7 xls/Japanese.lproj/jobdata.txt 第 47 行（编号 45）；简繁语言包 #00952"
+		},
+		{
+			"id": "job-j46",
+			"names": {
+				"zh-Hans": "开罗软件",
+				"zh-Hant": "Kairosoft",
+				"ja": "ｶｲﾛｿﾌﾃｨ",
+				"en": "Kairosoftie"
+			},
+			"description": {
+				"zh-Hans": "爆气状态下，提升至1.5倍，降低至1/4",
+				"zh-Hant": "光環狀態時1.5倍，1/4",
+				"ja": "ｵｰﾗ時1.5倍 1/4",
+				"en": "150% but only 25% when Aura is active."
+			},
+			"stats": {
+				"required": 30,
+				"hp": "455 → 1,292",
+				"mp": "94 → 271",
+				"attack": "126 → 490",
+				"defense": "124 → 268",
+				"agility": "181 → 317",
+				"wisdom": "14 → 44",
+				"mastery": "体力 +519、魔力 +56、攻击 +180、防御 +136、敏捷 +5、智慧 +12",
+				"training": "在寝室附近建造设施，供船员使用（近程战斗：牧场（牛）；探究心：食物储存库；海员：飞艇内农场）。转职会消耗知识P，不会扣减职业精通数。"
+			},
+			"unlock": {
+				"zh-Hans": "近程战斗 ×18、探究心 ×9、海员 ×4、职业精通数 30"
+			},
+			"verified": false,
+			"source": "Android v1.2.7 xls/Japanese.lproj/jobdata.txt 第 48 行（编号 46）；简繁语言包 #00954"
+		}
+	]
+}
