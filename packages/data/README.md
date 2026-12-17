@@ -41,6 +41,10 @@ packages/data/games/<game-id>/
 
 原始素材、裁切图和 `batch.json` 放在独立的私有目录，与导入生成的 `combo-icons/` 一样不提交到 Git。每款作品使用独立的 `batch.json`，`file` 相对于清单。按游戏、分类、词条 ID 和中文名核对，不能根据行号、译名相似或续作关系猜图。保留实际像素，不预先放大。
 
+Switch 版的批次由 `packages/data/scripts/catalog-images/` 生成。`catalog_images.py` 负责读数据表、解包图集、按动画帧合成和裁边，`catalog_images_games/<game>.py` 记录每款作品用哪一列找图、取哪一帧、怎样拼合图层。运行 `KAIRO_ROMFS=<解包目录> python3 packages/data/scripts/catalog-images/catalog_images.py <game> --sheets <联系表目录>`，脚本在 `<解包目录>/_wiki/images/<game>/` 写出整作批次，并按分类生成带词条名称的联系表。解包目录按 `<解包目录>/<作品文件夹>/assets/` 存放，只保存在本机。
+
+写规则时按数据表里的图片列和动画定义取图，不按词条顺序推算编号。人物取原作的自然站姿，头和身体用同一个朝向，不为了正脸另换头部。多格建筑拼齐全部地块。拼不出完整画面的词条留空。《口袋学院物语3》的现有配图来自早先的切图清单，没有对应规则。
+
 ```json
 {
 	"game": "hot-springs-story-2",
