@@ -161,7 +161,7 @@ describe('validateGamesDir', () => {
 		}
 	})
 
-	it('catches broken references and duplicate relationships even with different IDs', async () => {
+	it('catches broken references, duplicate relationships and records without a source version', async () => {
 		const tmpRoot = await mkdtemp(path.join(os.tmpdir(), 'kairopedia-data-test-'))
 		try {
 			const gameDir = path.join(tmpRoot, 'demo-game')
@@ -183,8 +183,10 @@ describe('validateGamesDir', () => {
 				JSON.stringify({
 					game: 'demo-game',
 					items: [
-						{ id: 'rpg', names: { 'zh-Hans': 'RPG' }, tags: [], verified: false },
-						{ id: 'racing', names: { 'zh-Hans': '竞速' }, tags: [], verified: false },
+						{ id: 'rpg', names: { 'zh-Hans': 'RPG' }, source: 'Switch 版游戏数据：xls/English.lproj/genre.txt 第 1 行', tags: [], verified: false },
+						{ id: 'racing', names: { 'zh-Hans': '竞速' }, source: 'Android 2.5.9 genre.txt ID 1', sourceVersion: '2.5.9', tags: [], verified: false },
+						{ id: 'puzzle', names: { 'zh-Hans': '益智' }, source: 'Android 1.6.4 genre.txt ID 2', sourceVersion: 'Android 1.6.4', tags: [], verified: false },
+						{ id: 'sim', names: { 'zh-Hans': '模拟' }, source: 'https://wikiwiki.jp/kairoparknew/demo/1', tags: [], verified: false },
 					],
 					type: 'genre',
 				}),
@@ -219,6 +221,11 @@ describe('validateGamesDir', () => {
 			expect(messages).toHaveLength(2)
 			expect(messages).toContain('Combo "duplicate" duplicates "original"')
 			expect(messages).toContain('Combo "broken-combo" references unknown genre id "does-not-exist"')
+			// Records read from a game file need a platform and version; WikiWiki-only records do not.
+			expect(result.issues.filter(issue => issue.file === 'demo-game/genres.json').map(issue => issue.message)).toEqual([
+				'"rpg" cites game data but has no sourceVersion',
+				'"racing" sourceVersion "2.5.9" should name the platform and version, such as "Switch v7" or "Android 1.6.4"',
+			])
 		}
 		finally {
 			await rm(tmpRoot, { force: true, recursive: true })

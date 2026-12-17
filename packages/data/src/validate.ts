@@ -55,6 +55,19 @@ export interface ValidationResult {
 	issues: ValidationIssue[]
 }
 
+// A record read from a game file names the platform and version it came from, such as the merged Switch update.
+const GAME_FILE_SOURCE = /Switch 版|Android|APK|xls\/|\.txt|\.csv|global-metadata|\b[AL]\d{2}(?!\d)/
+const SOURCE_VERSION = /^(?:Switch v\d+|Android \d+(?:\.\d+)*)$/
+
+function sourceVersionIssue(id: string, { source, sourceVersion }: { source?: string, sourceVersion?: string }): string | undefined {
+	if (sourceVersion !== undefined) {
+		return SOURCE_VERSION.test(sourceVersion)
+			? undefined
+			: `"${id}" sourceVersion "${sourceVersion}" should name the platform and version, such as "Switch v7" or "Android 1.6.4"`
+	}
+	return source !== undefined && GAME_FILE_SOURCE.test(source) ? `"${id}" cites game data but has no sourceVersion` : undefined
+}
+
 async function readJsonFile(filePath: string): Promise<{ data?: unknown, error?: string }> {
 	try {
 		const raw = await readFile(filePath, 'utf8')
@@ -224,6 +237,10 @@ export async function validateGamesDir(gamesDir = GAMES_DIR): Promise<Validation
 					})
 				}
 				ids.add(item.id)
+				const versionIssue = sourceVersionIssue(item.id, item)
+				if (versionIssue) {
+					issues.push({ file: rel(fileName), message: versionIssue })
+				}
 			}
 
 			catalogs[catalog.type] = catalog
@@ -289,6 +306,10 @@ export async function validateGamesDir(gamesDir = GAMES_DIR): Promise<Validation
 							})
 						}
 						seenComboIds.add(combo.id)
+						const versionIssue = sourceVersionIssue(combo.id, combo)
+						if (versionIssue) {
+							issues.push({ file: rel('combos.json'), message: versionIssue })
+						}
 
 						// Keep order and multiplicity: recipes can be directional and require repeated inputs.
 						const key = JSON.stringify([combo.items, combo.rating, combo.name, combo.bonus, combo.note, combo.sourceVersion])

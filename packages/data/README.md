@@ -23,7 +23,7 @@ packages/data/games/<game-id>/
 
 每作在 `game.json` 的 `catalogTypes` 中声明图鉴分类和顺序。图鉴顶层的 `label` 指定本作的表名，省略时沿用通用分类名。继承费用、结算计分等没有对应分类的规则表使用 `mechanic`。外部资料在每条 `source` 中填写对应的完整 HTTP(S) 链接，页面会合并同一表内的重复链接。未经实机核对的资料标为 `verified: false`。
 
-从特定版本的数据表整理的条目用 `sourceVersion` 记录地区和版本号，例如 `日版 1.1.9`。版本、文件名和行号只供维护者核对，不写入公开备注或列名。页面只从出处中提取 WikiWiki 作品链接。版本数据或攻略对照不能代替实机验证，只有在游戏内复现后才能标为 `verified: true`。
+从游戏文件整理的条目用 `sourceVersion` 写明读的是哪个版本，只写平台和版本号。Switch 版写基础包合并的更新版本，例如 `Switch v7`；Android 版写安装包的版本，例如 `Android 1.6.4`。文件、表名和行号写进 `source`。出处引了游戏文件却没有 `sourceVersion`，或格式不符时，`pnpm validate` 会报错。版本、文件名和行号只供维护者核对，不写入公开备注或列名。页面只从出处中提取 WikiWiki 作品链接。版本数据或攻略对照不能代替实机验证，只有在游戏内复现后才能标为 `verified: true`。
 
 各图鉴可用 `columns` 按显示顺序为 `stats` 字段指定 `label` 和可选的 `suffix`，例如 `school.json` 的 `cost` 表示升级费用，`research.json` 的 `cost` 表示研究费用。未指定的字段沿用通用列定义。玩法问答另存于 `content/guides/basics/<game-id>.json`。游戏版本、数据表和 ID 写进分类或单条问答的 `source`，不要写进标题、问题或答案。
 
