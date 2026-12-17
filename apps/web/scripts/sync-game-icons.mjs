@@ -57,14 +57,17 @@ for (const entry of readdirSync(gamesDir, { withFileTypes: true })) {
 		}
 	}
 	if (existsSync(manifest)) {
-		const { apkSha256, game, images, nspSha256, source: batch } = JSON.parse(readFileSync(manifest, 'utf8'))
+		const { apkSha256, game, images, nspSha256, source: batch, update, updateSha256 } = JSON.parse(readFileSync(manifest, 'utf8'))
 		if (game !== entry.name) {
 			throw new Error(`Game mismatch: ${manifest}`)
 		}
-		const filename = typeof batch === 'string' && !/[/\\:\0]/.test(batch)
-		const apk = filename && /^.+\.apk$/i.test(batch) && validDigest(apkSha256)
-		const nsp = filename && /^.+\.nsp$/i.test(batch) && validDigest(nspSha256)
-		if (!apk && !nsp) {
+		const filename = name => typeof name === 'string' && !/[/\\:\0]/.test(name)
+		const apk = filename(batch) && /^.+\.apk$/i.test(batch) && validDigest(apkSha256)
+		const nsp = filename(batch) && /^.+\.nsp$/i.test(batch) && validDigest(nspSha256)
+		// A Switch batch also names the update merged into its base package.
+		const merged = (update === undefined && updateSha256 === undefined)
+			|| (nsp && filename(update) && /^.+\.nsp$/i.test(update) && validDigest(updateSha256))
+		if ((!apk && !nsp) || !merged) {
 			throw new Error(`Unsupported catalog batch: ${manifest}`)
 		}
 		const sprites = new Map()
