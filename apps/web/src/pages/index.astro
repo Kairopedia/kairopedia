@@ -20,6 +20,8 @@ import {
 	getGuideHref,
 	getInitialRelease,
 	getSearchAliases,
+	isBasicInfoOnlyGame,
+	isNonZhHansGame,
 	isRetroGame,
 } from '@/lib/data'
 import { CATALOG_TYPE_LABELS, pickText, PLATFORM_LABELS } from '@/lib/i18n'
@@ -28,7 +30,8 @@ import { formatDate } from '@/lib/site'
 
 const games = await getAllGames()
 const news = await getNews()
-const modernGames = games.filter(bundle => !isRetroGame(bundle.game))
+const mainGames = games.filter(bundle => !isBasicInfoOnlyGame(bundle.game))
+const nonZhHansGames = games.filter(bundle => isNonZhHansGame(bundle.game))
 const retroGames = games.filter(bundle => isRetroGame(bundle.game))
 
 const devlogs = (await getCollection('devlog', entry => !entry.data.draft))
@@ -37,10 +40,11 @@ const guides = (await getCollection('guides', entry => !entry.data.draft))
 	.toSorted((a, b) => b.data.date.getTime() - a.data.date.getTime())
 
 const gameById = new Map(games.map(bundle => [bundle.game.id, bundle]))
+const mainGameIds = new Set(mainGames.map(bundle => bundle.game.id))
 
 let totalQuestions = 0
 for (const entry of await getCollection('basics')) {
-	if (gameById.has(entry.id)) {
+	if (mainGameIds.has(entry.id)) {
 		for (const topic of entry.data.topics) {
 			totalQuestions += topic.entries.length
 		}
@@ -48,11 +52,11 @@ for (const entry of await getCollection('basics')) {
 }
 
 let totalItems = 0
-for (const bundle of games) {
+for (const bundle of mainGames) {
 	totalItems += getGameStats(bundle).catalogItemCount
 }
 
-const explorerGames: ExplorerGameItem[] = modernGames.map((bundle) => {
+const explorerGames: ExplorerGameItem[] = mainGames.map((bundle) => {
 	const stats = getGameStats(bundle)
 
 	const release = getInitialRelease(bundle.game)
@@ -195,7 +199,7 @@ let latestNewGame: AlmanacGameRef | undefined
 let latestPort: AlmanacGameRef | undefined
 let upcomingGame: AlmanacGameRef | undefined
 
-for (const bundle of modernGames) {
+for (const bundle of mainGames) {
 	const name = pickText(bundle.game.names)
 	const iconUrl = getGameIconUrl(bundle.game)
 	const initialRelease = getInitialRelease(bundle.game)
@@ -271,10 +275,27 @@ for (const bundle of modernGames) {
 			<div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 pt-0.5 text-[11px] text-kairo-ink-muted">
 				<span class="inline-flex items-baseline gap-1">
 					<span class="font-pixel-en text-xs text-kairo-ink">
-						{modernGames.length}
+						{mainGames.length}
 					</span>
 					<span>作品</span>
 				</span>
+				{nonZhHansGames.length > 0 && (
+					<>
+						<span aria-hidden="true" class="text-kairo-border-soft">·</span>
+						<a
+							class="
+								inline-flex items-baseline gap-1 text-kairo-ink-muted no-underline transition-colors
+								hover:text-kairo-amber-deep hover:underline
+							"
+							href="/unlocalized"
+						>
+							<span class="font-pixel-en text-xs text-kairo-ink">
+								{nonZhHansGames.length}
+							</span>
+							<span>暂无简中</span>
+						</a>
+					</>
+				)}
 				<span aria-hidden="true" class="text-kairo-border-soft">·</span>
 				<a
 					class="
@@ -370,53 +391,105 @@ for (const bundle of modernGames) {
 		<GameExplorer games={explorerGames} yearRange={yearRange} client:load />
 	</div>
 
-	<!-- Dedicated Retro Archive Callout (1996-2008 PC & Feature Phone) -->
-	{retroGames.length > 0 && (
-		<section class="mt-8">
-			<a
-				class="
-					group block no-underline
-					hover:no-underline
-				"
-				href="/archive"
-			>
-				<Card interactive>
-					<CardContent className="flex flex-wrap items-center justify-between gap-4 p-4">
-						<div class="flex min-w-0 items-center gap-3.5">
-							<div class="flex shrink-0 items-center gap-1.5 rounded-[4px] border border-kairo-border-hairline bg-kairo-surface/80 px-2.5 py-2">
-								<PlatformIcon className="size-4 shrink-0" platform="pc" />
-								<PlatformIcon className="size-4 shrink-0" platform="mobile-jp" />
-							</div>
-							<div class="min-w-0 space-y-0.5">
-								<div class="flex flex-wrap items-center gap-2">
-									<p class="
-										font-pixel text-sm text-kairo-ink transition-colors
-										group-hover:text-kairo-amber-deep
-									"
-									>
-										早期 PC 与功能机档案（1996–2008）
-									</p>
-									<Badge className="font-pixel-en text-[10px]" variant="default">
-										{retroGames.length} 款
-									</Badge>
+	<!-- Dedicated Archive Callouts (Non-zh-Hans Mobile & 1996-2008 PC / Feature Phone) -->
+	{(nonZhHansGames.length > 0 || retroGames.length > 0) && (
+		<section class="mt-8 space-y-3">
+			{nonZhHansGames.length > 0 && (
+				<a
+					class="
+						group block no-underline
+						hover:no-underline
+					"
+					href="/unlocalized"
+				>
+					<Card interactive>
+						<CardContent className="flex flex-wrap items-center justify-between gap-4 p-4">
+							<div class="flex min-w-0 items-center gap-3.5">
+								<div class="
+									flex shrink-0 items-center justify-center rounded-[4px] border border-kairo-border-hairline bg-kairo-surface/80 px-2.5 py-2
+									font-pixel-en text-[10px] text-kairo-ink-muted
+								"
+								>
+									JP / EN
 								</div>
-								<p class="text-xs text-kairo-ink-muted">
-									单独归档开罗智能手机时代之前的 6 款 PC 原点作与 10 款功能机经典。
-								</p>
+								<div class="min-w-0 space-y-0.5">
+									<div class="flex flex-wrap items-center gap-2">
+										<p class="
+											font-pixel text-sm text-kairo-ink transition-colors
+											group-hover:text-kairo-amber-deep
+										"
+										>
+											暂无简体中文作品
+										</p>
+										<Badge className="font-pixel-en text-[10px]" variant="default">
+											{nonZhHansGames.length} 款
+										</Badge>
+									</div>
+									<p class="text-xs text-kairo-ink-muted">
+										单独收录暂未推出官方简体中文的现代移动端作品，仅展示基础档案与官方截图。
+									</p>
+								</div>
 							</div>
-						</div>
 
-						<span class="inline-flex shrink-0 items-center gap-1 font-pixel text-xs text-kairo-amber-deep">
-							<span>查看早期档案</span>
-							<PixelArrowRightIcon className="
-								size-3.5 transition-transform duration-100 ease-pixel
-								group-hover:translate-x-0.5
-							"
-							/>
-						</span>
-					</CardContent>
-				</Card>
-			</a>
+							<span class="inline-flex shrink-0 items-center gap-1 font-pixel text-xs text-kairo-amber-deep">
+								<span>查看暂无简中</span>
+								<PixelArrowRightIcon className="
+									size-3.5 transition-transform duration-100 ease-pixel
+									group-hover:translate-x-0.5
+								"
+								/>
+							</span>
+						</CardContent>
+					</Card>
+				</a>
+			)}
+
+			{retroGames.length > 0 && (
+				<a
+					class="
+						group block no-underline
+						hover:no-underline
+					"
+					href="/archive"
+				>
+					<Card interactive>
+						<CardContent className="flex flex-wrap items-center justify-between gap-4 p-4">
+							<div class="flex min-w-0 items-center gap-3.5">
+								<div class="flex shrink-0 items-center gap-1.5 rounded-[4px] border border-kairo-border-hairline bg-kairo-surface/80 px-2.5 py-2">
+									<PlatformIcon className="size-4 shrink-0" platform="pc" />
+									<PlatformIcon className="size-4 shrink-0" platform="mobile-jp" />
+								</div>
+								<div class="min-w-0 space-y-0.5">
+									<div class="flex flex-wrap items-center gap-2">
+										<p class="
+											font-pixel text-sm text-kairo-ink transition-colors
+											group-hover:text-kairo-amber-deep
+										"
+										>
+											早期 PC 与功能机档案（1996–2008）
+										</p>
+										<Badge className="font-pixel-en text-[10px]" variant="default">
+											{retroGames.length} 款
+										</Badge>
+									</div>
+									<p class="text-xs text-kairo-ink-muted">
+										单独归档开罗智能手机时代之前的 6 款 PC 原点作与 10 款功能机经典。
+									</p>
+								</div>
+							</div>
+
+							<span class="inline-flex shrink-0 items-center gap-1 font-pixel text-xs text-kairo-amber-deep">
+								<span>查看早期档案</span>
+								<PixelArrowRightIcon className="
+									size-3.5 transition-transform duration-100 ease-pixel
+									group-hover:translate-x-0.5
+								"
+								/>
+							</span>
+						</CardContent>
+					</Card>
+				</a>
+			)}
 		</section>
 	)}
 </BaseLayout>

@@ -6,7 +6,7 @@ import { getCollection, render } from 'astro:content'
 
 import GameHeader from '@/components/game-header.astro'
 import BaseLayout from '@/layouts/base-layout.astro'
-import { getAllGames, getComboTabLabel, getGuideSlug } from '@/lib/data'
+import { getAllGames, getComboTabLabel, getGuideSlug, isBasicInfoOnlyGame } from '@/lib/data'
 import { pickText } from '@/lib/i18n'
 import { formatDate } from '@/lib/site'
 
@@ -18,7 +18,7 @@ export const getStaticPaths = (async () => {
 	return guides
 		.map((entry) => {
 			const bundle = gameById.get(entry.data.game)
-			if (!bundle) {
+			if (!bundle || isBasicInfoOnlyGame(bundle.game)) {
 				return null
 			}
 			const gameGuideCount = guides.filter(item => item.data.game === entry.data.game).length

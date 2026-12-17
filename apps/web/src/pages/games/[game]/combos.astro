@@ -13,7 +13,7 @@ import { SourceList } from '@/components/source-list'
 import BaseLayout from '@/layouts/base-layout.astro'
 import { catalogIcon } from '@/lib/catalog-icon'
 import { isPairTable, PAGE_SIZE } from '@/lib/catalog-results'
-import { getAllGames, getComboTabLabel, getSearchAliases } from '@/lib/data'
+import { getAllGames, getComboTabLabel, getSearchAliases, isBasicInfoOnlyGame } from '@/lib/data'
 import { CATALOG_TYPE_LABELS, COMBO_RATING_LABELS, COMBO_RATING_ORDER, pickText } from '@/lib/i18n'
 import { packRows } from '@/lib/page-rows'
 import { entrySourceSites } from '@/lib/source-sites'
@@ -21,7 +21,7 @@ import { entrySourceSites } from '@/lib/source-sites'
 export const getStaticPaths = (async () => {
 	const games = await getAllGames()
 	return games
-		.filter(bundle => bundle.combos !== null)
+		.filter(bundle => !isBasicInfoOnlyGame(bundle.game) && bundle.combos !== null)
 		.map(bundle => ({
 			params: { game: bundle.game.id },
 			props: { bundle },

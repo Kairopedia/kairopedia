@@ -17,7 +17,7 @@ import {
 } from '@kairopedia/ui'
 import { getCollection } from 'astro:content'
 
-import { getComboTabLabel, getGameIconUrl, getGameStats, getInitialRelease, isRetroGame } from '@/lib/data'
+import { getComboTabLabel, getGameIconUrl, getGameStats, getInitialRelease, isBasicInfoOnlyGame, isNonZhHansGame, isRetroGame } from '@/lib/data'
 import { ACCENT_STYLE, pickText, PLATFORM_LABELS } from '@/lib/i18n'
 
 interface Props {
@@ -37,13 +37,19 @@ const stats = getGameStats(bundle)
 const accentStyle = ACCENT_STYLE[game.accent]
 const comboTabLabel = getComboTabLabel(bundle)
 const retro = isRetroGame(game)
+const nonZhHans = isNonZhHansGame(game)
+const basicOnly = isBasicInfoOnlyGame(game)
 const [basics] = await getCollection('basics', entry => entry.id === game.id)
 const faqCount = basics?.data.topics.reduce((sum, topic) => sum + topic.entries.length, 0) ?? 0
+const showCombos = !basicOnly && game.hasCombos
+const showCatalog = !basicOnly && stats.catalogItemCount > 0
+const showFaq = !basicOnly && faqCount > 0
+const showGuides = !basicOnly && guideCount > 0
 const tabCount = 1
-	+ (game.hasCombos ? 1 : 0)
-	+ (stats.catalogItemCount > 0 ? 1 : 0)
-	+ (faqCount > 0 ? 1 : 0)
-	+ (guideCount > 0 ? 1 : 0)
+	+ (showCombos ? 1 : 0)
+	+ (showCatalog ? 1 : 0)
+	+ (showFaq ? 1 : 0)
+	+ (showGuides ? 1 : 0)
 const toolTab = activeTab === 'catalog' || activeTab === 'combos' || activeTab === 'faq'
 ---
 
@@ -68,6 +74,14 @@ const toolTab = activeTab === 'catalog' || activeTab === 'combos' || activeTab =
 					<>
 						<BreadcrumbItem>
 							<BreadcrumbLink href="/archive">早期档案</BreadcrumbLink>
+						</BreadcrumbItem>
+						<BreadcrumbSeparator />
+					</>
+				)}
+				{nonZhHans && (
+					<>
+						<BreadcrumbItem>
+							<BreadcrumbLink href="/unlocalized">暂无简体中文</BreadcrumbLink>
 						</BreadcrumbItem>
 						<BreadcrumbSeparator />
 					</>
@@ -181,7 +195,7 @@ const toolTab = activeTab === 'catalog' || activeTab === 'combos' || activeTab =
 			</div>
 
 			<div class={cn('flex shrink-0 items-center gap-2', toolTab && 'max-sm:hidden')}>
-				{game.hasCombos && (
+				{showCombos && (
 					<a
 						class="
 							pixel-window-hover bg-kairo-paper px-3.5 py-1.5 text-center no-underline
@@ -201,7 +215,7 @@ const toolTab = activeTab === 'catalog' || activeTab === 'combos' || activeTab =
 						</div>
 					</a>
 				)}
-				{stats.catalogItemCount > 0 && (
+				{showCatalog && (
 					<a
 						class="
 							pixel-window-hover bg-kairo-paper px-3.5 py-1.5 text-center no-underline
@@ -217,7 +231,7 @@ const toolTab = activeTab === 'catalog' || activeTab === 'combos' || activeTab =
 						</div>
 					</a>
 				)}
-				{faqCount > 0 && (
+				{showFaq && (
 					<a
 						class="
 							pixel-window-hover bg-kairo-paper px-3.5 py-1.5 text-center no-underline
@@ -233,7 +247,7 @@ const toolTab = activeTab === 'catalog' || activeTab === 'combos' || activeTab =
 						</div>
 					</a>
 				)}
-				{guideCount > 0 && (
+				{showGuides && (
 					<a
 						class="
 							pixel-window-hover bg-kairo-paper px-3.5 py-1.5 text-center no-underline
@@ -272,7 +286,7 @@ const toolTab = activeTab === 'catalog' || activeTab === 'combos' || activeTab =
 					概览
 				</a>
 
-				{game.hasCombos && (
+				{showCombos && (
 					<a
 						class={cn(tabsTabVariants({ variant: 'underline' }), accentStyle.tabActive)}
 						data-active={activeTab === 'combos' ? '' : undefined}
@@ -282,7 +296,7 @@ const toolTab = activeTab === 'catalog' || activeTab === 'combos' || activeTab =
 					</a>
 				)}
 
-				{stats.catalogItemCount > 0 && (
+				{showCatalog && (
 					<a
 						class={cn(tabsTabVariants({ variant: 'underline' }), accentStyle.tabActive)}
 						data-active={activeTab === 'catalog' ? '' : undefined}
@@ -292,7 +306,7 @@ const toolTab = activeTab === 'catalog' || activeTab === 'combos' || activeTab =
 					</a>
 				)}
 
-				{faqCount > 0 && (
+				{showFaq && (
 					<a
 						class={cn(tabsTabVariants({ variant: 'underline' }), accentStyle.tabActive)}
 						data-active={activeTab === 'faq' ? '' : undefined}
@@ -302,7 +316,7 @@ const toolTab = activeTab === 'catalog' || activeTab === 'combos' || activeTab =
 					</a>
 				)}
 
-				{guideCount > 0 && (
+				{showGuides && (
 					<a
 						class={cn(tabsTabVariants({ variant: 'underline' }), accentStyle.tabActive)}
 						data-active={activeTab === 'guides' ? '' : undefined}

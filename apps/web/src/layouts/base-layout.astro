@@ -5,7 +5,7 @@ import { Badge, KAIRO_THEME_INIT_SCRIPT } from '@kairopedia/ui'
 import { ThemeToggle } from '@kairopedia/ui/theme-toggle'
 
 import { SearchModal } from '@/components/search-modal'
-import { getAllGames, getComboTabLabel, getGameIconUrl, getInitialRelease, getSearchAliases } from '@/lib/data'
+import { getAllGames, getComboTabLabel, getGameIconUrl, getInitialRelease, getSearchAliases, isBasicInfoOnlyGame } from '@/lib/data'
 import { formatTag, pickText } from '@/lib/i18n'
 import { getNews } from '@/lib/news'
 import { formatPageTitle, SITE } from '@/lib/site'
@@ -38,6 +38,11 @@ const NAV_ITEMS = [
 		label: '作品',
 	},
 	{
+		active: pathname === '/unlocalized' || pathname.startsWith('/unlocalized/'),
+		href: '/unlocalized',
+		label: '暂无简中',
+	},
+	{
 		active: pathname === '/archive' || pathname.startsWith('/archive/'),
 		href: '/archive',
 		label: '早期档案',
@@ -60,24 +65,27 @@ const NAV_ITEMS = [
 ].filter(item => item.href !== '/news' || hasNews)
 
 const allGames = (await getAllGames()).toSorted((a, b) => getInitialRelease(b.game).sortKey.localeCompare(getInitialRelease(a.game).sortKey))
-const searchGames: SearchGameItem[] = allGames.map(bundle => ({
-	comboTitle: bundle.game.hasCombos ? getComboTabLabel(bundle) : undefined,
-	hasCombos: bundle.game.hasCombos,
-	iconUrl: getGameIconUrl(bundle.game),
-	id: bundle.game.id,
-	keywords: [
-		bundle.game.id,
-		bundle.game.names['zh-Hans'],
-		bundle.game.names.ja,
-		bundle.game.names.en,
-		...getSearchAliases(bundle.game),
-		...bundle.game.tags,
-		...bundle.game.tags.map(tag => formatTag(tag)),
-	].filter((value): value is string => Boolean(value)),
-	name: pickText(bundle.game.names),
-	primaryPlatform: bundle.game.releases[0]?.platform,
-	subtitle: bundle.game.names.ja,
-}))
+const searchGames: SearchGameItem[] = allGames.map((bundle) => {
+	const showCombos = !isBasicInfoOnlyGame(bundle.game) && bundle.game.hasCombos
+	return {
+		comboTitle: showCombos ? getComboTabLabel(bundle) : undefined,
+		hasCombos: showCombos,
+		iconUrl: getGameIconUrl(bundle.game),
+		id: bundle.game.id,
+		keywords: [
+			bundle.game.id,
+			bundle.game.names['zh-Hans'],
+			bundle.game.names.ja,
+			bundle.game.names.en,
+			...getSearchAliases(bundle.game),
+			...bundle.game.tags,
+			...bundle.game.tags.map(tag => formatTag(tag)),
+		].filter((value): value is string => Boolean(value)),
+		name: pickText(bundle.game.names),
+		primaryPlatform: bundle.game.releases[0]?.platform,
+		subtitle: bundle.game.names.ja,
+	}
+})
 ---
 
 <!doctype html>

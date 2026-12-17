@@ -62,9 +62,31 @@ export function getGuideHref(entry: { data: { game: string }, id: string }): str
 	return `/games/${entry.data.game}/guides/${getGuideSlug(entry)}`
 }
 
+export type GameArchiveGroup = 'main' | 'retro' | 'unlocalized'
+
 export function isRetroGame(game: Pick<Game, 'releases'>): boolean {
 	return game.releases.length > 0
 		&& game.releases.every(item => item.platform === 'pc' || item.platform === 'mobile-jp')
+}
+
+export function isNonZhHansGame(game: Pick<Game, 'appStore' | 'releases'>): boolean {
+	return !isRetroGame(game)
+		&& game.appStore.length > 0
+		&& !game.appStore.some(listing => listing.languages.includes('zh-Hans'))
+}
+
+export function isBasicInfoOnlyGame(game: Pick<Game, 'appStore' | 'releases'>): boolean {
+	return isRetroGame(game) || isNonZhHansGame(game)
+}
+
+export function getGameArchiveGroup(game: Pick<Game, 'appStore' | 'releases'>): GameArchiveGroup {
+	if (isRetroGame(game)) {
+		return 'retro'
+	}
+	if (isNonZhHansGame(game)) {
+		return 'unlocalized'
+	}
+	return 'main'
 }
 
 export interface InitialReleaseInfo {

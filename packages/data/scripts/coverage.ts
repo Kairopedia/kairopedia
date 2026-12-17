@@ -72,8 +72,11 @@ if (issues.length) {
 	throw new Error(issues.map(issue => `${issue.file}: ${issue.message}`).join('\n'))
 }
 
-const rows = [['作品', 'ID', '已有分类及条数', '对照状态', '未匹配分类（待核）', '需判断如何建表', '图鉴数', '组合数', '问答数', '示例数', '图鉴无逐条来源', '组合无逐条来源', '官网', '问答来源', '图鉴及组合来源', '档案来源说明', '候选分类', '独立调查来源', '版本限制与补录重点']]
+const rows = [['作品', 'ID', '收录分区', '已有分类及条数', '对照状态', '未匹配分类（待核）', '需判断如何建表', '图鉴数', '组合数', '问答数', '示例数', '图鉴无逐条来源', '组合无逐条来源', '官网', '问答来源', '图鉴及组合来源', '档案来源说明', '候选分类', '独立调查来源', '版本限制与补录重点']]
 for (const { catalogs, combos, game, official } of bundles) {
+	const isRetro = game.releases.length > 0 && game.releases.every(rel => rel.platform === 'pc' || rel.platform === 'mobile-jp')
+	const isNonZh = !isRetro && game.appStore.length > 0 && !game.appStore.some(listing => listing.languages.includes('zh-Hans'))
+	const section = isRetro ? '早期档案' : isNonZh ? '暂无简中' : '主作品库'
 	const file = path.join(root, 'content/guides/basics', `${game.id}.json`)
 	const basics: { sources: string[], topics: { entries: unknown[] }[] } = existsSync(file)
 		? JSON.parse(await readFile(file, 'utf8'))
@@ -89,6 +92,7 @@ for (const { catalogs, combos, game, official } of bundles) {
 	rows.push([
 		game.names['zh-Hans'],
 		game.id,
+		section,
 		game.catalogTypes.map(type => `${type}: ${catalogs[type]?.items.length}`).join('；'),
 		reference?.basis ?? '待独立调查',
 		missing?.join('、') ?? '',

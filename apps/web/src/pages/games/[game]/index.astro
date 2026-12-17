@@ -22,12 +22,13 @@ import { ScreenshotGallery } from '@/components/screenshot-gallery'
 import BaseLayout from '@/layouts/base-layout.astro'
 import {
 	getAllGames,
+	getGameArchiveGroup,
 	getGameIconUrl,
 	getGuideHref,
 	getInitialRelease,
 	getOfficialScreenshotUrl,
 	getOtherNames,
-	isRetroGame,
+	isBasicInfoOnlyGame,
 } from '@/lib/data'
 import {
 	ACCENT_STYLE,
@@ -78,7 +79,9 @@ const screenshots = (official?.screenshots ?? []).map(shot => ({
 const officialDescription = official?.description
 const officialCopyright = official?.copyright ?? '© Kairosoft'
 const hasOfficialMedia = screenshots.length > 0 || Boolean(officialDescription)
-const hasDetailedData = basics || combos?.combos.length || Object.keys(catalogs).length || relatedGuides.length
+const basicOnly = isBasicInfoOnlyGame(game)
+const visibleGuides = basicOnly ? [] : relatedGuides
+const hasDetailedData = !basicOnly && Boolean(basics || combos?.combos.length || Object.keys(catalogs).length || visibleGuides.length)
 
 const releaseItems = game.releases.map(rel => ({
 	date: rel.date,
@@ -117,8 +120,8 @@ const seriesGames = game.series
 	: []
 const seriesLabel = game.series ? (SERIES_LABELS[game.series] ?? game.series) : ''
 
-// Same-theme recommendations (excluding self & series siblings, staying within modern or retro era)
-const isCurrentRetro = isRetroGame(game)
+// Same-theme recommendations (excluding self & series siblings, staying within the same archive group)
+const currentArchiveGroup = getGameArchiveGroup(game)
 const META_TAGS = new Set(['classic', 'new-release'])
 const seriesIdSet = new Set(seriesGames.map(item => item.game.id))
 const gameThemeTags = new Set(game.tags.filter(tag => !META_TAGS.has(tag)))
@@ -126,7 +129,7 @@ const sameThemeGames = allGames
 	.filter(item =>
 		item.game.id !== game.id
 		&& !seriesIdSet.has(item.game.id)
-		&& isRetroGame(item.game) === isCurrentRetro,
+		&& getGameArchiveGroup(item.game) === currentArchiveGroup,
 	)
 	.map((item) => {
 		const sharedTheme = item.game.tags.filter(tag => gameThemeTags.has(tag)).length
@@ -158,7 +161,7 @@ const jsonLd = {
 ---
 
 <BaseLayout description={summary} jsonLd={jsonLd} title={`${title} 攻略百科`}>
-	<GameHeader activeTab="overview" bundle={bundle} guideCount={relatedGuides.length} slot="banner" />
+	<GameHeader activeTab="overview" bundle={bundle} guideCount={visibleGuides.length} slot="banner" />
 
 	<div class="
 		grid items-start gap-6
@@ -200,7 +203,7 @@ const jsonLd = {
 			)}
 
 			{/* Related Guides */}
-			{relatedGuides.length > 0 && (
+			{visibleGuides.length > 0 && (
 				<section class="scroll-mt-20 space-y-3.5" id="guides">
 					<div class="flex flex-wrap items-end justify-between gap-3">
 						<div>
@@ -221,7 +224,7 @@ const jsonLd = {
 							`}
 							href={`/games/${game.id}/guides`}
 						>
-							<span>全部 ({relatedGuides.length})</span>
+							<span>全部 ({visibleGuides.length})</span>
 							<PixelArrowRightIcon className="
 								size-3.5 transition-transform duration-100 ease-pixel
 								group-hover:translate-x-0.5
@@ -232,7 +235,7 @@ const jsonLd = {
 
 					<Card className="overflow-hidden">
 						<ul class="divide-y divide-kairo-border-hairline/80">
-							{relatedGuides.slice(0, 3).map(entry => (
+							{visibleGuides.slice(0, 3).map(entry => (
 								<li>
 									<a
 										class="

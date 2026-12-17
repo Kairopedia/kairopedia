@@ -12,7 +12,7 @@ import BaseLayout from '@/layouts/base-layout.astro'
 import { catalogIcon, editorSticker } from '@/lib/catalog-icon'
 import { PAGE_SIZE } from '@/lib/catalog-results'
 import { labelVariants } from '@/lib/catalog-variants'
-import { getAllGames, getComboTabLabel, getGameStats, getOtherNames } from '@/lib/data'
+import { getAllGames, getComboTabLabel, getGameStats, getOtherNames, isBasicInfoOnlyGame } from '@/lib/data'
 import { CATALOG_CATEGORY_LABELS, CATALOG_STAT_META, CATALOG_STAT_ORDER, CATALOG_TYPE_LABELS, COMBO_RATING_LABELS, pickText } from '@/lib/i18n'
 import { packRows } from '@/lib/page-rows'
 import { entrySourceSites } from '@/lib/source-sites'
@@ -20,7 +20,7 @@ import { entrySourceSites } from '@/lib/source-sites'
 export const getStaticPaths = (async () => {
 	const games = await getAllGames()
 	return games
-		.filter(bundle => getGameStats(bundle).catalogItemCount > 0)
+		.filter(bundle => !isBasicInfoOnlyGame(bundle.game) && getGameStats(bundle).catalogItemCount > 0)
 		.map(bundle => ({
 			params: { game: bundle.game.id },
 			props: { bundle },

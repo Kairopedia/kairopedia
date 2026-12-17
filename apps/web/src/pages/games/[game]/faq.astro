@@ -7,7 +7,7 @@ import { getCollection } from 'astro:content'
 import GameHeader from '@/components/game-header.astro'
 import { SourceList } from '@/components/source-list'
 import BaseLayout from '@/layouts/base-layout.astro'
-import { getAllGames } from '@/lib/data'
+import { getAllGames, isBasicInfoOnlyGame } from '@/lib/data'
 import { ACCENT_STYLE, CATALOG_TYPE_LABELS, pickText } from '@/lib/i18n'
 import { sourceSites } from '@/lib/source-sites'
 
@@ -16,6 +16,9 @@ export const getStaticPaths = (async () => {
 	const guides = new Map((await getCollection('basics')).map(entry => [entry.id, entry.data]))
 	const paths = []
 	for (const bundle of games) {
+		if (isBasicInfoOnlyGame(bundle.game)) {
+			continue
+		}
 		const basics = guides.get(bundle.game.id)
 		if (basics) {
 			paths.push({ params: { game: bundle.game.id }, props: { basics, bundle } })

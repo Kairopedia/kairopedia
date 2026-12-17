@@ -6,7 +6,7 @@ import { getCollection } from 'astro:content'
 
 import GameHeader from '@/components/game-header.astro'
 import BaseLayout from '@/layouts/base-layout.astro'
-import { getAllGames, getGuideHref } from '@/lib/data'
+import { getAllGames, getGuideHref, isBasicInfoOnlyGame } from '@/lib/data'
 import { pickText } from '@/lib/i18n'
 import { formatDate } from '@/lib/site'
 
@@ -15,6 +15,7 @@ export const getStaticPaths = (async () => {
 	const guides = await getCollection('guides', entry => !entry.data.draft)
 
 	return games
+		.filter(bundle => !isBasicInfoOnlyGame(bundle.game))
 		.map((bundle) => {
 			const gameGuides = guides
 				.filter(entry => entry.data.game === bundle.game.id)
