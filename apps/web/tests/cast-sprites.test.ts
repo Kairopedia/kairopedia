@@ -12,6 +12,7 @@ import { writeCastSprite } from '../scripts/cast-sprites.mjs'
 const COLORS: Record<string, string> = {
 	b: '2040c0', // body
 	g: '4a3636', // shoe, close to the shadow
+	m: '46413e', // slanted ground shadow
 	o: '290e09', // outline
 	r: 'e00000', // left cheek, to see the mirror
 	s: '483434', // ground shadow
@@ -80,6 +81,26 @@ it('stands every picture looking left on no shadow, keeping shoes that match the
 		'obbbo',
 		'ogrgo',
 		'ooooo',
+	])
+
+	// The Manga Works slants its shadow, so one foot stands a row higher, on the shadow's end. The end
+	// closes that foot, and leaves the cane beside it alone.
+	const slanted = path.join(dir, 'slanted.png')
+	await draw([
+		'...ooooooo.b',
+		'...obbbbbo.b',
+		'...obbobbbob',
+		'..obbbommmmm',
+		'.mmmmmmmmmmm',
+		'mmmmmmmmmmm.',
+	], slanted)
+	await writeCastSprite('the-manga-works', slanted, path.join(dir, 'slanted.webp'))
+	assert.deepEqual(await read(path.join(dir, 'slanted.webp')), [
+		'b.ooooooo.',
+		'b.obbbbbo.',
+		'bobbbobbo.',
+		'..oooobbbo',
+		'.....ooooo',
 	])
 
 	// A portrait is no standing figure, and is still a member of the cast.

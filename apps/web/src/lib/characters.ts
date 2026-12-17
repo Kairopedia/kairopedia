@@ -14,6 +14,13 @@ const sprites = import.meta.glob<ImageMetadata>('../cast-sprites/*/*/*.webp', {
 	import: 'default',
 })
 
+/** A whole standing figure is at least this many times as tall as it is wide. */
+const FIGURE_RATIO = 1.6
+/** Games that draw their people squat, and the ratio their standing figures reach. */
+const SQUAT_RATIO: Record<string, number> = {
+	'silver-screen-story': 1.5,
+}
+
 /** Bust portraits made as tall as a standing figure by something on the head. */
 const BUSTS = new Set([
 	'magazine-mogul/character-c12', // the Sports Club award presenter, a football over its head
@@ -67,7 +74,7 @@ async function loadCharacters(): Promise<Character[]> {
 					...(alt && { alt }),
 					facts,
 					// Measured on the catalog picture, whose proportions the cast sprite changes by dropping the shadow.
-					fullFigure: picture.height >= picture.width * 1.6 && !BUSTS.has(`${game.id}/${item.id}`),
+					fullFigure: picture.height >= picture.width * (SQUAT_RATIO[game.id] ?? FIGURE_RATIO) && !BUSTS.has(`${game.id}/${item.id}`),
 					game: pickText(game.names),
 					gameHref: `/games/${game.id}`,
 					gameIcon: getGameIconUrl(game),

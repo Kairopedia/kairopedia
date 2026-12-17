@@ -25,6 +25,8 @@ const FACING_RIGHT = new Set([
 	'one-piece-grand-gourmet',
 	'pocket-arcade-story',
 	'pocket-league-story',
+	'silver-screen-story',
+	'the-manga-works',
 	'tv-studio-story',
 	'wild-park-manager',
 ])
@@ -50,6 +52,7 @@ const SHADOWS = {
 	'one-piece-grand-gourmet': ['767676', '595959'],
 	'pocket-arcade-story': ['483434', '5a3024'],
 	'skating-rink-story': ['483434'],
+	'the-manga-works': ['46413e'],
 	'tv-studio-story': ['767676', '606060'],
 	'wild-park-manager': ['3f3f3f'],
 	'world-cruise-story': ['483434'],
@@ -63,41 +66,52 @@ export async function writeCastSprite(game, source, dest) {
 	const at = (x, y) => (y * width + x) * 4
 	const opaque = (x, y) => x >= 0 && x < width && data[at(x, y) + 3] > 0
 	const isShadow = (x, y) => shades.some(shade => shade.every((value, channel) => Math.abs(data[at(x, y) + channel] - value) <= SHADE))
-	// The shadow is an ellipse under the feet: whole bottom rows, then its ends beside the shoes in
-	// the rows above. Every figure has an outline, so a shoe stops the ends from going further.
+	// The shadow lies under the feet: whole bottom rows, then its ends beside the shoes in the rows
+	// above. Every figure has an outline, so a shoe stops the ends from going further.
+	const cleared = []
 	let floor
 	for (let y = height - 1; y >= height - 4 && shades.length > 0; y--) {
 		const row = [...Array.from({ length: width }).keys()].filter(x => opaque(x, y))
 		const first = row.findIndex(x => !isShadow(x, y))
-		const cleared = first === -1 ? row : [...row.slice(0, first), ...row.slice(row.findLastIndex(x => !isShadow(x, y)) + 1)]
-		for (const x of cleared) {
+		const ends = first === -1 ? row : [...row.slice(0, first), ...row.slice(row.findLastIndex(x => !isShadow(x, y)) + 1)]
+		for (const x of ends) {
 			data[at(x, y) + 3] = 0
+			cleared.push([x, y])
 		}
 		if (first === -1) {
-			floor = { row, y }
+			floor = y
 		}
-		else if (cleared.length === 0) {
+		else if (ends.length === 0) {
 			break
 		}
 	}
-	// Some games draw shoes without a sole and let the shadow close them. There the top shadow row
-	// under an open shoe takes the color of the shoe's outline, the darkest pixel above it.
-	if (floor?.y > 0) {
-		const brightness = x => Math.max(...data.subarray(at(x, floor.y - 1), at(x, floor.y - 1) + 3))
-		const soles = floor.row.filter(x => opaque(x, floor.y - 1)).map((x) => {
-			let [start, end] = [x, x]
-			while (opaque(start - 1, floor.y - 1)) {
-				start--
-			}
-			while (opaque(end + 1, floor.y - 1)) {
-				end++
-			}
-			const shoe = Array.from({ length: end - start + 1 }, (_, i) => start + i).toSorted((a, b) => brightness(a) - brightness(b))
-			return brightness(shoe.at(-1)) >= 0x40 && [x, shoe[0]]
-		})
-		for (const [x, outline] of soles.filter(Boolean)) {
-			data.copy(data, at(x, floor.y), at(outline, floor.y - 1), at(outline, floor.y - 1) + 4)
+	// Some games draw shoes without a sole and let the shadow close them. There the shadow under an
+	// open shoe takes the color of the shoe's outline, the darkest pixel of the row above. The top
+	// whole shadow row closes every shoe standing on it, its outline included. An end mostly lies
+	// beside a shoe that has a sole, so ends close only what is open right above them, and only as a
+	// sole at least three pixels wide.
+	const brightness = (x, y) => Math.max(...data.subarray(at(x, y), at(x, y) + 3))
+	const span = (x, y, joins) => {
+		let [start, end] = [x, x]
+		while (joins(start - 1, y)) {
+			start--
 		}
+		while (joins(end + 1, y)) {
+			end++
+		}
+		return Array.from({ length: end - start + 1 }, (_, i) => start + i)
+	}
+	const under = cleared.filter(([x, y]) => y > 0 && opaque(x, y - 1))
+	const openEnds = new Set(under.filter(([x, y]) => y !== floor && brightness(x, y - 1) >= 0x40 && !isShadow(x, y - 1)).map(String))
+	const soles = under.map(([x, y]) => {
+		const shoe = span(x, y - 1, opaque).toSorted((a, b) => brightness(a, y - 1) - brightness(b, y - 1))
+		const open = y === floor
+			? brightness(shoe.at(-1), y - 1) >= 0x40
+			: openEnds.has(String([x, y])) && span(x, y, (x, y) => openEnds.has(String([x, y]))).length >= 3
+		return open && [x, y, shoe[0]]
+	})
+	for (const [x, y, outline] of soles.filter(Boolean)) {
+		data.copy(data, at(x, y), at(outline, y - 1), at(outline, y - 1) + 4)
 	}
 
 	let [left, top, right, bottom] = [width, height, -1, -1]
