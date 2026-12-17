@@ -5,17 +5,19 @@ import { fileURLToPath } from 'node:url'
 
 import sharp from 'sharp'
 
-import { writeCastSprite } from './cast-sprites.mjs'
+import { writeCastSprite, writeCastWalkStrip } from './cast-sprites.mjs'
 
 const currentDir = path.dirname(fileURLToPath(import.meta.url))
 const webDir = path.resolve(currentDir, '..')
 const gamesDir = path.resolve(webDir, '../../packages/data/games')
 // Published game artwork is © Kairosoft and lives apart from the licensed code and data.
 const publishedDir = path.resolve(webDir, '../../kairosoft-assets/catalog')
+const publishedWalkDir = path.resolve(webDir, '../../kairosoft-assets/cast-walk')
 const outDir = path.join(webDir, 'public/game-icons')
 const mediaOutDir = path.join(webDir, 'public/game-media')
 const catalogDir = path.join(webDir, 'src/catalog-preview')
 const castDir = path.join(webDir, 'src/cast-sprites')
+const walkDir = path.join(webDir, 'src/cast-walks')
 // Catalogs whose pictures are people, as in src/lib/characters.ts.
 const PEOPLE = ['staff', 'character', 'customer']
 
@@ -30,6 +32,7 @@ function validDigest(value) {
 // Vite emits every image matched by an eager glob, even when a page never uses it.
 rmSync(catalogDir, { force: true, recursive: true })
 rmSync(castDir, { force: true, recursive: true })
+rmSync(walkDir, { force: true, recursive: true })
 rmSync(outDir, { force: true, recursive: true })
 mkdirSync(outDir, { recursive: true })
 rmSync(mediaOutDir, { force: true, recursive: true })
@@ -148,6 +151,17 @@ for (const entry of readdirSync(gamesDir, { withFileTypes: true })) {
 			const dest = path.join(castDir, entry.name, type)
 			mkdirSync(dest, { recursive: true })
 			await Promise.all(readdirSync(people).map(file => writeCastSprite(entry.name, path.join(people, file), path.join(dest, file))))
+		}
+		const walkPeople = path.join(publishedWalkDir, entry.name, type)
+		const ids = catalogs.get(type)
+		if (ids && existsSync(walkPeople)) {
+			const dest = path.join(walkDir, entry.name, type)
+			mkdirSync(dest, { recursive: true })
+			await Promise.all(
+				readdirSync(walkPeople)
+					.filter(file => file.endsWith('.webp') && ids.has(path.basename(file, '.webp')))
+					.map(file => writeCastWalkStrip(entry.name, path.join(walkPeople, file), path.join(dest, file), 4)),
+			)
 		}
 	}
 	if (typeof meta.icon === 'string' && meta.icon) {

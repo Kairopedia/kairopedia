@@ -110,80 +110,11 @@
 }
 
 /*
- * The masthead's game characters (components/masthead-cast.astro) have one frame each and all
- * look to the left (scripts/cast-sprites.mjs). The first stands for 6.4s, then walks right and back,
- * hopping a pixel every other step. The others turn around now and then; the picking script sets
- * --facing and --delay.
+ * The masthead's game characters (components/masthead-cast.astro) walk along their horizontal strip
+ * using 4-frame left-facing sprite strips synced to integer pixel steps by the controller script.
  */
-[data-walk='idle'] img {
-	scale: var(--facing) 1;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-	[data-walk='pace'] > span {
-		animation:
-			stroll 16s steps(var(--pace)) infinite,
-			stroll-turn 16s steps(1) infinite;
-	}
-
-	[data-walk='pace'] img {
-		animation: stroll-hop 16s step-end infinite;
-	}
-
-	[data-walk='idle'] img {
-		animation: glance 12s steps(1) var(--delay) infinite;
-	}
-}
-
-@keyframes stroll {
-	0%,
-	40%,
-	100% {
-		translate: 0;
-	}
-	50%,
-	90% {
-		translate: calc(var(--pace) * var(--pixel-unit)) 0;
-	}
-}
-
-@keyframes stroll-turn {
-	0%,
-	90%,
-	100% {
-		scale: 1 1;
-	}
-	40% {
-		scale: -1 1;
-	}
-}
-
-@keyframes stroll-hop {
-	0%,
-	41.7%,
-	45%,
-	48.3%,
-	91.7%,
-	95%,
-	98.3% {
-		translate: 0;
-	}
-	40%,
-	43.3%,
-	46.7%,
-	90%,
-	93.3%,
-	96.7% {
-		translate: 0 calc(-1 * var(--pixel-unit));
-	}
-}
-
-@keyframes glance {
-	0%,
-	100% {
-		scale: var(--facing) 1;
-	}
-	70% {
-		scale: calc(-1 * var(--facing)) 1;
-	}
+@utility cast-sprite {
+	background-repeat: no-repeat;
+	image-rendering: pixelated;
+	will-change: background-position, transform;
 }

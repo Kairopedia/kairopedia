@@ -59,29 +59,63 @@ const SHADOWS = {
 }
 const SHADE = 20
 
-/** Writes the cast sprite of a catalog picture to `dest`. */
-export async function writeCastSprite(game, source, dest) {
-	const { data, info: { height, width } } = await sharp(source).ensureAlpha().raw().toBuffer({ resolveWithObject: true })
-	const shades = (SHADOWS[game] ?? []).map(hex => [0, 2, 4].map(at => Number.parseInt(hex.slice(at, at + 2), 16)))
+/** Removes the ground shadow under a sprite in place and closes open shoes when needed. */
+function clearShadow(data, width, height, shades) {
 	const at = (x, y) => (y * width + x) * 4
-	const opaque = (x, y) => x >= 0 && x < width && data[at(x, y) + 3] > 0
+	const opaque = (x, y) => x >= 0 && x < width && y >= 0 && y < height && data[at(x, y) + 3] > 0
 	const isShadow = (x, y) => shades.some(shade => shade.every((value, channel) => Math.abs(data[at(x, y) + channel] - value) <= SHADE))
+	let bottomY = -1
+	for (let y = height - 1; y >= 0 && bottomY === -1; y--) {
+		for (let x = 0; x < width; x++) {
+			if (opaque(x, y)) {
+				bottomY = y
+				break
+			}
+		}
+	}
+	if (bottomY < 0 || shades.length === 0) {
+		return
+	}
 	// The shadow lies under the feet: whole bottom rows, then its ends beside the shoes in the rows
-	// above. Every figure has an outline, so a shoe stops the ends from going further.
+	// above and any shadow patch between separated feet that rests on cleared shadow.
 	const cleared = []
+	const clearedSet = new Set()
 	let floor
-	for (let y = height - 1; y >= height - 4 && shades.length > 0; y--) {
+	const minY = Math.max(0, bottomY - 3)
+	for (let y = bottomY; y >= minY; y--) {
 		const row = [...Array.from({ length: width }).keys()].filter(x => opaque(x, y))
 		const first = row.findIndex(x => !isShadow(x, y))
-		const ends = first === -1 ? row : [...row.slice(0, first), ...row.slice(row.findLastIndex(x => !isShadow(x, y)) + 1)]
-		for (const x of ends) {
-			data[at(x, y) + 3] = 0
-			cleared.push([x, y])
-		}
+		let toClear
 		if (first === -1) {
+			toClear = row
 			floor = y
 		}
-		else if (ends.length === 0) {
+		else {
+			const last = row.findLastIndex(x => !isShadow(x, y))
+			const marked = new Set([
+				...row.slice(0, first),
+				...row.slice(last + 1),
+				...row.filter(x => isShadow(x, y) && clearedSet.has(`${x},${y + 1}`)),
+			])
+			// Propagate horizontally across contiguous shadow spans resting on cleared shadow.
+			for (let x = 0; x < width; x++) {
+				if (opaque(x, y) && isShadow(x, y) && marked.has(x - 1)) {
+					marked.add(x)
+				}
+			}
+			for (let x = width - 1; x >= 0; x--) {
+				if (opaque(x, y) && isShadow(x, y) && marked.has(x + 1)) {
+					marked.add(x)
+				}
+			}
+			toClear = row.filter(x => marked.has(x))
+		}
+		for (const x of toClear) {
+			data[at(x, y) + 3] = 0
+			cleared.push([x, y])
+			clearedSet.add(`${x},${y}`)
+		}
+		if (first !== -1 && toClear.length === 0) {
 			break
 		}
 	}
@@ -113,6 +147,16 @@ export async function writeCastSprite(game, source, dest) {
 	for (const [x, y, outline] of soles.filter(Boolean)) {
 		data.copy(data, at(x, y), at(outline, y - 1), at(outline, y - 1) + 4)
 	}
+}
+
+function gameShades(game) {
+	return (SHADOWS[game] ?? []).map(hex => [0, 2, 4].map(at => Number.parseInt(hex.slice(at, at + 2), 16)))
+}
+
+/** Writes the cast sprite of a catalog picture to `dest`. */
+export async function writeCastSprite(game, source, dest) {
+	const { data, info: { height, width } } = await sharp(source).ensureAlpha().raw().toBuffer({ resolveWithObject: true })
+	clearShadow(data, width, height, gameShades(game))
 
 	let [left, top, right, bottom] = [width, height, -1, -1]
 	for (let y = 0; y < height; y++) {
@@ -131,4 +175,48 @@ export async function writeCastSprite(game, source, dest) {
 		}
 	}
 	await sharp(out, { raw: { channels: 4, height: outHeight, width: outWidth } }).webp({ lossless: true }).toFile(dest)
+}
+
+/** Writes a left-facing, shadowless horizontal walk strip to `dest`, preserving cross-frame alignment. */
+export async function writeCastWalkStrip(game, source, dest, frames = 4) {
+	const { data, info: { height, width } } = await sharp(source).ensureAlpha().raw().toBuffer({ resolveWithObject: true })
+	if (width % frames !== 0) {
+		throw new Error(`Expected walk strip width multiple of ${frames}, got ${width}: ${source}`)
+	}
+	const cellWidth = width / frames
+	const shades = gameShades(game)
+	const cells = []
+	let [left, top, right, bottom] = [cellWidth, height, -1, -1]
+
+	for (let i = 0; i < frames; i++) {
+		const cell = Buffer.alloc(cellWidth * height * 4)
+		for (let y = 0; y < height; y++) {
+			const srcStart = (y * width + i * cellWidth) * 4
+			data.copy(cell, y * cellWidth * 4, srcStart, srcStart + cellWidth * 4)
+		}
+		clearShadow(cell, cellWidth, height, shades)
+		cells.push(cell)
+		for (let y = 0; y < height; y++) {
+			for (let x = 0; x < cellWidth; x++) {
+				if (cell[(y * cellWidth + x) * 4 + 3] > 0) {
+					[left, top, right, bottom] = [Math.min(left, x), Math.min(top, y), Math.max(right, x), Math.max(bottom, y)]
+				}
+			}
+		}
+	}
+
+	const [outWidth, outHeight] = [right - left + 1, bottom - top + 1]
+	const stripWidth = outWidth * frames
+	const out = Buffer.alloc(stripWidth * outHeight * 4)
+	const mirror = FACING_RIGHT.has(game)
+	for (let i = 0; i < frames; i++) {
+		const cell = cells[i]
+		for (let y = 0; y < outHeight; y++) {
+			for (let x = 0; x < outWidth; x++) {
+				const from = ((top + y) * cellWidth + left + (mirror ? outWidth - 1 - x : x)) * 4
+				cell.copy(out, (y * stripWidth + i * outWidth + x) * 4, from, from + 4)
+			}
+		}
+	}
+	await sharp(out, { raw: { channels: 4, height: outHeight, width: stripWidth } }).webp({ lossless: true }).toFile(dest)
 }

@@ -7,7 +7,7 @@ import path from 'node:path'
 import sharp from 'sharp'
 import { it } from 'vitest'
 
-import { writeCastSprite } from '../scripts/cast-sprites.mjs'
+import { writeCastSprite, writeCastWalkStrip } from '../scripts/cast-sprites.mjs'
 
 const COLORS: Record<string, string> = {
 	b: '2040c0', // body
@@ -108,4 +108,75 @@ it('stands every picture looking left on no shadow, keeping shoes that match the
 	await draw(['roo', 'obo', 'ooo'], portrait)
 	await writeCastSprite('cafe-master-story', portrait, path.join(dir, 'portrait.webp'))
 	assert.deepEqual(await read(path.join(dir, 'portrait.webp')), ['oor', 'obo', 'ooo'])
+})
+
+it('clears shadows, mirrors per cell, and keeps cross-frame vertical alignment in walk strips', async () => {
+	// 2 cells of 7x13 (14px wide): cell 0 stands at y=9..12; cell 1 lifts its foot 1px higher (y=8..11).
+	const cell0 = [
+		'.......',
+		'..ooo..',
+		'.orbbo.',
+		'.obbbo.',
+		'.obbbo.',
+		'.obbbo.',
+		'.obbbo.',
+		'.obbbo.',
+		'.obbbo.',
+		'.ogogo.',
+		'sooooos',
+		'sssssss',
+		'.sssss.',
+	]
+	const cell1 = [
+		'..ooo..',
+		'.orbbo.',
+		'.obbbo.',
+		'.obbbo.',
+		'.obbbo.',
+		'.obbbo.',
+		'.obbbo.',
+		'.obbbo.',
+		'.ogogo.',
+		'sooooos',
+		'sssssss',
+		'.sssss.',
+		'.......',
+	]
+	const strip = cell0.map((row, y) => row + cell1[y])
+	const stripPath = path.join(dir, 'walk-strip.png')
+	await draw(strip, stripPath)
+
+	await writeCastWalkStrip('cafe-master-story', stripPath, path.join(dir, 'walk-cafe.webp'), 2)
+	// Shared union height is 11 rows (cell 1 top at row 0..9 + cell 0 bottom at row 1..10); mirrored left within 5px cell.
+	assert.deepEqual(await read(path.join(dir, 'walk-cafe.webp')), [
+		'......ooo.',
+		'.ooo.obbro',
+		'obbroobbbo',
+		'obbboobbbo',
+		'obbboobbbo',
+		'obbboobbbo',
+		'obbboobbbo',
+		'obbboobbbo',
+		'obbboogogo',
+		'ogogoooooo',
+		'ooooo.....',
+	])
+
+	// Also clears shadow pixels sitting between separated stride feet without filling the gap as a sole.
+	const stride = [
+		'.ooo....ooo.',
+		'obbbo..obbbo',
+		'ogogo..ogogo',
+		'sooossssooos',
+		'.ssssssssss.',
+	]
+	const stridePath = path.join(dir, 'stride.png')
+	await draw(stride, stridePath)
+	await writeCastSprite('cafe-master-story', stridePath, path.join(dir, 'stride.webp'))
+	assert.deepEqual(await read(path.join(dir, 'stride.webp')), [
+		'.ooo....ooo.',
+		'obbbo..obbbo',
+		'ogogo..ogogo',
+		'.ooo....ooo.',
+	])
 })

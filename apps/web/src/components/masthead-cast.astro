@@ -4,39 +4,363 @@ import { cn } from '@kairopedia/ui'
 import CharacterCard from '@/components/character-card.astro'
 import { getCharacters, PICK_CHARACTERS_SCRIPT, sampleCharacters } from '@/lib/characters'
 
-// Reserve a short path for the leftmost visible figure, even on narrow screens.
 const UNIT = 2
-const PACE = 12
-const SHOWN = ['flex', 'flex', 'hidden sm:flex', 'hidden md:flex']
+const SHOWN = ['block', 'block', 'hidden sm:block', 'hidden md:block']
 
-// Four of these walk on each visit.
-const pool = sampleCharacters((await getCharacters()).filter(({ fullFigure }) => fullFigure), 'masthead', 32)
-const tallest = Math.max(...pool.map(({ sprite }) => sprite.height))
+const characters = await getCharacters()
+const walkingPool = characters.filter(({ fullFigure, walk }) => fullFigure && walk)
+const pool = sampleCharacters(walkingPool.length >= SHOWN.length ? walkingPool : characters.filter(({ fullFigure }) => fullFigure), 'masthead', 48)
+const tallest = Math.max(...pool.map(({ sprite, walk }) => walk?.height ?? sprite.height))
 ---
 
 {pool.length >= SHOWN.length && (
 	<>
 		<div
-			class="flex shrink-0 items-end gap-1"
+			class="
+				relative w-[108px] shrink-0
+				sm:w-[192px]
+				md:w-[296px]
+			"
 			data-pool={JSON.stringify(pool)}
 			data-unit={UNIT}
-			style={`--pixel-unit:${UNIT}px;--pace:${PACE};height:${tallest * UNIT}px`}
+			style={`--pixel-unit:${UNIT}px;height:${tallest * UNIT}px`}
+			data-masthead-cast
 		>
-			{SHOWN.map((shown, nth) => (
+			{SHOWN.map(shown => (
 				<button
-					class={cn('cursor-pointer items-end', shown)}
+					class={cn(
+						`
+							absolute bottom-0 left-0 cursor-pointer select-none
+							focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-kairo-amber
+						`,
+						shown,
+					)}
 					data-character="body"
-					data-walk={nth === 0 ? 'pace' : 'idle'}
 					popovertarget="character-card"
-					style={nth === 0 ? `padding-right:${PACE * UNIT}px` : undefined}
 					type="button"
 					hidden
 				>
-					<span class="block"><img alt="" class="max-w-none pixel-art" /></span>
+					<span aria-hidden="true" class="block cast-sprite" />
 				</button>
 			))}
 		</div>
 		<script set:html={PICK_CHARACTERS_SCRIPT} is:inline />
 		<CharacterCard />
+		<script>
+			interface Actor {
+				dir: -1 | 1
+				el: HTMLButtonElement
+				frame: number
+				frames: number
+				lastDir: -1 | 1
+				lastFrame: number
+				lastX: number
+				paused: boolean
+				resumeAt: number
+				spriteEl: HTMLElement
+				state: 'idle' | 'walk'
+				stepAccum: number
+				stepMs: number
+				stepsTaken: number
+				targetX: number
+				timer: number
+				w: number
+				x: number
+			}
+
+			const rand = (min: number, max: number) => min + Math.random() * (max - min)
+			const randInt = (min: number, max: number) => Math.floor(min + Math.random() * (max - min + 1))
+			const clamp = (value: number, min: number, max: number) => Math.max(min, Math.min(max, value))
+
+			function initMastheadCast() {
+				const stage = document.querySelector<HTMLElement>('[data-masthead-cast]')
+				if (!stage) {
+					return
+				}
+
+				const unit = Number(stage.dataset.unit ?? '2')
+				const card = document.querySelector<HTMLElement>('#character-card')
+				const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)')
+				let activeCardButton: HTMLElement | undefined
+				let stageW = Math.max(1, Math.floor(stage.clientWidth / unit))
+
+				const buttons = [...stage.querySelectorAll<HTMLButtonElement>('[data-character]')]
+				const actors: Actor[] = buttons.map((el, idx) => {
+					const spriteEl = el.querySelector<HTMLElement>('.cast-sprite')!
+					const x = Number(el.dataset.x ?? '0')
+					const dir = (Number(el.dataset.dir ?? '-1') === 1 ? 1 : -1)
+					const w = Number(el.dataset.w ?? '16')
+					const frames = Number(el.dataset.frames ?? '1')
+					return {
+						dir,
+						el,
+						frame: 0,
+						frames,
+						lastDir: dir,
+						lastFrame: 0,
+						lastX: x,
+						paused: false,
+						resumeAt: 0,
+						spriteEl,
+						state: 'idle',
+						stepAccum: 0,
+						stepMs: rand(74, 88),
+						stepsTaken: 0,
+						targetX: x,
+						timer: rand(900 + idx * 500, 1800 + idx * 900),
+						w,
+						x,
+					}
+				})
+
+				const isVisible = (actor: Actor) => actor.el.offsetParent !== null
+
+				const syncDom = (actor: Actor) => {
+					if (actor.x !== actor.lastX) {
+						actor.el.style.transform = `translate3d(${actor.x * unit}px, 0, 0)`
+						actor.lastX = actor.x
+					}
+					if (actor.dir !== actor.lastDir) {
+						actor.spriteEl.style.transform = actor.dir === 1 ? 'scaleX(-1)' : 'scaleX(1)'
+						actor.lastDir = actor.dir
+					}
+					if (actor.frame !== actor.lastFrame) {
+						actor.spriteEl.style.backgroundPosition = `${-actor.frame * actor.w * unit}px 0px`
+						actor.lastFrame = actor.frame
+					}
+				}
+
+				const stopActor = (actor: Actor, minWait = 1800, maxWait = 4800) => {
+					actor.state = 'idle'
+					actor.frame = 0
+					actor.stepAccum = 0
+					actor.stepsTaken = 0
+					actor.timer = rand(minWait, maxWait)
+				}
+
+				const spreadVisible = () => {
+					stageW = Math.max(1, Math.floor(stage.clientWidth / unit))
+					const visible = actors.filter(isVisible)
+					if (visible.length === 0) {
+						return
+					}
+					const sorted = visible.toSorted((a, b) => a.x - b.x)
+					let minLeft = 0
+					for (const actor of sorted) {
+						const maxX = Math.max(0, stageW - actor.w)
+						const clamped = clamp(actor.x, minLeft, maxX)
+						if (clamped !== actor.x) {
+							actor.x = clamped
+							stopActor(actor, 1000, 2600)
+						}
+						minLeft = actor.x + actor.w + 3
+					}
+					// If tightly packed on the right, push back left so everyone stays inside stageW.
+					let maxRight = stageW
+					for (let i = sorted.length - 1; i >= 0; i--) {
+						const actor = sorted[i]!
+						if (actor.x + actor.w > maxRight) {
+							actor.x = Math.max(0, maxRight - actor.w)
+							stopActor(actor, 1000, 2600)
+						}
+						maxRight = actor.x - 3
+						syncDom(actor)
+					}
+				}
+
+				const pickTargetX = (actor: Actor, visible: Actor[]): number | undefined => {
+					const maxX = Math.max(0, stageW - actor.w)
+					if (maxX < 8) {
+						return undefined
+					}
+					const others = visible.filter(other => other !== actor)
+					let bestX: number | undefined
+					let bestClearance = -1
+					for (let attempt = 0; attempt < 8; attempt++) {
+						const dist = randInt(10, 34)
+						let sign: -1 | 1 = Math.random() < 0.5 ? -1 : 1
+						if (actor.x + sign * 10 < 0 || actor.x + sign * 10 > maxX) {
+							sign = (-sign) as -1 | 1
+						}
+						const cand = clamp(actor.x + sign * dist, 0, maxX)
+						if (Math.abs(cand - actor.x) < 8) {
+							continue
+						}
+						let minGap = Infinity
+						for (const other of others) {
+							const ox = other.state === 'walk' ? other.targetX : other.x
+							const gap = cand >= ox + other.w ? cand - (ox + other.w) : ox - (cand + actor.w)
+							minGap = Math.min(minGap, gap)
+						}
+						if (minGap >= 4) {
+							return cand
+						}
+						if (minGap > bestClearance) {
+							bestClearance = minGap
+							bestX = cand
+						}
+					}
+					return bestClearance >= 1 ? bestX : undefined
+				}
+
+				const wouldCollide = (actor: Actor, nx: number, visible: Actor[]) => {
+					for (const other of visible) {
+						if (other === actor) {
+							continue
+						}
+						const overlaps = actor.dir === 1
+							? nx + actor.w + 3 > other.x && actor.x < other.x + other.w
+							: nx - 3 < other.x + other.w && actor.x + actor.w > other.x
+						if (overlaps) {
+							return true
+						}
+					}
+					return false
+				}
+
+				const isHeld = (actor: Actor, now: number) =>
+					actor.paused
+					|| now < actor.resumeAt
+					|| (card?.matches(':popover-open') === true && activeCardButton === actor.el)
+
+				for (const actor of actors) {
+					actor.el.addEventListener('pointerenter', () => {
+						actor.paused = true
+						stopActor(actor, 1600, 3600)
+						syncDom(actor)
+					})
+					actor.el.addEventListener('pointerleave', () => {
+						actor.paused = false
+						actor.resumeAt = performance.now() + 500
+					})
+					actor.el.addEventListener('focusin', () => {
+						actor.paused = true
+						stopActor(actor, 1600, 3600)
+						syncDom(actor)
+					})
+					actor.el.addEventListener('focusout', () => {
+						actor.paused = false
+						actor.resumeAt = performance.now() + 500
+					})
+					actor.el.addEventListener('click', () => {
+						activeCardButton = actor.el
+						stopActor(actor, 2000, 4200)
+						syncDom(actor)
+					})
+				}
+
+				card?.addEventListener('toggle', (event) => {
+					if ((event as ToggleEvent).newState === 'closed' && activeCardButton) {
+						const closedActor = actors.find(actor => actor.el === activeCardButton)
+						activeCardButton = undefined
+						if (closedActor) {
+							closedActor.resumeAt = performance.now() + 500
+						}
+					}
+				})
+
+				const ro = new ResizeObserver(() => {
+					spreadVisible()
+				})
+				ro.observe(stage)
+
+				let rafId = 0
+				let lastTime = performance.now()
+
+				const tick = (now: number) => {
+					rafId = requestAnimationFrame(tick)
+					if (document.hidden || motionQuery.matches) {
+						lastTime = now
+						return
+					}
+					const dt = Math.min(now - lastTime, 100)
+					lastTime = now
+					const visible = actors.filter(isVisible)
+					const maxWalkers = visible.length <= 2 ? 1 : 2
+					let walkingCount = visible.filter(actor => actor.state === 'walk').length
+
+					for (const actor of visible) {
+						if (isHeld(actor, now)) {
+							if (actor.frame !== 0 || actor.state === 'walk') {
+								stopActor(actor, 1200, 2600)
+								syncDom(actor)
+							}
+							continue
+						}
+
+						if (actor.state === 'idle') {
+							actor.timer -= dt
+							if (actor.timer > 0) {
+								continue
+							}
+							if (actor.frames > 1 && walkingCount < maxWalkers && Math.random() < 0.72) {
+								const targetX = pickTargetX(actor, visible)
+								if (targetX !== undefined && targetX !== actor.x) {
+									actor.dir = targetX > actor.x ? 1 : -1
+									actor.targetX = targetX
+									actor.state = 'walk'
+									actor.stepsTaken = 0
+									actor.stepAccum = 0
+									actor.frame = 1
+									walkingCount++
+									syncDom(actor)
+									continue
+								}
+							}
+							actor.dir = (-actor.dir) as -1 | 1
+							actor.timer = rand(1800, 4200)
+							syncDom(actor)
+							continue
+						}
+
+						actor.stepAccum += dt
+						while (actor.stepAccum >= actor.stepMs && actor.state === 'walk') {
+							actor.stepAccum -= actor.stepMs
+							const nx = actor.x + actor.dir
+							const maxX = Math.max(0, stageW - actor.w)
+							if (nx < 0 || nx > maxX || wouldCollide(actor, nx, visible)) {
+								stopActor(actor, 1400, 2800)
+								walkingCount = Math.max(0, walkingCount - 1)
+								break
+							}
+							actor.x = nx
+							actor.stepsTaken++
+							actor.frame = ((actor.stepsTaken + 1) >> 1) % actor.frames
+							if (actor.x === actor.targetX) {
+								stopActor(actor, 2400, 6200)
+								walkingCount = Math.max(0, walkingCount - 1)
+								break
+							}
+						}
+						syncDom(actor)
+					}
+				}
+
+				const syncMotionPreference = () => {
+					if (motionQuery.matches) {
+						cancelAnimationFrame(rafId)
+						rafId = 0
+						for (const actor of actors) {
+							stopActor(actor)
+							syncDom(actor)
+						}
+					}
+					else if (!rafId) {
+						lastTime = performance.now()
+						rafId = requestAnimationFrame(tick)
+					}
+				}
+
+				document.addEventListener('visibilitychange', () => {
+					if (!document.hidden) {
+						lastTime = performance.now()
+					}
+				})
+				motionQuery.addEventListener('change', syncMotionPreference)
+				syncMotionPreference()
+			}
+
+			initMastheadCast()
+		</script>
 	</>
 )}

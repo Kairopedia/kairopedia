@@ -14,6 +14,11 @@ const sprites = import.meta.glob<ImageMetadata>('../cast-sprites/*/*/*.webp', {
 	import: 'default',
 })
 
+const walkSprites = import.meta.glob<ImageMetadata>('../cast-walks/*/*/*.webp', {
+	eager: true,
+	import: 'default',
+})
+
 /** A whole standing figure is at least this many times as tall as it is wide. */
 const FIGURE_RATIO = 1.6
 /** Games that draw their people squat, and the ratio their standing figures reach. */
@@ -40,6 +45,7 @@ export interface Character {
 	note?: string
 	sprite: { height: number, src: string, width: number }
 	typeLabel: string
+	walk?: { frames: number, height: number, src: string, width: number }
 }
 
 let library: Promise<Character[]> | undefined
@@ -56,6 +62,7 @@ async function loadCharacters(): Promise<Character[]> {
 			const catalog = catalogs[type]
 			for (const item of catalog?.items ?? []) {
 				const sprite = sprites[`../cast-sprites/${game.id}/${type}/${item.id}.webp`]
+				const walk = walkSprites[`../cast-walks/${game.id}/${type}/${item.id}.webp`]
 				const picture = catalogIcon(game.id, type, item.id)
 				if (!sprite || !picture) {
 					continue
@@ -83,6 +90,7 @@ async function loadCharacters(): Promise<Character[]> {
 					...(item.description && { note: pickText(item.description) }),
 					sprite: { height: sprite.height, src: sprite.src, width: sprite.width },
 					typeLabel: catalog?.label ?? CATALOG_TYPE_LABELS[type],
+					...(walk && { walk: { frames: 4, height: walk.height, src: walk.src, width: Math.round(walk.width / 4) } }),
 				})
 			}
 		}
@@ -113,20 +121,55 @@ export const PICK_CHARACTERS_SCRIPT = `(() => {
 	const box = document.currentScript.previousElementSibling
 	const pool = JSON.parse(box.dataset.pool)
 	const unit = Number(box.dataset.unit)
-	const left = pool.map((_, index) => index)
-	for (const button of box.querySelectorAll('[data-character]')) {
-		const index = left.splice(Math.floor(Math.random() * left.length), 1)[0]
-		const { game, name, sprite } = pool[index]
-		const image = button.querySelector('img')
-		image.src = sprite.src
-		image.width = sprite.width * unit
-		image.height = sprite.height * unit
-		image.parentElement.style.width = sprite.width * unit + 'px'
-		image.parentElement.style.height = sprite.height * unit + 'px'
-		button.dataset.index = index
+	const buttons = [...box.querySelectorAll('[data-character]')]
+	let remaining = pool.map((_, index) => index)
+	const usedGames = new Set()
+	const picks = []
+	for (let i = 0; i < buttons.length; i++) {
+		const fresh = remaining.filter(idx => !usedGames.has(pool[idx].game))
+		const bag = fresh.length ? fresh : remaining
+		const chosen = bag[Math.floor(Math.random() * bag.length)]
+		remaining = remaining.filter(idx => idx !== chosen)
+		usedGames.add(pool[chosen].game)
+		picks.push(chosen)
+	}
+	const stageW = box.clientWidth > 0
+		? Math.floor(box.clientWidth / unit)
+		: (window.innerWidth >= 768 ? 148 : window.innerWidth >= 640 ? 96 : 54)
+	const visIndices = buttons.map((b, i) => (getComputedStyle(b).display === 'none' ? -1 : i)).filter(i => i >= 0)
+	const visCount = Math.max(visIndices.length, 1)
+	let prevRight = -3
+	for (let i = 0; i < buttons.length; i++) {
+		const button = buttons[i]
+		const index = picks[i]
+		const { game, name, sprite, walk } = pool[index]
+		const frameSpec = walk || { frames: 1, height: sprite.height, src: sprite.src, width: sprite.width }
+		const spriteEl = button.querySelector('.cast-sprite')
+		spriteEl.style.width = frameSpec.width * unit + 'px'
+		spriteEl.style.height = frameSpec.height * unit + 'px'
+		spriteEl.style.backgroundImage = 'url(' + JSON.stringify(frameSpec.src) + ')'
+		spriteEl.style.backgroundSize = (frameSpec.frames * 100) + '% 100%'
+		spriteEl.style.backgroundPosition = '0px 0px'
+		const dir = Math.random() < 0.5 ? -1 : 1
+		spriteEl.style.transform = dir === 1 ? 'scaleX(-1)' : 'scaleX(1)'
+		const maxX = Math.max(0, stageW - frameSpec.width)
+		let x
+		const visPos = visIndices.indexOf(i)
+		if (visPos >= 0) {
+			const zone = stageW / visCount
+			const ideal = Math.round((visPos + 0.5) * zone - frameSpec.width / 2 + (Math.random() * 4 - 2))
+			x = Math.max(prevRight + 3, Math.min(maxX, ideal))
+			prevRight = x + frameSpec.width
+		} else {
+			x = Math.max(0, Math.min(Math.max(0, 148 - frameSpec.width), Math.round((i + 0.5) * (148 / buttons.length) - frameSpec.width / 2)))
+		}
+		button.style.transform = 'translate3d(' + (x * unit) + 'px, 0, 0)'
+		button.dataset.index = String(index)
+		button.dataset.x = String(x)
+		button.dataset.dir = String(dir)
+		button.dataset.w = String(frameSpec.width)
+		button.dataset.frames = String(frameSpec.frames)
 		button.setAttribute('aria-label', name + '（' + game + '）')
-		button.style.setProperty('--facing', Math.random() < 0.5 ? -1 : 1)
-		button.style.setProperty('--delay', -Math.random() * 12 + 's')
 		button.hidden = false
 	}
 })()`
