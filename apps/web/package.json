@@ -9,8 +9,8 @@
 		"sync:icons": "node scripts/sync-game-icons.mjs",
 		"dev": "pnpm sync:icons && astro dev",
 		"build": "pnpm sync:icons && astro build && pagefind --site dist",
-		"deploy": "wrangler deploy",
-		"deploy:preview": "wrangler versions upload",
+		"deploy": "cf deploy ./dist",
+		"deploy:preview": "cf previews deploy ./dist",
 		"preview": "astro preview",
 		"test": "vitest run",
 		"typecheck": "astro check",
@@ -39,6 +39,7 @@
 		"@types/react": "catalog:react",
 		"@types/react-dom": "catalog:react",
 		"@withxat/eslint-config": "catalog:devtool",
+		"cf": "catalog:devtool",
 		"eslint": "catalog:devtool",
 		"jiti": "catalog:devtool",
 		"pagefind": "catalog:astro",
@@ -46,7 +47,6 @@
 		"remark-cjk-friendly-gfm-strikethrough": "catalog:astro",
 		"sharp": "catalog:astro",
 		"typescript": "catalog:devtool",
-		"vitest": "catalog:devtool",
-		"wrangler": "catalog:devtool"
+		"vitest": "catalog:devtool"
 	}
 }

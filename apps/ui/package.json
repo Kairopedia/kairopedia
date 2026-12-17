@@ -10,8 +10,8 @@
 		"sync:icons": "node scripts/sync-demo-icons.mjs",
 		"dev": "pnpm sync:icons && astro dev --port 4322",
 		"build": "pnpm sync:icons && astro build",
-		"deploy": "wrangler deploy",
-		"deploy:preview": "wrangler versions upload",
+		"deploy": "cf deploy ./dist",
+		"deploy:preview": "cf previews deploy ./dist",
 		"preview": "astro preview --port 4322",
 		"typecheck": "astro check",
 		"lint": "eslint"
@@ -35,9 +35,9 @@
 		"@types/react": "catalog:react",
 		"@types/react-dom": "catalog:react",
 		"@withxat/eslint-config": "catalog:devtool",
+		"cf": "catalog:devtool",
 		"eslint": "catalog:devtool",
 		"jiti": "catalog:devtool",
-		"typescript": "catalog:devtool",
-		"wrangler": "catalog:devtool"
+		"typescript": "catalog:devtool"
 	}
 }

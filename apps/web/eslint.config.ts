@@ -1,7 +1,7 @@
 import { xat } from '@withxat/eslint-config'
 
 export default xat({
-	ignores: ['dist/**/*', '.astro/**/*'],
+	ignores: ['dist/**/*', '.astro/**/*', '.cloudflare/**/*'],
 	react: true,
 	tailwindcss: true,
 }, {
