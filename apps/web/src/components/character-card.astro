@@ -3,7 +3,7 @@ import { buttonVariants, PixelArrowRightIcon } from '@kairopedia/ui'
 ---
 
 <div
-	class="m-0 w-72 max-w-[calc(100vw-1rem)] pixel-popup bg-kairo-paper p-4 text-sm text-kairo-ink"
+	class="m-0 w-max max-w-[min(18rem,calc(100vw-1rem))] pixel-popup bg-kairo-paper p-4 text-sm text-kairo-ink"
 	id="character-card"
 	data-pagefind-ignore
 	popover
@@ -78,7 +78,9 @@ import { buttonVariants, PixelArrowRightIcon } from '@kairopedia/ui'
 		slot<HTMLAnchorElement>('href').href = character.href
 	}
 
-	// Each button opens this card with popovertarget; its click comes first, so fill the card for it.
+	// Each button names this card as its popovertarget, so a second click on it toggles the card shut.
+	// Any other click on a button shows that character here: the card is as wide as its content, so
+	// it has to be filled and open before it can be centered under the button.
 	document.addEventListener('click', (event) => {
 		const button = (event.target as Element).closest<HTMLElement>('[data-character]')
 		if (!button) {
@@ -88,16 +90,16 @@ import { buttonVariants, PixelArrowRightIcon } from '@kairopedia/ui'
 		if (open && button === owner) {
 			return
 		}
-		if (open) {
-			// The button would toggle the card shut; show its character in place instead.
-			event.preventDefault()
-		}
+		event.preventDefault()
 		owner = button
 		const pool = JSON.parse(button.closest<HTMLElement>('[data-pool]')!.dataset.pool!) as Character[]
 		fill(pool[Number(button.dataset.index)]!)
-		const { bottom, left } = button.getBoundingClientRect()
-		const width = Math.min(288, innerWidth - 16)
-		card.style.inset = `${bottom + GAP}px auto auto ${Math.max(GAP, Math.min(left, innerWidth - width - GAP))}px`
+		if (!open) {
+			card.showPopover()
+		}
+		const { bottom, left, width } = button.getBoundingClientRect()
+		const centered = Math.round(left + (width - card.offsetWidth) / 2)
+		card.style.inset = `${Math.round(bottom) + GAP}px auto auto ${Math.max(GAP, Math.min(centered, innerWidth - card.offsetWidth - GAP))}px`
 	})
 
 	// The card is placed under its button, so it closes once the page moves away from it.
