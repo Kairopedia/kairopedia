@@ -122,7 +122,7 @@ const seriesLabel = game.series ? (SERIES_LABELS[game.series] ?? game.series) : 
 
 // Same-theme recommendations (excluding self & series siblings, staying within the same archive group)
 const currentArchiveGroup = getGameArchiveGroup(game)
-const META_TAGS = new Set(['classic', 'new-release'])
+const META_TAGS = new Set(['classic', 'f2p', 'new-release', 'online'])
 const seriesIdSet = new Set(seriesGames.map(item => item.game.id))
 const gameThemeTags = new Set(game.tags.filter(tag => !META_TAGS.has(tag)))
 const sameThemeGames = allGames
@@ -588,7 +588,9 @@ const jsonLd = {
 							<Separator dashed />
 							<div class="flex flex-wrap gap-1.5">
 								{game.tags.map(tag => (
-									<Badge variant="default">{formatTag(tag)}</Badge>
+									<Badge variant={tag === 'online' ? 'violet' : tag === 'f2p' ? 'sky' : 'default'}>
+										{formatTag(tag)}
+									</Badge>
 								))}
 							</div>
 						</>

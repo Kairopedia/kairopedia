@@ -84,12 +84,13 @@
 
 - [x] **第十三批攻略深化（15 款）**：[12 款经营与冒险作品](https://linear.app/xat/issue/XAT-501)和[3 款重点作品](https://linear.app/xat/issue/XAT-500)各新增 3 条问答，串联解锁顺序、预算和布局。新增 251 条图鉴、172 组反查：《魔王城物语》可按道具找喜欢它的怪物，《冒险村物语2》可按设施找赠送者，《南国度假岛物语》可按购买后的目的地找商品和店铺。共 41 款支持反查。资料未列出的赠送时机不作推断，新增内容待实机验证。
 
-- [x] **全量词条、问答与官方简中对齐**：101 款作品建档、官方截图全覆盖（101/101，支持 Steam/iPhone 分平台标签），累计 54,485 条图鉴词条（83 款）、33,526 组相性/组合（69 款）、2,035 条玩法问答（84 款，独立问答 Tab）；64 款图鉴及多款重点问答对齐官方简中译名；彻底清理 legacy-source 来源，全部改为游戏本体数据或 WikiWiki（3 款无 Switch 备份作品撤下旧来源词条待后续重录）。
-- [x] **图鉴配图管线与版权隔离**：版本化 64 款作品的图鉴切图导出规则（`packages/data/scripts/catalog-images/`），发布 13,099 张无损 WebP 配图覆盖 64 款作品，集中隔离于 `kairosoft-assets/` 并附版权与撤下说明；页头与刊头接入游戏内角色。
-- [x] **站点新板块与编者吐槽**：上线 `/archive`（早期档案）、`/devlog`（开发日志）、`/maker`（像素小人生成器），切换粉色书本站点图标，支持词条编者吐槽（`editorComment` + 25 款表情）。
+- [x] **全量词条、问答与官方简中对齐**：101 款作品完成三大分区——**77 款主作品库**（76 已发售 + 1 待发售）、**8 款暂无简中**（`/unlocalized` 仅基础档案）、**16 款早期档案**（`/archive` 仅基础档案）；主线已发售 76 作 100% 覆盖词条（53,112 条）与玩法问答（独立 Tab），彻底清理 legacy-source 来源并重录《飞空艇探险物语》，全部改为游戏本体数据或 WikiWiki。
+- [x] **图鉴配图管线与版权隔离**：66 款买断单机 / 主机 / DX 主线作品已 100% 完成配图（含 `fashion-mall-story` 与 `skyship-quest-story`，共发布 14,851 张无损 WebP），集中隔离于 `kairosoft-assets/` 并附版权与撤下说明；页头与刊头接入游戏内角色。
+- [x] **纯移动端 F2P 细分标记**：剩余 10 款纯移动端 F2P 作品已拆分为 **4 款偏单机免费内购**（`f2p`：`bonbon-cakery`、`dream-town-story`、`pocket-league-story-2`、`magicians-saga`）与 **6 款强联网网游**（`online`：`kingdom-adventurers`、`quest-town-saga`、`the-ramen-sensei-2`、`grand-prix-story-2`、`skyforce-unite`、`social-dev-story`，已标注「联网网游」分类并暂缓推进）。
+- [x] **站点新板块与编者吐槽**：上线 `/archive`（早期档案）、`/unlocalized`（暂无简中）、`/devlog`（开发日志）、`/maker`（像素小人生成器），切换粉色书本站点图标，支持词条编者吐槽（`editorComment` + 25 款表情）。
 
-- [ ] **图鉴配图补齐**：补全 19 款有词条但无配图的作品（含 `fashion-mall-story`、`skyship-quest-story` 两款 Switch/Steam 作及 17 款纯移动端作），并提升已有 64 款中低覆盖率作品的出图比例（当前合计 32.9%）。
-- [ ] **数据缺口与实机核验**：重录撤下 legacy-source 后的 3 款作品（`thrift-store-story`、`fish-pond-park`、`skyship-quest-story`），收尾 13 款问答中的「暂译」条目，待《乌龙派出所~阿两的商店街物语~》发售后建档，并逐步推进实机核验（`verified: true`）。
+- [ ] **偏单机 F2P 补图与低覆盖率补图**：优先推进 4 款偏单机免费内购作品（`bonbon-cakery`、`dream-town-story`、`pocket-league-story-2`、`magicians-saga`）的 APK 解包补图与暂译校对，并继续提升 11 款覆盖率低于 10% 作品的出图比例（暂缓 6 款 `online` 强联网网游）。
+- [ ] **数据缺口与实机核验**：清理《漫画道场物语》（`the-manga-works`）等剩余「暂译」条目，待《乌龙派出所~阿两的商店街物语~》发售后建档，并逐步推进实机核验（`verified: true`）。
 - [ ] **内容充实**：扩充长文攻略（当前 1 篇）、站点资讯（当前 0 篇）、Devlog 与词条编者吐槽。
 
 ### P2 社区与多语言

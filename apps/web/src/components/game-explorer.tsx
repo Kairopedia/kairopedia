@@ -568,7 +568,7 @@ export function GameExplorer({ games, yearRange }: GameExplorerProps) {
 						"
 						>
 							{visibleGames.map((game) => {
-								const primaryTag = game.tags.find(tag => tag !== 'new-release' && tag !== 'classic')
+								const primaryTag = game.tags.find(tag => tag !== 'new-release' && tag !== 'classic' && tag !== 'online' && tag !== 'f2p')
 									?? game.tags[0]
 								const maxVisiblePlatforms = game.platforms.length <= 5 ? 5 : 4
 								const shownPlatforms = game.platforms.slice(0, maxVisiblePlatforms)
@@ -637,7 +637,7 @@ export function GameExplorer({ games, yearRange }: GameExplorerProps) {
 														</div>
 													</div>
 
-													<div className="mt-2.5 min-w-0 flex-1 space-y-0.5">
+													<div className="mt-2.5 min-w-0 flex-1 space-y-1">
 														<h3 className="
 															line-clamp-2 text-[13.5px]/snug font-semibold text-balance text-kairo-ink transition-colors
 															group-hover:text-kairo-amber-deep
@@ -646,6 +646,20 @@ export function GameExplorer({ games, yearRange }: GameExplorerProps) {
 														>
 															{game.name}
 														</h3>
+														{(game.tags.includes('online') || game.tags.includes('f2p')) && (
+															<div className="flex flex-wrap items-center gap-1">
+																{game.tags.includes('online') && (
+																	<Badge className="px-1.5 py-0 text-[10px]" variant="violet">
+																		联网网游
+																	</Badge>
+																)}
+																{game.tags.includes('f2p') && (
+																	<Badge className="px-1.5 py-0 text-[10px]" variant="sky">
+																		免费内购
+																	</Badge>
+																)}
+															</div>
+														)}
 													</div>
 
 													<div className="mt-3 flex items-center justify-between gap-2 border-t border-kairo-border-hairline/70 pt-2.5">

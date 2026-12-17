@@ -165,6 +165,16 @@ const toolTab = activeTab === 'catalog' || activeTab === 'combos' || activeTab =
 								{release.month}
 							</Badge>
 						)}
+						{game.tags.includes('online') && (
+							<Badge className="text-[11px]" variant="violet">
+								联网网游
+							</Badge>
+						)}
+						{game.tags.includes('f2p') && (
+							<Badge className="text-[11px]" variant="sky">
+								免费内购
+							</Badge>
+						)}
 					</div>
 					<div class="
 						mt-2 flex flex-wrap items-center gap-1

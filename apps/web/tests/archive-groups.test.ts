@@ -85,5 +85,31 @@ describe('game archive groups', () => {
 		])
 		assert.equal(mainIds.includes('kochikame-shopping-street'), true)
 		assert.equal(mainIds.length, 77)
+
+		const onlineIds = bundles
+			.filter(bundle => bundle.game.tags.includes('online'))
+			.map(bundle => bundle.game.id)
+			.toSorted()
+		const f2pIds = bundles
+			.filter(bundle => bundle.game.tags.includes('f2p'))
+			.map(bundle => bundle.game.id)
+			.toSorted()
+
+		assert.deepEqual(onlineIds, [
+			'grand-prix-story-2',
+			'kingdom-adventurers',
+			'quest-town-saga',
+			'skyforce-unite',
+			'social-dev-story',
+			'the-ramen-sensei-2',
+		])
+		assert.deepEqual(f2pIds, [
+			'bonbon-cakery',
+			'dream-town-story',
+			'magicians-saga',
+			'pocket-league-story-2',
+		])
+		assert.equal(onlineIds.every(id => mainIds.includes(id)), true)
+		assert.equal(f2pIds.every(id => mainIds.includes(id)), true)
 	})
 })
