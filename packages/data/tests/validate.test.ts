@@ -17,7 +17,7 @@ describe('validateGamesDir', () => {
 	it('only accepts up to two distinct highlights from the catalog’s own stats', () => {
 		const catalog = {
 			game: 'demo-game',
-			items: [{ id: 'park', names: { 'zh-Hans': '公园' }, stats: { cost: 0, size: '2×1', time: 5 }, verified: false }],
+			items: [{ id: 'park', names: { 'zh-Hans': '公园' }, stats: { cost: 0, size: '2×1', time: 5 } }],
 			type: 'facility',
 		}
 		expect(catalogFileSchema.parse({ ...catalog, highlights: ['size', 'cost'] }).highlights).toEqual(['size', 'cost'])
@@ -175,7 +175,6 @@ describe('validateGamesDir', () => {
 					names: { 'zh-Hans': '测试游戏' },
 					releases: [],
 					tags: [],
-					verified: false,
 				}),
 			)
 			await writeFile(
@@ -183,10 +182,10 @@ describe('validateGamesDir', () => {
 				JSON.stringify({
 					game: 'demo-game',
 					items: [
-						{ id: 'rpg', names: { 'zh-Hans': 'RPG' }, source: 'Switch 版游戏数据：xls/English.lproj/genre.txt 第 1 行', tags: [], verified: false },
-						{ id: 'racing', names: { 'zh-Hans': '竞速' }, source: 'Android 2.5.9 genre.txt ID 1', sourceVersion: '2.5.9', tags: [], verified: false },
-						{ id: 'puzzle', names: { 'zh-Hans': '益智' }, source: 'Android 1.6.4 genre.txt ID 2', sourceVersion: 'Android 1.6.4', tags: [], verified: false },
-						{ id: 'sim', names: { 'zh-Hans': '模拟' }, source: 'https://wikiwiki.jp/kairoparknew/demo/1', tags: [], verified: false },
+						{ id: 'rpg', names: { 'zh-Hans': 'RPG' }, source: 'Switch 版游戏数据：xls/English.lproj/genre.txt 第 1 行', tags: [] },
+						{ id: 'racing', names: { 'zh-Hans': '竞速' }, source: 'Android 2.5.9 genre.txt ID 1', sourceVersion: '2.5.9', tags: [] },
+						{ id: 'puzzle', names: { 'zh-Hans': '益智' }, source: 'Android 1.6.4 genre.txt ID 2', sourceVersion: 'Android 1.6.4', tags: [] },
+						{ id: 'sim', names: { 'zh-Hans': '模拟' }, source: 'https://wikiwiki.jp/kairoparknew/demo/1', tags: [] },
 					],
 					type: 'genre',
 				}),
@@ -209,7 +208,6 @@ describe('validateGamesDir', () => {
 								{ id: 'does-not-exist', type: 'genre' },
 							],
 							rating: 'great',
-							verified: false,
 						},
 					],
 					game: 'demo-game',
@@ -247,7 +245,6 @@ describe('validateGamesDir', () => {
 					names: { 'zh-Hans': '测试游戏' },
 					releases: [],
 					tags: [],
-					verified: false,
 				}),
 			)
 			await writeFile(

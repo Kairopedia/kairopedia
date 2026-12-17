@@ -10,7 +10,7 @@ if (issues.length) {
 	throw new Error(issues.map(issue => `${issue.file}: ${issue.message}`).join('\n'))
 }
 
-const rows = [['作品', 'ID', '收录分区', '玩法形态', '已有分类及条数', '图鉴数', '组合数', '问答数', '实机已核验', '示例数', '图鉴无逐条来源', '组合无逐条来源', '官网', '问答来源', '图鉴及组合来源', '档案来源说明']]
+const rows = [['作品', 'ID', '收录分区', '玩法形态', '已有分类及条数', '图鉴数', '组合数', '问答数', '示例数', '图鉴无逐条来源', '组合无逐条来源', '官网', '问答来源', '图鉴及组合来源', '档案来源说明']]
 for (const { catalogs, combos, game, official } of bundles) {
 	const isRetro = game.releases.length > 0 && game.releases.every(rel => rel.platform === 'pc' || rel.platform === 'mobile-jp')
 	const isNonZh = !isRetro && game.appStore.length > 0 && !game.appStore.some(listing => listing.languages.includes('zh-Hans'))
@@ -39,7 +39,6 @@ for (const { catalogs, combos, game, official } of bundles) {
 		String(items.length),
 		String(pairs.length),
 		String(basics.topics.flatMap(topic => topic.entries).length),
-		String(records.filter(row => row.verified).length),
 		String(records.filter(row => row.source?.includes('脚手架')).length),
 		String(items.filter(row => !row.source).length),
 		String(pairs.filter(row => !row.source).length),

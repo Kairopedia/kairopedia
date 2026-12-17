@@ -21,9 +21,9 @@ packages/data/games/<game-id>/
 └── combos.json           # 可选相性组合表
 ```
 
-每作在 `game.json` 的 `catalogTypes` 中声明图鉴分类和顺序。图鉴顶层的 `label` 指定本作的表名，省略时沿用通用分类名。继承费用、结算计分等没有对应分类的规则表使用 `mechanic`。外部资料在每条 `source` 中填写对应的完整 HTTP(S) 链接，页面会合并同一表内的重复链接。未经实机核对的资料标为 `verified: false`。
+每作在 `game.json` 的 `catalogTypes` 中声明图鉴分类和顺序。图鉴顶层的 `label` 指定本作的表名，省略时沿用通用分类名。继承费用、结算计分等没有对应分类的规则表使用 `mechanic`。外部资料在每条 `source` 中填写对应的完整 HTTP(S) 链接，页面会合并同一表内的重复链接。
 
-从游戏文件整理的条目用 `sourceVersion` 写明读的是哪个版本，只写平台和版本号。Switch 版写基础包合并的更新版本，例如 `Switch v7`；Android 版写安装包的版本，例如 `Android 1.6.4`。文件、表名和行号写进 `source`。出处引了游戏文件却没有 `sourceVersion`，或格式不符时，`pnpm validate` 会报错。版本、文件名和行号只供维护者核对，不写入公开备注或列名。页面只从出处中提取 WikiWiki 作品链接。版本数据或攻略对照不能代替实机验证，只有在游戏内复现后才能标为 `verified: true`。
+从游戏文件整理的条目用 `sourceVersion` 写明读的是哪个版本，只写平台和版本号。Switch 版写基础包合并的更新版本，例如 `Switch v7`；Android 版写安装包的版本，例如 `Android 1.6.4`。文件、表名和行号写进 `source`。出处引了游戏文件却没有 `sourceVersion`，或格式不符时，`pnpm validate` 会报错。版本、文件名和行号只供维护者核对，不写入公开备注或列名。页面只从出处中提取 WikiWiki 作品链接。直接读取自游戏文件与语言包的条目以游戏数据本身为准，无需额外人工实机复核。
 
 各图鉴可用 `columns` 按显示顺序为 `stats` 字段指定 `label` 和可选的 `suffix`，例如 `school.json` 的 `cost` 表示升级费用，`research.json` 的 `cost` 表示研究费用。未指定的字段沿用通用列定义。玩法问答另存于 `content/guides/basics/<game-id>.json`。游戏版本、数据表和 ID 写进分类或单条问答的 `source`，不要写进标题、问题或答案。
 
@@ -66,6 +66,6 @@ Switch 版的批次由 `packages/data/scripts/catalog-images/` 生成。`catalog
 
 ## 生成补录清单
 
-在仓库根目录运行 `node packages/data/scripts/coverage.ts > coverage.csv`。脚本先校验全部游戏数据，再直接按本仓库的 `packages/data/games/*` 与 `content/guides/basics/*` 汇总各作的收录分区、玩法形态、已有分类及条数、图鉴数、组合数、问答数、实机已核验数、来源完整度与官网信息。
+在仓库根目录运行 `node packages/data/scripts/coverage.ts > coverage.csv`。脚本先校验全部游戏数据，再直接按本仓库的 `packages/data/games/*` 与 `content/guides/basics/*` 汇总各作的收录分区、玩法形态、已有分类及条数、图鉴数、组合数、问答数、来源完整度与官网信息。
 
-无逐条来源的记录仍可能有作品级说明；示例数按来源中明确标有「脚手架」的图鉴和组合统计；报告不检查链接是否可访问，也不代表实机核验。
+无逐条来源的记录仍可能有作品级说明；示例数按来源中明确标有「脚手架」的图鉴和组合统计；报告不检查链接是否可访问。

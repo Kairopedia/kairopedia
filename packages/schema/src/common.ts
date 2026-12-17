@@ -80,7 +80,6 @@ export const verificationMetaSchema = z.object({
 	note: z.string().min(1).optional(),
 	source: z.string().min(1).optional(),
 	sourceVersion: z.string().min(1).optional(),
-	verified: z.boolean().default(false),
 })
 
 export type AccentColor = z.infer<typeof accentColorSchema>

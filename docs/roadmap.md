@@ -21,7 +21,7 @@
 
 ### 2. Schema 与结构化数据（含真实官方图标）
 - `@kairopedia/schema`：基于 Zod v4，自动导出 JSON Schema；已支持 `switch2` 平台、`character` / `dish` / `furniture` / `ingredient` 目录类型、作品主题色 `accent`、App Store 条目列表（`appStore`：日版 / 国际版 / 国区代理版 / DX / SP / Arcade 各条目的 ID、上架地区、首发日、收费方式与支持语言）及本地图标文件名（`icon`）。
-- `@kairopedia/data`：完成跨文件 ID 引用校验与图标文件存在性校验，并建立首批 3 款代表作骨架（`verified: false`，待实测补全）：
+- `@kairopedia/data`：完成跨文件 ID 引用校验与图标文件存在性校验，并建立首批 3 款代表作骨架：
   - `game-dev-story`（《游戏发展国++》：2 元素研发搭配）
   - `hot-springs-story-2`（《温泉物语2》：两座设施之间的相性）
   - `one-piece-grand-gourmet`（《ONE PIECE 海洋盛宴》：2026 年 10 月新作联名目录）
@@ -65,7 +65,7 @@
 - [x] **暗色模式**：补齐 Kairo-UI 与主站的 Light / Dark / System 主题切换（`ThemeToggle` + 零闪烁首屏脚本）与暖可可暗色配色（含平台图标亮/暗自适应品牌色）。
 - [x] **`cmdk` 细节优化**：将「作品直达」权重置于「全站正文」之前，方便按作品名瞬时跳转。
 - [x] **开罗全系列作品索引**：基于开罗官网（`kairosoft.net/game/`）、Apple App Store 与 Steam 官方公开元数据完成 **101 款开罗全系列作品（1996–2026）** 基础档案、全平台发售年表（PC / 功能机 / iOS / Android / Switch / Switch 2 / Steam / PS4 / Xbox）与官方图标收录。
-- [x] **建立[资料补录清单](../packages/data/README.md#生成补录清单)**：通过覆盖率脚本汇总全站 101 款作品的收录分区、分类条数、来源完整度与实机核验进度，辅助分批补录。进度见 [XAT-497](https://linear.app/xat/issue/XAT-497)。
+- [x] **建立[资料补录清单](../packages/data/README.md#生成补录清单)**：通过覆盖率脚本汇总全站 101 款作品的收录分区、分类条数与来源完整度，辅助分批补录。进度见 [XAT-497](https://linear.app/xat/issue/XAT-497)。
 - [x] **分批补录图鉴与相性**：[XAT-501](https://linear.app/xat/issue/XAT-501) 首批 7 款新增 497 条图鉴、68 组相性。第二批补录《朋友艺能社》19 件周边、《开拓神秘岛》91 种怪物和《冲刺！赛车物语2》62 件零件。均附逐条出处，待实机核验。
 - [x] **替换示例数据**：《温泉物语2》按[相性辞典](https://wikiwiki.jp/kairoparknew/onsen2/05)整理 56 条规则，按和室与洋室展开为 65 对；《ONE PIECE 海洋盛宴》补录[草帽一行人](https://wikiwiki.jp/kairoparknew/op-restaurant/07)的 10 名伙伴及能力。均待实机核验。
 - [x] **[首批 3 款重点作品](https://linear.app/xat/issue/XAT-500)**：《游戏开发物语》补齐 295 条图鉴与 551 组相性的逐条出处，按日文攻略保留 79 种题材，未混入其他资料中的「跳绳」「宇宙」。《口袋学院物语3》将 30 名教师从角色表分出并补充聘用条件，核对 66 组景点。《温泉物语2》新增 109 条客层，牛仔和滑雪情侣的解锁条件有来源分歧，待实测。
@@ -88,18 +88,13 @@
 - [x] **图鉴配图管线与版权隔离**：70 款作品（含 66 款买断单机 / 主机 / DX 全清与 4 款偏单机 F2P，共发布 16,475 张无损 WebP），集中隔离于 `kairosoft-assets/` 并附版权与撤下说明；页头与刊头接入游戏内角色。
 - [x] **纯移动端 F2P 细分标记**：剩余 10 款纯移动端 F2P 作品已拆分为 **4 款偏单机免费内购**（`f2p`：`bonbon-cakery`、`dream-town-story`、`pocket-league-story-2`、`magicians-saga`）与 **6 款强联网网游**（`online`：`kingdom-adventurers`、`quest-town-saga`、`the-ramen-sensei-2`、`grand-prix-story-2`、`skyforce-unite`、`social-dev-story`，已标注「联网网游」分类并暂缓推进）。
 - [x] **站点新板块与编者吐槽**：上线 `/archive`（早期档案）、`/unlocalized`（暂无简中）、`/devlog`（开发日志）、`/maker`（像素小人生成器），切换粉色书本站点图标，支持词条编者吐槽（`editorComment` + 25 款表情）。
+- [x] **4 款偏单机 F2P 补图与官中对齐**：《创意蛋糕店》（v2.2.8，111 图）、《魔法师大冒险》（v1.4.2，361 图）、《冠军足球2》（v2.2.8，316 图）、《箱庭都市》（v2.3.1，836 图）全部完成配图提取与官方简繁译名对齐；排除无官中作品与暂缓的 6 款网游后，主线作品暂译清理收官。
+- [x] **数据溯源与构建工具升级**：全量游戏文件来源条目强制校验 `sourceVersion`（平台与版本号），移除不再需要的 `verified` 实机复核字段；部署工具链由 `wrangler` 迁移至 Cloudflare `cf` CLI（`cloudflare.config.ts`）。
 
-### 当前正在推进（4 款偏单机 F2P 补图与官中校对）
+### 当前剩余 P1 待办
 
-| 作品 ID | 作品名 | APK 版本 | 状态 | 进度摘要 |
-| --- | --- | --- | --- | --- |
-| `bonbon-cakery` | 《创意蛋糕店》 | v2.2.8 | ✅ 已完成 | 111 张无损 WebP 配图 + 官中 `okashi_SC.csv` 对齐、问答暂译清零 |
-| `magicians-saga` | 《魔法师大冒险》 | v1.4.2 | ✅ 已完成 | 361 张无损 WebP 配图（设施 11、角色 66、装备 203、怪物 81）+ 官中 `Wizardquest_SC.csv`/`TC` 对齐、10 目录与问答暂译清零 |
-| `pocket-league-story-2` | 《冠军足球2》 | v2.2.8 | ✅ 已完成 | 316 张无损 WebP 配图（设施 14、赞助商 36、道具 84、天赋 18、球员 138、教练 26）+ 官中 `soccer2_SC.csv`/`TC` 对齐、14 目录与问答暂译清零 |
-| `dream-town-story` | 《箱庭都市》 | v2.3.1 | ✅ 已完成 | 836 张无损 WebP 配图（角色 306、设施 269、道具 208、交通工具 30、宠物 23）+ 官中 `MiniatureTowns_SC.csv`/`TC` 对齐、12 目录与问答暂译清零 |
-
-- [ ] **低覆盖率作品补图**：4 款偏单机免费内购（F2P）已全部收工，后续重点提升 11 款覆盖率低于 10% 作品的出图比例（暂缓 6 款 `online` 强联网网游）。
-- [ ] **数据缺口与实机核验**：清理《漫画道场物语》（`the-manga-works`）等剩余「暂译」条目，待《乌龙派出所~阿两的商店街物语~》发售后建档，并逐步推进实机核验（`verified: true`）。
+- [ ] **低覆盖率作品补图**：提升 11 款覆盖率低于 10% 作品的出图比例（6 款 `online` 强联网网游继续暂缓）。
+- [ ] **新作建档**：待《乌龙派出所~阿两的商店街物语~》发售后建档。
 - [ ] **内容充实**：扩充长文攻略（当前 1 篇）、站点资讯（当前 0 篇）、Devlog 与词条编者吐槽。
 
 ### P2 社区与多语言
