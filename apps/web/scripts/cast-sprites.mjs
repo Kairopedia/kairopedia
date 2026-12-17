@@ -1,18 +1,13 @@
 import { Buffer } from 'node:buffer'
-import path from 'node:path'
 
 import sharp from 'sharp'
 
 /*
  * The walking cast (components/masthead-cast.astro) and the character list (pages/characters.astro)
  * show every game's people alike: looking left, standing on nothing. Catalog art keeps each game's
- * own pose, so this writes a separate cast sprite for each whole figure.
+ * own pose, so this writes a separate cast sprite for each of their pictures. src/lib/characters.ts
+ * picks the whole figures that walk.
  */
-
-/** Bust portraits made as tall as a standing figure by something on the head. */
-const BUSTS = new Set([
-	'magazine-mogul/character-c12', // the Sports Club award presenter, a football over its head
-])
 
 /** Games whose exported people look to the right. Their cast sprites are mirrored. */
 const FACING_RIGHT = new Set([
@@ -61,13 +56,9 @@ const SHADOWS = {
 }
 const SHADE = 20
 
-/** Writes the cast sprite of a catalog picture to `dest`, unless the picture is not a whole figure. */
+/** Writes the cast sprite of a catalog picture to `dest`. */
 export async function writeCastSprite(game, source, dest) {
 	const { data, info: { height, width } } = await sharp(source).ensureAlpha().raw().toBuffer({ resolveWithObject: true })
-	// Portraits, groups and animals are wider than a standing person.
-	if (height < width * 1.6 || BUSTS.has(`${game}/${path.basename(source, path.extname(source))}`)) {
-		return
-	}
 	const shades = (SHADOWS[game] ?? []).map(hex => [0, 2, 4].map(at => Number.parseInt(hex.slice(at, at + 2), 16)))
 	const at = (x, y) => (y * width + x) * 4
 	const opaque = (x, y) => x >= 0 && x < width && data[at(x, y) + 3] > 0

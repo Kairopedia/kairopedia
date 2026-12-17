@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { Buffer } from 'node:buffer'
-import { existsSync, mkdtempSync } from 'node:fs'
+import { mkdtempSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 
@@ -49,7 +49,7 @@ const FIGURE = [
 	'.sssss.',
 ]
 
-it('stands every whole figure looking left on no shadow, keeping shoes that match the shadow', async () => {
+it('stands every picture looking left on no shadow, keeping shoes that match the shadow', async () => {
 	const source = path.join(dir, 'figure.png')
 	await draw(FIGURE, source)
 
@@ -82,8 +82,9 @@ it('stands every whole figure looking left on no shadow, keeping shoes that matc
 		'ooooo',
 	])
 
+	// A portrait is no standing figure, and is still a member of the cast.
 	const portrait = path.join(dir, 'portrait.png')
-	await draw(['ooo', 'obo', 'ooo'], portrait)
+	await draw(['roo', 'obo', 'ooo'], portrait)
 	await writeCastSprite('cafe-master-story', portrait, path.join(dir, 'portrait.webp'))
-	assert.equal(existsSync(path.join(dir, 'portrait.webp')), false)
+	assert.deepEqual(await read(path.join(dir, 'portrait.webp')), ['oor', 'obo', 'ooo'])
 })

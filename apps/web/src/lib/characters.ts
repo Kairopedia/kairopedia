@@ -1,22 +1,30 @@
 import type { CatalogType } from '@kairopedia/schema'
 import type { ImageMetadata } from 'astro'
 
+import { catalogIcon } from '@/lib/catalog-icon'
 import { getAllGames, getGameIconUrl } from '@/lib/data'
 import { CATALOG_CATEGORY_LABELS, CATALOG_STAT_META, CATALOG_TYPE_LABELS, formatStatValue, pickText } from '@/lib/i18n'
 
 /** Catalogs whose pictures are the people a player meets in the game. */
 const PEOPLE: CatalogType[] = ['staff', 'character', 'customer']
 
-// scripts/cast-sprites.mjs draws every whole figure among them looking left, without a ground shadow.
+// scripts/cast-sprites.mjs draws each of their pictures looking left, without a ground shadow.
 const sprites = import.meta.glob<ImageMetadata>('../cast-sprites/*/*/*.webp', {
 	eager: true,
 	import: 'default',
 })
 
+/** Bust portraits made as tall as a standing figure by something on the head. */
+const BUSTS = new Set([
+	'magazine-mogul/character-c12', // the Sports Club award presenter, a football over its head
+])
+
 /** A game character and its cast sprite, for the masthead cast and the character list. */
 export interface Character {
 	alt?: string
 	facts: [label: string, value: string][]
+	/** A whole standing figure, tall enough to walk. Portraits, groups and animals are wider. */
+	fullFigure: boolean
 	game: string
 	gameHref: string
 	gameIcon?: string
@@ -41,7 +49,8 @@ async function loadCharacters(): Promise<Character[]> {
 			const catalog = catalogs[type]
 			for (const item of catalog?.items ?? []) {
 				const sprite = sprites[`../cast-sprites/${game.id}/${type}/${item.id}.webp`]
-				if (!sprite) {
+				const picture = catalogIcon(game.id, type, item.id)
+				if (!sprite || !picture) {
 					continue
 				}
 				const name = pickText(item.names)
@@ -57,6 +66,8 @@ async function loadCharacters(): Promise<Character[]> {
 				characters.push({
 					...(alt && { alt }),
 					facts,
+					// Measured on the catalog picture, whose proportions the cast sprite changes by dropping the shadow.
+					fullFigure: picture.height >= picture.width * 1.6 && !BUSTS.has(`${game.id}/${item.id}`),
 					game: pickText(game.names),
 					gameHref: `/games/${game.id}`,
 					gameIcon: getGameIconUrl(game),

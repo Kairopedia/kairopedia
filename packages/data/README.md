@@ -62,7 +62,7 @@ Switch 版的批次由 `packages/data/scripts/catalog-images/` 生成。`catalog
 
 云端没有本机的游戏包和导入清单。更新配图时，先运行 `pnpm --filter @kairopedia/web sync:icons`，再用 `apps/web/src/catalog-preview/<game>/` 整目录替换 `kairosoft-assets/catalog/<game>/`，仅提交已核验的网页 WebP。没有本地清单的作品使用这份发布图，仍按当前图鉴分类和词条 ID 过滤。
 
-发布图集中存放在仓库根目录的 [`kairosoft-assets/`](../../kairosoft-assets/README.md)，只用于识别词条和角色，归 © Kairosoft 及相应权利方所有，不适用开放数据或代码许可。店员、角色和顾客分类里的全身像同时进入首页走动的角色和 `/characters` 角色一览。构建时另存一份朝左站、去掉脚下阴影的版本，不改图鉴配图；接入人物朝右或脚下带阴影的新作品时，在 `apps/web/scripts/cast-sprites.mjs` 登记朝向和阴影颜色。撤下某款作品的素材时，同时移除该作的本地 `combo-icons/` 和 `kairosoft-assets/catalog/<game>/` 后重新部署。
+发布图集中存放在仓库根目录的 [`kairosoft-assets/`](../../kairosoft-assets/README.md)，只用于识别词条和角色，归 © Kairosoft 及相应权利方所有，不适用开放数据或代码许可。店员、角色和顾客分类的配图都进入 `/characters` 角色一览，其中的全身像（高度不小于宽度的 1.6 倍）还会在首页刊头走动。构建时另存一份朝左站、去掉脚下阴影的版本，不改图鉴配图；接入人物朝右或脚下带阴影的新作品时，在 `apps/web/scripts/cast-sprites.mjs` 登记朝向和阴影颜色。撤下某款作品的素材时，同时移除该作的本地 `combo-icons/` 和 `kairosoft-assets/catalog/<game>/` 后重新部署。
 
 ## 生成补录清单
 

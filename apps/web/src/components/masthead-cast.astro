@@ -10,7 +10,7 @@ const PACE = 12
 const SHOWN = ['flex', 'flex', 'hidden sm:flex', 'hidden md:flex']
 
 // Four of these walk on each visit.
-const pool = sampleCharacters(await getCharacters(), 'masthead', 32)
+const pool = sampleCharacters((await getCharacters()).filter(({ fullFigure }) => fullFigure), 'masthead', 32)
 const tallest = Math.max(...pool.map(({ sprite }) => sprite.height))
 ---
 

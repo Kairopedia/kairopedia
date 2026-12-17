@@ -26,7 +26,7 @@ const casts = (await getAllGames())
 ---
 
 <BaseLayout
-	description={`Kairopedia 角色一览：${casts.length} 款开罗游戏里 ${characters.length} 位员工、角色和顾客的像素全身像。`}
+	description={`Kairopedia 角色一览：${casts.length} 款开罗游戏里 ${characters.length} 位员工、角色和顾客的像素形象。`}
 	title="角色一览"
 >
 	<div class="space-y-8">
@@ -53,7 +53,7 @@ const casts = (await getAllGames())
 			</div>
 
 			<p class="max-w-2xl text-sm/relaxed text-kairo-ink-muted">
-				各作品图鉴里的员工、角色和顾客，都换成朝左站、脚下不带阴影的样子，和首页右上角走动的是同一批。点一下角色可以跳到它的图鉴词条。
+				各作品图鉴里有配图的员工、角色和顾客都在这里，统一朝左、脚下不带阴影。首页右上角走动的小人就从其中的全身像里挑。点一下角色可以跳到它的图鉴词条。
 			</p>
 
 			<div class="flex flex-wrap items-center gap-2 pt-1">
@@ -85,7 +85,7 @@ const casts = (await getAllGames())
 					</h2>
 					<ul class="flex flex-wrap items-end gap-x-1 gap-y-4">
 						{people.map(({ alt, href, name, sprite }) => (
-							<li class="w-18">
+							<li style={`width:max(4.5rem,${sprite.width * UNIT}px)`}>
 								<a
 									class="
 										group flex flex-col items-center gap-1 text-kairo-ink no-underline
