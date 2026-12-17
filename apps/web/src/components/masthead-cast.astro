@@ -1,6 +1,7 @@
 ---
 import { cn } from '@kairopedia/ui'
 
+import CharacterCard from '@/components/character-card.astro'
 import { getCharacters, isFullFigure, PICK_CHARACTERS_SCRIPT, sampleCharacters } from '@/lib/characters'
 
 // Reserve a short path for the leftmost visible figure, even on narrow screens.
@@ -36,5 +37,6 @@ const tallest = Math.max(...pool.map(({ sprite }) => sprite.height))
 			))}
 		</div>
 		<script set:html={PICK_CHARACTERS_SCRIPT} is:inline />
+		<CharacterCard />
 	</>
 )}

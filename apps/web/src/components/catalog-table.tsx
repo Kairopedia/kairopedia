@@ -51,6 +51,7 @@ export interface CatalogRowView {
 	altNames?: string
 	category?: string
 	description?: string
+	editorComment?: { sticker: CatalogIcon, text: string }
 	great?: string
 	id: string
 	image?: CatalogIcon
@@ -163,7 +164,7 @@ export function CatalogTable({ accent = 'amber', comboLabel, gameName, groups: p
 			return null
 		}
 		const search = catalogSearch(query)
-		const match = (row: CatalogRowView) => search([row.name, row.variant, row.altNames, row.traditionalName, ...row.otherNames?.map(item => item.name) ?? [], row.id, row.category, row.unlock, row.note, row.description, ...Object.values(row.stats)])
+		const match = (row: CatalogRowView) => search([row.name, row.variant, row.altNames, row.traditionalName, ...row.otherNames?.map(item => item.name) ?? [], row.id, row.category, row.unlock, row.note, row.description, row.editorComment?.text, ...Object.values(row.stats)])
 		return new Map(groups.map(item => [item.type, item.rows.filter(match)]))
 	}, [exact, groups, query])
 	const matches = useMemo(() => {

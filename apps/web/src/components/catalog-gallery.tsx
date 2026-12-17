@@ -280,6 +280,21 @@ export function CatalogDetail({ accent, comboLabel, group: root, groups, index, 
 					"
 					key={`${group.type}:${active.id}`}
 				>
+					{active.editorComment && (
+						<aside className="flex items-center gap-3 border-b border-kairo-border-hairline px-4 py-2">
+							<img alt="Xat" className="shrink-0 pixel-art" {...active.editorComment.sticker} />
+							<div>
+								<h3 className={`
+									text-xs font-semibold
+									${style.text}
+								`}
+								>
+									编者吐槽
+								</h3>
+								<p className="mt-1 text-sm/5">{active.editorComment.text}</p>
+							</div>
+						</aside>
+					)}
 					{image && (
 						<div className="flex flex-col items-center gap-1 bg-kairo-surface py-2">
 							<div className="flex min-h-16 w-full items-center overflow-x-auto">

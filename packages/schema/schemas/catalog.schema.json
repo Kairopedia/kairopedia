@@ -89,6 +89,49 @@
 							"zh-Hans"
 						]
 					},
+					"editorComment": {
+						"type": "object",
+						"properties": {
+							"sticker": {
+								"default": "xat",
+								"type": "string",
+								"enum": [
+									"xat",
+									"laugh",
+									"love",
+									"shy",
+									"wink",
+									"puzzled",
+									"shocked",
+									"speechless",
+									"sweat",
+									"cry",
+									"angry",
+									"sleepy",
+									"dizzy",
+									"trophy",
+									"gift",
+									"letter",
+									"wand",
+									"magnifier",
+									"camera",
+									"boba",
+									"ice-cream",
+									"rice-ball",
+									"flag",
+									"coffee",
+									"flask"
+								]
+							},
+							"text": {
+								"type": "string",
+								"minLength": 1
+							}
+						},
+						"required": [
+							"text"
+						]
+					},
 					"id": {
 						"type": "string",
 						"pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"

@@ -4,9 +4,7 @@ import type { SearchGameItem } from '@/components/search-modal'
 import { Badge, KAIRO_THEME_INIT_SCRIPT } from '@kairopedia/ui'
 import { ThemeToggle } from '@kairopedia/ui/theme-toggle'
 
-import CharacterCard from '@/components/character-card.astro'
 import { SearchModal } from '@/components/search-modal'
-import { getCharacters, PICK_CHARACTERS_SCRIPT, sampleCharacters } from '@/lib/characters'
 import { getAllGames, getComboTabLabel, getGameIconUrl, getInitialRelease, getSearchAliases } from '@/lib/data'
 import { formatTag, pickText } from '@/lib/i18n'
 import { getNews } from '@/lib/news'
@@ -32,12 +30,6 @@ const fullTitle = formatPageTitle(title)
 const canonicalUrl = new URL(Astro.url.pathname, SITE.url).toString()
 const pathname = Astro.url.pathname
 const hasNews = (await getNews()).length > 0
-// Each page offers its own few heads; one is picked per visit. The box below fits 20×18 sprite pixels.
-const headPool = sampleCharacters(
-	(await getCharacters()).filter(({ sprite }) => sprite.width <= 20 && sprite.head <= 18),
-	pathname,
-	8,
-)
 
 const NAV_ITEMS = [
 	{
@@ -124,57 +116,34 @@ const searchGames: SearchGameItem[] = allGames.map(bundle => ({
 			"
 			>
 				<div class="flex min-w-0 items-center gap-3">
-					<div class="
-						inline-flex shrink-0 items-center gap-2
-						sm:gap-2.5
-					"
+					<a
+						class="
+							inline-flex shrink-0 items-center gap-2 text-kairo-ink no-underline
+							hover:no-underline
+							sm:gap-2.5
+						"
+						href="/"
 					>
-						{headPool.length > 0 && (
-							<>
-								<div class="-mx-1 flex h-9 w-10 items-end justify-center" data-pool={JSON.stringify(headPool)} data-unit="2">
-									<button
-										class="
-											cursor-pointer rounded-[3px] transition-transform duration-100 ease-pixel
-											hover:-translate-y-0.5
-										"
-										data-character="head"
-										popovertarget="character-card"
-										type="button"
-										hidden
-									>
-										<span class="block overflow-hidden"><img alt="" class="max-w-none pixel-art" /></span>
-									</button>
-								</div>
-								<script set:html={PICK_CHARACTERS_SCRIPT} is:inline />
-							</>
-						)}
-						<a
-							class="
-								inline-flex items-center text-kairo-ink no-underline
-								hover:no-underline
+						<img alt="" class="pixel-art" height="32" src="/favicon.svg" width="32" />
+						<span class="inline-flex items-center gap-2">
+							<span class="
+								font-pixel-en text-[13px] tracking-tight text-kairo-ink
+								sm:text-sm
 							"
-							href="/"
-						>
-							<span class="inline-flex items-center gap-2">
-								<span class="
-									font-pixel-en text-[13px] tracking-tight text-kairo-ink
-									sm:text-sm
-								"
-								>
-									KAIROPEDIA
-								</span>
-								<Badge
-									className="
-										hidden
-										lg:inline-flex
-									"
-									variant="amber"
-								>
-									开罗百科
-								</Badge>
+							>
+								KAIROPEDIA
 							</span>
-						</a>
-					</div>
+							<Badge
+								className="
+									hidden
+									lg:inline-flex
+								"
+								variant="amber"
+							>
+								开罗百科
+							</Badge>
+						</span>
+					</a>
 
 					<span
 						class="
@@ -229,7 +198,6 @@ const searchGames: SearchGameItem[] = allGames.map(bundle => ({
 				</div>
 			</div>
 		</header>
-		<CharacterCard />
 
 		<!-- Optional full-bleed banner slot (per-game accent header band) -->
 		<slot name="banner" />

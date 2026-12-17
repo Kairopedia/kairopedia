@@ -9,7 +9,7 @@ import { CatalogTable } from '@/components/catalog-table'
 import GameHeader from '@/components/game-header.astro'
 import ResultFallback from '@/components/result-fallback.astro'
 import BaseLayout from '@/layouts/base-layout.astro'
-import { catalogIcon } from '@/lib/catalog-icon'
+import { catalogIcon, editorSticker } from '@/lib/catalog-icon'
 import { PAGE_SIZE } from '@/lib/catalog-results'
 import { labelVariants } from '@/lib/catalog-variants'
 import { getAllGames, getComboTabLabel, getGameStats, getOtherNames } from '@/lib/data'
@@ -86,6 +86,10 @@ const groups: CatalogGroupView[] = game.catalogTypes.flatMap((type) => {
 				...(counts && { total: counts.total }),
 				...(showGreat && counts?.great && { great: `${greatLabel} ${counts.great}` }),
 				...(item.description && { description: pickText(item.description) }),
+				...(item.editorComment && { editorComment: {
+					sticker: editorSticker(item.editorComment.sticker),
+					text: item.editorComment.text,
+				} }),
 				id: item.id,
 				...(image && { image }),
 				...(scene && { scene }),

@@ -1,5 +1,16 @@
 import type { ImageMetadata } from 'astro'
 
+const stickers = import.meta.glob<ImageMetadata>('../../../../kairosoft-assets/editor/*.png', {
+	eager: true,
+	import: 'default',
+})
+
+export function editorSticker(name: string) {
+	const image = stickers[`../../../../kairosoft-assets/editor/${name}.png`]!
+	const scale = name === 'xat' ? 3 : 2
+	return { height: image.height * scale, src: image.src, width: image.width * scale }
+}
+
 const icons = import.meta.glob<ImageMetadata>('../catalog-preview/*/*/*.webp', {
 	eager: true,
 	import: 'default',

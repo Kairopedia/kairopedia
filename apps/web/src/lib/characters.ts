@@ -7,7 +7,7 @@ import { CATALOG_CATEGORY_LABELS, CATALOG_STAT_META, CATALOG_TYPE_LABELS, pickTe
 /** Catalogs whose pictures are the people a player meets in the game. */
 const PEOPLE: CatalogType[] = ['staff', 'character', 'customer']
 
-/** A game character with its in-game sprite, as the header and masthead show it and its card describes it. */
+/** A game character and its in-game sprite for the homepage cast. */
 export interface Character {
 	alt?: string
 	facts: [label: string, value: string][]
@@ -17,8 +17,7 @@ export interface Character {
 	href: string
 	name: string
 	note?: string
-	/** In sprite pixels. The top `head` rows show only the head. */
-	sprite: { head: number, height: number, src: string, width: number }
+	sprite: { height: number, src: string, width: number }
 	typeLabel: string
 }
 
@@ -61,8 +60,7 @@ async function loadCharacters(): Promise<Character[]> {
 					href: `/games/${game.id}/catalog?type=${type}&q=${encodeURIComponent(name)}`,
 					name,
 					...(item.description && { note: pickText(item.description) }),
-					// Sprites no taller than a head and a bit are portraits already; full figures are about two heads tall.
-					sprite: { head: height <= width * 1.25 ? height : width, height, src: icon.src, width },
+					sprite: { height, src: icon.src, width },
 					typeLabel: catalog?.label ?? CATALOG_TYPE_LABELS[type],
 				})
 			}
@@ -92,9 +90,8 @@ export function sampleCharacters(characters: Character[], seed: string, count: n
 
 /**
  * Gives each `[data-character]` button in the element just before this script a different character
- * from its `data-pool`, drawn at `data-unit` CSS pixels per sprite pixel. A `head` button shows only
- * the head. It runs inline so the pick shows on first paint; components/character-card.astro opens a
- * button's card.
+ * from its `data-pool`, drawn at `data-unit` CSS pixels per sprite pixel. It runs inline so the
+ * pick shows on first paint; components/character-card.astro opens a button's card.
  */
 export const PICK_CHARACTERS_SCRIPT = `(() => {
 	const box = document.currentScript.previousElementSibling
@@ -109,7 +106,7 @@ export const PICK_CHARACTERS_SCRIPT = `(() => {
 		image.width = sprite.width * unit
 		image.height = sprite.height * unit
 		image.parentElement.style.width = sprite.width * unit + 'px'
-		image.parentElement.style.height = (button.dataset.character === 'head' ? sprite.head : sprite.height) * unit + 'px'
+		image.parentElement.style.height = sprite.height * unit + 'px'
 		button.dataset.index = index
 		button.setAttribute('aria-label', name + '（' + game + '）')
 		button.style.setProperty('--facing', Math.random() < 0.5 ? -1 : 1)
