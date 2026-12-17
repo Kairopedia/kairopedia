@@ -1,5 +1,6 @@
 import type { CatalogType } from '@kairopedia/schema'
 
+import { existsSync } from 'node:fs'
 import { readFile } from 'node:fs/promises'
 import path from 'node:path'
 
@@ -74,7 +75,9 @@ if (issues.length) {
 const rows = [['作品', 'ID', '已有分类及条数', '对照状态', '未匹配分类（待核）', '需判断如何建表', '图鉴数', '组合数', '问答数', '示例数', '图鉴无逐条来源', '组合无逐条来源', '官网', '问答来源', '图鉴及组合来源', '档案来源说明', '候选分类', '独立调查来源', '版本限制与补录重点']]
 for (const { catalogs, combos, game, official } of bundles) {
 	const file = path.join(root, 'content/guides/basics', `${game.id}.json`)
-	const basics: { sources: string[], topics: { entries: unknown[] }[] } = JSON.parse(await readFile(file, 'utf8'))
+	const basics: { sources: string[], topics: { entries: unknown[] }[] } = existsSync(file)
+		? JSON.parse(await readFile(file, 'utf8'))
+		: { sources: [], topics: [] }
 	const items = Object.values(catalogs).flatMap(catalog => catalog.items)
 	const pairs = combos?.combos ?? []
 	const records = [...items, ...pairs]
