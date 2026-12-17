@@ -4,7 +4,7 @@ import { Badge, PixelArrowRightIcon } from '@kairopedia/ui'
 
 export interface FeedItem {
 	badgeVariant: NonNullable<BadgeProps['variant']>
-	category: 'devlog' | 'news' | 'update'
+	category: 'devlog' | 'guide' | 'news'
 	dateLabel: string
 	href: string
 	kind: string

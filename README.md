@@ -43,7 +43,7 @@ pnpm lint         # 代码规范与格式检查
 pnpm test         # 运行单元测试
 ```
 
-首页的「最新动态」和刊头日期从 Git 历史读取各作品数据的更新日期。Cloudflare Workers Builds 默认浅克隆仓库，构建命令前要加 `git fetch --unshallow &&`，否则首页只能拿到最近一次提交的日期。
+首页刊头日期从 Git 历史读取最近一次数据更新日期。
 
 ---
 

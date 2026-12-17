@@ -14,11 +14,11 @@ import BaseLayout from '@/layouts/base-layout.astro'
 import {
 	getAllGames,
 	getComboTabLabel,
-	getDataUpdateLog,
 	getGameIconUrl,
 	getGameStats,
 	getGuideHref,
 	getInitialRelease,
+	getLatestDataUpdateDate,
 	getSearchAliases,
 	isBasicInfoOnlyGame,
 	isNonZhHansGame,
@@ -109,9 +109,9 @@ const latestContentDate = [
 ]
 	.toSorted((a, b) => b.getTime() - a.getTime())[0]
 
-const dataLog = getDataUpdateLog(new Set(games.map(bundle => bundle.game.id)))
+const latestDataDate = getLatestDataUpdateDate()
 
-const latestDateStr = [dataLog.latestDate, latestContentDate && formatDate(latestContentDate)]
+const latestDateStr = [latestDataDate, latestContentDate && formatDate(latestContentDate)]
 	.filter(date => date !== undefined)
 	.toSorted()
 	.at(-1) ?? '2026-12-09'
@@ -144,7 +144,7 @@ const contentUpdates: FeedItem[] = [
 		const linkedGame = gameById.get(entry.data.game)
 		return {
 			badgeVariant: 'emerald' as const,
-			category: 'update' as const,
+			category: 'guide' as const,
 			dateLabel: formatDate(entry.data.updated ?? entry.data.date),
 			href: getGuideHref(entry),
 			kind: '攻略',
@@ -153,30 +153,6 @@ const contentUpdates: FeedItem[] = [
 		}
 	}),
 ].toSorted((a, b) => b.dateLabel.localeCompare(a.dateLabel))
-
-const dataUpdates: FeedItem[] = [...dataLog.gameDates].flatMap(([id, date]) => {
-	const game = explorerGames.find(item => item.id === id)
-	if (!game) {
-		return []
-	}
-	const counts = [
-		game.catalogItemCount > 0 && `${formatNumber(game.catalogItemCount)} 条词条`,
-		game.hasCombos && `${formatNumber(game.comboCount)} 条组合`,
-	].filter(Boolean)
-	return [{
-		badgeVariant: 'amber' as const,
-		category: 'update' as const,
-		dateLabel: date,
-		href: `/games/${id}`,
-		kind: '数据更新',
-		subject: game.name,
-		title: counts.length > 0 ? counts.join(' · ') : '官方基础档案',
-	}]
-})
-
-// Content goes first so a news post or devlog wins a same-day tie.
-const feedItems = [...contentUpdates, ...dataUpdates]
-	.toSorted((a, b) => b.dateLabel.localeCompare(a.dateLabel))
 
 const initialDateIso = new Intl.DateTimeFormat('en-CA', {
 	day: '2-digit',
@@ -369,7 +345,7 @@ for (const bundle of mainGames) {
 		sm:mt-3
 	"
 	>
-		<RecentFeed items={feedItems} totalDevlogCount={devlogs.length} totalNewsCount={news.length} />
+		<RecentFeed items={contentUpdates} totalDevlogCount={devlogs.length} totalNewsCount={news.length} />
 	</div>
 
 	<!-- Full-Width Mobile-First Responsive Game Grid (2 -> 3 -> 4 cols) -->
