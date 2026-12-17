@@ -1,4 +1,5 @@
 import { Buffer } from 'node:buffer'
+import path from 'node:path'
 
 import sharp from 'sharp'
 
@@ -59,8 +60,34 @@ const SHADOWS = {
 }
 const SHADE = 20
 
-/** Removes the ground shadow under a sprite in place and closes open shoes when needed. */
-function clearShadow(data, width, height, shades) {
+/**
+ * The colors of the soles a game draws itself, as the last row of a foot. The shadow only lies under
+ * such a foot, so it needs no closing.
+ */
+const SOLES = {
+	'ninja-village': ['643a0a', '472005'], // the villagers' sandals
+}
+
+/**
+ * Pictures that stand on no shadow and whose own colors would pass for one. They are kept as drawn.
+ */
+const UNSHADOWED = {
+	'convenience-stories': ['customer-cu34'], // the ghost, gray down to the tip of its tail
+}
+
+/**
+ * Pictures whose shoes have exactly the colors of the shadow they stand on. Nothing between their
+ * feet is taken for shadow.
+ */
+const SHADOW_COLORED_SHOES = {
+	'biz-builder-delux': ['customer-c52', 'customer-c54'],
+}
+
+/**
+ * Removes the ground shadow under a sprite in place and closes open shoes when needed. `ground`
+ * collects the colors the shadow shows, for the frames of one walk to share.
+ */
+function clearShadow(data, width, height, { drawnSoles, shades, shadowColoredShoes }, ground = new Set()) {
 	const at = (x, y) => (y * width + x) * 4
 	const opaque = (x, y) => x >= 0 && x < width && y >= 0 && y < height && data[at(x, y) + 3] > 0
 	const isShadow = (x, y) => shades.some(shade => shade.every((value, channel) => Math.abs(data[at(x, y) + channel] - value) <= SHADE))
@@ -77,7 +104,14 @@ function clearShadow(data, width, height, shades) {
 		return
 	}
 	// The shadow lies under the feet: whole bottom rows, then its ends beside the shoes in the rows
-	// above and any shadow patch between separated feet that rests on cleared shadow.
+	// above and any shadow patch between separated feet that rests on cleared shadow. Gray shoes stand
+	// on the shadow too and pass for it, so a patch only counts when all of it has the shadow's own
+	// colors: the game's, and those this shadow has shown in its whole rows and ends. A shoe mixes in
+	// grays of its own.
+	const color = (x, y) => data.readUIntBE(at(x, y), 3)
+	for (const [r, g, b] of shades) {
+		ground.add((r << 16) | (g << 8) | b)
+	}
 	const cleared = []
 	const clearedSet = new Set()
 	let floor
@@ -89,26 +123,31 @@ function clearShadow(data, width, height, shades) {
 		if (first === -1) {
 			toClear = row
 			floor = y
+			for (const x of row) {
+				ground.add(color(x, y))
+			}
 		}
 		else {
 			const last = row.findLastIndex(x => !isShadow(x, y))
-			const marked = new Set([
-				...row.slice(0, first),
-				...row.slice(last + 1),
-				...row.filter(x => isShadow(x, y) && clearedSet.has(`${x},${y + 1}`)),
-			])
-			// Propagate horizontally across contiguous shadow spans resting on cleared shadow.
-			for (let x = 0; x < width; x++) {
-				if (opaque(x, y) && isShadow(x, y) && marked.has(x - 1)) {
-					marked.add(x)
+			const ends = [...row.slice(0, first), ...row.slice(last + 1)]
+			for (const x of ends) {
+				ground.add(color(x, y))
+			}
+			toClear = [...ends]
+			const patches = []
+			for (const x of row.slice(first, last + 1).filter(x => isShadow(x, y))) {
+				if (patches.at(-1)?.at(-1) === x - 1) {
+					patches.at(-1).push(x)
+				}
+				else {
+					patches.push([x])
 				}
 			}
-			for (let x = width - 1; x >= 0; x--) {
-				if (opaque(x, y) && isShadow(x, y) && marked.has(x + 1)) {
-					marked.add(x)
+			for (const patch of shadowColoredShoes ? [] : patches) {
+				if (patch.some(x => clearedSet.has(`${x},${y + 1}`)) && patch.every(x => ground.has(color(x, y)))) {
+					toClear.push(...patch)
 				}
 			}
-			toClear = row.filter(x => marked.has(x))
 		}
 		for (const x of toClear) {
 			data[at(x, y) + 3] = 0
@@ -125,6 +164,9 @@ function clearShadow(data, width, height, shades) {
 	// beside a shoe that has a sole, so ends close only what is open right above them, and only as a
 	// sole at least three pixels wide.
 	const brightness = (x, y) => Math.max(...data.subarray(at(x, y), at(x, y) + 3))
+	// Outlines are darker than this. A brighter pixel at the bottom of a shoe is its inside, unless
+	// the game drew it as the sole.
+	const inside = (x, y) => brightness(x, y) >= 0x40 && !drawnSoles.includes(data.readUIntBE(at(x, y), 3))
 	const span = (x, y, joins) => {
 		let [start, end] = [x, x]
 		while (joins(start - 1, y)) {
@@ -136,11 +178,11 @@ function clearShadow(data, width, height, shades) {
 		return Array.from({ length: end - start + 1 }, (_, i) => start + i)
 	}
 	const under = cleared.filter(([x, y]) => y > 0 && opaque(x, y - 1))
-	const openEnds = new Set(under.filter(([x, y]) => y !== floor && brightness(x, y - 1) >= 0x40 && !isShadow(x, y - 1)).map(String))
+	const openEnds = new Set(under.filter(([x, y]) => y !== floor && inside(x, y - 1) && !isShadow(x, y - 1)).map(String))
 	const soles = under.map(([x, y]) => {
 		const shoe = span(x, y - 1, opaque).toSorted((a, b) => brightness(a, y - 1) - brightness(b, y - 1))
 		const open = y === floor
-			? brightness(shoe.at(-1), y - 1) >= 0x40
+			? shoe.some(x => inside(x, y - 1))
 			: openEnds.has(String([x, y])) && span(x, y, (x, y) => openEnds.has(String([x, y]))).length >= 3
 		return open && [x, y, shoe[0]]
 	})
@@ -149,14 +191,21 @@ function clearShadow(data, width, height, shades) {
 	}
 }
 
-function gameShades(game) {
-	return (SHADOWS[game] ?? []).map(hex => [0, 2, 4].map(at => Number.parseInt(hex.slice(at, at + 2), 16)))
+/** What clearShadow needs to know about the picture at `source`. */
+function shadowRules(game, source) {
+	const picture = path.parse(source).name
+	const hex = colors => colors.map(color => Number.parseInt(color, 16))
+	return {
+		drawnSoles: hex(SOLES[game] ?? []),
+		shades: UNSHADOWED[game]?.includes(picture) ? [] : hex(SHADOWS[game] ?? []).map(color => [color >> 16, (color >> 8) & 0xFF, color & 0xFF]),
+		shadowColoredShoes: SHADOW_COLORED_SHOES[game]?.includes(picture) ?? false,
+	}
 }
 
 /** Writes the cast sprite of a catalog picture to `dest`. */
 export async function writeCastSprite(game, source, dest) {
 	const { data, info: { height, width } } = await sharp(source).ensureAlpha().raw().toBuffer({ resolveWithObject: true })
-	clearShadow(data, width, height, gameShades(game))
+	clearShadow(data, width, height, shadowRules(game, source))
 
 	let [left, top, right, bottom] = [width, height, -1, -1]
 	for (let y = 0; y < height; y++) {
@@ -187,18 +236,24 @@ export async function writeCastWalkStrip(game, source, dest, frames = 4) {
 		throw new Error(`Expected walk strip width multiple of ${frames}, got ${width}: ${source}`)
 	}
 	const cellWidth = width / frames
-	const shades = gameShades(game)
-	const cells = []
-	let [left, top, right, bottom] = [cellWidth, height, -1, -1]
-
-	for (let i = 0; i < frames; i++) {
+	const rules = shadowRules(game, source)
+	const cells = Array.from({ length: frames }, (_, i) => {
 		const cell = Buffer.alloc(cellWidth * height * 4)
 		for (let y = 0; y < height; y++) {
 			const srcStart = (y * width + i * cellWidth) * 4
 			data.copy(cell, y * cellWidth * 4, srcStart, srcStart + cellWidth * 4)
 		}
-		clearShadow(cell, cellWidth, height, shades)
-		cells.push(cell)
+		return cell
+	})
+	// A stride hides most of the shadow, so every frame first shows what it can of its colors.
+	const ground = new Set()
+	for (const cell of cells) {
+		clearShadow(Buffer.from(cell), cellWidth, height, rules, ground)
+	}
+	let [left, top, right, bottom] = [cellWidth, height, -1, -1]
+
+	for (const [i, cell] of cells.entries()) {
+		clearShadow(cell, cellWidth, height, rules, ground)
 		for (let y = 0; y < height; y++) {
 			for (let x = 0; x < cellWidth; x++) {
 				// Frame 0 stands still, so its feet are the ground. A later frame can reach a row lower,

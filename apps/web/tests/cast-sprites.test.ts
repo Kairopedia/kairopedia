@@ -11,11 +11,15 @@ import { writeCastSprite, writeCastWalkStrip } from '../scripts/cast-sprites.mjs
 
 const COLORS: Record<string, string> = {
 	b: '2040c0', // body
+	d: '595959', // gray ground shadow, its darker middle
+	e: '515151', // gray shoe, close to the gray shadow
 	g: '4a3636', // shoe, close to the shadow
+	h: '676767', // gray ground shadow, between its two grays
 	m: '46413e', // slanted ground shadow
 	o: '290e09', // outline
 	r: 'e00000', // left cheek, to see the mirror
 	s: '483434', // ground shadow
+	t: '643a0a', // sandal sole
 	w: '767676', // gray ground shadow
 }
 const dir = mkdtempSync(path.join(tmpdir(), 'cast-'))
@@ -102,6 +106,34 @@ it('stands every picture looking left on no shadow, keeping shoes that match the
 		'..oooobbbo',
 		'.....ooooo',
 	])
+
+	// Ninja Village's villagers stand on sandals. The sandal is the last row of the foot and the shadow
+	// only lies under it, so nothing is added. The game's other shoes are open and still get a sole.
+	const sandals = path.join(dir, 'sandals.png')
+	await draw(['.ooo.', 'obbbo', 'ottto', 'sssss', '.sss.'], sandals)
+	await writeCastSprite('ninja-village', sandals, path.join(dir, 'sandals.webp'))
+	assert.deepEqual(await read(path.join(dir, 'sandals.webp')), ['.ooo.', 'obbbo', 'ottto'])
+	const socks = path.join(dir, 'socks.png')
+	await draw(['.ooo.', 'obbbo', 'sssss', '.sss.'], socks)
+	await writeCastSprite('ninja-village', socks, path.join(dir, 'socks.webp'))
+	assert.deepEqual(await read(path.join(dir, 'socks.webp')), ['.ooo.', 'obbbo', 'ooooo'])
+
+	// Convenience Stories draws gray shoes right on its gray shadow. They stay, and get their sole. The
+	// shadow that shows between two feet has the shadow's own color and goes.
+	const gray = path.join(dir, 'gray.png')
+	await draw(['.ooo.', 'obbbo', 'oeoeo', 'wdddw', '.www.'], gray)
+	await writeCastSprite('convenience-stories', gray, path.join(dir, 'gray.webp'))
+	assert.deepEqual(await read(path.join(dir, 'gray.webp')), ['.ooo.', 'obbbo', 'oeoeo', 'ooooo'])
+	const apart = path.join(dir, 'apart.png')
+	await draw(['.ooo.', 'obbbo', 'obdbo', 'wdddw', '.www.'], apart)
+	await writeCastSprite('convenience-stories', apart, path.join(dir, 'apart.webp'))
+	assert.deepEqual(await read(path.join(dir, 'apart.webp')), ['.ooo.', 'obbbo', 'ob.bo', 'oo.oo'])
+
+	// Convenience Stories' ghost floats over no shadow, and is gray like one. It stays as drawn.
+	const ghost = path.join(dir, 'customer-cu34.png')
+	await draw(['.www.', 'wbwbw', '.www.', '..ww.', '....w'], ghost)
+	await writeCastSprite('convenience-stories', ghost, path.join(dir, 'ghost.webp'))
+	assert.deepEqual(await read(path.join(dir, 'ghost.webp')), ['.www.', 'wbwbw', '.www.', '..ww.', '....w'])
 
 	// A portrait is no standing figure, and is still a member of the cast.
 	const portrait = path.join(dir, 'portrait.png')
@@ -195,5 +227,23 @@ it('clears shadows, mirrors per cell, and keeps cross-frame vertical alignment i
 		'.ooo..ooo.',
 		'obbboobbbo',
 		'oooooobrbo',
+	])
+
+	// A stride shows a gray of the shadow between its feet that only the other frame's whole shadow
+	// row has. The frames share the shadow's colors, so it goes like the rest.
+	const shared = path.join(dir, 'shared.png')
+	await draw([
+		'.ooo..ooo.',
+		'obbboobbbo',
+		'obhboobobo',
+		'wwwwwwhhhw',
+		'.www..www.',
+	], shared)
+	await writeCastWalkStrip('convenience-stories', shared, path.join(dir, 'shared.webp'), 2)
+	assert.deepEqual(await read(path.join(dir, 'shared.webp')), [
+		'.ooo..ooo.',
+		'obbboobbbo',
+		'ob.boobobo',
+		'oo.ooooooo',
 	])
 })
