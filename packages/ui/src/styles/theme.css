@@ -38,6 +38,8 @@
 	--kairo-font-sans:
 		'Hanken Grotesk Variable', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC',
 		'Microsoft YaHei', ui-sans-serif, system-ui, sans-serif;
+	/* Labels under 12px. The pixel font blurs there on 1x and fractional screens, so it waits for 2x (below). */
+	--kairo-font-label: var(--kairo-font-sans);
 
 	/* Kairosoft Game Accents */
 	--kairo-amber: #f59e0b;
@@ -85,6 +87,12 @@
 	--rounded-drawer-accent: var(--kairo-amber);
 	--rounded-drawer-scrim-opacity: 0.34;
 	--rounded-drawer-z-index: 50;
+}
+
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 2dppx) {
+	:root {
+		--kairo-font-label: 'Fusion Pixel 12px Proportional SC', var(--kairo-font-sans);
+	}
 }
 
 :root.dark,
@@ -208,6 +216,7 @@
 	--color-kairo-danger-deep: var(--kairo-danger-deep);
 
 	--font-sans: var(--kairo-font-sans);
+	--font-label: var(--kairo-font-label);
 	--font-pixel: 'Fusion Pixel 12px Proportional SC', 'Silkscreen', ui-monospace, monospace;
 	--font-pixel-en: 'Silkscreen', 'Fusion Pixel 12px Proportional SC', ui-monospace, monospace;
 	--ease-pixel: steps(2);
@@ -402,6 +411,14 @@
 		font-synthesis: none;
 		-webkit-font-smoothing: none;
 		-moz-osx-font-smoothing: auto;
+	}
+
+	@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 2dppx) {
+		.font-label {
+			font-synthesis: none;
+			-webkit-font-smoothing: none;
+			-moz-osx-font-smoothing: auto;
+		}
 	}
 
 	html {

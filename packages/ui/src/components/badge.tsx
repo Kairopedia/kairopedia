@@ -13,12 +13,13 @@ export const badgeVariants = cva(
 			variant: 'default',
 		},
 		variants: {
-			// The pixel font is drawn on a 12px grid, so labels smaller than that use the body font.
-			// Chinese falls back from Hanken and sits on its baseline. Measured at 1x to 2x, a 14px line keeps it
-			// centred; 11px × 1.25 = 13.75px left it up to a pixel high, and odd heights such as 15px half a pixel.
+			// The pixel font is drawn on a 12px grid, so smaller labels use font-label: the body font below 2x,
+			// where the pixel font blurs, and the pixel font from 2x up. Chinese in the body font falls back from
+			// Hanken and sits on its baseline. Measured at 1x to 2x, a 14px line keeps it centred; 11px × 1.25 =
+			// 13.75px left it up to a pixel high, and odd heights such as 15px half a pixel.
 			size: {
 				default: 'px-2 py-0.5 font-pixel text-xs/tight',
-				sm: 'px-1.5 py-0.5 font-sans text-[11px]/[14px] font-medium',
+				sm: 'px-1.5 py-0.5 font-label text-[11px]/[14px] font-medium',
 			},
 			variant: {
 				amber: 'border border-kairo-amber/35 bg-kairo-amber-soft/75 text-kairo-amber-deep',

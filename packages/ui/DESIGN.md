@@ -92,6 +92,7 @@ Kairo-UI 通过声明式 `@utility` 类区隔「日常轻盈层」「交互触�
 |---|---|---|---|
 | **像素中文/主展示** | `font-pixel` | `'Fusion Pixel 12px Proportional SC', 'Silkscreen', ui-monospace, monospace` | **严格锁定 `400`** |
 | **像素英文/数字/代码标签** | `font-pixel-en` | `'Silkscreen', 'Fusion Pixel 12px Proportional SC', ui-monospace, monospace` | **严格锁定 `400`** |
+| **12px 以下的中文小标签** | `font-label` | 2 倍及以上的屏幕用 `Fusion Pixel 12px Proportional SC`，其余用 `font-sans`（`--kairo-font-label`） | 像素字时锁定 `400` |
 | **现代正文/输入/表格内容** | `font-sans` | `'Hanken Grotesk Variable', -apple-system, PingFang SC, Hiragino Sans GB, Noto Sans SC, Microsoft YaHei, system-ui, sans-serif`（`--kairo-font-sans`） | `400` / `500` / `600` |
 | **等宽代码** | `font-mono` | `ui-monospace, SFMono-Regular, SF Mono, Menlo, monospace` | `400` |
 
@@ -99,7 +100,7 @@ Kairo-UI 通过声明式 `@utility` 类区隔「日常轻盈层」「交互触�
 `Fusion Pixel 12px Proportional SC` 仅提供 `400` 单字重。全站仅导入 `Silkscreen 400` 与 `Fusion Pixel 400`，并由 `@kairopedia/ui/styles.css` 在 `@layer base` 自动锁定 `font-weight: 400; font-synthesis: none; -webkit-font-smoothing: none;`。
 
 ### 4.3 像素字最小 12px
-`Fusion Pixel` 按 12px 网格绘制，缩到 10–11px 后在 1 倍屏和 125% 缩放下会糊成色块（Retina 屏上看不出来）。能显示中文的像素字只用 `12px` 及以上；更小的标签用 `<Badge size="sm">`（`font-sans` 11px，行高 14px：小数或奇数行高会让中文偏上）或直接用 `font-sans`。只含英文和数字的 `font-pixel-en`（Silkscreen）不受此限。
+`Fusion Pixel` 按 12px 网格绘制，缩到 10–11px 后在 1 倍屏和 125% 缩放下会糊成色块，在 2 倍及以上的屏幕上仍然清楚。能显示中文的 `font-pixel` 只用 `12px` 及以上；更小的标签用 `<Badge size="sm">`（`font-label` 11px，行高 14px：小数或奇数行高会让无衬线中文偏上）或直接用 `font-label`。`font-label` 由 `resolution` 媒体查询切换：像素比达到 2 用像素字，低于 2 用 `font-sans`，不需要脚本。只含英文和数字的 `font-pixel-en`（Silkscreen）不受此限。
 
 ### 4.4 字体加载
 宿主应用在全局样式里导入 `@fontsource-variable/hanken-grotesk/wght.css`、`@fontsource/silkscreen/400.css` 与 `@fontsource/fusion-pixel-12px-proportional-sc/400.css`。中文正文不加载网络字体，直接用系统字体。

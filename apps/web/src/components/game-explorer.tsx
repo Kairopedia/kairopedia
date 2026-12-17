@@ -693,7 +693,7 @@ export function GameExplorer({ games, yearRange }: GameExplorerProps) {
 														</div>
 
 														{primaryTag && (
-															<span className="shrink-0 text-[11px] whitespace-nowrap text-kairo-ink-muted">
+															<span className="shrink-0 font-label text-[11px] whitespace-nowrap text-kairo-ink-muted">
 																{formatTag(primaryTag)}
 															</span>
 														)}
