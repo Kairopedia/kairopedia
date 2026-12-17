@@ -34,6 +34,11 @@
 	--kairo-dither: rgb(58 38 27 / 0.06);
 	--kairo-dot-grid: rgb(120 86 40 / 0.13);
 
+	/* Body type: apps load Hanken Grotesk from @fontsource-variable/hanken-grotesk; CJK uses the system font */
+	--kairo-font-sans:
+		'Hanken Grotesk Variable', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC',
+		'Microsoft YaHei', ui-sans-serif, system-ui, sans-serif;
+
 	/* Kairosoft Game Accents */
 	--kairo-amber: #f59e0b;
 	--kairo-amber-soft: #fef3c7;
@@ -202,6 +207,7 @@
 	--color-kairo-danger-soft: var(--kairo-danger-soft);
 	--color-kairo-danger-deep: var(--kairo-danger-deep);
 
+	--font-sans: var(--kairo-font-sans);
 	--font-pixel: 'Fusion Pixel 12px Proportional SC', 'Silkscreen', ui-monospace, monospace;
 	--font-pixel-en: 'Silkscreen', 'Fusion Pixel 12px Proportional SC', ui-monospace, monospace;
 	--ease-pixel: steps(2);
@@ -405,17 +411,7 @@
 	body {
 		background-color: var(--kairo-canvas);
 		color: var(--kairo-ink);
-		font-family:
-			'Hanken Grotesk',
-			-apple-system,
-			BlinkMacSystemFont,
-			'PingFang SC',
-			'Hiragino Sans GB',
-			'Noto Sans SC',
-			'Microsoft YaHei',
-			ui-sans-serif,
-			system-ui,
-			sans-serif;
+		font-family: var(--kairo-font-sans);
 		font-size: 15px;
 		line-height: 1.5;
 	}
@@ -423,6 +419,12 @@
 	::selection {
 		background: var(--kairo-amber-soft);
 		color: var(--kairo-ink);
+	}
+
+	/* Plain links and buttons get the same ring as Kairo-UI controls, whose own focus utilities still win. */
+	:focus-visible {
+		outline: 2px solid var(--kairo-amber-deep);
+		outline-offset: 2px;
 	}
 
 	code {

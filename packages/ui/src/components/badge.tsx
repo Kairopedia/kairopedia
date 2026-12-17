@@ -6,15 +6,20 @@ import { cva } from 'class-variance-authority'
 import { cn } from '@/lib/cn'
 
 export const badgeVariants = cva(
-	`
-		inline-flex shrink-0 items-center gap-1 rounded-[4px] px-2 py-0.5 font-pixel text-xs/tight whitespace-nowrap
-		select-none
-	`,
+	'inline-flex shrink-0 items-center gap-1 rounded-[4px] whitespace-nowrap select-none',
 	{
 		defaultVariants: {
+			size: 'default',
 			variant: 'default',
 		},
 		variants: {
+			// The pixel font is drawn on a 12px grid, so labels smaller than that use the body font.
+			// Chinese falls back from Hanken and sits on its baseline. Measured at 1x to 2x, a 14px line keeps it
+			// centred; 11px × 1.25 = 13.75px left it up to a pixel high, and odd heights such as 15px half a pixel.
+			size: {
+				default: 'px-2 py-0.5 font-pixel text-xs/tight',
+				sm: 'px-1.5 py-0.5 font-sans text-[11px]/[14px] font-medium',
+			},
 			variant: {
 				amber: 'border border-kairo-amber/35 bg-kairo-amber-soft/75 text-kairo-amber-deep',
 				default: 'bg-kairo-surface text-kairo-ink-muted',
@@ -35,10 +40,10 @@ export interface BadgeProps
 	extends ComponentProps<'span'>,
 	VariantProps<typeof badgeVariants> {}
 
-export function Badge({ className, variant, ...props }: BadgeProps) {
+export function Badge({ className, size, variant, ...props }: BadgeProps) {
 	return (
 		<span
-			className={cn(badgeVariants({ className, variant }))}
+			className={cn(badgeVariants({ className, size, variant }))}
 			data-slot="badge"
 			data-variant={variant ?? 'default'}
 			{...props}

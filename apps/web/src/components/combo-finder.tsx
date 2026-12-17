@@ -45,6 +45,7 @@ import { isPairTable } from '@/lib/catalog-results'
 import { catalogSearch } from '@/lib/catalog-search'
 import { ACCENT_STYLE, COMBO_RATING_LABELS, COMBO_RATING_ORDER } from '@/lib/i18n'
 import { unpackRows } from '@/lib/page-rows'
+import { formatNumber } from '@/lib/site'
 import { useCatalogFilters } from '@/lib/use-catalog-filters'
 import { useResultPage } from '@/lib/use-result-page'
 
@@ -208,7 +209,7 @@ function ElementPicker({ elementGroups, onSelect, selectedElementKey, title }: {
 					<select aria-label="要素分类" className="h-9 max-w-[48%] shrink-0 pixel-box bg-kairo-paper px-2 text-xs" onChange={event => changeType(event.target.value)} value={type}>
 						<option value="">
 							全部 (
-							{total}
+							{formatNumber(total)}
 							)
 						</option>
 						{matches.map(group => (
@@ -216,7 +217,7 @@ function ElementPicker({ elementGroups, onSelect, selectedElementKey, title }: {
 								{group.typeLabel}
 								{' '}
 								(
-								{group.items.length}
+								{formatNumber(group.items.length)}
 								)
 							</option>
 						))}
@@ -231,7 +232,7 @@ function ElementPicker({ elementGroups, onSelect, selectedElementKey, title }: {
 							? (
 									<Button onClick={() => changeType('')} variant="link">
 										查看全部
-										{total}
+										{formatNumber(total)}
 										{' '}
 										项匹配
 									</Button>
@@ -246,7 +247,7 @@ function ElementPicker({ elementGroups, onSelect, selectedElementKey, title }: {
 							{' '}
 							·
 							{' '}
-							{group.items.length}
+							{formatNumber(group.items.length)}
 						</h3>
 						<div className="
 							grid grid-cols-2 gap-1.5
@@ -279,7 +280,7 @@ function ElementPicker({ elementGroups, onSelect, selectedElementKey, title }: {
 						</div>
 						{group.items.length > visible && (
 							<Button aria-label={`查看更多${group.typeLabel}`} className="mt-1 w-full font-sans" onClick={() => showMore(group)} variant="link">
-								{groups.length > 1 ? `查看本类全部 ${group.items.length} 项` : `显示更多（剩余 ${group.items.length - visible}）`}
+								{groups.length > 1 ? `查看本类全部 ${formatNumber(group.items.length)} 项` : `显示更多（剩余 ${formatNumber(group.items.length - visible)}）`}
 							</Button>
 						)}
 					</section>
@@ -357,7 +358,7 @@ function PairSections({ activeVariant, combos, group, onSelect, partnerOrder, ra
 										<ElementLabel item={element} />
 									</Button>
 								</h2>
-								<Badge>{`${count} 条`}</Badge>
+								<Badge>{`${formatNumber(count)} 条`}</Badge>
 							</div>
 
 							<dl className="mt-3 grid grid-cols-[auto_minmax(0,1fr)] items-start gap-3">
@@ -621,7 +622,7 @@ export function ComboFinder({ accent = 'amber', bonuses, catalogPath, combos: en
 										>
 											{option !== 'all' && label === COMBO_RATING_LABELS[option] && RATING_META[option].symbol}
 											{label}
-											<span className="tabular-nums opacity-75">{count}</span>
+											<span className="tabular-nums opacity-75">{formatNumber(count)}</span>
 										</Button>
 									)
 								})}
@@ -716,7 +717,7 @@ export function ComboFinder({ accent = 'amber', bonuses, catalogPath, combos: en
 								${accentStyle.text}
 							`}
 							>
-								{filtered.length}
+								{formatNumber(filtered.length)}
 							</span>
 							{!pairTable && ratingFilters.length === 2 ? `条${ratingLabels[combos[0]!.rating]}记录` : '条结果'}
 						</p>

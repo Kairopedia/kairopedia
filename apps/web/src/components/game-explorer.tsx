@@ -40,6 +40,7 @@ import {
 import { useMemo, useState } from 'react'
 
 import { formatTag, PLATFORM_LABELS } from '@/lib/i18n'
+import { formatNumber } from '@/lib/site'
 
 export interface ExplorerGameItem {
 	accent: AccentColor
@@ -409,7 +410,7 @@ export function GameExplorer({ games, yearRange }: GameExplorerProps) {
 										</Button>
 										{availablePlatforms.map(platform => (
 											<Button
-												className={platform === 'mobile-jp' ? 'font-pixel text-[11px]' : 'font-pixel-en text-[11px]'}
+												className={platform === 'mobile-jp' ? 'font-pixel text-xs' : 'font-pixel-en text-[11px]'}
 												key={platform}
 												onClick={() => updatePlatform(platform)}
 												size="xs"
@@ -602,7 +603,7 @@ export function GameExplorer({ games, yearRange }: GameExplorerProps) {
 														<div className="flex flex-col items-end gap-1">
 															{game.releaseYear === '即将发售'
 																? (
-																		<Badge className="px-1.5 py-0.5 text-[10px]" variant="amber">
+																		<Badge size="sm" variant="amber">
 																			即将发售
 																		</Badge>
 																	)
@@ -614,10 +615,10 @@ export function GameExplorer({ games, yearRange }: GameExplorerProps) {
 
 															{game.hasCombos
 																? (
-																		<Badge className="px-1.5 py-0.5 text-[10px]" variant={game.accent}>
+																		<Badge size="sm" variant={game.accent}>
 																			◎
 																			{' '}
-																			{game.comboCount}
+																			{formatNumber(game.comboCount)}
 																		</Badge>
 																	)
 																: game.isNew && game.releaseYear !== '即将发售'
@@ -628,8 +629,8 @@ export function GameExplorer({ games, yearRange }: GameExplorerProps) {
 																		)
 																	: game.catalogItemCount > 0
 																		? (
-																				<Badge className="px-1.5 py-0.5 text-[10px]" variant="default">
-																					{game.catalogItemCount}
+																				<Badge size="sm" variant="default">
+																					{formatNumber(game.catalogItemCount)}
 																					{' 词条'}
 																				</Badge>
 																			)
@@ -649,12 +650,12 @@ export function GameExplorer({ games, yearRange }: GameExplorerProps) {
 														{(game.tags.includes('online') || game.tags.includes('f2p')) && (
 															<div className="flex flex-wrap items-center gap-1">
 																{game.tags.includes('online') && (
-																	<Badge className="px-1.5 py-0 text-[10px]" variant="violet">
+																	<Badge className="py-0" size="sm" variant="violet">
 																		联网网游
 																	</Badge>
 																)}
 																{game.tags.includes('f2p') && (
-																	<Badge className="px-1.5 py-0 text-[10px]" variant="sky">
+																	<Badge className="py-0" size="sm" variant="sky">
 																		免费内购
 																	</Badge>
 																)}
@@ -692,7 +693,7 @@ export function GameExplorer({ games, yearRange }: GameExplorerProps) {
 														</div>
 
 														{primaryTag && (
-															<span className="shrink-0 font-pixel text-[10px] whitespace-nowrap text-kairo-ink-muted">
+															<span className="shrink-0 text-[11px] whitespace-nowrap text-kairo-ink-muted">
 																{formatTag(primaryTag)}
 															</span>
 														)}

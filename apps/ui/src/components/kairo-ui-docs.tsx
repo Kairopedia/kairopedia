@@ -665,6 +665,8 @@ function DocsInner() {
 									<Badge variant="solid">2026</Badge>
 									<Badge variant="default">SWITCH 2</Badge>
 									<Badge variant="outline">经典代表</Badge>
+									<Badge size="sm" variant="sky">简体中文</Badge>
+									<Badge size="sm">无内购</Badge>
 								</div>
 								<Separator dashed />
 								<div className="flex flex-wrap items-center justify-between gap-4">
@@ -1361,7 +1363,7 @@ function DocsInner() {
 								{PLATFORM_ICON_GALLERY.map(item => (
 									<Badge className="gap-1.5 px-2 py-0.5 font-pixel-en text-[10px]" key={item.key} variant="default">
 										<PlatformIcon className="size-3 shrink-0" platform={item.key} />
-										<span className={item.key === 'mobile-jp' ? 'font-pixel text-[11px]' : undefined}>
+										<span className={item.key === 'mobile-jp' ? 'font-pixel text-xs' : undefined}>
 											{item.label}
 										</span>
 									</Badge>

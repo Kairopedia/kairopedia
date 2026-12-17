@@ -9,7 +9,7 @@ import {
 	BreadcrumbSeparator,
 	Card,
 	CardContent,
-	PixelArrowUpRightIcon,
+	PixelArrowRightIcon,
 	PlatformIcon,
 } from '@kairopedia/ui'
 
@@ -131,9 +131,8 @@ const featurePhoneGames = retroGames.filter(bundle => !bundle.game.releases.some
 											<div class="flex flex-wrap items-center gap-1">
 												{game.releases.map(rel => (
 													<Badge
-														className={rel.platform === 'mobile-jp'
-															? 'px-1.5 py-0.5 font-pixel text-[11px]'
-															: 'px-1.5 py-0.5 font-pixel-en text-[10px]'}
+														className={rel.platform === 'mobile-jp' ? undefined : 'px-1.5 py-0.5 font-pixel-en text-[10px]'}
+														size={rel.platform === 'mobile-jp' ? 'sm' : 'default'}
 														variant="default"
 													>
 														<PlatformIcon className="size-3 shrink-0" platform={rel.platform} />
@@ -141,12 +140,12 @@ const featurePhoneGames = retroGames.filter(bundle => !bundle.game.releases.some
 													</Badge>
 												))}
 												{game.tags.slice(0, 2).map(tag => (
-													<Badge className="px-1.5 py-0.5 text-[10px]" variant="outline">
+													<Badge size="sm" variant="outline">
 														{formatTag(tag)}
 													</Badge>
 												))}
 											</div>
-											<PixelArrowUpRightIcon className="
+											<PixelArrowRightIcon className="
 												size-3.5 shrink-0 text-kairo-ink-muted transition-colors
 												group-hover:text-kairo-amber-deep
 											"
@@ -223,7 +222,7 @@ const featurePhoneGames = retroGames.filter(bundle => !bundle.game.releases.some
 											<div class="flex flex-wrap items-center gap-1">
 												{game.releases.map(rel => (
 													<Badge
-														className="px-1.5 py-0.5 font-pixel text-[11px]"
+														size="sm"
 														variant="default"
 													>
 														<PlatformIcon className="size-3 shrink-0" platform={rel.platform} />
@@ -231,12 +230,12 @@ const featurePhoneGames = retroGames.filter(bundle => !bundle.game.releases.some
 													</Badge>
 												))}
 												{game.tags.slice(0, 2).map(tag => (
-													<Badge className="px-1.5 py-0.5 text-[10px]" variant="outline">
+													<Badge size="sm" variant="outline">
 														{formatTag(tag)}
 													</Badge>
 												))}
 											</div>
-											<PixelArrowUpRightIcon className="
+											<PixelArrowRightIcon className="
 												size-3.5 shrink-0 text-kairo-ink-muted transition-colors
 												group-hover:text-kairo-amber-deep
 											"

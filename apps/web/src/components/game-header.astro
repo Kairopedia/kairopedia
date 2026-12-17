@@ -19,6 +19,7 @@ import { getCollection } from 'astro:content'
 
 import { getComboTabLabel, getGameIconUrl, getGameStats, getInitialRelease, isBasicInfoOnlyGame, isNonZhHansGame, isRetroGame } from '@/lib/data'
 import { ACCENT_STYLE, pickText, PLATFORM_LABELS } from '@/lib/i18n'
+import { formatNumber } from '@/lib/site'
 
 interface Props {
 	activeTab: 'catalog' | 'combos' | 'faq' | 'guides' | 'overview'
@@ -166,12 +167,12 @@ const toolTab = activeTab === 'catalog' || activeTab === 'combos' || activeTab =
 							</Badge>
 						)}
 						{game.tags.includes('online') && (
-							<Badge className="text-[11px]" variant="violet">
+							<Badge size="sm" variant="violet">
 								联网网游
 							</Badge>
 						)}
 						{game.tags.includes('f2p') && (
-							<Badge className="text-[11px]" variant="sky">
+							<Badge size="sm" variant="sky">
 								免费内购
 							</Badge>
 						)}
@@ -183,10 +184,9 @@ const toolTab = activeTab === 'catalog' || activeTab === 'combos' || activeTab =
 					>
 						{game.releases.map(item => (
 							<Badge
-								className={item.platform === 'mobile-jp'
-									? 'px-1.5 py-0.5 font-pixel text-[11px]'
-									: 'px-1.5 py-0.5 font-pixel-en text-[10px]'}
 								aria-label={PLATFORM_LABELS[item.platform]}
+								className={item.platform === 'mobile-jp' ? undefined : 'px-1.5 py-0.5 font-pixel-en text-[10px]'}
+								size={item.platform === 'mobile-jp' ? 'sm' : 'default'}
 								title={PLATFORM_LABELS[item.platform]}
 								variant="outline"
 							>
@@ -218,9 +218,9 @@ const toolTab = activeTab === 'catalog' || activeTab === 'combos' || activeTab =
 							${accentStyle.text}
 						`}
 						>
-							{stats.comboCount}
+							{formatNumber(stats.comboCount)}
 						</div>
-						<div class="mt-0.5 font-pixel text-xs leading-none text-kairo-ink-muted">
+						<div class="mt-0.5 max-w-[9em] truncate font-pixel text-xs leading-none text-kairo-ink-muted" title={comboTabLabel}>
 							{comboTabLabel}
 						</div>
 					</a>
@@ -234,10 +234,10 @@ const toolTab = activeTab === 'catalog' || activeTab === 'combos' || activeTab =
 						href={`/games/${game.id}/catalog`}
 					>
 						<div class="font-pixel-en text-base/tight text-kairo-ink">
-							{stats.catalogItemCount}
+							{formatNumber(stats.catalogItemCount)}
 						</div>
 						<div class="mt-0.5 font-pixel text-xs leading-none text-kairo-ink-muted">
-							词条
+							词条图鉴
 						</div>
 					</a>
 				)}
@@ -253,7 +253,7 @@ const toolTab = activeTab === 'catalog' || activeTab === 'combos' || activeTab =
 							{faqCount}
 						</div>
 						<div class="mt-0.5 font-pixel text-xs leading-none text-kairo-ink-muted">
-							问答
+							玩法问答
 						</div>
 					</a>
 				)}
@@ -302,7 +302,8 @@ const toolTab = activeTab === 'catalog' || activeTab === 'combos' || activeTab =
 						data-active={activeTab === 'combos' ? '' : undefined}
 						href={`/games/${game.id}/combos`}
 					>
-						<span class="sm:hidden">组合反查</span><span class="max-sm:hidden">◎ {comboTabLabel}</span> ({stats.comboCount})
+						<span aria-hidden="true">◎</span>
+						<span class="max-sm:max-w-[9em] max-sm:truncate" title={comboTabLabel}>{comboTabLabel}</span>
 					</a>
 				)}
 
@@ -312,7 +313,7 @@ const toolTab = activeTab === 'catalog' || activeTab === 'combos' || activeTab =
 						data-active={activeTab === 'catalog' ? '' : undefined}
 						href={`/games/${game.id}/catalog`}
 					>
-						<span class="sm:hidden">图鉴</span><span class="max-sm:hidden">词条图鉴</span> ({stats.catalogItemCount})
+						词条图鉴
 					</a>
 				)}
 
@@ -322,7 +323,7 @@ const toolTab = activeTab === 'catalog' || activeTab === 'combos' || activeTab =
 						data-active={activeTab === 'faq' ? '' : undefined}
 						href={`/games/${game.id}/faq`}
 					>
-						<span class="sm:hidden">问答</span><span class="max-sm:hidden">玩法问答</span> ({faqCount})
+						玩法问答
 					</a>
 				)}
 
@@ -332,7 +333,7 @@ const toolTab = activeTab === 'catalog' || activeTab === 'combos' || activeTab =
 						data-active={activeTab === 'guides' ? '' : undefined}
 						href={`/games/${game.id}/guides`}
 					>
-						攻略 ({guideCount})
+						攻略
 					</a>
 				)}
 			</nav>

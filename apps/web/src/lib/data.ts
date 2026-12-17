@@ -1,7 +1,10 @@
 import type { GameBundle } from '@kairopedia/data'
 import type { Game, OtherName } from '@kairopedia/schema'
 
-import { loadAllGames } from '@kairopedia/data'
+import { execFileSync } from 'node:child_process'
+import path from 'node:path'
+
+import { GAMES_DIR, loadAllGames } from '@kairopedia/data'
 
 import { pickText } from '@/lib/i18n'
 
@@ -152,4 +155,58 @@ export function getGameStats(bundle: GameBundle): {
 		comboCount,
 		greatComboCount,
 	}
+}
+
+const GAME_DATA_PATHS = ['packages/data/games', 'content/guides/basics', 'kairosoft-assets/catalog']
+// A commit that touches more games than this is a sweeping edit, such as moving
+// every game's artwork, and says nothing new about any one game.
+const MAX_GAMES_PER_UPDATE = 3
+
+export interface DataUpdateLog {
+	gameDates: Map<string, string>
+	latestDate?: string
+}
+
+/**
+ * Reads when game data last changed from Git history: the newest commit date
+ * overall, and each game's newest commit that touched at most a few games,
+ * newest first. A shallow clone only has its tip commit, so it yields the tip
+ * date and no per-game dates; outside Git it yields nothing.
+ */
+export function getDataUpdateLog(gameIds: ReadonlySet<string>): DataUpdateLog {
+	const gameDates = new Map<string, string>()
+	let log: string
+	try {
+		log = execFileSync('git', ['-c', 'core.quotePath=false', 'log', '--format=%x00%cs', '--name-only', '--', ...GAME_DATA_PATHS], {
+			cwd: path.resolve(GAMES_DIR, '../../..'),
+			encoding: 'utf8',
+			maxBuffer: 64 * 1024 * 1024,
+			stdio: ['ignore', 'pipe', 'ignore'],
+		})
+	}
+	catch {
+		return { gameDates }
+	}
+
+	const commits = log.split('\0').slice(1).map((chunk) => {
+		const [date = '', ...files] = chunk.split('\n')
+		const ids = new Set(files.map((file) => {
+			const parts = file.split('/')
+			return (parts[0] === 'kairosoft-assets' ? parts[2] : parts[3])?.replace(/\.json$/, '')
+		}).filter(id => id !== undefined && gameIds.has(id)))
+		return { date, ids }
+	})
+
+	for (const { date, ids } of commits) {
+		if (ids.size > MAX_GAMES_PER_UPDATE) {
+			continue
+		}
+		for (const id of ids) {
+			if (!gameDates.has(id)) {
+				gameDates.set(id, date)
+			}
+		}
+	}
+
+	return { gameDates, latestDate: commits[0]?.date }
 }

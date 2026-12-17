@@ -70,7 +70,7 @@ export function KairoAlmanac({
 	return (
 		<section
 			className="
-				-mx-4 no-scrollbar flex snap-x snap-mandatory gap-2 overflow-x-auto px-4 pb-0.5
+				-mx-4 no-scrollbar flex snap-x snap-mandatory scroll-px-4 gap-2 overflow-x-auto px-4 pb-0.5
 				sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-2.5 sm:overflow-visible sm:px-0 sm:pb-0
 			"
 			aria-label="开罗纪年"
@@ -83,7 +83,7 @@ export function KairoAlmanac({
 			"
 			>
 				<div className="flex items-center justify-between gap-2">
-					<span className="font-pixel text-[11px] text-kairo-ink-muted">开罗创立</span>
+					<span className="font-pixel text-xs text-kairo-ink-muted">开罗创立</span>
 					<Badge className="px-1.5 py-0 font-pixel-en text-[10px]" variant="amber">
 						SINCE 1996
 					</Badge>
@@ -122,7 +122,7 @@ export function KairoAlmanac({
 					href={`/games/${latestNewGame.id}`}
 				>
 					<div className="flex items-center justify-between gap-2">
-						<span className="font-pixel text-[11px] text-kairo-ink-muted">距上一款新作</span>
+						<span className="font-pixel text-xs text-kairo-ink-muted">距上一款新作</span>
 						<span className="font-pixel-en text-[10px] leading-none text-kairo-ink-muted">
 							{latestNewGame.date}
 						</span>
@@ -174,8 +174,8 @@ export function KairoAlmanac({
 							href={`/games/${upcomingGame.id}`}
 						>
 							<div className="flex items-center justify-between gap-2">
-								<span className="font-pixel text-[11px] text-kairo-ink-muted">下一部待发售</span>
-								<Badge className="px-1.5 py-0 text-[10px]" variant="amber">
+								<span className="font-pixel text-xs text-kairo-ink-muted">下一部待发售</span>
+								<Badge className="py-0" size="sm" variant="amber">
 									即将发售
 								</Badge>
 							</div>
@@ -223,7 +223,7 @@ export function KairoAlmanac({
 								href={`/games/${latestPort.id}`}
 							>
 								<div className="flex items-center justify-between gap-2">
-									<span className="font-pixel text-[11px] text-kairo-ink-muted">距最近平台发售</span>
+									<span className="font-pixel text-xs text-kairo-ink-muted">距最近平台发售</span>
 									<span className="font-pixel-en text-[10px] leading-none text-kairo-ink-muted">
 										{latestPort.date}
 									</span>

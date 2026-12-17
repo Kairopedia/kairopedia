@@ -13,8 +13,9 @@ import { catalogIcon, editorSticker } from '@/lib/catalog-icon'
 import { PAGE_SIZE } from '@/lib/catalog-results'
 import { labelVariants } from '@/lib/catalog-variants'
 import { getAllGames, getComboTabLabel, getGameStats, getOtherNames, isBasicInfoOnlyGame } from '@/lib/data'
-import { CATALOG_CATEGORY_LABELS, CATALOG_STAT_META, CATALOG_STAT_ORDER, CATALOG_TYPE_LABELS, COMBO_RATING_LABELS, pickText } from '@/lib/i18n'
+import { CATALOG_CATEGORY_LABELS, CATALOG_STAT_META, CATALOG_STAT_ORDER, CATALOG_TYPE_LABELS, COMBO_RATING_LABELS, formatStatValue, pickText } from '@/lib/i18n'
 import { packRows } from '@/lib/page-rows'
+import { formatNumber } from '@/lib/site'
 import { entrySourceSites } from '@/lib/source-sites'
 
 export const getStaticPaths = (async () => {
@@ -84,7 +85,7 @@ const groups: CatalogGroupView[] = game.catalogTypes.flatMap((type) => {
 				...(altNames && { altNames }),
 				...(item.category && { category: item.category }),
 				...(counts && { total: counts.total }),
-				...(showGreat && counts?.great && { great: `${greatLabel} ${counts.great}` }),
+				...(showGreat && counts?.great && { great: `${greatLabel} ${formatNumber(counts.great)}` }),
 				...(item.description && { description: pickText(item.description) }),
 				...(item.editorComment && { editorComment: {
 					sticker: editorSticker(item.editorComment.sticker),
@@ -137,7 +138,7 @@ groups.forEach(labelVariants)
 				row.name,
 				row.category,
 				row.description,
-				...groups[0]!.stats.filter(stat => row.stats[stat.key] !== undefined).map(stat => `${stat.label} ${row.stats[stat.key]}${stat.suffix}`),
+				...groups[0]!.stats.filter(stat => row.stats[stat.key] !== undefined).map(stat => `${stat.label} ${formatStatValue(row.stats[stat.key]!, stat.label)}${stat.suffix}`),
 				row.unlock,
 				row.note,
 			].filter(Boolean).join(' · '))}

@@ -44,7 +44,7 @@ export function RecentFeed({ items, totalDevlogCount, totalNewsCount }: RecentFe
 				"
 				href={latest.href}
 			>
-				<Badge className="shrink-0 px-1.5 py-0.5 text-[10px]" variant={latest.badgeVariant}>
+				<Badge size="sm" variant={latest.badgeVariant}>
 					{latest.kind}
 				</Badge>
 				<span className="

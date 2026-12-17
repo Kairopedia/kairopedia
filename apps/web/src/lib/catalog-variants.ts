@@ -1,5 +1,7 @@
 import type { CatalogGroupView, CatalogRowView } from '@/components/catalog-table'
 
+import { formatStatValue } from '@/lib/i18n'
+
 // Compare the full tab before filtering or pagination. Keep the original name for exact links and relations.
 export function labelVariants({ rows, stats }: Pick<CatalogGroupView, 'rows' | 'stats'>) {
 	for (const peers of Map.groupBy(rows, row => row.name).values()) {
@@ -26,7 +28,7 @@ export function labelVariants({ rows, stats }: Pick<CatalogGroupView, 'rows' | '
 			choices.push((row) => {
 				const value = row.stats[key]
 				if (typeof value === 'number' || (key === 'level' && value && /^\d/.test(value)))
-					return `${stat.label} ${value.toLocaleString('zh-CN')}${stat.suffix}`
+					return `${stat.label} ${formatStatValue(value, stat.label)}${stat.suffix}`
 				return value?.replace(/^事件条件：/, '')
 			})
 		}

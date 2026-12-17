@@ -15,3 +15,7 @@ export function formatPageTitle(pageTitle?: string): string {
 export function formatDate(date: Date): string {
 	return date.toISOString().slice(0, 10)
 }
+
+export function formatNumber(value: number): string {
+	return value.toLocaleString('zh-CN')
+}

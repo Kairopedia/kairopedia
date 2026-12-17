@@ -34,8 +34,9 @@ import { useMemo, useState, useSyncExternalStore } from 'react'
 import { CatalogDetail, CatalogGallery, GroundSwitch } from '@/components/catalog-gallery'
 import { SourceList } from '@/components/source-list'
 import { catalogSearch } from '@/lib/catalog-search'
-import { ACCENT_STYLE } from '@/lib/i18n'
+import { ACCENT_STYLE, formatStatValue } from '@/lib/i18n'
 import { unpackRows } from '@/lib/page-rows'
+import { formatNumber } from '@/lib/site'
 import { useCatalogFilters } from '@/lib/use-catalog-filters'
 import { useResultPage } from '@/lib/use-result-page'
 
@@ -235,7 +236,7 @@ export function CatalogTable({ accent = 'amber', comboLabel, gameName, groups: p
 					{' '}
 					·
 					{' '}
-					{group.rows.length}
+					{formatNumber(group.rows.length)}
 					{' '}
 					条
 				</h2>
@@ -333,7 +334,7 @@ export function CatalogTable({ accent = 'amber', comboLabel, gameName, groups: p
 							<Button onClick={() => changeFilter(group.type, '', '')} size="sm" variant="outline">
 								查看全部
 								{' '}
-								{group.rows.length}
+								{formatNumber(group.rows.length)}
 								{' '}
 								条
 							</Button>
@@ -344,7 +345,7 @@ export function CatalogTable({ accent = 'amber', comboLabel, gameName, groups: p
 								{categories.map(name => <option key={name} value={name}>{name}</option>)}
 							</select>
 						)}
-						<span aria-live="polite" className="mr-auto text-kairo-ink-muted">{`${rows.length} 条`}</span>
+						<span aria-live="polite" className="mr-auto text-kairo-ink-muted">{`${formatNumber(rows.length)} 条`}</span>
 						{!exact && group.stats.length > 0 && (
 							<label className={`
 								flex max-w-1/2 items-center gap-1 text-kairo-ink-muted
@@ -398,7 +399,7 @@ export function CatalogTable({ accent = 'amber', comboLabel, gameName, groups: p
 													${accentStyle.text}
 												`}
 												>
-													{`${results?.get(other.type)?.length} 条`}
+													{`${formatNumber(results?.get(other.type)?.length ?? 0)} 条`}
 												</span>
 											</Button>
 										))}
@@ -406,7 +407,7 @@ export function CatalogTable({ accent = 'amber', comboLabel, gameName, groups: p
 								)}
 								{matches.length > 0 && (
 									<Button onClick={() => changeFilter(group.type, query, '')} size="sm" variant={accentStyle.buttonVariant}>
-										{`查看其他类别的 ${matches.length} 条结果`}
+										{`查看其他类别的 ${formatNumber(matches.length)} 条结果`}
 									</Button>
 								)}
 								<Button onClick={() => changeFilter(group.type, '', exact ? '' : category)} size="sm" variant={matches.length || alternatives.length ? 'outline' : accentStyle.buttonVariant}>
@@ -515,7 +516,7 @@ export function CatalogTable({ accent = 'amber', comboLabel, gameName, groups: p
 													title={`查看「${row.name}」的全部${comboLabel}`}
 												>
 													<span className="sr-only">{`查看「${row.name}」的${comboLabel}，`}</span>
-													<span>{`关联 ${row.total} 条`}</span>
+													<span>{`关联 ${formatNumber(row.total)} 条`}</span>
 													{row.great && <span className="text-kairo-ink-muted">{`· ${row.great}`}</span>}
 													<PixelArrowRightIcon className="size-3" />
 												</a>
@@ -558,7 +559,7 @@ export function CatalogTable({ accent = 'amber', comboLabel, gameName, groups: p
 												>
 													{stat.label}
 												</span>
-												{row.stats[stat.key] === undefined ? '—' : `${row.stats[stat.key]}${stat.suffix}`}
+												{row.stats[stat.key] === undefined ? '—' : `${formatStatValue(row.stats[stat.key]!, stat.label)}${stat.suffix}`}
 											</TableCell>
 										))}
 										{hasUnlock && (

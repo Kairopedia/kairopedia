@@ -21,6 +21,7 @@ import {
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
 
 import { entryHref, findEntries, prepareEntries } from '@/lib/entry-search'
+import { formatNumber } from '@/lib/site'
 
 export interface SearchGameItem {
 	comboTitle?: string
@@ -372,11 +373,11 @@ export function SearchModal({ games, hasNews }: SearchModalProps) {
 								<CommandItem onSelect={() => setLimit(limit + ENTRY_BATCH)} value="more-entries">
 									查看更多词条（已显示
 									{' '}
-									{limit}
+									{formatNumber(limit)}
 									{' '}
 									/
 									{' '}
-									{matchedEntries.length}
+									{formatNumber(matchedEntries.length)}
 									）
 								</CommandItem>
 							)}

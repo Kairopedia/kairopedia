@@ -23,8 +23,8 @@ const DOINGS: { id: Doing, label: string }[] = [
 	{ id: 'idle', label: '站立' },
 	{ id: 'pace', label: '走路' },
 ]
-// One pixel of the figure, in CSS pixels: in the preview, and in the picture that is saved.
-const PREVIEW_UNIT = 6
+// One pixel of the figure, in CSS pixels, in the picture that is saved. The preview sets its own
+// --pixel-unit: 3px on narrow screens, where it stays in view above the options, and 6px from md up.
 const SAVED_UNIT = 8
 
 interface Option {
@@ -160,39 +160,68 @@ export function FigureMaker() {
 			md:grid-cols-[15rem_1fr] md:items-start
 		"
 		>
-			<Card className="md:sticky md:top-20">
-				<CardContent className="flex flex-col items-center gap-4 p-4">
-					<div
-						className="flex w-full items-end justify-center border-b border-kairo-border-hairline pixel-dot-grid pt-6"
-						style={{ '--pixel-unit': `${PREVIEW_UNIT}px`, 'minHeight': PARTS.cell.h * PREVIEW_UNIT + 24 } as CSSProperties}
+			{/* Below md the options run long, so the preview rides in a strip under the top bar. */}
+			<div className="
+				sticky top-13 z-20 -mx-4 bg-kairo-canvas px-4 pt-2 pb-3
+				sm:top-14 sm:-mx-6 sm:px-6
+				md:top-20 md:mx-0 md:bg-transparent md:p-0
+			"
+			>
+				<Card>
+					<CardContent className="
+						flex items-center gap-3 p-3
+						md:flex-col md:gap-4 md:p-4
+					"
 					>
-						{sheet && (
-							<div
-								aria-label="小人预览"
-								className="pixel-clip"
-								key={act}
-								role="img"
-								style={clipProperties(act, sheet.toDataURL()) as CSSProperties}
-							/>
-						)}
-					</div>
+						<div
+							className="
+								box-content flex shrink-0 items-end justify-center pixel-dot-grid px-2 pt-2 [--pixel-unit:3px]
+								md:w-full md:border-b md:border-kairo-border-hairline md:px-0 md:pt-6 md:[--pixel-unit:6px]
+							"
+							style={{ minHeight: `calc(${PARTS.cell.h} * var(--pixel-unit))`, minWidth: `calc(${PARTS.cell.w} * var(--pixel-unit))` }}
+						>
+							{sheet && (
+								<div
+									aria-label="小人预览"
+									className="pixel-clip"
+									key={act}
+									role="img"
+									style={clipProperties(act, sheet.toDataURL()) as CSSProperties}
+								/>
+							)}
+						</div>
 
-					<Choices chosen={doing} onChoose={id => setDoing(id as Doing)} options={DOINGS} />
+						<div className="
+							flex min-w-0 flex-1 flex-col gap-2
+							md:items-center md:gap-4
+						"
+						>
+							<Choices chosen={doing} onChoose={id => setDoing(id as Doing)} options={DOINGS} />
 
-					<div className="flex flex-wrap justify-center gap-2">
-						<Button onClick={() => show(randomFigure())} size="sm" variant="primary">
-							随机一个
-						</Button>
-						<Button disabled={!sheet} onClick={save} size="sm" variant="outline">
-							保存图片
-						</Button>
-					</div>
+							<div className="
+								flex flex-wrap gap-2
+								md:justify-center
+							"
+							>
+								<Button onClick={() => show(randomFigure())} size="sm" variant="primary">
+									随机一个
+								</Button>
+								<Button disabled={!sheet} onClick={save} size="sm" variant="outline">
+									保存图片
+								</Button>
+							</div>
+						</div>
 
-					<p className="text-center text-[11px]/relaxed text-kairo-ink-muted">
-						{`原图 ${PARTS.cell.w}×${PARTS.cell.h} 像素，整张动作表 ${SHEET.w}×${SHEET.h}。地址栏里的链接就是这个小人。`}
-					</p>
-				</CardContent>
-			</Card>
+						<p className="
+							hidden text-center text-[11px]/relaxed text-kairo-ink-muted
+							md:block
+						"
+						>
+							{`原图 ${PARTS.cell.w}×${PARTS.cell.h} 像素，整张动作表 ${SHEET.w}×${SHEET.h}。地址栏里的链接就是这个小人。`}
+						</p>
+					</CardContent>
+				</Card>
+			</div>
 
 			<div className="flex flex-col gap-4">
 				<Group label="发型">

@@ -10,7 +10,7 @@ import {
 	Card,
 	CardContent,
 	GameIcon,
-	PixelArrowUpRightIcon,
+	PixelArrowRightIcon,
 	PlatformIcon,
 } from '@kairopedia/ui'
 
@@ -145,17 +145,17 @@ const multiLangGames = unlocalizedGames.filter(bundle => getGameLanguages(bundle
 													</Badge>
 												))}
 												{langs.map(lang => (
-													<Badge className="px-1.5 py-0.5 text-[10px]" variant="sky">
+													<Badge size="sm" variant="sky">
 														{LANGUAGE_LABELS[lang] ?? lang}
 													</Badge>
 												))}
 												{game.tags.slice(0, 2).map(tag => (
-													<Badge className="px-1.5 py-0.5 text-[10px]" variant="outline">
+													<Badge size="sm" variant="outline">
 														{formatTag(tag)}
 													</Badge>
 												))}
 											</div>
-											<PixelArrowUpRightIcon className="
+											<PixelArrowRightIcon className="
 												size-3.5 shrink-0 text-kairo-ink-muted transition-colors
 												group-hover:text-kairo-amber-deep
 											"

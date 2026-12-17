@@ -4,7 +4,7 @@
 > **Site**: `https://ui.kairopedia.com`  
 > **Foundation**: `@base-ui/react` (`1.9.x`) + Tailwind CSS v4 + UI SDK `data-slot` conventions
 
-本文件是 **Kairo-UI** 的唯一视觉与交互设计规范（同时面向人类设计师、前端工程师与 AI Coding Agent）。所有新增组件、主题扩展与页面落地均须遵循本文档约束。
+本文件是 **Kairo-UI** 与 Kairopedia 主站（`apps/web`）唯一的视觉与交互设计规范（同时面向人类设计师、前端工程师与 AI Coding Agent）。所有新增组件、主题扩展与页面落地均须遵循本文档约束。站内像素插画怎么画见 [docs/pixel-art-study.md](../../docs/pixel-art-study.md)；站点有哪些页面、每页放什么见 [docs/prd.md](../../docs/prd.md)。
 
 ---
 
@@ -67,12 +67,21 @@ Kairo-UI 通过声明式 `@utility` 类区隔「日常轻盈层」「交互触�
 | `pixel-btn` | 立体微高光 + `2px` 底部按压沿，按下 `60ms steps(2)` 下沉 `1px` | 主操作按钮（`primary` / 语义彩色按钮） |
 | `pixel-btn-subtle` | `1px` `--kairo-border-hairline` + `1px` 极轻底沿，悬停点亮琥珀细边 | 次级按钮、筛选芯片、`outline` / `secondary`、`SelectTrigger` |
 | `pixel-well` | `1px` `--kairo-border-hairline` + `1px` 极轻内凹槽 | `Input`、`Textarea`、`NumberField`、`ProgressTrack`、`MeterTrack`、`SliderTrack`、`Switch`、`Checkbox`、`Radio` |
-| `pixel-dot-grid` | `18px` 步距极淡暖棕点阵 | 首页刊头与 Hero 轻量装饰底纹 |
+| `pixel-dot-grid` | `18px` 步距极淡暖棕点阵 | 文档站 Hero、生成器预览等轻量装饰底纹 |
 
 ### 3.1 Layering Stack（Z-Index 层级）
+- `z-10`：表格冻结的首列
+- `z-20`：页内吸顶条（如生成器在手机上的预览）
 - `z-30`：吸顶顶栏（Sticky Header）
 - `z-50`：模态窗口（`Dialog` / `AlertDialog` / `Sheet` / `CommandDialog`）与定位浮层
 - `z-60`：全局通知视口（`ToastViewport`）
+
+### 3.2 Page Frame（主站页面框架）
+- **画幅**：内容区最宽 `max-w-5xl`（1024px），左右内边距 16px，`sm` 起 24px。作品页头的主题色底带可以通栏，里面的内容仍守这个宽度。
+- **顶栏**：毛玻璃吸顶，高 52px（`h-13`），`sm` 起 56px（`h-14`）。页内吸顶元素用 `top-13 sm:top-14` 贴在顶栏下面；桌面侧栏吸顶用 `md:top-20`，留出一点间距。
+- **作品主题色**：作品页按 `game.accent`（`amber` / `emerald` / `rose` / `sky` / `violet`）给页头底带、眉标、统计数字、Tab 下划线和反查器的选中态换色，映射集中在 `apps/web` 的 `ACCENT_STYLE`；首页作品卡上的「◎ 组合数」徽章也用这个颜色。其余界面一律用琥珀。
+- **游戏图标**：只用官方图标（App Store 应用图标，早期作品用官方精灵图），经 `GameIcon` 渲染，不拿自绘图标代替作品本身。
+- **像素插图与角色精灵**：只按整数倍缩放，加 `pixel-art`（最近邻插值）；需要随屏宽换倍数时，用 `--pixel-unit` 变量控制。
 
 ---
 
@@ -83,11 +92,17 @@ Kairo-UI 通过声明式 `@utility` 类区隔「日常轻盈层」「交互触�
 |---|---|---|---|
 | **像素中文/主展示** | `font-pixel` | `'Fusion Pixel 12px Proportional SC', 'Silkscreen', ui-monospace, monospace` | **严格锁定 `400`** |
 | **像素英文/数字/代码标签** | `font-pixel-en` | `'Silkscreen', 'Fusion Pixel 12px Proportional SC', ui-monospace, monospace` | **严格锁定 `400`** |
-| **现代正文/输入/表格内容** | `font-sans` | `'Hanken Grotesk', PingFang SC, Hiragino Sans GB, Noto Sans SC, system-ui, sans-serif` | `400` / `500` / `600` |
+| **现代正文/输入/表格内容** | `font-sans` | `'Hanken Grotesk Variable', -apple-system, PingFang SC, Hiragino Sans GB, Noto Sans SC, Microsoft YaHei, system-ui, sans-serif`（`--kairo-font-sans`） | `400` / `500` / `600` |
 | **等宽代码** | `font-mono` | `ui-monospace, SFMono-Regular, SF Mono, Menlo, monospace` | `400` |
 
 ### 4.2 零假粗体硬性约束
 `Fusion Pixel 12px Proportional SC` 仅提供 `400` 单字重。全站仅导入 `Silkscreen 400` 与 `Fusion Pixel 400`，并由 `@kairopedia/ui/styles.css` 在 `@layer base` 自动锁定 `font-weight: 400; font-synthesis: none; -webkit-font-smoothing: none;`。
+
+### 4.3 像素字最小 12px
+`Fusion Pixel` 按 12px 网格绘制，缩到 10–11px 后在 1 倍屏和 125% 缩放下会糊成色块（Retina 屏上看不出来）。能显示中文的像素字只用 `12px` 及以上；更小的标签用 `<Badge size="sm">`（`font-sans` 11px，行高 14px：小数或奇数行高会让中文偏上）或直接用 `font-sans`。只含英文和数字的 `font-pixel-en`（Silkscreen）不受此限。
+
+### 4.4 字体加载
+宿主应用在全局样式里导入 `@fontsource-variable/hanken-grotesk/wght.css`、`@fontsource/silkscreen/400.css` 与 `@fontsource/fusion-pixel-12px-proportional-sc/400.css`。中文正文不加载网络字体，直接用系统字体。
 
 ---
 
@@ -95,6 +110,9 @@ Kairo-UI 通过声明式 `@utility` 类区隔「日常轻盈层」「交互触�
 
 - **步进动效**：按钮按下 `60ms steps(2)` 下沉 `1px`；交互卡悬停 `80ms steps(2)` 抬升 `1px`；`Spinner` 使用 `0.8s steps(8)`，`Skeleton` 使用 `1s steps(2)`。
 - **像素图标（[src/icons.tsx](src/icons.tsx)）**：全部绘制于 `16×16` 整数像素网格（`shapeRendering="crispEdges"`），包含 24 枚基础 UI 图标（含日/月/系统主题图标）与 10 枚游戏平台像素图标（`iOS` / `Android` / `Switch` / `Switch 2` / `Steam` / `PS4` / `Xbox` / `PC` / `功能机` / `Web`，统一通过 `<PlatformIcon platform="..." tone="brand" | "current" />` 映射，默认通过 `--kairo-platform-*` CSS 变量在浅色/暗色下自动启用高辨识度平台品牌色，高亮底色按钮可切 `tone="current"` 继承文字色）；官方游戏图标通过 `GameIcon` 统一渲染为圆润微边（`rounded-xl ring-1 ring-kairo-ink/10`），不强切官方圆角（复古 `.gif` 精灵图自动启用 `object-contain pixel-art` 保留原像素比例）。
+- **焦点框**：键盘焦点统一是 2px `--kairo-amber-deep` 实线。`theme.css` 的基础层给所有 `:focus-visible` 元素兜底，组件自己的 `focus-visible:outline-*` 只用来调整 offset；只有跳转目标这类非控件（如 `<main tabindex="-1">`）才去掉焦点框。
+- **链接箭头**：站内链接用 `PixelArrowRightIcon`（→）；`PixelArrowUpRightIcon`（↗）只用于在新标签页打开的站外链接，如商店页、官网和参考资料。
+- **数字格式**：计数、金额和数值显示时加千分位（`53,112`），编号、ID 和年份不加（`10000`、`2025`）。
 - **UI SDK 隔离**：业务应用（`apps/web`、`apps/ui`）只从 `@kairopedia/ui` 导入组件与样式，不直接引用 `@base-ui/react` 或 `cmdk`，不另行维护第二套平行 UI 样式。
 
 ---

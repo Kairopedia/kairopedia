@@ -2,7 +2,7 @@ import type { CatalogType } from '@kairopedia/schema'
 
 import { catalogIcon } from '@/lib/catalog-icon'
 import { getAllGames, getGameIconUrl } from '@/lib/data'
-import { CATALOG_CATEGORY_LABELS, CATALOG_STAT_META, CATALOG_TYPE_LABELS, pickText } from '@/lib/i18n'
+import { CATALOG_CATEGORY_LABELS, CATALOG_STAT_META, CATALOG_TYPE_LABELS, formatStatValue, pickText } from '@/lib/i18n'
 
 /** Catalogs whose pictures are the people a player meets in the game. */
 const PEOPLE: CatalogType[] = ['staff', 'character', 'customer']
@@ -46,7 +46,7 @@ async function loadCharacters(): Promise<Character[]> {
 				const facts: Character['facts'] = item.category ? [[CATALOG_CATEGORY_LABELS[type] ?? '分类', item.category]] : []
 				for (const [key, value] of Object.entries(item.stats ?? {})) {
 					const column = catalog?.columns?.[key] ?? CATALOG_STAT_META[key]
-					const text = `${value}${column?.suffix ?? ''}`
+					const text = `${typeof value === 'boolean' ? value : formatStatValue(value, column?.label ?? key)}${column?.suffix ?? ''}`
 					if (column && typeof value !== 'boolean' && text.length <= 14 && facts.length < 3) {
 						facts.push([column.label, text])
 					}

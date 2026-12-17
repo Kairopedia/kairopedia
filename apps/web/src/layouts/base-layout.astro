@@ -4,6 +4,7 @@ import type { SearchGameItem } from '@/components/search-modal'
 import { Badge, KAIRO_THEME_INIT_SCRIPT } from '@kairopedia/ui'
 import { ThemeToggle } from '@kairopedia/ui/theme-toggle'
 
+import { MobileMenu } from '@/components/mobile-menu'
 import { SearchModal } from '@/components/search-modal'
 import { getAllGames, getComboTabLabel, getGameIconUrl, getInitialRelease, getSearchAliases, isBasicInfoOnlyGame } from '@/lib/data'
 import { formatTag, pickText } from '@/lib/i18n'
@@ -34,35 +35,47 @@ const hasNews = (await getNews()).length > 0
 const NAV_ITEMS = [
 	{
 		active: pathname === '/' || pathname.startsWith('/games/'),
+		description: '现代作品的图鉴、相性与玩法问答',
 		href: '/',
 		label: '作品',
 	},
 	{
 		active: pathname === '/unlocalized' || pathname.startsWith('/unlocalized/'),
+		description: '暂未推出官方简体中文的作品',
 		href: '/unlocalized',
 		label: '暂无简中',
 	},
 	{
 		active: pathname === '/archive' || pathname.startsWith('/archive/'),
+		description: 'PC 与功能机时代的早期作品（1996–2008）',
 		href: '/archive',
 		label: '早期档案',
 	},
 	{
 		active: pathname === '/news' || pathname.startsWith('/news/'),
+		description: '新作发布、多平台移植与版本更新',
 		href: '/news',
 		label: '资讯',
 	},
 	{
 		active: pathname === '/devlog' || pathname.startsWith('/devlog/'),
+		description: '站点功能与数据收录的更新记录',
 		href: '/devlog',
 		label: 'Devlog',
 	},
 	{
 		active: pathname === '/maker' || pathname.startsWith('/maker/'),
+		description: '拼一个开罗风格的像素小人',
 		href: '/maker',
 		label: '小人',
 	},
 ].filter(item => item.href !== '/news' || hasNews)
+
+// The top bar leaves the about page to the footer; the phone menu lists it too.
+const MENU_ITEMS = [
+	...NAV_ITEMS,
+	{ active: pathname === '/about', description: '数据来源、版权边界与开源许可', href: '/about', label: '关于与许可' },
+]
 
 const allGames = (await getAllGames()).toSorted((a, b) => getInitialRelease(b.game).sortKey.localeCompare(getInitialRelease(a.game).sortKey))
 const searchGames: SearchGameItem[] = allGames.map((bundle) => {
@@ -194,15 +207,15 @@ const searchGames: SearchGameItem[] = allGames.map((bundle) => {
 					sm:gap-2
 				"
 				>
-					<a
-						class="
-							inline-flex h-8 items-center px-1.5 font-pixel text-xs whitespace-nowrap text-kairo-ink-muted no-underline
-							md:hidden
-						"
-						href="/maker"
-					>小人</a>
 					<SearchModal games={searchGames} hasNews={hasNews} client:load />
 					<ThemeToggle client:load />
+					<div class="
+						flex
+						md:hidden
+					"
+					>
+						<MobileMenu client:media="(max-width: 767px)" items={MENU_ITEMS} />
+					</div>
 				</div>
 			</div>
 		</header>
@@ -213,6 +226,7 @@ const searchGames: SearchGameItem[] = allGames.map((bundle) => {
 		<main
 			class="
 				mx-auto w-full max-w-5xl flex-1 scroll-mt-16 px-4 py-5
+				focus:outline-none
 				sm:px-6 sm:py-7
 			"
 			data-pagefind-body={noindex ? undefined : ''}

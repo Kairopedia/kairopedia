@@ -188,7 +188,7 @@ const jsonLd = {
 							</p>
 							<h2 class="mt-0.5 font-pixel text-lg/snug text-kairo-ink">实机截图</h2>
 						</div>
-						<span class="font-pixel text-[11px] text-kairo-ink-muted">
+						<span class="font-pixel text-xs text-kairo-ink-muted">
 							点击放大 · {officialCopyright}
 						</span>
 					</div>
@@ -361,7 +361,7 @@ const jsonLd = {
 													</span>
 													{isCurrent
 														? (
-																<Badge className="shrink-0 font-pixel text-[10px]" variant={game.accent}>
+																<Badge size="sm" variant={game.accent}>
 																	当前
 																</Badge>
 															)
@@ -438,7 +438,7 @@ const jsonLd = {
 												</div>
 												<div class="flex flex-wrap gap-1">
 													{entry.game.tags.slice(0, 2).map(tag => (
-														<Badge className="px-1.5 py-0 text-[10px]" variant="default">
+														<Badge className="py-0" size="sm" variant="default">
 															{formatTag(tag)}
 														</Badge>
 													))}
@@ -570,7 +570,7 @@ const jsonLd = {
 											<span class="truncate">开罗官网</span>
 										</span>
 										<span class="
-											inline-flex shrink-0 items-center gap-1 font-pixel text-[11px] text-kairo-ink-muted transition-colors
+											inline-flex shrink-0 items-center gap-1 font-pixel text-xs text-kairo-ink-muted transition-colors
 											group-hover:text-kairo-amber-deep
 										"
 										>
@@ -624,7 +624,8 @@ const jsonLd = {
 								<div class="mt-1.5 flex flex-wrap gap-1">
 									{allLanguages.map(lang => (
 										<Badge
-											className="px-1.5 py-0 text-[10px]"
+											className="py-0"
+											size="sm"
 											variant={lang === 'zh-Hans' || lang === 'zh-Hant' ? 'sky' : 'default'}
 										>
 											{LANGUAGE_LABELS[lang] ?? lang}
@@ -684,10 +685,10 @@ const jsonLd = {
 														/>
 													</div>
 													<div class="flex flex-wrap items-center gap-1.5">
-														<Badge className="px-1.5 py-0 text-[10px]" variant="outline">
+														<Badge className="py-0" size="sm" variant="outline">
 															{PRICING_LABELS[listing.pricing]}
 														</Badge>
-														<Badge className="px-1.5 py-0 text-[10px]" variant="default">
+														<Badge className="py-0" size="sm" variant="default">
 															{listing.inAppPurchases ? '含内购' : '无内购'}
 														</Badge>
 														<span class="font-pixel-en text-[10px] text-kairo-ink-muted">

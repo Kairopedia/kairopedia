@@ -18,15 +18,14 @@
 | `packages/pixel` | `@kairopedia/pixel`：开罗风像素插画生成器（Python 包 `kairopixel`），含原作测绘与基准工具 | [AGPL-3.0](LICENSE) |
 | `content/guides` | 原创攻略、新手指南与版本资讯（MDX） | [CC BY-NC-SA 4.0](content/guides/LICENSE) |
 | `kairosoft-assets` | 从游戏包提取、用于图鉴和角色识别的游戏内配图 | 无开放许可，[© Kairosoft](kairosoft-assets/README.md) |
-| `docs` | 项目路线图、设计系统与开罗像素插画研究文档 | — |
+| `docs` | 产品需求、路线图、数据架构与开罗像素插画研究文档 | — |
 
 ## 项目文档
 
-- [Kairo-UI 设计系统规范（DESIGN.md）](packages/ui/DESIGN.md) — 像素几何、暖纸/可可棕色彩语义、单字重字体、`steps()` 动效与 Base UI SDK 规范
+- [Kairo-UI 设计系统规范（DESIGN.md）](packages/ui/DESIGN.md) — 全站唯一的视觉规范：像素几何、暖纸/可可棕色彩语义、字体、页面框架、`steps()` 动效与 Base UI SDK 规范
 - [产品需求文档（PRD）](docs/prd.md) — 产品定位、以作品为中心的信息架构（IA）、页面规格与规模演进设计
 - [阶段进展与路线图](docs/roadmap.md) — 已完成里程碑、像素专项阶段进展与后续规划
 - [开罗像素 1:1 复刻研究与强化手册](docs/pixel-art-study.md) — 原作样本测绘、1:1 基准评分、人物与场景引擎规范、下一轮强化清单
-- [视觉设计与开罗像素插画规范](docs/design-system.md) — 参考 `imi` 的极简设计体系与站内像素插图清单
 - [数据架构与内容规范](docs/data-architecture.md) — 目录约定、图鉴分区原则、官方图标同步机制与实测校验原则
 
 ## 本地开发
@@ -43,6 +42,8 @@ pnpm typecheck    # 类型检查
 pnpm lint         # 代码规范与格式检查
 pnpm test         # 运行单元测试
 ```
+
+首页的「最新动态」和刊头日期从 Git 历史读取各作品数据的更新日期。Cloudflare Workers Builds 默认浅克隆仓库，构建命令前要加 `git fetch --unshallow &&`，否则首页只能拿到最近一次提交的日期。
 
 ---
 

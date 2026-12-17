@@ -1,5 +1,7 @@
 import type { AccentColor, CatalogType, ComboRating, LocalizedText, OfficialSource, Platform } from '@kairopedia/schema'
 
+import { formatNumber } from '@/lib/site'
+
 export type Locale = 'en' | 'ja' | 'zh-Hans' | 'zh-Hant'
 
 export const DEFAULT_LOCALE: Locale = 'zh-Hans'
@@ -122,6 +124,13 @@ export const CATALOG_STAT_META: Record<string, { label: string, suffix: string }
 	deadline: { label: '纳期', suffix: ' 周' },
 }
 /* eslint-enable perfectionist/sort-objects */
+
+// Columns such as 图鉴号 or 原表 ID hold identifiers, which take no thousands separators.
+const IDENTIFIER_COLUMN = /编号|序号|行号|图鉴号|ID|年份/
+
+export function formatStatValue(value: number | string, columnLabel: string): string {
+	return typeof value === 'number' && !IDENTIFIER_COLUMN.test(columnLabel) ? formatNumber(value) : String(value)
+}
 
 export const COMBO_RATING_LABELS: Record<ComboRating, string> = {
 	bad: '不佳',

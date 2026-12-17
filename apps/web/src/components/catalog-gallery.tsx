@@ -23,7 +23,8 @@ import { useMemo, useState } from 'react'
 
 import { catalogRelations } from '@/lib/catalog-relations'
 import { catalogSearch } from '@/lib/catalog-search'
-import { ACCENT_STYLE } from '@/lib/i18n'
+import { ACCENT_STYLE, formatStatValue } from '@/lib/i18n'
+import { formatNumber } from '@/lib/site'
 
 interface CatalogProps {
 	accent: AccentColor
@@ -46,7 +47,7 @@ export function GroundSwitch({ checked, onChange }: { checked: boolean, onChange
 function attributes(group: CatalogGroupView, row: CatalogRowView) {
 	const all = group.stats.flatMap(({ key, label, suffix }) => {
 		const value = row.stats[key]
-		return value === undefined || value === '' ? [] : [{ key, label, value: `${typeof value === 'number' && suffix.trim() === 'G' ? value.toLocaleString('zh-CN') : value}${suffix}` }]
+		return value === undefined || value === '' ? [] : [{ key, label, value: `${formatStatValue(value, label)}${suffix}` }]
 	})
 	const summary = group.highlights
 		? group.highlights.flatMap(key => all.filter(item => item.key === key))
@@ -435,7 +436,7 @@ export function CatalogDetail({ accent, comboLabel, group: root, groups, index, 
 				</DialogBody>
 				{active.total && (
 					<a className={buttonVariants({ className: 'mx-4 my-2', variant: style.buttonVariant })} href={group.comboPath + active.id}>
-						{`${comboLabel} · ${active.total} 条`}
+						{`${comboLabel} · ${formatNumber(active.total)} 条`}
 						<PixelArrowRightIcon className="size-4" />
 					</a>
 				)}

@@ -4,7 +4,6 @@ import type { ExplorerGameItem } from '@/components/game-explorer'
 import type { AlmanacGameRef } from '@/components/kairo-almanac'
 import type { FeedItem } from '@/components/recent-feed'
 
-import { Badge, Card, CardContent, PixelArrowRightIcon, PlatformIcon } from '@kairopedia/ui'
 import { getCollection } from 'astro:content'
 
 import { GameExplorer } from '@/components/game-explorer'
@@ -15,6 +14,7 @@ import BaseLayout from '@/layouts/base-layout.astro'
 import {
 	getAllGames,
 	getComboTabLabel,
+	getDataUpdateLog,
 	getGameIconUrl,
 	getGameStats,
 	getGuideHref,
@@ -26,7 +26,7 @@ import {
 } from '@/lib/data'
 import { CATALOG_TYPE_LABELS, pickText, PLATFORM_LABELS } from '@/lib/i18n'
 import { getNews } from '@/lib/news'
-import { formatDate } from '@/lib/site'
+import { formatDate, formatNumber } from '@/lib/site'
 
 const games = await getAllGames()
 const news = await getNews()
@@ -109,7 +109,12 @@ const latestContentDate = [
 ]
 	.toSorted((a, b) => b.getTime() - a.getTime())[0]
 
-const latestDateStr = latestContentDate ? formatDate(latestContentDate) : '2026-12-09'
+const dataLog = getDataUpdateLog(new Set(games.map(bundle => bundle.game.id)))
+
+const latestDateStr = [dataLog.latestDate, latestContentDate && formatDate(latestContentDate)]
+	.filter(date => date !== undefined)
+	.toSorted()
+	.at(-1) ?? '2026-12-09'
 
 const contentUpdates: FeedItem[] = [
 	...news.slice(0, 4).map((entry) => {
@@ -149,44 +154,29 @@ const contentUpdates: FeedItem[] = [
 	}),
 ].toSorted((a, b) => b.dateLabel.localeCompare(a.dateLabel))
 
-const dataUpdates: FeedItem[] = explorerGames
-	.filter(game => game.hasCombos || game.catalogItemCount > 0 || game.isNew)
-	.toSorted((a, b) => b.sortKey.localeCompare(a.sortKey))
-	.map((game) => {
-		if (game.hasCombos) {
-			return {
-				badgeVariant: 'amber' as const,
-				category: 'update' as const,
-				dateLabel: game.releaseMonth,
-				href: `/games/${game.id}/combos`,
-				kind: game.comboTitle ?? '相性',
-				subject: game.name,
-				title: `${game.comboCount} 条组合 · ${game.catalogItemCount} 词条`,
-			}
-		}
-		if (game.catalogItemCount > 0) {
-			return {
-				badgeVariant: 'sky' as const,
-				category: 'update' as const,
-				dateLabel: game.releaseMonth,
-				href: `/games/${game.id}`,
-				kind: '图鉴',
-				subject: game.name,
-				title: `${game.catalogItemCount} 条基础词条`,
-			}
-		}
-		return {
-			badgeVariant: 'sky' as const,
-			category: 'update' as const,
-			dateLabel: game.releaseMonth,
-			href: `/games/${game.id}`,
-			kind: '新作',
-			subject: game.name,
-			title: '已收录官方基础档案与多平台发售信息',
-		}
-	})
+const dataUpdates: FeedItem[] = [...dataLog.gameDates].flatMap(([id, date]) => {
+	const game = explorerGames.find(item => item.id === id)
+	if (!game) {
+		return []
+	}
+	const counts = [
+		game.catalogItemCount > 0 && `${formatNumber(game.catalogItemCount)} 条词条`,
+		game.hasCombos && `${formatNumber(game.comboCount)} 条组合`,
+	].filter(Boolean)
+	return [{
+		badgeVariant: 'amber' as const,
+		category: 'update' as const,
+		dateLabel: date,
+		href: `/games/${id}`,
+		kind: '数据更新',
+		subject: game.name,
+		title: counts.length > 0 ? counts.join(' · ') : '官方基础档案',
+	}]
+})
 
+// Content goes first so a news post or devlog wins a same-day tie.
 const feedItems = [...contentUpdates, ...dataUpdates]
+	.toSorted((a, b) => b.dateLabel.localeCompare(a.dateLabel))
 
 const initialDateIso = new Intl.DateTimeFormat('en-CA', {
 	day: '2-digit',
@@ -312,7 +302,7 @@ for (const bundle of mainGames) {
 				<span aria-hidden="true" class="text-kairo-border-soft">·</span>
 				<span class="inline-flex items-baseline gap-1">
 					<span class="font-pixel-en text-xs text-kairo-ink">
-						{totalItems}
+						{formatNumber(totalItems)}
 					</span>
 					<span>词条</span>
 				</span>
@@ -320,7 +310,7 @@ for (const bundle of mainGames) {
 					<>
 						<span aria-hidden="true" class="text-kairo-border-soft">·</span>
 						<span class="inline-flex items-baseline gap-1">
-							<span class="font-pixel-en text-xs text-kairo-amber-deep">{totalQuestions}</span>
+							<span class="font-pixel-en text-xs text-kairo-amber-deep">{formatNumber(totalQuestions)}</span>
 							<span>条玩法问答</span>
 						</span>
 					</>
@@ -390,106 +380,4 @@ for (const bundle of mainGames) {
 	>
 		<GameExplorer games={explorerGames} yearRange={yearRange} client:load />
 	</div>
-
-	<!-- Dedicated Archive Callouts (Non-zh-Hans Mobile & 1996-2008 PC / Feature Phone) -->
-	{(nonZhHansGames.length > 0 || retroGames.length > 0) && (
-		<section class="mt-8 space-y-3">
-			{nonZhHansGames.length > 0 && (
-				<a
-					class="
-						group block no-underline
-						hover:no-underline
-					"
-					href="/unlocalized"
-				>
-					<Card interactive>
-						<CardContent className="flex flex-wrap items-center justify-between gap-4 p-4">
-							<div class="flex min-w-0 items-center gap-3.5">
-								<div class="
-									flex shrink-0 items-center justify-center rounded-[4px] border border-kairo-border-hairline bg-kairo-surface/80 px-2.5 py-2
-									font-pixel-en text-[10px] text-kairo-ink-muted
-								"
-								>
-									JP / EN
-								</div>
-								<div class="min-w-0 space-y-0.5">
-									<div class="flex flex-wrap items-center gap-2">
-										<p class="
-											font-pixel text-sm text-kairo-ink transition-colors
-											group-hover:text-kairo-amber-deep
-										"
-										>
-											暂无简体中文作品
-										</p>
-										<Badge className="font-pixel-en text-[10px]" variant="default">
-											{nonZhHansGames.length} 款
-										</Badge>
-									</div>
-									<p class="text-xs text-kairo-ink-muted">
-										单独收录暂未推出官方简体中文的现代移动端作品，仅展示基础档案与官方截图。
-									</p>
-								</div>
-							</div>
-
-							<span class="inline-flex shrink-0 items-center gap-1 font-pixel text-xs text-kairo-amber-deep">
-								<span>查看暂无简中</span>
-								<PixelArrowRightIcon className="
-									size-3.5 transition-transform duration-100 ease-pixel
-									group-hover:translate-x-0.5
-								"
-								/>
-							</span>
-						</CardContent>
-					</Card>
-				</a>
-			)}
-
-			{retroGames.length > 0 && (
-				<a
-					class="
-						group block no-underline
-						hover:no-underline
-					"
-					href="/archive"
-				>
-					<Card interactive>
-						<CardContent className="flex flex-wrap items-center justify-between gap-4 p-4">
-							<div class="flex min-w-0 items-center gap-3.5">
-								<div class="flex shrink-0 items-center gap-1.5 rounded-[4px] border border-kairo-border-hairline bg-kairo-surface/80 px-2.5 py-2">
-									<PlatformIcon className="size-4 shrink-0" platform="pc" />
-									<PlatformIcon className="size-4 shrink-0" platform="mobile-jp" />
-								</div>
-								<div class="min-w-0 space-y-0.5">
-									<div class="flex flex-wrap items-center gap-2">
-										<p class="
-											font-pixel text-sm text-kairo-ink transition-colors
-											group-hover:text-kairo-amber-deep
-										"
-										>
-											早期 PC 与功能机档案（1996–2008）
-										</p>
-										<Badge className="font-pixel-en text-[10px]" variant="default">
-											{retroGames.length} 款
-										</Badge>
-									</div>
-									<p class="text-xs text-kairo-ink-muted">
-										单独归档开罗智能手机时代之前的 6 款 PC 原点作与 10 款功能机经典。
-									</p>
-								</div>
-							</div>
-
-							<span class="inline-flex shrink-0 items-center gap-1 font-pixel text-xs text-kairo-amber-deep">
-								<span>查看早期档案</span>
-								<PixelArrowRightIcon className="
-									size-3.5 transition-transform duration-100 ease-pixel
-									group-hover:translate-x-0.5
-								"
-								/>
-							</span>
-						</CardContent>
-					</Card>
-				</a>
-			)}
-		</section>
-	)}
 </BaseLayout>
