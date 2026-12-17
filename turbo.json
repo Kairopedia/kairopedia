@@ -8,6 +8,11 @@
 			"dependsOn": ["^generate", "^build"],
 			"outputs": ["dist/**"]
 		},
+		"@kairopedia/web#build": {
+			"dependsOn": ["^generate", "^build"],
+			"inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/kairosoft-assets/catalog/**"],
+			"outputs": ["dist/**"]
+		},
 		"validate": {
 			"dependsOn": ["^generate"]
 		},

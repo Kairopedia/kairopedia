@@ -8,6 +8,8 @@ import sharp from 'sharp'
 const currentDir = path.dirname(fileURLToPath(import.meta.url))
 const webDir = path.resolve(currentDir, '..')
 const gamesDir = path.resolve(webDir, '../../packages/data/games')
+// Published game artwork is © Kairosoft and lives apart from the licensed code and data.
+const publishedDir = path.resolve(webDir, '../../kairosoft-assets/catalog')
 const outDir = path.join(webDir, 'public/game-icons')
 const mediaOutDir = path.join(webDir, 'public/game-media')
 const catalogDir = path.join(webDir, 'src/catalog-preview')
@@ -40,7 +42,7 @@ for (const entry of readdirSync(gamesDir, { withFileTypes: true })) {
 
 	const meta = JSON.parse(readFileSync(metaPath, 'utf8'))
 	const manifest = path.join(gameDir, 'combo-icons/manifest.json')
-	const published = path.join(webDir, 'catalog-art', entry.name)
+	const published = path.join(publishedDir, entry.name)
 	// Cloud builds have only the published WebPs. A local import replaces the whole game.
 	const catalogs = new Map()
 	if (existsSync(manifest) || existsSync(published)) {
@@ -177,5 +179,5 @@ for (const entry of readdirSync(gamesDir, { withFileTypes: true })) {
 }
 
 if (!globSync('*/*/*.webp', { cwd: catalogDir }).length) {
-	throw new Error('No catalog images to publish. Check apps/web/catalog-art and local game imports.')
+	throw new Error('No catalog images to publish. Check kairosoft-assets/catalog and local game imports.')
 }

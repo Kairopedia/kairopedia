@@ -14,9 +14,10 @@
 | `apps/ui` | `@kairopedia/ui-docs`：Kairo-UI 独立设计系统与组件文档站（`ui.kairopedia.com`） | [MIT](apps/ui/LICENSE) |
 | `packages/ui` | `@kairopedia/ui`（**Kairo-UI**）：基于 Base UI + Tailwind v4 的精致像素风 React 组件 SDK | [MIT](packages/ui/LICENSE) |
 | `packages/schema` | `@kairopedia/schema`：Zod v4 数据模型与 JSON Schema 导出 | [MIT](packages/schema/LICENSE) |
-| `packages/data` | `@kairopedia/data`：结构化游戏数据（JSON）、官方 App Store 图标与游戏内配图 | [CC BY-SA 4.0](packages/data/LICENSE)（图标、截图和 `combo-icons/` 配图归 © Kairosoft，不适用） |
+| `packages/data` | `@kairopedia/data`：结构化游戏数据（JSON）与官方 App Store 图标 | [CC BY-SA 4.0](packages/data/LICENSE)（图标、截图和本机的 `combo-icons/` 配图归 © Kairosoft，不适用） |
 | `packages/pixel` | `@kairopedia/pixel`：开罗风像素插画生成器（Python 包 `kairopixel`），含原作测绘与基准工具 | [AGPL-3.0](LICENSE) |
 | `content/guides` | 原创攻略、新手指南与版本资讯（MDX） | [CC BY-NC-SA 4.0](content/guides/LICENSE) |
+| `kairosoft-assets` | 从游戏包提取、用于图鉴和角色识别的游戏内配图 | 无开放许可，[© Kairosoft](kairosoft-assets/README.md) |
 | `docs` | 项目路线图、设计系统与开罗像素插画研究文档 | — |
 
 ## 项目文档
