@@ -1,0 +1,89 @@
+import assert from 'node:assert/strict'
+import { Buffer } from 'node:buffer'
+import { existsSync, mkdtempSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import path from 'node:path'
+
+import sharp from 'sharp'
+import { it } from 'vitest'
+
+import { writeCastSprite } from '../scripts/cast-sprites.mjs'
+
+const COLORS: Record<string, string> = {
+	b: '2040c0', // body
+	g: '4a3636', // shoe, close to the shadow
+	o: '290e09', // outline
+	r: 'e00000', // left cheek, to see the mirror
+	s: '483434', // ground shadow
+	w: '767676', // gray ground shadow
+}
+const dir = mkdtempSync(path.join(tmpdir(), 'cast-'))
+
+async function draw(rows: string[], file: string) {
+	const pixels = rows.flatMap(row => [...row].flatMap(char =>
+		char === '.' ? [0, 0, 0, 0] : [0, 2, 4].map(at => Number.parseInt(COLORS[char]!.slice(at, at + 2), 16)).concat(255)))
+	await sharp(Buffer.from(pixels), { raw: { channels: 4, height: rows.length, width: rows[0]!.length } }).png().toFile(file)
+}
+
+async function read(file: string) {
+	const { data, info } = await sharp(file).raw().ensureAlpha().toBuffer({ resolveWithObject: true })
+	const names = Object.fromEntries(Object.entries(COLORS).map(([char, hex]) => [hex, char]))
+	return Array.from({ length: info.height }, (_, y) => Array.from({ length: info.width }, (_, x) => {
+		const at = (y * info.width + x) * 4
+		return data[at + 3] ? names[[...data.subarray(at, at + 3)].map(value => value.toString(16).padStart(2, '0')).join('')] : '.'
+	}).join(''))
+}
+
+const FIGURE = [
+	'..ooo..',
+	'.orbbo.',
+	'.obbbo.',
+	'.obbbo.',
+	'.obbbo.',
+	'.obbbo.',
+	'.obbbo.',
+	'.obbbo.',
+	'.ogogo.',
+	'sooooos',
+	'sssssss',
+	'.sssss.',
+]
+
+it('stands every whole figure looking left on no shadow, keeping shoes that match the shadow', async () => {
+	const source = path.join(dir, 'figure.png')
+	await draw(FIGURE, source)
+
+	// Cafe Master Story draws its people looking right, over a dark brown ellipse.
+	await writeCastSprite('cafe-master-story', source, path.join(dir, 'cafe.webp'))
+	assert.deepEqual(await read(path.join(dir, 'cafe.webp')), [
+		'.ooo.',
+		'obbro',
+		'obbbo',
+		'obbbo',
+		'obbbo',
+		'obbbo',
+		'obbbo',
+		'obbbo',
+		'ogogo',
+		'ooooo',
+	])
+
+	// A game with neither keeps the picture as it is.
+	await writeCastSprite('the-pyraplex', source, path.join(dir, 'pyraplex.webp'))
+	assert.deepEqual(await read(path.join(dir, 'pyraplex.webp')), FIGURE)
+
+	// Dream Town Story draws no soles: the shadow closes the shoes, so its top row becomes the outline.
+	const open = path.join(dir, 'open.png')
+	await draw([...FIGURE.slice(0, 8), '.obbbo.', '.ogrgo.', 'wwwwwww', '.wwwww.'], open)
+	await writeCastSprite('dream-town-story', open, path.join(dir, 'open.webp'))
+	assert.deepEqual((await read(path.join(dir, 'open.webp'))).slice(-3), [
+		'obbbo',
+		'ogrgo',
+		'ooooo',
+	])
+
+	const portrait = path.join(dir, 'portrait.png')
+	await draw(['ooo', 'obo', 'ooo'], portrait)
+	await writeCastSprite('cafe-master-story', portrait, path.join(dir, 'portrait.webp'))
+	assert.equal(existsSync(path.join(dir, 'portrait.webp')), false)
+})

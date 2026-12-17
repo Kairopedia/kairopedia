@@ -1,13 +1,19 @@
 import type { CatalogType } from '@kairopedia/schema'
+import type { ImageMetadata } from 'astro'
 
-import { catalogIcon } from '@/lib/catalog-icon'
 import { getAllGames, getGameIconUrl } from '@/lib/data'
 import { CATALOG_CATEGORY_LABELS, CATALOG_STAT_META, CATALOG_TYPE_LABELS, formatStatValue, pickText } from '@/lib/i18n'
 
 /** Catalogs whose pictures are the people a player meets in the game. */
 const PEOPLE: CatalogType[] = ['staff', 'character', 'customer']
 
-/** A game character and its in-game sprite for the homepage cast. */
+// scripts/cast-sprites.mjs draws every whole figure among them looking left, without a ground shadow.
+const sprites = import.meta.glob<ImageMetadata>('../cast-sprites/*/*/*.webp', {
+	eager: true,
+	import: 'default',
+})
+
+/** A game character and its cast sprite, for the masthead cast and the character list. */
 export interface Character {
 	alt?: string
 	facts: [label: string, value: string][]
@@ -34,13 +40,10 @@ async function loadCharacters(): Promise<Character[]> {
 		for (const type of PEOPLE) {
 			const catalog = catalogs[type]
 			for (const item of catalog?.items ?? []) {
-				const icon = catalogIcon(game.id, type, item.id)
-				if (!icon) {
+				const sprite = sprites[`../cast-sprites/${game.id}/${type}/${item.id}.webp`]
+				if (!sprite) {
 					continue
 				}
-				// catalogIcon doubles the sprite's pixels for display.
-				const width = icon.width / 2
-				const height = icon.height / 2
 				const name = pickText(item.names)
 				const alt = [item.names.ja, item.names.en].find(other => other && other !== name)
 				const facts: Character['facts'] = item.category ? [[CATALOG_CATEGORY_LABELS[type] ?? '分类', item.category]] : []
@@ -60,18 +63,13 @@ async function loadCharacters(): Promise<Character[]> {
 					href: `/games/${game.id}/catalog?type=${type}&q=${encodeURIComponent(name)}`,
 					name,
 					...(item.description && { note: pickText(item.description) }),
-					sprite: { height, src: icon.src, width },
+					sprite: { height: sprite.height, src: sprite.src, width: sprite.width },
 					typeLabel: catalog?.label ?? CATALOG_TYPE_LABELS[type],
 				})
 			}
 		}
 	}
 	return characters
-}
-
-/** Whole figures, tall enough to walk. */
-export function isFullFigure({ sprite }: Character): boolean {
-	return sprite.height >= sprite.width * 1.6
 }
 
 /** Picks `count` different characters by `seed`, so a page offers the same ones on every build. */

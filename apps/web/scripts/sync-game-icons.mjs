@@ -5,6 +5,8 @@ import { fileURLToPath } from 'node:url'
 
 import sharp from 'sharp'
 
+import { writeCastSprite } from './cast-sprites.mjs'
+
 const currentDir = path.dirname(fileURLToPath(import.meta.url))
 const webDir = path.resolve(currentDir, '..')
 const gamesDir = path.resolve(webDir, '../../packages/data/games')
@@ -13,6 +15,9 @@ const publishedDir = path.resolve(webDir, '../../kairosoft-assets/catalog')
 const outDir = path.join(webDir, 'public/game-icons')
 const mediaOutDir = path.join(webDir, 'public/game-media')
 const catalogDir = path.join(webDir, 'src/catalog-preview')
+const castDir = path.join(webDir, 'src/cast-sprites')
+// Catalogs whose pictures are people, as in src/lib/characters.ts.
+const PEOPLE = ['staff', 'character', 'customer']
 
 function validKey(value) {
 	return typeof value === 'string' && /^[\w-]+$/.test(value)
@@ -24,6 +29,7 @@ function validDigest(value) {
 
 // Vite emits every image matched by an eager glob, even when a page never uses it.
 rmSync(catalogDir, { force: true, recursive: true })
+rmSync(castDir, { force: true, recursive: true })
 rmSync(outDir, { force: true, recursive: true })
 mkdirSync(outDir, { recursive: true })
 rmSync(mediaOutDir, { force: true, recursive: true })
@@ -134,6 +140,14 @@ for (const entry of readdirSync(gamesDir, { withFileTypes: true })) {
 					copyFileSync(path.join(published, type, file), path.join(dest, file))
 				}
 			}
+		}
+	}
+	for (const type of PEOPLE) {
+		const people = path.join(catalogDir, entry.name, type)
+		if (existsSync(people)) {
+			const dest = path.join(castDir, entry.name, type)
+			mkdirSync(dest, { recursive: true })
+			await Promise.all(readdirSync(people).map(file => writeCastSprite(entry.name, path.join(people, file), path.join(dest, file))))
 		}
 	}
 	if (typeof meta.icon === 'string' && meta.icon) {

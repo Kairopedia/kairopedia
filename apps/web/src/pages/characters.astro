@@ -1,0 +1,117 @@
+---
+import {
+	Badge,
+	Breadcrumb,
+	BreadcrumbItem,
+	BreadcrumbLink,
+	BreadcrumbList,
+	BreadcrumbPage,
+	BreadcrumbSeparator,
+	GameIcon,
+} from '@kairopedia/ui'
+
+import BaseLayout from '@/layouts/base-layout.astro'
+import { getCharacters } from '@/lib/characters'
+import { getAllGames, getInitialRelease } from '@/lib/data'
+import { formatNumber } from '@/lib/site'
+
+// Two CSS pixels per sprite pixel, as in the masthead cast.
+const UNIT = 2
+
+const characters = await getCharacters()
+const casts = (await getAllGames())
+	.toSorted((a, b) => getInitialRelease(b.game).sortKey.localeCompare(getInitialRelease(a.game).sortKey))
+	.map(({ game }) => characters.filter(({ gameHref }) => gameHref === `/games/${game.id}`))
+	.filter(people => people.length > 0)
+---
+
+<BaseLayout
+	description={`Kairopedia 角色一览：${casts.length} 款开罗游戏里 ${characters.length} 位员工、角色和顾客的像素全身像。`}
+	title="角色一览"
+>
+	<div class="space-y-8">
+		<div class="space-y-3 border-b border-kairo-border-hairline pb-5">
+			<Breadcrumb>
+				<BreadcrumbList>
+					<BreadcrumbItem>
+						<BreadcrumbLink href="/">全部作品</BreadcrumbLink>
+					</BreadcrumbItem>
+					<BreadcrumbSeparator />
+					<BreadcrumbItem>
+						<BreadcrumbPage>角色一览</BreadcrumbPage>
+					</BreadcrumbItem>
+				</BreadcrumbList>
+			</Breadcrumb>
+
+			<div>
+				<p class="font-pixel-en text-[11px] text-kairo-amber-deep">
+					CAST
+				</p>
+				<h1 class="mt-0.5 font-pixel text-2xl/tight text-kairo-ink">
+					角色一览
+				</h1>
+			</div>
+
+			<p class="max-w-2xl text-sm/relaxed text-kairo-ink-muted">
+				各作品图鉴里的员工、角色和顾客，都换成朝左站、脚下不带阴影的样子，和首页右上角走动的是同一批。点一下角色可以跳到它的图鉴词条。
+			</p>
+
+			<div class="flex flex-wrap items-center gap-2 pt-1">
+				<Badge variant="amber">
+					<span>共 {formatNumber(characters.length)} 位</span>
+				</Badge>
+				<Badge variant="default">
+					<span>{casts.length} 款作品</span>
+				</Badge>
+			</div>
+		</div>
+
+		{casts.map((people) => {
+			const { game, gameHref, gameIcon } = people[0]!
+			return (
+				<section class="space-y-3">
+					<h2 class="flex items-center gap-2 font-pixel text-base text-kairo-ink">
+						<a
+							class="
+								inline-flex items-center gap-2 text-kairo-ink no-underline
+								hover:text-kairo-amber-deep hover:underline
+							"
+							href={gameHref}
+						>
+							<GameIcon alt="" className="size-6 rounded-md" src={gameIcon} />
+							{game}
+						</a>
+						<span class="font-pixel-en text-[11px] text-kairo-ink-muted">{people.length}</span>
+					</h2>
+					<ul class="flex flex-wrap items-end gap-x-1 gap-y-4">
+						{people.map(({ alt, href, name, sprite }) => (
+							<li class="w-18">
+								<a
+									class="
+										group flex flex-col items-center gap-1 text-kairo-ink no-underline
+										hover:text-kairo-amber-deep hover:no-underline
+									"
+									href={href}
+									title={alt ? `${name}（${alt}）` : name}
+								>
+									<img
+										class="
+											max-w-none pixel-art
+											group-hover:-translate-y-0.5
+										"
+										alt=""
+										height={sprite.height * UNIT}
+										loading="lazy"
+										src={sprite.src}
+										width={sprite.width * UNIT}
+									/>
+									<span class="w-full truncate text-center text-[11px]/tight">{name}</span>
+								</a>
+							</li>
+						))}
+					</ul>
+				</section>
+			)
+		})}
+	</div>
+</BaseLayout>

@@ -110,9 +110,10 @@
 }
 
 /*
- * The masthead's game characters (components/masthead-cast.astro) have one frame each and mostly
- * look to the left. The first stands for 6.4s, then walks right and back, hopping a pixel every
- * other step. The others turn around now and then; the picking script sets --facing and --delay.
+ * The masthead's game characters (components/masthead-cast.astro) have one frame each and all
+ * look to the left (scripts/cast-sprites.mjs). The first stands for 6.4s, then walks right and back,
+ * hopping a pixel every other step. The others turn around now and then; the picking script sets
+ * --facing and --delay.
  */
 [data-walk='idle'] img {
 	scale: var(--facing) 1;

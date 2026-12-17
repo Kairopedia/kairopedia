@@ -2,7 +2,7 @@
 import { cn } from '@kairopedia/ui'
 
 import CharacterCard from '@/components/character-card.astro'
-import { getCharacters, isFullFigure, PICK_CHARACTERS_SCRIPT, sampleCharacters } from '@/lib/characters'
+import { getCharacters, PICK_CHARACTERS_SCRIPT, sampleCharacters } from '@/lib/characters'
 
 // Reserve a short path for the leftmost visible figure, even on narrow screens.
 const UNIT = 2
@@ -10,7 +10,7 @@ const PACE = 12
 const SHOWN = ['flex', 'flex', 'hidden sm:flex', 'hidden md:flex']
 
 // Four of these walk on each visit.
-const pool = sampleCharacters((await getCharacters()).filter(isFullFigure), 'masthead', 32)
+const pool = sampleCharacters(await getCharacters(), 'masthead', 32)
 const tallest = Math.max(...pool.map(({ sprite }) => sprite.height))
 ---
 
