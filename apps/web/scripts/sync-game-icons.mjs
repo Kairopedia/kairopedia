@@ -64,14 +64,11 @@ for (const entry of readdirSync(gamesDir, { withFileTypes: true })) {
 		const filename = typeof batch === 'string' && !/[/\\:\0]/.test(batch)
 		const apk = filename && /^.+\.apk$/i.test(batch) && validDigest(apkSha256)
 		const nsp = filename && /^.+\.nsp$/i.test(batch) && validDigest(nspSha256)
-		if (!apk && !nsp && batch !== 'legacy-source') {
+		if (!apk && !nsp) {
 			throw new Error(`Unsupported catalog batch: ${manifest}`)
 		}
 		const sprites = new Map()
 		for (const { id, origin, sha256, source: provider, type } of images) {
-			if (batch === 'legacy-source' || provider === 'legacy-source') {
-				continue
-			}
 			if (!validKey(type) || !validKey(id)) {
 				throw new Error(`Invalid catalog key: ${game}/${type}/${id}`)
 			}
@@ -96,7 +93,7 @@ for (const entry of readdirSync(gamesDir, { withFileTypes: true })) {
 		// Scenes are optional previews. Never pair an old ground layer with a new sprite.
 		const scenes = path.join(gameDir, 'catalog/ground')
 		const sceneManifest = path.join(scenes, 'manifest.json')
-		if (batch !== 'legacy-source' && catalogs.has('facility') && existsSync(sceneManifest)) {
+		if (catalogs.has('facility') && existsSync(sceneManifest)) {
 			const { apkSha256: sceneApk, facilities } = JSON.parse(readFileSync(sceneManifest, 'utf8'))
 			const dest = path.join(catalogDir, game, 'grounded')
 			for (const { id, sha256, spriteSha256 } of facilities) {
@@ -104,9 +101,6 @@ for (const entry of readdirSync(gamesDir, { withFileTypes: true })) {
 					throw new Error(`Invalid ground key: ${game}/${id}`)
 				}
 				if (!catalogs.get('facility').has(id)) {
-					continue
-				}
-				if (!sprites.has(id) && images.some(image => image.type === 'facility' && image.id === id && image.source === 'legacy-source')) {
 					continue
 				}
 				if (!apk || sceneApk !== apkSha256) {

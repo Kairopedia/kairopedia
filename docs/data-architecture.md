@@ -33,6 +33,15 @@ packages/data/games/hot-springs-story-2/
 └── combos.json       # 相性 / 契合组合表（combosFileSchema，支持 2 元素、3 设施等任意长度组合）
 ```
 
+### 两层 Tab 与 `catalogTypes` 建表原则
+
+| 层级 | 内容 | 决定方式 |
+|---|---|---|
+| 页面级 Tab | 概览、图鉴、相性、玩法问答、攻略 | 全站统一，由 `game-header.astro` 按 `hasCombos`、图鉴条目数、问答数和攻略数动态显示 |
+| 图鉴分类 Tab | 设施、道具、角色、料理……（`game.catalogTypes`） | 逐作不同，仅在实际已有对应数据文件后才声明 |
+
+判断标准只有一条：**能独立成表、有稳定 `id` 和数值的实体**才进入 `catalogTypes`；组合与相性统一走 `hasCombos` + `combos.json`（不重复加入 `catalogTypeSchema`）；玩法机制问答走 `content/guides/basics/<game-id>.json`；没有稳定条目的剧情对话、继承说明或规划器不建图鉴表。
+
 ### 自动化校验（`pnpm validate` / `pnpm test`）
 由 [packages/data/src/validate.ts](../packages/data/src/validate.ts) 执行，保证以下约束全部通过才会放行 CI：
 1. 所有 JSON 严格符合 `@kairopedia/schema` 的 Zod 校验（含 `official/media.json` 校验 `official.schema.json`）。

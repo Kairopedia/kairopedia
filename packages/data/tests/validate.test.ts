@@ -33,7 +33,7 @@ describe('validateGamesDir', () => {
 			for (const entry of entries) {
 				const key = `${game.id}/${entry.id}`
 				expect(entry.source, key).toMatch(/Switch|APK|Android|xls\/|A\d{2}|语言包|https?:\/\/wikiwiki\.jp\//i)
-				expect(JSON.stringify(entry), key).not.toMatch(/legacy-source|legacy-source|https?:\/\/(?!wikiwiki\.jp\/)/i)
+				expect(JSON.stringify(entry), key).not.toMatch(/https?:\/\/(?!wikiwiki\.jp\/)/i)
 			}
 			for (const catalog of Object.values(catalogs)) {
 				const key = `${game.id}/${catalog.type}`

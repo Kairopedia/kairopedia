@@ -27,8 +27,7 @@
 - [阶段进展与路线图](docs/roadmap.md) — 已完成里程碑、像素专项阶段进展与后续规划
 - [开罗像素 1:1 复刻研究与强化手册](docs/pixel-art-study.md) — 原作样本测绘、1:1 基准评分、人物与场景引擎规范、下一轮强化清单
 - [视觉设计与开罗像素插画规范](docs/design-system.md) — 参考 `imi` 的极简设计体系与站内像素插图清单
-- [数据架构与内容规范](docs/data-architecture.md) — 目录约定、官方图标同步机制与实测校验原则
-- [图鉴分区（Tab）设计](docs/data-architecture.md) — 每款游戏该声明哪些 `catalogTypes`、67 款实测矩阵与 schema 扩展建议
+- [数据架构与内容规范](docs/data-architecture.md) — 目录约定、图鉴分区原则、官方图标同步机制与实测校验原则
 
 ## 本地开发
 
