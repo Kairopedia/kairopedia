@@ -15,7 +15,8 @@ export interface Relation extends CatalogTarget {
 
 // A stat key like `reward` can mean different things even within the same catalog type.
 // Match the game's column meaning, and only look up names in the expected catalog.
-const references: Record<string, [target: string, reverse: string]> = {
+// A backlink-only rule leaves the field as plain text in its column order, such as a reward next to its request.
+const references: Record<string, [target: string, reverse: string, backlinkOnly?: true]> = {
 	'activity:不喜欢的舞台（人气−7%）': ['genre', '人气降低 7% 的平台'],
 	'activity:事件赠送设施（各1个）': ['facility', '赠送设施的事件'],
 	'activity:介绍人或机构': ['character', '解锁通告'],
@@ -124,6 +125,7 @@ const references: Record<string, [target: string, reverse: string]> = {
 	'character:喜欢的道具': ['item', '喜爱者'],
 	'character:地区': ['region', '当地选手'],
 	'character:天赋': ['genre', '初始拥有该天赋的球员'],
+	'character:委托报酬': ['ingredient', '食谱奖励来源', true],
 	'character:定居赠送设施（一次）': ['facility', '定居后赠送的居民'],
 	'character:居民表关联职业（非解锁条件）': ['job', '居民表关联人物（非解锁条件）'],
 	'character:居民表关联设施（非迁入条件）': ['facility', '居民表关联人物（非迁入条件）'],
@@ -953,7 +955,6 @@ const conditions: Record<string, [pattern: RegExp, target: string | string[], re
 	'character:同样初始持有该技能的其他球员': [[/(?:：|、)([^、；：]+)(?=、|；|$)/dg, 'character']],
 	'character:同种特辑（凑满3只，幼崽也算）': [[storyGift, 'theme', '可计入的幼崽']],
 	'character:委托奖励': [[nameList, 'item', '许可对应的求救人']],
-	'character:委托食谱奖励': [[/：([^；×]+食谱)×\d+/dg, 'ingredient', '食谱奖励来源']],
 	'character:担任评审': [[nameList, 'competition']],
 	'character:招募条件': [[fanEvent, 'region', '可谈判球员']],
 	'character:招募费用': [[/^(.+) ×\d+$/dg, 'item', '招募消耗该道具的角色']],
@@ -1835,13 +1836,15 @@ export function catalogRelations(groups: CatalogGroupView[]) {
 			if (!rule) {
 				continue
 			}
-			const [type, reverse] = rule
+			const [type, reverse, backlinkOnly] = rule
 			const list = prefix ? value.slice(prefix[0].length).split('；')[0] : value
 			for (const part of list.split(/[、；＋+，,]/)) {
 				const [name, quantity] = part.trim().split(/\s*[×x]\s*(?=\d+$)/)
 				const target = unique(name, [type])
 				if (target && target.row !== row) {
-					link(source, target, field, undefined, { direction: 'forward', quantity })
+					if (!backlinkOnly) {
+						link(source, target, field, undefined, { direction: 'forward', quantity })
+					}
 					link(target, source, reverse, undefined, { direction: 'reverse' })
 				}
 			}
