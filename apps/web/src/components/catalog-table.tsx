@@ -52,7 +52,7 @@ export interface CatalogRowView {
 	altNames?: string
 	category?: string
 	description?: string
-	editorComment?: { sticker: CatalogIcon, text: string }
+	editorComment?: { sticker?: CatalogIcon, text: string }
 	great?: string
 	id: string
 	image?: CatalogIcon

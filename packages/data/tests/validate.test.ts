@@ -3,7 +3,7 @@ import os from 'node:os'
 import path from 'node:path'
 
 import { catalogFileSchema, gameBasicsSchema } from '@kairopedia/schema'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 
 import { GAMES_DIR, validateGamesDir } from '../src/validate.ts'
 
@@ -230,17 +230,21 @@ describe('validateGamesDir', () => {
 		}
 	})
 
-	it('catches missing screenshot files declared in official/media.json', async () => {
+	it('catches missing icon and screenshot files once the artwork is there', async () => {
 		const tmpRoot = await mkdtemp(path.join(os.tmpdir(), 'kairopedia-data-test-'))
 		try {
-			const gameDir = path.join(tmpRoot, 'demo-game')
-			const officialDir = path.join(gameDir, 'official')
+			const gamesDir = path.join(tmpRoot, 'games')
+			const assetsDir = path.join(tmpRoot, 'kairosoft-assets')
+			const gameDir = path.join(gamesDir, 'demo-game')
+			const officialDir = path.join(assetsDir, 'official/demo-game')
+			await mkdir(gameDir, { recursive: true })
 			await mkdir(officialDir, { recursive: true })
 			await writeFile(
 				path.join(gameDir, 'game.json'),
 				JSON.stringify({
 					catalogTypes: [],
 					hasCombos: false,
+					icon: 'icon.jpg',
 					id: 'demo-game',
 					names: { 'zh-Hans': '测试游戏' },
 					releases: [],
@@ -258,10 +262,18 @@ describe('validateGamesDir', () => {
 				}),
 			)
 
-			const result = await validateGamesDir(tmpRoot)
+			const result = await validateGamesDir(gamesDir, assetsDir)
 			expect(result.issues.some(issue => issue.message.includes('01.webp'))).toBe(true)
+			expect(result.issues.some(issue => issue.message.includes('icons/demo-game.jpg'))).toBe(true)
+
+			// A checkout without the private artwork still validates its data.
+			vi.stubEnv('KAIROPEDIA_REQUIRE_ASSETS', '')
+			const bare = await validateGamesDir(gamesDir, path.join(tmpRoot, 'no-assets'))
+			expect(bare.issues).toEqual([])
+			expect(bare.bundles[0]?.official).toBeNull()
 		}
 		finally {
+			vi.unstubAllEnvs()
 			await rm(tmpRoot, { force: true, recursive: true })
 		}
 	})

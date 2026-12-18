@@ -14,10 +14,10 @@
 | `apps/ui` | `@kairopedia/ui-docs`：Kairo-UI 独立设计系统与组件文档站（`ui.kairopedia.com`） | [MIT](apps/ui/LICENSE) |
 | `packages/ui` | `@kairopedia/ui`（**Kairo-UI**）：基于 Base UI + Tailwind v4 的精致像素风 React 组件 SDK | [MIT](packages/ui/LICENSE) |
 | `packages/schema` | `@kairopedia/schema`：Zod v4 数据模型与 JSON Schema 导出 | [MIT](packages/schema/LICENSE) |
-| `packages/data` | `@kairopedia/data`：结构化游戏数据（JSON）与官方 App Store 图标 | [CC BY-SA 4.0](packages/data/LICENSE)（图标、截图和本机的 `combo-icons/` 配图归 © Kairosoft，不适用） |
+| `packages/data` | `@kairopedia/data`：结构化游戏数据（JSON） | [CC BY-SA 4.0](packages/data/LICENSE)（本机的 `combo-icons/` 配图归 © Kairosoft，不适用） |
 | `packages/pixel` | `@kairopedia/pixel`：开罗风像素插画生成器（Python 包 `kairopixel`），含原作测绘与基准工具 | [AGPL-3.0](LICENSE) |
 | `content/guides` | 原创攻略、新手指南与版本资讯（MDX） | [CC BY-NC-SA 4.0](content/guides/LICENSE) |
-| `kairosoft-assets` | 从游戏包提取、用于图鉴和角色识别的游戏内配图 | 无开放许可，[© Kairosoft](kairosoft-assets/README.md) |
+| `kairosoft-assets` | 私有子模块：作品图标、官方截图与简介，以及从游戏包提取、用于图鉴和角色识别的游戏内配图 | 无开放许可，© Kairosoft，不随本仓库公开 |
 | `docs` | 产品需求、路线图、数据架构与开罗像素插画研究文档 | — |
 
 ## 项目文档
@@ -44,6 +44,14 @@ pnpm test         # 运行单元测试
 ```
 
 首页刊头日期从 Git 历史读取最近一次数据更新日期。
+
+### 游戏素材（私有子模块）
+
+作品图标、官方截图和游戏内配图归 © Kairosoft 所有，存放在私有子模块 `kairosoft-assets/`，不随本仓库公开。
+
+- **没有访问权限**：`kairosoft-assets/` 是空目录。`pnpm validate`、`pnpm test` 和 `pnpm build` 照常通过，站点以占位图标构建，不含截图、官方简介和图鉴配图。
+- **有访问权限**：运行 `git submodule update --init` 取回素材。
+- **正式构建**：设置 `KAIROPEDIA_REQUIRE_ASSETS=1`，素材缺失时校验和构建直接失败，不会发布没有图片的站点。
 
 ---
 

@@ -38,6 +38,25 @@ function findGamesDir(): string {
 
 export const GAMES_DIR = findGamesDir()
 
+/**
+ * Game artwork (icons, store media, catalog images) is © Kairosoft and lives in the private
+ * `kairosoft-assets` submodule. A checkout without access has an empty folder here.
+ */
+export const ASSETS_DIR = path.resolve(GAMES_DIR, '../../../kairosoft-assets')
+
+/** Set `KAIROPEDIA_REQUIRE_ASSETS=1` where the artwork must be there, such as the production build. */
+export function assetsRequired(): boolean {
+	return process.env.KAIROPEDIA_REQUIRE_ASSETS === '1'
+}
+
+export function hasAssets(assetsDir = ASSETS_DIR): boolean {
+	return ['catalog', 'icons', 'official'].some(name => existsSync(path.join(assetsDir, name)))
+}
+
+export function gameIconPath(game: Pick<Game, 'icon' | 'id'>, assetsDir = ASSETS_DIR): string | undefined {
+	return game.icon ? path.join(assetsDir, 'icons', `${game.id}${path.extname(game.icon)}`) : undefined
+}
+
 export interface GameBundle {
 	catalogs: Partial<Record<CatalogType, CatalogFile>>
 	combos: CombosFile | null
@@ -78,9 +97,19 @@ async function readJsonFile(filePath: string): Promise<{ data?: unknown, error?:
 	}
 }
 
-export async function validateGamesDir(gamesDir = GAMES_DIR): Promise<ValidationResult> {
+export async function validateGamesDir(gamesDir = GAMES_DIR, assetsDir = ASSETS_DIR): Promise<ValidationResult> {
 	const issues: ValidationIssue[] = []
 	const bundles: GameBundle[] = []
+
+	// Without the artwork, only its files go unchecked. The data is validated either way.
+	const assetsPresent = hasAssets(assetsDir)
+	const checkAssets = assetsPresent || assetsRequired()
+	if (!assetsPresent && assetsRequired()) {
+		issues.push({
+			file: 'kairosoft-assets',
+			message: 'KAIROPEDIA_REQUIRE_ASSETS=1 but the kairosoft-assets submodule is empty',
+		})
+	}
 
 	let entries: Dirent[]
 	try {
@@ -141,10 +170,11 @@ export async function validateGamesDir(gamesDir = GAMES_DIR): Promise<Validation
 		}
 		seenGameIds.add(game.id)
 
-		if (game.icon && !existsSync(path.join(dirPath, game.icon))) {
+		const iconPath = gameIconPath(game, assetsDir)
+		if (checkAssets && iconPath && !existsSync(iconPath)) {
 			issues.push({
 				file: rel('game.json'),
-				message: `Declared icon "${game.icon}" does not exist in "${dirName}"`,
+				message: `Declared icon "${game.icon}" has no file "icons/${path.basename(iconPath)}" in kairosoft-assets`,
 			})
 		}
 
@@ -153,19 +183,20 @@ export async function validateGamesDir(gamesDir = GAMES_DIR): Promise<Validation
 		let combos: CombosFile | null = null
 		let official: null | OfficialMedia = null
 
-		const officialDir = path.join(dirPath, 'official')
+		const officialDir = path.join(assetsDir, 'official', dirName)
 		const officialMetaPath = path.join(officialDir, 'media.json')
+		const officialRel = path.posix.join('kairosoft-assets/official', dirName, 'media.json')
 		if (existsSync(officialMetaPath)) {
 			const officialRaw = await readJsonFile(officialMetaPath)
 			if (officialRaw.error !== undefined) {
-				issues.push({ file: rel('official/media.json'), message: `Invalid JSON: ${officialRaw.error}` })
+				issues.push({ file: officialRel, message: `Invalid JSON: ${officialRaw.error}` })
 			}
 			else {
 				const parsedOfficial = officialMediaSchema.safeParse(officialRaw.data)
 				if (!parsedOfficial.success) {
 					for (const err of parsedOfficial.error.issues) {
 						issues.push({
-							file: rel('official/media.json'),
+							file: officialRel,
 							message: `${err.path.join('.') || '(root)'}: ${err.message}`,
 						})
 					}
@@ -174,15 +205,15 @@ export async function validateGamesDir(gamesDir = GAMES_DIR): Promise<Validation
 					official = parsedOfficial.data
 					if (official.game !== game.id) {
 						issues.push({
-							file: rel('official/media.json'),
+							file: officialRel,
 							message: `official.game "${official.game}" does not match "${game.id}"`,
 						})
 					}
 					for (const shot of official.screenshots) {
 						if (!existsSync(path.join(officialDir, shot.file))) {
 							issues.push({
-								file: rel('official/media.json'),
-								message: `Declared official screenshot "${shot.file}" does not exist in "${dirName}/official"`,
+								file: officialRel,
+								message: `Declared official screenshot "${shot.file}" does not exist in "kairosoft-assets/official/${dirName}"`,
 							})
 						}
 					}

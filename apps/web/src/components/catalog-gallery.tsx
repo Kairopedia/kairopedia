@@ -283,7 +283,7 @@ export function CatalogDetail({ accent, comboLabel, group: root, groups, index, 
 				>
 					{active.editorComment && (
 						<aside className="flex items-center gap-3 border-b border-kairo-border-hairline px-4 py-2">
-							<img alt="Xat" className="shrink-0 pixel-art" {...active.editorComment.sticker} />
+							{active.editorComment.sticker && <img alt="Xat" className="shrink-0 pixel-art" {...active.editorComment.sticker} />}
 							<div>
 								<h3 className={`
 									text-xs font-semibold

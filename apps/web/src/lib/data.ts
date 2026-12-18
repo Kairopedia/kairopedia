@@ -2,9 +2,10 @@ import type { GameBundle } from '@kairopedia/data'
 import type { Game, OtherName } from '@kairopedia/schema'
 
 import { execFileSync } from 'node:child_process'
+import { existsSync } from 'node:fs'
 import path from 'node:path'
 
-import { GAMES_DIR, loadAllGames } from '@kairopedia/data'
+import { gameIconPath, GAMES_DIR, loadAllGames } from '@kairopedia/data'
 
 import { pickText } from '@/lib/i18n'
 
@@ -42,7 +43,9 @@ export function getSearchAliases(entry: NamedEntry): string[] {
 }
 
 export function getGameIconUrl(game: Pick<Game, 'icon' | 'id'>): string | undefined {
-	if (!game.icon) {
+	// The icon files are private artwork. A checkout without them shows the fallback tile.
+	const source = gameIconPath(game)
+	if (!game.icon || !source || !existsSync(source)) {
 		return undefined
 	}
 	return `/game-icons/${game.id}.${game.icon.endsWith('.gif') ? 'gif' : 'webp'}`
@@ -157,7 +160,8 @@ export function getGameStats(bundle: GameBundle): {
 	}
 }
 
-const GAME_DATA_PATHS = ['packages/data/games', 'content/guides/basics', 'kairosoft-assets/catalog']
+// `kairosoft-assets` is a submodule, so Git reports a change there when its pinned commit moves.
+const GAME_DATA_PATHS = ['packages/data/games', 'content/guides/basics', 'kairosoft-assets']
 
 /**
  * Reads when game data last changed from Git history (`YYYY-MM-DD`).

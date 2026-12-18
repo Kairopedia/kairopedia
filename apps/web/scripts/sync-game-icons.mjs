@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto'
 import { copyFileSync, existsSync, globSync, mkdirSync, readdirSync, readFileSync, rmSync } from 'node:fs'
 import path from 'node:path'
+import process from 'node:process'
 import { fileURLToPath } from 'node:url'
 
 import sharp from 'sharp'
@@ -10,9 +11,15 @@ import { writeCastSprite, writeCastWalkStrip } from './cast-sprites.mjs'
 const currentDir = path.dirname(fileURLToPath(import.meta.url))
 const webDir = path.resolve(currentDir, '..')
 const gamesDir = path.resolve(webDir, '../../packages/data/games')
-// Published game artwork is © Kairosoft and lives apart from the licensed code and data.
-const publishedDir = path.resolve(webDir, '../../kairosoft-assets/catalog')
-const publishedWalkDir = path.resolve(webDir, '../../kairosoft-assets/cast-walk')
+// Published game artwork is © Kairosoft and lives in the private kairosoft-assets submodule,
+// apart from the licensed code and data. A checkout without access builds without it.
+const assetsDir = path.resolve(webDir, '../../kairosoft-assets')
+const publishedDir = path.join(assetsDir, 'catalog')
+const publishedWalkDir = path.join(assetsDir, 'cast-walk')
+const iconsDir = path.join(assetsDir, 'icons')
+const officialDir = path.join(assetsDir, 'official')
+// Set where the artwork must be there, such as the production build.
+const requireAssets = process.env.KAIROPEDIA_REQUIRE_ASSETS === '1'
 const outDir = path.join(webDir, 'public/game-icons')
 const mediaOutDir = path.join(webDir, 'public/game-media')
 const catalogDir = path.join(webDir, 'src/catalog-preview')
@@ -165,7 +172,7 @@ for (const entry of readdirSync(gamesDir, { withFileTypes: true })) {
 		}
 	}
 	if (typeof meta.icon === 'string' && meta.icon) {
-		const srcPath = path.join(gameDir, meta.icon)
+		const srcPath = path.join(iconsDir, `${entry.name}${path.extname(meta.icon)}`)
 		if (existsSync(srcPath)) {
 			// Keep animated retro sprites intact. The largest cover is 64 CSS pixels.
 			if (meta.icon.endsWith('.gif')) {
@@ -180,7 +187,7 @@ for (const entry of readdirSync(gamesDir, { withFileTypes: true })) {
 		}
 	}
 
-	const officialMetaPath = path.join(gameDir, 'official/media.json')
+	const officialMetaPath = path.join(officialDir, entry.name, 'media.json')
 	if (!existsSync(officialMetaPath)) {
 		continue
 	}
@@ -196,7 +203,7 @@ for (const entry of readdirSync(gamesDir, { withFileTypes: true })) {
 		if (typeof shot?.file !== 'string' || !shot.file) {
 			continue
 		}
-		const srcPath = path.join(gameDir, 'official', shot.file)
+		const srcPath = path.join(officialDir, entry.name, shot.file)
 		if (existsSync(srcPath)) {
 			copyFileSync(srcPath, path.join(targetGameMediaDir, shot.file))
 		}
@@ -204,5 +211,9 @@ for (const entry of readdirSync(gamesDir, { withFileTypes: true })) {
 }
 
 if (!globSync('*/*/*.webp', { cwd: catalogDir }).length) {
-	throw new Error('No catalog images to publish. Check kairosoft-assets/catalog and local game imports.')
+	const message = 'No catalog images to publish. Check kairosoft-assets/catalog and local game imports.'
+	if (requireAssets) {
+		throw new Error(`${message} KAIROPEDIA_REQUIRE_ASSETS=1 needs the kairosoft-assets submodule.`)
+	}
+	console.warn(`${message}\nBuilding without game artwork: run "git submodule update --init" if you have access to kairosoft-assets.`)
 }

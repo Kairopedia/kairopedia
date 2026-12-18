@@ -5,21 +5,25 @@ Kairopedia 的结构化开罗游戏数据库，覆盖 101 款开罗游戏的基�
 ## 许可说明（版权边界）
 
 - **结构化 JSON 数据**：除下述第三方官方素材外，本包内的客观结构化 JSON 数据（`games/*/game.json`、词条目录与 `combos.json`）依据 [CC BY-SA 4.0](./LICENSE) 许可协议开放共享。
-- **官方素材**：游戏图标、商店截图、游戏原文，以及 `games/*/combo-icons/` 目录整体（从游戏中提取的图鉴、相性和角色配图及其清单）归 **© Kairosoft** 及各联名 IP 权利方所有，**不适用 CC BY-SA 4.0 许可**。
+- **官方素材**：游戏图标、商店截图、官方简介原文，以及 `games/*/combo-icons/` 目录整体（从游戏中提取的图鉴、相性和角色配图及其清单）归 **© Kairosoft** 及各联名 IP 权利方所有，**不适用 CC BY-SA 4.0 许可**。图标、截图和官方简介存放在私有子模块 `kairosoft-assets/`，不在本包内。
 
 ## 目录结构
 
 ```text
 packages/data/games/<game-id>/
 ├── game.json             # 作品基础档案（多语言名称、发售年表、App Store、series、tags 等）
-├── icon.<ext>            # 官方应用图标 / 复古精灵图（© Kairosoft）
-├── official/             # 官方隔离目录（© Kairosoft，不适用 CC BY-SA 4.0）
-│   ├── media.json        # 官网链接、官方简介与截图元数据
-│   └── *.webp            # 按平台收录的实机截图，每个平台最多 4 张；手机图语言按简中、繁中、日文取第一套
-├── combo-icons/          # 图鉴配图与 manifest.json（© Kairosoft，不适用 CC BY-SA 4.0）
+├── combo-icons/          # 图鉴配图与 manifest.json（© Kairosoft，仅保存在本机，不进入仓库）
 ├── facilities.json       # 可选要素目录
 └── combos.json           # 可选相性组合表
+
+kairosoft-assets/                 # 私有子模块（© Kairosoft，不适用 CC BY-SA 4.0）
+├── icons/<game-id>.<ext>         # 官方应用图标 / 复古精灵图，扩展名与 game.json 的 icon 一致
+└── official/<game-id>/
+    ├── media.json                # 官网链接、官方简介与截图元数据
+    └── *.webp                    # 按平台收录的实机截图，每个平台最多 4 张；手机图语言按简中、繁中、日文取第一套
 ```
+
+没有子模块访问权限时，`kairosoft-assets/` 为空目录，校验会跳过图标和截图文件是否存在的检查；设置 `KAIROPEDIA_REQUIRE_ASSETS=1` 后缺失即报错。
 
 每作在 `game.json` 的 `catalogTypes` 中声明图鉴分类和顺序。图鉴顶层的 `label` 指定本作的表名，省略时沿用通用分类名。继承费用、结算计分等没有对应分类的规则表使用 `mechanic`。外部资料在每条 `source` 中填写对应的完整 HTTP(S) 链接，页面会合并同一表内的重复链接。
 

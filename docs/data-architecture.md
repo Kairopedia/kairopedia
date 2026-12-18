@@ -24,10 +24,6 @@
 ```text
 packages/data/games/hot-springs-story-2/
 ├── game.json         # 作品基础档案（多语言名称、其他译名 otherNames、平台发售、App Store 条目、series、标签、icon 等）
-├── icon.jpg          # 官方 App Store 512×512 图标（单一数据源，© Kairosoft）
-├── official/         # 官方展示媒体隔离目录（© Kairosoft，不适用 CC BY-SA 4.0）
-│   ├── media.json    # 官网地址、官方简介（中文优先 / 日文兜底）与截图元数据
-│   └── 01.webp       # 压缩 WebP 实机截图（单作最多 4 张）
 ├── combo-icons/      # 从游戏中提取的图鉴配图与 manifest.json（© Kairosoft，不适用 CC BY-SA 4.0）
 ├── facilities.json   # 要素目录（catalogFileSchema，如 genre / theme / facility / dish / character）
 └── combos.json       # 相性 / 契合组合表（combosFileSchema，支持 2 元素、3 设施等任意长度组合）
@@ -44,10 +40,10 @@ packages/data/games/hot-springs-story-2/
 
 ### 自动化校验（`pnpm validate` / `pnpm test`）
 由 [packages/data/src/validate.ts](../packages/data/src/validate.ts) 执行，保证以下约束全部通过才会放行 CI：
-1. 所有 JSON 严格符合 `@kairopedia/schema` 的 Zod 校验（含 `official/media.json` 校验 `official.schema.json`）。
-2. `game.id` 必须与目录名完全一致且全局唯一；`official/media.json` 中的 `game` 字段也须匹配目录名。
+1. 所有 JSON 严格符合 `@kairopedia/schema` 的 Zod 校验（含 `kairosoft-assets/official/<game-id>/media.json` 校验 `official.schema.json`）。
+2. `game.id` 必须与目录名完全一致且全局唯一；`media.json` 中的 `game` 字段也须匹配目录名。
 3. `game.catalogTypes` 与目录中实际存在的目录 JSON 文件严格双向匹配。
-4. 若声明了 `game.icon` 或 `official.screenshots[*].file`，对应图片文件必须真实存在于当前游戏目录或 `official/` 目录中。
+4. 若声明了 `game.icon` 或 `official.screenshots[*].file`，对应图片文件必须真实存在于 `kairosoft-assets/icons/` 或 `kairosoft-assets/official/<game-id>/` 中。没有私有子模块时跳过这项检查，设置 `KAIROPEDIA_REQUIRE_ASSETS=1` 后缺失即报错。
 5. `combos.json` 中每条组合引用的每个 `participant`（`type` + `id`）必须在对应目录 JSON 中真实存在，杜绝死链与拼写错位。
 
 ---
@@ -56,7 +52,7 @@ packages/data/games/hot-springs-story-2/
 
 为了保证单一数据源（不在 `packages/data` 与 `apps/web/public` 重复提交二进制图片）：
 
-1. 图标原图保存在 `packages/data/games/<game-id>/icon.<ext>`，官方截图与官方简介保存在 `packages/data/games/<game-id>/official/`。
+1. 图标原图保存在私有子模块的 `kairosoft-assets/icons/<game-id>.<ext>`，官方截图与官方简介保存在 `kairosoft-assets/official/<game-id>/`。
 2. `apps/web/public/game-icons/` 与 `apps/web/public/game-media/` 已加入根 `.gitignore`。
 3. `pnpm dev` 和 `pnpm build` 会先执行 [apps/web/scripts/sync-game-icons.mjs](../apps/web/scripts/sync-game-icons.mjs)，从原图生成最长边不超过 192 像素的 `apps/web/public/game-icons/<game-id>.webp`，满足最大 64 像素图标的三倍屏显示。GIF 保留原格式，官方截图原样复制到 `apps/web/public/game-media/<game-id>/<file>`。
 
@@ -64,7 +60,7 @@ packages/data/games/hot-springs-story-2/
 
 - **官方简介语言优先级**：优先收录 Steam 中文介绍（`zh-Hans`）；无 Steam 中文则取 App Store 国区简体中文（`zh-Hans`）或台区繁体中文（`zh-Hant`）；无公开中文商店页的作品（如 PC / 功能机早期作品与少数仅日服作）保留日文原文（`ja`）。
 - **商店图片处理**：每款按 Steam、iPhone（App Store 标准版）、Android（Google Play）的顺序，把该商店页面展示的图片原样写入 `screenshots`，宣传图和实机图都收。作品页按 `source` 分组，同一商店里横图和竖图再分开，避免两种画幅挤在同一行；默认展示第一组，只有一组时隐藏切换栏。同一画面的平板加宽版和双倍分辨率副本不重复收。画面语言按简体中文、繁体中文、日文的顺序取第一套真正存在的：App Store 以截图文件名的 `_sc`、`_tc`、`_ja` 为准，页面语言退回英文时不算；Google Play 按同一顺序读公开页面，三种语言拿到同一套图时只收一次。国区代理版的宣传图不收。图片等比缩放后转为 WebP；复古 PC/功能机像素图采用无损 WebP 以保留像素锐利度。
-- **版权隔离**：`games/*/official/**`、`games/*/icon.*` 与 `games/*/combo-icons/**` 均在 `official/media.json`、`packages/data/README.md` 与展示页面显著标明 `© Kairosoft`（联名作含对应 IP 权利方），明确排除出 CC BY-SA 4.0 许可范围。
+- **版权隔离**：`kairosoft-assets/official/**`、`kairosoft-assets/icons/*` 与本机的 `games/*/combo-icons/**` 均在 `official/media.json`、`packages/data/README.md` 与展示页面显著标明 `© Kairosoft`（联名作含对应 IP 权利方），明确排除出 CC BY-SA 4.0 许可范围。
 
 ### App Store 条目（`game.appStore`）
 

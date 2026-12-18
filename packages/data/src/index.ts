@@ -2,7 +2,7 @@ import type { GameBundle } from './validate.ts'
 
 import { GAMES_DIR, validateGamesDir } from './validate.ts'
 
-export { GAMES_DIR, validateGamesDir } from './validate.ts'
+export { ASSETS_DIR, assetsRequired, gameIconPath, GAMES_DIR, hasAssets, validateGamesDir } from './validate.ts'
 export type { GameBundle, ValidationIssue, ValidationResult } from './validate.ts'
 
 export async function loadAllGames(gamesDir = GAMES_DIR): Promise<GameBundle[]> {
