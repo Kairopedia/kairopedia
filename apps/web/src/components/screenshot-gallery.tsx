@@ -33,12 +33,19 @@ interface ScreenshotGalleryProps {
 
 const platformNames = {
 	'app-store': 'iPhone',
+	'google-play': 'Android',
 	'kairosoft': '开罗官网',
 	'steam': 'Steam',
 } satisfies Record<OfficialSource, string>
 
+function isPortrait(shot: ScreenshotItem) {
+	return shot.height > shot.width
+}
+
 export function ScreenshotGallery(props: ScreenshotGalleryProps) {
-	const groups = [...Map.groupBy(props.screenshots, shot => shot.source)]
+	// Wide banners and portrait shots share a store but cannot share a grid:
+	// one row height would crop the other shape.
+	const groups = [...Map.groupBy(props.screenshots, shot => `${shot.source}:${isPortrait(shot) ? 'portrait' : 'landscape'}`)]
 	if (groups.length < 2) {
 		return groups.length ? <ScreenshotStrip {...props} /> : null
 	}
@@ -46,14 +53,19 @@ export function ScreenshotGallery(props: ScreenshotGalleryProps) {
 	return (
 		<Tabs defaultValue={groups[0][0]}>
 			<TabsList aria-label="截图平台" className="self-start">
-				{groups.map(([source]) => (
-					<TabsTab className="min-h-9 min-w-24 text-sm" key={source} value={source}>
-						{platformNames[source]}
-					</TabsTab>
-				))}
+				{groups.map(([key, shots]) => {
+					const source = shots[0].source
+					const orientation = isPortrait(shots[0]) ? '竖屏' : '横屏'
+					const sameStore = groups.filter(([, group]) => group[0].source === source).length > 1
+					return (
+						<TabsTab className="min-h-9 min-w-24 text-sm" key={key} value={key}>
+							{sameStore ? `${platformNames[source]} ${orientation}` : platformNames[source]}
+						</TabsTab>
+					)
+				})}
 			</TabsList>
-			{groups.map(([source, shots]) => (
-				<TabsPanel key={source} value={source}>
+			{groups.map(([key, shots]) => (
+				<TabsPanel key={key} value={key}>
 					<ScreenshotStrip {...props} screenshots={shots} />
 				</TabsPanel>
 			))}

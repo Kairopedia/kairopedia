@@ -15,7 +15,7 @@ packages/data/games/<game-id>/
 ├── icon.<ext>            # 官方应用图标 / 复古精灵图（© Kairosoft）
 ├── official/             # 官方隔离目录（© Kairosoft，不适用 CC BY-SA 4.0）
 │   ├── media.json        # 官网链接、官方简介与截图元数据
-│   └── *.webp            # 按平台收录的实机截图，每个平台最多 4 张
+│   └── *.webp            # 按平台收录的实机截图，每个平台最多 4 张；手机图语言按简中、繁中、日文取第一套
 ├── combo-icons/          # 图鉴配图与 manifest.json（© Kairosoft，不适用 CC BY-SA 4.0）
 ├── facilities.json       # 可选要素目录
 └── combos.json           # 可选相性组合表

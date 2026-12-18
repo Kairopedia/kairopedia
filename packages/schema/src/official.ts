@@ -4,6 +4,7 @@ import { slugSchema } from './common.ts'
 
 export const officialSourceSchema = z.enum([
 	'app-store',
+	'google-play',
 	'kairosoft',
 	'steam',
 ])

@@ -206,6 +206,7 @@ export const LANGUAGE_LABELS: Record<string, string> = {
 
 export const OFFICIAL_SOURCE_LABELS: Record<OfficialSource, string> = {
 	'app-store': 'App Store',
+	'google-play': 'Google Play',
 	'kairosoft': '开罗官网',
 	'steam': 'Steam',
 }
