@@ -7,7 +7,7 @@
 	"scripts": {
 		"prepare": "astro sync",
 		"sync:icons": "node scripts/sync-game-icons.mjs",
-		"sync:footer": "node scripts/sync-footer-pattern.mjs",
+		"sync:footer": "node ../../packages/ui/scripts/sync-footer-pattern.mjs",
 		"dev": "pnpm sync:footer && pnpm sync:icons && astro dev",
 		"build": "pnpm sync:footer && pnpm sync:icons && astro build && pagefind --site dist",
 		"deploy": "cf deploy ./dist",
