@@ -59,8 +59,8 @@ interface SearchModalProps {
 
 const QUICK_LINKS = [
 	{ href: '/', keywords: ['home', 'games', '全部作品', '作品', '图鉴', '编年'], label: '全部作品' },
-	{ href: '/unlocalized', keywords: ['unlocalized', 'non-zh', 'no-zh', '日文', '无简中', '暂无简中', '暂无简体中文'], label: '暂无简体中文' },
-	{ href: '/archive', keywords: ['archive', 'retro', 'pc', '功能机', '早期', '早期档案'], label: '早期档案' },
+	{ href: '/unlocalized', keywords: ['unlocalized', 'non-zh', 'no-zh', '日文', '未汉化', '未汉化作品', '无简中', '暂无简中', '暂无简体中文'], label: '未汉化作品' },
+	{ href: '/archive', keywords: ['archive', 'retro', 'pc', '功能机', '早期', '早期作品'], label: '早期作品' },
 	{ href: '/maker', keywords: ['maker', '像素', '头像', '捏人'], label: '小人生成器' },
 	{ href: '/news', keywords: ['news', '资讯', '游戏资讯', '新作', '动态'], label: '游戏资讯' },
 	{ href: '/devlog', keywords: ['devlog', 'changelog', '开发日志', '站点动态', '更新日志'], label: '开发日志 (Devlog)' },

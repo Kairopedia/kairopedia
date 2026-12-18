@@ -1,15 +1,18 @@
 ---
 import type { SearchGameItem } from '@/components/search-modal'
+import type { NavGroup } from '@/components/site-nav'
 
 import { Badge, KAIRO_THEME_INIT_SCRIPT } from '@kairopedia/ui'
 import { ThemeToggle } from '@kairopedia/ui/theme-toggle'
+import { getCollection } from 'astro:content'
 
 import { MobileMenu } from '@/components/mobile-menu'
 import { SearchModal } from '@/components/search-modal'
-import { getAllGames, getComboTabLabel, getGameIconUrl, getInitialRelease, getSearchAliases, isBasicInfoOnlyGame } from '@/lib/data'
+import { SiteNav } from '@/components/site-nav'
+import { getAllGames, getComboTabLabel, getGameIconUrl, getInitialRelease, getSearchAliases, isBasicInfoOnlyGame, isNonZhHansGame, isRetroGame } from '@/lib/data'
 import { formatTag, pickText } from '@/lib/i18n'
 import { getNews } from '@/lib/news'
-import { formatPageTitle, SITE } from '@/lib/site'
+import { formatDate, formatPageTitle, SITE } from '@/lib/site'
 
 import '@/styles/global.css'
 
@@ -30,58 +33,9 @@ const {
 const fullTitle = formatPageTitle(title)
 const canonicalUrl = new URL(Astro.url.pathname, SITE.url).toString()
 const pathname = Astro.url.pathname
-const hasNews = (await getNews()).length > 0
-
-const NAV_ITEMS = [
-	{
-		active: pathname === '/' || pathname.startsWith('/games/'),
-		description: '现代作品的图鉴、相性与玩法问答',
-		href: '/',
-		label: '作品',
-	},
-	{
-		active: pathname === '/unlocalized' || pathname.startsWith('/unlocalized/'),
-		description: '暂未推出官方简体中文的作品',
-		href: '/unlocalized',
-		label: '暂无简中',
-	},
-	{
-		active: pathname === '/archive' || pathname.startsWith('/archive/'),
-		description: 'PC 与功能机时代的早期作品（1996–2008）',
-		href: '/archive',
-		label: '早期档案',
-	},
-	{
-		active: pathname === '/news' || pathname.startsWith('/news/'),
-		description: '新作发布、多平台移植与版本更新',
-		href: '/news',
-		label: '资讯',
-	},
-	{
-		active: pathname === '/devlog' || pathname.startsWith('/devlog/'),
-		description: '站点功能与数据收录的更新记录',
-		href: '/devlog',
-		label: 'Devlog',
-	},
-	{
-		active: pathname === '/characters',
-		description: '各作品员工、角色和顾客的像素形象',
-		href: '/characters',
-		label: '角色',
-	},
-	{
-		active: pathname === '/maker' || pathname.startsWith('/maker/'),
-		description: '拼一个开罗风格的像素小人',
-		href: '/maker',
-		label: '小人',
-	},
-].filter(item => item.href !== '/news' || hasNews)
-
-// The top bar leaves the about page to the footer; the phone menu lists it too.
-const MENU_ITEMS = [
-	...NAV_ITEMS,
-	{ active: pathname === '/about', description: '数据来源、版权边界与开源许可', href: '/about', label: '关于与许可' },
-]
+const news = await getNews()
+const hasNews = news.length > 0
+const devlogs = await getCollection('devlog', entry => !entry.data.draft)
 
 const allGames = (await getAllGames()).toSorted((a, b) => getInitialRelease(b.game).sortKey.localeCompare(getInitialRelease(a.game).sortKey))
 const searchGames: SearchGameItem[] = allGames.map((bundle) => {
@@ -105,6 +59,81 @@ const searchGames: SearchGameItem[] = allGames.map((bundle) => {
 		subtitle: bundle.game.names.ja,
 	}
 })
+
+const isAt = (href: string) => pathname === href || pathname.startsWith(`${href}/`)
+const mainGames = allGames.filter(bundle => !isBasicInfoOnlyGame(bundle.game))
+
+// The header carries the site's content; pages about the site itself sit in the footer.
+const NAV_GROUPS: NavGroup[] = [
+	{
+		items: [
+			{
+				active: pathname === '/' || isAt('/games'),
+				count: mainGames.length,
+				description: '现代作品的图鉴、相性与玩法问答',
+				href: '/',
+				label: '作品图鉴',
+			},
+			{
+				active: isAt('/unlocalized'),
+				count: allGames.filter(bundle => isNonZhHansGame(bundle.game)).length,
+				description: '暂未推出官方简体中文版的作品',
+				href: '/unlocalized',
+				label: '未汉化作品',
+			},
+			{
+				active: isAt('/archive'),
+				count: allGames.filter(bundle => isRetroGame(bundle.game)).length,
+				description: 'PC 与功能机时代的早期作品（1996–2008）',
+				href: '/archive',
+				label: '早期作品',
+			},
+		],
+		label: '作品',
+		recent: {
+			entries: mainGames.slice(0, 3).map(bundle => ({
+				href: `/games/${bundle.game.id}`,
+				iconUrl: getGameIconUrl(bundle.game),
+				name: pickText(bundle.game.names),
+				note: getInitialRelease(bundle.game).month ?? '',
+			})),
+			icons: true,
+			title: '最新作品',
+		},
+	},
+	{
+		items: [
+			{ active: pathname === '/characters', description: '各作品员工、角色和顾客的像素形象', href: '/characters', label: '角色一览' },
+			{ active: isAt('/maker'), description: '拼一个开罗风格的像素小人', href: '/maker', label: '小人生成器' },
+		],
+		label: '角色',
+	},
+	{
+		items: [
+			...(news.length > 0
+				? [{ active: isAt('/news'), description: '新作发布、多平台移植与版本更新', href: '/news', label: '游戏资讯' }]
+				: []),
+			{ active: isAt('/devlog'), description: '站点功能与数据收录的更新记录', href: '/devlog', label: '开发日志' },
+		],
+		label: '动态',
+		recent: {
+			entries: [
+				...news.map(entry => ({ date: entry.data.date, href: `/news/${entry.id}`, kind: '游戏资讯', title: entry.data.title })),
+				...devlogs.map(entry => ({ date: entry.data.date, href: `/devlog/${entry.id}`, kind: '开发日志', title: entry.data.title })),
+			]
+				.toSorted((a, b) => b.date.getTime() - a.date.getTime())
+				.slice(0, 3)
+				.map(post => ({ href: post.href, name: post.title, note: `${post.kind} · ${formatDate(post.date)}` })),
+			title: '最近更新',
+		},
+	},
+]
+
+const FOOTER_LINKS = [
+	{ href: '/about', label: '关于与许可' },
+	{ href: 'https://ui.kairopedia.com', label: 'Kairo-UI ↗' },
+	{ href: 'https://github.com/Kairopedia/kairopedia', label: 'GitHub ↗' },
+]
 ---
 
 <!doctype html>
@@ -135,7 +164,7 @@ const searchGames: SearchGameItem[] = allGames.map((bundle) => {
 			"
 			href="#main-content"
 		>跳到主要内容</a>
-		<!-- Zero-tab frosted sticky Kairo-UI topbar -->
+		<!-- Frosted sticky topbar: content sections open as dropdown panels -->
 		<header class="sticky top-0 z-30 border-b border-kairo-border-hairline bg-kairo-canvas/88 backdrop-blur-md">
 			<div class="
 				mx-auto flex h-13 w-full max-w-5xl items-center justify-between gap-3 px-4
@@ -180,32 +209,13 @@ const searchGames: SearchGameItem[] = allGames.map((bundle) => {
 						aria-hidden="true"
 					/>
 
-					<nav
-						class="
-							hidden items-center gap-1
-							md:flex
-						"
-						aria-label="主导航"
+					<div class="
+						hidden
+						md:block
+					"
 					>
-						{NAV_ITEMS.map(item => (
-							<a
-								class={`
-									rounded-[4px] px-2.5 py-1 font-pixel text-xs no-underline transition-colors
-									hover:no-underline
-									${item.active
-									? 'bg-kairo-surface text-kairo-ink'
-									: `
-										text-kairo-ink-muted
-										hover:bg-kairo-surface/75 hover:text-kairo-ink
-									`}
-								`}
-								aria-current={item.active ? 'page' : undefined}
-								href={item.href}
-							>
-								{item.label}
-							</a>
-						))}
-					</nav>
+						<SiteNav client:media="(min-width: 768px)" groups={NAV_GROUPS} />
+					</div>
 				</div>
 
 				<div class="
@@ -220,7 +230,7 @@ const searchGames: SearchGameItem[] = allGames.map((bundle) => {
 						md:hidden
 					"
 					>
-						<MobileMenu client:media="(max-width: 767px)" items={MENU_ITEMS} />
+						<MobileMenu client:media="(max-width: 767px)" groups={NAV_GROUPS} />
 					</div>
 				</div>
 			</div>
@@ -242,60 +252,53 @@ const searchGames: SearchGameItem[] = allGames.map((bundle) => {
 			<slot />
 		</main>
 
-		<!-- Light, cozy single-line Kairo-UI footer -->
-		<footer class="mt-14 border-t border-kairo-border-hairline">
+		<!-- Footer on a tiled pattern of small one-color pixel icons, tinted by the theme -->
+		<footer
+			class="
+				relative isolate mt-14 overflow-hidden border-t border-kairo-border-hairline bg-kairo-surface
+				before:absolute before:inset-0 before:-z-10 before:bg-kairo-border-hairline before:mask-[url(/pixel/footer-pattern.svg)] before:mask-size-[320px_320px] before:content-['']
+			"
+		>
 			<div class="
-				mx-auto flex w-full max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-5
-				text-xs text-kairo-ink-muted
-				sm:px-6
+				mx-auto flex w-full max-w-5xl flex-col gap-6 px-4 pt-10 pb-12
+				sm:flex-row sm:items-end sm:justify-between sm:px-6
 			"
 			>
-				<div class="inline-flex items-center gap-2">
-					<img
-						alt=""
-						class="size-4 shrink-0 pixel-art"
-						height={16}
-						src="/logo.svg"
-						width={16}
-					/>
-					<span class="font-pixel-en text-[11px] text-kairo-ink">KAIROPEDIA</span>
-					<span aria-hidden="true" class="text-kairo-border-soft">·</span>
-					<span>非官方开罗游戏百科</span>
+				<div class="max-w-sm">
+					<a class="inline-flex items-center gap-2.5 no-underline" href="/">
+						<img
+							alt=""
+							class="size-8 shrink-0 pixel-art"
+							height={32}
+							src="/logo.svg"
+							width={32}
+						/>
+						<span class="font-pixel-en text-lg text-kairo-ink">KAIROPEDIA</span>
+					</a>
+					<p class="mt-3 text-xs/relaxed text-kairo-ink/75">
+						由玩家维护的非官方开罗游戏百科，整理作品图鉴、组合表与玩法问答。与 Kairosoft 无隶属关系，游戏素材版权归 © Kairosoft 所有。
+					</p>
 				</div>
 
-				<div class="flex flex-wrap items-center gap-4 font-pixel text-xs">
-					{NAV_ITEMS.filter(item => item.href !== '/').map(item => (
-						<a
-							class="
-								text-kairo-ink-muted no-underline transition-colors
-								hover:text-kairo-amber-deep hover:underline
-							"
-							href={item.href}
-						>
-							{item.href === '/maker' ? '小人生成器' : item.label}
-						</a>
-					))}
-					<a
-						class="
-							text-kairo-ink-muted no-underline transition-colors
-							hover:text-kairo-amber-deep hover:underline
-						"
-						href="/about"
-					>
-						关于与许可
-					</a>
-					<a
-						class="
-							text-kairo-ink-muted no-underline transition-colors
-							hover:text-kairo-amber-deep hover:underline
-						"
-						href="https://ui.kairopedia.com"
-						rel="noreferrer"
-						target="_blank"
-					>
-						Kairo-UI
-					</a>
-				</div>
+				<nav aria-label="关于本站">
+					<ul class="flex flex-wrap gap-x-5 gap-y-2 font-pixel text-xs">
+						{FOOTER_LINKS.map(item => (
+							<li>
+								<a
+									class="
+										text-kairo-ink no-underline transition-colors
+										hover:text-kairo-amber-deep hover:underline
+									"
+									href={item.href}
+									rel={item.href.startsWith('https://') ? 'noreferrer' : undefined}
+									target={item.href.startsWith('https://') ? '_blank' : undefined}
+								>
+									{item.label}
+								</a>
+							</li>
+						))}
+					</ul>
+				</nav>
 			</div>
 		</footer>
 	</body>

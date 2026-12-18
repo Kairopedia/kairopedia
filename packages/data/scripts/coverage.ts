@@ -14,7 +14,7 @@ const rows = [['作品', 'ID', '收录分区', '玩法形态', '已有分类及�
 for (const { catalogs, combos, game, official } of bundles) {
 	const isRetro = game.releases.length > 0 && game.releases.every(rel => rel.platform === 'pc' || rel.platform === 'mobile-jp')
 	const isNonZh = !isRetro && game.appStore.length > 0 && !game.appStore.some(listing => listing.languages.includes('zh-Hans'))
-	const section = isRetro ? '早期档案' : isNonZh ? '暂无简中' : '主作品库'
+	const section = isRetro ? '早期作品' : isNonZh ? '未汉化作品' : '主作品库'
 	const playMode = isRetro || isNonZh
 		? '—'
 		: game.tags.includes('online')
