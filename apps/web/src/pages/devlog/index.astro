@@ -37,24 +37,12 @@ const devlogs = (await getCollection('devlog', entry => !entry.data.draft))
 		</BreadcrumbList>
 	</Breadcrumb>
 
-	<header class="mb-6 flex items-end justify-between gap-4">
-		<div class="space-y-1">
-			<p class="font-pixel-en text-[11px] text-kairo-violet-deep">DEVLOG</p>
-			<h1 class="font-pixel text-2xl/tight text-kairo-ink">开发日志</h1>
-			<p class="text-xs/relaxed text-kairo-ink-muted">
-				Kairopedia 站点建设、架构演进与百科数据收录里程碑记录。
-			</p>
-		</div>
-		<img
-			class="
-				hidden h-16 w-auto shrink-0 pixel-art
-				sm:block
-			"
-			alt=""
-			height={64}
-			src="/pixel/kairo-dev-desk.png"
-			width={96}
-		/>
+	<header class="mb-6 space-y-1">
+		<p class="font-pixel-en text-[11px] text-kairo-violet-deep">DEVLOG</p>
+		<h1 class="font-pixel text-2xl/tight text-kairo-ink">开发日志</h1>
+		<p class="text-xs/relaxed text-kairo-ink-muted">
+			Kairopedia 站点建设、架构演进与百科数据收录里程碑记录。
+		</p>
 	</header>
 
 	{devlogs.length > 0
@@ -103,13 +91,6 @@ const devlogs = (await getCollection('devlog', entry => !entry.data.draft))
 			)
 		: (
 				<Empty>
-					<img
-						alt=""
-						class="h-16 w-auto pixel-art"
-						height={64}
-						src="/pixel/kairo-dev-desk.png"
-						width={96}
-					/>
 					<EmptyTitle>暂无开发日志</EmptyTitle>
 					<EmptyDescription>
 						站点的阶段性里程碑与架构记录整理后将陆续发布在这里。

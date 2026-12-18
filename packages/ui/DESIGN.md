@@ -4,7 +4,7 @@
 > **Site**: `https://ui.kairopedia.com`  
 > **Foundation**: `@base-ui/react` (`1.9.x`) + Tailwind CSS v4 + UI SDK `data-slot` conventions
 
-本文件是 **Kairo-UI** 与 Kairopedia 主站（`apps/web`）唯一的视觉与交互设计规范（同时面向人类设计师、前端工程师与 AI Coding Agent）。所有新增组件、主题扩展与页面落地均须遵循本文档约束。站内像素插画怎么画见 [docs/pixel-art-study.md](../../docs/pixel-art-study.md)；站点有哪些页面、每页放什么见 [docs/prd.md](../../docs/prd.md)。
+本文件是 **Kairo-UI** 与 Kairopedia 主站（`apps/web`）唯一的视觉与交互设计规范（同时面向人类设计师、前端工程师与 AI Coding Agent）。所有新增组件、主题扩展与页面落地均须遵循本文档约束。站点有哪些页面、每页放什么见 [docs/prd.md](../../docs/prd.md)。
 
 ---
 

@@ -409,11 +409,7 @@ function DocsInner() {
 					<CardTitleBar tone="amber">
 						KAIRO-UI · UI.KAIROPEDIA.COM
 					</CardTitleBar>
-					<CardContent className="
-						flex flex-col gap-5 pixel-dot-grid p-6
-						sm:flex-row sm:items-center sm:justify-between
-					"
-					>
+					<CardContent className="pixel-dot-grid p-6">
 						<div className="space-y-3">
 							<div className="flex flex-wrap items-center gap-2">
 								<Badge variant="amber">Base UI 1.9</Badge>
@@ -449,16 +445,6 @@ function DocsInner() {
 								</Button>
 							</div>
 						</div>
-						<img
-							className="
-								h-24 w-auto shrink-0 self-start pixel-art
-								sm:self-center
-							"
-							alt="Kairo-UI 像素百科小岛"
-							height={96}
-							src="/pixel/kairo-wiki-island.png"
-							width={107}
-						/>
 					</CardContent>
 				</Card>
 

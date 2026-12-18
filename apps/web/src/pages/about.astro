@@ -15,7 +15,7 @@ const LICENSE_ROWS = [
 	{ label: '网站应用与工具源码（apps/web）', license: 'AGPL-3.0' },
 	{ label: 'Kairo-UI 组件库与文档站（packages/ui · apps/ui）', license: 'MIT' },
 	{ label: '数据 Schema 与校验器（packages/schema）', license: 'MIT' },
-	{ label: '像素插画生成器（packages/pixel）', license: 'AGPL-3.0' },
+	{ label: '像素小人生成器（packages/pixel）', license: 'AGPL-3.0' },
 	{ label: '结构化游戏数据（packages/data）', license: 'CC BY-SA 4.0' },
 	{ label: '原创攻略与资讯文章（content/guides）', license: 'CC BY-NC-SA 4.0' },
 	{ label: '作品图标、官方截图、游戏内图鉴与角色素材（kairosoft-assets 私有子模块，无开放许可）', license: '© Kairosoft' },
@@ -33,21 +33,9 @@ const LICENSE_ROWS = [
 				sm:p-8
 			"
 			>
-				<header class="flex items-center justify-between gap-4">
-					<div class="space-y-1">
-						<p class="font-pixel-en text-[11px] text-kairo-amber-deep">ABOUT</p>
-						<h1 class="font-pixel text-2xl/tight text-kairo-ink">关于 Kairopedia</h1>
-					</div>
-					<img
-						class="
-							hidden h-16 w-auto shrink-0 pixel-art
-							sm:block
-						"
-						alt=""
-						height={64}
-						src="/pixel/kairo-wiki-island.png"
-						width={71}
-					/>
+				<header class="space-y-1">
+					<p class="font-pixel-en text-[11px] text-kairo-amber-deep">ABOUT</p>
+					<h1 class="font-pixel text-2xl/tight text-kairo-ink">关于 Kairopedia</h1>
 				</header>
 
 				<Separator dashed />

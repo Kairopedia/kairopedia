@@ -40,24 +40,12 @@ const gameNames = new Map(games.map(bundle => [bundle.game.id, pickText(bundle.g
 		</BreadcrumbList>
 	</Breadcrumb>
 
-	<header class="mb-6 flex items-end justify-between gap-4">
-		<div class="space-y-1">
-			<p class="font-pixel-en text-[11px] text-kairo-sky-deep">GAME NEWS</p>
-			<h1 class="font-pixel text-2xl/tight text-kairo-ink">游戏资讯</h1>
-			<p class="text-xs/relaxed text-kairo-ink-muted">
-				开罗游戏新作预告、多平台移植与官方版本更新情报；站点本身的更新记录请看「开发日志」。
-			</p>
-		</div>
-		<img
-			class="
-				hidden h-16 w-auto shrink-0 pixel-art
-				sm:block
-			"
-			alt=""
-			height={64}
-			src="/pixel/kairo-news-stand.png"
-			width={96}
-		/>
+	<header class="mb-6 space-y-1">
+		<p class="font-pixel-en text-[11px] text-kairo-sky-deep">GAME NEWS</p>
+		<h1 class="font-pixel text-2xl/tight text-kairo-ink">游戏资讯</h1>
+		<p class="text-xs/relaxed text-kairo-ink-muted">
+			开罗游戏新作预告、多平台移植与官方版本更新情报；站点本身的更新记录请看「开发日志」。
+		</p>
 	</header>
 
 	{news.length > 0
@@ -106,13 +94,6 @@ const gameNames = new Map(games.map(bundle => [bundle.game.id, pickText(bundle.g
 			)
 		: (
 				<Empty>
-					<img
-						alt=""
-						class="h-16 w-auto pixel-art"
-						height={64}
-						src="/pixel/kairo-news-stand.png"
-						width={96}
-					/>
 					<EmptyTitle>暂无游戏资讯</EmptyTitle>
 					<EmptyDescription>
 						想找最近发行的游戏？可以在全部作品中按发售时间查看。

@@ -4,7 +4,7 @@ In-between tones for the parts of parts.py.
 A part is written with a few tones per material: three for cloth, three or four for hair. The
 originals paint a material with more, a step apart: of the neighbouring hair cells of Pocket
 Academy 3's 114 heads four in ten differ by a small step and three in ten by a large one, and
-a top has a median of 12 colours (study/paint.py; docs/pixel-art-study.md, 2.13). `shade`
+a top has a median of 12 colours. `shade`
 adds those steps to a part as it is written. For each of the part's ramps (a material's roles,
 dark to light) every cell gets a level, the index of its role, which is then moved
 
@@ -21,14 +21,14 @@ shadow. Cells of other roles (outline, skin, details) are left as they are.
 A top's torso (`flat`) gets no slope: Pocket Academy 3 darkens its sleeves downwards, but its
 torso is drawn cell by cell, about as bright from the shoulders to the waist from the front,
 and the parts write it so (the back's panel is close to each cell's most common tone on the
-originals' backs). The slope lit the whole first row (docs/pixel-art-study.md, 2.13).
+originals' backs). The slope lit the whole first row.
 
 A ramp written light to dark gets the slope the other way: lighter at the bottom. Pocket
 Academy 3 draws its girls' shoes so, a dark upper over a lit toe (on body09 a row of
 brightness 34 over one of 156).
 
 SOFTEN and SLOPE were chosen by the originals' shares of small and large steps between
-neighbouring hair cells, which study/paint.py prints beside the cast's: without this pass half
+neighbouring hair cells: without this pass half
 of the cast's neighbours were a large step apart and one in six a small one. A steeper slope
 (0.6) fits the shares a little better still but reads as a gradient laid over the part.
 

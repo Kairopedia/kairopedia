@@ -15,10 +15,10 @@
 | `packages/ui` | `@kairopedia/ui`（**Kairo-UI**）：基于 Base UI + Tailwind v4 的精致像素风 React 组件 SDK | [MIT](packages/ui/LICENSE) |
 | `packages/schema` | `@kairopedia/schema`：Zod v4 数据模型与 JSON Schema 导出 | [MIT](packages/schema/LICENSE) |
 | `packages/data` | `@kairopedia/data`：结构化游戏数据（JSON） | [CC BY-SA 4.0](packages/data/LICENSE)（本机的 `combo-icons/` 配图归 © Kairosoft，不适用） |
-| `packages/pixel` | `@kairopedia/pixel`：开罗风像素插画生成器（Python 包 `kairopixel`），含原作测绘与基准工具 | [AGPL-3.0](LICENSE) |
+| `packages/pixel` | `@kairopedia/pixel`：开罗风像素小人生成器（Python 包 `kairopixel`），给 `/maker` 画零件 | [AGPL-3.0](LICENSE) |
 | `content/guides` | 原创攻略、新手指南与版本资讯（MDX） | [CC BY-NC-SA 4.0](content/guides/LICENSE) |
-| `kairosoft-assets` | 私有子模块：作品图标、官方截图与简介，以及从游戏包提取、用于图鉴和角色识别的游戏内配图；另有像素工具照原作逐格转写、只用于基准评分的零件和家具，以及导出图鉴配图的脚本 | 无开放许可，© Kairosoft，不随本仓库公开 |
-| `docs` | 产品需求、路线图、数据架构与开罗像素插画研究文档 | — |
+| `kairosoft-assets` | 私有子模块：作品图标、官方截图与简介，以及从游戏包提取、用于图鉴和角色识别的游戏内配图；另有导出图鉴配图的脚本 | 无开放许可，© Kairosoft，不随本仓库公开 |
+| `docs` | 产品需求、路线图与数据架构 | — |
 
 **开罗例外**：Kairopedia 出于对开罗游戏的热爱而生。除上表许可证外，株式会社カイロソフト（Kairosoft）还可以对本仓库全部内容想怎样就怎样，并可随时无偿取得本项目的所有权，见 [WTKPL](WTKPL.md)（DO WHAT THE KAIROSOFT WANTS TO PUBLIC LICENSE）。
 
@@ -26,8 +26,7 @@
 
 - [Kairo-UI 设计系统规范（DESIGN.md）](packages/ui/DESIGN.md) — 全站唯一的视觉规范：像素几何、暖纸/可可棕色彩语义、字体、页面框架、`steps()` 动效与 Base UI SDK 规范
 - [产品需求文档（PRD）](docs/prd.md) — 产品定位、以作品为中心的信息架构（IA）、页面规格与规模演进设计
-- [阶段进展与路线图](docs/roadmap.md) — 已完成里程碑、像素专项阶段进展与后续规划
-- [开罗像素 1:1 复刻研究与强化手册](docs/pixel-art-study.md) — 原作样本测绘、1:1 基准评分、人物与场景引擎规范、下一轮强化清单
+- [阶段进展与路线图](docs/roadmap.md) — 已完成里程碑与后续规划
 - [数据架构与内容规范](docs/data-architecture.md) — 目录约定、图鉴分区原则、官方图标同步机制与实测校验原则
 
 ## 本地开发

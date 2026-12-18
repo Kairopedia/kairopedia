@@ -556,7 +556,12 @@ def compose(sheets: dict, hat_line: dict, chosen: dict[str, str | None], key: tu
 
 def check(sheets: dict, hat_line: dict) -> None:
     """The sheets stacked are the figure figure.py draws, and the hand is where every top puts it."""
-    from .character import figure
+    from .figure import Figure
+    from .parts import Head, Outfit
+
+    def figure(head, top, legs, *, head_colors=None, body_colors=None, legs_colors=None):
+        return Figure(Head(head, head_colors), Outfit(top, legs, top_colors=body_colors, legs_colors=legs_colors))
+
     for head, top, dye, legs, cloth, shoes in (('tousled', 'hoodie', 'sage', 'trousers', 'khaki', 'white'),
                                                ('flat-top', 'workwear', 'sky', 'wide', 'denim', 'jade'),
                                                ('lob', 'wrap', 'peach', 'boots', 'plum', 'rose'),

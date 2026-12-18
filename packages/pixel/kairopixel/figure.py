@@ -1,5 +1,5 @@
 """
-A figure, put together the way Kairosoft's games do it (docs/pixel-art-study.md, 2.12).
+A figure, put together the way Kairosoft's games do it.
 
 Their sprite files hold a figure as two sheets of cells, a head and a body, drawn around one
 origin under the feet. A body cell is a whole pose: torso, arms, legs, shoes and the band on
@@ -134,7 +134,7 @@ class Tick:
     glance: bool = False
 
 
-# The actions. Read off the clips of Pocket Academy 3 (study/kairo_assets.py):
+# The actions. Read off the clips of Pocket Academy 3:
 #   stand  two beats; on the second the head and the body above the shoes sink a row.
 #   walk   four beats: stand, stride, stand, step. The two walking cells are poses of their
 #          own (parts.POSES); both are a row shorter in the torso than the standing cell, so

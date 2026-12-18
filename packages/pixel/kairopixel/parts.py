@@ -15,14 +15,11 @@ The original parts are drawn from rules surveyed on the originals, not transcrib
   - Hats cover the top five or six rows, keep their own highlight, and show hair below them.
   - Clothes carry their details on the centreline (a shirt and a tie, a bow, buttons), each
     a material with tones of its own, lit shoulder pixels and a darker hem row.
-The transcribed parts of reference.py can be worn too where the game art is mounted, as they
-were measured: standing, seen from the front, in the regular build.
 """
 
 from __future__ import annotations
 from dataclasses import dataclass, replace
 
-from . import reference
 from .engine import parse_color
 from .figure import Cell, Part
 from .shading import _mix, rim_lines, shade
@@ -38,8 +35,8 @@ SKIN: dict[str, str] = {
 }
 
 # ---- Original parts ----
-# Drawn from the rules in the module docstring, not transcribed from any sprite, so nothing
-# here is scored by benchmark.py. Their proportions follow survey.py, which measured 161
+# Drawn from the rules in the module docstring, not transcribed from any sprite. Their
+# proportions follow a survey of 161
 # heads and 78 whole figures across 35 games: 25 to 27 px tall with about 10 rows above the
 # mouth and 14 below, a one-row neck narrower than the shoulders, cheeks that reach further
 # back on the two rows above the mouth than on the eye rows, and hair lit in patches two or
@@ -67,18 +64,18 @@ OUTLINE = '#26120c'
 # standing outfits draw the seam between a hanging arm and the torso in cloth (64 cells), its
 # brightness is a median 0.57 of the darkest cloth beside it (quartiles 0.45 to 0.89), which is
 # a half shade, not the dark tone: the line is a median 0.45 of the main cloth's median
-# brightness, the dark tone 0.58 (study/paint.py, `shades`). A top's dark tone is about 0.6 of
+# brightness, the dark tone 0.58. A top's dark tone is about 0.6 of
 # its mid tone, so the line is 0.75 of it.
 LINE = 0.75
 # The dark band under a standing figure's feet: a nearly black row and a dark grey row
 # (survey.py: 37 of 43 standing figures have both; these are the median colours). The games
-# draw it two ways (docs/pixel-art-study.md, 2.6): about half close the shoes with a row of
+# draw it two ways: about half close the shoes with a row of
 # outline, a pixel of grey at each end, over a row of grey (the measured legs, and the sole
 # row of ours); the rest, Pocket Academy 3 among them, set the shoes on two rows of grey
 # (SHADOWS), which the legs drawn after it use.
 BAND = ((42, 28, 38), (63, 52, 53))
 BAND_GREY = '#%02x%02x%02x' % BAND[1]  # the band's corner pixels in the original legs
-# Pocket Academy 3's shadow, read on all 52 outfits' cells (study/replica.py): two rows of one
+# Pocket Academy 3's shadow, read on all 52 outfits' cells: two rows of one
 # opaque grey, 13 and 11 px, under shoes with no sole line. It does not follow the feet: it is
 # the standing one in every beat but a stride or two, and a figure off the floor leaves it
 # there. The outfits draw it in two styles, by kind: (grey standing, grey off the floor, and
@@ -124,7 +121,7 @@ HAIR_RAMP = ('HhLR',)
 # Bare scalp (Part.scalp): the skin's colour, its shade towards the back of the head and a patch of light.
 SCALP = {'K': SKIN['S'], 'k': FACE['p'], 'w': SKIN['W']}
 
-HEADS: dict[str, Part] = reference.HEADS | {
+HEADS: dict[str, Part] = {
     'bob-clip': Part(
         rows=(
             '.....oooooo....',
@@ -272,7 +269,7 @@ HEADS: dict[str, Part] = reference.HEADS | {
         colors={'o': OUTLINE, 'T': '#fbfbf5', 't': '#cfd3dc', 'g': '#aeb4c2', **HAIR['chestnut'], **FACE},
         ramps=HAIR_RAMP + ('gtT',),
     ),
-    # ---- A second set (docs/pixel-art-study.md 2.28). The face is the one above, cell for cell; what is
+    # ---- A second set. The face is the one above, cell for cell; what is
     # new is the hair or the hat, and each feature is drawn the way Pocket Academy 3 draws it on a head
     # of its own (named beside each), not copied from it. Rows under the chin row are hair that hangs
     # over the shoulders: the head is placed by its mouth row, so they lie over the body.
@@ -512,7 +509,7 @@ HEADS: dict[str, Part] = reference.HEADS | {
         },
         ramps=HAIR_RAMP + ('gtT', 'kr'),
     ),
-    # A third set, hair only (docs/pixel-art-study.md, 2.29). Each is drawn the way one head of Pocket Academy 3
+    # A third set, hair only. Each is drawn the way one head of Pocket Academy 3
     # draws that kind of hair; no cell is that head's.
     # Hair standing up (face_man05): the tips are single cells in the outline's colour, of unequal height, each
     # widening to three cells a row lower, with a notch of outline between two; the forehead shows two rows.
@@ -828,8 +825,8 @@ HEADS: dict[str, Part] = reference.HEADS | {
         colors={'o': OUTLINE, **HAIR['chestnut'], **FACE},
         ramps=HAIR_RAMP,
     ),
-    # A fourth set, hair only (docs/pixel-art-study.md, 2.30): outlines unlike the heads above, not after heads of
-    # the game, but kept to hair people wear and within the reach of the game's own heads (study/reach.py).
+    # A fourth set, hair only: outlines unlike the heads above, not after heads of
+    # the game, but kept to hair people wear and within the reach of the game's own heads.
     # apart() below counts how unlike two heads are.
     # Bald on top: the scalp with a patch of light, and what hair is left standing a cell out behind the ear and
     # as one cell at the far temple.
@@ -1099,7 +1096,7 @@ HEADS: dict[str, Part] = reference.HEADS | {
         shaved=True,
         colors={'o': OUTLINE, **SCALP, **FACE},
     ),
-    # A fifth set, hair only (docs/pixel-art-study.md, 2.31): everyday hair, each a small change of a head above in its
+    # A fifth set, hair only: everyday hair, each a small change of a head above in its
     # fringe, its parting, its length or how it is tied.
     # Parted at the side and swept across: the forehead shows two rows high on the near side, the hair lies over
     # the far half.
@@ -1342,7 +1339,7 @@ class Top:
     shading.py gives those cells), plus the top's own details. _assemble_top adds the neck,
     the arms and the outline. The light tone is a small lift, about 1.2 times the mid tone's
     brightness: Pocket Academy 3 lights its cloth narrowly (the brightest tenth of a top's main
-    cloth is a median 1.17 times its median brightness; study/paint.py, `lift`), and a light
+    cloth is a median 1.17 times its median brightness, `lift`), and a light
     tone much brighter than that reads with the shirt as the top's highlight.
 
     The panels light the chest, their third and fourth rows, beside the shirt or across a tee,
@@ -1353,7 +1350,7 @@ class Top:
     (0.88), and the hem is drawn in the cloth's line tone 'v' (0.45 to 0.55 on its trousered
     figures), dark and half shade under the middle; shading.py adds no slope to the torso.
     Neighbouring cells are mostly one tone or a large step apart, a light cell beside a fold
-    in half shade or dark, seldom light beside mid (docs/pixel-art-study.md, 2.13).
+    in half shade or dark, seldom light beside mid.
 
     A detail is a material of its own with a light and a dark role and a ramp of its own in
     `ramps`, so shading.py gives it in-between tones too: U/u a shirt or tee, T/t a tie, bow,
@@ -1361,7 +1358,7 @@ class Top:
     such materials of three or more cells besides the main cloth, of three tones each: a
     shirt of 6 to 17 cells in the three middle columns of the first rows, lighter on the side
     away from the face, and a tie or bow of 3 to 9 cells between them, both darker going down
-    (docs/pixel-art-study.md, 2.13).
+   .
     """
     colors: dict[str, str]
     panel: tuple[tuple[str, str, str], ...]
@@ -1386,7 +1383,7 @@ class Top:
     # Two lines have colour roles of their own, which a top may set in `colors`. 'h' closes a
     # hanging hand: the red-brown skin line 'n' unless set. 'f' is the torso's edge where an
     # arm is behind it or raised off it: unless set, the same line as `seams`.
-    # These defaults are what Pocket Academy 3 draws (study/replica.py rebuilds its outfits
+    # These defaults are what Pocket Academy 3 draws (its outfits
     # with them).
 
 
@@ -1404,7 +1401,7 @@ BUILDS: dict[str, tuple[int, int, int, int]] = {
 # one in eight an arm raised (survey.py, arm_pose).
 #
 # The walking cells, read on the walk and run clips of Pocket Academy 3 (two outfits, front and
-# back; docs/pixel-art-study.md 2.12). They come as a pair and never mix:
+# back). They come as a pair and never mix:
 #   stride  the legs wide apart, two pixels wider than standing on the side away from the face,
 #           one foot off the floor with a black row under it. The wide arm swings across the
 #           torso, its hand as high as a hanging hand and three pixels further in; the other
@@ -1643,12 +1640,12 @@ TOPS: dict[str, Top] = {
         hand=2,
     ),
     'kit': Top(
-        # A football shirt as Pocket Academy 3's four kits are built (study/replica.py, the kits
+        # A football shirt as Pocket Academy 3's four kits are built (the kits
         # group): a V neck of trim with the skin in it, its point on the second row, a band of
         # trim across the chest, short square sleeves. Its last two rows lie under the shorts.
         # Unlike the school wear the kits are not lit on the chest: their main cloth is one flat
         # tone (no lift on three of the four), darkened down the back column under the chest
-        # and in the front column's last row (study/paint.py's reading: mid 0.53 to 0.70 of
+        # and in the front column's last row (mid 0.53 to 0.70 of
         # the cloth, dark 0.19 to 0.31, light none). The bare arms are closed in the dark brown
         # those kits draw them in, not the red-brown, and the arms are parted from the torso by a
         # dark slate line, not the cloth's own: two of the kits draw their seams in it, the
@@ -1670,7 +1667,7 @@ TOPS: dict[str, Top] = {
         sleeves='short',
         square=True,
     ),
-    # ---- A second set (docs/pixel-art-study.md 2.28). Each is a kind of top Pocket Academy 3 has, laid out
+    # ---- A second set. Each is a kind of top Pocket Academy 3 has, laid out
     # on the panel the way the outfit named beside it is, in that outfit's own colours.
     'sweater': Top(
         # A pale knit over a shirt whose collar points show, the neckline in half shade and one band of
@@ -1797,7 +1794,7 @@ def _assemble_top(top: Top, build: str = 'regular', pose: str = 'stand', swap_ar
     """
     The body part of `top` for a build and a pose, facing right; `swap_arms` draws it as a
     back view needs it. The layout follows the surveyed standing figures and, pixel for
-    pixel where its outfits agree, the body cells of Pocket Academy 3 (study/replica.py):
+    pixel where its outfits agree, the body cells of Pocket Academy 3:
     - a neck row: the shoulders' outline and the neck under the chin (`top.yoke`: its ends
       are cloth);
     - shoulders a pixel narrower than the arms, then the sleeve and the hand at full width.
@@ -2224,10 +2221,10 @@ def _assemble_top(top: Top, build: str = 'regular', pose: str = 'stand', swap_ar
     )
 
 
-BODIES: dict[str, Part] = reference.BODIES | {name: _assemble_top(top) for name, top in TOPS.items()}
+BODIES: dict[str, Part] = {name: _assemble_top(top) for name, top in TOPS.items()}
 
-LEGS: dict[str, Part] = reference.LEGS | {
-    # A skirt as Pocket Academy 3 draws it on its seven skirt outfits (study/replica.py, the
+LEGS: dict[str, Part] = {
+    # A skirt as Pocket Academy 3 draws it on its seven skirt outfits (the
     # skirt group): two rows of skirt over the top's last two rows, beside the hands; a row of
     # bare knees parted by the red-brown line, as wide as the hips; a row of socks; two rows
     # of shoes, a dark upper over a lit toe. The walking and airborne cells, read on the same
@@ -2328,7 +2325,7 @@ LEGS: dict[str, Part] = reference.LEGS | {
         ramps=('dD', 'Kk', 'wW'),  # the shoes light to dark: lighter at the toe (see shading.py)
     ),
     # Shorts over knee socks, as Pocket Academy 3 draws its two outfits with a hem at the knee
-    # (study/replica.py, the coat group: body15, a jacket over shorts, and body28, a lab coat
+    # (the coat group: body15, a jacket over shorts, and body28, a lab coat
     # over trousers): the skirt's cells with the knees in cloth, the shorts' hem, a pixel wider
     # at the back, and the socks parted by their dark tone, not the outline. Wear it with a top
     # that has `slope` and `hand=2`, as those outfits do.
@@ -2427,7 +2424,7 @@ LEGS: dict[str, Part] = reference.LEGS | {
         ramps=('dD', 'Kk', 'wW'),
     ),
     # Football shorts over bare knees, as Pocket Academy 3 draws its four football kits
-    # (study/replica.py, the kits group: body34, body36, body39 and body41), read cell for cell
+    # (the kits group: body34, body36, body39 and body41), read cell for cell
     # on every beat: two rows of shorts over the top's last two rows, the thighs in the shadow
     # of the shorts ('I'), a row of knees lit in the middle, socks, two rows of shoes. Walking,
     # the shorts part over the striding legs; off the floor the knees are outlined where they
@@ -2684,7 +2681,7 @@ LEGS: dict[str, Part] = reference.LEGS | {
 def _reworn(part: Part, swaps: dict[str, str], colors: dict[str, str], ramps: tuple[str, ...]) -> Part:
     """
     `part` with some of its roles worn in another material, in every cell it has: the edit Pocket
-    Academy 3 itself makes from one outfit to the next (docs/pixel-art-study.md 2.20), as its shorts
+    Academy 3 itself makes from one outfit to the next, as its shorts
     are its skirt's cells with the knees in cloth.
     """
     table = str.maketrans(swaps)
@@ -2897,7 +2894,7 @@ def _back_top(top: Top, build: str = 'regular', pose: str = 'stand') -> Part:
     """
     The back of an original top, facing left: the panel loses its shirt front and details and
     becomes cloth, drawn cell by cell as Pocket Academy 3 draws its backs (close to the band
-    its 13 coloured backs use most in each cell; docs/pixel-art-study.md, 2.13): the two columns
+    its 13 coloured backs use most in each cell): the two columns
     on the side the figure faces are lit from the shoulders to the waist, the middle column is a
     fold in half shade, the far columns are lit under the collar and go to mid tone and half
     shade, and the hem is dark. The neck row becomes the collar, dark under the hair. Like the
@@ -2937,7 +2934,7 @@ def _back_top(top: Top, build: str = 'regular', pose: str = 'stand') -> Part:
 
 
 # Pocket Academy 3 draws a figure at a desk in one body cell, seen from behind (sit_l), read
-# cell by cell on the 26 outfits of study/replica.py's groups (docs/pixel-art-study.md, 2.12):
+# cell by cell on the 26 outfits of those groups:
 # - the head where a standing figure's is, and the torso where a standing one's is, as wide
 #   as it with its far arm: that arm reaches forward behind the torso, so the far seam and arm
 #   are cloth, and the back is closed a pixel further out, by the cloth's dark tone on the three
