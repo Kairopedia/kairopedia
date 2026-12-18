@@ -110,7 +110,7 @@ Kairo-UI 通过声明式 `@utility` 类区隔「日常轻盈层」「交互触�
 ## 5. Motion, Iconography & SDK Architecture（动效、图标与封装规范）
 
 - **步进动效**：按钮按下 `60ms steps(2)` 下沉 `1px`；交互卡悬停 `80ms steps(2)` 抬升 `1px`；`Spinner` 使用 `0.8s steps(8)`，`Skeleton` 使用 `1s steps(2)`。
-- **像素图标（[src/icons.tsx](src/icons.tsx)）**：全部绘制于 `16×16` 整数像素网格（`shapeRendering="crispEdges"`），包含 24 枚基础 UI 图标（含日/月/系统主题图标）与 10 枚游戏平台像素图标（`iOS` / `Android` / `Switch` / `Switch 2` / `Steam` / `PS4` / `Xbox` / `PC` / `功能机` / `Web`，统一通过 `<PlatformIcon platform="..." tone="brand" | "current" />` 映射，默认通过 `--kairo-platform-*` CSS 变量在浅色/暗色下自动启用高辨识度平台品牌色，高亮底色按钮可切 `tone="current"` 继承文字色）；官方游戏图标通过 `GameIcon` 统一渲染为圆润微边（`rounded-xl ring-1 ring-kairo-ink/10`），不强切官方圆角（复古 `.gif` 精灵图自动启用 `object-contain pixel-art` 保留原像素比例）。
+- **像素图标（[src/icons.tsx](src/icons.tsx)）**：控件图标绘制于 `16×16` 整数像素网格（`shapeRendering="crispEdges"`），包含 24 枚基础 UI 图标（含日/月/系统主题图标）与 10 枚游戏平台像素图标（`iOS` / `Android` / `Switch` / `Switch 2` / `Steam` / `PS4` / `Xbox` / `PC` / `功能机` / `Web`，统一通过 `<PlatformIcon platform="..." tone="brand" | "current" />` 映射，默认通过 `--kairo-platform-*` CSS 变量在浅色/暗色下自动启用高辨识度平台品牌色，高亮底色按钮可切 `tone="current"` 继承文字色）；官方游戏图标通过 `GameIcon` 统一渲染为圆润微边（`rounded-xl ring-1 ring-kairo-ink/10`），不强切官方圆角（复古 `.gif` 精灵图自动启用 `object-contain pixel-art` 保留原像素比例）。页脚底纹另有 12 枚 `9×9` 装饰剪影（`PixelFooter*Icon`，书、星、心、硬币、房屋、树、掌机、皇冠、奖杯、放大镜、宝石、音符），只作平铺点缀，不拿来当控件图标；`footerPatternSvg()` 用同一套格子排出 `160×160` 的单色平铺，宿主用 CSS mask 上色。
 - **焦点框**：键盘焦点统一是 2px `--kairo-amber-deep` 实线。`theme.css` 的基础层给所有 `:focus-visible` 元素兜底，组件自己的 `focus-visible:outline-*` 只用来调整 offset；只有跳转目标这类非控件（如 `<main tabindex="-1">`）才去掉焦点框。
 - **链接箭头**：站内链接用 `PixelArrowRightIcon`（→）；`PixelArrowUpRightIcon`（↗）只用于在新标签页打开的站外链接，如商店页、官网和参考资料。
 - **数字格式**：计数、金额和数值显示时加千分位（`53,112`），编号、ID 和年份不加（`10000`、`2025`）。

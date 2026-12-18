@@ -1,4 +1,4 @@
-import type { SVGProps } from 'react'
+import type { ReactElement, SVGProps } from 'react'
 
 export type PixelIconProps = SVGProps<SVGSVGElement>
 
@@ -358,4 +358,286 @@ export function PlatformIcon({ platform, style, tone = 'brand', ...props }: Plat
 		? { color: PLATFORM_BRAND_COLOR_VARS[platform], ...style }
 		: style
 	return <Icon style={resolvedStyle} {...props} />
+}
+
+/* -------------------------------------------------------------------------- */
+/* Footer motifs (9x9 integer grid). Decorative silhouettes, not UI controls. */
+/* One grid is the source for both the icon and the tiled footer pattern.     */
+/* -------------------------------------------------------------------------- */
+
+const FOOTER_CELL = 9
+const FOOTER_VIEW_BOX = `0 0 ${FOOTER_CELL} ${FOOTER_CELL}`
+
+/** Filled cells of a 9×9 motif, one string per row, `#` filled and `.` empty. */
+const FOOTER_GRIDS = {
+	Book: [
+		'##.....##',
+		'###...###',
+		'####.####',
+		'#..#.#..#',
+		'####.####',
+		'#..#.#..#',
+		'####.####',
+		'#########',
+		'....#....',
+	],
+	Coin: [
+		'..#####..',
+		'.#######.',
+		'###...###',
+		'##.######',
+		'##.##..##',
+		'##.###.##',
+		'###...###',
+		'.#######.',
+		'..#####..',
+	],
+	Crown: [
+		'.........',
+		'#...#...#',
+		'##..#..##',
+		'###.#.###',
+		'#########',
+		'#########',
+		'##.#.#.##',
+		'#########',
+		'#########',
+	],
+	Gem: [
+		'.........',
+		'..#####..',
+		'.#######.',
+		'##.######',
+		'#########',
+		'.#######.',
+		'..#####..',
+		'...###...',
+		'....#....',
+	],
+	Glass: [
+		'.#####...',
+		'#######..',
+		'##.####..',
+		'#.#####..',
+		'#######..',
+		'#######..',
+		'.#######.',
+		'......###',
+		'.......##',
+	],
+	Heart: [
+		'.##...##.',
+		'####.####',
+		'##.######',
+		'#########',
+		'#########',
+		'.#######.',
+		'..#####..',
+		'...###...',
+		'....#....',
+	],
+	House: [
+		'....#....',
+		'...###...',
+		'..#####..',
+		'.#######.',
+		'#########',
+		'.#######.',
+		'.#.##..#.',
+		'.####..#.',
+		'.####..#.',
+	],
+	Note: [
+		'...######',
+		'...######',
+		'...#....#',
+		'...#....#',
+		'...#....#',
+		'.###..###',
+		'####.####',
+		'####.####',
+		'.##...##.',
+	],
+	Pad: [
+		'.........',
+		'.#######.',
+		'##.######',
+		'#...##.##',
+		'##.##.#.#',
+		'######.##',
+		'#########',
+		'###...###',
+		'##.....##',
+	],
+	Star: [
+		'....#....',
+		'...###...',
+		'...###...',
+		'#########',
+		'.#######.',
+		'..#####..',
+		'..#####..',
+		'.###.###.',
+		'.##...##.',
+	],
+	Tree: [
+		'....#....',
+		'...###...',
+		'..#####..',
+		'.#######.',
+		'...###...',
+		'..#####..',
+		'.#######.',
+		'#########',
+		'....#....',
+	],
+	Trophy: [
+		'#########',
+		'#.#####.#',
+		'#.#####.#',
+		'.#######.',
+		'..#####..',
+		'...###...',
+		'....#....',
+		'...###...',
+		'..#####..',
+	],
+} as const satisfies Record<string, readonly string[]>
+
+export type FooterMotifName = keyof typeof FOOTER_GRIDS
+
+function footerPath(name: FooterMotifName) {
+	const parts: string[] = []
+	FOOTER_GRIDS[name].forEach((row, y) => {
+		let x = 0
+		while (x < FOOTER_CELL) {
+			if (row[x] === '#') {
+				const start = x
+				while (row[x] === '#')
+					x += 1
+				parts.push(`M${start} ${y}h${x - start}v1H${start}z`)
+			}
+			else {
+				x += 1
+			}
+		}
+	})
+	return parts.join('')
+}
+
+function footerProps(props: PixelIconProps): SVGProps<SVGSVGElement> {
+	return {
+		'aria-hidden': true,
+		'fill': 'currentColor',
+		'shapeRendering': 'crispEdges',
+		'viewBox': FOOTER_VIEW_BOX,
+		...props,
+	}
+}
+
+function footerMotifIcon(name: FooterMotifName) {
+	return function FooterMotif(props: PixelIconProps) {
+		return (
+			<svg {...footerProps(props)}>
+				<path d={footerPath(name)} />
+			</svg>
+		)
+	}
+}
+
+export const PixelFooterBookIcon = footerMotifIcon('Book')
+export const PixelFooterStarIcon = footerMotifIcon('Star')
+export const PixelFooterHeartIcon = footerMotifIcon('Heart')
+export const PixelFooterCoinIcon = footerMotifIcon('Coin')
+export const PixelFooterHouseIcon = footerMotifIcon('House')
+export const PixelFooterTreeIcon = footerMotifIcon('Tree')
+export const PixelFooterPadIcon = footerMotifIcon('Pad')
+export const PixelFooterCrownIcon = footerMotifIcon('Crown')
+export const PixelFooterTrophyIcon = footerMotifIcon('Trophy')
+export const PixelFooterGlassIcon = footerMotifIcon('Glass')
+export const PixelFooterGemIcon = footerMotifIcon('Gem')
+export const PixelFooterNoteIcon = footerMotifIcon('Note')
+
+export const FOOTER_MOTIFS = [
+	{ Icon: PixelFooterBookIcon, name: 'Book' },
+	{ Icon: PixelFooterStarIcon, name: 'Star' },
+	{ Icon: PixelFooterHeartIcon, name: 'Heart' },
+	{ Icon: PixelFooterCoinIcon, name: 'Coin' },
+	{ Icon: PixelFooterHouseIcon, name: 'House' },
+	{ Icon: PixelFooterTreeIcon, name: 'Tree' },
+	{ Icon: PixelFooterPadIcon, name: 'Pad' },
+	{ Icon: PixelFooterCrownIcon, name: 'Crown' },
+	{ Icon: PixelFooterTrophyIcon, name: 'Trophy' },
+	{ Icon: PixelFooterGlassIcon, name: 'Glass' },
+	{ Icon: PixelFooterGemIcon, name: 'Gem' },
+	{ Icon: PixelFooterNoteIcon, name: 'Note' },
+] as const satisfies readonly { Icon: (props: PixelIconProps) => ReactElement, name: FooterMotifName }[]
+
+const FOOTER_PATTERN_SIZE = 160
+
+/**
+ * Sixteen placements on a 160×160 tile: the twelve motifs, with book, star,
+ * heart and coin repeated. Odd columns drop half a step so the tile repeats
+ * without a seam, and the repeats sit as far apart as the tile allows.
+ * `x` and `y` are the motif's top-left corner and may fall outside the tile;
+ * the pattern wraps those pixels back in.
+ */
+export const FOOTER_PATTERN_PLACEMENTS = [
+	{ name: 'Trophy', x: 16, y: 16 },
+	{ name: 'Coin', x: 56, y: 36 },
+	{ name: 'Star', x: 96, y: 16 },
+	{ name: 'Heart', x: 136, y: 36 },
+	{ name: 'Note', x: 16, y: 56 },
+	{ name: 'Book', x: 56, y: 76 },
+	{ name: 'House', x: 96, y: 56 },
+	{ name: 'Pad', x: 136, y: 76 },
+	{ name: 'Tree', x: 16, y: 96 },
+	{ name: 'Glass', x: 56, y: 116 },
+	{ name: 'Crown', x: 96, y: 96 },
+	{ name: 'Coin', x: 136, y: 116 },
+	{ name: 'Star', x: 16, y: 136 },
+	{ name: 'Heart', x: 56, y: -4 },
+	{ name: 'Gem', x: 96, y: 136 },
+	{ name: 'Book', x: 136, y: -4 },
+] as const satisfies readonly { name: FooterMotifName, x: number, y: number }[]
+
+/** One-color SVG tile used as a CSS mask. The host tints it with the mask background. */
+export function footerPatternSvg() {
+	const filled = new Set<string>()
+	for (const { name, x, y } of FOOTER_PATTERN_PLACEMENTS) {
+		FOOTER_GRIDS[name].forEach((row, rowIndex) => {
+			for (let column = 0; column < FOOTER_CELL; column += 1) {
+				if (row[column] !== '#')
+					continue
+				const px = (x + column + FOOTER_PATTERN_SIZE) % FOOTER_PATTERN_SIZE
+				const py = (y + rowIndex + FOOTER_PATTERN_SIZE) % FOOTER_PATTERN_SIZE
+				filled.add(`${px},${py}`)
+			}
+		})
+	}
+
+	const parts: string[] = []
+	for (let py = 0; py < FOOTER_PATTERN_SIZE; py += 1) {
+		let px = 0
+		while (px < FOOTER_PATTERN_SIZE) {
+			if (filled.has(`${px},${py}`)) {
+				const start = px
+				while (filled.has(`${px},${py}`))
+					px += 1
+				parts.push(`M${start} ${py}h${px - start}v1h-${px - start}z`)
+			}
+			else {
+				px += 1
+			}
+		}
+	}
+
+	return [
+		`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${FOOTER_PATTERN_SIZE} ${FOOTER_PATTERN_SIZE}" shape-rendering="crispEdges">`,
+		'\t<path',
+		`\t\td="${parts.join('')}"`,
+		'\t/>',
+		'</svg>',
+		'',
+	].join('\n')
 }

@@ -79,6 +79,7 @@ import {
 	FieldLabel,
 	Fieldset,
 	FieldsetLegend,
+	FOOTER_MOTIFS,
 	GameIcon,
 	Input,
 	InputAddon,
@@ -223,7 +224,7 @@ const SIDEBAR_GROUPS = [
 			{ href: '#windows', label: '02 窗口与数据' },
 			{ href: '#forms', label: '03 Base UI 表单' },
 			{ href: '#overlays', label: '04 标签与浮窗' },
-			{ href: '#icons', label: '05 16×16 像素图标' },
+			{ href: '#icons', label: '05 像素图标' },
 		],
 	},
 ] as const
@@ -1312,7 +1313,7 @@ function DocsInner() {
 
 				{/* 05. Crisp 16x16 Pixel SVG Icons */}
 				<section className="space-y-6">
-					<SectionHeading eyebrow="COMPONENTS · 05 PIXEL ICONS" id="icons" title="16×16 整数栅格像素图标与游戏平台图标" />
+					<SectionHeading eyebrow="COMPONENTS · 05 PIXEL ICONS" id="icons" title="像素图标：16×16 控件与 9×9 页脚纹样" />
 
 					<Card>
 						<CardHeader>
@@ -1376,6 +1377,33 @@ function DocsInner() {
 								</div>
 							))}
 						</div>
+					</div>
+
+					<div className="space-y-2.5">
+						<p className="font-pixel text-xs text-kairo-ink-muted">页脚纹样（12 枚，9×9，只作平铺点缀）</p>
+						<div className="
+							grid grid-cols-3 gap-2.5
+							sm:grid-cols-6
+							md:grid-cols-12
+						"
+						>
+							{FOOTER_MOTIFS.map(({ Icon, name }) => (
+								<div
+									className="flex flex-col items-center justify-center gap-2 pixel-box bg-kairo-paper p-3 text-kairo-ink"
+									key={name}
+								>
+									<Icon className="size-4" />
+									<span className="font-pixel-en text-[10px] text-kairo-ink-muted">{name}</span>
+								</div>
+							))}
+						</div>
+						<div
+							className="
+								relative h-24 overflow-hidden pixel-box bg-kairo-surface
+								before:absolute before:inset-0 before:bg-kairo-border-hairline before:mask-[url(/pixel/footer-pattern.svg)] before:mask-size-[160px_160px] before:content-['']
+							"
+							aria-hidden="true"
+						/>
 					</div>
 				</section>
 			</div>
