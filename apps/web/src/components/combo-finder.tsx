@@ -28,6 +28,11 @@ import {
 	PixelPlusIcon,
 	PixelSearchIcon,
 	PixelSlidersIcon,
+	Select,
+	SelectItem,
+	SelectPopup,
+	SelectTrigger,
+	SelectValue,
 	Separator,
 	Table,
 	TableBody,
@@ -188,6 +193,11 @@ function ElementPicker({ elementGroups, onSelect, selectedElementKey, title }: {
 		}
 	}
 
+	const typeItems = [
+		{ label: `全部 (${formatNumber(total)})`, value: '' },
+		...matches.map(group => ({ label: `${group.typeLabel} (${formatNumber(group.items.length)})`, value: group.type })),
+	]
+
 	return (
 		<>
 			<DialogHeader>
@@ -206,22 +216,14 @@ function ElementPicker({ elementGroups, onSelect, selectedElementKey, title }: {
 					value={query}
 				/>
 				{matches.length > 1 && (
-					<select aria-label="要素分类" className="h-9 max-w-[48%] shrink-0 pixel-box bg-kairo-paper px-2 text-xs" onChange={event => changeType(event.target.value)} value={type}>
-						<option value="">
-							全部 (
-							{formatNumber(total)}
-							)
-						</option>
-						{matches.map(group => (
-							<option key={group.type} value={group.type}>
-								{group.typeLabel}
-								{' '}
-								(
-								{formatNumber(group.items.length)}
-								)
-							</option>
-						))}
-					</select>
+					<Select items={typeItems} onValueChange={value => changeType(value ?? '')} value={type}>
+						<SelectTrigger aria-label="要素分类" className="w-auto max-w-[48%] shrink-0 px-2.5">
+							<SelectValue />
+						</SelectTrigger>
+						<SelectPopup align="end" className="max-w-[calc(100vw-2rem)]">
+							{typeItems.map(item => <SelectItem key={item.value || '__all__'} value={item.value}>{item.label}</SelectItem>)}
+						</SelectPopup>
+					</Select>
 				)}
 			</div>
 			<DialogBody className="overflow-y-auto overscroll-contain" key={`${type}:${keyword}`} ref={resultsRef}>

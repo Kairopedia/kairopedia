@@ -19,6 +19,11 @@ import {
 	PixelArrowRightIcon,
 	PixelSearchIcon,
 	PixelSlidersIcon,
+	Select,
+	SelectItem,
+	SelectPopup,
+	SelectTrigger,
+	SelectValue,
 	Switch,
 	Table,
 	TableBody,
@@ -154,7 +159,7 @@ export function CatalogTable({ accent = 'amber', comboLabel, gameName, groups: p
 	const [showGround, changeGround] = useCatalogPreference('kairopedia:catalog:show-ground', true)
 
 	const accentStyle = ACCENT_STYLE[accent]
-	const categories = [...new Set(group?.rows.map(row => row.category).filter(Boolean))]
+	const categories = [...new Set(group?.rows.map(row => row.category).filter((value): value is string => Boolean(value)))]
 	const category = exact ? '' : categories.find(name => name === linked.get('category')) ?? ''
 
 	function changeFilter(type: string, value: string, nextCategory = type === group?.type ? category : '', typing = false) {
@@ -219,6 +224,16 @@ export function CatalogTable({ accent = 'amber', comboLabel, gameName, groups: p
 	const hasCategory = rows.some(row => row.category)
 	const hasUnlock = rows.some(row => row.unlock)
 	const columns = rows.length === group.rows.length ? group.stats : group.stats.filter(stat => rows.some(row => row.stats[stat.key] !== undefined))
+	const groupItems = groups.map(item => ({ label: groupLabel(item), value: item.type }))
+	const categoryItems = [{ label: '全部类别', value: '' }, ...categories.map(name => ({ label: name, value: name }))]
+	const sortItems = [
+		{ label: '默认排序', value: '' },
+		...group.stats.flatMap(stat => [
+			{ label: `${stat.label} ↓`, value: `-${stat.key}` },
+			{ label: `${stat.label} ↑`, value: `+${stat.key}` },
+		]),
+	]
+	const currentSort = sort ? `${sort.descending ? '-' : '+'}${sort.key}` : ''
 
 	// First click sorts highest first, the second flips it, the third restores the game's own order.
 	function toggleSort(key: string) {
@@ -318,18 +333,25 @@ export function CatalogTable({ accent = 'amber', comboLabel, gameName, groups: p
 					)}
 					<div className="col-span-full flex flex-wrap items-center justify-between gap-2 text-xs">
 						{groups.length > 1 && (
-							<select
-								className={`
-									h-8 min-w-0 flex-1 basis-full truncate rounded-sm bg-kairo-surface px-2 font-semibold
-									sm:hidden
-									${accentStyle.text}
-								`}
-								aria-label="图鉴分类"
-								onChange={event => changeFilter(event.target.value, exact ? '' : query)}
+							<Select
+								items={groupItems}
+								onValueChange={value => value && changeFilter(value, exact ? '' : query)}
 								value={group.type}
 							>
-								{groups.map(item => <option key={item.type} value={item.type}>{groupLabel(item)}</option>)}
-							</select>
+								<SelectTrigger
+									className={`
+										h-8 basis-full bg-kairo-surface px-2.5
+										sm:hidden
+										${accentStyle.text}
+									`}
+									aria-label="图鉴分类"
+								>
+									<SelectValue />
+								</SelectTrigger>
+								<SelectPopup className="max-w-[calc(100vw-2rem)]">
+									{groupItems.map(item => <SelectItem key={item.value} value={item.value}>{item.label}</SelectItem>)}
+								</SelectPopup>
+							</Select>
 						)}
 						{exact && rows.length > 0 && (
 							<Button onClick={() => changeFilter(group.type, '', '')} size="sm" variant="outline">
@@ -341,32 +363,42 @@ export function CatalogTable({ accent = 'amber', comboLabel, gameName, groups: p
 							</Button>
 						)}
 						{!exact && categories.length > 1 && (
-							<select aria-label="细分类别" className="h-8 max-w-2/5 truncate bg-kairo-paper font-semibold" onChange={event => changeFilter(group.type, query, event.target.value)} value={category}>
-								<option value="">全部类别</option>
-								{categories.map(name => <option key={name} value={name}>{name}</option>)}
-							</select>
+							<Select
+								items={categoryItems}
+								onValueChange={value => changeFilter(group.type, query, value ?? '')}
+								value={category}
+							>
+								<SelectTrigger aria-label="细分类别" className="h-8 w-auto max-w-48 px-2.5">
+									<SelectValue />
+								</SelectTrigger>
+								<SelectPopup className="max-w-[calc(100vw-2rem)]">
+									{categoryItems.map(item => <SelectItem key={item.value || '__all__'} value={item.value}>{item.label}</SelectItem>)}
+								</SelectPopup>
+							</Select>
 						)}
 						<span aria-live="polite" className="mr-auto text-kairo-ink-muted">{`${formatNumber(rows.length)} 条`}</span>
 						{!exact && group.stats.length > 0 && (
-							<label className={`
-								flex max-w-1/2 items-center gap-1 text-kairo-ink-muted
-								${gallery ? '' : 'sm:hidden'}
-							`}
+							<Select
+								items={sortItems}
+								onValueChange={value => update({ sort: value || null })}
+								value={currentSort}
 							>
-								<PixelSlidersIcon className="size-4 shrink-0" />
-								<select
+								<SelectTrigger
+									className={`
+										h-8 w-auto max-w-1/2 px-2.5
+										${gallery ? '' : 'sm:hidden'}
+									`}
 									aria-label="图鉴排序"
-									className="field-sizing-content h-8 min-w-0 truncate bg-kairo-paper"
-									onChange={event => update({ sort: event.target.value })}
-									value={sort ? `${sort.descending ? '-' : '+'}${sort.key}` : ''}
 								>
-									<option value="">默认排序</option>
-									{group.stats.flatMap(stat => [
-										<option key={`-${stat.key}`} value={`-${stat.key}`}>{`${stat.label} ↓`}</option>,
-										<option key={`+${stat.key}`} value={`+${stat.key}`}>{`${stat.label} ↑`}</option>,
-									])}
-								</select>
-							</label>
+									<span className="inline-flex min-w-0 items-center gap-1.5">
+										<PixelSlidersIcon className="size-3.5 shrink-0 text-kairo-ink-muted" />
+										<SelectValue />
+									</span>
+								</SelectTrigger>
+								<SelectPopup align="end" className="max-w-[calc(100vw-2rem)]">
+									{sortItems.map(item => <SelectItem key={item.value || '__default__'} value={item.value}>{item.label}</SelectItem>)}
+								</SelectPopup>
+							</Select>
 						)}
 					</div>
 				</CardContent>
