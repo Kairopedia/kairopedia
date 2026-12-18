@@ -2,6 +2,7 @@
 import type { GameBundle } from '@kairopedia/data'
 
 import {
+	ACCENT_STYLE,
 	Badge,
 	Breadcrumb,
 	BreadcrumbItem,
@@ -18,7 +19,7 @@ import {
 import { getCollection } from 'astro:content'
 
 import { getComboTabLabel, getGameIconUrl, getGameStats, getInitialRelease, isBasicInfoOnlyGame, isNonZhHansGame, isRetroGame } from '@/lib/data'
-import { ACCENT_STYLE, CATALOG_TYPE_LABELS, pickText, PLATFORM_LABELS } from '@/lib/i18n'
+import { CATALOG_TYPE_LABELS, pickText, PLATFORM_LABELS } from '@/lib/i18n'
 import { formatNumber } from '@/lib/site'
 
 interface Props {

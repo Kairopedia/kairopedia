@@ -1,6 +1,7 @@
 import type { PlatformIconKey } from '@kairopedia/ui'
 
 import {
+	ACCENT_STYLE,
 	Accordion,
 	AccordionItem,
 	AccordionPanel,
@@ -92,6 +93,7 @@ import {
 	Input,
 	InputAddon,
 	InputGroup,
+	KAIRO_ACCENTS,
 	Kbd,
 	KbdGroup,
 	Label,
@@ -569,6 +571,40 @@ function DocsInner() {
 										</div>
 									</button>
 								))}
+							</div>
+						</div>
+
+						<div className="space-y-3">
+							<p className="font-pixel text-xs text-kairo-ink-muted">作品主题色映射 · ACCENT_STYLE（5 套）</p>
+							<div className="
+								grid grid-cols-2 gap-3
+								sm:grid-cols-5
+							"
+							>
+								{KAIRO_ACCENTS.map((accent) => {
+									const style = ACCENT_STYLE[accent]
+									return (
+										<div className="overflow-hidden pixel-window bg-kairo-paper" key={accent}>
+											<div className={`
+												border-b border-kairo-border-hairline bg-linear-to-b px-3 py-2
+												${style.bannerBg}
+											`}
+											>
+												<p className={`
+													font-pixel-en text-xs uppercase
+													${style.text}
+												`}
+												>
+													{accent}
+												</p>
+											</div>
+											<div className="flex items-center justify-between gap-2 px-3 py-2.5">
+												<Badge variant={accent}>徽章</Badge>
+												<Button size="xs" variant={style.buttonVariant}>按钮</Button>
+											</div>
+										</div>
+									)
+								})}
 							</div>
 						</div>
 					</div>

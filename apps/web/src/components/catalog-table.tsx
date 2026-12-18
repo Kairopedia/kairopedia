@@ -6,6 +6,7 @@ import type { PageRows } from '@/lib/page-rows'
 import type { SourceSite } from '@/lib/source-sites'
 
 import {
+	ACCENT_STYLE,
 	badgeVariants,
 	Button,
 	Card,
@@ -37,7 +38,7 @@ import { useEffect, useMemo, useState, useSyncExternalStore } from 'react'
 import { CatalogDetail, CatalogGallery, GroundSwitch } from '@/components/catalog-gallery'
 import { SourceList } from '@/components/source-list'
 import { catalogSearch } from '@/lib/catalog-search'
-import { ACCENT_STYLE, formatStatValue } from '@/lib/i18n'
+import { formatStatValue } from '@/lib/i18n'
 import { unpackRows } from '@/lib/page-rows'
 import { formatNumber } from '@/lib/site'
 import { useCatalogFilters } from '@/lib/use-catalog-filters'

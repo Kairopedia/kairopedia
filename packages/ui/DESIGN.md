@@ -85,7 +85,7 @@ Kairo-UI 通过声明式 `@utility` 类区隔「日常轻盈层」「交互触�
 ### 3.2 Page Frame（主站页面框架）
 - **画幅**：内容区最宽 `max-w-5xl`（1024px），左右内边距 16px，`sm` 起 24px。作品页头的主题色底带可以通栏，里面的内容仍守这个宽度。
 - **顶栏**：毛玻璃吸顶，高 52px（`h-13`），`sm` 起 56px（`h-14`）。页内吸顶元素用 `top-13 sm:top-14` 贴在顶栏下面；桌面侧栏吸顶用 `md:top-20`，留出一点间距。
-- **作品主题色**：作品页按 `game.accent`（`amber` / `emerald` / `rose` / `sky` / `violet`）给页头底带、眉标、统计数字、Tab 下划线和反查器的选中态换色，映射集中在 `apps/web` 的 `ACCENT_STYLE`；首页作品卡上的「◎ 组合数」徽章也用这个颜色。其余界面一律用琥珀。
+- **作品主题色**：作品页按 `game.accent`（`amber` / `emerald` / `rose` / `sky` / `violet`）给页头底带、眉标、统计数字、Tab 下划线和反查器的选中态换色，映射集中在 `@kairopedia/ui` 的 `ACCENT_STYLE`（[src/lib/accent.ts](src/lib/accent.ts)，由 `KAIRO_ACCENTS` 枚举作品主题色）；首页作品卡上的「◎ 组合数」徽章也用这个颜色。其余界面一律用琥珀。
 - **游戏图标**：只用官方图标（App Store 应用图标，早期作品用官方精灵图），经 `GameIcon` 渲染，不拿自绘图标代替作品本身。
 - **像素插图与角色精灵**：只按整数倍缩放，加 `pixel-art`（最近邻插值）；需要随屏宽换倍数时，用 `--pixel-unit` 变量控制。
 

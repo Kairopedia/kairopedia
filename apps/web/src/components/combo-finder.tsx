@@ -5,6 +5,7 @@ import type { CatalogIcon } from '@/lib/catalog-icon'
 import type { PageRows } from '@/lib/page-rows'
 
 import {
+	ACCENT_STYLE,
 	Badge,
 	Button,
 	buttonVariants,
@@ -48,7 +49,7 @@ import { Fragment, useLayoutEffect, useMemo, useRef, useState } from 'react'
 
 import { isPairTable } from '@/lib/catalog-results'
 import { catalogSearch } from '@/lib/catalog-search'
-import { ACCENT_STYLE, COMBO_RATING_LABELS, COMBO_RATING_ORDER } from '@/lib/i18n'
+import { COMBO_RATING_LABELS, COMBO_RATING_ORDER } from '@/lib/i18n'
 import { unpackRows } from '@/lib/page-rows'
 import { formatNumber } from '@/lib/site'
 import { useCatalogFilters } from '@/lib/use-catalog-filters'

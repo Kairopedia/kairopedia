@@ -1,4 +1,4 @@
-import type { AccentColor, CatalogType, ComboRating, LocalizedText, OfficialSource, Platform } from '@kairopedia/schema'
+import type { CatalogType, ComboRating, LocalizedText, OfficialSource, Platform } from '@kairopedia/schema'
 
 import { formatNumber } from '@/lib/site'
 
@@ -233,50 +233,4 @@ export const SERIES_LABELS: Record<string, string> = {
 	'the-furugiya': '古书店 / 书店物语系列',
 	'the-ramen-sensei': '开罗拉面店系列',
 	'zaibatsu-towns': '都市大亨 / 财阀都市系列',
-}
-
-export interface AccentStyle {
-	bannerBg: string
-	buttonVariant: 'emerald' | 'primary' | 'rose' | 'sky' | 'violet'
-	tabActive: string
-	text: string
-	toggleVariant: 'default' | 'emerald' | 'rose' | 'sky' | 'violet'
-}
-
-export const ACCENT_STYLE: Record<AccentColor, AccentStyle> = {
-	amber: {
-		bannerBg: 'from-kairo-amber-soft/55 to-kairo-paper',
-		buttonVariant: 'primary',
-		tabActive: 'data-active:border-kairo-amber-deep data-active:text-kairo-amber-deep',
-		text: 'text-kairo-amber-deep',
-		toggleVariant: 'default',
-	},
-	emerald: {
-		bannerBg: 'from-kairo-emerald-soft/55 to-kairo-paper',
-		buttonVariant: 'emerald',
-		tabActive: 'data-active:border-kairo-emerald-deep data-active:text-kairo-emerald-deep',
-		text: 'text-kairo-emerald-deep',
-		toggleVariant: 'emerald',
-	},
-	rose: {
-		bannerBg: 'from-kairo-rose-soft/60 to-kairo-paper',
-		buttonVariant: 'rose',
-		tabActive: 'data-active:border-kairo-rose-deep data-active:text-kairo-rose-deep',
-		text: 'text-kairo-rose-deep',
-		toggleVariant: 'rose',
-	},
-	sky: {
-		bannerBg: 'from-kairo-sky-soft/60 to-kairo-paper',
-		buttonVariant: 'sky',
-		tabActive: 'data-active:border-kairo-sky-deep data-active:text-kairo-sky-deep',
-		text: 'text-kairo-sky-deep',
-		toggleVariant: 'sky',
-	},
-	violet: {
-		bannerBg: 'from-kairo-violet-soft/55 to-kairo-paper',
-		buttonVariant: 'violet',
-		tabActive: 'data-active:border-kairo-violet-deep data-active:text-kairo-violet-deep',
-		text: 'text-kairo-violet-deep',
-		toggleVariant: 'violet',
-	},
 }

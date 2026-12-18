@@ -1,14 +1,14 @@
 ---
 import type { GetStaticPaths } from 'astro'
 
-import { buttonVariants, Card, PixelArrowRightIcon } from '@kairopedia/ui'
+import { ACCENT_STYLE, buttonVariants, Card, PixelArrowRightIcon } from '@kairopedia/ui'
 import { getCollection } from 'astro:content'
 
 import GameHeader from '@/components/game-header.astro'
 import { SourceList } from '@/components/source-list'
 import BaseLayout from '@/layouts/base-layout.astro'
 import { getAllGames, isBasicInfoOnlyGame } from '@/lib/data'
-import { ACCENT_STYLE, CATALOG_TYPE_LABELS, pickText } from '@/lib/i18n'
+import { CATALOG_TYPE_LABELS, pickText } from '@/lib/i18n'
 import { sourceSites } from '@/lib/source-sites'
 
 export const getStaticPaths = (async () => {

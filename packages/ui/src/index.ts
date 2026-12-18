@@ -263,6 +263,8 @@ export {
 	TooltipTrigger,
 } from './components/tooltip'
 export * from './icons'
+export { ACCENT_STYLE, KAIRO_ACCENTS } from './lib/accent'
+export type { AccentStyle, KairoAccent } from './lib/accent'
 export { cn } from './lib/cn'
 export {
 	applyThemePreference,

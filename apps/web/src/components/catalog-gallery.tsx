@@ -4,6 +4,7 @@ import type { CatalogGroupView, CatalogRowView } from '@/components/catalog-tabl
 import type { CatalogTarget, Relation } from '@/lib/catalog-relations'
 
 import {
+	ACCENT_STYLE,
 	badgeVariants,
 	Button,
 	buttonVariants,
@@ -24,7 +25,7 @@ import { useMemo, useState } from 'react'
 
 import { catalogRelations } from '@/lib/catalog-relations'
 import { catalogSearch } from '@/lib/catalog-search'
-import { ACCENT_STYLE, formatStatValue } from '@/lib/i18n'
+import { formatStatValue } from '@/lib/i18n'
 import { formatNumber } from '@/lib/site'
 
 interface CatalogProps {

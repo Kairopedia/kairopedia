@@ -15,4 +15,5 @@
 - **窗口与数据展示**：`Card`（含 `CardTitleBar` 复古窗口标题栏）、`GameIcon`、`Avatar`、`Separator`、`Table`、`Timeline`、`Breadcrumb`、`Pagination`、`Progress`、`Meter`、`ScrollArea`
 - **表单与选择（Base UI）**：`Label`、`Field` / `Fieldset`、`Input` / `InputGroup`、`Textarea`、`NumberField`、`Checkbox` / `CheckboxGroup`、`RadioGroup`、`Switch`、`Slider`、`Select`、`Combobox`、`Toggle` / `ToggleGroup`
 - **导航、折叠与浮窗（Base UI）**：`NavigationMenu`、`Tabs`（`segmented` / `folder` / `underline`）、`Accordion`、`Collapsible`、`Dialog`、`AlertDialog`、`Sheet`、`Popover`、`Tooltip`、`Menu`、`Toast`、`Command` / `CommandDialog`、`ThemeToggle`
+- **主题与工具原语**：`KAIRO_THEME_INIT_SCRIPT`、`ThemeToggle`、`ACCENT_STYLE` / `KAIRO_ACCENTS`（作品主题色映射）、`cn`
 - **像素图标与贴纸**：`PixelBookLogoIcon` 粉色书本品牌标志、24 枚基础 UI 图标（含主题切换图标）、10 枚游戏平台像素图标（`iOS` / `Android` / `Switch` / `Switch 2` / `Steam` / `PS4` / `Xbox` / `PC` / `功能机` / `Web` 与 `<PlatformIcon platform="..." />`）、12 枚 `9×9` 页脚装饰剪影，以及 25 枚 `EditorSticker` 原创像素贴纸（支持 `@kairopedia/ui/stickers` 单独导入）

@@ -1,6 +1,8 @@
 ---
 import { KAIRO_THEME_INIT_SCRIPT, PixelArrowUpRightIcon, PixelBookLogoIcon, ThemeToggle } from '@kairopedia/ui'
 
+import { UiMobileMenu } from '@/components/ui-mobile-menu'
+
 import '@/styles/global.css'
 
 interface Props {
@@ -117,6 +119,13 @@ const isDesignPage = Astro.url.pathname === '/design'
 						<PixelArrowUpRightIcon className="size-3 shrink-0" />
 					</a>
 					<ThemeToggle client:load />
+					<div class="
+						flex
+						md:hidden
+					"
+					>
+						<UiMobileMenu client:media="(max-width: 767px)" currentPath={Astro.url.pathname} />
+					</div>
 				</div>
 			</div>
 		</header>
