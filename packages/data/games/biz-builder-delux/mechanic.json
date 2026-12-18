@@ -4,6 +4,9 @@
 	"type": "mechanic",
 	"label": "店铺形态、营业时间、经营与继承",
 	"columns": {
+		"model": {
+			"label": "经营方式"
+		},
 		"checkout": {
 			"label": "顾客结账方式"
 		},
@@ -14,6 +17,10 @@
 		"cost": {
 			"label": "开店费用（推测）",
 			"suffix": "G"
+		},
+		"franchise": {
+			"label": "经营权",
+			"suffix": "枚代币"
 		},
 		"product": {
 			"label": "初始商品（推测）"
@@ -69,114 +76,159 @@
 			"id": "mechanic-2",
 			"names": {
 				"zh-Hans": "游戏商店",
-				"zh-Hant": "遊戲商店"
+				"zh-Hant": "遊戲商店",
+				"ja": "ゲームショップ",
+				"en": "Game Store"
 			},
+			"otherNames": [
+				{
+					"name": "游戏店",
+					"note": "原译名"
+				}
+			],
 			"stats": {
+				"model": "货架零售",
 				"checkout": "在收银台结账",
 				"customers": 80,
 				"cost": 0,
+				"franchise": 0,
 				"product": "小菜",
 				"material": "游戏软件",
 				"gift": 15,
 				"trash": 25,
 				"spending": 45
 			},
-			"source": "Switch 版游戏数据：xls/English.lproj/storeFormData.txt 第 2 行（编号 1）",
+			"note": "开局可选。增加货架陈列量能减少补货空档。",
+			"source": "Switch 版游戏数据：xls/English.lproj/storeFormData.txt 第 2 行（编号 1）；经营权、经营方式与说明据 https://wikiwiki.jp/kairoparknew/townshop/01",
 			"sourceVersion": "Switch v2"
 		},
 		{
 			"id": "mechanic-3",
 			"names": {
 				"zh-Hans": "汉堡店",
-				"zh-Hant": "漢堡店"
+				"zh-Hant": "漢堡店",
+				"ja": "バーガー店"
 			},
 			"stats": {
+				"model": "堂食",
 				"checkout": "在收银台结账",
 				"customers": 120,
 				"cost": 0,
+				"franchise": 0,
 				"product": "吐司",
 				"material": "食材",
 				"gift": 35,
 				"trash": 40,
 				"spending": 120
 			},
-			"source": "Switch 版游戏数据：xls/English.lproj/storeFormData.txt 第 3 行（编号 2）",
+			"note": "开局可选。店员的速度会影响送餐时间。",
+			"source": "Switch 版游戏数据：xls/English.lproj/storeFormData.txt 第 3 行（编号 2）；经营权、经营方式与说明据 https://wikiwiki.jp/kairoparknew/townshop/01",
 			"sourceVersion": "Switch v2"
 		},
 		{
 			"id": "mechanic-4",
 			"names": {
 				"zh-Hans": "服饰店",
-				"zh-Hant": "服飾店"
+				"zh-Hant": "服飾店",
+				"ja": "洋品店",
+				"en": "Boutique"
 			},
+			"otherNames": [
+				{
+					"name": "服装店",
+					"note": "原译名"
+				}
+			],
 			"stats": {
+				"model": "货架零售",
 				"checkout": "在收银台结账",
 				"customers": 85,
 				"cost": 0,
+				"franchise": 0,
 				"product": "小菜",
 				"material": "服饰",
 				"gift": 10,
 				"trash": 35,
 				"spending": 30
 			},
-			"source": "Switch 版游戏数据：xls/English.lproj/storeFormData.txt 第 4 行（编号 3）",
+			"note": "开局可选。陈列空间有限，可优先摆放高单价商品。",
+			"source": "Switch 版游戏数据：xls/English.lproj/storeFormData.txt 第 4 行（编号 3）；经营权、经营方式与说明据 https://wikiwiki.jp/kairoparknew/townshop/01",
 			"sourceVersion": "Switch v2"
 		},
 		{
 			"id": "mechanic-5",
 			"names": {
 				"zh-Hans": "书店",
-				"zh-Hant": "書店"
+				"zh-Hant": "書店",
+				"ja": "本屋"
 			},
 			"stats": {
+				"model": "货架零售",
 				"checkout": "在收银台结账",
 				"customers": 90,
 				"cost": 100000,
+				"franchise": 10,
 				"product": "小菜",
 				"material": "杂志",
 				"gift": 10,
 				"trash": 80,
 				"spending": 50
 			},
-			"source": "Switch 版游戏数据：xls/English.lproj/storeFormData.txt 第 5 行（编号 4）",
+			"note": "留意缺货，及时补充库存。",
+			"source": "Switch 版游戏数据：xls/English.lproj/storeFormData.txt 第 5 行（编号 4）；经营权、经营方式与说明据 https://wikiwiki.jp/kairoparknew/townshop/01",
 			"sourceVersion": "Switch v2"
 		},
 		{
 			"id": "mechanic-6",
 			"names": {
 				"zh-Hans": "中餐馆",
-				"zh-Hant": "中華料理店"
+				"zh-Hant": "中華料理店",
+				"ja": "中華料理店",
+				"en": "Noodle Bar"
 			},
+			"otherNames": [
+				{
+					"name": "中餐厅",
+					"note": "原译名"
+				}
+			],
 			"stats": {
+				"model": "堂食",
 				"checkout": "在收银台结账",
 				"customers": 125,
 				"cost": 100000,
+				"franchise": 30,
 				"product": "小菜",
 				"material": "食材",
 				"gift": 35,
 				"trash": 65,
 				"spending": 100
 			},
-			"source": "Switch 版游戏数据：xls/English.lproj/storeFormData.txt 第 6 行（编号 5）",
+			"note": "单人顾客可能独占双人桌。",
+			"source": "Switch 版游戏数据：xls/English.lproj/storeFormData.txt 第 6 行（编号 5）；经营权、经营方式与说明据 https://wikiwiki.jp/kairoparknew/townshop/01",
 			"sourceVersion": "Switch v2"
 		},
 		{
 			"id": "mechanic-7",
 			"names": {
 				"zh-Hans": "面包店",
-				"zh-Hant": "麵包店"
+				"zh-Hant": "麵包店",
+				"ja": "パン屋"
 			},
 			"stats": {
+				"model": "烘焙零售",
 				"checkout": "在收银台结账",
 				"customers": 100,
 				"cost": 100000,
+				"franchise": 50,
 				"product": "小菜",
 				"material": "食材",
 				"gift": 18,
 				"trash": 45,
 				"spending": 100
 			},
-			"source": "Switch 版游戏数据：xls/English.lproj/storeFormData.txt 第 7 行（编号 6）",
+			"note": "搭配使用不同设备的面包，避免同一种炉具供不应求。",
+			"source": "Switch 版游戏数据：xls/English.lproj/storeFormData.txt 第 7 行（编号 6）；经营权、经营方式与说明据 https://wikiwiki.jp/kairoparknew/townshop/01",
 			"sourceVersion": "Switch v2"
 		},
 		{
@@ -187,36 +239,49 @@
 				"ja": "出店屋台",
 				"en": "Street Stands"
 			},
+			"otherNames": [
+				{
+					"name": "摊位街",
+					"note": "原译名"
+				}
+			],
 			"stats": {
+				"model": "摊位经营",
 				"checkout": "无收银台",
 				"customers": 130,
 				"cost": 1000000,
+				"franchise": 100,
 				"product": "小菜",
 				"material": "食材",
 				"gift": 8,
 				"trash": 300,
 				"spending": 130
 			},
-			"source": "Switch 版游戏数据：xls/English.lproj/storeFormData.txt 第 8 行（编号 7）",
+			"note": "无需补货、收银和烹饪。",
+			"source": "Switch 版游戏数据：xls/English.lproj/storeFormData.txt 第 8 行（编号 7）；经营权、经营方式与说明据 https://wikiwiki.jp/kairoparknew/townshop/01",
 			"sourceVersion": "Switch v2"
 		},
 		{
 			"id": "mechanic-9",
 			"names": {
 				"zh-Hans": "博物馆",
-				"zh-Hant": "博物館"
+				"zh-Hant": "博物館",
+				"ja": "博物館"
 			},
 			"stats": {
+				"model": "入场收费",
 				"checkout": "预付门票入场费",
 				"customers": 120,
 				"cost": 1000000,
+				"franchise": 300,
 				"product": "小菜",
 				"material": "土产品",
 				"gift": 20,
 				"trash": 200,
 				"spending": 90
 			},
-			"source": "Switch 版游戏数据：xls/English.lproj/storeFormData.txt 第 9 行（编号 8）",
+			"note": "门票可在1000至30000之间设置，票价过高会减少客流。",
+			"source": "Switch 版游戏数据：xls/English.lproj/storeFormData.txt 第 9 行（编号 8）；经营权、经营方式与说明据 https://wikiwiki.jp/kairoparknew/townshop/01",
 			"sourceVersion": "Switch v2"
 		},
 		{

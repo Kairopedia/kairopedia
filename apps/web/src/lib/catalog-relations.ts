@@ -434,7 +434,6 @@ const references: Record<string, [target: string, reverse: string, backlinkOnly?
 	'job:初始技能': ['skill', '初始职业配备'],
 	'job:前置职业': ['job', '后续职业'],
 	'job:可习得技能': ['skill', '习得职业'],
-	'job:对应冒险者': ['rival', '冒险者职业'],
 	'job:工作地点': ['facility', '在此工作'],
 	'job:带来的设施': ['facility', '附带设施的职业'],
 	'job:赠点前辈': ['character', '技能点对应职业'],
@@ -796,6 +795,7 @@ const wishDish = /（Lv\d+：吃([^，）]+)(?=，|）)/dg
 const wishFacility = /（Lv\d+：使用([^，）]+)(?=，|）)/dg
 const golfPart = /(?:^|、)([^、]+?)（\d+）(?=、|$)/dg
 const storeProduct = /^([^（]+)（(?<store>[^）]+店)）$/dg
+const golfMemberReward = / → (.+)$/dg
 const memberVisit = /(?:^|；)(?:青铜|白银)：使用([^；]+)/dg
 const regularReward = /^(.+?)的常客奖励(?=（常客任务：|$)/dg
 const regularStore = /（常客任务：(?:建造)?([^（]+?)(?= ×\d|升至 |口碑达到 )/dg
@@ -1134,6 +1134,7 @@ const conditions: Record<string, [pattern: RegExp, target: string | string[], re
 	],
 	'customer:游记': [[nameList, 'quest']],
 	'customer:登场条件': [[/(?:^|；)投资([^；]+)/dg, 'research', '登场相关乘客']],
+	'customer:白银会员': [[golfMemberReward, ['equipment', 'furniture'], '会员奖励来源']],
 	'customer:等级关联的研究、投资与动物': [
 		[/(?:^|；)Lv\.\d+ (?:研究|投资)：([^；]+)/dg, 'research', '关联游客等级'],
 		[/(?:^|；)Lv\.\d+ 动物：([^；]+)/dg, 'monster', '关联游客等级'],
@@ -1165,7 +1166,9 @@ const conditions: Record<string, [pattern: RegExp, target: string | string[], re
 		[/^在(?:地下)? \d+ [层楼]建造(.+)$/dg, 'facility', '邮件奖励顾客'],
 	],
 	'customer:邮件所需设施的获得方法': [[regularReward, 'customer', '常客奖励设施关联顾客']],
+	'customer:青铜会员': [[golfMemberReward, ['equipment', 'furniture'], '会员奖励来源']],
 	'customer:顾客事件与奖励': [[/步：([^；]+)/dg, 'item', '赠送该道具的顾客']],
+	'customer:黄金会员': [[golfMemberReward, ['equipment', 'furniture'], '会员奖励来源']],
 	'dish:开发前置（不影响其他获得方式）': [[/研究点完成(.+)$/dg, 'research', '可开发的料理']],
 	'dish:解锁方式': [[wish, 'customer', '愿望解锁料理'], [wishDish, 'dish', '愿望奖励料理'], [wishFacility, 'facility', '愿望奖励料理']],
 	'dish:食材': [[/(?:^| \+ )([^+]+?)(?= \+ |$)/dg, 'item', '用于制作料理']],
@@ -1201,7 +1204,6 @@ const conditions: Record<string, [pattern: RegExp, target: string | string[], re
 		[/^成功完成邀请委托(.+)$/dg, 'quest', '完成后获得设计图'],
 	],
 	'equipment:较低会员等级的要求': [[memberVisit, 'furniture', '后续会员部件奖励']],
-	'facility:会员奖励条件': [[membership, 'customer', '会员奖励设施'], [/^([^：]+)：青铜会员要求/dg, 'customer', '会员奖励设施']],
 	'facility:关联道具': [[nameList, 'item']],
 	'facility:出现线索': [[/^(.+)发现$/dg, 'facility', '可发现设施'], [/^使用(.+)$/dg, 'facility', '使用后可发现']],
 	'facility:升级所需总冠军': [[/(?:^|；)\d+级：([^；]+)/dg, 'competition', '夺冠可升级的设施']],
@@ -1358,7 +1360,6 @@ const conditions: Record<string, [pattern: RegExp, target: string | string[], re
 		[listedAfter('搭配委托成功：'), 'commission', '搭配成功可能获得'],
 		[listedAfter('搭配委托大成功：'), 'commission', '搭配大成功可能获得'],
 		[/(?:^|；)上架出售：赞助商([^；]+)达到\d+级(?=；|$)/dg, 'mechanic', '上架道具'],
-		[/^从作物(.+)收获$/dg, 'product', '收获物'],
 	],
 	'item:获得方法': [[competitionPrize, 'competition', '获胜奖品']],
 	'item:装备时技能': [[/(?:^| )(\S+) Lv\d+(?= |$)/dg, 'skill', '装备时获得技能']],
