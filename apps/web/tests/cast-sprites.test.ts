@@ -15,6 +15,7 @@ const COLORS: Record<string, string> = {
 	e: '515151', // gray shoe, close to the gray shadow
 	g: '4a3636', // shoe, close to the shadow
 	h: '676767', // gray ground shadow, between its two grays
+	k: '272727', // outline and ground shadow in one color
 	m: '46413e', // slanted ground shadow
 	o: '290e09', // outline
 	r: 'e00000', // left cheek, to see the mirror
@@ -74,8 +75,15 @@ it('stands every picture looking left on no shadow, keeping shoes that match the
 	])
 
 	// A game with neither keeps the picture as it is.
-	await writeCastSprite('the-pyraplex', source, path.join(dir, 'pyraplex.webp'))
-	assert.deepEqual(await read(path.join(dir, 'pyraplex.webp')), FIGURE)
+	await writeCastSprite('basketball-club-story', source, path.join(dir, 'basketball.webp'))
+	assert.deepEqual(await read(path.join(dir, 'basketball.webp')), FIGURE)
+
+	// The Pyraplex draws its shadow in its outline color, and lets it close the shoes. The whole rows
+	// go and the top one closes the shoes; the outline beside and between them stays.
+	const outlined = path.join(dir, 'outlined.png')
+	await draw(['..kkk..', '.kbbbk.', '.kbkrk.', 'kkkkkkk', '.kkkkk.'], outlined)
+	await writeCastSprite('the-pyraplex', outlined, path.join(dir, 'outlined.webp'))
+	assert.deepEqual(await read(path.join(dir, 'outlined.webp')), ['.kkk.', 'kbbbk', 'kbkrk', 'kkkkk'])
 
 	// Dream Town Story draws no soles: the shadow closes the shoes, so its top row becomes the outline.
 	const open = path.join(dir, 'open.png')
@@ -134,6 +142,16 @@ it('stands every picture looking left on no shadow, keeping shoes that match the
 	await draw(['.www.', 'wbwbw', '.www.', '..ww.', '....w'], ghost)
 	await writeCastSprite('convenience-stories', ghost, path.join(dir, 'ghost.webp'))
 	assert.deepEqual(await read(path.join(dir, 'ghost.webp')), ['.www.', 'wbwbw', '.www.', '..ww.', '....w'])
+
+	// Kairobot visits The Manga Works with a shadow of its own color. Under it that color goes; under
+	// anyone else in the game it stays.
+	const guest = ['.ooo.', 'obbbo', 'ooooo', 'kkkkk', '.kkk.']
+	await draw(guest, path.join(dir, 'staff-47.png'))
+	await writeCastSprite('the-manga-works', path.join(dir, 'staff-47.png'), path.join(dir, 'guest.webp'))
+	assert.deepEqual(await read(path.join(dir, 'guest.webp')), ['.ooo.', 'obbbo', 'ooooo'])
+	await draw(guest, path.join(dir, 'staff-1.png'))
+	await writeCastSprite('the-manga-works', path.join(dir, 'staff-1.png'), path.join(dir, 'host.webp'))
+	assert.deepEqual(await read(path.join(dir, 'host.webp')), guest)
 
 	// A portrait is no standing figure, and is still a member of the cast.
 	const portrait = path.join(dir, 'portrait.png')

@@ -34,7 +34,8 @@ const FACING_RIGHT = new Set([
 
 /**
  * The colors of the ground shadow each game draws under its people. A pixel within SHADE of one of
- * them counts as shadow; the games' outlines and shoes stay further away.
+ * them counts as shadow; the games' outlines and shoes stay further away, except in
+ * OUTLINE_COLORED_SHADOWS.
  */
 const SHADOWS = {
 	'biz-builder-delux': ['3f3f3f', '36352a'],
@@ -43,17 +44,20 @@ const SHADOWS = {
 	'cafeteria-nipponica': ['3e3e3e'],
 	'convenience-stories': ['767676', '595959'],
 	'dream-town-story': ['767676', '606060'],
-	'forest-camp-story': ['4f4f4f'],
+	'epic-astro-story': ['272727'],
+	'forest-camp-story': ['4f4f4f', '231713', '032240'], // a gray row under one in the figure's outline color
 	'grand-prix-story': ['483434'],
 	'heian-city-story': ['483434'],
 	'kairobotica': ['483434'],
 	'magazine-mogul': ['483434', '383022'],
+	'mega-mall-story': ['272727', '3f3f3f', '494949'], // the hen and the UFO cast lighter shadows
 	'mega-mall-story-2': ['565656', '828282', '483434'],
 	'ninja-village': ['483434'],
 	'one-piece-grand-gourmet': ['767676', '595959'],
 	'pocket-arcade-story': ['483434', '5a3024'],
 	'skating-rink-story': ['483434'],
 	'the-manga-works': ['46413e'],
+	'the-pyraplex': ['272727'],
 	'tv-studio-story': ['767676', '606060'],
 	'wild-park-manager': ['3f3f3f'],
 	'world-cruise-story': ['483434'],
@@ -61,11 +65,27 @@ const SHADOWS = {
 const SHADE = 20
 
 /**
+ * Games that draw the shadow, or its top row, in the color of their outlines. Only the shadow's whole
+ * rows tell it from the figure: beside and between the shoes, the same color is the shoes' outline.
+ */
+const OUTLINE_COLORED_SHADOWS = new Set(['epic-astro-story', 'forest-camp-story', 'mega-mall-story', 'the-pyraplex'])
+
+/**
  * The colors of the soles a game draws itself, as the last row of a foot. The shadow only lies under
  * such a foot, so it needs no closing.
  */
 const SOLES = {
 	'ninja-village': ['643a0a', '472005'], // the villagers' sandals
+}
+
+/**
+ * Pictures that cast a shadow of another color than the rest of their game, such as guests from
+ * other games. Elsewhere in the game that color belongs to the figures.
+ */
+const OWN_SHADOWS = {
+	'cafeteria-nipponica': { 'customer-g48': ['272727'] }, // the guest Kairo-hime
+	'one-piece-grand-gourmet': { 'character-c54': ['4d413f'], 'character-c56': ['4d413f'], 'character-c69': ['4d413f'] },
+	'the-manga-works': { 'staff-47': ['272727'] }, // the guest Kairobot
 }
 
 /**
@@ -87,7 +107,7 @@ const SHADOW_COLORED_SHOES = {
  * Removes the ground shadow under a sprite in place and closes open shoes when needed. `ground`
  * collects the colors the shadow shows, for the frames of one walk to share.
  */
-function clearShadow(data, width, height, { drawnSoles, shades, shadowColoredShoes }, ground = new Set()) {
+function clearShadow(data, width, height, { drawnSoles, outlineColoredShadow, shades, shadowColoredShoes }, ground = new Set()) {
 	const at = (x, y) => (y * width + x) * 4
 	const opaque = (x, y) => x >= 0 && x < width && y >= 0 && y < height && data[at(x, y) + 3] > 0
 	const isShadow = (x, y) => shades.some(shade => shade.every((value, channel) => Math.abs(data[at(x, y) + channel] - value) <= SHADE))
@@ -126,6 +146,9 @@ function clearShadow(data, width, height, { drawnSoles, shades, shadowColoredSho
 			for (const x of row) {
 				ground.add(color(x, y))
 			}
+		}
+		else if (outlineColoredShadow) {
+			break
 		}
 		else {
 			const last = row.findLastIndex(x => !isShadow(x, y))
@@ -197,7 +220,8 @@ function shadowRules(game, source) {
 	const hex = colors => colors.map(color => Number.parseInt(color, 16))
 	return {
 		drawnSoles: hex(SOLES[game] ?? []),
-		shades: UNSHADOWED[game]?.includes(picture) ? [] : hex(SHADOWS[game] ?? []).map(color => [color >> 16, (color >> 8) & 0xFF, color & 0xFF]),
+		outlineColoredShadow: OUTLINE_COLORED_SHADOWS.has(game),
+		shades: UNSHADOWED[game]?.includes(picture) ? [] : hex([...SHADOWS[game] ?? [], ...OWN_SHADOWS[game]?.[picture] ?? []]).map(color => [color >> 16, (color >> 8) & 0xFF, color & 0xFF]),
 		shadowColoredShoes: SHADOW_COLORED_SHOES[game]?.includes(picture) ?? false,
 	}
 }
