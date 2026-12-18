@@ -2,7 +2,7 @@
 
 面向开罗风格与像素风 Web 应用的 React 19 + Tailwind CSS v4 组件库（MIT 许可），底层基于 **Base UI (`@base-ui/react`)** 无头交互原语，并遵循 `data-slot` / 组合部件（UI SDK）架构规范。
 
-- 📖 完整设计系统规范：[DESIGN.md](./DESIGN.md)
+- 📖 完整设计系统规范：[DESIGN.md](./DESIGN.md)（在线阅读：https://ui.kairopedia.com/design ｜ 原文：https://ui.kairopedia.com/DESIGN.md ）
 - 🌐 独立交互文档与设计系统展示站：https://ui.kairopedia.com（源码位于 `apps/ui`）
 
 ## 设计语言
@@ -10,7 +10,7 @@
 - **像素交互触感**：主操作按钮采用 `steps(2)` 干脆按压反馈，配合 16×16 整数栅格像素图标（`shapeRendering="crispEdges"`）与游戏平台像素图标集（`PlatformIcon`）。
 - **像素字体单字重锐利**：`Fusion Pixel 12px SC` + `Silkscreen` 统一锁定 `400` 字重、关闭假粗体，正文与表单值保持无衬线高可读性。
 
-## 已实现组件清单（40 组核心组件 + 24 枚 UI 图标 + 10 枚平台图标 + 25 枚编者贴纸）
+## 已实现组件清单（43 组组件模块 + 24 枚 UI 图标 + 10 枚平台图标 + 25 枚编者贴纸）
 - **操作与反馈**：`Button`、`Badge`、`Kbd`、`Alert`、`Spinner` / `PixelLoader`、`Skeleton`、`Empty`
 - **窗口与数据展示**：`Card`（含 `CardTitleBar` 复古窗口标题栏）、`GameIcon`、`Avatar`、`Separator`、`Table`、`Timeline`、`Breadcrumb`、`Pagination`、`Progress`、`Meter`、`ScrollArea`
 - **表单与选择（Base UI）**：`Label`、`Field` / `Fieldset`、`Input` / `InputGroup`、`Textarea`、`NumberField`、`Checkbox` / `CheckboxGroup`、`RadioGroup`、`Switch`、`Slider`、`Select`、`Combobox`、`Toggle` / `ToggleGroup`

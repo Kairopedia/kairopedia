@@ -9,4 +9,9 @@ export default xat({
 	rules: {
 		'paths/import-alias': 'off',
 	},
+}, {
+	files: ['src/pages/DESIGN.md.ts'],
+	rules: {
+		'unicorn/filename-case': 'off',
+	},
 })

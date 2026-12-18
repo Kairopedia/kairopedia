@@ -17,6 +17,7 @@ const {
 
 const fullTitle = title ? `${title} - Kairo-UI` : 'Kairo-UI · 精致像素风 React 组件库与设计系统'
 const canonicalUrl = new URL(Astro.url.pathname, 'https://ui.kairopedia.com').toString()
+const isDesignPage = Astro.url.pathname === '/design'
 ---
 
 <!doctype html>
@@ -69,11 +70,14 @@ const canonicalUrl = new URL(Astro.url.pathname, 'https://ui.kairopedia.com').to
 						aria-label="主导航"
 					>
 						<a
-							class="
-								no-underline transition-colors
-								hover:text-kairo-amber-deep
-							"
-							href="/#design-system"
+							class={isDesignPage
+								? 'text-kairo-amber-deep no-underline transition-colors'
+								: `
+									no-underline transition-colors
+									hover:text-kairo-amber-deep
+								`}
+							aria-current={isDesignPage ? 'page' : undefined}
+							href="/design"
 						>
 							设计规范
 						</a>
@@ -141,17 +145,48 @@ const canonicalUrl = new URL(Astro.url.pathname, 'https://ui.kairopedia.com').to
 					<span>MIT License</span>
 				</div>
 
-				<div class="flex items-center gap-4">
+				<div class="flex flex-wrap items-center gap-4">
 					<a
 						class="
 							no-underline
+							hover:text-kairo-amber-deep hover:underline
+						"
+						href="/design"
+					>
+						DESIGN.md
+					</a>
+					<a
+						class="
+							no-underline
+							hover:text-kairo-amber-deep hover:underline
+						"
+						href="/DESIGN.md"
+					>
+						Raw
+					</a>
+					<a
+						class="
+							inline-flex items-center gap-1 no-underline
+							hover:text-kairo-amber-deep hover:underline
+						"
+						href="https://github.com/Kairopedia/kairopedia/tree/main/packages/ui"
+						rel="noreferrer"
+						target="_blank"
+					>
+						<span>GitHub</span>
+						<PixelArrowUpRightIcon className="size-3 shrink-0" />
+					</a>
+					<a
+						class="
+							inline-flex items-center gap-1 no-underline
 							hover:text-kairo-amber-deep hover:underline
 						"
 						href="https://kairopedia.com"
 						rel="noreferrer"
 						target="_blank"
 					>
-						Kairopedia
+						<span>Kairopedia</span>
+						<PixelArrowUpRightIcon className="size-3 shrink-0" />
 					</a>
 				</div>
 			</div>

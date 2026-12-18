@@ -29,6 +29,7 @@ import {
 	BreadcrumbPage,
 	BreadcrumbSeparator,
 	Button,
+	buttonVariants,
 	Card,
 	CardAction,
 	CardContent,
@@ -44,7 +45,10 @@ import {
 	CollapsibleTrigger,
 	Combobox,
 	ComboboxClear,
+	ComboboxCollection,
 	ComboboxEmpty,
+	ComboboxGroup,
+	ComboboxGroupLabel,
 	ComboboxInput,
 	ComboboxInputGroup,
 	ComboboxItem,
@@ -53,6 +57,7 @@ import {
 	ComboboxTrigger,
 	CommandDialog,
 	CommandEmpty,
+	CommandFooter,
 	CommandGroup,
 	CommandInput,
 	CommandItem,
@@ -78,6 +83,7 @@ import {
 	Field,
 	FieldControl,
 	FieldDescription,
+	FieldError,
 	FieldLabel,
 	Fieldset,
 	FieldsetLegend,
@@ -99,6 +105,8 @@ import {
 	MenuRadioItem,
 	MenuSeparator,
 	MenuShortcut,
+	MenuSub,
+	MenuSubTrigger,
 	MenuTrigger,
 	Meter,
 	MeterIndicator,
@@ -167,8 +175,11 @@ import {
 	RadioItem,
 	ScrollArea,
 	Select,
+	SelectGroup,
+	SelectGroupLabel,
 	SelectItem,
 	SelectPopup,
+	SelectSeparator,
 	SelectTrigger,
 	SelectValue,
 	Separator,
@@ -193,7 +204,9 @@ import {
 	Switch,
 	Table,
 	TableBody,
+	TableCaption,
 	TableCell,
+	TableFooter,
 	TableHead,
 	TableHeader,
 	TableRow,
@@ -223,8 +236,10 @@ const SIDEBAR_GROUPS = [
 	{
 		heading: 'DESIGN SYSTEM',
 		items: [
+			{ href: '/design', label: 'DESIGN.md 全文' },
+			{ href: '/DESIGN.md', label: 'Raw Markdown' },
 			{ href: '#colors', label: '色彩与语义 Token' },
-			{ href: '#geometry', label: '纸卡与像素窗层级' },
+			{ href: '#geometry', label: '表面与像素窗语法' },
 			{ href: '#typography', label: '字体与步进动效' },
 		],
 	},
@@ -235,7 +250,7 @@ const SIDEBAR_GROUPS = [
 			{ href: '#windows', label: '02 窗口与数据' },
 			{ href: '#forms', label: '03 Base UI 表单' },
 			{ href: '#overlays', label: '04 标签与浮窗' },
-			{ href: '#icons', label: '05 像素图标' },
+			{ href: '#icons', label: '05 像素图标与贴纸' },
 		],
 	},
 ] as const
@@ -244,18 +259,22 @@ const SURFACE_SWATCHES = [
 	{ className: 'bg-kairo-canvas', darkHex: '#1A1512', hex: '#FAF8F3', name: 'Canvas', token: '--kairo-canvas' },
 	{ className: 'bg-kairo-paper', darkHex: '#241E19', hex: '#FFFFFF', name: 'Paper', token: '--kairo-paper' },
 	{ className: 'bg-kairo-surface', darkHex: '#2E2620', hex: '#F4EFE4', name: 'Surface', token: '--kairo-surface' },
+	{ className: 'bg-kairo-surface-deep', darkHex: '#3A3028', hex: '#EAE1CF', name: 'Surface Deep', token: '--kairo-surface-deep' },
 	{ className: 'bg-kairo-border-hairline', darkHex: '#3D332A', hex: '#E4DAC7', name: 'Hairline', token: '--kairo-border-hairline' },
+	{ className: 'bg-kairo-border-soft', darkHex: '#57493C', hex: '#CBBCA3', name: 'Border Soft', token: '--kairo-border-soft' },
+	{ className: 'bg-kairo-border-accent', darkHex: '#C98A2E', hex: '#E5B769', name: 'Accent Line', token: '--kairo-border-accent' },
 	{ className: 'bg-kairo-ink', dark: true, darkHex: '#F3EADC', hex: '#2C2119', name: 'Ink', token: '--kairo-ink' },
 	{ className: 'bg-kairo-ink-muted', dark: true, darkHex: '#B1A18F', hex: '#766658', name: 'Muted', token: '--kairo-ink-muted' },
+	{ className: 'bg-kairo-on-accent', darkHex: '#2C2119', hex: '#2C2119', name: 'On Accent', token: '--kairo-on-accent' },
 ]
 
 const ACCENT_SWATCHES = [
-	{ className: 'bg-kairo-amber', hex: '#F59E0B', name: 'Amber', token: '--kairo-amber' },
-	{ className: 'bg-kairo-sky', hex: '#38BDF8', name: 'Sky', token: '--kairo-sky' },
-	{ className: 'bg-kairo-rose', dark: true, hex: '#FB7185', name: 'Rose', token: '--kairo-rose' },
-	{ className: 'bg-kairo-emerald', hex: '#34D399', name: 'Emerald', token: '--kairo-emerald' },
-	{ className: 'bg-kairo-violet', dark: true, hex: '#A78BFA', name: 'Violet', token: '--kairo-violet' },
-	{ className: 'bg-kairo-danger', dark: true, hex: '#EF4444', name: 'Danger', token: '--kairo-danger' },
+	{ className: 'bg-kairo-amber', deepClass: 'bg-kairo-amber-deep', hex: '#F59E0B', name: 'Amber', softClass: 'bg-kairo-amber-soft', token: '--kairo-amber' },
+	{ className: 'bg-kairo-sky', deepClass: 'bg-kairo-sky-deep', hex: '#38BDF8', name: 'Sky', softClass: 'bg-kairo-sky-soft', token: '--kairo-sky' },
+	{ className: 'bg-kairo-rose', deepClass: 'bg-kairo-rose-deep', hex: '#FB7185', name: 'Rose', softClass: 'bg-kairo-rose-soft', token: '--kairo-rose' },
+	{ className: 'bg-kairo-emerald', deepClass: 'bg-kairo-emerald-deep', hex: '#34D399', name: 'Emerald', softClass: 'bg-kairo-emerald-soft', token: '--kairo-emerald' },
+	{ className: 'bg-kairo-violet', deepClass: 'bg-kairo-violet-deep', hex: '#A78BFA', name: 'Violet', softClass: 'bg-kairo-violet-soft', token: '--kairo-violet' },
+	{ className: 'bg-kairo-danger', deepClass: 'bg-kairo-danger-deep', hex: '#EF4444', name: 'Danger', softClass: 'bg-kairo-danger-soft', token: '--kairo-danger' },
 ]
 
 const FACILITY_ITEMS = [
@@ -267,6 +286,12 @@ const FACILITY_ITEMS = [
 	'食堂',
 	'咖啡厅',
 	'卡拉OK房',
+]
+
+const FACILITY_GROUPS = [
+	{ items: ['自动贩卖机', '按摩椅', '漫画角'], value: '休闲设施' },
+	{ items: ['天然温泉', '日式庭院'], value: '景观温泉' },
+	{ items: ['食堂', '咖啡厅', '卡拉OK房'], value: '餐饮娱乐' },
 ]
 
 const ICON_GALLERY = [
@@ -360,7 +385,11 @@ function DocsInner() {
 
 	function jumpTo(href: string) {
 		setCommandOpen(false)
-		window.location.hash = href
+		if (href.startsWith('#')) {
+			window.location.hash = href
+			return
+		}
+		window.location.href = href
 	}
 
 	return (
@@ -427,7 +456,7 @@ function DocsInner() {
 								<Badge variant="amber">Base UI 1.9</Badge>
 								<Badge variant="sky">UI SDK data-slot</Badge>
 								<Badge variant="emerald">MIT</Badge>
-								<Badge variant="rose">40 组件</Badge>
+								<Badge variant="rose">43 组件</Badge>
 							</div>
 							<h1 className="font-pixel text-2xl/tight text-kairo-ink">
 								Kairo-UI 设计系统与像素组件库
@@ -455,6 +484,10 @@ function DocsInner() {
 									<span>快速定位</span>
 									<Kbd>⌘K</Kbd>
 								</Button>
+								<a className={buttonVariants({ className: 'no-underline', variant: 'secondary' })} href="/design">
+									<span>完整 DESIGN.md</span>
+									<PixelArrowRightIcon className="size-3.5" />
+								</a>
 							</div>
 						</div>
 					</CardContent>
@@ -474,11 +507,10 @@ function DocsInner() {
 						</div>
 
 						<div className="space-y-3">
-							<p className="font-pixel text-xs text-kairo-ink-muted">画布、窗口与可可墨色</p>
+							<p className="font-pixel text-xs text-kairo-ink-muted">画布、纸面、三级边框与可可墨色</p>
 							<div className="
 								grid grid-cols-2 gap-3
-								sm:grid-cols-3
-								md:grid-cols-6
+								sm:grid-cols-5
 							"
 							>
 								{SURFACE_SWATCHES.map(swatch => (
@@ -489,7 +521,7 @@ function DocsInner() {
 										type="button"
 									>
 										<div className={`
-											h-11 w-full pixel-box
+											h-10 w-full pixel-box
 											${swatch.className}
 										`}
 										/>
@@ -512,7 +544,7 @@ function DocsInner() {
 						</div>
 
 						<div className="space-y-3">
-							<p className="font-pixel text-xs text-kairo-ink-muted">开罗语义强调色</p>
+							<p className="font-pixel text-xs text-kairo-ink-muted">开罗语义强调色（柔底 / 主色 / 深字三阶）</p>
 							<div className="
 								grid grid-cols-2 gap-3
 								sm:grid-cols-3
@@ -526,11 +558,11 @@ function DocsInner() {
 										onClick={() => copyToken(swatch.token, swatch.hex)}
 										type="button"
 									>
-										<div className={`
-											h-11 w-full pixel-box
-											${swatch.className}
-										`}
-										/>
+										<div className="grid h-11 grid-cols-3 overflow-hidden pixel-box">
+											<div className={swatch.softClass} />
+											<div className={swatch.className} />
+											<div className={swatch.deepClass} />
+										</div>
 										<div className="mt-2 space-y-0.5">
 											<p className="font-pixel text-xs text-kairo-ink">{swatch.name}</p>
 											<p className="font-pixel-en text-[10px] text-kairo-ink-muted">{swatch.hex}</p>
@@ -546,7 +578,7 @@ function DocsInner() {
 						<SectionHeading
 							eyebrow="DESIGN SYSTEM · 02 SURFACE GRAMMAR"
 							id="geometry"
-							title="轻盈纸卡与可选复古像素窗语法"
+							title="轻盈纸卡、装饰纹理与可选复古像素窗语法"
 						/>
 
 						<div className="
@@ -575,9 +607,28 @@ function DocsInner() {
 								<p className="font-pixel-en text-xs">pixel-btn</p>
 								<p className="mt-1 text-xs opacity-85">主操作触感按钮，按下 60ms steps(2) 下沉 1px。</p>
 							</div>
+							<div className="pixel-btn-subtle bg-kairo-surface p-4">
+								<p className="font-pixel-en text-xs text-kairo-ink">pixel-btn-subtle</p>
+								<p className="mt-1 text-xs text-kairo-ink-muted">次级按钮与筛选芯片：1px 细边 + 1px 极轻底沿。</p>
+							</div>
 							<div className="pixel-well bg-kairo-surface p-4">
 								<p className="font-pixel-en text-xs text-kairo-ink">pixel-well</p>
 								<p className="mt-1 text-xs text-kairo-ink-muted">1px 轻盈内凹槽；用于输入框、进度轨与滑块轨道。</p>
+							</div>
+							<div className="pixel-box bg-kairo-paper p-4">
+								<div className="flex items-center justify-between gap-2">
+									<p className="font-pixel-en text-xs text-kairo-ink">pixel-box / pixel-chip-ink</p>
+									<span className="pixel-chip-ink bg-kairo-surface px-1.5 py-0.5 font-pixel-en text-[10px]">CHIP</span>
+								</div>
+								<p className="mt-1 text-xs text-kairo-ink-muted">5px 内嵌小框与 4px 徽章/按键小芯片。</p>
+							</div>
+							<div className="pixel-window bg-kairo-paper pixel-dot-grid p-4">
+								<div className="mb-2 grid grid-cols-2 gap-2">
+									<div className="h-3 rounded-xs bg-kairo-amber pixel-gauge-stripes" />
+									<div className="h-3 rounded-xs bg-kairo-surface-deep pixel-dither" />
+								</div>
+								<p className="font-pixel-en text-xs text-kairo-ink">stripes · dither · dot-grid</p>
+								<p className="mt-1 text-xs text-kairo-ink-muted">进度条纹、骨架屏抖动斜纹与轻点阵底纹。</p>
 							</div>
 						</div>
 					</div>
@@ -603,6 +654,10 @@ function DocsInner() {
 								<div className="flex flex-wrap items-baseline justify-between gap-3 border-b border-dashed border-kairo-border-hairline pb-3">
 									<span className="font-pixel-en text-base text-kairo-amber-deep">KAIRO-UI · 2010–2026 · ◎ 62</span>
 									<span className="font-mono text-xs text-kairo-ink-muted">font-pixel-en · 16px · Silkscreen 400</span>
+								</div>
+								<div className="flex flex-wrap items-baseline justify-between gap-3 border-b border-dashed border-kairo-border-hairline pb-3">
+									<span className="font-label text-[11px]/[14px] text-kairo-ink">简体中文 · 免费内购 · 12px 以下中文小标签（1× 屏用无衬线，2× 屏切像素字）</span>
+									<span className="font-mono text-xs text-kairo-ink-muted">font-label · 11px · 2dppx adaptive</span>
 								</div>
 								<div className="flex flex-wrap items-baseline justify-between gap-3">
 									<span className="text-sm text-kairo-ink-muted">长段攻略正文、词条描述与输入框内容坚持现代无衬线字体，保障高频阅读与查表舒适度。</span>
@@ -630,6 +685,7 @@ function DocsInner() {
 									<Button variant="sky">晴空蓝</Button>
 									<Button variant="rose">樱花粉</Button>
 									<Button variant="emerald">草地绿</Button>
+									<Button variant="violet">紫罗兰</Button>
 									<Button variant="secondary">奶油灰</Button>
 									<Button variant="outline">白底描边</Button>
 									<Button variant="destructive">危险删除</Button>
@@ -773,8 +829,8 @@ function DocsInner() {
 							</CardFooter>
 						</Card>
 
-						<Card>
-							<CardTitleBar tone="sky">AVATAR &amp; SCROLL AREA</CardTitleBar>
+						<Card variant="window">
+							<CardTitleBar tone="ink">RETRO WINDOW · Card variant=&quot;window&quot;</CardTitleBar>
 							<CardContent className="space-y-4">
 								<div className="flex items-center justify-between gap-3">
 									<AvatarGroup>
@@ -862,6 +918,13 @@ function DocsInner() {
 										<TableCell>旅馆放松休憩角契合辞典</TableCell>
 									</TableRow>
 								</TableBody>
+								<TableFooter>
+									<TableRow>
+										<TableCell colSpan={2}>示例组合合计</TableCell>
+										<TableCell className="text-right font-pixel-en">3 ITEMS</TableCell>
+									</TableRow>
+								</TableFooter>
+								<TableCaption>支持 TableHeader / TableBody / TableFooter / TableCaption 组合。</TableCaption>
 							</Table>
 
 							<div className="flex flex-wrap items-center justify-between gap-4 pt-1">
@@ -936,11 +999,22 @@ function DocsInner() {
 						<Fieldset>
 							<FieldsetLegend>词条筛选与表单控件</FieldsetLegend>
 
-							<Field>
-								<FieldLabel>作品名称</FieldLabel>
-								<FieldControl defaultValue="温泉物语2" placeholder="输入中 / 日 / 英名称..." />
-								<FieldDescription>支持多语种名称与拼音首字母检索。</FieldDescription>
-							</Field>
+							<div className="
+								grid gap-4
+								sm:grid-cols-2
+							"
+							>
+								<Field>
+									<FieldLabel>作品名称</FieldLabel>
+									<FieldControl defaultValue="温泉物语2" placeholder="输入中 / 日 / 英名称..." />
+									<FieldDescription>支持多语种名称与拼音首字母检索。</FieldDescription>
+								</Field>
+								<Field invalid>
+									<FieldLabel>校验错误示例（FieldError）</FieldLabel>
+									<FieldControl defaultValue="invalid_slug!" />
+									<FieldError match>仅允许小写字母、数字与连字符。</FieldError>
+								</Field>
+							</div>
 
 							<div className="
 								grid gap-4
@@ -987,9 +1061,16 @@ function DocsInner() {
 											<SelectValue placeholder="选择作品..." />
 										</SelectTrigger>
 										<SelectPopup>
-											<SelectItem value="game-dev-story">游戏开发物语</SelectItem>
-											<SelectItem value="hot-springs-story-2">温泉物语2</SelectItem>
-											<SelectItem value="one-piece-grand-gourmet">ONE PIECE 海洋盛宴</SelectItem>
+											<SelectGroup>
+												<SelectGroupLabel>经典作品</SelectGroupLabel>
+												<SelectItem value="game-dev-story">游戏开发物语</SelectItem>
+												<SelectItem value="hot-springs-story-2">温泉物语2</SelectItem>
+											</SelectGroup>
+											<SelectSeparator />
+											<SelectGroup>
+												<SelectGroupLabel>IP 联名</SelectGroupLabel>
+												<SelectItem value="one-piece-grand-gourmet">ONE PIECE 海洋盛宴</SelectItem>
+											</SelectGroup>
 										</SelectPopup>
 									</Select>
 								</div>
@@ -997,7 +1078,7 @@ function DocsInner() {
 								<div className="space-y-1.5">
 									<Label>Combobox 检索选择</Label>
 									<Combobox
-										items={FACILITY_ITEMS}
+										items={FACILITY_GROUPS}
 										onValueChange={val => setSelectedFacility(val)}
 										value={selectedFacility}
 									>
@@ -1009,10 +1090,17 @@ function DocsInner() {
 										<ComboboxPopup>
 											<ComboboxEmpty>未找到对应设施</ComboboxEmpty>
 											<ComboboxList>
-												{(item: string) => (
-													<ComboboxItem key={item} value={item}>
-														{item}
-													</ComboboxItem>
+												{(group: (typeof FACILITY_GROUPS)[number]) => (
+													<ComboboxGroup items={group.items} key={group.value}>
+														<ComboboxGroupLabel>{group.value}</ComboboxGroupLabel>
+														<ComboboxCollection>
+															{(item: string) => (
+																<ComboboxItem key={item} value={item}>
+																	{item}
+																</ComboboxItem>
+															)}
+														</ComboboxCollection>
+													</ComboboxGroup>
 												)}
 											</ComboboxList>
 										</ComboboxPopup>
@@ -1168,7 +1256,7 @@ function DocsInner() {
 								<AccordionItem value="q1">
 									<AccordionTrigger>Kairo-UI 与 Kairopedia 主站为何拆分为独立子域？</AccordionTrigger>
 									<AccordionPanel>
-										ui.kairopedia.com 独立托管 Kairo-UI 的设计规范、色板与 40 组组件交互文档，主站 kairopedia.com 则专注游戏图鉴内容，双方通过 @kairopedia/ui 包清晰解耦。
+										ui.kairopedia.com 独立托管 Kairo-UI 的设计规范、色板与 43 组组件交互文档，主站 kairopedia.com 则专注游戏图鉴内容，双方通过 @kairopedia/ui 包清晰解耦。
 									</AccordionPanel>
 								</AccordionItem>
 								<AccordionItem value="q2">
@@ -1291,15 +1379,15 @@ function DocsInner() {
 									</AlertDialogPopup>
 								</AlertDialog>
 
-								<Sheet>
-									<SheetTrigger render={<Button variant="sky" />}>Sheet 侧边抽屉</SheetTrigger>
+								<Sheet mobileDrawer>
+									<SheetTrigger render={<Button variant="sky" />}>Sheet 抽屉</SheetTrigger>
 									<SheetPopup side="right">
 										<SheetHeader>
 											<SheetTitle>作品快捷抽屉</SheetTitle>
 										</SheetHeader>
 										<SheetBody className="space-y-4">
 											<SheetDescription>
-												适合移动端导航、高密度筛选器或词条对比侧栏。
+												桌面端右侧滑出，开启 mobileDrawer 后在移动端自动切换为 rounded-drawer 底部手势抽屉。
 											</SheetDescription>
 											<div className="flex flex-wrap gap-2">
 												<Badge variant="amber">◎ 搭配相性</Badge>
@@ -1342,6 +1430,14 @@ function DocsInner() {
 										<MenuCheckboxItem checked={showMenuBadge} onCheckedChange={setShowMenuBadge}>
 											显示平台徽章
 										</MenuCheckboxItem>
+										<MenuSeparator />
+										<MenuSub>
+											<MenuSubTrigger>导出格式</MenuSubTrigger>
+											<MenuPopup side="right">
+												<MenuItem>导出 JSON</MenuItem>
+												<MenuItem>复制 Markdown</MenuItem>
+											</MenuPopup>
+										</MenuSub>
 										<MenuSeparator />
 										<MenuItem>
 											<span>复制条目链接</span>
@@ -1536,6 +1632,10 @@ function DocsInner() {
 						</div>
 					))}
 				</CommandList>
+				<CommandFooter>
+					<span className="font-pixel-en text-[10px] text-kairo-ink-muted">KAIRO-UI COMMAND</span>
+					<span className="text-[11px] text-kairo-ink-muted">↑↓ 选择 · ↵ 跳转 · 移动端自动切换 rounded-drawer</span>
+				</CommandFooter>
 			</CommandDialog>
 		</div>
 	)

@@ -1,0 +1,116 @@
+---
+import {
+	Badge,
+	buttonVariants,
+	Card,
+	CardContent,
+	CardTitleBar,
+	PixelArrowRightIcon,
+	PixelArrowUpRightIcon,
+} from '@kairopedia/ui'
+
+import { CopyMarkdownButton } from '@/components/copy-markdown-button'
+import UiLayout from '@/layouts/ui-layout.astro'
+import { DESIGN_DOC_SOURCE_URL, renderDesignDoc } from '@/lib/design-doc'
+
+const { headings, html, raw } = await renderDesignDoc()
+const toc = headings.filter(item => item.depth === 2 || item.depth === 3)
+---
+
+<UiLayout
+	description="Kairo-UI（@kairopedia/ui）设计系统唯一规范原文：视觉哲学、暖纸/可可棕色彩 Token、表面几何层级、单字重像素字体、步进动效与 SDK 隔离约束。"
+	title="设计系统规范（DESIGN.md）"
+>
+	<div class="
+		grid items-start gap-8
+		lg:grid-cols-[220px_minmax(0,1fr)]
+	"
+	>
+		<aside class="
+			hidden space-y-5
+			lg:sticky lg:top-20 lg:block
+		"
+		>
+			<a
+				class={buttonVariants({ className: 'w-full justify-between no-underline', size: 'sm', variant: 'outline' })}
+				href="/"
+			>
+				<span>返回组件交互演示</span>
+				<PixelArrowRightIcon className="size-3.5 rotate-180" />
+			</a>
+
+			<nav aria-label="规范目录" class="space-y-1.5">
+				<p class="px-2 font-pixel-en text-[10px] text-kairo-amber-deep">DESIGN.MD</p>
+				<ul class="space-y-0.5">
+					{toc.map(item => (
+						<li>
+							<a
+								class={item.depth === 3
+									? `
+										block py-1 pr-2 pl-4 text-xs text-kairo-ink-muted no-underline transition-colors
+										hover:bg-kairo-surface hover:text-kairo-ink
+									`
+									: `
+										block px-2 py-1.5 font-pixel text-xs text-kairo-ink no-underline transition-colors
+										hover:bg-kairo-surface
+									`}
+								href={`#${item.slug}`}
+							>
+								{item.text}
+							</a>
+						</li>
+					))}
+				</ul>
+			</nav>
+		</aside>
+
+		<div class="min-w-0 space-y-6 pb-8">
+			<Card>
+				<CardTitleBar tone="amber">DESIGN.MD · SINGLE SOURCE OF TRUTH</CardTitleBar>
+				<CardContent className="space-y-4 pixel-dot-grid p-6">
+					<div class="flex flex-wrap items-center gap-2">
+						<Badge variant="amber">packages/ui/DESIGN.md</Badge>
+						<Badge variant="sky">Raw Markdown</Badge>
+						<Badge variant="emerald">AI Agent Ready</Badge>
+					</div>
+					<p class="max-w-2xl text-sm/relaxed text-kairo-ink-muted">
+						本页直接从仓库根目录唯一的
+						{' '}
+						<code>packages/ui/DESIGN.md</code>
+						{' '}
+						实时渲染，无第二份副本。前端工程师与 AI Coding Agent 可直接复制或读取纯文本规范。
+					</p>
+					<div class="flex flex-wrap items-center gap-2.5">
+						<CopyMarkdownButton content={raw} client:load />
+						<a
+							class={buttonVariants({ className: 'no-underline', size: 'sm', variant: 'outline' })}
+							href="/DESIGN.md"
+						>
+							<span>查看 Raw Markdown</span>
+							<PixelArrowRightIcon className="size-3.5" />
+						</a>
+						<a
+							class={buttonVariants({ className: 'no-underline', size: 'sm', variant: 'ghost' })}
+							href={DESIGN_DOC_SOURCE_URL}
+							rel="noreferrer"
+							target="_blank"
+						>
+							<span>GitHub 源文件</span>
+							<PixelArrowUpRightIcon className="size-3" />
+						</a>
+					</div>
+				</CardContent>
+			</Card>
+
+			<Card>
+				<CardContent className="
+					p-5
+					sm:p-8
+				"
+				>
+					<article class="kairo-prose space-y-4 text-[15px]/7 text-kairo-ink/90" set:html={html} />
+				</CardContent>
+			</Card>
+		</div>
+	</div>
+</UiLayout>

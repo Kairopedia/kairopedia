@@ -60,14 +60,20 @@ Kairo-UI 通过声明式 `@utility` 类区隔「日常轻盈层」「交互触�
 
 | Utility Class | 几何与投影构造 | 适用组件 |
 |---|---|---|
+| `pixel-box` | `1px` `--kairo-border-hairline` + `5px` 利落小圆角 | `Avatar`、`EmptyIcon`、色卡块与内嵌小框 |
+| `pixel-chip-ink` | `1px` `--kairo-border-hairline` + `4px` 圆角 + `1px` 极轻底沿 | `Badge`、`Kbd`、键盘快捷键提示芯片 |
 | `pixel-window` | `1px` `--kairo-border-hairline` + `6px` 利落微圆角 + `2px` 平直暖底沿 | 默认 `Card`、`Table`、`Alert`、`AccordionItem`、`Empty`、`Fieldset` |
 | `pixel-window-hover` | 在 `pixel-window` 基础上，悬停 `steps(2)` 上浮 `1px` 并亮起暖琥珀细边与底沿 | 可点击卡片、`TimelineContent` |
 | `pixel-frame` | 经典真 `2px` `--kairo-ink` 阶梯切角描边 + 内斜角 + 硬投影（**按需显式开启**） | `<Card variant="window">` 特色游戏风装饰窗口 |
-| `pixel-popup` | `1px` `--kairo-border-soft` + `8px` 微圆角 + 平直底沿与克制浮层抬升 | `Dialog`、`AlertDialog`、`Sheet`、`CommandDialog`、`Popover`、`Menu`、`Select`、`Combobox`、`Toast` |
+| `pixel-popup` | `1px` `--kairo-border-soft` + `8px` 微圆角 + 平直底沿与克制浮层抬升 | `Dialog`、`AlertDialog`、`Sheet`、`CommandDialog`、`NavigationMenuPopup`、`Popover`、`Menu`、`Select`、`Combobox`、`Toast` |
 | `pixel-btn` | 立体微高光 + `2px` 底部按压沿，按下 `60ms steps(2)` 下沉 `1px` | 主操作按钮（`primary` / 语义彩色按钮） |
 | `pixel-btn-subtle` | `1px` `--kairo-border-hairline` + `1px` 极轻底沿，悬停点亮琥珀细边 | 次级按钮、筛选芯片、`outline` / `secondary`、`SelectTrigger` |
 | `pixel-well` | `1px` `--kairo-border-hairline` + `1px` 极轻内凹槽 | `Input`、`Textarea`、`NumberField`、`ProgressTrack`、`MeterTrack`、`SliderTrack`、`Switch`、`Checkbox`、`Radio` |
+| `pixel-gauge-stripes` | `6px / 2px` 像素条纹填充纹理 | `ProgressIndicator`、`MeterIndicator`、`SliderIndicator` |
+| `pixel-dither` | `4×4` 像素抖动斜纹底 | `Skeleton` 骨架屏占位纹理 |
 | `pixel-dot-grid` | `18px` 步距极淡暖棕点阵 | 文档站 Hero、生成器预览等轻量装饰底纹 |
+| `kairo-prose` | 基于 `--kairo-*` Token 的长文、表格、引用与代码块排版 | 攻略正文、开发日志、规范文档渲染 |
+| `no-scrollbar` | 隐藏横向/纵向滚动条但保留滚动交互 | 移动端横向滑轨（年鉴卡片条、实机截图条） |
 
 ### 3.1 Layering Stack（Z-Index 层级）
 - `z-10`：表格冻结的首列
@@ -82,6 +88,10 @@ Kairo-UI 通过声明式 `@utility` 类区隔「日常轻盈层」「交互触�
 - **作品主题色**：作品页按 `game.accent`（`amber` / `emerald` / `rose` / `sky` / `violet`）给页头底带、眉标、统计数字、Tab 下划线和反查器的选中态换色，映射集中在 `apps/web` 的 `ACCENT_STYLE`；首页作品卡上的「◎ 组合数」徽章也用这个颜色。其余界面一律用琥珀。
 - **游戏图标**：只用官方图标（App Store 应用图标，早期作品用官方精灵图），经 `GameIcon` 渲染，不拿自绘图标代替作品本身。
 - **像素插图与角色精灵**：只按整数倍缩放，加 `pixel-art`（最近邻插值）；需要随屏宽换倍数时，用 `--pixel-unit` 变量控制。
+
+### 3.3 Mobile Rounded Drawers（移动端底部抽屉）
+- `CommandDialog`（默认 `mobileDrawer = true`）与 `Sheet`（按需传 `mobileDrawer`）在小屏设备自动切换为基于 `rounded-drawer` 的原生手势底部抽屉，通过 `--rounded-drawer-*` Token 继承当前浅色/暗色暖纸语义。
+- 为兼容 Safari 底部工具栏与 iOS 状态栏染色：抽屉关闭时强制卸载（`keepMounted: false`），并在打开期间通过 [src/lib/drawer-scroll.ts](src/lib/drawer-scroll.ts)（`pinPageUnderDrawer`）锁定页面滚动位置并计算 `--kairo-drawer-toolbar-clearance`，避免输入或虚拟键盘弹出时页面抖动或内容被底部工具栏遮挡。
 
 ---
 
@@ -114,7 +124,7 @@ Kairo-UI 通过声明式 `@utility` 类区隔「日常轻盈层」「交互触�
 - **焦点框**：键盘焦点统一是 2px `--kairo-amber-deep` 实线。`theme.css` 的基础层给所有 `:focus-visible` 元素兜底，组件自己的 `focus-visible:outline-*` 只用来调整 offset；只有跳转目标这类非控件（如 `<main tabindex="-1">`）才去掉焦点框。
 - **链接箭头**：站内链接用 `PixelArrowRightIcon`（→）；`PixelArrowUpRightIcon`（↗）只用于在新标签页打开的站外链接，如商店页、官网和参考资料。
 - **数字格式**：计数、金额和数值显示时加千分位（`53,112`），编号、ID 和年份不加（`10000`、`2025`）。
-- **UI SDK 隔离**：业务应用（`apps/web`、`apps/ui`）只从 `@kairopedia/ui` 导入组件与样式，不直接引用 `@base-ui/react` 或 `cmdk`，不另行维护第二套平行 UI 样式。
+- **UI SDK 隔离**：`@kairopedia/ui`（`packages/ui/src/components`）共封装 43 组组件模块（含 `NavigationMenu`、`ThemeToggle` 等）。业务应用（`apps/web`、`apps/ui`）只从 `@kairopedia/ui` 导入组件、图标、贴纸与样式，不直接引用 `@base-ui/react` 或 `cmdk`，不另行维护第二套平行 UI 样式。
 
 ---
 
