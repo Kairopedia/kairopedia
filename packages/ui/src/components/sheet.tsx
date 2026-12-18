@@ -16,6 +16,7 @@ import {
 
 import { PixelCloseIcon } from '@/icons'
 import { cn } from '@/lib/cn'
+import { pinPageUnderDrawer } from '@/lib/drawer-scroll'
 import { useIsMobile } from '@/lib/use-is-mobile'
 
 const SheetSurfaceContext = createContext<'dialog' | 'drawer'>('dialog')
@@ -42,7 +43,7 @@ export function Sheet({
 	if (mobileDrawer && isMobile) {
 		return (
 			<SheetSurfaceContext value="drawer">
-				<RoundedDrawerProvider underToolbar={false}>
+				<RoundedDrawerProvider>
 					<RoundedDrawer
 						defaultOpen={defaultOpen}
 						modal={modal}
@@ -141,17 +142,18 @@ export function SheetPopup({
 		return (
 			<RoundedDrawerContent
 				className={cn(
-					'flex h-[min(84dvh,calc(100dvh-20px))] flex-col overflow-hidden rounded-[38px] p-0 text-left',
+					'flex h-[min(84dvh,calc(100dvh-20px))] flex-col overflow-hidden rounded-[38px] p-0 pb-(--kairo-drawer-toolbar-clearance,0px) text-left',
 					typeof className === 'string' ? className : undefined,
 				)}
 				overlayProps={{
 					className: 'backdrop-blur-[2px]',
 				}}
 				portalProps={{
-					statusBarTint: false,
+					keepMounted: false,
 				}}
 				data-side="bottom"
 				data-slot="sheet-drawer-popup"
+				ref={pinPageUnderDrawer}
 			>
 				<div
 					aria-hidden="true"

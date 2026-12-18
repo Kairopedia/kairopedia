@@ -180,6 +180,39 @@
 	.rd-drawer-surface {
 		filter: drop-shadow(0 10px 28px var(--kairo-popup-shadow));
 	}
+
+	/* Under Safari's toolbar, rounded-drawer lays drawers out from the top of the document. Offset them by the
+	   scroll position pinPageUnderDrawer (drawer-scroll.ts) holds while they are open, and keep their content clear
+	   of the toolbar. */
+	.rd-screen-aligned {
+		--kairo-drawer-toolbar-clearance: max(0px, var(--rd-screen-bottom) - var(--rd-inset) - var(--rd-visible-bottom));
+	}
+
+	.rd-screen-aligned :is(.rd-drawer-viewport, .rd-scrim) {
+		top: var(--kairo-drawer-scroll-top, 0px);
+	}
+
+	/* Scrolls inside an open drawer, such as cmdk scrolling its selected item into view, also move the page, and
+	   pinPageUnderDrawer moves it back before the next frame. A smooth scroll would keep animating against that and
+	   shake the page. */
+	:root:has(.rd-screen-aligned) {
+		scroll-behavior: auto;
+	}
+
+	/* The status bar strip dims by a fixed 32%; match the scrim instead. Safari 26 colors its bars from fixed
+	   strips at the screen edges and ignores the scrim, so a drawer above the toolbar also carries the color to
+	   the bottom edge with ::after. Drawers unmount when closed (keepMounted: false): a closed full-screen layer
+	   would make Safari keep the dimmed color. */
+	.rd-status-bar-tint[data-open] {
+		background-color: color-mix(in srgb, black calc(var(--rounded-drawer-scrim-opacity) * 100%), var(--rd-background));
+	}
+
+	.rd-drawer-layer:not(.rd-screen-aligned) .rd-status-bar-tint[data-open]::after {
+		content: '';
+		position: fixed;
+		inset: auto 0 0;
+		height: 12px;
+	}
 }
 
 @theme inline {

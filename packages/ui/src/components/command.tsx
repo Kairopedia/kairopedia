@@ -14,6 +14,7 @@ import {
 
 import { PixelSearchIcon } from '@/icons'
 import { cn } from '@/lib/cn'
+import { pinPageUnderDrawer } from '@/lib/drawer-scroll'
 import { useIsMobile } from '@/lib/use-is-mobile'
 
 const CommandSurfaceContext = createContext<'dialog' | 'drawer'>('dialog')
@@ -59,7 +60,7 @@ export function CommandDialog({
 	if (mobileDrawer && isMobile) {
 		return (
 			<CommandSurfaceContext value="drawer">
-				<RoundedDrawerProvider underToolbar={false}>
+				<RoundedDrawerProvider>
 					<RoundedDrawer
 						defaultOpen={defaultOpen}
 						modal={modal}
@@ -70,16 +71,17 @@ export function CommandDialog({
 						<RoundedDrawerVirtualKeyboardProvider>
 							<RoundedDrawerContent
 								className={cn(
-									'flex h-[min(85dvh,calc(100dvh-20px))] flex-col overflow-hidden rounded-[38px] p-0 text-left',
+									'flex h-[min(85dvh,calc(100dvh-20px))] flex-col overflow-hidden rounded-[38px] p-0 pb-(--kairo-drawer-toolbar-clearance,0px) text-left',
 									className,
 								)}
 								overlayProps={{
 									className: 'backdrop-blur-[2px]',
 								}}
 								portalProps={{
-									statusBarTint: false,
+									keepMounted: false,
 								}}
 								data-slot="command-drawer-popup"
+								ref={pinPageUnderDrawer}
 							>
 								<RoundedDrawerTitle className="sr-only">{title}</RoundedDrawerTitle>
 								<div

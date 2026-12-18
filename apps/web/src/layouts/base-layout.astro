@@ -140,7 +140,7 @@ const FOOTER_LINKS = [
 <html lang="zh-CN">
 	<head>
 		<meta charset="utf-8" />
-		<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport" />
+		<meta content="width=device-width, initial-scale=1" name="viewport" />
 		<title>{fullTitle}</title>
 		<meta content={description} name="description" />
 		{noindex && <meta content="noindex" name="robots" />}
@@ -156,7 +156,11 @@ const FOOTER_LINKS = [
 			<script set:html={JSON.stringify(jsonLd)} type="application/ld+json" is:inline />
 		)}
 	</head>
-	<body class="relative isolate flex min-h-screen flex-col">
+	<body class="relative isolate flex min-h-screen flex-col bg-kairo-surface bg-[linear-gradient(var(--kairo-canvas),var(--kairo-canvas))]">
+		{/* Past the end of the page, Safari 26 fills the strip under its toolbar with body's background-color, so that
+			color is the footer's and an image paints the page canvas. Safari also fills the status bar with it unless a
+			fixed element touches the top edge; this one paints nothing (bg-clip-text) and keeps the status bar canvas. */}
+		<div aria-hidden="true" class="pointer-events-none fixed inset-x-0 top-0 z-40 h-3 bg-kairo-canvas bg-clip-text"></div>
 		<a
 			class="
 				sr-only
