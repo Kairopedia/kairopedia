@@ -8,6 +8,7 @@ import {
 	badgeVariants,
 	Button,
 	buttonVariants,
+	cn,
 	Dialog,
 	DialogBody,
 	DialogFooter,
@@ -57,14 +58,22 @@ function attributes(group: CatalogGroupView, row: CatalogRowView) {
 	return { all, summary }
 }
 
+// Cards stretch to fill their row, and wide art widens its card.
+const cardWidth = `
+	grow basis-34
+	sm:max-w-60 sm:basis-37
+`
+
 export function CatalogGallery({ accent, group, onSelect, rows, showAltNames, showGround, sortKey }: CatalogProps & { sortKey?: string }) {
 	const style = ACCENT_STYLE[accent]
 	const numbers = new Map(group.rows.map((row, i) => [row.id, String(i + 1).padStart(3, '0')]))
+	// Invisible cards after the last one fill out the last row, so its cards stretch no more than a full row's.
+	// The fillers that do not fit wrap onto empty lines, so rows are spaced by each card's top margin instead of a row gap.
 	return (
 		<div className="
-			flex flex-wrap gap-2
+			-mt-2 flex flex-wrap gap-x-2
 			max-sm:-mx-1
-			sm:gap-3
+			sm:-mt-3 sm:gap-x-3
 		"
 		>
 			{rows.map((row) => {
@@ -74,11 +83,11 @@ export function CatalogGallery({ accent, group, onSelect, rows, showAltNames, sh
 				const secondary = summary.find(item => item !== primary)
 				return (
 					<button
-						className="
-							flex grow basis-34 pixel-window-hover cursor-pointer flex-col overflow-hidden bg-kairo-paper text-left text-kairo-ink
+						className={cn(cardWidth, `
+							mt-2 flex pixel-window-hover cursor-pointer flex-col overflow-hidden bg-kairo-paper text-left text-kairo-ink
 							focus-visible:outline-2 focus-visible:outline-offset-2
-							sm:max-w-60 sm:basis-37
-						"
+							sm:mt-3
+						`)}
 						aria-haspopup="dialog"
 						key={row.id}
 						onClick={() => onSelect(row)}
@@ -125,6 +134,8 @@ export function CatalogGallery({ accent, group, onSelect, rows, showAltNames, sh
 					</button>
 				)
 			})}
+			{/* More fillers than a row holds cards. */}
+			{Array.from({ length: 8 }, (_, i) => <span aria-hidden="true" className={cardWidth} key={i} />)}
 		</div>
 	)
 }
