@@ -19,6 +19,16 @@ const walkSprites = import.meta.glob<ImageMetadata>('../cast-walks/*/*/*.webp', 
 	import: 'default',
 })
 
+/**
+ * How each game plays a walker's standing loop: the strip's cell count, the cell and ticks of each
+ * run, and the ticks of a walk frame. A walker without one stands on its first cell.
+ */
+interface StandLoop { cells: number, stand: [cell: number, ticks: number][], walkTicks: number }
+const standLoops = Object.values(import.meta.glob<Record<string, StandLoop>>('../cast-walks/stand.json', {
+	eager: true,
+	import: 'default',
+}))[0] ?? {}
+
 /** A whole standing figure is at least this many times as tall as it is wide. */
 const FIGURE_RATIO = 1.6
 /** Games that draw their people squat, and the ratio their standing figures reach. */
@@ -45,7 +55,11 @@ export interface Character {
 	note?: string
 	sprite: { height: number, src: string, width: number }
 	typeLabel: string
-	walk?: { frames: number, height: number, src: string, width: number }
+	/**
+	 * The walk strip: `frames` walk cells, then the rest of the game's standing loop, which `stand`
+	 * plays as the cell of each run and how many walk frames it lasts.
+	 */
+	walk?: { cells: number, frames: number, height: number, src: string, stand?: [cell: number, walkFrames: number][], width: number }
 }
 
 let library: Promise<Character[]> | undefined
@@ -63,6 +77,8 @@ async function loadCharacters(): Promise<Character[]> {
 			for (const item of catalog?.items ?? []) {
 				const sprite = sprites[`../cast-sprites/${game.id}/${type}/${item.id}.webp`]
 				const walk = walkSprites[`../cast-walks/${game.id}/${type}/${item.id}.webp`]
+				const loop = standLoops[`${game.id}/${type}/${item.id}`]
+				const cells = loop?.cells ?? 4
 				const picture = catalogIcon(game.id, type, item.id)
 				if (!sprite || !picture) {
 					continue
@@ -90,7 +106,16 @@ async function loadCharacters(): Promise<Character[]> {
 					...(item.description && { note: pickText(item.description) }),
 					sprite: { height: sprite.height, src: sprite.src, width: sprite.width },
 					typeLabel: catalog?.label ?? CATALOG_TYPE_LABELS[type],
-					...(walk && { walk: { frames: 4, height: walk.height, src: walk.src, width: Math.round(walk.width / 4) } }),
+					...(walk && {
+						walk: {
+							cells,
+							frames: 4,
+							height: walk.height,
+							src: walk.src,
+							...(loop && { stand: loop.stand.map(([cell, ticks]): [number, number] => [cell, ticks / loop.walkTicks]) }),
+							width: Math.round(walk.width / cells),
+						},
+					}),
 				})
 			}
 		}
@@ -148,7 +173,7 @@ export const PICK_CHARACTERS_SCRIPT = `(() => {
 		spriteEl.style.width = frameSpec.width * unit + 'px'
 		spriteEl.style.height = frameSpec.height * unit + 'px'
 		spriteEl.style.backgroundImage = 'url(' + JSON.stringify(frameSpec.src) + ')'
-		spriteEl.style.backgroundSize = (frameSpec.frames * 100) + '% 100%'
+		spriteEl.style.backgroundSize = ((frameSpec.cells || frameSpec.frames) * 100) + '% 100%'
 		spriteEl.style.backgroundPosition = '0px 0px'
 		const dir = Math.random() < 0.5 ? -1 : 1
 		spriteEl.style.transform = dir === 1 ? 'scaleX(-1)' : 'scaleX(1)'
@@ -169,6 +194,7 @@ export const PICK_CHARACTERS_SCRIPT = `(() => {
 		button.dataset.dir = String(dir)
 		button.dataset.w = String(frameSpec.width)
 		button.dataset.frames = String(frameSpec.frames)
+		button.dataset.stand = JSON.stringify(frameSpec.stand || [])
 		button.setAttribute('aria-label', name + '（' + game + '）')
 		button.hidden = false
 	}

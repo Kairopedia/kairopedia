@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto'
-import { copyFileSync, existsSync, globSync, mkdirSync, readdirSync, readFileSync, rmSync } from 'node:fs'
+import { copyFileSync, existsSync, globSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import process from 'node:process'
 import { fileURLToPath } from 'node:url'
@@ -44,6 +44,11 @@ rmSync(outDir, { force: true, recursive: true })
 mkdirSync(outDir, { recursive: true })
 rmSync(mediaOutDir, { force: true, recursive: true })
 mkdirSync(mediaOutDir, { recursive: true })
+
+// How each game plays a walker's standing loop, such as its breathing, for the masthead cast.
+const standLoopsPath = path.join(publishedWalkDir, 'stand.json')
+const standLoops = existsSync(standLoopsPath) ? JSON.parse(readFileSync(standLoopsPath, 'utf8')) : {}
+const shownStandLoops = {}
 
 for (const entry of readdirSync(gamesDir, { withFileTypes: true })) {
 	if (!entry.isDirectory()) {
@@ -167,7 +172,13 @@ for (const entry of readdirSync(gamesDir, { withFileTypes: true })) {
 			await Promise.all(
 				readdirSync(walkPeople)
 					.filter(file => file.endsWith('.webp') && ids.has(path.basename(file, '.webp')))
-					.map(file => writeCastWalkStrip(entry.name, path.join(walkPeople, file), path.join(dest, file), 4)),
+					.map((file) => {
+						const key = `${entry.name}/${type}/${path.basename(file, '.webp')}`
+						if (standLoops[key]) {
+							shownStandLoops[key] = standLoops[key]
+						}
+						return writeCastWalkStrip(entry.name, path.join(walkPeople, file), path.join(dest, file), standLoops[key]?.cells ?? 4)
+					}),
 			)
 		}
 	}
@@ -209,6 +220,9 @@ for (const entry of readdirSync(gamesDir, { withFileTypes: true })) {
 		}
 	}
 }
+
+mkdirSync(walkDir, { recursive: true })
+writeFileSync(path.join(walkDir, 'stand.json'), `${JSON.stringify(shownStandLoops)}\n`)
 
 if (!globSync('*/*/*.webp', { cwd: catalogDir }).length) {
 	const message = 'No catalog images to publish. Check kairosoft-assets/catalog and local game imports.'

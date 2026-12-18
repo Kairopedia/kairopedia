@@ -58,6 +58,9 @@ const tallest = Math.max(...pool.map(({ sprite, walk }) => walk?.height ?? sprit
 				paused: boolean
 				resumeAt: number
 				spriteEl: HTMLElement
+				/** The game's standing loop: the cell of each run and how many walk frames it lasts. */
+				stand: [cell: number, walkFrames: number][]
+				standClock: number
 				state: 'idle' | 'walk'
 				stepAccum: number
 				stepMs: number
@@ -102,6 +105,8 @@ const tallest = Math.max(...pool.map(({ sprite, walk }) => walk?.height ?? sprit
 						paused: false,
 						resumeAt: 0,
 						spriteEl,
+						stand: JSON.parse(el.dataset.stand ?? '[]'),
+						standClock: 0,
 						state: 'idle',
 						stepAccum: 0,
 						stepMs: rand(74, 88),
@@ -133,9 +138,29 @@ const tallest = Math.max(...pool.map(({ sprite, walk }) => walk?.height ?? sprit
 				const stopActor = (actor: Actor, minWait = 1800, maxWait = 4800) => {
 					actor.state = 'idle'
 					actor.frame = 0
+					actor.standClock = 0
 					actor.stepAccum = 0
 					actor.stepsTaken = 0
 					actor.timer = rand(minWait, maxWait)
+				}
+
+				// A walker standing still plays its game's standing loop, such as its breathing, at the
+				// pace the game sets against its walk. A walk frame lasts two steps.
+				const standStill = (actor: Actor, dt: number) => {
+					const walkFrameMs = actor.stepMs * 2
+					const loopMs = actor.stand.reduce((sum, [, walkFrames]) => sum + walkFrames, 0) * walkFrameMs
+					if (loopMs === 0) {
+						return
+					}
+					actor.standClock = (actor.standClock + dt) % loopMs
+					let at = actor.standClock
+					for (const [cell, walkFrames] of actor.stand) {
+						at -= walkFrames * walkFrameMs
+						if (at < 0) {
+							actor.frame = cell
+							return
+						}
+					}
 				}
 
 				const spreadVisible = () => {
@@ -281,16 +306,19 @@ const tallest = Math.max(...pool.map(({ sprite, walk }) => walk?.height ?? sprit
 
 					for (const actor of visible) {
 						if (isHeld(actor, now)) {
-							if (actor.frame !== 0 || actor.state === 'walk') {
+							if (actor.state === 'walk') {
 								stopActor(actor, 1200, 2600)
-								syncDom(actor)
 							}
+							standStill(actor, dt)
+							syncDom(actor)
 							continue
 						}
 
 						if (actor.state === 'idle') {
+							standStill(actor, dt)
 							actor.timer -= dt
 							if (actor.timer > 0) {
+								syncDom(actor)
 								continue
 							}
 							if (actor.frames > 1 && walkingCount < maxWalkers && Math.random() < 0.72) {
