@@ -17,7 +17,7 @@
 | `packages/data` | `@kairopedia/data`：结构化游戏数据（JSON） | [CC BY-SA 4.0](packages/data/LICENSE)（本机的 `combo-icons/` 配图归 © Kairosoft，不适用） |
 | `packages/pixel` | `@kairopedia/pixel`：开罗风像素插画生成器（Python 包 `kairopixel`），含原作测绘与基准工具 | [AGPL-3.0](LICENSE) |
 | `content/guides` | 原创攻略、新手指南与版本资讯（MDX） | [CC BY-NC-SA 4.0](content/guides/LICENSE) |
-| `kairosoft-assets` | 私有子模块：作品图标、官方截图与简介，以及从游戏包提取、用于图鉴和角色识别的游戏内配图 | 无开放许可，© Kairosoft，不随本仓库公开 |
+| `kairosoft-assets` | 私有子模块：作品图标、官方截图与简介，以及从游戏包提取、用于图鉴和角色识别的游戏内配图；另有像素工具照原作逐格转写、只用于基准评分的零件和家具 | 无开放许可，© Kairosoft，不随本仓库公开 |
 | `docs` | 产品需求、路线图、数据架构与开罗像素插画研究文档 | — |
 
 ## 项目文档
