@@ -31,11 +31,8 @@ import {
 	TableHead,
 	TableHeader,
 	TableRow,
-	Tabs,
-	TabsList,
-	TabsTab,
 } from '@kairopedia/ui'
-import { useMemo, useState, useSyncExternalStore } from 'react'
+import { useEffect, useMemo, useState, useSyncExternalStore } from 'react'
 
 import { CatalogDetail, CatalogGallery, GroundSwitch } from '@/components/catalog-gallery'
 import { SourceList } from '@/components/source-list'
@@ -183,10 +180,35 @@ export function CatalogTable({ accent = 'amber', comboLabel, gameName, groups: p
 	}, [entry, exact, group, query, results])
 	const alternatives = !matches.length && results ? groups.filter(item => results.get(item.type)?.length) : []
 
-	function groupLabel(item: CatalogGroupView) {
-		const count = results?.get(item.type)?.length
-		return `${item.typeLabel} · ${count === undefined ? '' : `${count}/`}${item.rows.length}`
-	}
+	// The game header has one tab per catalog: mark the current one, show search matches on each, and switch catalogs in place.
+	useEffect(() => {
+		const tabs = [...document.querySelectorAll<HTMLAnchorElement>('a[data-catalog-tab]')]
+		function select(event: MouseEvent) {
+			const type = (event.currentTarget as HTMLAnchorElement).dataset.catalogTab
+			if (!type || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
+				return
+			event.preventDefault()
+			changeFilter(type, exact ? '' : query)
+		}
+		for (const tab of tabs) {
+			const count = results?.get(tab.dataset.catalogTab ?? '')?.length
+			tab.toggleAttribute('data-active', tab.dataset.catalogTab === group?.type)
+			if (count === undefined)
+				delete tab.dataset.count
+			else
+				tab.dataset.count = formatNumber(count)
+			tab.addEventListener('click', select)
+		}
+		return () => tabs.forEach(tab => tab.removeEventListener('click', select))
+	})
+
+	// The current tab can sit past the edge of the scrolling header, such as after a deep link.
+	useEffect(() => {
+		const tab = document.querySelector<HTMLElement>(`a[data-catalog-tab="${group?.type}"]`)
+		const nav = tab?.parentElement
+		if (tab && nav && (tab.offsetLeft < nav.scrollLeft || tab.offsetLeft + tab.offsetWidth > nav.scrollLeft + nav.clientWidth))
+			nav.scrollTo({ left: tab.offsetLeft - (nav.clientWidth - tab.offsetWidth) / 2 })
+	}, [group?.type])
 
 	const rows = useMemo(() => {
 		const matched = category ? matches.filter(row => row.category === category) : matches
@@ -224,7 +246,6 @@ export function CatalogTable({ accent = 'amber', comboLabel, gameName, groups: p
 	const hasCategory = rows.some(row => row.category)
 	const hasUnlock = rows.some(row => row.unlock)
 	const columns = rows.length === group.rows.length ? group.stats : group.stats.filter(stat => rows.some(row => row.stats[stat.key] !== undefined))
-	const groupItems = groups.map(item => ({ label: groupLabel(item), value: item.type }))
 	const categoryItems = [{ label: '全部类别', value: '' }, ...categories.map(name => ({ label: name, value: name }))]
 	const sortItems = [
 		{ label: '默认排序', value: '' },
@@ -312,47 +333,7 @@ export function CatalogTable({ accent = 'amber', comboLabel, gameName, groups: p
 							)}
 						</div>
 					)}
-
-					{groups.length > 1 && (
-						<Tabs
-							className="
-								col-span-full min-w-0 gap-0
-								max-sm:hidden
-							"
-							onValueChange={value => changeFilter(value as string, exact ? '' : query)}
-							value={group.type}
-						>
-							<TabsList className="flex-wrap" variant="segmented">
-								{groups.map(item => (
-									<TabsTab className="px-1.5 py-1" key={item.type} value={item.type} variant="segmented">
-										{groupLabel(item)}
-									</TabsTab>
-								))}
-							</TabsList>
-						</Tabs>
-					)}
 					<div className="col-span-full flex flex-wrap items-center justify-between gap-2 text-xs">
-						{groups.length > 1 && (
-							<Select
-								items={groupItems}
-								onValueChange={value => value && changeFilter(value, exact ? '' : query)}
-								value={group.type}
-							>
-								<SelectTrigger
-									className={`
-										h-8 basis-full bg-kairo-surface px-2.5
-										sm:hidden
-										${accentStyle.text}
-									`}
-									aria-label="图鉴分类"
-								>
-									<SelectValue />
-								</SelectTrigger>
-								<SelectPopup className="max-w-[calc(100vw-2rem)]">
-									{groupItems.map(item => <SelectItem key={item.value} value={item.value}>{item.label}</SelectItem>)}
-								</SelectPopup>
-							</Select>
-						)}
 						{exact && rows.length > 0 && (
 							<Button onClick={() => changeFilter(group.type, '', '')} size="sm" variant="outline">
 								查看全部

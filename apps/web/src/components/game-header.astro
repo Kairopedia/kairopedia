@@ -18,7 +18,7 @@ import {
 import { getCollection } from 'astro:content'
 
 import { getComboTabLabel, getGameIconUrl, getGameStats, getInitialRelease, isBasicInfoOnlyGame, isNonZhHansGame, isRetroGame } from '@/lib/data'
-import { ACCENT_STYLE, pickText, PLATFORM_LABELS } from '@/lib/i18n'
+import { ACCENT_STYLE, CATALOG_TYPE_LABELS, pickText, PLATFORM_LABELS } from '@/lib/i18n'
 import { formatNumber } from '@/lib/site'
 
 interface Props {
@@ -46,9 +46,16 @@ const showCombos = !basicOnly && game.hasCombos
 const showCatalog = !basicOnly && stats.catalogItemCount > 0
 const showFaq = !basicOnly && faqCount > 0
 const showGuides = !basicOnly && guideCount > 0
+// Each catalog gets its own tab, in the order the game declares them, like the catalog page.
+const catalogTabs = showCatalog
+	? game.catalogTypes.flatMap((type) => {
+			const catalog = bundle.catalogs[type]
+			return catalog ? [{ label: catalog.label ?? CATALOG_TYPE_LABELS[type], type }] : []
+		})
+	: []
 const tabCount = 1
 	+ (showCombos ? 1 : 0)
-	+ (showCatalog ? 1 : 0)
+	+ catalogTabs.length
 	+ (showFaq ? 1 : 0)
 	+ (showGuides ? 1 : 0)
 const toolTab = activeTab === 'catalog' || activeTab === 'combos' || activeTab === 'faq'
@@ -276,14 +283,15 @@ const toolTab = activeTab === 'catalog' || activeTab === 'combos' || activeTab =
 			</div>
 		</div>
 
-		<!-- Calm Kairo-UI Underline Navigation Tabs (hidden on single-tab overview pages) -->
+		<!-- Calm Kairo-UI Underline Navigation Tabs (hidden on single-tab overview pages). They scroll sideways once catalog tabs overflow: the edges fade over the side padding so a cut-off tab reads as more to come, desktop keeps a thin scrollbar for mouse users, and the bottom padding keeps the underline from being clipped. -->
 		{tabCount > 1 && (
 			<nav
 				class={cn(
 					tabsListVariants({ variant: 'underline' }),
 					`
-						w-full flex-wrap border-b-0
-						max-sm:gap-4
+						-mx-4 -mb-px flex overflow-x-auto border-b-0 mask-x-from-[calc(100%-1rem)] px-4 pb-px
+						max-sm:no-scrollbar max-sm:gap-4
+						sm:-mx-6 sm:scrollbar-thin sm:[scrollbar-color:var(--kairo-border-soft)_transparent] sm:mask-x-from-[calc(100%-1.5rem)] sm:px-6
 					`,
 				)}
 				aria-label="作品子导航"
@@ -307,16 +315,6 @@ const toolTab = activeTab === 'catalog' || activeTab === 'combos' || activeTab =
 					</a>
 				)}
 
-				{showCatalog && (
-					<a
-						class={cn(tabsTabVariants({ variant: 'underline' }), accentStyle.tabActive)}
-						data-active={activeTab === 'catalog' ? '' : undefined}
-						href={`/games/${game.id}/catalog`}
-					>
-						词条图鉴
-					</a>
-				)}
-
 				{showFaq && (
 					<a
 						class={cn(tabsTabVariants({ variant: 'underline' }), accentStyle.tabActive)}
@@ -336,6 +334,25 @@ const toolTab = activeTab === 'catalog' || activeTab === 'combos' || activeTab =
 						攻略
 					</a>
 				)}
+
+				<!-- The catalog table marks the current tab, shows search matches as data-count, and switches tabs in place. -->
+				{catalogTabs.map(({ label, type }, index) => (
+					<a
+						class={cn(
+							tabsTabVariants({ variant: 'underline' }),
+							accentStyle.tabActive,
+							`
+								after:font-pixel-en after:text-[10px] after:text-kairo-ink-muted
+								data-count:after:content-[attr(data-count)]
+							`,
+						)}
+						data-active={activeTab === 'catalog' && index === 0 ? '' : undefined}
+						data-catalog-tab={type}
+						href={`/games/${game.id}/catalog?type=${type}`}
+					>
+						{label}
+					</a>
+				))}
 			</nav>
 		)}
 	</div>
