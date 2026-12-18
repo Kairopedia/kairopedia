@@ -20,6 +20,8 @@
 | `kairosoft-assets` | 私有子模块：作品图标、官方截图与简介，以及从游戏包提取、用于图鉴和角色识别的游戏内配图；另有像素工具照原作逐格转写、只用于基准评分的零件和家具，以及导出图鉴配图的脚本 | 无开放许可，© Kairosoft，不随本仓库公开 |
 | `docs` | 产品需求、路线图、数据架构与开罗像素插画研究文档 | — |
 
+**开罗例外**：Kairopedia 出于对开罗游戏的热爱而生。除上表许可证外，株式会社カイロソフト（Kairosoft）还可以对本仓库全部内容想怎样就怎样，并可随时无偿取得本项目的所有权，见 [WTKPL](WTKPL.md)（DO WHAT THE KAIROSOFT WANTS TO PUBLIC LICENSE）。
+
 ## 项目文档
 
 - [Kairo-UI 设计系统规范（DESIGN.md）](packages/ui/DESIGN.md) — 全站唯一的视觉规范：像素几何、暖纸/可可棕色彩语义、字体、页面框架、`steps()` 动效与 Base UI SDK 规范
