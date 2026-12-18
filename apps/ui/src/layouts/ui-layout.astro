@@ -1,5 +1,5 @@
 ---
-import { KAIRO_THEME_INIT_SCRIPT, ThemeToggle } from '@kairopedia/ui'
+import { KAIRO_THEME_INIT_SCRIPT, PixelArrowUpRightIcon, PixelBookLogoIcon, ThemeToggle } from '@kairopedia/ui'
 
 import '@/styles/global.css'
 
@@ -52,13 +52,7 @@ const canonicalUrl = new URL(Astro.url.pathname, 'https://ui.kairopedia.com').to
 						"
 						href="/"
 					>
-						<img
-							alt=""
-							class="size-6 shrink-0 pixel-art"
-							height={24}
-							src="/logo.svg"
-							width={24}
-						/>
+						<PixelBookLogoIcon className="size-6 shrink-0" />
 						<span class="font-pixel-en text-sm tracking-tight text-kairo-ink">
 							KAIRO-UI
 						</span>
@@ -107,15 +101,16 @@ const canonicalUrl = new URL(Astro.url.pathname, 'https://ui.kairopedia.com').to
 				<div class="flex items-center gap-3 font-pixel text-xs text-kairo-ink-muted">
 					<a
 						class="
-							hidden no-underline transition-colors
+							hidden items-center gap-1 no-underline transition-colors
 							hover:text-kairo-amber-deep
-							sm:inline
+							sm:inline-flex
 						"
 						href="https://kairopedia.com"
 						rel="noreferrer"
 						target="_blank"
 					>
-						kairopedia.com ↗
+						<span>kairopedia.com</span>
+						<PixelArrowUpRightIcon className="size-3 shrink-0" />
 					</a>
 					<ThemeToggle client:load />
 				</div>

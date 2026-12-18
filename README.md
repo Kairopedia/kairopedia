@@ -2,7 +2,7 @@
 
 一个持续更新、数据结构化、查询友好的中文开罗游戏（Kairosoft）百科。
 
-🌐 百科主站：https://kairopedia.com ｜ Kairo-UI 设计系统与文档站：https://ui.kairopedia.com （建设中）
+🌐 百科主站：https://kairopedia.com ｜ Kairo-UI 设计系统与文档站：https://ui.kairopedia.com
 
 ## 仓库结构与分目录许可证
 

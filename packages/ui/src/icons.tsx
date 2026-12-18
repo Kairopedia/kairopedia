@@ -641,3 +641,32 @@ export function footerPatternSvg() {
 		'',
 	].join('\n')
 }
+
+/* -------------------------------------------------------------------------- */
+/* Brand Logo (16x16 pink open book, crispEdges)                              */
+/* -------------------------------------------------------------------------- */
+
+const KAIRO_BOOK_LOGO_PATHS = [
+	{ d: 'M0 4h2V2h1V1h3v1h1v1h2V2h1V1h3v1h1v2h2v10h-6v1H6v-1H0z', fill: '#652943' },
+	{ d: 'M1 5h14v8h-5v1H6v-1H1z', fill: '#FF83AD' },
+	{ d: 'M2 5h12v7h-4v1H6v-1H2z', fill: '#C93E76' },
+	{ d: 'M3 2h3v1h1v1h2V3h1V2h3v8h-3v1H9v1H7v-1H6v-1H3z', fill: '#FFF3DF' },
+	{ d: 'M3 9h3v1H3zm7 0h3v1h-3zM6 3h1v8H6zm3 0h1v8H9z', fill: '#FFB9CB' },
+	{ d: 'M7 4h1v8H7zM4 5h2v1H4zm0 2h2v1H4zm6 0h2v1h-2z', fill: '#E77D9D' },
+	{ d: 'M10 2h2v4h-1V5h-1z', fill: '#F43F7F' },
+] as const
+
+export function PixelBookLogoIcon(props: PixelIconProps) {
+	return (
+		<svg
+			aria-hidden="true"
+			shapeRendering="crispEdges"
+			viewBox="0 0 16 16"
+			{...props}
+		>
+			{KAIRO_BOOK_LOGO_PATHS.map(layer => (
+				<path d={layer.d} fill={layer.fill} key={layer.fill} />
+			))}
+		</svg>
+	)
+}

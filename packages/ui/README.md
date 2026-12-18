@@ -10,9 +10,9 @@
 - **像素交互触感**：主操作按钮采用 `steps(2)` 干脆按压反馈，配合 16×16 整数栅格像素图标（`shapeRendering="crispEdges"`）与游戏平台像素图标集（`PlatformIcon`）。
 - **像素字体单字重锐利**：`Fusion Pixel 12px SC` + `Silkscreen` 统一锁定 `400` 字重、关闭假粗体，正文与表单值保持无衬线高可读性。
 
-## 已实现组件清单（39 组核心组件 + 21 枚 UI 图标 + 10 枚平台图标）
+## 已实现组件清单（40 组核心组件 + 24 枚 UI 图标 + 10 枚平台图标 + 25 枚编者贴纸）
 - **操作与反馈**：`Button`、`Badge`、`Kbd`、`Alert`、`Spinner` / `PixelLoader`、`Skeleton`、`Empty`
 - **窗口与数据展示**：`Card`（含 `CardTitleBar` 复古窗口标题栏）、`GameIcon`、`Avatar`、`Separator`、`Table`、`Timeline`、`Breadcrumb`、`Pagination`、`Progress`、`Meter`、`ScrollArea`
 - **表单与选择（Base UI）**：`Label`、`Field` / `Fieldset`、`Input` / `InputGroup`、`Textarea`、`NumberField`、`Checkbox` / `CheckboxGroup`、`RadioGroup`、`Switch`、`Slider`、`Select`、`Combobox`、`Toggle` / `ToggleGroup`
-- **导航、折叠与浮窗（Base UI）**：`Tabs`（`segmented` / `folder` / `underline`）、`Accordion`、`Collapsible`、`Dialog`、`AlertDialog`、`Sheet`、`Popover`、`Tooltip`、`Menu`、`Toast`、`Command` / `CommandDialog`
-- **像素图标集**：21 枚基础 UI 图标 + 10 枚游戏平台像素图标（`iOS` / `Android` / `Switch` / `Switch 2` / `Steam` / `PS4` / `Xbox` / `PC` / `功能机` / `Web`）与统一 `<PlatformIcon platform="..." />` 映射组件
+- **导航、折叠与浮窗（Base UI）**：`NavigationMenu`、`Tabs`（`segmented` / `folder` / `underline`）、`Accordion`、`Collapsible`、`Dialog`、`AlertDialog`、`Sheet`、`Popover`、`Tooltip`、`Menu`、`Toast`、`Command` / `CommandDialog`、`ThemeToggle`
+- **像素图标与贴纸**：`PixelBookLogoIcon` 粉色书本品牌标志、24 枚基础 UI 图标（含主题切换图标）、10 枚游戏平台像素图标（`iOS` / `Android` / `Switch` / `Switch 2` / `Steam` / `PS4` / `Xbox` / `PC` / `功能机` / `Web` 与 `<PlatformIcon platform="..." />`）、12 枚 `9×9` 页脚装饰剪影，以及 25 枚 `EditorSticker` 原创像素贴纸（支持 `@kairopedia/ui/stickers` 单独导入）

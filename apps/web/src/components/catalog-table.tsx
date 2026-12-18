@@ -1,4 +1,5 @@
 import type { AccentColor, OtherName } from '@kairopedia/schema'
+import type { EditorStickerName } from '@kairopedia/ui'
 
 import type { CatalogIcon } from '@/lib/catalog-icon'
 import type { PageRows } from '@/lib/page-rows'
@@ -52,7 +53,7 @@ export interface CatalogRowView {
 	altNames?: string
 	category?: string
 	description?: string
-	editorComment?: { sticker?: CatalogIcon, text: string }
+	editorComment?: { sticker: EditorStickerName, text: string }
 	great?: string
 	id: string
 	image?: CatalogIcon

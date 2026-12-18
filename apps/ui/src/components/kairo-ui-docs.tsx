@@ -68,6 +68,8 @@ import {
 	DialogPopup,
 	DialogTitle,
 	DialogTrigger,
+	EDITOR_STICKERS,
+	EditorSticker,
 	Empty,
 	EmptyAction,
 	EmptyDescription,
@@ -103,6 +105,14 @@ import {
 	MeterLabel,
 	MeterTrack,
 	MeterValue,
+	NavigationMenu,
+	NavigationMenuContent,
+	NavigationMenuIcon,
+	NavigationMenuItem,
+	NavigationMenuLink,
+	NavigationMenuList,
+	NavigationMenuPopup,
+	NavigationMenuTrigger,
 	NumberField,
 	NumberFieldDecrement,
 	NumberFieldGroup,
@@ -118,6 +128,7 @@ import {
 	PixelAlertIcon,
 	PixelArrowRightIcon,
 	PixelArrowUpRightIcon,
+	PixelBookLogoIcon,
 	PixelCheckIcon,
 	PixelChevronDownIcon,
 	PixelChevronLeftIcon,
@@ -416,7 +427,7 @@ function DocsInner() {
 								<Badge variant="amber">Base UI 1.9</Badge>
 								<Badge variant="sky">UI SDK data-slot</Badge>
 								<Badge variant="emerald">MIT</Badge>
-								<Badge variant="rose">39 组件</Badge>
+								<Badge variant="rose">40 组件</Badge>
 							</div>
 							<h1 className="font-pixel text-2xl/tight text-kairo-ink">
 								Kairo-UI 设计系统与像素组件库
@@ -1157,7 +1168,7 @@ function DocsInner() {
 								<AccordionItem value="q1">
 									<AccordionTrigger>Kairo-UI 与 Kairopedia 主站为何拆分为独立子域？</AccordionTrigger>
 									<AccordionPanel>
-										ui.kairopedia.com 独立托管 Kairo-UI 的设计规范、色板与 39 组组件交互文档，主站 kairopedia.com 则专注游戏图鉴内容，双方通过 @kairopedia/ui 包清晰解耦。
+										ui.kairopedia.com 独立托管 Kairo-UI 的设计规范、色板与 40 组组件交互文档，主站 kairopedia.com 则专注游戏图鉴内容，双方通过 @kairopedia/ui 包清晰解耦。
 									</AccordionPanel>
 								</AccordionItem>
 								<AccordionItem value="q2">
@@ -1186,134 +1197,211 @@ function DocsInner() {
 
 					{/* Interactive Overlays Strip */}
 					<Card>
-						<CardTitleBar tone="ink">OVERLAYS · 弹框、抽屉、菜单、气泡、提示与通知</CardTitleBar>
-						<CardContent className="flex flex-wrap items-center gap-3">
-							<Dialog>
-								<DialogTrigger render={<Button variant="primary" />}>Dialog 窗口</DialogTrigger>
-								<DialogPopup>
-									<DialogHeader>
-										<DialogTitle>新建开罗词条档案</DialogTitle>
-									</DialogHeader>
-									<DialogBody>
-										<DialogDescription>
-											填写入库基础信息，提交后将自动执行 Zod Schema 与跨文件引用校验。
-										</DialogDescription>
-										<Field>
-											<FieldLabel>词条名称</FieldLabel>
-											<FieldControl defaultValue="樱花温泉" />
-										</Field>
-									</DialogBody>
-									<DialogFooter>
-										<DialogClose render={<Button size="sm" variant="outline" />}>取消</DialogClose>
-										<DialogClose render={<Button size="sm" variant="primary" />}>确认入库</DialogClose>
-									</DialogFooter>
-								</DialogPopup>
-							</Dialog>
+						<CardTitleBar tone="ink">OVERLAYS · 导航菜单、弹框、抽屉、菜单、气泡、提示与通知</CardTitleBar>
+						<CardContent className="space-y-4">
+							<div className="flex flex-wrap items-center justify-between gap-3 pixel-box bg-kairo-canvas/60 px-3 py-2">
+								<span className="font-pixel text-xs text-kairo-ink-muted">NavigationMenu 悬停/点击分组导航</span>
+								<NavigationMenu aria-label="示例导航">
+									<NavigationMenuList>
+										<NavigationMenuItem>
+											<NavigationMenuTrigger data-active="">
+												作品
+												<NavigationMenuIcon>
+													<PixelChevronDownIcon className="size-3" />
+												</NavigationMenuIcon>
+											</NavigationMenuTrigger>
+											<NavigationMenuContent className="w-72 p-2">
+												<ul className="grid gap-0.5">
+													<li>
+														<NavigationMenuLink href="#actions" active>
+															<span className="block font-pixel text-xs text-kairo-ink">作品图鉴</span>
+															<span className="mt-1 block text-xs text-kairo-ink-muted">现代作品的图鉴、相性与玩法问答</span>
+														</NavigationMenuLink>
+													</li>
+													<li>
+														<NavigationMenuLink href="#windows">
+															<span className="block font-pixel text-xs text-kairo-ink">早期作品</span>
+															<span className="mt-1 block text-xs text-kairo-ink-muted">PC 与功能机时代的早期档案</span>
+														</NavigationMenuLink>
+													</li>
+												</ul>
+											</NavigationMenuContent>
+										</NavigationMenuItem>
+										<NavigationMenuItem>
+											<NavigationMenuTrigger>
+												图标
+												<NavigationMenuIcon>
+													<PixelChevronDownIcon className="size-3" />
+												</NavigationMenuIcon>
+											</NavigationMenuTrigger>
+											<NavigationMenuContent className="w-64 p-2">
+												<ul className="grid gap-0.5">
+													<li>
+														<NavigationMenuLink href="#icons">
+															<span className="block font-pixel text-xs text-kairo-ink">像素图标与贴纸</span>
+															<span className="mt-1 block text-xs text-kairo-ink-muted">控件图标、平台标志与 25 枚编者表情</span>
+														</NavigationMenuLink>
+													</li>
+												</ul>
+											</NavigationMenuContent>
+										</NavigationMenuItem>
+									</NavigationMenuList>
+									<NavigationMenuPopup aria-label="示例导航面板" />
+								</NavigationMenu>
+							</div>
 
-							<AlertDialog>
-								<AlertDialogTrigger render={<Button variant="destructive" />}>
-									AlertDialog 确认
-								</AlertDialogTrigger>
-								<AlertDialogPopup>
-									<AlertDialogHeader>
-										<AlertDialogTitle>确定移除该示例组合？</AlertDialogTitle>
-									</AlertDialogHeader>
-									<AlertDialogDescription>
-										删除后该条目将从当前作品的相性辞典中移除，此操作无法撤销。
-									</AlertDialogDescription>
-									<AlertDialogFooter>
-										<AlertDialogClose render={<Button size="sm" variant="outline" />}>返回</AlertDialogClose>
-										<AlertDialogClose render={<Button size="sm" variant="destructive" />}>确认删除</AlertDialogClose>
-									</AlertDialogFooter>
-								</AlertDialogPopup>
-							</AlertDialog>
+							<div className="flex flex-wrap items-center gap-3">
+								<Dialog>
+									<DialogTrigger render={<Button variant="primary" />}>Dialog 窗口</DialogTrigger>
+									<DialogPopup>
+										<DialogHeader>
+											<DialogTitle>新建开罗词条档案</DialogTitle>
+										</DialogHeader>
+										<DialogBody>
+											<DialogDescription>
+												填写入库基础信息，提交后将自动执行 Zod Schema 与跨文件引用校验。
+											</DialogDescription>
+											<Field>
+												<FieldLabel>词条名称</FieldLabel>
+												<FieldControl defaultValue="樱花温泉" />
+											</Field>
+										</DialogBody>
+										<DialogFooter>
+											<DialogClose render={<Button size="sm" variant="outline" />}>取消</DialogClose>
+											<DialogClose render={<Button size="sm" variant="primary" />}>确认入库</DialogClose>
+										</DialogFooter>
+									</DialogPopup>
+								</Dialog>
 
-							<Sheet>
-								<SheetTrigger render={<Button variant="sky" />}>Sheet 侧边抽屉</SheetTrigger>
-								<SheetPopup side="right">
-									<SheetHeader>
-										<SheetTitle>作品快捷抽屉</SheetTitle>
-									</SheetHeader>
-									<SheetBody className="space-y-4">
-										<SheetDescription>
-											适合移动端导航、高密度筛选器或词条对比侧栏。
-										</SheetDescription>
-										<div className="flex flex-wrap gap-2">
-											<Badge variant="amber">◎ 搭配相性</Badge>
-											<Badge variant="rose">◎ 设施相性</Badge>
+								<AlertDialog>
+									<AlertDialogTrigger render={<Button variant="destructive" />}>
+										AlertDialog 确认
+									</AlertDialogTrigger>
+									<AlertDialogPopup>
+										<AlertDialogHeader>
+											<AlertDialogTitle>确定移除该示例组合？</AlertDialogTitle>
+										</AlertDialogHeader>
+										<AlertDialogDescription>
+											删除后该条目将从当前作品的相性辞典中移除，此操作无法撤销。
+										</AlertDialogDescription>
+										<AlertDialogFooter>
+											<AlertDialogClose render={<Button size="sm" variant="outline" />}>返回</AlertDialogClose>
+											<AlertDialogClose render={<Button size="sm" variant="destructive" />}>确认删除</AlertDialogClose>
+										</AlertDialogFooter>
+									</AlertDialogPopup>
+								</AlertDialog>
+
+								<Sheet>
+									<SheetTrigger render={<Button variant="sky" />}>Sheet 侧边抽屉</SheetTrigger>
+									<SheetPopup side="right">
+										<SheetHeader>
+											<SheetTitle>作品快捷抽屉</SheetTitle>
+										</SheetHeader>
+										<SheetBody className="space-y-4">
+											<SheetDescription>
+												适合移动端导航、高密度筛选器或词条对比侧栏。
+											</SheetDescription>
+											<div className="flex flex-wrap gap-2">
+												<Badge variant="amber">◎ 搭配相性</Badge>
+												<Badge variant="rose">◎ 设施相性</Badge>
+											</div>
+										</SheetBody>
+										<SheetFooter>
+											<SheetClose render={<Button size="sm" variant="primary" />}>完成</SheetClose>
+										</SheetFooter>
+									</SheetPopup>
+								</Sheet>
+
+								<Popover>
+									<PopoverTrigger render={<Button variant="outline" />}>Popover 气泡</PopoverTrigger>
+									<PopoverPopup>
+										<PopoverTitle>◎ 美肌之汤触发条件</PopoverTitle>
+										<PopoverDescription>
+											在温泉周围 3 格内配置花道教室、鲜花店或樱花树即可激活女性客层加成。
+										</PopoverDescription>
+										<div className="mt-3 flex justify-end">
+											<PopoverClose render={<Button size="xs" variant="secondary" />}>知道了</PopoverClose>
 										</div>
-									</SheetBody>
-									<SheetFooter>
-										<SheetClose render={<Button size="sm" variant="primary" />}>完成</SheetClose>
-									</SheetFooter>
-								</SheetPopup>
-							</Sheet>
+									</PopoverPopup>
+								</Popover>
 
-							<Popover>
-								<PopoverTrigger render={<Button variant="outline" />}>Popover 气泡</PopoverTrigger>
-								<PopoverPopup>
-									<PopoverTitle>◎ 美肌之汤触发条件</PopoverTitle>
-									<PopoverDescription>
-										在温泉周围 3 格内配置花道教室、鲜花店或樱花树即可激活女性客层加成。
-									</PopoverDescription>
-									<div className="mt-3 flex justify-end">
-										<PopoverClose render={<Button size="xs" variant="secondary" />}>知道了</PopoverClose>
-									</div>
-								</PopoverPopup>
-							</Popover>
+								<Menu>
+									<MenuTrigger render={<Button variant="secondary" />}>
+										<PixelMenuIcon className="size-3.5" />
+										<span>Menu 菜单</span>
+									</MenuTrigger>
+									<MenuPopup>
+										<MenuGroup>
+											<MenuGroupLabel>排序方式</MenuGroupLabel>
+											<MenuRadioGroup onValueChange={setMenuSort} value={menuSort}>
+												<MenuRadioItem value="desc">最新发售 ↓</MenuRadioItem>
+												<MenuRadioItem value="asc">历史编年 ↑</MenuRadioItem>
+											</MenuRadioGroup>
+										</MenuGroup>
+										<MenuSeparator />
+										<MenuCheckboxItem checked={showMenuBadge} onCheckedChange={setShowMenuBadge}>
+											显示平台徽章
+										</MenuCheckboxItem>
+										<MenuSeparator />
+										<MenuItem>
+											<span>复制条目链接</span>
+											<MenuShortcut>⌘C</MenuShortcut>
+										</MenuItem>
+										<MenuItem variant="destructive">
+											<span>重置缓存</span>
+										</MenuItem>
+									</MenuPopup>
+								</Menu>
 
-							<Menu>
-								<MenuTrigger render={<Button variant="secondary" />}>
-									<PixelMenuIcon className="size-3.5" />
-									<span>Menu 菜单</span>
-								</MenuTrigger>
-								<MenuPopup>
-									<MenuGroup>
-										<MenuGroupLabel>排序方式</MenuGroupLabel>
-										<MenuRadioGroup onValueChange={setMenuSort} value={menuSort}>
-											<MenuRadioItem value="desc">最新发售 ↓</MenuRadioItem>
-											<MenuRadioItem value="asc">历史编年 ↑</MenuRadioItem>
-										</MenuRadioGroup>
-									</MenuGroup>
-									<MenuSeparator />
-									<MenuCheckboxItem checked={showMenuBadge} onCheckedChange={setShowMenuBadge}>
-										显示平台徽章
-									</MenuCheckboxItem>
-									<MenuSeparator />
-									<MenuItem>
-										<span>复制条目链接</span>
-										<MenuShortcut>⌘C</MenuShortcut>
-									</MenuItem>
-									<MenuItem variant="destructive">
-										<span>重置缓存</span>
-									</MenuItem>
-								</MenuPopup>
-							</Menu>
+								<TooltipProvider delay={120}>
+									<Tooltip>
+										<TooltipTrigger render={<Button variant="outline" />}>Tooltip 提示</TooltipTrigger>
+										<TooltipPopup>深咖像素气泡提示 · 悬停即现</TooltipPopup>
+									</Tooltip>
+								</TooltipProvider>
 
-							<TooltipProvider delay={120}>
-								<Tooltip>
-									<TooltipTrigger render={<Button variant="outline" />}>Tooltip 提示</TooltipTrigger>
-									<TooltipPopup>深咖像素气泡提示 · 悬停即现</TooltipPopup>
-								</Tooltip>
-							</TooltipProvider>
-
-							<Button
-								onClick={() => toastManager.add({
-									description: '支持 default / info / success / warning / error 五种像素风状态通知。',
-									title: '像素通知已送达',
-									type: 'info',
-								})}
-								variant="emerald"
-							>
-								Toast 通知
-							</Button>
+								<Button
+									onClick={() => toastManager.add({
+										description: '支持 default / info / success / warning / error 五种像素风状态通知。',
+										title: '像素通知已送达',
+										type: 'info',
+									})}
+									variant="emerald"
+								>
+									Toast 通知
+								</Button>
+							</div>
 						</CardContent>
 					</Card>
 				</section>
 
 				{/* 05. Crisp 16x16 Pixel SVG Icons */}
 				<section className="space-y-6">
-					<SectionHeading eyebrow="COMPONENTS · 05 PIXEL ICONS" id="icons" title="像素图标：16×16 控件与 9×9 页脚纹样" />
+					<SectionHeading eyebrow="COMPONENTS · 05 PIXEL ICONS" id="icons" title="像素图标：品牌标志、16×16 控件与编者贴纸" />
+
+					<Card>
+						<CardHeader>
+							<div>
+								<CardTitle>站点品牌标志 · PixelBookLogoIcon</CardTitle>
+								<CardDescription className="mt-1">
+									统一收归于 @kairopedia/ui，供主站与文档站页头页脚复用，支持整数像素缩放。
+								</CardDescription>
+							</div>
+						</CardHeader>
+						<CardContent className="flex flex-wrap items-center gap-4">
+							{[
+								{ label: '1× · 16px', sizeClass: 'size-4' },
+								{ label: '1.5× · 24px', sizeClass: 'size-6' },
+								{ label: '2× · 32px', sizeClass: 'size-8' },
+								{ label: '3× · 48px', sizeClass: 'size-12' },
+							].map(item => (
+								<div className="flex flex-col items-center gap-2 pixel-box bg-kairo-canvas/60 px-4 py-3" key={item.label}>
+									<PixelBookLogoIcon className={item.sizeClass} />
+									<span className="font-pixel-en text-[10px] text-kairo-ink-muted">{item.label}</span>
+								</div>
+							))}
+						</CardContent>
+					</Card>
 
 					<Card>
 						<CardHeader>
@@ -1404,6 +1492,27 @@ function DocsInner() {
 							"
 							aria-hidden="true"
 						/>
+					</div>
+
+					<div className="space-y-2.5">
+						<p className="font-pixel text-xs text-kairo-ink-muted">编者吐槽贴纸 · EditorSticker（25 枚，支持 @kairopedia/ui/stickers）</p>
+						<div className="
+							grid grid-cols-3 gap-2.5
+							sm:grid-cols-5
+							md:grid-cols-7
+						"
+						>
+							{EDITOR_STICKERS.map(({ label, name }) => (
+								<div
+									className="flex flex-col items-center justify-center gap-1.5 pixel-box bg-kairo-paper p-3 text-kairo-ink"
+									key={name}
+								>
+									<EditorSticker label={label} name={name} />
+									<span className="font-pixel text-xs text-kairo-ink">{label}</span>
+									<span className="font-pixel-en text-[10px] text-kairo-ink-muted">{name}</span>
+								</div>
+							))}
+						</div>
 					</div>
 				</section>
 			</div>

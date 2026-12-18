@@ -141,6 +141,17 @@ export {
 } from './components/meter'
 export type { MeterIndicatorProps } from './components/meter'
 export {
+	NavigationMenu,
+	NavigationMenuContent,
+	NavigationMenuIcon,
+	NavigationMenuItem,
+	NavigationMenuLink,
+	NavigationMenuList,
+	NavigationMenuPopup,
+	NavigationMenuTrigger,
+} from './components/navigation-menu'
+export type { NavigationMenuPopupProps } from './components/navigation-menu'
+export {
 	NumberField,
 	NumberFieldDecrement,
 	NumberFieldGroup,
@@ -266,3 +277,4 @@ export {
 	subscribeThemePreference,
 } from './lib/theme'
 export type { ResolvedTheme, ThemePreference } from './lib/theme'
+export * from './stickers'

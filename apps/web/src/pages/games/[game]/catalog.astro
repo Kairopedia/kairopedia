@@ -9,7 +9,7 @@ import { CatalogTable } from '@/components/catalog-table'
 import GameHeader from '@/components/game-header.astro'
 import ResultFallback from '@/components/result-fallback.astro'
 import BaseLayout from '@/layouts/base-layout.astro'
-import { catalogIcon, editorSticker } from '@/lib/catalog-icon'
+import { catalogIcon } from '@/lib/catalog-icon'
 import { PAGE_SIZE } from '@/lib/catalog-results'
 import { labelVariants } from '@/lib/catalog-variants'
 import { getAllGames, getComboTabLabel, getGameStats, getOtherNames, isBasicInfoOnlyGame } from '@/lib/data'
@@ -80,7 +80,6 @@ const groups: CatalogGroupView[] = game.catalogTypes.flatMap((type) => {
 			const altNames = [...new Set([item.names.ja, item.names.en])].filter(alt => alt && alt !== name).join(' · ')
 			const image = catalogIcon(game.id, type, item.id)
 			const scene = type === 'facility' && catalogIcon(game.id, 'grounded', item.id)
-			const sticker = item.editorComment && editorSticker(item.editorComment.sticker)
 			// Astro serializes even undefined props for every row in every tab.
 			return {
 				...(altNames && { altNames }),
@@ -89,7 +88,7 @@ const groups: CatalogGroupView[] = game.catalogTypes.flatMap((type) => {
 				...(showGreat && counts?.great && { great: `${greatLabel} ${formatNumber(counts.great)}` }),
 				...(item.description && { description: pickText(item.description) }),
 				...(item.editorComment && { editorComment: {
-					...(sticker && { sticker }),
+					sticker: item.editorComment.sticker,
 					text: item.editorComment.text,
 				} }),
 				id: item.id,

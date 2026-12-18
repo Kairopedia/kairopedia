@@ -1,5 +1,15 @@
-import { NavigationMenu } from '@base-ui/react/navigation-menu'
-import { GameIcon, PixelChevronDownIcon } from '@kairopedia/ui'
+import {
+	GameIcon,
+	NavigationMenu,
+	NavigationMenuContent,
+	NavigationMenuIcon,
+	NavigationMenuItem,
+	NavigationMenuLink,
+	NavigationMenuList,
+	NavigationMenuPopup,
+	NavigationMenuTrigger,
+	PixelChevronDownIcon,
+} from '@kairopedia/ui'
 
 export interface NavItem {
 	active: boolean
@@ -29,59 +39,29 @@ export interface NavGroup {
 	}
 }
 
-const TRIGGER_CLASS = `
-	inline-flex items-center gap-1 rounded-[4px] px-2.5 py-1 font-pixel text-xs text-kairo-ink-muted no-underline transition-colors outline-none
-	hover:bg-kairo-surface/75 hover:text-kairo-ink hover:no-underline
-	focus-visible:ring-2 focus-visible:ring-kairo-amber/60
-	data-active:bg-kairo-surface data-active:text-kairo-ink
-	data-popup-open:bg-kairo-surface data-popup-open:text-kairo-ink
-`
-
 export function SiteNav({ groups }: { groups: NavGroup[] }) {
 	return (
-		<NavigationMenu.Root aria-label="主导航">
-			<NavigationMenu.List className="flex items-center gap-1">
+		<NavigationMenu aria-label="主导航">
+			<NavigationMenuList>
 				{groups.map((group) => {
 					const active = group.items.some(item => item.active)
 					const { recent } = group
 					return (
-						<NavigationMenu.Item key={group.label}>
-							<NavigationMenu.Trigger className={TRIGGER_CLASS} data-active={active ? '' : undefined}>
+						<NavigationMenuItem key={group.label}>
+							<NavigationMenuTrigger data-active={active ? '' : undefined}>
 								{group.label}
-								<NavigationMenu.Icon className="
-									transition-transform duration-150
-									data-popup-open:rotate-180
-								"
-								>
+								<NavigationMenuIcon>
 									<PixelChevronDownIcon className="size-3" />
-								</NavigationMenu.Icon>
-							</NavigationMenu.Trigger>
-							<NavigationMenu.Content
-								className={`
-									transition-[opacity,translate] duration-200 ease-out
-									data-ending-style:opacity-0
-									data-starting-style:opacity-0
-									data-ending-style:data-[activation-direction=left]:translate-x-1/4
-									data-starting-style:data-[activation-direction=left]:-translate-x-1/4
-									data-ending-style:data-[activation-direction=right]:-translate-x-1/4
-									data-starting-style:data-[activation-direction=right]:translate-x-1/4
-									${recent?.entries.length ? 'grid w-max grid-cols-[minmax(15rem,max-content)_14rem]' : 'w-80'}
-								`}
+								</NavigationMenuIcon>
+							</NavigationMenuTrigger>
+							<NavigationMenuContent
+								className={recent?.entries.length ? 'grid w-max grid-cols-[minmax(15rem,max-content)_14rem]' : 'w-80'}
 								keepMounted
 							>
 								<ul className="grid content-start gap-0.5 p-2">
 									{group.items.map(item => (
 										<li key={item.href}>
-											<NavigationMenu.Link
-												className="
-													block rounded-[6px] px-3 py-2.5 no-underline transition-colors outline-none
-													hover:bg-kairo-surface hover:no-underline
-													focus-visible:bg-kairo-surface
-													data-active:bg-kairo-surface
-												"
-												active={item.active}
-												href={item.href}
-											>
+											<NavigationMenuLink active={item.active} href={item.href}>
 												<span className="flex items-baseline justify-between gap-3">
 													<span className="font-pixel text-xs text-kairo-ink">{item.label}</span>
 													{item.count !== undefined && (
@@ -93,7 +73,7 @@ export function SiteNav({ groups }: { groups: NavGroup[] }) {
 													)}
 												</span>
 												<span className="mt-1 block text-xs text-kairo-ink-muted">{item.description}</span>
-											</NavigationMenu.Link>
+											</NavigationMenuLink>
 										</li>
 									))}
 								</ul>
@@ -103,10 +83,10 @@ export function SiteNav({ groups }: { groups: NavGroup[] }) {
 										<ul className="grid grid-cols-1 gap-0.5">
 											{recent.entries.map(entry => (
 												<li key={entry.href}>
-													<NavigationMenu.Link
+													<NavigationMenuLink
 														className="
-															flex items-center gap-2.5 rounded-[6px] p-1.5 no-underline transition-colors outline-none
-															hover:bg-kairo-paper hover:no-underline
+															flex items-center gap-2.5 p-1.5
+															hover:bg-kairo-paper
 															focus-visible:bg-kairo-paper
 														"
 														href={entry.href}
@@ -116,43 +96,19 @@ export function SiteNav({ groups }: { groups: NavGroup[] }) {
 															<span className="block truncate font-pixel text-xs text-kairo-ink">{entry.name}</span>
 															<span className="mt-0.5 block font-label text-[11px] text-kairo-ink-muted">{entry.note}</span>
 														</span>
-													</NavigationMenu.Link>
+													</NavigationMenuLink>
 												</li>
 											))}
 										</ul>
 									</div>
 								)}
-							</NavigationMenu.Content>
-						</NavigationMenu.Item>
+							</NavigationMenuContent>
+						</NavigationMenuItem>
 					)
 				})}
-			</NavigationMenu.List>
+			</NavigationMenuList>
 
-			<NavigationMenu.Portal>
-				<NavigationMenu.Positioner
-					className="
-						z-50 h-(--positioner-height) w-(--positioner-width) max-w-(--available-width) transition-[top,left] duration-200 ease-out
-						before:absolute before:inset-x-0 before:-top-3.5 before:h-3.5 before:content-['']
-						data-instant:transition-none
-					"
-					align="start"
-					collisionPadding={16}
-					sideOffset={14}
-				>
-					<NavigationMenu.Popup
-						className="
-							relative h-(--popup-height) w-(--popup-width) origin-(--transform-origin) overflow-hidden pixel-popup bg-kairo-paper text-kairo-ink transition-[opacity,scale,width,height] duration-200
-							ease-out outline-none
-							data-ending-style:scale-95 data-ending-style:opacity-0
-							data-starting-style:scale-95 data-starting-style:opacity-0
-							motion-reduce:transition-none
-						"
-						aria-label="栏目"
-					>
-						<NavigationMenu.Viewport className="relative size-full overflow-hidden" />
-					</NavigationMenu.Popup>
-				</NavigationMenu.Positioner>
-			</NavigationMenu.Portal>
-		</NavigationMenu.Root>
+			<NavigationMenuPopup aria-label="栏目" />
+		</NavigationMenu>
 	)
 }
