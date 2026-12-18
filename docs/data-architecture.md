@@ -59,7 +59,7 @@ packages/data/games/hot-springs-story-2/
 ### 官方媒体与简介收录规则（`official/media.json`）
 
 - **官方简介语言优先级**：优先收录 Steam 中文介绍（`zh-Hans`）；无 Steam 中文则取 App Store 国区简体中文（`zh-Hans`）或台区繁体中文（`zh-Hant`）；无公开中文商店页的作品（如 PC / 功能机早期作品与少数仅日服作）保留日文原文（`ja`）。
-- **商店图片处理**：每款按 Steam、iPhone（App Store 标准版）、Android（Google Play）的顺序，把该商店页面展示的图片原样写入 `screenshots`，宣传图和实机图都收。作品页按 `source` 分组，同一商店里横图和竖图再分开，避免两种画幅挤在同一行；默认展示第一组，只有一组时隐藏切换栏。同一画面的平板加宽版和双倍分辨率副本不重复收。画面语言按简体中文、繁体中文、日文的顺序取第一套真正存在的：App Store 以截图文件名的 `_sc`、`_tc`、`_ja` 为准，页面语言退回英文时不算；Google Play 按同一顺序读公开页面，三种语言拿到同一套图时只收一次。国区代理版的宣传图不收。图片等比缩放后转为 WebP；复古 PC/功能机像素图采用无损 WebP 以保留像素锐利度。
+- **商店图片处理**：每款按 Steam、iPhone（App Store 标准版）、Android（Google Play）的顺序，把该商店页面展示的图片原样写入 `screenshots`，宣传图和实机图都收。作品页按 `source` 分组，一个商店一个标签，横图和竖图放在同一组里各自保持比例；默认展示第一组，只有一组时隐藏切换栏。同一画面的平板加宽版和双倍分辨率副本不重复收。画面语言按简体中文、繁体中文、日文的顺序取第一套真正存在的：App Store 以截图文件名的 `_sc`、`_tc`、`_ja` 为准，页面语言退回英文时不算；Google Play 按同一顺序读公开页面，三种语言拿到同一套图时只收一次。国区代理版的宣传图不收。图片等比缩放后转为 WebP；复古 PC/功能机像素图采用无损 WebP 以保留像素锐利度。
 - **版权隔离**：`kairosoft-assets/official/**`、`kairosoft-assets/icons/*` 与本机的 `games/*/combo-icons/**` 均在 `official/media.json`、`packages/data/README.md` 与展示页面显著标明 `© Kairosoft`（联名作含对应 IP 权利方），明确排除出 CC BY-SA 4.0 许可范围。
 
 ### App Store 条目（`game.appStore`）

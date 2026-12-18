@@ -43,9 +43,7 @@ function isPortrait(shot: ScreenshotItem) {
 }
 
 export function ScreenshotGallery(props: ScreenshotGalleryProps) {
-	// Wide banners and portrait shots share a store but cannot share a grid:
-	// one row height would crop the other shape.
-	const groups = [...Map.groupBy(props.screenshots, shot => `${shot.source}:${isPortrait(shot) ? 'portrait' : 'landscape'}`)]
+	const groups = [...Map.groupBy(props.screenshots, shot => shot.source)]
 	if (groups.length < 2) {
 		return groups.length ? <ScreenshotStrip {...props} /> : null
 	}
@@ -53,19 +51,14 @@ export function ScreenshotGallery(props: ScreenshotGalleryProps) {
 	return (
 		<Tabs defaultValue={groups[0][0]}>
 			<TabsList aria-label="截图平台" className="self-start">
-				{groups.map(([key, shots]) => {
-					const source = shots[0].source
-					const orientation = isPortrait(shots[0]) ? '竖屏' : '横屏'
-					const sameStore = groups.filter(([, group]) => group[0].source === source).length > 1
-					return (
-						<TabsTab className="min-h-9 min-w-24 text-sm" key={key} value={key}>
-							{sameStore ? `${platformNames[source]} ${orientation}` : platformNames[source]}
-						</TabsTab>
-					)
-				})}
+				{groups.map(([source]) => (
+					<TabsTab className="min-h-9 min-w-24 text-sm" key={source} value={source}>
+						{platformNames[source]}
+					</TabsTab>
+				))}
 			</TabsList>
-			{groups.map(([key, shots]) => (
-				<TabsPanel key={key} value={key}>
+			{groups.map(([source, shots]) => (
+				<TabsPanel key={source} value={source}>
 					<ScreenshotStrip {...props} screenshots={shots} />
 				</TabsPanel>
 			))}
@@ -77,7 +70,6 @@ function ScreenshotStrip({ copyright, gameTitle, screenshots }: ScreenshotGaller
 	const [activeIndex, setActiveIndex] = useState<null | number>(null)
 	const firstShot = screenshots[0]
 	const platform = platformNames[firstShot.source]
-	const isPortrait = firstShot.height > firstShot.width
 	const isPixelRetro = firstShot.source === 'kairosoft' && Math.max(firstShot.width, firstShot.height) <= 480
 	const activeShot = activeIndex === null ? null : screenshots[activeIndex] ?? null
 
@@ -102,50 +94,53 @@ function ScreenshotStrip({ copyright, gameTitle, screenshots }: ScreenshotGaller
 	return (
 		<>
 			<div
-				className={`
-					-mx-4 no-scrollbar flex snap-x snap-mandatory scroll-px-4 gap-2.5 overflow-x-auto px-4 pb-1
-					sm:mx-0 sm:grid sm:gap-3 sm:overflow-visible sm:px-0 sm:pb-0
-					${isPortrait ? 'sm:grid-cols-4' : 'sm:grid-cols-2'}
-				`}
+				className="
+					-mx-4 no-scrollbar flex snap-x snap-mandatory scroll-px-4 items-start gap-2.5 overflow-x-auto px-4
+					pb-1
+					sm:mx-0 sm:flex-wrap sm:gap-3 sm:overflow-visible sm:px-0 sm:pb-0
+				"
 			>
-				{screenshots.map((shot, idx) => (
-					<button
-						className={isPortrait
-							? `
-								group block w-[44vw] max-w-[168px] shrink-0 pixel-window-hover cursor-pointer snap-start overflow-hidden bg-kairo-surface/50
-								p-0 text-left
-								sm:w-auto sm:max-w-none
-							`
-							: `
-								group block w-[82vw] max-w-[330px] shrink-0 pixel-window-hover cursor-pointer snap-start overflow-hidden bg-kairo-surface/50
-								p-0 text-left
-								sm:w-auto sm:max-w-none
-							`}
-						aria-label={`放大查看第 ${idx + 1} 张 ${platform} 实机截图`}
-						key={shot.file}
-						onClick={() => setActiveIndex(idx)}
-						type="button"
-					>
-						<img
-							className={isPixelRetro
-								? 'aspect-4/3 w-full bg-kairo-canvas object-contain p-2 pixel-art'
-								: isPortrait
-									? `
-										aspect-9/16 w-full object-contain transition-transform duration-150
-										group-hover:scale-[1.02]
-									`
-									: `
-										aspect-video w-full object-cover transition-transform duration-150
-										group-hover:scale-[1.02]
-									`}
-							alt={`${gameTitle} ${platform} 实机截图 ${idx + 1}`}
-							height={shot.height}
-							loading="lazy"
-							src={shot.src}
-							width={shot.width}
-						/>
-					</button>
-				))}
+				{screenshots.map((shot, idx) => {
+					const portrait = isPortrait(shot)
+					return (
+						<button
+							className={portrait
+								? `
+									group block w-[44vw] max-w-[168px] shrink-0 pixel-window-hover cursor-pointer snap-start overflow-hidden bg-kairo-surface/50
+									p-0 text-left
+									sm:w-[168px] sm:max-w-none
+								`
+								: `
+									group block w-[82vw] max-w-[330px] shrink-0 pixel-window-hover cursor-pointer snap-start overflow-hidden bg-kairo-surface/50
+									p-0 text-left
+									sm:w-[330px] sm:max-w-none
+								`}
+							aria-label={`放大查看第 ${idx + 1} 张 ${platform} 实机截图`}
+							key={shot.file}
+							onClick={() => setActiveIndex(idx)}
+							type="button"
+						>
+							<img
+								className={isPixelRetro
+									? 'aspect-4/3 w-full bg-kairo-canvas object-contain p-2 pixel-art'
+									: portrait
+										? `
+											aspect-9/16 w-full object-contain transition-transform duration-150
+											group-hover:scale-[1.02]
+										`
+										: `
+											aspect-video w-full object-cover transition-transform duration-150
+											group-hover:scale-[1.02]
+										`}
+								alt={`${gameTitle} ${platform} 实机截图 ${idx + 1}`}
+								height={shot.height}
+								loading="lazy"
+								src={shot.src}
+								width={shot.width}
+							/>
+						</button>
+					)
+				})}
 			</div>
 
 			<Dialog
