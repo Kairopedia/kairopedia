@@ -166,6 +166,18 @@ export function formatTag(tag: string): string {
 	return TAG_LABELS[tag] ?? tag
 }
 
+// These tags mark a game's standing or business model; every other tag is a genre.
+const NON_GENRE_TAGS = new Set(['classic', 'collab', 'f2p', 'new-release', 'online'])
+
+export function isGenreTag(tag: string): boolean {
+	return !NON_GENRE_TAGS.has(tag)
+}
+
+/** The first genre a game lists, which decides its category in breadcrumbs and cards. */
+export function getPrimaryGenre(tags: readonly string[]): string | undefined {
+	return tags.find(isGenreTag)
+}
+
 export const STOREFRONT_LABELS: Record<string, string> = {
 	cn: '国区',
 	jp: '日区',

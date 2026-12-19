@@ -4,6 +4,7 @@ import type { GetStaticPaths } from 'astro'
 import {
 	ACCENT_STYLE,
 	Badge,
+	badgeVariants,
 	Card,
 	CardContent,
 	Empty,
@@ -31,6 +32,7 @@ import {
 	getOtherNames,
 	isBasicInfoOnlyGame,
 } from '@/lib/data'
+import { getExplorerGames, getGameCategories } from '@/lib/game-list'
 import {
 	EDITION_LABELS,
 	formatTag,
@@ -47,13 +49,15 @@ import { formatDate, SITE } from '@/lib/site'
 
 export const getStaticPaths = (async () => {
 	const games = await getAllGames()
+	// Tags that have a /categories page, so the profile can link them
+	const categoryTags = getGameCategories(await getExplorerGames()).map(category => category.tag)
 	return games.map(bundle => ({
 		params: { game: bundle.game.id },
-		props: { bundle },
+		props: { bundle, categoryTags },
 	}))
 }) satisfies GetStaticPaths
 
-const { bundle } = Astro.props
+const { bundle, categoryTags } = Astro.props
 const { catalogs, combos, game, official } = bundle
 const allGames = await getAllGames()
 const [basics] = await getCollection('basics', entry => entry.id === game.id)
@@ -580,11 +584,25 @@ const jsonLd = {
 						<>
 							<Separator dashed />
 							<div class="flex flex-wrap gap-1.5">
-								{game.tags.map(tag => (
-									<Badge variant={tag === 'online' ? 'violet' : tag === 'f2p' ? 'sky' : 'default'}>
-										{formatTag(tag)}
-									</Badge>
-								))}
+								{game.tags.map(tag => (categoryTags.includes(tag)
+									? (
+											<a
+												class={badgeVariants({
+													className: `
+													no-underline transition-colors
+													hover:text-kairo-amber-deep hover:no-underline
+												`,
+												})}
+												href={`/categories/${tag}`}
+											>
+												{formatTag(tag)}
+											</a>
+										)
+									: (
+											<Badge variant={tag === 'online' ? 'violet' : tag === 'f2p' ? 'sky' : 'default'}>
+												{formatTag(tag)}
+											</Badge>
+										)))}
 							</div>
 						</>
 					)}

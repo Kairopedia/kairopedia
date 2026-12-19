@@ -58,7 +58,7 @@ interface SearchModalProps {
 }
 
 const QUICK_LINKS = [
-	{ href: '/', keywords: ['home', 'games', '全部作品', '作品', '图鉴', '编年'], label: '全部作品' },
+	{ href: '/games', keywords: ['games', 'categories', '全部作品', '作品', '图鉴', '题材', '分类'], label: '全部作品' },
 	{ href: '/unlocalized', keywords: ['unlocalized', 'non-zh', 'no-zh', '日文', '未汉化', '未汉化作品', '无简中', '暂无简中', '暂无简体中文'], label: '未汉化作品' },
 	{ href: '/archive', keywords: ['archive', 'retro', 'pc', '功能机', '早期', '早期作品'], label: '早期作品' },
 	{ href: '/maker', keywords: ['maker', '像素', '头像', '捏人'], label: '小人生成器' },

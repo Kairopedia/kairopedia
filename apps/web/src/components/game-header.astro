@@ -19,7 +19,7 @@ import {
 import { getCollection } from 'astro:content'
 
 import { getComboTabLabel, getGameIconUrl, getGameStats, getInitialRelease, isBasicInfoOnlyGame, isNonZhHansGame, isRetroGame } from '@/lib/data'
-import { CATALOG_TYPE_LABELS, pickText, PLATFORM_LABELS } from '@/lib/i18n'
+import { CATALOG_TYPE_LABELS, formatTag, getPrimaryGenre, pickText, PLATFORM_LABELS } from '@/lib/i18n'
 import { formatNumber } from '@/lib/site'
 
 interface Props {
@@ -41,6 +41,8 @@ const comboTabLabel = getComboTabLabel(bundle)
 const retro = isRetroGame(game)
 const nonZhHans = isNonZhHansGame(game)
 const basicOnly = isBasicInfoOnlyGame(game)
+// Basic-profile games sit under their collection instead of a genre.
+const genre = basicOnly ? undefined : getPrimaryGenre(game.tags)
 const [basics] = await getCollection('basics', entry => entry.id === game.id)
 const faqCount = basics?.data.topics.reduce((sum, topic) => sum + topic.entries.length, 0) ?? 0
 const showCombos = !basicOnly && game.hasCombos
@@ -76,9 +78,17 @@ const toolTab = activeTab === 'catalog' || activeTab === 'combos' || activeTab =
 		<Breadcrumb className="mb-3.5">
 			<BreadcrumbList>
 				<BreadcrumbItem>
-					<BreadcrumbLink href="/">全部作品</BreadcrumbLink>
+					<BreadcrumbLink href="/">首页</BreadcrumbLink>
 				</BreadcrumbItem>
 				<BreadcrumbSeparator />
+				{genre && (
+					<>
+						<BreadcrumbItem>
+							<BreadcrumbLink href={`/categories/${genre}`}>{formatTag(genre)}</BreadcrumbLink>
+						</BreadcrumbItem>
+						<BreadcrumbSeparator />
+					</>
+				)}
 				{retro && (
 					<>
 						<BreadcrumbItem>

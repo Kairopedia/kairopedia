@@ -1,0 +1,26 @@
+---
+import type { GetStaticPaths } from 'astro'
+
+import GameListPage from '@/components/game-list-page.astro'
+import { getExplorerGames, getGameCategories } from '@/lib/game-list'
+
+export const getStaticPaths = (async () => {
+	const games = await getExplorerGames()
+	const categories = getGameCategories(games)
+	return categories.map(category => ({
+		params: { category: category.tag },
+		props: { allCount: games.length, categories, category },
+	}))
+}) satisfies GetStaticPaths
+
+const { allCount, categories, category } = Astro.props
+---
+
+<GameListPage
+	allCount={allCount}
+	categories={categories}
+	current={category.tag}
+	description={`${category.label}：Kairopedia 收录的 ${category.games.length} 款开罗游戏，进入作品可查图鉴、相性与玩法问答。`}
+	games={category.games}
+	title={category.label}
+/>

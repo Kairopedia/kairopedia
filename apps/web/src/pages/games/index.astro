@@ -1,0 +1,14 @@
+---
+import GameListPage from '@/components/game-list-page.astro'
+import { getExplorerGames, getGameCategories } from '@/lib/game-list'
+
+const games = await getExplorerGames()
+---
+
+<GameListPage
+	allCount={games.length}
+	categories={getGameCategories(games)}
+	description={`Kairopedia 收录的 ${games.length} 款开罗游戏，可按题材、平台和发售年份筛选，进入作品可查图鉴、相性与玩法问答。`}
+	games={games}
+	title="全部作品"
+/>

@@ -1,0 +1,77 @@
+---
+import type { ExplorerGameItem } from '@/components/game-explorer'
+import type { GameCategory } from '@/lib/game-list'
+
+import {
+	Breadcrumb,
+	BreadcrumbItem,
+	BreadcrumbLink,
+	BreadcrumbList,
+	BreadcrumbPage,
+	BreadcrumbSeparator,
+	buttonVariants,
+} from '@kairopedia/ui'
+
+import { GameExplorer } from '@/components/game-explorer'
+import BaseLayout from '@/layouts/base-layout.astro'
+import { getYearRange } from '@/lib/game-list'
+
+interface Props {
+	allCount: number
+	categories: GameCategory[]
+	/** The category this page lists; omitted on 全部作品. */
+	current?: string
+	description: string
+	games: ExplorerGameItem[]
+	title: string
+}
+
+const { allCount, categories, current, description, games, title } = Astro.props
+
+const links = [
+	{ count: allCount, href: '/games', label: '全部', tag: undefined },
+	...categories.map(category => ({
+		count: category.games.length,
+		href: `/categories/${category.tag}`,
+		label: category.label,
+		tag: category.tag,
+	})),
+]
+---
+
+<BaseLayout description={description} title={title}>
+	<div class="space-y-4">
+		<Breadcrumb>
+			<BreadcrumbList>
+				<BreadcrumbItem>
+					<BreadcrumbLink href="/">首页</BreadcrumbLink>
+				</BreadcrumbItem>
+				<BreadcrumbSeparator />
+				<BreadcrumbItem>
+					<BreadcrumbPage>{title}</BreadcrumbPage>
+				</BreadcrumbItem>
+			</BreadcrumbList>
+		</Breadcrumb>
+
+		<nav
+			class="
+				-mx-4 no-scrollbar flex gap-1.5 overflow-x-auto px-4 pb-1
+				sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0
+			"
+			aria-label="作品分类"
+		>
+			{links.map(link => (
+				<a
+					aria-current={link.tag === current ? 'page' : undefined}
+					class={buttonVariants({ size: 'xs', variant: link.tag === current ? 'primary' : 'outline' })}
+					href={link.href}
+				>
+					<span>{link.label}</span>
+					<span class="font-pixel-en text-[10px] opacity-70">{link.count}</span>
+				</a>
+			))}
+		</nav>
+
+		<GameExplorer games={games} title={title} yearRange={getYearRange(games)} client:load />
+	</div>
+</BaseLayout>

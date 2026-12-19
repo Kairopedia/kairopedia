@@ -39,7 +39,7 @@ import {
 } from '@kairopedia/ui'
 import { useMemo, useState } from 'react'
 
-import { formatTag, PLATFORM_LABELS } from '@/lib/i18n'
+import { formatTag, getPrimaryGenre, PLATFORM_LABELS } from '@/lib/i18n'
 import { formatNumber } from '@/lib/site'
 
 export interface ExplorerGameItem {
@@ -63,6 +63,7 @@ export interface ExplorerGameItem {
 
 interface GameExplorerProps {
 	games: ExplorerGameItem[]
+	title: string
 	yearRange: string
 }
 
@@ -81,7 +82,7 @@ const PLATFORM_ORDER: Platform[] = [
 	'web',
 ]
 
-export function GameExplorer({ games, yearRange }: GameExplorerProps) {
+export function GameExplorer({ games, title, yearRange }: GameExplorerProps) {
 	const [order, setOrder] = useState<'asc' | 'desc'>('desc')
 	const [filterOpen, setFilterOpen] = useState(false)
 	const [query, setQuery] = useState('')
@@ -101,14 +102,15 @@ export function GameExplorer({ games, yearRange }: GameExplorerProps) {
 		return PLATFORM_ORDER.filter(platform => set.has(platform))
 	}, [games])
 
+	// A tag every game has, such as the genre of a category page, would filter nothing.
 	const availableTags = useMemo(() => {
-		const set = new Set<string>()
+		const counts = new Map<string, number>()
 		for (const game of games) {
 			for (const tag of game.tags) {
-				set.add(tag)
+				counts.set(tag, (counts.get(tag) ?? 0) + 1)
 			}
 		}
-		return [...set]
+		return [...counts.keys()].filter(tag => counts.get(tag)! < games.length)
 	}, [games])
 
 	const availableYears = useMemo(() => {
@@ -208,17 +210,17 @@ export function GameExplorer({ games, yearRange }: GameExplorerProps) {
 	}
 
 	return (
-		<section className="scroll-mt-20 space-y-4" id="all-games">
-			{/* Row 1: Minimalist Section Title + Desktop Select Filters + Sort + Filter Sheet */}
+		<section className="scroll-mt-20 space-y-4" id="all-games" data-pagefind-ignore>
+			{/* Row 1: Page Title + Desktop Select Filters + Sort + Filter Sheet */}
 			<div className="flex flex-wrap items-center justify-between gap-2.5">
 				<div className="flex min-w-0 items-baseline gap-2">
-					<h2 className="
-						font-pixel text-base/snug text-kairo-ink
-						sm:text-lg
+					<h1 className="
+						font-pixel text-xl/tight text-kairo-ink
+						sm:text-2xl
 					"
 					>
-						全部作品
-					</h2>
+						{title}
+					</h1>
 					<span className="font-pixel-en text-xs text-kairo-ink-muted">
 						{filteredGames.length === games.length
 							? games.length
@@ -238,35 +240,37 @@ export function GameExplorer({ games, yearRange }: GameExplorerProps) {
 				</div>
 
 				<div className="flex shrink-0 items-center gap-1.5">
-					<Select
-						onValueChange={value => updateTag(value ?? 'all')}
-						value={selectedTag}
-					>
-						<SelectTrigger
-							className={selectedTag !== 'all'
-								? `
-									hidden h-7 w-auto min-w-26 border-kairo-amber/50 bg-kairo-amber-soft/55 px-2.5 py-1 text-kairo-amber-deep
-									md:inline-flex
-								`
-								: `
-									hidden h-7 w-auto min-w-26 px-2.5 py-1
-									md:inline-flex
-								`}
-							aria-label="按题材筛选"
+					{availableTags.length > 0 && (
+						<Select
+							onValueChange={value => updateTag(value ?? 'all')}
+							value={selectedTag}
 						>
-							<span className="truncate">
-								{selectedTag === 'all' ? '全部题材' : formatTag(selectedTag)}
-							</span>
-						</SelectTrigger>
-						<SelectPopup align="end" className="min-w-36">
-							<SelectItem value="all">全部题材</SelectItem>
-							{availableTags.map(tag => (
-								<SelectItem key={tag} value={tag}>
-									{formatTag(tag)}
-								</SelectItem>
-							))}
-						</SelectPopup>
-					</Select>
+							<SelectTrigger
+								className={selectedTag !== 'all'
+									? `
+										hidden h-7 w-auto min-w-26 border-kairo-amber/50 bg-kairo-amber-soft/55 px-2.5 py-1 text-kairo-amber-deep
+										md:inline-flex
+									`
+									: `
+										hidden h-7 w-auto min-w-26 px-2.5 py-1
+										md:inline-flex
+									`}
+								aria-label="按题材筛选"
+							>
+								<span className="truncate">
+									{selectedTag === 'all' ? '全部题材' : formatTag(selectedTag)}
+								</span>
+							</SelectTrigger>
+							<SelectPopup align="end" className="min-w-36">
+								<SelectItem value="all">全部题材</SelectItem>
+								{availableTags.map(tag => (
+									<SelectItem key={tag} value={tag}>
+										{formatTag(tag)}
+									</SelectItem>
+								))}
+							</SelectPopup>
+						</Select>
+					)}
 
 					<Select
 						onValueChange={value => updatePlatform((value as 'all' | null | Platform) ?? 'all')}
@@ -568,142 +572,11 @@ export function GameExplorer({ games, yearRange }: GameExplorerProps) {
 							lg:grid-cols-4
 						"
 						>
-							{visibleGames.map((game) => {
-								const primaryTag = game.tags.find(tag => tag !== 'new-release' && tag !== 'classic' && tag !== 'online' && tag !== 'f2p')
-									?? game.tags[0]
-								const maxVisiblePlatforms = game.platforms.length <= 5 ? 5 : 4
-								const shownPlatforms = game.platforms.slice(0, maxVisiblePlatforms)
-								const hiddenPlatformCount = Math.max(0, game.platforms.length - shownPlatforms.length)
-
-								return (
-									<li className="min-w-0" key={game.id}>
-										<a
-											className="
-												group block h-full no-underline
-												hover:no-underline
-											"
-											href={`/games/${game.id}`}
-										>
-											<Card className="h-full" interactive>
-												<CardContent className="
-													flex h-full flex-col p-3
-													sm:p-3.5
-												"
-												>
-													<div className="flex items-start justify-between gap-2">
-														<GameIcon
-															className="
-																size-12
-																sm:size-13
-															"
-															alt={game.name}
-															src={game.iconUrl}
-														/>
-
-														<div className="flex flex-col items-end gap-1">
-															{game.releaseYear === '即将发售'
-																? (
-																		<Badge size="sm" variant="amber">
-																			即将发售
-																		</Badge>
-																	)
-																: (
-																		<span className="font-pixel-en text-[11px] leading-none text-kairo-ink-muted">
-																			{game.releaseYear}
-																		</span>
-																	)}
-
-															{game.hasCombos
-																? (
-																		<Badge size="sm" variant={game.accent}>
-																			◎
-																			{' '}
-																			{formatNumber(game.comboCount)}
-																		</Badge>
-																	)
-																: game.isNew && game.releaseYear !== '即将发售'
-																	? (
-																			<Badge className="px-1.5 py-0.5 font-pixel-en text-[9px]" variant="sky">
-																				NEW
-																			</Badge>
-																		)
-																	: game.catalogItemCount > 0
-																		? (
-																				<Badge size="sm" variant="default">
-																					{formatNumber(game.catalogItemCount)}
-																					{' 词条'}
-																				</Badge>
-																			)
-																		: null}
-														</div>
-													</div>
-
-													<div className="mt-2.5 min-w-0 flex-1 space-y-1">
-														<h3 className="
-															line-clamp-2 text-[13.5px]/snug font-semibold text-balance text-kairo-ink transition-colors
-															group-hover:text-kairo-amber-deep
-															sm:text-[14.5px]
-														"
-														>
-															{game.name}
-														</h3>
-														{(game.tags.includes('online') || game.tags.includes('f2p')) && (
-															<div className="flex flex-wrap items-center gap-1">
-																{game.tags.includes('online') && (
-																	<Badge className="py-0" size="sm" variant="violet">
-																		联网网游
-																	</Badge>
-																)}
-																{game.tags.includes('f2p') && (
-																	<Badge className="py-0" size="sm" variant="sky">
-																		免费内购
-																	</Badge>
-																)}
-															</div>
-														)}
-													</div>
-
-													<div className="mt-3 flex items-center justify-between gap-2 border-t border-kairo-border-hairline/70 pt-2.5">
-														<div className="
-															flex min-w-0 flex-1 items-center gap-1 overflow-hidden
-															sm:gap-1.5
-														"
-														>
-															{shownPlatforms.map(platform => (
-																<span
-																	className="inline-flex shrink-0"
-																	key={platform}
-																	title={PLATFORM_LABELS[platform]}
-																>
-																	<PlatformIcon
-																		className="
-																			size-3
-																			sm:size-3.5
-																		"
-																		platform={platform}
-																	/>
-																</span>
-															))}
-															{hiddenPlatformCount > 0 && (
-																<span className="shrink-0 font-pixel-en text-[10px] leading-none text-kairo-ink-muted">
-																	+
-																	{hiddenPlatformCount}
-																</span>
-															)}
-														</div>
-
-														{primaryTag && (
-															<span className="shrink-0 font-label text-[11px] whitespace-nowrap text-kairo-ink-muted">
-																{formatTag(primaryTag)}
-															</span>
-														)}
-													</div>
-												</CardContent>
-											</Card>
-										</a>
-									</li>
-								)
-							})}
+							{visibleGames.map(game => (
+								<li className="min-w-0" key={game.id}>
+									<GameCard game={game} />
+								</li>
+							))}
 						</ul>
 					)}
 
@@ -790,5 +663,140 @@ export function GameExplorer({ games, yearRange }: GameExplorerProps) {
 				</div>
 			)}
 		</section>
+	)
+}
+
+/** One game as a card, linking to its page. Also rendered without the explorer, such as on the homepage. */
+export function GameCard({ game }: { game: ExplorerGameItem }) {
+	const primaryTag = getPrimaryGenre(game.tags) ?? game.tags[0]
+	const maxVisiblePlatforms = game.platforms.length <= 5 ? 5 : 4
+	const shownPlatforms = game.platforms.slice(0, maxVisiblePlatforms)
+	const hiddenPlatformCount = Math.max(0, game.platforms.length - shownPlatforms.length)
+
+	return (
+		<a
+			className="
+				group block h-full no-underline
+				hover:no-underline
+			"
+			href={`/games/${game.id}`}
+		>
+			<Card className="h-full" interactive>
+				<CardContent className="
+					flex h-full flex-col p-3
+					sm:p-3.5
+				"
+				>
+					<div className="flex items-start justify-between gap-2">
+						<GameIcon
+							className="
+								size-12
+								sm:size-13
+							"
+							alt={game.name}
+							src={game.iconUrl}
+						/>
+
+						<div className="flex flex-col items-end gap-1">
+							{game.releaseYear === '即将发售'
+								? (
+										<Badge size="sm" variant="amber">
+											即将发售
+										</Badge>
+									)
+								: (
+										<span className="font-pixel-en text-[11px] leading-none text-kairo-ink-muted">
+											{game.releaseYear}
+										</span>
+									)}
+
+							{game.hasCombos
+								? (
+										<Badge size="sm" variant={game.accent}>
+											◎
+											{' '}
+											{formatNumber(game.comboCount)}
+										</Badge>
+									)
+								: game.isNew && game.releaseYear !== '即将发售'
+									? (
+											<Badge className="px-1.5 py-0.5 font-pixel-en text-[9px]" variant="sky">
+												NEW
+											</Badge>
+										)
+									: game.catalogItemCount > 0
+										? (
+												<Badge size="sm" variant="default">
+													{formatNumber(game.catalogItemCount)}
+													{' 词条'}
+												</Badge>
+											)
+										: null}
+						</div>
+					</div>
+
+					<div className="mt-2.5 min-w-0 flex-1 space-y-1">
+						<h3 className="
+							line-clamp-2 text-[13.5px]/snug font-semibold text-balance text-kairo-ink transition-colors
+							group-hover:text-kairo-amber-deep
+							sm:text-[14.5px]
+						"
+						>
+							{game.name}
+						</h3>
+						{(game.tags.includes('online') || game.tags.includes('f2p')) && (
+							<div className="flex flex-wrap items-center gap-1">
+								{game.tags.includes('online') && (
+									<Badge className="py-0" size="sm" variant="violet">
+										联网网游
+									</Badge>
+								)}
+								{game.tags.includes('f2p') && (
+									<Badge className="py-0" size="sm" variant="sky">
+										免费内购
+									</Badge>
+								)}
+							</div>
+						)}
+					</div>
+
+					<div className="mt-3 flex items-center justify-between gap-2 border-t border-kairo-border-hairline/70 pt-2.5">
+						<div className="
+							flex min-w-0 flex-1 items-center gap-1 overflow-hidden
+							sm:gap-1.5
+						"
+						>
+							{shownPlatforms.map(platform => (
+								<span
+									className="inline-flex shrink-0"
+									key={platform}
+									title={PLATFORM_LABELS[platform]}
+								>
+									<PlatformIcon
+										className="
+											size-3
+											sm:size-3.5
+										"
+										platform={platform}
+									/>
+								</span>
+							))}
+							{hiddenPlatformCount > 0 && (
+								<span className="shrink-0 font-pixel-en text-[10px] leading-none text-kairo-ink-muted">
+									+
+									{hiddenPlatformCount}
+								</span>
+							)}
+						</div>
+
+						{primaryTag && (
+							<span className="shrink-0 font-label text-[11px] whitespace-nowrap text-kairo-ink-muted">
+								{formatTag(primaryTag)}
+							</span>
+						)}
+					</div>
+				</CardContent>
+			</Card>
+		</a>
 	)
 }

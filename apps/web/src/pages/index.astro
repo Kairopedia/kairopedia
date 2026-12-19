@@ -4,27 +4,27 @@ import type { ExplorerGameItem } from '@/components/game-explorer'
 import type { AlmanacGameRef } from '@/components/kairo-almanac'
 import type { FeedItem } from '@/components/recent-feed'
 
+import { Card, CardContent, GameIcon, PixelArrowRightIcon } from '@kairopedia/ui'
 import { getCollection } from 'astro:content'
 
-import { GameExplorer } from '@/components/game-explorer'
+import { GameCard } from '@/components/game-explorer'
 import { KairoAlmanac } from '@/components/kairo-almanac'
 import MastheadCast from '@/components/masthead-cast.astro'
 import { RecentFeed } from '@/components/recent-feed'
 import BaseLayout from '@/layouts/base-layout.astro'
 import {
 	getAllGames,
-	getComboTabLabel,
 	getGameIconUrl,
 	getGameStats,
 	getGuideHref,
 	getInitialRelease,
 	getLatestDataUpdateDate,
-	getSearchAliases,
 	isBasicInfoOnlyGame,
 	isNonZhHansGame,
 	isRetroGame,
 } from '@/lib/data'
-import { CATALOG_TYPE_LABELS, pickText, PLATFORM_LABELS } from '@/lib/i18n'
+import { getExplorerGames, getGameCategories } from '@/lib/game-list'
+import { getPrimaryGenre, isGenreTag, pickText, PLATFORM_LABELS } from '@/lib/i18n'
 import { getNews } from '@/lib/news'
 import { formatDate, formatNumber } from '@/lib/site'
 
@@ -56,51 +56,45 @@ for (const bundle of mainGames) {
 	totalItems += getGameStats(bundle).catalogItemCount
 }
 
-const explorerGames: ExplorerGameItem[] = mainGames.map((bundle) => {
-	const stats = getGameStats(bundle)
+// The homepage shows each category with a few games and links to its page.
+// A game appears once where possible, so later tiles skip games already shown above them.
+const categories = getGameCategories(await getExplorerGames())
+const shownIds = new Set<string>()
 
-	const release = getInitialRelease(bundle.game)
-	const catalogLabels = bundle.game.catalogTypes
-		.slice(0, 3)
-		.map(type => bundle.catalogs[type]?.label ?? CATALOG_TYPE_LABELS[type])
-
-	const namesSearch = [
-		bundle.game.id,
-		bundle.game.names['zh-Hans'],
-		bundle.game.names.ja,
-		bundle.game.names.en,
-		...getSearchAliases(bundle.game),
-	]
-		.filter(Boolean)
-		.join(' ')
-
-	return {
-		accent: bundle.game.accent,
-		catalogItemCount: stats.catalogItemCount,
-		catalogSummary: catalogLabels.join(' · '),
-		comboCount: stats.comboCount,
-		comboTitle: bundle.game.hasCombos ? getComboTabLabel(bundle) : undefined,
-		hasCombos: bundle.game.hasCombos,
-		iconUrl: getGameIconUrl(bundle.game),
-		id: bundle.game.id,
-		isNew: bundle.game.tags.includes('new-release'),
-		name: pickText(bundle.game.names),
-		namesSearch,
-		platforms: bundle.game.releases.map(item => item.platform),
-		releaseMonth: release.month ?? '待补录',
-		releaseYear: release.year ?? '----',
-		sortKey: release.sortKey,
-		tags: bundle.game.tags,
+function pickGames(games: ExplorerGameItem[], count: number, rank: (game: ExplorerGameItem) => number = () => 0) {
+	const ranked = games.toSorted((a, b) => rank(b) - rank(a))
+	const picks = [
+		...ranked.filter(game => !shownIds.has(game.id)),
+		...ranked.filter(game => shownIds.has(game.id)),
+	].slice(0, count)
+	for (const game of picks) {
+		shownIds.add(game.id)
 	}
-})
+	return picks
+}
 
-const validYears = explorerGames
-	.map(item => item.releaseYear)
-	.filter(year => /^\d{4}$/.test(year))
-	.toSorted((a, b) => a.localeCompare(b))
-const yearRange = validYears.length >= 2
-	? `${validYears[0]}–${validYears.at(-1)}`
-	: validYears[0] ?? ''
+// 经典代表 shows the earliest classics, the games that defined the series; 近期新作 shows the newest.
+const shelves = categories
+	.filter(category => !isGenreTag(category.tag))
+	.map(category => ({
+		...category,
+		picks: pickGames(category.tag === 'classic' ? category.games.toReversed() : category.games, 4),
+	}))
+
+// Each genre leads with its own classics, newest first, and keeps online-only games last.
+const genreTiles = categories
+	.filter(category => isGenreTag(category.tag))
+	.map(category => ({
+		...category,
+		picks: pickGames(category.games, 4, game => (game.tags.includes('classic') ? 2 : 0)
+			+ (getPrimaryGenre(game.tags) === category.tag ? 1 : 0)
+			- (game.tags.includes('online') ? 4 : 0)),
+	}))
+
+const collections = [
+	{ count: nonZhHansGames.length, description: '暂未推出官方简体中文版的作品', href: '/unlocalized', label: '未汉化作品' },
+	{ count: retroGames.length, description: 'PC 与功能机时代的早期作品（1996–2008）', href: '/archive', label: '早期作品' },
+]
 
 const latestContentDate = [
 	...devlogs.map(entry => entry.data.date),
@@ -239,12 +233,18 @@ for (const bundle of mainGames) {
 			</p>
 
 			<div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 pt-0.5 text-[11px] text-kairo-ink-muted">
-				<span class="inline-flex items-baseline gap-1">
+				<a
+					class="
+						inline-flex items-baseline gap-1 text-kairo-ink-muted no-underline transition-colors
+						hover:text-kairo-amber-deep hover:underline
+					"
+					href="/games"
+				>
 					<span class="font-pixel-en text-xs text-kairo-ink">
 						{mainGames.length}
 					</span>
 					<span>作品</span>
-				</span>
+				</a>
 				{nonZhHansGames.length > 0 && (
 					<>
 						<span aria-hidden="true" class="text-kairo-border-soft">·</span>
@@ -348,12 +348,194 @@ for (const bundle of mainGames) {
 		<RecentFeed items={contentUpdates} totalDevlogCount={devlogs.length} totalNewsCount={news.length} />
 	</div>
 
-	<!-- Full-Width Mobile-First Responsive Game Grid (2 -> 3 -> 4 cols) -->
-	<div class="
-		mt-5
-		sm:mt-6
-	"
+	<!-- Category shelves: a few games each, linking to the category page -->
+	{shelves.map(shelf => (
+		<section
+			class="
+				mt-6 space-y-3
+				sm:mt-7
+			"
+			data-pagefind-ignore
+		>
+			<div class="flex items-baseline justify-between gap-3">
+				<div class="flex min-w-0 items-baseline gap-2">
+					<h2 class="
+						font-pixel text-base/snug text-kairo-ink
+						sm:text-lg
+					"
+					>
+						{shelf.label}
+					</h2>
+					<span class="font-pixel-en text-xs text-kairo-ink-muted">{shelf.games.length}</span>
+				</div>
+				<a
+					class="
+						inline-flex shrink-0 items-center gap-1 font-pixel text-xs text-kairo-amber-deep no-underline transition-colors
+						hover:text-kairo-ink hover:underline
+					"
+					href={`/categories/${shelf.tag}`}
+				>
+					<span>全部 {shelf.games.length} 款</span>
+					<PixelArrowRightIcon className="size-3" />
+				</a>
+			</div>
+			<ul class="
+				grid grid-cols-2 gap-3
+				sm:gap-3.5
+				lg:grid-cols-4
+			"
+			>
+				{shelf.picks.map(game => (
+					<li class="min-w-0">
+						<GameCard game={game} />
+					</li>
+				))}
+			</ul>
+		</section>
+	))}
+
+	<!-- Genre tiles -->
+	<section
+		class="
+			mt-6 space-y-3
+			sm:mt-7
+		"
+		data-pagefind-ignore
 	>
-		<GameExplorer games={explorerGames} yearRange={yearRange} client:load />
-	</div>
+		<div class="flex items-baseline justify-between gap-3">
+			<div class="flex min-w-0 items-baseline gap-2">
+				<h2 class="
+					font-pixel text-base/snug text-kairo-ink
+					sm:text-lg
+				"
+				>
+					按题材
+				</h2>
+				<span class="font-pixel-en text-xs text-kairo-ink-muted">{genreTiles.length}</span>
+			</div>
+			<a
+				class="
+					inline-flex shrink-0 items-center gap-1 font-pixel text-xs text-kairo-amber-deep no-underline transition-colors
+					hover:text-kairo-ink hover:underline
+				"
+				href="/games"
+			>
+				<span>全部 {mainGames.length} 款作品</span>
+				<PixelArrowRightIcon className="size-3" />
+			</a>
+		</div>
+		<ul class="
+			grid gap-3
+			sm:grid-cols-2 sm:gap-3.5
+		"
+		>
+			{genreTiles.map(tile => (
+				<li class="min-w-0">
+					<Card className="h-full">
+						<CardContent className="p-3.5">
+							<a
+								class="
+									group flex items-baseline justify-between gap-2 no-underline
+									hover:no-underline
+								"
+								href={`/categories/${tile.tag}`}
+							>
+								<span class="flex items-baseline gap-1.5">
+									<span class="
+										font-pixel text-sm text-kairo-ink transition-colors
+										group-hover:text-kairo-amber-deep
+									"
+									>
+										{tile.label}
+									</span>
+									<span class="font-pixel-en text-[11px] text-kairo-ink-muted">{tile.games.length}</span>
+								</span>
+								<span class="
+									inline-flex items-center gap-1 font-pixel text-xs text-kairo-ink-muted transition-colors
+									group-hover:text-kairo-amber-deep
+								"
+								>
+									<span>全部</span>
+									<PixelArrowRightIcon className="size-3" />
+								</span>
+							</a>
+							<ul class="mt-3 grid grid-cols-4 gap-2">
+								{tile.picks.map(game => (
+									<li class="min-w-0">
+										<a
+											class="
+												group flex flex-col items-center gap-1.5 text-center no-underline
+												hover:no-underline
+											"
+											href={`/games/${game.id}`}
+										>
+											<GameIcon
+												className="
+													size-11
+													sm:size-12
+												"
+												alt={game.name}
+												src={game.iconUrl}
+											/>
+											<span class="
+												line-clamp-2 text-[11px]/snug text-kairo-ink transition-colors
+												group-hover:text-kairo-amber-deep
+											"
+											>
+												{game.name}
+											</span>
+										</a>
+									</li>
+								))}
+							</ul>
+						</CardContent>
+					</Card>
+				</li>
+			))}
+		</ul>
+	</section>
+
+	<!-- Collections that only have basic profiles -->
+	<ul
+		class="
+			mt-3 grid gap-3
+			sm:mt-3.5 sm:grid-cols-2 sm:gap-3.5
+		"
+		data-pagefind-ignore
+	>
+		{collections.map(collection => (
+			<li class="min-w-0">
+				<a
+					class="
+						group block h-full no-underline
+						hover:no-underline
+					"
+					href={collection.href}
+				>
+					<Card className="h-full" interactive>
+						<CardContent className="flex items-center justify-between gap-3 p-3.5">
+							<div class="min-w-0">
+								<p class="flex items-baseline gap-1.5">
+									<span class="
+										font-pixel text-sm text-kairo-ink transition-colors
+										group-hover:text-kairo-amber-deep
+									"
+									>
+										{collection.label}
+									</span>
+									<span class="font-pixel-en text-[11px] text-kairo-ink-muted">{collection.count}</span>
+								</p>
+								<p class="mt-1 truncate text-xs text-kairo-ink-muted">{collection.description}</p>
+							</div>
+							<PixelArrowRightIcon className="
+								size-3.5 shrink-0 text-kairo-ink-muted transition-colors
+								group-hover:text-kairo-amber-deep
+							"
+							/>
+						</CardContent>
+					</Card>
+				</a>
+			</li>
+		))}
+	</ul>
 </BaseLayout>

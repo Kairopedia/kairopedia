@@ -68,11 +68,11 @@ const NAV_GROUPS: NavGroup[] = [
 	{
 		items: [
 			{
-				active: pathname === '/' || isAt('/games'),
+				active: isAt('/games') || isAt('/categories'),
 				count: mainGames.length,
-				description: '现代作品的图鉴、相性与玩法问答',
-				href: '/',
-				label: '作品图鉴',
+				description: '按题材筛选现代作品，查看图鉴、相性与玩法问答',
+				href: '/games',
+				label: '全部作品',
 			},
 			{
 				active: isAt('/unlocalized'),
