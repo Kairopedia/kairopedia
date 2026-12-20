@@ -2,7 +2,7 @@
 	"$schema": "../../../schema/schemas/catalog.schema.json",
 	"game": "beastie-bay",
 	"type": "facility",
-	"label": "住宅、采集点与经营设施",
+	"label": "住宅、收获点与经营设施",
 	"columns": {
 		"base": {
 			"label": "原建筑"
@@ -11,7 +11,7 @@
 			"label": "文明"
 		},
 		"energy": {
-			"label": "能源"
+			"label": "能量"
 		},
 		"nature": {
 			"label": "自然"
@@ -57,7 +57,7 @@
 				"energy": "—",
 				"nature": "—",
 				"grade": 2,
-				"use": "伙伴搬入后可采集住宅周围8格的食物与木材。劳动越高，采集越快。"
+				"use": "同伴搬入后可收获住宅周围8格的食物与木材。劳动越高，收获越快。"
 			},
 			"source": "https://wikiwiki.jp/kairoparknew/survival/11 ； Android 联网版 2.3.6 talk 91、help 仲間のステータス；日英 xls/chipmodel.txt ID 18；非 DX 版",
 			"sourceVersion": "Android 2.3.6"
@@ -76,7 +76,7 @@
 				"energy": "—",
 				"nature": 30,
 				"grade": 2,
-				"use": "重伤伙伴可自动恢复。日文手册写的是有牧场，英文手册只说伙伴在岛上有住处，未明确限定牧场。急用时可用复活药立即恢复。接待游客赚取金币。",
+				"use": "重伤同伴可自动恢复。日文手册写的是有牧场，英文手册只说同伴在岛上有住处，未明确限定牧场。急用时可用复活药立即恢复。接待游客赚取金币。",
 				"rebuild": "同伴住所（自然30）"
 			},
 			"source": "https://wikiwiki.jp/kairoparknew/survival/11 ； 用途：Android 国际版 2.3.6（L01）xls/help 仲間の回復／Healing Allies；观光用途与原名：日英 xls/chipmodel.txt ID 37；日英 xls/rebuild.txt ID 29；chipmodel.txt ID 18、37；非 DX 版",
@@ -128,7 +128,7 @@
 				"nature": "—",
 				"grade": 4,
 				"use": "接待游客赚取金币。",
-				"rebuild": "牧场（文明10，能源2）"
+				"rebuild": "牧场（文明10，能量2）"
 			},
 			"source": "https://wikiwiki.jp/kairoparknew/survival/11；观光用途与原名：日英 xls/chipmodel.txt ID 33；日英 xls/rebuild.txt ID 31；chipmodel.txt ID 33、37；非 DX 版",
 			"sourceVersion": "Android 2.3.6"
@@ -153,7 +153,7 @@
 				"energy": 3,
 				"nature": 45,
 				"grade": 4,
-				"rebuild": "同伴小屋（能源3，自然45）"
+				"rebuild": "同伴小屋（能量3，自然45）"
 			},
 			"source": "https://wikiwiki.jp/kairoparknew/survival/11；日英 xls/rebuild.txt ID 32；chipmodel.txt ID 109、110；非 DX 版",
 			"sourceVersion": "Android 2.3.6"
@@ -178,7 +178,7 @@
 				"energy": 3,
 				"nature": 55,
 				"grade": 4,
-				"rebuild": "牧场（能源3，自然55）"
+				"rebuild": "牧场（能量3，自然55）"
 			},
 			"source": "https://wikiwiki.jp/kairoparknew/survival/11；日英 xls/rebuild.txt ID 33；chipmodel.txt ID 37、110；非 DX 版",
 			"sourceVersion": "Android 2.3.6"
@@ -197,7 +197,7 @@
 				"energy": 55,
 				"nature": 70,
 				"grade": 5,
-				"rebuild": "奇货杂技屋（能源55，自然70）"
+				"rebuild": "奇货杂技屋（能量55，自然70）"
 			},
 			"source": "https://wikiwiki.jp/kairoparknew/survival/11；日英 xls/rebuild.txt ID 34；chipmodel.txt ID 33、114；非 DX 版",
 			"sourceVersion": "Android 2.3.6"
@@ -210,7 +210,7 @@
 				"ja": "砂浜",
 				"en": "Beach"
 			},
-			"category": "采集点",
+			"category": "收获点",
 			"stats": {
 				"harvest": "螃蟹、蛤蜊、海螺、海藻"
 			},
@@ -225,7 +225,7 @@
 				"ja": "自然の河",
 				"en": "Stream"
 			},
-			"category": "采集点",
+			"category": "收获点",
 			"stats": {
 				"harvest": "礼物、鱼、红鱼、螃蟹"
 			},
@@ -348,7 +348,7 @@
 			],
 			"category": "居民住宅",
 			"stats": {
-				"use": "居民在住宅周围 8 格采集食物和木材。住宅文明越高，采集和建造越快。"
+				"use": "居民在住宅周围 8 格收获食物和木材。住宅文明越高，收获和建造越快。"
 			},
 			"sourceVersion": "Android 2.3.6",
 			"source": "日英 xls/chipmodel.txt ID 12；help 第 8 节；talk 91、344；非 DX 版"
@@ -361,7 +361,7 @@
 				"ja": "採掘場",
 				"en": "Mine"
 			},
-			"category": "采集点",
+			"category": "收获点",
 			"stats": {
 				"harvest": "礼物、石头、金块",
 				"research": "采掘的研究",
@@ -425,7 +425,7 @@
 			"category": "设施",
 			"stats": {
 				"research": "引退的准备",
-				"use": "集齐15只伙伴后可登记师父。成为师父的伙伴不能再参加探险或采集。指定师父后，周围8格的伙伴自动获得经验。师徒属性相同、性格不同时经验更多，双方智力越高越好。日文对话称只能练到师父等级，手册则称徒弟超过师父等级后较难入学。"
+				"use": "集齐15只同伴后可登记师父。成为师父的同伴不能再参加探险或收获。指定师父后，周围8格的同伴自动获得经验。师徒属性相同、性格不同时经验更多，双方智慧越高越好。日文对话称只能练到师父等级，手册则称徒弟超过师父等级后较难入学。"
 			},
 			"sourceVersion": "Android 2.3.6",
 			"source": "日英语言包 xls/chipmodel 16；research 40 第1次；research 40 第2次；research 40 第3次；research 40 第4次；research 40 第5次；用途：Android 国际版 2.3.6（L01）xls/help Intelligence、Instructors、Instructor-Pupil Compatibility；日文 talk 324；日英 talk 379"
@@ -458,7 +458,7 @@
 			"stats": {
 				"research": "露营地研究",
 				"use": "游客住宿时获得金币。",
-				"rebuild": "观光地点（文明15，能源1）"
+				"rebuild": "观光地点（文明15，能量1）"
 			},
 			"sourceVersion": "Android 2.3.6",
 			"source": "日英语言包 xls/chipmodel 19；research 16 第1次；改建条件对照：https://wikiwiki.jp/kairoparknew/survival/11；日英 xls/rebuild.txt ID 35；chipmodel.txt ID 19、31；非 DX 版"
@@ -481,7 +481,7 @@
 			"stats": {
 				"research": "发电的知识",
 				"chest": "遗迹海湾、热风大地",
-				"use": "给周围建筑供能。把它建在准备改建的建筑旁，提高能源有助于触发改建。"
+				"use": "给周围建筑供能。把它建在准备改建的建筑旁，提高能量有助于触发改建。"
 			},
 			"sourceVersion": "Android 2.3.6",
 			"source": "日英语言包 xls/chipmodel 20；research 33 第1次；course 28；course 30；help 第 23 节；非 DX 版"
@@ -504,7 +504,7 @@
 			"stats": {
 				"research": "太阳的知识",
 				"chest": "源泉之谷、大活火山",
-				"use": "给周围建筑供能。把它建在准备改建的建筑旁，提高能源有助于触发改建。"
+				"use": "给周围建筑供能。把它建在准备改建的建筑旁，提高能量有助于触发改建。"
 			},
 			"sourceVersion": "Android 2.3.6",
 			"source": "日英语言包 xls/chipmodel 21；research 34 第1次；course 36；course 38；help 第 23 节；非 DX 版"
@@ -527,7 +527,7 @@
 			"stats": {
 				"research": "风力的知识",
 				"chest": "热气大地",
-				"use": "给周围建筑供能。把它建在准备改建的建筑旁，提高能源有助于触发改建。"
+				"use": "给周围建筑供能。把它建在准备改建的建筑旁，提高能量有助于触发改建。"
 			},
 			"sourceVersion": "Android 2.3.6",
 			"source": "日英语言包 xls/chipmodel 22；research 35 第1次；course 37；help 第 23 节；非 DX 版"
@@ -549,7 +549,7 @@
 			"category": "设施",
 			"stats": {
 				"research": "火力的知识",
-				"use": "给周围建筑供能。把它建在准备改建的建筑旁，提高能源有助于触发改建。"
+				"use": "给周围建筑供能。把它建在准备改建的建筑旁，提高能量有助于触发改建。"
 			},
 			"sourceVersion": "Android 2.3.6",
 			"source": "日英语言包 xls/chipmodel 23；research 36 第1次；help 第 23 节；非 DX 版"
@@ -571,7 +571,7 @@
 			"category": "设施",
 			"stats": {
 				"research": "电气之精髓",
-				"use": "给周围建筑供能。把它建在准备改建的建筑旁，提高能源有助于触发改建。"
+				"use": "给周围建筑供能。把它建在准备改建的建筑旁，提高能量有助于触发改建。"
 			},
 			"sourceVersion": "Android 2.3.6",
 			"source": "日英语言包 xls/chipmodel 24；research 37 第1次；help 第 23 节；非 DX 版"
@@ -627,7 +627,7 @@
 					"note": "原译名"
 				}
 			],
-			"category": "采集点",
+			"category": "收获点",
 			"stats": {
 				"harvest": "烤肉",
 				"research": "住居环境",
@@ -644,7 +644,7 @@
 				"ja": "ホットスポット",
 				"en": "Hotspot"
 			},
-			"category": "采集点",
+			"category": "收获点",
 			"stats": {
 				"harvest": "鸡蛋",
 				"chest": "清凉洞窟、灼热山丘、流冰海角、极寒山脉、发电研究所",
@@ -664,7 +664,7 @@
 			"category": "设施",
 			"stats": {
 				"research": "充实观光设施",
-				"use": "接待游客赚取金币。店铺最多存放 5 份人类在周围 8 格采集的特产。备有特产时游客花费更多。",
+				"use": "接待游客赚取金币。店铺最多存放 5 份人类在周围 8 格收获的特产。备有特产时游客花费更多。",
 				"rebuild": "食材贩卖店（周围有风力发电和小道）；土特产店（周围有火炬和小道）"
 			},
 			"sourceVersion": "Android 2.3.6",
@@ -678,7 +678,7 @@
 				"ja": "温泉",
 				"en": "Hot Spring"
 			},
-			"category": "采集点",
+			"category": "收获点",
 			"stats": {
 				"harvest": "鸡蛋",
 				"research": "温泉的研究",
@@ -724,7 +724,7 @@
 					"note": "原译名"
 				}
 			],
-			"category": "采集点",
+			"category": "收获点",
 			"stats": {
 				"harvest": "石头、树枝、油",
 				"research": "铲子的研究"
@@ -750,7 +750,7 @@
 			"stats": {
 				"research": "观光准备",
 				"use": "接待游客赚取金币。",
-				"rebuild": "民宅（住户：商人，文明17）；观光地点（文明15，能源1）"
+				"rebuild": "民宅（住户：商人，文明17）；观光地点（文明15，能量1）"
 			},
 			"sourceVersion": "Android 2.3.6",
 			"source": "日英语言包 xls/chipmodel 34；research 15 第2次；改建条件对照：https://wikiwiki.jp/kairoparknew/survival/11；日英 xls/rebuild.txt ID 3、41；chipmodel.txt ID 12、31、34；occupation.txt 第 10 行（无 ID）；非 DX 版"
@@ -783,7 +783,7 @@
 			"category": "设施",
 			"stats": {
 				"research": "建设医院",
-				"use": "建在伙伴或民宅附近可加快恢复，也有助于加快采集。",
+				"use": "建在同伴或民宅附近可加快恢复，也有助于加快收获。",
 				"rebuild": "民宅（住户：医生）；木屋（住户：医生）；独栋房屋（住户：医生）；躺椅（周围有自家发电机和资材放置处）"
 			},
 			"sourceVersion": "Android 2.3.6",
@@ -824,7 +824,7 @@
 			"stats": {
 				"research": "文化建筑的研究",
 				"use": "接待游客赚取金币。",
-				"rebuild": "民宅（住户：厨师，能源1，自然15）；木屋（住户：厨师，能源1，自然25）；独栋房屋（住户：厨师，能源1，自然35）；躺椅（周围有火炬和食品放置处）；户外烧烤场（周围有食品放置处和果树园）"
+				"rebuild": "民宅（住户：厨师，能量1，自然15）；木屋（住户：厨师，能量1，自然25）；独栋房屋（住户：厨师，能量1，自然35）；躺椅（周围有火炬和食品放置处）；户外烧烤场（周围有食品放置处和果树园）"
 			},
 			"sourceVersion": "Android 2.3.6",
 			"source": "日英语言包 xls/chipmodel 39；research 21 第1次；改建条件对照：https://wikiwiki.jp/kairoparknew/survival/11；日英 xls/rebuild.txt ID 20、21、22、58、59；chipmodel.txt ID 12、15、26、27、39、95、96、106、107；occupation.txt 第 7 行（无 ID）；非 DX 版"
@@ -868,7 +868,7 @@
 			"category": "观光设施",
 			"stats": {
 				"use": "接待游客赚取金币。",
-				"rebuild": "民宅（住户：木匠，能源1）；木屋（住户：木匠，能源1）；独栋房屋（住户：木匠，能源1）"
+				"rebuild": "民宅（住户：木匠，能量1）；木屋（住户：木匠，能量1）；独栋房屋（住户：木匠，能量1）"
 			},
 			"sourceVersion": "Android 2.3.6",
 			"source": "日英 xls/chipmodel.txt ID 41；改建条件对照：https://wikiwiki.jp/kairoparknew/survival/11；日英 xls/rebuild.txt ID 0、1、2；chipmodel.txt ID 12、41、106、107；occupation.txt 第 3 行（无 ID）；非 DX 版"
@@ -881,7 +881,7 @@
 				"ja": "草",
 				"en": "Grass"
 			},
-			"category": "采集点",
+			"category": "收获点",
 			"stats": {
 				"harvest": "树枝、芜菁、胡萝卜",
 				"research": "草原的研究·草"
@@ -897,7 +897,7 @@
 				"ja": "草原",
 				"en": "Meadow"
 			},
-			"category": "采集点",
+			"category": "收获点",
 			"stats": {
 				"harvest": "树枝、芜菁、胡萝卜",
 				"research": "草原的研究·草原",
@@ -914,7 +914,7 @@
 				"ja": "野原",
 				"en": "Plain"
 			},
-			"category": "采集点",
+			"category": "收获点",
 			"stats": {
 				"harvest": "树枝、芜菁、胡萝卜",
 				"research": "草原的研究·原野"
@@ -930,7 +930,7 @@
 				"ja": "草地",
 				"en": "Grassland"
 			},
-			"category": "采集点",
+			"category": "收获点",
 			"stats": {
 				"harvest": "树枝、芜菁、胡萝卜",
 				"research": "草原的研究·原野"
@@ -952,7 +952,7 @@
 					"note": "原译名"
 				}
 			],
-			"category": "采集点",
+			"category": "收获点",
 			"stats": {
 				"harvest": "石头、树枝、油"
 			},
@@ -973,7 +973,7 @@
 					"note": "原译名"
 				}
 			],
-			"category": "采集点",
+			"category": "收获点",
 			"stats": {
 				"harvest": "橘子、苹果、树枝、石头",
 				"chest": "初始沙滩、潮湿洞窟、水畔之丘、寂静瀑布"
@@ -995,7 +995,7 @@
 					"note": "原译名"
 				}
 			],
-			"category": "采集点",
+			"category": "收获点",
 			"stats": {
 				"harvest": "橘子、苹果、树枝、石头",
 				"chest": "丰饶台地、星空白滩、古老港口、樱花森林、风车山脉、萧条社区"
@@ -1017,7 +1017,7 @@
 					"note": "原译名"
 				}
 			],
-			"category": "采集点",
+			"category": "收获点",
 			"stats": {
 				"harvest": "樱桃、葡萄、苹果、树枝"
 			},
@@ -1038,7 +1038,7 @@
 					"note": "原译名"
 				}
 			],
-			"category": "采集点",
+			"category": "收获点",
 			"stats": {
 				"harvest": "樱桃、葡萄、苹果、树枝",
 				"chest": "浅溪森林、灯塔沙滩、温泉山地"
@@ -1054,7 +1054,7 @@
 				"ja": "伝説の樹",
 				"en": "Legendary Tree"
 			},
-			"category": "采集点",
+			"category": "收获点",
 			"stats": {
 				"harvest": "树枝、葡萄、桃子",
 				"rebuild": "林（周围有太阳能发电板和热点）"
@@ -1070,7 +1070,7 @@
 				"ja": "伝説の滝",
 				"en": "Waterfall"
 			},
-			"category": "采集点",
+			"category": "收获点",
 			"stats": {
 				"harvest": "红鱼、螃蟹、树枝",
 				"chest": "海之洞窟、茁壮丘陵、优雅湖泊",
@@ -1087,7 +1087,7 @@
 				"ja": "ヤシの木",
 				"en": "Palm Tree"
 			},
-			"category": "采集点",
+			"category": "收获点",
 			"stats": {
 				"harvest": "椰子、树枝、香蕉",
 				"chest": "渔夫港口、辽阔台地、电车大桥",
@@ -1104,7 +1104,7 @@
 				"ja": "砂漠",
 				"en": "Desert"
 			},
-			"category": "采集点",
+			"category": "收获点",
 			"stats": {
 				"harvest": "石头、骨头、油"
 			},
@@ -1119,7 +1119,7 @@
 				"ja": "ピラミッド",
 				"en": "Pyramid"
 			},
-			"category": "采集点",
+			"category": "收获点",
 			"stats": {
 				"harvest": "石头、骨头、油",
 				"rebuild": "土（周围有椰子树和火力发电所）"
@@ -1135,7 +1135,7 @@
 				"ja": "花畑",
 				"en": "Flower Garden"
 			},
-			"category": "采集点",
+			"category": "收获点",
 			"stats": {
 				"harvest": "花、西瓜、番茄",
 				"research": "鲜花的研究",
@@ -1152,7 +1152,7 @@
 				"ja": "深い沼",
 				"en": "Deep Swamp"
 			},
-			"category": "采集点",
+			"category": "收获点",
 			"stats": {
 				"harvest": "树枝、骨头、油、金块"
 			},
@@ -1167,7 +1167,7 @@
 				"ja": "浅い沼",
 				"en": "Shallow Swamp"
 			},
-			"category": "采集点",
+			"category": "收获点",
 			"stats": {
 				"harvest": "树枝、骨头、油、金块"
 			},
@@ -1188,7 +1188,7 @@
 					"note": "原译名"
 				}
 			],
-			"category": "采集点",
+			"category": "收获点",
 			"stats": {
 				"harvest": "树枝、骨头、油、金块"
 			},
@@ -1203,7 +1203,7 @@
 				"ja": "大山",
 				"en": "Mountain"
 			},
-			"category": "采集点",
+			"category": "收获点",
 			"stats": {
 				"harvest": "竹笋、树枝、苹果、桃子、油",
 				"chest": "深邃洞窟、海边之丘、麻痹洞窟",
@@ -1220,7 +1220,7 @@
 				"ja": "山地",
 				"en": "Upland"
 			},
-			"category": "采集点",
+			"category": "收获点",
 			"stats": {
 				"harvest": "蘑菇、树枝、苹果、桃子、油",
 				"rebuild": "草原（周围有花田和热点）"
@@ -1236,7 +1236,7 @@
 				"ja": "山脈",
 				"en": "Mountain Range"
 			},
-			"category": "采集点",
+			"category": "收获点",
 			"stats": {
 				"harvest": "松茸、树枝、苹果、桃子、油",
 				"chest": "传说山巅、谜之帆船、隐藏洞窟2、隐藏洞窟4、隐藏洞窟6、普通路线、高级路线",
@@ -1253,7 +1253,7 @@
 				"ja": "雪原",
 				"en": "Snowfield"
 			},
-			"category": "采集点",
+			"category": "收获点",
 			"stats": {
 				"harvest": "石头、金块、油、骨头",
 				"rebuild": "土（周围有风力发电和山脉）；草原（周围有传说瀑布和果树园）"
@@ -1269,7 +1269,7 @@
 				"ja": "雪山",
 				"en": "Snowy Mountain"
 			},
-			"category": "采集点",
+			"category": "收获点",
 			"stats": {
 				"harvest": "石头、油、骨头、金块",
 				"chest": "秘密基地、隐藏洞窟1、隐藏洞窟3、隐藏洞窟5、初级路线、中级路线、专家路线",
@@ -1292,7 +1292,7 @@
 					"note": "原译名"
 				}
 			],
-			"category": "采集点",
+			"category": "收获点",
 			"stats": {
 				"harvest": "树枝、骨头",
 				"chest": "孤岛、尘雾湿原、猛兽丛林",
@@ -1309,7 +1309,7 @@
 				"ja": "大火山",
 				"en": "Big Volcano"
 			},
-			"category": "采集点",
+			"category": "收获点",
 			"stats": {
 				"harvest": "石头、油、骨头、金块",
 				"rebuild": "土（周围有砂砾和小道）"
@@ -1325,7 +1325,7 @@
 				"ja": "火山",
 				"en": "Volcano"
 			},
-			"category": "采集点",
+			"category": "收获点",
 			"stats": {
 				"harvest": "石头、油、骨头、金块",
 				"rebuild": "土（周围有砂砾和山脉）"
@@ -1341,7 +1341,7 @@
 				"ja": "火山地帯",
 				"en": "Volcanic Area"
 			},
-			"category": "采集点",
+			"category": "收获点",
 			"stats": {
 				"harvest": "石头、油、骨头、金块"
 			},
@@ -1356,7 +1356,7 @@
 				"ja": "岩場",
 				"en": "Rocky Area"
 			},
-			"category": "采集点",
+			"category": "收获点",
 			"stats": {
 				"harvest": "石头、油、骨头、金块"
 			},
@@ -1371,7 +1371,7 @@
 				"ja": "高山植物",
 				"en": "Alpine Plant"
 			},
-			"category": "采集点",
+			"category": "收获点",
 			"stats": {
 				"harvest": "石头、油、骨头、金块"
 			},
@@ -1392,7 +1392,7 @@
 					"note": "原译名"
 				}
 			],
-			"category": "采集点",
+			"category": "收获点",
 			"stats": {
 				"harvest": "石头、油、骨头、金块"
 			},
@@ -1407,7 +1407,7 @@
 				"ja": "砂利",
 				"en": "Gravel"
 			},
-			"category": "采集点",
+			"category": "收获点",
 			"stats": {
 				"harvest": "石头、油、骨头、金块",
 				"research": "砂砾的研究",
@@ -1433,7 +1433,7 @@
 			"category": "观光设施",
 			"stats": {
 				"use": "接待游客赚取金币。",
-				"rebuild": "食材贩卖店（文明15，能源5）"
+				"rebuild": "食材贩卖店（文明15，能量5）"
 			},
 			"sourceVersion": "Android 2.3.6",
 			"source": "日英 xls/chipmodel.txt ID 91；改建条件对照：https://wikiwiki.jp/kairoparknew/survival/11；日英 xls/rebuild.txt ID 42；chipmodel.txt ID 34、91；非 DX 版"
@@ -1454,7 +1454,7 @@
 			],
 			"category": "居民服务",
 			"stats": {
-				"use": "介绍新伙伴。森野熊开业后可从「行动 → 介绍所」联系他。",
+				"use": "介绍新同伴。森野熊开业后可从「行动 → 介绍所」联系他。",
 				"rebuild": "民宅（住户：森野熊）；木屋（住户：森野熊）；独栋房屋（住户：森野熊）；豪宅（住户：森野熊）"
 			},
 			"sourceVersion": "Android 2.3.6",
@@ -1528,7 +1528,7 @@
 					"note": "原译名"
 				}
 			],
-			"category": "采集点",
+			"category": "收获点",
 			"stats": {
 				"harvest": "苹果、桃子、树枝、橘子、礼物",
 				"research": "果树园的研究",
@@ -1546,7 +1546,7 @@
 				"ja": "造林所",
 				"en": "Lumber Mill"
 			},
-			"category": "采集点",
+			"category": "收获点",
 			"stats": {
 				"harvest": "树枝、石头、葡萄、礼物",
 				"research": "造林的研究",
@@ -1569,11 +1569,11 @@
 					"note": "原译名"
 				}
 			],
-			"category": "采集点",
+			"category": "收获点",
 			"stats": {
 				"harvest": "玉米、卷心菜、大米",
 				"research": "田地的研究",
-				"use": "优先放在绿色边框内，提高食物产量。有人说「无法采集」时，检查住宅附近是否缺少田地和自然物。"
+				"use": "优先放在绿色边框内，提高食物产量。有人说「无法收获」时，检查住宅附近是否缺少田地和自然物。"
 			},
 			"sourceVersion": "Android 2.3.6",
 			"source": "日英语言包 xls/chipmodel 98；harvest 16,15,31；research 23 第1次；talk 351、403"
@@ -1612,7 +1612,7 @@
 			"stats": {
 				"research": "民宿的研究",
 				"use": "游客住宿时获得金币。",
-				"rebuild": "露营地（文明20，能源25）"
+				"rebuild": "露营地（文明20，能量25）"
 			},
 			"sourceVersion": "Android 2.3.6",
 			"source": "日英语言包 xls/chipmodel 103；research 17 第1次；改建条件对照：https://wikiwiki.jp/kairoparknew/survival/11；日英 xls/rebuild.txt ID 36；chipmodel.txt ID 19、103；非 DX 版"
@@ -1635,7 +1635,7 @@
 			"stats": {
 				"research": "旅馆的研究",
 				"use": "游客住宿时获得金币。",
-				"rebuild": "民宿（文明25，能源80）；露营地（文明20，能源128）"
+				"rebuild": "民宿（文明25，能量80）；露营地（文明20，能量128）"
 			},
 			"sourceVersion": "Android 2.3.6",
 			"source": "日英语言包 xls/chipmodel 104；research 18 第1次；改建条件对照：https://wikiwiki.jp/kairoparknew/survival/11；日英 xls/rebuild.txt ID 37、38；chipmodel.txt ID 19、103、104；非 DX 版"
@@ -1666,7 +1666,7 @@
 			},
 			"category": "居民住宅",
 			"stats": {
-				"use": "入住后可加快采集。",
+				"use": "入住后可加快收获。",
 				"rebuild": "民宅（居民入住，文明17）"
 			},
 			"sourceVersion": "Android 2.3.6",
@@ -1688,8 +1688,8 @@
 			],
 			"category": "居民住宅",
 			"stats": {
-				"use": "入住后可加快采集。",
-				"rebuild": "木屋（居民入住，能源1）"
+				"use": "入住后可加快收获。",
+				"rebuild": "木屋（居民入住，能量1）"
 			},
 			"sourceVersion": "Android 2.3.6",
 			"source": "日英 xls/chipmodel.txt ID 107；改建条件对照：https://wikiwiki.jp/kairoparknew/survival/11；日英 xls/rebuild.txt ID 27；chipmodel.txt ID 106、107；非 DX 版"
@@ -1704,8 +1704,8 @@
 			},
 			"category": "居民住宅",
 			"stats": {
-				"use": "入住后可加快采集。",
-				"rebuild": "独栋房屋（居民入住，能源45）"
+				"use": "入住后可加快收获。",
+				"rebuild": "独栋房屋（居民入住，能量45）"
 			},
 			"sourceVersion": "Android 2.3.6",
 			"source": "日英 xls/chipmodel.txt ID 108；改建条件对照：https://wikiwiki.jp/kairoparknew/survival/11；日英 xls/rebuild.txt ID 28；chipmodel.txt ID 107、108；非 DX 版"
@@ -1746,10 +1746,10 @@
 					"note": "原译名"
 				}
 			],
-			"category": "采集点",
+			"category": "收获点",
 			"stats": {
 				"harvest": "礼物、鱼、红鱼、螃蟹",
-				"use": "研究出钓竿后，在河川采集有望获得更多食物。"
+				"use": "研究出钓竿后，在河川收获有望获得更多食物。"
 			},
 			"sourceVersion": "Android 2.3.6",
 			"source": "日英语言包 xls/chipmodel 116；harvest 0,4,5,6；talk 309"

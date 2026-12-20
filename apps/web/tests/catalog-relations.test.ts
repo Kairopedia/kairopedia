@@ -128,7 +128,7 @@ it('keeps required and excluded occupations distinct for the same development', 
 })
 
 it('links the coach in a graded event reward without including the bonus coin', () => {
-	const event = { ...tree, name: '教练讲习会', stats: { levelS: '主教练候选：阿希凯鲁诺·费特尔；1金币' } }
+	const event = { ...tree, name: '教练讲习会', stats: { levelS: '教练候选：阿希凯鲁诺·费特尔；1金币' } }
 	const coach = { ...tree, name: '阿希凯鲁诺·费特尔', stats: { unlock: '教练讲习会达到S级' } }
 	const staff = group('staff', [coach])
 	staff.stats = [{ key: 'unlock', label: '候选开放条件', suffix: '' }]
@@ -212,10 +212,10 @@ it('links a survival tool to the identically named research without labeling it 
 	const study = { ...tree, id: 'research-17', name: '野兽白书' }
 	const book = { ...tree, id: 'survival-16', name: study.name, stats: { development: study.name } }
 	const items = group('item', [book])
-	items.stats = [{ key: 'development', label: '生存工具研究', suffix: '' }]
+	items.stats = [{ key: 'development', label: '生存道具研究', suffix: '' }]
 	const links = catalogRelations([items, group('research', [study])])
 	assert.deepEqual(links.get(book)?.map(link => link.row), [study])
-	assert.deepEqual(links.get(study)?.map(link => link.label), ['可获得的生存工具'])
+	assert.deepEqual(links.get(study)?.map(link => link.label), ['可获得的生存道具'])
 })
 
 it('keeps full exploration and completion rewards separate for the same island', () => {
@@ -514,12 +514,12 @@ it('follows an available listing to its prerequisite without recommending unreac
 
 it('links a job change reward even when the triggering facility is unknown', () => {
 	const job = { ...tree, name: '纨绔' }
-	const quest = { ...tree, stats: { effect: '居民转职: 纨绔' }, unlock: '原表未列条件' }
+	const quest = { ...tree, stats: { effect: '居民转行: 纨绔' }, unlock: '原表未列条件' }
 	const quests = group('quest', [quest])
 	quests.stats = [{ key: 'effect', label: '后续变化', suffix: '' }]
 	const links = catalogRelations([quests, group('job', [job])])
 	assert.deepEqual(links.get(quest)?.map(link => link.row), [job])
-	assert.equal(links.get(job)?.[0].label, '转职委托')
+	assert.equal(links.get(job)?.[0].label, '转行委托')
 })
 
 it('keeps ambiguous development requirements as text across crops and animals', () => {
@@ -551,7 +551,7 @@ it('keeps repeated fusion ingredients in separate slots and links the matching r
 	const recipes = group('character', [recipe, { ...tree, name: ingredient.name }])
 	recipes.stats = [{ key: 'first', label: '素材一', suffix: '' }, { key: 'second', label: '素材二（任选一只）', suffix: '' }]
 	const monsters = group('monster', [ingredient, result])
-	monsters.stats = [{ key: 'recipe', label: '合体配方示例', suffix: '' }]
+	monsters.stats = [{ key: 'recipe', label: '合成配方示例', suffix: '' }]
 	const links = catalogRelations([recipes, monsters])
 	assert.deepEqual(links.get(recipe)?.filter(link => link.row === ingredient).map(link => link.label), ['素材一', '素材二（任选一只）'])
 	assert.equal(links.get(result)?.[0].row, recipe)
@@ -597,7 +597,7 @@ it('follows sponsorship and fan requirements without confusing names across cata
 	const matches = group('competition', [qualifier, final, { ...tree, name: sponsor.name }])
 	matches.stats = [{ key: 'entry', label: '参赛条件', suffix: '' }]
 	const sponsors = group('activity', [sponsor])
-	sponsors.stats = [{ key: 'unlock', label: '谈判开放条件', suffix: '' }]
+	sponsors.stats = [{ key: 'unlock', label: '交涉开放条件', suffix: '' }]
 	const links = catalogRelations([matches, sponsors, group('region', [fanEvent])])
 	const requirements = links.get(final)?.toSorted((a, b) => a.inline!.start - b.inline!.start)
 	assert.deepEqual(requirements?.map(link => link.row), [qualifier, sponsor, fanEvent])
@@ -841,7 +841,7 @@ it('keeps raw inn weights separate from guidebook percentages and facility bonus
 	guests.stats = [{ key: 'shops', label: '店铺与设备偏好值（原表）', suffix: '' }, { key: 'votes', label: '指南投票权重（非百分比）', suffix: '' }]
 	const salon = { ...tree, name: '美容室', stats: { compat: '年轻男性 2' } }
 	const shops = group('facility', [salon])
-	shops.stats = [{ key: 'compat', label: '基础契合度', suffix: '' }]
+	shops.stats = [{ key: 'compat', label: '基本契合度', suffix: '' }]
 	const youth = { ...tree, name: '年轻男性' }
 	const guide = { ...tree, name: '优泉' }
 	const world = { ...tree, name: '世界高级旅馆大全' }

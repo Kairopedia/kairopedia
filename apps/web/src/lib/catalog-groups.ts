@@ -16,7 +16,7 @@ export async function getCatalogGames() {
 export function getCatalogGroups({ catalogs, combos, game }: GameBundle): CatalogGroupView[] {
 	// Some games use the rating field for a category rather than a quality tier.
 	const greatLabel = pickText(combos?.ratingLabels?.great) || COMBO_RATING_LABELS.great
-	const showGreat = ['杰作', '◎ 杰作', '相性极佳', '最佳搭配', '材料◎', '完美相性'].includes(greatLabel)
+	const showGreat = ['杰作', '◎ 杰作', '相性极佳', '最佳搭配', '材料◎', '契合度完美'].includes(greatLabel)
 
 	// How many combos each entry takes part in, and how many of those are top rated.
 	const comboCounts = new Map<string, { great: number, total: number }>()
