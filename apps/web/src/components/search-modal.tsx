@@ -67,6 +67,8 @@ const QUICK_LINKS = [
 	{ href: '/about', keywords: ['about', '关于', '许可', '版权'], label: '关于与许可' },
 ] as const
 
+const foldName = (text: string) => text.toLowerCase().replace(/[\s\p{P}\p{S}]/gu, '')
+
 const ENTRY_BATCH = 20
 const GAME_PREVIEW = 5
 const subscribeHydration = () => () => {}
@@ -117,9 +119,11 @@ export function SearchModal({ games, hasNews }: SearchModalProps) {
 
 	const trimmedQuery = query.trim()
 	const terms = useMemo(() => trimmedQuery.toLowerCase().split(/\s+/), [trimmedQuery])
+	// Players type titles without their ☆, ！ or ~, so game and page matches ignore spaces, punctuation and symbols.
+	const nameTerms = useMemo(() => terms.map(foldName).filter(Boolean), [terms])
 	function matches(words: readonly string[]) {
-		const text = words.join(' ').toLowerCase()
-		return terms.every(term => text.includes(term))
+		const text = words.map(foldName).join(' ')
+		return nameTerms.every(term => text.includes(term))
 	}
 	const matchedGames = games.filter(game => matches([game.name, ...game.keywords]))
 	const comboGames = games.filter(game => game.hasCombos && matches([game.name, ...game.keywords, game.comboTitle ?? '相性辞典', '相性 组合 combos']))
