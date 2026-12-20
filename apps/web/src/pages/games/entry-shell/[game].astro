@@ -1,0 +1,119 @@
+---
+import type { GetStaticPaths } from 'astro'
+
+import { ACCENT_STYLE, buttonVariants, Card } from '@kairopedia/ui'
+import { getCollection } from 'astro:content'
+
+import GameHeader from '@/components/game-header.astro'
+import { getCatalogGames } from '@/lib/catalog-groups'
+import { getComboTabLabel } from '@/lib/data'
+
+// A game's part of its entry pages: the banner after <!--banner-->, then the entry template after <!--main-->, up to <!--end-->.
+// The edge Worker fills {{field}} with an entry's text, keeps <!--if field--> blocks when the field is set,
+// and repeats <!--each field--> blocks for every item in it. The markers are set:html because Astro drops
+// comments written directly inside components.
+export const getStaticPaths = (async () => {
+	const games = await getCatalogGames()
+	return games.map(bundle => ({
+		params: { game: bundle.game.id },
+		props: { bundle },
+	}))
+}) satisfies GetStaticPaths
+
+const { bundle } = Astro.props
+const { game } = bundle
+const relatedGuides = await getCollection('guides', entry => !entry.data.draft && entry.data.game === game.id)
+const style = ACCENT_STYLE[game.accent]
+const field = (name: string) => `{{${name}}}`
+const section = 'border-t border-kairo-border-hairline px-4 py-3'
+const heading = `font-pixel text-sm ${style.text}`
+---
+
+<html lang="zh-CN">
+	<head></head>
+	<body>
+		<Fragment set:html="<!--banner-->" />
+		<GameHeader activeTab="catalog" bundle={bundle} entry={{ href: `/games/${game.id}/catalog?type=${field('type')}`, name: field('name') }} guideCount={relatedGuides.length} />
+		<Fragment set:html="<!--main-->" />
+		<article class="mx-auto flex w-full max-w-2xl flex-col gap-4">
+			<Card className="gap-0 overflow-hidden py-0 wrap-anywhere">
+				<header class={`
+					bg-linear-to-b px-4 py-3
+					${style.bannerBg}
+				`}
+				>
+					<p class="text-xs text-kairo-ink-muted">
+						{field('typeLabel')}
+						<Fragment set:html="<!--if category-->" /> · {field('category')}<Fragment set:html="<!--/if category-->" />
+						<Fragment set:html="<!--if variant-->" /> · {field('variant')}<Fragment set:html="<!--/if variant-->" />
+					</p>
+					<h2 class="mt-1 text-xl font-semibold text-kairo-ink">{field('name')}</h2>
+					<Fragment set:html="<!--if altNames-->" />
+					<p class="mt-1 text-sm text-kairo-ink-muted">{field('altNames')}</p>
+					<Fragment set:html="<!--/if altNames-->" />
+				</header>
+				<Fragment set:html="<!--if image-->" />
+				<div class="flex overflow-x-auto bg-kairo-surface py-3">
+					<img alt={field('name')} class="mx-auto max-w-none shrink-0 pixel-art" height={field('imageHeight')} src={field('image')} width={field('imageWidth')} />
+				</div>
+				<Fragment set:html="<!--/if image-->" />
+				<Fragment set:html="<!--if unlock-->" />
+				<section class={section}>
+					<h3 class={heading}>解锁方式</h3>
+					<p class="mt-2 leading-7 whitespace-pre-line">{field('unlock')}</p>
+				</section>
+				<Fragment set:html="<!--/if unlock-->" />
+				<Fragment set:html="<!--if description-->" />
+				<section class={section}>
+					<h3 class={heading}>说明</h3>
+					<p class="mt-2 leading-7 whitespace-pre-line">{field('description')}</p>
+				</section>
+				<Fragment set:html="<!--/if description-->" />
+				<Fragment set:html="<!--if comment-->" />
+				<section class={section}>
+					<h3 class={heading}>编者吐槽</h3>
+					<p class="mt-2 leading-7">{field('comment')}</p>
+				</section>
+				<Fragment set:html="<!--/if comment-->" />
+				<Fragment set:html="<!--if otherNames-->" />
+				<section class={section}>
+					<h3 class={heading}>其他译名</h3>
+					<ul class="mt-2 space-y-1">
+						<Fragment set:html="<!--each otherNames-->" />
+						<li>{field('name')}<Fragment set:html="<!--if note-->" /><span class="ml-1.5 text-xs text-kairo-ink-muted">{field('note')}</span><Fragment set:html="<!--/if note-->" /></li>
+						<Fragment set:html="<!--/each otherNames-->" />
+					</ul>
+				</section>
+				<Fragment set:html="<!--/if otherNames-->" />
+				<Fragment set:html="<!--if stats-->" />
+				<dl class="border-t border-kairo-border-hairline text-sm">
+					<Fragment set:html="<!--each stats-->" />
+					<div class="
+						grid grid-cols-[6rem_1fr] gap-x-3 px-4 py-2
+						odd:bg-kairo-surface/60
+					"
+					>
+						<dt class="text-xs/5 font-semibold text-kairo-ink-muted">{field('label')}</dt>
+						<dd class="tabular-nums">{field('value')}</dd>
+					</div>
+					<Fragment set:html="<!--/each stats-->" />
+				</dl>
+				<Fragment set:html="<!--/if stats-->" />
+				<Fragment set:html="<!--if note-->" />
+				<p class={`
+					${section}
+					text-sm text-kairo-ink-muted
+				`}
+				>{field('note')}</p>
+				<Fragment set:html="<!--/if note-->" />
+			</Card>
+			<div class="flex flex-wrap gap-2">
+				<a class={buttonVariants({ variant: style.buttonVariant })} href={field('catalogHref')}>在词条图鉴中查看</a>
+				<Fragment set:html="<!--if comboCount-->" />
+				<a class={buttonVariants({ variant: 'outline' })} href={field('comboHref')}>{`${getComboTabLabel(bundle)} · `}{field('comboCount')} 条</a>
+				<Fragment set:html="<!--/if comboCount-->" />
+			</div>
+		</article>
+		<Fragment set:html="<!--end-->" />
+	</body>
+</html>

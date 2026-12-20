@@ -25,11 +25,13 @@ import { formatNumber } from '@/lib/site'
 interface Props {
 	activeTab: 'catalog' | 'combos' | 'faq' | 'guides' | 'overview'
 	bundle: GameBundle
+	/** A catalog entry's own page, which sits under the catalog. */
+	entry?: { href: string, name: string }
 	guideCount: number
 	guideTitle?: string
 }
 
-const { activeTab, bundle, guideCount, guideTitle } = Astro.props
+const { activeTab, bundle, entry, guideCount, guideTitle } = Astro.props
 const { game } = bundle
 
 const title = pickText(game.names)
@@ -116,9 +118,23 @@ const toolTab = activeTab === 'catalog' || activeTab === 'combos' || activeTab =
 							<BreadcrumbLink href={`/games/${game.id}`}>{title}</BreadcrumbLink>
 						</BreadcrumbItem>
 						<BreadcrumbSeparator />
-						<BreadcrumbItem>
-							<BreadcrumbPage>{activeTab === 'combos' ? comboTabLabel : activeTab === 'faq' ? '玩法问答' : '词条图鉴'}</BreadcrumbPage>
-						</BreadcrumbItem>
+						{entry
+							? (
+									<>
+										<BreadcrumbItem>
+											<BreadcrumbLink href={entry.href}>词条图鉴</BreadcrumbLink>
+										</BreadcrumbItem>
+										<BreadcrumbSeparator />
+										<BreadcrumbItem>
+											<BreadcrumbPage className="max-w-xs truncate">{entry.name}</BreadcrumbPage>
+										</BreadcrumbItem>
+									</>
+								)
+							: (
+									<BreadcrumbItem>
+										<BreadcrumbPage>{activeTab === 'combos' ? comboTabLabel : activeTab === 'faq' ? '玩法问答' : '词条图鉴'}</BreadcrumbPage>
+									</BreadcrumbItem>
+								)}
 					</>
 				)}
 				{activeTab === 'guides' && (
@@ -346,7 +362,7 @@ const toolTab = activeTab === 'catalog' || activeTab === 'combos' || activeTab =
 					</a>
 				)}
 
-				<!-- The catalog table marks the current tab, shows search matches as data-count, and switches tabs in place. -->
+				<!-- The catalog table marks the current tab, shows search matches as data-count, and switches tabs in place. On an entry page, the edge Worker marks the entry's tab. -->
 				{catalogTabs.map(({ label, type }, index) => (
 					<a
 						class={cn(
@@ -357,7 +373,7 @@ const toolTab = activeTab === 'catalog' || activeTab === 'combos' || activeTab =
 								data-count:after:content-[attr(data-count)]
 							`,
 						)}
-						data-active={activeTab === 'catalog' && index === 0 ? '' : undefined}
+						data-active={activeTab === 'catalog' && !entry && index === 0 ? '' : undefined}
 						data-catalog-tab={type}
 						href={`/games/${game.id}/catalog?type=${type}`}
 					>

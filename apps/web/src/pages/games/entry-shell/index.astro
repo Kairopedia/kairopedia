@@ -1,0 +1,10 @@
+---
+// Not a page of its own. The build moves this directory out of dist, and the edge Worker in worker/index.ts
+// builds each entry page from this shell, its game's part in [game].astro and its data in [game].json.ts.
+import BaseLayout from '@/layouts/base-layout.astro'
+---
+
+<BaseLayout description="{{summary}}" title="{{title}}">
+	<div set:html="<!--banner-->" slot="banner" />
+	<div set:html="<!--main-->" />
+</BaseLayout>

@@ -9,7 +9,10 @@ import remarkCjkFriendlyGfmStrikethrough from 'remark-cjk-friendly-gfm-strikethr
 
 export default defineConfig({
 	compressHTML: true,
-	integrations: [react(), mdx(), sitemap()],
+	integrations: [react(), mdx(), sitemap({
+		customSitemaps: ['https://kairopedia.com/sitemap-entries.xml'],
+		filter: page => !page.includes('/games/entry-shell'),
+	})],
 	markdown: {
 		processor: unified({
 			remarkPlugins: [remarkCjkFriendly, remarkCjkFriendlyGfmStrikethrough],

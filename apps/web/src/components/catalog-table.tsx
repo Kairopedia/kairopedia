@@ -76,6 +76,8 @@ export interface CatalogGroupView {
 	categoryLabel: string
 	comboPath: string
 	highlights?: string[]
+	/** Prefix of the entry pages' paths, see `hasEntryPage`. */
+	pagePath: string
 	rows: CatalogRowView[]
 	sources: SourceSite[]
 	stats: CatalogStatView[]

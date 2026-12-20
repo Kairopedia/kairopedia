@@ -9,10 +9,10 @@
 		"sync:icons": "node scripts/sync-game-icons.mjs",
 		"sync:footer": "node ../../packages/ui/scripts/sync-footer-pattern.mjs",
 		"dev": "pnpm sync:footer && pnpm sync:icons && astro dev",
-		"build": "pnpm sync:footer && pnpm sync:icons && astro build && pagefind --site dist",
-		"deploy": "cf deploy ./dist",
-		"deploy:preview": "cf previews deploy ./dist",
-		"preview": "astro preview",
+		"build": "pnpm sync:footer && pnpm sync:icons && astro build && node scripts/move-entry-shell.mjs && pagefind --site dist && vite build --config worker/vite.config.ts",
+		"deploy": "cf deploy --prebuilt",
+		"deploy:preview": "CLOUDFLARE_PREVIEW_BUILD=true vite build --config worker/vite.config.ts && cf previews deploy --prebuilt",
+		"preview": "vite preview --config worker/vite.config.ts",
 		"test": "vitest run",
 		"typecheck": "astro check",
 		"lint": "eslint"
@@ -36,6 +36,7 @@
 	},
 	"devDependencies": {
 		"@astrojs/check": "catalog:astro",
+		"@cloudflare/vite-plugin": "catalog:devtool",
 		"@types/node": "catalog:devtool",
 		"@types/react": "catalog:react",
 		"@types/react-dom": "catalog:react",
@@ -48,6 +49,7 @@
 		"remark-cjk-friendly-gfm-strikethrough": "catalog:astro",
 		"sharp": "catalog:astro",
 		"typescript": "catalog:devtool",
+		"vite": "catalog:devtool",
 		"vitest": "catalog:devtool"
 	}
 }

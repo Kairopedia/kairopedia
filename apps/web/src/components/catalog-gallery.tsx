@@ -26,6 +26,7 @@ import { useMemo, useState } from 'react'
 
 import { catalogRelations } from '@/lib/catalog-relations'
 import { catalogSearch } from '@/lib/catalog-search'
+import { hasEntryPage } from '@/lib/entry-page'
 import { formatStatValue } from '@/lib/i18n'
 import { formatNumber } from '@/lib/site'
 
@@ -284,6 +285,18 @@ export function CatalogDetail({ accent, comboLabel, group: root, groups, index, 
 						</span>
 						{active.category || group.typeLabel}
 						{active.variant && active.variant !== active.category && !active.variant.startsWith('#') && ` · ${active.variant}`}
+						{hasEntryPage(active) && (
+							<a
+								className={`
+									ml-auto inline-flex shrink-0 items-center gap-1 font-semibold
+									${style.text}
+								`}
+								href={group.pagePath + active.id}
+							>
+								词条页
+								<PixelArrowRightIcon className="size-3" />
+							</a>
+						)}
 					</div>
 					<DialogTitle aria-live="polite" className="text-base wrap-anywhere">{active.name}</DialogTitle>
 				</DialogHeader>
