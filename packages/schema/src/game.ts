@@ -99,6 +99,7 @@ export const gameSchema = verificationMetaSchema.extend({
 	layoutNote: z.string().trim().min(1).optional(),
 	layoutPresets: z.array(gridPreset).min(1).refine(list => new Set(list.map(p => p.id)).size === list.length, 'Duplicate layout preset').optional(),
 	layoutRules: z.object({
+		floorChange: z.record(z.string(), z.object({ deckOnly: z.boolean(), id: z.int(), locked: z.boolean() })).optional(),
 		keepLast: z.array(z.string()).optional(),
 		rotate: z.array(z.string()).optional(),
 	}).optional(),

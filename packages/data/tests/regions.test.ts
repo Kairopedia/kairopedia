@@ -1,6 +1,7 @@
 import type { Game } from '@kairopedia/schema'
 
 import { gameSchema } from '@kairopedia/schema'
+import { covers, terrainAllows } from '@kairopedia/schema/grid'
 import { describe, expect, it } from 'vitest'
 
 import { regions } from '../src/maps/regions.ts'
@@ -56,7 +57,38 @@ describe('regional maps', () => {
 		expect(islands.map(initial)).toEqual([408, 529, 702 + 51])
 		expect(islands[1]!.areas![3]!.rects).toHaveLength(2)
 		expect(islands[2]!.areas![4]!.rects).toContainEqual({ h: 1, w: 2, x: 51, y: 79 })
-		expect(islands[2]!.marks).toHaveLength(80)
+		expect(islands[2]!.marks!.filter(c => c.y === 79)).toHaveLength(80)
+	})
+
+	it('marks ocean separately from plot ownership on all three islands', () => {
+		const islands = regions['dream-town-island']!
+		expect(islands.map(({ areas, marks, w }) => {
+			const locked = areas!.flatMap(a => a.rects)
+			expect(marks!.every(c => c.label === '海面（可填海）')).toBe(true)
+			expect(new Set(marks!.map(c => c.y * w + c.x)).size).toBe(marks!.length)
+			return [marks!.length, marks!.filter(c => !locked.some(box => covers(box, c.x, c.y))).length]
+		})).toEqual([[1534, 59], [1446, 89], [1682, 178]])
+	})
+
+	it('allows each game’s bridge over its rivers only after opening the plot', () => {
+		const cities = regions['heian-city-story']!
+		const farm = regions['pocket-harvest']![0]!
+		expect(cities.map(c => c.marks!.length)).toEqual([96, 115, 168])
+		// map02.mab 在这两格的河流 29 上已有桥 95。
+		for (const y of [27, 28]) {
+			const rect = { h: 1, w: 1, x: 26, y }
+			expect(terrainAllows(cities[2], [], rect, 'facility:facility-b95')).toBe(true)
+			expect(terrainAllows(cities[2], [], rect, 'facility:facility-b6')).toBe(false)
+		}
+		expect(farm.marks!.filter(c => c.label === '河道')).toHaveLength(49)
+		for (const map of [...cities, farm]) {
+			const key = map === farm ? 'facility:facility-f16' : 'facility:facility-b95'
+			const river = { ...map.marks![0]!, h: 1, w: 1 }
+			const open = map.areas!.map(a => a.id)
+			expect(terrainAllows(map, [], river, key)).toBe(false)
+			expect(terrainAllows(map, open, river, key)).toBe(true)
+			expect(terrainAllows(map, open, river)).toBe(false)
+		}
 	})
 
 	it('allows either route across rows and separates the clubhouse', () => {

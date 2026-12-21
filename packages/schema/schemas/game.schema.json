@@ -558,6 +558,33 @@
 		"layoutRules": {
 			"type": "object",
 			"properties": {
+				"floorChange": {
+					"type": "object",
+					"propertyNames": {
+						"type": "string"
+					},
+					"additionalProperties": {
+						"type": "object",
+						"properties": {
+							"deckOnly": {
+								"type": "boolean"
+							},
+							"id": {
+								"type": "integer",
+								"minimum": -9007199254740991,
+								"maximum": 9007199254740991
+							},
+							"locked": {
+								"type": "boolean"
+							}
+						},
+						"required": [
+							"deckOnly",
+							"id",
+							"locked"
+						]
+					}
+				},
 				"keepLast": {
 					"type": "array",
 					"items": {

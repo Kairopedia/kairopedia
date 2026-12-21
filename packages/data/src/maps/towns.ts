@@ -27,7 +27,7 @@ function town(id: string, label: string, index: number, rows: number[][]) {
 		label,
 		layer: id,
 		marks,
-		note: '开局地形不含剧情建筑。普通建筑须放在同一高度的平地上。已填水或整平可切到自定义画布。',
+		note: '开局地形不含剧情建筑。普通建筑须放在同一高度的平地上。升高会同时调整周围坡地。',
 		origin: { x: 2, y: 2 },
 		source: `Switch 版开局地图：global-metadata.dat 字符串 ${index}（从 0 计），四边各去 2 格`,
 		w: rows[0]!.length,

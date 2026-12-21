@@ -1,5 +1,7 @@
 import type { Game } from '@kairopedia/schema'
 
+import { islandRows } from './islands.ts'
+
 type Preset = NonNullable<Game['layoutPresets']>[number]
 type Area = NonNullable<Preset['areas']>[number]
 type Box = [x: number, y: number, w: number, h: number]
@@ -112,10 +114,11 @@ function island(index: number, w: number, areas: Area[]): Preset {
 		id: `island-${index}`,
 		label: `岛屿 ${index + 1}`,
 		layer: `island-${index}`,
+		marks: islandRows[index]!.flatMap((row, y) => [...row].flatMap((tile, x) => tile === '~' ? [{ label: '海面（可填海）', x, y }] : [])),
+		note: '开放地块不等于填海。海面需解锁填海并支付费用后才能用作草地。',
 		origin: { x: 0, y: 0 },
-		source: `map_0${index}.map 第 5 列、Map.IsArea`,
+		source: `map_0${index}.map 第 1、5 列、Map.IsArea、GameForm.TouchEvent_ChangeLayer`,
 		w,
-		...(index === 2 && { marks: cells('海面（可填海）', [0, 79, 80, 1]), note: '末行前 51 格已开放，但需填海。其他行未标海面。' }),
 	}
 }
 
@@ -296,8 +299,10 @@ export const regions: Record<string, NonNullable<Game['layoutPresets']>> = {
 		label: `古都 ${i + 1}`,
 		layer: `city-${i}`,
 		marks: rivers.split(' ').flatMap((row, y) => [...row].map(col => ({ label: '河流', x: Number.parseInt(col, 32), y }))),
+		note: '在河流上架桥需先研究桥的图纸。',
 		origin: { x: 3, y: 3 },
-		source: `map0${i}.mab、Area.CanOpen、OpenArea`,
+		source: `map0${i}.mab、Area.CanOpen、OpenArea、chips.txt 桥 95 的 ground=29`,
+		terrainOnly: { 河流: ['facility:facility-b95'] },
 		w: 32,
 	})),
 	'hot-springs-story-2': [{
@@ -336,12 +341,14 @@ export const regions: Record<string, NonNullable<Game['layoutPresets']>> = {
 		layer: 'farm',
 		marks: [
 			...cells('河道', [7, 0, 1, 7], [0, 7, 8, 1], [13, 0, 1, 16], [7, 16, 7, 1], [7, 17, 1, 11]),
-			...cells('入口', [10, 0, 3, 1]),
+			...cells('入口左', [10, 0, 1, 1]),
+			...cells('入口中', [11, 0, 1, 1]),
+			...cells('入口右', [12, 0, 1, 1]),
 		],
-		note: '相邻购地另需达成各区条件。河道仅允许放置桥梁。',
+		note: '相邻购地另需达成各区条件。河道只允许架桥，北侧三格为原图出入口预留。',
 		origin: { x: 0, y: 1 },
 		source: 'map00.map 第一、三层、place.txt、UpdateHiddenAreaState',
-		terrainOnly: { 河道: ['facility:facility-f16'] },
+		terrainOnly: { 入口中: ['facility:facility-f135'], 入口右: ['facility:facility-f137'], 入口左: ['facility:facility-f136'], 河道: ['facility:facility-f16'] },
 		w: 28,
 	}],
 	'shiny-ski-resort': [

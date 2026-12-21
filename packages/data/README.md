@@ -45,7 +45,9 @@ kairosoft-assets/                 # 私有子模块（© Kairosoft，不适用 C
 
 坐标从左上角 0 开始。`layer` 区分独立画布；同层切档按 `origin` 的差值平移，游轮 `insert` 记录从哪一行开始累计插入多少行。`blocked` 表示当前档不可用的格，`marks` 只标记地形或初始物件。城镇另用 `heights` 和 `water` 检查普通建筑的平地条件。`areas` 记录可选分区，由矩形并集构成；`requires` 中任一区已开即可，布局的 `open` 保存已开区 ID。自定义尺寸不继承地形和障碍。参见[坐标与障碍](layout-geometry.md)和[游戏内判定](layout-placement.md)，规划器不模拟剧情、费用、施工、住户及实时地形变化。
 
-`marks` 默认只提示。`terrainOnly` 按标记名列出允许覆盖的 `type:id`，检查设施所占的每一格。`obstacle.label` 指向成组清除的标记，`locked` 为真时不可清除。布局的 `obstacles: true` 表示保留这组障碍，旧链接未指定时按已清除处理，锁定档除外。固定的 `blocked` 不受影响。
+`marks` 默认只提示。`terrainOnly` 按标记名列出允许覆盖的 `type:id`，检查设施所占的每一格。公寓未分组格（含门）按室内检查。农场按原图为 136、135、137 预留三格入口。`obstacle.label` 指向成组清除的标记，`locked` 为真时不可清除。布局的 `obstacles: true` 表示保留这组障碍，旧链接未指定时按已清除处理，锁定档除外。固定的 `blocked` 不受影响。
+
+`terrain` 仅保存相对预设的改动，键为本图 `y * w + x`。都市岛填海、森丘局部清河写 0；两款城镇写 `H + 100 × A`（空地、道路、水域的 A 分别为 0、1、2），不区分道路材质。分享链接将连续同值格压缩为 `[起点, 长度, 值]`。海洋盛宴的地板由 `layoutRules.floorChange` 和当前设施逐格推导，不写入 `terrain`。
 
 `layouts/start.json`（`id: start`）记录可手动载入的开局，和演示布局分开。`layoutRules.rotate` 是允许旋转的词条列表，`keepLast` 限制预设下单件拆除。长方形用宽高表示方向，正方形另用 `turned: true` 记录转向。海洋盛宴的两份列表与残骸坐标见 `src/maps/baratie.ts`。
 

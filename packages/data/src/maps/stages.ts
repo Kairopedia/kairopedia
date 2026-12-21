@@ -18,7 +18,7 @@ function series(
 	sizes: Size[],
 	source: string,
 	originAt: (w: number, h: number, index: number) => { x: number, y: number },
-	options: { blocked?: Cell[], labels?: string[], marks?: Cell[], note?: string, obstacle?: (index: number) => { label: string, locked?: boolean } } = {},
+	options: { blocked?: Cell[], labels?: string[], marks?: Cell[], note?: string, obstacle?: (index: number) => { label: string, locked?: boolean }, terrainOnly?: Record<string, string[]> } = {},
 ) {
 	return sizes.map(([w, h], index) => {
 		const origin = originAt(w, h, index)
@@ -37,6 +37,7 @@ function series(
 			...(options.obstacle && { obstacle: options.obstacle(index) }),
 			origin,
 			source,
+			...(options.terrainOnly && { terrainOnly: options.terrainOnly }),
 			w,
 		}
 	})
@@ -145,8 +146,9 @@ export const stages: Record<string, NonNullable<Game['layoutPresets']>> = {
 			[38, 38],
 		], 'Switch map00.mab、kenkyuu.txt 0–6', bottomRight(39, 39), {
 			marks: rectangle('河流', 20, 22, 20, 2),
-			note: '普通新档。购地两次后可研究推土机，完成后才能拆除自然河流。',
+			note: '河上可架桥。购地两次并完成推土机研究后，可逐格或整条清河。',
 			obstacle: index => ({ label: '河流', locked: index < 2 }),
+			terrainOnly: { 河流: ['facility:facility-c327'] },
 		}),
 		...series('shop', '商店', [[17, 17], [19, 19], [21, 21], [23, 23], [25, 25], [27, 27]], 'Switch GameMap.CheckLot2、kenkyuu.txt 10–14', bottomRight(28, 28)),
 	],

@@ -11,6 +11,7 @@ import { towns } from '../../../packages/data/src/maps/towns.ts'
 import { resizeRects } from '@/lib/layout-coordinates'
 import { changeBoard, counts, decodePlan, encodePlan, fits, isProtected } from '@/lib/layout-plan'
 import { packPreset, unpackPreset } from '@/lib/layout-presets'
+import { editTerrain, restaurantFloor, visibleTerrain } from '@/lib/layout-terrain'
 
 const tile = { h: 1, key: 'facility:chair', w: 1, x: 2, y: 2 }
 
@@ -50,11 +51,82 @@ it('checks river permissions across every cell and respects the bulldozer prereq
 	const plan = { ...board(farm), open: resolveAreas(farm, farm.areas!.map(area => area.id)) }
 	expect(fits(plan, { ...tile, w: 2, x: 6, y: 20 })).toBe(false)
 	expect(fits(plan, { ...tile, key: 'facility:facility-f16', x: 7, y: 20 })).toBe(true)
+	expect(fits(plan, { ...tile, w: 2, x: 9, y: 0 })).toBe(false)
+	expect(fits(plan, { ...tile, key: 'facility:facility-f136', x: 10, y: 0 })).toBe(true)
 	const camp = stages['forest-camp-story']!
 	const river = { ...tile, x: 10, y: 8 }
 	expect(fits({ ...board(camp[1]!), obstacles: false }, river)).toBe(false)
 	expect(fits({ ...board(camp[2]!), obstacles: true }, river)).toBe(false)
 	expect(fits({ ...board(camp[2]!), obstacles: false }, river)).toBe(true)
+})
+
+it('moves partial river edits with the camp and drops them before the bulldozer unlock', () => {
+	const maps = stages['forest-camp-story']!
+	const plan = { ...board(maps[2]!), obstacles: true }
+	const river = { ...tile, x: 10, y: 8 }
+	expect(fits(plan, { ...river, key: 'facility:facility-c327' })).toBe(true)
+	const terrain = editTerrain(plan, 'drain', river)
+	if (typeof terrain === 'string')
+		throw new TypeError(terrain)
+	const next = changeBoard({ ...plan, terrain }, maps[3]!, maps[3], undefined)
+	expect(next.terrain).toEqual({ 254: 0 })
+	expect(fits(next, { ...river, x: 14 })).toBe(true)
+	expect(fits(next, { ...river, x: 14, y: 9 })).toBe(false)
+	expect(changeBoard(next, maps[1]!, maps[1], undefined).terrain).toBeUndefined()
+})
+
+it('keeps reclaimed land per island across links and refuses to flood occupied cells', () => {
+	const maps = regions['dream-town-island']!
+	const preset = maps[2]!
+	const sea = { ...tile, w: 2, x: 49, y: 79 }
+	const plan = { ...board(preset), tiles: [] }
+	expect(fits(plan, sea)).toBe(false)
+	expect(typeof editTerrain(plan, 'reclaim', { ...sea, x: 50 })).toBe('string')
+	const terrain = editTerrain(plan, 'reclaim', sea)
+	if (typeof terrain === 'string')
+		throw new TypeError(terrain)
+	const next = changeBoard({ ...plan, terrain }, maps[0]!, maps[0], undefined)
+	const saved = decodePlan(encodePlan(next, undefined), maps, undefined)!
+	expect(saved.terrain).toBeUndefined()
+	const back = changeBoard(saved, preset, preset, undefined)
+	expect(fits(back, sea)).toBe(true)
+	expect(typeof editTerrain({ ...back, tiles: [sea] }, 'restore', sea)).toBe('string')
+	expect(editTerrain(back, 'restore', sea)).toEqual({})
+	expect(decodePlan(encodePlan({ ...back, terrain: { 6369: 20 } }, undefined), maps, undefined)).toBeNull()
+})
+
+it('checks both sides of the apartment corridor boundary', () => {
+	const plan = { ...board(floors['dream-house-days']![0]!), tiles: [] }
+	const corridor = { ...tile, key: 'facility:chip-83', x: 1 }
+	expect(fits(plan, corridor)).toBe(true)
+	expect(fits(plan, { ...corridor, w: 2 })).toBe(false)
+	expect(fits(plan, { ...corridor, key: 'facility:chip-252', w: 2 })).toBe(true)
+})
+
+it('uses edited town ground for roads, water, slopes and multi-cell buildings', () => {
+	const preset = { ...towns['venture-towns']![0]!, h: 5, heights: Array.from<number>({ length: 25 }).fill(0), marks: [], w: 5, water: [] }
+	const plan = { ...board(preset), tiles: [] }
+	expect(editTerrain(plan, 'road', { ...tile, w: 2 })).toEqual({ 12: 100, 13: 100 })
+	expect(editTerrain(plan, 'water', tile)).toEqual({ 12: 200 })
+	expect(fits({ ...plan, terrain: { 12: 200 } }, { ...tile, w: 2, x: 1 })).toBe(false)
+	expect(typeof editTerrain({ ...plan, terrain: { 11: 100 } }, 'raise', tile)).toBe('string')
+	const terrain = editTerrain(plan, 'raise', tile)
+	if (typeof terrain === 'string')
+		throw new TypeError(terrain)
+	expect(terrain[12]).toBe(20)
+	expect(fits({ ...plan, terrain }, tile)).toBe(true)
+	expect(fits({ ...plan, terrain }, { ...tile, w: 2 })).toBe(false)
+})
+
+it('shows locked floors and restores the original floor after moving facilities', () => {
+	const preset = { blocked: [], h: 21, id: 'ship', label: '船', source: 'test', w: 22, ...restaurantDebris({ h: 21, w: 22 }) }
+	const plan = { ...board(preset), obstacles: true }
+	const marks = visibleTerrain(plan)!.marks!
+	expect(marks.filter(cell => cell.label === '残骸')).toHaveLength(49)
+	expect(marks.filter(cell => cell.label === '室内地板')).toHaveLength(217)
+	const locked = restaurantFloor(preset, [{ ...tile, key: 'facility:chip-1120' }], restaurantRules!)
+	expect(locked.get(46)).toBe('蛋糕岛地板（锁定）')
+	expect(restaurantFloor(preset, [], restaurantRules!).has(46)).toBe(false)
 })
 
 it('restores generated maps by id, including equal-sized expansion stages', () => {

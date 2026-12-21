@@ -9,7 +9,7 @@ import process from 'node:process'
 import { fileURLToPath } from 'node:url'
 
 import { catalogFileSchema, combosFileSchema, gameSchema, layoutFileSchema, officialMediaSchema } from '@kairopedia/schema'
-import { canRotate, resolveAreas, terrainAllows } from '@kairopedia/schema/grid'
+import { canRotate, resolveAreas, terrainAllows, validTerrain } from '@kairopedia/schema/grid'
 
 import { restaurantDebris, restaurantRules } from './maps/baratie.ts'
 import { floors } from './maps/floors.ts'
@@ -132,6 +132,9 @@ function layoutIssues(layout: LayoutFile, game: Game, catalogIdSets: Map<Catalog
 		issues.push(`Unknown or mismatched layout preset "${layout.preset}"`)
 	}
 	const blocked = new Set(preset?.blocked.map(cell => `${cell.x},${cell.y}`))
+	if (layout.terrain && !validTerrain(preset, layout.terrain)) {
+		issues.push('Invalid terrain edits for layout preset')
+	}
 	if (layout.obstacles && !preset?.obstacle) {
 		issues.push('No removable obstacles on this map')
 	}
@@ -194,7 +197,7 @@ function layoutIssues(layout: LayoutFile, game: Game, catalogIdSets: Map<Catalog
 				taken.set(cell, index)
 			}
 		}
-		if (!terrainAllows(preset, open, tile, key, layout.obstacles)) {
+		if (!terrainAllows(preset, open, tile, key, layout.obstacles, layout.terrain)) {
 			issues.push(`${where} crosses locked land, incompatible terrain or different elevations`)
 		}
 	})
@@ -423,6 +426,7 @@ export async function validateGamesDir(gamesDir = GAMES_DIR, assetsDir = ASSETS_
 			issues.push({ file: rel('game.json'), message: `Unknown layoutMarkerType "${game.layoutMarkerType}"` })
 		}
 		const ruleKeys = [
+			...Object.keys(game.layoutRules?.floorChange ?? {}),
 			...game.layoutRules?.rotate ?? [],
 			...game.layoutRules?.keepLast ?? [],
 			...game.layoutPresets?.flatMap(preset => Object.values(preset.terrainOnly ?? {}).flat()) ?? [],

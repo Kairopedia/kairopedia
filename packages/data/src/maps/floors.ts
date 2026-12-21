@@ -80,6 +80,30 @@ const cruise = cruiseEnds.flatMap((ends, stage) => {
 	})
 })
 
+// DX chips.txt: buildGround_ (column 49), grouped by mask. Catalog IDs follow column 1, not row order.
+const roomChips: [number, number[]][] = [
+	[1, [83, 126, 147, 148]],
+	[2, [1, 2, 3, 4, 38, 254, 255, 256, 257]],
+	[6, [12, 146]],
+	[8, [14, 17, 20, 21, 22, 23, 24, 25, 26, 29, 30, 31]],
+	[8, [70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 84, 85, 86, 87, 88, 89]],
+	[8, [90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 104, 107, 108, 109]],
+	[8, [110, 111, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 127, 128, 129]],
+	[8, [130, 131, 132, 133, 134, 135, 136, 140, 141, 143, 144, 145, 149, 150, 151, 152, 153, 154, 155]],
+	[8, [160, 161, 162, 163, 164, 165, 170, 171, 172, 173, 174, 175, 176, 177, 183, 184, 185]],
+	[8, [200, 201, 202, 203, 204, 205, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229]],
+	[8, [240, 241, 250, 251, 258, 259, 260, 261, 262, 263]],
+	[9, [252]],
+	[12, [142]],
+	[14, [105, 106, 112, 113, 253]],
+]
+
+function allowedChips(bit: number) {
+	return roomChips.flatMap(([mask, ids]) => mask & bit ? ids.map(id => `facility:chip-${id}`) : [])
+}
+
+const roomTerrain = { 室内: allowedChips(8), 走廊: allowedChips(1), 阳台: allowedChips(4), 阳台底: allowedChips(2) }
+
 // Interior doors (model 17) sit on individual cells, independent of the 2×2 floor tiles.
 const interiorDoors: Record<number, [number, number][]> = {
 	4: [[4, 6]],
@@ -128,7 +152,8 @@ const rooms = [
 			return terrain[tile] ?? (x % 2 && y % 2 ? doors[tile] ?? '' : '')
 		}),
 		note: '门标在模板锚点，左门出口向右一格，下门出口向下一格。走廊和阳台按家具权限判定。',
-		source: `Switch DX roomdata.txt ID ${index + 4}、Map.LoadMap`,
+		source: `Switch DX roomdata.txt ID ${index + 4}、Map.LoadMap、chips.txt 第 49 列、IsBuildPossible`,
+		terrainOnly: roomTerrain,
 		w,
 	}
 })

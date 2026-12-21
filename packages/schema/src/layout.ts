@@ -60,10 +60,11 @@ export const layoutFileSchema = verificationMetaSchema.extend({
 	open: z.array(z.string()).optional(),
 	preset: slugSchema.optional(),
 	summary: localizedTextSchema.optional(),
-	tiles: z.array(layoutTileSchema).min(1),
+	terrain: z.record(z.string().regex(/^(?:0|[1-9]\d*)$/), z.int().nonnegative()).optional(),
+	tiles: z.array(layoutTileSchema),
 	title: localizedTextSchema,
 	zones: z.array(layoutZoneSchema).default([]),
-})
+}).refine(layout => layout.tiles.length || Object.keys(layout.terrain ?? {}).length, 'A layout needs a tile or a terrain edit')
 
 export type LayoutCredit = z.infer<typeof layoutCreditSchema>
 export type LayoutFile = z.infer<typeof layoutFileSchema>

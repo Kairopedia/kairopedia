@@ -25,7 +25,7 @@ describe('validateGamesDir', () => {
 		expect(new Set(restaurant.game.layoutRules?.rotate).size).toBe(100)
 		expect(new Set(restaurant.game.layoutRules?.keepLast).size).toBe(17)
 		for (const map of restaurant.game.layoutPresets!) {
-			expect(new Set(map.marks?.map(cell => `${cell.x},${cell.y}`)).size).toBe(49)
+			expect(new Set(map.marks?.filter(cell => cell.label === '残骸').map(cell => `${cell.x},${cell.y}`)).size).toBe(49)
 		}
 		const pens = games.get('zoo-park-story')?.catalogs.facility?.items.filter(item => item.names['zh-Hans'] === '饲养圈4格')
 		expect(pens?.map(item => item.stats?.size).sort()).toEqual(['2×2', '4×1'])

@@ -1,7 +1,7 @@
 import type { Game } from '@kairopedia/schema'
-import type { Preset, Rect } from '@kairopedia/schema/grid'
+import type { Preset, Rect, TerrainEdits } from '@kairopedia/schema/grid'
 
-import { MAX_SIDE, overlaps, resolveAreas, terrainAllows } from '@kairopedia/schema/grid'
+import { landOpen, MAX_SIDE, overlaps, resolveAreas, terrainAllows, validTerrain } from '@kairopedia/schema/grid'
 
 import { linkRect, resizeRects } from '@/lib/layout-coordinates'
 
@@ -13,6 +13,7 @@ export interface Board {
 	obstacles?: boolean
 	open?: string[]
 	preset?: Preset | undefined
+	terrain?: TerrainEdits
 	tiles: Tile[]
 	zones: Zone[]
 }
@@ -26,7 +27,7 @@ function inside({ h, w, x, y }: Rect, grid: Board['grid']) {
 }
 
 export function fits(plan: Board, rect: Tile, ignore?: number): boolean {
-	return inside(rect, plan.grid) && terrainAllows(plan.preset, plan.open, rect, rect.key, plan.obstacles)
+	return inside(rect, plan.grid) && terrainAllows(plan.preset, plan.open, rect, rect.key, plan.obstacles, plan.terrain)
 		&& plan.tiles.every((tile, index) => index === ignore || !overlaps(tile, rect))
 }
 
@@ -45,7 +46,7 @@ export function changeBoard(plan: PlannerPlan, grid: Board['grid'], preset: Pres
 	}
 	if (switching) {
 		next.layers = layers.filter(board => board !== source)
-		if (current.tiles.length || current.zones.length || current.open?.length || current.preset?.obstacle) {
+		if (current.tiles.length || current.zones.length || current.open?.length || current.preset?.obstacle || current.terrain) {
 			next.layers.push(current)
 		}
 	}
@@ -58,6 +59,12 @@ export function changeBoard(plan: PlannerPlan, grid: Board['grid'], preset: Pres
 		}
 		const from = preset && source.preset ? source.preset : source.grid
 		const to = preset && source.preset ? preset : grid
+		if (source.terrain && preset && !preset.obstacle?.locked) {
+			const cells = Object.entries(source.terrain).map(([i, code]) => ({ code, h: 1, w: 1, x: Number(i) % from.w, y: Math.floor(Number(i) / from.w) }))
+			const kept = resizeRects(cells, from, to, anchor).filter(cell => landOpen(preset, next.open, cell))
+			if (kept.length)
+				next.terrain = Object.fromEntries(kept.map(cell => [cell.y * to.w + cell.x, cell.code]))
+		}
 		for (const tile of resizeRects(source.tiles, from, to, anchor)) {
 			if (fits(next, tile)) {
 				next.tiles.push(tile)
@@ -70,13 +77,25 @@ export function changeBoard(plan: PlannerPlan, grid: Board['grid'], preset: Pres
 
 export function counts(plan: PlannerPlan) {
 	const boards = [plan, ...plan.layers ?? []]
-	return { tiles: boards.reduce((n, board) => n + board.tiles.length, 0), zones: boards.reduce((n, board) => n + board.zones.length, 0) }
+	return {
+		terrain: boards.reduce((n, board) => n + Object.keys(board.terrain ?? {}).length, 0),
+		tiles: boards.reduce((n, board) => n + board.tiles.length, 0),
+		zones: boards.reduce((n, board) => n + board.zones.length, 0),
+	}
 }
 
 function pack(board: Board, anchor: Game['layoutAnchor']) {
 	const toLink = <T extends Rect>(rect: T) => linkRect(board.grid, rect, board.preset && anchor)
+	const edits: [number, number, number][] = []
+	for (const [i, code] of Object.entries(board.terrain ?? {})) {
+		const last = edits.at(-1)
+		if (last && last[2] === code && last[0] + last[1] === Number(i))
+			last[1]++
+		else edits.push([Number(i), 1, code])
+	}
 	return {
 		b: board.obstacles || undefined,
+		e: edits.length ? edits : undefined,
 		g: [board.grid.w, board.grid.h] as const,
 		o: board.open,
 		p: board.preset?.id,
@@ -104,6 +123,16 @@ function unpack(data: Packed, presets: Preset[], anchor: Game['layoutAnchor']): 
 	}
 	const grid = { h, w }
 	const preset = presets.find(item => item.id === data.p && item.w === w && item.h === h)
+	const terrain: TerrainEdits = {}
+	let end = 0
+	for (const [i, length, code] of data.e ?? []) {
+		if (!Number.isInteger(i) || !Number.isInteger(length) || i < end || length < 1 || i + length > w * h)
+			throw new Error('Invalid terrain range')
+		end = i + length
+		for (let cell = i; cell < end; cell++) terrain[cell] = code
+	}
+	if (end && !validTerrain(preset, terrain))
+		throw new Error('Invalid terrain')
 	const fromLink = <T extends Rect>(rect: T) => {
 		if (!inside(rect, grid)) {
 			throw new Error('Invalid rectangle')
@@ -115,6 +144,7 @@ function unpack(data: Packed, presets: Preset[], anchor: Game['layoutAnchor']): 
 		...(preset?.obstacle && { obstacles: preset.obstacle.locked || data.b === true }),
 		...(preset?.areas && { open: resolveAreas(preset, data.o ?? []) }),
 		preset,
+		...(end && { terrain }),
 		tiles: data.t.map(([key, x, y, w, h, turned]) => {
 			if (typeof key !== 'string') {
 				throw new TypeError('Invalid piece')

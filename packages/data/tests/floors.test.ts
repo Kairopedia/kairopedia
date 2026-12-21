@@ -3,6 +3,7 @@ import type { Game } from '@kairopedia/schema'
 import { gameSchema } from '@kairopedia/schema'
 import { describe, expect, it } from 'vitest'
 
+import apartment from '../games/dream-house-days/facility.json'
 import { floors } from '../src/maps/floors.ts'
 
 type Preset = NonNullable<Game['layoutPresets']>[number]
@@ -56,6 +57,23 @@ describe('floor presets', () => {
 		expect(rooms[11]!.marks!.filter(c => c.label === '左门' || c.label === '右门').map(c => [c.x, c.y])).toEqual([[13, 5], [3, 13]])
 		expect(rooms[11]!.marks!.filter(c => c.label === '室内门').map(c => [c.x, c.y])).toEqual([[8, 3], [8, 9]])
 		expect(rooms[12]!.marks!.filter(c => c.label === '阳台')).toHaveLength(32)
+	})
+
+	it('applies DX ground permissions to every room using the 149 facility keys', () => {
+		const rooms = floors['dream-house-days']!
+		const rules = rooms[0]!.terrainOnly!
+		for (const room of rooms)
+			expect(room.terrainOnly).toEqual(rules)
+		const keys = apartment.items.map(item => `facility:${item.id}`)
+		expect(keys).toHaveLength(149)
+		expect(new Set(Object.values(rules).flat())).toEqual(new Set(keys))
+		const ids = (label: string) => rules[label]!.map(key => Number(key.slice('facility:chip-'.length))).sort((a, b) => a - b)
+		expect(ids('走廊')).toEqual([83, 126, 147, 148, 252])
+		expect(ids('阳台底')).toEqual([1, 2, 3, 4, 12, 38, 105, 106, 112, 113, 146, 253, 254, 255, 256, 257])
+		expect(ids('阳台')).toEqual([12, 105, 106, 112, 113, 142, 146, 253])
+		expect(ids('室内')).toHaveLength(134)
+		const outside = new Set(['走廊', '阳台底', '阳台'].flatMap(ids))
+		expect(ids('室内').filter(id => outside.has(id))).toEqual([105, 106, 112, 113, 142, 252, 253])
 	})
 
 	it('fills station gaps only between compatible floors and reserves rebuilt exits', () => {

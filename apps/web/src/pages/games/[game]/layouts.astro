@@ -106,6 +106,7 @@ function toSeed(first: typeof layouts[number] | undefined): PlannerSeed | undefi
 			...(first.obstacles && { obstacles: true }),
 			...(first.open && { open: first.open }),
 			preset: game.layoutPresets?.find(preset => preset.id === first.preset),
+			...(first.terrain && { terrain: first.terrain }),
 			tiles: first.tiles.flatMap(({ h, ref, turned, w, x, y }) => ref ? [{ h, key: `${ref.type}:${ref.id}`, ...(turned && { turned }), w, x, y }] : []),
 			zones: first.zones.map(zone => ({
 				...(zone.floor && { floorKey: `${zone.floor.type}:${zone.floor.id}` }),
