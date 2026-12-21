@@ -12,6 +12,9 @@ describe('validateGamesDir', () => {
 		const result = await validateGamesDir(GAMES_DIR)
 		expect(result.issues).toEqual([])
 		expect(result.bundles.length).toBeGreaterThan(0)
+		for (const { game } of result.bundles.filter(({ game }) => game.layoutLinks || game.id === 'high-sea-saga')) {
+			expect(game.layoutPresets?.length, game.id).toBeGreaterThan(0)
+		}
 	})
 
 	it('distinguishes facility footprints, variable routes and shelf slots', async () => {

@@ -1,11 +1,16 @@
 import type { AccentColor, ComboRating, Game } from '@kairopedia/schema'
+import type { Preset, Rect } from '@kairopedia/schema/grid'
 import type { BadgeProps } from '@kairopedia/ui'
 import type { CSSProperties, KeyboardEvent, PointerEvent } from 'react'
 
-import { ACCENT_STYLE, Badge, Button, Card, CardContent, cn, Dialog, DialogBody, DialogFooter, DialogHeader, DialogPopup, DialogTitle, Input } from '@kairopedia/ui'
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import type { PlannerPlan } from '@/lib/layout-plan'
 
-import { linkRect, resizeRects } from '@/lib/layout-coordinates'
+import { canRotate, covers, MAX_SIDE, overlaps } from '@kairopedia/schema/grid'
+import { ACCENT_STYLE, Badge, Button, Card, CardContent, cn, Dialog, DialogBody, DialogFooter, DialogHeader, DialogPopup, DialogTitle, Input } from '@kairopedia/ui'
+import { memo, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
+
+import { changeBoard, counts, decodePlan, encodePlan, fits } from '@/lib/layout-plan'
+import { unpackPreset } from '@/lib/layout-presets'
 
 /** One placeable catalog entry. `key` is `type:id`. */
 export interface PlannerPiece {
@@ -27,31 +32,7 @@ export interface PlannerCombo {
 	rating: ComboRating
 }
 
-interface Tile {
-	h: number
-	key: string
-	w: number
-	x: number
-	y: number
-}
-
-interface Zone {
-	floorKey?: string
-	h: number
-	label: string
-	w: number
-	x: number
-	y: number
-}
-
-type Preset = NonNullable<Game['layoutPresets']>[number]
-
-export interface PlannerPlan {
-	grid: { h: number, w: number }
-	preset?: Preset | undefined
-	tiles: Tile[]
-	zones: Zone[]
-}
+type Tile = PlannerPlan['tiles'][number]
 
 export interface PlannerSeed {
 	credit: { author: string, note?: string, url?: string }
@@ -66,16 +47,16 @@ interface Props {
 	combos: PlannerCombo[]
 	/** Pieces that can cover a zone's floor, such as tatami or tiles. */
 	floorKeys: string[]
+	game: string
 	markerType?: Game['layoutMarkerType']
 	pieces: PlannerPiece[]
-	presets?: Game['layoutPresets']
+	presets?: Parameters<typeof unpackPreset>[0][]
 	ratingLabels: Record<ComboRating, string>
 	seed?: PlannerSeed
 }
 
 type Mode = { key: string, kind: 'place', rotated: boolean } | { kind: 'select' } | { kind: 'zone' }
 type Selection = null | { index: number, kind: 'tile' | 'zone' }
-interface Rect { h: number, w: number, x: number, y: number }
 
 const RATING_BADGE: Record<ComboRating, NonNullable<BadgeProps['variant']>> = {
 	bad: 'rose',
@@ -87,7 +68,6 @@ const RATING_BADGE: Record<ComboRating, NonNullable<BadgeProps['variant']>> = {
 }
 
 const MIN_SIDE = 1
-const MAX_SIDE = 70
 
 function categoryHue(category = ''): number {
 	let hash = 0
@@ -99,76 +79,6 @@ function categoryHue(category = ''): number {
 
 function place({ h, w, x, y }: Rect): CSSProperties {
 	return { gridColumn: `${x + 1} / span ${w}`, gridRow: `${y + 1} / span ${h}` }
-}
-
-function covers(rect: Rect, x: number, y: number): boolean {
-	return x >= rect.x && x < rect.x + rect.w && y >= rect.y && y < rect.y + rect.h
-}
-
-function overlaps(a: Rect, b: Rect): boolean {
-	return a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h
-}
-
-function fits(plan: PlannerPlan, rect: Rect, ignore?: number): boolean {
-	return rect.x >= 0 && rect.y >= 0 && rect.x + rect.w <= plan.grid.w && rect.y + rect.h <= plan.grid.h
-		&& !plan.preset?.blocked.some(cell => covers(rect, cell.x, cell.y))
-		&& plan.tiles.every((tile, index) => index === ignore || !overlaps(tile, rect))
-}
-
-function clampSide(value: number): number {
-	return Math.min(MAX_SIDE, Math.max(MIN_SIDE, Math.round(value) || MIN_SIDE))
-}
-
-function toBase64Url(text: string): string {
-	let binary = ''
-	for (const byte of new TextEncoder().encode(text)) {
-		binary += String.fromCodePoint(byte)
-	}
-	return btoa(binary).replaceAll('+', '-').replaceAll('/', '_').replace(/=+$/, '')
-}
-
-function fromBase64Url(text: string): string {
-	const binary = atob(text.replaceAll('-', '+').replaceAll('_', '/'))
-	return new TextDecoder().decode(Uint8Array.from(binary, char => char.codePointAt(0)!))
-}
-
-/** The plan in the address, so a link brings it back. */
-function encodePlan(plan: PlannerPlan, anchor: Game['layoutAnchor']): string {
-	const toLink = <T extends Rect>(rect: T) => linkRect(plan.grid, rect, plan.preset && anchor)
-	return toBase64Url(JSON.stringify({
-		g: [plan.grid.w, plan.grid.h],
-		p: plan.preset?.id,
-		t: plan.tiles.map(toLink).map(tile => [tile.key, tile.x, tile.y, tile.w, tile.h]),
-		v: 1,
-		z: plan.zones.map(toLink).map(zone => [zone.x, zone.y, zone.w, zone.h, zone.label, zone.floorKey ?? '']),
-	}))
-}
-
-function decodePlan(text: string, pieces: Map<string, PlannerPiece>, presets: Preset[], anchor: Game['layoutAnchor']): null | PlannerPlan {
-	try {
-		const data = JSON.parse(fromBase64Url(text)) as { g: [number, number], p?: string, t: [string, number, number, number, number][], v: number, z: [number, number, number, number, string, string][] }
-		if (data.v !== 1) {
-			return null
-		}
-		const grid = { h: clampSide(data.g[1]), w: clampSide(data.g[0]) }
-		const preset = presets.find(item => item.id === data.p && item.w === grid.w && item.h === grid.h)
-		const plan: PlannerPlan = { grid, preset, tiles: [], zones: [] }
-		for (const [x, y, w, h, label, floorKey] of data.z) {
-			plan.zones.push({ ...(floorKey && pieces.has(floorKey) && { floorKey }), ...linkRect(grid, { h, w, x, y }, preset && anchor), label: String(label).slice(0, 20) })
-		}
-		for (const [key, x, y, w, h] of data.t) {
-			const piece = pieces.get(key)
-			const turned = piece && piece.w === h && piece.h === w
-			const tile = linkRect(grid, { h, key, w, x, y }, preset && anchor)
-			if (piece && (turned || (piece.w === w && piece.h === h)) && fits(plan, tile)) {
-				plan.tiles.push(tile)
-			}
-		}
-		return plan
-	}
-	catch {
-		return null
-	}
 }
 
 /** A combo counts when every piece it names sits in one zone. Without zones the grid is one area. */
@@ -197,20 +107,109 @@ function findCombos(plan: PlannerPlan, combos: PlannerCombo[]) {
 	return found
 }
 
-const noPresets: Preset[] = []
+function AreaControls({ open, preset, update }: { open: string[], preset: Preset, update: (open: string[]) => void }) {
+	const areas = preset.areas ?? []
+	return (
+		<details className="rounded-md border border-kairo-border-hairline bg-kairo-surface px-3 py-2 text-sm text-kairo-ink">
+			<summary className="cursor-pointer">{`扩建地块 · 已开放 ${open.length}/${areas.length}（浅灰色为未开放）`}</summary>
+			<div className="my-2 flex gap-2">
+				<Button onClick={() => update(areas.map(area => area.id))} size="sm" variant="outline">全部开放</Button>
+				<Button onClick={() => update([])} size="sm" variant="outline">恢复初始范围</Button>
+			</div>
+			<div className="flex max-h-48 flex-wrap gap-x-4 gap-y-2 overflow-y-auto">
+				{areas.map((area) => {
+					const checked = open.includes(area.id)
+					const locked = !!area.requires?.length && !area.requires.some(id => open.includes(id))
+					return (
+						<label
+							className="
+								flex items-center gap-1 text-xs
+								has-disabled:opacity-60
+							"
+							key={area.id}
+						>
+							<input checked={checked} disabled={locked} onChange={() => update(checked ? open.filter(id => id !== area.id) : [...open, area.id])} type="checkbox" />
+							{area.label}
+							{locked && `（需先开${areas.filter(item => area.requires?.includes(item.id)).map(item => item.label).join('或')}）`}
+						</label>
+					)
+				})}
+			</div>
+		</details>
+	)
+}
 
-export function LayoutPlanner({ accent, anchor, combos, floorKeys, markerType, pieces, presets = noPresets, ratingLabels, seed }: Props) {
+const terrainColors = ['bg-kairo-sky/25', 'bg-kairo-amber/25', 'bg-kairo-emerald/25', 'bg-kairo-violet/25', 'bg-kairo-rose/25']
+
+const Terrain = memo(({ colors, open, preset }: { colors: Map<string, string> } & Pick<PlannerPlan, 'open' | 'preset'>) => {
+	return (
+		<>
+			{preset?.marks?.map(cell => (
+				<div className={cn('grid place-items-center overflow-hidden text-center text-[10px]/tight text-kairo-ink-muted', colors.get(cell.label) ?? 'bg-kairo-ink/5')} key={`mark-${cell.x}-${cell.y}`} style={place({ ...cell, h: 1, w: 1 })} title={cell.label}>{!colors.has(cell.label) && cell.label}</div>
+			))}
+			{preset?.areas?.filter(area => !open?.includes(area.id)).flatMap(area => area.rects.map(box => (
+				<div className="grid place-items-center overflow-hidden bg-kairo-ink/15 text-xs text-kairo-ink-muted" key={`${area.id}-${box.x}-${box.y}`} style={place(box)} title={area.label}>{area.rects.length === 1 && area.label}</div>
+			)))}
+			{preset?.blocked.map(cell => (
+				<div className="z-10 grid place-items-center overflow-hidden bg-kairo-ink-muted text-center text-xs/tight text-kairo-paper" key={`${cell.x}-${cell.y}`} style={place({ ...cell, h: 1, w: 1 })} title={cell.label}>
+					{cell.label.length <= 4 && (preset.blocked.length < 50 || cell.label.length === 1) && cell.label}
+				</div>
+			))}
+		</>
+	)
+})
+
+function subscribeToLink(restore: () => void) {
+	window.addEventListener('hashchange', restore)
+	return () => window.removeEventListener('hashchange', restore)
+}
+
+// Only navigation resets the editor. Editing uses replaceState, which doesn't fire hashchange.
+export function LayoutPlanner(props: Props) {
+	const link = useSyncExternalStore(subscribeToLink, () => new URLSearchParams(location.hash.slice(1)).get('plan'), () => null)
+	return <Editor key={link} {...props} link={link} />
+}
+
+function Editor({ accent, anchor, combos, floorKeys, game, link, markerType, pieces: catalog, presets: packed, ratingLabels, seed }: Props & { link: null | string }) {
+	const presets = useMemo(() => packed?.map(unpackPreset) ?? [], [packed])
 	const markerMode = !!markerType
-	const shelf = markerType === 'product'
-	const unit = shelf ? '件商品' : markerMode ? '个标记' : '件设施'
+	const rotation = !markerMode && canRotate(game)
 	const accentStyle = ACCENT_STYLE[accent]
-	const pieceMap = useMemo(() => new Map(pieces.map(piece => [piece.key, piece])), [pieces])
 	const first = presets[0]
 	const emptyPlan: PlannerPlan = { grid: { h: first?.h ?? 12, w: first?.w ?? 16 }, preset: first, tiles: [], zones: [] }
-	const [plan, setPlan] = useState<PlannerPlan>(seed?.plan ?? emptyPlan)
-	const cellRem = markerMode ? 3.5 : plan.grid.w <= 14 ? 3 : 2.25
+	const [linked] = useState(() => link === null ? undefined : decodePlan(link, presets, anchor))
+	const [plan, setPlan] = useState<PlannerPlan>(linked ?? (first ? emptyPlan : seed?.plan ?? emptyPlan))
+	const store = plan.preset?.layer?.startsWith('store-') ?? false
+	const shelf = markerType === 'product' && !store
+	const unit = shelf ? '件商品' : store ? '个货柜' : markerMode ? '个标记' : '件设施'
+	const pieces = useMemo<PlannerPiece[]>(() => store
+		? presets.filter(item => !item.layer).map(item => ({
+				h: 1,
+				key: `shelf:${item.id}`,
+				label: item.label,
+				size: '1×1',
+				w: 1,
+			}))
+		: catalog, [catalog, presets, store])
+	const pieceMap = useMemo(() => new Map(pieces.map(piece => [piece.key, piece])), [pieces])
+	const conflicts = useMemo(() => new Set(plan.tiles.filter((tile, index) => {
+		const piece = pieceMap.get(tile.key)
+		return !piece || !fits(plan, tile, index) || !((tile.w === piece.w && tile.h === piece.h) || (rotation && tile.w === piece.h && tile.h === piece.w))
+	})), [pieceMap, plan, rotation])
+	const [compact, setCompact] = useState(false)
+	const colors = useMemo(() => {
+		const marks = plan.preset?.marks ?? []
+		const legend = new Map<string, string>()
+		for (const [label, group] of Map.groupBy(marks, mark => mark.label)) {
+			const color = terrainColors[legend.size]
+			if (color && group.length >= 8) {
+				legend.set(label, color)
+			}
+		}
+		return legend
+	}, [plan.preset])
+	const cellRem = compact ? 1 : markerMode ? 3.5 : plan.grid.w <= 14 ? 3 : 2.25
 	const [pending, setPending] = useState<null | PlannerPlan>(null)
-	const [fromLink, setFromLink] = useState(false)
 	const [mode, setMode] = useState<Mode>({ kind: 'select' })
 	const [selection, setSelection] = useState<Selection>(null)
 	const [hover, setHover] = useState<null | { x: number, y: number }>(null)
@@ -218,25 +217,45 @@ export function LayoutPlanner({ accent, anchor, combos, floorKeys, markerType, p
 	const [zoneStart, setZoneStart] = useState<null | { x: number, y: number }>(null)
 	const [query, setQuery] = useState('')
 	const [category, setCategory] = useState('')
-	const [notice, setNotice] = useState('')
+	const [notice, setNotice] = useState(linked === null ? '无法读取分享链接，当前显示默认布局。' : '')
 	const gridRef = useRef<HTMLDivElement>(null)
 
-	// A shared link wins over the starting layout. Reading the address waits for the browser.
-	useEffect(() => {
-		const match = /[#&]plan=([\w-]+)/.exec(window.location.hash)
-		const linked = match?.[1] && decodePlan(match[1], pieceMap, presets, anchor)
-		if (linked) {
-			setPlan(linked)
-			setFromLink(true)
-		}
-	}, [anchor, pieceMap, presets])
 	useLayoutEffect(() => {
 		const viewport = gridRef.current?.parentElement
-		if (viewport && anchor === 'bottom-right') {
+		if (!viewport) {
+			return
+		}
+		if (anchor === 'bottom-right') {
 			viewport.scrollLeft = viewport.scrollWidth
 			viewport.scrollTop = viewport.scrollHeight
+			return
 		}
-	}, [anchor, plan.grid.w, plan.grid.h])
+		// Center the initially open land rather than a corner full of locked blocks.
+		const preset = plan.preset
+		const hidden = new Set(preset?.blocked.map(cell => cell.y * preset.w + cell.x))
+		for (const area of preset?.areas ?? []) {
+			for (const box of area.rects) {
+				for (let y = box.y; y < box.y + box.h; y++) {
+					for (let x = box.x; x < box.x + box.w; x++) {
+						hidden.add(y * plan.grid.w + x)
+					}
+				}
+			}
+		}
+		const { h, w } = plan.grid
+		let x = 0
+		let y = 0
+		let count = 0
+		for (let i = 0; i < w * h; i++) {
+			if (!hidden.has(i)) {
+				x += i % w + 0.5
+				y += Math.floor(i / w) + 0.5
+				count++
+			}
+		}
+		viewport.scrollLeft = count && hidden.size ? viewport.scrollWidth * x / count / w - viewport.clientWidth / 2 : 0
+		viewport.scrollTop = count && hidden.size ? viewport.scrollHeight * y / count / h - viewport.clientHeight / 2 : 0
+	}, [anchor, plan.grid, plan.preset, compact])
 
 	const updatePlan = (next: PlannerPlan) => {
 		setPlan(next)
@@ -253,6 +272,9 @@ export function LayoutPlanner({ accent, anchor, combos, floorKeys, markerType, p
 	const total = plan.tiles.reduce((sum, tile) => sum + (pieceMap.get(tile.key)?.price ?? 0), 0)
 
 	const placing = mode.kind === 'place' ? pieceMap.get(mode.key) : undefined
+	const selectedTile = selection?.kind === 'tile' ? plan.tiles[selection.index] : undefined
+	const target = mode.kind === 'place' ? placing : selectedTile
+	const rotatable = rotation && target?.w !== target?.h
 	const placingSize = placing && mode.kind === 'place'
 		? (mode.rotated ? { h: placing.w, w: placing.h } : { h: placing.h, w: placing.w })
 		: undefined
@@ -358,6 +380,9 @@ export function LayoutPlanner({ accent, anchor, combos, floorKeys, markerType, p
 	}
 
 	const rotate = () => {
+		if (!rotatable) {
+			return
+		}
 		if (mode.kind === 'place') {
 			setMode({ ...mode, rotated: !mode.rotated })
 			return
@@ -409,14 +434,16 @@ export function LayoutPlanner({ accent, anchor, combos, floorKeys, markerType, p
 		setPending(null)
 		say('')
 		setSelection(null)
+		setMode({ kind: 'select' })
+		setQuery('')
+		setCategory('')
+		setHover(null)
 		updatePlan(next)
 	}
 
-	const resize = ({ h, w }: PlannerPlan['grid'], preset?: Preset) => {
-		const next: PlannerPlan = { grid: { h, w }, preset, tiles: [], zones: [] }
-		next.tiles = resizeRects(plan.tiles, plan.grid, next.grid, anchor).filter(tile => fits(next, tile))
-		next.zones = resizeRects(plan.zones, plan.grid, next.grid, anchor)
-		if (next.tiles.length !== plan.tiles.length || next.zones.length !== plan.zones.length) {
+	const resize = (grid: PlannerPlan['grid'], preset?: Preset, open?: string[]) => {
+		const next = changeBoard(plan, grid, preset, anchor, open)
+		if (counts(next).tiles < counts(plan).tiles || counts(next).zones < counts(plan).zones) {
 			setPending(next)
 			return
 		}
@@ -425,7 +452,9 @@ export function LayoutPlanner({ accent, anchor, combos, floorKeys, markerType, p
 
 	const copyLink = async () => {
 		try {
-			await navigator.clipboard.writeText(window.location.href)
+			const url = new URL(window.location.href)
+			url.hash = `plan=${encodePlan(plan, anchor)}`
+			await navigator.clipboard.writeText(url.href)
 			say('已复制本布局的链接。')
 		}
 		catch {
@@ -440,9 +469,12 @@ export function LayoutPlanner({ accent, anchor, combos, floorKeys, markerType, p
 		}
 		const file = {
 			credit: { author: '（填写作者）', permission: 'own' },
+			game,
 			grid: plan.grid,
+			id: plan.preset?.id ?? 'custom',
+			open: plan.open,
 			preset: plan.preset?.id,
-			tiles: plan.tiles.map(tile => ({ h: tile.h, ref: ref(tile.key), w: tile.w, x: tile.x, y: tile.y })),
+			tiles: plan.tiles.map(tile => ({ h: tile.h, ...(store ? { label: pieceMap.get(tile.key)?.label } : { ref: ref(tile.key) }), w: tile.w, x: tile.x, y: tile.y })),
 			title: { 'zh-Hans': '（填写标题）' },
 			zones: plan.zones.map((zone, index) => ({
 				...(zone.floorKey && { floor: ref(zone.floorKey) }),
@@ -462,7 +494,6 @@ export function LayoutPlanner({ accent, anchor, combos, floorKeys, markerType, p
 		URL.revokeObjectURL(url)
 	}
 
-	const selectedTile = selection?.kind === 'tile' ? plan.tiles[selection.index] : undefined
 	const selectedPiece = selectedTile && pieceMap.get(selectedTile.key)
 	const selectedZone = selection?.kind === 'zone' ? plan.zones[selection.index] : undefined
 	const highlighted = new Set(selection?.kind === 'tile'
@@ -495,13 +526,13 @@ export function LayoutPlanner({ accent, anchor, combos, floorKeys, markerType, p
 				<h2 className="font-pixel text-base text-kairo-ink">布局规划器</h2>
 				<p className="mt-1 text-sm text-kairo-ink-muted">
 					{shelf && '每格是货柜内的一个陈列位，整柜在店内占一格。'}
-					{markerMode && !shelf && '示意模式：每个标记占一格，只表示相对位置，不代表实际占地。'}
-					{!markerMode && '选设施放到网格上，R 键旋转。'}
+					{store && '选择货柜摆放在店内，每柜占一格。切换到货柜规格可单独规划商品陈列。'}
+					{!markerMode && (rotation ? '选设施放到网格上，R 键旋转。' : '设施按图鉴方向摆放。')}
 					拖动可移动，Delete 删除。
 					{pieces.some(piece => piece.size === '可变') && '占地可变的设施只标注起点，可用「画区域」预留空间。'}
-					{combos.length > 0 && '画出区域后，区域里凑齐的组合会实时列出。'}
+					{!store && combos.length > 0 && '画出区域后，区域里凑齐的组合会实时列出。'}
 				</p>
-				{seed && !fromLink && (
+				{seed && plan === seed.plan && (
 					<p className="mt-1 text-xs text-kairo-ink-muted">
 						{`起始布局：${seed.title}（${seed.credit.author}）`}
 						{seed.demo && '。这是演示用的示例，不是实机通关布局。'}
@@ -512,7 +543,7 @@ export function LayoutPlanner({ accent, anchor, combos, floorKeys, markerType, p
 			<div className="flex flex-wrap items-center gap-2">
 				<Button onClick={() => setMode({ kind: 'select' })} size="sm" variant={mode.kind === 'select' ? accentStyle.buttonVariant : 'outline'}>选择 / 移动</Button>
 				<Button onClick={() => setMode({ kind: 'zone' })} size="sm" variant={mode.kind === 'zone' ? accentStyle.buttonVariant : 'outline'}>画区域</Button>
-				{!markerMode && <Button disabled={mode.kind !== 'place' && !selectedTile} onClick={rotate} size="sm" variant="outline">旋转</Button>}
+				{rotation && <Button disabled={!rotatable} onClick={rotate} size="sm" variant="outline">旋转</Button>}
 				<Button disabled={!selection} onClick={removeSelected} size="sm" variant="outline">删除</Button>
 				<Button
 					onClick={() => {
@@ -525,25 +556,27 @@ export function LayoutPlanner({ accent, anchor, combos, floorKeys, markerType, p
 					清空
 				</Button>
 				<Button onClick={() => void copyLink()} size="sm" variant="outline">复制链接</Button>
-				<Button onClick={exportJson} size="sm" variant="outline">导出 JSON</Button>
+				<Button onClick={exportJson} size="sm" variant="outline">导出本图 JSON</Button>
+				{seed && <Button onClick={() => counts(plan).tiles || counts(plan).zones || plan.open?.length ? setPending(seed.plan) : applyResize(seed.plan)} size="sm" variant="outline">载入示例</Button>}
 			</div>
 			<div className="flex flex-wrap items-center gap-2 text-sm text-kairo-ink-muted">
 				{presets.length > 0 && (
-					<label className="flex items-center gap-2">
-						{shelf ? '货柜规格' : '画布尺寸'}
+					<label className="flex max-w-full items-center gap-2 whitespace-nowrap">
+						{markerType === 'product' ? '店面 / 货柜' : '地图预设'}
 						<select
 							onChange={(event) => {
 								const preset = presets.find(item => item.id === event.target.value)
 								resize(preset ?? plan.grid, preset)
 							}}
-							className="rounded-md border border-kairo-border-hairline bg-kairo-paper px-2 py-1 text-kairo-ink"
+							className="min-w-0 rounded-md border border-kairo-border-hairline bg-kairo-paper px-2 py-1 text-kairo-ink"
 							value={plan.preset?.id ?? ''}
 						>
 							{presets.map(item => <option key={item.id} value={item.id}>{`${item.label} · ${item.w}×${item.h}`}</option>)}
-							<option value="">自定义</option>
+							{!store && <option value="">{shelf ? '自定义货柜' : '自定义'}</option>}
 						</select>
 					</label>
 				)}
+				<Button onClick={() => setCompact(!compact)} size="sm" variant="outline">{compact ? '正常大小' : '缩小网格'}</Button>
 				{plan.preset?.note && <span className="text-xs">{plan.preset.note}</span>}
 				{!plan.preset && (
 					<form
@@ -568,12 +601,24 @@ export function LayoutPlanner({ accent, anchor, combos, floorKeys, markerType, p
 					</form>
 				)}
 			</div>
+			{plan.preset?.areas && <AreaControls open={plan.open ?? []} preset={plan.preset} update={open => resize(plan.grid, plan.preset, open)} />}
+			{colors.size > 0 && (
+				<div className="flex flex-wrap gap-3 text-xs text-kairo-ink-muted">
+					{[...colors].map(([label, color]) => (
+						<span className="flex items-center gap-1" key={label}>
+							<span className={cn('size-3 rounded-xs', color)} />
+							{label}
+						</span>
+					))}
+				</div>
+			)}
+			{!!plan.layers?.length && <p className="text-xs text-kairo-ink-muted">{`链接还保留了 ${plan.layers.length} 张其他地图或楼层的布局，切回对应预设即可查看。`}</p>}
 			{pending && (
 				<Dialog onOpenChange={() => setPending(null)} open>
 					<DialogPopup>
 						<DialogHeader><DialogTitle>{`切换到 ${pending.grid.w}×${pending.grid.h}？`}</DialogTitle></DialogHeader>
 						<DialogBody>
-							{`有 ${plan.tiles.length - pending.tiles.length} ${unit}和 ${plan.zones.length - pending.zones.length} 个区域越界或占用固定格，切换后将被移除。`}
+							{pending === seed?.plan ? '载入示例会替换所有地图和楼层的布局。' : `切换后将移除 ${counts(plan).tiles - counts(pending).tiles} 个放置物和 ${counts(plan).zones - counts(pending).zones} 个区域，原因是越界、地形或占位冲突。`}
 						</DialogBody>
 						<DialogFooter>
 							<Button onClick={() => setPending(null)} variant="outline">取消</Button>
@@ -582,6 +627,7 @@ export function LayoutPlanner({ accent, anchor, combos, floorKeys, markerType, p
 					</DialogPopup>
 				</Dialog>
 			)}
+			{conflicts.size > 0 && <p className="text-sm text-kairo-rose" role="alert">{`已保留 ${conflicts.size} 个与当前地图或图鉴冲突的放置物（红框）。请移动或删除后重新摆放。`}</p>}
 			{notice && <p className="text-sm text-kairo-ink-muted" role="status">{notice}</p>}
 
 			<div className="
@@ -594,17 +640,22 @@ export function LayoutPlanner({ accent, anchor, combos, floorKeys, markerType, p
 					lg:w-56 lg:shrink-0
 				"
 				>
-					<Input onChange={event => setQuery(event.target.value)} placeholder={shelf ? '搜索商品' : markerMode ? '搜索标记' : '搜索设施'} value={query} />
+					<Input onChange={event => setQuery(event.target.value)} placeholder={shelf ? '搜索商品' : store ? '搜索货柜' : '搜索设施'} value={query} />
 					<select
 						aria-label={shelf ? '商品分类' : '设施分类'}
 						className="rounded-md border border-kairo-border-hairline bg-kairo-paper px-2 py-1 text-sm text-kairo-ink"
+						hidden={!categories.length}
 						onChange={event => setCategory(event.target.value)}
 						value={category}
 					>
 						<option value="">全部分类</option>
 						{categories.map(item => <option key={item} value={item}>{item}</option>)}
 					</select>
-					<ul className="flex max-h-96 flex-col gap-1 overflow-y-auto">
+					<ul className="
+						flex max-h-40 flex-col gap-1 overflow-y-auto
+						lg:max-h-96
+					"
+					>
 						{shown.map(piece => (
 							<li key={piece.key}>
 								<button
@@ -628,7 +679,7 @@ export function LayoutPlanner({ accent, anchor, combos, floorKeys, markerType, p
 				</div>
 
 				<div className="flex min-w-0 flex-1 flex-col gap-4">
-					<div className={anchor === 'bottom-right' ? 'max-h-[60dvh] overflow-auto' : 'overflow-x-auto'}>
+					<div className="max-h-[60dvh] overflow-auto">
 						<div
 							onPointerCancel={() => {
 								setHover(null)
@@ -636,11 +687,13 @@ export function LayoutPlanner({ accent, anchor, combos, floorKeys, markerType, p
 								setZoneStart(null)
 							}}
 							style={{
+								backgroundImage: 'linear-gradient(to right, var(--kairo-border-hairline) 1px, transparent 1px), linear-gradient(to bottom, var(--kairo-border-hairline) 1px, transparent 1px)',
+								backgroundSize: `calc(${cellRem}rem + 1px) calc(${cellRem}rem + 1px)`,
 								gridTemplateColumns: `repeat(${plan.grid.w}, ${cellRem}rem)`,
 								gridTemplateRows: `repeat(${plan.grid.h}, ${cellRem}rem)`,
 							}}
 							aria-label={`布局网格，${plan.grid.w}×${plan.grid.h} 格`}
-							className={cn('relative grid w-max gap-px rounded-md bg-kairo-border-hairline p-px select-none', (anchor !== 'bottom-right' || mode.kind !== 'select') && 'touch-none')}
+							className={cn('relative grid w-max gap-px rounded-md bg-kairo-paper p-px select-none', mode.kind !== 'select' && 'touch-none')}
 							onKeyDown={onKeyDown}
 							onPointerDown={onPointerDown}
 							onPointerLeave={() => setHover(null)}
@@ -650,19 +703,7 @@ export function LayoutPlanner({ accent, anchor, combos, floorKeys, markerType, p
 							role="application"
 							tabIndex={0}
 						>
-							{Array.from({ length: plan.grid.w * plan.grid.h }, (_, cell) => (
-								<div
-									aria-hidden="true"
-									className="bg-kairo-paper"
-									key={`cell-${cell}`}
-									style={place({ h: 1, w: 1, x: cell % plan.grid.w, y: Math.floor(cell / plan.grid.w) })}
-								/>
-							))}
-							{plan.preset?.blocked.map(cell => (
-								<div className="z-10 grid place-items-center bg-kairo-ink-muted text-xs text-kairo-paper" key={`${cell.x}-${cell.y}`} style={place({ ...cell, h: 1, w: 1 })}>
-									{cell.label}
-								</div>
-							))}
+							<Terrain colors={colors} open={plan.open} preset={plan.preset} />
 							{plan.zones.map((zone, index) => (
 								<div
 									className={cn(
@@ -686,8 +727,9 @@ export function LayoutPlanner({ accent, anchor, combos, floorKeys, markerType, p
 									<div
 										className={cn(
 											'z-20 m-0.5 flex touch-none items-center justify-center overflow-hidden rounded-sm',
-											'border border-kairo-ink/30 p-0.5 text-center text-[11px]/tight text-kairo-ink',
+											'border border-kairo-ink/30 p-0.5 text-center text-[11px]/tight text-stone-900',
 											picked && 'ring-2 ring-kairo-ink',
+											conflicts.has(tile) && 'ring-2 ring-kairo-rose',
 											selection?.kind === 'tile' && !picked && !highlighted.has(index) && 'opacity-50',
 										)}
 										aria-hidden="true"
@@ -719,7 +761,7 @@ export function LayoutPlanner({ accent, anchor, combos, floorKeys, markerType, p
 					<p className="text-sm text-kairo-ink-muted">
 						{`${plan.tiles.length} ${unit}`}
 						{total > 0 && ` · 合计价格 ${total.toLocaleString('zh-CN')}`}
-						{` · ${active.length} 个组合`}
+						{!store && combos.length > 0 && ` · ${active.length} 个组合`}
 					</p>
 
 					{selectedTile && selectedPiece && (
@@ -776,7 +818,7 @@ export function LayoutPlanner({ accent, anchor, combos, floorKeys, markerType, p
 						</Card>
 					)}
 
-					{combos.length > 0 && (
+					{!store && combos.length > 0 && (
 						<section aria-labelledby="planner-combos" className="flex flex-col gap-2">
 							<h2 className="font-pixel text-sm text-kairo-ink" id="planner-combos">{`凑成的组合（${active.length}）`}</h2>
 							{active.length === 0 && <p className="text-sm text-kairo-ink-muted">还没有凑成组合。把组合里的设施放进同一个区域试试。</p>}

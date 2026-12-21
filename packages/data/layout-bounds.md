@@ -33,7 +33,7 @@
 
 ### 大海贼探险物语 DX：初始两层各有四个楼梯
 
-`Ship.Create` 按层号 0、1 传给 `ShipInMap.Create`。构造函数读完 `ship_in_map/s_in_map_00.map`、`01.map` 后调用 `BuildStairway`，在首末行与首末列的交点放模型 1。两图的四角原本均为空，所以只读文件会漏掉楼梯。`ShipInMap.CheckBuild` 遍历设施占地，拒绝模型类型非零的格。现有 DX 初始预设只标了柱，未标楼梯。
+`Ship.Create` 按层号 0、1 传给 `ShipInMap.Create`。构造函数读完 `ship_in_map/s_in_map_00.map`、`01.map` 后调用 `BuildStairway`，在首末行与首末列的交点放模型 1。两图的四角原本均为空，所以只读文件会漏掉楼梯。`ShipInMap.CheckBuild` 遍历设施占地，拒绝模型类型非零的格。各档预设均按当前尺寸重建四角楼梯。
 
 | 层 | 初始 | 楼梯坐标（两轴组合） | 初始柱坐标 |
 | --- | --- | --- | --- |

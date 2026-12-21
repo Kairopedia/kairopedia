@@ -1,6 +1,7 @@
 import { z } from 'zod'
 
 import { catalogTypeSchema, localizedTextSchema, slugSchema, verificationMetaSchema } from './common.ts'
+import { MAX_SIDE } from './grid.ts'
 
 const cellSchema = z.number().int().min(0)
 const spanSchema = z.number().int().min(1)
@@ -50,10 +51,11 @@ export const layoutFileSchema = verificationMetaSchema.extend({
 	demo: z.boolean().default(false),
 	game: slugSchema,
 	grid: z.object({
-		h: spanSchema,
-		w: spanSchema,
+		h: spanSchema.max(MAX_SIDE),
+		w: spanSchema.max(MAX_SIDE),
 	}),
 	id: slugSchema,
+	open: z.array(z.string()).optional(),
 	preset: slugSchema.optional(),
 	summary: localizedTextSchema.optional(),
 	tiles: z.array(layoutTileSchema).min(1),

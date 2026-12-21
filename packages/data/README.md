@@ -41,7 +41,9 @@ kairosoft-assets/                 # 私有子模块（© Kairosoft，不适用 C
 
 在 `game.json` 的 `layoutLinks` 中填写站外参考图的 `title`、`author` 和 HTTPS `url`。这里只链接原文，不转录原图。未核实占地的游戏可用 `layoutMarkerType` 指定一个图鉴类型（如 `facility`），以单格标记表示相对位置，不把示意尺寸写入图鉴或当作游戏预设。
 
-在 `game.json` 的 `layoutPresets` 中按展示顺序写入预设，每项包含 `id`、`label`、`w`、`h`（1 至 70 格）和 `source`，可用 `note` 说明版本和限制。`blocked` 列出固定占位（`x`、`y` 从左上角 0 开始，`label` 显示在格内）。只有预设也能打开规划器，默认使用第一项。布局可用 `preset` 引用同尺寸预设；自定义尺寸不继承固定占位。
+简单预设写在 `game.json` 的 `layoutPresets`，多阶段和分区地图由 `src/maps/` 按游戏 ID 生成，加载时排在手写预设前，一起校验。每项包含 `id`、`label`、`w`、`h`（1 至 88 格）和 `source`，可用 `note` 说明版本和限制。`preset` 引用同尺寸预设，旧分享链接也用这个 ID，不能按尺寸合并或重命名。
+
+坐标从左上角 0 开始。`layer` 区分独立画布；同层切档按 `origin` 的差值平移，游轮 `insert` 记录从哪一行开始累计插入多少行。`blocked` 表示当前档不可用的格，`marks` 只标记地形或初始物件。城镇另用 `heights` 和 `water` 检查普通建筑的平地条件。`areas` 记录可选分区，由矩形并集构成；`requires` 中任一区已开即可，布局的 `open` 保存已开区 ID。自定义尺寸不继承地形和障碍。参见[坐标与障碍](layout-geometry.md)和[游戏内判定](layout-placement.md)，规划器不模拟剧情、费用、施工、住户及实时地形变化。
 
 设施占地和地图大小分开记录。`demo` 的宽高只用于摆下示例，不能当成游戏地图尺寸。录入预设前先看[地图边界与扩建依据](layout-bounds.md)。以下列号从 1 开始，按词条来源定位到 Switch 英文表的行，不按图鉴顺序猜编号。
 
@@ -55,12 +57,12 @@ kairosoft-assets/                 # 私有子模块（© Kairosoft，不适用 C
 | 探险顽皮动物园 | `tenantData.txt` 第 12、13 列，结合 `Zoo_sc.csv` #00610：合并区域为宽高各不超过 4 的矩形。四格的两个同名项按形状码顺序对应长条和方形。 |
 | 游乐园 | `Attraction.txt` 第 4 列为变长列表长度，跳过列表和两个偏移量后读取固定项目的宽高。轨道、可扩建区域等以 `size: 可变` 标起点，不能按单格计算整个项目。 |
 | 便利店 | `Chips.txt` 的 `sizeWidth/sizeHeight` 均为 1（货柜占地），`shelfType` 指向 `ShelfType.txt` 第 31、32 列的陈列列数与层数。`layoutMarkerType: product` 每格表示一个陈列位。 |
-| 宇宙探险 | `chips.txt` 第 5 列对应 `chip/seb.inf`，按单地块记录及各设施与道路相同的 40 像素底宽推算。 |
-| 大江户、都市大亨 | `text.txt` 只有名称。用 [大江户建筑对照](https://kairosoft.wiki.gg/wiki/Structures_(Oh!_Edo_Towns))、[都市大亨建筑对照](https://kairosoft.wiki.gg/wiki/Structures_(Venture_Towns)) 匹配 `bill` 底图，按等距底宽 60、90、120 像素推算 1×1、双格、2×2；都市大亨优先采用[建筑表的尺寸列](https://wikiwiki.jp/kairoparknew/zaibatu-v/05)，不取效果范围。 |
+| 宇宙探险 | `Map.Build` 逐格设置模型，23 项均为 1×1。 |
+| 大江户、都市大亨 | `NewGamePara` 调用 `AddKentiku` 注册占地码，按文件列×行记。翻向不交换宽高。 |
 
 《ONE PIECE 海洋盛宴》按 Switch v3 的 `Architecture.txt` 前置关系依次解锁 100 至 119。`baratie_1f.map` 每格第 7 个整数标记扩建编号，初始为 -1。只计地板（1）和可改建甲板（14），不计不可覆盖的甲板（52）。`layoutAnchor: "bottom-right"` 保持右下船角 (76, 70) 不变，向上、向左扩建。画布和导出文件仍从左上角计坐标，设施和区域随宽高差平移。其他作品默认固定左上角。设施占地按 `ChipModel.txt` 第 28 列与第 96 列指向的 `chipsettings/structure.txt` 的 `Size` 交叉核对。
 
-有布局玩法的作品可在 `games/<game-id>/layouts/*.json` 放网格布局。页面 `/games/<game-id>/layouts` 是布局规划器：以第一份布局为起点，访客可以把本作带占地尺寸（`size`）的词条放到网格上、拖动、旋转和删除，画出区域并选地面，同一区域凑成的组合会实时列出；布局保存在链接里，也可导出成本格式的 JSON。`grid` 给出宽高（格），`zones` 是共用地面、一起计算组合的区域（例如《幸福公寓物语》的一套公寓，可用 `floor` 指向地面词条），`tiles` 是放置的设施，`ref` 指向图鉴词条，图鉴没有的部件用 `label`。词条有 `size` 时，格子的宽高须与之相符（可旋转）。同一区域内凑齐某个组合的全部要素时，页面会列出并高亮该组合。
+有布局玩法的作品可在 `games/<game-id>/layouts/*.json` 放网格布局。页面 `/games/<game-id>/layouts` 优先恢复分享链接，否则使用首个预设；第一份示例可手动载入。链接保存多个画布，JSON 导出当前画布。`grid` 给出宽高（格），`zones` 是共用地面、一起计算组合的区域（例如《幸福公寓物语》的一套公寓，可用 `floor` 指向地面词条），`tiles` 是放置的设施，`ref` 指向图鉴词条，图鉴没有的部件用 `label`。词条有 `size` 时，格子的宽高须与之相符，允许旋转的作品可交换宽高。
 
 `credit` 记录布局作者和许可：`permission` 只能是 `own`（本站自己排的）或 `granted`（作者已同意在本站发布）。转录他人发布的布局前须先取得作者同意，署名不等于授权。`demo: true` 表示仅演示功能的示例，页面会注明不是实机通关布局。
 

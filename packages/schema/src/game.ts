@@ -10,6 +10,7 @@ import {
 	slugSchema,
 	verificationMetaSchema,
 } from './common.ts'
+import { MAX_SIDE } from './grid.ts'
 
 export const releaseSchema = z.object({
 	date: partialDateSchema.optional(),
@@ -45,21 +46,37 @@ export const editionSchema = verificationMetaSchema.extend({
 	summary: localizedTextSchema.optional(),
 })
 
-const gridSide = z.number().int().min(1).max(70)
+const gridSide = z.number().int().min(1).max(MAX_SIDE)
+const point = z.object({ x: z.int().nonnegative(), y: z.int().nonnegative() })
+const cell = point.extend({ label: z.string().min(1) })
 const gridPreset = z.object({
-	blocked: z.array(z.object({
+	areas: z.array(z.object({
+		id: z.string().min(1),
 		label: z.string().min(1),
-		x: z.number().int().nonnegative(),
-		y: z.number().int().nonnegative(),
-	})).default([]),
+		rects: z.array(point.extend({ h: gridSide, w: gridSide })).min(1),
+		requires: z.array(z.string()).optional(),
+	})).optional(),
+	blocked: z.array(cell).default([]),
 	h: gridSide,
+	heights: z.array(z.int()).optional(),
 	id: slugSchema,
+	insert: z.object({ at: z.int().nonnegative(), count: z.int().nonnegative() }).optional(),
 	label: z.string().min(1),
+	layer: slugSchema.optional(),
+	marks: z.array(cell).optional(),
 	note: z.string().optional(),
+	origin: z.object({ x: z.int(), y: z.int() }).optional(),
 	source: z.string().min(1),
 	w: gridSide,
-}).refine(({ blocked, h, w }) => blocked.every(cell => cell.x < w && cell.y < h)
-	&& new Set(blocked.map(cell => cell.y * w + cell.x)).size === blocked.length, 'Invalid or duplicate blocked cell')
+	water: z.array(point).optional(),
+}).refine(({ areas = [], blocked, h, heights, insert, marks = [], w, water = [] }) => {
+	const ids = new Set(areas.map(area => area.id))
+	return [...blocked, ...marks, ...water].every(cell => cell.x < w && cell.y < h)
+		&& new Set(blocked.map(cell => cell.y * w + cell.x)).size === blocked.length
+		&& (!heights || heights.length === w * h) && (!insert || insert.at + insert.count <= h)
+		&& ids.size === areas.length && areas.every(area => area.rects.every(box => box.x + box.w <= w && box.y + box.h <= h)
+			&& area.requires?.every(id => ids.has(id) && id !== area.id) !== false)
+}, 'Invalid layout geometry or area reference')
 
 export const gameSchema = verificationMetaSchema.extend({
 	$schema: z.string().optional(),

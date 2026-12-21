@@ -9,6 +9,14 @@ import process from 'node:process'
 import { fileURLToPath } from 'node:url'
 
 import { catalogFileSchema, combosFileSchema, gameSchema, layoutFileSchema, officialMediaSchema } from '@kairopedia/schema'
+import { canRotate, resolveAreas, terrainAllows } from '@kairopedia/schema/grid'
+
+import { floors } from './maps/floors.ts'
+import { regions } from './maps/regions.ts'
+import { stages } from './maps/stages.ts'
+import { towns } from './maps/towns.ts'
+
+const maps = { ...floors, ...regions, ...stages, ...towns }
 
 const currentDir = path.dirname(fileURLToPath(import.meta.url))
 
@@ -123,6 +131,10 @@ function layoutIssues(layout: LayoutFile, game: Game, catalogIdSets: Map<Catalog
 		issues.push(`Unknown or mismatched layout preset "${layout.preset}"`)
 	}
 	const blocked = new Set(preset?.blocked.map(cell => `${cell.x},${cell.y}`))
+	const open = resolveAreas(preset, layout.open ?? [])
+	if (layout.open && open.length !== layout.open.length) {
+		issues.push('Unknown, duplicate or inaccessible layout area')
+	}
 	const outside = ({ h, w, x, y }: { h: number, w: number, x: number, y: number }) => x + w > gridW || y + h > gridH
 	const checkRef = (ref: undefined | { id: string, type: CatalogType }, where: string) => {
 		if (ref && !catalogIdSets.get(ref.type)?.has(ref.id)) {
@@ -147,13 +159,15 @@ function layoutIssues(layout: LayoutFile, game: Game, catalogIdSets: Map<Catalog
 		const where = `Tile ${index} (${tile.label ?? tile.ref?.id})`
 		if (outside(tile)) {
 			issues.push(`${where} runs past the ${gridW}×${gridH} grid`)
+			return
 		}
 		checkRef(tile.ref, where)
-		if (game.layoutMarkerType && (tile.ref?.type !== game.layoutMarkerType || tile.w !== 1 || tile.h !== 1)) {
+		const store = preset?.layer?.startsWith('store-')
+		if (game.layoutMarkerType && ((store ? !tile.label : tile.ref?.type !== game.layoutMarkerType) || tile.w !== 1 || tile.h !== 1)) {
 			issues.push(`${where} must be a 1×1 ${game.layoutMarkerType} marker`)
 		}
 		const size = tile.ref && catalogSize(catalogs[tile.ref.type]?.items.find(item => item.id === tile.ref?.id)?.stats?.size)
-		if (size && !((size[0] === tile.w && size[1] === tile.h) || (size[0] === tile.h && size[1] === tile.w))) {
+		if (size && !((size[0] === tile.w && size[1] === tile.h) || (canRotate(game.id) && size[0] === tile.h && size[1] === tile.w))) {
 			issues.push(`${where} is ${tile.w}×${tile.h}, but the catalog size is ${size[0]}×${size[1]}`)
 		}
 		for (let dy = 0; dy < tile.h; dy += 1) {
@@ -170,6 +184,9 @@ function layoutIssues(layout: LayoutFile, game: Game, catalogIdSets: Map<Catalog
 				}
 				taken.set(cell, index)
 			}
+		}
+		if (!terrainAllows(preset, open, tile)) {
+			issues.push(`${where} crosses locked land or different elevations`)
 		}
 	})
 	return issues
@@ -224,7 +241,15 @@ export async function validateGamesDir(gamesDir = GAMES_DIR, assetsDir = ASSETS_
 			continue
 		}
 
-		const parsedGame = gameSchema.safeParse(gameRaw.data)
+		const raw = gameRaw.data
+		const presets = maps[dirName]
+		if (presets && raw && typeof raw === 'object') {
+			const extra = 'layoutPresets' in raw ? raw.layoutPresets : []
+			if (Array.isArray(extra)) {
+				Object.assign(raw, { layoutPresets: [...presets, ...extra] })
+			}
+		}
+		const parsedGame = gameSchema.safeParse(raw)
 		if (!parsedGame.success) {
 			for (const err of parsedGame.error.issues) {
 				issues.push({

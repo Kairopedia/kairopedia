@@ -12,6 +12,7 @@ import BaseLayout from '@/layouts/base-layout.astro'
 import { getAllGames, isBasicInfoOnlyGame } from '@/lib/data'
 import { hasEntryPage } from '@/lib/entry-page'
 import { COMBO_RATING_LABELS, COMBO_RATING_ORDER, pickText } from '@/lib/i18n'
+import { packPreset } from '@/lib/layout-presets'
 
 export const getStaticPaths = (async () => {
 	const games = await getAllGames()
@@ -102,6 +103,7 @@ const seed: PlannerSeed | undefined = first && {
 	demo: first.demo,
 	plan: {
 		grid: first.grid,
+		...(first.open && { open: first.open }),
 		preset: game.layoutPresets?.find(preset => preset.id === first.preset),
 		tiles: first.tiles.flatMap(tile => tile.ref ? [{ h: tile.h, key: `${tile.ref.type}:${tile.ref.id}`, w: tile.w, x: tile.x, y: tile.y }] : []),
 		zones: first.zones.map(zone => ({
@@ -146,9 +148,10 @@ const seed: PlannerSeed | undefined = first && {
 		anchor={game.layoutAnchor}
 		combos={plannerCombos}
 		floorKeys={floorKeys}
+		game={game.id}
 		markerType={game.layoutMarkerType}
 		pieces={pieces}
-		presets={game.layoutPresets}
+		presets={game.layoutPresets?.map(packPreset)}
 		ratingLabels={ratingLabels}
 		seed={seed}
 		client:load
