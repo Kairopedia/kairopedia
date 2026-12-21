@@ -55,11 +55,8 @@ export interface Character {
 	note?: string
 	sprite: { height: number, src: string, width: number }
 	typeLabel: string
-	/**
-	 * The walk strip: `frames` walk cells, then the rest of the game's standing loop, which `stand`
-	 * plays as the cell of each run and how many walk frames it lasts.
-	 */
-	walk?: { cells: number, frames: number, height: number, src: string, stand?: [cell: number, walkFrames: number][], width: number }
+	/** The first `frames` cells form the walk cycle. `stand` lists cells in idle playback order. */
+	walk?: { cells: number, frames: number, height: number, src: string, stand?: number[], width: number }
 }
 
 let library: Promise<Character[]> | undefined
@@ -112,7 +109,7 @@ async function loadCharacters(): Promise<Character[]> {
 							frames: 4,
 							height: walk.height,
 							src: walk.src,
-							...(loop && { stand: loop.stand.map(([cell, ticks]): [number, number] => [cell, ticks / loop.walkTicks]) }),
+							...(loop && { stand: loop.stand.map(([cell]) => cell) }),
 							width: Math.round(walk.width / cells),
 						},
 					}),

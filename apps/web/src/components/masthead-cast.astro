@@ -47,6 +47,9 @@ const tallest = Math.max(...pool.map(({ sprite, walk }) => walk?.height ?? sprit
 		<script set:html={PICK_CHARACTERS_SCRIPT} is:inline />
 		<CharacterCard />
 		<script>
+			const STEP_MS = 100
+			const STAND_FRAME_MS = 400
+
 			interface Actor {
 				dir: -1 | 1
 				el: HTMLButtonElement
@@ -58,12 +61,10 @@ const tallest = Math.max(...pool.map(({ sprite, walk }) => walk?.height ?? sprit
 				paused: boolean
 				resumeAt: number
 				spriteEl: HTMLElement
-				/** The game's standing loop: the cell of each run and how many walk frames it lasts. */
-				stand: [cell: number, walkFrames: number][]
+				stand: number[]
 				standClock: number
 				state: 'idle' | 'walk'
 				stepAccum: number
-				stepMs: number
 				stepsTaken: number
 				targetX: number
 				timer: number
@@ -107,7 +108,6 @@ const tallest = Math.max(...pool.map(({ sprite, walk }) => walk?.height ?? sprit
 						standClock: 0,
 						state: 'idle',
 						stepAccum: 0,
-						stepMs: rand(74, 88),
 						stepsTaken: 0,
 						targetX: x,
 						timer: rand(900 + idx * 500, 1800 + idx * 900),
@@ -142,23 +142,12 @@ const tallest = Math.max(...pool.map(({ sprite, walk }) => walk?.height ?? sprit
 					actor.timer = rand(minWait, maxWait)
 				}
 
-				// A walker standing still plays its game's standing loop, such as its breathing, at the
-				// pace the game sets against its walk. A walk frame lasts two steps.
 				const standStill = (actor: Actor, dt: number) => {
-					const walkFrameMs = actor.stepMs * 2
-					const loopMs = actor.stand.reduce((sum, [, walkFrames]) => sum + walkFrames, 0) * walkFrameMs
-					if (loopMs === 0) {
+					if (!actor.stand.length) {
 						return
 					}
-					actor.standClock = (actor.standClock + dt) % loopMs
-					let at = actor.standClock
-					for (const [cell, walkFrames] of actor.stand) {
-						at -= walkFrames * walkFrameMs
-						if (at < 0) {
-							actor.frame = cell
-							return
-						}
-					}
+					actor.standClock = (actor.standClock + dt) % (actor.stand.length * STAND_FRAME_MS)
+					actor.frame = actor.stand[Math.floor(actor.standClock / STAND_FRAME_MS)]!
 				}
 
 				const spreadVisible = () => {
@@ -329,8 +318,8 @@ const tallest = Math.max(...pool.map(({ sprite, walk }) => walk?.height ?? sprit
 						}
 
 						actor.stepAccum += dt
-						while (actor.stepAccum >= actor.stepMs && actor.state === 'walk') {
-							actor.stepAccum -= actor.stepMs
+						while (actor.stepAccum >= STEP_MS && actor.state === 'walk') {
+							actor.stepAccum -= STEP_MS
 							const nx = actor.x + actor.dir
 							const maxX = Math.max(0, stageW - actor.w)
 							if (nx < 0 || nx > maxX || wouldCollide(actor, nx, visible)) {
@@ -340,7 +329,7 @@ const tallest = Math.max(...pool.map(({ sprite, walk }) => walk?.height ?? sprit
 							}
 							actor.x = nx
 							actor.stepsTaken++
-							actor.frame = ((actor.stepsTaken + 1) >> 1) % actor.frames
+							actor.frame = (1 + Math.floor(actor.stepsTaken / 2)) % actor.frames
 							if (actor.x === actor.targetX) {
 								stopActor(actor, 2400, 6200)
 								walkingCount = Math.max(0, walkingCount - 1)
