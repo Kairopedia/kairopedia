@@ -39,6 +39,7 @@ export const layoutTileSchema = z.object({
 	direction: z.int().min(0).max(3).optional(),
 	h: spanSchema,
 	label: z.string().trim().min(1).optional(),
+	plot: z.object({ body: z.array(cellSchema).min(1), gate: z.array(cellSchema).min(1) }).optional(),
 	ref: layoutRefSchema.optional(),
 	turned: z.boolean().optional(),
 	w: spanSchema,

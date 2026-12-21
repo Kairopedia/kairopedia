@@ -1,5 +1,7 @@
 import type { Game } from '@kairopedia/schema'
 
+import { astroMarks, frontierMarks } from '@kairopedia/schema/grid'
+
 import { islandRows } from './islands.ts'
 
 type Preset = NonNullable<Game['layoutPresets']>[number]
@@ -186,6 +188,7 @@ export const regions: Record<string, NonNullable<Game['layoutPresets']>> = {
 			label: '游乐园 · 初始',
 			layer: 'park',
 			marks: cells('通道', [4, 17, 2, 3], [6, 14, 4, 6], [10, 16, 4, 4]),
+			note: '选择「自由开拓」向外扩建。轨道和区域自带出入口，放下后可拖选扩建。',
 			origin: { x: 45, y: 65 },
 			source: 'Switch map_0.map 地面 1、通道 329',
 			w: 20,
@@ -200,9 +203,21 @@ export const regions: Record<string, NonNullable<Game['layoutPresets']>> = {
 				...cells('通道', [38, 71, 2, 3], [40, 68, 4, 6], [44, 70, 4, 4]),
 				...cells('开拓需装备', [0, 0, 10, 74], [10, 0, 64, 25], [74, 0, 14, 74]),
 			],
-			note: '扩建可自由圈选，需邻接可通行格。',
+			note: '已开放全部用地，含需工人装备的地块。',
 			origin: { x: 11, y: 11 },
 			source: 'Switch map_0.map 通道 329、特殊地块 389、DevelopState.CanDevelop',
+			w: 88,
+		},
+		{
+			blocked: [],
+			h: 74,
+			id: 'park-grow',
+			label: '游乐园 · 自由开拓',
+			layer: 'park',
+			marks: cells('通道', [38, 71, 2, 3], [40, 68, 4, 6], [44, 70, 4, 4]),
+			note: '紧贴已开拓地面拖选。外围需工人装备，选择「带装备开拓」表示已获得装备。',
+			origin: { x: 11, y: 11 },
+			source: 'Switch map_0.map、DevelopState.CanDevelop',
 			w: 88,
 		},
 	],
@@ -244,10 +259,10 @@ export const regions: Record<string, NonNullable<Game['layoutPresets']>> = {
 		id: 'planet',
 		label: '探索星球',
 		layer: 'planet',
-		marks: cells('宽河', [16, 0, 2, 2], [15, 2, 3, 4], [15, 8, 3, 2], [13, 10, 5, 2], [5, 12, 4, 1], [12, 12, 4, 1], [0, 13, 4, 2], [5, 13, 10, 1], [9, 14, 5, 1], [12, 15, 2, 1], [13, 16, 2, 1], [14, 17, 2, 2], [15, 20, 2, 1], [15, 21, 5, 1], [14, 22, 10, 1], [13, 23, 11, 1]),
-		note: '按 3×3 记录探索范围，连通后自动开放的块也需手动勾选。',
+		marks: astroMarks,
+		note: '探索一块可连带开放相邻无任务区。按探索完成、已清除可拆物件计算。桥只跨小河，沼泽只可铺路。',
 		origin: { x: 0, y: 0 },
-		source: 'blocks.txt、explore.txt、map00.map 宽河 4',
+		source: 'blocks.txt、explore.txt、map00.map、chips.txt buildGrounds_',
 		w: 24,
 	}],
 	'final-frontier-story': Array.from({ length: 31 }, (_, stage) => ({
@@ -256,7 +271,8 @@ export const regions: Record<string, NonNullable<Game['layoutPresets']>> = {
 		id: `planet-${stage}`,
 		label: stage ? `开放至区域 ${stage}` : '初始星球',
 		layer: 'planet',
-		note: '按发现顺序展示各区耐久归零后的范围，未计地形与占用。',
+		marks: frontierMarks,
+		note: '按各区耐久归零、已清除上层障碍计算。海面和雪湖只可放桥或铺地。活动、任务和拆除脚本需自行核对。',
 		origin: { x: 0, y: 0 },
 		source: 'a00.map 首层、area.txt 的 findTermScript 和耐久、MapChip.get_IsOpen',
 		w: 32,
@@ -419,7 +435,7 @@ export const regions: Record<string, NonNullable<Game['layoutPresets']>> = {
 		id: 'restaurant',
 		label: '寿司店内框',
 		layer: 'restaurant',
-		note: '按清树后内框增量划区，右、下边缘扣墙。局部清树后边墙会重画，实际放置需另查。',
+		note: '选择要清除的树区，外墙会随清树范围重画。入口在右侧外框，不占内框。',
 		origin: { x: 15, y: 17 },
 		source: 'map00.map 第 4 行、ExpandLot、UpdateLotMap',
 		w: 18,

@@ -109,12 +109,12 @@ describe('regional maps', () => {
 			.toEqual([70, 35, 35, 42, 66, 42, 49, 49, 35, 42, 37, 71, 40, 33, 16])
 		const astro = regions['epic-astro-story']![0]!
 		expect(initial(astro)).toBe(36)
-		expect(astro.marks).toHaveLength(99)
+		expect(astro.marks!.filter(c => c.label === '宽河')).toHaveLength(99)
 	})
 
 	it('transposes the Switch park and carries paths to the full map without per-cell areas', () => {
 		const parks = regions['dream-park-story']!
-		expect(parks.map(p => [p.w, p.h, p.areas])).toEqual([[20, 20, undefined], [88, 74, undefined]])
+		expect(parks.map(p => [p.w, p.h, p.areas])).toEqual([[20, 20, undefined], [88, 74, undefined], [88, 74, undefined]])
 		const start = parks[0]!
 		const park = parks[1]!
 		expect(start.layer).toBe(park.layer)

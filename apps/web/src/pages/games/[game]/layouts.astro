@@ -110,7 +110,7 @@ function toSeed(first: typeof layouts[number] | undefined): PlannerSeed | undefi
 			preset: preset && first.sections ? stationMap(preset, first.sections) : preset,
 			...(first.sections && { sections: first.sections }),
 			...(first.terrain && { terrain: first.terrain }),
-			tiles: first.tiles.flatMap(({ direction, h, ref, turned, w, x, y }) => ref ? [{ direction, h, key: `${ref.type}:${ref.id}`, ...(turned && { turned }), w, x, y }] : []),
+			tiles: first.tiles.flatMap(({ direction, h, plot, ref, turned, w, x, y }) => ref ? [{ direction, h, key: `${ref.type}:${ref.id}`, plot, ...(turned && { turned }), w, x, y }] : []),
 			zones: first.zones.map(zone => ({
 				...(zone.floor && { floorKey: `${zone.floor.type}:${zone.floor.id}` }),
 				h: zone.h,

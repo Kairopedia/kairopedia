@@ -1,6 +1,6 @@
 import type { Preset } from '@kairopedia/schema/grid'
 
-import { canRotate, losesSupport, resolveAreas, stationSections, terrainAllows } from '@kairopedia/schema/grid'
+import { bridge, canRotate, extendPark, hasCrossing, losesSupport, parkTemplate, plotCells, resolveAreas, stationSections, terrainAllows } from '@kairopedia/schema/grid'
 import { expect, it } from 'vitest'
 
 import { restaurantDebris, restaurantRules } from '../../../packages/data/src/maps/baratie.ts'
@@ -18,6 +18,51 @@ const tile = { h: 1, key: 'facility:chair', w: 1, x: 2, y: 2 }
 function board(preset: Preset) {
 	return { grid: { h: preset.h, w: preset.w }, preset, tiles: [tile], zones: [] }
 }
+
+it('preserves the gate and usable interior when extending and sharing a ride', () => {
+	const maps = regions['dream-park-story']!
+	const preset = maps[0]!
+	const ride = { ...parkTemplate('facility:facility-2')!, x: 6, y: 8 }
+	const extended = extendPark(preset, undefined, [ride], 0, 166, 89)
+	if (typeof extended === 'string')
+		throw new TypeError(extended)
+	expect(extended.plot!.body).toHaveLength(16)
+	expect(plotCells(extended, 20, extended.plot!.gate)).toEqual([206, 207, 208, 209, 226, 227, 228, 229])
+	const plan = { ...board(preset), tiles: [extended] }
+	expect(fits(plan, { ...tile, x: 7, y: 6 })).toBe(true)
+	expect(fits(plan, { ...tile, x: 6, y: 10 })).toBe(false)
+	expect(fits(plan, { ...extended, x: 7 }, 0)).toBe(false)
+	const moved = { ...extended, x: 12 }
+	expect(fits(plan, moved, 0)).toBe(true)
+	const span = { ...tile, h: 3, key: bridge, x: 7, y: 3 }
+	expect(fits(plan, span)).toBe(true)
+	plan.tiles.push(span)
+	expect(hasCrossing(plan.tiles, 0, 20)).toBe(true)
+	expect(fits(plan, moved, 0)).toBe(false)
+	expect(decodePlan(encodePlan(plan, undefined), maps, undefined)?.tiles).toEqual(plan.tiles)
+})
+
+it('requires adjoining land and equipment before paving the outer park', () => {
+	const maps = regions['dream-park-story']!
+	const plan = { ...board(maps.find(p => p.id === 'park-grow')!), tiles: [] }
+	const strip = { h: 1, w: 25, x: 9, y: 54 }
+	expect(editTerrain(plan, 'develop', { ...strip, w: 1, x: 32 })).toContain('紧贴')
+	expect(editTerrain(plan, 'develop', strip)).toContain('装备')
+	expect(editTerrain(plan, 'road', strip)).toContain('开拓')
+	const opened = terrainChange(plan, 'equipped', strip, maps)
+	if (typeof opened === 'string')
+		throw new TypeError(opened)
+	expect(editTerrain(opened, 'road', strip)).toMatchObject({ 4761: 329, 4785: 329 })
+})
+
+it('restores repaved water and land on an explored planet', () => {
+	const maps = regions['final-frontier-story']!
+	const plan = { ...board(maps.at(-1)!), terrain: { 66: 18, 1023: 192 }, tiles: [] }
+	const saved = decodePlan(encodePlan(plan, undefined), maps, undefined)!
+	const building = { ...tile, key: 'facility:facility-c21' }
+	expect(fits(saved, building)).toBe(true)
+	expect(fits(saved, { ...building, x: 31, y: 31 })).toBe(false)
+})
 
 it('keeps an empty upper station floor and a facing across switches and sharing', () => {
 	const maps = floors['station-manager']!

@@ -9,7 +9,7 @@ import process from 'node:process'
 import { fileURLToPath } from 'node:url'
 
 import { catalogFileSchema, combosFileSchema, gameSchema, layoutFileSchema, officialMediaSchema } from '@kairopedia/schema'
-import { canRotate, caveError, isStation, resolveAreas, stationError, stationFootprints, stationMap, structureError, terrainAllows, validSections, validTerrain } from '@kairopedia/schema/grid'
+import { canRotate, caveError, isStation, parkConflict, resolveAreas, stationError, stationFootprints, stationMap, structureError, terrainAllows, validPlot, validSections, validTerrain } from '@kairopedia/schema/grid'
 
 import { restaurantDebris, restaurantRules } from './maps/baratie.ts'
 import { floors } from './maps/floors.ts'
@@ -183,6 +183,10 @@ function layoutIssues(layout: LayoutFile, game: Game, catalogIdSets: Map<Catalog
 		const key = tile.ref && `${tile.ref.type}:${tile.ref.id}`
 		const rotation = canRotate(game.id, key, game.layoutRules)
 		const piece = tiles[index]!
+		if (tile.plot && (game.id !== 'dream-park-story' || !validPlot(piece))) {
+			issues.push(`${where} has an invalid attraction footprint`)
+			return
+		}
 		if (tile.direction !== undefined && (!isStation(preset) || !stationFootprints(piece)))
 			issues.push(`${where} cannot specify a station direction`)
 		if (preset) {
@@ -200,6 +204,12 @@ function layoutIssues(layout: LayoutFile, game: Game, catalogIdSets: Map<Catalog
 		}
 		if (size && !((size[0] === tile.w && size[1] === tile.h) || (rotation && size[0] === tile.h && size[1] === tile.w))) {
 			issues.push(`${where} is ${tile.w}×${tile.h}, but the catalog size is ${size[0]}×${size[1]}`)
+		}
+		if (preset?.layer === 'park') {
+			const error = parkConflict(preset, layout.terrain, tiles, piece, index)
+			if (error)
+				issues.push(`${where}: ${error}`)
+			return
 		}
 		for (let dy = 0; dy < tile.h; dy += 1) {
 			for (let dx = 0; dx < tile.w; dx += 1) {

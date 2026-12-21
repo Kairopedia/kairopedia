@@ -1,11 +1,20 @@
 import type { Game } from './game.ts'
 
+import { astroAllows, astroAutomatic } from './astro-map.ts'
 import { caveTools } from './cave.ts'
+import { frontierAllows, frontierGround, frontierRotate } from './frontier.ts'
+import { sushiWalls } from './sushi.ts'
 
+export { astroAllows, astroAutomatic, astroMarks } from './astro-map.ts'
 export { caveError, type Floor as CaveFloor, caveMap, caveTools } from './cave.ts'
 export { cruiseClearance, cruiseError } from './cruise.ts'
+export { frontierAllows, frontierDestruct, frontierGround, frontierMarks, frontierMove, frontierRotate } from './frontier.ts'
+export { parkOutline } from './park-outline.ts'
+
+export { bridge, developed, extendPark, hasCrossing, parade, parkConflict, parkGround, parkKind, parkTemplate, type Plot, plotCells, stand, validPlot } from './park.ts'
 export { isStation, type Piece, stationError, stationFootprints, stationLimits, stationMap, stationNeighbor, type StationSection, stationSections, validSections } from './station.ts'
 export { alignedLift, losesSupport, reserved, structureError } from './structure.ts'
+export { sushiWalls } from './sushi.ts'
 export { editHeight } from './town-height.ts'
 
 export const MAX_SIDE = 88
@@ -15,6 +24,10 @@ export type Preset = NonNullable<Game['layoutPresets']>[number]
 export interface Rect { h: number, w: number, x: number, y: number }
 
 export function canRotate(game: string, key?: string, rules?: Game['layoutRules']) {
+	if (game === 'epic-astro-story' || game === 'dream-park-story')
+		return false
+	if (game === 'final-frontier-story' && key)
+		return frontierRotate(key)
 	if (key && rules?.rotate) {
 		return rules.rotate.includes(key)
 	}
@@ -32,7 +45,7 @@ export function covers(rect: Rect, x: number, y: number): boolean {
 // Resolve in unlock order, so a pair of mutually dependent areas cannot open itself.
 export function resolveAreas(preset: Preset | undefined, requested: string[]) {
 	const open = new Set<string>()
-	const areas = preset?.areas?.filter(area => requested.includes(area.id)) ?? []
+	const areas = preset?.areas?.filter(area => requested.includes(area.id) || (preset.id === 'planet' && astroAutomatic.has(area.id))) ?? []
 	let previous
 	do {
 		previous = open.size
@@ -73,6 +86,10 @@ export function validTerrain(preset: Preset | undefined, edits: TerrainEdits) {
 		const i = Number(index)
 		if (!Number.isInteger(i) || String(i) !== index || i < 0 || i >= preset.w * preset.h)
 			return false
+		if (preset.layer === 'park')
+			return code === 1 || code === 329
+		if (preset.id.startsWith('planet-'))
+			return frontierGround(`facility:facility-c${code}`) === code && !preset.blocked.some(c => c.y * preset.w + c.x === i)
 		if (isMall(preset))
 			return (code === 0 || code === 1) && !preset.marks?.some(c => c.y * preset.w + c.x === i)
 		if (preset.id.startsWith('cave-'))
@@ -85,6 +102,7 @@ export function validTerrain(preset: Preset | undefined, edits: TerrainEdits) {
 
 export function landOpen(preset: Preset, open: string[] | undefined, rect: Rect) {
 	return !preset.blocked.some(cell => covers(rect, cell.x, cell.y))
+		&& !(preset.id === 'restaurant' && sushiWalls(open ?? []).some(cell => covers(rect, cell.x, cell.y)))
 		&& !preset.areas?.some(area => !open?.includes(area.id) && area.rects.some(box => overlaps(rect, box)))
 }
 
@@ -96,6 +114,10 @@ export function terrainAllows(preset: Preset | undefined, open: string[] | undef
 		return false
 	}
 	const { heights, marks, obstacle, terrainOnly, w } = preset
+	if (preset.id === 'planet')
+		return astroAllows(rect, key)
+	if (preset.layer === 'planet')
+		return frontierAllows(rect, key, edits)
 	if (preset.layer?.startsWith('shop-')) {
 		const pair = marks?.find(c => c.label === '双格位' && (covers(rect, c.x, c.y) || covers(rect, c.x - 1, c.y)))
 		return rect.h === 1 && (pair ? rect.w === 2 && rect.x + 1 === pair.x : rect.w === 1)

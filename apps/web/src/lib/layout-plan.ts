@@ -1,11 +1,11 @@
 import type { Game } from '@kairopedia/schema'
-import type { Piece, Preset, Rect, StationSection, TerrainEdits } from '@kairopedia/schema/grid'
+import type { Piece, Plot, Preset, Rect, StationSection, TerrainEdits } from '@kairopedia/schema/grid'
 
-import { isStation, landOpen, MAX_SIDE, overlaps, resolveAreas, stationMap, stationNeighbor, structureError, terrainAllows, validSections, validTerrain } from '@kairopedia/schema/grid'
+import { frontierDestruct, frontierMove, isStation, landOpen, MAX_SIDE, overlaps, parkConflict, resolveAreas, stationMap, stationNeighbor, structureError, terrainAllows, validPlot, validSections, validTerrain } from '@kairopedia/schema/grid'
 
 import { linkRect, resizeRects } from '@/lib/layout-coordinates'
 
-interface Tile extends Piece { turned?: boolean }
+interface Tile extends Piece { plot?: Plot, turned?: boolean }
 interface Zone extends Rect { floorKey?: string, label: string }
 
 export interface Board {
@@ -28,6 +28,8 @@ function inside({ h, w, x, y }: Rect, grid: Board['grid']) {
 }
 
 function free(plan: Board, rect: Tile, ignore?: number): boolean {
+	if (plan.preset?.layer === 'park')
+		return inside(rect, plan.grid) && !parkConflict(plan.preset, plan.terrain, plan.tiles, rect, ignore)
 	return inside(rect, plan.grid) && terrainAllows(plan.preset, plan.open, rect, rect.key, plan.obstacles, plan.terrain)
 		&& plan.tiles.every((tile, index) => index === ignore || !overlaps(tile, rect))
 }
@@ -41,6 +43,10 @@ function fixedGate(plan: Board, key: string) {
 }
 
 export function moveRestriction(plan: Board, key: string) {
+	if (plan.preset?.id === 'planet')
+		return '此地图请先拆除再建造。'
+	if (plan.preset?.id.startsWith('planet-') && !frontierMove(key))
+		return '这项设施不能直接搬移。'
 	if (fixedGate(plan, key))
 		return '闸机不能移动或拆除。'
 	if ((isStation(plan.preset) && key === 'facility:facility-c124') || (plan.preset?.insert && key === 'facility:ship-116'))
@@ -49,6 +55,8 @@ export function moveRestriction(plan: Board, key: string) {
 }
 
 export function isProtected(plan: Board, key: string, rules: Game['layoutRules']) {
+	if (plan.preset?.id.startsWith('planet-'))
+		return !frontierDestruct(key)
 	return fixedGate(plan, key) || (!!plan.preset && !!rules?.keepLast?.includes(key) && plan.tiles.filter(tile => tile.key === key).length === 1)
 }
 
@@ -144,7 +152,7 @@ function pack(board: Board, anchor: Game['layoutAnchor']) {
 		o: board.open,
 		p: board.preset?.id,
 		s: board.sections,
-		t: board.tiles.map(toLink).map(tile => [tile.key, tile.x, tile.y, tile.w, tile.h, ...tile.direction !== undefined ? [0, tile.direction] : tile.turned ? [1] : []] as const),
+		t: board.tiles.map(toLink).map(tile => [tile.key, tile.x, tile.y, tile.w, tile.h, ...tile.plot ? [tile.plot] : tile.direction !== undefined ? [0, tile.direction] : tile.turned ? [1] : []] as const),
 		z: board.zones.map(toLink).map(zone => [zone.x, zone.y, zone.w, zone.h, zone.label, zone.floorKey ?? ''] as const),
 	}
 }
@@ -194,12 +202,15 @@ function unpack(data: Packed, presets: Preset[], anchor: Game['layoutAnchor']): 
 		...(data.s && { sections: data.s }),
 		...(end && { terrain }),
 		tiles: data.t.map(([key, x, y, w, h, turned, direction]) => {
-			if (direction !== undefined && (!isStation(preset) || ![0, 1, 2, 3].includes(direction)))
+			const plot = typeof turned === 'object' ? turned : undefined
+			if (plot && ((preset && preset.layer !== 'park') || !validPlot({ h, key, plot, w, x, y })))
+				throw new Error('Invalid ride')
+			if (direction !== undefined && (typeof direction !== 'number' || !isStation(preset) || ![0, 1, 2, 3].includes(direction)))
 				throw new Error('Invalid station direction')
 			if (typeof key !== 'string') {
 				throw new TypeError('Invalid piece')
 			}
-			return fromLink({ ...(direction !== undefined && { direction }), h, key, ...(turned === 1 && { turned: true }), w, x, y })
+			return fromLink({ ...(direction !== undefined && { direction }), h, key, ...(plot && { plot }), ...(turned === 1 && { turned: true }), w, x, y })
 		}),
 		zones: data.z.map(([x, y, w, h, label, floorKey]) => fromLink({ ...(floorKey && { floorKey }), h, label: String(label).slice(0, 20), w, x, y })),
 	}

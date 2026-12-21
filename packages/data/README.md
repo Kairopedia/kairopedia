@@ -63,7 +63,7 @@ kairosoft-assets/                 # 私有子模块（© Kairosoft，不适用 C
 | 篮球、摔跤、高尔夫、水上乐园 | `tenantData.txt` 的地块列表和形状码分别在第 16/18、13/14、13/14、28/29 列。地块数等于宽高之积。形状码 0、1、2、5、7 分别对应 1×1、2×1、2×2、4×4、3×3。摔跤按来源 ID 对照 Switch 同名行。 |
 | 魔王城、游戏厅 | `tenantData.txt` 第 10/11、16/17 列均为单地块、形状码 0。游戏机座位数不是格数。 |
 | 探险顽皮动物园 | `tenantData.txt` 第 12、13 列，结合 `Zoo_sc.csv` #00610：合并区域为宽高各不超过 4 的矩形。四格的两个同名项按形状码顺序对应长条和方形。 |
-| 游乐园 | `Attraction.txt` 第 4 列为变长列表长度，跳过列表和两个偏移量后读取固定项目的宽高。轨道、可扩建区域等以 `size: 可变` 标起点，不能按单格计算整个项目。 |
+| 游乐园 | `Attraction.txt` 第 4 列为变长列表长度，跳过列表和两个偏移量后读取固定项目的宽高。可变项目用 `Facility.txt` 末尾的两个 `BuildCommand.txt` 编号还原默认朝向的主体及出入口。`plot.body` 和 `plot.gate` 按外接框相对坐标 `y * w + x` 记录，轨道保留轮廓顺序。自定义画布和旧链接中的单点不自动扩展。 |
 | 便利店 | `Chips.txt` 的 `sizeWidth/sizeHeight` 均为 1（货柜占地），`shelfType` 指向 `ShelfType.txt` 第 31、32 列的陈列列数与层数。`layoutMarkerType: product` 每格表示一个陈列位。 |
 | 宇宙探险 | `Map.Build` 逐格设置模型，23 项均为 1×1。 |
 | 大江户、都市大亨 | `NewGamePara` 调用 `AddKentiku` 注册占地码，按文件列×行记。翻向不交换宽高。 |

@@ -3,13 +3,16 @@ import type { Preset, Rect, TerrainEdits } from '@kairopedia/schema/grid'
 
 import type { Board, PlannerPlan } from '@/lib/layout-plan'
 
-import { caveMap, caveTools, covers, editHeight, isMall, landOpen, paved, SEA, structureError } from '@kairopedia/schema/grid'
+import { caveMap, caveTools, covers, developed, editHeight, isMall, landOpen, parkGround, paved, plotCells, SEA, structureError, sushiWalls } from '@kairopedia/schema/grid'
 
 import { blocksLowerFloor } from '@/lib/layout-plan'
 
 export const toolLabels = {
 	clear: '拆路 / 填水',
+	develop: '圈地开拓',
 	drain: '局部清河',
+	equipped: '带装备开拓',
+	grass: '恢复地面',
 	lower: '降低',
 	pave: '铺设通道',
 	raise: '升高',
@@ -22,6 +25,8 @@ export const toolLabels = {
 export type TerrainTool = `cave:${string}` | keyof typeof toolLabels
 
 export function terrainTools({ obstacles, preset }: Board): TerrainTool[] {
+	if (preset?.layer === 'park')
+		return preset.id === 'park-grow' ? ['develop', 'equipped', 'road', 'grass'] : ['road', 'grass']
 	if (isMall(preset))
 		return ['pave', 'unpave']
 	if (preset?.id.startsWith('cave-'))
@@ -58,6 +63,12 @@ export function editTerrain(plan: Board, tool: TerrainTool, rect: Rect): string 
 	if (!landOpen(preset, plan.open, rect))
 		return '请先开放所选地块。'
 	const { w } = preset
+	if (preset.layer === 'park') {
+		const selected = new Set(plotCells(rect, w))
+		if (tiles.some(tile => plotCells(tile, w).some(i => selected.has(i))))
+			return '选区内已有设施。'
+		return parkGround(preset, terrain, rect, tool)
+	}
 	const occupied = new Set<number>()
 	for (const tile of tiles) eachCell(tile, w, i => occupied.add(i))
 	const edits = { ...terrain }
@@ -215,10 +226,28 @@ export function terrainChange(plan: PlannerPlan, tool: TerrainTool, rect: Rect, 
 	return next
 }
 
-export function visibleTerrain({ obstacles, preset, terrain, tiles }: Board, floors?: Map<number, string>) {
+export function visibleTerrain({ obstacles, open, preset, terrain, tiles }: Board, floors?: Map<number, string>) {
 	if (!preset)
 		return undefined
 	const { marks, obstacle, w } = preset
+	if (preset.id === 'restaurant')
+		return { ...preset, blocked: sushiWalls(open ?? []) }
+	if (preset.layer === 'park' || preset.id.startsWith('planet-')) {
+		const points = (marks ?? []).filter(c => terrain?.[c.y * w + c.x] === undefined)
+		if (preset.id === 'park-grow') {
+			for (let i = 0; i < w * preset.h; i++) {
+				if (!developed(preset, i, terrain))
+					points.push({ label: i % w < 10 || i % w >= 74 || i < 25 * w ? '开拓需装备' : '未开拓', x: i % w, y: Math.floor(i / w) })
+			}
+		}
+		for (const [index, code] of Object.entries(terrain ?? {})) {
+			if (code === 1)
+				continue
+			const label = code === 329 ? '通道' : code === 48 ? '海面' : code === 192 ? '雪湖' : '已铺地面'
+			points.push({ label, x: Number(index) % w, y: Math.floor(Number(index) / w) })
+		}
+		return { ...preset, marks: points }
+	}
 	if (preset.id.startsWith('cave-'))
 		return caveMap(preset, terrain, tiles)
 	if (isMall(preset)) {
