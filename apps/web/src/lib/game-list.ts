@@ -5,6 +5,7 @@ import type { ExplorerGameItem } from '@/components/game-explorer'
 import {
 	getAllGames,
 	getComboTabLabel,
+	getEditionAliases,
 	getGameIconUrl,
 	getGameStats,
 	getInitialRelease,
@@ -34,6 +35,7 @@ function toExplorerGame(bundle: GameBundle): ExplorerGameItem {
 		bundle.game.names.ja,
 		bundle.game.names.en,
 		...getSearchAliases(bundle.game),
+		...getEditionAliases(bundle.game),
 	]
 		.filter(Boolean)
 		.join(' ')

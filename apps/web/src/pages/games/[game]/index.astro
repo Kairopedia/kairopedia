@@ -175,6 +175,46 @@ const jsonLd = {
 				</section>
 			)}
 
+			{/* Editions that share this page */}
+			{game.editions.length > 0 && (
+				<section class="scroll-mt-20 space-y-3.5" id="editions">
+					<div>
+						<p class={`
+							font-pixel-en text-[11px]
+							${accentStyle.text}
+						`}
+						>
+							EDITIONS
+						</p>
+						<h2 class="mt-0.5 font-pixel text-lg/snug text-kairo-ink">版本区别</h2>
+						<p class="mt-1 text-xs/relaxed text-kairo-ink-muted">
+							以下版本共用本页资料。只在部分版本出现的词条和组合会标出版本，各版本的差异仍在核对中。
+						</p>
+					</div>
+
+					<Card className="overflow-hidden">
+						<ul class="divide-y divide-kairo-border-hairline/80">
+							{game.editions.map(edition => (
+								<li class="space-y-1.5 px-4 py-3.5">
+									<div class="flex flex-wrap items-center gap-2">
+										<Badge size="sm" variant="violet">{edition.label}</Badge>
+										{edition.platforms.map(platform => (
+											<PlatformIcon className="size-3 shrink-0" platform={platform} />
+										))}
+										{edition.releaseDate && (
+											<span class="font-pixel-en text-[11px] text-kairo-ink-muted">{edition.releaseDate}</span>
+										)}
+									</div>
+									{edition.summary && (
+										<p class="text-sm/relaxed text-kairo-ink">{pickText(edition.summary)}</p>
+									)}
+								</li>
+							))}
+						</ul>
+					</Card>
+				</section>
+			)}
+
 			{/* Related Guides */}
 			{visibleGuides.length > 0 && (
 				<section class="scroll-mt-20 space-y-3.5" id="guides">

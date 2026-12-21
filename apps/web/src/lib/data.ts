@@ -43,6 +43,32 @@ export function getOtherNames({ appStore = [], names, otherNames }: NamedEntry):
 	})
 }
 
+// How a store names an edition after the game, such as "Dream House Days DX" or "Game Dev Story+".
+const EDITION_SUFFIXES: Partial<Record<string, string>> = { dx: 'DX', plus: '+', sp: 'SP' }
+
+/** Edition names readers may search for, built from the game's own names. */
+export function getEditionAliases({ editions, names }: Pick<Game, 'editions' | 'names'>): string[] {
+	return editions.flatMap(({ id }) => {
+		const suffix = EDITION_SUFFIXES[id]
+		if (!suffix) {
+			return []
+		}
+		const spaced = suffix === '+' ? suffix : ` ${suffix}`
+		return [`${names['zh-Hans']}${suffix}`, names.ja && `${names.ja}${suffix}`, names.en && `${names.en}${spaced}`]
+			.filter((alias): alias is string => Boolean(alias))
+	})
+}
+
+/** Labels for the editions an entry is limited to, such as "仅 DX 版", or undefined when it is in all of them. */
+export function getEditionNote(game: Pick<Game, 'editions'>, ids: string[] | undefined): string | undefined {
+	if (!ids?.length) {
+		return undefined
+	}
+	const labels = ids.map(id => game.editions.find(edition => edition.id === id)?.label ?? id).join('、')
+	// Leave a space between Chinese and a Latin label, as in "仅 DX 版".
+	return /^[a-z]/i.test(labels) ? `仅 ${labels}` : `仅${labels}`
+}
+
 export function getSearchAliases(entry: NamedEntry): string[] {
 	const aliases = getOtherNames(entry).map(item => item.name)
 	const traditional = entry.names['zh-Hant']

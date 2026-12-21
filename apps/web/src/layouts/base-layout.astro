@@ -9,7 +9,7 @@ import { getCollection } from 'astro:content'
 import { MobileMenu } from '@/components/mobile-menu'
 import { SearchModal } from '@/components/search-modal'
 import { SiteNav } from '@/components/site-nav'
-import { getAllGames, getComboTabLabel, getGameIconUrl, getInitialRelease, getSearchAliases, isBasicInfoOnlyGame, isNonZhHansGame, isRetroGame } from '@/lib/data'
+import { getAllGames, getComboTabLabel, getEditionAliases, getGameIconUrl, getInitialRelease, getSearchAliases, isBasicInfoOnlyGame, isNonZhHansGame, isRetroGame } from '@/lib/data'
 import { formatTag, pickText } from '@/lib/i18n'
 import { getNews } from '@/lib/news'
 import { formatDate, formatPageTitle, SITE } from '@/lib/site'
@@ -51,6 +51,7 @@ const searchGames: SearchGameItem[] = allGames.map((bundle) => {
 			bundle.game.names.ja,
 			bundle.game.names.en,
 			...getSearchAliases(bundle.game),
+			...getEditionAliases(bundle.game),
 			...bundle.game.tags,
 			...bundle.game.tags.map(tag => formatTag(tag)),
 		].filter((value): value is string => Boolean(value)),

@@ -11,6 +11,8 @@ import {
 export const catalogItemSchema = verificationMetaSchema.extend({
 	category: z.string().min(1).optional(),
 	description: localizedTextSchema.optional(),
+	/** Ids from `game.editions`, set only when the entry exists in some editions and not others. */
+	editions: z.array(slugSchema).min(1).optional(),
 	editorComment: z.object({
 		sticker: z.enum([
 			'xat',

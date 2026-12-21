@@ -13,7 +13,7 @@ import { SourceList } from '@/components/source-list'
 import BaseLayout from '@/layouts/base-layout.astro'
 import { catalogIcon } from '@/lib/catalog-icon'
 import { isPairTable, PAGE_SIZE } from '@/lib/catalog-results'
-import { getAllGames, getComboTabLabel, getSearchAliases, isBasicInfoOnlyGame } from '@/lib/data'
+import { getAllGames, getComboTabLabel, getEditionNote, getSearchAliases, isBasicInfoOnlyGame } from '@/lib/data'
 import { CATALOG_TYPE_LABELS, COMBO_RATING_LABELS, COMBO_RATING_ORDER, pickText } from '@/lib/i18n'
 import { packRows } from '@/lib/page-rows'
 import { entrySourceSites } from '@/lib/source-sites'
@@ -84,13 +84,15 @@ const comboViews: ComboEntryView[] = sortedCombos.map((combo) => {
 	const bonus = pickText(combo.bonus)
 	const firstConnector = pickText(combos?.connectors?.[combo.rating])
 	const name = pickText(combo.name)
+	// A combo limited to some editions says so ahead of its own note.
+	const note = [getEditionNote(game, combo.editions), combo.note].filter(Boolean).join('。')
 	return {
 		...(bonus && { bonus }),
 		...(firstConnector && { firstConnector }),
 		id: combo.id,
 		items,
 		...(name && { name }),
-		...(combo.note && { note: combo.note }),
+		...(note && { note }),
 		rating: combo.rating,
 	}
 })

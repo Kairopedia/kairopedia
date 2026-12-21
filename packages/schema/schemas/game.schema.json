@@ -133,6 +133,86 @@
 				]
 			}
 		},
+		"editions": {
+			"default": [],
+			"type": "array",
+			"items": {
+				"type": "object",
+				"properties": {
+					"note": {
+						"type": "string",
+						"minLength": 1
+					},
+					"source": {
+						"type": "string",
+						"minLength": 1
+					},
+					"sourceVersion": {
+						"type": "string",
+						"minLength": 1
+					},
+					"id": {
+						"type": "string",
+						"pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+					},
+					"label": {
+						"type": "string",
+						"minLength": 1
+					},
+					"platforms": {
+						"default": [],
+						"type": "array",
+						"items": {
+							"type": "string",
+							"enum": [
+								"android",
+								"ios",
+								"mobile-jp",
+								"pc",
+								"ps4",
+								"steam",
+								"switch",
+								"switch2",
+								"web",
+								"xbox"
+							]
+						}
+					},
+					"releaseDate": {
+						"type": "string",
+						"pattern": "^\\d{4}(?:-\\d{2}(?:-\\d{2})?)?$"
+					},
+					"summary": {
+						"type": "object",
+						"properties": {
+							"en": {
+								"type": "string",
+								"minLength": 1
+							},
+							"ja": {
+								"type": "string",
+								"minLength": 1
+							},
+							"zh-Hans": {
+								"type": "string",
+								"minLength": 1
+							},
+							"zh-Hant": {
+								"type": "string",
+								"minLength": 1
+							}
+						},
+						"required": [
+							"zh-Hans"
+						]
+					}
+				},
+				"required": [
+					"id",
+					"label"
+				]
+			}
+		},
 		"hasCombos": {
 			"default": false,
 			"type": "boolean"

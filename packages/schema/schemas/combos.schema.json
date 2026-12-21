@@ -46,6 +46,14 @@
 							"zh-Hans"
 						]
 					},
+					"editions": {
+						"minItems": 1,
+						"type": "array",
+						"items": {
+							"type": "string",
+							"pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+						}
+					},
 					"id": {
 						"type": "string",
 						"pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"

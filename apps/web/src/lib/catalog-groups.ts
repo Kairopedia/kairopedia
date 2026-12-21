@@ -4,7 +4,7 @@ import type { CatalogGroupView } from '@/components/catalog-table'
 
 import { catalogIcon } from '@/lib/catalog-icon'
 import { labelVariants } from '@/lib/catalog-variants'
-import { getAllGames, getGameStats, getOtherNames, isBasicInfoOnlyGame } from '@/lib/data'
+import { getAllGames, getEditionNote, getGameStats, getOtherNames, isBasicInfoOnlyGame } from '@/lib/data'
 import { CATALOG_CATEGORY_LABELS, CATALOG_STAT_META, CATALOG_STAT_ORDER, CATALOG_TYPE_LABELS, COMBO_RATING_LABELS, pickText } from '@/lib/i18n'
 import { formatNumber } from '@/lib/site'
 import { entrySourceSites } from '@/lib/source-sites'
@@ -56,6 +56,7 @@ export function getCatalogGroups({ catalogs, combos, game }: GameBundle): Catalo
 				const altNames = [...new Set([item.names.ja, item.names.en])].filter(alt => alt && alt !== name).join(' · ')
 				const image = catalogIcon(game.id, type, item.id)
 				const scene = type === 'facility' && catalogIcon(game.id, 'grounded', item.id)
+				const editions = getEditionNote(game, item.editions)
 				// Astro serializes even undefined props for every row in every tab.
 				return {
 					...(altNames && { altNames }),
@@ -63,6 +64,7 @@ export function getCatalogGroups({ catalogs, combos, game }: GameBundle): Catalo
 					...(counts && { total: counts.total }),
 					...(showGreat && counts?.great && { great: `${greatLabel} ${formatNumber(counts.great)}` }),
 					...(item.description && { description: pickText(item.description) }),
+					...(editions && { editions }),
 					...(item.editorComment && { editorComment: {
 						sticker: item.editorComment.sticker,
 						text: item.editorComment.text,
