@@ -40,72 +40,121 @@ import { buttonVariants, PixelArrowRightIcon } from '@kairopedia/ui'
 	</a>
 </div>
 
-<script>
-	import type { Character } from '@/lib/characters'
-
-	// Sprites are a few dozen pixels; three CSS pixels each keeps them crisp and readable.
-	const UNIT = 3
-	const GAP = 8
-
-	const card = document.querySelector<HTMLElement>('#character-card')!
-	const slot = <T extends HTMLElement = HTMLElement>(name: string) => card.querySelector<T>(`[data-slot="${name}"]`)!
-	let owner: HTMLElement | undefined
-
-	function fill(character: Character) {
-		const sprite = slot<HTMLImageElement>('sprite')
-		sprite.src = character.sprite.src
-		sprite.width = character.sprite.width * UNIT
-		sprite.height = character.sprite.height * UNIT
-		slot('name').textContent = character.name
-		slot('alt').textContent = character.alt ?? ''
-		slot('alt').hidden = !character.alt
-		slot<HTMLAnchorElement>('game').href = character.gameHref
-		slot('game-title').textContent = character.game
-		slot<HTMLImageElement>('game-icon').src = character.gameIcon ?? ''
-		slot('game-icon').hidden = !character.gameIcon
-		slot('type').textContent = character.typeLabel
-		slot('facts').replaceChildren(...character.facts.flatMap(([label, value]) => {
-			const term = document.createElement('dt')
-			term.className = 'text-kairo-ink-muted'
-			term.textContent = label
-			const detail = document.createElement('dd')
-			detail.textContent = value
-			return [term, detail]
-		}))
-		slot('facts').hidden = character.facts.length === 0
-		slot('note').textContent = character.note ?? ''
-		slot('note').hidden = !character.note
-		slot<HTMLAnchorElement>('href').href = character.href
+<style>
+	/* Safari paints a solid toolbar behind even a transparent full-screen backdrop. */
+	#character-card::backdrop {
+		display: none;
 	}
+</style>
 
-	// Each button names this card as its popovertarget, so a second click on it toggles the card shut.
-	// Any other click on a button shows that character here: the card is as wide as its content, so
-	// it has to be filled and open before it can be centered under the button.
-	document.addEventListener('click', (event) => {
-		const button = (event.target as Element).closest<HTMLElement>('[data-character]')
-		if (!button) {
-			return
-		}
-		const open = card.matches(':popover-open')
-		if (open && button === owner) {
-			return
-		}
+<script>
+import type { Character } from '@/lib/characters'
+
+// Sprites are a few dozen pixels; three CSS pixels each keeps them crisp and readable.
+const UNIT = 3
+const GAP = 8
+
+const card = document.querySelector<HTMLElement>('#character-card')!
+const slot = <T extends HTMLElement = HTMLElement>(name: string) => card.querySelector<T>(`[data-slot="${name}"]`)!
+let owner: HTMLElement | undefined
+
+// Native light-dismiss can close the popover before click reaches the link underneath.
+// Check on pointerdown instead. A new press resets this even after a scroll with no click.
+let dismissing = false
+document.addEventListener('pointerdown', (event) => {
+	const target = event.target as Element
+	dismissing = card.matches(':popover-open') && !card.contains(target) && !target.closest('[data-character]')
+}, true)
+document.addEventListener('click', (event) => {
+	if (dismissing && event.detail > 0) {
+		dismissing = false
 		event.preventDefault()
-		owner = button
-		const pool = JSON.parse(button.closest<HTMLElement>('[data-pool]')!.dataset.pool!) as Character[]
-		fill(pool[Number(button.dataset.index)]!)
-		if (!open) {
-			card.showPopover()
-		}
-		const { bottom, left, width } = button.getBoundingClientRect()
-		const centered = Math.round(left + (width - card.offsetWidth) / 2)
-		card.style.inset = `${Math.round(bottom) + GAP}px auto auto ${Math.max(GAP, Math.min(centered, innerWidth - card.offsetWidth - GAP))}px`
-	})
+		event.stopPropagation()
+	}
+}, true)
 
-	// The card is placed under its button, so it closes once the page moves away from it.
-	addEventListener('scroll', () => {
-		if (card.matches(':popover-open')) {
+function fill(character: Character) {
+	const sprite = slot<HTMLImageElement>('sprite')
+	sprite.src = character.sprite.src
+	sprite.width = character.sprite.width * UNIT
+	sprite.height = character.sprite.height * UNIT
+	slot('name').textContent = character.name
+	slot('alt').textContent = character.alt ?? ''
+	slot('alt').hidden = !character.alt
+	slot<HTMLAnchorElement>('game').href = character.gameHref
+	slot('game-title').textContent = character.game
+	slot<HTMLImageElement>('game-icon').src = character.gameIcon ?? ''
+	slot('game-icon').hidden = !character.gameIcon
+	slot('type').textContent = character.typeLabel
+	slot('facts').replaceChildren(...character.facts.flatMap(([label, value]) => {
+		const term = document.createElement('dt')
+		term.className = 'text-kairo-ink-muted'
+		term.textContent = label
+		const detail = document.createElement('dd')
+		detail.textContent = value
+		return [term, detail]
+	}))
+	slot('facts').hidden = character.facts.length === 0
+	slot('note').textContent = character.note ?? ''
+	slot('note').hidden = !character.note
+	slot<HTMLAnchorElement>('href').href = character.href
+}
+
+let closeTimer: number | undefined
+function show(button: HTMLElement) {
+	clearTimeout(closeTimer)
+	owner?.removeAttribute('aria-expanded')
+	owner = button
+	owner.setAttribute('aria-expanded', 'true')
+	const pool = JSON.parse(button.closest<HTMLElement>('[data-pool]')!.dataset.pool!) as Character[]
+	fill(pool[Number(button.dataset.index)]!)
+	if (!card.matches(':popover-open')) {
+		card.showPopover()
+	}
+	const { bottom, left, width } = button.getBoundingClientRect()
+	const centered = Math.round(left + (width - card.offsetWidth) / 2)
+	card.style.inset = `${Math.round(bottom) + GAP}px auto auto ${Math.max(GAP, Math.min(centered, innerWidth - card.offsetWidth - GAP))}px`
+}
+
+// Give the mouse time to cross the gap between the sprite and its links.
+function leave(event: PointerEvent) {
+	if (event.pointerType !== 'mouse' || (event.currentTarget !== owner && event.currentTarget !== card))
+		return
+	clearTimeout(closeTimer)
+	closeTimer = window.setTimeout(() => {
+		if (!card.matches(':focus-within'))
 			card.hidePopover()
-		}
-	}, { passive: true })
+	}, 200)
+}
+
+for (const button of document.querySelectorAll<HTMLElement>('[data-character]')) {
+	button.addEventListener('pointerenter', (event) => {
+		if (event.pointerType === 'mouse' && !event.buttons)
+			show(button)
+	})
+	button.addEventListener('pointerleave', leave)
+	button.addEventListener('click', (event) => {
+		// Let the native popovertarget toggle an already open card.
+		if (button === owner)
+			return
+		event.preventDefault()
+		show(button)
+	})
+}
+card.addEventListener('pointerenter', () => clearTimeout(closeTimer))
+card.addEventListener('pointerleave', leave)
+card.addEventListener('beforetoggle', (event) => {
+	if ((event as ToggleEvent).newState === 'closed') {
+		clearTimeout(closeTimer)
+		owner?.removeAttribute('aria-expanded')
+		owner = undefined
+	}
+})
+
+// The card is placed under its button, so it closes once the page moves away from it.
+addEventListener('scroll', () => {
+	if (card.matches(':popover-open')) {
+		card.hidePopover()
+	}
+}, { passive: true })
 </script>

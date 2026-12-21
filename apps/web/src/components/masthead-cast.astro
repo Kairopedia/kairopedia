@@ -82,9 +82,7 @@ const tallest = Math.max(...pool.map(({ sprite, walk }) => walk?.height ?? sprit
 				}
 
 				const unit = Number(stage.dataset.unit ?? '2')
-				const card = document.querySelector<HTMLElement>('#character-card')
 				const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)')
-				let activeCardButton: HTMLElement | undefined
 				let stageW = Math.max(1, Math.floor(stage.clientWidth / unit))
 
 				const buttons = [...stage.querySelectorAll<HTMLButtonElement>('[data-character]')]
@@ -246,7 +244,7 @@ const tallest = Math.max(...pool.map(({ sprite, walk }) => walk?.height ?? sprit
 				const isHeld = (actor: Actor, now: number) =>
 					actor.paused
 					|| now < actor.resumeAt
-					|| (card?.matches(':popover-open') === true && activeCardButton === actor.el)
+					|| actor.el.ariaExpanded === 'true'
 
 				for (const actor of actors) {
 					actor.el.addEventListener('pointerenter', () => {
@@ -268,21 +266,10 @@ const tallest = Math.max(...pool.map(({ sprite, walk }) => walk?.height ?? sprit
 						actor.resumeAt = performance.now() + 500
 					})
 					actor.el.addEventListener('click', () => {
-						activeCardButton = actor.el
 						stopActor(actor, 2000, 4200)
 						syncDom(actor)
 					})
 				}
-
-				card?.addEventListener('toggle', (event) => {
-					if ((event as ToggleEvent).newState === 'closed' && activeCardButton) {
-						const closedActor = actors.find(actor => actor.el === activeCardButton)
-						activeCardButton = undefined
-						if (closedActor) {
-							closedActor.resumeAt = performance.now() + 500
-						}
-					}
-				})
 
 				const ro = new ResizeObserver(() => {
 					spreadVisible()
