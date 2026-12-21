@@ -14,6 +14,41 @@ describe('validateGamesDir', () => {
 		expect(result.bundles.length).toBeGreaterThan(0)
 	})
 
+	it('requires markers to fit one cell of the selected catalog', async () => {
+		const root = await mkdtemp(path.join(os.tmpdir(), 'kairopedia-markers-'))
+		try {
+			const dir = path.join(root, 'demo-game')
+			await mkdir(path.join(dir, 'layouts'), { recursive: true })
+			const names = { 'zh-Hans': '测试' }
+			await writeFile(path.join(dir, 'game.json'), JSON.stringify({
+				catalogTypes: ['product'],
+				id: 'demo-game',
+				layoutMarkerType: 'product',
+				names,
+			}))
+			await writeFile(path.join(dir, 'product.json'), JSON.stringify({
+				game: 'demo-game',
+				items: [{ id: 'rice', names }],
+				type: 'product',
+			}))
+			await writeFile(path.join(dir, 'layouts/demo.json'), JSON.stringify({
+				credit: { author: 'test', permission: 'own' },
+				game: 'demo-game',
+				grid: { h: 4, w: 4 },
+				id: 'demo',
+				tiles: [1, 2].map((w, x) => ({ h: 1, ref: { id: 'rice', type: 'product' }, w, x, y: 0 })),
+				title: names,
+			}))
+			const { issues } = await validateGamesDir(root)
+			expect(issues.filter(issue => issue.file.includes('layouts/'))).toEqual([
+				{ file: 'demo-game/layouts/demo.json', message: 'Tile 1 (rice) must be a 1×1 product marker' },
+			])
+		}
+		finally {
+			await rm(root, { force: true, recursive: true })
+		}
+	})
+
 	it('checks the full footprint against fixed cells only on the selected preset', async () => {
 		const root = await mkdtemp(path.join(os.tmpdir(), 'kairopedia-layout-'))
 		try {

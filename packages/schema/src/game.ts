@@ -71,6 +71,12 @@ export const gameSchema = verificationMetaSchema.extend({
 	icon: z.string().regex(/^[\w.-]+\.(?:gif|jpe?g|png|webp)$/, 'icon must be a local image filename').optional(),
 	id: slugSchema,
 	layoutAnchor: z.enum(['top-left', 'bottom-right']).optional(),
+	layoutLinks: z.array(z.object({
+		author: z.string().trim().min(1),
+		title: z.string().trim().min(1),
+		url: z.url({ protocol: /^https$/ }),
+	})).min(1).optional(),
+	layoutMarkerType: catalogTypeSchema.optional(),
 	layoutPresets: z.array(gridPreset).min(1).refine(list => new Set(list.map(p => p.id)).size === list.length, 'Duplicate layout preset').optional(),
 	names: localizedTextSchema,
 	otherNames: z.array(otherNameSchema).default([]),

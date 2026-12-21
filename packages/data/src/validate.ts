@@ -149,6 +149,9 @@ function layoutIssues(layout: LayoutFile, game: Game, catalogIdSets: Map<Catalog
 			issues.push(`${where} runs past the ${gridW}×${gridH} grid`)
 		}
 		checkRef(tile.ref, where)
+		if (game.layoutMarkerType && (tile.ref?.type !== game.layoutMarkerType || tile.w !== 1 || tile.h !== 1)) {
+			issues.push(`${where} must be a 1×1 ${game.layoutMarkerType} marker`)
+		}
 		const size = tile.ref && catalogSize(catalogs[tile.ref.type]?.items.find(item => item.id === tile.ref?.id)?.stats?.size)
 		if (size && !((size[0] === tile.w && size[1] === tile.h) || (size[0] === tile.h && size[1] === tile.w))) {
 			issues.push(`${where} is ${tile.w}×${tile.h}, but the catalog size is ${size[0]}×${size[1]}`)
@@ -374,6 +377,9 @@ export async function validateGamesDir(gamesDir = GAMES_DIR, assetsDir = ASSETS_
 			catalogIdSets.set(catalog.type, ids)
 		}
 
+		if (game.layoutMarkerType && !game.catalogTypes.includes(game.layoutMarkerType)) {
+			issues.push({ file: rel('game.json'), message: `Unknown layoutMarkerType "${game.layoutMarkerType}"` })
+		}
 		for (const declaredType of game.catalogTypes) {
 			if (catalogs[declaredType] === undefined) {
 				issues.push({

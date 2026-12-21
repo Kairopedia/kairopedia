@@ -39,6 +39,8 @@ kairosoft-assets/                 # 私有子模块（© Kairosoft，不适用 C
 
 ## 布局图
 
+在 `game.json` 的 `layoutLinks` 中填写站外参考图的 `title`、`author` 和 HTTPS `url`。这里只链接原文，不转录原图。未核实占地的游戏可用 `layoutMarkerType` 指定一个图鉴类型（如 `facility`），以单格标记表示相对位置，不把示意尺寸写入图鉴或当作游戏预设。
+
 在 `game.json` 的 `layoutPresets` 中按展示顺序写入预设，每项包含 `id`、`label`、`w`、`h`（4 至 70 格）和 `source`，可用 `note` 说明版本和限制。`blocked` 列出固定占位（`x`、`y` 从左上角 0 开始，`label` 显示在格内）。只有预设也能打开规划器，默认使用第一项。布局可用 `preset` 引用同尺寸预设；自定义尺寸不继承固定占位。
 
 《ONE PIECE 海洋盛宴》按 Switch v3 的 `Architecture.txt` 前置关系依次解锁 100 至 119。`baratie_1f.map` 每格第 7 个整数标记扩建编号，初始为 -1。只计地板（1）和可改建甲板（14），不计不可覆盖的甲板（52）。`layoutAnchor: "bottom-right"` 保持右下船角 (76, 70) 不变，向上、向左扩建。画布和导出文件仍从左上角计坐标，设施和区域随宽高差平移。其他作品默认固定左上角。设施占地按 `ChipModel.txt` 第 28 列与第 96 列指向的 `chipsettings/structure.txt` 的 `Size` 交叉核对。

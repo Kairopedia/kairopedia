@@ -66,6 +66,7 @@ interface Props {
 	combos: PlannerCombo[]
 	/** Pieces that can cover a zone's floor, such as tatami or tiles. */
 	floorKeys: string[]
+	markerMode: boolean
 	pieces: PlannerPiece[]
 	presets?: Game['layoutPresets']
 	ratingLabels: Record<ComboRating, string>
@@ -87,7 +88,6 @@ const RATING_BADGE: Record<ComboRating, NonNullable<BadgeProps['variant']>> = {
 
 const MIN_SIDE = 4
 const MAX_SIDE = 70
-const CELL_REM = 2.25
 
 function categoryHue(category = ''): number {
 	let hash = 0
@@ -199,7 +199,9 @@ function findCombos(plan: PlannerPlan, combos: PlannerCombo[]) {
 
 const noPresets: Preset[] = []
 
-export function LayoutPlanner({ accent, anchor, combos, floorKeys, pieces, presets = noPresets, ratingLabels, seed }: Props) {
+export function LayoutPlanner({ accent, anchor, combos, floorKeys, markerMode, pieces, presets = noPresets, ratingLabels, seed }: Props) {
+	const cellRem = markerMode ? 3.5 : 2.25
+	const unit = markerMode ? '个标记' : '件设施'
 	const accentStyle = ACCENT_STYLE[accent]
 	const pieceMap = useMemo(() => new Map(pieces.map(piece => [piece.key, piece])), [pieces])
 	const first = presets[0]
@@ -392,7 +394,7 @@ export function LayoutPlanner({ accent, anchor, combos, floorKeys, pieces, prese
 		else if (event.key === 'Delete' || event.key === 'Backspace') {
 			removeSelected()
 		}
-		else if (event.key === 'r' || event.key === 'R') {
+		else if (!markerMode && (event.key === 'r' || event.key === 'R')) {
 			rotate()
 		}
 		else if (event.key === 'Escape') {
@@ -490,7 +492,7 @@ export function LayoutPlanner({ accent, anchor, combos, floorKeys, pieces, prese
 			<div>
 				<h2 className="font-pixel text-base text-kairo-ink">布局规划器</h2>
 				<p className="mt-1 text-sm text-kairo-ink-muted">
-					选设施放到网格上，拖动可移动，R 键旋转，Delete 删除。
+					{markerMode ? '示意模式：每个标记占一格，只表示相对位置，不代表实际占地。拖动可移动，Delete 删除。' : '选设施放到网格上，拖动可移动，R 键旋转，Delete 删除。'}
 					{combos.length > 0 && '画出区域后，区域里凑齐的组合会实时列出。'}
 				</p>
 				{seed && !fromLink && (
@@ -504,7 +506,7 @@ export function LayoutPlanner({ accent, anchor, combos, floorKeys, pieces, prese
 			<div className="flex flex-wrap items-center gap-2">
 				<Button onClick={() => setMode({ kind: 'select' })} size="sm" variant={mode.kind === 'select' ? accentStyle.buttonVariant : 'outline'}>选择 / 移动</Button>
 				<Button onClick={() => setMode({ kind: 'zone' })} size="sm" variant={mode.kind === 'zone' ? accentStyle.buttonVariant : 'outline'}>画区域</Button>
-				<Button disabled={mode.kind !== 'place' && !selectedTile} onClick={rotate} size="sm" variant="outline">旋转</Button>
+				{!markerMode && <Button disabled={mode.kind !== 'place' && !selectedTile} onClick={rotate} size="sm" variant="outline">旋转</Button>}
 				<Button disabled={!selection} onClick={removeSelected} size="sm" variant="outline">删除</Button>
 				<Button
 					onClick={() => {
@@ -565,7 +567,7 @@ export function LayoutPlanner({ accent, anchor, combos, floorKeys, pieces, prese
 					<DialogPopup>
 						<DialogHeader><DialogTitle>{`切换到 ${pending.grid.w}×${pending.grid.h}？`}</DialogTitle></DialogHeader>
 						<DialogBody>
-							{`有 ${plan.tiles.length - pending.tiles.length} 件设施和 ${plan.zones.length - pending.zones.length} 个区域越界或占用固定格，切换后将被移除。`}
+							{`有 ${plan.tiles.length - pending.tiles.length} ${unit}和 ${plan.zones.length - pending.zones.length} 个区域越界或占用固定格，切换后将被移除。`}
 						</DialogBody>
 						<DialogFooter>
 							<Button onClick={() => setPending(null)} variant="outline">取消</Button>
@@ -586,7 +588,7 @@ export function LayoutPlanner({ accent, anchor, combos, floorKeys, pieces, prese
 					lg:w-56 lg:shrink-0
 				"
 				>
-					<Input onChange={event => setQuery(event.target.value)} placeholder="搜索设施" value={query} />
+					<Input onChange={event => setQuery(event.target.value)} placeholder={markerMode ? '搜索标记' : '搜索设施'} value={query} />
 					<select
 						aria-label="设施分类"
 						className="rounded-md border border-kairo-border-hairline bg-kairo-paper px-2 py-1 text-sm text-kairo-ink"
@@ -612,7 +614,7 @@ export function LayoutPlanner({ accent, anchor, combos, floorKeys, pieces, prese
 									type="button"
 								>
 									<span className="truncate">{piece.label}</span>
-									<span className="shrink-0 text-xs text-kairo-ink-muted">{piece.size}</span>
+									{!markerMode && <span className="shrink-0 text-xs text-kairo-ink-muted">{piece.size}</span>}
 								</button>
 							</li>
 						))}
@@ -628,8 +630,8 @@ export function LayoutPlanner({ accent, anchor, combos, floorKeys, pieces, prese
 								setZoneStart(null)
 							}}
 							style={{
-								gridTemplateColumns: `repeat(${plan.grid.w}, ${CELL_REM}rem)`,
-								gridTemplateRows: `repeat(${plan.grid.h}, ${CELL_REM}rem)`,
+								gridTemplateColumns: `repeat(${plan.grid.w}, ${cellRem}rem)`,
+								gridTemplateRows: `repeat(${plan.grid.h}, ${cellRem}rem)`,
 							}}
 							aria-label={`布局网格，${plan.grid.w}×${plan.grid.h} 格`}
 							className={cn('relative grid w-max gap-px rounded-md bg-kairo-border-hairline p-px select-none', (anchor !== 'bottom-right' || mode.kind !== 'select') && 'touch-none')}
@@ -709,7 +711,7 @@ export function LayoutPlanner({ accent, anchor, combos, floorKeys, pieces, prese
 					</div>
 
 					<p className="text-sm text-kairo-ink-muted">
-						{`${plan.tiles.length} 件设施`}
+						{`${plan.tiles.length} ${unit}`}
 						{total > 0 && ` · 合计价格 ${total.toLocaleString('zh-CN')}`}
 						{` · ${active.length} 个组合`}
 					</p>
@@ -720,7 +722,7 @@ export function LayoutPlanner({ accent, anchor, combos, floorKeys, pieces, prese
 								<div className="flex flex-wrap items-center gap-2">
 									<span className="font-pixel text-sm text-kairo-ink">{selectedPiece.label}</span>
 									{selectedPiece.category && <Badge variant="outline">{selectedPiece.category}</Badge>}
-									<Badge variant="outline">{`占地 ${selectedPiece.size}`}</Badge>
+									{!markerMode && <Badge variant="outline">{`占地 ${selectedPiece.size}`}</Badge>}
 								</div>
 								{selectedPiece.href && (
 									<a className={cn('text-sm underline underline-offset-2', accentStyle.text)} href={selectedPiece.href}>查看词条</a>
