@@ -70,6 +70,7 @@ export const gameSchema = verificationMetaSchema.extend({
 	hasCombos: z.boolean().default(false),
 	icon: z.string().regex(/^[\w.-]+\.(?:gif|jpe?g|png|webp)$/, 'icon must be a local image filename').optional(),
 	id: slugSchema,
+	layoutAnchor: z.enum(['top-left', 'bottom-right']).optional(),
 	layoutPresets: z.array(gridPreset).min(1).refine(list => new Set(list.map(p => p.id)).size === list.length, 'Duplicate layout preset').optional(),
 	names: localizedTextSchema,
 	otherNames: z.array(otherNameSchema).default([]),

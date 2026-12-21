@@ -3,7 +3,9 @@ import type { BadgeProps } from '@kairopedia/ui'
 import type { CSSProperties, KeyboardEvent, PointerEvent } from 'react'
 
 import { ACCENT_STYLE, Badge, Button, Card, CardContent, cn, Dialog, DialogBody, DialogFooter, DialogHeader, DialogPopup, DialogTitle, Input } from '@kairopedia/ui'
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+
+import { linkRect, resizeRects } from '@/lib/layout-coordinates'
 
 /** One placeable catalog entry. `key` is `type:id`. */
 export interface PlannerPiece {
@@ -60,6 +62,7 @@ export interface PlannerSeed {
 
 interface Props {
 	accent: AccentColor
+	anchor?: Game['layoutAnchor']
 	combos: PlannerCombo[]
 	/** Pieces that can cover a zone's floor, such as tatami or tiles. */
 	floorKeys: string[]
@@ -130,17 +133,18 @@ function fromBase64Url(text: string): string {
 }
 
 /** The plan in the address, so a link brings it back. */
-function encodePlan(plan: PlannerPlan): string {
+function encodePlan(plan: PlannerPlan, anchor: Game['layoutAnchor']): string {
+	const toLink = <T extends Rect>(rect: T) => linkRect(plan.grid, rect, plan.preset && anchor)
 	return toBase64Url(JSON.stringify({
 		g: [plan.grid.w, plan.grid.h],
 		p: plan.preset?.id,
-		t: plan.tiles.map(tile => [tile.key, tile.x, tile.y, tile.w, tile.h]),
+		t: plan.tiles.map(toLink).map(tile => [tile.key, tile.x, tile.y, tile.w, tile.h]),
 		v: 1,
-		z: plan.zones.map(zone => [zone.x, zone.y, zone.w, zone.h, zone.label, zone.floorKey ?? '']),
+		z: plan.zones.map(toLink).map(zone => [zone.x, zone.y, zone.w, zone.h, zone.label, zone.floorKey ?? '']),
 	}))
 }
 
-function decodePlan(text: string, pieces: Map<string, PlannerPiece>, presets: Preset[]): null | PlannerPlan {
+function decodePlan(text: string, pieces: Map<string, PlannerPiece>, presets: Preset[], anchor: Game['layoutAnchor']): null | PlannerPlan {
 	try {
 		const data = JSON.parse(fromBase64Url(text)) as { g: [number, number], p?: string, t: [string, number, number, number, number][], v: number, z: [number, number, number, number, string, string][] }
 		if (data.v !== 1) {
@@ -150,13 +154,14 @@ function decodePlan(text: string, pieces: Map<string, PlannerPiece>, presets: Pr
 		const preset = presets.find(item => item.id === data.p && item.w === grid.w && item.h === grid.h)
 		const plan: PlannerPlan = { grid, preset, tiles: [], zones: [] }
 		for (const [x, y, w, h, label, floorKey] of data.z) {
-			plan.zones.push({ ...(floorKey && pieces.has(floorKey) && { floorKey }), h, label: String(label).slice(0, 20), w, x, y })
+			plan.zones.push({ ...(floorKey && pieces.has(floorKey) && { floorKey }), ...linkRect(grid, { h, w, x, y }, preset && anchor), label: String(label).slice(0, 20) })
 		}
 		for (const [key, x, y, w, h] of data.t) {
 			const piece = pieces.get(key)
 			const turned = piece && piece.w === h && piece.h === w
-			if (piece && (turned || (piece.w === w && piece.h === h)) && fits(plan, { h, w, x, y })) {
-				plan.tiles.push({ h, key, w, x, y })
+			const tile = linkRect(grid, { h, key, w, x, y }, preset && anchor)
+			if (piece && (turned || (piece.w === w && piece.h === h)) && fits(plan, tile)) {
+				plan.tiles.push(tile)
 			}
 		}
 		return plan
@@ -194,7 +199,7 @@ function findCombos(plan: PlannerPlan, combos: PlannerCombo[]) {
 
 const noPresets: Preset[] = []
 
-export function LayoutPlanner({ accent, combos, floorKeys, pieces, presets = noPresets, ratingLabels, seed }: Props) {
+export function LayoutPlanner({ accent, anchor, combos, floorKeys, pieces, presets = noPresets, ratingLabels, seed }: Props) {
 	const accentStyle = ACCENT_STYLE[accent]
 	const pieceMap = useMemo(() => new Map(pieces.map(piece => [piece.key, piece])), [pieces])
 	const first = presets[0]
@@ -215,16 +220,23 @@ export function LayoutPlanner({ accent, combos, floorKeys, pieces, presets = noP
 	// A shared link wins over the starting layout. Reading the address waits for the browser.
 	useEffect(() => {
 		const match = /[#&]plan=([\w-]+)/.exec(window.location.hash)
-		const linked = match?.[1] && decodePlan(match[1], pieceMap, presets)
+		const linked = match?.[1] && decodePlan(match[1], pieceMap, presets, anchor)
 		if (linked) {
 			setPlan(linked)
 			setFromLink(true)
 		}
-	}, [pieceMap, presets])
+	}, [anchor, pieceMap, presets])
+	useLayoutEffect(() => {
+		const viewport = gridRef.current?.parentElement
+		if (viewport && anchor === 'bottom-right') {
+			viewport.scrollLeft = viewport.scrollWidth
+			viewport.scrollTop = viewport.scrollHeight
+		}
+	}, [anchor, plan.grid.w, plan.grid.h])
 
 	const updatePlan = (next: PlannerPlan) => {
 		setPlan(next)
-		window.history.replaceState(null, '', `#plan=${encodePlan(next)}`)
+		window.history.replaceState(null, '', `#plan=${encodePlan(next, anchor)}`)
 	}
 
 	const categories = useMemo(() => [...new Set(pieces.flatMap(piece => piece.category ?? []))], [pieces])
@@ -398,8 +410,8 @@ export function LayoutPlanner({ accent, combos, floorKeys, pieces, presets = noP
 
 	const resize = ({ h, w }: PlannerPlan['grid'], preset?: Preset) => {
 		const next: PlannerPlan = { grid: { h, w }, preset, tiles: [], zones: [] }
-		next.tiles = plan.tiles.filter(tile => fits(next, tile))
-		next.zones = plan.zones.filter(rect => rect.x + rect.w <= w && rect.y + rect.h <= h)
+		next.tiles = resizeRects(plan.tiles, plan.grid, next.grid, anchor).filter(tile => fits(next, tile))
+		next.zones = resizeRects(plan.zones, plan.grid, next.grid, anchor)
 		if (next.tiles.length !== plan.tiles.length || next.zones.length !== plan.zones.length) {
 			setPending(next)
 			return
@@ -608,14 +620,19 @@ export function LayoutPlanner({ accent, combos, floorKeys, pieces, presets = noP
 				</div>
 
 				<div className="flex min-w-0 flex-1 flex-col gap-4">
-					<div className="overflow-x-auto">
+					<div className={anchor === 'bottom-right' ? 'max-h-[60dvh] overflow-auto' : 'overflow-x-auto'}>
 						<div
+							onPointerCancel={() => {
+								setHover(null)
+								setDrag(null)
+								setZoneStart(null)
+							}}
 							style={{
 								gridTemplateColumns: `repeat(${plan.grid.w}, ${CELL_REM}rem)`,
 								gridTemplateRows: `repeat(${plan.grid.h}, ${CELL_REM}rem)`,
 							}}
 							aria-label={`布局网格，${plan.grid.w}×${plan.grid.h} 格`}
-							className="relative grid w-max touch-none gap-px rounded-md bg-kairo-border-hairline p-px select-none"
+							className={cn('relative grid w-max gap-px rounded-md bg-kairo-border-hairline p-px select-none', (anchor !== 'bottom-right' || mode.kind !== 'select') && 'touch-none')}
 							onKeyDown={onKeyDown}
 							onPointerDown={onPointerDown}
 							onPointerLeave={() => setHover(null)}
@@ -660,7 +677,7 @@ export function LayoutPlanner({ accent, combos, floorKeys, pieces, presets = noP
 								return (
 									<div
 										className={cn(
-											'pointer-events-none z-20 m-0.5 flex items-center justify-center overflow-hidden rounded-sm',
+											'z-20 m-0.5 flex touch-none items-center justify-center overflow-hidden rounded-sm',
 											'border border-kairo-ink/30 p-0.5 text-center text-[11px]/tight text-kairo-ink',
 											picked && 'ring-2 ring-kairo-ink',
 											selection?.kind === 'tile' && !picked && !highlighted.has(index) && 'opacity-50',
