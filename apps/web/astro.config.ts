@@ -1,3 +1,5 @@
+import { readFile, stat } from 'node:fs/promises'
+
 import { unified } from '@astrojs/markdown-remark'
 import mdx from '@astrojs/mdx'
 import react from '@astrojs/react'
@@ -6,6 +8,7 @@ import tailwindcss from '@tailwindcss/vite'
 import { defineConfig } from 'astro/config'
 import remarkCjkFriendly from 'remark-cjk-friendly'
 import remarkCjkFriendlyGfmStrikethrough from 'remark-cjk-friendly-gfm-strikethrough'
+import sharp from 'sharp'
 
 export default defineConfig({
 	compressHTML: true,
@@ -37,6 +40,23 @@ export default defineConfig({
 				},
 			},
 		},
-		plugins: [tailwindcss()],
+		plugins: [tailwindcss(), {
+			apply: 'build',
+			enforce: 'pre',
+			load: {
+				filter: { id: /\/catalog-preview\/.*\.webp$/ },
+				async handler(id) {
+					if ((await stat(id)).size > 150)
+						return
+					const bytes = await readFile(id)
+					const { height, width } = await sharp(bytes).metadata()
+					const src = `data:image/webp;base64,${bytes.toString('base64')}`
+					return `export default ${JSON.stringify({ height, src, width })}`
+				},
+				order: 'pre',
+			},
+			// Stay below Workers Free's 20,000 asset limit without inlining larger, cacheable images.
+			name: 'inline-tiny-catalog-icons',
+		}],
 	},
 })

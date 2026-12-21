@@ -1,6 +1,6 @@
 import type { Dirent } from 'node:fs'
 
-import type { CatalogFile, CatalogType, CombosFile, Game, OfficialMedia } from '@kairopedia/schema'
+import type { CatalogFile, CatalogType, CombosFile, Game, LayoutFile, OfficialMedia } from '@kairopedia/schema'
 
 import { existsSync } from 'node:fs'
 import { readdir, readFile } from 'node:fs/promises'
@@ -8,7 +8,16 @@ import path from 'node:path'
 import process from 'node:process'
 import { fileURLToPath } from 'node:url'
 
-import { catalogFileSchema, combosFileSchema, gameSchema, officialMediaSchema } from '@kairopedia/schema'
+import { catalogFileSchema, combosFileSchema, gameSchema, layoutFileSchema, officialMediaSchema } from '@kairopedia/schema'
+import { canRotate, caveError, isStation, parkConflict, resolveAreas, stationError, stationFootprints, stationMap, structureError, terrainAllows, validPlot, validSections, validTerrain } from '@kairopedia/schema/grid'
+
+import { restaurantDebris, restaurantRules } from './maps/baratie.ts'
+import { floors } from './maps/floors.ts'
+import { regions } from './maps/regions.ts'
+import { stages } from './maps/stages.ts'
+import { towns } from './maps/towns.ts'
+
+const maps = { ...floors, ...regions, ...stages, ...towns }
 
 const currentDir = path.dirname(fileURLToPath(import.meta.url))
 
@@ -61,6 +70,8 @@ export interface GameBundle {
 	catalogs: Partial<Record<CatalogType, CatalogFile>>
 	combos: CombosFile | null
 	game: Game
+	/** Grid layouts from `layouts/*.json`, in file name order. */
+	layouts: LayoutFile[]
 	official: null | OfficialMedia
 }
 
@@ -102,6 +113,124 @@ async function readJsonFile(filePath: string): Promise<{ data?: unknown, error?:
 	catch (error) {
 		return { error: error instanceof Error ? error.message : String(error) }
 	}
+}
+
+/** Sizes in the catalogs read "2×1"; a placed tile may be turned, so either orientation fits. */
+function catalogSize(value: unknown): [number, number] | undefined {
+	const match = typeof value === 'string' ? /^(\d+)\s*[×x]\s*(\d+)$/.exec(value.trim()) : null
+	return match ? [Number(match[1]), Number(match[2])] : undefined
+}
+
+function layoutIssues(layout: LayoutFile, game: Game, catalogIdSets: Map<CatalogType, Set<string>>, catalogs: Partial<Record<CatalogType, CatalogFile>>): string[] {
+	const issues: string[] = []
+	if (layout.game !== game.id) {
+		issues.push(`layout.game "${layout.game}" does not match "${game.id}"`)
+	}
+	const { h: gridH, w: gridW } = layout.grid
+	let preset = game.layoutPresets?.find(item => item.id === layout.preset)
+	if (layout.sections) {
+		if (!preset || !validSections(preset, layout.sections))
+			return ['Invalid station sections']
+		preset = stationMap(preset, layout.sections)
+	}
+	if (layout.preset && (preset?.w !== gridW || preset.h !== gridH)) {
+		issues.push(`Unknown or mismatched layout preset "${layout.preset}"`)
+	}
+	const blocked = new Set(preset?.blocked.map(cell => `${cell.x},${cell.y}`))
+	if (layout.terrain && !validTerrain(preset, layout.terrain)) {
+		issues.push('Invalid terrain edits for layout preset')
+	}
+	if (layout.obstacles && !preset?.obstacle) {
+		issues.push('No removable obstacles on this map')
+	}
+	const open = resolveAreas(preset, layout.open ?? [])
+	if (layout.open && open.length !== layout.open.length) {
+		issues.push('Unknown, duplicate or inaccessible layout area')
+	}
+	const outside = ({ h, w, x, y }: { h: number, w: number, x: number, y: number }) => x + w > gridW || y + h > gridH
+	const checkRef = (ref: undefined | { id: string, type: CatalogType }, where: string) => {
+		if (ref && !catalogIdSets.get(ref.type)?.has(ref.id)) {
+			issues.push(`${where} references unknown ${ref.type} id "${ref.id}"`)
+		}
+	}
+
+	const zoneIds = new Set<string>()
+	for (const zone of layout.zones) {
+		if (zoneIds.has(zone.id)) {
+			issues.push(`Duplicate zone id "${zone.id}"`)
+		}
+		zoneIds.add(zone.id)
+		if (outside(zone)) {
+			issues.push(`Zone "${zone.id}" runs past the ${gridW}×${gridH} grid`)
+		}
+		checkRef(zone.floor, `Zone "${zone.id}" floor`)
+	}
+
+	const taken = new Map<string, number>()
+	const tiles = layout.tiles.map(tile => ({ ...tile, key: tile.ref ? `${tile.ref.type}:${tile.ref.id}` : '' }))
+	layout.tiles.forEach((tile, index) => {
+		const where = `Tile ${index} (${tile.label ?? tile.ref?.id})`
+		if (outside(tile)) {
+			issues.push(`${where} runs past the ${gridW}×${gridH} grid`)
+			return
+		}
+		checkRef(tile.ref, where)
+		const store = preset?.layer?.startsWith('store-')
+		if (game.layoutMarkerType && ((store ? !tile.label : tile.ref?.type !== game.layoutMarkerType) || tile.w !== 1 || tile.h !== 1)) {
+			issues.push(`${where} must be a 1×1 ${game.layoutMarkerType} marker`)
+		}
+		const size = tile.ref && catalogSize(catalogs[tile.ref.type]?.items.find(item => item.id === tile.ref?.id)?.stats?.size)
+		const key = tile.ref && `${tile.ref.type}:${tile.ref.id}`
+		const rotation = canRotate(game.id, key, game.layoutRules)
+		const piece = tiles[index]!
+		if (tile.plot && (game.id !== 'dream-park-story' || !validPlot(piece))) {
+			issues.push(`${where} has an invalid attraction footprint`)
+			return
+		}
+		if (tile.direction !== undefined && (!isStation(preset) || !stationFootprints(piece)))
+			issues.push(`${where} cannot specify a station direction`)
+		if (preset) {
+			const current = { preset, terrain: layout.terrain, tiles: tiles.filter(t => t !== piece) }
+			const error = isStation(preset)
+				? stationError(current, null, piece)
+				: preset.id.startsWith('cave-')
+					? caveError(current, undefined, undefined, piece)
+					: structureError(current, game.layoutPresets ?? [], piece)
+			if (error)
+				issues.push(`${where}: ${error}`)
+		}
+		if (tile.turned && (!key || !game.layoutRules?.rotate || !rotation || tile.w !== tile.h)) {
+			issues.push(`${where} cannot use a square facing marker`)
+		}
+		if (size && !((size[0] === tile.w && size[1] === tile.h) || (rotation && size[0] === tile.h && size[1] === tile.w))) {
+			issues.push(`${where} is ${tile.w}×${tile.h}, but the catalog size is ${size[0]}×${size[1]}`)
+		}
+		if (preset?.layer === 'park') {
+			const error = parkConflict(preset, layout.terrain, tiles, piece, index)
+			if (error)
+				issues.push(`${where}: ${error}`)
+			return
+		}
+		for (let dy = 0; dy < tile.h; dy += 1) {
+			for (let dx = 0; dx < tile.w; dx += 1) {
+				const cell = `${tile.x + dx},${tile.y + dy}`
+				if (blocked.has(cell)) {
+					issues.push(`${where} overlaps a blocked cell at ${cell}`)
+					return
+				}
+				const other = taken.get(cell)
+				if (other !== undefined) {
+					issues.push(`${where} overlaps tile ${other} at ${cell}`)
+					return
+				}
+				taken.set(cell, index)
+			}
+		}
+		if (!terrainAllows(preset, open, tile, key, layout.obstacles, layout.terrain)) {
+			issues.push(`${where} crosses locked land, incompatible terrain or different elevations`)
+		}
+	})
+	return issues
 }
 
 export async function validateGamesDir(gamesDir = GAMES_DIR, assetsDir = ASSETS_DIR): Promise<ValidationResult> {
@@ -153,7 +282,15 @@ export async function validateGamesDir(gamesDir = GAMES_DIR, assetsDir = ASSETS_
 			continue
 		}
 
-		const parsedGame = gameSchema.safeParse(gameRaw.data)
+		const raw = gameRaw.data
+		const presets = maps[dirName]
+		if (presets && raw && typeof raw === 'object') {
+			const extra = 'layoutPresets' in raw ? raw.layoutPresets : []
+			if (Array.isArray(extra)) {
+				Object.assign(raw, { layoutPresets: [...presets, ...extra] })
+			}
+		}
+		const parsedGame = gameSchema.safeParse(raw)
 		if (!parsedGame.success) {
 			for (const err of parsedGame.error.issues) {
 				issues.push({
@@ -165,6 +302,14 @@ export async function validateGamesDir(gamesDir = GAMES_DIR, assetsDir = ASSETS_
 		}
 
 		const game = parsedGame.data
+		if (game.id === 'one-piece-grand-gourmet') {
+			game.layoutRules = restaurantRules
+			for (const preset of game.layoutPresets ?? []) {
+				if (preset.id.startsWith('baratie-')) {
+					Object.assign(preset, restaurantDebris(preset))
+				}
+			}
+		}
 		if (game.id !== dirName) {
 			issues.push({
 				file: rel('game.json'),
@@ -306,6 +451,20 @@ export async function validateGamesDir(gamesDir = GAMES_DIR, assetsDir = ASSETS_
 			catalogIdSets.set(catalog.type, ids)
 		}
 
+		if (game.layoutMarkerType && !game.catalogTypes.includes(game.layoutMarkerType)) {
+			issues.push({ file: rel('game.json'), message: `Unknown layoutMarkerType "${game.layoutMarkerType}"` })
+		}
+		const ruleKeys = [
+			...Object.keys(game.layoutRules?.floorChange ?? {}),
+			...game.layoutRules?.rotate ?? [],
+			...game.layoutRules?.keepLast ?? [],
+			...game.layoutPresets?.flatMap(preset => Object.values(preset.terrainOnly ?? {}).flat()) ?? [],
+		]
+		for (const key of new Set(ruleKeys)) {
+			if (!game.catalogTypes.some(type => key.startsWith(`${type}:`) && catalogIdSets.get(type)?.has(key.slice(type.length + 1)))) {
+				issues.push({ file: rel('game.json'), message: `Unknown layout rule piece "${key}"` })
+			}
+		}
 		for (const declaredType of game.catalogTypes) {
 			if (catalogs[declaredType] === undefined) {
 				issues.push({
@@ -413,7 +572,38 @@ export async function validateGamesDir(gamesDir = GAMES_DIR, assetsDir = ASSETS_
 			})
 		}
 
-		bundles.push({ catalogs, combos, game, official })
+		const layouts: LayoutFile[] = []
+		const layoutDir = path.join(dirPath, 'layouts')
+		const layoutFiles = existsSync(layoutDir)
+			? (await readdir(layoutDir)).filter(name => name.endsWith('.json')).toSorted()
+			: []
+		const layoutIds = new Set<string>()
+		for (const fileName of layoutFiles) {
+			const layoutRel = rel(path.posix.join('layouts', fileName))
+			const raw = await readJsonFile(path.join(layoutDir, fileName))
+			if (raw.error !== undefined) {
+				issues.push({ file: layoutRel, message: `Invalid JSON: ${raw.error}` })
+				continue
+			}
+			const parsedLayout = layoutFileSchema.safeParse(raw.data)
+			if (!parsedLayout.success) {
+				for (const err of parsedLayout.error.issues) {
+					issues.push({ file: layoutRel, message: `${err.path.join('.') || '(root)'}: ${err.message}` })
+				}
+				continue
+			}
+			const layout = parsedLayout.data
+			if (layoutIds.has(layout.id)) {
+				issues.push({ file: layoutRel, message: `Duplicate layout id "${layout.id}"` })
+			}
+			layoutIds.add(layout.id)
+			for (const message of layoutIssues(layout, game, catalogIdSets, catalogs)) {
+				issues.push({ file: layoutRel, message })
+			}
+			layouts.push(layout)
+		}
+
+		bundles.push({ catalogs, combos, game, layouts, official })
 	}
 
 	return { bundles, issues }

@@ -1,0 +1,352 @@
+import type { Preset } from '@kairopedia/schema/grid'
+
+import { bridge, canRotate, extendPark, hasCrossing, losesSupport, parkTemplate, plotCells, resolveAreas, stationSections, terrainAllows } from '@kairopedia/schema/grid'
+import { expect, it } from 'vitest'
+
+import { restaurantDebris, restaurantRules } from '../../../packages/data/src/maps/baratie.ts'
+import { floors } from '../../../packages/data/src/maps/floors.ts'
+import { regions } from '../../../packages/data/src/maps/regions.ts'
+import { stages } from '../../../packages/data/src/maps/stages.ts'
+import { towns } from '../../../packages/data/src/maps/towns.ts'
+import { resizeRects } from '@/lib/layout-coordinates'
+import { blocksLowerFloor, changeBoard, counts, decodePlan, encodePlan, fits, isProtected, moveRestriction } from '@/lib/layout-plan'
+import { packPreset, unpackPreset } from '@/lib/layout-presets'
+import { editTerrain, restaurantFloor, terrainChange, visibleTerrain } from '@/lib/layout-terrain'
+
+const tile = { h: 1, key: 'facility:chair', w: 1, x: 2, y: 2 }
+
+function board(preset: Preset) {
+	return { grid: { h: preset.h, w: preset.w }, preset, tiles: [tile], zones: [] }
+}
+
+it('preserves the gate and usable interior when extending and sharing a ride', () => {
+	const maps = regions['dream-park-story']!
+	const preset = maps[0]!
+	const ride = { ...parkTemplate('facility:facility-2')!, x: 6, y: 8 }
+	const extended = extendPark(preset, undefined, [ride], 0, 166, 89)
+	if (typeof extended === 'string')
+		throw new TypeError(extended)
+	expect(extended.plot!.body).toHaveLength(16)
+	expect(plotCells(extended, 20, extended.plot!.gate)).toEqual([206, 207, 208, 209, 226, 227, 228, 229])
+	const plan = { ...board(preset), tiles: [extended] }
+	expect(fits(plan, { ...tile, x: 7, y: 6 })).toBe(true)
+	expect(fits(plan, { ...tile, x: 6, y: 10 })).toBe(false)
+	expect(fits(plan, { ...extended, x: 7 }, 0)).toBe(false)
+	const moved = { ...extended, x: 12 }
+	expect(fits(plan, moved, 0)).toBe(true)
+	const span = { ...tile, h: 3, key: bridge, x: 7, y: 3 }
+	expect(fits(plan, span)).toBe(true)
+	plan.tiles.push(span)
+	expect(hasCrossing(plan.tiles, 0, 20)).toBe(true)
+	expect(fits(plan, moved, 0)).toBe(false)
+	expect(decodePlan(encodePlan(plan, undefined), maps, undefined)?.tiles).toEqual(plan.tiles)
+})
+
+it('requires adjoining land and equipment before paving the outer park', () => {
+	const maps = regions['dream-park-story']!
+	const plan = { ...board(maps.find(p => p.id === 'park-grow')!), tiles: [] }
+	const strip = { h: 1, w: 25, x: 9, y: 54 }
+	expect(editTerrain(plan, 'develop', { ...strip, w: 1, x: 32 })).toContain('紧贴')
+	expect(editTerrain(plan, 'develop', strip)).toContain('装备')
+	expect(editTerrain(plan, 'road', strip)).toContain('开拓')
+	const opened = terrainChange(plan, 'equipped', strip, maps)
+	if (typeof opened === 'string')
+		throw new TypeError(opened)
+	expect(editTerrain(opened, 'road', strip)).toMatchObject({ 4761: 329, 4785: 329 })
+})
+
+it('restores repaved water and land on an explored planet', () => {
+	const maps = regions['final-frontier-story']!
+	const plan = { ...board(maps.at(-1)!), terrain: { 66: 18, 1023: 192 }, tiles: [] }
+	const saved = decodePlan(encodePlan(plan, undefined), maps, undefined)!
+	const building = { ...tile, key: 'facility:facility-c21' }
+	expect(fits(saved, building)).toBe(true)
+	expect(fits(saved, { ...building, x: 31, y: 31 })).toBe(false)
+})
+
+it('keeps an empty upper station floor and a facing across switches and sharing', () => {
+	const maps = floors['station-manager']!
+	const lower = maps.find(p => p.id === 'healthy-hills-2f-3')!
+	const upper = maps.find(p => p.id === 'healthy-hills-3f-3')!
+	const sections = stationSections(upper)
+	sections[0]!.left = 0
+	const plan = changeBoard({ ...board(upper), sections, tiles: [] }, lower, lower, undefined)
+	const stair = { direction: 1, h: 2, key: 'facility:facility-c13', w: 2, x: 7, y: 6 }
+	expect(fits(plan, stair, undefined, maps)).toBe(true)
+	plan.tiles.push(stair)
+	const saved = decodePlan(encodePlan(plan, undefined), maps, undefined)!
+	expect(saved.tiles).toEqual([stair])
+	const back = changeBoard(saved, upper, upper, undefined)
+	expect(back.sections).toEqual(sections)
+	expect(fits(back, { ...tile, x: 4, y: 6 }, undefined, maps)).toBe(false)
+	expect(blocksLowerFloor(back, maps, saved)).toBe(false)
+	const small = maps.find(p => p.id === 'healthy-hills-3f-1')!
+	expect(blocksLowerFloor(changeBoard(back, small, small, undefined), maps, back)).toBe(true)
+})
+
+it('locks gates but lets players demolish lifts and cruise stairs', () => {
+	const station = board(floors['station-manager']![0]!)
+	const ship = board(floors['world-cruise-story']![0]!)
+	expect(isProtected(station, 'facility:facility-c109', undefined)).toBe(true)
+	expect(moveRestriction(station, 'facility:facility-c109')).toBeTruthy()
+	expect(moveRestriction(station, 'facility:facility-c124')).toBeTruthy()
+	expect(isProtected(station, 'facility:facility-c124', undefined)).toBe(false)
+	expect(moveRestriction(ship, 'facility:ship-116')).toBeTruthy()
+	expect(isProtected(ship, 'facility:ship-116', undefined)).toBe(false)
+	expect(moveRestriction({ ...ship, preset: undefined }, 'facility:ship-116')).toBeUndefined()
+})
+
+it('reserves cruise stair clearance on the next deck and resizes both decks', () => {
+	const maps = floors['world-cruise-story']!
+	const [bottom, upper, taller] = ['deck-1-35', 'deck-2-35', 'deck-2-38'].map(id => maps.find(p => p.id === id)!)
+	const stair = { h: 3, key: 'facility:ship-116', w: 3, x: 5, y: 8 }
+	const next = changeBoard({ ...board(bottom!), tiles: [stair] }, upper!, upper, undefined, undefined, maps)
+	expect(fits(next, { ...tile, x: 4, y: 8 }, undefined, maps)).toBe(false)
+	expect(fits(next, { ...tile, x: 4, y: 7 }, undefined, maps)).toBe(true)
+	expect(changeBoard(next, taller!, taller, undefined, undefined, maps).layers?.[0]?.preset?.id).toBe('deck-1-38')
+})
+
+it('requires support across the whole width when stacking, moving or deleting', () => {
+	const base = { ...tile, y: 11 }
+	const top = { ...tile, w: 2, y: 10 }
+	const plan = { ...board(floors['the-pyraplex']![0]!), tiles: [base] }
+	expect(fits(plan, top)).toBe(false)
+	plan.tiles.push({ ...base, x: 3 })
+	expect(fits(plan, top)).toBe(true)
+	plan.tiles.push(top)
+	expect(losesSupport(plan, 1)).toBe(true)
+	expect(fits(plan, { ...base, x: 4 }, 1)).toBe(false)
+	expect(losesSupport(plan, 2)).toBe(false)
+})
+
+it('moves mall paving with the original columns during widening', () => {
+	const maps = floors['mega-mall-story-2']!
+	const plan = { ...board(maps[0]!), tiles: [] }
+	const shop = { ...tile, h: 2 }
+	expect(fits(plan, shop)).toBe(false)
+	const paved = terrainChange(plan, 'pave', shop, maps)
+	if (typeof paved === 'string')
+		throw new TypeError(paved)
+	expect(fits(paved, shop)).toBe(true)
+	const wider = maps.find(p => p.id === 'above-14-5')!
+	const next = changeBoard(paved, wider, wider, undefined)
+	expect(fits(next, shop)).toBe(false)
+	expect(fits(next, { ...shop, x: 3 })).toBe(true)
+})
+
+it('shares both halves of a cave opening and restores them together', () => {
+	const maps = floors['cavern-adventurers']!
+	const level = (n: number) => ({ ...board(maps[n]!), terrain: { 12: 6 }, tiles: [] })
+	const cell = { ...tile, x: 12, y: 0 }
+	const opened = terrainChange({ ...level(1), layers: [level(2)] }, 'cave:挑空', cell, maps)
+	if (typeof opened === 'string')
+		throw new TypeError(opened)
+	const saved = decodePlan(encodePlan(opened, undefined), maps, undefined)!
+	expect(saved.terrain?.[12]).toBe(98)
+	expect(saved.layers?.[0]?.terrain?.[12]).toBe(99)
+	expect(fits(saved, { ...cell, key: 'facility:facility-220' }, undefined, maps)).toBe(true)
+	const restored = terrainChange(saved, 'cave:复原', cell, maps)
+	if (typeof restored === 'string')
+		throw new TypeError(restored)
+	expect(restored.terrain).toBeUndefined()
+	expect(restored.layers?.[0]?.terrain?.[12]).toBe(6)
+})
+
+it('keeps both cells of a clothier pair together', () => {
+	const preset = floors['pocket-clothier']!.find(p => p.marks?.some(m => m.label === '双格位'))!
+	const { x, y } = preset.marks!.find(m => m.label === '双格位')!
+	const plan = { ...board(preset), tiles: [] }
+	expect(fits(plan, { ...tile, x, y })).toBe(false)
+	expect(fits(plan, { ...tile, x: x - 1, y })).toBe(false)
+	expect(fits(plan, { ...tile, w: 2, x: x - 1, y })).toBe(true)
+})
+
+it('keeps square facing and uncleared wreckage through expansion and old links', () => {
+	const maps = [21, 25].map(h => ({ blocked: [{ label: '角', x: 21, y: h - 1 }], h, id: `ship-${h}`, label: '船', source: 'test', w: 22, ...restaurantDebris({ h, w: 22 }) }))
+	const door = { ...tile, key: 'facility:chip-1009', turned: true, x: 15, y: 19 }
+	const start = { ...board(maps[0]!), obstacles: true, tiles: [door] }
+	expect(fits(start, { ...tile, w: 2, x: 8, y: 9 })).toBe(false)
+	const next = changeBoard(start, maps[1]!, maps[1], 'bottom-right')
+	const saved = decodePlan(encodePlan(next, 'bottom-right'), maps, 'bottom-right')!
+	expect(saved.tiles).toEqual([{ ...door, y: 23 }])
+	expect(fits(saved, { ...tile, x: 12, y: 16 })).toBe(false)
+	expect(fits({ ...saved, obstacles: false }, { ...tile, x: 12, y: 16 })).toBe(true)
+	expect(fits({ ...saved, obstacles: false }, { ...tile, x: 21, y: 24 })).toBe(false)
+	const legacy = btoa(JSON.stringify({ g: [22, 21], p: 'ship-21', t: [[door.key, 12, 11, 1, 1]], v: 1, z: [] }))
+	const old = decodePlan(legacy, maps, 'bottom-right')!
+	expect(fits(old, old.tiles[0]!, 0)).toBe(true)
+	expect(old.tiles[0]?.turned).toBeUndefined()
+})
+
+it('distinguishes rotation and last-copy protection for restaurant pieces', () => {
+	const game = 'one-piece-grand-gourmet'
+	const kitchen = { ...tile, key: 'facility:chip-1023' }
+	const plan = { ...board(stages['8-bit-farm']![0]!), tiles: [kitchen] }
+	expect(canRotate(game, kitchen.key, restaurantRules)).toBe(false)
+	expect(canRotate(game, 'facility:chip-1009', restaurantRules)).toBe(true)
+	expect(isProtected(plan, kitchen.key, restaurantRules)).toBe(true)
+	expect(isProtected({ ...plan, tiles: [kitchen, { ...kitchen, x: 6 }] }, kitchen.key, restaurantRules)).toBe(false)
+})
+
+it('checks river permissions across every cell and respects the bulldozer prerequisite', () => {
+	const farm = regions['pocket-harvest']![0]!
+	const plan = { ...board(farm), open: resolveAreas(farm, farm.areas!.map(area => area.id)) }
+	expect(fits(plan, { ...tile, w: 2, x: 6, y: 20 })).toBe(false)
+	expect(fits(plan, { ...tile, key: 'facility:facility-f16', x: 7, y: 20 })).toBe(true)
+	expect(fits(plan, { ...tile, w: 2, x: 9, y: 0 })).toBe(false)
+	expect(fits(plan, { ...tile, key: 'facility:facility-f136', x: 10, y: 0 })).toBe(true)
+	const camp = stages['forest-camp-story']!
+	const river = { ...tile, x: 10, y: 8 }
+	expect(fits({ ...board(camp[1]!), obstacles: false }, river)).toBe(false)
+	expect(fits({ ...board(camp[2]!), obstacles: true }, river)).toBe(false)
+	expect(fits({ ...board(camp[2]!), obstacles: false }, river)).toBe(true)
+})
+
+it('moves partial river edits with the camp and drops them before the bulldozer unlock', () => {
+	const maps = stages['forest-camp-story']!
+	const plan = { ...board(maps[2]!), obstacles: true }
+	const river = { ...tile, x: 10, y: 8 }
+	expect(fits(plan, { ...river, key: 'facility:facility-c327' })).toBe(true)
+	const terrain = editTerrain(plan, 'drain', river)
+	if (typeof terrain === 'string')
+		throw new TypeError(terrain)
+	const next = changeBoard({ ...plan, terrain }, maps[3]!, maps[3], undefined)
+	expect(next.terrain).toEqual({ 254: 0 })
+	expect(fits(next, { ...river, x: 14 })).toBe(true)
+	expect(fits(next, { ...river, x: 14, y: 9 })).toBe(false)
+	expect(changeBoard(next, maps[1]!, maps[1], undefined).terrain).toBeUndefined()
+})
+
+it('keeps reclaimed land per island across links and refuses to flood occupied cells', () => {
+	const maps = regions['dream-town-island']!
+	const preset = maps[2]!
+	const sea = { ...tile, w: 2, x: 49, y: 79 }
+	const plan = { ...board(preset), tiles: [] }
+	expect(fits(plan, sea)).toBe(false)
+	expect(typeof editTerrain(plan, 'reclaim', { ...sea, x: 50 })).toBe('string')
+	const terrain = editTerrain(plan, 'reclaim', sea)
+	if (typeof terrain === 'string')
+		throw new TypeError(terrain)
+	const next = changeBoard({ ...plan, terrain }, maps[0]!, maps[0], undefined)
+	const saved = decodePlan(encodePlan(next, undefined), maps, undefined)!
+	expect(saved.terrain).toBeUndefined()
+	const back = changeBoard(saved, preset, preset, undefined)
+	expect(fits(back, sea)).toBe(true)
+	expect(typeof editTerrain({ ...back, tiles: [sea] }, 'restore', sea)).toBe('string')
+	expect(editTerrain(back, 'restore', sea)).toEqual({})
+	expect(decodePlan(encodePlan({ ...back, terrain: { 6369: 20 } }, undefined), maps, undefined)).toBeNull()
+})
+
+it('checks both sides of the apartment corridor boundary', () => {
+	const plan = { ...board(floors['dream-house-days']![0]!), tiles: [] }
+	const corridor = { ...tile, key: 'facility:chip-83', x: 1 }
+	expect(fits(plan, corridor)).toBe(true)
+	expect(fits(plan, { ...corridor, w: 2 })).toBe(false)
+	expect(fits(plan, { ...corridor, key: 'facility:chip-252', w: 2 })).toBe(true)
+})
+
+it('uses edited town ground for roads, water, slopes and multi-cell buildings', () => {
+	const preset = { ...towns['venture-towns']![0]!, h: 5, heights: Array.from<number>({ length: 25 }).fill(0), marks: [], w: 5, water: [] }
+	const plan = { ...board(preset), tiles: [] }
+	expect(editTerrain(plan, 'road', { ...tile, w: 2 })).toEqual({ 12: 100, 13: 100 })
+	expect(editTerrain(plan, 'water', tile)).toEqual({ 12: 200 })
+	expect(fits({ ...plan, terrain: { 12: 200 } }, { ...tile, w: 2, x: 1 })).toBe(false)
+	expect(typeof editTerrain({ ...plan, terrain: { 11: 100 } }, 'raise', tile)).toBe('string')
+	const terrain = editTerrain(plan, 'raise', tile)
+	if (typeof terrain === 'string')
+		throw new TypeError(terrain)
+	expect(terrain[12]).toBe(20)
+	expect(fits({ ...plan, terrain }, tile)).toBe(true)
+	expect(fits({ ...plan, terrain }, { ...tile, w: 2 })).toBe(false)
+})
+
+it('shows locked floors and restores the original floor after moving facilities', () => {
+	const preset = { blocked: [], h: 21, id: 'ship', label: '船', source: 'test', w: 22, ...restaurantDebris({ h: 21, w: 22 }) }
+	const plan = { ...board(preset), obstacles: true }
+	const marks = visibleTerrain(plan)!.marks!
+	expect(marks.filter(cell => cell.label === '残骸')).toHaveLength(49)
+	expect(marks.filter(cell => cell.label === '室内地板')).toHaveLength(217)
+	const locked = restaurantFloor(preset, [{ ...tile, key: 'facility:chip-1120' }], restaurantRules!)
+	expect(locked.get(46)).toBe('蛋糕岛地板（锁定）')
+	expect(restaurantFloor(preset, [], restaurantRules!).has(46)).toBe(false)
+})
+
+it('restores generated maps by id, including equal-sized expansion stages', () => {
+	for (const presets of Object.values({ ...floors, ...regions, ...stages, ...towns })) {
+		for (const preset of presets) {
+			expect(unpackPreset(packPreset(preset))).toEqual(preset)
+			const plan = { ...board(preset), tiles: [{ ...tile, x: preset.w - 1, y: preset.h - 1 }] }
+			const restored = decodePlan(encodePlan(plan, undefined), presets, undefined)
+			expect(restored?.preset).toBe(preset)
+			expect(restored?.tiles).toEqual(plan.tiles)
+		}
+	}
+})
+
+it('rejects water, slopes and height differences but allows a level plateau', () => {
+	const preset = { ...towns['venture-towns']![0]!, heights: [0, 20, 20, 21, 20], w: 5, water: [{ x: 4, y: 0 }] }
+	const allowed = (x: number, w: number) => terrainAllows(preset, [], { h: 1, w, x, y: 0 })
+	expect(allowed(0, 2)).toBe(false)
+	expect(allowed(1, 2)).toBe(true)
+	expect(allowed(3, 1)).toBe(false)
+	expect(allowed(4, 1)).toBe(false)
+})
+
+it('retains legacy footprints on rebuilt stairs and after catalog corrections', () => {
+	const presets = floors['high-sea-saga']!
+	const old = btoa(JSON.stringify({ g: [7, 10], p: 'upper-dx', t: [['facility:chair', 0, 0, 1, 1]], v: 1, z: [] }))
+	const restored = decodePlan(old, presets, undefined)!
+	expect(restored.tiles).toEqual([{ ...tile, x: 0, y: 0 }])
+	expect(fits(restored, restored.tiles[0]!, 0)).toBe(false)
+	const rocket = btoa(JSON.stringify({ g: [16, 12], t: [['facility:facility-116', 14, 10, 2, 2]], v: 1, z: [] }))
+	expect(decodePlan(rocket, [], undefined)?.tiles).toEqual([{ h: 2, key: 'facility:facility-116', w: 2, x: 14, y: 10 }])
+	expect(canRotate('venture-towns')).toBe(false)
+	expect(canRotate('oh-edo-towns')).toBe(false)
+})
+
+it('keeps each deck independent when expanding and sharing', () => {
+	const presets = floors['high-sea-saga']!
+	const upper = presets.find(p => p.id === 'upper-dx')!
+	const lower = presets.find(p => p.id === 'lower-dx')!
+	const larger = presets.find(p => p.id === 'upper-dx-1')!
+	const plan = changeBoard(board(upper), lower, lower, undefined)
+	expect(plan.tiles).toEqual([])
+	plan.tiles.push({ ...tile, x: 1 })
+	const linked = decodePlan(encodePlan(plan, undefined), presets, undefined)!
+	const next = changeBoard(linked, larger, larger, undefined)
+	expect(next.tiles).toEqual([{ ...tile, x: 3 }])
+	expect(counts(next).tiles).toBe(2)
+	expect(changeBoard(next, lower, lower, undefined).tiles).toEqual(plan.tiles)
+})
+
+it('inserts ship rows at the cabin seam and clips only the removed strip', () => {
+	const [start, next] = floors['world-cruise-story']!.filter(p => p.layer === 'deck-1')
+	const items = [13, 14, 29].map(y => ({ ...tile, y }))
+	const moved = resizeRects(items, start!, next!, undefined)
+	expect(moved.map(item => item.y)).toEqual([13, 17, 32])
+	expect(resizeRects([...moved, { ...tile, y: 15 }], next!, start!, undefined)).toEqual(items)
+})
+
+it('uses actual origins rather than the link anchor for asymmetric growth', () => {
+	for (const [maps, x, y] of [
+		[stages['pool-slide-story']!, 7, 2],
+		[stages['pocket-academy-3']!, 2, 7],
+		[regions['dream-park-story']!, 36, 56],
+	] as const) {
+		expect(resizeRects([tile], maps[0]!, maps[1]!, undefined)).toEqual([{ ...tile, x, y }])
+	}
+})
+
+it('checks the entire footprint and preserves non-linear area choices in links', () => {
+	const presets = regions['basketball-club-story']!
+	const preset = presets[0]!
+	const closed = { ...board(preset), tiles: [] }
+	const across = { ...tile, w: 2, x: 7, y: 11 }
+	expect(fits(closed, across)).toBe(false)
+	const opened = changeBoard(closed, preset, preset, undefined, ['2', '4'])
+	expect(fits(opened, across)).toBe(true)
+	expect(decodePlan(encodePlan(opened, undefined), presets, undefined)?.open).toEqual(['4', '2'])
+	const golf = regions['forest-golf-planner']![0]!
+	expect(resolveAreas(golf, ['2', '3'])).toEqual([])
+	expect(resolveAreas(golf, ['1', '2', '3'])).toEqual(['1', '3', '2'])
+})

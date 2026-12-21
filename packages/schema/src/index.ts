@@ -23,6 +23,14 @@ export type { AppStoreListing, Edition, Game, Release } from './game.ts'
 export { devlogFrontmatterSchema, gameBasicsSchema, guideFrontmatterSchema, newsFrontmatterSchema } from './guide.ts'
 export type { DevlogFrontmatter, GuideFrontmatter, NewsFrontmatter } from './guide.ts'
 export {
+	layoutCreditSchema,
+	layoutFileSchema,
+	layoutRefSchema,
+	layoutTileSchema,
+	layoutZoneSchema,
+} from './layout.ts'
+export type { LayoutCredit, LayoutFile, LayoutRef, LayoutTile, LayoutZone } from './layout.ts'
+export {
 	officialDescriptionSchema,
 	officialMediaSchema,
 	officialScreenshotSchema,

@@ -225,6 +225,380 @@
 			"type": "string",
 			"pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
 		},
+		"layoutAnchor": {
+			"type": "string",
+			"enum": [
+				"top-left",
+				"bottom-right"
+			]
+		},
+		"layoutLinks": {
+			"minItems": 1,
+			"type": "array",
+			"items": {
+				"type": "object",
+				"properties": {
+					"author": {
+						"type": "string",
+						"minLength": 1
+					},
+					"title": {
+						"type": "string",
+						"minLength": 1
+					},
+					"url": {
+						"type": "string",
+						"format": "uri"
+					}
+				},
+				"required": [
+					"author",
+					"title",
+					"url"
+				]
+			}
+		},
+		"layoutMarkerType": {
+			"type": "string",
+			"enum": [
+				"activity",
+				"award",
+				"character",
+				"club",
+				"commission",
+				"competition",
+				"console",
+				"creator",
+				"customer",
+				"dish",
+				"equipment",
+				"facility",
+				"furniture",
+				"genre",
+				"ingredient",
+				"item",
+				"job",
+				"mechanic",
+				"monster",
+				"office",
+				"product",
+				"quest",
+				"region",
+				"research",
+				"rival",
+				"school",
+				"skill",
+				"staff",
+				"theme",
+				"training"
+			]
+		},
+		"layoutNote": {
+			"type": "string",
+			"minLength": 1
+		},
+		"layoutPresets": {
+			"minItems": 1,
+			"type": "array",
+			"items": {
+				"type": "object",
+				"properties": {
+					"areas": {
+						"type": "array",
+						"items": {
+							"type": "object",
+							"properties": {
+								"id": {
+									"type": "string",
+									"minLength": 1
+								},
+								"label": {
+									"type": "string",
+									"minLength": 1
+								},
+								"rects": {
+									"minItems": 1,
+									"type": "array",
+									"items": {
+										"type": "object",
+										"properties": {
+											"x": {
+												"type": "integer",
+												"minimum": 0,
+												"maximum": 9007199254740991
+											},
+											"y": {
+												"type": "integer",
+												"minimum": 0,
+												"maximum": 9007199254740991
+											},
+											"h": {
+												"type": "integer",
+												"minimum": 1,
+												"maximum": 88
+											},
+											"w": {
+												"type": "integer",
+												"minimum": 1,
+												"maximum": 88
+											}
+										},
+										"required": [
+											"x",
+											"y",
+											"h",
+											"w"
+										]
+									}
+								},
+								"requires": {
+									"type": "array",
+									"items": {
+										"type": "string"
+									}
+								}
+							},
+							"required": [
+								"id",
+								"label",
+								"rects"
+							]
+						}
+					},
+					"blocked": {
+						"default": [],
+						"type": "array",
+						"items": {
+							"type": "object",
+							"properties": {
+								"x": {
+									"type": "integer",
+									"minimum": 0,
+									"maximum": 9007199254740991
+								},
+								"y": {
+									"type": "integer",
+									"minimum": 0,
+									"maximum": 9007199254740991
+								},
+								"label": {
+									"type": "string",
+									"minLength": 1
+								}
+							},
+							"required": [
+								"x",
+								"y",
+								"label"
+							]
+						}
+					},
+					"h": {
+						"type": "integer",
+						"minimum": 1,
+						"maximum": 88
+					},
+					"heights": {
+						"type": "array",
+						"items": {
+							"type": "integer",
+							"minimum": -9007199254740991,
+							"maximum": 9007199254740991
+						}
+					},
+					"id": {
+						"type": "string",
+						"pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+					},
+					"insert": {
+						"type": "object",
+						"properties": {
+							"at": {
+								"type": "integer",
+								"minimum": 0,
+								"maximum": 9007199254740991
+							},
+							"count": {
+								"type": "integer",
+								"minimum": 0,
+								"maximum": 9007199254740991
+							}
+						},
+						"required": [
+							"at",
+							"count"
+						]
+					},
+					"label": {
+						"type": "string",
+						"minLength": 1
+					},
+					"layer": {
+						"type": "string",
+						"pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+					},
+					"marks": {
+						"type": "array",
+						"items": {
+							"type": "object",
+							"properties": {
+								"x": {
+									"type": "integer",
+									"minimum": 0,
+									"maximum": 9007199254740991
+								},
+								"y": {
+									"type": "integer",
+									"minimum": 0,
+									"maximum": 9007199254740991
+								},
+								"label": {
+									"type": "string",
+									"minLength": 1
+								}
+							},
+							"required": [
+								"x",
+								"y",
+								"label"
+							]
+						}
+					},
+					"note": {
+						"type": "string"
+					},
+					"obstacle": {
+						"type": "object",
+						"properties": {
+							"label": {
+								"type": "string",
+								"minLength": 1
+							},
+							"locked": {
+								"type": "boolean"
+							}
+						},
+						"required": [
+							"label"
+						]
+					},
+					"origin": {
+						"type": "object",
+						"properties": {
+							"x": {
+								"type": "integer",
+								"minimum": -9007199254740991,
+								"maximum": 9007199254740991
+							},
+							"y": {
+								"type": "integer",
+								"minimum": -9007199254740991,
+								"maximum": 9007199254740991
+							}
+						},
+						"required": [
+							"x",
+							"y"
+						]
+					},
+					"source": {
+						"type": "string",
+						"minLength": 1
+					},
+					"terrainOnly": {
+						"type": "object",
+						"propertyNames": {
+							"type": "string"
+						},
+						"additionalProperties": {
+							"minItems": 1,
+							"type": "array",
+							"items": {
+								"type": "string"
+							}
+						}
+					},
+					"w": {
+						"type": "integer",
+						"minimum": 1,
+						"maximum": 88
+					},
+					"water": {
+						"type": "array",
+						"items": {
+							"type": "object",
+							"properties": {
+								"x": {
+									"type": "integer",
+									"minimum": 0,
+									"maximum": 9007199254740991
+								},
+								"y": {
+									"type": "integer",
+									"minimum": 0,
+									"maximum": 9007199254740991
+								}
+							},
+							"required": [
+								"x",
+								"y"
+							]
+						}
+					}
+				},
+				"required": [
+					"h",
+					"id",
+					"label",
+					"source",
+					"w"
+				]
+			}
+		},
+		"layoutRules": {
+			"type": "object",
+			"properties": {
+				"floorChange": {
+					"type": "object",
+					"propertyNames": {
+						"type": "string"
+					},
+					"additionalProperties": {
+						"type": "object",
+						"properties": {
+							"deckOnly": {
+								"type": "boolean"
+							},
+							"id": {
+								"type": "integer",
+								"minimum": -9007199254740991,
+								"maximum": 9007199254740991
+							},
+							"locked": {
+								"type": "boolean"
+							}
+						},
+						"required": [
+							"deckOnly",
+							"id",
+							"locked"
+						]
+					}
+				},
+				"keepLast": {
+					"type": "array",
+					"items": {
+						"type": "string"
+					}
+				},
+				"rotate": {
+					"type": "array",
+					"items": {
+						"type": "string"
+					}
+				}
+			}
+		},
 		"names": {
 			"type": "object",
 			"properties": {

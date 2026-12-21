@@ -2,7 +2,7 @@
 	"$schema": "../../../schema/schemas/catalog.schema.json",
 	"game": "cavern-adventurers",
 	"type": "facility",
-	"label": "仓库与保险柜",
+	"label": "仓储与洞窟设施",
 	"columns": {
 		"unlock": {
 			"label": "获取途径"
@@ -24,6 +24,9 @@
 		},
 		"material": {
 			"label": "首次远征消耗"
+		},
+		"size": {
+			"label": "占地"
 		}
 	},
 	"items": [
@@ -39,7 +42,8 @@
 				"ore": 6,
 				"popularity": "1→20",
 				"build": "30秒",
-				"capacity": "可存放400道具"
+				"capacity": "可存放400道具",
+				"size": "1×1"
 			},
 			"source": "Switch 版游戏数据：xls/English.lproj/Chip.txt 第 121 行",
 			"sourceVersion": "Switch v0"
@@ -55,7 +59,8 @@
 			"stats": {
 				"ore": 20,
 				"popularity": "1→50",
-				"build": "30秒"
+				"build": "30秒",
+				"size": "2×1"
 			},
 			"source": "Switch 版游戏数据：xls/English.lproj/Chip.txt 第 128 行",
 			"sourceVersion": "Switch v0"
@@ -72,7 +77,8 @@
 				"ore": 7,
 				"popularity": "1→50",
 				"build": "30秒",
-				"capacity": "可存放2,000金钱"
+				"capacity": "可存放2,000金钱",
+				"size": "1×1"
 			},
 			"source": "Switch 版游戏数据：xls/English.lproj/Chip.txt 第 135 行",
 			"sourceVersion": "Switch v0"
@@ -89,7 +95,8 @@
 				"ore": 7,
 				"popularity": "1→20",
 				"build": "30秒",
-				"capacity": "可存放300矿石"
+				"capacity": "可存放300矿石",
+				"size": "1×1"
 			},
 			"source": "Switch 版游戏数据：xls/English.lproj/Chip.txt 第 143 行",
 			"sourceVersion": "Switch v0"
@@ -106,7 +113,8 @@
 				"ore": 10,
 				"popularity": "1→20",
 				"build": "30秒",
-				"capacity": "可存放200宝物"
+				"capacity": "可存放200宝物",
+				"size": "1×1"
 			},
 			"source": "Switch 版游戏数据：xls/English.lproj/Chip.txt 第 144 行",
 			"sourceVersion": "Switch v0"
@@ -123,7 +131,8 @@
 				"ore": 20,
 				"popularity": "1→20",
 				"build": "30秒",
-				"capacity": "可存放1,500道具"
+				"capacity": "可存放1,500道具",
+				"size": "2×1"
 			},
 			"source": "Switch 版游戏数据：xls/English.lproj/Chip.txt 第 178 行",
 			"sourceVersion": "Switch v0"
@@ -143,7 +152,8 @@
 				"capacity": "可存放10,000金钱",
 				"unlock": "远征奖励：丹波冬雄",
 				"prerequisite": "初始可用",
-				"material": "矿石 ×20"
+				"material": "矿石 ×20",
+				"size": "2×1"
 			},
 			"source": "Switch 版游戏数据：xls/English.lproj/Chip.txt 第 213 行；另据 Expedition.txt 第 1 行",
 			"sourceVersion": "Switch v0"
@@ -163,7 +173,8 @@
 				"capacity": "可存放5,000矿石",
 				"unlock": "远征奖励：比尔德莫特",
 				"prerequisite": "丹波冬雄的委托获胜至少 1 次",
-				"material": "木材 ×40"
+				"material": "木材 ×40",
+				"size": "2×1"
 			},
 			"source": "Switch 版游戏数据：xls/English.lproj/Chip.txt 第 214 行；另据 Expedition.txt 第 2 行",
 			"sourceVersion": "Switch v0"
@@ -183,7 +194,8 @@
 				"capacity": "可存放1,000宝物",
 				"unlock": "远征奖励：神宫寺东夫",
 				"prerequisite": "比尔德莫特的委托获胜至少 1 次",
-				"material": "原石 ×25"
+				"material": "原石 ×25",
+				"size": "2×1"
 			},
 			"source": "Switch 版游戏数据：xls/English.lproj/Chip.txt 第 215 行；另据 Expedition.txt 第 3 行",
 			"sourceVersion": "Switch v0"
@@ -203,7 +215,8 @@
 				"capacity": "可存放4,000道具",
 				"unlock": "远征奖励：维京山田",
 				"prerequisite": "神宫寺东夫的委托获胜至少 1 次",
-				"material": "炸弹 ×15"
+				"material": "炸弹 ×15",
+				"size": "3×1"
 			},
 			"source": "Switch 版游戏数据：xls/English.lproj/Chip.txt 第 216 行；另据 Expedition.txt 第 4 行",
 			"sourceVersion": "Switch v0"
@@ -223,7 +236,8 @@
 				"capacity": "可存放30,000金钱",
 				"unlock": "远征奖励：维多利亚·铃木",
 				"prerequisite": "维京山田的委托获胜至少 1 次",
-				"material": "蓝色宝石 ×25"
+				"material": "蓝色宝石 ×25",
+				"size": "3×1"
 			},
 			"source": "Switch 版游戏数据：xls/English.lproj/Chip.txt 第 217 行；另据 Expedition.txt 第 5 行",
 			"sourceVersion": "Switch v0"
@@ -243,7 +257,8 @@
 				"capacity": "可存放10,000矿石",
 				"unlock": "远征奖励：安红火二尾",
 				"prerequisite": "维多利亚·铃木的委托获胜至少 1 次",
-				"material": "绿色宝石 ×25"
+				"material": "绿色宝石 ×25",
+				"size": "3×1"
 			},
 			"source": "Switch 版游戏数据：xls/English.lproj/Chip.txt 第 218 行；另据 Expedition.txt 第 6 行",
 			"sourceVersion": "Switch v0"
@@ -263,10 +278,29 @@
 				"capacity": "可存放2,000宝物",
 				"unlock": "远征奖励：西园寺哲太",
 				"prerequisite": "安红火二尾的委托获胜至少 1 次",
-				"material": "红色宝石 ×25"
+				"material": "红色宝石 ×25",
+				"size": "3×1"
 			},
 			"source": "Switch 版游戏数据：xls/English.lproj/Chip.txt 第 219 行；另据 Expedition.txt 第 7 行",
 			"sourceVersion": "Switch v0"
-		}
+		},
+		{ "id": "facility-220", "names": { "zh-Hans": "桥", "en": "Bridge" }, "category": "通行", "stats": { "size": "1×1" }, "source": "Switch Chip.txt ID 220", "sourceVersion": "Switch v0" },
+		{ "id": "facility-221", "names": { "zh-Hans": "楼梯（左）", "en": "Stairway (Left)" }, "category": "通行", "stats": { "size": "1×1" }, "source": "Switch Chip.txt ID 221", "sourceVersion": "Switch v0" },
+		{ "id": "facility-266", "names": { "zh-Hans": "楼梯（右）", "en": "Stairway (Right)" }, "category": "通行", "stats": { "size": "1×1" }, "source": "Switch Chip.txt ID 266", "sourceVersion": "Switch v0" },
+		{ "id": "facility-222", "names": { "zh-Hans": "输矿装置", "en": "Ore Transport" }, "category": "通行", "stats": { "size": "1×1" }, "source": "Switch Chip.txt ID 222", "sourceVersion": "Switch v0" },
+		{ "id": "facility-238", "names": { "zh-Hans": "水坝（左）", "en": "Dam (Left)" }, "category": "水域", "stats": { "size": "1×1" }, "source": "Switch Chip.txt ID 238", "sourceVersion": "Switch v0" },
+		{ "id": "facility-239", "names": { "zh-Hans": "水坝（右）", "en": "Dam (Right)" }, "category": "水域", "stats": { "size": "1×1" }, "source": "Switch Chip.txt ID 239", "sourceVersion": "Switch v0" },
+		{ "id": "facility-240", "names": { "zh-Hans": "钓鱼场", "en": "Fishing Spot" }, "category": "水域", "stats": { "size": "1×1" }, "source": "Switch Chip.txt ID 240", "sourceVersion": "Switch v0" },
+		{ "id": "facility-227", "names": { "zh-Hans": "木制路障", "en": "Wooden Barrier" }, "category": "防御", "stats": { "size": "1×1" }, "source": "Switch Chip.txt ID 227", "sourceVersion": "Switch v0" },
+		{ "id": "facility-241", "names": { "zh-Hans": "吊灯", "en": "Ceiling Lamp" }, "category": "照明", "stats": { "size": "1×1" }, "source": "Switch Chip.txt ID 241", "sourceVersion": "Switch v0" },
+		{ "id": "facility-248", "names": { "zh-Hans": "宝石采集点", "en": "Gemstone Spot" }, "category": "采集", "stats": { "size": "2×1" }, "source": "Switch Chip.txt ID 248", "sourceVersion": "Switch v0" },
+		{ "id": "facility-249", "names": { "zh-Hans": "牢笼陷阱", "en": "Cage Trap" }, "category": "防御", "stats": { "size": "1×1" }, "source": "Switch Chip.txt ID 249", "sourceVersion": "Switch v0" },
+		{ "id": "facility-255", "names": { "zh-Hans": "尖刺陷阱", "en": "Spike Trap" }, "category": "防御", "stats": { "size": "1×1" }, "source": "Switch Chip.txt ID 255", "sourceVersion": "Switch v0" },
+		{ "id": "facility-262", "names": { "zh-Hans": "铁制路障", "en": "Iron Barrier" }, "category": "防御", "stats": { "size": "1×1" }, "source": "Switch Chip.txt ID 262", "sourceVersion": "Switch v0" },
+		{ "id": "facility-273", "names": { "zh-Hans": "火焰陷阱", "en": "Fire Trap" }, "category": "防御", "stats": { "size": "1×1" }, "source": "Switch Chip.txt ID 273", "sourceVersion": "Switch v0" },
+		{ "id": "facility-278", "names": { "zh-Hans": "水晶", "en": "Crystal" }, "category": "照明", "stats": { "size": "1×1" }, "source": "Switch Chip.txt ID 278", "sourceVersion": "Switch v0" },
+		{ "id": "facility-279", "names": { "zh-Hans": "大型路障", "en": "XL Barrier" }, "category": "防御", "stats": { "size": "1×1" }, "source": "Switch Chip.txt ID 279", "sourceVersion": "Switch v0" },
+		{ "id": "facility-263", "names": { "zh-Hans": "诊所", "en": "Clinic" }, "category": "安全层", "stats": { "size": "3×1" }, "source": "Switch Chip.txt ID 263", "sourceVersion": "Switch v0" },
+		{ "id": "facility-265", "names": { "zh-Hans": "商人宿舍", "en": "Merchant Dormitory" }, "category": "安全层", "stats": { "size": "4×1" }, "source": "Switch Chip.txt ID 265", "sourceVersion": "Switch v0" }
 	]
 }
