@@ -119,7 +119,7 @@ function layoutIssues(layout: LayoutFile, gameId: string, catalogIdSets: Map<Cat
 	}
 	const { h: gridH, w: gridW } = layout.grid
 	const outside = ({ h, w, x, y }: { h: number, w: number, x: number, y: number }) => x + w > gridW || y + h > gridH
-	const checkRef = (ref: { id: string, type: CatalogType } | undefined, where: string) => {
+	const checkRef = (ref: undefined | { id: string, type: CatalogType }, where: string) => {
 		if (ref && !catalogIdSets.get(ref.type)?.has(ref.id)) {
 			issues.push(`${where} references unknown ${ref.type} id "${ref.id}"`)
 		}
