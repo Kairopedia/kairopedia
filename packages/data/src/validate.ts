@@ -112,12 +112,17 @@ function catalogSize(value: unknown): [number, number] | undefined {
 	return match ? [Number(match[1]), Number(match[2])] : undefined
 }
 
-function layoutIssues(layout: LayoutFile, gameId: string, catalogIdSets: Map<CatalogType, Set<string>>, catalogs: Partial<Record<CatalogType, CatalogFile>>): string[] {
+function layoutIssues(layout: LayoutFile, game: Game, catalogIdSets: Map<CatalogType, Set<string>>, catalogs: Partial<Record<CatalogType, CatalogFile>>): string[] {
 	const issues: string[] = []
-	if (layout.game !== gameId) {
-		issues.push(`layout.game "${layout.game}" does not match "${gameId}"`)
+	if (layout.game !== game.id) {
+		issues.push(`layout.game "${layout.game}" does not match "${game.id}"`)
 	}
 	const { h: gridH, w: gridW } = layout.grid
+	const preset = game.layoutPresets?.find(item => item.id === layout.preset)
+	if (layout.preset && (preset?.w !== gridW || preset.h !== gridH)) {
+		issues.push(`Unknown or mismatched layout preset "${layout.preset}"`)
+	}
+	const blocked = new Set(preset?.blocked.map(cell => `${cell.x},${cell.y}`))
 	const outside = ({ h, w, x, y }: { h: number, w: number, x: number, y: number }) => x + w > gridW || y + h > gridH
 	const checkRef = (ref: undefined | { id: string, type: CatalogType }, where: string) => {
 		if (ref && !catalogIdSets.get(ref.type)?.has(ref.id)) {
@@ -151,6 +156,10 @@ function layoutIssues(layout: LayoutFile, gameId: string, catalogIdSets: Map<Cat
 		for (let dy = 0; dy < tile.h; dy += 1) {
 			for (let dx = 0; dx < tile.w; dx += 1) {
 				const cell = `${tile.x + dx},${tile.y + dy}`
+				if (blocked.has(cell)) {
+					issues.push(`${where} overlaps a blocked cell at ${cell}`)
+					return
+				}
 				const other = taken.get(cell)
 				if (other !== undefined) {
 					issues.push(`${where} overlaps tile ${other} at ${cell}`)
@@ -497,7 +506,7 @@ export async function validateGamesDir(gamesDir = GAMES_DIR, assetsDir = ASSETS_
 				issues.push({ file: layoutRel, message: `Duplicate layout id "${layout.id}"` })
 			}
 			layoutIds.add(layout.id)
-			for (const message of layoutIssues(layout, game.id, catalogIdSets, catalogs)) {
+			for (const message of layoutIssues(layout, game, catalogIdSets, catalogs)) {
 				issues.push({ file: layoutRel, message })
 			}
 			layouts.push(layout)

@@ -16,7 +16,7 @@ import { COMBO_RATING_LABELS, COMBO_RATING_ORDER, pickText } from '@/lib/i18n'
 export const getStaticPaths = (async () => {
 	const games = await getAllGames()
 	return games
-		.filter(bundle => !isBasicInfoOnlyGame(bundle.game) && bundle.layouts.length > 0)
+		.filter(bundle => !isBasicInfoOnlyGame(bundle.game) && (bundle.layouts.length > 0 || bundle.game.layoutPresets))
 		.map(bundle => ({
 			params: { game: bundle.game.id },
 			props: { bundle },
@@ -49,7 +49,7 @@ const pieces: PlannerPiece[] = game.catalogTypes.flatMap((type: CatalogType) =>
 			return []
 		}
 		const label = pickText(item.names)
-		const price = item.stats?.price
+		const price = item.stats?.price ?? item.stats?.cost
 		const href = hasEntryPage({ description: pickText(item.description), unlock: pickText(item.unlock) })
 			? `/games/${game.id}/catalog/${type}/${item.id}`
 			: `/games/${game.id}/catalog?type=${type}&q=${encodeURIComponent(label)}`
@@ -99,6 +99,7 @@ const seed: PlannerSeed | undefined = first && {
 	demo: first.demo,
 	plan: {
 		grid: first.grid,
+		preset: game.layoutPresets?.find(preset => preset.id === first.preset),
 		tiles: first.tiles.flatMap(tile => tile.ref ? [{ h: tile.h, key: `${tile.ref.type}:${tile.ref.id}`, w: tile.w, x: tile.x, y: tile.y }] : []),
 		zones: first.zones.map(zone => ({
 			...(zone.floor && { floorKey: `${zone.floor.type}:${zone.floor.id}` }),
@@ -124,6 +125,7 @@ const seed: PlannerSeed | undefined = first && {
 		combos={plannerCombos}
 		floorKeys={floorKeys}
 		pieces={pieces}
+		presets={game.layoutPresets}
 		ratingLabels={ratingLabels}
 		seed={seed}
 		client:load

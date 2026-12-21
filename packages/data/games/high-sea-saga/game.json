@@ -145,6 +145,60 @@
 		"character"
 	],
 	"hasCombos": false,
+	"layoutPresets": [
+		{
+			"id": "upper-dx",
+			"label": "DX 初始上层",
+			"w": 7,
+			"h": 10,
+			"source": "Switch DX ship_in_map/s_in_map_00.map，ship_in_model.txt ID 2",
+			"note": "按 DX 原始地图标出柱子，楼梯位置尚未核实，请预留通道。",
+			"blocked": [{ "x": 3, "y": 2, "label": "柱" }, { "x": 3, "y": 7, "label": "柱" }]
+		},
+		{
+			"id": "lower-dx",
+			"label": "DX 初始下层",
+			"w": 5,
+			"h": 10,
+			"source": "Switch DX ship_in_map/s_in_map_01.map，ship_in_model.txt ID 2",
+			"note": "按 DX 原始地图标出柱子，楼梯位置尚未核实，请预留通道。",
+			"blocked": [{ "x": 2, "y": 2, "label": "柱" }, { "x": 2, "y": 7, "label": "柱" }]
+		},
+		{
+			"id": "upper-hard",
+			"label": "困难模式上层",
+			"w": 19,
+			"h": 16,
+			"source": "https://www.taptap.cn/moment/471364362745940271 上层实机图，沿地板两轴计格",
+			"note": "按玩家实机图标出楼梯和柱子，未对应具体造船许可书。",
+			"blocked": [
+				{ "x": 0, "y": 0, "label": "梯" },
+				{ "x": 18, "y": 0, "label": "梯" },
+				{ "x": 0, "y": 15, "label": "梯" },
+				{ "x": 18, "y": 15, "label": "梯" },
+				{ "x": 9, "y": 2, "label": "柱" },
+				{ "x": 9, "y": 7, "label": "柱" },
+				{ "x": 9, "y": 10, "label": "柱" }
+			]
+		},
+		{
+			"id": "lower-hard",
+			"label": "困难模式下层",
+			"w": 17,
+			"h": 16,
+			"source": "https://www.taptap.cn/moment/471364362745940271 下层实机图，沿地板两轴计格",
+			"note": "按玩家实机图标出楼梯和柱子，未对应具体造船许可书。",
+			"blocked": [
+				{ "x": 0, "y": 0, "label": "梯" },
+				{ "x": 16, "y": 0, "label": "梯" },
+				{ "x": 0, "y": 15, "label": "梯" },
+				{ "x": 16, "y": 15, "label": "梯" },
+				{ "x": 8, "y": 2, "label": "柱" },
+				{ "x": 8, "y": 7, "label": "柱" },
+				{ "x": 8, "y": 10, "label": "柱" }
+			]
+		}
+	],
 	"source": "基础档案、发售日期与官方图标采集自 Apple App Store 与 Steam 公开商店元数据。",
 	"series": "kairo-adventure"
 }

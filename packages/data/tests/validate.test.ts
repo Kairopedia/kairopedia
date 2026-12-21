@@ -14,6 +14,40 @@ describe('validateGamesDir', () => {
 		expect(result.bundles.length).toBeGreaterThan(0)
 	})
 
+	it('checks the full footprint against fixed cells only on the selected preset', async () => {
+		const root = await mkdtemp(path.join(os.tmpdir(), 'kairopedia-layout-'))
+		try {
+			const dir = path.join(root, 'demo-game')
+			await mkdir(path.join(dir, 'layouts'), { recursive: true })
+			const grid = { h: 5, w: 7 }
+			await writeFile(path.join(dir, 'game.json'), JSON.stringify({
+				id: 'demo-game',
+				layoutPresets: [{ ...grid, blocked: [{ label: '柱', x: 5, y: 2 }], id: 'ship', label: '船', source: 'test' }],
+				names: { 'zh-Hans': '测试' },
+			}))
+			for (const [id, preset] of [['custom', undefined], ['blocked', 'ship'], ['unknown', 'missing']]) {
+				await writeFile(path.join(dir, 'layouts', `${id}.json`), JSON.stringify({
+					credit: { author: 'test', permission: 'own' },
+					game: 'demo-game',
+					grid,
+					id,
+					preset,
+					tiles: [{ h: 1, label: '厨房', w: 2, x: 4, y: 2 }],
+					title: { 'zh-Hans': '布局' },
+				}))
+			}
+			const { issues } = await validateGamesDir(root)
+			expect(issues.filter(issue => issue.file.includes('layouts/'))).toEqual(expect.arrayContaining([
+				{ file: 'demo-game/layouts/blocked.json', message: 'Tile 0 (厨房) overlaps a blocked cell at 5,2' },
+				{ file: 'demo-game/layouts/unknown.json', message: 'Unknown or mismatched layout preset "missing"' },
+			]))
+			expect(issues.some(issue => issue.file.endsWith('custom.json'))).toBe(false)
+		}
+		finally {
+			await rm(root, { force: true, recursive: true })
+		}
+	})
+
 	it('only accepts up to two distinct highlights from the catalog’s own stats', () => {
 		const catalog = {
 			game: 'demo-game',

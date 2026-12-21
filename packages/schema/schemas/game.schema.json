@@ -225,6 +225,75 @@
 			"type": "string",
 			"pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
 		},
+		"layoutPresets": {
+			"minItems": 1,
+			"type": "array",
+			"items": {
+				"type": "object",
+				"properties": {
+					"blocked": {
+						"default": [],
+						"type": "array",
+						"items": {
+							"type": "object",
+							"properties": {
+								"label": {
+									"type": "string",
+									"minLength": 1
+								},
+								"x": {
+									"type": "integer",
+									"minimum": 0,
+									"maximum": 9007199254740991
+								},
+								"y": {
+									"type": "integer",
+									"minimum": 0,
+									"maximum": 9007199254740991
+								}
+							},
+							"required": [
+								"label",
+								"x",
+								"y"
+							]
+						}
+					},
+					"h": {
+						"type": "integer",
+						"minimum": 4,
+						"maximum": 60
+					},
+					"id": {
+						"type": "string",
+						"pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+					},
+					"label": {
+						"type": "string",
+						"minLength": 1
+					},
+					"note": {
+						"type": "string"
+					},
+					"source": {
+						"type": "string",
+						"minLength": 1
+					},
+					"w": {
+						"type": "integer",
+						"minimum": 4,
+						"maximum": 60
+					}
+				},
+				"required": [
+					"h",
+					"id",
+					"label",
+					"source",
+					"w"
+				]
+			}
+		},
 		"names": {
 			"type": "object",
 			"properties": {

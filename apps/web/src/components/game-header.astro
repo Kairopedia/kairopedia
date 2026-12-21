@@ -51,7 +51,7 @@ const showCombos = !basicOnly && game.hasCombos
 const showCatalog = !basicOnly && stats.catalogItemCount > 0
 const showFaq = !basicOnly && faqCount > 0
 const showGuides = !basicOnly && guideCount > 0
-const showLayouts = !basicOnly && bundle.layouts.length > 0
+const showLayouts = !basicOnly && (bundle.layouts.length > 0 || !!game.layoutPresets)
 const showPrices = game.releases.some(item => item.url)
 const catalogTabs = activeTab === 'catalog'
 	? game.catalogTypes.flatMap((type) => {

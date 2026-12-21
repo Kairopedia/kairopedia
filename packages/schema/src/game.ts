@@ -45,6 +45,22 @@ export const editionSchema = verificationMetaSchema.extend({
 	summary: localizedTextSchema.optional(),
 })
 
+const gridSide = z.number().int().min(4).max(60)
+const gridPreset = z.object({
+	blocked: z.array(z.object({
+		label: z.string().min(1),
+		x: z.number().int().nonnegative(),
+		y: z.number().int().nonnegative(),
+	})).default([]),
+	h: gridSide,
+	id: slugSchema,
+	label: z.string().min(1),
+	note: z.string().optional(),
+	source: z.string().min(1),
+	w: gridSide,
+}).refine(({ blocked, h, w }) => blocked.every(cell => cell.x < w && cell.y < h)
+	&& new Set(blocked.map(cell => cell.y * w + cell.x)).size === blocked.length, 'Invalid or duplicate blocked cell')
+
 export const gameSchema = verificationMetaSchema.extend({
 	$schema: z.string().optional(),
 	accent: accentColorSchema.default('amber'),
@@ -54,6 +70,7 @@ export const gameSchema = verificationMetaSchema.extend({
 	hasCombos: z.boolean().default(false),
 	icon: z.string().regex(/^[\w.-]+\.(?:gif|jpe?g|png|webp)$/, 'icon must be a local image filename').optional(),
 	id: slugSchema,
+	layoutPresets: z.array(gridPreset).min(1).refine(list => new Set(list.map(p => p.id)).size === list.length, 'Duplicate layout preset').optional(),
 	names: localizedTextSchema,
 	otherNames: z.array(otherNameSchema).default([]),
 	releases: z.array(releaseSchema).default([]),

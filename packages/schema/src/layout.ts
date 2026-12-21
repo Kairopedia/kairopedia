@@ -54,6 +54,7 @@ export const layoutFileSchema = verificationMetaSchema.extend({
 		w: spanSchema,
 	}),
 	id: slugSchema,
+	preset: slugSchema.optional(),
 	summary: localizedTextSchema.optional(),
 	tiles: z.array(layoutTileSchema).min(1),
 	title: localizedTextSchema,

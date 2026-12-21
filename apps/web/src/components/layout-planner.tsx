@@ -1,8 +1,8 @@
-import type { AccentColor, ComboRating } from '@kairopedia/schema'
+import type { AccentColor, ComboRating, Game } from '@kairopedia/schema'
 import type { BadgeProps } from '@kairopedia/ui'
 import type { CSSProperties, KeyboardEvent, PointerEvent } from 'react'
 
-import { ACCENT_STYLE, Badge, Button, Card, CardContent, cn, Input } from '@kairopedia/ui'
+import { ACCENT_STYLE, Badge, Button, Card, CardContent, cn, Dialog, DialogBody, DialogFooter, DialogHeader, DialogPopup, DialogTitle, Input } from '@kairopedia/ui'
 import { useEffect, useMemo, useRef, useState } from 'react'
 
 /** One placeable catalog entry. `key` is `type:id`. */
@@ -42,8 +42,11 @@ interface Zone {
 	y: number
 }
 
+type Preset = NonNullable<Game['layoutPresets']>[number]
+
 export interface PlannerPlan {
 	grid: { h: number, w: number }
+	preset?: Preset | undefined
 	tiles: Tile[]
 	zones: Zone[]
 }
@@ -61,6 +64,7 @@ interface Props {
 	/** Pieces that can cover a zone's floor, such as tatami or tiles. */
 	floorKeys: string[]
 	pieces: PlannerPiece[]
+	presets?: Game['layoutPresets']
 	ratingLabels: Record<ComboRating, string>
 	seed?: PlannerSeed
 }
@@ -104,6 +108,7 @@ function overlaps(a: Rect, b: Rect): boolean {
 
 function fits(plan: PlannerPlan, rect: Rect, ignore?: number): boolean {
 	return rect.x >= 0 && rect.y >= 0 && rect.x + rect.w <= plan.grid.w && rect.y + rect.h <= plan.grid.h
+		&& !plan.preset?.blocked.some(cell => covers(rect, cell.x, cell.y))
 		&& plan.tiles.every((tile, index) => index === ignore || !overlaps(tile, rect))
 }
 
@@ -128,20 +133,22 @@ function fromBase64Url(text: string): string {
 function encodePlan(plan: PlannerPlan): string {
 	return toBase64Url(JSON.stringify({
 		g: [plan.grid.w, plan.grid.h],
+		p: plan.preset?.id,
 		t: plan.tiles.map(tile => [tile.key, tile.x, tile.y, tile.w, tile.h]),
 		v: 1,
 		z: plan.zones.map(zone => [zone.x, zone.y, zone.w, zone.h, zone.label, zone.floorKey ?? '']),
 	}))
 }
 
-function decodePlan(text: string, pieces: Map<string, PlannerPiece>): null | PlannerPlan {
+function decodePlan(text: string, pieces: Map<string, PlannerPiece>, presets: Preset[]): null | PlannerPlan {
 	try {
-		const data = JSON.parse(fromBase64Url(text)) as { g: [number, number], t: [string, number, number, number, number][], v: number, z: [number, number, number, number, string, string][] }
+		const data = JSON.parse(fromBase64Url(text)) as { g: [number, number], p?: string, t: [string, number, number, number, number][], v: number, z: [number, number, number, number, string, string][] }
 		if (data.v !== 1) {
 			return null
 		}
 		const grid = { h: clampSide(data.g[1]), w: clampSide(data.g[0]) }
-		const plan: PlannerPlan = { grid, tiles: [], zones: [] }
+		const preset = presets.find(item => item.id === data.p && item.w === grid.w && item.h === grid.h)
+		const plan: PlannerPlan = { grid, preset, tiles: [], zones: [] }
 		for (const [x, y, w, h, label, floorKey] of data.z) {
 			plan.zones.push({ ...(floorKey && pieces.has(floorKey) && { floorKey }), h, label: String(label).slice(0, 20), w, x, y })
 		}
@@ -185,11 +192,15 @@ function findCombos(plan: PlannerPlan, combos: PlannerCombo[]) {
 	return found
 }
 
-export function LayoutPlanner({ accent, combos, floorKeys, pieces, ratingLabels, seed }: Props) {
+const noPresets: Preset[] = []
+
+export function LayoutPlanner({ accent, combos, floorKeys, pieces, presets = noPresets, ratingLabels, seed }: Props) {
 	const accentStyle = ACCENT_STYLE[accent]
 	const pieceMap = useMemo(() => new Map(pieces.map(piece => [piece.key, piece])), [pieces])
-	const emptyPlan: PlannerPlan = { grid: { h: 12, w: 16 }, tiles: [], zones: [] }
+	const first = presets[0]
+	const emptyPlan: PlannerPlan = { grid: { h: first?.h ?? 12, w: first?.w ?? 16 }, preset: first, tiles: [], zones: [] }
 	const [plan, setPlan] = useState<PlannerPlan>(seed?.plan ?? emptyPlan)
+	const [pending, setPending] = useState<null | PlannerPlan>(null)
 	const [fromLink, setFromLink] = useState(false)
 	const [mode, setMode] = useState<Mode>({ kind: 'select' })
 	const [selection, setSelection] = useState<Selection>(null)
@@ -204,12 +215,12 @@ export function LayoutPlanner({ accent, combos, floorKeys, pieces, ratingLabels,
 	// A shared link wins over the starting layout. Reading the address waits for the browser.
 	useEffect(() => {
 		const match = /[#&]plan=([\w-]+)/.exec(window.location.hash)
-		const linked = match?.[1] && decodePlan(match[1], pieceMap)
+		const linked = match?.[1] && decodePlan(match[1], pieceMap, presets)
 		if (linked) {
 			setPlan(linked)
 			setFromLink(true)
 		}
-	}, [pieceMap])
+	}, [pieceMap, presets])
 
 	const updatePlan = (next: PlannerPlan) => {
 		setPlan(next)
@@ -255,7 +266,7 @@ export function LayoutPlanner({ accent, combos, floorKeys, pieces, ratingLabels,
 				say('')
 			}
 			else {
-				say('放不下：超出边界或和其他设施重叠。')
+				say('放不下：请检查边界、固定格和其他设施。')
 			}
 			return
 		}
@@ -295,7 +306,7 @@ export function LayoutPlanner({ accent, combos, floorKeys, pieces, ratingLabels,
 					updatePlan({ ...plan, tiles: plan.tiles.map((item, index) => index === drag.index ? { ...item, ...rect } : item) })
 				}
 				else {
-					say('放不下：超出边界或和其他设施重叠。')
+					say('放不下：请检查边界、固定格和其他设施。')
 				}
 			}
 			setDrag(null)
@@ -378,14 +389,22 @@ export function LayoutPlanner({ accent, combos, floorKeys, pieces, ratingLabels,
 		}
 	}
 
-	const resize = (w: number, h: number) => {
-		const grid = { h: clampSide(h), w: clampSide(w) }
-		const inside = (rect: Rect) => rect.x + rect.w <= grid.w && rect.y + rect.h <= grid.h
-		const next = { grid, tiles: plan.tiles.filter(inside), zones: plan.zones.filter(inside) }
-		const dropped = plan.tiles.length - next.tiles.length
-		say(dropped > 0 ? `缩小后移出了 ${dropped} 件超出范围的设施。` : '')
+	const applyResize = (next: PlannerPlan) => {
+		setPending(null)
+		say('')
 		setSelection(null)
 		updatePlan(next)
+	}
+
+	const resize = ({ h, w }: PlannerPlan['grid'], preset?: Preset) => {
+		const next: PlannerPlan = { grid: { h, w }, preset, tiles: [], zones: [] }
+		next.tiles = plan.tiles.filter(tile => fits(next, tile))
+		next.zones = plan.zones.filter(rect => rect.x + rect.w <= w && rect.y + rect.h <= h)
+		if (next.tiles.length !== plan.tiles.length || next.zones.length !== plan.zones.length) {
+			setPending(next)
+			return
+		}
+		applyResize(next)
 	}
 
 	const copyLink = async () => {
@@ -406,6 +425,7 @@ export function LayoutPlanner({ accent, combos, floorKeys, pieces, ratingLabels,
 		const file = {
 			credit: { author: '（填写作者）', permission: 'own' },
 			grid: plan.grid,
+			preset: plan.preset?.id,
 			tiles: plan.tiles.map(tile => ({ h: tile.h, ref: ref(tile.key), w: tile.w, x: tile.x, y: tile.y })),
 			title: { 'zh-Hans': '（填写标题）' },
 			zones: plan.zones.map((zone, index) => ({
@@ -458,7 +478,8 @@ export function LayoutPlanner({ accent, combos, floorKeys, pieces, ratingLabels,
 			<div>
 				<h2 className="font-pixel text-base text-kairo-ink">布局规划器</h2>
 				<p className="mt-1 text-sm text-kairo-ink-muted">
-					从左边选设施放到网格上，拖动可移动，R 键旋转，Delete 删除。画出区域（例如一套公寓）后，区域里凑齐的组合会实时列出。
+					选设施放到网格上，拖动可移动，R 键旋转，Delete 删除。
+					{combos.length > 0 && '画出区域后，区域里凑齐的组合会实时列出。'}
 				</p>
 				{seed && !fromLink && (
 					<p className="mt-1 text-xs text-kairo-ink-muted">
@@ -485,19 +506,74 @@ export function LayoutPlanner({ accent, combos, floorKeys, pieces, ratingLabels,
 				</Button>
 				<Button onClick={() => void copyLink()} size="sm" variant="outline">复制链接</Button>
 				<Button onClick={exportJson} size="sm" variant="outline">导出 JSON</Button>
-				<label className="flex items-center gap-1 text-sm text-kairo-ink-muted">
-					宽
-					<Input className="w-16" max={MAX_SIDE} min={MIN_SIDE} onChange={event => resize(Number(event.target.value), plan.grid.h)} type="number" value={plan.grid.w} />
-				</label>
-				<label className="flex items-center gap-1 text-sm text-kairo-ink-muted">
-					高
-					<Input className="w-16" max={MAX_SIDE} min={MIN_SIDE} onChange={event => resize(plan.grid.w, Number(event.target.value))} type="number" value={plan.grid.h} />
-				</label>
 			</div>
+			<div className="flex flex-wrap items-center gap-2 text-sm text-kairo-ink-muted">
+				{presets.length > 0 && (
+					<label className="flex items-center gap-2">
+						画布尺寸
+						<select
+							onChange={(event) => {
+								const preset = presets.find(item => item.id === event.target.value)
+								resize(preset ?? plan.grid, preset)
+							}}
+							className="rounded-md border border-kairo-border-hairline bg-kairo-paper px-2 py-1 text-kairo-ink"
+							value={plan.preset?.id ?? ''}
+						>
+							{presets.map(item => <option key={item.id} value={item.id}>{`${item.label} · ${item.w}×${item.h}`}</option>)}
+							<option value="">自定义</option>
+						</select>
+					</label>
+				)}
+				{plan.preset?.note && <span className="text-xs">{plan.preset.note}</span>}
+				{!plan.preset && (
+					<form
+						onSubmit={(event) => {
+							event.preventDefault()
+							const form = new FormData(event.currentTarget)
+							resize({ h: Number(form.get('h')), w: Number(form.get('w')) })
+							event.currentTarget.reset()
+						}}
+						className="flex items-center gap-2"
+						key={`${plan.grid.w}-${plan.grid.h}`}
+					>
+						<label className="flex items-center gap-1">
+							宽
+							<Input className="w-16" defaultValue={plan.grid.w} max={MAX_SIDE} min={MIN_SIDE} name="w" type="number" required />
+						</label>
+						<label className="flex items-center gap-1">
+							高
+							<Input className="w-16" defaultValue={plan.grid.h} max={MAX_SIDE} min={MIN_SIDE} name="h" type="number" required />
+						</label>
+						<Button size="sm" type="submit" variant="outline">应用</Button>
+					</form>
+				)}
+			</div>
+			{pending && (
+				<Dialog onOpenChange={() => setPending(null)} open>
+					<DialogPopup>
+						<DialogHeader><DialogTitle>{`切换到 ${pending.grid.w}×${pending.grid.h}？`}</DialogTitle></DialogHeader>
+						<DialogBody>
+							{`有 ${plan.tiles.length - pending.tiles.length} 件设施和 ${plan.zones.length - pending.zones.length} 个区域越界或占用固定格，切换后将被移除。`}
+						</DialogBody>
+						<DialogFooter>
+							<Button onClick={() => setPending(null)} variant="outline">取消</Button>
+							<Button onClick={() => applyResize(pending)} variant={accentStyle.buttonVariant}>移除并切换</Button>
+						</DialogFooter>
+					</DialogPopup>
+				</Dialog>
+			)}
 			{notice && <p className="text-sm text-kairo-ink-muted" role="status">{notice}</p>}
 
-			<div className="flex flex-col gap-4 lg:flex-row">
-				<div className="flex flex-col gap-2 lg:w-56 lg:shrink-0">
+			<div className="
+				flex flex-col gap-4
+				lg:flex-row
+			"
+			>
+				<div className="
+					flex flex-col gap-2
+					lg:w-56 lg:shrink-0
+				"
+				>
 					<Input onChange={event => setQuery(event.target.value)} placeholder="搜索设施" value={query} />
 					<select
 						aria-label="设施分类"
@@ -556,6 +632,11 @@ export function LayoutPlanner({ accent, combos, floorKeys, pieces, ratingLabels,
 									key={`cell-${cell}`}
 									style={place({ h: 1, w: 1, x: cell % plan.grid.w, y: Math.floor(cell / plan.grid.w) })}
 								/>
+							))}
+							{plan.preset?.blocked.map(cell => (
+								<div className="z-10 grid place-items-center bg-kairo-ink-muted text-xs text-kairo-paper" key={`${cell.x}-${cell.y}`} style={place({ ...cell, h: 1, w: 1 })}>
+									{cell.label}
+								</div>
 							))}
 							{plan.zones.map((zone, index) => (
 								<div
@@ -670,24 +751,29 @@ export function LayoutPlanner({ accent, combos, floorKeys, pieces, ratingLabels,
 						</Card>
 					)}
 
-					<section aria-labelledby="planner-combos" className="flex flex-col gap-2">
-						<h2 className="font-pixel text-sm text-kairo-ink" id="planner-combos">{`凑成的组合（${active.length}）`}</h2>
-						{active.length === 0 && <p className="text-sm text-kairo-ink-muted">还没有凑成组合。把组合里的设施放进同一个区域试试。</p>}
-						<ul className="flex flex-col gap-1.5">
-							{active.map(({ combo, members, zone }) => (
-								<li
-									className="flex flex-wrap items-center gap-2 rounded-md border border-kairo-border-hairline px-3 py-2 text-sm text-kairo-ink"
-									key={`${zone}-${members.join('-')}-${combo.name}`}
-								>
-									<Badge variant={RATING_BADGE[combo.rating]}>{ratingLabels[combo.rating]}</Badge>
-									<span>{combo.name}</span>
-									<span className="text-kairo-ink-muted">{members.map(member => pieceMap.get(plan.tiles[member]?.key ?? '')?.label).join(' + ')}</span>
-									{plan.zones[zone] && <span className="text-xs text-kairo-ink-muted">{plan.zones[zone].label}</span>}
-									{combo.bonus && <span className="basis-full text-xs text-kairo-ink-muted">{combo.bonus}</span>}
-								</li>
-							))}
-						</ul>
-					</section>
+					{combos.length > 0 && (
+						<section aria-labelledby="planner-combos" className="flex flex-col gap-2">
+							<h2 className="font-pixel text-sm text-kairo-ink" id="planner-combos">{`凑成的组合（${active.length}）`}</h2>
+							{active.length === 0 && <p className="text-sm text-kairo-ink-muted">还没有凑成组合。把组合里的设施放进同一个区域试试。</p>}
+							<ul className="flex flex-col gap-1.5">
+								{active.map(({ combo, members, zone }) => (
+									<li
+										className="
+											flex flex-wrap items-center gap-2 rounded-md border border-kairo-border-hairline px-3 py-2 text-sm
+											text-kairo-ink
+										"
+										key={`${zone}-${members.join('-')}-${combo.name}`}
+									>
+										<Badge variant={RATING_BADGE[combo.rating]}>{ratingLabels[combo.rating]}</Badge>
+										<span>{combo.name}</span>
+										<span className="text-kairo-ink-muted">{members.map(member => pieceMap.get(plan.tiles[member]?.key ?? '')?.label).join(' + ')}</span>
+										{plan.zones[zone] && <span className="text-xs text-kairo-ink-muted">{plan.zones[zone].label}</span>}
+										{combo.bonus && <span className="basis-full text-xs text-kairo-ink-muted">{combo.bonus}</span>}
+									</li>
+								))}
+							</ul>
+						</section>
+					)}
 				</div>
 			</div>
 		</div>
