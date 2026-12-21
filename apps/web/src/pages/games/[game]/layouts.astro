@@ -1,13 +1,13 @@
 ---
-import type { CatalogType, LayoutFile } from '@kairopedia/schema'
+import type { CatalogType } from '@kairopedia/schema'
 import type { GetStaticPaths } from 'astro'
 
-import type { LayoutComboView, LayoutView } from '@/components/layout-map'
+import type { PlannerCombo, PlannerPiece, PlannerSeed } from '@/components/layout-planner'
 
 import { getCollection } from 'astro:content'
 
 import GameHeader from '@/components/game-header.astro'
-import { LayoutMap } from '@/components/layout-map'
+import { LayoutPlanner } from '@/components/layout-planner'
 import BaseLayout from '@/layouts/base-layout.astro'
 import { getAllGames, isBasicInfoOnlyGame } from '@/lib/data'
 import { hasEntryPage } from '@/lib/entry-page'
@@ -40,99 +40,92 @@ for (const rating of COMBO_RATING_ORDER) {
 	}
 }
 
-function findEntry(ref: undefined | { id: string, type: CatalogType }) {
-	return ref && catalogs[ref.type]?.items.find(item => item.id === ref.id)
-}
-
-function toView(layout: LayoutFile): LayoutView {
-	const zoneOf = (x: number, y: number) =>
-		layout.zones.find(zone => x >= zone.x && x < zone.x + zone.w && y >= zone.y && y < zone.y + zone.h)?.id
-
-	const tiles = layout.tiles.map((tile) => {
-		const entry = findEntry(tile.ref)
-		const label = tile.label ?? (entry ? pickText(entry.names) : tile.ref?.id ?? '')
-		const size = entry?.stats?.size
-		const href = tile.ref && entry
-			? hasEntryPage({ description: pickText(entry.description), unlock: pickText(entry.unlock) })
-				? `/games/${game.id}/catalog/${tile.ref.type}/${entry.id}`
-				: `/games/${game.id}/catalog?type=${tile.ref.type}&q=${encodeURIComponent(label)}`
-			: undefined
-		const zone = zoneOf(tile.x, tile.y)
-		return {
-			...(entry?.category && { category: entry.category }),
-			h: tile.h,
-			...(href && { href }),
-			...(tile.ref && { key: `${tile.ref.type}:${tile.ref.id}` }),
+// Every catalog entry with a footprint such as "2×1" can go on the grid.
+const pieces: PlannerPiece[] = game.catalogTypes.flatMap((type: CatalogType) =>
+	(catalogs[type]?.items ?? []).flatMap((item) => {
+		const size = item.stats?.size
+		const match = typeof size === 'string' ? /^(\d+)\s*[×x]\s*(\d+)$/.exec(size.trim()) : null
+		if (!match) {
+			return []
+		}
+		const label = pickText(item.names)
+		const price = item.stats?.price
+		const href = hasEntryPage({ description: pickText(item.description), unlock: pickText(item.unlock) })
+			? `/games/${game.id}/catalog/${type}/${item.id}`
+			: `/games/${game.id}/catalog?type=${type}&q=${encodeURIComponent(label)}`
+		return [{
+			...(item.category && { category: item.category }),
+			h: Number(match[2]),
+			href,
+			key: `${type}:${item.id}`,
 			label,
-			...(typeof size === 'string' && { size }),
-			w: tile.w,
-			x: tile.x,
-			y: tile.y,
-			...(zone && { zone }),
+			...(typeof price === 'number' && { price }),
+			size: `${match[1]}×${match[2]}`,
+			w: Number(match[1]),
+		}]
+	}),
+)
+const placeable = new Set(pieces.map(piece => piece.key))
+
+// Only combos made of placeable pieces can show up on the grid.
+const plannerCombos: PlannerCombo[] = (combos?.combos ?? [])
+	.filter(combo => combo.items.every(part => placeable.has(`${part.type}:${part.id}`)))
+	.toSorted((a, b) => COMBO_RATING_ORDER.indexOf(a.rating) - COMBO_RATING_ORDER.indexOf(b.rating))
+	.map((combo) => {
+		const bonus = pickText(combo.bonus)
+		const keys = combo.items.map(part => `${part.type}:${part.id}`)
+		return {
+			...(bonus && { bonus }),
+			keys,
+			name: pickText(combo.name) || keys.map(key => pieces.find(piece => piece.key === key)?.label ?? key).join(' + '),
+			rating: combo.rating,
 		}
 	})
 
-	// A combo counts when every piece it names sits in the same zone (one apartment, one room).
-	// Without zones the whole grid is one area.
-	const areas = layout.zones.length > 0 ? layout.zones.map(zone => zone.id) : [undefined]
-	const layoutCombos: LayoutComboView[] = []
-	const sorted = (combos?.combos ?? []).toSorted(
-		(a, b) => COMBO_RATING_ORDER.indexOf(a.rating) - COMBO_RATING_ORDER.indexOf(b.rating),
-	)
-	for (const area of areas) {
-		const inArea = tiles.flatMap((tile, index) => tile.key && tile.zone === area ? [{ index, key: tile.key }] : [])
-		for (const combo of sorted) {
-			const members = combo.items.flatMap(part => inArea.find(tile => tile.key === `${part.type}:${part.id}`)?.index ?? [])
-			if (members.length === combo.items.length) {
-				const bonus = pickText(combo.bonus)
-				layoutCombos.push({
-					...(bonus && { bonus }),
-					members: [...new Set(members)],
-					name: pickText(combo.name) || members.map(member => tiles[member]?.label).join(' + '),
-					rating: combo.rating,
-					...(area && { zone: area }),
-				})
-			}
-		}
-	}
+// Floors are the pieces in the same category as the floors the game's layouts already use.
+const floorCategories = new Set(layouts.flatMap(layout => layout.zones.flatMap((zone) => {
+	const key = zone.floor && `${zone.floor.type}:${zone.floor.id}`
+	return pieces.find(piece => piece.key === key)?.category ?? []
+})))
+const floorKeys = pieces.filter(piece => piece.category && floorCategories.has(piece.category)).map(piece => piece.key)
 
-	const summary = pickText(layout.summary)
-	return {
-		combos: layoutCombos,
-		credit: {
-			author: layout.credit.author,
-			...(layout.credit.note && { note: layout.credit.note }),
-			...(layout.credit.url && { url: layout.credit.url }),
-		},
-		demo: layout.demo,
-		grid: layout.grid,
-		id: layout.id,
-		...(summary && { summary }),
-		tiles,
-		title: pickText(layout.title),
-		zones: layout.zones.map((zone) => {
-			const floor = findEntry(zone.floor)
-			return {
-				...(floor && { floor: pickText(floor.names) }),
-				h: zone.h,
-				id: zone.id,
-				label: pickText(zone.label) || zone.id,
-				w: zone.w,
-				x: zone.x,
-				y: zone.y,
-			}
-		}),
-	}
+const first = layouts[0]
+const seed: PlannerSeed | undefined = first && {
+	credit: {
+		author: first.credit.author,
+		...(first.credit.note && { note: first.credit.note }),
+		...(first.credit.url && { url: first.credit.url }),
+	},
+	demo: first.demo,
+	plan: {
+		grid: first.grid,
+		tiles: first.tiles.flatMap(tile => tile.ref ? [{ h: tile.h, key: `${tile.ref.type}:${tile.ref.id}`, w: tile.w, x: tile.x, y: tile.y }] : []),
+		zones: first.zones.map(zone => ({
+			...(zone.floor && { floorKey: `${zone.floor.type}:${zone.floor.id}` }),
+			h: zone.h,
+			label: pickText(zone.label) || zone.id,
+			w: zone.w,
+			x: zone.x,
+			y: zone.y,
+		})),
+	},
+	title: pickText(first.title),
 }
-
-const views = layouts.map(toView)
 ---
 
 <BaseLayout
-	description={`${gameName} 布局图：在网格上看每件设施的位置、词条和凑成的组合。`}
-	title={`${gameName} 布局图`}
+	description={`${gameName} 布局规划器：在网格上摆放设施，实时查看凑成的组合。`}
+	title={`${gameName} 布局规划`}
 >
 	<GameHeader activeTab="layouts" bundle={bundle} guideCount={relatedGuides.length} slot="banner" />
 
-	<LayoutMap accent={game.accent} layouts={views} ratingLabels={ratingLabels} client:load />
+	<LayoutPlanner
+		accent={game.accent}
+		combos={plannerCombos}
+		floorKeys={floorKeys}
+		pieces={pieces}
+		ratingLabels={ratingLabels}
+		seed={seed}
+		client:load
+	/>
 </BaseLayout>
