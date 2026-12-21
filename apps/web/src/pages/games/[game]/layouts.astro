@@ -41,12 +41,12 @@ for (const rating of COMBO_RATING_ORDER) {
 }
 
 // Region dimensions describe the map, not a piece that can be placed on it.
-const pieceTypes = game.layoutMarkerType ? [game.layoutMarkerType] : game.catalogTypes.filter(type => ['facility', 'furniture'].includes(type))
+const pieceTypes = game.layoutMarkerType ? [game.layoutMarkerType] : game.catalogTypes.filter(type => ['facility', 'furniture', 'equipment'].includes(type))
 const pieces: PlannerPiece[] = pieceTypes.flatMap((type: CatalogType) =>
 	(catalogs[type]?.items ?? []).flatMap((item) => {
 		const size = item.stats?.size
 		const match = !game.layoutMarkerType && typeof size === 'string' ? /^(\d+)\s*[×x]\s*(\d+)$/.exec(size.trim()) : null
-		if (!match && !game.layoutMarkerType) {
+		if (!match && !game.layoutMarkerType && size !== '可变') {
 			return []
 		}
 		const w = Number(match?.[1] ?? 1)
@@ -63,7 +63,7 @@ const pieces: PlannerPiece[] = pieceTypes.flatMap((type: CatalogType) =>
 			key: `${type}:${item.id}`,
 			label,
 			...(typeof price === 'number' && { price }),
-			size: match ? `${w}×${h}` : '标记',
+			size: match ? `${w}×${h}` : size === '可变' ? '可变' : '标记',
 			w,
 		}]
 	}),
@@ -139,13 +139,14 @@ const seed: PlannerSeed | undefined = first && {
 			))}
 		</nav>
 	)}
+	{game.layoutNote && <p class="mt-3 text-sm text-kairo-ink-muted">{game.layoutNote}</p>}
 
 	<LayoutPlanner
 		accent={game.accent}
 		anchor={game.layoutAnchor}
 		combos={plannerCombos}
 		floorKeys={floorKeys}
-		markerMode={!!game.layoutMarkerType}
+		markerType={game.layoutMarkerType}
 		pieces={pieces}
 		presets={game.layoutPresets}
 		ratingLabels={ratingLabels}

@@ -14,6 +14,19 @@ describe('validateGamesDir', () => {
 		expect(result.bundles.length).toBeGreaterThan(0)
 	})
 
+	it('distinguishes facility footprints, variable routes and shelf slots', async () => {
+		const { bundles } = await validateGamesDir(GAMES_DIR)
+		const games = new Map(bundles.map(bundle => [bundle.game.id, bundle]))
+		const pens = games.get('zoo-park-story')?.catalogs.facility?.items.filter(item => item.names['zh-Hans'] === '饲养圈4格')
+		expect(pens?.map(item => item.stats?.size).sort()).toEqual(['2×2', '4×1'])
+		const rides = games.get('dream-park-story')?.catalogs.facility?.items
+		expect(rides?.find(item => item.id === 'facility-3')?.stats?.size).toBe('可变')
+		expect(rides?.find(item => item.id === 'facility-6')?.stats?.size).toBe('3×3')
+		const shelves = games.get('convenience-stories')?.game.layoutPresets
+		expect(shelves?.find(preset => preset.id === 'freezer-s')).toMatchObject({ h: 1, w: 3 })
+		expect(shelves?.find(preset => preset.id === 'shelf-xl')).toMatchObject({ h: 3, w: 4 })
+	})
+
 	it('requires markers to fit one cell of the selected catalog', async () => {
 		const root = await mkdtemp(path.join(os.tmpdir(), 'kairopedia-markers-'))
 		try {

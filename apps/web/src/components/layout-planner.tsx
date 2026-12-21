@@ -66,7 +66,7 @@ interface Props {
 	combos: PlannerCombo[]
 	/** Pieces that can cover a zone's floor, such as tatami or tiles. */
 	floorKeys: string[]
-	markerMode: boolean
+	markerType?: Game['layoutMarkerType']
 	pieces: PlannerPiece[]
 	presets?: Game['layoutPresets']
 	ratingLabels: Record<ComboRating, string>
@@ -86,7 +86,7 @@ const RATING_BADGE: Record<ComboRating, NonNullable<BadgeProps['variant']>> = {
 	poor: 'rose',
 }
 
-const MIN_SIDE = 4
+const MIN_SIDE = 1
 const MAX_SIDE = 70
 
 function categoryHue(category = ''): number {
@@ -199,14 +199,16 @@ function findCombos(plan: PlannerPlan, combos: PlannerCombo[]) {
 
 const noPresets: Preset[] = []
 
-export function LayoutPlanner({ accent, anchor, combos, floorKeys, markerMode, pieces, presets = noPresets, ratingLabels, seed }: Props) {
-	const cellRem = markerMode ? 3.5 : 2.25
-	const unit = markerMode ? '个标记' : '件设施'
+export function LayoutPlanner({ accent, anchor, combos, floorKeys, markerType, pieces, presets = noPresets, ratingLabels, seed }: Props) {
+	const markerMode = !!markerType
+	const shelf = markerType === 'product'
+	const unit = shelf ? '件商品' : markerMode ? '个标记' : '件设施'
 	const accentStyle = ACCENT_STYLE[accent]
 	const pieceMap = useMemo(() => new Map(pieces.map(piece => [piece.key, piece])), [pieces])
 	const first = presets[0]
 	const emptyPlan: PlannerPlan = { grid: { h: first?.h ?? 12, w: first?.w ?? 16 }, preset: first, tiles: [], zones: [] }
 	const [plan, setPlan] = useState<PlannerPlan>(seed?.plan ?? emptyPlan)
+	const cellRem = markerMode ? 3.5 : plan.grid.w <= 14 ? 3 : 2.25
 	const [pending, setPending] = useState<null | PlannerPlan>(null)
 	const [fromLink, setFromLink] = useState(false)
 	const [mode, setMode] = useState<Mode>({ kind: 'select' })
@@ -492,7 +494,11 @@ export function LayoutPlanner({ accent, anchor, combos, floorKeys, markerMode, p
 			<div>
 				<h2 className="font-pixel text-base text-kairo-ink">布局规划器</h2>
 				<p className="mt-1 text-sm text-kairo-ink-muted">
-					{markerMode ? '示意模式：每个标记占一格，只表示相对位置，不代表实际占地。拖动可移动，Delete 删除。' : '选设施放到网格上，拖动可移动，R 键旋转，Delete 删除。'}
+					{shelf && '每格是货柜内的一个陈列位，整柜在店内占一格。'}
+					{markerMode && !shelf && '示意模式：每个标记占一格，只表示相对位置，不代表实际占地。'}
+					{!markerMode && '选设施放到网格上，R 键旋转。'}
+					拖动可移动，Delete 删除。
+					{pieces.some(piece => piece.size === '可变') && '占地可变的设施只标注起点，可用「画区域」预留空间。'}
 					{combos.length > 0 && '画出区域后，区域里凑齐的组合会实时列出。'}
 				</p>
 				{seed && !fromLink && (
@@ -524,7 +530,7 @@ export function LayoutPlanner({ accent, anchor, combos, floorKeys, markerMode, p
 			<div className="flex flex-wrap items-center gap-2 text-sm text-kairo-ink-muted">
 				{presets.length > 0 && (
 					<label className="flex items-center gap-2">
-						画布尺寸
+						{shelf ? '货柜规格' : '画布尺寸'}
 						<select
 							onChange={(event) => {
 								const preset = presets.find(item => item.id === event.target.value)
@@ -588,9 +594,9 @@ export function LayoutPlanner({ accent, anchor, combos, floorKeys, markerMode, p
 					lg:w-56 lg:shrink-0
 				"
 				>
-					<Input onChange={event => setQuery(event.target.value)} placeholder={markerMode ? '搜索标记' : '搜索设施'} value={query} />
+					<Input onChange={event => setQuery(event.target.value)} placeholder={shelf ? '搜索商品' : markerMode ? '搜索标记' : '搜索设施'} value={query} />
 					<select
-						aria-label="设施分类"
+						aria-label={shelf ? '商品分类' : '设施分类'}
 						className="rounded-md border border-kairo-border-hairline bg-kairo-paper px-2 py-1 text-sm text-kairo-ink"
 						onChange={event => setCategory(event.target.value)}
 						value={category}
@@ -688,7 +694,7 @@ export function LayoutPlanner({ accent, anchor, combos, floorKeys, markerMode, p
 										key={`${tile.key}-${tile.x}-${tile.y}`}
 										style={{ ...place(tile), backgroundColor: `oklch(0.9 0.06 ${categoryHue(piece?.category)})` }}
 									>
-										{piece?.label ?? tile.key}
+										<span className="line-clamp-2 break-all" title={piece?.label}>{piece?.label ?? tile.key}</span>
 									</div>
 								)
 							})}

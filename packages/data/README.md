@@ -41,7 +41,22 @@ kairosoft-assets/                 # 私有子模块（© Kairosoft，不适用 C
 
 在 `game.json` 的 `layoutLinks` 中填写站外参考图的 `title`、`author` 和 HTTPS `url`。这里只链接原文，不转录原图。未核实占地的游戏可用 `layoutMarkerType` 指定一个图鉴类型（如 `facility`），以单格标记表示相对位置，不把示意尺寸写入图鉴或当作游戏预设。
 
-在 `game.json` 的 `layoutPresets` 中按展示顺序写入预设，每项包含 `id`、`label`、`w`、`h`（4 至 70 格）和 `source`，可用 `note` 说明版本和限制。`blocked` 列出固定占位（`x`、`y` 从左上角 0 开始，`label` 显示在格内）。只有预设也能打开规划器，默认使用第一项。布局可用 `preset` 引用同尺寸预设；自定义尺寸不继承固定占位。
+在 `game.json` 的 `layoutPresets` 中按展示顺序写入预设，每项包含 `id`、`label`、`w`、`h`（1 至 70 格）和 `source`，可用 `note` 说明版本和限制。`blocked` 列出固定占位（`x`、`y` 从左上角 0 开始，`label` 显示在格内）。只有预设也能打开规划器，默认使用第一项。布局可用 `preset` 引用同尺寸预设；自定义尺寸不继承固定占位。
+
+设施占地和地图大小分开记录。`demo` 的宽高只用于摆下示例，不能当成游戏地图尺寸。以下列号从 1 开始，按词条来源定位到 Switch 英文表的行，不按图鉴顺序猜编号。
+
+| 作品 | 占地依据与限制 |
+| --- | --- |
+| 像素牧场、晴空农场 | `chips.txt` 第 14、15 列。牧场中相同设施不同朝向的宽高互换。 |
+| 闪耀滑雪场 | `mapchip.txt` 第 11、12 列，与第 13、14 列旋转后相符。`lift.txt` 的缆车长度随线路变化。 |
+| 洞窟冒险团 | `Chip.txt` 倒数第 5、4 列。编号 210–213 的招租店名分别标明 1–4 格，可作对照。 |
+| 篮球、摔跤、高尔夫、水上乐园 | `tenantData.txt` 的地块列表和形状码分别在第 16/18、13/14、13/14、28/29 列。地块数等于宽高之积。形状码 0、1、2、5、7 分别对应 1×1、2×1、2×2、4×4、3×3。摔跤按来源 ID 对照 Switch 同名行。 |
+| 魔王城、游戏厅 | `tenantData.txt` 第 10/11、16/17 列均为单地块、形状码 0。游戏机座位数不是格数。 |
+| 探险顽皮动物园 | `tenantData.txt` 第 12、13 列，结合 `Zoo_sc.csv` #00610：合并区域为宽高各不超过 4 的矩形。四格的两个同名项按形状码顺序对应长条和方形。 |
+| 游乐园 | `Attraction.txt` 第 4 列为变长列表长度，跳过列表和两个偏移量后读取固定项目的宽高。轨道、可扩建区域等以 `size: 可变` 标起点，不能按单格计算整个项目。 |
+| 便利店 | `Chips.txt` 的 `sizeWidth/sizeHeight` 均为 1（货柜占地），`shelfType` 指向 `ShelfType.txt` 第 31、32 列的陈列列数与层数。`layoutMarkerType: product` 每格表示一个陈列位。 |
+| 宇宙探险 | `chips.txt` 第 5 列对应 `chip/seb.inf`，按单地块记录及各设施与道路相同的 40 像素底宽推算。 |
+| 大江户、都市大亨 | `text.txt` 只有名称。用 [大江户建筑对照](https://kairosoft.wiki.gg/wiki/Structures_(Oh!_Edo_Towns))、[都市大亨建筑对照](https://kairosoft.wiki.gg/wiki/Structures_(Venture_Towns)) 匹配 `bill` 底图，按等距底宽 60、90、120 像素推算 1×1、双格、2×2；都市大亨优先采用[建筑表的尺寸列](https://wikiwiki.jp/kairoparknew/zaibatu-v/05)，不取效果范围。 |
 
 《ONE PIECE 海洋盛宴》按 Switch v3 的 `Architecture.txt` 前置关系依次解锁 100 至 119。`baratie_1f.map` 每格第 7 个整数标记扩建编号，初始为 -1。只计地板（1）和可改建甲板（14），不计不可覆盖的甲板（52）。`layoutAnchor: "bottom-right"` 保持右下船角 (76, 70) 不变，向上、向左扩建。画布和导出文件仍从左上角计坐标，设施和区域随宽高差平移。其他作品默认固定左上角。设施占地按 `ChipModel.txt` 第 28 列与第 96 列指向的 `chipsettings/structure.txt` 的 `Size` 交叉核对。
 

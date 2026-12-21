@@ -45,7 +45,7 @@ export const editionSchema = verificationMetaSchema.extend({
 	summary: localizedTextSchema.optional(),
 })
 
-const gridSide = z.number().int().min(4).max(70)
+const gridSide = z.number().int().min(1).max(70)
 const gridPreset = z.object({
 	blocked: z.array(z.object({
 		label: z.string().min(1),
@@ -77,6 +77,7 @@ export const gameSchema = verificationMetaSchema.extend({
 		url: z.url({ protocol: /^https$/ }),
 	})).min(1).optional(),
 	layoutMarkerType: catalogTypeSchema.optional(),
+	layoutNote: z.string().trim().min(1).optional(),
 	layoutPresets: z.array(gridPreset).min(1).refine(list => new Set(list.map(p => p.id)).size === list.length, 'Duplicate layout preset').optional(),
 	names: localizedTextSchema,
 	otherNames: z.array(otherNameSchema).default([]),
