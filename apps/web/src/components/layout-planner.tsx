@@ -6,13 +6,14 @@ import type { CSSProperties, KeyboardEvent, PointerEvent } from 'react'
 import type { PlannerPlan } from '@/lib/layout-plan'
 import type { TerrainTool } from '@/lib/layout-terrain'
 
-import { canRotate, covers, MAX_SIDE, overlaps } from '@kairopedia/schema/grid'
+import { alignedLift, canRotate, covers, isMall, isStation, losesSupport, MAX_SIDE, overlaps, reserved, stationMap, structureError } from '@kairopedia/schema/grid'
 import { ACCENT_STYLE, Badge, Button, Card, CardContent, cn, Dialog, DialogBody, DialogFooter, DialogHeader, DialogPopup, DialogTitle, Input } from '@kairopedia/ui'
 import { memo, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
 
-import { changeBoard, counts, decodePlan, encodePlan, fits, isProtected } from '@/lib/layout-plan'
+import { StationControls } from '@/components/station-controls'
+import { blocksLowerFloor, changeBoard, counts, decodePlan, encodePlan, fits, isProtected, moveRestriction } from '@/lib/layout-plan'
 import { unpackPreset } from '@/lib/layout-presets'
-import { editTerrain, restaurantFloor, terrainTools, toolLabels, visibleTerrain } from '@/lib/layout-terrain'
+import { restaurantFloor, terrainChange, terrainTools, toolLabels, visibleTerrain } from '@/lib/layout-terrain'
 
 /** One placeable catalog entry. `key` is `type:id`. */
 export interface PlannerPiece {
@@ -59,7 +60,8 @@ interface Props {
 	start?: PlannerSeed
 }
 
-type Mode = { key: string, kind: 'place', rotated: boolean } | { kind: 'floor' | 'select' | 'zone' } | { kind: 'terrain', tool: TerrainTool }
+type Mode = { direction?: number, key: string, kind: 'place', rotated: boolean } | { kind: 'floor' | 'select' | 'zone' } | { kind: 'terrain', tool: TerrainTool }
+const arrows = ['↑', '→', '↓', '←']
 type Selection = null | { index: number, kind: 'tile' | 'zone' }
 
 const RATING_BADGE: Record<ComboRating, NonNullable<BadgeProps['variant']>> = {
@@ -164,7 +166,7 @@ const Terrain = memo(({ colors, open, preset }: { colors: Map<string, string> } 
 			)))}
 			{preset?.blocked.map(cell => (
 				<div className="z-10 grid place-items-center overflow-hidden bg-kairo-ink-muted text-center text-xs/tight text-kairo-paper" key={`${cell.x}-${cell.y}`} style={place({ ...cell, h: 1, w: 1 })} title={cell.label}>
-					{cell.label.length <= 4 && (preset.blocked.length < 50 || cell.label.length === 1) && cell.label}
+					{preset.id.startsWith('cave-') ? cell.label.split(' · ')[0] : cell.label.length <= 4 && (preset.blocked.length < 50 || cell.label.length === 1) && cell.label}
 				</div>
 			))}
 		</>
@@ -207,9 +209,13 @@ function Editor({ accent, anchor, combos, floorKeys, game, link, markerType, pie
 	const conflicts = useMemo(() => new Set(plan.tiles.filter((tile, index) => {
 		const piece = pieceMap.get(tile.key)
 		const allowed = rotation && canRotate(game, tile.key, rules)
-		return !piece || !fits(plan, tile, index) || (tile.turned && (!allowed || !rules?.rotate || tile.w !== tile.h))
+		return !piece || !fits(plan, tile, index, presets) || (tile.turned && (!allowed || !rules?.rotate || tile.w !== tile.h))
 			|| !((tile.w === piece.w && tile.h === piece.h) || (allowed && tile.w === piece.h && tile.h === piece.w))
-	})), [game, pieceMap, plan, rotation, rules])
+	})), [game, pieceMap, plan, presets, rotation, rules])
+	const station = isStation(plan.preset)
+	const cave = plan.preset?.id.startsWith('cave-')
+	const linkedCave = cave && Object.values(plan.terrain ?? {}).some(code => [98, 99, 100].includes(code))
+	const clearance = useMemo(() => reserved(plan, presets), [plan, presets])
 	const [compact, setCompact] = useState(false)
 	const obstacle = plan.preset?.obstacle
 	const [mode, setMode] = useState<Mode>({ kind: 'select' })
@@ -242,6 +248,10 @@ function Editor({ accent, anchor, combos, floorKeys, game, link, markerType, pie
 	useLayoutEffect(() => {
 		const viewport = gridRef.current?.parentElement
 		if (!viewport) {
+			return
+		}
+		if (plan.preset?.id === 'pyramid') {
+			viewport.scrollTop = viewport.scrollHeight
 			return
 		}
 		if (anchor === 'bottom-right') {
@@ -293,7 +303,9 @@ function Editor({ accent, anchor, combos, floorKeys, game, link, markerType, pie
 	const placing = mode.kind === 'place' ? pieceMap.get(mode.key) : undefined
 	const selectedTile = selection?.kind === 'tile' ? plan.tiles[selection.index] : undefined
 	const target = mode.kind === 'place' ? placing : selectedTile
-	const rotatable = rotation && target && canRotate(game, target.key, rules) && (target.w !== target.h || !!rules?.rotate)
+	const directional = station && target && ['facility:facility-c13', 'facility:facility-c305', 'facility:facility-c124'].includes(target.key)
+	const direction = directional ? (mode.kind === 'place' ? mode.direction : selectedTile?.direction) ?? 0 : undefined
+	const rotatable = rotation && target && canRotate(game, target.key, rules) && (directional || target.w !== target.h || !!rules?.rotate)
 	const protectedTile = selectedTile && !conflicts.has(selectedTile) && isProtected(plan, selectedTile.key, rules)
 	const placingSize = placing && mode.kind === 'place'
 		? (mode.rotated ? { h: placing.w, w: placing.h } : { h: placing.h, w: placing.w })
@@ -312,7 +324,7 @@ function Editor({ accent, anchor, combos, floorKeys, game, link, markerType, pie
 	const say = (text: string) => setNotice(text)
 	const resetTerrain = (obstacles = plan.obstacles) => {
 		const next = { ...plan, obstacles, terrain: undefined }
-		if (plan.tiles.some((tile, i) => !conflicts.has(tile) && !fits(next, tile, i))) {
+		if (blocksLowerFloor(next, presets, plan) || plan.tiles.some((tile, i) => !conflicts.has(tile) && !fits(next, tile, i, presets))) {
 			say('恢复后会与设施冲突，请先移开设施。')
 			return
 		}
@@ -328,13 +340,13 @@ function Editor({ accent, anchor, combos, floorKeys, game, link, markerType, pie
 		}
 		event.currentTarget.setPointerCapture(event.pointerId)
 		if (mode.kind === 'place' && placingSize) {
-			const rect = { ...placingSize, ...cell, key: mode.key, ...(mode.rotated && placingSize.w === placingSize.h && { turned: true }) }
-			if (fits(plan, rect)) {
+			const rect = alignedLift(plan, { ...placingSize, ...cell, direction, key: mode.key, ...(mode.rotated && placingSize.w === placingSize.h && { turned: true }) })
+			if (fits(plan, rect, undefined, presets)) {
 				updatePlan({ ...plan, tiles: [...plan.tiles, rect] })
 				say('')
 			}
 			else {
-				say('放不下：请检查地形、障碍、边界和其他设施。')
+				say(structureError(plan, presets, rect) ?? (isMall(plan.preset) ? '请先铺通所有占用楼层，避开入口及已有设施。' : '放不下：请检查地形、障碍、边界和其他设施。'))
 			}
 			return
 		}
@@ -346,6 +358,12 @@ function Editor({ accent, anchor, combos, floorKeys, game, link, markerType, pie
 		if (tileIndex >= 0) {
 			const tile = plan.tiles[tileIndex]!
 			setSelection({ index: tileIndex, kind: 'tile' })
+			const restriction = moveRestriction(plan, tile.key)
+			if (restriction && !conflicts.has(tile)) {
+				say(restriction)
+				return
+			}
+			say('')
 			setDrag({ dx: cell.x - tile.x, dy: cell.y - tile.y, index: tileIndex, moved: false })
 			return
 		}
@@ -370,11 +388,11 @@ function Editor({ accent, anchor, combos, floorKeys, game, link, markerType, pie
 			const tile = plan.tiles[drag.index]
 			if (tile && cell && drag.moved) {
 				const rect = { ...tile, x: cell.x - drag.dx, y: cell.y - drag.dy }
-				if (fits(plan, rect, drag.index)) {
+				if (fits(plan, rect, drag.index, presets)) {
 					updatePlan({ ...plan, tiles: plan.tiles.map((item, index) => index === drag.index ? { ...item, ...rect } : item) })
 				}
 				else {
-					say('放不下：请检查地形、障碍、边界和其他设施。')
+					say(structureError(plan, presets, rect, drag.index) ?? '放不下：请检查地形、障碍、边界和其他设施。')
 				}
 			}
 			setDrag(null)
@@ -387,12 +405,12 @@ function Editor({ accent, anchor, combos, floorKeys, game, link, markerType, pie
 				y: Math.min(cell.y, zoneStart.y),
 			}
 			if (mode.kind === 'terrain') {
-				const edits = editTerrain(plan, mode.tool, rect)
+				const edits = terrainChange(plan, mode.tool, rect, presets)
 				if (typeof edits === 'string') {
 					say(edits)
 				}
 				else {
-					updatePlan({ ...plan, terrain: Object.keys(edits).length ? edits : undefined })
+					updatePlan(edits)
 					say('')
 				}
 			}
@@ -411,10 +429,14 @@ function Editor({ accent, anchor, combos, floorKeys, game, link, markerType, pie
 
 	const removeSelected = () => {
 		if (protectedTile) {
-			say('这是最后一件，不能拆除。可以移动或先放置另一件。')
+			say(moveRestriction(plan, selectedTile.key) ?? '这是最后一件，不能拆除。可以移动或先放置另一件。')
 			return
 		}
 		if (selection?.kind === 'tile') {
+			if (losesSupport(plan, selection.index)) {
+				say('拆除后上方会失去支撑，请先移开上方建筑。')
+				return
+			}
 			updatePlan({ ...plan, tiles: plan.tiles.filter((_, index) => index !== selection.index) })
 		}
 		if (selection?.kind === 'zone') {
@@ -428,15 +450,15 @@ function Editor({ accent, anchor, combos, floorKeys, game, link, markerType, pie
 			return
 		}
 		if (mode.kind === 'place') {
-			setMode({ ...mode, rotated: !mode.rotated })
+			setMode(direction === undefined ? { ...mode, rotated: !mode.rotated } : { ...mode, direction: (direction + 1) % 4 })
 			return
 		}
 		const tile = selection?.kind === 'tile' ? plan.tiles[selection.index] : undefined
 		if (!tile || selection?.kind !== 'tile') {
 			return
 		}
-		const rect = { ...tile, h: tile.w, turned: tile.w === tile.h && !tile.turned, w: tile.h }
-		if (fits(plan, rect, selection.index)) {
+		const rect = direction === undefined ? { ...tile, h: tile.w, turned: tile.w === tile.h && !tile.turned, w: tile.h } : { ...tile, direction: (direction + 1) % 4 }
+		if (fits(plan, rect, selection.index, presets)) {
 			updatePlan({ ...plan, tiles: plan.tiles.map((item, index) => index === selection.index ? { ...item, ...rect } : item) })
 		}
 		else {
@@ -450,7 +472,7 @@ function Editor({ accent, anchor, combos, floorKeys, game, link, markerType, pie
 			return
 		}
 		const rect = { ...tile, x: tile.x + dx, y: tile.y + dy }
-		if (fits(plan, rect, selection.index)) {
+		if (fits(plan, rect, selection.index, presets)) {
 			updatePlan({ ...plan, tiles: plan.tiles.map((item, index) => index === selection.index ? { ...item, ...rect } : item) })
 		}
 	}
@@ -500,7 +522,11 @@ function Editor({ accent, anchor, combos, floorKeys, game, link, markerType, pie
 	}
 
 	const resize = (grid: PlannerPlan['grid'], preset?: Preset, open?: string[]) => {
-		const next = changeBoard(plan, grid, preset, anchor, open)
+		const next = changeBoard(plan, grid, preset, anchor, open, presets)
+		if (blocksLowerFloor(next, presets, plan)) {
+			say('请先处理下层设施与本层的冲突。')
+			return
+		}
 		if (counts(next).tiles < counts(plan).tiles || counts(next).zones < counts(plan).zones || counts(next).terrain < counts(plan).terrain) {
 			setPending(next)
 			return
@@ -533,8 +559,9 @@ function Editor({ accent, anchor, combos, floorKeys, game, link, markerType, pie
 			obstacles: plan.obstacles || undefined,
 			open: plan.open,
 			preset: plan.preset?.id,
+			sections: plan.sections,
 			terrain: plan.terrain,
-			tiles: plan.tiles.map(tile => ({ h: tile.h, ...(store ? { label: pieceMap.get(tile.key)?.label } : { ref: ref(tile.key) }), ...(tile.turned && { turned: true }), w: tile.w, x: tile.x, y: tile.y })),
+			tiles: plan.tiles.map(tile => ({ direction: tile.direction, h: tile.h, ...(store ? { label: pieceMap.get(tile.key)?.label } : { ref: ref(tile.key) }), ...(tile.turned && { turned: true }), w: tile.w, x: tile.x, y: tile.y })),
 			title: { 'zh-Hans': '（填写标题）' },
 			zones: plan.zones.map((zone, index) => ({
 				...(zone.floorKey && { floor: ref(zone.floorKey) }),
@@ -580,7 +607,7 @@ function Editor({ accent, anchor, combos, floorKeys, game, link, markerType, pie
 		}
 		return null
 	})()
-	const previewOk = preview && (mode.kind === 'terrain' ? typeof editTerrain(plan, mode.tool, preview) !== 'string' : mode.kind === 'zone' ? !plan.zones.some(zone => overlaps(zone, preview)) : target && fits(plan, { ...preview, key: target.key }, drag?.index))
+	const previewOk = preview && (mode.kind === 'terrain' ? typeof terrainChange(plan, mode.tool, preview, presets) !== 'string' : mode.kind === 'zone' ? !plan.zones.some(zone => overlaps(zone, preview)) : target && fits(plan, alignedLift(plan, { ...preview, direction, key: target.key }), drag?.index, presets))
 	const allowed = Object.entries(plan.preset?.terrainOnly ?? {}).filter(([, keys]) => target && keys.includes(target.key)).map(([label]) => label)
 	const replacement = pending === seed?.plan ? '示例' : pending === start?.plan ? '开局' : null
 
@@ -607,12 +634,13 @@ function Editor({ accent, anchor, combos, floorKeys, game, link, markerType, pie
 			<div className="flex flex-wrap items-center gap-2">
 				<Button onClick={() => setMode({ kind: 'select' })} size="sm" variant={mode.kind === 'select' ? accentStyle.buttonVariant : 'outline'}>选择 / 移动</Button>
 				<Button onClick={() => setMode({ kind: 'zone' })} size="sm" variant={mode.kind === 'zone' ? accentStyle.buttonVariant : 'outline'}>画区域</Button>
-				{rotation && <Button disabled={!rotatable} onClick={rotate} size="sm" variant="outline">旋转</Button>}
+				{rotation && <Button disabled={!rotatable} onClick={rotate} size="sm" variant="outline">{direction === undefined ? '旋转' : `旋转 ${arrows[direction]}`}</Button>}
 				<Button disabled={!selection || !!protectedTile} onClick={removeSelected} size="sm" variant="outline">删除</Button>
 				<Button
 					onClick={() => {
 						setSelection(null)
-						updatePlan({ ...plan, terrain: undefined, tiles: [], zones: [] })
+						const next = { ...plan, terrain: linkedCave ? plan.terrain : undefined, tiles: [], zones: [] }
+						updatePlan(blocksLowerFloor(next, presets, plan) ? { ...next, terrain: plan.terrain } : next)
 					}}
 					size="sm"
 					variant="outline"
@@ -676,23 +704,57 @@ function Editor({ accent, anchor, combos, floorKeys, game, link, markerType, pie
 					</form>
 				)}
 			</div>
+			{station && plan.preset && (
+				<StationControls
+					update={(sections) => {
+						const next = { ...plan, preset: stationMap(plan.preset!, sections), sections }
+						if (blocksLowerFloor(next, presets, plan) || plan.tiles.some((t, i) => !conflicts.has(t) && !fits(next, t, i, presets))) {
+							say('此分区调整会占用设施或跨层梯位，请先移开。')
+							return
+						}
+						updatePlan(next)
+						say('')
+					}}
+					preset={plan.preset}
+					sections={plan.sections}
+				/>
+			)}
 			{tools.length > 0 && (
 				<div className="flex flex-wrap items-center gap-2 text-xs text-kairo-ink-muted">
-					{tools.map(tool => (
-						<Button
-							onClick={() => {
-								setSelection(null)
-								setMode({ kind: 'terrain', tool })
-								say('')
-							}}
-							key={tool}
-							size="sm"
-							variant={mode.kind === 'terrain' && mode.tool === tool ? accentStyle.buttonVariant : 'outline'}
-						>
-							{toolLabels[tool]}
-						</Button>
-					))}
-					<Button disabled={!plan.terrain} onClick={() => resetTerrain()} size="sm" variant="outline">恢复原地形</Button>
+					{cave
+						? (
+								<label className="flex items-center gap-2">
+									洞窟地形
+									<select
+										onChange={(event) => {
+											setSelection(null)
+											setMode(event.target.value ? { kind: 'terrain', tool: event.target.value as TerrainTool } : { kind: 'select' })
+											say('')
+										}}
+										className="rounded-md border border-kairo-border-hairline bg-kairo-paper px-2 py-1 text-sm text-kairo-ink"
+										value={mode.kind === 'terrain' ? mode.tool : ''}
+									>
+										<option value="">选择工具</option>
+										{tools.map(tool => <option key={tool} value={tool}>{tool.slice(5)}</option>)}
+									</select>
+								</label>
+							)
+						: tools.map(tool => (
+								<Button
+									onClick={() => {
+										setSelection(null)
+										setMode({ kind: 'terrain', tool })
+										say('')
+									}}
+									key={tool}
+									size="sm"
+									variant={mode.kind === 'terrain' && mode.tool === tool ? accentStyle.buttonVariant : 'outline'}
+								>
+									{toolLabels[tool as keyof typeof toolLabels]}
+								</Button>
+							))}
+					<Button disabled={!plan.terrain || !!linkedCave} onClick={() => resetTerrain()} size="sm" variant="outline">恢复原地形</Button>
+					{linkedCave && '请在挑空上层用「复原」解除连接。'}
 					{mode.kind === 'terrain' && (['raise', 'lower'].includes(mode.tool) ? '点击单格调整高度。' : '点击单格或拖选，Esc 退出。')}
 				</div>
 			)}
@@ -822,6 +884,7 @@ function Editor({ accent, anchor, combos, floorKeys, game, link, markerType, pie
 							tabIndex={0}
 						>
 							<Terrain colors={colors} open={plan.open} preset={terrain} />
+							{clearance.filter(r => r.x >= 0 && r.y >= 0 && r.x + r.w <= plan.grid.w && r.y + r.h <= plan.grid.h).map(r => <div className="grid place-items-center overflow-hidden border border-dashed border-kairo-amber bg-kairo-amber/25 text-xs text-kairo-ink" key={`${r.label}-${r.x}-${r.y}`} style={place(r)} title={r.label}>梯</div>)}
 							{!showFloor && plan.zones.map((zone, index) => (
 								<div
 									className={cn(
@@ -856,6 +919,7 @@ function Editor({ accent, anchor, combos, floorKeys, game, link, markerType, pie
 									>
 										<span className="line-clamp-2 break-all" title={piece?.label}>
 											{tile.turned && '↻ '}
+											{tile.direction !== undefined && arrows[tile.direction]}
 											{piece?.label ?? tile.key}
 										</span>
 									</div>

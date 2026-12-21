@@ -1,5 +1,11 @@
 import type { Game } from './game.ts'
 
+import { caveTools } from './cave.ts'
+
+export { caveError, type Floor as CaveFloor, caveMap, caveTools } from './cave.ts'
+export { cruiseClearance, cruiseError } from './cruise.ts'
+export { isStation, type Piece, stationError, stationFootprints, stationLimits, stationMap, stationNeighbor, type StationSection, stationSections, validSections } from './station.ts'
+export { alignedLift, losesSupport, reserved, structureError } from './structure.ts'
 export { editHeight } from './town-height.ts'
 
 export const MAX_SIDE = 88
@@ -12,7 +18,7 @@ export function canRotate(game: string, key?: string, rules?: Game['layoutRules'
 	if (key && rules?.rotate) {
 		return rules.rotate.includes(key)
 	}
-	return !['oh-edo-towns', 'venture-towns', 'world-cruise-story', 'cavern-adventurers'].includes(game)
+	return !['oh-edo-towns', 'venture-towns', 'world-cruise-story', 'cavern-adventurers', 'mega-mall-story-2', 'the-pyraplex', 'pocket-clothier'].includes(game)
 }
 
 export function overlaps(a: Rect, b: Rect): boolean {
@@ -39,6 +45,26 @@ export function resolveAreas(preset: Preset | undefined, requested: string[]) {
 	return [...open]
 }
 
+export function isMall(preset?: Preset) {
+	return preset?.layer === 'above' || preset?.layer === 'below'
+}
+
+export function paved(preset: Preset, i: number, edits?: TerrainEdits) {
+	const col = i % preset.w + preset.origin!.x
+	return edits?.[i] === undefined ? preset.layer === 'above' && i < 3 * preset.w && col >= 6 && col < 18 : edits[i] === 1
+}
+
+export function supported(tiles: Rect[], rect: Rect, height: number) {
+	const y = rect.y + rect.h
+	if (y === height)
+		return true
+	for (let x = rect.x; x < rect.x + rect.w; x++) {
+		if (!tiles.some(tile => covers(tile, x, y)))
+			return false
+	}
+	return true
+}
+
 export function validTerrain(preset: Preset | undefined, edits: TerrainEdits) {
 	if (!preset || !edits || typeof edits !== 'object' || Array.isArray(edits))
 		return false
@@ -47,6 +73,10 @@ export function validTerrain(preset: Preset | undefined, edits: TerrainEdits) {
 		const i = Number(index)
 		if (!Number.isInteger(i) || String(i) !== index || i < 0 || i >= preset.w * preset.h)
 			return false
+		if (isMall(preset))
+			return (code === 0 || code === 1) && !preset.marks?.some(c => c.y * preset.w + c.x === i)
+		if (preset.id.startsWith('cave-'))
+			return i >= 2 && i <= 28 && Object.values(caveTools).includes(code)
 		if (!preset.heights)
 			return code === 0 && clearable.has(i)
 		return Number.isInteger(code) && code >= 0 && code <= 260 && code % 100 <= 60 && code % 20 <= 12
@@ -66,6 +96,20 @@ export function terrainAllows(preset: Preset | undefined, open: string[] | undef
 		return false
 	}
 	const { heights, marks, obstacle, terrainOnly, w } = preset
+	if (preset.layer?.startsWith('shop-')) {
+		const pair = marks?.find(c => c.label === '双格位' && (covers(rect, c.x, c.y) || covers(rect, c.x - 1, c.y)))
+		return rect.h === 1 && (pair ? rect.w === 2 && rect.x + 1 === pair.x : rect.w === 1)
+	}
+	if (isMall(preset)) {
+		if (marks?.some(c => covers(rect, c.x, c.y)))
+			return false
+		for (let y = rect.y; y < rect.y + rect.h; y++) {
+			for (let x = rect.x; x < rect.x + rect.w; x++) {
+				if (!paved(preset, y * w + x, edits))
+					return false
+			}
+		}
+	}
 	if ((terrainOnly || obstacles || obstacle?.locked || preset.id.startsWith('island-')) && marks) {
 		let restricted = 0
 		for (const cell of marks) {

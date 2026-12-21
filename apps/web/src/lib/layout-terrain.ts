@@ -1,23 +1,31 @@
 import type { Game } from '@kairopedia/schema'
 import type { Preset, Rect, TerrainEdits } from '@kairopedia/schema/grid'
 
-import type { Board } from '@/lib/layout-plan'
+import type { Board, PlannerPlan } from '@/lib/layout-plan'
 
-import { covers, editHeight, landOpen, SEA } from '@kairopedia/schema/grid'
+import { caveMap, caveTools, covers, editHeight, isMall, landOpen, paved, SEA, structureError } from '@kairopedia/schema/grid'
+
+import { blocksLowerFloor } from '@/lib/layout-plan'
 
 export const toolLabels = {
 	clear: '拆路 / 填水',
 	drain: '局部清河',
 	lower: '降低',
+	pave: '铺设通道',
 	raise: '升高',
 	reclaim: '填海',
 	restore: '恢复水面',
 	road: '铺路',
+	unpave: '拆除通道',
 	water: '挖水',
 }
-export type TerrainTool = keyof typeof toolLabels
+export type TerrainTool = `cave:${string}` | keyof typeof toolLabels
 
 export function terrainTools({ obstacles, preset }: Board): TerrainTool[] {
+	if (isMall(preset))
+		return ['pave', 'unpave']
+	if (preset?.id.startsWith('cave-'))
+		return ['cave:清障', ...Object.keys(caveTools).filter(label => label !== '清障' && !label.includes('挑空')).map(label => `cave:${label}` as const), 'cave:挑空', 'cave:复原']
 	if (preset?.heights)
 		return ['road', 'water', 'clear', 'raise', 'lower']
 	if (preset?.id.startsWith('island-'))
@@ -53,6 +61,28 @@ export function editTerrain(plan: Board, tool: TerrainTool, rect: Rect): string 
 	const occupied = new Set<number>()
 	for (const tile of tiles) eachCell(tile, w, i => occupied.add(i))
 	const edits = { ...terrain }
+	if (isMall(preset) || tool.startsWith('cave:')) {
+		const cells: number[] = []
+		eachCell(rect, w, i => cells.push(i))
+		for (const i of cells) {
+			if (occupied.has(i))
+				return '请先移开选区内的设施。'
+			if (isMall(preset)) {
+				if (preset.marks?.some(c => c.y * w + c.x === i))
+					continue
+				if (paved(preset, i) === (tool === 'pave'))
+					delete edits[i]
+				else edits[i] = Number(tool === 'pave')
+			}
+			else if (tool === 'cave:复原') {
+				delete edits[i]
+			}
+			else {
+				edits[i] = tool === 'cave:挑空' ? 98 : caveTools[tool.slice(5)]!
+			}
+		}
+		return edits
+	}
 	if (!preset.heights) {
 		const label = preset.layer === 'camp' ? '河流' : SEA
 		let changed = false
@@ -142,10 +172,63 @@ export function restaurantFloor(preset: Preset, tiles: Board['tiles'], rules: No
 	return floors
 }
 
-export function visibleTerrain({ obstacles, preset, terrain }: Board, floors?: Map<number, string>) {
+export function terrainChange(plan: PlannerPlan, tool: TerrainTool, rect: Rect, presets: Preset[]): PlannerPlan | string {
+	const edits = editTerrain(plan, tool, rect)
+	if (typeof edits === 'string')
+		return edits
+	const next = { ...plan, terrain: Object.keys(edits).length ? edits : undefined }
+	if (!tool.startsWith('cave:'))
+		return next
+	const below = presets.find(p => p.origin?.y === plan.preset!.origin!.y + 1)
+	const saved = below && plan.layers?.find(layer => layer.preset?.id === below.id)
+	const lower = { ...saved?.terrain }
+	let changed = false
+	for (let x = rect.x; x < rect.x + rect.w; x++) {
+		const before = plan.terrain?.[x]
+		if (tool === 'cave:挑空') {
+			const error = structureError(plan, presets, { h: 1, key: 'atrium', w: 1, x, y: 0 })
+			if (error || !below)
+				return error ?? '没有下一层。'
+			if (before === 99)
+				edits[x] = 100
+			lower[x] = lower[x] === 98 ? 100 : 99
+			changed = true
+		}
+		else if (before === 100 && tool === 'cave:复原') {
+			edits[x] = 99
+			lower[x] = lower[x] === 100 ? 98 : 6
+			changed = true
+		}
+		else if (before === 99 || before === 100) {
+			return '请先在上一层恢复挑空。'
+		}
+		else if (before === 98) {
+			lower[x] = lower[x] === 100 ? 98 : 6
+			changed = true
+		}
+	}
+	if (changed && below) {
+		next.layers = [...plan.layers?.filter(layer => layer !== saved) ?? [], { grid: { h: 1, w: below.w }, tiles: [], zones: [], ...saved, preset: below, terrain: lower }]
+	}
+	if (blocksLowerFloor(next, presets, plan))
+		return '该改动会影响下层设施，请先移开。'
+	return next
+}
+
+export function visibleTerrain({ obstacles, preset, terrain, tiles }: Board, floors?: Map<number, string>) {
 	if (!preset)
 		return undefined
 	const { marks, obstacle, w } = preset
+	if (preset.id.startsWith('cave-'))
+		return caveMap(preset, terrain, tiles)
+	if (isMall(preset)) {
+		const paths = [...marks ?? []]
+		for (let i = 0; i < w * preset.h; i++) {
+			if (!paved(preset, i, terrain))
+				paths.push({ label: '未铺路', x: i % w, y: Math.floor(i / w) })
+		}
+		return { ...preset, marks: paths }
+	}
 	if (!obstacle && !terrain && !floors)
 		return preset
 	const cells = new Map<number, string>()

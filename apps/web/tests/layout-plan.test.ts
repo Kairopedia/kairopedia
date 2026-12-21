@@ -1,6 +1,6 @@
 import type { Preset } from '@kairopedia/schema/grid'
 
-import { canRotate, resolveAreas, terrainAllows } from '@kairopedia/schema/grid'
+import { canRotate, losesSupport, resolveAreas, stationSections, terrainAllows } from '@kairopedia/schema/grid'
 import { expect, it } from 'vitest'
 
 import { restaurantDebris, restaurantRules } from '../../../packages/data/src/maps/baratie.ts'
@@ -9,15 +9,112 @@ import { regions } from '../../../packages/data/src/maps/regions.ts'
 import { stages } from '../../../packages/data/src/maps/stages.ts'
 import { towns } from '../../../packages/data/src/maps/towns.ts'
 import { resizeRects } from '@/lib/layout-coordinates'
-import { changeBoard, counts, decodePlan, encodePlan, fits, isProtected } from '@/lib/layout-plan'
+import { blocksLowerFloor, changeBoard, counts, decodePlan, encodePlan, fits, isProtected, moveRestriction } from '@/lib/layout-plan'
 import { packPreset, unpackPreset } from '@/lib/layout-presets'
-import { editTerrain, restaurantFloor, visibleTerrain } from '@/lib/layout-terrain'
+import { editTerrain, restaurantFloor, terrainChange, visibleTerrain } from '@/lib/layout-terrain'
 
 const tile = { h: 1, key: 'facility:chair', w: 1, x: 2, y: 2 }
 
 function board(preset: Preset) {
 	return { grid: { h: preset.h, w: preset.w }, preset, tiles: [tile], zones: [] }
 }
+
+it('keeps an empty upper station floor and a facing across switches and sharing', () => {
+	const maps = floors['station-manager']!
+	const lower = maps.find(p => p.id === 'healthy-hills-2f-3')!
+	const upper = maps.find(p => p.id === 'healthy-hills-3f-3')!
+	const sections = stationSections(upper)
+	sections[0]!.left = 0
+	const plan = changeBoard({ ...board(upper), sections, tiles: [] }, lower, lower, undefined)
+	const stair = { direction: 1, h: 2, key: 'facility:facility-c13', w: 2, x: 7, y: 6 }
+	expect(fits(plan, stair, undefined, maps)).toBe(true)
+	plan.tiles.push(stair)
+	const saved = decodePlan(encodePlan(plan, undefined), maps, undefined)!
+	expect(saved.tiles).toEqual([stair])
+	const back = changeBoard(saved, upper, upper, undefined)
+	expect(back.sections).toEqual(sections)
+	expect(fits(back, { ...tile, x: 4, y: 6 }, undefined, maps)).toBe(false)
+	expect(blocksLowerFloor(back, maps, saved)).toBe(false)
+	const small = maps.find(p => p.id === 'healthy-hills-3f-1')!
+	expect(blocksLowerFloor(changeBoard(back, small, small, undefined), maps, back)).toBe(true)
+})
+
+it('locks gates but lets players demolish lifts and cruise stairs', () => {
+	const station = board(floors['station-manager']![0]!)
+	const ship = board(floors['world-cruise-story']![0]!)
+	expect(isProtected(station, 'facility:facility-c109', undefined)).toBe(true)
+	expect(moveRestriction(station, 'facility:facility-c109')).toBeTruthy()
+	expect(moveRestriction(station, 'facility:facility-c124')).toBeTruthy()
+	expect(isProtected(station, 'facility:facility-c124', undefined)).toBe(false)
+	expect(moveRestriction(ship, 'facility:ship-116')).toBeTruthy()
+	expect(isProtected(ship, 'facility:ship-116', undefined)).toBe(false)
+	expect(moveRestriction({ ...ship, preset: undefined }, 'facility:ship-116')).toBeUndefined()
+})
+
+it('reserves cruise stair clearance on the next deck and resizes both decks', () => {
+	const maps = floors['world-cruise-story']!
+	const [bottom, upper, taller] = ['deck-1-35', 'deck-2-35', 'deck-2-38'].map(id => maps.find(p => p.id === id)!)
+	const stair = { h: 3, key: 'facility:ship-116', w: 3, x: 5, y: 8 }
+	const next = changeBoard({ ...board(bottom!), tiles: [stair] }, upper!, upper, undefined, undefined, maps)
+	expect(fits(next, { ...tile, x: 4, y: 8 }, undefined, maps)).toBe(false)
+	expect(fits(next, { ...tile, x: 4, y: 7 }, undefined, maps)).toBe(true)
+	expect(changeBoard(next, taller!, taller, undefined, undefined, maps).layers?.[0]?.preset?.id).toBe('deck-1-38')
+})
+
+it('requires support across the whole width when stacking, moving or deleting', () => {
+	const base = { ...tile, y: 11 }
+	const top = { ...tile, w: 2, y: 10 }
+	const plan = { ...board(floors['the-pyraplex']![0]!), tiles: [base] }
+	expect(fits(plan, top)).toBe(false)
+	plan.tiles.push({ ...base, x: 3 })
+	expect(fits(plan, top)).toBe(true)
+	plan.tiles.push(top)
+	expect(losesSupport(plan, 1)).toBe(true)
+	expect(fits(plan, { ...base, x: 4 }, 1)).toBe(false)
+	expect(losesSupport(plan, 2)).toBe(false)
+})
+
+it('moves mall paving with the original columns during widening', () => {
+	const maps = floors['mega-mall-story-2']!
+	const plan = { ...board(maps[0]!), tiles: [] }
+	const shop = { ...tile, h: 2 }
+	expect(fits(plan, shop)).toBe(false)
+	const paved = terrainChange(plan, 'pave', shop, maps)
+	if (typeof paved === 'string')
+		throw new TypeError(paved)
+	expect(fits(paved, shop)).toBe(true)
+	const wider = maps.find(p => p.id === 'above-14-5')!
+	const next = changeBoard(paved, wider, wider, undefined)
+	expect(fits(next, shop)).toBe(false)
+	expect(fits(next, { ...shop, x: 3 })).toBe(true)
+})
+
+it('shares both halves of a cave opening and restores them together', () => {
+	const maps = floors['cavern-adventurers']!
+	const level = (n: number) => ({ ...board(maps[n]!), terrain: { 12: 6 }, tiles: [] })
+	const cell = { ...tile, x: 12, y: 0 }
+	const opened = terrainChange({ ...level(1), layers: [level(2)] }, 'cave:挑空', cell, maps)
+	if (typeof opened === 'string')
+		throw new TypeError(opened)
+	const saved = decodePlan(encodePlan(opened, undefined), maps, undefined)!
+	expect(saved.terrain?.[12]).toBe(98)
+	expect(saved.layers?.[0]?.terrain?.[12]).toBe(99)
+	expect(fits(saved, { ...cell, key: 'facility:facility-220' }, undefined, maps)).toBe(true)
+	const restored = terrainChange(saved, 'cave:复原', cell, maps)
+	if (typeof restored === 'string')
+		throw new TypeError(restored)
+	expect(restored.terrain).toBeUndefined()
+	expect(restored.layers?.[0]?.terrain?.[12]).toBe(6)
+})
+
+it('keeps both cells of a clothier pair together', () => {
+	const preset = floors['pocket-clothier']!.find(p => p.marks?.some(m => m.label === '双格位'))!
+	const { x, y } = preset.marks!.find(m => m.label === '双格位')!
+	const plan = { ...board(preset), tiles: [] }
+	expect(fits(plan, { ...tile, x, y })).toBe(false)
+	expect(fits(plan, { ...tile, x: x - 1, y })).toBe(false)
+	expect(fits(plan, { ...tile, w: 2, x: x - 1, y })).toBe(true)
+})
 
 it('keeps square facing and uncleared wreckage through expansion and old links', () => {
 	const maps = [21, 25].map(h => ({ blocked: [{ label: '角', x: 21, y: h - 1 }], h, id: `ship-${h}`, label: '船', source: 'test', w: 22, ...restaurantDebris({ h, w: 22 }) }))

@@ -1,5 +1,9 @@
 import type { Game } from '@kairopedia/schema'
 
+import { stationMap, stationSections } from '@kairopedia/schema/grid'
+
+import { clothier } from './clothier.ts'
+
 type Presets = NonNullable<Game['layoutPresets']>
 type Cell = Presets[number]['blocked'][number]
 
@@ -73,7 +77,7 @@ const cruise = cruiseEnds.flatMap((ends, stage) => {
 			label: `船长 ${h} · ${index + 1}F${roof ? '（顶层）' : ''}`,
 			layer,
 			marks: cells(15, h, (x, y) => outdoor(x, y) ? '室外' : ''),
-			note: '仅标候选地板；大楼梯还须检查室内及上一层，挂画须靠指定墙面。',
+			note: '绘画靠室内左墙或上墙。大型楼梯在上层预留 19 格，可同位接梯。船长变化会同步其他甲板。',
 			source: 'Switch ship00.map、invests.txt、Deck.Expand、Map.ExtendDeck',
 			w: 15,
 		}
@@ -158,21 +162,21 @@ const rooms = [
 	}
 })
 
-// Station map order, dimensions, lowest/highest floor indices, platform start and entrance anchors.
+// Station map order, dimensions and lowest/highest floor indices.
 const stations = [
-	['Healthy Hills', 20, 16, 0, 2, 5, [7], [7]],
-	['Zippy Town', 24, 11, -1, 1, 5, [7], [7]],
-	['West Meadows', 28, 16, -1, 2, 9, [11], [11]],
-	['Capital Town', 40, 16, -1, 1, 17, [19, 7, 31], [19, 7, 31]],
-	['Stalwart City', 28, 26, -1, 1, 5, [7, 19], [7, 19]],
-	['Astir City', 36, 16, -2, 2, 13, [15, 3], [15, 27]],
-	['Vogue Town', 28, 21, -2, 2, 5, [7, 19], [7, 19]],
-	['Nazar Town', 32, 21, -2, 2, 13, [15], [15]],
+	['Healthy Hills', 20, 16, 0, 2],
+	['Zippy Town', 24, 11, -1, 1],
+	['West Meadows', 28, 16, -1, 2],
+	['Capital Town', 40, 16, -1, 1],
+	['Stalwart City', 28, 26, -1, 1],
+	['Astir City', 36, 16, -2, 2],
+	['Vogue Town', 28, 21, -2, 2],
+	['Nazar Town', 32, 21, -2, 2],
 ] as const
 
 function stationMaps(): Presets {
 	const presets: Presets = []
-	for (const [name, w, h, low, high, start, front, back] of stations) {
+	for (const [name, w, h, low, high] of stations) {
 		const levels = Array.from({ length: high - low + 1 }, (_, i) => i <= high ? i : high - i)
 		for (const level of levels) {
 			const ground = level === 0
@@ -180,34 +184,17 @@ function stationMaps(): Presets {
 			const layer = `${name}-${title}`.toLowerCase().replaceAll(' ', '-')
 			for (let n = ground ? 0 : 1; n <= (h - 1) / 5; n++) {
 				const initial = n === 0
-				const left = initial ? start : 1
-				const right = initial ? start + 3 : w - 4
-				presets.push({
-					blocked: cells(w, h, (x, y) => {
-						if (x < left || x > right || y < 1 || y >= 5 * Math.max(1, n))
-							return '未铺设'
-						if (ground && (y === 4 || y === 5))
-							return y === 4 ? '轨道' : '间隔'
-						if (ground && x === start && y === 3)
-							return '站台设施'
-						if (ground && x === right && y % 5 === 2)
-							return '梯口'
-						return ''
-					}),
+				const preset = {
+					blocked: [],
 					h,
 					id: `${layer}-${n}`,
 					label: `${name} · ${title} · ${initial ? '初始站台' : `前 ${n} 区全宽`}`,
 					layer,
-					marks: ground
-						? [
-								...front.filter(x => x >= left && x <= right).map(x => ({ label: '入口', x, y: 1 })),
-								...back.filter(() => n === (h - 1) / 5).map(x => ({ label: '入口', x, y: h - 2 })),
-							]
-						: [],
-					note: '未拼接站图，保留首站台，其余区按楼面计算。扣除站台设施及重建梯口，不扣可搬物件；实际宽度受地面用地限制。',
+					note: '先切到上一层选定范围，再回本层放梯。R 切换梯向。站外拼接、路线解锁和地面用地条件需自行核对。',
 					source: 'Switch station_map、map.txt、BuildPlatformMapChips、FillFrontSpace、FillBackSpace',
 					w,
-				})
+				}
+				presets.push(stationMap(preset, stationSections(preset)))
 			}
 		}
 	}
@@ -227,7 +214,7 @@ const mall = [12, 14, 16, 18, 20, 22, 24].flatMap(w => ['above', 'below'].flatMa
 			label: `宽 ${w} · ${above ? `1F–${h}F` : `B${h}–B1`}`,
 			layer,
 			marks: above ? [11, 12].map(col => ({ label: '入口', x: col - x, y: 0 })) : [],
-			note: '按原图行序向下递增楼层。开局仅前三层铺路，地下设施不能跨到地上。',
+			note: '从上到下楼层递增。开局仅 1F–3F 中央 12 格铺路。先铺通道再放设施，跨层建筑每格都要铺路。',
 			origin: { x, y: above ? 8 : 8 - h },
 			source: 'Switch PlayerData.NewGame、TenantMap.GetSetSpaceAddress、ExpandDepart',
 			w,
@@ -351,7 +338,7 @@ export const floors: Record<string, NonNullable<Game['layoutPresets']>> = {
 			label: `第 ${depth} 层${water ? ' · 水墙' : fire ? ' · 火墙' : ''}`,
 			layer: `cave-${depth}`,
 			marks: xs.map(x => ({ label: '初始分隔', x, y: 0 })),
-			note: '清障后分隔会变化，实际落点还须检查可达性、地形、水火和上下层。',
+			note: '清障保留天然梯和生成器。用干地标记已清空位置，用可达点补充入口。水火按实际状态标注，安全层需自行核对。',
 			origin: { x: 0, y: depth },
 			source: `Switch CaveMap.txt、CaveSpaceMap.txt ID ${i}`,
 			w: 31,
@@ -360,16 +347,7 @@ export const floors: Record<string, NonNullable<Game['layoutPresets']>> = {
 	'dream-house-days': rooms,
 	'high-sea-saga': cabins(false),
 	'mega-mall-story-2': mall,
-	'pocket-clothier': ['1F', '2F', 'B1', '3F', '4F', '5F', '6F', '7F'].map(title => ({
-		blocked: [],
-		h: 12,
-		id: `shop-${title.toLowerCase()}`,
-		label: title,
-		layer: `shop-${title.toLowerCase()}`,
-		note: '仅为楼层底图；换层型会重设出入口、楼梯及设备，须按实机预留。',
-		source: 'Switch request.txt、Map.InitChips、ChangeFloorType',
-		w: 12,
-	})),
+	'pocket-clothier': clothier,
 	'skyship-quest-story': cabins(true),
 	'station-manager': stationMaps(),
 	'the-pyraplex': [{
@@ -378,7 +356,7 @@ export const floors: Record<string, NonNullable<Game['layoutPresets']>> = {
 		id: 'pyramid',
 		label: '金字塔侧视图',
 		layer: 'pyramid',
-		note: '按实际建筑逐格判断下方支撑，不预设阶梯边界。',
+		note: '从最底行开始搭建。上层建筑的每一列都需要支撑，拆除时请先移走上方建筑。',
 		source: 'Switch UserData.Setting、Map.IsInMap、GameForm.ChBuildTenant',
 		w: 31,
 	}],

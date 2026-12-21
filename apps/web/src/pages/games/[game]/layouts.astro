@@ -4,6 +4,7 @@ import type { GetStaticPaths } from 'astro'
 
 import type { PlannerCombo, PlannerPiece, PlannerSeed } from '@/components/layout-planner'
 
+import { stationMap } from '@kairopedia/schema/grid'
 import { getCollection } from 'astro:content'
 
 import GameHeader from '@/components/game-header.astro'
@@ -94,6 +95,7 @@ const floorCategories = new Set(layouts.flatMap(layout => layout.zones.flatMap((
 const floorKeys = pieces.filter(piece => piece.category && floorCategories.has(piece.category)).map(piece => piece.key)
 
 function toSeed(first: typeof layouts[number] | undefined): PlannerSeed | undefined {
+	const preset = game.layoutPresets?.find(item => item.id === first?.preset)
 	return first && ({
 		credit: {
 			author: first.credit.author,
@@ -105,9 +107,10 @@ function toSeed(first: typeof layouts[number] | undefined): PlannerSeed | undefi
 			grid: first.grid,
 			...(first.obstacles && { obstacles: true }),
 			...(first.open && { open: first.open }),
-			preset: game.layoutPresets?.find(preset => preset.id === first.preset),
+			preset: preset && first.sections ? stationMap(preset, first.sections) : preset,
+			...(first.sections && { sections: first.sections }),
 			...(first.terrain && { terrain: first.terrain }),
-			tiles: first.tiles.flatMap(({ h, ref, turned, w, x, y }) => ref ? [{ h, key: `${ref.type}:${ref.id}`, ...(turned && { turned }), w, x, y }] : []),
+			tiles: first.tiles.flatMap(({ direction, h, ref, turned, w, x, y }) => ref ? [{ direction, h, key: `${ref.type}:${ref.id}`, ...(turned && { turned }), w, x, y }] : []),
 			zones: first.zones.map(zone => ({
 				...(zone.floor && { floorKey: `${zone.floor.type}:${zone.floor.id}` }),
 				h: zone.h,

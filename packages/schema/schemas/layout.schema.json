@@ -89,6 +89,37 @@
 			"type": "string",
 			"pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
 		},
+		"sections": {
+			"type": "array",
+			"items": {
+				"type": "object",
+				"properties": {
+					"kind": {
+						"type": "string",
+						"enum": [
+							"D",
+							"F",
+							"U"
+						]
+					},
+					"left": {
+						"type": "integer",
+						"minimum": 0,
+						"maximum": 9007199254740991
+					},
+					"right": {
+						"type": "integer",
+						"minimum": 0,
+						"maximum": 9007199254740991
+					}
+				},
+				"required": [
+					"kind",
+					"left",
+					"right"
+				]
+			}
+		},
 		"summary": {
 			"type": "object",
 			"properties": {
@@ -130,6 +161,11 @@
 			"items": {
 				"type": "object",
 				"properties": {
+					"direction": {
+						"type": "integer",
+						"minimum": 0,
+						"maximum": 3
+					},
 					"h": {
 						"type": "integer",
 						"minimum": 1,

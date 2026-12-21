@@ -36,6 +36,7 @@ export const layoutZoneSchema = z.object({
 
 /** One placed piece. `ref` links it to its catalog entry; `label` is for pieces the catalog does not list. */
 export const layoutTileSchema = z.object({
+	direction: z.int().min(0).max(3).optional(),
 	h: spanSchema,
 	label: z.string().trim().min(1).optional(),
 	ref: layoutRefSchema.optional(),
@@ -59,12 +60,13 @@ export const layoutFileSchema = verificationMetaSchema.extend({
 	obstacles: z.boolean().optional(),
 	open: z.array(z.string()).optional(),
 	preset: slugSchema.optional(),
+	sections: z.array(z.object({ kind: z.enum(['D', 'F', 'U']), left: cellSchema, right: cellSchema })).optional(),
 	summary: localizedTextSchema.optional(),
 	terrain: z.record(z.string().regex(/^(?:0|[1-9]\d*)$/), z.int().nonnegative()).optional(),
 	tiles: z.array(layoutTileSchema),
 	title: localizedTextSchema,
 	zones: z.array(layoutZoneSchema).default([]),
-}).refine(layout => layout.tiles.length || Object.keys(layout.terrain ?? {}).length, 'A layout needs a tile or a terrain edit')
+}).refine(layout => layout.tiles.length || layout.sections?.length || Object.keys(layout.terrain ?? {}).length, 'A layout needs tiles, station sections or terrain edits')
 
 export type LayoutCredit = z.infer<typeof layoutCreditSchema>
 export type LayoutFile = z.infer<typeof layoutFileSchema>

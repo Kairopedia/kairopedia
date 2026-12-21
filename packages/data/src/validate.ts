@@ -9,7 +9,7 @@ import process from 'node:process'
 import { fileURLToPath } from 'node:url'
 
 import { catalogFileSchema, combosFileSchema, gameSchema, layoutFileSchema, officialMediaSchema } from '@kairopedia/schema'
-import { canRotate, resolveAreas, terrainAllows, validTerrain } from '@kairopedia/schema/grid'
+import { canRotate, caveError, isStation, resolveAreas, stationError, stationFootprints, stationMap, structureError, terrainAllows, validSections, validTerrain } from '@kairopedia/schema/grid'
 
 import { restaurantDebris, restaurantRules } from './maps/baratie.ts'
 import { floors } from './maps/floors.ts'
@@ -127,7 +127,12 @@ function layoutIssues(layout: LayoutFile, game: Game, catalogIdSets: Map<Catalog
 		issues.push(`layout.game "${layout.game}" does not match "${game.id}"`)
 	}
 	const { h: gridH, w: gridW } = layout.grid
-	const preset = game.layoutPresets?.find(item => item.id === layout.preset)
+	let preset = game.layoutPresets?.find(item => item.id === layout.preset)
+	if (layout.sections) {
+		if (!preset || !validSections(preset, layout.sections))
+			return ['Invalid station sections']
+		preset = stationMap(preset, layout.sections)
+	}
 	if (layout.preset && (preset?.w !== gridW || preset.h !== gridH)) {
 		issues.push(`Unknown or mismatched layout preset "${layout.preset}"`)
 	}
@@ -162,6 +167,7 @@ function layoutIssues(layout: LayoutFile, game: Game, catalogIdSets: Map<Catalog
 	}
 
 	const taken = new Map<string, number>()
+	const tiles = layout.tiles.map(tile => ({ ...tile, key: tile.ref ? `${tile.ref.type}:${tile.ref.id}` : '' }))
 	layout.tiles.forEach((tile, index) => {
 		const where = `Tile ${index} (${tile.label ?? tile.ref?.id})`
 		if (outside(tile)) {
@@ -176,6 +182,19 @@ function layoutIssues(layout: LayoutFile, game: Game, catalogIdSets: Map<Catalog
 		const size = tile.ref && catalogSize(catalogs[tile.ref.type]?.items.find(item => item.id === tile.ref?.id)?.stats?.size)
 		const key = tile.ref && `${tile.ref.type}:${tile.ref.id}`
 		const rotation = canRotate(game.id, key, game.layoutRules)
+		const piece = tiles[index]!
+		if (tile.direction !== undefined && (!isStation(preset) || !stationFootprints(piece)))
+			issues.push(`${where} cannot specify a station direction`)
+		if (preset) {
+			const current = { preset, terrain: layout.terrain, tiles: tiles.filter(t => t !== piece) }
+			const error = isStation(preset)
+				? stationError(current, null, piece)
+				: preset.id.startsWith('cave-')
+					? caveError(current, undefined, undefined, piece)
+					: structureError(current, game.layoutPresets ?? [], piece)
+			if (error)
+				issues.push(`${where}: ${error}`)
+		}
 		if (tile.turned && (!key || !game.layoutRules?.rotate || !rotation || tile.w !== tile.h)) {
 			issues.push(`${where} cannot use a square facing marker`)
 		}

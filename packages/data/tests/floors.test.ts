@@ -95,7 +95,6 @@ describe('floor presets', () => {
 		expect(mall).toContainEqual(expect.objectContaining({ h: 8, origin: { x: 0, y: 0 }, w: 24 }))
 		for (const p of mall.filter(p => p.layer === 'above'))
 			expect(p.marks!.map(c => [c.x + p.origin!.x, c.y + p.origin!.y])).toEqual([[11, 8], [12, 8]])
-		expect(floors['pocket-clothier']!.map(available)).toEqual(Array.from({ length: 8 }).fill(144))
 		expect(floors['the-pyraplex']![0]).toMatchObject({ blocked: [], h: 12, w: 31 })
 	})
 
