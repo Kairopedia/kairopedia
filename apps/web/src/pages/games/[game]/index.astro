@@ -447,38 +447,39 @@ const jsonLd = {
 						</div>
 					)}
 
-					<Separator dashed />
-
-					<div>
-						<p class="font-pixel text-xs text-kairo-ink">名称</p>
-						<dl class="mt-2 grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-1.5 text-xs">
-							{game.names.ja && (
-								<>
-									<dt class="text-kairo-ink-muted">日文原名</dt>
-									<dd class="text-kairo-ink" lang="ja">{game.names.ja}</dd>
-								</>
-							)}
-							{game.names.en && (
-								<>
-									<dt class="text-kairo-ink-muted">英译名</dt>
-									<dd class="text-kairo-ink" lang="en">{game.names.en}</dd>
-								</>
-							)}
-							{otherNames.length > 0 && (
-								<>
-									<dt class="text-kairo-ink-muted">其他译名</dt>
-									<dd class="space-y-1 text-kairo-ink">
-										{otherNames.map(item => (
-											<p>
-												{item.name}
-												{item.note && <span class="ml-1.5 text-[11px] text-kairo-ink-muted">{item.note}</span>}
-											</p>
-										))}
-									</dd>
-								</>
-							)}
-						</dl>
-					</div>
+					{(game.names.ja || game.names.en || otherNames.length > 0) && (
+						<div class="space-y-3">
+							<Separator dashed />
+							<p class="font-pixel text-xs text-kairo-ink">名称</p>
+							<dl class="mt-2 grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-1.5 text-xs">
+								{game.names.ja && (
+									<>
+										<dt class="text-kairo-ink-muted">日文原名</dt>
+										<dd class="text-kairo-ink" lang="ja">{game.names.ja}</dd>
+									</>
+								)}
+								{game.names.en && (
+									<>
+										<dt class="text-kairo-ink-muted">英译名</dt>
+										<dd class="text-kairo-ink" lang="en">{game.names.en}</dd>
+									</>
+								)}
+								{otherNames.length > 0 && (
+									<>
+										<dt class="text-kairo-ink-muted">其他译名</dt>
+										<dd class="space-y-1 text-kairo-ink">
+											{otherNames.map(item => (
+												<p>
+													{item.name}
+													{item.note && <span class="ml-1.5 text-[11px] text-kairo-ink-muted">{item.note}</span>}
+												</p>
+											))}
+										</dd>
+									</>
+								)}
+							</dl>
+						</div>
+					)}
 
 					{game.tags.length > 0 && (
 						<>
@@ -508,7 +509,21 @@ const jsonLd = {
 					)}
 				</CardContent>
 			</Card>
-			<GameStores game={game} officialUrl={official?.officialUrl} />
+			{game.releases.some(item => item.url)
+				? (
+						<a
+							class="
+								flex pixel-window-hover scroll-mt-20 items-center justify-between gap-2 bg-kairo-paper p-4 text-kairo-ink no-underline
+								hover:no-underline
+							"
+							href={`/games/${game.id}/prices`}
+							id="stores"
+						>
+							<span class="font-pixel">在哪玩</span>
+							<span class="inline-flex items-center gap-1 text-sm text-kairo-amber-deep">版本与价格 <PixelArrowRightIcon className="size-4" /></span>
+						</a>
+					)
+				: <GameStores game={game} officialUrl={official?.officialUrl} />}
 		</aside>
 	</div>
 </BaseLayout>

@@ -63,7 +63,7 @@ describe('game archive groups', () => {
 		assert.equal(getGameArchiveGroup(unreleased), 'main')
 	})
 
-	it('splits the live dataset into 77 main, 8 unlocalized, and 16 retro games', async () => {
+	it('splits the live dataset into 78 main, 8 unlocalized, and 16 retro games', async () => {
 		const bundles = await loadAllGames()
 		const retroIds = bundles.filter(bundle => isRetroGame(bundle.game)).map(bundle => bundle.game.id)
 		const unlocalizedIds = bundles
@@ -84,7 +84,8 @@ describe('game archive groups', () => {
 			'wakuwaku-manga-dojo',
 		])
 		assert.equal(mainIds.includes('kochikame-shopping-street'), true)
-		assert.equal(mainIds.length, 77)
+		assert.ok(mainIds.includes('kairo-game-world'))
+		assert.equal(mainIds.length, 78)
 
 		const onlineIds = bundles
 			.filter(bundle => bundle.game.tags.includes('online'))

@@ -23,7 +23,7 @@ import { CATALOG_TYPE_LABELS, formatTag, getPrimaryGenre, pickText, PLATFORM_LAB
 import { formatNumber } from '@/lib/site'
 
 interface Props {
-	activeTab: 'catalog' | 'combos' | 'faq' | 'guides' | 'overview'
+	activeTab: 'catalog' | 'combos' | 'faq' | 'guides' | 'overview' | 'prices'
 	bundle: GameBundle
 	/** A catalog entry's own page, which sits under the catalog. */
 	entry?: { href: string, name: string }
@@ -51,19 +51,15 @@ const showCombos = !basicOnly && game.hasCombos
 const showCatalog = !basicOnly && stats.catalogItemCount > 0
 const showFaq = !basicOnly && faqCount > 0
 const showGuides = !basicOnly && guideCount > 0
-// Each catalog gets its own tab, in the order the game declares them, like the catalog page.
-const catalogTabs = showCatalog
+const showPrices = game.releases.some(item => item.url)
+const catalogTabs = activeTab === 'catalog'
 	? game.catalogTypes.flatMap((type) => {
 			const catalog = bundle.catalogs[type]
 			return catalog ? [{ label: catalog.label ?? CATALOG_TYPE_LABELS[type], type }] : []
 		})
 	: []
-const tabCount = 1
-	+ (showCombos ? 1 : 0)
-	+ catalogTabs.length
-	+ (showFaq ? 1 : 0)
-	+ (showGuides ? 1 : 0)
-const toolTab = activeTab === 'catalog' || activeTab === 'combos' || activeTab === 'faq'
+const toolTab = activeTab !== 'overview' && activeTab !== 'guides'
+const toolLabels = { catalog: '游戏资料', combos: comboTabLabel, faq: '玩法问答', prices: '版本与价格' }
 ---
 
 <div class={`
@@ -122,7 +118,7 @@ const toolTab = activeTab === 'catalog' || activeTab === 'combos' || activeTab =
 							? (
 									<>
 										<BreadcrumbItem>
-											<BreadcrumbLink href={entry.href}>词条图鉴</BreadcrumbLink>
+											<BreadcrumbLink href={entry.href}>游戏资料</BreadcrumbLink>
 										</BreadcrumbItem>
 										<BreadcrumbSeparator />
 										<BreadcrumbItem>
@@ -132,7 +128,7 @@ const toolTab = activeTab === 'catalog' || activeTab === 'combos' || activeTab =
 								)
 							: (
 									<BreadcrumbItem>
-										<BreadcrumbPage>{activeTab === 'combos' ? comboTabLabel : activeTab === 'faq' ? '玩法问答' : '词条图鉴'}</BreadcrumbPage>
+										<BreadcrumbPage>{toolLabels[activeTab]}</BreadcrumbPage>
 									</BreadcrumbItem>
 								)}
 					</>
@@ -234,11 +230,6 @@ const toolTab = activeTab === 'catalog' || activeTab === 'combos' || activeTab =
 								</span>
 							</Badge>
 						))}
-						{game.releases.some(item => item.url) && (
-							<a class="inline-flex min-h-8 items-center gap-1 px-1.5 font-pixel text-xs text-kairo-amber-deep" href={`/games/${game.id}#stores`}>
-								在哪玩 ↗
-							</a>
-						)}
 					</div>
 				</div>
 			</div>
@@ -276,7 +267,7 @@ const toolTab = activeTab === 'catalog' || activeTab === 'combos' || activeTab =
 							{formatNumber(stats.catalogItemCount)}
 						</div>
 						<div class="mt-0.5 font-pixel text-xs leading-none text-kairo-ink-muted">
-							词条图鉴
+							游戏资料
 						</div>
 					</a>
 				)}
@@ -315,8 +306,7 @@ const toolTab = activeTab === 'catalog' || activeTab === 'combos' || activeTab =
 			</div>
 		</div>
 
-		<!-- Calm Kairo-UI Underline Navigation Tabs (hidden on single-tab overview pages). They scroll sideways once catalog tabs overflow: the edges fade over the side padding so a cut-off tab reads as more to come, desktop keeps a thin scrollbar for mouse users, and the bottom padding keeps the underline from being clipped. -->
-		{tabCount > 1 && (
+		{(showCatalog || showPrices || showCombos || showFaq || showGuides) && (
 			<nav
 				class={cn(
 					tabsListVariants({ variant: 'underline' }),
@@ -335,6 +325,21 @@ const toolTab = activeTab === 'catalog' || activeTab === 'combos' || activeTab =
 				>
 					概览
 				</a>
+
+				{showCatalog && (
+					<a
+						class={cn(tabsTabVariants({ variant: 'underline' }), accentStyle.tabActive)}
+						data-active={activeTab === 'catalog' ? '' : undefined}
+						href={`/games/${game.id}/catalog`}
+					>游戏资料</a>
+				)}
+				{showPrices && (
+					<a
+						class={cn(tabsTabVariants({ variant: 'underline' }), accentStyle.tabActive)}
+						data-active={activeTab === 'prices' ? '' : undefined}
+						href={`/games/${game.id}/prices`}
+					>版本与价格</a>
+				)}
 
 				{showCombos && (
 					<a
@@ -367,18 +372,28 @@ const toolTab = activeTab === 'catalog' || activeTab === 'combos' || activeTab =
 					</a>
 				)}
 
-				<!-- The catalog table marks the current tab, shows search matches as data-count, and switches tabs in place. On an entry page, the edge Worker marks the entry's tab. -->
+			</nav>
+		)}
+		{catalogTabs.length > 0 && (
+			<nav
+				class="
+					relative flex gap-2 overflow-x-auto border-t border-kairo-border-hairline py-2
+					max-sm:no-scrollbar
+					sm:scrollbar-thin
+				"
+				aria-label="资料分类"
+			>
+				<!-- The table updates search counts and selection; the Worker selects the category on entry pages. -->
 				{catalogTabs.map(({ label, type }, index) => (
 					<a
-						class={cn(
-							tabsTabVariants({ variant: 'underline' }),
-							accentStyle.tabActive,
-							`
-								after:font-pixel-en after:text-[10px] after:text-kairo-ink-muted
-								data-count:after:content-[attr(data-count)]
-							`,
-						)}
-						data-active={activeTab === 'catalog' && !entry && index === 0 ? '' : undefined}
+						class="
+							inline-flex min-h-9 shrink-0 items-center gap-1 rounded-md px-3 text-sm text-kairo-ink-muted no-underline
+							after:font-pixel-en after:text-[10px] after:text-kairo-ink-muted
+							hover:bg-kairo-surface hover:no-underline
+							data-active:bg-kairo-paper data-active:font-medium data-active:text-kairo-ink data-active:shadow-sm
+							data-count:after:content-[attr(data-count)]
+						"
+						data-active={!entry && index === 0 ? '' : undefined}
 						data-catalog-tab={type}
 						href={`/games/${game.id}/catalog?type=${type}`}
 					>

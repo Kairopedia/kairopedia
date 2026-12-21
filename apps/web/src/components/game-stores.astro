@@ -1,12 +1,13 @@
 ---
 import type { Game } from '@kairopedia/schema'
 
-import { Card, CardContent, PixelArrowUpRightIcon, PlatformIcon } from '@kairopedia/ui'
+import { ACCENT_STYLE, Card, CardContent, GameIcon, PixelArrowUpRightIcon, PixelChevronRightIcon, PlatformIcon } from '@kairopedia/ui'
 
 import MobileSupport from '@/components/mobile-support.astro'
 import StoreLanguage from '@/components/store-language.astro'
-import { PLATFORM_LABELS, PLATFORM_STORE_LABELS } from '@/lib/i18n'
-import { getStoreRows, storePlatformLabel } from '@/lib/platform-stores'
+import { getAllGames, getGameIconUrl } from '@/lib/data'
+import { PLATFORM_LABELS } from '@/lib/i18n'
+import { getStoreRows, getWorldPrice, markets, priceDate, priceDetails, storePlatformLabel } from '@/lib/platform-stores'
 
 interface Props {
 	game: Game
@@ -15,100 +16,215 @@ interface Props {
 
 const { game, officialUrl } = Astro.props
 const stores = getStoreRows(game).filter(item => item.url)
+const coins = getWorldPrice(game.id)
+const world = coins === undefined ? undefined : (await getAllGames()).find(bundle => bundle.game.id === 'kairo-game-world')?.game
 const hasSwitchPair = stores.some(item => item.platform === 'switch') && stores.some(item => item.platform === 'switch2')
+const regions = (Object.keys(markets) as (keyof typeof markets)[]).filter(code => (code === 'CN' && world) || stores.some(item => item.prices?.[code]))
 const groups = [
-	{ label: '手机与平板', platforms: ['ios', 'android'] },
-	{ label: '电脑与主机', platforms: ['steam', 'switch', 'switch2', 'ps4', 'xbox', 'pc', 'web', 'mobile-jp'] },
-].map(({ label, platforms }) => ({
+	{ label: '手机与平板', mobile: true, platforms: ['ios', 'android'] },
+	{ label: '电脑', platforms: ['steam', 'pc', 'web'] },
+	{ label: '主机', platforms: ['switch', 'switch2', 'ps4', 'xbox'] },
+	{ label: '功能机', platforms: ['mobile-jp'] },
+].map(({ label, mobile, platforms }) => ({
 	label,
+	mobile,
 	rows: platforms.flatMap(platform => stores.filter(item => item.platform === platform)),
-})).filter(group => group.rows.length)
+})).filter(group => group.rows.length || (group.mobile && world))
 const today = new Date().toISOString().slice(0, 10)
 const releases = [...game.releases].sort((a, b) => (a.date ?? '9999').localeCompare(b.date ?? '9999'))
 
 function storeSummary(item: typeof stores[number]) {
-	if (item.isUpgrade)
-		return '需已拥有 Switch 版'
-	if (item.upgradePass)
-		return '含游戏本体和升级包'
 	if (item.standalone)
-		return '需另购，不能继承原版存档'
-	if (item.switch2CompatibilityId && hasSwitchPair)
-		return 'Switch 2 可直接游玩'
-	return [PLATFORM_STORE_LABELS[item.platform], item.pricing, item.iap && '含内购', item.date && item.date > today && '即将发售'].filter(Boolean).join(' · ')
+		return '另购 · 存档不互通'
+	const channel = item.platform === 'android' && (item.store ?? 'Google Play')
+	return [channel, item.iap && '含内购', item.date && item.date > today && '即将发售'].filter(Boolean).join(' · ')
 }
 ---
 
-<Card className="scroll-mt-20" id="stores">
-	<CardContent className="space-y-3">
-		<div class="flex items-center justify-between gap-2">
-			<h2 class="font-pixel text-base text-kairo-ink">{stores.length ? '在哪玩' : '发售记录'}</h2>
-			{officialUrl && (
-				<a class="inline-flex min-h-8 items-center gap-1 text-xs text-kairo-ink-muted" href={officialUrl} rel="noreferrer" target="_blank">
-					开罗官网 <PixelArrowUpRightIcon className="size-3" />
-				</a>
-			)}
-		</div>
-		{groups.map(group => (
-			<section>
-				<h3 class="
-					flex items-center gap-2 text-xs font-medium text-kairo-ink-muted
-					after:h-px after:flex-1 after:bg-kairo-border-hairline
+<div class="space-y-4" id="stores">
+	{stores.length > 0 && (
+		<>
+			<header class="flex items-end justify-between gap-3">
+				<div>
+					<p class={`
+						font-pixel-en text-[11px]
+						${ACCENT_STYLE[game.accent].text}
+					`}
+					>STORE PRICES</p>
+					<h2 class="font-pixel text-lg text-kairo-ink">{regions.length ? '平台比价' : '平台与版本'}</h2>
+				</div>
+				{regions.length > 0 && <span class="text-xs text-kairo-ink-muted">核价于 {priceDate}</span>}
+			</header>
+			{regions.length > 1 && (
+				<fieldset class="
+					flex rounded-lg border border-kairo-border-hairline bg-kairo-surface p-1
+					md:hidden
 				"
-				>{group.label}</h3>
-				<ul class="mt-1">
-					{group.rows.map((item, index) => (
-						<li class:list={[
-							`
-								group relative -mx-2 flex items-center gap-x-2.5 px-2 py-2.5
-								hover:bg-kairo-surface/80
-							`,
-							hasSwitchPair && item.platform === 'switch'
-								? 'rounded-t-md bg-kairo-canvas'
-								: hasSwitchPair && item.platform === 'switch2' ? 'border-t border-kairo-border-hairline bg-kairo-canvas' : 'rounded-[4px]',
-							hasSwitchPair && item.platform === 'switch2' && !item.upgradePass && 'rounded-b-md',
-						]}
+				>
+					<legend class="sr-only">商店地区</legend>
+					{['', ...regions].map(code => (
+						<label class="
+							flex min-h-10 flex-1 cursor-pointer items-center justify-center rounded-md text-sm text-kairo-ink-muted
+							has-checked:bg-kairo-paper has-checked:font-medium has-checked:text-kairo-amber-deep has-checked:shadow-sm
+							has-focus-visible:outline
+						"
 						>
-							<span class="grid size-8 shrink-0 place-items-center rounded-[6px] border border-kairo-border-hairline bg-kairo-canvas">
-								<PlatformIcon className="size-5" platform={item.platform} />
-							</span>
-							<div class="min-w-0 flex-1 space-y-0.5">
-								<a
-									class="
-										block text-sm font-medium text-balance text-kairo-ink no-underline
-										after:absolute after:inset-0
-										hover:text-kairo-amber-deep hover:no-underline
-									"
-									href={item.url}
-									rel="noreferrer"
-									target="_blank"
-								>
-									{item.switch2CompatibilityId && !hasSwitchPair ? 'Switch / Switch 2' : storePlatformLabel(item)}{item.edition && ` · ${item.edition}`}{item.dx && ' · DX 版'}
-								</a>
-								<div class="text-xs text-kairo-ink-muted">{storeSummary(item)}</div>
-							</div>
-							{item.languages && <StoreLanguage id={`${item.platform}-${index}`} isUpgrade={item.isUpgrade} languages={item.languages} />}
-							<PixelArrowUpRightIcon className="
-								size-3 shrink-0 text-kairo-ink-muted
-								group-hover:text-kairo-amber-deep
-							"
-							/>
-						</li>
+							<input checked={!code} class="sr-only" name="market" type="radio" value={code} />
+							{code ? markets[code as keyof typeof markets][0] : '总览'}
+						</label>
 					))}
-				</ul>
-			</section>
-		))}
-		{game.appStore.length > 0 && <MobileSupport game={game} />}
-		<details class:list={[stores.length && 'border-t border-dashed border-kairo-border-hairline']} open={!stores.length}>
-			<summary class:list={[stores.length ? 'cursor-pointer py-3 font-pixel text-sm text-kairo-ink' : 'hidden']}>发售记录</summary>
-			<dl class="grid grid-cols-[1fr_auto] gap-y-2 text-xs">
-				{releases.map(({ date, platform }) => (
-					<>
-						<dt class="inline-flex items-center gap-2"><PlatformIcon className="size-3.5" platform={platform} />{PLATFORM_LABELS[platform]}</dt>
-						<dd class="text-right text-kairo-ink-muted tabular-nums">{date && date > today && '预计 '}{date ?? '日期未定'}</dd>
-					</>
-				))}
-			</dl>
-		</details>
-	</CardContent>
-</Card>
+				</fieldset>
+			)}
+			<Card>
+				<table aria-label="各平台分区价格" class="w-full table-fixed text-right text-sm text-kairo-ink tabular-nums">
+					<thead class="max-md:sr-only">
+						<tr>
+							<th
+								class="
+									text-left
+									md:w-[34%]
+								"
+								scope="col"
+							>平台与版本</th>
+							{regions.map(code => <th scope="col">{markets[code][0]}</th>)}
+							{!regions.length && <th scope="col">获取方式</th>}
+						</tr>
+					</thead>
+					{groups.map(group => (
+						<tbody>
+							<tr><th class="bg-kairo-canvas text-left" colspan={Math.max(2, regions.length + 1)} scope="rowgroup">{group.label}</th></tr>
+							{group.mobile && world && (
+								<tr>
+									<th scope="row">
+										<a class="flex items-center gap-2.5 text-kairo-ink no-underline" href={`/games/${world.id}/prices`}>
+											<GameIcon alt="" className="size-7 shrink-0 rounded-md" src={getGameIconUrl(world)} />
+											<span>开罗游戏世界 <PixelChevronRightIcon className="inline size-3" /><small>国服合集 · iOS / Android</small></span>
+										</a>
+									</th>
+									{regions.map(code => (
+										<td data-primary={code === 'CN' ? '' : undefined} data-region={code === 'CN' ? code : undefined}>
+											{code === 'CN' ? <><strong>{coins === 0 ? '免费' : `${coins} 开罗币`}</strong><small>{coins === 0 ? '含内购' : '买断原价'}</small></> : '—'}
+										</td>
+									))}
+								</tr>
+							)}
+							{group.rows.map((item, index) => {
+								const japan = ['switch', 'switch2', 'ps4'].includes(item.platform) && item.prices?.JP
+								const primary = japan ? 'JP' : regions.find(code => item.prices?.[code])
+								const summary = storeSummary(item)
+								return (
+									<tr>
+										<th scope="row">
+											<div class="flex items-center gap-2.5">
+												<PlatformIcon className="mx-1 size-5 shrink-0" platform={item.platform} />
+												<div>
+													<a
+														class="
+															text-kairo-ink no-underline
+															hover:text-kairo-amber-deep
+														"
+														href={item.url}
+														rel="noreferrer"
+														target="_blank"
+													>
+														{item.switch2CompatibilityId && !hasSwitchPair ? 'Switch / Switch 2' : storePlatformLabel(item)}{item.edition && ` · ${item.edition}`}{item.dx && ' · DX 版'} <PixelArrowUpRightIcon className="inline size-3 text-kairo-ink-muted" />
+													</a>
+													{(item.languages?.length || summary) && (
+														<div class="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-normal text-kairo-ink-muted">
+															{item.languages && <StoreLanguage id={`${item.platform}-${index}`} isUpgrade={item.isUpgrade} languages={item.languages} />}
+															{summary && <span>{summary}</span>}
+														</div>
+													)}
+													{item.staleSince && <small>上次核价：{item.staleSince}</small>}
+												</div>
+											</div>
+										</th>
+										{!primary
+											? <td colspan={regions.length || 1}>{item.pricing ?? '查看商店'}</td>
+											: regions.map((code) => {
+													const quote = item.prices?.[code]
+													if (!quote)
+														return <td>—</td>
+													const [region, symbol] = markets[code]
+													const { record, saving } = priceDetails(quote, symbol)
+													return (
+														<td data-primary={primary === code ? '' : undefined} data-region={code}>
+															<span class="
+																text-xs text-kairo-ink-muted
+																md:hidden
+															"
+															>{region} </span>
+															{quote.regular && (
+																<s class="
+																	text-xs text-kairo-ink-muted
+																	md:block
+																"
+																>{symbol}{quote.regular}</s>
+															)}
+															<strong class:list={[saving && !item.staleSince && 'text-kairo-amber-deep']}>{quote.price === 0 ? '免费' : `${symbol}${quote.price}`}</strong>
+															{!item.staleSince && saving && <span class="block text-xs text-kairo-amber-deep">{saving}</span>}
+															{!item.staleSince && record && <small>{record}</small>}
+														</td>
+													)
+												})}
+									</tr>
+								)
+							})}
+						</tbody>
+					))}
+				</table>
+			</Card>
+		</>
+	)}
+	<Card>
+		<CardContent className="space-y-3">
+			{officialUrl && <a class="inline-flex items-center gap-1 text-sm" href={officialUrl} rel="noreferrer" target="_blank">开罗官网 <PixelArrowUpRightIcon className="size-3" /></a>}
+			{game.appStore.length > 0 && <MobileSupport game={game} inWorld={!!world} />}
+			<details open={!stores.length}>
+				<summary class="cursor-pointer font-pixel text-sm text-kairo-ink">发售记录</summary>
+				<dl class="mt-3 grid grid-cols-[1fr_auto] gap-y-2 text-xs">
+					{releases.map(({ date, platform }) => (
+						<>
+							<dt class="inline-flex items-center gap-2"><PlatformIcon className="size-3.5" platform={platform} />{PLATFORM_LABELS[platform]}</dt>
+							<dd class="text-right text-kairo-ink-muted tabular-nums">{date && date > today && '预计 '}{date ?? '日期未定'}</dd>
+						</>
+					))}
+				</dl>
+			</details>
+		</CardContent>
+	</Card>
+</div>
+
+<style>
+th, td { padding: .75rem; }
+th { font-weight: 500; }
+th[scope='row'] { text-align: left; }
+th:not([scope='row']) { padding-block: .5rem; font-size: .75rem; color: var(--kairo-ink-muted); }
+tbody tr { border-top: 1px solid var(--kairo-border-hairline); }
+tbody tr:hover { background: var(--kairo-surface); }
+small { display: block; font-size: .75rem; font-weight: 400; color: var(--kairo-ink-muted); }
+strong { display: block; font-size: 1rem; font-weight: 600; }
+@media (width >= 48rem) {
+	td[colspan]:not([colspan='1']) { text-align: center; color: var(--kairo-ink-muted); }
+}
+@media (width < 48rem) {
+	table, tbody { display: block; }
+	tr { display: flex; align-items: center; }
+	th { flex: 1; }
+	th[scope='row'] { padding-right: 0; }
+	td { max-width: 40%; }
+	td:not([colspan]) { display: none; }
+	#stores:not(:has(input:checked:not([value='']))) td[data-primary],
+	#stores:has(input[value='CN']:checked) td[data-region='CN'],
+	#stores:has(input[value='HK']:checked) td[data-region='HK'],
+	#stores:has(input[value='JP']:checked) td[data-region='JP'],
+	#stores:has(input[value='TW']:checked) td[data-region='TW'],
+	#stores:has(input[value='US']:checked) td[data-region='US'] { display: block; }
+	#stores:has(input:checked:not([value=''])) td > span:first-child { display: none; }
+	#stores:has(input[value='CN']:checked) :is(tbody, tr:has(td)):not(:has(td[data-region='CN'])),
+	#stores:has(input[value='HK']:checked) :is(tbody, tr:has(td)):not(:has(td[data-region='HK'])),
+	#stores:has(input[value='JP']:checked) :is(tbody, tr:has(td)):not(:has(td[data-region='JP'])),
+	#stores:has(input[value='TW']:checked) :is(tbody, tr:has(td)):not(:has(td[data-region='TW'])),
+	#stores:has(input[value='US']:checked) :is(tbody, tr:has(td)):not(:has(td[data-region='US'])) { display: none; }
+}
+</style>

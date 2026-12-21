@@ -1,0 +1,36 @@
+name: Refresh store prices
+
+on:
+  schedule:
+    - cron: '23 23 * * *' # 07:23 Asia/Shanghai
+  workflow_dispatch:
+
+concurrency: store-prices
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: node apps/web/scripts/store-prices.mjs
+      - run: pnpm --filter @kairopedia/web test
+      - run: pnpm --filter @kairopedia/web typecheck
+      - name: Publish only the verified price snapshot
+        run: |
+          file=apps/web/src/lib/store-prices.json
+          if git diff --quiet -- "$file"; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Refresh regional store prices' -- "$file"
+          git push origin HEAD:main

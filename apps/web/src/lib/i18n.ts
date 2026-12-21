@@ -26,19 +26,6 @@ export const PLATFORM_LABELS: Record<Platform, string> = {
 	'xbox': 'Xbox',
 }
 
-export const PLATFORM_STORE_LABELS: Record<Platform, string> = {
-	'android': 'Google Play',
-	'ios': 'App Store',
-	'mobile-jp': '功能机',
-	'pc': 'PC',
-	'ps4': 'PlayStation Store',
-	'steam': 'Steam',
-	'switch': 'Nintendo eShop',
-	'switch2': 'Nintendo eShop',
-	'web': 'Web',
-	'xbox': 'Xbox Store',
-}
-
 export const CATALOG_TYPE_LABELS: Record<CatalogType, string> = {
 	activity: '活动',
 	award: '奖项',
@@ -147,6 +134,7 @@ export const COMBO_RATING_ORDER: ComboRating[] = ['great', 'good', 'creative', '
 export const TAG_LABELS: Record<string, string> = {
 	'classic': '经典代表',
 	'collab': 'IP 联名',
+	'collection': '游戏合集',
 	'culture': '创作娱乐',
 	'f2p': '免费内购',
 	'farm': '农牧自然',

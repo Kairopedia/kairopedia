@@ -1,0 +1,43 @@
+---
+title: 合集收录清单：价格与成就奖励
+summary: 15 款作品中，2 款免费、13 款按款买断。查看每款游戏的基础售价、成就条件和建筑奖励。
+game: kairo-game-world
+date: 2026-12-21
+tags:
+  - 购买指南
+  - 成就
+---
+
+import catalog from './catalog.json'
+
+启动器免费下载。买断单款游戏用的是**开罗币**，不需要开通护照，也不能用开罗钞代付。轮换试玩有时间限制，和下面两款常驻免费游戏不同。
+
+## 免费游戏
+
+两款均含内购。达到指定等级即可解锁成就，无需购买。
+
+<table>
+  <thead><tr><th>作品</th><th>成就条件</th><th>成就</th><th>建筑奖励</th></tr></thead>
+  <tbody>{catalog.games.filter(item => item.coins === 0).map(item => (
+    <tr>
+      <td><a href={`/games/${item.game}`}>{item.title}</a></td>
+      <td>{item.condition}</td><td>{item.achievement}</td><td>{item.building}</td>
+    </tr>
+  ))}</tbody>
+</table>
+
+## 买断游戏
+
+在合集内购买对应作品即可解锁成就，无需通关。点击作品名可查看单作攻略。
+
+<table>
+  <thead><tr><th>作品</th><th>开罗币</th><th>成就</th><th>建筑奖励</th></tr></thead>
+  <tbody>{catalog.games.filter(item => item.coins > 0).map(item => (
+    <tr>
+      <td><a href={`/games/${item.game}`}>{item.title}</a></td>
+      <td>{item.coins}</td><td>{item.achievement}</td><td>{item.building}</td>
+    </tr>
+  ))}</tbody>
+</table>
+
+以上名称、基础售价和奖励来自《开罗游戏世界》Android 客户端资源版本 {catalog.resourceVersion}。实际在售作品、折扣和奖励以游戏内显示为准。

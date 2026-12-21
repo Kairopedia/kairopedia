@@ -25,14 +25,14 @@ const badge = badgeVariants({
 				<button
 					class={`
 						${badge}
-						relative cursor-help underline decoration-dotted underline-offset-2
+						relative cursor-help
 					`}
 					aria-describedby={`languages-${id}`}
 					type="button"
 				>
 					{labels[0]}
 				</button>
-				<span class="absolute right-0 bottom-full z-10 hidden w-56 max-w-[65vw] pb-1" id={`languages-${id}`} role="tooltip">
+				<span class="absolute bottom-full left-0 z-10 hidden w-56 max-w-[65vw] pb-1" id={`languages-${id}`} role="tooltip">
 					<span class="block pixel-window bg-kairo-paper p-2.5 text-xs/relaxed text-kairo-ink">{isUpgrade && '升级后的游戏语言：'}{labels.join('、')}</span>
 				</span>
 			</span>

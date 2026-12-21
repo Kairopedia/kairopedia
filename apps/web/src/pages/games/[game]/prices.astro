@@ -1,0 +1,29 @@
+---
+import type { GetStaticPaths } from 'astro'
+
+import { getCollection } from 'astro:content'
+
+import GameHeader from '@/components/game-header.astro'
+import GameStores from '@/components/game-stores.astro'
+import BaseLayout from '@/layouts/base-layout.astro'
+import { getAllGames } from '@/lib/data'
+import { pickText } from '@/lib/i18n'
+
+export const getStaticPaths = (async () => {
+	const games = await getAllGames()
+	return games.filter(({ game }) => game.releases.some(item => item.url)).map(bundle => ({
+		params: { game: bundle.game.id },
+		props: { bundle },
+	}))
+}) satisfies GetStaticPaths
+
+const { bundle } = Astro.props
+const { game, official } = bundle
+const title = pickText(game.names)
+const guides = await getCollection('guides', entry => !entry.data.draft && entry.data.game === game.id)
+---
+
+<BaseLayout description={`查看《${title}》各平台版本、支持语言、分区价格和商店链接。`} title={`${title} 版本与价格`}>
+	<GameHeader activeTab="prices" bundle={bundle} guideCount={guides.length} slot="banner" />
+	<GameStores game={game} officialUrl={official?.officialUrl} />
+</BaseLayout>
