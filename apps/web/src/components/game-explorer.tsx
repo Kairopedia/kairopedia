@@ -79,6 +79,8 @@ const PAGE_SIZE = 24
 const NO_PREFERENCES: Preference[] = []
 const subscribeHydration = () => () => {}
 
+const filterLabels = { ...PLATFORM_LABELS, switch: 'Nintendo Switch' }
+
 const PLATFORM_ORDER: Platform[] = [
 	'ios',
 	'android',
@@ -405,7 +407,7 @@ export function GameExplorer({ games, title, yearRange }: GameExplorerProps) {
 										<span className="inline-flex items-center gap-1.5 truncate">
 											<PlatformIcon className="size-3.5 shrink-0" platform={selectedPlatform} />
 											<span className={selectedPlatform === 'mobile-jp' ? 'font-pixel text-xs' : 'font-pixel-en text-[11px]'}>
-												{PLATFORM_LABELS[selectedPlatform]}
+												{filterLabels[selectedPlatform]}
 											</span>
 										</span>
 									)}
@@ -417,7 +419,7 @@ export function GameExplorer({ games, title, yearRange }: GameExplorerProps) {
 									<span className="inline-flex items-center gap-1.5">
 										<PlatformIcon className="size-3.5 shrink-0" platform={platform} />
 										<span className={platform === 'mobile-jp' ? 'font-pixel text-xs' : 'font-pixel-en text-[11px]'}>
-											{PLATFORM_LABELS[platform]}
+											{filterLabels[platform]}
 										</span>
 									</span>
 								</SelectItem>
@@ -542,7 +544,7 @@ export function GameExplorer({ games, title, yearRange }: GameExplorerProps) {
 													platform={platform}
 													tone={selectedPlatform === platform ? 'current' : 'brand'}
 												/>
-												<span>{PLATFORM_LABELS[platform]}</span>
+												<span>{filterLabels[platform]}</span>
 											</Button>
 										))}
 									</div>
@@ -670,7 +672,7 @@ export function GameExplorer({ games, title, yearRange }: GameExplorerProps) {
 						>
 							<PlatformIcon className="size-3 shrink-0" platform={selectedPlatform} />
 							<span className={selectedPlatform === 'mobile-jp' ? 'font-pixel text-xs' : 'font-pixel-en text-[11px]'}>
-								{PLATFORM_LABELS[selectedPlatform]}
+								{filterLabels[selectedPlatform]}
 							</span>
 							<PixelCloseIcon className="size-3" />
 						</button>

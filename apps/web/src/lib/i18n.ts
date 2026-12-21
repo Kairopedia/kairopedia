@@ -34,7 +34,7 @@ export const PLATFORM_STORE_LABELS: Record<Platform, string> = {
 	'ps4': 'PlayStation Store',
 	'steam': 'Steam',
 	'switch': 'Nintendo eShop',
-	'switch2': 'Switch 2 eShop',
+	'switch2': 'Nintendo eShop',
 	'web': 'Web',
 	'xbox': 'Xbox Store',
 }
@@ -178,30 +178,23 @@ export function getPrimaryGenre(tags: readonly string[]): string | undefined {
 	return tags.find(isGenreTag)
 }
 
-export const STOREFRONT_LABELS: Record<string, string> = {
-	cn: '国区',
-	jp: '日区',
-	tw: '台区',
-	us: '美区',
-}
-
-export const EDITION_LABELS: Record<'dx' | 'plus' | 'sp' | 'standard', string> = {
+export const EDITION_LABELS = {
 	dx: 'DX 版',
 	plus: 'Apple Arcade +',
 	sp: 'SP 版',
-	standard: '标准版',
 }
 
 export const PRICING_LABELS: Record<'apple-arcade' | 'free' | 'paid', string> = {
-	'apple-arcade': 'Apple Arcade',
+	'apple-arcade': '订阅制',
 	'free': '免费下载',
-	'paid': '买断制',
+	'paid': '付费下载',
 }
 
 export const LANGUAGE_LABELS: Record<string, string> = {
 	'de': '德语',
 	'en': '英语',
 	'es': '西班牙语',
+	'es-419': '西班牙语（拉美）',
 	'fr': '法语',
 	'hi': '印地语',
 	'id': '印尼语',
@@ -209,6 +202,8 @@ export const LANGUAGE_LABELS: Record<string, string> = {
 	'ja': '日语',
 	'ko': '韩语',
 	'pt': '葡萄牙语',
+	'pt-BR': '葡萄牙语（巴西）',
+	'pt-PT': '葡萄牙语（葡萄牙）',
 	'ru': '俄语',
 	'th': '泰语',
 	'tr': '土耳其语',

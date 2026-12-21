@@ -15,7 +15,7 @@ import {
 } from '@kairopedia/ui'
 
 import BaseLayout from '@/layouts/base-layout.astro'
-import { getAllGames, getGameIconUrl, getInitialRelease, isNonZhHansGame } from '@/lib/data'
+import { getAllGames, getGameIconUrl, getInitialRelease, getPlatformBadges, isNonZhHansGame } from '@/lib/data'
 import { formatTag, LANGUAGE_LABELS, pickText, PLATFORM_LABELS } from '@/lib/i18n'
 
 const allGames = await getAllGames()
@@ -135,7 +135,7 @@ const multiLangGames = unlocalizedGames.filter(bundle => getGameLanguages(bundle
 
 										<div class="flex flex-wrap items-center justify-between gap-2 pt-0.5">
 											<div class="flex flex-wrap items-center gap-1">
-												{game.releases.map(rel => (
+												{getPlatformBadges(game).map(rel => (
 													<Badge
 														className="px-1.5 py-0.5 font-pixel-en text-[10px]"
 														variant="default"

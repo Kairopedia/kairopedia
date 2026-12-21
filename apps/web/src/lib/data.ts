@@ -11,6 +11,13 @@ import { pickText } from '@/lib/i18n'
 
 let gamesPromise: Promise<GameBundle[]> | undefined
 
+/** Platform badges group editions; store links and release dates stay separate. */
+export function getPlatformBadges(game: Pick<Game, 'releases'>) {
+	return game.releases.some(item => item.platform === 'switch')
+		? game.releases.filter(item => item.platform !== 'switch2')
+		: game.releases
+}
+
 export function getAllGames(): Promise<GameBundle[]> {
 	gamesPromise ??= loadAllGames()
 	return gamesPromise

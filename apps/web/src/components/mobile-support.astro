@@ -1,0 +1,45 @@
+---
+import type { Game } from '@kairopedia/schema'
+
+interface Props {
+	game: Game
+}
+
+const { game } = Astro.props
+const hasAndroid = game.releases.some(item => item.platform === 'android' && item.url)
+const hasSteam = game.releases.some(item => item.platform === 'steam' && item.url)
+const hasSwitch = game.releases.some(item => item.platform === 'switch' && item.url)
+
+// Kairopark's game-specific FAQs describe the original Japanese mobile releases.
+const localOnly = '换机后重新下载无法带回原存档。'
+const transfer: Record<string, { id: number, note: string }> = {
+	'beastie-bay': { id: 79, note: localOnly },
+	'bonbon-cakery': { id: 91, note: localOnly },
+	'dream-house-days': { id: 85, note: localOnly },
+	'high-sea-saga': { id: 100, note: '在标题画面选择「データ移行」，按提示转移存档。' },
+	'kingdom-adventurers': { id: 133, note: 'Android 换机前，先点旧机标题画面右下角的图标，设置迁移数据。iOS 版没有迁移按钮。' },
+	'skyforce-unite': { id: 106, note: 'iOS 换机需安装相同语言版本才能迁移。Android 换机后重新下载无法带回原存档。' },
+	'social-dev-story': { id: 99, note: localOnly },
+}
+const faq = transfer[game.id]
+---
+
+<details class="border-t border-dashed border-kairo-border-hairline text-xs/relaxed text-kairo-ink-muted">
+	<summary class="cursor-pointer pt-3 pb-1 font-pixel text-sm text-kairo-ink">购买与存档</summary>
+	<div class="mt-2 space-y-2">
+		{faq && <p><strong class="text-kairo-ink">日版原作：</strong>{faq.note}</p>}
+		<p>换机前先查看游戏内的迁移选项。确认新机能读取进度后，再删除旧机上的游戏。</p>
+		{hasAndroid && <p>App Store 和 Google Play 的购买记录不互通。按开罗通用说明，跨系统不能直接转移存档，付费版需另购。</p>}
+		{hasSteam && <p>Steam 购买不含手机应用。想用手机串流电脑上的游戏，可使用 <a href="https://store.steampowered.com/remoteplay/" rel="noreferrer" target="_blank">Steam Link</a>。</p>}
+		{hasSwitch && <p>任天堂日区商店提示：日本国内专用的日语版 Switch 2 通常只能用日语游玩，部分游戏可在游戏内切换语言。</p>}
+		<p class="flex flex-wrap gap-x-3">
+			{hasAndroid && <a href="https://kairopark.jp/android/en/" rel="noreferrer" target="_blank">开罗 Android 目录</a>}
+			<a href="https://kairopark.jp/iphone/faq.html" rel="noreferrer" target="_blank">开罗通用说明</a>
+			{faq && ['iphone', 'android'].map(platform => (
+				<a href={`https://kairopark.jp/${platform}/faq/faq_gm${faq.id}.html#kisyuhen`} rel="noreferrer" target="_blank">
+					{platform === 'iphone' ? 'iOS' : 'Android'} 换机说明
+				</a>
+			))}
+		</p>
+	</div>
+</details>

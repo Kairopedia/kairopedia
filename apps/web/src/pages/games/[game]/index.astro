@@ -12,7 +12,6 @@ import {
 	EmptyTitle,
 	GameIcon,
 	PixelArrowRightIcon,
-	PixelArrowUpRightIcon,
 	PlatformIcon,
 	Separator,
 } from '@kairopedia/ui'
@@ -20,6 +19,7 @@ import { getCollection } from 'astro:content'
 
 import { CollapsibleIntro } from '@/components/collapsible-intro'
 import GameHeader from '@/components/game-header.astro'
+import GameStores from '@/components/game-stores.astro'
 import { ScreenshotGallery } from '@/components/screenshot-gallery'
 import BaseLayout from '@/layouts/base-layout.astro'
 import {
@@ -30,20 +30,17 @@ import {
 	getInitialRelease,
 	getOfficialScreenshotUrl,
 	getOtherNames,
+	getPlatformBadges,
 	isBasicInfoOnlyGame,
 } from '@/lib/data'
 import { getExplorerGames, getGameCategories } from '@/lib/game-list'
 import {
-	EDITION_LABELS,
 	formatTag,
-	LANGUAGE_LABELS,
 	OFFICIAL_LANG_LABELS,
 	OFFICIAL_SOURCE_LABELS,
 	pickText,
 	PLATFORM_LABELS,
-	PRICING_LABELS,
 	SERIES_LABELS,
-	STOREFRONT_LABELS,
 } from '@/lib/i18n'
 import { getEndingNote } from '@/lib/play-styles'
 import { formatDate, SITE } from '@/lib/site'
@@ -88,35 +85,6 @@ const hasOfficialMedia = screenshots.length > 0 || Boolean(officialDescription)
 const basicOnly = isBasicInfoOnlyGame(game)
 const visibleGuides = basicOnly ? [] : relatedGuides
 const hasDetailedData = !basicOnly && Boolean(basics || combos?.combos.length || Object.keys(catalogs).length || visibleGuides.length)
-
-const releaseItems = game.releases.map(rel => ({
-	date: rel.date,
-	platform: rel.platform,
-	url: rel.url ?? (rel.platform === 'ios' && game.appStore[0]
-		? `https://apps.apple.com/app/id${game.appStore[0].id}`
-		: undefined),
-}))
-const officialUrl = official?.officialUrl
-const singleAppStoreListing = game.appStore.length === 1 ? game.appStore[0] : undefined
-
-// App Store editions & language aggregation
-const PRIORITY_LANG_ORDER = ['zh-Hans', 'zh-Hant', 'ja', 'en', 'ko']
-const allLanguages = [...new Set(game.appStore.flatMap(item => item.languages))].toSorted((a, b) => {
-	const ia = PRIORITY_LANG_ORDER.indexOf(a)
-	const ib = PRIORITY_LANG_ORDER.indexOf(b)
-	if (ia !== -1 && ib !== -1) {
-		return ia - ib
-	}
-	if (ia !== -1) {
-		return -1
-	}
-	if (ib !== -1) {
-		return 1
-	}
-	return a.localeCompare(b)
-})
-const hasZhHans = allLanguages.includes('zh-Hans')
-const hasZhHant = allLanguages.includes('zh-Hant')
 
 // Same-series games (sorted chronologically)
 const seriesGames = game.series
@@ -371,7 +339,7 @@ const jsonLd = {
 														)}
 												</div>
 												<div class="flex flex-wrap items-center gap-1">
-													{entry.game.releases.slice(0, 4).map(rel => (
+													{getPlatformBadges(entry.game).slice(0, 4).map(rel => (
 														<PlatformIcon className="size-3 shrink-0" platform={rel.platform} />
 													))}
 													{entry.game.names.ja && (
@@ -453,7 +421,7 @@ const jsonLd = {
 			)}
 		</div>
 
-		<!-- Sidebar (4 cols): Unified Release & Store Links, Tags, Languages & App Store Editions -->
+		<!-- Sidebar (4 cols): Game details and stores -->
 		<aside class="
 			min-w-0 space-y-4
 			lg:col-span-4
@@ -512,82 +480,6 @@ const jsonLd = {
 						</dl>
 					</div>
 
-					<Separator dashed />
-
-					<div>
-						<p class="font-pixel text-xs text-kairo-ink">发售与商店</p>
-						<ul class="mt-2 space-y-0.5 text-xs">
-							{releaseItems.map(item => (
-								<li>
-									{item.url
-										? (
-												<a
-													class="
-														group -mx-2 flex items-center justify-between gap-2 rounded-[4px] px-2 py-1.5 text-kairo-ink-muted
-														no-underline transition-colors
-														hover:bg-kairo-surface/80 hover:text-kairo-ink hover:no-underline
-													"
-													href={item.url}
-													rel="noreferrer"
-													target="_blank"
-												>
-													<span class="inline-flex min-w-0 items-center gap-1.5">
-														<PlatformIcon className="size-3.5 shrink-0" platform={item.platform} />
-														<span class="truncate">{PLATFORM_LABELS[item.platform]}</span>
-													</span>
-													<span class="inline-flex shrink-0 items-center gap-1 font-pixel-en text-[11px] text-kairo-ink">
-														<span>{item.date ?? '—'}</span>
-														<PixelArrowUpRightIcon className="
-															size-3 text-kairo-ink-muted transition-colors
-															group-hover:text-kairo-amber-deep
-														"
-														/>
-													</span>
-												</a>
-											)
-										: (
-												<div class="-mx-2 flex items-center justify-between gap-2 px-2 py-1.5">
-													<span class="inline-flex min-w-0 items-center gap-1.5 text-kairo-ink-muted">
-														<PlatformIcon className="size-3.5 shrink-0" platform={item.platform} />
-														<span class="truncate">{PLATFORM_LABELS[item.platform]}</span>
-													</span>
-													<span class="shrink-0 font-pixel-en text-[11px] text-kairo-ink">
-														{item.date ?? '—'}
-													</span>
-												</div>
-											)}
-								</li>
-							))}
-							{officialUrl && (
-								<li>
-									<a
-										class="
-											group -mx-2 flex items-center justify-between gap-2 rounded-[4px] px-2 py-1.5 text-kairo-ink-muted
-											no-underline transition-colors
-											hover:bg-kairo-surface/80 hover:text-kairo-ink hover:no-underline
-										"
-										href={officialUrl}
-										rel="noreferrer"
-										target="_blank"
-									>
-										<span class="inline-flex min-w-0 items-center gap-1.5">
-											<PlatformIcon className="size-3.5 shrink-0" platform="web" />
-											<span class="truncate">开罗官网</span>
-										</span>
-										<span class="
-											inline-flex shrink-0 items-center gap-1 font-pixel text-xs text-kairo-ink-muted transition-colors
-											group-hover:text-kairo-amber-deep
-										"
-										>
-											<span>官网</span>
-											<PixelArrowUpRightIcon className="size-3" />
-										</span>
-									</a>
-								</li>
-							)}
-						</ul>
-					</div>
-
 					{game.tags.length > 0 && (
 						<>
 							<Separator dashed />
@@ -616,117 +508,7 @@ const jsonLd = {
 					)}
 				</CardContent>
 			</Card>
-
-			{(allLanguages.length > 0 || game.appStore.length > 0) && (
-				<Card>
-					<CardContent className="space-y-3.5">
-						<div class="flex items-center justify-between gap-2">
-							<p class={`
-								font-pixel-en text-[11px]
-								${accentStyle.text}
-							`}
-							>
-								VERSION
-							</p>
-							{game.appStore.length > 0 && (hasZhHans
-								? <Badge variant="emerald">✓ 支持简体中文</Badge>
-								: hasZhHant
-									? <Badge variant="sky">✓ 支持繁体中文</Badge>
-									: <Badge variant="default">暂不支持中文</Badge>)}
-						</div>
-
-						{allLanguages.length > 0 && (
-							<div>
-								<p class="font-pixel text-xs text-kairo-ink">
-									支持语言（{allLanguages.length}）
-								</p>
-								<div class="mt-1.5 flex flex-wrap gap-1">
-									{allLanguages.map(lang => (
-										<Badge
-											className="py-0"
-											size="sm"
-											variant={lang === 'zh-Hans' || lang === 'zh-Hant' ? 'sky' : 'default'}
-										>
-											{LANGUAGE_LABELS[lang] ?? lang}
-										</Badge>
-									))}
-								</div>
-							</div>
-						)}
-
-						{singleAppStoreListing && (
-							<>
-								{allLanguages.length > 0 && <Separator dashed />}
-								<div class="space-y-1">
-									<p class="text-xs text-kairo-ink-muted">
-										App Store · {PRICING_LABELS[singleAppStoreListing.pricing]} · {singleAppStoreListing.inAppPurchases ? '含内购' : '无内购'}
-									</p>
-									<p class="text-[11px] text-kairo-ink-muted">
-										地区：{singleAppStoreListing.storefronts.map(code => STOREFRONT_LABELS[code] ?? code.toUpperCase()).join(' / ')}
-									</p>
-								</div>
-							</>
-						)}
-
-						{game.appStore.length > 1 && (
-							<>
-								{allLanguages.length > 0 && <Separator dashed />}
-
-								<div class="space-y-2">
-									<p class="font-pixel text-xs text-kairo-ink">
-										App Store 多版本（{game.appStore.length}）
-									</p>
-									<ul class="space-y-1.5">
-										{game.appStore.map(listing => (
-											<li>
-												<a
-													class="
-														group block space-y-1.5 rounded-[4px] border border-kairo-border-hairline bg-kairo-canvas/65 p-2.5 text-xs no-underline
-														transition-colors
-														hover:bg-kairo-surface/80 hover:no-underline
-													"
-													href={`https://apps.apple.com/app/id${listing.id}`}
-													rel="noreferrer"
-													target="_blank"
-												>
-													<div class="flex items-center justify-between gap-2">
-														<span class="
-															font-medium text-kairo-ink transition-colors
-															group-hover:text-kairo-amber-deep
-														"
-														>
-															{listing.name ? `${listing.name}（${EDITION_LABELS[listing.edition]}）` : EDITION_LABELS[listing.edition]}
-														</span>
-														<PixelArrowUpRightIcon className="
-															size-3 shrink-0 text-kairo-ink-muted transition-colors
-															group-hover:text-kairo-amber-deep
-														"
-														/>
-													</div>
-													<div class="flex flex-wrap items-center gap-1.5">
-														<Badge className="py-0" size="sm" variant="outline">
-															{PRICING_LABELS[listing.pricing]}
-														</Badge>
-														<Badge className="py-0" size="sm" variant="default">
-															{listing.inAppPurchases ? '含内购' : '无内购'}
-														</Badge>
-														<span class="font-pixel-en text-[10px] text-kairo-ink-muted">
-															{listing.releaseDate}
-														</span>
-													</div>
-													<p class="text-[11px] text-kairo-ink-muted">
-														地区：{listing.storefronts.map(code => STOREFRONT_LABELS[code] ?? code.toUpperCase()).join(' / ')}
-													</p>
-												</a>
-											</li>
-										))}
-									</ul>
-								</div>
-							</>
-						)}
-					</CardContent>
-				</Card>
-			)}
+			<GameStores game={game} officialUrl={official?.officialUrl} />
 		</aside>
 	</div>
 </BaseLayout>

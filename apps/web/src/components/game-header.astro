@@ -18,7 +18,7 @@ import {
 } from '@kairopedia/ui'
 import { getCollection } from 'astro:content'
 
-import { getComboTabLabel, getGameIconUrl, getGameStats, getInitialRelease, isBasicInfoOnlyGame, isNonZhHansGame, isRetroGame } from '@/lib/data'
+import { getComboTabLabel, getGameIconUrl, getGameStats, getInitialRelease, getPlatformBadges, isBasicInfoOnlyGame, isNonZhHansGame, isRetroGame } from '@/lib/data'
 import { CATALOG_TYPE_LABELS, formatTag, getPrimaryGenre, pickText, PLATFORM_LABELS } from '@/lib/i18n'
 import { formatNumber } from '@/lib/site'
 
@@ -216,7 +216,7 @@ const toolTab = activeTab === 'catalog' || activeTab === 'combos' || activeTab =
 						sm:gap-1.5
 					"
 					>
-						{game.releases.map(item => (
+						{getPlatformBadges(game).map(item => (
 							<Badge
 								aria-label={PLATFORM_LABELS[item.platform]}
 								className={item.platform === 'mobile-jp' ? undefined : 'px-1.5 py-0.5 font-pixel-en text-[10px]'}
@@ -234,6 +234,11 @@ const toolTab = activeTab === 'catalog' || activeTab === 'combos' || activeTab =
 								</span>
 							</Badge>
 						))}
+						{game.releases.some(item => item.url) && (
+							<a class="inline-flex min-h-8 items-center gap-1 px-1.5 font-pixel text-xs text-kairo-amber-deep" href={`/games/${game.id}#stores`}>
+								在哪玩 ↗
+							</a>
+						)}
 					</div>
 				</div>
 			</div>

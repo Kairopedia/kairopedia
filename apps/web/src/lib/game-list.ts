@@ -8,6 +8,7 @@ import {
 	getGameIconUrl,
 	getGameStats,
 	getInitialRelease,
+	getPlatformBadges,
 	getSearchAliases,
 	isBasicInfoOnlyGame,
 } from '@/lib/data'
@@ -49,7 +50,7 @@ function toExplorerGame(bundle: GameBundle): ExplorerGameItem {
 		isNew: bundle.game.tags.includes('new-release'),
 		name: pickText(bundle.game.names),
 		namesSearch,
-		platforms: bundle.game.releases.map(item => item.platform),
+		platforms: getPlatformBadges(bundle.game).map(item => item.platform),
 		play: getPlayProfile(bundle.game),
 		releaseMonth: release.month ?? '待补录',
 		releaseYear: release.year ?? '----',

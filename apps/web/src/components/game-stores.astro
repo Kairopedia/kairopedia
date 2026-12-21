@@ -1,0 +1,114 @@
+---
+import type { Game } from '@kairopedia/schema'
+
+import { Card, CardContent, PixelArrowUpRightIcon, PlatformIcon } from '@kairopedia/ui'
+
+import MobileSupport from '@/components/mobile-support.astro'
+import StoreLanguage from '@/components/store-language.astro'
+import { PLATFORM_LABELS, PLATFORM_STORE_LABELS } from '@/lib/i18n'
+import { getStoreRows, storePlatformLabel } from '@/lib/platform-stores'
+
+interface Props {
+	game: Game
+	officialUrl?: string
+}
+
+const { game, officialUrl } = Astro.props
+const stores = getStoreRows(game).filter(item => item.url)
+const hasSwitchPair = stores.some(item => item.platform === 'switch') && stores.some(item => item.platform === 'switch2')
+const groups = [
+	{ label: '手机与平板', platforms: ['ios', 'android'] },
+	{ label: '电脑与主机', platforms: ['steam', 'switch', 'switch2', 'ps4', 'xbox', 'pc', 'web', 'mobile-jp'] },
+].map(({ label, platforms }) => ({
+	label,
+	rows: platforms.flatMap(platform => stores.filter(item => item.platform === platform)),
+})).filter(group => group.rows.length)
+const today = new Date().toISOString().slice(0, 10)
+const releases = [...game.releases].sort((a, b) => (a.date ?? '9999').localeCompare(b.date ?? '9999'))
+
+function storeSummary(item: typeof stores[number]) {
+	if (item.isUpgrade)
+		return '需已拥有 Switch 版'
+	if (item.upgradePass)
+		return '含游戏本体和升级包'
+	if (item.standalone)
+		return '需另购，不能继承原版存档'
+	if (item.switch2CompatibilityId && hasSwitchPair)
+		return 'Switch 2 可直接游玩'
+	return [PLATFORM_STORE_LABELS[item.platform], item.pricing, item.iap && '含内购', item.date && item.date > today && '即将发售'].filter(Boolean).join(' · ')
+}
+---
+
+<Card className="scroll-mt-20" id="stores">
+	<CardContent className="space-y-3">
+		<div class="flex items-center justify-between gap-2">
+			<h2 class="font-pixel text-base text-kairo-ink">{stores.length ? '在哪玩' : '发售记录'}</h2>
+			{officialUrl && (
+				<a class="inline-flex min-h-8 items-center gap-1 text-xs text-kairo-ink-muted" href={officialUrl} rel="noreferrer" target="_blank">
+					开罗官网 <PixelArrowUpRightIcon className="size-3" />
+				</a>
+			)}
+		</div>
+		{groups.map(group => (
+			<section>
+				<h3 class="
+					flex items-center gap-2 text-xs font-medium text-kairo-ink-muted
+					after:h-px after:flex-1 after:bg-kairo-border-hairline
+				"
+				>{group.label}</h3>
+				<ul class="mt-1">
+					{group.rows.map((item, index) => (
+						<li class:list={[
+							`
+								group relative -mx-2 flex items-center gap-x-2.5 px-2 py-2.5
+								hover:bg-kairo-surface/80
+							`,
+							hasSwitchPair && item.platform === 'switch'
+								? 'rounded-t-md bg-kairo-canvas'
+								: hasSwitchPair && item.platform === 'switch2' ? 'border-t border-kairo-border-hairline bg-kairo-canvas' : 'rounded-[4px]',
+							hasSwitchPair && item.platform === 'switch2' && !item.upgradePass && 'rounded-b-md',
+						]}
+						>
+							<span class="grid size-8 shrink-0 place-items-center rounded-[6px] border border-kairo-border-hairline bg-kairo-canvas">
+								<PlatformIcon className="size-5" platform={item.platform} />
+							</span>
+							<div class="min-w-0 flex-1 space-y-0.5">
+								<a
+									class="
+										block text-sm font-medium text-balance text-kairo-ink no-underline
+										after:absolute after:inset-0
+										hover:text-kairo-amber-deep hover:no-underline
+									"
+									href={item.url}
+									rel="noreferrer"
+									target="_blank"
+								>
+									{item.switch2CompatibilityId && !hasSwitchPair ? 'Switch / Switch 2' : storePlatformLabel(item)}{item.edition && ` · ${item.edition}`}{item.dx && ' · DX 版'}
+								</a>
+								<div class="text-xs text-kairo-ink-muted">{storeSummary(item)}</div>
+							</div>
+							{item.languages && <StoreLanguage id={`${item.platform}-${index}`} isUpgrade={item.isUpgrade} languages={item.languages} />}
+							<PixelArrowUpRightIcon className="
+								size-3 shrink-0 text-kairo-ink-muted
+								group-hover:text-kairo-amber-deep
+							"
+							/>
+						</li>
+					))}
+				</ul>
+			</section>
+		))}
+		{game.appStore.length > 0 && <MobileSupport game={game} />}
+		<details class:list={[stores.length && 'border-t border-dashed border-kairo-border-hairline']} open={!stores.length}>
+			<summary class:list={[stores.length ? 'cursor-pointer py-3 font-pixel text-sm text-kairo-ink' : 'hidden']}>发售记录</summary>
+			<dl class="grid grid-cols-[1fr_auto] gap-y-2 text-xs">
+				{releases.map(({ date, platform }) => (
+					<>
+						<dt class="inline-flex items-center gap-2"><PlatformIcon className="size-3.5" platform={platform} />{PLATFORM_LABELS[platform]}</dt>
+						<dd class="text-right text-kairo-ink-muted tabular-nums">{date && date > today && '预计 '}{date ?? '日期未定'}</dd>
+					</>
+				))}
+			</dl>
+		</details>
+	</CardContent>
+</Card>
