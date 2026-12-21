@@ -816,6 +816,18 @@ function compileStickerLayers(name: EditorStickerName): readonly StickerLayer[] 
 	return layers
 }
 
+/** Standalone SVG markup for an EditorSticker at its default integer scale. */
+export function editorStickerSvg(name: EditorStickerName): string {
+	const { height, scale, width } = STICKER_DEFINITIONS[name]
+	const layers = compileStickerLayers(name)
+	return [
+		`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="${width * scale}" height="${height * scale}" shape-rendering="crispEdges">`,
+		...layers.map(layer => `\t<path d="${layer.d}" fill="${layer.fill}" />`),
+		'</svg>',
+		'',
+	].join('\n')
+}
+
 export interface EditorStickerProps extends Omit<SVGProps<SVGSVGElement>, 'children'> {
 	label?: string
 	name: EditorStickerName

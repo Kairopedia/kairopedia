@@ -650,7 +650,7 @@ export function footerPatternSvg() {
 /* Brand Logo (16x16 pink open book, crispEdges)                              */
 /* -------------------------------------------------------------------------- */
 
-const KAIRO_BOOK_LOGO_PATHS = [
+export const KAIRO_BOOK_LOGO_PATHS = [
 	{ d: 'M0 4h2V2h1V1h3v1h1v1h2V2h1V1h3v1h1v2h2v10h-6v1H6v-1H0z', fill: '#652943' },
 	{ d: 'M1 5h14v8h-5v1H6v-1H1z', fill: '#FF83AD' },
 	{ d: 'M2 5h12v7h-4v1H6v-1H2z', fill: '#C93E76' },
@@ -659,6 +659,16 @@ const KAIRO_BOOK_LOGO_PATHS = [
 	{ d: 'M7 4h1v8H7zM4 5h2v1H4zm0 2h2v1H4zm6 0h2v1h-2z', fill: '#E77D9D' },
 	{ d: 'M10 2h2v4h-1V5h-1z', fill: '#F43F7F' },
 ] as const
+
+/** Standalone 16×16 SVG markup for the Kairopedia open-book brand mark. */
+export function bookLogoSvg(): string {
+	return [
+		'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges">',
+		...KAIRO_BOOK_LOGO_PATHS.map(layer => `\t<path d="${layer.d}" fill="${layer.fill}" />`),
+		'</svg>',
+		'',
+	].join('\n')
+}
 
 export function PixelBookLogoIcon(props: PixelIconProps) {
 	return (
