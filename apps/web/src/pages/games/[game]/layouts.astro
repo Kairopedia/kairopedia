@@ -40,7 +40,7 @@ for (const rating of COMBO_RATING_ORDER) {
 	}
 }
 
-function findEntry(ref: { id: string, type: CatalogType } | undefined) {
+function findEntry(ref: undefined | { id: string, type: CatalogType }) {
 	return ref && catalogs[ref.type]?.items.find(item => item.id === ref.id)
 }
 

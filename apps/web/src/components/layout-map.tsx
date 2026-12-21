@@ -135,14 +135,14 @@ export function LayoutMap({ accent, layouts, ratingLabels }: Props) {
 
 			<div className="overflow-x-auto">
 				<div
-					aria-label={`${layout.title}，${layout.grid.w}×${layout.grid.h} 格`}
-					className="relative grid gap-px rounded-md bg-kairo-border-hairline p-px"
-					role="group"
 					style={{
 						gridTemplateColumns: `repeat(${layout.grid.w}, minmax(2.25rem, 1fr))`,
 						gridTemplateRows: `repeat(${layout.grid.h}, 2.25rem)`,
 						minWidth: `${layout.grid.w * 2.25}rem`,
 					}}
+					aria-label={`${layout.title}，${layout.grid.w}×${layout.grid.h} 格`}
+					className="relative grid gap-px rounded-md bg-kairo-border-hairline p-px"
+					role="group"
 				>
 					{Array.from({ length: layout.grid.w * layout.grid.h }, (_, cell) => (
 						<div
@@ -170,17 +170,19 @@ export function LayoutMap({ accent, layouts, ratingLabels }: Props) {
 						const dim = (comboIndex !== null && !comboMembers.has(index)) || (selected !== null && selected !== index && !partners.has(index))
 						return (
 							<button
-								aria-pressed={selected === index}
 								className={cn(
-									'z-20 m-0.5 flex items-center justify-center overflow-hidden rounded-sm border border-kairo-ink/30 p-0.5 text-center text-[11px]/tight text-kairo-ink transition-opacity',
+									'z-20 m-0.5 flex items-center justify-center overflow-hidden rounded-sm',
+									'border border-kairo-ink/30 p-0.5 text-center text-[11px]/tight text-kairo-ink',
+									'transition-opacity',
 									selected === index && 'ring-2 ring-kairo-ink',
 									dim && 'opacity-35',
 								)}
-								key={`${item.key ?? item.label}-${item.x}-${item.y}`}
 								onClick={() => {
 									setComboIndex(null)
 									setSelected(selected === index ? null : index)
 								}}
+								aria-pressed={selected === index}
+								key={`${item.key ?? item.label}-${item.x}-${item.y}`}
 								style={{ ...place(item), backgroundColor: `oklch(0.9 0.06 ${hue})` }}
 								title={item.size ? `${item.label}（${item.size}）` : item.label}
 								type="button"
@@ -231,17 +233,18 @@ export function LayoutMap({ accent, layouts, ratingLabels }: Props) {
 					<h2 className="font-pixel text-sm text-kairo-ink" id="layout-combos">{`本布局凑成的组合（${layout.combos.length}）`}</h2>
 					<ul className="flex flex-col gap-1.5">
 						{layout.combos.map((combo, index) => (
-							<li key={`${combo.name}-${index}`}>
+							<li key={`${combo.zone ?? 'all'}-${combo.members.join('-')}-${combo.name}`}>
 								<button
-									aria-pressed={comboIndex === index}
 									className={cn(
-										'flex w-full flex-wrap items-center gap-2 rounded-md border border-kairo-border-hairline px-3 py-2 text-left text-sm text-kairo-ink',
+										'flex w-full flex-wrap items-center gap-2 rounded-md border border-kairo-border-hairline',
+										'px-3 py-2 text-left text-sm text-kairo-ink',
 										comboIndex === index && 'bg-kairo-surface',
 									)}
 									onClick={() => {
 										setSelected(null)
 										setComboIndex(comboIndex === index ? null : index)
 									}}
+									aria-pressed={comboIndex === index}
 									type="button"
 								>
 									<Badge variant={RATING_BADGE[combo.rating]}>{ratingLabels[combo.rating]}</Badge>
@@ -257,7 +260,7 @@ export function LayoutMap({ accent, layouts, ratingLabels }: Props) {
 			)}
 
 			<p className="text-xs text-kairo-ink-muted">
-				{'布局：'}
+				布局：
 				{layout.credit.url
 					? <a className="underline underline-offset-2" href={layout.credit.url} rel="noopener" target="_blank">{layout.credit.author}</a>
 					: layout.credit.author}
