@@ -11,7 +11,6 @@ import {
 	Card,
 	Empty,
 	EmptyAction,
-	EmptyDescription,
 	EmptyTitle,
 	PixelArrowRightIcon,
 } from '@kairopedia/ui'
@@ -40,9 +39,6 @@ const devlogs = (await getCollection('devlog', entry => !entry.data.draft))
 	<header class="mb-6 space-y-1">
 		<p class="font-pixel-en text-[11px] text-kairo-violet-deep">DEVLOG</p>
 		<h1 class="font-pixel text-2xl/tight text-kairo-ink">开发日志</h1>
-		<p class="text-xs/relaxed text-kairo-ink-muted">
-			Kairopedia 站点建设、架构演进与百科数据收录里程碑记录。
-		</p>
 	</header>
 
 	{devlogs.length > 0
@@ -92,9 +88,6 @@ const devlogs = (await getCollection('devlog', entry => !entry.data.draft))
 		: (
 				<Empty>
 					<EmptyTitle>暂无开发日志</EmptyTitle>
-					<EmptyDescription>
-						站点的阶段性里程碑与架构记录整理后将陆续发布在这里。
-					</EmptyDescription>
 					<EmptyAction>
 						<a class={buttonVariants({ size: 'sm', variant: 'outline' })} href="/">
 							<span>返回作品百科</span>

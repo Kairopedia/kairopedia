@@ -11,7 +11,6 @@ import {
 	Card,
 	Empty,
 	EmptyAction,
-	EmptyDescription,
 	EmptyTitle,
 	PixelArrowRightIcon,
 } from '@kairopedia/ui'
@@ -43,9 +42,6 @@ const gameNames = new Map(games.map(bundle => [bundle.game.id, pickText(bundle.g
 	<header class="mb-6 space-y-1">
 		<p class="font-pixel-en text-[11px] text-kairo-sky-deep">GAME NEWS</p>
 		<h1 class="font-pixel text-2xl/tight text-kairo-ink">游戏资讯</h1>
-		<p class="text-xs/relaxed text-kairo-ink-muted">
-			开罗游戏新作预告、多平台移植与官方版本更新情报；站点本身的更新记录请看「开发日志」。
-		</p>
 	</header>
 
 	{news.length > 0
@@ -95,13 +91,10 @@ const gameNames = new Map(games.map(bundle => [bundle.game.id, pickText(bundle.g
 		: (
 				<Empty>
 					<EmptyTitle>暂无游戏资讯</EmptyTitle>
-					<EmptyDescription>
-						想找最近发行的游戏？可以在全部作品中按发售时间查看。
-					</EmptyDescription>
 					<EmptyAction>
 						<a class={buttonVariants({ size: 'sm', variant: 'primary' })} href="/games">全部作品</a>
 						<a class={buttonVariants({ size: 'sm', variant: 'outline' })} href="/devlog">
-							<span>查看站点开发日志</span>
+							<span>开发日志</span>
 							<PixelArrowRightIcon className="size-3.5" />
 						</a>
 					</EmptyAction>

@@ -53,18 +53,14 @@ const featurePhoneGames = retroGames.filter(bundle => !bundle.game.releases.some
 				</h1>
 			</div>
 
-			<p class="max-w-2xl text-sm/relaxed text-kairo-ink-muted">
-				单独归档开罗软件在智能手机时代（2010）之前的起源之作——涵盖 1996–2001 年《TechWin》等杂志刊载与免费发布的初代 PC 作品，以及 2004–2008 年面向日本功能机（i-mode / EZweb / Yahoo! ケータイ）推出的经典经营小品。
-			</p>
-
 			<div class="flex flex-wrap items-center gap-2 pt-1">
 				<Badge variant="amber">
 					<PlatformIcon className="size-3 shrink-0" platform="pc" tone="current" />
-					<span>{pcGames.length} 款 PC 原点（1996–2001）</span>
+					<span>PC {pcGames.length} 款</span>
 				</Badge>
 				<Badge variant="default">
 					<PlatformIcon className="size-3 shrink-0" platform="mobile-jp" />
-					<span>{featurePhoneGames.length} 款功能机作品（2004–2008）</span>
+					<span>功能机 {featurePhoneGames.length} 款</span>
 				</Badge>
 			</div>
 		</div>

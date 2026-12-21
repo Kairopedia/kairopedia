@@ -318,8 +318,7 @@ export function GameExplorer({ games, title, yearRange }: GameExplorerProps) {
 						>
 							{preferenceButtons}
 							<p className="text-xs/relaxed text-kairo-ink-muted">
-								数字表示选择该项后的匹配数量。「布局要求低」包含「基本无需布局」。
-								{hasPreferences && '布局或难度评价不一的作品，仅在未限定该项时显示。'}
+								「布局要求低」含「基本无需布局」。
 							</p>
 						</div>
 					</CardContent>
@@ -461,7 +460,7 @@ export function GameExplorer({ games, title, yearRange }: GameExplorerProps) {
 						>
 							<SheetHeader>
 								<SheetTitle>筛选开罗作品</SheetTitle>
-								<SheetDescription>
+								<SheetDescription className="sr-only">
 									按名称、题材、平台和年份缩小范围。
 								</SheetDescription>
 							</SheetHeader>

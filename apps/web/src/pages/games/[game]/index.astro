@@ -8,7 +8,6 @@ import {
 	Card,
 	CardContent,
 	Empty,
-	EmptyDescription,
 	EmptyTitle,
 	GameIcon,
 	PixelArrowRightIcon,
@@ -163,7 +162,7 @@ const jsonLd = {
 							<h2 class="mt-0.5 font-pixel text-lg/snug text-kairo-ink">实机截图</h2>
 						</div>
 						<span class="font-pixel text-xs text-kairo-ink-muted">
-							点击放大 · {officialCopyright}
+							{officialCopyright}
 						</span>
 					</div>
 
@@ -274,10 +273,7 @@ const jsonLd = {
 
 			{!hasDetailedData && !hasOfficialMedia && (
 				<Empty>
-					<EmptyTitle>基础档案已收录 · 详细词条与攻略整理中</EmptyTitle>
-					<EmptyDescription>
-						当前已整理本作中/日/英官方名、发售年表与题材档案。
-					</EmptyDescription>
+					<EmptyTitle>暂无词条与攻略</EmptyTitle>
 				</Empty>
 			)}
 

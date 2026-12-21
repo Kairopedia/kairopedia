@@ -217,7 +217,7 @@ export function FigureMaker() {
 							md:block
 						"
 						>
-							{`原图 ${PARTS.cell.w}×${PARTS.cell.h} 像素，整张动作表 ${SHEET.w}×${SHEET.h}。地址栏里的链接就是这个小人。`}
+							{`原图 ${PARTS.cell.w}×${PARTS.cell.h} · 动作表 ${SHEET.w}×${SHEET.h}`}
 						</p>
 					</CardContent>
 				</Card>
