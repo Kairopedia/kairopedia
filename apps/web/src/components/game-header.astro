@@ -312,6 +312,7 @@ const toolLabels = { catalog: '游戏资料', combos: comboTabLabel, faq: '玩�
 					tabsListVariants({ variant: 'underline' }),
 					`
 						-mx-4 -mb-px flex overflow-x-auto border-b-0 mask-x-from-[calc(100%-1rem)] px-4 pb-px
+						*:min-h-11 *:font-sans *:text-sm *:font-medium
 						max-sm:no-scrollbar max-sm:gap-4
 						sm:-mx-6 sm:scrollbar-thin sm:[scrollbar-color:var(--kairo-border-soft)_transparent] sm:mask-x-from-[calc(100%-1.5rem)] sm:px-6
 					`,
@@ -347,7 +348,6 @@ const toolLabels = { catalog: '游戏资料', combos: comboTabLabel, faq: '玩�
 						data-active={activeTab === 'combos' ? '' : undefined}
 						href={`/games/${game.id}/combos`}
 					>
-						<span aria-hidden="true">◎</span>
 						<span class="max-sm:max-w-[9em] max-sm:truncate" title={comboTabLabel}>{comboTabLabel}</span>
 					</a>
 				)}
@@ -376,23 +376,27 @@ const toolLabels = { catalog: '游戏资料', combos: comboTabLabel, faq: '玩�
 		)}
 		{catalogTabs.length > 0 && (
 			<nav
-				class="
-					relative flex gap-2 overflow-x-auto border-t border-kairo-border-hairline py-2
-					max-sm:no-scrollbar
-					sm:scrollbar-thin
-				"
+				class={cn(
+					tabsListVariants({ variant: 'segmented' }),
+					`
+						my-3 flex w-fit max-w-full overflow-x-auto
+						max-sm:no-scrollbar
+						sm:scrollbar-thin sm:[scrollbar-color:var(--kairo-border-soft)_transparent]
+					`,
+				)}
 				aria-label="资料分类"
 			>
 				<!-- The table updates search counts and selection; the Worker selects the category on entry pages. -->
 				{catalogTabs.map(({ label, type }, index) => (
 					<a
-						class="
-							inline-flex min-h-9 shrink-0 items-center gap-1 rounded-md px-3 text-sm text-kairo-ink-muted no-underline
-							after:font-pixel-en after:text-[10px] after:text-kairo-ink-muted
-							hover:bg-kairo-surface hover:no-underline
-							data-active:bg-kairo-paper data-active:font-medium data-active:text-kairo-ink data-active:shadow-sm
-							data-count:after:content-[attr(data-count)]
-						"
+						class={cn(
+							tabsTabVariants({ variant: 'segmented' }),
+							`
+								min-h-9
+								focus-visible:-outline-offset-2
+								data-count:after:font-pixel-en data-count:after:text-[10px] data-count:after:content-[attr(data-count)]
+							`,
+						)}
 						data-active={!entry && index === 0 ? '' : undefined}
 						data-catalog-tab={type}
 						href={`/games/${game.id}/catalog?type=${type}`}
