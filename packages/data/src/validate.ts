@@ -78,6 +78,13 @@ export interface ValidationResult {
 const GAME_FILE_SOURCE = /Switch 版|Android|APK|xls\/|\.txt|\.csv|global-metadata|\b[AL]\d{2}(?!\d)/
 const SOURCE_VERSION = /^(?:Switch v\d+|Android \d+(?:\.\d+)*)$/
 
+function editionIssue(id: string, editions: string[] | undefined, known: Set<string>): string | undefined {
+	const unknown = editions?.filter(edition => !known.has(edition)) ?? []
+	return unknown.length > 0
+		? `"${id}" lists edition ${unknown.map(edition => `"${edition}"`).join(', ')}, which game.editions does not declare`
+		: undefined
+}
+
 function sourceVersionIssue(id: string, { source, sourceVersion }: { source?: string, sourceVersion?: string }): string | undefined {
 	if (sourceVersion !== undefined) {
 		return SOURCE_VERSION.test(sourceVersion)
@@ -169,6 +176,23 @@ export async function validateGamesDir(gamesDir = GAMES_DIR, assetsDir = ASSETS_
 			issues.push({ file: rel('game.json'), message: `Duplicate game id "${game.id}"` })
 		}
 		seenGameIds.add(game.id)
+
+		// Each edition is declared once, and every App Store edition other than the standard one is declared.
+		const editionIds = new Set<string>()
+		for (const edition of game.editions) {
+			if (editionIds.has(edition.id)) {
+				issues.push({ file: rel('game.json'), message: `Duplicate edition id "${edition.id}"` })
+			}
+			editionIds.add(edition.id)
+		}
+		for (const listing of game.appStore) {
+			if (listing.edition !== 'standard' && !editionIds.has(listing.edition)) {
+				issues.push({
+					file: rel('game.json'),
+					message: `App Store listing ${listing.id} is the "${listing.edition}" edition, which game.editions does not declare`,
+				})
+			}
+		}
 
 		const iconPath = gameIconPath(game, assetsDir)
 		if (checkAssets && iconPath && !existsSync(iconPath)) {
@@ -272,6 +296,10 @@ export async function validateGamesDir(gamesDir = GAMES_DIR, assetsDir = ASSETS_
 				if (versionIssue) {
 					issues.push({ file: rel(fileName), message: versionIssue })
 				}
+				const itemEditionIssue = editionIssue(item.id, item.editions, editionIds)
+				if (itemEditionIssue) {
+					issues.push({ file: rel(fileName), message: itemEditionIssue })
+				}
 			}
 
 			catalogs[catalog.type] = catalog
@@ -341,9 +369,13 @@ export async function validateGamesDir(gamesDir = GAMES_DIR, assetsDir = ASSETS_
 						if (versionIssue) {
 							issues.push({ file: rel('combos.json'), message: versionIssue })
 						}
+						const comboEditionIssue = editionIssue(combo.id, combo.editions, editionIds)
+						if (comboEditionIssue) {
+							issues.push({ file: rel('combos.json'), message: comboEditionIssue })
+						}
 
 						// Keep order and multiplicity: recipes can be directional and require repeated inputs.
-						const key = JSON.stringify([combo.items, combo.rating, combo.name, combo.bonus, combo.note, combo.sourceVersion])
+						const key = JSON.stringify([combo.items, combo.rating, combo.name, combo.bonus, combo.note, combo.sourceVersion, combo.editions])
 						const original = relationships.get(key)
 						if (original && original !== combo.id) {
 							issues.push({

@@ -56,6 +56,8 @@ export interface CatalogRowView {
 	altNames?: string
 	category?: string
 	description?: string
+	/** Set when the entry exists in some editions only, such as "仅 DX 版". */
+	editions?: string
 	editorComment?: { sticker: EditorStickerName, text: string }
 	great?: string
 	id: string
@@ -171,7 +173,7 @@ export function CatalogTable({ accent = 'amber', comboLabel, gameName, groups: p
 			return null
 		}
 		const search = catalogSearch(query)
-		const match = (row: CatalogRowView) => search([row.name, row.variant, row.altNames, row.traditionalName, ...row.otherNames?.map(item => item.name) ?? [], row.id, row.category, row.unlock, row.note, row.description, row.editorComment?.text, ...Object.values(row.stats)])
+		const match = (row: CatalogRowView) => search([row.name, row.variant, row.altNames, row.traditionalName, ...row.otherNames?.map(item => item.name) ?? [], row.id, row.category, row.editions, row.unlock, row.note, row.description, row.editorComment?.text, ...Object.values(row.stats)])
 		return new Map(groups.map(item => [item.type, item.rows.filter(match)]))
 	}, [exact, groups, query])
 	const matches = useMemo(() => {
@@ -539,6 +541,7 @@ export function CatalogTable({ accent = 'amber', comboLabel, gameName, groups: p
 												</a>
 											)}
 											{showAltNames && row.altNames && <p className="mt-0.5 text-[11px] text-kairo-ink-muted">{row.altNames}</p>}
+											{row.editions && <span className={badgeVariants({ className: 'mt-1.5', size: 'sm', variant: 'violet' })}>{row.editions}</span>}
 											{row.description && <p className="mt-1 max-w-xs text-[11px]/4 text-kairo-ink-muted">{row.description}</p>}
 											{row.note && <p className="mt-1 max-w-prose text-xs/5 text-kairo-ink-muted">{row.note}</p>}
 										</TableCell>

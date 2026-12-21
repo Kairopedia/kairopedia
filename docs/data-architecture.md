@@ -81,6 +81,23 @@ packages/data/games/hot-springs-story-2/
 
 第一项固定为日区可下载的标准版条目，作品页的 App Store 按钮链接此项；其余条目按版本与上架日期排列。评分、排行、版本号、容量等实时波动数据与玩家评价仍不入库；独立 `summary` 为百科编者整理的简短概括，`official/media.json` 中的官方简介与截图归原权利方所有。
 
+### 版本（`game.editions`）
+
+同一款作品的 DX 版、SP 版、Apple Arcade「+」版等版本共用一个作品页，不另建目录和网址。重制作、续作，以及有自己整套数据的早期版本（如 PC 版、功能机版）仍单独建目录，用 `series` 关联。
+
+| 字段 | 含义 |
+|---|---|
+| `id` | 版本标识。有 App Store 条目的版本与 `appStore[].edition` 一致（`dx`、`sp`、`plus`）；需要描述原版时用 `standard` |
+| `label` | 徽标文字，如「DX 版」「SP 版」「原版」 |
+| `platforms` | 该版本上架的平台 |
+| `releaseDate` | 该版本首次上架日期 |
+| `summary` | 编者整理的版本区别，只写有出处的内容 |
+| `source` / `note` | 出处与备注 |
+
+- 校验规则：`appStore` 中每个非 `standard` 的版本都必须在 `editions` 中声明；同一版本 `id` 不能重复。
+- 图鉴条目和组合只在部分版本出现时，填写 `editions: ["dx"]` 等版本 `id`，页面会显示「仅 DX 版」标记；各版本都有的条目不填。引用的版本 `id` 必须已在 `game.editions` 中声明。
+- 作品页概览显示「版本区别」一节；搜索会收录「作品名 + DX / SP / +」的叫法。
+
 ---
 
 ## 四、数据诚实标注与版权原则

@@ -230,6 +230,65 @@ describe('validateGamesDir', () => {
 		}
 	})
 
+	it('catches undeclared and duplicate editions', async () => {
+		const tmpRoot = await mkdtemp(path.join(os.tmpdir(), 'kairopedia-data-test-'))
+		try {
+			const gameDir = path.join(tmpRoot, 'demo-game')
+			await mkdir(gameDir, { recursive: true })
+			const listing = { inAppPurchases: false, languages: ['ja'], pricing: 'paid', releaseDate: '2024', storefronts: ['jp'] }
+			await writeFile(
+				path.join(gameDir, 'game.json'),
+				JSON.stringify({
+					appStore: [
+						{ ...listing, edition: 'standard', id: '1' },
+						{ ...listing, edition: 'dx', id: '2' },
+						{ ...listing, edition: 'sp', id: '3' },
+					],
+					catalogTypes: ['genre'],
+					editions: [
+						{ id: 'dx', label: 'DX 版' },
+						{ id: 'dx', label: 'DX 版' },
+					],
+					hasCombos: true,
+					id: 'demo-game',
+					names: { 'zh-Hans': '测试游戏' },
+				}),
+			)
+			await writeFile(
+				path.join(gameDir, 'genres.json'),
+				JSON.stringify({
+					game: 'demo-game',
+					items: [
+						{ editions: ['dx'], id: 'rpg', names: { 'zh-Hans': 'RPG' } },
+						{ editions: ['plus'], id: 'racing', names: { 'zh-Hans': '竞速' } },
+					],
+					type: 'genre',
+				}),
+			)
+			await writeFile(
+				path.join(gameDir, 'combos.json'),
+				JSON.stringify({
+					combos: [
+						{ editions: ['dx'], id: 'known', items: [{ id: 'rpg', type: 'genre' }, { id: 'racing', type: 'genre' }], rating: 'great' },
+						{ editions: ['sp'], id: 'unknown', items: [{ id: 'racing', type: 'genre' }, { id: 'rpg', type: 'genre' }], rating: 'good' },
+					],
+					game: 'demo-game',
+				}),
+			)
+
+			const { issues } = await validateGamesDir(tmpRoot)
+			expect(issues.map(issue => `${issue.file}: ${issue.message}`)).toEqual([
+				'demo-game/game.json: Duplicate edition id "dx"',
+				'demo-game/game.json: App Store listing 3 is the "sp" edition, which game.editions does not declare',
+				'demo-game/genres.json: "racing" lists edition "plus", which game.editions does not declare',
+				'demo-game/combos.json: "unknown" lists edition "sp", which game.editions does not declare',
+			])
+		}
+		finally {
+			await rm(tmpRoot, { force: true, recursive: true })
+		}
+	})
+
 	it('catches missing icon and screenshot files once the artwork is there', async () => {
 		const tmpRoot = await mkdtemp(path.join(os.tmpdir(), 'kairopedia-data-test-'))
 		try {

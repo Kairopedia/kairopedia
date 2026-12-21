@@ -20,6 +20,8 @@ export const comboParticipantSchema = z.object({
 
 export const comboSchema = verificationMetaSchema.extend({
 	bonus: localizedTextSchema.optional(),
+	/** Ids from `game.editions`, set only when the combo exists in some editions and not others. */
+	editions: z.array(slugSchema).min(1).optional(),
 	id: slugSchema,
 	items: z.array(comboParticipantSchema).min(2),
 	name: localizedTextSchema.optional(),

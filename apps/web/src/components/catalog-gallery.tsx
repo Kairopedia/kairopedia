@@ -118,6 +118,7 @@ export function CatalogGallery({ accent, group, onSelect, rows, showAltNames, sh
 							{row.image && <span className="text-sm font-semibold">{row.name}</span>}
 							{row.variant && row.variant !== row.category && !row.variant.startsWith('#') && <span className="text-xs text-kairo-ink-muted">{row.variant}</span>}
 							{showAltNames && row.altNames && <span className="text-xs text-kairo-ink-muted">{row.altNames}</span>}
+							{row.editions && <span className={badgeVariants({ className: 'self-start', size: 'sm', variant: 'violet' })}>{row.editions}</span>}
 							{!primary && <span className="line-clamp-2 text-xs text-kairo-ink-muted">{row.description || row.unlock || all[0]?.value}</span>}
 							{[primary, secondary].map(item => item && (
 								<span className="flex items-baseline justify-between gap-2 text-xs" key={item.key}>

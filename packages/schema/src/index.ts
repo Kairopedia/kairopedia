@@ -18,8 +18,8 @@ export {
 	verificationMetaSchema,
 } from './common.ts'
 export type { AccentColor, CatalogType, LocalizedText, OtherName, Platform } from './common.ts'
-export { appStoreListingSchema, gameSchema, releaseSchema } from './game.ts'
-export type { AppStoreListing, Game, Release } from './game.ts'
+export { appStoreListingSchema, editionSchema, gameSchema, releaseSchema } from './game.ts'
+export type { AppStoreListing, Edition, Game, Release } from './game.ts'
 export { devlogFrontmatterSchema, gameBasicsSchema, guideFrontmatterSchema, newsFrontmatterSchema } from './guide.ts'
 export type { DevlogFrontmatter, GuideFrontmatter, NewsFrontmatter } from './guide.ts'
 export {
