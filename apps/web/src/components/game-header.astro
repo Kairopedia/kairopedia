@@ -23,7 +23,7 @@ import { CATALOG_TYPE_LABELS, formatTag, getPrimaryGenre, pickText, PLATFORM_LAB
 import { formatNumber } from '@/lib/site'
 
 interface Props {
-	activeTab: 'catalog' | 'combos' | 'faq' | 'guides' | 'overview' | 'prices'
+	activeTab: 'catalog' | 'combos' | 'faq' | 'guides' | 'layouts' | 'overview' | 'prices'
 	bundle: GameBundle
 	/** A catalog entry's own page, which sits under the catalog. */
 	entry?: { href: string, name: string }
@@ -51,6 +51,7 @@ const showCombos = !basicOnly && game.hasCombos
 const showCatalog = !basicOnly && stats.catalogItemCount > 0
 const showFaq = !basicOnly && faqCount > 0
 const showGuides = !basicOnly && guideCount > 0
+const showLayouts = !basicOnly && bundle.layouts.length > 0
 const showPrices = game.releases.some(item => item.url)
 const catalogTabs = activeTab === 'catalog'
 	? game.catalogTypes.flatMap((type) => {
@@ -59,7 +60,7 @@ const catalogTabs = activeTab === 'catalog'
 		})
 	: []
 const toolTab = activeTab !== 'overview' && activeTab !== 'guides'
-const toolLabels = { catalog: '游戏资料', combos: comboTabLabel, faq: '玩法问答', prices: '版本与价格' }
+const toolLabels = { catalog: '游戏资料', combos: comboTabLabel, faq: '玩法问答', layouts: '布局规划', prices: '版本与价格' }
 ---
 
 <div class={`
@@ -306,7 +307,7 @@ const toolLabels = { catalog: '游戏资料', combos: comboTabLabel, faq: '玩�
 			</div>
 		</div>
 
-		{(showCatalog || showPrices || showCombos || showFaq || showGuides) && (
+		{(showCatalog || showPrices || showCombos || showLayouts || showFaq || showGuides) && (
 			<nav
 				class={cn(
 					tabsListVariants({ variant: 'underline' }),
@@ -350,6 +351,14 @@ const toolLabels = { catalog: '游戏资料', combos: comboTabLabel, faq: '玩�
 					>
 						<span class="max-sm:max-w-[9em] max-sm:truncate" title={comboTabLabel}>{comboTabLabel}</span>
 					</a>
+				)}
+
+				{showLayouts && (
+					<a
+						class={cn(tabsTabVariants({ variant: 'underline' }), accentStyle.tabActive)}
+						data-active={activeTab === 'layouts' ? '' : undefined}
+						href={`/games/${game.id}/layouts`}
+					>布局规划</a>
 				)}
 
 				{showFaq && (

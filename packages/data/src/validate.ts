@@ -1,6 +1,6 @@
 import type { Dirent } from 'node:fs'
 
-import type { CatalogFile, CatalogType, CombosFile, Game, OfficialMedia } from '@kairopedia/schema'
+import type { CatalogFile, CatalogType, CombosFile, Game, LayoutFile, OfficialMedia } from '@kairopedia/schema'
 
 import { existsSync } from 'node:fs'
 import { readdir, readFile } from 'node:fs/promises'
@@ -8,7 +8,7 @@ import path from 'node:path'
 import process from 'node:process'
 import { fileURLToPath } from 'node:url'
 
-import { catalogFileSchema, combosFileSchema, gameSchema, officialMediaSchema } from '@kairopedia/schema'
+import { catalogFileSchema, combosFileSchema, gameSchema, layoutFileSchema, officialMediaSchema } from '@kairopedia/schema'
 
 const currentDir = path.dirname(fileURLToPath(import.meta.url))
 
@@ -61,6 +61,8 @@ export interface GameBundle {
 	catalogs: Partial<Record<CatalogType, CatalogFile>>
 	combos: CombosFile | null
 	game: Game
+	/** Grid layouts from `layouts/*.json`, in file name order. */
+	layouts: LayoutFile[]
 	official: null | OfficialMedia
 }
 
@@ -102,6 +104,63 @@ async function readJsonFile(filePath: string): Promise<{ data?: unknown, error?:
 	catch (error) {
 		return { error: error instanceof Error ? error.message : String(error) }
 	}
+}
+
+/** Sizes in the catalogs read "2×1"; a placed tile may be turned, so either orientation fits. */
+function catalogSize(value: unknown): [number, number] | undefined {
+	const match = typeof value === 'string' ? /^(\d+)\s*[×x]\s*(\d+)$/.exec(value.trim()) : null
+	return match ? [Number(match[1]), Number(match[2])] : undefined
+}
+
+function layoutIssues(layout: LayoutFile, gameId: string, catalogIdSets: Map<CatalogType, Set<string>>, catalogs: Partial<Record<CatalogType, CatalogFile>>): string[] {
+	const issues: string[] = []
+	if (layout.game !== gameId) {
+		issues.push(`layout.game "${layout.game}" does not match "${gameId}"`)
+	}
+	const { h: gridH, w: gridW } = layout.grid
+	const outside = ({ h, w, x, y }: { h: number, w: number, x: number, y: number }) => x + w > gridW || y + h > gridH
+	const checkRef = (ref: { id: string, type: CatalogType } | undefined, where: string) => {
+		if (ref && !catalogIdSets.get(ref.type)?.has(ref.id)) {
+			issues.push(`${where} references unknown ${ref.type} id "${ref.id}"`)
+		}
+	}
+
+	const zoneIds = new Set<string>()
+	for (const zone of layout.zones) {
+		if (zoneIds.has(zone.id)) {
+			issues.push(`Duplicate zone id "${zone.id}"`)
+		}
+		zoneIds.add(zone.id)
+		if (outside(zone)) {
+			issues.push(`Zone "${zone.id}" runs past the ${gridW}×${gridH} grid`)
+		}
+		checkRef(zone.floor, `Zone "${zone.id}" floor`)
+	}
+
+	const taken = new Map<string, number>()
+	layout.tiles.forEach((tile, index) => {
+		const where = `Tile ${index} (${tile.label ?? tile.ref?.id})`
+		if (outside(tile)) {
+			issues.push(`${where} runs past the ${gridW}×${gridH} grid`)
+		}
+		checkRef(tile.ref, where)
+		const size = tile.ref && catalogSize(catalogs[tile.ref.type]?.items.find(item => item.id === tile.ref?.id)?.stats?.size)
+		if (size && !((size[0] === tile.w && size[1] === tile.h) || (size[0] === tile.h && size[1] === tile.w))) {
+			issues.push(`${where} is ${tile.w}×${tile.h}, but the catalog size is ${size[0]}×${size[1]}`)
+		}
+		for (let dy = 0; dy < tile.h; dy += 1) {
+			for (let dx = 0; dx < tile.w; dx += 1) {
+				const cell = `${tile.x + dx},${tile.y + dy}`
+				const other = taken.get(cell)
+				if (other !== undefined) {
+					issues.push(`${where} overlaps tile ${other} at ${cell}`)
+					return
+				}
+				taken.set(cell, index)
+			}
+		}
+	})
+	return issues
 }
 
 export async function validateGamesDir(gamesDir = GAMES_DIR, assetsDir = ASSETS_DIR): Promise<ValidationResult> {
@@ -413,7 +472,38 @@ export async function validateGamesDir(gamesDir = GAMES_DIR, assetsDir = ASSETS_
 			})
 		}
 
-		bundles.push({ catalogs, combos, game, official })
+		const layouts: LayoutFile[] = []
+		const layoutDir = path.join(dirPath, 'layouts')
+		const layoutFiles = existsSync(layoutDir)
+			? (await readdir(layoutDir)).filter(name => name.endsWith('.json')).toSorted()
+			: []
+		const layoutIds = new Set<string>()
+		for (const fileName of layoutFiles) {
+			const layoutRel = rel(path.posix.join('layouts', fileName))
+			const raw = await readJsonFile(path.join(layoutDir, fileName))
+			if (raw.error !== undefined) {
+				issues.push({ file: layoutRel, message: `Invalid JSON: ${raw.error}` })
+				continue
+			}
+			const parsedLayout = layoutFileSchema.safeParse(raw.data)
+			if (!parsedLayout.success) {
+				for (const err of parsedLayout.error.issues) {
+					issues.push({ file: layoutRel, message: `${err.path.join('.') || '(root)'}: ${err.message}` })
+				}
+				continue
+			}
+			const layout = parsedLayout.data
+			if (layoutIds.has(layout.id)) {
+				issues.push({ file: layoutRel, message: `Duplicate layout id "${layout.id}"` })
+			}
+			layoutIds.add(layout.id)
+			for (const message of layoutIssues(layout, game.id, catalogIdSets, catalogs)) {
+				issues.push({ file: layoutRel, message })
+			}
+			layouts.push(layout)
+		}
+
+		bundles.push({ catalogs, combos, game, layouts, official })
 	}
 
 	return { bundles, issues }

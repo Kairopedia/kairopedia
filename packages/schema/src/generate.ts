@@ -7,6 +7,7 @@ import { z } from 'zod'
 import { catalogFileSchema } from './catalog.ts'
 import { combosFileSchema } from './combo.ts'
 import { gameSchema } from './game.ts'
+import { layoutFileSchema } from './layout.ts'
 import { officialMediaSchema } from './official.ts'
 
 const currentDir = path.dirname(fileURLToPath(import.meta.url))
@@ -14,6 +15,7 @@ const outDir = path.resolve(currentDir, '../schemas')
 
 const targets = [
 	{ name: 'game.schema.json', schema: gameSchema },
+	{ name: 'layout.schema.json', schema: layoutFileSchema },
 	{ name: 'catalog.schema.json', schema: catalogFileSchema },
 	{ name: 'combos.schema.json', schema: combosFileSchema },
 	{ name: 'official.schema.json', schema: officialMediaSchema },
