@@ -11,6 +11,7 @@ import { fileURLToPath } from 'node:url'
 import { catalogFileSchema, combosFileSchema, gameSchema, layoutFileSchema, officialMediaSchema } from '@kairopedia/schema'
 import { canRotate, resolveAreas, terrainAllows } from '@kairopedia/schema/grid'
 
+import { restaurantDebris, restaurantRules } from './maps/baratie.ts'
 import { floors } from './maps/floors.ts'
 import { regions } from './maps/regions.ts'
 import { stages } from './maps/stages.ts'
@@ -131,6 +132,9 @@ function layoutIssues(layout: LayoutFile, game: Game, catalogIdSets: Map<Catalog
 		issues.push(`Unknown or mismatched layout preset "${layout.preset}"`)
 	}
 	const blocked = new Set(preset?.blocked.map(cell => `${cell.x},${cell.y}`))
+	if (layout.obstacles && !preset?.obstacle) {
+		issues.push('No removable obstacles on this map')
+	}
 	const open = resolveAreas(preset, layout.open ?? [])
 	if (layout.open && open.length !== layout.open.length) {
 		issues.push('Unknown, duplicate or inaccessible layout area')
@@ -167,7 +171,12 @@ function layoutIssues(layout: LayoutFile, game: Game, catalogIdSets: Map<Catalog
 			issues.push(`${where} must be a 1×1 ${game.layoutMarkerType} marker`)
 		}
 		const size = tile.ref && catalogSize(catalogs[tile.ref.type]?.items.find(item => item.id === tile.ref?.id)?.stats?.size)
-		if (size && !((size[0] === tile.w && size[1] === tile.h) || (canRotate(game.id) && size[0] === tile.h && size[1] === tile.w))) {
+		const key = tile.ref && `${tile.ref.type}:${tile.ref.id}`
+		const rotation = canRotate(game.id, key, game.layoutRules)
+		if (tile.turned && (!key || !game.layoutRules?.rotate || !rotation || tile.w !== tile.h)) {
+			issues.push(`${where} cannot use a square facing marker`)
+		}
+		if (size && !((size[0] === tile.w && size[1] === tile.h) || (rotation && size[0] === tile.h && size[1] === tile.w))) {
 			issues.push(`${where} is ${tile.w}×${tile.h}, but the catalog size is ${size[0]}×${size[1]}`)
 		}
 		for (let dy = 0; dy < tile.h; dy += 1) {
@@ -185,8 +194,8 @@ function layoutIssues(layout: LayoutFile, game: Game, catalogIdSets: Map<Catalog
 				taken.set(cell, index)
 			}
 		}
-		if (!terrainAllows(preset, open, tile)) {
-			issues.push(`${where} crosses locked land or different elevations`)
+		if (!terrainAllows(preset, open, tile, key, layout.obstacles)) {
+			issues.push(`${where} crosses locked land, incompatible terrain or different elevations`)
 		}
 	})
 	return issues
@@ -261,6 +270,14 @@ export async function validateGamesDir(gamesDir = GAMES_DIR, assetsDir = ASSETS_
 		}
 
 		const game = parsedGame.data
+		if (game.id === 'one-piece-grand-gourmet') {
+			game.layoutRules = restaurantRules
+			for (const preset of game.layoutPresets ?? []) {
+				if (preset.id.startsWith('baratie-')) {
+					Object.assign(preset, restaurantDebris(preset))
+				}
+			}
+		}
 		if (game.id !== dirName) {
 			issues.push({
 				file: rel('game.json'),
@@ -404,6 +421,16 @@ export async function validateGamesDir(gamesDir = GAMES_DIR, assetsDir = ASSETS_
 
 		if (game.layoutMarkerType && !game.catalogTypes.includes(game.layoutMarkerType)) {
 			issues.push({ file: rel('game.json'), message: `Unknown layoutMarkerType "${game.layoutMarkerType}"` })
+		}
+		const ruleKeys = [
+			...game.layoutRules?.rotate ?? [],
+			...game.layoutRules?.keepLast ?? [],
+			...game.layoutPresets?.flatMap(preset => Object.values(preset.terrainOnly ?? {}).flat()) ?? [],
+		]
+		for (const key of new Set(ruleKeys)) {
+			if (!game.catalogTypes.some(type => key.startsWith(`${type}:`) && catalogIdSets.get(type)?.has(key.slice(type.length + 1)))) {
+				issues.push({ file: rel('game.json'), message: `Unknown layout rule piece "${key}"` })
+			}
 		}
 		for (const declaredType of game.catalogTypes) {
 			if (catalogs[declaredType] === undefined) {

@@ -5,11 +5,12 @@ import { MAX_SIDE, overlaps, resolveAreas, terrainAllows } from '@kairopedia/sch
 
 import { linkRect, resizeRects } from '@/lib/layout-coordinates'
 
-interface Tile extends Rect { key: string }
+interface Tile extends Rect { key: string, turned?: boolean }
 interface Zone extends Rect { floorKey?: string, label: string }
 
 export interface Board {
 	grid: { h: number, w: number }
+	obstacles?: boolean
 	open?: string[]
 	preset?: Preset | undefined
 	tiles: Tile[]
@@ -24,9 +25,13 @@ function inside({ h, w, x, y }: Rect, grid: Board['grid']) {
 	return [h, w, x, y].every(Number.isInteger) && h > 0 && w > 0 && x >= 0 && y >= 0 && x + w <= grid.w && y + h <= grid.h
 }
 
-export function fits(plan: Board, rect: Rect, ignore?: number): boolean {
-	return inside(rect, plan.grid) && terrainAllows(plan.preset, plan.open, rect)
+export function fits(plan: Board, rect: Tile, ignore?: number): boolean {
+	return inside(rect, plan.grid) && terrainAllows(plan.preset, plan.open, rect, rect.key, plan.obstacles)
 		&& plan.tiles.every((tile, index) => index === ignore || !overlaps(tile, rect))
+}
+
+export function isProtected(plan: Board, key: string, rules: Game['layoutRules']) {
+	return !!plan.preset && !!rules?.keepLast?.includes(key) && plan.tiles.filter(tile => tile.key === key).length === 1
 }
 
 export function changeBoard(plan: PlannerPlan, grid: Board['grid'], preset: Preset | undefined, anchor: Game['layoutAnchor'], open?: string[]): PlannerPlan {
@@ -35,9 +40,12 @@ export function changeBoard(plan: PlannerPlan, grid: Board['grid'], preset: Pres
 	const switching = plan.preset?.layer !== preset?.layer && (saved || (plan.preset && preset) || preset?.layer?.startsWith('store-'))
 	const source = switching ? saved : current
 	const next: PlannerPlan = { grid: { h: grid.h, w: grid.w }, preset, tiles: [], zones: [] }
+	if (preset?.obstacle) {
+		next.obstacles = preset.obstacle.locked || (source?.preset?.obstacle ? !!source.obstacles : true)
+	}
 	if (switching) {
 		next.layers = layers.filter(board => board !== source)
-		if (current.tiles.length || current.zones.length || current.open?.length) {
+		if (current.tiles.length || current.zones.length || current.open?.length || current.preset?.obstacle) {
 			next.layers.push(current)
 		}
 	}
@@ -68,10 +76,11 @@ export function counts(plan: PlannerPlan) {
 function pack(board: Board, anchor: Game['layoutAnchor']) {
 	const toLink = <T extends Rect>(rect: T) => linkRect(board.grid, rect, board.preset && anchor)
 	return {
+		b: board.obstacles || undefined,
 		g: [board.grid.w, board.grid.h] as const,
 		o: board.open,
 		p: board.preset?.id,
-		t: board.tiles.map(toLink).map(tile => [tile.key, tile.x, tile.y, tile.w, tile.h] as const),
+		t: board.tiles.map(toLink).map(tile => [tile.key, tile.x, tile.y, tile.w, tile.h, ...tile.turned ? [1] : []] as const),
 		z: board.zones.map(toLink).map(zone => [zone.x, zone.y, zone.w, zone.h, zone.label, zone.floorKey ?? ''] as const),
 	}
 }
@@ -103,13 +112,14 @@ function unpack(data: Packed, presets: Preset[], anchor: Game['layoutAnchor']): 
 	}
 	return {
 		grid,
+		...(preset?.obstacle && { obstacles: preset.obstacle.locked || data.b === true }),
 		...(preset?.areas && { open: resolveAreas(preset, data.o ?? []) }),
 		preset,
-		tiles: data.t.map(([key, x, y, w, h]) => {
+		tiles: data.t.map(([key, x, y, w, h, turned]) => {
 			if (typeof key !== 'string') {
 				throw new TypeError('Invalid piece')
 			}
-			return fromLink({ h, key, w, x, y })
+			return fromLink({ h, key, ...(turned === 1 && { turned: true }), w, x, y })
 		}),
 		zones: data.z.map(([x, y, w, h, label, floorKey]) => fromLink({ ...(floorKey && { floorKey }), h, label: String(label).slice(0, 20), w, x, y })),
 	}

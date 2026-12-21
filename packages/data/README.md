@@ -45,6 +45,10 @@ kairosoft-assets/                 # 私有子模块（© Kairosoft，不适用 C
 
 坐标从左上角 0 开始。`layer` 区分独立画布；同层切档按 `origin` 的差值平移，游轮 `insert` 记录从哪一行开始累计插入多少行。`blocked` 表示当前档不可用的格，`marks` 只标记地形或初始物件。城镇另用 `heights` 和 `water` 检查普通建筑的平地条件。`areas` 记录可选分区，由矩形并集构成；`requires` 中任一区已开即可，布局的 `open` 保存已开区 ID。自定义尺寸不继承地形和障碍。参见[坐标与障碍](layout-geometry.md)和[游戏内判定](layout-placement.md)，规划器不模拟剧情、费用、施工、住户及实时地形变化。
 
+`marks` 默认只提示。`terrainOnly` 按标记名列出允许覆盖的 `type:id`，检查设施所占的每一格。`obstacle.label` 指向成组清除的标记，`locked` 为真时不可清除。布局的 `obstacles: true` 表示保留这组障碍，旧链接未指定时按已清除处理，锁定档除外。固定的 `blocked` 不受影响。
+
+`layouts/start.json`（`id: start`）记录可手动载入的开局，和演示布局分开。`layoutRules.rotate` 是允许旋转的词条列表，`keepLast` 限制预设下单件拆除。长方形用宽高表示方向，正方形另用 `turned: true` 记录转向。海洋盛宴的两份列表与残骸坐标见 `src/maps/baratie.ts`。
+
 设施占地和地图大小分开记录。`demo` 的宽高只用于摆下示例，不能当成游戏地图尺寸。录入预设前先看[地图边界与扩建依据](layout-bounds.md)。以下列号从 1 开始，按词条来源定位到 Switch 英文表的行，不按图鉴顺序猜编号。
 
 | 作品 | 占地依据与限制 |

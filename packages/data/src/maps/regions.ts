@@ -338,9 +338,10 @@ export const regions: Record<string, NonNullable<Game['layoutPresets']>> = {
 			...cells('河道', [7, 0, 1, 7], [0, 7, 8, 1], [13, 0, 1, 16], [7, 16, 7, 1], [7, 17, 1, 11]),
 			...cells('入口', [10, 0, 3, 1]),
 		],
-		note: '相邻购地另需达成各区条件。河道可架桥。',
+		note: '相邻购地另需达成各区条件。河道仅允许放置桥梁。',
 		origin: { x: 0, y: 1 },
 		source: 'map00.map 第一、三层、place.txt、UpdateHiddenAreaState',
+		terrainOnly: { 河道: ['facility:facility-f16'] },
 		w: 28,
 	}],
 	'shiny-ski-resort': [

@@ -76,6 +76,9 @@
 			"type": "string",
 			"pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
 		},
+		"obstacles": {
+			"type": "boolean"
+		},
 		"open": {
 			"type": "array",
 			"items": {
@@ -172,6 +175,9 @@
 							"id",
 							"type"
 						]
+					},
+					"turned": {
+						"type": "boolean"
 					},
 					"w": {
 						"type": "integer",

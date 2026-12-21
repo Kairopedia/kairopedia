@@ -467,6 +467,21 @@
 					"note": {
 						"type": "string"
 					},
+					"obstacle": {
+						"type": "object",
+						"properties": {
+							"label": {
+								"type": "string",
+								"minLength": 1
+							},
+							"locked": {
+								"type": "boolean"
+							}
+						},
+						"required": [
+							"label"
+						]
+					},
 					"origin": {
 						"type": "object",
 						"properties": {
@@ -489,6 +504,19 @@
 					"source": {
 						"type": "string",
 						"minLength": 1
+					},
+					"terrainOnly": {
+						"type": "object",
+						"propertyNames": {
+							"type": "string"
+						},
+						"additionalProperties": {
+							"minItems": 1,
+							"type": "array",
+							"items": {
+								"type": "string"
+							}
+						}
 					},
 					"w": {
 						"type": "integer",
@@ -525,6 +553,23 @@
 					"source",
 					"w"
 				]
+			}
+		},
+		"layoutRules": {
+			"type": "object",
+			"properties": {
+				"keepLast": {
+					"type": "array",
+					"items": {
+						"type": "string"
+					}
+				},
+				"rotate": {
+					"type": "array",
+					"items": {
+						"type": "string"
+					}
+				}
 			}
 		},
 		"names": {

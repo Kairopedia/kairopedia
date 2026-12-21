@@ -93,29 +93,31 @@ const floorCategories = new Set(layouts.flatMap(layout => layout.zones.flatMap((
 })))
 const floorKeys = pieces.filter(piece => piece.category && floorCategories.has(piece.category)).map(piece => piece.key)
 
-const first = layouts[0]
-const seed: PlannerSeed | undefined = first && {
-	credit: {
-		author: first.credit.author,
-		...(first.credit.note && { note: first.credit.note }),
-		...(first.credit.url && { url: first.credit.url }),
-	},
-	demo: first.demo,
-	plan: {
-		grid: first.grid,
-		...(first.open && { open: first.open }),
-		preset: game.layoutPresets?.find(preset => preset.id === first.preset),
-		tiles: first.tiles.flatMap(tile => tile.ref ? [{ h: tile.h, key: `${tile.ref.type}:${tile.ref.id}`, w: tile.w, x: tile.x, y: tile.y }] : []),
-		zones: first.zones.map(zone => ({
-			...(zone.floor && { floorKey: `${zone.floor.type}:${zone.floor.id}` }),
-			h: zone.h,
-			label: pickText(zone.label) || zone.id,
-			w: zone.w,
-			x: zone.x,
-			y: zone.y,
-		})),
-	},
-	title: pickText(first.title),
+function toSeed(first: typeof layouts[number] | undefined): PlannerSeed | undefined {
+	return first && ({
+		credit: {
+			author: first.credit.author,
+			...(first.credit.note && { note: first.credit.note }),
+			...(first.credit.url && { url: first.credit.url }),
+		},
+		demo: first.demo,
+		plan: {
+			grid: first.grid,
+			...(first.obstacles && { obstacles: true }),
+			...(first.open && { open: first.open }),
+			preset: game.layoutPresets?.find(preset => preset.id === first.preset),
+			tiles: first.tiles.flatMap(({ h, ref, turned, w, x, y }) => ref ? [{ h, key: `${ref.type}:${ref.id}`, ...(turned && { turned }), w, x, y }] : []),
+			zones: first.zones.map(zone => ({
+				...(zone.floor && { floorKey: `${zone.floor.type}:${zone.floor.id}` }),
+				h: zone.h,
+				label: pickText(zone.label) || zone.id,
+				w: zone.w,
+				x: zone.x,
+				y: zone.y,
+			})),
+		},
+		title: pickText(first.title),
+	})
 }
 ---
 
@@ -153,7 +155,9 @@ const seed: PlannerSeed | undefined = first && {
 		pieces={pieces}
 		presets={game.layoutPresets?.map(packPreset)}
 		ratingLabels={ratingLabels}
-		seed={seed}
+		rules={game.layoutRules}
+		seed={toSeed(layouts.find(layout => layout.id !== 'start'))}
+		start={toSeed(layouts.find(layout => layout.id === 'start'))}
 		client:load
 	/>
 </BaseLayout>

@@ -18,7 +18,7 @@ function series(
 	sizes: Size[],
 	source: string,
 	originAt: (w: number, h: number, index: number) => { x: number, y: number },
-	options: { blocked?: Cell[], labels?: string[], marks?: Cell[], note?: string } = {},
+	options: { blocked?: Cell[], labels?: string[], marks?: Cell[], note?: string, obstacle?: (index: number) => { label: string, locked?: boolean } } = {},
 ) {
 	return sizes.map(([w, h], index) => {
 		const origin = originAt(w, h, index)
@@ -34,6 +34,7 @@ function series(
 			layer,
 			...(options.marks && { marks: local(options.marks) }),
 			...(options.note && { note: options.note }),
+			...(options.obstacle && { obstacle: options.obstacle(index) }),
 			origin,
 			source,
 			w,
@@ -145,6 +146,7 @@ export const stages: Record<string, NonNullable<Game['layoutPresets']>> = {
 		], 'Switch map00.mab、kenkyuu.txt 0–6', bottomRight(39, 39), {
 			marks: rectangle('河流', 20, 22, 20, 2),
 			note: '普通新档。购地两次后可研究推土机，完成后才能拆除自然河流。',
+			obstacle: index => ({ label: '河流', locked: index < 2 }),
 		}),
 		...series('shop', '商店', [[17, 17], [19, 19], [21, 21], [23, 23], [25, 25], [27, 27]], 'Switch GameMap.CheckLot2、kenkyuu.txt 10–14', bottomRight(28, 28)),
 	],
@@ -162,6 +164,7 @@ export const stages: Record<string, NonNullable<Game['layoutPresets']>> = {
 		blocked: rectangle('丘陵', 2, 19, 3, 4),
 		marks: [...rectangle('湖', 4, 27, 2, 5), ...rectangle('湖', 3, 28, 1, 2)],
 		note: '按 map02 标出不可拆的丘陵，初始湖泊可拆。',
+		obstacle: () => ({ label: '湖' }),
 	}),
 	'pocket-arcade-story': series('arcade', '游戏厅', [[6, 6], [11, 6], [11, 11], [14, 11], [14, 16], [17, 16]], 'Switch game.gmap、game_max.gmap、GameForm.ExtendStore', bottomRight(20, 19)),
 	'pool-slide-story': series('pool', '水上乐园', [

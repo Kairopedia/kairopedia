@@ -65,8 +65,10 @@ const gridPreset = z.object({
 	layer: slugSchema.optional(),
 	marks: z.array(cell).optional(),
 	note: z.string().optional(),
+	obstacle: z.object({ label: z.string().min(1), locked: z.boolean().optional() }).optional(),
 	origin: z.object({ x: z.int(), y: z.int() }).optional(),
 	source: z.string().min(1),
+	terrainOnly: z.record(z.string(), z.array(z.string()).min(1)).optional(),
 	w: gridSide,
 	water: z.array(point).optional(),
 }).refine(({ areas = [], blocked, h, heights, insert, marks = [], w, water = [] }) => {
@@ -96,6 +98,10 @@ export const gameSchema = verificationMetaSchema.extend({
 	layoutMarkerType: catalogTypeSchema.optional(),
 	layoutNote: z.string().trim().min(1).optional(),
 	layoutPresets: z.array(gridPreset).min(1).refine(list => new Set(list.map(p => p.id)).size === list.length, 'Duplicate layout preset').optional(),
+	layoutRules: z.object({
+		keepLast: z.array(z.string()).optional(),
+		rotate: z.array(z.string()).optional(),
+	}).optional(),
 	names: localizedTextSchema,
 	otherNames: z.array(otherNameSchema).default([]),
 	releases: z.array(releaseSchema).default([]),
