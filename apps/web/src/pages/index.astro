@@ -26,6 +26,7 @@ import {
 import { getExplorerGames, getGameCategories } from '@/lib/game-list'
 import { getPrimaryGenre, isGenreTag, pickText, PLATFORM_LABELS } from '@/lib/i18n'
 import { getNews } from '@/lib/news'
+import { playFilters } from '@/lib/play-filters'
 import { formatDate, formatNumber } from '@/lib/site'
 
 const games = await getAllGames()
@@ -56,9 +57,15 @@ for (const bundle of mainGames) {
 	totalItems += getGameStats(bundle).catalogItemCount
 }
 
+const explorerGames = await getExplorerGames()
+const shortcuts = (['light', 'cook', 'battle', 'shop'] as const).map(key => ({
+	games: explorerGames.filter(game => game.play?.styles.includes(key)),
+	key,
+}))
+
 // The homepage shows each category with a few games and links to its page.
 // A game appears once where possible, so later tiles skip games already shown above them.
-const categories = getGameCategories(await getExplorerGames())
+const categories = getGameCategories(explorerGames)
 const shownIds = new Set<string>()
 
 function pickGames(games: ExplorerGameItem[], count: number, rank: (game: ExplorerGameItem) => number = () => 0) {
@@ -347,6 +354,45 @@ for (const bundle of mainGames) {
 	>
 		<RecentFeed items={contentUpdates} totalDevlogCount={devlogs.length} totalNewsCount={news.length} />
 	</div>
+
+	<section class="mt-5 space-y-3" data-pagefind-ignore>
+		<a
+			class="
+				flex items-center justify-between font-pixel text-base text-kairo-ink no-underline
+				sm:text-lg
+			"
+			href="/games#all-games"
+		>
+			帮我选 <PixelArrowRightIcon className="size-3.5" />
+		</a>
+		<div class="
+			-mx-4 no-scrollbar flex snap-x snap-mandatory scroll-px-4 gap-2 overflow-x-auto px-4 pb-0.5
+			md:mx-0 md:grid md:grid-cols-4 md:gap-2.5 md:overflow-visible md:px-0 md:pb-0
+		"
+		>
+			{shortcuts.map(({ games, key }) => (
+				<a
+					class="
+						flex min-h-[90.5px] w-40 shrink-0 pixel-window-hover snap-start flex-col justify-between bg-kairo-paper/85 px-3
+						py-2.5 no-underline
+						hover:no-underline
+						md:w-auto
+					"
+					href={`/games?play=${key}#all-games`}
+				>
+					<div class="flex items-center gap-1">
+						{games.slice(0, 3).map(game => (
+							<GameIcon alt="" className="size-7 rounded-[4px]" src={game.iconUrl} />
+						))}
+						<span class="ml-auto text-xs text-kairo-ink-muted">{games.length} 款</span>
+					</div>
+					<div class="flex items-center justify-between font-pixel text-sm text-kairo-ink">
+						{playFilters[key]} <PixelArrowRightIcon className="size-3 text-kairo-amber-deep" />
+					</div>
+				</a>
+			))}
+		</div>
+	</section>
 
 	<!-- Category shelves: a few games each, linking to the category page -->
 	{shelves.map(shelf => (

@@ -45,6 +45,7 @@ import {
 	SERIES_LABELS,
 	STOREFRONT_LABELS,
 } from '@/lib/i18n'
+import { getEndingNote } from '@/lib/play-styles'
 import { formatDate, SITE } from '@/lib/site'
 
 export const getStaticPaths = (async () => {
@@ -68,6 +69,7 @@ const relatedGuides = (await getCollection(
 )).toSorted((a, b) => b.data.date.getTime() - a.data.date.getTime())
 
 const title = pickText(game.names)
+const endingNote = getEndingNote(game.id)
 const summary = pickText(game.summary) || `${title} 图鉴与攻略。`
 const accentStyle = ACCENT_STYLE[game.accent]
 const otherNames = getOtherNames(game)
@@ -469,6 +471,12 @@ const jsonLd = {
 
 					{game.summary && (
 						<p class="text-xs/relaxed text-kairo-ink-muted">{summary}</p>
+					)}
+					{endingNote && (
+						<div class="space-y-1.5">
+							<p class="font-pixel text-xs text-kairo-ink">能一直玩吗？</p>
+							<p class="text-xs/relaxed text-kairo-ink-muted">{endingNote}</p>
+						</div>
 					)}
 
 					<Separator dashed />

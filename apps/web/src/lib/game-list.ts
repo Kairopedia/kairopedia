@@ -12,6 +12,7 @@ import {
 	isBasicInfoOnlyGame,
 } from '@/lib/data'
 import { CATALOG_TYPE_LABELS, formatTag, isGenreTag, pickText } from '@/lib/i18n'
+import { getPlayProfile } from '@/lib/play-styles'
 
 export interface GameCategory {
 	games: ExplorerGameItem[]
@@ -49,6 +50,7 @@ function toExplorerGame(bundle: GameBundle): ExplorerGameItem {
 		name: pickText(bundle.game.names),
 		namesSearch,
 		platforms: bundle.game.releases.map(item => item.platform),
+		play: getPlayProfile(bundle.game),
 		releaseMonth: release.month ?? '待补录',
 		releaseYear: release.year ?? '----',
 		sortKey: release.sortKey,

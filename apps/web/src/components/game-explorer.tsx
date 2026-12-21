@@ -1,10 +1,14 @@
 import type { AccentColor, Platform } from '@kairopedia/schema'
 
+import type { Preference } from '@/lib/play-filters'
+import type { getPlayProfile } from '@/lib/play-styles'
+
 import {
 	Badge,
 	Button,
 	Card,
 	CardContent,
+	EditorSticker,
 	Empty,
 	EmptyAction,
 	EmptyDescription,
@@ -16,6 +20,8 @@ import {
 	Pagination,
 	PaginationContent,
 	PaginationItem,
+	PixelArrowRightIcon,
+	PixelCheckIcon,
 	PixelChevronLeftIcon,
 	PixelChevronRightIcon,
 	PixelCloseIcon,
@@ -37,9 +43,10 @@ import {
 	SheetTitle,
 	SheetTrigger,
 } from '@kairopedia/ui'
-import { useMemo, useState } from 'react'
+import { useMemo, useState, useSyncExternalStore } from 'react'
 
 import { formatTag, getPrimaryGenre, PLATFORM_LABELS } from '@/lib/i18n'
+import { matchesPreferences, playFilters, playGroups, preferences, togglePreference } from '@/lib/play-filters'
 import { formatNumber } from '@/lib/site'
 
 export interface ExplorerGameItem {
@@ -55,6 +62,7 @@ export interface ExplorerGameItem {
 	name: string
 	namesSearch: string
 	platforms: Platform[]
+	play?: ReturnType<typeof getPlayProfile>
 	releaseMonth: string
 	releaseYear: string
 	sortKey: string
@@ -68,6 +76,8 @@ interface GameExplorerProps {
 }
 
 const PAGE_SIZE = 24
+const NO_PREFERENCES: Preference[] = []
+const subscribeHydration = () => () => {}
 
 const PLATFORM_ORDER: Platform[] = [
 	'ios',
@@ -91,6 +101,24 @@ export function GameExplorer({ games, title, yearRange }: GameExplorerProps) {
 	const [selectedYear, setSelectedYear] = useState<string>('all')
 	const [page, setPage] = useState(1)
 	const [showAll, setShowAll] = useState(false)
+	const available = preferences.filter(key => games.some(game => game.play?.styles.includes(key)))
+	const ready = useSyncExternalStore(subscribeHydration, () => true, () => false)
+	const [choices, setChoices] = useState<Preference[]>(() => {
+		const params = new URLSearchParams(import.meta.env.SSR ? '' : window.location.search).getAll('play')
+		return available.filter(key => params.includes(key)).reduce<Preference[]>(togglePreference, [])
+	})
+	const selected = ready ? choices : NO_PREFERENCES
+	const price = selected.find(key => key === 'paid' || key === 'free')
+	const hasPreferences = selected.length > (price ? 1 : 0)
+
+	function updatePreferences(next: Preference[]) {
+		setChoices(next)
+		setPage(1)
+		const url = new URL(window.location.href)
+		url.searchParams.delete('play')
+		for (const key of next) url.searchParams.append('play', key)
+		window.history.replaceState(window.history.state, '', url)
+	}
 
 	const availablePlatforms = useMemo(() => {
 		const set = new Set<Platform>()
@@ -128,11 +156,12 @@ export function GameExplorer({ games, title, yearRange }: GameExplorerProps) {
 	}, [games])
 
 	const activeFilterCount = (query.trim() ? 1 : 0)
+		+ selected.length
 		+ (selectedPlatform !== 'all' ? 1 : 0)
 		+ (selectedTag !== 'all' ? 1 : 0)
 		+ (selectedYear !== 'all' ? 1 : 0)
 
-	const filteredGames = useMemo(() => {
+	const candidates = useMemo(() => {
 		const keyword = query.trim().toLowerCase()
 		return games
 			.filter((game) => {
@@ -162,6 +191,8 @@ export function GameExplorer({ games, title, yearRange }: GameExplorerProps) {
 			})
 	}, [games, order, query, selectedPlatform, selectedTag, selectedYear])
 
+	const filteredGames = useMemo(() => candidates.filter(game => matchesPreferences(game.play?.styles, selected)), [candidates, selected])
+
 	const totalPages = Math.max(1, Math.ceil(filteredGames.length / PAGE_SIZE))
 	const safePage = Math.min(page, totalPages)
 
@@ -179,6 +210,8 @@ export function GameExplorer({ games, title, yearRange }: GameExplorerProps) {
 	}
 
 	function updatePlatform(next: 'all' | Platform) {
+		if (price && next !== 'ios' && next !== 'all')
+			updatePreferences(togglePreference(selected, price))
 		setSelectedPlatform(next)
 		setPage(1)
 	}
@@ -194,11 +227,11 @@ export function GameExplorer({ games, title, yearRange }: GameExplorerProps) {
 	}
 
 	function clearFilters() {
+		updatePreferences([])
 		setQuery('')
 		setSelectedPlatform('all')
 		setSelectedTag('all')
 		setSelectedYear('all')
-		setPage(1)
 	}
 
 	function goToPage(nextPage: number) {
@@ -209,9 +242,87 @@ export function GameExplorer({ games, title, yearRange }: GameExplorerProps) {
 		}
 	}
 
+	function preferenceButton(key: Preference) {
+		const active = selected.includes(key)
+		const next = togglePreference(selected, key)
+		const count = active ? filteredGames.length : candidates.filter(game => matchesPreferences(game.play?.styles, next)).length
+		return (
+			<Button
+				aria-pressed={active}
+				className="h-10 min-w-0 justify-between gap-1 px-2.5"
+				disabled={!active && count === 0}
+				key={key}
+				onClick={() => updatePreferences(next)}
+				variant={active ? 'primary' : 'outline'}
+			>
+				{playFilters[key]}
+				{active ? <PixelCheckIcon className="size-3" /> : <span className="font-pixel-en text-[10px] text-kairo-ink-muted">{count}</span>}
+			</Button>
+		)
+	}
+
+	const preferenceButtons = playGroups.map(({ keys, label, multiple }) => {
+		const options = keys.filter(key => available.includes(key))
+		if (!options.length)
+			return null
+		return (
+			<div
+				className="
+					space-y-1.5
+					@3xl:flex @3xl:items-center @3xl:gap-4 @3xl:space-y-0
+				"
+				aria-label={label}
+				key={label}
+				role="group"
+			>
+				<div className="
+					flex items-center gap-2
+					@3xl:w-24 @3xl:shrink-0
+				"
+				>
+					<span className="font-pixel text-sm">{label}</span>
+					<span className="text-xs text-kairo-ink-muted">{multiple ? '多选' : '单选'}</span>
+				</div>
+				<div className="
+					flex flex-wrap gap-1.5
+					@sm:gap-2
+				"
+				>
+					{options.map(preferenceButton)}
+				</div>
+			</div>
+		)
+	})
+
 	return (
 		<section className="scroll-mt-20 space-y-4" id="all-games" data-pagefind-ignore>
-			{/* Row 1: Page Title + Desktop Select Filters + Sort + Filter Sheet */}
+			{available.length > 0 && (
+				<Card className="@container overflow-hidden">
+					<CardContent className="p-0">
+						<div className="
+							flex items-center gap-2 border-b border-kairo-border-hairline bg-kairo-amber-soft/45 px-3 py-2
+							sm:px-4
+						"
+						>
+							<EditorSticker className="size-7" name="magnifier" />
+							<h2 className="font-pixel text-base text-kairo-ink">帮我选</h2>
+							<span aria-live="polite" className="ml-auto text-xs text-kairo-ink-muted">{hasPreferences ? `符合条件的 ${filteredGames.length} 款` : '玩法满足任一项，其他条件同时满足'}</span>
+							{hasPreferences && <Button onClick={() => updatePreferences(price ? [price] : [])} size="xs" variant="link">重置</Button>}
+						</div>
+						<div className="
+							space-y-3.5 p-3
+							sm:p-4
+						"
+						>
+							{preferenceButtons}
+							<p className="text-xs/relaxed text-kairo-ink-muted">
+								数字表示选择该项后的匹配数量。「布局要求低」包含「基本无需布局」。
+								{hasPreferences && '布局或难度评价不一的作品，仅在未限定该项时显示。'}
+							</p>
+						</div>
+					</CardContent>
+				</Card>
+			)}
 			<div className="flex flex-wrap items-center justify-between gap-2.5">
 				<div className="flex min-w-0 items-baseline gap-2">
 					<h1 className="
@@ -219,14 +330,14 @@ export function GameExplorer({ games, title, yearRange }: GameExplorerProps) {
 						sm:text-2xl
 					"
 					>
-						{title}
+						{hasPreferences && title === '全部作品' ? '推荐作品' : title}
 					</h1>
 					<span className="font-pixel-en text-xs text-kairo-ink-muted">
 						{filteredGames.length === games.length
 							? games.length
 							: `${filteredGames.length} / ${games.length}`}
 					</span>
-					{yearRange && (
+					{yearRange && !hasPreferences && (
 						<span className="
 							hidden font-pixel-en text-[11px] text-kairo-ink-muted/75
 							sm:inline
@@ -349,15 +460,21 @@ export function GameExplorer({ games, title, yearRange }: GameExplorerProps) {
 							<SheetHeader>
 								<SheetTitle>筛选开罗作品</SheetTitle>
 								<SheetDescription>
-									按名称关键词、题材分类、发售年份或支持平台快速收敛
-									{' '}
-									{games.length}
-									{' '}
-									款现代收录作品。
+									按名称、题材、平台和年份缩小范围。
 								</SheetDescription>
 							</SheetHeader>
 
 							<SheetBody className="space-y-4">
+								{hasPreferences && (
+									<div className="flex flex-wrap gap-2">
+										{selected.filter(key => key !== price).map(key => (
+											<Button aria-label={`移除${playFilters[key]}`} key={key} onClick={() => updatePreferences(togglePreference(selected, key))} variant="outline">
+												{playFilters[key]}
+												<PixelCloseIcon className="size-3" />
+											</Button>
+										))}
+									</div>
+								)}
 								<div className="space-y-1.5">
 									<p className="font-pixel text-xs text-kairo-ink-muted">关键词</p>
 									<InputGroup className="h-9 w-full">
@@ -431,6 +548,26 @@ export function GameExplorer({ games, title, yearRange }: GameExplorerProps) {
 									</div>
 								</div>
 
+								{(selectedPlatform === 'all' || selectedPlatform === 'ios') && availablePlatforms.includes('ios') && (
+									<div className="space-y-2">
+										<p className="font-pixel text-xs text-kairo-ink-muted">iOS 简中普通版（不含 DX、SP 和订阅版）</p>
+										<div className="flex flex-wrap gap-2">
+											{preferenceButton('free')}
+											{preferenceButton('paid')}
+										</div>
+										<p className="text-xs/relaxed text-kairo-ink-muted">
+											iOS 免费版通常需联网，付费版购买后一般可离线玩。
+											<a className="underline" href="https://wikiwiki.jp/kairoparknew/others/ja-faqs#QA040500" rel="noreferrer" target="_blank">联网说明</a>
+										</p>
+									</div>
+								)}
+								{selectedPlatform === 'android' && (
+									<p className="text-xs/relaxed text-kairo-ink-muted">
+										Android 免费版通常需联网，付费版首次启动及后续部分启动也需
+										<a className="underline" href="https://kairopark.jp/android/faq.html#licence" rel="noreferrer" target="_blank">联网验证</a>
+										。
+									</p>
+								)}
 								<div className="space-y-2">
 									<p className="font-pixel text-xs text-kairo-ink-muted">发售年份</p>
 									<div className="flex flex-wrap gap-1.5">
@@ -483,8 +620,15 @@ export function GameExplorer({ games, title, yearRange }: GameExplorerProps) {
 			</div>
 
 			{/* Active filter summary pills (query / tag / platform / year) */}
-			{activeFilterCount > 0 && (
+			{(price || activeFilterCount > selected.length) && (
 				<div className="flex flex-wrap items-center gap-1.5">
+					{price && (
+						<Button onClick={() => updatePreferences(togglePreference(selected, price))} size="xs" variant="outline">
+							{playFilters[price]}
+							{' '}
+							<PixelCloseIcon className="size-3" />
+						</Button>
+					)}
 					{query.trim() && (
 						<button
 							className="
@@ -555,7 +699,7 @@ export function GameExplorer({ games, title, yearRange }: GameExplorerProps) {
 				? (
 						<Empty>
 							<EmptyTitle>没有符合条件的作品</EmptyTitle>
-							<EmptyDescription>尝试清空关键词或切换其他平台、年份与题材标签。</EmptyDescription>
+							<EmptyDescription>试试取消一项偏好，或放宽平台、年份和题材限制。</EmptyDescription>
 							{activeFilterCount > 0 && (
 								<EmptyAction>
 									<Button onClick={clearFilters} size="sm" variant="primary">
@@ -566,15 +710,20 @@ export function GameExplorer({ games, title, yearRange }: GameExplorerProps) {
 						</Empty>
 					)
 				: (
-						<ul className="
-							grid grid-cols-2 gap-3
-							sm:grid-cols-3 sm:gap-3.5
-							lg:grid-cols-4
-						"
+						<ul className={hasPreferences
+							? `
+								grid gap-3
+								md:grid-cols-2
+							`
+							: `
+								grid grid-cols-2 gap-3
+								sm:grid-cols-3 sm:gap-3.5
+								lg:grid-cols-4
+							`}
 						>
 							{visibleGames.map(game => (
 								<li className="min-w-0" key={game.id}>
-									<GameCard game={game} />
+									{hasPreferences && game.play ? <Recommendation game={game} play={game.play} selected={selected} /> : <GameCard game={game} />}
 								</li>
 							))}
 						</ul>
@@ -663,6 +812,54 @@ export function GameExplorer({ games, title, yearRange }: GameExplorerProps) {
 				</div>
 			)}
 		</section>
+	)
+}
+
+function Recommendation({ game, play, selected }: { game: ExplorerGameItem, play: NonNullable<ExplorerGameItem['play']>, selected: Preference[] }) {
+	const layout = play.layout === 'mixed' ? '布局评价不一' : playFilters[play.layout]
+	const difficulty = play.difficulty === 'mixed' ? '难度评价不一' : playFilters[play.difficulty]
+	return (
+		<Card className="h-full">
+			<CardContent className="space-y-2 p-3.5">
+				<a
+					className="
+						group flex gap-3 no-underline
+						hover:no-underline
+					"
+					href={`/games/${game.id}`}
+				>
+					<GameIcon alt="" className="size-13 shrink-0" src={game.iconUrl} />
+					<div className="min-w-0 flex-1 space-y-1.5">
+						<div className="flex items-center justify-between gap-2">
+							<h3 className="
+								text-sm font-semibold
+								group-hover:text-kairo-amber-deep
+							"
+							>
+								{game.name}
+							</h3>
+							<PixelArrowRightIcon className="size-3.5 shrink-0 text-kairo-amber-deep" />
+						</div>
+						<p className="text-[13px]/relaxed text-kairo-ink-muted">{play.reason}</p>
+						<div className="flex flex-wrap gap-1 pt-1">
+							{play.modes.map(key => <Badge key={key} size="sm" variant={selected.includes(key) ? 'amber' : 'default'}>{playFilters[key]}</Badge>)}
+							<Badge size="sm" variant={selected.some(key => key === play.layout || key === 'light') ? 'amber' : 'default'}>{layout}</Badge>
+							<Badge size="sm" variant={play.difficulty !== 'mixed' && selected.includes(play.difficulty) ? 'amber' : 'default'}>{difficulty}</Badge>
+						</div>
+					</div>
+				</a>
+				<details className="border-t border-kairo-border-hairline text-xs/relaxed text-kairo-ink-muted">
+					<summary className="cursor-pointer py-2 font-pixel text-kairo-amber-deep">
+						推荐依据
+						<span className="sr-only">
+							：
+							{game.name}
+						</span>
+					</summary>
+					<p>{play.evidence}</p>
+				</details>
+			</CardContent>
+		</Card>
 	)
 }
 
