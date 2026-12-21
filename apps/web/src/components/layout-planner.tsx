@@ -83,7 +83,7 @@ const RATING_BADGE: Record<ComboRating, NonNullable<BadgeProps['variant']>> = {
 }
 
 const MIN_SIDE = 4
-const MAX_SIDE = 60
+const MAX_SIDE = 70
 const CELL_REM = 2.25
 
 function categoryHue(category = ''): number {

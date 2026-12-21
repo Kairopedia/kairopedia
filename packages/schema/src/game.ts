@@ -45,7 +45,7 @@ export const editionSchema = verificationMetaSchema.extend({
 	summary: localizedTextSchema.optional(),
 })
 
-const gridSide = z.number().int().min(4).max(60)
+const gridSide = z.number().int().min(4).max(70)
 const gridPreset = z.object({
 	blocked: z.array(z.object({
 		label: z.string().min(1),
