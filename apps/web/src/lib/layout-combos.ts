@@ -8,6 +8,7 @@ export interface PlannerCombo {
 	bonus?: string
 	/** The floor its zone must have, such as tatami. */
 	floorKey?: string
+	id: string
 	keys: string[]
 	name?: string
 	/** A condition or a tip beyond the range, such as the floor of the mall it does best on. */

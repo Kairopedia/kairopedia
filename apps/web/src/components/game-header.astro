@@ -20,6 +20,7 @@ import { getCollection } from 'astro:content'
 
 import { getComboTabLabel, getGameIconUrl, getGameStats, getInitialRelease, getPlatformBadges, isBasicInfoOnlyGame, isNonZhHansGame, isRetroGame } from '@/lib/data'
 import { CATALOG_TYPE_LABELS, formatTag, getPrimaryGenre, pickText, PLATFORM_LABELS } from '@/lib/i18n'
+import { hasPlanner } from '@/lib/layout-catalog'
 import { formatNumber } from '@/lib/site'
 
 interface Props {
@@ -51,7 +52,7 @@ const showCombos = !basicOnly && game.hasCombos
 const showCatalog = !basicOnly && stats.catalogItemCount > 0
 const showFaq = !basicOnly && faqCount > 0
 const showGuides = !basicOnly && guideCount > 0
-const showLayouts = !basicOnly && (bundle.layouts.length > 0 || !!game.layoutPresets)
+const showLayouts = hasPlanner(bundle)
 const showPrices = game.releases.some(item => item.url)
 const catalogTabs = activeTab === 'catalog'
 	? game.catalogTypes.flatMap((type) => {

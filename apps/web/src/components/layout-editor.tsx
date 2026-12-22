@@ -5,7 +5,7 @@ import type { ViewportHandle } from '@/components/layout-board'
 import type { Mode, Selection } from '@/components/layout-stage'
 import type { Point } from '@/lib/layout-arrange'
 import type { Draft, Look } from '@/lib/layout-drafts'
-import type { PlannerGame } from '@/lib/layout-game'
+import type { ComboTarget, PlannerGame, Target } from '@/lib/layout-game'
 import type { Board, PlannerPlan, Tile } from '@/lib/layout-plan'
 
 import { alignedLift, overlaps, stationMap } from '@kairopedia/schema/grid'
@@ -21,9 +21,8 @@ import { Inspector } from '@/components/layout-inspector'
 import { MapPicker } from '@/components/layout-maps'
 import { PieceList } from '@/components/layout-pieces'
 import { Stage } from '@/components/layout-stage'
-import { arrange } from '@/lib/layout-arrange'
 import { rangeBox } from '@/lib/layout-combos'
-import { canTurn, comboNews, conflictsOn, extendRide, footprintsOf, freshPlan, goalStates, hasGround, inHand, isStore, misfit, piecesOn, putDown, removalError, switchMap, titleOf, turnsOf, unitOf } from '@/lib/layout-game'
+import { canTurn, comboNews, completeGoal, conflictsOn, extendRide, freshPlan, goalName, goalStates, hasGround, inHand, isStore, misfit, piecesOn, putDown, removalError, switchMap, titleOf, turnsOf, unitOf } from '@/lib/layout-game'
 import { blocksLowerFloor, counts, fits, moveRestriction } from '@/lib/layout-plan'
 import { restaurantFloor, terrainChange } from '@/lib/layout-terrain'
 import { boxOf, homeCell } from '@/lib/layout-view'
@@ -53,6 +52,8 @@ interface EditorProps {
 	/** Reports that another screen has taken the place of this one. */
 	onTurnPage: () => void
 	plan: PlannerPlan
+	/** What the player came to put on this map. It goes there once, on arrival. */
+	target?: Target | undefined
 }
 
 /** The map's name, and behind it everything about which map this is. */
@@ -93,7 +94,7 @@ function MapMenu({ game, onClear, onSwitch, plan }: {
 }
 
 /** Where a layout is planned: the board in the middle, what to put on it on one side, what it adds up to on the other. */
-export function Editor({ draft, game, look, onLeave, onLook, onTurnPage, plan: opened }: EditorProps) {
+export function Editor({ draft, game, look, onLeave, onLook, onTurnPage, plan: opened, target }: EditorProps) {
 	const { canRedo, canUndo, change, plan, redo, saved, settle, undo } = usePlan(game, opened, draft)
 	const [building, setBuilding] = useState<boolean>(() => history.state?.building === true)
 	const [mode, setMode] = useState<Mode>({ kind: 'select' })
@@ -113,6 +114,8 @@ export function Editor({ draft, game, look, onLeave, onLook, onTurnPage, plan: o
 	const floors = useMemo(() => preset && game.rules?.floorChange ? restaurantFloor(preset, tiles, game.rules) : undefined, [game, preset, tiles])
 	const footprint = mode.kind === 'place' ? inHand(game, plan, mode) : undefined
 	const picked = selection?.kind === 'tile' ? tiles[selection.index] : undefined
+	const wanted = useMemo(() => new Set(game.goals.flatMap(({ variants }, index) =>
+		target && ('goal' in target ? target.index === index : variants.some(({ keys }) => keys.includes(target.key))) ? [index] : [])), [game, target])
 
 	const tabs = [
 		...(states.length > 0 ? [{ label: '组合', value: 'goals' }] : []),
@@ -262,9 +265,13 @@ export function Editor({ draft, game, look, onLeave, onLook, onTurnPage, plan: o
 		if (mode.kind === 'terrain') {
 			return terrainChange(plan, mode.tool, box, game.presets)
 		}
-		return zones.some(zone => overlaps(zone, box))
-			? '区域不能互相重叠。'
-			: { ...plan, zones: [...zones, { ...box, label: `区域 ${zones.length + 1}` }] }
+		if (zones.some(zone => overlaps(zone, box))) {
+			return '区域不能互相重叠。'
+		}
+		const next = { ...plan, zones: [...zones, { ...box, label: `区域 ${zones.length + 1}` }] }
+		return mode.kind === 'zone' && mode.inside
+			? completeGoal(game, next, mode.inside.goal, box)?.plan ?? `这块放不下「${goalName(game, mode.inside.goal)}」，画大一点。`
+			: next
 	}
 	const drawBox = (from: Point, to: Point) => {
 		const next = draw(from, to)
@@ -274,7 +281,12 @@ export function Editor({ draft, game, look, onLeave, onLook, onTurnPage, plan: o
 		}
 		if (mode.kind === 'zone') {
 			choose({ kind: 'select' })
-			setSelection({ index: zones.length, kind: 'zone' })
+			if (mode.inside) {
+				setFocused(mode.inside.index)
+			}
+			else {
+				setSelection({ index: zones.length, kind: 'zone' })
+			}
 		}
 		apply(next)
 	}
@@ -289,21 +301,15 @@ export function Editor({ draft, game, look, onLeave, onLook, onTurnPage, plan: o
 			viewRef.current?.reveal(target)
 		}
 	}
-	const complete = (index: number) => {
+	const complete = ({ goal, index }: ComboTarget) => {
 		const range = game.range!
-		if (range.kind === 'zone' && zones.length === 0) {
-			choose({ kind: 'zone' })
-			say('先在图上拖出一个区域，再把组合放进去。')
+		const result = completeGoal(game, plan, goal, viewRef.current?.center() ?? homeCell(plan, game.anchor))
+		// A room map starts as one zone and leaves nowhere to draw another.
+		if (!result && range.kind === 'zone' && (zones.length === 0 || freshPlan(game, grid, preset).zones.length === 0)) {
+			choose({ inside: { goal, index }, kind: 'zone' })
+			say(zones.length > 0 ? '现有区域放不下。再拖出一个区域，组合会放进去。' : '先在图上拖出一个区域，组合会放进去。')
 			return
 		}
-		const { x, y } = viewRef.current?.center() ?? homeCell(plan, game.anchor)
-		const result = arrange(plan, game.goals[index]!, {
-			focus: { x: Math.floor(x), y: Math.floor(y) },
-			footprints: key => footprintsOf(game, plan, key),
-			goals: game.goals,
-			presets: game.presets,
-			range,
-		})
 		if (!result) {
 			say('附近放不下。先腾出空地、铺好路，或开放更多地块。', true)
 			return
@@ -320,6 +326,25 @@ export function Editor({ draft, game, look, onLeave, onLook, onTurnPage, plan: o
 		const members = result.members.map(member => result.plan.tiles[member]!)
 		viewRef.current?.reveal(rangeBox(range, members, result.plan) ?? members[0]!)
 	}
+	const onArrive = useEffectEvent(() => {
+		if (!target) {
+			return
+		}
+		if ('key' in target) {
+			hold(target.key)
+			say(`点空地放下「${game.catalog.get(target.key)!.label}」。`)
+		}
+		else if (states[target.index]!.kind === 'done') {
+			focusOn(target.index)
+			say(`这里已经有「${goalName(game, target.goal)}」了。`)
+		}
+		else {
+			complete(target)
+		}
+	})
+	// The target goes near the middle of the view, so the board has to be on the page first.
+	// eslint-disable-next-line react/set-state-in-effect
+	useEffect(() => onArrive(), [])
 
 	const setSections = (sections: StationSection[]) => {
 		const next = { ...plan, preset: stationMap(preset!, sections), sections }
@@ -412,7 +437,7 @@ export function Editor({ draft, game, look, onLeave, onLook, onTurnPage, plan: o
 		settle()
 		onLeave()
 	}
-	const actions = { focused, onArrange: complete, onFocus: focusOn, onHold: hold }
+	const actions = { focused, onArrange: (index: number) => complete({ goal: game.goals[index]!, index }), onFocus: focusOn, onHold: hold }
 	const results = <Results {...actions} game={game} look={look} only={states.length > 0 ? picked?.key : undefined} plan={plan} states={states} />
 	const hint: ReactNode = conflicts.size > 0
 		? <span className="text-xs text-kairo-rose-deep" role="alert">{`红框的 ${conflicts.size} 件和当前地图冲突，挪开或删掉。`}</span>
@@ -599,7 +624,7 @@ export function Editor({ draft, game, look, onLeave, onLook, onTurnPage, plan: o
 				"
 				key={shown}
 			>
-				<TabsPanel value="goals"><GoalList {...actions} game={game} look={look} plan={plan} states={states} /></TabsPanel>
+				<TabsPanel value="goals"><GoalList {...actions} first={wanted} game={game} look={look} plan={plan} states={states} /></TabsPanel>
 				<TabsPanel value="pieces">
 					<PieceList game={game} held={mode.kind === 'place' ? mode.key : undefined} key={String(isStore(plan))} look={look} onHold={hold} plan={plan} />
 				</TabsPanel>

@@ -461,11 +461,25 @@ export function CatalogDetail({ accent, comboLabel, group: root, groups, index, 
 					</dl>
 					{active.note && <p className="px-4 py-2">{active.note}</p>}
 				</DialogBody>
-				{active.total && (
-					<a className={buttonVariants({ className: 'mx-4 my-2', variant: style.buttonVariant })} href={group.comboPath + active.id}>
-						{`${comboLabel} · ${formatNumber(active.total)} 条`}
-						<PixelArrowRightIcon className="size-4" />
-					</a>
+				{(active.total || active.placeable) && (
+					<div className="
+						flex flex-wrap gap-2 px-4 py-2
+						*:grow
+					"
+					>
+						{active.total && (
+							<a className={buttonVariants({ variant: style.buttonVariant })} href={group.comboPath + active.id}>
+								{`${comboLabel} · ${formatNumber(active.total)} 条`}
+								<PixelArrowRightIcon className="size-4" />
+							</a>
+						)}
+						{active.placeable && (
+							<a className={buttonVariants({ variant: 'outline' })} href={group.plannerPath + active.id}>
+								摆到地图上
+								<PixelArrowRightIcon className="size-4" />
+							</a>
+						)}
+					</div>
 				)}
 				<DialogFooter className="
 					shrink-0 flex-nowrap justify-start gap-2 p-2

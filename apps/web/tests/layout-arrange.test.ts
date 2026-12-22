@@ -15,7 +15,7 @@ const square: ComboRange = { kind: 'square', side: 3, ...text }
 const row: ComboRange = { kind: 'row', ...text }
 const zone: ComboRange = { kind: 'zone', ...text }
 
-const combo = (name: string, ...keys: string[]): PlannerCombo => ({ keys, name, rating: 'good' })
+const combo = (name: string, ...keys: string[]): PlannerCombo => ({ id: name, keys, name, rating: 'good' })
 const tile = (key: string, x: number, y: number, w = 1, h = 1) => ({ h, key, w, x, y })
 const board = (tiles: PlannerPlan['tiles'], rest: Partial<PlannerPlan> = {}): PlannerPlan => ({ grid: { h: 12, w: 12 }, tiles, zones: [], ...rest })
 
@@ -71,6 +71,21 @@ it('starts an unplaced combo where the player is looking', () => {
 		expect(Math.abs(plan.tiles[index]!.x - 9)).toBeLessThanOrEqual(2)
 		expect(Math.abs(plan.tiles[index]!.y - 2)).toBeLessThanOrEqual(2)
 	}
+})
+
+it('starts over on open ground when the placed member is built in', () => {
+	const target = combo('new', 'a', 'x')
+	// Everything within reach of `a` in the corner is taken.
+	const around = Array.from({ length: 9 }, (_, i) => tile(i ? 'd' : 'a', i % 3, Math.floor(i / 3)))
+	const result = solve(board(around), [target], square)!
+	expect(result).toMatchObject({ added: ['x'], moved: ['a'] })
+	expect(result.plan.tiles.slice(1, 9)).toEqual(around.slice(1))
+	expect(findCombos(result.plan, [target], square)).toHaveLength(1)
+	// A member that already serves another combo stays, and a second copy goes up instead.
+	const other = combo('old', 'a', 'd')
+	const second = solve(board(around), [target, other], square)!
+	expect(second.added.toSorted()).toEqual(['a', 'x'])
+	expect(second.plan.tiles.slice(0, 9)).toEqual(around)
 })
 
 it('lines a chain up edge to edge, whichever piece comes first', () => {

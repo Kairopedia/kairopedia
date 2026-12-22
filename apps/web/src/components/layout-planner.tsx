@@ -1,5 +1,5 @@
 import type { Draft, Look } from '@/lib/layout-drafts'
-import type { PlannerGame, PlannerProps } from '@/lib/layout-game'
+import type { PlannerGame, PlannerProps, Target } from '@/lib/layout-game'
 import type { PlannerPlan } from '@/lib/layout-plan'
 
 import { Alert, AlertDescription } from '@kairopedia/ui'
@@ -10,20 +10,20 @@ import { BuildScreen } from '@/components/layout-build'
 import { Editor } from '@/components/layout-editor'
 import { StartScreen } from '@/components/layout-start'
 import { readDrafts, readLook, removeDraft, saveDraft, saveLook } from '@/lib/layout-drafts'
-import { isFresh, plannerGame, titleOf } from '@/lib/layout-game'
+import { isFresh, isStore, plannerGame, readTarget, titleOf, toShelf } from '@/lib/layout-game'
 import { decodePlan, encodePlan } from '@/lib/layout-plan'
 
 type Page
 	= | { draft?: Draft | undefined, kind: 'edit', plan: PlannerPlan }
 		| { kind: 'shared', plan: PlannerPlan }
-		| { kind: 'start', unreadable: boolean }
+		| { kind: 'start', target?: Target | undefined, unreadable: boolean }
 
-/** What the address names: the player's own plan to go on with, somebody else's to look at, or nothing yet. */
+/** What the address names: the player's own plan to go on with, somebody else's to look at, or something to start with. */
 function openAddress(game: PlannerGame): Page {
 	const text = new URLSearchParams(location.hash.slice(1)).get('plan')
 	const plan = text ? decodePlan(text, game.presets, game.anchor) : null
 	if (!plan) {
-		return { kind: 'start', unreadable: !!text }
+		return { kind: 'start', target: readTarget(game, location.hash), unreadable: !!text }
 	}
 	const draft = readDrafts(game.id).find(item => item.plan === text)
 	return draft || history.state?.mine || isFresh(game, plan) ? { draft, kind: 'edit', plan } : { kind: 'shared', plan }
@@ -32,28 +32,29 @@ function openAddress(game: PlannerGame): Page {
 interface ScreenProps {
 	game: PlannerGame
 	look: Look
-	/** Opens a plan of the player's own, or the start page. */
-	onGo: (plan?: string) => void
+	/** Opens a plan of the player's own, to put the target on it, or the start page. */
+	onGo: (plan?: string, target?: Target) => void
 	onLook?: ((look: Look) => void) | undefined
 	onTurnPage: () => void
+	target?: Target | undefined
 }
 
-function Screen({ game, look, onGo, onLook, onTurnPage }: ScreenProps) {
+function Screen({ game, look, onGo, onLook, onTurnPage, target }: ScreenProps) {
 	const [page] = useState(() => openAddress(game))
 	const [drafts, setDrafts] = useState(() => readDrafts(game.id))
 	const [removing, setRemoving] = useState<Draft>()
 
 	/** Starts a copy, kept right away unless it is only an empty map. */
-	const adopt = (plan: PlannerPlan) => {
+	const adopt = (plan: PlannerPlan, bring?: Target) => {
 		const text = encodePlan(plan, game.anchor)
 		if (!isFresh(game, plan) && !drafts.some(draft => draft.plan === text)) {
 			saveDraft(game.id, Date.now(), text)
 		}
-		onGo(text)
+		onGo(text, bring)
 	}
 
 	if (page.kind === 'edit') {
-		return <Editor draft={page.draft} game={game} look={look} onLeave={() => onGo()} onLook={onLook} onTurnPage={onTurnPage} plan={page.plan} />
+		return <Editor draft={page.draft} game={game} look={look} onLeave={() => onGo()} onLook={onLook} onTurnPage={onTurnPage} plan={target && isStore(page.plan) ? toShelf(game, page.plan, target) : page.plan} target={target} />
 	}
 	if (page.kind === 'shared') {
 		return <BuildScreen game={game} look={look} onAdopt={() => adopt(page.plan)} onBack={() => onGo()} onLook={onLook} plan={page.plan} />
@@ -65,8 +66,10 @@ function Screen({ game, look, onGo, onLook, onTurnPage }: ScreenProps) {
 				game={game}
 				look={look}
 				notice={page.unreadable && <Alert variant="warning"><AlertDescription>这个链接里的布局读不出来，可能没复制完整。</AlertDescription></Alert>}
-				onOpen={(plan, draft) => draft ? onGo(draft.plan) : adopt(plan)}
+				onDrop={() => onGo()}
+				onOpen={(plan, draft) => draft ? onGo(draft.plan, page.target) : adopt(plan, page.target)}
 				onRemove={setRemoving}
+				target={page.target}
 			/>
 			{removing && (
 				<ConfirmDialog
@@ -91,19 +94,20 @@ export function LayoutPlanner(props: PlannerProps) {
 	// Drawn in the browser only (the page mounts it with client:only), so the address and the drafts are there from the start.
 	const [game] = useState(() => plannerGame(props))
 	const [look, setLook] = useState(readLook)
-	const [visit, setVisit] = useState(0)
+	// A target belongs to the visit it was chosen for, so coming back to a plan does not put it there again.
+	const [visit, setVisit] = useState<{ count: number, target?: Target | undefined }>({ count: 0 })
 	const rootRef = useRef<HTMLDivElement>(null)
 	const [pictured] = useState(() => props.pieces.some(({ image }) => image))
 	const toTop = () => rootRef.current?.scrollIntoView()
 
 	// Editing rewrites the address without this event. It fires when the player goes back, or opens another link here.
 	useEffect(() => {
-		const onNavigate = () => setVisit(count => count + 1)
+		const onNavigate = () => setVisit(({ count }) => ({ count: count + 1 }))
 		window.addEventListener('hashchange', onNavigate)
 		return () => window.removeEventListener('hashchange', onNavigate)
 	}, [])
 	useEffect(() => {
-		if (visit > 0) {
+		if (visit.count > 0) {
 			toTop()
 		}
 	}, [visit])
@@ -118,9 +122,9 @@ export function LayoutPlanner(props: PlannerProps) {
 			ref={rootRef}
 		>
 			<Screen
-				onGo={(plan) => {
+				onGo={(plan, target) => {
 					history.pushState(plan ? { mine: true } : null, '', plan ? `#plan=${plan}` : location.pathname + location.search)
-					setVisit(count => count + 1)
+					setVisit(({ count }) => ({ count: count + 1, target }))
 				}}
 				onLook={pictured
 					? (next) => {
@@ -129,9 +133,10 @@ export function LayoutPlanner(props: PlannerProps) {
 						}
 					: undefined}
 				game={game}
-				key={visit}
+				key={visit.count}
 				look={look}
 				onTurnPage={toTop}
+				target={visit.target}
 			/>
 		</div>
 	)

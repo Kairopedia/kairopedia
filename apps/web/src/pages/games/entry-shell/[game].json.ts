@@ -41,6 +41,7 @@ export const GET: APIRoute<{ bundle: GameBundle }> = ({ props: { bundle } }) => 
 			name: row.name,
 			note: row.note,
 			otherNames: row.otherNames,
+			plannerHref: row.placeable && group.plannerPath + row.id,
 			stats: group.stats.flatMap(({ key, label: statLabel, suffix }) => {
 				const value = row.stats[key]
 				return value === undefined || value === '' ? [] : [{ label: statLabel, value: `${formatStatValue(value, statLabel)}${suffix}` }]

@@ -15,6 +15,8 @@ import { catalogIcon } from '@/lib/catalog-icon'
 import { isPairTable, PAGE_SIZE } from '@/lib/catalog-results'
 import { getAllGames, getComboTabLabel, getEditionNote, getSearchAliases, isBasicInfoOnlyGame } from '@/lib/data'
 import { CATALOG_TYPE_LABELS, COMBO_RATING_LABELS, COMBO_RATING_ORDER, pickText } from '@/lib/i18n'
+import { getPlannerCombos } from '@/lib/layout-catalog'
+import { isHarmful } from '@/lib/layout-game'
 import { packRows } from '@/lib/page-rows'
 import { entrySourceSites } from '@/lib/source-sites'
 
@@ -53,6 +55,7 @@ const sortedCombos = (combos?.combos ?? []).toSorted(
 )
 
 const sources = entrySourceSites(sortedCombos)
+const placeable = new Set(getPlannerCombos(bundle).filter(combo => !isHarmful(combo)).map(({ id }) => id))
 const comboViews: ComboEntryView[] = sortedCombos.map((combo) => {
 	const items: ComboItemRefView[] = combo.items.map((participant) => {
 		const key = `${participant.type}:${participant.id}`
@@ -93,6 +96,7 @@ const comboViews: ComboEntryView[] = sortedCombos.map((combo) => {
 		items,
 		...(name && { name }),
 		...(note && { note }),
+		...(placeable.has(combo.id) && { placeable: true }),
 		rating: combo.rating,
 	}
 })
@@ -159,6 +163,7 @@ const comboEntries = comboViews.map(({ bonus, ...combo }) => {
 		combos={packRows(comboEntries)}
 		elementGroups={elementGroups}
 		gameName={gameName}
+		plannerPath={`/games/${game.id}/layouts#combo=`}
 		ratingLabels={ratingLabels}
 		client:load
 	/>

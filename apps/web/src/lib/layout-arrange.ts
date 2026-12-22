@@ -149,7 +149,7 @@ export function arrange(plan: PlannerPlan, goal: Goal, { focus, footprints, goal
 		return [...new Set(rest)].flatMap(key => place(attempt, key, 3).flatMap(grow))
 	}
 
-	const starts = goal.variants.flatMap(({ floorKey, keys }): Attempt[] => {
+	const starts = (anew: boolean) => goal.variants.flatMap(({ floorKey, keys }): Attempt[] => {
 		const blank: Attempt = { added: [], cost: 0, members: [], moved: [], plan, rest: keys }
 		if (range.kind === 'zone') {
 			return plan.zones.map((zone, index) => !floorKey || zone.floorKey === floorKey
@@ -161,7 +161,7 @@ export function arrange(plan: PlannerPlan, goal: Goal, { focus, footprints, goal
 						zone: index,
 					})
 		}
-		const placed = [...plan.tiles.keys()].filter(index => keys.includes(plan.tiles[index]!.key))
+		const placed = anew ? [] : [...plan.tiles.keys()].filter(index => keys.includes(plan.tiles[index]!.key))
 		return placed.length
 			? placed
 					.toSorted((a, b) => distance(plan.tiles[a]!, focus) - distance(plan.tiles[b]!, focus))
@@ -180,11 +180,13 @@ export function arrange(plan: PlannerPlan, goal: Goal, { focus, footprints, goal
 		}, 0)
 	}
 
-	const [best] = starts
+	const best = (anew: boolean) => starts(anew)
 		.flatMap(grow)
 		.toSorted((a, b) => a.cost - b.cost)
 		.slice(0, 16)
 		.map(attempt => ({ attempt, cost: attempt.cost + broken(attempt) * BREAK }))
-		.toSorted((a, b) => a.cost - b.cost)
-	return best?.attempt
+		.toSorted((a, b) => a.cost - b.cost)[0]
+		?.attempt
+	// The copies on the board may all be built in, so open ground gets a try before giving up.
+	return best(false) ?? best(true)
 }

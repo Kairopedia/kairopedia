@@ -25,6 +25,7 @@ import {
 	Input,
 	InputAddon,
 	InputGroup,
+	PixelArrowRightIcon,
 	PixelCloseIcon,
 	PixelPlusIcon,
 	PixelSearchIcon,
@@ -85,6 +86,8 @@ export interface ComboEntryView {
 	items: ComboItemRefView[]
 	name?: string
 	note?: string
+	/** Set when the planner can put the whole combo on a map. */
+	placeable?: true
 	rating: ComboRating
 }
 
@@ -101,6 +104,8 @@ interface ComboFinderProps {
 	combos: PageRows<{ bonus?: number, items: number[] } & Omit<ComboEntryView, 'bonus' | 'items'>>
 	elementGroups: ElementGroupView[]
 	gameName: string
+	/** Prefix of the planner links, which end in the combo's ID. */
+	plannerPath: string
 	ratingLabels: Record<ComboRating, string>
 }
 
@@ -414,7 +419,11 @@ function PairSections({ activeVariant, combos, group, onSelect, partnerOrder, ra
 }
 
 /** One row per combo, for combos that carry a name, an effect, or more than two members. */
-function ComboTable({ activeVariant, combos, onSelect, ratingLabels, selectedElementKey, showRating }: ResultsProps & { showRating: boolean }) {
+function ComboTable({ activeVariant, combos, linkClass, onSelect, plannerPath, ratingLabels, selectedElementKey, showRating }: ResultsProps & {
+	linkClass: string
+	plannerPath: string
+	showRating: boolean
+}) {
 	return (
 		<Table className="max-sm:block">
 			<TableHeader className="max-sm:sr-only">
@@ -482,6 +491,19 @@ function ComboTable({ activeVariant, combos, onSelect, ratingLabels, selectedEle
 						>
 							{combo.bonus}
 							{combo.note && <p className="mt-1 max-w-prose text-xs/5 text-kairo-ink">{combo.note}</p>}
+							{combo.placeable && (
+								<a
+									className={`
+										flex min-h-8 w-fit items-center gap-1 text-xs font-semibold
+										${linkClass}
+									`}
+									aria-label={`把「${combo.name ?? combo.items.map(item => item.label).join(' + ')}」摆到地图上`}
+									href={plannerPath + combo.id}
+								>
+									摆到地图上
+									<PixelArrowRightIcon className="size-3" />
+								</a>
+							)}
 						</TableCell>
 					</TableRow>
 				))}
@@ -490,7 +512,7 @@ function ComboTable({ activeVariant, combos, onSelect, ratingLabels, selectedEle
 	)
 }
 
-export function ComboFinder({ accent = 'amber', bonuses, catalogPath, combos: entries, elementGroups, gameName, ratingLabels }: ComboFinderProps) {
+export function ComboFinder({ accent = 'amber', bonuses, catalogPath, combos: entries, elementGroups, gameName, plannerPath, ratingLabels }: ComboFinderProps) {
 	const { endEdit, params, update } = useCatalogFilters()
 	const query = params.get('q') ?? ''
 	const selectedElementKey = params.get('element') || null
@@ -762,7 +784,9 @@ export function ComboFinder({ accent = 'amber', bonuses, catalogPath, combos: en
 								<ComboTable
 									activeVariant={accentStyle.buttonVariant}
 									combos={page.visible}
+									linkClass={accentStyle.text}
 									onSelect={selectElement}
+									plannerPath={plannerPath}
 									ratingLabels={ratingLabels}
 									selectedElementKey={selectedElementKey}
 									showRating={ratingFilters.length > 2}
