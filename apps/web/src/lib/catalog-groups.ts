@@ -6,6 +6,7 @@ import { catalogIcon } from '@/lib/catalog-icon'
 import { labelVariants } from '@/lib/catalog-variants'
 import { getAllGames, getEditionNote, getGameStats, getOtherNames, isBasicInfoOnlyGame } from '@/lib/data'
 import { CATALOG_CATEGORY_LABELS, CATALOG_STAT_META, CATALOG_STAT_ORDER, CATALOG_TYPE_LABELS, COMBO_RATING_LABELS, pickText } from '@/lib/i18n'
+import { getPlannerItems } from '@/lib/layout-catalog'
 import { formatNumber } from '@/lib/site'
 import { entrySourceSites } from '@/lib/source-sites'
 
@@ -13,7 +14,9 @@ export async function getCatalogGames() {
 	return (await getAllGames()).filter(bundle => !isBasicInfoOnlyGame(bundle.game) && getGameStats(bundle).catalogItemCount > 0)
 }
 
-export function getCatalogGroups({ catalogs, combos, game }: GameBundle): CatalogGroupView[] {
+export function getCatalogGroups(bundle: GameBundle): CatalogGroupView[] {
+	const { catalogs, combos, game } = bundle
+	const placeable = getPlannerItems(bundle)
 	// Some games use the rating field for a category rather than a quality tier.
 	const greatLabel = pickText(combos?.ratingLabels?.great) || COMBO_RATING_LABELS.great
 	const showGreat = ['杰作', '◎ 杰作', '相性极佳', '最佳搭配', '材料◎', '契合度完美'].includes(greatLabel)
@@ -49,6 +52,7 @@ export function getCatalogGroups({ catalogs, combos, game }: GameBundle): Catalo
 			comboPath: `/games/${game.id}/combos?element=${encodeURIComponent(`${type}:`)}`,
 			highlights: catalog.highlights,
 			pagePath: `/games/${game.id}/catalog/${type}/`,
+			plannerPath: `/games/${game.id}/layouts#piece=${type}:`,
 			rows: catalog.items.map((item) => {
 				const counts = comboCounts.get(`${type}:${item.id}`)
 				const name = pickText(item.names)
@@ -75,6 +79,7 @@ export function getCatalogGroups({ catalogs, combos, game }: GameBundle): Catalo
 					name,
 					...(item.note && { note: item.note }),
 					...(otherNames.length && { otherNames }),
+					...(placeable.has(`${type}:${item.id}`) && { placeable: true }),
 					...(item.names['zh-Hant'] && { traditionalName: item.names['zh-Hant'] }),
 					stats: Object.fromEntries(
 						Object.entries(item.stats ?? {}).map(([statKey, value]) => [

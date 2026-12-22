@@ -8,7 +8,7 @@ import type { PlannerPlan, Tile } from '@/lib/layout-plan'
 import { Button, cn, Input, PixelArrowUpRightIcon, PixelTrashIcon } from '@kairopedia/ui'
 
 import { PlannerSelect } from '@/components/layout-maps'
-import { canTurn, groundsFor, inHand, isDirectional, piecesOn } from '@/lib/layout-game'
+import { canTurn, goalName, groundsFor, inHand, isDirectional, piecesOn } from '@/lib/layout-game'
 import { toolName } from '@/lib/layout-terrain'
 import { categoryColor } from '@/lib/layout-view'
 import { formatNumber } from '@/lib/site'
@@ -34,13 +34,14 @@ function Text({ bad, note, title }: { bad?: boolean, note?: ReactNode, title: Re
 	)
 }
 
-function guide(mode: Mode): [title: string, note: string] {
+function guide(game: PlannerGame, mode: Mode): [title: string, note: string] {
 	switch (mode.kind) {
 		case 'extend': return ['扩建轨道 / 区域', '从轨道或区域里往外拖，避开黄色出入口']
 		case 'floors': return ['查看地板', '设施先藏起来了，空白格是甲板']
 		case 'terrain': return [toolName(mode.tool), mode.tool === 'raise' || mode.tool === 'lower' ? '点一格' : '点一格，或拖出一块']
-		default: return ['画区域', '在图上拖出一块']
 	}
+	const goal = mode.kind === 'zone' && mode.inside?.goal
+	return ['画区域', goal ? `拖出一块，「${goalName(game, goal)}」会放进去` : '在图上拖出一块']
 }
 
 interface InspectorProps {
@@ -67,7 +68,7 @@ export function Inspector({ children, floors, game, look, mode, onDone, onOpenAr
 	const done = <Button onClick={onDone} size="sm" title="Esc" variant="outline">完成</Button>
 
 	if (mode.kind !== 'place' && mode.kind !== 'select') {
-		const [title, note] = guide(mode)
+		const [title, note] = guide(game, mode)
 		return <Row actions={done}><Text note={note} title={title} /></Row>
 	}
 

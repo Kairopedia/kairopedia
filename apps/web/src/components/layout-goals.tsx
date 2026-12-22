@@ -52,7 +52,7 @@ function PieceName({ className, game, look, piece: key }: { className?: string, 
 }
 
 /** What a combo is made of. Any one of several pieces can fill some slots. */
-function Recipe({ full, game, goal, look }: { full: boolean, goal: Goal } & Pick<GoalContext, 'game' | 'look'>) {
+export function Recipe({ full, game, goal, look }: { full: boolean, goal: Goal } & Pick<GoalContext, 'game' | 'look'>) {
 	const slots = goal.slots.length > 0 ? goal.slots : goal.variants[0]!.keys.map(key => [key])
 	return (
 		<span className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-xs text-kairo-ink">
@@ -183,12 +183,16 @@ function useMore(limit: number) {
 }
 
 /** Every combo the game has, to pick what to aim for. */
-export function GoalList(context: GoalContext) {
-	const { game } = context
+export function GoalList(context: GoalContext & {
+	/** Goals listed ahead of the others, because the player came for them. */
+	first: ReadonlySet<number>
+}) {
+	const { first, game } = context
 	const [query, setQuery] = useState('')
 	const match = catalogSearch(query.trim().toLowerCase())
 	const found = game.goals.flatMap(({ bonus, name, variants }, index) =>
 		!query.trim() || match([name, bonus, ...new Set(variants.flatMap(({ keys }) => keys.map(key => game.catalog.get(key)?.label)))]) ? [index] : [])
+		.toSorted((a, b) => Number(first.has(b)) - Number(first.has(a)))
 	return (
 		<div className="flex flex-col gap-2">
 			{game.range && (

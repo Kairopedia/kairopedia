@@ -1,15 +1,16 @@
 import type { ReactNode } from 'react'
 
 import type { Draft, Look } from '@/lib/layout-drafts'
-import type { PlannerGame } from '@/lib/layout-game'
+import type { PlannerGame, Target } from '@/lib/layout-game'
 import type { PlannerPlan } from '@/lib/layout-plan'
 
 import { ACCENT_STYLE, Badge, Button, Card, cn, PixelArrowUpRightIcon, PixelTrashIcon } from '@kairopedia/ui'
 import { useMemo, useState } from 'react'
 
 import { BoardPreview } from '@/components/layout-board'
+import { Recipe } from '@/components/layout-goals'
 import { MapPicker, PlannerSelect } from '@/components/layout-maps'
-import { freshPlan, goalStates, isHarmful, piecesOn, titleOf, unitOf } from '@/lib/layout-game'
+import { firstPlan, freshPlan, goalStates, hasRoom, isHarmful, piecesOn, titleOf, unitOf } from '@/lib/layout-game'
 import { decodePlan } from '@/lib/layout-plan'
 import { visibleTerrain } from '@/lib/layout-terrain'
 import { groundLegend } from '@/lib/layout-view'
@@ -52,36 +53,55 @@ function StartCard({ children, picture, title }: { children: ReactNode, picture:
 	)
 }
 
+/** Asks which map the player wants to put this on. The cards below are the answers. */
+function TargetHeading({ game, look, onDrop, target }: { game: PlannerGame, look: Look, onDrop: () => void, target: Target }) {
+	const goal = 'goal' in target ? target.goal : undefined
+	const name = goal ? goal.name : game.catalog.get((target as { key: string }).key)!.label
+	return (
+		<div className="flex flex-col gap-1.5">
+			<div className="flex items-center gap-2">
+				<h2 className="font-pixel text-base/snug text-kairo-ink">{name ? `把「${name}」放到哪张图上？` : '把这个组合放到哪张图上？'}</h2>
+				<Button className="-my-1 shrink-0" onClick={onDrop} size="sm" variant="ghost">不放了</Button>
+			</div>
+			{goal && <Recipe game={game} goal={goal} look={look} full />}
+			{goal?.bonus && <p className="text-xs text-kairo-ink-muted">{goal.bonus}</p>}
+		</div>
+	)
+}
+
 interface StartProps {
 	drafts: Draft[]
 	game: PlannerGame
 	look: Look
 	/** Something the player should know first, such as a link that could not be read. */
 	notice?: ReactNode
+	onDrop: () => void
 	onOpen: (plan: PlannerPlan, draft?: Draft) => void
 	onRemove: (draft: Draft) => void
+	/** What the player came to put on a map. */
+	target?: Target | undefined
 }
 
 /** Where to begin: the last plan, a map at the player's own stage, or a layout to adapt. */
-export function StartScreen({ drafts, game, look, notice, onOpen, onRemove }: StartProps) {
+export function StartScreen({ drafts, game, look, notice, onDrop, onOpen, onRemove, target }: StartProps) {
 	const primary = ACCENT_STYLE[game.accent].buttonVariant
 	const saved = useMemo(() => drafts.flatMap((draft) => {
 		const plan = decodePlan(draft.plan, game.presets, game.anchor)
 		return plan ? [{ draft, plan }] : []
 	}), [drafts, game])
 	const [last, ...older] = saved
+	// Many references are small samples, too full to take anything more.
+	const references = useMemo(() => target ? game.references.filter(({ plan }) => hasRoom(game, plan, target)) : game.references, [game, target])
 	const [referenceId, setReferenceId] = useState(0)
-	const reference = game.references[referenceId]
-	const adaptable = !!reference || game.links.length > 0
-	// A game whose example uses one of its maps opens on that map. The others start with the first one.
-	const [ground, setGround] = useState(() => {
-		const preset = game.references[0]?.plan.preset ?? game.presets[0]
-		return freshPlan(game, preset ?? { h: 12, w: 16 }, preset)
-	})
+	const reference = references[referenceId]
+	const adaptable = !!reference || (!target && game.links.length > 0)
+	const [ground, setGround] = useState(() => firstPlan(game, target))
+	const verb = target && '放到这里'
 
 	return (
 		<div className="flex flex-col gap-5 py-4">
 			{notice}
+			{target && <TargetHeading game={game} look={look} onDrop={onDrop} target={target} />}
 			<div className={cn(`
 				grid gap-4
 				sm:grid-cols-2
@@ -94,7 +114,7 @@ export function StartScreen({ drafts, game, look, notice, onOpen, onRemove }: St
 							<span className="mt-0.5 block text-xs text-kairo-ink-muted">{`${describe(game, last.plan)} · ${ago(last.draft.savedAt)}`}</span>
 						</p>
 						<div className="mt-auto flex items-center justify-between gap-2">
-							<Button onClick={() => onOpen(last.plan, last.draft)} variant={primary}>继续</Button>
+							<Button onClick={() => onOpen(last.plan, last.draft)} variant={primary}>{verb ?? '继续'}</Button>
 							<Button aria-label="删除这份布局" onClick={() => onRemove(last.draft)} size="icon" title="删除" variant="ghost"><PixelTrashIcon className="size-4" /></Button>
 						</div>
 					</StartCard>
@@ -102,7 +122,7 @@ export function StartScreen({ drafts, game, look, notice, onOpen, onRemove }: St
 				<StartCard picture={<Snapshot game={game} look={look} plan={ground} />} title="从我的进度开始">
 					<MapPicker game={game} grid={ground.grid} onChange={(grid, preset) => setGround(freshPlan(game, grid, preset))} preset={ground.preset} />
 					<div className="mt-auto">
-						<Button onClick={() => onOpen(ground)} variant={last ? 'outline' : primary}>空地开始</Button>
+						<Button onClick={() => onOpen(ground)} variant={last ? 'outline' : primary}>{verb ?? '空地开始'}</Button>
 					</div>
 				</StartCard>
 				{adaptable && (
@@ -112,10 +132,10 @@ export function StartScreen({ drafts, game, look, notice, onOpen, onRemove }: St
 					>
 						{reference && (
 							<div className="text-sm text-kairo-ink">
-								{game.references.length > 1
+								{references.length > 1
 									? (
 											<PlannerSelect
-												items={game.references.map((item, i) => ({ label: item.title, value: String(i) }))}
+												items={references.map((item, i) => ({ label: item.title, value: String(i) }))}
 												label="参考布局"
 												onChange={value => setReferenceId(Number(value))}
 												value={String(referenceId)}
@@ -129,7 +149,7 @@ export function StartScreen({ drafts, game, look, notice, onOpen, onRemove }: St
 							</div>
 						)}
 						<div className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-2">
-							{reference && <Button onClick={() => onOpen(reference.plan)} variant="outline">用这份改</Button>}
+							{reference && <Button onClick={() => onOpen(reference.plan)} variant="outline">{verb ?? '用这份改'}</Button>}
 							{game.links.map(link => (
 								<a
 									className="inline-flex items-center gap-1 text-xs text-kairo-ink underline underline-offset-4"

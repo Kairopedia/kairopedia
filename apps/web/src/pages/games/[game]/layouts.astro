@@ -1,5 +1,5 @@
 ---
-import type { CatalogType, LayoutFile } from '@kairopedia/schema'
+import type { LayoutFile } from '@kairopedia/schema'
 import type { GetStaticPaths } from 'astro'
 
 import type { PlannerCombo } from '@/lib/layout-combos'
@@ -13,16 +13,17 @@ import GameHeader from '@/components/game-header.astro'
 import { LayoutPlanner } from '@/components/layout-planner'
 import BaseLayout from '@/layouts/base-layout.astro'
 import { catalogIcon } from '@/lib/catalog-icon'
-import { getAllGames, isBasicInfoOnlyGame } from '@/lib/data'
+import { getAllGames } from '@/lib/data'
 import { hasEntryPage } from '@/lib/entry-page'
 import { COMBO_RATING_LABELS, COMBO_RATING_ORDER, pickText } from '@/lib/i18n'
+import { getPlannerCombos, getPlannerItems, hasPlanner } from '@/lib/layout-catalog'
 import { encodePlan } from '@/lib/layout-plan'
 import { packPreset } from '@/lib/layout-presets'
 
 export const getStaticPaths = (async () => {
 	const games = await getAllGames()
 	return games
-		.filter(bundle => !isBasicInfoOnlyGame(bundle.game) && (bundle.layouts.length > 0 || bundle.game.layoutPresets))
+		.filter(hasPlanner)
 		.map(bundle => ({
 			params: { game: bundle.game.id },
 			props: { bundle },
@@ -46,8 +47,7 @@ for (const rating of COMBO_RATING_ORDER) {
 	}
 }
 
-// Region dimensions describe the map, not a piece that can be placed on it.
-const pieceTypes = game.layoutMarkerType ? [game.layoutMarkerType] : game.catalogTypes.filter(type => ['facility', 'furniture', 'equipment'].includes(type))
+const placeable = getPlannerItems(bundle)
 
 /** One amount, such as 300 or `1,400G`. Ranges, and costs that rise with every copy, can't be added up. */
 function readAmount(value: unknown) {
@@ -57,7 +57,7 @@ function readAmount(value: unknown) {
 
 // Some files list what a piece costs under `price`. This one means what visitors pay at a stall.
 const costKeys = game.id === 'zoo-park-story' ? ['cost'] : ['cost', 'price']
-const costColumns = new Map(pieceTypes.map((type) => {
+const costColumns = new Map(game.catalogTypes.map((type) => {
 	const items = catalogs[type]?.items ?? []
 	return [type, costKeys.find((key) => {
 		const listed = items.flatMap(({ stats }) => stats?.[key] ?? [])
@@ -66,48 +66,37 @@ const costColumns = new Map(pieceTypes.map((type) => {
 }))
 
 let price: PlannerProps['price']
-const pieces: PlannerPiece[] = pieceTypes.flatMap((type: CatalogType) =>
-	(catalogs[type]?.items ?? []).flatMap((item) => {
-		const size = item.stats?.size
-		const match = !game.layoutMarkerType && typeof size === 'string' ? /^(\d+)\s*[×x]\s*(\d+)$/.exec(size.trim()) : null
-		if (!match && !game.layoutMarkerType && size !== '可变') {
-			return []
+const pieces: PlannerPiece[] = [...placeable].map(([key, { h, item, size, type, w }]) => {
+	const label = pickText(item.names)
+	const image = catalogIcon(game.id, type, item.id)
+	const column = costColumns.get(type)
+	const cost = column && !game.layoutMarkerType ? readAmount(item.stats?.[column]) : undefined
+	if (cost && !price) {
+		// The unit is the column's suffix, or stands in brackets after its label or right after the amounts.
+		const { label: heading = '', suffix = '' } = catalogs[type]?.columns?.[column!] ?? {}
+		price = {
+			label: heading.includes('建造') ? '造价' : '价格',
+			unit: suffix.trim() || /（(.+)）$/.exec(heading)?.[1] || cost.unit || '',
 		}
-		const w = Number(match?.[1] ?? 1)
-		const h = Number(match?.[2] ?? 1)
-		const label = pickText(item.names)
-		const image = catalogIcon(game.id, type, item.id)
-		const column = costColumns.get(type)
-		const cost = column && !game.layoutMarkerType ? readAmount(item.stats?.[column]) : undefined
-		if (cost && !price) {
-			// The unit is the column's suffix, or stands in brackets after its label or right after the amounts.
-			const { label: heading = '', suffix = '' } = catalogs[type]?.columns?.[column!] ?? {}
-			price = {
-				label: heading.includes('建造') ? '造价' : '价格',
-				unit: suffix.trim() || /（(.+)）$/.exec(heading)?.[1] || cost.unit || '',
-			}
-		}
-		const href = hasEntryPage({ description: pickText(item.description), unlock: pickText(item.unlock) })
-			? `/games/${game.id}/catalog/${type}/${item.id}`
-			: `/games/${game.id}/catalog?type=${type}&q=${encodeURIComponent(label)}`
-		return [{
-			...(item.category && { category: item.category }),
-			h,
-			href,
-			...(image && { image }),
-			key: `${type}:${item.id}`,
-			label,
-			...(cost && { price: cost.amount }),
-			size: match ? `${w}×${h}` : size === '可变' ? '可变' : '标记',
-			w,
-		}]
-	}),
-)
+	}
+	const href = hasEntryPage({ description: pickText(item.description), unlock: pickText(item.unlock) })
+		? `/games/${game.id}/catalog/${type}/${item.id}`
+		: `/games/${game.id}/catalog?type=${type}&q=${encodeURIComponent(label)}`
+	return {
+		...(item.category && { category: item.category }),
+		h,
+		href,
+		...(image && { image }),
+		key,
+		label,
+		...(cost && { price: cost.amount }),
+		size,
+		w,
+	}
+})
 const labels = new Map(pieces.map(({ key, label }) => [key, label]))
 
-// Only combos made of placeable pieces can show up on the grid.
-const plannerCombos: PlannerCombo[] = (combos?.combos ?? [])
-	.filter(combo => !game.comboRange?.skip?.includes(combo.id) && combo.items.every(part => labels.has(`${part.type}:${part.id}`)))
+const plannerCombos: PlannerCombo[] = getPlannerCombos(bundle)
 	.toSorted((a, b) => COMBO_RATING_ORDER.indexOf(a.rating) - COMBO_RATING_ORDER.indexOf(b.rating))
 	.map((combo) => {
 		const bonus = pickText(combo.bonus)
@@ -116,6 +105,7 @@ const plannerCombos: PlannerCombo[] = (combos?.combos ?? [])
 		return {
 			...(bonus && { bonus }),
 			...(combo.floor && { floorKey: `${combo.floor.type}:${combo.floor.id}` }),
+			id: combo.id,
 			keys,
 			// Where a game names no combos, the data lists the members instead, and the planner shows those anyway.
 			...(name && name !== keys.map(key => labels.get(key)).join('＋') && { name }),

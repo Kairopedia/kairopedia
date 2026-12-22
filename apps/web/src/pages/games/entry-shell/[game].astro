@@ -112,6 +112,9 @@ const heading = `font-pixel text-sm ${style.text}`
 				<Fragment set:html="<!--if comboCount-->" />
 				<a class={buttonVariants({ variant: 'outline' })} href={field('comboHref')}>{`${getComboTabLabel(bundle)} · `}{field('comboCount')} 条</a>
 				<Fragment set:html="<!--/if comboCount-->" />
+				<Fragment set:html="<!--if plannerHref-->" />
+				<a class={buttonVariants({ variant: 'outline' })} href={field('plannerHref')}>摆到地图上</a>
+				<Fragment set:html="<!--/if plannerHref-->" />
 			</div>
 			<Fragment set:html="<!--if image-->" />
 			<p class="text-xs text-kairo-ink-muted">游戏素材 {bundle.official?.copyright ?? '© Kairosoft'}，仅用于词条识别。</p>

@@ -65,6 +65,8 @@ export interface CatalogRowView {
 	name: string
 	note?: string
 	otherNames?: OtherName[]
+	/** Set when the planner can put the entry on a map. */
+	placeable?: true
 	scene?: CatalogIcon
 	stats: Record<string, number | string>
 	/** Number of related combos, omitted when the entry has none. */
@@ -80,6 +82,8 @@ export interface CatalogGroupView {
 	highlights?: string[]
 	/** Prefix of the entry pages' paths, see `hasEntryPage`. */
 	pagePath: string
+	/** Prefix of the planner links, which end in the entry's ID. */
+	plannerPath: string
 	rows: CatalogRowView[]
 	sources: SourceSite[]
 	stats: CatalogStatView[]

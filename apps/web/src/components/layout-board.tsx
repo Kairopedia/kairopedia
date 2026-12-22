@@ -297,6 +297,7 @@ export function BoardViewport({ children, controls, grid, home, legend, message,
 	// The board point to hold under a screen point once the new size is drawn.
 	const anchorRef = useRef<null | { board: Point, screen: Point }>(null)
 	const settledRef = useRef(false)
+	const homeRef = useRef(home)
 
 	const margin = EDGE + (rulers ? RULER : 0)
 	const whole = Math.max(4, Math.min((size.w - margin - EDGE) / grid.w, (size.h - margin - FOOT) / grid.h))
@@ -321,9 +322,14 @@ export function BoardViewport({ children, controls, grid, home, legend, message,
 	}
 
 	useImperativeHandle(ref, () => ({
-		center: () => boardPoint(middle()),
+		center: () => settledRef.current ? boardPoint(middle()) : homeRef.current,
 		pan: (dx, dy) => scrollerRef.current?.scrollBy(dx, dy),
 		reveal: (rect) => {
+			// Until the view knows its size, it can only change where it is going to open.
+			if (!settledRef.current) {
+				homeRef.current = { x: rect.x + rect.w / 2, y: rect.y + rect.h / 2 }
+				return
+			}
 			const view = scrollerRef.current!.getBoundingClientRect()
 			const from = boardPoint({ x: view.left, y: view.top })
 			const to = boardPoint({ x: view.right, y: view.bottom })
@@ -343,7 +349,7 @@ export function BoardViewport({ children, controls, grid, home, legend, message,
 	useLayoutEffect(() => {
 		if (size.w && !settledRef.current) {
 			settledRef.current = true
-			hold(home, middle())
+			hold(homeRef.current, middle())
 		}
 		else if (anchorRef.current) {
 			hold(anchorRef.current.board, anchorRef.current.screen)

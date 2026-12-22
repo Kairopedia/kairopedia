@@ -8,11 +8,13 @@ import type { packPreset, PlannerMap } from '@/lib/layout-presets'
 
 import { canRotate, covers, extendPark, frontierGround, hasCrossing, isMall, isStation, landOpen, losesSupport, overlaps, parkConflict, parkKind, parkTemplate, plotCells, resolveAreas, stationFootprints, structureError } from '@kairopedia/schema/grid'
 
+import { arrange } from '@/lib/layout-arrange'
 import { groupGoals, trackGoals } from '@/lib/layout-combos'
 import { linkRect } from '@/lib/layout-coordinates'
 import { changeBoard, decodePlan, encodePlan, fits, isProtected, moveRestriction } from '@/lib/layout-plan'
 import { plannerMaps, unpackPreset } from '@/lib/layout-presets'
 import { terrainTools } from '@/lib/layout-terrain'
+import { homeCell } from '@/lib/layout-view'
 
 /** A layout the player can start from. */
 export interface PlannerReference {
@@ -163,6 +165,60 @@ export function freshPlan(game: PlannerGame, { h, w }: Board['grid'], preset?: P
 	}
 }
 
+/** A combo to put on the map. `goal` holds only the recipe to use for it, `index` finds it among the game's goals. */
+export interface ComboTarget { goal: Goal, index: number }
+
+/** What a link from the combo list or the catalog brings along to put on the map: a combo, or a single piece. */
+export type Target = ComboTarget | { key: string }
+
+/** Reads the target an address names. A combo keeps the recipe the player picked, even where the planner merges several. */
+export function readTarget(game: PlannerGame, hash: string): Target | undefined {
+	const link = new URLSearchParams(hash.replace('#', ''))
+	const key = link.get('piece')
+	if (key && game.catalog.has(key)) {
+		return { key }
+	}
+	const id = link.get('combo')
+	const index = game.goals.findIndex(goal => !isHarmful(goal) && goal.variants.some(variant => variant.id === id))
+	return index < 0
+		? undefined
+		: { goal: groupGoals(game.goals[index]!.variants.filter(variant => variant.id === id))[0]!, index }
+}
+
+/** Finishes a combo with the fewest changes, near `focus` when nothing of it stands on the board yet. */
+export function completeGoal(game: PlannerGame, plan: PlannerPlan, goal: Goal, focus: Point) {
+	return arrange(plan, goal, {
+		focus: { x: Math.floor(focus.x), y: Math.floor(focus.y) },
+		footprints: key => footprintsOf(game, plan, key),
+		goals: game.goals,
+		presets: game.presets,
+		range: game.range!,
+	})
+}
+
+/** Whether the target fits on a plan as it stands. */
+export function hasRoom(game: PlannerGame, plan: PlannerPlan, target: Target) {
+	if (isStore(plan)) {
+		return false
+	}
+	if ('goal' in target) {
+		return !!completeGoal(game, plan, target.goal, homeCell(plan, game.anchor))
+	}
+	return [false, canTurn(game, plan, target.key)].some((turned) => {
+		const piece = inHand(game, plan, { key: target.key, turned })
+		return Array.from({ length: plan.grid.w * plan.grid.h }, (_, i) => i)
+			.some(i => fits(plan, { ...piece, x: i % plan.grid.w, y: Math.floor(i / plan.grid.w) }, undefined, game.presets))
+	})
+}
+
+/** The empty map to offer first: the one the game's example uses, unless the target only has room on another. */
+export function firstPlan(game: PlannerGame, target?: Target): PlannerPlan {
+	const example = game.references[0]?.plan.preset ?? game.presets[0]
+	const maps = [example, ...game.presets.filter(preset => preset !== example)]
+	const chosen = target && maps.find(preset => preset && hasRoom(game, freshPlan(game, preset, preset), target))
+	return freshPlan(game, chosen ?? example ?? { h: 12, w: 16 }, chosen ?? example)
+}
+
 export function isFresh(game: PlannerGame, plan: PlannerPlan) {
 	return encodePlan(plan, game.anchor) === encodePlan(freshPlan(game, plan.grid, plan.preset), game.anchor)
 }
@@ -170,6 +226,12 @@ export function isFresh(game: PlannerGame, plan: PlannerPlan) {
 export function switchMap(game: PlannerGame, plan: PlannerPlan, grid: Board['grid'], preset?: Preset, open?: string[]): PlannerPlan {
 	const next = changeBoard(plan, grid, preset, game.anchor, open, game.presets)
 	return next.tiles.length > 0 || next.zones.length > 0 ? next : { ...next, zones: startingZones(game, preset) }
+}
+
+/** A plan left on its store floor, turned to its shelf. The floor holds whole shelves, so a target never fits there. */
+export function toShelf(game: PlannerGame, plan: PlannerPlan, target: Target) {
+	const { grid, preset } = plan.layers?.find(board => !isStore(board)) ?? firstPlan(game, target)
+	return switchMap(game, plan, grid, preset)
 }
 
 /** Stairs, escalators and lifts face one of four ways. Other pieces only swap their sides. */

@@ -5,7 +5,7 @@ import type { PointerEvent, ReactNode, RefObject } from 'react'
 import type { ViewportHandle } from '@/components/layout-board'
 import type { Footprint, Point } from '@/lib/layout-arrange'
 import type { Look } from '@/lib/layout-drafts'
-import type { PlannerGame } from '@/lib/layout-game'
+import type { ComboTarget, PlannerGame } from '@/lib/layout-game'
 import type { PlannerPlan, Tile } from '@/lib/layout-plan'
 import type { TerrainTool } from '@/lib/layout-terrain'
 
@@ -22,7 +22,9 @@ import { boxOf, groundLegend, homeCell, place, sheetStyle } from '@/lib/layout-v
 
 export type Mode
 	= | { direction?: number, key: string, kind: 'place', turned: boolean }
-		| { kind: 'extend' | 'floors' | 'select' | 'zone' }
+		/** `inside` is a combo that waits for the zone to be drawn. */
+		| { inside?: ComboTarget, kind: 'zone' }
+		| { kind: 'extend' | 'floors' | 'select' }
 		| { kind: 'terrain', tool: TerrainTool }
 
 export type Selection = { id: string, kind: 'area' } | { index: number, kind: 'tile' | 'zone' }
@@ -268,7 +270,7 @@ export function Stage({ acceptsBox, conflicts, controls, faded, floors, footprin
 				{outlines.map(({ box: rect, done }) => (
 					<div
 						className={cn(
-							'pointer-events-none absolute z-30 rounded-[4px] border-2 border-dashed',
+							'pointer-events-none absolute z-20 rounded-[4px] border-2 border-dashed',
 							done ? 'border-kairo-emerald-deep bg-kairo-emerald/10' : 'border-kairo-amber-deep bg-kairo-amber/10',
 						)}
 						key={`${rect.x}-${rect.y}-${rect.w}-${rect.h}`}

@@ -15,7 +15,7 @@ const row: ComboRange = { kind: 'row', ...text }
 const touch: ComboRange = { kind: 'touch', ...text }
 const zone: ComboRange = { kind: 'zone', ...text }
 
-const combo = (...keys: string[]): PlannerCombo => ({ keys, name: keys.join('+'), rating: 'good' })
+const combo = (...keys: string[]): PlannerCombo => ({ id: keys.join('+'), keys, name: keys.join('+'), rating: 'good' })
 const tile = (key: string, x: number, y: number, w = 1, h = 1) => ({ h, key, w, x, y })
 
 function members(range: ComboRange, target: PlannerCombo, tiles: ReturnType<typeof tile>[], zones: Parameters<typeof findCombos>[0]['zones'] = []) {
