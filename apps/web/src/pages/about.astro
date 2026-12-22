@@ -10,6 +10,7 @@ import {
 } from '@kairopedia/ui'
 
 import BaseLayout from '@/layouts/base-layout.astro'
+import { SITE } from '@/lib/site'
 
 const LICENSE_ROWS = [
 	{ label: '网站应用与工具源码（apps/web）', license: 'AGPL-3.0' },
@@ -23,7 +24,7 @@ const LICENSE_ROWS = [
 ---
 
 <BaseLayout
-	description="关于 Kairopedia 非官方开罗游戏百科、官方图标版权边界与分目录开源许可证。"
+	description="关于 Kairopedia 非官方开罗游戏百科、官方素材版权边界、分目录开源许可证与权利方联系方式。"
 	title="关于与许可"
 >
 	<div class="mx-auto max-w-3xl">
@@ -68,6 +69,61 @@ const LICENSE_ROWS = [
 							</li>
 						))}
 					</ul>
+				</section>
+
+				<Separator dashed />
+
+				<section class="scroll-mt-20 space-y-3 text-sm/7 text-kairo-ink/90" id="contact">
+					<h2 class="font-pixel text-base text-kairo-ink">联系与权利通知</h2>
+					<p>
+						如权利方对本站收录的游戏图标、截图、图鉴配图或官方简介有任何异议或撤下要求，请发邮件至
+						<a
+							class="
+								font-medium text-kairo-amber-deep underline underline-offset-4
+								hover:text-kairo-ink
+							"
+							href={`mailto:${SITE.email}`}
+						>{SITE.email}</a>
+						，核实后将尽快移除对应内容。玩家反馈与数据纠错欢迎前往
+						<a
+							class="
+								inline-flex items-center gap-0.5 font-medium text-kairo-amber-deep underline underline-offset-4
+								hover:text-kairo-ink
+							"
+							href="https://github.com/Kairopedia/kairopedia/issues"
+							rel="noreferrer"
+							target="_blank"
+						>
+							<span>GitHub Issues</span>
+							<PixelArrowUpRightIcon className="size-3.5" />
+						</a>
+						。
+					</p>
+					<div class="space-y-2 rounded-[5px] border border-kairo-border-hairline bg-kairo-canvas px-3.5 py-3 text-xs/relaxed text-kairo-ink-muted">
+						<p>
+							<span class="font-medium text-kairo-ink">権利者の方へ：</span>
+							当サイトに掲載しているアイコン・スクリーンショット・ゲーム内画像・紹介文等の削除や修正をご希望の場合は、
+							<a
+								class="
+									font-medium text-kairo-amber-deep underline underline-offset-2
+									hover:text-kairo-ink
+								"
+								href={`mailto:${SITE.email}`}
+							>{SITE.email}</a>
+							までご連絡ください。確認のうえ速やかに対応いたします。
+						</p>
+						<p>
+							<span class="font-medium text-kairo-ink">For Rights Holders: </span>
+							If you hold rights to any icons, screenshots, in-game sprites, or official descriptions shown on this site and would like them modified or removed, please email
+							<a
+								class="
+									font-medium text-kairo-amber-deep underline underline-offset-2
+									hover:text-kairo-ink
+								"
+								href={`mailto:${SITE.email}`}
+							>{SITE.email}</a>. Verified requests will be handled promptly.
+						</p>
+					</div>
 				</section>
 			</CardContent>
 
