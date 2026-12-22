@@ -174,6 +174,14 @@ export function PixelCopyIcon(props: PixelIconProps) {
 	)
 }
 
+export function PixelImageIcon(props: PixelIconProps) {
+	return (
+		<svg {...baseProps(props)}>
+			<path d="M2 3h12v2H2zM2 5h2v6H2zM12 5h2v6h-2zM2 11h12v2H2zM5 6h2v2H5zM9 7h2v2H9zM7 9h5v2H7z" />
+		</svg>
+	)
+}
+
 export function PixelTrashIcon(props: PixelIconProps) {
 	return (
 		<svg {...baseProps(props)}>

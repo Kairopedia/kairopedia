@@ -17,9 +17,11 @@ function planner(sizes: Record<string, [w: number, h: number]>, rest: Partial<Pl
 	return plannerGame({
 		accent: 'amber',
 		combos: [],
+		copyright: '',
 		floorKeys: [],
 		id: 'town',
 		links: [],
+		name: 'town',
 		pieces: Object.entries(sizes).map(([key, [w, h]]) => ({ h, key, label: key, size: `${w}×${h}`, w })),
 		presets: [],
 		range: { kind: 'square', side: 3, source: 'test', text: 'test' },

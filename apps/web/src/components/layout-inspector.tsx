@@ -10,10 +10,9 @@ import { Button, cn, Input, PixelArrowUpRightIcon, PixelTrashIcon } from '@kairo
 import { PlannerSelect } from '@/components/layout-maps'
 import { canTurn, goalName, groundsFor, inHand, isDirectional, piecesOn } from '@/lib/layout-game'
 import { toolName } from '@/lib/layout-terrain'
-import { categoryColor } from '@/lib/layout-view'
+import { arrows, categoryColor } from '@/lib/layout-view'
 import { formatNumber } from '@/lib/site'
 
-const arrows = ['↑', '→', '↓', '←']
 const NO_FLOOR = 'none'
 
 function Row({ actions, children }: { actions?: ReactNode, children: ReactNode }) {
