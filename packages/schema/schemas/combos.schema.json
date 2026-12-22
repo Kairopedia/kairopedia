@@ -54,6 +54,54 @@
 							"pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
 						}
 					},
+					"floor": {
+						"type": "object",
+						"properties": {
+							"id": {
+								"type": "string",
+								"pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+							},
+							"type": {
+								"type": "string",
+								"enum": [
+									"activity",
+									"award",
+									"character",
+									"club",
+									"commission",
+									"competition",
+									"console",
+									"creator",
+									"customer",
+									"dish",
+									"equipment",
+									"facility",
+									"furniture",
+									"genre",
+									"ingredient",
+									"item",
+									"job",
+									"mechanic",
+									"monster",
+									"office",
+									"product",
+									"quest",
+									"region",
+									"research",
+									"rival",
+									"school",
+									"skill",
+									"staff",
+									"theme",
+									"training"
+								]
+							}
+						},
+						"required": [
+							"id",
+							"type"
+						]
+					},
 					"id": {
 						"type": "string",
 						"pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"

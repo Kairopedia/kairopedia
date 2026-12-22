@@ -80,11 +80,32 @@ const gridPreset = z.object({
 			&& area.requires?.every(id => ids.has(id) && id !== area.id) !== false)
 }, 'Invalid layout geometry or area reference')
 
+const comboRangeText = {
+	/** Ids in combos.json that follow another rule, such as unlock conditions. */
+	skip: z.array(slugSchema).min(1).optional(),
+	source: z.string().trim().min(1),
+	/** The rule as the layout planner states it. */
+	text: z.string().trim().min(1),
+}
+
+/** How close a combo's members must be placed. Touching part of a large piece counts. */
+export const comboRangeSchema = z.discriminatedUnion('kind', [
+	/** Some square of `side` cells reaches every member. "Within 2 cells of each other" is the same as side 3. */
+	z.object({ kind: z.literal('square'), side: z.int().min(2), ...comboRangeText }),
+	/** Members stand in one row, in any order. They must touch side by side unless `gaps` is true. */
+	z.object({ gaps: z.boolean().optional(), kind: z.literal('row'), ...comboRangeText }),
+	/** Members connect through shared edges. */
+	z.object({ kind: z.literal('touch'), ...comboRangeText }),
+	/** Members lie in the same zone, on the combo's floor if it names one. */
+	z.object({ kind: z.literal('zone'), ...comboRangeText }),
+])
+
 export const gameSchema = verificationMetaSchema.extend({
 	$schema: z.string().optional(),
 	accent: accentColorSchema.default('amber'),
 	appStore: z.array(appStoreListingSchema).default([]),
 	catalogTypes: z.array(catalogTypeSchema).default([]),
+	comboRange: comboRangeSchema.optional(),
 	editions: z.array(editionSchema).default([]),
 	hasCombos: z.boolean().default(false),
 	icon: z.string().regex(/^[\w.-]+\.(?:gif|jpe?g|png|webp)$/, 'icon must be a local image filename').optional(),
@@ -111,6 +132,7 @@ export const gameSchema = verificationMetaSchema.extend({
 	tags: z.array(slugSchema).default([]),
 })
 
+export type ComboRange = z.infer<typeof comboRangeSchema>
 export type AppStoreListing = z.infer<typeof appStoreListingSchema>
 export type Edition = z.infer<typeof editionSchema>
 export type Game = z.infer<typeof gameSchema>

@@ -546,7 +546,7 @@ export async function validateGamesDir(gamesDir = GAMES_DIR, assetsDir = ASSETS_
 							relationships.set(key, combo.id)
 						}
 
-						for (const participant of combo.items) {
+						for (const participant of [...combo.items, ...combo.floor ? [combo.floor] : []]) {
 							const set = catalogIdSets.get(participant.type)
 							if (!set) {
 								issues.push({
@@ -560,6 +560,11 @@ export async function validateGamesDir(gamesDir = GAMES_DIR, assetsDir = ASSETS_
 									message: `Combo "${combo.id}" references unknown ${participant.type} id "${participant.id}"`,
 								})
 							}
+						}
+					}
+					for (const id of game.comboRange?.skip ?? []) {
+						if (!seenComboIds.has(id)) {
+							issues.push({ file: rel('game.json'), message: `comboRange.skip references unknown combo id "${id}"` })
 						}
 					}
 				}

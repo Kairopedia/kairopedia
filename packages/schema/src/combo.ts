@@ -22,6 +22,8 @@ export const comboSchema = verificationMetaSchema.extend({
 	bonus: localizedTextSchema.optional(),
 	/** Ids from `game.editions`, set only when the combo exists in some editions and not others. */
 	editions: z.array(slugSchema).min(1).optional(),
+	/** The floor the zone must have, set only when the combo needs one. */
+	floor: comboParticipantSchema.optional(),
 	id: slugSchema,
 	items: z.array(comboParticipantSchema).min(2),
 	name: localizedTextSchema.optional(),
