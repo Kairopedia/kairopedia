@@ -10,6 +10,9 @@ import { getPlatformBadges } from '@/lib/data.ts'
 import { getStoreRows, getWorldPrice, storePlatformLabel } from '@/lib/platform-stores.ts'
 import prices from '@/lib/store-prices.json'
 
+// Loading every game takes seconds on a slow CI runner, so the tests share one copy.
+const games = await loadAllGames()
+
 const jp: AppStoreListing = {
 	edition: 'standard',
 	id: '522309966',
@@ -37,7 +40,7 @@ describe('app Store editions', () => {
 
 describe('platform store rows', () => {
 	const rows = async (id: string) => {
-		const { game } = (await loadAllGames()).find(bundle => bundle.game.id === id)!
+		const { game } = games.find(bundle => bundle.game.id === id)!
 		return getStoreRows(game)
 	}
 
@@ -84,7 +87,6 @@ describe('platform store rows', () => {
 		assert.equal(getWorldPrice('the-ramen-sensei-2'), 0)
 		assert.equal(getWorldPrice('dream-town-island'), undefined)
 		assert.equal(getWorldPrice('kairo-game-world'), undefined)
-		const games = await loadAllGames()
 		assert.equal(games.filter(({ game }) => getWorldPrice(game.id) !== undefined).length, 15)
 	})
 
