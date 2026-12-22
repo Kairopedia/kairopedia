@@ -33,6 +33,7 @@ const gameName = pickText(game.names)
 const comboLabel = getComboTabLabel(bundle)
 
 const groups = getCatalogGroups(bundle)
+const hasCatalogImages = groups.some(group => group.rows.some(row => row.image || row.scene))
 ---
 
 <BaseLayout
@@ -59,5 +60,8 @@ const groups = getCatalogGroups(bundle)
 				row.note,
 			].filter(Boolean).join(' · '))}
 		/>
+	)}
+	{hasCatalogImages && (
+		<p class="mt-4 text-xs text-kairo-ink-muted">游戏素材 {bundle.official?.copyright ?? '© Kairosoft'}，仅用于词条识别。</p>
 	)}
 </BaseLayout>

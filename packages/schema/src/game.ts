@@ -126,6 +126,7 @@ export const gameSchema = verificationMetaSchema.extend({
 	}).optional(),
 	names: localizedTextSchema,
 	otherNames: z.array(otherNameSchema).default([]),
+	publisher: z.string().trim().min(1).optional(),
 	releases: z.array(releaseSchema).default([]),
 	series: slugSchema.optional(),
 	summary: localizedTextSchema.optional(),

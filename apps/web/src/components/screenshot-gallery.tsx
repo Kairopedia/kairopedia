@@ -171,13 +171,13 @@ function ScreenshotStrip({ copyright, gameTitle, screenshots }: ScreenshotGaller
 						</DialogBody>
 					)}
 					<DialogFooter className="justify-between">
-						<span className="font-pixel text-xs text-kairo-ink-muted">
+						<span className="min-w-0 font-pixel text-xs/relaxed text-kairo-ink-muted">
 							官方画面 ·
 							{' '}
 							{copyright}
 						</span>
 						{screenshots.length > 1 && (
-							<div className="flex items-center gap-2">
+							<div className="flex shrink-0 items-center gap-2">
 								<Button onClick={showPrev} size="xs" variant="outline">
 									<PixelChevronLeftIcon className="size-3.5" />
 									<span>上一张</span>

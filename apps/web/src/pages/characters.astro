@@ -21,8 +21,11 @@ const UNIT = 2
 const characters = await getCharacters()
 const casts = (await getAllGames())
 	.toSorted((a, b) => getInitialRelease(b.game).sortKey.localeCompare(getInitialRelease(a.game).sortKey))
-	.map(({ game }) => characters.filter(({ gameHref }) => gameHref === `/games/${game.id}`))
-	.filter(people => people.length > 0)
+	.map(({ game, official }) => ({
+		copyright: official?.copyright ?? '© Kairosoft',
+		people: characters.filter(({ gameHref }) => gameHref === `/games/${game.id}`),
+	}))
+	.filter(({ people }) => people.length > 0)
 ---
 
 <BaseLayout
@@ -62,7 +65,7 @@ const casts = (await getAllGames())
 			</div>
 		</div>
 
-		{casts.map((people) => {
+		{casts.map(({ copyright, people }) => {
 			const { game, gameHref, gameIcon } = people[0]!
 			return (
 				<section class="space-y-3">
@@ -79,6 +82,9 @@ const casts = (await getAllGames())
 						</a>
 						<span class="font-pixel-en text-[11px] text-kairo-ink-muted">{people.length}</span>
 					</h2>
+					{copyright !== '© Kairosoft' && (
+						<p class="text-xs text-kairo-ink-muted">{copyright}</p>
+					)}
 					<ul class="flex flex-wrap items-end gap-x-1 gap-y-4">
 						{people.map(({ alt, href, name, sprite }) => (
 							<li style={`width:max(4.5rem,${sprite.width * UNIT}px)`}>
@@ -109,5 +115,9 @@ const casts = (await getAllGames())
 				</section>
 			)
 		})}
+
+		<p class="border-t border-kairo-border-hairline pt-4 text-xs text-kairo-ink-muted">
+			角色像素素材归 © Kairosoft 及相应权利方所有，仅用于角色识别。
+		</p>
 	</div>
 </BaseLayout>

@@ -113,6 +113,9 @@ const heading = `font-pixel text-sm ${style.text}`
 				<a class={buttonVariants({ variant: 'outline' })} href={field('comboHref')}>{`${getComboTabLabel(bundle)} · `}{field('comboCount')} 条</a>
 				<Fragment set:html="<!--/if comboCount-->" />
 			</div>
+			<Fragment set:html="<!--if image-->" />
+			<p class="text-xs text-kairo-ink-muted">游戏素材 {bundle.official?.copyright ?? '© Kairosoft'}，仅用于词条识别。</p>
+			<Fragment set:html="<!--/if image-->" />
 		</article>
 		<Fragment set:html="<!--end-->" />
 	</body>
