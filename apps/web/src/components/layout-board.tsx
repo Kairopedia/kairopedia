@@ -1,0 +1,431 @@
+import type { Preset, Rect } from '@kairopedia/schema/grid'
+import type { CSSProperties, ReactNode, Ref, RefObject } from 'react'
+
+import type { Point } from '@/lib/layout-arrange'
+import type { Look } from '@/lib/layout-drafts'
+import type { Board, PlannerPiece, Tile } from '@/lib/layout-plan'
+
+import { Button, cn, PixelCheckIcon, PixelMinusIcon, PixelPlusIcon, Toggle, ToggleGroup } from '@kairopedia/ui'
+import { Fragment, memo, useEffect, useEffectEvent, useImperativeHandle, useLayoutEffect, useMemo, useRef, useState } from 'react'
+
+import { readableGround } from '@/lib/layout-terrain'
+import { BLOCKED, categoryColor, highlight, namesBlocked, patches, place } from '@/lib/layout-view'
+
+const arrows = ['↑', '→', '↓', '←']
+
+interface GroundProps {
+	bare?: boolean | undefined
+	legend: Map<string, string>
+	open?: string[] | undefined
+	terrain: Preset
+}
+
+const Ground = memo(({ bare, legend, open, terrain }: GroundProps) => {
+	const closed = useMemo(() => terrain.areas?.filter(area => !open?.includes(area.id)) ?? [], [open, terrain])
+	const grounds = useMemo(() => {
+		// What blocks a cell matters more than the ground under it.
+		const covered = new Set(terrain.blocked.map(({ x, y }) => y * terrain.w + x))
+		return patches((terrain.marks ?? [])
+			.filter(({ x, y }) => !covered.has(y * terrain.w + x))
+			.map(cell => legend.has(readableGround(cell.label)) ? { ...cell, label: readableGround(cell.label) } : cell))
+	}, [legend, terrain])
+	const blocked = useMemo(() => patches(terrain.blocked), [terrain])
+	const named = !bare && namesBlocked(terrain)
+	return (
+		<>
+			{grounds.map(({ label, ...box }) => (
+				<div
+					className={cn('absolute grid place-items-center overflow-hidden text-center text-[clamp(8px,calc(var(--cell)*.24),12px)]/tight text-kairo-ink-muted', legend.get(label) ?? 'bg-kairo-ink/5')}
+					key={`${box.x}-${box.y}`}
+					style={place(box)}
+				>
+					{!bare && !legend.has(label) && label}
+				</div>
+			))}
+			{closed.flatMap(area => area.rects.map(box => (
+				<div className="absolute border border-kairo-paper/60 bg-kairo-ink/20" key={`${area.id}-${box.x}-${box.y}`} style={place(box)} />
+			)))}
+			{blocked.map(({ label, ...box }) => {
+				const name = label.split(' · ')[0]!
+				return (
+					<div
+						className={cn('absolute grid place-items-center overflow-hidden text-center text-[clamp(8px,calc(var(--cell)*.24),12px)]/tight text-kairo-ink', BLOCKED)}
+						key={`${box.x}-${box.y}`}
+						style={place(box)}
+					>
+						{(named || (!bare && name.length === 1)) && name.length <= 4 && name}
+					</div>
+				)
+			})}
+		</>
+	)
+})
+
+/** The largest type that fits a name into a piece, on up to three lines. */
+function nameSize(length: number, { h, w }: Pick<Tile, 'h' | 'w'>) {
+	const rows = [1, 2, 3].map(lines => ({ lines, size: Math.min(w / Math.ceil(length / lines), h / lines / 1.25) }))
+	const { lines } = rows.reduce((a, b) => b.size > a.size ? b : a)
+	return `clamp(8px, min((var(--cell) * ${w} - 4px) / ${Math.ceil(length / lines)}, (var(--cell) * ${h} - 2px) / ${lines * 1.25}), 14px)`
+}
+
+/** A piece as it looks on the board: its sprite, or its name when it has none or the player reads names. */
+export function PieceArt({ bare, look, piece, tile }: { bare?: boolean | undefined, look: Look, piece?: PlannerPiece | undefined, tile: Pick<Tile, 'h' | 'key' | 'plot' | 'turned' | 'w'> }) {
+	if (look === 'image' && piece?.image) {
+		// Seen from an angle, a piece turned to its other side is its own mirror image.
+		const turned = !tile.plot && (tile.turned || tile.w !== piece.w)
+		return <img alt="" className={cn('pointer-events-none absolute inset-0 size-full object-contain select-none', turned && '-scale-x-100')} decoding="async" draggable={false} src={piece.image.src} />
+	}
+	if (bare) {
+		return null
+	}
+	const label = piece?.label ?? tile.key
+	return <span className="line-clamp-3 px-px text-center leading-tight break-all text-stone-900" style={{ fontSize: nameSize([...label].length, tile) }}>{label}</span>
+}
+
+interface TileProps {
+	bare?: boolean | undefined
+	built?: boolean | undefined
+	conflict?: boolean | undefined
+	faded?: boolean | undefined
+	look: Look
+	picked?: boolean | undefined
+	piece?: PlannerPiece | undefined
+	tile: Tile
+}
+
+const TileView = memo(({ bare, built, conflict, faded, look, picked, piece, tile }: TileProps) => {
+	const art = <PieceArt bare={bare} look={look} piece={piece} tile={tile} />
+	const ring = cn(picked && 'ring-2 ring-kairo-sky-deep', conflict && 'ring-2 ring-kairo-rose')
+	if (tile.plot) {
+		const { body, gate } = tile.plot
+		const cells = [...body, ...gate].map((i, n) => ({ gate: n >= body.length, x: i % tile.w, y: Math.floor(i / tile.w) }))
+		return (
+			<div className={cn('pointer-events-none absolute z-10', faded && 'opacity-30')} style={place(tile)}>
+				{cells.map(({ gate: entry, x, y }) => (
+					<div className={cn('absolute', entry ? 'bg-amber-200' : 'bg-emerald-200', ring)} key={`${x}-${y}`} style={place({ h: 1, w: 1, x, y })} />
+				))}
+				<div className="absolute inset-0 grid place-items-center">{art}</div>
+			</div>
+		)
+	}
+	const drawn = look === 'image' && !!piece?.image
+	return (
+		<div
+			className={cn('absolute z-20 cursor-pointer p-px', faded && 'opacity-30', picked && 'touch-none')}
+			style={place(tile)}
+			title={bare ? undefined : piece?.label}
+		>
+			<div
+				className={cn(
+					'relative grid size-full place-items-center overflow-hidden rounded-[3px] inset-ring inset-ring-kairo-ink/15',
+					drawn && (picked ? 'bg-kairo-sky-soft' : 'bg-kairo-surface/70'),
+					built && 'opacity-35',
+					ring,
+				)}
+				style={drawn ? undefined : { backgroundColor: categoryColor(piece?.category) }}
+			>
+				{art}
+				{(tile.turned || tile.direction !== undefined) && !bare && (
+					<span className="absolute top-0 left-0 rounded-br-[3px] bg-kairo-ink px-0.5 text-[10px]/tight text-kairo-paper">
+						{tile.direction === undefined ? '↻' : arrows[tile.direction]}
+					</span>
+				)}
+			</div>
+			{built && <PixelCheckIcon className="absolute inset-0 m-auto size-[min(1.75rem,70%)] text-kairo-emerald-deep" />}
+		</div>
+	)
+})
+
+interface LayersProps {
+	bare?: boolean
+	board: Pick<Board, 'open' | 'tiles' | 'zones'>
+	built?: ReadonlySet<number>
+	conflicts?: ReadonlySet<Tile>
+	/** Tiles set back so the others stand out. */
+	faded?: ReadonlySet<number> | undefined
+	legend: Map<string, string>
+	look: Look
+	picked?: number | undefined
+	pickedZone?: number | undefined
+	pieces: Map<string, PlannerPiece>
+	terrain?: Preset | undefined
+}
+
+/** Everything that lies on a board: ground, zones and pieces. */
+export const BoardLayers = memo(({ bare, board, built, conflicts, faded, legend, look, picked, pickedZone, pieces, terrain }: LayersProps) => (
+	<>
+		{terrain && <Ground bare={bare} legend={legend} open={board.open} terrain={terrain} />}
+		{board.zones.map((zone, index) => (
+			<Fragment key={`${zone.x}-${zone.y}`}>
+				<div
+					className={cn(
+						'pointer-events-none absolute z-10 rounded-[3px] border-2 border-dashed border-kairo-violet bg-kairo-violet/10',
+						index === pickedZone && 'border-solid border-kairo-violet-deep',
+					)}
+					style={place(zone)}
+				/>
+				{!bare && (
+					// The name sits on the border, clear of the pieces inside.
+					<div className="pointer-events-none absolute z-30 flex items-center px-1" style={place({ ...zone, h: 0 })}>
+						<span className="truncate rounded-[3px] bg-kairo-violet-soft px-1 text-[10px]/4 text-kairo-violet-deep">
+							{[zone.label, zone.floorKey && pieces.get(zone.floorKey)?.label].filter(Boolean).join(' · ')}
+						</span>
+					</div>
+				)}
+			</Fragment>
+		))}
+		{board.tiles.map((tile, index) => (
+			<TileView
+				bare={bare}
+				built={built?.has(index)}
+				conflict={conflicts?.has(tile)}
+				faded={faded?.has(index)}
+				key={`${tile.key}-${tile.x}-${tile.y}`}
+				look={look}
+				picked={index === picked}
+				piece={pieces.get(tile.key)}
+				tile={tile}
+			/>
+		))}
+	</>
+))
+
+/** A still picture that fills its frame with the part of the board worth showing. */
+export function BoardPreview({ grid, ...layers }: { grid: Board['grid'] } & Omit<LayersProps, 'bare'>) {
+	const view = highlight({ grid, tiles: layers.board.tiles })
+	return (
+		<div aria-hidden="true" className="@container-size grid size-full place-items-center overflow-hidden">
+			<div
+				style={{
+					'--cell': `min(100cqw / ${view.w}, 100cqh / ${view.h}, 32px)`,
+					'height': `calc(var(--cell) * ${view.h})`,
+					'width': `calc(var(--cell) * ${view.w})`,
+				} as CSSProperties}
+				className="relative overflow-hidden bg-kairo-paper"
+			>
+				<div className="absolute" style={place({ ...grid, x: -view.x, y: -view.y })}>
+					<BoardLayers {...layers} bare />
+				</div>
+			</div>
+		</div>
+	)
+}
+
+/** What the ground colors stand for. */
+export function Legend({ grounds }: { grounds: [label: string, color: string][] }) {
+	return grounds.length > 0 && (
+		<ul className="flex flex-wrap gap-x-2 gap-y-1 rounded-[4px] bg-kairo-paper/85 px-1.5 py-1 text-[11px]/tight text-kairo-ink-muted">
+			{grounds.map(([label, color]) => (
+				<li className="flex items-center gap-1" key={label}>
+					<span className={cn('size-2.5 rounded-xs', color)} />
+					{label}
+				</li>
+			))}
+		</ul>
+	)
+}
+
+export function LookToggle({ look, onLook }: { look: Look, onLook: (look: Look) => void }) {
+	return (
+		<ToggleGroup aria-label="设施显示方式" className="gap-0.5" onValueChange={([next]) => next && onLook(next as Look)} value={[look]}>
+			<Toggle className="px-2" size="sm" value="image" variant="flat">图片</Toggle>
+			<Toggle className="px-2" size="sm" value="text" variant="flat">文字</Toggle>
+		</ToggleGroup>
+	)
+}
+
+export interface ViewportHandle {
+	/** The cell in the middle of the view. */
+	center: () => Point
+	pan: (dx: number, dy: number) => void
+	/** Brings a part of the board into view when any of it is hidden. */
+	reveal: (rect: Rect) => void
+}
+
+interface ViewportProps {
+	children: ReactNode
+	/** Sits beside the zoom buttons. */
+	controls?: ReactNode
+	grid: Board['grid']
+	/** The cell to start on when the whole board does not fit. */
+	home: Point
+	legend?: ReactNode
+	message?: ReactNode
+	ref?: Ref<ViewportHandle>
+	rulers?: boolean
+	sheetRef: RefObject<HTMLDivElement | null>
+}
+
+// Cell sizes in pixels. A board opens whole if its pieces stay recognizable that way, or else at a size to read them.
+const SMALL = 24
+const LEGIBLE = 30
+const LARGE = 60
+const LARGEST = 96
+const EDGE = 12
+// Room under the board for the legend and the buttons, so they never hide its last rows for good.
+const FOOT = 56
+const RULER = 18
+
+function Ruler({ cell, count, side }: { cell: number, count: number, side: 'left' | 'top' }) {
+	const step = cell >= 18 ? 1 : 5
+	return (
+		<div
+			className={cn(
+				'sticky z-30 bg-kairo-canvas font-label text-[10px] text-kairo-ink-muted tabular-nums',
+				side === 'top' ? 'top-0 h-4.5' : 'left-0 w-4.5',
+			)}
+			aria-hidden="true"
+		>
+			{Array.from({ length: count }, (_, i) => i).filter(i => i === 0 || (i + 1) % step === 0).map(i => (
+				<span
+					className="absolute grid place-items-center"
+					key={i}
+					style={side === 'top' ? { height: RULER, left: i * cell, width: cell } : { height: cell, top: i * cell, width: RULER }}
+				>
+					{i + 1}
+				</span>
+			))}
+		</div>
+	)
+}
+
+/** A board that scrolls and zooms. Give it a `key` per map, so each map opens at its own size and place. */
+export function BoardViewport({ children, controls, grid, home, legend, message, ref, rulers = false, sheetRef }: ViewportProps) {
+	const scrollerRef = useRef<HTMLDivElement>(null)
+	const [size, setSize] = useState({ h: 0, w: 0 })
+	const [zoom, setZoom] = useState<null | number>(null)
+	// The board point to hold under a screen point once the new size is drawn.
+	const anchorRef = useRef<null | { board: Point, screen: Point }>(null)
+	const settledRef = useRef(false)
+
+	const margin = EDGE + (rulers ? RULER : 0)
+	const whole = Math.max(4, Math.min((size.w - margin - EDGE) / grid.w, (size.h - margin - FOOT) / grid.h))
+	const cell = zoom ?? (whole < SMALL ? LEGIBLE : Math.min(LARGE, whole))
+
+	const boardPoint = (screen: Point): Point => {
+		const box = sheetRef.current!.getBoundingClientRect()
+		return { x: (screen.x - box.left) / cell, y: (screen.y - box.top) / cell }
+	}
+	const middle = (): Point => {
+		const box = scrollerRef.current!.getBoundingClientRect()
+		return { x: box.left + box.width / 2, y: box.top + box.height / 2 }
+	}
+	const hold = (board: Point, screen: Point) => {
+		const at = boardPoint(screen)
+		scrollerRef.current!.scrollLeft += (board.x - at.x) * cell
+		scrollerRef.current!.scrollTop += (board.y - at.y) * cell
+	}
+	const zoomTo = (next: number, screen = middle(), board = boardPoint(screen)) => {
+		anchorRef.current = { board, screen }
+		setZoom(Math.min(LARGEST, Math.max(Math.min(whole, LEGIBLE), next)))
+	}
+
+	useImperativeHandle(ref, () => ({
+		center: () => boardPoint(middle()),
+		pan: (dx, dy) => scrollerRef.current?.scrollBy(dx, dy),
+		reveal: (rect) => {
+			const view = scrollerRef.current!.getBoundingClientRect()
+			const from = boardPoint({ x: view.left, y: view.top })
+			const to = boardPoint({ x: view.right, y: view.bottom })
+			if (rect.x < from.x || rect.y < from.y || rect.x + rect.w > to.x || rect.y + rect.h > to.y) {
+				hold({ x: rect.x + rect.w / 2, y: rect.y + rect.h / 2 }, middle())
+			}
+		},
+	}))
+
+	useLayoutEffect(() => {
+		const view = scrollerRef.current!
+		const observer = new ResizeObserver(() => setSize({ h: view.clientHeight, w: view.clientWidth }))
+		observer.observe(view)
+		return () => observer.disconnect()
+	}, [])
+
+	useLayoutEffect(() => {
+		if (size.w && !settledRef.current) {
+			settledRef.current = true
+			hold(home, middle())
+		}
+		else if (anchorRef.current) {
+			hold(anchorRef.current.board, anchorRef.current.screen)
+			anchorRef.current = null
+		}
+	})
+
+	const pinchRef = useRef<null | { board: Point, cell: number, distance: number }>(null)
+	const onTouch = useEffectEvent((event: TouchEvent) => {
+		const [a, b] = event.touches
+		if (!a || !b) {
+			pinchRef.current = null
+			return
+		}
+		event.preventDefault()
+		const screen = { x: (a.clientX + b.clientX) / 2, y: (a.clientY + b.clientY) / 2 }
+		const distance = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY)
+		// The same board point stays between the fingers, so two fingers pan as well as zoom.
+		pinchRef.current ??= { board: boardPoint(screen), cell, distance }
+		zoomTo(pinchRef.current.cell * distance / pinchRef.current.distance, screen, pinchRef.current.board)
+	})
+	const onWheel = useEffectEvent((event: WheelEvent) => {
+		// Trackpads report a pinch as a wheel with Control held.
+		if (event.ctrlKey || event.metaKey) {
+			event.preventDefault()
+			zoomTo(cell * Math.exp(-event.deltaY / 200), { x: event.clientX, y: event.clientY })
+		}
+	})
+
+	// React listens to these passively, which can't stop the page from zooming.
+	useEffect(() => {
+		const view = scrollerRef.current!
+		const listening = new AbortController()
+		const options = { passive: false, signal: listening.signal }
+		for (const type of ['touchstart', 'touchmove', 'touchend', 'touchcancel'] as const) {
+			view.addEventListener(type, event => onTouch(event), options)
+		}
+		view.addEventListener('wheel', event => onWheel(event), options)
+		return () => listening.abort()
+	}, [])
+
+	const sheet = (
+		<div
+			className={cn('relative', cell * devicePixelRatio >= LARGE && '[&_img]:pixel-art')}
+			ref={sheetRef}
+			style={{ height: cell * grid.h, width: cell * grid.w }}
+		>
+			{children}
+		</div>
+	)
+	return (
+		<div className="relative size-full min-h-0 min-w-0 bg-kairo-canvas">
+			<div className="size-full touch-pan-x touch-pan-y overflow-auto overscroll-contain" ref={scrollerRef}>
+				<div className="grid min-h-full w-fit min-w-full place-content-center p-3 pb-14" style={{ '--cell': `${cell}px` } as CSSProperties}>
+					{rulers
+						? (
+								<div className="grid grid-cols-[auto_1fr]">
+									<div className="sticky top-0 left-0 z-40 size-4.5 bg-kairo-canvas" />
+									<Ruler cell={cell} count={grid.w} side="top" />
+									<Ruler cell={cell} count={grid.h} side="left" />
+									{sheet}
+								</div>
+							)
+						: sheet}
+				</div>
+			</div>
+			<div className="pointer-events-none absolute inset-x-2 top-2 z-40 grid place-items-center">{message}</div>
+			<div className="pointer-events-none absolute inset-x-2 bottom-2 z-40 flex items-end justify-between gap-2">
+				{legend}
+				<div className="pointer-events-auto ml-auto flex shrink-0 items-center gap-1.5">
+					{controls}
+					<div
+						aria-label="缩放"
+						className="flex items-center rounded-[6px] border border-kairo-border-hairline bg-kairo-paper p-0.5 shadow-[0_1px_0_0_var(--kairo-ledge)]"
+						role="group"
+					>
+						<Button aria-label="缩小" onClick={() => zoomTo(cell / 1.3)} size="icon-sm" variant="ghost"><PixelMinusIcon className="size-3.5" /></Button>
+						<Button className="px-1.5" onClick={() => zoomTo(whole)} size="sm" variant="ghost">全图</Button>
+						<Button aria-label="放大" onClick={() => zoomTo(cell * 1.3)} size="icon-sm" variant="ghost"><PixelPlusIcon className="size-3.5" /></Button>
+					</div>
+				</div>
+			</div>
+		</div>
+	)
+}

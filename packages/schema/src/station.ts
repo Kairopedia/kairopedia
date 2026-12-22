@@ -149,12 +149,12 @@ function stairConflict(tiles: Piece[], area: Rect, direction?: number) {
 // A standalone JSON file omits the upper floor (null); in a plan undefined means unopened.
 export function stationError(lower: Floor, upper: Floor | null | undefined, tile: Piece): string | undefined {
 	if (tile.key === stairEnd || tile.key === escalatorEnd)
-		return '楼梯和扶梯的上端不能单独建造'
+		return '楼梯和扶梯的上端不能单独建造。'
 	const areas = stationFootprints(tile)
 	if (!areas)
-		return stairConflict(lower.tiles, tile) ? '不能占用梯前' : undefined
+		return stairConflict(lower.tiles, tile) ? '不能占用梯前。' : undefined
 	if (upper === undefined)
-		return '需要已开放的上一层'
+		return '需要已开放的上一层。'
 	const lift = tile.key === elevator
 	const direction = tile.direction ?? 0
 	let connected = false
@@ -169,18 +169,18 @@ export function stationError(lower: Floor, upper: Floor | null | undefined, tile
 		const existing = lift && tiles.find(p => p.key === elevator && covers(p, tile.x + 1, tile.y + 1))
 		if (existing) {
 			if (connected || (existing.direction ?? 0) !== direction || (side === 'upper' && (existing.x !== tile.x || existing.y !== tile.y)))
-				return '电梯只能接续一端同向电梯，上层须选主格'
+				return '电梯只能接续一端同向电梯，上层须选主格。'
 			connected = true
 			continue
 		}
 		if (area.x < 0 || area.y < 0 || area.x + area.w > preset.w || area.y + area.h > preset.h || !landOpen(preset, undefined, area))
-			return `${label}没有足够的可用地板`
+			return `${label}没有足够的可用地板。`
 		if (tiles.some(p => overlaps(area, stationFootprints(p)?.lower ?? p)))
-			return `${label}检查区已有设施`
+			return `${label}检查区已有设施。`
 		if (stairConflict(tiles, area, side === 'lower' && !lift ? direction : undefined))
-			return `${label}不能占用梯前`
+			return `${label}不能占用梯前。`
 		if (lift && preset.blocked.some(c => c.label === '轨道' && (covers(area, c.x, c.y - 1) || covers(area, c.x, c.y + 1))))
-			return `${label}电梯不能建在站台边缘`
+			return `${label}电梯不能建在站台边缘。`
 	}
 	return undefined
 }

@@ -182,6 +182,22 @@ export function PixelTrashIcon(props: PixelIconProps) {
 	)
 }
 
+export function PixelUndoIcon(props: PixelIconProps) {
+	return (
+		<svg {...baseProps(props)}>
+			<path d="M2 5h9v2H2zM4 3h2v2H4zM4 7h2v2H4zM11 7h2v4h-2zM6 11h5v2H6z" />
+		</svg>
+	)
+}
+
+export function PixelRedoIcon(props: PixelIconProps) {
+	return (
+		<svg {...baseProps(props)}>
+			<path d="M5 5h9v2H5zM10 3h2v2h-2zM10 7h2v2h-2zM3 7h2v4H3zM5 11h5v2H5z" />
+		</svg>
+	)
+}
+
 export function PixelDotsHorizontalIcon(props: PixelIconProps) {
 	return (
 		<svg {...baseProps(props)}>

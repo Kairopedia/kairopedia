@@ -1,0 +1,115 @@
+import type { ComboRange } from '@kairopedia/schema'
+
+import type { PlannerCombo } from '@/lib/layout-combos'
+import type { PlannerPlan } from '@/lib/layout-plan'
+
+import { expect, it } from 'vitest'
+
+import { towns } from '../../../packages/data/src/maps/towns.ts'
+import { arrange } from '@/lib/layout-arrange'
+import { findCombos, groupGoals } from '@/lib/layout-combos'
+import { fits } from '@/lib/layout-plan'
+
+const text = { source: 'test', text: 'test' }
+const square: ComboRange = { kind: 'square', side: 3, ...text }
+const row: ComboRange = { kind: 'row', ...text }
+const zone: ComboRange = { kind: 'zone', ...text }
+
+const combo = (name: string, ...keys: string[]): PlannerCombo => ({ keys, name, rating: 'good' })
+const tile = (key: string, x: number, y: number, w = 1, h = 1) => ({ h, key, w, x, y })
+const board = (tiles: PlannerPlan['tiles'], rest: Partial<PlannerPlan> = {}): PlannerPlan => ({ grid: { h: 12, w: 12 }, tiles, zones: [], ...rest })
+
+function solve(plan: PlannerPlan, combos: PlannerCombo[], range: ComboRange, focus = { x: 5, y: 5 }, footprints = () => [{ h: 1, w: 1 }]) {
+	const goals = groupGoals(combos)
+	return arrange(plan, goals[0]!, { focus, footprints, goals, presets: [], range })
+}
+
+it('moves only the piece that is out of range', () => {
+	const target = combo('food', 'a', 'b', 'c')
+	const plan = board([tile('a', 1, 4), tile('b', 3, 4), tile('c', 9, 9), tile('d', 2, 4)])
+	const result = solve(plan, [target], square)!
+	expect(result.added).toEqual([])
+	expect(result.moved).toEqual(['c'])
+	expect(result.plan.tiles.filter((_, i) => i !== 2)).toEqual(plan.tiles.filter((_, i) => i !== 2))
+	expect(findCombos(result.plan, [target], square)).toHaveLength(1)
+})
+
+it('adds what is missing and leaves another finished combo alone', () => {
+	const target = combo('new', 'a', 'x')
+	const other = combo('old', 'a', 'b')
+	// The only copy of `b` completes the other combo, and `a` may count for both.
+	const plan = board([tile('a', 0, 0), tile('b', 1, 0)])
+	const result = solve(plan, [target, other], square)!
+	expect(result.added).toEqual(['x'])
+	expect(result.moved).toEqual([])
+	expect(findCombos(result.plan, [target], square)).toHaveLength(1)
+	expect(findCombos(result.plan, [other], square)).toHaveLength(1)
+})
+
+it('adds a second copy instead of pulling a member out of a finished combo', () => {
+	const combos = [combo('new', 'c', 'b'), combo('left', 'a', 'b'), combo('right', 'c', 'd')]
+	const plan = board([tile('a', 0, 0), tile('b', 1, 0), tile('c', 11, 11), tile('d', 10, 11)])
+	const result = solve(plan, combos, square)!
+	expect(result.plan.tiles.slice(0, 4)).toEqual(plan.tiles)
+	expect(result.added).toHaveLength(1)
+	expect(findCombos(result.plan, combos, square)).toHaveLength(3)
+})
+
+it('moves the piece already built instead of buying the alternative', () => {
+	const either = [combo('health（bath）', 'a', 'b', 'bath'), combo('health（inn）', 'a', 'b', 'inn')]
+	const result = solve(board([tile('a', 1, 1), tile('b', 2, 1), tile('bath', 11, 11)]), either, square)!
+	expect(result).toMatchObject({ added: [], moved: ['bath'] })
+	expect(findCombos(result.plan, either, square)).toHaveLength(1)
+	expect(solve(board([tile('a', 1, 1), tile('b', 2, 1)]), either, square)).toMatchObject({ added: ['bath'], moved: [] })
+})
+
+it('starts an unplaced combo where the player is looking', () => {
+	const target = combo('all', 'a', 'b', 'c')
+	const { added, members, plan } = solve(board([tile('d', 9, 2)]), [target], square, { x: 9, y: 2 })!
+	expect(added.toSorted()).toEqual(['a', 'b', 'c'])
+	for (const index of members) {
+		expect(Math.abs(plan.tiles[index]!.x - 9)).toBeLessThanOrEqual(2)
+		expect(Math.abs(plan.tiles[index]!.y - 2)).toBeLessThanOrEqual(2)
+	}
+})
+
+it('lines a chain up edge to edge, whichever piece comes first', () => {
+	const target = combo('row', 'a', 'b', 'c')
+	const plan = board([tile('a', 5, 11, 2), tile('c', 0, 11)])
+	const wide = (key: string) => [{ h: 1, w: key === 'a' ? 2 : 1 }]
+	const goals = groupGoals([target])
+	const result = arrange(plan, goals[0]!, { focus: { x: 0, y: 0 }, footprints: wide, goals, presets: [], range: row })!
+	expect(findCombos(result.plan, [target], row)).toHaveLength(1)
+	expect(result.plan.tiles.every((piece, i) => fits(result.plan, piece, i))).toBe(true)
+})
+
+it('keeps to open ground on a real map', () => {
+	const preset = towns['venture-towns']![0]!
+	const plan = board([], { grid: { h: preset.h, w: preset.w }, preset })
+	const target = combo('town', 'a', 'b', 'c')
+	const goals = groupGoals([target])
+	for (const focus of [{ x: 0, y: 0 }, { x: 13, y: 11 }, { x: 25, y: 21 }]) {
+		const result = arrange(plan, goals[0]!, { focus, footprints: key => [key === 'a' ? { h: 2, w: 2 } : { h: 1, w: 1 }], goals, presets: [preset], range: square })!
+		expect(findCombos(result.plan, [target], square)).toHaveLength(1)
+		expect(result.plan.tiles.every((piece, i) => fits(result.plan, piece, i, [preset]))).toBe(true)
+		const roads = preset.marks!.filter(cell => cell.label.startsWith('道路'))
+		expect(roads.some(cell => result.plan.tiles.some(piece => cell.x >= piece.x && cell.x < piece.x + piece.w && cell.y >= piece.y && cell.y < piece.y + piece.h))).toBe(false)
+	}
+})
+
+it('gathers members in one zone and lays the floor it needs', () => {
+	const target = { ...combo('bath', 'a', 'b'), floorKey: 'floor:tile' }
+	const rooms = [{ h: 3, label: 'A', w: 3, x: 0, y: 0 }, { h: 3, label: 'B', w: 3, x: 6, y: 0 }]
+	const plan = board([tile('a', 0, 0), tile('b', 7, 1)], { zones: rooms })
+	const result = solve(plan, [target], zone)!
+	expect(result.moved).toHaveLength(1)
+	expect(result.added).toEqual([])
+	expect(findCombos(result.plan, [target], zone)).toHaveLength(1)
+	expect(result.plan.zones.filter(room => room.floorKey)).toHaveLength(1)
+	expect(solve(board([tile('a', 0, 0)]), [target], zone)).toBeUndefined()
+})
+
+it('gives up when nothing fits', () => {
+	const full = Array.from({ length: 144 }, (_, i) => tile('d', i % 12, Math.floor(i / 12)))
+	expect(solve(board(full), [combo('none', 'a', 'b')], square)).toBeUndefined()
+})

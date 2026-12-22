@@ -1,0 +1,632 @@
+import type { Preset, StationSection } from '@kairopedia/schema/grid'
+import type { ReactNode } from 'react'
+
+import type { ViewportHandle } from '@/components/layout-board'
+import type { Mode, Selection } from '@/components/layout-stage'
+import type { Point } from '@/lib/layout-arrange'
+import type { Draft, Look } from '@/lib/layout-drafts'
+import type { PlannerGame } from '@/lib/layout-game'
+import type { Board, PlannerPlan, Tile } from '@/lib/layout-plan'
+
+import { alignedLift, overlaps, stationMap } from '@kairopedia/schema/grid'
+import { ACCENT_STYLE, Button, cn, Kbd, PixelChevronDownIcon, PixelChevronLeftIcon, PixelRedoIcon, PixelUndoIcon, Popover, PopoverPopup, PopoverTrigger, Tabs, TabsList, TabsPanel, TabsTab } from '@kairopedia/ui'
+import { useEffect, useEffectEvent, useMemo, useRef, useState, useSyncExternalStore } from 'react'
+
+import { ConfirmDialog } from '@/components/confirm-dialog'
+import { LookToggle } from '@/components/layout-board'
+import { BuildScreen } from '@/components/layout-build'
+import { GoalList, Results, Summary } from '@/components/layout-goals'
+import { GroundPanel } from '@/components/layout-ground'
+import { Inspector } from '@/components/layout-inspector'
+import { MapPicker } from '@/components/layout-maps'
+import { PieceList } from '@/components/layout-pieces'
+import { Stage } from '@/components/layout-stage'
+import { arrange } from '@/lib/layout-arrange'
+import { rangeBox } from '@/lib/layout-combos'
+import { canTurn, comboNews, conflictsOn, extendRide, footprintsOf, freshPlan, goalStates, hasGround, inHand, isStore, misfit, piecesOn, putDown, removalError, switchMap, titleOf, turnsOf, unitOf } from '@/lib/layout-game'
+import { blocksLowerFloor, counts, fits, moveRestriction } from '@/lib/layout-plan'
+import { restaurantFloor, terrainChange } from '@/lib/layout-terrain'
+import { boxOf, homeCell } from '@/lib/layout-view'
+import { usePlan } from '@/lib/use-plan'
+
+const WIDE = '(min-width: 80rem)'
+
+function onWidth(update: () => void) {
+	const query = matchMedia(WIDE)
+	query.addEventListener('change', update)
+	return () => query.removeEventListener('change', update)
+}
+
+const arrowKeys: Record<string, Point> = {
+	ArrowDown: { x: 0, y: 1 },
+	ArrowLeft: { x: -1, y: 0 },
+	ArrowRight: { x: 1, y: 0 },
+	ArrowUp: { x: 0, y: -1 },
+}
+
+interface EditorProps {
+	draft?: Draft | undefined
+	game: PlannerGame
+	look: Look
+	onLeave: () => void
+	onLook?: ((look: Look) => void) | undefined
+	/** Reports that another screen has taken the place of this one. */
+	onTurnPage: () => void
+	plan: PlannerPlan
+}
+
+/** The map's name, and behind it everything about which map this is. */
+function MapMenu({ game, onClear, onSwitch, plan }: {
+	game: PlannerGame
+	onClear: () => void
+	onSwitch: (grid: Board['grid'], preset?: Preset) => void
+	plan: PlannerPlan
+}) {
+	const others = plan.layers?.filter(board => board.tiles.length > 0) ?? []
+	return (
+		<Popover>
+			<PopoverTrigger render={<Button className="min-w-0 shrink" variant="outline" />}>
+				<span className="truncate">{titleOf(game, plan)}</span>
+				<PixelChevronDownIcon className="size-3.5" />
+			</PopoverTrigger>
+			<PopoverPopup align="start" className="flex w-[min(20rem,calc(100vw-2rem))] flex-col gap-4">
+				<MapPicker game={game} grid={plan.grid} onChange={onSwitch} preset={plan.preset} />
+				{plan.preset?.note && <p className="text-xs/relaxed text-kairo-ink-muted">{plan.preset.note}</p>}
+				{others.length > 0 && (
+					<div className="flex flex-col gap-2">
+						<h3 className="font-pixel text-xs text-kairo-ink-muted">这份布局里还有</h3>
+						<ul className="flex flex-wrap gap-1.5">
+							{others.map(board => (
+								<li key={titleOf(game, board)}>
+									<Button onClick={() => onSwitch(board.grid, board.preset)} size="sm" variant="outline">
+										{`${titleOf(game, board)} · ${board.tiles.length} ${unitOf(game, board)}`}
+									</Button>
+								</li>
+							))}
+						</ul>
+					</div>
+				)}
+				<Button className="self-start" onClick={onClear} size="sm" variant="outline">清空这张图</Button>
+			</PopoverPopup>
+		</Popover>
+	)
+}
+
+/** Where a layout is planned: the board in the middle, what to put on it on one side, what it adds up to on the other. */
+export function Editor({ draft, game, look, onLeave, onLook, onTurnPage, plan: opened }: EditorProps) {
+	const { canRedo, canUndo, change, plan, redo, saved, settle, undo } = usePlan(game, opened, draft)
+	const [building, setBuilding] = useState<boolean>(() => history.state?.building === true)
+	const [mode, setMode] = useState<Mode>({ kind: 'select' })
+	const [selection, setSelection] = useState<Selection>()
+	const [focused, setFocused] = useState<number>()
+	const [tab, setTab] = useState('goals')
+	const [notice, setNotice] = useState<{ bad: boolean, text: string }>()
+	const [pending, setPending] = useState<PlannerPlan>()
+	const wide = useSyncExternalStore(onWidth, () => matchMedia(WIDE).matches)
+	const rootRef = useRef<HTMLDivElement>(null)
+	const viewRef = useRef<ViewportHandle>(null)
+	const accent = ACCENT_STYLE[game.accent].buttonVariant
+	const { grid, preset, tiles, zones } = plan
+
+	const states = useMemo(() => goalStates(game, plan), [game, plan])
+	const conflicts = useMemo(() => conflictsOn(game, plan), [game, plan])
+	const floors = useMemo(() => preset && game.rules?.floorChange ? restaurantFloor(preset, tiles, game.rules) : undefined, [game, preset, tiles])
+	const footprint = mode.kind === 'place' ? inHand(game, plan, mode) : undefined
+	const picked = selection?.kind === 'tile' ? tiles[selection.index] : undefined
+
+	const tabs = [
+		...(states.length > 0 ? [{ label: '组合', value: 'goals' }] : []),
+		{ label: unitOf(game, plan).slice(1), value: 'pieces' },
+		...(hasGround(game, plan) ? [{ label: '地形', value: 'ground' }] : []),
+		...(wide ? [] : [{ label: '结果', value: 'results' }]),
+	]
+	const shown = tabs.some(({ value }) => value === tab) ? tab : tabs[0]!.value
+
+	const focus = focused === undefined ? undefined : states[focused]
+	const { faded, outlines } = useMemo(() => {
+		const groups = focus?.kind === 'done' ? focus.found.map(({ members }) => members) : focus ? [focus.members] : []
+		const members = new Set(groups.flat())
+		return {
+			faded: members.size > 0 ? new Set([...tiles.keys()].filter(index => !members.has(index))) : undefined,
+			outlines: groups.flatMap((group) => {
+				const box = rangeBox(game.range!, group.map(index => tiles[index]!), { grid, zones })
+				return box ? [{ box, done: focus!.kind === 'done' }] : []
+			}),
+		}
+	}, [focus, game, grid, tiles, zones])
+
+	const say = (text: string, bad = false) => setNotice(text ? { bad, text } : undefined)
+	useEffect(() => {
+		const timer = notice && setTimeout(setNotice, 5000)
+		return () => clearTimeout(timer)
+	}, [notice])
+
+	const reset = () => {
+		setMode({ kind: 'select' })
+		setSelection(undefined)
+		setFocused(undefined)
+	}
+	/** Puts a changed plan on the board and says what that did to the combos. */
+	const apply = (next: PlannerPlan, merge?: string) => {
+		change(next, merge)
+		say(comboNews(game, states, goalStates(game, next)))
+	}
+	const choose = (next: Mode) => {
+		reset()
+		setMode(next)
+		say('')
+	}
+	const hold = (key?: string) => choose(key ? { key, kind: 'place', turned: false } : { kind: 'select' })
+
+	/** Shows another map, or this one from scratch. */
+	const show = (next: PlannerPlan, news = '') => {
+		setPending(undefined)
+		reset()
+		change(next)
+		say(news)
+	}
+	const goTo = (to: Board['grid'], map?: Preset, open?: string[]) => {
+		const next = switchMap(game, plan, to, map, open)
+		if (blocksLowerFloor(next, game.presets, plan)) {
+			say('下层有设施和这一层冲突，先处理它们。', true)
+			return
+		}
+		const [before, after] = [counts(plan), counts(next)]
+		if (after.tiles < before.tiles || after.zones < before.zones || after.terrain < before.terrain) {
+			setPending(next)
+		}
+		else {
+			show(next)
+		}
+	}
+	const openArea = (id: string) => goTo(grid, preset, [...plan.open ?? [], id])
+
+	const putAt = (at: Point) => {
+		const tile = alignedLift(plan, { ...footprint!, ...at }) as Tile
+		if (!fits(plan, tile, undefined, game.presets)) {
+			say(misfit(game, plan, tile), true)
+			return false
+		}
+		apply(putDown(plan, tile))
+		return true
+	}
+	const grab = (index: number) => {
+		const tile = tiles[index]!
+		const reason = conflicts.has(tile) ? undefined : moveRestriction(plan, tile.key)
+		if (reason) {
+			setSelection({ index, kind: 'tile' })
+			say(reason, true)
+		}
+		return !reason
+	}
+	const move = (index: number, to: Point, merge?: string) => {
+		const tile = { ...tiles[index]!, ...to }
+		if (fits(plan, tile, index, game.presets)) {
+			setSelection({ index, kind: 'tile' })
+			setFocused(undefined)
+			apply({ ...plan, tiles: tiles.with(index, tile) }, merge)
+		}
+		else {
+			say(misfit(game, plan, tile, index), true)
+		}
+	}
+	const nudge = ({ x, y }: Point) => {
+		if (selection?.kind === 'tile' && picked && grab(selection.index)) {
+			const to = { x: picked.x + x, y: picked.y + y }
+			if (to.x >= 0 && to.y >= 0 && to.x + picked.w <= grid.w && to.y + picked.h <= grid.h) {
+				move(selection.index, to, `nudge ${selection.index}`)
+			}
+		}
+	}
+	const turn = () => {
+		if (mode.kind === 'place') {
+			if (canTurn(game, plan, mode.key)) {
+				setMode({ ...mode, direction: ((mode.direction ?? 0) + 1) % 4, turned: !mode.turned })
+			}
+			return
+		}
+		if (selection?.kind !== 'tile' || !picked || !canTurn(game, plan, picked.key)) {
+			return
+		}
+		const next = turnsOf(plan, picked).find(tile => fits(plan, tile, selection.index, game.presets))
+		if (next) {
+			apply({ ...plan, tiles: tiles.with(selection.index, next) })
+		}
+		else {
+			say('转不过来，旁边的位置不够。', true)
+		}
+	}
+	const remove = () => {
+		if (selection?.kind === 'zone') {
+			setSelection(undefined)
+			apply({ ...plan, zones: zones.toSpliced(selection.index, 1) })
+		}
+		else if (selection?.kind === 'tile' && picked) {
+			const reason = conflicts.has(picked) ? undefined : removalError(game, plan, selection.index)
+			if (reason) {
+				say(reason, true)
+				return
+			}
+			setSelection(undefined)
+			setFocused(undefined)
+			apply({ ...plan, tiles: tiles.toSpliced(selection.index, 1) })
+		}
+	}
+
+	/** The plan with a box drawn on it, or the reason it can't be drawn there. */
+	const draw = (from: Point, to: Point): PlannerPlan | string => {
+		const box = boxOf(from, to)
+		if (mode.kind === 'extend') {
+			return extendRide(plan, from, to)
+		}
+		if (mode.kind === 'terrain') {
+			return terrainChange(plan, mode.tool, box, game.presets)
+		}
+		return zones.some(zone => overlaps(zone, box))
+			? '区域不能互相重叠。'
+			: { ...plan, zones: [...zones, { ...box, label: `区域 ${zones.length + 1}` }] }
+	}
+	const drawBox = (from: Point, to: Point) => {
+		const next = draw(from, to)
+		if (typeof next === 'string') {
+			say(next, true)
+			return
+		}
+		if (mode.kind === 'zone') {
+			choose({ kind: 'select' })
+			setSelection({ index: zones.length, kind: 'zone' })
+		}
+		apply(next)
+	}
+
+	const focusOn = (index?: number) => {
+		setFocused(index)
+		const state = index === undefined ? undefined : states[index]
+		const members = state?.found[0]?.members ?? state?.members ?? []
+		const box = game.range && rangeBox(game.range, members.map(member => tiles[member]!), plan)
+		const target = box ?? tiles[members[0] ?? -1]
+		if (target) {
+			viewRef.current?.reveal(target)
+		}
+	}
+	const complete = (index: number) => {
+		const range = game.range!
+		if (range.kind === 'zone' && zones.length === 0) {
+			choose({ kind: 'zone' })
+			say('先在图上拖出一个区域，再把组合放进去。')
+			return
+		}
+		const { x, y } = viewRef.current?.center() ?? homeCell(plan, game.anchor)
+		const result = arrange(plan, game.goals[index]!, {
+			focus: { x: Math.floor(x), y: Math.floor(y) },
+			footprints: key => footprintsOf(game, plan, key),
+			goals: game.goals,
+			presets: game.presets,
+			range,
+		})
+		if (!result) {
+			say('附近放不下。先腾出空地、铺好路，或开放更多地块。', true)
+			return
+		}
+		const list = (keys: string[]) => [...new Set(keys)].map(key => game.catalog.get(key)?.label).join('、')
+		reset()
+		change(result.plan)
+		setFocused(index)
+		say([
+			result.added.length > 0 && `放了${list(result.added)}`,
+			result.moved.length > 0 && `挪了${list(result.moved)}`,
+			comboNews(game, states, goalStates(game, result.plan)),
+		].filter(Boolean).join('，'))
+		const members = result.members.map(member => result.plan.tiles[member]!)
+		viewRef.current?.reveal(rangeBox(range, members, result.plan) ?? members[0]!)
+	}
+
+	const setSections = (sections: StationSection[]) => {
+		const next = { ...plan, preset: stationMap(preset!, sections), sections }
+		if (blocksLowerFloor(next, game.presets, plan) || tiles.some((tile, i) => !conflicts.has(tile) && !fits(next, tile, i, game.presets))) {
+			say('这样改会占用设施或跨层梯位，先移开它们。', true)
+			return
+		}
+		apply(next)
+	}
+	const resetTerrain = (obstacles = plan.obstacles) => {
+		const next = { ...plan, obstacles, terrain: undefined }
+		if (blocksLowerFloor(next, game.presets, plan) || tiles.some((tile, i) => !conflicts.has(tile) && !fits(next, tile, i, game.presets))) {
+			say('恢复后会和设施冲突，先移开它们。', true)
+			return
+		}
+		show(next)
+	}
+	const clear = () => {
+		const empty = { ...plan, terrain: undefined, tiles: [], zones: freshPlan(game, grid, preset).zones }
+		// A shaft dug from the floor above stays open until it is filled in up there.
+		show(blocksLowerFloor(empty, game.presets, plan) || Object.values(plan.terrain ?? {}).some(code => [98, 99, 100].includes(code))
+			? { ...empty, terrain: plan.terrain }
+			: empty, '清空了，可以撤销。')
+	}
+
+	const travel = (step: () => PlannerPlan) => {
+		const next = step()
+		setSelection(undefined)
+		setFocused(undefined)
+		say('')
+		// A tool or a piece may not exist on the other map.
+		if (next.preset?.id !== preset?.id) {
+			setMode({ kind: 'select' })
+		}
+	}
+	const onKey = useEffectEvent((event: KeyboardEvent) => {
+		const target = event.target as HTMLElement
+		// A button that a click removes or disables hands its focus to the page.
+		const here = target === document.body || rootRef.current?.contains(target)
+		if (!here || building || pending || event.altKey || target.closest('input, textarea')) {
+			return
+		}
+		const key = event.key.toLowerCase()
+		if (event.metaKey || event.ctrlKey) {
+			const back = key === 'z' && !event.shiftKey
+			if (key !== 'z' && key !== 'y') {
+				return
+			}
+			event.preventDefault()
+			if (back ? canUndo : canRedo) {
+				travel(back ? undo : redo)
+			}
+			return
+		}
+		const step = arrowKeys[event.key]
+		if (step && target.getAttribute('role') === 'application') {
+			event.preventDefault()
+			nudge(step)
+		}
+		else if (key === 'delete' || key === 'backspace') {
+			remove()
+		}
+		else if (key === 'escape') {
+			choose({ kind: 'select' })
+		}
+		else if (key === 'r') {
+			turn()
+		}
+	})
+
+	const onPage = useEffectEvent((next: boolean) => {
+		if (next !== building) {
+			setBuilding(next)
+			onTurnPage()
+		}
+	})
+	useEffect(() => {
+		const listening = new AbortController()
+		const { signal } = listening
+		window.addEventListener('keydown', event => onKey(event), { signal })
+		window.addEventListener('popstate', () => onPage(history.state?.building === true), { signal })
+		return () => listening.abort()
+	}, [])
+
+	if (building) {
+		return <BuildScreen game={game} look={look} onBack={() => history.back()} onLook={onLook} plan={plan} />
+	}
+
+	const leave = () => {
+		settle()
+		onLeave()
+	}
+	const actions = { focused, onArrange: complete, onFocus: focusOn, onHold: hold }
+	const results = <Results {...actions} game={game} look={look} only={states.length > 0 ? picked?.key : undefined} plan={plan} states={states} />
+	const hint: ReactNode = conflicts.size > 0
+		? <span className="text-xs text-kairo-rose-deep" role="alert">{`红框的 ${conflicts.size} 件和当前地图冲突，挪开或删掉。`}</span>
+		: tiles.length === 0
+			? <span className="text-xs text-kairo-ink-muted">{states.length > 0 ? '挑一组想凑的组合，或者自己选设施，点空地放下。' : `选${unitOf(game, plan).slice(1)}，点空地放下。`}</span>
+			: wide
+				? (
+						<span className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-kairo-ink-muted">
+							<span>拖动可以挪位置</span>
+							{tiles.some(({ key }) => canTurn(game, plan, key)) && (
+								<span className="flex items-center gap-1.5">
+									<Kbd>R</Kbd>
+									旋转
+								</span>
+							)}
+							<span className="flex items-center gap-1.5">
+								<Kbd>Del</Kbd>
+								删除
+							</span>
+						</span>
+					)
+				: (
+						<button className="cursor-pointer" onClick={() => setTab('results')} title="看结果" type="button">
+							<Summary game={game} plan={plan} states={states} />
+						</button>
+					)
+
+	return (
+		<Tabs
+			className="
+				-mx-4 -mt-5 gap-0 bg-kairo-paper
+				sm:-mx-6 sm:-mt-7
+				lg:mx-[calc((100%-min(100vw-4rem,84rem))/2)] lg:mt-0 lg:grid lg:h-[calc(100dvh-5.5rem)] lg:min-h-136 lg:grid-cols-[18rem_minmax(0,1fr)] lg:grid-rows-[auto_auto_minmax(0,1fr)_auto] lg:overflow-hidden lg:pixel-window
+				xl:grid-cols-[18rem_minmax(0,1fr)_18rem]
+			"
+			onValueChange={(value) => {
+				setTab(value as string)
+				if (!matchMedia('(min-width: 64rem)').matches) {
+					onTurnPage()
+				}
+			}}
+			ref={rootRef}
+			value={shown}
+		>
+			{/* On a phone the board stays under the site's bar while the lists scroll past it. */}
+			<div className="
+				sticky top-13 z-20 flex flex-col border-b border-kairo-border-hairline bg-kairo-paper
+				sm:top-14
+				lg:contents
+			"
+			>
+				<div className="
+					flex items-center gap-1.5 border-b border-kairo-border-hairline px-3 py-2
+					sm:gap-2
+					lg:col-span-full
+				"
+				>
+					<Button aria-label="回到开始页" className="-ml-1.5" onClick={leave} size="icon" title="回到开始页" variant="ghost"><PixelChevronLeftIcon className="size-4" /></Button>
+					<MapMenu game={game} onClear={clear} onSwitch={goTo} plan={plan} />
+					<Button aria-keyshortcuts="Control+Z Meta+Z" aria-label="撤销" disabled={!canUndo} onClick={() => travel(undo)} size="icon" title="撤销（Ctrl / ⌘ + Z）" variant="ghost"><PixelUndoIcon className="size-4" /></Button>
+					<Button aria-keyshortcuts="Control+Shift+Z Meta+Shift+Z Control+Y" aria-label="重做" disabled={!canRedo} onClick={() => travel(redo)} size="icon" title="重做（Ctrl / ⌘ + Shift + Z）" variant="ghost"><PixelRedoIcon className="size-4" /></Button>
+					<span
+						className={cn('ml-auto text-xs', saved === false
+							? 'text-kairo-rose-deep'
+							: `
+								text-kairo-ink-muted
+								max-sm:hidden
+							`)}
+						role="status"
+					>
+						{saved === undefined ? '' : saved ? '自动存在这台设备' : '没存上，请复制链接留底'}
+					</span>
+					<Button
+						onClick={() => {
+							settle()
+							history.pushState({ building: true, mine: true }, '')
+							setBuilding(true)
+							onTurnPage()
+						}}
+						className="max-sm:ml-auto"
+						variant={accent}
+					>
+						照着搭
+						<span className="max-sm:hidden"> / 分享</span>
+					</Button>
+				</div>
+				<div className="
+					h-[40svh] min-h-60
+					lg:col-start-2 lg:row-span-2 lg:row-start-2 lg:h-auto lg:min-h-0
+				"
+				>
+					<Stage
+						message={(
+							<div role="status">
+								{notice && (
+									<p className={cn(
+										'rounded-[5px] border px-3 py-1.5 text-xs shadow-[0_1px_0_0_var(--kairo-ledge)]',
+										notice.bad
+											? 'border-kairo-rose/40 bg-kairo-rose-soft text-kairo-rose-deep'
+											: 'border-kairo-border-hairline bg-kairo-paper text-kairo-ink',
+									)}
+									>
+										{notice.text}
+									</p>
+								)}
+							</div>
+						)}
+						onPick={(next) => {
+							setSelection(next)
+							setFocused(undefined)
+							say('')
+						}}
+						acceptsBox={(from, to) => typeof draw(from, to) !== 'string'}
+						conflicts={conflicts}
+						controls={onLook && <LookToggle look={look} onLook={onLook} />}
+						faded={faded}
+						floors={mode.kind === 'floors' ? floors : undefined}
+						footprint={footprint}
+						game={game}
+						key={preset?.id ?? `${grid.w} ${grid.h}`}
+						look={look}
+						mode={mode}
+						onBox={drawBox}
+						onGrab={grab}
+						onMove={move}
+						onPlace={putAt}
+						outlines={outlines}
+						plan={plan}
+						range={isStore(plan) ? undefined : game.range}
+						selection={selection}
+						viewRef={viewRef}
+					/>
+				</div>
+				<div className="
+					flex min-h-13 items-center gap-3 border-t border-kairo-border-hairline px-3 py-1.5
+					lg:col-start-2 lg:row-start-4
+				"
+				>
+					<Inspector
+						onZone={(patch) => {
+							const { index } = selection as { index: number }
+							const zone = { ...zones[index]!, ...patch }
+							const next = { ...plan, zones: zones.with(index, zone) }
+							if (patch.label === undefined) {
+								apply(next)
+							}
+							else {
+								change(next, `label ${index}`)
+							}
+						}}
+						floors={floors}
+						game={game}
+						look={look}
+						mode={mode}
+						onDone={() => choose({ kind: 'select' })}
+						onOpenArea={openArea}
+						onRemove={remove}
+						onTurn={turn}
+						plan={plan}
+						selection={selection}
+						trouble={picked && conflicts.has(picked) ? piecesOn(game, plan).has(picked.key) ? misfit(game, plan, picked, (selection as { index: number }).index) : '图鉴里已经没有它了。' : undefined}
+					>
+						{hint}
+					</Inspector>
+				</div>
+				<div className={cn(`
+					px-3 pb-2
+					lg:col-start-1 lg:row-start-2 lg:border-r lg:border-kairo-border-hairline lg:pt-3 lg:pb-0
+				`, tabs.length === 1 && 'hidden')}
+				>
+					<TabsList className="
+						flex
+						*:flex-1
+					"
+					>
+						{tabs.map(({ label, value }) => <TabsTab key={value} value={value}>{label}</TabsTab>)}
+					</TabsList>
+				</div>
+			</div>
+			<div
+				className="
+					p-3
+					lg:col-start-1 lg:row-span-2 lg:row-start-3 lg:overflow-y-auto lg:overscroll-contain lg:border-r lg:border-kairo-border-hairline
+				"
+				key={shown}
+			>
+				<TabsPanel value="goals"><GoalList {...actions} game={game} look={look} plan={plan} states={states} /></TabsPanel>
+				<TabsPanel value="pieces">
+					<PieceList game={game} held={mode.kind === 'place' ? mode.key : undefined} key={String(isStore(plan))} look={look} onHold={hold} plan={plan} />
+				</TabsPanel>
+				<TabsPanel value="ground">
+					<GroundPanel
+						game={game}
+						mode={mode}
+						onMode={choose}
+						onObstacles={() => resetTerrain(!plan.obstacles)}
+						onOpen={open => goTo(grid, preset, open)}
+						onReset={() => resetTerrain()}
+						onSections={setSections}
+						plan={plan}
+					/>
+				</TabsPanel>
+				<TabsPanel value="results">{results}</TabsPanel>
+			</div>
+			{wide && <aside aria-label="结果" className="col-start-3 row-span-3 row-start-2 overflow-y-auto overscroll-contain border-l border-kairo-border-hairline p-4">{results}</aside>}
+			{pending && (
+				<ConfirmDialog action="切换并移除" onClose={() => setPending(undefined)} onConfirm={() => show(pending)} title={`切换到「${titleOf(game, pending)}」？`}>
+					{`那边放不下的会移除：${[
+						[counts(plan).tiles - counts(pending).tiles, unitOf(game, plan)] as const,
+						[counts(plan).zones - counts(pending).zones, '个区域'] as const,
+						[counts(plan).terrain - counts(pending).terrain, '格地形改造'] as const,
+					].flatMap(([lost, unit]) => lost > 0 ? [`${lost} ${unit}`] : []).join('、')}。切换后可以撤销。`}
+				</ConfirmDialog>
+			)}
+		</Tabs>
+	)
+}
