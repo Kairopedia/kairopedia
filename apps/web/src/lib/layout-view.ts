@@ -3,7 +3,7 @@ import type { Preset, Rect } from '@kairopedia/schema/grid'
 import type { CSSProperties } from 'react'
 
 import type { Point } from '@/lib/layout-arrange'
-import type { Board } from '@/lib/layout-plan'
+import type { Board, PlannerPiece, Tile } from '@/lib/layout-plan'
 
 import { readableGround } from '@/lib/layout-terrain'
 
@@ -37,6 +37,14 @@ export function categoryColor(category?: string) {
 	}
 	return `oklch(0.9 0.06 ${hue})`
 }
+
+/** Seen from an angle, a piece turned to its other side is its own mirror image. */
+export function isMirrored(tile: Pick<Tile, 'plot' | 'turned' | 'w'>, piece: Pick<PlannerPiece, 'w'>) {
+	return !tile.plot && (tile.turned || tile.w !== piece.w)
+}
+
+/** How stairs and lifts face, by `direction`. */
+export const arrows = ['↑', '→', '↓', '←']
 
 export const BLOCKED = 'bg-kairo-ink-muted/45'
 
@@ -72,6 +80,20 @@ export function patches(cells: Preset['blocked']): Patch[] {
 	})
 }
 
+/** The grounds to paint. What blocks a cell matters more than the ground under it. */
+export function groundPatches({ blocked, marks = [], w }: Preset, legend: Map<string, string>) {
+	const covered = new Set(blocked.map(({ x, y }) => y * w + x))
+	return patches(marks
+		.filter(({ x, y }) => !covered.has(y * w + x))
+		.map(cell => legend.has(readableGround(cell.label)) ? { ...cell, label: readableGround(cell.label) } : cell))
+}
+
+/** What blocked cells say, where it is short enough to fit on them. */
+export function blockedName(label: string, named: boolean) {
+	const name = label.split(' · ')[0]!
+	return (named || name.length === 1) && name.length <= 4 ? name : ''
+}
+
 const groundColors: [RegExp, string][] = [
 	[/^(?!.*地板).*[海河湖水]/, 'bg-kairo-sky/30'],
 	[/道路|通道|走廊|已铺/, 'bg-kairo-amber/30'],
@@ -102,7 +124,7 @@ export function groundLegend(terrain: Preset | undefined, all = false) {
 }
 
 /** The part of a board a small picture shows: what is built with some room around it, or the whole empty map. */
-export function highlight({ grid, tiles }: Pick<Board, 'grid' | 'tiles'>): Rect {
+export function highlight({ grid, tiles }: { grid: Board['grid'], tiles: Rect[] }): Rect {
 	if (tiles.length === 0) {
 		return { ...grid, x: 0, y: 0 }
 	}
@@ -113,6 +135,20 @@ export function highlight({ grid, tiles }: Pick<Board, 'grid' | 'tiles'>): Rect 
 	const [x, w] = span(Math.min(...tiles.map(tile => tile.x)), Math.max(...tiles.map(tile => tile.x + tile.w)), 12, grid.w)
 	const [y, h] = span(Math.min(...tiles.map(tile => tile.y)), Math.max(...tiles.map(tile => tile.y + tile.h)), 8, grid.h)
 	return { h, w, x, y }
+}
+
+/** The part that floors of one size share in a picture: all that is built, zoned or dug on any of them, or the whole map once that covers most of it. */
+export function partToShow(floors: Board[]): Rect {
+	const { grid } = floors[0]!
+	const part = highlight({
+		grid,
+		tiles: floors.flatMap(({ terrain, tiles, zones }) => [
+			...tiles,
+			...zones,
+			...Object.keys(terrain ?? {}).map(i => ({ h: 1, w: 1, x: Number(i) % grid.w, y: Math.floor(Number(i) / grid.w) })),
+		]),
+	})
+	return part.w * part.h > grid.w * grid.h / 2 ? { ...grid, x: 0, y: 0 } : part
 }
 
 function middle(cells: Point[]) {

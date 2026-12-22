@@ -3,17 +3,19 @@ import type { MouseEvent } from 'react'
 import type { ViewportHandle } from '@/components/layout-board'
 import type { Look } from '@/lib/layout-drafts'
 import type { PlannerGame } from '@/lib/layout-game'
-import type { PlannerPlan } from '@/lib/layout-plan'
+import type { Board, PlannerPlan } from '@/lib/layout-plan'
 
 import { covers, plotCells } from '@kairopedia/schema/grid'
-import { ACCENT_STYLE, Badge, Button, cn, Meter, MeterIndicator, MeterTrack, PixelCheckIcon, PixelChevronLeftIcon, PixelCopyIcon } from '@kairopedia/ui'
-import { useMemo, useRef, useState } from 'react'
+import { ACCENT_STYLE, Badge, Button, cn, Dialog, DialogFooter, DialogHeader, DialogPopup, DialogTitle, DialogTrigger, Meter, MeterIndicator, MeterTrack, PixelCheckIcon, PixelChevronLeftIcon, PixelCopyIcon, PixelImageIcon, Spinner } from '@kairopedia/ui'
+import { useEffect, useEffectEvent, useMemo, useRef, useState } from 'react'
 
 import { ConfirmDialog } from '@/components/confirm-dialog'
 import { BoardLayers, BoardViewport, Legend, LookToggle } from '@/components/layout-board'
 import { PlannerSelect } from '@/components/layout-maps'
+import { downloadBlob } from '@/lib/brand-kit'
 import { readBuilt, saveBuilt } from '@/lib/layout-drafts'
 import { costOf, goalName, goalStates, isHarmful, piecesOn, spotOf, titleOf } from '@/lib/layout-game'
+import { drawPicture } from '@/lib/layout-picture'
 import { encodePlan } from '@/lib/layout-plan'
 import { visibleTerrain } from '@/lib/layout-terrain'
 import { groundLegend, homeCell, sheetStyle } from '@/lib/layout-view'
@@ -35,9 +37,119 @@ function CopyLink({ game, plan }: { game: PlannerGame, plan: PlannerPlan }) {
 	}
 	return (
 		<Button onClick={() => void copy()} variant="outline">
-			<PixelCopyIcon className="size-3.5" />
+			<PixelCopyIcon className="
+				size-3.5
+				max-[22.5rem]:hidden
+			"
+			/>
 			<span role="status">{result || '复制链接'}</span>
 		</Button>
+	)
+}
+
+async function savePicture(file: File) {
+	// An iPhone puts a download among the files. Only its share sheet offers the album.
+	if (CSS.supports('-webkit-touch-callout', 'none') && navigator.canShare?.({ files: [file] })) {
+		// Closing the sheet without a choice is reported as an error.
+		await navigator.share({ files: [file] }).catch(() => {})
+	}
+	else {
+		downloadBlob(file, file.name)
+	}
+}
+
+interface PictureProps {
+	boards: Board[]
+	game: PlannerGame
+	look: Look
+}
+
+/** Draws maps as one picture, shown before it is saved so that a phone can also keep it with a long press. */
+function Picture({ boards, game, look }: PictureProps) {
+	const [picture, setPicture] = useState<'failed' | { file: File, src: string }>()
+	const draw = async () => {
+		try {
+			// Apps such as WeChat keep a picture from a data address, but not from a blob one.
+			const src = (await drawPicture(game, boards, look)).toDataURL()
+			const blob = await (await fetch(src)).blob()
+			const name = [game.name, ...boards.length === 1 ? [titleOf(game, boards[0]!)] : []].join(' ')
+			setPicture({ file: new File([blob], `${name}.png`, { type: blob.type }), src })
+		}
+		catch {
+			setPicture('failed')
+		}
+	}
+	const onShow = useEffectEvent(draw)
+	useEffect(() => void onShow(), [])
+
+	return (
+		<>
+			<div className="grid min-h-40 place-items-center overflow-y-auto overscroll-contain bg-kairo-canvas">
+				{picture === 'failed'
+					? (
+							<div className="flex flex-col items-center gap-3 text-xs text-kairo-ink-muted">
+								<p role="alert">图片没画出来。</p>
+								<Button
+									onClick={() => {
+										setPicture(undefined)
+										void draw()
+									}}
+									size="sm"
+									variant="outline"
+								>
+									再试一次
+								</Button>
+							</div>
+						)
+					: picture
+						? <img alt={`${game.name}的布局图`} className="w-full" src={picture.src} />
+						: <Spinner aria-label="正在画图" />}
+			</div>
+			{typeof picture === 'object' && (
+				<DialogFooter>
+					<span className="
+						mr-auto hidden text-xs text-kairo-ink-muted
+						pointer-coarse:inline
+					"
+					>
+						长按图片也能保存
+					</span>
+					<Button onClick={() => void savePicture(picture.file)} variant={ACCENT_STYLE[game.accent].buttonVariant}>保存图片</Button>
+				</DialogFooter>
+			)}
+		</>
+	)
+}
+
+const ALL = 'all'
+
+function SavePicture({ boards, game, look }: PictureProps) {
+	const [map, setMap] = useState(ALL)
+	return (
+		<Dialog>
+			<DialogTrigger render={<Button variant="outline" />}>
+				<PixelImageIcon className="
+					size-3.5
+					max-[22.5rem]:hidden
+				"
+				/>
+				存成图片
+			</DialogTrigger>
+			<DialogPopup className="max-h-[calc(100dvh-2rem)] w-[min(40rem,calc(100vw-2rem))]">
+				<DialogHeader className="min-h-11 flex-row items-center justify-between gap-4 py-1.5">
+					<DialogTitle className="shrink-0">存成图片</DialogTitle>
+					{boards.length > 1 && (
+						<PlannerSelect
+							items={[{ label: `全部 ${boards.length} 张图`, value: ALL }, ...boards.map((board, index) => ({ label: titleOf(game, board), value: String(index) }))]}
+							label="画哪张图"
+							onChange={setMap}
+							value={map}
+						/>
+					)}
+				</DialogHeader>
+				<Picture boards={map === ALL ? boards : [boards[Number(map)]!]} game={game} key={map} look={look} />
+			</DialogPopup>
+		</Dialog>
 	)
 }
 
@@ -79,6 +191,7 @@ export function BuildScreen({ game, look, onAdopt, onBack, onLook, plan }: Build
 	const total = everySpot.length
 	const count = everySpot.filter(spot => built.has(spot)).length
 	const cost = boards.reduce((sum, item) => sum + costOf(game, item).total, 0)
+	const received = onAdopt && `收到的布局 · ${titleOf(game, plan)}`
 	const groups = [...Map.groupBy([...tiles.keys()].toSorted((a, b) => tiles[a]!.y - tiles[b]!.y || tiles[a]!.x - tiles[b]!.x), index => tiles[index]!.key)]
 
 	const keep = (next: Set<string>) => {
@@ -129,9 +242,18 @@ export function BuildScreen({ game, look, onAdopt, onBack, onLook, plan }: Build
 									返回修改
 								</Button>
 							)}
-					{onAdopt && <span className="min-w-0 truncate font-pixel text-xs text-kairo-ink">{`收到的布局 · ${titleOf(game, plan)}`}</span>}
+					{received && (
+						<span className="
+							min-w-0 truncate font-pixel text-xs text-kairo-ink
+							max-sm:hidden
+						"
+						>
+							{received}
+						</span>
+					)}
 					<div className="ml-auto flex shrink-0 items-center gap-2">
 						<CopyLink game={game} plan={plan} />
+						{total > 0 && <SavePicture boards={boards.filter(item => item.tiles.length > 0)} game={game} look={look} />}
 						{onAdopt && <Button onClick={onAdopt} variant={ACCENT_STYLE[game.accent].buttonVariant}>改成我的</Button>}
 					</div>
 				</div>
@@ -163,6 +285,15 @@ export function BuildScreen({ game, look, onAdopt, onBack, onLook, plan }: Build
 			"
 			>
 				<div className="flex flex-col gap-2">
+					{received && (
+						<p className="
+							font-pixel text-xs text-kairo-ink
+							sm:hidden
+						"
+						>
+							{received}
+						</p>
+					)}
 					<div className="flex items-baseline gap-3">
 						<h2 className="font-pixel text-lg/tight text-kairo-ink">{`已建 ${count}/${total}`}</h2>
 						{game.price && cost > 0 && <span className="text-xs text-kairo-ink-muted">{`共 ${formatNumber(cost)} ${game.price.unit}`.trim()}</span>}

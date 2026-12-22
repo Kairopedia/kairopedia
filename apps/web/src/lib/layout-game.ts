@@ -30,6 +30,8 @@ export interface PlannerGame {
 	accent: AccentColor
 	anchor?: Game['layoutAnchor']
 	catalog: Map<string, PlannerPiece>
+	/** Who holds the rights to the game's pictures. */
+	copyright: string
 	/** Pieces that cover a whole zone's floor, such as tatami or tiles. */
 	floorKeys: string[]
 	goals: Goal[]
@@ -37,6 +39,7 @@ export interface PlannerGame {
 	links: NonNullable<Game['layoutLinks']>
 	maps: PlannerMap[]
 	markerType?: Game['layoutMarkerType']
+	name: string
 	note?: string
 	presets: Preset[]
 	/** What the game calls the cost of a piece. Missing when it lists none. */

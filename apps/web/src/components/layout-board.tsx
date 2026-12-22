@@ -8,10 +8,7 @@ import type { Board, PlannerPiece, Tile } from '@/lib/layout-plan'
 import { Button, cn, PixelCheckIcon, PixelMinusIcon, PixelPlusIcon, Toggle, ToggleGroup } from '@kairopedia/ui'
 import { Fragment, memo, useEffect, useEffectEvent, useImperativeHandle, useLayoutEffect, useMemo, useRef, useState } from 'react'
 
-import { readableGround } from '@/lib/layout-terrain'
-import { BLOCKED, categoryColor, highlight, namesBlocked, patches, place } from '@/lib/layout-view'
-
-const arrows = ['↑', '→', '↓', '←']
+import { arrows, BLOCKED, blockedName, categoryColor, groundPatches, highlight, isMirrored, namesBlocked, patches, place } from '@/lib/layout-view'
 
 interface GroundProps {
 	bare?: boolean | undefined
@@ -22,15 +19,9 @@ interface GroundProps {
 
 const Ground = memo(({ bare, legend, open, terrain }: GroundProps) => {
 	const closed = useMemo(() => terrain.areas?.filter(area => !open?.includes(area.id)) ?? [], [open, terrain])
-	const grounds = useMemo(() => {
-		// What blocks a cell matters more than the ground under it.
-		const covered = new Set(terrain.blocked.map(({ x, y }) => y * terrain.w + x))
-		return patches((terrain.marks ?? [])
-			.filter(({ x, y }) => !covered.has(y * terrain.w + x))
-			.map(cell => legend.has(readableGround(cell.label)) ? { ...cell, label: readableGround(cell.label) } : cell))
-	}, [legend, terrain])
+	const grounds = useMemo(() => groundPatches(terrain, legend), [legend, terrain])
 	const blocked = useMemo(() => patches(terrain.blocked), [terrain])
-	const named = !bare && namesBlocked(terrain)
+	const named = namesBlocked(terrain)
 	return (
 		<>
 			{grounds.map(({ label, ...box }) => (
@@ -45,18 +36,15 @@ const Ground = memo(({ bare, legend, open, terrain }: GroundProps) => {
 			{closed.flatMap(area => area.rects.map(box => (
 				<div className="absolute border border-kairo-paper/60 bg-kairo-ink/20" key={`${area.id}-${box.x}-${box.y}`} style={place(box)} />
 			)))}
-			{blocked.map(({ label, ...box }) => {
-				const name = label.split(' · ')[0]!
-				return (
-					<div
-						className={cn('absolute grid place-items-center overflow-hidden text-center text-[clamp(8px,calc(var(--cell)*.24),12px)]/tight text-kairo-ink', BLOCKED)}
-						key={`${box.x}-${box.y}`}
-						style={place(box)}
-					>
-						{(named || (!bare && name.length === 1)) && name.length <= 4 && name}
-					</div>
-				)
-			})}
+			{blocked.map(({ label, ...box }) => (
+				<div
+					className={cn('absolute grid place-items-center overflow-hidden text-center text-[clamp(8px,calc(var(--cell)*.24),12px)]/tight text-kairo-ink', BLOCKED)}
+					key={`${box.x}-${box.y}`}
+					style={place(box)}
+				>
+					{!bare && blockedName(label, named)}
+				</div>
+			))}
 		</>
 	)
 })
@@ -71,9 +59,7 @@ function nameSize(length: number, { h, w }: Pick<Tile, 'h' | 'w'>) {
 /** A piece as it looks on the board: its sprite, or its name when it has none or the player reads names. */
 export function PieceArt({ bare, look, piece, tile }: { bare?: boolean | undefined, look: Look, piece?: PlannerPiece | undefined, tile: Pick<Tile, 'h' | 'key' | 'plot' | 'turned' | 'w'> }) {
 	if (look === 'image' && piece?.image) {
-		// Seen from an angle, a piece turned to its other side is its own mirror image.
-		const turned = !tile.plot && (tile.turned || tile.w !== piece.w)
-		return <img alt="" className={cn('pointer-events-none absolute inset-0 size-full object-contain select-none', turned && '-scale-x-100')} decoding="async" draggable={false} src={piece.image.src} />
+		return <img alt="" className={cn('pointer-events-none absolute inset-0 size-full object-contain select-none', isMirrored(tile, piece) && '-scale-x-100')} decoding="async" draggable={false} src={piece.image.src} />
 	}
 	if (bare) {
 		return null

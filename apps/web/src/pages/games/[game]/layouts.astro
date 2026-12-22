@@ -162,10 +162,12 @@ function toLink({ grid, obstacles, open, preset: id, sections, terrain, tiles, z
 		anchor={game.layoutAnchor}
 		client:only="react"
 		combos={plannerCombos}
+		copyright={bundle.official?.copyright ?? '© Kairosoft'}
 		floorKeys={floorKeys}
 		id={game.id}
 		links={game.layoutLinks ?? []}
 		markerType={game.layoutMarkerType}
+		name={gameName}
 		note={game.layoutNote}
 		pieces={pieces}
 		presets={(game.layoutPresets ?? []).map(packPreset)}
