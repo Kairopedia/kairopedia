@@ -1,8 +1,9 @@
-import type { AccentColor, ComboRating, Game } from '@kairopedia/schema'
+import type { AccentColor, ComboRange, ComboRating, Game } from '@kairopedia/schema'
 import type { Preset, Rect } from '@kairopedia/schema/grid'
 import type { BadgeProps } from '@kairopedia/ui'
 import type { CSSProperties, KeyboardEvent, PointerEvent } from 'react'
 
+import type { PlannerCombo } from '@/lib/layout-combos'
 import type { PlannerPlan } from '@/lib/layout-plan'
 import type { TerrainTool } from '@/lib/layout-terrain'
 
@@ -11,6 +12,7 @@ import { ACCENT_STYLE, Badge, Button, Card, CardContent, cn, Dialog, DialogBody,
 import { memo, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
 
 import { StationControls } from '@/components/station-controls'
+import { findCombos } from '@/lib/layout-combos'
 import { blocksLowerFloor, changeBoard, counts, decodePlan, encodePlan, fits, isProtected, moveRestriction } from '@/lib/layout-plan'
 import { unpackPreset } from '@/lib/layout-presets'
 import { restaurantFloor, terrainChange, terrainTools, toolLabels, visibleTerrain } from '@/lib/layout-terrain'
@@ -27,16 +29,6 @@ export interface PlannerPiece {
 	w: number
 }
 
-/** A combo whose members can all be placed. */
-export interface PlannerCombo {
-	bonus?: string
-	keys: string[]
-	name: string
-	rating: ComboRating
-}
-
-type Tile = PlannerPlan['tiles'][number]
-
 export interface PlannerSeed {
 	credit: { author: string, note?: string, url?: string }
 	demo: boolean
@@ -47,6 +39,7 @@ export interface PlannerSeed {
 interface Props {
 	accent: AccentColor
 	anchor?: Game['layoutAnchor']
+	comboRange?: ComboRange
 	combos: PlannerCombo[]
 	/** Pieces that can cover a zone's floor, such as tatami or tiles. */
 	floorKeys: string[]
@@ -85,32 +78,6 @@ function categoryHue(category = ''): number {
 
 function place({ h, w, x, y }: Rect): CSSProperties {
 	return { gridColumn: `${x + 1} / span ${w}`, gridRow: `${y + 1} / span ${h}` }
-}
-
-/** A combo counts when every piece it names sits in one zone. Without zones the grid is one area. */
-function findCombos(plan: PlannerPlan, combos: PlannerCombo[]) {
-	const areaOf = (tile: Tile) => plan.zones.length === 0 ? 0 : plan.zones.findIndex(zone => covers(zone, tile.x, tile.y))
-	const byArea = Map.groupBy(plan.tiles.map((tile, index) => ({ area: areaOf(tile), index, key: tile.key })), item => item.area)
-	const found: { combo: PlannerCombo, members: number[], zone: number }[] = []
-	for (const [area, items] of byArea) {
-		if (area < 0) {
-			continue
-		}
-		for (const combo of combos) {
-			const members: number[] = []
-			for (const key of combo.keys) {
-				const match = items.find(item => item.key === key && !members.includes(item.index))
-				if (!match) {
-					break
-				}
-				members.push(match.index)
-			}
-			if (members.length === combo.keys.length) {
-				found.push({ combo, members, zone: area })
-			}
-		}
-	}
-	return found
 }
 
 function AreaControls({ open, preset, update }: { open: string[], preset: Preset, update: (open: string[]) => void }) {
@@ -185,7 +152,7 @@ export function LayoutPlanner(props: Props) {
 	return <Editor key={link} {...props} link={link} />
 }
 
-function Editor({ accent, anchor, combos, floorKeys, game, link, markerType, pieces: catalog, presets: packed, ratingLabels, rules, seed, start }: Props & { link: null | string }) {
+function Editor({ accent, anchor, comboRange, combos, floorKeys, game, link, markerType, pieces: catalog, presets: packed, ratingLabels, rules, seed, start }: Props & { link: null | string }) {
 	const presets = useMemo(() => packed?.map(unpackPreset) ?? [], [packed])
 	const markerMode = !!markerType
 	const rotation = !markerMode && canRotate(game)
@@ -305,7 +272,7 @@ function Editor({ accent, anchor, combos, floorKeys, game, link, markerType, pie
 		return pieces.filter(piece => (!category || piece.category === category) && (!needle || piece.label.toLowerCase().includes(needle)))
 	}, [category, pieces, query])
 
-	const active = useMemo(() => findCombos(plan, combos), [combos, plan])
+	const active = useMemo(() => comboRange ? findCombos(plan, combos, comboRange) : [], [comboRange, combos, plan])
 	const total = plan.tiles.reduce((sum, tile) => sum + (pieceMap.get(tile.key)?.price ?? 0), 0)
 
 	const placing = mode.kind === 'place' ? pieceMap.get(mode.key) : undefined
@@ -666,7 +633,7 @@ function Editor({ accent, anchor, combos, floorKeys, game, link, markerType, pie
 					{!markerMode && (rotation ? '选设施放到网格上，R 键旋转。' : '设施按图鉴方向摆放。')}
 					拖动可移动，Delete 删除。
 					{!park && pieces.some(piece => piece.size === '可变') && '占地可变的设施只标注起点，可用「画区域」预留空间。'}
-					{!store && combos.length > 0 && '画出区域后，区域里凑齐的组合会实时列出。'}
+					{!store && combos.length > 0 && '摆进生效范围的组合会实时列出。'}
 				</p>
 				{seed && plan === seed.plan && (
 					<p className="mt-1 text-xs text-kairo-ink-muted">
@@ -1085,20 +1052,27 @@ function Editor({ accent, anchor, combos, floorKeys, game, link, markerType, pie
 					{!store && combos.length > 0 && (
 						<section aria-labelledby="planner-combos" className="flex flex-col gap-2">
 							<h2 className="font-pixel text-sm text-kairo-ink" id="planner-combos">{`凑成的组合（${active.length}）`}</h2>
-							{active.length === 0 && <p className="text-sm text-kairo-ink-muted">还没有凑成组合。把组合里的设施放进同一个区域试试。</p>}
+							{comboRange && (
+								<p className="text-xs text-kairo-ink-muted">
+									{`${comboRange.text}依据：`}
+									{/^https?:/.test(comboRange.source)
+										? <a className="underline underline-offset-2" href={comboRange.source} rel="noopener noreferrer" target="_blank">玩家攻略 ↗</a>
+										: comboRange.source}
+								</p>
+							)}
+							{active.length === 0 && <p className="text-sm text-kairo-ink-muted">还没有凑成组合。</p>}
 							<ul className="flex flex-col gap-1.5">
-								{active.map(({ combo, members, zone }) => (
+								{active.map(({ combo, members }) => (
 									<li
 										className="
 											flex flex-wrap items-center gap-2 rounded-md border border-kairo-border-hairline px-3 py-2 text-sm
 											text-kairo-ink
 										"
-										key={`${zone}-${members.join('-')}-${combo.name}`}
+										key={`${members.join('-')}-${combo.name}`}
 									>
 										<Badge variant={RATING_BADGE[combo.rating]}>{ratingLabels[combo.rating]}</Badge>
 										<span>{combo.name}</span>
 										<span className="text-kairo-ink-muted">{members.map(member => pieceMap.get(plan.tiles[member]?.key ?? '')?.label).join(' + ')}</span>
-										{plan.zones[zone] && <span className="text-xs text-kairo-ink-muted">{plan.zones[zone].label}</span>}
 										{combo.bonus && <span className="basis-full text-xs text-kairo-ink-muted">{combo.bonus}</span>}
 									</li>
 								))}

@@ -7,9 +7,12 @@ import { describe, expect, it, vi } from 'vitest'
 
 import { GAMES_DIR, validateGamesDir } from '../src/validate.ts'
 
+// Loading every game takes seconds on a slow CI runner, so the tests share one copy.
+const repository = await validateGamesDir(GAMES_DIR)
+
 describe('validateGamesDir', () => {
 	it('validates the repository dataset with zero issues', async () => {
-		const result = await validateGamesDir(GAMES_DIR)
+		const result = repository
 		expect(result.issues).toEqual([])
 		expect(result.bundles.length).toBeGreaterThan(0)
 		for (const { game } of result.bundles.filter(({ game }) => game.layoutLinks || game.id === 'high-sea-saga')) {
@@ -18,7 +21,7 @@ describe('validateGamesDir', () => {
 	})
 
 	it('distinguishes facility footprints, variable routes and shelf slots', async () => {
-		const { bundles } = await validateGamesDir(GAMES_DIR)
+		const { bundles } = repository
 		const games = new Map(bundles.map(bundle => [bundle.game.id, bundle]))
 		const restaurant = games.get('one-piece-grand-gourmet')!
 		expect(restaurant.layouts.find(layout => layout.id === 'start')?.tiles).toHaveLength(7)
@@ -119,7 +122,7 @@ describe('validateGamesDir', () => {
 	})
 
 	it('keeps game-specific tables searchable and traceable to their sources', async () => {
-		const { bundles } = await validateGamesDir(GAMES_DIR)
+		const { bundles } = repository
 		for (const { catalogs, combos, game } of bundles) {
 			const entries = [...Object.values(catalogs).flatMap(catalog => catalog.items), ...combos?.combos ?? []]
 			for (const entry of entries) {
@@ -141,7 +144,7 @@ describe('validateGamesDir', () => {
 	})
 
 	it('keeps sourced quick guides linked to existing games and entries', async () => {
-		const { bundles } = await validateGamesDir(GAMES_DIR)
+		const { bundles } = repository
 		const dir = path.resolve(GAMES_DIR, '../../../content/guides/basics')
 		const files = (await readdir(dir)).filter(file => file.endsWith('.json'))
 		const games = new Map(bundles.map(bundle => [`${bundle.game.id}.json`, bundle]))
@@ -171,7 +174,7 @@ describe('validateGamesDir', () => {
 	})
 
 	it('preserves school rank requirements and game-specific units', async () => {
-		const { bundles } = await validateGamesDir(GAMES_DIR)
+		const { bundles } = repository
 		const school = bundles.find(bundle => bundle.game.id === 'pocket-academy-3')?.catalogs.school
 		expect(Object.keys(school?.columns ?? {})).toEqual(['popular', 'level', 'score', 'spot', 'cost', 'fee'])
 		expect(school?.columns?.cost).toEqual({ label: '升级费用', suffix: ' G' })
@@ -179,7 +182,7 @@ describe('validateGamesDir', () => {
 	})
 
 	it('includes all Pocket Academy 3 spots with searchable effects and three facilities', async () => {
-		const { bundles } = await validateGamesDir(GAMES_DIR)
+		const { bundles } = repository
 		const spots = bundles.find(bundle => bundle.game.id === 'pocket-academy-3')?.combos?.combos ?? []
 		expect(spots).toHaveLength(66)
 		for (const spot of spots) {
@@ -191,7 +194,7 @@ describe('validateGamesDir', () => {
 	})
 
 	it('distinguishes repeated plant requirements from selectable animals in zoo areas', async () => {
-		const { bundles } = await validateGamesDir(GAMES_DIR)
+		const { bundles } = repository
 		const { combos } = bundles.find(bundle => bundle.game.id === 'zoo-park-story')!
 		const flowers = combos!.combos.find(combo => combo.name?.['zh-Hans'] === '赏花区')!
 		expect(flowers.items.map(item => item.id)).toEqual(['facility-3', 'facility-f25', 'facility-f25'])
@@ -201,7 +204,7 @@ describe('validateGamesDir', () => {
 	})
 
 	it('keeps skating textbook requirements separate from overlapping food affinities', async () => {
-		const { bundles } = await validateGamesDir(GAMES_DIR)
+		const { bundles } = repository
 		const { combos } = bundles.find(bundle => bundle.game.id === 'skating-rink-story')!
 		expect(combos?.connectors).toEqual({ normal: { 'zh-Hans': '需要' } })
 		const water = combos!.combos.filter(({ items }) => items[0]?.id === 'dish-f0' && items[1]?.id === 'ingredient-i100')
@@ -211,7 +214,7 @@ describe('validateGamesDir', () => {
 	})
 
 	it('keeps visitor gift thresholds separate from sponsor unlocks and first wins', async () => {
-		const { bundles } = await validateGamesDir(GAMES_DIR)
+		const { bundles } = repository
 		const { combos } = bundles.find(bundle => bundle.game.id === 'pocket-stables')!
 		const gifts = combos!.combos.filter(combo => combo.rating === 'creative' && combo.items[0]?.id === 'customer-c52')
 		expect(gifts.map(combo => [combo.items[1]?.id, combo.bonus?.['zh-Hans']])).toEqual([
@@ -222,7 +225,7 @@ describe('validateGamesDir', () => {
 	})
 
 	it('keeps arcade corner recipes distinct from the rewards that unlock them', async () => {
-		const { bundles } = await validateGamesDir(GAMES_DIR)
+		const { bundles } = repository
 		const { catalogs, combos } = bundles.find(bundle => bundle.game.id === 'pocket-arcade-story')!
 		const machines = new Map(catalogs.equipment!.items.map(item => [item.id, item.names['zh-Hans']]))
 		const recipes = new Map(catalogs.region!.items.map(item => [item.id, item.stats?.devices]))
@@ -234,7 +237,7 @@ describe('validateGamesDir', () => {
 	})
 
 	it('keeps Fashion Mall recipes and reverse lookups consistent with the clothing catalog', async () => {
-		const { bundles } = await validateGamesDir(GAMES_DIR)
+		const { bundles } = repository
 		const { catalogs, combos } = bundles.find(bundle => bundle.game.id === 'fashion-mall-story')!
 		expect(combos?.connectors?.normal?.['zh-Hans']).toBe('＝')
 		const materials = new Map(catalogs.ingredient!.items.map(item => [item.id, item.names['zh-Hans']]))

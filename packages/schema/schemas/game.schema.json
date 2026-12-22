@@ -133,6 +133,139 @@
 				]
 			}
 		},
+		"comboRange": {
+			"oneOf": [
+				{
+					"type": "object",
+					"properties": {
+						"kind": {
+							"type": "string",
+							"const": "square"
+						},
+						"side": {
+							"type": "integer",
+							"minimum": 2,
+							"maximum": 9007199254740991
+						},
+						"skip": {
+							"minItems": 1,
+							"type": "array",
+							"items": {
+								"type": "string",
+								"pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+							}
+						},
+						"source": {
+							"type": "string",
+							"minLength": 1
+						},
+						"text": {
+							"type": "string",
+							"minLength": 1
+						}
+					},
+					"required": [
+						"kind",
+						"side",
+						"source",
+						"text"
+					]
+				},
+				{
+					"type": "object",
+					"properties": {
+						"gaps": {
+							"type": "boolean"
+						},
+						"kind": {
+							"type": "string",
+							"const": "row"
+						},
+						"skip": {
+							"minItems": 1,
+							"type": "array",
+							"items": {
+								"type": "string",
+								"pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+							}
+						},
+						"source": {
+							"type": "string",
+							"minLength": 1
+						},
+						"text": {
+							"type": "string",
+							"minLength": 1
+						}
+					},
+					"required": [
+						"kind",
+						"source",
+						"text"
+					]
+				},
+				{
+					"type": "object",
+					"properties": {
+						"kind": {
+							"type": "string",
+							"const": "touch"
+						},
+						"skip": {
+							"minItems": 1,
+							"type": "array",
+							"items": {
+								"type": "string",
+								"pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+							}
+						},
+						"source": {
+							"type": "string",
+							"minLength": 1
+						},
+						"text": {
+							"type": "string",
+							"minLength": 1
+						}
+					},
+					"required": [
+						"kind",
+						"source",
+						"text"
+					]
+				},
+				{
+					"type": "object",
+					"properties": {
+						"kind": {
+							"type": "string",
+							"const": "zone"
+						},
+						"skip": {
+							"minItems": 1,
+							"type": "array",
+							"items": {
+								"type": "string",
+								"pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+							}
+						},
+						"source": {
+							"type": "string",
+							"minLength": 1
+						},
+						"text": {
+							"type": "string",
+							"minLength": 1
+						}
+					},
+					"required": [
+						"kind",
+						"source",
+						"text"
+					]
+				}
+			]
+		},
 		"editions": {
 			"default": [],
 			"type": "array",
