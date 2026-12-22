@@ -18,7 +18,7 @@ const LICENSE_ROWS = [
 	{ label: '像素小人生成器（packages/pixel）', license: 'AGPL-3.0' },
 	{ label: '结构化游戏数据（packages/data）', license: 'CC BY-SA 4.0' },
 	{ label: '原创攻略与资讯文章（content/guides）', license: 'CC BY-NC-SA 4.0' },
-	{ label: '作品图标、官方截图、游戏内图鉴与角色素材（kairosoft-assets 私有子模块，无开放许可）', license: '© Kairosoft' },
+	{ label: '作品图标、官方截图、游戏内图鉴与角色素材（kairosoft-assets 私有子模块，无开放许可）', license: '© Kairosoft 及相应权利方' },
 ] as const
 ---
 
@@ -62,7 +62,7 @@ const LICENSE_ROWS = [
 							"
 							>
 								<span class="font-medium text-kairo-ink">{row.label}</span>
-								<Badge className="font-pixel-en text-[10px]" variant="outline">
+								<Badge className={/[\u4E00-\u9FFF]/.test(row.license) ? 'font-pixel text-[11px]' : 'font-pixel-en text-[10px]'} variant="outline">
 									{row.license}
 								</Badge>
 							</li>

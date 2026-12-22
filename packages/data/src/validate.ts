@@ -48,7 +48,7 @@ function findGamesDir(): string {
 export const GAMES_DIR = findGamesDir()
 
 /**
- * Game artwork (icons, store media, catalog images) is © Kairosoft and lives in the private
+ * Game artwork (icons, store media, catalog images) is © Kairosoft and respective rights holders and lives in the private
  * `kairosoft-assets` submodule. A checkout without access has an empty folder here.
  */
 export const ASSETS_DIR = path.resolve(GAMES_DIR, '../../../kairosoft-assets')

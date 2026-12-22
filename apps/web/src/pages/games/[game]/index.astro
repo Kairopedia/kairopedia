@@ -122,12 +122,16 @@ const jsonLd = {
 	'@context': 'https://schema.org',
 	'@type': 'VideoGame',
 	'alternateName': [game.names.ja, game.names.en, ...otherNames.map(item => item.name)].filter(Boolean),
+	'author': {
+		'@type': 'Organization',
+		'name': 'Kairosoft',
+	},
 	'description': summary,
 	'gamePlatform': game.releases.map(release => PLATFORM_LABELS[release.platform]),
 	'name': title,
 	'publisher': {
 		'@type': 'Organization',
-		'name': 'Kairosoft',
+		'name': game.publisher ?? 'Kairosoft',
 	},
 	'url': `${SITE.url}/games/${game.id}`,
 }
@@ -161,7 +165,7 @@ const jsonLd = {
 							</p>
 							<h2 class="mt-0.5 font-pixel text-lg/snug text-kairo-ink">实机截图</h2>
 						</div>
-						<span class="font-pixel text-xs text-kairo-ink-muted">
+						<span class="font-pixel text-xs/relaxed text-kairo-ink-muted">
 							{officialCopyright}
 						</span>
 					</div>
