@@ -64,7 +64,7 @@ const QUICK_LINKS = [
 	{ href: '/maker', keywords: ['maker', '像素', '头像', '捏人'], label: '小人生成器' },
 	{ href: '/news', keywords: ['news', '资讯', '游戏资讯', '新作', '动态'], label: '游戏资讯' },
 	{ href: '/devlog', keywords: ['devlog', 'changelog', '开发日志', '站点动态', '更新日志'], label: '开发日志 (Devlog)' },
-	{ href: '/about', keywords: ['about', '关于', '许可', '版权'], label: '关于与许可' },
+	{ href: '/about', keywords: ['about', 'contact', '关于', '许可', '版权', '联系', '邮箱', '撤下'], label: '关于与许可' },
 ] as const
 
 const foldName = (text: string) => text.toLowerCase().replace(/[\s\p{P}\p{S}]/gu, '')

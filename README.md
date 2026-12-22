@@ -57,3 +57,5 @@ pnpm test         # 运行单元测试
 ---
 
 Kairopedia 是玩家制作的非官方粉丝网站，与株式会社カイロソフト（Kairosoft Co., Ltd.）无关。作品名称、官方图标等相关权利归其各自所有者所有，仅用于条目识别。
+
+如权利方对本仓库或网站涉及的官方素材有任何异议或撤下要求，请联系 [i@xat.sh](mailto:i@xat.sh)（権利者の方へ / For rights holders: please contact [i@xat.sh](mailto:i@xat.sh) for prompt removal）。
