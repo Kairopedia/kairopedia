@@ -10,7 +10,7 @@ import { stages } from '../../../packages/data/src/maps/stages.ts'
 import { towns } from '../../../packages/data/src/maps/towns.ts'
 import { resizeRects } from '@/lib/layout-coordinates'
 import { blocksLowerFloor, changeBoard, counts, decodePlan, encodePlan, fits, isProtected, moveRestriction } from '@/lib/layout-plan'
-import { packPreset, unpackPreset } from '@/lib/layout-presets'
+import { packPreset, plannerMaps, sameStage, unpackPreset } from '@/lib/layout-presets'
 import { editTerrain, restaurantFloor, terrainChange, visibleTerrain } from '@/lib/layout-terrain'
 
 const tile = { h: 1, key: 'facility:chair', w: 1, x: 2, y: 2 }
@@ -349,4 +349,26 @@ it('checks the entire footprint and preserves non-linear area choices in links',
 	const golf = regions['forest-golf-planner']![0]!
 	expect(resolveAreas(golf, ['2', '3'])).toEqual([])
 	expect(resolveAreas(golf, ['1', '2', '3'])).toEqual(['1', '3', '2'])
+})
+
+it('names every map and stage so that each can be picked', () => {
+	for (const [game, presets] of [floors, regions, stages, towns].flatMap(maps => Object.entries(maps))) {
+		const maps = plannerMaps(presets)
+		expect(maps.flatMap(map => map.stages.map(({ preset }) => preset.id)).toSorted(), game).toEqual(presets.map(({ id }) => id).toSorted())
+		expect(new Set(maps.map(({ id }) => id)).size, game).toBe(maps.length)
+		expect(new Set(maps.map(({ label }) => label)).size, game).toBe(maps.length)
+		for (const { label, stages } of maps) {
+			expect(new Set(stages.map(stage => stage.label)).size, `${game} ${label}`).toBe(stages.length)
+		}
+	}
+})
+
+it('keeps a ship the same length when another deck is shown', () => {
+	const maps = plannerMaps(floors['world-cruise-story']!)
+	const [lower, top] = ['deck-1', 'deck-4'].map(id => maps.find(map => map.id === id)!)
+	for (const { label, preset } of maps.flatMap(({ stages }) => stages)) {
+		expect(sameStage(lower!, label).h).toBe(preset.h)
+	}
+	// The fourth deck exists at one length only.
+	expect(sameStage(top!, lower!.stages[0]!.label)).toBe(top!.stages[0]!.preset)
 })

@@ -2,9 +2,12 @@ import type { ComboRange } from '@kairopedia/schema'
 
 import type { PlannerCombo } from '@/lib/layout-combos'
 
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
+import path from 'node:path'
+
 import { expect, it } from 'vitest'
 
-import { findCombos } from '@/lib/layout-combos'
+import { findCombos, groupGoals, trackGoals } from '@/lib/layout-combos'
 
 const text = { source: 'test', text: 'test' }
 const square = (side: number): ComboRange => ({ kind: 'square', side, ...text })
@@ -72,4 +75,47 @@ it('requires one zone and the matching floor', () => {
 	expect(members(zone, tatami, tiles, [{ ...room, floorKey: 'facility:tatami' }])).toEqual([[0, 1]])
 	expect(members(zone, combo('a', 'b'), [tile('a', 0, 0), tile('b', 4, 0)], [room, next])).toEqual([])
 	expect(members(zone, combo('a', 'b'), [tile('a', 0, 0), tile('b', 3, 0, 2)], [room, next])).toEqual([])
+})
+
+it('tells how far each goal is from done', () => {
+	const goals = groupGoals([combo('a', 'b', 'c')])
+	const track = (...tiles: ReturnType<typeof tile>[]) => trackGoals({ tiles, zones: [] }, goals, square(3))[0]!
+	expect(track(tile('a', 0, 0), tile('b', 1, 0), tile('c', 2, 0)).kind).toBe('done')
+	// The nearer copy of `b` counts, and the lone `c` sets the distance.
+	expect(track(tile('a', 0, 0), tile('b', 9, 9), tile('b', 1, 0), tile('c', 6, 0))).toMatchObject({ kind: 'scattered', members: [0, 2, 3], spread: 7 })
+	expect(track(tile('a', 0, 0), tile('c', 8, 8))).toMatchObject({ kind: 'missing', members: [0, 1], missing: ['b'] })
+	expect(track(tile('a', 0, 0))).toMatchObject({ kind: 'open', members: [0] })
+	expect(track()).toMatchObject({ kind: 'open', members: [] })
+	// Two copies of one piece need two pieces on the board.
+	expect(trackGoals({ tiles: [tile('a', 0, 0)], zones: [] }, groupGoals([combo('a', 'a')]), square(3))[0]).toMatchObject({ kind: 'missing', missing: ['a'] })
+})
+
+it('offers the variants of one combo as a single goal', () => {
+	const variant = (name: string, ...keys: string[]) => ({ ...combo(...keys), name })
+	const health = groupGoals([variant('健康街（澡堂）', 'clinic', 'gym', 'bath'), variant('健康街（旅馆）', 'clinic', 'gym', 'inn')])
+	expect(health).toMatchObject([{ name: '健康街', slots: [['clinic'], ['gym'], ['bath', 'inn']] }])
+	expect(trackGoals({ tiles: [tile('clinic', 0, 0), tile('gym', 1, 0)], zones: [] }, health, square(3))[0]!.missing).toEqual(['bath', 'inn'])
+	const pairs = [['bed', 'lamp'], ['bed', 'rug'], ['cot', 'lamp'], ['cot', 'rug']]
+	expect(groupGoals(pairs.map(keys => variant('卧室', ...keys)))[0]!.slots.map(keys => keys.toSorted())).toEqual([['bed', 'cot'], ['lamp', 'rug']])
+	// With a pair missing, two free choices would promise a combo that does not exist.
+	expect(groupGoals(pairs.slice(1).map(keys => variant('卧室', ...keys)))[0]!.slots).toEqual([])
+	expect(groupGoals([variant('卧室', 'bed', 'lamp'), { ...variant('卧室', 'bed', 'rug'), bonus: '+1' }])).toHaveLength(2)
+})
+
+it('ships examples that complete a combo', () => {
+	const root = path.join(import.meta.dirname, '../../../packages/data/games')
+	const read = (...parts: string[]) => JSON.parse(readFileSync(path.join(root, ...parts), 'utf8'))
+	const id = (ref: { id: string, type: string }) => `${ref.type}:${ref.id}`
+	const games = readdirSync(root).filter(game => existsSync(path.join(root, game, 'layouts/demo.json')) && read(game, 'game.json').comboRange)
+	expect(games.length).toBeGreaterThan(0)
+	expect(games.filter((game) => {
+		const { comboRange } = read(game, 'game.json')
+		const { tiles, zones = [] } = read(game, 'layouts/demo.json')
+		const combos = read(game, 'combos.json').combos.filter((item: { id: string, rating: string }) => !comboRange.skip?.includes(item.id) && !['bad', 'poor'].includes(item.rating)).map(({ floor, items, rating }: any) => ({ ...(floor && { floorKey: id(floor) }), keys: items.map(id), rating }))
+		const board = {
+			tiles: tiles.flatMap(({ ref, ...rect }: any) => ref ? [{ ...rect, key: id(ref) }] : []),
+			zones: zones.map(({ floor, ...rect }: any) => ({ ...rect, ...(floor && { floorKey: id(floor) }) })),
+		}
+		return findCombos(board, combos, comboRange).length === 0
+	})).toEqual([])
 })

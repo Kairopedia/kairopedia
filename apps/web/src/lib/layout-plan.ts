@@ -1,11 +1,26 @@
 import type { Game } from '@kairopedia/schema'
 import type { Piece, Plot, Preset, Rect, StationSection, TerrainEdits } from '@kairopedia/schema/grid'
 
+import type { CatalogIcon } from '@/lib/catalog-icon'
+
 import { frontierDestruct, frontierMove, isStation, landOpen, MAX_SIDE, overlaps, parkConflict, resolveAreas, stationMap, stationNeighbor, structureError, terrainAllows, validPlot, validSections, validTerrain } from '@kairopedia/schema/grid'
 
 import { linkRect, resizeRects } from '@/lib/layout-coordinates'
 
-interface Tile extends Piece { plot?: Plot, turned?: boolean }
+/** One placeable catalog entry. `key` is `type:id`. */
+export interface PlannerPiece {
+	category?: string
+	h: number
+	href?: string
+	image?: CatalogIcon
+	key: string
+	label: string
+	price?: number
+	size: string
+	w: number
+}
+
+export interface Tile extends Piece { plot?: Plot, turned?: boolean }
 interface Zone extends Rect { floorKey?: string, label: string }
 
 export interface Board {

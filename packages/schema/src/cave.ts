@@ -185,37 +185,37 @@ export function caveError(current: Floor, above: Floor | undefined, below: Floor
 	const depth = Number(current.preset.id.slice(5))
 	const row = cells(current)
 	if (tile.y !== 0 || tile.h !== 1 || tile.x < 0 || tile.w < 1 || tile.x + tile.w > row.length)
-		return '超出洞窟范围'
+		return '超出洞窟范围。'
 	for (const c of row.slice(tile.x, tile.x + tile.w)) {
 		if (c.block || c.unreachable || c.occupied || c.edit === tools.火)
-			return c.unreachable ? '该区不可达' : c.occupied ? '已有建筑或生成器' : c.edit === tools.火 ? '有火' : '请先清障或避开边界'
+			return c.unreachable ? '该区不可达。' : c.occupied ? '已有建筑或生成器。' : c.edit === tools.火 ? '有火。' : '请先清障或避开边界。'
 		const opening = c.ground === 98 || c.ground === 100
 		if (atrium) {
 			const down = below && cells(below)[c.x]
 			if (depth < 1 || depth >= 100 || opening || (down && (down.block || down.unreachable || stairs.includes(down.building) || dividers.includes(down.building) || generators.includes(down.building))))
-				return '挑空需要下层可达、无障碍和楼梯，本格不能已挑空'
+				return '挑空需要下层可达、无障碍和楼梯，本格不能已挑空。'
 			continue
 		}
 		if ((opening || c.ground === 20) !== (id === 220))
-			return '桥与洞口或挑空地形必须对应'
+			return '桥与洞口或挑空地形必须对应。'
 		if (c.wet && !wetAllowed.includes(id) && !wetOnly.includes(id))
-			return '水中不能建造该设施'
+			return '水中不能建造该设施。'
 		if (!c.wet && wetOnly.includes(id))
-			return '该设施需要水'
+			return '该设施需要水。'
 		if (id === 240 && c.edit !== tools.水墙积水 && !current.preset.label.includes('水墙'))
-			return '钓鱼场需要水墙'
+			return '钓鱼场需要水墙。'
 		if (tenants.some(([min, max]) => id >= min && id <= max) && c.edit !== tools.店铺墙)
-			return '需要店铺墙'
+			return '需要店铺墙。'
 		if (stairs.includes(id)) {
 			const up = above && cells(above)[c.x]
 			const entrance = c.edit === tools.地表入口 || (up && [58, 70].includes(up.building))
 			if ((up && (up.block || up.unreachable || up.ground === 20 || generators.includes(up.building))) || (depth === 1 && !entrance))
-				return '楼梯上方须可达、无障碍、洞口或生成器，首层须对准入口'
+				return '楼梯上方须可达、无障碍、洞口或生成器，首层须对准入口。'
 			if (row.some(other => stairs.includes(other.building) && Math.abs(other.x - c.x) < 5))
-				return '同层楼梯横距至少为 5 格'
+				return '同层楼梯横距至少为 5 格。'
 		}
 		if (id === 222 && ((above && cells(above)[c.x]?.block) || row.some(other => other.building === id)))
-			return '输矿设施上方须无障碍，且每层只能有一个'
+			return '输矿设施上方须无障碍，且每层只能有一个。'
 	}
 	return undefined
 }
