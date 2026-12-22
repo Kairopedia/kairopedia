@@ -1,0 +1,152 @@
+import type { Game } from '@kairopedia/schema'
+import type { Preset, Rect } from '@kairopedia/schema/grid'
+import type { CSSProperties } from 'react'
+
+import type { Point } from '@/lib/layout-arrange'
+import type { Board } from '@/lib/layout-plan'
+
+import { readableGround } from '@/lib/layout-terrain'
+
+/** Positions are counted in cells. `--cell` on an ancestor sets their size, so zooming renders nothing again. */
+export function place({ h, w, x, y }: Rect): CSSProperties {
+	return {
+		height: `calc(var(--cell) * ${h})`,
+		left: `calc(var(--cell) * ${x})`,
+		top: `calc(var(--cell) * ${y})`,
+		width: `calc(var(--cell) * ${w})`,
+	}
+}
+
+/** The rectangle between two cells, whichever way it was dragged. */
+export function boxOf(a: Point, b: Point): Rect {
+	return { h: Math.abs(a.y - b.y) + 1, w: Math.abs(a.x - b.x) + 1, x: Math.min(a.x, b.x), y: Math.min(a.y, b.y) }
+}
+
+export const sheetStyle: CSSProperties = {
+	backgroundImage: 'linear-gradient(to right, var(--kairo-border-hairline) 1px, transparent 1px), linear-gradient(to bottom, var(--kairo-border-hairline) 1px, transparent 1px)',
+	backgroundSize: 'var(--cell) var(--cell)',
+}
+
+export function categoryColor(category?: string) {
+	if (!category) {
+		return 'oklch(0.92 0.025 85)'
+	}
+	let hue = 0
+	for (const char of category) {
+		hue = (hue * 31 + char.codePointAt(0)!) % 360
+	}
+	return `oklch(0.9 0.06 ${hue})`
+}
+
+export const BLOCKED = 'bg-kairo-ink-muted/45'
+
+/** A few blocked cells, such as stairs, say what they are. The rest of a map's edge is only explained once. */
+export function namesBlocked({ blocked, id }: Preset) {
+	return blocked.length < 50 || id.startsWith('cave-')
+}
+
+interface Patch extends Rect { label: string }
+
+/** Joins neighboring cells with the same label into rectangles, since a map can have thousands of cells. */
+export function patches(cells: Preset['blocked']): Patch[] {
+	const rows: Patch[] = []
+	for (const { label, x, y } of cells.toSorted((a, b) => a.y - b.y || a.x - b.x)) {
+		const last = rows.at(-1)
+		if (last && last.label === label && last.y === y && last.x + last.w === x) {
+			last.w++
+		}
+		else {
+			rows.push({ h: 1, label, w: 1, x, y })
+		}
+	}
+	const open = new Map<string, Patch>()
+	return rows.filter((row) => {
+		const column = `${row.label} ${row.x} ${row.w}`
+		const above = open.get(column)
+		if (above && above.y + above.h === row.y) {
+			above.h++
+			return false
+		}
+		open.set(column, row)
+		return true
+	})
+}
+
+const groundColors: [RegExp, string][] = [
+	[/^(?!.*地板).*[海河湖水]/, 'bg-kairo-sky/30'],
+	[/道路|通道|走廊|已铺/, 'bg-kairo-amber/30'],
+	[/坡|沼/, 'bg-kairo-emerald/25'],
+	[/高地1/, 'bg-kairo-violet/20'],
+	[/高地2/, 'bg-kairo-violet/40'],
+	[/高地3/, 'bg-kairo-violet/60'],
+	[/需/, 'bg-kairo-ink/20'],
+	[/未/, 'bg-kairo-ink/10'],
+]
+const spareColors = ['bg-kairo-amber/20', 'bg-kairo-violet/25', 'bg-kairo-rose/25', 'bg-kairo-emerald/25', 'bg-kairo-sky/25']
+
+/** Colors for the grounds that cover enough of the map to need one. The rest are written on their cells. */
+export function groundLegend(terrain: Preset | undefined, all = false) {
+	const legend = new Map<string, string>()
+	const groups = Map.groupBy(terrain?.marks ?? [], cell => readableGround(cell.label))
+	let spare = 0
+	for (const [label, cells] of groups) {
+		if (all || terrain?.heights || cells.length >= 8) {
+			const known = groundColors.find(([pattern]) => pattern.test(label))?.[1] ?? (label === terrain?.obstacle?.label ? 'bg-kairo-ink/15' : undefined)
+			legend.set(label, known ?? spareColors[spare++ % spareColors.length]!)
+		}
+	}
+	if (terrain && !namesBlocked(terrain)) {
+		legend.set('不能放', BLOCKED)
+	}
+	return legend
+}
+
+/** The part of a board a small picture shows: what is built with some room around it, or the whole empty map. */
+export function highlight({ grid, tiles }: Pick<Board, 'grid' | 'tiles'>): Rect {
+	if (tiles.length === 0) {
+		return { ...grid, x: 0, y: 0 }
+	}
+	const span = (from: number, to: number, least: number, limit: number) => {
+		const size = Math.min(limit, Math.max(least, to - from + 2))
+		return [Math.max(0, Math.min(limit - size, Math.round((from + to - size) / 2))), size] as const
+	}
+	const [x, w] = span(Math.min(...tiles.map(tile => tile.x)), Math.max(...tiles.map(tile => tile.x + tile.w)), 12, grid.w)
+	const [y, h] = span(Math.min(...tiles.map(tile => tile.y)), Math.max(...tiles.map(tile => tile.y + tile.h)), 8, grid.h)
+	return { h, w, x, y }
+}
+
+function middle(cells: Point[]) {
+	const mean = (values: number[]) => values.reduce((sum, value) => sum + value, 0) / values.length
+	return { x: mean(cells.map(cell => cell.x)), y: mean(cells.map(cell => cell.y)) }
+}
+
+/** Where a map too large for the view opens: on what is already built, else on the land that can be built on. */
+export function homeCell({ grid, open, preset, tiles }: Board, anchor: Game['layoutAnchor']): Point {
+	if (tiles.length > 0) {
+		return middle(tiles.map(({ h, w, x, y }) => ({ x: x + w / 2, y: y + h / 2 })))
+	}
+	if (preset?.id === 'pyramid') {
+		return { x: grid.w / 2, y: grid.h }
+	}
+	// The plot the park starts with, at the bottom of its map.
+	if (preset?.id === 'park-grow') {
+		return { x: 44, y: 62 }
+	}
+	if (preset && anchor === 'bottom-right') {
+		return { x: grid.w, y: grid.h }
+	}
+	const hidden = new Set(preset?.blocked.map(cell => cell.y * grid.w + cell.x))
+	for (const area of preset?.areas ?? []) {
+		for (const box of open?.includes(area.id) ? [] : area.rects) {
+			for (let y = box.y; y < box.y + box.h; y++) {
+				for (let x = box.x; x < box.x + box.w; x++) {
+					hidden.add(y * grid.w + x)
+				}
+			}
+		}
+	}
+	const free = Array.from({ length: grid.w * grid.h }, (_, i) => i).filter(i => !hidden.has(i))
+	return free.length > 0
+		? middle(free.map(i => ({ x: i % grid.w + 0.5, y: Math.floor(i / grid.w) + 0.5 })))
+		: { x: grid.w / 2, y: grid.h / 2 }
+}

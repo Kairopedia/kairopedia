@@ -1,9 +1,10 @@
 ---
-import type { CatalogType } from '@kairopedia/schema'
+import type { CatalogType, LayoutFile } from '@kairopedia/schema'
 import type { GetStaticPaths } from 'astro'
 
-import type { PlannerPiece, PlannerSeed } from '@/components/layout-planner'
 import type { PlannerCombo } from '@/lib/layout-combos'
+import type { PlannerProps } from '@/lib/layout-game'
+import type { PlannerPiece } from '@/lib/layout-plan'
 
 import { stationMap } from '@kairopedia/schema/grid'
 import { getCollection } from 'astro:content'
@@ -11,9 +12,11 @@ import { getCollection } from 'astro:content'
 import GameHeader from '@/components/game-header.astro'
 import { LayoutPlanner } from '@/components/layout-planner'
 import BaseLayout from '@/layouts/base-layout.astro'
+import { catalogIcon } from '@/lib/catalog-icon'
 import { getAllGames, isBasicInfoOnlyGame } from '@/lib/data'
 import { hasEntryPage } from '@/lib/entry-page'
 import { COMBO_RATING_LABELS, COMBO_RATING_ORDER, pickText } from '@/lib/i18n'
+import { encodePlan } from '@/lib/layout-plan'
 import { packPreset } from '@/lib/layout-presets'
 
 export const getStaticPaths = (async () => {
@@ -45,6 +48,24 @@ for (const rating of COMBO_RATING_ORDER) {
 
 // Region dimensions describe the map, not a piece that can be placed on it.
 const pieceTypes = game.layoutMarkerType ? [game.layoutMarkerType] : game.catalogTypes.filter(type => ['facility', 'furniture', 'equipment'].includes(type))
+
+/** One amount, such as 300 or `1,400G`. Ranges, and costs that rise with every copy, can't be added up. */
+function readAmount(value: unknown) {
+	const [, digits, unit] = /^([\d,]+)\s*(G?)$/.exec(String(value)) ?? []
+	return digits ? { amount: Number(digits.replaceAll(',', '')), unit } : undefined
+}
+
+// Some files list what a piece costs under `price`. This one means what visitors pay at a stall.
+const costKeys = game.id === 'zoo-park-story' ? ['cost'] : ['cost', 'price']
+const costColumns = new Map(pieceTypes.map((type) => {
+	const items = catalogs[type]?.items ?? []
+	return [type, costKeys.find((key) => {
+		const listed = items.flatMap(({ stats }) => stats?.[key] ?? [])
+		return listed.filter(value => readAmount(value)).length > listed.length / 2
+	})]
+}))
+
+let price: PlannerProps['price']
 const pieces: PlannerPiece[] = pieceTypes.flatMap((type: CatalogType) =>
 	(catalogs[type]?.items ?? []).flatMap((item) => {
 		const size = item.stats?.size
@@ -55,7 +76,17 @@ const pieces: PlannerPiece[] = pieceTypes.flatMap((type: CatalogType) =>
 		const w = Number(match?.[1] ?? 1)
 		const h = Number(match?.[2] ?? 1)
 		const label = pickText(item.names)
-		const price = game.layoutMarkerType ? undefined : item.stats?.price ?? item.stats?.cost
+		const image = catalogIcon(game.id, type, item.id)
+		const column = costColumns.get(type)
+		const cost = column && !game.layoutMarkerType ? readAmount(item.stats?.[column]) : undefined
+		if (cost && !price) {
+			// The unit is the column's suffix, or stands in brackets after its label or right after the amounts.
+			const { label: heading = '', suffix = '' } = catalogs[type]?.columns?.[column!] ?? {}
+			price = {
+				label: heading.includes('建造') ? '造价' : '价格',
+				unit: suffix.trim() || /（(.+)）$/.exec(heading)?.[1] || cost.unit || '',
+			}
+		}
 		const href = hasEntryPage({ description: pickText(item.description), unlock: pickText(item.unlock) })
 			? `/games/${game.id}/catalog/${type}/${item.id}`
 			: `/games/${game.id}/catalog?type=${type}&q=${encodeURIComponent(label)}`
@@ -63,28 +94,32 @@ const pieces: PlannerPiece[] = pieceTypes.flatMap((type: CatalogType) =>
 			...(item.category && { category: item.category }),
 			h,
 			href,
+			...(image && { image }),
 			key: `${type}:${item.id}`,
 			label,
-			...(typeof price === 'number' && { price }),
+			...(cost && { price: cost.amount }),
 			size: match ? `${w}×${h}` : size === '可变' ? '可变' : '标记',
 			w,
 		}]
 	}),
 )
-const placeable = new Set(pieces.map(piece => piece.key))
+const labels = new Map(pieces.map(({ key, label }) => [key, label]))
 
 // Only combos made of placeable pieces can show up on the grid.
 const plannerCombos: PlannerCombo[] = (combos?.combos ?? [])
-	.filter(combo => !game.comboRange?.skip?.includes(combo.id) && combo.items.every(part => placeable.has(`${part.type}:${part.id}`)))
+	.filter(combo => !game.comboRange?.skip?.includes(combo.id) && combo.items.every(part => labels.has(`${part.type}:${part.id}`)))
 	.toSorted((a, b) => COMBO_RATING_ORDER.indexOf(a.rating) - COMBO_RATING_ORDER.indexOf(b.rating))
 	.map((combo) => {
 		const bonus = pickText(combo.bonus)
 		const keys = combo.items.map(part => `${part.type}:${part.id}`)
+		const name = pickText(combo.name)
 		return {
 			...(bonus && { bonus }),
 			...(combo.floor && { floorKey: `${combo.floor.type}:${combo.floor.id}` }),
 			keys,
-			name: pickText(combo.name) || keys.map(key => pieces.find(piece => piece.key === key)?.label ?? key).join(' + '),
+			// Where a game names no combos, the data lists the members instead, and the planner shows those anyway.
+			...(name && name !== keys.map(key => labels.get(key)).join('＋') && { name }),
+			...(combo.note && { note: combo.note }),
 			rating: combo.rating,
 		}
 	})
@@ -100,75 +135,57 @@ const floorCategories = new Set(layouts.flatMap(layout => layout.zones.flatMap((
 })))
 const floorKeys = pieces.filter(piece => piece.category && floorCategories.has(piece.category)).map(piece => piece.key)
 
-function toSeed(first: typeof layouts[number] | undefined): PlannerSeed | undefined {
-	const preset = game.layoutPresets?.find(item => item.id === first?.preset)
-	return first && ({
-		credit: {
-			author: first.credit.author,
-			...(first.credit.note && { note: first.credit.note }),
-			...(first.credit.url && { url: first.credit.url }),
-		},
-		demo: first.demo,
-		plan: {
-			grid: first.grid,
-			...(first.obstacles && { obstacles: true }),
-			...(first.open && { open: first.open }),
-			preset: preset && first.sections ? stationMap(preset, first.sections) : preset,
-			...(first.sections && { sections: first.sections }),
-			...(first.terrain && { terrain: first.terrain }),
-			tiles: first.tiles.flatMap(({ direction, h, plot, ref, turned, w, x, y }) => ref ? [{ direction, h, key: `${ref.type}:${ref.id}`, plot, ...(turned && { turned }), w, x, y }] : []),
-			zones: first.zones.map(zone => ({
-				...(zone.floor && { floorKey: `${zone.floor.type}:${zone.floor.id}` }),
-				h: zone.h,
-				label: pickText(zone.label) || zone.id,
-				w: zone.w,
-				x: zone.x,
-				y: zone.y,
-			})),
-		},
-		title: pickText(first.title),
-	})
+/** The text a share link to this layout carries. */
+function toLink({ grid, obstacles, open, preset: id, sections, terrain, tiles, zones }: LayoutFile) {
+	const preset = game.layoutPresets?.find(item => item.id === id)
+	return encodePlan({
+		grid,
+		...(obstacles && { obstacles }),
+		...(open && { open }),
+		preset: preset && sections ? stationMap(preset, sections) : preset,
+		...(sections && { sections }),
+		...(terrain && { terrain }),
+		tiles: tiles.flatMap(({ ref, ...tile }) => ref ? [{ ...tile, key: `${ref.type}:${ref.id}` }] : []),
+		zones: zones.map(({ floor, id, label, ...rect }) => ({
+			...rect,
+			...(floor && { floorKey: `${floor.type}:${floor.id}` }),
+			label: pickText(label) || id,
+		})),
+	}, game.layoutAnchor)
 }
 ---
 
 <BaseLayout
-	description={`${gameName} 布局规划器：在网格上摆放设施，实时查看凑成的组合。`}
+	description={`${gameName}布局规划：选好地图和想凑的组合，看还差什么、花多少钱，再照着图在游戏里搭。`}
 	title={`${gameName} 布局规划`}
 >
 	<GameHeader activeTab="layouts" bundle={bundle} guideCount={relatedGuides.length} slot="banner" />
 
-	{game.layoutLinks && (
-		<nav
-			class="
-				mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 rounded-md border border-kairo-border-hairline bg-kairo-surface
-				px-4 py-3 text-sm text-kairo-ink
-			"
-			aria-label="布局参考"
-		>
-			<span class="font-medium">布局参考</span>
-			{game.layoutLinks.map(link => (
-				<a class="underline underline-offset-4" href={link.url} rel="noopener noreferrer" target="_blank">
-					{link.title} · {link.author} ↗
-				</a>
-			))}
-		</nav>
-	)}
-	{game.layoutNote && <p class="mt-3 text-sm text-kairo-ink-muted">{game.layoutNote}</p>}
-
 	<LayoutPlanner
+		references={layouts.map(layout => ({
+			author: layout.credit.author,
+			demo: layout.demo,
+			plan: toLink(layout),
+			title: pickText(layout.title),
+		}))}
 		accent={game.accent}
 		anchor={game.layoutAnchor}
-		comboRange={game.comboRange}
+		client:only="react"
 		combos={plannerCombos}
 		floorKeys={floorKeys}
-		game={game.id}
+		id={game.id}
+		links={game.layoutLinks ?? []}
 		markerType={game.layoutMarkerType}
+		note={game.layoutNote}
 		pieces={pieces}
-		presets={game.layoutPresets?.map(packPreset)}
+		presets={(game.layoutPresets ?? []).map(packPreset)}
+		price={price}
+		range={game.comboRange}
 		ratingLabels={ratingLabels}
 		rules={game.layoutRules}
-		seed={toSeed(layouts.find(layout => layout.id !== 'start'))}
-		start={toSeed(layouts.find(layout => layout.id === 'start'))}
-		client:load
-	/>
+	>
+		<div class="grid min-h-120 place-items-center" slot="fallback">
+			<p class="font-pixel text-xs text-kairo-ink-muted">正在铺开地图…</p>
+		</div>
+	</LayoutPlanner>
 </BaseLayout>

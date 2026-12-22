@@ -7,7 +7,7 @@ import { caveMap, caveTools, covers, developed, editHeight, isMall, landOpen, pa
 
 import { blocksLowerFloor } from '@/lib/layout-plan'
 
-export const toolLabels = {
+const toolLabels = {
 	clear: '拆路 / 填水',
 	develop: '圈地开拓',
 	drain: '局部清河',
@@ -23,6 +23,10 @@ export const toolLabels = {
 	water: '挖水',
 }
 export type TerrainTool = `cave:${string}` | keyof typeof toolLabels
+
+export function toolName(tool: TerrainTool) {
+	return tool.startsWith('cave:') ? tool.slice(5) : toolLabels[tool as keyof typeof toolLabels]
+}
 
 export function terrainTools({ obstacles, preset }: Board): TerrainTool[] {
 	if (preset?.layer === 'park')
@@ -148,6 +152,12 @@ export function editTerrain(plan: Board, tool: TerrainTool, rect: Rect): string 
 	return edits
 }
 
+/** The part of a ground label worth reading: 「水域·高地1层」 is water, whatever its height. */
+export function readableGround(label: string) {
+	const [ground = ''] = label.split('·')
+	return ground.trim().replace(/（.*）$/, '').replace('阳台底', '阳台')
+}
+
 const floorNames: Record<number, string> = {
 	1: '室内地板',
 	6: '豪华地板',
@@ -232,6 +242,11 @@ export function visibleTerrain({ obstacles, open, preset, terrain, tiles }: Boar
 	const { marks, obstacle, w } = preset
 	if (preset.id === 'restaurant')
 		return { ...preset, blocked: sushiWalls(open ?? []) }
+	// A planet's unexplored blocks hide what lies under them.
+	if (preset.id === 'planet') {
+		const closed = preset.areas!.filter(area => !open?.includes(area.id)).flatMap(area => area.rects)
+		return { ...preset, marks: marks?.filter(cell => !closed.some(box => covers(box, cell.x, cell.y))) }
+	}
 	if (preset.layer === 'park' || preset.id.startsWith('planet-')) {
 		const points = (marks ?? []).filter(c => terrain?.[c.y * w + c.x] === undefined)
 		if (preset.id === 'park-grow') {

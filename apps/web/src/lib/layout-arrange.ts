@@ -1,0 +1,190 @@
+import type { ComboRange } from '@kairopedia/schema'
+import type { Preset, Rect } from '@kairopedia/schema/grid'
+
+import type { Goal, PlannerCombo } from '@/lib/layout-combos'
+import type { PlannerPlan } from '@/lib/layout-plan'
+
+import { contains, findCombos, joins } from '@/lib/layout-combos'
+import { fits, moveRestriction } from '@/lib/layout-plan'
+
+type Tile = PlannerPlan['tiles'][number]
+
+export interface Point { x: number, y: number }
+
+/** One way to put a piece down. Facing and turning only matter to some pieces. */
+export type Footprint = Pick<Tile, 'direction' | 'h' | 'turned' | 'w'>
+
+interface Tools {
+	/** Where the player is looking. A combo with nothing placed yet starts near it. */
+	focus: Point
+	footprints: (key: string) => Footprint[]
+	goals: Goal[]
+	presets: Preset[]
+	range: ComboRange
+}
+
+export interface Arrangement {
+	added: string[]
+	members: number[]
+	moved: string[]
+	plan: PlannerPlan
+}
+
+interface Attempt extends Arrangement {
+	cost: number
+	rest: string[]
+	zone?: number
+}
+
+// One change outweighs any distance, so the arrangement that disturbs the least wins.
+const CHANGE = 100
+// A new piece costs money, so a spare copy moves in even from across the map.
+const ADD = 30
+const BREAK = 300
+// Building over a road or a doorway is legal but rarely wanted.
+const PASSAGE = 20
+const passage = /道路|通道|门|入口/
+
+const center = ({ h, w, x, y }: Rect) => ({ x: x + (w - 1) / 2, y: y + (h - 1) / 2 })
+
+function distance(a: Point, b: Point) {
+	return Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y)) + Math.min(Math.abs(a.x - b.x), Math.abs(a.y - b.y)) / 10
+}
+
+const helps = ({ rating }: Pick<PlannerCombo, 'rating'>) => rating !== 'bad' && rating !== 'poor'
+
+/**
+ * Completes one combo with the fewest changes: pieces already in range stay, spare copies move in, and only what
+ * is still missing gets added. Every placement obeys the game's own rules, but nothing checks that paths still connect.
+ */
+export function arrange(plan: PlannerPlan, goal: Goal, { focus, footprints, goals, presets, range }: Tools): Arrangement | undefined {
+	const complete = (board: PlannerPlan) => findCombos(board, goals.flatMap(({ variants }) => variants), range)
+	const before = complete(plan)
+	const busy = new Set(before.filter(({ combo }) => helps(combo)).flatMap(({ members }) => members))
+	const roads = new Set(plan.preset?.marks?.filter(cell => passage.test(cell.label)).map(cell => cell.y * plan.grid.w + cell.x))
+
+	const covered = (rect: Rect) => {
+		let count = 0
+		for (let y = rect.y; y < rect.y + rect.h; y++) {
+			for (let x = rect.x; x < rect.x + rect.w; x++) {
+				count += Number(roads.has(y * plan.grid.w + x))
+			}
+		}
+		return count
+	}
+
+	const inRange = ({ members, plan: { tiles, zones }, zone }: Attempt, rect: Rect) => range.kind === 'zone'
+		? zone !== undefined && contains(zones[zone]!, rect)
+		: members.length === 0 || joins(range, members.map(index => tiles[index]!), rect)
+
+	/** Corners worth trying, nearest first. */
+	const corners = ({ members, plan: { grid, tiles, zones }, zone }: Attempt, { h, w }: Footprint) => {
+		const rects = members.map(index => tiles[index]!)
+		const area = zone === undefined ? { ...grid, x: 0, y: 0 } : zones[zone]!
+		let [left, right, top, bottom] = [area.x, area.x + area.w - w, area.y, area.y + area.h - h]
+		if (zone === undefined && rects.length > 0) {
+			// Nothing farther out than this can join the pieces already there.
+			const pad = range.kind === 'square' ? range.side : range.kind === 'row' && range.gaps ? grid.w : 1
+			left = Math.max(left, Math.min(...rects.map(rect => rect.x)) - pad - w)
+			right = Math.min(right, Math.max(...rects.map(rect => rect.x + rect.w)) + pad)
+			top = Math.max(top, Math.min(...rects.map(rect => rect.y)) - pad - h)
+			bottom = Math.min(bottom, Math.max(...rects.map(rect => rect.y + rect.h)) + pad)
+		}
+		const spots: { cost: number, x: number, y: number }[] = []
+		for (let y = top; y <= bottom; y++) {
+			for (let x = left; x <= right; x++) {
+				const at = center({ h, w, x, y })
+				const away = rects.length > 0
+					? rects.reduce((sum, rect) => sum + distance(at, center(rect)), 0)
+					: distance(at, zone === undefined ? focus : area)
+				spots.push({ cost: away + covered({ h, w, x, y }) * PASSAGE, x, y })
+			}
+		}
+		return spots.toSorted((a, b) => a.cost - b.cost)
+	}
+
+	const place = (attempt: Attempt, key: string, limit: number): Attempt[] => {
+		const { members, plan: current } = attempt
+		const spare = [...current.tiles.keys()].filter(index =>
+			current.tiles[index]!.key === key && !members.includes(index) && !busy.has(index) && !moveRestriction(current, key))
+		const origin = members.length ? current.tiles[members[0]!]! : focus
+		const [source] = spare.toSorted((a, b) => distance(current.tiles[a]!, origin) - distance(current.tiles[b]!, origin))
+		const options: Attempt[] = []
+		for (const footprint of footprints(key)) {
+			let kept = 0
+			for (const spot of corners(attempt, footprint)) {
+				const tile: Tile = { ...footprint, key, x: spot.x, y: spot.y }
+				if (!inRange(attempt, tile) || !fits(current, tile, source, presets)) {
+					continue
+				}
+				const index = source ?? current.tiles.length
+				options.push({
+					...attempt,
+					added: source === undefined ? [...attempt.added, key] : attempt.added,
+					cost: attempt.cost + CHANGE + spot.cost + (source === undefined ? ADD : distance(current.tiles[source]!, spot) / 10),
+					members: [...members, index],
+					moved: source === undefined ? attempt.moved : [...attempt.moved, key],
+					plan: { ...current, tiles: source === undefined ? [...current.tiles, tile] : current.tiles.with(source, tile) },
+					rest: attempt.rest.toSpliced(attempt.rest.indexOf(key), 1),
+				})
+				if (++kept === limit) {
+					break
+				}
+			}
+		}
+		return options.toSorted((a, b) => a.cost - b.cost).slice(0, limit)
+	}
+
+	const grow = (attempt: Attempt): Attempt[] => {
+		if (attempt.rest.length === 0) {
+			return [attempt]
+		}
+		const { members, plan: { tiles }, rest } = attempt
+		for (const key of new Set(rest)) {
+			const ready = tiles.findIndex((tile, index) => tile.key === key && !members.includes(index) && inRange(attempt, tile))
+			if (ready >= 0) {
+				return grow({ ...attempt, members: [...members, ready], rest: rest.toSpliced(rest.indexOf(key), 1) })
+			}
+		}
+		return [...new Set(rest)].flatMap(key => place(attempt, key, 3).flatMap(grow))
+	}
+
+	const starts = goal.variants.flatMap(({ floorKey, keys }): Attempt[] => {
+		const blank: Attempt = { added: [], cost: 0, members: [], moved: [], plan, rest: keys }
+		if (range.kind === 'zone') {
+			return plan.zones.map((zone, index) => !floorKey || zone.floorKey === floorKey
+				? { ...blank, zone: index }
+				: {
+						...blank,
+						cost: zone.floorKey ? CHANGE * 2 : 1,
+						plan: { ...plan, zones: plan.zones.with(index, { ...zone, floorKey }) },
+						zone: index,
+					})
+		}
+		const placed = [...plan.tiles.keys()].filter(index => keys.includes(plan.tiles[index]!.key))
+		return placed.length
+			? placed
+					.toSorted((a, b) => distance(plan.tiles[a]!, focus) - distance(plan.tiles[b]!, focus))
+					.slice(0, 24)
+					.map(index => ({ ...blank, members: [index], rest: keys.toSpliced(keys.indexOf(plan.tiles[index]!.key), 1) }))
+			: place(blank, keys[0]!, 16)
+	})
+
+	const tally = (found: typeof before) => Map.groupBy(found, ({ combo }) => combo)
+	const had = tally(before)
+	const broken = (attempt: Attempt) => {
+		const has = tally(complete(attempt.plan))
+		return [...new Set([...had.keys(), ...has.keys()])].reduce((sum, combo) => {
+			const change = (has.get(combo)?.length ?? 0) - (had.get(combo)?.length ?? 0)
+			return sum + Math.max(0, helps(combo) ? -change : change)
+		}, 0)
+	}
+
+	const [best] = starts
+		.flatMap(grow)
+		.toSorted((a, b) => a.cost - b.cost)
+		.slice(0, 16)
+		.map(attempt => ({ attempt, cost: attempt.cost + broken(attempt) * BREAK }))
+		.toSorted((a, b) => a.cost - b.cost)
+	return best?.attempt
+}

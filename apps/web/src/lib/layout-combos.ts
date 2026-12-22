@@ -9,7 +9,9 @@ export interface PlannerCombo {
 	/** The floor its zone must have, such as tatami. */
 	floorKey?: string
 	keys: string[]
-	name: string
+	name?: string
+	/** A condition or a tip beyond the range, such as the floor of the mall it does best on. */
+	note?: string
 	rating: ComboRating
 }
 
@@ -19,7 +21,33 @@ export interface FoundCombo {
 	members: number[]
 }
 
-function contains(zone: Rect, tile: Rect) {
+/** Combos the game treats as one, such as 健康街 with either 澡堂 or 旅馆. */
+export interface Goal {
+	bonus?: string
+	floorKey?: string
+	name?: string
+	note?: string
+	rating: ComboRating
+	/** What fits each slot. A slot with several keys takes any one of them. Empty when the variants share no pattern. */
+	slots: string[][]
+	variants: PlannerCombo[]
+}
+
+export interface GoalState {
+	found: FoundCombo[]
+	/** `scattered` has every member but out of range. `missing` lacks one. `open` lacks more. */
+	kind: 'done' | 'missing' | 'open' | 'scattered'
+	/** The placed members of the closest attempt, when nothing is complete. */
+	members: number[]
+	/** For `missing`: facilities any one of which fills the last slot. */
+	missing: string[]
+	/** For `scattered`: the side of the smallest square that reaches every member. */
+	spread?: number
+}
+
+type Geometry = Exclude<ComboRange, { kind: 'zone' }>
+
+export function contains(zone: Rect, tile: Rect) {
 	return tile.x >= zone.x && tile.y >= zone.y && tile.x + tile.w <= zone.x + zone.w && tile.y + tile.h <= zone.y + zone.h
 }
 
@@ -34,26 +62,32 @@ function shareEdge(a: Rect, b: Rect) {
 	return (x === 0 && y > 0) || (y === 0 && x > 0)
 }
 
-/** Whether one square reaches every piece. Touching part of a large piece is enough. */
-function inSquare(side: number, rects: Rect[]) {
+/** The side of the smallest square that reaches every piece. Touching part of a large piece is enough. */
+function reach(rects: Rect[]) {
 	const span = (start: (rect: Rect) => number, size: (rect: Rect) => number) =>
-		Math.max(...rects.map(start)) - Math.min(...rects.map(rect => start(rect) + size(rect) - 1)) < side
-	return span(rect => rect.x, rect => rect.w) && span(rect => rect.y, rect => rect.h)
+		Math.max(...rects.map(start)) - Math.min(...rects.map(rect => start(rect) + size(rect) - 1)) + 1
+	return Math.max(1, span(rect => rect.x, rect => rect.w), span(rect => rect.y, rect => rect.h))
+}
+
+/** Whether a piece belongs with the ones already counted. */
+export function joins(range: Geometry, rects: Rect[], next: Rect) {
+	switch (range.kind) {
+		case 'row': return rects.some(rect => inRow(rect, next, range.gaps))
+		case 'square': return reach([...rects, next]) <= range.side
+		case 'touch': return rects.some(rect => shareEdge(rect, next))
+	}
 }
 
 /** Lists the combos the board completes. A piece counts once per combo, but may belong to several combos. */
 export function findCombos({ tiles, zones }: Pick<Board, 'tiles' | 'zones'>, combos: PlannerCombo[], range: ComboRange): FoundCombo[] {
 	const byKey = Map.groupBy(tiles.keys(), index => tiles[index]!.key)
 
-	const joins = (combo: PlannerCombo, members: number[], index: number) => {
+	const fits = (combo: PlannerCombo, members: number[], index: number) => {
 		const tile = tiles[index]!
 		const rects = members.map(member => tiles[member]!)
-		switch (range.kind) {
-			case 'row': return rects.some(rect => inRow(rect, tile, range.gaps))
-			case 'square': return inSquare(range.side, [...rects, tile])
-			case 'touch': return rects.some(rect => shareEdge(rect, tile))
-			case 'zone': return zones.some(zone => (!combo.floorKey || zone.floorKey === combo.floorKey) && [...rects, tile].every(rect => contains(zone, rect)))
-		}
+		return range.kind === 'zone'
+			? zones.some(zone => (!combo.floorKey || zone.floorKey === combo.floorKey) && [...rects, tile].every(rect => contains(zone, rect)))
+			: joins(range, rects, tile)
 	}
 
 	return combos.flatMap((combo) => {
@@ -65,7 +99,7 @@ export function findCombos({ tiles, zones }: Pick<Board, 'tiles' | 'zones'>, com
 			}
 			for (const key of new Set(rest)) {
 				for (const index of byKey.get(key) ?? []) {
-					if (used.has(index) || members.includes(index) || !joins(combo, members, index)) {
+					if (used.has(index) || members.includes(index) || !fits(combo, members, index)) {
 						continue
 					}
 					const found = grow([...members, index], rest.toSpliced(rest.indexOf(key), 1))
@@ -82,4 +116,118 @@ export function findCombos({ tiles, zones }: Pick<Board, 'tiles' | 'zones'>, com
 			return members ? [{ combo, members }] : []
 		})
 	})
+}
+
+function without(keys: string[], taken: string[]) {
+	return taken.reduce((rest, key) => rest.includes(key) ? rest.toSpliced(rest.indexOf(key), 1) : rest, keys)
+}
+
+function slotsOf(variants: PlannerCombo[]): string[][] {
+	const shared = variants.reduce((keys, other) => without(keys, without(keys, other.keys)), variants[0]!.keys)
+	const open = variants.map(({ keys }) => without(keys, shared))
+	const slots = shared.map(key => [key])
+	if (open.every(rest => rest.length === 0)) {
+		return slots
+	}
+	if (open.every(rest => rest.length === 1)) {
+		return [...slots, [...new Set(open.flat())]]
+	}
+	// Two open slots form a pattern only when every left choice goes with every right one.
+	const [a = '', b = ''] = open[0]!
+	const partners = (key: string) => [...new Set(open.flatMap(pair => pair.length === 2 && pair.includes(key) ? without(pair, [key]) : []))]
+	const left = partners(b)
+	const right = partners(a)
+	const crossed = open.length === left.length * right.length
+		&& open.every(([x = '', y = '']) => (left.includes(x) && right.includes(y)) || (left.includes(y) && right.includes(x)))
+	return crossed ? [...slots, left, right] : []
+}
+
+/** Merges the variants of one combo. The data names them alike, or sets them apart in trailing brackets. */
+export function groupGoals(combos: PlannerCombo[]): Goal[] {
+	const plain = (name = '') => name.replace(/（[^（）]*）$/, '')
+	const groups = Map.groupBy(combos, (combo, index) =>
+		combo.name ? JSON.stringify([plain(combo.name), combo.rating, combo.bonus, combo.floorKey]) : index)
+	return [...groups.values()].map((variants) => {
+		const { bonus, floorKey, name, note, rating } = variants[0]!
+		return {
+			...(bonus && { bonus }),
+			...(floorKey && { floorKey }),
+			...(name && { name: variants.length > 1 ? plain(name) : name }),
+			...(note && { note }),
+			rating,
+			slots: slotsOf(variants),
+			variants,
+		}
+	})
+}
+
+/** The copies of each piece that stand closest together. */
+function cluster(tiles: Rect[], byKey: Map<string, number[]>, keys: string[]) {
+	let best: undefined | { members: number[], spread: number }
+	for (const first of byKey.get(keys[0]!) ?? []) {
+		const members = [first]
+		for (const key of keys.slice(1)) {
+			const [next] = (byKey.get(key) ?? [])
+				.filter(index => !members.includes(index))
+				.toSorted((a, b) => reach([tiles[first]!, tiles[a]!]) - reach([tiles[first]!, tiles[b]!]))
+			members.push(next!)
+		}
+		const spread = reach(members.map(index => tiles[index]!))
+		if (!best || spread < best.spread) {
+			best = { members, spread }
+		}
+	}
+	return best ?? { members: [], spread: 0 }
+}
+
+/** Where each goal stands on this board. */
+export function trackGoals(board: Pick<Board, 'tiles' | 'zones'>, goals: Goal[], range: ComboRange): GoalState[] {
+	const byKey = Map.groupBy(board.tiles.keys(), index => board.tiles[index]!.key)
+	return goals.map(({ variants }) => {
+		const found = findCombos(board, variants, range)
+		if (found.length > 0) {
+			return { found, kind: 'done', members: [], missing: [] }
+		}
+		const attempts = variants.map(({ keys }) => {
+			const missing = keys.filter((key, i) => keys.slice(0, i).filter(other => other === key).length >= (byKey.get(key)?.length ?? 0))
+			return { missing, placed: without(keys, missing) }
+		})
+		const fewest = Math.min(...attempts.map(({ missing }) => missing.length))
+		const closest = attempts.filter(({ missing, placed }) => missing.length === fewest && placed.length > 0)
+		if (closest.length === 0 || fewest > 1) {
+			return { found, kind: 'open', members: closest[0] ? cluster(board.tiles, byKey, closest[0].placed).members : [], missing: [] }
+		}
+		if (fewest === 1) {
+			return { found, kind: 'missing', members: cluster(board.tiles, byKey, closest[0]!.placed).members, missing: [...new Set(closest.flatMap(({ missing }) => missing))] }
+		}
+		const [nearest] = closest.map(({ placed }) => cluster(board.tiles, byKey, placed)).toSorted((a, b) => a.spread - b.spread)
+		return { found, kind: 'scattered', members: nearest!.members, missing: [], spread: nearest!.spread }
+	})
+}
+
+/** The square that reaches the most members, or the row, group or zone that holds a complete combo. */
+export function rangeBox(range: ComboRange, rects: Rect[], { grid, zones }: Pick<Board, 'grid' | 'zones'>): Rect | undefined {
+	if (rects.length === 0) {
+		return undefined
+	}
+	const x = Math.min(...rects.map(rect => rect.x))
+	const y = Math.min(...rects.map(rect => rect.y))
+	const w = Math.max(...rects.map(rect => rect.x + rect.w)) - x
+	const h = Math.max(...rects.map(rect => rect.y + rect.h)) - y
+	if (range.kind === 'zone') {
+		return zones.find(zone => rects.every(rect => contains(zone, rect)))
+	}
+	if (range.kind !== 'square') {
+		return rects.every((rect, i) => rects.length > 1 && joins(range, rects.toSpliced(i, 1), rect)) ? { h, w, x, y } : undefined
+	}
+	const side = { h: Math.min(range.side, grid.h), w: Math.min(range.side, grid.w) }
+	const center = (start: number, size: number, span: number, limit: number) => Math.max(0, Math.min(limit - span, Math.round(start + (size - span) / 2)))
+	const corners = [
+		{ x: center(x, w, side.w, grid.w), y: center(y, h, side.h, grid.h) },
+		...rects.map(rect => ({ x: center(rect.x, side.w, side.w, grid.w), y: center(rect.y, side.h, side.h, grid.h) })),
+	]
+	const reached = (corner: Pick<Rect, 'x' | 'y'>) => rects.filter(rect =>
+		rect.x < corner.x + side.w && rect.x + rect.w > corner.x && rect.y < corner.y + side.h && rect.y + rect.h > corner.y).length
+	const best = corners.reduce((a, b) => reached(b) > reached(a) ? b : a)
+	return { ...best, ...side }
 }

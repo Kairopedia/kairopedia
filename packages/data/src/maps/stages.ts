@@ -210,7 +210,9 @@ export const stages: Record<string, NonNullable<Game['layoutPresets']>> = {
 		[51, 46],
 		[56, 51],
 		[60, 55],
-	], 'Switch ExpandParkArea、research.txt 50–56', (_, h) => ({ x: 0, y: 55 - h })),
+	], 'Switch ExpandParkArea、research.txt 50–56', (_, h) => ({ x: 0, y: 55 - h }))
+		// 图层 park 专指《游乐园梦物语》的轨道和铺路规则。预设 id 已写进分享链接，只能改图层。
+		.map(preset => ({ ...preset, layer: 'wild-park' })),
 	'zoo-park-story': series('zoo', '动物园', [[14, 15], [18, 19], [22, 23], [26, 27], [32, 33]], 'Switch game15..17.gamemap、businessActionData.txt 10–13', bottomRight(33, 34), {
 		labels: ['初始', '2 星扩建后', '4 星扩建后', '6 星扩建后', '8 星扩建后'],
 		note: '普通布局内框已排除右侧墙底道路，底行保留。',
