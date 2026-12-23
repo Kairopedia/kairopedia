@@ -9,7 +9,7 @@ import process from 'node:process'
 import { fileURLToPath } from 'node:url'
 
 import { catalogFileSchema, combosFileSchema, gameSchema, layoutFileSchema, officialMediaSchema } from '@kairopedia/schema'
-import { canRotate, caveError, isStation, parkConflict, resolveAreas, stationError, stationFootprints, stationMap, structureError, terrainAllows, validPlot, validSections, validTerrain } from '@kairopedia/schema/grid'
+import { canRotate, caveError, facings, isStation, parkConflict, resolveAreas, stationError, stationMap, structureError, terrainAllows, validPlot, validSections, validTerrain } from '@kairopedia/schema/grid'
 
 import { restaurantDebris, restaurantRules } from './maps/baratie.ts'
 import { floors } from './maps/floors.ts'
@@ -187,8 +187,8 @@ function layoutIssues(layout: LayoutFile, game: Game, catalogIdSets: Map<Catalog
 			issues.push(`${where} has an invalid attraction footprint`)
 			return
 		}
-		if (tile.direction !== undefined && (!isStation(preset) || !stationFootprints(piece)))
-			issues.push(`${where} cannot specify a station direction`)
+		if (tile.direction !== undefined && !facings(preset, piece.key).includes(tile.direction))
+			issues.push(`${where} cannot face that way on this map`)
 		if (preset) {
 			const current = { preset, terrain: layout.terrain, tiles: tiles.filter(t => t !== piece) }
 			const error = isStation(preset)

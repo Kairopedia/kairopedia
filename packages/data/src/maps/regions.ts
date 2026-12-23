@@ -1,8 +1,8 @@
 import type { Game } from '@kairopedia/schema'
 
-import { astroMarks, frontierMarks } from '@kairopedia/schema/grid'
+import { astroMarks, frontierMarks, resortGround } from '@kairopedia/schema/grid'
 
-import { islandRows } from './islands.ts'
+import { islandRows, resortRows } from './islands.ts'
 
 type Preset = NonNullable<Game['layoutPresets']>[number]
 type Area = NonNullable<Preset['areas']>[number]
@@ -121,6 +121,23 @@ function island(index: number, w: number, areas: Area[]): Preset {
 		origin: { x: 0, y: 0 },
 		source: `map_0${index}.map 第 1、5 列、Map.IsArea、GameForm.TouchEvent_ChangeLayer`,
 		w,
+	}
+}
+
+function resort(layer: keyof typeof resortRows, label: string, source: string, closed: Box[] = []): Preset {
+	const blocked = cells('未扩建', ...closed)
+	const outside = new Set(blocked.map(({ x, y }) => y * 60 + x))
+	return {
+		blocked,
+		h: 60,
+		id: layer,
+		label,
+		layer,
+		marks: resortRows[layer].flatMap((row, y) => [...row].flatMap((tile, x) => tile === '.' || outside.has(y * 60 + x) ? [] : [{ label: resortGround[tile]!, x, y }])),
+		note: '海面、草丛、道路和港口是开局的样子，空白是沙滩。客人从港口出发，走道路、桥和沙滩，草丛走不通。海面上放了「沙滩」，那格就算陆地。放一个「港口」，就当把开局的挪过去。',
+		origin: { x: 0, y: 0 },
+		source,
+		w: 60,
 	}
 }
 
@@ -442,16 +459,10 @@ export const regions: Record<string, NonNullable<Game['layoutPresets']>> = {
 	}],
 	'tropical-resort-story': [
 		...southern.map((_, i) => ({
-			blocked: cells('未扩建', ...southern.slice(i + 1)),
-			h: 60,
+			...resort('south', `南岛 · ${i ? `第 ${i} 次扩建` : '初始'}`, 'map.txt 南岛 lotInfo、Map.Enlarge、a00.map', southern.slice(i + 1)),
 			id: `south-${i}`,
-			label: `南岛 · ${i ? `第 ${i} 次扩建` : '初始'}`,
-			layer: 'south',
-			origin: { x: 0, y: 0 },
-			source: 'map.txt 南岛 lotInfo、Map.Enlarge',
-			w: 60,
 		})),
-		{ blocked: [], h: 60, id: 'rolling', label: '起伏岛', layer: 'rolling', origin: { x: 0, y: 0 }, source: 'map.txt：a02.map', w: 60 },
-		{ blocked: [], h: 60, id: 'central', label: '中央岛', layer: 'central', origin: { x: 0, y: 0 }, source: 'map.txt：a01.map', w: 60 },
+		resort('rolling', '起伏岛', 'map.txt：a02.map'),
+		resort('central', '中央岛', 'map.txt：a01.map'),
 	],
 }

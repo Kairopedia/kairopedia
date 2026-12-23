@@ -3,7 +3,7 @@ import type { Preset, Rect, TerrainEdits } from '@kairopedia/schema/grid'
 
 import type { Board, PlannerPlan } from '@/lib/layout-plan'
 
-import { caveMap, caveTools, covers, developed, editHeight, isMall, landOpen, parkGround, paved, plotCells, SEA, structureError, sushiWalls } from '@kairopedia/schema/grid'
+import { caveMap, caveTools, covers, developed, editHeight, isMall, isResort, landOpen, parkGround, paved, plotCells, resortMap, SEA, structureError, sushiWalls } from '@kairopedia/schema/grid'
 
 import { blocksLowerFloor } from '@/lib/layout-plan'
 
@@ -265,6 +265,8 @@ export function visibleTerrain({ obstacles, open, preset, terrain, tiles }: Boar
 	}
 	if (preset.id.startsWith('cave-'))
 		return caveMap(preset, terrain, tiles)
+	if (isResort(preset))
+		return resortMap(preset, tiles)
 	if (isMall(preset)) {
 		const paths = [...marks ?? []]
 		for (let i = 0; i < w * preset.h; i++) {

@@ -3,7 +3,7 @@ import type { Piece, Plot, Preset, Rect, StationSection, TerrainEdits } from '@k
 
 import type { CatalogIcon } from '@/lib/catalog-icon'
 
-import { frontierDestruct, frontierMove, isStation, landOpen, MAX_SIDE, overlaps, parkConflict, resolveAreas, stationMap, stationNeighbor, structureError, terrainAllows, validPlot, validSections, validTerrain } from '@kairopedia/schema/grid'
+import { facings, frontierDestruct, frontierMove, isResort, isStation, landOpen, MAX_SIDE, overlaps, parkConflict, resolveAreas, stationMap, stationNeighbor, structureError, terrainAllows, validPlot, validSections, validTerrain } from '@kairopedia/schema/grid'
 
 import { linkRect, resizeRects } from '@/lib/layout-coordinates'
 
@@ -75,6 +75,12 @@ export function isProtected(plan: Board, key: string, rules: Game['layoutRules']
 	return fixedGate(plan, key) || (!!plan.preset && !!rules?.keepLast?.includes(key) && plan.tiles.filter(tile => tile.key === key).length === 1)
 }
 
+/** Links from before buildings had a facing, and blank grids, leave it out. The front is what their pictures show. */
+function faced(preset: Preset | undefined, tile: Tile): Tile {
+	const ways = facings(preset, tile.key)
+	return ways.length === 0 || ways.includes(tile.direction!) ? tile : { ...tile, direction: tile.w < tile.h ? 1 : ways[0]! }
+}
+
 export function changeBoard(plan: PlannerPlan, grid: Board['grid'], preset: Preset | undefined, anchor: Game['layoutAnchor'], open?: string[], presets: Preset[] = []): PlannerPlan {
 	const { layers = [], ...current } = plan
 	const saved = layers.find(board => board.preset?.layer === preset?.layer)
@@ -121,7 +127,7 @@ export function changeBoard(plan: PlannerPlan, grid: Board['grid'], preset: Pres
 		for (const tile of resizeRects(source.tiles, from, to, anchor)) {
 			// Validate support and neighboring floors only after every tile has migrated.
 			if (free(next, tile)) {
-				next.tiles.push(!preset && tile.direction !== undefined ? { ...tile, direction: undefined } : tile)
+				next.tiles.push(!preset && tile.direction !== undefined ? { ...tile, direction: undefined } : faced(preset, tile))
 			}
 		}
 		next.zones = resizeRects(source.zones, from, to, anchor)
@@ -220,12 +226,12 @@ function unpack(data: Packed, presets: Preset[], anchor: Game['layoutAnchor']): 
 			const plot = typeof turned === 'object' ? turned : undefined
 			if (plot && ((preset && preset.layer !== 'park') || !validPlot({ h, key, plot, w, x, y })))
 				throw new Error('Invalid ride')
-			if (direction !== undefined && (typeof direction !== 'number' || !isStation(preset) || ![0, 1, 2, 3].includes(direction)))
-				throw new Error('Invalid station direction')
+			if (direction !== undefined && (typeof direction !== 'number' || !(isStation(preset) || isResort(preset)) || ![0, 1, 2, 3].includes(direction)))
+				throw new Error('Invalid direction')
 			if (typeof key !== 'string') {
 				throw new TypeError('Invalid piece')
 			}
-			return fromLink({ ...(direction !== undefined && { direction }), h, key, ...(plot && { plot }), ...(turned === 1 && { turned: true }), w, x, y })
+			return faced(preset, fromLink({ ...(direction !== undefined && { direction }), h, key, ...(plot && { plot }), ...(turned === 1 && { turned: true }), w, x, y }))
 		}),
 		zones: data.z.map(([x, y, w, h, label, floorKey]) => fromLink({ ...(floorKey && { floorKey }), h, label: String(label).slice(0, 20), w, x, y })),
 	}

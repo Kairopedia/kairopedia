@@ -108,7 +108,7 @@ const escalator = 'facility:facility-c305'
 const elevator = 'facility:facility-c124'
 const stairEnd = 'facility:facility-c14'
 const escalatorEnd = 'facility:facility-c306'
-const directions = [[0, -1], [1, 0], [0, 1], [-1, 0]] as const
+export const directions = [[0, -1], [1, 0], [0, 1], [-1, 0]] as const
 
 export function stationFootprints(tile: Piece): undefined | { lower: Rect, upper: Rect } {
 	const { direction = 0, key, x, y } = tile
