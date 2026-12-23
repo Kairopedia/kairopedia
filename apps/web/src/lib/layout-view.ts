@@ -19,13 +19,18 @@ export function place({ h, w, x, y }: Rect): CSSProperties {
 	}
 }
 
+/** Covers cells along with the lines on all four sides of them. A cell itself only has the ones on its left and top. */
+export function frame(rect: Rect): CSSProperties {
+	return { ...place(rect), height: `calc(var(--cell) * ${rect.h} + var(--line))`, width: `calc(var(--cell) * ${rect.w} + var(--line))` }
+}
+
 /** The rectangle between two cells, whichever way it was dragged. */
 export function boxOf(a: Point, b: Point): Rect {
 	return { h: Math.abs(a.y - b.y) + 1, w: Math.abs(a.x - b.x) + 1, x: Math.min(a.x, b.x), y: Math.min(a.y, b.y) }
 }
 
 export const sheetStyle: CSSProperties = {
-	backgroundImage: 'linear-gradient(to right, var(--kairo-border-hairline) 1px, transparent 1px), linear-gradient(to bottom, var(--kairo-border-hairline) 1px, transparent 1px)',
+	backgroundImage: ['right', 'bottom'].map(side => `linear-gradient(to ${side}, var(--kairo-ink-muted) var(--line), transparent var(--line))`).join(),
 	backgroundSize: 'var(--cell) var(--cell)',
 }
 

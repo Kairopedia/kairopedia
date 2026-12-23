@@ -18,7 +18,7 @@ import { findCombos } from '@/lib/layout-combos'
 import { isHarmful, piecesOn } from '@/lib/layout-game'
 import { fits } from '@/lib/layout-plan'
 import { visibleTerrain } from '@/lib/layout-terrain'
-import { boxOf, groundLegend, homeCell, place, sheetStyle } from '@/lib/layout-view'
+import { boxOf, frame, groundLegend, homeCell, place } from '@/lib/layout-view'
 
 /** What a click on the board does. `inside` is a combo that waits for the zone to be drawn. */
 export type Mode
@@ -263,7 +263,6 @@ export function Stage({ acceptsBox, conflicts, controls, faded, floors, footprin
 				onPointerMove={onPointerMove}
 				onPointerUp={onPointerUp}
 				role="application"
-				style={sheetStyle}
 				tabIndex={0}
 			>
 				<BoardLayers
@@ -278,10 +277,10 @@ export function Stage({ acceptsBox, conflicts, controls, faded, floors, footprin
 					stranded={stranded}
 					terrain={terrain}
 				/>
-				{steps.map(cell => <div className={cn('pointer-events-none absolute z-30', deadEnd ? DEAD_END : DOORSTEP)} key={`${cell.x}-${cell.y}`} style={place({ ...cell, h: 1, w: 1 })} />)}
-				{clearance.map(rect => <div className={cn('pointer-events-none absolute z-10', CLEARANCE)} key={`${rect.label}-${rect.x}-${rect.y}`} style={place(rect)} />)}
+				{steps.map(cell => <div className={cn('pointer-events-none absolute z-30', deadEnd ? DEAD_END : DOORSTEP)} key={`${cell.x}-${cell.y}`} style={frame({ ...cell, h: 1, w: 1 })} />)}
+				{clearance.map(rect => <div className={cn('pointer-events-none absolute z-20', CLEARANCE)} key={`${rect.label}-${rect.x}-${rect.y}`} style={frame(rect)} />)}
 				{selection?.kind === 'area' && preset?.areas?.find(({ id }) => id === selection.id)?.rects.map(rect => (
-					<div className="pointer-events-none absolute z-20 border-2 border-kairo-sky-deep bg-kairo-sky/20" key={`${rect.x}-${rect.y}`} style={place(rect)} />
+					<div className="pointer-events-none absolute z-20 border-2 border-kairo-sky-deep bg-kairo-sky/20" key={`${rect.x}-${rect.y}`} style={frame(rect)} />
 				))}
 				{outlines.map(({ box: rect, done }) => (
 					<div
@@ -290,20 +289,25 @@ export function Stage({ acceptsBox, conflicts, controls, faded, floors, footprin
 							done ? 'border-kairo-emerald-deep bg-kairo-emerald/10' : 'border-kairo-amber-deep bg-kairo-amber/10',
 						)}
 						key={`${rect.x}-${rect.y}-${rect.w}-${rect.h}`}
-						style={place(rect)}
+						style={frame(rect)}
 					/>
 				))}
-				{reach && <div className="pointer-events-none absolute z-10 rounded-[4px] border border-dashed border-kairo-sky-deep/60 bg-kairo-sky/10" style={place(reach)} />}
+				{reach && (
+					<>
+						<div className="pointer-events-none absolute z-10 bg-kairo-sky/10" style={frame(reach)} />
+						<div className="pointer-events-none absolute z-20 rounded-[4px] border border-dashed border-kairo-sky-deep/60" style={frame(reach)} />
+					</>
+				)}
 				{gains.flatMap(({ combo, members }) => members.filter(index => index !== self).map(index => (
 					<div
-						className={cn('pointer-events-none absolute z-30 rounded-[3px] ring-2', isHarmful(combo) ? 'ring-kairo-rose' : 'ring-kairo-emerald')}
+						className={cn('pointer-events-none absolute z-30 rounded-[4px] border-2', isHarmful(combo) ? 'border-kairo-rose' : 'border-kairo-emerald')}
 						key={`${combo.keys.join()}-${index}`}
-						style={place(tiles[index]!)}
+						style={frame(tiles[index]!)}
 					/>
 				)))}
 				{ghost && (
-					<div className="pointer-events-none absolute z-40 p-px" style={place(ghost)}>
-						<div className={cn('isolate grid size-full place-items-center rounded-[3px] ring-2', !ghostFits ? 'bg-kairo-rose-soft/80 ring-kairo-rose' : deadEnd ? 'bg-kairo-amber-soft/80 ring-kairo-amber' : 'bg-kairo-sky-soft/70 ring-kairo-sky-deep')}>
+					<div className="pointer-events-none absolute z-40 p-(--line)" style={frame(ghost)}>
+						<div className={cn('relative isolate grid size-full place-items-center rounded-[3px] ring-2', !ghostFits ? 'bg-kairo-rose-soft/80 ring-kairo-rose' : deadEnd ? 'bg-kairo-amber-soft/80 ring-kairo-amber' : 'bg-kairo-sky-soft/70 ring-kairo-sky-deep')}>
 							{ghost.plot?.gate.map(i => <div className="absolute -z-10 bg-amber-200" key={i} style={place({ h: 1, w: 1, x: i % ghost.w, y: Math.floor(i / ghost.w) })} />)}
 							<PieceArt look={look} piece={pieces.get(ghost.key)} tile={ghost} />
 						</div>
@@ -325,7 +329,7 @@ export function Stage({ acceptsBox, conflicts, controls, faded, floors, footprin
 							'pointer-events-none absolute z-40 rounded-[3px] border-2 border-dashed',
 							acceptsBox(corner ?? box, cellAt(pointer!)) ? 'border-kairo-sky-deep bg-kairo-sky/15' : 'border-kairo-rose bg-kairo-rose/15',
 						)}
-						style={place(box)}
+						style={frame(box)}
 					/>
 				)}
 			</div>
