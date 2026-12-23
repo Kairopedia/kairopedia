@@ -114,12 +114,7 @@ export function PieceList({ game, held, look, onHold, plan }: PieceListProps) {
 				)}
 			</div>
 			{shown.length === 0 && <p className="py-4 text-center text-xs text-kairo-ink-muted" role="status">{`没有匹配的${noun}`}</p>}
-			<ul className="
-				grid grid-cols-4 gap-1.5
-				sm:grid-cols-6
-				lg:grid-cols-3
-			"
-			>
+			<ul className="grid grid-cols-[repeat(auto-fill,minmax(4.9rem,1fr))] gap-1.5">
 				{shown.map(piece => (
 					<li className="flex" key={piece.key}>
 						<PieceButton

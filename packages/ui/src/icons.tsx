@@ -182,6 +182,22 @@ export function PixelImageIcon(props: PixelIconProps) {
 	)
 }
 
+export function PixelFullScreenIcon(props: PixelIconProps) {
+	return (
+		<svg {...baseProps(props)}>
+			<path d="M2 2h5v2H4v3H2zM9 2h5v5h-2V4H9zM2 9h2v3h3v2H2zM12 9h2v5H9v-2h3z" />
+		</svg>
+	)
+}
+
+export function PixelFullScreenExitIcon(props: PixelIconProps) {
+	return (
+		<svg {...baseProps(props)}>
+			<path d="M5 2h2v5H2V5h3zM9 2h2v3h3v2H9zM2 9h5v5H5v-3H2zM9 9h5v2h-3v3H9z" />
+		</svg>
+	)
+}
+
 export function PixelTrashIcon(props: PixelIconProps) {
 	return (
 		<svg {...baseProps(props)}>

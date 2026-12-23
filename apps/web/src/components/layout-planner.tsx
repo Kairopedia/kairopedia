@@ -1,9 +1,11 @@
+import type { ReactNode } from 'react'
+
 import type { Draft, Look } from '@/lib/layout-drafts'
 import type { PlannerGame, PlannerProps, Target } from '@/lib/layout-game'
 import type { PlannerPlan } from '@/lib/layout-plan'
 
-import { Alert, AlertDescription } from '@kairopedia/ui'
-import { useEffect, useRef, useState } from 'react'
+import { Alert, AlertDescription, cn } from '@kairopedia/ui'
+import { useEffect, useEffectEvent, useRef, useState } from 'react'
 
 import { ConfirmDialog } from '@/components/confirm-dialog'
 import { BuildScreen } from '@/components/layout-build'
@@ -12,6 +14,7 @@ import { StartScreen } from '@/components/layout-start'
 import { readDrafts, readLook, removeDraft, saveDraft, saveLook } from '@/lib/layout-drafts'
 import { isFresh, isStore, plannerGame, readTarget, titleOf, toShelf } from '@/lib/layout-game'
 import { decodePlan, encodePlan } from '@/lib/layout-plan'
+import { toggleFullScreen, useFullScreen, useMedia } from '@/lib/use-screen'
 
 type Page
 	= | { draft?: Draft | undefined, kind: 'edit', plan: PlannerPlan }
@@ -29,6 +32,47 @@ function openAddress(game: PlannerGame): Page {
 	return draft || history.state?.mine || isFresh(game, plan) ? { draft, kind: 'edit', plan } : { kind: 'shared', plan }
 }
 
+/** What a layout is worked on in: a window on the page, or everything the browser has to give on a phone, on a tablet and in full screen. */
+function Frame({ children, guest = false, onShrink }: {
+	children: ReactNode
+	/** Somebody who followed a link still sees whose site this is. */
+	guest?: boolean
+	/** The rest of the page is back, and has pushed the planner down. */
+	onShrink: () => void
+}) {
+	const full = useFullScreen()
+	const handheld = useMedia('(width < 64rem), (pointer: coarse)')
+	const cover = full || (handheld && !guest) ? 'screen' : handheld ? 'page' : undefined
+	const coveredRef = useRef(false)
+	const onCover = useEffectEvent(() => {
+		if (coveredRef.current && !cover) {
+			onShrink()
+		}
+		coveredRef.current = !!cover
+	})
+	useEffect(() => onCover(), [cover])
+	return (
+		<div
+			// On a touch screen small controls grow to the size of a thumb.
+			className={cn(`
+				pointer-coarse:**:data-[size=icon-sm]:size-9
+				pointer-coarse:**:data-[size=sm]:h-9
+				pointer-coarse:**:data-[size=xs]:h-8
+				pointer-coarse:**:data-[slot=input]:h-9
+				pointer-coarse:**:data-[slot=select-trigger]:h-9
+				pointer-coarse:**:data-[slot=tabs-tab]:h-9
+				pointer-coarse:**:data-[slot=toggle]:h-9
+			`, cover ? 'fixed inset-0 z-20' : 'mx-[calc((100%-min(100vw-4rem,84rem))/2)] h-[calc(100dvh-5.5rem)] min-h-136 overflow-hidden pixel-window', cover === 'page' && `
+				top-13
+				sm:top-14
+			`)}
+			data-cover={cover}
+		>
+			{children}
+		</div>
+	)
+}
+
 interface ScreenProps {
 	game: PlannerGame
 	look: Look
@@ -43,6 +87,12 @@ function Screen({ game, look, onGo, onLook, onTurnPage, target }: ScreenProps) {
 	const [page] = useState(() => openAddress(game))
 	const [drafts, setDrafts] = useState(() => readDrafts(game.id))
 	const [removing, setRemoving] = useState<Draft>()
+	// The start page is an ordinary page, with no button to give the screen back.
+	useEffect(() => {
+		if (page.kind === 'start' && document.fullscreenElement) {
+			toggleFullScreen()
+		}
+	}, [page.kind])
 
 	/** Starts a copy, kept right away unless it is only an empty map. */
 	const adopt = (plan: PlannerPlan, bring?: Target) => {
@@ -54,10 +104,18 @@ function Screen({ game, look, onGo, onLook, onTurnPage, target }: ScreenProps) {
 	}
 
 	if (page.kind === 'edit') {
-		return <Editor draft={page.draft} game={game} look={look} onLeave={() => onGo()} onLook={onLook} onTurnPage={onTurnPage} plan={target && isStore(page.plan) ? toShelf(game, page.plan, target) : page.plan} target={target} />
+		return (
+			<Frame onShrink={onTurnPage}>
+				<Editor draft={page.draft} game={game} look={look} onLeave={() => onGo()} onLook={onLook} onTurnPage={onTurnPage} plan={target && isStore(page.plan) ? toShelf(game, page.plan, target) : page.plan} target={target} />
+			</Frame>
+		)
 	}
 	if (page.kind === 'shared') {
-		return <BuildScreen game={game} look={look} onAdopt={() => adopt(page.plan)} onBack={() => onGo()} onLook={onLook} plan={page.plan} />
+		return (
+			<Frame onShrink={onTurnPage} guest>
+				<BuildScreen game={game} look={look} onAdopt={() => adopt(page.plan)} onBack={() => onGo()} onLook={onLook} plan={page.plan} />
+			</Frame>
+		)
 	}
 	return (
 		<>

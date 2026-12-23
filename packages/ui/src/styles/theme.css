@@ -627,3 +627,13 @@
 		color: var(--kairo-ink);
 	}
 }
+
+/* Safari on an iPhone zooms the page in on a field with type under 16px, and leaves it there. It goes by font-size
+   alone, so fields are 16px there and font-size-adjust draws them as 14px. Measuring by the width of an ideograph
+   shrinks every font alike, even one without ideographs. A field in text-base is large enough as it is. */
+@supports (-webkit-touch-callout: none) {
+	:is(input, textarea):not(.text-base) {
+		font-size: 16px;
+		font-size-adjust: ic-width 0.875;
+	}
+}
