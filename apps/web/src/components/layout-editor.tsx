@@ -22,7 +22,7 @@ import { MapPicker } from '@/components/layout-maps'
 import { PieceList } from '@/components/layout-pieces'
 import { Stage } from '@/components/layout-stage'
 import { rangeBox } from '@/lib/layout-combos'
-import { canTurn, comboNews, completeGoal, conflictsOn, extendRide, freshPlan, goalName, goalStates, hasGround, inHand, isStore, misfit, piecesOn, putDown, removalError, switchMap, titleOf, turnsOf, unitOf } from '@/lib/layout-game'
+import { canTurn, comboNews, completeGoal, conflictsOn, extendRide, freshPlan, goalName, goalStates, hasGround, inHand, isStore, misfit, putDown, removalError, switchMap, titleOf, turnsOf, unitOf } from '@/lib/layout-game'
 import { blocksLowerFloor, counts, fits, moveRestriction } from '@/lib/layout-plan'
 import { restaurantFloor, terrainChange } from '@/lib/layout-terrain'
 import { boxOf, homeCell } from '@/lib/layout-view'
@@ -450,7 +450,7 @@ export function Editor({ draft, game, look, onLeave, onLook, onTurnPage, plan: o
 	const actions = { focused, onArrange: (index: number) => complete({ goal: game.goals[index]!, index }), onFocus: focusOn, onHold: hold }
 	const results = <Results {...actions} game={game} look={look} only={states.length > 0 ? picked?.key : undefined} plan={plan} states={states} />
 	const hint: ReactNode = conflicts.size > 0
-		? <span className="text-xs text-kairo-rose-deep" role="alert">{`红框的 ${conflicts.size} 件和当前地图冲突，挪开或删掉。`}</span>
+		? <span className="text-xs text-kairo-rose-deep" role="alert">{`红框的 ${conflicts.size} 件没法照这样建，点它看原因。`}</span>
 		: stranded.size > 0
 			? (
 					<button
@@ -625,7 +625,7 @@ export function Editor({ draft, game, look, onLeave, onLook, onTurnPage, plan: o
 					onTurn={turn}
 					plan={plan}
 					selection={selection}
-					trouble={picked && conflicts.has(picked) ? piecesOn(game, plan).has(picked.key) ? misfit(game, plan, picked, (selection as { index: number }).index) : '图鉴里已经没有它了。' : undefined}
+					trouble={picked && conflicts.has(picked) ? misfit(game, plan, picked, (selection as { index: number }).index) : undefined}
 					warning={picked && stranded.get(picked)}
 				>
 					{/* An open list leaves the board little room. The hints about the board wait until it is folded. */}

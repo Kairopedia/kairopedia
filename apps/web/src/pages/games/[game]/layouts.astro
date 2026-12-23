@@ -47,8 +47,6 @@ for (const rating of COMBO_RATING_ORDER) {
 	}
 }
 
-const placeable = getPlannerItems(bundle)
-
 /** One amount, such as 300 or `1,400G`. Ranges, and costs that rise with every copy, can't be added up. */
 function readAmount(value: unknown) {
 	const [, digits, unit] = /^([\d,]+)\s*(G?)$/.exec(String(value)) ?? []
@@ -66,7 +64,7 @@ const costColumns = new Map(game.catalogTypes.map((type) => {
 }))
 
 let price: PlannerProps['price']
-const pieces: PlannerPiece[] = [...placeable].map(([key, { h, item, size, type, w }]) => {
+const pieces: PlannerPiece[] = [...getPlannerItems(bundle, true)].map(([key, { h, item, size, type, w }]) => {
 	const label = pickText(item.names)
 	const image = catalogIcon(game.id, type, item.id)
 	const column = costColumns.get(type)
@@ -91,6 +89,7 @@ const pieces: PlannerPiece[] = [...placeable].map(([key, { h, item, size, type, 
 		label,
 		...(cost && { price: cost.amount }),
 		size,
+		...(game.layoutSkip?.includes(key) && { skipped: true }),
 		w,
 	}
 })

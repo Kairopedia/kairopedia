@@ -17,8 +17,8 @@ export function hasPlanner({ game, layouts }: Pick<GameBundle, 'game' | 'layouts
 	return !isBasicInfoOnlyGame(game) && (layouts.length > 0 || !!game.layoutPresets)
 }
 
-/** Everything a game's planner can put on its maps, by `type:id`. */
-export function getPlannerItems(bundle: GameBundle): Map<string, PlannerItem> {
+/** Everything a game's planner can put on its maps, by `type:id`. Older plans may also hold a piece it skips now. */
+export function getPlannerItems(bundle: GameBundle, withSkipped = false): Map<string, PlannerItem> {
 	const { catalogs, game } = bundle
 	if (!hasPlanner(bundle)) {
 		return new Map()
@@ -27,14 +27,15 @@ export function getPlannerItems(bundle: GameBundle): Map<string, PlannerItem> {
 	// Region dimensions describe the map, not a piece that can be placed on it.
 	const types = marker ? [marker] : game.catalogTypes.filter(type => ['equipment', 'facility', 'furniture'].includes(type))
 	return new Map(types.flatMap(type => (catalogs[type]?.items ?? []).flatMap((item): [string, PlannerItem][] => {
+		const key = `${type}:${item.id}`
 		const size = item.stats?.size
 		const match = !marker && typeof size === 'string' ? /^(\d+)\s*[×x]\s*(\d+)$/.exec(size.trim()) : null
-		if (!match && !marker && size !== '可变') {
+		if ((!match && !marker && size !== '可变') || (!withSkipped && game.layoutSkip?.includes(key))) {
 			return []
 		}
 		const w = Number(match?.[1] ?? 1)
 		const h = Number(match?.[2] ?? 1)
-		return [[`${type}:${item.id}`, { h, item, size: match ? `${w}×${h}` : size === '可变' ? '可变' : '标记', type, w }]]
+		return [[key, { h, item, size: match ? `${w}×${h}` : size === '可变' ? '可变' : '标记', type, w }]]
 	})))
 }
 

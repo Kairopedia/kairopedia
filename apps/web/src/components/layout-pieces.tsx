@@ -84,12 +84,13 @@ function PieceButton({ count, held, look, onHold, piece }: { count: number, held
 export function PieceList({ game, held, look, onHold, plan }: PieceListProps) {
 	const [query, setQuery] = useState('')
 	const [category, setCategory] = useState(ALL)
-	const pieces = piecesOn(game, plan)
-	const categories = useMemo(() => [...new Set([...pieces.values()].flatMap(piece => piece.category ?? []))], [pieces])
+	const known = piecesOn(game, plan)
+	const pieces = useMemo(() => [...known.values()].filter(piece => !piece.skipped), [known])
+	const categories = useMemo(() => [...new Set(pieces.flatMap(piece => piece.category ?? []))], [pieces])
 	const counts = useMemo(() => Map.groupBy(plan.tiles, tile => tile.key), [plan.tiles])
 	const noun = unitOf(game, plan).slice(1)
 	const match = catalogSearch(query)
-	const shown = [...pieces.values()].filter(piece => (category === ALL || piece.category === category) && match([piece.label, piece.category]))
+	const shown = pieces.filter(piece => (category === ALL || piece.category === category) && match([piece.label, piece.category]))
 	return (
 		<div className="flex flex-col gap-2">
 			{isStore(plan) && <p className="text-xs text-kairo-ink-muted">一个货柜在店里占一格。要排里面的商品，把地图换成「货柜」。</p>}

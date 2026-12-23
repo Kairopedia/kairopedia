@@ -458,6 +458,7 @@ export async function validateGamesDir(gamesDir = GAMES_DIR, assetsDir = ASSETS_
 			...Object.keys(game.layoutRules?.floorChange ?? {}),
 			...game.layoutRules?.rotate ?? [],
 			...game.layoutRules?.keepLast ?? [],
+			...game.layoutSkip ?? [],
 			...game.layoutPresets?.flatMap(preset => Object.values(preset.terrainOnly ?? {}).flat()) ?? [],
 		]
 		for (const key of new Set(ruleKeys)) {
