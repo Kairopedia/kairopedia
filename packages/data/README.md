@@ -110,7 +110,7 @@ kairosoft-assets/                 # 私有子模块（© Kairosoft，不适用 C
 
 原始素材、裁切图和 `batch.json` 放在独立的私有目录，与导入生成的 `combo-icons/` 一样不提交到 Git。每款作品使用独立的 `batch.json`，`file` 相对于清单。按游戏、分类、词条 ID 和中文名核对，不能根据行号、译名相似或续作关系猜图。保留实际像素，不预先放大。
 
-Switch 版的批次由私有素材仓库的 `kairosoft-assets/scripts/catalog-images/` 生成，导出规则和导入脚本随游戏素材存放，不在本仓库公开。`catalog_images.py` 负责读数据表、解包图集、按动画帧合成和裁边，`catalog_images_games/<game>.py` 记录每款作品用哪一列找图、取哪一帧、怎样拼合图层。运行 `KAIRO_ROMFS=<解包目录> python3 kairosoft-assets/scripts/catalog-images/catalog_images.py <game> --sheets <联系表目录>`，脚本在 `<解包目录>/_wiki/images/<game>/` 写出整作批次，并按分类生成带词条名称的联系表。解包目录按 `<解包目录>/<作品文件夹>/assets/` 存放，只保存在本机。
+Switch 版的批次由私有素材仓库的 `kairosoft-assets/scripts/catalog-images/` 生成，解包后的 Android 版也可以用。导出规则和导入脚本随游戏素材存放，不在本仓库公开。`catalog_images.py` 负责读数据表、解包图集、按动画帧合成和裁边，`catalog_images_games/<game>.py` 记录每款作品用哪一列找图、取哪一帧、怎样拼合图层。运行 `KAIRO_ROMFS=<解包目录> python3 kairosoft-assets/scripts/catalog-images/catalog_images.py <game> --sheets <联系表目录>`，脚本在 `<解包目录>/_wiki/images/<game>/` 写出整作批次，并按分类生成带词条名称的联系表。解包目录按 `<解包目录>/<作品文件夹>/assets/` 存放，只保存在本机。作品文件夹里的 `extract.json` 记录游戏包，Android 版在 `apk` 填 APK 的路径。
 
 写规则时按数据表里的图片列和动画定义取图，不按词条顺序推算编号。人物取原作的自然站姿，有斜侧面站姿时优先用斜侧面，头和身体用同一个朝向，不为了正脸另换头部。设施有多个朝向时取看得到门、柜台或座面的正面，优先用贴图里没有镜像的那一向。多格建筑拼齐全部地块。拼不出完整画面的词条留空。《口袋学院物语3》的规则只画地形和植物，其余配图来自早先的切图清单，规则里的 `KEEP_PUBLISHED` 把它们原样带进批次。
 
