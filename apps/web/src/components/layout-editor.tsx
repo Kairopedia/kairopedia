@@ -8,7 +8,7 @@ import type { Draft, Look } from '@/lib/layout-drafts'
 import type { ComboTarget, PlannerGame, Target } from '@/lib/layout-game'
 import type { Board, PlannerPlan, Tile } from '@/lib/layout-plan'
 
-import { alignedLift, overlaps, stationMap } from '@kairopedia/schema/grid'
+import { alignedLift, findStranded, overlaps, stationMap, stepOf } from '@kairopedia/schema/grid'
 import { ACCENT_STYLE, Button, cn, Kbd, PixelChevronDownIcon, PixelChevronLeftIcon, PixelRedoIcon, PixelUndoIcon, Popover, PopoverPopup, PopoverTrigger, Tabs, TabsList, TabsPanel, TabsTab } from '@kairopedia/ui'
 import { useEffect, useEffectEvent, useMemo, useRef, useState, useSyncExternalStore } from 'react'
 
@@ -111,6 +111,7 @@ export function Editor({ draft, game, look, onLeave, onLook, onTurnPage, plan: o
 
 	const states = useMemo(() => goalStates(game, plan), [game, plan])
 	const conflicts = useMemo(() => conflictsOn(game, plan), [game, plan])
+	const stranded = useMemo(() => findStranded(preset, tiles), [preset, tiles])
 	const floors = useMemo(() => preset && game.rules?.floorChange ? restaurantFloor(preset, tiles, game.rules) : undefined, [game, preset, tiles])
 	const footprint = mode.kind === 'place' ? inHand(game, plan, mode) : undefined
 	const picked = selection?.kind === 'tile' ? tiles[selection.index] : undefined
@@ -159,7 +160,7 @@ export function Editor({ draft, game, look, onLeave, onLook, onTurnPage, plan: o
 		setMode(next)
 		say('')
 	}
-	const hold = (key?: string) => choose(key ? { key, kind: 'place', turned: false } : { kind: 'select' })
+	const hold = (key?: string) => choose(key ? { key, kind: 'place', turns: 0 } : { kind: 'select' })
 
 	/** Shows another map, or this one from scratch. */
 	const show = (next: PlannerPlan, news = '') => {
@@ -215,7 +216,10 @@ export function Editor({ draft, game, look, onLeave, onLook, onTurnPage, plan: o
 	}
 	const nudge = ({ x, y }: Point) => {
 		if (selection?.kind === 'tile' && picked && grab(selection.index)) {
-			const to = { x: picked.x + x, y: picked.y + y }
+			const step = stepOf(preset, picked.key)
+			// A road from an old link may stand between two steps. The nearer one that way comes first.
+			const next = (from: number, way: number) => (way < 0 ? Math.ceil : Math.floor)(from / step + way) * step
+			const to = { x: next(picked.x, x), y: next(picked.y, y) }
 			if (to.x >= 0 && to.y >= 0 && to.x + picked.w <= grid.w && to.y + picked.h <= grid.h) {
 				move(selection.index, to, `nudge ${selection.index}`)
 			}
@@ -224,7 +228,7 @@ export function Editor({ draft, game, look, onLeave, onLook, onTurnPage, plan: o
 	const turn = () => {
 		if (mode.kind === 'place') {
 			if (canTurn(game, plan, mode.key)) {
-				setMode({ ...mode, direction: ((mode.direction ?? 0) + 1) % 4, turned: !mode.turned })
+				setMode({ ...mode, turns: mode.turns + 1 })
 			}
 			return
 		}
@@ -441,29 +445,46 @@ export function Editor({ draft, game, look, onLeave, onLook, onTurnPage, plan: o
 	const results = <Results {...actions} game={game} look={look} only={states.length > 0 ? picked?.key : undefined} plan={plan} states={states} />
 	const hint: ReactNode = conflicts.size > 0
 		? <span className="text-xs text-kairo-rose-deep" role="alert">{`红框的 ${conflicts.size} 件和当前地图冲突，挪开或删掉。`}</span>
-		: tiles.length === 0
-			? <span className="text-xs text-kairo-ink-muted">{states.length > 0 ? '挑一组想凑的组合，或者自己选设施，点空地放下。' : `选${unitOf(game, plan).slice(1)}，点空地放下。`}</span>
-			: wide
-				? (
-						<span className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-kairo-ink-muted">
-							<span>拖动可以挪位置</span>
-							{tiles.some(({ key }) => canTurn(game, plan, key)) && (
+		: stranded.size > 0
+			? (
+					<button
+						className="
+							cursor-pointer text-left text-xs text-kairo-amber-deep underline decoration-dotted underline-offset-4
+							focus-visible:outline-2 focus-visible:outline-offset-2
+						"
+						onClick={() => {
+							const index = tiles.findIndex(tile => stranded.has(tile))
+							setSelection({ index, kind: 'tile' })
+							viewRef.current?.reveal(tiles[index]!)
+						}}
+						type="button"
+					>
+						{`橙框的 ${stranded.size} 件没接上路，点这里看原因`}
+					</button>
+				)
+			: tiles.length === 0
+				? <span className="text-xs text-kairo-ink-muted">{states.length > 0 ? '挑一组想凑的组合，或者自己选设施，点空地放下。' : `选${unitOf(game, plan).slice(1)}，点空地放下。`}</span>
+				: wide
+					? (
+							<span className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-kairo-ink-muted">
+								<span>拖动可以挪位置</span>
+								{tiles.some(({ key }) => canTurn(game, plan, key)) && (
+									<span className="flex items-center gap-1.5">
+										<Kbd>R</Kbd>
+										旋转
+									</span>
+								)}
 								<span className="flex items-center gap-1.5">
-									<Kbd>R</Kbd>
-									旋转
+									<Kbd>Del</Kbd>
+									删除
 								</span>
-							)}
-							<span className="flex items-center gap-1.5">
-								<Kbd>Del</Kbd>
-								删除
 							</span>
-						</span>
-					)
-				: (
-						<button className="cursor-pointer" onClick={() => setTab('results')} title="看结果" type="button">
-							<Summary game={game} plan={plan} states={states} />
-						</button>
-					)
+						)
+					: (
+							<button className="cursor-pointer" onClick={() => setTab('results')} title="看结果" type="button">
+								<Summary game={game} plan={plan} states={states} />
+							</button>
+						)
 
 	return (
 		<Tabs
@@ -568,6 +589,7 @@ export function Editor({ draft, game, look, onLeave, onLook, onTurnPage, plan: o
 						plan={plan}
 						range={isStore(plan) ? undefined : game.range}
 						selection={selection}
+						stranded={stranded}
 						viewRef={viewRef}
 					/>
 				</div>
@@ -599,6 +621,7 @@ export function Editor({ draft, game, look, onLeave, onLook, onTurnPage, plan: o
 						plan={plan}
 						selection={selection}
 						trouble={picked && conflicts.has(picked) ? piecesOn(game, plan).has(picked.key) ? misfit(game, plan, picked, (selection as { index: number }).index) : '图鉴里已经没有它了。' : undefined}
+						warning={picked && stranded.get(picked)}
 					>
 						{hint}
 					</Inspector>

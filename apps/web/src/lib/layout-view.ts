@@ -5,6 +5,8 @@ import type { CSSProperties } from 'react'
 import type { Point } from '@/lib/layout-arrange'
 import type { Board, PlannerPiece, Tile } from '@/lib/layout-plan'
 
+import { isResort, resortFacings } from '@kairopedia/schema/grid'
+
 import { readableGround } from '@/lib/layout-terrain'
 
 /** Positions are counted in cells. `--cell` on an ancestor sets their size, so zooming renders nothing again. */
@@ -39,11 +41,13 @@ export function categoryColor(category?: string) {
 }
 
 /** Seen from an angle, a piece turned to its other side is its own mirror image. */
-export function isMirrored(tile: Pick<Tile, 'plot' | 'turned' | 'w'>, piece: Pick<PlannerPiece, 'w'>) {
-	return !tile.plot && (tile.turned || tile.w !== piece.w)
+export function isMirrored(tile: Pick<Tile, 'direction' | 'key' | 'plot' | 'turned' | 'w'>, piece: Pick<PlannerPiece, 'w'>) {
+	// A square building with doors keeps its size when it turns.
+	const [front] = tile.direction === undefined ? [] : resortFacings(tile.key)
+	return !tile.plot && (tile.turned || tile.w !== piece.w || (front !== undefined && (tile.direction! - front) % 2 !== 0))
 }
 
-/** How stairs and lifts face, by `direction`. */
+/** The side a piece faces, by `direction`. */
 export const arrows = ['↑', '→', '↓', '←']
 
 export const BLOCKED = 'bg-kairo-ink-muted/45'
@@ -97,7 +101,8 @@ export function blockedName(label: string, named: boolean) {
 const groundColors: [RegExp, string][] = [
 	[/^(?!.*地板).*[海河湖水]/, 'bg-kairo-sky/30'],
 	[/道路|通道|走廊|已铺/, 'bg-kairo-amber/30'],
-	[/坡|沼/, 'bg-kairo-emerald/25'],
+	[/[坡沼草]/, 'bg-kairo-emerald/25'],
+	[/港/, 'bg-kairo-violet/25'],
 	[/高地1/, 'bg-kairo-violet/20'],
 	[/高地2/, 'bg-kairo-violet/40'],
 	[/高地3/, 'bg-kairo-violet/60'],
@@ -170,6 +175,9 @@ export function homeCell({ grid, open, preset, tiles }: Board, anchor: Game['lay
 	}
 	if (preset && anchor === 'bottom-right') {
 		return { x: grid.w, y: grid.h }
+	}
+	if (isResort(preset)) {
+		return middle(preset!.marks!.filter(({ label }) => label.startsWith('港口')))
 	}
 	const hidden = new Set(preset?.blocked.map(cell => cell.y * grid.w + cell.x))
 	for (const area of preset?.areas ?? []) {

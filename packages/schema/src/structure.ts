@@ -4,6 +4,7 @@ import type { Piece } from './station.ts'
 import { caveError } from './cave.ts'
 import { cruiseClearance, cruiseError } from './cruise.ts'
 import { covers, overlaps, supported } from './grid.ts'
+import { isResort, resortError, resortFacings } from './resort.ts'
 import { isStation, stationError, stationFootprints, stationNeighbor } from './station.ts'
 
 interface Board { preset?: Preset, terrain?: TerrainEdits, tiles: Piece[] }
@@ -26,6 +27,13 @@ function neighbor(plan: Plan, presets: Preset[], delta: number) {
 		return
 	const saved = plan.layers?.find(board => board.preset?.id === preset.id)
 	return { preset, terrain: saved?.terrain, tiles: saved?.tiles ?? [] }
+}
+
+/** The ways a piece can face on this map, the usual one first. Most pieces only swap their sides. */
+export function facings(preset: Preset | undefined, key: string): number[] {
+	if (isStation(preset))
+		return stationFootprints({ h: 1, key, w: 1, x: 0, y: 0 }) ? [0, 1, 2, 3] : []
+	return isResort(preset) ? resortFacings(key) : []
 }
 
 const lift = 'facility:facility-c124'
@@ -69,6 +77,8 @@ export function structureError(plan: Plan, presets: Preset[], tile: Piece, ignor
 			return '移动后上方会失去支撑。'
 		return
 	}
+	if (isResort(preset))
+		return resortError(preset, tiles, tile)
 	const current = { preset, terrain: plan.terrain, tiles }
 	if (preset.id.startsWith('cave-'))
 		return caveError(current, neighbor(plan, presets, 1), neighbor(plan, presets, -1), tile)

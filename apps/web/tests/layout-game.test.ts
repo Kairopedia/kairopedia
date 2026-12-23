@@ -6,7 +6,7 @@ import type { ComboTarget, PlannerProps } from '@/lib/layout-game'
 import { expect, it } from 'vitest'
 
 import { COMBO_RATING_LABELS } from '@/lib/i18n'
-import { completeGoal, firstPlan, freshPlan, plannerGame, readTarget, toShelf } from '@/lib/layout-game'
+import { canTurn, completeGoal, firstPlan, freshPlan, inHand, plannerGame, readTarget, toShelf, turnsOf } from '@/lib/layout-game'
 import { encodePlan } from '@/lib/layout-plan'
 import { packPreset } from '@/lib/layout-presets'
 
@@ -83,4 +83,24 @@ it('turns a store floor to its shelf and keeps the floor', () => {
 	// The shelf the player already stocked comes first.
 	const stocked = { grid: { h: 1, w: 1 }, preset: narrow, tiles: [{ h: 1, key: 'tea', w: 1, x: 0, y: 0 }], zones: [] }
 	expect(toShelf(shop, { ...plan, layers: [stocked] }, target)).toMatchObject({ preset: { id: 'narrow' }, tiles: stocked.tiles })
+})
+
+it('turns a building with doors through all its sides, in hand and on the map', () => {
+	const [port, bench, shop] = ['facility:facility-f19', 'facility:facility-f21', 'facility:facility-f42'] as const
+	const island = land('south-0', 9, 9, 'south')
+	const resort = planner({ [bench]: [1, 1], [port]: [3, 3], [shop]: [2, 1] }, { id: 'tropical-resort-story', presets: [packPreset(island)] })
+	const board = { preset: island }
+	const held = (key: string, turns: number) => {
+		const { direction, h, w } = inHand(resort, board, { key, turns })
+		return [direction, w, h]
+	}
+	expect([0, 1, 2, 3, 4].map(turns => held(shop, turns))).toEqual([[2, 2, 1], [3, 1, 2], [0, 2, 1], [1, 1, 2], [2, 2, 1]])
+	expect([0, 1, 2].map(turns => held(port, turns)[0])).toEqual([3, 0, 3])
+	for (const turns of [0, 1, 2, 3]) {
+		expect(turnsOf(board, { ...inHand(resort, board, { key: shop, turns }), x: 4, y: 4 })[0]).toMatchObject(inHand(resort, board, { key: shop, turns: turns + 1 }))
+	}
+	expect(canTurn(resort, board, bench)).toBe(false)
+	// On a blank grid the same shop only swaps its sides.
+	expect(inHand(resort, {}, { key: shop, turns: 1 })).toMatchObject({ h: 2, w: 1 })
+	expect(inHand(resort, {}, { key: shop, turns: 1 }).direction).toBeUndefined()
 })

@@ -12,8 +12,9 @@ export { frontierAllows, frontierDestruct, frontierGround, frontierMarks, fronti
 export { parkOutline } from './park-outline.ts'
 
 export { bridge, developed, extendPark, hasCrossing, parade, parkConflict, parkGround, parkKind, parkTemplate, type Plot, plotCells, stand, validPlot } from './park.ts'
+export { doorsteps, findStranded, isResort, resortFacings, resortGround, resortMap, stepOf } from './resort.ts'
 export { isStation, type Piece, stationError, stationFootprints, stationLimits, stationMap, stationNeighbor, type StationSection, stationSections, validSections } from './station.ts'
-export { alignedLift, losesSupport, reserved, structureError } from './structure.ts'
+export { alignedLift, facings, losesSupport, reserved, structureError } from './structure.ts'
 export { sushiWalls } from './sushi.ts'
 export { editHeight } from './town-height.ts'
 

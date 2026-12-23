@@ -6,7 +6,7 @@ import type { Goal, GoalState, PlannerCombo } from '@/lib/layout-combos'
 import type { Board, PlannerPiece, PlannerPlan, Tile } from '@/lib/layout-plan'
 import type { packPreset, PlannerMap } from '@/lib/layout-presets'
 
-import { canRotate, covers, extendPark, frontierGround, hasCrossing, isMall, isStation, landOpen, losesSupport, overlaps, parkConflict, parkKind, parkTemplate, plotCells, resolveAreas, stationFootprints, structureError } from '@kairopedia/schema/grid'
+import { canRotate, covers, extendPark, facings, frontierGround, hasCrossing, isMall, isStation, landOpen, losesSupport, overlaps, parkConflict, parkKind, parkTemplate, plotCells, resolveAreas, structureError } from '@kairopedia/schema/grid'
 
 import { arrange } from '@/lib/layout-arrange'
 import { groupGoals, trackGoals } from '@/lib/layout-combos'
@@ -207,8 +207,8 @@ export function hasRoom(game: PlannerGame, plan: PlannerPlan, target: Target) {
 	if ('goal' in target) {
 		return !!completeGoal(game, plan, target.goal, homeCell(plan, game.anchor))
 	}
-	return [false, canTurn(game, plan, target.key)].some((turned) => {
-		const piece = inHand(game, plan, { key: target.key, turned })
+	return [0, Number(canTurn(game, plan, target.key))].some((turns) => {
+		const piece = inHand(game, plan, { key: target.key, turns })
 		return Array.from({ length: plan.grid.w * plan.grid.h }, (_, i) => i)
 			.some(i => fits(plan, { ...piece, x: i % plan.grid.w, y: Math.floor(i / plan.grid.w) }, undefined, game.presets))
 	})
@@ -237,48 +237,48 @@ export function toShelf(game: PlannerGame, plan: PlannerPlan, target: Target) {
 	return switchMap(game, plan, grid, preset)
 }
 
-/** Stairs, escalators and lifts face one of four ways. Other pieces only swap their sides. */
-export function isDirectional({ preset }: Pick<Board, 'preset'>, key: string) {
-	return isStation(preset) && !!stationFootprints({ h: 1, key, w: 1, x: 0, y: 0 })
-}
-
 function mayRotate(game: PlannerGame, key: string) {
 	return !game.markerType && canRotate(game.id) && canRotate(game.id, key, game.rules)
 }
 
 export function canTurn(game: PlannerGame, board: Pick<Board, 'preset'>, key: string) {
 	const piece = piecesOn(game, board).get(key)
-	return !!piece && mayRotate(game, key) && (isDirectional(board, key) || piece.w !== piece.h || !!game.rules?.rotate)
+	return !!piece && mayRotate(game, key) && (facings(board.preset, key).length > 0 || piece.w !== piece.h || !!game.rules?.rotate)
 }
 
 /** Every way a piece can be put down. */
 export function footprintsOf(game: PlannerGame, board: Pick<Board, 'preset'>, key: string): Footprint[] {
 	const { h, w } = piecesOn(game, board).get(key)!
-	if (isDirectional(board, key)) {
-		return [0, 1, 2, 3].map(direction => ({ direction, h, w }))
+	const ways = facings(board.preset, key)
+	if (ways.length > 0) {
+		return ways.map(direction => direction % 2 ? { direction, h: w, w: h } : { direction, h, w })
 	}
 	return w !== h && mayRotate(game, key) ? [{ h, w }, { h: w, w: h }] : [{ h, w }]
 }
 
-/** The piece in hand, sized the way it will be put down. Rides come with their entrance. */
-export function inHand(game: PlannerGame, board: Pick<Board, 'preset'>, { direction = 0, key, turned }: Pick<Tile, 'direction' | 'key' | 'turned'>): Footprint & Pick<Tile, 'key' | 'plot'> {
+/** The piece in hand after some turns, sized the way it will be put down. Rides come with their entrance. */
+export function inHand(game: PlannerGame, board: Pick<Board, 'preset'>, { key, turns }: { key: string, turns: number }): Footprint & Pick<Tile, 'key' | 'plot'> {
 	const { h, w } = piecesOn(game, board).get(key)!
 	const ride = board.preset?.layer === 'park' ? parkTemplate(key) : undefined
 	if (ride) {
 		return { h: ride.h, key, plot: ride.plot, w: ride.w }
 	}
-	if (isDirectional(board, key)) {
-		return { direction, h, key, w }
+	if (facings(board.preset, key).length > 0) {
+		const ways = footprintsOf(game, board, key)
+		return { key, ...ways[turns % ways.length]! }
 	}
-	return turned ? { h: w, key, turned: w === h, w: h } : { h, key, w }
+	return turns % 2 ? { h: w, key, turned: w === h, w: h } : { h, key, w }
 }
 
 /** A placed piece turned once, against each corner it covers now. The first one that fits is the one to use. */
 export function turnsOf(board: Pick<Board, 'preset'>, tile: Tile): Tile[] {
-	if (isDirectional(board, tile.key)) {
-		return [{ ...tile, direction: ((tile.direction ?? 0) + 1) % 4 }]
+	const ways = facings(board.preset, tile.key)
+	const next = {
+		...tile,
+		h: tile.w,
+		...(ways.length > 0 ? { direction: ways[(ways.indexOf(tile.direction!) + 1) % ways.length]! } : { turned: tile.w === tile.h && !tile.turned }),
+		w: tile.h,
 	}
-	const next = { ...tile, h: tile.w, turned: tile.w === tile.h && !tile.turned, w: tile.h }
 	return [0, tile.h - tile.w].flatMap(dy => [0, tile.w - tile.h].map(dx => ({ ...next, x: tile.x + dx, y: tile.y + dy })))
 }
 

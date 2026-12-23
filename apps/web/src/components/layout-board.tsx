@@ -57,7 +57,7 @@ function nameSize(length: number, { h, w }: Pick<Tile, 'h' | 'w'>) {
 }
 
 /** A piece as it looks on the board: its sprite, or its name when it has none or the player reads names. */
-export function PieceArt({ bare, look, piece, tile }: { bare?: boolean | undefined, look: Look, piece?: PlannerPiece | undefined, tile: Pick<Tile, 'h' | 'key' | 'plot' | 'turned' | 'w'> }) {
+export function PieceArt({ bare, look, piece, tile }: { bare?: boolean | undefined, look: Look, piece?: PlannerPiece | undefined, tile: Pick<Tile, 'direction' | 'h' | 'key' | 'plot' | 'turned' | 'w'> }) {
 	if (look === 'image' && piece?.image) {
 		return <img alt="" className={cn('pointer-events-none absolute inset-0 size-full object-contain select-none', isMirrored(tile, piece) && '-scale-x-100')} decoding="async" draggable={false} src={piece.image.src} />
 	}
@@ -76,12 +76,13 @@ interface TileProps {
 	look: Look
 	picked?: boolean | undefined
 	piece?: PlannerPiece | undefined
+	stranded?: boolean | undefined
 	tile: Tile
 }
 
-const TileView = memo(({ bare, built, conflict, faded, look, picked, piece, tile }: TileProps) => {
+const TileView = memo(({ bare, built, conflict, faded, look, picked, piece, stranded, tile }: TileProps) => {
 	const art = <PieceArt bare={bare} look={look} piece={piece} tile={tile} />
-	const ring = cn(picked && 'ring-2 ring-kairo-sky-deep', conflict && 'ring-2 ring-kairo-rose')
+	const ring = cn(stranded && 'ring-2 ring-kairo-amber', picked && 'ring-2 ring-kairo-sky-deep', conflict && 'ring-2 ring-kairo-rose')
 	if (tile.plot) {
 		const { body, gate } = tile.plot
 		const cells = [...body, ...gate].map((i, n) => ({ gate: n >= body.length, x: i % tile.w, y: Math.floor(i / tile.w) }))
@@ -134,11 +135,13 @@ interface LayersProps {
 	picked?: number | undefined
 	pickedZone?: number | undefined
 	pieces: Map<string, PlannerPiece>
+	/** Tiles no road leads to. */
+	stranded?: ReadonlyMap<Tile, string> | undefined
 	terrain?: Preset | undefined
 }
 
 /** Everything that lies on a board: ground, zones and pieces. */
-export const BoardLayers = memo(({ bare, board, built, conflicts, faded, legend, look, picked, pickedZone, pieces, terrain }: LayersProps) => (
+export const BoardLayers = memo(({ bare, board, built, conflicts, faded, legend, look, picked, pickedZone, pieces, stranded, terrain }: LayersProps) => (
 	<>
 		{terrain && <Ground bare={bare} legend={legend} open={board.open} terrain={terrain} />}
 		{board.zones.map((zone, index) => (
@@ -170,6 +173,7 @@ export const BoardLayers = memo(({ bare, board, built, conflicts, faded, legend,
 				look={look}
 				picked={index === picked}
 				piece={pieces.get(tile.key)}
+				stranded={stranded?.has(tile)}
 				tile={tile}
 			/>
 		))}

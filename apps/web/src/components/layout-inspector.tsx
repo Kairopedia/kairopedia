@@ -8,7 +8,7 @@ import type { PlannerPlan, Tile } from '@/lib/layout-plan'
 import { Button, cn, Input, PixelArrowUpRightIcon, PixelTrashIcon } from '@kairopedia/ui'
 
 import { PlannerSelect } from '@/components/layout-maps'
-import { canTurn, goalName, groundsFor, inHand, isDirectional, piecesOn } from '@/lib/layout-game'
+import { canTurn, goalName, groundsFor, inHand, piecesOn } from '@/lib/layout-game'
 import { toolName } from '@/lib/layout-terrain'
 import { arrows, categoryColor } from '@/lib/layout-view'
 import { formatNumber } from '@/lib/site'
@@ -24,11 +24,11 @@ function Row({ actions, children }: { actions?: ReactNode, children: ReactNode }
 	)
 }
 
-function Text({ bad, note, title }: { bad?: boolean, note?: ReactNode, title: ReactNode }) {
+function Text({ note, title, tone }: { note?: ReactNode, title: ReactNode, tone?: string }) {
 	return (
 		<span className="min-w-0">
 			<span className="block truncate font-pixel text-xs/snug text-kairo-ink">{title}</span>
-			{note && <span className={cn('line-clamp-2 text-[11px]/tight', bad ? 'text-kairo-rose-deep' : 'text-kairo-ink-muted')}>{note}</span>}
+			{note && <span className={cn('line-clamp-2 text-[11px]/tight text-kairo-ink-muted', tone)}>{note}</span>}
 		</span>
 	)
 }
@@ -59,10 +59,12 @@ interface InspectorProps {
 	selection?: Selection | undefined
 	/** Why the chosen piece can't stay where it is. */
 	trouble?: string | undefined
+	/** What the chosen piece loses by standing where it is. */
+	warning?: string | undefined
 }
 
 /** What the player has in hand or has picked on the board, and what can be done with it. */
-export function Inspector({ children, floors, game, look, mode, onDone, onOpenArea, onRemove, onTurn, onZone, plan, selection, trouble }: InspectorProps) {
+export function Inspector({ children, floors, game, look, mode, onDone, onOpenArea, onRemove, onTurn, onZone, plan, selection, trouble, warning }: InspectorProps) {
 	const { grid, preset, tiles, zones } = plan
 	const done = <Button onClick={onDone} size="sm" title="Esc" variant="outline">完成</Button>
 
@@ -89,7 +91,7 @@ export function Inspector({ children, floors, game, look, mode, onDone, onOpenAr
 					<>
 						{canTurn(game, plan, tile.key) && (
 							<Button onClick={onTurn} size="sm" title="R" variant="outline">
-								{isDirectional(plan, tile.key) ? `朝向 ${arrows[tile.direction ?? 0]}` : '旋转'}
+								{tile.direction === undefined ? '旋转' : `朝向 ${arrows[tile.direction]}`}
 							</Button>
 						)}
 						{mode.kind === 'place'
@@ -127,7 +129,7 @@ export function Inspector({ children, floors, game, look, mode, onDone, onOpenAr
 							</span>
 						)
 					: <span className="size-4 shrink-0 rounded-[3px] inset-ring inset-ring-kairo-ink/15" style={{ backgroundColor: categoryColor(piece?.category) }} />}
-				<Text bad={!!trouble} note={trouble ?? facts} title={piece?.label ?? tile.key} />
+				<Text note={trouble ?? warning ?? facts} title={piece?.label ?? tile.key} tone={trouble ? 'text-kairo-rose-deep' : warning ? 'text-kairo-amber-deep' : undefined} />
 			</Row>
 		)
 	}

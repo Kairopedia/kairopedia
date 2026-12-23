@@ -84,6 +84,19 @@ it('keeps an empty upper station floor and a facing across switches and sharing'
 	expect(blocksLowerFloor(changeBoard(back, small, small, undefined), maps, back)).toBe(true)
 })
 
+it('turns buildings from links without a facing to the side their pictures show', () => {
+	const maps = regions['tropical-resort-story']!
+	const link = (...t: unknown[][]) => btoa(JSON.stringify({ g: [60, 60], p: 'south-0', t, v: 1, z: [] }))
+	const [port, bench, shop] = [19, 21, 42].map(id => `facility:facility-f${id}`)
+	const old = decodePlan(link([shop, 43, 47, 2, 1], [shop, 40, 50, 1, 2], [port, 52, 47, 3, 3], [bench, 41, 44, 1, 1]), maps, undefined)!
+	expect(old.tiles.map(({ direction }) => direction)).toEqual([2, 1, 3, undefined])
+	const chosen = decodePlan(link([shop, 43, 47, 2, 1, 0, 0]), maps, undefined)!
+	expect(chosen.tiles[0]).toMatchObject({ direction: 0, h: 1, w: 2 })
+	expect(decodePlan(encodePlan(chosen, undefined), maps, undefined)).toEqual(chosen)
+	const blank = changeBoard(chosen, { h: 60, w: 60 }, undefined, undefined)
+	expect(changeBoard(blank, maps[0]!, maps[0], undefined).tiles[0]!.direction).toBe(2)
+})
+
 it('locks gates but lets players demolish lifts and cruise stairs', () => {
 	const station = board(floors['station-manager']![0]!)
 	const ship = board(floors['world-cruise-story']![0]!)

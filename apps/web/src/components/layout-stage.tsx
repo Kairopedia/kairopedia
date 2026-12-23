@@ -9,7 +9,7 @@ import type { ComboTarget, PlannerGame } from '@/lib/layout-game'
 import type { PlannerPlan, Tile } from '@/lib/layout-plan'
 import type { TerrainTool } from '@/lib/layout-terrain'
 
-import { alignedLift, covers, plotCells, reserved } from '@kairopedia/schema/grid'
+import { alignedLift, covers, doorsteps, findStranded, plotCells, reserved, stepOf } from '@kairopedia/schema/grid'
 import { cn } from '@kairopedia/ui'
 import { useMemo, useRef, useState } from 'react'
 
@@ -20,10 +20,10 @@ import { fits } from '@/lib/layout-plan'
 import { visibleTerrain } from '@/lib/layout-terrain'
 import { boxOf, groundLegend, homeCell, place, sheetStyle } from '@/lib/layout-view'
 
+/** What a click on the board does. `inside` is a combo that waits for the zone to be drawn. */
 export type Mode
-	= | { direction?: number, key: string, kind: 'place', turned: boolean }
-		/** `inside` is a combo that waits for the zone to be drawn. */
-		| { inside?: ComboTarget, kind: 'zone' }
+	= | { inside?: ComboTarget, kind: 'zone' }
+		| { key: string, kind: 'place', turns: number }
 		| { kind: 'extend' | 'floors' | 'select' }
 		| { kind: 'terrain', tool: TerrainTool }
 
@@ -36,6 +36,11 @@ type Press
 
 // Cells beside and above stairs that have to stay free.
 const CLEARANCE = 'border border-dashed border-kairo-amber bg-kairo-amber/25'
+// Cells a door opens to, with and without a way to the port.
+const DOORSTEP = 'border-2 border-dashed border-kairo-emerald-deep bg-kairo-emerald/30'
+const DEAD_END = 'border-2 border-dashed border-kairo-amber bg-kairo-amber/30'
+// Says beside the piece in hand what putting it down would do.
+const NOTE = 'rounded-[4px] px-1.5 py-0.5 text-[11px]/tight whitespace-nowrap shadow-[0_1px_0_0_var(--kairo-ledge)]'
 
 interface StageProps {
 	/** Whether a box drawn between two cells would be accepted. */
@@ -62,11 +67,12 @@ interface StageProps {
 	plan: PlannerPlan
 	range?: ComboRange | undefined
 	selection?: Selection | undefined
+	stranded: ReadonlyMap<Tile, string>
 	viewRef: RefObject<null | ViewportHandle>
 }
 
 /** The board the player works on: choosing, placing and dragging pieces, and drawing boxes. */
-export function Stage({ acceptsBox, conflicts, controls, faded, floors, footprint, game, look, message, mode, onBox, onGrab, onMove, onPick, onPlace, outlines, plan, range, selection, viewRef }: StageProps) {
+export function Stage({ acceptsBox, conflicts, controls, faded, floors, footprint, game, look, message, mode, onBox, onGrab, onMove, onPick, onPlace, outlines, plan, range, selection, stranded, viewRef }: StageProps) {
 	const { grid, preset, tiles, zones } = plan
 	const pieces = piecesOn(game, plan)
 	const sheetRef = useRef<HTMLDivElement>(null)
@@ -90,10 +96,13 @@ export function Stage({ acceptsBox, conflicts, controls, faded, floors, footprin
 		y: Math.max(0, Math.min(grid.h - 1, Math.floor(y))),
 	})
 	/** Centers a piece on the pointer, or keeps the grip it was picked up by, without leaving the board. */
-	const settle = (point: Point, { h, w }: Pick<Rect, 'h' | 'w'>, grab = { x: w / 2, y: h / 2 }): Point => ({
-		x: Math.max(0, Math.min(grid.w - w, Math.round(point.x - grab.x))),
-		y: Math.max(0, Math.min(grid.h - h, Math.round(point.y - grab.y))),
-	})
+	const settle = (point: Point, { h, key, w }: Pick<Tile, 'h' | 'key' | 'w'>, grab = { x: w / 2, y: h / 2 }): Point => {
+		const step = stepOf(preset, key)
+		return {
+			x: Math.max(0, Math.min(grid.w - w, Math.round((point.x - grab.x) / step) * step)),
+			y: Math.max(0, Math.min(grid.h - h, Math.round((point.y - grab.y) / step) * step)),
+		}
+	}
 	const tileAt = ({ x, y }: Point) => tiles.findLastIndex(tile => tile.plot ? plotCells(tile, grid.w).includes(y * grid.w + x) : covers(tile, x, y))
 	const hit = (cell: Point): Selection | undefined => {
 		const tile = tileAt(cell)
@@ -206,6 +215,8 @@ export function Stage({ acceptsBox, conflicts, controls, faded, floors, footprin
 				.filter(({ members }) => members.includes(self))
 		: []
 	const chosen = ghost ?? (selection?.kind === 'tile' && outlines.length === 0 ? tiles[selection.index] : undefined)
+	const deadEnd = !!chosen && (ghost ? findStranded(preset, tiles.toSpliced(self, 1, ghost)) : stranded).has(chosen)
+	const steps = chosen ? doorsteps(preset, chosen).filter(({ x, y }) => x >= 0 && y >= 0 && x < grid.w && y < grid.h) : []
 	const reach = chosen && range?.kind === 'square' && game.goals.some(({ variants }) => variants.some(({ keys }) => keys.includes(chosen.key)))
 		? boxOf(
 				cellAt({ x: chosen.x - range.side + 1, y: chosen.y - range.side + 1 }),
@@ -221,6 +232,9 @@ export function Stage({ acceptsBox, conflicts, controls, faded, floors, footprin
 	}
 	if (clearance.length > 0) {
 		grounds.push(['梯位，要空着', CLEARANCE])
+	}
+	if (steps.length > 0) {
+		grounds.push(['门口', deadEnd ? DEAD_END : DOORSTEP])
 	}
 
 	return (
@@ -261,8 +275,10 @@ export function Stage({ acceptsBox, conflicts, controls, faded, floors, footprin
 					picked={selection?.kind === 'tile' ? selection.index : undefined}
 					pickedZone={selection?.kind === 'zone' ? selection.index : undefined}
 					pieces={pieces}
+					stranded={stranded}
 					terrain={terrain}
 				/>
+				{steps.map(cell => <div className={cn('pointer-events-none absolute z-30', deadEnd ? DEAD_END : DOORSTEP)} key={`${cell.x}-${cell.y}`} style={place({ ...cell, h: 1, w: 1 })} />)}
 				{clearance.map(rect => <div className={cn('pointer-events-none absolute z-10', CLEARANCE)} key={`${rect.label}-${rect.x}-${rect.y}`} style={place(rect)} />)}
 				{selection?.kind === 'area' && preset?.areas?.find(({ id }) => id === selection.id)?.rects.map(rect => (
 					<div className="pointer-events-none absolute z-20 border-2 border-kairo-sky-deep bg-kairo-sky/20" key={`${rect.x}-${rect.y}`} style={place(rect)} />
@@ -287,23 +303,18 @@ export function Stage({ acceptsBox, conflicts, controls, faded, floors, footprin
 				)))}
 				{ghost && (
 					<div className="pointer-events-none absolute z-40 p-px" style={place(ghost)}>
-						<div className={cn('isolate grid size-full place-items-center rounded-[3px] ring-2', ghostFits ? 'bg-kairo-sky-soft/70 ring-kairo-sky-deep' : 'bg-kairo-rose-soft/80 ring-kairo-rose')}>
+						<div className={cn('isolate grid size-full place-items-center rounded-[3px] ring-2', !ghostFits ? 'bg-kairo-rose-soft/80 ring-kairo-rose' : deadEnd ? 'bg-kairo-amber-soft/80 ring-kairo-amber' : 'bg-kairo-sky-soft/70 ring-kairo-sky-deep')}>
 							{ghost.plot?.gate.map(i => <div className="absolute -z-10 bg-amber-200" key={i} style={place({ h: 1, w: 1, x: i % ghost.w, y: Math.floor(i / ghost.w) })} />)}
 							<PieceArt look={look} piece={pieces.get(ghost.key)} tile={ghost} />
 						</div>
-						{gains.length > 0 && (
-							<div className={cn('absolute left-1/2 flex -translate-x-1/2 flex-col items-center gap-0.5', ghost.y > 0 ? 'bottom-full mb-1' : 'top-full mt-1')}>
+						{ghostFits && (gains.length > 0 || deadEnd) && (
+							<div className={cn('absolute left-1/2 flex -translate-x-1/2 flex-col items-center gap-0.5', ghost.y > 0 && !(deadEnd && ghost.direction === 0) ? 'bottom-full mb-1' : 'top-full mt-1')}>
 								{gains.slice(0, 3).map(({ combo }) => (
-									<span
-										className={cn(
-											'rounded-[4px] px-1.5 py-0.5 text-[11px]/tight whitespace-nowrap shadow-[0_1px_0_0_var(--kairo-ledge)]',
-											isHarmful(combo) ? 'bg-kairo-rose-soft text-kairo-rose-deep' : 'bg-kairo-emerald-soft text-kairo-emerald-deep',
-										)}
-										key={combo.keys.join()}
-									>
+									<span className={cn(NOTE, isHarmful(combo) ? 'bg-kairo-rose-soft text-kairo-rose-deep' : 'bg-kairo-emerald-soft text-kairo-emerald-deep')} key={combo.keys.join()}>
 										{combo.name ?? combo.keys.map(key => pieces.get(key)?.label).join(' + ')}
 									</span>
 								))}
+								{deadEnd && <span className={cn(NOTE, 'bg-kairo-amber-soft text-kairo-amber-deep')}>没接上路</span>}
 							</div>
 						)}
 					</div>
