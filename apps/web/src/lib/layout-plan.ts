@@ -17,6 +17,8 @@ export interface PlannerPiece {
 	label: string
 	price?: number
 	size: string
+	/** No player can build it. The planner no longer offers it, but older plans may hold it. */
+	skipped?: true
 	w: number
 }
 

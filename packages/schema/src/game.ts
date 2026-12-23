@@ -124,6 +124,8 @@ export const gameSchema = verificationMetaSchema.extend({
 		keepLast: z.array(z.string()).optional(),
 		rotate: z.array(z.string()).optional(),
 	}).optional(),
+	/** Entries, as `type:id`, that the game's files list but no player can build. The layout planner leaves them out. */
+	layoutSkip: z.array(z.string()).min(1).optional(),
 	names: localizedTextSchema,
 	otherNames: z.array(otherNameSchema).default([]),
 	publisher: z.string().trim().min(1).optional(),

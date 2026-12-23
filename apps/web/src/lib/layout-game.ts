@@ -177,9 +177,9 @@ export type Target = ComboTarget | { key: string }
 /** Reads the target an address names. A combo keeps the recipe the player picked, even where the planner merges several. */
 export function readTarget(game: PlannerGame, hash: string): Target | undefined {
 	const link = new URLSearchParams(hash.replace('#', ''))
-	const key = link.get('piece')
-	if (key && game.catalog.has(key)) {
-		return { key }
+	const piece = game.catalog.get(link.get('piece') ?? '')
+	if (piece && !piece.skipped) {
+		return { key: piece.key }
 	}
 	const id = link.get('combo')
 	const index = game.goals.findIndex(goal => !isHarmful(goal) && goal.variants.some(variant => variant.id === id))
@@ -295,13 +295,13 @@ export function groundsFor({ preset }: Pick<Board, 'preset'>, key: string) {
 	return Object.entries(preset?.terrainOnly ?? {}).flatMap(([label, keys]) => keys.includes(key) ? [label] : [])
 }
 
-/** Pieces an old link or a corrected catalog left where the game would not allow them. */
+/** Pieces an old link or a corrected catalog left where the game would not allow them, or that it never lets anyone build. */
 export function conflictsOn(game: PlannerGame, plan: PlannerPlan): ReadonlySet<Tile> {
 	const pieces = piecesOn(game, plan)
 	return new Set(plan.tiles.filter((tile, index) => {
 		const piece = pieces.get(tile.key)
 		const turns = mayRotate(game, tile.key)
-		return !piece || !fits(plan, tile, index, game.presets)
+		return !piece || piece.skipped || !fits(plan, tile, index, game.presets)
 			|| (tile.turned && (!turns || !game.rules?.rotate || tile.w !== tile.h))
 			|| !(tile.plot || (tile.w === piece.w && tile.h === piece.h) || (turns && tile.w === piece.h && tile.h === piece.w))
 	}))
@@ -310,6 +310,13 @@ export function conflictsOn(game: PlannerGame, plan: PlannerPlan): ReadonlySet<T
 /** Why a piece can't stand here, in words the player can act on. */
 export function misfit(game: PlannerGame, plan: PlannerPlan, rect: Rect & Tile, ignore?: number): string {
 	const { preset } = plan
+	const piece = piecesOn(game, plan).get(rect.key)
+	if (!piece) {
+		return '图鉴里已经没有它了。'
+	}
+	if (piece.skipped) {
+		return '没找到在游戏里建它的办法，可以删掉。'
+	}
 	if (preset?.layer === 'park') {
 		return parkConflict(preset, plan.terrain, plan.tiles, rect, ignore) ?? '这里放不下。'
 	}

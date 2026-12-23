@@ -1,3 +1,4 @@
+import type { GameBundle } from '@kairopedia/data'
 import type { ComboRating } from '@kairopedia/schema'
 import type { Preset } from '@kairopedia/schema/grid'
 
@@ -6,7 +7,8 @@ import type { ComboTarget, PlannerProps } from '@/lib/layout-game'
 import { expect, it } from 'vitest'
 
 import { COMBO_RATING_LABELS } from '@/lib/i18n'
-import { canTurn, completeGoal, firstPlan, freshPlan, inHand, plannerGame, readTarget, toShelf, turnsOf } from '@/lib/layout-game'
+import { getPlannerCombos, getPlannerItems } from '@/lib/layout-catalog'
+import { canTurn, completeGoal, conflictsOn, firstPlan, freshPlan, inHand, misfit, plannerGame, readTarget, toShelf, turnsOf } from '@/lib/layout-game'
 import { encodePlan } from '@/lib/layout-plan'
 import { packPreset } from '@/lib/layout-presets'
 
@@ -103,4 +105,33 @@ it('turns a building with doors through all its sides, in hand and on the map', 
 	// On a blank grid the same shop only swaps its sides.
 	expect(inHand(resort, {}, { key: shop, turns: 1 })).toMatchObject({ h: 2, w: 1 })
 	expect(inHand(resort, {}, { key: shop, turns: 1 }).direction).toBeUndefined()
+})
+
+it('offers neither what players cannot build nor the combos that need it', () => {
+	const part = (id: string) => ({ id, type: 'facility' })
+	const bundle = {
+		catalogs: { facility: { items: ['bench', 'lamp', 'swing'].map(id => ({ id, stats: { size: '1×1' } })) } },
+		combos: { combos: [{ id: 'rest', items: [part('bench'), part('lamp')] }, { id: 'play', items: [part('bench'), part('swing')] }] },
+		game: { appStore: [], catalogTypes: ['facility'], layoutSkip: ['facility:swing'], releases: [] },
+		layouts: [{}],
+	} as unknown as GameBundle
+	expect([...getPlannerItems(bundle).keys()]).toEqual(['facility:bench', 'facility:lamp'])
+	expect(getPlannerCombos(bundle).map(({ id }) => id)).toEqual(['rest'])
+	// The planner's page still needs its name.
+	expect(getPlannerItems(bundle, true).has('facility:swing')).toBe(true)
+})
+
+it('keeps a piece it no longer offers on an older plan, marked and by name', () => {
+	const park = planner({}, { pieces: [
+		{ h: 1, key: 'bench', label: '长椅', size: '1×1', w: 1 },
+		{ h: 3, key: 'swing', label: '秋千', size: '2×3', skipped: true, w: 2 },
+	] })
+	const bench = { h: 1, key: 'bench', w: 1, x: 0, y: 0 }
+	const swing = { h: 3, key: 'swing', w: 2, x: 2, y: 0 }
+	const plan = { ...freshPlan(park, { h: 4, w: 4 }), tiles: [bench, swing] }
+	expect(readTarget(park, '#piece=bench')).toEqual({ key: 'bench' })
+	expect(readTarget(park, '#piece=swing')).toBeUndefined()
+	expect([...conflictsOn(park, plan)]).toEqual([swing])
+	expect(misfit(park, plan, swing, 1)).toContain('没找到在游戏里建它的办法')
+	expect(misfit(park, plan, { ...bench, x: 2 }, 0)).toContain('秋千')
 })

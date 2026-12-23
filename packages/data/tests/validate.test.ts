@@ -267,6 +267,7 @@ describe('validateGamesDir', () => {
 					catalogTypes: ['genre'],
 					hasCombos: true,
 					id: 'demo-game',
+					layoutSkip: ['genre:rpg', 'genre:gone'],
 					names: { 'zh-Hans': '测试游戏' },
 					releases: [],
 					tags: [],
@@ -314,6 +315,7 @@ describe('validateGamesDir', () => {
 			expect(messages).toHaveLength(2)
 			expect(messages).toContain('Combo "duplicate" duplicates "original"')
 			expect(messages).toContain('Combo "broken-combo" references unknown genre id "does-not-exist"')
+			expect(result.issues.filter(issue => issue.message.includes('layout rule piece')).map(issue => issue.message)).toEqual(['Unknown layout rule piece "genre:gone"'])
 			// Records read from a game file need a platform and version; WikiWiki-only records do not.
 			expect(result.issues.filter(issue => issue.file === 'demo-game/genres.json').map(issue => issue.message)).toEqual([
 				'"rpg" cites game data but has no sourceVersion',
