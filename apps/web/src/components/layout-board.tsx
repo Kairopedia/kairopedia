@@ -1,14 +1,15 @@
 import type { Preset, Rect } from '@kairopedia/schema/grid'
-import type { CSSProperties, ReactNode, Ref, RefObject } from 'react'
+import type { CSSProperties, ReactNode, Ref, RefObject, UIEvent } from 'react'
 
 import type { Point } from '@/lib/layout-arrange'
 import type { Look } from '@/lib/layout-drafts'
 import type { Board, PlannerPiece, Tile } from '@/lib/layout-plan'
 
-import { Button, cn, PixelCheckIcon, PixelMinusIcon, PixelPlusIcon, Toggle, ToggleGroup } from '@kairopedia/ui'
+import { Button, cn, PixelCheckIcon, PixelFullScreenExitIcon, PixelFullScreenIcon, PixelMinusIcon, PixelPlusIcon, Toggle, ToggleGroup } from '@kairopedia/ui'
 import { Fragment, memo, useEffect, useEffectEvent, useImperativeHandle, useLayoutEffect, useMemo, useRef, useState } from 'react'
 
 import { arrows, BLOCKED, blockedName, categoryColor, groundPatches, highlight, isMirrored, namesBlocked, patches, place } from '@/lib/layout-view'
+import { toggleFullScreen, useFullScreen } from '@/lib/use-screen'
 
 interface GroundProps {
 	bare?: boolean | undefined
@@ -224,6 +225,16 @@ export function LookToggle({ look, onLook }: { look: Look, onLook: (look: Look) 
 	)
 }
 
+/** Left out on an iPhone, which has no full screen for pages, and on an iPad, which ends it when a finger drags the board down. */
+function FullScreenButton() {
+	const full = useFullScreen()
+	const label = full ? '退出全屏' : '全屏'
+	const Icon = full ? PixelFullScreenExitIcon : PixelFullScreenIcon
+	return document.fullscreenEnabled && !CSS.supports('-webkit-touch-callout', 'none') && (
+		<Button aria-label={label} onClick={toggleFullScreen} size="icon-sm" title={label} variant="ghost"><Icon className="size-3.5" /></Button>
+	)
+}
+
 export interface ViewportHandle {
 	/** The cell in the middle of the view. */
 	center: () => Point
@@ -287,7 +298,8 @@ export function BoardViewport({ children, controls, grid, home, legend, message,
 	// The board point to hold under a screen point once the new size is drawn.
 	const anchorRef = useRef<null | { board: Point, screen: Point }>(null)
 	const settledRef = useRef(false)
-	const homeRef = useRef(home)
+	// The board point in the middle of the view. Until the view knows its size, the one it is going to open at.
+	const centerRef = useRef(home)
 
 	const margin = EDGE + (rulers ? RULER : 0)
 	const whole = Math.max(4, Math.min((size.w - margin - EDGE) / grid.w, (size.h - margin - FOOT) / grid.h))
@@ -297,9 +309,9 @@ export function BoardViewport({ children, controls, grid, home, legend, message,
 		const box = sheetRef.current!.getBoundingClientRect()
 		return { x: (screen.x - box.left) / cell, y: (screen.y - box.top) / cell }
 	}
-	const middle = (): Point => {
+	const middle = ({ h, w } = size): Point => {
 		const box = scrollerRef.current!.getBoundingClientRect()
-		return { x: box.left + box.width / 2, y: box.top + box.height / 2 }
+		return { x: box.left + w / 2, y: box.top + h / 2 }
 	}
 	const hold = (board: Point, screen: Point) => {
 		const at = boardPoint(screen)
@@ -312,26 +324,39 @@ export function BoardViewport({ children, controls, grid, home, legend, message,
 	}
 
 	useImperativeHandle(ref, () => ({
-		center: () => settledRef.current ? boardPoint(middle()) : homeRef.current,
+		center: () => settledRef.current ? boardPoint(middle()) : centerRef.current,
 		pan: (dx, dy) => scrollerRef.current?.scrollBy(dx, dy),
 		reveal: (rect) => {
-			// Until the view knows its size, it can only change where it is going to open.
-			if (!settledRef.current) {
-				homeRef.current = { x: rect.x + rect.w / 2, y: rect.y + rect.h / 2 }
-				return
-			}
 			const view = scrollerRef.current!.getBoundingClientRect()
 			const from = boardPoint({ x: view.left, y: view.top })
 			const to = boardPoint({ x: view.right, y: view.bottom })
-			if (rect.x < from.x || rect.y < from.y || rect.x + rect.w > to.x || rect.y + rect.h > to.y) {
-				hold({ x: rect.x + rect.w / 2, y: rect.y + rect.h / 2 }, middle())
+			if (settledRef.current && rect.x >= from.x && rect.y >= from.y && rect.x + rect.w <= to.x && rect.y + rect.h <= to.y) {
+				return
+			}
+			centerRef.current = { x: rect.x + rect.w / 2, y: rect.y + rect.h / 2 }
+			if (settledRef.current) {
+				hold(centerRef.current, middle())
 			}
 		},
 	}))
 
+	const onScroll = ({ currentTarget: { clientHeight, clientWidth } }: UIEvent) => {
+		// While the view changes its size, it is the browser that scrolls it, to stay on the board.
+		if (clientHeight === size.h && clientWidth === size.w) {
+			centerRef.current = boardPoint(middle())
+		}
+	}
+	const onResize = useEffectEvent((to: typeof size) => {
+		// What was in the middle stays there when a list opens under the board, or a phone is turned.
+		if (settledRef.current) {
+			anchorRef.current = { board: centerRef.current, screen: middle(to) }
+			hold(centerRef.current, middle(to))
+		}
+		setSize(to)
+	})
 	useLayoutEffect(() => {
 		const view = scrollerRef.current!
-		const observer = new ResizeObserver(() => setSize({ h: view.clientHeight, w: view.clientWidth }))
+		const observer = new ResizeObserver(() => onResize({ h: view.clientHeight, w: view.clientWidth }))
 		observer.observe(view)
 		return () => observer.disconnect()
 	}, [])
@@ -339,7 +364,7 @@ export function BoardViewport({ children, controls, grid, home, legend, message,
 	useLayoutEffect(() => {
 		if (size.w && !settledRef.current) {
 			settledRef.current = true
-			hold(homeRef.current, middle())
+			hold(centerRef.current, middle())
 		}
 		else if (anchorRef.current) {
 			hold(anchorRef.current.board, anchorRef.current.screen)
@@ -391,8 +416,8 @@ export function BoardViewport({ children, controls, grid, home, legend, message,
 		</div>
 	)
 	return (
-		<div className="relative size-full min-h-0 min-w-0 bg-kairo-canvas">
-			<div className="size-full touch-pan-x touch-pan-y overflow-auto overscroll-contain" ref={scrollerRef}>
+		<div className="@container-size relative size-full min-h-0 min-w-0 bg-kairo-canvas">
+			<div className="size-full touch-pan-x touch-pan-y overflow-auto overscroll-contain" onScroll={onScroll} ref={scrollerRef}>
 				<div className="grid min-h-full w-fit min-w-full place-content-center p-3 pb-14" style={{ '--cell': `${cell}px` } as CSSProperties}>
 					{rulers
 						? (
@@ -407,7 +432,12 @@ export function BoardViewport({ children, controls, grid, home, legend, message,
 				</div>
 			</div>
 			<div className="pointer-events-none absolute inset-x-2 top-2 z-40 grid place-items-center">{message}</div>
-			<div className="pointer-events-none absolute inset-x-2 bottom-2 z-40 flex items-end justify-between gap-2">
+			{/* On a phone held upright, an open list leaves a strip of the board, and these would cover most of it. */}
+			<div className="
+				pointer-events-none absolute inset-x-2 bottom-2 z-40 flex items-end justify-between gap-2
+				portrait:[@container(height<13rem)]:hidden
+			"
+			>
 				{legend}
 				<div className="pointer-events-auto ml-auto flex shrink-0 items-center gap-1.5">
 					{controls}
@@ -419,6 +449,7 @@ export function BoardViewport({ children, controls, grid, home, legend, message,
 						<Button aria-label="缩小" onClick={() => zoomTo(cell / 1.3)} size="icon-sm" variant="ghost"><PixelMinusIcon className="size-3.5" /></Button>
 						<Button className="px-1.5" onClick={() => zoomTo(whole)} size="sm" variant="ghost">全图</Button>
 						<Button aria-label="放大" onClick={() => zoomTo(cell * 1.3)} size="icon-sm" variant="ghost"><PixelPlusIcon className="size-3.5" /></Button>
+						<FullScreenButton />
 					</div>
 				</div>
 			</div>

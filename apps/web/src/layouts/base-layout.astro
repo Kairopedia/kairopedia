@@ -140,7 +140,7 @@ const FOOTER_LINKS = [
 ---
 
 <!doctype html>
-<html lang="zh-CN">
+<html class="has-data-cover:overflow-hidden has-data-cover:overscroll-none" lang="zh-CN">
 	<head>
 		<meta charset="utf-8" />
 		<meta content="width=device-width, initial-scale=1" name="viewport" />
@@ -159,11 +159,23 @@ const FOOTER_LINKS = [
 			<script set:html={JSON.stringify(jsonLd)} type="application/ld+json" is:inline />
 		)}
 	</head>
-	<body class="relative isolate flex min-h-screen flex-col bg-kairo-surface bg-[linear-gradient(var(--kairo-canvas),var(--kairo-canvas))]">
+	<body
+		class="
+			group/page relative isolate flex min-h-screen flex-col bg-kairo-surface bg-[linear-gradient(var(--kairo-canvas),var(--kairo-canvas))]
+			has-data-cover:bg-kairo-paper has-data-cover:bg-none
+		"
+	>
+		{/* While the layout planner fills the window, it carries data-cover, and the rest of the page neither shows nor scrolls. */}
 		{/* Past the end of the page, Safari 26 fills the strip under its toolbar with body's background-color, so that
 			color is the footer's and an image paints the page canvas. Safari also fills the status bar with it unless a
 			fixed element touches the top edge; this one paints nothing (bg-clip-text) and keeps the status bar canvas. */}
-		<div aria-hidden="true" class="pointer-events-none fixed inset-x-0 top-0 z-40 h-3 bg-kairo-canvas bg-clip-text"></div>
+		<div
+			class="
+				pointer-events-none fixed inset-x-0 top-0 z-40 h-3 bg-kairo-canvas bg-clip-text
+				group-has-data-[cover=screen]/page:bg-kairo-paper
+			"
+			aria-hidden="true"
+		/>
 		<a
 			class="
 				sr-only
@@ -172,7 +184,12 @@ const FOOTER_LINKS = [
 			href="#main-content"
 		>跳到主要内容</a>
 		<!-- Frosted sticky topbar: content sections open as dropdown panels -->
-		<header class="sticky top-0 z-30 border-b border-kairo-border-hairline bg-kairo-canvas/88 backdrop-blur-md">
+		<header
+			class="
+				sticky top-0 z-30 border-b border-kairo-border-hairline bg-kairo-canvas/88 backdrop-blur-md
+				group-has-data-[cover=screen]/page:hidden
+			"
+		>
 			<div class="
 				mx-auto flex h-13 w-full max-w-5xl items-center justify-between gap-3 px-4
 				sm:h-14 sm:px-6
@@ -263,6 +280,7 @@ const FOOTER_LINKS = [
 		<footer
 			class="
 				relative isolate mt-14 overflow-hidden border-t border-kairo-border-hairline bg-kairo-surface
+				group-has-data-cover/page:hidden
 				before:absolute before:inset-0 before:-z-10 before:bg-kairo-border-hairline before:mask-[url(/pixel/footer-pattern.svg)] before:mask-size-[320px_320px] before:content-['']
 			"
 		>

@@ -9,8 +9,8 @@ import type { ComboTarget, PlannerGame, Target } from '@/lib/layout-game'
 import type { Board, PlannerPlan, Tile } from '@/lib/layout-plan'
 
 import { alignedLift, findStranded, overlaps, stationMap, stepOf } from '@kairopedia/schema/grid'
-import { ACCENT_STYLE, Button, cn, Kbd, PixelChevronDownIcon, PixelChevronLeftIcon, PixelRedoIcon, PixelUndoIcon, Popover, PopoverPopup, PopoverTrigger, Tabs, TabsList, TabsPanel, TabsTab } from '@kairopedia/ui'
-import { useEffect, useEffectEvent, useMemo, useRef, useState, useSyncExternalStore } from 'react'
+import { ACCENT_STYLE, Button, cn, Kbd, PixelChevronDownIcon, PixelChevronLeftIcon, PixelChevronUpIcon, PixelRedoIcon, PixelUndoIcon, Popover, PopoverPopup, PopoverTrigger, Tabs, TabsList, TabsPanel, TabsTab } from '@kairopedia/ui'
+import { useEffect, useEffectEvent, useMemo, useRef, useState } from 'react'
 
 import { ConfirmDialog } from '@/components/confirm-dialog'
 import { LookToggle } from '@/components/layout-board'
@@ -27,14 +27,7 @@ import { blocksLowerFloor, counts, fits, moveRestriction } from '@/lib/layout-pl
 import { restaurantFloor, terrainChange } from '@/lib/layout-terrain'
 import { boxOf, homeCell } from '@/lib/layout-view'
 import { usePlan } from '@/lib/use-plan'
-
-const WIDE = '(min-width: 80rem)'
-
-function onWidth(update: () => void) {
-	const query = matchMedia(WIDE)
-	query.addEventListener('change', update)
-	return () => query.removeEventListener('change', update)
-}
+import { useBeside, useMedia } from '@/lib/use-screen'
 
 const arrowKeys: Record<string, Point> = {
 	ArrowDown: { x: 0, y: 1 },
@@ -103,7 +96,12 @@ export function Editor({ draft, game, look, onLeave, onLook, onTurnPage, plan: o
 	const [tab, setTab] = useState('goals')
 	const [notice, setNotice] = useState<{ bad: boolean, text: string }>()
 	const [pending, setPending] = useState<PlannerPlan>()
-	const wide = useSyncExternalStore(onWidth, () => matchMedia(WIDE).matches)
+	// Under the board the lists take room from it, so they fold away. An empty board has nothing to show yet.
+	const [lists, setLists] = useState<'folded' | 'full' | 'half'>(plan.tiles.length === 0 && !target ? 'half' : 'folded')
+	const beside = useBeside()
+	const folded = !beside && lists === 'folded'
+	const covered = !beside && lists === 'full'
+	const wide = useMedia('(width >= 80rem)')
 	const rootRef = useRef<HTMLDivElement>(null)
 	const viewRef = useRef<ViewportHandle>(null)
 	const accent = ACCENT_STYLE[game.accent].buttonVariant
@@ -159,6 +157,10 @@ export function Editor({ draft, game, look, onLeave, onLook, onTurnPage, plan: o
 		reset()
 		setMode(next)
 		say('')
+		// Whatever is in hand is for the board.
+		if (next.kind !== 'select') {
+			setLists('folded')
+		}
 	}
 	const hold = (key?: string) => choose(key ? { key, kind: 'place', turns: 0 } : { kind: 'select' })
 
@@ -295,7 +297,10 @@ export function Editor({ draft, game, look, onLeave, onLook, onTurnPage, plan: o
 		apply(next)
 	}
 
+	/** Takes a list off the board that covers it, so the board can show what happens there. */
+	const showBoard = () => setLists(now => now === 'full' ? 'half' : now)
 	const focusOn = (index?: number) => {
+		showBoard()
 		setFocused(index)
 		const state = index === undefined ? undefined : states[index]
 		const members = state?.found[0]?.members ?? state?.members ?? []
@@ -306,6 +311,7 @@ export function Editor({ draft, game, look, onLeave, onLook, onTurnPage, plan: o
 		}
 	}
 	const complete = ({ goal, index }: ComboTarget) => {
+		showBoard()
 		const range = game.range!
 		const result = completeGoal(game, plan, goal, viewRef.current?.center() ?? homeCell(plan, game.anchor))
 		// A room map starts as one zone and leaves nowhere to draw another.
@@ -481,191 +487,200 @@ export function Editor({ draft, game, look, onLeave, onLook, onTurnPage, plan: o
 							</span>
 						)
 					: (
-							<button className="cursor-pointer" onClick={() => setTab('results')} title="看结果" type="button">
+							<button
+								onClick={() => {
+									setTab('results')
+									setLists('half')
+								}}
+								className="cursor-pointer"
+								title="看结果"
+								type="button"
+							>
 								<Summary game={game} plan={plan} states={states} />
 							</button>
 						)
 
 	return (
 		<Tabs
-			className="
-				-mx-4 -mt-5 gap-0 bg-kairo-paper
-				sm:-mx-6 sm:-mt-7
-				lg:mx-[calc((100%-min(100vw-4rem,84rem))/2)] lg:mt-0 lg:grid lg:h-[calc(100dvh-5.5rem)] lg:min-h-136 lg:grid-cols-[18rem_minmax(0,1fr)] lg:grid-rows-[auto_auto_minmax(0,1fr)_auto] lg:overflow-hidden lg:pixel-window
-				xl:grid-cols-[18rem_minmax(0,1fr)_18rem]
-			"
+			className={cn(
+				'grid size-full gap-0 bg-kairo-paper',
+				beside
+					? 'grid-cols-[18rem_minmax(0,1fr)] grid-rows-[auto_minmax(0,1fr)_auto]'
+					: 'grid-cols-[minmax(0,1fr)] grid-rows-[auto_minmax(0,1fr)_auto_fit-content(min(55%,29rem))]',
+				// Behind a list the board is as small as it can get, so what it is asked to show there stays in view.
+				covered && 'grid-rows-[auto_minmax(0,1fr)_auto_min(55%,29rem)]',
+				wide && 'grid-cols-[18rem_minmax(0,1fr)_18rem]',
+			)}
 			onValueChange={(value) => {
 				setTab(value as string)
-				if (!matchMedia('(min-width: 64rem)').matches) {
-					onTurnPage()
-				}
+				setLists('half')
 			}}
 			ref={rootRef}
-			value={shown}
+			value={folded ? null : shown}
 		>
-			{/* On a phone the board stays under the site's bar while the lists scroll past it. */}
 			<div className="
-				sticky top-13 z-20 flex flex-col border-b border-kairo-border-hairline bg-kairo-paper
-				sm:top-14
-				lg:contents
+				col-span-full flex items-center gap-1.5 border-b border-kairo-border-hairline px-3 py-2
+				sm:gap-2
 			"
 			>
-				<div className="
-					flex items-center gap-1.5 border-b border-kairo-border-hairline px-3 py-2
-					sm:gap-2
-					lg:col-span-full
-				"
+				<Button aria-label="回到开始页" className="-ml-1.5" onClick={leave} size="icon" title="回到开始页" variant="ghost"><PixelChevronLeftIcon className="size-4" /></Button>
+				<MapMenu game={game} onClear={clear} onSwitch={goTo} plan={plan} />
+				<Button aria-keyshortcuts="Control+Z Meta+Z" aria-label="撤销" disabled={!canUndo} onClick={() => travel(undo)} size="icon" title="撤销（Ctrl / ⌘ + Z）" variant="ghost"><PixelUndoIcon className="size-4" /></Button>
+				<Button aria-keyshortcuts="Control+Shift+Z Meta+Shift+Z Control+Y" aria-label="重做" disabled={!canRedo} onClick={() => travel(redo)} size="icon" title="重做（Ctrl / ⌘ + Shift + Z）" variant="ghost"><PixelRedoIcon className="size-4" /></Button>
+				<span
+					className={cn('ml-auto text-xs', saved === false
+						? 'text-kairo-rose-deep'
+						: `
+							text-kairo-ink-muted
+							max-sm:hidden
+						`)}
+					role="status"
 				>
-					<Button aria-label="回到开始页" className="-ml-1.5" onClick={leave} size="icon" title="回到开始页" variant="ghost"><PixelChevronLeftIcon className="size-4" /></Button>
-					<MapMenu game={game} onClear={clear} onSwitch={goTo} plan={plan} />
-					<Button aria-keyshortcuts="Control+Z Meta+Z" aria-label="撤销" disabled={!canUndo} onClick={() => travel(undo)} size="icon" title="撤销（Ctrl / ⌘ + Z）" variant="ghost"><PixelUndoIcon className="size-4" /></Button>
-					<Button aria-keyshortcuts="Control+Shift+Z Meta+Shift+Z Control+Y" aria-label="重做" disabled={!canRedo} onClick={() => travel(redo)} size="icon" title="重做（Ctrl / ⌘ + Shift + Z）" variant="ghost"><PixelRedoIcon className="size-4" /></Button>
-					<span
-						className={cn('ml-auto text-xs', saved === false
-							? 'text-kairo-rose-deep'
-							: `
-								text-kairo-ink-muted
-								max-sm:hidden
-							`)}
-						role="status"
-					>
-						{saved === undefined ? '' : saved ? '自动存在这台设备' : '没存上，请复制链接留底'}
-					</span>
-					<Button
-						onClick={() => {
-							settle()
-							history.pushState({ building: true, mine: true }, '')
-							setBuilding(true)
-							onTurnPage()
-						}}
-						className="max-sm:ml-auto"
-						variant={accent}
-					>
-						照着搭
-						<span className="max-sm:hidden"> / 分享</span>
-					</Button>
-				</div>
-				<div className="
-					h-[40svh] min-h-60
-					lg:col-start-2 lg:row-span-2 lg:row-start-2 lg:h-auto lg:min-h-0
-				"
+					{saved === undefined ? '' : saved ? '自动存在这台设备' : '没存上，请复制链接留底'}
+				</span>
+				<Button
+					onClick={() => {
+						settle()
+						history.pushState({ building: true, mine: true }, '')
+						setBuilding(true)
+						onTurnPage()
+					}}
+					className="max-sm:ml-auto"
+					variant={accent}
 				>
-					<Stage
-						message={(
-							<div role="status">
-								{notice && (
-									<p className={cn(
-										'rounded-[5px] border px-3 py-1.5 text-xs shadow-[0_1px_0_0_var(--kairo-ledge)]',
-										notice.bad
-											? 'border-kairo-rose/40 bg-kairo-rose-soft text-kairo-rose-deep'
-											: 'border-kairo-border-hairline bg-kairo-paper text-kairo-ink',
-									)}
-									>
-										{notice.text}
-									</p>
+					照着搭
+					<span className="max-sm:hidden"> / 分享</span>
+				</Button>
+			</div>
+			<div className={cn('row-start-2 min-h-0', beside ? 'col-start-2' : 'col-start-1', covered && 'invisible')}>
+				<Stage
+					message={(
+						<div role="status">
+							{notice && (
+								<p className={cn(
+									'rounded-[5px] border px-3 py-1.5 text-xs shadow-[0_1px_0_0_var(--kairo-ledge)]',
+									notice.bad
+										? 'border-kairo-rose/40 bg-kairo-rose-soft text-kairo-rose-deep'
+										: 'border-kairo-border-hairline bg-kairo-paper text-kairo-ink',
 								)}
-							</div>
-						)}
-						onPick={(next) => {
-							setSelection(next)
-							setFocused(undefined)
-							say('')
-						}}
-						acceptsBox={(from, to) => typeof draw(from, to) !== 'string'}
-						conflicts={conflicts}
-						controls={onLook && <LookToggle look={look} onLook={onLook} />}
-						faded={faded}
-						floors={mode.kind === 'floors' ? floors : undefined}
-						footprint={footprint}
-						game={game}
-						key={preset?.id ?? `${grid.w} ${grid.h}`}
-						look={look}
-						mode={mode}
-						onBox={drawBox}
-						onGrab={grab}
-						onMove={move}
-						onPlace={putAt}
-						outlines={outlines}
-						plan={plan}
-						range={isStore(plan) ? undefined : game.range}
-						selection={selection}
-						stranded={stranded}
-						viewRef={viewRef}
-					/>
-				</div>
-				<div className="
-					flex min-h-13 items-center gap-3 border-t border-kairo-border-hairline px-3 py-1.5
-					lg:col-start-2 lg:row-start-4
-				"
+								>
+									{notice.text}
+								</p>
+							)}
+						</div>
+					)}
+					onPick={(next) => {
+						setSelection(next)
+						setFocused(undefined)
+						setLists('folded')
+						say('')
+					}}
+					acceptsBox={(from, to) => typeof draw(from, to) !== 'string'}
+					conflicts={conflicts}
+					controls={onLook && <LookToggle look={look} onLook={onLook} />}
+					faded={faded}
+					floors={mode.kind === 'floors' ? floors : undefined}
+					footprint={footprint}
+					game={game}
+					key={preset?.id ?? `${grid.w} ${grid.h}`}
+					look={look}
+					mode={mode}
+					onBox={drawBox}
+					onGrab={grab}
+					onMove={move}
+					onPlace={putAt}
+					outlines={outlines}
+					plan={plan}
+					range={isStore(plan) ? undefined : game.range}
+					selection={selection}
+					stranded={stranded}
+					viewRef={viewRef}
+				/>
+			</div>
+			<div
+				className={cn(`
+					row-start-3 flex min-h-13 items-center gap-3 border-t border-kairo-border-hairline px-3 py-1.5
+					empty:hidden
+				`, beside ? 'col-start-2' : 'col-start-1', covered && 'invisible')}
+			>
+				<Inspector
+					onZone={(patch) => {
+						const { index } = selection as { index: number }
+						const zone = { ...zones[index]!, ...patch }
+						const next = { ...plan, zones: zones.with(index, zone) }
+						if (patch.label === undefined) {
+							apply(next)
+						}
+						else {
+							change(next, `label ${index}`)
+						}
+					}}
+					floors={floors}
+					game={game}
+					look={look}
+					mode={mode}
+					onDone={() => choose({ kind: 'select' })}
+					onOpenArea={openArea}
+					onRemove={remove}
+					onTurn={turn}
+					plan={plan}
+					selection={selection}
+					trouble={picked && conflicts.has(picked) ? piecesOn(game, plan).has(picked.key) ? misfit(game, plan, picked, (selection as { index: number }).index) : '图鉴里已经没有它了。' : undefined}
+					warning={picked && stranded.get(picked)}
 				>
-					<Inspector
-						onZone={(patch) => {
-							const { index } = selection as { index: number }
-							const zone = { ...zones[index]!, ...patch }
-							const next = { ...plan, zones: zones.with(index, zone) }
-							if (patch.label === undefined) {
-								apply(next)
-							}
-							else {
-								change(next, `label ${index}`)
-							}
-						}}
-						floors={floors}
-						game={game}
-						look={look}
-						mode={mode}
-						onDone={() => choose({ kind: 'select' })}
-						onOpenArea={openArea}
-						onRemove={remove}
-						onTurn={turn}
-						plan={plan}
-						selection={selection}
-						trouble={picked && conflicts.has(picked) ? piecesOn(game, plan).has(picked.key) ? misfit(game, plan, picked, (selection as { index: number }).index) : '图鉴里已经没有它了。' : undefined}
-						warning={picked && stranded.get(picked)}
-					>
-						{hint}
-					</Inspector>
-				</div>
-				<div className={cn(`
-					px-3 pb-2
-					lg:col-start-1 lg:row-start-2 lg:border-r lg:border-kairo-border-hairline lg:pt-3 lg:pb-0
-				`, tabs.length === 1 && 'hidden')}
-				>
+					{/* An open list leaves the board little room. The hints about the board wait until it is folded. */}
+					{(beside || folded || tiles.length === 0) && hint}
+				</Inspector>
+			</div>
+			<div className={cn('col-start-1 flex min-h-0 flex-col border-kairo-border-hairline', beside
+				? 'row-span-2 row-start-2 border-r'
+				: covered
+					? 'row-span-3 row-start-2 pt-2'
+					: `
+						row-start-4
+						[:empty+&]:border-t [:empty+&]:pt-2
+					`)}
+			>
+				<div className={cn('flex items-center gap-1 px-3', beside ? 'pt-3' : 'pb-2', tabs.length === 1 && 'hidden')}>
 					<TabsList className="
-						flex
+						flex grow
 						*:flex-1
 					"
 					>
-						{tabs.map(({ label, value }) => <TabsTab key={value} value={value}>{label}</TabsTab>)}
+						{tabs.map(({ label, value }) => <TabsTab key={value} onClick={() => value === shown && setLists(folded ? 'half' : 'folded')} value={value}>{label}</TabsTab>)}
 					</TabsList>
+					{!beside && (
+						<Button aria-label={folded ? '展开列表' : '收起列表'} className="-mr-1.5" onClick={() => setLists(folded ? 'half' : 'folded')} size="icon" variant="ghost">
+							{folded ? <PixelChevronUpIcon className="size-4" /> : <PixelChevronDownIcon className="size-4" />}
+						</Button>
+					)}
 				</div>
-			</div>
-			<div
-				className="
-					p-3
-					lg:col-start-1 lg:row-span-2 lg:row-start-3 lg:overflow-y-auto lg:overscroll-contain lg:border-r lg:border-kairo-border-hairline
-				"
-				key={shown}
-			>
-				<TabsPanel value="goals"><GoalList {...actions} first={wanted} game={game} look={look} plan={plan} states={states} /></TabsPanel>
-				<TabsPanel value="pieces">
-					<PieceList game={game} held={mode.kind === 'place' ? mode.key : undefined} key={String(isStore(plan))} look={look} onHold={hold} plan={plan} />
+				<TabsPanel
+					className={cn('min-h-0 flex-1 overflow-y-auto overscroll-contain border-kairo-border-hairline p-3', !beside && 'border-t')}
+					key={shown}
+					// The keyboard of a phone covers half of it, and with that most of a list half as tall.
+					onFocus={event => event.target.matches('[type=search]') && setLists('full')}
+					value={shown}
+					keepMounted
+				>
+					{shown === 'goals' && <GoalList {...actions} first={wanted} game={game} look={look} plan={plan} states={states} />}
+					{shown === 'pieces' && <PieceList game={game} held={mode.kind === 'place' ? mode.key : undefined} key={String(isStore(plan))} look={look} onHold={hold} plan={plan} />}
+					{shown === 'ground' && (
+						<GroundPanel
+							game={game}
+							mode={mode}
+							onMode={choose}
+							onObstacles={() => resetTerrain(!plan.obstacles)}
+							onOpen={areas => goTo(grid, preset, areas)}
+							onReset={() => resetTerrain()}
+							onSections={setSections}
+							plan={plan}
+						/>
+					)}
+					{shown === 'results' && results}
 				</TabsPanel>
-				<TabsPanel value="ground">
-					<GroundPanel
-						game={game}
-						mode={mode}
-						onMode={choose}
-						onObstacles={() => resetTerrain(!plan.obstacles)}
-						onOpen={open => goTo(grid, preset, open)}
-						onReset={() => resetTerrain()}
-						onSections={setSections}
-						plan={plan}
-					/>
-				</TabsPanel>
-				<TabsPanel value="results">{results}</TabsPanel>
 			</div>
-			{wide && <aside aria-label="结果" className="col-start-3 row-span-3 row-start-2 overflow-y-auto overscroll-contain border-l border-kairo-border-hairline p-4">{results}</aside>}
+			{wide && <aside aria-label="结果" className="col-start-3 row-span-2 row-start-2 overflow-y-auto overscroll-contain border-l border-kairo-border-hairline p-4">{results}</aside>}
 			{pending && (
 				<ConfirmDialog action="切换并移除" onClose={() => setPending(undefined)} onConfirm={() => show(pending)} title={`切换到「${titleOf(game, pending)}」？`}>
 					{`那边放不下的会移除：${[

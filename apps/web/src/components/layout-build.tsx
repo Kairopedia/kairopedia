@@ -20,6 +20,7 @@ import { encodePlan } from '@/lib/layout-plan'
 import { visibleTerrain } from '@/lib/layout-terrain'
 import { groundLegend, homeCell, sheetStyle } from '@/lib/layout-view'
 import { formatNumber } from '@/lib/site'
+import { useBeside } from '@/lib/use-screen'
 
 function CopyLink({ game, plan }: { game: PlannerGame, plan: PlannerPlan }) {
 	const [result, setResult] = useState('')
@@ -175,6 +176,7 @@ export function BuildScreen({ game, look, onAdopt, onBack, onLook, plan }: Build
 	const [built, setBuilt] = useState(() => readBuilt(game.id))
 	const [pointed, setPointed] = useState<number>()
 	const [clearing, setClearing] = useState(false)
+	const beside = useBeside()
 	const sheetRef = useRef<HTMLDivElement>(null)
 	const viewRef = useRef<ViewportHandle>(null)
 
@@ -191,7 +193,7 @@ export function BuildScreen({ game, look, onAdopt, onBack, onLook, plan }: Build
 	const total = everySpot.length
 	const count = everySpot.filter(spot => built.has(spot)).length
 	const cost = boards.reduce((sum, item) => sum + costOf(game, item).total, 0)
-	const received = onAdopt && `收到的布局 · ${titleOf(game, plan)}`
+	const received = onAdopt && `收到的布局 · ${game.name} · ${titleOf(game, plan)}`
 	const groups = [...Map.groupBy([...tiles.keys()].toSorted((a, b) => tiles[a]!.y - tiles[b]!.y || tiles[a]!.x - tiles[b]!.x), index => tiles[index]!.key)]
 
 	const keep = (next: Set<string>) => {
@@ -217,73 +219,52 @@ export function BuildScreen({ game, look, onAdopt, onBack, onLook, plan }: Build
 	}
 
 	return (
-		<div className="
-			-mx-4 -mt-5 bg-kairo-paper
-			sm:-mx-6 sm:-mt-7
-			lg:mx-[calc((100%-min(100vw-4rem,84rem))/2)] lg:mt-0 lg:grid lg:h-[calc(100dvh-5.5rem)] lg:min-h-136 lg:grid-cols-[minmax(0,1fr)_23rem] lg:grid-rows-[auto_minmax(0,1fr)] lg:overflow-hidden lg:pixel-window
-		"
+		<div className={cn('grid size-full bg-kairo-paper', beside
+			? 'grid-cols-[minmax(0,1fr)_min(23rem,45%)] grid-rows-[auto_minmax(0,1fr)]'
+			: 'grid-cols-[minmax(0,1fr)] grid-rows-[auto_minmax(0,1fr)_fit-content(50%)]')}
 		>
-			<div className="
-				sticky top-13 z-20 border-b border-kairo-border-hairline bg-kairo-paper
-				sm:top-14
-				lg:contents
-			"
-			>
-				<div className="
-					flex items-center gap-2 border-b border-kairo-border-hairline px-3 py-2
-					lg:col-span-full
-				"
-				>
-					{onAdopt
-						? <Button aria-label="回到开始页" className="-ml-1.5" onClick={onBack} size="icon" title="回到开始页" variant="ghost"><PixelChevronLeftIcon className="size-4" /></Button>
-						: (
-								<Button onClick={onBack} variant="outline">
-									<PixelChevronLeftIcon className="size-3.5" />
-									返回修改
-								</Button>
-							)}
-					{received && (
-						<span className="
-							min-w-0 truncate font-pixel text-xs text-kairo-ink
-							max-sm:hidden
-						"
-						>
-							{received}
-						</span>
-					)}
-					<div className="ml-auto flex shrink-0 items-center gap-2">
-						<CopyLink game={game} plan={plan} />
-						{total > 0 && <SavePicture boards={boards.filter(item => item.tiles.length > 0)} game={game} look={look} />}
-						{onAdopt && <Button onClick={onAdopt} variant={ACCENT_STYLE[game.accent].buttonVariant}>改成我的</Button>}
-					</div>
-				</div>
-				<div className="
-					h-[42svh] min-h-60
-					lg:h-auto lg:min-h-0
-				"
-				>
-					<BoardViewport
-						controls={onLook && <LookToggle look={look} onLook={onLook} />}
-						grid={grid}
-						home={homeCell(board, game.anchor)}
-						key={page}
-						legend={<Legend grounds={[...legend]} />}
-						ref={viewRef}
-						sheetRef={sheetRef}
-						rulers
+			<div className="col-span-full flex items-center gap-2 border-b border-kairo-border-hairline px-3 py-2">
+				{onAdopt
+					? <Button aria-label="回到开始页" className="-ml-1.5" onClick={onBack} size="icon" title="回到开始页" variant="ghost"><PixelChevronLeftIcon className="size-4" /></Button>
+					: (
+							<Button onClick={onBack} variant="outline">
+								<PixelChevronLeftIcon className="size-3.5" />
+								返回修改
+							</Button>
+						)}
+				{received && (
+					<span className="
+						min-w-0 truncate font-pixel text-xs text-kairo-ink
+						max-sm:hidden
+					"
 					>
-						{/* The list offers the same ticks to a keyboard. */}
-						<div className="absolute inset-0 bg-kairo-paper select-none" onClick={onBoard} style={sheetStyle}>
-							<BoardLayers board={board} built={ticked} legend={legend} look={look} picked={pointed} pieces={pieces} terrain={terrain} />
-						</div>
-					</BoardViewport>
+						{received}
+					</span>
+				)}
+				<div className="ml-auto flex shrink-0 items-center gap-2">
+					<CopyLink game={game} plan={plan} />
+					{total > 0 && <SavePicture boards={boards.filter(item => item.tiles.length > 0)} game={game} look={look} />}
+					{onAdopt && <Button onClick={onAdopt} variant={ACCENT_STYLE[game.accent].buttonVariant}>改成我的</Button>}
 				</div>
 			</div>
-			<div className="
-				flex flex-col gap-4 p-4
-				lg:overflow-y-auto lg:overscroll-contain lg:border-l lg:border-kairo-border-hairline
-			"
-			>
+			<div className="min-h-0">
+				<BoardViewport
+					controls={onLook && <LookToggle look={look} onLook={onLook} />}
+					grid={grid}
+					home={homeCell(board, game.anchor)}
+					key={page}
+					legend={<Legend grounds={[...legend]} />}
+					ref={viewRef}
+					sheetRef={sheetRef}
+					rulers
+				>
+					{/* The list offers the same ticks to a keyboard. */}
+					<div className="absolute inset-0 bg-kairo-paper select-none" onClick={onBoard} style={sheetStyle}>
+						<BoardLayers board={board} built={ticked} legend={legend} look={look} picked={pointed} pieces={pieces} terrain={terrain} />
+					</div>
+				</BoardViewport>
+			</div>
+			<div className={cn('flex flex-col gap-4 overflow-y-auto overscroll-contain border-kairo-border-hairline p-4', beside ? 'border-l' : 'border-t')}>
 				<div className="flex flex-col gap-2">
 					{received && (
 						<p className="
