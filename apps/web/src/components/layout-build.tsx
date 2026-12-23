@@ -18,7 +18,7 @@ import { costOf, goalName, goalStates, isHarmful, piecesOn, spotOf, titleOf } fr
 import { drawPicture } from '@/lib/layout-picture'
 import { encodePlan } from '@/lib/layout-plan'
 import { visibleTerrain } from '@/lib/layout-terrain'
-import { groundLegend, homeCell, sheetStyle } from '@/lib/layout-view'
+import { groundLegend, homeCell } from '@/lib/layout-view'
 import { formatNumber } from '@/lib/site'
 import { useBeside } from '@/lib/use-screen'
 
@@ -259,7 +259,7 @@ export function BuildScreen({ game, look, onAdopt, onBack, onLook, plan }: Build
 					rulers
 				>
 					{/* The list offers the same ticks to a keyboard. */}
-					<div className="absolute inset-0 bg-kairo-paper select-none" onClick={onBoard} style={sheetStyle}>
+					<div className="absolute inset-0 bg-kairo-paper select-none" onClick={onBoard}>
 						<BoardLayers board={board} built={ticked} legend={legend} look={look} picked={pointed} pieces={pieces} terrain={terrain} />
 					</div>
 				</BoardViewport>

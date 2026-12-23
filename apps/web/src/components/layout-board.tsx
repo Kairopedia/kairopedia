@@ -8,43 +8,42 @@ import type { Board, PlannerPiece, Tile } from '@/lib/layout-plan'
 import { Button, cn, PixelCheckIcon, PixelFullScreenExitIcon, PixelFullScreenIcon, PixelMinusIcon, PixelPlusIcon, Toggle, ToggleGroup } from '@kairopedia/ui'
 import { Fragment, memo, useEffect, useEffectEvent, useImperativeHandle, useLayoutEffect, useMemo, useRef, useState } from 'react'
 
-import { arrows, BLOCKED, blockedName, categoryColor, groundPatches, highlight, isMirrored, namesBlocked, patches, place } from '@/lib/layout-view'
+import { arrows, BLOCKED, blockedName, categoryColor, frame, groundPatches, highlight, isMirrored, namesBlocked, patches, place, sheetStyle } from '@/lib/layout-view'
 import { toggleFullScreen, useFullScreen } from '@/lib/use-screen'
+
+/** Each has paper of its own under its color. Where two meet, both cover the line, and their colors would mix there. */
+function Patch({ box, children, className }: { box: Rect, children: ReactNode, className: string }) {
+	return (
+		<div className="absolute bg-kairo-paper" style={frame(box)}>
+			<div className={cn('grid size-full place-items-center overflow-hidden text-center text-[clamp(8px,calc(var(--cell)*.24),12px)]/tight', className)}>
+				{/* Clear of the lines, which are drawn over the ground. */}
+				<span className="z-1">{children}</span>
+			</div>
+		</div>
+	)
+}
 
 interface GroundProps {
 	bare?: boolean | undefined
 	legend: Map<string, string>
-	open?: string[] | undefined
 	terrain: Preset
 }
 
-const Ground = memo(({ bare, legend, open, terrain }: GroundProps) => {
-	const closed = useMemo(() => terrain.areas?.filter(area => !open?.includes(area.id)) ?? [], [open, terrain])
+const Ground = memo(({ bare, legend, terrain }: GroundProps) => {
 	const grounds = useMemo(() => groundPatches(terrain, legend), [legend, terrain])
 	const blocked = useMemo(() => patches(terrain.blocked), [terrain])
 	const named = namesBlocked(terrain)
 	return (
 		<>
 			{grounds.map(({ label, ...box }) => (
-				<div
-					className={cn('absolute grid place-items-center overflow-hidden text-center text-[clamp(8px,calc(var(--cell)*.24),12px)]/tight text-kairo-ink-muted', legend.get(label) ?? 'bg-kairo-ink/5')}
-					key={`${box.x}-${box.y}`}
-					style={place(box)}
-				>
+				<Patch box={box} className={cn('text-kairo-ink-muted', legend.get(label) ?? 'bg-kairo-ink/5')} key={`${box.x}-${box.y}`}>
 					{!bare && !legend.has(label) && label}
-				</div>
+				</Patch>
 			))}
-			{closed.flatMap(area => area.rects.map(box => (
-				<div className="absolute border border-kairo-paper/60 bg-kairo-ink/20" key={`${area.id}-${box.x}-${box.y}`} style={place(box)} />
-			)))}
 			{blocked.map(({ label, ...box }) => (
-				<div
-					className={cn('absolute grid place-items-center overflow-hidden text-center text-[clamp(8px,calc(var(--cell)*.24),12px)]/tight text-kairo-ink', BLOCKED)}
-					key={`${box.x}-${box.y}`}
-					style={place(box)}
-				>
+				<Patch box={box} className={cn('text-kairo-ink', BLOCKED)} key={`${box.x}-${box.y}`}>
 					{!bare && blockedName(label, named)}
-				</div>
+				</Patch>
 			))}
 		</>
 	)
@@ -88,9 +87,9 @@ const TileView = memo(({ bare, built, conflict, faded, look, picked, piece, stra
 		const { body, gate } = tile.plot
 		const cells = [...body, ...gate].map((i, n) => ({ gate: n >= body.length, x: i % tile.w, y: Math.floor(i / tile.w) }))
 		return (
-			<div className={cn('pointer-events-none absolute z-10', faded && 'opacity-30')} style={place(tile)}>
+			<div className={cn('pointer-events-none absolute z-10', faded && 'opacity-30')} style={frame(tile)}>
 				{cells.map(({ gate: entry, x, y }) => (
-					<div className={cn('absolute', entry ? 'bg-amber-200' : 'bg-emerald-200', ring)} key={`${x}-${y}`} style={place({ h: 1, w: 1, x, y })} />
+					<div className={cn('absolute', entry ? 'bg-amber-200' : 'bg-emerald-200', ring)} key={`${x}-${y}`} style={frame({ h: 1, w: 1, x, y })} />
 				))}
 				<div className="absolute inset-0 grid place-items-center">{art}</div>
 			</div>
@@ -99,13 +98,13 @@ const TileView = memo(({ bare, built, conflict, faded, look, picked, piece, stra
 	const drawn = look === 'image' && !!piece?.image
 	return (
 		<div
-			className={cn('absolute z-20 cursor-pointer p-px', faded && 'opacity-30', picked && 'touch-none')}
-			style={place(tile)}
+			className={cn('absolute z-20 cursor-pointer p-(--line)', faded && 'opacity-30', ring && 'z-21', picked && 'touch-none')}
+			style={frame(tile)}
 			title={bare ? undefined : piece?.label}
 		>
 			<div
 				className={cn(
-					'relative grid size-full place-items-center overflow-hidden rounded-[3px] inset-ring inset-ring-kairo-ink/15',
+					'relative grid size-full place-items-center overflow-hidden rounded-[3px] ring ring-kairo-border-soft',
 					drawn && (picked ? 'bg-kairo-sky-soft' : 'bg-kairo-surface/70'),
 					built && 'opacity-35',
 					ring,
@@ -144,26 +143,12 @@ interface LayersProps {
 /** Everything that lies on a board: ground, zones and pieces. */
 export const BoardLayers = memo(({ bare, board, built, conflicts, faded, legend, look, picked, pickedZone, pieces, stranded, terrain }: LayersProps) => (
 	<>
-		{terrain && <Ground bare={bare} legend={legend} open={board.open} terrain={terrain} />}
-		{board.zones.map((zone, index) => (
-			<Fragment key={`${zone.x}-${zone.y}`}>
-				<div
-					className={cn(
-						'pointer-events-none absolute z-10 rounded-[3px] border-2 border-dashed border-kairo-violet bg-kairo-violet/10',
-						index === pickedZone && 'border-solid border-kairo-violet-deep',
-					)}
-					style={place(zone)}
-				/>
-				{!bare && (
-					// The name sits on the border, clear of the pieces inside.
-					<div className="pointer-events-none absolute z-30 flex items-center px-1" style={place({ ...zone, h: 0 })}>
-						<span className="truncate rounded-[3px] bg-kairo-violet-soft px-1 text-[10px]/4 text-kairo-violet-deep">
-							{[zone.label, zone.floorKey && pieces.get(zone.floorKey)?.label].filter(Boolean).join(' · ')}
-						</span>
-					</div>
-				)}
-			</Fragment>
-		))}
+		{terrain && <Ground bare={bare} legend={legend} terrain={terrain} />}
+		{!bare && <div className="pointer-events-none absolute inset-0 -right-(--line) -bottom-(--line) opacity-25" style={sheetStyle} />}
+		{terrain?.areas?.filter(({ id }) => !board.open?.includes(id)).flatMap(({ id, rects }) => rects.map(rect => (
+			<div className="absolute border border-kairo-paper bg-kairo-ink/20" key={`${id}-${rect.x}-${rect.y}`} style={frame(rect)} />
+		)))}
+		{board.zones.map(zone => <div className="pointer-events-none absolute z-10 bg-kairo-violet/10" key={`${zone.x}-${zone.y}`} style={frame(zone)} />)}
 		{board.tiles.map((tile, index) => (
 			<TileView
 				bare={bare}
@@ -178,6 +163,26 @@ export const BoardLayers = memo(({ bare, board, built, conflicts, faded, legend,
 				tile={tile}
 			/>
 		))}
+		{/* Over the pieces, since those along the edge of a zone lie on the same lines as its border. */}
+		{board.zones.map((zone, index) => (
+			<Fragment key={`${zone.x}-${zone.y}`}>
+				<div
+					className={cn(
+						'pointer-events-none absolute z-20 rounded-[3px] border-2 border-dashed border-kairo-violet',
+						index === pickedZone && 'border-solid border-kairo-violet-deep',
+					)}
+					style={frame(zone)}
+				/>
+				{!bare && (
+					// The name sits on the border, clear of the pieces inside.
+					<div className="pointer-events-none absolute z-30 flex items-center px-1" style={frame({ ...zone, h: 0 })}>
+						<span className="truncate rounded-[3px] bg-kairo-violet-soft px-1 text-[10px]/4 text-kairo-violet-deep">
+							{[zone.label, zone.floorKey && pieces.get(zone.floorKey)?.label].filter(Boolean).join(' · ')}
+						</span>
+					</div>
+				)}
+			</Fragment>
+		))}
 	</>
 ))
 
@@ -189,6 +194,7 @@ export function BoardPreview({ grid, ...layers }: { grid: Board['grid'] } & Omit
 			<div
 				style={{
 					'--cell': `min(100cqw / ${view.w}, 100cqh / ${view.h}, 32px)`,
+					'--line': '1px',
 					'height': `calc(var(--cell) * ${view.h})`,
 					'width': `calc(var(--cell) * ${view.w})`,
 				} as CSSProperties}
@@ -303,7 +309,10 @@ export function BoardViewport({ children, controls, grid, home, legend, message,
 
 	const margin = EDGE + (rulers ? RULER : 0)
 	const whole = Math.max(4, Math.min((size.w - margin - EDGE) / grid.w, (size.h - margin - FOOT) / grid.h))
-	const cell = zoom ?? (whole < SMALL ? LEGIBLE : Math.min(LARGE, whole))
+	const scale = zoom ?? (whole < SMALL ? LEGIBLE : Math.min(LARGE, whole))
+	// Cells and lines take up whole pixels of the screen. Else the browser blurs the lines, but not the pieces between them.
+	const cell = Math.floor(scale * devicePixelRatio) / devicePixelRatio
+	const line = Math.max(1, Math.floor(devicePixelRatio)) / devicePixelRatio
 
 	const boardPoint = (screen: Point): Point => {
 		const box = sheetRef.current!.getBoundingClientRect()
@@ -372,7 +381,7 @@ export function BoardViewport({ children, controls, grid, home, legend, message,
 		}
 	})
 
-	const pinchRef = useRef<null | { board: Point, cell: number, distance: number }>(null)
+	const pinchRef = useRef<null | { board: Point, distance: number, scale: number }>(null)
 	const onTouch = useEffectEvent((event: TouchEvent) => {
 		const [a, b] = event.touches
 		if (!a || !b) {
@@ -383,14 +392,21 @@ export function BoardViewport({ children, controls, grid, home, legend, message,
 		const screen = { x: (a.clientX + b.clientX) / 2, y: (a.clientY + b.clientY) / 2 }
 		const distance = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY)
 		// The same board point stays between the fingers, so two fingers pan as well as zoom.
-		pinchRef.current ??= { board: boardPoint(screen), cell, distance }
-		zoomTo(pinchRef.current.cell * distance / pinchRef.current.distance, screen, pinchRef.current.board)
+		pinchRef.current ??= { board: boardPoint(screen), distance, scale }
+		zoomTo(pinchRef.current.scale * distance / pinchRef.current.distance, screen, pinchRef.current.board)
 	})
+	const wheelRef = useRef(home)
 	const onWheel = useEffectEvent((event: WheelEvent) => {
 		// Trackpads report a pinch as a wheel with Control held.
 		if (event.ctrlKey || event.metaKey) {
 			event.preventDefault()
-			zoomTo(cell * Math.exp(-event.deltaY / 200), { x: event.clientX, y: event.clientY })
+			const screen = { x: event.clientX, y: event.clientY }
+			const board = boardPoint(screen)
+			// While the pointer rests, one point is held through all the small steps, or what is rounded off each of them adds up.
+			if (Math.hypot(board.x - wheelRef.current.x, board.y - wheelRef.current.y) * cell > 1) {
+				wheelRef.current = board
+			}
+			zoomTo(scale * Math.exp(-event.deltaY / 200), screen, wheelRef.current)
 		}
 	})
 
@@ -418,7 +434,7 @@ export function BoardViewport({ children, controls, grid, home, legend, message,
 	return (
 		<div className="@container-size relative size-full min-h-0 min-w-0 bg-kairo-canvas">
 			<div className="size-full touch-pan-x touch-pan-y overflow-auto overscroll-contain" onScroll={onScroll} ref={scrollerRef}>
-				<div className="grid min-h-full w-fit min-w-full place-content-center p-3 pb-14" style={{ '--cell': `${cell}px` } as CSSProperties}>
+				<div className="grid min-h-full w-fit min-w-full place-content-center p-3 pb-14" style={{ '--cell': `${cell}px`, '--line': `${line}px` } as CSSProperties}>
 					{rulers
 						? (
 								<div className="grid grid-cols-[auto_1fr]">
@@ -446,9 +462,9 @@ export function BoardViewport({ children, controls, grid, home, legend, message,
 						className="flex items-center rounded-[6px] border border-kairo-border-hairline bg-kairo-paper p-0.5 shadow-[0_1px_0_0_var(--kairo-ledge)]"
 						role="group"
 					>
-						<Button aria-label="缩小" onClick={() => zoomTo(cell / 1.3)} size="icon-sm" variant="ghost"><PixelMinusIcon className="size-3.5" /></Button>
+						<Button aria-label="缩小" onClick={() => zoomTo(scale / 1.3)} size="icon-sm" variant="ghost"><PixelMinusIcon className="size-3.5" /></Button>
 						<Button className="px-1.5" onClick={() => zoomTo(whole)} size="sm" variant="ghost">全图</Button>
-						<Button aria-label="放大" onClick={() => zoomTo(cell * 1.3)} size="icon-sm" variant="ghost"><PixelPlusIcon className="size-3.5" /></Button>
+						<Button aria-label="放大" onClick={() => zoomTo(scale * 1.3)} size="icon-sm" variant="ghost"><PixelPlusIcon className="size-3.5" /></Button>
 						<FullScreenButton />
 					</div>
 				</div>
