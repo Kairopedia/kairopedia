@@ -155,6 +155,10 @@ const FOOTER_LINKS = [
 		<meta content={canonicalUrl} property="og:url" />
 		<meta content="website" property="og:type" />
 		<script set:html={KAIRO_THEME_INIT_SCRIPT} is:inline />
+		{/* Screen pixels per CSS pixel, for pixel-fit in global.css. */}
+		<script is:inline>
+			document.documentElement.style.setProperty('--dpr', devicePixelRatio)
+		</script>
 		{jsonLd && (
 			<script set:html={JSON.stringify(jsonLd)} type="application/ld+json" is:inline />
 		)}

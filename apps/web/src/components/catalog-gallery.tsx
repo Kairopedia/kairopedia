@@ -1,6 +1,8 @@
 import type { AccentColor } from '@kairopedia/schema'
+import type { ReactNode } from 'react'
 
 import type { CatalogGroupView, CatalogRowView } from '@/components/catalog-table'
+import type { CatalogIcon } from '@/lib/catalog-icon'
 import type { CatalogTarget, Relation } from '@/lib/catalog-relations'
 
 import {
@@ -22,13 +24,15 @@ import {
 	PixelChevronRightIcon,
 	Switch,
 } from '@kairopedia/ui'
-import { useMemo, useState } from 'react'
+import { useLayoutEffect, useMemo, useRef, useState } from 'react'
 
+import { CatalogImage } from '@/components/catalog-image'
 import { catalogRelations } from '@/lib/catalog-relations'
 import { catalogSearch } from '@/lib/catalog-search'
 import { hasEntryPage } from '@/lib/entry-page'
 import { formatStatValue } from '@/lib/i18n'
 import { formatNumber } from '@/lib/site'
+import { useMedia } from '@/lib/use-screen'
 
 interface CatalogProps {
 	accent: AccentColor
@@ -111,7 +115,7 @@ export function CatalogGallery({ accent, group, onSelect, rows, showAltNames, sh
 								<span className="truncate">{row.category}</span>
 							</span>
 							{image
-								? <span className="flex min-h-10 grow items-center overflow-x-auto"><img alt="" className="mx-auto max-w-none shrink-0 pixel-art" loading="lazy" {...image} /></span>
+								? <span className="flex min-h-10 grow items-center overflow-x-auto"><CatalogImage className="mx-auto shrink-0" image={image} loading="lazy" /></span>
 								: <span className="my-auto p-2 text-sm font-semibold wrap-anywhere">{row.name}</span>}
 						</span>
 						<span className="flex w-full flex-col gap-1 px-2 pb-2 wrap-anywhere">
@@ -206,6 +210,57 @@ function RelatedEntries({ accent, items, onVisit, query, setQuery }: RelatedEntr
 	)
 }
 
+/** The button under a picture names the size it switches to. */
+const PICTURE_SIZES = { double: '放大 2×', fit: '完整显示', original: '查看原寸' }
+type PictureSize = keyof typeof PICTURE_SIZES
+
+interface EntryPictureProps {
+	children: ReactNode
+	image: CatalogIcon
+	onSizeChange: (size: PictureSize) => void
+	size: PictureSize
+}
+
+/** The picture in an entry's dialog. A phone shrinks one too wide at 2× (see `pixel-fit`), and enlarging it opens a pane to drag it around in. */
+function EntryPicture({ children, image, onSizeChange, size }: EntryPictureProps) {
+	const paneRef = useRef<HTMLDivElement>(null)
+	const [room, setRoom] = useState(Infinity)
+	const shrinks = useMedia('(width < 40rem), (pointer: coarse)') && image.width > room
+	const next = size === 'original' || (shrinks && size === 'fit') ? 'double' : shrinks ? 'fit' : 'original'
+
+	useLayoutEffect(() => {
+		const pane = paneRef.current!
+		const measure = () => setRoom(pane.clientWidth)
+		const observer = new ResizeObserver(measure)
+		measure()
+		observer.observe(pane)
+		return () => observer.disconnect()
+	}, [])
+
+	function resize() {
+		onSizeChange(next)
+		if (shrinks) {
+			// Enlarged, it starts from its middle.
+			requestAnimationFrame(() => {
+				const pane = paneRef.current
+				pane?.scrollTo((pane.scrollWidth - pane.clientWidth) / 2, (pane.scrollHeight - pane.clientHeight) / 2)
+			})
+		}
+	}
+
+	return (
+		<div className="flex flex-col items-center gap-1 bg-kairo-surface py-2">
+			<div className={cn('flex min-h-16 w-full items-center overflow-x-auto', shrinks && size === 'double' && 'max-h-[50dvh] items-start')} ref={paneRef}>
+				<CatalogImage className="mx-auto shrink-0" image={image} style={{ maxWidth: size === 'fit' ? undefined : 'none', zoom: size === 'original' ? 0.5 : 1 }} />
+			</div>
+			<div className="flex items-center gap-4">
+				{children}
+				<Button className="h-8" onClick={resize} size="xs" variant="ghost">{PICTURE_SIZES[next]}</Button>
+			</div>
+		</div>
+	)
+}
+
 interface DetailProps extends CatalogProps {
 	comboLabel: string
 	groups: CatalogGroupView[]
@@ -214,7 +269,7 @@ interface DetailProps extends CatalogProps {
 }
 
 export function CatalogDetail({ accent, comboLabel, group: root, groups, index, onGroundChange, onSelect, rows, showAltNames, showGround }: DetailProps) {
-	const [original, setOriginal] = useState(false)
+	const [size, setSize] = useState<PictureSize>('fit')
 	const [path, setPath] = useState<CatalogTarget[]>([])
 	const [queries, setQueries] = useState<Record<string, string | undefined>>({})
 	const start = { group: root, row: rows[index]! }
@@ -246,11 +301,13 @@ export function CatalogDetail({ accent, comboLabel, group: root, groups, index, 
 	const highlights = summary.filter(item => item !== sameGate && !covered.includes(item) && !conditions.includes(item))
 	const details = fields.filter(item => !summary.includes(item) && !covered.includes(item) && !conditions.includes(item))
 	function visit(item: CatalogTarget) {
-		setOriginal(false)
+		setSize('fit')
 		const ancestor = [start, ...path].findIndex(step => step.row === item.row)
 		setPath(ancestor === -1 ? [...path, item] : path.slice(0, ancestor))
 	}
 	function move(offset: number) {
+		if (size === 'double')
+			setSize('fit')
 		onSelect(rows[(index + rows.length + offset) % rows.length]!)
 	}
 
@@ -324,15 +381,9 @@ export function CatalogDetail({ accent, comboLabel, group: root, groups, index, 
 						</aside>
 					)}
 					{image && (
-						<div className="flex flex-col items-center gap-1 bg-kairo-surface py-2">
-							<div className="flex min-h-16 w-full items-center overflow-x-auto">
-								<img alt="" className="mx-auto max-w-none shrink-0 pixel-art" {...image} style={{ zoom: original ? 0.5 : 1 }} />
-							</div>
-							<div className="flex items-center gap-4">
-								{active.scene && <GroundSwitch checked={showGround} onChange={onGroundChange} />}
-								<Button className="h-8" onClick={() => setOriginal(!original)} size="xs" variant="ghost">{original ? '放大 2×' : '查看原寸'}</Button>
-							</div>
-						</div>
+						<EntryPicture image={image} onSizeChange={setSize} size={size}>
+							{active.scene && <GroundSwitch checked={showGround} onChange={onGroundChange} />}
+						</EntryPicture>
 					)}
 					{highlights.length > 0 && (
 						<dl className="grid auto-cols-fr grid-flow-col divide-x divide-kairo-border-hairline border-b border-kairo-border-hairline py-3 text-center">
@@ -489,7 +540,7 @@ export function CatalogDetail({ accent, comboLabel, group: root, groups, index, 
 					{path.length > 0 && (
 						<Button
 							onClick={() => {
-								setOriginal(false)
+								setSize('fit')
 								setPath(path.slice(0, -1))
 							}}
 							className="h-10 min-w-0 flex-1"
