@@ -665,15 +665,16 @@ export function ComboFinder({ accent = 'amber', bonuses, catalogPath, combos: en
 							<Separator dashed />
 							<div className="flex flex-wrap items-center justify-between gap-2">
 								<div className="flex items-center gap-2.5">
-									<span className="font-pixel text-xs text-kairo-ink">分组</span>
+									<span className="shrink-0 font-pixel text-xs text-kairo-ink">分组</span>
 									<Tabs
 										className="gap-0"
 										onValueChange={value => update({ element: null, group: value === elementGroups[0]?.type ? null : String(value), partner: null })}
 										value={activeGroup.type}
 									>
-										<TabsList variant="segmented">
+										{/* On a phone, long labels take a row each. */}
+										<TabsList className="flex-wrap" variant="segmented">
 											{elementGroups.map(group => (
-												<TabsTab className="px-2.5 py-1" key={group.type} value={group.type} variant="segmented">
+												<TabsTab className="grow px-2.5 py-1" key={group.type} value={group.type} variant="segmented">
 													{`按${group.typeLabel}`}
 												</TabsTab>
 											))}
