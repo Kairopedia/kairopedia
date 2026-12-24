@@ -93,7 +93,11 @@ export function getCatalogGroups(bundle: GameBundle): CatalogGroupView[] {
 			sources: entrySourceSites(catalog.items),
 			stats: [...order].filter(key => usedStats.has(key)).map((key) => {
 				const column = catalog.columns?.[key] ?? CATALOG_STAT_META[key]
-				return { key, label: column?.label ?? key, suffix: column?.suffix ?? '' }
+				// Failing the build keeps a field name from reaching the page as a heading.
+				if (!column) {
+					throw new Error(`No column label for stat "${key}" in ${game.id}/${type}`)
+				}
+				return { key, label: column.label, suffix: column.suffix }
 			}),
 			type,
 			typeLabel: catalog.label ?? CATALOG_TYPE_LABELS[type],

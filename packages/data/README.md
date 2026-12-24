@@ -29,7 +29,7 @@ kairosoft-assets/                 # 私有子模块（© Kairosoft，不适用 C
 
 从游戏文件整理的条目用 `sourceVersion` 写明读的是哪个版本，只写平台和版本号。Switch 版写基础包合并的更新版本，例如 `Switch v7`；Android 版写安装包的版本，例如 `Android 1.6.4`。文件、表名和行号写进 `source`。出处引了游戏文件却没有 `sourceVersion`，或格式不符时，`pnpm validate` 会报错。版本、文件名和行号只供维护者核对，不写入公开备注或列名。页面只从出处中提取 WikiWiki 作品链接。直接读取自游戏文件与语言包的条目以游戏数据本身为准，无需额外人工实机复核。
 
-各图鉴可用 `columns` 按显示顺序为 `stats` 字段指定 `label` 和可选的 `suffix`，例如 `school.json` 的 `cost` 表示升级费用，`research.json` 的 `cost` 表示研究费用。未指定的字段沿用通用列定义。玩法问答另存于 `content/guides/basics/<game-id>.json`。游戏版本、数据表和 ID 写进分类或单条问答的 `source`，不要写进标题、问题或答案。
+各图鉴可用 `columns` 按显示顺序为 `stats` 字段指定 `label` 和可选的 `suffix`，例如 `school.json` 的 `cost` 表示升级费用，`research.json` 的 `cost` 表示研究费用。未指定的字段沿用通用列定义，两处都没有列名时，构建会报错。玩法问答另存于 `content/guides/basics/<game-id>.json`。游戏版本、数据表和 ID 写进分类或单条问答的 `source`，不要写进标题、问题或答案。
 
 图鉴可用 `highlights` 按顺序指定最多两个摘要字段，例如 `"highlights": ["build", "size"]`。字段必须互不重复且在本组 `stats` 中出现。省略时按列顺序取词条的前两个短属性，填 `[]` 可关闭摘要。其余属性仍显示在详情中。
 
