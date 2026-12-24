@@ -1,5 +1,5 @@
 // Renders catalog entry pages on demand, so they don't count against the Workers Free plan's 20,000 static asset files.
-// Everything else is a static asset that Cloudflare serves without running this Worker.
+// Cloudflare serves static assets without running this Worker, and leaves it every path without one.
 // The build moves the pages' shell, each game's part and data from dist/games/entry-shell to ./generated.
 import type { Fields } from './fill.ts'
 
@@ -38,7 +38,10 @@ export default {
 		const [, game, type, id, slash] = /^\/games\/([\w-]+)\/catalog\/([\w-]+)\/([\w-]+)(\/?)$/.exec(url.pathname) ?? []
 		const entry = game && (await loadEntries(game))?.[`${type}/${id}`]
 		if (!entry || (request.method !== 'GET' && request.method !== 'HEAD')) {
-			return env.ASSETS.fetch(request)
+			// Right after a deployment, a new file can be missing for a moment. public/_headers has browsers keep all
+			// they get from /_astro for a year, so a 404 there is sent with the headers of the 404 page instead.
+			const page = await env.ASSETS.fetch(new Request(new URL('/404', url)))
+			return new Response(page.body, { headers: page.headers, status: 404 })
 		}
 		const path = `/games/${game}/catalog/${type}/${id}`
 		if (slash) {
