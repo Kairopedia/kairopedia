@@ -356,7 +356,10 @@ export function CatalogDetail({ accent, comboLabel, group: root, groups, index, 
 							</a>
 						)}
 					</div>
-					<DialogTitle aria-live="polite" className="text-base wrap-anywhere">{active.name}</DialogTitle>
+					<div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+						<DialogTitle aria-live="polite" className="text-base wrap-anywhere">{active.name}</DialogTitle>
+						{active.editions && <span className={badgeVariants({ size: 'sm', variant: 'violet' })}>{active.editions}</span>}
+					</div>
 				</DialogHeader>
 				<DialogBody
 					className="
