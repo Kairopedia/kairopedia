@@ -54,7 +54,7 @@ const heading = `font-pixel text-sm ${style.text}`
 				</header>
 				<Fragment set:html="<!--if image-->" />
 				<div class="flex overflow-x-auto bg-kairo-surface py-3">
-					<img alt={field('name')} class="mx-auto max-w-none shrink-0 pixel-art" height={field('imageHeight')} src={field('image')} width={field('imageWidth')} />
+					<img alt={field('name')} class="mx-auto pixel-fit shrink-0 pixel-art" height={field('imageHeight')} src={field('image')} style={`--art-width:${field('imageWidth')}`} width={field('imageWidth')} />
 				</div>
 				<Fragment set:html="<!--/if image-->" />
 				<Fragment set:html="<!--if unlock-->" />

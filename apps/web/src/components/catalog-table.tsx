@@ -36,6 +36,7 @@ import {
 import { useEffect, useMemo, useState, useSyncExternalStore } from 'react'
 
 import { CatalogDetail, CatalogGallery, GroundSwitch } from '@/components/catalog-gallery'
+import { CatalogImage } from '@/components/catalog-image'
 import { SourceList } from '@/components/source-list'
 import { catalogSearch } from '@/lib/catalog-search'
 import { formatStatValue } from '@/lib/i18n'
@@ -106,8 +107,8 @@ function sortValue(value: number | string | undefined) {
 
 function TableImage({ image }: { image: CatalogIcon }) {
 	return (
-		<span className={image.width > 48 ? 'basis-full overflow-x-auto' : 'mr-1'}>
-			<img alt="" className="max-w-none pixel-art" loading="lazy" {...image} />
+		<span className={image.width > 48 ? 'max-w-full basis-full overflow-x-auto' : 'mr-1'} style={{ width: image.width }}>
+			<CatalogImage image={image} loading="lazy" />
 		</span>
 	)
 }

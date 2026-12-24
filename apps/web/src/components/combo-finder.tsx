@@ -48,6 +48,7 @@ import {
 } from '@kairopedia/ui'
 import { Fragment, useLayoutEffect, useMemo, useRef, useState } from 'react'
 
+import { CatalogImage } from '@/components/catalog-image'
 import { isPairTable } from '@/lib/catalog-results'
 import { catalogSearch } from '@/lib/catalog-search'
 import { COMBO_RATING_LABELS, COMBO_RATING_ORDER } from '@/lib/i18n'
@@ -70,8 +71,8 @@ function ElementLabel({ item }: { item: ComboItemRefView }) {
 	return (
 		<>
 			{item.image && (
-				<span className="max-w-full overflow-x-auto">
-					<img alt="" className="max-w-none pixel-art" loading="lazy" {...item.image} />
+				<span className="max-w-full overflow-x-auto" style={{ width: item.image.width }}>
+					<CatalogImage className="mx-auto" image={item.image} loading="lazy" />
 				</span>
 			)}
 			{item.label}
@@ -351,12 +352,12 @@ function PairSections({ activeVariant, combos, group, onSelect, partnerOrder, ra
 					return (
 						<section className="py-4" key={element.key}>
 							<div className="flex items-center justify-between gap-2">
-								<h2 className="min-w-0">
+								<h2 className={active ? 'min-w-0' : '-ml-2 min-w-0'}>
 									<Button
 										className={`
 											max-w-full font-pixel text-sm
 											has-[img]:h-auto has-[img]:flex-col has-[img]:py-2
-											${active ? '' : '-ml-2 text-kairo-ink'}
+											${active ? '' : 'text-kairo-ink'}
 										`}
 										onClick={() => onSelect(active ? null : element.key)}
 										size="xs"
@@ -418,7 +419,10 @@ function PairSections({ activeVariant, combos, group, onSelect, partnerOrder, ra
 	)
 }
 
-/** One row per combo, for combos that carry a name, an effect, or more than two members. */
+/**
+ * One row per combo, for combos that carry a name, an effect, or more than two members. On a touch screen the
+ * members take at most 60vw, so a wide picture shrinks (see `pixel-fit`) instead of pushing the effect out of sight.
+ */
 function ComboTable({ activeVariant, combos, linkClass, onSelect, plannerPath, ratingLabels, selectedElementKey, showRating }: ResultsProps & {
 	linkClass: string
 	plannerPath: string
@@ -449,6 +453,7 @@ function ComboTable({ activeVariant, combos, linkClass, onSelect, plannerPath, r
 							<div className="
 								col-span-full flex flex-wrap items-center gap-1.5
 								lg:has-[img]:min-w-96
+								sm:pointer-coarse:has-[img]:max-w-[60vw]
 							"
 							>
 								{Array.from(Map.groupBy(combo.items, item => item.key).values(), (group, index) => {
@@ -460,9 +465,9 @@ function ComboTable({ activeVariant, combos, linkClass, onSelect, plannerPath, r
 												: index > 0 && <PixelPlusIcon className="size-3 shrink-0 text-kairo-ink-muted" />}
 											<Button
 												className="
-													font-sans text-xs
+													min-w-0 shrink font-sans text-xs
 													has-[img]:h-auto has-[img]:flex-col has-[img]:py-1.5
-													max-sm:h-auto max-sm:min-h-8 max-sm:min-w-0 max-sm:shrink max-sm:leading-snug max-sm:wrap-anywhere max-sm:whitespace-normal
+													max-sm:h-auto max-sm:min-h-8 max-sm:leading-snug max-sm:wrap-anywhere max-sm:whitespace-normal
 													max-sm:has-[img]:px-1.5
 												"
 												onClick={() => onSelect(selectedElementKey === item.key ? null : item.key)}
