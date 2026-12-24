@@ -1,7 +1,7 @@
 ---
 import type { GetStaticPaths } from 'astro'
 
-import { ACCENT_STYLE, buttonVariants, Card } from '@kairopedia/ui'
+import { ACCENT_STYLE, Badge, buttonVariants, Card } from '@kairopedia/ui'
 import { getCollection } from 'astro:content'
 
 import GameHeader from '@/components/game-header.astro'
@@ -47,7 +47,12 @@ const heading = `font-pixel text-sm ${style.text}`
 						<Fragment set:html="<!--if category-->" /> · {field('category')}<Fragment set:html="<!--/if category-->" />
 						<Fragment set:html="<!--if variant-->" /> · {field('variant')}<Fragment set:html="<!--/if variant-->" />
 					</p>
-					<h2 class="mt-1 text-xl font-semibold text-kairo-ink">{field('name')}</h2>
+					<div class="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1">
+						<h2 class="text-xl font-semibold text-kairo-ink">{field('name')}</h2>
+						<Fragment set:html="<!--if editions-->" />
+						<Badge size="sm" variant="violet">{field('editions')}</Badge>
+						<Fragment set:html="<!--/if editions-->" />
+					</div>
 					<Fragment set:html="<!--if altNames-->" />
 					<p class="mt-1 text-sm text-kairo-ink-muted">{field('altNames')}</p>
 					<Fragment set:html="<!--/if altNames-->" />

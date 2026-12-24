@@ -35,6 +35,7 @@ export const GET: APIRoute<{ bundle: GameBundle }> = ({ props: { bundle } }) => 
 			comboHref: row.total && group.comboPath + row.id,
 			comment: row.editorComment?.text,
 			description: row.description,
+			editions: row.editions,
 			image: row.image?.src,
 			imageHeight: row.image?.height,
 			imageWidth: row.image?.width,
