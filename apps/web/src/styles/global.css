@@ -34,11 +34,11 @@
 }
 
 /*
- * The width of a picture from a game, which is shown at twice its own size. One too wide for its box shrinks
- * to the largest size that shows it in full with each of its pixels a whole number of screen pixels wide.
- * The widest would get only one screen pixel each and leave up to half the box empty, so they fill the box
- * instead. On a 1x screen that is their own size, which is large enough, so only those wider still fill it.
- * --art-width is the img's width attribute; base-layout.astro sets --dpr.
+ * The width of a picture from a game in its entry's dialog and on its entry's page, which show it at twice its own
+ * size. One too wide for its box shrinks to the largest size that shows it in full with each of its pixels a whole
+ * number of screen pixels wide. The widest would get only one screen pixel each and leave up to half the box empty,
+ * so they fill the box instead. On a 1x screen that is their own size, which is large enough, so only those wider
+ * still fill it. --art-width is the img's width attribute; base-layout.astro sets --dpr.
  */
 @utility pixel-fit {
 	--least: 50%;

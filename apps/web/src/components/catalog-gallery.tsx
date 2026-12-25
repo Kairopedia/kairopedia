@@ -1,5 +1,5 @@
 import type { AccentColor } from '@kairopedia/schema'
-import type { ReactNode } from 'react'
+import type { CSSProperties, ReactNode } from 'react'
 
 import type { CatalogGroupView, CatalogRowView } from '@/components/catalog-table'
 import type { CatalogIcon } from '@/lib/catalog-icon'
@@ -62,22 +62,16 @@ function attributes(group: CatalogGroupView, row: CatalogRowView) {
 	return { all, summary }
 }
 
-// Cards stretch to fill their row, and wide art widens its card.
-const cardWidth = `
-	grow basis-34
-	sm:max-w-60 sm:basis-37
-`
-
 export function CatalogGallery({ accent, group, onSelect, rows, showAltNames, showGround, sortKey }: CatalogProps & { sortKey?: string }) {
 	const style = ACCENT_STYLE[accent]
 	const numbers = new Map(group.rows.map((row, i) => [row.id, String(i + 1).padStart(3, '0')]))
-	// Invisible cards after the last one fill out the last row, so its cards stretch no more than a full row's.
-	// The fillers that do not fit wrap onto empty lines, so rows are spaced by each card's top margin instead of a row gap.
+	// 9.25rem leaves room for the largest picture (see CatalogImage). A 320px phone still fits two cards in a row,
+	// and the wider rows on phones leave just enough room for that picture there.
 	return (
 		<div className="
-			-mt-2 flex flex-wrap gap-x-2
-			max-sm:-mx-1
-			sm:-mt-3 sm:gap-x-3
+			grid grid-cols-[repeat(auto-fill,minmax(min(9.25rem,50%-0.25rem),1fr))] gap-2
+			max-sm:-mx-1.5
+			sm:gap-3
 		"
 		>
 			{rows.map((row) => {
@@ -87,16 +81,13 @@ export function CatalogGallery({ accent, group, onSelect, rows, showAltNames, sh
 				const secondary = summary.find(item => item !== primary)
 				return (
 					<button
-						className={cn(cardWidth, `
-							mt-2 flex pixel-window-hover cursor-pointer flex-col overflow-hidden bg-kairo-paper text-left text-kairo-ink
+						className="
+							flex pixel-window-hover cursor-pointer flex-col overflow-hidden bg-kairo-paper text-left text-kairo-ink
 							focus-visible:outline-2 focus-visible:outline-offset-2
-							sm:mt-3
-							sm:has-data-floor:min-w-75.5!
-						`)}
+						"
 						aria-haspopup="dialog"
 						key={row.id}
 						onClick={() => onSelect(row)}
-						style={{ minWidth: `min(100%, ${(image?.width ?? 0) + 8}px)` }}
 						type="button"
 					>
 						<span className={`
@@ -115,7 +106,7 @@ export function CatalogGallery({ accent, group, onSelect, rows, showAltNames, sh
 								<span className="truncate">{row.category}</span>
 							</span>
 							{image
-								? <span className="flex min-h-10 grow items-center"><CatalogImage className="mx-auto shrink-0" image={image} loading="lazy" /></span>
+								? <span className="flex min-h-10 grow items-center justify-center"><CatalogImage className="max-w-full" image={image} /></span>
 								: <span className="my-auto p-2 text-sm font-semibold wrap-anywhere">{row.name}</span>}
 						</span>
 						<span className="flex w-full flex-col gap-1 px-2 pb-2 wrap-anywhere">
@@ -140,8 +131,6 @@ export function CatalogGallery({ accent, group, onSelect, rows, showAltNames, sh
 					</button>
 				)
 			})}
-			{/* More fillers than a row holds cards. */}
-			{Array.from({ length: 8 }, (_, i) => <span aria-hidden="true" className={cardWidth} key={i} />)}
 		</div>
 	)
 }
@@ -227,6 +216,8 @@ function EntryPicture({ children, image, onSizeChange, size }: EntryPictureProps
 	const [room, setRoom] = useState(Infinity)
 	const shrinks = image.width > room
 	const next = size === 'original' || (shrinks && size === 'fit') ? 'double' : shrinks ? 'fit' : 'original'
+	// On a 1x screen, one too wide even at its own size loses lines unless it is smoothed.
+	const smooth = size === 'fit' && image.width / 2 > room
 
 	useLayoutEffect(() => {
 		const pane = paneRef.current!
@@ -251,7 +242,12 @@ function EntryPicture({ children, image, onSizeChange, size }: EntryPictureProps
 	return (
 		<div className="flex flex-col items-center gap-1 bg-kairo-surface py-2">
 			<div className={cn('flex min-h-16 w-full items-center overflow-x-auto', shrinks && size === 'double' && 'max-h-[50dvh] items-start')} ref={paneRef}>
-				<CatalogImage className={cn('mx-auto shrink-0', size === 'double' && 'pixel-art')} image={image} style={{ maxWidth: size === 'fit' ? undefined : 'none', zoom: size === 'original' ? 0.5 : 1 }} />
+				<img
+					alt=""
+					className={cn('mx-auto pixel-fit shrink-0', smooth ? '[@media(min-resolution:2dppx)]:pixel-art' : 'pixel-art')}
+					{...image}
+					style={{ '--art-width': image.width, 'maxWidth': size === 'fit' ? undefined : 'none', 'zoom': size === 'original' ? 0.5 : 1 } as CSSProperties}
+				/>
 			</div>
 			<div className="flex items-center gap-4">
 				{children}
