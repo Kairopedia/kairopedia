@@ -107,8 +107,8 @@ function sortValue(value: number | string | undefined) {
 
 function TableImage({ image }: { image: CatalogIcon }) {
 	return (
-		<span className={image.width > 48 ? 'max-w-full basis-full overflow-x-auto' : 'mr-1'} style={{ width: image.width }}>
-			<CatalogImage image={image} loading="lazy" />
+		<span className={image.width > 48 ? 'max-w-full basis-full' : 'mr-1'} style={{ width: image.width }}>
+			<CatalogImage className="sm:data-floor:max-w-75" image={image} loading="lazy" />
 		</span>
 	)
 }
@@ -482,6 +482,7 @@ export function CatalogTable({ accent = 'amber', comboLabel, gameName, groups: p
 											col-span-full
 											sm:sticky sm:left-0 sm:z-10 sm:max-w-72 sm:min-w-44 sm:bg-kairo-paper sm:wrap-anywhere
 											sm:has-[img]:max-w-96 sm:has-[img]:min-w-56
+											lg:has-[img]:max-w-104
 										"
 										>
 											<div className="flex flex-wrap items-center gap-2">

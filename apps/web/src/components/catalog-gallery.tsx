@@ -32,7 +32,6 @@ import { catalogSearch } from '@/lib/catalog-search'
 import { hasEntryPage } from '@/lib/entry-page'
 import { formatStatValue } from '@/lib/i18n'
 import { formatNumber } from '@/lib/site'
-import { useMedia } from '@/lib/use-screen'
 
 interface CatalogProps {
 	accent: AccentColor
@@ -92,6 +91,7 @@ export function CatalogGallery({ accent, group, onSelect, rows, showAltNames, sh
 							mt-2 flex pixel-window-hover cursor-pointer flex-col overflow-hidden bg-kairo-paper text-left text-kairo-ink
 							focus-visible:outline-2 focus-visible:outline-offset-2
 							sm:mt-3
+							sm:has-data-floor:min-w-75.5!
 						`)}
 						aria-haspopup="dialog"
 						key={row.id}
@@ -115,7 +115,7 @@ export function CatalogGallery({ accent, group, onSelect, rows, showAltNames, sh
 								<span className="truncate">{row.category}</span>
 							</span>
 							{image
-								? <span className="flex min-h-10 grow items-center overflow-x-auto"><CatalogImage className="mx-auto shrink-0" image={image} loading="lazy" /></span>
+								? <span className="flex min-h-10 grow items-center"><CatalogImage className="mx-auto shrink-0" image={image} loading="lazy" /></span>
 								: <span className="my-auto p-2 text-sm font-semibold wrap-anywhere">{row.name}</span>}
 						</span>
 						<span className="flex w-full flex-col gap-1 px-2 pb-2 wrap-anywhere">
@@ -221,11 +221,11 @@ interface EntryPictureProps {
 	size: PictureSize
 }
 
-/** The picture in an entry's dialog. A phone shrinks one too wide at 2× (see `pixel-fit`), and enlarging it opens a pane to drag it around in. */
+/** The picture in an entry's dialog. One too wide at 2× shrinks (see `pixel-fit`), and enlarging it opens a pane to move it around in. */
 function EntryPicture({ children, image, onSizeChange, size }: EntryPictureProps) {
 	const paneRef = useRef<HTMLDivElement>(null)
 	const [room, setRoom] = useState(Infinity)
-	const shrinks = useMedia('(width < 40rem), (pointer: coarse)') && image.width > room
+	const shrinks = image.width > room
 	const next = size === 'original' || (shrinks && size === 'fit') ? 'double' : shrinks ? 'fit' : 'original'
 
 	useLayoutEffect(() => {
@@ -251,7 +251,7 @@ function EntryPicture({ children, image, onSizeChange, size }: EntryPictureProps
 	return (
 		<div className="flex flex-col items-center gap-1 bg-kairo-surface py-2">
 			<div className={cn('flex min-h-16 w-full items-center overflow-x-auto', shrinks && size === 'double' && 'max-h-[50dvh] items-start')} ref={paneRef}>
-				<CatalogImage className="mx-auto shrink-0" image={image} style={{ maxWidth: size === 'fit' ? undefined : 'none', zoom: size === 'original' ? 0.5 : 1 }} />
+				<CatalogImage className={cn('mx-auto shrink-0', size === 'double' && 'pixel-art')} image={image} style={{ maxWidth: size === 'fit' ? undefined : 'none', zoom: size === 'original' ? 0.5 : 1 }} />
 			</div>
 			<div className="flex items-center gap-4">
 				{children}
@@ -326,7 +326,7 @@ export function CatalogDetail({ accent, comboLabel, group: root, groups, index, 
 						move(event.key === 'ArrowLeft' ? -1 : 1)
 					}
 				}}
-				className="max-h-[90dvh] w-[calc(100vw-1rem)] max-w-md"
+				className="max-h-[90dvh] w-[calc(100vw-1rem)] max-w-lg"
 			>
 				<DialogHeader className={`
 					shrink-0 bg-linear-to-b

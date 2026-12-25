@@ -34,24 +34,26 @@
 }
 
 /*
- * The width of a picture from a game, which is shown at twice its own size. On a phone, one too wide for
- * its box shrinks to the largest size that shows it in full with each of its pixels a whole number of
- * screen pixels wide. The widest would get only one screen pixel each and leave up to half the box empty,
- * so they fill the box instead. --art-width is the img's width attribute; base-layout.astro sets --dpr.
+ * The width of a picture from a game, which is shown at twice its own size. One too wide for its box shrinks
+ * to the largest size that shows it in full with each of its pixels a whole number of screen pixels wide.
+ * The widest would get only one screen pixel each and leave up to half the box empty, so they fill the box
+ * instead. On a 1x screen that is their own size, which is large enough, so only those wider still fill it.
+ * --art-width is the img's width attribute; base-layout.astro sets --dpr.
  */
 @utility pixel-fit {
-	max-width: none;
+	--least: 50%;
+	max-width: 100%;
 
-	@media (width < 40rem), (pointer: coarse) {
-		max-width: 100%;
+	@media (resolution < 2dppx) {
+		--least: 100%;
+	}
 
-		@supports (width: round(1px, 1px)) {
-			/* The first round() is 0 unless the picture fits. The 0.1px absorbs rounding errors in the box's width. */
-			max-width: max(
-				round(down, 100% + 0.1px, var(--art-width) * 1px),
-				round(down, 100% + 0.1px, min(50%, var(--art-width) * 0.5px / var(--dpr, 1)))
-			);
-		}
+	@supports (width: round(1px, 1px)) {
+		/* The first round() is 0 unless the picture fits. The 0.1px absorbs rounding errors in the box's width. */
+		max-width: max(
+			round(down, 100% + 0.1px, var(--art-width) * 1px),
+			round(down, 100% + 0.1px, min(var(--least), var(--art-width) * 0.5px / var(--dpr, 1)))
+		);
 	}
 }
 
