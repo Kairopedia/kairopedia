@@ -127,7 +127,7 @@ Switch 版的批次由私有素材仓库的 `kairosoft-assets/scripts/catalog-im
 
 在仓库根目录运行 `uv run --with pillow python kairosoft-assets/scripts/import-catalog-icons.py /path/to/batch.json`。每次导入是整款游戏的完整快照，校验通过后替换 `combo-icons/`，未列出的旧图会移除。首次接入前先移走未托管的旧目录。清单重复、名称不符、空图、动图或转码丢失可见像素都会中止导入。
 
-`pnpm --filter @kairopedia/web dev` 和 `build` 只复制当前图鉴仍收录的游戏包配图及其匹配场景。旧清单中的网页补图（含混合批次）、已删除的分类和词条及其场景会被跳过，不改动本机原图和清单。保留的 WebP 复核 SHA-256 后复制到 `apps/web/src/catalog-preview/`，由图鉴、反查和角色库共用同一张图，默认按原宽高的 2× 显示，手机上放不下的缩到能完整显示。更新清单后重新构建或重启开发服务。
+`pnpm --filter @kairopedia/web dev` 和 `build` 只复制当前图鉴仍收录的游戏包配图及其匹配场景。旧清单中的网页补图（含混合批次）、已删除的分类和词条及其场景会被跳过，不改动本机原图和清单。保留的 WebP 复核 SHA-256 后复制到 `apps/web/src/catalog-preview/`，由图鉴、反查和角色库共用同一张图，默认按原宽高的 2× 显示，放不下的缩到能完整显示。更新清单后重新构建或重启开发服务。
 
 云端没有本机的游戏包和导入清单。更新配图时，先运行 `pnpm --filter @kairopedia/web sync:icons`，再用 `apps/web/src/catalog-preview/<game>/` 整目录替换 `kairosoft-assets/catalog/<game>/`，仅提交已核验的网页 WebP。没有本地清单的作品使用这份发布图，仍按当前图鉴分类和词条 ID 过滤。
 
