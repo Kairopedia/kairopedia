@@ -32,6 +32,19 @@ it('completes a district only when one square reaches all three buildings', () =
 	expect(members(square(3), combo('a', 'b'), [tile('a', 0, 0, 2, 2), tile('b', 4, 0, 2, 2)])).toEqual([])
 })
 
+it('lets the others stand apart when one building reaches them all', () => {
+	const hub: ComboRange = { hub: true, kind: 'square', side: 3, ...text }
+	const abc = combo('a', 'b', 'c')
+	const line = [tile('a', 0, 0), tile('b', 2, 0), tile('c', 4, 0)]
+	expect(members(square(3), abc, line)).toEqual([])
+	expect(members(hub, abc, line)).toEqual([[0, 1, 2]])
+	expect(members(hub, abc, [tile('a', 2, 0), tile('b', 0, 0), tile('c', 4, 0)])).toEqual([[0, 1, 2]])
+	expect(members(hub, abc, [tile('a', 0, 0), tile('b', 2, 0), tile('c', 5, 0)])).toEqual([])
+	// The range starts at the edges of a large building.
+	expect(members(hub, abc, [tile('a', 2, 2, 3, 2), tile('b', 0, 0), tile('c', 6, 5)])).toEqual([[0, 1, 2]])
+	expect(members(hub, abc, [tile('a', 2, 2, 3, 2), tile('b', 0, 0), tile('c', 7, 5)])).toEqual([])
+})
+
 it('ignores drawn zones unless the game counts by zone', () => {
 	const whole = [{ h: 30, label: '', w: 40, x: 0, y: 0 }]
 	expect(members(square(3), combo('a', 'b'), [tile('a', 0, 0), tile('b', 30, 20)], whole)).toEqual([])

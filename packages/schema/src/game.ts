@@ -90,8 +90,11 @@ const comboRangeText = {
 
 /** How close a combo's members must be placed. Touching part of a large piece counts. */
 export const comboRangeSchema = z.discriminatedUnion('kind', [
-	/** Some square of `side` cells reaches every member. "Within 2 cells of each other" is the same as side 3. */
-	z.object({ kind: z.literal('square'), side: z.int().min(2), ...comboRangeText }),
+	/**
+	 * Some square of `side` cells reaches every member. "Within 2 cells of each other" is the same as side 3.
+	 * With `hub`, one member needs such a square with each of the others, which may stand farther from one another.
+	 */
+	z.object({ hub: z.boolean().optional(), kind: z.literal('square'), side: z.int().min(2), ...comboRangeText }),
 	/** Members stand in one row, in any order. They must touch side by side unless `gaps` is true. */
 	z.object({ gaps: z.boolean().optional(), kind: z.literal('row'), ...comboRangeText }),
 	/** Members connect through shared edges. */

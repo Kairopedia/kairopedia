@@ -34,6 +34,16 @@ it('moves only the piece that is out of range', () => {
 	expect(findCombos(result.plan, [target], square)).toHaveLength(1)
 })
 
+it('puts a hub between two pieces instead of moving either', () => {
+	const hub: ComboRange = { hub: true, kind: 'square', side: 3, ...text }
+	const target = combo('food', 'a', 'b', 'c')
+	const plan = board([tile('b', 3, 5), tile('c', 7, 5)])
+	const result = solve(plan, [target], hub)!
+	expect(result).toMatchObject({ added: ['a'], moved: [] })
+	expect(findCombos(result.plan, [target], hub)).toHaveLength(1)
+	expect(solve(board([...plan.tiles, tile('a', 11, 0)]), [target], hub)).toMatchObject({ added: [], moved: ['a'] })
+})
+
 it('adds what is missing and leaves another finished combo alone', () => {
 	const target = combo('new', 'a', 'x')
 	const other = combo('old', 'a', 'b')
