@@ -421,8 +421,9 @@ function PairSections({ activeVariant, combos, group, onSelect, partnerOrder, ra
 
 /**
  * One row per combo, for combos that carry a name, an effect, or more than two members. Below `lg` each member
- * takes at most 60vw, and on a touch screen all of them together do, so a wide picture shrinks (see `pixel-fit`)
- * instead of pushing the effect out of sight.
+ * takes at most 60vw, and on a touch screen all of them together do. With a mouse from `lg` up, where the page stops
+ * growing, a member takes at most the 870px that the heading of the effect column leaves. So a wide picture shrinks
+ * (see `pixel-fit`) instead of pushing the effect out of sight.
  */
 function ComboTable({ activeVariant, combos, linkClass, onSelect, plannerPath, ratingLabels, selectedElementKey, showRating }: ResultsProps & {
 	linkClass: string
@@ -464,6 +465,7 @@ function ComboTable({ activeVariant, combos, linkClass, onSelect, plannerPath, r
 											className="
 												inline-flex max-w-full items-center gap-1.5
 												sm:max-lg:max-w-[60vw]
+												lg:pointer-fine:max-w-217.5
 											"
 											key={item.key}
 										>
