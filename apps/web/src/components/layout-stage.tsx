@@ -14,7 +14,7 @@ import { cn } from '@kairopedia/ui'
 import { useMemo, useRef, useState } from 'react'
 
 import { BoardLayers, BoardViewport, Legend, PieceArt } from '@/components/layout-board'
-import { findCombos } from '@/lib/layout-combos'
+import { findCombos, ringOf } from '@/lib/layout-combos'
 import { isHarmful, piecesOn } from '@/lib/layout-game'
 import { fits } from '@/lib/layout-plan'
 import { visibleTerrain } from '@/lib/layout-terrain'
@@ -218,10 +218,7 @@ export function Stage({ acceptsBox, conflicts, controls, faded, floors, footprin
 	const deadEnd = !!chosen && (ghost ? findStranded(preset, tiles.toSpliced(self, 1, ghost)) : stranded).has(chosen)
 	const steps = chosen ? doorsteps(preset, chosen).filter(({ x, y }) => x >= 0 && y >= 0 && x < grid.w && y < grid.h) : []
 	const reach = chosen && range?.kind === 'square' && game.goals.some(({ variants }) => variants.some(({ keys }) => keys.includes(chosen.key)))
-		? boxOf(
-				cellAt({ x: chosen.x - range.side + 1, y: chosen.y - range.side + 1 }),
-				cellAt({ x: chosen.x + chosen.w + range.side - 2, y: chosen.y + chosen.h + range.side - 2 }),
-			)
+		? ringOf(chosen, range.side, grid)
 		: undefined
 	const box = drawing && pointer ? boxOf(corner ?? cellAt(pointer), cellAt(pointer)) : undefined
 	const lifted = drag?.index

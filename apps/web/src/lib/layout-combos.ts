@@ -3,6 +3,8 @@ import type { Rect } from '@kairopedia/schema/grid'
 
 import type { Board } from '@/lib/layout-plan'
 
+import { overlaps } from '@kairopedia/schema/grid'
+
 /** A combo whose members can all be placed. */
 export interface PlannerCombo {
 	bonus?: string
@@ -74,9 +76,19 @@ function reach(rects: Rect[]) {
 export function joins(range: Geometry, rects: Rect[], next: Rect) {
 	switch (range.kind) {
 		case 'row': return rects.some(rect => inRow(rect, next, range.gaps))
-		case 'square': return reach([...rects, next]) <= range.side
+		case 'square': {
+			const all = [...rects, next]
+			return range.hub ? all.some(hub => all.every(rect => reach([hub, rect]) <= range.side)) : reach(all) <= range.side
+		}
 		case 'touch': return rects.some(rect => shareEdge(rect, next))
 	}
+}
+
+/** Every cell that shares a square of `side` cells with a piece. */
+export function ringOf({ h, w, x, y }: Rect, side: number, grid: Board['grid']): Rect {
+	const left = Math.max(0, x - side + 1)
+	const top = Math.max(0, y - side + 1)
+	return { h: Math.min(grid.h, y + h + side - 1) - top, w: Math.min(grid.w, x + w + side - 1) - left, x: left, y: top }
 }
 
 /** Lists the combos the board completes. A piece counts once per combo, but may belong to several combos. */
@@ -119,7 +131,7 @@ export function findCombos({ tiles, zones }: Pick<Board, 'tiles' | 'zones'>, com
 	})
 }
 
-function without(keys: string[], taken: string[]) {
+export function without(keys: string[], taken: string[]) {
 	return taken.reduce((rest, key) => rest.includes(key) ? rest.toSpliced(rest.indexOf(key), 1) : rest, keys)
 }
 
@@ -206,7 +218,7 @@ export function trackGoals(board: Pick<Board, 'tiles' | 'zones'>, goals: Goal[],
 	})
 }
 
-/** The square that reaches the most members, or the row, group or zone that holds a complete combo. */
+/** The square or the hub's ring that reaches the most members, or the row, group or zone that holds a complete combo. */
 export function rangeBox(range: ComboRange, rects: Rect[], { grid, zones }: Pick<Board, 'grid' | 'zones'>): Rect | undefined {
 	if (rects.length === 0) {
 		return undefined
@@ -223,12 +235,12 @@ export function rangeBox(range: ComboRange, rects: Rect[], { grid, zones }: Pick
 	}
 	const side = { h: Math.min(range.side, grid.h), w: Math.min(range.side, grid.w) }
 	const center = (start: number, size: number, span: number, limit: number) => Math.max(0, Math.min(limit - span, Math.round(start + (size - span) / 2)))
-	const corners = [
-		{ x: center(x, w, side.w, grid.w), y: center(y, h, side.h, grid.h) },
-		...rects.map(rect => ({ x: center(rect.x, side.w, side.w, grid.w), y: center(rect.y, side.h, side.h, grid.h) })),
-	]
-	const reached = (corner: Pick<Rect, 'x' | 'y'>) => rects.filter(rect =>
-		rect.x < corner.x + side.w && rect.x + rect.w > corner.x && rect.y < corner.y + side.h && rect.y + rect.h > corner.y).length
-	const best = corners.reduce((a, b) => reached(b) > reached(a) ? b : a)
-	return { ...best, ...side }
+	const boxes = range.hub
+		? rects.map(rect => ringOf(rect, range.side, grid))
+		: [
+				{ ...side, x: center(x, w, side.w, grid.w), y: center(y, h, side.h, grid.h) },
+				...rects.map(rect => ({ ...side, x: center(rect.x, side.w, side.w, grid.w), y: center(rect.y, side.h, side.h, grid.h) })),
+			]
+	const reached = (box: Rect) => rects.filter(rect => overlaps(rect, box)).length
+	return boxes.reduce((a, b) => reached(b) > reached(a) ? b : a)
 }

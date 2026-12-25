@@ -4,7 +4,7 @@ import type { Preset, Rect } from '@kairopedia/schema/grid'
 import type { Goal, PlannerCombo } from '@/lib/layout-combos'
 import type { PlannerPlan } from '@/lib/layout-plan'
 
-import { contains, findCombos, joins } from '@/lib/layout-combos'
+import { contains, findCombos, joins, without } from '@/lib/layout-combos'
 import { fits, moveRestriction } from '@/lib/layout-plan'
 
 type Tile = PlannerPlan['tiles'][number]
@@ -161,13 +161,23 @@ export function arrange(plan: PlannerPlan, goal: Goal, { focus, footprints, goal
 						zone: index,
 					})
 		}
-		const placed = anew ? [] : [...plan.tiles.keys()].filter(index => keys.includes(plan.tiles[index]!.key))
-		return placed.length
-			? placed
+		const placed = anew
+			? []
+			: [...plan.tiles.keys()]
+					.filter(index => keys.includes(plan.tiles[index]!.key))
 					.toSorted((a, b) => distance(plan.tiles[a]!, focus) - distance(plan.tiles[b]!, focus))
 					.slice(0, 24)
-					.map(index => ({ ...blank, members: [index], rest: keys.toSpliced(keys.indexOf(plan.tiles[index]!.key), 1) }))
-			: place(blank, keys[0]!, 16)
+		if (placed.length === 0) {
+			return place(blank, keys[0]!, 16)
+		}
+		const from = (...members: number[]): Attempt => ({ ...blank, members, rest: without(keys, members.map(index => plan.tiles[index]!.key)) })
+		// A hub can go between two pieces that don't reach each other, and neither has to move.
+		const split = range.kind === 'square' && range.hub && keys.length > 2
+			? placed.flatMap((a, i) => placed.slice(i + 1)
+					.filter(b => plan.tiles[a]!.key !== plan.tiles[b]!.key && !joins(range, [plan.tiles[a]!], plan.tiles[b]!))
+					.map(b => from(a, b)))
+			: []
+		return [...placed.map(index => from(index)), ...split]
 	})
 
 	const tally = (found: typeof before) => Map.groupBy(found, ({ combo }) => combo)
