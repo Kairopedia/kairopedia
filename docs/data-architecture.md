@@ -95,7 +95,7 @@ packages/data/games/hot-springs-story-2/
 | `source` / `note` | 出处与备注 |
 
 - 校验规则：`appStore` 中每个非 `standard` 的版本都必须在 `editions` 中声明；同一版本 `id` 不能重复。
-- 图鉴条目和组合只在部分版本出现时，填写 `editions: ["dx"]` 等版本 `id`，页面会显示「仅 DX 版」标记；各版本都有的条目不填。引用的版本 `id` 必须已在 `game.editions` 中声明。
+- 图鉴条目和组合只在部分版本出现时，填写 `editions: ["dx"]` 等版本 `id`，页面会显示「DX 版」标记；各版本都有的条目不填。引用的版本 `id` 必须已在 `game.editions` 中声明。
 - 作品页概览显示「版本区别」一节；搜索会收录「作品名 + DX / SP / +」的叫法。
 
 ---
