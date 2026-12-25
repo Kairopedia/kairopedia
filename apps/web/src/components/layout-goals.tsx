@@ -82,7 +82,7 @@ function apart({ game, plan }: Pick<GoalContext, 'game' | 'plan'>, goal: Goal, {
 		case 'row': return game.range.gaps ? '都在了，但不在同一排' : '都在了，但没有在同一层连着'
 		case 'square': return game.range.hub && members.length > 2
 			? `都在了，但没有一项周围 ${game.range.side - 1} 格内有另外 ${members.length - 1} 项`
-			: `都在了，但散在 ${spread} 格宽的范围里`
+			: `都在了，但散在 ${spread} 格宽的范围里${game.range.stretch ? '，也没有挨着同一座多格建筑' : ''}`
 		case 'touch': return '都在了，但没有挨在一起'
 	}
 	const room = plan.zones.find(zone => members.every(index => contains(zone, plan.tiles[index]!)))

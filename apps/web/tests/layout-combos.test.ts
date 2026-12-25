@@ -7,7 +7,7 @@ import path from 'node:path'
 
 import { expect, it } from 'vitest'
 
-import { findCombos, groupGoals, trackGoals } from '@/lib/layout-combos'
+import { findCombos, groupGoals, rangeBox, trackGoals } from '@/lib/layout-combos'
 
 const text = { source: 'test', text: 'test' }
 const square = (side: number): ComboRange => ({ kind: 'square', side, ...text })
@@ -43,6 +43,33 @@ it('lets the others stand apart when one building reaches them all', () => {
 	// The range starts at the edges of a large building.
 	expect(members(hub, abc, [tile('a', 2, 2, 3, 2), tile('b', 0, 0), tile('c', 6, 5)])).toEqual([[0, 1, 2]])
 	expect(members(hub, abc, [tile('a', 2, 2, 3, 2), tile('b', 0, 0), tile('c', 7, 5)])).toEqual([])
+})
+
+it('stretches the square around a large building, member or not', () => {
+	const stretch: ComboRange = { kind: 'square', side: 3, stretch: true, ...text }
+	const abc = combo('a', 'b', 'c')
+	const hall = tile('hall', 1, 1, 5, 4)
+	const ring = [tile('a', 0, 0), tile('b', 6, 3), tile('c', 3, 5)]
+	expect(members(stretch, abc, [...ring, hall])).toEqual([[0, 1, 2]])
+	expect(members(square(3), abc, [...ring, hall])).toEqual([])
+	// Every member has to touch it, and small buildings in its place don't count.
+	expect(members(stretch, abc, [...ring.with(1, tile('b', 7, 3)), hall])).toEqual([])
+	expect(members(stretch, abc, [...ring, tile('hut', 1, 1), tile('hut', 5, 3)])).toEqual([])
+	expect(members(stretch, abc, [tile('b', 0, 0), tile('a', 1, 1, 2, 2), tile('c', 3, 3)])).toEqual([[0, 1, 2]])
+	expect(rangeBox(stretch, ring, { grid: { h: 9, w: 9 }, tiles: [...ring, hall], zones: [] })).toEqual({ h: 6, w: 7, x: 0, y: 0 })
+})
+
+it('frames a square that touches every member', () => {
+	// The large piece sticks out of the only square that fits, so the middle of all three lies too far right and down.
+	const tiles = [tile('a', 0, 1), tile('b', 1, 0), tile('c', 2, 2, 2, 2)]
+	expect(rangeBox(square(3), tiles, { grid: { h: 9, w: 9 }, tiles, zones: [] })).toEqual({ h: 3, w: 3, x: 0, y: 0 })
+})
+
+it('counts a combo once however many pieces could fill the same slot', () => {
+	const garden = ['oak', 'pine'].map(tree => ({ ...combo('bath', tree), id: 'garden' }))
+	const count = (...tiles: ReturnType<typeof tile>[]) => findCombos({ tiles, zones: [] }, garden, square(3)).length
+	expect(count(tile('bath', 0, 0), tile('oak', 1, 0), tile('pine', 0, 1))).toBe(1)
+	expect(count(tile('bath', 0, 0), tile('oak', 1, 0), tile('pine', 0, 1), tile('bath', 1, 1))).toBe(2)
 })
 
 it('ignores drawn zones unless the game counts by zone', () => {

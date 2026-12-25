@@ -42,6 +42,19 @@ it('puts a hub between two pieces instead of moving either', () => {
 	expect(result).toMatchObject({ added: ['a'], moved: [] })
 	expect(findCombos(result.plan, [target], hub)).toHaveLength(1)
 	expect(solve(board([...plan.tiles, tile('a', 11, 0)]), [target], hub)).toMatchObject({ added: [], moved: ['a'] })
+	// So can a large building the square stretches around.
+	const stretch: ComboRange = { kind: 'square', side: 3, stretch: true, ...text }
+	expect(solve(plan, [target], stretch, undefined, () => [{ h: 2, w: 3 }])).toMatchObject({ added: ['a'], moved: [] })
+})
+
+it('reaches the far side of a large building the square stretches around', () => {
+	const stretch: ComboRange = { kind: 'square', side: 3, stretch: true, ...text }
+	// Everything on the near side is taken.
+	const taken = Array.from({ length: 96 }, (_, i) => tile('d', i % 8, Math.floor(i / 8)))
+		.filter(({ x, y }) => (x < 3 || y < 4 || y > 6) && !(x === 2 && y === 5))
+	const result = solve(board([tile('b', 2, 5), tile('hall', 3, 4, 5, 3), ...taken]), [combo('pair', 'b', 'c')], stretch)!
+	expect(result).toMatchObject({ added: ['c'], moved: [] })
+	expect(result.plan.tiles.at(-1)).toMatchObject({ key: 'c', x: 8 })
 })
 
 it('adds what is missing and leaves another finished combo alone', () => {

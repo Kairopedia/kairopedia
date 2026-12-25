@@ -1,6 +1,7 @@
 ---
 import type { GetStaticPaths } from 'astro'
 
+import { comboParticipants } from '@kairopedia/schema'
 import { ACCENT_STYLE, buttonVariants, Card, PixelArrowRightIcon } from '@kairopedia/ui'
 import { getCollection } from 'astro:content'
 
@@ -46,7 +47,7 @@ function resolveBasicsLink(link: BasicsLink) {
 			typeLabel: catalogs[type]?.label ?? CATALOG_TYPE_LABELS[type],
 		}
 	}
-	const count = combos?.combos.filter(combo => combo.items.some(ref => ref.type === type && ref.id === id)).length ?? 0
+	const count = combos?.combos.filter(combo => comboParticipants(combo).some(ref => ref.type === type && ref.id === id)).length ?? 0
 	if (count !== link.count) {
 		throw new Error(`${game.id} basics: expected ${link.count} combos for ${key}, found ${count}`)
 	}

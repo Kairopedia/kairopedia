@@ -131,7 +131,7 @@ export function Editor({ draft, game, look, onLeave, onLook, onTurnPage, plan: o
 		return {
 			faded: members.size > 0 ? new Set([...tiles.keys()].filter(index => !members.has(index))) : undefined,
 			outlines: groups.flatMap((group) => {
-				const box = rangeBox(game.range!, group.map(index => tiles[index]!), { grid, zones })
+				const box = rangeBox(game.range!, group.map(index => tiles[index]!), { grid, tiles, zones })
 				return box ? [{ box, done: focus!.kind === 'done' }] : []
 			}),
 		}
