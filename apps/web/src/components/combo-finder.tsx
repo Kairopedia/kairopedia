@@ -83,6 +83,8 @@ export interface ComboEntryView {
 	items: ComboItemRefView[]
 	name?: string
 	note?: string
+	/** What else fits the place of each item, in the same order. */
+	others?: ComboItemRefView[][]
 	/** Set when the planner can put the whole combo on a map. */
 	placeable?: true
 	rating: ComboRating
@@ -98,7 +100,7 @@ interface ComboFinderProps {
 	accent?: AccentColor
 	bonuses: string[]
 	catalogPath: string
-	combos: PageRows<{ bonus?: number, items: number[] } & Omit<ComboEntryView, 'bonus' | 'items'>>
+	combos: PageRows<Omit<ComboEntryView, 'bonus' | 'items' | 'others'> & { bonus?: number, items: number[], others?: number[][] }>
 	elementGroups: ElementGroupView[]
 	gameName: string
 	/** Prefix of the planner links, which end in the combo's ID. */
@@ -107,6 +109,17 @@ interface ComboFinderProps {
 }
 
 type ButtonVariant = (typeof ACCENT_STYLE)[AccentColor]['buttonVariant']
+
+/** Everything that fits each place of a combo. */
+function placesOf({ items, others }: ComboEntryView) {
+	return items.map((item, i) => [item, ...others?.[i] ?? []])
+}
+
+/** Everything that goes with an element, in the places it leaves open. */
+function partnersOf(combo: ComboEntryView, key: string) {
+	const places = placesOf(combo)
+	return places.flatMap((place, i) => place.some(item => item.key === key) ? places.toSpliced(i, 1).flat() : [])
+}
 
 const RATING_META: Record<ComboRating, { badgeVariant: NonNullable<BadgeProps['variant']>, symbol: string }> = {
 	bad: {
@@ -523,6 +536,7 @@ export function ComboFinder({ accent = 'amber', bonuses, catalogPath, combos: en
 		...entry,
 		bonus: entry.bonus === undefined ? undefined : bonuses[entry.bonus],
 		items: entry.items.map(index => elements[index]!),
+		others: entry.others?.map(place => place.map(index => elements[index]!)),
 	})), [entries, elements, bonuses])
 
 	const accentStyle = ACCENT_STYLE[accent]
@@ -557,10 +571,11 @@ export function ComboFinder({ accent = 'amber', bonuses, catalogPath, combos: en
 	const matches = useMemo(() => {
 		const search = catalogSearch(query)
 		return combos.filter((combo) => {
-			if (selectedElementKey && !combo.items.some(item => item.key === selectedElementKey)) {
+			const fits = placesOf(combo).flat()
+			if (selectedElementKey && !fits.some(item => item.key === selectedElementKey)) {
 				return false
 			}
-			if (partnerKey && (partnerKey === selectedElementKey || !combo.items.some(item => item.key === partnerKey))) {
+			if (selectedElementKey && partnerKey && (partnerKey === selectedElementKey || !partnersOf(combo, selectedElementKey).some(item => item.key === partnerKey))) {
 				return false
 			}
 			if (!query.trim()) {
@@ -571,7 +586,7 @@ export function ComboFinder({ accent = 'amber', bonuses, catalogPath, combos: en
 				combo.bonus,
 				combo.note,
 				ratingLabels[combo.rating],
-				...combo.items.flatMap(item => [item.label, item.otherNames, item.id, item.typeLabel]),
+				...fits.flatMap(item => [item.label, item.otherNames, item.id, item.typeLabel]),
 			])
 		})
 	}, [combos, partnerKey, query, ratingLabels, selectedElementKey])
@@ -581,7 +596,7 @@ export function ComboFinder({ accent = 'amber', bonuses, catalogPath, combos: en
 	const partnerGroups = useMemo(() => {
 		if (!selectedElementKey || partnerKey || filtered.length < 2)
 			return []
-		const keys = new Set(filtered.flatMap(combo => combo.items.map(item => item.key)))
+		const keys = new Set(filtered.flatMap(combo => partnersOf(combo, selectedElementKey).map(item => item.key)))
 		keys.delete(selectedElementKey)
 		return elementGroups.map(group => ({
 			...group,

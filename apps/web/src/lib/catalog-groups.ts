@@ -2,6 +2,8 @@ import type { GameBundle } from '@kairopedia/data'
 
 import type { CatalogGroupView } from '@/components/catalog-table'
 
+import { comboParticipants } from '@kairopedia/schema'
+
 import { catalogIcon } from '@/lib/catalog-icon'
 import { labelVariants } from '@/lib/catalog-variants'
 import { getAllGames, getEditionNote, getGameStats, getOtherNames, isBasicInfoOnlyGame } from '@/lib/data'
@@ -24,7 +26,7 @@ export function getCatalogGroups(bundle: GameBundle): CatalogGroupView[] {
 	// How many combos each entry takes part in, and how many of those are top rated.
 	const comboCounts = new Map<string, { great: number, total: number }>()
 	for (const combo of combos?.combos ?? []) {
-		const keys = new Set(combo.items.map(item => `${item.type}:${item.id}`))
+		const keys = new Set(comboParticipants(combo).map(item => `${item.type}:${item.id}`))
 		for (const key of keys) {
 			const counts = comboCounts.get(key) ?? { great: 0, total: 0 }
 			counts.total += 1

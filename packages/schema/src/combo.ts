@@ -18,6 +18,12 @@ export const comboParticipantSchema = z.object({
 	type: catalogTypeSchema,
 })
 
+/** What goes into one slot of a combo. */
+export const comboItemSchema = comboParticipantSchema.extend({
+	/** Ids of the same type that fill the slot just as well. */
+	or: z.array(slugSchema).min(1).optional(),
+})
+
 export const comboSchema = verificationMetaSchema.extend({
 	bonus: localizedTextSchema.optional(),
 	/** Ids from `game.editions`, set only when the combo exists in some editions and not others. */
@@ -25,7 +31,7 @@ export const comboSchema = verificationMetaSchema.extend({
 	/** The floor the zone must have, set only when the combo needs one. */
 	floor: comboParticipantSchema.optional(),
 	id: slugSchema,
-	items: z.array(comboParticipantSchema).min(2),
+	items: z.array(comboItemSchema).min(2),
 	name: localizedTextSchema.optional(),
 	rating: comboRatingSchema,
 })
@@ -43,3 +49,8 @@ export type Combo = z.infer<typeof comboSchema>
 export type ComboParticipant = z.infer<typeof comboParticipantSchema>
 export type ComboRating = z.infer<typeof comboRatingSchema>
 export type CombosFile = z.infer<typeof combosFileSchema>
+
+/** Every entry that can go into a combo, counting all that fit the same slot. */
+export function comboParticipants({ items }: Pick<Combo, 'items'>): ComboParticipant[] {
+	return items.flatMap(({ id, or = [], type }) => [id, ...or].map(id => ({ id, type })))
+}

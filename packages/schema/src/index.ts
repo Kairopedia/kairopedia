@@ -1,6 +1,7 @@
 export { catalogFileSchema, catalogItemSchema } from './catalog.ts'
 export type { CatalogFile, CatalogItem } from './catalog.ts'
 export {
+	comboParticipants,
 	comboParticipantSchema,
 	comboRatingSchema,
 	comboSchema,

@@ -1,5 +1,5 @@
 ---
-import type { CatalogType } from '@kairopedia/schema'
+import type { CatalogType, ComboParticipant } from '@kairopedia/schema'
 import type { GetStaticPaths } from 'astro'
 
 import type { ComboEntryView, ComboItemRefView, ElementGroupView } from '@/components/combo-finder'
@@ -56,34 +56,37 @@ const sortedCombos = (combos?.combos ?? []).toSorted(
 
 const sources = entrySourceSites(sortedCombos)
 const placeable = new Set(getPlannerCombos(bundle).filter(combo => !isHarmful(combo)).map(({ id }) => id))
-const comboViews: ComboEntryView[] = sortedCombos.map((combo) => {
-	const items: ComboItemRefView[] = combo.items.map((participant) => {
-		const key = `${participant.type}:${participant.id}`
-		const existing = elementMap.get(participant.type)?.get(key)
-		if (existing) {
-			return existing
-		}
-		const found = catalogs[participant.type]?.items.find(item => item.id === participant.id)
-		const otherNames = found && [found.names.ja, found.names.en, ...getSearchAliases(found)].filter(Boolean).join(' ')
-		const image = catalogIcon(game.id, participant.type, participant.id)
-		const refView: ComboItemRefView = {
-			id: participant.id,
-			...(image && { image }),
-			key,
-			label: found ? pickText(found.names) : participant.id,
-			...(otherNames && { otherNames }),
-			type: participant.type,
-			typeLabel: catalogs[participant.type]?.label ?? CATALOG_TYPE_LABELS[participant.type],
-		}
-		let group = elementMap.get(participant.type)
-		if (!group) {
-			group = new Map<string, ComboItemRefView>()
-			elementMap.set(participant.type, group)
-		}
-		group.set(refView.key, refView)
-		return refView
-	})
 
+function viewOf(participant: ComboParticipant): ComboItemRefView {
+	const key = `${participant.type}:${participant.id}`
+	const existing = elementMap.get(participant.type)?.get(key)
+	if (existing) {
+		return existing
+	}
+	const found = catalogs[participant.type]?.items.find(item => item.id === participant.id)
+	const otherNames = found && [found.names.ja, found.names.en, ...getSearchAliases(found)].filter(Boolean).join(' ')
+	const image = catalogIcon(game.id, participant.type, participant.id)
+	const refView: ComboItemRefView = {
+		id: participant.id,
+		...(image && { image }),
+		key,
+		label: found ? pickText(found.names) : participant.id,
+		...(otherNames && { otherNames }),
+		type: participant.type,
+		typeLabel: catalogs[participant.type]?.label ?? CATALOG_TYPE_LABELS[participant.type],
+	}
+	let group = elementMap.get(participant.type)
+	if (!group) {
+		group = new Map<string, ComboItemRefView>()
+		elementMap.set(participant.type, group)
+	}
+	group.set(refView.key, refView)
+	return refView
+}
+
+const comboViews: ComboEntryView[] = sortedCombos.map((combo) => {
+	const items = combo.items.map(viewOf)
+	const others = combo.items.map(({ or = [], type }) => or.map(id => viewOf({ id, type })))
 	const bonus = pickText(combo.bonus)
 	const firstConnector = pickText(combos?.connectors?.[combo.rating])
 	const name = pickText(combo.name)
@@ -96,6 +99,7 @@ const comboViews: ComboEntryView[] = sortedCombos.map((combo) => {
 		items,
 		...(name && { name }),
 		...(note && { note }),
+		...(others.some(place => place.length > 0) && { others }),
 		...(placeable.has(combo.id) && { placeable: true }),
 		rating: combo.rating,
 	}
@@ -138,7 +142,7 @@ const elementGroups: ElementGroupView[] = (Object.keys(catalogs) as CatalogType[
 // References use the final chip order, not the order in which combos mention items.
 const itemIds = new Map(elementGroups.flatMap(group => group.items).map((item, index) => [item.key, index]))
 const bonusIds = new Map<string, number>()
-const comboEntries = comboViews.map(({ bonus, ...combo }) => {
+const comboEntries = comboViews.map(({ bonus, others, ...combo }) => {
 	if (bonus && !bonusIds.has(bonus)) {
 		bonusIds.set(bonus, bonusIds.size)
 	}
@@ -146,6 +150,7 @@ const comboEntries = comboViews.map(({ bonus, ...combo }) => {
 		...(bonus && { bonus: bonusIds.get(bonus) }),
 		...combo,
 		items: combo.items.map(item => itemIds.get(item.key)!),
+		...(others && { others: others.map(place => place.map(item => itemIds.get(item.key)!)) }),
 	}
 })
 ---

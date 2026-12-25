@@ -72,13 +72,26 @@ function reach(rects: Rect[]) {
 	return Math.max(1, span(rect => rect.x, rect => rect.w), span(rect => rect.y, rect => rect.h))
 }
 
-/** Whether a piece belongs with the ones already counted. */
-export function joins(range: Geometry, rects: Rect[], next: Rect) {
+/** Whether a square of `side` cells reaches both pieces. */
+function near(a: Rect, b: Rect, side: number) {
+	return Math.max(a.x - b.x - b.w, b.x - a.x - a.w, a.y - b.y - b.h, b.y - a.y - a.h) <= side - 2
+}
+
+/** How far a square reaches from a large building that stands in for its middle cell. */
+const stretched = (side: number) => (side + 1) / 2
+
+/** Whether a piece belongs with the ones already counted. Any building on the board may be the one a square stretches around. */
+export function joins(range: Geometry, rects: Rect[], next: Rect, tiles: Rect[]) {
 	switch (range.kind) {
 		case 'row': return rects.some(rect => inRow(rect, next, range.gaps))
 		case 'square': {
 			const all = [...rects, next]
-			return range.hub ? all.some(hub => all.every(rect => reach([hub, rect]) <= range.side)) : reach(all) <= range.side
+			const around = (middle: Rect, side: number) => all.every(rect => near(middle, rect, side))
+			if (range.hub) {
+				return all.some(hub => around(hub, range.side))
+			}
+			const stretches = (tile: Rect) => tile.w * tile.h > 1 && around(tile, stretched(range.side))
+			return reach(all) <= range.side || (!!range.stretch && (stretches(next) || tiles.some(stretches)))
 		}
 		case 'touch': return rects.some(rect => shareEdge(rect, next))
 	}
@@ -91,20 +104,22 @@ export function ringOf({ h, w, x, y }: Rect, side: number, grid: Board['grid']):
 	return { h: Math.min(grid.h, y + h + side - 1) - top, w: Math.min(grid.w, x + w + side - 1) - left, x: left, y: top }
 }
 
-/** Lists the combos the board completes. A piece counts once per combo, but may belong to several combos. */
+/** Lists the combos the board completes. A piece counts once per combo, whatever fills the other slots, but may belong to several combos. */
 export function findCombos({ tiles, zones }: Pick<Board, 'tiles' | 'zones'>, combos: PlannerCombo[], range: ComboRange): FoundCombo[] {
 	const byKey = Map.groupBy(tiles.keys(), index => tiles[index]!.key)
+	const taken = new Map<string, Set<number>>()
 
 	const fits = (combo: PlannerCombo, members: number[], index: number) => {
 		const tile = tiles[index]!
 		const rects = members.map(member => tiles[member]!)
 		return range.kind === 'zone'
 			? zones.some(zone => (!combo.floorKey || zone.floorKey === combo.floorKey) && [...rects, tile].every(rect => contains(zone, rect)))
-			: joins(range, rects, tile)
+			: joins(range, rects, tile, tiles)
 	}
 
 	return combos.flatMap((combo) => {
-		const used = new Set<number>()
+		const used = taken.get(combo.id) ?? new Set<number>()
+		taken.set(combo.id, used)
 		// Every remaining key is tried at each step, because a chain's next link can be any of them.
 		const grow = (members: number[], rest: string[]): number[] | undefined => {
 			if (rest.length === 0) {
@@ -218,8 +233,8 @@ export function trackGoals(board: Pick<Board, 'tiles' | 'zones'>, goals: Goal[],
 	})
 }
 
-/** The square or the hub's ring that reaches the most members, or the row, group or zone that holds a complete combo. */
-export function rangeBox(range: ComboRange, rects: Rect[], { grid, zones }: Pick<Board, 'grid' | 'zones'>): Rect | undefined {
+/** The square or the ring that reaches the most members, or the row, group or zone that holds a complete combo. */
+export function rangeBox(range: ComboRange, rects: Rect[], { grid, tiles, zones }: Pick<Board, 'grid' | 'tiles' | 'zones'>): Rect | undefined {
 	if (rects.length === 0) {
 		return undefined
 	}
@@ -231,15 +246,25 @@ export function rangeBox(range: ComboRange, rects: Rect[], { grid, zones }: Pick
 		return zones.find(zone => rects.every(rect => contains(zone, rect)))
 	}
 	if (range.kind !== 'square') {
-		return rects.every((rect, i) => rects.length > 1 && joins(range, rects.toSpliced(i, 1), rect)) ? { h, w, x, y } : undefined
+		return rects.every((rect, i) => rects.length > 1 && joins(range, rects.toSpliced(i, 1), rect, tiles)) ? { h, w, x, y } : undefined
 	}
 	const side = { h: Math.min(range.side, grid.h), w: Math.min(range.side, grid.w) }
 	const center = (start: number, size: number, span: number, limit: number) => Math.max(0, Math.min(limit - span, Math.round(start + (size - span) / 2)))
+	// Centered between the near edges of the members, because large ones may stick out of the square on one side only.
+	const between = (starts: number[], ends: number[], span: number, limit: number) => {
+		const [last, first] = [Math.max(...starts), Math.min(...ends)]
+		return center(Math.min(last, first), Math.abs(last - first) + 1, span, limit)
+	}
 	const boxes = range.hub
 		? rects.map(rect => ringOf(rect, range.side, grid))
 		: [
-				{ ...side, x: center(x, w, side.w, grid.w), y: center(y, h, side.h, grid.h) },
+				{
+					...side,
+					x: between(rects.map(rect => rect.x), rects.map(rect => rect.x + rect.w - 1), side.w, grid.w),
+					y: between(rects.map(rect => rect.y), rects.map(rect => rect.y + rect.h - 1), side.h, grid.h),
+				},
 				...rects.map(rect => ({ ...side, x: center(rect.x, side.w, side.w, grid.w), y: center(rect.y, side.h, side.h, grid.h) })),
+				...range.stretch ? tiles.filter(tile => tile.w * tile.h > 1).map(tile => ringOf(tile, stretched(range.side), grid)) : [],
 			]
 	const reached = (box: Rect) => rects.filter(rect => overlaps(rect, box)).length
 	return boxes.reduce((a, b) => reached(b) > reached(a) ? b : a)

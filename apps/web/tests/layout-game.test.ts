@@ -121,6 +121,24 @@ it('offers neither what players cannot build nor the combos that need it', () =>
 	expect(getPlannerItems(bundle, true).has('facility:swing')).toBe(true)
 })
 
+it('spells out a combo for every piece that fits a slot', () => {
+	const part = (id: string, ...or: string[]) => ({ id, type: 'facility', ...(or.length > 0 && { or }) })
+	const bundle = {
+		catalogs: { facility: { items: ['bath', 'fir', 'oak', 'pine'].map(id => ({ id, stats: { size: '1×1' } })) } },
+		combos: { combos: [{ id: 'garden', items: [part('bath'), part('oak', 'pine', 'fir')] }] },
+		game: { appStore: [], catalogTypes: ['facility'], layoutSkip: ['facility:fir'], releases: [] },
+		layouts: [{}],
+	} as unknown as GameBundle
+	const recipes = getPlannerCombos(bundle)
+	expect(recipes.map(({ id, items }) => [id, ...items.map(item => item.id)])).toEqual([['garden', 'bath', 'oak'], ['garden', 'bath', 'pine']])
+	const town = planner({ 'facility:bath': [1, 1], 'facility:oak': [1, 1], 'facility:pine': [1, 1] }, {
+		combos: recipes.map(({ id, items }) => combo(id, '庭院', items.map(item => `${item.type}:${item.id}`))),
+	})
+	expect(town.goals.map(({ slots }) => slots)).toEqual([[['facility:bath'], ['facility:oak', 'facility:pine']]])
+	// A link to the combo leaves the choice open.
+	expect((readTarget(town, '#combo=garden') as ComboTarget).goal.variants).toHaveLength(2)
+})
+
 it('keeps a piece it no longer offers on an older plan, marked and by name', () => {
 	const park = planner({}, { pieces: [
 		{ h: 1, key: 'bench', label: '长椅', size: '1×1', w: 1 },

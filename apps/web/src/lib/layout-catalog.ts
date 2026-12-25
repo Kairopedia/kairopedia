@@ -39,9 +39,13 @@ export function getPlannerItems(bundle: GameBundle, withSkipped = false): Map<st
 	})))
 }
 
-/** The combos made of those pieces alone. No other combo can show up on the grid. */
+/** The combos made of those pieces alone, spelled out for every piece a slot takes. No other combo can show up on the grid. */
 export function getPlannerCombos(bundle: GameBundle): Combo[] {
 	const items = getPlannerItems(bundle)
-	return (bundle.combos?.combos ?? []).filter(combo =>
-		!bundle.game.comboRange?.skip?.includes(combo.id) && combo.items.every(part => items.has(`${part.type}:${part.id}`)))
+	return (bundle.combos?.combos ?? [])
+		.filter(combo => !bundle.game.comboRange?.skip?.includes(combo.id))
+		.flatMap(combo => combo.items
+			.map(({ id, or = [], type }) => [id, ...or].map(id => ({ id, type })).filter(part => items.has(`${part.type}:${part.id}`)))
+			.reduce<Combo['items'][]>((lists, parts) => lists.flatMap(list => parts.map(part => [...list, part])), [[]])
+			.map(items => ({ ...combo, items })))
 }

@@ -61,6 +61,8 @@ export function arrange(plan: PlannerPlan, goal: Goal, { focus, footprints, goal
 	const complete = (board: PlannerPlan) => findCombos(board, goals.flatMap(({ variants }) => variants), range)
 	const before = complete(plan)
 	const busy = new Set(before.filter(({ combo }) => helps(combo)).flatMap(({ members }) => members))
+	// Two pieces can stand on opposite sides of a building that the square stretches around.
+	const middle = range.kind === 'square' && range.stretch ? Math.max(0, ...plan.tiles.flatMap(({ h, w }) => [h, w])) : 0
 	const roads = new Set(plan.preset?.marks?.filter(cell => passage.test(cell.label)).map(cell => cell.y * plan.grid.w + cell.x))
 
 	const covered = (rect: Rect) => {
@@ -75,7 +77,7 @@ export function arrange(plan: PlannerPlan, goal: Goal, { focus, footprints, goal
 
 	const inRange = ({ members, plan: { tiles, zones }, zone }: Attempt, rect: Rect) => range.kind === 'zone'
 		? zone !== undefined && contains(zones[zone]!, rect)
-		: members.length === 0 || joins(range, members.map(index => tiles[index]!), rect)
+		: members.length === 0 || joins(range, members.map(index => tiles[index]!), rect, tiles)
 
 	/** Corners worth trying, nearest first. */
 	const corners = ({ members, plan: { grid, tiles, zones }, zone }: Attempt, { h, w }: Footprint) => {
@@ -84,7 +86,7 @@ export function arrange(plan: PlannerPlan, goal: Goal, { focus, footprints, goal
 		let [left, right, top, bottom] = [area.x, area.x + area.w - w, area.y, area.y + area.h - h]
 		if (zone === undefined && rects.length > 0) {
 			// Nothing farther out than this can join the pieces already there.
-			const pad = range.kind === 'square' ? range.side : range.kind === 'row' && range.gaps ? grid.w : 1
+			const pad = range.kind === 'square' ? range.side + middle : range.kind === 'row' && range.gaps ? grid.w : 1
 			left = Math.max(left, Math.min(...rects.map(rect => rect.x)) - pad - w)
 			right = Math.min(right, Math.max(...rects.map(rect => rect.x + rect.w)) + pad)
 			top = Math.max(top, Math.min(...rects.map(rect => rect.y)) - pad - h)
@@ -171,22 +173,22 @@ export function arrange(plan: PlannerPlan, goal: Goal, { focus, footprints, goal
 			return place(blank, keys[0]!, 16)
 		}
 		const from = (...members: number[]): Attempt => ({ ...blank, members, rest: without(keys, members.map(index => plan.tiles[index]!.key)) })
-		// A hub can go between two pieces that don't reach each other, and neither has to move.
-		const split = range.kind === 'square' && range.hub && keys.length > 2
+		// A hub or a large building can go between two pieces that don't reach each other, and neither has to move.
+		const split = range.kind === 'square' && (range.hub || range.stretch) && keys.length > 2
 			? placed.flatMap((a, i) => placed.slice(i + 1)
-					.filter(b => plan.tiles[a]!.key !== plan.tiles[b]!.key && !joins(range, [plan.tiles[a]!], plan.tiles[b]!))
+					.filter(b => plan.tiles[a]!.key !== plan.tiles[b]!.key && !joins(range, [plan.tiles[a]!], plan.tiles[b]!, plan.tiles))
 					.map(b => from(a, b)))
 			: []
 		return [...placed.map(index => from(index)), ...split]
 	})
 
-	const tally = (found: typeof before) => Map.groupBy(found, ({ combo }) => combo)
+	const tally = (found: typeof before) => Map.groupBy(found, ({ combo }) => combo.id)
 	const had = tally(before)
 	const broken = (attempt: Attempt) => {
 		const has = tally(complete(attempt.plan))
-		return [...new Set([...had.keys(), ...has.keys()])].reduce((sum, combo) => {
-			const change = (has.get(combo)?.length ?? 0) - (had.get(combo)?.length ?? 0)
-			return sum + Math.max(0, helps(combo) ? -change : change)
+		return [...new Map([...had, ...has])].reduce((sum, [id, [found]]) => {
+			const change = (has.get(id)?.length ?? 0) - (had.get(id)?.length ?? 0)
+			return sum + Math.max(0, helps(found!.combo) ? -change : change)
 		}, 0)
 	}
 

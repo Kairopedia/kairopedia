@@ -8,7 +8,7 @@ import path from 'node:path'
 import process from 'node:process'
 import { fileURLToPath } from 'node:url'
 
-import { catalogFileSchema, combosFileSchema, gameSchema, layoutFileSchema, officialMediaSchema } from '@kairopedia/schema'
+import { catalogFileSchema, comboParticipants, combosFileSchema, gameSchema, layoutFileSchema, officialMediaSchema } from '@kairopedia/schema'
 import { canRotate, caveError, facings, isStation, parkConflict, resolveAreas, stationError, stationMap, structureError, terrainAllows, validPlot, validSections, validTerrain } from '@kairopedia/schema/grid'
 
 import { restaurantDebris, restaurantRules } from './maps/baratie.ts'
@@ -547,7 +547,7 @@ export async function validateGamesDir(gamesDir = GAMES_DIR, assetsDir = ASSETS_
 							relationships.set(key, combo.id)
 						}
 
-						for (const participant of [...combo.items, ...combo.floor ? [combo.floor] : []]) {
+						for (const participant of [...comboParticipants(combo), ...combo.floor ? [combo.floor] : []]) {
 							const set = catalogIdSets.get(participant.type)
 							if (!set) {
 								issues.push({
