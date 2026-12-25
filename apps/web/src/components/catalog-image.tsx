@@ -1,26 +1,27 @@
-import type { ComponentProps, CSSProperties } from 'react'
-
 import type { CatalogIcon } from '@/lib/catalog-icon'
 
 import { cn } from '@kairopedia/ui'
 
+/** The most width and height a picture takes in a list, in px. */
+const LIST_SIZE = 144
+
 /**
- * A picture from a game at twice its own size. One too wide for its box shrinks to show in full (see `pixel-fit`),
- * so it claims no width of its own, and in a table its box must set one.
- *
- * Only an office floor is wider than the whole gallery. From `sm` up, lists show one at 300px: it is in full view
- * then, and three fit in a row. On a 1x screen that is below its own size, where only smoothing keeps its lines whole.
+ * A picture from a game in a list, at twice its own size. One larger than the list allows shrinks to the largest size
+ * within it that makes each of its pixels a whole number of screen pixels wide. One too large even at its own size
+ * takes all the room and is smoothed, which keeps its lines whole. Opening an entry shows its picture larger.
  */
-export function CatalogImage({ className, image, style, ...props }: ComponentProps<'img'> & { image: CatalogIcon }) {
-	const floor = image.width > 968
+export function CatalogImage({ className, image }: { className?: string, image: CatalogIcon }) {
+	const own = image.width / 2
+	const room = LIST_SIZE * Math.min(1, image.width / image.height)
+	// base-layout.astro sets --dpr. The 0.1px absorbs rounding errors, and min() stops a page zoomed far out from rounding to 0.
+	const shrunk = `round(down, ${room + 0.1}px, min(${room}px, ${own}px / var(--dpr, 1)))`
 	return (
 		<img
 			alt=""
-			className={cn('pixel-fit', floor ? '[@media(min-resolution:2dppx)]:pixel-art' : 'pixel-art', className)}
-			data-floor={floor || undefined}
+			className={cn('max-w-none', own <= room && 'pixel-art', className)}
+			loading="lazy"
 			{...image}
-			style={{ '--art-width': image.width, ...style } as CSSProperties}
-			{...props}
+			style={{ width: image.width <= room ? undefined : own <= room ? shrunk : room }}
 		/>
 	)
 }

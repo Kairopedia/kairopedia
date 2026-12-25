@@ -70,11 +70,7 @@ export interface ComboItemRefView {
 function ElementLabel({ item }: { item: ComboItemRefView }) {
 	return (
 		<>
-			{item.image && (
-				<span className="max-w-full" style={{ width: item.image.width }}>
-					<CatalogImage className="mx-auto" image={item.image} loading="lazy" />
-				</span>
-			)}
+			{item.image && <CatalogImage image={item.image} />}
 			{item.label}
 		</>
 	)
@@ -419,12 +415,7 @@ function PairSections({ activeVariant, combos, group, onSelect, partnerOrder, ra
 	)
 }
 
-/**
- * One row per combo, for combos that carry a name, an effect, or more than two members. Below `lg` each member
- * takes at most 60vw, and on a touch screen all of them together do. With a mouse from `lg` up, where the page stops
- * growing, a member takes at most the 870px that the heading of the effect column leaves. So a wide picture shrinks
- * (see `pixel-fit`) instead of pushing the effect out of sight.
- */
+/** One row per combo, for combos that carry a name, an effect, or more than two members. */
 function ComboTable({ activeVariant, combos, linkClass, onSelect, plannerPath, ratingLabels, selectedElementKey, showRating }: ResultsProps & {
 	linkClass: string
 	plannerPath: string
@@ -455,20 +446,12 @@ function ComboTable({ activeVariant, combos, linkClass, onSelect, plannerPath, r
 							<div className="
 								col-span-full flex flex-wrap items-center gap-1.5
 								lg:has-[img]:min-w-96
-								sm:pointer-coarse:has-[img]:max-w-[60vw]
 							"
 							>
 								{Array.from(Map.groupBy(combo.items, item => item.key).values(), (group, index) => {
 									const item = group[0]!
 									return (
-										<span
-											className="
-												inline-flex max-w-full items-center gap-1.5
-												sm:max-lg:max-w-[60vw]
-												lg:pointer-fine:max-w-217.5
-											"
-											key={item.key}
-										>
+										<span className="inline-flex max-w-full items-center gap-1.5" key={item.key}>
 											{index === 1 && combo.firstConnector
 												? <span className="shrink-0 text-xs font-semibold text-kairo-ink-muted">{combo.firstConnector}</span>
 												: index > 0 && <PixelPlusIcon className="size-3 shrink-0 text-kairo-ink-muted" />}
