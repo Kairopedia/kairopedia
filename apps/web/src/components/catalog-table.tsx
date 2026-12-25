@@ -57,7 +57,7 @@ export interface CatalogRowView {
 	altNames?: string
 	category?: string
 	description?: string
-	/** Set when the entry exists in some editions only, such as "仅 DX 版". */
+	/** Set when the entry exists in some editions only, such as "DX 版". */
 	editions?: string
 	editorComment?: { sticker: EditorStickerName, text: string }
 	great?: string

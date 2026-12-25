@@ -26,6 +26,6 @@ it('names editions the way stores do', () => {
 
 it('marks only entries limited to some editions', () => {
 	assert.equal(getEditionNote({ editions }, undefined), undefined)
-	assert.equal(getEditionNote({ editions }, ['dx']), '仅 DX 版')
-	assert.equal(getEditionNote({ editions }, ['standard', 'dx']), '仅原版、DX 版')
+	assert.equal(getEditionNote({ editions }, ['dx']), 'DX 版')
+	assert.equal(getEditionNote({ editions }, ['standard', 'dx']), '原版、DX 版')
 })

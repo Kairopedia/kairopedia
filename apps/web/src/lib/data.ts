@@ -59,14 +59,9 @@ export function getEditionAliases({ editions, names }: Pick<Game, 'editions' | '
 	})
 }
 
-/** Labels for the editions an entry is limited to, such as "仅 DX 版", or undefined when it is in all of them. */
+/** Labels for the editions an entry is limited to, such as "DX 版", or undefined when it is in all of them. */
 export function getEditionNote(game: Pick<Game, 'editions'>, ids: string[] | undefined): string | undefined {
-	if (!ids?.length) {
-		return undefined
-	}
-	const labels = ids.map(id => game.editions.find(edition => edition.id === id)?.label ?? id).join('、')
-	// Leave a space between Chinese and a Latin label, as in "仅 DX 版".
-	return /^[a-z]/i.test(labels) ? `仅 ${labels}` : `仅${labels}`
+	return ids?.length ? ids.map(id => game.editions.find(edition => edition.id === id)?.label ?? id).join('、') : undefined
 }
 
 export function getSearchAliases(entry: NamedEntry): string[] {
