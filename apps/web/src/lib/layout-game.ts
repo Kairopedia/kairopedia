@@ -11,7 +11,7 @@ import { alignedLift, covers, extendPark, frontierGround, frontierStart, hasCros
 import { arrange } from '@/lib/layout-arrange'
 import { groupGoals, trackGoals } from '@/lib/layout-combos'
 import { linkRect } from '@/lib/layout-coordinates'
-import { changeBoard, decodePlan, duplicateProduct, encodePlan, fits, isProtected, modelAt, moveRestriction, orientationIndex } from '@/lib/layout-plan'
+import { changeBoard, decodePlan, duplicateProduct, encodePlan, fits, isProtected, modelAt, moveRestriction, orientationIndex, temperatureError } from '@/lib/layout-plan'
 import { plannerMaps, unpackPreset } from '@/lib/layout-presets'
 import { terrainTools } from '@/lib/layout-terrain'
 import { homeCell } from '@/lib/layout-view'
@@ -61,7 +61,11 @@ export interface PlannerProps extends Omit<PlannerGame, 'catalog' | 'goals' | 'm
 }
 
 export function plannerGame({ combos, pieces, presets: packed, references, ...rest }: PlannerProps): PlannerGame {
-	const presets = packed.map(unpackPreset)
+	const temperatures = rest.id === 'convenience-stories' ? new Map(pieces.map(piece => [piece.key, piece.temperature])) : undefined
+	const presets = packed.map((data) => {
+		const preset = unpackPreset(data)
+		return temperatures && !preset.layer ? { ...preset, temperatures } : preset
+	})
 	const store = presets.find(({ layer }) => layer?.startsWith('store-'))
 	const shelves = store ? presets.filter(({ layer }) => !layer) : []
 	const game: PlannerGame = {
@@ -115,8 +119,14 @@ export function goalName({ catalog }: PlannerGame, { name, variants }: Goal) {
 	return name ?? variants[0]!.keys.map(key => catalog.get(key)?.label).join(' + ')
 }
 
-export function goalStates(game: PlannerGame, board: Pick<Board, 'preset' | 'tiles' | 'zones'>) {
-	return game.range && !isStore(board) ? trackGoals(board, game.goals, game.range) : []
+/** Keep neighboring floors available when checking support outside the editor. */
+export function floorsOf(plan: PlannerPlan): PlannerPlan[] {
+	const boards = [plan, ...plan.layers ?? []]
+	return boards.map(board => board === plan ? plan : { ...board, layers: boards.filter(other => other !== board) })
+}
+
+export function goalStates(game: PlannerGame, board: PlannerPlan, conflicts?: ReadonlySet<Tile>) {
+	return game.range && !isStore(board) ? trackGoals(board, game.goals, game.range, conflicts ?? conflictsOn(game, board)) : []
 }
 
 /** What a change did to the combos, in one line. */
@@ -203,6 +213,7 @@ export function readTarget(game: PlannerGame, hash: string): Target | undefined 
 /** Finishes a combo with the fewest changes, near `focus` when nothing of it stands on the board yet. */
 export function completeGoal(game: PlannerGame, plan: PlannerPlan, goal: Goal, focus: Point) {
 	return arrange(plan, goal, {
+		conflicts: conflictsOn(game, plan),
 		focus: { x: Math.floor(focus.x), y: Math.floor(focus.y) },
 		footprints: key => game.catalog.get(key)?.models ? [inHand(game, plan, { key, turns: 0 })] : footprintsOf(game, plan, key),
 		goals: game.goals,
@@ -352,7 +363,7 @@ export function misfit(game: PlannerGame, plan: PlannerPlan, rect: Rect & Tile, 
 	if (preset?.layer === 'park') {
 		return parkConflict(preset, plan.terrain, plan.tiles, rect, ignore) ?? '这里放不下。'
 	}
-	const error = structureError(plan, game.presets, rect, ignore)
+	const error = temperatureError(plan, rect.key, ignore) ?? structureError(plan, game.presets, rect, ignore)
 	if (error) {
 		return error
 	}

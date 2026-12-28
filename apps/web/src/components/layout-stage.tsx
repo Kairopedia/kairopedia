@@ -211,7 +211,7 @@ export function Stage({ acceptsBox, conflicts, controls, faded, floors, footprin
 	const self = drag?.index ?? tiles.length
 	// What the piece would complete if it were put down here.
 	const gains = ghostFits && range
-		? findCombos({ tiles: tiles.toSpliced(self, 1, ghost), zones }, game.goals.flatMap(({ variants }) => variants), range)
+		? findCombos({ tiles: tiles.toSpliced(self, 1, ghost), zones }, game.goals.flatMap(({ variants }) => variants), range, conflicts)
 				.filter(({ members }) => members.includes(self))
 		: []
 	const chosen = ghost ?? (selection?.kind === 'tile' && outlines.length === 0 ? tiles[selection.index] : undefined)

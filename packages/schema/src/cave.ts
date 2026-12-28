@@ -179,7 +179,7 @@ export function caveMap(preset: Preset, terrain?: TerrainEdits, tiles: Piece[] =
 
 // Pass existing tiles excluding the moving piece. 'atrium' checks the dig
 // operation before the caller records the resulting terrain on both floors.
-export function caveError(current: Floor, above: Floor | undefined, below: Floor | undefined, tile: Piece): string | undefined {
+export function caveError(current: Floor, above: Floor | undefined, below: Floor | undefined, tile: Piece, sourceX?: number): string | undefined {
 	const id = chip(tile)
 	const atrium = tile.key === 'atrium' || id === 139
 	const depth = Number(current.preset.id.slice(5))
@@ -207,6 +207,8 @@ export function caveError(current: Floor, above: Floor | undefined, below: Floor
 		if (tenants.some(([min, max]) => id >= min && id <= max) && c.edit !== tools.店铺墙)
 			return '需要店铺墙。'
 		if (stairs.includes(id)) {
+			if (sourceX !== undefined && row[sourceX]?.space !== c.space)
+				return '楼梯只能在同一空间内搬移。'
 			const up = above && cells(above)[c.x]
 			const entrance = c.edit === tools.地表入口 || (up && [58, 70].includes(up.building))
 			if ((up && (up.block || up.unreachable || up.ground === 20 || generators.includes(up.building))) || (depth === 1 && !entrance))

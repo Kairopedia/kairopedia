@@ -10,7 +10,7 @@ import { useMemo, useState } from 'react'
 import { BoardPreview } from '@/components/layout-board'
 import { Recipe } from '@/components/layout-goals'
 import { MapPicker, PlannerSelect } from '@/components/layout-maps'
-import { firstPlan, freshPlan, goalStates, hasRoom, isHarmful, piecesOn, titleOf, unitOf } from '@/lib/layout-game'
+import { firstPlan, floorsOf, freshPlan, goalStates, hasRoom, isHarmful, piecesOn, titleOf, unitOf } from '@/lib/layout-game'
 import { decodePlan } from '@/lib/layout-plan'
 import { visibleTerrain } from '@/lib/layout-terrain'
 import { groundLegend } from '@/lib/layout-view'
@@ -24,7 +24,7 @@ function Snapshot({ game, look, plan }: { game: PlannerGame, look: Look, plan: P
 
 /** How much a plan holds, over all its floors. */
 function describe(game: PlannerGame, plan: PlannerPlan) {
-	const boards = [plan, ...plan.layers ?? []]
+	const boards = floorsOf(plan)
 	const count = boards.reduce((sum, board) => sum + board.tiles.length, 0)
 	const done = boards.reduce((sum, board) => sum + goalStates(game, board).filter(({ kind }, i) => kind === 'done' && !isHarmful(game.goals[i]!)).length, 0)
 	return [`${count} ${unitOf(game, plan)}`, done > 0 && `已成立 ${done} 组`].filter(Boolean).join(' · ')

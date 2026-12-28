@@ -5,6 +5,7 @@ import type { PlannerPlan } from '@/lib/layout-plan'
 
 import { expect, it } from 'vitest'
 
+import { floors } from '../../../packages/data/src/maps/floors.ts'
 import { towns } from '../../../packages/data/src/maps/towns.ts'
 import { arrange } from '@/lib/layout-arrange'
 import { findCombos, groupGoals } from '@/lib/layout-combos'
@@ -23,6 +24,14 @@ function solve(plan: PlannerPlan, combos: PlannerCombo[], range: ComboRange, foc
 	const goals = groupGoals(combos)
 	return arrange(plan, goals[0]!, { focus, footprints, goals, presets: [], range })
 }
+
+it('builds a fresh pair when the only spare supports another building', () => {
+	const preset = floors['the-pyraplex']![0]!
+	const plan = board([tile('tree', 13, 11), tile('stone', 13, 10), tile('stone', 12, 11), tile('stone', 14, 11)], { grid: preset, preset })
+	const result = solve(plan, [combo('pair', 'tree', 'tree')], row, { x: 18, y: 11 })
+	expect(result).toMatchObject({ added: ['tree', 'tree'], moved: [] })
+	expect(result!.plan.tiles.slice(0, 4)).toEqual(plan.tiles)
+})
 
 it('moves only the piece that is out of range', () => {
 	const target = combo('food', 'a', 'b', 'c')

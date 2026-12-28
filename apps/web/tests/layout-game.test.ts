@@ -6,9 +6,10 @@ import type { ComboTarget, PlannerProps } from '@/lib/layout-game'
 
 import { expect, it } from 'vitest'
 
+import resortData from '../../../packages/data/games/tropical-resort-story/game.json' with { type: 'json' }
 import { COMBO_RATING_LABELS } from '@/lib/i18n'
 import { getPlannerCombos, getPlannerItems } from '@/lib/layout-catalog'
-import { canTurn, completeGoal, conflictsOn, firstPlan, freshPlan, hasRoom, inHand, landingAt, misfit, plannerGame, readTarget, toShelf, turnsOf } from '@/lib/layout-game'
+import { canTurn, completeGoal, conflictsOn, firstPlan, freshPlan, goalStates, hasRoom, inHand, landingAt, misfit, plannerGame, readTarget, removalError, toShelf, turnsOf } from '@/lib/layout-game'
 import { decodePlan, encodePlan, fits } from '@/lib/layout-plan'
 import { packPreset } from '@/lib/layout-presets'
 
@@ -32,6 +33,43 @@ function planner(sizes: Record<string, [w: number, h: number]>, rest: Partial<Pl
 		...rest,
 	})
 }
+
+it('checks shelf temperature across rows, automatic placement and restored links', () => {
+	const keys = ['product:a', 'product:b', 'product:c', 'product:d', 'product:e']
+	const shop = planner({}, {
+		combos: [combo('cold', '冷饮', keys.slice(0, 2))],
+		id: 'convenience-stories',
+		markerType: 'product',
+		pieces: keys.map((key, i) => ({ h: 1, key, label: key, size: '1×1', temperature: ['冷藏', '冷藏', '常温', '冷冻'][i], w: 1 })),
+		presets: ['freezer-s', 'shelf-l', 'shelf-s'].map(id => packPreset(land(id, 3, 2))),
+	})
+	const [freezer, large, small] = shop.presets.map(p => freshPlan(shop, p, p))
+	const goal = shop.goals[0]!
+	expect(completeGoal(shop, freezer!, goal, { x: 0, y: 0 })).toBeUndefined()
+	expect(completeGoal(shop, large!, goal, { x: 0, y: 0 })?.added).toHaveLength(2)
+	expect([freezer, large, small].map(plan => hasRoom(shop, plan!, { key: 'product:d' }))).toEqual([true, false, true])
+	expect(hasRoom(shop, freezer!, { key: 'product:e' })).toBe(false)
+	const tile = (key: string, y: number) => ({ h: 1, key, w: 1, x: 0, y })
+	const plan = { ...large!, tiles: [tile('product:a', 0)] }
+	const warm = tile('product:c', 1)
+	expect(fits(plan, warm)).toBe(false)
+	expect(misfit(shop, plan, warm)).toContain('温度')
+	const link = encodePlan({ ...plan, tiles: [...plan.tiles, warm] }, undefined)
+	expect(conflictsOn(shop, decodePlan(link, shop.presets, undefined, shop)!).size).toBe(2)
+})
+
+it('excludes unsupported copies from goals and keeps the original member indices', () => {
+	const preset = land('pyramid', 31, 12, 'pyramid')
+	const game = planner({ tree: [1, 1] }, { combos: [combo('pair', '李树', ['tree', 'tree'])], presets: [packPreset(preset)] })
+	const tree = (x: number, y: number) => ({ h: 1, key: 'tree', w: 1, x, y })
+	const plan = { ...freshPlan(game, preset, preset), tiles: [tree(13, 10), tree(14, 10)] }
+	expect(goalStates(game, plan)[0]?.kind).toBe('open')
+	expect(completeGoal(game, plan, game.goals[0]!, { x: 19, y: 11 })?.added).toHaveLength(2)
+	plan.tiles.push(tree(18, 11))
+	expect(goalStates(game, plan)[0]).toMatchObject({ kind: 'missing', members: [2] })
+	plan.tiles.push(tree(19, 11))
+	expect(goalStates(game, plan)[0]?.found[0]?.members).toEqual([2, 3])
+})
 
 it('puts down the recipe a link names, even where the planner merges several', () => {
 	const town = planner({ bath: [1, 1], clinic: [1, 1], inn: [1, 1] }, {
@@ -137,8 +175,12 @@ it('keeps fixed farm footprints from old links as conflicts while allowing the s
 it('turns a building with doors through all its sides, in hand and on the map', () => {
 	const [port, bench, shop] = ['facility:facility-f19', 'facility:facility-f21', 'facility:facility-f42'] as const
 	const island = land('south-0', 9, 9, 'south')
-	const resort = planner({ [bench]: [1, 1], [port]: [3, 3], [shop]: [2, 1] }, { id: 'tropical-resort-story', presets: [packPreset(island)] })
+	const resort = planner({ [bench]: [1, 1], [port]: [3, 3], [shop]: [2, 1] }, { id: resortData.id, presets: [packPreset(island)], rules: resortData.layoutRules })
 	const board = { preset: island }
+	const harbor = { ...inHand(resort, board, { key: port, turns: 0 }), x: 2, y: 2 }
+	const plan = { ...freshPlan(resort, island, island), tiles: [harbor] }
+	expect(removalError(resort, plan, 0)).toContain('不能拆')
+	expect(removalError(resort, { ...plan, tiles: [harbor, { ...harbor, x: 5 }] }, 1)).toBeUndefined()
 	const held = (key: string, turns: number) => {
 		const { direction, h, w } = inHand(resort, board, { key, turns })
 		return [direction, w, h]

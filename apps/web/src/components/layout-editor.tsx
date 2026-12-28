@@ -118,8 +118,8 @@ export function Editor({ draft, game, look, onLeave, onLook, onTurnPage, plan: o
 	const accent = ACCENT_STYLE[game.accent].buttonVariant
 	const { grid, preset, tiles, zones } = plan
 
-	const states = useMemo(() => goalStates(game, plan), [game, plan])
 	const conflicts = useMemo(() => conflictsOn(game, plan), [game, plan])
+	const states = useMemo(() => goalStates(game, plan, conflicts), [conflicts, game, plan])
 	const stranded = useMemo(() => findStranded(preset, tiles), [preset, tiles])
 	const floors = useMemo(() => preset && game.rules?.floorChange ? restaurantFloor(preset, tiles, game.rules) : undefined, [game, preset, tiles])
 	const footprint = mode.kind === 'place' ? inHand(game, plan, mode) : undefined

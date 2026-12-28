@@ -90,6 +90,7 @@ const pieces: PlannerPiece[] = [...getPlannerItems(bundle, true)].map(([key, { h
 		...(cost && { price: cost.amount }),
 		size,
 		...(game.layoutSkip?.includes(key) && { skipped: true }),
+		...(type === 'product' && typeof item.stats?.temperature === 'string' && { temperature: item.stats.temperature }),
 		w,
 	}
 })

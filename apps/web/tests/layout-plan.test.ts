@@ -205,6 +205,18 @@ it('moves mall paving with the original columns during widening', () => {
 	expect(fits(next, { ...shop, x: 3 })).toBe(true)
 })
 
+it('limits cave stair moves to the original space but allows new stairs elsewhere', () => {
+	const maps = floors['cavern-adventurers']!
+	const terrain = { 7: 5, 8: 6, 9: 2, 17: 5, 18: 6 }
+	const above = { ...board(maps[1]!), terrain, tiles: [] }
+	const stair = { ...tile, key: 'facility:facility-221', x: 8, y: 0 }
+	const plan = { ...board(maps[2]!), layers: [above], terrain, tiles: [stair] }
+	const other = { ...stair, x: 18 }
+	expect(fits(plan, { ...stair, x: 7 }, 0, maps)).toBe(true)
+	expect(fits(plan, other, undefined, maps)).toBe(true)
+	expect(fits(plan, other, 0, maps)).toBe(false)
+})
+
 it('shares both halves of a cave opening and restores them together', () => {
 	const maps = floors['cavern-adventurers']!
 	const level = (n: number) => ({ ...board(maps[n]!), terrain: { 12: 6 }, tiles: [] })

@@ -1,7 +1,7 @@
 import type { ComboRange, ComboRating } from '@kairopedia/schema'
 import type { Rect } from '@kairopedia/schema/grid'
 
-import type { Board } from '@/lib/layout-plan'
+import type { Board, Tile } from '@/lib/layout-plan'
 
 import { overlaps } from '@kairopedia/schema/grid'
 
@@ -124,15 +124,17 @@ export function pickProducts(slots: string[][], stock: string[]) {
 }
 
 /** Lists the combos the board completes. By default a piece counts only once per combo. */
-export function findCombos({ tiles, zones }: Pick<Board, 'tiles' | 'zones'>, combos: PlannerCombo[], range: ComboRange): FoundCombo[] {
-	const byKey = Map.groupBy(tiles.keys(), index => tiles[index]!.key)
+export function findCombos({ tiles, zones }: Pick<Board, 'tiles' | 'zones'>, combos: PlannerCombo[], range: ComboRange, conflicts?: ReadonlySet<Tile>): FoundCombo[] {
+	const indices = [...tiles.keys()].filter(i => !conflicts?.has(tiles[i]!))
+	const centers = conflicts?.size ? indices.map(i => tiles[i]!) : tiles
+	const byKey = Map.groupBy(indices, index => tiles[index]!.key)
 	// Start at the left edge of each run so a middle pair cannot strand both ends.
 	if (range.kind === 'row' && !range.gaps) {
 		for (const indices of byKey.values()) {
 			indices.sort((a, b) => tiles[a]!.x - tiles[b]!.x)
 		}
 	}
-	const rows = combos.some(combo => combo.productSlots) ? [...Map.groupBy(tiles.keys(), i => tiles[i]!.y).values()] : []
+	const rows = combos.some(combo => combo.productSlots) ? [...Map.groupBy(indices, i => tiles[i]!.y).values()] : []
 	const taken = new Map<string, Set<number>>()
 
 	const fits = (combo: PlannerCombo, members: number[], index: number) => {
@@ -140,7 +142,7 @@ export function findCombos({ tiles, zones }: Pick<Board, 'tiles' | 'zones'>, com
 		const rects = members.map(member => tiles[member]!)
 		return range.kind === 'zone'
 			? zones.some(zone => (!combo.floorKey || zone.floorKey === combo.floorKey) && [...rects, tile].every(rect => contains(zone, rect)))
-			: joins(range, rects, tile, tiles)
+			: joins(range, rects, tile, centers)
 	}
 
 	return combos.flatMap((combo) => {
@@ -282,10 +284,10 @@ function cluster(tiles: Rect[], byKey: Map<string, number[]>, keys: string[]) {
 }
 
 /** Where each goal stands on this board. */
-export function trackGoals(board: Pick<Board, 'tiles' | 'zones'>, goals: Goal[], range: ComboRange): GoalState[] {
-	const byKey = Map.groupBy(board.tiles.keys(), index => board.tiles[index]!.key)
+export function trackGoals(board: Pick<Board, 'tiles' | 'zones'>, goals: Goal[], range: ComboRange, conflicts?: ReadonlySet<Tile>): GoalState[] {
+	const byKey = Map.groupBy([...board.tiles.keys()].filter(i => !conflicts?.has(board.tiles[i]!)), index => board.tiles[index]!.key)
 	return goals.map(({ variants }) => {
-		const found = findCombos(board, variants, range)
+		const found = findCombos(board, variants, range, conflicts)
 		if (found.length > 0) {
 			return { found, kind: 'done', members: [], missing: [] }
 		}
