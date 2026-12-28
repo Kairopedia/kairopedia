@@ -122,7 +122,7 @@ export function arrange(plan: PlannerPlan, goal: Goal, { conflicts, focus, footp
 		return spots.toSorted((a, b) => a.cost - b.cost)
 	}
 
-	const place = (attempt: Attempt, key: string, limit: number): Attempt[] => {
+	const place = (attempt: Attempt, key: string, limit: number, row?: number): Attempt[] => {
 		const { members, plan: current } = attempt
 		const spare = [...current.tiles.keys()].filter(index =>
 			current.tiles[index]!.key === key && available(current.tiles[index]!) && !members.includes(index) && !busy.has(index) && !moveRestriction(current, key) && !losesSupport(current, index))
@@ -132,6 +132,8 @@ export function arrange(plan: PlannerPlan, goal: Goal, { conflicts, focus, footp
 		for (const footprint of footprints(key)) {
 			let kept = 0
 			for (const spot of corners(attempt, footprint)) {
+				if (row !== undefined && spot.y !== row)
+					continue
 				const tile: Tile = { ...footprint, key, x: spot.x, y: spot.y }
 				if (!inRange(attempt, tile) || !fits(current, tile, source, presets)) {
 					continue
@@ -277,19 +279,38 @@ export function arrange(plan: PlannerPlan, goal: Goal, { conflicts, focus, footp
 	search(false)
 	if (best?.cost !== score && range.kind !== 'zone' && recipes.some(({ keys }) => plan.tiles.some(tile => keys.includes(tile.key))))
 		search(true)
-	// On a crowded shelf, slide unrelated stock to an empty slot before gathering the recipe.
+	// Move existing products first: each move opens a slot for unrelated stock from the target row.
 	if (!best && range.kind === 'row' && range.gaps) {
-		remaining = Infinity
-		for (const start of starts(false, true)) {
-			const row = plan.tiles[start.members[0] ?? -1]?.y
-			for (const [index, tile] of plan.tiles.entries()) {
-				if (tile.y !== row || !tile.key.startsWith('product:') || !available(tile) || busy.has(index) || start.members.includes(index) || start.rest.includes(tile.key))
-					continue
-				const spot = corners({ ...start, members: [] }, tile).find(({ x, y }) => y !== row && fits(plan, { ...tile, x, y }, index, presets))
-				if (!spot)
-					continue
-				const tiles = plan.tiles.with(index, { ...tile, x: spot.x, y: spot.y })
-				for (const attempt of grow({ ...start, cost: CHANGE, moved: [tile.key], plan: { ...plan, tiles } }, Infinity))
+		const stock = new Set(plan.tiles.map(tile => tile.key))
+		for (const { keys } of recipes) {
+			if (keys.length > plan.grid.w || plan.tiles.length + keys.filter(key => !stock.has(key)).length > plan.grid.w * plan.grid.h)
+				continue
+			for (let row = 0; row < plan.grid.h; row++) {
+				const members = [...plan.tiles.keys()].filter((i) => {
+					const tile = plan.tiles[i]!
+					return tile.y === row && available(tile) && keys.includes(tile.key)
+				})
+				const rest = without(keys, members.map(i => plan.tiles[i]!.key)).sort((a, b) => Number(stock.has(b)) - Number(stock.has(a)))
+				let attempt: Attempt = { added: [], cost: 0, members, moved: [], plan, rest }
+				for (const key of rest) {
+					const current = attempt.plan
+					if (current.tiles.filter(tile => tile.y === row).length >= plan.grid.w) {
+						const index = current.tiles.findIndex((tile, i) => tile.y === row && tile.key.startsWith('product:') && !keys.includes(tile.key) && available(tile) && !busy.has(i))
+						const tile = current.tiles[index]
+						if (!tile)
+							break
+						const spot = corners({ ...attempt, members: [] }, tile).find(({ x, y }) => y !== row && fits(current, { ...tile, x, y }, index, presets))
+						if (!spot)
+							break
+						const tiles = current.tiles.with(index, { ...tile, x: spot.x, y: spot.y })
+						attempt = { ...attempt, cost: attempt.cost + CHANGE, moved: [...attempt.moved, tile.key], plan: { ...current, tiles } }
+					}
+					const next = place(attempt, key, 1, row)[0]
+					if (!next)
+						break
+					attempt = next
+				}
+				if (!attempt.rest.length)
 					consider(attempt)
 			}
 		}

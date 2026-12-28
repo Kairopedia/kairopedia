@@ -20,6 +20,16 @@ function board(preset: Preset) {
 	return { grid: { h: preset.h, w: preset.w }, preset, tiles: [tile], zones: [] }
 }
 
+it('rejects overlapping zones in shared plans, including saved floors', () => {
+	const room = { floorKey: 'mat', h: 4, label: 'A', w: 4, x: 0, y: 0 }
+	const plan = { grid: { h: 8, w: 4 }, tiles: [], zones: [room, { ...room, floorKey: 'rug', y: 4 }] }
+	const decode = (value: Parameters<typeof encodePlan>[0]) => decodePlan(encodePlan(value, undefined), [], undefined)
+	expect(decode(plan)?.zones).toEqual(plan.zones)
+	const overlap = { ...plan, zones: [room, { ...room, floorKey: 'rug', y: 3 }] }
+	expect(decode(overlap)).toBeNull()
+	expect(decode({ ...plan, layers: [overlap] })).toBeNull()
+})
+
 it('preserves the gate and usable interior when extending and sharing a ride', () => {
 	const maps = regions['dream-park-story']!
 	const preset = maps[0]!

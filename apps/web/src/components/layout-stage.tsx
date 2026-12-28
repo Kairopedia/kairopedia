@@ -14,8 +14,8 @@ import { cn } from '@kairopedia/ui'
 import { useMemo, useRef, useState } from 'react'
 
 import { BoardLayers, BoardViewport, Legend, PieceArt } from '@/components/layout-board'
-import { findCombos, ringOf } from '@/lib/layout-combos'
-import { isHarmful, landingAt, piecesOn } from '@/lib/layout-game'
+import { previewCombos, ringOf } from '@/lib/layout-combos'
+import { goalOn, isHarmful, landingAt, piecesOn } from '@/lib/layout-game'
 import { fits } from '@/lib/layout-plan'
 import { visibleTerrain } from '@/lib/layout-terrain'
 import { boxOf, frame, groundLegend, homeCell, place } from '@/lib/layout-view'
@@ -211,8 +211,7 @@ export function Stage({ acceptsBox, conflicts, controls, faded, floors, footprin
 	const self = drag?.index ?? tiles.length
 	// What the piece would complete if it were put down here.
 	const gains = ghostFits && range
-		? findCombos({ tiles: tiles.toSpliced(self, 1, ghost), zones }, game.goals.flatMap(({ variants }) => variants), range, conflicts)
-				.filter(({ members }) => members.includes(self))
+		? previewCombos({ ...plan, tiles: tiles.toSpliced(self, 1, ghost) }, game.goals.flatMap(goal => goalOn(goal, plan).variants), range, self, conflicts)
 		: []
 	const chosen = ghost ?? (selection?.kind === 'tile' && outlines.length === 0 ? tiles[selection.index] : undefined)
 	const deadEnd = !!chosen && (ghost ? findStranded(preset, tiles.toSpliced(self, 1, ghost)) : stranded).has(chosen)

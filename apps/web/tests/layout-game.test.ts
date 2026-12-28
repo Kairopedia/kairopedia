@@ -36,6 +36,25 @@ function planner(sizes: Record<string, [w: number, h: number]>, rest: Partial<Pl
 	})
 }
 
+it('uses the crop required by each Heian capital for both hints and placement', () => {
+	const crops = ['facility:facility-b26', 'facility:facility-b7']
+	const game = planner({ [crops[0]!]: [1, 1], [crops[1]!]: [1, 1], forge: [1, 1], granary: [1, 1] }, {
+		combos: crops.map(key => combo('combo-s35', '耕种小巷', [key, 'forge', 'granary'])),
+		id: 'heian-city-story',
+		presets: regions['heian-city-story']!.map(packPreset),
+	})
+	for (const preset of game.presets) {
+		const crop = crops[Number(preset.id === 'city-1')]!
+		const plan = freshPlan(game, preset, preset)
+		const result = completeGoal(game, plan, game.goals[0]!, { x: 4, y: 4 })!
+		expect(result.added).toContain(crop)
+		expect(goalStates(game, result.plan)[0]?.kind).toBe('done')
+		const wrong = result.plan.tiles.map(tile => tile.key === crop ? { ...tile, key: crops.find(key => key !== crop)! } : tile)
+		expect(goalStates(game, { ...result.plan, tiles: wrong })[0]?.missing).toEqual([crop])
+		expect(goalStates(game, { ...result.plan, preset: undefined, tiles: wrong })[0]?.kind).toBe('done')
+	}
+})
+
 it('checks shelf temperature across rows, automatic placement and restored links', () => {
 	const keys = ['product:a', 'product:b', 'product:c', 'product:d', 'product:e']
 	const shop = planner({}, {
