@@ -56,6 +56,8 @@ export interface Board {
 	sections?: StationSection[]
 	terrain?: TerrainEdits
 	tiles: Tile[]
+	/** Terrain displaced by an opening from above. Null means unedited ground. */
+	underOpening?: Record<number, null | number> | undefined
 	zones: Zone[]
 }
 
@@ -83,7 +85,7 @@ export function duplicateProduct(plan: Board, key: string, ignore?: number) {
 	return key.startsWith('product:') && plan.tiles.some((tile, index) => index !== ignore && tile.key === key)
 }
 
-export function temperatureError({ preset, tiles }: Board, key: string, ignore?: number) {
+function temperatureError({ preset, tiles }: Board, key: string, ignore?: number) {
 	const temperatures = preset?.temperatures
 	if (!temperatures || !key.startsWith('product:'))
 		return
@@ -96,8 +98,17 @@ export function temperatureError({ preset, tiles }: Board, key: string, ignore?:
 		return '同一货柜各排商品的温度须一致，未标注温度的商品请单独摆放。'
 }
 
+export function placementError(plan: PlannerPlan, presets: Preset[], tile: Tile, ignore?: number) {
+	const error = temperatureError(plan, tile.key, ignore) ?? structureError(plan, presets, tile, ignore)
+	if (error || !plan.preset?.id.startsWith('cave-') || !plan.layers?.length || (ignore !== undefined && plan.tiles[ignore] === tile))
+		return error
+	const tiles = ignore === undefined ? [...plan.tiles, tile] : plan.tiles.with(ignore, tile)
+	if (blocksLowerFloor({ ...plan, tiles }, presets, plan))
+		return '这里会阻断下层设施的通路。'
+}
+
 export function fits(plan: PlannerPlan, rect: Tile, ignore?: number, presets: Preset[] = []) {
-	return free(plan, rect, ignore) && !temperatureError(plan, rect.key, ignore) && !structureError(plan, presets, rect, ignore)
+	return free(plan, rect, ignore) && !placementError(plan, presets, rect, ignore)
 }
 
 function fixedGate(plan: Board, key: string) {
@@ -133,7 +144,9 @@ function faced(preset: Preset | undefined, tile: Tile): Tile {
 export function changeBoard(plan: PlannerPlan, grid: Board['grid'], preset: Preset | undefined, anchor: Game['layoutAnchor'], open?: string[], presets: Preset[] = []): PlannerPlan {
 	const { layers = [], ...current } = plan
 	const saved = layers.find(board => board.preset?.layer === preset?.layer)
-	const switching = plan.preset?.layer !== preset?.layer && (saved || (plan.preset && preset) || preset?.layer?.startsWith('store-'))
+	// A custom grid cannot carry one half of a cave opening. Keep the linked floor intact.
+	const linked = current.preset?.id.startsWith('cave-') && Object.values(current.terrain ?? {}).some(code => [98, 99, 100].includes(code))
+	const switching = plan.preset?.layer !== preset?.layer && (saved || linked || (plan.preset && preset) || preset?.layer?.startsWith('store-'))
 	const source = switching ? saved : current
 	const next: PlannerPlan = { grid: { h: grid.h, w: grid.w }, preset, tiles: [], zones: [] }
 	if (preset?.obstacle) {
@@ -158,6 +171,8 @@ export function changeBoard(plan: PlannerPlan, grid: Board['grid'], preset: Pres
 		})
 	}
 	if (source) {
+		if (source.underOpening && preset?.id === source.preset?.id)
+			next.underOpening = source.underOpening
 		if (preset && source.sections && source.preset?.id === preset.id) {
 			next.sections = source.sections
 			next.preset = stationMap(preset, source.sections)
@@ -201,6 +216,22 @@ export function changeBoard(plan: PlannerPlan, grid: Board['grid'], preset: Pres
 
 export function blocksLowerFloor(next: PlannerPlan, presets: Preset[], previous: PlannerPlan) {
 	const p = next.preset
+	if (p?.insert && [previous, ...previous.layers ?? []].some(board => board.preset?.insert && board.preset.h > p.h)) {
+		// Every deck shrinks together, including decks the player isn't viewing.
+		const decks = [next, ...next.layers ?? []]
+		const old = [previous, ...previous.layers ?? []]
+		return decks.some((deck) => {
+			const original = old.find(board => board.preset?.layer === deck.preset?.layer)
+			if (!original)
+				return false
+			return deck.tiles.some((tile, i) => {
+				if (tile.key !== 'facility:ship-116' || !structureError({ ...deck, layers: decks }, presets, tile, i))
+					return false
+				const index = original.tiles.findIndex(t => t.key === tile.key && t.x === tile.x && t.y === tile.y)
+				return index >= 0 && !structureError({ ...original, layers: old }, presets, original.tiles[index]!, index)
+			})
+		})
+	}
 	if (!p || !(isStation(p) || p.id.startsWith('cave-')))
 		return false
 	const layer = isStation(p) ? stationNeighbor(p, -1) : `cave-${p.origin!.y + 1}`
@@ -239,6 +270,7 @@ function pack(board: Board, anchor: Game['layoutAnchor']) {
 		p: board.preset?.id,
 		s: board.sections,
 		t: board.tiles.map(toLink).map(tile => [tile.key, tile.x, tile.y, tile.w, tile.h, ...tile.direction !== undefined ? [tile.plot ?? 0, tile.direction] : tile.plot ? [tile.plot] : tile.variant !== undefined ? [2, tile.variant] : tile.turned ? [1] : []] as const),
+		u: board.underOpening,
 		z: board.zones.map(toLink).map(zone => [zone.x, zone.y, zone.w, zone.h, zone.label, zone.floorKey ?? ''] as const),
 	}
 }
@@ -274,6 +306,11 @@ function unpack(data: Packed, presets: Preset[], anchor: Game['layoutAnchor'], g
 	}
 	if (end && !validTerrain(preset, terrain))
 		throw new Error('Invalid terrain')
+	if (data.u !== undefined && (!preset?.id.startsWith('cave-') || !data.u || typeof data.u !== 'object' || Array.isArray(data.u)
+		|| Object.entries(data.u).some(([x, code]) => ![98, 99, 100].includes(terrain[Number(x)]!)
+			|| !validTerrain(preset, { [x]: code ?? 6 }) || (code !== null && [98, 99, 100].includes(code))))) {
+		throw new Error('Invalid terrain under opening')
+	}
 	const fromLink = <T extends Rect>(rect: T) => {
 		if (!inside(rect, grid)) {
 			throw new Error('Invalid rectangle')
@@ -287,6 +324,7 @@ function unpack(data: Packed, presets: Preset[], anchor: Game['layoutAnchor'], g
 		preset: data.s ? stationMap(preset!, data.s) : preset,
 		...(data.s && { sections: data.s }),
 		...(end && { terrain }),
+		...(data.u && { underOpening: data.u }),
 		tiles: data.t.map(([key, x, y, w, h, turned, value]) => {
 			const plot = typeof turned === 'object' ? turned : undefined
 			if (plot && ((preset && preset.layer !== 'park') || !validPlot({ h, key, plot, w, x, y })))

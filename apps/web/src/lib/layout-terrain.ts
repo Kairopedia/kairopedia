@@ -203,6 +203,8 @@ export function terrainChange(plan: PlannerPlan, tool: TerrainTool, rect: Rect, 
 	const below = presets.find(p => p.origin?.y === plan.preset!.origin!.y + 1)
 	const saved = below && plan.layers?.find(layer => layer.preset?.id === below.id)
 	const lower = { ...saved?.terrain }
+	const under = { ...plan.underOpening }
+	const lowerUnder = { ...saved?.underOpening }
 	let changed = false
 	for (let x = rect.x; x < rect.x + rect.w; x++) {
 		const before = plan.terrain?.[x]
@@ -212,24 +214,51 @@ export function terrainChange(plan: PlannerPlan, tool: TerrainTool, rect: Rect, 
 				return error ?? '没有下一层。'
 			if (before === 99)
 				edits[x] = 100
+			if (lower[x] !== 98)
+				lowerUnder[x] = lower[x] ?? null
 			lower[x] = lower[x] === 98 ? 100 : 99
 			changed = true
+			continue
 		}
-		else if (before === 100 && tool === 'cave:复原') {
-			edits[x] = 99
-			lower[x] = lower[x] === 100 ? 98 : 6
-			changed = true
-		}
-		else if (before === 99 || before === 100) {
+		if (before === 99 || (before === 100 && tool !== 'cave:复原'))
 			return '请先在上一层恢复挑空。'
+		if (before !== 98 && before !== 100)
+			continue
+		// In a chain, keep the displaced ground until the last link is removed.
+		if (before === 100) {
+			edits[x] = 99
 		}
-		else if (before === 98) {
-			lower[x] = lower[x] === 100 ? 98 : 6
-			changed = true
+		else {
+			const original = under[x]
+			if (tool === 'cave:复原' && original != null)
+				edits[x] = original
+			delete under[x]
 		}
+		if (lower[x] === 100) {
+			lower[x] = 98
+		}
+		else {
+			// Older links did not record the ground and restored dry land.
+			if (lowerUnder[x] === null)
+				delete lower[x]
+			else lower[x] = lowerUnder[x] ?? 6
+			delete lowerUnder[x]
+		}
+		changed = true
 	}
 	if (changed && below) {
-		next.layers = [...plan.layers?.filter(layer => layer !== saved) ?? [], { grid: { h: 1, w: below.w }, tiles: [], zones: [], ...saved, preset: below, terrain: lower }]
+		next.terrain = Object.keys(edits).length ? edits : undefined
+		next.underOpening = Object.keys(under).length ? under : undefined
+		const updated = {
+			grid: { h: 1, w: below.w },
+			tiles: [],
+			zones: [],
+			...saved,
+			preset: below,
+			terrain: Object.keys(lower).length ? lower : undefined,
+			underOpening: Object.keys(lowerUnder).length ? lowerUnder : undefined,
+		}
+		next.layers = [...plan.layers?.filter(layer => layer !== saved) ?? [], updated]
 	}
 	if (blocksLowerFloor(next, presets, plan))
 		return '该改动会影响下层设施，请先移开。'

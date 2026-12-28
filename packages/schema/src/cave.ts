@@ -128,7 +128,7 @@ function chip({ key }: Piece) {
 
 // 清障 reveals the underlying feature; 干地 records an already empty cell.
 // Only infer disconnected rooms when the plan has a known access point.
-function cells({ preset, terrain, tiles }: Floor) {
+function cells({ preset, terrain, tiles }: Floor, stairSource?: number) {
 	const row = rows[Number(preset.id.slice(5)) - 1] ?? ''
 	const sources = new Set<number>()
 	let space = -1
@@ -149,7 +149,7 @@ function cells({ preset, terrain, tiles }: Floor) {
 		if (!split && start)
 			space++
 		start = split
-		if (!split && (stairs.includes(building) || edit === tools.可达点 || edit === tools.地表入口))
+		if (!split && (x === stairSource || stairs.includes(building) || edit === tools.可达点 || edit === tools.地表入口))
 			sources.add(space)
 		const ground = base === 'h' && (edit === undefined || edit === tools.清障) ? 20 : edit
 		const wet = edit === tools.水 || edit === tools.水墙积水
@@ -183,7 +183,8 @@ export function caveError(current: Floor, above: Floor | undefined, below: Floor
 	const id = chip(tile)
 	const atrium = tile.key === 'atrium' || id === 139
 	const depth = Number(current.preset.id.slice(5))
-	const row = cells(current)
+	// Ignore a stair's footprint for collision checks, but keep its room accessible.
+	const row = cells(current, stairs.includes(id) ? sourceX : undefined)
 	if (tile.y !== 0 || tile.h !== 1 || tile.x < 0 || tile.w < 1 || tile.x + tile.w > row.length)
 		return '超出洞窟范围。'
 	for (const c of row.slice(tile.x, tile.x + tile.w)) {

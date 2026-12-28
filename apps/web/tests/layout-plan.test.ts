@@ -116,6 +116,17 @@ it('keeps an empty upper station floor and a facing across switches and sharing'
 	expect(blocksLowerFloor(changeBoard(back, small, small, undefined), maps, back)).toBe(true)
 })
 
+it('rejects opposing stair fronts in either construction order', () => {
+	const maps = floors['station-manager']!
+	const level = (n: number) => ({ ...board(maps.find(p => p.id === `healthy-hills-${n}f-3`)!), tiles: [] })
+	const plan = { ...level(2), layers: [level(3)] }
+	const a = { direction: 0, h: 2, key: 'facility:facility-c13', w: 2, x: 7, y: 6 }
+	const b = { ...a, direction: 2, x: 6, y: 8 }
+	expect(fits({ ...plan, tiles: [b] }, a, undefined, maps)).toBe(false)
+	expect(fits({ ...plan, tiles: [a] }, b, undefined, maps)).toBe(false)
+	expect(fits({ ...plan, tiles: [a] }, { ...b, x: 3 }, undefined, maps)).toBe(true)
+})
+
 it('moves the island port instead of adding another one', () => {
 	const preset = regions['tropical-resort-story']!.find(p => p.id === 'south-0')!
 	const port = { direction: 3, h: 3, key: 'facility:facility-f19', w: 3, x: 52, y: 38 }
@@ -177,6 +188,17 @@ it('reserves cruise stair clearance on the next deck and resizes both decks', ()
 	expect(changeBoard(next, taller!, taller, undefined, undefined, maps).layers?.[0]?.preset?.id).toBe('deck-1-38')
 })
 
+it('protects stairs on hidden decks when shrinking the roof', () => {
+	const maps = floors['world-cruise-story']!
+	const deck = (id: string) => maps.find(p => p.id === id)!
+	const stair = { h: 3, key: 'facility:ship-116', w: 3, x: 3, y: 8 }
+	const plan = { ...board(deck('roof-33')), layers: [{ ...board(deck('deck-1-33')), tiles: [stair] }], tiles: [] }
+	const resize = (p: Preset) => changeBoard(plan, p, p, undefined, undefined, maps)
+	expect(blocksLowerFloor(resize(deck('roof-35')), maps, plan)).toBe(false)
+	expect(blocksLowerFloor(resize(deck('roof-30')), maps, plan)).toBe(true)
+	expect(blocksLowerFloor(resize(deck('deck-1-30')), maps, plan)).toBe(true)
+})
+
 it('requires support across the whole width when stacking, moving or deleting', () => {
 	const base = { ...tile, y: 11 }
 	const top = { ...tile, w: 2, y: 10 }
@@ -217,6 +239,26 @@ it('limits cave stair moves to the original space but allows new stairs elsewher
 	expect(fits(plan, other, 0, maps)).toBe(false)
 })
 
+it('counts an existing cave stair as access without granting access to a new one', () => {
+	const maps = floors['cavern-adventurers']!
+	const terrain = { 7: 5, 8: 2, 9: 6 }
+	const stair = { ...tile, key: 'facility:facility-221', x: 9, y: 0 }
+	const plan = { ...board(maps[2]!), layers: [{ ...board(maps[1]!), terrain: { 9: 6 }, tiles: [] }], terrain, tiles: [stair] }
+	expect(fits({ ...plan, tiles: [] }, stair, undefined, maps)).toBe(false)
+	expect(fits(plan, stair, 0, maps)).toBe(true)
+})
+
+it('does not let a new cave stair cut off a lower landing', () => {
+	const maps = floors['cavern-adventurers']!
+	const terrain = { 7: 6, 8: 6, 9: 2, 17: 6, 18: 6 }
+	const stair = { ...tile, key: 'facility:facility-221', x: 8, y: 0 }
+	const lower = { ...board(maps[2]!), terrain, tiles: [{ ...stair, x: 18 }] }
+	const above = { ...board(maps[0]!), terrain: { 6: 6, 7: 6, 8: 6 }, tiles: [] }
+	const plan = { ...board(maps[1]!), layers: [lower, above], terrain, tiles: [] }
+	expect(fits({ ...plan, layers: [above] }, stair, undefined, maps)).toBe(true)
+	expect(fits(plan, stair, undefined, maps)).toBe(false)
+})
+
 it('shares both halves of a cave opening and restores them together', () => {
 	const maps = floors['cavern-adventurers']!
 	const level = (n: number) => ({ ...board(maps[n]!), terrain: { 12: 6 }, tiles: [] })
@@ -235,6 +277,45 @@ it('shares both halves of a cave opening and restores them together', () => {
 		throw new TypeError(restored)
 	expect(restored.terrain).toBeUndefined()
 	expect(restored.layers?.[0]?.terrain?.[12]).toBe(6)
+})
+
+it('keeps a linked cave floor separate from a custom grid', () => {
+	const maps = floors['cavern-adventurers']!
+	const lower = { ...board(maps[2]!), terrain: { 12: 99 }, tiles: [] }
+	const plan = { ...board(maps[1]!), layers: [lower], terrain: { 12: 98 }, tiles: [] }
+	const custom = changeBoard(plan, plan.grid, undefined, undefined, undefined, maps)
+	const saved = decodePlan(encodePlan(custom, undefined), maps, undefined)!
+	const back = changeBoard(saved, plan.grid, plan.preset, undefined, undefined, maps)
+	expect(back.terrain).toEqual(plan.terrain)
+	expect(back.layers?.find(b => b.preset === lower.preset)?.terrain).toEqual(lower.terrain)
+})
+
+it('keeps the upper link when restoring the only edited cell in a middle floor', () => {
+	const maps = floors['cavern-adventurers']!
+	const level = (n: number, code: number) => ({ ...board(maps[n]!), terrain: { 12: code }, tiles: [] })
+	const plan = { ...level(2, 100), layers: [level(1, 98), level(3, 99)] }
+	const cell = { ...tile, x: 12, y: 0 }
+	const restored = terrainChange(plan, 'cave:复原', cell, maps)
+	if (typeof restored === 'string')
+		throw new TypeError(restored)
+	expect(restored.terrain?.[12]).toBe(99)
+	expect(terrainChange(restored, 'cave:水', cell, maps)).toContain('上一层')
+})
+
+it('restores the actual lower ground after sharing an opening', () => {
+	const maps = floors['cavern-adventurers']!
+	const terrain = { 11: 1, 12: 5, 13: 101 }
+	const lower = { ...board(maps[2]!), terrain, tiles: [] }
+	const plan = { ...board(maps[1]!), layers: [lower], terrain: { 11: 6, 12: 6, 13: 6 }, tiles: [] }
+	const rect = { ...tile, w: 3, x: 11, y: 0 }
+	const opened = terrainChange(plan, 'cave:挑空', rect, maps)
+	if (typeof opened === 'string')
+		throw new TypeError(opened)
+	const saved = decodePlan(encodePlan(opened, undefined), maps, undefined)!
+	const restored = terrainChange(saved, 'cave:复原', rect, maps)
+	if (typeof restored === 'string')
+		throw new TypeError(restored)
+	expect(restored.layers?.[0]?.terrain).toEqual(terrain)
 })
 
 it('keeps both cells of a clothier pair together', () => {

@@ -189,6 +189,9 @@ describe('roads and shores of the tropical resort', () => {
 		expect(stranded('south-6', port, facility(21, 13, 50), facility(21, 45, 47))).toEqual([2])
 		expect(refusal('south-6', onOldSite)).toContain('港口')
 		expect(refusal('south-6', onOldSite, port)).toBeUndefined()
+		const shop = facility(42, 52, 46, [2, 1], 0)
+		expect(stranded('south-0', shop)).toEqual([0])
+		expect(stranded('south-0', facility(19, 52, 38, [3, 3], 3), shop)).toEqual([])
 	})
 
 	it('keeps roads and bridges on every other cell', () => {
