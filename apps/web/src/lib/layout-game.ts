@@ -6,7 +6,7 @@ import type { Goal, GoalState, PlannerCombo } from '@/lib/layout-combos'
 import type { Board, PlannerPiece, PlannerPlan, Tile } from '@/lib/layout-plan'
 import type { packPreset, PlannerMap } from '@/lib/layout-presets'
 
-import { alignedLift, covers, extendPark, frontierGround, frontierStart, hasCrossing, isMall, isResort, isStation, landOpen, localDirections, losesShore, losesSupport, orientations, overlaps, parkConflict, parkKind, parkTemplate, plotCells, resolveAreas, rotationCycle, turnRide } from '@kairopedia/schema/grid'
+import { alignedLift, covers, extendPark, frontierGround, frontierStart, grounded, hasCrossing, isMall, isResort, isStation, landOpen, localDirections, losesShore, losesSupport, orientations, overlaps, parkConflict, parkKind, parkTemplate, plotCells, resolveAreas, rotationCycle, turnRide } from '@kairopedia/schema/grid'
 
 import { arrange } from '@/lib/layout-arrange'
 import { groupGoals, trackGoals } from '@/lib/layout-combos'
@@ -331,7 +331,7 @@ export function isFresh(game: PlannerGame, plan: PlannerPlan) {
 }
 
 export function switchMap(game: PlannerGame, plan: PlannerPlan, grid: Board['grid'], preset?: Preset, open?: string[]): PlannerPlan {
-	if (isStation(preset) && preset?.layer !== plan.preset?.layer) {
+	if (preset?.layer && !preset.insert && preset.layer !== plan.preset?.layer) {
 		const saved = plan.layers?.find(board => board.preset?.layer === preset?.layer)
 		if (saved)
 			return changeBoard(plan, saved.grid, saved.preset, game.anchor, open, game.presets)
@@ -424,11 +424,16 @@ export function groundsFor({ preset }: Pick<Board, 'preset'>, key: string) {
 /** Pieces an old link or a corrected catalog left where the game would not allow them, or that it never lets anyone build. */
 export function conflictsOn(game: PlannerGame, plan: PlannerPlan): ReadonlySet<Tile> {
 	const pieces = piecesOn(game, plan)
-	return new Set(plan.tiles.filter((tile, index) => {
+	const conflicts = new Set(plan.tiles.filter((tile, index) => {
 		const piece = pieces.get(tile.key)
 		return !piece || piece.skipped || !fits(plan, tile, index, game.presets)
 			|| orientationIndex(piece, tile) < 0
 	}))
+	if (plan.preset?.id === 'pyramid') {
+		const stable = grounded(plan.tiles.filter(t => !conflicts.has(t)), plan.grid.h)
+		return new Set(plan.tiles.filter(t => !stable.has(t)))
+	}
+	return conflicts
 }
 
 /** Why a piece can't stand here, in words the player can act on. */
@@ -522,5 +527,6 @@ export function spotOf({ anchor }: PlannerGame, { grid, preset }: Pick<Board, 'g
 	const row = strip && y >= strip.at
 		? y < strip.at + strip.count ? `insert:${y - strip.at}` : y - strip.count
 		: y + (preset?.origin?.y ?? 0)
-	return [preset?.layer ?? preset?.id ?? '', tile.key, x + (preset?.origin?.x ?? 0), row].join(' ')
+	const map = preset?.id.startsWith('baratie-') ? 'baratie' : preset?.layer ?? preset?.id ?? ''
+	return [map, tile.key, x + (preset?.origin?.x ?? 0), row].join(' ')
 }

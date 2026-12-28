@@ -3,7 +3,7 @@ import type { Piece } from './station.ts'
 
 import { caveError } from './cave.ts'
 import { cruiseClearance, cruiseError } from './cruise.ts'
-import { covers, overlaps, supported } from './grid.ts'
+import { covers, grounded, overlaps, supported } from './grid.ts'
 import { isResort, resortError, resortFacings } from './resort.ts'
 import { arcadeFloor, arcadeMachine, localDirections, rotationCycle } from './rotation.ts'
 import { directions, isStation, stationError, stationFootprints, stationNeighbor } from './station.ts'
@@ -88,7 +88,7 @@ export function structureError(plan: Plan, presets: Preset[], tile: Piece, ignor
 	if (preset.id === 'pyramid') {
 		if (!supported(tiles, tile, preset.h))
 			return '请先在建筑下方每一列放置支撑。'
-		if (ignore !== undefined && losesSupport(plan, ignore, tile))
+		if (ignore !== undefined && plan.tiles[ignore] !== tile && losesSupport(plan, ignore, tile))
 			return '移动后上方会失去支撑。'
 		return
 	}
@@ -137,5 +137,7 @@ export function losesSupport(plan: Board, index: number, replacement?: Piece) {
 	if (replacement)
 		remaining.push(replacement)
 	const h = plan.preset.h
-	return remaining.some(t => t !== replacement && supported(plan.tiles, t, h) && !supported(remaining, t, h))
+	const before = grounded(plan.tiles, h)
+	const after = grounded(remaining, h)
+	return remaining.some(t => t !== replacement && before.has(t) && !after.has(t))
 }

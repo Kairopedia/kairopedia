@@ -70,25 +70,61 @@ export function plotCells(tile: Rect & { plot?: Plot }, width: number, cells?: n
 export function validPlot(tile: Ride) {
 	const { h, plot, w } = tile
 	if (!plot)
-		return true
+		return !parkKind(tile.key)
 	const template = parkTemplate(tile.key)
 	if (!template || !Array.isArray(plot.body) || !Array.isArray(plot.gate) || plot.body.length < template.plot!.body.length || plot.gate.length !== template.plot!.gate.length)
 		return false
 	const cells = [...plot.body, ...plot.gate]
-	return cells.length <= w * h && new Set(cells).size === cells.length && cells.every(i => Number.isInteger(i) && i >= 0 && i < w * h)
+	if (cells.length > w * h || new Set(cells).size !== cells.length || !cells.every(i => Number.isInteger(i) && i >= 0 && i < w * h))
+		return false
+	if (!cells.some(i => i < w) || !cells.some(i => i >= w * (h - 1)) || !cells.some(i => i % w === 0) || !cells.some(i => i % w === w - 1))
+		return false
+	// Expansion shifts the local origin, but the entrance and track head move together.
+	const base = turnRide(template, tile.direction ?? 2)
+	const dx = plot.gate[0]! % w - base.plot.gate[0]! % base.w
+	const dy = Math.floor(plot.gate[0]! / w) - Math.floor(base.plot.gate[0]! / base.w)
+	const matches = (i: number, j: number) => i % base.w + dx === j % w && Math.floor(i / base.w) + dy === Math.floor(j / w)
+	if (!base.plot.gate.every((i, n) => matches(i, plot.gate[n]!)))
+		return false
+	const kind = parkKind(tile.key)
+	if (kind === 'track') {
+		return matches(base.plot.body[0]!, plot.body[0]!)
+			&& plot.body.every((i, n) => parkNeighbors(tile, i).includes(plot.body.at(n - 1)!))
+	}
+	if (!base.plot.body.every((i, n) => matches(i, plot.body[n]!)))
+		return false
+	if (kind === 'fixed')
+		return plot.body.length === base.plot.body.length
+	const body = new Set(plot.body)
+	return connectedCells(tile, body, [plot.body[0]!]).size === body.size
 }
 
 export function developed(preset: Preset, i: number, edits?: TerrainEdits) {
 	return preset.id !== 'park-grow' || edits?.[i] !== undefined || (i % preset.w >= 34 && i % preset.w < 54 && i >= 54 * preset.w)
 }
 
-export function parkNeighbors({ h, w }: Preset, i: number) {
+export function parkNeighbors({ h, w }: Pick<Rect, 'h' | 'w'>, i: number) {
 	const cells = [i - w, i + w]
 	if (i % w > 0)
 		cells.push(i - 1)
 	if (i % w < w - 1)
 		cells.push(i + 1)
 	return cells.filter(j => j >= 0 && j < w * h)
+}
+
+function connectedCells(grid: Pick<Rect, 'h' | 'w'>, cells: Set<number>, seeds: number[]) {
+	const connected = new Set(seeds)
+	for (const i of connected) {
+		for (const j of parkNeighbors(grid, i)) {
+			if (cells.has(j))
+				connected.add(j)
+		}
+	}
+	return connected
+}
+
+export function connectedGround(preset: Preset, cells: Set<number>) {
+	return connectedCells(preset, cells, [...cells].filter(i => developed(preset, i) || parkNeighbors(preset, i).some(j => developed(preset, j))))
 }
 
 export function parkGround(preset: Preset, edits: TerrainEdits | undefined, rect: Rect, tool: string): string | TerrainEdits {

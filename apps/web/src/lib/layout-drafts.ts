@@ -55,7 +55,10 @@ export function removeDraft(game: string, id: number) {
 /** Pieces the player has ticked off, kept per game because they stand in the game whatever the plan says. */
 export function readBuilt(game: string): Set<string> {
 	const built = read(builtKey(game))
-	return new Set(Array.isArray(built) ? built : [])
+	if (!Array.isArray(built))
+		return new Set()
+	return new Set(built.filter((spot): spot is string => typeof spot === 'string')
+		.map(spot => game === 'one-piece-grand-gourmet' ? spot.replace(/^baratie-\d+ /, 'baratie ') : spot))
 }
 
 export function saveBuilt(game: string, built: Set<string>) {

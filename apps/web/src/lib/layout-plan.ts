@@ -3,7 +3,7 @@ import type { Piece, Plot, Preset, Rect, StationSection, TerrainEdits } from '@k
 
 import type { CatalogIcon } from '@/lib/catalog-icon'
 
-import { developed, facings, frontierAllows, frontierDestruct, frontierGround, frontierMove, isResort, isStation, landOpen, localDirections, losesShore, MAX_SIDE, orientations, overlaps, parkConflict, parkNeighbors, parkTemplate, resolveAreas, stationMap, stationNeighbor, structureError, terrainAllows, turnRide, validPlot, validSections, validTerrain } from '@kairopedia/schema/grid'
+import { bridge, connectedGround, facings, frontierAllows, frontierDestruct, frontierGround, frontierMove, isResort, isStation, landOpen, localDirections, losesShore, MAX_SIDE, orientations, overlaps, parkConflict, parkTemplate, resolveAreas, stand, stationMap, stationNeighbor, structureError, terrainAllows, turnRide, validPlot, validSections, validTerrain } from '@kairopedia/schema/grid'
 
 import { linkRect, resizeRects } from '@/lib/layout-coordinates'
 
@@ -168,7 +168,9 @@ export function changeBoard(plan: PlannerPlan, grid: Board['grid'], preset: Pres
 	}
 	if (switching) {
 		next.layers = layers.filter(board => board !== source)
-		if (current.tiles.length || current.zones.length || current.open?.length || current.preset?.obstacle || current.terrain || isStation(current.preset)) {
+		const from = current.preset
+		const staged = from?.layer && !from.insert && presets.some(p => p.layer === from.layer && p.id !== from.id)
+		if (current.tiles.length || current.zones.length || current.open?.length || current.preset?.obstacle || current.terrain || isStation(current.preset) || staged) {
 			next.layers.push(current)
 		}
 	}
@@ -202,13 +204,7 @@ export function changeBoard(plan: PlannerPlan, grid: Board['grid'], preset: Pres
 			const edits = new Map(kept.map(cell => [cell.y * to.w + cell.x, cell.code]))
 			if (preset.id === 'park-grow' && source.preset?.id === 'park-full') {
 				// Roads on the full map aren't evidence of expansion unless connected to the start.
-				const connected = new Set([...edits.keys()].filter(i => developed(preset, i) || parkNeighbors(preset, i).some(j => developed(preset, j))))
-				for (const i of connected) {
-					for (const j of parkNeighbors(preset, i)) {
-						if (edits.has(j))
-							connected.add(j)
-					}
-				}
+				const connected = connectedGround(preset, new Set(edits.keys()))
 				for (const i of edits.keys()) {
 					if (!connected.has(i))
 						edits.delete(i)
@@ -217,7 +213,13 @@ export function changeBoard(plan: PlannerPlan, grid: Board['grid'], preset: Pres
 			if (edits.size)
 				next.terrain = Object.fromEntries(edits)
 		}
-		for (const rect of resizeRects(source.tiles, from, to, anchor)) {
+		const tiles = resizeRects(source.tiles, from, to, anchor)
+		if (preset?.layer === 'park') {
+			// A crossing needs its track even if the player moved it onto a newer ride.
+			const crossing = (tile: Tile) => Number(tile.key === bridge || tile.key === stand)
+			tiles.sort((a, b) => crossing(a) - crossing(b))
+		}
+		for (const rect of tiles) {
 			// Custom grids use single-cell markers for rides and ground paints.
 			const ride = preset?.layer === 'park' && !rect.plot ? parkTemplate(rect.key) : undefined
 			const tile = ride ? { ...rect, ...turnRide(ride, rect.direction ?? 2), direction: rect.direction } : rect
@@ -318,6 +320,8 @@ function unpack(data: Packed, presets: Preset[], anchor: Game['layoutAnchor'], g
 	}
 	const grid = { h, w }
 	const preset = presets.find(item => item.id === data.p && item.w === w && item.h === h)
+	if (data.p !== undefined && !preset)
+		throw new Error('Invalid preset')
 	if (data.s !== undefined && !validSections(preset, data.s))
 		throw new Error('Invalid station sections')
 	const terrain: TerrainEdits = {}
@@ -351,8 +355,6 @@ function unpack(data: Packed, presets: Preset[], anchor: Game['layoutAnchor'], g
 		...(data.u && { underOpening: data.u }),
 		tiles: data.t.map(([key, x, y, w, h, turned, value]) => {
 			const plot = typeof turned === 'object' ? turned : undefined
-			if (plot && ((preset && preset.layer !== 'park') || !validPlot({ h, key, plot, w, x, y })))
-				throw new Error('Invalid ride')
 			if (typeof key !== 'string') {
 				throw new TypeError('Invalid piece')
 			}
@@ -387,6 +389,8 @@ function unpack(data: Packed, presets: Preset[], anchor: Game['layoutAnchor'], g
 	if (board.zones.some((zone, i) => board.zones.some((other, j) => j < i && overlaps(zone, other))))
 		throw new Error('Overlapping zones')
 	for (const [i, tile] of board.tiles.entries()) {
+		if ((tile.plot && preset && preset.layer !== 'park') || ((tile.plot || preset?.layer === 'park') && !validPlot(tile)))
+			throw new Error('Invalid ride')
 		if (data.t[i]![6] !== undefined)
 			continue
 		const direction = localDirections(board, tile)?.[0]
@@ -407,9 +411,14 @@ export function decodePlan(text: string, presets: Preset[], anchor: Game['layout
 		if (data.l) {
 			plan.layers = data.l.map(board => unpack(board, presets, anchor, game))
 		}
+		const boards = [plan, ...plan.layers ?? []]
+		if (new Set(boards.map(b => b.preset?.layer)).size !== boards.length)
+			return null
+		if (new Set(boards.filter(b => b.preset?.insert).map(b => b.grid.h)).size > 1)
+			return null
 		// Openings span adjacent floors, including when the link opens on a custom grid.
 		const caves = new Map<number, Board>()
-		for (const board of [plan, ...plan.layers ?? []]) {
+		for (const board of boards) {
 			if (!board.preset?.id.startsWith('cave-'))
 				continue
 			const depth = board.preset.origin!.y
