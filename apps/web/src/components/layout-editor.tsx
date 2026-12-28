@@ -263,7 +263,7 @@ export function Editor({ draft, game, look, onLeave, onLook, onTurnPage, plan: o
 			apply({ ...plan, zones: zones.toSpliced(selection.index, 1) })
 		}
 		else if (selection?.kind === 'tile' && picked) {
-			const reason = conflicts.has(picked) ? undefined : removalError(game, plan, selection.index)
+			const reason = removalError(game, plan, selection.index, conflicts.has(picked))
 			if (reason) {
 				say(reason, true)
 				return

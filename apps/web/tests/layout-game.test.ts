@@ -7,9 +7,11 @@ import type { ComboTarget, PlannerProps } from '@/lib/layout-game'
 import { expect, it } from 'vitest'
 
 import resortData from '../../../packages/data/games/tropical-resort-story/game.json' with { type: 'json' }
+import { floors } from '../../../packages/data/src/maps/floors.ts'
+import { regions } from '../../../packages/data/src/maps/regions.ts'
 import { COMBO_RATING_LABELS } from '@/lib/i18n'
 import { getPlannerCombos, getPlannerItems } from '@/lib/layout-catalog'
-import { canTurn, completeGoal, conflictsOn, firstPlan, freshPlan, goalStates, hasRoom, inHand, landingAt, misfit, plannerGame, readTarget, removalError, toShelf, turnsOf } from '@/lib/layout-game'
+import { canTurn, completeGoal, conflictsOn, firstPlan, freshPlan, goalStates, hasRoom, inHand, landingAt, misfit, plannerGame, readTarget, removalError, switchMap, toShelf, turnsOf } from '@/lib/layout-game'
 import { decodePlan, encodePlan, fits } from '@/lib/layout-plan'
 import { packPreset } from '@/lib/layout-presets'
 
@@ -118,7 +120,13 @@ it('turns a store floor to its shelf and keeps the floor', () => {
 		range: { gaps: true, kind: 'row', source: 'test', text: 'test' },
 	})
 	const target = readTarget(shop, '#combo=drinks')!
-	const plan = { ...freshPlan(shop, floor, floor), tiles: [{ h: 1, key: 'shelf:wide', w: 1, x: 2, y: 3 }] }
+	const plan = { ...freshPlan(shop, floor, floor), tiles: [{ direction: 3, h: 1, key: 'shelf:wide', w: 1, x: 2, y: 3 }] }
+	const custom = switchMap(shop, plan, plan.grid)
+	const saved = decodePlan(encodePlan(custom, undefined), shop.presets, undefined, shop)!
+	expect(saved.tiles).toEqual([])
+	expect(switchMap(shop, saved, floor, floor).tiles).toEqual(plan.tiles)
+	const legacy = encodePlan({ ...plan, preset: undefined }, undefined)
+	expect(decodePlan(legacy, shop.presets, undefined, shop)?.tiles).toEqual(plan.tiles)
 	const opened = toShelf(shop, plan, target)
 	expect(inHand(shop, plan, { key: 'shelf:wide', turns: 3 }).direction).toBe(3)
 	expect(canTurn(shop, opened, 'milk')).toBe(false)
@@ -170,6 +178,32 @@ it('keeps fixed farm footprints from old links as conflicts while allowing the s
 	expect(misfit(game, plan, plan.tiles[0]!, 0)).toContain('朝向')
 	expect(canTurn(game, plan, key)).toBe(false)
 	expect(canTurn(game, plan, bridge)).toBe(true)
+})
+
+it('keeps the reclaimed shore beneath an existing path when moving or removing sand', () => {
+	const island = regions['tropical-resort-story']!.find(p => p.id === 'south-0')!
+	const game = planner({}, { id: resortData.id, presets: [packPreset(island)] })
+	const sand = { direction: 2, h: 1, key: 'facility:facility-f22', w: 1, x: 38, y: 40 }
+	const path = { h: 1, key: 'facility:facility-f1', w: 1, x: 39, y: 41 }
+	const plan = { ...freshPlan(game, island, island), tiles: [sand, path] }
+	expect(fits(plan, path, 1)).toBe(true)
+	expect(removalError(game, plan, 0)).toContain('海面')
+	expect(fits(plan, { ...sand, x: 37 }, 0)).toBe(false)
+	expect(fits(plan, { ...sand, direction: 1 }, 0)).toBe(true)
+	expect(removalError(game, { ...plan, tiles: [sand] }, 0)).toBeUndefined()
+})
+
+it('protects the landing below when removing one of two cave stairs', () => {
+	const maps = floors['cavern-adventurers']!
+	const game = planner({}, { id: 'cavern-adventurers', presets: maps.map(packPreset) })
+	const level = (i: number) => freshPlan(game, maps[i]!, maps[i])
+	const stair = (x: number) => ({ h: 1, key: 'facility:facility-221', w: 1, x, y: 0 })
+	const above = { ...level(0), terrain: Object.fromEntries(Array.from({ length: 11 }, (_, i) => [8 + i, 6])) }
+	const below = { ...level(2), terrain: { 18: 6 }, tiles: [stair(18)] }
+	const plan = { ...level(1), layers: [above, below], terrain: { 7: 5, 8: 6, 18: 6 }, tiles: [stair(8), stair(18)] }
+	expect(removalError(game, plan, 1)).toContain('下层')
+	expect(removalError(game, plan, 0)).toBeUndefined()
+	expect(removalError(game, { ...plan, layers: [above] }, 1)).toBeUndefined()
 })
 
 it('turns a building with doors through all its sides, in hand and on the map', () => {

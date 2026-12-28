@@ -6,12 +6,12 @@ import type { Goal, GoalState, PlannerCombo } from '@/lib/layout-combos'
 import type { Board, PlannerPiece, PlannerPlan, Tile } from '@/lib/layout-plan'
 import type { packPreset, PlannerMap } from '@/lib/layout-presets'
 
-import { alignedLift, covers, extendPark, frontierGround, frontierStart, hasCrossing, isMall, isStation, landOpen, localDirections, losesSupport, orientations, overlaps, parkConflict, parkKind, parkTemplate, plotCells, resolveAreas, rotationCycle, turnRide } from '@kairopedia/schema/grid'
+import { alignedLift, covers, extendPark, frontierGround, frontierStart, hasCrossing, isMall, isResort, isStation, landOpen, localDirections, losesShore, losesSupport, orientations, overlaps, parkConflict, parkKind, parkTemplate, plotCells, resolveAreas, rotationCycle, turnRide } from '@kairopedia/schema/grid'
 
 import { arrange } from '@/lib/layout-arrange'
 import { groupGoals, trackGoals } from '@/lib/layout-combos'
 import { linkRect } from '@/lib/layout-coordinates'
-import { changeBoard, decodePlan, duplicateProduct, encodePlan, fits, isProtected, modelAt, moveRestriction, orientationIndex, placementError } from '@/lib/layout-plan'
+import { caveAccessError, changeBoard, decodePlan, duplicateProduct, encodePlan, fits, isProtected, modelAt, moveRestriction, orientationIndex, placementError } from '@/lib/layout-plan'
 import { plannerMaps, unpackPreset } from '@/lib/layout-presets'
 import { terrainTools } from '@/lib/layout-terrain'
 import { homeCell } from '@/lib/layout-view'
@@ -382,7 +382,16 @@ export function misfit(game: PlannerGame, plan: PlannerPlan, rect: Rect & Tile, 
 }
 
 /** Why a piece has to stay, when the game has a rule against taking it away. */
-export function removalError(game: PlannerGame, plan: PlannerPlan, index: number) {
+export function removalError(game: PlannerGame, plan: PlannerPlan, index: number, conflicting = false) {
+	if (plan.preset?.id.startsWith('cave-')) {
+		const error = caveAccessError({ ...plan, tiles: plan.tiles.toSpliced(index, 1) }, game.presets, plan)
+		if (error)
+			return error
+	}
+	if (plan.preset && isResort(plan.preset) && losesShore(plan.preset, plan.tiles, index))
+		return '拆掉后海面会影响附近设施，请先移开它们。'
+	if (conflicting)
+		return
 	const { key } = plan.tiles[index]!
 	if (isProtected(plan, key, game.rules)) {
 		return plan.preset?.id.startsWith('planet-')
