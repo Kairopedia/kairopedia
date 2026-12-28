@@ -26,6 +26,13 @@ const frontierFour = new Set([21, 29, 38, 41, 62, 63, 97, 109, 116, 117, 118, 12
 // chip.txt: type 0–3 and an empty cantReflect field, excluding unbuildable models.
 const parkReflect = new Set([0, 1, 2, 3, 5, 6, 8, 9, 10, 23, 24, 25, 29, 30, 31, 33, 34, 42, 45, 53, 54, 69, 70, 71, 72, 73, 74, 75, 76, 81, 84, 100, 101, 102, 103, 104, 105, 106, 110, 111, 112, 113, 114, 115, 117, 118, 119, 120, 121, 122, 123, 125, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152])
 
+export function arcadeMachine(key: string) {
+	return key.startsWith('equipment:equipment-') && Number(key.slice(20)) >= 26
+}
+
+// Only floor00–09 have flag 2 in mapchip_main.txt.
+export const arcadeFloor = /^equipment:equipment-\d$/
+
 export function rotationCycle(game: string, key: string, rules?: Game['layoutRules'], preset?: Preset) {
 	const table = cycles.get(game)
 	if (table)
@@ -52,7 +59,7 @@ export function rotationCycle(game: string, key: string, rules?: Game['layoutRul
 			// ChipModel.rotateSeb is absent on terrain and most road tiles.
 			return (id >= 25 && id <= 192 && id !== 31) || [195, 199, 203].includes(id) || (id >= 234 && id <= 281 && id !== 247) ? 'ab' : ''
 		case 'convenience-stories': return preset?.layer?.startsWith('store-') && key.startsWith('shelf:') ? '0123' : ''
-		case 'pocket-arcade-story': return Number(key.replace('equipment:equipment-', '')) >= 26 ? '0123' : ''
+		case 'pocket-arcade-story': return arcadeMachine(key) ? '0123' : ''
 		case 'dream-park-story':
 			// The game's x axis runs down the board. Right, Down, Up become ↓, →, ←.
 			return id >= 1 && id <= 32 ? [9, 17, 18, 19, 27].includes(id) ? '21' : '213' : ''
@@ -75,7 +82,7 @@ export function localDirections({ preset, tiles }: { preset?: Preset | undefined
 	if (!preset)
 		return
 	const { h, w } = preset
-	const arcade = preset.layer === 'arcade' && tile.key.startsWith('equipment:equipment-') && Number(tile.key.slice(20)) >= 26
+	const arcade = preset.layer === 'arcade' && arcadeMachine(tile.key)
 	const levels = /^facility:facility-(?:29|3[0-5])$/.test(tile.key) && islandLevels[preset.id]
 	if (!arcade && !levels)
 		return
@@ -87,9 +94,8 @@ export function localDirections({ preset, tiles }: { preset?: Preset | undefined
 		if (!inside(x, y))
 			return []
 		if (arcade) {
-			// Only floor00–09 have flag 2 in mapchip_main.txt.
 			const front = tiles.find((t, i) => i !== ignore && t.x === x && t.y === y)
-			return !front || /^equipment:equipment-\d$/.test(front.key) ? [d] : []
+			return !front || arcadeFloor.test(front.key) ? [d] : []
 		}
 		const backX = tile.x - dx
 		const backY = tile.y - dy

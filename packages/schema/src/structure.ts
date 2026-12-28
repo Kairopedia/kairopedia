@@ -5,8 +5,8 @@ import { caveError } from './cave.ts'
 import { cruiseClearance, cruiseError } from './cruise.ts'
 import { covers, overlaps, supported } from './grid.ts'
 import { isResort, resortError, resortFacings } from './resort.ts'
-import { localDirections, rotationCycle } from './rotation.ts'
-import { isStation, stationError, stationFootprints, stationNeighbor } from './station.ts'
+import { arcadeFloor, arcadeMachine, localDirections, rotationCycle } from './rotation.ts'
+import { directions, isStation, stationError, stationFootprints, stationNeighbor } from './station.ts'
 
 interface Board { preset?: Preset, terrain?: TerrainEdits, tiles: Piece[] }
 interface Plan extends Board { layers?: Board[] }
@@ -76,6 +76,15 @@ export function structureError(plan: Plan, presets: Preset[], tile: Piece, ignor
 	if (ways && (!ways.length || (tile.direction !== undefined && !ways.includes(tile.direction))))
 		return preset.layer === 'arcade' ? '机台正面需要留一格地板。' : '斜坡前方须高一层，后方须同高或低一层。'
 	const tiles = plan.tiles.filter((_, i) => i !== ignore)
+	if (preset.layer === 'arcade' && !arcadeFloor.test(tile.key)) {
+		for (const machine of tiles) {
+			if (machine.direction === undefined || !arcadeMachine(machine.key))
+				continue
+			const [dx, dy] = directions[machine.direction]!
+			if (covers(tile, machine.x + dx, machine.y + dy))
+				return '这里会挡住已有机台的正面，请留一格地板。'
+		}
+	}
 	if (preset.id === 'pyramid') {
 		if (!supported(tiles, tile, preset.h))
 			return '请先在建筑下方每一列放置支撑。'

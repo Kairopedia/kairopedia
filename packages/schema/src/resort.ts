@@ -120,6 +120,8 @@ function onShore(preset: Preset, tiles: Piece[], tile: Piece) {
 export function resortError(preset: Preset, tiles: Piece[], tile: Piece) {
 	const { direction, key, x, y } = tile
 	if (key === port) {
+		if (tiles.some(other => other.key === port))
+			return '岛上只能有一个港口，请移动已有的港口。'
 		return onShore(preset, tiles, tile)
 			? undefined
 			: `港口${direction === 0 ? '上边一行要在陆地上，下边一行' : '左边一列要在陆地上，右边一列'}要在紧挨陆地的海面上。`

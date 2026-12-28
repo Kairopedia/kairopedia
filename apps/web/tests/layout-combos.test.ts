@@ -155,10 +155,37 @@ it('offers the variants of one combo as a single goal', () => {
 	expect(groupGoals([variant('卧室', 'bed', 'lamp'), { ...variant('卧室', 'bed', 'rug'), bonus: '+1' }])).toHaveLength(2)
 })
 
+const root = path.join(import.meta.dirname, '../../../packages/data/games')
+const read = (...parts: string[]) => JSON.parse(readFileSync(path.join(root, ...parts), 'utf8'))
+const id = (ref: { id: string, type: string }) => `${ref.type}:${ref.id}`
+
+function gameCombo(game: string, comboId: string) {
+	const { items, rating } = read(game, 'combos.json').combos.find((item: { id: string }) => item.id === comboId)
+	const target: PlannerCombo = { id: comboId, keys: items.map(id), rating }
+	return { range: read(game, 'game.json').comboRange as ComboRange, target }
+}
+
+it('counts both benches next to one vending machine in Final Frontier Story', () => {
+	const { range, target } = gameCombo('final-frontier-story', 'spot-s4')
+	const [machine, bench] = target.keys
+	expect(members(range, target, [tile(bench!, 0, 0), tile(machine!, 1, 0), tile(bench!, 2, 0)])).toEqual([[0, 1], [1, 2]])
+})
+
+it('pairs adjacent plum trees without reuse regardless of placement order in The Pyraplex', () => {
+	const { range, target } = gameCombo('the-pyraplex', 'spot-1')
+	const pairs = (...xs: number[]) => members(range, target, xs.map(x => tile(target.keys[0]!, x, 0)))
+	expect(pairs(12, 13, 14, 15)).toEqual([[0, 1], [2, 3]])
+	expect(pairs(13, 14, 12, 15)).toEqual([[0, 2], [1, 3]])
+})
+
+it('highlights the arcade minimizing the whole district span in Venture Towns', () => {
+	const { range, target } = gameCombo('venture-towns', 'street-0')
+	const [pool, arcade, bowling] = target.keys
+	const tiles = [tile(pool!, 2, 0), tile(arcade!, 1, 0), tile(arcade!, 4, 0), tile(bowling!, 6, 0)]
+	expect(trackGoals({ tiles, zones: [] }, groupGoals([target]), range)[0]).toMatchObject({ kind: 'scattered', members: [0, 2, 3], spread: 5 })
+})
+
 it('ships examples that complete a combo', () => {
-	const root = path.join(import.meta.dirname, '../../../packages/data/games')
-	const read = (...parts: string[]) => JSON.parse(readFileSync(path.join(root, ...parts), 'utf8'))
-	const id = (ref: { id: string, type: string }) => `${ref.type}:${ref.id}`
 	const games = readdirSync(root).filter(game => existsSync(path.join(root, game, 'layouts/demo.json')) && read(game, 'game.json').comboRange)
 	expect(games.length).toBeGreaterThan(0)
 	expect(games.filter((game) => {

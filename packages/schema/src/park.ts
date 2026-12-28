@@ -82,6 +82,15 @@ export function developed(preset: Preset, i: number, edits?: TerrainEdits) {
 	return preset.id !== 'park-grow' || edits?.[i] !== undefined || (i % preset.w >= 34 && i % preset.w < 54 && i >= 54 * preset.w)
 }
 
+export function parkNeighbors({ h, w }: Preset, i: number) {
+	const cells = [i - w, i + w]
+	if (i % w > 0)
+		cells.push(i - 1)
+	if (i % w < w - 1)
+		cells.push(i + 1)
+	return cells.filter(j => j >= 0 && j < w * h)
+}
+
 export function parkGround(preset: Preset, edits: TerrainEdits | undefined, rect: Rect, tool: string): string | TerrainEdits {
 	const { w } = preset
 	const cells = plotCells(rect, w)
@@ -92,7 +101,7 @@ export function parkGround(preset: Preset, edits: TerrainEdits | undefined, rect
 			return '仅圈选尚未开拓的地块。'
 		if (tool !== 'equipped' && cells.some(i => i % w < 10 || i % w >= 74 || i < 25 * w))
 			return '此处需要工人装备。'
-		if (!cells.some(i => [i - w, i + w, ...(i % w ? [i - 1] : []), ...(i % w < w - 1 ? [i + 1] : [])].some(j => j >= 0 && j < w * preset.h && developed(preset, j, edits))))
+		if (!cells.some(i => parkNeighbors(preset, i).some(j => developed(preset, j, edits))))
 			return '请紧贴已开拓地面圈选。'
 	}
 	for (const i of cells) {

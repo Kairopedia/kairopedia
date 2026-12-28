@@ -9,6 +9,7 @@ import { regions } from '../../../packages/data/src/maps/regions.ts'
 import { stages } from '../../../packages/data/src/maps/stages.ts'
 import { towns } from '../../../packages/data/src/maps/towns.ts'
 import { resizeRects } from '@/lib/layout-coordinates'
+import { putDown } from '@/lib/layout-game'
 import { blocksLowerFloor, changeBoard, counts, decodePlan, encodePlan, fits, isProtected, moveRestriction } from '@/lib/layout-plan'
 import { packPreset, plannerMaps, sameStage, unpackPreset } from '@/lib/layout-presets'
 import { editTerrain, restaurantFloor, terrainChange, visibleTerrain } from '@/lib/layout-terrain'
@@ -61,6 +62,31 @@ it('requires adjoining land and equipment before paving the outer park', () => {
 	expect(editTerrain(opened, 'road', strip)).toMatchObject({ 4761: 329, 4785: 329 })
 })
 
+it('keeps only park edits connected to the starting area when leaving the full map', () => {
+	const maps = regions['dream-park-story']!
+	const grow = maps.find(p => p.id === 'park-grow')!
+	const full = board(maps.find(p => p.id === 'park-full')!)
+	const corner = { ...tile, key: 'facility:facility-14', x: 0, y: 0 }
+	const next = changeBoard({ ...full, terrain: { 0: 329, 4784: 329, 4785: 1 }, tiles: [corner] }, grow, grow, undefined)
+	expect(next.terrain).toEqual({ 4784: 329, 4785: 1 })
+	expect(next.tiles).toEqual([])
+	expect(fits(next, corner)).toBe(false)
+	expect(editTerrain(next, 'equipped', { ...corner, x: 1 })).toContain('紧贴')
+})
+
+it('repaves known ground beneath a building without replacing or flooding it', () => {
+	const plan = { ...board(regions['final-frontier-story']![0]!), tiles: [] }
+	const cell = { ...tile, x: 28, y: 24 }
+	const lawn = putDown(plan, { ...cell, key: 'facility:facility-c2' })
+	const machine = { ...cell, key: 'facility:facility-c116' }
+	const built = putDown(lawn, machine)
+	const grass = { ...cell, key: 'facility:facility-c18' }
+	expect(fits(built, grass)).toBe(true)
+	expect(putDown(built, grass)).toMatchObject({ terrain: { 796: 18 }, tiles: [machine] })
+	expect(fits(built, machine)).toBe(false)
+	expect(fits(built, { ...cell, key: 'facility:facility-c48' })).toBe(false)
+})
+
 it('restores repaved water and land on an explored planet', () => {
 	const maps = regions['final-frontier-story']!
 	const plan = { ...board(maps.at(-1)!), terrain: { 66: 18, 1023: 192 }, tiles: [] }
@@ -88,6 +114,14 @@ it('keeps an empty upper station floor and a facing across switches and sharing'
 	expect(blocksLowerFloor(back, maps, saved)).toBe(false)
 	const small = maps.find(p => p.id === 'healthy-hills-3f-1')!
 	expect(blocksLowerFloor(changeBoard(back, small, small, undefined), maps, back)).toBe(true)
+})
+
+it('moves the island port instead of adding another one', () => {
+	const preset = regions['tropical-resort-story']!.find(p => p.id === 'south-0')!
+	const port = { direction: 3, h: 3, key: 'facility:facility-f19', w: 3, x: 52, y: 38 }
+	const plan = { ...board(preset), tiles: [port] }
+	expect(fits(plan, { ...port, y: 41 })).toBe(false)
+	expect(fits(plan, { ...port, y: 41 }, 0)).toBe(true)
 })
 
 it('turns buildings from links without a facing to the side their pictures show', () => {
@@ -175,6 +209,8 @@ it('shares both halves of a cave opening and restores them together', () => {
 	const maps = floors['cavern-adventurers']!
 	const level = (n: number) => ({ ...board(maps[n]!), terrain: { 12: 6 }, tiles: [] })
 	const cell = { ...tile, x: 12, y: 0 }
+	const dam = { ...level(2), terrain: { 12: 1 }, tiles: [{ ...cell, key: 'facility:facility-238' }] }
+	expect(terrainChange({ ...level(1), layers: [dam] }, 'cave:挑空', cell, maps)).toContain('下层设施')
 	const opened = terrainChange({ ...level(1), layers: [level(2)] }, 'cave:挑空', cell, maps)
 	if (typeof opened === 'string')
 		throw new TypeError(opened)
