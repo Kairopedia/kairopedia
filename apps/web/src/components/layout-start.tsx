@@ -86,7 +86,7 @@ interface StartProps {
 export function StartScreen({ drafts, game, look, notice, onDrop, onOpen, onRemove, target }: StartProps) {
 	const primary = ACCENT_STYLE[game.accent].buttonVariant
 	const saved = useMemo(() => drafts.flatMap((draft) => {
-		const plan = decodePlan(draft.plan, game.presets, game.anchor)
+		const plan = decodePlan(draft.plan, game.presets, game.anchor, game)
 		return plan ? [{ draft, plan }] : []
 	}), [drafts, game])
 	const [last, ...older] = saved

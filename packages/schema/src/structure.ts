@@ -5,6 +5,7 @@ import { caveError } from './cave.ts'
 import { cruiseClearance, cruiseError } from './cruise.ts'
 import { covers, overlaps, supported } from './grid.ts'
 import { isResort, resortError, resortFacings } from './resort.ts'
+import { localDirections, rotationCycle } from './rotation.ts'
 import { isStation, stationError, stationFootprints, stationNeighbor } from './station.ts'
 
 interface Board { preset?: Preset, terrain?: TerrainEdits, tiles: Piece[] }
@@ -30,10 +31,12 @@ function neighbor(plan: Plan, presets: Preset[], delta: number) {
 }
 
 /** The ways a piece can face on this map, the usual one first. Most pieces only swap their sides. */
-export function facings(preset: Preset | undefined, key: string): number[] {
+export function facings(preset: Preset | undefined, key: string, size?: Pick<Piece, 'h' | 'w'>): number[] {
 	if (isStation(preset))
-		return stationFootprints({ h: 1, key, w: 1, x: 0, y: 0 }) ? [0, 1, 2, 3] : []
-	return isResort(preset) ? resortFacings(key) : []
+		return Array.from(rotationCycle('station-manager', key) ?? '', Number)
+	const ways = isResort(preset) ? resortFacings(key) : []
+	// Rectangular resort buildings are wider than tall when facing up or down.
+	return size && size.w !== size.h ? ways.filter(d => d % 2 === Number(size.w < size.h)) : ways
 }
 
 const lift = 'facility:facility-c124'
@@ -69,6 +72,9 @@ export function structureError(plan: Plan, presets: Preset[], tile: Piece, ignor
 	const { preset } = plan
 	if (!preset)
 		return
+	const ways = localDirections(plan, tile, ignore)
+	if (ways && (!ways.length || (tile.direction !== undefined && !ways.includes(tile.direction))))
+		return preset.layer === 'arcade' ? '机台正面需要留一格地板。' : '斜坡前方须高一层，后方须同高或低一层。'
 	const tiles = plan.tiles.filter((_, i) => i !== ignore)
 	if (preset.id === 'pyramid') {
 		if (!supported(tiles, tile, preset.h))
@@ -92,7 +98,7 @@ export function structureError(plan: Plan, presets: Preset[], tile: Piece, ignor
 			continue
 		const t = cell.source
 		if (cell.label === '下层梯位' && tile.key === t.key && tile.x === t.x && tile.y === t.y
-			&& (!station || (tile.key === lift && (tile.direction ?? 0) === (t.direction ?? 0)))) {
+			&& (!station || (tile.key === lift && (tile.direction ?? 1) === (t.direction ?? 1)))) {
 			continue
 		}
 		return `不能占用${cell.label}。`

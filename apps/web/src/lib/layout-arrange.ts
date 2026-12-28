@@ -12,7 +12,7 @@ type Tile = PlannerPlan['tiles'][number]
 export interface Point { x: number, y: number }
 
 /** One way to put a piece down. Facing and turning only matter to some pieces. */
-export type Footprint = Pick<Tile, 'direction' | 'h' | 'turned' | 'w'>
+export type Footprint = Pick<Tile, 'direction' | 'h' | 'turned' | 'variant' | 'w'>
 
 interface Tools {
 	/** Where the player is looking. A combo with nothing placed yet starts near it. */

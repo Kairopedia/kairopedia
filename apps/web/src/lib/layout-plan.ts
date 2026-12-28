@@ -3,18 +3,20 @@ import type { Piece, Plot, Preset, Rect, StationSection, TerrainEdits } from '@k
 
 import type { CatalogIcon } from '@/lib/catalog-icon'
 
-import { facings, frontierDestruct, frontierMove, isResort, isStation, landOpen, MAX_SIDE, overlaps, parkConflict, resolveAreas, stationMap, stationNeighbor, structureError, terrainAllows, validPlot, validSections, validTerrain } from '@kairopedia/schema/grid'
+import { facings, frontierDestruct, frontierMove, isStation, landOpen, localDirections, MAX_SIDE, orientations, overlaps, parkConflict, resolveAreas, stationMap, stationNeighbor, structureError, terrainAllows, validPlot, validSections, validTerrain } from '@kairopedia/schema/grid'
 
 import { linkRect, resizeRects } from '@/lib/layout-coordinates'
 
 /** One placeable catalog entry. `key` is `type:id`. */
 export interface PlannerPiece {
 	category?: string
+	cycle?: string | undefined
 	h: number
 	href?: string
 	image?: CatalogIcon
 	key: string
 	label: string
+	models?: string[]
 	price?: number
 	size: string
 	/** No player can build it. The planner no longer offers it, but older plans may hold it. */
@@ -22,7 +24,27 @@ export interface PlannerPiece {
 	w: number
 }
 
-export interface Tile extends Piece { plot?: Plot, turned?: boolean }
+export interface Tile extends Piece { plot?: Plot, turned?: boolean, variant?: number }
+
+interface Catalogs { catalog: Map<string, PlannerPiece>, shelves: Map<string, PlannerPiece> }
+
+/** Some games give the next side its own catalog entry and combo membership. */
+export function modelAt(piece: PlannerPiece, index: number) {
+	const way = orientations(piece.cycle, piece)[index]!
+	if (!piece.models)
+		return { ...way, key: piece.key }
+	const key = piece.models[index]!
+	return way.variant === undefined ? { ...way, key } : { h: way.h, key, w: way.w }
+}
+
+/** An old link may specify only dimensions, or mark the second side of a square. */
+export function orientationIndex(piece: PlannerPiece, tile: Tile) {
+	return orientations(piece.cycle, piece).findIndex((way, i) =>
+		(tile.plot || (way.w === tile.w && way.h === tile.h))
+		&& (tile.direction === undefined || tile.direction === way.direction)
+		&& (tile.variant === undefined || tile.variant === way.variant)
+		&& (!tile.turned || (i === 1 && tile.w === tile.h && tile.direction === undefined && tile.variant === undefined)))
+}
 interface Zone extends Rect { floorKey?: string, label: string }
 
 export interface Board {
@@ -84,8 +106,10 @@ export function isProtected(plan: Board, key: string, rules: Game['layoutRules']
 
 /** Links from before buildings had a facing, and blank grids, leave it out. The front is what their pictures show. */
 function faced(preset: Preset | undefined, tile: Tile): Tile {
-	const ways = facings(preset, tile.key)
-	return ways.length === 0 || ways.includes(tile.direction!) ? tile : { ...tile, direction: tile.w < tile.h ? 1 : ways[0]! }
+	if (tile.direction !== undefined)
+		return tile
+	const ways = facings(preset, tile.key, tile)
+	return ways.length === 0 ? tile : { ...tile, direction: tile.w < tile.h && ways.includes(1) ? 1 : ways[0]! }
 }
 
 export function changeBoard(plan: PlannerPlan, grid: Board['grid'], preset: Preset | undefined, anchor: Game['layoutAnchor'], open?: string[], presets: Preset[] = []): PlannerPlan {
@@ -134,7 +158,7 @@ export function changeBoard(plan: PlannerPlan, grid: Board['grid'], preset: Pres
 		for (const tile of resizeRects(source.tiles, from, to, anchor)) {
 			// Validate support and neighboring floors only after every tile has migrated.
 			if (free(next, tile)) {
-				next.tiles.push(!preset && tile.direction !== undefined ? { ...tile, direction: undefined } : faced(preset, tile))
+				next.tiles.push(faced(preset, tile))
 			}
 		}
 		next.zones = resizeRects(source.zones, from, to, anchor)
@@ -180,7 +204,7 @@ function pack(board: Board, anchor: Game['layoutAnchor']) {
 		o: board.open,
 		p: board.preset?.id,
 		s: board.sections,
-		t: board.tiles.map(toLink).map(tile => [tile.key, tile.x, tile.y, tile.w, tile.h, ...tile.plot ? [tile.plot] : tile.direction !== undefined ? [0, tile.direction] : tile.turned ? [1] : []] as const),
+		t: board.tiles.map(toLink).map(tile => [tile.key, tile.x, tile.y, tile.w, tile.h, ...tile.direction !== undefined ? [tile.plot ?? 0, tile.direction] : tile.plot ? [tile.plot] : tile.variant !== undefined ? [2, tile.variant] : tile.turned ? [1] : []] as const),
 		z: board.zones.map(toLink).map(zone => [zone.x, zone.y, zone.w, zone.h, zone.label, zone.floorKey ?? ''] as const),
 	}
 }
@@ -197,7 +221,7 @@ export function encodePlan(plan: PlannerPlan, anchor: Game['layoutAnchor']): str
 type Packed = ReturnType<typeof pack>
 
 // Keep the original footprint even if a catalog correction or a new obstacle conflicts with it.
-function unpack(data: Packed, presets: Preset[], anchor: Game['layoutAnchor']): Board {
+function unpack(data: Packed, presets: Preset[], anchor: Game['layoutAnchor'], game?: Catalogs): Board {
 	const [w, h] = data.g
 	if (![w, h].every(side => Number.isInteger(side) && side >= 1 && side <= MAX_SIDE)) {
 		throw new Error('Invalid grid')
@@ -222,38 +246,66 @@ function unpack(data: Packed, presets: Preset[], anchor: Game['layoutAnchor']): 
 		}
 		return linkRect(grid, rect, data.p ? anchor : undefined)
 	}
-	return {
+	const board: Board = {
 		grid,
 		...(preset?.obstacle && { obstacles: preset.obstacle.locked || data.b === true }),
 		...(preset?.areas && { open: resolveAreas(preset, data.o ?? []) }),
 		preset: data.s ? stationMap(preset!, data.s) : preset,
 		...(data.s && { sections: data.s }),
 		...(end && { terrain }),
-		tiles: data.t.map(([key, x, y, w, h, turned, direction]) => {
+		tiles: data.t.map(([key, x, y, w, h, turned, value]) => {
 			const plot = typeof turned === 'object' ? turned : undefined
 			if (plot && ((preset && preset.layer !== 'park') || !validPlot({ h, key, plot, w, x, y })))
 				throw new Error('Invalid ride')
-			if (direction !== undefined && (typeof direction !== 'number' || !(isStation(preset) || isResort(preset)) || ![0, 1, 2, 3].includes(direction)))
-				throw new Error('Invalid direction')
 			if (typeof key !== 'string') {
 				throw new TypeError('Invalid piece')
 			}
-			return faced(preset, fromLink({ ...(direction !== undefined && { direction }), h, key, ...(plot && { plot }), ...(turned === 1 && { turned: true }), w, x, y }))
+			const tile: Tile = fromLink({ h, key, ...(plot && { plot }), ...(turned === 1 && { turned: true }), w, x, y })
+			const piece = (preset?.layer?.startsWith('store-') ? game?.shelves : game?.catalog)?.get(key)
+			if (value !== undefined || turned === 2) {
+				if (typeof value !== 'number' || (!plot && turned !== 0 && turned !== 2))
+					throw new Error('Invalid direction')
+				if (turned === 2)
+					tile.variant = value
+				// Old four-way lifts retain their axis on both floors.
+				else if (isStation(preset) && key === 'facility:facility-c124' && (value === 0 || value === 3))
+					tile.direction = value === 0 ? 2 : 1
+				else tile.direction = value
+				if (piece ? orientationIndex(piece, tile) < 0 : turned === 2 || !facings(preset, key, tile).includes(tile.direction!))
+					throw new Error('Invalid direction')
+				return tile
+			}
+			if (piece?.cycle && tile.plot)
+				return { ...tile, direction: 2 }
+			if (piece?.cycle) {
+				const index = orientationIndex(piece, tile)
+				if (index >= 0)
+					return { ...modelAt(piece, index), x: tile.x, y: tile.y }
+			}
+			return faced(preset, tile)
 		}),
 		zones: data.z.map(([x, y, w, h, label, floorKey]) => fromLink({ ...(floorKey && { floorKey }), h, label: String(label).slice(0, 20), w, x, y })),
 	}
+	for (const [i, tile] of board.tiles.entries()) {
+		if (data.t[i]![6] !== undefined)
+			continue
+		const direction = localDirections(board, tile)?.[0]
+		if (direction !== undefined)
+			tile.direction = direction
+	}
+	return board
 }
 
-export function decodePlan(text: string, presets: Preset[], anchor: Game['layoutAnchor']): null | PlannerPlan {
+export function decodePlan(text: string, presets: Preset[], anchor: Game['layoutAnchor'], game?: Catalogs): null | PlannerPlan {
 	try {
 		const binary = atob(text.replaceAll('-', '+').replaceAll('_', '/'))
 		const data = JSON.parse(new TextDecoder().decode(Uint8Array.from(binary, char => char.codePointAt(0)!))) as Packed & { l?: Packed[], v: number }
 		if (data.v !== 1) {
 			return null
 		}
-		const plan: PlannerPlan = unpack(data, presets, anchor)
+		const plan: PlannerPlan = unpack(data, presets, anchor, game)
 		if (data.l) {
-			plan.layers = data.l.map(board => unpack(board, presets, anchor))
+			plan.layers = data.l.map(board => unpack(board, presets, anchor, game))
 		}
 		return plan
 	}

@@ -41,6 +41,14 @@ export const frontierMarks: Preset['blocked'] = water.flatMap(([y, left, right])
 
 // chips.txt 首列 ID，不是排序号。按图鉴中的静态权限分组；所有 rotateRefId 均为 -1。
 const keys = (ids: number[]) => new Set(ids.map(id => `facility:facility-c${id}`))
+// BuildMode starts at chips.txt frame, while the catalog always lists the unturned size.
+const left = keys([21, 23, 38, 59, 60, 62, 63, 71, 72, 73, 74, 75, 76, 87, 97, 107, 109, 116, 120, 122, 124, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 191, 198, 269])
+const right = keys([117, 133, 137])
+
+export function frontierStart(key: string) {
+	return left.has(key) ? 3 : right.has(key) ? 1 : undefined
+}
+
 const ground = keys([2, 18, 19, 33, 48, 49, 158, 159, 170, 171, 172, 192, 200, 202, 204])
 const roads = keys([1, 157, 201, 203, 261])
 const fixedDirection = keys([24, 25, 28, 30, 32, 43, 61, 119, 125, 126, 132, 134, 184, 220, 223, 260])

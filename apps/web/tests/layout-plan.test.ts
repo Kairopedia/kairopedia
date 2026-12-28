@@ -1,6 +1,6 @@
 import type { Preset } from '@kairopedia/schema/grid'
 
-import { bridge, canRotate, extendPark, hasCrossing, losesSupport, parkTemplate, plotCells, resolveAreas, stationSections, terrainAllows } from '@kairopedia/schema/grid'
+import { bridge, canRotate, extendPark, hasCrossing, localDirections, losesSupport, parkTemplate, plotCells, resolveAreas, stationSections, terrainAllows, turnRide } from '@kairopedia/schema/grid'
 import { expect, it } from 'vitest'
 
 import { restaurantDebris, restaurantRules } from '../../../packages/data/src/maps/baratie.ts'
@@ -28,6 +28,12 @@ it('preserves the gate and usable interior when extending and sharing a ride', (
 		throw new TypeError(extended)
 	expect(extended.plot!.body).toHaveLength(16)
 	expect(plotCells(extended, 20, extended.plot!.gate)).toEqual([206, 207, 208, 209, 226, 227, 228, 229])
+	const turned = { ...extended, ...turnRide(extended, 1) }
+	expect(turned.plot.gate.every(i => i % turned.w >= turned.w - 2)).toBe(true)
+	expect(turnRide(turned, 2)).toMatchObject({ h: extended.h, plot: extended.plot, w: extended.w })
+	const piece = { ...ride, cycle: '213', label: '轨道', size: '可变' }
+	const link = encodePlan({ ...board(preset), tiles: [turned] }, undefined)
+	expect(decodePlan(link, maps, undefined, { catalog: new Map([[ride.key, piece]]), shelves: new Map() })?.tiles).toEqual([turned])
 	const plan = { ...board(preset), tiles: [extended] }
 	expect(fits(plan, { ...tile, x: 7, y: 6 })).toBe(true)
 	expect(fits(plan, { ...tile, x: 6, y: 10 })).toBe(false)
@@ -89,12 +95,30 @@ it('turns buildings from links without a facing to the side their pictures show'
 	const link = (...t: unknown[][]) => btoa(JSON.stringify({ g: [60, 60], p: 'south-0', t, v: 1, z: [] }))
 	const [port, bench, shop] = [19, 21, 42].map(id => `facility:facility-f${id}`)
 	const old = decodePlan(link([shop, 43, 47, 2, 1], [shop, 40, 50, 1, 2], [port, 52, 47, 3, 3], [bench, 41, 44, 1, 1]), maps, undefined)!
-	expect(old.tiles.map(({ direction }) => direction)).toEqual([2, 1, 3, undefined])
+	expect(old.tiles.map(({ direction }) => direction)).toEqual([2, 1, 3, 2])
+	for (const invalid of [['facility:facility-f24', 41, 44, 1, 1, 0, 2], [port, 52, 47, 3, 3, 0, 1], [shop, 43, 47, 2, 1, 0, 3], [shop, 43, 47, 2, 1, 1, 0]]) {
+		expect(decodePlan(link(invalid), maps, undefined)).toBeNull()
+	}
 	const chosen = decodePlan(link([shop, 43, 47, 2, 1, 0, 0]), maps, undefined)!
 	expect(chosen.tiles[0]).toMatchObject({ direction: 0, h: 1, w: 2 })
 	expect(decodePlan(encodePlan(chosen, undefined), maps, undefined)).toEqual(chosen)
 	const blank = changeBoard(chosen, { h: 60, w: 60 }, undefined, undefined)
-	expect(changeBoard(blank, maps[0]!, maps[0], undefined).tiles[0]!.direction).toBe(2)
+	expect(changeBoard(blank, maps[0]!, maps[0], undefined).tiles[0]!.direction).toBe(0)
+})
+
+it('only faces slopes uphill on the actual first island', () => {
+	const preset = regions['dream-town-island']![0]!
+	const slope = { ...tile, key: 'facility:facility-29', x: 31, y: 3 }
+	expect(localDirections(board(preset), slope)).toEqual([1, 2])
+	expect(localDirections(board(preset), { ...slope, x: 30 })).toEqual([])
+})
+
+it('maps old four-way lifts onto the same axis without losing the plan', () => {
+	const maps = floors['station-manager']!
+	const plan = board(maps[0]!)
+	const tiles = [0, 1, 2, 3].map(direction => ({ direction, h: 2, key: 'facility:facility-c124', w: 2, x: 2 * direction, y: 0 }))
+	const link = encodePlan({ ...plan, tiles }, undefined)
+	expect(decodePlan(link, maps, undefined)?.tiles.map(t => t.direction)).toEqual([2, 1, 2, 1])
 })
 
 it('locks gates but lets players demolish lifts and cruise stairs', () => {

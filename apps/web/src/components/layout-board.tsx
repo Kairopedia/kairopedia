@@ -8,7 +8,7 @@ import type { Board, PlannerPiece, Tile } from '@/lib/layout-plan'
 import { Button, cn, PixelCheckIcon, PixelFullScreenExitIcon, PixelFullScreenIcon, PixelMinusIcon, PixelPlusIcon, Toggle, ToggleGroup } from '@kairopedia/ui'
 import { Fragment, memo, useEffect, useEffectEvent, useImperativeHandle, useLayoutEffect, useMemo, useRef, useState } from 'react'
 
-import { arrows, BLOCKED, blockedName, categoryColor, frame, groundPatches, highlight, isMirrored, namesBlocked, patches, place, sheetStyle } from '@/lib/layout-view'
+import { BLOCKED, blockedName, categoryColor, frame, groundPatches, highlight, isMirrored, namesBlocked, orientationMark, patches, place, sheetStyle } from '@/lib/layout-view'
 import { toggleFullScreen, useFullScreen } from '@/lib/use-screen'
 
 /** Each has paper of its own under its color. Where two meet, both cover the line, and their colors would mix there. */
@@ -57,15 +57,27 @@ function nameSize(length: number, { h, w }: Pick<Tile, 'h' | 'w'>) {
 }
 
 /** A piece as it looks on the board: its sprite, or its name when it has none or the player reads names. */
-export function PieceArt({ bare, look, piece, tile }: { bare?: boolean | undefined, look: Look, piece?: PlannerPiece | undefined, tile: Pick<Tile, 'direction' | 'h' | 'key' | 'plot' | 'turned' | 'w'> }) {
+export function PieceArt({ bare, look, piece, tile }: { bare?: boolean | undefined, look: Look, piece?: PlannerPiece | undefined, tile: Pick<Tile, 'direction' | 'h' | 'key' | 'plot' | 'turned' | 'variant' | 'w'> }) {
+	const mark = !bare && orientationMark(tile)
+	const badge = mark && <span className="absolute top-0 left-0 rounded-br-[3px] bg-kairo-ink px-0.5 text-[10px]/tight text-kairo-paper">{mark}</span>
 	if (look === 'image' && piece?.image) {
-		return <img alt="" className={cn('pointer-events-none absolute inset-0 size-full object-contain select-none', isMirrored(tile, piece) && '-scale-x-100')} decoding="async" draggable={false} src={piece.image.src} />
+		return (
+			<>
+				<img alt="" className={cn('pointer-events-none absolute inset-0 size-full object-contain select-none', isMirrored(tile, piece) && '-scale-x-100')} decoding="async" draggable={false} src={piece.image.src} />
+				{badge}
+			</>
+		)
 	}
 	if (bare) {
 		return null
 	}
 	const label = piece?.label ?? tile.key
-	return <span className="line-clamp-3 px-px text-center leading-tight break-all text-stone-900" style={{ fontSize: nameSize([...label].length, tile) }}>{label}</span>
+	return (
+		<>
+			<span className="line-clamp-3 px-px text-center leading-tight break-all text-stone-900" style={{ fontSize: nameSize([...label].length, tile) }}>{label}</span>
+			{badge}
+		</>
+	)
 }
 
 interface TileProps {
@@ -112,11 +124,6 @@ const TileView = memo(({ bare, built, conflict, faded, look, picked, piece, stra
 				style={drawn ? undefined : { backgroundColor: categoryColor(piece?.category) }}
 			>
 				{art}
-				{(tile.turned || tile.direction !== undefined) && !bare && (
-					<span className="absolute top-0 left-0 rounded-br-[3px] bg-kairo-ink px-0.5 text-[10px]/tight text-kairo-paper">
-						{tile.direction === undefined ? '↻' : arrows[tile.direction]}
-					</span>
-				)}
 			</div>
 			{built && <PixelCheckIcon className="absolute inset-0 m-auto size-[min(1.75rem,70%)] text-kairo-emerald-deep" />}
 		</div>

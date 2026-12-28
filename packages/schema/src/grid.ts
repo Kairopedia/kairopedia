@@ -2,17 +2,18 @@ import type { Game } from './game.ts'
 
 import { astroAllows, astroAutomatic } from './astro-map.ts'
 import { caveTools } from './cave.ts'
-import { frontierAllows, frontierGround, frontierRotate } from './frontier.ts'
+import { frontierAllows, frontierGround } from './frontier.ts'
 import { sushiWalls } from './sushi.ts'
 
 export { astroAllows, astroAutomatic, astroMarks } from './astro-map.ts'
 export { caveError, type Floor as CaveFloor, caveMap, caveTools } from './cave.ts'
 export { cruiseClearance, cruiseError } from './cruise.ts'
-export { frontierAllows, frontierDestruct, frontierGround, frontierMarks, frontierMove, frontierRotate } from './frontier.ts'
+export { frontierAllows, frontierDestruct, frontierGround, frontierMarks, frontierMove, frontierRotate, frontierStart } from './frontier.ts'
 export { parkOutline } from './park-outline.ts'
 
-export { bridge, developed, extendPark, hasCrossing, parade, parkConflict, parkGround, parkKind, parkTemplate, type Plot, plotCells, stand, validPlot } from './park.ts'
+export { bridge, developed, extendPark, hasCrossing, parade, parkConflict, parkGround, parkKind, parkTemplate, type Plot, plotCells, stand, turnRide, validPlot } from './park.ts'
 export { doorsteps, findStranded, isResort, resortFacings, resortGround, resortMap, stepOf } from './resort.ts'
+export { canRotate, localDirections, orientations, rotationCycle } from './rotation.ts'
 export { isStation, type Piece, stationError, stationFootprints, stationLimits, stationMap, stationNeighbor, type StationSection, stationSections, validSections } from './station.ts'
 export { alignedLift, facings, losesSupport, reserved, structureError } from './structure.ts'
 export { sushiWalls } from './sushi.ts'
@@ -23,17 +24,6 @@ export const SEA = '海面（可填海）'
 export type TerrainEdits = Record<number, number>
 export type Preset = NonNullable<Game['layoutPresets']>[number]
 export interface Rect { h: number, w: number, x: number, y: number }
-
-export function canRotate(game: string, key?: string, rules?: Game['layoutRules']) {
-	if (game === 'epic-astro-story' || game === 'dream-park-story')
-		return false
-	if (game === 'final-frontier-story' && key)
-		return frontierRotate(key)
-	if (key && rules?.rotate) {
-		return rules.rotate.includes(key)
-	}
-	return !['oh-edo-towns', 'venture-towns', 'world-cruise-story', 'cavern-adventurers', 'mega-mall-story-2', 'the-pyraplex', 'pocket-clothier'].includes(game)
-}
 
 export function overlaps(a: Rect, b: Rect): boolean {
 	return a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h
