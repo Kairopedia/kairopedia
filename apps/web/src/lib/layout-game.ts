@@ -6,12 +6,12 @@ import type { Goal, GoalState, PlannerCombo } from '@/lib/layout-combos'
 import type { Board, PlannerPiece, PlannerPlan, Tile } from '@/lib/layout-plan'
 import type { packPreset, PlannerMap } from '@/lib/layout-presets'
 
-import { alignedLift, covers, extendPark, frontierGround, frontierStart, hasCrossing, isMall, isStation, landOpen, localDirections, losesSupport, orientations, overlaps, parkConflict, parkKind, parkTemplate, plotCells, resolveAreas, rotationCycle, structureError, turnRide } from '@kairopedia/schema/grid'
+import { alignedLift, covers, extendPark, frontierGround, frontierStart, hasCrossing, isMall, isStation, landOpen, localDirections, losesSupport, orientations, overlaps, parkConflict, parkKind, parkTemplate, plotCells, resolveAreas, rotationCycle, turnRide } from '@kairopedia/schema/grid'
 
 import { arrange } from '@/lib/layout-arrange'
 import { groupGoals, trackGoals } from '@/lib/layout-combos'
 import { linkRect } from '@/lib/layout-coordinates'
-import { changeBoard, decodePlan, duplicateProduct, encodePlan, fits, isProtected, modelAt, moveRestriction, orientationIndex, temperatureError } from '@/lib/layout-plan'
+import { changeBoard, decodePlan, duplicateProduct, encodePlan, fits, isProtected, modelAt, moveRestriction, orientationIndex, placementError } from '@/lib/layout-plan'
 import { plannerMaps, unpackPreset } from '@/lib/layout-presets'
 import { terrainTools } from '@/lib/layout-terrain'
 import { homeCell } from '@/lib/layout-view'
@@ -363,7 +363,7 @@ export function misfit(game: PlannerGame, plan: PlannerPlan, rect: Rect & Tile, 
 	if (preset?.layer === 'park') {
 		return parkConflict(preset, plan.terrain, plan.tiles, rect, ignore) ?? '这里放不下。'
 	}
-	const error = temperatureError(plan, rect.key, ignore) ?? structureError(plan, game.presets, rect, ignore)
+	const error = placementError(plan, game.presets, rect, ignore)
 	if (error) {
 		return error
 	}

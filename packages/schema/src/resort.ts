@@ -146,7 +146,7 @@ export function findStranded<T extends Piece>(preset: Preset | undefined, tiles:
 	if (!preset || !isResort(preset)) {
 		return new Map()
 	}
-	const { blocked, h, marks, w } = preset
+	const { blocked, h, marks, w } = resortMap(preset, tiles)
 	const at = ({ x, y }: Cell) => x >= 0 && y >= 0 && x < w && y < h ? y * w + x : -1
 	const cellsOf = ({ h, w, x, y }: Rect) => Array.from({ length: h * w }, (_, i) => ({ x: x + i % w, y: y + Math.floor(i / w) }))
 	const around = ({ x, y }: Cell) => directions.map(([dx, dy]) => ({ x: x + dx, y: y + dy }))

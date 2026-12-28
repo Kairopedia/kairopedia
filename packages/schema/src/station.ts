@@ -179,6 +179,11 @@ export function stationError(lower: Floor, upper: Floor | null | undefined, tile
 			return `${label}检查区已有设施。`
 		if (stairConflict(tiles, area, side === 'lower' && !lift ? direction : undefined))
 			return `${label}不能占用梯前。`
+		// The reverse two-cell check is anchored to the existing stair's main cell.
+		if (side === 'lower' && !lift && tiles.some(p => (p.key === stairs || p.key === escalator)
+			&& stairConflict([tile], stationFootprints(p)!.lower, p.direction ?? 0))) {
+			return '本层不能占用梯前。'
+		}
 		if (lift && preset.blocked.some(c => c.label === '轨道' && (covers(area, c.x, c.y - 1) || covers(area, c.x, c.y + 1))))
 			return `${label}电梯不能建在站台边缘。`
 	}

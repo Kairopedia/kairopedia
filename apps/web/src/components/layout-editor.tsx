@@ -185,7 +185,7 @@ export function Editor({ draft, game, look, onLeave, onLook, onTurnPage, plan: o
 	const goTo = (to: Board['grid'], map?: Preset, open?: string[]) => {
 		const next = switchMap(game, plan, to, map, open)
 		if (blocksLowerFloor(next, game.presets, plan)) {
-			say('下层有设施和这一层冲突，先处理它们。', true)
+			say(map?.insert ? '缩短船长会占用大型楼梯的上层预留格，请先拆除相关楼梯。' : '下层有设施和这一层冲突，先处理它们。', true)
 			return
 		}
 		const [before, after] = [counts(plan), counts(next)]
