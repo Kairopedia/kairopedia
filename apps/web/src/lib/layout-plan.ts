@@ -407,6 +407,24 @@ export function decodePlan(text: string, presets: Preset[], anchor: Game['layout
 		if (data.l) {
 			plan.layers = data.l.map(board => unpack(board, presets, anchor, game))
 		}
+		// Openings span adjacent floors, including when the link opens on a custom grid.
+		const caves = new Map<number, Board>()
+		for (const board of [plan, ...plan.layers ?? []]) {
+			if (!board.preset?.id.startsWith('cave-'))
+				continue
+			const depth = board.preset.origin!.y
+			if (caves.has(depth))
+				return null
+			caves.set(depth, board)
+		}
+		for (const [depth, board] of caves) {
+			for (const [x, code] of Object.entries(board.terrain ?? {})) {
+				if ((code === 98 || code === 100) && ![99, 100].includes(caves.get(depth + 1)?.terrain?.[Number(x)] ?? 0))
+					return null
+				if ((code === 99 || code === 100) && ![98, 100].includes(caves.get(depth - 1)?.terrain?.[Number(x)] ?? 0))
+					return null
+			}
+		}
 		return plan
 	}
 	catch {

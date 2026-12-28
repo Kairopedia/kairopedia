@@ -1,7 +1,7 @@
 import type { Game } from './game.ts'
 
 import { astroAllows, astroAutomatic } from './astro-map.ts'
-import { caveTools } from './cave.ts'
+import { caveBoundary, caveTools } from './cave.ts'
 import { frontierAllows, frontierGround } from './frontier.ts'
 import { sushiWalls } from './sushi.ts'
 
@@ -84,7 +84,7 @@ export function validTerrain(preset: Preset | undefined, edits: TerrainEdits) {
 		if (isMall(preset))
 			return (code === 0 || code === 1) && !preset.marks?.some(c => c.y * preset.w + c.x === i)
 		if (preset.id.startsWith('cave-'))
-			return i >= 2 && i <= 28 && Object.values(caveTools).includes(code)
+			return !caveBoundary(preset, i) && Object.values(caveTools).includes(code)
 		if (!preset.heights)
 			return code === 0 && clearable.has(i)
 		return Number.isInteger(code) && code >= 0 && code <= 260 && code % 100 <= 60 && code % 20 <= 12
@@ -92,6 +92,12 @@ export function validTerrain(preset: Preset | undefined, edits: TerrainEdits) {
 }
 
 export function landOpen(preset: Preset, open: string[] | undefined, rect: Rect) {
+	if (preset.id.startsWith('cave-')) {
+		for (let x = rect.x; x < rect.x + rect.w; x++) {
+			if (caveBoundary(preset, x))
+				return false
+		}
+	}
 	return !preset.blocked.some(cell => covers(rect, cell.x, cell.y))
 		&& !(preset.id === 'restaurant' && sushiWalls(open ?? []).some(cell => covers(rect, cell.x, cell.y)))
 		&& !preset.areas?.some(area => !open?.includes(area.id) && area.rects.some(box => overlaps(rect, box)))

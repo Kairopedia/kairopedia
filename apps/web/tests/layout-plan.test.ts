@@ -30,6 +30,28 @@ it('rejects overlapping zones in shared plans, including saved floors', () => {
 	expect(decode({ ...plan, layers: [overlap] })).toBeNull()
 })
 
+it('rejects a truncated ride even when the original gate survives', () => {
+	const maps = regions['dream-park-story']!
+	const ride = parkTemplate('facility:facility-2')!
+	const broken = { ...ride, plot: { ...ride.plot!, body: [0] } }
+	const link = encodePlan({ ...board(maps[0]!), tiles: [broken] }, undefined)
+	expect(decodePlan(link, maps, undefined)).toBeNull()
+})
+
+it('keeps the original track head facing its gate when extending a turned ride', () => {
+	const maps = regions['dream-park-story']!
+	const preset = maps[0]!
+	const ride = parkTemplate('facility:facility-2')!
+	const turned = { ...ride, ...turnRide(ride, 1), x: 8, y: 8 }
+	const extended = extendPark(preset, undefined, [turned], 0, 229, 267)
+	if (typeof extended === 'string')
+		throw new TypeError(extended)
+	expect(plotCells(extended, 20, extended.plot!.body)).toEqual([229, 249, 269, 268, 267, 247, 227, 228, 208, 188, 168, 169, 189, 209])
+	const piece = { ...ride, cycle: '213', label: '轨道', size: '可变' }
+	const link = encodePlan({ ...board(preset), tiles: [extended] }, undefined)
+	expect(decodePlan(link, maps, undefined, { catalog: new Map([[ride.key, piece]]), shelves: new Map() })?.tiles).toEqual([extended])
+})
+
 it('preserves the gate and usable interior when extending and sharing a ride', () => {
 	const maps = regions['dream-park-story']!
 	const preset = maps[0]!
@@ -143,6 +165,19 @@ it('keeps an empty upper station floor and a facing across switches and sharing'
 	expect(fits(downstairs, downstairs.tiles[0]!, 0, maps)).toBe(true)
 	const small = maps.find(p => p.id === 'healthy-hills-3f-1')!
 	expect(blocksLowerFloor(changeBoard(back, small, small, undefined), maps, back)).toBe(true)
+})
+
+it('extends a lift from either end but never joins two existing ends', () => {
+	const maps = floors['station-manager']!
+	const level = (name: string) => board(maps.find(p => p.id === `west-meadows-${name}-3`)!)
+	const lift = { direction: 1, h: 2, key: 'facility:facility-c124', w: 2, x: 1, y: 1 }
+	const lower = { ...level('b1'), tiles: [lift] }
+	const upper = { ...level('2f'), tiles: [lift] }
+	const plan = { ...level('1f'), layers: [lower, upper, level('3f')], tiles: [] }
+	expect(fits(plan, lift, undefined, maps)).toBe(false)
+	expect(fits({ ...plan, layers: [upper] }, lift, undefined, maps)).toBe(true)
+	expect(fits({ ...plan, layers: [lower, { ...upper, tiles: [] }] }, lift, undefined, maps)).toBe(true)
+	expect(fits({ ...plan, tiles: [lift] }, lift, 0, maps)).toBe(true)
 })
 
 it('rejects opposing stair fronts in either construction order', () => {
@@ -298,6 +333,36 @@ it('keeps occupied cave rooms reachable when adding stairs or marking an entranc
 	expect(fits(plan, stair, undefined, maps)).toBe(false)
 	expect(terrainChange(plan, 'cave:可达点', stair, maps)).toContain('本层')
 	expect(fits({ ...plan, tiles: [] }, stair, undefined, maps)).toBe(true)
+})
+
+it('does not paint across permanent cave boundaries', () => {
+	const maps = floors['cavern-adventurers']!
+	const plan = { ...board(maps[3]!), tiles: [] }
+	const cell = { ...tile, y: 0 }
+	expect(typeof terrainChange(plan, 'cave:干地', { ...cell, w: 2 }, maps)).toBe('string')
+	expect(terrainChange(plan, 'cave:干地', { ...cell, x: 3 }, maps)).toMatchObject({ terrain: { 3: 6 } })
+})
+
+it('keeps a stair out of an existing opening on the floor below', () => {
+	const maps = floors['cavern-adventurers']!
+	const upper = { ...board(maps[1]!), terrain: { 12: 98 }, tiles: [] }
+	const plan = { ...board(maps[2]!), layers: [upper], terrain: { 12: 99 }, tiles: [] }
+	const stair = { ...tile, key: 'facility:facility-221', x: 12, y: 0 }
+	expect(fits(plan, stair, undefined, maps)).toBe(false)
+	expect(fits(plan, { ...stair, key: 'facility:facility-223' }, undefined, maps)).toBe(true)
+})
+
+it('requires both neighbors of a shared middle opening at the same column', () => {
+	const maps = floors['cavern-adventurers']!
+	const level = (i: number, code: number) => ({ ...board(maps[i]!), terrain: { 12: code }, tiles: [] })
+	const middle = level(2, 100)
+	const top = level(1, 98)
+	const bottom = level(3, 99)
+	const read = (layers: typeof middle[]) => decodePlan(encodePlan({ ...middle, layers }, undefined), maps, undefined)
+	expect(read([top, bottom])).not.toBeNull()
+	expect(read([top])).toBeNull()
+	expect(read([bottom])).toBeNull()
+	expect(decodePlan(encodePlan(bottom, undefined), maps, undefined)).toBeNull()
 })
 
 it('shares both halves of a cave opening and restores them together', () => {
