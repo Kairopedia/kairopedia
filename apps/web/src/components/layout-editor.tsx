@@ -22,7 +22,7 @@ import { MapPicker } from '@/components/layout-maps'
 import { PieceList } from '@/components/layout-pieces'
 import { Stage } from '@/components/layout-stage'
 import { rangeBox } from '@/lib/layout-combos'
-import { canTurn, comboNews, completeGoal, conflictsOn, extendRide, freshPlan, goalName, goalStates, hasGround, inHand, isStore, landingAt, misfit, putDown, removalError, switchMap, titleOf, turnsOf, unitOf } from '@/lib/layout-game'
+import { canTurn, comboNews, completeGoal, conflictsOn, extendRide, freshPlan, goalName, goalStates, hasGround, inHand, isStore, landingAt, misfit, putDown, removalError, switchMap, targetMembers, titleOf, turnsOf, unitOf } from '@/lib/layout-game'
 import { blocksLowerFloor, counts, fits, moveRestriction } from '@/lib/layout-plan'
 import { restaurantFloor, terrainChange } from '@/lib/layout-terrain'
 import { boxOf, homeCell } from '@/lib/layout-view'
@@ -30,14 +30,14 @@ import { usePlan } from '@/lib/use-plan'
 import { useBeside, useMedia } from '@/lib/use-screen'
 
 /** Without the theatre, none of the remaining props can stand in as the centre. */
-function goalBox(game: PlannerGame, index: number, members: number[], plan: PlannerPlan) {
+function goalBox(game: PlannerGame, index: number, members: number[], plan: PlannerPlan, conflicts: ReadonlySet<Board['tiles'][number]>) {
 	const { range } = game
 	const pieces = members.map(member => plan.tiles[member]!)
 	const keys = game.goals[index]!.variants[0]!.keys
 	if (range?.kind === 'square' && range.hub === 'first' && keys.length > 2 && pieces[0]?.key !== keys[0]) {
 		return undefined
 	}
-	return range && rangeBox(range, pieces, plan)
+	return range && rangeBox(range, pieces, plan, conflicts)
 }
 
 const arrowKeys: Record<string, Point> = {
@@ -142,11 +142,11 @@ export function Editor({ draft, game, look, onLeave, onLook, onTurnPage, plan: o
 		return {
 			faded: members.size > 0 ? new Set([...tiles.keys()].filter(index => !members.has(index))) : undefined,
 			outlines: groups.flatMap((group) => {
-				const box = goalBox(game, focused!, group, plan)
+				const box = goalBox(game, focused!, group, plan, conflicts)
 				return box ? [{ box, done: focus!.kind === 'done' }] : []
 			}),
 		}
-	}, [focus, focused, game, plan, tiles])
+	}, [conflicts, focus, focused, game, plan, tiles])
 
 	const say = (text: string, bad = false) => setNotice(text ? { bad, text } : undefined)
 	useEffect(() => {
@@ -311,12 +311,12 @@ export function Editor({ draft, game, look, onLeave, onLook, onTurnPage, plan: o
 
 	/** Takes a list off the board that covers it, so the board can show what happens there. */
 	const showBoard = () => setLists(now => now === 'full' ? 'half' : now)
-	const focusOn = (index?: number) => {
+	const focusOn = (index?: number, selected?: number[]) => {
 		showBoard()
 		setFocused(index)
 		const state = index === undefined ? undefined : states[index]
-		const members = state?.found[0]?.members ?? state?.members ?? []
-		const box = index === undefined ? undefined : goalBox(game, index, members, plan)
+		const members = selected ?? state?.found[0]?.members ?? state?.members ?? []
+		const box = index === undefined ? undefined : goalBox(game, index, members, plan, conflicts)
 		const target = box ?? tiles[members[0] ?? -1]
 		if (target) {
 			viewRef.current?.reveal(target)
@@ -346,7 +346,7 @@ export function Editor({ draft, game, look, onLeave, onLook, onTurnPage, plan: o
 			comboNews(game, states, goalStates(game, result.plan)),
 		].filter(Boolean).join('，'))
 		const members = result.members.map(member => result.plan.tiles[member]!)
-		viewRef.current?.reveal(rangeBox(range, members, result.plan) ?? members[0]!)
+		viewRef.current?.reveal(rangeBox(range, members, result.plan, conflictsOn(game, result.plan)) ?? members[0]!)
 	}
 	const onArrive = useEffectEvent(() => {
 		if (!target) {
@@ -355,9 +355,11 @@ export function Editor({ draft, game, look, onLeave, onLook, onTurnPage, plan: o
 		if ('key' in target) {
 			hold(target.key)
 			say(`点空地放下「${game.catalog.get(target.key)!.label}」。`)
+			return
 		}
-		else if (states[target.index]!.kind === 'done') {
-			focusOn(target.index)
+		const members = targetMembers(target, states)
+		if (members) {
+			focusOn(target.index, members)
 			say(`这里已经有「${goalName(game, target.goal)}」了。`)
 		}
 		else {

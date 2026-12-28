@@ -193,6 +193,10 @@ export function freshPlan(game: PlannerGame, { h, w }: Board['grid'], preset?: P
 /** A combo to put on the map. `goal` holds only the recipe to use for it, `index` finds it among the game's goals. */
 export interface ComboTarget { goal: Goal, index: number }
 
+export function targetMembers({ goal, index }: ComboTarget, states: GoalState[]) {
+	return states[index]?.found.find(({ combo }) => goal.variants.some(variant => variant.id === combo.id))?.members
+}
+
 /** What a link from the combo list or the catalog brings along to put on the map: a combo, or a single piece. */
 export type Target = ComboTarget | { key: string }
 

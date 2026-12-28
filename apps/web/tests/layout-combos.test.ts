@@ -22,6 +22,17 @@ function members(range: ComboRange, target: PlannerCombo, tiles: ReturnType<type
 	return findCombos({ tiles, zones }, [target], range).map(found => found.members.toSorted())
 }
 
+it('counts both disjoint trios regardless of placement order', () => {
+	const line = [...'bcabca'].map((key, x) => tile(key, x, 0))
+	for (const range of [touch, square(3)]) {
+		for (const tiles of [line, [...line.slice(2), ...line.slice(0, 2)], line.toReversed()]) {
+			const groups = members(range, combo('a', 'b', 'c'), tiles)
+			expect(groups).toHaveLength(2)
+			expect(new Set(groups.flat()).size).toBe(6)
+		}
+	}
+})
+
 it('completes a district only when one square reaches all three buildings', () => {
 	const abc = combo('a', 'b', 'c')
 	expect(members(square(3), abc, [tile('a', 0, 0), tile('b', 2, 1), tile('c', 1, 2)])).toEqual([[0, 1, 2]])
@@ -58,7 +69,9 @@ it('stretches the square around a large building, member or not', () => {
 	expect(members(stretch, abc, [...ring.with(1, tile('b', 7, 3)), hall])).toEqual([])
 	expect(members(stretch, abc, [...ring, tile('hut', 1, 1), tile('hut', 5, 3)])).toEqual([])
 	expect(members(stretch, abc, [tile('b', 0, 0), tile('a', 1, 1, 2, 2), tile('c', 3, 3)])).toEqual([[0, 1, 2]])
-	expect(rangeBox(stretch, ring, { grid: { h: 9, w: 9 }, tiles: [...ring, hall], zones: [] })).toEqual({ h: 6, w: 7, x: 0, y: 0 })
+	const board = { grid: { h: 9, w: 9 }, tiles: [...ring, hall], zones: [] }
+	expect(rangeBox(stretch, ring, board)).toEqual({ h: 6, w: 7, x: 0, y: 0 })
+	expect(rangeBox(stretch, ring, board, new Set([hall]))).toMatchObject({ h: 3, w: 3 })
 })
 
 it('frames a square that touches every member', () => {

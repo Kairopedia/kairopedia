@@ -127,13 +127,9 @@ export function pickProducts(slots: string[][], stock: string[]) {
 export function findCombos({ tiles, zones }: Pick<Board, 'tiles' | 'zones'>, combos: PlannerCombo[], range: ComboRange, conflicts?: ReadonlySet<Tile>): FoundCombo[] {
 	const indices = [...tiles.keys()].filter(i => !conflicts?.has(tiles[i]!))
 	const centers = conflicts?.size ? indices.map(i => tiles[i]!) : tiles
+	// Equal layouts must make the same choices even after a different placement history.
+	indices.sort((a, b) => tiles[a]!.x - tiles[b]!.x || tiles[a]!.y - tiles[b]!.y)
 	const byKey = Map.groupBy(indices, index => tiles[index]!.key)
-	// Start at the left edge of each run so a middle pair cannot strand both ends.
-	if (range.kind === 'row' && !range.gaps) {
-		for (const indices of byKey.values()) {
-			indices.sort((a, b) => tiles[a]!.x - tiles[b]!.x)
-		}
-	}
 	const rows = combos.some(combo => combo.productSlots) ? [...Map.groupBy(indices, i => tiles[i]!.y).values()] : []
 	const taken = new Map<string, Set<number>>()
 
@@ -169,9 +165,10 @@ export function findCombos({ tiles, zones }: Pick<Board, 'tiles' | 'zones'>, com
 			}))
 		}
 		// A chain can grow in any order. With a fixed hub every slot must reach the first piece directly.
-		const grow = (members: number[], rest: string[]): number[] | undefined => {
+		function* grow(members: number[], rest: string[]): Generator<number[]> {
 			if (rest.length === 0) {
-				return members
+				yield members
+				return
 			}
 			const choices = range.kind === 'square' && range.hub === 'first' ? rest.slice(0, 1) : new Set(rest)
 			for (const key of choices) {
@@ -179,19 +176,55 @@ export function findCombos({ tiles, zones }: Pick<Board, 'tiles' | 'zones'>, com
 					if (used.has(index) || members.includes(index) || !fits(combo, members, index)) {
 						continue
 					}
-					const found = grow([...members, index], rest.toSpliced(rest.indexOf(key), 1))
-					if (found) {
-						return found
+					yield* grow([...members, index], rest.toSpliced(rest.indexOf(key), 1))
+				}
+			}
+		}
+		const anchors = byKey.get(combo.keys[0]!) ?? []
+		const rest = combo.keys.slice(1)
+		const limit = Math.min(...combo.keys.map(key => Math.floor((byKey.get(key)?.length ?? 0) / combo.keys.filter(k => k === key).length)))
+		if (!limit)
+			return []
+		const groups: number[][] = []
+		for (const index of anchors) {
+			if (used.has(index))
+				continue
+			const first = grow([index], rest).next()
+			if (!first.done) {
+				groups.push(first.value)
+				first.value.forEach(member => used.add(member))
+			}
+		}
+		// Revisit contested members only when the greedy pass fell short. Bound work on dense maps.
+		let best = groups.slice()
+		if (groups.length && groups.length < limit && range.kind !== 'zone') {
+			groups.flat().forEach(member => used.delete(member))
+			groups.length = 0
+			let budget = 512
+			const search = (start: number) => {
+				if (groups.length > best.length)
+					best = groups.slice()
+				for (let i = start; i < anchors.length && groups.length + anchors.length - i > best.length; i++) {
+					if (best.length === limit || --budget < 0)
+						return
+					const index = anchors[i]!
+					if (used.has(index))
+						continue
+					for (const members of grow([index], rest)) {
+						members.forEach(member => used.add(member))
+						groups.push(members)
+						search(i + 1)
+						groups.pop()
+						members.forEach(member => used.delete(member))
+						if (best.length === limit || budget < 0)
+							return
 					}
 				}
 			}
-			return undefined
+			search(0)
+			best.flat().forEach(member => used.add(member))
 		}
-		return (byKey.get(combo.keys[0]!) ?? []).flatMap((index) => {
-			const members = used.has(index) ? undefined : grow([index], combo.keys.slice(1))
-			members?.forEach(member => used.add(member))
-			return members ? [{ combo, members }] : []
-		})
+		return best.map(members => ({ combo, members }))
 	})
 }
 
@@ -314,7 +347,7 @@ export function trackGoals(board: Pick<Board, 'tiles' | 'zones'>, goals: Goal[],
 }
 
 /** The square or the ring that reaches the most members, or the row, group or zone that holds a complete combo. */
-export function rangeBox(range: ComboRange, rects: Rect[], { grid, tiles, zones }: Pick<Board, 'grid' | 'tiles' | 'zones'>): Rect | undefined {
+export function rangeBox(range: ComboRange, rects: Rect[], { grid, tiles, zones }: Pick<Board, 'grid' | 'tiles' | 'zones'>, conflicts?: ReadonlySet<Tile>): Rect | undefined {
 	if (rects.length === 0) {
 		return undefined
 	}
@@ -347,7 +380,7 @@ export function rangeBox(range: ComboRange, rects: Rect[], { grid, tiles, zones 
 					y: between(rects.map(rect => rect.y), rects.map(rect => rect.y + rect.h - 1), side.h, grid.h),
 				},
 				...rects.map(rect => ({ ...side, x: center(rect.x, side.w, side.w, grid.w), y: center(rect.y, side.h, side.h, grid.h) })),
-				...range.stretch ? tiles.filter(tile => tile.w * tile.h > 1).map(tile => ringOf(tile, stretched(range.side), grid)) : [],
+				...range.stretch ? tiles.filter(tile => tile.w * tile.h > 1 && !conflicts?.has(tile)).map(tile => ringOf(tile, stretched(range.side), grid)) : [],
 			]
 	const reached = (box: Rect) => rects.filter(rect => overlaps(rect, box)).length
 	return boxes.reduce((a, b) => reached(b) > reached(a) ? b : a)
