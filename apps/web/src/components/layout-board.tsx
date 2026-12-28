@@ -8,7 +8,7 @@ import type { Board, PlannerPiece, Tile } from '@/lib/layout-plan'
 import { Button, cn, PixelCheckIcon, PixelFullScreenExitIcon, PixelFullScreenIcon, PixelMinusIcon, PixelPlusIcon, Toggle, ToggleGroup } from '@kairopedia/ui'
 import { Fragment, memo, useEffect, useEffectEvent, useImperativeHandle, useLayoutEffect, useMemo, useRef, useState } from 'react'
 
-import { BLOCKED, blockedName, categoryColor, frame, groundPatches, highlight, isMirrored, namesBlocked, orientationMark, patches, place, sheetStyle } from '@/lib/layout-view'
+import { BLOCKED, blockedName, categoryColor, CLEARANCE, frame, groundPatches, highlight, isMirrored, namesBlocked, orientationMark, patches, place, sheetStyle } from '@/lib/layout-view'
 import { toggleFullScreen, useFullScreen } from '@/lib/use-screen'
 
 /** Each has paper of its own under its color. Where two meet, both cover the line, and their colors would mix there. */
@@ -134,6 +134,7 @@ interface LayersProps {
 	bare?: boolean
 	board: Pick<Board, 'open' | 'tiles' | 'zones'>
 	built?: ReadonlySet<number>
+	clearance?: (Rect & { label: string })[]
 	conflicts?: ReadonlySet<Tile>
 	/** Tiles set back so the others stand out. */
 	faded?: ReadonlySet<number> | undefined
@@ -148,7 +149,7 @@ interface LayersProps {
 }
 
 /** Everything that lies on a board: ground, zones and pieces. */
-export const BoardLayers = memo(({ bare, board, built, conflicts, faded, legend, look, picked, pickedZone, pieces, stranded, terrain }: LayersProps) => (
+export const BoardLayers = memo(({ bare, board, built, clearance, conflicts, faded, legend, look, picked, pickedZone, pieces, stranded, terrain }: LayersProps) => (
 	<>
 		{terrain && <Ground bare={bare} legend={legend} terrain={terrain} />}
 		{!bare && <div className="pointer-events-none absolute inset-0 -right-(--line) -bottom-(--line) opacity-25" style={sheetStyle} />}
@@ -170,6 +171,7 @@ export const BoardLayers = memo(({ bare, board, built, conflicts, faded, legend,
 				tile={tile}
 			/>
 		))}
+		{clearance?.map(rect => <div className={cn('pointer-events-none absolute z-20', CLEARANCE)} key={`${rect.label}-${rect.x}-${rect.y}`} style={frame(rect)} />)}
 		{/* Over the pieces, since those along the edge of a zone lie on the same lines as its border. */}
 		{board.zones.map((zone, index) => (
 			<Fragment key={`${zone.x}-${zone.y}`}>

@@ -9,7 +9,7 @@ import type { ComboTarget, PlannerGame } from '@/lib/layout-game'
 import type { PlannerPlan, Tile } from '@/lib/layout-plan'
 import type { TerrainTool } from '@/lib/layout-terrain'
 
-import { covers, doorsteps, findStranded, plotCells, reserved, stepOf } from '@kairopedia/schema/grid'
+import { covers, doorsteps, findStranded, plotCells, stepOf } from '@kairopedia/schema/grid'
 import { cn } from '@kairopedia/ui'
 import { useMemo, useRef, useState } from 'react'
 
@@ -18,7 +18,7 @@ import { previewCombos, ringOf } from '@/lib/layout-combos'
 import { goalOn, isHarmful, landingAt, piecesOn } from '@/lib/layout-game'
 import { fits } from '@/lib/layout-plan'
 import { visibleTerrain } from '@/lib/layout-terrain'
-import { boxOf, frame, groundLegend, homeCell, place } from '@/lib/layout-view'
+import { boxOf, CLEARANCE, clearanceOn, frame, groundLegend, homeCell, place } from '@/lib/layout-view'
 
 /** What a click on the board does. `inside` is a combo that waits for the zone to be drawn. */
 export type Mode
@@ -34,8 +34,6 @@ type Press
 		| { kind: 'pan', screen: Point }
 		| { kind: 'tap', screen: Point }
 
-// Cells beside and above stairs that have to stay free.
-const CLEARANCE = 'border border-dashed border-kairo-amber bg-kairo-amber/25'
 // Cells a door opens to, with and without a way to the port.
 const DOORSTEP = 'border-2 border-dashed border-kairo-emerald-deep bg-kairo-emerald/30'
 const DEAD_END = 'border-2 border-dashed border-kairo-amber bg-kairo-amber/30'
@@ -84,7 +82,7 @@ export function Stage({ acceptsBox, conflicts, controls, faded, floors, footprin
 
 	const terrain = useMemo(() => visibleTerrain(plan, floors), [floors, plan])
 	const legend = useMemo(() => groundLegend(terrain, !!floors), [floors, terrain])
-	const clearance = useMemo(() => reserved(plan, game.presets).filter(({ h, w, x, y }) => x >= 0 && y >= 0 && x + w <= grid.w && y + h <= grid.h), [game, grid, plan])
+	const clearance = useMemo(() => clearanceOn(plan, game.presets), [game, plan])
 	const drawing = mode.kind === 'zone' || mode.kind === 'terrain' || mode.kind === 'extend'
 
 	const pointAt = (event: PointerEvent): Point => {
@@ -263,6 +261,7 @@ export function Stage({ acceptsBox, conflicts, controls, faded, floors, footprin
 			>
 				<BoardLayers
 					board={floors ? { ...plan, tiles: [], zones: [] } : plan}
+					clearance={clearance}
 					conflicts={conflicts}
 					faded={setBack}
 					legend={legend}
@@ -274,7 +273,6 @@ export function Stage({ acceptsBox, conflicts, controls, faded, floors, footprin
 					terrain={terrain}
 				/>
 				{steps.map(cell => <div className={cn('pointer-events-none absolute z-30', deadEnd ? DEAD_END : DOORSTEP)} key={`${cell.x}-${cell.y}`} style={frame({ ...cell, h: 1, w: 1 })} />)}
-				{clearance.map(rect => <div className={cn('pointer-events-none absolute z-20', CLEARANCE)} key={`${rect.label}-${rect.x}-${rect.y}`} style={frame(rect)} />)}
 				{selection?.kind === 'area' && preset?.areas?.find(({ id }) => id === selection.id)?.rects.map(rect => (
 					<div className="pointer-events-none absolute z-20 border-2 border-kairo-sky-deep bg-kairo-sky/20" key={`${rect.x}-${rect.y}`} style={frame(rect)} />
 				))}

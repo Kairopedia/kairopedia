@@ -2,8 +2,8 @@ import type { MouseEvent } from 'react'
 
 import type { ViewportHandle } from '@/components/layout-board'
 import type { Look } from '@/lib/layout-drafts'
-import type { PlannerGame } from '@/lib/layout-game'
-import type { Board, PlannerPlan } from '@/lib/layout-plan'
+import type { BuildFloor, PlannerGame } from '@/lib/layout-game'
+import type { PlannerPlan } from '@/lib/layout-plan'
 
 import { covers, plotCells } from '@kairopedia/schema/grid'
 import { ACCENT_STYLE, Badge, Button, cn, Dialog, DialogFooter, DialogHeader, DialogPopup, DialogTitle, DialogTrigger, Meter, MeterIndicator, MeterTrack, PixelCheckIcon, PixelChevronLeftIcon, PixelCopyIcon, PixelImageIcon, Spinner } from '@kairopedia/ui'
@@ -14,11 +14,11 @@ import { BoardLayers, BoardViewport, Legend, LookToggle } from '@/components/lay
 import { PlannerSelect } from '@/components/layout-maps'
 import { downloadBlob } from '@/lib/brand-kit'
 import { readBuilt, saveBuilt } from '@/lib/layout-drafts'
-import { costOf, floorsOf, goalName, goalStates, isHarmful, piecesOn, spotOf, titleOf } from '@/lib/layout-game'
+import { buildFloors, costOf, goalName, goalStates, hasDrawing, isHarmful, piecesOn, spotOf, titleOf } from '@/lib/layout-game'
 import { drawPicture } from '@/lib/layout-picture'
 import { encodePlan } from '@/lib/layout-plan'
 import { visibleTerrain } from '@/lib/layout-terrain'
-import { groundLegend, homeCell } from '@/lib/layout-view'
+import { CLEARANCE, groundLegend, homeCell } from '@/lib/layout-view'
 import { formatNumber } from '@/lib/site'
 import { useBeside } from '@/lib/use-screen'
 
@@ -60,7 +60,7 @@ async function savePicture(file: File) {
 }
 
 interface PictureProps {
-	boards: Board[]
+	boards: BuildFloor[]
 	game: PlannerGame
 	look: Look
 }
@@ -166,13 +166,8 @@ interface BuildProps {
 
 /** A finished layout to copy into the game: every piece with its place, ticked off as it gets built. */
 export function BuildScreen({ game, look, onAdopt, onBack, onLook, plan }: BuildProps) {
-	const boards = useMemo(() => {
-		const order = game.maps.map(({ id }) => id)
-		return floorsOf(plan)
-			.filter((board, index) => index === 0 || board.tiles.length > 0)
-			.toSorted((a, b) => order.indexOf(a.preset?.layer ?? '') - order.indexOf(b.preset?.layer ?? ''))
-	}, [game, plan])
-	const [page, setPage] = useState(() => boards.indexOf(plan))
+	const boards = useMemo(() => buildFloors(game, plan), [game, plan])
+	const [page, setPage] = useState(() => boards.findIndex(board => board.source === plan))
 	const [built, setBuilt] = useState(() => readBuilt(game.id))
 	const [pointed, setPointed] = useState<number>()
 	const [clearing, setClearing] = useState(false)
@@ -181,20 +176,27 @@ export function BuildScreen({ game, look, onAdopt, onBack, onLook, plan }: Build
 	const viewRef = useRef<ViewportHandle>(null)
 
 	const board = boards[page]!
-	const { grid, tiles } = board
+	const { clearance, conflicts, grid, source } = board
+	const { tiles } = source
 	const pieces = piecesOn(game, board)
 	const terrain = useMemo(() => visibleTerrain(board), [board])
 	const legend = useMemo(() => groundLegend(terrain), [terrain])
-	const spots = useMemo(() => tiles.map(tile => spotOf(game, board, tile)), [board, game, tiles])
-	const ticked = useMemo(() => new Set(spots.flatMap((spot, index) => built.has(spot) ? [index] : [])), [built, spots])
-	const done = useMemo(() => goalStates(game, board).flatMap(({ kind }, index) => kind === 'done' && !isHarmful(game.goals[index]!) ? [game.goals[index]!] : []), [board, game])
+	const grounds = [...legend]
+	if (clearance.length)
+		grounds.push(['梯位，要空着', CLEARANCE])
+	const spots = useMemo(() => tiles.map(tile => conflicts.has(tile) ? undefined : spotOf(game, board, tile)), [board, conflicts, game, tiles])
+	const ticked = useMemo(() => new Set(spots.flatMap((spot, index) => spot && built.has(spot) ? [index] : [])), [built, spots])
+	const done = useMemo(() => goalStates(game, source, conflicts).flatMap(({ kind }, index) => kind === 'done' && !isHarmful(game.goals[index]!) ? [game.goals[index]!] : []), [conflicts, game, source])
 
 	const everySpot = boards.flatMap(item => item.tiles.map(tile => spotOf(game, item, tile)))
 	const total = everySpot.length
 	const count = everySpot.filter(spot => built.has(spot)).length
-	const cost = boards.reduce((sum, item) => sum + costOf(game, item).total, 0)
+	const { summary } = costOf(game, boards)
+	const { amounts } = costOf(game, [board])
+	const pictures = boards.filter(hasDrawing)
+	const skipped = boards.reduce((sum, item) => sum + item.conflicts.size, 0)
 	const received = onAdopt && `收到的布局 · ${game.name} · ${titleOf(game, plan)}`
-	const groups = [...Map.groupBy([...tiles.keys()].toSorted((a, b) => tiles[a]!.y - tiles[b]!.y || tiles[a]!.x - tiles[b]!.x), index => tiles[index]!.key)]
+	const groups = [...Map.groupBy([...tiles.keys()].filter(index => spots[index]).toSorted((a, b) => tiles[a]!.y - tiles[b]!.y || tiles[a]!.x - tiles[b]!.x), index => tiles[index]!.key)]
 
 	const keep = (next: Set<string>) => {
 		setBuilt(next)
@@ -213,7 +215,7 @@ export function BuildScreen({ game, look, onAdopt, onBack, onLook, plan }: Build
 		const x = Math.floor((event.clientX - box.left) / box.width * grid.w)
 		const y = Math.floor((event.clientY - box.top) / box.height * grid.h)
 		const index = tiles.findLastIndex(tile => tile.plot ? plotCells(tile, grid.w).includes(y * grid.w + x) : covers(tile, x, y))
-		if (index >= 0) {
+		if (spots[index]) {
 			toggle(index)
 		}
 	}
@@ -243,7 +245,7 @@ export function BuildScreen({ game, look, onAdopt, onBack, onLook, plan }: Build
 				)}
 				<div className="ml-auto flex shrink-0 items-center gap-2">
 					<CopyLink game={game} plan={plan} />
-					{total > 0 && <SavePicture boards={boards.filter(item => item.tiles.length > 0)} game={game} look={look} />}
+					{pictures.length > 0 && <SavePicture boards={pictures} game={game} look={look} />}
 					{onAdopt && <Button onClick={onAdopt} variant={ACCENT_STYLE[game.accent].buttonVariant}>改成我的</Button>}
 				</div>
 			</div>
@@ -251,16 +253,16 @@ export function BuildScreen({ game, look, onAdopt, onBack, onLook, plan }: Build
 				<BoardViewport
 					controls={onLook && <LookToggle look={look} onLook={onLook} />}
 					grid={grid}
-					home={homeCell(board, game.anchor)}
+					home={homeCell(source, game.anchor)}
 					key={page}
-					legend={<Legend grounds={[...legend]} />}
+					legend={<Legend grounds={grounds} />}
 					ref={viewRef}
 					sheetRef={sheetRef}
 					rulers
 				>
 					{/* The list offers the same ticks to a keyboard. */}
 					<div className="absolute inset-0 bg-kairo-paper select-none" onClick={onBoard}>
-						<BoardLayers board={board} built={ticked} legend={legend} look={look} picked={pointed} pieces={pieces} terrain={terrain} />
+						<BoardLayers board={source} built={ticked} clearance={clearance} conflicts={conflicts} legend={legend} look={look} picked={pointed} pieces={pieces} terrain={terrain} />
 					</div>
 				</BoardViewport>
 			</div>
@@ -277,11 +279,12 @@ export function BuildScreen({ game, look, onAdopt, onBack, onLook, plan }: Build
 					)}
 					<div className="flex items-baseline gap-3">
 						<h2 className="font-pixel text-lg/tight text-kairo-ink">{`已建 ${count}/${total}`}</h2>
-						{game.price && cost > 0 && <span className="text-xs text-kairo-ink-muted">{`共 ${formatNumber(cost)} ${game.price.unit}`.trim()}</span>}
 						{count > 0 && <Button className="ml-auto" onClick={() => setClearing(true)} size="xs" variant="ghost">清空勾选</Button>}
 					</div>
 					<Meter aria-label="已建" max={Math.max(total, 1)} value={count}><MeterTrack className="h-2"><MeterIndicator /></MeterTrack></Meter>
-					<p className="text-xs text-kairo-ink-muted">在游戏里建好一件就勾一件，点图上的也行。坐标是左上角那一格。</p>
+					{summary && <p className="text-xs text-kairo-ink-muted">{summary}</p>}
+					{skipped > 0 && <p className="text-xs text-kairo-rose-deep" role="alert">{`红框的 ${skipped} 件无法建造，已从清单和导图排除。`}</p>}
+					{total > 0 && <p className="text-xs text-kairo-ink-muted">在游戏里建好一件就勾一件，点图上的也行。坐标是左上角那一格。</p>}
 				</div>
 				{boards.length > 1 && (
 					<PlannerSelect
@@ -294,7 +297,7 @@ export function BuildScreen({ game, look, onAdopt, onBack, onLook, plan }: Build
 						value={String(page)}
 					/>
 				)}
-				{tiles.length === 0 && <p className="py-4 text-center text-xs text-kairo-ink-muted">这张图上还没有东西。</p>}
+				{tiles.length === 0 && <p className="py-4 text-center text-xs text-kairo-ink-muted">这张图没有需要勾选的设施。</p>}
 				<ul className="flex flex-col divide-y divide-kairo-border-hairline">
 					{groups.map(([key, indexes]) => {
 						const piece = pieces.get(key)
@@ -318,7 +321,7 @@ export function BuildScreen({ game, look, onAdopt, onBack, onLook, plan }: Build
 									<div className="flex flex-wrap items-baseline gap-x-2 text-sm text-kairo-ink">
 										<span className="wrap-anywhere">{label}</span>
 										{indexes.length > 1 && <span className="font-pixel text-xs text-kairo-ink-muted">{`×${indexes.length}`}</span>}
-										{piece?.price !== undefined && <span className="text-xs text-kairo-ink-muted tabular-nums">{formatNumber(piece.price * indexes.length)}</span>}
+										{amounts.has(key) && <span className="text-xs text-kairo-ink-muted tabular-nums">{formatNumber(amounts.get(key)!)}</span>}
 									</div>
 									<ul className="flex shrink-0 flex-wrap gap-1.5">
 										{indexes.map((index) => {

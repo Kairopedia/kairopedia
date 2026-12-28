@@ -7,7 +7,7 @@ import { useMemo, useState } from 'react'
 
 import { PlannerSelect } from '@/components/layout-maps'
 import { catalogSearch } from '@/lib/catalog-search'
-import { isStore, piecesOn, unitOf } from '@/lib/layout-game'
+import { isCastle, isStore, piecesOn, unitOf } from '@/lib/layout-game'
 import { categoryColor } from '@/lib/layout-view'
 import { formatNumber } from '@/lib/site'
 
@@ -22,9 +22,9 @@ interface PieceListProps {
 	plan: PlannerPlan
 }
 
-function PieceButton({ count, held, look, onHold, piece }: { count: number, held: boolean, look: Look, onHold: () => void, piece: PlannerPiece }) {
+function PieceButton({ count, game, held, look, onHold, piece }: { count: number, game: PlannerGame, held: boolean, look: Look, onHold: () => void, piece: PlannerPiece }) {
 	const { category, h, image, label, price, size, w } = piece
-	const facts = [w * h > 1 && size, price !== undefined && formatNumber(price)].filter(Boolean).join(' · ')
+	const facts = [w * h > 1 && size, price !== undefined && (isCastle(game, piece.key) && !count ? '首座 500' : formatNumber(price))].filter(Boolean).join(' · ')
 	const drawn = look === 'image' && !!image
 	return (
 		<button
@@ -120,6 +120,7 @@ export function PieceList({ game, held, look, onHold, plan }: PieceListProps) {
 					<li className="flex" key={piece.key}>
 						<PieceButton
 							count={counts.get(piece.key)?.length ?? 0}
+							game={game}
 							held={held === piece.key}
 							look={look}
 							onHold={() => onHold(held === piece.key ? undefined : piece.key)}

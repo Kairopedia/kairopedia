@@ -2,8 +2,8 @@ import type { Rect } from '@kairopedia/schema/grid'
 
 import type { FoundCombo, Goal } from '@/lib/layout-combos'
 import type { Look } from '@/lib/layout-drafts'
-import type { PlannerGame } from '@/lib/layout-game'
-import type { Board, PlannerPiece, Tile } from '@/lib/layout-plan'
+import type { BuildFloor, PlannerGame } from '@/lib/layout-game'
+import type { PlannerPiece, Tile } from '@/lib/layout-plan'
 
 import { overlaps } from '@kairopedia/schema/grid'
 import { KAIRO_BOOK_LOGO_PATHS } from '@kairopedia/ui'
@@ -143,7 +143,7 @@ function drawRun({ box, write }: Pen, { placed }: ReturnType<typeof runOn>, x: n
 
 /** One board, and the part of it to show. */
 interface Frame {
-	board: Board
+	board: BuildFloor
 	/** What lies under the pieces, in the order it is painted. `name` is written on it, `kind` is explained beside the board. */
 	ground: (Rect & { color: string, kind?: string | undefined, name?: string | undefined })[]
 	pieces: Map<string, PlannerPiece>
@@ -151,7 +151,7 @@ interface Frame {
 	view: Rect
 }
 
-function frameOf(game: PlannerGame, board: Board, view: Rect): Frame {
+function frameOf(game: PlannerGame, board: BuildFloor, view: Rect): Frame {
 	const terrain = visibleTerrain(board)
 	const colors = groundLegend(terrain)
 	const named = !!terrain && namesBlocked(terrain)
@@ -164,7 +164,7 @@ function frameOf(game: PlannerGame, board: Board, view: Rect): Frame {
 		: []
 	return {
 		board,
-		ground: ground.filter(box => overlaps(box, view)),
+		ground: [...ground, ...board.clearance.map(rect => ({ ...rect, color: 'bg-kairo-amber/25', kind: '梯位，要空着' }))].filter(box => overlaps(box, view)),
 		pieces: piecesOn(game, board),
 		title: board.preset ? titleOf(game, board) : '',
 		view,
@@ -387,7 +387,7 @@ function drawCombos(pen: Pen, { done, game }: Sheet, top: number) {
 }
 
 /** Lists what to build, in the order it is met on the boards, with how many and what they cost. */
-function drawList(pen: Pen, { art, frames }: Sheet, top: number) {
+function drawList(pen: Pen, { art, frames }: Sheet, top: number, amounts: Map<string, number>) {
 	const { box, width, write } = pen
 	const kinds = [...Map.groupBy(frames.flatMap(({ board, pieces }) => board.tiles
 		.toSorted((a, b) => a.y - b.y || a.x - b.x)
@@ -406,7 +406,7 @@ function drawList(pen: Pen, { art, frames }: Sheet, top: number) {
 			box(categoryColor(piece.category), { h: 22, w: 22, x: x + (lead - 34) / 2, y: y - 11 }, 4)
 		}
 		const count = copies.length > 1 ? `×${copies.length}` : ''
-		const price = piece.price === undefined ? '' : formatNumber(piece.price * copies.length)
+		const price = amounts.has(piece.key) ? formatNumber(amounts.get(piece.key)!) : ''
 		const taken = [count, price].filter(Boolean).reduce((sum, text) => sum + width(text, SMALL) + 10, 0)
 		const name = fitName(pen, piece.label, { h: 46, w: column - lead - taken }, BODY.size, 2)
 		writeName(pen, name, x + lead, y)
@@ -421,10 +421,8 @@ function drawSheet(pen: Pen, sheet: Sheet) {
 	const { box, ctx, write } = pen
 	const { art, done, frames, game, whole } = sheet
 	const boards = frames.map(({ board }) => board)
-	const costs = boards.map(board => costOf(game, board))
-	const cost = costs.reduce((sum, { total }) => sum + total, 0)
-	const unlisted = costs.reduce((sum, item) => sum + item.unlisted, 0)
-	const price = cost > 0 ? game.price : undefined
+	const { amounts, summary } = costOf(game, boards)
+	const price = amounts.size ? game.price : undefined
 
 	let y = EDGE
 	write(game.name, EDGE, y + 24, { pixel: true, size: 48 })
@@ -438,7 +436,7 @@ function drawSheet(pen: Pen, sheet: Sheet) {
 	}
 	const facts = runOn(pen, [
 		...[...Map.groupBy(boards, board => unitOf(game, board))].map(([unit, group]) => `${group.reduce((sum, { tiles }) => sum + tiles.length, 0)} ${unit}`),
-		price && `${price.label} ${formatNumber(cost)} ${price.unit}`.trim() + (unlisted > 0 ? `（${unlisted} 件未标价）` : ''),
+		summary,
 		done.length > 0 && `成立组合 ${done.length} 组`,
 	].flatMap(text => text ? [{ text, type: { ...BODY, color: MUTED } }] : []), WIDE - (whole ? 210 : 0))
 	drawRun(pen, facts, EDGE, y, 30)
@@ -466,7 +464,7 @@ function drawSheet(pen: Pen, sheet: Sheet) {
 		if (price) {
 			write([price.label, price.unit].filter(Boolean).join(' · '), SHEET - EDGE, y + 14, { ...SMALL, align: 'right' })
 		}
-		y = drawList(pen, sheet, y + 42) + 24
+		y = drawList(pen, sheet, y + 42, amounts) + 24
 	}
 
 	box('bg-kairo-border-hairline', { h: 1.5, w: WIDE, x: EDGE, y })
@@ -488,11 +486,11 @@ function drawSheet(pen: Pen, sheet: Sheet) {
 }
 
 /** Draws boards on a sheet that explains itself: where each piece stands, what it is called, and what they add up to. */
-export async function drawPicture(game: PlannerGame, boards: Board[], look: Look): Promise<HTMLCanvasElement> {
+export async function drawPicture(game: PlannerGame, boards: BuildFloor[], look: Look): Promise<HTMLCanvasElement> {
 	// Floors of one building show the same part, so what stands above what can be read off.
 	const frames = boards.map(board => frameOf(game, board, partToShow(boards.filter(({ grid }) => grid.w === board.grid.w && grid.h === board.grid.h))))
 	const [{ board, view }] = frames as [Frame]
-	const done = boards.flatMap(item => goalStates(game, item).flatMap(({ found }, index) =>
+	const done = boards.flatMap(item => goalStates(game, item.source, item.conflicts).flatMap(({ found }, index) =>
 		isHarmful(game.goals[index]!) ? [] : found.map(combo => ({ combo, goal: game.goals[index]! }))))
 	const sheet: Sheet = {
 		art: look === 'image' ? await loadArt(frames) : new Map(),

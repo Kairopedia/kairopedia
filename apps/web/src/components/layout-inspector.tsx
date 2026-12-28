@@ -8,7 +8,7 @@ import type { PlannerPlan, Tile } from '@/lib/layout-plan'
 import { Button, cn, Input, PixelArrowUpRightIcon, PixelTrashIcon } from '@kairopedia/ui'
 
 import { PlannerSelect } from '@/components/layout-maps'
-import { canTurn, goalName, groundsFor, inHand, piecesOn } from '@/lib/layout-game'
+import { canTurn, goalName, groundsFor, inHand, isCastle, piecesOn } from '@/lib/layout-game'
 import { toolName } from '@/lib/layout-terrain'
 import { categoryColor, orientationMark } from '@/lib/layout-view'
 import { formatNumber } from '@/lib/site'
@@ -81,7 +81,7 @@ export function Inspector({ children, floors, game, look, mode, onDone, onOpenAr
 		const grounds = groundsFor(plan, tile.key)
 		const facts = [
 			tile.plot ? `占地 ${tile.w}×${tile.h}，黄色是出入口` : piece && piece.w * piece.h > 1 && `占地 ${tile.w}×${tile.h}`,
-			piece?.price !== undefined && `${game.price?.label} ${formatNumber(piece.price)} ${game.price?.unit}`.trim(),
+			piece?.price !== undefined && (isCastle(game, tile.key) ? '首座 500 两，之后每座 3,000 两' : `${game.price?.label} ${formatNumber(piece.price)} ${game.price?.unit}`.trim()),
 			grounds.length > 0 && `可放在${grounds.join('、')}`,
 			tile.x !== undefined && tile.y !== undefined && floors?.get(tile.y * grid.w + tile.x),
 		].filter(Boolean).join(' · ')

@@ -9,9 +9,10 @@ import { expect, it } from 'vitest'
 import resortData from '../../../packages/data/games/tropical-resort-story/game.json' with { type: 'json' }
 import { floors } from '../../../packages/data/src/maps/floors.ts'
 import { regions } from '../../../packages/data/src/maps/regions.ts'
+import { towns } from '../../../packages/data/src/maps/towns.ts'
 import { COMBO_RATING_LABELS } from '@/lib/i18n'
 import { getPlannerCombos, getPlannerItems } from '@/lib/layout-catalog'
-import { canTurn, clearPlan, completeGoal, conflictsOn, firstPlan, freshPlan, goalStates, hasRoom, inHand, landingAt, misfit, plannerGame, readTarget, removalError, switchMap, targetMembers, toShelf, turnsOf } from '@/lib/layout-game'
+import { buildFloors, canTurn, clearPlan, completeGoal, conflictsOn, costOf, firstPlan, freshPlan, goalStates, hasDrawing, hasRoom, inHand, landingAt, misfit, plannerGame, readTarget, removalError, spotOf, switchMap, targetMembers, toShelf, turnsOf } from '@/lib/layout-game'
 import { decodePlan, encodePlan, fits } from '@/lib/layout-plan'
 import { packPreset } from '@/lib/layout-presets'
 
@@ -35,6 +36,70 @@ function planner(sizes: Record<string, [w: number, h: number]>, rest: Partial<Pl
 		...rest,
 	})
 }
+
+it('keeps conflicts on the source map but out of construction and its bill', () => {
+	const well = { h: 1, key: 'facility:facility-33', w: 1, x: 12, y: 0 }
+	const hut = { ...well, key: 'facility:facility-38', x: 8, y: 2 }
+	const game = planner({ [hut.key]: [1, 1], [well.key]: [1, 1] }, { id: 'oh-edo-towns', presets: towns['oh-edo-towns']!.map(packPreset), price: { label: '造价', unit: '两' } })
+	game.catalog.get(well.key)!.price = 120
+	const map = game.presets[0]!
+	const plan = { ...freshPlan(game, map, map), tiles: [well, hut, { ...well, x: 2, y: 2 }] }
+	const boards = buildFloors(game, plan)
+	expect(boards[0]!.source.tiles).toHaveLength(3)
+	expect(boards[0]!.tiles).toEqual(plan.tiles.slice(1))
+	expect(costOf(game, boards).summary).toBe('已知小计 120 两 · 1 件未标价')
+	expect(costOf(game, [{ ...plan, tiles: [hut] }]).summary).toBe('1 件未标价')
+	expect(buildFloors(game, { ...plan, tiles: [well] }).filter(hasDrawing)).toEqual([])
+})
+
+it('discounts one castle per town and protects built castles only on Edo maps', () => {
+	const key = 'facility:facility-26'
+	const game = planner({ [key]: [2, 2] }, { id: 'oh-edo-towns', presets: towns['oh-edo-towns']!.map(packPreset) })
+	game.catalog.get(key)!.price = 3000
+	const map = game.presets[0]!
+	const plan = { ...freshPlan(game, map, map), tiles: [2, 4].map(x => ({ h: 2, key, w: 2, x, y: 2 })) }
+	expect(costOf(game, buildFloors(game, plan)).amounts.get(key)).toBe(3500)
+	expect(costOf(game, [plan, { ...plan, preset: game.presets[1] }]).total).toBe(7000)
+	expect(removalError(game, plan, 0)).toContain('不能拆')
+	expect(removalError(game, plan, 0, true)).toBeUndefined()
+	expect(removalError(game, { ...plan, preset: undefined }, 0)).toBeUndefined()
+	expect(removalError({ ...game, id: 'other' }, plan, 0)).toBeUndefined()
+})
+
+it('exports both ends of a cave opening even when only one floor holds a bridge', () => {
+	const key = 'facility:facility-220'
+	const game = planner({ [key]: [1, 1] }, { id: 'cavern-adventurers', presets: floors['cavern-adventurers']!.map(packPreset) })
+	const [, top, bottom] = game.presets
+	const lower = { ...freshPlan(game, bottom!, bottom), terrain: { 12: 99 } }
+	const plan = { ...freshPlan(game, top!, top), layers: [lower], terrain: { 12: 98 }, tiles: [{ h: 1, key, w: 1, x: 12, y: 0 }] }
+	const boards = buildFloors(game, plan).filter(hasDrawing)
+	expect(boards.map(board => board.terrain?.[12])).toEqual([98, 99])
+	expect(boards.flatMap(board => board.tiles)).toEqual(plan.tiles)
+})
+
+it('keeps stern ticks distinct from the new rows across successive ship expansions', () => {
+	const key = 'facility:facility-1'
+	const game = planner({ [key]: [1, 1] }, { id: 'world-cruise-story', presets: floors['world-cruise-story']!.map(packPreset) })
+	const deck = (height: number) => game.presets.find(p => p.id === `deck-1-${height}`)!
+	const tile = { h: 1, key, w: 1, x: 5, y: 15 }
+	const plan = { ...freshPlan(game, deck(30), deck(30)), tiles: [tile] }
+	const grown = switchMap(game, plan, deck(33), deck(33))
+	expect(grown.tiles[0]?.y).toBe(18)
+	expect(spotOf(game, grown, grown.tiles[0]!)).toBe(spotOf(game, plan, tile))
+	expect(spotOf(game, grown, tile)).not.toBe(spotOf(game, plan, tile))
+	expect(spotOf(game, grown, tile)).toBe(spotOf(game, switchMap(game, grown, deck(35), deck(35)), tile))
+})
+
+it('includes the 19 reserved cells on an unvisited upper deck without adding construction items', () => {
+	const key = 'facility:ship-116'
+	const game = planner({ [key]: [3, 3] }, { id: 'world-cruise-story', presets: floors['world-cruise-story']!.map(packPreset) })
+	const deck = game.presets.find(p => p.id === 'deck-1-35')!
+	const plan = { ...freshPlan(game, deck, deck), tiles: [{ h: 3, key, w: 3, x: 5, y: 8 }] }
+	const boards = buildFloors(game, plan).filter(hasDrawing)
+	expect(boards.map(board => board.preset?.id)).toEqual(['deck-1-35', 'deck-2-35'])
+	expect(boards[1]!.clearance).toHaveLength(19)
+	expect(boards.flatMap(board => board.tiles)).toEqual(plan.tiles)
+})
 
 it('uses the crop required by each Heian capital for both hints and placement', () => {
 	const crops = ['facility:facility-b26', 'facility:facility-b7']
@@ -291,6 +356,10 @@ it('finds room for stairs when only the downward facing connects both floors', (
 	const plan = { grid: lower, layers, preset: lower, tiles: [{ h: 3, key: 'wall', w: 2, x: 0, y: 0 }], zones: [] }
 	expect(hasRoom(game, plan, { key })).toBe(true)
 	expect(hasRoom(game, { ...plan, layers: [] }, { key })).toBe(false)
+	const placed = { ...plan, tiles: [{ direction: 2, h: 2, key, w: 2, x: 0, y: 3 }] }
+	const boards = buildFloors(game, placed).filter(hasDrawing)
+	expect(boards.map(board => board.clearance[0]?.y)).toEqual([3, 0])
+	expect(buildFloors(game, { ...placed, layers: [] }).filter(hasDrawing)).toEqual([])
 })
 
 it('respects per-piece rotation permissions even on square footprints', () => {

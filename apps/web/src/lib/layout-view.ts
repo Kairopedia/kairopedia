@@ -3,11 +3,17 @@ import type { Preset, Rect } from '@kairopedia/schema/grid'
 import type { CSSProperties } from 'react'
 
 import type { Point } from '@/lib/layout-arrange'
-import type { Board, PlannerPiece, Tile } from '@/lib/layout-plan'
+import type { Board, PlannerPiece, PlannerPlan, Tile } from '@/lib/layout-plan'
 
-import { isResort } from '@kairopedia/schema/grid'
+import { isResort, reserved } from '@kairopedia/schema/grid'
 
 import { readableGround } from '@/lib/layout-terrain'
+
+export const CLEARANCE = 'border border-dashed border-kairo-amber bg-kairo-amber/25'
+
+export function clearanceOn(plan: PlannerPlan, presets: Preset[]) {
+	return reserved(plan, presets).filter(({ h, w, x, y }) => x >= 0 && y >= 0 && x + w <= plan.grid.w && y + h <= plan.grid.h)
+}
 
 /** Positions are counted in cells. `--cell` on an ancestor sets their size, so zooming renders nothing again. */
 export function place({ h, w, x, y }: Rect): CSSProperties {
@@ -155,11 +161,12 @@ export function highlight({ grid, tiles }: { grid: Board['grid'], tiles: Rect[] 
 }
 
 /** The part that floors of one size share in a picture: all that is built, zoned or dug on any of them, or the whole map once that covers most of it. */
-export function partToShow(floors: Board[]): Rect {
+export function partToShow(floors: (Board & { clearance?: Rect[] })[]): Rect {
 	const { grid } = floors[0]!
 	const part = highlight({
 		grid,
-		tiles: floors.flatMap(({ terrain, tiles, zones }) => [
+		tiles: floors.flatMap(({ clearance = [], terrain, tiles, zones }) => [
+			...clearance,
 			...tiles,
 			...zones,
 			...Object.keys(terrain ?? {}).map(i => ({ h: 1, w: 1, x: Number(i) % grid.w, y: Math.floor(Number(i) / grid.w) })),
