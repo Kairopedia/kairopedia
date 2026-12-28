@@ -3,7 +3,7 @@ import type { Piece, Plot, Preset, Rect, StationSection, TerrainEdits } from '@k
 
 import type { CatalogIcon } from '@/lib/catalog-icon'
 
-import { developed, facings, frontierAllows, frontierDestruct, frontierGround, frontierMove, isStation, landOpen, localDirections, MAX_SIDE, orientations, overlaps, parkConflict, parkNeighbors, resolveAreas, stationMap, stationNeighbor, structureError, terrainAllows, validPlot, validSections, validTerrain } from '@kairopedia/schema/grid'
+import { developed, facings, frontierAllows, frontierDestruct, frontierGround, frontierMove, isResort, isStation, landOpen, localDirections, losesShore, MAX_SIDE, orientations, overlaps, parkConflict, parkNeighbors, parkTemplate, resolveAreas, stationMap, stationNeighbor, structureError, terrainAllows, turnRide, validPlot, validSections, validTerrain } from '@kairopedia/schema/grid'
 
 import { linkRect, resizeRects } from '@/lib/layout-coordinates'
 
@@ -98,13 +98,27 @@ function temperatureError({ preset, tiles }: Board, key: string, ignore?: number
 		return '同一货柜各排商品的温度须一致，未标注温度的商品请单独摆放。'
 }
 
+/** Only unchanged pieces that were valid before the edit can veto it. */
+export function caveAccessError(next: PlannerPlan, presets: Preset[], plan: PlannerPlan) {
+	if (blocksLowerFloor(next, presets, plan))
+		return '这里会阻断下层设施的通路。'
+	for (const [i, tile] of next.tiles.entries()) {
+		const original = plan.tiles.indexOf(tile)
+		if (original >= 0 && structureError(next, presets, tile, i) && !structureError(plan, presets, tile, original))
+			return '这里会阻断本层设施的通路。'
+	}
+}
+
 export function placementError(plan: PlannerPlan, presets: Preset[], tile: Tile, ignore?: number) {
 	const error = temperatureError(plan, tile.key, ignore) ?? structureError(plan, presets, tile, ignore)
-	if (error || !plan.preset?.id.startsWith('cave-') || !plan.layers?.length || (ignore !== undefined && plan.tiles[ignore] === tile))
+	if (error || (ignore !== undefined && plan.tiles[ignore] === tile))
 		return error
-	const tiles = ignore === undefined ? [...plan.tiles, tile] : plan.tiles.with(ignore, tile)
-	if (blocksLowerFloor({ ...plan, tiles }, presets, plan))
-		return '这里会阻断下层设施的通路。'
+	if (plan.preset?.id.startsWith('cave-')) {
+		const tiles = ignore === undefined ? [...plan.tiles, tile] : plan.tiles.with(ignore, tile)
+		return caveAccessError({ ...plan, tiles }, presets, plan)
+	}
+	if (ignore !== undefined && plan.preset && isResort(plan.preset) && losesShore(plan.preset, plan.tiles, ignore, tile))
+		return '移走后海面会影响附近设施，请先移开它们。'
 }
 
 export function fits(plan: PlannerPlan, rect: Tile, ignore?: number, presets: Preset[] = []) {
@@ -144,9 +158,9 @@ function faced(preset: Preset | undefined, tile: Tile): Tile {
 export function changeBoard(plan: PlannerPlan, grid: Board['grid'], preset: Preset | undefined, anchor: Game['layoutAnchor'], open?: string[], presets: Preset[] = []): PlannerPlan {
 	const { layers = [], ...current } = plan
 	const saved = layers.find(board => board.preset?.layer === preset?.layer)
-	// A custom grid cannot carry one half of a cave opening. Keep the linked floor intact.
-	const linked = current.preset?.id.startsWith('cave-') && Object.values(current.terrain ?? {}).some(code => [98, 99, 100].includes(code))
-	const switching = plan.preset?.layer !== preset?.layer && (saved || linked || (plan.preset && preset) || preset?.layer?.startsWith('store-'))
+	// A blank grid cannot stand in for an open station floor, a cave landing or a store's shelf catalog.
+	const separate = isStation(current.preset) || current.preset?.id.startsWith('cave-') || current.preset?.layer?.startsWith('store-')
+	const switching = plan.preset?.layer !== preset?.layer && (saved || separate || (plan.preset && preset) || preset?.layer?.startsWith('store-'))
 	const source = switching ? saved : current
 	const next: PlannerPlan = { grid: { h: grid.h, w: grid.w }, preset, tiles: [], zones: [] }
 	if (preset?.obstacle) {
@@ -203,9 +217,19 @@ export function changeBoard(plan: PlannerPlan, grid: Board['grid'], preset: Pres
 			if (edits.size)
 				next.terrain = Object.fromEntries(edits)
 		}
-		for (const tile of resizeRects(source.tiles, from, to, anchor)) {
+		for (const rect of resizeRects(source.tiles, from, to, anchor)) {
+			// Custom grids use single-cell markers for rides and ground paints.
+			const ride = preset?.layer === 'park' && !rect.plot ? parkTemplate(rect.key) : undefined
+			const tile = ride ? { ...rect, ...turnRide(ride, rect.direction ?? 2), direction: rect.direction } : rect
 			// Validate support and neighboring floors only after every tile has migrated.
-			if (free(next, tile)) {
+			if (!free(next, tile))
+				continue
+			const ground = preset?.id.startsWith('planet-') ? frontierGround(tile.key) : undefined
+			if (ground !== undefined) {
+				next.terrain ??= {}
+				next.terrain[tile.y * grid.w + tile.x] = ground
+			}
+			else {
 				next.tiles.push(faced(preset, tile))
 			}
 		}
@@ -333,7 +357,9 @@ function unpack(data: Packed, presets: Preset[], anchor: Game['layoutAnchor'], g
 				throw new TypeError('Invalid piece')
 			}
 			const tile: Tile = fromLink({ h, key, ...(plot && { plot }), ...(turned === 1 && { turned: true }), w, x, y })
-			const piece = (preset?.layer?.startsWith('store-') ? game?.shelves : game?.catalog)?.get(key)
+			// Older custom grids could inherit a store's oriented shelves.
+			const shelf = preset?.layer?.startsWith('store-') || (!preset && key.startsWith('shelf:'))
+			const piece = (shelf ? game?.shelves : game?.catalog)?.get(key)
 			if (value !== undefined || turned === 2) {
 				if (typeof value !== 'number' || (!plot && turned !== 0 && turned !== 2))
 					throw new Error('Invalid direction')

@@ -12,7 +12,7 @@ export { frontierAllows, frontierDestruct, frontierGround, frontierMarks, fronti
 export { parkOutline } from './park-outline.ts'
 
 export { bridge, developed, extendPark, hasCrossing, parade, parkConflict, parkGround, parkKind, parkNeighbors, parkTemplate, type Plot, plotCells, stand, turnRide, validPlot } from './park.ts'
-export { doorsteps, findStranded, isResort, resortFacings, resortGround, resortMap, stepOf } from './resort.ts'
+export { doorsteps, findStranded, isResort, losesShore, resortFacings, resortGround, resortMap, stepOf } from './resort.ts'
 export { canRotate, localDirections, orientations, rotationCycle } from './rotation.ts'
 export { isStation, type Piece, stationError, stationFootprints, stationLimits, stationMap, stationNeighbor, type StationSection, stationSections, validSections } from './station.ts'
 export { alignedLift, facings, losesSupport, reserved, structureError } from './structure.ts'

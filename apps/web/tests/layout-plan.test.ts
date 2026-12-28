@@ -49,6 +49,16 @@ it('preserves the gate and usable interior when extending and sharing a ride', (
 	expect(decodePlan(encodePlan(plan, undefined), maps, undefined)?.tiles).toEqual(plan.tiles)
 })
 
+it('expands a custom ride marker into the actual track and entrance on arrival', () => {
+	const maps = regions['dream-park-story']!
+	const park = maps[0]!
+	const marker = { ...tile, direction: 1, key: 'facility:facility-2', x: 6, y: 8 }
+	const custom = { grid: { h: park.h, w: park.w }, tiles: [marker, { ...marker, x: park.w - 1 }], zones: [] }
+	const next = changeBoard(custom, park, park, undefined)
+	expect(next.tiles).toEqual([{ ...marker, ...turnRide(parkTemplate(marker.key)!, 1) }])
+	expect(fits(next, { ...tile, x: 7, y: 8 })).toBe(false)
+})
+
 it('requires adjoining land and equipment before paving the outer park', () => {
 	const maps = regions['dream-park-story']!
 	const plan = { ...board(maps.find(p => p.id === 'park-grow')!), tiles: [] }
@@ -79,6 +89,10 @@ it('repaves known ground beneath a building without replacing or flooding it', (
 	const cell = { ...tile, x: 28, y: 24 }
 	const lawn = putDown(plan, { ...cell, key: 'facility:facility-c2' })
 	const machine = { ...cell, key: 'facility:facility-c116' }
+	const custom = { ...plan, preset: undefined, tiles: [{ ...cell, key: 'facility:facility-c2' }] }
+	const migrated = changeBoard(custom, plan.grid, plan.preset, undefined)
+	expect(migrated).toMatchObject({ terrain: { 796: 2 }, tiles: [] })
+	expect(fits(migrated, machine)).toBe(true)
 	const built = putDown(lawn, machine)
 	const grass = { ...cell, key: 'facility:facility-c18' }
 	expect(fits(built, grass)).toBe(true)
@@ -112,6 +126,11 @@ it('keeps an empty upper station floor and a facing across switches and sharing'
 	expect(back.sections).toEqual(sections)
 	expect(fits(back, { ...tile, x: 4, y: 6 }, undefined, maps)).toBe(false)
 	expect(blocksLowerFloor(back, maps, saved)).toBe(false)
+	const custom = changeBoard(back, back.grid, undefined, undefined)
+	const reopened = decodePlan(encodePlan(custom, undefined), maps, undefined)!
+	const downstairs = changeBoard(reopened, lower, lower, undefined)
+	expect(downstairs.layers?.find(layer => layer.preset?.id === upper.id)?.sections).toEqual(sections)
+	expect(fits(downstairs, downstairs.tiles[0]!, 0, maps)).toBe(true)
 	const small = maps.find(p => p.id === 'healthy-hills-3f-1')!
 	expect(blocksLowerFloor(changeBoard(back, small, small, undefined), maps, back)).toBe(true)
 })
@@ -257,6 +276,18 @@ it('does not let a new cave stair cut off a lower landing', () => {
 	const plan = { ...board(maps[1]!), layers: [lower, above], terrain, tiles: [] }
 	expect(fits({ ...plan, layers: [above] }, stair, undefined, maps)).toBe(true)
 	expect(fits(plan, stair, undefined, maps)).toBe(false)
+})
+
+it('keeps occupied cave rooms reachable when adding stairs or marking an entrance', () => {
+	const maps = floors['cavern-adventurers']!
+	const stair = { ...tile, key: 'facility:facility-221', x: 8, y: 0 }
+	const warehouse = { ...stair, key: 'facility:facility-223', x: 18 }
+	const above = { ...board(maps[0]!), terrain: { 8: 6 }, tiles: [] }
+	const plan = { ...board(maps[1]!), layers: [above], terrain: { 8: 6, 18: 6 }, tiles: [warehouse] }
+	expect(fits(plan, warehouse, 0, maps)).toBe(true)
+	expect(fits(plan, stair, undefined, maps)).toBe(false)
+	expect(terrainChange(plan, 'cave:可达点', stair, maps)).toContain('本层')
+	expect(fits({ ...plan, tiles: [] }, stair, undefined, maps)).toBe(true)
 })
 
 it('shares both halves of a cave opening and restores them together', () => {

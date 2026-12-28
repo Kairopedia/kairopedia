@@ -141,6 +141,19 @@ export function resortError(preset: Preset, tiles: Piece[], tile: Piece) {
 	return undefined
 }
 
+/** Moving reclaimed land can expose the sea beside an otherwise valid building. */
+export function losesShore(preset: Preset, tiles: Piece[], index: number, replacement?: Piece) {
+	const old = tiles[index]!
+	if (!filling.has(old.key) || (replacement && old.x === replacement.x && old.y === replacement.y && old.w === replacement.w && old.h === replacement.h))
+		return false
+	const nearby = { h: old.h + 2, w: old.w + 2, x: old.x - 1, y: old.y - 1 }
+	const remaining = tiles.toSpliced(index, 1)
+	if (replacement)
+		remaining.push(replacement)
+	return remaining.some(tile => tile !== replacement && overlaps(nearby, tile) && (inland.has(tile.key) || tile.key === port)
+		&& resortError(preset, remaining.filter(t => t !== tile), tile) && !resortError(preset, tiles.filter(t => t !== tile), tile))
+}
+
 /** The pieces visitors can't walk to from the port, and why. */
 export function findStranded<T extends Piece>(preset: Preset | undefined, tiles: T[]): Map<T, string> {
 	if (!preset || !isResort(preset)) {

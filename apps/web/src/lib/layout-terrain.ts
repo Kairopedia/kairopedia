@@ -5,7 +5,7 @@ import type { Board, PlannerPlan } from '@/lib/layout-plan'
 
 import { caveMap, caveTools, covers, developed, editHeight, isMall, isResort, landOpen, parkGround, paved, plotCells, resortMap, SEA, structureError, sushiWalls } from '@kairopedia/schema/grid'
 
-import { blocksLowerFloor } from '@/lib/layout-plan'
+import { caveAccessError } from '@/lib/layout-plan'
 
 const toolLabels = {
 	clear: '拆路 / 填水',
@@ -260,9 +260,7 @@ export function terrainChange(plan: PlannerPlan, tool: TerrainTool, rect: Rect, 
 		}
 		next.layers = [...plan.layers?.filter(layer => layer !== saved) ?? [], updated]
 	}
-	if (blocksLowerFloor(next, presets, plan))
-		return '该改动会影响下层设施，请先移开。'
-	return next
+	return caveAccessError(next, presets, plan) ?? next
 }
 
 export function visibleTerrain({ obstacles, open, preset, terrain, tiles }: Board, floors?: Map<number, string>) {
