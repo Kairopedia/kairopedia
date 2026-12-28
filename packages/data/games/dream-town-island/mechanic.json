@@ -18,21 +18,26 @@
 				"zh-Hans": "常规道具"
 			},
 			"stats": {
-				"keep": "通常每种最多5件",
-				"condition": "部分品种可达6件"
+				"keep": "每种最多继承5件",
+				"condition": "风水书卷、速读本、金条开局各有1件，加上继承的最多各6件"
 			},
-			"source": "https://wikiwiki.jp/kairoparknew/towns/02"
+			"source": "Switch 版游戏程序：Loop.Save、Loop.Restore、Item.Init；xls/English.lproj/Item.txt 第 1–34 行第 6 列",
+			"sourceVersion": "Switch v2"
 		},
 		{
 			"id": "mechanic-2",
 			"names": {
-				"zh-Hans": "姓名占卜"
+				"zh-Hans": "姓名占卜书",
+				"zh-Hant": "姓名算命書籍",
+				"ja": "姓名占い本",
+				"en": "Horoscope Book"
 			},
 			"stats": {
-				"keep": "最多7件",
-				"condition": "单独计算上限"
+				"keep": "最多继承5本",
+				"condition": "开局另有2本，合计最多7本"
 			},
-			"source": "https://wikiwiki.jp/kairoparknew/towns/02"
+			"source": "Switch 版游戏程序：Loop.Restore、Item.Init；xls/English.lproj/Item.txt 第 34 行（编号 33），Towns_SC.csv #01195",
+			"sourceVersion": "Switch v2"
 		},
 		{
 			"id": "mechanic-3",
@@ -40,10 +45,11 @@
 				"zh-Hans": "店铺成长"
 			},
 			"stats": {
-				"keep": "等级和级别",
-				"condition": "继承店铺数据"
+				"keep": "保留等级和级别",
+				"condition": "只保留已发现店铺的成长记录"
 			},
-			"source": "https://wikiwiki.jp/kairoparknew/towns/02"
+			"source": "Switch 版游戏程序：Loop.Save、Loop.Restore（ChipModel.isFind_、levelData_、rankData_）",
+			"sourceVersion": "Switch v2"
 		},
 		{
 			"id": "mechanic-4",
@@ -51,10 +57,11 @@
 				"zh-Hans": "奖励雕像"
 			},
 			"stats": {
-				"keep": "可跨周目累积",
-				"condition": "竞赛附奖或称号奖励"
+				"keep": "库存和已摆放的合计，每种最多99座",
+				"condition": "竞赛奖励16种、称号奖励3种"
 			},
-			"source": "https://wikiwiki.jp/kairoparknew/towns/02"
+			"source": "Switch 版游戏程序：Loop.Save、Loop.Restore、ChipModel.GetAllHaveNum；xls/English.lproj/ChipModel.txt 第 249–267 行、Event.txt 第 212–230 行",
+			"sourceVersion": "Switch v2"
 		},
 		{
 			"id": "mechanic-5",
@@ -63,10 +70,11 @@
 				"zh-Hant": "雪人"
 			},
 			"stats": {
-				"keep": "不继承",
-				"condition": "称号奖励的例外"
+				"keep": "不继承数量",
+				"condition": "称号奖励，不属于可继承的雕像"
 			},
-			"source": "https://wikiwiki.jp/kairoparknew/towns/02"
+			"source": "Switch 版游戏程序：Loop.Save、Loop.Restore（isPossibleLoop_）；xls/English.lproj/ChipModel.txt 第 247 行（编号 8020）、Event.txt 第 211 行",
+			"sourceVersion": "Switch v2"
 		},
 		{
 			"id": "mechanic-6",
@@ -74,10 +82,11 @@
 				"zh-Hans": "首位居民外貌"
 			},
 			"stats": {
-				"keep": "已登场外貌可选",
-				"condition": "不含特殊居民"
+				"keep": "可额外选择已入住过的普通居民外貌",
+				"condition": "仅来访不算，15位特殊居民不可选"
 			},
-			"source": "https://wikiwiki.jp/kairoparknew/towns/02"
+			"source": "Switch 版游戏程序：Loop.Save、SubFormGameStartSub.InitGameStart（isLiving_、isLoop_）；xls/English.lproj/Citizen.txt 第 1–116 行",
+			"sourceVersion": "Switch v2"
 		},
 		{
 			"id": "mechanic-7",
@@ -86,9 +95,10 @@
 			},
 			"stats": {
 				"keep": "可在其他地图出现",
-				"condition": "曾在城镇定居"
+				"condition": "曾经入住，换岛后仍须满足来访条件"
 			},
-			"source": "https://wikiwiki.jp/kairoparknew/towns/02"
+			"source": "Switch 版游戏程序：Loop.Save、PreCitizen.IsPossibleSpawn、PreCitizen._update；xls/English.lproj/Citizen.txt 第 1–116 行",
+			"sourceVersion": "Switch v2"
 		},
 		{
 			"id": "mechanic-8",
@@ -96,11 +106,72 @@
 				"zh-Hans": "设施目标"
 			},
 			"stats": {
-				"keep": "保留完成进度",
-				"condition": "标题画面出现奖杯后"
+				"keep": "保留已发现设施的目标进度",
+				"condition": "取得「居民全迁入」奖杯后"
 			},
-			"note": "需要让所有居民在同一轮中入住才能取得奖杯。未完成的目标不会自动达成。",
-			"source": "https://wikiwiki.jp/kairoparknew/towns/02"
+			"note": "同一轮中所有居民都曾迁入本岛才能取得奖杯，不是只迁入这张地图上原本能遇到的居民。",
+			"source": "Switch 版游戏程序：Loop.Save、Loop.Restore、SubFormTitleSub..ctor（系统存档第 23 号标记）；xls/English.lproj/Event.txt 第 261–262 行，AppData.CheckTerm 条件 34、35，Towns_SC.csv #00002、#02160",
+			"sourceVersion": "Switch v2"
+		},
+		{
+			"id": "mechanic-9",
+			"names": {
+				"zh-Hans": "资金与点数",
+				"zh-Hant": "資金與點數",
+				"ja": "資金とポイント",
+				"en": "Money and Points"
+			},
+			"stats": {
+				"keep": "资金的1%，各类点数的20%",
+				"condition": "四舍五入后加到开局资金和点数中"
+			},
+			"source": "Switch 版游戏程序：Loop.Save、AppData.GetRateValue、Loop.Restore（AddMoney、Point.AddValue）",
+			"sourceVersion": "Switch v2"
+		},
+		{
+			"id": "mechanic-10",
+			"names": {
+				"zh-Hans": "居民级别",
+				"zh-Hant": "居民級別",
+				"ja": "住民ランク",
+				"en": "Resident Rank"
+			},
+			"stats": {
+				"keep": "保留居民级别和幸福感达过上限的记录",
+				"condition": "满级居民改为比满级低一级"
+			},
+			"source": "Switch 版游戏程序：Loop.Save、Loop.Restore（PreCitizen.levelData_、isHappinessMax_）、CitizenLevelData.IsLevelMax；Towns_SC.csv #02401",
+			"sourceVersion": "Switch v2"
+		},
+		{
+			"id": "mechanic-11",
+			"names": {
+				"zh-Hans": "改建",
+				"zh-Hant": "改建",
+				"ja": "建替え",
+				"en": "Rebuild"
+			},
+			"stats": {
+				"keep": "保留已可查看的改建条件",
+				"condition": "不等于已满足改建条件"
+			},
+			"source": "Switch 版游戏程序：Loop.Save、Loop.Restore（Rebuilding.isPossibleViewCond_）；Towns_SC.csv #02260",
+			"sourceVersion": "Switch v2"
+		},
+		{
+			"id": "mechanic-12",
+			"names": {
+				"zh-Hans": "搭档",
+				"zh-Hant": "夥伴",
+				"ja": "パートナー",
+				"en": "Partner"
+			},
+			"stats": {
+				"keep": "可在搭档列表查看两座设施的名称",
+				"condition": "以前已凑成过的搭档"
+			},
+			"source": "Switch 版游戏程序：Loop.Save、SubFormMatchingListSub.UpdateList（Matching.isComplete_）；Towns_SC.csv #02637",
+			"sourceVersion": "Switch v2"
 		}
 	]
 }

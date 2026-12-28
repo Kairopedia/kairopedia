@@ -29,6 +29,17 @@ import { boxOf, homeCell } from '@/lib/layout-view'
 import { usePlan } from '@/lib/use-plan'
 import { useBeside, useMedia } from '@/lib/use-screen'
 
+/** Without the theatre, none of the remaining props can stand in as the centre. */
+function goalBox(game: PlannerGame, index: number, members: number[], plan: PlannerPlan) {
+	const { range } = game
+	const pieces = members.map(member => plan.tiles[member]!)
+	const keys = game.goals[index]!.variants[0]!.keys
+	if (range?.kind === 'square' && range.hub === 'first' && keys.length > 2 && pieces[0]?.key !== keys[0]) {
+		return undefined
+	}
+	return range && rangeBox(range, pieces, plan)
+}
+
 const arrowKeys: Record<string, Point> = {
 	ArrowDown: { x: 0, y: 1 },
 	ArrowLeft: { x: -1, y: 0 },
@@ -131,11 +142,11 @@ export function Editor({ draft, game, look, onLeave, onLook, onTurnPage, plan: o
 		return {
 			faded: members.size > 0 ? new Set([...tiles.keys()].filter(index => !members.has(index))) : undefined,
 			outlines: groups.flatMap((group) => {
-				const box = rangeBox(game.range!, group.map(index => tiles[index]!), { grid, tiles, zones })
+				const box = goalBox(game, focused!, group, plan)
 				return box ? [{ box, done: focus!.kind === 'done' }] : []
 			}),
 		}
-	}, [focus, game, grid, tiles, zones])
+	}, [focus, focused, game, plan, tiles])
 
 	const say = (text: string, bad = false) => setNotice(text ? { bad, text } : undefined)
 	useEffect(() => {
@@ -304,7 +315,7 @@ export function Editor({ draft, game, look, onLeave, onLook, onTurnPage, plan: o
 		setFocused(index)
 		const state = index === undefined ? undefined : states[index]
 		const members = state?.found[0]?.members ?? state?.members ?? []
-		const box = game.range && rangeBox(game.range, members.map(member => tiles[member]!), plan)
+		const box = index === undefined ? undefined : goalBox(game, index, members, plan)
 		const target = box ?? tiles[members[0] ?? -1]
 		if (target) {
 			viewRef.current?.reveal(target)

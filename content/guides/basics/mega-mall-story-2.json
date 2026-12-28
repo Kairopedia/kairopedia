@@ -5,7 +5,7 @@
 			"entries": [
 				{
 					"question": "开满8家店为什么还没升一星？",
-					"answer": "还要建杂货店、完成5次邮件任务，并让单月销售额达到150G。店数够了就先看邮件任务进度和当月销售额。",
+					"answer": "还要建杂货店、完成5次邮件任务，并让月营业额达到150G。店数够了就先看邮件任务进度和当月营业额。",
 					"links": [
 						{
 							"page": "catalog",
@@ -17,11 +17,12 @@
 							"type": "facility",
 							"id": "facility-54"
 						}
-					]
+					],
+					"source": "Switch v3 游戏数据 xls/English.lproj/DepartRanking.txt 第 1 行（编号 0）"
 				},
 				{
 					"question": "二星考核看单店等级还是总等级？",
-					"answer": "看所有租户的等级总和，合计达到20即可。另外要有电影院、5名常客，并累计完成15次邮件任务。",
+					"answer": "看所有店铺的等级总和，合计达到20即可。另外要有电影院、5名常客，并累计完成15次邮件任务。",
 					"links": [
 						{
 							"page": "catalog",
@@ -33,7 +34,8 @@
 							"type": "facility",
 							"id": "facility-47"
 						}
-					]
+					],
+					"source": "Switch v3 游戏数据 xls/English.lproj/DepartRanking.txt 第 2 行（编号 1）；PlayerData.GetTotalTenantLv"
 				}
 			]
 		},
@@ -54,7 +56,8 @@
 							"type": "facility",
 							"id": "facility-6"
 						}
-					]
+					],
+					"source": "Switch v3 游戏数据 xls/English.lproj/ChipModel.txt 第 22、60 行，Customer.txt 第 15 行；楼层加价见 SelectForm.GetTenantCost"
 				}
 			]
 		},
@@ -63,7 +66,7 @@
 			"entries": [
 				{
 					"question": "为升二星建了电影院，旁边放什么能组成专柜楼层？",
-					"answer": "升二星前先给电影院旁边留位。爆米花机要到二星才能花20颗爱心购买方案；音响器材店是甘垂五郎丸的常客奖励，任务要求寿司店口碑达到150。把三者在同一层挨着摆，就能组成剧院专柜楼层，获得声誉+35、价格+10。选址时优先考虑2至5层。如果电影院已在2楼，补建音响器材店和爆米花机分别要750G和650G。",
+					"answer": "升二星前先给电影院旁边留位。爆米花机要到二星才能花20颗爱心购买方案；音响器材店是甘垂五郎丸的常客奖励，任务要求寿司店口碑达到150。把三者在同一层挨着摆，就能组成剧院专柜楼层，获得口碑+35、价格+10。电影院占两层，另外两家要挨着它下面那一层。选址时优先考虑2至5层。如果电影院已在2楼，补建音响器材店和爆米花机分别要750G和650G。",
 					"links": [
 						{
 							"page": "catalog",
@@ -85,7 +88,8 @@
 							"type": "customer",
 							"id": "customer-p41"
 						}
-					]
+					],
+					"source": "Switch v3 游戏数据 xls/English.lproj/SpFloor.txt 第 21 行（编号 20），ChipModel.txt 第 17、71、133 行，Customer.txt 第 42 行，Questionnaire.txt 第 536 行；SpFloorData.Ch_spFloorMain"
 				}
 			]
 		},
@@ -111,7 +115,8 @@
 							"type": "facility",
 							"id": "facility-11"
 						}
-					]
+					],
+					"source": "Switch v3 游戏数据 xls/English.lproj/Service.txt 第 2、4 行（编号 1、3），ChipModel.txt 第 21 行"
 				}
 			]
 		},
@@ -120,14 +125,15 @@
 			"entries": [
 				{
 					"question": "商战时怎么把客人吸引到指定店铺？",
-					"answer": "平时收集店铺给的活动箱，商战期间结合天气和景气状况选择活动。举办活动能把顾客吸引到办活动的店。",
+					"answer": "平时收集店铺给的活动箱。商战开始前把活动箱摆进店铺积蓄准备值，蓄满就算准备成功。商战期间再结合天气和经济状况选择活动，办活动的店会有更多顾客光顾。",
 					"links": [
 						{
 							"page": "catalog",
 							"type": "mechanic",
 							"id": "event-box"
 						}
-					]
+					],
+					"source": "Switch v3 游戏数据 xls/English.lproj/Manual.txt 第 16 至 18、20 行，EventMsg.txt 第 14 行（编号 13）"
 				}
 			]
 		},
@@ -136,14 +142,15 @@
 			"entries": [
 				{
 					"question": "经营满15年后，多建同一种设施能多带几座走吗？",
-					"answer": "符合条件的已发现设施每种只带一座，优先扩大种类。移动、通道类及特殊途径取得的设施例外；专柜楼层词典也能保留。",
+					"answer": "不能。已发现的店铺和设施都会带到下一轮，但每种先只能建一座，所以优先多发现种类；常客奖励和全国排行得来的店也算。走道、楼梯、电梯、入口和交通设施不继承，已解锁的专柜楼层词典会保留。",
 					"links": [
 						{
 							"page": "catalog",
 							"type": "mechanic",
 							"id": "new-game-carryover"
 						}
-					]
+					],
+					"source": "Switch v3 游戏程序 PlayerData.CreateSecondGameParam、AppData.NewGame"
 				}
 			]
 		},
@@ -174,7 +181,8 @@
 							"type": "facility",
 							"id": "facility-47"
 						}
-					]
+					],
+					"source": "Switch v3 游戏数据 xls/English.lproj/Customer.txt 第 5、18、26 行，Questionnaire.txt 第 499、512 行"
 				}
 			]
 		},
@@ -205,16 +213,11 @@
 							"type": "facility",
 							"id": "facility-10"
 						}
-					]
+					],
+					"source": "Switch v3 游戏数据 xls/English.lproj/ChipModel.txt 第 36、51、60 行，Customer.txt 第 15 行，Questionnaire.txt 第 441、509 行"
 				}
 			]
 		}
 	],
-	"sources": [
-		"https://wikiwiki.jp/kairoparknew/depart2/01",
-		"https://wikiwiki.jp/kairoparknew/depart2/04",
-		"https://wikiwiki.jp/kairoparknew/depart2/03",
-		"https://wikiwiki.jp/kairoparknew/depart2/02",
-		"https://wikiwiki.jp/kairoparknew/depart2/05"
-	]
+	"sources": []
 }

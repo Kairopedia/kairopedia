@@ -21,7 +21,7 @@
 			"label": "胜利奖励"
 		},
 		"thresholds": {
-			"label": "各轮评审下限（每项，从首轮到决赛）"
+			"label": "各轮满票所需的合计（每项，从首轮到决赛）"
 		}
 	},
 	"items": [
@@ -44,13 +44,15 @@
 				"criteria": "魅力、景色",
 				"area": "全场",
 				"rounds": 8,
-				"reward": "所有设施收费+10；每轮优胜另获优胜锦旗",
+				"reward": "每胜一轮，已发现的设施和店铺收费+10；每轮优胜另获优胜锦旗",
 				"thresholds": "25 → 200 → 450 → 750 → 1,100 → 1,500 → 2,000 → 2,500"
 			},
 			"unlock": {
-				"zh-Hans": "新手教程"
+				"zh-Hans": "第2年2月起可参加首轮。之后每轮要先赢下魅力竞赛和景色竞赛的上一轮，且全场设施的魅力合计、景色合计都曾达到该轮满票所需的85%。"
 			},
-			"source": "https://wikiwiki.jp/kairoparknew/bokujou/09"
+			"note": "之后新发现的设施，重新读取存档后也会得到加成。",
+			"source": "Switch 版游戏数据：xls/English.lproj/contest.txt 第 1–8 行（编号 0–7）、events.txt 第 48 行（编号 50）；Switch 版游戏程序：Contest.GetRandomTouhyousuu（票数）、ContestData.ExecBonus（奖励）、AppData.CheckTermScript（开放条件）",
+			"sourceVersion": "Switch v3"
 		},
 		{
 			"id": "competition-2",
@@ -69,15 +71,17 @@
 			"stats": {
 				"target": "设施",
 				"criteria": "魅力",
-				"area": "指定区域",
+				"area": "以所选土地为中心，5×5 → 7×7 → 9×9 → 5×5 → 7×7 → 9×9 → 11×11 → 13×13",
 				"rounds": 8,
-				"reward": "所有设施魅力+1；每轮优胜另获优胜锦旗",
+				"reward": "每胜一轮，已发现的设施、店铺和造型灌木魅力+1；每轮优胜另获优胜锦旗",
 				"thresholds": "31 → 102 → 226 → 140 → 308 → 526 → 786 → 1,267"
 			},
 			"unlock": {
-				"zh-Hans": "赢下设施竞赛首轮"
+				"zh-Hans": "赢下设施竞赛首轮后可参加首轮，之后每轮要先赢下设施竞赛的同一轮。"
 			},
-			"source": "https://wikiwiki.jp/kairoparknew/bokujou/09"
+			"note": "之后新发现的设施，重新读取存档后也会得到加成。",
+			"source": "Switch 版游戏数据：xls/English.lproj/contest.txt 第 9–16 行（编号 8–15）；Switch 版游戏程序：Contest.GetRandomTouhyousuu（票数）、ContestData.ExecBonus（奖励）、AppData.CheckTermScript（开放条件）",
+			"sourceVersion": "Switch v3"
 		},
 		{
 			"id": "competition-3",
@@ -96,15 +100,17 @@
 			"stats": {
 				"target": "设施",
 				"criteria": "景色",
-				"area": "指定区域",
+				"area": "以所选土地为中心，5×5 → 7×7 → 9×9 → 5×5 → 7×7 → 9×9 → 11×11 → 13×13",
 				"rounds": 8,
-				"reward": "所有设施景色+1；每轮优胜另获优胜锦旗",
+				"reward": "每胜一轮，已发现的设施、店铺和造型灌木景色+1；每轮优胜另获优胜锦旗",
 				"thresholds": "31 → 102 → 226 → 140 → 308 → 526 → 786 → 1,267"
 			},
 			"unlock": {
-				"zh-Hans": "赢下魅力竞赛首轮"
+				"zh-Hans": "赢下魅力竞赛首轮后可参加首轮，之后每轮要先赢下魅力竞赛的同一轮。"
 			},
-			"source": "https://wikiwiki.jp/kairoparknew/bokujou/09"
+			"note": "之后新发现的设施，重新读取存档后也会得到加成。",
+			"source": "Switch 版游戏数据：xls/English.lproj/contest.txt 第 17–24 行（编号 16–23）；Switch 版游戏程序：Contest.GetRandomTouhyousuu（票数）、ContestData.ExecBonus（奖励）、AppData.CheckTermScript（开放条件）",
+			"sourceVersion": "Switch v3"
 		},
 		{
 			"id": "competition-4",
@@ -122,16 +128,17 @@
 			],
 			"stats": {
 				"target": "花卉",
-				"criteria": "品质、色彩、香气、自然度",
+				"criteria": "品质、色彩、香味、自然",
 				"area": "全场",
 				"rounds": 8,
-				"reward": "花卉收费+10；每轮优胜另获优胜锦旗",
+				"reward": "每胜一轮，花卉收费+10；每轮优胜另获优胜锦旗",
 				"thresholds": "65 → 450 → 1,350 → 3,900 → 10,350 → 16,050 → 23,050 → 31,250"
 			},
 			"unlock": {
-				"zh-Hans": "新手教程"
+				"zh-Hans": "第2年2月起可参加首轮。之后每轮要先赢下上一轮，且全场花卉、作物和动物的四项合计都曾达到该轮满票所需的85%。"
 			},
-			"source": "https://wikiwiki.jp/kairoparknew/bokujou/09"
+			"source": "Switch 版游戏数据：xls/English.lproj/contest.txt 第 25–32 行（编号 24–31）、events.txt 第 48 行（编号 50）；Switch 版游戏程序：Contest.GetRandomTouhyousuu（票数）、ContestData.ExecBonus（奖励）、AppData.CheckTermScript（开放条件）",
+			"sourceVersion": "Switch v3"
 		},
 		{
 			"id": "competition-5",
@@ -149,16 +156,17 @@
 			],
 			"stats": {
 				"target": "蔬菜",
-				"criteria": "品质、色彩、香气、自然度",
+				"criteria": "品质、色彩、香味、自然",
 				"area": "全场",
 				"rounds": 8,
-				"reward": "蔬菜收费+10；每轮优胜另获优胜锦旗",
+				"reward": "每胜一轮，蔬菜收费+10；每轮优胜另获优胜锦旗",
 				"thresholds": "125 → 450 → 1,350 → 3,900 → 10,350 → 16,050 → 23,050 → 31,250"
 			},
 			"unlock": {
-				"zh-Hans": "赢下花卉竞赛首轮"
+				"zh-Hans": "赢下花卉竞赛首轮后可参加首轮。之后每轮要先赢下上一轮，且全场花卉、作物和动物的四项合计都曾达到该轮满票所需的85%。"
 			},
-			"source": "https://wikiwiki.jp/kairoparknew/bokujou/09"
+			"source": "Switch 版游戏数据：xls/English.lproj/contest.txt 第 33–40 行（编号 32–39）；Switch 版游戏程序：Contest.GetRandomTouhyousuu（票数）、ContestData.ExecBonus（奖励）、AppData.CheckTermScript（开放条件）",
+			"sourceVersion": "Switch v3"
 		},
 		{
 			"id": "competition-6",
@@ -176,16 +184,17 @@
 			],
 			"stats": {
 				"target": "水果",
-				"criteria": "品质、色彩、香气、自然度",
+				"criteria": "品质、色彩、香味、自然",
 				"area": "全场",
 				"rounds": 8,
-				"reward": "水果收费+10；每轮优胜另获优胜锦旗",
+				"reward": "每胜一轮，水果收费+10；每轮优胜另获优胜锦旗",
 				"thresholds": "125 → 450 → 1,350 → 3,900 → 10,350 → 16,050 → 23,050 → 31,250"
 			},
 			"unlock": {
-				"zh-Hans": "赢下花卉竞赛首轮"
+				"zh-Hans": "赢下花卉竞赛首轮后可参加首轮。之后每轮要先赢下上一轮，且全场花卉、作物和动物的四项合计都曾达到该轮满票所需的85%。"
 			},
-			"source": "https://wikiwiki.jp/kairoparknew/bokujou/09"
+			"source": "Switch 版游戏数据：xls/English.lproj/contest.txt 第 41–48 行（编号 40–47）；Switch 版游戏程序：Contest.GetRandomTouhyousuu（票数）、ContestData.ExecBonus（奖励）、AppData.CheckTermScript（开放条件）",
+			"sourceVersion": "Switch v3"
 		},
 		{
 			"id": "competition-7",
@@ -203,16 +212,17 @@
 			],
 			"stats": {
 				"target": "动物",
-				"criteria": "品质、色彩、香气、自然度",
+				"criteria": "品质、色彩、香味、自然",
 				"area": "全场",
 				"rounds": 8,
-				"reward": "动物收费+10；每轮优胜另获优胜锦旗",
+				"reward": "每胜一轮，动物收费+10；每轮优胜另获优胜锦旗",
 				"thresholds": "125 → 450 → 1,350 → 3,900 → 10,350 → 16,050 → 23,050 → 31,250"
 			},
 			"unlock": {
-				"zh-Hans": "赢下花卉竞赛首轮"
+				"zh-Hans": "赢下花卉竞赛首轮后可参加首轮。之后每轮要先赢下上一轮，且全场花卉、作物和动物的四项合计都曾达到该轮满票所需的85%。"
 			},
-			"source": "https://wikiwiki.jp/kairoparknew/bokujou/09"
+			"source": "Switch 版游戏数据：xls/English.lproj/contest.txt 第 49–56 行（编号 48–55）；Switch 版游戏程序：Contest.GetRandomTouhyousuu（票数）、ContestData.ExecBonus（奖励）、AppData.CheckTermScript（开放条件）",
+			"sourceVersion": "Switch v3"
 		},
 		{
 			"id": "competition-8",
@@ -229,17 +239,18 @@
 				}
 			],
 			"stats": {
-				"target": "作物与动物",
+				"target": "花卉、蔬菜、水果、动物",
 				"criteria": "品质",
-				"area": "指定区域",
+				"area": "以所选土地为中心，5×5 → 7×7 → 9×9 → 5×5 → 7×7 → 9×9 → 11×11 → 13×13",
 				"rounds": 8,
-				"reward": "作物与动物的品质+1；每轮优胜另获优胜锦旗",
+				"reward": "每胜一轮，花卉、蔬菜、水果、动物的品质+1；每轮优胜另获优胜锦旗",
 				"thresholds": "325 → 850 → 2,285 → 1,955 → 4,900 → 10,210 → 18,935 → 32,330"
 			},
 			"unlock": {
-				"zh-Hans": "花卉竞赛、蔬菜竞赛、水果竞赛和动物竞赛均赢下首轮"
+				"zh-Hans": "赢下动物竞赛首轮后可参加首轮。之后每轮要先赢下上一轮，且全场花卉、作物和动物的品质合计曾达到该轮满票所需的85%。"
 			},
-			"source": "https://wikiwiki.jp/kairoparknew/bokujou/09"
+			"source": "Switch 版游戏数据：xls/English.lproj/contest.txt 第 57–64 行（编号 56–63）；Switch 版游戏程序：Contest.GetRandomTouhyousuu（票数）、ContestData.ExecBonus（奖励）、AppData.CheckTermScript（开放条件）",
+			"sourceVersion": "Switch v3"
 		},
 		{
 			"id": "competition-9",
@@ -256,17 +267,18 @@
 				}
 			],
 			"stats": {
-				"target": "作物与动物",
+				"target": "花卉、蔬菜、水果、动物",
 				"criteria": "色彩",
-				"area": "指定区域",
+				"area": "以所选土地为中心，5×5 → 7×7 → 9×9 → 5×5 → 7×7 → 9×9 → 11×11 → 13×13",
 				"rounds": 8,
-				"reward": "作物与动物的色彩+1；每轮优胜另获优胜锦旗",
+				"reward": "每胜一轮，花卉、蔬菜、水果、动物的品质+1；每轮优胜另获优胜锦旗",
 				"thresholds": "325 → 850 → 2,285 → 1,955 → 4,900 → 10,210 → 18,935 → 32,330"
 			},
 			"unlock": {
-				"zh-Hans": "花卉竞赛、蔬菜竞赛、水果竞赛和动物竞赛均赢下首轮"
+				"zh-Hans": "赢下动物竞赛首轮后可参加首轮。之后每轮要先赢下上一轮，且全场花卉、作物和动物的色彩合计曾达到该轮满票所需的85%。"
 			},
-			"source": "https://wikiwiki.jp/kairoparknew/bokujou/09"
+			"source": "Switch 版游戏数据：xls/English.lproj/contest.txt 第 65–72 行（编号 64–71）；Switch 版游戏程序：Contest.GetRandomTouhyousuu（票数）、ContestData.ExecBonus（奖励）、AppData.CheckTermScript（开放条件）",
+			"sourceVersion": "Switch v3"
 		},
 		{
 			"id": "competition-10",
@@ -283,17 +295,18 @@
 				}
 			],
 			"stats": {
-				"target": "作物与动物",
-				"criteria": "香气",
-				"area": "指定区域",
+				"target": "花卉、蔬菜、水果、动物",
+				"criteria": "香味",
+				"area": "以所选土地为中心，5×5 → 7×7 → 9×9 → 5×5 → 7×7 → 9×9 → 11×11 → 13×13",
 				"rounds": 8,
-				"reward": "作物与动物的香气+1；每轮优胜另获优胜锦旗",
+				"reward": "每胜一轮，花卉、蔬菜、水果、动物的香味+1；每轮优胜另获优胜锦旗",
 				"thresholds": "325 → 850 → 2,285 → 1,955 → 4,900 → 10,210 → 18,935 → 32,330"
 			},
 			"unlock": {
-				"zh-Hans": "品质竞赛和色彩竞赛均赢下首轮"
+				"zh-Hans": "赢下品质竞赛和色彩竞赛首轮后可参加首轮。之后每轮要先赢下上一轮，且全场花卉、作物和动物的香味合计曾达到该轮满票所需的85%。"
 			},
-			"source": "https://wikiwiki.jp/kairoparknew/bokujou/09"
+			"source": "Switch 版游戏数据：xls/English.lproj/contest.txt 第 73–80 行（编号 72–79）；Switch 版游戏程序：Contest.GetRandomTouhyousuu（票数）、ContestData.ExecBonus（奖励）、AppData.CheckTermScript（开放条件）",
+			"sourceVersion": "Switch v3"
 		},
 		{
 			"id": "competition-11",
@@ -310,17 +323,18 @@
 				}
 			],
 			"stats": {
-				"target": "作物与动物",
-				"criteria": "自然度",
-				"area": "指定区域",
+				"target": "花卉、蔬菜、水果、动物",
+				"criteria": "自然",
+				"area": "以所选土地为中心，5×5 → 7×7 → 9×9 → 5×5 → 7×7 → 9×9 → 11×11 → 13×13",
 				"rounds": 8,
-				"reward": "作物与动物的自然度+1；每轮优胜另获优胜锦旗",
+				"reward": "每胜一轮，花卉、蔬菜、水果、动物的自然+1；每轮优胜另获优胜锦旗",
 				"thresholds": "325 → 850 → 2,285 → 1,955 → 4,900 → 10,210 → 18,935 → 32,330"
 			},
 			"unlock": {
-				"zh-Hans": "品质竞赛和色彩竞赛均赢下首轮"
+				"zh-Hans": "赢下品质竞赛和色彩竞赛首轮后可参加首轮。之后每轮要先赢下上一轮，且全场花卉、作物和动物的自然合计曾达到该轮满票所需的85%。"
 			},
-			"source": "https://wikiwiki.jp/kairoparknew/bokujou/09"
+			"source": "Switch 版游戏数据：xls/English.lproj/contest.txt 第 81–88 行（编号 80–87）；Switch 版游戏程序：Contest.GetRandomTouhyousuu（票数）、ContestData.ExecBonus（奖励）、AppData.CheckTermScript（开放条件）",
+			"sourceVersion": "Switch v3"
 		},
 		{
 			"id": "competition-12",
@@ -338,16 +352,17 @@
 			],
 			"stats": {
 				"target": "春季时令花卉",
-				"criteria": "品质、色彩、香气、自然度",
+				"criteria": "品质、色彩、香味、自然",
 				"area": "全场",
 				"rounds": 4,
-				"reward": "每胜一场，审查对象的四项属性中仅一项+1（依次为品质+1、色彩+1、香味+1、自然+1）；每轮优胜另获优胜锦旗",
+				"reward": "春季时令花卉：首轮品质+1、第2轮色彩+1、半决赛香味+1、决赛自然+1；每轮优胜另获优胜锦旗",
 				"thresholds": "1,125 → 6,900 → 15,367 → 20,834"
 			},
 			"unlock": {
-				"zh-Hans": "赢下花卉竞赛第3、5、6轮，分别开放首轮、第2轮和半决赛"
+				"zh-Hans": "赢下花卉竞赛第3、5轮和半决赛，分别开放首轮、第2轮和半决赛。第2轮起还要先赢下春季花卉竞赛的上一轮，决赛只看上一轮。"
 			},
-			"source": "https://wikiwiki.jp/kairoparknew/bokujou/09"
+			"source": "Switch 版游戏数据：xls/English.lproj/contest.txt 第 89–92 行（编号 88–91）；Switch 版游戏程序：Contest.GetRandomTouhyousuu（票数）、ContestData.ExecBonus（奖励）、AppData.CheckTermScript（开放条件）",
+			"sourceVersion": "Switch v3"
 		},
 		{
 			"id": "competition-13",
@@ -365,16 +380,17 @@
 			],
 			"stats": {
 				"target": "夏季时令花卉",
-				"criteria": "品质、色彩、香气、自然度",
+				"criteria": "品质、色彩、香味、自然",
 				"area": "全场",
 				"rounds": 4,
-				"reward": "每胜一场，审查对象的四项属性中仅一项+1（依次为品质+1、色彩+1、香味+1、自然+1）；每轮优胜另获优胜锦旗",
+				"reward": "夏季时令花卉：首轮品质+1、第2轮色彩+1、半决赛香味+1、决赛自然+1；每轮优胜另获优胜锦旗",
 				"thresholds": "1,125 → 6,900 → 15,367 → 20,834"
 			},
 			"unlock": {
-				"zh-Hans": "赢下花卉竞赛第3、5、6轮，分别开放首轮、第2轮和半决赛"
+				"zh-Hans": "赢下花卉竞赛第3、5轮和半决赛，分别开放首轮、第2轮和半决赛。第2轮起还要先赢下夏季花卉竞赛的上一轮，决赛只看上一轮。"
 			},
-			"source": "https://wikiwiki.jp/kairoparknew/bokujou/09"
+			"source": "Switch 版游戏数据：xls/English.lproj/contest.txt 第 93–96 行（编号 92–95）；Switch 版游戏程序：Contest.GetRandomTouhyousuu（票数）、ContestData.ExecBonus（奖励）、AppData.CheckTermScript（开放条件）",
+			"sourceVersion": "Switch v3"
 		},
 		{
 			"id": "competition-14",
@@ -392,16 +408,17 @@
 			],
 			"stats": {
 				"target": "秋季时令花卉",
-				"criteria": "品质、色彩、香气、自然度",
+				"criteria": "品质、色彩、香味、自然",
 				"area": "全场",
 				"rounds": 4,
-				"reward": "每胜一场，审查对象的四项属性中仅一项+1（依次为品质+1、色彩+1、香味+1、自然+1）；每轮优胜另获优胜锦旗",
+				"reward": "秋季时令花卉：首轮品质+1、第2轮色彩+1、半决赛香味+1、决赛自然+1；每轮优胜另获优胜锦旗",
 				"thresholds": "1,125 → 6,900 → 15,367 → 20,834"
 			},
 			"unlock": {
-				"zh-Hans": "赢下花卉竞赛第3、5、6轮，分别开放首轮、第2轮和半决赛"
+				"zh-Hans": "赢下花卉竞赛第3、5轮和半决赛，分别开放首轮、第2轮和半决赛。第2轮起还要先赢下秋季花卉竞赛的上一轮，决赛只看上一轮。"
 			},
-			"source": "https://wikiwiki.jp/kairoparknew/bokujou/09"
+			"source": "Switch 版游戏数据：xls/English.lproj/contest.txt 第 97–100 行（编号 96–99）；Switch 版游戏程序：Contest.GetRandomTouhyousuu（票数）、ContestData.ExecBonus（奖励）、AppData.CheckTermScript（开放条件）",
+			"sourceVersion": "Switch v3"
 		},
 		{
 			"id": "competition-15",
@@ -419,16 +436,17 @@
 			],
 			"stats": {
 				"target": "冬季时令花卉",
-				"criteria": "品质、色彩、香气、自然度",
+				"criteria": "品质、色彩、香味、自然",
 				"area": "全场",
 				"rounds": 4,
-				"reward": "每胜一场，审查对象的四项属性中仅一项+1（依次为品质+1、色彩+1、香味+1、自然+1）；每轮优胜另获优胜锦旗",
+				"reward": "冬季时令花卉：首轮品质+1、第2轮色彩+1、半决赛香味+1、决赛自然+1；每轮优胜另获优胜锦旗",
 				"thresholds": "1,125 → 6,900 → 15,367 → 20,834"
 			},
 			"unlock": {
-				"zh-Hans": "赢下花卉竞赛第3、5、6轮，分别开放首轮、第2轮和半决赛"
+				"zh-Hans": "赢下花卉竞赛第3、5轮和半决赛，分别开放首轮、第2轮和半决赛。第2轮起还要先赢下冬季花卉竞赛的上一轮，决赛只看上一轮。"
 			},
-			"source": "https://wikiwiki.jp/kairoparknew/bokujou/09"
+			"source": "Switch 版游戏数据：xls/English.lproj/contest.txt 第 101–104 行（编号 100–103）；Switch 版游戏程序：Contest.GetRandomTouhyousuu（票数）、ContestData.ExecBonus（奖励）、AppData.CheckTermScript（开放条件）",
+			"sourceVersion": "Switch v3"
 		},
 		{
 			"id": "competition-16",
@@ -446,16 +464,17 @@
 			],
 			"stats": {
 				"target": "春季时令蔬菜",
-				"criteria": "品质、色彩、香气、自然度",
+				"criteria": "品质、色彩、香味、自然",
 				"area": "全场",
 				"rounds": 4,
-				"reward": "每胜一场，审查对象的四项属性中仅一项+1（依次为品质+1、色彩+1、香味+1、自然+1）；每轮优胜另获优胜锦旗",
+				"reward": "春季时令蔬菜：首轮品质+1、第2轮色彩+1、半决赛香味+1、决赛自然+1；每轮优胜另获优胜锦旗",
 				"thresholds": "1,125 → 6,900 → 15,367 → 20,834"
 			},
 			"unlock": {
-				"zh-Hans": "赢下蔬菜竞赛第3、5、6轮，分别开放首轮、第2轮和半决赛"
+				"zh-Hans": "赢下蔬菜竞赛第3、5轮和半决赛，分别开放首轮、第2轮和半决赛。第2轮起还要先赢下春季蔬菜竞赛的上一轮，决赛只看上一轮。"
 			},
-			"source": "https://wikiwiki.jp/kairoparknew/bokujou/09"
+			"source": "Switch 版游戏数据：xls/English.lproj/contest.txt 第 105–108 行（编号 104–107）；Switch 版游戏程序：Contest.GetRandomTouhyousuu（票数）、ContestData.ExecBonus（奖励）、AppData.CheckTermScript（开放条件）",
+			"sourceVersion": "Switch v3"
 		},
 		{
 			"id": "competition-17",
@@ -473,16 +492,17 @@
 			],
 			"stats": {
 				"target": "夏季时令蔬菜",
-				"criteria": "品质、色彩、香气、自然度",
+				"criteria": "品质、色彩、香味、自然",
 				"area": "全场",
 				"rounds": 4,
-				"reward": "每胜一场，审查对象的四项属性中仅一项+1（依次为品质+1、色彩+1、香味+1、自然+1）；每轮优胜另获优胜锦旗",
+				"reward": "夏季时令蔬菜：首轮品质+1、第2轮色彩+1、半决赛香味+1、决赛自然+1；每轮优胜另获优胜锦旗",
 				"thresholds": "1,125 → 6,900 → 15,367 → 20,834"
 			},
 			"unlock": {
-				"zh-Hans": "赢下蔬菜竞赛第3、5、6轮，分别开放首轮、第2轮和半决赛"
+				"zh-Hans": "赢下蔬菜竞赛第3、5轮和半决赛，分别开放首轮、第2轮和半决赛。第2轮起还要先赢下夏季蔬菜竞赛的上一轮，决赛只看上一轮。"
 			},
-			"source": "https://wikiwiki.jp/kairoparknew/bokujou/09"
+			"source": "Switch 版游戏数据：xls/English.lproj/contest.txt 第 109–112 行（编号 108–111）；Switch 版游戏程序：Contest.GetRandomTouhyousuu（票数）、ContestData.ExecBonus（奖励）、AppData.CheckTermScript（开放条件）",
+			"sourceVersion": "Switch v3"
 		},
 		{
 			"id": "competition-18",
@@ -500,16 +520,17 @@
 			],
 			"stats": {
 				"target": "秋季时令蔬菜",
-				"criteria": "品质、色彩、香气、自然度",
+				"criteria": "品质、色彩、香味、自然",
 				"area": "全场",
 				"rounds": 4,
-				"reward": "每胜一场，审查对象的四项属性中仅一项+1（依次为品质+1、色彩+1、香味+1、自然+1）；每轮优胜另获优胜锦旗",
+				"reward": "秋季时令蔬菜：首轮品质+1、第2轮色彩+1、半决赛香味+1、决赛自然+1；每轮优胜另获优胜锦旗",
 				"thresholds": "1,125 → 6,900 → 15,367 → 20,834"
 			},
 			"unlock": {
-				"zh-Hans": "赢下蔬菜竞赛第3、5、6轮，分别开放首轮、第2轮和半决赛"
+				"zh-Hans": "赢下蔬菜竞赛第3、5轮和半决赛，分别开放首轮、第2轮和半决赛。第2轮起还要先赢下秋季蔬菜竞赛的上一轮，决赛只看上一轮。"
 			},
-			"source": "https://wikiwiki.jp/kairoparknew/bokujou/09"
+			"source": "Switch 版游戏数据：xls/English.lproj/contest.txt 第 113–116 行（编号 112–115）；Switch 版游戏程序：Contest.GetRandomTouhyousuu（票数）、ContestData.ExecBonus（奖励）、AppData.CheckTermScript（开放条件）",
+			"sourceVersion": "Switch v3"
 		},
 		{
 			"id": "competition-19",
@@ -527,16 +548,17 @@
 			],
 			"stats": {
 				"target": "冬季时令蔬菜",
-				"criteria": "品质、色彩、香气、自然度",
+				"criteria": "品质、色彩、香味、自然",
 				"area": "全场",
 				"rounds": 4,
-				"reward": "每胜一场，审查对象的四项属性中仅一项+1（依次为品质+1、色彩+1、香味+1、自然+1）；每轮优胜另获优胜锦旗",
+				"reward": "冬季时令蔬菜：首轮品质+1、第2轮色彩+1、半决赛香味+1、决赛自然+1；每轮优胜另获优胜锦旗",
 				"thresholds": "1,125 → 6,900 → 15,367 → 20,834"
 			},
 			"unlock": {
-				"zh-Hans": "赢下蔬菜竞赛第3、5、6轮，分别开放首轮、第2轮和半决赛"
+				"zh-Hans": "赢下蔬菜竞赛第3、5轮和半决赛，分别开放首轮、第2轮和半决赛。第2轮起还要先赢下冬季蔬菜竞赛的上一轮，决赛只看上一轮。"
 			},
-			"source": "https://wikiwiki.jp/kairoparknew/bokujou/09"
+			"source": "Switch 版游戏数据：xls/English.lproj/contest.txt 第 117–120 行（编号 116–119）；Switch 版游戏程序：Contest.GetRandomTouhyousuu（票数）、ContestData.ExecBonus（奖励）、AppData.CheckTermScript（开放条件）",
+			"sourceVersion": "Switch v3"
 		},
 		{
 			"id": "competition-20",
@@ -554,16 +576,17 @@
 			],
 			"stats": {
 				"target": "春季时令水果",
-				"criteria": "品质、色彩、香气、自然度",
+				"criteria": "品质、色彩、香味、自然",
 				"area": "全场",
 				"rounds": 4,
-				"reward": "每胜一场，审查对象的四项属性中仅一项+1（依次为品质+1、色彩+1、香味+1、自然+1）；每轮优胜另获优胜锦旗",
+				"reward": "春季时令水果：首轮品质+1、第2轮色彩+1、半决赛香味+1、决赛自然+1；每轮优胜另获优胜锦旗",
 				"thresholds": "1,125 → 6,900 → 15,367 → 20,834"
 			},
 			"unlock": {
-				"zh-Hans": "赢下水果竞赛第3、5、6轮，分别开放首轮、第2轮和半决赛"
+				"zh-Hans": "赢下水果竞赛第3、5轮和半决赛，分别开放首轮、第2轮和半决赛。第2轮起还要先赢下春季水果竞赛的上一轮，决赛只看上一轮。"
 			},
-			"source": "https://wikiwiki.jp/kairoparknew/bokujou/09"
+			"source": "Switch 版游戏数据：xls/English.lproj/contest.txt 第 121–124 行（编号 120–123）；Switch 版游戏程序：Contest.GetRandomTouhyousuu（票数）、ContestData.ExecBonus（奖励）、AppData.CheckTermScript（开放条件）",
+			"sourceVersion": "Switch v3"
 		},
 		{
 			"id": "competition-21",
@@ -581,16 +604,17 @@
 			],
 			"stats": {
 				"target": "夏季时令水果",
-				"criteria": "品质、色彩、香气、自然度",
+				"criteria": "品质、色彩、香味、自然",
 				"area": "全场",
 				"rounds": 4,
-				"reward": "每胜一场，审查对象的四项属性中仅一项+1（依次为品质+1、色彩+1、香味+1、自然+1）；每轮优胜另获优胜锦旗",
+				"reward": "夏季时令水果：首轮品质+1、第2轮色彩+1、半决赛香味+1、决赛自然+1；每轮优胜另获优胜锦旗",
 				"thresholds": "1,125 → 6,900 → 15,367 → 20,834"
 			},
 			"unlock": {
-				"zh-Hans": "赢下水果竞赛第3、5、6轮，分别开放首轮、第2轮和半决赛"
+				"zh-Hans": "赢下水果竞赛第3、5轮和半决赛，分别开放首轮、第2轮和半决赛。第2轮起还要先赢下夏季水果竞赛的上一轮，决赛只看上一轮。"
 			},
-			"source": "https://wikiwiki.jp/kairoparknew/bokujou/09"
+			"source": "Switch 版游戏数据：xls/English.lproj/contest.txt 第 125–128 行（编号 124–127）；Switch 版游戏程序：Contest.GetRandomTouhyousuu（票数）、ContestData.ExecBonus（奖励）、AppData.CheckTermScript（开放条件）",
+			"sourceVersion": "Switch v3"
 		},
 		{
 			"id": "competition-22",
@@ -608,16 +632,17 @@
 			],
 			"stats": {
 				"target": "秋季时令水果",
-				"criteria": "品质、色彩、香气、自然度",
+				"criteria": "品质、色彩、香味、自然",
 				"area": "全场",
 				"rounds": 4,
-				"reward": "每胜一场，审查对象的四项属性中仅一项+1（依次为品质+1、色彩+1、香味+1、自然+1）；每轮优胜另获优胜锦旗",
+				"reward": "秋季时令水果：首轮品质+1、第2轮色彩+1、半决赛香味+1、决赛自然+1；每轮优胜另获优胜锦旗",
 				"thresholds": "1,125 → 6,900 → 15,367 → 20,834"
 			},
 			"unlock": {
-				"zh-Hans": "赢下水果竞赛第3、5、6轮，分别开放首轮、第2轮和半决赛"
+				"zh-Hans": "赢下水果竞赛第3、5轮和半决赛，分别开放首轮、第2轮和半决赛。第2轮起还要先赢下秋季水果竞赛的上一轮，决赛只看上一轮。"
 			},
-			"source": "https://wikiwiki.jp/kairoparknew/bokujou/09"
+			"source": "Switch 版游戏数据：xls/English.lproj/contest.txt 第 129–132 行（编号 128–131）；Switch 版游戏程序：Contest.GetRandomTouhyousuu（票数）、ContestData.ExecBonus（奖励）、AppData.CheckTermScript（开放条件）",
+			"sourceVersion": "Switch v3"
 		},
 		{
 			"id": "competition-23",
@@ -635,16 +660,17 @@
 			],
 			"stats": {
 				"target": "冬季时令水果",
-				"criteria": "品质、色彩、香气、自然度",
+				"criteria": "品质、色彩、香味、自然",
 				"area": "全场",
 				"rounds": 4,
-				"reward": "每胜一场，审查对象的四项属性中仅一项+1（依次为品质+1、色彩+1、香味+1、自然+1）；每轮优胜另获优胜锦旗",
+				"reward": "冬季时令水果：首轮品质+1、第2轮色彩+1、半决赛香味+1、决赛自然+1；每轮优胜另获优胜锦旗",
 				"thresholds": "1,125 → 6,900 → 15,367 → 20,834"
 			},
 			"unlock": {
-				"zh-Hans": "赢下水果竞赛第3、5、6轮，分别开放首轮、第2轮和半决赛"
+				"zh-Hans": "赢下水果竞赛第3、5轮和半决赛，分别开放首轮、第2轮和半决赛。第2轮起还要先赢下冬季水果竞赛的上一轮，决赛只看上一轮。"
 			},
-			"source": "https://wikiwiki.jp/kairoparknew/bokujou/09"
+			"source": "Switch 版游戏数据：xls/English.lproj/contest.txt 第 133–136 行（编号 132–135）；Switch 版游戏程序：Contest.GetRandomTouhyousuu（票数）、ContestData.ExecBonus（奖励）、AppData.CheckTermScript（开放条件）",
+			"sourceVersion": "Switch v3"
 		},
 		{
 			"id": "competition-24",
@@ -662,16 +688,17 @@
 			],
 			"stats": {
 				"target": "春季时令动物",
-				"criteria": "品质、色彩、香气、自然度",
+				"criteria": "品质、色彩、香味、自然",
 				"area": "全场",
 				"rounds": 4,
-				"reward": "每胜一场，审查对象的四项属性中仅一项+1（依次为品质+1、色彩+1、香味+1、自然+1）；每轮优胜另获优胜锦旗",
+				"reward": "春季时令动物：首轮品质+1、第2轮色彩+1、半决赛香味+1、决赛自然+1；每轮优胜另获优胜锦旗",
 				"thresholds": "1,125 → 6,900 → 15,367 → 20,834"
 			},
 			"unlock": {
-				"zh-Hans": "赢下动物竞赛第3、5、6轮，分别开放首轮、第2轮和半决赛"
+				"zh-Hans": "赢下动物竞赛第3、5轮和半决赛，分别开放首轮、第2轮和半决赛。第2轮起还要先赢下春季动物竞赛的上一轮，决赛只看上一轮。"
 			},
-			"source": "https://wikiwiki.jp/kairoparknew/bokujou/09"
+			"source": "Switch 版游戏数据：xls/English.lproj/contest.txt 第 137–140 行（编号 136–139）；Switch 版游戏程序：Contest.GetRandomTouhyousuu（票数）、ContestData.ExecBonus（奖励）、AppData.CheckTermScript（开放条件）",
+			"sourceVersion": "Switch v3"
 		},
 		{
 			"id": "competition-25",
@@ -689,16 +716,17 @@
 			],
 			"stats": {
 				"target": "夏季时令动物",
-				"criteria": "品质、色彩、香气、自然度",
+				"criteria": "品质、色彩、香味、自然",
 				"area": "全场",
 				"rounds": 4,
-				"reward": "每胜一场，审查对象的四项属性中仅一项+1（依次为品质+1、色彩+1、香味+1、自然+1）；每轮优胜另获优胜锦旗",
+				"reward": "夏季时令动物：首轮品质+1、第2轮色彩+1、半决赛香味+1、决赛自然+1；每轮优胜另获优胜锦旗",
 				"thresholds": "1,125 → 6,900 → 15,367 → 20,834"
 			},
 			"unlock": {
-				"zh-Hans": "赢下动物竞赛第3、5、6轮，分别开放首轮、第2轮和半决赛"
+				"zh-Hans": "赢下动物竞赛第3、5轮和半决赛，分别开放首轮、第2轮和半决赛。第2轮起还要先赢下夏季动物竞赛的上一轮，决赛只看上一轮。"
 			},
-			"source": "https://wikiwiki.jp/kairoparknew/bokujou/09"
+			"source": "Switch 版游戏数据：xls/English.lproj/contest.txt 第 141–144 行（编号 140–143）；Switch 版游戏程序：Contest.GetRandomTouhyousuu（票数）、ContestData.ExecBonus（奖励）、AppData.CheckTermScript（开放条件）",
+			"sourceVersion": "Switch v3"
 		},
 		{
 			"id": "competition-26",
@@ -716,16 +744,17 @@
 			],
 			"stats": {
 				"target": "秋季时令动物",
-				"criteria": "品质、色彩、香气、自然度",
+				"criteria": "品质、色彩、香味、自然",
 				"area": "全场",
 				"rounds": 4,
-				"reward": "每胜一场，审查对象的四项属性中仅一项+1（依次为品质+1、色彩+1、香味+1、自然+1）；每轮优胜另获优胜锦旗",
+				"reward": "秋季时令动物：首轮品质+1、第2轮色彩+1、半决赛香味+1、决赛自然+1；每轮优胜另获优胜锦旗",
 				"thresholds": "1,125 → 6,900 → 15,367 → 20,834"
 			},
 			"unlock": {
-				"zh-Hans": "赢下动物竞赛第3、5、6轮，分别开放首轮、第2轮和半决赛"
+				"zh-Hans": "赢下动物竞赛第3、5轮和半决赛，分别开放首轮、第2轮和半决赛。第2轮起还要先赢下秋季动物竞赛的上一轮，决赛只看上一轮。"
 			},
-			"source": "https://wikiwiki.jp/kairoparknew/bokujou/09"
+			"source": "Switch 版游戏数据：xls/English.lproj/contest.txt 第 145–148 行（编号 144–147）；Switch 版游戏程序：Contest.GetRandomTouhyousuu（票数）、ContestData.ExecBonus（奖励）、AppData.CheckTermScript（开放条件）",
+			"sourceVersion": "Switch v3"
 		},
 		{
 			"id": "competition-27",
@@ -743,16 +772,17 @@
 			],
 			"stats": {
 				"target": "冬季时令动物",
-				"criteria": "品质、色彩、香气、自然度",
+				"criteria": "品质、色彩、香味、自然",
 				"area": "全场",
 				"rounds": 4,
-				"reward": "每胜一场，审查对象的四项属性中仅一项+1（依次为品质+1、色彩+1、香味+1、自然+1）；每轮优胜另获优胜锦旗",
+				"reward": "冬季时令动物：首轮品质+1、第2轮色彩+1、半决赛香味+1、决赛自然+1；每轮优胜另获优胜锦旗",
 				"thresholds": "1,125 → 6,900 → 15,367 → 20,834"
 			},
 			"unlock": {
-				"zh-Hans": "赢下动物竞赛第3、5、6轮，分别开放首轮、第2轮和半决赛"
+				"zh-Hans": "赢下动物竞赛第3、5轮和半决赛，分别开放首轮、第2轮和半决赛。第2轮起还要先赢下冬季动物竞赛的上一轮，决赛只看上一轮。"
 			},
-			"source": "https://wikiwiki.jp/kairoparknew/bokujou/09"
+			"source": "Switch 版游戏数据：xls/English.lproj/contest.txt 第 149–152 行（编号 148–151）；Switch 版游戏程序：Contest.GetRandomTouhyousuu（票数）、ContestData.ExecBonus（奖励）、AppData.CheckTermScript（开放条件）",
+			"sourceVersion": "Switch v3"
 		}
 	]
 }

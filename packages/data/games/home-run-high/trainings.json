@@ -11,7 +11,7 @@
 			"label": "阶段"
 		},
 		"gain": {
-			"label": "每次获得"
+			"label": "每次基础增幅"
 		},
 		"expense": {
 			"label": "消耗"
@@ -1541,10 +1541,11 @@
 			"names": { "zh-Hans": "特训成长与选手等级" },
 			"category": "成长机制",
 			"description": {
-				"zh-Hans": "特训和使用道具的增幅受单项潜质、当前能力值和对应等级影响。投手能力看投手等级，打击能力看打者等级。"
+				"zh-Hans": "特训和道具的能力增幅取决于该项能力上限、当前值占上限的比例，还会随机浮动。当前值超过上限的30%后，增幅逐渐变小。反复使用同一种道具也会降低效果。"
 			},
 			"note": "日文攻略建议主力新生趁等级低时集中特训，等增幅变小再参加比赛升级，尤其适合成长评级为 B 或以下的选手。",
-			"source": "https://wikiwiki.jp/kairoparknew/baseball/01#aa4c85f3"
+			"source": "Switch 版游戏程序：TrainingData.Get_training_paramUpValue、ItemData.Get_paramUpList_player、PlayerData.Convert_paramUpValue、PlayerData.Convert_paramUpValue_item；培养建议另据 https://wikiwiki.jp/kairoparknew/baseball/01#aa4c85f3",
+			"sourceVersion": "Switch v3"
 		}
 	]
 }

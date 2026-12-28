@@ -20,8 +20,8 @@
 				"rule": "住宿客到达时如果没有空房，会在入口等到日落。趁这段时间增建客房，还能接待这批客人。",
 				"object": "和式客房、西式客房、贵宾客房"
 			},
-			"source": "温泉物语 A02 v2.7.8 日英事件表 events #144 · talk #28",
-			"sourceVersion": "Android 2.7.8"
+			"source": "Switch 版游戏数据：xls/English.lproj/events.txt 第 21 行；xls/Japanese.lproj/talk.txt 对话编号 28",
+			"sourceVersion": "Switch v3"
 		},
 		{
 			"id": "activity-invitation-entrance",
@@ -31,8 +31,8 @@
 				"rule": "没有可用的入口时，受邀客人会直接回家。先检查入口是否可通行，准备好后需要重新邀请。",
 				"object": "正门、侧门"
 			},
-			"source": "温泉物语 A02 v2.7.8 日英事件表 events #162 · talk #66",
-			"sourceVersion": "Android 2.7.8"
+			"source": "Switch 版游戏数据：xls/English.lproj/events.txt 第 37 行；xls/Japanese.lproj/talk.txt 对话编号 66",
+			"sourceVersion": "Switch v3"
 		},
 		{
 			"id": "activity-bath-rotation",
@@ -42,8 +42,8 @@
 				"rule": "摆放温泉时用左侧的旋转按钮改变更衣区位置，让客人能从走廊方便地进入。",
 				"object": "走廊、温泉（男）、温泉（女）"
 			},
-			"source": "温泉物语 A02 v2.7.8 日英事件表 events #175 · talk #101",
-			"sourceVersion": "Android 2.7.8"
+			"source": "Switch 版游戏数据：xls/English.lproj/events.txt 第 50 行；xls/Japanese.lproj/talk.txt 对话编号 101",
+			"sourceVersion": "Switch v3"
 		},
 		{
 			"id": "activity-reserve",
@@ -52,8 +52,8 @@
 			"stats": {
 				"rule": "资金不足时，助手会取出15万日元应急。这笔钱用完后银行就没有剩余存款，不能靠反复领取来维持经营。"
 			},
-			"source": "温泉物语 A02 v2.7.8 日英事件表 events #113 · talk #7",
-			"sourceVersion": "Android 2.7.8"
+			"source": "Switch 版游戏数据：xls/English.lproj/events.txt 第 7 行；xls/Japanese.lproj/talk.txt 对话编号 7",
+			"sourceVersion": "Switch v3"
 		},
 		{
 			"id": "activity-guest-feedback",
@@ -62,8 +62,8 @@
 			"stats": {
 				"rule": "客人可能向朋友推荐旅馆、送出在设施里捡到的道具、下次多带钱，或帮某处设施改善景观。另有专门提到喜欢的设施和投票指南的对白，不能只凭口头推荐判断投给了哪本指南。"
 			},
-			"source": "温泉物语 A02 v2.7.8 日英事件表 events #163–167 · talk #67–71",
-			"sourceVersion": "Android 2.7.8"
+			"source": "Switch 版游戏数据：xls/English.lproj/events.txt 第 38、39、40、41、42 行；xls/Japanese.lproj/talk.txt 对话编号 67、68、69、70、71",
+			"sourceVersion": "Switch v3"
 		},
 		{
 			"id": "activity-ranking-report",
@@ -72,8 +72,8 @@
 			"stats": {
 				"rule": "公布排名时可以看到投票贡献最高的客户层、得票最多的设施和各自的分数。如果无人投票，会单独提示。所有指南都拿过第一名后，仍然可以继续报名。"
 			},
-			"source": "温泉物语 A02 v2.7.8 日英事件表 events #168、169、174 · talk #79、80、100",
-			"sourceVersion": "Android 2.7.8"
+			"source": "Switch 版游戏数据：xls/English.lproj/events.txt 第 43、44、49 行；xls/Japanese.lproj/talk.txt 对话编号 79、80、100",
+			"sourceVersion": "Switch v3"
 		},
 		{
 			"id": "activity-walk",
@@ -132,10 +132,11 @@
 			},
 			"category": "旅馆经营",
 			"stats": {
-				"rule": "以庭园物品为中心，紧贴边的格子获得100%效果，斜角相邻为50%。沿直线相距2格为25%；横纵分别相距2格和1格为12.5%；横纵各相距2格为10%。",
+				"rule": "以庭园物品为中心，紧贴边的格子获得100%效果，斜角相邻为50%。沿直线相距2格为25%；横纵分别相距2格和1格为12.5%；横纵各相距2格为10%。每件物品的景色加成只取整数部分。",
 				"object": "松树、八仙花、天然石、映山红、灯笼、竹林、枫树、梅树、池塘"
 			},
-			"source": "https://wikiwiki.jp/kairoparknew/onsen/03#s9926598"
+			"source": "Switch 版游戏程序：Building.UpdateMood、Building.GetMoodEffectPower、ChipModel.GetMood",
+			"sourceVersion": "Switch v3"
 		}
 	]
 }

@@ -92,12 +92,12 @@ const comboRangeText = {
 export const comboRangeSchema = z.discriminatedUnion('kind', [
 	/**
 	 * Some square of `side` cells reaches every member. "Within 2 cells of each other" is the same as side 3.
-	 * With `hub`, one member needs such a square with each of the others, which may stand farther from one another.
+	 * With `hub`, one member must reach all the others. `'first'` fixes that role to the first slot.
 	 * With `stretch`, a building larger than one cell may stand in for the middle cell, member or not, and the square grows around it.
 	 */
-	z.object({ hub: z.boolean().optional(), kind: z.literal('square'), side: z.int().min(2), stretch: z.boolean().optional(), ...comboRangeText }),
+	z.object({ hub: z.union([z.boolean(), z.literal('first')]).optional(), kind: z.literal('square'), pairs: z.boolean().optional(), side: z.int().min(2), stretch: z.boolean().optional(), ...comboRangeText }),
 	/** Members stand in one row, in any order. They must touch side by side unless `gaps` is true. */
-	z.object({ gaps: z.boolean().optional(), kind: z.literal('row'), ...comboRangeText }),
+	z.object({ align: z.literal('top').optional(), gaps: z.boolean().optional(), kind: z.literal('row'), ...comboRangeText }),
 	/** Members connect through shared edges. */
 	z.object({ kind: z.literal('touch'), ...comboRangeText }),
 	/** Members lie in the same zone, on the combo's floor if it names one. */

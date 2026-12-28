@@ -16,97 +16,134 @@
 		{
 			"id": "mechanic-1",
 			"names": {
-				"zh-Hans": "花卉与动物等级",
-				"ja": "作物・花・動物のレベル",
-				"en": "Crop, flower & livestock levels",
-				"zh-Hant": "作物·花卉·動物等級"
+				"zh-Hans": "花和动物的等级",
+				"ja": "花や動物のレベル",
+				"en": "Flower/Livestock Level",
+				"zh-Hant": "花和動物的等級"
 			},
+			"otherNames": [
+				{
+					"name": "花卉与动物等级",
+					"note": "原译名"
+				}
+			],
 			"stats": {
 				"cost": 300,
-				"scope": "等级及幼崽小屋效果"
+				"scope": "花卉、作物和动物的等级、经验，动物宝宝的数量，以及随等级增加的照片上限"
 			},
-			"note": "新牧场仍需满足发现条件。",
-			"source": "https://wikiwiki.jp/kairoparknew/bokujou/02"
+			"note": "新牧场仍需重新发现它们。",
+			"source": "Switch 版游戏程序：SubForm.Init（项目与点数）、AppData.NewGame（继承内容）；游戏数据：xls/English.lproj/text.txt 第 493 行、language/BitFarm_SC.csv #02046",
+			"sourceVersion": "Switch v3"
 		},
 		{
 			"id": "mechanic-2",
 			"names": {
-				"zh-Hans": "员工能力",
-				"ja": "スタッフ",
-				"en": "Staff",
-				"zh-Hant": "員工"
+				"zh-Hans": "员工的能力",
+				"ja": "スタッフの能力",
+				"en": "Staff Stats",
+				"zh-Hant": "員工的能力"
 			},
+			"otherNames": [
+				{
+					"name": "员工能力",
+					"note": "原译名"
+				}
+			],
 			"stats": {
 				"cost": 300,
-				"scope": "能力及身上装备"
+				"scope": "外形、帽子、职业和级别、能力、工资、身上的装备，以及牧场名称"
 			},
-			"note": "非初始员工再次登场时恢复能力。装备熟练度另选。",
-			"source": "https://wikiwiki.jp/kairoparknew/bokujou/02"
+			"note": "开局的两名员工直接继承，其余员工会一直留在应聘名单里，可以重新雇用。装备的熟练度要另选「装备的发现、熟练度」。",
+			"source": "Switch 版游戏程序：SubForm.Init（项目与点数）、AppData.NewGame（继承内容）、AppData.UpdateEmployHuman；游戏数据：xls/English.lproj/text.txt 第 494 行、language/BitFarm_SC.csv #02047",
+			"sourceVersion": "Switch v3"
 		},
 		{
 			"id": "mechanic-3",
 			"names": {
 				"zh-Hans": "设施数量",
-				"ja": "施設",
+				"ja": "施設の数",
 				"en": "Facilities",
-				"zh-Hant": "設施"
+				"zh-Hant": "設施數量"
 			},
 			"stats": {
 				"cost": 300,
-				"scope": "持有数量"
+				"scope": "有数量限制的设施：田地和栅栏、店铺、员工住所、木箱和仓库、拖拉机、树木灌木、牧草卷、饲料箱、筒仓"
 			},
-			"note": "再次发现后恢复原有数量。",
-			"source": "https://wikiwiki.jp/kairoparknew/bokujou/02"
+			"note": "不必重新发现，开局就能摆放。长椅、风车、喷泉、拱门这类不限数量的设施和动物圈舍不在内。",
+			"source": "Switch 版游戏程序：SubForm.Init（项目与点数）、AppData.NewGame（继承内容）、AppData.GetBuildingNum；游戏数据：xls/English.lproj/text.txt 第 176 行、chips.txt 第 36 列（含 64 的设施）、language/BitFarm_SC.csv #01729",
+			"sourceVersion": "Switch v3"
 		},
 		{
 			"id": "mechanic-4",
 			"names": {
-				"zh-Hans": "游客满意度",
-				"ja": "お客のレベル",
-				"en": "Visitor levels",
-				"zh-Hant": "顧客等級"
+				"zh-Hans": "顾客满意度等级",
+				"ja": "お客の満足レベル",
+				"en": "Satisfaction Level",
+				"zh-Hant": "顧客滿意度等級"
 			},
+			"otherNames": [
+				{
+					"name": "游客满意度",
+					"note": "原译名"
+				}
+			],
 			"stats": {
 				"cost": 300,
-				"scope": "满意等级"
+				"scope": "各类顾客的满意度等级、经验和能力"
 			},
-			"note": "仍需重新发现游客。",
-			"source": "https://wikiwiki.jp/kairoparknew/bokujou/02"
+			"note": "仍需重新发现顾客。",
+			"source": "Switch 版游戏程序：SubForm.Init（项目与点数）、AppData.NewGame（继承内容）；游戏数据：xls/English.lproj/text.txt 第 495 行、language/BitFarm_SC.csv #02048",
+			"sourceVersion": "Switch v3"
 		},
 		{
 			"id": "mechanic-5",
 			"names": {
-				"zh-Hans": "道具库存",
-				"ja": "アイテム",
-				"en": "Items"
+				"zh-Hans": "道具的数量",
+				"ja": "アイテムの数",
+				"en": "Item Quantity",
+				"zh-Hant": "道具的數量"
 			},
+			"otherNames": [
+				{
+					"name": "道具库存",
+					"note": "原译名"
+				}
+			],
 			"stats": {
 				"cost": 300,
 				"scope": "全部持有道具"
 			},
 			"note": "不必先提升商店等级就能买到对应道具。",
-			"source": "https://wikiwiki.jp/kairoparknew/bokujou/02"
+			"source": "Switch 版游戏程序：SubForm.Init（项目与点数）、AppData.NewGame（继承内容）；游戏数据：xls/English.lproj/text.txt 第 496 行、language/BitFarm_SC.csv #02049",
+			"sourceVersion": "Switch v3"
 		},
 		{
 			"id": "mechanic-6",
 			"names": {
-				"zh-Hans": "装备与熟练度",
-				"ja": "装備",
-				"en": "Equipment",
-				"zh-Hant": "裝備"
+				"zh-Hans": "装备的发现、熟练度",
+				"ja": "装備の発見、熟練度",
+				"en": "Designs/Practice",
+				"zh-Hant": "裝備的發現、熟練度"
 			},
+			"otherNames": [
+				{
+					"name": "装备与熟练度",
+					"note": "原译名"
+				}
+			],
 			"stats": {
 				"cost": 150,
-				"scope": "已发现装备、等级及经验"
+				"scope": "已发现的装备，以及各自的等级和熟练度"
 			},
-			"source": "https://wikiwiki.jp/kairoparknew/bokujou/02"
+			"source": "Switch 版游戏程序：SubForm.Init（项目与点数）、AppData.NewGame（继承内容）；游戏数据：xls/English.lproj/text.txt 第 497 行、language/BitFarm_SC.csv #02050",
+			"sourceVersion": "Switch v3"
 		},
 		{
 			"id": "mechanic-7",
 			"names": {
 				"zh-Hans": "资金",
-				"ja": "資金",
-				"en": "Funds",
+				"ja": "お金",
+				"en": "Gold",
 				"zh-Hant": "資金"
 			},
 			"stats": {
@@ -114,65 +151,95 @@
 				"scope": "结算时余额"
 			},
 			"note": "以第26年4月结算时为准，之后的收入不计入。",
-			"source": "https://wikiwiki.jp/kairoparknew/bokujou/02"
+			"source": "Switch 版游戏程序：SubForm.Init（项目与点数）、AppData.NewGame（继承内容）、GameForm._update；游戏数据：xls/English.lproj/text.txt 第 498 行、language/BitFarm_SC.csv #02051",
+			"sourceVersion": "Switch v3"
 		},
 		{
 			"id": "mechanic-8",
 			"names": {
-				"zh-Hans": "游客发现条件",
-				"ja": "お客の発見状態",
-				"en": "Visitor discovery",
-				"zh-Hant": "顧客發現狀態"
+				"zh-Hans": "发现顾客的条件",
+				"ja": "お客さんの発見条件",
+				"en": "Visitor Discovery Reqs.",
+				"zh-Hant": "發現顧客的條件"
 			},
+			"otherNames": [
+				{
+					"name": "游客发现条件",
+					"note": "原译名"
+				}
+			],
 			"stats": {
 				"cost": 75,
-				"scope": "条件显示状态"
+				"scope": "显示上一轮发现过的顾客的发现条件"
 			},
-			"source": "https://wikiwiki.jp/kairoparknew/bokujou/02"
+			"note": "只选这一项没有效果，要同时选「景区指南」。",
+			"source": "Switch 版游戏程序：SubForm.Init（项目与点数）、AppData.NewGame（继承内容）、AppData.GetHikitsugiCustomerFind；游戏数据：xls/English.lproj/text.txt 第 499 行、language/BitFarm_SC.csv #02052",
+			"sourceVersion": "Switch v3"
 		},
 		{
 			"id": "mechanic-9",
 			"names": {
-				"zh-Hans": "景区图鉴",
+				"zh-Hans": "景区指南",
 				"ja": "スポット辞典",
-				"en": "Combos & spots",
-				"zh-Hant": "組合景點圖鑑"
+				"en": "Combo List",
+				"zh-Hant": "景點指南"
 			},
+			"otherNames": [
+				{
+					"name": "景区图鉴",
+					"note": "原译名"
+				}
+			],
 			"stats": {
 				"cost": 25,
-				"scope": "已收录组合"
+				"scope": "景区指南里已收录的景区"
 			},
-			"source": "https://wikiwiki.jp/kairoparknew/bokujou/02"
+			"source": "Switch 版游戏程序：SubForm.Init（项目与点数）、AppData.NewGame（继承内容）；游戏数据：xls/English.lproj/text.txt 第 500 行、language/BitFarm_SC.csv #02053",
+			"sourceVersion": "Switch v3"
 		},
 		{
 			"id": "mechanic-10",
 			"names": {
-				"zh-Hans": "评选优胜记录",
-				"ja": "コンテスト制覇（解放後）",
-				"en": "Contest clears (after unlocking)",
-				"zh-Hant": "競賽通關（解鎖後）"
+				"zh-Hans": "通过竞赛",
+				"ja": "コンテストクリア",
+				"en": "Contest Clear!",
+				"zh-Hant": "透過競賽"
 			},
+			"otherNames": [
+				{
+					"name": "评选优胜记录",
+					"note": "原译名"
+				}
+			],
 			"stats": {
 				"cost": 150,
-				"scope": "评选冠军次数"
+				"scope": "每项竞赛各轮的优胜记录"
 			},
-			"note": "对应日文「コンテスト」。",
-			"source": "https://wikiwiki.jp/kairoparknew/bokujou/02"
+			"note": "优胜过的轮次不能再参加，奖励的加成在重新读取存档后生效。以这些优胜为发现条件的顾客也会直接出现。",
+			"source": "Switch 版游戏程序：SubForm.Init（项目与点数）、AppData.NewGame（继承内容）、AppData.LoadGame；游戏数据：xls/English.lproj/text.txt 第 501 行、language/BitFarm_SC.csv #02054",
+			"sourceVersion": "Switch v3"
 		},
 		{
 			"id": "mechanic-11",
 			"names": {
-				"zh-Hans": "大赛优胜记录",
-				"ja": "大会制覇（解放後）",
-				"en": "Festival clears (after unlocking)",
-				"zh-Hant": "大會通關（解鎖後）"
+				"zh-Hans": "通过大赛",
+				"ja": "大会クリア",
+				"en": "Festival Clear!",
+				"zh-Hant": "透過大賽"
 			},
+			"otherNames": [
+				{
+					"name": "大赛优胜记录",
+					"note": "原译名"
+				}
+			],
 			"stats": {
 				"cost": 150,
-				"scope": "大赛冠军次数"
+				"scope": "每场大赛的优胜记录，以及大赛奖励的帽子"
 			},
-			"note": "对应日文「大会」。",
-			"source": "https://wikiwiki.jp/kairoparknew/bokujou/02"
+			"note": "以这些优胜为发现条件的顾客也会直接出现。",
+			"source": "Switch 版游戏程序：SubForm.Init（项目与点数）、AppData.NewGame（继承内容）；游戏数据：xls/English.lproj/text.txt 第 502 行、language/BitFarm_SC.csv #02055",
+			"sourceVersion": "Switch v3"
 		}
 	]
 }

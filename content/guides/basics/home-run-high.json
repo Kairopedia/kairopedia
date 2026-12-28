@@ -5,7 +5,8 @@
 			"entries": [
 				{
 					"question": "想让投手提高球速又不想牺牲控制力，该练什么技能？",
-					"answer": "开局就能练捡球，每次消耗7点运动点数，球速加3、控制加2。按估计条件，练20次、能力达到200，有机会学会二星的「球速提升」（球速加30）；练100次、能力达到1000，有机会学会四星的「超速球」（球速加100）。「臂力惊人的投手」也能提高球速，但会降低控制力。",
+					"answer": "开局就能练捡球，每次消耗7点运动点数，基础增幅是球速加3、控制加2。按估计条件，练20次、能力达到200，有机会学会二星的「球速提升」（球速加30）；练100次、能力达到1000，有机会学会四星的「超速球」（球速加100）。「臂力惊人的投手」也能提高球速，但会降低控制力。",
+					"source": "Switch v3 游戏数据：xls/English.lproj/trainingData.txt 第 16 行，skill.txt 第 10、11、32 行；TrainingData.Get_training_paramUpValue",
 					"links": [
 						{
 							"page": "catalog",
@@ -31,7 +32,8 @@
 				},
 				{
 					"question": "准备培养成主力的新生要马上派去比赛吗？",
-					"answer": "可以先趁等级低时集中做专项训练，等提升变小再靠比赛升级。投手能力看投手等级，打击能力看打者等级，安排特训时要看对应的一项。",
+					"answer": "可以先集中做专项训练，等提升变小再靠比赛升级。安排特训时别只看等级：单项能力超过自身上限的30%后，特训增幅会逐渐变小。",
+					"source": "Switch v3 游戏程序：TrainingData.Get_training_paramUpValue、PlayerData.Convert_paramUpValue；培养顺序建议另据 https://wikiwiki.jp/kairoparknew/baseball/01#aa4c85f3",
 					"links": [
 						{
 							"page": "catalog",
@@ -47,7 +49,8 @@
 			"entries": [
 				{
 					"question": "参加过世界大赛，为什么还不能向校长申请世界地区？",
-					"answer": "还要把知名度提高到 2030 以上。既有世界大赛参赛经历又达到知名度要求后，再去找校长查看申请项目。",
+					"answer": "球队知名度要达到2033，还要在世界大赛至少打完1场，输赢都算。只报名不算。两项都满足后，再去找校长查看申请项目。",
+					"source": "Switch v3 游戏数据：xls/English.lproj/nameValueBonusData.txt 第 10 行、areaData.txt 第 1–9 行、tournamentData.txt 第 8 行；AppData.CheckTermScript（条件14、18）、AreaData.Get_nameValueDisRate_value、GameUtil.RateConvert",
 					"links": [
 						{
 							"page": "catalog",
@@ -63,6 +66,7 @@
 			"entries": [
 				{
 					"question": "球队知名度刚到300，只有10点游乐点数，找哪家交涉能多拿活动经费？",
+					"source": "Switch v3 游戏数据：xls/English.lproj/sponsorData.txt 第 3、5 行",
 					"answer": "找银海百货。它和明星电机的交涉费用都是10点游乐点数，签约后银海百货每月提供400G，比明星电机多100G。",
 					"links": [
 						{
@@ -84,6 +88,7 @@
 			"entries": [
 				{
 					"question": "排名达到6，手头只有4000G参加费，1月和2月的比赛哪场报得起？",
+					"source": "Switch v3 游戏数据：xls/English.lproj/tournamentData.txt 第 8–9 行，events.txt 第 91–92、97–100 行",
 					"answer": "先确认已取得参赛资格或收到邀请，光看排名和资金还不够。4000G只够报1月的世界大赛，参加费3500G，奖品里有70000G。2月的开罗大赛同样打3轮、每场9局，奖品里有100000G，但参加费要5000G，还差1000G。",
 					"links": [
 						{
@@ -105,6 +110,7 @@
 			"entries": [
 				{
 					"question": "刚解锁「打靶」，120点运动点数够练到「精神统一」吗？",
+					"source": "Switch v3 游戏数据：xls/English.lproj/trainingData.txt 第 22–23 行（编号 21、22）",
 					"answer": "够解锁，不够马上练。打靶每次消耗9点，练13次用掉117点，只剩3点。第一次做「精神统一」还要14点，所以想连着练要准备131点。",
 					"links": [
 						{
@@ -122,7 +128,5 @@
 			]
 		}
 	],
-	"sources": [
-		"https://wikiwiki.jp/kairoparknew/baseball/01"
-	]
+	"sources": []
 }
