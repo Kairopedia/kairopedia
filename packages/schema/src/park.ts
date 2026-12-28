@@ -186,7 +186,7 @@ export function extendPark(preset: Preset, terrain: TerrainEdits | undefined, ti
 	}
 	if (patch.some(i => taken.has(i) || !developed(preset, i, terrain)))
 		return '选区经过未开拓地块、其他设施或出入口。'
-	const next = track ? parkOutline(body, start, end, w, h, tile.key === parade, gate) : [...body, ...patch]
+	const next = track ? parkOutline(body, start, end, w, h, tile.key === parade, gate, tile.direction) : [...body, ...patch]
 	if (typeof next === 'string')
 		return next
 	const unique = [...new Set(next)]
@@ -202,5 +202,7 @@ export function extendPark(preset: Preset, terrain: TerrainEdits | undefined, ti
 	const width = Math.max(...xs) - x + 1
 	const local = (i: number) => (Math.floor(i / w) - y) * width + i % w - x
 	const result = { ...tile, h: Math.max(...ys) - y + 1, plot: { body: unique.map(local), gate: gate.map(local) }, w: width, x, y }
+	if (!validPlot(result))
+		return '扩建后的轮廓不完整，请重新选择范围。'
 	return parkConflict(preset, terrain, other, result) ?? result
 }

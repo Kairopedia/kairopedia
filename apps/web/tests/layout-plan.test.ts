@@ -38,6 +38,20 @@ it('rejects a truncated ride even when the original gate survives', () => {
 	expect(decodePlan(link, maps, undefined)).toBeNull()
 })
 
+it('keeps the original track head facing its gate when extending a turned ride', () => {
+	const maps = regions['dream-park-story']!
+	const preset = maps[0]!
+	const ride = parkTemplate('facility:facility-2')!
+	const turned = { ...ride, ...turnRide(ride, 1), x: 8, y: 8 }
+	const extended = extendPark(preset, undefined, [turned], 0, 229, 267)
+	if (typeof extended === 'string')
+		throw new TypeError(extended)
+	expect(plotCells(extended, 20, extended.plot!.body)).toEqual([229, 249, 269, 268, 267, 247, 227, 228, 208, 188, 168, 169, 189, 209])
+	const piece = { ...ride, cycle: '213', label: '轨道', size: '可变' }
+	const link = encodePlan({ ...board(preset), tiles: [extended] }, undefined)
+	expect(decodePlan(link, maps, undefined, { catalog: new Map([[ride.key, piece]]), shelves: new Map() })?.tiles).toEqual([extended])
+})
+
 it('preserves the gate and usable interior when extending and sharing a ride', () => {
 	const maps = regions['dream-park-story']!
 	const preset = maps[0]!

@@ -1,5 +1,5 @@
 // Layout axes are transposed. Pad for the exterior walk and its diagonal probes.
-export function parkOutline(old: number[], start: number, end: number, w: number, h: number, parade: boolean, forbidden: number[]): number[] | string {
+export function parkOutline(old: number[], start: number, end: number, w: number, h: number, parade: boolean, forbidden: number[], direction = 2): number[] | string {
 	const valid = (i: number) => Number.isInteger(i) && i >= 0 && i < w * h
 	if (!Number.isInteger(w) || !Number.isInteger(h) || w <= 0 || h <= 0 || !valid(start) || !valid(end) || !old.every(valid))
 		return '轨道超出地图范围'
@@ -40,16 +40,15 @@ export function parkOutline(old: number[], start: number, end: number, w: number
 			return '选区与原轨道接触不足 3 次'
 	}
 
-	function walk(nodes: Set<number>, seed: number) {
+	function walk(nodes: Set<number>, seed: number, facing: number) {
 		const outline: number[] = []
 		const trace = new Set<number>()
 		const add = (cell: number) => {
 			if (outline.at(-1) !== cell)
 				outline.push(cell)
 		}
-		const origin = seed + (parade ? -stride : stride)
+		const origin = seed + directions[(facing + 1) % 4]!
 		let cell = origin
-		let facing = parade ? 2 : 0
 		// A first rectangle has exactly eight extra exterior steps, even on a tiny canvas.
 		const limit = old.length ? w * h : ring.length + 8
 		for (let step = 0; step <= limit; step++) {
@@ -93,7 +92,7 @@ export function parkOutline(old: number[], start: number, end: number, w: number
 		if (parade ? diff < 0 : diff > 0)
 			seed = cell
 	}
-	const preview = walk(nodes, seed)
+	const preview = walk(nodes, seed, parade ? 2 : 0)
 	if (!preview)
 		return '轨道轮廓无法闭合'
 	const first = old.length ? pad(old[0]!) : seed
@@ -119,6 +118,7 @@ export function parkOutline(old: number[], start: number, end: number, w: number
 		return preview.outline.map(index)
 	for (const cell of preview.outline)
 		course.add(cell)
-	const result = walk(course, first)
+	// The old head rotates with the ride. Start outside it on the gate side, not always below.
+	const result = walk(course, first, parade ? 2 : (6 - direction) % 4)
 	return result ? result.outline.map(index) : '从原轨道起点重算时无法闭合'
 }
