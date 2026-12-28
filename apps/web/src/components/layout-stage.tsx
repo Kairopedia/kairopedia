@@ -9,13 +9,13 @@ import type { ComboTarget, PlannerGame } from '@/lib/layout-game'
 import type { PlannerPlan, Tile } from '@/lib/layout-plan'
 import type { TerrainTool } from '@/lib/layout-terrain'
 
-import { alignedLift, covers, doorsteps, findStranded, plotCells, reserved, stepOf } from '@kairopedia/schema/grid'
+import { covers, doorsteps, findStranded, plotCells, reserved, stepOf } from '@kairopedia/schema/grid'
 import { cn } from '@kairopedia/ui'
 import { useMemo, useRef, useState } from 'react'
 
 import { BoardLayers, BoardViewport, Legend, PieceArt } from '@/components/layout-board'
 import { findCombos, ringOf } from '@/lib/layout-combos'
-import { isHarmful, piecesOn } from '@/lib/layout-game'
+import { isHarmful, landingAt, piecesOn } from '@/lib/layout-game'
 import { fits } from '@/lib/layout-plan'
 import { visibleTerrain } from '@/lib/layout-terrain'
 import { boxOf, frame, groundLegend, homeCell, place } from '@/lib/layout-view'
@@ -204,7 +204,7 @@ export function Stage({ acceptsBox, conflicts, controls, faded, floors, footprin
 	}
 
 	const held = drag ? tiles[drag.index] : footprint
-	const landing = held && pointer ? alignedLift(plan, { ...held, ...settle(pointer, held, drag?.grab) }) as Tile : undefined
+	const landing = held && pointer ? landingAt(game, plan, { ...held, ...settle(pointer, held, drag?.grab) }, drag?.index) : undefined
 	// Right after a piece is put down, the next one would hover over it and look like a mistake.
 	const ghost = !drag && tiles.some(({ key, x, y }) => key === landing?.key && x === landing.x && y === landing.y) ? undefined : landing
 	const ghostFits = !!ghost && fits(plan, ghost, drag?.index, game.presets)

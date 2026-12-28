@@ -156,7 +156,7 @@ export function stationError(lower: Floor, upper: Floor | null | undefined, tile
 	if (upper === undefined)
 		return '需要已开放的上一层。'
 	const lift = tile.key === elevator
-	const direction = tile.direction ?? 0
+	const direction = tile.direction ?? (lift ? 1 : 0)
 	let connected = false
 	for (const side of ['lower', 'upper'] as const) {
 		const floor = side === 'lower' ? lower : upper
@@ -168,7 +168,7 @@ export function stationError(lower: Floor, upper: Floor | null | undefined, tile
 		// Only the selected cell can trigger a connection, not arbitrary overlap.
 		const existing = lift && tiles.find(p => p.key === elevator && covers(p, tile.x + 1, tile.y + 1))
 		if (existing) {
-			if (connected || (existing.direction ?? 0) !== direction || (side === 'upper' && (existing.x !== tile.x || existing.y !== tile.y)))
+			if (connected || (existing.direction ?? 1) !== direction || (side === 'upper' && (existing.x !== tile.x || existing.y !== tile.y)))
 				return '电梯只能接续一端同向电梯，上层须选主格。'
 			connected = true
 			continue

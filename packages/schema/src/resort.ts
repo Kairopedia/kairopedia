@@ -53,9 +53,18 @@ export function isResort(preset?: Preset) {
 	return ['central', 'rolling', 'south'].includes(preset?.layer ?? '')
 }
 
-/** The ways a building with doors can face, the one its picture shows first. */
+// Models without doors still have a rotateFlag. Directions 0–3 in chips.txt
+// correspond to down, left, up and right on the planner.
+const fourSides = new Set(keys(21, 22, 48, 53, 59, [62, 63], 83, [87, 91], 94, 97, [100, 102], 110, 115, 116, [118, 120]))
+const leftUp = new Set(keys(19, 93, 103))
+const downRight = new Set(keys(98, 109, 117, 137, 140, 142, 143))
+
 export function resortFacings(key: string) {
-	return key === port ? [3, 0] : doors.has(key) ? [2, 3, 0, 1] : []
+	if (leftUp.has(key))
+		return [3, 0]
+	if (downRight.has(key))
+		return [2, 1]
+	return doors.has(key) || fourSides.has(key) ? [2, 3, 0, 1] : []
 }
 
 /** How many cells a piece moves at a time. Roads and bridges keep to every other one. */

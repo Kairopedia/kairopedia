@@ -24,7 +24,7 @@ type Page
 /** What the address names: the player's own plan to go on with, somebody else's to look at, or something to start with. */
 function openAddress(game: PlannerGame): Page {
 	const text = new URLSearchParams(location.hash.slice(1)).get('plan')
-	const plan = text ? decodePlan(text, game.presets, game.anchor) : null
+	const plan = text ? decodePlan(text, game.presets, game.anchor, game) : null
 	if (!plan) {
 		return { kind: 'start', target: readTarget(game, location.hash), unreadable: !!text }
 	}
@@ -140,7 +140,7 @@ function Screen({ game, look, onGo, onLook, onTurnPage, target }: ScreenProps) {
 					onClose={() => setRemoving(undefined)}
 					title="删除这份布局？"
 				>
-					{`「${titleOf(game, decodePlan(removing.plan, game.presets, game.anchor)!)}」只存在这台设备上，删掉就找不回来了。`}
+					{`「${titleOf(game, decodePlan(removing.plan, game.presets, game.anchor, game)!)}」只存在这台设备上，删掉就找不回来了。`}
 				</ConfirmDialog>
 			)}
 		</>

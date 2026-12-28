@@ -9,7 +9,7 @@ import process from 'node:process'
 import { fileURLToPath } from 'node:url'
 
 import { catalogFileSchema, comboParticipants, combosFileSchema, gameSchema, layoutFileSchema, officialMediaSchema } from '@kairopedia/schema'
-import { canRotate, caveError, facings, isStation, parkConflict, resolveAreas, stationError, stationMap, structureError, terrainAllows, validPlot, validSections, validTerrain } from '@kairopedia/schema/grid'
+import { caveError, isStation, orientations, parkConflict, resolveAreas, rotationCycle, stationError, stationMap, structureError, terrainAllows, validPlot, validSections, validTerrain } from '@kairopedia/schema/grid'
 
 import { restaurantDebris, restaurantRules } from './maps/baratie.ts'
 import { floors } from './maps/floors.ts'
@@ -181,13 +181,14 @@ function layoutIssues(layout: LayoutFile, game: Game, catalogIdSets: Map<Catalog
 		}
 		const size = tile.ref && catalogSize(catalogs[tile.ref.type]?.items.find(item => item.id === tile.ref?.id)?.stats?.size)
 		const key = tile.ref && `${tile.ref.type}:${tile.ref.id}`
-		const rotation = canRotate(game.id, key, game.layoutRules)
+		const ways = orientations(rotationCycle(game.id, key ?? '', game.layoutRules, preset), size ? { h: size[1], w: size[0] } : tile)
+		const matching = ways.filter(way => tile.plot || (way.w === tile.w && way.h === tile.h))
 		const piece = tiles[index]!
 		if (tile.plot && (game.id !== 'dream-park-story' || !validPlot(piece))) {
 			issues.push(`${where} has an invalid attraction footprint`)
 			return
 		}
-		if (tile.direction !== undefined && !facings(preset, piece.key).includes(tile.direction))
+		if (tile.direction !== undefined && !matching.some(way => way.direction === tile.direction))
 			issues.push(`${where} cannot face that way on this map`)
 		if (preset) {
 			const current = { preset, terrain: layout.terrain, tiles: tiles.filter(t => t !== piece) }
@@ -199,10 +200,10 @@ function layoutIssues(layout: LayoutFile, game: Game, catalogIdSets: Map<Catalog
 			if (error)
 				issues.push(`${where}: ${error}`)
 		}
-		if (tile.turned && (!key || !game.layoutRules?.rotate || !rotation || tile.w !== tile.h)) {
+		if (tile.turned && (!key || tile.direction !== undefined || matching.length < 2 || tile.w !== tile.h)) {
 			issues.push(`${where} cannot use a square facing marker`)
 		}
-		if (size && !((size[0] === tile.w && size[1] === tile.h) || (rotation && size[0] === tile.h && size[1] === tile.w))) {
+		if (size && !matching.length) {
 			issues.push(`${where} is ${tile.w}×${tile.h}, but the catalog size is ${size[0]}×${size[1]}`)
 		}
 		if (preset?.layer === 'park') {

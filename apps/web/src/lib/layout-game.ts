@@ -6,12 +6,12 @@ import type { Goal, GoalState, PlannerCombo } from '@/lib/layout-combos'
 import type { Board, PlannerPiece, PlannerPlan, Tile } from '@/lib/layout-plan'
 import type { packPreset, PlannerMap } from '@/lib/layout-presets'
 
-import { canRotate, covers, extendPark, facings, frontierGround, hasCrossing, isMall, isStation, landOpen, losesSupport, overlaps, parkConflict, parkKind, parkTemplate, plotCells, resolveAreas, structureError } from '@kairopedia/schema/grid'
+import { alignedLift, covers, extendPark, frontierGround, frontierStart, hasCrossing, isMall, isStation, landOpen, localDirections, losesSupport, orientations, overlaps, parkConflict, parkKind, parkTemplate, plotCells, resolveAreas, rotationCycle, structureError, turnRide } from '@kairopedia/schema/grid'
 
 import { arrange } from '@/lib/layout-arrange'
 import { groupGoals, trackGoals } from '@/lib/layout-combos'
 import { linkRect } from '@/lib/layout-coordinates'
-import { changeBoard, decodePlan, duplicateProduct, encodePlan, fits, isProtected, moveRestriction } from '@/lib/layout-plan'
+import { changeBoard, decodePlan, duplicateProduct, encodePlan, fits, isProtected, modelAt, moveRestriction, orientationIndex } from '@/lib/layout-plan'
 import { plannerMaps, unpackPreset } from '@/lib/layout-presets'
 import { terrainTools } from '@/lib/layout-terrain'
 import { homeCell } from '@/lib/layout-view'
@@ -62,22 +62,34 @@ export interface PlannerProps extends Omit<PlannerGame, 'catalog' | 'goals' | 'm
 
 export function plannerGame({ combos, pieces, presets: packed, references, ...rest }: PlannerProps): PlannerGame {
 	const presets = packed.map(unpackPreset)
-	const shelves = presets.some(({ layer }) => layer?.startsWith('store-')) ? presets.filter(({ layer }) => !layer) : []
-	return {
+	const store = presets.find(({ layer }) => layer?.startsWith('store-'))
+	const shelves = store ? presets.filter(({ layer }) => !layer) : []
+	const game: PlannerGame = {
 		...rest,
-		catalog: new Map(pieces.map(piece => [piece.key, piece])),
+		catalog: new Map(pieces.map(piece => [piece.key, { ...piece, cycle: rest.markerType ? '' : rotationCycle(rest.id, piece.key, rest.rules) }])),
 		goals: groupGoals(combos),
 		maps: plannerMaps(presets),
 		presets,
-		references: references.flatMap(({ plan: text, ...reference }) => {
-			const plan = decodePlan(text, presets, rest.anchor)
-			return plan ? [{ ...reference, plan }] : []
-		}),
+		references: [],
 		shelves: new Map(shelves.map(({ id, label }) => {
 			const key = `shelf:${id}`
-			return [key, { h: 1, key, label: label.replace('货柜 · ', ''), size: '1×1', w: 1 }]
+			return [key, { cycle: rotationCycle(rest.id, key, rest.rules, store), h: 1, key, label: label.replace('货柜 · ', ''), size: '1×1', w: 1 }]
 		})),
 	}
+	if (game.id === '8-bit-farm') {
+		// chips.txt rotateRefId, in successor order (including the wrap back to the first model).
+		for (const ids of [[114, 118, 119, 117], [49, 271, 272, 50], [47, 269, 270, 48], [173, 267, 268, 174], [147, 160], [191, 207], [129, 130], [172, 208], [58, 59], [61, 62], [103, 106], [99, 102]]) {
+			const keys = ids.map(id => `facility:facility-f${id}`)
+			if (keys.every(key => game.catalog.has(key))) {
+				for (const [i, key] of keys.entries()) game.catalog.get(key)!.models = [...keys.slice(i), ...keys.slice(0, i)]
+			}
+		}
+	}
+	game.references = references.flatMap(({ plan: text, ...reference }) => {
+		const plan = decodePlan(text, presets, rest.anchor, game)
+		return plan ? [{ ...reference, plan }] : []
+	})
+	return game
 }
 
 /** A store floor holds whole shelves. Every other board holds catalog entries. */
@@ -192,7 +204,7 @@ export function readTarget(game: PlannerGame, hash: string): Target | undefined 
 export function completeGoal(game: PlannerGame, plan: PlannerPlan, goal: Goal, focus: Point) {
 	return arrange(plan, goal, {
 		focus: { x: Math.floor(focus.x), y: Math.floor(focus.y) },
-		footprints: key => footprintsOf(game, plan, key),
+		footprints: key => game.catalog.get(key)?.models ? [inHand(game, plan, { key, turns: 0 })] : footprintsOf(game, plan, key),
 		goals: game.goals,
 		presets: game.presets,
 		range: game.range!,
@@ -207,8 +219,8 @@ export function hasRoom(game: PlannerGame, plan: PlannerPlan, target: Target) {
 	if ('goal' in target) {
 		return !!completeGoal(game, plan, target.goal, homeCell(plan, game.anchor))
 	}
-	return [0, Number(canTurn(game, plan, target.key))].some((turns) => {
-		const piece = inHand(game, plan, { key: target.key, turns })
+	return footprintsOf(game, plan, target.key).some((footprint) => {
+		const piece = { ...footprint, key: target.key }
 		return Array.from({ length: plan.grid.w * plan.grid.h }, (_, i) => i)
 			.some(i => fits(plan, { ...piece, x: i % plan.grid.w, y: Math.floor(i / plan.grid.w) }, undefined, game.presets))
 	})
@@ -237,49 +249,66 @@ export function toShelf(game: PlannerGame, plan: PlannerPlan, target: Target) {
 	return switchMap(game, plan, grid, preset)
 }
 
-function mayRotate(game: PlannerGame, key: string) {
-	return !game.markerType && canRotate(game.id) && canRotate(game.id, key, game.rules)
+export function canTurn(game: PlannerGame, board: Pick<Board, 'preset'> & Partial<Pick<Board, 'tiles'>>, key: string, tile?: Tile) {
+	const piece = piecesOn(game, board).get(key)
+	if (tile && board.tiles && (localDirections({ preset: board.preset, tiles: board.tiles }, tile)?.length ?? 2) < 2)
+		return false
+	return !!piece && (piece.cycle === undefined ? piece.w !== piece.h : piece.cycle.length > 1)
 }
 
-export function canTurn(game: PlannerGame, board: Pick<Board, 'preset'>, key: string) {
-	const piece = piecesOn(game, board).get(key)
-	return !!piece && mayRotate(game, key) && (facings(board.preset, key).length > 0 || piece.w !== piece.h || !!game.rules?.rotate)
+/** Preview and commit the same facing, even when the preferred side is blocked. */
+export function landingAt(game: PlannerGame, plan: PlannerPlan, tile: Tile, moving?: number): Tile {
+	if (moving !== undefined && game.id === 'skyship-quest-story' && tile.variant !== undefined)
+		return { ...tile, variant: 0 }
+	const ways = localDirections(plan, tile, moving)
+	if (ways?.length && !ways.includes(tile.direction ?? -1))
+		return { ...tile, direction: ways.find(d => d > (tile.direction ?? -1)) ?? ways[0]! }
+	return alignedLift(plan, tile)
 }
 
 /** Every way a piece can be put down. */
-export function footprintsOf(game: PlannerGame, board: Pick<Board, 'preset'>, key: string): Footprint[] {
-	const { h, w } = piecesOn(game, board).get(key)!
-	const ways = facings(board.preset, key)
-	if (ways.length > 0) {
-		return ways.map(direction => direction % 2 ? { direction, h: w, w: h } : { direction, h, w })
+export function footprintsOf(game: PlannerGame, board: Pick<Board, 'preset'>, key: string): (Footprint & Pick<Tile, 'plot'>)[] {
+	const piece = piecesOn(game, board).get(key)!
+	const ride = board.preset?.layer === 'park' ? parkTemplate(key) : undefined
+	if (ride) {
+		return piece.cycle ? Array.from(piece.cycle, d => turnRide(ride, Number(d))) : [{ h: ride.h, plot: ride.plot, w: ride.w }]
 	}
-	return w !== h && mayRotate(game, key) ? [{ h, w }, { h: w, w: h }] : [{ h, w }]
+	const ways = orientations(piece.cycle, piece)
+	if (game.id === 'final-frontier-story') {
+		const initial = frontierStart(key)
+		const first = ways.findIndex(way => way.direction === initial)
+		if (first > 0)
+			return [...ways.slice(first), ...ways.slice(0, first)]
+	}
+	return ways
 }
 
 /** The piece in hand after some turns, sized the way it will be put down. Rides come with their entrance. */
 export function inHand(game: PlannerGame, board: Pick<Board, 'preset'>, { key, turns }: { key: string, turns: number }): Footprint & Pick<Tile, 'key' | 'plot'> {
-	const { h, w } = piecesOn(game, board).get(key)!
-	const ride = board.preset?.layer === 'park' ? parkTemplate(key) : undefined
-	if (ride) {
-		return { h: ride.h, key, plot: ride.plot, w: ride.w }
-	}
-	if (facings(board.preset, key).length > 0) {
-		const ways = footprintsOf(game, board, key)
-		return { key, ...ways[turns % ways.length]! }
-	}
-	return turns % 2 ? { h: w, key, turned: w === h, w: h } : { h, key, w }
+	const piece = piecesOn(game, board).get(key)!
+	if (piece.models)
+		return modelAt(piece, turns % piece.models.length)
+	const ways = footprintsOf(game, board, key)
+	return { ...ways[turns % ways.length]!, key }
 }
 
-/** A placed piece turned once, against each corner it covers now. The first one that fits is the one to use. */
-export function turnsOf(board: Pick<Board, 'preset'>, tile: Tile): Tile[] {
-	const ways = facings(board.preset, tile.key)
-	const next = {
-		...tile,
-		h: tile.w,
-		...(ways.length > 0 ? { direction: ways[(ways.indexOf(tile.direction!) + 1) % ways.length]! } : { turned: tile.w === tile.h && !tile.turned }),
-		w: tile.h,
-	}
-	return [0, tile.h - tile.w].flatMap(dy => [0, tile.w - tile.h].map(dx => ({ ...next, x: tile.x + dx, y: tile.y + dy })))
+/** Try the game's cycle in order. Preserve the actual ride rather than rebuilding its starting template. */
+export function turnsOf(game: PlannerGame, board: Pick<Board, 'preset'>, tile: Tile): Tile[] {
+	const piece = piecesOn(game, board).get(tile.key)
+	if (!piece || !canTurn(game, board, tile.key, tile))
+		return []
+	const ways = orientations(piece.cycle, piece)
+	const start = orientationIndex(piece, tile)
+	const turns = start < 0 ? ways : [...ways.slice(start + 1), ...ways.slice(0, start)]
+	return turns.flatMap((way) => {
+		const { key, x, y } = tile
+		if (tile.plot)
+			return [{ key, x, y, ...turnRide(tile, way.direction!) }]
+		const next = { ...piece.models ? modelAt(piece, ways.indexOf(way)) : { ...way, key }, x, y }
+		if (way.w === tile.w && way.h === tile.h)
+			return [next]
+		return [0, tile.h - way.h].flatMap(dy => [0, tile.w - way.w].map(dx => ({ ...next, x: x + dx, y: y + dy })))
+	})
 }
 
 /** Puts a piece down. Some games list grounds among their facilities, and those repaint the cell instead. */
@@ -300,10 +329,8 @@ export function conflictsOn(game: PlannerGame, plan: PlannerPlan): ReadonlySet<T
 	const pieces = piecesOn(game, plan)
 	return new Set(plan.tiles.filter((tile, index) => {
 		const piece = pieces.get(tile.key)
-		const turns = mayRotate(game, tile.key)
 		return !piece || piece.skipped || !fits(plan, tile, index, game.presets)
-			|| (tile.turned && (!turns || !game.rules?.rotate || tile.w !== tile.h))
-			|| !(tile.plot || (tile.w === piece.w && tile.h === piece.h) || (turns && tile.w === piece.h && tile.h === piece.w))
+			|| orientationIndex(piece, tile) < 0
 	}))
 }
 

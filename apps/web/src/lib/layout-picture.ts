@@ -10,7 +10,7 @@ import { KAIRO_BOOK_LOGO_PATHS } from '@kairopedia/ui'
 
 import { costOf, goalName, goalStates, isHarmful, piecesOn, titleOf, unitOf } from '@/lib/layout-game'
 import { visibleTerrain } from '@/lib/layout-terrain'
-import { arrows, BLOCKED, blockedName, categoryColor, groundLegend, groundPatches, isMirrored, namesBlocked, partToShow, patches } from '@/lib/layout-view'
+import { BLOCKED, blockedName, categoryColor, groundLegend, groundPatches, isMirrored, namesBlocked, orientationMark, partToShow, patches } from '@/lib/layout-view'
 import { formatNumber, SITE } from '@/lib/site'
 
 // The sheet is laid out this wide, then enlarged until its pieces are sharp.
@@ -178,6 +178,7 @@ function legendOf({ board: { tiles }, ground }: Frame): Part[] {
 		...tiles.some(({ plot }) => plot) ? [['出入口', 'bg-amber-200'] as const] : [],
 		...tiles.some(({ turned }) => turned) ? [['↻ 旋转 90°'] as const] : [],
 		...tiles.some(({ direction }) => direction !== undefined) ? [['箭头是朝向'] as const] : [],
+		...tiles.some(({ variant }) => variant !== undefined) ? [['角标数字是切换序号'] as const] : [],
 	].map(([text, swatch]) => ({ swatch, text, type: SMALL }))
 }
 
@@ -241,9 +242,10 @@ function drawTile(pen: Pen, tile: Tile, piece: PlannerPiece | undefined, cell: n
 	}
 	writeName(pen, name, w / 2, art ? h - line * 2 - caption / 2 : h / 2, { align: 'center', weight: 600 })
 
-	if (tile.turned || tile.direction !== undefined) {
+	const mark = orientationMark(tile)
+	if (mark) {
 		box('bg-kairo-ink', { h: cell * 0.24, w: cell * 0.24, x: line, y: line }, cell * 0.04)
-		write(tile.direction === undefined ? '↻' : arrows[tile.direction]!, line + cell * 0.12, line + cell * 0.12, { align: 'center', color: 'text-kairo-paper', size: cell * 0.2 })
+		write(mark, line + cell * 0.12, line + cell * 0.12, { align: 'center', color: 'text-kairo-paper', size: cell * 0.2 })
 	}
 }
 

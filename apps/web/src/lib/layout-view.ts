@@ -5,7 +5,7 @@ import type { CSSProperties } from 'react'
 import type { Point } from '@/lib/layout-arrange'
 import type { Board, PlannerPiece, Tile } from '@/lib/layout-plan'
 
-import { isResort, resortFacings } from '@kairopedia/schema/grid'
+import { isResort } from '@kairopedia/schema/grid'
 
 import { readableGround } from '@/lib/layout-terrain'
 
@@ -46,14 +46,21 @@ export function categoryColor(category?: string) {
 }
 
 /** Seen from an angle, a piece turned to its other side is its own mirror image. */
-export function isMirrored(tile: Pick<Tile, 'direction' | 'key' | 'plot' | 'turned' | 'w'>, piece: Pick<PlannerPiece, 'w'>) {
-	// A square building with doors keeps its size when it turns.
-	const [front] = tile.direction === undefined ? [] : resortFacings(tile.key)
-	return !tile.plot && (tile.turned || tile.w !== piece.w || (front !== undefined && (tile.direction! - front) % 2 !== 0))
+export function isMirrored(tile: Pick<Tile, 'direction' | 'plot' | 'turned' | 'variant' | 'w'>, piece: Pick<PlannerPiece, 'cycle' | 'w'>) {
+	if (tile.plot)
+		return false
+	if (tile.direction !== undefined && piece.cycle)
+		return (tile.direction - Number(piece.cycle[0])) % 2 !== 0
+	return tile.turned || tile.w !== piece.w || (piece.cycle === 'ab' && tile.variant === 1)
 }
 
-/** The side a piece faces, by `direction`. */
-export const arrows = ['↑', '→', '↓', '←']
+export function orientationMark(tile: Pick<Tile, 'direction' | 'turned' | 'variant'>) {
+	if (tile.direction !== undefined)
+		return ['↑', '→', '↓', '←'][tile.direction]
+	if (tile.variant !== undefined)
+		return String(tile.variant + 1)
+	return tile.turned ? '↻' : undefined
+}
 
 export const BLOCKED = 'bg-kairo-ink-muted/45'
 

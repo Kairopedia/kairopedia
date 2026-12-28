@@ -3,7 +3,7 @@ import type { Preset, Rect, TerrainEdits } from './grid.ts'
 import { parkOutline } from './park-outline.ts'
 
 export interface Plot { body: number[], gate: number[] }
-type Ride = Rect & { key: string, plot?: Plot }
+type Ride = Rect & { direction?: number, key: string, plot?: Plot }
 
 // Facility.txt links Attraction IDs to the body and entrance BuildCommands.
 // Switch x runs down the planner; local offsets use the width of the whole group.
@@ -49,6 +49,17 @@ export function parkTemplate(key: string): Ride | undefined {
 		body = body.filter(i => (i % w >= 1 && i % w <= 5) || i === count - 1)
 	const gate = Array.from({ length: 2 * w }, (_, i) => key === parade ? i : count + i)
 	return { h, key, plot: { body, gate }, w, x: 0, y: 0 }
+}
+
+/** Rotate the actual group, including extensions and gaps, around its local origin. */
+export function turnRide(ride: Ride, direction: number) {
+	let { h, plot, w } = ride
+	for (let n = (direction - (ride.direction ?? 2) + 4) % 4; n > 0; n--) {
+		const turn = (i: number) => i % w * h + h - 1 - Math.floor(i / w)
+		plot = { body: plot!.body.map(turn), gate: plot!.gate.map(turn) }
+		;[w, h] = [h, w]
+	}
+	return { direction, h, plot: plot!, w }
 }
 
 export function plotCells(tile: Rect & { plot?: Plot }, width: number, cells?: number[]) {
@@ -102,7 +113,7 @@ export function hasCrossing(tiles: Ride[], index: number, width: number) {
 
 export function parkConflict(preset: Preset, terrain: TerrainEdits | undefined, tiles: Ride[], tile: Ride, ignore?: number) {
 	const { w } = preset
-	if (ignore !== undefined && (tile.x !== tiles[ignore]!.x || tile.y !== tiles[ignore]!.y) && hasCrossing(tiles, ignore, w))
+	if (ignore !== undefined && (tile.x !== tiles[ignore]!.x || tile.y !== tiles[ignore]!.y || tile.direction !== tiles[ignore]!.direction) && hasCrossing(tiles, ignore, w))
 		return '请先移开轨道上的桥或看台。'
 	if (tile.x < 0 || tile.y < 0 || tile.x + tile.w > w || tile.y + tile.h > preset.h)
 		return '设施超出地图。'
@@ -181,6 +192,6 @@ export function extendPark(preset: Preset, terrain: TerrainEdits | undefined, ti
 	const y = Math.min(...ys)
 	const width = Math.max(...xs) - x + 1
 	const local = (i: number) => (Math.floor(i / w) - y) * width + i % w - x
-	const result = { h: Math.max(...ys) - y + 1, key: tile.key, plot: { body: unique.map(local), gate: gate.map(local) }, w: width, x, y }
+	const result = { ...tile, h: Math.max(...ys) - y + 1, plot: { body: unique.map(local), gate: gate.map(local) }, w: width, x, y }
 	return parkConflict(preset, terrain, other, result) ?? result
 }

@@ -6,9 +6,9 @@ import type { Mode, Selection } from '@/components/layout-stage'
 import type { Point } from '@/lib/layout-arrange'
 import type { Draft, Look } from '@/lib/layout-drafts'
 import type { ComboTarget, PlannerGame, Target } from '@/lib/layout-game'
-import type { Board, PlannerPlan, Tile } from '@/lib/layout-plan'
+import type { Board, PlannerPlan } from '@/lib/layout-plan'
 
-import { alignedLift, findStranded, overlaps, stationMap, stepOf } from '@kairopedia/schema/grid'
+import { findStranded, overlaps, stationMap, stepOf } from '@kairopedia/schema/grid'
 import { ACCENT_STYLE, Button, cn, Kbd, PixelChevronDownIcon, PixelChevronLeftIcon, PixelChevronUpIcon, PixelRedoIcon, PixelUndoIcon, Popover, PopoverPopup, PopoverTrigger, Tabs, TabsList, TabsPanel, TabsTab } from '@kairopedia/ui'
 import { useEffect, useEffectEvent, useMemo, useRef, useState } from 'react'
 
@@ -22,7 +22,7 @@ import { MapPicker } from '@/components/layout-maps'
 import { PieceList } from '@/components/layout-pieces'
 import { Stage } from '@/components/layout-stage'
 import { rangeBox } from '@/lib/layout-combos'
-import { canTurn, comboNews, completeGoal, conflictsOn, extendRide, freshPlan, goalName, goalStates, hasGround, inHand, isStore, misfit, putDown, removalError, switchMap, titleOf, turnsOf, unitOf } from '@/lib/layout-game'
+import { canTurn, comboNews, completeGoal, conflictsOn, extendRide, freshPlan, goalName, goalStates, hasGround, inHand, isStore, landingAt, misfit, putDown, removalError, switchMap, titleOf, turnsOf, unitOf } from '@/lib/layout-game'
 import { blocksLowerFloor, counts, fits, moveRestriction } from '@/lib/layout-plan'
 import { restaurantFloor, terrainChange } from '@/lib/layout-terrain'
 import { boxOf, homeCell } from '@/lib/layout-view'
@@ -199,7 +199,7 @@ export function Editor({ draft, game, look, onLeave, onLook, onTurnPage, plan: o
 	const openArea = (id: string) => goTo(grid, preset, [...plan.open ?? [], id])
 
 	const putAt = (at: Point) => {
-		const tile = alignedLift(plan, { ...footprint!, ...at }) as Tile
+		const tile = landingAt(game, plan, { ...footprint!, ...at })
 		if (!fits(plan, tile, undefined, game.presets)) {
 			say(misfit(game, plan, tile), true)
 			return false
@@ -217,7 +217,7 @@ export function Editor({ draft, game, look, onLeave, onLook, onTurnPage, plan: o
 		return !reason
 	}
 	const move = (index: number, to: Point, merge?: string) => {
-		const tile = { ...tiles[index]!, ...to }
+		const tile = landingAt(game, plan, { ...tiles[index]!, ...to }, index)
 		if (fits(plan, tile, index, game.presets)) {
 			setSelection({ index, kind: 'tile' })
 			setFocused(undefined)
@@ -241,14 +241,15 @@ export function Editor({ draft, game, look, onLeave, onLook, onTurnPage, plan: o
 	const turn = () => {
 		if (mode.kind === 'place') {
 			if (canTurn(game, plan, mode.key)) {
+				say('')
 				setMode({ ...mode, turns: mode.turns + 1 })
 			}
 			return
 		}
-		if (selection?.kind !== 'tile' || !picked || !canTurn(game, plan, picked.key)) {
+		if (selection?.kind !== 'tile' || !picked || !canTurn(game, plan, picked.key, picked)) {
 			return
 		}
-		const next = turnsOf(plan, picked).find(tile => fits(plan, tile, selection.index, game.presets))
+		const next = turnsOf(game, plan, picked).find(tile => fits(plan, tile, selection.index, game.presets))
 		if (next) {
 			apply({ ...plan, tiles: tiles.with(selection.index, next) })
 		}
@@ -675,7 +676,7 @@ export function Editor({ draft, game, look, onLeave, onLook, onTurnPage, plan: o
 					keepMounted
 				>
 					{shown === 'goals' && <GoalList {...actions} first={wanted} game={game} look={look} plan={plan} states={states} />}
-					{shown === 'pieces' && <PieceList game={game} held={mode.kind === 'place' ? mode.key : undefined} key={String(isStore(plan))} look={look} onHold={hold} plan={plan} />}
+					{shown === 'pieces' && <PieceList game={game} held={footprint?.key} key={String(isStore(plan))} look={look} onHold={hold} plan={plan} />}
 					{shown === 'ground' && (
 						<GroundPanel
 							game={game}
