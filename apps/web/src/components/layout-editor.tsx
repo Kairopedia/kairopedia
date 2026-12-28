@@ -22,7 +22,7 @@ import { MapPicker } from '@/components/layout-maps'
 import { PieceList } from '@/components/layout-pieces'
 import { Stage } from '@/components/layout-stage'
 import { rangeBox } from '@/lib/layout-combos'
-import { canTurn, comboNews, completeGoal, conflictsOn, extendRide, freshPlan, goalName, goalStates, hasGround, inHand, isStore, landingAt, misfit, putDown, removalError, switchMap, targetMembers, titleOf, turnsOf, unitOf } from '@/lib/layout-game'
+import { canTurn, clearPlan, comboNews, completeGoal, conflictsOn, extendRide, freshPlan, goalName, goalStates, hasGround, inHand, isStore, landingAt, misfit, putDown, removalError, switchMap, targetMembers, titleOf, turnsOf, unitOf } from '@/lib/layout-game'
 import { blocksLowerFloor, counts, fits, moveRestriction } from '@/lib/layout-plan'
 import { restaurantFloor, terrainChange } from '@/lib/layout-terrain'
 import { boxOf, homeCell } from '@/lib/layout-view'
@@ -387,11 +387,10 @@ export function Editor({ draft, game, look, onLeave, onLook, onTurnPage, plan: o
 		show(next)
 	}
 	const clear = () => {
-		const empty = { ...plan, terrain: undefined, tiles: [], zones: freshPlan(game, grid, preset).zones }
-		// A shaft dug from the floor above stays open until it is filled in up there.
-		show(blocksLowerFloor(empty, game.presets, plan) || Object.values(plan.terrain ?? {}).some(code => [98, 99, 100].includes(code))
-			? { ...empty, terrain: plan.terrain }
-			: empty, '清空了，可以撤销。')
+		const next = clearPlan(game, plan)
+		if (typeof next === 'string')
+			say(next, true)
+		else show(next, '清空了，可以撤销。')
 	}
 
 	const travel = (step: () => PlannerPlan) => {

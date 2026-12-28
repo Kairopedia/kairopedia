@@ -11,7 +11,7 @@ import { floors } from '../../../packages/data/src/maps/floors.ts'
 import { regions } from '../../../packages/data/src/maps/regions.ts'
 import { COMBO_RATING_LABELS } from '@/lib/i18n'
 import { getPlannerCombos, getPlannerItems } from '@/lib/layout-catalog'
-import { canTurn, completeGoal, conflictsOn, firstPlan, freshPlan, goalStates, hasRoom, inHand, landingAt, misfit, plannerGame, readTarget, removalError, switchMap, targetMembers, toShelf, turnsOf } from '@/lib/layout-game'
+import { canTurn, clearPlan, completeGoal, conflictsOn, firstPlan, freshPlan, goalStates, hasRoom, inHand, landingAt, misfit, plannerGame, readTarget, removalError, switchMap, targetMembers, toShelf, turnsOf } from '@/lib/layout-game'
 import { decodePlan, encodePlan, fits } from '@/lib/layout-plan'
 import { packPreset } from '@/lib/layout-presets'
 
@@ -228,6 +228,21 @@ it('protects the landing below when removing one of two cave stairs', () => {
 	expect(removalError(game, plan, 1)).toContain('下层')
 	expect(removalError(game, plan, 0)).toBeUndefined()
 	expect(removalError(game, { ...plan, layers: [above] }, 1)).toBeUndefined()
+	expect(clearPlan(game, plan)).toContain('下层')
+	expect(clearPlan(game, { ...plan, layers: [above] })).toMatchObject({ tiles: [] })
+})
+
+it('returns to the saved station stage and widths until explicitly changing stage', () => {
+	const game = planner({}, { id: 'station-manager', presets: floors['station-manager']!.map(packPreset) })
+	const [initial, full] = game.presets
+	const upper = game.presets.find(p => p.id === 'healthy-hills-2f-1')!
+	const sections = [{ kind: 'D' as const, left: 0, right: 1 }]
+	const plan = { ...freshPlan(game, initial!, initial), sections }
+	const upstairs = switchMap(game, plan, upper, upper)
+	const back = switchMap(game, upstairs, full!, full)
+	expect(back.preset?.id).toBe(initial!.id)
+	expect(back.sections).toEqual(sections)
+	expect(switchMap(game, back, full!, full).preset?.id).toBe(full!.id)
 })
 
 it('turns a building with doors through all its sides, in hand and on the map', () => {

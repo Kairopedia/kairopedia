@@ -108,6 +108,9 @@ export function structureError(plan: Plan, presets: Preset[], tile: Piece, ignor
 		const t = cell.source
 		if (cell.label === '下层梯位' && tile.key === t.key && tile.x === t.x && tile.y === t.y
 			&& (!station || (tile.key === lift && (tile.direction ?? 1) === (t.direction ?? 1)))) {
+			// A lower lift reserves its upper end here. A new segment may connect only one end.
+			if (station && ignore === undefined && upper?.tiles.some(other => other.key === lift && covers(other, tile.x + 1, tile.y + 1)))
+				return '电梯只能接续一端，不能连接两部已有电梯。'
 			continue
 		}
 		return `不能占用${cell.label}。`

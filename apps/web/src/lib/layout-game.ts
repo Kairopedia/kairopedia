@@ -11,7 +11,7 @@ import { alignedLift, covers, extendPark, frontierGround, frontierStart, hasCros
 import { arrange } from '@/lib/layout-arrange'
 import { groupGoals, trackGoals } from '@/lib/layout-combos'
 import { linkRect } from '@/lib/layout-coordinates'
-import { caveAccessError, changeBoard, decodePlan, duplicateProduct, encodePlan, fits, isProtected, modelAt, moveRestriction, orientationIndex, placementError } from '@/lib/layout-plan'
+import { blocksLowerFloor, caveAccessError, changeBoard, decodePlan, duplicateProduct, encodePlan, fits, isProtected, modelAt, moveRestriction, orientationIndex, placementError } from '@/lib/layout-plan'
 import { plannerMaps, unpackPreset } from '@/lib/layout-presets'
 import { terrainTools } from '@/lib/layout-terrain'
 import { homeCell } from '@/lib/layout-view'
@@ -198,6 +198,16 @@ export function freshPlan(game: PlannerGame, { h, w }: Board['grid'], preset?: P
 	}
 }
 
+export function clearPlan(game: PlannerGame, plan: PlannerPlan): PlannerPlan | string {
+	const empty = { ...plan, terrain: undefined, tiles: [], zones: startingZones(game, plan.preset) }
+	const linked = plan.preset?.id.startsWith('cave-') && Object.values(plan.terrain ?? {}).some(code => [98, 99, 100].includes(code))
+	if (!linked && !blocksLowerFloor(empty, game.presets, plan))
+		return empty
+	// Keeping the terrain alone may still remove the only stair serving a landing below.
+	const kept = { ...empty, terrain: plan.terrain }
+	return blocksLowerFloor(kept, game.presets, plan) ? '清空会阻断下层设施的通路，请先处理下层设施。' : kept
+}
+
 /** A combo to put on the map. `goal` holds only the recipe to use for it, `index` finds it among the game's goals. */
 export interface ComboTarget { goal: Goal, index: number }
 
@@ -262,6 +272,11 @@ export function isFresh(game: PlannerGame, plan: PlannerPlan) {
 }
 
 export function switchMap(game: PlannerGame, plan: PlannerPlan, grid: Board['grid'], preset?: Preset, open?: string[]): PlannerPlan {
+	if (isStation(preset) && preset?.layer !== plan.preset?.layer) {
+		const saved = plan.layers?.find(board => board.preset?.layer === preset?.layer)
+		if (saved)
+			return changeBoard(plan, saved.grid, saved.preset, game.anchor, open, game.presets)
+	}
 	const next = changeBoard(plan, grid, preset, game.anchor, open, game.presets)
 	return next.tiles.length > 0 || next.zones.length > 0 ? next : { ...next, zones: startingZones(game, preset) }
 }

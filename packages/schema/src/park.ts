@@ -72,7 +72,7 @@ export function validPlot(tile: Ride) {
 	if (!plot)
 		return true
 	const template = parkTemplate(tile.key)
-	if (!template || !Array.isArray(plot.body) || !Array.isArray(plot.gate) || !plot.body.length || plot.gate.length !== template.plot!.gate.length)
+	if (!template || !Array.isArray(plot.body) || !Array.isArray(plot.gate) || plot.body.length < template.plot!.body.length || plot.gate.length !== template.plot!.gate.length)
 		return false
 	const cells = [...plot.body, ...plot.gate]
 	return cells.length <= w * h && new Set(cells).size === cells.length && cells.every(i => Number.isInteger(i) && i >= 0 && i < w * h)

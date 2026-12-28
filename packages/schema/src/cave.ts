@@ -126,6 +126,11 @@ function chip({ key }: Piece) {
 	return Number(/^(?:facility:)?(?:facility|chip)-(\d+)$/.exec(key)?.[1])
 }
 
+export function caveBoundary(preset: Preset, x: number) {
+	const base = rows[Number(preset.id.slice(5)) - 1]?.[x - 2]
+	return !base || base === 'X'
+}
+
 // 清障 reveals the underlying feature; 干地 records an already empty cell.
 // Only infer disconnected rooms when the plan has a known access point.
 function cells({ preset, terrain, tiles }: Floor, stairSource?: number) {
@@ -136,7 +141,7 @@ function cells({ preset, terrain, tiles }: Floor, stairSource?: number) {
 	const result = Array.from({ length: preset.w }, (_, x) => {
 		const base = row[x - 2] ?? ''
 		const edit = terrain?.[x]
-		const boundary = !base || base === 'X'
+		const boundary = caveBoundary(preset, x)
 		const block = boundary || edit === tools.障碍 || (edit === undefined && base !== '.' && base !== 's')
 		const tile = tiles.find(t => t.x <= x && x < t.x + t.w)
 		const natural = base === 's' || (base === 'S' && edit === tools.清障) || edit === tools.天然梯
@@ -208,6 +213,8 @@ export function caveError(current: Floor, above: Floor | undefined, below: Floor
 		if (tenants.some(([min, max]) => id >= min && id <= max) && c.edit !== tools.店铺墙)
 			return '需要店铺墙。'
 		if (stairs.includes(id)) {
+			if (c.ground === tools.挑空下层)
+				return '挑空下方不能建造楼梯。'
 			if (sourceX !== undefined && row[sourceX]?.space !== c.space)
 				return '楼梯只能在同一空间内搬移。'
 			const up = above && cells(above)[c.x]
