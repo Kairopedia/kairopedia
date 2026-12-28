@@ -53,6 +53,9 @@ function PieceName({ className, game, look, piece: key }: { className?: string, 
 
 /** What a combo is made of. Any one of several pieces can fill some slots. */
 export function Recipe({ full, game, goal, look }: { full: boolean, goal: Goal } & Pick<GoalContext, 'game' | 'look'>) {
+	if (goal.variants[0]!.productSlots) {
+		return <span className="text-xs text-kairo-ink-muted">同一排放 3 款不同商品，温度须一致。</span>
+	}
 	const slots = goal.slots.length > 0 ? goal.slots : goal.variants[0]!.keys.map(key => [key])
 	return (
 		<span className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-xs text-kairo-ink">
@@ -80,9 +83,13 @@ export function Recipe({ full, game, goal, look }: { full: boolean, goal: Goal }
 function apart({ game, plan }: Pick<GoalContext, 'game' | 'plan'>, goal: Goal, { members, spread }: GoalState) {
 	switch (game.range?.kind) {
 		case 'row': return game.range.gaps ? '都在了，但不在同一排' : '都在了，但没有在同一层连着'
-		case 'square': return game.range.hub && members.length > 2
-			? `都在了，但没有一项周围 ${game.range.side - 1} 格内有另外 ${members.length - 1} 项`
-			: `都在了，但散在 ${spread} 格宽的范围里${game.range.stretch ? '，也没有挨着同一座多格建筑' : ''}`
+		case 'square':
+			if (game.range.hub === 'first' && members.length > 2) {
+				return `都在了，但有设施离${game.catalog.get(goal.variants[0]!.keys[0]!)?.label}超过 ${game.range.side - 1} 格`
+			}
+			return game.range.hub && members.length > 2
+				? `都在了，但没有一项周围 ${game.range.side - 1} 格内有另外 ${members.length - 1} 项`
+				: `都在了，但散在 ${spread} 格宽的范围里${game.range.stretch ? '，也没有挨着同一座多格建筑' : ''}`
 		case 'touch': return '都在了，但没有挨在一起'
 	}
 	const room = plan.zones.find(zone => members.every(index => contains(zone, plan.tiles[index]!)))

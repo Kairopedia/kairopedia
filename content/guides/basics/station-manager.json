@@ -17,7 +17,8 @@
 							"type": "equipment",
 							"id": "equipment-4"
 						}
-					]
+					],
+					"source": "Switch v2 游戏数据 xls/English.lproj/car_model.txt 第 3、4 行（编号 2、3）"
 				}
 			]
 		},
@@ -26,14 +27,15 @@
 			"entries": [
 				{
 					"question": "什么时候能换车站地图？选错能马上换回来吗？",
-					"answer": "每年12月结束时按年度排名开放地图，可以留在原站或换图。选择时会自动保存，再换要等下一次年末，想继续经营原站就选留在当前地图。",
+					"answer": "每年12月结束、看过年度排名后可以换，换完要等下一次年末才能再换。以前的车站会保留，到时可以回去接着开发；想继续经营原站，就选当前地图。新地图要靠年度排名开放：一张地图进入前50名，就开放下一张。",
 					"links": [
 						{
 							"page": "catalog",
 							"type": "mechanic",
 							"id": "year-end-map-choice"
 						}
-					]
+					],
+					"source": "Switch v2 游戏程序 GameForm.ProgressTime、SubForm.UpdateMapSelect；xls/English.lproj/event.txt 第 325–330 行"
 				}
 			]
 		},
@@ -42,19 +44,18 @@
 			"entries": [
 				{
 					"question": "换地图前值得先解锁列车吗？",
-					"answer": "值得。已发现的列车和设施各能带走一件，等级也会保留。钱、灯泡、道具和研究员可以带走，但新站的路线、研究和顾客等级都要重新经营。",
+					"answer": "值得。到新地图时，已发现的列车和设施每种都有一件库存，等级也保留。资金、灯泡和道具可以直接用；研究员保留等级，但要重新雇用。路线、研究和顾客等级要从头来。",
 					"links": [
 						{
 							"page": "catalog",
 							"type": "mechanic",
 							"id": "map-carryover"
 						}
-					]
+					],
+					"source": "Switch v2 游戏程序 AppData.NewGame、AppData.GetShareDataList、CarModel.Share、ChipModel.Share、Character.SerializeShare"
 				}
 			]
 		}
 	],
-	"sources": [
-		"https://wikiwiki.jp/kairoparknew/densha/02"
-	]
+	"sources": []
 }

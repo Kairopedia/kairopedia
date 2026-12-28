@@ -84,9 +84,10 @@
 		"quest"
 	],
 	"comboRange": {
-		"kind": "touch",
-		"text": "两项设施要紧挨着。斜对角算不算没有查到依据，这里按不算处理。",
-		"source": "Switch 版游戏数据：xls/English.lproj/combination.txt"
+		"kind": "square",
+		"side": 3,
+		"text": "两项设施之间最多空一格，斜向也算，中间那格放了别的设施也不影响。旁边每多一件搭档，加成就多算一次。",
+		"source": "Switch 版游戏程序：Building.UpdateCombinations、AppData.GetAroundRect2"
 	},
 	"hasCombos": true,
 	"source": "基础档案、发售日期与官方图标采集自 Apple App Store 与 Steam 公开商店元数据。"

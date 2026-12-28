@@ -4,7 +4,7 @@ import type { Preset, Rect } from '@kairopedia/schema/grid'
 import type { Goal, PlannerCombo } from '@/lib/layout-combos'
 import type { PlannerPlan } from '@/lib/layout-plan'
 
-import { contains, findCombos, joins, without } from '@/lib/layout-combos'
+import { contains, findCombos, joins, pickProducts, without } from '@/lib/layout-combos'
 import { fits, moveRestriction } from '@/lib/layout-plan'
 
 type Tile = PlannerPlan['tiles'][number]
@@ -148,10 +148,28 @@ export function arrange(plan: PlannerPlan, goal: Goal, { focus, footprints, goal
 				return grow({ ...attempt, members: [...members, ready], rest: rest.toSpliced(rest.indexOf(key), 1) })
 			}
 		}
-		return [...new Set(rest)].flatMap(key => place(attempt, key, 3).flatMap(grow))
+		// Once the theatre is fixed, every other piece can join directly, in list order.
+		const choices = range.kind === 'square' && range.hub === 'first' ? rest.slice(0, 1) : [...new Set(rest)]
+		return choices.flatMap(key => place(attempt, key, 3).flatMap(grow))
 	}
 
-	const starts = (anew: boolean) => goal.variants.flatMap(({ floorKey, keys }): Attempt[] => {
+	// Try one concrete recipe per shelf row, keeping its stock, then moving spares before adding new products.
+	const recipes = goal.variants.flatMap(({ floorKey, keys, productSlots }) => {
+		if (!productSlots) {
+			return [{ floorKey, keys }]
+		}
+		const stock = plan.tiles.map(tile => tile.key)
+		const fresh = keys.filter(key => !stock.includes(key))
+		const spares = stock.filter((_, i) => !busy.has(i))
+		const rows = Map.groupBy(plan.tiles, tile => tile.y)
+		return [...rows.values(), []].flatMap((row) => {
+			const options = [...row.map(tile => tile.key), ...spares, ...fresh]
+			const { missing, placed } = pickProducts(productSlots, options)
+			return missing.length ? [] : [{ floorKey, keys: placed }]
+		})
+	})
+
+	const starts = (anew: boolean) => recipes.flatMap(({ floorKey, keys }): Attempt[] => {
 		const blank: Attempt = { added: [], cost: 0, members: [], moved: [], plan, rest: keys }
 		if (range.kind === 'zone') {
 			return plan.zones.map((zone, index) => !floorKey || zone.floorKey === floorKey
@@ -163,10 +181,11 @@ export function arrange(plan: PlannerPlan, goal: Goal, { focus, footprints, goal
 						zone: index,
 					})
 		}
+		const fixed = range.kind === 'square' && range.hub === 'first' && keys.length > 2
 		const placed = anew
 			? []
 			: [...plan.tiles.keys()]
-					.filter(index => keys.includes(plan.tiles[index]!.key))
+					.filter(index => fixed ? keys[0] === plan.tiles[index]!.key : keys.includes(plan.tiles[index]!.key))
 					.toSorted((a, b) => distance(plan.tiles[a]!, focus) - distance(plan.tiles[b]!, focus))
 					.slice(0, 24)
 		if (placed.length === 0) {
@@ -174,7 +193,7 @@ export function arrange(plan: PlannerPlan, goal: Goal, { focus, footprints, goal
 		}
 		const from = (...members: number[]): Attempt => ({ ...blank, members, rest: without(keys, members.map(index => plan.tiles[index]!.key)) })
 		// A hub or a large building can go between two pieces that don't reach each other, and neither has to move.
-		const split = range.kind === 'square' && (range.hub || range.stretch) && keys.length > 2
+		const split = range.kind === 'square' && (range.hub === true || range.stretch) && keys.length > 2
 			? placed.flatMap((a, i) => placed.slice(i + 1)
 					.filter(b => plan.tiles[a]!.key !== plan.tiles[b]!.key && !joins(range, [plan.tiles[a]!], plan.tiles[b]!, plan.tiles))
 					.map(b => from(a, b)))

@@ -11,7 +11,7 @@ import { canRotate, covers, extendPark, facings, frontierGround, hasCrossing, is
 import { arrange } from '@/lib/layout-arrange'
 import { groupGoals, trackGoals } from '@/lib/layout-combos'
 import { linkRect } from '@/lib/layout-coordinates'
-import { changeBoard, decodePlan, encodePlan, fits, isProtected, moveRestriction } from '@/lib/layout-plan'
+import { changeBoard, decodePlan, duplicateProduct, encodePlan, fits, isProtected, moveRestriction } from '@/lib/layout-plan'
 import { plannerMaps, unpackPreset } from '@/lib/layout-presets'
 import { terrainTools } from '@/lib/layout-terrain'
 import { homeCell } from '@/lib/layout-view'
@@ -316,6 +316,9 @@ export function misfit(game: PlannerGame, plan: PlannerPlan, rect: Rect & Tile, 
 	}
 	if (piece.skipped) {
 		return '没找到在游戏里建它的办法，可以删掉。'
+	}
+	if (duplicateProduct(plan, rect.key, ignore)) {
+		return '同一款商品只能摆一处，请移动已摆放的商品。'
 	}
 	if (preset?.layer === 'park') {
 		return parkConflict(preset, plan.terrain, plan.tiles, rect, ignore) ?? '这里放不下。'

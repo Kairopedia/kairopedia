@@ -15,6 +15,8 @@ export interface PlannerCombo {
 	name?: string
 	/** A condition or a tip beyond the range, such as the floor of the mall it does best on. */
 	note?: string
+	/** A shelf recipe accepts any distinct product per slot. `keys` lists all eligible products for filtering. */
+	productSlots?: string[][]
 	rating: ComboRating
 }
 
@@ -54,9 +56,10 @@ export function contains(zone: Rect, tile: Rect) {
 	return tile.x >= zone.x && tile.y >= zone.y && tile.x + tile.w <= zone.x + zone.w && tile.y + tile.h <= zone.y + zone.h
 }
 
-/** Buildings stand on the floor, so a taller one lines up by its bottom row. */
-function inRow(a: Rect, b: Rect, gaps = false) {
-	return a.y + a.h === b.y + b.h && (gaps || a.x + a.w === b.x || b.x + b.w === a.x)
+/** Some floor plans number storeys upwards from row zero. */
+function inRow(a: Rect, b: Rect, { align, gaps }: Extract<Geometry, { kind: 'row' }>) {
+	const level = align === 'top' ? a.y === b.y : a.y + a.h === b.y + b.h
+	return level && (gaps || a.x + a.w === b.x || b.x + b.w === a.x)
 }
 
 function shareEdge(a: Rect, b: Rect) {
@@ -83,12 +86,12 @@ const stretched = (side: number) => (side + 1) / 2
 /** Whether a piece belongs with the ones already counted. Any building on the board may be the one a square stretches around. */
 export function joins(range: Geometry, rects: Rect[], next: Rect, tiles: Rect[]) {
 	switch (range.kind) {
-		case 'row': return rects.some(rect => inRow(rect, next, range.gaps))
+		case 'row': return rects.some(rect => inRow(rect, next, range))
 		case 'square': {
 			const all = [...rects, next]
 			const around = (middle: Rect, side: number) => all.every(rect => near(middle, rect, side))
 			if (range.hub) {
-				return all.some(hub => around(hub, range.side))
+				return range.hub === 'first' ? around(all[0]!, range.side) : all.some(hub => around(hub, range.side))
 			}
 			const stretches = (tile: Rect) => tile.w * tile.h > 1 && around(tile, stretched(range.side))
 			return reach(all) <= range.side || (!!range.stretch && (stretches(next) || tiles.some(stretches)))
@@ -104,9 +107,26 @@ export function ringOf({ h, w, x, y }: Rect, side: number, grid: Board['grid']):
 	return { h: Math.min(grid.h, y + h + side - 1) - top, w: Math.min(grid.w, x + w + side - 1) - left, x: left, y: top }
 }
 
-/** Lists the combos the board completes. A piece counts once per combo, whatever fills the other slots, but may belong to several combos. */
+/** Each shelf recipe uses either categories or subcategories, so slots are identical or disjoint. */
+export function pickProducts(slots: string[][], stock: string[]) {
+	const placed: string[] = []
+	const missing: string[][] = []
+	for (const slot of slots) {
+		const product = stock.find(key => slot.includes(key) && !placed.includes(key))
+		if (product) {
+			placed.push(product)
+		}
+		else {
+			missing.push(slot)
+		}
+	}
+	return { missing, placed }
+}
+
+/** Lists the combos the board completes. By default a piece counts only once per combo. */
 export function findCombos({ tiles, zones }: Pick<Board, 'tiles' | 'zones'>, combos: PlannerCombo[], range: ComboRange): FoundCombo[] {
 	const byKey = Map.groupBy(tiles.keys(), index => tiles[index]!.key)
+	const rows = combos.some(combo => combo.productSlots) ? [...Map.groupBy(tiles.keys(), i => tiles[i]!.y).values()] : []
 	const taken = new Map<string, Set<number>>()
 
 	const fits = (combo: PlannerCombo, members: number[], index: number) => {
@@ -118,14 +138,35 @@ export function findCombos({ tiles, zones }: Pick<Board, 'tiles' | 'zones'>, com
 	}
 
 	return combos.flatMap((combo) => {
+		const { productSlots } = combo
+		if (productSlots) {
+			return rows.flatMap((row) => {
+				const { missing, placed } = pickProducts(productSlots, row.map(i => tiles[i]!.key))
+				const members = placed.map(key => row.find(i => tiles[i]!.key === key)!)
+				return missing.length ? [] : [{ combo: { ...combo, keys: placed }, members }]
+			})
+		}
 		const used = taken.get(combo.id) ?? new Set<number>()
 		taken.set(combo.id, used)
-		// Every remaining key is tried at each step, because a chain's next link can be any of them.
+		if (range.kind === 'square' && range.pairs && combo.keys.length === 2) {
+			const [a, b] = combo.keys
+			return (byKey.get(a!) ?? []).flatMap(i => (byKey.get(b!) ?? []).flatMap((j) => {
+				// Overlapping alternatives can also produce the same pair in reverse order.
+				const pair = Math.min(i, j) * tiles.length + Math.max(i, j)
+				if (i === j || used.has(pair) || !near(tiles[i]!, tiles[j]!, range.side)) {
+					return []
+				}
+				used.add(pair)
+				return [{ combo, members: [i, j] }]
+			}))
+		}
+		// A chain can grow in any order. With a fixed hub every slot must reach the first piece directly.
 		const grow = (members: number[], rest: string[]): number[] | undefined => {
 			if (rest.length === 0) {
 				return members
 			}
-			for (const key of new Set(rest)) {
+			const choices = range.kind === 'square' && range.hub === 'first' ? rest.slice(0, 1) : new Set(rest)
+			for (const key of choices) {
 				for (const index of byKey.get(key) ?? []) {
 					if (used.has(index) || members.includes(index) || !fits(combo, members, index)) {
 						continue
@@ -151,6 +192,9 @@ export function without(keys: string[], taken: string[]) {
 }
 
 function slotsOf(variants: PlannerCombo[]): string[][] {
+	if (variants[0]!.productSlots) {
+		return variants[0]!.productSlots.map((_, i) => variants.flatMap(variant => variant.productSlots![i]!))
+	}
 	const shared = variants.reduce((keys, other) => without(keys, without(keys, other.keys)), variants[0]!.keys)
 	const open = variants.map(({ keys }) => without(keys, shared))
 	const slots = shared.map(key => [key])
@@ -216,9 +260,13 @@ export function trackGoals(board: Pick<Board, 'tiles' | 'zones'>, goals: Goal[],
 		if (found.length > 0) {
 			return { found, kind: 'done', members: [], missing: [] }
 		}
-		const attempts = variants.map(({ keys }) => {
+		const attempts = variants.map(({ keys, productSlots }) => {
+			if (productSlots) {
+				const { missing, placed } = pickProducts(productSlots, [...byKey.keys()])
+				return { missing: missing.map(slot => slot.filter(key => !byKey.has(key))), placed }
+			}
 			const missing = keys.filter((key, i) => keys.slice(0, i).filter(other => other === key).length >= (byKey.get(key)?.length ?? 0))
-			return { missing, placed: without(keys, missing) }
+			return { missing: missing.map(key => [key]), placed: without(keys, missing) }
 		})
 		const fewest = Math.min(...attempts.map(({ missing }) => missing.length))
 		const closest = attempts.filter(({ missing, placed }) => missing.length === fewest && placed.length > 0)
@@ -226,7 +274,8 @@ export function trackGoals(board: Pick<Board, 'tiles' | 'zones'>, goals: Goal[],
 			return { found, kind: 'open', members: closest[0] ? cluster(board.tiles, byKey, closest[0].placed).members : [], missing: [] }
 		}
 		if (fewest === 1) {
-			return { found, kind: 'missing', members: cluster(board.tiles, byKey, closest[0]!.placed).members, missing: [...new Set(closest.flatMap(({ missing }) => missing))] }
+			const choices = closest.flatMap(({ missing }) => missing[0]!)
+			return { found, kind: 'missing', members: cluster(board.tiles, byKey, closest[0]!.placed).members, missing: [...new Set(choices)] }
 		}
 		const [nearest] = closest.map(({ placed }) => cluster(board.tiles, byKey, placed)).toSorted((a, b) => a.spread - b.spread)
 		return { found, kind: 'scattered', members: nearest!.members, missing: [], spread: nearest!.spread }
@@ -254,6 +303,9 @@ export function rangeBox(range: ComboRange, rects: Rect[], { grid, tiles, zones 
 	const between = (starts: number[], ends: number[], span: number, limit: number) => {
 		const [last, first] = [Math.max(...starts), Math.min(...ends)]
 		return center(Math.min(last, first), Math.abs(last - first) + 1, span, limit)
+	}
+	if (range.hub === 'first') {
+		return ringOf(rects[0]!, range.side, grid)
 	}
 	const boxes = range.hub
 		? rects.map(rect => ringOf(rect, range.side, grid))

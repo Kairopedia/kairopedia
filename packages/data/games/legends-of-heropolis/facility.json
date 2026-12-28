@@ -2,19 +2,20 @@
 	"$schema": "../../../schema/schemas/catalog.schema.json",
 	"game": "legends-of-heropolis",
 	"type": "facility",
-	"label": "设施搭配与关卡奖励（版本差异未确认）",
+	"label": "设施搭配（DX）与关卡奖励（联网版）",
 	"columns": {
 		"attribute": {
 			"label": "提升属性"
 		},
 		"bonus": {
-			"label": "加成值"
+			"label": "单组加成（DX，至少1点）",
+			"suffix": "%"
 		},
 		"partners": {
 			"label": "对应搭档"
 		},
 		"minor": {
-			"label": "另可配对（加2）"
+			"label": "另可配对（加2%）"
 		},
 		"effect": {
 			"label": "联网版效果"
@@ -48,14 +49,15 @@
 				}
 			],
 			"stats": {
-				"partners": "独栋房屋、木屋、医院、摩托车店、鱼店、自行车店",
+				"partners": "木屋、自行车店、鱼店、独栋房屋、摩托车店、医院、警察局、高级住宅、学校",
 				"attribute": "生活",
 				"bonus": 4,
 				"effect": "提升周围的生活值；可建在马路上",
 				"rewardStages": "第12章 突击！！你的队员 第1集",
-				"eventStage": "第4章 袭击！！黑色集团 第3集（公交车导游）"
+				"eventStage": "第4章 袭击！！黑色集团 第3集（公交车导游）",
+				"minor": "道路反光镜、护栏"
 			},
-			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 37 行 ； 英文名：Android 联网版 2.3.0 日英语言包 chips 36-1 ； Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 116（联网版效果与关卡）；stage.txt ID 55（10,116）；events.txt ID 428 第3列 0,25,17&0,26,0，第4列 2,107 → 10,116,3；talk.txt 第 108 段（按 | 分段，从 1 起）；chips.txt ID 116；stage.txt ID 17；stage_group.txt ID 3；另据 combination.txt 第 1 行、chips.txt 第 116 行、chips.txt 第 106 行、chips.txt 第 131 行、chips.txt 第 117 行、chips.txt 第 111 行、chips.txt 第 110 行、combination.txt 第 11 行",
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 37 行 ； 英文名：Android 联网版 2.3.0 日英语言包 chips 36-1 ； Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 116（联网版效果与关卡）；stage.txt ID 55（10,116）；events.txt ID 428 第3列 0,25,17&0,26,0，第4列 2,107 → 10,116,3；talk.txt 第 108 段（按 | 分段，从 1 起）；chips.txt ID 116；stage.txt ID 17；stage_group.txt ID 3；另据 combination.txt 第 1 行、chips.txt 第 116 行、chips.txt 第 106 行、chips.txt 第 131 行、chips.txt 第 117 行、chips.txt 第 111 行、chips.txt 第 110 行、combination.txt 第 11 行；DX 相性：Switch v1 xls/English.lproj/combination.txt 编号 0、10；chips.txt 第 53 列、Building._update_combination、Building._updateCombinations、Building.GetParam",
 			"sourceVersion": "Switch v1"
 		},
 		{
@@ -67,13 +69,14 @@
 				"en": "Mirror"
 			},
 			"stats": {
-				"partners": "独栋房屋、木屋、医院、摩托车店、鱼店、自行车店",
+				"partners": "木屋、自行车店、鱼店、独栋房屋、摩托车店、医院、警察局、高级住宅、学校",
 				"attribute": "生活",
 				"bonus": 4,
 				"effect": "提升周围的生活值；可建在马路上",
-				"rewardStages": "第8章 袭来！！绿色集团 第5集"
+				"rewardStages": "第8章 袭来！！绿色集团 第5集",
+				"minor": "公交车站、护栏"
 			},
-			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 35 行 ； 英文名：Android 联网版 2.3.0 日英语言包 chips 34-1 ； Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 117（联网版效果与关卡）；stage.txt ID 44（10,117）；另据 combination.txt 第 1 行、chips.txt 第 116 行、chips.txt 第 106 行、chips.txt 第 131 行、chips.txt 第 117 行、chips.txt 第 111 行、chips.txt 第 110 行、combination.txt 第 11 行",
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 35 行 ； 英文名：Android 联网版 2.3.0 日英语言包 chips 34-1 ； Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 117（联网版效果与关卡）；stage.txt ID 44（10,117）；另据 combination.txt 第 1 行、chips.txt 第 116 行、chips.txt 第 106 行、chips.txt 第 131 行、chips.txt 第 117 行、chips.txt 第 111 行、chips.txt 第 110 行、combination.txt 第 11 行；DX 相性：Switch v1 xls/English.lproj/combination.txt 编号 0、10；chips.txt 第 53 列、Building._update_combination、Building._updateCombinations、Building.GetParam",
 			"sourceVersion": "Switch v1"
 		},
 		{
@@ -85,13 +88,14 @@
 				"en": "Guard Rail"
 			},
 			"stats": {
-				"partners": "独栋房屋、木屋、医院、摩托车店、鱼店、自行车店",
+				"partners": "木屋、自行车店、鱼店、独栋房屋、摩托车店、医院、警察局、高级住宅、学校",
 				"attribute": "生活",
 				"bonus": 4,
 				"effect": "提升周围的生活值；可建在马路上",
-				"rewardStages": "第14章 千钧一发！？你的队员 第2集"
+				"rewardStages": "第14章 千钧一发！？你的队员 第2集",
+				"minor": "道路反光镜、公交车站"
 			},
-			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 38 行 ； 英文名：Android 联网版 2.3.0 日英语言包 chips 37-1 ； Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 239（联网版效果与关卡）；stage.txt ID 66（10,239）；另据 combination.txt 第 1 行、chips.txt 第 116 行、chips.txt 第 106 行、chips.txt 第 131 行、chips.txt 第 117 行、chips.txt 第 111 行、chips.txt 第 110 行、combination.txt 第 11 行",
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 38 行 ； 英文名：Android 联网版 2.3.0 日英语言包 chips 37-1 ； Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 239（联网版效果与关卡）；stage.txt ID 66（10,239）；另据 combination.txt 第 1 行、chips.txt 第 116 行、chips.txt 第 106 行、chips.txt 第 131 行、chips.txt 第 117 行、chips.txt 第 111 行、chips.txt 第 110 行、combination.txt 第 11 行；DX 相性：Switch v1 xls/English.lproj/combination.txt 编号 0、10；chips.txt 第 53 列、Building._update_combination、Building._updateCombinations、Building.GetParam",
 			"sourceVersion": "Switch v1"
 		},
 		{
@@ -109,13 +113,13 @@
 				}
 			],
 			"stats": {
-				"partners": "公交车站、道路反光镜、护栏",
-				"minor": "木屋、医院、鱼店、自行车店",
+				"partners": "道路反光镜、公交车站、护栏",
+				"minor": "木屋、自行车店、鱼店、摩托车店、医院、警察局、高级住宅、学校",
 				"attribute": "生活",
 				"bonus": 4,
 				"effect": "建成后可招募居民入住"
 			},
-			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 116 行 ； 英文名：Android 联网版 2.3.0 日英语言包 chips 115-1 ； Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 46（联网版效果）；另据 combination.txt 第 1 行、chips.txt 第 37 行、chips.txt 第 35 行、chips.txt 第 38 行、combination.txt 第 6 行、chips.txt 第 106 行、chips.txt 第 131 行、chips.txt 第 117 行、chips.txt 第 111 行、chips.txt 第 110 行",
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 116 行 ； 英文名：Android 联网版 2.3.0 日英语言包 chips 115-1 ； Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 46（联网版效果）；另据 combination.txt 第 1 行、chips.txt 第 37 行、chips.txt 第 35 行、chips.txt 第 38 行、combination.txt 第 6 行、chips.txt 第 106 行、chips.txt 第 131 行、chips.txt 第 117 行、chips.txt 第 111 行、chips.txt 第 110 行；DX 相性：Switch v1 xls/English.lproj/combination.txt 编号 0、5；chips.txt 第 53 列、Building._update_combination、Building._updateCombinations、Building.GetParam",
 			"sourceVersion": "Switch v1"
 		},
 		{
@@ -127,13 +131,13 @@
 				"en": "Log Cabin"
 			},
 			"stats": {
-				"partners": "公交车站、道路反光镜、护栏",
-				"minor": "独栋房屋、医院、鱼店、自行车店",
+				"partners": "道路反光镜、公交车站、护栏",
+				"minor": "自行车店、鱼店、独栋房屋、摩托车店、医院、警察局、高级住宅、学校",
 				"attribute": "生活",
 				"bonus": 4,
 				"effect": "建成后可招募居民入住"
 			},
-			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 106 行 ； 英文名：Android 联网版 2.3.0 日英语言包 chips 105-1 ； Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 47（联网版效果）；另据 combination.txt 第 1 行、chips.txt 第 37 行、chips.txt 第 35 行、chips.txt 第 38 行、combination.txt 第 6 行、chips.txt 第 116 行、chips.txt 第 131 行、chips.txt 第 117 行、chips.txt 第 111 行、chips.txt 第 110 行",
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 106 行 ； 英文名：Android 联网版 2.3.0 日英语言包 chips 105-1 ； Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 47（联网版效果）；另据 combination.txt 第 1 行、chips.txt 第 37 行、chips.txt 第 35 行、chips.txt 第 38 行、combination.txt 第 6 行、chips.txt 第 116 行、chips.txt 第 131 行、chips.txt 第 117 行、chips.txt 第 111 行、chips.txt 第 110 行；DX 相性：Switch v1 xls/English.lproj/combination.txt 编号 0、5；chips.txt 第 53 列、Building._update_combination、Building._updateCombinations、Building.GetParam",
 			"sourceVersion": "Switch v1"
 		},
 		{
@@ -145,14 +149,14 @@
 				"en": "Hospital"
 			},
 			"stats": {
-				"partners": "公交车站、道路反光镜、护栏",
-				"minor": "独栋房屋、木屋、鱼店、自行车店",
+				"partners": "道路反光镜、公交车站、护栏",
+				"minor": "木屋、自行车店、鱼店、独栋房屋、摩托车店、警察局、高级住宅、学校",
 				"attribute": "生活",
 				"bonus": 4,
 				"effect": "建成后可招募居民入住",
 				"eventStage": "第10章 对决！！你的队员 第3集（医生）"
 			},
-			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 131 行 ； 英文名：Android 联网版 2.3.0 日英语言包 chips 130-1 ； Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 98（联网版效果）；events.txt ID 450 第3列 0,25,47&0,26,0，第4列 2,89 → 10,98；talk.txt 第 90 段（按 | 分段，从 1 起）；chips.txt ID 98；stage.txt ID 47；stage_group.txt ID 9；另据 combination.txt 第 1 行、chips.txt 第 37 行、chips.txt 第 35 行、chips.txt 第 38 行、combination.txt 第 6 行、chips.txt 第 116 行、chips.txt 第 106 行、chips.txt 第 117 行、chips.txt 第 111 行、chips.txt 第 110 行",
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 131 行 ； 英文名：Android 联网版 2.3.0 日英语言包 chips 130-1 ； Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 98（联网版效果）；events.txt ID 450 第3列 0,25,47&0,26,0，第4列 2,89 → 10,98；talk.txt 第 90 段（按 | 分段，从 1 起）；chips.txt ID 98；stage.txt ID 47；stage_group.txt ID 9；另据 combination.txt 第 1 行、chips.txt 第 37 行、chips.txt 第 35 行、chips.txt 第 38 行、combination.txt 第 6 行、chips.txt 第 116 行、chips.txt 第 106 行、chips.txt 第 117 行、chips.txt 第 111 行、chips.txt 第 110 行；DX 相性：Switch v1 xls/English.lproj/combination.txt 编号 0、5；chips.txt 第 53 列、Building._update_combination、Building._updateCombinations、Building.GetParam",
 			"sourceVersion": "Switch v1"
 		},
 		{
@@ -164,12 +168,13 @@
 				"en": "Motorcycle Store"
 			},
 			"stats": {
-				"partners": "公交车站、道路反光镜、护栏",
+				"partners": "道路反光镜、公交车站、护栏",
 				"attribute": "生活",
 				"bonus": 4,
-				"effect": "建成后可招募居民入住"
+				"effect": "建成后可招募居民入住",
+				"minor": "木屋、自行车店、鱼店、独栋房屋、医院、警察局、高级住宅、学校"
 			},
-			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 117 行 ； 英文名：Android 联网版 2.3.0 日英语言包 chips 116-1 ； Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 164（联网版效果）；另据 combination.txt 第 1 行、chips.txt 第 37 行、chips.txt 第 35 行、chips.txt 第 38 行、combination.txt 第 6 行",
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 117 行 ； 英文名：Android 联网版 2.3.0 日英语言包 chips 116-1 ； Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 164（联网版效果）；另据 combination.txt 第 1 行、chips.txt 第 37 行、chips.txt 第 35 行、chips.txt 第 38 行、combination.txt 第 6 行；DX 相性：Switch v1 xls/English.lproj/combination.txt 编号 0、5；chips.txt 第 53 列、Building._update_combination、Building._updateCombinations、Building.GetParam",
 			"sourceVersion": "Switch v1"
 		},
 		{
@@ -181,14 +186,14 @@
 				"en": "Fish Market"
 			},
 			"stats": {
-				"partners": "公交车站、道路反光镜、护栏",
-				"minor": "独栋房屋、木屋、医院、自行车店",
+				"partners": "道路反光镜、公交车站、护栏",
+				"minor": "木屋、自行车店、独栋房屋、摩托车店、医院、警察局、高级住宅、学校",
 				"attribute": "生活",
 				"bonus": 4,
 				"effect": "建成后可招募居民入住",
 				"eventStage": "第2章 救援！！你的队员 第3集（鱼店店员）"
 			},
-			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 111 行 ； 英文名：Android 联网版 2.3.0 日英语言包 chips 110-1 ； Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 172（联网版效果）；events.txt ID 410 第3列 0,25,7&0,26,0，第4列 2,85 → 10,172；talk.txt 第 86 段（按 | 分段，从 1 起）；chips.txt ID 172；stage.txt ID 7；stage_group.txt ID 1；另据 combination.txt 第 1 行、chips.txt 第 37 行、chips.txt 第 35 行、chips.txt 第 38 行、combination.txt 第 6 行、chips.txt 第 116 行、chips.txt 第 106 行、chips.txt 第 131 行、chips.txt 第 117 行、chips.txt 第 110 行",
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 111 行 ； 英文名：Android 联网版 2.3.0 日英语言包 chips 110-1 ； Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 172（联网版效果）；events.txt ID 410 第3列 0,25,7&0,26,0，第4列 2,85 → 10,172；talk.txt 第 86 段（按 | 分段，从 1 起）；chips.txt ID 172；stage.txt ID 7；stage_group.txt ID 1；另据 combination.txt 第 1 行、chips.txt 第 37 行、chips.txt 第 35 行、chips.txt 第 38 行、combination.txt 第 6 行、chips.txt 第 116 行、chips.txt 第 106 行、chips.txt 第 131 行、chips.txt 第 117 行、chips.txt 第 110 行；DX 相性：Switch v1 xls/English.lproj/combination.txt 编号 0、5；chips.txt 第 53 列、Building._update_combination、Building._updateCombinations、Building.GetParam",
 			"sourceVersion": "Switch v1"
 		},
 		{
@@ -200,13 +205,13 @@
 				"en": "Bike Store"
 			},
 			"stats": {
-				"partners": "公交车站、道路反光镜、护栏",
-				"minor": "独栋房屋、木屋、医院、鱼店",
+				"partners": "道路反光镜、公交车站、护栏",
+				"minor": "木屋、鱼店、独栋房屋、摩托车店、医院、警察局、高级住宅、学校",
 				"attribute": "生活",
 				"bonus": 4,
 				"effect": "建成后可招募居民入住"
 			},
-			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 110 行 ； 英文名：Android 联网版 2.3.0 日英语言包 chips 109-1 ； Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 177（联网版效果）；另据 combination.txt 第 1 行、chips.txt 第 37 行、chips.txt 第 35 行、chips.txt 第 38 行、combination.txt 第 6 行、chips.txt 第 116 行、chips.txt 第 106 行、chips.txt 第 131 行、chips.txt 第 117 行、chips.txt 第 111 行",
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 110 行 ； 英文名：Android 联网版 2.3.0 日英语言包 chips 109-1 ； Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 177（联网版效果）；另据 combination.txt 第 1 行、chips.txt 第 37 行、chips.txt 第 35 行、chips.txt 第 38 行、combination.txt 第 6 行、chips.txt 第 116 行、chips.txt 第 106 行、chips.txt 第 131 行、chips.txt 第 117 行、chips.txt 第 111 行；DX 相性：Switch v1 xls/English.lproj/combination.txt 编号 0、5；chips.txt 第 53 列、Building._update_combination、Building._updateCombinations、Building.GetParam",
 			"sourceVersion": "Switch v1"
 		},
 		{
@@ -218,14 +223,14 @@
 				"en": "Hedgerow"
 			},
 			"stats": {
-				"partners": "澡堂、服装店、电影院、玩具店、旅馆、牧场、餐厅、神社、游乐园、城堡",
-				"minor": "黄色花田、机器人基地",
+				"partners": "牧场、澡堂、服装店、神社、旅馆、书店、餐厅、玩具店、健身房、电影院、城堡、游乐园",
+				"minor": "机器人基地、黄色花田、红色花田",
 				"attribute": "娱乐",
 				"bonus": 4,
 				"effect": "提升周围的娱乐值",
 				"rewardStages": "第13章 危机！？你的队员 第2集"
 			},
-			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 46 行 ； 英文名：Android 联网版 2.3.0 日英语言包 chips 45-1 ； Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 39（联网版效果与关卡）；stage.txt ID 61（10,39）；另据 combination.txt 第 2 行、chips.txt 第 108 行、chips.txt 第 118 行、chips.txt 第 143 行、chips.txt 第 138 行、chips.txt 第 128 行、chips.txt 第 105 行、chips.txt 第 135 行、chips.txt 第 121 行、chips.txt 第 147 行、chips.txt 第 145 行、combination.txt 第 12 行、chips.txt 第 47 行、chips.txt 第 27 行",
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 46 行 ； 英文名：Android 联网版 2.3.0 日英语言包 chips 45-1 ； Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 39（联网版效果与关卡）；stage.txt ID 61（10,39）；另据 combination.txt 第 2 行、chips.txt 第 108 行、chips.txt 第 118 行、chips.txt 第 143 行、chips.txt 第 138 行、chips.txt 第 128 行、chips.txt 第 105 行、chips.txt 第 135 行、chips.txt 第 121 行、chips.txt 第 147 行、chips.txt 第 145 行、combination.txt 第 12 行、chips.txt 第 47 行、chips.txt 第 27 行；DX 相性：Switch v1 xls/English.lproj/combination.txt 编号 1、11；chips.txt 第 53 列、Building._update_combination、Building._updateCombinations、Building.GetParam",
 			"sourceVersion": "Switch v1"
 		},
 		{
@@ -237,14 +242,14 @@
 				"en": "Yellow Flowers"
 			},
 			"stats": {
-				"partners": "澡堂、服装店、电影院、玩具店、旅馆、牧场、餐厅、神社、游乐园、城堡",
-				"minor": "灌木丛、机器人基地",
+				"partners": "牧场、澡堂、服装店、神社、旅馆、书店、餐厅、玩具店、健身房、电影院、城堡、游乐园",
+				"minor": "机器人基地、灌木丛、红色花田",
 				"attribute": "娱乐",
 				"bonus": 4,
 				"effect": "提升周围的娱乐值",
 				"rewardStages": "第15章 别输！！你的队员 第3集"
 			},
-			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 47 行 ； 英文名：Android 联网版 2.3.0 日英语言包 chips 46-1 ； Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 62（联网版效果与关卡）；stage.txt ID 72（10,62）；另据 combination.txt 第 2 行、chips.txt 第 108 行、chips.txt 第 118 行、chips.txt 第 143 行、chips.txt 第 138 行、chips.txt 第 128 行、chips.txt 第 105 行、chips.txt 第 135 行、chips.txt 第 121 行、chips.txt 第 147 行、chips.txt 第 145 行、combination.txt 第 12 行、chips.txt 第 46 行、chips.txt 第 27 行",
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 47 行 ； 英文名：Android 联网版 2.3.0 日英语言包 chips 46-1 ； Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 62（联网版效果与关卡）；stage.txt ID 72（10,62）；另据 combination.txt 第 2 行、chips.txt 第 108 行、chips.txt 第 118 行、chips.txt 第 143 行、chips.txt 第 138 行、chips.txt 第 128 行、chips.txt 第 105 行、chips.txt 第 135 行、chips.txt 第 121 行、chips.txt 第 147 行、chips.txt 第 145 行、combination.txt 第 12 行、chips.txt 第 46 行、chips.txt 第 27 行；DX 相性：Switch v1 xls/English.lproj/combination.txt 编号 1、11；chips.txt 第 53 列、Building._update_combination、Building._updateCombinations、Building.GetParam",
 			"sourceVersion": "Switch v1"
 		},
 		{
@@ -256,12 +261,12 @@
 				"en": "Megabot Base"
 			},
 			"stats": {
-				"partners": "澡堂、服装店、电影院、玩具店、旅馆、牧场、餐厅、神社、游乐园、城堡",
-				"minor": "灌木丛、黄色花田",
+				"partners": "牧场、澡堂、服装店、神社、旅馆、书店、餐厅、玩具店、健身房、电影院、城堡、游乐园",
+				"minor": "灌木丛、黄色花田、红色花田",
 				"attribute": "娱乐",
 				"bonus": 4
 			},
-			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 27 行 ； 英文名：Android 联网版 2.3.0 日英语言包 chips 26-1；另据 combination.txt 第 2 行、chips.txt 第 108 行、chips.txt 第 118 行、chips.txt 第 143 行、chips.txt 第 138 行、chips.txt 第 128 行、chips.txt 第 105 行、chips.txt 第 135 行、chips.txt 第 121 行、chips.txt 第 147 行、chips.txt 第 145 行、combination.txt 第 12 行、chips.txt 第 46 行、chips.txt 第 47 行",
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 27 行 ； 英文名：Android 联网版 2.3.0 日英语言包 chips 26-1；另据 combination.txt 第 2 行、chips.txt 第 108 行、chips.txt 第 118 行、chips.txt 第 143 行、chips.txt 第 138 行、chips.txt 第 128 行、chips.txt 第 105 行、chips.txt 第 135 行、chips.txt 第 121 行、chips.txt 第 147 行、chips.txt 第 145 行、combination.txt 第 12 行、chips.txt 第 46 行、chips.txt 第 47 行；DX 相性：Switch v1 xls/English.lproj/combination.txt 编号 1、11；chips.txt 第 53 列、Building._update_combination、Building._updateCombinations、Building.GetParam",
 			"sourceVersion": "Switch v1"
 		},
 		{
@@ -279,13 +284,13 @@
 				}
 			],
 			"stats": {
-				"partners": "灌木丛、黄色花田、机器人基地",
-				"minor": "服装店、电影院、玩具店、旅馆、牧场、餐厅、神社、游乐园、城堡",
+				"partners": "机器人基地、灌木丛、黄色花田、红色花田",
+				"minor": "牧场、服装店、神社、旅馆、书店、餐厅、玩具店、健身房、电影院、城堡、游乐园",
 				"attribute": "娱乐",
 				"bonus": 4,
 				"effect": "建成后可招募居民入住"
 			},
-			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 108 行 ； 英文名：Android 联网版 2.3.0 日英语言包 chips 107-1 ； Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 103（联网版效果）；另据 combination.txt 第 2 行、chips.txt 第 46 行、chips.txt 第 47 行、chips.txt 第 27 行、combination.txt 第 7 行、chips.txt 第 118 行、chips.txt 第 143 行、chips.txt 第 138 行、chips.txt 第 128 行、chips.txt 第 105 行、chips.txt 第 135 行、chips.txt 第 121 行、chips.txt 第 147 行、chips.txt 第 145 行",
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 108 行 ； 英文名：Android 联网版 2.3.0 日英语言包 chips 107-1 ； Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 103（联网版效果）；另据 combination.txt 第 2 行、chips.txt 第 46 行、chips.txt 第 47 行、chips.txt 第 27 行、combination.txt 第 7 行、chips.txt 第 118 行、chips.txt 第 143 行、chips.txt 第 138 行、chips.txt 第 128 行、chips.txt 第 105 行、chips.txt 第 135 行、chips.txt 第 121 行、chips.txt 第 147 行、chips.txt 第 145 行；DX 相性：Switch v1 xls/English.lproj/combination.txt 编号 1、6；chips.txt 第 53 列、Building._update_combination、Building._updateCombinations、Building.GetParam",
 			"sourceVersion": "Switch v1"
 		},
 		{
@@ -297,14 +302,14 @@
 				"en": "Clothes Store"
 			},
 			"stats": {
-				"partners": "灌木丛、黄色花田、机器人基地",
-				"minor": "澡堂、电影院、玩具店、旅馆、牧场、餐厅、神社、游乐园、城堡",
+				"partners": "机器人基地、灌木丛、黄色花田、红色花田",
+				"minor": "牧场、澡堂、神社、旅馆、书店、餐厅、玩具店、健身房、电影院、城堡、游乐园",
 				"attribute": "娱乐",
 				"bonus": 4,
 				"effect": "建成后可招募居民入住",
 				"eventStage": "第7章 强袭！！红色集团 第2集（商店店员）"
 			},
-			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 118 行 ； 英文名：Android 联网版 2.3.0 日英语言包 chips 117-1 ； Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 105（联网版效果）；events.txt ID 426 第3列 0,25,36&0,26,0，第4列 2,97 → 10,105；talk.txt 第 98 段（按 | 分段，从 1 起）；chips.txt ID 105；stage.txt ID 36；stage_group.txt ID 6；另据 combination.txt 第 2 行、chips.txt 第 46 行、chips.txt 第 47 行、chips.txt 第 27 行、combination.txt 第 7 行、chips.txt 第 108 行、chips.txt 第 143 行、chips.txt 第 138 行、chips.txt 第 128 行、chips.txt 第 105 行、chips.txt 第 135 行、chips.txt 第 121 行、chips.txt 第 147 行、chips.txt 第 145 行",
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 118 行 ； 英文名：Android 联网版 2.3.0 日英语言包 chips 117-1 ； Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 105（联网版效果）；events.txt ID 426 第3列 0,25,36&0,26,0，第4列 2,97 → 10,105；talk.txt 第 98 段（按 | 分段，从 1 起）；chips.txt ID 105；stage.txt ID 36；stage_group.txt ID 6；另据 combination.txt 第 2 行、chips.txt 第 46 行、chips.txt 第 47 行、chips.txt 第 27 行、combination.txt 第 7 行、chips.txt 第 108 行、chips.txt 第 143 行、chips.txt 第 138 行、chips.txt 第 128 行、chips.txt 第 105 行、chips.txt 第 135 行、chips.txt 第 121 行、chips.txt 第 147 行、chips.txt 第 145 行；DX 相性：Switch v1 xls/English.lproj/combination.txt 编号 1、6；chips.txt 第 53 列、Building._update_combination、Building._updateCombinations、Building.GetParam",
 			"sourceVersion": "Switch v1"
 		},
 		{
@@ -316,14 +321,14 @@
 				"en": "Cinema"
 			},
 			"stats": {
-				"partners": "灌木丛、黄色花田、机器人基地",
-				"minor": "澡堂、服装店、玩具店、旅馆、牧场、餐厅、神社、游乐园、城堡",
+				"partners": "机器人基地、灌木丛、黄色花田、红色花田",
+				"minor": "牧场、澡堂、服装店、神社、旅馆、书店、餐厅、玩具店、健身房、城堡、游乐园",
 				"attribute": "娱乐",
 				"bonus": 4,
 				"effect": "建成后可招募居民入住",
 				"eventStage": "第16章 对决！！你的队员 第3集（电影导演）"
 			},
-			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 143 行 ； 英文名：Android 联网版 2.3.0 日英语言包 chips 142-1 ； Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 168（联网版效果）；events.txt ID 480 第3列 0,25,77&0,26,0，第4列 2,91 → 10,168；talk.txt 第 92 段（按 | 分段，从 1 起）；chips.txt ID 168；stage.txt ID 77；stage_group.txt ID 15；另据 combination.txt 第 2 行、chips.txt 第 46 行、chips.txt 第 47 行、chips.txt 第 27 行、combination.txt 第 7 行、chips.txt 第 108 行、chips.txt 第 118 行、chips.txt 第 138 行、chips.txt 第 128 行、chips.txt 第 105 行、chips.txt 第 135 行、chips.txt 第 121 行、chips.txt 第 147 行、chips.txt 第 145 行",
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 143 行 ； 英文名：Android 联网版 2.3.0 日英语言包 chips 142-1 ； Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 168（联网版效果）；events.txt ID 480 第3列 0,25,77&0,26,0，第4列 2,91 → 10,168；talk.txt 第 92 段（按 | 分段，从 1 起）；chips.txt ID 168；stage.txt ID 77；stage_group.txt ID 15；另据 combination.txt 第 2 行、chips.txt 第 46 行、chips.txt 第 47 行、chips.txt 第 27 行、combination.txt 第 7 行、chips.txt 第 108 行、chips.txt 第 118 行、chips.txt 第 138 行、chips.txt 第 128 行、chips.txt 第 105 行、chips.txt 第 135 行、chips.txt 第 121 行、chips.txt 第 147 行、chips.txt 第 145 行；DX 相性：Switch v1 xls/English.lproj/combination.txt 编号 1、6；chips.txt 第 53 列、Building._update_combination、Building._updateCombinations、Building.GetParam",
 			"sourceVersion": "Switch v1"
 		},
 		{
@@ -335,13 +340,13 @@
 				"en": "Toy Store"
 			},
 			"stats": {
-				"partners": "灌木丛、黄色花田、机器人基地",
-				"minor": "澡堂、服装店、电影院、旅馆、牧场、餐厅、神社、游乐园、城堡",
+				"partners": "机器人基地、灌木丛、黄色花田、红色花田",
+				"minor": "牧场、澡堂、服装店、神社、旅馆、书店、餐厅、健身房、电影院、城堡、游乐园",
 				"attribute": "娱乐",
 				"bonus": 4,
 				"effect": "建成后可招募居民入住"
 			},
-			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 138 行 ； 英文名：Android 联网版 2.3.0 日英语言包 chips 137-1 ； Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 160（联网版效果）；另据 combination.txt 第 2 行、chips.txt 第 46 行、chips.txt 第 47 行、chips.txt 第 27 行、combination.txt 第 7 行、chips.txt 第 108 行、chips.txt 第 118 行、chips.txt 第 143 行、chips.txt 第 128 行、chips.txt 第 105 行、chips.txt 第 135 行、chips.txt 第 121 行、chips.txt 第 147 行、chips.txt 第 145 行",
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 138 行 ； 英文名：Android 联网版 2.3.0 日英语言包 chips 137-1 ； Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 160（联网版效果）；另据 combination.txt 第 2 行、chips.txt 第 46 行、chips.txt 第 47 行、chips.txt 第 27 行、combination.txt 第 7 行、chips.txt 第 108 行、chips.txt 第 118 行、chips.txt 第 143 行、chips.txt 第 128 行、chips.txt 第 105 行、chips.txt 第 135 行、chips.txt 第 121 行、chips.txt 第 147 行、chips.txt 第 145 行；DX 相性：Switch v1 xls/English.lproj/combination.txt 编号 1、6；chips.txt 第 53 列、Building._update_combination、Building._updateCombinations、Building.GetParam",
 			"sourceVersion": "Switch v1"
 		},
 		{
@@ -353,13 +358,13 @@
 				"en": "Hot Spring"
 			},
 			"stats": {
-				"partners": "灌木丛、黄色花田、机器人基地",
-				"minor": "澡堂、服装店、电影院、玩具店、牧场、餐厅、神社、游乐园、城堡",
+				"partners": "机器人基地、灌木丛、黄色花田、红色花田",
+				"minor": "牧场、澡堂、服装店、神社、书店、餐厅、玩具店、健身房、电影院、城堡、游乐园",
 				"attribute": "娱乐",
 				"bonus": 4,
 				"effect": "建成后可招募居民入住"
 			},
-			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 128 行 ； 英文名：Android 联网版 2.3.0 日英语言包 chips 127-1 ； Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 169（联网版效果）；另据 combination.txt 第 2 行、chips.txt 第 46 行、chips.txt 第 47 行、chips.txt 第 27 行、combination.txt 第 7 行、chips.txt 第 108 行、chips.txt 第 118 行、chips.txt 第 143 行、chips.txt 第 138 行、chips.txt 第 105 行、chips.txt 第 135 行、chips.txt 第 121 行、chips.txt 第 147 行、chips.txt 第 145 行",
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 128 行 ； 英文名：Android 联网版 2.3.0 日英语言包 chips 127-1 ； Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 169（联网版效果）；另据 combination.txt 第 2 行、chips.txt 第 46 行、chips.txt 第 47 行、chips.txt 第 27 行、combination.txt 第 7 行、chips.txt 第 108 行、chips.txt 第 118 行、chips.txt 第 143 行、chips.txt 第 138 行、chips.txt 第 105 行、chips.txt 第 135 行、chips.txt 第 121 行、chips.txt 第 147 行、chips.txt 第 145 行；DX 相性：Switch v1 xls/English.lproj/combination.txt 编号 1、6；chips.txt 第 53 列、Building._update_combination、Building._updateCombinations、Building.GetParam",
 			"sourceVersion": "Switch v1"
 		},
 		{
@@ -371,14 +376,14 @@
 				"en": "Farm"
 			},
 			"stats": {
-				"partners": "灌木丛、黄色花田、机器人基地",
-				"minor": "澡堂、服装店、电影院、玩具店、旅馆、餐厅、神社、游乐园、城堡",
+				"partners": "机器人基地、灌木丛、黄色花田、红色花田",
+				"minor": "澡堂、服装店、神社、旅馆、书店、餐厅、玩具店、健身房、电影院、城堡、游乐园",
 				"attribute": "娱乐",
 				"bonus": 4,
 				"effect": "建成后可招募居民入住",
 				"eventStage": "第1章 前进！！你的队员 第1集（司令官）"
 			},
-			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 105 行 ； 英文名：Android 联网版 2.3.0 日英语言包 chips 104-1 ； Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 180（联网版效果）；events.txt ID 400 第3列 0,25,0&0,26,0，第4列 2,13 → 10,180；talk.txt 第 14 段（按 | 分段，从 1 起）；chips.txt ID 180；stage.txt ID 0；stage_group.txt ID 0；另据 combination.txt 第 2 行、chips.txt 第 46 行、chips.txt 第 47 行、chips.txt 第 27 行、combination.txt 第 7 行、chips.txt 第 108 行、chips.txt 第 118 行、chips.txt 第 143 行、chips.txt 第 138 行、chips.txt 第 128 行、chips.txt 第 135 行、chips.txt 第 121 行、chips.txt 第 147 行、chips.txt 第 145 行",
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 105 行 ； 英文名：Android 联网版 2.3.0 日英语言包 chips 104-1 ； Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 180（联网版效果）；events.txt ID 400 第3列 0,25,0&0,26,0，第4列 2,13 → 10,180；talk.txt 第 14 段（按 | 分段，从 1 起）；chips.txt ID 180；stage.txt ID 0；stage_group.txt ID 0；另据 combination.txt 第 2 行、chips.txt 第 46 行、chips.txt 第 47 行、chips.txt 第 27 行、combination.txt 第 7 行、chips.txt 第 108 行、chips.txt 第 118 行、chips.txt 第 143 行、chips.txt 第 138 行、chips.txt 第 128 行、chips.txt 第 135 行、chips.txt 第 121 行、chips.txt 第 147 行、chips.txt 第 145 行；DX 相性：Switch v1 xls/English.lproj/combination.txt 编号 1、6；chips.txt 第 53 列、Building._update_combination、Building._updateCombinations、Building.GetParam",
 			"sourceVersion": "Switch v1"
 		},
 		{
@@ -390,14 +395,14 @@
 				"en": "Restaurant"
 			},
 			"stats": {
-				"partners": "灌木丛、黄色花田、机器人基地",
-				"minor": "澡堂、服装店、电影院、玩具店、旅馆、牧场、神社、游乐园、城堡",
+				"partners": "机器人基地、灌木丛、黄色花田、红色花田",
+				"minor": "牧场、澡堂、服装店、神社、旅馆、书店、玩具店、健身房、电影院、城堡、游乐园",
 				"attribute": "娱乐",
 				"bonus": 4,
 				"effect": "建成后可招募居民入住",
 				"eventStage": "第13章 危机！？你的队员 第3集（餐厅店员）"
 			},
-			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 135 行 ； 英文名：Android 联网版 2.3.0 日英语言包 chips 134-1 ； Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 49（联网版效果）；events.txt ID 465 第3列 0,25,62&0,26,0，第4列 2,77 → 10,49；talk.txt 第 78 段（按 | 分段，从 1 起）；chips.txt ID 49；stage.txt ID 62；stage_group.txt ID 12；另据 combination.txt 第 2 行、chips.txt 第 46 行、chips.txt 第 47 行、chips.txt 第 27 行、combination.txt 第 7 行、chips.txt 第 108 行、chips.txt 第 118 行、chips.txt 第 143 行、chips.txt 第 138 行、chips.txt 第 128 行、chips.txt 第 105 行、chips.txt 第 121 行、chips.txt 第 147 行、chips.txt 第 145 行",
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 135 行 ； 英文名：Android 联网版 2.3.0 日英语言包 chips 134-1 ； Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 49（联网版效果）；events.txt ID 465 第3列 0,25,62&0,26,0，第4列 2,77 → 10,49；talk.txt 第 78 段（按 | 分段，从 1 起）；chips.txt ID 49；stage.txt ID 62；stage_group.txt ID 12；另据 combination.txt 第 2 行、chips.txt 第 46 行、chips.txt 第 47 行、chips.txt 第 27 行、combination.txt 第 7 行、chips.txt 第 108 行、chips.txt 第 118 行、chips.txt 第 143 行、chips.txt 第 138 行、chips.txt 第 128 行、chips.txt 第 105 行、chips.txt 第 121 行、chips.txt 第 147 行、chips.txt 第 145 行；DX 相性：Switch v1 xls/English.lproj/combination.txt 编号 1、6；chips.txt 第 53 列、Building._update_combination、Building._updateCombinations、Building.GetParam",
 			"sourceVersion": "Switch v1"
 		},
 		{
@@ -409,13 +414,13 @@
 				"en": "Shrine"
 			},
 			"stats": {
-				"partners": "灌木丛、黄色花田、机器人基地",
-				"minor": "澡堂、服装店、电影院、玩具店、旅馆、牧场、餐厅、游乐园、城堡",
+				"partners": "机器人基地、灌木丛、黄色花田、红色花田",
+				"minor": "牧场、澡堂、服装店、旅馆、书店、餐厅、玩具店、健身房、电影院、城堡、游乐园",
 				"attribute": "娱乐",
 				"bonus": 4,
 				"effect": "建成后可招募居民入住"
 			},
-			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 121 行 ； 英文名：Android 联网版 2.3.0 日英语言包 chips 120-1 ； Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 101（联网版效果）；另据 combination.txt 第 2 行、chips.txt 第 46 行、chips.txt 第 47 行、chips.txt 第 27 行、combination.txt 第 7 行、chips.txt 第 108 行、chips.txt 第 118 行、chips.txt 第 143 行、chips.txt 第 138 行、chips.txt 第 128 行、chips.txt 第 105 行、chips.txt 第 135 行、chips.txt 第 147 行、chips.txt 第 145 行",
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 121 行 ； 英文名：Android 联网版 2.3.0 日英语言包 chips 120-1 ； Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 101（联网版效果）；另据 combination.txt 第 2 行、chips.txt 第 46 行、chips.txt 第 47 行、chips.txt 第 27 行、combination.txt 第 7 行、chips.txt 第 108 行、chips.txt 第 118 行、chips.txt 第 143 行、chips.txt 第 138 行、chips.txt 第 128 行、chips.txt 第 105 行、chips.txt 第 135 行、chips.txt 第 147 行、chips.txt 第 145 行；DX 相性：Switch v1 xls/English.lproj/combination.txt 编号 1、6；chips.txt 第 53 列、Building._update_combination、Building._updateCombinations、Building.GetParam",
 			"sourceVersion": "Switch v1"
 		},
 		{
@@ -427,13 +432,13 @@
 				"en": "Amusement Park"
 			},
 			"stats": {
-				"partners": "灌木丛、黄色花田、机器人基地",
-				"minor": "澡堂、服装店、电影院、玩具店、旅馆、牧场、餐厅、神社、城堡",
+				"partners": "机器人基地、灌木丛、黄色花田、红色花田",
+				"minor": "牧场、澡堂、服装店、神社、旅馆、书店、餐厅、玩具店、健身房、电影院、城堡",
 				"attribute": "娱乐",
 				"bonus": 4,
 				"effect": "建成后可招募居民入住"
 			},
-			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 147 行 ； 英文名：Android 联网版 2.3.0 日英语言包 chips 146-1 ； Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 72（联网版效果）；另据 combination.txt 第 2 行、chips.txt 第 46 行、chips.txt 第 47 行、chips.txt 第 27 行、combination.txt 第 7 行、chips.txt 第 108 行、chips.txt 第 118 行、chips.txt 第 143 行、chips.txt 第 138 行、chips.txt 第 128 行、chips.txt 第 105 行、chips.txt 第 135 行、chips.txt 第 121 行、chips.txt 第 145 行",
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 147 行 ； 英文名：Android 联网版 2.3.0 日英语言包 chips 146-1 ； Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 72（联网版效果）；另据 combination.txt 第 2 行、chips.txt 第 46 行、chips.txt 第 47 行、chips.txt 第 27 行、combination.txt 第 7 行、chips.txt 第 108 行、chips.txt 第 118 行、chips.txt 第 143 行、chips.txt 第 138 行、chips.txt 第 128 行、chips.txt 第 105 行、chips.txt 第 135 行、chips.txt 第 121 行、chips.txt 第 145 行；DX 相性：Switch v1 xls/English.lproj/combination.txt 编号 1、6；chips.txt 第 53 列、Building._update_combination、Building._updateCombinations、Building.GetParam",
 			"sourceVersion": "Switch v1"
 		},
 		{
@@ -445,14 +450,14 @@
 				"en": "Castle"
 			},
 			"stats": {
-				"partners": "灌木丛、黄色花田、机器人基地",
-				"minor": "澡堂、服装店、电影院、玩具店、旅馆、牧场、餐厅、神社、游乐园",
+				"partners": "机器人基地、灌木丛、黄色花田、红色花田",
+				"minor": "牧场、澡堂、服装店、神社、旅馆、书店、餐厅、玩具店、健身房、电影院、游乐园",
 				"attribute": "娱乐",
 				"bonus": 4,
 				"effect": "建成后可招募居民入住",
 				"eventStage": "第17章 决战！！你的队员 第3集（公主）"
 			},
-			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 145 行 ； 英文名：Android 联网版 2.3.0 日英语言包 chips 144-1 ； Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 100（联网版效果）；events.txt ID 485 第3列 0,25,82&0,26,0，第4列 2,93 → 10,100；talk.txt 第 94 段（按 | 分段，从 1 起）；chips.txt ID 100；stage.txt ID 82；stage_group.txt ID 16；另据 combination.txt 第 2 行、chips.txt 第 46 行、chips.txt 第 47 行、chips.txt 第 27 行、combination.txt 第 7 行、chips.txt 第 108 行、chips.txt 第 118 行、chips.txt 第 143 行、chips.txt 第 138 行、chips.txt 第 128 行、chips.txt 第 105 行、chips.txt 第 135 行、chips.txt 第 121 行、chips.txt 第 147 行",
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 145 行 ； 英文名：Android 联网版 2.3.0 日英语言包 chips 144-1 ； Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 100（联网版效果）；events.txt ID 485 第3列 0,25,82&0,26,0，第4列 2,93 → 10,100；talk.txt 第 94 段（按 | 分段，从 1 起）；chips.txt ID 100；stage.txt ID 82；stage_group.txt ID 16；另据 combination.txt 第 2 行、chips.txt 第 46 行、chips.txt 第 47 行、chips.txt 第 27 行、combination.txt 第 7 行、chips.txt 第 108 行、chips.txt 第 118 行、chips.txt 第 143 行、chips.txt 第 138 行、chips.txt 第 128 行、chips.txt 第 105 行、chips.txt 第 135 行、chips.txt 第 121 行、chips.txt 第 147 行；DX 相性：Switch v1 xls/English.lproj/combination.txt 编号 1、6；chips.txt 第 53 列、Building._update_combination、Building._updateCombinations、Building.GetParam",
 			"sourceVersion": "Switch v1"
 		},
 		{
@@ -464,14 +469,14 @@
 				"en": "Streetlight"
 			},
 			"stats": {
-				"partners": "消防局、派出所、手机店、游戏店",
-				"minor": "电线杆、小型金库、小型仓库、中型仓库",
+				"partners": "派出所、消防局、游戏店、手机店、研究所",
+				"minor": "秘密基地、电线杆、信号灯、水务局、火力发电厂、小型金库、中型金库、大型金库、小型仓库、中型仓库、大型仓库、电磁路障",
 				"attribute": "电力",
 				"bonus": 4,
 				"effect": "提升周围的电力值；可建在马路上",
 				"rewardStages": "第4章 袭击！！黑色集团 第1集"
 			},
-			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 33 行 ； 英文名：Android 联网版 2.3.0 日英语言包 chips 32-1 ； Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 36（联网版效果与关卡）；stage.txt ID 15（10,36）；另据 combination.txt 第 4 行、chips.txt 第 120 行、chips.txt 第 115 行、chips.txt 第 140 行、chips.txt 第 126 行、combination.txt 第 14 行、chips.txt 第 34 行、chips.txt 第 96 行、chips.txt 第 100 行、chips.txt 第 102 行",
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 33 行 ； 英文名：Android 联网版 2.3.0 日英语言包 chips 32-1 ； Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 36（联网版效果与关卡）；stage.txt ID 15（10,36）；另据 combination.txt 第 4 行、chips.txt 第 120 行、chips.txt 第 115 行、chips.txt 第 140 行、chips.txt 第 126 行、combination.txt 第 14 行、chips.txt 第 34 行、chips.txt 第 96 行、chips.txt 第 100 行、chips.txt 第 102 行；DX 相性：Switch v1 xls/English.lproj/combination.txt 编号 3、13；chips.txt 第 53 列、Building._update_combination、Building._updateCombinations、Building.GetParam",
 			"sourceVersion": "Switch v1"
 		},
 		{
@@ -483,14 +488,14 @@
 				"en": "Utility Pole"
 			},
 			"stats": {
-				"partners": "消防局、派出所、手机店、游戏店",
-				"minor": "路灯、小型金库、小型仓库、中型仓库",
+				"partners": "派出所、消防局、游戏店、手机店、研究所",
+				"minor": "秘密基地、路灯、信号灯、水务局、火力发电厂、小型金库、中型金库、大型金库、小型仓库、中型仓库、大型仓库、电磁路障",
 				"attribute": "电力",
 				"bonus": 4,
 				"effect": "提升周围的电力值；可建在马路上",
 				"rewardStages": "第5章 特攻！！黄色集团 第4集"
 			},
-			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 34 行 ； 英文名：Android 联网版 2.3.0 日英语言包 chips 33-1 ； Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 120（联网版效果与关卡）；stage.txt ID 28（10,120）；另据 combination.txt 第 4 行、chips.txt 第 120 行、chips.txt 第 115 行、chips.txt 第 140 行、chips.txt 第 126 行、combination.txt 第 14 行、chips.txt 第 33 行、chips.txt 第 96 行、chips.txt 第 100 行、chips.txt 第 102 行",
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 34 行 ； 英文名：Android 联网版 2.3.0 日英语言包 chips 33-1 ； Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 120（联网版效果与关卡）；stage.txt ID 28（10,120）；另据 combination.txt 第 4 行、chips.txt 第 120 行、chips.txt 第 115 行、chips.txt 第 140 行、chips.txt 第 126 行、combination.txt 第 14 行、chips.txt 第 33 行、chips.txt 第 96 行、chips.txt 第 100 行、chips.txt 第 102 行；DX 相性：Switch v1 xls/English.lproj/combination.txt 编号 3、13；chips.txt 第 53 列、Building._update_combination、Building._updateCombinations、Building.GetParam",
 			"sourceVersion": "Switch v1"
 		},
 		{
@@ -508,13 +513,13 @@
 				}
 			],
 			"stats": {
-				"partners": "消防局、派出所、手机店、游戏店",
-				"minor": "路灯、电线杆、小型仓库、中型仓库",
+				"partners": "派出所、消防局、游戏店、手机店、研究所",
+				"minor": "秘密基地、路灯、电线杆、信号灯、水务局、火力发电厂、中型金库、大型金库、小型仓库、中型仓库、大型仓库、电磁路障",
 				"attribute": "电力",
 				"bonus": 4,
 				"eventStage": "第4章 袭击！！黑色集团 第1集（英雄协会会长）"
 			},
-			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 96 行 ； Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 241、242（联网版效果）；events.txt ID 418 第3列 0,25,15&0,26,0，第4列 2,103 → 10,241；talk.txt 第 104 段（按 | 分段，从 1 起）；chips.txt ID 241；stage.txt ID 15；stage_group.txt ID 3；另据 combination.txt 第 4 行、chips.txt 第 120 行、chips.txt 第 115 行、chips.txt 第 140 行、chips.txt 第 126 行、combination.txt 第 14 行、chips.txt 第 33 行、chips.txt 第 34 行、chips.txt 第 100 行、chips.txt 第 102 行",
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 96 行 ； Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 241、242（联网版效果）；events.txt ID 418 第3列 0,25,15&0,26,0，第4列 2,103 → 10,241；talk.txt 第 104 段（按 | 分段，从 1 起）；chips.txt ID 241；stage.txt ID 15；stage_group.txt ID 3；另据 combination.txt 第 4 行、chips.txt 第 120 行、chips.txt 第 115 行、chips.txt 第 140 行、chips.txt 第 126 行、combination.txt 第 14 行、chips.txt 第 33 行、chips.txt 第 34 行、chips.txt 第 100 行、chips.txt 第 102 行；DX 相性：Switch v1 xls/English.lproj/combination.txt 编号 3、13；chips.txt 第 53 列、Building._update_combination、Building._updateCombinations、Building.GetParam",
 			"sourceVersion": "Switch v1"
 		},
 		{
@@ -532,13 +537,13 @@
 				}
 			],
 			"stats": {
-				"partners": "消防局、派出所、手机店、游戏店",
-				"minor": "路灯、电线杆、小型金库、中型仓库",
+				"partners": "派出所、消防局、游戏店、手机店、研究所",
+				"minor": "秘密基地、路灯、电线杆、信号灯、水务局、火力发电厂、小型金库、中型金库、大型金库、中型仓库、大型仓库、电磁路障",
 				"attribute": "电力",
 				"bonus": 4,
 				"eventStage": "第3章 出击！！你的队员 第2集（推销员）"
 			},
-			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 100 行 ； Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 244、245（联网版效果）；events.txt ID 414 第3列 0,25,11&0,26,0，第4列 2,101 → 10,244；talk.txt 第 102 段（按 | 分段，从 1 起）；chips.txt ID 244；stage.txt ID 11；stage_group.txt ID 2；另据 combination.txt 第 4 行、chips.txt 第 120 行、chips.txt 第 115 行、chips.txt 第 140 行、chips.txt 第 126 行、combination.txt 第 14 行、chips.txt 第 33 行、chips.txt 第 34 行、chips.txt 第 96 行、chips.txt 第 102 行",
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 100 行 ； Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 244、245（联网版效果）；events.txt ID 414 第3列 0,25,11&0,26,0，第4列 2,101 → 10,244；talk.txt 第 102 段（按 | 分段，从 1 起）；chips.txt ID 244；stage.txt ID 11；stage_group.txt ID 2；另据 combination.txt 第 4 行、chips.txt 第 120 行、chips.txt 第 115 行、chips.txt 第 140 行、chips.txt 第 126 行、combination.txt 第 14 行、chips.txt 第 33 行、chips.txt 第 34 行、chips.txt 第 96 行、chips.txt 第 102 行；DX 相性：Switch v1 xls/English.lproj/combination.txt 编号 3、13；chips.txt 第 53 列、Building._update_combination、Building._updateCombinations、Building.GetParam",
 			"sourceVersion": "Switch v1"
 		},
 		{
@@ -556,13 +561,13 @@
 				}
 			],
 			"stats": {
-				"partners": "消防局、派出所、手机店、游戏店",
-				"minor": "路灯、电线杆、小型金库、小型仓库",
+				"partners": "派出所、消防局、游戏店、手机店、研究所",
+				"minor": "秘密基地、路灯、电线杆、信号灯、水务局、火力发电厂、小型金库、中型金库、大型金库、小型仓库、大型仓库、电磁路障",
 				"attribute": "电力",
 				"bonus": 4,
 				"effect": "肉储存上限增加 12"
 			},
-			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 102 行 ； 英文名：Android 联网版 2.3.0 日英语言包 chips 101-1 ； Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 246（联网版效果）；另据 combination.txt 第 4 行、chips.txt 第 120 行、chips.txt 第 115 行、chips.txt 第 140 行、chips.txt 第 126 行、combination.txt 第 14 行、chips.txt 第 33 行、chips.txt 第 34 行、chips.txt 第 96 行、chips.txt 第 100 行",
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 102 行 ； 英文名：Android 联网版 2.3.0 日英语言包 chips 101-1 ； Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 246（联网版效果）；另据 combination.txt 第 4 行、chips.txt 第 120 行、chips.txt 第 115 行、chips.txt 第 140 行、chips.txt 第 126 行、combination.txt 第 14 行、chips.txt 第 33 行、chips.txt 第 34 行、chips.txt 第 96 行、chips.txt 第 100 行；DX 相性：Switch v1 xls/English.lproj/combination.txt 编号 3、13；chips.txt 第 53 列、Building._update_combination、Building._updateCombinations、Building.GetParam",
 			"sourceVersion": "Switch v1"
 		},
 		{
@@ -574,13 +579,13 @@
 				"en": "Fire Station"
 			},
 			"stats": {
-				"partners": "路灯、电线杆、小型金库、小型仓库、中型仓库",
-				"minor": "派出所、手机店、游戏店",
+				"partners": "秘密基地、路灯、电线杆、信号灯、水务局、火力发电厂、小型金库、中型金库、大型金库、小型仓库、中型仓库、大型仓库、电磁路障",
+				"minor": "派出所、游戏店、手机店、研究所",
 				"attribute": "电力",
 				"bonus": 4,
 				"effect": "建成后可招募居民入住"
 			},
-			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 120 行 ； 英文名：Android 联网版 2.3.0 日英语言包 chips 119-1 ； Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 99（联网版效果）；另据 combination.txt 第 4 行、chips.txt 第 33 行、chips.txt 第 34 行、chips.txt 第 96 行、chips.txt 第 100 行、chips.txt 第 102 行、combination.txt 第 9 行、chips.txt 第 115 行、chips.txt 第 140 行、chips.txt 第 126 行",
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 120 行 ； 英文名：Android 联网版 2.3.0 日英语言包 chips 119-1 ； Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 99（联网版效果）；另据 combination.txt 第 4 行、chips.txt 第 33 行、chips.txt 第 34 行、chips.txt 第 96 行、chips.txt 第 100 行、chips.txt 第 102 行、combination.txt 第 9 行、chips.txt 第 115 行、chips.txt 第 140 行、chips.txt 第 126 行；DX 相性：Switch v1 xls/English.lproj/combination.txt 编号 3、8；chips.txt 第 53 列、Building._update_combination、Building._updateCombinations、Building.GetParam",
 			"sourceVersion": "Switch v1"
 		},
 		{
@@ -592,13 +597,13 @@
 				"en": "Police Station"
 			},
 			"stats": {
-				"partners": "路灯、电线杆、小型金库、小型仓库、中型仓库",
-				"minor": "消防局、手机店、游戏店",
+				"partners": "秘密基地、路灯、电线杆、信号灯、水务局、火力发电厂、小型金库、中型金库、大型金库、小型仓库、中型仓库、大型仓库、电磁路障",
+				"minor": "消防局、游戏店、手机店、研究所",
 				"attribute": "电力",
 				"bonus": 4,
 				"effect": "建成后可招募居民入住"
 			},
-			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 115 行 ； 英文名：Android 联网版 2.3.0 日英语言包 chips 114-1 ； Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 240（联网版效果）；另据 combination.txt 第 4 行、chips.txt 第 33 行、chips.txt 第 34 行、chips.txt 第 96 行、chips.txt 第 100 行、chips.txt 第 102 行、combination.txt 第 9 行、chips.txt 第 120 行、chips.txt 第 140 行、chips.txt 第 126 行",
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 115 行 ； 英文名：Android 联网版 2.3.0 日英语言包 chips 114-1 ； Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 240（联网版效果）；另据 combination.txt 第 4 行、chips.txt 第 33 行、chips.txt 第 34 行、chips.txt 第 96 行、chips.txt 第 100 行、chips.txt 第 102 行、combination.txt 第 9 行、chips.txt 第 120 行、chips.txt 第 140 行、chips.txt 第 126 行；DX 相性：Switch v1 xls/English.lproj/combination.txt 编号 3、8；chips.txt 第 53 列、Building._update_combination、Building._updateCombinations、Building.GetParam",
 			"sourceVersion": "Switch v1"
 		},
 		{
@@ -610,14 +615,14 @@
 				"en": "Phone Store"
 			},
 			"stats": {
-				"partners": "路灯、电线杆、小型金库、小型仓库、中型仓库",
-				"minor": "消防局、派出所、游戏店",
+				"partners": "秘密基地、路灯、电线杆、信号灯、水务局、火力发电厂、小型金库、中型金库、大型金库、小型仓库、中型仓库、大型仓库、电磁路障",
+				"minor": "派出所、消防局、游戏店、研究所",
 				"attribute": "电力",
 				"bonus": 4,
 				"effect": "建成后可招募居民入住",
 				"eventStage": "第15章 别输！！你的队员 第3集（白领女士）"
 			},
-			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 140 行 ； 英文名：Android 联网版 2.3.0 日英语言包 chips 139-1 ； Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 173（联网版效果）；events.txt ID 475 第3列 0,25,72&0,26,0，第4列 2,99 → 10,173；talk.txt 第 100 段（按 | 分段，从 1 起）；chips.txt ID 173；stage.txt ID 72；stage_group.txt ID 14；另据 combination.txt 第 4 行、chips.txt 第 33 行、chips.txt 第 34 行、chips.txt 第 96 行、chips.txt 第 100 行、chips.txt 第 102 行、combination.txt 第 9 行、chips.txt 第 120 行、chips.txt 第 115 行、chips.txt 第 126 行",
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 140 行 ； 英文名：Android 联网版 2.3.0 日英语言包 chips 139-1 ； Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 173（联网版效果）；events.txt ID 475 第3列 0,25,72&0,26,0，第4列 2,99 → 10,173；talk.txt 第 100 段（按 | 分段，从 1 起）；chips.txt ID 173；stage.txt ID 72；stage_group.txt ID 14；另据 combination.txt 第 4 行、chips.txt 第 33 行、chips.txt 第 34 行、chips.txt 第 96 行、chips.txt 第 100 行、chips.txt 第 102 行、combination.txt 第 9 行、chips.txt 第 120 行、chips.txt 第 115 行、chips.txt 第 126 行；DX 相性：Switch v1 xls/English.lproj/combination.txt 编号 3、8；chips.txt 第 53 列、Building._update_combination、Building._updateCombinations、Building.GetParam",
 			"sourceVersion": "Switch v1"
 		},
 		{
@@ -629,13 +634,13 @@
 				"en": "Game Store"
 			},
 			"stats": {
-				"partners": "路灯、电线杆、小型金库、小型仓库、中型仓库",
-				"minor": "消防局、派出所、手机店",
+				"partners": "秘密基地、路灯、电线杆、信号灯、水务局、火力发电厂、小型金库、中型金库、大型金库、小型仓库、中型仓库、大型仓库、电磁路障",
+				"minor": "派出所、消防局、手机店、研究所",
 				"attribute": "电力",
 				"bonus": 4,
 				"effect": "建成后可招募居民入住"
 			},
-			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 126 行 ； 英文名：Android 联网版 2.3.0 日英语言包 chips 125-1 ； Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 162（联网版效果）；另据 combination.txt 第 4 行、chips.txt 第 33 行、chips.txt 第 34 行、chips.txt 第 96 行、chips.txt 第 100 行、chips.txt 第 102 行、combination.txt 第 9 行、chips.txt 第 120 行、chips.txt 第 115 行、chips.txt 第 140 行",
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 126 行 ； 英文名：Android 联网版 2.3.0 日英语言包 chips 125-1 ； Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 162（联网版效果）；另据 combination.txt 第 4 行、chips.txt 第 33 行、chips.txt 第 34 行、chips.txt 第 96 行、chips.txt 第 100 行、chips.txt 第 102 行、combination.txt 第 9 行、chips.txt 第 120 行、chips.txt 第 115 行、chips.txt 第 140 行；DX 相性：Switch v1 xls/English.lproj/combination.txt 编号 3、8；chips.txt 第 53 列、Building._update_combination、Building._updateCombinations、Building.GetParam",
 			"sourceVersion": "Switch v1"
 		},
 		{
@@ -647,14 +652,14 @@
 				"en": "Tree"
 			},
 			"stats": {
-				"partners": "花店、水族馆、帐篷",
-				"minor": "小树、草丛、木制路障",
+				"partners": "帐篷、花店、水族馆",
+				"minor": "小树、草丛、茂盛草丛、大树、小山、冬季的山、山、木制路障、砖块路障",
 				"attribute": "自然",
 				"bonus": 4,
 				"effect": "提升周围的自然值",
 				"rewardStages": "第10章 对决！！你的队员 第1集"
 			},
-			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 44 行 ； 英文名：Android 联网版 2.3.0 日英语言包 chips 43-1 ； Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 40（联网版效果与关卡）；stage.txt ID 45（10,40）；另据 combination.txt 第 5 行、chips.txt 第 119 行、chips.txt 第 144 行、chips.txt 第 104 行、combination.txt 第 15 行、chips.txt 第 42 行、chips.txt 第 43 行、chips.txt 第 157 行",
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 44 行 ； 英文名：Android 联网版 2.3.0 日英语言包 chips 43-1 ； Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 40（联网版效果与关卡）；stage.txt ID 45（10,40）；另据 combination.txt 第 5 行、chips.txt 第 119 行、chips.txt 第 144 行、chips.txt 第 104 行、combination.txt 第 15 行、chips.txt 第 42 行、chips.txt 第 43 行、chips.txt 第 157 行；DX 相性：Switch v1 xls/English.lproj/combination.txt 编号 4、14；chips.txt 第 53 列、Building._update_combination、Building._updateCombinations、Building.GetParam",
 			"sourceVersion": "Switch v1"
 		},
 		{
@@ -666,14 +671,14 @@
 				"en": "Tiny Tree"
 			},
 			"stats": {
-				"partners": "花店、水族馆、帐篷",
-				"minor": "树、草丛、木制路障",
+				"partners": "帐篷、花店、水族馆",
+				"minor": "草丛、树、茂盛草丛、大树、小山、冬季的山、山、木制路障、砖块路障",
 				"attribute": "自然",
 				"bonus": 4,
 				"effect": "提升周围的自然值",
 				"rewardStages": "第5章 特攻！！黄色集团 第3集"
 			},
-			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 42 行 ； 英文名：Android 联网版 2.3.0 日英语言包 chips 41-1 ； Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 145（联网版效果与关卡）；stage.txt ID 27（10,145）；另据 combination.txt 第 5 行、chips.txt 第 119 行、chips.txt 第 144 行、chips.txt 第 104 行、combination.txt 第 15 行、chips.txt 第 44 行、chips.txt 第 43 行、chips.txt 第 157 行",
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 42 行 ； 英文名：Android 联网版 2.3.0 日英语言包 chips 41-1 ； Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 145（联网版效果与关卡）；stage.txt ID 27（10,145）；另据 combination.txt 第 5 行、chips.txt 第 119 行、chips.txt 第 144 行、chips.txt 第 104 行、combination.txt 第 15 行、chips.txt 第 44 行、chips.txt 第 43 行、chips.txt 第 157 行；DX 相性：Switch v1 xls/English.lproj/combination.txt 编号 4、14；chips.txt 第 53 列、Building._update_combination、Building._updateCombinations、Building.GetParam",
 			"sourceVersion": "Switch v1"
 		},
 		{
@@ -685,14 +690,14 @@
 				"en": "Grassy Clump"
 			},
 			"stats": {
-				"partners": "花店、水族馆、帐篷",
-				"minor": "树、小树、木制路障",
+				"partners": "帐篷、花店、水族馆",
+				"minor": "小树、树、茂盛草丛、大树、小山、冬季的山、山、木制路障、砖块路障",
 				"attribute": "自然",
 				"bonus": 4,
 				"effect": "提升周围的自然值",
 				"rewardStages": "第7章 强袭！！红色集团 第4集"
 			},
-			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 43 行 ； 英文名：Android 联网版 2.3.0 日英语言包 chips 42-1 ； Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 146（联网版效果与关卡）；stage.txt ID 38（10,146）；另据 combination.txt 第 5 行、chips.txt 第 119 行、chips.txt 第 144 行、chips.txt 第 104 行、combination.txt 第 15 行、chips.txt 第 44 行、chips.txt 第 42 行、chips.txt 第 157 行",
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 43 行 ； 英文名：Android 联网版 2.3.0 日英语言包 chips 42-1 ； Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 146（联网版效果与关卡）；stage.txt ID 38（10,146）；另据 combination.txt 第 5 行、chips.txt 第 119 行、chips.txt 第 144 行、chips.txt 第 104 行、combination.txt 第 15 行、chips.txt 第 44 行、chips.txt 第 42 行、chips.txt 第 157 行；DX 相性：Switch v1 xls/English.lproj/combination.txt 编号 4、14；chips.txt 第 53 列、Building._update_combination、Building._updateCombinations、Building.GetParam",
 			"sourceVersion": "Switch v1"
 		},
 		{
@@ -710,13 +715,13 @@
 				}
 			],
 			"stats": {
-				"partners": "花店、水族馆、帐篷",
-				"minor": "树、小树、草丛",
+				"partners": "帐篷、花店、水族馆",
+				"minor": "小树、草丛、树、茂盛草丛、大树、小山、冬季的山、山、砖块路障",
 				"attribute": "自然",
 				"bonus": 4,
 				"effect": "提高建筑耐久度"
 			},
-			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 157 行 ； 英文名：Android 联网版 2.3.0 日英语言包 chips 156-1 ； Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 182（联网版效果）；另据 combination.txt 第 5 行、chips.txt 第 119 行、chips.txt 第 144 行、chips.txt 第 104 行、combination.txt 第 15 行、chips.txt 第 44 行、chips.txt 第 42 行、chips.txt 第 43 行",
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 157 行 ； 英文名：Android 联网版 2.3.0 日英语言包 chips 156-1 ； Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 182（联网版效果）；另据 combination.txt 第 5 行、chips.txt 第 119 行、chips.txt 第 144 行、chips.txt 第 104 行、combination.txt 第 15 行、chips.txt 第 44 行、chips.txt 第 42 行、chips.txt 第 43 行；DX 相性：Switch v1 xls/English.lproj/combination.txt 编号 4、14；chips.txt 第 53 列、Building._update_combination、Building._updateCombinations、Building.GetParam",
 			"sourceVersion": "Switch v1"
 		},
 		{
@@ -728,13 +733,13 @@
 				"en": "Florist"
 			},
 			"stats": {
-				"partners": "树、小树、草丛、木制路障",
-				"minor": "水族馆、帐篷",
+				"partners": "小树、草丛、树、茂盛草丛、大树、小山、冬季的山、山、木制路障、砖块路障",
+				"minor": "帐篷、水族馆",
 				"attribute": "自然",
 				"bonus": 4,
 				"effect": "建成后可招募居民入住"
 			},
-			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 119 行 ； 英文名：Android 联网版 2.3.0 日英语言包 chips 118-1 ； Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 94（联网版效果）；另据 combination.txt 第 5 行、chips.txt 第 44 行、chips.txt 第 42 行、chips.txt 第 43 行、chips.txt 第 157 行、combination.txt 第 10 行、chips.txt 第 144 行、chips.txt 第 104 行",
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 119 行 ； 英文名：Android 联网版 2.3.0 日英语言包 chips 118-1 ； Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 94（联网版效果）；另据 combination.txt 第 5 行、chips.txt 第 44 行、chips.txt 第 42 行、chips.txt 第 43 行、chips.txt 第 157 行、combination.txt 第 10 行、chips.txt 第 144 行、chips.txt 第 104 行；DX 相性：Switch v1 xls/English.lproj/combination.txt 编号 4、9；chips.txt 第 53 列、Building._update_combination、Building._updateCombinations、Building.GetParam",
 			"sourceVersion": "Switch v1"
 		},
 		{
@@ -746,13 +751,13 @@
 				"en": "Aquarium"
 			},
 			"stats": {
-				"partners": "树、小树、草丛、木制路障",
-				"minor": "花店、帐篷",
+				"partners": "小树、草丛、树、茂盛草丛、大树、小山、冬季的山、山、木制路障、砖块路障",
+				"minor": "帐篷、花店",
 				"attribute": "自然",
 				"bonus": 4,
 				"effect": "建成后可招募居民入住"
 			},
-			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 144 行 ； 英文名：Android 联网版 2.3.0 日英语言包 chips 143-1 ； Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 102（联网版效果）；另据 combination.txt 第 5 行、chips.txt 第 44 行、chips.txt 第 42 行、chips.txt 第 43 行、chips.txt 第 157 行、combination.txt 第 10 行、chips.txt 第 119 行、chips.txt 第 104 行",
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 144 行 ； 英文名：Android 联网版 2.3.0 日英语言包 chips 143-1 ； Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 102（联网版效果）；另据 combination.txt 第 5 行、chips.txt 第 44 行、chips.txt 第 42 行、chips.txt 第 43 行、chips.txt 第 157 行、combination.txt 第 10 行、chips.txt 第 119 行、chips.txt 第 104 行；DX 相性：Switch v1 xls/English.lproj/combination.txt 编号 4、9；chips.txt 第 53 列、Building._update_combination、Building._updateCombinations、Building.GetParam",
 			"sourceVersion": "Switch v1"
 		},
 		{
@@ -764,13 +769,13 @@
 				"en": "Tent"
 			},
 			"stats": {
-				"partners": "树、小树、草丛、木制路障",
+				"partners": "小树、草丛、树、茂盛草丛、大树、小山、冬季的山、山、木制路障、砖块路障",
 				"minor": "花店、水族馆",
 				"attribute": "自然",
 				"bonus": 4,
 				"effect": "建成后可招募居民入住"
 			},
-			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 104 行 ； 英文名：Android 联网版 2.3.0 日英语言包 chips 103-1 ； Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 147（联网版效果）；另据 combination.txt 第 5 行、chips.txt 第 44 行、chips.txt 第 42 行、chips.txt 第 43 行、chips.txt 第 157 行、combination.txt 第 10 行、chips.txt 第 119 行、chips.txt 第 144 行",
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 104 行 ； 英文名：Android 联网版 2.3.0 日英语言包 chips 103-1 ； Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 147（联网版效果）；另据 combination.txt 第 5 行、chips.txt 第 44 行、chips.txt 第 42 行、chips.txt 第 43 行、chips.txt 第 157 行、combination.txt 第 10 行、chips.txt 第 119 行、chips.txt 第 144 行；DX 相性：Switch v1 xls/English.lproj/combination.txt 编号 4、9；chips.txt 第 53 列、Building._update_combination、Building._updateCombinations、Building.GetParam",
 			"sourceVersion": "Switch v1"
 		},
 		{
@@ -788,13 +793,13 @@
 				}
 			],
 			"stats": {
-				"partners": "便利店、药店、零食店、百货公司、蛋糕店、面包店、拉面店、蔬菜店、便当店",
-				"attribute": "商业",
+				"partners": "蔬菜店、零食店、便当店、拉面店、便利店、牛肉盖饭店、汽车店、蛋糕店、百货公司、药店、面包店、银行、快餐店、酒店、小酒馆",
+				"attribute": "贸易",
 				"bonus": 2,
 				"effect": "建成后可招募居民入住",
 				"eventStage": "第6章 侵略！！蓝色集团 第3集（咖啡馆店员）"
 			},
-			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 122 行 ； 英文名：Android 联网版 2.3.0 日英语言包 chips 121-1 ； Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 48（联网版效果）；events.txt ID 430 第3列 0,25,32&0,26,0，第4列 2,75 → 10,48；talk.txt 第 76 段（按 | 分段，从 1 起）；chips.txt ID 48；stage.txt ID 32；stage_group.txt ID 5；另据 combination.txt 第 8 行、chips.txt 第 114 行、chips.txt 第 129 行、chips.txt 第 109 行、chips.txt 第 127 行、chips.txt 第 125 行、chips.txt 第 132 行、chips.txt 第 113 行、chips.txt 第 107 行、chips.txt 第 112 行",
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 122 行 ； 英文名：Android 联网版 2.3.0 日英语言包 chips 121-1 ； Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 48（联网版效果）；events.txt ID 430 第3列 0,25,32&0,26,0，第4列 2,75 → 10,48；talk.txt 第 76 段（按 | 分段，从 1 起）；chips.txt ID 48；stage.txt ID 32；stage_group.txt ID 5；另据 combination.txt 第 8 行、chips.txt 第 114 行、chips.txt 第 129 行、chips.txt 第 109 行、chips.txt 第 127 行、chips.txt 第 125 行、chips.txt 第 132 行、chips.txt 第 113 行、chips.txt 第 107 行、chips.txt 第 112 行；DX 相性：Switch v1 xls/English.lproj/combination.txt 编号 7；chips.txt 第 53 列、Building._update_combination、Building._updateCombinations、Building.GetParam",
 			"sourceVersion": "Switch v1"
 		},
 		{
@@ -806,12 +811,12 @@
 				"en": "Convenience Store"
 			},
 			"stats": {
-				"partners": "咖啡店、药店、零食店、百货公司、蛋糕店、面包店、拉面店、蔬菜店、便当店",
-				"attribute": "商业",
+				"partners": "蔬菜店、零食店、便当店、拉面店、咖啡店、牛肉盖饭店、汽车店、蛋糕店、百货公司、药店、面包店、银行、快餐店、酒店、小酒馆",
+				"attribute": "贸易",
 				"bonus": 2,
 				"effect": "建成后可招募居民入住"
 			},
-			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 114 行 ； 英文名：Android 联网版 2.3.0 日英语言包 chips 113-1 ； Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 69（联网版效果）；另据 combination.txt 第 8 行、chips.txt 第 122 行、chips.txt 第 129 行、chips.txt 第 109 行、chips.txt 第 127 行、chips.txt 第 125 行、chips.txt 第 132 行、chips.txt 第 113 行、chips.txt 第 107 行、chips.txt 第 112 行",
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 114 行 ； 英文名：Android 联网版 2.3.0 日英语言包 chips 113-1 ； Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 69（联网版效果）；另据 combination.txt 第 8 行、chips.txt 第 122 行、chips.txt 第 129 行、chips.txt 第 109 行、chips.txt 第 127 行、chips.txt 第 125 行、chips.txt 第 132 行、chips.txt 第 113 行、chips.txt 第 107 行、chips.txt 第 112 行；DX 相性：Switch v1 xls/English.lproj/combination.txt 编号 7；chips.txt 第 53 列、Building._update_combination、Building._updateCombinations、Building.GetParam",
 			"sourceVersion": "Switch v1"
 		},
 		{
@@ -829,13 +834,13 @@
 				}
 			],
 			"stats": {
-				"partners": "咖啡店、便利店、零食店、百货公司、蛋糕店、面包店、拉面店、蔬菜店、便当店",
-				"attribute": "商业",
+				"partners": "蔬菜店、零食店、便当店、拉面店、便利店、咖啡店、牛肉盖饭店、汽车店、蛋糕店、百货公司、面包店、银行、快餐店、酒店、小酒馆",
+				"attribute": "贸易",
 				"bonus": 2,
 				"effect": "建成后可招募居民入住",
 				"eventStage": "第9章 冲啊！！你的队员 第3集（药店店员）"
 			},
-			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 129 行 ； 英文名：Android 联网版 2.3.0 日英语言包 chips 128-1 ； Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 73（联网版效果）；events.txt ID 445 第3列 0,25,22&0,26,0，第4列 2,87 → 10,73；talk.txt 第 88 段（按 | 分段，从 1 起）；chips.txt ID 73；stage.txt ID 22；stage_group.txt ID 8；另据 combination.txt 第 8 行、chips.txt 第 122 行、chips.txt 第 114 行、chips.txt 第 109 行、chips.txt 第 127 行、chips.txt 第 125 行、chips.txt 第 132 行、chips.txt 第 113 行、chips.txt 第 107 行、chips.txt 第 112 行",
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 129 行 ； 英文名：Android 联网版 2.3.0 日英语言包 chips 128-1 ； Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 73（联网版效果）；events.txt ID 445 第3列 0,25,22&0,26,0，第4列 2,87 → 10,73；talk.txt 第 88 段（按 | 分段，从 1 起）；chips.txt ID 73；stage.txt ID 22；stage_group.txt ID 8；另据 combination.txt 第 8 行、chips.txt 第 122 行、chips.txt 第 114 行、chips.txt 第 109 行、chips.txt 第 127 行、chips.txt 第 125 行、chips.txt 第 132 行、chips.txt 第 113 行、chips.txt 第 107 行、chips.txt 第 112 行；DX 相性：Switch v1 xls/English.lproj/combination.txt 编号 7；chips.txt 第 53 列、Building._update_combination、Building._updateCombinations、Building.GetParam",
 			"sourceVersion": "Switch v1"
 		},
 		{
@@ -847,13 +852,13 @@
 				"en": "Candy Store"
 			},
 			"stats": {
-				"partners": "咖啡店、便利店、药店、百货公司、蛋糕店、面包店、拉面店、蔬菜店、便当店",
-				"attribute": "商业",
+				"partners": "蔬菜店、便当店、拉面店、便利店、咖啡店、牛肉盖饭店、汽车店、蛋糕店、百货公司、药店、面包店、银行、快餐店、酒店、小酒馆",
+				"attribute": "贸易",
 				"bonus": 2,
 				"effect": "建成后可招募居民入住",
 				"eventStage": "第1章 前进！！你的队员 第3集（阿南）"
 			},
-			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 109 行 ； 英文名：Android 联网版 2.3.0 日英语言包 chips 108-1 ； Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 104（联网版效果）；events.txt ID 402 第3列 0,25,2&0,26,0，第4列 2,44 → 10,104；talk.txt 第 45 段（按 | 分段，从 1 起）；chips.txt ID 104；stage.txt ID 2；stage_group.txt ID 0；另据 combination.txt 第 8 行、chips.txt 第 122 行、chips.txt 第 114 行、chips.txt 第 129 行、chips.txt 第 127 行、chips.txt 第 125 行、chips.txt 第 132 行、chips.txt 第 113 行、chips.txt 第 107 行、chips.txt 第 112 行",
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 109 行 ； 英文名：Android 联网版 2.3.0 日英语言包 chips 108-1 ； Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 104（联网版效果）；events.txt ID 402 第3列 0,25,2&0,26,0，第4列 2,44 → 10,104；talk.txt 第 45 段（按 | 分段，从 1 起）；chips.txt ID 104；stage.txt ID 2；stage_group.txt ID 0；另据 combination.txt 第 8 行、chips.txt 第 122 行、chips.txt 第 114 行、chips.txt 第 129 行、chips.txt 第 127 行、chips.txt 第 125 行、chips.txt 第 132 行、chips.txt 第 113 行、chips.txt 第 107 行、chips.txt 第 112 行；DX 相性：Switch v1 xls/English.lproj/combination.txt 编号 7；chips.txt 第 53 列、Building._update_combination、Building._updateCombinations、Building.GetParam",
 			"sourceVersion": "Switch v1"
 		},
 		{
@@ -871,12 +876,12 @@
 				}
 			],
 			"stats": {
-				"partners": "咖啡店、便利店、药店、零食店、蛋糕店、面包店、拉面店、蔬菜店、便当店",
-				"attribute": "商业",
+				"partners": "蔬菜店、零食店、便当店、拉面店、便利店、咖啡店、牛肉盖饭店、汽车店、蛋糕店、药店、面包店、银行、快餐店、酒店、小酒馆",
+				"attribute": "贸易",
 				"bonus": 2,
 				"effect": "建成后可招募居民入住"
 			},
-			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 127 行 ； 英文名：Android 联网版 2.3.0 日英语言包 chips 126-1 ； Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 135（联网版效果）；另据 combination.txt 第 8 行、chips.txt 第 122 行、chips.txt 第 114 行、chips.txt 第 129 行、chips.txt 第 109 行、chips.txt 第 125 行、chips.txt 第 132 行、chips.txt 第 113 行、chips.txt 第 107 行、chips.txt 第 112 行",
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 127 行 ； 英文名：Android 联网版 2.3.0 日英语言包 chips 126-1 ； Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 135（联网版效果）；另据 combination.txt 第 8 行、chips.txt 第 122 行、chips.txt 第 114 行、chips.txt 第 129 行、chips.txt 第 109 行、chips.txt 第 125 行、chips.txt 第 132 行、chips.txt 第 113 行、chips.txt 第 107 行、chips.txt 第 112 行；DX 相性：Switch v1 xls/English.lproj/combination.txt 编号 7；chips.txt 第 53 列、Building._update_combination、Building._updateCombinations、Building.GetParam",
 			"sourceVersion": "Switch v1"
 		},
 		{
@@ -888,13 +893,13 @@
 				"en": "Cake Store"
 			},
 			"stats": {
-				"partners": "咖啡店、便利店、药店、零食店、百货公司、面包店、拉面店、蔬菜店、便当店",
-				"attribute": "商业",
+				"partners": "蔬菜店、零食店、便当店、拉面店、便利店、咖啡店、牛肉盖饭店、汽车店、百货公司、药店、面包店、银行、快餐店、酒店、小酒馆",
+				"attribute": "贸易",
 				"bonus": 2,
 				"effect": "建成后可招募居民入住",
 				"eventStage": "第4章 袭击！！黑色集团 第4集（蛋糕店店员）"
 			},
-			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 125 行 ； 英文名：Android 联网版 2.3.0 日英语言包 chips 124-1 ； Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 161（联网版效果）；events.txt ID 433 第3列 0,25,18&0,26,0，第4列 2,79 → 10,161；talk.txt 第 80 段（按 | 分段，从 1 起）；chips.txt ID 161；stage.txt ID 18；stage_group.txt ID 3；另据 combination.txt 第 8 行、chips.txt 第 122 行、chips.txt 第 114 行、chips.txt 第 129 行、chips.txt 第 109 行、chips.txt 第 127 行、chips.txt 第 132 行、chips.txt 第 113 行、chips.txt 第 107 行、chips.txt 第 112 行",
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 125 行 ； 英文名：Android 联网版 2.3.0 日英语言包 chips 124-1 ； Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 161（联网版效果）；events.txt ID 433 第3列 0,25,18&0,26,0，第4列 2,79 → 10,161；talk.txt 第 80 段（按 | 分段，从 1 起）；chips.txt ID 161；stage.txt ID 18；stage_group.txt ID 3；另据 combination.txt 第 8 行、chips.txt 第 122 行、chips.txt 第 114 行、chips.txt 第 129 行、chips.txt 第 109 行、chips.txt 第 127 行、chips.txt 第 132 行、chips.txt 第 113 行、chips.txt 第 107 行、chips.txt 第 112 行；DX 相性：Switch v1 xls/English.lproj/combination.txt 编号 7；chips.txt 第 53 列、Building._update_combination、Building._updateCombinations、Building.GetParam",
 			"sourceVersion": "Switch v1"
 		},
 		{
@@ -906,13 +911,13 @@
 				"en": "Bakery"
 			},
 			"stats": {
-				"partners": "咖啡店、便利店、药店、零食店、百货公司、蛋糕店、拉面店、蔬菜店、便当店",
-				"attribute": "商业",
+				"partners": "蔬菜店、零食店、便当店、拉面店、便利店、咖啡店、牛肉盖饭店、汽车店、蛋糕店、百货公司、药店、银行、快餐店、酒店、小酒馆",
+				"attribute": "贸易",
 				"bonus": 2,
 				"effect": "建成后可招募居民入住",
 				"eventStage": "第11章 惊吓！？你的队员 第3集（面包店店员）"
 			},
-			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 132 行 ； 英文名：Android 联网版 2.3.0 日英语言包 chips 131-1 ； Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 165（联网版效果）；events.txt ID 455 第3列 0,25,52&0,26,0，第4列 2,81 → 10,165；talk.txt 第 82 段（按 | 分段，从 1 起）；chips.txt ID 165；stage.txt ID 52；stage_group.txt ID 10；另据 combination.txt 第 8 行、chips.txt 第 122 行、chips.txt 第 114 行、chips.txt 第 129 行、chips.txt 第 109 行、chips.txt 第 127 行、chips.txt 第 125 行、chips.txt 第 113 行、chips.txt 第 107 行、chips.txt 第 112 行",
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 132 行 ； 英文名：Android 联网版 2.3.0 日英语言包 chips 131-1 ； Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 165（联网版效果）；events.txt ID 455 第3列 0,25,52&0,26,0，第4列 2,81 → 10,165；talk.txt 第 82 段（按 | 分段，从 1 起）；chips.txt ID 165；stage.txt ID 52；stage_group.txt ID 10；另据 combination.txt 第 8 行、chips.txt 第 122 行、chips.txt 第 114 行、chips.txt 第 129 行、chips.txt 第 109 行、chips.txt 第 127 行、chips.txt 第 125 行、chips.txt 第 113 行、chips.txt 第 107 行、chips.txt 第 112 行；DX 相性：Switch v1 xls/English.lproj/combination.txt 编号 7；chips.txt 第 53 列、Building._update_combination、Building._updateCombinations、Building.GetParam",
 			"sourceVersion": "Switch v1"
 		},
 		{
@@ -924,13 +929,13 @@
 				"en": "Noodle Bar"
 			},
 			"stats": {
-				"partners": "咖啡店、便利店、药店、零食店、百货公司、蛋糕店、面包店、蔬菜店、便当店",
-				"attribute": "商业",
+				"partners": "蔬菜店、零食店、便当店、便利店、咖啡店、牛肉盖饭店、汽车店、蛋糕店、百货公司、药店、面包店、银行、快餐店、酒店、小酒馆",
+				"attribute": "贸易",
 				"bonus": 2,
 				"effect": "建成后可招募居民入住",
 				"eventStage": "第7章 强袭！！红色集团 第1集（拉面店店员）"
 			},
-			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 113 行 ； 英文名：Android 联网版 2.3.0 日英语言包 chips 112-1 ； Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 167（联网版效果）；events.txt ID 421 第3列 0,25,35&0,26,0，第4列 2,83 → 10,167；talk.txt 第 84 段（按 | 分段，从 1 起）；chips.txt ID 167；stage.txt ID 35；stage_group.txt ID 6；另据 combination.txt 第 8 行、chips.txt 第 122 行、chips.txt 第 114 行、chips.txt 第 129 行、chips.txt 第 109 行、chips.txt 第 127 行、chips.txt 第 125 行、chips.txt 第 132 行、chips.txt 第 107 行、chips.txt 第 112 行",
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 113 行 ； 英文名：Android 联网版 2.3.0 日英语言包 chips 112-1 ； Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 167（联网版效果）；events.txt ID 421 第3列 0,25,35&0,26,0，第4列 2,83 → 10,167；talk.txt 第 84 段（按 | 分段，从 1 起）；chips.txt ID 167；stage.txt ID 35；stage_group.txt ID 6；另据 combination.txt 第 8 行、chips.txt 第 122 行、chips.txt 第 114 行、chips.txt 第 129 行、chips.txt 第 109 行、chips.txt 第 127 行、chips.txt 第 125 行、chips.txt 第 132 行、chips.txt 第 107 行、chips.txt 第 112 行；DX 相性：Switch v1 xls/English.lproj/combination.txt 编号 7；chips.txt 第 53 列、Building._update_combination、Building._updateCombinations、Building.GetParam",
 			"sourceVersion": "Switch v1"
 		},
 		{
@@ -942,12 +947,12 @@
 				"en": "Greengrocer"
 			},
 			"stats": {
-				"partners": "咖啡店、便利店、药店、零食店、百货公司、蛋糕店、面包店、拉面店、便当店",
-				"attribute": "商业",
+				"partners": "零食店、便当店、拉面店、便利店、咖啡店、牛肉盖饭店、汽车店、蛋糕店、百货公司、药店、面包店、银行、快餐店、酒店、小酒馆",
+				"attribute": "贸易",
 				"bonus": 2,
 				"effect": "建成后可招募居民入住"
 			},
-			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 107 行 ； 英文名：Android 联网版 2.3.0 日英语言包 chips 106-1 ； Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 178（联网版效果）；另据 combination.txt 第 8 行、chips.txt 第 122 行、chips.txt 第 114 行、chips.txt 第 129 行、chips.txt 第 109 行、chips.txt 第 127 行、chips.txt 第 125 行、chips.txt 第 132 行、chips.txt 第 113 行、chips.txt 第 112 行",
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 107 行 ； 英文名：Android 联网版 2.3.0 日英语言包 chips 106-1 ； Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 178（联网版效果）；另据 combination.txt 第 8 行、chips.txt 第 122 行、chips.txt 第 114 行、chips.txt 第 129 行、chips.txt 第 109 行、chips.txt 第 127 行、chips.txt 第 125 行、chips.txt 第 132 行、chips.txt 第 113 行、chips.txt 第 112 行；DX 相性：Switch v1 xls/English.lproj/combination.txt 编号 7；chips.txt 第 53 列、Building._update_combination、Building._updateCombinations、Building.GetParam",
 			"sourceVersion": "Switch v1"
 		},
 		{
@@ -959,13 +964,13 @@
 				"en": "Cafeteria"
 			},
 			"stats": {
-				"partners": "咖啡店、便利店、药店、零食店、百货公司、蛋糕店、面包店、拉面店、蔬菜店",
-				"attribute": "商业",
+				"partners": "蔬菜店、零食店、拉面店、便利店、咖啡店、牛肉盖饭店、汽车店、蛋糕店、百货公司、药店、面包店、银行、快餐店、酒店、小酒馆",
+				"attribute": "贸易",
 				"bonus": 2,
 				"effect": "建成后可招募居民入住",
 				"eventStage": "第3章 出击！！你的队员 第4集（便当店店主）"
 			},
-			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 112 行 ； 英文名：Android 联网版 2.3.0 日英语言包 chips 111-1 ； Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 179（联网版效果）；events.txt ID 416 第3列 0,25,13&0,26,0，第4列 2,73 → 10,179；talk.txt 第 74 段（按 | 分段，从 1 起）；chips.txt ID 179；stage.txt ID 13；stage_group.txt ID 2；另据 combination.txt 第 8 行、chips.txt 第 122 行、chips.txt 第 114 行、chips.txt 第 129 行、chips.txt 第 109 行、chips.txt 第 127 行、chips.txt 第 125 行、chips.txt 第 132 行、chips.txt 第 113 行、chips.txt 第 107 行",
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 112 行 ； 英文名：Android 联网版 2.3.0 日英语言包 chips 111-1 ； Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 179（联网版效果）；events.txt ID 416 第3列 0,25,13&0,26,0，第4列 2,73 → 10,179；talk.txt 第 74 段（按 | 分段，从 1 起）；chips.txt ID 179；stage.txt ID 13；stage_group.txt ID 2；另据 combination.txt 第 8 行、chips.txt 第 122 行、chips.txt 第 114 行、chips.txt 第 129 行、chips.txt 第 109 行、chips.txt 第 127 行、chips.txt 第 125 行、chips.txt 第 132 行、chips.txt 第 113 行、chips.txt 第 107 行；DX 相性：Switch v1 xls/English.lproj/combination.txt 编号 7；chips.txt 第 53 列、Building._update_combination、Building._updateCombinations、Building.GetParam",
 			"sourceVersion": "Switch v1"
 		},
 		{
@@ -984,7 +989,7 @@
 				"effect": "定期产出肉",
 				"rewardStages": "第3章 出击！！你的队员 第4集"
 			},
-			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 186 行 ； 英文名：Android 联网版 2.3.0 日英语言包 chips 185-1 ； Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 50（联网版效果与关卡）；stage.txt ID 13（10,50） ； Android 联网版 2.3.0 日英语言包 xls/combination.txt ID 15（0,50&0,51）； Android 联网版 2.3.0 日英语言包 xls/combination.txt ID 16（0,50&0,175）；另据 combination.txt 第 16 行、chips.txt 第 187 行、combination.txt 第 17 行",
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 186 行 ； 英文名：Android 联网版 2.3.0 日英语言包 chips 185-1 ； Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 50（联网版效果与关卡）；stage.txt ID 13（10,50） ； Android 联网版 2.3.0 日英语言包 xls/combination.txt ID 15（0,50&0,51）； Android 联网版 2.3.0 日英语言包 xls/combination.txt ID 16（0,50&0,175）；另据 combination.txt 第 16 行、chips.txt 第 187 行、combination.txt 第 17 行；DX 相性：Switch v1 xls/English.lproj/combination.txt 编号 15；chips.txt 第 53 列、Building._update_combination、Building._updateCombinations、Building.GetParam",
 			"sourceVersion": "Switch v1"
 		},
 		{
@@ -1003,7 +1008,7 @@
 				"effect": "定期产出金钱",
 				"rewardStages": "第2章 救援！！你的队员 第3集"
 			},
-			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 187 行 ； 英文名：Android 联网版 2.3.0 日英语言包 chips 186-1 ； Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 51（联网版效果与关卡）；stage.txt ID 7（10,51） ； Android 联网版 2.3.0 日英语言包 xls/combination.txt ID 15（0,50&0,51）； Android 联网版 2.3.0 日英语言包 xls/combination.txt ID 18（0,51&0,124）；另据 combination.txt 第 16 行、chips.txt 第 186 行、combination.txt 第 19 行",
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 187 行 ； 英文名：Android 联网版 2.3.0 日英语言包 chips 186-1 ； Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 51（联网版效果与关卡）；stage.txt ID 7（10,51） ； Android 联网版 2.3.0 日英语言包 xls/combination.txt ID 15（0,50&0,51）； Android 联网版 2.3.0 日英语言包 xls/combination.txt ID 18（0,51&0,124）；另据 combination.txt 第 16 行、chips.txt 第 186 行、combination.txt 第 19 行；DX 相性：Switch v1 xls/English.lproj/combination.txt 编号 15；chips.txt 第 53 列、Building._update_combination、Building._updateCombinations、Building.GetParam",
 			"sourceVersion": "Switch v1"
 		},
 		{
@@ -1016,13 +1021,13 @@
 			},
 			"stats": {
 				"partners": "电话亭",
-				"attribute": "商业",
+				"attribute": "贸易",
 				"bonus": 5,
 				"spot": "电话亭（联络景观）",
 				"effect": "定期产出金钱",
 				"rewardStages": "第6章 侵略！！蓝色集团 第1集"
 			},
-			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 188 行 ； 英文名：Android 联网版 2.3.0 日英语言包 chips 187-1 ； Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 261（联网版效果与关卡）；stage.txt ID 30（10,261） ； Android 联网版 2.3.0 日英语言包 xls/combination.txt ID 17（0,261&0,53）；另据 combination.txt 第 18 行、chips.txt 第 189 行",
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 188 行 ； 英文名：Android 联网版 2.3.0 日英语言包 chips 187-1 ； Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 261（联网版效果与关卡）；stage.txt ID 30（10,261） ； Android 联网版 2.3.0 日英语言包 xls/combination.txt ID 17（0,261&0,53）；另据 combination.txt 第 18 行、chips.txt 第 189 行；DX 相性：Switch v1 xls/English.lproj/combination.txt 编号 17；chips.txt 第 53 列、Building._update_combination、Building._updateCombinations、Building.GetParam",
 			"sourceVersion": "Switch v1"
 		},
 		{
@@ -1035,14 +1040,14 @@
 			},
 			"stats": {
 				"partners": "邮筒",
-				"attribute": "商业",
+				"attribute": "贸易",
 				"bonus": 5,
 				"spot": "邮筒（联络景观）",
 				"effect": "定期产出金钱",
 				"rewardStages": "第6章 侵略！！蓝色集团 第2集",
 				"eventStage": "第4章 袭击！！黑色集团 第2集（接线员小姐）"
 			},
-			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 189 行 ； 英文名：Android 联网版 2.3.0 日英语言包 chips 188-1 ； Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 53（联网版效果与关卡）；stage.txt ID 31（10,53） ； Android 联网版 2.3.0 日英语言包 xls/combination.txt ID 17（0,261&0,53）；events.txt ID 423 第3列 0,25,16&0,26,0，第4列 2,115 → 10,53,3；talk.txt 第 116 段（按 | 分段，从 1 起）；chips.txt ID 53；stage.txt ID 16；stage_group.txt ID 3；另据 combination.txt 第 18 行、chips.txt 第 188 行",
+			"source": "Switch 版游戏数据：xls/English.lproj/chips.txt 第 189 行 ； 英文名：Android 联网版 2.3.0 日英语言包 chips 188-1 ； Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 53（联网版效果与关卡）；stage.txt ID 31（10,53） ； Android 联网版 2.3.0 日英语言包 xls/combination.txt ID 17（0,261&0,53）；events.txt ID 423 第3列 0,25,16&0,26,0，第4列 2,115 → 10,53,3；talk.txt 第 116 段（按 | 分段，从 1 起）；chips.txt ID 53；stage.txt ID 16；stage_group.txt ID 3；另据 combination.txt 第 18 行、chips.txt 第 188 行；DX 相性：Switch v1 xls/English.lproj/combination.txt 编号 17；chips.txt 第 53 列、Building._update_combination、Building._updateCombinations、Building.GetParam",
 			"sourceVersion": "Switch v1"
 		},
 		{
@@ -1056,9 +1061,13 @@
 			"category": "关卡奖励设施",
 			"stats": {
 				"effect": "提升周围的自然值",
-				"rewardStages": "第17章 决战！！你的队员 第1集"
+				"rewardStages": "第17章 决战！！你的队员 第1集",
+				"partners": "帐篷、花店、水族馆",
+				"minor": "小树、草丛、树、茂盛草丛、小山、冬季的山、山、木制路障、砖块路障",
+				"attribute": "自然",
+				"bonus": 4
 			},
-			"source": "Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 52；stage.txt ID 80（10,52）",
+			"source": "Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 52；stage.txt ID 80（10,52）；DX 相性：Switch v1 xls/English.lproj/combination.txt 编号 4、14；chips.txt 第 53 列、Building._update_combination、Building._updateCombinations、Building.GetParam",
 			"sourceVersion": "Android 2.3.0",
 			"unlock": {
 				"zh-Hans": "通关奖励：第17章 决战！！你的队员 第1集。"
@@ -1075,9 +1084,13 @@
 			"category": "关卡奖励设施",
 			"stats": {
 				"effect": "提升周围的娱乐值",
-				"rewardStages": "第16章 对决！！你的队员 第1集"
+				"rewardStages": "第16章 对决！！你的队员 第1集",
+				"partners": "牧场、澡堂、服装店、神社、旅馆、书店、餐厅、玩具店、健身房、电影院、城堡、游乐园",
+				"minor": "机器人基地、灌木丛、黄色花田",
+				"attribute": "娱乐",
+				"bonus": 4
 			},
-			"source": "Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 63；stage.txt ID 75（10,63）",
+			"source": "Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 63；stage.txt ID 75（10,63）；DX 相性：Switch v1 xls/English.lproj/combination.txt 编号 1、11；chips.txt 第 53 列、Building._update_combination、Building._updateCombinations、Building.GetParam",
 			"sourceVersion": "Android 2.3.0",
 			"unlock": {
 				"zh-Hans": "通关奖励：第16章 对决！！你的队员 第1集。"
@@ -1489,9 +1502,13 @@
 			"category": "关卡奖励设施",
 			"stats": {
 				"effect": "提升周围的电力值；可建在马路上",
-				"rewardStages": "第10章 对决！！你的队员 第4集"
+				"rewardStages": "第10章 对决！！你的队员 第4集",
+				"partners": "派出所、消防局、游戏店、手机店、研究所",
+				"minor": "秘密基地、路灯、电线杆、水务局、火力发电厂、小型金库、中型金库、大型金库、小型仓库、中型仓库、大型仓库、电磁路障",
+				"attribute": "电力",
+				"bonus": 4
 			},
-			"source": "Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 119；stage.txt ID 48（10,119）",
+			"source": "Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 119；stage.txt ID 48（10,119）；DX 相性：Switch v1 xls/English.lproj/combination.txt 编号 3、13；chips.txt 第 53 列、Building._update_combination、Building._updateCombinations、Building.GetParam",
 			"sourceVersion": "Android 2.3.0",
 			"unlock": {
 				"zh-Hans": "通关奖励：第10章 对决！！你的队员 第4集。"
@@ -1658,9 +1675,13 @@
 			"category": "关卡奖励设施",
 			"stats": {
 				"effect": "提升周围的自然值",
-				"rewardStages": "第11章 惊吓！？你的队员 第2集"
+				"rewardStages": "第11章 惊吓！？你的队员 第2集",
+				"partners": "帐篷、花店、水族馆",
+				"minor": "小树、草丛、树、大树、小山、冬季的山、山、木制路障、砖块路障",
+				"attribute": "自然",
+				"bonus": 4
 			},
-			"source": "Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 143；stage.txt ID 51（10,143）",
+			"source": "Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 143；stage.txt ID 51（10,143）；DX 相性：Switch v1 xls/English.lproj/combination.txt 编号 4、14；chips.txt 第 53 列、Building._update_combination、Building._updateCombinations、Building.GetParam",
 			"sourceVersion": "Android 2.3.0",
 			"unlock": {
 				"zh-Hans": "通关奖励：第11章 惊吓！？你的队员 第2集。"
@@ -2069,9 +2090,13 @@
 			],
 			"category": "招募建筑",
 			"stats": {
-				"effect": "建成后可招募居民入住"
+				"effect": "建成后可招募居民入住",
+				"partners": "道路反光镜、公交车站、护栏",
+				"minor": "木屋、自行车店、鱼店、独栋房屋、摩托车店、医院、高级住宅、学校",
+				"attribute": "生活",
+				"bonus": 4
 			},
-			"source": "Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 91",
+			"source": "Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 91；DX 相性：Switch v1 xls/English.lproj/combination.txt 编号 0、5；chips.txt 第 53 列、Building._update_combination、Building._updateCombinations、Building.GetParam",
 			"sourceVersion": "Android 2.3.0"
 		},
 		{
@@ -2085,9 +2110,12 @@
 			"category": "招募建筑",
 			"stats": {
 				"effect": "建成后可招募居民入住",
-				"eventStage": "第12章 突击！！你的队员 第3集（实业家）"
+				"eventStage": "第12章 突击！！你的队员 第3集（实业家）",
+				"partners": "蔬菜店、零食店、便当店、拉面店、便利店、咖啡店、牛肉盖饭店、汽车店、蛋糕店、百货公司、药店、面包店、快餐店、酒店、小酒馆",
+				"attribute": "贸易",
+				"bonus": 2
 			},
-			"source": "Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 96；events.txt ID 460 第3列 0,25,57&0,26,0，第4列 2,95 → 10,96；talk.txt 第 96 段（按 | 分段，从 1 起）；chips.txt ID 96；stage.txt ID 57；stage_group.txt ID 11",
+			"source": "Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 96；events.txt ID 460 第3列 0,25,57&0,26,0，第4列 2,95 → 10,96；talk.txt 第 96 段（按 | 分段，从 1 起）；chips.txt ID 96；stage.txt ID 57；stage_group.txt ID 11；DX 相性：Switch v1 xls/English.lproj/combination.txt 编号 7；chips.txt 第 53 列、Building._update_combination、Building._updateCombinations、Building.GetParam",
 			"sourceVersion": "Android 2.3.0"
 		},
 		{
@@ -2100,9 +2128,13 @@
 			},
 			"category": "招募建筑",
 			"stats": {
-				"effect": "建成后可招募居民入住"
+				"effect": "建成后可招募居民入住",
+				"partners": "道路反光镜、公交车站、护栏",
+				"minor": "木屋、自行车店、鱼店、独栋房屋、摩托车店、医院、警察局、高级住宅",
+				"attribute": "生活",
+				"bonus": 4
 			},
-			"source": "Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 133",
+			"source": "Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 133；DX 相性：Switch v1 xls/English.lproj/combination.txt 编号 0、5；chips.txt 第 53 列、Building._update_combination、Building._updateCombinations、Building.GetParam",
 			"sourceVersion": "Android 2.3.0"
 		},
 		{
@@ -2121,9 +2153,13 @@
 			],
 			"category": "招募建筑",
 			"stats": {
-				"effect": "建成后可招募居民入住"
+				"effect": "建成后可招募居民入住",
+				"partners": "道路反光镜、公交车站、护栏",
+				"minor": "木屋、自行车店、鱼店、独栋房屋、摩托车店、医院、警察局、学校",
+				"attribute": "生活",
+				"bonus": 4
 			},
-			"source": "Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 148",
+			"source": "Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 148；DX 相性：Switch v1 xls/English.lproj/combination.txt 编号 0、5；chips.txt 第 53 列、Building._update_combination、Building._updateCombinations、Building.GetParam",
 			"sourceVersion": "Android 2.3.0"
 		},
 		{
@@ -2136,9 +2172,13 @@
 			},
 			"category": "招募建筑",
 			"stats": {
-				"effect": "建成后可招募居民入住"
+				"effect": "建成后可招募居民入住",
+				"partners": "机器人基地、灌木丛、黄色花田、红色花田",
+				"minor": "牧场、澡堂、服装店、神社、旅馆、书店、餐厅、玩具店、电影院、城堡、游乐园",
+				"attribute": "娱乐",
+				"bonus": 4
 			},
-			"source": "Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 163",
+			"source": "Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 163；DX 相性：Switch v1 xls/English.lproj/combination.txt 编号 1、6；chips.txt 第 53 列、Building._update_combination、Building._updateCombinations、Building.GetParam",
 			"sourceVersion": "Android 2.3.0"
 		},
 		{
@@ -2151,9 +2191,12 @@
 			},
 			"category": "招募建筑",
 			"stats": {
-				"effect": "建成后可招募居民入住"
+				"effect": "建成后可招募居民入住",
+				"partners": "蔬菜店、零食店、便当店、拉面店、便利店、咖啡店、牛肉盖饭店、汽车店、蛋糕店、百货公司、药店、面包店、银行、酒店、小酒馆",
+				"attribute": "贸易",
+				"bonus": 2
 			},
-			"source": "Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 166",
+			"source": "Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 166；DX 相性：Switch v1 xls/English.lproj/combination.txt 编号 7；chips.txt 第 53 列、Building._update_combination、Building._updateCombinations、Building.GetParam",
 			"sourceVersion": "Android 2.3.0"
 		},
 		{
@@ -2172,9 +2215,12 @@
 			],
 			"category": "招募建筑",
 			"stats": {
-				"effect": "建成后可招募居民入住"
+				"effect": "建成后可招募居民入住",
+				"partners": "蔬菜店、零食店、便当店、拉面店、便利店、咖啡店、汽车店、蛋糕店、百货公司、药店、面包店、银行、快餐店、酒店、小酒馆",
+				"attribute": "贸易",
+				"bonus": 2
 			},
-			"source": "Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 170",
+			"source": "Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 170；DX 相性：Switch v1 xls/English.lproj/combination.txt 编号 7；chips.txt 第 53 列、Building._update_combination、Building._updateCombinations、Building.GetParam",
 			"sourceVersion": "Android 2.3.0"
 		},
 		{
@@ -2187,9 +2233,12 @@
 			},
 			"category": "招募建筑",
 			"stats": {
-				"effect": "建成后可招募居民入住"
+				"effect": "建成后可招募居民入住",
+				"partners": "蔬菜店、零食店、便当店、拉面店、便利店、咖啡店、牛肉盖饭店、汽车店、蛋糕店、百货公司、药店、面包店、银行、快餐店、酒店",
+				"attribute": "贸易",
+				"bonus": 2
 			},
-			"source": "Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 171",
+			"source": "Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 171；DX 相性：Switch v1 xls/English.lproj/combination.txt 编号 7；chips.txt 第 53 列、Building._update_combination、Building._updateCombinations、Building.GetParam",
 			"sourceVersion": "Android 2.3.0"
 		},
 		{
@@ -2202,9 +2251,13 @@
 			},
 			"category": "招募建筑",
 			"stats": {
-				"effect": "建成后可招募居民入住"
+				"effect": "建成后可招募居民入住",
+				"partners": "秘密基地、路灯、电线杆、信号灯、水务局、火力发电厂、小型金库、中型金库、大型金库、小型仓库、中型仓库、大型仓库、电磁路障",
+				"minor": "派出所、消防局、游戏店、手机店",
+				"attribute": "电力",
+				"bonus": 4
 			},
-			"source": "Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 174",
+			"source": "Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 174；DX 相性：Switch v1 xls/English.lproj/combination.txt 编号 3、8；chips.txt 第 53 列、Building._update_combination、Building._updateCombinations、Building.GetParam",
 			"sourceVersion": "Android 2.3.0"
 		},
 		{
@@ -2223,9 +2276,12 @@
 			],
 			"category": "招募建筑",
 			"stats": {
-				"effect": "建成后可招募居民入住"
+				"effect": "建成后可招募居民入住",
+				"partners": "蔬菜店、零食店、便当店、拉面店、便利店、咖啡店、牛肉盖饭店、蛋糕店、百货公司、药店、面包店、银行、快餐店、酒店、小酒馆",
+				"attribute": "贸易",
+				"bonus": 2
 			},
-			"source": "Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 176",
+			"source": "Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 176；DX 相性：Switch v1 xls/English.lproj/combination.txt 编号 7；chips.txt 第 53 列、Building._update_combination、Building._updateCombinations、Building.GetParam",
 			"sourceVersion": "Android 2.3.0"
 		},
 		{
@@ -2238,9 +2294,13 @@
 			},
 			"category": "招募建筑",
 			"stats": {
-				"effect": "建成后可招募居民入住"
+				"effect": "建成后可招募居民入住",
+				"partners": "机器人基地、灌木丛、黄色花田、红色花田",
+				"minor": "牧场、澡堂、服装店、神社、旅馆、餐厅、玩具店、健身房、电影院、城堡、游乐园",
+				"attribute": "娱乐",
+				"bonus": 4
 			},
-			"source": "Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 181",
+			"source": "Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 181；DX 相性：Switch v1 xls/English.lproj/combination.txt 编号 1、6；chips.txt 第 53 列、Building._update_combination、Building._updateCombinations、Building.GetParam",
 			"sourceVersion": "Android 2.3.0"
 		},
 		{
@@ -2254,9 +2314,12 @@
 			"category": "招募建筑",
 			"stats": {
 				"effect": "建成后可招募居民入住",
-				"eventStage": "第14章 千钧一发！？你的队员 第3集（酒店经营者）"
+				"eventStage": "第14章 千钧一发！？你的队员 第3集（酒店经营者）",
+				"partners": "蔬菜店、零食店、便当店、拉面店、便利店、咖啡店、牛肉盖饭店、汽车店、蛋糕店、百货公司、药店、面包店、银行、快餐店、小酒馆",
+				"attribute": "贸易",
+				"bonus": 2
 			},
-			"source": "Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 258；events.txt ID 470 第3列 0,25,67&0,26,0，第4列 2,105 → 10,258；talk.txt 第 106 段（按 | 分段，从 1 起）；chips.txt ID 258；stage.txt ID 67；stage_group.txt ID 13",
+			"source": "Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 258；events.txt ID 470 第3列 0,25,67&0,26,0，第4列 2,105 → 10,258；talk.txt 第 106 段（按 | 分段，从 1 起）；chips.txt ID 258；stage.txt ID 67；stage_group.txt ID 13；DX 相性：Switch v1 xls/English.lproj/combination.txt 编号 7；chips.txt 第 53 列、Building._update_combination、Building._updateCombinations、Building.GetParam",
 			"sourceVersion": "Android 2.3.0"
 		},
 		{
@@ -2292,9 +2355,13 @@
 			],
 			"category": "电力设施",
 			"stats": {
-				"effect": "提升周围的电力值"
+				"effect": "提升周围的电力值",
+				"partners": "派出所、消防局、游戏店、手机店、研究所",
+				"minor": "秘密基地、路灯、电线杆、信号灯、火力发电厂、小型金库、中型金库、大型金库、小型仓库、中型仓库、大型仓库、电磁路障",
+				"attribute": "电力",
+				"bonus": 4
 			},
-			"source": "Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 110",
+			"source": "Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 110；DX 相性：Switch v1 xls/English.lproj/combination.txt 编号 3、13；chips.txt 第 53 列、Building._update_combination、Building._updateCombinations、Building.GetParam",
 			"sourceVersion": "Android 2.3.0"
 		},
 		{
@@ -2307,9 +2374,13 @@
 			},
 			"category": "电力设施",
 			"stats": {
-				"effect": "提升周围的电力值"
+				"effect": "提升周围的电力值",
+				"partners": "派出所、消防局、游戏店、手机店、研究所",
+				"minor": "秘密基地、路灯、电线杆、信号灯、水务局、小型金库、中型金库、大型金库、小型仓库、中型仓库、大型仓库、电磁路障",
+				"attribute": "电力",
+				"bonus": 4
 			},
-			"source": "Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 137",
+			"source": "Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 137；DX 相性：Switch v1 xls/English.lproj/combination.txt 编号 3、13；chips.txt 第 53 列、Building._update_combination、Building._updateCombinations、Building.GetParam",
 			"sourceVersion": "Android 2.3.0"
 		},
 		{
@@ -2328,9 +2399,13 @@
 			],
 			"category": "自然景观",
 			"stats": {
-				"effect": "提升周围的自然值"
+				"effect": "提升周围的自然值",
+				"partners": "帐篷、花店、水族馆",
+				"minor": "小树、草丛、树、茂盛草丛、大树、冬季的山、山、木制路障、砖块路障",
+				"attribute": "自然",
+				"bonus": 4
 			},
-			"source": "Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 70",
+			"source": "Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 70；DX 相性：Switch v1 xls/English.lproj/combination.txt 编号 4、14；chips.txt 第 53 列、Building._update_combination、Building._updateCombinations、Building.GetParam",
 			"sourceVersion": "Android 2.3.0"
 		},
 		{
@@ -2349,9 +2424,13 @@
 			],
 			"category": "自然景观",
 			"stats": {
-				"effect": "提升周围的自然值"
+				"effect": "提升周围的自然值",
+				"partners": "帐篷、花店、水族馆",
+				"minor": "小树、草丛、树、茂盛草丛、大树、小山、冬季的山、木制路障、砖块路障",
+				"attribute": "自然",
+				"bonus": 4
 			},
-			"source": "Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 71",
+			"source": "Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 71；DX 相性：Switch v1 xls/English.lproj/combination.txt 编号 4、14；chips.txt 第 53 列、Building._update_combination、Building._updateCombinations、Building.GetParam",
 			"sourceVersion": "Android 2.3.0"
 		},
 		{
@@ -2370,9 +2449,13 @@
 			],
 			"category": "自然景观",
 			"stats": {
-				"effect": "提升周围的自然值"
+				"effect": "提升周围的自然值",
+				"partners": "帐篷、花店、水族馆",
+				"minor": "小树、草丛、树、茂盛草丛、大树、小山、山、木制路障、砖块路障",
+				"attribute": "自然",
+				"bonus": 4
 			},
-			"source": "Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 255",
+			"source": "Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 255；DX 相性：Switch v1 xls/English.lproj/combination.txt 编号 4、14；chips.txt 第 53 列、Building._update_combination、Building._updateCombinations、Building.GetParam",
 			"sourceVersion": "Android 2.3.0"
 		},
 		{
@@ -2448,9 +2531,13 @@
 			],
 			"category": "建筑维护",
 			"stats": {
-				"effect": "提高建筑耐久度"
+				"effect": "提高建筑耐久度",
+				"partners": "帐篷、花店、水族馆",
+				"minor": "小树、草丛、树、茂盛草丛、大树、小山、冬季的山、山、木制路障",
+				"attribute": "自然",
+				"bonus": 4
 			},
-			"source": "Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 183",
+			"source": "Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 183；DX 相性：Switch v1 xls/English.lproj/combination.txt 编号 4、14；chips.txt 第 53 列、Building._update_combination、Building._updateCombinations、Building.GetParam",
 			"sourceVersion": "Android 2.3.0"
 		},
 		{
@@ -2463,9 +2550,13 @@
 			},
 			"category": "建筑维护",
 			"stats": {
-				"effect": "提高建筑耐久度"
+				"effect": "提高建筑耐久度",
+				"partners": "派出所、消防局、游戏店、手机店、研究所",
+				"minor": "秘密基地、路灯、电线杆、信号灯、水务局、火力发电厂、小型金库、中型金库、大型金库、小型仓库、中型仓库、大型仓库",
+				"attribute": "电力",
+				"bonus": 4
 			},
-			"source": "Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 185",
+			"source": "Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 185；DX 相性：Switch v1 xls/English.lproj/combination.txt 编号 3、13；chips.txt 第 53 列、Building._update_combination、Building._updateCombinations、Building.GetParam",
 			"sourceVersion": "Android 2.3.0"
 		},
 		{
@@ -2484,9 +2575,13 @@
 			],
 			"category": "储存设施",
 			"stats": {
-				"effect": "金钱储存上限增加 1200"
+				"effect": "金钱储存上限增加 1200",
+				"partners": "派出所、消防局、游戏店、手机店、研究所",
+				"minor": "秘密基地、路灯、电线杆、信号灯、水务局、火力发电厂、小型金库、大型金库、小型仓库、中型仓库、大型仓库、电磁路障",
+				"attribute": "电力",
+				"bonus": 4
 			},
-			"source": "Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 243",
+			"source": "Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 243；DX 相性：Switch v1 xls/English.lproj/combination.txt 编号 3、13；chips.txt 第 53 列、Building._update_combination、Building._updateCombinations、Building.GetParam",
 			"sourceVersion": "Android 2.3.0"
 		},
 		{
@@ -2505,9 +2600,13 @@
 			],
 			"category": "储存设施",
 			"stats": {
-				"effect": "金钱储存上限增加 5500"
+				"effect": "金钱储存上限增加 5500",
+				"partners": "派出所、消防局、游戏店、手机店、研究所",
+				"minor": "秘密基地、路灯、电线杆、信号灯、水务局、火力发电厂、小型金库、中型金库、小型仓库、中型仓库、大型仓库、电磁路障",
+				"attribute": "电力",
+				"bonus": 4
 			},
-			"source": "Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 247",
+			"source": "Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 247；DX 相性：Switch v1 xls/English.lproj/combination.txt 编号 3、13；chips.txt 第 53 列、Building._update_combination、Building._updateCombinations、Building.GetParam",
 			"sourceVersion": "Android 2.3.0"
 		},
 		{
@@ -2526,9 +2625,13 @@
 			],
 			"category": "储存设施",
 			"stats": {
-				"effect": "肉储存上限增加 55"
+				"effect": "肉储存上限增加 55",
+				"partners": "派出所、消防局、游戏店、手机店、研究所",
+				"minor": "秘密基地、路灯、电线杆、信号灯、水务局、火力发电厂、小型金库、中型金库、大型金库、小型仓库、中型仓库、电磁路障",
+				"attribute": "电力",
+				"bonus": 4
 			},
-			"source": "Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 248",
+			"source": "Android 联网版 2.3.0 日英语言包 xls/chips.txt ID 248；DX 相性：Switch v1 xls/English.lproj/combination.txt 编号 3、13；chips.txt 第 53 列、Building._update_combination、Building._updateCombinations、Building.GetParam",
 			"sourceVersion": "Android 2.3.0"
 		},
 		{

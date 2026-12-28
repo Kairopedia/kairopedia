@@ -38,6 +38,8 @@ it('lets the others stand apart when one building reaches them all', () => {
 	const line = [tile('a', 0, 0), tile('b', 2, 0), tile('c', 4, 0)]
 	expect(members(square(3), abc, line)).toEqual([])
 	expect(members(hub, abc, line)).toEqual([[0, 1, 2]])
+	expect(members({ ...hub, hub: 'first' }, abc, line)).toEqual([])
+	expect(members({ ...hub, hub: 'first' }, combo('b', 'a', 'c'), line)).toEqual([[0, 1, 2]])
 	expect(members(hub, abc, [tile('a', 2, 0), tile('b', 0, 0), tile('c', 4, 0)])).toEqual([[0, 1, 2]])
 	expect(members(hub, abc, [tile('a', 0, 0), tile('b', 2, 0), tile('c', 5, 0)])).toEqual([])
 	// The range starts at the edges of a large building.
@@ -72,6 +74,14 @@ it('counts a combo once however many pieces could fill the same slot', () => {
 	expect(count(tile('bath', 0, 0), tile('oak', 1, 0), tile('pine', 0, 1), tile('bath', 1, 1))).toBe(2)
 })
 
+it('counts every neighbouring pair once even when both slots accept the same pieces', () => {
+	const range: ComboRange = { kind: 'square', pairs: true, side: 3, ...text }
+	const tiles = [tile('a', 0, 0), tile('b', 2, 0), tile('a', 3, 0), tile('a', 4, 0)]
+	const variants = [['a', 'b'], ['b', 'a'], ['a', 'a']].map(keys => ({ ...combo(...keys), id: 'trees' }))
+	const found = findCombos({ tiles, zones: [] }, variants, range)
+	expect(found.map(hit => hit.members.toSorted()).sort()).toEqual([[0, 1], [1, 2], [1, 3], [2, 3]])
+})
+
 it('ignores drawn zones unless the game counts by zone', () => {
 	const whole = [{ h: 30, label: '', w: 40, x: 0, y: 0 }]
 	expect(members(square(3), combo('a', 'b'), [tile('a', 0, 0), tile('b', 30, 20)], whole)).toEqual([])
@@ -90,6 +100,9 @@ it('chains a row in any order without gaps', () => {
 	expect(members(row, combo('a', 'b'), [tile('a', 0, 0), tile('b', 0, 1)])).toEqual([])
 	expect(members(row, combo('a', 'b'), [tile('a', 0, 0, 1, 2), tile('b', 1, 1)])).toEqual([[0, 1]])
 	expect(members(row, combo('a', 'b'), [tile('a', 0, 0, 1, 2), tile('b', 1, 0)])).toEqual([])
+	const mall: ComboRange = { align: 'top', kind: 'row', ...text }
+	expect(members(mall, abc, [tile('a', 0, 0, 1, 2), tile('b', 1, 0), tile('c', 2, 0)])).toEqual([[0, 1, 2]])
+	expect(members(mall, abc, [tile('a', 0, 0, 1, 2), tile('b', 1, 1), tile('c', 2, 1)])).toEqual([])
 })
 
 it('lets other pieces stand between members when the row allows gaps', () => {

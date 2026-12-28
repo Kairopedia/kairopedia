@@ -17,7 +17,8 @@
 							"id": "rank-k5"
 						}
 					],
-					"answer": "鉴定同时看外观和功能。安排搬石施工时给店铺等实用设施留出位置，完工前再检查金字塔的整体外形。"
+					"answer": "不只看高度。鉴定看宽高比、设施数量和种类、左右对称程度，合计达到 80 分就能拿金奖。尽量让塔宽接近塔高的 1.62 倍。",
+					"source": "Switch v4 游戏程序：SubForm.Init2、SubForm.GetContestMedalId、SubForm.CalPyramidContestBeautiful"
 				},
 				{
 					"question": "第一次拿金奖后，明年再拿还有奖金吗？",
@@ -38,7 +39,8 @@
 							"id": "events-e69"
 						}
 					],
-					"answer": "有。首次和再次获得金奖的事件都列出了金牌和 2,000 G 奖金。若下一年拿的是银奖，则改为银牌和 1,000 G。"
+					"answer": "有。首次和再次获得金奖都能拿到金牌和 2,000 G 奖金。若下一年拿的是银奖，则改为银牌和 1,000 G。",
+					"source": "Switch v4 游戏数据：xls/English.lproj/events.txt 第 89～91 行"
 				}
 			]
 		},
@@ -64,7 +66,8 @@
 							"id": "events-e54"
 						}
 					],
-					"answer": "6 枚印章拿到的是小型压顶石。先把塔顶修平，再确认准备放石头的位置下方有设施。扩建时卸下的压顶石可以重新放，不用等下一档奖励。"
+					"answer": "6 枚印章拿到的是小型压顶石。先把塔顶修平，再确认准备放石头的位置下方有设施。扩建时卸下的压顶石可以重新放，不用等下一档奖励。",
+					"source": "Switch v4 游戏数据：xls/English.lproj/stampPrizeData.txt 第 32 行，talk.txt 第 62、157 行"
 				},
 				{
 					"question": "拿到第一张建造许可证后，下一张要再集多少枚印章？",
@@ -80,7 +83,8 @@
 							"id": "stamps-p86"
 						}
 					],
-					"answer": "从第一张的 33 枚算起，再集 33 枚。第二张的 66 枚是累计数。"
+					"answer": "从第一张的 33 枚算起，再集 33 枚。第二张的 66 枚是累计数。",
+					"source": "Switch v4 游戏数据：xls/English.lproj/stampPrizeData.txt 第 86、87 行"
 				}
 			]
 		},
@@ -101,7 +105,8 @@
 							"id": "manual-g20"
 						}
 					],
-					"answer": "来不及。结算在第 16 年 3 月末，最后一次能赶上的满月祭是第 15 年 10 月。那时整体的金字塔力和购买量都会提高。结算后仍能继续经营。"
+					"answer": "来不及。结算在第 16 年 3 月末，最后一次能赶上的满月祭是第 15 年 10 月。那时整体的金字塔力和购买量都会提高。结算后仍能继续经营。",
+					"source": "Switch v4 游戏程序：GameForm.ProgressTime；xls/English.lproj/manual.txt 第 21 行、talk.txt 第 86 行"
 				}
 			]
 		},
@@ -132,10 +137,11 @@
 							"id": "events-e79"
 						}
 					],
-					"answer": "先把手推车里的石头转到石头存放处，给新石头腾地方。高层工地离地面远，可以在上楼途中加一间石头存放处。若工程仍延期，再把更多员工调去建造。"
+					"answer": "先把手推车里的石头转到石头存放处，给新石头腾地方。高层工地离地面远，可以在上楼途中加一间石头存放处。若工程仍延期，再把更多员工调去建造。",
+					"source": "Switch v4 游戏数据：xls/English.lproj/talk.txt 第 101、189、190 行"
 				},
 				{
-					"question": "按图鉴备齐了建店的钱和石头，为什么开工前显示要多付？",
+					"question": "按图鉴备齐了建店的钱和石头，开工前还要为强化多付吗？",
 					"links": [
 						{
 							"page": "catalog",
@@ -153,7 +159,8 @@
 							"id": "events-e53"
 						}
 					],
-					"answer": "检查是否在开工前调高了店铺的初始能力。这一步会同时增加费用和搬运量。材料紧张时可按原始能力建造，以后再用爱心和石头翻新。"
+					"answer": "不用。开工时按店铺的建造费和基础石头数准备即可。完工后，支持翻新的店铺可以另花爱心点数和石头提高能力。",
+					"source": "Switch v4 游戏程序：GameForm.ProcBuildCommand、TenantData.GetBuildCost、GameForm.ChActBusiness；xls/English.lproj/talk.txt 第 61 行"
 				},
 				{
 					"question": "楼上新店提示没连到入口，挂半价招牌能招来客人吗？",
@@ -179,7 +186,8 @@
 							"id": "events-e154"
 						}
 					],
-					"answer": "先用台阶接通入口和店铺所在的楼层。半价招牌只能降价揽客，不能代替台阶。能建神奇之门后，还可以让客人直接抵达目标楼层。"
+					"answer": "先用台阶接通入口和店铺所在的楼层。半价招牌只能降价揽客，不能代替台阶。能建神奇之门后，还可以让客人直接抵达目标楼层。",
+					"source": "Switch v4 游戏数据：xls/English.lproj/talk.txt 第 59、162、178、193 行"
 				}
 			]
 		},
@@ -205,7 +213,8 @@
 							"id": "facility-2"
 						}
 					],
-					"answer": "不用等。印章卡在 40 枚同时列了洗衣店和入口。后两次入口奖励是 106 和 143 枚，建造入口另需 200 G 和 4 块石头。"
+					"answer": "不用等。印章卡在 40 枚同时列了洗衣店和入口。后两次入口奖励是 106 和 143 枚，建造入口另需 200 G 和 4 块石头。",
+					"source": "Switch v4 游戏数据：xls/English.lproj/stampPrizeData.txt 第 8、9、20、26 行，tenantData.txt 第 6 行"
 				},
 				{
 					"question": "第 8 年 4 月到了，商人一定会给新的委托吗？",
@@ -221,7 +230,8 @@
 							"id": "stamps-r39"
 						}
 					],
-					"answer": "不一定。第 8 年、月份达到 4 月只是这一档的时间条件，仍由商人随机提供。第 12 年还有一档，同样要求月份达到 4 月，不能当成固定发放的印章。"
+					"answer": "还要等 3 个月。加入金字塔协会后，这一档委托首次在第 8 年 7 月第 4 周送来，下一档在第 12 年 8 月第 4 周送来。随机的是委托内容、印章数和报酬。",
+					"source": "Switch v4 游戏程序：UserData.ChCreateStampRequest、Request.CreateStampRequest；xls/English.lproj/stampRequestData.txt 第 39、40 行"
 				},
 				{
 					"question": "开罗岛爱心已经到 600，为什么还接不到开罗姬的旅行委托？",
@@ -242,12 +252,11 @@
 							"id": "activity-71"
 						}
 					],
-					"answer": "600 是开罗姬来访所需的国家爱心。委托看她个人的爱心，要达到 40。她来过以后，再去开罗岛贸易，才有机会拿到“开罗姬的旅行”。完成一次旅行委托可得 5 枚印章和 300 G。"
+					"answer": "600 是开罗姬来访所需的国家爱心。委托看她个人的爱心，要达到 40。她来过以后，再去开罗岛贸易，才有机会拿到“开罗姬的旅行”。完成一次旅行委托可得 5 枚印章和 300 G。",
+					"source": "Switch v4 游戏数据：xls/English.lproj/customerData.txt 第 31 行、stampRequestData.txt 第 70 行、businessData.txt 第 71 行、countryData.txt 第 8 行"
 				}
 			]
 		}
 	],
-	"sources": [
-		"https://wikiwiki.jp/kairoparknew/pyramid/02"
-	]
+	"sources": []
 }

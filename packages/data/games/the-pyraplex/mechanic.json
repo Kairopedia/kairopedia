@@ -401,10 +401,10 @@
 			},
 			"category": "施工与运输",
 			"stats": {
-				"condition": "开工前调高店铺初始能力",
-				"effect": "建造费用和要搬运的石头数量也会增加。"
+				"condition": "提示中提到开工前调高店铺初始能力",
+				"effect": "提示说强化会增加建造费和石头用量，但正常开工时没有这一步。想提升店铺能力，可在完工后查看能否翻新。"
 			},
-			"source": "Switch 版游戏数据：xls/English.lproj/events.txt 第 58 行（编号 36）；另据 talk.txt 第 43 行",
+			"source": "Switch 版游戏数据：xls/English.lproj/events.txt 第 58 行（编号 36）、talk.txt 第 43 行；游戏程序：GameForm.ProcBuildCommand、TenantData.GetBuildCost、GameForm.ChActBusiness",
 			"sourceVersion": "Switch v4"
 		},
 		{
@@ -532,9 +532,9 @@
 			"category": "周目继承",
 			"stats": {
 				"condition": "第 16 年 3 月末结算并公布通关点数",
-				"effect": "强化区域辞典和员工的基础能力以结局时为准。"
+				"effect": "强化区域辞典、员工的基础能力和贸易品人气以结局时为准。"
 			},
-			"source": "Switch 版游戏数据：xls/English.lproj/manual.txt 第 21 行 ； https://wikiwiki.jp/kairoparknew/pyramid/02#l983b0f1",
+			"source": "Switch 版游戏数据：xls/English.lproj/manual.txt 第 21、22 行；Switch 版游戏程序：GameForm.ProgressTime、UserData.SetContinueGameData",
 			"sourceVersion": "Switch v4"
 		},
 		{
@@ -570,22 +570,24 @@
 			},
 			"category": "周目继承",
 			"stats": {
-				"condition": "继承后开始新游戏",
-				"effect": "可继承部分压顶石。"
+				"condition": "迎来结局后从头开始游戏",
+				"effect": "小、中、大压顶石各得 1 块，和上次拿到几块无关。"
 			},
-			"source": "https://wikiwiki.jp/kairoparknew/pyramid/02#l983b0f1"
+			"source": "Switch 版游戏程序：UserData.SetContinueGameData、UserData.ReflectContinueGameData",
+			"sourceVersion": "Switch v4"
 		},
 		{
 			"id": "carryover-trade",
 			"names": {
-				"zh-Hans": "贸易道具有效度继承"
+				"zh-Hans": "贸易品人气继承"
 			},
 			"category": "周目继承",
 			"stats": {
-				"condition": "继承后开始新游戏",
-				"effect": "继承贸易道具的有效度。"
+				"condition": "迎来结局后从头开始游戏",
+				"effect": "上次带去某国的贸易品，它在该国的人气会直接显示，不再是“？？？”。"
 			},
-			"source": "https://wikiwiki.jp/kairoparknew/pyramid/02#l983b0f1"
+			"source": "Switch 版游戏程序：UserData.SetContinueGameData、UserData.ReflectContinueGameData、SubForm.DrawBusinessTradeItem",
+			"sourceVersion": "Switch v4"
 		}
 	]
 }

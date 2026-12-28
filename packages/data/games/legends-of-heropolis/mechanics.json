@@ -2,17 +2,17 @@
 	"$schema": "../../../schema/schemas/catalog.schema.json",
 	"game": "legends-of-heropolis",
 	"type": "mechanic",
-	"label": "英雄城镇设施相性",
+	"label": "英雄城镇设施相性（DX）",
 	"columns": {
 		"stat": {
 			"label": "提升属性"
 		},
 		"bonus": {
-			"label": "加成",
-			"suffix": "点"
+			"label": "单组加成（向下取整，至少1点）",
+			"suffix": "%"
 		},
 		"output": {
-			"label": "两处设施各自产出"
+			"label": "两处设施各自产出（联网版）"
 		}
 	},
 	"items": [
@@ -35,10 +35,10 @@
 				"bonus": 4
 			},
 			"unlock": {
-				"zh-Hans": "公交车站、反光镜或护栏，搭配独栋房屋、木屋、医院、摩托车店、鱼店或自行车店。"
+				"zh-Hans": "从道路反光镜、公交车站、护栏中任选一种，与以下任意一种相邻：木屋、自行车店、鱼店、独栋房屋、摩托车店、医院、警察局、高级住宅、学校。"
 			},
-			"source": "https://wikiwiki.jp/kairoparknew/fight/06 ； 英文名：Android 联网版 2.3.0 日英语言包 combination 0-1",
-			"sourceVersion": "Android 2.3.0"
+			"source": "Switch 版游戏数据：xls/English.lproj/combination.txt 第 1 行（编号 0）；chips.txt 第 53 列、Building._update_combination、Building._updateCombinations、Building.GetParam",
+			"sourceVersion": "Switch v1"
 		},
 		{
 			"id": "mechanic-2",
@@ -59,10 +59,10 @@
 				"bonus": 4
 			},
 			"unlock": {
-				"zh-Hans": "灌木丛、黄色花田或机器人基地，搭配澡堂、服装店、影院、玩具店、旅馆、牧场、餐馆、神社、游乐园或城堡。"
+				"zh-Hans": "从机器人基地、灌木丛、黄色花田、红色花田中任选一种，与以下任意一种相邻：牧场、澡堂、服装店、神社、旅馆、书店、餐厅、玩具店、健身房、电影院、城堡、游乐园。"
 			},
-			"source": "https://wikiwiki.jp/kairoparknew/fight/06 ； 英文名：Android 联网版 2.3.0 日英语言包 combination 1-1",
-			"sourceVersion": "Android 2.3.0"
+			"source": "Switch 版游戏数据：xls/English.lproj/combination.txt 第 2 行（编号 1）；chips.txt 第 53 列、Building._update_combination、Building._updateCombinations、Building.GetParam",
+			"sourceVersion": "Switch v1"
 		},
 		{
 			"id": "mechanic-3",
@@ -83,10 +83,10 @@
 				"bonus": 4
 			},
 			"unlock": {
-				"zh-Hans": "路灯、电线杆、小型金库、小型仓库或中型仓库，搭配消防站、派出所、手机店或游戏店。"
+				"zh-Hans": "从秘密基地、路灯、电线杆、信号灯、水务局、火力发电厂、小型金库、中型金库、大型金库、小型仓库、中型仓库、大型仓库、电磁路障中任选一种，与以下任意一种相邻：派出所、消防局、游戏店、手机店、研究所。"
 			},
-			"source": "https://wikiwiki.jp/kairoparknew/fight/06 ； 英文名：Android 联网版 2.3.0 日英语言包 combination 3-1",
-			"sourceVersion": "Android 2.3.0"
+			"source": "Switch 版游戏数据：xls/English.lproj/combination.txt 第 4 行（编号 3）；chips.txt 第 53 列、Building._update_combination、Building._updateCombinations、Building.GetParam",
+			"sourceVersion": "Switch v1"
 		},
 		{
 			"id": "mechanic-4",
@@ -107,10 +107,10 @@
 				"bonus": 4
 			},
 			"unlock": {
-				"zh-Hans": "树、小树、草丛或木制路障，搭配花店、水族馆或帐篷。"
+				"zh-Hans": "从小树、草丛、树、茂盛草丛、大树、小山、冬季的山、山、木制路障、砖块路障中任选一种，与以下任意一种相邻：帐篷、花店、水族馆。"
 			},
-			"source": "https://wikiwiki.jp/kairoparknew/fight/06 ； 英文名：Android 联网版 2.3.0 日英语言包 combination 4-1",
-			"sourceVersion": "Android 2.3.0"
+			"source": "Switch 版游戏数据：xls/English.lproj/combination.txt 第 5 行（编号 4）；chips.txt 第 53 列、Building._update_combination、Building._updateCombinations、Building.GetParam",
+			"sourceVersion": "Switch v1"
 		},
 		{
 			"id": "mechanic-5",
@@ -131,10 +131,10 @@
 				"bonus": 2
 			},
 			"unlock": {
-				"zh-Hans": "在独栋房屋、木屋、医院、鱼店、自行车店中配对。"
+				"zh-Hans": "在木屋、自行车店、鱼店、独栋房屋、摩托车店、医院、警察局、高级住宅、学校中任选两座相邻布置。"
 			},
-			"source": "https://wikiwiki.jp/kairoparknew/fight/06 ； 英文名：Android 联网版 2.3.0 日英语言包 combination 5-1",
-			"sourceVersion": "Android 2.3.0"
+			"source": "Switch 版游戏数据：xls/English.lproj/combination.txt 第 6 行（编号 5）；chips.txt 第 53 列、Building._update_combination、Building._updateCombinations、Building.GetParam",
+			"sourceVersion": "Switch v1"
 		},
 		{
 			"id": "mechanic-6",
@@ -155,17 +155,18 @@
 				"bonus": 2
 			},
 			"unlock": {
-				"zh-Hans": "在澡堂、服装店、影院、玩具店、旅馆、牧场、餐馆、神社、游乐园、城堡中配对。"
+				"zh-Hans": "在牧场、澡堂、服装店、神社、旅馆、书店、餐厅、玩具店、健身房、电影院、城堡、游乐园中任选两座相邻布置。"
 			},
-			"source": "https://wikiwiki.jp/kairoparknew/fight/06 ； 英文名：Android 联网版 2.3.0 日英语言包 combination 6-1",
-			"sourceVersion": "Android 2.3.0"
+			"source": "Switch 版游戏数据：xls/English.lproj/combination.txt 第 7 行（编号 6）；chips.txt 第 53 列、Building._update_combination、Building._updateCombinations、Building.GetParam",
+			"sourceVersion": "Switch v1"
 		},
 		{
 			"id": "mechanic-7",
 			"names": {
 				"zh-Hans": "商店街景观",
 				"zh-Hant": "商店街景觀",
-				"ja": "商店街スポット"
+				"ja": "商店街スポット",
+				"en": "Shopping Spot"
 			},
 			"otherNames": [
 				{
@@ -174,13 +175,14 @@
 				}
 			],
 			"stats": {
-				"stat": "商业",
+				"stat": "贸易",
 				"bonus": 2
 			},
 			"unlock": {
-				"zh-Hans": "在咖啡店、便利店、药店、零食店、百货店、蛋糕店、面包店、拉面店、果蔬店、便当店中配对。"
+				"zh-Hans": "在蔬菜店、零食店、便当店、拉面店、便利店、咖啡店、牛肉盖饭店、汽车店、蛋糕店、百货公司、药店、面包店、银行、快餐店、酒店、小酒馆中任选两座相邻布置。"
 			},
-			"source": "https://wikiwiki.jp/kairoparknew/fight/06"
+			"source": "Switch 版游戏数据：xls/English.lproj/combination.txt 第 8 行（编号 7）；chips.txt 第 53 列、Building._update_combination、Building._updateCombinations、Building.GetParam",
+			"sourceVersion": "Switch v1"
 		},
 		{
 			"id": "mechanic-8",
@@ -201,10 +203,10 @@
 				"bonus": 2
 			},
 			"unlock": {
-				"zh-Hans": "在消防站、派出所、手机店、游戏店中配对。"
+				"zh-Hans": "在派出所、消防局、游戏店、手机店、研究所中任选两座相邻布置。"
 			},
-			"source": "https://wikiwiki.jp/kairoparknew/fight/06 ； 英文名：Android 联网版 2.3.0 日英语言包 combination 8-1",
-			"sourceVersion": "Android 2.3.0"
+			"source": "Switch 版游戏数据：xls/English.lproj/combination.txt 第 9 行（编号 8）；chips.txt 第 53 列、Building._update_combination、Building._updateCombinations、Building.GetParam",
+			"sourceVersion": "Switch v1"
 		},
 		{
 			"id": "mechanic-9",
@@ -225,10 +227,10 @@
 				"bonus": 2
 			},
 			"unlock": {
-				"zh-Hans": "在花店、水族馆、帐篷中配对。"
+				"zh-Hans": "在帐篷、花店、水族馆中任选两座相邻布置。"
 			},
-			"source": "https://wikiwiki.jp/kairoparknew/fight/06 ； 英文名：Android 联网版 2.3.0 日英语言包 combination 9-1",
-			"sourceVersion": "Android 2.3.0"
+			"source": "Switch 版游戏数据：xls/English.lproj/combination.txt 第 10 行（编号 9）；chips.txt 第 53 列、Building._update_combination、Building._updateCombinations、Building.GetParam",
+			"sourceVersion": "Switch v1"
 		},
 		{
 			"id": "mechanic-10",
@@ -249,10 +251,10 @@
 				"bonus": 2
 			},
 			"unlock": {
-				"zh-Hans": "在灌木丛、黄色花田、机器人基地中配对。"
+				"zh-Hans": "在机器人基地、灌木丛、黄色花田、红色花田中任选两座相邻布置。"
 			},
-			"source": "https://wikiwiki.jp/kairoparknew/fight/06 ； 英文名：Android 联网版 2.3.0 日英语言包 combination 11-1",
-			"sourceVersion": "Android 2.3.0"
+			"source": "Switch 版游戏数据：xls/English.lproj/combination.txt 第 12 行（编号 11）；chips.txt 第 53 列、Building._update_combination、Building._updateCombinations、Building.GetParam",
+			"sourceVersion": "Switch v1"
 		},
 		{
 			"id": "mechanic-11",
@@ -273,10 +275,10 @@
 				"bonus": 2
 			},
 			"unlock": {
-				"zh-Hans": "在路灯、电线杆、小型金库、小型仓库、中型仓库中配对。"
+				"zh-Hans": "在秘密基地、路灯、电线杆、信号灯、水务局、火力发电厂、小型金库、中型金库、大型金库、小型仓库、中型仓库、大型仓库、电磁路障中任选两座相邻布置。"
 			},
-			"source": "https://wikiwiki.jp/kairoparknew/fight/06 ； 英文名：Android 联网版 2.3.0 日英语言包 combination 13-1",
-			"sourceVersion": "Android 2.3.0"
+			"source": "Switch 版游戏数据：xls/English.lproj/combination.txt 第 14 行（编号 13）；chips.txt 第 53 列、Building._update_combination、Building._updateCombinations、Building.GetParam",
+			"sourceVersion": "Switch v1"
 		},
 		{
 			"id": "mechanic-12",
@@ -297,10 +299,10 @@
 				"bonus": 2
 			},
 			"unlock": {
-				"zh-Hans": "在树、小树、草丛、木制路障中配对。"
+				"zh-Hans": "在小树、草丛、树、茂盛草丛、大树、小山、冬季的山、山、木制路障、砖块路障中任选两座相邻布置。"
 			},
-			"source": "https://wikiwiki.jp/kairoparknew/fight/06 ； 英文名：Android 联网版 2.3.0 日英语言包 combination 14-1",
-			"sourceVersion": "Android 2.3.0"
+			"source": "Switch 版游戏数据：xls/English.lproj/combination.txt 第 15 行（编号 14）；chips.txt 第 53 列、Building._update_combination、Building._updateCombinations、Building.GetParam",
+			"sourceVersion": "Switch v1"
 		},
 		{
 			"id": "mechanic-13",
@@ -324,8 +326,8 @@
 			"unlock": {
 				"zh-Hans": "长椅搭配自动售货机。"
 			},
-			"source": "https://wikiwiki.jp/kairoparknew/fight/06 ； 英文名：Android 联网版 2.3.0 日英语言包 combination 15-1 ； Android 联网版 2.3.0 日英语言包 xls/combination.txt ID 15（0,50&0,51）；chips.txt ID 50、51；talk.txt 第 169 段（按 | 分段，从 1 起）（联网版组合及产出）",
-			"sourceVersion": "Android 2.3.0"
+			"source": "Switch 版游戏数据：xls/English.lproj/combination.txt 第 16 行（编号 15）；chips.txt 第 53 列、Building._update_combination、Building._updateCombinations、Building.GetParam；Android 联网版 2.3.0 日英语言包 xls/combination.txt ID 15（0,50&0,51）；chips.txt ID 50、51；talk.txt 第 169 段（按 | 分段，从 1 起）（联网版组合及产出）",
+			"sourceVersion": "Switch v1"
 		},
 		{
 			"id": "mechanic-14",
@@ -342,15 +344,15 @@
 				}
 			],
 			"stats": {
-				"stat": "商业",
+				"stat": "贸易",
 				"bonus": 5,
 				"output": "邮筒：定期产出金钱；电话亭：定期产出金钱"
 			},
 			"unlock": {
 				"zh-Hans": "邮筒搭配电话亭。"
 			},
-			"source": "https://wikiwiki.jp/kairoparknew/fight/06 ； 英文名：Android 联网版 2.3.0 日英语言包 combination 17-1 ； Android 联网版 2.3.0 日英语言包 xls/combination.txt ID 17（0,261&0,53）；chips.txt ID 261、53；talk.txt 第 169 段（按 | 分段，从 1 起）（联网版组合及产出）",
-			"sourceVersion": "Android 2.3.0"
+			"source": "Switch 版游戏数据：xls/English.lproj/combination.txt 第 18 行（编号 17）；chips.txt 第 53 列、Building._update_combination、Building._updateCombinations、Building.GetParam；Android 联网版 2.3.0 日英语言包 xls/combination.txt ID 17（0,261&0,53）；chips.txt ID 261、53；talk.txt 第 169 段（按 | 分段，从 1 起）（联网版组合及产出）",
+			"sourceVersion": "Switch v1"
 		},
 		{
 			"id": "combination-16",
@@ -368,10 +370,12 @@
 			],
 			"category": "联网版指定组合",
 			"stats": {
-				"output": "长椅：定期产出肉；公园：定期产出金钱"
+				"output": "长椅：定期产出肉；公园：定期产出金钱",
+				"stat": "娱乐",
+				"bonus": 5
 			},
-			"source": "Android 联网版 2.3.0 日英语言包 xls/combination.txt ID 16（0,50&0,175）；chips.txt ID 50、175；talk.txt 第 169 段（按 | 分段，从 1 起）",
-			"sourceVersion": "Android 2.3.0",
+			"source": "Switch 版游戏数据：xls/English.lproj/combination.txt 第 17 行（编号 16）；chips.txt 第 53 列、Building._update_combination、Building._updateCombinations、Building.GetParam；Android 联网版 2.3.0 日英语言包 xls/combination.txt ID 16（0,50&0,175）；chips.txt ID 50、175；talk.txt 第 169 段（按 | 分段，从 1 起）",
+			"sourceVersion": "Switch v1",
 			"unlock": {
 				"zh-Hans": "将长椅与公园建在彼此附近。"
 			}
@@ -392,10 +396,12 @@
 			],
 			"category": "联网版指定组合",
 			"stats": {
-				"output": "自动售货机：定期产出金钱；路边摊：定期产出肉"
+				"output": "自动售货机：定期产出金钱；路边摊：定期产出肉",
+				"stat": "贸易",
+				"bonus": 5
 			},
-			"source": "Android 联网版 2.3.0 日英语言包 xls/combination.txt ID 18（0,51&0,124）；chips.txt ID 51、124；talk.txt 第 169 段（按 | 分段，从 1 起）",
-			"sourceVersion": "Android 2.3.0",
+			"source": "Switch 版游戏数据：xls/English.lproj/combination.txt 第 19 行（编号 18）；chips.txt 第 53 列、Building._update_combination、Building._updateCombinations、Building.GetParam；Android 联网版 2.3.0 日英语言包 xls/combination.txt ID 18（0,51&0,124）；chips.txt ID 51、124；talk.txt 第 169 段（按 | 分段，从 1 起）",
+			"sourceVersion": "Switch v1",
 			"unlock": {
 				"zh-Hans": "将自动售货机与路边摊建在彼此附近。"
 			}
@@ -416,10 +422,12 @@
 			],
 			"category": "联网版指定组合",
 			"stats": {
-				"output": "露天摊贩：定期产出金钱；路边摊：定期产出肉"
+				"output": "露天摊贩：定期产出金钱；路边摊：定期产出肉",
+				"stat": "贸易",
+				"bonus": 5
 			},
-			"source": "Android 联网版 2.3.0 日英语言包 xls/combination.txt ID 19（0,159&0,124）；chips.txt ID 159、124；talk.txt 第 169 段（按 | 分段，从 1 起）",
-			"sourceVersion": "Android 2.3.0",
+			"source": "Switch 版游戏数据：xls/English.lproj/combination.txt 第 20 行（编号 19）；chips.txt 第 53 列、Building._update_combination、Building._updateCombinations、Building.GetParam；Android 联网版 2.3.0 日英语言包 xls/combination.txt ID 19（0,159&0,124）；chips.txt ID 159、124；talk.txt 第 169 段（按 | 分段，从 1 起）",
+			"sourceVersion": "Switch v1",
 			"unlock": {
 				"zh-Hans": "将露天摊贩与路边摊建在彼此附近。"
 			}
@@ -440,10 +448,12 @@
 			],
 			"category": "联网版指定组合",
 			"stats": {
-				"output": "喷泉：定期产出金钱；池塘：定期产出肉"
+				"output": "喷泉：定期产出金钱；池塘：定期产出肉",
+				"stat": "自然",
+				"bonus": 5
 			},
-			"source": "Android 联网版 2.3.0 日英语言包 xls/combination.txt ID 21（0,123&0,219）；chips.txt ID 123、219；talk.txt 第 169 段（按 | 分段，从 1 起）",
-			"sourceVersion": "Android 2.3.0",
+			"source": "Switch 版游戏数据：xls/English.lproj/combination.txt 第 21 行（编号 21）；chips.txt 第 53 列、Building._update_combination、Building._updateCombinations、Building.GetParam；Android 联网版 2.3.0 日英语言包 xls/combination.txt ID 21（0,123&0,219）；chips.txt ID 123、219；talk.txt 第 169 段（按 | 分段，从 1 起）",
+			"sourceVersion": "Switch v1",
 			"unlock": {
 				"zh-Hans": "将喷泉与池塘建在彼此附近。"
 			}
@@ -464,10 +474,12 @@
 			],
 			"category": "联网版指定组合",
 			"stats": {
-				"output": "风力发电机：定期产出金钱；无线电塔：定期产出金钱"
+				"output": "风力发电机：定期产出金钱；无线电塔：定期产出金钱",
+				"stat": "电力",
+				"bonus": 5
 			},
-			"source": "Android 联网版 2.3.0 日英语言包 xls/combination.txt ID 22（0,129&0,138）；chips.txt ID 129、138；talk.txt 第 169 段（按 | 分段，从 1 起）",
-			"sourceVersion": "Android 2.3.0",
+			"source": "Switch 版游戏数据：xls/English.lproj/combination.txt 第 22 行（编号 22）；chips.txt 第 53 列、Building._update_combination、Building._updateCombinations、Building.GetParam；Android 联网版 2.3.0 日英语言包 xls/combination.txt ID 22（0,129&0,138）；chips.txt ID 129、138；talk.txt 第 169 段（按 | 分段，从 1 起）",
+			"sourceVersion": "Switch v1",
 			"unlock": {
 				"zh-Hans": "将风力发电机与无线电塔建在彼此附近。"
 			}
@@ -488,13 +500,123 @@
 			],
 			"category": "联网版指定组合",
 			"stats": {
-				"output": "地下美食街：定期产出金钱；彩票亭：定期产出金钱"
+				"output": "地下美食街：定期产出金钱；彩票亭：定期产出金钱",
+				"stat": "电力",
+				"bonus": 5
 			},
-			"source": "Android 联网版 2.3.0 日英语言包 xls/combination.txt ID 23（0,122&0,126）；chips.txt ID 122、126；talk.txt 第 169 段（按 | 分段，从 1 起）",
-			"sourceVersion": "Android 2.3.0",
+			"source": "Switch 版游戏数据：xls/English.lproj/combination.txt 第 23 行（编号 23）；chips.txt 第 53 列、Building._update_combination、Building._updateCombinations、Building.GetParam；Android 联网版 2.3.0 日英语言包 xls/combination.txt ID 23（0,122&0,126）；chips.txt ID 122、126；talk.txt 第 169 段（按 | 分段，从 1 起）",
+			"sourceVersion": "Switch v1",
 			"unlock": {
 				"zh-Hans": "将地下美食街与彩票亭建在彼此附近。"
 			}
+		},
+		{
+			"id": "combination-10",
+			"names": {
+				"zh-Hans": "生活景观",
+				"zh-Hant": "生活景觀",
+				"ja": "生活スポット",
+				"en": "Amenity Spot"
+			},
+			"stats": {
+				"stat": "生活",
+				"bonus": 2
+			},
+			"unlock": {
+				"zh-Hans": "在道路反光镜、公交车站、护栏中任选两座相邻布置。"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/combination.txt 第 11 行（编号 10）；chips.txt 第 53 列、Building._update_combination、Building._updateCombinations、Building.GetParam",
+			"sourceVersion": "Switch v1"
+		},
+		{
+			"id": "combination-24",
+			"names": {
+				"zh-Hans": "住宅街景观",
+				"zh-Hant": "住宅區景觀",
+				"ja": "住宅街スポット",
+				"en": "Suburbs Spot"
+			},
+			"stats": {
+				"stat": "回复力",
+				"bonus": 30
+			},
+			"unlock": {
+				"zh-Hans": "马路旁布置以下任意一种：木屋、自行车店、鱼店、独栋房屋、摩托车店、医院、警察局、高级住宅、学校。"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/combination.txt 第 24 行（编号 24）；chips.txt 第 53 列、Building._update_combination、Building._updateCombinations、Building.GetParam",
+			"sourceVersion": "Switch v1"
+		},
+		{
+			"id": "combination-25",
+			"names": {
+				"zh-Hans": "外出景观",
+				"zh-Hant": "外出景觀",
+				"ja": "おでかけスポット",
+				"en": "Outing Spot"
+			},
+			"stats": {
+				"stat": "回复力",
+				"bonus": 30
+			},
+			"unlock": {
+				"zh-Hans": "马路旁布置以下任意一种：牧场、澡堂、服装店、神社、旅馆、书店、餐厅、玩具店、健身房、电影院、城堡、游乐园。"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/combination.txt 第 25 行（编号 25）；chips.txt 第 53 列、Building._update_combination、Building._updateCombinations、Building.GetParam",
+			"sourceVersion": "Switch v1"
+		},
+		{
+			"id": "combination-26",
+			"names": {
+				"zh-Hans": "商店街景观",
+				"zh-Hant": "商店街景觀",
+				"ja": "商店街スポット",
+				"en": "Shopping Spot"
+			},
+			"stats": {
+				"stat": "回复力",
+				"bonus": 30
+			},
+			"unlock": {
+				"zh-Hans": "马路旁布置以下任意一种：蔬菜店、零食店、便当店、拉面店、便利店、咖啡店、牛肉盖饭店、汽车店、蛋糕店、百货公司、药店、面包店、银行、快餐店、酒店、小酒馆。"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/combination.txt 第 26 行（编号 26）；chips.txt 第 53 列、Building._update_combination、Building._updateCombinations、Building.GetParam",
+			"sourceVersion": "Switch v1"
+		},
+		{
+			"id": "combination-27",
+			"names": {
+				"zh-Hans": "电器街景观",
+				"zh-Hant": "電子街景觀",
+				"ja": "電気街スポット",
+				"en": "Electronics Spot"
+			},
+			"stats": {
+				"stat": "回复力",
+				"bonus": 30
+			},
+			"unlock": {
+				"zh-Hans": "马路旁布置以下任意一种：派出所、消防局、游戏店、手机店、研究所。"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/combination.txt 第 27 行（编号 27）；chips.txt 第 53 列、Building._update_combination、Building._updateCombinations、Building.GetParam",
+			"sourceVersion": "Switch v1"
+		},
+		{
+			"id": "combination-28",
+			"names": {
+				"zh-Hans": "山脉景观",
+				"zh-Hant": "群山景觀",
+				"ja": "山並みスポット",
+				"en": "Mountain Spot"
+			},
+			"stats": {
+				"stat": "回复力",
+				"bonus": 30
+			},
+			"unlock": {
+				"zh-Hans": "马路旁布置以下任意一种：帐篷、花店、水族馆。"
+			},
+			"source": "Switch 版游戏数据：xls/English.lproj/combination.txt 第 28 行（编号 28）；chips.txt 第 53 列、Building._update_combination、Building._updateCombinations、Building.GetParam",
+			"sourceVersion": "Switch v1"
 		}
 	]
 }

@@ -16,7 +16,7 @@ import { catalogIcon } from '@/lib/catalog-icon'
 import { getAllGames } from '@/lib/data'
 import { hasEntryPage } from '@/lib/entry-page'
 import { COMBO_RATING_LABELS, COMBO_RATING_ORDER, pickText } from '@/lib/i18n'
-import { getPlannerCombos, getPlannerItems, hasPlanner } from '@/lib/layout-catalog'
+import { getPlannerCombos, getPlannerItems, hasPlanner, plannerKeys } from '@/lib/layout-catalog'
 import { encodePlan } from '@/lib/layout-plan'
 import { packPreset } from '@/lib/layout-presets'
 
@@ -99,15 +99,15 @@ const plannerCombos: PlannerCombo[] = getPlannerCombos(bundle)
 	.toSorted((a, b) => COMBO_RATING_ORDER.indexOf(a.rating) - COMBO_RATING_ORDER.indexOf(b.rating))
 	.map((combo) => {
 		const bonus = pickText(combo.bonus)
-		const keys = combo.items.map(part => `${part.type}:${part.id}`)
+		const recipe = plannerKeys(combo.items)
 		const name = pickText(combo.name)
 		return {
 			...(bonus && { bonus }),
 			...(combo.floor && { floorKey: `${combo.floor.type}:${combo.floor.id}` }),
 			id: combo.id,
-			keys,
+			...recipe,
 			// Where a game names no combos, the data lists the members instead, and the planner shows those anyway.
-			...(name && name !== keys.map(key => labels.get(key)).join('＋') && { name }),
+			...(name && name !== recipe.keys.map(key => labels.get(key)).join('＋') && { name }),
 			...(combo.note && { note: combo.note }),
 			rating: combo.rating,
 		}

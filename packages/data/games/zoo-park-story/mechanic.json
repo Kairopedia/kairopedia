@@ -11,13 +11,14 @@
 		{
 			"id": "fence",
 			"names": {
-				"zh-Hans": "降下围栏"
+				"zh-Hans": "撤除护栏"
 			},
 			"category": "动物培养",
 			"stats": {
-				"rule": "同圈每只动物的友好度都达到50才能降下围栏。加入新动物或诞生幼崽后，要让新成员也达到50。"
+				"rule": "同一饲养圈里每只动物的友好度都达到50，护栏才会撤除，游客可以近距离互动。新加入的动物和新生的幼崽也要达到50。"
 			},
-			"source": "https://wikiwiki.jp/kairoparknew/zoo/01"
+			"source": "Switch 版游戏程序：Tenant.Check_fenceOutOk、AnimalObjData.Add_param；游戏数据：xls/English.lproj/zooGuideData.txt 第 9 行（编号 8），language/Zoo_sc.csv #01051",
+			"sourceVersion": "Switch v2"
 		},
 		{
 			"id": "growth",
@@ -26,9 +27,10 @@
 			},
 			"category": "动物培养",
 			"stats": {
-				"rule": "幼崽出生满一年后长大。要在图鉴留下三颗心的记录，需在长大前将幼崽友好度提高到100。"
+				"rule": "幼崽出生满12个月后长大。图鉴里幼崽的三颗心要在长大前拿到，条件是幼崽友好度依次达到20、50、100。"
 			},
-			"source": "https://wikiwiki.jp/kairoparknew/zoo/01"
+			"source": "Switch 版游戏程序：AnimalObjData.Update_month_childGrow、AnimalData.Get_workAchiveFriendBonusIdList；游戏数据：xls/English.lproj/zooGuideData.txt 第 9 行（编号 8）",
+			"sourceVersion": "Switch v2"
 		},
 		{
 			"id": "friendship",
@@ -37,9 +39,10 @@
 			},
 			"category": "动物培养",
 			"stats": {
-				"rule": "满足动物提出的需求可以提升友好度。攻略建议在商店有货时备好淋浴喷头、吊床和鲜花，赠送前先查对应动物的道具相性。"
+				"rule": "送动物正想要的道具，友好度×2.5。道具相性也会改变效果：◎×1.3、◯×1.0、△×0.7、✕×0.3。食物或运动已满100时友好度减半，两项都满再减半。鲜花、吊床、淋浴喷头加得最多；鲜花不在商店出售，靠探险或年末兑换。有危险度的动物会先降危险度，降到0才涨友好度。"
 			},
-			"source": "https://wikiwiki.jp/kairoparknew/zoo/01"
+			"source": "Switch 版游戏程序：SubForm.Init_type_animal_useItem、AnimalItemCombiData.COMBI_USEITEM_RATE、AnimalObjData.Add_param；游戏数据：xls/English.lproj/item.txt 第 24、32、33 行",
+			"sourceVersion": "Switch v2"
 		},
 		{
 			"id": "morning",
@@ -48,9 +51,10 @@
 			},
 			"category": "动物培养",
 			"stats": {
-				"rule": "早晨喂食时，相邻环境设施提供的饲料会自动分给动物。可按动物喜好在圈旁种植对应植物。"
+				"rule": "每月早晨6点，圈里的动物会分到自己的基本饲料，以及周围设施提供的饲料，斜对角也算。食物按道具相性增加：◎+30、◯+20、△+10、✕+5，可以在圈旁种动物喜欢的植物。"
 			},
-			"source": "https://wikiwiki.jp/kairoparknew/zoo/01"
+			"source": "Switch 版游戏程序：GameForm.Proc_hourUpdate、Tenant.Get_animalSpace_foodDataList、TenantData.Proc_updateEnvironmentDataAll、Character2.Proc_animalSpaceAction_animalAndItem",
+			"sourceVersion": "Switch v2"
 		},
 		{
 			"id": "exercise",
@@ -59,20 +63,22 @@
 			},
 			"category": "动物培养",
 			"stats": {
-				"rule": "在饲养圈菜单设置玩具来提升运动属性。攻略推荐轮胎和沙袋，具体选择看动物相性。"
+				"rule": "在饲养圈菜单设置玩具，动物玩过后会增加运动，喜欢的玩具还能增加友好度。轮胎和沙袋加得最多，每月维护费分别是30G和40G。圈不到15格最多放3件，15格起4件，30格起5件。"
 			},
-			"source": "https://wikiwiki.jp/kairoparknew/zoo/01"
+			"source": "Switch 版游戏程序：Character2.Proc_commandAnimalSpace_equipment、Tenant.Get_animalSpaceEquip_exerciseAdd、Tenant.Get_equipMaxNum；游戏数据：xls/English.lproj/item.txt 第 25、26 行",
+			"sourceVersion": "Switch v2"
 		},
 		{
 			"id": "backstage",
 			"names": {
-				"zh-Hans": "从后台补充动物"
+				"zh-Hans": "从后院补充动物"
 			},
 			"category": "动物培养",
 			"stats": {
-				"rule": "可从饲养圈菜单加入后台待命的动物。饲养马、长颈鹿等占地较大的动物时，不必为每只另建饲养圈。"
+				"rule": "在饲养圈菜单的「调换动物」里，可以加入后院的动物。一格住一只，同一圈只能养同一种。马的饲养圈新建时就有2格，长颈鹿有4格，空格可以直接再放同类，不必为每只另建饲养圈。"
 			},
-			"source": "https://wikiwiki.jp/kairoparknew/zoo/01"
+			"source": "Switch 版游戏数据：language/Zoo_sc.csv #00966、#00968、#01059、#01091，xls/English.lproj/animalData.txt 第 37、67 行；游戏程序：SubForm.Init_type_build_yoko、Tenant.Get_belongAnimalNumMax",
+			"sourceVersion": "Switch v2"
 		},
 		{
 			"id": "safari",
@@ -81,20 +87,22 @@
 			},
 			"category": "特别区域",
 			"stats": {
-				"rule": "放养广场不必建成长方形。可将特别区域所需的动物各放一只到广场内，凑齐组合。"
+				"rule": "放养广场可以建成任意形状，不同动物能混养。把特别区域要的动物各放一只进去，就能凑成组合。危险度降到0的动物才能放入。5格可放5只，11格可放8只，再往上每4格多放1只。"
 			},
-			"source": "https://wikiwiki.jp/kairoparknew/zoo/01"
+			"source": "Switch 版游戏程序：ObjectArea.Set_objectAreaObj、ObjectArea.Get_belongAnimalNumMax、SubForm.Update_type_animalList、SpecialConnerData.Check_specialConnerData_start_objectArea；游戏数据：language/Zoo_sc.csv #00636、#01136",
+			"sourceVersion": "Switch v2"
 		},
 		{
 			"id": "ticket",
 			"names": {
-				"zh-Hans": "提高门票收入"
+				"zh-Hans": "提高入园费"
 			},
 			"category": "营运收支",
 			"stats": {
-				"rule": "增加展出的动物种类或设置提升门票的设施类特别区域。只提升环境的特别区域不增加门票。"
+				"rule": "入园费从100G起。每种动物首次达到友好度20、100时各+10G，幼崽另算；每只动物达到400、700、1,000时各+10G，之后每涨500再+10G；同一种动物首次集齐10只+10G。入园费类特别区域每种+10G，重复的不算。极猩猩金像每座+100G，服务中心、开罗之家每座+10G。只提升环境的特别区域不增加入园费。"
 			},
-			"source": "https://wikiwiki.jp/kairoparknew/zoo/01"
+			"source": "Switch 版游戏程序：UserData.Get_ticketPrice、UserData.Init_ticketPrice、UserData.Update_ticketPrice_spConner、UserData.Update_bonusReport、AnimalObjData.Proc_friendBonus_getValue；游戏数据：xls/English.lproj/tenantData.txt 第 65、78、81 行",
+			"sourceVersion": "Switch v2"
 		},
 		{
 			"id": "expense",
@@ -103,9 +111,10 @@
 			},
 			"category": "营运收支",
 			"stats": {
-				"rule": "可在饲养圈的动物更换菜单撤下饲料费高的动物。探险交涉时谈妥的月费过高，也可暂不将这只动物放入园内。"
+				"rule": "饲料费每月早晨6点收一次，只算放在园内的动物。可在「调换动物」里把饲料费高的动物移到后院。探险交涉时谈妥的月费过高，也可以先不放进园里。"
 			},
-			"source": "https://wikiwiki.jp/kairoparknew/zoo/01"
+			"source": "Switch 版游戏程序：GameForm.Proc_hourUpdate、Tenant.Get_foodCost；游戏数据：language/Zoo_sc.csv #00378、#00968",
+			"sourceVersion": "Switch v2"
 		},
 		{
 			"id": "exchange",
@@ -114,9 +123,10 @@
 			},
 			"category": "营运收支",
 			"stats": {
-				"rule": "动物园星级越高，年末可兑换的物品种类越多。"
+				"rule": "动物园星级越高，年末可兑换的种类越多。部分植物要先得到过一次才会出现。"
 			},
-			"source": "https://wikiwiki.jp/kairoparknew/zoo/03"
+			"source": "Switch 版游戏程序：SubForm.Init_type_shop_itemSelect_year、AppData.CheckTermScript；游戏数据：xls/English.lproj/tenantData.txt、specialConnerData.txt 的年末兑换条件",
+			"sourceVersion": "Switch v2"
 		}
 	],
 	"label": "动物获取、环境、结算与继承"

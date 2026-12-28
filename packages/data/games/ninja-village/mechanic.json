@@ -22,10 +22,12 @@
 				"zh-Hant": "最終資金"
 			},
 			"stats": {
-				"unit": "6单位资金",
-				"score": 1
+				"unit": "100单位资金",
+				"score": 16
 			},
-			"source": "https://wikiwiki.jp/kairoparknew/ninja/02"
+			"note": "最终资金乘以16再除以100，舍去小数。",
+			"source": "Switch 版游戏程序：SubForm.Init、SubForm.POINT_MUL[0]；language/NinjaVillage_SC.csv #01095",
+			"sourceVersion": "Switch v7"
 		},
 		{
 			"id": "mechanic-2",
@@ -39,7 +41,8 @@
 				"unit": "1兵力",
 				"score": 28
 			},
-			"source": "https://wikiwiki.jp/kairoparknew/ninja/02"
+			"source": "Switch 版游戏程序：SubForm.Init、SubForm.POINT_MUL[1]、LordData.GetSoldierPowerMax；language/NinjaVillage_SC.csv #01575",
+			"sourceVersion": "Switch v7"
 		},
 		{
 			"id": "mechanic-3",
@@ -59,7 +62,8 @@
 				"unit": "1个",
 				"score": 2200
 			},
-			"source": "https://wikiwiki.jp/kairoparknew/ninja/02"
+			"source": "Switch 版游戏程序：SubForm.Init、SubForm.POINT_MUL[2]；language/NinjaVillage_SC.csv #01576",
+			"sourceVersion": "Switch v7"
 		},
 		{
 			"id": "mechanic-4",
@@ -73,7 +77,8 @@
 				"unit": "1级",
 				"score": 100
 			},
-			"source": "https://wikiwiki.jp/kairoparknew/ninja/02"
+			"source": "Switch 版游戏程序：SubForm.Init、SubForm.POINT_MUL[3]；language/NinjaVillage_SC.csv #01577",
+			"sourceVersion": "Switch v7"
 		},
 		{
 			"id": "mechanic-5",
@@ -87,7 +92,8 @@
 				"unit": "1级",
 				"score": 600
 			},
-			"source": "https://wikiwiki.jp/kairoparknew/ninja/02"
+			"source": "Switch 版游戏程序：SubForm.Init、SubForm.POINT_MUL[4]；language/NinjaVillage_SC.csv #01578",
+			"sourceVersion": "Switch v7"
 		},
 		{
 			"id": "mechanic-6",
@@ -107,7 +113,8 @@
 				"unit": "1人",
 				"score": 600
 			},
-			"source": "https://wikiwiki.jp/kairoparknew/ninja/02"
+			"source": "Switch 版游戏程序：SubForm.Init、SubForm.POINT_MUL[6]；language/NinjaVillage_SC.csv #01579",
+			"sourceVersion": "Switch v7"
 		},
 		{
 			"id": "mechanic-7",
@@ -121,7 +128,8 @@
 				"unit": "1项",
 				"score": 400
 			},
-			"source": "https://wikiwiki.jp/kairoparknew/ninja/02"
+			"source": "Switch 版游戏程序：SubForm.Init、SubForm.POINT_MUL[7]；language/NinjaVillage_SC.csv #01580",
+			"sourceVersion": "Switch v7"
 		},
 		{
 			"id": "mechanic-8",
@@ -139,9 +147,26 @@
 			],
 			"stats": {
 				"unit": "1人",
-				"score": 600
+				"score": 10
 			},
-			"source": "https://wikiwiki.jp/kairoparknew/ninja/02"
+			"source": "Switch 版游戏程序：SubForm.Init、SubForm.POINT_MUL[8]、AppData.SAVEI_VISITOR；language/NinjaVillage_SC.csv #01581",
+			"sourceVersion": "Switch v7"
+		},
+		{
+			"id": "mechanic-9",
+			"names": {
+				"zh-Hans": "天下统一",
+				"zh-Hant": "天下統一",
+				"ja": "天下統一",
+				"en": "Unification"
+			},
+			"stats": {
+				"unit": "完成天下统一",
+				"score": 20000
+			},
+			"note": "统一得20,000分，越早统一加分越多。每年计48周，额外加分为（728－统一时已过周数）×100,000÷728，舍去小数，最低为0。",
+			"source": "Switch 版游戏程序：GameForm._update（SAVEI_COUNTRY_UNION）、SubForm.Init、SubForm.POINT_MUL[9]；language/NinjaVillage_SC.csv #01582、xls/English.lproj/text.txt 第 565 行",
+			"sourceVersion": "Switch v7"
 		}
 	]
 }

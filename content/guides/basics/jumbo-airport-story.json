@@ -5,14 +5,15 @@
 			"entries": [
 				{
 					"question": "过了第 10 年 3 月，再收集高级设施用品有用吗？",
-					"answer": "仍然有用，结算后取得的物品也能参与继承。同类设施用品只留一件，同时持有Ⅰ、Ⅱ、Ⅲ时会带走Ⅲ，优先补缺少的高等级品种。",
+					"answer": "有用。结算后继续收集并保存，同类普通用品只带走最高等级的一件。八玉珠串另算：每件Ⅱ级折成2件Ⅰ级，Ⅲ级折成4件Ⅰ级。",
 					"links": [
 						{
 							"page": "catalog",
 							"type": "mechanic",
 							"id": "mechanic-13"
 						}
-					]
+					],
+					"source": "Switch v1 游戏程序：SaveManager.OnSaveSystem、TakeData.Update、SaveManager.OnNewGame；xls/English.lproj/parts.txt 第 2–11 行、AirportStory_sc.csv 第 762 行"
 				}
 			]
 		},
@@ -33,7 +34,8 @@
 							"type": "equipment",
 							"id": "airplane-a8"
 						}
-					]
+					],
+					"source": "Switch v1 游戏数据：xls/English.lproj/airplanes.txt 第 8、10 行"
 				}
 			]
 		},
@@ -57,15 +59,16 @@
 					]
 				},
 				{
-					"question": "普通顾客的粉丝等级是 30，下轮会带走 30 名粉丝吗？",
-					"answer": "继承看的是等级，普通顾客按 20% 保留，最低 1 级，所以 30 级会变成 6 级。通关计分才看粉丝总人数，每名粉丝计 3 分。",
+					"question": "普通顾客最多有30名粉丝，下轮会全部带走吗？",
+					"answer": "不会。普通顾客按记录的最高粉丝数保留20%，向下取整，最低1人。30人下轮保留6人。通关时每名粉丝计3分。",
 					"links": [
 						{
 							"page": "catalog",
 							"type": "mechanic",
 							"id": "mechanic-5"
 						}
-					]
+					],
+					"source": "Switch v1 游戏程序：TakeData.Update、SaveManager.OnNewGame、Clearpoint.Init（POINT_FANS）"
 				}
 			]
 		}

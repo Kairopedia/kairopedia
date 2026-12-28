@@ -11,13 +11,13 @@
 			"label": "费用"
 		},
 		"population": {
-			"label": "人口"
+			"label": "每班载客上限"
 		},
 		"facilities": {
-			"label": "满分所需设施（估计）"
+			"label": "满员所需设施"
 		},
 		"quality": {
-			"label": "满分所需品质（估计）"
+			"label": "下车率基准品质（达到一半即封顶）"
 		},
 		"interval": {
 			"label": "发车间隔",
@@ -36,7 +36,7 @@
 			"label": "顾客兴趣"
 		},
 		"ratio": {
-			"label": "顾客比例（估计，非百分比）"
+			"label": "顾客比例（权重，非百分比）"
 		},
 		"mapRule": {
 			"label": "换图规则"
@@ -458,10 +458,11 @@
 			},
 			"category": "年度排名与换图",
 			"stats": {
-				"mapRule": "每年12月结束时按年度排名解锁地图。可留在原站继续经营，也可换到已开放的地图。"
+				"mapRule": "每年12月结束、看过年度排名后选择地图。可留在原站，可回到以前的车站继续开发，也可开发已开放的新地图。"
 			},
-			"note": "选择时会自动保存，下次换图要等到下一年末。",
-			"source": "https://wikiwiki.jp/kairoparknew/densha/02"
+			"note": "开局可选希望之星城或明朗城。一张地图的年度排名进入前50名，就会开放下一张：希望之星城 → 西草原地区 → 努力都市 → 热门城镇；明朗城 → 中心城 → 繁华都市 → 消灾城。换图时会自动保存，再换要等下一年末。",
+			"source": "Switch 版游戏数据：xls/English.lproj/event.txt 第 325–330 行（编号 389–394），map.txt 第 1–8 行；游戏程序：GameForm.ProgressTime、SubForm.UpdateMapSelect、MapData.NewGame",
+			"sourceVersion": "Switch v2"
 		},
 		{
 			"id": "map-carryover",
@@ -470,10 +471,11 @@
 			},
 			"category": "年度排名与换图",
 			"stats": {
-				"mapRule": "换图时，已发现的列车和设施每种各带走一件并保留等级。资金、灯泡、道具、研究员和部分车站收入也会保留。"
+				"mapRule": "开发新地图时，已发现的列车和设施每种各有一件库存，并保留等级。资金、灯泡、硬币和道具全部保留，研究员保留等级。"
 			},
-			"note": "顾客及其等级、路线和研究进度不继承。",
-			"source": "https://wikiwiki.jp/kairoparknew/densha/02"
+			"note": "研究员要重新雇用。顾客等级、路线和研究进度不保留。以前的车站每月仍会送来约40%的收益，按上一年的月均利润计算。",
+			"source": "Switch 版游戏程序：AppData.NewGame、AppData.GetShareDataList、CarModel.Share、ChipModel.Share、Character.SerializeShare、AppData.TotalOtherMapLastProfits；游戏内帮助 language/StationManager_SC.csv #3381",
+			"sourceVersion": "Switch v2"
 		}
 	]
 }

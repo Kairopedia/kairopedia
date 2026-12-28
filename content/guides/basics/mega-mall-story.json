@@ -17,11 +17,12 @@
 							"type": "customer",
 							"id": "customer-82"
 						}
-					]
+					],
+					"source": "Switch v4 游戏数据 xls/English.lproj/customer.txt 第 2、83 行（编号 1、82）；Customer.Set_regularRoadParam"
 				},
 				{
 					"question": "蔬菜店当前品质只有5，花5颗爱心试一次销售苹果，成功后能留住杨秀英吗？",
-					"answer": "还差2点品质。销售苹果加8点品质，成功后只有13；另加的15点是话题。若有25颗爱心，可以改试销售莴苣，成功后品质到17，再等杨秀英来购物。",
+					"answer": "还差2点品质。销售苹果加8点品质，成功后只有13；另加的15点是话题，也就是店铺信息里的好评。若有25颗爱心，可以改试销售莴苣，成功后品质到17，再等杨秀英来购物。",
 					"links": [
 						{
 							"page": "catalog",
@@ -38,7 +39,8 @@
 							"type": "skill",
 							"id": "services-s20"
 						}
-					]
+					],
+					"source": "Switch v4 游戏数据 xls/English.lproj/service.txt 第 20、21 行（编号 19、20），tenant.txt 第 12 行（编号 11），customer.txt 第 2 行（编号 1）"
 				}
 			]
 		},
@@ -69,18 +71,20 @@
 							"type": "facility",
 							"id": "facility-7"
 						}
-					]
+					],
+					"source": "Switch v4 游戏数据 xls/English.lproj/sp_floor.txt 第 27、32 行（编号 26、31）；SpFloor.Ch_spFloorMain"
 				},
 				{
 					"question": "错过组合提示后去哪里查？",
-					"answer": "从菜单进入信息里的楼层辞典。每年1月第2周还有商人来卖辞典资料，但并非所有组合都能买到，缺项仍要自己试摆。",
+					"answer": "从菜单进入信息里的楼层辞典。每年1月第2周还有商人来卖辞典资料，每次最多买2条。有9种组合他从来不卖，缺项仍要自己试摆。",
 					"links": [
 						{
 							"page": "catalog",
 							"type": "theme",
 							"id": "story-k8"
 						}
-					]
+					],
+					"source": "Switch v4 游戏数据 xls/English.lproj/sp_floor.txt 第 24 至 32 行（编号 23 至 31），talk.txt 第 1 行（第 9 段）；TestForm.ProgressTime、SubForm.Init、SubForm.Update2"
 				},
 				{
 					"question": "刚升一星，地下二层只剩两格，能放西点店还是快餐店？",
@@ -106,11 +110,12 @@
 							"type": "mechanic",
 							"id": "mechanic-11"
 						}
-					]
+					],
+					"source": "Switch v4 游戏数据 xls/English.lproj/tenant.txt 第 25、26 行（编号 24、25），sp_floor.txt 第 4、11 行（编号 3、10）"
 				},
 				{
 					"question": "公用电话、自动贩卖机和休息处都在同一层，为什么没出现舒爽层？",
-					"answer": "检查三者之间有没有空位、电梯或入口，这些都会打断组合。把三者连续排在一起，顺序不限。按初代简中辞典，三家各加10点品质和10点话题，不加收入。部分译名不同，休息处也称休息区。",
+					"answer": "检查三者之间有没有空位、电梯或入口，这些都会打断组合。把三者连续排在一起，顺序不限。组成后三家各加10点品质和10点好评，价格不变。",
 					"links": [
 						{
 							"page": "catalog",
@@ -132,7 +137,8 @@
 							"type": "facility",
 							"id": "facility-69"
 						}
-					]
+					],
+					"source": "Switch v4 游戏数据 xls/English.lproj/sp_floor.txt 第 10 行（编号 9）；SpFloor.ChPutTenant、TenantData.SetParamData"
 				}
 			]
 		},
@@ -148,7 +154,8 @@
 							"type": "activity",
 							"id": "mall-restart"
 						}
-					]
+					],
+					"source": "Switch v4 游戏程序 PlayerData.Update_chEventNext、PlayerData.CreateSecondGameParam、AppData.NewGame"
 				}
 			]
 		},
@@ -164,7 +171,8 @@
 							"type": "staff",
 							"id": "staff-c1"
 						}
-					]
+					],
+					"source": "Switch v4 游戏数据 xls/English.lproj/clerk.txt 第 2 行（编号 1）；PlayerData.GetClerkIdFromFloor"
 				}
 			]
 		},
@@ -190,7 +198,8 @@
 							"type": "research",
 							"id": "research-p6"
 						}
-					]
+					],
+					"source": "Switch v4 游戏数据 xls/English.lproj/apart_project2.txt 第 5 至 7 行（编号 4 至 6）；ApartArea.Update_week"
 				}
 			]
 		},
@@ -199,7 +208,7 @@
 			"entries": [
 				{
 					"question": "蔬菜店老是卖断货，库存上升小和大各要留多少爱心？",
-					"answer": "小档每次尝试用5颗，成功后库存上限加10、维护费加2；大档每次要50颗，库存上限加50、维护费加10。资金紧先试小档。中档的获得方法还未确认，不要把它当成必经步骤。",
+					"answer": "小档每次尝试用5颗，成功后库存上限加10、维护费加2；大档每次要50颗，库存上限加50、维护费加10。资金紧先试小档。没有店铺能引进中档，不用等它。",
 					"links": [
 						{
 							"page": "catalog",
@@ -216,7 +225,8 @@
 							"type": "skill",
 							"id": "services-s3"
 						}
-					]
+					],
+					"source": "Switch v4 游戏数据 xls/English.lproj/service.txt 第 2 至 4 行（编号 1 至 3），tenant.txt 的服务列"
 				},
 				{
 					"question": "引进服务失败了还值得再试吗？成功后维护费太高怎么办？",
@@ -232,7 +242,8 @@
 							"type": "theme",
 							"id": "story-k73"
 						}
-					]
+					],
+					"source": "Switch v4 游戏程序 SubForm.Update2、SubForm.GetRateServiceIntroduce、SubForm.SetSoftLabel_serviceOnOff"
 				},
 				{
 					"question": "萧条时做了宣传却没拉来顾客，要马上加预算吗？",
@@ -248,13 +259,11 @@
 							"type": "theme",
 							"id": "story-k85"
 						}
-					]
+					],
+					"source": "Switch v4 游戏程序 PlayerData.Update_week；xls/English.lproj/talk.txt 第 1 行（第 86、91 段）"
 				}
 			]
 		}
 	],
-	"sources": [
-		"https://wikiwiki.jp/kairoparknew/depart/04",
-		"https://wikiwiki.jp/kairoparknew/depart/02"
-	]
+	"sources": []
 }

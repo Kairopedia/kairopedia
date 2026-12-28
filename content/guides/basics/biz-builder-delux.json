@@ -5,7 +5,7 @@
 			"entries": [
 				{
 					"question": "为什么在空地上开店总是小型店？",
-					"answer": "空地、自然地块、道路和公共设施对应的起始规模都是小型。想开大店，选址时要看原有住宅、商会、工厂或商店的等级。",
+					"answer": "空地、自然地块、道路和公共设施的开店规模上限都是小型。想开大店，可选择等级较高的住宅、商会、工厂或商店。原建筑的等级限制店铺规模，实际大小还要看地块的发展情况。",
 					"links": [
 						{
 							"page": "catalog",
@@ -27,7 +27,8 @@
 							"type": "region",
 							"id": "region-t13"
 						}
-					]
+					],
+					"source": "Switch v2 游戏程序：StoreFormData.GetMapFileIndex、TownForm.BuildMyStore；xls/English.lproj/townTenant.txt 第 1–47 行"
 				},
 				{
 					"question": "两座车站的红顶站台看起来不一样，怎么判断哪座规模更大？",
@@ -56,8 +57,8 @@
 					]
 				},
 				{
-					"question": "露天摊贩和博物馆都不用在收银台结账，收费方式有什么区别？",
-					"answer": "露天摊贩没有收银台。博物馆则在入场时收取门票，顾客先付费再参观。",
+					"question": "露天摊贩和博物馆的收费方式有什么区别？",
+					"answer": "露天摊贩没有收银台。博物馆有收银台，顾客先在这里支付入场费，再进馆参观。选中收银台可以改票价。",
 					"links": [
 						{
 							"page": "catalog",
@@ -69,7 +70,8 @@
 							"type": "mechanic",
 							"id": "mechanic-9"
 						}
-					]
+					],
+					"source": "Switch v2 游戏语言包：BizBuilderDelux_SC.csv 第 634 行、#01247；xls/English.lproj/storeFormData.txt 第 8、9 行"
 				}
 			]
 		},
@@ -78,14 +80,15 @@
 			"entries": [
 				{
 					"question": "声誉差几点就达标，哪里还能补？",
-					"answer": "顾客每升一级，声誉增加3点。运营指南的目标也能增加声誉，菜单出现新提示时先检查有没有刚完成的目标。",
+					"answer": "顾客每升一级，声誉增加5点。运营指南的目标也能增加声誉，菜单出现新提示时先检查有没有刚完成的目标。",
 					"links": [
 						{
 							"page": "catalog",
 							"type": "mechanic",
 							"id": "reputation-gains"
 						}
-					]
+					],
+					"source": "Switch v2 游戏程序：Human.AddFavor、TrophyData..cctor（REPUTATION_ADD_DATA[4]）、UserData.AddStoreReputaion、TrophyData.GetReputationPoint；xls/English.lproj/text.txt 第 854、863 行"
 				}
 			]
 		},
@@ -94,14 +97,15 @@
 			"entries": [
 				{
 					"question": "想腾出精力经营新行业，旧店的员工和设备怎么办？",
-					"answer": "在店铺的详情里选择设为自动店铺，指定一名店长留下，其他店员和设备会归还。委托店在年末带来收入，但销售额会逐渐下降。",
+					"answer": "开店满1年后，在「设置」的「店铺的详情」中选择「转让」，指定一名店长留任。其余员工归还，只有限量设施会退回库存，每种最多99件。自动店铺每年结算一次，营业额有波动，总体会下降。",
 					"links": [
 						{
 							"page": "catalog",
 							"type": "mechanic",
 							"id": "delegated-store"
 						}
-					]
+					],
+					"source": "Switch v2 游戏语言包：BizBuilderDelux_SC.csv #01181、#01290、第 1646–1647、1681–1683 行；UserData.StoreWithdrawal、Map.DeleteMap、ShelfData.AddShelf、UserData.Update_storeLeave"
 				}
 			]
 		},
@@ -132,7 +136,8 @@
 							"type": "customer",
 							"id": "customer-c58"
 						}
-					]
+					],
+					"source": "Switch v2 游戏数据：xls/English.lproj/goodsCombiData.txt 第 1、2 行、guestData.txt 第 59 行、goods.txt 第 2–4 行"
 				}
 			]
 		},
@@ -153,7 +158,8 @@
 							"type": "staff",
 							"id": "staff-j9"
 						}
-					]
+					],
+					"source": "Switch v2 游戏数据：xls/English.lproj/growTypeData.txt 第 10、15 行"
 				}
 			]
 		},
@@ -184,7 +190,8 @@
 							"type": "region",
 							"id": "region-t12"
 						}
-					]
+					],
+					"source": "Switch v2 游戏数据：xls/English.lproj/policyData.txt 第 3、4 行、townTenant.txt 第 1、13 行；PolicyData.Load"
 				}
 			]
 		}

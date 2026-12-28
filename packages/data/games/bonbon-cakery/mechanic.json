@@ -10,7 +10,7 @@
 			"label": "效果"
 		},
 		"options": {
-			"label": "候选食材（按Lv1或类别筛选，不含香精）"
+			"label": "可放入的装饰和糖浆（Lv1，不含香精）"
 		}
 	},
 	"items": [
@@ -24,10 +24,10 @@
 			},
 			"category": "配色",
 			"stats": {
-				"condition": "白或黄色基底加红色装饰，或红配绿、黄配紫",
+				"condition": "紧接白色或黑色放红色，红色材料本身不能含有对应的白色或黑色",
 				"effect": "提升分量"
 			},
-			"source": "https://wikiwiki.jp/kairoparknew/okashi/08#c9e0c792 ； 英文名：Android 联网版 2.2.8 日英语言包 okashi_SC.csv text 134-1",
+			"source": "Android 版游戏程序：Sweets.GetNowComboKind、CheckDecolateComp、COMBO_PARA（编号 13）；Material.SetOkashiData",
 			"sourceVersion": "Android 2.2.8",
 			"otherNames": [
 				{
@@ -46,10 +46,10 @@
 			},
 			"category": "配色",
 			"stats": {
-				"condition": "红配绿、黄配紫或黄配蓝",
+				"condition": "相邻两层红配绿、黄配紫或黄配蓝，顺序不限",
 				"effect": "提升分量"
 			},
-			"source": "https://wikiwiki.jp/kairoparknew/okashi/08#c9e0c792 ； 英文名：Android 联网版 2.2.8 日英语言包 okashi_SC.csv text 135-1",
+			"source": "Android 版游戏程序：Sweets.GetNowComboKind、CheckDecolateComp、COMBO_PARA（编号 14）；Material.SetOkashiData",
 			"sourceVersion": "Android 2.2.8",
 			"otherNames": [
 				{
@@ -68,10 +68,10 @@
 			},
 			"category": "配色",
 			"stats": {
-				"condition": "与已有材料或盘子同色，部分材料判定规律不明",
+				"condition": "与紧邻的上一层至少有一种颜色相同，餐盘也算",
 				"effect": "提升分量"
 			},
-			"source": "https://wikiwiki.jp/kairoparknew/okashi/08#c9e0c792 ； 英文名：Android 联网版 2.2.8 日英语言包 okashi_SC.csv text 132-1",
+			"source": "Android 版游戏程序：Sweets.GetNowComboKind、CheckDecolateComp、COMBO_PARA（编号 11）；Material.SetOkashiData",
 			"sourceVersion": "Android 2.2.8",
 			"otherNames": [
 				{
@@ -90,11 +90,11 @@
 			},
 			"category": "属性",
 			"stats": {
-				"condition": "至少两份口感各为+2以上的材料",
+				"condition": "已有口感至少 +1 的材料，再放口感至少 +2 的材料",
 				"effect": "提升美味度",
-				"options": "整颗栗子、椰果、糖工艺品、巧克力加工・极、王冠曲奇、星星曲奇、抹茶巧克力"
+				"options": "整颗栗子、椰果、糖工艺品、巧克力加工・技、巧克力加工・极、王冠曲奇、星星曲奇、抹茶巧克力"
 			},
-			"source": "https://wikiwiki.jp/kairoparknew/okashi/08#c9e0c792 ； 英文名：Android 联网版 2.2.8 日英语言包 okashi_SC.csv text 133-1 ； https://wikiwiki.jp/kairoparknew/okashi/05（按食材表和连击条件筛选，非实测组合）",
+			"source": "Android 版游戏程序：Sweets.GetNowComboKind、CheckDecolateComp、COMBO_PARA（编号 12）；Material.SetOkashiData",
 			"sourceVersion": "Android 2.2.8",
 			"otherNames": [
 				{
@@ -113,11 +113,11 @@
 			},
 			"category": "材料",
 			"stats": {
-				"condition": "和果子类至少两份，和风盘、漆器盘也计入",
-				"effect": "提升分量和香味",
-				"options": "金平糖、琥珀糖、整颗栗子、栗子奶油、紫薯泥、芝麻、黄豆粉、抹茶粉、糖米糕、黄莺黄豆粉、抹茶巧克力、黑糖浆、豆沙、抹茶酱"
+				"condition": "放入和风材料，且餐盘或已有材料带有和风属性",
+				"effect": "提升分量、香味",
+				"options": "金平糖、琥珀糖、整颗栗子、栗子奶油、紫薯泥、芝麻、黄豆粉、抹茶粉、金箔、糖米糕、黄莺黄豆粉、抹茶巧克力、黑糖浆、豆沙、抹茶酱"
 			},
-			"source": "https://wikiwiki.jp/kairoparknew/okashi/08#c9e0c792 ； 英文名：Android 联网版 2.2.8 日英语言包 okashi_SC.csv text 136-1 ； https://wikiwiki.jp/kairoparknew/okashi/05（按食材表和连击条件筛选，非实测组合）",
+			"source": "Android 版游戏程序：Sweets.GetNowComboKind、CheckDecolateComp、COMBO_PARA（编号 15）；Material.SetOkashiData",
 			"sourceVersion": "Android 2.2.8",
 			"otherNames": [
 				{
@@ -136,10 +136,10 @@
 			},
 			"category": "材料",
 			"stats": {
-				"condition": "豆沙配抹茶，攻略未细分抹茶种类",
-				"effect": "全属性小幅提升"
+				"condition": "豆沙搭配抹茶粉或抹茶酱，两份糖浆不能连续放",
+				"effect": "提升分量、美味度、香味"
 			},
-			"source": "https://wikiwiki.jp/kairoparknew/okashi/08#c9e0c792 ； 英文名：Android 联网版 2.2.8 日英语言包 okashi_SC.csv text 138-1",
+			"source": "Android 版游戏程序：Sweets.GetNowComboKind、CheckDecolateComp、COMBO_PARA（编号 17）；Material.SetOkashiData",
 			"sourceVersion": "Android 2.2.8"
 		},
 		{
@@ -152,10 +152,10 @@
 			},
 			"category": "顺序",
 			"stats": {
-				"condition": "先淋糖浆，再放装饰",
-				"effect": "全属性提升，首次增幅较大"
+				"condition": "紧接糖浆放装饰",
+				"effect": "提升分量、美味度、香味"
 			},
-			"source": "https://wikiwiki.jp/kairoparknew/okashi/08#c9e0c792 ； 英文名：Android 联网版 2.2.8 日英语言包 okashi_SC.csv text 141-1",
+			"source": "Android 版游戏程序：Sweets.GetNowComboKind、CheckDecolateComp、COMBO_PARA（编号 21）；Material.SetOkashiData",
 			"sourceVersion": "Android 2.2.8",
 			"otherNames": [
 				{
@@ -174,11 +174,11 @@
 			},
 			"category": "大小",
 			"stats": {
-				"condition": "至少两份大盘专用装饰",
-				"effect": "提升分量和美味度",
+				"condition": "放入两份大盘专用装饰",
+				"effect": "提升分量、美味度",
 				"options": "水果山、糖工艺品、香蕉、猕猴桃、装饰奶油、大薄荷、很多草莓、可可粉、糖米糕、水果可丽饼"
 			},
-			"source": "https://wikiwiki.jp/kairoparknew/okashi/08#c9e0c792 ； 英文名：Android 联网版 2.2.8 日英语言包 okashi_SC.csv text 140-1 ； https://wikiwiki.jp/kairoparknew/okashi/05（按食材表和连击条件筛选，非实测组合）",
+			"source": "Android 版游戏程序：Sweets.GetNowComboKind、CheckDecolateComp、COMBO_PARA（编号 20）；Material.SetOkashiData",
 			"sourceVersion": "Android 2.2.8",
 			"otherNames": [
 				{
@@ -197,11 +197,11 @@
 			},
 			"category": "属性",
 			"stats": {
-				"condition": "至少两份口感各为−2以下的材料",
-				"effect": "提升美味度和香味",
-				"options": "水果山、装饰奶油、很多草莓、无糖鲜奶油、草莓酱、黑糖浆、打泡鲜奶、豆沙、蓝莓、牛奶蛋糊、枫糖浆、抹茶酱、苦瓜汁、南瓜酱、热带水果酱"
+				"condition": "已有口感为负的材料，再放口感不高于 −2 的材料",
+				"effect": "提升美味度、香味",
+				"options": "水果山、装饰奶油、很多草莓、无糖鲜奶油、草莓酱、黑糖浆、打泡鲜奶、豆沙、蓝莓（糖浆）、牛奶蛋糊、枫糖浆、抹茶酱、苦瓜汁、南瓜酱、热带水果酱"
 			},
-			"source": "https://wikiwiki.jp/kairoparknew/okashi/08#c9e0c792 ； 英文名：Android 联网版 2.2.8 日英语言包 okashi_SC.csv text 142-1 ； https://wikiwiki.jp/kairoparknew/okashi/05（按食材表和连击条件筛选，非实测组合）",
+			"source": "Android 版游戏程序：Sweets.GetNowComboKind、CheckDecolateComp、COMBO_PARA（编号 22）；Material.SetOkashiData",
 			"sourceVersion": "Android 2.2.8",
 			"otherNames": [
 				{
@@ -220,10 +220,10 @@
 			},
 			"category": "顺序",
 			"stats": {
-				"condition": "在装饰或基底上淋糖浆",
+				"condition": "在空盘、基底或装饰上淋糖浆，不能连续淋两份糖浆",
 				"effect": "提升美味度"
 			},
-			"source": "https://wikiwiki.jp/kairoparknew/okashi/08#c9e0c792 ； 英文名：Android 联网版 2.2.8 日英语言包 okashi_SC.csv text 128-1",
+			"source": "Android 版游戏程序：Sweets.GetNowComboKind、CheckDecolateComp、COMBO_PARA（编号 6）；Material.SetOkashiData",
 			"sourceVersion": "Android 2.2.8",
 			"otherNames": [
 				{
@@ -242,11 +242,11 @@
 			},
 			"category": "材料",
 			"stats": {
-				"condition": "水果类或草莓类至少两份；整颗栗子、栗子奶油、紫薯泥、椰奶也算，粉色胡椒、椰果、热带水果酱不算",
-				"effect": "全属性小幅提升",
-				"options": "整颗栗子、栗子奶油、紫薯泥、水果山、大草莓、三瓣草莓、樱桃、哈密瓜、蓝莓、香蕉、猕猴桃、葡萄、很多草莓、水果可丽饼、草莓酱、蓝莓、椰奶、木莓酱、猕猴桃酱"
+				"condition": "两份有水果属性的材料。整颗栗子、栗子奶油和椰奶也算，椰果不算",
+				"effect": "提升分量、美味度、香味",
+				"options": "整颗栗子、栗子奶油、水果山、大草莓、三瓣草莓、樱桃、哈密瓜、蓝莓（装饰）、香蕉、猕猴桃、葡萄、很多草莓、水果可丽饼、草莓酱、蓝莓（糖浆）、椰奶"
 			},
-			"source": "https://wikiwiki.jp/kairoparknew/okashi/08#c9e0c792 ； 英文名：Android 联网版 2.2.8 日英语言包 okashi_SC.csv text 125-1 ； https://wikiwiki.jp/kairoparknew/okashi/05（按食材表和连击条件筛选，非实测组合）",
+			"source": "Android 版游戏程序：Sweets.GetNowComboKind、CheckDecolateComp、COMBO_PARA（编号 0）；Material.SetOkashiData",
 			"sourceVersion": "Android 2.2.8",
 			"otherNames": [
 				{
@@ -265,11 +265,11 @@
 			},
 			"category": "属性",
 			"stats": {
-				"condition": "至少两份甜度各为+1以上的材料",
-				"effect": "提升美味度和香味，多次触发增幅较大",
-				"options": "金平糖、琥珀糖、栗子奶油、紫薯泥、巧克力、巧克力棒、鲜奶油、黄豆粉、哈密瓜、装饰冰淇淋、超级巧克力、糖工艺品、巧克力板、香蕉、装饰奶油、巧克力喷剂、薰衣草巧克力、巧克力加工・极、王冠曲奇、砂糖开罗、黄金糖衣丸、白银糖衣丸、可可粉、星星曲奇、黄莺黄豆粉、抹茶巧克力、巧克力卷、松露巧克力、黑糖浆、打泡鲜奶、豆沙、牛奶蛋糊、枫糖浆、椰奶"
+				"condition": "两份甜度都至少 +1 的材料",
+				"effect": "提升美味度、香味",
+				"options": "金平糖、琥珀糖、栗子奶油、紫薯泥、巧克力、巧克力棒、鲜奶油、黄豆粉、哈密瓜、装饰冰淇淋、超级巧克力、糖工艺品、巧克力板、香蕉、装饰奶油、巧克力喷剂、薰衣草巧克力、巧克力加工・技、巧克力加工・极、王冠曲奇、砂糖开罗、黄金糖衣丸、白银糖衣丸、可可粉、星星曲奇、黄莺黄豆粉、抹茶巧克力、巧克力卷、松露巧克力、黑糖浆、打泡鲜奶、豆沙、牛奶蛋糊、枫糖浆、椰奶"
 			},
-			"source": "https://wikiwiki.jp/kairoparknew/okashi/08#c9e0c792 ； 英文名：Android 联网版 2.2.8 日英语言包 okashi_SC.csv text 126-1 ； https://wikiwiki.jp/kairoparknew/okashi/05（按食材表和连击条件筛选，非实测组合）",
+			"source": "Android 版游戏程序：Sweets.GetNowComboKind、CheckDecolateComp、COMBO_PARA（编号 3）；Material.SetOkashiData",
 			"sourceVersion": "Android 2.2.8",
 			"otherNames": [
 				{
@@ -288,10 +288,10 @@
 			},
 			"category": "大小",
 			"stats": {
-				"condition": "大型装饰后放中型装饰叠得更高，或大盘上放中盘也能用的基底",
-				"effect": "提升分量，靠基底触发不能接金字塔"
+				"condition": "紧接大型材料或大盘放中型材料",
+				"effect": "提升分量"
 			},
-			"source": "https://wikiwiki.jp/kairoparknew/okashi/08#c9e0c792 ； 英文名：Android 联网版 2.2.8 日英语言包 okashi_SC.csv text 127-1",
+			"source": "Android 版游戏程序：Sweets.GetNowComboKind、CheckDecolateComp、COMBO_PARA（编号 5）；Material.SetOkashiData",
 			"sourceVersion": "Android 2.2.8",
 			"otherNames": [
 				{
@@ -310,10 +310,10 @@
 			},
 			"category": "大小",
 			"stats": {
-				"condition": "放上大盘专用蛋糕",
+				"condition": "在空大盘上直接放大盘专用基底",
 				"effect": "提升分量"
 			},
-			"source": "https://wikiwiki.jp/kairoparknew/okashi/08#c9e0c792 ； 英文名：Android 联网版 2.2.8 日英语言包 okashi_SC.csv text 130-1",
+			"source": "Android 版游戏程序：Sweets.GetNowComboKind、CheckDecolateComp、COMBO_PARA（编号 8）；Material.SetOkashiData",
 			"sourceVersion": "Android 2.2.8",
 			"otherNames": [
 				{
@@ -332,11 +332,11 @@
 			},
 			"category": "材料",
 			"stats": {
-				"condition": "栗子奶油配整颗栗子",
-				"effect": "提升美味度和香味",
+				"condition": "栗子奶油搭配整颗栗子",
+				"effect": "提升分量、美味度",
 				"options": "整颗栗子、栗子奶油"
 			},
-			"source": "https://wikiwiki.jp/kairoparknew/okashi/08#c9e0c792 ； 英文名：Android 联网版 2.2.8 日英语言包 okashi_SC.csv text 139-1 ； https://wikiwiki.jp/kairoparknew/okashi/05（按食材表和连击条件筛选，非实测组合）",
+			"source": "Android 版游戏程序：Sweets.GetNowComboKind、CheckDecolateComp、COMBO_PARA（编号 19）；Material.SetOkashiData",
 			"sourceVersion": "Android 2.2.8",
 			"otherNames": [
 				{
@@ -355,10 +355,10 @@
 			},
 			"category": "大小",
 			"stats": {
-				"condition": "用装饰触发平衡后，再放中型装饰继续叠高",
-				"effect": "大幅提升分量"
+				"condition": "从下往上按大、中、小叠放，餐盘不算大层；中层和小层之间可以淋糖浆",
+				"effect": "提升分量"
 			},
-			"source": "https://wikiwiki.jp/kairoparknew/okashi/08#c9e0c792 ； 英文名：Android 联网版 2.2.8 日英语言包 okashi_SC.csv text 131-1",
+			"source": "Android 版游戏程序：Sweets.GetNowComboKind、CheckDecolateComp、COMBO_PARA（编号 10）；Material.SetOkashiData",
 			"sourceVersion": "Android 2.2.8",
 			"otherNames": [
 				{
@@ -377,10 +377,10 @@
 			},
 			"category": "材料",
 			"stats": {
-				"condition": "奶油类搭配水果类或草莓类，只计基底和装饰",
-				"effect": "提升美味度和香味"
+				"condition": "香草冰淇淋、鲜奶油、装饰奶油或装饰冰淇淋，搭配有水果属性的材料",
+				"effect": "提升美味度、香味"
 			},
-			"source": "https://wikiwiki.jp/kairoparknew/okashi/08#c9e0c792 ； 英文名：Android 联网版 2.2.8 日英语言包 okashi_SC.csv text 137-1",
+			"source": "Android 版游戏程序：Sweets.GetNowComboKind、CheckDecolateComp、COMBO_PARA（编号 16）；Material.SetOkashiData",
 			"sourceVersion": "Android 2.2.8",
 			"otherNames": [
 				{
@@ -399,11 +399,11 @@
 			},
 			"category": "属性",
 			"stats": {
-				"condition": "至少两份温度各不高于9℃的材料",
-				"effect": "提升美味度，多次触发增幅较大",
-				"options": "琥珀糖、水果山、大草莓、三瓣草莓、樱桃、哈密瓜、椰果、装饰冰淇淋、巧克力板、蓝莓、香蕉、猕猴桃、葡萄、装饰奶油、巧克力喷剂、很多草莓、巧克力加工・极、砂糖开罗、水果可丽饼、草莓酱、黑糖浆、打泡鲜奶、豆沙、蓝莓、咖啡浆、木莓酱、猕猴桃酱、热带水果酱"
+				"condition": "两份材料的温度都不高于 9℃，不计餐盘",
+				"effect": "提升美味度",
+				"options": "琥珀糖、水果山、大草莓、三瓣草莓、樱桃、哈密瓜、椰果、装饰冰淇淋、巧克力板、蓝莓（装饰）、香蕉、猕猴桃、葡萄、装饰奶油、巧克力喷剂、很多草莓、巧克力加工・技、巧克力加工・极、砂糖开罗、水果可丽饼、草莓酱、黑糖浆、打泡鲜奶、豆沙、蓝莓（糖浆）、咖啡浆、木莓酱、猕猴桃酱、热带水果酱"
 			},
-			"source": "https://wikiwiki.jp/kairoparknew/okashi/08#c9e0c792 ； 英文名：Android 联网版 2.2.8 日英语言包 okashi_SC.csv text 129-1 ； https://wikiwiki.jp/kairoparknew/okashi/05（按食材表和连击条件筛选，非实测组合）",
+			"source": "Android 版游戏程序：Sweets.GetNowComboKind、CheckDecolateComp、COMBO_PARA（编号 7）；Material.SetOkashiData",
 			"sourceVersion": "Android 2.2.8",
 			"otherNames": [
 				{
@@ -422,10 +422,10 @@
 			},
 			"category": "顺序",
 			"stats": {
-				"condition": "大盘上先淋糖浆",
+				"condition": "先在空盘上淋糖浆，不限餐盘大小",
 				"effect": "提升分量"
 			},
-			"source": "https://wikiwiki.jp/kairoparknew/okashi/08#c9e0c792 ； 英文名：Android 联网版 2.2.8 日英语言包 okashi_SC.csv text 143-1",
+			"source": "Android 版游戏程序：Sweets.GetNowComboKind、CheckDecolateComp、COMBO_PARA（编号 2）；Material.SetOkashiData",
 			"sourceVersion": "Android 2.2.8",
 			"otherNames": [
 				{

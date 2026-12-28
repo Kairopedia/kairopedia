@@ -5,6 +5,7 @@
 			"entries": [
 				{
 					"question": "想搬到别的城镇，怎么让镇长注意到冰场？",
+					"source": "Switch v3 游戏数据：xls/English.lproj/events.txt 第 154–155 行，quest.txt 第 17、24 行，town.txt 第 2–4 行",
 					"answer": "先看当前城市居民的平均常客点数。阳光市达到50后会触发学园都市长的视察，费用38,000，考查教练的指导能力。搬到学园都市后再让当地居民平均达到50，才会触发舞菇市长的视察，这次考查技术，费用65,500。",
 					"links": [
 						{
@@ -36,7 +37,8 @@
 			"entries": [
 				{
 					"question": "有牛奶也有创作点数，为什么还不能选汤品做蛤肉汤？",
-					"answer": "先完成「邀请汤品吧老板」，再花50,000建造汤品吧，才能开发汤品。材料和创作点数不能代替这一步。",
+					"answer": "先完成「邀请汤品吧老板」，再花50,000建造汤品吧。建好后还要花80研究点数完成「料理：汤品」，才能选汤品。",
+					"source": "Switch v3 游戏数据：xls/English.lproj/quest.txt 第 58 行，chips.txt 第 50 行，dev_genre.txt 第 3 行，study.txt 第 13 行，cooking_menu.txt 第 31 行；DevGenreData.ReleaseCheck、CustomFormula.CallProperty（26、32）",
 					"links": [
 						{
 							"page": "catalog",
@@ -62,7 +64,8 @@
 				},
 				{
 					"question": "已经建了冰淇淋摊位，为什么还不能开发甜点？",
-					"answer": "解锁甜点要建的是刨冰摊位。把海水浴场开拓到75%拿到设计图，花220研究点数完成研究，再用45,000建造摊位。只拿到设计图还不够。",
+					"answer": "解锁甜点要建的是刨冰摊位。把海水浴场开拓到75%拿到设计图，花220研究点数完成研究，再用45,000建造摊位。建好后还要花120研究点数完成「料理：甜点」。",
+					"source": "Switch v3 游戏数据：xls/English.lproj/sales.txt 第 12 行，study.txt 第 15、67 行，chips.txt 第 55 行，dev_genre.txt 第 5 行；Building.OnBuildEnd、DevGenreData.ReleaseCheck、CustomFormula.CallProperty（26、32）",
 					"links": [
 						{
 							"page": "catalog",
@@ -88,6 +91,7 @@
 				},
 				{
 					"question": "快到结局了，继续试配菜还有用吗？",
+					"source": "Switch v3 游戏程序：GameForm.UpdateSpeed、TakeData.Update、TakeData.Serialize、SaveForm.NewGame；language/Skate_sc.csv 第 1063 行",
 					"answer": "有。第12年3月下午1点结算，已发现的食谱及追加食材的相性都能带到下一局。研究点不会保留，想补食谱就趁结算前试。",
 					"links": [
 						{
@@ -99,6 +103,7 @@
 				},
 				{
 					"question": "材料已经够了，为什么还要等才能继续开发料理？",
+					"source": "Switch v3 游戏数据：language/Skate_sc.csv 第 1053、1773 行、#01790",
 					"answer": "每次开发还要消耗1个创作点数。点数用完后会随时间恢复，等恢复到1点再从「经营」进入「开发料理」。",
 					"links": [
 						{
@@ -120,7 +125,8 @@
 			"entries": [
 				{
 					"question": "升三星要在新城市开几次店？",
-					"answer": "在新城市开店1次。还要人气450、社交网站投稿50次、竞技赛夺冠3次。升级表没列设施数量门槛，继续堆设施不能替代搬迁。",
+					"answer": "在新城市开店1次。还要人气达到450、给社交网站上的投稿点赞50次、竞技赛夺冠3次。多建设施不能替代搬迁。",
+					"source": "Switch v3 游戏数据：xls/English.lproj/shopRank.txt 第 2–5、9 行，language/Skate_sc.csv #01409；ShopRank.GetCheckParameter（类型2，TimeLine.isPushIine_）",
 					"links": [
 						{
 							"page": "catalog",
@@ -146,6 +152,7 @@
 			"entries": [
 				{
 					"question": "想把同时研究数量再加一次，做完7项研究够吗？",
+					"source": "Switch v3 游戏数据：xls/English.lproj/study.txt 第 8–9 行（编号 6、7）",
 					"answer": "完成7项研究只能开放第一项扩容，需60研究点数。第二项要先完成第一项，累计完成至少24项研究，再用100研究点数。",
 					"links": [
 						{
@@ -162,6 +169,7 @@
 				},
 				{
 					"question": "料理开发了100次，为什么还得先研究一次增加创作点数？",
+					"source": "Switch v3 游戏数据：xls/English.lproj/study.txt 第 10–11 行，language/Skate_sc.csv #01484",
 					"answer": "两项研究同名。开发40次开放的那项要80研究点数；开发100次的那项还要求完成前者，再花180研究点数。每项各加1点上限。",
 					"links": [
 						{
@@ -178,6 +186,7 @@
 				},
 				{
 					"question": "想让料理多放材料，完成竞技赛就行，还是必须夺冠？",
+					"source": "Switch v3 游戏数据：xls/English.lproj/study.txt 第 4–7 行（条件 53、26），shopRank.txt 第 9 行",
 					"answer": "增加使用材料Ⅱ、Ⅲ、Ⅳ看的是完成场数，分别要5、8、12场，还要按顺序完成前一项研究。三项各需60、100、300研究点数。升星才另算夺冠次数。",
 					"links": [
 						{
@@ -209,6 +218,7 @@
 				},
 				{
 					"question": "山间小屋一次推广要准备多少钱和耐力？",
+					"source": "Switch v3 游戏数据：xls/English.lproj/sales.txt 第 9 行，town.txt 第 4 行，study.txt 第 64 行",
 					"answer": "准备127,500和8点耐力。营业等级要求按资料表估计为27，能吸引舞菇市的路人。想拿「设计图：雪屋」要把开拓进度推到75%。",
 					"links": [
 						{
@@ -225,6 +235,7 @@
 				},
 				{
 					"question": "想解锁训练房，营业要去哪？",
+					"source": "Switch v3 游戏数据：xls/English.lproj/sales.txt 第 15 行，study.txt 第 70 行，chips.txt 第 76 行",
 					"answer": "去宇宙空间站营业，研究「设计图：训练房」还需要280研究点数。不要把营业地点和同名装饰混在一起。",
 					"links": [
 						{
@@ -246,6 +257,7 @@
 				},
 				{
 					"question": "雪女发帖需要的滑冰鞋从哪里拿？",
+					"source": "Switch v3 游戏数据：xls/English.lproj/quest.txt 第 62 行，item.txt 第 21 行，message.txt 第 93 行，customer.txt 第 25、32 行，chips.txt 第 71 行",
 					"answer": "先让滑冰选手的常客点数达到50，花92,500完成邮件「时尚滑冰鞋」。成功后拿到2双，商店也会上架，初始售价39,000。雪女这条帖子要把滑冰鞋用在服装店。",
 					"links": [
 						{
@@ -278,7 +290,5 @@
 			]
 		}
 	],
-	"sources": [
-		"https://wikiwiki.jp/kairoparknew/skate/all"
-	]
+	"sources": []
 }

@@ -5,7 +5,7 @@
 			"entries": [
 				{
 					"question": "想让两种便当搭配饭团，第三格能放茶饮吗？",
-					"answer": "要凑“饭团＋便当＋便当”，第三格就放饭团，三件同排，估算品质+12、售价+30。换成茶饮则符合“食品＋食品＋饮用水”的大类条件，这条的估算加成为品质+8、售价+15。",
+					"answer": "要凑“饭团＋便当＋便当”，第三格就放饭团，三件同排，品质+12、售价+30。换成茶饮则符合“食品＋食品＋饮用水”的大类条件，加成是品质+8、售价+15。",
 					"links": [
 						{
 							"page": "catalog",
@@ -22,7 +22,8 @@
 							"type": "product",
 							"id": "product-p1"
 						}
-					]
+					],
+					"source": "Switch v5 游戏数据 xls/English.lproj/SpRack.txt 第 181、215 行（编号 180、214）；SpRackManager.CheckCombinationHappen"
 				}
 			]
 		},
@@ -31,7 +32,7 @@
 			"entries": [
 				{
 					"question": "顾客说「我想喝美味的饮料」，要等橙汁解锁吗？",
-					"answer": "不用。饮用水开发到 1 级就能上架碳酸果汁，2 级的红茶、5 级的冰沙也符合这条愿望。想卖橙汁才需要把饮用水开发到 6 级，并选择常客奖励「新商品创意」#1。",
+					"answer": "不用。饮用水开发到 1 级就能上架碳酸果汁，2 级的红茶、5 级的冰沙也符合这条愿望。想卖橙汁就领取常客奖励「新商品创意」#1，不用再开发。",
 					"links": [
 						{
 							"page": "catalog",
@@ -53,7 +54,8 @@
 							"type": "product",
 							"id": "product-p12"
 						}
-					]
+					],
+					"source": "Switch v5 游戏数据 xls/English.lproj/Dream.txt 第 2 行（编号 1），Product.txt 第 3、5、7、13 行，RegularReward.txt 第 15 行（编号 14）；PlayerData.DiscoverProduct"
 				},
 				{
 					"question": "顾客想喝加入柠檬的饮料，没引进外带商品怎么办？",
@@ -74,16 +76,17 @@
 							"type": "product",
 							"id": "product-p221"
 						}
-					]
+					],
+					"source": "Switch v5 游戏数据 xls/English.lproj/Dream.txt 第 28 行（编号 27），Product.txt 第 4、222 行，Alliance.txt 第 33 行（编号 32）"
 				}
 			]
 		},
 		{
-			"title": "专业货架与商品等级继承",
+			"title": "专柜与商品等级继承",
 			"entries": [
 				{
-					"question": "第10年冬结算时点数不多，保留货架搭配要花多少？",
-					"answer": "花5点就能保留已发现的专业货架。商品等级另算，每50点继承全部商品等级的25%，最多选四次。只想省去重试搭配的时间就先选货架。",
+					"question": "第11年春结算时点数不多，保留货架搭配要花多少？",
+					"answer": "花5点就能保留已发现的专柜。商品等级另算，每50点继承全部商品等级的25%，最多选四次。只想省去重试搭配的时间就先选专柜。",
 					"links": [
 						{
 							"page": "catalog",
@@ -95,7 +98,8 @@
 							"type": "mechanic",
 							"id": "mechanic-1"
 						}
-					]
+					],
+					"source": "Switch v5 游戏数据 xls/English.lproj/SecondGameBonus.txt 第 2、3 行（编号 1、2），Manual.txt 第 29 行（结局）；SecondGameManager.ApplySecondGameParam"
 				}
 			]
 		},
@@ -104,14 +108,15 @@
 			"entries": [
 				{
 					"question": "继承了店员经验，为什么开局还没升级？",
-					"answer": "继承的经验在第一天夜里的升级结算时才加上。想改培养方向，趁白天打开店员详情，先调整升级时的点数分配。",
+					"answer": "经验开局就加上了，但要到第一天夜里 0 点才结算升级。想改培养方向，趁白天打开店员详情，先调整升级时的点数分配。",
 					"links": [
 						{
 							"page": "catalog",
 							"type": "mechanic",
 							"id": "mechanic-3"
 						}
-					]
+					],
+					"source": "Switch v5 游戏数据 xls/Japanese.lproj/SecondGameBonus.txt 第 4 行（编号 3）；SecondGameManager.ApplySecondGameParam、HumanManager.UpdateMonth"
 				}
 			]
 		},
@@ -132,7 +137,8 @@
 							"type": "staff",
 							"id": "staff-k46"
 						}
-					]
+					],
+					"source": "Switch v5 游戏数据 xls/English.lproj/Clerk.txt 第 40、47 行（编号 39、46），RegularReward.txt 第 10、11 行（编号 9、10）"
 				}
 			]
 		},
@@ -153,7 +159,8 @@
 							"type": "competition",
 							"id": "competition-cp3"
 						}
-					]
+					],
+					"source": "Switch v5 游戏数据 xls/English.lproj/Compe.txt 第 3、4 行（编号 2、3），CompeReward.txt 第 3、4 行，Chips.txt 第 265、267 行（编号 468、470）"
 				}
 			]
 		},
@@ -162,7 +169,7 @@
 			"entries": [
 				{
 					"question": "冰激凌旁边摆了两份刨冰，为什么没凑成指定专柜？",
-					"answer": "要用两款不同的刨冰。先达成「引进冷冻食品」合作，冰激凌不要求开发等级。冷冻食品开发到3级可解锁进货价27的刨冰，5级可解锁进货价83的刨冰。两款各选一份，和冰激凌放在冷冻柜同一排。",
+					"answer": "同一款商品只能摆一处，要用两款不同的刨冰。先达成「引进冷冻食品」合作，冰激凌不要求开发等级。冷冻食品开发到3级可解锁进货价27的刨冰，5级可解锁进货价83的刨冰。两款各选一份，和冰激凌放在冷冻柜同一排。",
 					"links": [
 						{
 							"page": "catalog",
@@ -179,7 +186,8 @@
 							"type": "product",
 							"id": "product-p134"
 						}
-					]
+					],
+					"source": "Switch v5 游戏数据 xls/English.lproj/SpRack.txt 第 10 行（编号 9），Product.txt 第 126、132、135 行；SubFormChipSelectProductSub.UpdateOtherShelfProduct"
 				}
 			]
 		},
@@ -205,7 +213,8 @@
 							"type": "product",
 							"id": "product-p2"
 						}
-					]
+					],
+					"source": "Switch v5 游戏数据 xls/English.lproj/SpRack.txt 第 20 行（编号 19），Product.txt 第 3、19、22 行"
 				}
 			]
 		},
@@ -214,7 +223,7 @@
 			"entries": [
 				{
 					"question": "书籍和杂志开发到3级，报纸和科技杂志旁边随便放一本杂志就行吗？",
-					"answer": "这组指定的是经济杂志。报纸在1级解锁，科技杂志在3级解锁，还要把书籍和杂志开发到5级才有经济杂志。三件放在同一排，顺序不限，原表估算品质加25、售价加50。",
+					"answer": "这组指定的是经济杂志。报纸在1级解锁，科技杂志在3级解锁，还要把书籍和杂志开发到5级才有经济杂志。三件放在同一排，顺序不限，品质加25、售价加50。",
 					"links": [
 						{
 							"page": "catalog",
@@ -231,7 +240,8 @@
 							"type": "product",
 							"id": "product-p250"
 						}
-					]
+					],
+					"source": "Switch v5 游戏数据 xls/English.lproj/SpRack.txt 第 13 行（编号 12），Product.txt 第 236、244、251 行"
 				}
 			]
 		},
@@ -252,13 +262,11 @@
 							"type": "quest",
 							"id": "quest-dr14"
 						}
-					]
+					],
+					"source": "Switch v5 游戏数据 xls/English.lproj/Alliance.txt 第 30 行（编号 29），Type.txt 第 10 行（编号 9），Product.txt 第 148、152 行，Dream.txt 第 15 行（编号 14）"
 				}
 			]
 		}
 	],
-	"sources": [
-		"https://wikiwiki.jp/kairoparknew/convenience/02",
-		"https://wikiwiki.jp/kairoparknew/convenience/05"
-	]
+	"sources": []
 }

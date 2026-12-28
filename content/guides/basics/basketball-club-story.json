@@ -5,7 +5,7 @@
 			"entries": [
 				{
 					"question": "比赛之外，怎样增加球迷和赞助？",
-					"answer": "安排地区活动，让当地顾客接触篮球，有机会把他们变成球迷。遇到对俱乐部感兴趣的企业时要另行签约，签下的赞助商也能成长。",
+					"answer": "安排地区活动可以增加球迷，还能发现新的顾客、候补球员和赞助商。发现赞助商后要去「招募赞助商」交涉，签约后每场比赛都有奖励。只有设为主要赞助商的才会在比赛中升级，奖励也随之增加，最多设3家。",
 					"links": [
 						{
 							"page": "catalog",
@@ -22,7 +22,8 @@
 							"type": "mechanic",
 							"id": "mechanic-3"
 						}
-					]
+					],
+					"source": "Switch v2 语言文件 BasketStory_sc.csv #00526、#01414、#01424、#01426、#01428、#02125、#02209；游戏程序 SubForm.Update_mainSponsorExp"
 				}
 			]
 		},
@@ -31,18 +32,19 @@
 			"entries": [
 				{
 					"question": "要把主力球员的技能带到下周目，最晚练到什么时候？",
-					"answer": "第11年4月第1周结算，之后的成长不计入继承。提前练好技能、级别和等级，新档重新发现球员后就能接续培养，经验值也保留。",
+					"answer": "第11年3月末。进入4月就会公布通关点数，继承内容也在这时定下，之后的成长不再计入。等级、经验值、能力、技能和类别都会保留，新档重新招募到这名球员后就能接着培养。",
 					"links": [
 						{
 							"page": "catalog",
 							"type": "mechanic",
 							"id": "mechanic-1"
 						}
-					]
+					],
+					"source": "Switch v2 游戏程序 GameForm.Proc_updateMonth、UserData.Set_continueGameData；语言文件 BasketStory_sc.csv #01434"
 				},
 				{
 					"question": "新档还要重新寻找赞助商吗？",
-					"answer": "要。赞助商和设施保留等级，但都要重新发现。专区图鉴和特训契合度也能继承，可以照着记录重新布置会所、安排训练。",
+					"answer": "要。赞助商和设施保留等级，但都要重新发现。专区辞典和特训契合度的记录也会保留，可以照着布置会所、安排特训。",
 					"links": [
 						{
 							"page": "catalog",
@@ -64,7 +66,8 @@
 							"type": "mechanic",
 							"id": "mechanic-4"
 						}
-					]
+					],
+					"source": "Switch v2 游戏程序 AppData.NewData、UserData.Reflect_continueGameData"
 				}
 			]
 		},
@@ -95,13 +98,11 @@
 							"type": "competition",
 							"id": "competition-3"
 						}
-					]
+					],
+					"source": "Switch v2 游戏数据 xls/English.lproj/events.txt 第 34、206、211 行（编号 103、393、398），fanActData.txt 第 3 行（编号 2），questMatch.txt 第 3、26 行（编号 2、25），leagueData.txt 第 6 行（编号 5）"
 				}
 			]
 		}
 	],
-	"sources": [
-		"https://wikiwiki.jp/kairoparknew/basket/08",
-		"https://wikiwiki.jp/kairoparknew/basket/02"
-	]
+	"sources": []
 }

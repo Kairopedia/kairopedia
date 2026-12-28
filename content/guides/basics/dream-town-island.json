@@ -5,7 +5,8 @@
 			"entries": [
 				{
 					"question": "园艺竞赛从1级升到2级，参赛费和居民能力要准备多少？",
-					"answer": "参赛费从4点餐饮涨到9点。1级估算需要体力10、才能4，2级则是体力40、才能18，达到这些数值也不保证获胜。两级对应的都是兔兔雕像，想拿年糕猪雕像要等到3级再争取获胜。",
+					"answer": "参赛费从4点餐饮涨到9点。想让两项能力都拿满分，1级要体力10、才能4，2级要体力40、才能18。这是评分基准，不是报名门槛。前两级获胜对应兔兔雕像，3级才是年糕猪雕像。",
+					"source": "Switch v2 游戏数据 xls/English.lproj/Contest.txt 第 1–3 行、Event.txt 第 215–216 行、ChipModel.txt 第 252–253 行；SubFormContestTopSub.InitCitizenInfo、GetContestResult",
 					"links": [
 						{
 							"page": "catalog",
@@ -31,7 +32,8 @@
 			"entries": [
 				{
 					"question": "换岛前只见过地图限定角色，下一张地图还能遇到吗？",
-					"answer": "先让限定角色实际入住一次，再用这份数据开下一轮。这样原本只在特定地图出现的居民，也能在其他地图上出现。",
+					"answer": "只见过不算。先让这位居民入住，再在结局后保存，下一轮选择继承数据。这位居民就能在其他地图出现，但仍要满足来访条件。",
+					"source": "Switch v2 游戏程序 Loop.Save、PreCitizen.IsPossibleSpawn、PreCitizen._update；Towns_SC.csv #01346",
 					"links": [
 						{
 							"page": "catalog",
@@ -47,7 +49,8 @@
 			"entries": [
 				{
 					"question": "下一轮还想用同样的店铺，结局前该升级还是囤道具？",
-					"answer": "商店的等级和品阶都能保留，常用店值得继续升级。大多数道具每种最多带5个，超过这个数的部分可以优先用在本轮建设上。",
+					"answer": "优先升级常用店。已发现店铺的等级和级别都能保留。道具每种最多继承5件，多出的可以先用掉。姓名占卜书也只带走5本，另外2本是开局送的。",
+					"source": "Switch v2 游戏程序 Loop.Save、Loop.Restore、Item.Init；xls/English.lproj/Item.txt 第 1–34 行",
 					"links": [
 						{
 							"page": "catalog",
@@ -64,7 +67,5 @@
 			]
 		}
 	],
-	"sources": [
-		"https://wikiwiki.jp/kairoparknew/towns/02"
-	]
+	"sources": []
 }

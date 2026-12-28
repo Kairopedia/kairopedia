@@ -48,7 +48,12 @@ function free(plan: Board, rect: Tile, ignore?: number): boolean {
 	if (plan.preset?.layer === 'park')
 		return inside(rect, plan.grid) && !parkConflict(plan.preset, plan.terrain, plan.tiles, rect, ignore)
 	return inside(rect, plan.grid) && terrainAllows(plan.preset, plan.open, rect, rect.key, plan.obstacles, plan.terrain)
+		&& !duplicateProduct(plan, rect.key, ignore)
 		&& plan.tiles.every((tile, index) => index === ignore || !overlaps(tile, rect))
+}
+
+export function duplicateProduct(plan: Board, key: string, ignore?: number) {
+	return key.startsWith('product:') && plan.tiles.some((tile, index) => index !== ignore && tile.key === key)
 }
 
 export function fits(plan: PlannerPlan, rect: Tile, ignore?: number, presets: Preset[] = []) {

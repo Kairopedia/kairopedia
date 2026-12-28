@@ -2,19 +2,19 @@
 	"$schema": "../../../schema/schemas/catalog.schema.json",
 	"game": "hot-springs-story-2",
 	"type": "activity",
-	"label": "宣传与目标客户层",
+	"label": "营业活动与目标客户层",
 	"columns": {
 		"cost": {
-			"label": "费用（日元）"
+			"label": "研究点数（首次，用得越多越贵）"
 		},
 		"stamina": {
 			"label": "消耗精力"
 		},
 		"popularity": {
-			"label": "人气提升"
+			"label": "基础人气提升"
 		},
 		"limit": {
-			"label": "人气上限"
+			"label": "人气上限（非爆气时）"
 		},
 		"target": {
 			"label": "目标客户层"
@@ -30,7 +30,7 @@
 				"en": "Hand Out Leaflets"
 			},
 			"tags": [],
-			"source": "Switch 版游戏数据：xls/English.lproj/activities.txt 第 2 行（编号 0）",
+			"source": "Switch 版游戏数据：xls/English.lproj/activities.txt 第 2 行（编号 0）；游戏程序 ActivityData.GetCost",
 			"sourceVersion": "Switch v8",
 			"stats": {
 				"cost": 10,
@@ -38,6 +38,9 @@
 				"popularity": 2,
 				"limit": 45,
 				"target": "年轻男性、年轻女性、中年女性"
+			},
+			"unlock": {
+				"zh-Hans": "新游戏开始时即可使用"
 			}
 		},
 		{
@@ -49,14 +52,17 @@
 				"en": "Poster Ads"
 			},
 			"tags": [],
-			"source": "Switch 版游戏数据：xls/English.lproj/activities.txt 第 3 行（编号 1）",
+			"source": "Switch 版游戏数据：xls/English.lproj/activities.txt 第 3 行（编号 1）；游戏程序 ActivityData.GetCost",
 			"sourceVersion": "Switch v8",
 			"stats": {
-				"cost": 24,
+				"cost": 20,
 				"stamina": 3,
 				"popularity": 2,
 				"limit": 45,
 				"target": "中年男性、老年男性、老年女性"
+			},
+			"unlock": {
+				"zh-Hans": "新游戏开始时即可使用"
 			}
 		},
 		{
@@ -68,7 +74,7 @@
 				"en": "Distribute Flyers"
 			},
 			"tags": [],
-			"source": "Switch 版游戏数据：xls/English.lproj/activities.txt 第 4 行（编号 2）",
+			"source": "Switch 版游戏数据：xls/English.lproj/activities.txt 第 4 行（编号 2）；游戏程序 ActivityData.GetCost、SubForm.Init（营业之书）",
 			"sourceVersion": "Switch v8",
 			"stats": {
 				"cost": 100,
@@ -76,6 +82,9 @@
 				"popularity": 3,
 				"limit": 90,
 				"target": "中年女性、老年女性"
+			},
+			"unlock": {
+				"zh-Hans": "使用第 1 本营业之书后学会"
 			}
 		},
 		{
@@ -87,7 +96,7 @@
 				"en": "Internet Ads"
 			},
 			"tags": [],
-			"source": "Switch 版游戏数据：xls/English.lproj/activities.txt 第 5 行（编号 3）",
+			"source": "Switch 版游戏数据：xls/English.lproj/activities.txt 第 5 行（编号 3）；游戏程序 ActivityData.GetCost、SubForm.Init（营业之书）",
 			"sourceVersion": "Switch v8",
 			"stats": {
 				"cost": 160,
@@ -95,6 +104,9 @@
 				"popularity": 3,
 				"limit": 90,
 				"target": "年轻男性、年轻女性、中年男性"
+			},
+			"unlock": {
+				"zh-Hans": "使用第 2 本营业之书后学会"
 			}
 		},
 		{
@@ -106,7 +118,7 @@
 				"en": "Street Advertisers"
 			},
 			"tags": [],
-			"source": "Switch 版游戏数据：xls/English.lproj/activities.txt 第 6 行（编号 4）",
+			"source": "Switch 版游戏数据：xls/English.lproj/activities.txt 第 6 行（编号 4）；游戏程序 ActivityData.GetCost、SubForm.Init（营业之书）",
 			"sourceVersion": "Switch v8",
 			"stats": {
 				"cost": 350,
@@ -114,6 +126,9 @@
 				"popularity": 4,
 				"limit": 150,
 				"target": "年轻女性、中年女性、老年男性、老年女性"
+			},
+			"unlock": {
+				"zh-Hans": "使用第 3 本营业之书后学会"
 			}
 		},
 		{
@@ -125,7 +140,7 @@
 				"en": "Radio Ads"
 			},
 			"tags": [],
-			"source": "Switch 版游戏数据：xls/English.lproj/activities.txt 第 7 行（编号 5）",
+			"source": "Switch 版游戏数据：xls/English.lproj/activities.txt 第 7 行（编号 5）；游戏程序 ActivityData.GetCost、SubForm.Init（营业之书）",
 			"sourceVersion": "Switch v8",
 			"stats": {
 				"cost": 420,
@@ -133,6 +148,9 @@
 				"popularity": 4,
 				"limit": 150,
 				"target": "年轻男性、中年男性、老年男性"
+			},
+			"unlock": {
+				"zh-Hans": "使用第 4 本营业之书后学会"
 			}
 		},
 		{
@@ -144,7 +162,7 @@
 				"en": "Hold a Convention"
 			},
 			"tags": [],
-			"source": "Switch 版游戏数据：xls/English.lproj/activities.txt 第 8 行（编号 6）",
+			"source": "Switch 版游戏数据：xls/English.lproj/activities.txt 第 8 行（编号 6）；游戏程序 ActivityData.GetCost、SubForm.Init（营业之书）",
 			"sourceVersion": "Switch v8",
 			"stats": {
 				"cost": 900,
@@ -152,6 +170,9 @@
 				"popularity": 5,
 				"limit": 270,
 				"target": "老年男性、老年女性"
+			},
+			"unlock": {
+				"zh-Hans": "使用第 5 本营业之书后学会"
 			}
 		},
 		{
@@ -163,7 +184,7 @@
 				"en": "Promo Vehicles"
 			},
 			"tags": [],
-			"source": "Switch 版游戏数据：xls/English.lproj/activities.txt 第 9 行（编号 7）",
+			"source": "Switch 版游戏数据：xls/English.lproj/activities.txt 第 9 行（编号 7）；游戏程序 ActivityData.GetCost、SubForm.Init（营业之书）",
 			"sourceVersion": "Switch v8",
 			"stats": {
 				"cost": 1100,
@@ -171,6 +192,9 @@
 				"popularity": 5,
 				"limit": 270,
 				"target": "年轻男性、中年男性"
+			},
+			"unlock": {
+				"zh-Hans": "使用第 6 本营业之书后学会"
 			}
 		},
 		{
@@ -182,7 +206,7 @@
 				"en": "TV Ads"
 			},
 			"tags": [],
-			"source": "Switch 版游戏数据：xls/English.lproj/activities.txt 第 10 行（编号 8）",
+			"source": "Switch 版游戏数据：xls/English.lproj/activities.txt 第 10 行（编号 8）；游戏程序 ActivityData.GetCost、SubForm.Init（营业之书）",
 			"sourceVersion": "Switch v8",
 			"stats": {
 				"cost": 2800,
@@ -190,6 +214,9 @@
 				"popularity": 6,
 				"limit": 420,
 				"target": "年轻女性、中年女性、老年男性、老年女性"
+			},
+			"unlock": {
+				"zh-Hans": "使用第 7 本营业之书后学会"
 			}
 		},
 		{
@@ -201,7 +228,7 @@
 				"en": "Sky Writing"
 			},
 			"tags": [],
-			"source": "Switch 版游戏数据：xls/English.lproj/activities.txt 第 11 行（编号 9）",
+			"source": "Switch 版游戏数据：xls/English.lproj/activities.txt 第 11 行（编号 9）；游戏程序 ActivityData.GetCost、SubForm.Init（营业之书）",
 			"sourceVersion": "Switch v8",
 			"stats": {
 				"cost": 6000,
@@ -209,7 +236,29 @@
 				"popularity": 7,
 				"limit": 600,
 				"target": "年轻男性、年轻女性、中年男性、中年女性、老年男性、老年女性"
+			},
+			"unlock": {
+				"zh-Hans": "使用第 8 本营业之书后学会"
 			}
+		},
+		{
+			"id": "promo-activities10",
+			"names": {
+				"zh-Hans": "兼职",
+				"ja": "アルバイト",
+				"zh-Hant": "打工",
+				"en": "Part-Time Work"
+			},
+			"tags": [],
+			"source": "Switch 版游戏数据：xls/English.lproj/activities.txt 第 12 行（编号 10）；游戏程序 SubForm.Update2",
+			"sourceVersion": "Switch v8",
+			"stats": {
+				"stamina": 5
+			},
+			"unlock": {
+				"zh-Hans": "新游戏开始时即可使用"
+			},
+			"note": "不花研究点数，也不涨人气。做完得 4,000 日元，大获成功时得 12,000 日元。"
 		}
 	]
 }

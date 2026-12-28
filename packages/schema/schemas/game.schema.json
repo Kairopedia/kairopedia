@@ -139,11 +139,22 @@
 					"type": "object",
 					"properties": {
 						"hub": {
-							"type": "boolean"
+							"anyOf": [
+								{
+									"type": "boolean"
+								},
+								{
+									"type": "string",
+									"const": "first"
+								}
+							]
 						},
 						"kind": {
 							"type": "string",
 							"const": "square"
+						},
+						"pairs": {
+							"type": "boolean"
 						},
 						"side": {
 							"type": "integer",
@@ -180,6 +191,10 @@
 				{
 					"type": "object",
 					"properties": {
+						"align": {
+							"type": "string",
+							"const": "top"
+						},
 						"gaps": {
 							"type": "boolean"
 						},
