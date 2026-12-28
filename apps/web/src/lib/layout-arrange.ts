@@ -4,6 +4,8 @@ import type { Preset, Rect } from '@kairopedia/schema/grid'
 import type { Goal, PlannerCombo } from '@/lib/layout-combos'
 import type { PlannerPlan } from '@/lib/layout-plan'
 
+import { losesSupport } from '@kairopedia/schema/grid'
+
 import { contains, findCombos, joins, pickProducts, without } from '@/lib/layout-combos'
 import { fits, moveRestriction } from '@/lib/layout-plan'
 
@@ -15,6 +17,7 @@ export interface Point { x: number, y: number }
 export type Footprint = Pick<Tile, 'direction' | 'h' | 'turned' | 'variant' | 'w'>
 
 interface Tools {
+	conflicts?: ReadonlySet<Tile>
 	/** Where the player is looking. A combo with nothing placed yet starts near it. */
 	focus: Point
 	footprints: (key: string) => Footprint[]
@@ -57,8 +60,10 @@ const helps = ({ rating }: Pick<PlannerCombo, 'rating'>) => rating !== 'bad' && 
  * Completes one combo with the fewest changes: pieces already in range stay, spare copies move in, and only what
  * is still missing gets added. Every placement obeys the game's own rules, but nothing checks that paths still connect.
  */
-export function arrange(plan: PlannerPlan, goal: Goal, { focus, footprints, goals, presets, range }: Tools): Arrangement | undefined {
-	const complete = (board: PlannerPlan) => findCombos(board, goals.flatMap(({ variants }) => variants), range)
+export function arrange(plan: PlannerPlan, goal: Goal, { conflicts, focus, footprints, goals, presets, range }: Tools): Arrangement | undefined {
+	const available = (tile: Tile) => !conflicts?.has(tile)
+	const centers = (tiles: Tile[]) => conflicts?.size ? tiles.filter(available) : tiles
+	const complete = (board: PlannerPlan) => findCombos(board, goals.flatMap(({ variants }) => variants), range, conflicts)
 	const before = complete(plan)
 	const busy = new Set(before.filter(({ combo }) => helps(combo)).flatMap(({ members }) => members))
 	// Two pieces can stand on opposite sides of a building that the square stretches around.
@@ -77,7 +82,7 @@ export function arrange(plan: PlannerPlan, goal: Goal, { focus, footprints, goal
 
 	const inRange = ({ members, plan: { tiles, zones }, zone }: Attempt, rect: Rect) => range.kind === 'zone'
 		? zone !== undefined && contains(zones[zone]!, rect)
-		: members.length === 0 || joins(range, members.map(index => tiles[index]!), rect, tiles)
+		: members.length === 0 || joins(range, members.map(index => tiles[index]!), rect, centers(tiles))
 
 	/** Corners worth trying, nearest first. */
 	const corners = ({ members, plan: { grid, tiles, zones }, zone }: Attempt, { h, w }: Footprint) => {
@@ -108,7 +113,7 @@ export function arrange(plan: PlannerPlan, goal: Goal, { focus, footprints, goal
 	const place = (attempt: Attempt, key: string, limit: number): Attempt[] => {
 		const { members, plan: current } = attempt
 		const spare = [...current.tiles.keys()].filter(index =>
-			current.tiles[index]!.key === key && !members.includes(index) && !busy.has(index) && !moveRestriction(current, key))
+			current.tiles[index]!.key === key && available(current.tiles[index]!) && !members.includes(index) && !busy.has(index) && !moveRestriction(current, key) && !losesSupport(current, index))
 		const origin = members.length ? current.tiles[members[0]!]! : focus
 		const [source] = spare.toSorted((a, b) => distance(current.tiles[a]!, origin) - distance(current.tiles[b]!, origin))
 		const options: Attempt[] = []
@@ -143,7 +148,7 @@ export function arrange(plan: PlannerPlan, goal: Goal, { focus, footprints, goal
 		}
 		const { members, plan: { tiles }, rest } = attempt
 		for (const key of new Set(rest)) {
-			const ready = tiles.findIndex((tile, index) => tile.key === key && !members.includes(index) && inRange(attempt, tile))
+			const ready = tiles.findIndex((tile, index) => tile.key === key && available(tile) && !members.includes(index) && inRange(attempt, tile))
 			if (ready >= 0) {
 				return grow({ ...attempt, members: [...members, ready], rest: rest.toSpliced(rest.indexOf(key), 1) })
 			}
@@ -160,8 +165,8 @@ export function arrange(plan: PlannerPlan, goal: Goal, { focus, footprints, goal
 		}
 		const stock = plan.tiles.map(tile => tile.key)
 		const fresh = keys.filter(key => !stock.includes(key))
-		const spares = stock.filter((_, i) => !busy.has(i))
-		const rows = Map.groupBy(plan.tiles, tile => tile.y)
+		const spares = stock.filter((_, i) => available(plan.tiles[i]!) && !busy.has(i))
+		const rows = Map.groupBy(plan.tiles.filter(available), tile => tile.y)
 		return [...rows.values(), []].flatMap((row) => {
 			const options = [...row.map(tile => tile.key), ...spares, ...fresh]
 			const { missing, placed } = pickProducts(productSlots, options)
@@ -185,6 +190,7 @@ export function arrange(plan: PlannerPlan, goal: Goal, { focus, footprints, goal
 		const placed = anew
 			? []
 			: [...plan.tiles.keys()]
+					.filter(index => available(plan.tiles[index]!))
 					.filter(index => fixed ? keys[0] === plan.tiles[index]!.key : keys.includes(plan.tiles[index]!.key))
 					.toSorted((a, b) => distance(plan.tiles[a]!, focus) - distance(plan.tiles[b]!, focus))
 					.slice(0, 24)
@@ -195,7 +201,7 @@ export function arrange(plan: PlannerPlan, goal: Goal, { focus, footprints, goal
 		// A hub or a large building can go between two pieces that don't reach each other, and neither has to move.
 		const split = range.kind === 'square' && (range.hub === true || range.stretch) && keys.length > 2
 			? placed.flatMap((a, i) => placed.slice(i + 1)
-					.filter(b => plan.tiles[a]!.key !== plan.tiles[b]!.key && !joins(range, [plan.tiles[a]!], plan.tiles[b]!, plan.tiles))
+					.filter(b => plan.tiles[a]!.key !== plan.tiles[b]!.key && !joins(range, [plan.tiles[a]!], plan.tiles[b]!, centers(plan.tiles)))
 					.map(b => from(a, b)))
 			: []
 		return [...placed.map(index => from(index)), ...split]

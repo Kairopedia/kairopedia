@@ -96,7 +96,7 @@ export function structureError(plan: Plan, presets: Preset[], tile: Piece, ignor
 		return resortError(preset, tiles, tile)
 	const current = { preset, terrain: plan.terrain, tiles }
 	if (preset.id.startsWith('cave-'))
-		return caveError(current, neighbor(plan, presets, 1), neighbor(plan, presets, -1), tile)
+		return caveError(current, neighbor(plan, presets, 1), neighbor(plan, presets, -1), tile, ignore === undefined ? undefined : plan.tiles[ignore]?.x)
 	const station = isStation(preset)
 	if (!station && !preset.insert)
 		return

@@ -14,7 +14,7 @@ import { BoardLayers, BoardViewport, Legend, LookToggle } from '@/components/lay
 import { PlannerSelect } from '@/components/layout-maps'
 import { downloadBlob } from '@/lib/brand-kit'
 import { readBuilt, saveBuilt } from '@/lib/layout-drafts'
-import { costOf, goalName, goalStates, isHarmful, piecesOn, spotOf, titleOf } from '@/lib/layout-game'
+import { costOf, floorsOf, goalName, goalStates, isHarmful, piecesOn, spotOf, titleOf } from '@/lib/layout-game'
 import { drawPicture } from '@/lib/layout-picture'
 import { encodePlan } from '@/lib/layout-plan'
 import { visibleTerrain } from '@/lib/layout-terrain'
@@ -168,7 +168,7 @@ interface BuildProps {
 export function BuildScreen({ game, look, onAdopt, onBack, onLook, plan }: BuildProps) {
 	const boards = useMemo(() => {
 		const order = game.maps.map(({ id }) => id)
-		return [plan, ...plan.layers ?? []]
+		return floorsOf(plan)
 			.filter((board, index) => index === 0 || board.tiles.length > 0)
 			.toSorted((a, b) => order.indexOf(a.preset?.layer ?? '') - order.indexOf(b.preset?.layer ?? ''))
 	}, [game, plan])

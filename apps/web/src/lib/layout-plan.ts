@@ -21,6 +21,7 @@ export interface PlannerPiece {
 	size: string
 	/** No player can build it. The planner no longer offers it, but older plans may hold it. */
 	skipped?: true
+	temperature?: string | undefined
 	w: number
 }
 
@@ -51,7 +52,7 @@ export interface Board {
 	grid: { h: number, w: number }
 	obstacles?: boolean
 	open?: string[]
-	preset?: Preset | undefined
+	preset?: (Preset & { temperatures?: ReadonlyMap<string, string | undefined> }) | undefined
 	sections?: StationSection[]
 	terrain?: TerrainEdits
 	tiles: Tile[]
@@ -82,8 +83,21 @@ export function duplicateProduct(plan: Board, key: string, ignore?: number) {
 	return key.startsWith('product:') && plan.tiles.some((tile, index) => index !== ignore && tile.key === key)
 }
 
+export function temperatureError({ preset, tiles }: Board, key: string, ignore?: number) {
+	const temperatures = preset?.temperatures
+	if (!temperatures || !key.startsWith('product:'))
+		return
+	const temperature = temperatures.get(key)
+	if (preset.id.startsWith('freezer-') && temperature !== '冷冻')
+		return '冷冻柜只能摆放标为冷冻的商品。'
+	if ((preset.id === 'shelf-l' || preset.id === 'shelf-m') && temperature === '冷冻')
+		return '这款货柜不能摆放冷冻商品。'
+	if (tiles.some((tile, i) => i !== ignore && temperatures.get(tile.key) !== temperature))
+		return '同一货柜各排商品的温度须一致，未标注温度的商品请单独摆放。'
+}
+
 export function fits(plan: PlannerPlan, rect: Tile, ignore?: number, presets: Preset[] = []) {
-	return free(plan, rect, ignore) && !structureError(plan, presets, rect, ignore)
+	return free(plan, rect, ignore) && !temperatureError(plan, rect.key, ignore) && !structureError(plan, presets, rect, ignore)
 }
 
 function fixedGate(plan: Board, key: string) {
