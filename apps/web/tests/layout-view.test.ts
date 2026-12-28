@@ -13,8 +13,9 @@ it('pictures one part of the map for all floors, with whatever was built, zoned 
 		floor({ zones: [{ h: 4, label: 'park', w: 3, x: 24, y: 14 }] }),
 		// Column 31 of row 5.
 		floor({ terrain: { [5 * grid.w + 31]: 1 } }),
+		{ ...floor({}), clearance: [{ h: 2, w: 3, x: 10, y: 12 }] },
 	])
-	expect(part.x).toBeLessThanOrEqual(20)
+	expect(part.x).toBeLessThanOrEqual(10)
 	expect(part.y).toBeLessThanOrEqual(5)
 	expect(part.x + part.w).toBeGreaterThanOrEqual(32)
 	expect(part.y + part.h).toBeGreaterThanOrEqual(18)

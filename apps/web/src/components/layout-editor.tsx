@@ -22,7 +22,7 @@ import { MapPicker } from '@/components/layout-maps'
 import { PieceList } from '@/components/layout-pieces'
 import { Stage } from '@/components/layout-stage'
 import { rangeBox } from '@/lib/layout-combos'
-import { canTurn, clearPlan, comboNews, completeGoal, conflictsOn, extendRide, freshPlan, goalName, goalStates, hasGround, inHand, isStore, landingAt, misfit, putDown, removalError, switchMap, targetMembers, titleOf, turnsOf, unitOf } from '@/lib/layout-game'
+import { canTurn, clearPlan, comboNews, completeGoal, conflictsOn, costOf, extendRide, freshPlan, goalName, goalStates, hasGround, inHand, isStore, landingAt, misfit, putDown, removalError, switchMap, targetMembers, titleOf, turnsOf, unitOf } from '@/lib/layout-game'
 import { blocksLowerFloor, counts, fits, moveRestriction } from '@/lib/layout-plan'
 import { restaurantFloor, terrainChange } from '@/lib/layout-terrain'
 import { boxOf, homeCell } from '@/lib/layout-view'
@@ -119,6 +119,7 @@ export function Editor({ draft, game, look, onLeave, onLook, onTurnPage, plan: o
 	const { grid, preset, tiles, zones } = plan
 
 	const conflicts = useMemo(() => conflictsOn(game, plan), [game, plan])
+	const cost = useMemo(() => costOf(game, [{ ...plan, tiles: plan.tiles.filter(tile => !conflicts.has(tile)) }]).summary, [conflicts, game, plan])
 	const states = useMemo(() => goalStates(game, plan, conflicts), [conflicts, game, plan])
 	const stranded = useMemo(() => findStranded(preset, tiles), [preset, tiles])
 	const floors = useMemo(() => preset && game.rules?.floorChange ? restaurantFloor(preset, tiles, game.rules) : undefined, [game, preset, tiles])
@@ -461,7 +462,7 @@ export function Editor({ draft, game, look, onLeave, onLook, onTurnPage, plan: o
 		onLeave()
 	}
 	const actions = { focused, onArrange: (index: number) => complete({ goal: game.goals[index]!, index }), onFocus: focusOn, onHold: hold }
-	const results = <Results {...actions} game={game} look={look} only={states.length > 0 ? picked?.key : undefined} plan={plan} states={states} />
+	const results = <Results {...actions} cost={cost} game={game} look={look} only={states.length > 0 ? picked?.key : undefined} plan={plan} states={states} />
 	const hint: ReactNode = conflicts.size > 0
 		? <span className="text-xs text-kairo-rose-deep" role="alert">{`红框的 ${conflicts.size} 件没法照这样建，点它看原因。`}</span>
 		: stranded.size > 0
@@ -509,7 +510,7 @@ export function Editor({ draft, game, look, onLeave, onLook, onTurnPage, plan: o
 								title="看结果"
 								type="button"
 							>
-								<Summary game={game} plan={plan} states={states} />
+								<Summary cost={cost} game={game} plan={plan} states={states} />
 							</button>
 						)
 

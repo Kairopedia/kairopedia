@@ -12,8 +12,7 @@ import { useState } from 'react'
 
 import { catalogSearch } from '@/lib/catalog-search'
 import { contains } from '@/lib/layout-combos'
-import { costOf, goalName, goalOn, isHarmful, piecesOn, unitOf } from '@/lib/layout-game'
-import { formatNumber } from '@/lib/site'
+import { goalName, goalOn, isHarmful, piecesOn, unitOf } from '@/lib/layout-game'
 
 const RATING_BADGE: Record<ComboRating, NonNullable<BadgeProps['variant']>> = {
 	bad: 'rose',
@@ -244,16 +243,15 @@ function Figure({ label, value }: { label: string, value: string }) {
 }
 
 /** The results in one line, for screens with no room to list them. */
-export function Summary({ game, plan, states }: Pick<GoalContext, 'game' | 'plan' | 'states'>) {
+export function Summary({ cost, game, plan, states }: { cost: string } & Pick<GoalContext, 'game' | 'plan' | 'states'>) {
 	const count = (...kinds: GoalState['kind'][]) => states.filter(({ kind }, i) => kinds.includes(kind) && !isHarmful(game.goals[i]!)).length
 	const near = count('missing', 'scattered')
-	const { total } = costOf(game, plan)
 	return (
 		<span className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-kairo-ink">
 			{states.length > 0 && <Badge size="sm" variant="emerald">{`已成立 ${count('done')} 组`}</Badge>}
 			{near > 0 && <Badge size="sm" variant="amber">{`差一步 ${near} 组`}</Badge>}
 			<span className="text-kairo-ink-muted">
-				{[`${plan.tiles.length} ${unitOf(game, plan)}`, game.price && total > 0 && `${formatNumber(total)} ${game.price.unit}`.trim()].filter(Boolean).join(' · ')}
+				{[`${plan.tiles.length} ${unitOf(game, plan)}`, cost].filter(Boolean).join(' · ')}
 			</span>
 		</span>
 	)
@@ -261,6 +259,7 @@ export function Summary({ game, plan, states }: Pick<GoalContext, 'game' | 'plan
 
 /** What the board adds up to: combos that count, the ones a step away, and the bill. */
 export function Results(context: GoalContext & {
+	cost: string
 	/** Shows only the combos one piece belongs to. */
 	only?: string | undefined
 }) {
@@ -268,7 +267,6 @@ export function Results(context: GoalContext & {
 	const nears = useMore(4)
 	const rest = useMore(8)
 	const pieces = piecesOn(game, plan)
-	const { total, unlisted } = costOf(game, plan)
 	const indexes = states.flatMap((_, index) => !only || goalOn(game.goals[index]!, plan).variants.some(({ keys }) => keys.includes(only)) ? [index] : [])
 	const pick = (test: (goal: Goal, state: GoalState) => boolean) => indexes.filter(index => test(game.goals[index]!, states[index]!))
 	const done = pick((goal, { kind }) => kind === 'done' && !isHarmful(goal))
@@ -287,7 +285,7 @@ export function Results(context: GoalContext & {
 						<dl className="flex flex-wrap gap-x-6 gap-y-2">
 							{states.length > 0 && <Figure label="已成立" value={`${done.length} 组`} />}
 							<Figure label="已摆放" value={`${plan.tiles.length} ${unitOf(game, plan)}`} />
-							{game.price && total > 0 && <Figure label={unlisted > 0 ? `${game.price.label}（${unlisted} 件未标价）` : game.price.label} value={`${formatNumber(total)} ${game.price.unit}`.trim()} />}
+							{game.price && context.cost && <Figure label={game.price.label} value={context.cost} />}
 						</dl>
 					)}
 			{near.length > 0 && (

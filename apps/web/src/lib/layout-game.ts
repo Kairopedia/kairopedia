@@ -14,7 +14,8 @@ import { linkRect } from '@/lib/layout-coordinates'
 import { blocksLowerFloor, caveAccessError, changeBoard, decodePlan, duplicateProduct, encodePlan, fits, isProtected, modelAt, moveRestriction, orientationIndex, placementError } from '@/lib/layout-plan'
 import { plannerMaps, unpackPreset } from '@/lib/layout-presets'
 import { terrainTools } from '@/lib/layout-terrain'
-import { homeCell } from '@/lib/layout-view'
+import { clearanceOn, homeCell } from '@/lib/layout-view'
+import { formatNumber } from '@/lib/site'
 
 /** A layout the player can start from. */
 export interface PlannerReference {
@@ -162,14 +163,72 @@ export function titleOf({ maps }: PlannerGame, { grid, preset }: Pick<Board, 'gr
 	return `自定义 ${grid.w}×${grid.h}`
 }
 
-/** What the placed pieces cost to build, and how many of them have no listed cost. */
-export function costOf(game: PlannerGame, board: Pick<Board, 'preset' | 'tiles'>) {
-	const pieces = piecesOn(game, board)
-	const prices = board.tiles.map(tile => pieces.get(tile.key)?.price)
-	return {
-		total: prices.reduce<number>((sum, price) => sum + (price ?? 0), 0),
-		unlisted: prices.filter(price => price === undefined).length,
+export function isCastle(game: PlannerGame, key: string) {
+	return game.id === 'oh-edo-towns' && key === 'facility:facility-26'
+}
+
+/** Price each town from scratch, even when several towns share one sheet. */
+export function costOf(game: PlannerGame, boards: Board[]) {
+	const amounts = new Map<string, number>()
+	let unlisted = 0
+	let discounted = false
+	for (const board of boards) {
+		const pieces = piecesOn(game, board)
+		let first = true
+		for (const { key } of board.tiles) {
+			let price = pieces.get(key)?.price
+			if (first && isCastle(game, key)) {
+				price = 500
+				first = false
+				discounted = true
+			}
+			if (price === undefined)
+				unlisted++
+			else
+				amounts.set(key, (amounts.get(key) ?? 0) + price)
+		}
 	}
+	const total = [...amounts.values()].reduce((sum, amount) => sum + amount, 0)
+	const summary = game.price
+		? [
+				amounts.size > 0 && `${unlisted ? '已知小计' : '共'} ${formatNumber(total)} ${game.price.unit}`.trim(),
+				unlisted > 0 && `${unlisted} 件未标价`,
+				discounted && '按每城首座 500 两计，已有城堡的城镇另加 2,500 两',
+			].filter(Boolean).join(' · ')
+		: ''
+	return { amounts, summary, total, unlisted }
+}
+
+export interface BuildFloor extends Board {
+	clearance: ReturnType<typeof clearanceOn>
+	conflicts: ReadonlySet<Tile>
+	source: PlannerPlan
+}
+
+export function hasDrawing({ clearance, sections, terrain, tiles, zones }: BuildFloor) {
+	return tiles.length > 0 || clearance.length > 0 || !!sections?.length || zones.length > 0 || Object.keys(terrain ?? {}).length > 0
+}
+
+export function buildFloors(game: PlannerGame, plan: PlannerPlan): BuildFloor[] {
+	const floors = floorsOf(plan)
+	// A ship has an upper deck even before the player visits it. Station floors open explicitly.
+	if (plan.preset?.insert) {
+		for (const preset of game.presets) {
+			if (preset.insert && preset.h === plan.grid.h && !floors.some(floor => floor.preset?.id === preset.id))
+				floors.push({ ...freshPlan(game, preset, preset), layers: [plan, ...plan.layers ?? []] })
+		}
+	}
+	const order = game.maps.map(({ id }) => id)
+	const excluded = new Set<Tile>()
+	const boards = floors.map((source) => {
+		const conflicts = conflictsOn(game, source)
+		for (const tile of conflicts)
+			excluded.add(tile)
+		return { ...source, conflicts, source, tiles: source.tiles.filter(tile => !conflicts.has(tile)) }
+	})
+	return boards.map(board => ({ ...board, clearance: clearanceOn(board.source, game.presets).filter(rect => !excluded.has(rect.source)) }))
+		.filter(board => board.source === plan || board.conflicts.size > 0 || hasDrawing(board))
+		.toSorted((a, b) => order.indexOf(a.preset?.layer ?? '') - order.indexOf(b.preset?.layer ?? ''))
 }
 
 /** A room map is one apartment, so its zone is known: everything but the corridor around it. */
@@ -420,6 +479,8 @@ export function removalError(game: PlannerGame, plan: PlannerPlan, index: number
 	if (conflicting)
 		return
 	const { key } = plan.tiles[index]!
+	if (plan.preset && isCastle(game, key))
+		return '城堡建成后不能拆除。'
 	if (isProtected(plan, key, game.rules)) {
 		return plan.preset?.id.startsWith('planet-')
 			? '这项设施不能直接拆除。'
@@ -457,5 +518,9 @@ export function hasGround(game: PlannerGame, plan: PlannerPlan) {
 /** Names a placed piece by where it stands, so a tick outlives an expansion that moves the corner cells are counted from. */
 export function spotOf({ anchor }: PlannerGame, { grid, preset }: Pick<Board, 'grid' | 'preset'>, tile: Tile) {
 	const { x, y } = linkRect(grid, tile, preset && anchor)
-	return [preset?.layer ?? preset?.id ?? '', tile.key, x + (preset?.origin?.x ?? 0), y + (preset?.origin?.y ?? 0)].join(' ')
+	const strip = preset?.insert
+	const row = strip && y >= strip.at
+		? y < strip.at + strip.count ? `insert:${y - strip.at}` : y - strip.count
+		: y + (preset?.origin?.y ?? 0)
+	return [preset?.layer ?? preset?.id ?? '', tile.key, x + (preset?.origin?.x ?? 0), row].join(' ')
 }
