@@ -123,6 +123,26 @@ export function pickProducts(slots: string[][], stock: string[]) {
 	return { missing, placed }
 }
 
+/** A piece can only compete for membership within its connected component. */
+function components(indices: number[], adjacent: (a: number, b: number) => boolean) {
+	const pending = new Set(indices)
+	const parts: number[][] = []
+	for (const first of pending) {
+		pending.delete(first)
+		const part = [first]
+		for (const a of part) {
+			for (const b of pending) {
+				if (adjacent(a, b)) {
+					pending.delete(b)
+					part.push(b)
+				}
+			}
+		}
+		parts.push(part)
+	}
+	return parts
+}
+
 /** Lists the combos the board completes. By default a piece counts only once per combo. */
 export function findCombos({ tiles, zones }: Pick<Board, 'tiles' | 'zones'>, combos: PlannerCombo[], range: ComboRange, conflicts?: ReadonlySet<Tile>): FoundCombo[] {
 	const indices = [...tiles.keys()].filter(i => !conflicts?.has(tiles[i]!))
@@ -131,7 +151,6 @@ export function findCombos({ tiles, zones }: Pick<Board, 'tiles' | 'zones'>, com
 	indices.sort((a, b) => tiles[a]!.x - tiles[b]!.x || tiles[a]!.y - tiles[b]!.y)
 	const byKey = Map.groupBy(indices, index => tiles[index]!.key)
 	const rows = combos.some(combo => combo.productSlots) ? [...Map.groupBy(indices, i => tiles[i]!.y).values()] : []
-	const taken = new Map<string, Set<number>>()
 
 	const fits = (combo: PlannerCombo, members: number[], index: number) => {
 		const tile = tiles[index]!
@@ -141,91 +160,124 @@ export function findCombos({ tiles, zones }: Pick<Board, 'tiles' | 'zones'>, com
 			: joins(range, rects, tile, centers)
 	}
 
-	return combos.flatMap((combo) => {
-		const { productSlots } = combo
-		if (productSlots) {
-			return rows.flatMap((row) => {
+	return [...Map.groupBy(combos, combo => combo.id).values()].flatMap((variants) => {
+		if (variants[0]!.productSlots) {
+			return variants.flatMap(combo => rows.flatMap((row) => {
+				const productSlots = combo.productSlots!
 				const { missing, placed } = pickProducts(productSlots, row.map(i => tiles[i]!.key))
 				const members = placed.map(key => row.find(i => tiles[i]!.key === key)!)
 				return missing.length ? [] : [{ combo: { ...combo, keys: placed }, members }]
-			})
-		}
-		const used = taken.get(combo.id) ?? new Set<number>()
-		taken.set(combo.id, used)
-		if (range.kind === 'square' && range.pairs && combo.keys.length === 2) {
-			const [a, b] = combo.keys
-			return (byKey.get(a!) ?? []).flatMap(i => (byKey.get(b!) ?? []).flatMap((j) => {
-				// Overlapping alternatives can also produce the same pair in reverse order.
-				const pair = Math.min(i, j) * tiles.length + Math.max(i, j)
-				if (i === j || used.has(pair) || !near(tiles[i]!, tiles[j]!, range.side)) {
-					return []
-				}
-				used.add(pair)
-				return [{ combo, members: [i, j] }]
 			}))
 		}
-		// A chain can grow in any order. With a fixed hub every slot must reach the first piece directly.
-		function* grow(members: number[], rest: string[]): Generator<number[]> {
-			if (rest.length === 0) {
-				yield members
-				return
-			}
-			const choices = range.kind === 'square' && range.hub === 'first' ? rest.slice(0, 1) : new Set(rest)
-			for (const key of choices) {
-				for (const index of byKey.get(key) ?? []) {
-					if (used.has(index) || members.includes(index) || !fits(combo, members, index)) {
-						continue
+		if (range.kind === 'square' && range.pairs && variants[0]!.keys.length === 2) {
+			const used = new Set<number>()
+			return variants.flatMap((combo) => {
+				const [a, b] = combo.keys
+				return (byKey.get(a!) ?? []).flatMap(i => (byKey.get(b!) ?? []).flatMap((j) => {
+					// Overlapping alternatives can also produce the same pair in reverse order.
+					const pair = Math.min(i, j) * tiles.length + Math.max(i, j)
+					if (i === j || used.has(pair) || !near(tiles[i]!, tiles[j]!, range.side)) {
+						return []
 					}
-					yield* grow([...members, index], rest.toSpliced(rest.indexOf(key), 1))
-				}
-			}
+					used.add(pair)
+					return [{ combo, members: [i, j] }]
+				}))
+			})
 		}
-		const anchors = byKey.get(combo.keys[0]!) ?? []
-		const rest = combo.keys.slice(1)
-		const limit = Math.min(...combo.keys.map(key => Math.floor((byKey.get(key)?.length ?? 0) / combo.keys.filter(k => k === key).length)))
-		if (!limit)
+		const possible = variants.filter(combo => combo.keys.every(key => byKey.has(key)))
+		if (!possible.length)
 			return []
-		const groups: number[][] = []
-		for (const index of anchors) {
-			if (used.has(index))
-				continue
-			const first = grow([index], rest).next()
-			if (!first.done) {
-				groups.push(first.value)
-				first.value.forEach(member => used.add(member))
-			}
-		}
-		// Revisit contested members only when the greedy pass fell short. Bound work on dense maps.
-		let best = groups.slice()
-		if (groups.length && groups.length < limit && range.kind !== 'zone') {
-			groups.flat().forEach(member => used.delete(member))
-			groups.length = 0
-			let budget = 512
-			const search = (start: number) => {
-				if (groups.length > best.length)
-					best = groups.slice()
-				for (let i = start; i < anchors.length && groups.length + anchors.length - i > best.length; i++) {
-					if (best.length === limit || --budget < 0)
-						return
-					const index = anchors[i]!
-					if (used.has(index))
-						continue
-					for (const members of grow([index], rest)) {
-						members.forEach(member => used.add(member))
-						groups.push(members)
-						search(i + 1)
-						groups.pop()
-						members.forEach(member => used.delete(member))
-						if (best.length === limit || budget < 0)
-							return
+		const keys = new Set(possible.flatMap(combo => combo.keys))
+		const candidates = indices.filter(index => keys.has(tiles[index]!.key))
+		const size = possible[0]!.keys.length
+		const recipes = Map.groupBy(possible, combo => combo.keys[0]!)
+		const parts = range.kind === 'zone' || candidates.length < size * 2
+			? [candidates]
+			: components(candidates, (a, b) => joins(range, [tiles[a]!], tiles[b]!, centers))
+		return parts.flatMap((part) => {
+			if (part.length < size)
+				return []
+			const used = new Set<number>()
+			const local = Map.groupBy(part, index => tiles[index]!.key)
+			// A chain can grow in any order. With a fixed hub every slot must reach the first piece directly.
+			function* grow(combo: PlannerCombo, members: number[], rest: string[]): Generator<FoundCombo> {
+				if (rest.length === 0) {
+					yield { combo, members }
+					return
+				}
+				const choices = range.kind === 'square' && range.hub === 'first' ? rest.slice(0, 1) : new Set(rest)
+				for (const key of choices) {
+					for (const index of local.get(key) ?? []) {
+						if (used.has(index) || members.includes(index) || !fits(combo, members, index)) {
+							continue
+						}
+						yield* grow(combo, [...members, index], rest.toSpliced(rest.indexOf(key), 1))
 					}
 				}
 			}
-			search(0)
-			best.flat().forEach(member => used.add(member))
-		}
-		return best.map(members => ({ combo, members }))
+			const anchors = part.filter(i => recipes.has(tiles[i]!.key))
+			function* choices(index: number) {
+				for (const combo of recipes.get(tiles[index]!.key)!)
+					yield* grow(combo, [index], combo.keys.slice(1))
+			}
+			const limit = Math.min(Math.floor(part.length / size), ...possible[0]!.keys.map((key) => {
+				const required = Math.min(...possible.map(combo => combo.keys.filter(k => k === key).length))
+				return required ? Math.floor((local.get(key)?.length ?? 0) / required) : Infinity
+			}))
+			if (!limit)
+				return []
+			const groups: FoundCombo[] = []
+			for (const index of anchors) {
+				if (used.has(index))
+					continue
+				const first = choices(index).next()
+				if (!first.done) {
+					groups.push(first.value)
+					first.value.members.forEach(member => used.add(member))
+				}
+			}
+			// Revisit contested members only when the greedy pass fell short. Bound work on dense maps.
+			let best = groups.slice()
+			if (groups.length && groups.length < limit && range.kind !== 'zone') {
+				used.clear()
+				groups.length = 0
+				let budget = 512
+				const search = (start: number) => {
+					if (groups.length > best.length)
+						best = groups.slice()
+					for (let i = start; i < anchors.length && groups.length + anchors.length - i > best.length; i++) {
+						if (best.length === limit || --budget < 0)
+							return
+						const index = anchors[i]!
+						if (used.has(index))
+							continue
+						for (const group of choices(index)) {
+							const { members } = group
+							members.forEach(member => used.add(member))
+							groups.push(group)
+							search(i + 1)
+							groups.pop()
+							members.forEach(member => used.delete(member))
+							if (best.length === limit || budget < 0)
+								return
+						}
+					}
+				}
+				search(0)
+			}
+			return best
+		})
 	})
+}
+
+/** A new centre can complete a group without occupying a recipe slot. */
+export function previewCombos(board: Board, combos: PlannerCombo[], range: ComboRange, self: number, conflicts: ReadonlySet<Tile>) {
+	const tile = board.tiles[self]!
+	const other = range.kind === 'square' && range.stretch && tile.w * tile.h > 1
+		? board.tiles.filter(t => t !== tile && !conflicts.has(t))
+		: undefined
+	return findCombos(board, combos, range, conflicts).filter(({ members }) => members.includes(self)
+		|| (other && range.kind === 'square' && !joins(range, members.slice(1).map(i => board.tiles[i]!), board.tiles[members[0]!]!, other)))
 }
 
 export function without(keys: string[], taken: string[]) {
@@ -359,7 +411,7 @@ export function rangeBox(range: ComboRange, rects: Rect[], { grid, tiles, zones 
 		return zones.find(zone => rects.every(rect => contains(zone, rect)))
 	}
 	if (range.kind !== 'square') {
-		return rects.every((rect, i) => rects.length > 1 && joins(range, rects.toSpliced(i, 1), rect, tiles)) ? { h, w, x, y } : undefined
+		return rects.length > 1 && components([...rects.keys()], (a, b) => joins(range, [rects[a]!], rects[b]!, tiles)).length === 1 ? { h, w, x, y } : undefined
 	}
 	const side = { h: Math.min(range.side, grid.h), w: Math.min(range.side, grid.w) }
 	const center = (start: number, size: number, span: number, limit: number) => Math.max(0, Math.min(limit - span, Math.round(start + (size - span) / 2)))

@@ -33,6 +33,19 @@ it('moves unrelated stock into the vacancy to make room for a trio', () => {
 	expect(findCombos(result.plan, goal.variants, range)).toHaveLength(1)
 })
 
+it('clears a row for a new recipe and can reuse a vacancy created by a move', () => {
+	const goal = goals.find(goal => goal.variants[0]!.id === 'combo-sp2')!
+	for (const stock of [[3, 0, 0, 9, 0, 0], [39, 3, 0, 41, 9, 40, 45, 16, 24]]) {
+		const plan = shelf(...stock.flatMap((id, i) => id ? [tile(`product:product-${id}`, i % 3, Math.floor(i / 3))] : []))
+		plan.grid = { h: stock.length / 3, w: 3 }
+		const result = arrange(plan, goal, tools)!
+		expect(result.added).toHaveLength(stock.length === 6 ? 3 : 0)
+		expect(result.moved).toHaveLength(stock.length === 6 ? 1 : 3)
+		expect(result.plan.tiles.every((piece, i) => fits(result.plan, piece, i))).toBe(true)
+		expect(findCombos(result.plan, goal.variants, range)).toHaveLength(1)
+	}
+})
+
 it('arranges each shelf category without enumerating trios or duplicating a product', () => {
 	const categories = goals.filter(goal => goal.variants[0]!.productSlots)
 	expect(categories).toHaveLength(35)

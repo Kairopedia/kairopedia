@@ -7,7 +7,7 @@ import path from 'node:path'
 
 import { expect, it } from 'vitest'
 
-import { findCombos, groupGoals, rangeBox, trackGoals } from '@/lib/layout-combos'
+import { findCombos, groupGoals, previewCombos, rangeBox, trackGoals } from '@/lib/layout-combos'
 
 const text = { source: 'test', text: 'test' }
 const square = (side: number): ComboRange => ({ kind: 'square', side, ...text })
@@ -30,6 +30,25 @@ it('counts both disjoint trios regardless of placement order', () => {
 			expect(groups).toHaveLength(2)
 			expect(new Set(groups.flat()).size).toBe(6)
 		}
+	}
+})
+
+it('counts separate chains independently of the number of other chains', () => {
+	const tiles = Array.from({ length: 5 }, (_, i) => [...'bcabca'].map((key, x) => tile(key, x, i * 2))).flat()
+	const hub: ComboRange = { hub: true, kind: 'square', side: 2, ...text }
+	for (const range of [touch, hub]) {
+		const groups = members(range, combo('a', 'b', 'c'), tiles)
+		expect(groups).toHaveLength(10)
+		expect(new Set(groups.flat()).size).toBe(30)
+	}
+})
+
+it('shares offices across alternatives without stranding both hotels', () => {
+	const tiles = [...'thooht'].map((key, x) => tile(key, x, 0))
+	const variants = ['ooh', 'oth', 'toh', 'tth'].map(keys => ({ ...combo(...keys), id: 'street-8' }))
+	for (const recipes of [variants, variants.toReversed()]) {
+		const found = findCombos({ tiles, zones: [] }, recipes, square(3))
+		expect(found.map(group => group.members.toSorted()).toSorted()).toEqual([[0, 1, 2], [3, 4, 5]])
 	}
 })
 
@@ -70,6 +89,9 @@ it('stretches the square around a large building, member or not', () => {
 	expect(members(stretch, abc, [...ring, tile('hut', 1, 1), tile('hut', 5, 3)])).toEqual([])
 	expect(members(stretch, abc, [tile('b', 0, 0), tile('a', 1, 1, 2, 2), tile('c', 3, 3)])).toEqual([[0, 1, 2]])
 	const board = { grid: { h: 9, w: 9 }, tiles: [...ring, hall], zones: [] }
+	expect(previewCombos(board, [abc], stretch, 3, new Set()).map(hit => hit.members)).toEqual([[0, 1, 2]])
+	const unrelated = { ...board, tiles: [...board.tiles, tile('other', 7, 7, 2, 2)] }
+	expect(previewCombos(unrelated, [abc], stretch, 4, new Set())).toEqual([])
 	expect(rangeBox(stretch, ring, board)).toEqual({ h: 6, w: 7, x: 0, y: 0 })
 	expect(rangeBox(stretch, ring, board, new Set([hall]))).toMatchObject({ h: 3, w: 3 })
 })
@@ -123,6 +145,15 @@ it('lets other pieces stand between members when the row allows gaps', () => {
 	const abd = combo('a', 'b', 'd')
 	expect(members(shelf, abd, [tile('a', 0, 0), tile('b', 1, 0), tile('c', 2, 0), tile('d', 3, 0)])).toEqual([[0, 1, 3]])
 	expect(members(shelf, abd, [tile('a', 0, 0), tile('b', 1, 0), tile('d', 2, 1)])).toEqual([])
+})
+
+it('frames only one connected run, even if every member has a neighbour', () => {
+	const tiles = [0, 1, 4, 5].map(x => tile('tree', x, 0))
+	const board = { grid: { h: 1, w: 6 }, tiles, zones: [] }
+	for (const range of [row, touch]) {
+		expect(rangeBox(range, tiles, board)).toBeUndefined()
+		expect(rangeBox(range, [...tiles, tile('tree', 3, 0), tile('tree', 2, 0)], board)).toEqual({ h: 1, w: 6, x: 0, y: 0 })
+	}
 })
 
 it('requires a shared edge for touching pieces', () => {

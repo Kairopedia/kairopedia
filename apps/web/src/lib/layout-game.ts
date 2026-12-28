@@ -125,8 +125,16 @@ export function floorsOf(plan: PlannerPlan): PlannerPlan[] {
 	return boards.map(board => board === plan ? plan : { ...board, layers: boards.filter(other => other !== board) })
 }
 
+/** Cultivation Alley uses fields in Iga and rice paddies in the other two capitals. */
+export function goalOn(goal: Goal, { preset }: Board) {
+	if (!preset?.id.startsWith('city-') || goal.variants[0]?.id !== 'combo-s35')
+		return goal
+	const crop = preset.id === 'city-1' ? 'facility:facility-b7' : 'facility:facility-b26'
+	return groupGoals(goal.variants.filter(variant => variant.keys.includes(crop)))[0] ?? goal
+}
+
 export function goalStates(game: PlannerGame, board: PlannerPlan, conflicts?: ReadonlySet<Tile>) {
-	return game.range && !isStore(board) ? trackGoals(board, game.goals, game.range, conflicts ?? conflictsOn(game, board)) : []
+	return game.range && !isStore(board) ? trackGoals(board, game.goals.map(goal => goalOn(goal, board)), game.range, conflicts ?? conflictsOn(game, board)) : []
 }
 
 /** What a change did to the combos, in one line. */
@@ -216,11 +224,11 @@ export function readTarget(game: PlannerGame, hash: string): Target | undefined 
 
 /** Finishes a combo with the fewest changes, near `focus` when nothing of it stands on the board yet. */
 export function completeGoal(game: PlannerGame, plan: PlannerPlan, goal: Goal, focus: Point) {
-	return arrange(plan, goal, {
+	return arrange(plan, goalOn(goal, plan), {
 		conflicts: conflictsOn(game, plan),
 		focus: { x: Math.floor(focus.x), y: Math.floor(focus.y) },
 		footprints: key => game.catalog.get(key)?.models ? [inHand(game, plan, { key, turns: 0 })] : footprintsOf(game, plan, key),
-		goals: game.goals,
+		goals: game.goals.map(item => goalOn(item, plan)),
 		presets: game.presets,
 		range: game.range!,
 	})

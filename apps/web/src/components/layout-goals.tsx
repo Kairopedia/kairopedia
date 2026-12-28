@@ -12,7 +12,7 @@ import { useState } from 'react'
 
 import { catalogSearch } from '@/lib/catalog-search'
 import { contains } from '@/lib/layout-combos'
-import { costOf, goalName, isHarmful, piecesOn, unitOf } from '@/lib/layout-game'
+import { costOf, goalName, goalOn, isHarmful, piecesOn, unitOf } from '@/lib/layout-game'
 import { formatNumber } from '@/lib/site'
 
 const RATING_BADGE: Record<ComboRating, NonNullable<BadgeProps['variant']>> = {
@@ -101,7 +101,7 @@ function apart({ game, plan }: Pick<GoalContext, 'game' | 'plan'>, goal: Goal, {
 /** One combo: what it takes, what it gives, and the one step that completes it. */
 function GoalCard({ context, index }: { context: GoalContext, index: number }) {
 	const { focused, game, look, onArrange, onFocus, onHold, states } = context
-	const goal = game.goals[index]!
+	const goal = goalOn(game.goals[index]!, context.plan)
 	const state = states[index]!
 	const harmful = isHarmful(goal)
 	const done = state.kind === 'done'
@@ -199,9 +199,8 @@ export function GoalList(context: GoalContext & {
 	const { first, game } = context
 	const [query, setQuery] = useState('')
 	const match = catalogSearch(query.trim().toLowerCase())
-	const found = game.goals.flatMap(({ bonus, name, variants }, index) =>
-		!query.trim() || match([name, bonus, ...new Set(variants.flatMap(({ keys }) => keys.map(key => game.catalog.get(key)?.label)))]) ? [index] : [])
-		.toSorted((a, b) => Number(first.has(b)) - Number(first.has(a)))
+	const found = game.goals.map(goal => goalOn(goal, context.plan)).flatMap(({ bonus, name, variants }, index) =>
+		!query.trim() || match([name, bonus, ...new Set(variants.flatMap(({ keys }) => keys.map(key => game.catalog.get(key)?.label)))]) ? [index] : []).toSorted((a, b) => Number(first.has(b)) - Number(first.has(a)))
 	return (
 		<div className="flex flex-col gap-2">
 			{game.range && (
@@ -270,7 +269,7 @@ export function Results(context: GoalContext & {
 	const rest = useMore(8)
 	const pieces = piecesOn(game, plan)
 	const { total, unlisted } = costOf(game, plan)
-	const indexes = states.flatMap((_, index) => !only || game.goals[index]!.variants.some(({ keys }) => keys.includes(only)) ? [index] : [])
+	const indexes = states.flatMap((_, index) => !only || goalOn(game.goals[index]!, plan).variants.some(({ keys }) => keys.includes(only)) ? [index] : [])
 	const pick = (test: (goal: Goal, state: GoalState) => boolean) => indexes.filter(index => test(game.goals[index]!, states[index]!))
 	const done = pick((goal, { kind }) => kind === 'done' && !isHarmful(goal))
 	const harm = pick((goal, { kind }) => kind === 'done' && isHarmful(goal))

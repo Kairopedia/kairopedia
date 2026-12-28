@@ -384,6 +384,8 @@ function unpack(data: Packed, presets: Preset[], anchor: Game['layoutAnchor'], g
 		}),
 		zones: data.z.map(([x, y, w, h, label, floorKey]) => fromLink({ ...(floorKey && { floorKey }), h, label: String(label).slice(0, 20), w, x, y })),
 	}
+	if (board.zones.some((zone, i) => board.zones.some((other, j) => j < i && overlaps(zone, other))))
+		throw new Error('Overlapping zones')
 	for (const [i, tile] of board.tiles.entries()) {
 		if (data.t[i]![6] !== undefined)
 			continue
