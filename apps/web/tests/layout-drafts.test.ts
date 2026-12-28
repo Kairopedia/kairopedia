@@ -1,6 +1,6 @@
 import { beforeEach, expect, it, vi } from 'vitest'
 
-import { readDrafts, saveDraft } from '@/lib/layout-drafts'
+import { readBuilt, readDrafts, saveBuilt, saveDraft } from '@/lib/layout-drafts'
 
 const stored = new Map<string, string>()
 const plans = () => readDrafts('town').map(({ plan }) => plan)
@@ -11,6 +11,12 @@ beforeEach(() => {
 		getItem: (key: string) => stored.get(key) ?? null,
 		setItem: (key: string, value: string) => stored.set(key, value),
 	})
+})
+
+it('merges legacy Baratie ticks without merging custom grid positions', () => {
+	const id = 'one-piece-grand-gourmet'
+	saveBuilt(id, new Set(['baratie-0 table 21 20', 'baratie-10 table 21 20', ' table 21 20']))
+	expect(readBuilt(id)).toEqual(new Set(['baratie table 21 20', ' table 21 20']))
 })
 
 it('keeps both versions when two tabs change the same draft', () => {

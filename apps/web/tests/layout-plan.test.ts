@@ -30,6 +30,49 @@ it('rejects overlapping zones in shared plans, including saved floors', () => {
 	expect(decode({ ...plan, layers: [overlap] })).toBeNull()
 })
 
+it('does not downgrade a mismatched preset to a custom grid', () => {
+	const maps = towns['oh-edo-towns']!
+	const plan = { ...board(maps[0]!), grid: { h: 24, w: 25 } }
+	expect(decodePlan(encodePlan(plan, undefined), maps, undefined)).toBeNull()
+	expect(decodePlan(encodePlan({ ...plan, preset: undefined }, undefined), maps, undefined)?.grid).toEqual(plan.grid)
+})
+
+it('requires unique floors and one ship length even behind a custom grid', () => {
+	const maps = floors['world-cruise-story']!
+	const deck = (id: string) => board(maps.find(p => p.id === id)!)
+	const first = deck('deck-1-35')
+	const read = (layers: typeof first[]) => decodePlan(encodePlan({ ...first, layers, preset: undefined }, undefined), maps, undefined)
+	expect(read([first, deck('deck-2-35')])).not.toBeNull()
+	expect(read([first, first])).toBeNull()
+	expect(read([first, deck('deck-2-38')])).toBeNull()
+	const townMaps = towns['oh-edo-towns']!
+	const town = board(townMaps[0]!)
+	expect(decodePlan(encodePlan({ ...town, layers: [town] }, undefined), townMaps, undefined)).toBeNull()
+})
+
+it('rejects isolated development but accepts connected roads in either index order', () => {
+	const maps = regions['dream-park-story']!
+	const grow = board(maps.find(p => p.id === 'park-grow')!)
+	const read = (terrain: Record<number, number>) => decodePlan(encodePlan({ ...grow, terrain, tiles: [] }, undefined), maps, undefined)
+	expect(read({ 4784: 329, 4785: 1 })).not.toBeNull()
+	expect(read({ 0: 1, 4784: 329, 4785: 1 })).toBeNull()
+})
+
+it('requires a real track with an intact gate on park maps only', () => {
+	const maps = regions['dream-park-story']!
+	const ride = parkTemplate('facility:facility-2')!
+	const marker = { ...tile, key: ride.key }
+	const plan = { ...board(maps[0]!), tiles: [marker] }
+	expect(decodePlan(encodePlan({ ...plan, preset: undefined }, undefined), maps, undefined)).not.toBeNull()
+	expect(decodePlan(encodePlan(plan, undefined), maps, undefined)).toBeNull()
+	const { body, gate } = ride.plot!
+	;[body[1], body[3]] = [body[3]!, body[1]!]
+	expect(decodePlan(encodePlan({ ...plan, tiles: [ride] }, undefined), maps, undefined)).toBeNull()
+	;[body[1], body[3]] = [body[3]!, body[1]!]
+	;[body[0], gate[5]] = [gate[5]!, body[0]!]
+	expect(decodePlan(encodePlan({ ...plan, tiles: [ride] }, undefined), maps, undefined)).toBeNull()
+})
+
 it('rejects a truncated ride even when the original gate survives', () => {
 	const maps = regions['dream-park-story']!
 	const ride = parkTemplate('facility:facility-2')!
@@ -79,6 +122,10 @@ it('preserves the gate and usable interior when extending and sharing a ride', (
 	expect(hasCrossing(plan.tiles, 0, 20)).toBe(true)
 	expect(fits(plan, moved, 0)).toBe(false)
 	expect(decodePlan(encodePlan(plan, undefined), maps, undefined)?.tiles).toEqual(plan.tiles)
+	const full = maps.find(p => p.id === 'park-full')!
+	const reversed = changeBoard({ ...plan, tiles: [span, extended] }, full, full, undefined)
+	expect(reversed.tiles).toHaveLength(2)
+	expect(reversed.tiles).toEqual(changeBoard(plan, full, full, undefined).tiles)
 })
 
 it('expands a custom ride marker into the actual track and entrance on arrival', () => {

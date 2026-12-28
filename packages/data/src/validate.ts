@@ -184,7 +184,7 @@ function layoutIssues(layout: LayoutFile, game: Game, catalogIdSets: Map<Catalog
 		const ways = orientations(rotationCycle(game.id, key ?? '', game.layoutRules, preset), size ? { h: size[1], w: size[0] } : tile)
 		const matching = ways.filter(way => tile.plot || (way.w === tile.w && way.h === tile.h))
 		const piece = tiles[index]!
-		if (tile.plot && (game.id !== 'dream-park-story' || !validPlot(piece))) {
+		if ((tile.plot && game.id !== 'dream-park-story') || ((tile.plot || preset?.layer === 'park') && !validPlot(piece))) {
 			issues.push(`${where} has an invalid attraction footprint`)
 			return
 		}

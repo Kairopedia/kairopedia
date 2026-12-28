@@ -3,6 +3,7 @@ import type { Game } from './game.ts'
 import { astroAllows, astroAutomatic } from './astro-map.ts'
 import { caveBoundary, caveTools } from './cave.ts'
 import { frontierAllows, frontierGround } from './frontier.ts'
+import { connectedGround } from './park.ts'
 import { sushiWalls } from './sushi.ts'
 
 export { astroAllows, astroAutomatic, astroMarks } from './astro-map.ts'
@@ -11,7 +12,7 @@ export { cruiseClearance, cruiseError } from './cruise.ts'
 export { frontierAllows, frontierDestruct, frontierGround, frontierMarks, frontierMove, frontierRotate, frontierStart } from './frontier.ts'
 export { parkOutline } from './park-outline.ts'
 
-export { bridge, developed, extendPark, hasCrossing, parade, parkConflict, parkGround, parkKind, parkNeighbors, parkTemplate, type Plot, plotCells, stand, turnRide, validPlot } from './park.ts'
+export { bridge, connectedGround, developed, extendPark, hasCrossing, parade, parkConflict, parkGround, parkKind, parkNeighbors, parkTemplate, type Plot, plotCells, stand, turnRide, validPlot } from './park.ts'
 export { doorsteps, findStranded, isResort, losesShore, resortFacings, resortGround, resortMap, stepOf } from './resort.ts'
 export { canRotate, localDirections, orientations, rotationCycle } from './rotation.ts'
 export { isStation, type Piece, stationError, stationFootprints, stationLimits, stationMap, stationNeighbor, type StationSection, stationSections, validSections } from './station.ts'
@@ -58,20 +59,36 @@ export function paved(preset: Preset, i: number, edits?: TerrainEdits) {
 	return edits?.[i] === undefined ? preset.layer === 'above' && i < 3 * preset.w && col >= 6 && col < 18 : edits[i] === 1
 }
 
-export function supported(tiles: Rect[], rect: Rect, height: number) {
-	const y = rect.y + rect.h
-	if (y === height)
-		return true
-	for (let x = rect.x; x < rect.x + rect.w; x++) {
-		if (!tiles.some(tile => covers(tile, x, y)))
-			return false
+/** Only a fully supported building contributes its roof to the next row. */
+export function grounded<T extends Rect>(tiles: T[], height: number) {
+	const roofs = new Map<number, Set<number>>()
+	const stable = new Set<T>()
+	for (const tile of tiles.toSorted((a, b) => b.y - a.y)) {
+		const bottom = tile.y + tile.h
+		const below = roofs.get(bottom)
+		const columns = Array.from({ length: tile.w }, (_, i) => tile.x + i)
+		if (bottom !== height && !columns.every(x => below?.has(x)))
+			continue
+		stable.add(tile)
+		const roof = roofs.get(tile.y) ?? new Set<number>()
+		for (const x of columns) roof.add(x)
+		roofs.set(tile.y, roof)
 	}
-	return true
+	return stable
+}
+
+export function supported(tiles: Rect[], rect: Rect, height: number) {
+	return rect.y + rect.h === height || grounded([...tiles, rect], height).has(rect)
 }
 
 export function validTerrain(preset: Preset | undefined, edits: TerrainEdits) {
 	if (!preset || !edits || typeof edits !== 'object' || Array.isArray(edits))
 		return false
+	if (preset.id === 'park-grow') {
+		const cells = new Set(Object.keys(edits).map(Number))
+		if (connectedGround(preset, cells).size !== cells.size)
+			return false
+	}
 	const clearable = new Set(preset.marks?.filter(cell => cell.label === SEA || (preset.layer === 'camp' && !preset.obstacle?.locked && cell.label === '河流')).map(cell => cell.y * preset.w + cell.x))
 	return Object.entries(edits).every(([index, code]) => {
 		const i = Number(index)

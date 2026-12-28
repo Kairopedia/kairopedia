@@ -37,6 +37,46 @@ function planner(sizes: Record<string, [w: number, h: number]>, rest: Partial<Pl
 	})
 }
 
+it('restores a saved mall stage on return but allows explicit resizing on that floor', () => {
+	const game = planner({ shop: [1, 1] }, { presets: floors['mega-mall-story-2']!.map(packPreset) })
+	const stage = (id: string) => game.presets.find(p => p.id === id)!
+	const large = stage('above-24-20')
+	const small = stage('above-12-5')
+	const below = stage('below-12-1')
+	const empty = freshPlan(game, large, large)
+	for (const plan of [empty, { ...empty, terrain: { 457: 1 }, tiles: [{ h: 1, key: 'shop', w: 1, x: 1, y: 19 }] }]) {
+		const back = switchMap(game, switchMap(game, plan, below, below), small, small)
+		expect(back).toMatchObject(plan)
+		expect(switchMap(game, back, small, small).preset).toBe(small)
+	}
+})
+
+it('keeps construction ticks anchored to Baratie across expansion', () => {
+	const game = planner({ table: [1, 1] }, { anchor: 'bottom-right', id: 'one-piece-grand-gourmet' })
+	const start = land('baratie-0', 22, 21)
+	const wider = land('baratie-1', 22, 25)
+	const table = { h: 1, key: 'table', w: 1, x: 0, y: 0 }
+	const plan = { ...freshPlan(game, start, start), tiles: [table] }
+	const next = switchMap(game, plan, wider, wider)
+	expect(spotOf(game, next, next.tiles[0]!)).toBe(spotOf(game, plan, table))
+	expect(spotOf(game, next, table)).not.toBe(spotOf(game, plan, table))
+})
+
+it('excludes the entire floating stack until every column reaches the ground', () => {
+	const preset = floors['the-pyraplex']![0]!
+	const game = planner({ stone: [1, 1] }, { presets: [packPreset(preset)] })
+	const stone = (y: number) => ({ h: 1, key: 'stone', w: 1, x: 2, y })
+	const blank = { ...freshPlan(game, preset), tiles: [8, 9, 10].map(stone) }
+	const plan = switchMap(game, blank, preset, preset)
+	expect(buildFloors(game, plan)[0]!.tiles).toEqual([])
+	expect(fits(plan, stone(7))).toBe(false)
+	expect(removalError(game, plan, 2)).toBeUndefined()
+	plan.tiles.push({ ...stone(11), w: 2 })
+	expect(conflictsOn(game, plan).size).toBe(4)
+	plan.tiles[3] = stone(11)
+	expect(conflictsOn(game, plan).size).toBe(0)
+})
+
 it('keeps conflicts on the source map but out of construction and its bill', () => {
 	const well = { h: 1, key: 'facility:facility-33', w: 1, x: 12, y: 0 }
 	const hut = { ...well, key: 'facility:facility-38', x: 8, y: 2 }
