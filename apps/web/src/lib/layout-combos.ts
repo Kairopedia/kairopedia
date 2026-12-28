@@ -126,6 +126,12 @@ export function pickProducts(slots: string[][], stock: string[]) {
 /** Lists the combos the board completes. By default a piece counts only once per combo. */
 export function findCombos({ tiles, zones }: Pick<Board, 'tiles' | 'zones'>, combos: PlannerCombo[], range: ComboRange): FoundCombo[] {
 	const byKey = Map.groupBy(tiles.keys(), index => tiles[index]!.key)
+	// Start at the left edge of each run so a middle pair cannot strand both ends.
+	if (range.kind === 'row' && !range.gaps) {
+		for (const indices of byKey.values()) {
+			indices.sort((a, b) => tiles[a]!.x - tiles[b]!.x)
+		}
+	}
 	const rows = combos.some(combo => combo.productSlots) ? [...Map.groupBy(tiles.keys(), i => tiles[i]!.y).values()] : []
 	const taken = new Map<string, Set<number>>()
 
@@ -235,21 +241,44 @@ export function groupGoals(combos: PlannerCombo[]): Goal[] {
 
 /** The copies of each piece that stand closest together. */
 function cluster(tiles: Rect[], byKey: Map<string, number[]>, keys: string[]) {
-	let best: undefined | { members: number[], spread: number }
-	for (const first of byKey.get(keys[0]!) ?? []) {
-		const members = [first]
-		for (const key of keys.slice(1)) {
-			const [next] = (byKey.get(key) ?? [])
-				.filter(index => !members.includes(index))
-				.toSorted((a, b) => reach([tiles[first]!, tiles[a]!]) - reach([tiles[first]!, tiles[b]!]))
-			members.push(next!)
+	// Try scarce pieces first, keeping the result in recipe order.
+	const slots = keys.map((key, i) => ({ copies: byKey.get(key)!, i, previous: keys.slice(0, i).lastIndexOf(key) }))
+		.sort((a, b) => a.copies.length - b.copies.length)
+	const members: number[] = []
+	// A square must at least touch the bounding box of each remaining slot.
+	const rects = slots.map(({ copies }) => {
+		const pieces = copies.map(index => tiles[index]!)
+		const x = Math.min(...pieces.map(tile => tile.x))
+		const y = Math.min(...pieces.map(tile => tile.y))
+		return { h: Math.max(...pieces.map(tile => tile.y + tile.h)) - y, w: Math.max(...pieces.map(tile => tile.x + tile.w)) - x, x, y }
+	})
+	let best = { members: [] as number[], spread: Infinity }
+	const search = (depth: number) => {
+		const spread = reach(rects)
+		if (spread >= best.spread)
+			return
+		if (depth === slots.length) {
+			best = { members: [...members], spread }
+			return
 		}
-		const spread = reach(members.map(index => tiles[index]!))
-		if (!best || spread < best.spread) {
-			best = { members, spread }
+		const { copies, i, previous } = slots[depth]!
+		const bounds = rects[depth]!
+		for (const index of copies) {
+			// Equal slots need distinct copies, not every permutation of them.
+			if (previous >= 0 && index <= members[previous]!) {
+				continue
+			}
+			members[i] = index
+			rects[depth] = tiles[index]!
+			search(depth + 1)
+			rects[depth] = bounds
+			if (best.spread <= spread) {
+				return
+			}
 		}
 	}
-	return best ?? { members: [], spread: 0 }
+	search(0)
+	return best
 }
 
 /** Where each goal stands on this board. */

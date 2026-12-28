@@ -344,6 +344,8 @@ export function misfit(game: PlannerGame, plan: PlannerPlan, rect: Rect & Tile, 
 	if (piece.skipped) {
 		return '没找到在游戏里建它的办法，可以删掉。'
 	}
+	if (orientationIndex(piece, rect) < 0)
+		return `当前占地或朝向不符合图鉴，请移除后按 ${piece.size} 重新放置。`
 	if (duplicateProduct(plan, rect.key, ignore)) {
 		return '同一款商品只能摆一处，请移动已摆放的商品。'
 	}

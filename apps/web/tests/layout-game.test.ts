@@ -115,6 +115,11 @@ it('faces arcade machines toward flooring and only turns with a second open side
 	expect(canTurn(game, plan, key, placed)).toBe(false)
 	expect(fits(plan, placed)).toBe(true)
 	expect(fits(plan, { ...placed, direction: 1 })).toBe(false)
+	const occupied = { ...plan, tiles: [placed] }
+	const front = { ...placed, y: 1 }
+	expect(fits(occupied, front)).toBe(false)
+	expect(fits(occupied, { ...front, key: floor })).toBe(true)
+	expect(fits(occupied, front, 0)).toBe(true)
 })
 
 it('keeps fixed farm footprints from old links as conflicts while allowing the square bridge to turn', () => {
@@ -124,6 +129,7 @@ it('keeps fixed farm footprints from old links as conflicts while allowing the s
 	const plan = decodePlan(btoa(JSON.stringify({ g: [4, 4], t: [[key, 0, 0, 2, 1]], v: 1, z: [] })), [], undefined, game)!
 	expect(plan.tiles[0]).toMatchObject({ h: 1, w: 2 })
 	expect(conflictsOn(game, plan).size).toBe(1)
+	expect(misfit(game, plan, plan.tiles[0]!, 0)).toContain('朝向')
 	expect(canTurn(game, plan, key)).toBe(false)
 	expect(canTurn(game, plan, bridge)).toBe(true)
 })

@@ -3,7 +3,7 @@ import type { Piece, Plot, Preset, Rect, StationSection, TerrainEdits } from '@k
 
 import type { CatalogIcon } from '@/lib/catalog-icon'
 
-import { facings, frontierDestruct, frontierMove, isStation, landOpen, localDirections, MAX_SIDE, orientations, overlaps, parkConflict, resolveAreas, stationMap, stationNeighbor, structureError, terrainAllows, validPlot, validSections, validTerrain } from '@kairopedia/schema/grid'
+import { developed, facings, frontierAllows, frontierDestruct, frontierGround, frontierMove, isStation, landOpen, localDirections, MAX_SIDE, orientations, overlaps, parkConflict, parkNeighbors, resolveAreas, stationMap, stationNeighbor, structureError, terrainAllows, validPlot, validSections, validTerrain } from '@kairopedia/schema/grid'
 
 import { linkRect, resizeRects } from '@/lib/layout-coordinates'
 
@@ -69,9 +69,13 @@ function inside({ h, w, x, y }: Rect, grid: Board['grid']) {
 function free(plan: Board, rect: Tile, ignore?: number): boolean {
 	if (plan.preset?.layer === 'park')
 		return inside(rect, plan.grid) && !parkConflict(plan.preset, plan.terrain, plan.tiles, rect, ignore)
-	return inside(rect, plan.grid) && terrainAllows(plan.preset, plan.open, rect, rect.key, plan.obstacles, plan.terrain)
-		&& !duplicateProduct(plan, rect.key, ignore)
-		&& plan.tiles.every((tile, index) => index === ignore || !overlaps(tile, rect))
+	if (!inside(rect, plan.grid) || !terrainAllows(plan.preset, plan.open, rect, rect.key, plan.obstacles, plan.terrain) || duplicateProduct(plan, rect.key, ignore))
+		return false
+	// A ground edit replaces the bottom layer only. The building must still stand on it.
+	const ground = plan.preset?.id.startsWith('planet-') ? frontierGround(rect.key) : undefined
+	const cell = rect.y * plan.grid.w + rect.x
+	return plan.tiles.every((tile, index) => index === ignore || !overlaps(tile, rect)
+		|| (ground !== undefined && plan.terrain?.[cell] !== undefined && frontierAllows(tile, tile.key, { ...plan.terrain, [cell]: ground })))
 }
 
 export function duplicateProduct(plan: Board, key: string, ignore?: number) {
@@ -152,8 +156,23 @@ export function changeBoard(plan: PlannerPlan, grid: Board['grid'], preset: Pres
 		if (source.terrain && preset && !preset.obstacle?.locked) {
 			const cells = Object.entries(source.terrain).map(([i, code]) => ({ code, h: 1, w: 1, x: Number(i) % from.w, y: Math.floor(Number(i) / from.w) }))
 			const kept = resizeRects(cells, from, to, anchor).filter(cell => landOpen(preset, next.open, cell))
-			if (kept.length)
-				next.terrain = Object.fromEntries(kept.map(cell => [cell.y * to.w + cell.x, cell.code]))
+			const edits = new Map(kept.map(cell => [cell.y * to.w + cell.x, cell.code]))
+			if (preset.id === 'park-grow' && source.preset?.id === 'park-full') {
+				// Roads on the full map aren't evidence of expansion unless connected to the start.
+				const connected = new Set([...edits.keys()].filter(i => developed(preset, i) || parkNeighbors(preset, i).some(j => developed(preset, j))))
+				for (const i of connected) {
+					for (const j of parkNeighbors(preset, i)) {
+						if (edits.has(j))
+							connected.add(j)
+					}
+				}
+				for (const i of edits.keys()) {
+					if (!connected.has(i))
+						edits.delete(i)
+				}
+			}
+			if (edits.size)
+				next.terrain = Object.fromEntries(edits)
 		}
 		for (const tile of resizeRects(source.tiles, from, to, anchor)) {
 			// Validate support and neighboring floors only after every tile has migrated.
@@ -175,7 +194,8 @@ export function blocksLowerFloor(next: PlannerPlan, presets: Preset[], previous:
 	if (!lower)
 		return false
 	const after = { ...lower, layers: [next, ...next.layers ?? []] }
-	const before = { ...lower, layers: [previous, ...previous.layers ?? []] }
+	const original = previous.layers?.find(board => board.preset?.layer === layer) ?? lower
+	const before = { ...original, layers: [previous, ...previous.layers ?? []] }
 	return lower.tiles.some((tile, i) => structureError(after, presets, tile, i) && !structureError(before, presets, tile, i))
 }
 

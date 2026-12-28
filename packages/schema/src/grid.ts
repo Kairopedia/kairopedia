@@ -11,7 +11,7 @@ export { cruiseClearance, cruiseError } from './cruise.ts'
 export { frontierAllows, frontierDestruct, frontierGround, frontierMarks, frontierMove, frontierRotate, frontierStart } from './frontier.ts'
 export { parkOutline } from './park-outline.ts'
 
-export { bridge, developed, extendPark, hasCrossing, parade, parkConflict, parkGround, parkKind, parkTemplate, type Plot, plotCells, stand, turnRide, validPlot } from './park.ts'
+export { bridge, developed, extendPark, hasCrossing, parade, parkConflict, parkGround, parkKind, parkNeighbors, parkTemplate, type Plot, plotCells, stand, turnRide, validPlot } from './park.ts'
 export { doorsteps, findStranded, isResort, resortFacings, resortGround, resortMap, stepOf } from './resort.ts'
 export { canRotate, localDirections, orientations, rotationCycle } from './rotation.ts'
 export { isStation, type Piece, stationError, stationFootprints, stationLimits, stationMap, stationNeighbor, type StationSection, stationSections, validSections } from './station.ts'
