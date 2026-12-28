@@ -25,6 +25,46 @@ function solve(plan: PlannerPlan, combos: PlannerCombo[], range: ComboRange, foc
 	return arrange(plan, goals[0]!, { focus, footprints, goals, presets: [], range })
 }
 
+it('looks beyond isolated vacancies near the focus', () => {
+	const tiles = Array.from({ length: 88 }, (_, i) => tile('wall', i % 11, 1 + Math.floor(i / 11)))
+		.filter(({ x, y }) => y === 1 || x % 2 || y % 2)
+	const plan = board(tiles, { grid: { h: 9, w: 11 } })
+	const target = combo('chain', 'a', 'b', 'c')
+	for (const range of [{ kind: 'touch', ...text }, { hub: true, kind: 'square', side: 2, ...text }] as const) {
+		const result = solve(plan, [target], range)!
+		expect(result.plan.tiles.slice(tiles.length).map(tile => tile.y)).toEqual([0, 0, 0])
+		expect(findCombos(result.plan, [target], range)).toHaveLength(1)
+	}
+})
+
+it('keeps a stretch centre that supports another trio', () => {
+	const range: ComboRange = { kind: 'square', side: 3, stretch: true, ...text }
+	const combos = [combo('new', 'd', 'e', 'spa'), combo('old', 'a', 'b', 'c')]
+	const plan = board([tile('a', 1, 2), tile('b', 4, 2), tile('c', 2, 1), tile('spa', 2, 2, 2, 2), tile('d', 9, 1), tile('e', 11, 1)], { grid: { h: 6, w: 13 } })
+	for (let i = 0; i < 42; i++) {
+		const wall = tile('wall', i % 7, Math.floor(i / 7))
+		if (fits(plan, wall))
+			plan.tiles.push(wall)
+	}
+	const goals = groupGoals(combos)
+	const result = arrange(plan, goals[0]!, { focus: { x: 9, y: 2 }, footprints: key => [key === 'spa' ? { h: 2, w: 2 } : { h: 1, w: 1 }], goals, presets: [], range })!
+	expect(findCombos(result.plan, combos, range)).toHaveLength(2)
+})
+
+it('tries farther cells before accepting a harmful pair', () => {
+	const range: ComboRange = { kind: 'square', pairs: true, side: 3, ...text }
+	const target = combo('good', 'plant', 'water')
+	const bad = { ...combo('bad', 'machine', 'water'), rating: 'bad' as const }
+	const result = solve(board([tile('plant', 2, 2), tile('machine', 2, 1)]), [target, bad], range)!
+	expect(result.added).toEqual(['water'])
+	expect(findCombos(result.plan, [target, bad], range).map(match => match.combo.id)).toEqual(['good'])
+	// When both pieces are new, every neighbour of the nearest starting cells is harmful.
+	const wider = { ...range, side: 4 }
+	const pair = combo('fresh', 'water', 'plant')
+	const fresh = solve(board([tile('machine', 5, 5)]), [pair, bad], wider)!
+	expect(findCombos(fresh.plan, [pair, bad], wider).map(match => match.combo.id)).toEqual(['fresh'])
+})
+
 it('builds a fresh pair when the only spare supports another building', () => {
 	const preset = floors['the-pyraplex']![0]!
 	const plan = board([tile('tree', 13, 11), tile('stone', 13, 10), tile('stone', 12, 11), tile('stone', 14, 11)], { grid: preset, preset })

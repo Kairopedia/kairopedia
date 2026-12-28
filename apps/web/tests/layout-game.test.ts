@@ -11,7 +11,7 @@ import { floors } from '../../../packages/data/src/maps/floors.ts'
 import { regions } from '../../../packages/data/src/maps/regions.ts'
 import { COMBO_RATING_LABELS } from '@/lib/i18n'
 import { getPlannerCombos, getPlannerItems } from '@/lib/layout-catalog'
-import { canTurn, completeGoal, conflictsOn, firstPlan, freshPlan, goalStates, hasRoom, inHand, landingAt, misfit, plannerGame, readTarget, removalError, switchMap, toShelf, turnsOf } from '@/lib/layout-game'
+import { canTurn, completeGoal, conflictsOn, firstPlan, freshPlan, goalStates, hasRoom, inHand, landingAt, misfit, plannerGame, readTarget, removalError, switchMap, targetMembers, toShelf, turnsOf } from '@/lib/layout-game'
 import { decodePlan, encodePlan, fits } from '@/lib/layout-plan'
 import { packPreset } from '@/lib/layout-presets'
 
@@ -83,6 +83,11 @@ it('puts down the recipe a link names, even where the planner merges several', (
 	})
 	const { goal, index } = readTarget(town, '#combo=health-inn') as ComboTarget
 	expect(town.goals[index]!.name).toBe('健康街')
+	const plan = freshPlan(town, { h: 8, w: 8 })
+	plan.tiles = ['clinic', 'bath'].map((key, x) => ({ h: 1, key, w: 1, x, y: 0 }))
+	expect(targetMembers({ goal, index }, goalStates(town, plan))).toBeUndefined()
+	plan.tiles.push({ h: 1, key: 'inn', w: 1, x: 0, y: 2 })
+	expect(targetMembers({ goal, index }, goalStates(town, plan))).toEqual([0, 2])
 	expect(completeGoal(town, freshPlan(town, { h: 8, w: 8 }), goal, { x: 4, y: 4 })!.added.toSorted()).toEqual(['clinic', 'inn'])
 	expect(readTarget(town, '#piece=inn')).toEqual({ key: 'inn' })
 	for (const hash of ['', '#plan=1', '#combo=', '#combo=gone', '#combo=feud', '#piece=gone']) {

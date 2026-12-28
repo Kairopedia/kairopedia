@@ -21,6 +21,18 @@ const tools = { focus: { x: 0, y: 0 }, footprints: () => [{ h: 1, w: 1 }], goals
 const tile = (key: string, x: number, y = 0) => ({ h: 1, key, w: 1, x, y })
 const shelf = (...tiles: PlannerPlan['tiles']): PlannerPlan => ({ grid: { h: 2, w: 4 }, tiles, zones: [] })
 
+it('moves unrelated stock into the vacancy to make room for a trio', () => {
+	const goal = goals.find(goal => goal.variants[0]!.id === 'combo-sp2')!
+	const [a, b, c] = goal.variants[0]!.keys
+	const plan = shelf(tile(a!, 0), tile(b!, 1), tile('product:product-3', 2), tile(c!, 0, 1), tile('product:product-9', 1, 1))
+	plan.grid.w = 3
+	const result = arrange(plan, goal, tools)!
+	expect(result.added).toEqual([])
+	expect(result.moved.toSorted()).toEqual([c, 'product:product-3'].toSorted())
+	expect(result.plan.tiles.every((piece, i) => fits(result.plan, piece, i))).toBe(true)
+	expect(findCombos(result.plan, goal.variants, range)).toHaveLength(1)
+})
+
 it('arranges each shelf category without enumerating trios or duplicating a product', () => {
 	const categories = goals.filter(goal => goal.variants[0]!.productSlots)
 	expect(categories).toHaveLength(35)

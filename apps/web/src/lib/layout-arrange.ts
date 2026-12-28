@@ -63,9 +63,21 @@ const helps = ({ rating }: Pick<PlannerCombo, 'rating'>) => rating !== 'bad' && 
 export function arrange(plan: PlannerPlan, goal: Goal, { conflicts, focus, footprints, goals, presets, range }: Tools): Arrangement | undefined {
 	const available = (tile: Tile) => !conflicts?.has(tile)
 	const centers = (tiles: Tile[]) => conflicts?.size ? tiles.filter(available) : tiles
-	const complete = (board: PlannerPlan) => findCombos(board, goals.flatMap(({ variants }) => variants), range, conflicts)
+	const combos = goals.flatMap(({ variants }) => variants)
+	const complete = (board: PlannerPlan) => findCombos(board, combos, range, conflicts)
 	const before = complete(plan)
-	const busy = new Set(before.filter(({ combo }) => helps(combo)).flatMap(({ members }) => members))
+	const positive = before.filter(({ combo }) => helps(combo))
+	const busy = new Set(positive.flatMap(({ members }) => members))
+	if (range.kind === 'square' && range.stretch) {
+		// A non-member building can be the only centre holding a group together.
+		for (const [index, tile] of plan.tiles.entries()) {
+			if (tile.w * tile.h === 1 || busy.has(index) || !available(tile))
+				continue
+			const remaining = centers(plan.tiles.toSpliced(index, 1))
+			if (positive.some(({ members }) => !joins(range, members.slice(1).map(i => plan.tiles[i]!), plan.tiles[members[0]!]!, remaining)))
+				busy.add(index)
+		}
+	}
 	// Two pieces can stand on opposite sides of a building that the square stretches around.
 	const middle = range.kind === 'square' && range.stretch ? Math.max(0, ...plan.tiles.flatMap(({ h, w }) => [h, w])) : 0
 	const roads = new Set(plan.preset?.marks?.filter(cell => passage.test(cell.label)).map(cell => cell.y * plan.grid.w + cell.x))
@@ -142,20 +154,32 @@ export function arrange(plan: PlannerPlan, goal: Goal, { conflicts, focus, footp
 		return options.toSorted((a, b) => a.cost - b.cost).slice(0, limit)
 	}
 
-	const grow = (attempt: Attempt): Attempt[] => {
+	// A failed recipe can otherwise enumerate every permutation of a large room.
+	let remaining = Infinity
+	function* grow(attempt: Attempt, width: number): Generator<Attempt> {
+		if (--remaining < 0)
+			return
 		if (attempt.rest.length === 0) {
-			return [attempt]
+			yield attempt
+			return
 		}
 		const { members, plan: { tiles }, rest } = attempt
 		for (const key of new Set(rest)) {
 			const ready = tiles.findIndex((tile, index) => tile.key === key && available(tile) && !members.includes(index) && inRange(attempt, tile))
 			if (ready >= 0) {
-				return grow({ ...attempt, members: [...members, ready], rest: rest.toSpliced(rest.indexOf(key), 1) })
+				yield* grow({ ...attempt, members: [...members, ready], rest: rest.toSpliced(rest.indexOf(key), 1) }, width)
+				return
 			}
 		}
 		// Once the theatre is fixed, every other piece can join directly, in list order.
 		const choices = range.kind === 'square' && range.hub === 'first' ? rest.slice(0, 1) : [...new Set(rest)]
-		return choices.flatMap(key => place(attempt, key, 3).flatMap(grow))
+		for (const key of choices) {
+			for (const next of place(attempt, key, width)) {
+				yield* grow(next, width)
+				if (remaining <= 0)
+					return
+			}
+		}
 	}
 
 	// Try one concrete recipe per shelf row, keeping its stock, then moving spares before adding new products.
@@ -174,7 +198,7 @@ export function arrange(plan: PlannerPlan, goal: Goal, { conflicts, focus, footp
 		})
 	})
 
-	const starts = (anew: boolean) => recipes.flatMap(({ floorKey, keys }): Attempt[] => {
+	const starts = (anew: boolean, wide: boolean) => recipes.flatMap(({ floorKey, keys }): Attempt[] => {
 		const blank: Attempt = { added: [], cost: 0, members: [], moved: [], plan, rest: keys }
 		if (range.kind === 'zone') {
 			return plan.zones.map((zone, index) => !floorKey || zone.floorKey === floorKey
@@ -193,13 +217,13 @@ export function arrange(plan: PlannerPlan, goal: Goal, { conflicts, focus, footp
 					.filter(index => available(plan.tiles[index]!))
 					.filter(index => fixed ? keys[0] === plan.tiles[index]!.key : keys.includes(plan.tiles[index]!.key))
 					.toSorted((a, b) => distance(plan.tiles[a]!, focus) - distance(plan.tiles[b]!, focus))
-					.slice(0, 24)
+					.slice(0, wide ? Infinity : 24)
 		if (placed.length === 0) {
-			return place(blank, keys[0]!, 16)
+			return place(blank, keys[0]!, wide ? Infinity : 16)
 		}
 		const from = (...members: number[]): Attempt => ({ ...blank, members, rest: without(keys, members.map(index => plan.tiles[index]!.key)) })
 		// A hub or a large building can go between two pieces that don't reach each other, and neither has to move.
-		const split = range.kind === 'square' && (range.hub === true || range.stretch) && keys.length > 2
+		const split = !wide && range.kind === 'square' && (range.hub === true || range.stretch) && keys.length > 2
 			? placed.flatMap((a, i) => placed.slice(i + 1)
 					.filter(b => plan.tiles[a]!.key !== plan.tiles[b]!.key && !joins(range, [plan.tiles[a]!], plan.tiles[b]!, centers(plan.tiles)))
 					.map(b => from(a, b)))
@@ -217,13 +241,58 @@ export function arrange(plan: PlannerPlan, goal: Goal, { conflicts, focus, footp
 		}, 0)
 	}
 
-	const best = (anew: boolean) => starts(anew)
-		.flatMap(grow)
-		.toSorted((a, b) => a.cost - b.cost)
-		.slice(0, 16)
-		.map(attempt => ({ attempt, cost: attempt.cost + broken(attempt) * BREAK }))
-		.toSorted((a, b) => a.cost - b.cost)[0]
-		?.attempt
-	// The copies on the board may all be built in, so open ground gets a try before giving up.
-	return best(false) ?? best(true)
+	let best: Attempt | undefined
+	let score = Infinity
+	const consider = (attempt: Attempt) => {
+		if (attempt.cost >= score)
+			return
+		const cost = attempt.cost + broken(attempt) * BREAK
+		if (cost < score) {
+			score = cost
+			best = attempt
+		}
+	}
+	// Keep the near-focus pass cheap. Only open the wider search on a dead end or a loss.
+	const search = (anew: boolean) => {
+		remaining = Infinity
+		const near = starts(anew, false).flatMap(start => [...grow(start, 3)])
+		near.sort((a, b) => a.cost - b.cost).forEach(consider)
+		// Moving within a single zone cannot undo a required floor change.
+		if (best?.cost === score || (best && range.kind === 'zone' && plan.zones.length === 1))
+			return
+		remaining = 512
+		for (const start of starts(anew, true)) {
+			if (remaining <= 0)
+				break
+			// Don't spend the whole budget on neighbours of an already harmful new piece.
+			if (best && start.added.length && broken(start))
+				continue
+			for (const attempt of grow(start, Infinity)) {
+				consider(attempt)
+				if (best?.cost === score)
+					return
+			}
+		}
+	}
+	search(false)
+	if (best?.cost !== score && range.kind !== 'zone' && recipes.some(({ keys }) => plan.tiles.some(tile => keys.includes(tile.key))))
+		search(true)
+	// On a crowded shelf, slide unrelated stock to an empty slot before gathering the recipe.
+	if (!best && range.kind === 'row' && range.gaps) {
+		remaining = Infinity
+		for (const start of starts(false, true)) {
+			const row = plan.tiles[start.members[0] ?? -1]?.y
+			for (const [index, tile] of plan.tiles.entries()) {
+				if (tile.y !== row || !tile.key.startsWith('product:') || !available(tile) || busy.has(index) || start.members.includes(index) || start.rest.includes(tile.key))
+					continue
+				const spot = corners({ ...start, members: [] }, tile).find(({ x, y }) => y !== row && fits(plan, { ...tile, x, y }, index, presets))
+				if (!spot)
+					continue
+				const tiles = plan.tiles.with(index, { ...tile, x: spot.x, y: spot.y })
+				for (const attempt of grow({ ...start, cost: CHANGE, moved: [tile.key], plan: { ...plan, tiles } }, Infinity))
+					consider(attempt)
+			}
+		}
+	}
+	return best
 }
