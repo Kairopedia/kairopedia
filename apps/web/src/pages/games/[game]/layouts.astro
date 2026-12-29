@@ -1,12 +1,6 @@
 ---
-import type { LayoutFile } from '@kairopedia/schema'
 import type { GetStaticPaths } from 'astro'
 
-import type { PlannerCombo } from '@/lib/layout-combos'
-import type { PlannerProps } from '@/lib/layout-game'
-import type { PlannerPiece } from '@/lib/layout-plan'
-
-import { stationMap } from '@kairopedia/schema/grid'
 import { getCollection } from 'astro:content'
 
 import GameHeader from '@/components/game-header.astro'
@@ -14,11 +8,7 @@ import { LayoutPlanner } from '@/components/layout-planner'
 import BaseLayout from '@/layouts/base-layout.astro'
 import { catalogIcon } from '@/lib/catalog-icon'
 import { getAllGames } from '@/lib/data'
-import { hasEntryPage } from '@/lib/entry-page'
-import { COMBO_RATING_LABELS, COMBO_RATING_ORDER, pickText } from '@/lib/i18n'
-import { getPlannerCombos, getPlannerItems, hasPlanner, plannerKeys } from '@/lib/layout-catalog'
-import { encodePlan } from '@/lib/layout-plan'
-import { packPreset } from '@/lib/layout-presets'
+import { hasPlanner, plannerProps } from '@/lib/layout-catalog'
 
 export const getStaticPaths = (async () => {
 	const games = await getAllGames()
@@ -31,151 +21,21 @@ export const getStaticPaths = (async () => {
 }) satisfies GetStaticPaths
 
 const { bundle } = Astro.props
-const { catalogs, combos, game, layouts } = bundle
+const planner = plannerProps(bundle, catalogIcon)
 
 const relatedGuides = await getCollection(
 	'guides',
-	entry => !entry.data.draft && entry.data.game === game.id,
+	entry => !entry.data.draft && entry.data.game === planner.id,
 )
-
-const gameName = pickText(game.names)
-const ratingLabels = { ...COMBO_RATING_LABELS }
-for (const rating of COMBO_RATING_ORDER) {
-	const label = combos?.ratingLabels?.[rating]
-	if (label) {
-		ratingLabels[rating] = pickText(label)
-	}
-}
-
-/** One amount, such as 300 or `1,400G`. Ranges, and costs that rise with every copy, can't be added up. */
-function readAmount(value: unknown) {
-	const [, digits, unit] = /^([\d,]+)\s*(G?)$/.exec(String(value)) ?? []
-	return digits ? { amount: Number(digits.replaceAll(',', '')), unit } : undefined
-}
-
-// Some files list what a piece costs under `price`. This one means what visitors pay at a stall.
-const costKeys = game.id === 'zoo-park-story' ? ['cost'] : ['cost', 'price']
-const costColumns = new Map(game.catalogTypes.map((type) => {
-	const items = catalogs[type]?.items ?? []
-	return [type, costKeys.find((key) => {
-		const listed = items.flatMap(({ stats }) => stats?.[key] ?? [])
-		return listed.filter(value => readAmount(value)).length > listed.length / 2
-	})]
-}))
-
-let price: PlannerProps['price']
-const pieces: PlannerPiece[] = [...getPlannerItems(bundle, true)].map(([key, { h, item, size, type, w }]) => {
-	const label = pickText(item.names)
-	const image = catalogIcon(game.id, type, item.id)
-	const column = costColumns.get(type)
-	const cost = column && !game.layoutMarkerType ? readAmount(item.stats?.[column]) : undefined
-	if (cost && !price) {
-		// The unit is the column's suffix, or stands in brackets after its label or right after the amounts.
-		const { label: heading = '', suffix = '' } = catalogs[type]?.columns?.[column!] ?? {}
-		price = {
-			label: heading.includes('建造') ? '造价' : '价格',
-			unit: suffix.trim() || /（(.+)）$/.exec(heading)?.[1] || cost.unit || '',
-		}
-	}
-	const href = hasEntryPage({ description: pickText(item.description), unlock: pickText(item.unlock) })
-		? `/games/${game.id}/catalog/${type}/${item.id}`
-		: `/games/${game.id}/catalog?type=${type}&q=${encodeURIComponent(label)}`
-	return {
-		...(item.category && { category: item.category }),
-		h,
-		href,
-		...(image && { image }),
-		key,
-		label,
-		...(cost && { price: cost.amount }),
-		size,
-		...(game.layoutSkip?.includes(key) && { skipped: true }),
-		...(type === 'product' && typeof item.stats?.temperature === 'string' && { temperature: item.stats.temperature }),
-		w,
-	}
-})
-const labels = new Map(pieces.map(({ key, label }) => [key, label]))
-
-const plannerCombos: PlannerCombo[] = getPlannerCombos(bundle)
-	.toSorted((a, b) => COMBO_RATING_ORDER.indexOf(a.rating) - COMBO_RATING_ORDER.indexOf(b.rating))
-	.map((combo) => {
-		const bonus = pickText(combo.bonus)
-		const recipe = plannerKeys(combo.items)
-		const name = pickText(combo.name)
-		return {
-			...(bonus && { bonus }),
-			...(combo.floor && { floorKey: `${combo.floor.type}:${combo.floor.id}` }),
-			id: combo.id,
-			...recipe,
-			// Where a game names no combos, the data lists the members instead, and the planner shows those anyway.
-			...(name && name !== recipe.keys.map(key => labels.get(key)).join('＋') && { name }),
-			...(combo.note && { note: combo.note }),
-			rating: combo.rating,
-		}
-	})
-
-if (plannerCombos.length > 0 && !game.comboRange) {
-	throw new Error(`${game.id} has placeable combos but no comboRange in game.json`)
-}
-
-// Floors are the pieces in the same category as the floors the game's layouts already use.
-const floorCategories = new Set(layouts.flatMap(layout => layout.zones.flatMap((zone) => {
-	const key = zone.floor && `${zone.floor.type}:${zone.floor.id}`
-	return pieces.find(piece => piece.key === key)?.category ?? []
-})))
-const floorKeys = pieces.filter(piece => piece.category && floorCategories.has(piece.category)).map(piece => piece.key)
-
-/** The text a share link to this layout carries. */
-function toLink({ grid, obstacles, open, preset: id, sections, terrain, tiles, zones }: LayoutFile) {
-	const preset = game.layoutPresets?.find(item => item.id === id)
-	return encodePlan({
-		grid,
-		...(obstacles && { obstacles }),
-		...(open && { open }),
-		preset: preset && sections ? stationMap(preset, sections) : preset,
-		...(sections && { sections }),
-		...(terrain && { terrain }),
-		tiles: tiles.flatMap(({ ref, ...tile }) => ref ? [{ ...tile, key: `${ref.type}:${ref.id}` }] : []),
-		zones: zones.map(({ floor, id, label, ...rect }) => ({
-			...rect,
-			...(floor && { floorKey: `${floor.type}:${floor.id}` }),
-			label: pickText(label) || id,
-		})),
-	}, game.layoutAnchor)
-}
 ---
 
 <BaseLayout
-	description={`${gameName}布局规划：选好地图和想凑的组合，看还差什么、花多少钱，再照着图在游戏里搭。`}
-	title={`${gameName} 布局规划`}
+	description={`${planner.name}布局规划：选好地图和想凑的组合，看还差什么、花多少钱，再照着图在游戏里搭。`}
+	title={`${planner.name} 布局规划`}
 >
 	<GameHeader activeTab="layouts" bundle={bundle} guideCount={relatedGuides.length} slot="banner" />
 
-	<LayoutPlanner
-		references={layouts.map(layout => ({
-			author: layout.credit.author,
-			demo: layout.demo,
-			plan: toLink(layout),
-			title: pickText(layout.title),
-		}))}
-		accent={game.accent}
-		anchor={game.layoutAnchor}
-		client:only="react"
-		combos={plannerCombos}
-		copyright={bundle.official?.copyright ?? '© Kairosoft'}
-		floorKeys={floorKeys}
-		id={game.id}
-		links={game.layoutLinks ?? []}
-		markerType={game.layoutMarkerType}
-		name={gameName}
-		note={game.layoutNote}
-		pieces={pieces}
-		presets={(game.layoutPresets ?? []).map(packPreset)}
-		price={price}
-		range={game.comboRange}
-		ratingLabels={ratingLabels}
-		rules={game.layoutRules}
-	>
+	<LayoutPlanner {...planner} client:only="react">
 		<div class="grid min-h-120 place-items-center" slot="fallback">
 			<p class="font-pixel text-xs text-kairo-ink-muted">正在铺开地图…</p>
 		</div>

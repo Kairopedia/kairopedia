@@ -9,16 +9,16 @@ import type { ComboTarget, PlannerGame } from '@/lib/layout-game'
 import type { PlannerPlan, Tile } from '@/lib/layout-plan'
 import type { TerrainTool } from '@/lib/layout-terrain'
 
-import { covers, doorsteps, findStranded, plotCells, stepOf } from '@kairopedia/schema/grid'
+import { covers, doorsteps, findStranded, stepOf } from '@kairopedia/schema/grid'
 import { cn } from '@kairopedia/ui'
-import { useMemo, useRef, useState } from 'react'
+import { useLayoutEffect, useMemo, useRef, useState } from 'react'
 
 import { BoardLayers, BoardViewport, Legend, PieceArt } from '@/components/layout-board'
 import { previewCombos, ringOf } from '@/lib/layout-combos'
-import { goalOn, isHarmful, landingAt, piecesOn } from '@/lib/layout-game'
+import { conflictsOn, goalOn, isHarmful, landingAt, piecesOn, putDown } from '@/lib/layout-game'
 import { fits } from '@/lib/layout-plan'
 import { visibleTerrain } from '@/lib/layout-terrain'
-import { boxOf, CLEARANCE, clearanceOn, frame, groundLegend, homeCell, place } from '@/lib/layout-view'
+import { boxOf, CLEARANCE, clearanceOn, frame, groundLegend, homeCell, place, tileAt } from '@/lib/layout-view'
 
 /** What a click on the board does. `inside` is a combo that waits for the zone to be drawn. */
 export type Mode
@@ -56,7 +56,7 @@ interface StageProps {
 	mode: Mode
 	onBox: (from: Point, to: Point) => void
 	/** Asks whether a piece may be dragged. */
-	onGrab: (index: number) => boolean
+	onGrab: (index: number, grip: Point) => boolean
 	onMove: (index: number, to: Point) => void
 	onPick: (selection?: Selection) => void
 	onPlace: (at: Point) => boolean
@@ -80,7 +80,8 @@ export function Stage({ acceptsBox, conflicts, controls, faded, floors, footprin
 	const [corner, setCorner] = useState<null | Point>(null)
 	const [home] = useState(() => homeCell(plan, game.anchor))
 
-	const terrain = useMemo(() => visibleTerrain(plan, floors), [floors, plan])
+	const terrain = useMemo(() => visibleTerrain({ ...plan, tiles: tiles.filter(tile => !conflicts.has(tile)) }, floors), [conflicts, floors, plan, tiles])
+	const recipes = useMemo(() => game.goals.flatMap(goal => goalOn(goal, plan).variants), [game, plan])
 	const legend = useMemo(() => groundLegend(terrain, !!floors), [floors, terrain])
 	const clearance = useMemo(() => clearanceOn(plan, game.presets), [game, plan])
 	const drawing = mode.kind === 'zone' || mode.kind === 'terrain' || mode.kind === 'extend'
@@ -101,13 +102,13 @@ export function Stage({ acceptsBox, conflicts, controls, faded, floors, footprin
 			y: Math.max(0, Math.min(grid.h - h, Math.round((point.y - grab.y) / step) * step)),
 		}
 	}
-	const tileAt = ({ x, y }: Point) => tiles.findLastIndex(tile => tile.plot ? plotCells(tile, grid.w).includes(y * grid.w + x) : covers(tile, x, y))
 	const hit = (cell: Point): Selection | undefined => {
-		const tile = tileAt(cell)
-		if (tile >= 0) {
+		const tile = tileAt(plan, cell)
+		const zone = zones.findIndex(item => covers(item, cell.x, cell.y))
+		// A second tap can reach the floor even when furniture covers every cell.
+		if (tile >= 0 && (zone < 0 || selection?.kind !== 'tile' || selection.index !== tile)) {
 			return { index: tile, kind: 'tile' }
 		}
-		const zone = zones.findIndex(item => covers(item, cell.x, cell.y))
 		if (zone >= 0) {
 			return { index: zone, kind: 'zone' }
 		}
@@ -120,6 +121,8 @@ export function Stage({ acceptsBox, conflicts, controls, faded, floors, footprin
 		setCorner(null)
 		setDrag(null)
 	}
+	// A keyboard edit can replace the tile at the held index before the pointer comes up.
+	useLayoutEffect(() => release, [mode, plan])
 
 	const onPointerDown = (event: PointerEvent<HTMLDivElement>) => {
 		// A second finger means the player is zooming.
@@ -138,7 +141,7 @@ export function Stage({ acceptsBox, conflicts, controls, faded, floors, footprin
 			setPointer(at)
 			return
 		}
-		const index = mode.kind === 'select' ? tileAt(cellAt(at)) : -1
+		const index = mode.kind === 'select' ? tileAt(plan, cellAt(at)) : -1
 		// A finger scrolls the board, so it can only drag a piece that is already chosen.
 		const picked = selection?.kind === 'tile' && selection.index === index
 		pressRef.current = index >= 0 && (event.pointerType === 'mouse' || picked)
@@ -163,7 +166,7 @@ export function Stage({ acceptsBox, conflicts, controls, faded, floors, footprin
 			return
 		}
 		if (far && press.kind === 'move' && !drag) {
-			if (!onGrab(press.index)) {
+			if (!onGrab(press.index, press.grab)) {
 				pressRef.current = null
 				return
 			}
@@ -205,16 +208,18 @@ export function Stage({ acceptsBox, conflicts, controls, faded, floors, footprin
 	const landing = held && pointer ? landingAt(game, plan, { ...held, ...settle(pointer, held, drag?.grab) }, drag?.index) : undefined
 	// Right after a piece is put down, the next one would hover over it and look like a mistake.
 	const ghost = !drag && tiles.some(({ key, x, y }) => key === landing?.key && x === landing.x && y === landing.y) ? undefined : landing
-	const ghostFits = !!ghost && fits(plan, ghost, drag?.index, game.presets)
-	const self = drag?.index ?? tiles.length
-	// What the piece would complete if it were put down here.
-	const gains = ghostFits && range
-		? previewCombos({ ...plan, tiles: tiles.toSpliced(self, 1, ghost) }, game.goals.flatMap(goal => goalOn(goal, plan).variants), range, self, conflicts)
+	// Moving a piece can clear conflicts on both ends, replace a road or just repaint the ground.
+	const preview = ghost && fits(plan, ghost, drag?.index, game.presets, conflicts) ? putDown(plan, ghost, drag?.index) : undefined
+	const excluded = preview ? conflictsOn(game, preview) : conflicts
+	const ghostFits = !!preview && !!ghost && !excluded.has(ghost)
+	const self = preview && ghost ? preview.tiles.indexOf(ghost) : -1
+	const gains = ghostFits && range && self >= 0
+		? previewCombos(preview, recipes, range, self, excluded)
 		: []
 	const chosen = ghost ?? (selection?.kind === 'tile' && outlines.length === 0 ? tiles[selection.index] : undefined)
-	const deadEnd = !!chosen && (ghost ? findStranded(preset, tiles.toSpliced(self, 1, ghost)) : stranded).has(chosen)
+	const deadEnd = !!chosen && (preview ? findStranded(preset, preview.tiles.filter(tile => !excluded.has(tile))) : stranded).has(chosen)
 	const steps = chosen ? doorsteps(preset, chosen).filter(({ x, y }) => x >= 0 && y >= 0 && x < grid.w && y < grid.h) : []
-	const reach = chosen && range?.kind === 'square' && game.goals.some(({ variants }) => variants.some(({ keys }) => keys.includes(chosen.key)))
+	const reach = chosen && !excluded.has(chosen) && range?.kind === 'square' && recipes.some(({ keys }) => keys.includes(chosen.key))
 		? ringOf(chosen, range.side, grid)
 		: undefined
 	const box = drawing && pointer ? boxOf(corner ?? cellAt(pointer), cellAt(pointer)) : undefined
@@ -226,6 +231,9 @@ export function Stage({ acceptsBox, conflicts, controls, faded, floors, footprin
 	}
 	if (clearance.length > 0) {
 		grounds.push(['梯位，要空着', CLEARANCE])
+	}
+	if (ghost?.plot || tiles.some(tile => tile.plot)) {
+		grounds.push(['出入口', 'bg-amber-200'])
 	}
 	if (steps.length > 0) {
 		grounds.push(['门口', deadEnd ? DEAD_END : DOORSTEP])
@@ -295,8 +303,8 @@ export function Stage({ acceptsBox, conflicts, controls, faded, floors, footprin
 				{gains.flatMap(({ combo, members }) => members.filter(index => index !== self).map(index => (
 					<div
 						className={cn('pointer-events-none absolute z-30 rounded-[4px] border-2', isHarmful(combo) ? 'border-kairo-rose' : 'border-kairo-emerald')}
-						key={`${combo.keys.join()}-${index}`}
-						style={frame(tiles[index]!)}
+						key={`${combo.id}-${members.join()}-${index}`}
+						style={frame(preview!.tiles[index]!)}
 					/>
 				)))}
 				{ghost && (
@@ -307,8 +315,8 @@ export function Stage({ acceptsBox, conflicts, controls, faded, floors, footprin
 						</div>
 						{ghostFits && (gains.length > 0 || deadEnd) && (
 							<div className={cn('absolute left-1/2 flex -translate-x-1/2 flex-col items-center gap-0.5', ghost.y > 0 && !(deadEnd && ghost.direction === 0) ? 'bottom-full mb-1' : 'top-full mt-1')}>
-								{gains.slice(0, 3).map(({ combo }) => (
-									<span className={cn(NOTE, isHarmful(combo) ? 'bg-kairo-rose-soft text-kairo-rose-deep' : 'bg-kairo-emerald-soft text-kairo-emerald-deep')} key={combo.keys.join()}>
+								{gains.slice(0, 3).map(({ combo, members }) => (
+									<span className={cn(NOTE, isHarmful(combo) ? 'bg-kairo-rose-soft text-kairo-rose-deep' : 'bg-kairo-emerald-soft text-kairo-emerald-deep')} key={`${combo.id}-${members.join()}`}>
 										{combo.name ?? combo.keys.map(key => pieces.get(key)?.label).join(' + ')}
 									</span>
 								))}

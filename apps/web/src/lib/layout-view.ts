@@ -5,14 +5,58 @@ import type { CSSProperties } from 'react'
 import type { Point } from '@/lib/layout-arrange'
 import type { Board, PlannerPiece, PlannerPlan, Tile } from '@/lib/layout-plan'
 
-import { isResort, reserved } from '@kairopedia/schema/grid'
+import { covers, isResort, isStation, overlaps, plotCells, reserved, resolveAreas, stationFootprints } from '@kairopedia/schema/grid'
 
+import { fits } from '@/lib/layout-plan'
 import { readableGround } from '@/lib/layout-terrain'
 
 export const CLEARANCE = 'border border-dashed border-kairo-amber bg-kairo-amber/25'
 
 export function clearanceOn(plan: PlannerPlan, presets: Preset[]) {
-	return reserved(plan, presets).filter(({ h, w, x, y }) => x >= 0 && y >= 0 && x + w <= plan.grid.w && y + h <= plan.grid.h)
+	const { grid } = plan
+	const checks = reserved(plan, presets).filter(({ h, w, x, y }) => x >= 0 && y >= 0 && x + w <= grid.w && y + h <= grid.h)
+	if (!isStation(plan.preset))
+		return checks
+	// The station checks a larger footprint. Only a legal 2×2 stair or connected lift can fill part of it.
+	const bodies = new Set(plan.tiles.flatMap((tile, i) => {
+		if (tile.w !== 2 || tile.h !== 2 || !stationFootprints(tile) || !fits(plan, tile, i, presets))
+			return []
+		return plotCells(tile, grid.w)
+	}))
+	return checks.flatMap(({ label, source, ...rect }) => {
+		const cells = plotCells(rect, grid.w).filter(i => !bodies.has(i))
+		return patches(cells.map(i => ({ label, x: i % grid.w, y: Math.floor(i / grid.w) }))).map(box => ({ ...box, source }))
+	})
+}
+
+/** Bridges and stands sit above the tracks, even when the track was drawn last. A plot's gaps are not part of it. */
+export function tileAt({ tiles }: Board, { x, y }: Point): number {
+	const above = tiles.findLastIndex(tile => !tile.plot && covers(tile, x, y))
+	if (above >= 0)
+		return above
+	return tiles.findLastIndex((tile) => {
+		if (!tile.plot || !covers(tile, x, y))
+			return false
+		const cell = (y - tile.y) * tile.w + x - tile.x
+		return tile.plot.body.includes(cell) || tile.plot.gate.includes(cell)
+	})
+}
+
+/** Draw from back to front. Keep covered ground in the checklist, after the items whose indices also serve the board. */
+export function constructionTiles(board: Board, ground: Tile[]) {
+	const visible = board.tiles.toSorted((a, b) => Number(!!b.plot) - Number(!!a.plot))
+	const covered: Tile[] = []
+	for (const tile of ground) {
+		const layer = tileAt(board, tile) < 0 ? visible : covered
+		layer.push(tile)
+	}
+	return { all: [...visible, ...covered], covered, visible }
+}
+
+/** Names hug the bottom of a row, clear of the arrows. Use the room's own edge if the row above isn't free. */
+export function zoneLabelRow({ h, w, x, y }: Rect, zones: Rect[], top = 0): Rect {
+	const above = { h: 1, w, x, y: y - 1 }
+	return y > top && !zones.some(zone => overlaps(zone, above)) ? above : { h: 1, w, x, y: y + h - 1 }
 }
 
 /** Positions are counted in cells. `--cell` on an ancestor sets their size, so zooming renders nothing again. */
@@ -163,14 +207,24 @@ export function highlight({ grid, tiles }: { grid: Board['grid'], tiles: Rect[] 
 /** The part that floors of one size share in a picture: all that is built, zoned or dug on any of them, or the whole map once that covers most of it. */
 export function partToShow(floors: (Board & { clearance?: Rect[] })[]): Rect {
 	const { grid } = floors[0]!
+	// The edges of the station floor show the spans the player chose for its sections.
+	if (floors.some(floor => floor.sections?.length))
+		return { ...grid, x: 0, y: 0 }
 	const part = highlight({
 		grid,
-		tiles: floors.flatMap(({ clearance = [], terrain, tiles, zones }) => [
-			...clearance,
-			...tiles,
-			...zones,
-			...Object.keys(terrain ?? {}).map(i => ({ h: 1, w: 1, x: Number(i) % grid.w, y: Math.floor(Number(i) / grid.w) })),
-		]),
+		tiles: floors.flatMap(({ clearance = [], obstacles, open, preset, terrain, tiles, zones }) => {
+			const initial = resolveAreas(preset, [])
+			const obstacle = preset?.obstacle
+			const cleared = obstacle && !obstacle.locked && !obstacles ? preset?.marks?.filter(cell => cell.label === obstacle.label) : []
+			return [
+				...clearance,
+				...tiles,
+				...zones,
+				...preset?.areas?.flatMap(({ id, rects }) => open?.includes(id) && !initial.includes(id) ? rects : []) ?? [],
+				...cleared?.map(({ x, y }) => ({ h: 1, w: 1, x, y })) ?? [],
+				...Object.keys(terrain ?? {}).map(i => ({ h: 1, w: 1, x: Number(i) % grid.w, y: Math.floor(Number(i) / grid.w) })),
+			]
+		}),
 	})
 	return part.w * part.h > grid.w * grid.h / 2 ? { ...grid, x: 0, y: 0 } : part
 }

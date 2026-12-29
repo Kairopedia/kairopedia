@@ -1,7 +1,8 @@
 import type { Preset, Rect, TerrainEdits } from './grid.ts'
 
 export type Piece = Rect & { key: string }
-export interface Floor { preset: Preset, terrain?: TerrainEdits, tiles: Piece[] }
+export interface Floor { above?: Floor, preset: Preset, terrain?: TerrainEdits, tiles: Piece[] }
+interface Landing { block: boolean, building: number, ground: number | undefined, unreachable: boolean }
 
 // Switch CaveMap.txt columns 66+x (zero based), x=2..28, after FindFloor
 // clears cells without flag 1 and the two-cell ranges in columns 51/52.
@@ -122,8 +123,24 @@ const generators = [204, 205, 206]
 const wetAllowed = [227, 241, 248, 249, 255, 262, 273, 278, 279]
 const wetOnly = [238, 239, 240]
 
+// Catalog footprints grouped by width. Other map chips are not catalog buildings.
+const widths = [
+	[...stairs, 220, 222, 223, 227, 237, 238, 239, 240, 241, 245, 246, 249, 255, 262, 273, 278, 279],
+	[230, 248, 280, 315, 316, 317],
+	[263, 318, 319, 320, 321],
+	[265],
+]
+
 function chip({ key }: Piece) {
 	return Number(/^(?:facility:)?(?:facility|chip)-(\d+)$/.exec(key)?.[1])
+}
+
+export function caveSizeError(tile: Piece) {
+	const id = chip(tile)
+	const width = widths.findIndex(group => group.includes(id)) + 1
+	if (width && (tile.w !== width || tile.h !== 1))
+		return `该设施的尺寸应为 ${width}×1。`
+	return undefined
 }
 
 export function caveBoundary(preset: Preset, x: number) {
@@ -131,11 +148,39 @@ export function caveBoundary(preset: Preset, x: number) {
 	return !base || base === 'X'
 }
 
+function groundError(preset: Preset, id: number, ground: number | undefined, up?: Landing) {
+	if (ground === tools.火)
+		return '有火。'
+	if ((ground === 98 || ground === 100 || ground === 20) !== (id === 220))
+		return '桥与洞口或挑空地形必须对应。'
+	const wet = ground === tools.水 || ground === tools.水墙积水
+	if (wet && !wetAllowed.includes(id) && !wetOnly.includes(id))
+		return '水中不能建造该设施。'
+	if (!wet && wetOnly.includes(id))
+		return '该设施需要水。'
+	if (id === 240 && ground !== tools.水墙积水 && !preset.label.includes('水墙'))
+		return '钓鱼场需要水墙。'
+	if (tenants.some(([min, max]) => id >= min && id <= max) && ground !== tools.店铺墙)
+		return '需要店铺墙。'
+	if (stairs.includes(id)) {
+		if (ground === tools.挑空下层)
+			return '挑空下方不能建造楼梯。'
+		const entrance = ground === tools.地表入口 || (up && [58, 70].includes(up.building))
+		if ((up && (up.block || up.unreachable || up.ground === 20 || generators.includes(up.building))) || (preset.id === 'cave-1' && !entrance))
+			return '楼梯上方须可达、无障碍、洞口或生成器，首层须对准入口。'
+	}
+	return undefined
+}
+
+function nearbyStair(row: { feature: number, stair: Piece | undefined, x: number }[], x: number, ignore?: Piece) {
+	return row.some(c => (c.feature === 208 || (c.stair && c.stair !== ignore)) && Math.abs(c.x - x) < 5)
+}
+
 // 清障 reveals the underlying feature; 干地 records an already empty cell.
 // Only infer disconnected rooms when the plan has a known access point.
-function cells({ preset, terrain, tiles }: Floor, stairSource?: number) {
+function cells({ preset, terrain, tiles }: Floor, above?: Landing[], source?: Piece) {
 	const row = rows[Number(preset.id.slice(5)) - 1] ?? ''
-	const sources = new Set<number>()
+	const pieces = source ? [...tiles, source] : tiles
 	let space = -1
 	let start = true
 	const result = Array.from({ length: preset.w }, (_, x) => {
@@ -143,35 +188,50 @@ function cells({ preset, terrain, tiles }: Floor, stairSource?: number) {
 		const edit = terrain?.[x]
 		const boundary = caveBoundary(preset, x)
 		const block = boundary || edit === tools.障碍 || (edit === undefined && base !== '.' && base !== 's')
-		const tile = tiles.find(t => t.x <= x && x < t.x + t.w)
-		const natural = base === 's' || (base === 'S' && edit === tools.清障) || edit === tools.天然梯
+		const occupants = pieces.filter(t => t.x <= x && x < t.x + t.w)
+		const tile = occupants[0]
+		const natural = !block && (base === 's' || (base === 'S' && edit === tools.清障) || edit === tools.天然梯)
 		const generator = edit === tools.生成器 || (base === 'g' && edit === tools.清障)
 		let feature = natural ? 208 : generator ? 204 : 0
 		if (edit === tools.清障 && (base === 'd' || base === 'm'))
 			feature = base === 'd' ? 203 : 207
-		const building = tile ? chip(tile) : feature
+		const building = feature || (tile ? chip(tile) : 0)
 		const split = block || dividers.includes(building)
 		if (!split && start)
 			space++
 		start = split
-		if (!split && (x === stairSource || stairs.includes(building) || edit === tools.可达点 || edit === tools.地表入口))
-			sources.add(space)
 		const ground = base === 'h' && (edit === undefined || edit === tools.清障) ? 20 : edit
-		const wet = edit === tools.水 || edit === tools.水墙积水
+		const stair = !split && !feature && stairs.includes(building) && tile && occupants.length === 1
+			&& tile.y === 0 && !caveSizeError(tile) && !groundError(preset, building, ground, above?.[x])
+			? tile
+			: undefined
 		let label = ground === undefined || ground === tools.清障 ? undefined : labels.get(ground)
 		if (block)
 			label = boundary ? '边界' : obstacles[base] ?? '障碍'
 		else if (feature)
 			label = natural ? '天然梯' : generator ? '生成器' : obstacles[base]
-		return { block, boundary, building, edit, feature, ground, label, occupied: !!tile || !!feature, space: split ? 99 : space, wet, x }
+		const occupied = !!feature || occupants.length > 1 || (!!tile && tile !== source)
+		return { block, boundary, building, edit, feature, ground, label, occupied, space: split ? 99 : space, stair, x }
 	})
+	// Check spacing against the same set for both ends of a conflicting pair.
+	// A bad placement cannot disable a natural stair or an explicit entrance.
+	const sources = new Set<number>()
+	for (const c of result) {
+		const entrance = c.feature === 208 || c.edit === tools.可达点 || c.edit === tools.地表入口
+		if (c.space !== 99 && (entrance || (c.stair && !nearbyStair(result, c.x, c.stair))))
+			sources.add(c.space)
+	}
 	return result.map(c => ({ ...c, unreachable: c.space !== 99 && sources.size > 0 && !sources.has(c.space) }))
 }
 
-export function caveMap(preset: Preset, terrain?: TerrainEdits, tiles: Piece[] = []): Preset {
+function landings(floor?: Floor): Landing[] | undefined {
+	return floor && cells(floor, landings(floor.above))
+}
+
+export function caveMap(preset: Preset, terrain?: TerrainEdits, tiles: Piece[] = [], above?: Floor): Preset {
 	const blocked: Preset['blocked'] = []
 	const marks: Preset['blocked'] = []
-	for (const c of cells({ preset, terrain, tiles })) {
+	for (const c of cells({ preset, terrain, tiles }, landings(above))) {
 		const label = [c.label, c.unreachable && '不可达', `区${c.space}`].filter(Boolean).join(' · ')
 		const point = { label, x: c.x, y: 0 }
 		if (!c.boundary)
@@ -184,47 +244,36 @@ export function caveMap(preset: Preset, terrain?: TerrainEdits, tiles: Piece[] =
 
 // Pass existing tiles excluding the moving piece. 'atrium' checks the dig
 // operation before the caller records the resulting terrain on both floors.
-export function caveError(current: Floor, above: Floor | undefined, below: Floor | undefined, tile: Piece, sourceX?: number): string | undefined {
+export function caveError(current: Floor, above: Floor | undefined, below: Floor | undefined, tile: Piece, source?: number | Piece): string | undefined {
 	const id = chip(tile)
 	const atrium = tile.key === 'atrium' || id === 139
 	const depth = Number(current.preset.id.slice(5))
-	// Ignore a stair's footprint for collision checks, but keep its room accessible.
-	const row = cells(current, stairs.includes(id) ? sourceX : undefined)
+	// Ignore the moving stair for collisions, not for validating its original access.
+	const from = typeof source === 'number' ? { ...tile, x: source } : source
+	const upper = landings(above)
+	const row = cells(current, upper, stairs.includes(id) ? from : undefined)
 	if (tile.y !== 0 || tile.h !== 1 || tile.x < 0 || tile.w < 1 || tile.x + tile.w > row.length)
 		return '超出洞窟范围。'
 	for (const c of row.slice(tile.x, tile.x + tile.w)) {
 		if (c.block || c.unreachable || c.occupied || c.edit === tools.火)
 			return c.unreachable ? '该区不可达。' : c.occupied ? '已有建筑或生成器。' : c.edit === tools.火 ? '有火。' : '请先清障或避开边界。'
-		const opening = c.ground === 98 || c.ground === 100
 		if (atrium) {
-			const down = below && cells(below)[c.x]
+			const opening = c.ground === 98 || c.ground === 100
+			const down = below && cells(below, row)[c.x]
 			if (depth < 1 || depth >= 100 || opening || (down && (down.block || down.unreachable || stairs.includes(down.building) || dividers.includes(down.building) || generators.includes(down.building))))
 				return '挑空需要下层可达、无障碍和楼梯，本格不能已挑空。'
 			continue
 		}
-		if ((opening || c.ground === 20) !== (id === 220))
-			return '桥与洞口或挑空地形必须对应。'
-		if (c.wet && !wetAllowed.includes(id) && !wetOnly.includes(id))
-			return '水中不能建造该设施。'
-		if (!c.wet && wetOnly.includes(id))
-			return '该设施需要水。'
-		if (id === 240 && c.edit !== tools.水墙积水 && !current.preset.label.includes('水墙'))
-			return '钓鱼场需要水墙。'
-		if (tenants.some(([min, max]) => id >= min && id <= max) && c.edit !== tools.店铺墙)
-			return '需要店铺墙。'
+		const error = groundError(current.preset, id, c.ground, upper?.[c.x])
+		if (error)
+			return error
 		if (stairs.includes(id)) {
-			if (c.ground === tools.挑空下层)
-				return '挑空下方不能建造楼梯。'
-			if (sourceX !== undefined && row[sourceX]?.space !== c.space)
+			if (from && row[from.x]?.space !== c.space)
 				return '楼梯只能在同一空间内搬移。'
-			const up = above && cells(above)[c.x]
-			const entrance = c.edit === tools.地表入口 || (up && [58, 70].includes(up.building))
-			if ((up && (up.block || up.unreachable || up.ground === 20 || generators.includes(up.building))) || (depth === 1 && !entrance))
-				return '楼梯上方须可达、无障碍、洞口或生成器，首层须对准入口。'
-			if (row.some(other => stairs.includes(other.building) && Math.abs(other.x - c.x) < 5))
+			if (nearbyStair(row, c.x, from))
 				return '同层楼梯横距至少为 5 格。'
 		}
-		if (id === 222 && ((above && cells(above)[c.x]?.block) || row.some(other => other.building === id)))
+		if (id === 222 && (upper?.[c.x]?.block || row.some(other => other.building === id)))
 			return '输矿设施上方须无障碍，且每层只能有一个。'
 	}
 	return undefined

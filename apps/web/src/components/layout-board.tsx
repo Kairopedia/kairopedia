@@ -8,7 +8,7 @@ import type { Board, PlannerPiece, Tile } from '@/lib/layout-plan'
 import { Button, cn, PixelCheckIcon, PixelFullScreenExitIcon, PixelFullScreenIcon, PixelMinusIcon, PixelPlusIcon, Toggle, ToggleGroup } from '@kairopedia/ui'
 import { Fragment, memo, useEffect, useEffectEvent, useImperativeHandle, useLayoutEffect, useMemo, useRef, useState } from 'react'
 
-import { BLOCKED, blockedName, categoryColor, CLEARANCE, frame, groundPatches, highlight, isMirrored, namesBlocked, orientationMark, patches, place, sheetStyle } from '@/lib/layout-view'
+import { BLOCKED, blockedName, categoryColor, CLEARANCE, frame, groundPatches, highlight, isMirrored, namesBlocked, orientationMark, patches, place, sheetStyle, zoneLabelRow } from '@/lib/layout-view'
 import { toggleFullScreen, useFullScreen } from '@/lib/use-screen'
 
 /** Each has paper of its own under its color. Where two meet, both cover the line, and their colors would mix there. */
@@ -57,9 +57,9 @@ function nameSize(length: number, { h, w }: Pick<Tile, 'h' | 'w'>) {
 }
 
 /** A piece as it looks on the board: its sprite, or its name when it has none or the player reads names. */
-export function PieceArt({ bare, look, piece, tile }: { bare?: boolean | undefined, look: Look, piece?: PlannerPiece | undefined, tile: Pick<Tile, 'direction' | 'h' | 'key' | 'plot' | 'turned' | 'variant' | 'w'> }) {
+export function PieceArt({ bare, built, look, piece, tile }: { bare?: boolean | undefined, built?: boolean | undefined, look: Look, piece?: PlannerPiece | undefined, tile: Pick<Tile, 'direction' | 'h' | 'key' | 'plot' | 'turned' | 'variant' | 'w'> }) {
 	const mark = !bare && orientationMark(tile)
-	const badge = mark && <span className="absolute top-0 left-0 rounded-br-[3px] bg-kairo-ink px-0.5 text-[10px]/tight text-kairo-paper">{mark}</span>
+	const badge = mark && <span className="absolute top-0 left-0 rounded-br-[3px] bg-kairo-ink px-0.5 text-[min(10px,calc(var(--cell)*.28))]/tight text-kairo-paper">{mark}</span>
 	if (look === 'image' && piece?.image) {
 		return (
 			<>
@@ -72,9 +72,12 @@ export function PieceArt({ bare, look, piece, tile }: { bare?: boolean | undefin
 		return null
 	}
 	const label = piece?.label ?? tile.key
+	// On a single row the arrow and the tick share a strip above the name.
+	const strip = tile.h === 1 && (mark || built)
+	const fontSize = nameSize([...label].length, strip ? { h: 0.65, w: tile.w } : tile)
 	return (
 		<>
-			<span className="line-clamp-3 px-px text-center leading-tight break-all text-stone-900" style={{ fontSize: nameSize([...label].length, tile) }}>{label}</span>
+			<span className={cn('line-clamp-3 px-px text-center leading-tight break-all text-stone-900', strip && 'mt-[min(12.5px,calc(var(--cell)*.35))]')} style={{ fontSize }}>{label}</span>
 			{badge}
 		</>
 	)
@@ -93,24 +96,33 @@ interface TileProps {
 }
 
 const TileView = memo(({ bare, built, conflict, faded, look, picked, piece, stranded, tile }: TileProps) => {
-	const art = <PieceArt bare={bare} look={look} piece={piece} tile={tile} />
+	const art = <PieceArt bare={bare} built={built} look={look} piece={piece} tile={tile} />
 	const ring = cn(stranded && 'ring-2 ring-kairo-amber', picked && 'ring-2 ring-kairo-sky-deep', conflict && 'ring-2 ring-kairo-rose')
 	if (tile.plot) {
-		const { body, gate } = tile.plot
-		const cells = [...body, ...gate].map((i, n) => ({ gate: n >= body.length, x: i % tile.w, y: Math.floor(i / tile.w) }))
+		const body = new Set(tile.plot.body)
+		const cells = [...body, ...tile.plot.gate].map((i, n) => ({ gate: n >= body.size, x: i % tile.w, y: Math.floor(i / tile.w) }))
+		// Unlike the center of a track, a gate can't be built over. Leave the top left for the arrow.
+		const tick = built && cells.find(cell => cell.gate && (cell.x > 0 || cell.y > 0))
 		return (
 			<div className={cn('pointer-events-none absolute z-10', faded && 'opacity-30')} style={frame(tile)}>
-				{cells.map(({ gate: entry, x, y }) => (
-					<div className={cn('absolute', entry ? 'bg-amber-200' : 'bg-emerald-200', ring)} key={`${x}-${y}`} style={frame({ h: 1, w: 1, x, y })} />
-				))}
-				<div className="absolute inset-0 grid place-items-center">{art}</div>
+				<div className={cn('absolute inset-0', built && 'opacity-65')}>
+					{cells.map(({ gate: entry, x, y }) => (
+						<div className={cn('absolute', entry ? 'bg-amber-200' : 'bg-emerald-200', ring)} key={`${x}-${y}`} style={frame({ h: 1, w: 1, x, y })} />
+					))}
+					<div className="absolute inset-0 grid place-items-center">{art}</div>
+				</div>
+				{tick && (
+					<div className="absolute grid place-items-center" style={place({ ...tick, h: 1, w: 1 })}>
+						<PixelCheckIcon className="size-[min(1.75rem,70%)] text-kairo-emerald-deep" />
+					</div>
+				)}
 			</div>
 		)
 	}
 	const drawn = look === 'image' && !!piece?.image
 	return (
 		<div
-			className={cn('absolute z-20 cursor-pointer p-(--line)', faded && 'opacity-30', ring && 'z-21', picked && 'touch-none')}
+			className={cn('absolute z-20 cursor-pointer p-(--line)', built && 'bg-kairo-paper bg-clip-content', faded && 'opacity-30', ring && 'z-21', picked && 'touch-none')}
 			style={frame(tile)}
 			title={bare ? undefined : piece?.label}
 		>
@@ -118,14 +130,14 @@ const TileView = memo(({ bare, built, conflict, faded, look, picked, piece, stra
 				className={cn(
 					'relative grid size-full place-items-center overflow-hidden rounded-[3px] ring ring-kairo-border-soft',
 					drawn && (picked ? 'bg-kairo-sky-soft' : 'bg-kairo-surface/70'),
-					built && 'opacity-35',
+					built && 'opacity-65',
 					ring,
 				)}
 				style={drawn ? undefined : { backgroundColor: categoryColor(piece?.category) }}
 			>
 				{art}
 			</div>
-			{built && <PixelCheckIcon className="absolute inset-0 m-auto size-[min(1.75rem,70%)] text-kairo-emerald-deep" />}
+			{built && <PixelCheckIcon className="absolute top-0 right-0 size-[min(1.25rem,calc(var(--cell)*.4))] text-kairo-emerald-deep" />}
 		</div>
 	)
 })
@@ -183,9 +195,8 @@ export const BoardLayers = memo(({ bare, board, built, clearance, conflicts, fad
 					style={frame(zone)}
 				/>
 				{!bare && (
-					// The name sits on the border, clear of the pieces inside.
-					<div className="pointer-events-none absolute z-30 flex items-center px-1" style={frame({ ...zone, h: 0 })}>
-						<span className="truncate rounded-[3px] bg-kairo-violet-soft px-1 text-[10px]/4 text-kairo-violet-deep">
+					<div className="pointer-events-none absolute z-30 flex items-end px-1" style={place(zoneLabelRow(zone, board.zones))}>
+						<span className="truncate rounded-[3px] bg-kairo-violet-soft px-1 text-[min(10px,calc(var(--cell)*.32))]/tight text-kairo-violet-deep">
 							{[zone.label, zone.floorKey && pieces.get(zone.floorKey)?.label].filter(Boolean).join(' · ')}
 						</span>
 					</div>

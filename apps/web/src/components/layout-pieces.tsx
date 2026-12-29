@@ -85,7 +85,7 @@ export function PieceList({ game, held, look, onHold, plan }: PieceListProps) {
 	const [query, setQuery] = useState('')
 	const [category, setCategory] = useState(ALL)
 	const known = piecesOn(game, plan)
-	const pieces = useMemo(() => [...known.values()].filter(piece => !piece.skipped), [known])
+	const pieces = useMemo(() => [...known.values()].filter(piece => !piece.skipped && !piece.referenceOnly), [known])
 	const categories = useMemo(() => [...new Set(pieces.flatMap(piece => piece.category ?? []))], [pieces])
 	const counts = useMemo(() => Map.groupBy(plan.tiles, tile => tile.key), [plan.tiles])
 	const noun = unitOf(game, plan).slice(1)

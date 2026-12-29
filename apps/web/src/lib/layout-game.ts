@@ -6,12 +6,12 @@ import type { Goal, GoalState, PlannerCombo } from '@/lib/layout-combos'
 import type { Board, PlannerPiece, PlannerPlan, Tile } from '@/lib/layout-plan'
 import type { packPreset, PlannerMap } from '@/lib/layout-presets'
 
-import { alignedLift, covers, extendPark, frontierGround, frontierStart, grounded, hasCrossing, isMall, isResort, isStation, landOpen, localDirections, losesShore, losesSupport, orientations, overlaps, parkConflict, parkKind, parkTemplate, plotCells, resolveAreas, rotationCycle, turnRide } from '@kairopedia/schema/grid'
+import { alignedLift, covers, edoRoad, extendPark, frontierGround, frontierStart, grounded, hasCrossing, isMall, isResort, isStation, landOpen, localDirections, losesShore, losesSupport, orientations, overlaps, parkConflict, parkKind, parkTemplate, plotCells, resolveAreas, rotationCycle, turnRide } from '@kairopedia/schema/grid'
 
 import { arrange } from '@/lib/layout-arrange'
 import { groupGoals, trackGoals } from '@/lib/layout-combos'
 import { linkRect } from '@/lib/layout-coordinates'
-import { blocksLowerFloor, caveAccessError, changeBoard, decodePlan, duplicateProduct, encodePlan, fits, isProtected, modelAt, moveRestriction, orientationIndex, placementError } from '@/lib/layout-plan'
+import { blocksLowerFloor, caveAccessError, changeBoard, counts, decodePlan, duplicateProduct, encodePlan, fits, isProtected, modelAt, moveRestriction, orientationIndex, placementError } from '@/lib/layout-plan'
 import { plannerMaps, unpackPreset } from '@/lib/layout-presets'
 import { terrainTools } from '@/lib/layout-terrain'
 import { clearanceOn, homeCell } from '@/lib/layout-view'
@@ -71,7 +71,7 @@ export function plannerGame({ combos, pieces, presets: packed, references, ...re
 	const shelves = store ? presets.filter(({ layer }) => !layer) : []
 	const game: PlannerGame = {
 		...rest,
-		catalog: new Map(pieces.map(piece => [piece.key, { ...piece, cycle: rest.markerType ? '' : rotationCycle(rest.id, piece.key, rest.rules) }])),
+		catalog: new Map(),
 		goals: groupGoals(combos),
 		maps: plannerMaps(presets),
 		presets,
@@ -80,6 +80,12 @@ export function plannerGame({ combos, pieces, presets: packed, references, ...re
 			const key = `shelf:${id}`
 			return [key, { cycle: rotationCycle(rest.id, key, rest.rules, store), h: 1, key, label: label.replace('货柜 · ', ''), size: '1×1', w: 1 }]
 		})),
+	}
+	for (const piece of pieces) {
+		const shelf = piece.key.startsWith('shelf:')
+		const cycle = shelf ? rotationCycle(rest.id, piece.key, rest.rules, store) : rest.markerType || piece.referenceOnly ? '' : rotationCycle(rest.id, piece.key, rest.rules)
+		const catalog = shelf ? game.shelves : game.catalog
+		catalog.set(piece.key, { ...piece, cycle })
 	}
 	if (game.id === '8-bit-farm') {
 		// chips.txt rotateRefId, in successor order (including the wrap back to the first model).
@@ -108,6 +114,15 @@ export function piecesOn(game: PlannerGame, board: Pick<Board, 'preset'>) {
 
 export function unitOf(game: PlannerGame, board: Pick<Board, 'preset'>) {
 	return isStore(board) ? '个货柜' : game.markerType === 'product' ? '件商品' : '件设施'
+}
+
+export function pieceCounts(game: PlannerGame, boards: Board[]) {
+	const totals = new Map<string, number>()
+	for (const board of boards) {
+		const unit = unitOf(game, board)
+		totals.set(unit, (totals.get(unit) ?? 0) + board.tiles.length)
+	}
+	return totals
 }
 
 /** Ratings that hurt. The planner warns about them and never offers to complete them. */
@@ -153,11 +168,11 @@ export function comboNews(game: PlannerGame, before: GoalState[], after: GoalSta
 	return [made && `凑成${made}`, lost && `${lost}散了`, harm && `${harm}会拖后腿`].filter(Boolean).join('，')
 }
 
-export function titleOf({ maps }: PlannerGame, { grid, preset }: Pick<Board, 'grid' | 'preset'>) {
+export function titleOf({ maps }: PlannerGame, { grid, preset, sections }: Pick<Board, 'grid' | 'preset' | 'sections'>) {
 	for (const map of maps) {
 		const stage = map.stages.find(item => item.preset.id === preset?.id)
 		if (stage) {
-			return [map.label, map.stages.length > 1 && stage.label].filter(Boolean).join(' · ')
+			return [map.label, sections ? `自定义 ${sections.length} 区` : map.stages.length > 1 && stage.label].filter(Boolean).join(' · ')
 		}
 	}
 	return `自定义 ${grid.w}×${grid.h}`
@@ -167,15 +182,29 @@ export function isCastle(game: PlannerGame, key: string) {
 	return game.id === 'oh-edo-towns' && key === 'facility:facility-26'
 }
 
+/** Planet terrain is sold by the cell, underneath any building at the same address. */
+export function groundTiles({ grid, preset, terrain }: Board): Tile[] {
+	if (!preset?.id.startsWith('planet-'))
+		return []
+	return Object.entries(terrain ?? {}).map(([index, code]) => ({
+		h: 1,
+		key: `facility:facility-c${code}`,
+		w: 1,
+		x: Number(index) % grid.w,
+		y: Math.floor(Number(index) / grid.w),
+	}))
+}
+
 /** Price each town from scratch, even when several towns share one sheet. */
 export function costOf(game: PlannerGame, boards: Board[]) {
 	const amounts = new Map<string, number>()
+	const flooring = boards.some(board => board.zones.some(zone => zone.floorKey))
 	let unlisted = 0
 	let discounted = false
 	for (const board of boards) {
 		const pieces = piecesOn(game, board)
 		let first = true
-		for (const { key } of board.tiles) {
+		for (const { key } of [...groundTiles(board), ...board.tiles]) {
 			let price = pieces.get(key)?.price
 			if (first && isCastle(game, key)) {
 				price = 500
@@ -191,8 +220,9 @@ export function costOf(game: PlannerGame, boards: Board[]) {
 	const total = [...amounts.values()].reduce((sum, amount) => sum + amount, 0)
 	const summary = game.price
 		? [
-				amounts.size > 0 && `${unlisted ? '已知小计' : '共'} ${formatNumber(total)} ${game.price.unit}`.trim(),
+				amounts.size > 0 && `${unlisted || flooring ? '已知小计' : '共'} ${formatNumber(total)} ${game.price.unit}`.trim(),
 				unlisted > 0 && `${unlisted} 件未标价`,
+				flooring && '区域地面改铺数量不定，未计入造价',
 				discounted && '按每城首座 500 两计，已有城堡的城镇另加 2,500 两',
 			].filter(Boolean).join(' · ')
 		: ''
@@ -205,20 +235,22 @@ export interface BuildFloor extends Board {
 	source: PlannerPlan
 }
 
-export function hasDrawing({ clearance, sections, terrain, tiles, zones }: BuildFloor) {
+export function hasDrawing({ clearance, obstacles, open, preset, sections, terrain, tiles, zones }: BuildFloor) {
 	return tiles.length > 0 || clearance.length > 0 || !!sections?.length || zones.length > 0 || Object.keys(terrain ?? {}).length > 0
+		|| (!!preset?.obstacle && !obstacles) || (open?.length ?? 0) > resolveAreas(preset, []).length
 }
 
 export function buildFloors(game: PlannerGame, plan: PlannerPlan): BuildFloor[] {
 	const floors = floorsOf(plan)
 	// A ship has an upper deck even before the player visits it. Station floors open explicitly.
-	if (plan.preset?.insert) {
+	const ship = floors.find(floor => floor.preset?.insert)
+	if (ship) {
 		for (const preset of game.presets) {
-			if (preset.insert && preset.h === plan.grid.h && !floors.some(floor => floor.preset?.id === preset.id))
+			if (preset.insert && preset.h === ship.grid.h && !floors.some(floor => floor.preset?.id === preset.id))
 				floors.push({ ...freshPlan(game, preset, preset), layers: [plan, ...plan.layers ?? []] })
 		}
 	}
-	const order = game.maps.map(({ id }) => id)
+	const order = ship ? game.presets.filter(p => p.insert && p.h === ship.grid.h).map(p => p.layer) : game.maps.map(({ id }) => id)
 	const excluded = new Set<Tile>()
 	const boards = floors.map((source) => {
 		const conflicts = conflictsOn(game, source)
@@ -271,7 +303,11 @@ export function clearPlan(game: PlannerGame, plan: PlannerPlan): PlannerPlan | s
 export interface ComboTarget { goal: Goal, index: number }
 
 export function targetMembers({ goal, index }: ComboTarget, states: GoalState[]) {
-	return states[index]?.found.find(({ combo }) => goal.variants.some(variant => variant.id === combo.id))?.members
+	const state = states[index]
+	if (!state)
+		return
+	// A recipe can be present without adding a second credit for the same pieces.
+	return [...state.found, ...state.alternatives ?? []].find(({ combo }) => goal.variants.some(variant => variant.id === combo.id))?.members
 }
 
 /** What a link from the combo list or the catalog brings along to put on the map: a combo, or a single piece. */
@@ -281,7 +317,7 @@ export type Target = ComboTarget | { key: string }
 export function readTarget(game: PlannerGame, hash: string): Target | undefined {
 	const link = new URLSearchParams(hash.replace('#', ''))
 	const piece = game.catalog.get(link.get('piece') ?? '')
-	if (piece && !piece.skipped) {
+	if (piece && !piece.skipped && !piece.referenceOnly) {
 		return { key: piece.key }
 	}
 	const id = link.get('combo')
@@ -296,7 +332,7 @@ export function completeGoal(game: PlannerGame, plan: PlannerPlan, goal: Goal, f
 	return arrange(plan, goalOn(goal, plan), {
 		conflicts: conflictsOn(game, plan),
 		focus: { x: Math.floor(focus.x), y: Math.floor(focus.y) },
-		footprints: key => game.catalog.get(key)?.models ? [inHand(game, plan, { key, turns: 0 })] : footprintsOf(game, plan, key),
+		footprints: key => footprintsOf(game, plan, key),
 		goals: game.goals.map(item => goalOn(item, plan)),
 		presets: game.presets,
 		range: game.range!,
@@ -311,10 +347,11 @@ export function hasRoom(game: PlannerGame, plan: PlannerPlan, target: Target) {
 	if ('goal' in target) {
 		return !!completeGoal(game, plan, target.goal, homeCell(plan, game.anchor))
 	}
+	const conflicts = conflictsOn(game, plan)
 	return footprintsOf(game, plan, target.key).some((footprint) => {
 		const piece = { ...footprint, key: target.key }
 		return Array.from({ length: plan.grid.w * plan.grid.h }, (_, i) => i)
-			.some(i => fits(plan, { ...piece, x: i % plan.grid.w, y: Math.floor(i / plan.grid.w) }, undefined, game.presets))
+			.some(i => fits(plan, { ...piece, x: i % plan.grid.w, y: Math.floor(i / plan.grid.w) }, undefined, game.presets, conflicts))
 	})
 }
 
@@ -331,13 +368,48 @@ export function isFresh(game: PlannerGame, plan: PlannerPlan) {
 }
 
 export function switchMap(game: PlannerGame, plan: PlannerPlan, grid: Board['grid'], preset?: Preset, open?: string[]): PlannerPlan {
-	if (preset?.layer && !preset.insert && preset.layer !== plan.preset?.layer) {
-		const saved = plan.layers?.find(board => board.preset?.layer === preset?.layer)
-		if (saved)
-			return changeBoard(plan, saved.grid, saved.preset, game.anchor, open, game.presets)
+	if (preset?.insert && !plan.preset) {
+		const ship = plan.layers?.find(board => board.preset?.insert)
+		const deck = ship && game.presets.find(p => p.layer === preset.layer && p.h === ship.grid.h)
+		if (deck)
+			return changeBoard(plan, deck, deck, game.anchor, open, game.presets)
 	}
+	const saved = plan.layers?.find(board => board.preset?.layer === preset?.layer)
+	// A shelf and a custom grid both lack a layer, but choosing one must not open the other.
+	if (saved && !preset?.insert && (preset?.layer || (isStore(plan) && preset && saved.preset) || (!preset && !saved.preset)))
+		return changeBoard(plan, saved.grid, saved.preset, game.anchor, open, game.presets)
 	const next = changeBoard(plan, grid, preset, game.anchor, open, game.presets)
-	return next.tiles.length > 0 || next.zones.length > 0 ? next : { ...next, zones: startingZones(game, preset) }
+	const source = saved ?? plan
+	if (game.range?.kind === 'zone' && preset && !preset.layer && source.preset && !source.preset.layer && source.zones.length === 1) {
+		const zone = source.zones[0]!
+		if (zone.w === source.grid.w && zone.h === source.grid.h)
+			next.zones = [{ ...zone, ...next.grid }]
+	}
+	// A cropped zone must not silently turn into a new apartment with a different name and floor.
+	if (!next.tiles.length && !next.zones.length && !((saved || plan.preset?.layer === preset?.layer) && source.zones.length))
+		next.zones = startingZones(game, preset)
+	return next
+}
+
+/** Some changes keep the same number of pieces but leave a previously buildable one in conflict. */
+export function switchImpact(game: PlannerGame, plan: PlannerPlan, next: PlannerPlan) {
+	const before = counts(plan)
+	const after = counts(next)
+	const from = floorsOf(plan)
+	const to = floorsOf(next)
+	const kept = pieceCounts(game, to)
+	const lost = [...pieceCounts(game, from)].flatMap(([unit, count]) => {
+		const n = count - (kept.get(unit) ?? 0)
+		return n > 0 ? [`${n} ${unit}`] : []
+	})
+	if (before.zones > after.zones)
+		lost.push(`${before.zones - after.zones} 个区域`)
+	if (before.terrain > after.terrain)
+		lost.push(`${before.terrain - after.terrain} 格地形改造`)
+	const problems = (board: PlannerPlan) => [...conflictsOn(game, board)].map(tile => spotOf(game, board, tile))
+	const known = new Set(from.flatMap(problems))
+	const conflicts = to.flatMap(problems).filter(spot => !known.has(spot)).length
+	return { conflicts, lost, plan: next }
 }
 
 /** A plan left on its store floor, turned to its shelf. The floor holds whole shelves, so a target never fits there. */
@@ -348,8 +420,11 @@ export function toShelf(game: PlannerGame, plan: PlannerPlan, target: Target) {
 
 export function canTurn(game: PlannerGame, board: Pick<Board, 'preset'> & Partial<Pick<Board, 'tiles'>>, key: string, tile?: Tile) {
 	const piece = piecesOn(game, board).get(key)
-	if (tile && board.tiles && (localDirections({ preset: board.preset, tiles: board.tiles }, tile)?.length ?? 2) < 2)
-		return false
+	if (tile && board.tiles) {
+		const ways = localDirections({ preset: board.preset, tiles: board.tiles }, tile)
+		if (ways && !ways.some(direction => direction !== tile.direction))
+			return false
+	}
 	return !!piece && (piece.cycle === undefined ? piece.w !== piece.h : piece.cycle.length > 1)
 }
 
@@ -366,6 +441,8 @@ export function landingAt(game: PlannerGame, plan: PlannerPlan, tile: Tile, movi
 /** Every way a piece can be put down. */
 export function footprintsOf(game: PlannerGame, board: Pick<Board, 'preset'>, key: string): (Footprint & Pick<Tile, 'plot'>)[] {
 	const piece = piecesOn(game, board).get(key)!
+	if (piece.models)
+		return [modelAt(piece, 0)]
 	const ride = board.preset?.layer === 'park' ? parkTemplate(key) : undefined
 	if (ride) {
 		return piece.cycle ? Array.from(piece.cycle, d => turnRide(ride, Number(d))) : [{ h: ride.h, plot: ride.plot, w: ride.w }]
@@ -409,11 +486,15 @@ export function turnsOf(game: PlannerGame, board: Pick<Board, 'preset'>, tile: T
 }
 
 /** Puts a piece down. Some games list grounds among their facilities, and those repaint the cell instead. */
-export function putDown(plan: PlannerPlan, tile: Tile): PlannerPlan {
+export function putDown(plan: PlannerPlan, tile: Tile, moving?: number): PlannerPlan {
 	const ground = plan.preset?.id.startsWith('planet-') ? frontierGround(tile.key) : undefined
-	return ground === undefined
-		? { ...plan, tiles: [...plan.tiles, tile] }
-		: { ...plan, terrain: { ...plan.terrain, [tile.y * plan.grid.w + tile.x]: ground } }
+	if (ground !== undefined)
+		return { ...plan, terrain: { ...plan.terrain, [tile.y * plan.grid.w + tile.x]: ground } }
+	let tiles = moving === undefined ? [...plan.tiles, tile] : plan.tiles.with(moving, tile)
+	// Keep the road's catalog identity for combos until a building or a different road covers it.
+	if (plan.preset?.heights)
+		tiles = tiles.filter(other => other === tile || !edoRoad(plan.preset, other.key) || !overlaps(other, tile))
+	return { ...plan, tiles }
 }
 
 /** The grounds of this map that only take certain pieces, this one among them. */
@@ -433,6 +514,17 @@ export function conflictsOn(game: PlannerGame, plan: PlannerPlan): ReadonlySet<T
 		const stable = grounded(plan.tiles.filter(t => !conflicts.has(t)), plan.grid.h)
 		return new Set(plan.tiles.filter(t => !stable.has(t)))
 	}
+	if (conflicts.size && (plan.preset?.layer === 'park' || isResort(plan.preset))) {
+		// Losing a shore may invalidate a port, which restores its starting footprint.
+		let previous
+		do {
+			previous = conflicts.size
+			for (const [i, tile] of plan.tiles.entries()) {
+				if (!conflicts.has(tile) && placementError(plan, game.presets, tile, i, conflicts))
+					conflicts.add(tile)
+			}
+		} while (conflicts.size !== previous)
+	}
 	return conflicts
 }
 
@@ -451,12 +543,12 @@ export function misfit(game: PlannerGame, plan: PlannerPlan, rect: Rect & Tile, 
 	if (duplicateProduct(plan, rect.key, ignore)) {
 		return '同一款商品只能摆一处，请移动已摆放的商品。'
 	}
-	if (preset?.layer === 'park') {
-		return parkConflict(preset, plan.terrain, plan.tiles, rect, ignore) ?? '这里放不下。'
-	}
-	const error = placementError(plan, game.presets, rect, ignore)
+	const error = placementError(plan, game.presets, rect, ignore, conflictsOn(game, plan))
 	if (error) {
 		return error
+	}
+	if (preset?.layer === 'park') {
+		return parkConflict(preset, plan.terrain, plan.tiles, rect, ignore) ?? '这里放不下。'
 	}
 	const other = plan.tiles.find((tile, index) => index !== ignore && overlaps(tile, rect))
 	if (other) {
@@ -474,27 +566,32 @@ export function misfit(game: PlannerGame, plan: PlannerPlan, rect: Rect & Tile, 
 
 /** Why a piece has to stay, when the game has a rule against taking it away. */
 export function removalError(game: PlannerGame, plan: PlannerPlan, index: number, conflicting = false) {
+	if (plan.preset?.insert && plan.tiles[index]!.key === 'facility:ship-116' && blocksLowerFloor({ ...plan, tiles: plan.tiles.toSpliced(index, 1) }, game.presets, plan))
+		return '拆梯后下层楼梯需要恢复预留格，请先移开占用的设施。'
 	if (plan.preset?.id.startsWith('cave-')) {
 		const error = caveAccessError({ ...plan, tiles: plan.tiles.toSpliced(index, 1) }, game.presets, plan)
 		if (error)
 			return error
 	}
-	if (plan.preset && isResort(plan.preset) && losesShore(plan.preset, plan.tiles, index))
+	const conflicts = conflictsOn(game, plan)
+	if (plan.preset && isResort(plan.preset) && losesShore(plan.preset, plan.tiles, index, undefined, conflicts))
 		return '拆掉后海面会影响附近设施，请先移开它们。'
 	if (conflicting)
 		return
 	const { key } = plan.tiles[index]!
 	if (plan.preset && isCastle(game, key))
 		return '城堡建成后不能拆除。'
-	if (isProtected(plan, key, game.rules)) {
+	const tiles = plan.tiles.filter(t => !conflicts.has(t))
+	if (isProtected({ ...plan, tiles }, key, game.rules)) {
 		return plan.preset?.id.startsWith('planet-')
 			? '这项设施不能直接拆除。'
 			: moveRestriction(plan, key) ?? '这是最后一件，不能拆。可以挪动，或者先放另一件。'
 	}
-	if (plan.preset?.layer === 'park' && hasCrossing(plan.tiles, index, plan.grid.w)) {
+	const validIndex = tiles.indexOf(plan.tiles[index]!)
+	if (plan.preset?.layer === 'park' && validIndex >= 0 && hasCrossing(tiles, validIndex, plan.grid.w)) {
 		return '请先移开轨道上的桥或看台。'
 	}
-	return losesSupport(plan, index) ? '拆掉后上方会失去支撑，先移开上面的建筑。' : undefined
+	return validIndex >= 0 && losesSupport({ ...plan, tiles }, validIndex) ? '拆掉后上方会失去支撑，先移开上面的建筑。' : undefined
 }
 
 /** Draws a ride's track or a themed area further out, or tells why it can't grow there. */
@@ -521,12 +618,21 @@ export function hasGround(game: PlannerGame, plan: PlannerPlan) {
 }
 
 /** Names a placed piece by where it stands, so a tick outlives an expansion that moves the corner cells are counted from. */
-export function spotOf({ anchor }: PlannerGame, { grid, preset }: Pick<Board, 'grid' | 'preset'>, tile: Tile) {
-	const { x, y } = linkRect(grid, tile, preset && anchor)
+export function spotOf(game: PlannerGame, { grid, preset }: Pick<Board, 'grid' | 'preset'>, tile: Tile) {
+	const { x, y } = linkRect(grid, tile, game.anchor)
 	const strip = preset?.insert
 	const row = strip && y >= strip.at
 		? y < strip.at + strip.count ? `insert:${y - strip.at}` : y - strip.count
 		: y + (preset?.origin?.y ?? 0)
 	const map = preset?.id.startsWith('baratie-') ? 'baratie' : preset?.layer ?? preset?.id ?? ''
-	return [map, tile.key, x + (preset?.origin?.x ?? 0), row].join(' ')
+	const spot = [map, tile.key, x + (preset?.origin?.x ?? 0), row].join(' ')
+	// Keep old ticks for the default model. A different turn or track needs rebuilding.
+	const piece = piecesOn(game, { preset }).get(tile.key)
+	const initial = piece && inHand(game, { preset }, { key: tile.key, turns: 0 })
+	const shape = tile.plot && `${tile.plot.body.join(',')}/${tile.plot.gate.join(',')}`
+	if (tile.turned || tile.w !== initial?.w || tile.h !== initial.h || (tile.direction ?? initial.direction) !== initial.direction
+		|| (tile.variant ?? initial.variant) !== initial.variant || (shape && shape !== `${initial.plot?.body.join(',')}/${initial.plot?.gate.join(',')}`)) {
+		return `${spot} ${tile.w}x${tile.h}:${tile.direction ?? ''}:${tile.variant ?? ''}:${tile.turned ? 1 : 0}:${shape ?? ''}`
+	}
+	return spot
 }

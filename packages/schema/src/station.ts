@@ -7,15 +7,15 @@ export interface Piece extends Rect { direction?: number, key: string }
 export interface Floor { preset: Preset, tiles: Piece[] }
 
 // Initial presets omit unopened entrances; upper floors don't contain S at all.
-export const stations: Record<string, { back: number[], front: number[], start: number }> = {
-	'astir-city': { back: [15, 27], front: [15, 3], start: 13 },
-	'capital-town': { back: [19, 7, 31], front: [19, 7, 31], start: 17 },
-	'healthy-hills': { back: [7], front: [7], start: 5 },
-	'nazar-town': { back: [15], front: [15], start: 13 },
-	'stalwart-city': { back: [7, 19], front: [7, 19], start: 5 },
-	'vogue-town': { back: [7, 19], front: [7, 19], start: 5 },
-	'west-meadows': { back: [11], front: [11], start: 9 },
-	'zippy-town': { back: [7], front: [7], start: 5 },
+export const stations: Record<string, { back: number[], floors: number, front: number[], start: number }> = {
+	'astir-city': { back: [15, 27], floors: 5, front: [15, 3], start: 13 },
+	'capital-town': { back: [19, 7, 31], floors: 3, front: [19, 7, 31], start: 17 },
+	'healthy-hills': { back: [7], floors: 3, front: [7], start: 5 },
+	'nazar-town': { back: [15], floors: 5, front: [15], start: 13 },
+	'stalwart-city': { back: [7, 19], floors: 3, front: [7, 19], start: 5 },
+	'vogue-town': { back: [7, 19], floors: 5, front: [7, 19], start: 5 },
+	'west-meadows': { back: [11], floors: 4, front: [11], start: 9 },
+	'zippy-town': { back: [7], floors: 3, front: [7], start: 5 },
 }
 
 function station(preset: Preset) {
@@ -42,6 +42,26 @@ export function validSections(preset: Preset | undefined, sections: StationSecti
 		&& (!ground || ((i !== 0 || s.kind === 'D') && (i !== (preset.h - 1) / 5 - 1 || s.kind !== 'D')))
 		&& Number.isInteger(s.left) && s.left >= 0 && s.left <= max.left
 		&& Number.isInteger(s.right) && s.right >= 0 && s.right <= max.right)
+}
+
+export function validPlatforms(boards: { preset?: Preset, sections?: StationSection[] }[], presets: Preset[]): boolean {
+	for (const [id, group] of Map.groupBy(boards, b => b.preset?.layer?.slice(0, -3))) {
+		if (!id || !Object.hasOwn(stations, id))
+			continue
+		// Stages share a floor, and a partial preset list may omit unopened floors.
+		const layers = new Set(presets.filter(p => p.layer?.slice(0, -3) === id).map(p => p.layer))
+		const floors = Math.max(layers.size, stations[id]!.floors)
+		const limit = floors * ((group[0]!.preset!.h - 1) / 5) - 1
+		// The first D on 1F already exists, even if 1F isn't in the plan.
+		let count = 1
+		for (const { preset, sections } of group) {
+			const ground = preset!.layer!.endsWith('-1f')
+			count += sections?.filter((s, i) => s.kind !== 'F' && (!ground || i !== 0)).length ?? 0
+		}
+		if (count > limit)
+			return false
+	}
+	return true
 }
 
 export function stationLimits(preset: Preset) {

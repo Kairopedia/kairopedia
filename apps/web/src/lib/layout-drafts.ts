@@ -5,6 +5,12 @@ export interface Draft {
 	savedAt: number
 }
 
+/** Kept in the tab's history, never in the share link. `seen` is needed only when the address differs from storage. */
+export interface DraftRef {
+	id: number
+	seen?: string | undefined
+}
+
 const KEPT = 12
 
 const draftsKey = (game: string) => `kairopedia:layouts:${game}`
@@ -30,10 +36,30 @@ function write(key: string, value: unknown) {
 	}
 }
 
+function timestamp(value: unknown): value is number {
+	return typeof value === 'number' && Number.isInteger(value) && value >= 0 && Number.isFinite(new Date(value).getTime())
+}
+
 /** Newest first. */
 export function readDrafts(game: string): Draft[] {
 	const drafts = read(draftsKey(game))
-	return Array.isArray(drafts) ? drafts : []
+	if (!Array.isArray(drafts))
+		return []
+	return drafts.flatMap((item: unknown) => {
+		if (!item || typeof item !== 'object' || !('id' in item) || !timestamp(item.id)
+			|| !('plan' in item) || typeof item.plan !== 'string' || !item.plan) {
+			return []
+		}
+		// The id is the creation time, so a missing or damaged save time needn't cost a layout.
+		const savedAt = 'savedAt' in item && timestamp(item.savedAt) ? item.savedAt : item.id
+		return [{ id: item.id, plan: item.plan, savedAt }]
+	})
+}
+
+/** A stale local visit must not claim another tab's newer version or a different draft with identical text. */
+export function readDraft(game: string, text: string, ref?: DraftRef) {
+	const seen = ref?.seen ?? text
+	return readDrafts(game).find(draft => (!ref || draft.id === ref.id) && draft.plan === seen)
 }
 
 /**
@@ -43,7 +69,12 @@ export function readDrafts(game: string): Draft[] {
 export function saveDraft(game: string, id: number, plan: string, seen?: string): number | undefined {
 	const drafts = readDrafts(game)
 	const current = drafts.find(draft => draft.id === id)
-	const target = current && current.plan !== seen && current.plan !== plan ? Date.now() : id
+	let target = id
+	if (current && current.plan !== seen && current.plan !== plan) {
+		target = Date.now()
+		while (drafts.some(draft => draft.id === target))
+			target++
+	}
 	const next = [{ id: target, plan, savedAt: Date.now() }, ...drafts.filter(draft => draft.id !== target)]
 	return write(draftsKey(game), next.slice(0, KEPT)) ? target : undefined
 }
@@ -62,7 +93,7 @@ export function readBuilt(game: string): Set<string> {
 }
 
 export function saveBuilt(game: string, built: Set<string>) {
-	write(builtKey(game), [...built])
+	return write(builtKey(game), [...built])
 }
 
 export type Look = 'image' | 'text'

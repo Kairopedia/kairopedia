@@ -1,6 +1,6 @@
 import type { Dirent } from 'node:fs'
 
-import type { CatalogFile, CatalogType, CombosFile, Game, LayoutFile, OfficialMedia } from '@kairopedia/schema'
+import type { CatalogFile, CatalogType, CombosFile, Game, LayoutFile, LayoutRef, OfficialMedia } from '@kairopedia/schema'
 
 import { existsSync } from 'node:fs'
 import { readdir, readFile } from 'node:fs/promises'
@@ -9,7 +9,7 @@ import process from 'node:process'
 import { fileURLToPath } from 'node:url'
 
 import { catalogFileSchema, comboParticipants, combosFileSchema, gameSchema, layoutFileSchema, officialMediaSchema } from '@kairopedia/schema'
-import { caveError, isStation, orientations, parkConflict, resolveAreas, rotationCycle, stationError, stationMap, structureError, terrainAllows, validPlot, validSections, validTerrain } from '@kairopedia/schema/grid'
+import { facings, frontierGround, isStation, layoutKey, localDirections, onZoneFloor, orientations, overlaps, parkConflict, resolveAreas, rotationCycle, stationError, stationMap, structureError, temperatureError, terrainAllows, validPlot, validSections, validTerrain } from '@kairopedia/schema/grid'
 
 import { restaurantDebris, restaurantRules } from './maps/baratie.ts'
 import { floors } from './maps/floors.ts'
@@ -121,7 +121,7 @@ function catalogSize(value: unknown): [number, number] | undefined {
 	return match ? [Number(match[1]), Number(match[2])] : undefined
 }
 
-function layoutIssues(layout: LayoutFile, game: Game, catalogIdSets: Map<CatalogType, Set<string>>, catalogs: Partial<Record<CatalogType, CatalogFile>>): string[] {
+export function layoutIssues(layout: LayoutFile, { catalogs, combos, game }: Pick<GameBundle, 'catalogs' | 'combos' | 'game'>): string[] {
 	const issues: string[] = []
 	if (layout.game !== game.id) {
 		issues.push(`layout.game "${layout.game}" does not match "${game.id}"`)
@@ -137,25 +137,33 @@ function layoutIssues(layout: LayoutFile, game: Game, catalogIdSets: Map<Catalog
 		issues.push(`Unknown or mismatched layout preset "${layout.preset}"`)
 	}
 	const blocked = new Set(preset?.blocked.map(cell => `${cell.x},${cell.y}`))
-	if (layout.terrain && !validTerrain(preset, layout.terrain)) {
+	const open = resolveAreas(preset, layout.open ?? [])
+	if (layout.terrain && !validTerrain(preset, layout.terrain, open)) {
 		issues.push('Invalid terrain edits for layout preset')
+	}
+	if (preset?.id.startsWith('cave-') && Object.values(layout.terrain ?? {}).some(code => [98, 99, 100].includes(code))) {
+		issues.push('Cave openings require adjacent floors and cannot be saved in a single-floor layout')
 	}
 	if (layout.obstacles && !preset?.obstacle) {
 		issues.push('No removable obstacles on this map')
 	}
-	const open = resolveAreas(preset, layout.open ?? [])
 	if (layout.open && open.length !== layout.open.length) {
 		issues.push('Unknown, duplicate or inaccessible layout area')
 	}
 	const outside = ({ h, w, x, y }: { h: number, w: number, x: number, y: number }) => x + w > gridW || y + h > gridH
-	const checkRef = (ref: undefined | { id: string, type: CatalogType }, where: string) => {
-		if (ref && !catalogIdSets.get(ref.type)?.has(ref.id)) {
+	const checkRef = (ref: LayoutRef | undefined, where: string) => {
+		if (!ref)
+			return
+		const item = catalogs[ref.type]?.items.find(entry => entry.id === ref.id)
+		if (!item) {
 			issues.push(`${where} references unknown ${ref.type} id "${ref.id}"`)
 		}
+		return item
 	}
 
 	const zoneIds = new Set<string>()
-	for (const zone of layout.zones) {
+	const zones = layout.zones.map(zone => ({ ...zone, floorKey: zone.floor && `${zone.floor.type}:${zone.floor.id}` }))
+	for (const [index, zone] of zones.entries()) {
 		if (zoneIds.has(zone.id)) {
 			issues.push(`Duplicate zone id "${zone.id}"`)
 		}
@@ -163,27 +171,70 @@ function layoutIssues(layout: LayoutFile, game: Game, catalogIdSets: Map<Catalog
 		if (outside(zone)) {
 			issues.push(`Zone "${zone.id}" runs past the ${gridW}×${gridH} grid`)
 		}
-		checkRef(zone.floor, `Zone "${zone.id}" floor`)
+		const other = layout.zones.find((other, i) => i < index && overlaps(zone, other))
+		if (other)
+			issues.push(`Zone "${zone.id}" overlaps zone "${other.id}"`)
+		const floor = zone.floor
+		const item = checkRef(floor, `Zone "${zone.id}" floor`)
+		if (floor && item && game.id === 'dream-house-days' && !combos?.combos.some(combo => combo.floor?.type === floor.type && combo.floor.id === floor.id)) {
+			issues.push(`Zone "${zone.id}" floor "${floor.id}" is not an apartment floor`)
+		}
+		else if (floor && !outside(zone) && !onZoneFloor(preset, zone, [])) {
+			issues.push(`Zone "${zone.id}" has no space for floor "${floor.id}"`)
+		}
 	}
 
+	const store = preset?.layer?.startsWith('store-')
+	const products = game.id === 'convenience-stories' && !store ? new Set<string>() : undefined
+	const temperatures = products && preset && !preset.layer
+		? new Map(catalogs.product?.items.map(({ id, stats }) => [`product:${id}`, typeof stats?.temperature === 'string' ? stats.temperature : undefined]))
+		: undefined
 	const taken = new Map<string, number>()
-	const tiles = layout.tiles.map(tile => ({ ...tile, key: tile.ref ? `${tile.ref.type}:${tile.ref.id}` : '' }))
+	const tiles = layout.tiles.map(tile => ({ ...tile, key: layoutKey(tile, preset, game.layoutPresets ?? []) }))
+	const board = { preset, terrain: layout.terrain, tiles }
+	// Neighbor checks need the effective facing of every piece, regardless of file order.
+	for (const [index, piece] of tiles.entries()) {
+		if (!piece.ref || piece.direction !== undefined)
+			continue
+		if (piece.turned) {
+			piece.direction = orientations(rotationCycle(game.id, piece.key, game.layoutRules, preset), piece)[1]?.direction
+		}
+		else {
+			const ways = facings(preset, piece.key, piece)
+			piece.direction = localDirections(board, piece, index)?.[0] ?? (piece.w < piece.h && ways.includes(1) ? 1 : ways[0])
+		}
+	}
 	layout.tiles.forEach((tile, index) => {
 		const where = `Tile ${index} (${tile.label ?? tile.ref?.id})`
 		if (outside(tile)) {
 			issues.push(`${where} runs past the ${gridW}×${gridH} grid`)
 			return
 		}
-		checkRef(tile.ref, where)
-		const store = preset?.layer?.startsWith('store-')
-		if (game.layoutMarkerType && ((store ? !tile.label : tile.ref?.type !== game.layoutMarkerType) || tile.w !== 1 || tile.h !== 1)) {
-			issues.push(`${where} must be a 1×1 ${game.layoutMarkerType} marker`)
-		}
-		const size = tile.ref && catalogSize(catalogs[tile.ref.type]?.items.find(item => item.id === tile.ref?.id)?.stats?.size)
-		const key = tile.ref && `${tile.ref.type}:${tile.ref.id}`
-		const ways = orientations(rotationCycle(game.id, key ?? '', game.layoutRules, preset), size ? { h: size[1], w: size[0] } : tile)
-		const matching = ways.filter(way => tile.plot || (way.w === tile.w && way.h === tile.h))
 		const piece = tiles[index]!
+		const item = checkRef(tile.ref, where)
+		if (store && tile.ref?.type === 'product') {
+			issues.push(`${where} cannot use a product as a store shelf`)
+		}
+		else if (game.layoutMarkerType && ((store ? !tile.label : tile.ref?.type !== game.layoutMarkerType) || tile.w !== 1 || tile.h !== 1)) {
+			issues.push(`${where} must be a 1×1 ${store ? 'shelf' : game.layoutMarkerType} marker`)
+		}
+		if (products && tile.ref?.type === 'product') {
+			if (products.has(piece.key))
+				issues.push(`${where} duplicates a product on this shelf`)
+			products.add(piece.key)
+			const error = temperatureError(preset, temperatures, tiles, piece.key, index)
+			if (error)
+				issues.push(`${where}: ${error}`)
+		}
+		if (preset?.id.startsWith('planet-') && frontierGround(piece.key) !== undefined && layout.terrain?.[tile.y * gridW + tile.x] !== undefined) {
+			issues.push(`${where} duplicates a ground edit in terrain`)
+		}
+		if (item?.stats?.size === '可变' && !tile.plot && (tile.w !== 1 || tile.h !== 1)) {
+			issues.push(`${where} must be 1×1 without a plot`)
+		}
+		const size = catalogSize(item?.stats?.size)
+		const ways = orientations(rotationCycle(game.id, piece.key, game.layoutRules, preset), size ? { h: size[1], w: size[0] } : tile)
+		const matching = ways.filter(way => tile.plot || (way.w === tile.w && way.h === tile.h))
 		if ((tile.plot && game.id !== 'dream-park-story') || ((tile.plot || preset?.layer === 'park') && !validPlot(piece))) {
 			issues.push(`${where} has an invalid attraction footprint`)
 			return
@@ -191,16 +242,14 @@ function layoutIssues(layout: LayoutFile, game: Game, catalogIdSets: Map<Catalog
 		if (tile.direction !== undefined && !matching.some(way => way.direction === tile.direction))
 			issues.push(`${where} cannot face that way on this map`)
 		if (preset) {
-			const current = { preset, terrain: layout.terrain, tiles: tiles.filter(t => t !== piece) }
+			// Stations omit the upper floor; caves and ships use the neighboring preset.
 			const error = isStation(preset)
-				? stationError(current, null, piece)
-				: preset.id.startsWith('cave-')
-					? caveError(current, undefined, undefined, piece)
-					: structureError(current, game.layoutPresets ?? [], piece)
+				? stationError({ preset, tiles: tiles.filter(t => t !== piece) }, null, piece)
+				: structureError(board, game.layoutPresets ?? [], piece, index)
 			if (error)
 				issues.push(`${where}: ${error}`)
 		}
-		if (tile.turned && (!key || tile.direction !== undefined || matching.length < 2 || tile.w !== tile.h)) {
+		if (tile.turned && (!tile.ref || tile.direction !== undefined || matching.length < 2 || tile.w !== tile.h)) {
 			issues.push(`${where} cannot use a square facing marker`)
 		}
 		if (size && !matching.length) {
@@ -227,7 +276,7 @@ function layoutIssues(layout: LayoutFile, game: Game, catalogIdSets: Map<Catalog
 				taken.set(cell, index)
 			}
 		}
-		if (!terrainAllows(preset, open, tile, key, layout.obstacles, layout.terrain)) {
+		if (!terrainAllows(preset, open, tile, tile.ref && piece.key, layout.obstacles, layout.terrain, zones)) {
 			issues.push(`${where} crosses locked land, incompatible terrain or different elevations`)
 		}
 	})
@@ -604,7 +653,7 @@ export async function validateGamesDir(gamesDir = GAMES_DIR, assetsDir = ASSETS_
 				issues.push({ file: layoutRel, message: `Duplicate layout id "${layout.id}"` })
 			}
 			layoutIds.add(layout.id)
-			for (const message of layoutIssues(layout, game, catalogIdSets, catalogs)) {
+			for (const message of layoutIssues(layout, { catalogs, combos, game })) {
 				issues.push({ file: layoutRel, message })
 			}
 			layouts.push(layout)

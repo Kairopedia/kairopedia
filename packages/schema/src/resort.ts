@@ -26,9 +26,7 @@ function keys(...ids: ([first: number, last: number] | number)[]) {
 	})
 }
 
-const [port, airport] = keys(19, 37) as [string, string]
-// 步行道、桥、栈桥、道路、沙滩、鲜花拱门
-const paths = new Set(keys(1, [16, 17], 20, 22, 103))
+const [port, airport, arch] = keys(19, 37, 103) as [string, string, string]
 // chips.txt 的 FLAG_ROAD_CHECK。花、观赏树、海底设施和烟花不查。
 const visited = new Set(keys(19, 21, [27, 28], [36, 44], [47, 53], [56, 64], [77, 85], [87, 111], [114, 126], 132, 137, 140, [142, 143]))
 // 港口、住宿和工作人员居所
@@ -39,6 +37,8 @@ const wide = new Set(keys(16, 20))
 const seaside = new Set(keys([16, 17], 22))
 // 步行道、道路、沙滩，放在海面上算已经填海
 const filling = new Set(keys(1, 20, 22))
+// 除了填海，只有桥和栈桥能让客人走过海面。
+const seaPaths = new Set([...filling, ...keys(16, 17)])
 // 步行道、道路、住宿、机场和工作人员居所，栈桥上放不了，离海面要隔一格
 const inland = new Set(keys(1, 20, 28, 37, [39, 40], 52, 78))
 
@@ -135,23 +135,26 @@ export function resortError(preset: Preset, tiles: Piece[], tile: Piece) {
 	if (seaside.has(key) && preset.marks!.some(mark => mark.label === '草丛' && covers(tile, mark.x, mark.y))) {
 		return '草丛上放不了桥、栈桥和沙滩，可以铺道路或步行道。'
 	}
-	if (inland.has(key) && seaNear(preset, tiles, tile).some(cell => !covers(tile, cell.x, cell.y))) {
+	if (inland.has(key) && seaNear(preset, tiles, tile).some(cell => !filling.has(key) || !covers(tile, cell.x, cell.y))) {
 		return '离海面要隔一格。往里挪，或者先在旁边的海面上放「沙滩」。'
 	}
 	return undefined
 }
 
 /** Moving reclaimed land can expose the sea beside an otherwise valid building. */
-export function losesShore(preset: Preset, tiles: Piece[], index: number, replacement?: Piece) {
+export function losesShore(preset: Preset, tiles: Piece[], index: number, replacement?: Piece, conflicts?: ReadonlySet<Piece>) {
 	const old = tiles[index]!
-	if (!filling.has(old.key) || (replacement && old.x === replacement.x && old.y === replacement.y && old.w === replacement.w && old.h === replacement.h))
+	if (!filling.has(old.key) || conflicts?.has(old))
+		return false
+	if (replacement && old.x === replacement.x && old.y === replacement.y && old.w === replacement.w && old.h === replacement.h)
 		return false
 	const nearby = { h: old.h + 2, w: old.w + 2, x: old.x - 1, y: old.y - 1 }
-	const remaining = tiles.toSpliced(index, 1)
+	const remaining = tiles.filter((tile, i) => i !== index && !conflicts?.has(tile))
 	if (replacement)
 		remaining.push(replacement)
 	return remaining.some(tile => tile !== replacement && overlaps(nearby, tile) && (inland.has(tile.key) || tile.key === port)
-		&& resortError(preset, remaining.filter(t => t !== tile), tile) && !resortError(preset, tiles.filter(t => t !== tile), tile))
+		&& resortError(preset, remaining.filter(t => t !== tile), tile)
+		&& !resortError(preset, tiles.filter(t => t !== tile && !conflicts?.has(t)), tile))
 }
 
 /** The pieces visitors can't walk to from the port, and why. */
@@ -167,10 +170,10 @@ export function findStranded<T extends Piece>(preset: Preset | undefined, tiles:
 	// What lies on top of each cell.
 	const top = new Map([...marks!, ...blocked].map(cell => [at(cell), cell.label]))
 	for (const tile of tiles) {
+		const crossesSea = seaPaths.has(tile.key)
+		const label = crossesSea || tile.key === arch ? '道路' : tile.key === port || tile.key === airport ? '港口' : tile.key
 		for (const i of cellsOf(tile).map(at)) {
-			// Visitors cross an airport like a port, but not the side of a port that stands in the water.
-			const gate = tile.key === port && top.get(i)?.includes('海') ? '海面' : '港口'
-			top.set(i, tile.key === port || tile.key === airport ? gate : paths.has(tile.key) ? '道路' : tile.key)
+			top.set(i, !crossesSea && top.get(i)?.includes('海') ? '海面' : label)
 		}
 	}
 	const walkable = (i: number) => i >= 0 && [undefined, '港口', '道路', '道路（海上）'].includes(top.get(i))

@@ -8,9 +8,9 @@ import type { PlannerPiece, Tile } from '@/lib/layout-plan'
 import { overlaps } from '@kairopedia/schema/grid'
 import { KAIRO_BOOK_LOGO_PATHS } from '@kairopedia/ui'
 
-import { costOf, goalName, goalStates, isHarmful, piecesOn, titleOf, unitOf } from '@/lib/layout-game'
+import { costOf, goalName, goalStates, groundTiles, isHarmful, piecesOn, titleOf, unitOf } from '@/lib/layout-game'
 import { visibleTerrain } from '@/lib/layout-terrain'
-import { BLOCKED, blockedName, categoryColor, groundLegend, groundPatches, isMirrored, namesBlocked, orientationMark, partToShow, patches } from '@/lib/layout-view'
+import { BLOCKED, blockedName, categoryColor, constructionTiles, groundLegend, groundPatches, isMirrored, namesBlocked, orientationMark, partToShow, patches, zoneLabelRow } from '@/lib/layout-view'
 import { formatNumber, SITE } from '@/lib/site'
 
 // The sheet is laid out this wide, then enlarged until its pieces are sharp.
@@ -146,6 +146,7 @@ interface Frame {
 	board: BuildFloor
 	/** What lies under the pieces, in the order it is painted. `name` is written on it, `kind` is explained beside the board. */
 	ground: (Rect & { color: string, kind?: string | undefined, name?: string | undefined })[]
+	items: ReturnType<typeof constructionTiles>
 	pieces: Map<string, PlannerPiece>
 	title: string
 	view: Rect
@@ -165,6 +166,7 @@ function frameOf(game: PlannerGame, board: BuildFloor, view: Rect): Frame {
 	return {
 		board,
 		ground: [...ground, ...board.clearance.map(rect => ({ ...rect, color: 'bg-kairo-amber/25', kind: '梯位，要空着' }))].filter(box => overlaps(box, view)),
+		items: constructionTiles(board, groundTiles(board)),
 		pieces: piecesOn(game, board),
 		title: board.preset ? titleOf(game, board) : '',
 		view,
@@ -172,21 +174,27 @@ function frameOf(game: PlannerGame, board: BuildFloor, view: Rect): Frame {
 }
 
 /** What the colors and marks on a board stand for. */
-function legendOf({ board: { tiles }, ground }: Frame): Part[] {
-	return [
+function legendOf({ ground, items: { covered, visible: tiles }, pieces }: Frame): Part[] {
+	const parts: Part[] = [
 		...new Map(ground.flatMap(({ color, kind }) => kind ? [[kind, color] as const] : [])),
 		...tiles.some(({ plot }) => plot) ? [['出入口', 'bg-amber-200'] as const] : [],
 		...tiles.some(({ turned }) => turned) ? [['↻ 旋转 90°'] as const] : [],
 		...tiles.some(({ direction }) => direction !== undefined) ? [['箭头是朝向'] as const] : [],
 		...tiles.some(({ variant }) => variant !== undefined) ? [['角标数字是切换序号'] as const] : [],
 	].map(([text, swatch]) => ({ swatch, text, type: SMALL }))
+	// Label hidden flooring here instead of drawing over the building that stands on it.
+	const span = (start: number, length: number) => length === 1 ? String(start + 1) : `${start + 1}–${start + length}`
+	for (const { h, label, w, x, y } of patches(covered.map(({ key, x, y }) => ({ label: key, x, y })))) {
+		parts.push({ text: `建筑下：${pieces.get(label)?.label ?? label} · ${span(x, w)} 列 ${span(y, h)} 行`, type: SMALL })
+	}
+	return parts
 }
 
 type Art = Map<string, HTMLCanvasElement>
 
 /** Loads the pictures of the pieces, enlarged in whole steps, so their pixels stay even at any smaller size. */
 async function loadArt(frames: Frame[]): Promise<Art> {
-	const sources = new Map(frames.flatMap(({ board, pieces }) => board.tiles.flatMap(({ key }) => {
+	const sources = new Map(frames.flatMap(({ items, pieces }) => items.all.flatMap(({ key }) => {
 		const image = pieces.get(key)?.image
 		return image ? [[key, image.src] as const] : []
 	})))
@@ -250,7 +258,7 @@ function drawTile(pen: Pen, tile: Tile, piece: PlannerPiece | undefined, cell: n
 }
 
 /** Draws the part of a board in view, with its row and column numbers, from the corner the pen stands on. */
-function drawBoard(pen: Pen, { board, ground, pieces, view }: Frame, cell: number, art: Art) {
+function drawBoard(pen: Pen, { board, ground, items, pieces, view }: Frame, cell: number, art: Art) {
 	const { box, ctx, outline, width, write } = pen
 	const line = Math.min(1.5, cell / 60)
 	const at = ({ h, w, x, y }: Rect) => ({ h: h * cell, w: w * cell, x: (x - view.x) * cell, y: (y - view.y) * cell })
@@ -281,7 +289,7 @@ function drawBoard(pen: Pen, { board, ground, pieces, view }: Frame, cell: numbe
 		const { h, w, x, y } = at(rect)
 		box(color, { h, w, x, y })
 		// Between two pieces, a name would show through as a speck.
-		if (name && !board.tiles.some(tile => overlaps(tile, rect))) {
+		if (name && !items.visible.some(tile => overlaps(tile, rect))) {
 			writeName(pen, fitName(pen, name, { h: h * 0.9, w: w * 0.9 }, cell * 0.24, 3), x + w / 2, y + h / 2, { align: 'center', color: MUTED, weight: 600 })
 		}
 	}
@@ -291,7 +299,7 @@ function drawBoard(pen: Pen, { board, ground, pieces, view }: Frame, cell: numbe
 		outline('bg-kairo-violet', at(zone), line * 2.5)
 		ctx.setLineDash([])
 	}
-	for (const tile of board.tiles) {
+	for (const tile of items.visible) {
 		ctx.save()
 		ctx.translate(at(tile).x, at(tile).y)
 		drawTile(pen, tile, pieces.get(tile.key), cell, art.get(tile.key))
@@ -301,9 +309,11 @@ function drawBoard(pen: Pen, { board, ground, pieces, view }: Frame, cell: numbe
 		const text = [zone.label, zone.floorKey && pieces.get(zone.floorKey)?.label].filter(Boolean).join(' · ')
 		const type: Type = { color: 'text-kairo-violet-deep', size: cell * 0.2, weight: 600 }
 		if (text) {
-			const { x, y } = at(zone)
-			box('bg-kairo-violet-soft', { h: cell * 0.28, w: width(text, type) + cell * 0.16, x: x + cell * 0.08, y }, cell * 0.04)
-			write(text, x + cell * 0.16, y + cell * 0.14, type)
+			const { w, x, y } = at(zoneLabelRow(zone, board.zones, view.y))
+			const top = y + cell * 0.72
+			type.size *= Math.min(1, (w - cell * 0.32) / width(text, type))
+			box('bg-kairo-violet-soft', { h: cell * 0.28, w: width(text, type) + cell * 0.16, x: x + cell * 0.08, y: top }, cell * 0.04)
+			write(text, x + cell * 0.16, top + cell * 0.14, type)
 		}
 	}
 	ctx.restore()
@@ -311,14 +321,14 @@ function drawBoard(pen: Pen, { board, ground, pieces, view }: Frame, cell: numbe
 }
 
 /** Draws the whole map small, up to the right edge, and frames the part that the board shows. */
-function drawLocator({ box, outline }: Pen, { board: { grid, tiles }, ground, view }: Frame, part: Rect, y: number) {
+function drawLocator({ box, outline }: Pen, { board: { grid }, ground, items, view }: Frame, part: Rect, y: number) {
 	const cell = Math.min(190 / grid.w, 116 / grid.h)
 	const at = (rect: Rect) => ({ h: rect.h * cell, w: rect.w * cell, x: SHEET - EDGE - (grid.w - rect.x) * cell, y: y + rect.y * cell })
 	box('bg-kairo-paper', at(view))
 	for (const { color, ...rect } of ground) {
 		box(color, at(rect))
 	}
-	for (const tile of tiles) {
+	for (const tile of items.visible) {
 		box('bg-kairo-ink-muted', at(tile))
 	}
 	outline('bg-kairo-border-soft', at(view), 1)
@@ -389,7 +399,7 @@ function drawCombos(pen: Pen, { done, game }: Sheet, top: number) {
 /** Lists what to build, in the order it is met on the boards, with how many and what they cost. */
 function drawList(pen: Pen, { art, frames }: Sheet, top: number, amounts: Map<string, number>) {
 	const { box, width, write } = pen
-	const kinds = [...Map.groupBy(frames.flatMap(({ board, pieces }) => board.tiles
+	const kinds = [...Map.groupBy(frames.flatMap(({ items, pieces }) => items.all
 		.toSorted((a, b) => a.y - b.y || a.x - b.x)
 		.map(({ key }) => pieces.get(key) ?? { key, label: key })), ({ key }) => key).values()]
 	const [lead, leading] = art.size > 0 ? [52, 50] : [kinds.some(([piece]) => 'category' in piece!) ? 34 : 0, 40]
@@ -435,7 +445,7 @@ function drawSheet(pen: Pen, sheet: Sheet) {
 		y += 38
 	}
 	const facts = runOn(pen, [
-		...[...Map.groupBy(boards, board => unitOf(game, board))].map(([unit, group]) => `${group.reduce((sum, { tiles }) => sum + tiles.length, 0)} ${unit}`),
+		...[...Map.groupBy(frames, ({ board }) => unitOf(game, board))].map(([unit, group]) => `${group.reduce((sum, { items }) => sum + items.all.length, 0)} ${unit}`),
 		summary,
 		done.length > 0 && `成立组合 ${done.length} 组`,
 	].flatMap(text => text ? [{ text, type: { ...BODY, color: MUTED } }] : []), WIDE - (whole ? 210 : 0))
@@ -459,7 +469,7 @@ function drawSheet(pen: Pen, sheet: Sheet) {
 		write('成立的组合', EDGE, y + 14, HEADING)
 		y = drawCombos(pen, sheet, y + 42) + 22
 	}
-	if (boards.some(({ tiles }) => tiles.length > 0)) {
+	if (frames.some(({ items }) => items.all.length > 0)) {
 		write('清单', EDGE, y + 14, HEADING)
 		if (price) {
 			write([price.label, price.unit].filter(Boolean).join(' · '), SHEET - EDGE, y + 14, { ...SMALL, align: 'right' })

@@ -1,9 +1,10 @@
 import type { Game } from './game.ts'
+import type { LayoutTile } from './layout.ts'
 
 import { astroAllows, astroAutomatic } from './astro-map.ts'
 import { caveBoundary, caveTools } from './cave.ts'
 import { frontierAllows, frontierGround } from './frontier.ts'
-import { connectedGround } from './park.ts'
+import { connectedGround, parkNeighbors, plotCells } from './park.ts'
 import { sushiWalls } from './sushi.ts'
 
 export { astroAllows, astroAutomatic, astroMarks } from './astro-map.ts'
@@ -15,7 +16,7 @@ export { parkOutline } from './park-outline.ts'
 export { bridge, connectedGround, developed, extendPark, hasCrossing, parade, parkConflict, parkGround, parkKind, parkNeighbors, parkTemplate, type Plot, plotCells, stand, turnRide, validPlot } from './park.ts'
 export { doorsteps, findStranded, isResort, losesShore, resortFacings, resortGround, resortMap, stepOf } from './resort.ts'
 export { canRotate, localDirections, orientations, rotationCycle } from './rotation.ts'
-export { isStation, type Piece, stationError, stationFootprints, stationLimits, stationMap, stationNeighbor, type StationSection, stationSections, validSections } from './station.ts'
+export { isStation, type Piece, stationError, stationFootprints, stationLimits, stationMap, stationNeighbor, type StationSection, stationSections, validPlatforms, validSections } from './station.ts'
 export { alignedLift, facings, losesSupport, reserved, structureError } from './structure.ts'
 export { sushiWalls } from './sushi.ts'
 export { editHeight } from './town-height.ts'
@@ -32,6 +33,64 @@ export function overlaps(a: Rect, b: Rect): boolean {
 
 export function covers(rect: Rect, x: number, y: number): boolean {
 	return x >= rect.x && x < rect.x + rect.w && y >= rect.y && y < rect.y + rect.h
+}
+
+/** Uncatalogued pieces in a submitted layout still take up space. A named shelf can be a known model. */
+export function layoutKey({ h, label, ref, w }: LayoutTile, preset: Preset | undefined, presets: Preset[]) {
+	if (ref)
+		return `${ref.type}:${ref.id}`
+	const marker = `label:${w}x${h}:${label}`
+	if (!preset?.layer?.startsWith('store-'))
+		return marker
+	const shelf = presets.find(p => !p.layer && (p.label === label || p.label.replace('货柜 · ', '') === label))
+	return `shelf:${shelf?.id ?? marker}`
+}
+
+/** DX zones are rectangles, but a floor cannot span a corridor or join a balcony to the interior. */
+export function onZoneFloor(preset: Preset | undefined, zone: Rect & { floorKey?: string }, rects: Rect[]) {
+	if (!preset?.terrainOnly?.室内)
+		return true
+	const { w } = preset
+	const cells = new Set(plotCells(zone, w))
+	const balcony = new Set<number>()
+	for (const { label, x, y } of preset.marks ?? []) {
+		const i = y * w + x
+		if (label === '走廊')
+			cells.delete(i)
+		else if (label === '阳台' || label === '阳台底')
+			balcony.add(i)
+	}
+	const members = rects.flatMap(rect => plotCells(rect, w))
+	const outside = zone.floorKey ? zone.floorKey === 'facility:chip-38' : balcony.has(members[0]!)
+	for (const cell of cells) {
+		if (balcony.has(cell) !== outside)
+			cells.delete(cell)
+	}
+	if (!members.length)
+		return cells.size > 0
+	if (!cells.has(members[0]!))
+		return false
+	const reached = new Set([members[0]!])
+	for (const i of reached) {
+		for (const j of parkNeighbors(preset, i)) {
+			if (cells.has(j))
+				reached.add(j)
+		}
+	}
+	return members.every(i => reached.has(i))
+}
+
+export function temperatureError(preset: Preset | undefined, temperatures: ReadonlyMap<string, string | undefined> | undefined, tiles: { key: string }[], key: string, ignore?: number) {
+	if (!preset || !temperatures || !key.startsWith('product:'))
+		return
+	const temperature = temperatures.get(key)
+	if (preset.id.startsWith('freezer-') && temperature !== '冷冻')
+		return '冷冻柜只能摆放标为冷冻的商品。'
+	if ((preset.id === 'shelf-l' || preset.id === 'shelf-m') && temperature === '冷冻')
+		return '这款货柜不能摆放冷冻商品。'
+	if (tiles.some((tile, i) => i !== ignore && temperatures.get(tile.key) !== temperature))
+		return '同一货柜各排商品的温度须一致，未标注温度的商品请单独摆放。'
+	return undefined
 }
 
 // Resolve in unlock order, so a pair of mutually dependent areas cannot open itself.
@@ -81,7 +140,7 @@ export function supported(tiles: Rect[], rect: Rect, height: number) {
 	return rect.y + rect.h === height || grounded([...tiles, rect], height).has(rect)
 }
 
-export function validTerrain(preset: Preset | undefined, edits: TerrainEdits) {
+export function validTerrain(preset: Preset | undefined, edits: TerrainEdits, open?: string[]) {
 	if (!preset || !edits || typeof edits !== 'object' || Array.isArray(edits))
 		return false
 	if (preset.id === 'park-grow') {
@@ -103,8 +162,10 @@ export function validTerrain(preset: Preset | undefined, edits: TerrainEdits) {
 		if (preset.id.startsWith('cave-'))
 			return !caveBoundary(preset, i) && Object.values(caveTools).includes(code)
 		if (!preset.heights)
-			return code === 0 && clearable.has(i)
-		return Number.isInteger(code) && code >= 0 && code <= 260 && code % 100 <= 60 && code % 20 <= 12
+			return code === 0 && clearable.has(i) && landOpen(preset, open, { h: 1, w: 1, x: i % preset.w, y: Math.floor(i / preset.w) })
+		// Water needs level ground. Roads can also follow a straight slope.
+		const maxSlope = code >= 200 ? 0 : code >= 100 ? 4 : 12
+		return Number.isInteger(code) && code >= 0 && code <= 260 && code % 100 <= 60 && code % 20 <= maxSlope
 	})
 }
 
@@ -120,7 +181,12 @@ export function landOpen(preset: Preset, open: string[] | undefined, rect: Rect)
 		&& !preset.areas?.some(area => !open?.includes(area.id) && area.rects.some(box => overlaps(rect, box)))
 }
 
-export function terrainAllows(preset: Preset | undefined, open: string[] | undefined, rect: Rect, key?: string, obstacles = false, edits?: TerrainEdits) {
+/** SimMyRoad writes these five models into the road layer instead of the building layer. */
+export function edoRoad(preset: Preset | undefined, key: string) {
+	return !!preset && ['heibon', 'yamatani', 'umikawa'].includes(preset.id) && /^facility:facility-12[01345]$/.test(key)
+}
+
+export function terrainAllows(preset: Preset | undefined, open: string[] | undefined, rect: Rect, key?: string, obstacles = false, edits?: TerrainEdits, zones?: (Rect & { floorKey?: string })[]) {
 	if (!preset) {
 		return true
 	}
@@ -153,7 +219,8 @@ export function terrainAllows(preset: Preset | undefined, open: string[] | undef
 				continue
 			if (cell.label === SEA)
 				return false
-			const allowed = terrainOnly?.[cell.label]
+			const balcony = cell.label === '阳台底' && zones?.some(zone => zone.floorKey === 'facility:chip-38' && covers(zone, cell.x, cell.y))
+			const allowed = terrainOnly?.[balcony ? '阳台' : cell.label]
 			if (cell.label === obstacle?.label) {
 				if (!obstacles && !obstacle.locked)
 					continue
@@ -173,7 +240,8 @@ export function terrainAllows(preset: Preset | undefined, open: string[] | undef
 	if (heights) {
 		const first = rect.y * w + rect.x
 		const level = edits?.[first] ?? heights[first]
-		if (level === undefined || level % 20 !== 0 || preset.water?.some(cell => edits?.[cell.y * w + cell.x] === undefined && covers(rect, cell.x, cell.y))) {
+		const slope = key && edoRoad(preset, key) ? 4 : 0
+		if (level === undefined || level % 20 > slope || preset.water?.some(cell => edits?.[cell.y * w + cell.x] === undefined && covers(rect, cell.x, cell.y))) {
 			return false
 		}
 		for (let y = rect.y; y < rect.y + rect.h; y++) {

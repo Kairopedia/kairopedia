@@ -3,9 +3,9 @@ import type { Preset, Rect, TerrainEdits } from '@kairopedia/schema/grid'
 
 import type { Board, PlannerPlan } from '@/lib/layout-plan'
 
-import { caveMap, caveTools, covers, developed, editHeight, isMall, isResort, landOpen, parkGround, paved, plotCells, resortMap, SEA, structureError, sushiWalls } from '@kairopedia/schema/grid'
+import { caveMap, caveTools, covers, developed, editHeight, edoRoad, isMall, isResort, landOpen, overlaps, parkGround, paved, resortMap, SEA, structureError, sushiWalls } from '@kairopedia/schema/grid'
 
-import { caveAccessError } from '@/lib/layout-plan'
+import { blocksLowerFloor, caveAccessError } from '@/lib/layout-plan'
 
 const toolLabels = {
 	clear: '拆路 / 填水',
@@ -67,14 +67,13 @@ export function editTerrain(plan: Board, tool: TerrainTool, rect: Rect): string 
 	if (!landOpen(preset, plan.open, rect))
 		return '请先开放所选地块。'
 	const { w } = preset
-	if (preset.layer === 'park') {
-		const selected = new Set(plotCells(rect, w))
-		if (tiles.some(tile => plotCells(tile, w).some(i => selected.has(i))))
-			return '选区内已有设施。'
-		return parkGround(preset, terrain, rect, tool)
-	}
+	if (preset.layer === 'park')
+		return parkGround(preset, terrain, rect, tool, tiles)
 	const occupied = new Set<number>()
-	for (const tile of tiles) eachCell(tile, w, i => occupied.add(i))
+	for (const tile of tiles) {
+		if (tool !== 'clear' || !edoRoad(preset, tile.key))
+			eachCell(tile, w, i => occupied.add(i))
+	}
 	const edits = { ...terrain }
 	if (isMall(preset) || tool.startsWith('cave:')) {
 		const cells: number[] = []
@@ -198,6 +197,8 @@ export function terrainChange(plan: PlannerPlan, tool: TerrainTool, rect: Rect, 
 	if (typeof edits === 'string')
 		return edits
 	const next = { ...plan, terrain: Object.keys(edits).length ? edits : undefined }
+	if (tool === 'clear')
+		next.tiles = plan.tiles.filter(tile => !edoRoad(plan.preset, tile.key) || !overlaps(tile, rect))
 	if (!tool.startsWith('cave:'))
 		return next
 	const below = presets.find(p => p.origin?.y === plan.preset!.origin!.y + 1)
@@ -214,6 +215,9 @@ export function terrainChange(plan: PlannerPlan, tool: TerrainTool, rect: Rect, 
 				return error ?? '没有下一层。'
 			if (before === 99)
 				edits[x] = 100
+			// This end may become a middle link later. Keep special ground through either removal order.
+			else if (before !== undefined && before !== caveTools.干地)
+				under[x] = before
 			if (lower[x] !== 98)
 				lowerUnder[x] = lower[x] ?? null
 			lower[x] = lower[x] === 98 ? 100 : 99
@@ -249,21 +253,22 @@ export function terrainChange(plan: PlannerPlan, tool: TerrainTool, rect: Rect, 
 	if (changed && below) {
 		next.terrain = Object.keys(edits).length ? edits : undefined
 		next.underOpening = Object.keys(under).length ? under : undefined
+		const layers = plan.layers?.filter(layer => layer !== saved) ?? []
+		const previous = saved ?? { grid: { h: 1, w: below.w }, preset: below, tiles: [], zones: [] }
 		const updated = {
-			grid: { h: 1, w: below.w },
-			tiles: [],
-			zones: [],
-			...saved,
-			preset: below,
+			...previous,
 			terrain: Object.keys(lower).length ? lower : undefined,
 			underOpening: Object.keys(lowerUnder).length ? lowerUnder : undefined,
 		}
-		next.layers = [...plan.layers?.filter(layer => layer !== saved) ?? [], updated]
+		// The other half of the opening can also cut off stairs one floor further down.
+		if (blocksLowerFloor({ ...updated, layers }, presets, { ...previous, layers }))
+			return '这里会阻断下层设施的通路。'
+		next.layers = [...layers, updated]
 	}
 	return caveAccessError(next, presets, plan) ?? next
 }
 
-export function visibleTerrain({ obstacles, open, preset, terrain, tiles }: Board, floors?: Map<number, string>) {
+export function visibleTerrain({ obstacles, open, preset, terrain, tiles, zones }: Board, floors?: Map<number, string>) {
 	if (!preset)
 		return undefined
 	const { marks, obstacle, w } = preset
@@ -294,6 +299,9 @@ export function visibleTerrain({ obstacles, open, preset, terrain, tiles }: Boar
 		return caveMap(preset, terrain, tiles)
 	if (isResort(preset))
 		return resortMap(preset, tiles)
+	if (preset.terrainOnly?.室内 && zones.some(zone => zone.floorKey === 'facility:chip-38')) {
+		return { ...preset, marks: marks?.map(mark => mark.label === '阳台底' && zones.some(zone => zone.floorKey === 'facility:chip-38' && covers(zone, mark.x, mark.y)) ? { ...mark, label: '阳台' } : mark) }
+	}
 	if (isMall(preset)) {
 		const paths = [...marks ?? []]
 		for (let i = 0; i < w * preset.h; i++) {

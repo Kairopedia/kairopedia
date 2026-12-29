@@ -61,5 +61,6 @@ export function plannerMaps(presets: Preset[]): PlannerMap[] {
 
 /** The same stage on another map, so both decks of a ship stay the same length. */
 export function sameStage(map: PlannerMap, label: string) {
-	return (map.stages.find(stage => stage.label === label) ?? map.stages[0]!).preset
+	// A clothier's floor number and its alternative layouts are independent.
+	return (map.id.startsWith('shop-') ? map.stages[0]! : map.stages.find(stage => stage.label === label) ?? map.stages[0]!).preset
 }

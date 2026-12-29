@@ -1,33 +1,37 @@
 import type { Preset, TerrainEdits } from './grid.ts'
 import type { Piece } from './station.ts'
 
-import { caveError } from './cave.ts'
-import { cruiseClearance, cruiseError } from './cruise.ts'
+import { caveError, caveSizeError } from './cave.ts'
+import { cruiseError, cruiseLandings } from './cruise.ts'
 import { covers, grounded, overlaps, supported } from './grid.ts'
 import { isResort, resortError, resortFacings } from './resort.ts'
 import { arcadeFloor, arcadeMachine, localDirections, rotationCycle } from './rotation.ts'
 import { directions, isStation, stationError, stationFootprints, stationNeighbor } from './station.ts'
 
 interface Board { preset?: Preset, terrain?: TerrainEdits, tiles: Piece[] }
+interface Floor extends Board { above?: Floor, preset: Preset }
 interface Plan extends Board { layers?: Board[] }
 
 // A station floor must be opened explicitly. Decks and cave levels exist in
 // the selected map even before the user has edited their first tile there.
-function neighbor(plan: Plan, presets: Preset[], delta: number) {
+function neighbor(plan: Plan, presets: Preset[], delta: number): Floor | undefined {
 	const p = plan.preset!
 	if (isStation(p)) {
 		const layer = stationNeighbor(p, delta)
 		const saved = plan.layers?.find(board => board.preset?.layer === layer)
 		return saved?.preset && { ...saved, preset: saved.preset }
 	}
-	const decks = presets.filter(other => other.h === p.h && other.insert)
+	const decks = p.insert ? presets.filter(other => other.h === p.h && other.insert) : []
 	const preset = p.id.startsWith('cave-')
 		? presets.find(other => other.id === `cave-${p.origin!.y - delta}`)
 		: decks[decks.findIndex(other => other.id === p.id) + delta]
 	if (!preset)
 		return
 	const saved = plan.layers?.find(board => board.preset?.id === preset.id)
-	return { preset, terrain: saved?.terrain, tiles: saved?.tiles ?? [] }
+	// A stair may itself depend on another stair. Include the first empty
+	// floor's actual terrain, but nothing above it can affect this chain.
+	const above = delta > 0 && saved?.tiles.length ? neighbor(plan, presets, delta + 1) : undefined
+	return { above, preset, terrain: saved?.terrain, tiles: saved?.tiles ?? [] }
 }
 
 /** The ways a piece can face on this map, the usual one first. Most pieces only swap their sides. */
@@ -42,10 +46,22 @@ export function facings(preset: Preset | undefined, key: string, size?: Pick<Pie
 const lift = 'facility:facility-c124'
 
 export function alignedLift(plan: Plan, tile: Piece) {
-	if (!isStation(plan.preset) || tile.key !== lift)
+	if (!plan.preset || !isStation(plan.preset) || tile.key !== lift)
 		return tile
 	const end = neighbor(plan, [], -1)?.tiles.find(t => t.key === lift && covers(t, tile.x + 1, tile.y + 1))
-	return end ? { ...tile, x: end.x, y: end.y } : tile
+	if (!end || (tile.x === end.x && tile.y === end.y))
+		return tile
+	// Check the selected upper cells before snapping to the reserved end. On failure
+	// the unsnapped tile still conflicts with that reservation in structureError.
+	if (stationError({ preset: plan.preset, tiles: [end] }, neighbor(plan, [], 1), tile))
+		return tile
+	if (plan.tiles.some((t) => {
+		const up = stationFootprints(t)?.upper
+		return up && overlaps(up, tile)
+	})) {
+		return tile
+	}
+	return { ...tile, x: end.x, y: end.y }
 }
 
 export function reserved(plan: Plan, presets: Preset[], ignore?: number) {
@@ -54,9 +70,16 @@ export function reserved(plan: Plan, presets: Preset[], ignore?: number) {
 	if (!preset || (!station && !preset.insert))
 		return []
 	const lower = neighbor(plan, presets, -1)
+	const landings = !station && lower?.tiles.length
+		? cruiseLandings(lower.tiles, {
+				above: neighbor(plan, presets, 1),
+				preset,
+				tiles: ignore === undefined ? plan.tiles : plan.tiles.filter((_, i) => i !== ignore),
+			})
+		: undefined
 	const cells = lower?.tiles.flatMap((t) => {
 		const up = station && stationFootprints(t)?.upper
-		return (up ? [up] : cruiseClearance(t)).map(rect => ({ ...rect, label: '下层梯位', source: t }))
+		return (up ? [up] : landings?.get(t) ?? []).map(rect => ({ ...rect, label: '下层梯位', source: t }))
 	}) ?? []
 	if (station) {
 		plan.tiles.forEach((t, i) => {
@@ -95,14 +118,18 @@ export function structureError(plan: Plan, presets: Preset[], tile: Piece, ignor
 	if (isResort(preset))
 		return resortError(preset, tiles, tile)
 	const current = { preset, terrain: plan.terrain, tiles }
-	if (preset.id.startsWith('cave-'))
-		return caveError(current, neighbor(plan, presets, 1), neighbor(plan, presets, -1), tile, ignore === undefined ? undefined : plan.tiles[ignore]?.x)
+	if (preset.id.startsWith('cave-')) {
+		const source = ignore === undefined ? undefined : plan.tiles[ignore]
+		return caveSizeError(tile) ?? caveError(current, neighbor(plan, presets, 1), neighbor(plan, presets, -1), tile, source)
+	}
 	const station = isStation(preset)
 	if (!station && !preset.insert)
 		return
 	const upper = neighbor(plan, presets, 1)
 	const area = station ? stationFootprints(tile)?.lower ?? tile : tile
-	for (const cell of reserved(plan, presets, ignore)) {
+	// Connecting a ship stair can restore the validity of an adjacent pair.
+	const clearance = station ? reserved(plan, presets, ignore) : reserved({ ...plan, tiles: [...tiles, tile] }, presets)
+	for (const cell of clearance) {
 		if (!overlaps(area, cell))
 			continue
 		const t = cell.source

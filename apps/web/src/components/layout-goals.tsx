@@ -7,6 +7,7 @@ import type { Look } from '@/lib/layout-drafts'
 import type { PlannerGame } from '@/lib/layout-game'
 import type { PlannerPlan } from '@/lib/layout-plan'
 
+import { onZoneFloor } from '@kairopedia/schema/grid'
 import { Badge, Button, cn, Input, PixelArrowUpRightIcon } from '@kairopedia/ui'
 import { useState } from 'react'
 
@@ -91,10 +92,16 @@ function apart({ game, plan }: Pick<GoalContext, 'game' | 'plan'>, goal: Goal, {
 				: `都在了，但散在 ${spread} 格宽的范围里${game.range.stretch ? '，也没有挨着同一座多格建筑' : ''}`
 		case 'touch': return '都在了，但没有挨在一起'
 	}
-	const room = plan.zones.find(zone => members.every(index => contains(zone, plan.tiles[index]!)))
-	return room && goal.floorKey
-		? `「${room.label}」的地面要换成${game.catalog.get(goal.floorKey)?.label}`
-		: '都在了，但不在同一个区域里'
+	const rects = members.map(index => plan.tiles[index]!)
+	const room = plan.zones.find(zone => rects.every(rect => contains(zone, rect)))
+	if (!room)
+		return '都在了，但不在同一个区域里'
+	if (!goal.floorKey)
+		return '都在了，但不在同一片相连的地面上'
+	const floor = game.catalog.get(goal.floorKey)?.label ?? goal.floorKey
+	return onZoneFloor(plan.preset, { ...room, floorKey: goal.floorKey }, rects)
+		? `「${room.label}」的地面要换成${floor}`
+		: `这里无法连成一片${floor}，室内和阳台分开计算`
 }
 
 /** One combo: what it takes, what it gives, and the one step that completes it. */
@@ -106,6 +113,7 @@ function GoalCard({ context, index }: { context: GoalContext, index: number }) {
 	const done = state.kind === 'done'
 	const near = !harmful && (state.kind === 'missing' || state.kind === 'scattered')
 	const open = focused === index
+	const notes = done ? [...new Set(state.found.map(({ combo }) => combo.note))] : [goal.note]
 	const several = new Set(game.goals.filter(item => !isHarmful(item)).map(({ rating }) => rating)).size > 1
 	return (
 		<li
@@ -135,7 +143,7 @@ function GoalCard({ context, index }: { context: GoalContext, index: number }) {
 				</span>
 				{goal.name && <Recipe full={open} game={game} goal={goal} look={look} />}
 				{goal.bonus && <span className={cn('text-xs text-kairo-ink-muted', !open && 'line-clamp-2')}>{goal.bonus}</span>}
-				{open && goal.note && <span className="text-xs text-kairo-ink-muted">{goal.note}</span>}
+				{open && notes.map(note => note && <span className="text-xs text-kairo-ink-muted" key={note}>{note}</span>)}
 			</button>
 			{near && (
 				<div className="flex flex-wrap items-center gap-x-1.5 gap-y-1 px-2.5 pb-2 text-xs text-kairo-amber-deep">
