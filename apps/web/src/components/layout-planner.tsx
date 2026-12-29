@@ -11,7 +11,7 @@ import { ConfirmDialog } from '@/components/confirm-dialog'
 import { BuildScreen } from '@/components/layout-build'
 import { Editor } from '@/components/layout-editor'
 import { StartScreen } from '@/components/layout-start'
-import { readDrafts, readLook, removeDraft, saveDraft, saveLook } from '@/lib/layout-drafts'
+import { readDraft, readDrafts, readLook, removeDraft, saveDraft, saveLook } from '@/lib/layout-drafts'
 import { isFresh, isStore, plannerGame, readTarget, titleOf, toShelf } from '@/lib/layout-game'
 import { decodePlan, encodePlan } from '@/lib/layout-plan'
 import { toggleFullScreen, useFullScreen, useMedia } from '@/lib/use-screen'
@@ -25,10 +25,10 @@ type Page
 function openAddress(game: PlannerGame): Page {
 	const text = new URLSearchParams(location.hash.slice(1)).get('plan')
 	const plan = text ? decodePlan(text, game.presets, game.anchor, game) : null
-	if (!plan) {
+	if (!text || !plan) {
 		return { kind: 'start', target: readTarget(game, location.hash), unreadable: !!text }
 	}
-	const draft = readDrafts(game.id).find(item => item.plan === text)
+	const draft = readDraft(game.id, text, history.state?.draft)
 	return draft || history.state?.mine || isFresh(game, plan) ? { draft, kind: 'edit', plan } : { kind: 'shared', plan }
 }
 
@@ -77,7 +77,7 @@ interface ScreenProps {
 	game: PlannerGame
 	look: Look
 	/** Opens a plan of the player's own, to put the target on it, or the start page. */
-	onGo: (plan?: string, target?: Target) => void
+	onGo: (plan?: string, target?: Target, draftId?: number) => void
 	onLook?: ((look: Look) => void) | undefined
 	onTurnPage: () => void
 	target?: Target | undefined
@@ -97,10 +97,9 @@ function Screen({ game, look, onGo, onLook, onTurnPage, target }: ScreenProps) {
 	/** Starts a copy, kept right away unless it is only an empty map. */
 	const adopt = (plan: PlannerPlan, bring?: Target) => {
 		const text = encodePlan(plan, game.anchor)
-		if (!isFresh(game, plan) && !drafts.some(draft => draft.plan === text)) {
-			saveDraft(game.id, Date.now(), text)
-		}
-		onGo(text, bring)
+		const existing = drafts.find(draft => draft.plan === text)
+		const id = existing?.id ?? (isFresh(game, plan) ? undefined : saveDraft(game.id, Date.now(), text))
+		onGo(text, bring, id)
 	}
 
 	if (page.kind === 'edit') {
@@ -125,7 +124,7 @@ function Screen({ game, look, onGo, onLook, onTurnPage, target }: ScreenProps) {
 				look={look}
 				notice={page.unreadable && <Alert variant="warning"><AlertDescription>这个链接里的布局读不出来，可能没复制完整。</AlertDescription></Alert>}
 				onDrop={() => onGo()}
-				onOpen={(plan, draft) => draft ? onGo(draft.plan, page.target) : adopt(plan, page.target)}
+				onOpen={(plan, draft) => draft ? onGo(draft.plan, page.target, draft.id) : adopt(plan, page.target)}
 				onRemove={setRemoving}
 				target={page.target}
 			/>
@@ -180,8 +179,9 @@ export function LayoutPlanner(props: PlannerProps) {
 			ref={rootRef}
 		>
 			<Screen
-				onGo={(plan, target) => {
-					history.pushState(plan ? { mine: true } : null, '', plan ? `#plan=${plan}` : location.pathname + location.search)
+				onGo={(plan, target, draftId) => {
+					const draft = draftId === undefined ? undefined : { id: draftId }
+					history.pushState(plan ? { draft, mine: true } : null, '', plan ? `#plan=${plan}` : location.pathname + location.search)
 					setVisit(({ count }) => ({ count: count + 1, target }))
 				}}
 				onLook={pictured

@@ -1,4 +1,4 @@
-import type { Draft } from '@/lib/layout-drafts'
+import type { Draft, DraftRef } from '@/lib/layout-drafts'
 import type { PlannerGame } from '@/lib/layout-game'
 import type { PlannerPlan } from '@/lib/layout-plan'
 
@@ -15,8 +15,10 @@ interface Steps {
 	plan: PlannerPlan
 }
 
-function writeAddress(text: string) {
-	history.replaceState(history.state, '', `#plan=${text}`)
+function writeAddress(text: string, ref: DraftRef) {
+	// Opening a shelf or upgrading an old link can change the address before the first edit.
+	const draft = ref.seen === text ? { id: ref.id } : ref
+	history.replaceState({ ...history.state, draft, mine: true }, '', `#plan=${text}`)
 }
 
 /** The plan being edited. Every change can be undone, is saved on this device, and shows up in the address bar. */
@@ -41,7 +43,7 @@ export function usePlan({ anchor, id: game }: PlannerGame, opened: PlannerPlan, 
 
 	useEffect(() => {
 		// A held arrow key makes more changes than Safari lets a page write to its address.
-		const timer = setTimeout(writeAddress, 200, text)
+		const timer = setTimeout(writeAddress, 200, text, draftRef.current)
 		return () => clearTimeout(timer)
 	}, [text])
 
@@ -62,7 +64,7 @@ export function usePlan({ anchor, id: game }: PlannerGame, opened: PlannerPlan, 
 		/** Whether the plan is on this device. Undefined until it first changes. */
 		saved,
 		/** Brings the address up to date before another page goes on top of it. */
-		settle: () => writeAddress(text),
+		settle: () => writeAddress(text, draftRef.current),
 		undo: () => show({ future: [steps.plan, ...steps.future], past: steps.past.slice(0, -1), plan: steps.past.at(-1)! }),
 	}
 }

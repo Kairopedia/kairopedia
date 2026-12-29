@@ -8,7 +8,7 @@ import type { Draft, Look } from '@/lib/layout-drafts'
 import type { ComboTarget, PlannerGame, Target } from '@/lib/layout-game'
 import type { Board, PlannerPlan } from '@/lib/layout-plan'
 
-import { findStranded, overlaps, stationMap, stepOf } from '@kairopedia/schema/grid'
+import { findStranded, overlaps, stationMap, stepOf, validPlatforms } from '@kairopedia/schema/grid'
 import { ACCENT_STYLE, Button, cn, Kbd, PixelChevronDownIcon, PixelChevronLeftIcon, PixelChevronUpIcon, PixelRedoIcon, PixelUndoIcon, Popover, PopoverPopup, PopoverTrigger, Tabs, TabsList, TabsPanel, TabsTab } from '@kairopedia/ui'
 import { useEffect, useEffectEvent, useMemo, useRef, useState } from 'react'
 
@@ -22,18 +22,18 @@ import { MapPicker } from '@/components/layout-maps'
 import { PieceList } from '@/components/layout-pieces'
 import { Stage } from '@/components/layout-stage'
 import { rangeBox } from '@/lib/layout-combos'
-import { canTurn, clearPlan, comboNews, completeGoal, conflictsOn, costOf, extendRide, freshPlan, goalName, goalStates, hasGround, inHand, isStore, landingAt, misfit, putDown, removalError, switchMap, targetMembers, titleOf, turnsOf, unitOf } from '@/lib/layout-game'
-import { blocksLowerFloor, counts, fits, moveRestriction } from '@/lib/layout-plan'
+import { canTurn, clearPlan, comboNews, completeGoal, conflictsOn, costOf, extendRide, freshPlan, goalName, goalStates, hasGround, inHand, isStore, landingAt, misfit, putDown, removalError, switchImpact, switchMap, targetMembers, titleOf, turnsOf, unitOf } from '@/lib/layout-game'
+import { blocksLowerFloor, fits, moveRestriction } from '@/lib/layout-plan'
 import { restaurantFloor, terrainChange } from '@/lib/layout-terrain'
 import { boxOf, homeCell } from '@/lib/layout-view'
 import { usePlan } from '@/lib/use-plan'
 import { useBeside, useMedia } from '@/lib/use-screen'
 
 /** Without the theatre, none of the remaining props can stand in as the centre. */
-function goalBox(game: PlannerGame, index: number, members: number[], plan: PlannerPlan, conflicts: ReadonlySet<Board['tiles'][number]>) {
+function goalBox(game: PlannerGame, { goal }: ComboTarget, members: number[], plan: PlannerPlan, conflicts: ReadonlySet<Board['tiles'][number]>) {
 	const { range } = game
 	const pieces = members.map(member => plan.tiles[member]!)
-	const keys = game.goals[index]!.variants[0]!.keys
+	const keys = goal.variants[0]!.keys
 	if (range?.kind === 'square' && range.hub === 'first' && keys.length > 2 && pieces[0]?.key !== keys[0]) {
 		return undefined
 	}
@@ -103,10 +103,10 @@ export function Editor({ draft, game, look, onLeave, onLook, onTurnPage, plan: o
 	const [building, setBuilding] = useState<boolean>(() => history.state?.building === true)
 	const [mode, setMode] = useState<Mode>({ kind: 'select' })
 	const [selection, setSelection] = useState<Selection>()
-	const [focused, setFocused] = useState<number>()
+	const [focused, setFocused] = useState<ComboTarget>()
 	const [tab, setTab] = useState('goals')
 	const [notice, setNotice] = useState<{ bad: boolean, text: string }>()
-	const [pending, setPending] = useState<PlannerPlan>()
+	const [pending, setPending] = useState<ReturnType<typeof switchImpact>>()
 	// Under the board the lists take room from it, so they fold away. An empty board has nothing to show yet.
 	const [lists, setLists] = useState<'folded' | 'full' | 'half'>(plan.tiles.length === 0 && !target ? 'half' : 'folded')
 	const beside = useBeside()
@@ -119,10 +119,11 @@ export function Editor({ draft, game, look, onLeave, onLook, onTurnPage, plan: o
 	const { grid, preset, tiles, zones } = plan
 
 	const conflicts = useMemo(() => conflictsOn(game, plan), [game, plan])
-	const cost = useMemo(() => costOf(game, [{ ...plan, tiles: plan.tiles.filter(tile => !conflicts.has(tile)) }]).summary, [conflicts, game, plan])
+	const valid = useMemo(() => tiles.filter(tile => !conflicts.has(tile)), [conflicts, tiles])
+	const cost = useMemo(() => costOf(game, [{ ...plan, tiles: valid }]).summary, [game, plan, valid])
 	const states = useMemo(() => goalStates(game, plan, conflicts), [conflicts, game, plan])
-	const stranded = useMemo(() => findStranded(preset, tiles), [preset, tiles])
-	const floors = useMemo(() => preset && game.rules?.floorChange ? restaurantFloor(preset, tiles, game.rules) : undefined, [game, preset, tiles])
+	const stranded = useMemo(() => findStranded(preset, valid), [preset, valid])
+	const floors = useMemo(() => preset && game.rules?.floorChange ? restaurantFloor(preset, valid, game.rules) : undefined, [game, preset, valid])
 	const footprint = mode.kind === 'place' ? inHand(game, plan, mode) : undefined
 	const picked = selection?.kind === 'tile' ? tiles[selection.index] : undefined
 	const wanted = useMemo(() => new Set(game.goals.flatMap(({ variants }, index) =>
@@ -136,9 +137,10 @@ export function Editor({ draft, game, look, onLeave, onLook, onTurnPage, plan: o
 	]
 	const shown = tabs.some(({ value }) => value === tab) ? tab : tabs[0]!.value
 
-	const focus = focused === undefined ? undefined : states[focused]
 	const { faded, outlines } = useMemo(() => {
-		const groups = focus?.kind === 'done' ? focus.found.map(({ members }) => members) : focus ? [focus.members] : []
+		const focus = focused && states[focused.index]
+		const selected = focused && focused.goal !== game.goals[focused.index] && targetMembers(focused, states)
+		const groups = selected ? [selected] : focus?.kind === 'done' ? focus.found.map(({ members }) => members) : focus ? [focus.members] : []
 		const members = new Set(groups.flat())
 		return {
 			faded: members.size > 0 ? new Set([...tiles.keys()].filter(index => !members.has(index))) : undefined,
@@ -147,7 +149,7 @@ export function Editor({ draft, game, look, onLeave, onLook, onTurnPage, plan: o
 				return box ? [{ box, done: focus!.kind === 'done' }] : []
 			}),
 		}
-	}, [conflicts, focus, focused, game, plan, tiles])
+	}, [conflicts, focused, game, plan, states, tiles])
 
 	const say = (text: string, bad = false) => setNotice(text ? { bad, text } : undefined)
 	useEffect(() => {
@@ -183,15 +185,23 @@ export function Editor({ draft, game, look, onLeave, onLook, onTurnPage, plan: o
 		change(next)
 		say(news)
 	}
+	const withinLimit = (next: PlannerPlan) => {
+		if (validPlatforms([next, ...next.layers ?? []], game.presets))
+			return true
+		say('这座车站的站台已达到上限，请先把其他站台改成楼面。', true)
+		return false
+	}
 	const goTo = (to: Board['grid'], map?: Preset, open?: string[]) => {
 		const next = switchMap(game, plan, to, map, open)
+		if (!withinLimit(next))
+			return
 		if (blocksLowerFloor(next, game.presets, plan)) {
-			say(map?.insert ? '缩短船长会占用大型楼梯的上层预留格，请先拆除相关楼梯。' : '下层有设施和这一层冲突，先处理它们。', true)
+			say(map?.insert ? '缩短船长会占用大型楼梯的上层预留格，请先拆除相关楼梯。' : '切换会挡住本层或相邻楼层的通路，请先处理相关设施。', true)
 			return
 		}
-		const [before, after] = [counts(plan), counts(next)]
-		if (after.tiles < before.tiles || after.zones < before.zones || after.terrain < before.terrain) {
-			setPending(next)
+		const impact = switchImpact(game, plan, next)
+		if (impact.lost.length || impact.conflicts) {
+			setPending(impact)
 		}
 		else {
 			show(next)
@@ -201,16 +211,16 @@ export function Editor({ draft, game, look, onLeave, onLook, onTurnPage, plan: o
 
 	const putAt = (at: Point) => {
 		const tile = landingAt(game, plan, { ...footprint!, ...at })
-		if (!fits(plan, tile, undefined, game.presets)) {
+		if (!fits(plan, tile, undefined, game.presets, conflicts)) {
 			say(misfit(game, plan, tile), true)
 			return false
 		}
 		apply(putDown(plan, tile))
 		return true
 	}
-	const grab = (index: number) => {
+	const grab = (index: number, grip?: Point) => {
 		const tile = tiles[index]!
-		const reason = conflicts.has(tile) ? undefined : moveRestriction(plan, tile.key)
+		const reason = conflicts.has(tile) ? undefined : moveRestriction(plan, tile.key, grip && { ...grip, tile })
 		if (reason) {
 			setSelection({ index, kind: 'tile' })
 			say(reason, true)
@@ -219,10 +229,11 @@ export function Editor({ draft, game, look, onLeave, onLook, onTurnPage, plan: o
 	}
 	const move = (index: number, to: Point, merge?: string) => {
 		const tile = landingAt(game, plan, { ...tiles[index]!, ...to }, index)
-		if (fits(plan, tile, index, game.presets)) {
-			setSelection({ index, kind: 'tile' })
+		if (fits(plan, tile, index, game.presets, conflicts)) {
+			const next = putDown(plan, tile, index)
+			setSelection({ index: next.tiles.indexOf(tile), kind: 'tile' })
 			setFocused(undefined)
-			apply({ ...plan, tiles: tiles.with(index, tile) }, merge)
+			apply(next, merge)
 		}
 		else {
 			say(misfit(game, plan, tile, index), true)
@@ -250,18 +261,26 @@ export function Editor({ draft, game, look, onLeave, onLook, onTurnPage, plan: o
 		if (selection?.kind !== 'tile' || !picked || !canTurn(game, plan, picked.key, picked)) {
 			return
 		}
-		const next = turnsOf(game, plan, picked).find(tile => fits(plan, tile, selection.index, game.presets))
-		if (next) {
-			apply({ ...plan, tiles: tiles.with(selection.index, next) })
+		const turned = turnsOf(game, plan, picked).find(tile => fits(plan, tile, selection.index, game.presets, conflicts))
+		if (turned) {
+			const next = putDown(plan, turned, selection.index)
+			setSelection({ index: next.tiles.indexOf(turned), kind: 'tile' })
+			apply(next)
 		}
 		else {
 			say('转不过来，旁边的位置不够。', true)
 		}
 	}
+	const invalidates = (next: PlannerPlan) => tiles.some((tile, i) => !conflicts.has(tile) && !fits(next, tile, i, game.presets, conflicts))
 	const remove = () => {
 		if (selection?.kind === 'zone') {
+			const next = { ...plan, zones: zones.toSpliced(selection.index, 1) }
+			if (invalidates(next)) {
+				say('移除区域后有设施不能放在原来的地面上，请先移开它们。', true)
+				return
+			}
 			setSelection(undefined)
-			apply({ ...plan, zones: zones.toSpliced(selection.index, 1) })
+			apply(next)
 		}
 		else if (selection?.kind === 'tile' && picked) {
 			const reason = removalError(game, plan, selection.index, conflicts.has(picked))
@@ -301,7 +320,7 @@ export function Editor({ draft, game, look, onLeave, onLook, onTurnPage, plan: o
 		if (mode.kind === 'zone') {
 			choose({ kind: 'select' })
 			if (mode.inside) {
-				setFocused(mode.inside.index)
+				setFocused(mode.inside)
 			}
 			else {
 				setSelection({ index: zones.length, kind: 'zone' })
@@ -312,12 +331,12 @@ export function Editor({ draft, game, look, onLeave, onLook, onTurnPage, plan: o
 
 	/** Takes a list off the board that covers it, so the board can show what happens there. */
 	const showBoard = () => setLists(now => now === 'full' ? 'half' : now)
-	const focusOn = (index?: number, selected?: number[]) => {
+	const focusOn = (combo?: ComboTarget, selected?: number[]) => {
 		showBoard()
-		setFocused(index)
-		const state = index === undefined ? undefined : states[index]
+		setFocused(combo)
+		const state = combo && states[combo.index]
 		const members = selected ?? state?.found[0]?.members ?? state?.members ?? []
-		const box = index === undefined ? undefined : goalBox(game, index, members, plan, conflicts)
+		const box = combo && goalBox(game, combo, members, plan, conflicts)
 		const target = box ?? tiles[members[0] ?? -1]
 		if (target) {
 			viewRef.current?.reveal(target)
@@ -340,7 +359,7 @@ export function Editor({ draft, game, look, onLeave, onLook, onTurnPage, plan: o
 		const list = (keys: string[]) => [...new Set(keys)].map(key => game.catalog.get(key)?.label).join('、')
 		reset()
 		change(result.plan)
-		setFocused(index)
+		setFocused({ goal, index })
 		say([
 			result.added.length > 0 && `放了${list(result.added)}`,
 			result.moved.length > 0 && `挪了${list(result.moved)}`,
@@ -360,7 +379,7 @@ export function Editor({ draft, game, look, onLeave, onLook, onTurnPage, plan: o
 		}
 		const members = targetMembers(target, states)
 		if (members) {
-			focusOn(target.index, members)
+			focusOn(target, members)
 			say(`这里已经有「${goalName(game, target.goal)}」了。`)
 		}
 		else {
@@ -373,7 +392,9 @@ export function Editor({ draft, game, look, onLeave, onLook, onTurnPage, plan: o
 
 	const setSections = (sections: StationSection[]) => {
 		const next = { ...plan, preset: stationMap(preset!, sections), sections }
-		if (blocksLowerFloor(next, game.presets, plan) || tiles.some((tile, i) => !conflicts.has(tile) && !fits(next, tile, i, game.presets))) {
+		if (!withinLimit(next))
+			return
+		if (blocksLowerFloor(next, game.presets, plan) || invalidates(next)) {
 			say('这样改会占用设施或跨层梯位，先移开它们。', true)
 			return
 		}
@@ -381,7 +402,7 @@ export function Editor({ draft, game, look, onLeave, onLook, onTurnPage, plan: o
 	}
 	const resetTerrain = (obstacles = plan.obstacles) => {
 		const next = { ...plan, obstacles, terrain: undefined }
-		if (blocksLowerFloor(next, game.presets, plan) || tiles.some((tile, i) => !conflicts.has(tile) && !fits(next, tile, i, game.presets))) {
+		if (blocksLowerFloor(next, game.presets, plan) || invalidates(next)) {
 			say('恢复后会和设施冲突，先移开它们。', true)
 			return
 		}
@@ -461,7 +482,8 @@ export function Editor({ draft, game, look, onLeave, onLook, onTurnPage, plan: o
 		settle()
 		onLeave()
 	}
-	const actions = { focused, onArrange: (index: number) => complete({ goal: game.goals[index]!, index }), onFocus: focusOn, onHold: hold }
+	const comboAt = (index: number) => ({ goal: game.goals[index]!, index })
+	const actions = { focused: focused?.index, onArrange: (index: number) => complete(comboAt(index)), onFocus: (index?: number) => focusOn(index === undefined ? undefined : comboAt(index)), onHold: hold }
 	const results = <Results {...actions} cost={cost} game={game} look={look} only={states.length > 0 ? picked?.key : undefined} plan={plan} states={states} />
 	const hint: ReactNode = conflicts.size > 0
 		? <span className="text-xs text-kairo-rose-deep" role="alert">{`红框的 ${conflicts.size} 件没法照这样建，点它看原因。`}</span>
@@ -555,7 +577,7 @@ export function Editor({ draft, game, look, onLeave, onLook, onTurnPage, plan: o
 				<Button
 					onClick={() => {
 						settle()
-						history.pushState({ building: true, mine: true }, '')
+						history.pushState({ ...history.state, building: true, mine: true }, '')
 						setBuilding(true)
 						onTurnPage()
 					}}
@@ -623,6 +645,10 @@ export function Editor({ draft, game, look, onLeave, onLook, onTurnPage, plan: o
 						const zone = { ...zones[index]!, ...patch }
 						const next = { ...plan, zones: zones.with(index, zone) }
 						if (patch.label === undefined) {
+							if (invalidates(next)) {
+								say('换地面后有设施不能留在这里，请先移开它们。', true)
+								return
+							}
 							apply(next)
 						}
 						else {
@@ -696,12 +722,10 @@ export function Editor({ draft, game, look, onLeave, onLook, onTurnPage, plan: o
 			</div>
 			{wide && <aside aria-label="结果" className="col-start-3 row-span-2 row-start-2 overflow-y-auto overscroll-contain border-l border-kairo-border-hairline p-4">{results}</aside>}
 			{pending && (
-				<ConfirmDialog action="切换并移除" onClose={() => setPending(undefined)} onConfirm={() => show(pending)} title={`切换到「${titleOf(game, pending)}」？`}>
-					{`那边放不下的会移除：${[
-						[counts(plan).tiles - counts(pending).tiles, unitOf(game, plan)] as const,
-						[counts(plan).zones - counts(pending).zones, '个区域'] as const,
-						[counts(plan).terrain - counts(pending).terrain, '格地形改造'] as const,
-					].flatMap(([lost, unit]) => lost > 0 ? [`${lost} ${unit}`] : []).join('、')}。切换后可以撤销。`}
+				<ConfirmDialog action={pending.lost.length ? '切换并移除' : '仍要切换'} onClose={() => setPending(undefined)} onConfirm={() => show(pending.plan)} title={`切换到「${titleOf(game, pending.plan)}」？`}>
+					{pending.lost.length > 0 && `那边放不下的会移除：${pending.lost.join('、')}。`}
+					{pending.conflicts > 0 && `${pending.conflicts} 件会出现冲突，保留在图上但不计入施工。`}
+					切换后可以撤销。
 				</ConfirmDialog>
 			)}
 		</Tabs>

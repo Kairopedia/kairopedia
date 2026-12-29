@@ -5,6 +5,7 @@ import type { Look } from '@/lib/layout-drafts'
 import type { PlannerGame } from '@/lib/layout-game'
 import type { PlannerPlan, Tile } from '@/lib/layout-plan'
 
+import { onZoneFloor } from '@kairopedia/schema/grid'
 import { Button, cn, Input, PixelArrowUpRightIcon, PixelTrashIcon } from '@kairopedia/ui'
 
 import { PlannerSelect } from '@/components/layout-maps'
@@ -165,7 +166,8 @@ export function Inspector({ children, floors, game, look, mode, onDone, onOpenAr
 					<PlannerSelect
 						items={[
 							{ label: '地面未定', value: NO_FLOOR },
-							...game.floorKeys.map(key => ({ label: game.catalog.get(key)?.label ?? key, value: key })),
+							...game.floorKeys.filter(floorKey => onZoneFloor(plan.preset, { ...zone, floorKey }, []))
+								.map(key => ({ label: game.catalog.get(key)?.label ?? key, value: key })),
 						]}
 						className="w-32 shrink-0"
 						label="区域地面"

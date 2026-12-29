@@ -77,15 +77,17 @@ export function MapPicker({ game, grid, onChange, preset }: Pick<Board, 'grid' |
 					{(['w', 'h'] as const).map(side => (
 						<NumberField
 							onValueCommitted={(value) => {
-								if (value) {
+								if (value !== null && Number.isInteger(value) && value >= 1 && value <= MAX_SIDE) {
 									onChange({ ...grid, [side]: value })
 								}
 							}}
 							className="min-w-0 flex-1 flex-row items-center gap-2"
 							defaultValue={grid[side]}
+							format={{ maximumFractionDigits: 0 }}
 							key={`${side}-${grid[side]}`}
 							max={MAX_SIDE}
 							min={1}
+							smallStep={1}
 						>
 							<span className="shrink-0 font-pixel text-xs text-kairo-ink-muted">{side === 'w' ? '宽' : '高'}</span>
 							<NumberFieldGroup className="h-8">

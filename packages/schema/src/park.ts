@@ -1,6 +1,8 @@
 import type { Preset, Rect, TerrainEdits } from './grid.ts'
 
-import { parkOutline } from './park-outline.ts'
+import { parkNeighbors, parkOutline, parkPatch, tracePark } from './park-outline.ts'
+
+export { parkNeighbors }
 
 export interface Plot { body: number[], gate: number[] }
 type Ride = Rect & { direction?: number, key: string, plot?: Plot }
@@ -63,7 +65,8 @@ export function turnRide(ride: Ride, direction: number) {
 }
 
 export function plotCells(tile: Rect & { plot?: Plot }, width: number, cells?: number[]) {
-	const local = cells ?? (tile.plot ? [...tile.plot.body, ...tile.plot.gate] : Array.from({ length: tile.w * tile.h }, (_, i) => i))
+	// A walk can revisit a shared corner. Only its physical footprint is a set.
+	const local = cells ?? (tile.plot ? [...new Set(tile.plot.body), ...tile.plot.gate] : Array.from({ length: tile.w * tile.h }, (_, i) => i))
 	return local.map(i => (tile.y + Math.floor(i / tile.w)) * width + tile.x + i % tile.w)
 }
 
@@ -72,10 +75,11 @@ export function validPlot(tile: Ride) {
 	if (!plot)
 		return !parkKind(tile.key)
 	const template = parkTemplate(tile.key)
-	if (!template || !Array.isArray(plot.body) || !Array.isArray(plot.gate) || plot.body.length < template.plot!.body.length || plot.gate.length !== template.plot!.gate.length)
+	if (!template || !Array.isArray(plot.body) || !Array.isArray(plot.gate) || plot.gate.length !== template.plot!.gate.length)
 		return false
-	const cells = [...plot.body, ...plot.gate]
-	if (cells.length > w * h || new Set(cells).size !== cells.length || !cells.every(i => Number.isInteger(i) && i >= 0 && i < w * h))
+	const body = new Set(plot.body)
+	const cells = [...body, ...plot.gate]
+	if (body.size < template.plot!.body.length || cells.length > w * h || new Set(cells).size !== cells.length || !cells.every(i => Number.isInteger(i) && i >= 0 && i < w * h))
 		return false
 	if (!cells.some(i => i < w) || !cells.some(i => i >= w * (h - 1)) || !cells.some(i => i % w === 0) || !cells.some(i => i % w === w - 1))
 		return false
@@ -88,28 +92,34 @@ export function validPlot(tile: Ride) {
 		return false
 	const kind = parkKind(tile.key)
 	if (kind === 'track') {
-		return matches(base.plot.body[0]!, plot.body[0]!)
-			&& plot.body.every((i, n) => parkNeighbors(tile, i).includes(plot.body.at(n - 1)!))
+		if (!matches(base.plot.body[0]!, plot.body[0]!))
+			return false
+		// Two rings can meet at a corner, but cannot create a spur traversed both ways.
+		const edges = new Set<number>()
+		for (const [n, i] of plot.body.entries()) {
+			const j = plot.body.at(n - 1)!
+			if (!parkNeighbors(tile, i).includes(j))
+				return false
+			edges.add(Math.min(i, j) * w * h + Math.max(i, j))
+		}
+		if (edges.size !== plot.body.length)
+			return false
+		const path = tracePark(tile, plot.body, [], tile.key === parade, plot.gate, tile.direction)
+		return typeof path !== 'string' && path.length === plot.body.length && path.every((i, n) => i === plot.body[n])
 	}
-	if (!base.plot.body.every((i, n) => matches(i, plot.body[n]!)))
+	if (body.size !== plot.body.length || !base.plot.body.every((i, n) => matches(i, plot.body[n]!)))
 		return false
 	if (kind === 'fixed')
 		return plot.body.length === base.plot.body.length
-	const body = new Set(plot.body)
 	return connectedCells(tile, body, [plot.body[0]!]).size === body.size
 }
 
-export function developed(preset: Preset, i: number, edits?: TerrainEdits) {
-	return preset.id !== 'park-grow' || edits?.[i] !== undefined || (i % preset.w >= 34 && i % preset.w < 54 && i >= 54 * preset.w)
+function startingGround({ id, w }: Preset, i: number) {
+	return id === 'park-start' || (i % w >= 34 && i % w < 54 && i >= 54 * w)
 }
 
-export function parkNeighbors({ h, w }: Pick<Rect, 'h' | 'w'>, i: number) {
-	const cells = [i - w, i + w]
-	if (i % w > 0)
-		cells.push(i - 1)
-	if (i % w < w - 1)
-		cells.push(i + 1)
-	return cells.filter(j => j >= 0 && j < w * h)
+export function developed(preset: Preset, i: number, edits?: TerrainEdits) {
+	return preset.id !== 'park-grow' || edits?.[i] !== undefined || startingGround(preset, i)
 }
 
 function connectedCells(grid: Pick<Rect, 'h' | 'w'>, cells: Set<number>, seeds: number[]) {
@@ -127,11 +137,28 @@ export function connectedGround(preset: Preset, cells: Set<number>) {
 	return connectedCells(preset, cells, [...cells].filter(i => developed(preset, i) || parkNeighbors(preset, i).some(j => developed(preset, j))))
 }
 
-export function parkGround(preset: Preset, edits: TerrainEdits | undefined, rect: Rect, tool: string): string | TerrainEdits {
+function crosses(span: Ride, ride: Ride, width: number) {
+	if (!ride.plot || span.plot || span.w !== 1 || span.h !== 3 || span.x < 0 || span.x >= width || span.y < 0)
+		return false
+	if (span.key === stand ? ride.key !== parade : span.key !== bridge || ![2, 9, 11, 13].includes(numberOf(ride.key)))
+		return false
+	const middle = (span.y + 1) * width + span.x
+	return plotCells(ride, width, ride.plot.body).includes(middle)
+		&& !plotCells(ride, width).some(i => i === middle - width || i === middle + width)
+}
+
+export function parkGround(preset: Preset, edits: TerrainEdits | undefined, rect: Rect, tool: string, tiles: Ride[]): string | TerrainEdits {
 	const { w } = preset
 	const cells = plotCells(rect, w)
-	const next = { ...edits }
+	const selected = new Set(cells)
 	const develop = tool === 'develop' || tool === 'equipped'
+	for (const tile of tiles) {
+		if (!plotCells(tile, w).some(i => selected.has(i)))
+			continue
+		if (!develop && (tile.key === bridge || tile.key === stand) && !selected.has((tile.y + 1) * w + tile.x) && tiles.some(t => crosses(tile, t, w)))
+			continue
+		return '选区内已有设施。'
+	}
 	if (develop) {
 		if (cells.some(i => developed(preset, i, edits)))
 			return '仅圈选尚未开拓的地块。'
@@ -140,20 +167,25 @@ export function parkGround(preset: Preset, edits: TerrainEdits | undefined, rect
 		if (!cells.some(i => parkNeighbors(preset, i).some(j => developed(preset, j, edits))))
 			return '请紧贴已开拓地面圈选。'
 	}
+	const roads = new Set(preset.marks?.filter(c => c.label === '通道').map(c => c.y * w + c.x))
+	const next = { ...edits }
+	const code = tool === 'road' ? 329 : 1
 	for (const i of cells) {
 		if (!develop && !developed(preset, i, edits))
 			return '请先开拓用地。'
-		next[i] = tool === 'road' ? 329 : 1
+		// Outside the start, an existing edit can be the only record of development
+		// carried through the full map. Don't invent one by painting untouched grass.
+		const keep = develop || (!startingGround(preset, i) && edits?.[i] !== undefined)
+		if (!keep && code === (roads.has(i) ? 329 : 1))
+			delete next[i]
+		else next[i] = code
 	}
 	return next
 }
 
 export function hasCrossing(tiles: Ride[], index: number, width: number) {
 	const ride = tiles[index]!
-	if (!ride.plot)
-		return false
-	const body = new Set(plotCells(ride, width, ride.plot.body))
-	return tiles.some(t => (t.key === bridge || t.key === stand) && body.has((t.y + 1) * width + t.x))
+	return !!ride.plot && tiles.some(t => crosses(t, ride, width))
 }
 
 export function parkConflict(preset: Preset, terrain: TerrainEdits | undefined, tiles: Ride[], tile: Ride, ignore?: number) {
@@ -171,12 +203,11 @@ export function parkConflict(preset: Preset, terrain: TerrainEdits | undefined, 
 	for (const [index, other] of tiles.entries()) {
 		if (index === ignore && (!tile.plot || (tile.x === other.x && tile.y === other.y)))
 			continue
-		const common = plotCells(other, w).filter(i => occupied.has(i))
-		if (!common.length)
+		if (!plotCells(other, w).some(i => occupied.has(i)))
 			continue
 		const span = crossing ? tile : other
 		const ride = crossing ? other : tile
-		if ((span.key === stand ? ride.key === parade : span.key === bridge && [2, 9, 11, 13].includes(numberOf(ride.key))) && common.length === 1 && common[0] === (span.y + 1) * w + span.x && ride.plot && plotCells(ride, w, ride.plot.body).includes(common[0])) {
+		if (crosses(span, ride, w)) {
 			linked = true
 			continue
 		}
@@ -189,55 +220,36 @@ export function parkConflict(preset: Preset, terrain: TerrainEdits | undefined, 
 
 export function extendPark(preset: Preset, terrain: TerrainEdits | undefined, tiles: Ride[], index: number, start: number, end: number): Ride | string {
 	const tile = tiles[index]!
-	const { h, w } = preset
+	const { w } = preset
 	const gate = plotCells(tile, w, tile.plot!.gate)
 	const body = plotCells(tile, w, tile.plot!.body)
-	if (!body.includes(start))
-		return '请从原轨道或区域内开始拖选。'
 	const track = parkKind(tile.key) === 'track'
-	const left = Math.min(start % w, end % w)
-	const right = Math.max(start % w, end % w)
-	const top = Math.floor(Math.min(start, end) / w)
-	const bottom = Math.floor(Math.max(start, end) / w)
-	if (left === right || top === bottom)
-		return '选区宽高都至少为 2 格。'
-	const patch: number[] = []
-	for (let y = top; y <= bottom; y++) {
-		for (let x = left; x <= right; x++) {
-			if (!track || x === left || x === right || y === top || y === bottom)
-				patch.push(y * w + x)
-		}
-	}
 	const other = tiles.filter((_, i) => i !== index)
+	// Matching rides contribute contacts and forbidden passages, never course nodes.
+	const matching = other.filter(t => t.key === tile.key && t.plot)
+	const patch = parkPatch(preset, body, start, end, track, matching.flatMap(t => plotCells(t, w, t.plot!.body)))
+	if (typeof patch === 'string')
+		return patch
 	const taken = new Set([...gate, ...other.flatMap(t => plotCells(t, w))])
-	if (!track) {
-		const old = new Set(body)
-		let hits = 0
-		for (const i of patch) {
-			if (i !== start)
-				hits += [i, i - w, i + w, ...(i % w ? [i - 1] : []), ...(i % w < w - 1 ? [i + 1] : [])].filter(j => old.has(j)).length
-		}
-		if (hits < 3)
-			return '选区与原区域接触不足，请多选几格。'
-	}
 	if (patch.some(i => taken.has(i) || !developed(preset, i, terrain)))
 		return '选区经过未开拓地块、其他设施或出入口。'
-	const next = track ? parkOutline(body, start, end, w, h, tile.key === parade, gate, tile.direction) : [...body, ...patch]
+	const next = track
+		? tracePark(preset, body, patch, tile.key === parade, [...gate, ...matching.flatMap(t => plotCells(t, w, t.plot!.gate))], tile.direction)
+		: [...new Set([...body, ...patch])]
 	if (typeof next === 'string')
 		return next
-	const unique = [...new Set(next)]
-	if (gate.some(i => unique.includes(i)))
+	if (gate.some(i => next.includes(i)))
 		return '轮廓与出入口冲突。'
-	if (body.some(i => taken.has(i) && !unique.includes(i)))
+	if (other.some(t => crosses(t, tile, w) && !next.includes((t.y + 1) * w + t.x)))
 		return '请先移开轨道上的桥或看台。'
-	const all = [...unique, ...gate]
+	const all = [...next, ...gate]
 	const xs = all.map(i => i % w)
 	const ys = all.map(i => Math.floor(i / w))
 	const x = Math.min(...xs)
 	const y = Math.min(...ys)
 	const width = Math.max(...xs) - x + 1
 	const local = (i: number) => (Math.floor(i / w) - y) * width + i % w - x
-	const result = { ...tile, h: Math.max(...ys) - y + 1, plot: { body: unique.map(local), gate: gate.map(local) }, w: width, x, y }
+	const result = { ...tile, h: Math.max(...ys) - y + 1, plot: { body: next.map(local), gate: gate.map(local) }, w: width, x, y }
 	if (!validPlot(result))
 		return '扩建后的轮廓不完整，请重新选择范围。'
 	return parkConflict(preset, terrain, other, result) ?? result

@@ -1,14 +1,141 @@
+import type { CatalogType, LayoutFile, LayoutTile } from '@kairopedia/schema'
+
 import { mkdir, mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promises'
 import os from 'node:os'
 import path from 'node:path'
 
-import { catalogFileSchema, gameBasicsSchema } from '@kairopedia/schema'
+import { catalogFileSchema, gameBasicsSchema, layoutFileSchema } from '@kairopedia/schema'
+import { parkTemplate } from '@kairopedia/schema/grid'
 import { describe, expect, it, vi } from 'vitest'
 
-import { GAMES_DIR, validateGamesDir } from '../src/validate.ts'
+import { GAMES_DIR, layoutIssues, validateGamesDir } from '../src/validate.ts'
 
 // Loading every game takes seconds on a slow CI runner, so the tests share one copy.
 const repository = await validateGamesDir(GAMES_DIR)
+
+describe('layoutIssues', () => {
+	function check(game: string, preset: string | undefined, tiles: LayoutTile[], edits: Partial<Pick<LayoutFile, 'terrain' | 'zones'>> = {}) {
+		const bundle = repository.bundles.find(bundle => bundle.game.id === game)!
+		const { h, w } = preset ? bundle.game.layoutPresets!.find(map => map.id === preset)! : { h: 8, w: 8 }
+		const layout = layoutFileSchema.parse({
+			credit: { author: 'test', permission: 'own' },
+			game,
+			grid: { h, w },
+			id: 'test',
+			preset,
+			tiles,
+			title: { 'zh-Hans': '布局' },
+			...edits,
+		})
+		return layoutIssues(layout, bundle)
+	}
+
+	function marker(type: CatalogType, id: string, x = 0, y = 0): LayoutTile {
+		return { h: 1, ref: { id, type }, w: 1, x, y }
+	}
+
+	it('allows touching zones and restricts only apartments to the floors used by room combos', () => {
+		const game = 'dream-house-days'
+		const tiles = [{ h: 1, label: '自定义标记', w: 1, x: 0, y: 0 }]
+		const room = { h: 2, id: 'a', w: 2, x: 0, y: 0 }
+		const next = { ...room, id: 'b', x: 2 }
+		expect(check(game, undefined, tiles, { zones: [room, { ...next, x: 1 }] })).toEqual([expect.stringContaining('overlaps zone')])
+		const combos = repository.bundles.find(bundle => bundle.game.id === game)!.combos!
+		const floors = new Set(combos.combos.flatMap(combo => combo.floor ? [combo.floor.id] : []))
+		expect(floors.size).toBe(12)
+		const zones = (id: string) => [room, { ...next, floor: { id, type: 'facility' as const } }]
+		for (const id of floors)
+			expect(check(game, undefined, tiles, { zones: zones(id) }), id).toEqual([])
+		expect(check(game, undefined, tiles, { zones: zones('chip-17') })).toEqual([expect.stringContaining('not an apartment floor')])
+		expect(check('dream-park-story', undefined, tiles, { zones: zones('facility-3') })).toEqual([])
+	})
+
+	it('checks balcony flooring against the selected room and the furniture it supports', () => {
+		const zones = [{ floor: { id: 'chip-38', type: 'facility' as const }, h: 2, id: 'balcony', w: 2, x: 2, y: 2 }]
+		const rack = { ...marker('facility', 'chip-142', 2, 2), h: 2, w: 2 }
+		const game = 'dream-house-days'
+		expect(check(game, 'room-4', [rack], { zones })).toEqual([expect.stringContaining('no space for floor')])
+		expect(check(game, 'room-8', [rack])).toEqual([expect.stringContaining('incompatible terrain')])
+		expect(check(game, 'room-8', [rack], { zones })).toEqual([])
+		expect(check(game, 'room-8', [marker('facility', 'chip-71', 2, 2)], { zones })).toEqual([expect.stringContaining('incompatible terrain')])
+	})
+
+	it('distinguishes legacy planet ground markers from buildings on edited ground', () => {
+		const ground = marker('facility', 'facility-c48', 23, 23)
+		const building = marker('facility', 'facility-c116', 23, 23)
+		const planet = (tile: LayoutTile, terrain?: LayoutFile['terrain']) => check('final-frontier-story', 'planet-0', [tile], { terrain })
+		expect(planet(ground)).toEqual([])
+		expect(planet(building, { 759: 2 })).toEqual([])
+		for (const code of [2, 48])
+			expect(planet(ground, { 759: code })).toEqual([expect.stringContaining('duplicates a ground edit')])
+	})
+
+	it('checks the default floor above a cave but keeps an existing stair as a source of access', () => {
+		const game = 'cavern-adventurers'
+		for (const code of [98, 99, 100])
+			expect(check(game, 'cave-2', [], { terrain: { 12: code } })).toEqual([expect.stringContaining('adjacent floors')])
+		expect(check(game, 'cave-2', [], { terrain: { 12: 6 } })).toEqual([])
+		for (const id of [221, 222, 266])
+			expect(check(game, 'cave-2', [marker('facility', `facility-${id}`, 20)])).toEqual([expect.stringContaining('上方')])
+		expect(check(game, 'cave-2', [marker('facility', 'facility-223', 20)])).toEqual([])
+		expect(check(game, 'cave-25', [marker('facility', 'facility-221', 18)], { terrain: { 5: 5 } })).toEqual([])
+	})
+
+	it('uses one cell for variable-size pieces unless the layout records a real attraction plot', () => {
+		const ride = marker('facility', 'facility-3')
+		const lift = marker('facility', 'facility-l0', 36, 36)
+		for (const [game, preset, tile] of [['dream-park-story', undefined, ride], ['shiny-ski-resort', 'slope-0', lift]] as const) {
+			expect(check(game, preset, [tile])).toEqual([])
+			expect(check(game, preset, [{ ...tile, w: 2 }])).toEqual([expect.stringContaining('1×1 without a plot')])
+		}
+		const { h, plot, w } = parkTemplate('facility:facility-3')!
+		expect(check('dream-park-story', undefined, [{ ...ride, h, plot, w }])).toEqual([])
+	})
+
+	it('checks unique products and shelf temperatures across rows, not on the store floor', () => {
+		const game = 'convenience-stories'
+		const cold = marker('product', 'product-1')
+		const frozen = marker('product', 'product-p59')
+		const mixed = [cold, marker('product', 'product-3', 0, 1)]
+		expect(check(game, 'shelf-xl', [cold, { ...cold, y: 1 }])).toEqual([expect.stringContaining('duplicates a product')])
+		expect(check(game, 'shelf-xl', mixed)).toContainEqual(expect.stringContaining('温度'))
+		expect(check(game, 'shelf-xl', [cold, marker('product', 'product-4', 0, 1)])).toEqual([])
+		expect(check(game, undefined, mixed)).toEqual([])
+		expect(check(game, 'freezer-s', [cold])).toEqual([expect.stringContaining('冷冻柜')])
+		expect(check(game, 'freezer-s', [frozen])).toEqual([])
+		expect(check(game, 'shelf-m', [frozen])).toEqual([expect.stringContaining('冷冻商品')])
+		const shelf = { h: 1, label: '自定义货柜', w: 1, x: 0, y: 0 }
+		expect(check(game, 'store-1-0', [shelf])).toEqual([])
+		expect(check(game, 'store-1-0', [{ ...cold, ...shelf }])).toEqual([expect.stringContaining('product as a store shelf')])
+	})
+
+	it('checks the second facing of a turned port against the correct coastline', () => {
+		const port = { ...marker('facility', 'facility-f19'), h: 3, w: 3 }
+		const north = { ...port, x: 44, y: 53 }
+		const west = { ...port, x: 53, y: 48 }
+		const island = (tile: LayoutTile) => check('tropical-resort-story', 'south-0', [tile])
+		expect(island({ ...north, turned: true })).toEqual([])
+		expect(island(north)).toEqual([expect.stringContaining('港口')])
+		expect(island(west)).toEqual([])
+		expect(island({ ...west, turned: true })).toEqual([expect.stringContaining('港口')])
+	})
+
+	it('only auto-faces machines when the direction was omitted', () => {
+		const machine = marker('equipment', 'equipment-26')
+		const next = { ...machine, x: 1 }
+		const arcade = (tiles: LayoutTile[]) => check('pocket-arcade-story', 'arcade-0', tiles)
+		expect(arcade([machine, next])).toEqual([])
+		expect(arcade([{ ...machine, direction: 0 }, next])).toContainEqual(expect.stringContaining('机台正面'))
+		expect(arcade([next, { ...machine, turned: true }])).toContainEqual(expect.stringContaining('已有机台'))
+	})
+
+	it('checks the stair approach without requiring a second station floor', () => {
+		const stair = { ...marker('facility', 'facility-c13', 6, 6), h: 2, w: 2 }
+		const station = (tile: LayoutTile) => check('station-manager', 'healthy-hills-2f-3', [tile, { h: 1, label: '入口', w: 1, x: 8, y: 6 }])
+		expect(station(stair)).toEqual([])
+		expect(station({ ...stair, turned: true })).toEqual([expect.stringContaining('本层')])
+	})
+})
 
 describe('validateGamesDir', () => {
 	it('validates the repository dataset with zero issues', async () => {

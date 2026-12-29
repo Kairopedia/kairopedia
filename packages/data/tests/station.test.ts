@@ -1,9 +1,10 @@
 import type { Piece } from '@kairopedia/schema/grid'
 
-import { stationError, stationFootprints, stationLimits, stationMap, stationSections } from '@kairopedia/schema/grid'
+import { alignedLift, stationError, stationFootprints, stationLimits, stationMap, stationSections, structureError, validPlatforms } from '@kairopedia/schema/grid'
 import { describe, expect, it } from 'vitest'
 
 import catalog from '../games/station-manager/facility.json'
+import game from '../games/station-manager/game.json'
 import { floors } from '../src/maps/floors.ts'
 
 const maps = floors['station-manager']!
@@ -16,6 +17,27 @@ describe('station sections', () => {
 			expect(stationMap(preset, stationSections(preset))).toEqual(preset)
 		expect(stationSections(ground)).toEqual([{ kind: 'D', left: 0, right: 0 }])
 		expect(stationLimits(ground)).toEqual({ left: 1, right: 2 })
+	})
+
+	it('limits platforms per station, counting the starting platform even before visiting 1F', () => {
+		const full = maps.filter(p => p.id.endsWith(`-${(p.h - 1) / 5}`)).map((preset) => {
+			const sections = stationSections(preset)
+			for (const [i, section] of sections.entries())
+				section.kind = i === 0 ? 'D' : 'U'
+			return { preset, sections }
+		})
+		for (const boards of Map.groupBy(full, b => b.preset.layer!.slice(0, -3)).values()) {
+			const first = boards.find(b => b.preset.layer!.endsWith('-1f'))!
+			const others = boards.filter(b => b !== first)
+			const anotherStation = maps.find(p => p.id.endsWith('-1f-0') && p.layer !== first.preset.layer)!
+			expect(validPlatforms(boards, maps)).toBe(false)
+			expect(validPlatforms([{ preset: anotherStation }, ...boards], maps)).toBe(false)
+			expect(validPlatforms(others, others.map(b => b.preset))).toBe(true)
+			expect(validPlatforms([{ preset: first.preset }, ...others], maps)).toBe(true)
+			first.sections.at(-1)!.kind = 'F'
+			expect(validPlatforms(boards, [first.preset])).toBe(true)
+		}
+		expect(validPlatforms([{}, ...full], maps)).toBe(true)
 	})
 
 	it('fills only the shared width of U/D and keeps both platform fixtures', () => {
@@ -65,11 +87,13 @@ describe('station connections', () => {
 
 	it('checks both landings and disallows standalone upper ends', () => {
 		for (const id of [13, 305, 124]) {
+			expect(game.layoutSkip).not.toContain(piece(id).key)
 			expect(stationError(empty, empty, piece(id))).toBeUndefined()
 			expect(stationError(empty, undefined, piece(id))).toBeTruthy()
 			expect(stationError({ preset: ground, tiles: [] }, empty, piece(id))).toContain('本层')
 		}
 		for (const id of [14, 306]) {
+			expect(game.layoutSkip).toContain(piece(id).key)
 			expect(stationFootprints(piece(id))).toBeUndefined()
 			expect(stationError(empty, empty, piece(id))).toBeTruthy()
 		}
@@ -98,5 +122,38 @@ describe('station connections', () => {
 		expect(stationError(existing, empty, piece(124, 1))).toBeTruthy()
 		expect(stationError(existing, empty, { ...lift, x: 7 })).toBeTruthy()
 		expect(stationError(empty, { preset: ground, tiles: [] }, { ...lift, y: 2 })).toContain('站台边缘')
+	})
+
+	it.each([1, 2])('checks both the selected and aligned upper cells for lift direction %i', (direction) => {
+		const lift = piece(124, direction)
+		const floor = (name: string, tiles: Piece[] = []) => ({ preset: maps.find(p => p.id === `west-meadows-${name}-3`)!, tiles })
+		const check = (selected: Piece, upper: Piece[], lower = [lift]) => {
+			const plan = { ...floor('1f'), layers: [floor('b1', lower), floor('2f', upper), floor('3f')] }
+			return structureError(plan, maps, alignedLift(plan, selected))
+		}
+		const machine = { ...piece(111), h: 1, w: 1 }
+		for (const x of [5, 6]) {
+			for (const y of [5, 6]) {
+				const selected = { ...lift, x, y }
+				expect(check(selected, [])).toBeUndefined()
+				expect(check(selected, [{ ...machine, x, y }])).toBeTruthy()
+				expect(check(selected, [{ ...machine, x: 7, y: 7 }])).toBeTruthy()
+				expect(check({ ...selected, direction: 3 - direction }, [])).toBeTruthy()
+				expect(check(selected, [lift])).toBeTruthy()
+				expect(Boolean(check(selected, [lift], []))).toBe(x !== 6 || y !== 6)
+			}
+		}
+	})
+
+	it('does not snap past the edge of an upper floor or another stair landing', () => {
+		const bottom = maps.find(p => p.id === 'healthy-hills-1f-3')!
+		const top = maps.find(p => p.id === 'healthy-hills-3f-3')!
+		for (const x of [1, 8]) {
+			const lift = { ...piece(124, 1), x }
+			const tiles = x === 1 ? [] : [{ ...piece(13, 3), x: 3 }]
+			const plan = { ...empty, layers: [{ preset: bottom, tiles: [lift] }, { preset: top, tiles: [] }], tiles }
+			expect(structureError(plan, maps, lift)).toBeUndefined()
+			expect(structureError(plan, maps, alignedLift(plan, { ...lift, x: x - 1 }))).toBeTruthy()
+		}
 	})
 })

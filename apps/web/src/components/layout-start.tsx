@@ -10,14 +10,17 @@ import { useMemo, useState } from 'react'
 import { BoardPreview } from '@/components/layout-board'
 import { Recipe } from '@/components/layout-goals'
 import { MapPicker, PlannerSelect } from '@/components/layout-maps'
-import { firstPlan, floorsOf, freshPlan, goalStates, hasRoom, isHarmful, piecesOn, titleOf, unitOf } from '@/lib/layout-game'
+import { conflictsOn, firstPlan, floorsOf, freshPlan, goalStates, hasRoom, isHarmful, pieceCounts, piecesOn, titleOf, unitOf } from '@/lib/layout-game'
 import { decodePlan } from '@/lib/layout-plan'
 import { visibleTerrain } from '@/lib/layout-terrain'
 import { groundLegend } from '@/lib/layout-view'
 import { formatDate } from '@/lib/site'
 
 function Snapshot({ game, look, plan }: { game: PlannerGame, look: Look, plan: PlannerPlan }) {
-	const terrain = useMemo(() => visibleTerrain(plan), [plan])
+	const terrain = useMemo(() => {
+		const conflicts = conflictsOn(game, plan)
+		return visibleTerrain({ ...plan, tiles: plan.tiles.filter(tile => !conflicts.has(tile)) })
+	}, [game, plan])
 	const legend = useMemo(() => groundLegend(terrain, true), [terrain])
 	return <BoardPreview board={plan} grid={plan.grid} legend={legend} look={look} pieces={piecesOn(game, plan)} terrain={terrain} />
 }
@@ -25,9 +28,9 @@ function Snapshot({ game, look, plan }: { game: PlannerGame, look: Look, plan: P
 /** How much a plan holds, over all its floors. */
 function describe(game: PlannerGame, plan: PlannerPlan) {
 	const boards = floorsOf(plan)
-	const count = boards.reduce((sum, board) => sum + board.tiles.length, 0)
+	const counts = [...pieceCounts(game, boards)].flatMap(([unit, count]) => count ? [`${count} ${unit}`] : [])
 	const done = boards.reduce((sum, board) => sum + goalStates(game, board).filter(({ kind }, i) => kind === 'done' && !isHarmful(game.goals[i]!)).length, 0)
-	return [`${count} ${unitOf(game, plan)}`, done > 0 && `已成立 ${done} 组`].filter(Boolean).join(' · ')
+	return [counts.join(' · ') || `0 ${unitOf(game, plan)}`, done > 0 && `已成立 ${done} 组`].filter(Boolean).join(' · ')
 }
 
 function ago(time: number) {

@@ -1,7 +1,7 @@
 import type { Game } from '@kairopedia/schema'
 
 import { gameSchema } from '@kairopedia/schema'
-import { covers, findStranded, stepOf, structureError, terrainAllows } from '@kairopedia/schema/grid'
+import { covers, findStranded, losesShore, stepOf, structureError, terrainAllows } from '@kairopedia/schema/grid'
 import { describe, expect, it } from 'vitest'
 
 import { regions } from '../src/maps/regions.ts'
@@ -165,6 +165,13 @@ describe('roads and shores of the tropical resort', () => {
 		expect(stranded('south-0', facility(29, 44, 43), facility(49, 45, 43))).toEqual([1])
 	})
 
+	it('lets visitors through a flower arch on land but not across open water', () => {
+		const cottage = facility(56, 56, 49, [1, 2], 3)
+		expect(stranded('south-0', bench, facility(103, 44, 44))).toEqual([])
+		expect(stranded('south-0', cottage, facility(17, 55, 50))).toEqual([])
+		expect(stranded('south-0', cottage, facility(103, 55, 50))).toEqual([0])
+	})
+
 	it('looks for the road in front of the doors', () => {
 		// The road at (45, 50) ends in the grass. Swimwear opens on the left, the store on the right, the cottage on both.
 		const opens = (id: number, x: number) => stranded('south-0', facility(id, x, 51, [2, 1], 0)).length === 0
@@ -211,6 +218,29 @@ describe('roads and shores of the tropical resort', () => {
 		expect(sites([[44, 52], [44, 53], [44, 54], [53, 48]], 0)).toEqual([false, true, false, false])
 		// These channels are as wide as a port, which leaves no land for its door.
 		expect([refusal('south-6', facility(19, 35, 48, [3, 3], 3)), refusal('south-6', facility(19, 44, 35, [3, 3], 0))]).not.toContain(undefined)
+	})
+
+	it('does not count a conflicting walkway when moving or removing sand that keeps a port in the shallows', () => {
+		const island = map('south-0')
+		const walkway = facility(1, 56, 45)
+		const sand = facility(22, 56, 44)
+		const port = facility(19, 53, 44, [3, 3], 3)
+		const tiles = [walkway, sand, port]
+		const conflicts = new Set([walkway])
+		expect(refusal('south-0', walkway, sand, port)).toContain('海面')
+		expect(refusal('south-0', port, sand)).toBeUndefined()
+		expect(losesShore(island, tiles, 1, undefined, conflicts)).toBe(true)
+		expect(losesShore(island, tiles, 1, facility(22, 58, 58), conflicts)).toBe(true)
+		expect(losesShore(island, tiles, 0, undefined, conflicts)).toBe(false)
+		expect(losesShore(island, [sand, port], 0, undefined, new Set([port]))).toBe(false)
+	})
+
+	it('keeps inland buildings off the sea even when sand surrounds their footprint', () => {
+		const sand = [facility(22, 38, 16), facility(22, 39, 16), facility(22, 39, 17)]
+		// Only the walkway reclaims the last sea cell at (38, 17) under the top right corner.
+		expect(refusal('rolling', facility(1, 38, 17), ...sand)).toBeUndefined()
+		for (const [id, w, h] of [[28, 3, 2], [37, 3, 3], [39, 2, 1], [40, 2, 2], [52, 2, 1], [78, 2, 1]] as const)
+			expect(refusal('rolling', facility(id, 39 - w, 17, [w, h], 2), ...sand), `${id}`).toContain('海面')
 	})
 
 	it('keeps bridges off the grass, and walkways and hotels off the shore', () => {

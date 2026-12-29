@@ -50,6 +50,25 @@ it('requires unique floors and one ship length even behind a custom grid', () =>
 	expect(decodePlan(encodePlan({ ...town, layers: [town] }, undefined), townMaps, undefined)).toBeNull()
 })
 
+it('only imports reclaimed land in open areas and requires an area list', () => {
+	const preset = regions['dream-town-island']![0]!
+	const open = preset.areas!.map(area => area.id)
+	const read = (o: unknown) => decodePlan(btoa(JSON.stringify({ e: [[0, 1, 0]], g: [preset.w, preset.h], o, p: preset.id, t: [], v: 1, z: [] })), [preset], undefined)
+	expect(read(open)?.terrain).toEqual({ 0: 0 })
+	expect(read([])).toBeNull()
+	expect(read(open.join(','))).toBeNull()
+})
+
+it('rejects roads on corner slopes and water on straight slopes', () => {
+	for (const [preset, i, code] of [[towns['oh-edo-towns']![0]!, 44, 108], [towns['venture-towns']![0]!, 0, 132]] as const) {
+		const read = (value: number) => decodePlan(encodePlan({ ...board(preset), terrain: { [i]: value } }, undefined), [preset], undefined)
+		expect(read(code)).toBeNull()
+		expect(read(201)).toBeNull()
+		expect(read(104)).not.toBeNull()
+		expect(read(220)).not.toBeNull()
+	}
+})
+
 it('rejects isolated development but accepts connected roads in either index order', () => {
 	const maps = regions['dream-park-story']!
 	const grow = board(maps.find(p => p.id === 'park-grow')!)
@@ -126,6 +145,20 @@ it('preserves the gate and usable interior when extending and sharing a ride', (
 	const reversed = changeBoard({ ...plan, tiles: [span, extended] }, full, full, undefined)
 	expect(reversed.tiles).toHaveLength(2)
 	expect(reversed.tiles).toEqual(changeBoard(plan, full, full, undefined).tiles)
+	const interior = { ...tile, key: 'facility:facility-14', x: 7, y: 6 }
+	const custom = changeBoard({ ...plan, tiles: [...plan.tiles, interior] }, plan.grid, undefined, undefined)
+	const saved = decodePlan(encodePlan(custom, undefined), maps, undefined)!
+	expect(changeBoard(saved, preset, preset, undefined).tiles).toEqual(expect.arrayContaining([extended, span, interior]))
+})
+
+it('allows a themed area to be grabbed on its edge but not by its interior or entrance', () => {
+	const plan = board(regions['dream-park-story']![0]!)
+	const pool = parkTemplate('facility:facility-21')!
+	const grip = (x: number, y: number) => moveRestriction(plan, pool.key, { tile: pool, x, y })
+	expect(grip(0.9, 2.1)).toBeUndefined()
+	expect(grip(2.5, 5.9)).toBeUndefined()
+	expect(grip(1, 2.1)).toContain('边缘')
+	expect(grip(2.5, 6)).toContain('出入口')
 })
 
 it('expands a custom ride marker into the actual track and entrance on arrival', () => {
@@ -180,6 +213,17 @@ it('repaves known ground beneath a building without replacing or flooding it', (
 	expect(fits(built, { ...cell, key: 'facility:facility-c48' })).toBe(false)
 })
 
+it('reads legacy planet ground as paint without overwriting another edit', () => {
+	const maps = regions['final-frontier-story']!
+	const ground = { ...tile, key: 'facility:facility-c48', x: 23, y: 23 }
+	const plan = { ...board(maps[0]!), tiles: [ground] }
+	const read = (value: Parameters<typeof encodePlan>[0]) => decodePlan(encodePlan(value, undefined), maps, undefined)
+	expect(read(plan)).toMatchObject({ terrain: { 759: 48 }, tiles: [] })
+	expect(read({ ...plan, terrain: { 759: 2 } })).toBeNull()
+	expect(read({ ...plan, tiles: [ground, { ...ground, key: 'facility:facility-c116' }] })).toBeNull()
+	expect(read({ ...plan, preset: undefined })?.tiles).toEqual([ground])
+})
+
 it('restores repaved water and land on an explored planet', () => {
 	const maps = regions['final-frontier-story']!
 	const plan = { ...board(maps.at(-1)!), terrain: { 66: 18, 1023: 192 }, tiles: [] }
@@ -187,6 +231,26 @@ it('restores repaved water and land on an explored planet', () => {
 	const building = { ...tile, key: 'facility:facility-c21' }
 	expect(fits(saved, building)).toBe(true)
 	expect(fits(saved, { ...building, x: 31, y: 31 })).toBe(false)
+	const crossing = { ...tile, key: 'facility:facility-c87' }
+	const water = { ...board(maps.at(-1)!), tiles: [crossing] }
+	const grass = { ...tile, key: 'facility:facility-c18' }
+	expect(fits(water, crossing, 0)).toBe(true)
+	expect(fits(water, grass)).toBe(true)
+	expect(putDown(water, grass)).toMatchObject({ terrain: { 66: 18 }, tiles: [crossing] })
+})
+
+it('blocks a smaller station stage that leaves the stair in place but removes its approach', () => {
+	const maps = floors['station-manager']!
+	const floor = (name: string) => maps.find(preset => preset.id === `healthy-hills-${name}`)!
+	const stair = { direction: 1, h: 2, key: 'facility:facility-c13', w: 2, x: 6, y: 2 }
+	const upper = { ...board(floor('2f-1')), tiles: [] }
+	const plan = { ...board(floor('1f-1')), layers: [upper], tiles: [stair] }
+	expect(fits(plan, stair, 0, maps)).toBe(true)
+	for (const stage of ['1f-0', '1f-2']) {
+		const next = changeBoard(plan, floor(stage), floor(stage), undefined, undefined, maps)
+		expect(next.tiles).toEqual([stair])
+		expect(blocksLowerFloor(next, maps, plan)).toBe(stage === '1f-0')
+	}
 })
 
 it('keeps an empty upper station floor and a facing across switches and sharing', () => {
@@ -471,8 +535,10 @@ it('restores the actual lower ground after sharing an opening', () => {
 	expect(restored.layers?.[0]?.terrain).toEqual(terrain)
 })
 
-it('keeps both cells of a clothier pair together', () => {
-	const preset = floors['pocket-clothier']!.find(p => p.marks?.some(m => m.label === '双格位'))!
+it('starts the second clothier floor on its own layout and keeps its double slots together', () => {
+	const [first, second] = plannerMaps(floors['pocket-clothier']!)
+	const preset = sameStage(second!, first!.stages[0]!.label)
+	expect(preset.id).toBe('shop-2f')
 	const { x, y } = preset.marks!.find(m => m.label === '双格位')!
 	const plan = { ...board(preset), tiles: [] }
 	expect(fits(plan, { ...tile, x, y })).toBe(false)
@@ -562,6 +628,39 @@ it('checks both sides of the apartment corridor boundary', () => {
 	expect(fits(plan, corridor)).toBe(true)
 	expect(fits(plan, { ...corridor, w: 2 })).toBe(false)
 	expect(fits(plan, { ...corridor, key: 'facility:chip-252', w: 2 })).toBe(true)
+})
+
+it('applies balcony permissions to the actual outdoor cells after laying a DX floor', () => {
+	const preset = floors['dream-house-days']!.find(room => room.id === 'room-8')!
+	const plan = { ...board(preset), tiles: [] }
+	const room = { ...plan, zones: [{ floorKey: 'facility:chip-38', h: 14, label: '公寓', w: 6, x: 2, y: 2 }] }
+	const rack = { ...tile, h: 2, key: 'facility:chip-142', w: 2 }
+	expect(fits(plan, rack)).toBe(false)
+	expect(fits(room, rack)).toBe(true)
+	// A vase still belongs indoors, even inside the same drawn rectangle.
+	expect(fits(room, { ...tile, key: 'facility:chip-71', y: 8 })).toBe(true)
+	for (const id of [105, 106, 71])
+		expect(fits(room, { ...tile, key: `facility:chip-${id}` })).toBe(id !== 71)
+	expect(visibleTerrain(room)?.marks).toContainEqual({ label: '阳台', x: 2, y: 2 })
+})
+
+it('allows catalog roads on straight Edo slopes and replaces them when building or clearing', () => {
+	const maps = towns['oh-edo-towns']!
+	const plan = { ...board(maps.find(town => town.id === 'heibon')!), tiles: [] }
+	const well = { ...tile, key: 'facility:facility-33', x: 7, y: 0 }
+	for (const id of [120, 121, 123, 124, 125]) {
+		const road = { ...well, key: `facility:facility-${id}` }
+		expect(fits(plan, { ...road, x: 6 })).toBe(true)
+		expect(fits(plan, { ...road, x: 6, y: 7 })).toBe(false)
+		expect(fits(plan, { ...road, x: 12 })).toBe(false)
+		expect(fits(plan, road)).toBe(true)
+		const paved = putDown(plan, road)
+		expect(paved.tiles).toEqual([road])
+		expect(fits(paved, well)).toBe(true)
+		expect(putDown(paved, well).tiles).toEqual([well])
+		expect(terrainChange(paved, 'clear', road, maps)).toMatchObject({ tiles: [] })
+	}
+	expect(fits(plan, { ...well, x: 6 })).toBe(false)
 })
 
 it('uses edited town ground for roads, water, slopes and multi-cell buildings', () => {

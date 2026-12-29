@@ -1,13 +1,19 @@
 import type { ComboRange } from '@kairopedia/schema'
 
 import type { PlannerCombo } from '@/lib/layout-combos'
+import type { PlannerPlan } from '@/lib/layout-plan'
 
-import { existsSync, readdirSync, readFileSync } from 'node:fs'
-import path from 'node:path'
-
+import { loadAllGames } from '@kairopedia/data'
+import { createElement } from 'react'
+import { renderToStaticMarkup } from 'react-dom/server'
 import { expect, it } from 'vitest'
 
+import { floors } from '../../../packages/data/src/maps/floors.ts'
+import { Results } from '@/components/layout-goals'
+import { COMBO_RATING_LABELS } from '@/lib/i18n'
+import { hasPlanner, plannerProps } from '@/lib/layout-catalog'
 import { findCombos, groupGoals, previewCombos, rangeBox, trackGoals } from '@/lib/layout-combos'
+import { conflictsOn, goalStates, isHarmful, piecesOn, plannerGame, readTarget } from '@/lib/layout-game'
 
 const text = { source: 'test', text: 'test' }
 const square = (side: number): ComboRange => ({ kind: 'square', side, ...text })
@@ -46,9 +52,13 @@ it('counts separate chains independently of the number of other chains', () => {
 it('shares offices across alternatives without stranding both hotels', () => {
 	const tiles = [...'thooht'].map((key, x) => tile(key, x, 0))
 	const variants = ['ooh', 'oth', 'toh', 'tth'].map(keys => ({ ...combo(...keys), id: 'street-8' }))
+	const crowded = [tile('h', 3, 4), tile('h', 2, 1), tile('h', 0, 3), tile('t', 3, 3), tile('o', 2, 3), tile('t', 1, 2), tile('o', 1, 3), tile('o', 2, 4), tile('t', 3, 0)]
 	for (const recipes of [variants, variants.toReversed()]) {
 		const found = findCombos({ tiles, zones: [] }, recipes, square(3))
 		expect(found.map(group => group.members.toSorted()).toSorted()).toEqual([[0, 1, 2], [3, 4, 5]])
+		const groups = findCombos({ tiles: crowded, zones: [] }, recipes, square(3))
+		expect(groups).toHaveLength(3)
+		expect(new Set(groups.flatMap(group => group.members)).size).toBe(9)
 	}
 })
 
@@ -199,15 +209,179 @@ it('offers the variants of one combo as a single goal', () => {
 	expect(groupGoals([variant('卧室', 'bed', 'lamp'), { ...variant('卧室', 'bed', 'rug'), bonus: '+1' }])).toHaveLength(2)
 })
 
-const root = path.join(import.meta.dirname, '../../../packages/data/games')
-const read = (...parts: string[]) => JSON.parse(readFileSync(path.join(root, ...parts), 'utf8'))
-const id = (ref: { id: string, type: string }) => `${ref.type}:${ref.id}`
+const games = (await loadAllGames()).filter(hasPlanner).map(bundle => ({ layouts: bundle.layouts, props: plannerProps(bundle) }))
 
 function gameCombo(game: string, comboId: string) {
-	const { items, rating } = read(game, 'combos.json').combos.find((item: { id: string }) => item.id === comboId)
-	const target: PlannerCombo = { id: comboId, keys: items.map(id), rating }
-	return { range: read(game, 'game.json').comboRange as ComboRange, target }
+	const { props } = games.find(({ props }) => props.id === game)!
+	return { range: props.range!, target: props.combos.find(combo => combo.id === comboId)! }
 }
+
+function expandedResult(plan: PlannerPlan, combos: PlannerCombo[], range: ComboRange) {
+	const game = plannerGame({
+		accent: 'amber',
+		combos,
+		copyright: '',
+		floorKeys: [],
+		id: 'test',
+		links: [],
+		name: 'test',
+		pieces: combos.flatMap(({ floorKey }) => floorKey ? [{ h: 1, key: floorKey, label: floorKey, size: '1×1', w: 1 }] : []),
+		presets: [],
+		range,
+		ratingLabels: COMBO_RATING_LABELS,
+		references: [],
+	})
+	return renderToStaticMarkup(createElement(Results, {
+		cost: '',
+		focused: 0,
+		game,
+		look: 'text',
+		onArrange: () => undefined,
+		onFocus: () => undefined,
+		onHold: () => undefined,
+		plan,
+		states: trackGoals(plan, game.goals, range),
+	}))
+}
+
+it('never loses a bamboo trio by mirroring the court or adding a bamboo in Basketball Club Story', () => {
+	const { range, target } = gameCombo('basketball-club-story', 'great-c62')
+	for (const [rows, count] of [['####/##../#.#./#...', 3], ['####/#.../#.##/####', 4], ['####/#.../####/####', 4]] as const) {
+		const court = rows.split('/').flatMap((row, y) => [...row].flatMap((cell, x) => cell === '#' ? [tile(target.keys[0]!, x + 8, y + 11)] : []))
+		for (const tiles of [court, court.toReversed(), court.map(piece => ({ ...piece, x: 19 - piece.x }))]) {
+			const groups = members(range, target, tiles)
+			expect(groups).toHaveLength(count)
+			expect(new Set(groups.flat()).size).toBe(3 * count)
+		}
+	}
+})
+
+it('does not strand the fifth pair of doughnut stands in Shiny Ski Resort', () => {
+	const { range, target } = gameCombo('shiny-ski-resort', 'good-facility-m229-facility-m229')
+	const sites = [[5, 9], [6, 10], [4, 9], [5, 10], [2, 10], [2, 11], [5, 8], [6, 9], [2, 12], [3, 9]] as const
+	const groups = members(range, target, sites.map(([x, y]) => tile(target.keys[0]!, x, y)))
+	expect(groups).toHaveLength(5)
+	expect(new Set(groups.flat()).size).toBe(10)
+})
+
+it('counts shared Health Street pieces once but keeps both recipe IDs locatable', () => {
+	const { range, target } = gameCombo('venture-towns', 'street-1')
+	const inn = gameCombo('venture-towns', 'street-1-alt').target
+	const [clinic, gym, bath] = target.keys
+	const board = { tiles: [tile(clinic!, 0, 0), tile(gym!, 1, 0), tile(bath!, 0, 1), tile(inn.keys[2]!, 1, 1)], zones: [] }
+	for (const variants of [[target, inn], [inn, target]]) {
+		const goals = groupGoals(variants)
+		expect(goals[0]!.note).toBe(target.note)
+		const state = trackGoals(board, goals, range)[0]!
+		expect(findCombos(board, variants, range)).toHaveLength(1)
+		expect(state.found).toHaveLength(1)
+		const matches = [...state.found, ...state.alternatives ?? []]
+		expect(matches.find(hit => hit.combo.id === target.id)?.members).toEqual([0, 1, 2])
+		expect(matches.find(hit => hit.combo.id === inn.id)?.members).toEqual([0, 1, 3])
+	}
+	board.tiles.push(tile(clinic!, 2, 0), tile(gym!, 2, 1))
+	expect(findCombos(board, [target, inn], range)).toHaveLength(2)
+})
+
+it('keeps explicitly numbered park attractions separate', () => {
+	const { range, target } = gameCombo('wild-park-manager', 'spot-p60')
+	const other = gameCombo('wild-park-manager', 'spot-p61').target
+	const tiles = [...target.keys, other.keys[0]!].map((key, x) => tile(key, x, 0))
+	const zones = [{ h: 1, label: 'park', w: 3, x: 0, y: 0 }]
+	expect(groupGoals([target, other])).toHaveLength(2)
+	expect(findCombos({ tiles, zones }, [target, other], range)).toHaveLength(2)
+})
+
+it('shows only notes from completed 8-Bit Farm recipes, once per note', () => {
+	const { range, target } = gameCombo('8-bit-farm', 'spot-f21-f49')
+	const plain = gameCombo('8-bit-farm', 'spot-f39-f92').target
+	const variants = [target, plain]
+	expect(groupGoals(variants)[0]!.note).toBeUndefined()
+	const plan = (keys: string[]) => ({ grid: { h: 4, w: 6 }, tiles: keys.map((key, i) => tile(key, i * 2, 0)), zones: [] })
+	expect(expandedResult(plan(plain.keys), variants, range)).not.toContain(target.note)
+	const twice = plan([...target.keys, target.keys[0]!])
+	expect(findCombos(twice, variants, range)).toHaveLength(2)
+	expect(expandedResult(twice, variants.toReversed(), range).split(target.note!)).toHaveLength(2)
+})
+
+it('rejects an out-of-range last prop without permuting the rugs and cacti for each preview', () => {
+	const { range, target } = gameCombo('world-cruise-story', 'theater-45')
+	const [theatre, rug, , , , cactus, , juice] = target.keys
+	const tiles = [tile(theatre!, 6, 6, 3, 2)]
+	for (let y = 4; y <= 8; y++) {
+		for (let x = 4; x <= 10; x++) {
+			if (x < 6 || x > 8 || y < 6 || y > 7)
+				tiles.push(tile(y === 8 ? cactus! : rug!, x, y))
+		}
+	}
+	const preview = (x: number, y: number) => previewCombos({ grid: { h: 14, w: 15 }, tiles: [...tiles, tile(juice!, x, y, 2, 2)], zones: [] }, [target], range, tiles.length, new Set())
+	expect(preview(11, 7)).toEqual([])
+	expect(preview(10, 9)[0]!.members).toHaveLength(8)
+})
+
+it('keeps the theatre at the centre when another theatre is a prop', () => {
+	const { range, target } = gameCombo('world-cruise-story', 'theater-48')
+	const [theatre, statue, , salon] = target.keys
+	const centre = tile(theatre!, 6, 6, 3, 2)
+	const second = tile(theatre!, 3, 6, 3, 2)
+	const props = [tile(statue!, 9, 6), tile(statue!, 9, 7)]
+	const shop = tile(salon!, 9, 5, 2)
+	const track = (...tiles: typeof props) => trackGoals({ tiles, zones: [] }, groupGoals([target]), range)[0]!
+	expect(track(centre, ...props, shop)).toMatchObject({ kind: 'missing', members: [0, 1, 2, 3], missing: [theatre] })
+	expect(track(second, centre, ...props)).toMatchObject({ kind: 'missing', members: [1, 2, 3, 0], missing: [salon] })
+	expect(track(second, centre, ...props, { ...shop, x: 11 })).toMatchObject({ kind: 'scattered', members: [1, 2, 3, 4, 0] })
+	expect(track(second, centre, ...props, shop).found[0]!.members).toEqual([1, 2, 3, 4, 0])
+})
+
+it('chooses the nearer plant across recipes that lack the same tub shop', () => {
+	const { range, target } = gameCombo('oh-edo-towns', 'alley-7')
+	const [bath, tub, forest] = target.keys
+	const flower = 'facility:facility-140'
+	const alternative = { ...target, keys: [bath!, tub!, flower] }
+	const tiles = [tile(bath!, 1, 0), tile(forest!, 7, 0), tile(flower, 2, 0)]
+	for (const variants of [[target, alternative], [alternative, target]]) {
+		expect(trackGoals({ tiles, zones: [] }, groupGoals(variants), range)[0]).toMatchObject({ kind: 'missing', members: [0, 2], missing: [tub] })
+	}
+})
+
+it('prefers furniture on one changeable floor over a closer copy across the room boundary', () => {
+	const { range, target } = gameCombo('dream-house-days', 'room-b3-chip-221-chip-109')
+	const [a, b] = target.keys
+	const preset = floors['dream-house-days']!.find(room => room.id === 'room-4')!
+	const tiles = [tile(a!, 4, 2), tile(b!, 2, 6), tile(b!, 6, 2)]
+	const zones = [{ h: 6, label: 'L', w: 4, x: 2, y: 2 }, { h: 6, label: 'R', w: 2, x: 6, y: 2 }]
+	const plan = { grid: preset, preset, tiles, zones }
+	expect(trackGoals(plan, groupGoals([target]), range)[0]).toMatchObject({ kind: 'scattered', members: [0, 1] })
+	expect(expandedResult(plan, [target], range)).toContain(`「L」的地面要换成${target.floorKey}`)
+})
+
+it('does not create a balcony or connect it to the interior by drawing one DX zone', () => {
+	const { range, target } = gameCombo('dream-house-days', 'room-b16-chip-142-chip-105')
+	const [rack, plant] = target.keys
+	const rooms = floors['dream-house-days']!
+	const small = rooms.find(room => room.id === 'room-4')!
+	const large = rooms.find(room => room.id === 'room-16')!
+	const tiles = [tile(rack!, 2, 2, 2, 2), tile(plant!, 4, 2)]
+	const zones = [{ floorKey: target.floorKey!, h: 6, label: 'DX', w: 6, x: 2, y: 2 }]
+	const indoor = { grid: small, preset: small, tiles, zones }
+	expect(findCombos(indoor, [target], range)).toEqual([])
+	expect(previewCombos(indoor, [target], range, 1, new Set())).toEqual([])
+	expect(rangeBox(range, tiles, indoor)).toBeUndefined()
+	const beforePaving = { ...indoor, zones: [{ ...zones[0]!, floorKey: 'facility:chip-31' }] }
+	expect(expandedResult(beforePaving, [target], range)).toContain('室内和阳台分开计算')
+	expect(findCombos({ preset: large, tiles, zones }, [target], range)).toHaveLength(1)
+	const royal = gameCombo('dream-house-days', 'room-b56-chip-228-chip-112').target
+	const mixed = {
+		grid: large,
+		preset: large,
+		tiles: [tile(royal.keys[0]!, 2, 8), tile(royal.keys[1]!, 2, 2)],
+		zones: [{ floorKey: royal.floorKey!, h: 12, label: 'DX', w: 12, x: 2, y: 2 }],
+	}
+	expect(trackGoals(mixed, groupGoals([royal]), range)[0]!.kind).toBe('scattered')
+	expect(expandedResult(mixed, [royal], range)).not.toContain('地面要换成')
+	mixed.tiles[1]!.y = 7
+	expect(findCombos(mixed, [royal], range)).toHaveLength(1)
+})
 
 it('counts both benches next to one vending machine in Final Frontier Story', () => {
 	const { range, target } = gameCombo('final-frontier-story', 'spot-s4')
@@ -229,17 +403,31 @@ it('highlights the arcade minimizing the whole district span in Venture Towns', 
 	expect(trackGoals({ tiles, zones: [] }, groupGoals([target]), range)[0]).toMatchObject({ kind: 'scattered', members: [0, 2, 3], spread: 5 })
 })
 
-it('ships examples that complete a combo', () => {
-	const games = readdirSync(root).filter(game => existsSync(path.join(root, game, 'layouts/demo.json')) && read(game, 'game.json').comboRange)
-	expect(games.length).toBeGreaterThan(0)
-	expect(games.filter((game) => {
-		const { comboRange } = read(game, 'game.json')
-		const { tiles, zones = [] } = read(game, 'layouts/demo.json')
-		const combos = read(game, 'combos.json').combos.filter((item: { id: string, rating: string }) => !comboRange.skip?.includes(item.id) && !['bad', 'poor'].includes(item.rating)).map(({ floor, items, rating }: any) => ({ ...(floor && { floorKey: id(floor) }), keys: items.map(id), rating }))
-		const board = {
-			tiles: tiles.flatMap(({ ref, ...rect }: any) => ref ? [{ ...rect, key: id(ref) }] : []),
-			zones: zones.map(({ floor, ...rect }: any) => ({ ...rect, ...(floor && { floorKey: id(floor) }) })),
+it('frames the most members even when two buildings determine the two edges independently', () => {
+	const { range, target } = gameCombo('venture-towns', 'street-0')
+	const [pool, arcade, bowling] = target.keys
+	const tiles = [tile(pool!, 4, 2), tile(arcade!, 6, 0), tile(bowling!, 9, 5)]
+	expect(rangeBox(range, tiles, { grid: { h: 8, w: 12 }, tiles, zones: [] })).toEqual({ h: 3, w: 3, x: 4, y: 0 })
+})
+
+it('opens the shipped examples through the planner with all pieces intact and a working combo where supported', () => {
+	expect(games.some(({ layouts, props }) => layouts.some(layout => layout.demo) && props.combos.length)).toBe(true)
+	for (const { layouts, props } of games) {
+		const game = plannerGame(props)
+		expect(game.references, game.id).toHaveLength(layouts.length)
+		for (const [i, { demo, plan }] of game.references.entries()) {
+			const source = layouts[i]!
+			expect(plan.tiles, game.id).toHaveLength(source.tiles.length)
+			expect(conflictsOn(game, plan).size, game.id).toBe(0)
+			for (const [j, tile] of source.tiles.entries()) {
+				if (!tile.ref && tile.label) {
+					const { key } = plan.tiles[j]!
+					expect(piecesOn(game, plan).get(key)?.label, game.id).toBe(tile.label)
+					expect(readTarget(game, `#piece=${key}`)).toBeUndefined()
+				}
+			}
+			if (demo && game.range)
+				expect(goalStates(game, plan).some((state, n) => state.kind === 'done' && !isHarmful(game.goals[n]!)), game.id).toBe(true)
 		}
-		return findCombos(board, combos, comboRange).length === 0
-	})).toEqual([])
+	}
 })

@@ -3,7 +3,7 @@ import type { Piece, Plot, Preset, Rect, StationSection, TerrainEdits } from '@k
 
 import type { CatalogIcon } from '@/lib/catalog-icon'
 
-import { bridge, connectedGround, facings, frontierAllows, frontierDestruct, frontierGround, frontierMove, isResort, isStation, landOpen, localDirections, losesShore, MAX_SIDE, orientations, overlaps, parkConflict, parkTemplate, resolveAreas, stand, stationMap, stationNeighbor, structureError, terrainAllows, turnRide, validPlot, validSections, validTerrain } from '@kairopedia/schema/grid'
+import { bridge, connectedGround, edoRoad, facings, frontierAllows, frontierDestruct, frontierGround, frontierMove, isResort, isStation, landOpen, localDirections, losesShore, MAX_SIDE, orientations, overlaps, parkConflict, parkKind, parkNeighbors, parkTemplate, resolveAreas, stand, stationMap, stationNeighbor, structureError, temperatureError, terrainAllows, turnRide, validPlatforms, validPlot, validSections, validTerrain } from '@kairopedia/schema/grid'
 
 import { linkRect, resizeRects } from '@/lib/layout-coordinates'
 
@@ -18,6 +18,8 @@ export interface PlannerPiece {
 	label: string
 	models?: string[]
 	price?: number
+	/** A labeled marker from a reference layout, not an item in the catalog. */
+	referenceOnly?: true
 	size: string
 	/** No player can build it. The planner no longer offers it, but older plans may hold it. */
 	skipped?: true
@@ -69,33 +71,21 @@ function inside({ h, w, x, y }: Rect, grid: Board['grid']) {
 	return [h, w, x, y].every(Number.isInteger) && h > 0 && w > 0 && x >= 0 && y >= 0 && x + w <= grid.w && y + h <= grid.h
 }
 
-function free(plan: Board, rect: Tile, ignore?: number): boolean {
+function free(plan: Board, rect: Tile, ignore?: number, replaceRoad = false): boolean {
 	if (plan.preset?.layer === 'park')
 		return inside(rect, plan.grid) && !parkConflict(plan.preset, plan.terrain, plan.tiles, rect, ignore)
-	if (!inside(rect, plan.grid) || !terrainAllows(plan.preset, plan.open, rect, rect.key, plan.obstacles, plan.terrain) || duplicateProduct(plan, rect.key, ignore))
+	if (!inside(rect, plan.grid) || !terrainAllows(plan.preset, plan.open, rect, rect.key, plan.obstacles, plan.terrain, plan.zones) || duplicateProduct(plan, rect.key, ignore))
 		return false
 	// A ground edit replaces the bottom layer only. The building must still stand on it.
 	const ground = plan.preset?.id.startsWith('planet-') ? frontierGround(rect.key) : undefined
 	const cell = rect.y * plan.grid.w + rect.x
 	return plan.tiles.every((tile, index) => index === ignore || !overlaps(tile, rect)
-		|| (ground !== undefined && plan.terrain?.[cell] !== undefined && frontierAllows(tile, tile.key, { ...plan.terrain, [cell]: ground })))
+		|| (replaceRoad && tile.key !== rect.key && edoRoad(plan.preset, tile.key))
+		|| (ground !== undefined && frontierAllows(tile, tile.key, { ...plan.terrain, [cell]: ground })))
 }
 
 export function duplicateProduct(plan: Board, key: string, ignore?: number) {
 	return key.startsWith('product:') && plan.tiles.some((tile, index) => index !== ignore && tile.key === key)
-}
-
-function temperatureError({ preset, tiles }: Board, key: string, ignore?: number) {
-	const temperatures = preset?.temperatures
-	if (!temperatures || !key.startsWith('product:'))
-		return
-	const temperature = temperatures.get(key)
-	if (preset.id.startsWith('freezer-') && temperature !== '冷冻')
-		return '冷冻柜只能摆放标为冷冻的商品。'
-	if ((preset.id === 'shelf-l' || preset.id === 'shelf-m') && temperature === '冷冻')
-		return '这款货柜不能摆放冷冻商品。'
-	if (tiles.some((tile, i) => i !== ignore && temperatures.get(tile.key) !== temperature))
-		return '同一货柜各排商品的温度须一致，未标注温度的商品请单独摆放。'
 }
 
 /** Only unchanged pieces that were valid before the edit can veto it. */
@@ -109,27 +99,49 @@ export function caveAccessError(next: PlannerPlan, presets: Preset[], plan: Plan
 	}
 }
 
-export function placementError(plan: PlannerPlan, presets: Preset[], tile: Tile, ignore?: number) {
-	const error = temperatureError(plan, tile.key, ignore) ?? structureError(plan, presets, tile, ignore)
+export function placementError(plan: PlannerPlan, presets: Preset[], tile: Tile, ignore?: number, conflicts?: ReadonlySet<Tile>) {
+	// Conflicts occupy space, but cannot provide a track, a shore or a supporting floor.
+	const { preset } = plan
+	if (conflicts?.size && preset?.id === 'pyramid') {
+		const tiles = plan.tiles.filter(t => !conflicts.has(t))
+		const index = ignore === undefined ? -1 : tiles.indexOf(plan.tiles[ignore]!)
+		return structureError({ ...plan, tiles }, presets, tile, index < 0 ? undefined : index)
+	}
+	if (conflicts?.size && preset && (isResort(preset) || (preset.layer === 'park' && (tile.key === bridge || tile.key === stand)))) {
+		const tiles = plan.tiles.filter((t, i) => i !== ignore && !conflicts.has(t))
+		const missing = preset.layer === 'park' ? parkConflict(preset, plan.terrain, tiles, tile) : structureError({ ...plan, tiles }, presets, tile)
+		if (missing)
+			return missing
+	}
+	const error = temperatureError(preset, preset?.temperatures, plan.tiles, tile.key, ignore) ?? structureError(plan, presets, tile, ignore)
 	if (error || (ignore !== undefined && plan.tiles[ignore] === tile))
 		return error
 	if (plan.preset?.id.startsWith('cave-')) {
 		const tiles = ignore === undefined ? [...plan.tiles, tile] : plan.tiles.with(ignore, tile)
 		return caveAccessError({ ...plan, tiles }, presets, plan)
 	}
-	if (ignore !== undefined && plan.preset && isResort(plan.preset) && losesShore(plan.preset, plan.tiles, ignore, tile))
+	if (ignore !== undefined && preset?.insert && tile.key === 'facility:ship-116' && blocksLowerFloor({ ...plan, tiles: plan.tiles.with(ignore, tile) }, presets, plan))
+		return '移动后下层楼梯需要恢复预留格，请先移开占用的设施。'
+	if (ignore !== undefined && preset && isResort(preset) && losesShore(preset, plan.tiles, ignore, tile, conflicts))
 		return '移走后海面会影响附近设施，请先移开它们。'
 }
 
-export function fits(plan: PlannerPlan, rect: Tile, ignore?: number, presets: Preset[] = []) {
-	return free(plan, rect, ignore) && !placementError(plan, presets, rect, ignore)
+export function fits(plan: PlannerPlan, rect: Tile, ignore?: number, presets: Preset[] = [], conflicts?: ReadonlySet<Tile>, replaceRoad = true) {
+	return free(plan, rect, ignore, replaceRoad && (ignore === undefined || plan.tiles[ignore] !== rect)) && !placementError(plan, presets, rect, ignore, conflicts)
 }
 
 function fixedGate(plan: Board, key: string) {
 	return isStation(plan.preset) && ['facility:facility-c109', 'facility:facility-c204', 'facility:facility-c110', 'facility:facility-c201'].includes(key)
 }
 
-export function moveRestriction(plan: Board, key: string) {
+export function moveRestriction(plan: Board, key: string, grip?: { tile: Tile, x: number, y: number }) {
+	if (grip?.tile.plot && parkKind(key) === 'zone') {
+		const { tile, x, y } = grip
+		const cell = Math.floor(y) * tile.w + Math.floor(x)
+		const body = tile.plot!.body
+		if (!body.includes(cell) || parkNeighbors(tile, cell).filter(i => body.includes(i)).length === 4)
+			return '请从区域边缘拖动，避开出入口。'
+	}
 	if (plan.preset?.id === 'planet')
 		return '此地图请先拆除再建造。'
 	if (plan.preset?.id.startsWith('planet-') && !frontierMove(key))
@@ -158,8 +170,10 @@ function faced(preset: Preset | undefined, tile: Tile): Tile {
 export function changeBoard(plan: PlannerPlan, grid: Board['grid'], preset: Preset | undefined, anchor: Game['layoutAnchor'], open?: string[], presets: Preset[] = []): PlannerPlan {
 	const { layers = [], ...current } = plan
 	const saved = layers.find(board => board.preset?.layer === preset?.layer)
-	// A blank grid cannot stand in for an open station floor, a cave landing or a store's shelf catalog.
+	// A blank grid cannot represent linked floors or the usable interior of a track.
 	const separate = isStation(current.preset) || current.preset?.id.startsWith('cave-') || current.preset?.layer?.startsWith('store-')
+		|| current.preset?.layer === 'park' || current.preset?.insert
+		|| (!current.preset && layers.length && (preset?.insert || isStation(preset) || preset?.id.startsWith('cave-')))
 	const switching = plan.preset?.layer !== preset?.layer && (saved || separate || (plan.preset && preset) || preset?.layer?.startsWith('store-'))
 	const source = switching ? saved : current
 	const next: PlannerPlan = { grid: { h: grid.h, w: grid.w }, preset, tiles: [], zones: [] }
@@ -170,17 +184,22 @@ export function changeBoard(plan: PlannerPlan, grid: Board['grid'], preset: Pres
 		next.layers = layers.filter(board => board !== source)
 		const from = current.preset
 		const staged = from?.layer && !from.insert && presets.some(p => p.layer === from.layer && p.id !== from.id)
-		if (current.tiles.length || current.zones.length || current.open?.length || current.preset?.obstacle || current.terrain || isStation(current.preset) || staged) {
+		if (!from || current.tiles.length || current.zones.length || current.open?.length || from.obstacle || current.terrain || isStation(from) || staged || (from.insert && !preset)) {
 			next.layers.push(current)
 		}
+		// Revisiting a saved map is not a resize. Its old conflicts and custom dimensions are part of the draft.
+		if (saved && saved.preset?.id === preset?.id && !open)
+			return { ...saved, ...(next.layers.length && { layers: next.layers }) }
 	}
 	else if (layers.length) {
 		next.layers = layers
 	}
+	if (preset?.areas)
+		next.open = resolveAreas(preset, open ?? source?.open ?? [])
 	// A ship changes length as a whole. Update saved decks at their own insertion seams.
 	if (preset?.insert && presets.length && next.layers) {
 		next.layers = next.layers.flatMap((layer) => {
-			if (layer.preset?.h === preset.h)
+			if (!layer.preset?.insert || layer.preset.h === preset.h)
 				return [layer]
 			const deck = presets.find(p => p.layer === layer.preset?.layer && p.h === preset.h)
 			return deck ? [changeBoard(layer, deck, deck, anchor)] : []
@@ -193,11 +212,9 @@ export function changeBoard(plan: PlannerPlan, grid: Board['grid'], preset: Pres
 			next.sections = source.sections
 			next.preset = stationMap(preset, source.sections)
 		}
-		if (preset?.areas) {
-			next.open = resolveAreas(preset, open ?? source.open ?? [])
-		}
 		const from = preset && source.preset ? source.preset : source.grid
 		const to = preset && source.preset ? preset : grid
+		next.zones = resizeRects(source.zones, from, to, anchor)
 		if (source.terrain && preset && !preset.obstacle?.locked) {
 			const cells = Object.entries(source.terrain).map(([i, code]) => ({ code, h: 1, w: 1, x: Number(i) % from.w, y: Math.floor(Number(i) / from.w) }))
 			const kept = resizeRects(cells, from, to, anchor).filter(cell => landOpen(preset, next.open, cell))
@@ -235,15 +252,22 @@ export function changeBoard(plan: PlannerPlan, grid: Board['grid'], preset: Pres
 				next.tiles.push(faced(preset, tile))
 			}
 		}
-		next.zones = resizeRects(source.zones, from, to, anchor)
+		// The surviving machines, not just the ones visited so far, determine available fronts.
+		if (preset?.layer === 'arcade') {
+			for (const tile of next.tiles) {
+				const ways = localDirections(next, tile)
+				if (ways?.length && !ways.includes(tile.direction ?? -1))
+					tile.direction = ways[0]!
+			}
+		}
 	}
 	return next
 }
 
 export function blocksLowerFloor(next: PlannerPlan, presets: Preset[], previous: PlannerPlan) {
 	const p = next.preset
-	if (p?.insert && [previous, ...previous.layers ?? []].some(board => board.preset?.insert && board.preset.h > p.h)) {
-		// Every deck shrinks together, including decks the player isn't viewing.
+	if (p?.insert) {
+		// Shrinking the ship or disconnecting a stair can invalidate a saved landing.
 		const decks = [next, ...next.layers ?? []]
 		const old = [previous, ...previous.layers ?? []]
 		return decks.some((deck) => {
@@ -260,6 +284,14 @@ export function blocksLowerFloor(next: PlannerPlan, presets: Preset[], previous:
 	}
 	if (!p || !(isStation(p) || p.id.startsWith('cave-')))
 		return false
+	if (isStation(p) && p.layer === previous.preset?.layer && p.id !== previous.preset?.id) {
+		// A surviving stair's model can still fit after its approach has been cut off.
+		for (const [i, tile] of next.tiles.entries()) {
+			const old = previous.tiles.findIndex(t => t.key === tile.key && t.x === tile.x && t.y === tile.y)
+			if (old >= 0 && !structureError(previous, presets, previous.tiles[old]!, old) && structureError(next, presets, tile, i))
+				return true
+		}
+	}
 	const layer = isStation(p) ? stationNeighbor(p, -1) : `cave-${p.origin!.y + 1}`
 	const lower = next.layers?.find(board => board.preset?.layer === layer)
 	if (!lower)
@@ -302,7 +334,7 @@ function pack(board: Board, anchor: Game['layoutAnchor']) {
 }
 
 export function encodePlan(plan: PlannerPlan, anchor: Game['layoutAnchor']): string {
-	const data = { ...pack(plan, anchor), l: plan.layers?.map(board => pack(board, anchor)), v: 1 }
+	const data = { ...pack(plan, anchor), l: plan.layers?.length ? plan.layers.map(board => pack(board, anchor)) : undefined, v: 1 }
 	let binary = ''
 	for (const byte of new TextEncoder().encode(JSON.stringify(data))) {
 		binary += String.fromCodePoint(byte)
@@ -332,7 +364,10 @@ function unpack(data: Packed, presets: Preset[], anchor: Game['layoutAnchor'], g
 		end = i + length
 		for (let cell = i; cell < end; cell++) terrain[cell] = code
 	}
-	if (end && !validTerrain(preset, terrain))
+	if (data.o !== undefined && (!Array.isArray(data.o) || data.o.some(id => typeof id !== 'string')))
+		throw new Error('Invalid area list')
+	const open = resolveAreas(preset, data.o ?? [])
+	if (end && !validTerrain(preset, terrain, open))
 		throw new Error('Invalid terrain')
 	if (data.u !== undefined && (!preset?.id.startsWith('cave-') || !data.u || typeof data.u !== 'object' || Array.isArray(data.u)
 		|| Object.entries(data.u).some(([x, code]) => ![98, 99, 100].includes(terrain[Number(x)]!)
@@ -348,7 +383,7 @@ function unpack(data: Packed, presets: Preset[], anchor: Game['layoutAnchor'], g
 	const board: Board = {
 		grid,
 		...(preset?.obstacle && { obstacles: preset.obstacle.locked || data.b === true }),
-		...(preset?.areas && { open: resolveAreas(preset, data.o ?? []) }),
+		...(preset?.areas && { open }),
 		preset: data.s ? stationMap(preset!, data.s) : preset,
 		...(data.s && { sections: data.s }),
 		...(end && { terrain }),
@@ -359,9 +394,8 @@ function unpack(data: Packed, presets: Preset[], anchor: Game['layoutAnchor'], g
 				throw new TypeError('Invalid piece')
 			}
 			const tile: Tile = fromLink({ h, key, ...(plot && { plot }), ...(turned === 1 && { turned: true }), w, x, y })
-			// Older custom grids could inherit a store's oriented shelves.
-			const shelf = preset?.layer?.startsWith('store-') || (!preset && key.startsWith('shelf:'))
-			const piece = (shelf ? game?.shelves : game?.catalog)?.get(key)
+			// A misplaced shelf still needs its own orientation table, even on a product board.
+			const piece = (key.startsWith('shelf:') ? game?.shelves : game?.catalog)?.get(key)
 			if (value !== undefined || turned === 2) {
 				if (typeof value !== 'number' || (!plot && turned !== 0 && turned !== 2))
 					throw new Error('Invalid direction')
@@ -371,31 +405,55 @@ function unpack(data: Packed, presets: Preset[], anchor: Game['layoutAnchor'], g
 				else if (isStation(preset) && key === 'facility:facility-c124' && (value === 0 || value === 3))
 					tile.direction = value === 0 ? 2 : 1
 				else tile.direction = value
-				if (piece ? orientationIndex(piece, tile) < 0 : turned === 2 || !facings(preset, key, tile).includes(tile.direction!))
+				const index = piece ? orientationIndex(piece, tile) : -1
+				if (piece ? index < 0 : turned === 2 || !facings(preset, key, tile).includes(tile.direction!))
 					throw new Error('Invalid direction')
-				return tile
+				return piece?.models ? { ...modelAt(piece, index), x: tile.x, y: tile.y } : tile
 			}
 			if (piece?.cycle && tile.plot)
 				return { ...tile, direction: 2 }
 			if (piece?.cycle) {
 				const index = orientationIndex(piece, tile)
-				if (index >= 0)
-					return { ...modelAt(piece, index), x: tile.x, y: tile.y }
+				if (index < 0)
+					return tile
+				if (!tile.turned && isResort(preset))
+					return faced(preset, tile)
+				return { ...modelAt(piece, index), x: tile.x, y: tile.y }
 			}
 			return faced(preset, tile)
 		}),
-		zones: data.z.map(([x, y, w, h, label, floorKey]) => fromLink({ ...(floorKey && { floorKey }), h, label: String(label).slice(0, 20), w, x, y })),
+		zones: data.z.map(([x, y, w, h, label, floorKey]) => {
+			if (floorKey !== undefined && typeof floorKey !== 'string')
+				throw new TypeError('Invalid floor')
+			return fromLink({ ...(floorKey && { floorKey }), h, label: String(label).slice(0, 20), w, x, y })
+		}),
 	}
 	if (board.zones.some((zone, i) => board.zones.some((other, j) => j < i && overlaps(zone, other))))
 		throw new Error('Overlapping zones')
 	for (const [i, tile] of board.tiles.entries()) {
 		if ((tile.plot && preset && preset.layer !== 'park') || ((tile.plot || preset?.layer === 'park') && !validPlot(tile)))
 			throw new Error('Invalid ride')
-		if (data.t[i]![6] !== undefined)
+		if (data.t[i]![6] !== undefined || data.t[i]![5] === 1)
+			continue
+		const piece = game?.catalog.get(tile.key)
+		if (piece && orientationIndex(piece, tile) < 0)
 			continue
 		const direction = localDirections(board, tile)?.[0]
 		if (direction !== undefined)
 			tile.direction = direction
+	}
+	if (preset?.id.startsWith('planet-')) {
+		board.tiles = board.tiles.filter((tile, index) => {
+			const ground = frontierGround(tile.key)
+			if (ground === undefined)
+				return true
+			const i = tile.y * w + tile.x
+			if (tile.w !== 1 || tile.h !== 1 || terrain[i] !== undefined || !free(board, tile, index))
+				throw new Error('Invalid ground marker')
+			terrain[i] = ground
+			board.terrain = terrain
+			return false
+		})
 	}
 	return board
 }
@@ -412,7 +470,7 @@ export function decodePlan(text: string, presets: Preset[], anchor: Game['layout
 			plan.layers = data.l.map(board => unpack(board, presets, anchor, game))
 		}
 		const boards = [plan, ...plan.layers ?? []]
-		if (new Set(boards.map(b => b.preset?.layer)).size !== boards.length)
+		if (new Set(boards.map(b => b.preset?.layer)).size !== boards.length || !validPlatforms(boards, presets))
 			return null
 		if (new Set(boards.filter(b => b.preset?.insert).map(b => b.grid.h)).size > 1)
 			return null
