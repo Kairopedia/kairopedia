@@ -113,6 +113,10 @@ export function isBasicInfoOnlyGame(game: Pick<Game, 'appStore' | 'releases'>): 
 	return isRetroGame(game) || isNonZhHansGame(game)
 }
 
+export function hasComboPage(bundle: GameBundle): boolean {
+	return !isBasicInfoOnlyGame(bundle.game) && bundle.combos !== null
+}
+
 export function getGameArchiveGroup(game: Pick<Game, 'appStore' | 'releases'>): GameArchiveGroup {
 	if (isRetroGame(game)) {
 		return 'retro'

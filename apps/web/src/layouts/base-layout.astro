@@ -1,6 +1,7 @@
 ---
 import type { SearchGameItem } from '@/components/search-modal'
 import type { NavGroup } from '@/components/site-nav'
+import type { OgCard } from '@/lib/og'
 
 import { Badge, KAIRO_THEME_INIT_SCRIPT, PixelArrowUpRightIcon, PixelBookLogoIcon } from '@kairopedia/ui'
 import { ThemeToggle } from '@kairopedia/ui/theme-toggle'
@@ -12,6 +13,7 @@ import { SiteNav } from '@/components/site-nav'
 import { getAllGames, getComboTabLabel, getEditionAliases, getGameIconUrl, getInitialRelease, getSearchAliases, isBasicInfoOnlyGame, isNonZhHansGame, isRetroGame } from '@/lib/data'
 import { formatTag, pickText } from '@/lib/i18n'
 import { getNews } from '@/lib/news'
+import { getOgCard, OG_SIZE } from '@/lib/og'
 import { formatDate, formatPageTitle, SITE } from '@/lib/site'
 
 import '@/styles/global.css'
@@ -20,6 +22,7 @@ interface Props {
 	description?: string
 	jsonLd?: Record<string, unknown>
 	noindex?: boolean
+	ogCard?: Pick<OgCard, 'slug' | 'subtitle' | 'title'>
 	title?: string
 }
 
@@ -38,6 +41,9 @@ const hasNews = news.length > 0
 const devlogs = await getCollection('devlog', entry => !entry.data.draft)
 
 const allGames = (await getAllGames()).toSorted((a, b) => getInitialRelease(b.game).sortKey.localeCompare(getInitialRelease(a.game).sortKey))
+const card = Astro.props.ogCard ?? getOgCard(allGames.find(({ game }) => game.id === Astro.params.game))
+const ogImageUrl = `${SITE.url}/og/${card.slug}.png`
+const ogImageAlt = [card.title, card.subtitle, SITE.name].filter(Boolean).join(' · ')
 const searchGames: SearchGameItem[] = allGames.map((bundle) => {
 	const showCombos = !isBasicInfoOnlyGame(bundle.game) && bundle.game.hasCombos
 	return {
@@ -146,14 +152,25 @@ const FOOTER_LINKS = [
 		<meta content="width=device-width, initial-scale=1" name="viewport" />
 		<title>{fullTitle}</title>
 		<meta content={description} name="description" />
-		{noindex && <meta content="noindex" name="robots" />}
+		<meta content={noindex ? 'noindex' : 'max-image-preview:large'} name="robots" />
 		<link href="/favicon.svg" rel="icon" type="image/svg+xml" />
 		<link href={canonicalUrl} rel="canonical" />
 		<meta content={SITE.title} property="og:site_name" />
+		<meta content="zh_CN" property="og:locale" />
 		<meta content={fullTitle} property="og:title" />
 		<meta content={description} property="og:description" />
 		<meta content={canonicalUrl} property="og:url" />
 		<meta content="website" property="og:type" />
+		<meta content={ogImageUrl} property="og:image" />
+		<meta content="image/png" property="og:image:type" />
+		<meta content={String(OG_SIZE.width)} property="og:image:width" />
+		<meta content={String(OG_SIZE.height)} property="og:image:height" />
+		<meta content={ogImageAlt} property="og:image:alt" />
+		<meta content="summary_large_image" name="twitter:card" />
+		<meta content={fullTitle} name="twitter:title" />
+		<meta content={description} name="twitter:description" />
+		<meta content={ogImageUrl} name="twitter:image" />
+		<meta content={ogImageAlt} name="twitter:image:alt" />
 		<script set:html={KAIRO_THEME_INIT_SCRIPT} is:inline />
 		{/* Screen pixels per CSS pixel, for pixel-fit in global.css and for catalog-image.tsx. Zooming a page and moving it to another screen change them. */}
 		<script is:inline>
@@ -163,7 +180,7 @@ const FOOTER_LINKS = [
 			})()
 		</script>
 		{jsonLd && (
-			<script set:html={JSON.stringify(jsonLd)} type="application/ld+json" is:inline />
+			<script set:html={JSON.stringify({ image: ogImageUrl, ...jsonLd })} type="application/ld+json" is:inline />
 		)}
 	</head>
 	<body

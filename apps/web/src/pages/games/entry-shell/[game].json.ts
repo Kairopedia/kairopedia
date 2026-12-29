@@ -4,6 +4,7 @@ import type { APIRoute, GetStaticPaths } from 'astro'
 import { getCatalogGames, getCatalogGroups } from '@/lib/catalog-groups'
 import { hasEntryPage } from '@/lib/entry-page'
 import { formatStatValue, pickText } from '@/lib/i18n'
+import { getOgCard } from '@/lib/og'
 import { formatNumber } from '@/lib/site'
 
 // The fields that fill a game's entry pages, keyed by `type/id`. See [game].astro, and the edge Worker for `catalogHref` and `type`.
@@ -54,5 +55,10 @@ export const GET: APIRoute<{ bundle: GameBundle }> = ({ props: { bundle } }) => 
 			variant,
 		}]
 	}))
-	return Response.json(Object.fromEntries(entries))
+	// Every entry shares its game's image and alt text. Store them only once per game.
+	const { slug, subtitle, title } = getOgCard(bundle)
+	return Response.json({
+		entries: Object.fromEntries(entries),
+		og: { ogSlug: slug, ogSubtitle: subtitle, ogTitle: title },
+	})
 }

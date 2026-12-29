@@ -13,17 +13,18 @@ import { SourceList } from '@/components/source-list'
 import BaseLayout from '@/layouts/base-layout.astro'
 import { catalogIcon } from '@/lib/catalog-icon'
 import { isPairTable, PAGE_SIZE } from '@/lib/catalog-results'
-import { getAllGames, getComboTabLabel, getEditionNote, getSearchAliases, isBasicInfoOnlyGame } from '@/lib/data'
+import { getAllGames, getComboTabLabel, getEditionNote, getSearchAliases, hasComboPage } from '@/lib/data'
 import { CATALOG_TYPE_LABELS, COMBO_RATING_LABELS, COMBO_RATING_ORDER, pickText } from '@/lib/i18n'
 import { getPlannerCombos } from '@/lib/layout-catalog'
 import { isHarmful } from '@/lib/layout-game'
+import { getOgCard } from '@/lib/og'
 import { packRows } from '@/lib/page-rows'
 import { entrySourceSites } from '@/lib/source-sites'
 
 export const getStaticPaths = (async () => {
 	const games = await getAllGames()
 	return games
-		.filter(bundle => !isBasicInfoOnlyGame(bundle.game) && bundle.combos !== null)
+		.filter(hasComboPage)
 		.map(bundle => ({
 			params: { game: bundle.game.id },
 			props: { bundle },
@@ -157,6 +158,7 @@ const comboEntries = comboViews.map(({ bonus, others, ...combo }) => {
 
 <BaseLayout
 	description={`${gameName} ${comboTabLabel}查询表，支持分类筛选与要素双向反查。`}
+	ogCard={getOgCard(bundle, 'combos')}
 	title={`${gameName} ${comboTabLabel}`}
 >
 	<GameHeader activeTab="combos" bundle={bundle} guideCount={relatedGuides.length} slot="banner" />
