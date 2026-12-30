@@ -1,0 +1,450 @@
+<svg
+	xmlns="http://www.w3.org/2000/svg"
+	xmlns:xlink="http://www.w3.org/1999/xlink"
+	width="400"
+	height="210"
+	viewBox="0 0 400 210"
+	shape-rendering="crispEdges"
+>
+	<!-- At this resolution one unit is one pixel. The shop sign is reserved for Satori. -->
+	<defs>
+		<radialGradient id="dusk">
+			<stop stop-color="#ffe797" />
+			<stop offset=".42" stop-color="#ffa669" stop-opacity=".8" />
+			<stop offset=".78" stop-color="#fc6f83" stop-opacity=".36" />
+			<stop offset="1" stop-color="#fa7eab" stop-opacity="0" />
+		</radialGradient>
+		<radialGradient id="light">
+			<stop stop-color="#fffeca" />
+			<stop offset=".46" stop-color="#ffc26f" stop-opacity=".4" />
+			<stop offset="1" stop-color="#ff9866" stop-opacity="0" />
+		</radialGradient>
+		<linearGradient id="mist" x2="0" y2="1">
+			<stop stop-color="#8d65bd" />
+			<stop offset=".4" stop-color="#624b9e" />
+			<stop offset="1" stop-color="#382e77" />
+		</linearGradient>
+		<linearGradient id="cloud" x2="0" y2="1">
+			<stop stop-color="#513e87" />
+			<stop offset=".48" stop-color="#302964" />
+			<stop offset="1" stop-color="#17153e" />
+		</linearGradient>
+		<linearGradient id="velvet" x2="0" y2="1">
+			<stop stop-color="#332661" />
+			<stop offset="1" stop-color="#151439" />
+		</linearGradient>
+		<linearGradient id="edge">
+			<stop stop-color="#ce795c" />
+			<stop offset=".13" stop-color="#f2a563" />
+			<stop offset=".33" stop-color="#ffd584" />
+			<stop offset=".68" stop-color="#ffe19a" />
+			<stop offset=".88" stop-color="#f3a962" />
+			<stop offset="1" stop-color="#a0444f" />
+		</linearGradient>
+		<linearGradient id="page" x2="0" y2="1">
+			<stop stop-color="#ffb268" />
+			<stop offset=".5" stop-color="#fff4b5" />
+			<stop offset="1" stop-color="#fffdda" />
+		</linearGradient>
+		<linearGradient id="glass" x2="0" y2="1">
+			<stop stop-color="#ff973c" />
+			<stop offset=".5" stop-color="#ffdf66" />
+			<stop offset="1" stop-color="#fff7b3" />
+		</linearGradient>
+		<g id="glint">
+			<path fill="#ffbf54" d="M0-5h1v3h1v1h1v1h2v1H3v1H2v1H1v3H0V3h-1V2h-1V1h-2V0h2v-1h1v-1h1z" />
+			<path fill="#fff5b2" d="M0-3h1v2h1v1h2v1H2v1H1v2H0V2h-1V1h-2V0h2v-1h1z" />
+			<path fill="#fffdea" d="M0-1h1v3H0z" />
+		</g>
+		<path id="spark" d="M0-2h1v2h2v1H1v2H0V1h-2V0h2z" />
+		<path id="dot" d="M0-1h1v1h1v1H1v1H0V1h-1V0h1z" />
+		<g id="stardust">
+			<path
+				fill="#aa93e6"
+				d="M4 9h1v1H4zM11 31h1v1h-1zM22 22h1v1h-1zM32 6h1v1h-1zM48 25h1v1h-1zM52 14h1v1h-1zM67 10h1v1h-1zM79 21h1v1h-1zM102 17h1v1h-1zM90 53h1v1h-1zM16 53h1v1h-1zM33 39h1v1h-1zM72 45h1v1h-1zM18 65h1v1h-1zM82 76h1v1h-1zM91 84h1v1h-1zM132 96h1v1h-1zM159 93h1v1h-1z"
+			/>
+			<path
+				fill="#ffdd94"
+				d="M7 43h1v1H7zM18 15h1v1h-1zM30 29h1v1h-1zM38 18h1v1h-1zM65 24h1v1h-1zM81 5h1v1h-1zM58 76h1v1h-1zM87 63h1v1h-1zM162 98h1v1h-1z"
+			/>
+			<path
+				fill="#7975c4"
+				d="M1 28h1v1H1zM17 6h1v1h-1zM29 46h1v1h-1zM42 10h1v1h-1zM50 5h1v1h-1zM78 32h1v1h-1zM87 19h1v1h-1zM94 9h1v1h-1zM19 38h1v1h-1zM34 59h1v1h-1zM73 72h1v1h-1zM67 81h1v1h-1zM171 95h1v1h-1z"
+			/>
+		</g>
+		<g id="vapor">
+			<path fill="#b675bd" d="M0 7h9V6h6V4h3V3h4v1h3V2h3V1h4V0h7v1h3v1h2v2h2v1h5v1h5v1h8v1H0z" />
+			<path fill="#75539f" d="M7 8V7h9V6h4V5h6V4h3V2h4V1h5v1h3v2h2v1h2v1h5v1h3v1z" />
+			<path fill="#dc88ae" d="M-4 10h13v1H-4zM11 10h4v1h-4zM54 6h4v1h-4z" />
+		</g>
+		<g id="bank">
+			<path fill="#f69ab2" d="M0 0q13 0 15 13 13-2 16 9 8-2 14 5 19-8 26 10 9-3 15 5 16 0 21 8h13v7H0z" />
+			<path fill="url(#mist)" d="M0 1q11 0 14 14 14-2 16 9 10-3 14 6 17-10 26 9 8-4 14 5 19 1 22 10h14v43H0z" />
+			<path fill="#55418b" d="M0 8q11 2 10 16 12-2 16 8 11-3 17 5 10-10 20 3-9-4-15 0 8-1 13 9H0z" />
+			<path fill="#8861ad" d="M0 18q6 2 6 11 10-3 16 9 13-2 18 5 11 1 18 9H0z" />
+			<path
+				fill="#d78aba"
+				d="M11 27h5v1h-5zM15 28h3v1h-3zM40 41h5v1h-5zM57 32h3v1h-3zM60 33h2v1h-2zM75 46h3v1h-3zM81 49h9v1h-9z"
+			/>
+		</g>
+		<g id="cumulus">
+			<path fill="#825ca9" d="M0 0q13-1 17 11 16-5 21 9 12-1 16 10 18-7 24 11 11-3 20 4 15-3 24 8l21 6v40H0z" />
+			<path fill="url(#cloud)" d="M0 1q13 0 16 12 14-5 21 9 12-1 16 10 16-7 24 11 9-3 20 4 15-3 23 9l24 6v36H0z" />
+			<path
+				fill="#362d73"
+				d="M2 3q11 4 10 16 14-4 18 8-11-5-18 1 11 1 16 8 15-6 22 6 13-6 20 5-8-2-12 0 8-1 12 8H0V3z"
+			/>
+			<path fill="#58488f" d="M0 22q5 0 7 6 13-3 19 9 11-5 18 8l3 20H0z" />
+			<path fill="#29275e" d="M0 24q6 1 6 7 12-4 18 9 11-6 19 8 11-5 22 6H0z" />
+		</g>
+		<g id="balloon">
+			<path
+				fill="#321f48"
+				d="M12 0h9v1h3v1h2v2h2v2h2v3h1v3h1v9h-1v3h-2v3h-2v2h-2v2h-2v2h-1v2h-1v5h-9v-5h-1v-2h-1v-2H8v-2H6v-2H4v-3H2v-3H1v-9h1V9h1V6h2V4h2V2h2V1h3z"
+			/>
+			<path
+				fill="#b53c69"
+				d="M12 1h9v1h3v1h2v2h2v2h1v2h1v3h1v9h-1v2h-2v3h-2v2h-2v2h-2v2H11v-2H9v-2H7v-2H5v-3H3v-2H2v-9h1V9h1V7h1V5h2V3h2V2h3z"
+			/>
+			<path fill="#f46072" d="M12 1h9v1h3v1h2v2h2v2h1v2h1v3h1v6h-3v3h-4v1H9v-1H6v-2H3V9h1V7h1V5h2V3h2V2h3z" />
+			<path fill="#ffa46b" d="M6 15Q7 3 17 1 9 1 5 7l-2 5v3zM9 11l3-7 4-2 1 8zM21 7l-2-5 5 5z" />
+			<path
+				fill="#ed9a5c"
+				d="M15 1C3 5 3 18 13 32h2C9 13 12 5 16 1zM18 1c11 4 13 16 2 31h-2c6-18 4-26-1-31zM2 16h2v2h3v1h3v-2h2v2h2v1h5v-1h2v-2h2v2h3v-1h3v-2h2v3h-2v2h-5v1h-3v-1h-2v1h-5v-1h-2v1H9v-1H4v-2H2z"
+			/>
+			<path
+				fill="#fff29f"
+				d="M15 1C8 3 5 10 6 18h4C9 11 12 4 16 1zM17 1q7 6 5 17h4Q27 6 17 1zM3 16h3v1H3zM10 16h2v2h-2zM14 19h5v1h-5zM12 18h2v1h-2zM19 18h2v1h-2zM21 16h2v2h-2zM27 17h2v1h-2zM4 7h2v2H4zM7 4h2v2H7z"
+			/>
+			<path fill="#fffcd3" d="M13 5h2v3h-2zM8 8h2v3H8zM7 12h2v3H7z" />
+			<path fill="#f39552" d="M12 32h9v1h-9zM12 34h1v4h-1zM20 34h1v4h-1zM14 39h5v3h-5z" />
+			<path fill="#4a234c" d="M13 37h7v6h-7z" />
+			<path fill="#ce5b4b" d="M14 38h5v4h-5z" />
+			<path fill="#ffe487" d="M14 38h5v1h-5zM14 40h2v1h-2zM15 34h3v2h-3z" />
+		</g>
+		<g id="page-half">
+			<!-- Cover, foil corner, gilded edges, curled sheet and gutter, left to center. -->
+			<path fill="#261632" d="M200 144Q139 116 49 137l-27 33v12l3 3q75-4 117 1 29 3 46 13l12 1z" />
+			<path fill="#85234e" d="M200 146Q139 118 50 138l-26 33v10l2 2q75-4 117 1 28 3 46 13l11 1z" />
+			<path fill="#e24163" d="M200 146Q139 118 50 138l-26 33v8q82-10 120 1 29 4 46 13h10z" />
+			<path fill="#ff8e71" d="M25 172l26-33h4l-29 36v3l-2 1v-7zM25 178q58-6 108-2v3q-51-4-108 1z" />
+			<path
+				fill="#ffc76d"
+				d="M24 175h2v5h6v-2h5v2h-3v2h-9l-1-1zM38 179q84-9 130 5v1q-57-13-130-5zM170 185l15 6v1l-15-6z"
+			/>
+			<path fill="#fdec93" d="M24 173h2v5h-2zM27 180h4v1h-4zM39 178h4v2h-4z" />
+			<path fill="#983e46" d="M30 160q102-29 170 11v24q-45-29-171-17z" />
+			<path fill="url(#edge)" d="M31 159q103-29 169 12v21q-46-29-169-16z" />
+			<path
+				fill="#d58151"
+				d="M31 165Q146 144 200 179v2q-55-35-169-15zM42 168q82-12 116-3-50-6-116 4zM31 172q102-17 169 13v2q-67-30-169-14zM64 173q35-5 64-2l-1 1q-28-2-63 2zM149 174q24 3 46 14v1q-22-11-46-14z"
+			/>
+			<path
+				fill="#fff1a4"
+				d="M36 166q84-15 123-3-58-7-123 4zM30 169l25-3v1l-25 3zM59 169q74-9 117 5l-1 1q-40-12-116-5zM39 175q77-11 119 1-45-10-119 0zM172 171l17 7v1l-17-7z"
+			/>
+			<path fill="#ffc367" d="M57 128Q135 111 200 140v38q-57-33-171-13v-4z" />
+			<path fill="url(#page)" d="M57 128Q135 111 200 140v35q-55-34-172-13z" />
+			<path fill="#ffe48b" d="M58 129l-26 31q34-13 76-19l52 6q-72 3-128 15zM150 150q38 10 50 25v-20z" />
+			<path fill="#fff4b5" d="M54 133l-16 21 24-9 27-4 16-12zM40 159q28-13 67-12l16 5z" />
+			<path
+				fill="#f5b860"
+				d="M55 137l23-5-2 2-22 5zM51 142l28-6-3 2-26 6zM47 147l12-3-2 2-11 3zM62 143l20-4-3 2-18 4zM42 154l25-7-2 2-25 7zM68 151l20-4-2 2-19 4zM98 151l20-1-1 1-20 1zM146 156l19 4-1 1-19-4zM161 161l12 3-1 1-12-3z"
+			/>
+			<path fill="#fffde1" d="M56 127l-30 36q116-21 174 13v-2q-56-33-169-14l26-31 37-5z" />
+			<path fill="#fff297" d="M80 158q49-6 90 7-58-10-90-6z" />
+		</g>
+		<g id="book">
+			<use xlink:href="#page-half" />
+			<use xlink:href="#page-half" transform="translate(400) scale(-1 1)" />
+			<path fill="#aa4a47" d="M196 175h8l-2 6v10h-4v-10z" />
+			<path fill="#712545" d="M187 188h5v1h16v-1h5v9h-3v2h-20v-2h-3z" />
+			<path fill="#f04c6e" d="M189 189h3v1h16v-1h3v6h-22z" />
+			<path fill="#ffb266" d="M190 189h3v1h14v-1h3v2h-3v1h-14v-1h-3zM190 194h20v1h-20z" />
+			<path fill="#fff9be" d="M197 190h6v1h-6zM198 174h4v3h-4z" />
+			<!-- Bookmark threaded between the leaves. -->
+			<path fill="#8c354d" d="M249 168l17-4 7 11v19l-10-4-8 7v-18z" />
+			<path fill="#60203e" d="M247 163l19-4 4 12v25l-10-5-10 6v-24z" />
+			<path fill="#c72852" d="M248 164l17-4 4 12v22l-9-5-9 5v-21z" />
+			<path fill="#ff5771" d="M248 164l16-4 3 11v19l-7-3-7 4v-18z" />
+			<path fill="#ff9579" d="M248 164l16-4 1 3-16 4zM253 171l2-1v18l-2 1z" />
+			<path fill="#ffcd74" d="M252 174h1v18l-1 1zM267 170h1v22l-1-1z" />
+			<use xlink:href="#glint" x="260" y="179" />
+		</g>
+		<g id="pane">
+			<path fill="#471f3a" d="M0 0h7v10H0z" />
+			<path fill="url(#glass)" d="M1 1h5v8H1z" />
+			<path fill="#ab4a3a" d="M3 1h1v8H3zM1 4h5v1H1z" />
+			<path fill="#ffd27e" d="M-1 10h9v1h-9z" />
+		</g>
+		<g id="pine">
+			<path fill="#222043" d="M7 0h2l5 12h-2l4 9h-3l4 7H9v4H6v-4H0l3-7H0l5-9H3z" />
+			<path fill="#154766" d="M8 1l5 11-3-2 5 10-5-1 5 8H2l4-9-4 2 5-11-2 2z" />
+			<path fill="#197271" d="M8 2v8l-2 1zM7 11l2 4 2 2H7l-4 2zM6 20l3 3 3 1-9 2z" />
+			<path fill="#56ba8a" d="M7 5h1v3H7zM6 12h2v2H6zM5 14h2v2H5zM4 23l3-4 2 2z" />
+		</g>
+		<g id="tree">
+			<path fill="#241e44" d="M8 0h6v2h3v3h2v4h2v9h-2v3h-4v2h-3v4H9v-4H5v-2H2v-3H0v-8h2V6h2V3h4z" />
+			<path fill="#165267" d="M8 1h6v2h2v2h2v5h2v7h-2v3h-4v1H7v-1H3v-3H1v-6h2V7h2V4h3z" />
+			<path fill="#24836d" d="M8 1h6v2h2v5h-2v3h4v4h-3v-2h-4v3H8v-2H5v3H2v-6h1V7h2V4h3z" />
+			<path fill="#65b969" d="M8 1h5v2h2v3h-3v2H8v3H4V7h1V4h3zM13 11h3v2h-3zM7 14h3v2H7z" />
+			<path fill="#d6dc75" d="M8 2h4v1H9v2H7v2H5V5h2V3h1zM4 10h2v2H4z" />
+			<path fill="#844245" d="M9 18h2v2h2v-3h2v2h-2v2h-2v6H9z" />
+		</g>
+		<g id="planter">
+			<path fill="#43213d" d="M0 4h21v4h-2v2H2V8H0z" />
+			<path fill="#ce6447" d="M1 6h19v1H1zM3 8h15v1H3z" />
+			<path fill="#145459" d="M0 2h5V0h5v3h5V1h5v2h2v3H0z" />
+			<path fill="#78bb5f" d="M0 2h2v2H0zM5 4h3v2H5zM7 1h2v2H7zM12 2h3v2h-3zM18 1h2v3h-2z" />
+			<path fill="#fe5e76" d="M2 1h3v3H2zM9 2h3v3H9zM15 0h3v3h-3z" />
+			<path fill="#ffed98" d="M2 1h2v1H2zM8 2h2v2H8zM15 0h2v2h-2zM19 4h2v2h-2z" />
+		</g>
+		<g id="lamp">
+			<ellipse fill="#ef9b51" cx="5" cy="21" rx="6" ry="1" />
+			<path fill="#361d3a" d="M4 0h2v2h2v2h2v2H9v5H7v2H6v5h1v2h1v1H2v-1h1v-2h1v-5H3v-2H1V6H0V4h2V2h2z" />
+			<path fill="#f68c32" d="M4 1h2v2h1v1H3V3h1zM2 5h6v5H2zM3 11h4v1H3zM4 13h1v5H4z" />
+			<circle fill="url(#light)" cx="5" cy="7" r="11" opacity=".77" />
+			<path fill="#fffcbc" d="M3 5h4v5H3zM4 1h1v1H4z" />
+		</g>
+		<g id="clock">
+			<path fill="#301c3d" d="M3 22h23v41H3zM13 0h2v17h-2zM0 24L14 8l14 16v4H0z" />
+			<path fill="#ffb45d" d="M13 0h2v12h-2z" />
+			<path fill="#ff5670" d="M13 2H8L1 0l3 4-4 2 7 1h6z" />
+			<path fill="#ffba72" d="M12 2H8L1 0l2 2 5 1h4z" />
+			<path fill="#275283" d="M1 24l13-14 13 14v2H1z" />
+			<path fill="#3ca4b6" d="M1 25h6l7-15zM10 25l4-13 2 13zM19 23h3v1h-3zM17 19h3v1h-3z" />
+			<path fill="#a7efce" d="M4 22l9-10-4 7zM10 23l1-3h2l-1 3z" />
+			<path fill="#ffcd64" d="M2 24h24v2H2zM12 9h4v3h-4zM4 28h20v32H4z" />
+			<path fill="#a74d47" d="M4 28h5v32H4zM22 28h3v32h-3zM3 46h23v3H3zM11 51h4v8h-4zM17 51h4v8h-4z" />
+			<path fill="#ffef9a" d="M9 29h2v16H9zM12 52h2v6h-2zM18 52h2v6h-2zM3 46h22v1H3zM4 25h15v1H4z" />
+			<circle fill="#5b2236" cx="15" cy="36" r="9" />
+			<circle fill="#ff973e" cx="15" cy="36" r="8" />
+			<circle fill="#fff1a6" cx="15" cy="36" r="7" />
+			<path fill="#cc6741" d="M14 29h2v2h-2zM14 41h2v2h-2zM8 35h2v2H8zM20 35h2v2h-2z" />
+			<path fill="#532140" d="M13 35l-2-3 1-1 3 3 4-2 1 1-4 3v1h-3z" />
+		</g>
+		<g id="observatory">
+			<path fill="#241c44" d="M2 27v-3q0-16 17-16 17 1 17 16v3h2v4h-3v18H4V31H0v-4z" />
+			<path fill="#106585" d="M3 27v-3Q4 9 19 9q16 1 16 15v3z" />
+			<path fill="#24a9b3" d="M4 23q1-12 14-13-8 5-8 13zM12 23q0-9 7-13l4 11v2zM25 23q1-8-4-13 10 5 11 13z" />
+			<path fill="#7eefd0" d="M5 19q2-6 10-9-5 3-6 9zM13 20q0-4 4-8l-1 8zM4 25h12v1H4zM26 23h6v1h-6z" />
+			<path fill="#f9bd71" d="M1 28h36v2H1zM5 32h29v15H5z" />
+			<path fill="#b5594a" d="M26 32h8v15h-8zM5 32h21v2H5z" />
+			<use xlink:href="#pane" x="8" y="35" />
+			<use xlink:href="#pane" x="18" y="35" />
+			<path fill="#302048" d="M21 14l5-4 2 1 10-8-1-1 5-3 7 11-5 3-1-1-12 6v2l-6 3z" />
+			<path fill="#c1603e" d="M23 14l4-2 4 5-5 4zM28 12l12-9 5 7-14 7z" />
+			<path fill="#ffc961" d="M23 15l4-3 2 2-5 3zM29 12l10-8 3 4-11 6zM39 2l2-1 6 9-2 1z" />
+			<path fill="#fff3b4" d="M30 11l8-6 1 1-8 6zM39 2l2-1 2 3-2 1z" />
+		</g>
+		<g id="gable">
+			<path fill="#351f3d" d="M4 16L19 2h14l11 14v20H4zM32 1h6v12h-6z" />
+			<path fill="#ae5246" d="M5 17h38v18H5zM33 2h4v7h-4z" />
+			<path fill="#ffcf74" d="M5 17L18 5l12 12v16H5zM32 1h6v2h-6z" />
+			<path
+				fill="#a1433f"
+				d="M5 17L18 5l12 12v3L18 9 5 20zM5 19h25v2H5zM16 9h3v10h-3zM9 14h2v5H9zM24 14h2v5h-2zM5 31h25v2H5z"
+			/>
+			<path fill="#401e3c" d="M0 16L16 1h17l14 15v3H30L17 6 3 19H0z" />
+			<path fill="#d94257" d="M1 17L16 2h17l13 15H30L17 5 2 18z" />
+			<path fill="#fa634e" d="M16 2h16l10 13-11 1z" />
+			<path
+				fill="#ffa55a"
+				d="M2 16L16 2h17v1H17zM23 6h5v1h-5zM31 9h5v1h-5zM30 12h3v1h-3zM36 14h5v1h-5zM30 16h15v1H30z"
+			/>
+			<path fill="#ffe598" d="M10 8l6-6h14v1H17zM5 13h2v1H5z" />
+			<use xlink:href="#pane" x="7" y="21" />
+			<use xlink:href="#pane" x="21" y="21" />
+			<use xlink:href="#pane" x="33" y="21" />
+			<path fill="#663037" d="M15 23h5v12h-5zM14 11h7v6h-7z" />
+			<path fill="#ffab44" d="M16 24h3v6h-3zM15 12h5v4h-5z" />
+			<path fill="#fff498" d="M16 13h3v2h-3zM16 26h3v2h-3z" />
+		</g>
+		<g id="cafe">
+			<path fill="#271c42" d="M1 16L12 1h24l11 15v3h-3v20H4V19H1z" />
+			<path fill="#d6724b" d="M5 19h38v18H5z" />
+			<path fill="#ffd589" d="M6 19h29v18H6z" />
+			<path fill="#135a7c" d="M3 16L13 2h22l10 14v2H3z" />
+			<path fill="#269e9d" d="M4 16L13 2h20l-6 12zM36 8l4 6h-2z" />
+			<path fill="#81e0bc" d="M5 14l8-12h20v1H14zM10 13h7v1h-7zM14 7h6v1h-6zM19 5h5v1h-5zM24 14h5v1h-5z" />
+			<path fill="#39203d" d="M15 11l8-7 8 7v1h-2v5H17v-5h-2z" />
+			<path fill="#ffb65d" d="M17 11l6-5 6 5h-1v5H18v-5z" />
+			<path fill="#753349" d="M20 10h6v6h-6zM8 24h13v11H8zM23 24h9v13h-9z" />
+			<path fill="url(#glass)" d="M9 25h11v9H9zM24 25h7v9h-7z" />
+			<path fill="#ffed9e" d="M21 11h4v4h-4zM24 35h2v1h-2z" />
+			<path fill="#bd5836" d="M14 25h1v9h-1zM27 25h1v9h-1zM8 29h12v1H8zM24 29h7v1h-7z" />
+			<use xlink:href="#pane" x="35" y="23" />
+			<path fill="#8e2e51" d="M4 18h30l2 5v2H3v-2z" />
+			<path fill="#fa5760" d="M4 19h30l1 4H3z" />
+			<path fill="#ffedaa" d="M8 19h4l-1 5H7zM16 19h4v5h-4zM24 19h4l1 5h-4zM32 19h2l1 5h-2z" />
+		</g>
+		<g id="shop-wing">
+			<path fill="#2b1838" d="M0 23L17 6h18v51H4V28H0z" />
+			<path fill="#a13a4d" d="M2 23L17 8h18v47H5V27H2z" />
+			<path fill="#ec4b50" d="M4 23L17 9h18v14z" />
+			<path fill="#ff9960" d="M3 23L17 8h18v2H17zM8 20h6v1H8zM10 17h6v1h-6zM15 13h5v1h-5z" />
+			<path fill="#ffdf74" d="M2 23h32v2H2zM5 27h29v9H5zM5 40h29v13H5z" />
+			<path fill="#722545" d="M7 28h6v8H7zM7 41h17v12H7zM27 40h6v13h-6zM2 36h32v4H2z" />
+			<path fill="url(#glass)" d="M8 42h15v10H8zM28 41h5v11h-5z" />
+			<path fill="#fff3a8" d="M8 29h4v6H8zM2 36h31v1H2zM8 41h15v1H8zM26 41h1v12h-1z" />
+			<path fill="#a04433" d="M9 29h1v6H9zM8 31h4v1H8zM8 46h15v1H8zM15 42h1v8h-1zM30 41h1v11h-1zM27 45h6v1h-6z" />
+			<path fill="#ed7051" d="M8 49h15v3H8zM2 37h32v2H2zM4 54h25v1H4z" />
+			<path fill="#883846" d="M9 48h2v4H9zM14 49h1v3h-1zM18 48h2v4h-2z" />
+			<path fill="#55827f" d="M11 49h2v3h-2zM16 48h2v4h-2zM21 49h2v3h-2z" />
+			<path fill="#ffe284" d="M4 37h3v2H4zM10 37h3v2h-3zM16 37h3v2h-3zM22 37h3v2h-3zM28 37h3v2h-3zM24 53h10v1H24z" />
+			<path fill="#ffbb54" d="M2 23h2v-5H2zM1 17h4v2H1z" />
+		</g>
+		<g id="bookshop">
+			<use xlink:href="#shop-wing" x="166" y="100" />
+			<use xlink:href="#shop-wing" transform="translate(234 100) scale(-1 1)" />
+			<path fill="#612139" d="M199 139h2v16h-2zM190 154h20v2h3v2h3v2h-32v-2h3v-2h3z" />
+			<path fill="#ffb858" d="M192 154h16v1h-16zM189 156h22v1h-22zM186 158h28v1h-28zM197 149h2v1h-2zM201 149h2v1h-2z" />
+			<path fill="#331834" d="M177 104h2v-4h4v-3h34v3h4v4h2v30h-2v4h-4v2h-34v-2h-4v-4h-2z" />
+			<path fill="#cf6038" d="M178 105h2v-4h4v-3h32v3h4v4h2v28h-2v4h-4v2h-32v-2h-4v-4h-2z" />
+			<path fill="#ffcb55" d="M179 105h2v-3h3v-3h32v3h3v3h2v27h-2v4h-3v2h-32v-2h-3v-4h-2z" />
+			<path fill="#fff6a3" d="M181 106h2v-3h3v-2h28v2h3v3h2v25h-2v3h-3v2h-28v-2h-3v-3h-2z" />
+			<path fill="#782545" d="M182 107h2v-3h2v-2h28v2h2v3h2v24h-2v2h-2v3h-28v-3h-2v-2h-2z" />
+			<path fill="#fff1b5" d="M183 107h2v-3h2v-1h26v1h2v3h2v24h-2v2h-2v2h-26v-2h-2v-2h-2z" />
+			<path
+				fill="#fffdd6"
+				d="M179 107h2v2h-2zM179 114h2v2h-2zM179 121h2v2h-2zM179 128h2v2h-2zM219 107h2v2h-2zM219 114h2v2h-2zM219 121h2v2h-2zM219 128h2v2h-2zM188 99h2v2h-2zM195 99h2v2h-2zM203 99h2v2h-2zM210 99h2v2h-2z"
+			/>
+			<use xlink:href="#glint" x="182" y="104" />
+			<use xlink:href="#glint" x="218" y="134" />
+		</g>
+		<g id="cat">
+			<path fill="#322040" d="M4 1h2l2 2h2l2-2h2v8h-2v5h-1v1H2v-1H0v-2h-1V9h2v3h3V9H3V5h1z" />
+			<path fill="#63527a" d="M5 6V3l2 2h4l2-2v2L9 7zM5 11h3v3H5z" />
+			<path fill="#ffe582" d="M7 6h1v2H7zM11 6h1v2h-1z" />
+			<path fill="#f24267" d="M4 9h8v1H4zM4 10h2v2H4z" />
+		</g>
+	</defs>
+	<!-- A clear column of night for the wordmark, title and counts. -->
+	<ellipse fill="url(#dusk)" cx="199" cy="140" rx="207" ry="54" />
+	<use xlink:href="#stardust" />
+	<use xlink:href="#stardust" transform="translate(400 4) scale(-1 1)" />
+	<path fill="#9386c7" d="M83 38l31-21-10 9-18 13zM304 31l26-14-16 10z" />
+	<path fill="#ffd88a" d="M83 38l18-12-15 13zM304 31l15-8-13 8z" />
+	<use xlink:href="#glint" x="84" y="38" />
+	<use xlink:href="#spark" fill="#fff0bc" x="305" y="31" />
+	<use xlink:href="#glint" x="24" y="32" />
+	<use xlink:href="#glint" x="318" y="67" />
+	<use xlink:href="#glint" x="381" y="46" />
+	<g fill="#fff8cf">
+		<use xlink:href="#spark" x="43" y="13" />
+		<use xlink:href="#spark" x="92" y="62" />
+		<use xlink:href="#spark" x="367" y="19" />
+		<use xlink:href="#dot" x="35" y="48" />
+		<use xlink:href="#dot" x="111" y="9" />
+		<use xlink:href="#dot" x="70" y="27" />
+		<use xlink:href="#dot" x="121" y="98" />
+		<use xlink:href="#dot" x="311" y="42" />
+		<use xlink:href="#dot" x="349" y="71" />
+		<use xlink:href="#dot" x="317" y="11" />
+		<use xlink:href="#dot" x="289" y="11" />
+	</g>
+	<g transform="translate(347 38)">
+		<circle fill="url(#light)" r="36" opacity=".55" />
+		<path fill="#ffc65b" d="M0-17A17 17 0 1 0 16 5Q-7 11 0-17Z" />
+		<path fill="#fff5ae" d="M0-17A16 16 0 1 0 15 5Q-8 10 0-17Z" />
+		<path fill="#fffed7" d="M0-17Q-22-11-14 6Q-17-8-2-13zM-11 7h3v3h-3zM-6 11h3v2h-3z" />
+		<use xlink:href="#glint" x="8" y="-5" />
+	</g>
+	<use xlink:href="#vapor" x="-21" y="58" opacity=".62" />
+	<use xlink:href="#vapor" x="352" y="55" opacity=".7" />
+	<use xlink:href="#vapor" x="302" y="76" />
+	<use xlink:href="#vapor" x="28" y="80" />
+	<use xlink:href="#balloon" x="40" y="32" />
+	<use xlink:href="#bank" y="72" />
+	<use xlink:href="#bank" transform="translate(400 67) scale(-1 1)" />
+	<path
+		fill="#585098"
+		d="M0 144q38-42 82-33 33-17 55 8 29-15 61 14 24-15 42-11 31-22 59-12 22-16 43-3 30-4 58 15v69H0z"
+	/>
+	<path fill="#383479" d="M0 126q27-20 53-8 23-6 38 10 35-26 69-1 35-17 71 5 37-28 75-7 21-13 38-5 40-24 56-11v71H0z" />
+	<use xlink:href="#cumulus" y="106" />
+	<use xlink:href="#cumulus" transform="translate(400 102) scale(-1 1)" />
+	<path fill="url(#velvet)" d="M0 139q21-4 38 23h324q20-28 38-22v70H0z" />
+	<path fill="#1b1949" d="M0 155q13-6 24 7 19-12 35 14 112-29 263 2 19-24 32-15 21-18 33-7 5-9 13-8v62H0z" />
+	<path fill="#393373" d="M0 158q17-12 30 9 19-9 32 12H0zM400 158q-11-6-27 12-11-6-27 5h54z" />
+	<path fill="#27225a" d="M0 159q12-11 26 11 21-9 36 11H0zM400 159q-14-3-25 13-13-6-30 6h55z" />
+	<path fill="#15133c" d="M0 171q13 1 16 11 13-6 22 3 60-17 161-5 83-16 155 4 14-5 23-1 6-14 23-15v42H0z" />
+	<ellipse fill="url(#dusk)" cx="200" cy="158" rx="202" ry="45" opacity=".64" />
+	<ellipse fill="#100f32" cx="199" cy="192" rx="126" ry="6" />
+	<use xlink:href="#book" />
+	<!-- Pop-up town. -->
+	<path
+		fill="#f9ba64"
+		d="M59 142q41-16 93-5l48 10 48-10q52-11 93 5l-6 3q-61-4-95 11l-16 2-24 14-24-14-16-2q-34-15-95-11z"
+	/>
+	<path fill="#ffe491" d="M187 157h26l12 7-25 10-25-10z" />
+	<path fill="#ffba62" d="M184 163h12v1h-12zM198 162h8v1h-8zM204 166h10v1h-10zM192 167h6v1h-6zM201 170h4v1h-4z" />
+	<path
+		fill="#334461"
+		d="M65 138l8-12h17l6-10 8 4 6-9 8 3 7-11 9 12 7-5 8 8 10-11 6 9 8-3 26 14 29-12 7-9 7 9 9-12 11 11 8-10 11 5 30 7 10 10 11 4 4 9q-81 0-136 15-79-14-135-16z"
+	/>
+	<path
+		fill="#ffd071"
+		d="M126 112h2v3h-2zM129 112h2v3h-2zM121 117h2v2h-2zM160 114h2v3h-2zM249 111h2v3h-2zM253 111h2v3h-2zM307 120h2v2h-2z"
+	/>
+	<use xlink:href="#pine" x="63" y="107" />
+	<use xlink:href="#pine" x="83" y="103" />
+	<use xlink:href="#pine" x="315" y="102" />
+	<use xlink:href="#pine" x="256" y="94" />
+	<use xlink:href="#clock" x="88" y="79" />
+	<use xlink:href="#observatory" x="264" y="90" />
+	<use xlink:href="#gable" transform="translate(70 115) scale(.75)" />
+	<use xlink:href="#gable" transform="translate(322 112) scale(-.8 .8)" />
+	<use xlink:href="#tree" x="108" y="119" />
+	<use xlink:href="#tree" x="269" y="119" />
+	<use xlink:href="#pine" x="143" y="99" />
+	<use xlink:href="#pine" x="229" y="104" />
+	<path fill="#ffcf9c" opacity=".58" d="M153 107v-2h-3v-3h-5v-3h-3v-2h7v1h4v3h4v4h-2v2zM142 95h-6v-2h6z" />
+	<use xlink:href="#gable" x="120" y="108" />
+	<use xlink:href="#cafe" x="232" y="106" />
+	<use xlink:href="#tree" x="153" y="124" />
+	<use xlink:href="#tree" x="224" y="125" />
+	<use xlink:href="#bookshop" />
+	<use xlink:href="#tree" x="55" y="116" />
+	<use xlink:href="#tree" x="81" y="121" />
+	<use xlink:href="#tree" x="307" y="118" />
+	<use xlink:href="#tree" transform="translate(320 124) scale(.77)" />
+	<use xlink:href="#planter" x="61" y="135" />
+	<use xlink:href="#planter" x="96" y="136" />
+	<use xlink:href="#planter" x="144" y="140" />
+	<use xlink:href="#planter" x="238" y="140" />
+	<use xlink:href="#planter" x="281" y="136" />
+	<use xlink:href="#planter" x="312" y="134" />
+	<use xlink:href="#lamp" x="79" y="125" />
+	<use xlink:href="#lamp" x="114" y="127" />
+	<use xlink:href="#lamp" x="160" y="133" />
+	<use xlink:href="#lamp" x="230" y="133" />
+	<use xlink:href="#lamp" x="276" y="127" />
+	<use xlink:href="#lamp" x="300" y="125" />
+	<ellipse fill="#e49555" cx="264" cy="151" rx="9" ry="2" />
+	<use xlink:href="#cat" x="258" y="136" />
+	<use xlink:href="#glint" x="85" y="95" />
+	<use xlink:href="#glint" x="161" y="103" />
+	<use xlink:href="#glint" x="244" y="97" />
+	<use xlink:href="#spark" fill="#fff4b0" x="330" y="91" />
+	<use xlink:href="#spark" fill="#fff4b0" x="69" y="102" />
+	<use xlink:href="#glint" x="42" y="109" />
+	<use xlink:href="#glint" x="364" y="115" />
+	<use xlink:href="#glint" x="13" y="143" />
+	<use xlink:href="#glint" x="384" y="159" />
+	<use xlink:href="#glint" x="67" y="186" />
+	<use xlink:href="#glint" x="314" y="187" />
+	<g fill="#ffdb82">
+		<use xlink:href="#spark" x="26" y="118" />
+		<use xlink:href="#spark" x="386" y="126" />
+		<use xlink:href="#spark" x="20" y="187" />
+		<use xlink:href="#spark" x="345" y="192" />
+		<use xlink:href="#dot" x="32" y="141" />
+		<use xlink:href="#dot" x="398" y="149" />
+		<use xlink:href="#dot" x="375" y="105" />
+		<use xlink:href="#dot" x="380" y="188" />
+		<use xlink:href="#dot" x="127" y="191" />
+		<use xlink:href="#dot" x="89" y="199" />
+		<use xlink:href="#dot" x="288" y="194" />
+	</g>
+</svg>

@@ -10,15 +10,20 @@ interface Env {
 	ASSETS: { fetch: (request: Request) => Promise<Response> }
 }
 
+interface GameData {
+	entries: Record<string, Fields>
+	og: Fields
+}
+
 const parts = import.meta.glob<string>('./generated/*/index.html', { import: 'default', query: '?raw' })
 // Parsing JSON text is about three times faster than evaluating it as an object literal, which matters on the Free plan's 10 ms of CPU.
 const games = import.meta.glob<string>('./generated/*.json', { import: 'default', query: '?raw' })
-const parsed = new Map<string, Promise<Record<string, Fields>>>()
+const parsed = new Map<string, Promise<GameData>>()
 
 function loadEntries(game: string) {
 	const load = games[`./generated/${game}.json`]
 	if (load && !parsed.has(game)) {
-		parsed.set(game, load().then(text => JSON.parse(text) as Record<string, Fields>))
+		parsed.set(game, load().then(text => JSON.parse(text) as GameData))
 	}
 	return parsed.get(game)
 }
@@ -36,7 +41,8 @@ export default {
 	async fetch(request: Request, env: Env) {
 		const url = new URL(request.url)
 		const [, game, type, id, slash] = /^\/games\/([\w-]+)\/catalog\/([\w-]+)\/([\w-]+)(\/?)$/.exec(url.pathname) ?? []
-		const entry = game && (await loadEntries(game))?.[`${type}/${id}`]
+		const data = game && await loadEntries(game)
+		const entry = data && data.entries[`${type}/${id}`]
 		if (!entry || (request.method !== 'GET' && request.method !== 'HEAD')) {
 			// Right after a deployment, a new file can be missing for a moment. public/_headers has browsers keep all
 			// they get from /_astro for a year, so a 404 there is sent with the headers of the 404 page instead.
@@ -48,7 +54,7 @@ export default {
 			return Response.redirect(new URL(path + url.search, url), 301)
 		}
 		const [, banner = '', main = ''] = (await parts[`./generated/${game}/index.html`]!()).split(/<!--(?:banner|main|end)-->/)
-		const fields = { ...entry, catalogHref: `/games/${game}/catalog?type=${type}&entry=${id}`, type }
+		const fields = { ...entry, ...data.og, catalogHref: `/games/${game}/catalog?type=${type}&entry=${id}`, type }
 		const html = fill(shell, fields)
 			.replaceAll('/games/entry-shell"', `${path}"`)
 			// On the catalog page, the catalog table marks the current tab.

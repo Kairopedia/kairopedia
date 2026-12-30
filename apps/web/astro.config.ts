@@ -46,7 +46,7 @@ export default defineConfig({
 			load: {
 				filter: { id: /\/catalog-preview\/.*\.webp$/ },
 				async handler(id) {
-					if ((await stat(id)).size > 200)
+					if ((await stat(id)).size > 208)
 						return
 					const bytes = await readFile(id)
 					const { height, width } = await sharp(bytes).metadata()
